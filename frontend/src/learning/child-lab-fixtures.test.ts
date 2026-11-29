@@ -19,6 +19,7 @@ const FIXTURES: Record<string, Case[]> = {
   powAsMul: [["pow", 7, 2, 14], ["pow", 5, 4, 20], ["pow", 10, 2, 20], ["pow", 2, 2, null], ["pow", 6, -3, null], ["pow", 0, 3, null]],
   noCarry: [["add", 47, 38, 75], ["add", 19, 37, 46], ["add", 70, 56, 26], ["add", 23, 45, null], ["add", -3, 5, null]],
   smallerFromLarger: [["sub", 52, 27, 35], ["sub", 908, 235, 733], ["sub", 75, 23, null], ["sub", 27, 52, null]],
+  keepSign: [["move", 11, 5, 16], ["move", 9, 8, 17], ["move", -17, -20, -37], ["move", 1, -2, -1], ["move", 5, 0, null], ["add", 11, 5, null], ["sub", 11, 5, null]],
 };
 test("fixtures: every slip in the catalogue has hand-worked cases", () => {
   assert.deepEqual(Object.keys(FIXTURES).sort(), Object.keys(SLIPS).sort());
@@ -50,7 +51,7 @@ test("calculation: the asked part of a question's words", () => {
     ["4 + 13 = ? (You can count on from 4 on the number line.)", "4 + 13"], ["Find the value of 2⁰ + 4⁰.", "2⁰ + 4⁰"],
     ["6 × 2 = 12. Double it: 6 × 4 = ?", "6 × 4"], ["Work out 9 × 9 − (−48) ÷ 6. Choose one.", "9 × 9 − (−48) ÷ 6"],
     ["Build the 18 times table from facts you know: 18 × 7 = 10 × 7 + 8 × 7. What is 18 × 7? Choose one.", "10 × 7 + 8 × 7"],
-    ["? × 7 = 56. What is the missing number?", null], ["Solve x² − 5x + 6 = 0. Give both solutions, separated by a comma.", null],
+    ["? × 7 = 56. What is the missing number?", null], ["Find x: 5x = 5.", null], ["Find x: x ÷ 2 = 12.", null], ["Solve x² − 5x + 6 = 0. Give both solutions, separated by a comma.", null],
   ];
   for (const [p, want] of cases) assert.equal(askedCalculation(p), want, p);
 });
@@ -84,6 +85,16 @@ const WORKED: [slips: string[], qid: string, text: string, fired: string[]][] = 
   [["signMul"], "gen:ajfspl:3,-8,6,7", "(-7, 8)", ["signMul"]], // 18x² − 27x − 56: (−8) × 6 taken as 48, so no pair checks; the closest
   [[], "gen:alsplit:0,4,-5,3,-2", "-15,-8", []], // r + s = −23, rs = 120: 120 ÷ (−15) = −8 and −15 + (−8) = −23
   [["signMul"], "gen:alsplit:1,2,1,1,-3", "3,1/2", ["signMul"]], // 2x² − 5x − 3: 2 × (−3) taken as 6, 6 ÷ (−6) as 1 (sum −5), and the zero −1 ÷ 2 as 1/2
+  [["keepSign"], "gen:lin:2,5,3", "8", ["keepSign"]], // 2x + 5 = 11: the + 5 moved as + 5, 2x = 16
+  [[], "gen:lin:2,5,3", "3", []],
+  [["keepSign"], "gen:lboth:9,7,8,2", "16/17", ["keepSign"]], // 9x + 7 = 8x + 9: 9x + 8x = 9 + 7
+  [["keepSign"], "gen:lbrk:5,-4,2,1", "-37/7", ["keepSign"]], // 5(x − 4) = 2x − 17: 5x − 20; 5x + 2x = −17 + (−20)
+  [[], "gen:lbrk:5,-4,2,1", "1", []],
+  [["keepSign"], "gen:ahone:0,4,1", "9", ["keepSign"]], // x + 4 = 5: x = 5 + 4
+  [["keepSign"], "gen:ahone:3,2,1", "2", []], // x ÷ 2 = 1: undone by multiplying, no term moved
+  [[], "gen:linev:2,-10,1", "-8", []],
+  [["keepSign"], "gen:aulwp:0,2,1,3", "5", ["keepSign"]], // x + (x + 1) + (x + 2) = 12: 3x = 12 + 3
+  [["keepSign"], "gen:auleq:0,2,3,4", "A", []], // writing the story as 2x + 3 = 11 moves nothing
 ];
 for (const [slips, qid, text, fired] of WORKED) {
   test(`worked: ${qid} with ${slips.join("+") || "no slip"} → ${text}`, () => {

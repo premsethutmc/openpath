@@ -51,6 +51,8 @@ export const SLIPS: Record<string, Slip> = {
     faulty: (op, a, b) => (op === "add" && a > 0 && b > 0 && int(a, b) && noCarry(a, b) !== a + b ? noCarry(a, b) : null) },
   smallerFromLarger: { id: "smallerFromLarger", says: "in each column takes the smaller digit from the larger instead of borrowing (52 − 27 = 35)", repairedBy: "MATH.number.subtraction-regroup",
     faulty: (op, a, b) => (op === "sub" && a > b && b > 0 && int(a, b) && smallerFromLarger(a, b) !== a - b ? smallerFromLarger(a, b) : null) },
+  keepSign: { id: "keepSign", says: "moves a term across \"=\" without changing its sign (2x + 5 = 11 → 2x = 16, so x = 8)", repairedBy: "MATH.algebra.linear-equations",
+    faulty: (op, a, b) => (op === "move" && b !== 0 ? a + b : null) },
 };
 
 /**
