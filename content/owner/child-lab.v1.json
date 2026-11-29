@@ -832,9 +832,9 @@
    "policy": "assumed: the first lesson on the slip's skill repairs it",
    "expected": "pass",
    "pass": true,
-   "questions": 25,
+   "questions": 26,
    "provenance": {
-    "computed": 25
+    "computed": 26
    },
    "termination": "terminal: done",
    "checks": [
@@ -1300,10 +1300,10 @@
    "expected": "known-gap",
    "gap": "Integer multiplication is now checked, taught and the problem solved; but factorising is marked as shown on your own (after a lesson and one right check) while the sign slip is still there: the 'learned too quickly' gap.",
    "pass": false,
-   "questions": 24,
+   "questions": 26,
    "provenance": {
     "computed": 22,
-    "unsupported": 2
+    "unsupported": 4
    },
    "termination": "terminal: solved_after_help",
    "checks": [

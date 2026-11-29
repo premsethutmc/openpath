@@ -24,7 +24,7 @@ import { creditOf } from "./grade";
 import { canonical, isCorrect, moduleFor, question, questions, problems, type Question } from "./content";
 import { graph } from "./graph";
 import { problemOf } from "./families";
-import { ARITHMETIC, keysOf, opKey, promptStep } from "./step-check";
+import { keysOf, opKey, promptStep } from "./step-check";
 import type { Attempt, LearnerRecords } from "./records";
 import { heldByTeaching, unitStates } from "./skill-units";
 import { releaseOf, setActiveRegistry, type Registry } from "./review";
@@ -283,7 +283,7 @@ export function skillEvidence(id: string, records: LearnerRecords, profileStatus
   // exact-total answer wrong, consolidation #112)
   // step-check@1: right answers on other problems of the skill do not show it while a problem of it went wrong alone and the exact
   // step it uses from another skill (56 ÷ 7, a product with one negative factor) has not been answered right alone since
-  const stepHeld = micro ? null : heldByStep(id, ind, records, independentAt);
+  const stepHeld = micro ? null : heldByStep(id, ind, records);
   const factHeld = micro ? null : heldByOwnFact(id, factEvents, independentAt);
   const unshown = units.some((u) => u.notShown) || familyNotShown || !!stepHeld || !!factHeld;
   const verified = profileStatus === "verified" && retention === "passed" && !held && !unshown;
@@ -337,28 +337,13 @@ function asWorked<T extends { op: string; inputs: unknown[]; value: unknown }>(s
 /** step-check@1: a question's steps (a generated problem's own; an authored plain calculation read from its prompt) */
 export function questionSteps(qid: string) {
   const p = problemOf(qid);
-  // a plain calculation in the prompt is a step too, as the child sees it: "35 − (−11) = ?" subtracts a negative, even where the
-  // problem's own steps write it as 35 + 11
-  let shown: ReturnType<typeof promptStep> = null;
-  try { const q = question(qid); shown = promptStep(q.prompt, q.competency); } catch { /* not a question */ }
-  if (!p) return shown ? [shown] : [];
-  let own = ""; try { own = stepTarget(question(qid).competency); } catch { /* unknown */ }
-  const steps = own === "MATH.number.integer-add" ? asWorked(p.steps) : p.steps;
-  return shown ? [...steps, shown] : steps;
+  if (p) { let own = ""; try { own = stepTarget(question(qid).competency); } catch { /* unknown */ } return own === "MATH.number.integer-add" ? asWorked(p.steps) : p.steps; }
+  try { const q = question(qid); const s = promptStep(q.prompt, q.competency); return s ? [s] : []; } catch { return []; }
 }
 const stepDeps = { stepsOf: questionSteps, target: stepTarget };
 const targetOf = (qid: string) => { try { return stepTarget(question(qid).competency); } catch { return ""; } };
 /** step-check@1: the latest problem of this skill answered wrong alone whose support step (exact operation) is known wrong and not answered right alone since. */
-/**
- * cover@1 (learned too quickly): a problem of this skill answered wrong alone before the skill was first shown also holds it while
- * a step it uses from another skill (4 × (−20) inside b² − 4ac; the sign rule inside factorising) has not been answered right
- * alone on any question since. Right answers on problems that never use that step (c > 0, no negative product) cannot show the
- * skill over it. After the skill is shown, status@2 judges a slip, as before.
- */
-/** the signed numbers written in an answer ("8x − 11y" → 8, −11) */
-const numbersIn = (r: string) => [...r.replace(/−/g, "-").replace(/\s+/g, "").matchAll(/(^|[+\-=(,])(-?)(\d+(?:\.\d+)?)/g)].map((m) => (m[1] === "-" !== (m[2] === "-") ? -1 : 1) * Number(m[3]));
-const inAnswer = (v: unknown, r: string) => typeof v === "number" && v !== 0 && numbersIn(r).includes(v);
-function heldByStep(id: string, ind: Attempt[], records: LearnerRecords, independentAt: string | null = null): { original: string; key: string } | null {
+function heldByStep(id: string, ind: Attempt[], records: LearnerRecords): { original: string; key: string } | null {
   const wrong = ind.filter((a) => a.questionId.startsWith("gen:") && !rightAnswer(a)).slice(-3).reverse();
   for (const w of wrong) {
     for (const s of questionSteps(w.questionId.replace(/:(mc|w)$/, ""))) {
@@ -370,16 +355,6 @@ function heldByStep(id: string, ind: Attempt[], records: LearnerRecords, indepen
       const on = records.attempts.filter((a) => independentAttempt(a) && keysOf(a.questionId, stepDeps).has(key) && targetOf(a.questionId) === t);
       const last = on.at(-1);
       if (last && !rightAnswer(last) && !records.attempts.some((a) => a.at > last.at && independentAttempt(a) && rightAnswer(a) && keysOf(a.questionId, stepDeps).has(key))) return { original: w.questionId, key };
-      // cover@1: wrong before the skill was first shown, and that step not right alone on any question since
-      // (only for a skill that is not itself arithmetic, whose own facts own-fact@1 judges; and only for a step never shown right
-      // alone before that problem: a step shown right before is not what went wrong)
-      const shownOn = (a: Attempt) => independentAttempt(a) && rightAnswer(a) && !chosenAnswer(a.questionId) && keysOf(a.questionId, stepDeps).has(key);
-      // (nor a step whose own result is plainly in the answer: 9x + 16y for x + 8x and −8y − 8y shows the 9 came out right)
-      // (sign steps only: a product or quotient with a negative, subtracting a negative, or adding to a negative, never 7 − 3. A sign
-      // slip comes out right on easier problems and wrong on these; a plain fact such as 2 × 3 inside an equation is far more likely
-      // fine than the cause)
-      const signed = /^IM:\w+:[12]$|^IA:subtract:.-$|^IA:add:-.$/.test(key);
-      if (!ARITHMETIC.has(id) && signed && !inAnswer(s.value, w.response) && (!independentAt || w.at <= independentAt) && !records.attempts.some((a) => a.at < w.at && shownOn(a)) && !records.attempts.some((a) => a.at > w.at && shownOn(a))) return { original: w.questionId, key };
     }
   }
   return null;
