@@ -375,9 +375,10 @@ function heldByStep(id: string, ind: Attempt[], records: LearnerRecords, indepen
       // alone before that problem: a step shown right before is not what went wrong)
       const shownOn = (a: Attempt) => independentAttempt(a) && rightAnswer(a) && !chosenAnswer(a.questionId) && keysOf(a.questionId, stepDeps).has(key);
       // (nor a step whose own result is plainly in the answer: 9x + 16y for x + 8x and −8y − 8y shows the 9 came out right)
-      // (signed steps only: a sign slip is the one that comes out right on easier problems and wrong on these; a plain fact such as
-      // 2 × 3 inside an equation is far more likely fine than the cause)
-      const signed = /^IM:\w+:[12]$|^IA:.*-/.test(key);
+      // (sign steps only: a product or quotient with a negative, subtracting a negative, or adding to a negative, never 7 − 3. A sign
+      // slip comes out right on easier problems and wrong on these; a plain fact such as 2 × 3 inside an equation is far more likely
+      // fine than the cause)
+      const signed = /^IM:\w+:[12]$|^IA:subtract:.-$|^IA:add:-.$/.test(key);
       if (!ARITHMETIC.has(id) && signed && !inAnswer(s.value, w.response) && (!independentAt || w.at <= independentAt) && !records.attempts.some((a) => a.at < w.at && shownOn(a)) && !records.attempts.some((a) => a.at > w.at && shownOn(a))) return { original: w.questionId, key };
     }
   }

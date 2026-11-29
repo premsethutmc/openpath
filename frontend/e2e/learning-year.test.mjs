@@ -212,7 +212,8 @@ test("journeys A, E, F: Grade 4 textbook → Fractions → diagnostic → strate
     const txt = (await page.locator("body").innerText().catch(() => "")).replace(/\s+/g, " ").slice(0, 900);
     const recs = await records(page, learner).catch(() => []);
     console.log("Error DEBUG page:", txt);
-    console.log("Error DEBUG attempts:", recs.filter((r) => r.record === "attempt").map((r) => `${r.questionId}=${r.response}/${r.activity}`).join(" ").slice(0, 1500));
+    console.log("Error DEBUG attempts:", recs.filter((r) => r.record === "attempt").map((r) => `${r.questionId}=${r.response}/${r.activity}/${r.context ?? ""}/h${r.hints}/${r.credit}`).join(" ").slice(0, 1500));
+    console.log("Error DEBUG other:", recs.filter((r) => r.record !== "attempt").map((r) => `${r.record}:${r.competency ?? ""}:${r.strategy ?? r.kind ?? ""}`).join(" ").slice(0, 800));
     console.log("Error DEBUG stack:", String(e?.stack ?? e).slice(0, 600).replace(/\n/g, " | "));
     throw e;
   }

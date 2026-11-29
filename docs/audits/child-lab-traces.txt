@@ -854,6 +854,9 @@ learning: assumed: the first lesson on the slip's skill repairs it
  20 d0 recovery→number.integer-multiply   verify       gen:ajidiv:12,-11 → 12 ✓ [computed] «−132 ÷ (−11) = ?» {integer-multiply=guided factorisation=guided}
  21 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,9,9,-48,6 → 89 ✓ [computed] «Work out 9 × 9 − (−48) ÷ 6.» {integer-multiply=independent factorisation=guided}
  22 d0 recovery                           investigate  gen:aiint:19,-1,0:mc → C ✓ [computed] «19 + (−1) = ? Choose one.» {integer-multiply=independent factorisation=guided}
- 23 d0 recovery                           investigate  gen:aiint:-4,35,1 → -39 ✓ [computed] «(−4) − 35 = ?» {integer-multiply=independent factorisation=guided}
- 24 d0 recovery                           escalate       «Factor algebraic expressions: different explanations have not clicked yet. Ask a teacher or parent.» {integer-multiply=independent factorisation=guided}
-    end: terminal (escalate)
+ 23 d0 recovery                           investigate  gen:aiint:-4,35,1 → -39 ✓ [computed] «(−4) − 35 = ?» {integer-multiply=independent factorisation=independent}
+ 24 d0 recovery                           return       gen:factor:8,-9 → -9 ✓ [computed] «Factorise: x² − x − 72 = (x + 8)(x + □). What number goes in the box (» {integer-multiply=independent factorisation=independent}
+ 25 d0 recovery                           investigate  gen:factor:-4,-1 → -1 ✓ [computed] «Factorise: x² − 5x + 4 = (x − 4)(x + □). What number goes in the box (» {integer-multiply=independent factorisation=independent}
+ 26 d0 recovery                           investigate  gen:factor:-6,-4 → -4 ✓ [computed] «Factorise: x² − 10x + 24 = (x − 6)(x + □). What number goes in the box» {integer-multiply=independent factorisation=independent}
+ 27 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {integer-multiply=independent factorisation=independent}
+    end: terminal (solved_after_help)

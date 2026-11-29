@@ -1300,12 +1300,12 @@
    "expected": "known-gap",
    "gap": "Integer multiplication is now checked, taught and the problem solved; but factorising is marked as shown on your own (after a lesson and one right check) while the sign slip is still there: the 'learned too quickly' gap.",
    "pass": false,
-   "questions": 21,
+   "questions": 24,
    "provenance": {
-    "computed": 19,
+    "computed": 22,
     "unsupported": 2
    },
-   "termination": "terminal: escalate",
+   "termination": "terminal: solved_after_help",
    "checks": [
     {
      "name": "the first answer is wrong because of the sign slip",
