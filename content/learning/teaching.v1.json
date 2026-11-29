@@ -671,7 +671,7 @@
    "kind": "card",
    "competency": "MATH.algebra.factor-theorem",
    "title": "Apply remainder and factor theorems",
-   "hash": "06a442a4",
+   "hash": "86648d79",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -878,7 +878,7 @@
    "kind": "card",
    "competency": "MATH.algebra.inequations-intro",
    "title": "Solve simple inequations over whole numbers or integers",
-   "hash": "0902251a",
+   "hash": "6c1677cf",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -980,7 +980,7 @@
    "kind": "card",
    "competency": "MATH.algebra.linear-systems",
    "title": "Solve pairs of linear equations",
-   "hash": "f68972d2",
+   "hash": "8f1d69aa",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1901,7 +1901,7 @@
    "kind": "card",
    "competency": "MATH.coordinate.polygon-area",
    "title": "Find polygon areas from coordinates",
-   "hash": "742e7e7e",
+   "hash": "345b82c1",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1971,7 +1971,7 @@
    "kind": "card",
    "competency": "MATH.coordinate.straight-lines",
    "title": "Use straight-line equations",
-   "hash": "a4fdc040",
+   "hash": "b29d0546",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4325,7 +4325,7 @@
    "kind": "card",
    "competency": "MATH.number.rational-numbers",
    "title": "Operate on rational numbers",
-   "hash": "a09373ba",
+   "hash": "66cb98fc",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -9928,7 +9928,7 @@
    "kind": "help",
    "competency": "MATH.algebra.inequations-intro",
    "title": "Solving an inequation over whole numbers, natural numbers or integers",
-   "hash": "81063e95",
+   "hash": "13ce1c02",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -11263,7 +11263,7 @@
    "kind": "help",
    "competency": "MATH.number.euclid-algorithm",
    "title": "The steps of Euclid's division algorithm",
-   "hash": "5bf63021",
+   "hash": "3db15929",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12395,7 +12395,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomial-zeros",
    "title": "Finding an unknown coefficient from a condition on the zeros",
-   "hash": "10404060",
+   "hash": "3f8cab41",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13835,7 +13835,7 @@
    "kind": "help",
    "competency": "MATH.number.rational-numbers",
    "title": "Adding, subtracting, multiplying and dividing rational numbers",
-   "hash": "e808db85",
+   "hash": "87e14dee",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14781,7 +14781,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.polygon-area",
    "title": "The unknown coordinate that makes three points collinear",
-   "hash": "4b2a005d",
+   "hash": "6bde2daf",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14891,7 +14891,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomial-zeros",
    "title": "The value of k for equal roots",
-   "hash": "73846ce3",
+   "hash": "52ae6708",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14938,7 +14938,7 @@
    "kind": "help",
    "competency": "MATH.algebra.factor-theorem",
    "title": "Finding k so that x − r is a factor",
-   "hash": "ec4b4ef9",
+   "hash": "a97952ea",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15101,7 +15101,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.distance-intro",
    "title": "Midpoints, and the other end of a segment",
-   "hash": "f9b16747",
+   "hash": "07ee0876",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15351,7 +15351,7 @@
    "kind": "help",
    "competency": "MATH.algebra.factor-theorem",
    "title": "The remainder theorem",
-   "hash": "57c36fef",
+   "hash": "a4da5099",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15471,7 +15471,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomial-zeros",
    "title": "A symmetric expression in the zeros of a quadratic",
-   "hash": "ef05fbdf",
+   "hash": "a903d934",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15484,7 +15484,7 @@
    "kind": "help",
    "competency": "MATH.algebra.linear-systems",
    "title": "Solving a pair of linear equations",
-   "hash": "7e845252",
+   "hash": "08121c9b",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15563,7 +15563,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.polygon-area",
    "title": "The area of a triangle from its vertices",
-   "hash": "2b6018ce",
+   "hash": "aaebebee",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17203,7 +17203,7 @@
    "kind": "help",
    "competency": "MATH.algebra.quadratic-discriminant",
    "title": "Values of a parameter for real or no real roots",
-   "hash": "050edda8",
+   "hash": "6af26d70",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19899,7 +19899,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.straight-lines",
    "title": "Collinear points by equal slopes",
-   "hash": "e6162494",
+   "hash": "c5ace33d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20057,7 +20057,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.straight-lines",
    "title": "From the general form Ax + By + C = 0: slope, intercepts, normal form, parallel and perpendicular lines",
-   "hash": "c77f7571",
+   "hash": "90c26916",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20130,7 +20130,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.straight-lines",
    "title": "The equation of a line through two points",
-   "hash": "5b3e5e1e",
+   "hash": "b6d50b0f",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20146,7 +20146,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.straight-lines",
    "title": "Equations of lines in point–slope, intercept and normal form, and lines parallel to the axes",
-   "hash": "cd00fa09",
+   "hash": "6574128d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20299,7 +20299,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.straight-lines",
    "title": "Parallel, perpendicular or neither",
-   "hash": "251826cb",
+   "hash": "568b8867",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20345,7 +20345,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.straight-lines",
    "title": "The perpendicular distance from a point to a line",
-   "hash": "4e849dca",
+   "hash": "9bded175",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20802,7 +20802,7 @@
    "kind": "help",
    "competency": "MATH.statistics.dispersion",
    "title": "Variance of grouped data by the step-deviation method",
-   "hash": "dbe330da",
+   "hash": "63b92206",
    "source": "rule",
    "from": "steps",
    "classes": [

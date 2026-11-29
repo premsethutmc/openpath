@@ -1702,6 +1702,7 @@
      ],
      "math": [
       "Find all the real values of k for which the equation x² − x + k = 0 has no real roots. Write the answer using inequalities in k (such as k ≤ 5/2, or −3 < k < 3, or k < −3 or k > 3).",
+      "b² = (−1) × (−1) = 1",
       "No real roots ⇔ 1 − 4k < 0",
       "Solve for k: k > 1/4"
      ]
@@ -14823,8 +14824,14 @@
      ],
      "math": [
       "Euclid's division algorithm finds the HCF of 928 and 92: divide 928 by 92, then divide 92 by the remainder, and keep dividing the last divisor by the last remainder until a remainder is 0. How many divisions are made altogether (counting the one with remainder 0)?",
+      "92 fits 10 times: 92 × 10 = 920",
+      "Left over: 928 − 920 = 8",
       "928 = 92 × 10 + 8",
+      "8 fits 11 times: 8 × 11 = 88",
+      "Left over: 92 − 88 = 4",
       "92 = 8 × 11 + 4",
+      "4 fits 2 times: 4 × 2 = 8",
+      "Left over: 8 − 8 = 0",
       "8 = 4 × 2 + 0",
       "3 divisions altogether, counting the last one with remainder 0"
      ],
@@ -33545,6 +33552,7 @@
      ],
      "math": [
       "x is a whole number. Solve 4x − 3 ≤ 10 and list every x in the solution set, separated by commas.",
+      "Undo the − 3 on both sides: 10 − (−3) = 13",
       "Undo the + or − and divide by 4: the boundary is 13/4",
       "The whole numbers that fit: 0, 1, 2, 3"
      ],
@@ -33573,7 +33581,9 @@
      "id": "worked_steps",
      "title": "Step by step",
      "kind": "procedural",
-     "needs": [],
+     "needs": [
+      "gen:aiint:10,-3,1"
+     ],
      "screens": [
       {
        "title": "The method",
@@ -33582,6 +33592,7 @@
        ],
        "math": [
         "x is an integer from −5 to 5. Solve 4x + 5 ≤ 14 and list every x in the solution set, separated by commas.",
+        "Undo the + 5 on both sides: 14 − 5 = 9",
         "Undo the + or − and divide by 4: the boundary is 9/4",
         "The integer from −5 to 5s that fit: −5, −4, −3, −2, −1, 0, 1, 2"
        ],
@@ -33621,6 +33632,7 @@
        ],
        "math": [
         "x is an integer from −5 to 5. Solve −4x + 2 ≤ −1 and list every x in the solution set, separated by commas.",
+        "Undo the + 2 on both sides: −1 − 2 = −3",
         "Undo the + or − and divide by −4 (reversing the sign): the boundary is 3/4",
         "The integer from −5 to 5s that fit: 1, 2, 3, 4, 5"
        ],
@@ -33662,7 +33674,9 @@
     "gen:aeineqz:2,4,-1,7,1",
     "gen:aeineqz:2,3,3,7,0"
    ],
-   "probes": [],
+   "probes": [
+    "gen:aiint:10,-3,1"
+   ],
    "pool": {
     "family": "aeineqz",
     "version": "1.0.0"
@@ -40059,8 +40073,13 @@
      ],
      "math": [
       "α and β are the zeros of p(x) = 3x² − 9x + 5. Without finding α and β, find the value of α² + β².",
+      "α + β = −b ÷ a: 9 ÷ 3 = 3",
       "α + β = −b/a = 3",
+      "αβ = c ÷ a: 5 ÷ 3 = 5/3",
       "αβ = c/a = 5/3",
+      "(α + β)²: 3 × 3 = 9",
+      "2αβ: 2 × 5/3 = 10/3",
+      "α² + β² = (α + β)² − 2αβ: 9 − 10/3 = 17/3",
       "α² + β² = (α + β)² − 2αβ = 17/3"
      ]
     },
@@ -40085,7 +40104,10 @@
      ],
      "math": [
       "For which value of k does the equation kx² + 4x − 4 = 0 have two equal",
+      "b²: 4 × 4 = 16",
+      "4 times the other coefficient: 4 × (−4) = −16",
       "Equal roots when the discriminant b² − 4ac = 0: 16 − 4 × k × (−4) = 0",
+      "Divide to find k: 16 ÷ (−16) = −1",
       "So k = −1"
      ]
     },
@@ -45400,6 +45422,9 @@
      ],
      "math": [
       "Work out −2/7 ×",
+      "Tops: −2 × (−2) = 4",
+      "Bottoms: 7 × 3 = 21",
+      "Top ÷ bottom: 4 ÷ 21 = 4/21",
       "−2/7 × (−2/3) = 4/21"
      ],
      "widget": {
@@ -45490,6 +45515,9 @@
        "math": [
         "Work out −4/5 ÷ 1/4.",
         "Dividing by 1/4 is multiplying by its reciprocal",
+        "Tops: −4 × 4 = −16",
+        "Bottoms: 5 × 1 = 5",
+        "Top ÷ bottom: −16 ÷ 5 = −16/5",
         "−4/5 × 4/1 = −16/5"
        ],
        "widget": {
@@ -45523,6 +45551,10 @@
        "math": [
         "Work out −1/3 + 3/5.",
         "Common denominator: 15",
+        "First top: −1 × 5 = −5",
+        "Second top: 3 × 3 = 9",
+        "Tops: −5 + 9 = 4",
+        "Top ÷ bottom: 4 ÷ 15 = 4/15",
         "−1/3 + 3/5 = 4/15"
        ],
        "role": "strategy",
@@ -49296,6 +49328,12 @@
       "x − (1) = 0 when x = 1",
       "(1)³ = 1",
       "(1)² = 1",
+      "The x³ term: a × r³: 3 × 1 = 3",
+      "The x² term: b × r²: −1 × 1 = −1",
+      "The x term: c × r: 1 × 1 = 1",
+      "Add the next term: 3 + (−1) = 2",
+      "Add the next term: 2 + 1 = 3",
+      "Add the next term: 3 + (−4) = −1",
       "The remainder is p(1) = −1"
      ],
      "tip": "The constant term was taken as the remainder; that is only the value of p(0).",
@@ -49310,7 +49348,14 @@
      ],
      "math": [
       "For which value of k is x + 1 a factor of 3x³ + 4x² − 9x + k?",
+      "x − (−1) is a factor, so p(−1) = 0",
+      "The x³ term at x = r: a × r³: 3 × (−1) = −3",
+      "The x² term: b × r²: 4 × 1 = 4",
+      "Add the known terms: −3 + 4 = 1",
+      "The x term: c × r: −9 × (−1) = 9",
+      "Add the known terms: 1 + 9 = 10",
       "Put x = −1: the known terms add up to 10",
+      "Take the known part to the other side: 0 − 10 = −10",
       "For a factor the remainder is 0: 10 + k = 0, so k = −10"
      ]
     },
@@ -49330,9 +49375,9 @@
     }
    ],
    "diagnostics": [
-    "gen:alrem:3,-2,-2,1,-1",
     "gen:alrem:1,-4,-4,-4,-3",
-    "gen:alrem:3,4,6,6,-2"
+    "gen:alrem:1,3,5,-2,-3",
+    "gen:alrem:3,-2,-5,-4,-2"
    ],
    "strategies": [
     {
@@ -49351,6 +49396,12 @@
         "x − (1) = 0 when x = 1",
         "(1)³ = 1",
         "(1)² = 1",
+        "The x³ term: a × r³: 1 × 1 = 1",
+        "The x² term: b × r²: 4 × 1 = 4",
+        "The x term: c × r: −4 × 1 = −4",
+        "Add the next term: 1 + 4 = 5",
+        "Add the next term: 5 + (−4) = 1",
+        "Add the next term: 1 + 2 = 3",
         "The remainder is p(1) = 3"
        ],
        "role": "worked-example",
@@ -49377,6 +49428,12 @@
         "x − (3) = 0 when x = 3",
         "(3)³ = 27",
         "(3)² = 9",
+        "The x³ term: a × r³: 1 × 27 = 27",
+        "The x² term: b × r²: 5 × 9 = 45",
+        "The x term: c × r: 2 × 3 = 6",
+        "Add the next term: 27 + 45 = 72",
+        "Add the next term: 72 + 6 = 78",
+        "Add the next term: 78 + (−3) = 75",
         "The remainder is p(3) = 75"
        ],
        "role": "strategy",
@@ -50314,8 +50371,18 @@
      ],
      "math": [
       "Solve the pair of equations 2x − 3y = −5 and 2x + 3y = 1. Give the solution as (x, y).",
+      "First equation × the second x coefficient, y term: −3 × 2 = −6",
+      "First equation × the second x coefficient, right side: −5 × 2 = −10",
+      "Second equation × the first x coefficient, y term: 3 × 2 = 6",
+      "Second equation × the first x coefficient, right side: 1 × 2 = 2",
       "Make the x coefficients equal: 4x − 6y = −10 and 4x + 6y = 2",
+      "Subtract the y terms: −6 − 6 = −12",
+      "Subtract the right sides: −10 − 2 = −12",
+      "Divide to find y: −12 ÷ (−12) = 1",
       "Subtract: −12y = −12, so y = 1",
+      "Put y back: the y term of the first equation: −3 × 1 = −3",
+      "Take the y term to the other side: −5 − (−3) = −2",
+      "Divide to find x: −2 ÷ 2 = −1",
       "Put y = 1 into the first equation: x = −1"
      ],
      "tip": "The values were written in the wrong order; the pair is (x, y): x first.",
@@ -50385,8 +50452,8 @@
    ],
    "diagnostics": [
     "gen:alsys:2,2,4,1,5,-2",
-    "gen:alsys:4,1,5,-2,-3,-1",
-    "gen:alsys:1,3,3,-3,-1,0"
+    "gen:alsys:1,3,3,-3,-1,0",
+    "gen:alsys:2,3,2,-2,-3,3"
    ],
    "strategies": [
     {
@@ -50402,8 +50469,18 @@
        ],
        "math": [
         "Solve the pair of equations 5x − 2y = 24 and 4x − 2y = 20. Give the solution as (x, y).",
+        "First equation × the second x coefficient, y term: −2 × 4 = −8",
+        "First equation × the second x coefficient, right side: 24 × 4 = 96",
+        "Second equation × the first x coefficient, y term: −2 × 5 = −10",
+        "Second equation × the first x coefficient, right side: 20 × 5 = 100",
         "Make the x coefficients equal: 20x − 8y = 96 and 20x − 10y = 100",
+        "Subtract the y terms: −8 − (−10) = 2",
+        "Subtract the right sides: 96 − 100 = −4",
+        "Divide to find y: −4 ÷ 2 = −2",
         "Subtract: 2y = −4, so y = −2",
+        "Put y back: the y term of the first equation: −2 × (−2) = 4",
+        "Take the y term to the other side: 24 − 4 = 20",
+        "Divide to find x: 20 ÷ 5 = 4",
         "Put y = −2 into the first equation: x = 4"
        ],
        "role": "worked-example",
@@ -50427,8 +50504,18 @@
        ],
        "math": [
         "Solve the pair of equations 4x + 4y = −20 and 2x + 3y = −12. Give the solution as (x, y).",
+        "First equation × the second x coefficient, y term: 4 × 2 = 8",
+        "First equation × the second x coefficient, right side: −20 × 2 = −40",
+        "Second equation × the first x coefficient, y term: 3 × 4 = 12",
+        "Second equation × the first x coefficient, right side: −12 × 4 = −48",
         "Make the x coefficients equal: 8x + 8y = −40 and 8x + 12y = −48",
+        "Subtract the y terms: 8 − 12 = −4",
+        "Subtract the right sides: −40 − (−48) = 8",
+        "Divide to find y: 8 ÷ (−4) = −2",
         "Subtract: −4y = 8, so y = −2",
+        "Put y back: the y term of the first equation: 4 × (−2) = −8",
+        "Take the y term to the other side: −20 − (−8) = −12",
+        "Divide to find x: −12 ÷ 4 = −3",
         "Put y = −2 into the first equation: x = −3"
        ],
        "role": "strategy",
@@ -51311,7 +51398,11 @@
      ],
      "math": [
       "Find the midpoint of the segment joining A(−4, 3) and B(6, 3). Give it as (x, y).",
+      "Add the x numbers: −4 + 6 = 2",
+      "Halve the sum: 2 ÷ 2 = 1",
       "x: (−4 + 6) ÷ 2 = 1",
+      "Add the y numbers: 3 + 3 = 6",
+      "Halve the sum: 6 ÷ 2 = 3",
       "y: (3 + 3) ÷ 2 = 3"
      ]
     },
@@ -51572,6 +51663,14 @@
      ],
      "math": [
       "Find the area of the triangle with vertices (0, −3), (1, 1) and (4, 3), in square units.",
+      "y₂ − y₃: 1 − 3 = −2",
+      "y₃ − y₁: 3 − (−3) = 6",
+      "y₁ − y₂: −3 − 1 = −4",
+      "x₁(y₂ − y₃): 0 × (−2) = 0",
+      "x₂(y₃ − y₁): 1 × 6 = 6",
+      "x₃(y₁ − y₂): 4 × (−4) = −16",
+      "Add the three products: 0 + 6 = 6",
+      "Add the three products: 6 + (−16) = −10",
       "x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂) = −10",
       "Area = ½ × |−10| = 5"
      ],
@@ -51587,7 +51686,15 @@
      ],
      "math": [
       "For which value of k are the points",
+      "The number in front of k: x₂ − x₁: 2 − (−2) = 4",
+      "x₂y₁: 2 × 0 = 0",
+      "x₁y₂: −2 × 2 = −4",
+      "x₂y₁ − x₁y₂: 0 − (−4) = 4",
+      "y₁ − y₂: 0 − 2 = −2",
+      "x₃(y₁ − y₂): 0 × (−2) = 0",
+      "The right side: 4 − 0 = 4",
       "The area of the triangle must be 0: 4k = 4",
+      "Divide to find k: 4 ÷ 4 = 1",
       "k = 4 ÷ 4 = 1"
      ]
     },
@@ -51623,6 +51730,14 @@
        ],
        "math": [
         "Find the area of the triangle with vertices (−1, −3), (3, −1) and (−1, 2), in square units.",
+        "y₂ − y₃: −1 − 2 = −3",
+        "y₃ − y₁: 2 − (−3) = 5",
+        "y₁ − y₂: −3 − (−1) = −2",
+        "x₁(y₂ − y₃): −1 × (−3) = 3",
+        "x₂(y₃ − y₁): 3 × 5 = 15",
+        "x₃(y₁ − y₂): −1 × (−2) = 2",
+        "Add the three products: 3 + 15 = 18",
+        "Add the three products: 18 + 2 = 20",
         "x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂) = 20",
         "Area = ½ × |20| = 10"
        ],
@@ -51647,6 +51762,14 @@
        ],
        "math": [
         "Find the area of the triangle with vertices (−1, −1), (1, −2) and (−3, 1), in square units.",
+        "y₂ − y₃: −2 − 1 = −3",
+        "y₃ − y₁: 1 − (−1) = 2",
+        "y₁ − y₂: −1 − (−2) = 1",
+        "x₁(y₂ − y₃): −1 × (−3) = 3",
+        "x₂(y₃ − y₁): 1 × 2 = 2",
+        "x₃(y₁ − y₂): −3 × 1 = −3",
+        "Add the three products: 3 + 2 = 5",
+        "Add the three products: 5 + (−3) = 2",
         "x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂) = 2",
         "Area = ½ × |2| = 1"
        ],
@@ -67586,7 +67709,11 @@
      ],
      "math": [
       "Find the equation of the straight line through A(−1, −5) and B(4, 5). Write it as y = mx + c and type the right-hand side (for example 2x − 3).",
+      "Rise: y₂ − y₁ = 5 − (−5) = 10",
+      "Run: x₂ − x₁ = 4 − (−1) = 5",
       "Slope m = (y₂ − y₁)/(x₂ − x₁) = 10/5 = 2",
+      "m × x₁ = 2 × (−1) = −2",
+      "c = y₁ − m·x₁ = −5 − (−2) = −3",
       "Put A into y = mx + c: c = y₁ − m·x₁ = −3",
       "So y = 2x − 3"
      ],
@@ -67602,7 +67729,12 @@
      ],
      "math": [
       "Find the perpendicular distance from the point (0, 0) to the line 3x + 5y + 4 = 0.",
+      "ax₀ + by₀ = 0 + 0 = 0",
+      "ax₀ + by₀ + c = 0 + 4 = 4",
       "Put the point into ax + by + c: 4",
+      "a² = 3 × 3 = 9",
+      "b² = 5 × 5 = 25",
+      "a² + b² = 9 + 25 = 34",
       "√(a² + b²) = √34",
       "Distance = |ax₀ + by₀ + c|/√(a² + b²) = 2√34/17"
      ]
@@ -67639,7 +67771,13 @@
      ],
      "math": [
       "Are the lines 6x − y + 3 = 0 and 6x − y − 3 = 0 parallel, perpendicular, or neither?",
+      "a₁ × b₂ = 6 × (−1) = −6",
+      "a₂ × b₁ = 6 × (−1) = −6",
+      "a₁b₂ − a₂b₁ = −6 − (−6) = 0",
       "a₁b₂ − a₂b₁ = 0 (0 means parallel)",
+      "a₁ × a₂ = 6 × 6 = 36",
+      "b₁ × b₂ = −1 × (−1) = 1",
+      "a₁a₂ + b₁b₂ = 36 + 1 = 37",
       "a₁a₂ + b₁b₂ = 37 (0 means perpendicular)",
       "So the lines are parallel"
      ]
@@ -67663,7 +67801,12 @@
      ],
      "math": [
       "The points A(3, 2), B(5, 0) and C(0, k) are collinear. Using slopes, find k.",
+      "Rise: y₂ − y₁ = 0 − 2 = −2",
+      "Run: x₂ − x₁ = 5 − 3 = 2",
       "Slope of AB = −2/2 = −1",
+      "Run from A to C: x₃ − x₁ = 0 − 3 = −3",
+      "Rise from A to C: m × (x₃ − x₁) = −1 × (−3) = 3",
+      "k = y₁ + rise from A to C = 2 + 3 = 5",
       "Collinear points give equal slopes: slope AC = slope AB, so k = 5"
      ]
     },
@@ -67700,6 +67843,7 @@
      "math": [
       "Write the line 3x − y − 5 = 0 in intercept form x/a + y/b = 1. What is its x-intercept a?",
       "Rearrange: y = 3x − 5",
+      "x-intercept = −C ÷ A = 5 ÷ 3 = 5/3",
       "So the answer is 5/3"
      ]
     },
@@ -67739,7 +67883,9 @@
      "id": "worked_steps",
      "title": "Step by step",
      "kind": "procedural",
-     "needs": [],
+     "needs": [
+      "gen:aiint:5,-5,1"
+     ],
      "screens": [
       {
        "title": "The method",
@@ -67748,6 +67894,8 @@
        ],
        "math": [
         "Find the equation of the straight line through A(1, 5) and B(3, 4). Write it as y = mx + c and type the right-hand side (for example 2x − 3).",
+        "Rise: y₂ − y₁ = 4 − 5 = −1",
+        "Run: x₂ − x₁ = 3 − 1 = 2",
         "Slope m = (y₂ − y₁)/(x₂ − x₁) = −1/2 = −1/2",
         "Put A into y = mx + c: c = y₁ − m·x₁ = 11/2",
         "So y = −(1/2)x + 11/2"
@@ -67773,6 +67921,8 @@
        ],
        "math": [
         "Find the equation of the straight line through A(−1, −2) and B(2, 6). Write it as y = mx + c and type the right-hand side (for example 2x − 3).",
+        "Rise: y₂ − y₁ = 6 − (−2) = 8",
+        "Run: x₂ − x₁ = 2 − (−1) = 3",
         "Slope m = (y₂ − y₁)/(x₂ − x₁) = 8/3 = 8/3",
         "Put A into y = mx + c: c = y₁ − m·x₁ = 2/3",
         "So y = (8/3)x + 2/3"
@@ -67860,7 +68010,9 @@
     "gen:asline:-6,-4,-4,5",
     "gen:asperpd:2,-2,3,-4,-4:mc"
    ],
-   "probes": [],
+   "probes": [
+    "gen:aiint:5,-5,1"
+   ],
    "pool": {
     "family": "asline",
     "version": "1.0.0"
@@ -71471,6 +71623,14 @@
      "math": [
       "For the grouped frequency distribution in the table, take the assumed mean A as the mid-point of the middle class and use the mid-points x of the classes. With d = x − A, find Σfd².",
       "A = 12.5, h = 5: u = −2, −1, 0, 1, 2",
+      "Class 1: x − A = 2.5 − 12.5 = −10",
+      "Class 1: u = −10 ÷ 5 = −2",
+      "Class 2: x − A = 7.5 − 12.5 = −5",
+      "Class 2: u = −5 ÷ 5 = −1",
+      "Class 4: x − A = 17.5 − 12.5 = 5",
+      "Class 4: u = 5 ÷ 5 = 1",
+      "Class 5: x − A = 22.5 − 12.5 = 10",
+      "Class 5: u = 10 ÷ 5 = 2",
       "Σfu = 1, Σfu² = 83"
      ]
     }

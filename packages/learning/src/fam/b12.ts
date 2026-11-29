@@ -9,7 +9,7 @@
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { laObject } from "../typed-contract.ts";
 import { fmt, gcd, near, sup } from "../family-kit";
-import { evaluate, parse } from "../answer-types";
+import { evaluate, parse, sameAnswer, type AnswerType } from "../answer-types";
 
 const POLY = "MATH.algebra.polynomials";
 const FT = "MATH.algebra.factor-theorem";
@@ -124,6 +124,234 @@ const st = (id: string, op: string, competency: string, inputs: (number | string
 const eq2 = (a: number, b: number, c: number) => `${lin([[a, "x"], [b, "y"]])} = ${N(c)}`;
 const eq3 = (r: number[], c: number) => `${lin([[r[0], "x"], [r[1], "y"], [r[2], "z"]])} = ${N(c)}`;
 const deg = (d: number) => `${d}°`;
+
+// ---------------------------------------------------------------- arith-ops@1
+/**
+ * arith-ops@1: the signed arithmetic inside a method, one step per operation (two numbers in, one number out), so
+ * recovery can see it: operationTagged adds `uses: integer-multiply` to a product or quotient with a negative number and
+ * `uses: integer-add` to a sum or difference with one. A family writes its working once as a function of a Calc; run
+ * with a slip, the same working gives the answer of a learner who makes that slip at every operation where it bites
+ * (operation by operation, never the size of the right answer).
+ *   sign:   a product or quotient of a positive and a negative number is made positive ((−3) × 4 = 12)
+ *   subneg: taking away a negative number is done as taking away a positive one (5 − (−3) = 2)
+ */
+type Slip = "sign" | "subneg";
+interface Calc {
+  mul(id: string, a: number, b: number): number;
+  div(id: string, a: number, b: number): number;
+  add(id: string, a: number, b: number): number;
+  sub(id: string, a: number, b: number): number;
+  steps: Step[];
+  /** the operations the slip changed, in order: [op, a, b] */
+  hit: [string, number, number][];
+}
+function calc(competency: string, slip?: Slip): Calc {
+  const steps: Step[] = [];
+  const hit: [string, number, number][] = [];
+  // −0 (from (−1) × 0) is written and carried as 0
+  const rec = (id: string, op: string, a: number, b: number, v: number) => ((v = v === 0 ? 0 : v), steps.push(st(id, op, competency, [a, b], v)), v);
+  const signed = (op: string, a: number, b: number, v: number) => (slip === "sign" && v !== 0 && (a < 0) !== (b < 0) ? (hit.push([op, a, b]), -v) : v);
+  return {
+    steps,
+    hit,
+    // multiplying by 1 or −1 is copying (with or without the sign), not a times fact: the slip is not applied there
+    mul: (id, a, b) => rec(id, "multiply", a, b, Math.abs(a) === 1 || Math.abs(b) === 1 ? a * b : signed("multiply", a, b, a * b)),
+    div: (id, a, b) => rec(id, "divide", a, b, signed("divide", a, b, a / b)),
+    add: (id, a, b) => rec(id, "add", a, b, a + b),
+    sub: (id, a, b) => rec(id, "subtract", a, b, slip === "subneg" && b < 0 ? (hit.push(["subtract", a, b]), a + b) : a - b),
+  };
+}
+/** arith-ops@1: the first multiplication the sign slip changed that an integer-multiplication question can ask. */
+const signProbe = (c: Calc): string | undefined => {
+  const m = c.hit.find(([op, a, b]) => op === "multiply" && Number.isInteger(a) && Number.isInteger(b) && Math.abs(a) >= 2 && Math.abs(b) >= 2 && Math.abs(a) <= 15 && Math.abs(b) <= 15);
+  return m ? `gen:ajimul:${m[1]},${m[2]}` : undefined;
+};
+/** arith-ops@1: the first subtraction of a negative number that an integer-addition question can ask. */
+const subProbe = (c: Calc): string | undefined => {
+  const m = c.hit.find(([op, a, b]) => op === "subtract" && Number.isInteger(a) && Number.isInteger(b) && a !== 0 && Math.abs(a) <= 40 && Math.abs(b) <= 40);
+  return m ? `gen:aiint:${m[1]},${m[2]},1` : undefined;
+};
+const opSym: Record<string, string> = { multiply: "×", divide: "÷", add: "+", subtract: "−" };
+const pq = (v: number) => (v < 0 ? `(${Q(v)})` : Q(v));
+/**
+ * arith-ops@1: the sign-slip bug for a working: a hypothesis to check with an integer question (prerequisite), never a
+ * diagnosis on its own. Kept only when the slip changes the answer and predicts something no other explanation does.
+ */
+/**
+ * arith-ops@1: the multiple-choice form takes its wrong options from the bugs' predictions, in order, until it has three
+ * (families.ts mcOptions: a number within the answer's range, or a written answer different under its type's equality).
+ * A new explanation must not change a question already released (its options and its key letter), so it is added only
+ * where the family's own explanations already fill the three wrong options.
+ */
+function mcFull(own: Bug[], answer: Value, type: AnswerType, rg?: [number, number]): boolean {
+  const out: Value[] = [];
+  for (const b of own) {
+    const v = b.predict === null ? undefined : Array.isArray(b.predict) ? (typeof answer === "number" ? b.predict[0] : undefined) : b.predict;
+    if (typeof answer === "number") {
+      if (typeof v === "number" && Number.isFinite(v) && (!rg || (v >= rg[0] - 1e-12 && v <= rg[1] + 1e-12)) && !near(v, answer) && !out.some((o) => near(o as number, v))) out.push(v);
+    } else if (typeof v === "string" && !sameAnswer(type, v, answer as string) && !out.some((o) => o === v || sameAnswer(type, o as string, v))) out.push(v);
+  }
+  return out.length >= 3;
+}
+interface SlipOpts {
+  /** the family's answer type (for the options' equality) */
+  type: AnswerType;
+  /** other new explanations, whose predictions this one must not repeat */
+  also?: Bug[];
+  /** the family's answer range when it has one (fam/index.ts RANGES), which the options keep to */
+  rg?: [number, number];
+  /** false: no probe question (the skill it would probe is not a support of this family's competency) */
+  probe?: boolean;
+}
+function slipBug<T extends Value>(work: (c: Calc) => T | null, answer: T, own: Bug[], slip: Slip, { type, also = [], rg, probe = true }: SlipOpts): Bug[] {
+  // a written answer's prediction given as a one-item list is still matched against a typed answer, but the multiple-choice
+  // builder skips list predictions for written answers, so the released options stay as they are (sweep@1)
+  const listOnly = !mcFull(own, answer, type, rg);
+  if (listOnly && typeof answer !== "string") return [];
+  const others = [...own, ...also];
+  const c = calc("", slip);
+  let v: T | null;
+  try {
+    v = work(c);
+  } catch {
+    return [];
+  }
+  if (v === null || !c.hit.length || (typeof v === "number" && !Number.isFinite(v))) return [];
+  const same = (p: Value | null) => p !== null && JSON.stringify(p) === JSON.stringify(v);
+  if (JSON.stringify(v) === JSON.stringify(answer) || others.some((b) => same(b.predict))) return [];
+  const [op, a, b] = c.hit[0];
+  const right = op === "multiply" ? a * b : op === "divide" ? a / b : a - b;
+  const wrong = op === "subtract" ? a + b : -right;
+  const out: Bug[] = slip === "sign"
+    ? [{ id: "sign-rule", kind: "prerequisite", competency: IMUL, says: `A positive and a negative number gave a positive answer: ${Q(a)} ${opSym[op]} ${pq(b)} is ${Q(right)}, not ${Q(wrong)}. Different signs give a negative answer; the same signs give a positive one.`, predict: v, ...((p) => (p && probe ? { probe: p } : {}))(signProbe(c)) }]
+    : [{ id: "subtract-negative", kind: "prerequisite", competency: INTADD, says: `Taking away a negative number was done as taking away a positive one: ${Q(a)} − ${pq(b)} = ${Q(a)} + ${Q(-b)} = ${Q(right)}, not ${Q(wrong)}.`, predict: v, ...((p) => (p && probe ? { probe: p } : {}))(subProbe(c)) }];
+  return listOnly ? out.map((x) => ({ ...x, predict: [x.predict as Value] as Value })) : out;
+}
+/**
+ * arith-ops@1: a family whose solution includes per-operation steps explains them in one line each ("x₂ − x₁: 3 − (−2) =
+ * 5") and says why; its own method steps keep their explanations.
+ */
+function withOps(d: Def, labels: Record<string, [say: string, why: string]>): Def {
+  const why = d.stepWhy, explain = d.explain;
+  const at = (s: Step) => labels[s.id] ?? labels[s.id.replace(/\d+$/, "#")];
+  return {
+    ...d,
+    stepWhy: (s) => { const l = at(s); return l ? [l[1]] : why ? why(s) : null; },
+    explain: (s) => { const l = at(s); return l ? `${l[0]}: ${Q(Number(s.inputs[0]))} ${opSym[s.op]} ${pq(Number(s.inputs[1]))} = ${Q(Number(s.value))}` : explain(s); },
+  };
+}
+/** alsys: elimination, one operation at a time: make the x coefficients equal, subtract, divide, then substitute back. */
+function sysWork(c: Calc, [a1, b1, a2, b2, x, y]: number[]): { scaled: number[]; coef: number; rhs: number; x: number; y: number } | null {
+  const c1 = a1 * x + b1 * y, c2 = a2 * x + b2 * y;
+  const p1 = c.mul("y1-scaled", b1, a2), q1 = c.mul("c1-scaled", c1, a2);
+  const p2 = c.mul("y2-scaled", b2, a1), q2 = c.mul("c2-scaled", c2, a1);
+  const coef = c.sub("y-coefficient", p1, p2), rhs = c.sub("right-side", q1, q2);
+  if (coef === 0) return null;
+  const yy = c.div("y-value", rhs, coef);
+  const by = c.mul("y-term", b1, yy);
+  const rest = c.sub("x-term", c1, by);
+  return { scaled: [p1, q1, p2, q2], coef, rhs, y: yy, x: c.div("x-value", rest, a1) };
+}
+/** altria: x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂), one operation at a time (twice the signed area). */
+function shoeWork(c: Calc, [x1, y1, x2, y2, x3, y3]: number[]): number {
+  const d1 = c.sub("y2-y3", y2, y3), d2 = c.sub("y3-y1", y3, y1), d3 = c.sub("y1-y2", y1, y2);
+  const t1 = c.mul("x1-term", x1, d1), t2 = c.mul("x2-term", x2, d2), t3 = c.mul("x3-term", x3, d3);
+  return c.add("sum2", c.add("sum1", t1, t2), t3);
+}
+const SHOE_OPS: Record<string, [string, string]> = {
+  "y2-y3": ["y₂ − y₃", "Each x is multiplied by the difference of the other two y numbers, taken in turn. Taking away a negative number adds it."],
+  "y3-y1": ["y₃ − y₁", "The next difference goes round in the same order, with its sign."],
+  "y1-y2": ["y₁ − y₂", "The last difference completes the round, with its sign."],
+  "x1-term": ["x₁(y₂ − y₃)", "Multiply, keeping the sign: different signs give a negative product, the same signs a positive one."],
+  "x2-term": ["x₂(y₃ − y₁)", "Multiply, keeping the sign."],
+  "x3-term": ["x₃(y₁ − y₂)", "Multiply, keeping the sign."],
+  "sum#": ["Add the three products", "Add the products with their signs; the total is twice the area, perhaps with a minus sign."],
+};
+/** alcoll: k(x₂ − x₁) = x₂y₁ − x₁y₂ − x₃(y₁ − y₂), one operation at a time, then k. */
+function collWork(c: Calc, [x1, y1, x2, y2, x3]: number[]): number {
+  const dx = c.sub("x2-x1", x2, x1);
+  const r1 = c.sub("cross", c.mul("x2y1", x2, y1), c.mul("x1y2", x1, y2));
+  const m3 = c.mul("x3-term", x3, c.sub("y1-y2", y1, y2));
+  return c.div("k-value", c.sub("right-side", r1, m3), dx);
+}
+const COLL_OPS: Record<string, [string, string]> = {
+  "x2-x1": ["The number in front of k: x₂ − x₁", "The k terms of the area formula collect to (x₂ − x₁)k. Taking away a negative number adds it."],
+  "x2y1": ["x₂y₁", "The other terms move to the right side; work out each product with its sign."],
+  "x1y2": ["x₁y₂", "Different signs give a negative product, the same signs a positive one."],
+  "cross": ["x₂y₁ − x₁y₂", "Take the second product away from the first, with their signs."],
+  "y1-y2": ["y₁ − y₂", "The third point's x is multiplied by this difference."],
+  "x3-term": ["x₃(y₁ − y₂)", "Multiply, keeping the sign."],
+  "right-side": ["The right side", "Take x₃(y₁ − y₂) away, with its sign."],
+  "k-value": ["Divide to find k", "Divide by the number in front of k. Different signs give a negative answer."],
+};
+/** alrem: p(r) = a·r³ + b·r² + c·r + d, one product and one sum at a time (the powers are their own steps). */
+function remWork(c: Calc, [a, b, cc, d, r]: number[]): number {
+  const t3 = c.mul("cube-term", a, r ** 3), t2 = c.mul("square-term", b, r * r), t1 = c.mul("x-term", cc, r);
+  return c.add("add3", c.add("add2", c.add("add1", t3, t2), t1), d);
+}
+const REM_OPS: Record<string, [string, string]> = {
+  "cube-term": ["The x³ term: a × r³", "Multiply the coefficient by the power, keeping the sign: different signs give a negative product."],
+  "square-term": ["The x² term: b × r²", "Multiply the coefficient by the power, keeping the sign."],
+  "x-term": ["The x term: c × r", "Multiply the coefficient by r, keeping the sign."],
+  "add#": ["Add the next term", "Add the terms one by one with their signs; adding a negative number takes it away."],
+};
+/** alfack: the known terms at x = r, one operation at a time, then k from known + k = 0 (or known + kr = 0). */
+function fackWork(c: Calc, [m, a, b, cc, r]: number[]): number {
+  const t3 = c.mul("cube-term", a, r ** 3), t2 = c.mul("square-term", b, r * r);
+  const s = c.add("add1", t3, t2);
+  const known = m === 0 ? c.add("add2", s, c.mul("x-term", cc, r)) : c.add("add2", s, cc);
+  const moved = c.sub("move", 0, known);
+  return m === 0 ? moved : c.div("k-value", moved, r);
+}
+const FACK_OPS: Record<string, [string, string]> = {
+  "cube-term": ["The x³ term at x = r: a × r³", "Multiply the coefficient by the power, keeping the sign: different signs give a negative product."],
+  "square-term": ["The x² term: b × r²", "Multiply the coefficient by the power, keeping the sign."],
+  "x-term": ["The x term: c × r", "Multiply the coefficient by r, keeping the sign."],
+  "add#": ["Add the known terms", "Add with their signs; adding a negative number takes it away."],
+  "move": ["Take the known part to the other side", "The known part and the k part add to 0, so the k part is 0 minus the known part: its sign changes."],
+  "k-value": ["Divide by r to find k", "Divide by the number in front of k, keeping the sign."],
+};
+/** almid: kind 0 (x₁ + x₂) ÷ 2 for each coordinate; kind 1 2 × M − A for each coordinate. */
+function midWork(c: Calc, [kind, x1, y1, x2, y2]: number[]): [number, number] {
+  return kind === 0
+    ? [c.div("x-half", c.add("x-sum", x1, x2), 2), c.div("y-half", c.add("y-sum", y1, y2), 2)]
+    : [c.sub("x-end", c.mul("x-twice", 2, x2), x1), c.sub("y-end", c.mul("y-twice", 2, y2), y1)];
+}
+const MID_OPS: Record<string, [string, string]> = {
+  "x-sum": ["Add the x numbers", "Add with their signs: adding a negative number takes it away."],
+  "x-half": ["Halve the sum", "Divide the sum by 2, keeping its sign."],
+  "y-sum": ["Add the y numbers", "Add with their signs: adding a negative number takes it away."],
+  "y-half": ["Halve the sum", "Divide the sum by 2, keeping its sign."],
+  "x-twice": ["Twice the midpoint's x", "Double the midpoint's number, keeping its sign."],
+  "x-end": ["Take away A's x", "Take A's number away, with its sign: taking away a negative number adds it."],
+  "y-twice": ["Twice the midpoint's y", "Double the midpoint's number, keeping its sign."],
+  "y-end": ["Take away A's y", "Take A's number away, with its sign: taking away a negative number adds it."],
+};
+const DISK_OPS: Record<string, [string, string]> = {
+  "b-squared": ["b²", "Square b by multiplying it by itself: two negatives give a positive, so b² is never negative."],
+  "four-times": ["4 times the other coefficient", "The discriminant takes away 4 × a × c; multiply 4 by the known coefficient, keeping its sign."],
+  "k-value": ["Divide to find k", "b² − (that number) × k = 0, so k is b² divided by it. Different signs give a negative answer."],
+};
+const SYM_OPS: Record<string, [string, string]> = {
+  "sum-value": ["α + β = −b ÷ a", "Change the sign of b, then divide by a, keeping the sign."],
+  "product-value": ["αβ = c ÷ a", "Divide c by a, keeping the sign: different signs give a negative answer."],
+  "sum-squared": ["(α + β)²", "Multiply the sum by itself: two negatives give a positive."],
+  "twice-product": ["2αβ", "Double the product, keeping its sign."],
+  "squares-sum": ["α² + β² = (α + β)² − 2αβ", "Take 2αβ away with its sign: taking away a negative number adds it."],
+  "ratio": ["Divide", "Divide, keeping the sign: different signs give a negative answer, the same signs a positive one."],
+};
+const SYS_OPS: Record<string, [string, string]> = {
+  "y1-scaled": ["First equation × the second x coefficient, y term", "Multiply every term of the first equation by the same number, with its sign."],
+  "c1-scaled": ["First equation × the second x coefficient, right side", "The right side is multiplied by the same number, so the equation stays true."],
+  "y2-scaled": ["Second equation × the first x coefficient, y term", "Multiply every term of the second equation by the first equation's x coefficient, with its sign."],
+  "c2-scaled": ["Second equation × the first x coefficient, right side", "The right side is multiplied by the same number."],
+  "y-coefficient": ["Subtract the y terms", "Subtracting the equations takes away the x terms; take the y numbers away with their signs (taking away a negative adds)."],
+  "right-side": ["Subtract the right sides", "Do the same subtraction to the right sides, with their signs."],
+  "y-value": ["Divide to find y", "Divide the right side by the number in front of y. Different signs give a negative answer, the same signs a positive one."],
+  "y-term": ["Put y back: the y term of the first equation", "Multiply the y coefficient by the value of y, keeping the sign."],
+  "x-term": ["Take the y term to the other side", "What is left for the x term is the right side minus the y term."],
+  "x-value": ["Divide to find x", "Divide by the number in front of x, keeping the sign."],
+};
 
 // ---------------------------------------------------------------- geometry helpers (independent numerical checks)
 type P2 = [number, number];
@@ -372,17 +600,23 @@ export const B12: Def[] = [
         st("zero", "solve", LIN, [r], r),
         st("cube", "evaluate", EXP, [r, 3], r ** 3),
         st("square", "evaluate", EXP, [r, 2], r ** 2),
+        // arith-ops@1: each coefficient times its power, and each sum, is its own step
+        ...((k) => (remWork(k, [a, b, c, d, r]), k.steps))(calc(FT)),
         st("substitute", "evaluate", FT, [a, b, c, d, r], a * r ** 3 + b * r * r + c * r + d),
       ],
       answer: a * r ** 3 + b * r * r + c * r + d,
     }),
     // independent: synthetic division (Horner's scheme), whose last number is the remainder
     validate: ([a, b, c, d, r], v) => v === horner([a, b, c, d], r),
-    bugs: ([a, b, c, d, r]) => [
-      B("sign-of-r", "procedural", FT, `p(${N(-r)}) was found; the remainder on dividing by x ${r < 0 ? "+" : "−"} ${Math.abs(r)} is p(${N(r)}), the value that makes the divisor zero.`, horner([a, b, c, d], -r)),
-      B("constant-term", "conceptual", FT, "The constant term was taken as the remainder; that is only the value of p(0).", d),
-      B("cube-of-negative", "prerequisite", EXP, `(${N(r)})³ was taken as positive; a negative number cubed stays negative.`, r < 0 ? a * -(r ** 3) + b * r * r + c * r + d : null),
-    ].filter((x) => x.predict !== null),
+    bugs: ([a, b, c, d, r]) => {
+      const own = [
+        B("sign-of-r", "procedural", FT, `p(${N(-r)}) was found; the remainder on dividing by x ${r < 0 ? "+" : "−"} ${Math.abs(r)} is p(${N(r)}), the value that makes the divisor zero.`, horner([a, b, c, d], -r)),
+        B("constant-term", "conceptual", FT, "The constant term was taken as the remainder; that is only the value of p(0).", d),
+        B("cube-of-negative", "prerequisite", EXP, `(${N(r)})³ was taken as positive; a negative number cubed stays negative.`, r < 0 ? a * -(r ** 3) + b * r * r + c * r + d : null),
+      ].filter((x) => x.predict !== null);
+      // arith-ops@1: the sign rule slipped in each coefficient × power (the powers themselves are cube-of-negative)
+      return [...own, ...slipBug((k) => remWork(k, [a, b, c, d, r]), horner([a, b, c, d], r), own, "sign", { type: "integer" })];
+    },
     variants: () => [],
     stepWhy: (s) => {
       const w: Record<string, string[]> = { "zero": ["The remainder theorem says dividing by x − a leaves p(a), so we find the a that makes the divisor zero."], "cube": ["To find p(a), each power of a is worked out first."], "square": ["To find p(a), each power of a is worked out first."], "substitute": ["Putting a into the polynomial gives the remainder, without doing the division."] };
@@ -420,7 +654,13 @@ export const B12: Def[] = [
     solve: ([m, a, b, c, r]) => {
       const known = m === 0 ? a * r ** 3 + b * r * r + c * r : a * r ** 3 + b * r * r + c;
       const k = m === 0 ? -known : -known / r;
-      return { steps: [st("substitute", "evaluate", FT, [r], known), st("solve", "solve", LIN, [known, m === 0 ? 1 : r], k)], answer: k };
+      // arith-ops@1: each product and sum of the known part, then moving it across (and dividing by r), are their own steps
+      const ops = calc(FT);
+      fackWork(ops, [m, a, b, c, r]);
+      const known_ = ops.steps.filter((s) => s.id !== "move" && s.id !== "k-value"), last = ops.steps.filter((s) => s.id === "move" || s.id === "k-value");
+      // the plan comes first (x − r is a factor, so p(r) = 0), then its working: a first step that is a bare product or the
+      // known part could read as the answer (r = ±1)
+      return { steps: [st("plan", "state", FT, [r], `p(${r < 0 ? `−${-r}` : r}) = 0`), ...known_, st("substitute", "evaluate", FT, [r], known), ...last, st("solve", "solve", LIN, [known, m === 0 ? 1 : r], k)], answer: k };
     },
     // independent: put k back and divide by x − r synthetically; the remainder must be 0
     validate: ([m, a, b, c, r], v) => typeof v === "number" && horner(m === 0 ? [a, b, c, v] : [a, b, v, c], r) === 0,
@@ -431,17 +671,18 @@ export const B12: Def[] = [
         return Number.isInteger(k) ? k : null;
       };
       const k = kOf(r)!;
-      return [
+      const own = [
         B("sign-of-r", "procedural", FT, `x = ${N(-r)} was substituted; x ${r < 0 ? "+" : "−"} ${Math.abs(r)} is a factor when p(${N(r)}) = 0.`, kOf(-r)),
         B("sign-moving", "procedural", LIN, "The known part was moved to the other side without changing its sign; p(r) = 0 gives k = −(the rest).", k !== 0 ? -k : null),
       ].filter((x) => x.predict !== null);
+      return [...own, ...slipBug((ops) => fackWork(ops, [m, a, b, c, r]), k, own, "sign", { type: "integer" })];
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "substitute": ["If x − a is a factor, then p(a) must be 0, so we put a into the polynomial."], "solve": ["Setting the result equal to 0 gives an equation for k."] };
+      const w: Record<string, string[]> = { "plan": ["If x − a is a factor, then p(a) must be 0: put a into the polynomial and set the result to 0."], "substitute": ["If x − a is a factor, then p(a) must be 0, so we put a into the polynomial."], "solve": ["Setting the result equal to 0 gives an equation for k."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "substitute" ? `Put x = ${N(Number(s.inputs[0]))}: the known terms add up to ${N(Number(s.value))}` : `For a factor the remainder is 0: ${N(Number(s.inputs[0]))} + ${s.inputs[1] === 1 ? "k" : `${N(Number(s.inputs[1]))}k`} = 0, so k = ${N(Number(s.value))}`),
+    explain: (s) => (s.id === "plan" ? `x − ${Number(s.inputs[0]) < 0 ? `(${N(Number(s.inputs[0]))})` : s.inputs[0]} is a factor, so ${s.value}` : s.id === "substitute" ? `Put x = ${N(Number(s.inputs[0]))}: the known terms add up to ${N(Number(s.value))}` : `For a factor the remainder is 0: ${N(Number(s.inputs[0]))} + ${s.inputs[1] === 1 ? "k" : `${N(Number(s.inputs[1]))}k`} = 0, so k = ${N(Number(s.value))}`),
     domain: [[0, 1], [1, 3], [-6, 6], [-9, 9], [-3, 3]],
     cap: 300,
     difficulty: ([m, , , , r]) => (m === 0 && r > 0 ? 1 : m === 0 || r > 0 ? 2 : 3),
@@ -889,13 +1130,21 @@ export const B12: Def[] = [
       return b1 === 0 || b2 === 0 || a1 * b2 - a2 * b1 === 0 ? "Both equations must contain y and the lines must cross." : null;
     },
     prompt: ([a1, b1, a2, b2, x, y]) => `Solve the pair of equations ${eq2(a1, b1, a1 * x + b1 * y)} and ${eq2(a2, b2, a2 * x + b2 * y)}. Give the solution as (x, y).`,
-    solve: ([a1, b1, a2, b2, x, y]) => {
+    solve: (p) => {
+      const [a1, b1, a2, b2, x, y] = p;
       const c1 = a1 * x + b1 * y;
       const c2 = a2 * x + b2 * y;
+      // arith-ops@1: every product, difference and division of the elimination is its own step, beside the method steps
+      const c = calc(SYS);
+      sysWork(c, p);
+      const op = (ids: string[]) => c.steps.filter((s) => ids.includes(s.id));
       return {
         steps: [
+          ...op(["y1-scaled", "c1-scaled", "y2-scaled", "c2-scaled"]),
           st("scale", "multiply", LIN, [a2, a1], `${eq2(a1 * a2, b1 * a2, c1 * a2)} and ${eq2(a1 * a2, b2 * a1, c2 * a1)}`),
+          ...op(["y-coefficient", "right-side", "y-value"]),
           st("eliminate", "subtract", SYS, [b1 * a2 - b2 * a1, c1 * a2 - c2 * a1], y),
+          ...op(["y-term", "x-term", "x-value"]),
           st("back", "substitute", LIN, [a1, b1, c1, y], x),
         ],
         answer: tup(x, y),
@@ -911,10 +1160,16 @@ export const B12: Def[] = [
       const c2 = a2 * x + b2 * y;
       const den = a2 * b1 + a1 * b2;
       const yy = den !== 0 ? (a2 * c1 + a1 * c2) / den : null;
-      return [
+      const own = [
         B("swapped", "procedural", SYS, "The values were written in the wrong order; the pair is (x, y): x first.", x !== y ? tup(y, x) : null),
         B("added-to-eliminate", "procedural", SYS, "After making the x coefficients equal, the two equations were added and the x terms were then crossed out as if they had cancelled; x terms with the same sign cancel only when the equations are subtracted.", yy !== null && yy !== y && Number.isInteger(yy) && Number.isInteger((c1 - b1 * yy) / a1) ? tup((c1 - b1 * yy) / a1, yy) : null),
       ].filter((b) => b.predict !== null);
+      // arith-ops@1: the sign rule and taking away a negative, slipped at every operation of the elimination
+      const work = (c: Calc) => ((r) => (r ? tup(r.x, r.y) : null))(sysWork(c, [a1, b1, a2, b2, x, y]));
+      // no probe here: a probe would make integer arithmetic a graph support of simultaneous equations, which the steps' own
+      // uses tags already cover (a support would lengthen every recovery through linear systems)
+      const sign = slipBug(work, tup(x, y), own, "sign", { type: "tuple", probe: false });
+      return [...own, ...sign, ...slipBug(work, tup(x, y), own, "subneg", { type: "tuple", also: sign, probe: false })];
     },
     distractors: ([, , , , x, y]) => [tup(x + 1, y), tup(x, y + 1), tup(x - 1, y + 2), tup(-x, y)],
     variants: () => [],
@@ -1160,11 +1415,13 @@ export const B12: Def[] = [
       const P = c / a;
       const v = kind === 0 ? S * S - 2 * P : kind === 1 ? S / P : (S * S - 2 * P) / P;
       return {
-        steps: [
-          st("sum", "evaluate", ZER, [b, a], S),
-          st("product", "evaluate", ZER, [c, a], P),
-          st("combine", "evaluate", ZER, [kind, S, P], v),
-        ],
+        // arith-ops@1: the divisions, the square, 2αβ and the subtraction (taking away a negative product) are steps too
+        steps: ((k) => {
+          const sv = k.div("sum-value", -b, a), pv = k.div("product-value", c, a);
+          const sq = () => k.sub("squares-sum", k.mul("sum-squared", sv, sv), k.mul("twice-product", 2, pv));
+          if (kind === 0) sq(); else if (kind === 1) k.div("ratio", sv, pv); else k.div("ratio", sq(), pv);
+          return [k.steps[0], st("sum", "evaluate", ZER, [b, a], S), k.steps[1], st("product", "evaluate", ZER, [c, a], P), ...k.steps.slice(2), st("combine", "evaluate", ZER, [kind, S, P], v)];
+        })(calc(ZER)),
         answer: v,
       };
     },
@@ -1545,10 +1802,16 @@ export const B12: Def[] = [
     parse: none,
     reject: (p) => (!inR(p, [[0, 1], [-6, 6], [-6, 6], [-6, 6], [-6, 6]]) || (p[1] === p[3] && p[2] === p[4]) ? "Two different points with coordinates from −6 to 6." : null),
     prompt: ([kind, x1, y1, x2, y2]) => (kind === 0 ? `Find the midpoint of the segment joining A${tup(x1, y1)} and B${tup(x2, y2)}. Give it as (x, y).` : `M${tup(x2, y2)} is the midpoint of the segment AB, and A is ${tup(x1, y1)}. Find B. Give it as (x, y).`),
-    solve: ([kind, x1, y1, x2, y2]) =>
-      kind === 0
-        ? { steps: [st("x", "average", DI, [x1, x2], (x1 + x2) / 2), st("y", "average", DI, [y1, y2], (y1 + y2) / 2)], answer: tup((x1 + x2) / 2, (y1 + y2) / 2) }
-        : { steps: [st("bx", "solve", LIN, [x1, x2], 2 * x2 - x1), st("by", "solve", LIN, [y1, y2], 2 * y2 - y1)], answer: tup(2 * x2 - x1, 2 * y2 - y1) },
+    solve: (p) => {
+      const [kind, x1, y1, x2, y2] = p;
+      // arith-ops@1: the sum and halving (or doubling and taking away) of each coordinate are their own steps
+      const c = calc(DI);
+      midWork(c, p);
+      const [ox, oy] = [c.steps.slice(0, 2), c.steps.slice(2)];
+      return kind === 0
+        ? { steps: [...ox, st("x", "average", DI, [x1, x2], (x1 + x2) / 2), ...oy, st("y", "average", DI, [y1, y2], (y1 + y2) / 2)], answer: tup((x1 + x2) / 2, (y1 + y2) / 2) }
+        : { steps: [...ox, st("bx", "solve", LIN, [x1, x2], 2 * x2 - x1), ...oy, st("by", "solve", LIN, [y1, y2], 2 * y2 - y1)], answer: tup(2 * x2 - x1, 2 * y2 - y1) };
+    },
     // independent: kind 0: the answer is the same distance from A and B and on the line AB; kind 1: the midpoint of A
     // and the answer is M (the inverse operation)
     validate: ([kind, x1, y1, x2, y2], v) => {
@@ -1559,8 +1822,9 @@ export const B12: Def[] = [
       const db = (t[0] - x2) ** 2 + (t[1] - y2) ** 2;
       return close(da, db) && close((x2 - x1) * (t[1] - y1) - (y2 - y1) * (t[0] - x1), 0);
     },
-    bugs: ([kind, x1, y1, x2, y2]) =>
-      kind === 0
+    bugs: (p) => {
+      const [kind, x1, y1, x2, y2] = p;
+      const own = kind === 0
         ? [
             B("half-difference", "conceptual", DI, "Half the difference of the coordinates was found; that is how far to go, not where you land. The midpoint averages them: add and halve.", tup((x2 - x1) / 2, (y2 - y1) / 2)),
             B("no-halve", "procedural", DI, "The coordinates were added but not halved.", tup(x1 + x2, y1 + y2)),
@@ -1568,7 +1832,11 @@ export const B12: Def[] = [
         : [
             B("midpoint-of-given", "conceptual", DI, "The midpoint of A and M was found; M is the middle, so B is as far beyond M as A is before it.", tup((x1 + x2) / 2, (y1 + y2) / 2)),
             B("difference", "procedural", DI, "M − A was found; that is the step from A to M, which must be added to M once more: B = 2M − A.", tup(x2 - x1, y2 - y1)),
-          ],
+          ];
+      // arith-ops@1: for the missing end, 2M − A with a negative A taken away as a positive one (5 − (−3) as 2)
+      const answer = kind === 0 ? tup((x1 + x2) / 2, (y1 + y2) / 2) : tup(2 * x2 - x1, 2 * y2 - y1);
+      return kind === 0 ? own : [...own, ...slipBug((c) => tup(...midWork(c, p)), answer, own, "subneg", { type: "tuple" })];
+    },
     distractors: ([kind, x1, y1, x2, y2]) => (kind === 0 ? [tup((y1 + y2) / 2, (x1 + x2) / 2), tup((x1 + x2) / 2 + 1, (y1 + y2) / 2)] : [tup(2 * x2 + x1, 2 * y2 + y1), tup(2 * y2 - y1, 2 * x2 - x1), tup(2 * x2 - x1 + 1, 2 * y2 - y1)]),
     variants: () => [],
     stepWhy: (s) => {
@@ -1719,7 +1987,10 @@ export const B12: Def[] = [
     prompt: ([x1, y1, x2, y2, x3, y3]) => `Find the area of the triangle with vertices ${tup(x1, y1)}, ${tup(x2, y2)} and ${tup(x3, y3)}, in square units.`,
     solve: (p) => {
       const s = shoe(p);
-      return { steps: [st("sum", "evaluate", PA, p, s), st("half", "divide", TAREA, [s, 2], Math.abs(s) / 2)], answer: Math.abs(s) / 2 };
+      // arith-ops@1: the three differences, three products and two sums of the formula are their own steps
+      const c = calc(PA);
+      shoeWork(c, p);
+      return { steps: [...c.steps, st("sum", "evaluate", PA, p, s), st("half", "divide", TAREA, [s, 2], Math.abs(s) / 2)], answer: Math.abs(s) / 2 };
     },
     // independent: Pick's theorem: count lattice points inside and on the edges
     validate: ([x1, y1, x2, y2, x3, y3], v) => typeof v === "number" && close(v, pickArea([[x1, y1], [x2, y2], [x3, y3]])),
@@ -1727,11 +1998,16 @@ export const B12: Def[] = [
       const s = shoe(p);
       const [x1, y1, x2, y2, x3, y3] = p;
       const fwd = Math.abs(x1 * y2 + x2 * y3 + x3 * y1) / 2;
-      return [
+      const own = [
         B("no-half", "procedural", TAREA, "The ½ in front of the formula was left out.", Math.abs(s)),
         B("negative-area", "procedural", PA, "The result was left negative; an area is the absolute value: take away the minus sign.", s < 0 ? s / 2 : null),
         B("forward-only", "procedural", PA, "Only the products x₁y₂, x₂y₃, x₃y₁ were added; the products x₂y₁, x₃y₂, x₁y₃ must be taken away.", fwd !== Math.abs(s) / 2 ? fwd : null),
       ].filter((b) => b.predict !== null);
+      // arith-ops@1: the sign rule or taking away a negative, slipped at every operation of the formula
+      const work = (c: Calc) => ((t) => (t === 0 ? null : Math.abs(t) / 2))(shoeWork(c, p));
+      // an area is never negative (fam/index.ts RANGES: altria [0, ∞)), so a negative prediction is not an option
+      const sign = slipBug(work, Math.abs(s) / 2, own, "sign", { type: "fraction", rg: [0, Infinity] });
+      return [...own, ...sign, ...slipBug(work, Math.abs(s) / 2, own, "subneg", { type: "fraction", also: sign, rg: [0, Infinity] })];
     },
     variants: () => [],
     stepWhy: (s) => {
@@ -1767,16 +2043,25 @@ export const B12: Def[] = [
     solve: ([x1, y1, x2, y2, x3]) => {
       // ½[x1(y2 − k) + x2(k − y1) + x3(y1 − y2)] = 0 → k(x2 − x1) = x2y1 − x1y2 − x3(y1 − y2)
       const k = (x2 * y1 - x1 * y2 - x3 * (y1 - y2)) / (x2 - x1);
-      return { steps: [st("area-zero", "write", PA, [x1, y1, x2, y2, x3], `${N(x2 - x1)}k = ${N(x2 * y1 - x1 * y2 - x3 * (y1 - y2))}`), st("solve", "solve", LIN, [x2 * y1 - x1 * y2 - x3 * (y1 - y2), x2 - x1], k)], answer: k };
+      // arith-ops@1: every product, difference and the division are their own steps, around the method's two steps
+      const c = calc(PA);
+      collWork(c, [x1, y1, x2, y2, x3]);
+      const div = c.steps.pop()!;
+      return { steps: [...c.steps, st("area-zero", "write", PA, [x1, y1, x2, y2, x3], `${N(x2 - x1)}k = ${N(x2 * y1 - x1 * y2 - x3 * (y1 - y2))}`), div, st("solve", "solve", LIN, [x2 * y1 - x1 * y2 - x3 * (y1 - y2), x2 - x1], k)], answer: k };
     },
     // independent: the steps from the first point to the other two must be in the same direction (equal slopes)
     validate: ([x1, y1, x2, y2, x3], v) => typeof v === "number" && close((v - y1) * (x2 - x1), (y2 - y1) * (x3 - x1)),
     bugs: ([x1, y1, x2, y2, x3]) => {
       const m = (y2 - y1) / (x2 - x1);
-      return [
+      const own = [
         B("slope-upside-down", "conceptual", CART, "The slope was found as change in x ÷ change in y; it is change in y ÷ change in x.", y1 + ((x2 - x1) / (y2 - y1)) * (x3 - x1)),
         B("mixed-points", "procedural", PA, "The slope was used from one point but the steps counted from the other; measure both from the same point.", y1 + m * (x3 - x2)),
       ];
+      // arith-ops@1: sign slips inside the working, offered only where the options would not change (mcFull)
+      const k = (x2 * y1 - x1 * y2 - x3 * (y1 - y2)) / (x2 - x1);
+      const work = (c: Calc) => collWork(c, [x1, y1, x2, y2, x3]);
+      const sign = slipBug(work, k, own, "sign", { type: "fraction" });
+      return [...own, ...sign, ...slipBug(work, k, own, "subneg", { type: "fraction", also: sign })];
     },
     variants: () => [],
     stepWhy: (s) => {
@@ -2656,7 +2941,11 @@ export const B12: Def[] = [
     },
     solve: ([f, p, q]) => {
       const k = f === 0 ? 2 * Math.sqrt(p * q) : f === 1 ? (p * p) / (4 * q) : (q * q) / (4 * p);
-      return { steps: [st("disc", "write", ZER, [f, p, q], f === 0 ? `k² − 4 × ${p} × ${q} = 0` : f === 1 ? `${p * p} − 4 × k × ${par(q)} = 0` : `${q * q} − 4 × ${p} × k = 0`), st("solve", "solve", LIN, [f], k)], answer: k };
+      // arith-ops@1: when k is a or c, b² (a negative b squared), 4 times the other coefficient and the division are steps
+      const c = calc(ZER);
+      if (f !== 0) { const [b, o] = f === 1 ? [p, q] : [q, p]; const bb = c.mul("b-squared", b, b); c.div("k-value", bb, c.mul("four-times", 4, o)); }
+      const div = c.steps.splice(2);
+      return { steps: [...c.steps, st("disc", "write", ZER, [f, p, q], f === 0 ? `k² − 4 × ${p} × ${q} = 0` : f === 1 ? `${p * p} − 4 × k × ${par(q)} = 0` : `${q * q} − 4 × ${p} × k = 0`), ...div, st("solve", "solve", LIN, [f], k)], answer: k };
     },
     // independent: with this k the quadratic's value at its turning point x = −b/(2a) must be 0 (a repeated root)
     validate: ([f, p, q], v) => {
@@ -3972,3 +4261,7 @@ function sys3Eqs([k, x, y, z, kind, m]: number[]): [number[], number][] {
   const r3 = rows[0].map((v, i) => v + lam * rows[1][i]);
   return [[rows[0], c(rows[0])], [rows[1], c(rows[1])], [r3, c(r3) + (kind === 1 ? m + 1 : 0)]];
 }
+
+// arith-ops@1: the families whose solutions show every signed operation explain those steps in one line each
+const OPS: Record<string, Record<string, [string, string]>> = { alsys: SYS_OPS, altria: SHOE_OPS, aldisk: DISK_OPS, alsym: SYM_OPS, alcoll: COLL_OPS, alrem: REM_OPS, alfack: FACK_OPS, almid: MID_OPS };
+B12.splice(0, B12.length, ...B12.map((d) => (OPS[d.id] ? withOps(d, OPS[d.id]) : d)));

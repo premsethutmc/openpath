@@ -2328,10 +2328,17 @@ B07.push(
     prompt: ([mode, a, b]) => `Euclid's division algorithm finds the HCF of ${a} and ${b}: divide ${a} by ${b}, then divide ${b} by the remainder, and keep dividing the last divisor by the last remainder until a remainder is 0. ${mode === 0 ? "How many divisions are made altogether (counting the one with remainder 0)?" : "What is the remainder in the second division?"}`,
     solve: ([mode, a, b]) => {
       const S = euclidSteps(a, b);
-      const steps = S.map((s, i) => ({ id: `div${i + 1}`, op: "divide", competency: EUC, inputs: [s.a, s.b, s.q], value: s.r }));
+      // division-ops@1: each division's b × q (multi-digit multiplication, tagged by its numbers) and a − bq (the remainder) as
+      // their own steps, before the division they make up, so recovery can see the multiplication inside Euclid's algorithm
+      // (a quotient of 1 needs no multiplication: only the subtraction is shown)
+      const steps = S.flatMap((s, i) => [
+        ...(s.q === 1 ? [] : [{ id: `div${i + 1}-bq`, op: "multiply", competency: "MATH.number.multi-multiplication", inputs: [s.b, s.q], value: s.b * s.q }]),
+        { id: `div${i + 1}-r`, op: "subtract", competency: EUC, inputs: [s.a, s.b * s.q], value: s.r },
+        { id: `div${i + 1}`, op: "divide", competency: EUC, inputs: [s.a, s.b, s.q], value: s.r },
+      ]);
       const answer = mode === 0 ? S.length : S[1].r;
       const last = mode === 0 ? { id: "count", op: "count", competency: EUC, inputs: [S.length], value: answer } : { id: "second", op: "read", competency: EUC, inputs: [S[1].a, S[1].b], value: answer };
-      return { steps: [...(mode === 0 ? steps : steps.slice(0, 2)), last], answer };
+      return { steps: [...(mode === 0 ? steps : steps.slice(0, steps.findIndex((x) => x.id === "div2") + 1)), last], answer };
     },
     // independent: subtract the smaller number again and again (Euclid's subtraction form); each run of the same subtraction is one division
     validate: ([mode, a, b], v) => {
@@ -2357,10 +2364,14 @@ B07.push(
       return [ans + 1, ans + 2, ans - 1, mode === 1 ? S[2].r : ans + 3].filter((x) => x >= 0 && x !== ans);
     },
     variants: () => [],
-    stepWhy: (st) => (st.id === "count"
+    stepWhy: (st) => (st.id.endsWith("-bq")
+        ? ["The quotient is how many times the divisor fits. Multiply the divisor by it to see how much of the number that uses."]
+        : st.id.endsWith("-r")
+          ? ["What is left over is the remainder. It must be smaller than the divisor, or the divisor fits once more."]
+          : st.id === "count"
         ? ["Each division counts, including the last one where the remainder is 0, which shows the HCF has been reached."]
         : ["Euclid's way: the HCF of two numbers is the same as the HCF of the smaller one and the remainder. So we keep dividing until the remainder is 0."]),
-    explain: (st) => (st.id === "count" ? `${st.value} divisions altogether, counting the last one with remainder 0` : st.id === "second" ? `In the second division, ${st.inputs[0]} ÷ ${st.inputs[1]}, the remainder is ${st.value}` : `${st.inputs[0]} = ${st.inputs[1]} × ${st.inputs[2]} + ${st.value}`),
+    explain: (st) => (st.id.endsWith("-bq") ? `${st.inputs[0]} fits ${st.inputs[1]} times: ${st.inputs[0]} × ${st.inputs[1]} = ${st.value}` : st.id.endsWith("-r") ? `Left over: ${st.inputs[0]} − ${st.inputs[1]} = ${st.value}` : st.id === "count" ? `${st.value} divisions altogether, counting the last one with remainder 0` : st.id === "second" ? `In the second division, ${st.inputs[0]} ÷ ${st.inputs[1]}, the remainder is ${st.value}` : `${st.inputs[0]} = ${st.inputs[1]} × ${st.inputs[2]} + ${st.value}`),
     domain: [[0, 1], [21, 999], [20, 998]],
     keep: edOk,
     cap: 400,
