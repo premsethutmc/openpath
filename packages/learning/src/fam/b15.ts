@@ -3223,6 +3223,20 @@ function dkText([f, a, b]: number[], w = false) {
   return w ? `On a small moon, a stone thrown straight up has height h = ${b}t − kt² metres after t seconds, and the greatest height it reaches is exactly ${a} m. Find k. (A fraction is fine.)` : `Find the value of k (k ≠ 0) for which the quadratic equation kx² − ${b}x + ${a} = 0 has two equal real roots. (A fraction is fine.)`;
 }
 
+/** arith-ops@2 (aodk, aodkr): the products and the division inside the discriminant condition, one line each. */
+const DK_OPS_SAY: Record<string, string> = { "b-squared": "b²", "four-a": "4a", "four-ac": "4 times a times the number term", "k-value": "k = b² ÷ 4a", "k-top": "k = b² ÷ 4a, cut down: the top", "k-bottom": "the bottom", "end-point": "The end point: b² ÷ 4a" };
+const DK_OPS_WHY: Record<string, string[]> = {
+  "b-squared": ["b² is b times itself: two negatives give a positive, so b² is never negative."],
+  "four-a": ["The discriminant takes away 4 × a × c, so first multiply 4 by the x² coefficient."],
+  "four-ac": ["Then multiply by the number term: this is the 4ac that the discriminant takes away."],
+  "k-value": ["b² − 4ak = 0 means 4a times k is b², so k is b² divided by 4a."],
+  "k-top": ["k is b² over 4a; divide the top and the bottom by their common factor so the fraction is in lowest terms."],
+  "k-bottom": ["Divide the bottom by the same common factor, so the value of the fraction does not change."],
+  "end-point": ["b² − 4ak changes sign where 4ak = b², that is at k = b² ÷ 4a: this is the end point of the answer."],
+};
+const sgn15 = (v: number) => (v < 0 ? `(−${-v})` : String(v));
+const dkOpSay = (s: { id: string; op: string; inputs: unknown[]; value: unknown }) =>
+  `${DK_OPS_SAY[s.id]}: ${sgn15(Number(s.inputs[0]))} ${s.op === "divide" ? "÷" : "×"} ${sgn15(Number(s.inputs[1]))} = ${s.op === "divide" ? fr(Number(s.value)) : String(s.value)}`;
 /** [f, a, b]: f 0 ax² + bx + k real roots, 1 ax² + kx + b real roots (ab a square), 2 and 3 the same with no real roots. */
 const D_DKR: [number, number][] = [[0, 3], [1, 4], [-9, 60]];
 const dkrOk = (p: number[]) => {
@@ -5081,7 +5095,16 @@ const NEW15: Def[] = [
     solve: (p) => {
       const [f, a, b] = p;
       const cond = f === 0 ? `k² − ${4 * a * b} = 0` : f === 1 ? `${b * b} − ${4 * a}k = 0` : `${b * b} − ${4 * a}k = 0`;
-      return { steps: [{ id: "disc", op: "write", competency: DISC, inputs: [f], value: cond }, { id: "solve", op: "solve", competency: f === 0 ? QUAD : LIN, inputs: [cond], value: dkAns(p) }], answer: dkAns(p) };
+      // arith-ops@2: the products inside b² − 4ac, and k = b² ÷ 4a, are their own steps, after the condition is written
+      // (the condition first: a bare product first could read as the answer)
+      const mul = (id: string, x: number, y: number) => ({ id, op: "multiply", competency: DISC, inputs: [x, y], value: x * y });
+      const div = (id: string, x: number, y: number) => ({ id, op: "divide", competency: DISC, inputs: [x, y], value: x / y });
+      const g = gcd(b * b, 4 * a);
+      // k = b² ÷ 4a: a whole number, or a fraction cut down by the common factor of b² and 4a
+      const kv = (b * b) % (4 * a) === 0 || g === 1 ? [div("k-value", b * b, 4 * a)] : [div("k-top", b * b, g), div("k-bottom", 4 * a, g)];
+      const ops = f === 0 ? [mul("four-a", 4, a), mul("four-ac", 4 * a, b)] : [mul("b-squared", -b, -b), mul("four-a", 4, a), ...kv];
+      // the rule first (it is the plan, and it holds the 4 of 4ac), then the condition for this equation
+      return { steps: [{ id: "rule", op: "recall", competency: DISC, inputs: [], value: "b² − 4ac = 0" }, { id: "disc", op: "write", competency: DISC, inputs: [f], value: cond }, ...ops, { id: "solve", op: "solve", competency: f === 0 ? QUAD : LIN, inputs: [cond], value: dkAns(p) }], answer: dkAns(p) };
     },
     // independent: put k back: the quadratic must have a repeated root (it equals a constant times (x − root)², checked at three points)
     validate: ([f, a, b], v) => {
@@ -5109,10 +5132,12 @@ const NEW15: Def[] = [
     variants: ([f, a, b]) => [[f, a, b + 1], [(f + 1) % 3, a, b]].filter(dkOk),
     stepWhy: (s) =>
       ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+        "rule": ["The roots of ax² + bx + c = 0 involve √(b² − 4ac). They are equal exactly when that square root is 0."],
         "disc": ["The roots of ax² + bx + c = 0 involve √(b² − 4ac). They are equal exactly when that square root is 0, so set the discriminant to 0."],
         "solve": ["Solving that equation gives the values of k. Keep the one the question asks for."],
+        ...DK_OPS_WHY,
       }),
-    explain: (s) => (s.id === "disc" ? `Equal roots ⇔ the discriminant b² − 4ac is 0: ${s.value}` : `Solve: k = ${fr(Number(s.value))}`),
+    explain: (s) => (DK_OPS_SAY[s.id] ? dkOpSay(s) : s.id === "rule" ? `Equal roots: the discriminant ${s.value}` : s.id === "disc" ? `Equal roots ⇔ the discriminant b² − 4ac is 0: ${s.value}` : `Solve: k = ${fr(Number(s.value))}`),
     domain: D_DK,
     keep: dkOk,
     difficulty: ([f]) => (f === 0 ? 2 : f === 1 ? 1 : 2),
@@ -5143,7 +5168,10 @@ const NEW15: Def[] = [
       const cond = f % 2 === 0 ? `${b * b} − ${4 * a}k ${f < 2 ? "≥" : "<"} 0` : `k² − ${4 * a * b} ${f < 2 ? "≥" : "<"} 0`;
       // arith-ops@1: b² of a negative b is its own step (operationTagged records the integer multiplication it uses)
       const sq = f % 2 === 0 ? [{ id: "b-squared", op: "multiply", competency: DISC, inputs: [b, b], value: b * b }] : [];
-      return { steps: [...sq, { id: "disc", op: "write", competency: DISC, inputs: [f], value: cond }, { id: "solve", op: "solve", competency: f % 2 === 0 ? INEQ : NLI, inputs: [cond], value: dkrAns(p) }], answer: dkrAns(p) };
+      // arith-ops@2: 4a (and 4ab), and the end point b² ÷ 4a, are their own steps too
+      const four = [{ id: "four-a", op: "multiply", competency: DISC, inputs: [4, a], value: 4 * a }, ...(f % 2 === 1 ? [{ id: "four-ac", op: "multiply", competency: DISC, inputs: [4 * a, b], value: 4 * a * b }] : [])];
+      const end = f % 2 === 0 ? [{ id: "end-point", op: "divide", competency: DISC, inputs: [b * b, 4 * a], value: (b * b) / (4 * a) }] : [];
+      return { steps: [...sq, ...four, { id: "disc", op: "write", competency: DISC, inputs: [f], value: cond }, ...end, { id: "solve", op: "solve", competency: f % 2 === 0 ? INEQ : NLI, inputs: [cond], value: dkrAns(p) }], answer: dkrAns(p) };
     },
     // independent: test every k = j/120 in [−30, 30]: does the quadratic with that k have real roots? (sign of b² − 4ac in whole numbers)
     validate: ([f, a, b], v) =>
@@ -5171,8 +5199,9 @@ const NEW15: Def[] = [
         "b-squared": ["b² is b times itself: two negatives give a positive, so b² is never negative."],
         "disc": ["The roots involve √(b² − 4ac). They are real when that number is not negative, and not real when it is negative."],
         "solve": ["Solve the inequality for k."],
+        ...DK_OPS_WHY,
       }),
-    explain: (s) => (s.id === "b-squared" ? `b² = ${Number(s.inputs[0]) < 0 ? `(−${-Number(s.inputs[0])})` : s.inputs[0]} × ${Number(s.inputs[1]) < 0 ? `(−${-Number(s.inputs[1])})` : s.inputs[1]} = ${s.value}` : s.id === "disc" ? `${s.inputs[0] === 0 || s.inputs[0] === 1 ? "Real roots" : "No real roots"} ⇔ ${s.value}` : `Solve for k: ${s.value}`),
+    explain: (s) => (s.id !== "b-squared" && DK_OPS_SAY[s.id] ? dkOpSay(s) : s.id === "b-squared" ? `b² = ${Number(s.inputs[0]) < 0 ? `(−${-Number(s.inputs[0])})` : s.inputs[0]} × ${Number(s.inputs[1]) < 0 ? `(−${-Number(s.inputs[1])})` : s.inputs[1]} = ${s.value}` : s.id === "disc" ? `${s.inputs[0] === 0 || s.inputs[0] === 1 ? "Real roots" : "No real roots"} ⇔ ${s.value}` : `Solve for k: ${s.value}`),
     domain: D_DKR,
     keep: dkrOk,
     difficulty: ([f]) => (f === 0 ? 1 : f === 2 ? 2 : 3),

@@ -294,6 +294,8 @@ const REM_OPS: Record<string, [string, string]> = {
   "square-term": ["The x² term: b × r²", "Multiply the coefficient by the power, keeping the sign."],
   "x-term": ["The x term: c × r", "Multiply the coefficient by r, keeping the sign."],
   "add#": ["Add the next term", "Add the terms one by one with their signs; adding a negative number takes it away."],
+  "power1": ["r² = r × r", "Square r by multiplying it by itself: two negatives give a positive."],
+  "power2": ["r³ = r² × r", "Multiply once more by r, keeping the sign: a negative number cubed stays negative."],
 };
 /** alfack: the known terms at x = r, one operation at a time, then k from known + k = 0 (or known + kr = 0). */
 function fackWork(c: Calc, [m, a, b, cc, r]: number[]): number {
@@ -351,6 +353,188 @@ const SYS_OPS: Record<string, [string, string]> = {
   "y-term": ["Put y back: the y term of the first equation", "Multiply the y coefficient by the value of y, keeping the sign."],
   "x-term": ["Take the y term to the other side", "What is left for the x term is the right side minus the y term."],
   "x-value": ["Divide to find x", "Divide by the number in front of x, keeping the sign."],
+};
+/** arith-ops@2: (x + p)(x + q) = x² + (p + q)x + pq: the two numbers of a factorisation, checked by their product and sum. */
+function pairWork(c: Calc, k: string, p: number, q: number): void {
+  c.mul(`pair-product${k}`, p, q);
+  c.add(`pair-sum${k}`, p, q);
+}
+const PAIR_OPS: Record<string, [string, string]> = {
+  "pair-product#": ["Check the number term: the two numbers multiplied", "In (x + p)(x + q) the number term is p × q, so the numbers in the brackets must multiply to it, with their signs."],
+  "pair-sum#": ["Check the x term: the two numbers added", "The x term of (x + p)(x + q) is (p + q)x, so the two numbers must add to its coefficient; adding a negative number takes away."],
+};
+/** arith-ops@2: (x + a)(x + b)(x + c): the number term a × b × c and the x² coefficient a + b + c, as steps. */
+function tripleWork(c: Calc, k: string, a: number, b: number, d: number): void {
+  c.add(`x2-coefficient${k}`, c.add(`two-sum${k}`, a, b), d);
+  c.mul(`number-term${k}`, c.mul(`two-product${k}`, a, b), d);
+}
+const TRIPLE_OPS: Record<string, [string, string]> = {
+  "two-sum#": ["Add the numbers of the first two brackets", "In (x + a)(x + b)(x + c) the x² coefficient is a + b + c; add with the signs, two at a time."],
+  "x2-coefficient#": ["Check the x² term: add the third number", "The sum of all three numbers must be the x² coefficient of the cubic."],
+  "two-product#": ["Multiply the numbers of the first two brackets", "The number term of (x + a)(x + b)(x + c) is a × b × c; multiply two at a time, keeping the sign."],
+  "number-term#": ["Check the number term: times the third number", "The product of all three numbers must be the number term of the cubic. Different signs give a negative product."],
+};
+/** arith-ops@2: synthetic division of the coefficients P by x − r: multiply by r, add the next coefficient. */
+function synthWork(c: Calc, P: number[], r: number): number[] {
+  const out = [P[0]];
+  for (let i = 1; i < P.length; i++) out.push(c.add(`add${i}`, P[i], c.mul(`times${i}`, r, out[i - 1])));
+  return out;
+}
+const SYNTH_OPS: Record<string, [string, string]> = {
+  "times#": ["Multiply the last number by r", "In synthetic division each number of the bottom row is multiplied by r (the number that makes the divisor zero), keeping the sign."],
+  "add#": ["Add the next coefficient", "Add the product to the next coefficient, with their signs: adding a negative number takes away."],
+};
+/** arith-ops@2: (x + a) × C, coefficient by coefficient: each coefficient of C plus a times the one before it. */
+function linTimesWork(c: Calc, a: number, C: number[]): number[] {
+  const out = [C[0]];
+  for (let i = 1; i < C.length; i++) out.push(c.add(`row-add${i}`, C[i], c.mul(`row-times${i}`, a, C[i - 1])));
+  out.push(c.mul(`row-times${C.length}`, a, C[C.length - 1]));
+  return out;
+}
+const LINTIMES_OPS: Record<string, [string, string]> = {
+  "row-times#": ["a times the coefficient one power up", "Multiplying by x + a: x moves every term one power up, and a multiplies every coefficient, keeping the sign."],
+  "row-add#": ["Add the two terms of the same power", "Terms with the same power of x are added, with their signs."],
+};
+/** alpmul: (ax + b)(cx² + dx + e): every product, then the like terms added. */
+function pmulWork(c: Calc, [a, b, cc, d, e]: number[]): string {
+  const ac = c.mul("ax-c", a, cc), ad = c.mul("ax-d", a, d), ae = c.mul("ax-e", a, e);
+  const bc = c.mul("b-c", b, cc), bd = c.mul("b-d", b, d), be = c.mul("b-e", b, e);
+  return tup(ac, c.add("x2-terms", ad, bc), c.add("x-terms", ae, bd), be);
+}
+const PMUL_OPS: Record<string, [string, string]> = {
+  "ax-c": ["ax times the x² coefficient", "The first term of the first bracket multiplies each term of the second; multiply the coefficients, keeping the sign."],
+  "ax-d": ["ax times the x coefficient", "Multiply the coefficients, keeping the sign: different signs give a negative product."],
+  "ax-e": ["ax times the number term", "Multiply the coefficients, keeping the sign: different signs give a negative product."],
+  "b-c": ["b times the x² coefficient", "The second term of the first bracket multiplies each term of the second too, with its sign."],
+  "b-d": ["b times the x coefficient", "Multiply, keeping the sign: the same signs give a positive product, different signs a negative one."],
+  "b-e": ["b times the number term", "Multiply, keeping the sign: the same signs give a positive product, different signs a negative one."],
+  "x2-terms": ["Add the two x² terms", "Like terms are added with their signs; adding a negative number takes away."],
+  "x-terms": ["Add the two x terms", "Like terms are added with their signs; adding a negative number takes away."],
+};
+/** alldiv: the long division, one product and one subtraction at a time (the divisions by A stay the method's steps). */
+function ldivWork(c: Calc, pp: number[]): string {
+  const [k, A, Bv] = pp;
+  const P = divDividend(pp);
+  if (k === 0) {
+    const p = c.div("first-q", P[0], A);
+    const q = c.div("second-q", c.sub("left2", P[1], c.mul("times2", Bv, p)), A);
+    const s = c.div("third-q", c.sub("left3", P[2], c.mul("times3", Bv, q)), A);
+    return tup(p, q, s, c.sub("left4", P[3], c.mul("times4", Bv, s)));
+  }
+  const p = P[0];
+  const q = c.sub("left2", P[1], c.mul("a-times-p", A, p));
+  const t = c.sub("left3a", P[2], c.mul("b-times-p", Bv, p));
+  return tup(p, q, c.sub("left3", t, c.mul("a-times-q", A, q)), c.sub("left4", P[3], c.mul("b-times-q", Bv, q)));
+}
+const LDIV_OPS: Record<string, [string, string]> = {
+  "times#": ["B times the quotient term just found", "The divisor times the new quotient term is taken away; its number part is B times that term, with the sign."],
+  "a-times-p": ["A times the first quotient term", "Multiply the divisor by the new quotient term; its x term gives A times it, with the sign."],
+  "b-times-p": ["B times the first quotient term", "The divisor's number term B multiplies the quotient term too, with the sign."],
+  "a-times-q": ["A times the second quotient term", "Multiply the divisor by the next quotient term, keeping the sign."],
+  "b-times-q": ["B times the second quotient term", "The number term of the divisor times the quotient term, keeping the sign."],
+  "left#": ["Take it away from the coefficient above", "Subtract to see what is left; taking away a negative number adds."],
+  "left3a": ["Take it away from the coefficient above", "Subtract to see what is left; taking away a negative number adds."],
+};
+/** alpdiv: synthetic division by x − r (the dividend's coefficients from the prompt). */
+const pdivWork = (c: Calc, [a, r, q, s, R]: number[]): string => ((o) => pl(o.slice(0, 3)))(synthWork(c, cubicOf(a, r, q, s, R), r));
+/** alpsq: the root's x term and number term, each from one division by twice the term before. */
+function psqWork(c: Calc, [a, b, cc]: number[]): string {
+  const bb = c.div("x-coefficient", 2 * a * b, c.mul("twice-first", 2, a));
+  // 2bc is the x coefficient of the square, as the question shows it
+  return pl([a, bb, c.div("number-term", 2 * b * cc, c.mul("twice-x", 2, bb))]);
+}
+const PSQ_OPS: Record<string, [string, string]> = {
+  "twice-first": ["Twice the first coefficient", "The x³ term of the square is 2 × (first term) × (x term), so we divide by twice the first coefficient."],
+  "x-coefficient": ["The x term's coefficient", "Divide the x³ coefficient by it, keeping the sign: different signs give a negative answer."],
+  "twice-x": ["Twice the x coefficient", "The x term of the square is 2 × (x term) × (number term), so we divide by twice the x coefficient, with its sign."],
+  "number-term": ["The number term", "Divide the x coefficient of the square by it, keeping the sign: the same signs give a positive answer."],
+};
+/** alcompx: a(cx + d) + b = acx + (ad + b). */
+const compxWork = (c: Calc, [a, b, cc, d]: number[]): string => pl([c.mul("x-term", a, cc), c.add("number-term", c.mul("a-times-d", a, d), b)]);
+const COMPX_OPS: Record<string, [string, string]> = {
+  "x-term": ["The x term: a × c", "The whole of g(x) is multiplied by a; multiply the x coefficient, keeping the sign."],
+  "a-times-d": ["a times g's number term", "The number term of g(x) is multiplied by a too, keeping the sign: different signs give a negative product."],
+  "number-term": ["Add f's own number", "Then f adds its own number b; add with the signs, so adding a negative number takes away."],
+};
+/** aladd: each power's coefficients added (op 0) or taken away (op 1); a power with a 0 in it is copied, not a step. */
+function addWork(c: Calc, op: number, P: number[], Qp: number[]): string {
+  const ids = ["x3-terms", "x2-terms", "x-terms", "numbers"];
+  return tup(...P.map((p, i) => (p === 0 || Qp[i] === 0 ? (op ? p - Qp[i] : p + Qp[i]) : op ? c.sub(ids[i], p, Qp[i]) : c.add(ids[i], p, Qp[i]))));
+}
+const ADD_OPS: Record<string, [string, string]> = {
+  "x3-terms": ["The x³ coefficients", "Only like terms combine: the x³ coefficients are worked out together, with their signs."],
+  "x2-terms": ["The x² coefficients", "Then the x² terms, with their signs; taking away a negative number adds."],
+  "x-terms": ["The x coefficients", "Then the x terms, with their signs; adding a negative number takes away."],
+  "numbers": ["The number terms", "Last the numbers without x, with their signs."],
+};
+const MONO_OPS: Record<string, [string, string]> = {
+  "x2-coefficient": ["The x² coefficient", "Every term is divided by the monomial: divide its coefficient by k."],
+  "x-coefficient": ["The x coefficient", "Divide by k, keeping the sign: a negative divided by a positive is negative."],
+  "number-term": ["The number term", "Divide by k, keeping the sign: a negative divided by a positive is negative."],
+};
+/** alldiv: the sign rule and taking away a negative, slipped through the long division (no probe: not a graph support). */
+function ldivSlips(pp: number[], own: Bug[]): Bug[] {
+  const [, , , p, q, s, R] = pp;
+  const sign = slipBug((c) => ldivWork(c, pp), tup(p, q, s, R), own, "sign", { type: "tuple", probe: false });
+  return [...sign, ...slipBug((c) => ldivWork(c, pp), tup(p, q, s, R), own, "subneg", { type: "tuple", also: sign, probe: false })];
+}
+/** alsplit: the two parts of bx checked, then the common factor taken out of each pair (kind 1). */
+function splitWork(c: Calc, [k, m, p, n, q]: number[]): void {
+  c.mul("split-product", m * q, n * p);
+  c.add("split-sum", m * q, n * p);
+  if (k === 1) {
+    c.div("first-pair-x", m * n, m);
+    c.div("first-pair-number", m * q, m);
+    c.div("second-pair-x", n * p, p);
+    c.div("second-pair-number", p * q, p);
+  }
+}
+const SPLIT_OPS: Record<string, [string, string]> = {
+  "split-product": ["Check: the two parts multiplied", "The two parts of the middle term must multiply to a × c, with their signs."],
+  "split-sum": ["Check: the two parts added", "They must also add to the x coefficient b; adding a negative number takes away."],
+  "first-pair-x": ["First pair, common factor taken out: the x coefficient left", "Taking the common factor (a number times x) out of the first pair divides each of its terms by it."],
+  "first-pair-number": ["First pair: the number left in the bracket", "Divide the second coefficient by the same number, keeping the sign."],
+  "second-pair-x": ["Second pair, common factor taken out: the x coefficient left", "Taking the common number out of the second pair divides each term by it, keeping the sign."],
+  "second-pair-number": ["Second pair: the number left in the bracket", "Divide by the same number, keeping the sign: both pairs must leave the same bracket."],
+};
+/** alrop kinds 2 and 3: c(x + b) ± d(x + a), the numerator's coefficients one operation at a time. */
+function ropWork(c: Calc, [k, a, b, cc, d]: number[]): string {
+  const cb = c.mul("c-times-b", cc, b), da = c.mul("d-times-a", d, a);
+  return k === 2 ? tup(c.add("x-coefficient", cc, d), c.add("number-term", cb, da)) : tup(c.sub("x-coefficient", cc, d), c.sub("number-term", cb, da));
+}
+const ROP_OPS: Record<string, [string, string]> = {
+  "c-times-b": ["The first top times the other bracket's number", "Over the common denominator the first top is multiplied by the OTHER bracket; multiply its number, keeping the sign."],
+  "d-times-a": ["The second top times the other bracket's number", "The second top is multiplied by the first bracket; multiply its number, keeping the sign."],
+  "x-coefficient": ["The x terms of the top", "Collect the x terms: the two tops' numbers combined."],
+  "number-term": ["The number terms of the top", "Collect the numbers with their signs; taking away a negative number adds."],
+};
+/** alsump: Σk = n(n + 1)/2, Σk² = n(n + 1)(2n + 1)/6, Σk³ = (Σk)², then the parts of the general term. */
+function sumpWork(c: Calc, [f, n, a, b]: number[]): number {
+  const nn = c.mul("n-times-next", n, c.add("next", n, 1));
+  const S1 = c.div("sum-k", nn, 2);
+  const S2 = c.div("sum-k2", c.mul("times-odd", nn, c.add("odd", c.mul("twice-n", 2, n), 1)), 6);
+  // Σk³ is shown with the other two sums whatever the series needs
+  const S3 = c.mul("sum-k3", S1, S1);
+  if (f === 0) return c.add("total", S2, c.mul("a-part", a, S1));
+  if (f === 2) return c.add("total", S3, c.mul("a-part", a, S2));
+  const t1 = c.mul("square-part", a * a, S2), t = c.add("partial", t1, c.mul("middle-part", 2 * a * b, S1));
+  return b === 0 ? t1 : c.add("total", t, c.mul("number-part", b * b, n));
+}
+const SUMP_OPS: Record<string, [string, string]> = {
+  "next": ["n + 1", "Σk = n(n + 1)/2, so we need n + 1 first."],
+  "n-times-next": ["n(n + 1)", "Multiply n by n + 1; both the formula for Σk and for Σk² use this product."],
+  "sum-k": ["Σk = n(n + 1) ÷ 2", "Half of n(n + 1) is the sum 1 + 2 + … + n."],
+  "twice-n": ["2n", "Σk² = n(n + 1)(2n + 1)/6 needs 2n + 1."],
+  "odd": ["2n + 1", "Add 1 to 2n: this is the last factor of the formula for Σk²."],
+  "times-odd": ["n(n + 1)(2n + 1)", "Multiply the product found before by 2n + 1."],
+  "sum-k2": ["Σk² = that ÷ 6", "Dividing by 6 gives 1² + 2² + … + n²."],
+  "sum-k3": ["Σk³ = (Σk)²", "The sum of the first n cubes is the square of the sum of the first n numbers."],
+  "a-part": ["a times the second sum", "A number multiplying every term multiplies the whole sum."],
+  "square-part": ["a² × Σk²", "The k² part of the general term, summed: a² times Σk²."],
+  "middle-part": ["2ab × Σk", "The k part of the general term, summed, keeping its sign: different signs give a negative product."],
+  "partial": ["Add the first two parts", "Add the parts with their signs; adding a negative number takes away."],
+  "number-part": ["b² added n times", "A number added once for each of the n terms is b² × n."],
+  "total": ["Add the parts", "The sum of the general term is the sum of its parts, with their signs."],
 };
 
 // ---------------------------------------------------------------- geometry helpers (independent numerical checks)
@@ -476,10 +660,17 @@ export const B12: Def[] = [
     prompt: ([a, b, c, d, e]) => `Multiply (${pl([a, b])})(${pl([c, d, e])}) and simplify. Write the result as px³ + qx² + rx + s and give (p, q, r, s).`,
     solve: ([a, b, c, d, e]) => {
       const r = mulP([a, b], [c, d, e]);
+      // arith-ops@2: every coefficient product, and each sum of like terms, is its own step beside the method's rows
+      const k = calc(POLY);
+      pmulWork(k, [a, b, c, d, e]);
+      const op = (ids: string[]) => k.steps.filter((x) => ids.includes(x.id));
       return {
         steps: [
+          ...op(["ax-c", "ax-d", "ax-e"]),
           st("first", "multiply", POLY, [pl([a, 0]), pl([c, d, e])], pl([a * c, a * d, a * e, 0])),
+          ...op(["b-c", "b-d", "b-e"]),
           st("second", "multiply", POLY, [N(b), pl([c, d, e])], pl([b * c, b * d, b * e])),
+          ...op(["x2-terms", "x-terms"]),
           st("collect", "add", SIMP, [pl([a * c, a * d, a * e, 0]), pl([b * c, b * d, b * e])], tup(...r)),
         ],
         answer: tup(...r),
@@ -490,11 +681,16 @@ export const B12: Def[] = [
       const t = nums(v);
       return !!t && t.length === 4 && [-2, 0.5, 1.5, 3].every((x) => close(horner(t, x), (a * x + b) * (c * x * x + d * x + e)));
     },
-    bugs: ([a, b, c, d, e]) => [
-      B("b-times-first-only", "procedural", POLY, `${N(b)} was multiplied by the first term of the second bracket only; every term of the first bracket multiplies every term of the second.`, tup(a * c, a * d + b * c, a * e, 0)),
-      B("drop-minus", "procedural", INTADD, `The minus sign of ${N(b)} was lost when multiplying; ${N(b)} × ${N(d === 0 ? e : d)} must carry the sign.`, b < 0 ? tup(...mulP([a, -b], [c, d, e])) : null),
-      B("power-not-added", "conceptual", EXP, "x × x² was written as x² (and x × x as x); when you multiply, the powers add: x × x² = x³.", tup(0, a * c + b * c, a * d + a * e + b * d, b * e)),
-    ].filter((x) => x.predict !== null),
+    bugs: ([a, b, c, d, e]) => {
+      const own = [
+        B("b-times-first-only", "procedural", POLY, `${N(b)} was multiplied by the first term of the second bracket only; every term of the first bracket multiplies every term of the second.`, tup(a * c, a * d + b * c, a * e, 0)),
+        B("drop-minus", "procedural", INTADD, `The minus sign of ${N(b)} was lost when multiplying; ${N(b)} × ${N(d === 0 ? e : d)} must carry the sign.`, b < 0 ? tup(...mulP([a, -b], [c, d, e])) : null),
+        B("power-not-added", "conceptual", EXP, "x × x² was written as x² (and x × x as x); when you multiply, the powers add: x × x² = x³.", tup(0, a * c + b * c, a * d + a * e + b * d, b * e)),
+      ].filter((x) => x.predict !== null);
+      // arith-ops@2: the sign rule slipped at every coefficient product (no probe: integer multiplication is not a graph
+      // support of polynomials; the steps' own uses tags carry it)
+      return [...own, ...slipBug((k) => pmulWork(k, [a, b, c, d, e]), tup(...mulP([a, b], [c, d, e])), own, "sign", { type: "tuple", probe: false })];
+    },
     distractors: ([a, b, c, d, e]) => [tup(a * c, a * d + b * c, a * e + b * d, -b * e), tup(a * c, a * d - b * c, a * e + b * d, b * e), tup(a + c, a * d + b * c, a * e + b * d, b * e)],
     variants: () => [],
     stepWhy: (s) => {
@@ -530,11 +726,18 @@ export const B12: Def[] = [
     prompt: ([a, r, q, s, R]) => `Divide p(x) = ${pl(cubicOf(a, r, q, s, R))} by x ${r < 0 ? "+" : "−"} ${Math.abs(r)}. What is the quotient?`,
     solve: ([a, r, q, s, R]) => {
       const P = cubicOf(a, r, q, s, R);
+      // arith-ops@2: each multiply-and-add of the synthetic division is a product step and a sum step
+      const k = calc(POLY);
+      synthWork(k, P, r);
+      const op = (i: number) => k.steps.filter((x) => x.id === `times${i}` || x.id === `add${i}`);
       return {
         steps: [
           st("bring", "copy", POLY, [P[0]], a),
+          ...op(1),
           st("second", "multiply-add", IMUL, [r, a, P[1]], q),
+          ...op(2),
           st("third", "multiply-add", IMUL, [r, q, P[2]], s),
+          ...op(3),
           st("remainder", "multiply-add", IMUL, [r, s, P[3]], R),
           st("quotient", "write", POLY, [a, q, s], pl([a, q, s])),
         ],
@@ -555,11 +758,13 @@ export const B12: Def[] = [
         return pl([a, b1, P[2] + k * b1]);
       };
       const nz = P.filter((c) => c !== 0);
-      return [
+      const own = [
         B("sign-of-r", "procedural", FT, `The number ${N(-r)} was used in the division; dividing by x ${r < 0 ? "+" : "−"} ${Math.abs(r)} uses ${N(r)} (the value that makes x ${r < 0 ? "+" : "−"} ${Math.abs(r)} zero).`, syn(-r)),
         B("no-placeholder", "procedural", POLY, "A missing power of x was skipped; write 0 for it so each column keeps its own power.", (P[1] === 0 || P[2] === 0) && P[3] !== 0 && nz.length === 3 ? pl([nz[0], nz[1] + r * nz[0]]) : null),
         B("remainder-in-quotient", "conceptual", POLY, "The last number of the bottom row is the remainder, not part of the quotient; the quotient has one power less than p(x).", R !== 0 ? pl([a, q, s, R]) : null),
       ].filter((x) => x.predict !== null);
+      // arith-ops@2: the sign rule slipped in each "multiply by r" of the synthetic division
+      return [...own, ...slipBug((k) => pdivWork(k, [a, r, q, s, R]), pl([a, q, s]), own, "sign", { type: "exact", probe: false })];
     },
     distractors: ([a, , q, s]) => [pl([a, q, s + 1]), pl([a, -q, s]), pl([a, q, -s - 1]), pl([a, q + 1, s])],
     variants: () => [],
@@ -598,6 +803,8 @@ export const B12: Def[] = [
     solve: ([a, b, c, d, r]) => ({
       steps: [
         st("zero", "solve", LIN, [r], r),
+        // arith-ops@2: r² = r × r and r³ = r² × r are their own products (two negatives make a positive)
+        ...((k) => (k.mul("power2", k.mul("power1", r, r), r), k.steps))(calc(FT)),
         st("cube", "evaluate", EXP, [r, 3], r ** 3),
         st("square", "evaluate", EXP, [r, 2], r ** 2),
         // arith-ops@1: each coefficient times its power, and each sum, is its own step
@@ -707,10 +914,17 @@ export const B12: Def[] = [
     prompt: (r) => `Factorise p(x) = ${pl(cubicFrom(r))} and find all its zeros. Enter them separated by commas.`,
     solve: ([r1, r2, r3]) => {
       const P = cubicFrom([r1, r2, r3]);
+      // arith-ops@2: the synthetic division by x − r1, one product and one sum at a time, and the quadratic's two numbers
+      // checked by their product and sum
+      const k = calc(FT), m = calc(FT);
+      synthWork(k, P, r1);
+      pairWork(m, "1", -r2, -r3);
       return {
         steps: [
           st("try", "evaluate", FT, [r1], 0),
+          ...k.steps,
           st("divide", "divide", POLY, [pl(P), r1], pl(mulP([1, -r2], [1, -r3]))),
+          ...m.steps,
           st("factorise", "factorise", FAC, [pl(mulP([1, -r2], [1, -r3]))], `(${pl([1, -r2])})(${pl([1, -r3])})`),
           st("zeros", "solve", FT, [r1, r2, r3], [r1, r2, r3]),
         ],
@@ -901,14 +1115,22 @@ export const B12: Def[] = [
     parse: none,
     reject: (p) => (!inR(p, [[-6, 6], [-6, 6], [-6, 6]]) || p.includes(0) || new Set(p).size !== 3 || p[1] >= p[2] ? "(x + a)(x + b) and (x + a)(x + c) with different non-zero a, b, c from −6 to 6." : null),
     prompt: ([a, b, c]) => `Find the LCM of ${pl(mulP([1, a], [1, b]))} and ${pl(mulP([1, a], [1, c]))}. You may leave it as a product of brackets.`,
-    solve: ([a, b, c]) => ({
-      steps: [
-        st("factor1", "factorise", FAC, [pl(mulP([1, a], [1, b]))], `(${pl([1, a])})(${pl([1, b])})`),
-        st("factor2", "factorise", FAC, [pl(mulP([1, a], [1, c]))], `(${pl([1, a])})(${pl([1, c])})`),
-        st("lcm", "multiply", GL, [pl([1, a]), pl([1, b]), pl([1, c])], `(${pl([1, a])})(${pl([1, b])})(${pl([1, c])})`),
-      ],
-      answer: `(${pl([1, a])})(${pl([1, b])})(${pl([1, c])})`,
-    }),
+    solve: ([a, b, c]) => {
+      // arith-ops@2: each factorisation's two numbers, checked by their product and sum
+      const k1 = calc(GL), k2 = calc(GL);
+      pairWork(k1, "1", a, b);
+      pairWork(k2, "2", a, c);
+      return {
+        steps: [
+          ...k1.steps,
+          st("factor1", "factorise", FAC, [pl(mulP([1, a], [1, b]))], `(${pl([1, a])})(${pl([1, b])})`),
+          ...k2.steps,
+          st("factor2", "factorise", FAC, [pl(mulP([1, a], [1, c]))], `(${pl([1, a])})(${pl([1, c])})`),
+          st("lcm", "multiply", GL, [pl([1, a]), pl([1, b]), pl([1, c])], `(${pl([1, a])})(${pl([1, b])})(${pl([1, c])})`),
+        ],
+        answer: `(${pl([1, a])})(${pl([1, b])})(${pl([1, c])})`,
+      };
+    },
     // independent: the zeros of either polynomial (found by search) must all be zeros of the answer, which must be the
     // monic cubic through them
     validate: ([a, b, c], v) => {
@@ -953,14 +1175,22 @@ export const B12: Def[] = [
     parse: none,
     reject: (p) => (!inR(p, [[-6, 6], [-6, 6], [-6, 6]]) || p.includes(0) || new Set(p).size !== 3 ? "(x + a)(x + b) over (x + a)(x + c) with different non-zero a, b, c from −6 to 6." : null),
     prompt: ([a, b, c]) => `Reduce (${pl(mulP([1, a], [1, b]))}) / (${pl(mulP([1, a], [1, c]))}) to its lowest terms. It can be written as (x + p)/(x + q): give (p, q).`,
-    solve: ([a, b, c]) => ({
-      steps: [
-        st("top", "factorise", FAC, [pl(mulP([1, a], [1, b]))], `(${pl([1, a])})(${pl([1, b])})`),
-        st("bottom", "factorise", FAC, [pl(mulP([1, a], [1, c]))], `(${pl([1, a])})(${pl([1, c])})`),
-        st("cancel", "divide", RATX, [pl([1, a])], `(${pl([1, b])})/(${pl([1, c])})`),
-      ],
-      answer: tup(b, c),
-    }),
+    solve: ([a, b, c]) => {
+      // arith-ops@2: each factorisation's two numbers, checked by their product and sum
+      const k1 = calc(RATX), k2 = calc(RATX);
+      pairWork(k1, "1", a, b);
+      pairWork(k2, "2", a, c);
+      return {
+        steps: [
+          ...k1.steps,
+          st("top", "factorise", FAC, [pl(mulP([1, a], [1, b]))], `(${pl([1, a])})(${pl([1, b])})`),
+          ...k2.steps,
+          st("bottom", "factorise", FAC, [pl(mulP([1, a], [1, c]))], `(${pl([1, a])})(${pl([1, c])})`),
+          st("cancel", "divide", RATX, [pl([1, a])], `(${pl([1, b])})/(${pl([1, c])})`),
+        ],
+        answer: tup(b, c),
+      };
+    },
     // independent: (x + p)/(x + q) must equal the original fraction at three points
     validate: ([a, b, c], v) => {
       const t = nums(v);
@@ -1001,7 +1231,8 @@ export const B12: Def[] = [
     reject: (p) => (!inR(p, [[-6, 6], [-6, 6], [-6, 6]]) || p.includes(0) || new Set(p).size !== 3 ? "(x + a)(x + b) over (x + a)(x + c) with different non-zero a, b, c from −6 to 6." : null),
     prompt: ([a, b, c]) => `For which values of x is (${pl(mulP([1, a], [1, b]))}) / (${pl(mulP([1, a], [1, c]))}) not defined? Enter all of them, separated by commas.`,
     solve: ([a, b, c]) => ({
-      steps: [st("bottom", "factorise", FAC, [pl(mulP([1, a], [1, c]))], `(${pl([1, a])})(${pl([1, c])})`), st("zeros", "solve", RATX, [a, c], [-a, -c])],
+      // arith-ops@2: the denominator's two numbers, checked by their product and sum
+      steps: [...((k) => (pairWork(k, "1", a, c), k.steps))(calc(RATX)), st("bottom", "factorise", FAC, [pl(mulP([1, a], [1, c]))], `(${pl([1, a])})(${pl([1, c])})`), st("zeros", "solve", RATX, [a, c], [-a, -c])],
       answer: [-a, -c],
     }),
     // independent: each answer must make the denominator zero, and there are two different ones
@@ -1086,14 +1317,19 @@ export const B12: Def[] = [
     parse: none,
     reject: (p) => (!inR(p, [[-5, 5], [-6, 6], [-5, 5], [-6, 6]]) || p[0] === 0 || p[2] === 0 || (p[0] === p[2] && p[1] === p[3]) || p[1] * (p[2] - 1) === p[3] * (p[0] - 1) ? "Two different linear functions with small whole coefficients whose compositions in the two orders differ." : null),
     prompt: ([a, b, c, d]) => `f(x) = ${pl([a, b])} and g(x) = ${pl([c, d])}. Find (f ∘ g)(x) and simplify.`,
-    solve: ([a, b, c, d]) => ({ steps: [st("substitute", "substitute", FOP, [pl([c, d])], `${N(a)}(${pl([c, d])}) ${b < 0 ? "−" : "+"} ${Math.abs(b)}`), st("expand", "expand", SIMP, [a, c, d, b], pl([a * c, a * d + b]))], answer: pl([a * c, a * d + b]) }),
+    // arith-ops@2: the products and the sum inside "multiply out" are their own steps, between substituting and the result
+    solve: ([a, b, c, d]) => ({ steps: [st("substitute", "substitute", FOP, [pl([c, d])], `${N(a)}(${pl([c, d])}) ${b < 0 ? "−" : "+"} ${Math.abs(b)}`), ...((k) => (compxWork(k, [a, b, c, d]), k.steps))(calc(FOP)), st("expand", "expand", SIMP, [a, c, d, b], pl([a * c, a * d + b]))], answer: pl([a * c, a * d + b]) }),
     // independent: compare with f(g(x)) worked out numerically at three points
     validate: ([a, b, c, d], v) => [-1.4, 0.8, 2.7].every((x) => close(at(v, x), a * (c * x + d) + b)),
-    bugs: ([a, b, c, d]) => [
-      B("order", "conceptual", FOP, "g(f(x)) was found; (f ∘ g)(x) = f(g(x)) puts g(x) into f.", pl([a * c, c * b + d])),
-      B("constants-added", "procedural", SIMP, `Only the x term was multiplied by ${N(a)}; the whole of g(x), including ${N(d)}, is multiplied.`, d !== 0 ? pl([a * c, b + d]) : null),
-      B("product", "conceptual", FOP, "f(x) and g(x) were multiplied; composition substitutes one into the other.", pl(mulP([a, b], [c, d]))),
-    ].filter((x) => x.predict !== null),
+    bugs: ([a, b, c, d]) => {
+      const own = [
+        B("order", "conceptual", FOP, "g(f(x)) was found; (f ∘ g)(x) = f(g(x)) puts g(x) into f.", pl([a * c, c * b + d])),
+        B("constants-added", "procedural", SIMP, `Only the x term was multiplied by ${N(a)}; the whole of g(x), including ${N(d)}, is multiplied.`, d !== 0 ? pl([a * c, b + d]) : null),
+        B("product", "conceptual", FOP, "f(x) and g(x) were multiplied; composition substitutes one into the other.", pl(mulP([a, b], [c, d]))),
+      ].filter((x) => x.predict !== null);
+      // arith-ops@2: the sign rule slipped in a × c and a × d (no probe: integer multiplication is not a graph support here)
+      return [...own, ...slipBug((k) => compxWork(k, [a, b, c, d]), pl([a * c, a * d + b]), own, "sign", { type: "exact", probe: false })];
+    },
     distractors: ([a, b, c, d]) => [pl([a + c, b + d]), pl([a * c, a * d - b]), pl([a * c, b * d])],
     variants: () => [],
     stepWhy: (s) => {
@@ -1204,10 +1440,16 @@ export const B12: Def[] = [
     prompt: ([a1, b1, a2, b2, x, j]) => `${nm(a1 + x)} buys ${a1} ${a1 === 1 ? "pen" : "pens"} and ${b1} ${b1 === 1 ? "notebook" : "notebooks"} for ₹${a1 * x + b1 * 5 * j}. ${nm(a1 + x + 3)} buys ${a2} ${a2 === 1 ? "pen" : "pens"} and ${b2} ${b2 === 1 ? "notebook" : "notebooks"} of the same kinds for ₹${a2 * x + b2 * 5 * j}. Find the price of one pen and of one notebook, in rupees. Give (pen, notebook).`,
     solve: ([a1, b1, a2, b2, x, j]) => {
       const y = 5 * j;
+      // arith-ops@2: the elimination one product, difference and division at a time (as alsys), beside the method steps
+      const c = calc(SYS);
+      sysWork(c, [a1, b1, a2, b2, x, y]);
+      const op = (ids: string[]) => c.steps.filter((s) => ids.includes(s.id));
       return {
         steps: [
           st("model", "write", SYS, [a1, b1, a2, b2], `${eq2(a1, b1, a1 * x + b1 * y)} and ${eq2(a2, b2, a2 * x + b2 * y)}`),
+          ...op(["y1-scaled", "c1-scaled", "y2-scaled", "c2-scaled", "y-coefficient", "right-side", "y-value"]),
           st("eliminate", "subtract", SYS, [a2 * b1 - a1 * b2, a2 * (a1 * x + b1 * y) - a1 * (a2 * x + b2 * y)], y),
+          ...op(["y-term", "x-term", "x-value"]),
           st("back", "substitute", LIN, [a1, b1, a1 * x + b1 * y, y], x),
         ],
         answer: tup(x, y),
@@ -1363,16 +1605,20 @@ export const B12: Def[] = [
     reject: (p) => (!inR(p, [[1, 4], [-6, 6], [-6, 6]]) || p[1] === 0 || p[2] === 0 ? "(ax² + bx + c)² with a 1–4 and b, c from −6 to 6 (not 0)." : null),
     prompt: ([a, b, c]) => `Find the square root of ${pl(mulP([a, b, c], [a, b, c]))}. Write it with a positive coefficient of x².`,
     solve: ([a, b, c]) => ({
-      steps: [
+      // arith-ops@2: twice each term, and each division, are their own steps (the method's steps write the new term)
+      steps: ((k) => (psqWork(k, [a, b, c]), [
         st("first", "evaluate", SQRT, [a * a], pl([a, 0, 0])),
+        ...k.steps.filter((x) => x.id === "twice-first" || x.id === "x-coefficient"),
         st("second", "divide", PSQ, [2 * a * b, 2 * a], pl([b, 0])),
+        ...k.steps.filter((x) => x.id === "twice-x" || x.id === "number-term"),
         st("third", "divide", PSQ, [2 * b * c, 2 * b], N(c)),
         st("check", "multiply", IDN, [pl([a, b, c])], pl(mulP([a, b, c], [a, b, c]))),
-      ],
+      ]))(calc(PSQ)),
       answer: pl([a, b, c]),
     }),
     // independent: the answer squared must equal the polynomial at five points, and be positive for large x
     validate: ([a, b, c], v) => [-2.1, -0.6, 0.5, 1.4, 2.8].every((x) => close(at(v, x) ** 2, horner(mulP([a, b, c], [a, b, c]), x))) && at(v, 1000) > 0,
+    // arith-ops@2: no sign-rule explanation here: a slip in either division predicts exactly what all-positive does
     bugs: ([a, b, c]) => [
       B("all-positive", "procedural", PSQ, "Every term was given a plus sign; the signs must make the cross terms (like 2bc x) come out with their signs when you square back.", b < 0 || c < 0 ? pl([a, Math.abs(b), Math.abs(c)]) : null),
       B("not-halved", "procedural", PSQ, `The x³ term was divided by ${a} only; it is 2 × (${pl([a, 0, 0])}) × (the next term), so divide by ${2 * a}.`, pl([a, 2 * b, c])),
@@ -1744,7 +1990,8 @@ export const B12: Def[] = [
     prompt: ([x1, y1, x2, y2]) => `Find the distance between A${tup(x1, y1)} and B${tup(x2, y2)}. Give it in simplest surd form.`,
     solve: ([x1, y1, x2, y2]) => {
       const d2 = (x2 - x1) ** 2 + (y2 - y1) ** 2;
-      return { steps: [st("across", "subtract", INTADD, [x2, x1], x2 - x1), st("up", "subtract", INTADD, [y2, y1], y2 - y1), st("squares", "add", PYTH, [(x2 - x1) ** 2, (y2 - y1) ** 2], d2), st("root", "simplify", SURD, [d2], surd(d2))], answer: surd(d2) };
+      // arith-ops@2: each side squared is its own product (a negative side squared is positive)
+      return { steps: [st("across", "subtract", INTADD, [x2, x1], x2 - x1), st("up", "subtract", INTADD, [y2, y1], y2 - y1), ...((k) => (k.mul("across-squared", x2 - x1, x2 - x1), k.mul("up-squared", y2 - y1, y2 - y1), k.steps))(calc(DI)), st("squares", "add", PYTH, [(x2 - x1) ** 2, (y2 - y1) ** 2], d2), st("root", "simplify", SURD, [d2], surd(d2))], answer: surd(d2) };
     },
     // independent: square the answer back and compare with across² + up² counted as sums of the differences
     validate: ([x1, y1, x2, y2], v) => {
@@ -2189,9 +2436,11 @@ export const B12: Def[] = [
     prompt: ([k, r, d]) => (k === 0 ? `A chord of a circle with radius ${r} cm is ${d} cm from the centre. Find the length of the chord in cm (exact, as a surd if needed).` : `A chord of length ${2 * d} cm is drawn in a circle with radius ${r} cm. How far is the chord from the centre, in cm (exact, as a surd if needed)?`),
     solve: ([k, r, d]) => {
       const h2 = r * r - d * d;
+      // arith-ops@2: halving the chord, each square and the difference of the squares are their own steps
+      const sq = ((c: Calc) => (c.sub("difference", c.mul("radius-squared", r, r), c.mul("other-squared", d, d)), c.steps))(calc(CT));
       return k === 0
-        ? { steps: [st("bisect", "recall", CT, [r, d], "the perpendicular from the centre bisects the chord"), st("half", "evaluate", PYTH, [r * r, d * d], surd(h2)), st("double", "multiply", SURD, [surd(h2)], surd(4 * h2))], answer: surd(4 * h2) }
-        : { steps: [st("bisect", "recall", CT, [2 * d, d], "the perpendicular from the centre bisects the chord"), st("distance", "evaluate", PYTH, [r * r, d * d], surd(h2))], answer: surd(h2) };
+        ? { steps: [st("bisect", "recall", CT, [r, d], "the perpendicular from the centre bisects the chord"), ...sq, st("half", "evaluate", PYTH, [r * r, d * d], surd(h2)), st("double", "multiply", SURD, [surd(h2)], surd(4 * h2))], answer: surd(4 * h2) }
+        : { steps: [st("bisect", "recall", CT, [2 * d, d], "the perpendicular from the centre bisects the chord"), ...sq, st("distance", "evaluate", PYTH, [r * r, d * d], surd(h2))], answer: surd(h2) };
     },
     // independent: Pythagoras backwards: (half chord)² + distance² must give radius²
     validate: ([k, r, d], v) => {
@@ -2434,7 +2683,8 @@ export const B12: Def[] = [
     solve: ([op, s]) => {
       const { P, Qp } = addGen(op, s);
       const r = P.map((c, i) => c + (op ? -1 : 1) * Qp[i]);
-      return { steps: [...(op ? [st("signs", "negate", INTADD, [pl(Qp)], pl(Qp.map((c) => -c)))] : []), st("collect", "add", SIMP, [pl(P)], tup(...r))], answer: tup(...r) };
+      // arith-ops@2: each power's coefficients added (or taken away) is its own step
+      return { steps: [...(op ? [st("signs", "negate", INTADD, [pl(Qp)], pl(Qp.map((c) => -c)))] : []), ...((k) => (addWork(k, op, P, Qp), k.steps))(calc(POLY)), st("collect", "add", SIMP, [pl(P)], tup(...r))], answer: tup(...r) };
     },
     // independent: the cubic with these coefficients must agree with p(x) ± q(x) at four points
     validate: ([op, s], v) => {
@@ -2447,10 +2697,12 @@ export const B12: Def[] = [
       const lead = Qp.findIndex((c) => c !== 0);
       const firstOnly = P.map((c, i) => c + (i === lead ? -Qp[i] : Qp[i]));
       const absQ = P.map((c, i) => c + Math.abs(Qp[i]));
-      return keepBugs([
+      const own = keepBugs([
         B("sign-first-term-only", "procedural", INTADD, "Only the first term of the second bracket changed sign; the minus in front of the bracket changes the sign of every term inside.", op === 1 && Qp.filter((c) => c !== 0).length > 1 ? tup(...firstOnly) : null),
         B("sign-dropped", "procedural", INTADD, "A minus sign inside the second bracket was lost while adding; keep each coefficient's own sign.", op === 0 && Qp.some((c) => c < 0) ? tup(...absQ) : null),
       ]);
+      // arith-ops@2: taking away a negative coefficient done as taking away a positive one, power by power
+      return op === 1 ? [...own, ...slipBug((k) => addWork(k, op, P, Qp), tup(...P.map((c, i) => c - Qp[i])), own, "subneg", { type: "tuple", probe: false })] : own;
     },
     distractors: ([op, s]) => {
       const { P, Qp } = addGen(op, s);
@@ -2559,7 +2811,8 @@ export const B12: Def[] = [
     parse: none,
     reject: (p) => (!inR(p, [[2, 9], [1, 3], [1, 6], [-6, 6], [-6, 6], [0, 0]]) || p[3] === 0 || p[4] === 0 ? "A trinomial with every coefficient a multiple of k, divided by kxʲ." : null),
     prompt: ([k, j, a, b, c]) => `Divide ${pl([k * a, k * b, k * c, ...Array(j).fill(0)])} by ${k}${j === 1 ? "x" : `x${sup(j)}`}. Write the quotient as px² + qx + r and give (p, q, r).`,
-    solve: ([k, j, a, b, c]) => ({ steps: [st("each", "divide", POLY, [k, j], pl([a, b, c])), st("collect", "write", POLY, [a, b, c], tup(a, b, c))], answer: tup(a, b, c) }),
+    // arith-ops@2: each coefficient divided by k is its own step, after the plan (divide every term) and before reading off
+    solve: ([k, j, a, b, c]) => ({ steps: [st("each", "divide", POLY, [k, j], pl([a, b, c])), ...((o) => (o.div("x2-coefficient", k * a, k), o.div("x-coefficient", k * b, k), o.div("number-term", k * c, k), o.steps))(calc(POLY)), st("collect", "write", POLY, [a, b, c], tup(a, b, c))], answer: tup(a, b, c) }),
     // independent: the divisor times the answer must give the dividend back, at four points
     validate: ([k, j, a, b, c], v) => {
       const t = nums(v);
@@ -2617,9 +2870,14 @@ export const B12: Def[] = [
     solve: (pp) => {
       const [k, A, Bv, p, q, s, R] = pp;
       const P = divDividend(pp);
+      // arith-ops@2: each "multiply the divisor and take away" is a product step and a subtraction step; the divisions stay
+      // the method's own steps
+      const c = calc(POLY);
+      ldivWork(c, pp);
+      const op = (ids: string[]) => c.steps.filter((x) => ids.includes(x.id));
       return k === 0
-        ? { steps: [st("first", "divide", POLY, [P[0], A], p), st("second", "divide", POLY, [P[1] - Bv * p, A], q), st("third", "divide", POLY, [P[2] - Bv * q, A], s), st("remainder", "subtract", INTADD, [P[3], Bv * s], R)], answer: tup(p, q, s, R) }
-        : { steps: [st("first", "divide", POLY, [P[0], 1], p), st("second", "divide", POLY, [P[1] - A * p, 1], q), st("remainder", "subtract", INTADD, [P[2] - Bv * p - A * q, P[3] - Bv * q], `${pl([s, R])}`), st("answer", "write", POLY, [pl([p, q]), pl([s, R])], tup(p, q, s, R))], answer: tup(p, q, s, R) };
+        ? { steps: [st("first", "divide", POLY, [P[0], A], p), ...op(["times2", "left2"]), st("second", "divide", POLY, [P[1] - Bv * p, A], q), ...op(["times3", "left3"]), st("third", "divide", POLY, [P[2] - Bv * q, A], s), ...op(["times4", "left4"]), st("remainder", "subtract", INTADD, [P[3], Bv * s], R)], answer: tup(p, q, s, R) }
+        : { steps: [st("first", "divide", POLY, [P[0], 1], p), ...op(["a-times-p", "left2"]), st("second", "divide", POLY, [P[1] - A * p, 1], q), ...op(["b-times-p", "left3a", "a-times-q", "left3", "b-times-q", "left4"]), st("remainder", "subtract", INTADD, [P[2] - Bv * p - A * q, P[3] - Bv * q], `${pl([s, R])}`), st("answer", "write", POLY, [pl([p, q]), pl([s, R])], tup(p, q, s, R))], answer: tup(p, q, s, R) };
     },
     // independent: d(x) q(x) + r(x) must equal p(x) at five points (the forms make deg r < deg d)
     validate: (pp, v) => {
@@ -2638,13 +2896,15 @@ export const B12: Def[] = [
         const b1 = P[1] + r * b0;
         const b2 = P[2] + r * b1;
         const rem = P[3] + r * b2;
-        return keepBugs([
+        const own0 = keepBugs([
           B("not-divided-by-a", "procedural", POLY, `Synthetic division was done with x = ${Q(-Bv / A)}, but the bottom row was not divided by ${A}; that row is ${A} times the quotient.`, tup(A * p, A * q, A * s, R)),
           B("root-sign", "procedural", FT, `x = ${Q(Bv / A)} was used in the synthetic division; the divisor ${pl([A, Bv])} is zero at x = ${Q(-Bv / A)}.`, tup(b0 / A, b1 / A, b2 / A, rem)),
         ]);
+        return [...own0, ...ldivSlips(pp, own0)];
       }
       const q0 = P[1] + A * p;
-      return keepBugs([B("added-not-subtracted", "procedural", INTADD, "Each line was added instead of subtracted during the long division; after multiplying the divisor by the quotient term, change its signs and add.", tup(p, q0, P[2] + Bv * p + A * q0, P[3] + Bv * q0))]);
+      const own1 = keepBugs([B("added-not-subtracted", "procedural", INTADD, "Each line was added instead of subtracted during the long division; after multiplying the divisor by the quotient term, change its signs and add.", tup(p, q0, P[2] + Bv * p + A * q0, P[3] + Bv * q0))]);
+      return [...own1, ...ldivSlips(pp, own1)];
     },
     distractors: ([, , , p, q, s, R]) => [tup(p, q, s, -R), tup(p, -q, s, R), tup(p, q, s + 1, R)],
     variants: () => [],
@@ -2694,7 +2954,8 @@ export const B12: Def[] = [
     solve: ([k, m, p, n, q]) => {
       const T = [m * n, m * q + n * p, p * q];
       return {
-        steps: [st("product", "multiply", IMUL, [T[0], T[2]], T[0] * T[2]), st("split", "factorise", FAC, [T[1]], [m * q, n * p]), ...(k === 1 ? [st("factors", "factorise", FAC, [pl(T)], `(${pl([m, p])})(${pl([n, q])})`), st("zeros", "solve", LIN, [m, p, n, q], [-p / m, -q / n])] : [])],
+        // arith-ops@2: the split checked by its product and sum, and each common factor taken out of a pair, as steps
+        steps: ((c: Calc) => (splitWork(c, [k, m, p, n, q]), [st("product", "multiply", IMUL, [T[0], T[2]], T[0] * T[2]), st("split", "factorise", FAC, [T[1]], [m * q, n * p]), ...c.steps, ...(k === 1 ? [st("factors", "factorise", FAC, [pl(T)], `(${pl([m, p])})(${pl([n, q])})`), st("zeros", "solve", LIN, [m, p, n, q], [-p / m, -q / n])] : [])]))(calc(FAC)),
         answer: k === 0 ? [m * q, n * p] : [-p / m, -q / n],
       };
     },
@@ -2756,7 +3017,18 @@ export const B12: Def[] = [
     prompt: (pp) => (pp[0] === 0 ? `Find the GCD of ${gcdPolys(pp).map((P) => pl(P)).join(" and ")}.` : `Find the GCD of ${gcdPolys(pp).map((P) => pl(P)).join(", ")}.`).replace(/, ([^,]*)\.$/, " and $1."),
     solve: ([k, a, b, c, d]) => {
       const ans = k === 0 ? `(${pl([1, a])})(${pl([1, b])})` : pl([1, a]);
-      return { steps: [st("factorise", "factorise", FAC, [k], k === 0 ? `(${pl([1, a])})(${pl([1, b])})(${pl([1, c])}), (${pl([1, a])})(${pl([1, b])})(${pl([1, d])})` : `(${pl([1, a])})(${pl([1, b])}), (${pl([1, a])})(${pl([1, c])}), (${pl([1, a])})(${pl([1, b])})(${pl([1, d])})`), st("common", "compare", GL, [], ans)], answer: ans };
+      // arith-ops@2: each factorisation checked against the polynomial: a quadratic's two numbers by their product and sum,
+      // a cubic's three by the number term and the x² coefficient
+      const w = calc(GL);
+      if (k === 0) {
+        tripleWork(w, "1", a, b, c);
+        tripleWork(w, "2", a, b, d);
+      } else {
+        pairWork(w, "1", a, b);
+        pairWork(w, "2", a, c);
+        tripleWork(w, "3", a, b, d);
+      }
+      return { steps: [...w.steps, st("factorise", "factorise", FAC, [k], k === 0 ? `(${pl([1, a])})(${pl([1, b])})(${pl([1, c])}), (${pl([1, a])})(${pl([1, b])})(${pl([1, d])})` : `(${pl([1, a])})(${pl([1, b])}), (${pl([1, a])})(${pl([1, c])}), (${pl([1, a])})(${pl([1, b])})(${pl([1, d])})`), st("common", "compare", GL, [], ans)], answer: ans };
     },
     // independent: the zeros all the polynomials share, found by searching −20 … 20, give the monic GCD
     validate: (pp, v) => {
@@ -2810,8 +3082,10 @@ export const B12: Def[] = [
         : `Two polynomials have GCD ${pl([1, a])}, and their product is ${pl(mulP(mulP([1, a], [1, b]), mulP([1, a], [1, c])))}. Use GCD × LCM = (product of the polynomials) to find their LCM.`,
     solve: ([k, a, b, c]) =>
       k === 0
-        ? { steps: [st("relation", "rewrite", GL, [], "q(x) = GCD × LCM ÷ p(x)"), st("divide", "divide", POLY, [pl(mulP(mulP([1, a], [1, a]), mulP([1, b], [1, c])))], pl(mulP([1, a], [1, c])))], answer: pl(mulP([1, a], [1, c])) }
-        : { steps: [st("relation", "rewrite", GL, [], "LCM = product ÷ GCD"), st("divide", "divide", POLY, [pl([1, a])], pl(mulP(mulP([1, a], [1, b]), [1, c])))], answer: pl(mulP(mulP([1, a], [1, b]), [1, c])) },
+        // arith-ops@2: GCD × LCM coefficient by coefficient, and q(x)'s two numbers checked by their product and sum
+        ? { steps: [st("relation", "rewrite", GL, [], "q(x) = GCD × LCM ÷ p(x)"), ...((w) => (linTimesWork(w, a, mulP(mulP([1, a], [1, b]), [1, c])), w.steps))(calc(GL)), ...((w) => (pairWork(w, "1", a, c), w.steps))(calc(GL)), st("divide", "divide", POLY, [pl(mulP(mulP([1, a], [1, a]), mulP([1, b], [1, c])))], pl(mulP([1, a], [1, c])))], answer: pl(mulP([1, a], [1, c])) }
+        // arith-ops@2: the product divided by x + a synthetically (r = −a), one product and one sum at a time
+        : { steps: [st("relation", "rewrite", GL, [], "LCM = product ÷ GCD"), ...((w) => (synthWork(w, mulP(mulP([1, a], [1, b]), mulP([1, a], [1, c])), -a), w.steps))(calc(GL)), st("divide", "divide", POLY, [pl([1, a])], pl(mulP(mulP([1, a], [1, b]), [1, c])))], answer: pl(mulP(mulP([1, a], [1, b]), [1, c])) },
     // independent: by zeros: kind 0, the answer must be a monic quadratic whose zeros with p's give exactly the given GCD
     // and LCM; kind 1, the answer must be the monic cubic through the different zeros of the product (found by search)
     validate: ([k, a, b, c], v) => {
@@ -2882,8 +3156,10 @@ export const B12: Def[] = [
     },
     solve: ([k, a, b, c, d]) =>
       k <= 1
-        ? { steps: [st("factorise", "factorise", FAC, [k], k === 0 ? `(${pl([1, a])})(${pl([1, b])}) and (${pl([1, b])})(${pl([1, d])})` : `(${pl([1, a])})(${pl([1, b])}) and (${pl([1, c])})(${pl([1, d])})`), st(k === 0 ? "cancel" : "invert", k === 0 ? "divide" : "multiply", RATX, [k], `(${pl([1, a])})/(${pl([1, d])})`)], answer: tup(a, d) }
-        : { steps: [st("common", "multiply", RATX, [c, b, d, a], `${c}(${pl([1, b])}) ${k === 2 ? "+" : "−"} ${d}(${pl([1, a])})`), st("collect", "add", SIMP, [], pl([k === 2 ? c + d : c - d, k === 2 ? c * b + d * a : c * b - d * a]))], answer: tup(k === 2 ? c + d : c - d, k === 2 ? c * b + d * a : c * b - d * a) },
+        // arith-ops@2: the two factorisations' numbers checked by their product and sum
+        ? { steps: [...((w) => (pairWork(w, "1", a, b), k === 0 ? pairWork(w, "2", b, d) : pairWork(w, "2", c, d), w.steps))(calc(RATX)), st("factorise", "factorise", FAC, [k], k === 0 ? `(${pl([1, a])})(${pl([1, b])}) and (${pl([1, b])})(${pl([1, d])})` : `(${pl([1, a])})(${pl([1, b])}) and (${pl([1, c])})(${pl([1, d])})`), st(k === 0 ? "cancel" : "invert", k === 0 ? "divide" : "multiply", RATX, [k], `(${pl([1, a])})/(${pl([1, d])})`)], answer: tup(a, d) }
+        // arith-ops@2: each product and each sum or difference of the numerator is its own step
+        : { steps: [st("common", "multiply", RATX, [c, b, d, a], `${c}(${pl([1, b])}) ${k === 2 ? "+" : "−"} ${d}(${pl([1, a])})`), ...((w) => (ropWork(w, [k, a, b, c, d]), w.steps))(calc(RATX)), st("collect", "add", SIMP, [], pl([k === 2 ? c + d : c - d, k === 2 ? c * b + d * a : c * b - d * a]))], answer: tup(k === 2 ? c + d : c - d, k === 2 ? c * b + d * a : c * b - d * a) },
     // independent: the answer's fraction must equal the original expression at three points
     validate: ([k, a, b, c, d], v) => {
       const t = nums(v);
@@ -2897,10 +3173,10 @@ export const B12: Def[] = [
     bugs: ([k, a, b, c, d]) =>
       k <= 1
         ? [B("zero-for-number", "procedural", FAC, `The zeros were written instead of the numbers in the brackets: x ${a < 0 ? "−" : "+"} ${Math.abs(a)} has p = ${N(a)}, not ${N(-a)}.`, tup(-a, -d)), ...(k === 1 ? [B("inverted-first", "procedural", RATX, "The first fraction was turned upside down instead of the second; dividing by a fraction multiplies by the second one inverted.", tup(d, a))] : [])]
-        : keepBugs([
+        : ((own: Bug[]) => [...own, ...slipBug((w) => ropWork(w, [k, a, b, c, d]), tup(k === 2 ? c + d : c - d, k === 2 ? c * b + d * a : c * b - d * a), own, "sign", { type: "tuple", probe: false })])(keepBugs([
             B("cross-swapped", "procedural", RATX, `Each numerator was multiplied by its own denominator's number; ${c}/(${pl([1, a])}) becomes ${c}(${pl([1, b])}) over the common denominator — it is multiplied by the OTHER bracket.`, c === d && k === 2 ? null : tup(k === 2 ? c + d : c - d, k === 2 ? c * a + d * b : c * a - d * b)),
             ...(k === 3 ? [B("minus-not-distributed", "procedural", INTADD, `The minus sign was applied to ${d}x only; −${d}(${pl([1, a])}) = −${d}x ${a > 0 ? "−" : "+"} ${Math.abs(d * a)}.`, tup(c - d, c * b + d * a))] : []),
-          ]),
+          ])),
     distractors: ([k, a, b, c, d]) => (k <= 1 ? [tup(d, a), tup(a, b), tup(a + d, d)] : [tup(c * d, c * b + d * a), tup(k === 2 ? c + d : c - d, c + d), tup(k === 2 ? c + d + 1 : c - d + 1, k === 2 ? c * b + d * a : c * b - d * a), tup(k === 2 ? c + d : c - d, (k === 2 ? c * b + d * a : c * b - d * a) + 1)]),
     variants: () => [],
     stepWhy: (s) => {
@@ -3230,7 +3506,8 @@ export const B12: Def[] = [
     },
     solve: ([cs, a1, b1, c1, m]) => {
       const k = cs === 0 ? m * b1 : cs === 1 ? m * c1 : m * a1;
-      return { steps: [st("ratio", "compare", SYS, [cs], cs === 1 ? "a₁/a₂ = b₁/b₂ = c₁/c₂" : "a₁/a₂ = b₁/b₂ ≠ c₁/c₂"), st("solve", "solve", LIN, [m], k)], answer: k };
+      // arith-ops@2: k is m times the first equation's coefficient: that product is its own step
+      return { steps: [st("ratio", "compare", SYS, [cs], cs === 1 ? "a₁/a₂ = b₁/b₂ = c₁/c₂" : "a₁/a₂ = b₁/b₂ ≠ c₁/c₂"), ...((w) => (w.mul("k-value", m, cs === 0 ? b1 : cs === 1 ? c1 : a1), w.steps))(calc(SYS)), st("solve", "solve", LIN, [m], k)], answer: k };
     },
     // independent: put k back; no solution: the determinant is 0 and a point of the first line is not on the second;
     // infinitely many: two points of the first line both lie on the second
@@ -3419,7 +3696,11 @@ export const B12: Def[] = [
     solve: ([f, n, a, b]) => {
       const [S1, S2, S3] = powSums(n);
       const v = f === 0 ? S2 + a * S1 : f === 1 ? a * a * S2 + 2 * a * b * S1 + b * b * n : S3 + a * S2;
-      return { steps: [st("general", "write", PS, [f, a, b], f === 0 ? `k² + ${a === 1 ? "" : a}k` : f === 1 ? pl([a * a, 2 * a * b, b * b], "k") : `k³ + ${a === 1 ? "" : a}k²`), st("formulas", "evaluate", PS, [n], `${S1}, ${S2}, ${S3}`), st("combine", "add", PS, [], v)], answer: v };
+      // arith-ops@2: the standard sums, then the parts of the general term, one operation at a time
+      const w = calc(PS);
+      sumpWork(w, [f, n, a, b]);
+      const late = new Set(["a-part", "square-part", "middle-part", "partial", "number-part", "total"]);
+      return { steps: [st("general", "write", PS, [f, a, b], f === 0 ? `k² + ${a === 1 ? "" : a}k` : f === 1 ? pl([a * a, 2 * a * b, b * b], "k") : `k³ + ${a === 1 ? "" : a}k²`), ...w.steps.filter((x) => !late.has(x.id)), st("formulas", "evaluate", PS, [n], `${S1}, ${S2}, ${S3}`), ...w.steps.filter((x) => late.has(x.id)), st("combine", "add", PS, [], v)], answer: v };
     },
     // independent: add the n terms one by one
     validate: ([f, n, a, b], v) => {
@@ -4263,5 +4544,21 @@ function sys3Eqs([k, x, y, z, kind, m]: number[]): [number[], number][] {
 }
 
 // arith-ops@1: the families whose solutions show every signed operation explain those steps in one line each
-const OPS: Record<string, Record<string, [string, string]>> = { alsys: SYS_OPS, altria: SHOE_OPS, aldisk: DISK_OPS, alsym: SYM_OPS, alcoll: COLL_OPS, alrem: REM_OPS, alfack: FACK_OPS, almid: MID_OPS };
+const OPS: Record<string, Record<string, [string, string]>> = {
+  alsys: SYS_OPS, altria: SHOE_OPS, aldisk: DISK_OPS, alsym: SYM_OPS, alcoll: COLL_OPS, alrem: REM_OPS, alfack: FACK_OPS, almid: MID_OPS,
+  // arith-ops@2
+  alpmul: PMUL_OPS, alpdiv: SYNTH_OPS, alcub: { ...SYNTH_OPS, ...PAIR_OPS }, allcm: PAIR_OPS, alratl: PAIR_OPS, alratx: PAIR_OPS,
+  alcompx: COMPX_OPS, alsysw: SYS_OPS, alpsq: PSQ_OPS, aladd: ADD_OPS, almono: MONO_OPS, alldiv: LDIV_OPS, alsplit: SPLIT_OPS,
+  algcd3: { ...PAIR_OPS, ...TRIPLE_OPS }, alglp: { ...LINTIMES_OPS, ...SYNTH_OPS, ...PAIR_OPS }, alrop: { ...PAIR_OPS, ...ROP_OPS }, alsump: SUMP_OPS,
+  aldist: {
+    "across-squared": ["Across squared", "Square the across side by multiplying it by itself: two negatives give a positive."],
+    "up-squared": ["Up squared", "Square the up side the same way; a square is never negative."],
+  },
+  alchord: {
+    "radius-squared": ["The radius squared", "The radius is the longest side of the right triangle; square it by multiplying it by itself."],
+    "other-squared": ["The other side squared", "Square the known shorter side the same way."],
+    "difference": ["Take the squares away", "The radius is the hypotenuse, so the unknown side squared is radius² minus the other side squared."],
+  },
+  alkcase: { "k-value": ["m times the first coefficient", "The second equation is m times the first, so the matching coefficient is m times as big, with its sign."] },
+};
 B12.splice(0, B12.length, ...B12.map((d) => (OPS[d.id] ? withOps(d, OPS[d.id]) : d)));
