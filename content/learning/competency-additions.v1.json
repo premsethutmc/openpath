@@ -1,7 +1,7 @@
 {
- "version": "1.1.1",
+ "version": "1.1.2",
  "status": "provisional",
- "note": "Additions for My Learning Year on top of content/mathematics/curriculum.v1.json, which is unchanged. Micro-skills refine an existing competency (partOf); their evidence also counts for that parent competency in the shared ledger. 'supports' edges are teaching-navigation links used for prerequisite recovery; they are not the v1 inference prerequisites and do not change any estimate. Original, AI-assisted, not educator-reviewed. 1.1.0 adds micro-skills, supports, and two relation kinds that are never followed by recovery: 'alternatives' (another way to do the same work) and 'enrichment' (going further). Nothing in 1.0.0 is changed or removed. 1.1.1 adds supports for Find missing operands (addition and subtraction within 20, multiplication facts), replacing the disputed number-patterns edge in recovery.",
+ "note": "Additions for My Learning Year on top of content/mathematics/curriculum.v1.json, which is unchanged. Micro-skills refine an existing competency (partOf); their evidence also counts for that parent competency in the shared ledger. 'supports' edges are teaching-navigation links used for prerequisite recovery; they are not the v1 inference prerequisites and do not change any estimate. Original, AI-assisted, not educator-reviewed. 1.1.0 adds micro-skills, supports, and two relation kinds that are never followed by recovery: 'alternatives' (another way to do the same work) and 'enrichment' (going further). Nothing in 1.0.0 is changed or removed. 1.1.1 adds supports for Find missing operands (addition and subtraction within 20, multiplication facts), replacing the disputed number-patterns edge in recovery. 'placements' (matrix-placement@1) set the grades a competency is taught in where a board teaches it earlier than the frozen inventory says; the inventory itself is unchanged.",
  "competencies": [
   {
    "id": "MLY.mult.facts-2-5-10",
@@ -391,6 +391,130 @@
     "MATH.number.multiplication-tables"
    ],
    "note": "A missing operand is found by undoing the operation: □ + k and n − □ use addition and subtraction facts, k × □ uses multiplication facts."
+  },
+  {
+   "competency": "MATH.algebra.matrices",
+   "supports": [
+    "MATH.number.integer-multiply",
+    "MATH.number.integer-add"
+   ],
+   "note": "Every entry of a matrix sum, scalar multiple or product is integer arithmetic: products with signs, then sums (matrix-ops@1). Replaces the disputed inverse-functions edge. (sequence-audit@1)"
+  },
+  {
+   "competency": "MATH.algebra.inverse-functions",
+   "supports": [
+    "MATH.algebra.functions",
+    "MATH.algebra.linear-equations"
+   ],
+   "note": "Finding f⁻¹ means knowing what a function is and solving y = f(x) for x. (sequence-audit@1)"
+  },
+  {
+   "competency": "MATH.algebra.linear-two-variables",
+   "supports": [
+    "MATH.algebra.linear-equations",
+    "MATH.coordinate.cartesian"
+   ],
+   "note": "Solutions of ax + by = c are found by solving a linear equation for one letter and plotted as points. (sequence-audit@1)"
+  },
+  {
+   "competency": "MATH.algebra.quadratic-complex",
+   "supports": [
+    "MATH.algebra.quadratics",
+    "MATH.number.complex"
+   ],
+   "note": "The quadratic formula with a negative discriminant, written with i. (sequence-audit@1)"
+  },
+  {
+   "competency": "MATH.algebra.geometric-sequences",
+   "supports": [
+    "MATH.number.exponents"
+   ],
+   "note": "The n-th term arⁿ⁻¹ and the sum use powers. (sequence-audit@1)"
+  },
+  {
+   "competency": "MATH.algebra.linear-programming",
+   "supports": [
+    "MATH.algebra.inequalities",
+    "MATH.coordinate.straight-lines"
+   ],
+   "note": "The feasible region is drawn from linear inequalities and its corners are where lines meet. (sequence-audit@1)"
+  },
+  {
+   "competency": "MATH.trigonometry.heights-distances",
+   "supports": [
+    "MATH.trigonometry.ratios"
+   ],
+   "note": "Each height or distance is one trigonometric ratio in a right triangle. (sequence-audit@1)"
+  },
+  {
+   "competency": "MATH.geometry.circle-tangents",
+   "supports": [
+    "MATH.geometry.pythagoras"
+   ],
+   "note": "The length of a tangent from a point is found with Pythagoras on the radius at right angles. (sequence-audit@1)"
+  },
+  {
+   "competency": "MATH.algebra.algebra-simplify",
+   "supports": [
+    "MATH.algebra.variables"
+   ],
+   "note": "Collecting like terms means reading letters as numbers. (sequence-audit@1)"
+  },
+  {
+   "competency": "MATH.geometry.congruence",
+   "supports": [
+    "MATH.geometry.triangle-properties"
+   ],
+   "note": "The congruence criteria compare the sides and angles of triangles. (sequence-audit@1)"
+  },
+  {
+   "competency": "MATH.probability.random-variables",
+   "supports": [
+    "MATH.probability.events"
+   ],
+   "note": "A distribution gives the probability of each event X = x. (sequence-audit@1)"
+  },
+  {
+   "competency": "MATH.number.compound-interest",
+   "supports": [
+    "MATH.number.percentage"
+   ],
+   "note": "Each year adds a percentage of the amount. (sequence-audit@1)"
+  },
+  {
+   "competency": "MATH.algebra.inverse-proportion",
+   "supports": [
+    "MATH.number.proportion"
+   ],
+   "note": "Inverse proportion is read against direct proportion: the product, not the ratio, stays the same. (sequence-audit@1)"
+  },
+  {
+   "competency": "MATH.geometry.scaled-construction",
+   "supports": [
+    "MATH.geometry.similarity"
+   ],
+   "note": "A scaled figure is similar to the given one. (sequence-audit@1)"
+  },
+  {
+   "competency": "MATH.geometry.similarity",
+   "supports": [
+    "MATH.number.ratio"
+   ],
+   "note": "Corresponding sides of similar triangles are in the same ratio. (sequence-audit@1)"
+  },
+  {
+   "competency": "MATH.number.complex",
+   "supports": [
+    "MATH.number.real-numbers"
+   ],
+   "note": "A complex number a + bi is built from two real numbers. (sequence-audit@1)"
+  },
+  {
+   "competency": "MATH.coordinate.space-coordinates",
+   "supports": [
+    "MATH.coordinate.cartesian"
+   ],
+   "note": "Three-dimensional coordinates extend plane coordinates by one axis. (sequence-audit@1)"
   }
  ],
  "alternatives": [
@@ -423,6 +547,17 @@
     "MATH.calculus.differential-equations"
    ],
    "note": "Separable differential equations use the same integrals."
+  }
+ ],
+ "placements": [
+  {
+   "competency": "MATH.algebra.matrices",
+   "gradeRange": [
+    10,
+    12
+   ],
+   "evidence": "tn-g10:tn-g10-c03-o08",
+   "note": "matrix-placement@1: Tamil Nadu teaches matrix order, types, addition, subtraction, scalar multiples, products and transposes in Class 10 (the frozen inventory says Class 12, from CBSE). The Class 12 matrix families (apcode, aporth, aprot) keep grade 12 on each question."
   }
  ]
 }

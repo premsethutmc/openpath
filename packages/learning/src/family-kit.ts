@@ -319,6 +319,10 @@ export type Def = {
    *  does not give its own grade. `amounts`: the quantities the learner reads, works with or writes (the numeric answer is
    *  added for it). `labels`: numbers that name rather than count (calendar years); never counted. `step`: only for a
    *  sequence task, how much the sequence grows each time. A family without `band` stays in the class its skill starts in. */
+  /** question-needs@1: the skills every question of this family needs from other competencies, when its steps name none (the
+   *  order or type of a matrix needs no arithmetic). Declared, recovery checks exactly these instead of the competency's graph
+   *  supports, which describe the skill as a whole and may belong to its other families ([] = nothing below; teach the skill). */
+  needs?: string[];
   band?: (p: number[]) => { amounts: number[]; labels?: number[]; step?: number };
   /** form@1: the task is to expand or simplify, so the answer must be written without brackets or multiplication signs
    * (x² − 15x + 56, not (x − 8)(x − 7)): an answer equal in value but not expanded is not accepted. */
@@ -439,3 +443,46 @@ export const pairs = (p: number[], ranges: [number, number][], keep: (q: number[
   return out;
 };
 
+
+// ---------------------------------------------------------------- matrix-ops@1
+const signedOp = (v: unknown) => (Number(v) < 0 ? `(−${-Number(v)})` : String(v));
+const plain = (v: unknown) => (Number(v) < 0 ? `−${-Number(v)}` : String(v));
+/**
+ * matrix-ops@1: the arithmetic inside a product of whole-number matrices, one step per operation, so recovery can see it
+ * (operationTagged adds `uses: integer-multiply` to a product with a negative factor and `uses: integer-add` to a sum with a
+ * negative part). Entry (i, j) = a(i,1)·b(1,j) + a(i,2)·b(2,j) + … : each product is a step (r1c1-p1, r1c1-p2 …), then each
+ * running sum (r1c1-sum1 …). The method's own matrix steps stay as they were.
+ */
+export function matrixProductSteps(A: number[][], Bm: number[][], competency: string): Step[] {
+  const out: Step[] = [];
+  for (let i = 0; i < A.length; i++)
+    for (let j = 0; j < Bm[0].length; j++) {
+      const at = `r${i + 1}c${j + 1}`;
+      const ps = A[i].map((a, k) => a * Bm[k][j]);
+      A[i].forEach((a, k) => out.push({ id: `${at}-p${k + 1}`, op: "multiply", competency, inputs: [a, Bm[k][j]], value: ps[k] }));
+      let run = ps[0];
+      for (let k = 1; k < ps.length; k++) { out.push({ id: `${at}-sum${k}`, op: "add", competency, inputs: [run, ps[k]], value: run + ps[k] }); run += ps[k]; }
+    }
+  return out;
+}
+const ENTRY = /^r(\d+)c(\d+)-(p|sum|move|divide)\d*$/;
+const ENTRY_WHY: Record<string, string[]> = {
+  p: ["Multiply one entry of the row by the matching entry of the column. Keep the sign: different signs give a negative product, the same signs a positive one."],
+  sum: ["Add the products for this entry, with their signs."],
+  move: ["Do the same to this entry on both sides: take A's entry over to the other side."],
+  divide: ["Divide this entry by the number in front of X, keeping the sign."],
+};
+/** matrix-ops@1: a family whose steps include per-entry arithmetic explains those steps the same way (other steps unchanged). */
+export function entryOps(d: Def): Def {
+  const why = d.stepWhy, explain = d.explain;
+  return {
+    ...d,
+    stepWhy: (s) => { const m = ENTRY.exec(s.id); return m ? ENTRY_WHY[m[3]] : why ? why(s) : null; },
+    explain: (s) => {
+      const m = ENTRY.exec(s.id);
+      if (!m) return explain(s);
+      const sym = s.op === "multiply" ? "×" : s.op === "divide" ? "÷" : s.op === "subtract" ? "−" : "+";
+      return `Entry (${m[1]}, ${m[2]}): ${plain(s.inputs[0])} ${sym} ${signedOp(s.inputs[1])} = ${plain(s.value)}`;
+    },
+  };
+}

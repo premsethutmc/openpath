@@ -29,8 +29,8 @@ By grade:
 | 7 | 0 | 47 | 1 | 0 | 0 |
 | 8 | 0 | 43 | 1 | 0 | 0 |
 | 9 | 0 | 27 | 3 | 0 | 0 |
-| 10 | 0 | 42 | 2 | 0 | 0 |
-| 11 | 0 | 53 | 0 | 0 | 0 |
+| 10 | 0 | 44 | 2 | 0 | 0 |
+| 11 | 0 | 55 | 0 | 0 | 0 |
 | 12 | 0 | 70 | 0 | 1 | 0 |
 
 Every competency that has some content:
@@ -253,6 +253,7 @@ Every competency that has some content:
 | Combine functions by sum, difference, product, quotient and composition (`MATH.algebra.function-operations`) | 10–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families alcomp draft, alcompx draft, alfop draft). |
 | Solve pairs of linear equations (`MATH.algebra.linear-systems`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families alsys draft, alsysw draft, alcons draft, almeth draft, alkcase draft, alsysx draft). |
 | Solve linear systems in three variables (`MATH.algebra.linear-systems-three-variables`) | 10–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families al3sys draft, al3cons draft). |
+| Operate on matrices (`MATH.algebra.matrices`) | 10–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families apmmul draft, apmlin draft, apmcost draft, apmcon draft, apmtype draft, apmeq draft, apmmod draft, aprot draft, aporth draft, apcode draft, ajimul draft). |
 | Find square roots of polynomials (`MATH.algebra.polynomial-square-root`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families alpsq draft). |
 | Relate zeros of a polynomial to its graph and coefficients (`MATH.algebra.polynomial-zeros`) | 10–11 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ahzk draft, ajzero draft, ajzchk draft, alsym draft, alform draft, aldisk draft, alzgr draft). |
 | Interpret the quadratic discriminant (`MATH.algebra.quadratic-discriminant`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families disc draft, aodk draft, aodkr draft). |
@@ -264,6 +265,7 @@ Every competency that has some content:
 | Use tangent properties (`MATH.geometry.circle-tangents`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families amtlen draft, amtang draft, amtquad draft, amtcount draft, amline draft, amctan draft). |
 | Construct similar figures (`MATH.geometry.scaled-construction`) | 10–10 | Partially supported | No question family: only the module's own questions, so a learner can run out. |
 | Apply triangle similarity (`MATH.geometry.similarity`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families amsim draft, ambpt draft, amsarea draft, amsimc draft, amsimang draft, amalt draft, ambptc draft). |
+| Use transposes and symmetric/skew-symmetric decomposition (`MATH.matrices.transpose-symmetry`) | 10–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aqsym draft, aqtrab draft). |
 | Calculate measures of combined solids (`MATH.measurement.combined-solids`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families amcombv draft, amcombs draft, amrecast draft, amcube draft, ammodel draft). |
 | Calculate frustum surface area and volume (`MATH.measurement.frustum`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families amfrust draft). |
 | Calculate sector and segment areas (`MATH.measurement.sectors`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aiwiper draft, amseg draft, amclock draft, amsecinv draft). |
@@ -324,7 +326,6 @@ Every competency that has some content:
 | Evaluate and apply determinants (`MATH.algebra.determinants`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families det2 submitted, audt3 draft, audk draft, audsg draft, auinv draft). |
 | Analyse inverse functions (`MATH.algebra.inverse-functions`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families apinvf draft, apinvv draft). |
 | Solve graphical linear programming problems (`MATH.algebra.linear-programming`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aplpmax draft, aplpmin draft, aplpopt draft, aplpfeas draft). |
-| Operate on matrices (`MATH.algebra.matrices`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families apmmul draft, apmlin draft, apmcost draft, apmcon draft, apmtype draft, apmeq draft, apmmod draft, aprot draft, aporth draft, apcode draft). |
 | Solve systems using matrices (`MATH.algebra.matrix-systems`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families apsys3 draft, apsys2 draft, apsysw draft). |
 | Solve higher-degree polynomial equations using structure (`MATH.algebra.polynomial-equation-solving`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families approg draft, aprrt draft, apvolx draft, aprecip draft, apredu draft, apvolg draft). |
 | Determine the nature and number of roots of a polynomial (`MATH.algebra.polynomial-root-analysis`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families apconj draft, apdesc draft). |
@@ -363,7 +364,6 @@ Every competency that has some content:
 | Find minors, cofactors, adjoint and inverse of a square matrix (up to 3x3) (`MATH.matrices.adjoint-inverse`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families apinv2 draft, apadj3 draft). |
 | Reduce matrices to echelon form and find rank (`MATH.matrices.rank-row-reduction`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aprank draft, apgj3 draft). |
 | Test consistency of linear systems by the rank method (`MATH.matrices.system-consistency`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aqrank draft, aqcpar draft, aqsolset draft). |
-| Use transposes and symmetric/skew-symmetric decomposition (`MATH.matrices.transpose-symmetry`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aqsym draft, aqtrab draft). |
 | Describe loci and regions in the complex plane (`MATH.number.complex-locus`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ascloc draft). |
 | Apply de Moivre's theorem and find nth roots (`MATH.number.de-moivre-roots`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families asdemo draft, asroot draft). |
 | Apply Bayes theorem (`MATH.probability.bayes`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families asbayes draft, astotp draft). |
@@ -1158,9 +1158,9 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aplpmax: Maximising by the corner-point method | `MATH.algebra.linear-programming` | 400 | 0 | 0/165/235 | `6c59e58d` |
 | aplpmin: Minimising over an unbounded feasible region | `MATH.algebra.linear-programming` | 400 | 0 | 0/181/219 | `d12b29d4` |
 | aplpopt: The optimal corner point of a linear programme | `MATH.algebra.linear-programming` | 400 | 0 | 0/154/246 | `99b333c1` |
-| apmmul: Multiplying two 2 × 2 matrices | `MATH.algebra.matrices` | 400 | 0 | 13/170/217 | `36dde471` |
-| apmlin: Solving a matrix equation kX ± A = B | `MATH.algebra.matrices` | 400 | 0 | 69/143/188 | `4fe31af0` |
-| apmcost: A matrix product as a total bill | `MATH.algebra.matrices` | 300 | 0 | 3/297/0 | `6632164b` |
+| apmmul: Multiplying two 2 × 2 matrices | `MATH.algebra.matrices` | 400 | 0 | 13/170/217 | `772fca9e` |
+| apmlin: Solving a matrix equation kX ± A = B | `MATH.algebra.matrices` | 400 | 0 | 69/143/188 | `44a239d0` |
+| apmcost: A matrix product as a total bill | `MATH.algebra.matrices` | 300 | 0 | 3/297/0 | `0d7993e6` |
 | apsys3: Solving three equations by X = A⁻¹B | `MATH.algebra.matrix-systems` | 400 | 0 | 0/74/326 | `f6015875` |
 | apsys2: Solving two equations with an inverse matrix | `MATH.algebra.matrix-systems` | 400 | 0 | 27/135/238 | `a4bf92dc` |
 | approg: A cubic whose roots are in progression | `MATH.algebra.polynomial-equation-solving` | 192 | 0 | 72/72/48 | `c5f938f0` |
@@ -1178,13 +1178,13 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | apmcon: Constructing a matrix from a rule aᵢⱼ (and its transpose) | `MATH.algebra.matrices` | 160 | 0 | 20/12/128 | `1d436557` |
 | apmtype: The order and the type of a matrix | `MATH.algebra.matrices` | 279 | 0 | 213/0/66 | `5eab4334` |
 | apmeq: Equality of matrices | `MATH.algebra.matrices` | 2171 | 0 | 1859/156/156 | `7f2b85c1` |
-| apmmod: Modelling a situation with a matrix product | `MATH.algebra.matrices` | 300 | 0 | 0/5/295 | `68ad8103` |
+| apmmod: Modelling a situation with a matrix product | `MATH.algebra.matrices` | 300 | 0 | 0/5/295 | `887561d2` |
 | apsysw: Word problems with three unknowns, solved by the inverse, Cramer's rule or Gaussian elimination | `MATH.algebra.matrix-systems` | 400 | 0 | 0/180/220 | `e619a02b` |
 | aplpfeas: Linear programming: bounded, unbounded or infeasible? | `MATH.algebra.linear-programming` | 400 | 0 | 100/100/200 | `89d636ed` |
 | apsapp: Approximate values from the binomial, exponential and logarithmic series | `MATH.sequences.infinite-series-expansions` | 102 | 0 | 18/26/58 | `bdcf8b77` |
-| aprot: Rotating and reflecting points with a 2 × 2 matrix | `MATH.algebra.matrices` | 400 | 0 | 266/134/0 | `0f1d0a7c` |
-| aporth: The inverse of an orthogonal matrix | `MATH.algebra.matrices` | 208 | 0 | 0/64/144 | `e3d91669` |
-| apcode: Encoding and decoding a message with a matrix | `MATH.algebra.matrices` | 300 | 0 | 150/150/0 | `61b2f304` |
+| aprot: Rotating and reflecting points with a 2 × 2 matrix | `MATH.algebra.matrices` | 400 | 0 | 266/134/0 | `a8498ec0` |
+| aporth: The inverse of an orthogonal matrix | `MATH.algebra.matrices` | 208 | 0 | 0/64/144 | `77e00d57` |
+| apcode: Encoding and decoding a message with a matrix | `MATH.algebra.matrices` | 300 | 0 | 150/150/0 | `4bd42c08` |
 | apgj3: The inverse of a 3 × 3 matrix by the Gauss–Jordan method | `MATH.matrices.rank-row-reduction` | 200 | 0 | 0/108/92 | `f805c836` |
 | aprecip: Solving a reciprocal equation | `MATH.algebra.polynomial-equation-solving` | 132 | 0 | 0/6/126 | `b6195070` |
 | apredu: Equations reducible to quadratics: √x and exponential substitutions | `MATH.algebra.polynomial-equation-solving` | 129 | 0 | 36/21/72 | `faff99ef` |
@@ -1192,8 +1192,8 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | apvbox: Roots and coefficients: the measurements of a box | `MATH.algebra.vieta-relations` | 660 | 0 | 330/165/165 | `82b62d05` |
 | aqrank: Deciding the number of solutions of a 3 × 3 system by ranks | `MATH.matrices.system-consistency` | 400 | 0 | 71/195/134 | `c2e9c6cf` |
 | aqcpar: Finding the parameter values that make a system singular or consistent | `MATH.matrices.system-consistency` | 400 | 0 | 97/199/104 | `4bef958a` |
-| aqsym: Writing a 3 × 3 matrix as a symmetric plus a skew-symmetric matrix | `MATH.matrices.transpose-symmetry` | 400 | 0 | 43/135/222 | `50667d56` |
-| aqtrab: The transpose of a product of 2 × 2 matrices | `MATH.matrices.transpose-symmetry` | 400 | 0 | 12/127/261 | `8308ea4f` |
+| aqsym: Writing a 3 × 3 matrix as a symmetric plus a skew-symmetric matrix | `MATH.matrices.transpose-symmetry` | 400 | 0 | 43/135/222 | `ccc96fc0` |
+| aqtrab: The transpose of a product of 2 × 2 matrices | `MATH.matrices.transpose-symmetry` | 400 | 0 | 12/127/261 | `2e6054f3` |
 | aqbinid: The identity element and inverses for a binary operation | `MATH.sets-relations.binary-operations` | 300 | 0 | 12/152/136 | `569d7502` |
 | aqbinp: Is a binary operation commutative, associative, both or neither? | `MATH.sets-relations.binary-operations` | 147 | 0 | 62/46/39 | `248591d9` |
 | aqonto: Classifying a function as one-one, onto or bijective | `MATH.sets-relations.function-types` | 277 | 0 | 84/102/91 | `ecef21ba` |
@@ -1539,8 +1539,8 @@ By grade (a competency spanning grades counts in each):
 | 7 | 48 | 48 | 0 |
 | 8 | 44 | 44 | 0 |
 | 9 | 30 | 30 | 0 |
-| 10 | 44 | 44 | 0 |
-| 11 | 53 | 53 | 0 |
+| 10 | 46 | 46 | 0 |
+| 11 | 55 | 55 | 0 |
 | 12 | 71 | 70 | 0 |
 
 ## Sample releases
@@ -1714,7 +1714,7 @@ By grade (a competency spanning grades counts in each):
 
 | Competency | Status | Why |
 |---|---|---|
-| Operate on matrices (`MATH.algebra.matrices`) | Complete, awaiting review | Complete; awaiting educator review (module draft; families apmmul draft, apmlin draft, apmcost draft, apmcon draft, apmtype draft, apmeq draft, apmmod draft, aprot draft, aporth draft, apcode draft). |
+| Operate on matrices (`MATH.algebra.matrices`) | Complete, awaiting review | Complete; awaiting educator review (module draft; families apmmul draft, apmlin draft, apmcost draft, apmcon draft, apmtype draft, apmeq draft, apmmod draft, aprot draft, aporth draft, apcode draft, ajimul draft). |
 | Evaluate and apply determinants (`MATH.algebra.determinants`) | Complete, awaiting review | Complete; awaiting educator review (module draft; families det2 submitted, audt3 draft, audk draft, audsg draft, auinv draft). |
 | Test continuity (`MATH.calculus.continuity`) | Complete, awaiting review | Complete; awaiting educator review (module draft; families aqcontk draft, aqcontd draft). |
 | Apply differentiation rules (`MATH.calculus.derivative-rules`) | Complete, awaiting review | Complete; awaiting educator review (module draft; families dpow draft, dprod draft, audsum draft, audquo draft, audch draft, audinv draft, audel draft). |

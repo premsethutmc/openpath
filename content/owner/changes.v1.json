@@ -4,6 +4,26 @@
  "entries": [
   {
    "date": "2026-11-29",
+   "status": "pending",
+   "title": "Matrices: a sign slip now leads to multiplying negative numbers, not inverse functions",
+   "what": "A Class 10 child who multiplied two matrices correctly but made (−3) × 4 positive used to be sent to inverse functions, asked about it twice and handed to a teacher. Now every product and sum inside a matrix product is a step the app can see, it predicts the answer a sign slip gives (product by product, so 4 + (−2)(5) becomes 14, not 6), checks it with a second matrix, teaches multiplying negative numbers and comes back to the matrix. Matrices are now a Class 10 skill for Tamil Nadu; inverse, orthogonal, rotation and symmetric-plus-skew matrix questions stay Class 12. The competency map no longer joins skills just because one was listed after the other: 27 such links are dropped (matrices ← inverse functions, linear equations in two variables ← factor theorem, and the rest of the Class 11–12 chain), 5 are kept as background only, and the dropped ones are replaced by what the maths actually needs. Child lab: S13 now passes, with a new control S13c (the lesson does not take: the app stops for a teacher and claims nothing).",
+   "links": [
+    {
+     "label": "Matrices (child's view)",
+     "href": "/year/#try-skill=MATH.algebra.matrices"
+    },
+    {
+     "label": "Multiplying integers (child's view)",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    },
+    {
+     "label": "Child lab scorecard",
+     "href": "/owner/#lab"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-29",
    "status": "live",
    "title": "Subtracting a negative now counts as its own fact",
    "what": "Before, the app treated (−28) − (−31) as the same kind of sum as (−3) + 1, because it works both out as an addition. So a child who still got subtracting a negative wrong could be shown as knowing integer addition after getting an easy addition right. Now subtracting a negative is a fact of its own: it stays held until the child gets one right on their own. Child lab: S20 is now handled.",
