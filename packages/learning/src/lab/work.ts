@@ -14,7 +14,7 @@
 import type { Question } from "../content";
 
 /** "move" (a, b): a term b carried across "=" to the side that holds a — exactly a − b (it changes its sign on the way) */
-export type Op = "mul" | "div" | "add" | "sub" | "pow" | "root" | "move";
+export type Op = "mul" | "div" | "add" | "sub" | "pow" | "root" | "fbottom" | "fscale" | "move";
 /** one fact the child recalls or one operation it performs, with which slip (if any) changed it */
 export interface Fact { op: Op; a: number; b: number; result: number; slip: string | null }
 export interface Ops { fact(op: Op, a: number, b: number): Fact }
@@ -22,8 +22,11 @@ export interface Step { n: number; op: Op | "compare" | "order" | "pick"; args: 
 export interface Work { route: string; steps: Step[]; text: string; note?: string }
 export type Worked = { ok: true; work: Work } | { ok: false; why: string };
 
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : Math.abs(a));
+/** fbottom: the bottom two fractions (bottoms a and b) are added over; fscale: what a top over bottom a is multiplied by
+ * to rename it over bottom b */
 export const exact = (op: Op, a: number, b: number): number =>
-  op === "mul" ? a * b : op === "div" ? a / b : op === "add" ? a + b : op === "sub" ? a - b : op === "pow" ? a ** b : op === "move" ? a - b : Math.sqrt(a);
+  op === "fbottom" ? (a * b) / gcd(a, b) : op === "fscale" ? b / a : op === "mul" ? a * b : op === "div" ? a / b : op === "add" ? a + b : op === "sub" ? a - b : op === "pow" ? a ** b : op === "move" ? a - b : Math.sqrt(a);
 
 interface Val { v: number; ref: number | "given" }
 /** a calculation in progress: every value carries where it came from */
@@ -190,6 +193,31 @@ function splitPair(calc: Calc, P: number, S: number): { r: number; s: number; ex
   return { r: best.r, s: best.s, exact: best.sum === S };
 }
 
+/** a + c over a common bottom, the child's way: the wholes added, a bottom both share (fbottom), each top renamed over it
+ * (fscale, then × with its own facts), the tops added */
+function fracSum(calc: Calc, w1: Val | null, a: Val, b: Val, w2: Val | null, c: Val, d: Val): number {
+  const L = calc.fact("fbottom", b, d);
+  const top = calc.add(calc.mul(a, calc.fact("fscale", b, L)), calc.mul(c, calc.fact("fscale", d, L)));
+  const part = calc.fact("div", top, L);
+  const whole = w1 && w2 ? calc.add(w1, w2) : w1 ?? w2;
+  return whole ? calc.add(whole, part).v : part.v;
+}
+/** a − c: both written as improper fractions, over a common bottom (the smallest multiple of both, listed, not recalled), then
+ * the tops taken away with its own facts */
+function fracDiff(calc: Calc, w1: Val | null, a: Val, b: Val, w2: Val | null, c: Val, d: Val): number {
+  const top1 = w1 ? calc.add(calc.mul(w1, b), a) : a, top2 = w2 ? calc.add(calc.mul(w2, d), c) : c;
+  let l = b.v; while (l % d.v !== 0) l += b.v;
+  calc.steps.push({ n: calc.steps.length + 1, op: "pick", args: [b.v, d.v], from: [b.ref, d.ref], value: l, slip: null, note: "smallest multiple of both bottoms" });
+  const L: Val = { v: l, ref: calc.steps.length };
+  const top = calc.sub(calc.mul(top1, calc.div(L, b)), calc.mul(top2, calc.div(L, d)));
+  return calc.fact("div", top, L).v;
+}
+/** a value as a mixed number in its simplest form ("3 51/56"), a whole number, or a proper fraction */
+function mixedText(v: number): string | null {
+  if (!Number.isFinite(v) || v < 0) return null;
+  const w = Math.floor(v + 1e-9), f = fmt(v - w);
+  return f === null ? null : f === "0" ? String(w) : w === 0 ? f : `${w} ${f}`;
+}
 /** one side of a linear equation as written ("2x + 5", "x − 11", "5(x − 4)", "19 − 4"), term by term with signs; null if not */
 type Term = { x: number; n: number; bracket?: number };
 export function linearSide(src: string): Term[] | null {
@@ -424,6 +452,42 @@ const SHAPES: Shape[] = [
     const p = (m[1] === "+" ? 1 : -1) * Number(m[2]), r = (m[3] === "+" ? 1 : -1) * Number(m[4]);
     return { value: calc.add(calc.given(p), calc.given(r)).v, route: "box = p + q" };
   },
+  // fractions added or taken away, plain ("1/2 + 1/3 = ?", "1 5/8 − 2/7 = ? …") or in a story (a jug, a ribbon, a walk)
+  (q, calc) => {
+    const F = String.raw`(?:(\d+) )?(\d+)\/(\d+)`;
+    let m = new RegExp(String.raw`^${F} ([+−-]) ${F} = \?`).exec(q.prompt), minus = false;
+    let t: [string | undefined, string, string, string | undefined, string, string];
+    if (m) { minus = m[4] !== "+"; t = [m[1], m[2], m[3], m[5], m[6], m[7]]; }
+    else {
+      const st = new RegExp(String.raw`(\d+)\/(\d+) (?:km|kg|m|litre)\b.*?(\d+)\/(\d+) (?:km|kg|m|litre)\b.*How many [a-z ]+? (?:are|is|does|do)\b(.*)\?`).exec(q.prompt);
+      if (!st) return null;
+      minus = /left|still to go/.test(st[5]); t = [undefined, st[1], st[2], undefined, st[3], st[4]];
+    }
+    const [w1, a1, b1, w2, a2, b2] = t.map((x) => (x === undefined ? null : calc.given(Number(x))));
+    const v = minus ? fracDiff(calc, w1, a1!, b1!, w2, a2!, b2!) : fracSum(calc, w1, a1!, b1!, w2, a2!, b2!);
+    return q.type === "mixed" || /as a mixed number/.test(q.prompt) ? { value: null, text: mixedText(v) ?? undefined, route: minus ? "fractions: take away over a common bottom" : "fractions: add the wholes, then the parts over a common bottom" }
+      : { value: v, route: minus ? "fractions: take away over a common bottom" : "fractions: common bottom, rename, add the tops" };
+  },
+  // pieces of a whole: N equal pieces, K eaten (or K left): how many are left (or were eaten); K of N shaded: K/N
+  (q, calc) => {
+    const m = /has (\d+) equal pieces\. (?:\w+ eats (\d+)\. How many \w+ are left|(\d+) (?:is|are) left\. How many \w+ were eaten)\?/.exec(q.prompt);
+    if (m) return { value: calc.sub(calc.given(Number(m[1])), calc.given(Number(m[2] ?? m[3]))).v, route: "pieces: all − taken" };
+    const f = /cut into (\d+) equal parts and (\d+) (?:is|are) shaded\. What fraction is shaded\?/.exec(q.prompt);
+    return f ? { value: null, text: `${f[2]}/${f[1]}`, route: "pieces: shaded of all" } : null;
+  },
+  // N pieces of different sizes, one eaten: a fraction counts equal pieces, so the option that says the pieces are not equal
+  (q) => {
+    if (!/cut into \d+ pieces of different sizes.*Is 1\/\d+ of/.test(q.prompt) || !q.options) return null;
+    const hit = q.options.filter((o) => /not equal/i.test(o));
+    return hit.length === 1 ? { value: null, text: hit[0], route: "fractions count equal pieces" } : null;
+  },
+  // an equivalent fraction with a box: 1/3 = □/6 (the top times what the bottom was multiplied by), or 1/3 = 2/□
+  (q, calc) => {
+    const m = /(\d+)\/(\d+) = (□|\d+)\/(□|\d+)/.exec(q.prompt); if (!m || !/box|□/.test(q.prompt) || (m[3] === "□") === (m[4] === "□")) return null;
+    const [a, b] = [calc.given(Number(m[1])), calc.given(Number(m[2]))];
+    if (m[3] === "□") return { value: calc.mul(a, calc.div(calc.given(Number(m[4])), b)).v, route: "equivalent fraction: same multiplier top and bottom" };
+    return { value: calc.mul(b, calc.div(calc.given(Number(m[3])), a)).v, route: "equivalent fraction: same multiplier top and bottom" };
+  },
   // ? × 7 = 56
   (q, calc) => { const m = new RegExp(String.raw`^(?:\?\s*×\s*(${NUM})|(${NUM})\s*×\s*\?)\s*=\s*(${NUM})`).exec(q.prompt); return m ? { value: calc.div(calc.given(num(m[3])), calc.given(num(m[1] ?? m[2]))).v, route: "missing factor" } : null; },
   // splitting 196 into 140 + 56 … 196 ÷ 7
@@ -552,6 +616,10 @@ export function pickOption(options: string[], value: number | null, text: string
   const asNum = (x: string) => { const n = norm(x); return n in NUMBER_WORDS ? NUMBER_WORDS[n] : /^-?\d+(\.\d+)?$/.test(n) ? Number(n) : null; };
   const want = text ?? (value === null ? null : fmt(value));
   if (want === null) return null;
+  // written exactly as offered first, so a mixed number "4 1/10" is not taken for the improper "41/10"
+  const sp = (x: string) => x.replace(/[−–]/g, "-").trim().replace(/\s+/g, " ").toLowerCase();
+  const k0 = options.findIndex((o) => sp(o) === sp(want));
+  if (k0 >= 0) return { letter: String.fromCharCode(65 + k0) };
   const k = options.findIndex((o) => norm(o) === norm(want) || (value !== null && asNum(o) === value));
   if (k >= 0) return { letter: String.fromCharCode(65 + k) };
   // its own numbers, as a tuple or list, are not offered: the option whose numbers are nearest, place by place (noted)

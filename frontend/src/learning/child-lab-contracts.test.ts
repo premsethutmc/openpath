@@ -31,7 +31,7 @@ for (const k of K) {
   });
 }
 test("contracts: every scenario that assumes teaching works at once on a slip has a control where it does not", () => {
-  for (const id of ["S01", "S02", "S08", "S15", "S16", "S23"]) { const p = byId.get(id)!.pairedWith; assert.ok(p && byId.get(p)!.policy.kind === "unsuccessful", `${id} needs an unsuccessful-learning control`); }
+  for (const id of ["S01", "S02", "S08", "S15", "S16", "S22", "S23"]) { const p = byId.get(id)!.pairedWith; assert.ok(p && byId.get(p)!.policy.kind === "unsuccessful", `${id} needs an unsuccessful-learning control`); }
 });
 test("contracts: every mutant is declared caught by some scenario", () => {
   for (const m of MUTANTS) assert.ok(K.some((k) => k.kills.includes(m.id)), `no scenario is meant to catch ${m.id}`);
