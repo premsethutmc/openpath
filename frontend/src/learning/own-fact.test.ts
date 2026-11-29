@@ -42,3 +42,15 @@ test("status@2 is unchanged: one slip on a fact after the skill is shown does no
   assert.equal(l.ev().factHeld, undefined);
   assert.ok(["independent", "transfer"].includes(l.ev().status), l.ev().status);
 });
+test("subtract-negative@1: a wrong (−28) − (−31) is not cleared by a right (−3) + 1 (child lab S20)", () => {
+  let now = Date.parse("2026-11-02T09:00:00Z");
+  const events: LearningRecord[] = [];
+  const ctx = () => ({ learnerId: "sub-neg", sessionId: "s1", at: new Date((now += 60_000)).toISOString() });
+  events.push(make.enrol(ctx(), 7, "2026-27", boardFor("tn", 7)!) as LearningRecord);
+  const answer = (q: string, r: string) => events.push(make.attempt(ctx(), q, r, "practice" as never, {}) as LearningRecord);
+  const IA = "MATH.number.integer-add";
+  answer("gen:aiint:-28,-31,1", "-59"); answer("gen:aiint:-38,35,1", "-73"); answer("gen:aiint:-3,1,0", "-2"); answer("gen:aiint:4,-9,0", "-5");
+  const ev = learnerState("sub-neg", events, now, { currentSession: "s1" }).evidence(IA);
+  assert.ok(!["independent", "transfer", "verified"].includes(ev.status), ev.status);
+  assert.equal(ev.factHeld?.key, "IA:subtract:--");
+});

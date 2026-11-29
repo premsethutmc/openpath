@@ -3,6 +3,22 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-11-29",
+   "status": "proposed",
+   "title": "Subtracting a negative now counts as its own fact",
+   "what": "Before, the app treated (−28) − (−31) as the same kind of sum as (−3) + 1, because it works both out as an addition. So a child who still got subtracting a negative wrong could be shown as knowing integer addition after getting an easy addition right. Now subtracting a negative is a fact of its own: it stays held until the child gets one right on their own. Child lab: S20 is now handled.",
+   "links": [
+    {
+     "label": "Integer addition and subtraction (child's view)",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Child lab scorecard",
+     "href": "/owner/#lab"
+    }
+   ]
+  },
+  {
    "date": "2026-11-28",
    "status": "live",
    "commit": "94889f1",
