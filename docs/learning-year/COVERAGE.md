@@ -811,7 +811,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aicarea: Area of a circle | `MATH.measurement.circle-area` | 90 | 0 | 5/21/64 | `70f1d187` |
 | aiwheel: Distance travelled by a wheel | `MATH.measurement.circle-area` | 300 | 0 | 34/116/150 | `628ce92a` |
 | aisector: Arc length, area and perimeter of a sector | `MATH.measurement.circle-area` | 234 | 0 | 36/90/108 | `ecf80fe9` |
-| airing: Area of a circular path (a ring) | `MATH.measurement.circle-area` | 114 | 0 | 18/66/30 | `15dc996b` |
+| airing: Area of a circular path (a ring) | `MATH.measurement.circle-area` | 114 | 0 | 18/66/30 | `6ef3f0f7` |
 | aipara: Area and perimeter of a parallelogram | `MATH.measurement.parallelogram-rhombus-area` | 400 | 0 | 132/119/149 | `725225b1` |
 | airhomb: Area of a rhombus from its diagonals | `MATH.measurement.parallelogram-rhombus-area` | 300 | 0 | 28/74/198 | `884bf005` |
 | aitsa: Total surface area of a cuboid or cube | `MATH.measurement.surface-area-intro` | 300 | 0 | 8/47/245 | `3aa5850d` |
@@ -837,7 +837,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aipi: Circumference ÷ diameter, and values of π through history | `MATH.measurement.circle-area` | 300 | 0 | 148/5/147 | `b756a7f4` |
 | aiconvex: Convex, non-convex, or not a quadrilateral? | `MATH.geometry.quadrilaterals` | 229 | 0 | 80/70/79 | `8bf112db` |
 | aiwiper: Areas of wipers, tile designs and lighthouse beams | `MATH.measurement.sectors` | 177 | 0 | 20/6/151 | `6480f618` |
-| aihollow: Surface area and volume of a hollow cylinder (a pipe) | `MATH.measurement.cylinder` | 400 | 0 | 134/133/133 | `cc274519` |
+| aihollow: Surface area and volume of a hollow cylinder (a pipe) | `MATH.measurement.cylinder` | 400 | 0 | 134/133/133 | `4b33ca8d` |
 | airad: Finding the radius or diameter from the circumference | `MATH.measurement.circle-area` | 130 | 0 | 40/20/70 | `a2029733` |
 | aidword: Word problems with dividing decimals | `MATH.number.decimal-product` | 400 | 0 | 287/71/42 | `44b698e3` |
 | ajord: Ordering positive and negative integers | `MATH.number.integers` | 400 | 0 | 167/80/153 | `1c3da191` |
@@ -892,7 +892,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | akscid: Writing a number in scientific notation as an ordinary number | `MATH.number.scientific-notation` | 400 | 0 | 130/194/76 | `dd572373` |
 | aksqf: Square root of a larger perfect square or decimal | `MATH.number.square-roots` | 176 | 0 | 25/88/63 | `ee26cc26` |
 | aksqe: Between which two whole numbers a square root lies | `MATH.number.square-roots` | 300 | 0 | 33/45/222 | `2f79debb` |
-| aksqb: How many numbers lie between two consecutive squares | `MATH.number.square-roots` | 98 | 0 | 11/18/69 | `c94deec6` |
+| aksqb: How many numbers lie between two consecutive squares | `MATH.number.square-roots` | 98 | 0 | 11/18/69 | `6097762c` |
 | akchance: Probability from 0 (impossible) to 1 (certain) | `MATH.probability.chance-language` | 400 | 0 | 115/125/160 | `e08452a4` |
 | akexp: Experimental probability from a frequency table | `MATH.probability.experimental` | 400 | 0 | 112/168/120 | `779c14c4` |
 | akss: Counting the outcomes of choices made in stages | `MATH.probability.sample-space` | 375 | 0 | 36/39/300 | `229fd506` |
@@ -992,14 +992,14 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | amconev: Volume of a cone | `MATH.measurement.cones-spheres` | 106 | 0 | 8/45/53 | `9f4bfad0` |
 | amsph: Surface area and volume of a sphere or hemisphere | `MATH.measurement.cones-spheres` | 112 | 0 | 28/56/28 | `9c8a4c51` |
 | amshell: Hollow spheres and hemispherical bowls | `MATH.measurement.cones-spheres` | 300 | 0 | 99/101/100 | `df3baa71` |
-| amheron: Area of a triangle by Heron's formula | `MATH.measurement.heron` | 400 | 0 | 19/110/271 | `eb5c7224` |
-| amherq: Area of a quadrilateral split along a diagonal | `MATH.measurement.heron` | 112 | 0 | 33/54/25 | `4dc63eb5` |
-| ambrahma: Area of a cyclic quadrilateral by Brahmagupta's formula | `MATH.measurement.brahmagupta-formula` | 300 | 0 | 23/69/208 | `1cba2e31` |
+| amheron: Area of a triangle by Heron's formula | `MATH.measurement.heron` | 400 | 0 | 19/110/271 | `06873f20` |
+| amherq: Area of a quadrilateral split along a diagonal | `MATH.measurement.heron` | 112 | 0 | 33/54/25 | `ffc92b40` |
+| ambrahma: Area of a cyclic quadrilateral by Brahmagupta's formula | `MATH.measurement.brahmagupta-formula` | 300 | 0 | 23/69/208 | `b60745ca` |
 | ampyrs: Surface area of a square pyramid | `MATH.measurement.pyramids` | 92 | 0 | 23/46/23 | `6de4e73a` |
-| ampyrv: Volume of a pyramid | `MATH.measurement.pyramids` | 300 | 0 | 100/100/100 | `78dc3b79` |
+| ampyrv: Volume of a pyramid | `MATH.measurement.pyramids` | 300 | 0 | 100/100/100 | `b96904e8` |
 | amcombv: Volume of a solid made of two or three basic solids | `MATH.measurement.combined-solids` | 300 | 0 | 34/191/75 | `bf0549c0` |
 | amcombs: Surface area of a combined solid (only the outside faces) | `MATH.measurement.combined-solids` | 295 | 0 | 44/67/184 | `1df8a155` |
-| amrecast: Melting and recasting solids | `MATH.measurement.combined-solids` | 300 | 0 | 53/209/38 | `8b46f1a6` |
+| amrecast: Melting and recasting solids | `MATH.measurement.combined-solids` | 300 | 0 | 53/209/38 | `3d62080f` |
 | amfrust: Volume and surface area of a frustum of a cone | `MATH.measurement.frustum` | 300 | 0 | 60/131/109 | `f43915f8` |
 | amseg: Area of a segment of a circle | `MATH.measurement.sectors` | 122 | 0 | 40/21/61 | `a871b69f` |
 | amclock: Area swept and distance travelled by a clock hand | `MATH.measurement.sectors` | 300 | 0 | 42/126/132 | `62f861ed` |
@@ -1010,9 +1010,9 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | amirr: Picking out the irrational number | `MATH.number.real-numbers` | 300 | 0 | 65/200/35 | `50c4d84f` |
 | amsim: Unknown side of similar triangles | `MATH.geometry.similarity` | 300 | 0 | 60/140/100 | `35dc0dd3` |
 | ambpt: The basic proportionality theorem | `MATH.geometry.similarity` | 300 | 0 | 100/100/100 | `d03874e6` |
-| amsarea: Areas of similar triangles | `MATH.geometry.similarity` | 300 | 0 | 47/103/150 | `0f755043` |
+| amsarea: Areas of similar triangles | `MATH.geometry.similarity` | 300 | 0 | 47/103/150 | `582a25db` |
 | amtlen: Length of a tangent from an external point | `MATH.geometry.circle-tangents` | 300 | 0 | 18/87/195 | `6c276abb` |
-| amtang: Angles made by tangents | `MATH.geometry.circle-tangents` | 248 | 0 | 71/71/106 | `ee19ede1` |
+| amtang: Angles made by tangents | `MATH.geometry.circle-tangents` | 248 | 0 | 71/71/106 | `4771eb10` |
 | amtquad: Tangent lengths in shapes drawn round a circle | `MATH.geometry.circle-tangents` | 300 | 0 | 150/150/0 | `1747d9f2` |
 | amceva: Ceva's and Menelaus' theorems: the missing ratio | `MATH.geometry.ceva-menelaus` | 300 | 0 | 88/62/150 | `d74855bd` |
 | ammid: Using the midpoint theorem | `MATH.geometry.midpoint-theorem` | 257 | 0 | 38/38/181 | `ee117280` |
@@ -1025,13 +1025,13 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | amnline: Absolute values and distances of rational numbers on the number line | `MATH.number.real-numbers` | 450 | 0 | 150/150/150 | `9f97be9b` |
 | amcyc: Cyclic patterns in recurring decimals (sevenths and thirteenths) | `MATH.number.real-numbers` | 400 | 0 | 0/167/233 | `c7552215` |
 | amdec: A fraction as a terminating or recurring decimal | `MATH.number.real-numbers` | 88 | 0 | 6/36/46 | `c9b5be98` |
-| amrop: Operations on real numbers: adding and multiplying surds | `MATH.number.real-numbers` | 400 | 0 | 175/50/175 | `4f77ab2c` |
+| amrop: Operations on real numbers: adding and multiplying surds | `MATH.number.real-numbers` | 400 | 0 | 175/50/175 | `3d70f730` |
 | amcube: Surface area and volume of a cube combined with a hemisphere or cylinder | `MATH.measurement.combined-solids` | 400 | 0 | 122/54/224 | `0fc45fc3` |
 | ammodel: Modelling real objects (tents, bowls, tanks, cones) as combinations of solids | `MATH.measurement.combined-solids` | 818 | 0 | 4/132/682 | `2914f74a` |
 | amcshape: Area and perimeter of composite shapes with semicircles, quadrants, triangles and trapeziums | `MATH.measurement.trapezium-area` | 450 | 0 | 90/180/180 | `715df9f8` |
 | ammidc: Using the converse of the midpoint theorem | `MATH.geometry.midpoint-theorem` | 400 | 0 | 134/266/0 | `b5d19f82` |
 | ampyrp: Surface area of pyramids with rectangular, triangular, hexagonal and other bases | `MATH.measurement.pyramids` | 400 | 0 | 100/100/200 | `67f7f86e` |
-| amsimc: Which similarity criterion applies: AA, SSS, SAS, or not similar? | `MATH.geometry.similarity` | 336 | 0 | 48/216/72 | `3c625c1b` |
+| amsimc: Which similarity criterion applies: AA, SSS, SAS, or not similar? | `MATH.geometry.similarity` | 336 | 0 | 48/216/72 | `78ee8cdc` |
 | amsimang: Unknown angles from AA similarity | `MATH.geometry.similarity` | 400 | 0 | 134/133/133 | `97e929bd` |
 | amalt: Altitudes and perimeters of similar triangles | `MATH.geometry.similarity` | 400 | 0 | 267/0/133 | `fe353d53` |
 | ambptc: Using the converses of the BPT and the angle bisector theorem | `MATH.geometry.similarity` | 1076 | 0 | 0/360/716 | `b407a4b5` |
@@ -1463,7 +1463,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | avpmiss: The missing term of a proportion | `MATH.number.proportion` | 400 | 0 | 34/166/200 | `68c56919` |
 | avdirv: Do two quantities vary directly? | `MATH.number.proportion` | 300 | 0 | 98/102/100 | `82a7d825` |
 | avmiss: A missing value from the mean, and deviations from the mean | `MATH.statistics.averages-intro` | 420 | 0 | 65/139/216 | `2441a138` |
-| avfmed: The median of data in a frequency table | `MATH.statistics.median-mode` | 420 | 0 | 19/319/82 | `0dd94b6a` |
+| avfmed: The median of data in a frequency table | `MATH.statistics.median-mode` | 420 | 0 | 19/319/82 | `1090dffa` |
 | avcond: Conditional probability from P(A ∩ B) and P(B) | `MATH.probability.conditional` | 513 | 0 | 119/52/342 | `ecddd17a` |
 | avdraw: The multiplication theorem: drawing two without replacement | `MATH.probability.conditional` | 324 | 0 | 81/162/81 | `c8de3573` |
 | avvcmp: Comparing the volumes of two boxes | `MATH.measurement.volume-cubes` | 360 | 0 | 96/189/75 | `89ea083c` |
@@ -1496,7 +1496,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aqgst: GST on a bill, and the price before GST | `MATH.number.gst` | 400 | 0 | 77/285/38 | `5ecf204a` |
 | aqrd: Interest and maturity value of a recurring deposit | `MATH.number.recurring-deposit` | 400 | 0 | 142/129/129 | `ffe10e45` |
 | aqshare: Dividend, investment and return on shares | `MATH.number.shares-dividends` | 400 | 0 | 167/172/61 | `789d5f42` |
-| aqogive: Cumulative frequency, median and quartiles from a less-than ogive | `MATH.statistics.ogive-quartiles` | 300 | 0 | 60/60/180 | `0d765f39` |
+| aqogive: Cumulative frequency, median and quartiles from a less-than ogive | `MATH.statistics.ogive-quartiles` | 300 | 0 | 60/60/180 | `11e3b87f` |
 | aeintl: Large numbers in the international system | `MATH.number.indian-international-numeration` | 400 | 0 | 14/386/0 | `abc575d2` |
 | aeexpb: From expanded form back to the number | `MATH.number.large-numbers` | 360 | 0 | 160/200/0 | `3a5c8c5c` |
 | aedesc: Large numbers in descending order | `MATH.number.compare-numbers` | 240 | 0 | 120/120/0 | `d75048a8` |

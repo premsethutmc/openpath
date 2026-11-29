@@ -5163,7 +5163,7 @@
       "Running total: 17 + 1 = 18",
       "Running totals: 2, 8, 15, 17, 18",
       "Half of 18 is 9",
-      "9 + 1 = 10",
+      "The next position: 9 + 1 = 10",
       "The number of values is even, so the median is halfway between value number 9 and value number 10; both fall in the row of 9, so the median is 9"
      ],
      "role": "worked-example",
@@ -13608,9 +13608,9 @@
      ],
      "math": [
       "How many whole numbers lie between 24² and 25², not counting these two squares?",
-      "25² = 25 × 25 = 625",
-      "24² = 24 × 24 = 576",
-      "625 − 576 = 49",
+      "The bigger square: 25² = 25 × 25 = 625",
+      "The smaller square: 24² = 24 × 24 = 576",
+      "Bigger square take away smaller square: 625 − 576 = 49",
       "Leave out the square at the end: 49 − 1 = 48"
      ],
      "role": "worked-example",
@@ -41614,9 +41614,9 @@
      "math": [
       "A circular garden has a radius of 7 m. A path 3 m wide runs all the way round its outside. Taking π = 3.14, find the area of the path, in m².",
       "Outer radius: 7 + 3 = 10",
-      "R²: 10 × 10 = 100",
-      "r²: 7 × 7 = 49",
-      "R² − r²: 100 − 49 = 51",
+      "Outer radius squared, R²: 10 × 10 = 100",
+      "Inner radius squared, r²: 7 × 7 = 49",
+      "Take away the squares, R² − r²: 100 − 49 = 51",
       "Path area: 3.14 × 51 = 160.14"
      ],
      "role": "worked-example",
@@ -42204,9 +42204,9 @@
      ],
      "math": [
       "A hollow metal pipe is 70 cm long. Its outer radius is 35 cm and its inner radius is 21 cm. Taking π = 22/7, find the volume of metal in it, in cm³.",
-      "R²: 35 × 35 = 1225",
-      "r²: 21 × 21 = 441",
-      "R² − r²: 1225 − 441 = 784",
+      "Outer radius squared, R²: 35 × 35 = 1225",
+      "Inner radius squared, r²: 21 × 21 = 441",
+      "Take away the squares, R² − r²: 1225 − 441 = 784",
       "Area of the ring: πR² − πr² = 2464",
       "Volume of metal: 2464 × 70 = 172480"
      ]
@@ -52766,7 +52766,6 @@
       "ΔABC: s minus a side: 24 − 18 = 6",
       "ΔABC: s minus a side: 24 − 15 = 9",
       "ΔABC: s(s − a)(s − b)(s − c), multiply: 24 × 9 = 216",
-      "ΔABC: s(s − a)(s − b)(s − c), multiply: 216 × 6 = 1296",
       "ΔABC: s(s − a)(s − b)(s − c), multiply: 1296 × 9 = 11664",
       "Area of ΔABC: √24 × 9 × 6 × 9 = 11664 = 108",
       "ΔACD: two sides added: 15 + 24 = 39",
@@ -53380,7 +53379,6 @@
       "A solid metal cylinder of radius 12 cm and height 20 cm is melted and recast into solid cones, each of radius 6 cm and height 12 cm. How many cones are made?",
       "Same volume of metal: n × ⅓π × 6² × 12 = π × 12² × 20",
       "Radius squared: 12 × 12 = 144",
-      "r² × height: 144 × 20 = 2880",
       "Top of the fraction: 3 × 2880 = 8640",
       "Cone radius squared: 6 × 6 = 36",
       "Bottom of the fraction: 36 × 12 = 432",

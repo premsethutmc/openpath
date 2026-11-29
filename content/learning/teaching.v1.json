@@ -12677,7 +12677,7 @@
    "kind": "help",
    "competency": "MATH.measurement.cylinder",
    "title": "Surface area and volume of a hollow cylinder (a pipe)",
-   "hash": "bd7f9f02",
+   "hash": "d47c3f52",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12975,7 +12975,7 @@
    "kind": "help",
    "competency": "MATH.measurement.circle-area",
    "title": "Area of a circular path (a ring)",
-   "hash": "4347954e",
+   "hash": "1e41fd15",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14612,7 +14612,7 @@
    "kind": "help",
    "competency": "MATH.number.square-roots",
    "title": "How many numbers lie between two consecutive squares",
-   "hash": "47be2d23",
+   "hash": "0eaf9b7e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15652,7 +15652,7 @@
    "kind": "help",
    "competency": "MATH.measurement.brahmagupta-formula",
    "title": "Area of a cyclic quadrilateral by Brahmagupta's formula",
-   "hash": "b24bae7c",
+   "hash": "346f96d3",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16151,7 +16151,7 @@
    "kind": "help",
    "competency": "MATH.measurement.combined-solids",
    "title": "Melting and recasting solids",
-   "hash": "913e104a",
+   "hash": "a83d8377",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16181,7 +16181,7 @@
    "kind": "help",
    "competency": "MATH.geometry.similarity",
    "title": "Areas of similar triangles",
-   "hash": "08fca6e2",
+   "hash": "adc99a43",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22296,7 +22296,7 @@
    "kind": "help",
    "competency": "MATH.statistics.median-mode",
    "title": "The median of data in a frequency table",
-   "hash": "4d7a606b",
+   "hash": "2af3d360",
    "source": "rule",
    "from": "steps",
    "classes": [
