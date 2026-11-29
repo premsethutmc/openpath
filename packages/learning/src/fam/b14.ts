@@ -3200,3 +3200,156 @@ function ncrOk([kind, m, w, r, k]: number[]): boolean {
   if (kind === 2) return k === 0 && r <= m;
   return k >= 0 && k <= r && k <= w && r - k <= m && !(kind === 1 && k === 0);
 }
+
+// ---------------------------------------------------------------- arith-ops@1: the arithmetic inside the method, as steps
+/**
+ * arith-ops@1 (29 Nov 2026): recovery can check a calculation inside a question only when a step shows it as two numbers in
+ * and one number out (step-check.ts arithmeticTag). These families did products, quotients, running totals and signed
+ * differences out of sight; each is now its own step, just before the method step that uses it (which stays as it was). A
+ * product or quotient of whole numbers is tagged multi-digit multiplication (operationTagged retags it as a times-table fact
+ * or long division by its size); a signed one, and every sum or difference, keeps the family's skill, so operationTagged
+ * records the integer arithmetic it uses. A method step that already was one such calculation, its value written as text,
+ * now has the number as its value.
+ */
+const MMUL = "MATH.number.multi-multiplication";
+type Op4 = "multiply" | "divide" | "add" | "subtract";
+const OP4: Record<Op4, [string, (a: number, b: number) => number]> = { multiply: ["×", (a, b) => a * b], divide: ["÷", (a, b) => a / b], add: ["+", (a, b) => a + b], subtract: ["−", (a, b) => a - b] };
+function xop(own: string, id: string, op: Op4, a: number, b: number): Step {
+  const v = OP4[op][1](a, b);
+  const times = (op === "multiply" || op === "divide") && a >= 0 && b >= 0 && [a, b, v].every(Number.isInteger);
+  return step(id, op, times ? MMUL : own, [a, b], v === 0 ? 0 : v);
+}
+function put(steps: Step[], before: string, more: Step[]): Step[] {
+  const i = steps.findIndex((s) => s.id === before);
+  const at = i < 0 ? steps.length : i;
+  return [...steps.slice(0, at), ...more, ...steps.slice(at)];
+}
+const pn = (x: number) => (x < 0 ? `(${n_(x)})` : n_(x));
+const xn = (x: number) => (Number.isInteger(x) ? n_(x) : fmt(x).replace(/^-/, "−"));
+type Lab = [say: string, why: string];
+function exposed(d: Def, more: (p: number[], steps: Step[]) => Step[], labels: Record<string, Lab>): Def {
+  const solve = d.solve, why = d.stepWhy, explain = d.explain;
+  const at = (s: Step) => (s.id.startsWith("x-") ? labels[s.id] ?? labels[s.id.replace(/\d+/g, "#")] : undefined);
+  return {
+    ...d,
+    solve: (p) => {
+      const r = solve(p);
+      return { ...r, steps: more(p, r.steps) };
+    },
+    stepWhy: (s) => {
+      const l = at(s);
+      return l ? [l[1]] : why ? why(s) : null;
+    },
+    explain: (s) => {
+      const l = at(s);
+      if (!l) return explain(s);
+      const [a, b] = s.inputs as number[];
+      return `${l[0]}: ${xn(a)} ${OP4[s.op as Op4][0]} ${b < 0 ? `(${xn(b)})` : xn(b)} = ${xn(s.value as number)}`;
+    },
+  };
+}
+/** A fraction n/d in lowest terms, one division each for top and bottom (none when it is already). */
+const lowest = (own: string, n: number, d: number): Step[] => {
+  const g = gcd(n, d);
+  return g > 1 && n !== 0 ? [xop(own, "x-top", "divide", n, g), xop(own, "x-bottom", "divide", d, g)] : [];
+};
+const LOWEST: Record<string, Lab> = {
+  "x-top": ["Lowest terms: top ÷ their highest common factor", "Dividing the top and the bottom by the same number gives the fraction in its lowest terms."],
+  "x-bottom": ["Lowest terms: bottom ÷ the same factor", "The bottom is divided by the same number as the top, so the fraction's value does not change."],
+};
+const B14_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string, Lab>]> = {
+  anaddv: [
+    ([n, m, v, op], st) => {
+      const [t, c] = op === 0 ? [n * m + v, n + 1] : [n * m - v, n - 1];
+      return t % c === 0 ? st.map((s) => (s.id === "mean" ? xop(s.competency, "mean", "divide", t, c) : s)) : st;
+    },
+    {},
+  ],
+  ancompa: [
+    ([p, c1, q, c2], st) => put(st, "solve", [xop(TR, "x-r1", "subtract", 90, c1), xop(TR, "x-r2", "subtract", 90 - c1, c2), xop(TR, "x-coef", "add", p, q), xop(TR, "x-A", "divide", 90 - c1 - c2, p + q)]),
+    {
+      "x-r1": ["Numbers to the other side", "Moving a number across the equals sign undoes it: take it away from 90 (taking away a negative adds)."],
+      "x-r2": ["… and the second number", "The second number moves across the same way, keeping track of its sign."],
+      "x-coef": ["The A's together", "The two A terms are like terms, so add the numbers in front of them."],
+      "x-A": ["A", "Divide by the number in front of A to find A on its own."],
+    },
+  ],
+  anfmed: [
+    (p, st) => {
+      const t = fmedOf(p);
+      const cf = t.fs.slice(1).map((f, i) => xop(GM, `x-cf${i + 2}`, "add", t.cf[i], f));
+      const pos = t.N % 2 ? [xop(GM, "x-n1", "add", t.N, 1), xop(GM, "x-pos", "divide", t.N + 1, 2)] : [xop(GM, "x-pos", "divide", t.N, 2), xop(GM, "x-next", "add", t.N / 2, 1)];
+      return put(st, "cf", [...cf, ...pos]);
+    },
+    {
+      "x-cf#": ["Running total", "Each cumulative frequency is the one before it plus the next frequency."],
+      "x-n1": ["N + 1", "With an odd number of observations the middle one is the (N + 1)/2th; add 1 first."],
+      "x-pos": ["Middle position", "Halving the count finds the middle of the list of observations."],
+      "x-next": ["The next position", "With an even number of observations, the median is the mean of the two middle ones."],
+    },
+  ],
+  angstep: [
+    (p, st) => {
+      const g = grouped(p.slice(1));
+      const marks = g.lows.map((l) => l + g.h / 2), a = marks[2];
+      const us = [-2, -1, 0, 1, 2], vals = us.map((u) => (p[0] === 0 ? u * g.h : u));
+      const nz = [0, 1, 3, 4];
+      const mk = g.lows.map((l, i) => xop(GM, `x-x${i + 1}`, "add", l, g.h / 2));
+      const dev = nz.flatMap((i) => [xop(GM, `x-d${i + 1}`, "subtract", marks[i], a), ...(p[0] === 1 ? [xop(GM, `x-u${i + 1}`, "divide", us[i] * g.h, g.h)] : [])]);
+      const prods = nz.map((i) => xop(GM, `x-f${i + 1}`, "multiply", g.fs[i], vals[i]));
+      let run = g.fs[0] * vals[0];
+      const sums = nz.slice(1).map((i, k) => {
+        const s = xop(GM, `x-s${k + 1}`, "add", run, g.fs[i] * vals[i]);
+        run += g.fs[i] * vals[i];
+        return s;
+      });
+      return put(put(st, "deviations", [...mk, ...dev]), "sum", [...prods, ...sums]);
+    },
+    {
+      "x-x#": ["Class mark", "A class is represented by its middle: the lower limit plus half the class width."],
+      "x-d#": ["x − a", "Each deviation is the class mark take away the assumed mean; below the assumed mean it is negative."],
+      "x-u#": ["u = d ÷ h", "Dividing by the class width makes the numbers smaller; a negative divided by a positive stays negative."],
+      "x-f#": ["f × deviation", "Each deviation counts as many times as its frequency; a positive times a negative is negative."],
+      "x-s#": ["Running total", "Add the products one at a time, with their signs."],
+    },
+  ],
+  anheight: [
+    ([ti, d, mode], st) => {
+      const [n, den] = HV[HMODE[mode].ans][ti];
+      const top = n * d;
+      return put(st, "solve", [...(n > 1 ? [xop(HD, "x-nd", "multiply", n, d)] : []), ...(den > 1 && top % den === 0 ? [xop(HD, "x-den", "divide", top, den)] : [])]);
+    },
+    {
+      "x-nd": ["The whole-number part", "The ratio's value has a whole number in it; multiply the known length by it."],
+      "x-den": ["Divide", "The ratio's value has a number underneath; the length divides by it exactly."],
+    },
+  ],
+  anmod: [
+    ([N, n], st) => {
+      const q = Math.floor(N / n);
+      return put(st, "residue", [xop(MOD, "x-qn", "multiply", q, n)]);
+    },
+    { "x-qn": ["The multiple of the modulus", "The quotient times the modulus is the multiple to take away; mind the sign when the quotient is negative."] },
+  ],
+  anncr: [
+    ([kind, m, w, r, k], st) => {
+      const all = ncr(m + w, r);
+      if (kind === 2) {
+        const none = ncr(m, r);
+        return put(st, "complement", [xop(COMP, "x-rest", "subtract", all, none), ...lowest(PROB, all - none, all)]);
+      }
+      return put(st, "probability", lowest(PROB, ncr(w, k) * ncr(m, r - k), all));
+    },
+    { "x-rest": ["Selections with at least one girl", "All the selections take away those with no girl leaves those with at least one."], ...LOWEST },
+  ],
+  anstack: [
+    ([a1, b1, a2, b2], st) => put(st, "compare", [xop(RATIO, "x-n1", "add", a1, b1), xop(RATIO, "x-n2", "add", a2, b2), xop(RATIO, "x-c1", "multiply", a1, a2 + b2), xop(RATIO, "x-c2", "multiply", a2, a1 + b1)]),
+    {
+      "x-n1": ["Class 9A in all", "A 100% bar shows the whole class, so first count everyone in 9A."],
+      "x-n2": ["Class 9B in all", "And everyone in 9B, for the bottom of its fraction."],
+      "x-c1": ["9A's walkers × 9B's total", "Cross-multiplying compares two fractions: the top of one times the bottom of the other."],
+      "x-c2": ["9B's walkers × 9A's total", "The other cross product; the larger product belongs to the larger fraction."],
+    },
+  ],
+};
+B14.splice(0, B14.length, ...B14.map((d) => (B14_OPS[d.id] ? exposed(d, B14_OPS[d.id][0], B14_OPS[d.id][1]) : d)));

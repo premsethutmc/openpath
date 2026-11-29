@@ -4252,3 +4252,440 @@ function simcDup([c, t, s]: number[]) {
   for (let t2 = 0; t2 <= t; t2++) for (let s2 = 0; s2 <= 5; s2++) if ((t2 < t || s2 < s) && simcFacts([c, t2, s2]).join() === me) return true;
   return false;
 }
+
+// ---------------------------------------------------------------- arith-ops@1: the arithmetic inside the method, as steps
+/**
+ * arith-ops@1 (29 Nov 2026): recovery can check a calculation inside a question only when a step shows it as two numbers in
+ * and one number out (step-check.ts arithmeticTag). These families worked their products, quotients and signed differences
+ * out of sight (inside a note, a surd or a fraction); each such calculation is now its own step, placed just before the
+ * method step that uses it, and the method step stays as it was. A product or quotient of whole numbers is tagged
+ * multi-digit multiplication (operationTagged retags it as a times-table fact or long division by its size); a signed one,
+ * and every sum or difference, keeps the family's skill, so operationTagged records the integer arithmetic it uses.
+ * Where a method step already was one such calculation with its value written as text, its value is now the number.
+ */
+const MMUL = "MATH.number.multi-multiplication";
+type Op4 = "multiply" | "divide" | "add" | "subtract";
+const OP4: Record<Op4, [string, (a: number, b: number) => number]> = { multiply: ["×", (a, b) => a * b], divide: ["÷", (a, b) => a / b], add: ["+", (a, b) => a + b], subtract: ["−", (a, b) => a - b] };
+/** One exposed calculation. */
+function xop(own: string, id: string, op: Op4, a: number, b: number): Step {
+  const v = OP4[op][1](a, b);
+  const times = (op === "multiply" || op === "divide") && a >= 0 && b >= 0 && [a, b, v].every(Number.isInteger);
+  return step(id, op, times ? MMUL : own, [a, b], v === 0 ? 0 : v);
+}
+/** A method step that is itself one calculation, its value written as text: the same step with the number as its value. */
+const asOp = (s: Step, op: Op4, a: number, b: number): Step => xop(s.competency, s.id, op, a, b);
+/**
+ * A product of fractions worked the way it is done by hand: each denominator cancels into the numerators (a step for each
+ * number that cancelling changes), the whole numbers left are multiplied one pair at a time, and the product is divided
+ * once more if that goes exactly. Ids `${id}-c#`, `${id}-m#`, `${id}-d`.
+ */
+function chain(own: string, id: string, fr: R[]): Step[] {
+  const out: Step[] = [];
+  const num = fr.map((f) => f[0]);
+  let D = 1, c = 0, m = 0;
+  for (const f of fr) {
+    let d = f[1];
+    for (let i = 0; i < num.length && d > 1; i++) {
+      const g = gcd(num[i], d);
+      if (g <= 1) continue;
+      if (num[i] !== g) out.push(xop(own, `${id}-c${++c}`, "divide", num[i], g));
+      num[i] /= g;
+      d /= g;
+    }
+    D *= d;
+  }
+  const left = num.filter((n) => n !== 1);
+  let run = left[0] ?? 1;
+  for (const n of left.slice(1)) {
+    out.push(xop(own, `${id}-m${++m}`, "multiply", run, n));
+    run *= n;
+  }
+  if (D > 1 && run % D === 0) out.push(xop(own, `${id}-d`, "divide", run, D));
+  return out;
+}
+/** Insert steps just before the first step with this id (at the end when there is none). */
+function put(steps: Step[], before: string, more: Step[]): Step[] {
+  const i = steps.findIndex((s) => s.id === before);
+  const at = i < 0 ? steps.length : i;
+  return [...steps.slice(0, at), ...more, ...steps.slice(at)];
+}
+const swap = (steps: Step[], id: string, f: (s: Step) => Step) => steps.map((s) => (s.id === id ? f(s) : s));
+type Lab = [say: string, why: string];
+/** The family with its extra steps; each extra step explains itself in one line and says why (labels by id, digits as #). */
+function exposed(d: Def, more: (p: number[], steps: Step[]) => Step[], labels: Record<string, Lab>): Def {
+  const solve = d.solve, why = d.stepWhy, explain = d.explain;
+  const at = (s: Step) => (s.id.startsWith("x-") ? labels[s.id] ?? labels[s.id.replace(/\d+/g, "#")] : undefined);
+  return {
+    ...d,
+    solve: (p) => {
+      const r = solve(p);
+      return { ...r, steps: more(p, r.steps) };
+    },
+    stepWhy: (s) => {
+      const l = at(s);
+      return l ? [l[1]] : why ? why(s) : null;
+    },
+    explain: (s) => {
+      const l = at(s);
+      if (!l) return explain(s);
+      const [a, b] = s.inputs;
+      return s.op in OP4 && typeof a === "number" && typeof b === "number" ? `${l[0]}: ${vs(a)} ${OP4[s.op as Op4][0]} ${par(b)} = ${vs(s.value)}` : l[0];
+    },
+  };
+}
+const CANCEL = "Cancelling first keeps the numbers small: a number on the bottom of the fraction divides into one on the top.";
+const PAIRS = "The whole numbers are multiplied one pair at a time, so each multiplication can be checked on its own.";
+const ONCE = "What is left on the bottom of the fraction divides exactly into the product, so the division is done now.";
+/** The three kinds of step a chain makes, for one part. */
+const chainLabs = (id: string, what: string): Record<string, Lab> => ({ [`${id}-c#`]: [`${what}, cancel`, CANCEL], [`${id}-m#`]: [`${what}, multiply`, PAIRS], [`${id}-d`]: [`${what}, divide`, ONCE] });
+const sq = (own: string, id: string, n: number) => xop(own, id, "multiply", n, n);
+const pr = (n: number, d = 1): R => [n, d];
+/** √P = k√m: the largest square factor k² and what is left, m = P ÷ k² (no steps when P has no square factor). */
+function surdSplit(own: string, P: number): Step[] {
+  const [k] = sqfree(P);
+  return k > 1 ? [sq(own, "x-k2", k), xop(own, "x-m", "divide", P, k * k)] : [];
+}
+const SURD_LABS: Record<string, Lab> = {
+  "x-k2": ["The largest square factor", "A square root is simpler when the biggest square number that divides it is taken out."],
+  "x-m": ["What is left under the root", "Dividing by the square factor leaves the number that stays under the square root sign."],
+};
+/** r = 7k/2 written as a decimal in the question: the number of halves, r × 2, for the fraction r = 7k/2 (k odd, k > 1). */
+const halves = (k: number): Step[] => (k % 2 === 1 && k > 1 ? [xop(COMB, "x-r2", "multiply", (7 * k) / 2, 2)] : []);
+const HALVES: Record<string, Lab> = { "x-r2": ["The radius in halves", "Writing the radius as a fraction (so many halves) lets the 7 in 22/7 cancel."] };
+const parts4 = (fs: number[]) => fs.map((n) => pr(n));
+/** The numbers that make up each part of ammodel, as fractions, in the order of its parts. */
+function modelFactors([m, k, H, L]: number[]): R[][] {
+  const r = q(7 * k, 2);
+  const hem = [pr(2, 3), PI7, r, r, r];
+  return [[[pr(2), PI7, r, pr(H)], [PI7, r, pr(L)]], [hem], [[PI7, r, r, pr(H)], hem], [[pr(1, 3), PI7, r, r, pr(L)], hem]][m];
+}
+/** The numbers that make up each part of amcshape (rectangles, triangles, circles), in the order of its parts. */
+function cshapeFactors([m, x, y, k]: number[]): (R[] | null)[] {
+  const d = 7 * k;
+  const semi = [pr(1, 2), PI7, pr(d, 2), pr(d, 2)];
+  if (m === 0) return [[pr(x), pr(d)], semi];
+  if (m === 1) return [[pr(2), pr(x)], null, [PI7, pr(d), pr(1, 2)]];
+  if (m === 2) return [[pr(x), pr(y)], [pr(1, 4), PI7, pr(d), pr(d)]];
+  if (m === 3) return [[pr(x), pr(y)], [pr(1, 2), pr(x), pr(k)]];
+  return [[pr(1, 2), pr(d + y), pr(x)], semi];
+}
+const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string, Lab>]> = {
+  amshell: [
+    ([r, t, s], st) => {
+      const R = r + t;
+      if (s < 2) {
+        const D3 = R ** 3 - r ** 3, k = s ? 2 : 4;
+        const cubes = [sq(CS, "x-R2", R), xop(CS, "x-R3", "multiply", R * R, R), sq(CS, "x-r2", r), xop(CS, "x-r3", "multiply", r * r, r)];
+        const vol = [xop(CS, "x-top", "multiply", k, D3), ...(D3 * k % 3 === 0 ? [xop(CS, "x-third", "divide", k * D3, 3)] : [])];
+        return put(put(st, "cubes", cubes), "volume", vol);
+      }
+      return put(put(st, "outer", [sq(CS, "x-R2", R), xop(CS, "x-2R2", "multiply", 2, R * R)]), "inner", [sq(CS, "x-r2", r), xop(CS, "x-2r2", "multiply", 2, r * r)]);
+    },
+    {
+      "x-R2": ["R²", "Each volume or surface uses the outer radius squared; work it out on its own first."],
+      "x-R3": ["R³", "A sphere's volume uses the radius cubed: the square times the radius once more."],
+      "x-r2": ["r²", "The hollow inside uses the inner radius squared."],
+      "x-r3": ["r³", "The hollow's volume uses the inner radius cubed."],
+      "x-top": ["Times the fraction's top number", "Multiplying by 4/3 (or 2/3) is multiplying by the top number, then dividing by 3."],
+      "x-third": ["Divide by 3", "The bottom number of the fraction is 3, and here it divides exactly."],
+      "x-2R2": ["2R²", "A hemisphere's curved surface is 2πR²: twice the square of the radius, times π."],
+      "x-2r2": ["2r²", "The inside curved surface is 2πr², with the inner radius."],
+    },
+  ],
+  amheron: [
+    ([a, b, c], st) => {
+      const s = (a + b + c) / 2;
+      const diffs = [xop(HER, "x-sa", "subtract", s, a), xop(HER, "x-sb", "subtract", s, b), xop(HER, "x-sc", "subtract", s, c)];
+      const P = s * (s - a) * (s - b) * (s - c);
+      return put(put(put(st, "differences", diffs), "product", chain(HER, "x-p", parts4([s, s - a, s - b, s - c]))), "root", surdSplit(HER, P));
+    },
+    {
+      "x-sa": ["s − a", "Heron's formula needs how much the semi-perimeter is more than each side; one at a time."],
+      "x-sb": ["s − b", "The same for the second side: the semi-perimeter take away that side."],
+      "x-sc": ["s − c", "The same for the third side; it is never negative in a real triangle."],
+      ...chainLabs("x-p", "s(s − a)(s − b)(s − c)"),
+      ...SURD_LABS,
+    },
+  ],
+  amherq: [
+    ([i], st) => {
+      const [a, b, c, e, d] = QUADS[i];
+      const tri = (id: string, x: number, y: number, z: number) => {
+        const s = (x + y + z) / 2;
+        return [xop(HER, `x-${id}-xy`, "add", x, y), xop(HER, `x-${id}-per`, "add", x + y, z), xop(HER, `x-${id}-s`, "divide", x + y + z, 2), xop(HER, `x-${id}-a`, "subtract", s, x), xop(HER, `x-${id}-b`, "subtract", s, y), xop(HER, `x-${id}-c`, "subtract", s, z), ...chain(HER, `x-${id}-p`, parts4([s, s - x, s - y, s - z]))];
+      };
+      return put(put(st, "abc", tri("abc", a, b, d)), "acd", tri("acd", c, e, d));
+    },
+    {
+      "x-abc-xy": ["ΔABC: two sides added", "Heron's formula starts from half the perimeter, so the three sides are added first."],
+      "x-abc-per": ["ΔABC: perimeter", "Adding the third side, the diagonal, gives the perimeter of the triangle."],
+      "x-acd-xy": ["ΔACD: two sides added", "The second triangle needs its own perimeter: add its sides, starting with two of them."],
+      "x-acd-per": ["ΔACD: perimeter", "Adding the diagonal, which both triangles share, gives this triangle's perimeter."],
+      "x-abc-s": ["ΔABC: semi-perimeter s", "Heron's formula starts from half the perimeter of the triangle (its three sides added, then halved)."],
+      "x-acd-s": ["ΔACD: semi-perimeter s", "The second triangle has its own semi-perimeter: half of its three sides added."],
+      ...Object.fromEntries(["abc", "acd"].flatMap((t) => ["a", "b", "c"].map((k) => [`x-${t}-${k}`, [`Δ${t.toUpperCase()}: s minus a side`, "Heron's formula needs how much the semi-perimeter is more than each side."] as Lab]))),
+      ...chainLabs("x-abc-p", "ΔABC: s(s − a)(s − b)(s − c)"),
+      ...chainLabs("x-acd-p", "ΔACD: s(s − a)(s − b)(s − c)"),
+    },
+  ],
+  ambrahma: [
+    ([a, b, c, d], st) => {
+      const s = (a + b + c + d) / 2;
+      const P = (s - a) * (s - b) * (s - c) * (s - d);
+      const diffs = [a, b, c, d].map((x, i) => xop(BRA, `x-s${"abcd"[i]}`, "subtract", s, x));
+      return put(put(st, "product", [...diffs, ...chain(BRA, "x-p", parts4([s - a, s - b, s - c, s - d]))]), "root", surdSplit(BRA, P));
+    },
+    {
+      "x-sa": ["s − a", "Brahmagupta's formula needs how much the semi-perimeter is more than each side; one at a time."],
+      "x-sb": ["s − b", "The same for the second side: the semi-perimeter take away that side."],
+      "x-sc": ["s − c", "The same for the third side: the semi-perimeter take away that side."],
+      "x-sd": ["s − d", "The same for the fourth side: the semi-perimeter take away that side."],
+      ...chainLabs("x-p", "(s − a)(s − b)(s − c)(s − d)"),
+      ...SURD_LABS,
+    },
+  ],
+  ampyrs: [
+    ([t, k, o, , g], st) => {
+      const [m, h, l] = leg(t, k, o);
+      const out = g ? put(st, "slant", [xop(PYTH, "x-m", "divide", 2 * m, 2), sq(PYTH, "x-h2", h), sq(PYTH, "x-m2", m)]) : st;
+      return put(out, "face", [xop(TRI, "x-bl", "multiply", 2 * m, l), xop(TRI, "x-half", "divide", 2 * m * l, 2)]);
+    },
+    {
+      "x-m": ["Half the base side", "The height stands over the centre of the square base, half a side away from each face's base."],
+      "x-h2": ["Height squared", "Pythagoras adds the squares of the two shorter sides; square the height first."],
+      "x-m2": ["Half the base, squared", "Half the base side is the other short side of the right triangle; square it too."],
+      "x-bl": ["Base × slant height", "A triangle's area is half of base × height; first the base times the slant height."],
+      "x-half": ["Half of it", "Then halve it, because a triangle is half of a rectangle with the same base and height."],
+    },
+  ],
+  ampyrv: [
+    ([bt, x, y, h], st) => {
+      if (bt < 2) {
+        const base = x * y;
+        // with a height of 3 the volume is the base area itself: the first step already says it, so no more steps after it
+        return put(swap(st, "base", (s) => asOp(s, "multiply", x, y)), "volume", h === 3 ? [] : [xop(PYR, "x-vh", "multiply", base, h), ...(base * h % 3 === 0 ? [xop(PYR, "x-v3", "divide", base * h, 3)] : [])]);
+      }
+      const xy = x * y;
+      const half = xy % 2 === 0;
+      const V = half ? [xop(PYR, "x-vh", "multiply", xy / 2, h), ...((xy / 2) * h % 3 === 0 ? [xop(PYR, "x-v3", "divide", (xy / 2) * h, 3)] : [])] : [xop(PYR, "x-vh", "multiply", xy, h), ...(xy * h % 6 === 0 ? [xop(PYR, "x-v6", "divide", xy * h, 6)] : [])];
+      // with a height of 6, x × y is the volume itself: it is not put first, where it would give the answer away
+      return put(put(st, "base", h === 6 ? [] : [xop(TRI, "x-xy", "multiply", x, y), ...(half ? [xop(TRI, "x-xy2", "divide", xy, 2)] : [])]), "volume", V);
+    },
+    {
+      "x-xy": ["The two shorter sides multiplied", "A right triangle is half of a rectangle, so first multiply its two shorter sides."],
+      "x-xy2": ["Half of it", "Halving gives the area of the right triangle, half of that rectangle."],
+      "x-vh": ["Base area × height", "A prism with this base and height would hold base area × height; the pyramid is a part of it."],
+      "x-v3": ["Divide by 3", "A pyramid holds one third of that prism, and here the division by 3 is exact."],
+      "x-v6": ["Divide by 6", "Half for the triangle and a third for the pyramid make one sixth, and here it divides exactly."],
+    },
+  ],
+  amrecast: [
+    ([m, a, b, c, d], st) => {
+      if (m === 0) {
+        const b3 = b ** 3;
+        return put(st, "ratio", [xop(COMB, "x-b", "divide", a * b, a), sq(COMB, "x-b2", b), xop(COMB, "x-b3", "multiply", b * b, b), ...(c === 2 ? [xop(COMB, "x-half", "divide", b3, 2)] : c === 3 ? [xop(COMB, "x-twice", "multiply", 2, b3)] : [])]);
+      }
+      if (m === 1) {
+        const top = 4 * a ** 3, bot = 3 * b * b;
+        const cube = [sq(COMB, "x-a2", a), xop(COMB, "x-a3", "multiply", a * a, a), xop(COMB, "x-top", "multiply", 4, a ** 3)];
+        if (top % 3 === 0) return put(st, "length", [...cube, xop(COMB, "x-third", "divide", top, 3), sq(COMB, "x-b2", b), ...((top / 3) % (b * b) === 0 ? [xop(COMB, "x-q", "divide", top / 3, b * b)] : [])]);
+        return put(st, "length", [...cube, sq(COMB, "x-b2", b), xop(COMB, "x-bot", "multiply", 3, b * b), ...(top % bot === 0 ? [xop(COMB, "x-q", "divide", top, bot)] : [])]);
+      }
+      const top = 3 * a * a * b, bot = c * c * d;
+      return put(st, "count", [sq(COMB, "x-a2", a), xop(COMB, "x-a2b", "multiply", a * a, b), xop(COMB, "x-top", "multiply", 3, a * a * b), sq(COMB, "x-c2", c), xop(COMB, "x-bot", "multiply", c * c, d), ...(top % bot === 0 ? [xop(COMB, "x-q", "divide", top, bot)] : [])]);
+    },
+    {
+      "x-b": ["How many times bigger the radius is", "Dividing the big radius by the small one tells how many times bigger it is."],
+      "x-third": ["Divide by 3", "The sphere's volume has 4/3 in it; here the division by 3 is exact."],
+      "x-b2": ["How many times bigger the radius is, squared", "The volumes compare as the cubes of the radii; π and 4/3 cancel. Square the ratio first."],
+      "x-b3": ["… and cubed", "Volume grows with the cube of the radius, so multiply by the ratio once more."],
+      "x-half": ["Half, for the hemisphere", "The big piece is a hemisphere, half a sphere, so it holds half as much metal."],
+      "x-twice": ["Twice, for hemispheres", "Each small piece is a hemisphere, half a sphere, so twice as many are made."],
+      "x-a2": ["Radius squared", "The volumes are written as numbers times π; the radius squared comes first."],
+      "x-a3": ["Radius cubed", "A sphere's volume uses the radius cubed: the square times the radius once more."],
+      "x-a2b": ["r² × height", "A cylinder's volume is πr² × height, so multiply the squared radius by the height."],
+      "x-top": ["Top of the fraction", "π is on both sides and cancels; what is left on top is multiplied out first."],
+      "x-c2": ["Cone radius squared", "Each cone's volume is ⅓πr²h, so the cone's radius is squared."],
+      "x-bot": ["Bottom of the fraction", "The other side of the equation gives the number to divide by; multiply it out too."],
+      "x-q": ["Divide", "The total amount of metal shared out over one piece gives the answer, and here it divides exactly."],
+    },
+  ],
+  amclock: [
+    ([, t, hand], st) => swap(st, "angle", (s) => asOp(s, "multiply", hand ? t : 5 * t, hand ? 30 : 6)),
+    {},
+  ],
+  amsarea: [
+    ([mode, m, n, x], st) => {
+      const t = (x % 4) + 1;
+      if (mode === 0) return put(put(st, "ratio", [sq(SIM, "x-m2", m), sq(SIM, "x-n2", n)]), "area", [xop(SIM, "x-unit", "divide", x * m * m, m * m), xop(SIM, "x-scaled", "multiply", x, n * n)]);
+      return put(put(st, "ratio", [xop(SIM, "x-am", "divide", x * m * m, x), xop(SIM, "x-an", "divide", x * n * n, x)]), "side", [xop(SIM, "x-unit", "divide", m * t, m), xop(SIM, "x-scaled", "multiply", t, n)]);
+    },
+    {
+      "x-m2": ["Square of the smaller ratio number", "Areas of similar triangles compare as the squares of the sides, so square each side ratio number."],
+      "x-n2": ["Square of the larger ratio number", "The other number of the side ratio is squared too."],
+      "x-unit": ["Divide by the smaller ratio number", "Dividing by the smaller triangle's ratio number gives the size of one part of the ratio."],
+      "x-scaled": ["Times the larger ratio number", "The larger triangle has that many parts, so multiply one part by its ratio number."],
+      "x-am": ["Smaller area ÷ their common factor", "Dividing both areas by the same number simplifies the area ratio."],
+      "x-an": ["Larger area ÷ their common factor", "The other area is divided by the same number, which keeps the ratio the same."],
+    },
+  ],
+  amtang: [
+    ([u, mode], st) => {
+      const x = 2 * u;
+      if (mode === 0 || mode === 3) return st;
+      const pair = [xop(TPROP, "x-sup", "subtract", 180, x), xop(TPROP, "x-half", "divide", 180 - x, 2)];
+      if (mode === 1) return put(st, "base", pair);
+      return put(put(st, "pab", pair), "oab", [step("x-right", "note", TAN, ["∠OAP"], 90)]);
+    },
+    {
+      "x-sup": ["The two base angles together", "The angles of triangle PAB add up to 180°, so the two base angles share what is left after ∠APB."],
+      "x-half": ["One base angle", "PA = PB, so the two base angles are equal: halve what they share."],
+      "x-right": ["∠OAP = 90° (a tangent is perpendicular to the radius)", "A tangent meets the radius at its point of contact at a right angle."],
+    },
+  ],
+  amceva: [
+    ([, a, b, c, d], st) => {
+      const g = gcd(b * d, a * c);
+      return put(put(st, "solve", [xop(RAT, "x-bd", "multiply", b, d), xop(RAT, "x-ac", "multiply", a, c)]), "simplify", g > 1 ? [xop(RAT, "x-n", "divide", b * d, g), xop(RAT, "x-d", "divide", a * c, g)] : []);
+    },
+    {
+      "x-bd": ["Top of AF/FB", "Turning (a/b) × (c/d) upside down puts b × d on top; multiply them."],
+      "x-ac": ["Bottom of AF/FB", "And a × c goes on the bottom; multiply them."],
+      "x-n": ["First term ÷ their highest common factor", "Dividing both terms of a ratio by the same number gives its simplest form."],
+      "x-d": ["Second term ÷ their highest common factor", "The other term is divided by the same number, so the ratio stays the same."],
+    },
+  ],
+  ampgx: [
+    (p, st) => {
+      const c = pgParts(p);
+      const eq = (v: string, a1: number, b1: number, a2: number, b2: number) => [xop(PG, `x-${v}-coef`, "subtract", a1, a2), xop(PG, `x-${v}-rhs`, "subtract", b2, b1), xop(PG, `x-${v}`, "divide", b2 - b1, a1 - a2)];
+      return put(put(st, "eq1", eq("x", c.p1, c.q1, c.p2, c.q2)), "eq2", eq("y", c.p3, c.q3, c.p4, c.q4));
+    },
+    {
+      "x-x-coef": ["x terms on one side", "Taking the second x term from both sides puts all the x's together; subtract the numbers in front of x."],
+      "x-x-rhs": ["numbers on the other side", "Taking the first number from both sides leaves only numbers there; mind the signs."],
+      "x-x": ["x", "Divide by the number in front of x: different signs give a negative answer, the same signs a positive one."],
+      "x-y-coef": ["y terms on one side", "Taking the second y term from both sides puts all the y's together; subtract the numbers in front of y."],
+      "x-y-rhs": ["numbers on the other side", "Taking the first number from both sides leaves only numbers there; mind the signs."],
+      "x-y": ["y", "Divide by the number in front of y: different signs give a negative answer, the same signs a positive one."],
+    },
+  ],
+  amnline: [
+    ([m, a, b, c, d], st) => {
+      const simp = (n: number, den: number) => {
+        const g = gcd(n, den);
+        return g > 1 && n !== 0 ? [xop(RN, "x-sn", "divide", n, g), xop(RN, "x-sd", "divide", den, g)] : [];
+      };
+      if (m === 0) return put(st, "inside", [xop(RN, "x-cb", "multiply", c, b), xop(RN, "x-num", "subtract", a, c * b), ...simp(a - c * b, b)]);
+      if (m === 1) return put(st, "diff", [xop(RN, "x-den", "multiply", b, d), xop(RN, "x-ad", "multiply", a, d), xop(RN, "x-second", "multiply", c, b), xop(RN, "x-num", "subtract", a * d, c * b), ...simp(a * d - c * b, b * d)]);
+      const n = d ? a * b + c : a * b - c;
+      return put(st, "move", [xop(RN, "x-ab", "multiply", a, b), xop(RN, "x-num", d ? "add" : "subtract", a * b, c), ...simp(n, b)]);
+    },
+    {
+      "x-cb": ["Write the whole number over the same denominator", "To subtract, both numbers need the same denominator, so multiply the whole number by it."],
+      "x-den": ["Common denominator", "Fractions are subtracted over a common denominator; the product of the two denominators is one."],
+      "x-ad": ["First numerator, over the common denominator", "Multiply the top by the other fraction's denominator, keeping its sign."],
+      "x-second": ["Second numerator, over the common denominator", "Multiply the second top by the first fraction's denominator, keeping its sign."],
+      "x-ab": ["The whole number in parts", "Write the starting point as so many small parts: multiply by the number of parts in one unit."],
+      "x-num": ["Numerator of the result", "Now the tops are combined with their signs; taking away a negative number adds it."],
+      "x-sn": ["Simplify: top ÷ common factor", "Dividing top and bottom by the same number gives the fraction in lowest terms."],
+      "x-sd": ["Simplify: bottom ÷ common factor", "The bottom is divided by the same number, so the value stays the same."],
+    },
+  ],
+  amrop: [
+    ([t, a, b, m, k], st) => {
+      if (t === 0) return put(st, "collect", [xop(RN, "x-bk", "multiply", b, k), xop(RN, "x-c", "add", a, b * k)]);
+      if (t === 1) return swap(put(st, "value", [sq(RN, "x-a2", a)]), "value", (s) => asOp(s, "subtract", a * a, m));
+      if (t === 2) return put(st, "value", [xop(RN, "x-mk", "multiply", m, k)]);
+      return put(st, "value", [xop(RN, "x-ak", "multiply", a, k), xop(RN, "x-bm", "multiply", b, m), xop(RN, "x-whole", "add", a * k, b * m), xop(RN, "x-bk", "multiply", b, k), xop(RN, "x-root", "add", a, b * k)]);
+    },
+    {
+      "x-bk": ["The second surd's number in front", "After taking the square out, the surd is that many times √m; multiply its numbers in front."],
+      "x-c": ["Add the numbers in front", "Like surds add like like terms: add the numbers in front, the root part stays."],
+      "x-a2": ["a²", "The identity squares each term; the whole number squared comes first."],
+      "x-mk": ["The number under the middle root", "√m × √k = √(mk), so multiply the numbers under the roots."],
+      "x-ak": ["Whole number × whole number", "The two whole-number terms multiply to a whole number."],
+      "x-bm": ["√m × √m part", "A square root times itself is the number inside, so this term is a whole number too."],
+      "x-whole": ["The whole-number part", "Add the two whole-number terms together."],
+      "x-root": ["The number in front of the root", "Add the numbers in front of the like surds √m."],
+    },
+  ],
+  amcube: [
+    ([m, w, a, k, h], st) => {
+      const r = q(7 * k, 2);
+      st = put(st, "part", halves(k));
+      if (w === 1) return put(put(st, "cube", [sq(CVOL, "x-a2", a), xop(CVOL, "x-a3", "multiply", a * a, a)]), "part", chain(m === 1 ? CYL : CS, "x-part", m === 1 ? [PI7, r, r, pr(h)] : [pr(2, 3), PI7, r, r, r]));
+      return put(put(st, "cube", [sq(COMB, "x-a2", a), xop(COMB, "x-6a2", "multiply", 6, a * a)]), "part", chain(COMB, "x-part", m === 1 ? [pr(2), PI7, r, pr(h)] : [PI7, r, r]));
+    },
+    {
+      "x-a2": ["Edge squared", "One face of the cube is a square, edge × edge."],
+      "x-a3": ["Edge cubed", "A cube's volume is edge × edge × edge: the square times the edge once more."],
+      "x-6a2": ["Six faces", "A cube has six equal square faces."],
+      ...chainLabs("x-part", "The change, with π = 22/7"),
+      ...HALVES,
+    },
+  ],
+  ammodel: [
+    (p, st) => modelFactors(p).reduce((out, fr, i) => put(out, `p${i}`, chain(COMB, `x-p${i}`, fr)), p[0] === 0 ? st : put(st, "p0", halves(p[1]))),
+    { ...HALVES, "x-p#-c#": ["Cancel", CANCEL], "x-p#-m#": ["Multiply", PAIRS], "x-p#-d": ["Divide", ONCE] },
+  ],
+  amcshape: [
+    (p, st) => {
+      const own = p[0] === 1 ? CIRC : TRAP;
+      const out = p[0] === 4 ? put(st, "p0", [xop(TRAP, "x-ab", "add", 7 * p[3], p[2])]) : st;
+      const done = cshapeFactors(p).reduce((acc, fr, i) => (fr ? put(acc, `p${i}`, chain(own, `x-p${i}`, fr)) : acc), out);
+      return p[0] === 2 ? put(done, "total", [xop(TRAP, "x-left", "subtract", p[1] * p[2], qn(qm(PI7, q(49 * p[3] * p[3], 4))))]) : done;
+    },
+    { "x-left": ["Card left", "The quadrant is cut away, so its area is taken from the rectangle's."], "x-ab": ["The parallel sides added", "A trapezium's area is half the sum of the parallel sides times the distance between them."], "x-p#-c#": ["Cancel", CANCEL], "x-p#-m#": ["Multiply", PAIRS], "x-p#-d": ["Divide", ONCE] },
+  ],
+  ammidc: [
+    ([m, x], st) => (m === 2 ? swap(st, "double", (s) => asOp(s, "multiply", 2, x)) : x % 2 === 0 ? swap(st, "half", (s) => asOp(s, "divide", x, 2)) : st),
+    {},
+  ],
+  ampyrp: [
+    (p, st) => {
+      const [m, a, s, i] = p;
+      if (m === 0) {
+        const [l, b, , s1, s2] = RPYR[i];
+        return put(put(st, "faces1", [xop(TRI, "x-f1", "multiply", l, s1)]), "faces2", [xop(TRI, "x-f2", "multiply", b, s2)]);
+      }
+      const n = m === 1 ? POLY[i] : m === 2 ? 3 : 6;
+      const base = m === 1 ? [] : [sq(PYR, "x-a2", a), ...(m === 2 ? (a * a % 4 === 0 ? [xop(PYR, "x-a4", "divide", a * a, 4)] : []) : [xop(PYR, "x-3a2", "multiply", 3, a * a), ...(3 * a * a % 2 === 0 ? [xop(PYR, "x-a2h", "divide", 3 * a * a, 2)] : [])])];
+      st = put(st, "base", base);
+      return put(st, "lateral", [...(m === 1 ? [] : [xop(PYR, "x-per", "multiply", n, a)]), xop(PYR, "x-ps", "multiply", n * a, s), ...(n * a * s % 2 === 0 ? [xop(PYR, "x-half", "divide", n * a * s, 2)] : [])]);
+    },
+    {
+      "x-f1": ["Two faces on the length", "Two triangles, each ½ × base × slant height, make base × slant height: the ½ and the 2 cancel."],
+      "x-f2": ["Two faces on the breadth", "The other pair of faces works the same way, with their own slant height."],
+      "x-a2": ["Side squared", "The area of a regular base with √3 in it is a number times the side squared."],
+      "x-a4": ["Divide by 4", "An equilateral triangle's area is (√3/4) × side², so the squared side is divided by 4."],
+      "x-3a2": ["Three times the side squared", "A regular hexagon is six equilateral triangles: its area is (3√3/2) × side²."],
+      "x-a2h": ["Half of it", "The 2 at the bottom of 3√3/2 means halving, and here it halves exactly."],
+      "x-per": ["Perimeter of the base", "The base is a regular shape, so its perimeter is the number of sides times one side."],
+      "x-ps": ["Perimeter × slant height", "All the faces have the same slant height, so the perimeter times it counts every face twice over."],
+      "x-half": ["Half of it", "Each face is a triangle, half of base × slant height, so halve the product."],
+    },
+  ],
+  amsimc: [
+    (p, st) => {
+      const sides = simcData(p).sides;
+      const out = sides.flatMap(([x, y], i) => {
+        const g = gcd(x, y);
+        return g === x ? [xop(SIM, `x-r${i + 1}`, "divide", y, x)] : g > 1 ? [xop(SIM, `x-r${i + 1}-a`, "divide", y, g), xop(SIM, `x-r${i + 1}-b`, "divide", x, g)] : [];
+      });
+      return st.some((s) => s.id === "ratios") ? put(st, "ratios", out) : st;
+    },
+    {
+      "x-r#": ["Side ratio", "The longer side divided by the matching shorter side tells how many times bigger the triangle is."],
+      "x-r#-a": ["Side ratio, top ÷ common factor", "Dividing both numbers of a ratio by the same number simplifies it, so ratios can be compared."],
+      "x-r#-b": ["Side ratio, bottom ÷ common factor", "The other number is divided by the same number, so the ratio stays the same."],
+    },
+  ],
+};
+B13.splice(0, B13.length, ...B13.map((d) => {
+  const ops = B13_OPS[d.id];
+  if (!ops) return d;
+  const e = exposed(d, ops[0], ops[1]);
+  if (d.id === "amclock") e.explain = say({ angle: "Angle turned, in degrees", whole: "Whole circle", part: "The part turned" });
+  return e;
+}));
