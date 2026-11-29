@@ -21392,6 +21392,7 @@
     "boundary-included (procedural): With < the boundary x = −2 is not included: it makes both sides equal, not smaller.",
     "zero-left-out (recall): 0 was left out; the whole numbers start at 0 (the natural numbers start at 1).",
     "boundary-left-out (procedural): ≤ includes the boundary: x = −3 makes both sides equal, so it is in the solution set.",
+    "move-keep-sign (prerequisite): 9 was moved to the other side without changing its sign: undoing + 9 gives −4 − 9 = −13.",
     "zero-put-in (recall): 0 was put in; the natural numbers start at 1.",
     "sign-kept (conceptual): Both sides were divided by −1, a negative number, without reversing the sign."
    ],
@@ -21410,7 +21411,7 @@
      }
     ]
    },
-   "fingerprint": "b216acc9",
+   "fingerprint": "c196cbd1",
    "validation": {
     "family": "aeineqz",
     "deterministic": {
@@ -26965,7 +26966,7 @@
      }
     ]
    },
-   "fingerprint": "13743ef2",
+   "fingerprint": "d72d35b3",
    "validation": {
     "family": "agediv",
     "deterministic": {
@@ -30832,7 +30833,7 @@
      }
     ]
    },
-   "fingerprint": "2a83606f",
+   "fingerprint": "c9ff13d5",
    "validation": {
     "family": "ahzk",
     "deterministic": {
@@ -36329,7 +36330,7 @@
      }
     ]
    },
-   "fingerprint": "08416097",
+   "fingerprint": "3c175863",
    "validation": {
     "family": "ajrq",
     "deterministic": {
@@ -41992,7 +41993,8 @@
    "explanations": [
     "sign-of-r (procedural): p(−2) was found; the remainder on dividing by x − 2 is p(2), the value that makes the divisor zero.",
     "constant-term (conceptual): The constant term was taken as the remainder; that is only the value of p(0).",
-    "cube-of-negative (prerequisite): (−3)³ was taken as positive; a negative number cubed stays negative."
+    "cube-of-negative (prerequisite): (−3)³ was taken as positive; a negative number cubed stays negative.",
+    "sign-rule (prerequisite): A positive and a negative number gave a positive answer: 3 × (−27) is −81, not 81. Different signs give a negative answer; the same signs give a positive one."
    ],
    "teach": {
     "idea": "p(x) = (x − r) × quotient + remainder. Put x = r: the first part becomes 0, so the remainder is p(r).",
@@ -42009,7 +42011,7 @@
      }
     ]
    },
-   "fingerprint": "c4cacb7c",
+   "fingerprint": "eaab3a22",
    "validation": {
     "family": "alrem",
     "deterministic": {
@@ -42092,7 +42094,7 @@
      }
     ]
    },
-   "fingerprint": "b009864c",
+   "fingerprint": "e1576c64",
    "validation": {
     "family": "alfack",
     "deterministic": {
@@ -42858,6 +42860,8 @@
    ],
    "explanations": [
     "swapped (procedural): The values were written in the wrong order; the pair is (x, y): x first.",
+    "sign-rule (prerequisite): A positive and a negative number gave a positive answer: −12 × 4 is −48, not 48. Different signs give a negative answer; the same signs give a positive one.",
+    "subtract-negative (prerequisite): Taking away a negative number was done as taking away a positive one: 16 − (−10) = 16 + 10 = 26, not 6.",
     "added-to-eliminate (procedural): After making the x coefficients equal, the two equations were added and the x terms were then crossed out as if they had cancelled; x terms with the same sign cancel only when the equations are subtracted."
    ],
    "teach": {
@@ -42875,7 +42879,7 @@
      }
     ]
    },
-   "fingerprint": "db913d6a",
+   "fingerprint": "28c440b8",
    "validation": {
     "family": "alsys",
     "deterministic": {
@@ -43286,7 +43290,7 @@
      }
     ]
    },
-   "fingerprint": "8c0aed46",
+   "fingerprint": "d682da65",
    "validation": {
     "family": "alsym",
     "deterministic": {
@@ -43812,7 +43816,8 @@
     "half-difference (conceptual): Half the difference of the coordinates was found; that is how far to go, not where you land. The midpoint averages them: add and halve.",
     "no-halve (procedural): The coordinates were added but not halved.",
     "midpoint-of-given (conceptual): The midpoint of A and M was found; M is the middle, so B is as far beyond M as A is before it.",
-    "difference (procedural): M − A was found; that is the step from A to M, which must be added to M once more: B = 2M − A."
+    "difference (procedural): M − A was found; that is the step from A to M, which must be added to M once more: B = 2M − A.",
+    "subtract-negative (prerequisite): Taking away a negative number was done as taking away a positive one: −8 − (−1) = −8 + 1 = −7, not −9."
    ],
    "teach": {
     "idea": "The midpoint is halfway across and halfway up: its coordinates are the averages of the endpoints' coordinates.",
@@ -43829,7 +43834,7 @@
      }
     ]
    },
-   "fingerprint": "cc5154bb",
+   "fingerprint": "cdc65775",
    "validation": {
     "family": "almid",
     "deterministic": {
@@ -44091,7 +44096,7 @@
      }
     ]
    },
-   "fingerprint": "eff79b97",
+   "fingerprint": "2831cdb0",
    "validation": {
     "family": "altria",
     "deterministic": {
@@ -44174,7 +44179,7 @@
      }
     ]
    },
-   "fingerprint": "7c66bf2c",
+   "fingerprint": "22ecb1fa",
    "validation": {
     "family": "alcoll",
     "deterministic": {
@@ -45293,7 +45298,7 @@
      }
     ]
    },
-   "fingerprint": "4fdd998d",
+   "fingerprint": "52e28783",
    "validation": {
     "family": "aldisk",
     "deterministic": {
@@ -58333,7 +58338,7 @@
      }
     ]
    },
-   "fingerprint": "9825d1a8",
+   "fingerprint": "492e1910",
    "validation": {
     "family": "aodkr",
     "deterministic": {
@@ -69837,7 +69842,8 @@
    "explanations": [
     "slope-upside-down (conceptual): The slope was found as (change in x)/(change in y); slope is rise over run, (y₂ − y₁)/(x₂ − x₁).",
     "mixed-order (procedural): The subtraction order was mixed (y₂ − y₁ on top but x₁ − x₂ below), which changes the sign of the slope.",
-    "intercept-sign (procedural): In y − y₁ = m(x − x₁), the term −m·x₁ was added instead of subtracted when finding c."
+    "intercept-sign (procedural): In y − y₁ = m(x − x₁), the term −m·x₁ was added instead of subtracted when finding c.",
+    "subtract-negative (prerequisite): Taking away a negative number was done as taking away its size: 6 − (−6) = 6 + 6 = 12, not 0."
    ],
    "teach": {
     "idea": "A straight line has the same slope everywhere, so the slope from the two given points fixes its direction, and either point fixes its position.",
@@ -69854,7 +69860,7 @@
      }
     ]
    },
-   "fingerprint": "6cefb893",
+   "fingerprint": "63a5b7c6",
    "validation": {
     "family": "asline",
     "deterministic": {
@@ -69919,7 +69925,8 @@
    "explanations": [
     "no-absolute-value (procedural): The value of ax₀ + by₀ + c was negative and its sign was kept; a distance is never negative, so take the absolute value.",
     "no-square-root (recall): The denominator is √(a² + b²) = √50, not 50.",
-    "constant-left-out (procedural): The constant 4 was left out when the point was substituted into ax + by + c."
+    "constant-left-out (procedural): The constant 4 was left out when the point was substituted into ax + by + c.",
+    "sign-rule (prerequisite): A product with one negative number was made positive: 5 × (−3) = −15. Different signs give a negative product."
    ],
    "teach": {
     "idea": "The shortest way from a point to a line is along the perpendicular. Its length is |ax₀ + by₀ + c| divided by √(a² + b²), the length of the normal vector (a, b).",
@@ -69936,7 +69943,7 @@
      }
     ]
    },
-   "fingerprint": "a0e91a50",
+   "fingerprint": "ad050566",
    "validation": {
     "family": "asperpd",
     "deterministic": {
@@ -70181,7 +70188,7 @@
      }
     ]
    },
-   "fingerprint": "7695dea2",
+   "fingerprint": "aa6fa972",
    "validation": {
     "family": "aspar",
     "deterministic": {
@@ -72937,7 +72944,8 @@
    ],
    "explanations": [
     "run-over-rise (conceptual): The slope was taken as (change in x)/(change in y); slope is (y₂ − y₁)/(x₂ − x₁).",
-    "order-mixed (procedural): The subtraction order was mixed (y₂ − y₁ over x₁ − x₂), which changes the sign of the slope."
+    "order-mixed (procedural): The subtraction order was mixed (y₂ − y₁ over x₁ − x₂), which changes the sign of the slope.",
+    "subtract-negative (prerequisite): Taking away a negative number was done as taking away its size: 2 − (−1) = 2 + 1 = 3, not 1."
    ],
    "teach": {
     "idea": "Three points lie on one straight line exactly when the slope from the first to the second equals the slope from the first to the third (or from the second to the third).",
@@ -72954,7 +72962,7 @@
      }
     ]
    },
-   "fingerprint": "0ba0238c",
+   "fingerprint": "b1588d0d",
    "validation": {
     "family": "ascoll",
     "deterministic": {
@@ -73045,7 +73053,7 @@
      }
     ]
    },
-   "fingerprint": "d5873223",
+   "fingerprint": "033b445f",
    "validation": {
     "family": "aslineq",
     "deterministic": {
@@ -73215,7 +73223,7 @@
      }
     ]
    },
-   "fingerprint": "77859d6e",
+   "fingerprint": "5d7baa7c",
    "validation": {
     "family": "asgenf",
     "deterministic": {
@@ -78171,6 +78179,7 @@
     "h-squared-left-out (procedural): The bracket was not multiplied by h² = 400; u measures in class widths, so σ² = h²[Σfu²/N − (Σfu/N)²].",
     "h-not-squared (procedural): The bracket was multiplied by h = 20 instead of h².",
     "mean-term-left-out (procedural): (Σfu/N)² was not taken away; the step-deviation formula subtracts the square of the mean of u.",
+    "sign-rule (prerequisite): A frequency times a negative u was made positive: 3 × (−2) = −6. Different signs give a negative product, so the classes below A take away from Σfu.",
     "square-of-sum (procedural): (Σfd)² was found; Σfd² squares each deviation first, then multiplies by f and adds.",
     "f-squared (procedural): Each fd was squared (f²d²); only the deviation is squared."
    ],
@@ -78189,7 +78198,7 @@
      }
     ]
    },
-   "fingerprint": "b9de9d59",
+   "fingerprint": "0a3455d0",
    "validation": {
     "family": "atgvar",
     "deterministic": {
