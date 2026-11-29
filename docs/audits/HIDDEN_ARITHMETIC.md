@@ -26,10 +26,10 @@ plain positive sums and small facts are not counted.
 
 | Band | Families | hidden | partly-hidden | exposed | no-arithmetic | signed hidden |
 | --- | --: | --: | --: | --: | --: | --: |
-| Classes 6–10 | 419 | 90 | 36 | 125 | 168 | 55 |
+| Classes 6–10 | 419 | 81 | 39 | 133 | 166 | 48 |
 | Classes 1–5 | 358 | 32 | 26 | 124 | 176 | 11 |
-| Classes 11–12 | 342 | 109 | 21 | 34 | 178 | 96 |
-| All | 1119 | 231 | 83 | 283 | 522 | 162 |
+| Classes 11–12 | 342 | 109 | 22 | 40 | 171 | 97 |
+| All | 1119 | 222 | 87 | 297 | 513 | 156 |
 
 ## Work list
 
@@ -64,7 +64,7 @@ product and sum as its own step, keep the method's own step after them.
 | 7 | `airhomb` | measurement.parallelogram-rhombus-area | fam/b09.ts | partly-hidden |  | yes | double | double: multiply(2, "20") → 40 — hides 2 × 20 = 40 |
 | 7 | `airing` | measurement.circle-area | fam/b09.ts | partly-hidden |  | yes | squares | squares: subtract(25, 9) → 16 — hides 5 × 5 = 25 |
 | 7 | `aisector` | measurement.circle-area | fam/b09.ts | hidden |  | yes | arc | arc: multiply("90/360", 44) → "11" — hides 22 ÷ 2 = 11 |
-| 7 | `ajrq` | number.rational-numbers | fam/b10.ts | hidden |  | yes | common | common: rewrite(9, 8) → 72 — hides 9 × 8 = 72 |
+| 7 | `ajrq` | number.rational-numbers | fam/b10.ts | partly-hidden |  | yes | common | common: rewrite(9, 8) → 72 — hides 9 × 8 = 72 |
 | 7 | `akfmean` | statistics.median-mode | fam/b11.ts | partly-hidden |  | yes | products, sum-f | products: multiply("1 × 2", "2 × 6", "3 × 7", "4 × 4", "5 × 1") → "2, 12, 21, 16, 5" — hides 2 × 6 = 12 |
 | 7 | `avfmed` | statistics.median-mode | fam/b22.ts | hidden |  | yes | cumulative | cumulative: add(5, 12, 14, 21, 25) → 25 — hides 25 ÷ 5 = 5 |
 | 7 | `avpmiss` | number.proportion | fam/b22.ts | partly-hidden |  | yes | product | product: multiply(2, 12, 78) → 156 — hides 2 × 78 = 156 |
@@ -93,18 +93,16 @@ product and sum as its own step, keep the method's own step after them.
 | 9 | `aladd` | algebra.polynomials | fam/b12.ts | hidden | ± | yes | collect | collect: add("x³ − 2x² − 6x − 4") → "(0, −10, −6, 0)" — hides (−6) + (−4) = (−10) |
 | 9 | `alcub` | algebra.factor-theorem | fam/b12.ts | hidden | ± | yes | divide | divide: divide("x³ + 9x² + 23x + 15", (−5)) → "x² + 4x + 3" — hides 9 + (−5) = 4 |
 | 9 | `aldist` | coordinate.distance-intro | fam/b12.ts | partly-hidden | ± | yes | squares | squares: add(16, 49) → 65 — hides 4 × 4 = 16 |
-| 9 | `alfack` | algebra.factor-theorem | fam/b12.ts | hidden | ± | yes | substitute | substitute: evaluate(3) → 9 — hides (−3) × (−3) = 9 |
 | 9 | `algcd3` | algebra.polynomial-gcd-lcm | fam/b12.ts | hidden | ± | yes | factorise | factorise: factorise(0) → "(x − 5)(x − 2)(x − 1), (x − 5)(x − 2)(x + 3)" — hides (−10) − (−8) = (−2) |
 | 9 | `alglp` | algebra.polynomial-gcd-lcm | fam/b12.ts | hidden | ± | yes | divide | divide: divide("x⁴ − 4x³ − 30x² + 100x + 125") → "x² − 25" — hides (−5) + (−25) = (−30) |
 | 9 | `allcm` | algebra.polynomial-gcd-lcm | fam/b12.ts | hidden | ± | yes | factor# | factor1: factorise("x² − 4x − 12") → "(x − 6)(x + 2)" — hides (−3) + (−3) = (−6) |
 | 9 | `alldiv` | algebra.polynomials | fam/b12.ts | partly-hidden | ± | yes | third | third: divide(4, 2) → 2 — hides (−2) × (−2) = 4 |
-| 9 | `almid` | coordinate.distance-intro | fam/b12.ts | hidden | ± | yes | by | by: solve(4, (−6)) → -16 — hides 4 × 4 = 16 |
 | 9 | `almono` | algebra.polynomials | fam/b12.ts | hidden | ± | yes | each | each: divide(2, 2) → "2x² − 3x + 6" — hides (−6) ÷ 2 = (−3) |
 | 9 | `alpdiv` | algebra.polynomials | fam/b12.ts | hidden | ± | yes | third | third: multiply-add((−3), 2, (−2)) → -8 — hides (−3) − 5 = (−8) |
 | 9 | `alpmul` | algebra.polynomials | fam/b12.ts | hidden | ± | yes | collect, first, second | second: multiply("−4", "2x² − 3x + 6") → "−8x² + 12x − 24" — hides (−4) × 2 = (−8) |
 | 9 | `alratl` | algebra.rational-expressions | fam/b12.ts | hidden | ± | yes | top | top: factorise("x² − 10x + 24") → "(x − 4)(x − 6)" — hides 24 ÷ (−6) = (−4) |
 | 9 | `alratx` | algebra.rational-expressions | fam/b12.ts | hidden | ± | yes | bottom | bottom: factorise("x² − 9x + 18") → "(x − 6)(x − 3)" — hides 18 + (−24) = (−6) |
-| 9 | `alrem` | algebra.factor-theorem | fam/b12.ts | hidden | ± |  | square | square: evaluate((−3), 2) → 9 — hides (−3) × (−3) = 9 |
+| 9 | `alrem` | algebra.factor-theorem | fam/b12.ts | partly-hidden | ± |  | square | square: evaluate(2, 2) → 4 — hides (−2) × (−2) = 4 |
 | 9 | `alrop` | algebra.rational-expressions | fam/b12.ts | hidden | ± | yes | factorise | factorise: factorise(0) → "(x + 3)(x − 6) and (x − 6)(x + 4)" — hides (−3) + (−3) = (−6) |
 | 9 | `ampgx` | geometry.parallelogram-proofs | fam/b13.ts | hidden | ± | yes | eq# | eq2: note("AD = BC: 2y + 1 = 4y − 11") → "y = 6" — hides 4 − (−2) = 6 |
 | 9 | `amrec` | number.real-numbers | fam/b13.ts | hidden | ± | yes | times | times: note("100x − 10x = 65.55… − 6.55…") → "90x = 59" — hides 100 + (−10) = 90 |
@@ -124,20 +122,15 @@ product and sum as its own step, keep the method's own step after them.
 | 9 | `anpow0` | reasoning.mathematical-argument | fam/b14.ts | hidden |  | yes | decide | decide: compare(10) → 3 — hides 2 × 5 = 10 |
 | 9 | `anstack` | statistics.stacked-bar-charts | fam/b14.ts | hidden |  | yes | compare | compare: compare(294, 234) → 0 — hides 6 × 49 = 294 |
 | 9 | `surd` | number.radicals | fam/core.ts | hidden |  | yes | root | root: evaluate(4, 13) → "2√13" — hides 52 ÷ 13 = 4 |
-| 10 | `ahzk` | algebra.polynomial-zeros | fam/b08.ts | hidden | ± | yes | product, substitute | product: relate("k/a", 3, (−6)) → -18 — hides 3 × (−6) = (−18) |
 | 10 | `ajzchk` | algebra.polynomial-zeros | fam/b10.ts | hidden | ± | yes | check | check: compare("α + β = 29/10 and −b/a = 29/10", "αβ = −36/5 and c/a = −36/5") → "" — hides (−72) ÷ 2 = (−36) |
-| 10 | `alcoll` | coordinate.polygon-area | fam/b12.ts | hidden | ± | yes | area-zero | area-zero: write((−5), (−3), 5, (−5), (−6)) → "10k = −28" — hides 5 − (−5) = 10 |
 | 10 | `alcompx` | algebra.function-operations | fam/b12.ts | hidden | ± | yes | expand | expand: expand((−5), 3, (−2), 0) → "−15x + 10" — hides (−5) × 3 = (−15) |
-| 10 | `aldisk` | algebra.polynomial-zeros | fam/b12.ts | hidden | ± | yes | answer, disc | disc: write(1, (−10), (−3)) → "100 − 4 × k × (−3) = 0" — hides (−10) × (−10) = 100 |
 | 10 | `alkcase` | algebra.linear-systems | fam/b12.ts | hidden | ± | yes | solve | solve: solve(4) → 16 — hides 4 × 4 = 16 |
 | 10 | `alpsq` | algebra.polynomial-square-root | fam/b12.ts | hidden | ± | yes | second, third | second: divide((−8), 2) → "−4x" — hides (−8) ÷ 2 = (−4) |
-| 10 | `alsys` | algebra.linear-systems | fam/b12.ts | hidden | ± | yes | eliminate, scale | scale: multiply(2, 1) → "2x − 4y = −16 and 2x − y = −7" — hides 2 × (−2) = (−4) |
 | 10 | `alsysw` | algebra.linear-systems | fam/b12.ts | hidden | ± | yes | eliminate | eliminate: subtract(3, 45) → 15 — hides 45 ÷ 3 = 15 |
-| 10 | `altria` | coordinate.polygon-area | fam/b12.ts | partly-hidden | ± | yes | sum | sum: evaluate((−3), (−1), 1, 1, (−1), 4) → 16 — hides 4 × 4 = 16 |
 | 10 | `angstep` | statistics.grouped-mean | fam/b14.ts | hidden | ± | yes | deviations | deviations: subtract("d") → "-10, -5, 0, 5, 10" — hides 20 − 25 = (−5) |
 | 10 | `anmod` | number.modular-arithmetic | fam/b14.ts | partly-hidden | ± | yes | residue | residue: subtract((−66), (−72)) → 6 — hides (−8) × 9 = (−72) |
 | 10 | `aodk` | algebra.quadratic-discriminant | fam/b15.ts | hidden | ± | yes | disc | disc: write(1) → "4 − 12k = 0" — hides (−2) × (−2) = 4 |
-| 10 | `aodkr` | algebra.quadratic-discriminant | fam/b15.ts | hidden | ± | yes | disc | disc: write(0) → "9 − 4k ≥ 0" — hides (−3) × (−3) = 9 |
+| 10 | `aodkr` | algebra.quadratic-discriminant | fam/b15.ts | partly-hidden | ± |  | disc | disc: write(0) → "9 − 4k ≥ 0" — hides 5 − 9 = (−4) |
 | 10 | `apcode` | algebra.matrices | fam/b16.ts | hidden | ± | yes | decode | decode: multiply("A⁻¹[[64], [89]]") → "(14, 25)" — hides (−1) + 26 = 25 |
 | 10 | `apmcon` | algebra.matrices | fam/b16.ts | hidden | ± |  | entries | entries: evaluate("\|i − 3j\|/2") → "[[1, 5/2]]" — hides 2 − (−3) = 5 |
 | 10 | `apmeq` | algebra.matrices | fam/b16.ts | hidden | ± | yes | solve | solve: solve(2) → "(−6, 2, 2)" — hides 2 × (−3) = (−6) |
@@ -149,6 +142,7 @@ product and sum as its own step, keep the method's own step after them.
 | 10 | `ausec` | coordinate.distance | fam/b21.ts | hidden | ± |  | formula | formula: substitute("P = ((3 × (−1) + 2 × (−6))/5, (3 × 1 + 2 × 6)/5) = (−3, 3)") → "(−3, 3)" — hides 6 + (−1) = 5 |
 | 10 | `cdist` | coordinate.distance | families.ts | partly-hidden | ± | yes | squares | squares: add(9, 16) → 25 — hides (−3) × (−3) = 9 |
 | 10 | `disc` | algebra.quadratic-discriminant | families.ts | partly-hidden | ± | yes | square | square: evaluate((−11), 2) → 121 — hides (−11) × (−11) = 121 |
+| 10 | `agediv` | number.euclid-algorithm | fam/b07.ts | partly-hidden |  | yes | div# | div1: divide(629, 300, 2) → 29 — hides 600 ÷ 300 = 2 |
 | 10 | `agfta` | number.euclid-algorithm | fam/b07.ts | hidden |  | yes | multiply | multiply: multiply("2 × 5") → 10 — hides 2 × 5 = 10 |
 | 10 | `aiwiper` | measurement.sectors | fam/b09.ts | hidden |  | yes | inner, outer, sector | outer: multiply("72/360", "22/7", 784) → "492.8" — hides 28 × 28 = 784 |
 | 10 | `alsump` | sequences.power-sums | fam/b12.ts | hidden |  | yes | formulas | formulas: evaluate(8) → "36, 204, 1296" — hides 6 × 6 = 36 |
@@ -258,6 +252,7 @@ product and sum as its own step, keep the method's own step after them.
 | 11 | `assect3` | coordinate.space-coordinates | fam/b19.ts | hidden | ± | yes | divide | divide: divide(7) → "(−26/7, 6/7, 4/7)" — hides 4 − (−2) = 6 |
 | 11 | `atcomp` | trigonometry.compound-angle-identities | fam/b20.ts | hidden | ± |  | formula | formula: combine("sin", 0) → "−(√6 + √2)/4" — hides 3 − (−1) = 4 |
 | 11 | `atcosr` | trigonometry.triangle-laws | fam/b20.ts | partly-hidden | ± | yes | divide, rule | rule: substitute(16, 36, 16, 48) → 36 — hides 4 × 4 = 16 |
+| 11 | `atgvar` | statistics.dispersion | fam/b20.ts | partly-hidden | ± | yes | op-d#, op-fu#, variance | op-d2: subtract(25, 35) → -10 — hides 15 − (−20) = 35 |
 | 11 | `athalf` | trigonometry.compound-angle-identities | fam/b20.ts | hidden | ± | yes | half | half: evaluate("cos") → "−√10/10" — hides 5 × 2 = 10 |
 | 11 | `atprinc` | trigonometry.equations | fam/b20.ts | hidden | ± | yes | answer | answer → "5π/18, 7π/18, 17π/18, 19π/18, 29π/18, 31π/18" — hides 6 × 3 = 18 |
 | 11 | `aulpow` | calculus.limits | fam/b21.ts | hidden | ± | yes | value | value: simplify("= 1/8") → 0.125 — hides (−2) × (−4) = 8 |

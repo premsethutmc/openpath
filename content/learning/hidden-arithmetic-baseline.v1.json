@@ -2,10 +2,10 @@
   "version": "hidden-arithmetic@1",
   "samples": 8,
   "counts": {
-    "exposed": 283,
-    "partly-hidden": 83,
-    "hidden": 231,
-    "no-arithmetic": 522
+    "exposed": 297,
+    "partly-hidden": 87,
+    "hidden": 222,
+    "no-arithmetic": 513
   },
   "families": {
     "aamake": {
@@ -208,6 +208,10 @@
       "verdict": "hidden",
       "hiddenSteps": 2
     },
+    "agediv": {
+      "verdict": "partly-hidden",
+      "hiddenSteps": 1
+    },
     "agfta": {
       "verdict": "hidden",
       "hiddenSteps": 1
@@ -292,10 +296,6 @@
       "verdict": "partly-hidden",
       "hiddenSteps": 1
     },
-    "ahzk": {
-      "verdict": "hidden",
-      "hiddenSteps": 2
-    },
     "aicylv": {
       "verdict": "hidden",
       "hiddenSteps": 1
@@ -377,7 +377,7 @@
       "hiddenSteps": 1
     },
     "ajrq": {
-      "verdict": "hidden",
+      "verdict": "partly-hidden",
       "hiddenSteps": 1
     },
     "ajrstd": {
@@ -428,10 +428,6 @@
       "verdict": "hidden",
       "hiddenSteps": 2
     },
-    "alcoll": {
-      "verdict": "hidden",
-      "hiddenSteps": 1
-    },
     "alcompx": {
       "verdict": "hidden",
       "hiddenSteps": 1
@@ -440,16 +436,8 @@
       "verdict": "hidden",
       "hiddenSteps": 1
     },
-    "aldisk": {
-      "verdict": "hidden",
-      "hiddenSteps": 2
-    },
     "aldist": {
       "verdict": "partly-hidden",
-      "hiddenSteps": 1
-    },
-    "alfack": {
-      "verdict": "hidden",
       "hiddenSteps": 1
     },
     "algcd3": {
@@ -470,10 +458,6 @@
     },
     "alldiv": {
       "verdict": "partly-hidden",
-      "hiddenSteps": 1
-    },
-    "almid": {
-      "verdict": "hidden",
       "hiddenSteps": 1
     },
     "almono": {
@@ -501,7 +485,7 @@
       "hiddenSteps": 1
     },
     "alrem": {
-      "verdict": "hidden",
+      "verdict": "partly-hidden",
       "hiddenSteps": 1
     },
     "alrop": {
@@ -516,16 +500,8 @@
       "verdict": "hidden",
       "hiddenSteps": 1
     },
-    "alsys": {
-      "verdict": "hidden",
-      "hiddenSteps": 2
-    },
     "alsysw": {
       "verdict": "hidden",
-      "hiddenSteps": 1
-    },
-    "altria": {
-      "verdict": "partly-hidden",
       "hiddenSteps": 1
     },
     "ambrahma": {
@@ -677,7 +653,7 @@
       "hiddenSteps": 1
     },
     "aodkr": {
-      "verdict": "hidden",
+      "verdict": "partly-hidden",
       "hiddenSteps": 1
     },
     "aofclass": {
@@ -1099,6 +1075,10 @@
     "atdc": {
       "verdict": "hidden",
       "hiddenSteps": 1
+    },
+    "atgvar": {
+      "verdict": "partly-hidden",
+      "hiddenSteps": 3
     },
     "athalf": {
       "verdict": "hidden",

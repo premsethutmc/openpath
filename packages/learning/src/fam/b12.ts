@@ -202,7 +202,10 @@ interface SlipOpts {
   rg?: [number, number];
 }
 function slipBug<T extends Value>(work: (c: Calc) => T | null, answer: T, own: Bug[], slip: Slip, { type, also = [], rg }: SlipOpts): Bug[] {
-  if (!mcFull(own, answer, type, rg)) return [];
+  // a written answer's prediction given as a one-item list is still matched against a typed answer, but the multiple-choice
+  // builder skips list predictions for written answers, so the released options stay as they are (sweep@1)
+  const listOnly = !mcFull(own, answer, type, rg);
+  if (listOnly && typeof answer !== "string") return [];
   const others = [...own, ...also];
   const c = calc("", slip);
   let v: T | null;
@@ -217,9 +220,10 @@ function slipBug<T extends Value>(work: (c: Calc) => T | null, answer: T, own: B
   const [op, a, b] = c.hit[0];
   const right = op === "multiply" ? a * b : op === "divide" ? a / b : a - b;
   const wrong = op === "subtract" ? a + b : -right;
-  return slip === "sign"
+  const out: Bug[] = slip === "sign"
     ? [{ id: "sign-rule", kind: "prerequisite", competency: IMUL, says: `A positive and a negative number gave a positive answer: ${Q(a)} ${opSym[op]} ${pq(b)} is ${Q(right)}, not ${Q(wrong)}. Different signs give a negative answer; the same signs give a positive one.`, predict: v, ...((p) => (p ? { probe: p } : {}))(signProbe(c)) }]
     : [{ id: "subtract-negative", kind: "prerequisite", competency: INTADD, says: `Taking away a negative number was done as taking away a positive one: ${Q(a)} − ${pq(b)} = ${Q(a)} + ${Q(-b)} = ${Q(right)}, not ${Q(wrong)}.`, predict: v, ...((p) => (p ? { probe: p } : {}))(subProbe(c)) }];
+  return listOnly ? out.map((x) => ({ ...x, predict: [x.predict as Value] as Value })) : out;
 }
 /**
  * arith-ops@1: a family whose solution includes per-operation steps explains them in one line each ("x₂ − x₁: 3 − (−2) =
