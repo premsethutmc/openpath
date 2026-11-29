@@ -5,6 +5,30 @@
   {
    "date": "2026-11-29",
    "status": "pending",
+   "title": "Two slips at once in the discriminant: each one is now checked on its own",
+   "what": "When a wrong discriminant answer could come from more than one slip (losing the minus sign in 4 × (−20), or subtracting a negative as if it were positive), the app used to start a lesson on adding and subtracting integers straight away, without ever checking that step. Now it first asks one fresh typed question with exactly that step (such as 35 − (−11) = ?) on its own, and only then teaches it. The sign of a product is still checked and taught as before. Child lab: 24 of 26 (S09 now passes).",
+   "links": [
+    {
+     "label": "Discriminant (child's view)",
+     "href": "/year/#try-skill=MATH.algebra.quadratic-discriminant"
+    },
+    {
+     "label": "Adding and subtracting integers (child's view)",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Child lab scorecard",
+     "href": "/owner/#lab"
+    },
+    {
+     "label": "Changes (owner)",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-29",
+   "status": "pending",
    "title": "A remembered answer is not taken as learning",
    "what": "Before, when every explanation of a skill the problem builds on (such as times tables under long division) had been tried and had not clicked, the app stopped for a teacher straight away, without going back to the problem. Now it goes back to the problem once more first (still at most three tries in all). If the child gets it right there, perhaps only because it remembers the answer, the app asks new questions like it, on its own; when the slip shows in one of them, nothing is counted as solved and it hands over to a teacher. If the problem is still wrong, it stops for a teacher as before. Child lab: 24 of 26 (S18 now passes).",
    "links": [
