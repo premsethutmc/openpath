@@ -17,7 +17,7 @@ function learner(grade: number) {
   const rec = (qid: string) => { const s = state(); return recovery(qid, s.records, s.evidence, now, "s1"); };
   const module = (c: string, est: Established | null) => { const s = state(); return moduleState(c, s.records, s.evidence(c), now, "s1", est); };
   const teach = (c: string, strategy: string) => events.push(make.teach(ctx(), c, strategy, "test") as LearningRecord);
-  return { answer, rec, module, teach };
+  return { answer, rec, module, teach, state };
 }
 
 describe("operation-tags@1", () => {
@@ -70,7 +70,7 @@ describe("step-check@1", () => {
     for (const [q, a] of [["mt-d2", "42"], ["gen:mul:9,6", "54"], ["gen:mul:4,3", "12"], ["gen:mul:6,6", "36"]]) l.answer(q, a, "practice");
     l.answer("gen:ldiv:18,7", "19", "original");
     // the learner's own wrong fact: 7 × 8 = 54; everything else right
-    const reply = (q: string) => (/7 × 8|8 × 7|56 ÷|× [78] = 56/.test(question(q).prompt) ? (/= 56/.test(question(q).prompt) ? "9" : "54") : question(q).answer);
+    const reply = (q: string) => (/7 × 8|8 × 7|56 ÷|× [78] = 56|[78] × \? = 56/.test(question(q).prompt) ? (/= 56/.test(question(q).prompt) ? "9" : "54") : question(q).answer);
     const asked: string[] = []; let taughtTables = false; let r = l.rec("gen:ldiv:18,7");
     for (let i = 0; i < 40 && !taughtTables; i++) {
       if (r.phase === "investigate" && r.question) { asked.push(r.question); l.answer(r.question, reply(r.question), "diagnostic", { context: r.context ?? investigateContext("gen:ldiv:18,7") }); }
@@ -87,4 +87,29 @@ describe("step-check@1", () => {
     expect(taughtTables).toBe(true);
     expect(r.established?.id).toMatch(/^step:MT:7x8/);
   }, 60_000);
+});
+
+describe("cover@1", () => {
+  test("subtracting a negative has its own key; adding keeps the signs it combines", async () => {
+    const { opKey } = await import("./step-check.ts");
+    expect(opKey({ op: "subtract", competency: IA, inputs: [35, -11], value: 46 })).toBe("IA:subtract:+-");
+    expect(opKey({ op: "subtract", competency: IA, inputs: [-3, -4], value: 1 })).toBe("IA:subtract:--");
+    expect(opKey({ op: "subtract", competency: IA, inputs: [3, 4], value: -1 })).toBe("IA:add:+-");
+    expect(opKey({ op: "add", competency: IA, inputs: [-8, -8], value: -16 })).toBe("IA:add:--");
+  });
+  test("a step wrong before the skill was shown, never right alone since, keeps the skill from showing", () => {
+    const l = learner(10);
+    // the sign step −4 × (−20) is wrong inside the discriminant; other discriminant answers come out right
+    l.answer("gen:disc:-4,-20", "0", "practice");
+    l.answer("gen:disc:-1,-1", "0", "practice");
+    const rights = [["gen:disc:2,1", "1"], ["gen:disc:1,5", "0"], ["gen:disc:-6,9", "1"]];
+    for (const [q, a] of rights) l.answer(q, a, "practice");
+    const s = l.state().evidence("MATH.algebra.quadratic-discriminant");
+    expect(s.stepHeld?.key).toMatch(/^IM:/);
+    expect(["independent", "transfer"]).not.toContain(s.status);
+    // the same right answers alone, with no wrong step before them, do show it
+    const c = learner(10);
+    for (const [q, a] of rights) c.answer(q, a, "practice");
+    expect(["independent", "transfer"]).toContain(c.state().evidence("MATH.algebra.quadratic-discriminant").status);
+  });
 });

@@ -4,6 +4,30 @@
  "entries": [
   {
    "date": "2026-11-29",
+   "status": "pending",
+   "title": "A skill is no longer counted as learned too quickly",
+   "what": "Before, two right answers could mark a skill as shown on your own even when a step it uses had just come out wrong and was never answered right since (for example, a sign slip inside the discriminant). Now that step must come out right on its own first: the app asks a fresh typed question that uses exactly that step, at most three times, and then hands over to a teacher. Quick step checks now ask the plain calculation (\"−4 × (−20) = ?\") before word problems or missing-number forms, and a check right after a walk-through asks at most three questions alone. Child lab: 21 of 25 (S14 now passes).",
+   "links": [
+    {
+     "label": "Discriminant (child's view)",
+     "href": "/year/#try-skill=MATH.algebra.quadratic-discriminant"
+    },
+    {
+     "label": "Simplifying expressions (child's view)",
+     "href": "/year/#try-skill=MATH.algebra.algebra-simplify"
+    },
+    {
+     "label": "Child lab scorecard (owner)",
+     "href": "/owner/#lab"
+    },
+    {
+     "label": "Changes (owner)",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-29",
    "status": "proposed",
    "title": "Subtracting a negative now counts as its own fact",
    "what": "Before, the app treated (−28) − (−31) as the same kind of sum as (−3) + 1, because it works both out as an addition. So a child who still got subtracting a negative wrong could be shown as knowing integer addition after getting an easy addition right. Now subtracting a negative is a fact of its own: it stays held until the child gets one right on their own. Child lab: S20 is now handled.",
