@@ -36,7 +36,7 @@ import { connectedSkill, connectionConfig } from "./skill-connections";
 import { classifyQuestionWith } from "./subskill-projection";
 import { keyboardOffered, writtenTask } from "./written";
 import { stepsHelp } from "./step-help";
-import { keysOf, STEP_CHECK, stepCheck, stepCheckContext, type StepCheckDeps } from "./step-check";
+import { keysOf, STEP_CHECK, stepCheck, stepCheckContext, type StepCheckDeps, promptStep } from "./step-check";
 import { blocksTransfer, heldByTeaching, presentedProblems, unitOfQuestion, unitOfStrategy, unitStates, type SkillUnit, type UnitState } from "./skill-units";
 
 /** The shared planner's draft policy with this engine's block size (one guided question, one fresh check, no contrast). */
@@ -674,6 +674,20 @@ function moduleStep(competency: string, records: LearnerRecords, ev: SkillEviden
   if (evidence && !established && ev.stepHeld) {
     const r = recovery(ev.stepHeld.original, records, evidence, now, session);
     if (!["escalate", "solved", "solved_on_retry", "solved_after_help", "attempt"].includes(r.phase)) return { ...base, phase: "recover", original: ev.stepHeld.original, diagnosis: d, reason: r.reason };
+    // cover@1: otherwise a fresh question (typed, alone) that uses that exact step: of this skill first, else of the skill the step
+    // belongs to; at most three since the problem went wrong, then a person
+    const sd = stepDeps(records);
+    const key = ev.stepHeld.key;
+    // counted from the first wrong answer on this step since it last came out right, so each new wrong (which becomes the held
+    // problem) does not restart the count
+    const withKey = records.attempts.filter((a) => keysOf(a.questionId, sd).has(key));
+    const lastRight = withKey.filter((a) => rightAnswer(a) && independentAttempt(a) && !a.questionId.endsWith(":mc") && question(a.questionId).type !== "choice").at(-1)?.at ?? "";
+    const wrongAt = withKey.find((a) => a.at > lastRight && !rightAnswer(a))?.at ?? records.attempts.find((a) => a.questionId === ev.stepHeld!.original)?.at ?? "";
+    const tried = records.attempts.filter((a) => a.at > wrongAt && keysOf(a.questionId, sd).has(key)).length + records.unresolved.filter((u) => u.at > wrongAt && keysOf(u.questionId, sd).has(key)).length;
+    const owner = key.startsWith("IM:") ? "MATH.number.integer-multiply" : key.startsWith("IA:") ? "MATH.number.integer-add" : key.startsWith("MT:") ? "MATH.number.multiplication-tables" : null;
+    const pick = [...sd.candidates(competency), ...(owner ? sd.candidates(owner) : [])].find((id) => keysOf(id, sd).has(key) && sd.askable(id) && !id.endsWith(":mc") && question(id).type !== "choice");
+    if (tried < 3 && pick) return { ...base, phase: "verify", question: pick, diagnosis: d, reason: "A step in an earlier problem came out wrong. Now a question with that step, on your own." };
+    if (tried >= 3) return orTogether({ ...base, phase: "pause", diagnosis: d, reason: "A step this skill uses still does not come out on your own. Go through it with a teacher or parent; it will come back." });
   }
   // own-fact@1: a skill held over one of its own facts known wrong (7 × 8 = 54, other facts right). Once taught since that answer,
   // the recheck is a fresh question on that exact fact, alone (right answers on other facts never clear it); still wrong after a
@@ -1246,7 +1260,15 @@ function stepDeps(records: LearnerRecords): StepCheckDeps {
   const target = (c: string) => (graph.byId.has(c) ? graph.evidenceTarget(c) : c);
   const candidates = (support: string) => {
     let c = stepCandidates.get(support);
-    if (!c) { const m = moduleFor(support); c = m ? [...new Set([...m.diagnostics, ...m.practice, ...m.strategies.map((x) => x.check), ...(["diagnostic", "practice", "check"] as const).flatMap((ph) => modulePhasePool(m, ph))])] : []; stepCandidates.set(support, c); }
+    if (!c) {
+      const m = moduleFor(support);
+      c = m ? [...new Set([...m.diagnostics, ...m.practice, ...m.strategies.map((x) => x.check), ...(["diagnostic", "practice", "check"] as const).flatMap((ph) => modulePhasePool(m, ph))])] : [];
+      // a quick check on one step is the step as the problem does it: the plain calculation ("7 × 8 = ?") first, then other short
+      // prompts, then word problems, and last a missing number (the step turned round) (stable: otherwise in the order they would be asked)
+      const long = (id: string) => { try { const p = question(id).prompt; return promptStep(p, support) ? 0 : /\?\s*[×÷+−]|[×÷+−]\s*\?/.test(p) ? 3 : p.length > 60 ? 2 : 1; } catch { return 3; } };
+      c = c.map((id, i) => ({ id, i, l: long(id) })).sort((a, b) => a.l - b.l || a.i - b.i).map((x) => x.id);
+      stepCandidates.set(support, c);
+    }
     return c;
   };
   return { stepsOf, target, candidates, targetOf: (qid) => { try { return target(question(qid).competency); } catch { return ""; } }, askable: (id) => !answered(records, id) && !records.unresolved.some((u) => exposureKey(u.questionId) === exposureKey(id)) && withinGrade(records, id) && !quarantined(id) && keyboardOffered(id), independent: independentAttempt, right: rightAnswer };
