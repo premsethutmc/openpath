@@ -103,7 +103,7 @@ describe("confirm-step@1", () => {
     expect(question(q!).prompt).toMatch(/− \(−\d+\)/);
     const ms = l.module(IA, r.established ?? null);
     expect(ms.phase).toBe("verify");
-    expect(ms.question).toBe(q);
+    expect(ms.question).toBe(q!);
     // answered (wrong) on its own: the finding is taught, as before
     l.answer(q!, "0", "practice");
     const r2 = l.rec("gen:disc:-4,-20");
