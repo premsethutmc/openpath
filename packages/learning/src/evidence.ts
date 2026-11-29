@@ -318,10 +318,26 @@ export function skillEvidence(id: string, records: LearnerRecords, profileStatus
 }
 
 const stepTarget = (c: string) => (graph.byId.has(c) ? graph.evidenceTarget(c) : c);
+/**
+ * subtract-negative@1: a generator writes "(−28) − (−31)" as a note ("subtract (−31)" → "add 31") and then the addition (−28) + 31.
+ * For evidence the step is the subtraction the child does, so subtracting a negative is a fact of its own (IA:subtract:-−) and a
+ * right (−3) + 1 never clears a wrong (−28) − (−31). Only for integer addition's own questions: inside other skills' problems
+ * (collecting like terms …) the step is left as the generator wrote it, so their recovery paths are unchanged.
+ */
+function asWorked<T extends { op: string; inputs: unknown[]; value: unknown }>(steps: T[]): T[] {
+  return steps.map((s, i) => {
+    const prev = steps[i - 1];
+    if (s.op !== "add" || prev?.op !== "note" || s.inputs.length !== 2) return s;
+    const m = /^subtract \(?([−-]?\d+)\)?$/.exec(String(prev.inputs[0] ?? ""));
+    if (!m) return s;
+    const b = Number(m[1].replace("−", "-"));
+    return { ...s, op: "subtract", inputs: [s.inputs[0], b] };
+  });
+}
 /** step-check@1: a question's steps (a generated problem's own; an authored plain calculation read from its prompt) */
 export function questionSteps(qid: string) {
   const p = problemOf(qid);
-  if (p) return p.steps;
+  if (p) { let own = ""; try { own = stepTarget(question(qid).competency); } catch { /* unknown */ } return own === "MATH.number.integer-add" ? asWorked(p.steps) : p.steps; }
   try { const q = question(qid); const s = promptStep(q.prompt, q.competency); return s ? [s] : []; } catch { return []; }
 }
 const stepDeps = { stepsOf: questionSteps, target: stepTarget };
