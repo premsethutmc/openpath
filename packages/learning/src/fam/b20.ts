@@ -3426,7 +3426,7 @@ export const B20: Def[] = [
       const d = gvarData(p);
       const v = d.h * d.h * (d.Su2 / d.N - (d.Su / d.N) ** 2);
       const ans = p[0] === 0 ? v : p[0] === 1 ? d.Su2 : d.h * d.h * d.Su2;
-      return { steps: [st("u", "subtract", DISP, [d.A, d.h], "−2, −1, 0, 1, 2"), st("sums", "multiply", DISP, [d.Su, d.Su2], `Σfu = ${d.Su}, Σfu² = ${d.Su2}`), ...(p[0] === 0 ? [st("variance", "evaluate", DISP, [d.h, d.N], v)] : [])], answer: ans };
+      return { steps: [st("u", "subtract", DISP, [d.A, d.h], "−2, −1, 0, 1, 2"), ...gvarOps(d, p[0] === 0), st("sums", "multiply", DISP, [d.Su, d.Su2], `Σfu = ${d.Su}, Σfu² = ${d.Su2}`), ...(p[0] === 0 ? [st("variance", "evaluate", DISP, [d.h, d.N], v)] : [])], answer: ans };
     },
     // independent: the mid-points themselves: Σf(x − A)² directly, and the variance by the pairwise formula
     validate: (p, v) => {
@@ -3445,12 +3445,19 @@ export const B20: Def[] = [
       const v = d.h * d.h * (d.Su2 / d.N - (d.Su / d.N) ** 2);
       const right = p[0] === 0 ? v : p[0] === 1 ? d.Su2 : d.h * d.h * d.Su2;
       const pr = (x: number) => (near(x, right, 1e-9) || x < 0 ? null : x);
-      if (p[0] === 0)
-        return [
+      if (p[0] === 0) {
+        const kept = [
           bg("h-squared-left-out", "procedural", DISP, `The bracket was not multiplied by h² = ${d.h * d.h}; u measures in class widths, so σ² = h²[Σfu²/N − (Σfu/N)²].`, pr(d.Su2 / d.N - (d.Su / d.N) ** 2)),
           bg("h-not-squared", "procedural", DISP, `The bracket was multiplied by h = ${d.h} instead of h².`, pr(d.h * (d.Su2 / d.N - (d.Su / d.N) ** 2))),
           bg("mean-term-left-out", "procedural", DISP, "(Σfu/N)² was not taken away; the step-deviation formula subtracts the square of the mean of u.", pr((d.h * d.h * d.Su2) / d.N)),
         ].filter((b) => b.predict !== null);
+        // sign-rule@1: each f × u with a negative u made positive, then added as usual (Σfu becomes Σf|u|). Offered only
+        // when the three slips above already fill the multiple-choice options, so those options stay exactly as they were.
+        const full = kept.length === 3 && kept.every((b, i) => kept.every((c, j) => i === j || !near(Number(b.predict), Number(c.predict), 1e-9)));
+        return [...kept, ...(full ? [
+          { ...bg("sign-rule", "prerequisite", "MATH.number.integer-multiply", `A frequency times a negative u was made positive: ${d.fs[0]} × (−2) = −${2 * d.fs[0]}. Different signs give a negative product, so the classes below A take away from Σfu.`, pr(d.h * d.h * (d.Su2 / d.N - (d.fs.reduce((t, f, i) => t + f * Math.abs(i - 2), 0) / d.N) ** 2))), probe: `gen:ajimul:${d.fs[0]},-2` },
+        ] : [])].filter((b) => b.predict !== null);
+      }
       return [
         bg("square-of-sum", "procedural", DISP, `(Σf${p[0] === 1 ? "u" : "d"})² was found; Σf${p[0] === 1 ? "u" : "d"}² squares each deviation first, then multiplies by f and adds.`, pr((p[0] === 1 ? d.Su : d.h * d.Su) ** 2)),
         bg("f-squared", "procedural", DISP, `Each f${p[0] === 1 ? "u" : "d"} was squared (f²${p[0] === 1 ? "u" : "d"}²); only the deviation is squared.`, pr(d.fs.reduce((s, f, i) => s + (f * (i - 2) * (p[0] === 1 ? 1 : d.h)) ** 2, 0))),
@@ -3458,12 +3465,16 @@ export const B20: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "")] ?? null)({
         "u": ["Shifting all values by A and dividing by the class width h gives small whole numbers u, which make the sums easy."],
+        "op-d": ["How far the mid-point is from A: below A it is negative. Taking away a bigger number gives a negative answer."],
+        "op-u": ["Divide by the class width h, keeping the sign: a negative divided by a positive is negative."],
+        "op-fu": ["Multiply the frequency by u, keeping the sign: a positive times a negative is negative."],
+        "op-sum": ["Add the products with their signs; adding a negative number takes its size away."],
         "sums": ["The variance of u needs Σfu and Σfu²."],
         "variance": ["Shifting does not change the spread, but dividing by h shrinks the variance by h². So find the variance of u and multiply by h²."],
       }),
-    explain: (s) => (s.id === "u" ? `A = ${s.inputs[0]}, h = ${s.inputs[1]}: u = −2, −1, 0, 1, 2` : s.id === "sums" ? s.value as string : `σ² = ${s.inputs[0]}² × [Σfu²/${s.inputs[1]} − (Σfu/${s.inputs[1]})²] = ${F(Number(s.value))}`),
+    explain: (s) => (s.id.startsWith("op-") ? gvarText(s) : s.id === "u" ? `A = ${s.inputs[0]}, h = ${s.inputs[1]}: u = −2, −1, 0, 1, 2` : s.id === "sums" ? s.value as string : `σ² = ${s.inputs[0]}² × [Σfu²/${s.inputs[1]} − (Σfu/${s.inputs[1]})²] = ${F(Number(s.value))}`),
     domain: [[0, 2], [0, 5], [0, 2], [0, 79]],
     keep: (p) => gvarOk(p),
     cap: 400,
@@ -4393,6 +4404,32 @@ function gvarData(p: number[]) {
   const Su2 = fs.reduce((s, f, i) => s + f * (i - 2) ** 2, 0);
   return { h, lows, mids, fs, N, Su, Su2, A: mids[2] };
 }
+/**
+ * line-ops@1 for the step-deviation table: each class's x − A and u = (x − A)/h, and (for the variance) each f × u and the
+ * running Σfu, as their own steps with two numbers in and one out, so recovery sees the signed arithmetic (the classes below
+ * A have negative u). The middle class (u = 0) is left out. Ids start with "op-" and are explained by gvarText.
+ */
+function gvarOps(d: ReturnType<typeof gvarData>, withFu: boolean): Step[] {
+  const out: Step[] = [];
+  for (let i = 0; i < 5; i++) {
+    if (i === 2) continue;
+    out.push(st(`op-d${i + 1}`, "subtract", DISP, [d.mids[i], d.A], d.mids[i] - d.A), st(`op-u${i + 1}`, "divide", DISP, [d.mids[i] - d.A, d.h], i - 2));
+  }
+  if (withFu) {
+    const fu = d.fs.map((f, i) => f * (i - 2));
+    [0, 1, 3, 4].forEach((i) => out.push(st(`op-fu${i + 1}`, "multiply", DISP, [d.fs[i], i - 2], fu[i])));
+    let run = fu[0];
+    [1, 3, 4].forEach((i, k) => { out.push(st(`op-sum${k + 1}`, "add", DISP, [run, fu[i]], run + fu[i])); run += fu[i]; });
+  }
+  return out;
+}
+const gvarText = (s: Step) => {
+  const [a, b] = s.inputs as number[], v = Number(s.value), k = s.id.replace(/^op-[a-z]+/, "");
+  if (s.id.startsWith("op-d")) return `Class ${k}: x − A = ${neg(a)} − ${neg(b)} = ${neg(v)}`;
+  if (s.id.startsWith("op-u")) return `Class ${k}: u = ${neg(a)} ÷ ${b} = ${neg(v)}`;
+  if (s.id.startsWith("op-fu")) return `Class ${k}: f × u = ${a} × ${b < 0 ? `(${neg(b)})` : b} = ${neg(v)}`;
+  return `Σfu so far: ${neg(a)} + ${b < 0 ? `(${neg(b)})` : b} = ${neg(v)}`;
+};
 function gvarOk(p: number[]): boolean {
   if (!inBox(p, [[0, 2], [0, 5], [0, 2], [0, 79]])) return false;
   const d = gvarData(p);

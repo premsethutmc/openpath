@@ -3062,7 +3062,13 @@ B08.push(
       const [mode, a, s] = p;
       const k = zkAns(p);
       const step = mode === 0 ? { id: "sum", op: "relate", competency: PZEROS, inputs: ["−k/a", a, s], value: k } : mode === 1 ? { id: "product", op: "relate", competency: PZEROS, inputs: ["k/a", a, s], value: k } : mode === 2 ? { id: "substitute", op: "substitute", competency: PZEROS, inputs: [a, s], value: k } : { id: "sum0", op: "relate", competency: PZEROS, inputs: ["sum of zeros = 0", a], value: k };
-      return { steps: [step], answer: k };
+      // zero-ops@1: the signed arithmetic as its own steps: k = −a × (sum) or a × (product); the other zero = constant ÷ zero
+      // and the sum of the zeros (operationTagged adds uses: integer-multiply / integer-add)
+      const ops = mode === 0 ? [{ id: "k-mul", op: "multiply", competency: PZEROS, inputs: [-a, s], value: k }]
+        : mode === 1 ? [{ id: "k-mul", op: "multiply", competency: PZEROS, inputs: [a, s], value: k }]
+        : mode === 2 ? [{ id: "other", op: "divide", competency: PZEROS, inputs: [a * s, a], value: s }, { id: "zsum", op: "add", competency: PZEROS, inputs: [a, s], value: a + s }]
+        : [];
+      return { steps: [...(mode === 2 ? ops : []), step, ...(mode === 0 || mode === 1 ? ops : [])], answer: k };
     },
     // independent: put k back, find the zeros with the quadratic formula, and check the condition numerically
     validate: (p, v) => {
@@ -3089,10 +3095,10 @@ B08.push(
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "sum": ["For ax² + bx + c, the zeros add up to −b/a. This ties the zeros to the coefficients, so it gives an equation for k."], "product": ["For ax² + bx + c, the zeros multiply to c/a. This ties the zeros to the coefficients, so it gives an equation for k."], "substitute": ["A zero makes the polynomial 0. When the number in front of x² is 1, the zeros multiply to the constant term and add up to minus the number in front of x."], "sum0": ["Opposite zeros add up to 0, and the sum of the zeros is minus the coefficient of x divided by the coefficient of x², so the coefficient of x must be 0."] };
+      const w: Record<string, string[]> = { "sum": ["For ax² + bx + c, the zeros add up to −b/a. This ties the zeros to the coefficients, so it gives an equation for k."], "product": ["For ax² + bx + c, the zeros multiply to c/a. This ties the zeros to the coefficients, so it gives an equation for k."], "substitute": ["A zero makes the polynomial 0. When the number in front of x² is 1, the zeros multiply to the constant term and add up to minus the number in front of x."], "sum0": ["Opposite zeros add up to 0, and the sum of the zeros is minus the coefficient of x divided by the coefficient of x², so the coefficient of x must be 0."], "k-mul": ["Multiply out to find k, keeping the signs: different signs give a negative product, the same signs a positive one."], "other": ["When the number in front of x² is 1, the two zeros multiply to the constant term, so the other zero is the constant divided by the known zero. Keep the sign: different signs give a negative answer."], "zsum": ["Add the two zeros with their signs; adding a negative number takes its size away."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "sum" ? `Sum of the zeros = −k/${s.inputs[1]} = ${n_(Number(s.inputs[2]))}, so k = ${n_(Number(s.value))}` : s.id === "product" ? `Product of the zeros = k/${s.inputs[1]} = ${n_(Number(s.inputs[2]))}, so k = ${n_(Number(s.value))}` : s.id === "substitute" ? `The zeros are ${n_(Number(s.inputs[0]))} and ${n_(Number(s.inputs[1]))} (their product is the constant term), so k = −(sum) = ${n_(Number(s.value))}` : `Opposite zeros add to 0, so the coefficient of x is 0: k = ${n_(Number(s.value))}`),
+    explain: (s) => (s.id === "k-mul" ? `k = ${n_(Number(s.inputs[0]))} × ${Number(s.inputs[1]) < 0 ? `(${n_(Number(s.inputs[1]))})` : s.inputs[1]} = ${n_(Number(s.value))}` : s.id === "other" ? `The other zero = ${n_(Number(s.inputs[0]))} ÷ ${Number(s.inputs[1]) < 0 ? `(${n_(Number(s.inputs[1]))})` : s.inputs[1]} = ${n_(Number(s.value))}` : s.id === "zsum" ? `Sum of the zeros = ${n_(Number(s.inputs[0]))} + ${Number(s.inputs[1]) < 0 ? `(${n_(Number(s.inputs[1]))})` : s.inputs[1]} = ${n_(Number(s.value))}` : s.id === "sum" ? `Sum of the zeros = −k/${s.inputs[1]} = ${n_(Number(s.inputs[2]))}, so k = ${n_(Number(s.value))}` : s.id === "product" ? `Product of the zeros = k/${s.inputs[1]} = ${n_(Number(s.inputs[2]))}, so k = ${n_(Number(s.value))}` : s.id === "substitute" ? `The zeros are ${n_(Number(s.inputs[0]))} and ${n_(Number(s.inputs[1]))} (their product is the constant term), so k = −(sum) = ${n_(Number(s.value))}` : `Opposite zeros add to 0, so the coefficient of x is 0: k = ${n_(Number(s.value))}`),
     domain: [[0, 3], [-9, 9], [-6, 6], [-9, 9]],
     keep: zkOk,
     cap: 400,
