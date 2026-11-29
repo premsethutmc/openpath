@@ -19,6 +19,8 @@ const FIXTURES: Record<string, Case[]> = {
   powAsMul: [["pow", 7, 2, 14], ["pow", 5, 4, 20], ["pow", 10, 2, 20], ["pow", 2, 2, null], ["pow", 6, -3, null], ["pow", 0, 3, null]],
   noCarry: [["add", 47, 38, 75], ["add", 19, 37, 46], ["add", 70, 56, 26], ["add", 23, 45, null], ["add", -3, 5, null]],
   smallerFromLarger: [["sub", 52, 27, 35], ["sub", 908, 235, 733], ["sub", 75, 23, null], ["sub", 27, 52, null]],
+  // fbottom(b, d): the bottom two fractions are added over; fscale(b, L): what a top over b is multiplied by to rename it over L
+  addTopsBottoms: [["fbottom", 2, 3, 5], ["fbottom", 4, 8, 12], ["fscale", 2, 5, 1], ["fscale", 3, 6, 1], ["fbottom", 5, 5, null], ["fscale", 6, 6, null], ["add", 1, 1, null], ["div", 2, 5, null]],
 };
 test("fixtures: every slip in the catalogue has hand-worked cases", () => {
   assert.deepEqual(Object.keys(FIXTURES).sort(), Object.keys(SLIPS).sort());
@@ -66,6 +68,14 @@ const WORKED: [slips: string[], qid: string, text: string, fired: string[]][] = 
   [[], "gen:ldiv:18,7", "18", []],
   [["noCarry"], "gen:addr:47,38", "75", ["noCarry"]],
   [["smallerFromLarger"], "gen:acsub2:52,27", "35", ["smallerFromLarger"]],
+  [["addTopsBottoms"], "gen:faddu:1,2,1,3", "2/5", ["addTopsBottoms"]], // tops 1 + 1, bottoms 2 + 3
+  [[], "gen:faddu:1,2,1,3", "5/6", []], // over 6: 3 + 2 sixths
+  [["addTopsBottoms"], "gen:faddu:1,2,1,4", "1/3", ["addTopsBottoms"]], // 2/6, written simplest
+  [[], "gen:avfas:1,5,8,2,2,7,0", "3 51/56", []], // 1 + 2 wholes; 35/56 + 16/56 = 51/56
+  [["addTopsBottoms"], "gen:avfas:1,5,8,2,2,7,0", "3 7/15", ["addTopsBottoms"]], // 1 + 2 wholes; (5 + 2)/(8 + 7)
+  [["addTopsBottoms"], "gen:aefword:2,3,5,8,1,1", "1/24", []], // a jug, milk poured out: taken away, which the slip does not touch
+  [[], "eq-d2", "2", []], // 1/3 = □/6: 6 ÷ 3 = 2, 1 × 2
+  [[], "fm-d1", "B", []], // the pieces are not equal
   [["tables78"], "mt-p1", "B", ["tables78"]], // 8 × 6 = 46: option B
   [[], "mt-p1", "C", []],
   [["signMul"], "gen:apmmul:-3,-3,1,-2,4,-1,5,0", "[[27, 3], [14, 1]]", ["signMul"]], // (−3)(4)+(−3)(5) = 12+15 …
