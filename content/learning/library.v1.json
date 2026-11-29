@@ -50460,9 +50460,7 @@
      "id": "worked_steps",
      "title": "Step by step",
      "kind": "procedural",
-     "needs": [
-      "gen:aiint:-5,-3,1"
-     ],
+     "needs": [],
      "screens": [
       {
        "title": "The method",
@@ -50586,9 +50584,7 @@
     "gen:alsys:2,-4,5,4,2,-3",
     "gen:alsysw:4,2,3,2,11,3:mc"
    ],
-   "probes": [
-    "gen:aiint:-5,-3,1"
-   ],
+   "probes": [],
    "pool": {
     "family": "alsys",
     "version": "1.0.0"

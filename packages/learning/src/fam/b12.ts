@@ -200,8 +200,10 @@ interface SlipOpts {
   also?: Bug[];
   /** the family's answer range when it has one (fam/index.ts RANGES), which the options keep to */
   rg?: [number, number];
+  /** false: no probe question (the skill it would probe is not a support of this family's competency) */
+  probe?: boolean;
 }
-function slipBug<T extends Value>(work: (c: Calc) => T | null, answer: T, own: Bug[], slip: Slip, { type, also = [], rg }: SlipOpts): Bug[] {
+function slipBug<T extends Value>(work: (c: Calc) => T | null, answer: T, own: Bug[], slip: Slip, { type, also = [], rg, probe = true }: SlipOpts): Bug[] {
   // a written answer's prediction given as a one-item list is still matched against a typed answer, but the multiple-choice
   // builder skips list predictions for written answers, so the released options stay as they are (sweep@1)
   const listOnly = !mcFull(own, answer, type, rg);
@@ -221,8 +223,8 @@ function slipBug<T extends Value>(work: (c: Calc) => T | null, answer: T, own: B
   const right = op === "multiply" ? a * b : op === "divide" ? a / b : a - b;
   const wrong = op === "subtract" ? a + b : -right;
   const out: Bug[] = slip === "sign"
-    ? [{ id: "sign-rule", kind: "prerequisite", competency: IMUL, says: `A positive and a negative number gave a positive answer: ${Q(a)} ${opSym[op]} ${pq(b)} is ${Q(right)}, not ${Q(wrong)}. Different signs give a negative answer; the same signs give a positive one.`, predict: v, ...((p) => (p ? { probe: p } : {}))(signProbe(c)) }]
-    : [{ id: "subtract-negative", kind: "prerequisite", competency: INTADD, says: `Taking away a negative number was done as taking away a positive one: ${Q(a)} − ${pq(b)} = ${Q(a)} + ${Q(-b)} = ${Q(right)}, not ${Q(wrong)}.`, predict: v, ...((p) => (p ? { probe: p } : {}))(subProbe(c)) }];
+    ? [{ id: "sign-rule", kind: "prerequisite", competency: IMUL, says: `A positive and a negative number gave a positive answer: ${Q(a)} ${opSym[op]} ${pq(b)} is ${Q(right)}, not ${Q(wrong)}. Different signs give a negative answer; the same signs give a positive one.`, predict: v, ...((p) => (p && probe ? { probe: p } : {}))(signProbe(c)) }]
+    : [{ id: "subtract-negative", kind: "prerequisite", competency: INTADD, says: `Taking away a negative number was done as taking away a positive one: ${Q(a)} − ${pq(b)} = ${Q(a)} + ${Q(-b)} = ${Q(right)}, not ${Q(wrong)}.`, predict: v, ...((p) => (p && probe ? { probe: p } : {}))(subProbe(c)) }];
   return listOnly ? out.map((x) => ({ ...x, predict: [x.predict as Value] as Value })) : out;
 }
 /**
@@ -1164,8 +1166,10 @@ export const B12: Def[] = [
       ].filter((b) => b.predict !== null);
       // arith-ops@1: the sign rule and taking away a negative, slipped at every operation of the elimination
       const work = (c: Calc) => ((r) => (r ? tup(r.x, r.y) : null))(sysWork(c, [a1, b1, a2, b2, x, y]));
-      const sign = slipBug(work, tup(x, y), own, "sign", { type: "tuple" });
-      return [...own, ...sign, ...slipBug(work, tup(x, y), own, "subneg", { type: "tuple", also: sign })];
+      // no probe here: a probe would make integer arithmetic a graph support of simultaneous equations, which the steps' own
+      // uses tags already cover (a support would lengthen every recovery through linear systems)
+      const sign = slipBug(work, tup(x, y), own, "sign", { type: "tuple", probe: false });
+      return [...own, ...sign, ...slipBug(work, tup(x, y), own, "subneg", { type: "tuple", also: sign, probe: false })];
     },
     distractors: ([, , , , x, y]) => [tup(x + 1, y), tup(x, y + 1), tup(x - 1, y + 2), tup(-x, y)],
     variants: () => [],

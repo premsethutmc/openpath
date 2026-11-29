@@ -251,7 +251,7 @@ Every competency that has some content:
 | Calculate and interpret weighted and combined means (`MATH.statistics.weighted-mean`) | 9–11 | Complete, awaiting review | Complete; awaiting educator review (module draft; families anwmean draft, anaddv draft, anavgav draft, avmix draft). |
 | Use arithmetic progressions (`MATH.algebra.arithmetic-sequences`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families apn draft, auapis draft, auapk draft, auaps draft, auapc draft, auaprec draft, auapln draft). |
 | Combine functions by sum, difference, product, quotient and composition (`MATH.algebra.function-operations`) | 10–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families alcomp draft, alcompx draft, alfop draft). |
-| Solve pairs of linear equations (`MATH.algebra.linear-systems`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families alsys draft, alsysw draft, alcons draft, almeth draft, alkcase draft, alsysx draft, aiint draft). |
+| Solve pairs of linear equations (`MATH.algebra.linear-systems`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families alsys draft, alsysw draft, alcons draft, almeth draft, alkcase draft, alsysx draft). |
 | Solve linear systems in three variables (`MATH.algebra.linear-systems-three-variables`) | 10–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families al3sys draft, al3cons draft). |
 | Operate on matrices (`MATH.algebra.matrices`) | 10–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families apmmul draft, apmlin draft, apmcost draft, apmcon draft, apmtype draft, apmeq draft, apmmod draft, aprot draft, aporth draft, apcode draft, ajimul draft). |
 | Find square roots of polynomials (`MATH.algebra.polynomial-square-root`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families alpsq draft). |
@@ -944,7 +944,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | alratx: Excluded values of a rational expression | `MATH.algebra.rational-expressions` | 300 | 0 | 57/137/106 | `21a47b1d` |
 | alcomp: Evaluating a composite function | `MATH.algebra.function-operations` | 400 | 0 | 58/257/85 | `4776f8b2` |
 | alcompx: The composite of two linear functions | `MATH.algebra.function-operations` | 400 | 0 | 17/74/309 | `1c951f2b` |
-| alsys: Solving a pair of linear equations | `MATH.algebra.linear-systems` | 500 | 0 | 91/292/117 | `cb479449` |
+| alsys: Solving a pair of linear equations | `MATH.algebra.linear-systems` | 500 | 0 | 91/292/117 | `28c440b8` |
 | alsysw: A pair of linear equations from a shopping problem | `MATH.algebra.linear-systems` | 300 | 0 | 124/81/95 | `0fda3ad1` |
 | alcons: How many solutions a pair of equations has | `MATH.algebra.linear-systems` | 360 | 0 | 146/108/106 | `caf89571` |
 | al3sys: Solving three linear equations in three variables | `MATH.algebra.linear-systems-three-variables` | 300 | 0 | 75/38/187 | `de232662` |

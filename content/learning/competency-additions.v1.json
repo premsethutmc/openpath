@@ -650,14 +650,6 @@
    "note": "p(r) with a negative r is signed products: 2 × (−3)³ = −54. Recovery checks it as a support; the family's own steps name it (sweep@1)."
   },
   {
-   "competency": "MATH.algebra.linear-systems",
-   "supports": [
-    "MATH.number.integer-multiply",
-    "MATH.number.integer-add"
-   ],
-   "note": "Elimination scales and subtracts equations with signed numbers. Recovery checks it as a support; the family's own steps name it (sweep@1)."
-  },
-  {
    "competency": "MATH.coordinate.distance-intro",
    "supports": [
     "MATH.number.integer-add"
