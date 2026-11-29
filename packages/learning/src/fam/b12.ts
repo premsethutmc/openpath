@@ -656,7 +656,9 @@ export const B12: Def[] = [
       const ops = calc(FT);
       fackWork(ops, [m, a, b, c, r]);
       const known_ = ops.steps.filter((s) => s.id !== "move" && s.id !== "k-value"), last = ops.steps.filter((s) => s.id === "move" || s.id === "k-value");
-      return { steps: [...known_, st("substitute", "evaluate", FT, [r], known), ...last, st("solve", "solve", LIN, [known, m === 0 ? 1 : r], k)], answer: k };
+      // the plan comes first (x − r is a factor, so p(r) = 0), then its working: a first step that is a bare product or the
+      // known part could read as the answer (r = ±1)
+      return { steps: [st("plan", "state", FT, [r], `p(${r < 0 ? `−${-r}` : r}) = 0`), ...known_, st("substitute", "evaluate", FT, [r], known), ...last, st("solve", "solve", LIN, [known, m === 0 ? 1 : r], k)], answer: k };
     },
     // independent: put k back and divide by x − r synthetically; the remainder must be 0
     validate: ([m, a, b, c, r], v) => typeof v === "number" && horner(m === 0 ? [a, b, c, v] : [a, b, v, c], r) === 0,
@@ -675,10 +677,10 @@ export const B12: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "substitute": ["If x − a is a factor, then p(a) must be 0, so we put a into the polynomial."], "solve": ["Setting the result equal to 0 gives an equation for k."] };
+      const w: Record<string, string[]> = { "plan": ["If x − a is a factor, then p(a) must be 0: put a into the polynomial and set the result to 0."], "substitute": ["If x − a is a factor, then p(a) must be 0, so we put a into the polynomial."], "solve": ["Setting the result equal to 0 gives an equation for k."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "substitute" ? `Put x = ${N(Number(s.inputs[0]))}: the known terms add up to ${N(Number(s.value))}` : `For a factor the remainder is 0: ${N(Number(s.inputs[0]))} + ${s.inputs[1] === 1 ? "k" : `${N(Number(s.inputs[1]))}k`} = 0, so k = ${N(Number(s.value))}`),
+    explain: (s) => (s.id === "plan" ? `x − ${Number(s.inputs[0]) < 0 ? `(${N(Number(s.inputs[0]))})` : s.inputs[0]} is a factor, so ${s.value}` : s.id === "substitute" ? `Put x = ${N(Number(s.inputs[0]))}: the known terms add up to ${N(Number(s.value))}` : `For a factor the remainder is 0: ${N(Number(s.inputs[0]))} + ${s.inputs[1] === 1 ? "k" : `${N(Number(s.inputs[1]))}k`} = 0, so k = ${N(Number(s.value))}`),
     domain: [[0, 1], [1, 3], [-6, 6], [-9, 9], [-3, 3]],
     cap: 300,
     difficulty: ([m, , , , r]) => (m === 0 && r > 0 ? 1 : m === 0 || r > 0 ? 2 : 3),

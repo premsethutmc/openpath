@@ -634,6 +634,50 @@
     "MATH.algebra.functions"
    ],
    "note": "Sums, products and compositions are built from functions and their domains. (sequence-audit@2)"
+  },
+  {
+   "competency": "MATH.algebra.inequations-intro",
+   "supports": [
+    "MATH.number.integer-add"
+   ],
+   "note": "Undoing + b on both sides is signed subtraction: 1 − (−7) = 8. Recovery checks it as a support; the family's own steps name it (sweep@1)."
+  },
+  {
+   "competency": "MATH.algebra.factor-theorem",
+   "supports": [
+    "MATH.number.integer-multiply"
+   ],
+   "note": "p(r) with a negative r is signed products: 2 × (−3)³ = −54. Recovery checks it as a support; the family's own steps name it (sweep@1)."
+  },
+  {
+   "competency": "MATH.algebra.linear-systems",
+   "supports": [
+    "MATH.number.integer-multiply",
+    "MATH.number.integer-add"
+   ],
+   "note": "Elimination scales and subtracts equations with signed numbers. Recovery checks it as a support; the family's own steps name it (sweep@1)."
+  },
+  {
+   "competency": "MATH.coordinate.distance-intro",
+   "supports": [
+    "MATH.number.integer-add"
+   ],
+   "note": "A midpoint or a missing end uses sums and differences of signed coordinates. Recovery checks it as a support; the family's own steps name it (sweep@1)."
+  },
+  {
+   "competency": "MATH.coordinate.straight-lines",
+   "supports": [
+    "MATH.number.integer-add",
+    "MATH.number.integer-multiply"
+   ],
+   "note": "Rise, run and ax₀ + by₀ + c are signed differences and products. Recovery checks it as a support; the family's own steps name it (sweep@1)."
+  },
+  {
+   "competency": "MATH.statistics.dispersion",
+   "supports": [
+    "MATH.number.integer-multiply"
+   ],
+   "note": "Step deviations u = (x − A)/h are negative below A, and Σfu multiplies them. Recovery checks it as a support; the family's own steps name it (sweep@1)."
   }
  ],
  "alternatives": [

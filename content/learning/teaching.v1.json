@@ -1213,7 +1213,7 @@
    "kind": "card",
    "competency": "MATH.algebra.polynomial-zeros",
    "title": "Relate zeros of a polynomial to its graph and coefficients",
-   "hash": "372647a2",
+   "hash": "5710538f",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -12395,7 +12395,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomial-zeros",
    "title": "Finding an unknown coefficient from a condition on the zeros",
-   "hash": "e33c9648",
+   "hash": "3f8cab41",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14938,7 +14938,7 @@
    "kind": "help",
    "competency": "MATH.algebra.factor-theorem",
    "title": "Finding k so that x − r is a factor",
-   "hash": "f1846d93",
+   "hash": "a97952ea",
    "source": "rule",
    "from": "steps",
    "classes": [

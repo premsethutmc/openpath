@@ -3068,7 +3068,9 @@ B08.push(
         : mode === 1 ? [{ id: "k-mul", op: "multiply", competency: PZEROS, inputs: [a, s], value: k }]
         : mode === 2 ? [{ id: "other", op: "divide", competency: PZEROS, inputs: [a * s, a], value: s }, { id: "zsum", op: "add", competency: PZEROS, inputs: [a, s], value: a + s }]
         : [];
-      return { steps: [...(mode === 2 ? ops : []), step, ...(mode === 0 || mode === 1 ? ops : [])], answer: k };
+      // sum and product modes: k is the relation itself (k = −a × sum), so a second step would only repeat the answer the help
+      // has just stated; their working stays one step (help-audit answerFirst)
+      return { steps: [...(mode === 2 ? ops : []), step, ...(mode === 3 ? ops : [])], answer: k };
     },
     // independent: put k back, find the zeros with the quadratic formula, and check the condition numerically
     validate: (p, v) => {

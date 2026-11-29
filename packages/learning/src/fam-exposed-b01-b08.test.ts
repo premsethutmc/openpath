@@ -147,10 +147,11 @@ describe("b05, b07, b08", () => {
     expect(step("gen:agediv:0,101,66", "div4-bq")).toMatchObject({ competency: MT, inputs: [4, 7], value: 28 });
   });
 
-  test("ahzk: k = −a × (sum) and the other zero = constant ÷ zero are signed steps", () => {
-    // sum of the zeros of 4x² + kx + 8 is −6: −k/4 = −6, k = −4 × (−6) = 24
+  test("ahzk: the other zero = constant ÷ zero and the sum of the zeros are signed steps", () => {
+    // sum of the zeros of 4x² + kx + 8 is −6: −k/4 = −6, k = −4 × (−6) = 24; the relation is the help's one step (a second
+    // step would repeat the answer it states), so no separate k-mul step
     expect(norm(problemOf("gen:ahzk:0,4,-6,8")!.answer)).toBe(norm(24));
-    expect(step("gen:ahzk:0,4,-6,8", "k-mul")).toMatchObject({ op: "multiply", inputs: [-4, -6], value: 24, uses: IM });
+    expect(step("gen:ahzk:0,4,-6,8", "k-mul")).toBeUndefined();
     // one zero of x² + kx + 30 is −6: the other is 30 ÷ (−6) = −5; sum −6 + (−5) = −11; k = 11
     const q = "gen:ahzk:2,-6,-5,0";
     expect(norm(problemOf(q)!.answer)).toBe(norm(11));

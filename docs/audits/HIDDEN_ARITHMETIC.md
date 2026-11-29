@@ -26,10 +26,10 @@ plain positive sums and small facts are not counted.
 
 | Band | Families | hidden | partly-hidden | exposed | no-arithmetic | signed hidden |
 | --- | --: | --: | --: | --: | --: | --: |
-| Classes 6–10 | 419 | 81 | 39 | 133 | 166 | 48 |
+| Classes 6–10 | 419 | 81 | 40 | 132 | 166 | 49 |
 | Classes 1–5 | 358 | 32 | 26 | 124 | 176 | 11 |
 | Classes 11–12 | 342 | 109 | 22 | 40 | 171 | 97 |
-| All | 1119 | 222 | 87 | 297 | 513 | 156 |
+| All | 1119 | 222 | 88 | 296 | 513 | 157 |
 
 ## Work list
 
@@ -122,6 +122,7 @@ product and sum as its own step, keep the method's own step after them.
 | 9 | `anpow0` | reasoning.mathematical-argument | fam/b14.ts | hidden |  | yes | decide | decide: compare(10) → 3 — hides 2 × 5 = 10 |
 | 9 | `anstack` | statistics.stacked-bar-charts | fam/b14.ts | hidden |  | yes | compare | compare: compare(294, 234) → 0 — hides 6 × 49 = 294 |
 | 9 | `surd` | number.radicals | fam/core.ts | hidden |  | yes | root | root: evaluate(4, 13) → "2√13" — hides 52 ÷ 13 = 4 |
+| 10 | `ahzk` | algebra.polynomial-zeros | fam/b08.ts | partly-hidden | ± | yes | product | product: relate("k/a", 3, (−6)) → -18 — hides 3 × (−6) = (−18) |
 | 10 | `ajzchk` | algebra.polynomial-zeros | fam/b10.ts | hidden | ± | yes | check | check: compare("α + β = 29/10 and −b/a = 29/10", "αβ = −36/5 and c/a = −36/5") → "" — hides (−72) ÷ 2 = (−36) |
 | 10 | `alcompx` | algebra.function-operations | fam/b12.ts | hidden | ± | yes | expand | expand: expand((−5), 3, (−2), 0) → "−15x + 10" — hides (−5) × 3 = (−15) |
 | 10 | `alkcase` | algebra.linear-systems | fam/b12.ts | hidden | ± | yes | solve | solve: solve(4) → 16 — hides 4 × 4 = 16 |

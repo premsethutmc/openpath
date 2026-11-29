@@ -2,8 +2,8 @@
   "version": "hidden-arithmetic@1",
   "samples": 8,
   "counts": {
-    "exposed": 297,
-    "partly-hidden": 87,
+    "exposed": 296,
+    "partly-hidden": 88,
     "hidden": 222,
     "no-arithmetic": 513
   },
@@ -293,6 +293,10 @@
       "hiddenSteps": 1
     },
     "ahtile": {
+      "verdict": "partly-hidden",
+      "hiddenSteps": 1
+    },
+    "ahzk": {
       "verdict": "partly-hidden",
       "hiddenSteps": 1
     },

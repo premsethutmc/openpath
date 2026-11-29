@@ -11685,7 +11685,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "2ed5c60d",
+   "contentHash": "c9ff13d5",
    "state": "draft",
    "history": [
     {
@@ -11718,6 +11718,14 @@
      "role": "engineer",
      "at": "2026-11-29T10:48:40.959Z",
      "contentHash": "2ed5c60d",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-11-29T12:53:43.189Z",
+     "contentHash": "c9ff13d5",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -16618,7 +16626,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "db9f8584",
+   "contentHash": "e1576c64",
    "state": "draft",
    "history": [
     {
@@ -16643,6 +16651,14 @@
      "role": "engineer",
      "at": "2026-11-29T10:48:40.959Z",
      "contentHash": "db9f8584",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-11-29T12:53:43.189Z",
+     "contentHash": "e1576c64",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -34787,7 +34803,7 @@
    "competency": "MATH.algebra.factor-theorem",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "2331bd45",
+   "contentHash": "6577233e",
    "state": "draft",
    "history": [
     {
@@ -34844,6 +34860,14 @@
      "role": "engineer",
      "at": "2026-11-29T10:48:40.959Z",
      "contentHash": "2331bd45",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-11-29T12:53:43.189Z",
+     "contentHash": "6577233e",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -37581,7 +37605,7 @@
    "competency": "MATH.algebra.polynomial-zeros",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "bcd1eb9d",
+   "contentHash": "d403a4d4",
    "state": "draft",
    "history": [
     {
@@ -37638,6 +37662,14 @@
      "role": "engineer",
      "at": "2026-11-29T10:48:40.959Z",
      "contentHash": "bcd1eb9d",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-11-29T12:53:43.189Z",
+     "contentHash": "d403a4d4",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]

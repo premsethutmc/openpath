@@ -155,11 +155,11 @@ const OP_LABEL: Record<string, [string, string[]]> = {
   "c": ["c = y₁ − m·x₁", ["What is left of A's y is the number c.", SUB_WHY]],
   "ax0": ["a × x₀", ["Put the point's x into ax.", MUL_WHY]],
   "by0": ["b × y₀", ["Put the point's y into by.", MUL_WHY]],
-  "axby": ["ax₀ + by₀", ["Add the two parts.", ADD_WHY]],
+  "axby": ["ax₀ + by₀", ["Add the two parts together, keeping their signs.", ADD_WHY]],
   "axbyc": ["ax₀ + by₀ + c", ["Then add the constant c.", ADD_WHY]],
   "a2": ["a²", ["a² is a × a; a negative number times itself is positive."]],
   "b2": ["b²", ["b² is b × b; a negative number times itself is positive."]],
-  "ab": ["a² + b²", ["Add the two squares."]],
+  "ab": ["a² + b²", ["Add the two squares: the distance formula divides by the square root of this sum."]],
   "a1b2": ["a₁ × b₂", ["The first product of the parallel test a₁b₂ − a₂b₁.", MUL_WHY]],
   "a2b1": ["a₂ × b₁", ["The second product of the parallel test.", MUL_WHY]],
   "cross": ["a₁b₂ − a₂b₁", ["Take the second product from the first.", SUB_WHY]],
@@ -171,8 +171,8 @@ const OP_LABEL: Record<string, [string, string[]]> = {
   "twice": ["2 × y₁", ["The point nearer A counts A twice: (2y₁ + y₂)/3.", MUL_WHY]],
   "third": ["Divide by 3", ["2 parts of A and 1 part of B make 3 parts.", DIV_WHY]],
   "slope": ["Slope = −A ÷ B", ["From Ax + By + C = 0, y = −(A/B)x − C/B.", DIV_WHY]],
-  "y-int": ["y-intercept = −C ÷ B", ["Put x = 0: By = −C.", DIV_WHY]],
-  "x-int": ["x-intercept = −C ÷ A", ["Put y = 0: Ax = −C.", DIV_WHY]],
+  "y-int": ["y-intercept = −C ÷ B", ["The line crosses the y-axis where x = 0, so By = −C.", DIV_WHY]],
+  "x-int": ["x-intercept = −C ÷ A", ["The line crosses the x-axis where y = 0, so Ax = −C.", DIV_WHY]],
 };
 const opText = (s: Step) => {
   const [a, b] = s.inputs as number[];
