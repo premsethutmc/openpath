@@ -92,7 +92,9 @@ test("Tamil Nadu Grade 5: a learner with one missing lower skill; the vector's f
         if (w === 1) vectorFirst++;
       }
   }
-  assert.ok(cases > 300, `${cases} cases`);
+  // a sample-size floor: 336 cases under audit 1.1.3, 300 under 1.1.4 (sequence-audit@2 disputes or marks plausible
+  // some Grade 1–5 chain edges, so fewer lower skills count as "missing"); the ratios below are what the test checks
+  assert.ok(cases > 250, `${cases} cases`);
   assert.ok(vectorFirst / cases > 0.55, `vector first try ${(vectorFirst / cases).toFixed(3)}`);
   assert.ok(graphFirst / cases < 0.3, `graph order first try ${(graphFirst / cases).toFixed(3)}`);
   assert.ok(vectorChecks / cases < 0.6 * (graphChecks / cases), `checks to find: vector ${(vectorChecks / cases).toFixed(2)}, graph order ${(graphChecks / cases).toFixed(2)}`);

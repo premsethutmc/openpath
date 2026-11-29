@@ -515,6 +515,125 @@
     "MATH.coordinate.cartesian"
    ],
    "note": "Three-dimensional coordinates extend plane coordinates by one axis. (sequence-audit@1)"
+  },
+  {
+   "competency": "MATH.calculus.continuity",
+   "supports": [
+    "MATH.calculus.limits"
+   ],
+   "note": "Continuity at a point compares the limit with the value of the function. (sequence-audit@2)"
+  },
+  {
+   "competency": "MATH.number.euclid-algorithm",
+   "supports": [
+    "MATH.number.division-remainders",
+    "MATH.number.prime-factorisation"
+   ],
+   "note": "Euclid's algorithm repeats division with remainder, and the fundamental theorem is prime factorisation. (sequence-audit@2)"
+  },
+  {
+   "competency": "MATH.geometry.euclidean",
+   "supports": [
+    "MATH.reasoning.proof-intro"
+   ],
+   "note": "Deducing from axioms is proof, as opposed to checking examples. (sequence-audit@2)"
+  },
+  {
+   "competency": "MATH.geometry.parallel-angles",
+   "supports": [
+    "MATH.geometry.angle-pairs"
+   ],
+   "note": "Corresponding and alternate angles are found with linear pairs and vertically opposite angles. (sequence-audit@2)"
+  },
+  {
+   "competency": "MATH.geometry.quadrilaterals",
+   "supports": [
+    "MATH.geometry.triangle-properties"
+   ],
+   "note": "A quadrilateral splits into two triangles, so its angle sum is twice the triangle angle sum. (sequence-audit@2)"
+  },
+  {
+   "competency": "MATH.geometry.shape-properties",
+   "supports": [
+    "MATH.geometry.shapes"
+   ],
+   "note": "Counting sides, corners and faces starts from recognising the plane or solid shape. (sequence-audit@2)"
+  },
+  {
+   "competency": "MATH.geometry.shape-tiling",
+   "supports": [
+    "MATH.geometry.shapes"
+   ],
+   "note": "Tiling fits copies of recognised shapes together without gaps. (sequence-audit@2)"
+  },
+  {
+   "competency": "MATH.measurement.circle-area",
+   "supports": [
+    "MATH.geometry.circles",
+    "MATH.measurement.area-squares"
+   ],
+   "note": "Circumference and area are worked from the radius or diameter and measured in square units. (sequence-audit@2)"
+  },
+  {
+   "competency": "MATH.number.real-numbers",
+   "supports": [
+    "MATH.number.rational-numbers",
+    "MATH.number.square-roots"
+   ],
+   "note": "Real numbers are the rationals together with irrational numbers such as square roots of non-squares. (sequence-audit@2)"
+  },
+  {
+   "competency": "MATH.algebra.polynomials",
+   "supports": [
+    "MATH.algebra.algebra-simplify",
+    "MATH.algebra.identities-intro"
+   ],
+   "note": "Adding polynomials collects like terms and multiplying them expands brackets. (sequence-audit@2)"
+  },
+  {
+   "competency": "MATH.reasoning.logic",
+   "supports": [
+    "MATH.reasoning.mathematical-argument",
+    "MATH.reasoning.counterexamples-intro"
+   ],
+   "note": "Implications are the steps of an argument, and a counterexample refutes one. (sequence-audit@2)"
+  },
+  {
+   "competency": "MATH.reasoning.proof-intro",
+   "supports": [
+    "MATH.reasoning.counterexamples-intro"
+   ],
+   "note": "Seeing that examples cannot prove a claim, while one counterexample can disprove it, starts from testing claims on examples. (sequence-audit@2)"
+  },
+  {
+   "competency": "MATH.reasoning.proportional-check",
+   "supports": [
+    "MATH.number.ratio"
+   ],
+   "note": "Proportional change keeps a ratio fixed, additive change keeps a difference fixed. (sequence-audit@2)"
+  },
+  {
+   "competency": "MATH.statistics.histograms",
+   "supports": [
+    "MATH.statistics.data-frequency",
+    "MATH.statistics.bar-charts"
+   ],
+   "note": "A histogram draws a grouped frequency table as touching bars read against a scale. (sequence-audit@2)"
+  },
+  {
+   "competency": "MATH.trigonometry.radians",
+   "supports": [
+    "MATH.measurement.sectors",
+    "MATH.geometry.angle-measure"
+   ],
+   "note": "A radian is the angle whose arc equals the radius, so radian measure uses arc length and angle measure. (sequence-audit@2)"
+  },
+  {
+   "competency": "MATH.algebra.function-operations",
+   "supports": [
+    "MATH.algebra.functions"
+   ],
+   "note": "Sums, products and compositions are built from functions and their domains. (sequence-audit@2)"
   }
  ],
  "alternatives": [
