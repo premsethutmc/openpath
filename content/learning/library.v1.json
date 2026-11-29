@@ -465,6 +465,9 @@
      "math": [
       "Use (a + b)(a − b) = a² − b² to work out 13 × 7.",
       "Write it as (10 + 3)(10 − 3)",
+      "a²: 10 × 10 = 100",
+      "b²: 3 × 3 = 9",
+      "a² − b²: 100 − 9 = 91",
       "100 − 9 = 91"
      ],
      "role": "worked-example",
@@ -1690,7 +1693,10 @@
      ],
      "math": [
       "Find the positive value of k for which the quadratic equation 4x² − kx + 16 = 0 has two equal real roots.",
+      "Equal roots: the discriminant b² − 4ac = 0",
       "Equal roots ⇔ the discriminant b² − 4ac is 0: k² − 256 = 0",
+      "4a: 4 × 4 = 16",
+      "4 times a times the number term: 16 × 16 = 256",
       "Solve: k = 16"
      ]
     },
@@ -1703,7 +1709,9 @@
      "math": [
       "Find all the real values of k for which the equation x² − x + k = 0 has no real roots. Write the answer using inequalities in k (such as k ≤ 5/2, or −3 < k < 3, or k < −3 or k > 3).",
       "b² = (−1) × (−1) = 1",
+      "4a: 4 × 1 = 4",
       "No real roots ⇔ 1 − 4k < 0",
+      "The end point: b² ÷ 4a: 1 ÷ 4 = 1/4",
       "Solve for k: k > 1/4"
      ]
     }
@@ -3288,6 +3296,9 @@
      "math": [
       "Solve x/4 + x/5 = 54. What is x?",
       "Multiply every term by 20: the right side becomes 1080",
+      "The smallest number both bottoms divide into: 4 × 5 = 20",
+      "The first fraction of x becomes: 20 ÷ 4 = 5",
+      "The second fraction of x becomes: 20 ÷ 5 = 4",
       "The left side becomes 5x + 4x = 9x",
       "x = 1080 ÷ 9 = 120"
      ],
@@ -5119,8 +5130,18 @@
      ],
      "math": [
       "The frequency table shows the number of goals per match for a group. Find the mean number of goals per match.",
+      "Each value with its frequency: 0: 6, 1: 1, 2: 9, 3: 6, 4: 8",
+      "Value × frequency: 0 × 6 = 0",
+      "Value × frequency: 1 × 1 = 1",
+      "Value × frequency: 2 × 9 = 18",
+      "Value × frequency: 3 × 6 = 18",
+      "Value × frequency: 4 × 8 = 32",
       "Multiply each value by its frequency: 0 × 6, 1 × 1, 2 × 9, 3 × 6, 4 × 8 = 0, 1, 18, 18, 32",
       "Total of all values: 69",
+      "Counting the values: 6 + 1 = 7",
+      "Counting the values: 7 + 9 = 16",
+      "Counting the values: 16 + 6 = 22",
+      "Counting the values: 22 + 8 = 30",
       "Number of values: 6 + 1 + 9 + 6 + 8 = 30",
       "Mean = 69 ÷ 30 = 2.3"
      ],
@@ -5136,7 +5157,13 @@
      "math": [
       "The table in the picture shows the number of books each student in a class read during the summer holidays. What is the median?",
       "There are 2 + 6 + 7 + 2 + 1 = 18 values in all",
+      "Running total: 2 + 6 = 8",
+      "Running total: 8 + 7 = 15",
+      "Running total: 15 + 2 = 17",
+      "Running total: 17 + 1 = 18",
       "Running totals: 2, 8, 15, 17, 18",
+      "Half of 18 is 9",
+      "9 + 1 = 10",
       "The number of values is even, so the median is halfway between value number 9 and value number 10; both fall in the row of 9, so the median is 9"
      ],
      "role": "worked-example",
@@ -5449,6 +5476,8 @@
       "A box has 2 good bulbs and 6 faulty bulbs. 2 bulbs are taken out together at random. What is the probability that exactly 1 of them is faulty?",
       "All selections: 8C2 = 28",
       "Favourable: 6 × 2 = 12",
+      "Lowest terms: top ÷ their highest common factor: 12 ÷ 4 = 3",
+      "Lowest terms: bottom ÷ the same factor: 28 ÷ 4 = 7",
       "P = 3/7"
      ]
     }
@@ -13169,6 +13198,9 @@
      "math": [
       "Write 8% as a fraction in its simplest form.",
       "8% = 8/100",
+      "The HCF of 8 and 100 is 4",
+      "Top: 8 ÷ 4 = 2",
+      "Bottom: 100 ÷ 4 = 25",
       "Divide the top and bottom by 4: 2/25"
      ],
      "role": "worked-example",
@@ -13576,6 +13608,8 @@
      ],
      "math": [
       "How many whole numbers lie between 24² and 25², not counting these two squares?",
+      "25² = 25 × 25 = 625",
+      "24² = 24 × 24 = 576",
       "625 − 576 = 49",
       "Leave out the square at the end: 49 − 1 = 48"
      ],
@@ -13949,6 +13983,7 @@
      ],
      "math": [
       "Find the missing term: 6 : 13 :: □ : 78",
+      "The complete pair: 6 × 78 = 468",
       "Extremes × means: the known pair multiplies to 468",
       "468 ÷ 13 = 36"
      ],
@@ -14170,6 +14205,9 @@
      "math": [
       "Factorise 30x² + 17x + 2 by splitting the middle term. Write it as (5x + □)(6x + □) and type the two numbers in the boxes in order, for example (3, −2).",
       "a × c = 30 × 2 = 60",
+      "Two numbers that multiply to a × c and add to b: 5 and 12",
+      "Check: the parts multiply to a × c: 5 × 12 = 60",
+      "Check: the parts add to b: 5 + 12 = 17",
       "Split the middle term into 5x and 12x (their product is a × c and their sum is 17)",
       "Group and take out the common bracket: (5x + 2)(6x + 1)"
      ],
@@ -14185,7 +14223,9 @@
      "math": [
       "To factorise 12x² + 17x + 6 by splitting the middle term, 17x is written as rx + sx, where r + s = 17 and rs = 12 × 6 = 72. Find r and s. Enter both, separated by a comma.",
       "a × c = 12 × 6 = 72",
-      "Two numbers with sum 17 and product a × c: 8 and 9"
+      "Two numbers with sum 17 and product a × c: 8 and 9",
+      "Check: the two parts multiplied: 8 × 9 = 72",
+      "Check: the two parts added: 8 + 9 = 17"
      ],
      "role": "worked-example",
      "instance": "gen:alsplit:0,4,3,3,2"
@@ -14371,7 +14411,11 @@
      ],
      "math": [
       "Which term of the AP −7, −3, 1, … is 13?",
+      "The common difference d: second term − first term: −3 − (−7) = 4",
       "Put aₙ = a + (n − 1)d = 13: (n − 1) × 4 = 20",
+      "How far from the first term: (n − 1)d: 13 − (−7) = 20",
+      "The number of steps n − 1: 20 ÷ 4 = 5",
+      "The term number n: 5 + 1 = 6",
       "n − 1 = 5, so n = 6"
      ]
     },
@@ -14396,6 +14440,13 @@
      "math": [
       "For which value of k are 3k − 6, 2k + 4 and 4k + 11 (in this order) consecutive terms of an AP?",
       "Three numbers a, b, c are in AP when b − a = c − b, that is 2b = a + c: 2(2k + 4) = (3k − 6) + (4k + 11)",
+      "2b: the k part of the middle term, doubled: 2 × 2 = 4",
+      "2b: the number part of the middle term, doubled: 2 × 4 = 8",
+      "a + c: the k parts of the ends: 3 + 4 = 7",
+      "a + c: the number parts of the ends: −6 + 11 = 5",
+      "Numbers on one side: 5 − 8 = −3",
+      "The number of k's on the other side: 4 − 7 = −3",
+      "Divide to find k: −3 ÷ (−3) = 1",
       "4k + 8 = 7k + 5, so −3k = −3",
       "k = 1"
      ]
@@ -14622,6 +14673,15 @@
      "math": [
       "A is (1, 3) and B is (10, 6). Find the point of trisection of AB nearer to A. Give it as (x, y).",
       "Nearer to A means AP : PB = 1 : 2",
+      "m + n, the bottom of the formula: 1 + 2 = 3",
+      "m × x₂: 1 × 10 = 10",
+      "n × x₁: 2 × 1 = 2",
+      "m·x₂ + n·x₁: 10 + 2 = 12",
+      "x = (m·x₂ + n·x₁) ÷ (m + n): 12 ÷ 3 = 4",
+      "m × y₂: 1 × 6 = 6",
+      "n × y₁: 2 × 3 = 6",
+      "m·y₂ + n·y₁: 6 + 6 = 12",
+      "y = (m·y₂ + n·y₁) ÷ (m + n): 12 ÷ 3 = 4",
       "P = ((1 × 10 + 2 × 1)/3, (1 × 6 + 2 × 3)/3) = (4, 4)"
      ]
     },
@@ -14824,12 +14884,15 @@
      ],
      "math": [
       "Euclid's division algorithm finds the HCF of 928 and 92: divide 928 by 92, then divide 92 by the remainder, and keep dividing the last divisor by the last remainder until a remainder is 0. How many divisions are made altogether (counting the one with remainder 0)?",
+      "92 fits into 928 10 whole times",
       "92 fits 10 times: 92 × 10 = 920",
       "Left over: 928 − 920 = 8",
       "928 = 92 × 10 + 8",
+      "8 fits into 92 11 whole times",
       "8 fits 11 times: 8 × 11 = 88",
       "Left over: 92 − 88 = 4",
       "92 = 8 × 11 + 4",
+      "8 ÷ 4 = 2 exactly",
       "4 fits 2 times: 4 × 2 = 8",
       "Left over: 8 − 8 = 0",
       "8 = 4 × 2 + 0",
@@ -14847,6 +14910,11 @@
      "math": [
       "20 = 2 × 2 × 5 and 225 = 3 × 3 × 5 × 5. Use these prime factorisations to find the LCM of 20 and 225.",
       "Every prime, as many times as the number that has it most: 2 × 2 × 3 × 3 × 5 × 5",
+      "2 × 2 = 4",
+      "4 × 3 = 12",
+      "12 × 3 = 36",
+      "36 × 5 = 180",
+      "180 × 5 = 900",
       "2 × 2 × 3 × 3 × 5 × 5 = 900"
      ],
      "role": "worked-example",
@@ -15734,6 +15802,8 @@
      "math": [
       "Write √24 in its simplest form.",
       "24 = 4 × 6, and 4 is a perfect square",
+      "The square factor: 2 × 2 = 4",
+      "What is left inside the root: 24 ÷ 4 = 6",
       "√4 × √6 = 2√6"
      ],
      "tip": "4 came out of the root as 4; a square comes out as its square root (√4 = 2).",
@@ -15770,6 +15840,8 @@
      ],
      "math": [
       "Rationalise the denominator of 6/√3 and simplify. Which is right?",
+      "Divide by the common factor: the top: 6 ÷ 3 = 2",
+      "Divide by the common factor: the bottom: 3 ÷ 3 = 1",
       "Multiply top and bottom of 6/√3 by the root in the bottom"
      ]
     },
@@ -15806,6 +15878,8 @@
        "math": [
         "Write √96 in its simplest form.",
         "96 = 16 × 6, and 16 is a perfect square",
+        "The square factor: 4 × 4 = 16",
+        "What is left inside the root: 96 ÷ 16 = 6",
         "√16 × √6 = 4√6"
        ],
        "role": "worked-example",
@@ -15830,6 +15904,8 @@
        "math": [
         "Write √164 in its simplest form.",
         "164 = 4 × 41, and 4 is a perfect square",
+        "The square factor: 2 × 2 = 4",
+        "What is left inside the root: 164 ÷ 4 = 41",
         "√4 × √41 = 2√41"
        ],
        "role": "strategy",
@@ -38254,6 +38330,8 @@
      "math": [
       "Think of a number n. Multiply it by 3. Add 3. Multiply the result by 5. Then take away 15. Write a simplified expression for the final result.",
       "Following the steps: 5(3n + 3) − 15",
+      "The n term, multiplied out: 5 × 3 = 15",
+      "The number, multiplied out: 5 × 3 = 15",
       "Open the bracket: 15n + 15 − 15",
       "The numbers cancel, leaving 15n: the result is always 15 times the starting number"
      ],
@@ -38480,6 +38558,7 @@
      "math": [
       "A sequence has t₁ = −9 and tₙ₊₁ = tₙ + 3. Write a formula for tₙ in terms of n.",
       "From t₁ to tₙ there are n − 1 steps of 3: 3n − 3",
+      "The number on its own, t₁ − step: −9 − 3 = −12",
       "Add t₁ = −9: tₙ = 3n − 12"
      ]
     },
@@ -38491,8 +38570,13 @@
      ],
      "math": [
       "A sequence has the explicit rule tₙ = 9n + 2. Write its first three terms (t₁, t₂, t₃).",
+      "Then + b: 9 + 2 = 11",
       "Put n = 1: t₁ = 11",
+      "a × n: 9 × 2 = 18",
+      "Then + b: 18 + 2 = 20",
       "t2 = 20",
+      "a × n: 9 × 3 = 27",
+      "Then + b: 27 + 2 = 29",
       "t3 = 29"
      ]
     }
@@ -38962,6 +39046,7 @@
      "math": [
       "16 workers, working 5 hours a day, finish a job in 14 days. How many days will 7 workers take for the same job, working 10 hours a day?",
       "The work stays in proportion: 16 × 5 × 14 = 1120",
+      "Work the new team does in one day: 7 × 10 = 70",
       "1120 ÷ 70 = 16 days"
      ],
      "role": "worked-example",
@@ -39339,6 +39424,8 @@
      ],
      "math": [
       "Two parallel lines are cut by a transversal. A pair of alternate interior angles measure (4x + 20)° and (2x + 32)°. What is x?",
+      "The x terms together: 4 − 2 = 2",
+      "The numbers together: 32 − 20 = 12",
       "Alternate angles are equal: 4x + 20 = 2x + 32, so 2x = 12",
       "x = 12 ÷ 2 = 6"
      ],
@@ -39523,6 +39610,8 @@
      ],
      "math": [
       "A right-angled triangle has shorter sides 24 cm and 70 cm, as in the picture. How long is the hypotenuse, in cm?",
+      "The square of one shorter side: 24 × 24 = 576",
+      "The square of the other shorter side: 70 × 70 = 4900",
       "576 + 4900 = 5476",
       "√5476 = 74"
      ],
@@ -39540,6 +39629,9 @@
      "math": [
       "A carpenter checks the corner of a wooden picture frame he is making. He marks a point 6 cm from the corner along one side and a point 8 cm from the corner along the other, and the two marks are 11 cm apart. Is the corner a right angle?",
       "The longest side is 11",
+      "The square of the first shorter side: 6 × 6 = 36",
+      "The square of the second shorter side: 8 × 8 = 64",
+      "The square of the longest side: 11 × 11 = 121",
       "The squares of the other two add to 36 + 64 = 100",
       "100 and 121 are not equal, so the triangle is not right-angled",
       "So the answer is: No, it is not right-angled"
@@ -39581,6 +39673,8 @@
        ],
        "math": [
         "A right-angled triangle has hypotenuse 74 cm and one shorter side 70 cm, as in the picture. How long is the other shorter side, in cm?",
+        "The square of the hypotenuse: 74 × 74 = 5476",
+        "The square of the known shorter side: 70 × 70 = 4900",
         "5476 − 4900 = 576",
         "√576 = 24"
        ],
@@ -39597,6 +39691,9 @@
        "math": [
         "A carpenter checks the corner of a wooden picture frame he is making. He marks a point 6 cm from the corner along one side and a point 8 cm from the corner along the other, and the two marks are 11 cm apart. Is the corner a right angle?",
         "The longest side is 11",
+        "The square of the first shorter side: 6 × 6 = 36",
+        "The square of the second shorter side: 8 × 8 = 64",
+        "The square of the longest side: 11 × 11 = 121",
         "The squares of the other two add to 36 + 64 = 100",
         "100 and 121 are not equal, so the triangle is not right-angled",
         "So the answer is: No, it is not right-angled"
@@ -39641,6 +39738,8 @@
        ],
        "math": [
         "A right-angled triangle has shorter sides 27 cm and 36 cm, as in the picture. How long is the hypotenuse, in cm?",
+        "The square of one shorter side: 27 × 27 = 729",
+        "The square of the other shorter side: 36 × 36 = 1296",
         "729 + 1296 = 2025",
         "√2025 = 45"
        ],
@@ -39665,6 +39764,9 @@
        "math": [
         "A carpenter checks the corner of a wooden picture frame he is making. He marks a point 6 cm from the corner along one side and a point 8 cm from the corner along the other, and the two marks are 11 cm apart. Is the corner a right angle?",
         "The longest side is 11",
+        "The square of the first shorter side: 6 × 6 = 36",
+        "The square of the second shorter side: 8 × 8 = 64",
+        "The square of the longest side: 11 × 11 = 121",
         "The squares of the other two add to 36 + 64 = 100",
         "100 and 121 are not equal, so the triangle is not right-angled",
         "So the answer is: No, it is not right-angled"
@@ -39704,6 +39806,8 @@
        ],
        "math": [
         "A right-angled triangle has shorter sides 16 cm and 30 cm, as in the picture. How long is the hypotenuse, in cm?",
+        "The square of one shorter side: 16 × 16 = 256",
+        "The square of the other shorter side: 30 × 30 = 900",
         "256 + 900 = 1156",
         "√1156 = 34"
        ],
@@ -39720,6 +39824,9 @@
        "math": [
         "A carpenter checks the corner of a wooden picture frame he is making. He marks a point 6 cm from the corner along one side and a point 8 cm from the corner along the other, and the two marks are 11 cm apart. Is the corner a right angle?",
         "The longest side is 11",
+        "The square of the first shorter side: 6 × 6 = 36",
+        "The square of the second shorter side: 8 × 8 = 64",
+        "The square of the longest side: 11 × 11 = 121",
         "The squares of the other two add to 36 + 64 = 100",
         "100 and 121 are not equal, so the triangle is not right-angled",
         "So the answer is: No, it is not right-angled"
@@ -39882,6 +39989,7 @@
         "At one point of a floor tiling, 3 equilateral triangles and one regular dodecagon (12 sides, each corner 150°) meet, together with one more tile, with no gaps and no overlaps. What angle must the corner of the last tile be, in degrees?",
         "Each corner of a regular 3-sided polygon is 180° − 360° ÷ 3 = 60°",
         "Each corner of a regular 12-sided polygon is 180° − 360° ÷ 12 = 150°",
+        "The corners of these tiles together: 3 × 60 = 180",
         "Corners already there: 3 × 60° + 1 × 150° = 330°",
         "The gap left: 360° − 330° = 30°"
        ],
@@ -39908,6 +40016,7 @@
         "At one point of a floor tiling, 3 equilateral triangles and one regular decagon (each corner 144°) meet, together with one more tile, with no gaps and no overlaps. What angle must the corner of the last tile be, in degrees?",
         "Each corner of a regular 3-sided polygon is 180° − 360° ÷ 3 = 60°",
         "Each corner of a regular 10-sided polygon is 180° − 360° ÷ 10 = 144°",
+        "The corners of these tiles together: 3 × 60 = 180",
         "Corners already there: 3 × 60° + 1 × 144° = 324°",
         "The gap left: 360° − 324° = 36°"
        ],
@@ -40062,6 +40171,11 @@
      ],
      "math": [
       "Arjun factorised p(x) = 6x² + 43x − 40 and found the zeros −8 and 5. Check them using α + β = −b/a and αβ = c/a. Which statement is true?",
+      "α + β: −8 + 5 = −3",
+      "αβ: top × top: −8 × 5 = −40",
+      "The common factor: the highest common factor of 40 and 6 is 2",
+      "c/a: top ÷ HCF: −40 ÷ 2 = −20",
+      "c/a: bottom ÷ HCF: 6 ÷ 2 = 3",
       "α + β = −3 and −b/a = −43/6; αβ = −40 and c/a = −20/3"
      ]
     },
@@ -41483,6 +41597,9 @@
      "math": [
       "A sector of a circle has a radius of 21 cm and an angle of 60°. Taking π = 22/7, find its area, in cm².",
       "Whole circle: 22/7 × 21 × 21 = 1386 cm²",
+      "A full turn is 360°",
+      "The whole times the angle: 1386 × 60 = 83160",
+      "Divided by 360°: 83160 ÷ 360 = 231",
       "Sector: 60/360 of 1386 = 231 cm²"
      ],
      "role": "worked-example",
@@ -41497,6 +41614,8 @@
      "math": [
       "A circular garden has a radius of 7 m. A path 3 m wide runs all the way round its outside. Taking π = 3.14, find the area of the path, in m².",
       "Outer radius: 7 + 3 = 10",
+      "R²: 10 × 10 = 100",
+      "r²: 7 × 7 = 49",
       "R² − r²: 100 − 49 = 51",
       "Path area: 3.14 × 51 = 160.14"
      ],
@@ -42085,6 +42204,9 @@
      ],
      "math": [
       "A hollow metal pipe is 70 cm long. Its outer radius is 35 cm and its inner radius is 21 cm. Taking π = 22/7, find the volume of metal in it, in cm³.",
+      "R²: 35 × 35 = 1225",
+      "r²: 21 × 21 = 441",
+      "R² − r²: 1225 − 441 = 784",
       "Area of the ring: πR² − πr² = 2464",
       "Volume of metal: 2464 × 70 = 172480"
      ]
@@ -42304,9 +42426,11 @@
      ],
      "math": [
       "A field ABCD is split by the diagonal AC into two triangles. AC = 31 m, and the perpendicular distances from B and from D to AC are 9 m and 10 m (so AC is the base of both triangles ABC and ACD, and these distances are their heights). Find the area of the field, in m².",
-      "Triangle ABC: half of 279 = 139.5",
+      "Base × height of ABC: 31 × 9 = 279",
+      "Triangle ABC: half of 279 = 279/2",
+      "Base × height of ACD: 31 × 10 = 310",
       "Triangle ACD: half of 310 = 155",
-      "Total area: 139.5 + 155 = 294.5"
+      "Total area: 139.5 + 155 = 589/2"
      ],
      "role": "worked-example",
      "instance": "gen:aisplit:0,31,9,10,0"
@@ -42319,7 +42443,12 @@
      ],
      "math": [
       "A garden is a rectangle 28 m long and 6 m wide, with a semicircle on one of its 28 m sides. Find its area, in m². Take π = 22/7.",
+      "Multiply: 6 × 28 = 168",
       "Rectangle: 168",
+      "Cancel: 22 ÷ 2 = 11",
+      "Cancel: 28 ÷ 7 = 4",
+      "Cancel: 4 ÷ 2 = 2",
+      "Multiply: 11 × 28 = 308",
       "Semicircle πr²/2: 308",
       "Total: 168 + 308 = 476"
      ],
@@ -42742,6 +42871,7 @@
      "math": [
       "2/3 ÷ 1/10 = ?",
       "Dividing by 1/10 is the same as multiplying by its reciprocal 10/1",
+      "Tops: 2 × 10 = 20",
       "2/3 × 10/1 = 20/3"
      ],
      "role": "worked-example",
@@ -42756,6 +42886,10 @@
      "math": [
       "4 ÷ 4/9 = ?",
       "The reciprocal of the divisor: 4/9 → 9/4",
+      "Tops: 4 × 9 = 36",
+      "The HCF of 36 and 4 is 4",
+      "Simplify the top: 36 ÷ 4 = 9",
+      "Simplify the bottom: 4 ÷ 4 = 1",
       "Multiply by it: 4 × 9/4 = 9"
      ],
      "role": "worked-example",
@@ -42770,6 +42904,10 @@
      "math": [
       "A tailor has 12 m of cloth. Each school bag needs 2/7 m. How many bags can be made from the cloth?",
       "Decide the operation: how many fit: divide",
+      "Tops: 12 × 7 = 84",
+      "The HCF of 84 and 2 is 2",
+      "Simplify the top: 84 ÷ 2 = 42",
+      "Simplify the bottom: 2 ÷ 2 = 1",
       "12 ÷ 2/7 = 42"
      ],
      "role": "worked-example",
@@ -43411,6 +43549,7 @@
      ],
      "math": [
       "A lighthouse lights up the sea in a sector of angle 90° out to a distance of 35 km. Taking π = 22/7, what area of sea does it light, in km²?",
+      "The radius squared: 35 × 35 = 1225",
       "The lit sector: 90/360 × 22/7 × 1225 = 962.5"
      ],
      "tip": "The area of the whole circle was found. The light covers only 90/360 of it.",
@@ -43440,7 +43579,7 @@
      ],
      "math": [
       "The minute hand of a clock is 9 cm long. Taking π = 3.14, find the area it sweeps in 30 minutes, in cm².",
-      "Angle turned: 30 × 6° = 180°",
+      "Angle turned, in degrees: 30 × 6 = 180",
       "Whole circle: 3.14 × 9² = 254.34",
       "The part turned: 180/360 × 254.34 = 127.17"
      ],
@@ -43481,6 +43620,7 @@
        ],
        "math": [
         "A lighthouse lights up the sea in a sector of angle 135° out to a distance of 35 km. Taking π = 22/7, what area of sea does it light, in km²?",
+        "The radius squared: 35 × 35 = 1225",
         "The lit sector: 135/360 × 22/7 × 1225 = 1443.75"
        ],
        "role": "worked-example",
@@ -43504,6 +43644,7 @@
        ],
        "math": [
         "A lighthouse lights up the sea in a sector of angle 72° out to a distance of 7 km. Taking π = 22/7, what area of sea does it light, in km²?",
+        "The radius squared: 7 × 7 = 49",
         "The lit sector: 72/360 × 22/7 × 49 = 30.8"
        ],
        "widget": {
@@ -43533,7 +43674,9 @@
        ],
        "math": [
         "A car's wiper blade cleans the part of the windscreen between 7 cm and 56 cm from its pivot as it sweeps through 90°. Taking π = 22/7, what area does it clean in one sweep, in cm²?",
+        "The radius squared: 56 × 56 = 3136",
         "Sector out to the blade's tip: 90/360 × 22/7 × 3136 = 2464",
+        "The smaller radius squared: 7 × 7 = 49",
         "Sector the blade does not reach: 90/360 × 22/7 × 49 = 38.5",
         "Area cleaned: outer sector − inner sector = 2425.5"
        ],
@@ -43565,18 +43708,35 @@
      ],
      "guided": "gen:aiwiper:0,7,28,0",
      "check": "gen:aiwiper:0,35,56,5:mc"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "role": "prerequisite",
+       "title": "What it uses",
+       "text": [
+        "Each step builds on another skill: Multiply multi-digit numbers. If a step is slow, practise that skill first."
+       ]
+      }
+     ],
+     "guided": "gen:aiwiper:0,7,28,7",
+     "check": "gen:aiwiper:0,42,49,2"
     }
    ],
    "practice": [
-    "gen:aiwiper:0,7,28,7",
-    "gen:aiwiper:0,7,28,6:mc",
-    "gen:aiwiper:0,7,28,5",
+    "gen:aiwiper:0,7,28,6",
+    "gen:aiwiper:0,7,28,5:mc",
+    "gen:aiwiper:0,28,42,1",
     "gen:amseg:37,1,0",
     "gen:amclock:9,10,0,1",
     "gen:amsecinv:6,0,0"
    ],
    "transfer": [
-    "gen:aiwiper:0,28,42,1:mc",
+    "gen:aiwiper:0,28,42,2:mc",
     "gen:amseg:6,0,1:w",
     "gen:amclock:9,6,0,1:w"
    ],
@@ -44307,6 +44467,8 @@
      "math": [
       "Write the ratio 117 : 65 in its simplest form.",
       "The highest common factor of 117 and 65 is 13",
+      "First term ÷ HCF: 117 ÷ 13 = 9",
+      "Second term ÷ HCF: 65 ÷ 13 = 5",
       "117 ÷ 13 : 65 ÷ 13 = 9:5"
      ],
      "widget": {
@@ -44346,6 +44508,8 @@
      ],
      "math": [
       "Compare the ratios 1 : 9 and 4 : 36. Which statement is true?",
+      "First term of the first ratio × second term of the second: 1 × 36 = 36",
+      "Second term of the first ratio × first term of the second: 9 × 4 = 36",
       "Cross-multiply: 36 and 36. They are equal, so the ratios are equivalent",
       "So the answer is option C: 1 : 9 and 4 : 36 are equivalent"
      ],
@@ -44373,6 +44537,8 @@
        "math": [
         "Write the ratio 132 : 48 in its simplest form.",
         "The highest common factor of 132 and 48 is 12",
+        "First term ÷ HCF: 132 ÷ 12 = 11",
+        "Second term ÷ HCF: 48 ÷ 12 = 4",
         "132 ÷ 12 : 48 ÷ 12 = 11:4"
        ],
        "widget": {
@@ -44408,6 +44574,8 @@
        "math": [
         "Write the ratio 16 : 6 in its simplest form.",
         "The highest common factor of 16 and 6 is 2",
+        "First term ÷ HCF: 16 ÷ 2 = 8",
+        "Second term ÷ HCF: 6 ÷ 2 = 3",
         "16 ÷ 2 : 6 ÷ 2 = 8:3"
        ],
        "role": "strategy",
@@ -44538,6 +44706,8 @@
      "math": [
       "Arun can finish a job in 8 days. Bala can finish the same job in 24 days. Working together at these rates, how many days do they take?",
       "In one day together they do 1/8 + 1/24 = 1/6 of the job",
+      "A common bottom for 1/a + 1/b: 8 × 24 = 192",
+      "The top: a + b: 8 + 24 = 32",
       "Days = 1 ÷ (work per day) = 192/32 = 6"
      ],
      "role": "worked-example",
@@ -45461,6 +45631,9 @@
      ],
      "math": [
       "Write 4/48 in standard form (a positive denominator, and no common factor of the numerator and denominator other than 1).",
+      "The common factor: the highest common factor of 4 and 48 is 4",
+      "Numerator ÷ HCF: 4 ÷ 4 = 1",
+      "Denominator ÷ HCF: 48 ÷ 4 = 12",
       "Divide both by the highest common factor 4: 1/12"
      ],
      "role": "worked-example",
@@ -45474,6 +45647,9 @@
      ],
      "math": [
       "Compare −4/9 and 7/5. Which statement is true?",
+      "First numerator over the common denominator: −4 × 5 = −20",
+      "Second numerator over the common denominator: 7 × 9 = 63",
+      "Common denominator: 9 × 5 = 45",
       "With a common denominator: −20/45 and 63/45; compare the numerators.",
       "63 is greater than −20, so the greater numerator gives the greater number: 7/5 is greater than −4/9."
      ],
@@ -45488,6 +45664,13 @@
      ],
      "math": [
       "Find the rational number exactly halfway between −8/9 and −2/9.",
+      "First top over the common denominator: −8 × 1 = −8",
+      "Second top over the common denominator: −2 × 1 = −2",
+      "The tops added: −8 + (−2) = −10",
+      "Halving doubles the bottom: 9 × 2 = 18",
+      "The common factor: the highest common factor of 10 and 18 is 2",
+      "Simplify: top ÷ HCF: −10 ÷ 2 = −5",
+      "Simplify: bottom ÷ HCF: 18 ÷ 2 = 9",
       "−8/9 + (−2/9) = −10/9",
       "−10/9 ÷ 2 = −5/9"
      ],
@@ -45550,6 +45733,7 @@
        ],
        "math": [
         "Work out −1/3 + 3/5.",
+        "Common denominator: 3 × 5 = 15",
         "Common denominator: 15",
         "First top: −1 × 5 = −5",
         "Second top: 3 × 3 = 9",
@@ -49006,8 +49190,16 @@
      ],
      "math": [
       "Multiply (3x + 1)(x² − 5x − 5) and simplify. Write the result as px³ + qx² + rx + s and give (p, q, r, s).",
+      "ax times the x² coefficient: 3 × 1 = 3",
+      "ax times the x coefficient: 3 × (−5) = −15",
+      "ax times the number term: 3 × (−5) = −15",
       "3x × (x² − 5x − 5) = 3x³ − 15x² − 15x",
+      "b times the x² coefficient: 1 × 1 = 1",
+      "b times the x coefficient: 1 × (−5) = −5",
+      "b times the number term: 1 × (−5) = −5",
       "1 × (x² − 5x − 5) = x² − 5x − 5",
+      "Add the two x² terms: −15 + 1 = −14",
+      "Add the two x terms: −15 + (−5) = −20",
       "Add the two rows and collect like terms: the coefficients are (3, −14, −20, −5)"
      ],
      "tip": "x × x² was written as x² (and x × x as x); when you multiply, the powers add: x × x² = x³.",
@@ -49023,8 +49215,14 @@
      "math": [
       "Divide p(x) = 3x³ − 11x² + 3x + 22 by x − 2. What is the quotient?",
       "Bring down the first coefficient: 3",
+      "Multiply the last number by r: 2 × 3 = 6",
+      "Add the next coefficient: −11 + 6 = −5",
       "2 × 3 + −11 = −5",
+      "Multiply the last number by r: 2 × (−5) = −10",
+      "Add the next coefficient: 3 + (−10) = −7",
       "2 × −5 + 3 = −7",
+      "Multiply the last number by r: 2 × (−7) = −14",
+      "Add the next coefficient: 22 + (−14) = 8",
       "2 × −7 + 22 = 8: this last number is the remainder",
       "The quotient is 3x² − 5x − 7"
      ],
@@ -49066,6 +49264,8 @@
      ],
      "math": [
       "Simplify (−7x³ + 4x² + 8x) + (6x³ − 8x² − 5). Write the result as ax³ + bx² + cx + d and give (a, b, c, d).",
+      "The x³ coefficients: −7 + 6 = −1",
+      "The x² coefficients: 4 + (−8) = −4",
       "Add the coefficients of each power: (−1, −4, 8, −5)"
      ],
      "role": "worked-example",
@@ -49093,6 +49293,9 @@
      "math": [
       "Divide 42x⁵ − 42x⁴ + 21x³ by 7x³. Write the quotient as px² + qx + r and give (p, q, r).",
       "Divide each term by 7x³: subtract the powers and divide the coefficients: 6x² − 6x + 3",
+      "The x² coefficient: 42 ÷ 7 = 6",
+      "The x coefficient: −42 ÷ 7 = −6",
+      "The number term: 21 ÷ 7 = 3",
       "So (p, q, r) = (6, −6, 3)"
      ],
      "role": "worked-example",
@@ -49107,7 +49310,15 @@
      "math": [
       "Divide p(x) = x³ − 9x² + 25x − 6 by x² − 4x + 2. Write p(x) = (x² − 4x + 2) × q(x) + r(x), where q(x) = ax + b and r(x) = cx + d. Give (a, b, c, d).",
       "Next quotient coefficient: 1 ÷ 1 = 1",
+      "A times the first quotient term: −4 × 1 = −4",
+      "Take it away from the coefficient above: −9 − (−4) = −5",
       "Next quotient coefficient: −5 ÷ 1 = −5",
+      "B times the first quotient term: 2 × 1 = 2",
+      "Take it away from the coefficient above: 25 − 2 = 23",
+      "A times the second quotient term: −4 × (−5) = 20",
+      "Take it away from the coefficient above: 23 − 20 = 3",
+      "B times the second quotient term: 2 × (−5) = −10",
+      "Take it away from the coefficient above: −6 − (−10) = 4",
       "What is left is the remainder: 3x + 4",
       "The quotient is x − 5 and the remainder is 3x + 4, so (a, b, c, d) = (1, −5, 3, 4)"
      ],
@@ -49134,8 +49345,16 @@
        ],
        "math": [
         "Multiply (3x − 2)(2x² − 2x + 6) and simplify. Write the result as px³ + qx² + rx + s and give (p, q, r, s).",
+        "ax times the x² coefficient: 3 × 2 = 6",
+        "ax times the x coefficient: 3 × (−2) = −6",
+        "ax times the number term: 3 × 6 = 18",
         "3x × (2x² − 2x + 6) = 6x³ − 6x² + 18x",
+        "b times the x² coefficient: −2 × 2 = −4",
+        "b times the x coefficient: −2 × (−2) = 4",
+        "b times the number term: −2 × 6 = −12",
         "−2 × (2x² − 2x + 6) = −4x² + 4x − 12",
+        "Add the two x² terms: −6 + (−4) = −10",
+        "Add the two x terms: 18 + 4 = 22",
         "Add the two rows and collect like terms: the coefficients are (6, −10, 22, −12)"
        ],
        "role": "worked-example",
@@ -49159,8 +49378,16 @@
        ],
        "math": [
         "Multiply (x − 2)(2x² − x + 3) and simplify. Write the result as px³ + qx² + rx + s and give (p, q, r, s).",
+        "ax times the x² coefficient: 1 × 2 = 2",
+        "ax times the x coefficient: 1 × (−1) = −1",
+        "ax times the number term: 1 × 3 = 3",
         "x × (2x² − x + 3) = 2x³ − x² + 3x",
+        "b times the x² coefficient: −2 × 2 = −4",
+        "b times the x coefficient: −2 × (−1) = 2",
+        "b times the number term: −2 × 3 = −6",
         "−2 × (2x² − x + 3) = −4x² + 2x − 6",
+        "Add the two x² terms: −1 + (−4) = −5",
+        "Add the two x terms: 3 + 2 = 5",
         "Add the two rows and collect like terms: the coefficients are (2, −5, 5, −6)"
        ],
        "widget": {
@@ -49326,6 +49553,8 @@
      "math": [
       "Find the remainder when p(x) = 3x³ − x² + x − 4 is divided by x − 1.",
       "x − (1) = 0 when x = 1",
+      "r² = r × r: 1 × 1 = 1",
+      "r³ = r² × r: 1 × 1 = 1",
       "(1)³ = 1",
       "(1)² = 1",
       "The x³ term: a × r³: 3 × 1 = 3",
@@ -49368,7 +49597,15 @@
      "math": [
       "Factorise p(x) = x³ + x² − 25x − 25 and find all its zeros. Enter them separated by commas.",
       "p(−5) = 0, so x − (−5) is a factor",
+      "Multiply the last number by r: −5 × 1 = −5",
+      "Add the next coefficient: 1 + (−5) = −4",
+      "Multiply the last number by r: −5 × (−4) = 20",
+      "Add the next coefficient: −25 + 20 = −5",
+      "Multiply the last number by r: −5 × (−5) = 25",
+      "Add the next coefficient: −25 + 25 = 0",
       "Divide by it: the quotient is x² − 4x − 5",
+      "Check the number term: the two numbers multiplied: 1 × (−5) = −5",
+      "Check the x term: the two numbers added: 1 + (−5) = −4",
       "x² − 4x − 5 = (x + 1)(x − 5)",
       "The zeros are −5, −1, 5"
      ]
@@ -49394,6 +49631,8 @@
        "math": [
         "Find the remainder when p(x) = x³ + 4x² − 4x + 2 is divided by x − 1.",
         "x − (1) = 0 when x = 1",
+        "r² = r × r: 1 × 1 = 1",
+        "r³ = r² × r: 1 × 1 = 1",
         "(1)³ = 1",
         "(1)² = 1",
         "The x³ term: a × r³: 1 × 1 = 1",
@@ -49426,6 +49665,8 @@
        "math": [
         "Find the remainder when p(x) = x³ + 5x² + 2x − 3 is divided by x − 3.",
         "x − (3) = 0 when x = 3",
+        "r² = r × r: 3 × 3 = 9",
+        "r³ = r² × r: 9 × 3 = 27",
         "(3)³ = 27",
         "(3)² = 9",
         "The x³ term: a × r³: 1 × 27 = 27",
@@ -49808,7 +50049,11 @@
      ],
      "math": [
       "Find the LCM of x² − 4x − 12 and x² + 7x + 10. You may leave it as a product of brackets.",
+      "Check the number term: the two numbers multiplied: 2 × (−6) = −12",
+      "Check the x term: the two numbers added: 2 + (−6) = −4",
       "x² − 4x − 12 = (x + 2)(x − 6)",
+      "Check the number term: the two numbers multiplied: 2 × 5 = 10",
+      "Check the x term: the two numbers added: 2 + 5 = 7",
       "x² + 7x + 10 = (x + 2)(x + 5)",
       "Take every factor once: (x + 2)(x − 6)(x + 5)"
      ]
@@ -49821,6 +50066,14 @@
      ],
      "math": [
       "Find the GCD of x³ + 4x² − 11x − 30 and x³ + 8x² + 17x + 10.",
+      "Add the numbers of the first two brackets: 2 + 5 = 7",
+      "Check the x² term: add the third number: 7 + (−3) = 4",
+      "Multiply the numbers of the first two brackets: 2 × 5 = 10",
+      "Check the number term: times the third number: 10 × (−3) = −30",
+      "Add the numbers of the first two brackets: 2 + 5 = 7",
+      "Check the x² term: add the third number: 7 + 1 = 8",
+      "Multiply the numbers of the first two brackets: 2 × 5 = 10",
+      "Check the number term: times the third number: 10 × 1 = 10",
       "Factorise each: (x + 2)(x + 5)(x − 3), (x + 2)(x + 5)(x + 1)",
       "The factors in all of them: (x + 2)(x + 5)"
      ]
@@ -49834,6 +50087,14 @@
      "math": [
       "Two polynomials have GCD x + 3, and their product is x⁴ − 5x³ − 27x² + 81x + 270. Use GCD × LCM = (product of the polynomials) to find their LCM.",
       "Rearrange: LCM = product ÷ GCD",
+      "Multiply the last number by r: −3 × 1 = −3",
+      "Add the next coefficient: −5 + (−3) = −8",
+      "Multiply the last number by r: −3 × (−8) = 24",
+      "Add the next coefficient: −27 + 24 = −3",
+      "Multiply the last number by r: −3 × (−3) = 9",
+      "Add the next coefficient: 81 + 9 = 90",
+      "Multiply the last number by r: −3 × 90 = −270",
+      "Add the next coefficient: 270 + (−270) = 0",
       "Dividing gives x³ − 8x² − 3x + 90"
      ]
     }
@@ -50003,7 +50264,11 @@
      ],
      "math": [
       "Reduce (x² + 4x − 5) / (x² − x − 30) to its lowest terms. It can be written as (x + p)/(x + q): give (p, q).",
+      "Check the number term: the two numbers multiplied: 5 × (−1) = −5",
+      "Check the x term: the two numbers added: 5 + (−1) = 4",
       "x² + 4x − 5 = (x + 5)(x − 1)",
+      "Check the number term: the two numbers multiplied: 5 × (−6) = −30",
+      "Check the x term: the two numbers added: 5 + (−6) = −1",
       "x² − x − 30 = (x + 5)(x − 6)",
       "Cancel the common factor x + 5: (x − 1)/(x − 6)"
      ],
@@ -50019,6 +50284,8 @@
      ],
      "math": [
       "For which values of x is (x² + x − 12) / (x² − 7x + 12) not defined? Enter all of them, separated by commas.",
+      "Check the number term: the two numbers multiplied: −3 × (−4) = 12",
+      "Check the x term: the two numbers added: −3 + (−4) = −7",
       "Denominator: x² − 7x + 12 = (x − 3)(x − 4)",
       "It is zero when x = 3 or x = 4"
      ]
@@ -50032,6 +50299,10 @@
      "math": [
       "Write 5/(x + 5) + 1/(x + 6) as a single fraction with denominator (x + 5)(x + 6). Its numerator is mx + n: give (m, n).",
       "Over the common denominator the numerator is 5(x + 6) + 1(x + 5)",
+      "The first top times the other bracket's number: 5 × 6 = 30",
+      "The second top times the other bracket's number: 1 × 5 = 5",
+      "The x terms of the top: 5 + 1 = 6",
+      "The number terms of the top: 30 + 5 = 35",
       "Collect terms: 6x + 35"
      ]
     }
@@ -50055,7 +50326,11 @@
        ],
        "math": [
         "Reduce (x² + 8x + 15) / (x² + 4x − 5) to its lowest terms. It can be written as (x + p)/(x + q): give (p, q).",
+        "Check the number term: the two numbers multiplied: 5 × 3 = 15",
+        "Check the x term: the two numbers added: 5 + 3 = 8",
         "x² + 8x + 15 = (x + 5)(x + 3)",
+        "Check the number term: the two numbers multiplied: 5 × (−1) = −5",
+        "Check the x term: the two numbers added: 5 + (−1) = 4",
         "x² + 4x − 5 = (x + 5)(x − 1)",
         "Cancel the common factor x + 5: (x + 3)/(x − 1)"
        ],
@@ -50080,7 +50355,11 @@
        ],
        "math": [
         "Reduce (x² − 2x − 3) / (x² + 4x + 3) to its lowest terms. It can be written as (x + p)/(x + q): give (p, q).",
+        "Check the number term: the two numbers multiplied: 1 × (−3) = −3",
+        "Check the x term: the two numbers added: 1 + (−3) = −2",
         "x² − 2x − 3 = (x + 1)(x − 3)",
+        "Check the number term: the two numbers multiplied: 1 × 3 = 3",
+        "Check the x term: the two numbers added: 1 + 3 = 4",
         "x² + 4x + 3 = (x + 1)(x + 3)",
         "Cancel the common factor x + 1: (x − 3)/(x + 3)"
        ],
@@ -50212,6 +50491,9 @@
      "math": [
       "f(x) = 3x − 1 and g(x) = 4x + 1. Find (f ∘ g)(x) and simplify.",
       "Replace x in f by g(x) = 4x + 1: 3(4x + 1) − 1",
+      "The x term: a × c: 3 × 4 = 12",
+      "a times g's number term: 3 × 1 = 3",
+      "Add f's own number: 3 + (−1) = 2",
       "Multiply out and simplify: 12x + 2"
      ]
     },
@@ -50398,7 +50680,17 @@
      "math": [
       "Karthik buys 3 pens and 3 notebooks for ₹147. Anu buys 2 pens and 3 notebooks of the same kinds for ₹133. Find the price of one pen and of one notebook, in rupees. Give (pen, notebook).",
       "With x = price of a pen and y = price of a notebook: 3x + 3y = 147 and 2x + 3y = 133",
+      "First equation × the second x coefficient, y term: 3 × 2 = 6",
+      "First equation × the second x coefficient, right side: 147 × 2 = 294",
+      "Second equation × the first x coefficient, y term: 3 × 3 = 9",
+      "Second equation × the first x coefficient, right side: 133 × 3 = 399",
+      "Subtract the y terms: 6 − 9 = −3",
+      "Subtract the right sides: 294 − 399 = −105",
+      "Divide to find y: −105 ÷ (−3) = 35",
       "Remove x: −3y = −105, so y = 35",
+      "Put y back: the y term of the first equation: 3 × 35 = 105",
+      "Take the y term to the other side: 147 − 105 = 42",
+      "Divide to find x: 42 ÷ 3 = 14",
       "Then x = 14"
      ]
     },
@@ -50434,6 +50726,7 @@
      "math": [
       "For which value of k does the pair of equations 6x + y = 2 and 24x + ky = 9 have no solution?",
       "Use a₁/a₂ = b₁/b₂ ≠ c₁/c₂",
+      "m times the first coefficient: 4 × 1 = 4",
       "The second equation's coefficients are 4 times the first's, so k = 4"
      ]
     },
@@ -50827,7 +51120,11 @@
      "math": [
       "Find the square root of 4x⁴ + 16x³ + 20x² + 8x + 1. Write it with a positive coefficient of x².",
       "√(4x⁴) = 2x²",
+      "Twice the first coefficient: 2 × 2 = 4",
+      "The x term's coefficient: 16 ÷ 4 = 4",
       "16 ÷ 4 gives the next term 4x",
+      "Twice the x coefficient: 2 × 4 = 8",
+      "The number term: 8 ÷ 8 = 1",
       "8 ÷ 8 gives the next term 1",
       "Check: (2x² + 4x + 1)² = 4x⁴ + 16x³ + 20x² + 8x + 1"
      ],
@@ -50856,7 +51153,11 @@
        "math": [
         "Find the square root of 16x⁴ − 40x³ − 23x² + 60x + 36. Write it with a positive coefficient of x².",
         "√(16x⁴) = 4x²",
+        "Twice the first coefficient: 2 × 4 = 8",
+        "The x term's coefficient: −40 ÷ 8 = −5",
         "−40 ÷ 8 gives the next term −5x",
+        "Twice the x coefficient: 2 × (−5) = −10",
+        "The number term: 60 ÷ (−10) = −6",
         "60 ÷ −10 gives the next term −6",
         "Check: (4x² − 5x − 6)² = 16x⁴ − 40x³ − 23x² + 60x + 36"
        ],
@@ -50882,7 +51183,11 @@
        "math": [
         "Find the square root of 16x⁴ − 40x³ − 7x² + 40x + 16. Write it with a positive coefficient of x².",
         "√(16x⁴) = 4x²",
+        "Twice the first coefficient: 2 × 4 = 8",
+        "The x term's coefficient: −40 ÷ 8 = −5",
         "−40 ÷ 8 gives the next term −5x",
+        "Twice the x coefficient: 2 × (−5) = −10",
+        "The number term: 40 ÷ (−10) = −4",
         "40 ÷ −10 gives the next term −4",
         "Check: (4x² − 5x − 4)² = 16x⁴ − 40x³ − 7x² + 40x + 16"
        ],
@@ -51183,7 +51488,20 @@
      "math": [
       "Find the sum of the first 5 terms of the series 4² + 6² + 8² + ….",
       "The general term is 4k² + 8k + 4",
+      "n + 1: 5 + 1 = 6",
+      "n(n + 1): 5 × 6 = 30",
+      "Σk = n(n + 1) ÷ 2: 30 ÷ 2 = 15",
+      "2n: 2 × 5 = 10",
+      "2n + 1: 10 + 1 = 11",
+      "n(n + 1)(2n + 1): 30 × 11 = 330",
+      "Σk² = that ÷ 6: 330 ÷ 6 = 55",
+      "Σk³ = (Σk)²: 15 × 15 = 225",
       "Σk, Σk², Σk³ up to 5: 15, 55, 225",
+      "a² × Σk²: 4 × 55 = 220",
+      "2ab × Σk: 8 × 15 = 120",
+      "Add the first two parts: 220 + 120 = 340",
+      "b² added n times: 4 × 5 = 20",
+      "Add the parts: 340 + 20 = 360",
       "Combine: 360"
      ]
     }
@@ -51330,6 +51648,8 @@
       "Find the distance between A(1, −1) and B(3, 4). Give it in simplest surd form.",
       "Across: 3 − (1) = 2",
       "Up: 4 − (−1) = 5",
+      "Across squared: 2 × 2 = 4",
+      "Up squared: 5 × 5 = 25",
       "4 + 25 = 29",
       "√29 = √29"
      ],
@@ -51452,6 +51772,8 @@
         "Find the distance between A(−5, −6) and B(0, 4). Give it in simplest surd form.",
         "Across: 0 − (−5) = 5",
         "Up: 4 − (−6) = 10",
+        "Across squared: 5 × 5 = 25",
+        "Up squared: 10 × 10 = 100",
         "25 + 100 = 125",
         "√125 = 5√5"
        ],
@@ -51531,6 +51853,8 @@
         "Find the distance between A(−4, 2) and B(−2, 6). Give it in simplest surd form.",
         "Across: −2 − (−4) = 2",
         "Up: 6 − (2) = 4",
+        "Across squared: 2 × 2 = 4",
+        "Up squared: 4 × 4 = 16",
         "4 + 16 = 20",
         "√20 = 2√5"
        ],
@@ -51958,6 +52282,9 @@
      "math": [
       "A chord of length 6 cm is drawn in a circle with radius 4 cm. How far is the chord from the centre, in cm (exact, as a surd if needed)?",
       "Use: the perpendicular from the centre bisects the chord, making a right triangle with the radius as hypotenuse",
+      "The radius squared: 4 × 4 = 16",
+      "The other side squared: 3 × 3 = 9",
+      "Take the squares away: 16 − 9 = 7",
       "√(16 − 9) = √7"
      ]
     },
@@ -52219,7 +52546,13 @@
      ],
      "math": [
       "A hollow metal ball has an inner radius of 13 cm and an outer radius of 19 cm. Find the volume of metal in it, in cm³. Write the answer as a multiple of π and give only the number in front of π (for 52π, write 52; give the exact value, a fraction or mixed number is fine).",
+      "R²: 19 × 19 = 361",
+      "R³: 361 × 19 = 6859",
+      "r²: 13 × 13 = 169",
+      "r³: 169 × 13 = 2197",
       "R³ − r³: 19³ − 13³ = 4662",
+      "Times the fraction's top number: 4 × 4662 = 18648",
+      "Divide by 3: 18648 ÷ 3 = 6216",
       "Metal, as a multiple of π: 4/3 × 4662 = 6216"
      ]
     }
@@ -52403,8 +52736,15 @@
      "math": [
       "A triangle has sides of 5 cm, 9 cm and 12 cm. Use Heron's formula to find its area, in cm². Give the exact value (a surd such as 6√5 is fine).",
       "Semi-perimeter s: half of 26 = 13",
+      "s − a: 13 − 5 = 8",
+      "s − b: 13 − 9 = 4",
+      "s − c: 13 − 12 = 1",
       "Differences: s − a = 8, s − b = 4, s − c = 1",
+      "s(s − a)(s − b)(s − c), multiply: 13 × 8 = 104",
+      "s(s − a)(s − b)(s − c), multiply: 104 × 4 = 416",
       "s(s − a)(s − b)(s − c): 13 × 8 × 4 × 1 = 416",
+      "The largest square factor: 4 × 4 = 16",
+      "What is left under the root: 416 ÷ 16 = 26",
       "Area: √416 = 4√26"
      ],
      "tip": "½ × one side × another side works only when the angle between them is a right angle; it is not this triangle's area.",
@@ -52419,7 +52759,25 @@
      ],
      "math": [
       "A quadrilateral field ABCD has AB = 15 m, BC = 18 m, CD = 15 m and DA = 24 m. The diagonal AC is 15 m long. Split the field along AC and use Heron's formula to find its area, in m².",
+      "ΔABC: two sides added: 15 + 18 = 33",
+      "ΔABC: perimeter: 33 + 15 = 48",
+      "ΔABC: semi-perimeter s: 48 ÷ 2 = 24",
+      "ΔABC: s minus a side: 24 − 15 = 9",
+      "ΔABC: s minus a side: 24 − 18 = 6",
+      "ΔABC: s minus a side: 24 − 15 = 9",
+      "ΔABC: s(s − a)(s − b)(s − c), multiply: 24 × 9 = 216",
+      "ΔABC: s(s − a)(s − b)(s − c), multiply: 216 × 6 = 1296",
+      "ΔABC: s(s − a)(s − b)(s − c), multiply: 1296 × 9 = 11664",
       "Area of ΔABC: √24 × 9 × 6 × 9 = 11664 = 108",
+      "ΔACD: two sides added: 15 + 24 = 39",
+      "ΔACD: perimeter: 39 + 15 = 54",
+      "ΔACD: semi-perimeter s: 54 ÷ 2 = 27",
+      "ΔACD: s minus a side: 27 − 15 = 12",
+      "ΔACD: s minus a side: 27 − 24 = 3",
+      "ΔACD: s minus a side: 27 − 15 = 12",
+      "ΔACD: s(s − a)(s − b)(s − c), multiply: 27 × 12 = 324",
+      "ΔACD: s(s − a)(s − b)(s − c), multiply: 324 × 3 = 972",
+      "ΔACD: s(s − a)(s − b)(s − c), multiply: 972 × 12 = 11664",
       "Area of ΔACD: √27 × 12 × 3 × 12 = 11664 = 108",
       "Area of the field: 108 + 108 = 216"
      ]
@@ -52445,8 +52803,16 @@
        "math": [
         "A triangle has sides of 13 cm, 13 cm and 18 cm. Use Heron's formula to find its area, in cm². Give the exact value (a surd such as 6√5 is fine).",
         "Semi-perimeter s: half of 44 = 22",
+        "s − a: 22 − 13 = 9",
+        "s − b: 22 − 13 = 9",
+        "s − c: 22 − 18 = 4",
         "Differences: s − a = 9, s − b = 9, s − c = 4",
+        "s(s − a)(s − b)(s − c), multiply: 22 × 9 = 198",
+        "s(s − a)(s − b)(s − c), multiply: 198 × 9 = 1782",
+        "s(s − a)(s − b)(s − c), multiply: 1782 × 4 = 7128",
         "s(s − a)(s − b)(s − c): 22 × 9 × 9 × 4 = 7128",
+        "The largest square factor: 18 × 18 = 324",
+        "What is left under the root: 7128 ÷ 324 = 22",
         "Area: √7128 = 18√22"
        ],
        "role": "worked-example",
@@ -52471,8 +52837,16 @@
        "math": [
         "A triangle has sides of 18 cm, 19 cm and 19 cm. Use Heron's formula to find its area, in cm². Give the exact value (a surd such as 6√5 is fine).",
         "Semi-perimeter s: half of 56 = 28",
+        "s − a: 28 − 18 = 10",
+        "s − b: 28 − 19 = 9",
+        "s − c: 28 − 19 = 9",
         "Differences: s − a = 10, s − b = 9, s − c = 9",
+        "s(s − a)(s − b)(s − c), multiply: 28 × 10 = 280",
+        "s(s − a)(s − b)(s − c), multiply: 280 × 9 = 2520",
+        "s(s − a)(s − b)(s − c), multiply: 2520 × 9 = 22680",
         "s(s − a)(s − b)(s − c): 28 × 10 × 9 × 9 = 22680",
+        "The largest square factor: 18 × 18 = 324",
+        "What is left under the root: 22680 ÷ 324 = 70",
         "Area: √22680 = 18√70"
        ],
        "role": "strategy",
@@ -52514,7 +52888,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Simplify radicals. If a step is slow, practise that skill first.",
+        "Each step builds on another skill: Multiply multi-digit numbers; Use multiplication facts; Divide multi-digit numbers; Simplify radicals. If a step is slow, practise that skill first.",
         "Then the method is: Find s = (a + b + c)/2, then s − a, s − b and s − c. Multiply the four numbers and take the square root, simplifying the surd."
        ]
       }
@@ -52584,7 +52958,15 @@
      "math": [
       "ABCD is a cyclic quadrilateral (its four corners lie on a circle) with AB = 8 cm, BC = 2 cm, CD = 10 cm and DA = 2 cm. Use Brahmagupta's formula to find its area, in cm². Give the exact value (a surd such as 4√15 is fine).",
       "Semi-perimeter s: half of 22 = 11",
+      "s − a: 11 − 8 = 3",
+      "s − b: 11 − 2 = 9",
+      "s − c: 11 − 10 = 1",
+      "s − d: 11 − 2 = 9",
+      "(s − a)(s − b)(s − c)(s − d), multiply: 3 × 9 = 27",
+      "(s − a)(s − b)(s − c)(s − d), multiply: 27 × 9 = 243",
       "(s − a)(s − b)(s − c)(s − d): 3 × 9 × 1 × 9 = 243",
+      "The largest square factor: 9 × 9 = 81",
+      "What is left under the root: 243 ÷ 81 = 3",
       "Area: √243 = 9√3"
      ],
      "tip": "An extra factor s was put in, as in Heron's formula. Brahmagupta's formula has only the four factors s − a, s − b, s − c, s − d.",
@@ -52612,7 +52994,16 @@
        "math": [
         "ABCD is a cyclic quadrilateral (its four corners lie on a circle) with AB = 5 cm, BC = 15 cm, CD = 10 cm and DA = 16 cm. Use Brahmagupta's formula to find its area, in cm². Give the exact value (a surd such as 4√15 is fine).",
         "Semi-perimeter s: half of 46 = 23",
+        "s − a: 23 − 5 = 18",
+        "s − b: 23 − 15 = 8",
+        "s − c: 23 − 10 = 13",
+        "s − d: 23 − 16 = 7",
+        "(s − a)(s − b)(s − c)(s − d), multiply: 18 × 8 = 144",
+        "(s − a)(s − b)(s − c)(s − d), multiply: 144 × 13 = 1872",
+        "(s − a)(s − b)(s − c)(s − d), multiply: 1872 × 7 = 13104",
         "(s − a)(s − b)(s − c)(s − d): 18 × 8 × 13 × 7 = 13104",
+        "The largest square factor: 12 × 12 = 144",
+        "What is left under the root: 13104 ÷ 144 = 91",
         "Area: √13104 = 12√91"
        ],
        "role": "worked-example",
@@ -52637,7 +53028,16 @@
        "math": [
         "ABCD is a cyclic quadrilateral (its four corners lie on a circle) with AB = 10 cm, BC = 12 cm, CD = 10 cm and DA = 2 cm. Use Brahmagupta's formula to find its area, in cm². Give the exact value (a surd such as 4√15 is fine).",
         "Semi-perimeter s: half of 34 = 17",
+        "s − a: 17 − 10 = 7",
+        "s − b: 17 − 12 = 5",
+        "s − c: 17 − 10 = 7",
+        "s − d: 17 − 2 = 15",
+        "(s − a)(s − b)(s − c)(s − d), multiply: 7 × 5 = 35",
+        "(s − a)(s − b)(s − c)(s − d), multiply: 35 × 7 = 245",
+        "(s − a)(s − b)(s − c)(s − d), multiply: 245 × 15 = 3675",
         "(s − a)(s − b)(s − c)(s − d): 7 × 5 × 7 × 15 = 3675",
+        "The largest square factor: 35 × 35 = 1225",
+        "What is left under the root: 3675 ÷ 1225 = 3",
         "Area: √3675 = 35√3"
        ],
        "role": "strategy",
@@ -52679,7 +53079,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Simplify radicals. If a step is slow, practise that skill first.",
+        "Each step builds on another skill: Use multiplication facts; Multiply multi-digit numbers; Divide multi-digit numbers; Simplify radicals. If a step is slow, practise that skill first.",
         "Then the method is: Find s = (a + b + c + d)/2, then the four differences s − a, s − b, s − c, s − d. Multiply them and take the square root, simplifying the surd."
        ]
       }
@@ -52737,6 +53137,8 @@
      ],
      "math": [
       "A square pyramid has a base of side 24 cm and a slant height (the height of each triangular face) of 20 cm. Find its total surface area, in cm².",
+      "Base × slant height: 24 × 20 = 480",
+      "Half of it: 480 ÷ 2 = 240",
       "One face: ½ × 24 × 20 = 240",
       "Four faces: 4 × 240 = 960",
       "Base: 24 × 24 = 576",
@@ -52755,6 +53157,8 @@
      "math": [
       "A pyramid has a rectangular base 9 cm by 15 cm and a vertical height of 27 cm. Find its volume, in cm³.",
       "Base area: 9 × 15 = 135",
+      "Base area × height: 135 × 27 = 3645",
+      "Divide by 3: 3645 ÷ 3 = 1215",
       "Volume: ⅓ × 135 × 27 = 1215"
      ]
     },
@@ -52767,6 +53171,8 @@
      "math": [
       "A pyramid has a regular triangle as its base, with edges of 15 cm, and the slant height of each sloping face is 26 cm. Find its lateral surface area",
       "3 × 15 = 45",
+      "Perimeter × slant height: 45 × 26 = 1170",
+      "Half of it: 1170 ÷ 2 = 585",
       "½ × 45 × 26 = 585"
      ]
     }
@@ -52790,6 +53196,8 @@
        ],
        "math": [
         "A square pyramid has a base of side 24 cm and a slant height (the height of each triangular face) of 13 cm. Find its total surface area, in cm².",
+        "Base × slant height: 24 × 13 = 312",
+        "Half of it: 312 ÷ 2 = 156",
         "One face: ½ × 24 × 13 = 156",
         "Four faces: 4 × 156 = 624",
         "Base: 24 × 24 = 576",
@@ -52816,7 +53224,12 @@
        ],
        "math": [
         "A square pyramid has a base of side 24 cm and a vertical height of 35 cm. Find its lateral surface area (the four triangular faces), in cm².",
+        "Half the base side: 24 ÷ 2 = 12",
+        "Height squared: 35 × 35 = 1225",
+        "Half the base, squared: 12 × 12 = 144",
         "Slant height: √35² + 12² = 1369 = 37",
+        "Base × slant height: 24 × 37 = 888",
+        "Half of it: 888 ÷ 2 = 444",
         "One face: ½ × 24 × 37 = 444",
         "Four faces: 4 × 444 = 1776"
        ],
@@ -52859,7 +53272,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Calculate triangle area. If a step is slow, practise that skill first.",
+        "Each step builds on another skill: Multiply multi-digit numbers; Divide multi-digit numbers; Calculate triangle area. If a step is slow, practise that skill first.",
         "Then the method is: Lateral surface = 4 × ½ × side × slant height = 2 × side × slant height. Add side² for the total. If the vertical height is given, find the slant height first: l = √(h² + (side/2)²)."
        ]
       }
@@ -52966,6 +53379,12 @@
      "math": [
       "A solid metal cylinder of radius 12 cm and height 20 cm is melted and recast into solid cones, each of radius 6 cm and height 12 cm. How many cones are made?",
       "Same volume of metal: n × ⅓π × 6² × 12 = π × 12² × 20",
+      "Radius squared: 12 × 12 = 144",
+      "r² × height: 144 × 20 = 2880",
+      "Top of the fraction: 3 × 2880 = 8640",
+      "Cone radius squared: 6 × 6 = 36",
+      "Bottom of the fraction: 36 × 12 = 432",
+      "Divide: 8640 ÷ 432 = 20",
       "Number of cones: 8640 ÷ 432 = 20"
      ]
     },
@@ -52977,7 +53396,12 @@
      ],
      "math": [
       "A solid is a cube of edge 27 cm with a cylinder of radius 3.5 cm and height 17 cm standing on its top face. Taking π = 22/7, find the volume of the solid, in cm³.",
+      "Edge squared: 27 × 27 = 729",
+      "Edge cubed: 729 × 27 = 19683",
       "Cube: Cube a³: 19683",
+      "The change, with π = 22/7, cancel: 22 ÷ 2 = 11",
+      "The change, with π = 22/7, multiply: 11 × 7 = 77",
+      "The change, with π = 22/7, multiply: 77 × 17 = 1309",
       "Change: Cylinder πr²h: 654.5",
       "Total: 19683 + 654.5 = 20337.5"
      ]
@@ -52991,6 +53415,9 @@
      "math": [
       "A bowl is shaped like half of a hollow ball, with an inner radius of 7 cm. How much soup does it hold when full, in cm³? Take π = 22/7.",
       "Model: The inside of the bowl is a hemisphere: volume 2/3 πr³",
+      "Multiply: 2 × 22 = 44",
+      "Multiply: 44 × 7 = 308",
+      "Multiply: 308 × 7 = 2156",
       "Hemisphere 2/3 πr³: 2156/3",
       "Total: 2156/3 = 2156/3"
      ]
@@ -53383,6 +53810,8 @@
      ],
      "math": [
       "Find |1/4 − 3|.",
+      "Write the whole number over the same denominator: 3 × 4 = 12",
+      "Numerator of the result: 1 − 12 = −11",
       "1/4 − 3 = −2.75",
       "Absolute value: the absolute value is the distance from 0: 2.75"
      ]
@@ -53419,6 +53848,7 @@
      "math": [
       "Simplify:",
       "Identity: (x + y)(x − y) = x² − y²",
+      "a²: 3 × 3 = 9",
       "9 − 7 = 2"
      ]
     }
@@ -53625,7 +54055,11 @@
      ],
      "math": [
       "Two triangles are similar, and their corresponding sides are in the ratio 3 : 5. The area of the smaller triangle is 63 cm². Find the area of the larger triangle, in cm².",
+      "Square of the smaller ratio number: 3 × 3 = 9",
+      "Square of the larger ratio number: 5 × 5 = 25",
       "Ratio: areas are in the ratio 3² : 5² = 9 : 25",
+      "Divide by the smaller ratio number: 63 ÷ 9 = 7",
+      "Times the larger ratio number: 7 × 25 = 175",
       "Area of the larger triangle: 63 × 25/9 = 175"
      ],
      "role": "worked-example",
@@ -53639,6 +54073,10 @@
      ],
      "math": [
       "In ΔABC and ΔPQR (A matches P, B matches Q, C matches R): AB = 8 cm, PQ = 20 cm; AC = 12 cm, PR = 30 cm; ∠A = ∠P = 65°. Which statement is true?",
+      "Side ratio, top ÷ common factor: 20 ÷ 4 = 5",
+      "Side ratio, bottom ÷ common factor: 8 ÷ 4 = 2",
+      "Side ratio, top ÷ common factor: 30 ÷ 6 = 5",
+      "Side ratio, bottom ÷ common factor: 12 ÷ 6 = 2",
       "PQ/AB = 20/8 = 5/2; PR/AC = 30/12 = 5/2",
       "Two pairs of sides in the same ratio and the angles between them equal: SAS",
       "So the answer is: Similar by SAS"
@@ -54097,7 +54535,11 @@
      "math": [
       "In ΔABC, the lines AD, BE and CF meet at one point, with D on BC, E on CA and F on AB. BD : DC = 1 : 3 and CE : EA = 3 : 2. Find AF : FB in its simplest form.",
       "The theorem: Ceva: (BD/DC) × (CE/EA) × (AF/FB) = 1",
+      "Top of AF/FB: 3 × 2 = 6",
+      "Bottom of AF/FB: 1 × 3 = 3",
       "AF/FB: 1 ÷ (1/3) × (3/2) = 6/3",
+      "First term ÷ their highest common factor: 6 ÷ 3 = 2",
+      "Second term ÷ their highest common factor: 3 ÷ 3 = 1",
       "Simplest form: 6 : 3 ÷ 3 = 2:1"
      ],
      "tip": "The two ratios were multiplied and the result used as AF : FB. The product of all three ratios is 1, so AF/FB is the reciprocal of that product.",
@@ -54137,7 +54579,11 @@
        "math": [
         "A straight line cuts side AB of ΔABC at F, side CA at E, and side BC extended at D. BD : DC = 3 : 2 and CE : EA = 4 : 3. Find AF : FB in its simplest form.",
         "The theorem: Menelaus: (BD/DC) × (CE/EA) × (AF/FB) = 1",
+        "Top of AF/FB: 2 × 3 = 6",
+        "Bottom of AF/FB: 3 × 4 = 12",
         "AF/FB: 1 ÷ (3/2) × (4/3) = 6/12",
+        "First term ÷ their highest common factor: 6 ÷ 6 = 1",
+        "Second term ÷ their highest common factor: 12 ÷ 6 = 2",
         "Simplest form: 6 : 12 ÷ 6 = 1:2"
        ],
        "role": "worked-example",
@@ -54162,6 +54608,8 @@
        "math": [
         "A straight line cuts side AB of ΔABC at F, side CA at E, and side BC extended at D. BD : DC = 1 : 4 and CE : EA = 5 : 2. Find AF : FB in its simplest form.",
         "The theorem: Menelaus: (BD/DC) × (CE/EA) × (AF/FB) = 1",
+        "Top of AF/FB: 4 × 2 = 8",
+        "Bottom of AF/FB: 1 × 5 = 5",
         "AF/FB: 1 ÷ (1/4) × (5/2) = 8/5",
         "Simplest form: 8 : 5 ÷ 1 = 8:5"
        ],
@@ -54204,7 +54652,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Represent and simplify ratios. If a step is slow, practise that skill first.",
+        "Each step builds on another skill: Use multiplication facts; Represent and simplify ratios. If a step is slow, practise that skill first.",
         "Then the method is: Put the two known ratios into the product, solve for AF/FB (it is the reciprocal of their product), and simplify."
        ]
       }
@@ -54290,7 +54738,7 @@
      "math": [
       "In ΔABC, AB = 10 cm and D is the midpoint of AB. The line through D parallel to BC meets AC at E. AC = 40 cm. Find AE, in cm.",
       "A line through the midpoint of one side, parallel to a second side, bisects the third side (converse of the midpoint theorem): E is the midpoint of AC",
-      "Half: half of 40 = 20"
+      "Half: 40 ÷ 2 = 20"
      ]
     }
    ],
@@ -54432,7 +54880,13 @@
      ],
      "math": [
       "In quadrilateral ABCD, AB = x + 7, CD = 2x − 3, AD = 4y − 3 and BC = 2y + 1 (in cm). ABCD is a parallelogram when both pairs of opposite sides are equal. Find x and y, written as (x, y).",
+      "x terms on one side: 1 − 2 = −1",
+      "numbers on the other side: −3 − 7 = −10",
+      "x: −10 ÷ (−1) = 10",
       "First pair: AB = CD: x + 7 = 2x − 3: x = 10",
+      "y terms on one side: 4 − 2 = 2",
+      "numbers on the other side: 1 − (−3) = 4",
+      "y: 4 ÷ 2 = 2",
       "Second pair: AD = BC: 4y − 3 = 2y + 1: y = 2"
      ],
      "tip": "x and y were swapped: the first pair of lengths gives x, the second pair gives y.",
@@ -54459,7 +54913,13 @@
        ],
        "math": [
         "The diagonals of quadrilateral ABCD meet at O. OA = 3x + 4, OC = 5x + 2, OB = y + 6 and OD = 2y + 4 (in cm). ABCD is a parallelogram exactly when its diagonals bisect each other. Find x and y, written as (x, y).",
+        "x terms on one side: 3 − 5 = −2",
+        "numbers on the other side: 2 − 4 = −2",
+        "x: −2 ÷ (−2) = 1",
         "First pair: OA = OC: 3x + 4 = 5x + 2: x = 1",
+        "y terms on one side: 1 − 2 = −1",
+        "numbers on the other side: 4 − 6 = −2",
+        "y: −2 ÷ (−1) = 2",
         "Second pair: OB = OD: y + 6 = 2y + 4: y = 2"
        ],
        "role": "worked-example",
@@ -54483,7 +54943,13 @@
        ],
        "math": [
         "In quadrilateral ABCD, AB = x + 7, CD = 2x + 3, AD = 4y − 3 and BC = 2y + 13 (in cm). ABCD is a parallelogram when both pairs of opposite sides are equal. Find x and y, written as (x, y).",
+        "x terms on one side: 1 − 2 = −1",
+        "numbers on the other side: 3 − 7 = −4",
+        "x: −4 ÷ (−1) = 4",
         "First pair: AB = CD: x + 7 = 2x + 3: x = 4",
+        "y terms on one side: 4 − 2 = 2",
+        "numbers on the other side: 13 − (−3) = 16",
+        "y: 16 ÷ 2 = 8",
         "Second pair: AD = BC: 4y − 3 = 2y + 13: y = 8"
        ],
        "role": "strategy",
@@ -54525,7 +54991,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Solve linear equations. If a step is slow, practise that skill first.",
+        "Each step builds on another skill: Solve linear equations; Use multiplication facts. If a step is slow, practise that skill first.",
         "Then the method is: Write one equation for each pair that must be equal, solve each for its letter, and check the lengths are positive."
        ]
       }
@@ -54713,6 +55179,7 @@
      "math": [
       "Find the least non-negative integer r such that 174 ≡ r (mod 7).",
       "The largest multiple of 7 not above 174 is 7 × 24 = 168",
+      "The multiple of the modulus: 24 × 7 = 168",
       "174 − (168) = 6, which is between 0 and the modulus"
      ],
      "widget": {
@@ -54773,6 +55240,7 @@
        "math": [
         "Find the least non-negative integer r such that 213 ≡ r (mod 4).",
         "The largest multiple of 4 not above 213 is 4 × 53 = 212",
+        "The multiple of the modulus: 53 × 4 = 212",
         "213 − (212) = 1, which is between 0 and the modulus"
        ],
        "widget": {
@@ -54806,6 +55274,7 @@
        "math": [
         "Find the least non-negative integer r such that 73 ≡ r (mod 9).",
         "The largest multiple of 9 not above 73 is 9 × 8 = 72",
+        "The multiple of the modulus: 8 × 9 = 72",
         "73 − (72) = 1, which is between 0 and the modulus"
        ],
        "role": "strategy",
@@ -54830,6 +55299,7 @@
        "math": [
         "Find the least non-negative integer r such that 139 ≡ r (mod 3).",
         "The largest multiple of 3 not above 139 is 3 × 46 = 138",
+        "The multiple of the modulus: 46 × 3 = 138",
         "139 − (138) = 1, which is between 0 and the modulus"
        ],
        "role": "strategy",
@@ -54872,7 +55342,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Interpret quotients and remainders. If a step is slow, practise that skill first.",
+        "Each step builds on another skill: Interpret quotients and remainders; Multiply multi-digit numbers. If a step is slow, practise that skill first.",
         "Then the method is: Find the largest multiple of n that is not more than the number (for a negative number this multiple is more negative), then subtract it."
        ]
       }
@@ -55942,6 +56412,10 @@
      "math": [
       "The clustered bar chart shows how many children of Class 9A and Class 9B walk to school and how many come by bus. If the same data were drawn as a 100% stacked bar chart, which class would have the longer 'walk' part of its bar?",
       "The walking shares are 15/30 and 24/56",
+      "Class 9A in all: 15 + 15 = 30",
+      "Class 9B in all: 24 + 32 = 56",
+      "9A's walkers × 9B's total: 15 × 56 = 840",
+      "9B's walkers × 9A's total: 24 × 30 = 720",
       "Compare by cross-multiplying: 840 and 720"
      ],
      "widget": {
@@ -56007,6 +56481,10 @@
        "math": [
         "The clustered bar chart shows how many children of Class 9A and Class 9B walk to school and how many come by bus. If the same data were drawn as a 100% stacked bar chart, which class would have the longer 'walk' part of its bar?",
         "The walking shares are 7/10 and 27/44",
+        "Class 9A in all: 7 + 3 = 10",
+        "Class 9B in all: 27 + 17 = 44",
+        "9A's walkers × 9B's total: 7 × 44 = 308",
+        "9B's walkers × 9A's total: 27 × 10 = 270",
         "Compare by cross-multiplying: 308 and 270"
        ],
        "widget": {
@@ -56057,6 +56535,10 @@
        "math": [
         "The clustered bar chart shows how many children of Class 9A and Class 9B walk to school and how many come by bus. If the same data were drawn as a 100% stacked bar chart, which class would have the longer 'walk' part of its bar?",
         "The walking shares are 35/46 and 19/21",
+        "Class 9A in all: 35 + 11 = 46",
+        "Class 9B in all: 19 + 2 = 21",
+        "9A's walkers × 9B's total: 35 × 21 = 735",
+        "9B's walkers × 9A's total: 19 × 46 = 874",
         "Compare by cross-multiplying: 735 and 874"
        ],
        "role": "strategy",
@@ -56098,7 +56580,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Represent and simplify ratios. If a step is slow, practise that skill first.",
+        "Each step builds on another skill: Represent and simplify ratios; Multiply multi-digit numbers. If a step is slow, practise that skill first.",
         "Then the method is: For each class, divide the walkers by the class total (or turn it into a percentage), then compare the shares, not the counts."
        ]
       }
@@ -56429,7 +56911,23 @@
      ],
      "math": [
       "To find the mean of the grouped data in the table by the assumed-mean method, take the assumed mean a = 25 (the class mark of 20–30) and d = x − a for each class mark x. Find Σfd.",
+      "Class mark: 0 + 5 = 5",
+      "Class mark: 10 + 5 = 15",
+      "Class mark: 20 + 5 = 25",
+      "Class mark: 30 + 5 = 35",
+      "Class mark: 40 + 5 = 45",
+      "x − a: 5 − 25 = −20",
+      "x − a: 15 − 25 = −10",
+      "x − a: 35 − 25 = 10",
+      "x − a: 45 − 25 = 20",
       "The values of d for the five classes are −20, −10, 0, 10, 20",
+      "f × deviation: 16 × (−20) = −320",
+      "f × deviation: 14 × (−10) = −140",
+      "f × deviation: 7 × 10 = 70",
+      "f × deviation: 8 × 20 = 160",
+      "Running total: −320 + (−140) = −460",
+      "Running total: −460 + 70 = −390",
+      "Running total: −390 + 160 = −230",
       "Multiply each by its frequency and add: −230"
      ]
     },
@@ -56442,6 +56940,12 @@
      "math": [
       "The table shows the values x and their frequencies f. Find the median of the data.",
       "N = Σf = 24",
+      "Running total: 5 + 3 = 8",
+      "Running total: 8 + 8 = 16",
+      "Running total: 16 + 2 = 18",
+      "Running total: 18 + 6 = 24",
+      "Middle position: 24 ÷ 2 = 12",
+      "The next position: 12 + 1 = 13",
       "The cumulative frequencies are 5, 8, 16, 18, 24; the median is the 12th and 13th observation",
       "So the median is 24"
      ]
@@ -56949,6 +57453,10 @@
      "math": [
       "If sin(2A − 18°) = cos(A + 24°), where both angles are acute, find A in degrees.",
       "cos y = sin(90° − y), so the angles are complementary: 2A − 18° + A + 24° = 90°",
+      "Numbers to the other side: 90 − (−18) = 108",
+      "… and the second number: 108 − 24 = 84",
+      "The A's together: 2 + 1 = 3",
+      "A: 84 ÷ 3 = 28",
       "3A = 84°, so A = 28°"
      ],
      "widget": {
@@ -61247,6 +61755,9 @@
      "math": [
       "If [[x + 3, 2y], [z − 4, 7]] = [[3, −6], [−7, 7]], find x, y and z. Write the answer as (x, y, z).",
       "Equal matrices have equal corresponding entries: three equations",
+      "Find x: 3 − 3 = 0",
+      "Find y: (−6) ÷ 2 = −3",
+      "Find z: (−7) + 4 = −3",
       "Solving: (0, −3, −3)"
      ]
     },
@@ -73653,6 +74164,8 @@
      ],
      "math": [
       "A shop in Priya's town sells a ceiling fan at its list price of ₹1700. GST is charged at 18% on the selling price, shared equally as CGST and SGST because the sale is within the state. How much CGST is charged, in rupees?",
+      "Price × rate: 1700 × 18 = 30600",
+      "÷ 100: 30600 ÷ 100 = 306",
       "GST = 18% of ₹1700 = ₹306",
       "CGST is half of the GST: ₹306 ÷ 2 = ₹153"
      ],
@@ -73710,6 +74223,8 @@
        "math": [
         "A shop in Kavya's town sells a pressure cooker with a list price of ₹1200 at a discount of 5%. GST is charged at 12% on the price after discount, shared equally as CGST and SGST because the sale is within the state. How much does Kavya pay for it, in rupees?",
         "Price after a 5% discount: ₹1200 − 5% of ₹1200 = ₹1140",
+        "Price × rate: 1140 × 12 = 13680",
+        "÷ 100: 13680 ÷ 100 = 136.80",
         "GST = 12% of ₹1140 = ₹136.80",
         "Amount paid = ₹1140 + ₹136.80 = ₹1276.80"
        ],
@@ -73763,6 +74278,8 @@
        ],
        "math": [
         "A shop in Selvi's town sells a mixer grinder at its list price of ₹1400. GST is charged at 28% on the selling price, shared equally as CGST and SGST because the sale is within the state. How much does Selvi pay for it, in rupees?",
+        "Price × rate: 1400 × 28 = 39200",
+        "÷ 100: 39200 ÷ 100 = 392",
         "GST = 28% of ₹1400 = ₹392",
         "Amount paid = ₹1400 + ₹392 = ₹1792"
        ],
@@ -73794,15 +74311,33 @@
      ],
      "guided": "gen:aqgst:12,1,1,1",
      "check": "gen:aqgst:13,3,0,0:mc"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "role": "prerequisite",
+       "title": "What it uses",
+       "text": [
+        "Each step builds on another skill: Multiply multi-digit numbers; Divide multi-digit numbers. If a step is slow, practise that skill first.",
+        "Then the method is: Take any discount off the list price first. GST is the rate per cent of that price; CGST and SGST are each half of it. The buyer pays the price plus the whole GST. To go back from the amount paid, divide it by (100 + rate) and multiply by 100."
+       ]
+      }
+     ],
+     "guided": "gen:aqgst:29,3,1,0",
+     "check": "gen:aqgst:16,2,0,0"
     }
    ],
    "practice": [
-    "gen:aqgst:29,3,1,0",
-    "gen:aqgst:12,4,3,0:mc",
-    "gen:aqgst:29,3,1,1"
+    "gen:aqgst:12,4,3,0",
+    "gen:aqgst:29,3,1,1:mc",
+    "gen:aqgst:6,3,2,0"
    ],
    "transfer": [
-    "gen:aqgst:6,3,2,0:mc"
+    "gen:aqgst:14,0,3,2:mc"
    ],
    "retention": [
     "gen:aqgst:14,0,3,1",
@@ -73904,6 +74439,7 @@
         "Selvi deposits ₹2000 every month in a recurring deposit account for 12 months. The bank pays simple interest at 6% per year. What is the maturity value (the money paid out at the end), in rupees?",
         "Money is in the account for 12 + 11 + … + 1 = 12 × 13 ÷ 2 = 78 month-deposits",
         "Interest = ₹2000 × 78 × 6/100 × 1/12 = ₹780",
+        "Money deposited: ₹2000 × 12 months = ₹24000",
         "Maturity value = ₹24000 deposited + ₹780 interest = ₹24780"
        ],
        "widget": {
@@ -74215,6 +74751,15 @@
      "math": [
       "The table in the picture shows the marks of a group of students. A less-than ogive is drawn by plotting each cumulative frequency at the upper limit of its class and joining the points with straight lines, starting from (40, 0). Estimate the median. Read the position as n/4, n/2 or 3n/4 of the total n, along the straight line between the points.",
       "Total frequency n = 3 + 12 + 9 + 5 + 11 = 40",
+      "Cumulative frequency: 3 + 12 = 15",
+      "Cumulative frequency: 15 + 9 = 24",
+      "Cumulative frequency: 24 + 5 = 29",
+      "Cumulative frequency: 29 + 11 = 40",
+      "The position (n × ¼, ½ or ¾): 40 × 0.50 = 20",
+      "How far into its class: 20 − 15 = 5",
+      "Times the class width: 5 × 10 = 50",
+      "Divided by the class frequency: 50 ÷ 9 = 5.56",
+      "Added to the start of the class: 60 + 5.56 = 65.56",
       "Position 20 lies in the class starting at 60: 60 + (20 − 15) ÷ 9 × 10 = 65.56"
      ],
      "widget": {
@@ -74271,6 +74816,15 @@
        "math": [
         "The table in the picture shows the marks of a group of students. A less-than ogive is drawn by plotting each cumulative frequency at the upper limit of its class and joining the points with straight lines, starting from (40, 0). Estimate the upper quartile (Q3). Read the position as n/4, n/2 or 3n/4 of the total n, along the straight line between the points.",
         "Total frequency n = 6 + 5 + 3 + 11 + 7 = 32",
+        "Cumulative frequency: 6 + 5 = 11",
+        "Cumulative frequency: 11 + 3 = 14",
+        "Cumulative frequency: 14 + 11 = 25",
+        "Cumulative frequency: 25 + 7 = 32",
+        "The position (n × ¼, ½ or ¾): 32 × 0.75 = 24",
+        "How far into its class: 24 − 14 = 10",
+        "Times the class width: 10 × 10 = 100",
+        "Divided by the class frequency: 100 ÷ 11 = 9.09",
+        "Added to the start of the class: 70 + 9.09 = 79.09",
         "Position 24 lies in the class starting at 70: 70 + (24 − 14) ÷ 11 × 10 = 79.09"
        ],
        "widget": {
@@ -74324,6 +74878,15 @@
        "math": [
         "The table in the picture shows the marks of a group of students. A less-than ogive is drawn by plotting each cumulative frequency at the upper limit of its class and joining the points with straight lines, starting from (40, 0). Estimate the lower quartile (Q1). Read the position as n/4, n/2 or 3n/4 of the total n, along the straight line between the points.",
         "Total frequency n = 3 + 12 + 9 + 5 + 11 = 40",
+        "Cumulative frequency: 3 + 12 = 15",
+        "Cumulative frequency: 15 + 9 = 24",
+        "Cumulative frequency: 24 + 5 = 29",
+        "Cumulative frequency: 29 + 11 = 40",
+        "The position (n × ¼, ½ or ¾): 40 × 0.25 = 10",
+        "How far into its class: 10 − 3 = 7",
+        "Times the class width: 7 × 10 = 70",
+        "Divided by the class frequency: 70 ÷ 12 = 5.83",
+        "Added to the start of the class: 50 + 5.83 = 55.83",
         "Position 10 lies in the class starting at 50: 50 + (10 − 3) ÷ 12 × 10 = 55.83"
        ],
        "role": "strategy",
@@ -74354,15 +74917,33 @@
      ],
      "guided": "gen:aqogive:1,1,3,2",
      "check": "gen:aqogive:1,4,10,4:mc"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "role": "prerequisite",
+       "title": "What it uses",
+       "text": [
+        "Each step builds on another skill: Use multiplication facts. If a step is slow, practise that skill first.",
+        "Then the method is: Find the total n. The median is at n/2, the lower quartile at n/4 and the upper quartile at 3n/4. Find the class where the cumulative frequency reaches that position and read across: lower limit + (position − cumulative frequency before) ÷ class frequency × class width. The interquartile range is Q3 − Q1."
+       ]
+      }
+     ],
+     "guided": "gen:aqogive:1,1,3,3",
+     "check": "gen:aqogive:1,1,10,4"
     }
    ],
    "practice": [
-    "gen:aqogive:1,1,3,3",
-    "gen:aqogive:1,1,3,0:mc",
-    "gen:aqogive:1,1,3,1"
+    "gen:aqogive:1,1,3,0",
+    "gen:aqogive:1,1,3,1:mc",
+    "gen:aqogive:2,0,0,2"
    ],
    "transfer": [
-    "gen:aqogive:2,0,0,2:mc"
+    "gen:aqogive:0,0,3,3:mc"
    ],
    "retention": [
     "gen:aqogive:1,4,10,3",
