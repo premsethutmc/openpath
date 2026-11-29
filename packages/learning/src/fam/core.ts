@@ -156,6 +156,9 @@ export const CORE: Def[] = [
       return {
         steps: [
           { id: "split", op: "factorise", competency: "MATH.number.factors-multiples", inputs: [n, k * k, m], value: k * k * m },
+          // arith-ops@1: the square factor as k × k, and what is left as n ÷ k² (two numbers in, one out)
+          { id: "op-square", op: "multiply", competency: SURD, inputs: [k, k], value: k * k },
+          { id: "op-rest", op: "divide", competency: SURD, inputs: [n, k * k], value: m },
           { id: "root", op: "evaluate", competency: SURD, inputs: [k * k, m], value: surd(k, m) },
         ],
         answer: surd(k, m),
@@ -187,7 +190,13 @@ export const CORE: Def[] = [
       return [surd(k + 1, m), surd(k, m + 1 === 4 ? 5 : m + 1), surd(m, k)];
     },
     variants: () => [],
-    explain: (s) => (s.id === "split" ? `${s.inputs[0]} = ${s.inputs[1]} × ${s.inputs[2]}, and ${s.inputs[1]} is a perfect square` : `√${s.inputs[0]} × √${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "split" ? `${s.inputs[0]} = ${s.inputs[1]} × ${s.inputs[2]}, and ${s.inputs[1]} is a perfect square` : s.id === "op-square" ? `The square factor: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "op-rest" ? `What is left inside the root: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}` : `√${s.inputs[0]} × √${s.inputs[1]} = ${s.value}`),
+    stepWhy: (s) =>
+      s.id === "op-square" ? ["The square factor is a whole number times itself, and that whole number is what comes out of the root."]
+      : s.id === "op-rest" ? ["Dividing by the square factor leaves the part that has no square factor, and it stays inside the root."]
+      : s.id === "split" ? ["The square root of a product is the product of the square roots, so a perfect-square factor can be taken out."]
+      : s.id === "root" ? ["A perfect square comes out of the root as its square root; the rest stays inside."]
+      : null,
     domain: [[8, 600]],
     difficulty: ([n]) => (n <= 50 ? 1 : n <= 200 ? 2 : 3),
     teach: {
