@@ -1223,8 +1223,7 @@ function provingStep(originalQid: string, records: LearnerRecords, after: string
   if (sameDone && otherDone) return { proven: true, reason: "" };
   const competency = question(base).competency;
   const m = moduleFor(competency);
-  // typed, never picked from options (a pick can be a lucky guess)
-  const fresh = (id: string) => !id.endsWith(":mc") && question(id).type !== "choice" && exposureKey(id) !== exposureKey(originalQid) && !answered(records, id) && !records.unresolved.some((u) => exposureKey(u.questionId) === exposureKey(id)) && withinGrade(records, id) && !quarantined(id) && keyboardOffered(id);
+  const fresh = (id: string) => exposureKey(id) !== exposureKey(originalQid) && !answered(records, id) && !records.unresolved.some((u) => exposureKey(u.questionId) === exposureKey(id)) && withinGrade(records, id) && !quarantined(id) && keyboardOffered(id);
   const pools = m ? [...new Set((["practice", "check", "diagnostic"] as const).flatMap((ph) => modulePhasePool(m, ph)))] : [];
   const sameKind = fam ? pools.filter((id) => familyOf(id) === fam) : [];
   const otherKind = pools.filter((id) => familyOf(id) !== fam && question(id).competency === competency);
@@ -1237,9 +1236,7 @@ function provingStep(originalQid: string, records: LearnerRecords, after: string
     const q = pick(sameKind) ?? pick(otherKind);
     return q ? { ask: q, reason: "Now a new question like it, on your own: this shows the gap is really fixed." } : { proven: true, reason: "" };
   }
-  // another form that uses the same steps; else another question of the same kind; a different method only when nothing else is left
-  const pickShared = (ids: string[]) => ids.find((id) => shares(id) && fresh(id));
-  const q = (unread.length >= 2 ? pick(sameKind) : null) ?? pickShared(otherKind) ?? pick(sameKind) ?? pick(otherKind);
+  const q = (unread.length >= 2 ? pick(sameKind) : null) ?? pick(otherKind) ?? pick(sameKind);
   return q ? { ask: q, reason: "One more, in a slightly different form, on your own." } : { proven: true, reason: "" };
 }
 

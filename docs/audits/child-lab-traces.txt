@@ -26,7 +26,7 @@ learning: assumed: the first lesson on the slip's skill repairs it
  14 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,9,9,-48,6 → 89 ✓ [computed] «Work out 9 × 9 − (−48) ÷ 6.» {integer-multiply=independent quadratic-discriminant=exposure}
  15 d0 recovery                           return       gen:disc:-4,-20 → 2 ✓ [computed] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=independent quadratic-discriminant=guided}
  16 d0 recovery                           investigate  gen:disc:10,-19 → 2 ✓ [computed] «How many different real solutions does x² + 10x − 19 = 0 have? (0, 1 o» {integer-multiply=independent quadratic-discriminant=guided}
- 17 d0 recovery                           investigate  gen:disc:-2,-7 → 2 ✓ [computed] «How many different real solutions does x² − 2x − 7 = 0 have? (0, 1 or » {integer-multiply=independent quadratic-discriminant=independent}
+ 17 d0 recovery                           investigate  gen:aodk:0,4,16 → 16 ✓ [computed] «Find the positive value of k for which the quadratic equation 4x² − kx» {integer-multiply=independent quadratic-discriminant=independent}
  18 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {integer-multiply=independent quadratic-discriminant=independent}
     end: terminal (solved_after_help)
 
@@ -373,7 +373,7 @@ learning: assumed: the first lesson on the slip's skill repairs it
  14 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,9,9,-48,6 → 89 ✓ [computed] «Work out 9 × 9 − (−48) ÷ 6.» {integer-multiply=independent integer-add=independent quadratic-discriminant=exposure}
  15 d0 recovery                           return       gen:disc:-4,-20 → 2 ✓ [computed] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=independent integer-add=independent quadratic-discriminant=guided}
  16 d0 recovery                           investigate  gen:disc:10,-19 → 2 ✓ [computed] «How many different real solutions does x² + 10x − 19 = 0 have? (0, 1 o» {integer-multiply=independent integer-add=independent quadratic-discriminant=guided}
- 17 d0 recovery                           investigate  gen:disc:-2,-7 → 2 ✓ [computed] «How many different real solutions does x² − 2x − 7 = 0 have? (0, 1 or » {integer-multiply=independent integer-add=independent quadratic-discriminant=independent}
+ 17 d0 recovery                           investigate  gen:aodk:0,4,16 → 16 ✓ [computed] «Find the positive value of k for which the quadratic equation 4x² − kx» {integer-multiply=independent integer-add=independent quadratic-discriminant=independent}
  18 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {integer-multiply=independent integer-add=independent quadratic-discriminant=independent}
     end: terminal (solved_after_help)
 
@@ -547,18 +547,19 @@ learning: assumed: the first lesson on the slip's skill repairs it
  15 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,9,9,-48,6 → 89 ✓ [computed] «Work out 9 × 9 − (−48) ÷ 6.» {quadratic-discriminant=guided integer-multiply=independent}
  16 d0 recovery                           return       gen:disc:-7,-18 → 2 ✓ [computed] «How many different real solutions does x² − 7x − 18 = 0 have? (0, 1 or» {quadratic-discriminant=guided integer-multiply=independent}
  17 d0 recovery                           investigate  gen:disc:10,-19 → 2 ✓ [computed] «How many different real solutions does x² + 10x − 19 = 0 have? (0, 1 o» {quadratic-discriminant=independent integer-multiply=independent}
- 18 d0 recovery                           investigate  gen:disc:-2,-7 → 2 ✓ [computed] «How many different real solutions does x² − 2x − 7 = 0 have? (0, 1 or » {quadratic-discriminant=independent integer-multiply=independent}
+ 18 d0 recovery                           investigate  gen:aodk:0,4,16 → 16 ✓ [computed] «Find the positive value of k for which the quadratic equation 4x² − kx» {quadratic-discriminant=independent integer-multiply=independent}
  19 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {quadratic-discriminant=independent integer-multiply=independent}
  20 d0 algebra.quadratic-discriminant     verify       gen:disc:-1,4 → 0 ✓ [computed] «How many different real solutions does x² − x + 4 = 0 have? (0, 1 or 2» {quadratic-discriminant=independent integer-multiply=independent}
  21 d0 algebra.quadratic-discriminant     verify       gen:disc:5,10:mc → A ✓ [computed] «How many different real solutions does x² + 5x + 10 = 0 have? Choose o» {quadratic-discriminant=independent integer-multiply=independent}
- 22 d0 algebra.quadratic-discriminant     verify       gen:aodk:0,5,5 → 10 ✓ [computed] «Find the positive value of k for which the quadratic equation 5x² − kx» {quadratic-discriminant=independent integer-multiply=independent}
- 23 d0 algebra.quadratic-discriminant     verify       gen:aodkr:1,1,25 → k ≤ -10 or k ≥ 10 ✓ [computed] «Find all the real values of k for which the equation x² + kx + 25 = 0 » {quadratic-discriminant=independent integer-multiply=independent}
- 24 d0 algebra.quadratic-discriminant     verify       gen:disc:-1,5:mc → A ✓ [computed] «How many different real solutions does x² − x + 5 = 0 have? Choose one» {quadratic-discriminant=transfer integer-multiply=independent}
- 25 d0 algebra.quadratic-discriminant     verify       gen:aodk:2,3,19:w → 361/12 ✓ [computed] «On a small moon, a stone thrown straight up has height h = 19t − kt² m» {quadratic-discriminant=transfer integer-multiply=independent}
- 26 d0 algebra.quadratic-discriminant     verify       gen:disc:-2,-2 → 2 ✓ [computed] «How many different real solutions does x² − 2x − 2 = 0 have? (0, 1 or » {quadratic-discriminant=transfer integer-multiply=independent}
- 27 d0 algebra.quadratic-discriminant     verify       gen:disc:-2,-3:mc → C ✓ [computed] «How many different real solutions does x² − 2x − 3 = 0 have? Choose on» {quadratic-discriminant=transfer integer-multiply=independent}
- 28 d0 algebra.quadratic-discriminant     verify       gen:disc:-10,20 → 2 ✓ [computed] «How many different real solutions does x² − 10x + 20 = 0 have? (0, 1 o» {quadratic-discriminant=transfer integer-multiply=independent}
- 29 d0 algebra.quadratic-discriminant     done           «» {quadratic-discriminant=transfer integer-multiply=independent}
+ 22 d0 algebra.quadratic-discriminant     verify       gen:disc:-2,-7 → 2 ✓ [computed] «How many different real solutions does x² − 2x − 7 = 0 have? (0, 1 or » {quadratic-discriminant=independent integer-multiply=independent}
+ 23 d0 algebra.quadratic-discriminant     verify       gen:aodk:0,5,5 → 10 ✓ [computed] «Find the positive value of k for which the quadratic equation 5x² − kx» {quadratic-discriminant=independent integer-multiply=independent}
+ 24 d0 algebra.quadratic-discriminant     verify       gen:aodkr:1,1,25 → k ≤ -10 or k ≥ 10 ✓ [computed] «Find all the real values of k for which the equation x² + kx + 25 = 0 » {quadratic-discriminant=independent integer-multiply=independent}
+ 25 d0 algebra.quadratic-discriminant     verify       gen:disc:-1,5:mc → A ✓ [computed] «How many different real solutions does x² − x + 5 = 0 have? Choose one» {quadratic-discriminant=transfer integer-multiply=independent}
+ 26 d0 algebra.quadratic-discriminant     verify       gen:aodk:2,3,19:w → 361/12 ✓ [computed] «On a small moon, a stone thrown straight up has height h = 19t − kt² m» {quadratic-discriminant=transfer integer-multiply=independent}
+ 27 d0 algebra.quadratic-discriminant     verify       gen:disc:-2,-2 → 2 ✓ [computed] «How many different real solutions does x² − 2x − 2 = 0 have? (0, 1 or » {quadratic-discriminant=transfer integer-multiply=independent}
+ 28 d0 algebra.quadratic-discriminant     verify       gen:disc:-2,-3:mc → C ✓ [computed] «How many different real solutions does x² − 2x − 3 = 0 have? Choose on» {quadratic-discriminant=transfer integer-multiply=independent}
+ 29 d0 algebra.quadratic-discriminant     verify       gen:disc:-10,20 → 2 ✓ [computed] «How many different real solutions does x² − 10x + 20 = 0 have? (0, 1 o» {quadratic-discriminant=transfer integer-multiply=independent}
+ 30 d0 algebra.quadratic-discriminant     done           «» {quadratic-discriminant=transfer integer-multiply=independent}
     end: terminal (done)
 
 ### S15 Class 2: adding without carrying (47 + 38 = 75) is found and taught
@@ -588,7 +589,7 @@ learning: assumed: the first lesson on the slip's skill repairs it
  14 d0 recovery→number.addition-regroup   check        gen:addr:19,29 → 48 ✓ [computed] «19 + 29 = ?» {addition-regroup=guided}
  15 d0 recovery                           return       gen:addr:47,38 → 85 ✓ [computed] «47 + 38 = ?» {addition-regroup=guided}
  16 d0 recovery                           investigate  gen:addr:36,24 → 60 ✓ [computed] «36 + 24 = ?» {addition-regroup=independent}
- 17 d0 recovery                           investigate  gen:addr:56,35 → 91 ✓ [computed] «56 + 35 = ?» {addition-regroup=independent}
+ 17 d0 recovery                           investigate  gen:aeaddn:1,54,74 → 128 ✓ [computed] «54 + 74 = ?» {addition-regroup=independent}
  18 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {addition-regroup=independent}
     end: terminal (solved_after_help)
 
@@ -639,7 +640,7 @@ learning: assumed: the first lesson on the slip's skill repairs it
   6 d0 recovery→number.subtraction-regroup verify       gen:acsub2:52,48 → 4 ✓ [computed] «52 − 48 = ?» {subtraction-regroup=independent}
   7 d0 recovery                           return       gen:acsub2:52,27 → 25 ✓ [computed] «52 − 27 = ?» {subtraction-regroup=independent}
   8 d0 recovery                           investigate  gen:acsub2:85,57 → 28 ✓ [computed] «85 − 57 = ?» {subtraction-regroup=independent}
-  9 d0 recovery                           investigate  gen:acsub2:55,49 → 6 ✓ [computed] «55 − 49 = ?» {subtraction-regroup=independent}
+  9 d0 recovery                           investigate  gen:acsub3:908,235 → 673 ✓ [computed] «908 − 235 = ?» {subtraction-regroup=independent}
  10 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {subtraction-regroup=independent}
     end: terminal (solved_after_help)
 
@@ -856,7 +857,9 @@ learning: assumed: the first lesson on the slip's skill repairs it
  22 d0 recovery                           investigate  gen:aiint:19,-1,0:mc → C ✓ [computed] «19 + (−1) = ? Choose one.» {integer-multiply=independent factorisation=guided}
  23 d0 recovery                           investigate  gen:aiint:-4,35,1 → -39 ✓ [computed] «(−4) − 35 = ?» {integer-multiply=independent factorisation=independent}
  24 d0 recovery                           return       gen:factor:8,-9 → -9 ✓ [computed] «Factorise: x² − x − 72 = (x + 8)(x + □). What number goes in the box (» {integer-multiply=independent factorisation=independent}
- 25 d0 recovery                           investigate  gen:factor:-4,-1 → -1 ✓ [computed] «Factorise: x² − 5x + 4 = (x − 4)(x + □). What number goes in the box (» {integer-multiply=independent factorisation=independent}
- 26 d0 recovery                           investigate  gen:factor:-6,-4 → -4 ✓ [computed] «Factorise: x² − 10x + 24 = (x − 6)(x + □). What number goes in the box» {integer-multiply=independent factorisation=independent}
- 27 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {integer-multiply=independent factorisation=independent}
+ 25 d0 recovery                           investigate  gen:factor:-4,-3:mc → B ✓ [computed] «Factorise: x² − 7x + 12 = (x − 4)(x + □). Which number goes in the box» {integer-multiply=independent factorisation=independent}
+ 26 d0 recovery                           investigate  gen:ajfsq:0,10,1,1 → ? · [unsupported] «Factorise 100x² − y² using an identity. Write it as (ax + by)(ax − by)» {integer-multiply=independent factorisation=independent}
+ 27 d0 recovery                           investigate  gen:ajfcub:2,3,2,2 → ? · [unsupported] «Use an identity to factorise: 27x³ + 8y³ + 8z³ − 36xyz = (3x + 2y + 2z» {integer-multiply=independent factorisation=independent}
+ 28 d0 recovery                           investigate  gen:factor:-4,-1 → -1 ✓ [computed] «Factorise: x² − 5x + 4 = (x − 4)(x + □). What number goes in the box (» {integer-multiply=independent factorisation=independent}
+ 29 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {integer-multiply=independent factorisation=independent}
     end: terminal (solved_after_help)
