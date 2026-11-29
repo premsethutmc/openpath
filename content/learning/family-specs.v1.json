@@ -2467,7 +2467,7 @@
      }
     ]
    },
-   "fingerprint": "d5f80c31",
+   "fingerprint": "a1023c06",
    "validation": {
     "family": "surd",
     "deterministic": {
@@ -21976,7 +21976,7 @@
      }
     ]
    },
-   "fingerprint": "81108431",
+   "fingerprint": "35e305af",
    "validation": {
     "family": "aerat",
     "deterministic": {
@@ -26714,7 +26714,7 @@
      }
     ]
    },
-   "fingerprint": "413950eb",
+   "fingerprint": "b7912571",
    "validation": {
     "family": "agpfrac",
     "deterministic": {
@@ -26966,7 +26966,7 @@
      }
     ]
    },
-   "fingerprint": "d72d35b3",
+   "fingerprint": "17eee59e",
    "validation": {
     "family": "agediv",
     "deterministic": {
@@ -27046,7 +27046,7 @@
      }
     ]
    },
-   "fingerprint": "1e53463b",
+   "fingerprint": "bd9209ab",
    "validation": {
     "family": "agfta",
     "deterministic": {
@@ -27210,7 +27210,7 @@
      }
     ]
    },
-   "fingerprint": "3af0c614",
+   "fingerprint": "74c72d3c",
    "validation": {
     "family": "agtree",
     "deterministic": {
@@ -27816,7 +27816,7 @@
      }
     ]
    },
-   "fingerprint": "fcf66d66",
+   "fingerprint": "a2314e06",
    "validation": {
     "family": "ahthink",
     "deterministic": {
@@ -27957,7 +27957,8 @@
    "explanations": [
     "one-jump-too-many (procedural): t₁ = 20 was used as the fixed part. To reach tₙ from t₁ there are n − 1 jumps of −1, not n.",
     "step-added-to-n (conceptual): The rule was copied with n in place of tₙ. Each step adds −1, so n steps add −1 × n.",
-    "swapped (procedural): The first term and the step were swapped. The number multiplying n is the step (what is added each time)."
+    "swapped (procedural): The first term and the step were swapped. The number multiplying n is the step (what is added each time).",
+    "subtract-negative (prerequisite): Taking away a negative number was done as taking away a positive one: 20 − (−1) = 20 + 1 = 21, not 19."
    ],
    "teach": {
     "idea": "Adding d each time means tₙ is the first term plus (n − 1) steps of d: tₙ = t₁ + (n − 1)d.",
@@ -27974,7 +27975,7 @@
      }
     ]
    },
-   "fingerprint": "237e96eb",
+   "fingerprint": "aebc0268",
    "validation": {
     "family": "ahnth",
     "deterministic": {
@@ -28304,7 +28305,7 @@
      }
     ]
    },
-   "fingerprint": "b5786ee6",
+   "fingerprint": "34daeffe",
    "validation": {
     "family": "ahfrac",
     "deterministic": {
@@ -29318,7 +29319,7 @@
      }
     ]
    },
-   "fingerprint": "323d8ca5",
+   "fingerprint": "1407189e",
    "validation": {
     "family": "ahparx",
     "deterministic": {
@@ -29408,7 +29409,7 @@
      }
     ]
    },
-   "fingerprint": "9efe5c3c",
+   "fingerprint": "6b1cdae0",
    "validation": {
     "family": "ahpyth",
     "deterministic": {
@@ -29501,7 +29502,7 @@
      }
     ]
    },
-   "fingerprint": "da6d4820",
+   "fingerprint": "80bbe0e3",
    "validation": {
     "family": "ahtile",
     "deterministic": {
@@ -29943,7 +29944,7 @@
      }
     ]
    },
-   "fingerprint": "ca5163a0",
+   "fingerprint": "4810eb8d",
    "validation": {
     "family": "ahidn",
     "deterministic": {
@@ -30131,7 +30132,7 @@
      }
     ]
    },
-   "fingerprint": "b551e03d",
+   "fingerprint": "543e2b27",
    "validation": {
     "family": "ahconv",
     "deterministic": {
@@ -30465,7 +30466,7 @@
      }
     ]
    },
-   "fingerprint": "4a8ba6c3",
+   "fingerprint": "2f51fca9",
    "validation": {
     "family": "ahcomp",
     "deterministic": {
@@ -30655,7 +30656,7 @@
      }
     ]
    },
-   "fingerprint": "df11c823",
+   "fingerprint": "161625d3",
    "validation": {
     "family": "ahmap",
     "deterministic": {
@@ -30714,6 +30715,7 @@
    "explanations": [
     "start-at-zero (procedural): The terms were started at n = 0. The first term is t₁: put n = 1, 2, 3.",
     "added-b-only (procedural): a and n were added instead of multiplied: 9n means 9 × n.",
+    "sign-rule (prerequisite): A negative and a positive number gave a positive answer: −2 × 2 is −4, not 4. Different signs give a negative answer; the same signs give a positive one.",
     "b-as-t1 (procedural): The constant 9 was taken as the first term. t₁ = 9 × 1 + 9 = 18.",
     "b-as-d (conceptual): The constant was taken as the step. The step d is the number multiplying n (9): each term is 9 more than the one before.",
     "t1-times-r (procedural): t₁ was taken as 9 × 5. For n = 1 the power is 5⁰ = 1, so t₁ = 9.",
@@ -30743,7 +30745,7 @@
      }
     ]
    },
-   "fingerprint": "40a3ea69",
+   "fingerprint": "ea656639",
    "validation": {
     "family": "ahexp",
     "deterministic": {
@@ -30915,7 +30917,7 @@
      }
     ]
    },
-   "fingerprint": "c1b2e3a1",
+   "fingerprint": "396807c5",
    "validation": {
     "family": "ahpsq",
     "deterministic": {
@@ -32375,7 +32377,7 @@
      }
     ]
    },
-   "fingerprint": "819482be",
+   "fingerprint": "ecf80fe9",
    "validation": {
     "family": "aisector",
     "deterministic": {
@@ -32446,7 +32448,7 @@
      }
     ]
    },
-   "fingerprint": "147eb875",
+   "fingerprint": "6ef3f0f7",
    "validation": {
     "family": "airing",
     "deterministic": {
@@ -33554,7 +33556,7 @@
      }
     ]
    },
-   "fingerprint": "2b8aee7e",
+   "fingerprint": "b75342dd",
    "validation": {
     "family": "aifdiv",
     "deterministic": {
@@ -33792,7 +33794,7 @@
      }
     ]
    },
-   "fingerprint": "23287ef8",
+   "fingerprint": "447aa19c",
    "validation": {
     "family": "aiwdiv",
     "deterministic": {
@@ -33885,7 +33887,7 @@
      }
     ]
    },
-   "fingerprint": "5666bbf7",
+   "fingerprint": "df985cef",
    "validation": {
     "family": "aifword",
     "deterministic": {
@@ -34255,7 +34257,7 @@
      }
     ]
    },
-   "fingerprint": "a2bab0f7",
+   "fingerprint": "c6b48c6a",
    "validation": {
     "family": "aisplit",
     "deterministic": {
@@ -34521,7 +34523,7 @@
      }
     ]
    },
-   "fingerprint": "f97bb81a",
+   "fingerprint": "6480f618",
    "validation": {
     "family": "aiwiper",
     "deterministic": {
@@ -34613,7 +34615,7 @@
      }
     ]
    },
-   "fingerprint": "c53f65fc",
+   "fingerprint": "4b33ca8d",
    "validation": {
     "family": "aihollow",
     "deterministic": {
@@ -35231,7 +35233,7 @@
      }
     ]
    },
-   "fingerprint": "a06166e8",
+   "fingerprint": "1a35ef14",
    "validation": {
     "family": "ajrat",
     "deterministic": {
@@ -35539,7 +35541,7 @@
      }
     ]
    },
-   "fingerprint": "1d274499",
+   "fingerprint": "74e003ca",
    "validation": {
     "family": "ajwork",
     "deterministic": {
@@ -36330,7 +36332,7 @@
      }
     ]
    },
-   "fingerprint": "3c175863",
+   "fingerprint": "5760b84d",
    "validation": {
     "family": "ajrq",
     "deterministic": {
@@ -37514,7 +37516,7 @@
      }
     ]
    },
-   "fingerprint": "5d092338",
+   "fingerprint": "384b210e",
    "validation": {
     "family": "ajrcmp",
     "deterministic": {
@@ -37818,7 +37820,7 @@
      }
     ]
    },
-   "fingerprint": "f1bf718b",
+   "fingerprint": "f939ac4f",
    "validation": {
     "family": "ajrstd",
     "deterministic": {
@@ -37897,7 +37899,7 @@
      }
     ]
    },
-   "fingerprint": "02e8e4e5",
+   "fingerprint": "7c1f9737",
    "validation": {
     "family": "ajrcq",
     "deterministic": {
@@ -37983,7 +37985,7 @@
      }
     ]
    },
-   "fingerprint": "7b81aea1",
+   "fingerprint": "cad6d639",
    "validation": {
     "family": "ajrline",
     "deterministic": {
@@ -38144,7 +38146,7 @@
      }
     ]
    },
-   "fingerprint": "bd8ebfe5",
+   "fingerprint": "876f761c",
    "validation": {
     "family": "ajfsq",
     "deterministic": {
@@ -38386,7 +38388,7 @@
      }
     ]
    },
-   "fingerprint": "36aaa9b0",
+   "fingerprint": "ea9e40c3",
    "validation": {
     "family": "ajfspl",
     "deterministic": {
@@ -38546,7 +38548,7 @@
      }
     ]
    },
-   "fingerprint": "98459620",
+   "fingerprint": "8bfd6b12",
    "validation": {
     "family": "ajzchk",
     "deterministic": {
@@ -38835,7 +38837,7 @@
      }
     ]
    },
-   "fingerprint": "10fc7e35",
+   "fingerprint": "2f79debb",
    "validation": {
     "family": "aksqe",
     "deterministic": {
@@ -38903,7 +38905,7 @@
      }
     ]
    },
-   "fingerprint": "e9277130",
+   "fingerprint": "6097762c",
    "validation": {
     "family": "aksqb",
     "deterministic": {
@@ -39588,7 +39590,7 @@
      }
     ]
    },
-   "fingerprint": "9d4f6095",
+   "fingerprint": "70248e1b",
    "validation": {
     "family": "akodd",
     "deterministic": {
@@ -40129,7 +40131,7 @@
      }
     ]
    },
-   "fingerprint": "e41430ee",
+   "fingerprint": "b6c57ded",
    "validation": {
     "family": "akthink",
     "deterministic": {
@@ -40556,7 +40558,7 @@
      }
     ]
    },
-   "fingerprint": "af43d4e5",
+   "fingerprint": "d58a969d",
    "validation": {
     "family": "akfmean",
     "deterministic": {
@@ -41825,7 +41827,8 @@
    "explanations": [
     "b-times-first-only (procedural): 6 was multiplied by the first term of the second bracket only; every term of the first bracket multiplies every term of the second.",
     "drop-minus (procedural): The minus sign of −1 was lost when multiplying; −1 × −5 must carry the sign.",
-    "power-not-added (conceptual): x × x² was written as x² (and x × x as x); when you multiply, the powers add: x × x² = x³."
+    "power-not-added (conceptual): x × x² was written as x² (and x × x as x); when you multiply, the powers add: x × x² = x³.",
+    "sign-rule (prerequisite): A positive and a negative number gave a positive answer: 4 × (−2) is −8, not 8. Different signs give a negative answer; the same signs give a positive one."
    ],
    "teach": {
     "idea": "Multiplication distributes over addition: each term of the first bracket multiplies every term of the second, and when powers of x are multiplied their indices add.",
@@ -41842,7 +41845,7 @@
      }
     ]
    },
-   "fingerprint": "f8797029",
+   "fingerprint": "0ddcf4bd",
    "validation": {
     "family": "alpmul",
     "deterministic": {
@@ -41909,7 +41912,8 @@
    "explanations": [
     "sign-of-r (procedural): The number −4 was used in the division; dividing by x − 4 uses 4 (the value that makes x − 4 zero).",
     "remainder-in-quotient (conceptual): The last number of the bottom row is the remainder, not part of the quotient; the quotient has one power less than p(x).",
-    "no-placeholder (procedural): A missing power of x was skipped; write 0 for it so each column keeps its own power."
+    "no-placeholder (procedural): A missing power of x was skipped; write 0 for it so each column keeps its own power.",
+    "sign-rule (prerequisite): A positive and a negative number gave a positive answer: 4 × (−2) is −8, not 8. Different signs give a negative answer; the same signs give a positive one."
    ],
    "teach": {
     "idea": "Dividing by x − r leaves p(x) = (x − r) × quotient + remainder; synthetic division finds the quotient's coefficients one at a time.",
@@ -41926,7 +41930,7 @@
      }
     ]
    },
-   "fingerprint": "6d7c6b76",
+   "fingerprint": "fcd0f27f",
    "validation": {
     "family": "alpdiv",
     "deterministic": {
@@ -42011,7 +42015,7 @@
      }
     ]
    },
-   "fingerprint": "eaab3a22",
+   "fingerprint": "78d91f38",
    "validation": {
     "family": "alrem",
     "deterministic": {
@@ -42169,7 +42173,7 @@
      }
     ]
    },
-   "fingerprint": "698e21f5",
+   "fingerprint": "dfa1b2fe",
    "validation": {
     "family": "alcub",
     "deterministic": {
@@ -42476,7 +42480,7 @@
      }
     ]
    },
-   "fingerprint": "96e26ff8",
+   "fingerprint": "eb255be0",
    "validation": {
     "family": "allcm",
     "deterministic": {
@@ -42551,7 +42555,7 @@
      }
     ]
    },
-   "fingerprint": "37d1d000",
+   "fingerprint": "f76e3e86",
    "validation": {
     "family": "alratl",
     "deterministic": {
@@ -42627,7 +42631,7 @@
      }
     ]
    },
-   "fingerprint": "21a47b1d",
+   "fingerprint": "4ae10148",
    "validation": {
     "family": "alratx",
     "deterministic": {
@@ -42773,7 +42777,8 @@
    "explanations": [
     "order (conceptual): g(f(x)) was found; (f ∘ g)(x) = f(g(x)) puts g(x) into f.",
     "constants-added (procedural): Only the x term was multiplied by 5; the whole of g(x), including −4, is multiplied.",
-    "product (conceptual): f(x) and g(x) were multiplied; composition substitutes one into the other."
+    "product (conceptual): f(x) and g(x) were multiplied; composition substitutes one into the other.",
+    "sign-rule (prerequisite): A positive and a negative number gave a positive answer: 5 × (−4) is −20, not 20. Different signs give a negative answer; the same signs give a positive one."
    ],
    "teach": {
     "idea": "f(g(x)) means: wherever f has x, put the whole of g(x) in its place.",
@@ -42790,7 +42795,7 @@
      }
     ]
    },
-   "fingerprint": "1c951f2b",
+   "fingerprint": "a7003eae",
    "validation": {
     "family": "alcompx",
     "deterministic": {
@@ -42966,7 +42971,7 @@
      }
     ]
    },
-   "fingerprint": "0fda3ad1",
+   "fingerprint": "09aa89d4",
    "validation": {
     "family": "alsysw",
     "deterministic": {
@@ -43209,7 +43214,7 @@
      }
     ]
    },
-   "fingerprint": "1b2e4712",
+   "fingerprint": "b7bf8e2c",
    "validation": {
     "family": "alpsq",
     "deterministic": {
@@ -43748,7 +43753,7 @@
      }
     ]
    },
-   "fingerprint": "75162e41",
+   "fingerprint": "dcda901f",
    "validation": {
     "family": "aldist",
     "deterministic": {
@@ -44337,7 +44342,7 @@
      }
     ]
    },
-   "fingerprint": "d42ca7d9",
+   "fingerprint": "7b45b7ff",
    "validation": {
     "family": "alchord",
     "deterministic": {
@@ -44617,7 +44622,8 @@
    ],
    "explanations": [
     "sign-dropped (procedural): A minus sign inside the second bracket was lost while adding; keep each coefficient's own sign.",
-    "sign-first-term-only (procedural): Only the first term of the second bracket changed sign; the minus in front of the bracket changes the sign of every term inside."
+    "sign-first-term-only (procedural): Only the first term of the second bracket changed sign; the minus in front of the bracket changes the sign of every term inside.",
+    "subtract-negative (prerequisite): Taking away a negative number was done as taking away a positive one: −6 − (−9) = −6 + 9 = 3, not −15."
    ],
    "teach": {
     "idea": "Only like terms (the same power of x) can be added; subtracting a polynomial adds its negative, so every sign inside the bracket changes.",
@@ -44634,7 +44640,7 @@
      }
     ]
    },
-   "fingerprint": "408c1523",
+   "fingerprint": "abf076b3",
    "validation": {
     "family": "aladd",
     "deterministic": {
@@ -44794,7 +44800,7 @@
      }
     ]
    },
-   "fingerprint": "8b838339",
+   "fingerprint": "264b62b9",
    "validation": {
     "family": "almono",
     "deterministic": {
@@ -44867,6 +44873,8 @@
    "explanations": [
     "not-divided-by-a (procedural): Synthetic division was done with x = −5/3, but the bottom row was not divided by 3; that row is 3 times the quotient.",
     "root-sign (procedural): x = 5/3 was used in the synthetic division; the divisor 3x + 5 is zero at x = −5/3.",
+    "sign-rule (prerequisite): A positive and a negative number gave a positive answer: 5 × (−4) is −20, not 20. Different signs give a negative answer; the same signs give a positive one.",
+    "subtract-negative (prerequisite): Taking away a negative number was done as taking away a positive one: −20 − (−20) = −20 + 20 = 0, not −40.",
     "added-not-subtracted (procedural): Each line was added instead of subtracted during the long division; after multiplying the divisor by the quotient term, change its signs and add."
    ],
    "teach": {
@@ -44893,7 +44901,7 @@
      }
     ]
    },
-   "fingerprint": "e91557b2",
+   "fingerprint": "d227a22c",
    "validation": {
     "family": "alldiv",
     "deterministic": {
@@ -44977,7 +44985,7 @@
      }
     ]
    },
-   "fingerprint": "b7137216",
+   "fingerprint": "cfb1e8fb",
    "validation": {
     "family": "alsplit",
     "deterministic": {
@@ -45060,7 +45068,7 @@
      }
     ]
    },
-   "fingerprint": "a3f3be7e",
+   "fingerprint": "c0a5e6ba",
    "validation": {
     "family": "algcd3",
     "deterministic": {
@@ -45139,7 +45147,7 @@
      }
     ]
    },
-   "fingerprint": "c6e4b1d9",
+   "fingerprint": "188760df",
    "validation": {
     "family": "alglp",
     "deterministic": {
@@ -45207,6 +45215,7 @@
     "zero-for-number (procedural): The zeros were written instead of the numbers in the brackets: x + 6 has p = 6, not −6.",
     "inverted-first (procedural): The first fraction was turned upside down instead of the second; dividing by a fraction multiplies by the second one inverted.",
     "cross-swapped (procedural): Each numerator was multiplied by its own denominator's number; 3/(x + 4) becomes 3(x + 5) over the common denominator — it is multiplied by the OTHER bracket.",
+    "sign-rule (prerequisite): A positive and a negative number gave a positive answer: 4 × (−3) is −12, not 12. Different signs give a negative answer; the same signs give a positive one.",
     "minus-not-distributed (procedural): The minus sign was applied to 6x only; −6(x + 4) = −6x − 24."
    ],
    "teach": {
@@ -45224,7 +45233,7 @@
      }
     ]
    },
-   "fingerprint": "1f38aba3",
+   "fingerprint": "ff7de8cb",
    "validation": {
     "family": "alrop",
     "deterministic": {
@@ -45739,7 +45748,7 @@
      }
     ]
    },
-   "fingerprint": "38b8eaa8",
+   "fingerprint": "4da413fe",
    "validation": {
     "family": "alkcase",
     "deterministic": {
@@ -45993,7 +46002,7 @@
      }
     ]
    },
-   "fingerprint": "3cb9c1db",
+   "fingerprint": "bc15abf1",
    "validation": {
     "family": "alsump",
     "deterministic": {
@@ -46728,7 +46737,7 @@
      }
     ]
    },
-   "fingerprint": "a40cd7aa",
+   "fingerprint": "df3baa71",
    "validation": {
     "family": "amshell",
     "deterministic": {
@@ -46804,7 +46813,7 @@
      }
     ]
    },
-   "fingerprint": "fd36d7d4",
+   "fingerprint": "06873f20",
    "validation": {
     "family": "amheron",
     "deterministic": {
@@ -46871,7 +46880,7 @@
      }
     ]
    },
-   "fingerprint": "d7f079b8",
+   "fingerprint": "ffc92b40",
    "validation": {
     "family": "amherq",
     "deterministic": {
@@ -46951,7 +46960,7 @@
      }
     ]
    },
-   "fingerprint": "d5b9c985",
+   "fingerprint": "b60745ca",
    "validation": {
     "family": "ambrahma",
     "deterministic": {
@@ -47036,7 +47045,7 @@
      }
     ]
    },
-   "fingerprint": "705cdb2a",
+   "fingerprint": "6de4e73a",
    "validation": {
     "family": "ampyrs",
     "deterministic": {
@@ -47116,7 +47125,7 @@
      }
     ]
    },
-   "fingerprint": "11171506",
+   "fingerprint": "b96904e8",
    "validation": {
     "family": "ampyrv",
     "deterministic": {
@@ -47368,7 +47377,7 @@
      }
     ]
    },
-   "fingerprint": "85c70bdd",
+   "fingerprint": "3d62080f",
    "validation": {
     "family": "amrecast",
     "deterministic": {
@@ -47616,7 +47625,7 @@
      }
     ]
    },
-   "fingerprint": "0b395227",
+   "fingerprint": "62f861ed",
    "validation": {
     "family": "amclock",
     "deterministic": {
@@ -48256,7 +48265,7 @@
      }
     ]
    },
-   "fingerprint": "76f15972",
+   "fingerprint": "582a25db",
    "validation": {
     "family": "amsarea",
     "deterministic": {
@@ -48410,7 +48419,7 @@
      }
     ]
    },
-   "fingerprint": "5b00cf06",
+   "fingerprint": "4771eb10",
    "validation": {
     "family": "amtang",
     "deterministic": {
@@ -48574,7 +48583,7 @@
      }
     ]
    },
-   "fingerprint": "4c394b65",
+   "fingerprint": "d74855bd",
    "validation": {
     "family": "amceva",
     "deterministic": {
@@ -48735,7 +48744,7 @@
      }
     ]
    },
-   "fingerprint": "38c28e89",
+   "fingerprint": "f101cadf",
    "validation": {
     "family": "ampgx",
     "deterministic": {
@@ -49208,7 +49217,7 @@
      }
     ]
    },
-   "fingerprint": "7a9001c7",
+   "fingerprint": "9f97be9b",
    "validation": {
     "family": "amnline",
     "deterministic": {
@@ -49438,7 +49447,7 @@
      }
     ]
    },
-   "fingerprint": "e5f0b008",
+   "fingerprint": "3d70f730",
    "validation": {
     "family": "amrop",
     "deterministic": {
@@ -49526,7 +49535,7 @@
      }
     ]
    },
-   "fingerprint": "22de729a",
+   "fingerprint": "0fc45fc3",
    "validation": {
     "family": "amcube",
     "deterministic": {
@@ -49609,7 +49618,7 @@
      }
     ]
    },
-   "fingerprint": "77fbfcb2",
+   "fingerprint": "2914f74a",
    "validation": {
     "family": "ammodel",
     "deterministic": {
@@ -49693,7 +49702,7 @@
      }
     ]
    },
-   "fingerprint": "8728ec4f",
+   "fingerprint": "715df9f8",
    "validation": {
     "family": "amcshape",
     "deterministic": {
@@ -49769,7 +49778,7 @@
      }
     ]
    },
-   "fingerprint": "59a8a5e3",
+   "fingerprint": "b5d19f82",
    "validation": {
     "family": "ammidc",
     "deterministic": {
@@ -49850,7 +49859,7 @@
      }
     ]
    },
-   "fingerprint": "9f6034e3",
+   "fingerprint": "67f7f86e",
    "validation": {
     "family": "ampyrp",
     "deterministic": {
@@ -49928,7 +49937,7 @@
      }
     ]
    },
-   "fingerprint": "7e0aea00",
+   "fingerprint": "78ee8cdc",
    "validation": {
     "family": "amsimc",
     "deterministic": {
@@ -50488,7 +50497,7 @@
      }
     ]
    },
-   "fingerprint": "eb2e3958",
+   "fingerprint": "6902ac66",
    "validation": {
     "family": "anmod",
     "deterministic": {
@@ -51799,7 +51808,7 @@
      }
     ]
    },
-   "fingerprint": "d7023048",
+   "fingerprint": "b3e9f89a",
    "validation": {
     "family": "anstack",
     "deterministic": {
@@ -52036,7 +52045,7 @@
      }
     ]
    },
-   "fingerprint": "3cb4df97",
+   "fingerprint": "fab9762c",
    "validation": {
     "family": "anaddv",
     "deterministic": {
@@ -52365,7 +52374,7 @@
      }
     ]
    },
-   "fingerprint": "57c7e633",
+   "fingerprint": "da028b54",
    "validation": {
     "family": "anheight",
     "deterministic": {
@@ -52848,7 +52857,7 @@
      }
     ]
    },
-   "fingerprint": "e71721d0",
+   "fingerprint": "7bba1542",
    "validation": {
     "family": "ancompa",
     "deterministic": {
@@ -53007,7 +53016,7 @@
      }
     ]
    },
-   "fingerprint": "278ebc4a",
+   "fingerprint": "b12836ca",
    "validation": {
     "family": "angstep",
     "deterministic": {
@@ -53083,7 +53092,7 @@
      }
     ]
    },
-   "fingerprint": "d753bb61",
+   "fingerprint": "ad9a042b",
    "validation": {
     "family": "anfmed",
     "deterministic": {
@@ -53556,7 +53565,7 @@
      }
     ]
    },
-   "fingerprint": "4f4638d5",
+   "fingerprint": "3db21315",
    "validation": {
     "family": "anncr",
     "deterministic": {
@@ -58252,7 +58261,7 @@
      }
     ]
    },
-   "fingerprint": "c77785d3",
+   "fingerprint": "147dce43",
    "validation": {
     "family": "aodk",
     "deterministic": {
@@ -58338,7 +58347,7 @@
      }
     ]
    },
-   "fingerprint": "492e1910",
+   "fingerprint": "cfa2ba20",
    "validation": {
     "family": "aodkr",
     "deterministic": {
@@ -61846,7 +61855,7 @@
      }
     ]
    },
-   "fingerprint": "1d436557",
+   "fingerprint": "43f8a815",
    "validation": {
     "family": "apmcon",
     "deterministic": {
@@ -62008,7 +62017,7 @@
      }
     ]
    },
-   "fingerprint": "7f2b85c1",
+   "fingerprint": "cca66a31",
    "validation": {
     "family": "apmeq",
     "deterministic": {
@@ -79757,7 +79766,7 @@
      }
     ]
    },
-   "fingerprint": "0809d106",
+   "fingerprint": "23742b62",
    "validation": {
     "family": "auapk",
     "deterministic": {
@@ -79939,7 +79948,7 @@
      }
     ]
    },
-   "fingerprint": "b36215ae",
+   "fingerprint": "51e49d2a",
    "validation": {
     "family": "auapc",
     "deterministic": {
@@ -80296,7 +80305,7 @@
      }
     ]
    },
-   "fingerprint": "c6f89e2a",
+   "fingerprint": "7a8f90fc",
    "validation": {
     "family": "auqsplit",
     "deterministic": {
@@ -80436,7 +80445,8 @@
    "explanations": [
     "square-added (procedural): h² was added to c instead of taken away; (x + h)² already contains + h², so it must be removed again.",
     "not-halved (recall): h was taken as the whole coefficient 10; (x + h)² = x² + 2hx + h², so h is half of it.",
-    "sign-of-h (procedural): The sign of h was changed; with + 10x the bracket is (x + 5)."
+    "sign-of-h (procedural): The sign of h was changed; with + 10x the bracket is (x + 5).",
+    "sign-rule (prerequisite): A positive and a negative number gave a positive answer: 4 × (−2) is −8, not 8. Different signs give a negative answer; the same signs give a positive one."
    ],
    "teach": {
     "idea": "(x + h)² = x² + 2hx + h². Choosing h = b/2 makes the x terms agree; the h² that comes with it is then corrected by k = c − h².",
@@ -80462,7 +80472,7 @@
      }
     ]
    },
-   "fingerprint": "612216d6",
+   "fingerprint": "ccf71667",
    "validation": {
     "family": "auqcs",
     "deterministic": {
@@ -80647,7 +80657,7 @@
      }
     ]
    },
-   "fingerprint": "d445cd8d",
+   "fingerprint": "3bbbeae0",
    "validation": {
     "family": "ausec",
     "deterministic": {
@@ -85835,7 +85845,7 @@
      }
     ]
    },
-   "fingerprint": "89f51002",
+   "fingerprint": "68c56919",
    "validation": {
     "family": "avpmiss",
     "deterministic": {
@@ -86092,7 +86102,7 @@
      }
     ]
    },
-   "fingerprint": "3e84e185",
+   "fingerprint": "1090dffa",
    "validation": {
     "family": "avfmed",
     "deterministic": {
@@ -88514,7 +88524,7 @@
      }
     ]
    },
-   "fingerprint": "5287a1ea",
+   "fingerprint": "5ecf204a",
    "validation": {
     "family": "aqgst",
     "deterministic": {
@@ -88595,7 +88605,7 @@
      }
     ]
    },
-   "fingerprint": "6c2acbc9",
+   "fingerprint": "ffe10e45",
    "validation": {
     "family": "aqrd",
     "deterministic": {
@@ -88761,7 +88771,7 @@
      }
     ]
    },
-   "fingerprint": "95f361d9",
+   "fingerprint": "11e3b87f",
    "validation": {
     "family": "aqogive",
     "deterministic": {

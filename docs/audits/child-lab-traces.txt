@@ -535,7 +535,7 @@ learning: assumed: the first lesson on the slip's skill repairs it
   8 d0 recovery                           return       gen:apmmul:-3,-3,1,-2,4,-1,5,0 → [[-27, 3], [-6, -1]] ✓ [computed] «A = [[−3, −3], [1, −2]] and B = [[4, −1], [5, 0]]. Find AB, written as» {integer-multiply=independent matrices=guided}
   9 d0 recovery                           investigate  gen:apmmul:-3,0,-1,-1,-1,-2,4,-2 → [[3, 6], [-3, 4]] ✓ [computed] «A = [[−3, 0], [−1, −1]] and B = [[−1, −2], [4, −2]]. Find AB, written » {integer-multiply=independent matrices=guided}
  10 d0 recovery                           investigate  gen:apmlin:3,0,-2,1,3,-3,5,-3,4,2 → ? · [unsupported] «A = [[5, −3], [4, 2]] and B = [[−1, 0], [13, −7]]. Find the matrix X s» {integer-multiply=independent matrices=guided}
- 11 d0 recovery                           investigate  gen:apmlin:2,1,3,-3,2,-3,-6,0,4,4 → ? · [unsupported] «A = [[−6, 0], [4, 4]] and B = [[12, −6], [0, −10]]. Find the matrix X » {integer-multiply=independent matrices=guided}
+ 11 d0 recovery                           investigate  gen:apmeq:2,0,-3,-3 → ? · [unsupported] «If [[x + 3, 2y], [z − 4, 7]] = [[3, −6], [−7, 7]], find x, y and z. Wr» {integer-multiply=independent matrices=guided}
  12 d0 recovery                           investigate  gen:apmmul:5,-2,2,5,0,-3,0,1:mc → C ✓ [computed] «A = [[5, −2], [2, 5]] and B = [[0, −3], [0, 1]]. Find AB, written as [» {integer-multiply=independent matrices=guided}
  13 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {integer-multiply=independent matrices=guided}
     end: terminal (solved_after_help)
@@ -933,8 +933,8 @@ learning: assumed: the first lesson on the slip's skill repairs it
  34 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,9,9,-48,6 → 89 ✓ [computed] «Work out 9 × 9 − (−48) ÷ 6.» {integer-multiply=independent factorisation=guided}
  35 d0 recovery                           return       gen:factor:8,-9 → -9 ✓ [computed] «Factorise: x² − x − 72 = (x + 8)(x + □). What number goes in the box (» {integer-multiply=independent factorisation=guided}
  36 d0 recovery                           investigate  gen:factor:-4,-3:mc → B ✓ [computed] «Factorise: x² − 7x + 12 = (x − 4)(x + □). Which number goes in the box» {integer-multiply=independent factorisation=guided}
- 37 d0 recovery                           investigate  gen:ajfsq:0,10,1,1 → (10, 1) ✓ [computed] «Factorise 100x² − y² using an identity. Write it as (ax + by)(ax − by)» {integer-multiply=independent factorisation=guided}
- 38 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {integer-multiply=independent factorisation=guided}
+ 37 d0 recovery                           investigate  gen:ajfspl:1,-7,3,4:mc → C ✓ [computed] «Factorise 3x² − 17x − 28 by splitting the middle term. Write it as (x » {integer-multiply=independent factorisation=independent}
+ 38 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {integer-multiply=independent factorisation=independent}
     end: terminal (solved_after_help)
 
 ### S22 Class 5: adding tops and bottoms (1/2 + 1/3 = 2/5) is found and taught

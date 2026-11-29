@@ -3,8 +3,20 @@
  * money, factors and multiples, HCF and LCM, mixed numbers, order of operations, percentages as hundredths, primes,
  * and testing a claim with a counterexample. Written by OpenPath; CC0.
  */
-import type { Bug, Def, Value, Visual } from "../family-kit";
+import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { gcd, MT } from "../family-kit";
+import { arithmeticTag, IA, IM } from "../step-check";
+
+/**
+ * arith-ops@1: one operation as its own step, two numbers in and one number out, so recovery can see it. A whole-number
+ * fact is tagged with its arithmetic skill (a times-table fact, multi-digit multiplication, long division: operationTagged
+ * moves it between these by its numbers); anything else (decimals, signed numbers) stays a step of `own`.
+ */
+const op2 = (id: string, op: "multiply" | "divide" | "add" | "subtract", own: string, a: number, b: number, v: number): Step => {
+  const s: Step = { id, op, competency: own, inputs: [a, b], value: v };
+  const t = arithmeticTag(s);
+  return t && t !== IM && t !== IA ? { ...s, competency: t } : s;
+};
 const primesOf = (n: number) => { const out: number[] = []; for (let p = 2; n > 1; p++) while (n % p === 0) { out.push(p); n /= p; } return out; };
 import { evaluate, parse } from "../answer-types";
 
@@ -1529,6 +1541,14 @@ const ftaExp = (e: number) => {
   return { a: xs.slice(0, 4), b: xs.slice(4) };
 };
 const fromExp = (ex: number[]) => ex.reduce((v, k, i) => v * PR3[i] ** k, 1);
+/** arith-ops@1: the primes multiplied one at a time (2 × 2 = 4, 4 × 3 = 12, …), each product its own step. */
+const ftaProducts = (ex: number[]): Step[] => {
+  const ps = ex.flatMap((k, i) => Array.from({ length: k }, () => PR3[i]));
+  const out: Step[] = [];
+  let v = ps[0] ?? 1;
+  ps.slice(1).forEach((p, i) => { out.push(op2(`times${i + 1}`, "multiply", EUC, v, p, v * p)); v *= p; });
+  return out;
+};
 const ftaText = (ex: number[]) =>
   ex
     // repeated products (2 × 2 × 5), not index notation: Grade 7 learners may not have met exponents yet
@@ -2132,7 +2152,7 @@ B07.push(
       const places = mode === 0 ? (String((100 * n) / d).split(".")[1] ?? "").length : String(n / d).split(".")[1].length;
       const den = mode === 0 ? 100 * 10 ** places : 10 ** places;
       const num = Math.round((n / d) * den);
-      return { steps: [{ id: "over", op: "rewrite", competency: mode === 0 ? PERC : DTEN, inputs: [shown], value: `${num}/${den}` }, { id: "simplify", op: "simplify", competency: "MATH.number.equivalent-fractions", inputs: [num, den, gcd(num, den)], value: mixedOf(n, d) }], answer: mixedOf(n, d) };
+      return { steps: [{ id: "over", op: "rewrite", competency: mode === 0 ? PERC : DTEN, inputs: [shown], value: `${num}/${den}` }, ...(gcd(num, den) > 1 ? [{ id: "hcf", op: "hcf", competency: "MATH.number.equivalent-fractions", inputs: [num, den], value: gcd(num, den) }, op2("top", "divide", "MATH.number.equivalent-fractions", num, gcd(num, den), num / gcd(num, den)), op2("bottom", "divide", "MATH.number.equivalent-fractions", den, gcd(num, den), den / gcd(num, den))] : []), { id: "simplify", op: "simplify", competency: "MATH.number.equivalent-fractions", inputs: [num, den, gcd(num, den)], value: mixedOf(n, d) }], answer: mixedOf(n, d) };
     },
     // independent: the fraction must be in simplest form, and dividing it out (long division) must give the number shown
     validate: ([mode, n, d], v) => {
@@ -2161,8 +2181,12 @@ B07.push(
     variants: () => [],
     stepWhy: (st) => (st.id === "over"
         ? ["Percent means out of 100, so a percent is a fraction with 100 on the bottom."]
-        : ["Dividing top and bottom by a common factor keeps the value, and writes the fraction in its simplest form."]),
-    explain: (st) => (st.id === "over" ? `${st.inputs[0]} = ${st.value}` : `Divide the top and bottom by ${st.inputs[2]}: ${st.value}`),
+        : st.id === "hcf"
+          ? ["The largest number that divides both the top and the bottom is their HCF; dividing by it simplifies in one go."]
+          : st.id === "top" || st.id === "bottom"
+            ? ["Divide the top and the bottom by the same number, so the fraction keeps its value."]
+            : ["Dividing top and bottom by a common factor keeps the value, and writes the fraction in its simplest form."]),
+    explain: (st) => (st.id === "over" ? `${st.inputs[0]} = ${st.value}` : st.id === "hcf" ? `The HCF of ${st.inputs[0]} and ${st.inputs[1]} is ${st.value}` : st.id === "top" ? `Top: ${st.inputs[0]} ÷ ${st.inputs[1]} = ${st.value}` : st.id === "bottom" ? `Bottom: ${st.inputs[0]} ÷ ${st.inputs[1]} = ${st.value}` : `Divide the top and bottom by ${st.inputs[2]}: ${st.value}`),
     domain: [[0, 1], [1, 99], [2, 50]],
     keep: pfOk,
     difficulty: ([mode, n, d]) => (mode === 0 && (100 * n) % d === 0 && n < d ? 1 : n > d || (mode === 0 && (100 * n) % d !== 0) ? 3 : 2),
@@ -2332,6 +2356,9 @@ B07.push(
       // their own steps, before the division they make up, so recovery can see the multiplication inside Euclid's algorithm
       // (a quotient of 1 needs no multiplication: only the subtraction is shown)
       const steps = S.flatMap((s, i) => [
+        // the quotient (how many times the divisor fits) is its own step; the last division, with nothing left over, is an
+        // exact division recovery can check (a times-table fact or long division, tagged by its numbers)
+        s.r === 0 ? op2(`div${i + 1}-q`, "divide", EUC, s.a, s.b, s.q) : { id: `div${i + 1}-q`, op: "quotient", competency: EUC, inputs: [s.a, s.b], value: s.q },
         ...(s.q === 1 ? [] : [{ id: `div${i + 1}-bq`, op: "multiply", competency: "MATH.number.multi-multiplication", inputs: [s.b, s.q], value: s.b * s.q }]),
         { id: `div${i + 1}-r`, op: "subtract", competency: EUC, inputs: [s.a, s.b * s.q], value: s.r },
         { id: `div${i + 1}`, op: "divide", competency: EUC, inputs: [s.a, s.b, s.q], value: s.r },
@@ -2364,14 +2391,16 @@ B07.push(
       return [ans + 1, ans + 2, ans - 1, mode === 1 ? S[2].r : ans + 3].filter((x) => x >= 0 && x !== ans);
     },
     variants: () => [],
-    stepWhy: (st) => (st.id.endsWith("-bq")
+    stepWhy: (st) => (st.id.endsWith("-q")
+        ? ["First find how many whole times the divisor fits into the number: that is the quotient."]
+        : st.id.endsWith("-bq")
         ? ["The quotient is how many times the divisor fits. Multiply the divisor by it to see how much of the number that uses."]
         : st.id.endsWith("-r")
           ? ["What is left over is the remainder. It must be smaller than the divisor, or the divisor fits once more."]
           : st.id === "count"
         ? ["Each division counts, including the last one where the remainder is 0, which shows the HCF has been reached."]
         : ["Euclid's way: the HCF of two numbers is the same as the HCF of the smaller one and the remainder. So we keep dividing until the remainder is 0."]),
-    explain: (st) => (st.id.endsWith("-bq") ? `${st.inputs[0]} fits ${st.inputs[1]} times: ${st.inputs[0]} × ${st.inputs[1]} = ${st.value}` : st.id.endsWith("-r") ? `Left over: ${st.inputs[0]} − ${st.inputs[1]} = ${st.value}` : st.id === "count" ? `${st.value} divisions altogether, counting the last one with remainder 0` : st.id === "second" ? `In the second division, ${st.inputs[0]} ÷ ${st.inputs[1]}, the remainder is ${st.value}` : `${st.inputs[0]} = ${st.inputs[1]} × ${st.inputs[2]} + ${st.value}`),
+    explain: (st) => (st.id.endsWith("-q") ? (st.op === "divide" ? `${st.inputs[0]} ÷ ${st.inputs[1]} = ${st.value} exactly` : `${st.inputs[1]} fits into ${st.inputs[0]} ${st.value} whole time${st.value === 1 ? "" : "s"}`) : st.id.endsWith("-bq") ? `${st.inputs[0]} fits ${st.inputs[1]} times: ${st.inputs[0]} × ${st.inputs[1]} = ${st.value}` : st.id.endsWith("-r") ? `Left over: ${st.inputs[0]} − ${st.inputs[1]} = ${st.value}` : st.id === "count" ? `${st.value} divisions altogether, counting the last one with remainder 0` : st.id === "second" ? `In the second division, ${st.inputs[0]} ÷ ${st.inputs[1]}, the remainder is ${st.value}` : `${st.inputs[0]} = ${st.inputs[1]} × ${st.inputs[2]} + ${st.value}`),
     domain: [[0, 1], [21, 999], [20, 998]],
     keep: edOk,
     cap: 400,
@@ -2407,7 +2436,7 @@ B07.push(
     solve: ([ask, e]) => {
       const { a, b } = ftaExp(e);
       const ex = a.map((x, i) => (ask === 0 ? Math.min(x, b[i]) : Math.max(x, b[i])));
-      return { steps: [{ id: "powers", op: ask === 0 ? "lowest-powers" : "highest-powers", competency: EUC, inputs: [ftaText(a), ftaText(b)], value: ftaText(ex) }, { id: "multiply", op: "multiply", competency: EUC, inputs: [ftaText(ex)], value: fromExp(ex) }], answer: fromExp(ex) };
+      return { steps: [{ id: "powers", op: ask === 0 ? "lowest-powers" : "highest-powers", competency: EUC, inputs: [ftaText(a), ftaText(b)], value: ftaText(ex) }, ...ftaProducts(ex), { id: "multiply", op: "multiply", competency: EUC, inputs: [ftaText(ex)], value: fromExp(ex) }], answer: fromExp(ex) };
     },
     // independent: from the numbers themselves, search downwards for the largest common factor or upwards through the multiples
     validate: ([ask, e], v) => {
@@ -2437,8 +2466,10 @@ B07.push(
         ? (st.op === "lowest-powers"
           ? ["The HCF must divide both numbers, so it can only use the prime factors they share, as many times as both have them."]
           : ["The LCM must be a multiple of both numbers, so it needs every prime factor as many times as the number that has it most."])
-        : ["Multiplying the chosen prime factors back together gives the number."]),
-    explain: (st) => (st.id === "powers" ? `${st.op === "lowest-powers" ? "Common primes, each as many times as both numbers have it" : "Every prime, as many times as the number that has it most"}: ${st.value}` : `${st.inputs[0]} = ${st.value}`),
+        : st.id.startsWith("times")
+          ? ["Multiply the chosen primes together one at a time, keeping a running product."]
+          : ["Multiplying the chosen prime factors back together gives the number."]),
+    explain: (st) => (st.id.startsWith("times") ? `${st.inputs[0]} × ${st.inputs[1]} = ${st.value}` : st.id === "powers" ? `${st.op === "lowest-powers" ? "Common primes, each as many times as both numbers have it" : "Every prime, as many times as the number that has it most"}: ${st.value}` : `${st.inputs[0]} = ${st.value}`),
     domain: [[0, 1], [0, 65535]],
     keep: ftaOk,
     cap: 400,
@@ -2516,12 +2547,12 @@ B07.push(
     prompt: () => "The table describes a tree diagram for a numerical expression. Each box does its operation on the values of its left and right branches; a branch can be a number or another box. What is the value of the whole expression (the box at the top)?",
     solve: ([shape, seed]) => {
       const t = treeOf(shape, seed);
-      const steps: { id: string; op: string; competency: string; inputs: (number | string)[]; value: number }[] = [];
+      const steps: Step[] = [];
       const go = (n: TNode): number => {
         if (typeof n === "number") return n;
         const [l, r] = [go(n.l), go(n.r)];
         const v = n.op === "+" ? l + r : n.op === "−" ? l - r : l * r;
-        steps.push({ id: `box${steps.length + 1}`, op: n.op === "+" ? "add" : n.op === "−" ? "subtract" : "multiply", competency: TREE, inputs: [l, n.op, r], value: v });
+        steps.push(op2(`box${steps.length + 1}`, n.op === "+" ? "add" : n.op === "−" ? "subtract" : "multiply", TREE, l, r, v));
         return v;
       };
       const v = go(t);
@@ -2541,7 +2572,7 @@ B07.push(
     },
     variants: () => [],
     stepWhy: () => ["In an expression tree each box uses the answers of the boxes below it, so we work from the bottom up. That is the same as doing the brackets first."],
-    explain: (st) => `${st.inputs[0]} ${st.inputs[1]} ${st.inputs[2]} = ${st.value}`,
+    explain: (st) => `${st.inputs[0]} ${st.op === "add" ? "+" : st.op === "subtract" ? "−" : "×"} ${st.inputs[1]} = ${st.value}`,
     domain: [[0, 2], [0, 79]],
     keep: (p) => treeOk(p) && firstSeeds(`agtree${p[0]}`, 80, (k) => (treeOk([p[0], k]) ? tbr(treeOf(p[0], k)) : `x${k}`)).has(p[1]),
     difficulty: ([shape]) => (shape === 0 ? 1 : shape === 1 ? 2 : 3),

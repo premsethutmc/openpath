@@ -4,6 +4,30 @@
  "entries": [
   {
    "date": "2026-11-29",
+   "status": "pending",
+   "title": "Arithmetic shown step by step in about 100 more Class 6–10 question types",
+   "what": "Four agents went through the Class 6–10 question types the checker flagged. About 100 of them now show every multiplication, division, sum and signed step as its own step in the help, so when a child slips the app can trace it to the arithmetic underneath (times tables, multiplying or subtracting negative numbers) instead of guessing. This covers polynomials (multiplying, dividing, factorising, remainder and factor theorem, the discriminant), geometry and mensuration (Heron's formula, Pythagoras, cones, pyramids, sectors, ring areas), rational numbers, fractions and ratios, sequences, statistics from frequency tables and GST. Several also predict the wrong answer a sign slip gives. Questions, answers and choices are unchanged. The checker's list fell from 310 question types to 221; the rest are mostly Class 11–12, a few Class 6–10 ones it flags by mistake (a formula's ÷ 2, a full turn's 360°), and the three in the shared core file.",
+   "links": [
+    {
+     "label": "Multiplying polynomials (child's view)",
+     "href": "/year/#try-skill=MATH.algebra.polynomials"
+    },
+    {
+     "label": "Rational numbers (child's view)",
+     "href": "/year/#try-skill=MATH.number.rational-numbers"
+    },
+    {
+     "label": "Heron's formula (child's view)",
+     "href": "/year/#try-skill=MATH.measurement.heron"
+    },
+    {
+     "label": "Child lab scorecard",
+     "href": "/owner/#lab"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-29",
    "status": "live",
    "title": "Order of operations: a child who works left to right is no longer counted as knowing it",
    "what": "A new simulated child in the lab works every sum strictly from left to right, so it says 2 + 3 × 4 = 20 instead of 14. The app found the mistake and taught order of operations, but it then checked the lesson with questions that left to right gets right anyway, such as (17 + 2) × 7 and 9 − 4 + 3, and marked the skill as shown on your own while the child still made the mistake. Now a sum with a × or ÷ after a + or − is a step of its own: the skill is not shown on your own until the child gets one of those right alone. After the lesson the app asks such a question (30 + 12 × 3) on its own. When the lesson works, the child gets it right and the problem is solved. When it does not, nothing is claimed and the app stops for a teacher or parent. Child lab: 28 of 28 (new S24 and its control S24c).",

@@ -26,10 +26,10 @@ plain positive sums and small facts are not counted.
 
 | Band | Families | hidden | partly-hidden | exposed | no-arithmetic | signed hidden |
 | --- | --: | --: | --: | --: | --: | --: |
-| Classes 6–10 | 419 | 81 | 40 | 132 | 166 | 49 |
+| Classes 6–10 | 419 | 8 | 24 | 221 | 166 | 12 |
 | Classes 1–5 | 358 | 32 | 26 | 124 | 176 | 11 |
 | Classes 11–12 | 342 | 109 | 22 | 40 | 171 | 97 |
-| All | 1119 | 222 | 88 | 296 | 513 | 157 |
+| All | 1119 | 149 | 72 | 385 | 513 | 120 |
 
 ## Work list
 
@@ -41,126 +41,37 @@ product and sum as its own step, keep the method's own step after them.
 | Class | Family | Competency | File | Verdict | ± | Multi-digit | Hidden steps | Example |
 | --: | --- | --- | --- | --- | :-: | :-: | --- | --- |
 | 6 | `ajintl` | number.integers | fam/b10.ts | hidden | ± |  | move | move: move((−6), (−3)) → -9 — hides (−6) + (−3) = (−9) |
-| 6 | `agtree` | algebra.expression-trees | fam/b07.ts | hidden |  | yes | box# | box2: multiply(28, "×", 9) → 252 — hides 28 × 9 = 252 |
-| 6 | `aifdiv` | number.fraction-product | fam/b09.ts | hidden |  | yes | multiply | multiply: multiply("1/7", "1/8") → "1/56" — hides 7 × 8 = 56 |
-| 6 | `aifword` | number.fraction-product | fam/b09.ts | hidden |  | yes | work | work: divide("7", "1/7") → "49" — hides 7 × 7 = 49 |
-| 6 | `aiwdiv` | number.fraction-product | fam/b09.ts | hidden |  | yes | multiply | multiply: multiply(4, "3/1") → "12" — hides 4 × 3 = 12 |
-| 6 | `ajrat` | number.ratio | fam/b10.ts | hidden |  | yes | divide | divide: divide(5, 55, 5) → "1:11" — hides 55 ÷ 5 = 11 |
-| 6 | `ajrcmp` | number.ratio | fam/b10.ts | hidden |  | yes | cross | cross: multiply(5, 96) → "" — hides 8 × 12 = 96 |
-| 6 | `ajwork` | number.unit-rate | fam/b10.ts | partly-hidden |  | yes | invert | invert: divide(36, 20) → 1.8 — hides 2 × 18 = 36 |
 | 6 | `akfreq` | statistics.data-frequency | fam/b11.ts | partly-hidden |  | yes | tally | tally: count(24) → "3: 1, 4: 8, 5: 7, 6: 7, 7: 1" — hides 24 ÷ 6 = 4 |
 | 6 | `akmex` | probability.chance-language | fam/b11.ts | hidden |  | yes | sets | sets: list("A = {2, 4, 6, 8, 10}", "B = {1, 2, 3, 4, 5}", "A and B are neither mutually exclusive nor exhaustive") → "" — hides 10 ÷ 5 = 2 |
-| 6 | `akodd` | reasoning.conjecture-testing | fam/b11.ts | hidden |  | yes | square | square: square(10) → 100 — hides 10 × 10 = 100 |
-| 7 | `ahparx` | geometry.parallel-angles | fam/b08.ts | partly-hidden | ± | yes | equal | equal: equate("x + 30", "4x − 33") → "−3x = −63" — hides 30 + (−33) = (−3) |
-| 7 | `ajrcq` | number.rational-numbers | fam/b10.ts | hidden | ± | yes | common, pick | common: compare("−18/14", "−49/14") → "" — hides (−9) × 2 = (−18) |
-| 7 | `ajrline` | number.rational-numbers | fam/b10.ts | partly-hidden | ± | yes | answer | answer → "-27/8" — hides (−3.375) × 8 = (−27) |
-| 7 | `ajrstd` | number.rational-numbers | fam/b10.ts | hidden | ± | yes | divide | divide: divide((−32), 44, 4) → "−8/11" — hides (−32) ÷ 4 = (−8) |
-| 7 | `agpfrac` | number.percentage | fam/b07.ts | hidden |  | yes | simplify | simplify: simplify(15, 100, 5) → "3/20" — hides 15 ÷ 5 = 3 |
-| 7 | `ahconv` | geometry.pythagoras | fam/b08.ts | partly-hidden |  | yes | squares, test | squares: add(25, 144) → 169 — hides 5 × 5 = 25 |
-| 7 | `ahpyth` | geometry.pythagoras | fam/b08.ts | partly-hidden |  | yes | difference, squares | squares: add(49, 576) → 625 — hides 7 × 7 = 49 |
+| 7 | `ajrline` | number.rational-numbers | fam/b10.ts | partly-hidden | ± | yes | mark, op-move-right | op-move-right: add((−32), 5) → -27 — hides 8 + (−3) = 5 |
 | 7 | `ahrhy` | sequences.virahanka-numbers | fam/b08.ts | hidden |  | yes | len# | len4: add(4, 3, 2) → 5 — hides 15 ÷ 3 = 5 |
-| 7 | `ahthink` | algebra.generalise-with-expressions | fam/b08.ts | hidden |  | yes | expand | expand: distribute(4, 3, 5) → "12n + 20 − 20" — hides 4 × 3 = 12 |
-| 7 | `ahtile` | geometry.tessellations | fam/b08.ts | partly-hidden |  | yes | rest | rest: subtract(360, 300) → 60 — hides 90 × 4 = 360 |
-| 7 | `airhomb` | measurement.parallelogram-rhombus-area | fam/b09.ts | partly-hidden |  | yes | double | double: multiply(2, "20") → 40 — hides 2 × 20 = 40 |
-| 7 | `airing` | measurement.circle-area | fam/b09.ts | partly-hidden |  | yes | squares | squares: subtract(25, 9) → 16 — hides 5 × 5 = 25 |
-| 7 | `aisector` | measurement.circle-area | fam/b09.ts | hidden |  | yes | arc | arc: multiply("90/360", 44) → "11" — hides 22 ÷ 2 = 11 |
-| 7 | `ajrq` | number.rational-numbers | fam/b10.ts | partly-hidden |  | yes | common | common: rewrite(9, 8) → 72 — hides 9 × 8 = 72 |
-| 7 | `akfmean` | statistics.median-mode | fam/b11.ts | partly-hidden |  | yes | products, sum-f | products: multiply("1 × 2", "2 × 6", "3 × 7", "4 × 4", "5 × 1") → "2, 12, 21, 16, 5" — hides 2 × 6 = 12 |
-| 7 | `avfmed` | statistics.median-mode | fam/b22.ts | hidden |  | yes | cumulative | cumulative: add(5, 12, 14, 21, 25) → 25 — hides 25 ÷ 5 = 5 |
-| 7 | `avpmiss` | number.proportion | fam/b22.ts | partly-hidden |  | yes | product | product: multiply(2, 12, 78) → 156 — hides 2 × 78 = 156 |
+| 7 | `ahtile` | geometry.tessellations | fam/b08.ts | partly-hidden |  | yes | rest | rest: subtract(360, 300) → 60 — hides 3 × 120 = 360 |
 | 7 | `pct` | number.percentage | families.ts | partly-hidden |  | yes | scale | scale: multiply(2, 24, 20) → 48 — hides 20 ÷ 10 = 2 |
-| 8 | `ahmap` | coordinate.cartesian | fam/b08.ts | hidden | ± |  | mid-x | mid-x: average((−6), (−2)) → -4 — hides (−2) + (−2) = (−4) |
 | 8 | `ajbase` | number.number-bases | fam/b10.ts | hidden | ± | yes | div#, read | div2: divide(7, 2, 1) → 3 — hides 1 − (−2) = 3 |
-| 8 | `ajfspl` | algebra.factorisation | fam/b10.ts | partly-hidden | ± | yes | split | split: split(6, (−15)) → -9 — hides (−18) + 3 = (−15) |
-| 8 | `ajfsq` | algebra.factorisation | fam/b10.ts | hidden | ± | yes | common | common: factorise(2) → "2(x² − 144)" — hides (−288) ÷ 2 = (−144) |
-| 8 | `ahcomp` | algebra.inverse-proportion | fam/b08.ts | partly-hidden |  | yes | share | share: divide(360, 72) → 5 — hides 6 × 12 = 72 |
-| 8 | `ahfrac` | algebra.linear-rational | fam/b08.ts | partly-hidden |  | yes | lcd | lcd: multiply(18, 14) → 252 — hides 2 × 9 = 18 |
-| 8 | `ahidn` | algebra.identities | fam/b08.ts | hidden |  | yes | use | use: evaluate(400, 160, 16, 0) → 576 — hides 20 × 20 = 400 |
-| 8 | `ahpsq` | number.square-roots | fam/b08.ts | hidden |  | yes | pick | pick: choose the option("361") → 3 — hides 19 × 19 = 361 |
-| 8 | `aicylv` | measurement.cylinder | fam/b09.ts | hidden |  | yes | volume | volume: multiply("154", 5) → "770" — hides 154 × 5 = 770 |
+| 8 | `ajfspl` | algebra.factorisation | fam/b10.ts | partly-hidden | ± | yes | op-pair | op-pair: find-pair((−90), (−9)) → [6,-15] — hides 3 × (−2) = (−6) |
 | 8 | `aieuler` | geometry.polyhedra-euler | fam/b09.ts | partly-hidden |  | yes | faces | faces: add(8, 2) → 10 — hides 16 ÷ 8 = 2 |
-| 8 | `aihollow` | measurement.cylinder | fam/b09.ts | hidden |  | yes | ends, inside | inside: multiply("2π", "10.5", 75) → "4950" — hides 9900 ÷ 2 = 4950 |
-| 8 | `airatio` | geometry.scale-drawings | fam/b09.ts | partly-hidden |  | yes | convert | convert: divide(1400, 100) → "14" — hides 1400 ÷ 100 = 14 |
-| 8 | `aisplit` | measurement.trapezium-area | fam/b09.ts | partly-hidden |  | yes | cost, double, t#, tri | t1: half(400) → "200" — hides 20 × 20 = 400 |
-| 8 | `aksqb` | number.square-roots | fam/b11.ts | partly-hidden |  | yes | gap | gap: subtract(441, 400) → 41 — hides 21 × 21 = 441 |
-| 8 | `aksqe` | number.square-roots | fam/b11.ts | hidden |  | yes | above, below | below: square(6) → 36 — hides 6 × 6 = 36 |
-| 8 | `akthink` | reasoning.proof-intro | fam/b11.ts | partly-hidden |  | yes | divide | divide: divide(2) → "n + 12" — hides 24 ÷ 2 = 12 |
-| 8 | `alsplit` | algebra.factorisation | fam/b12.ts | partly-hidden |  | yes | factors | factors: factorise("6x² + 17x + 5") → "(3x + 1)(2x + 5)" — hides 15 ÷ 5 = 3 |
-| 8 | `amcshape` | measurement.trapezium-area | fam/b13.ts | hidden |  | yes | p# | p0: note("Rectangle") → "357" — hides 21 × 17 = 357 |
-| 9 | `aerat` | number.radicals | fam/b05.ts | hidden | ± | yes | answer | answer → "(−5√14 − 20)/2" — hides 5 × (−4) = (−20) |
-| 9 | `ahexp` | sequences.explicit-recursive-rules | fam/b08.ts | partly-hidden | ± | yes | r, t# | t2: substitute(2) → -3 — hides 1 + (−4) = (−3) |
-| 9 | `ahnth` | sequences.explicit-recursive-rules | fam/b08.ts | hidden | ± | yes | formula | formula: add((−8)) → "−n − 7" — hides (−8) + 1 = (−7) |
-| 9 | `aladd` | algebra.polynomials | fam/b12.ts | hidden | ± | yes | collect | collect: add("x³ − 2x² − 6x − 4") → "(0, −10, −6, 0)" — hides (−6) + (−4) = (−10) |
-| 9 | `alcub` | algebra.factor-theorem | fam/b12.ts | hidden | ± | yes | divide | divide: divide("x³ + 9x² + 23x + 15", (−5)) → "x² + 4x + 3" — hides 9 + (−5) = 4 |
-| 9 | `aldist` | coordinate.distance-intro | fam/b12.ts | partly-hidden | ± | yes | squares | squares: add(16, 49) → 65 — hides 4 × 4 = 16 |
-| 9 | `algcd3` | algebra.polynomial-gcd-lcm | fam/b12.ts | hidden | ± | yes | factorise | factorise: factorise(0) → "(x − 5)(x − 2)(x − 1), (x − 5)(x − 2)(x + 3)" — hides (−10) − (−8) = (−2) |
-| 9 | `alglp` | algebra.polynomial-gcd-lcm | fam/b12.ts | hidden | ± | yes | divide | divide: divide("x⁴ − 4x³ − 30x² + 100x + 125") → "x² − 25" — hides (−5) + (−25) = (−30) |
-| 9 | `allcm` | algebra.polynomial-gcd-lcm | fam/b12.ts | hidden | ± | yes | factor# | factor1: factorise("x² − 4x − 12") → "(x − 6)(x + 2)" — hides (−3) + (−3) = (−6) |
-| 9 | `alldiv` | algebra.polynomials | fam/b12.ts | partly-hidden | ± | yes | third | third: divide(4, 2) → 2 — hides (−2) × (−2) = 4 |
-| 9 | `almono` | algebra.polynomials | fam/b12.ts | hidden | ± | yes | each | each: divide(2, 2) → "2x² − 3x + 6" — hides (−6) ÷ 2 = (−3) |
-| 9 | `alpdiv` | algebra.polynomials | fam/b12.ts | hidden | ± | yes | third | third: multiply-add((−3), 2, (−2)) → -8 — hides (−3) − 5 = (−8) |
-| 9 | `alpmul` | algebra.polynomials | fam/b12.ts | hidden | ± | yes | collect, first, second | second: multiply("−4", "2x² − 3x + 6") → "−8x² + 12x − 24" — hides (−4) × 2 = (−8) |
-| 9 | `alratl` | algebra.rational-expressions | fam/b12.ts | hidden | ± | yes | top | top: factorise("x² − 10x + 24") → "(x − 4)(x − 6)" — hides 24 ÷ (−6) = (−4) |
-| 9 | `alratx` | algebra.rational-expressions | fam/b12.ts | hidden | ± | yes | bottom | bottom: factorise("x² − 9x + 18") → "(x − 6)(x − 3)" — hides 18 + (−24) = (−6) |
-| 9 | `alrem` | algebra.factor-theorem | fam/b12.ts | partly-hidden | ± |  | square | square: evaluate(2, 2) → 4 — hides (−2) × (−2) = 4 |
-| 9 | `alrop` | algebra.rational-expressions | fam/b12.ts | hidden | ± | yes | factorise | factorise: factorise(0) → "(x + 3)(x − 6) and (x − 6)(x + 4)" — hides (−3) + (−3) = (−6) |
-| 9 | `ampgx` | geometry.parallelogram-proofs | fam/b13.ts | hidden | ± | yes | eq# | eq2: note("AD = BC: 2y + 1 = 4y − 11") → "y = 6" — hides 4 − (−2) = 6 |
+| 8 | `amcshape` | measurement.trapezium-area | fam/b13.ts | partly-hidden |  | yes | p# | p1: note("Semicircle πr²/2") → "173.25" — hides 22 ÷ 11 = 2 |
+| 9 | `amnline` | number.real-numbers | fam/b13.ts | partly-hidden | ± | yes | x-sd, x-sn | x-sn: divide((−27), 3) → -9 — hides (−6) + 9 = 3 |
 | 9 | `amrec` | number.real-numbers | fam/b13.ts | hidden | ± | yes | times | times: note("100x − 10x = 65.55… − 6.55…") → "90x = 59" — hides 100 + (−10) = 90 |
-| 9 | `alchord` | geometry.circle-theorems | fam/b12.ts | hidden |  | yes | distance, half | half: evaluate(36, 25) → "√11" — hides 6 × 6 = 36 |
-| 9 | `ambrahma` | measurement.brahmagupta-formula | fam/b13.ts | hidden |  | yes | root | root: root(11319) → "7√231" — hides 21 × 11 = 231 |
-| 9 | `amheron` | measurement.heron | fam/b13.ts | hidden |  | yes | differences, product | differences: note("s − a = 8, s − b = 2, s − c = 2") → "" — hides 12 ÷ 6 = 2 |
-| 9 | `amherq` | measurement.heron | fam/b13.ts | partly-hidden |  | yes | abc, acd | abc: root("16 × 12 × 3 × 1 = 576") → 24 — hides 4 × 4 = 16 |
-| 9 | `ammidc` | geometry.midpoint-theorem | fam/b13.ts | hidden |  | yes | double | double: multiply(2, 14) → "28" — hides 2 × 14 = 28 |
-| 9 | `amnline` | number.real-numbers | fam/b13.ts | hidden |  | yes | diff | diff: subtract("−5/6", "4/7") → "-59/42" — hides 6 × 7 = 42 |
-| 9 | `ampyrp` | measurement.pyramids | fam/b13.ts | partly-hidden |  | yes | faces#, lateral | faces1: multiply(2, "½", 20, 20) → 400 — hides 20 × 20 = 400 |
-| 9 | `ampyrs` | measurement.pyramids | fam/b13.ts | partly-hidden |  | yes | face | face: multiply("½", 8, 5) → 20 — hides 5 × 4 = 20 |
-| 9 | `ampyrv` | measurement.pyramids | fam/b13.ts | hidden |  | yes | base | base: multiply(4, 4) → "16" — hides 4 × 4 = 16 |
-| 9 | `amrop` | number.real-numbers | fam/b13.ts | hidden |  | yes | collect, expand | collect: add("2√5", "4√5") → "6√5" — hides 20 ÷ 5 = 4 |
-| 9 | `amshell` | measurement.cones-spheres | fam/b13.ts | hidden |  | yes | volume | volume: multiply("4/3", 98) → "392/3" — hides 4 × 98 = 392 |
-| 9 | `anaddv` | statistics.weighted-mean | fam/b14.ts | partly-hidden |  | yes | mean | mean: divide(174, 6) → "29" — hides 174 ÷ 6 = 29 |
-| 9 | `anncr` | probability.classical | fam/b14.ts | partly-hidden |  | yes | answer | answer → "5/9" — hides 35 ÷ 7 = 5 |
+| 9 | `amherq` | measurement.heron | fam/b13.ts | partly-hidden |  | yes | acd, x-acd-s | x-acd-s: divide(36, 2) → 18 — hides 32 ÷ 16 = 2 |
+| 9 | `ampyrp` | measurement.pyramids | fam/b13.ts | partly-hidden |  | yes | base, x-a#h | base: note("Equilateral triangle base (√3/4)a²") → "9√3" — hides 24 ÷ 6 = 4 |
+| 9 | `ampyrs` | measurement.pyramids | fam/b13.ts | partly-hidden |  | yes | x-half | x-half: divide(40, 2) → 20 — hides 16 ÷ 8 = 2 |
+| 9 | `ampyrv` | measurement.pyramids | fam/b13.ts | partly-hidden |  | yes | x-xy# | x-xy2: divide(32, 2) → 16 — hides 2 × 16 = 32 |
+| 9 | `amshell` | measurement.cones-spheres | fam/b13.ts | partly-hidden |  | yes | volume | volume: multiply("4/3", 98) → "392/3" — hides 392 ÷ 98 = 4 |
 | 9 | `anpow0` | reasoning.mathematical-argument | fam/b14.ts | hidden |  | yes | decide | decide: compare(10) → 3 — hides 2 × 5 = 10 |
-| 9 | `anstack` | statistics.stacked-bar-charts | fam/b14.ts | hidden |  | yes | compare | compare: compare(294, 234) → 0 — hides 6 × 49 = 294 |
-| 9 | `surd` | number.radicals | fam/core.ts | hidden |  | yes | root | root: evaluate(4, 13) → "2√13" — hides 52 ÷ 13 = 4 |
 | 10 | `ahzk` | algebra.polynomial-zeros | fam/b08.ts | partly-hidden | ± | yes | product | product: relate("k/a", 3, (−6)) → -18 — hides 3 × (−6) = (−18) |
-| 10 | `ajzchk` | algebra.polynomial-zeros | fam/b10.ts | hidden | ± | yes | check | check: compare("α + β = 29/10 and −b/a = 29/10", "αβ = −36/5 and c/a = −36/5") → "" — hides (−72) ÷ 2 = (−36) |
-| 10 | `alcompx` | algebra.function-operations | fam/b12.ts | hidden | ± | yes | expand | expand: expand((−5), 3, (−2), 0) → "−15x + 10" — hides (−5) × 3 = (−15) |
-| 10 | `alkcase` | algebra.linear-systems | fam/b12.ts | hidden | ± | yes | solve | solve: solve(4) → 16 — hides 4 × 4 = 16 |
-| 10 | `alpsq` | algebra.polynomial-square-root | fam/b12.ts | hidden | ± | yes | second, third | second: divide((−8), 2) → "−4x" — hides (−8) ÷ 2 = (−4) |
-| 10 | `alsysw` | algebra.linear-systems | fam/b12.ts | hidden | ± | yes | eliminate | eliminate: subtract(3, 45) → 15 — hides 45 ÷ 3 = 15 |
-| 10 | `angstep` | statistics.grouped-mean | fam/b14.ts | hidden | ± | yes | deviations | deviations: subtract("d") → "-10, -5, 0, 5, 10" — hides 20 − 25 = (−5) |
-| 10 | `anmod` | number.modular-arithmetic | fam/b14.ts | partly-hidden | ± | yes | residue | residue: subtract((−66), (−72)) → 6 — hides (−8) × 9 = (−72) |
-| 10 | `aodk` | algebra.quadratic-discriminant | fam/b15.ts | hidden | ± | yes | disc | disc: write(1) → "4 − 12k = 0" — hides (−2) × (−2) = 4 |
-| 10 | `aodkr` | algebra.quadratic-discriminant | fam/b15.ts | partly-hidden | ± |  | disc | disc: write(0) → "9 − 4k ≥ 0" — hides 5 − 9 = (−4) |
+| 10 | `angstep` | statistics.grouped-mean | fam/b14.ts | partly-hidden | ± | yes | x-f# | x-f5: multiply(6, 10) → 60 — hides 30 ÷ 5 = 6 |
 | 10 | `apcode` | algebra.matrices | fam/b16.ts | hidden | ± | yes | decode | decode: multiply("A⁻¹[[64], [89]]") → "(14, 25)" — hides (−1) + 26 = 25 |
-| 10 | `apmcon` | algebra.matrices | fam/b16.ts | hidden | ± |  | entries | entries: evaluate("\|i − 3j\|/2") → "[[1, 5/2]]" — hides 2 − (−3) = 5 |
-| 10 | `apmeq` | algebra.matrices | fam/b16.ts | hidden | ± | yes | solve | solve: solve(2) → "(−6, 2, 2)" — hides 2 × (−3) = (−6) |
 | 10 | `aqsym` | matrices.transpose-symmetry | fam/b17.ts | hidden | ± |  | combine | combine: subtract("A − A′") → "[[0, −6, 5], [6, 0, 1], [−5, −1, 0]]" — hides (−4) − 2 = (−6) |
-| 10 | `auapc` | algebra.arithmetic-sequences | fam/b21.ts | hidden | ± | yes | collect | collect: simplify("2k − 16 = 8k + 2, so −6k = 18") → 18 — hides 2 × (−8) = (−16) |
-| 10 | `auapk` | algebra.arithmetic-sequences | fam/b21.ts | hidden | ± | yes | n, set, term | set: model("Put aₙ = a + (n − 1)d = −69: (n − 1) × (−4) = −72") → -72 — hides (−1) − 3 = (−4) |
-| 10 | `auqcs` | algebra.quadratics | fam/b21.ts | hidden | ± | yes | adjust | adjust: subtract("(x + h)² adds h² = 81/4, so k = −8 − 81/4 = −113/4") → "−113/4" — hides (−9) × (−9) = 81 |
-| 10 | `auqsplit` | algebra.quadratics | fam/b21.ts | hidden | ± | yes | product | product: multiply("a × c = 3 × (−8) = −24: find two numbers with this product and sum −5: −8 and 3") → "−8, 3" — hides 3 × (−8) = (−24) |
-| 10 | `ausec` | coordinate.distance | fam/b21.ts | hidden | ± |  | formula | formula: substitute("P = ((3 × (−1) + 2 × (−6))/5, (3 × 1 + 2 × 6)/5) = (−3, 3)") → "(−3, 3)" — hides 6 + (−1) = 5 |
 | 10 | `cdist` | coordinate.distance | families.ts | partly-hidden | ± | yes | squares | squares: add(9, 16) → 25 — hides (−3) × (−3) = 9 |
 | 10 | `disc` | algebra.quadratic-discriminant | families.ts | partly-hidden | ± | yes | square | square: evaluate((−11), 2) → 121 — hides (−11) × (−11) = 121 |
-| 10 | `agediv` | number.euclid-algorithm | fam/b07.ts | partly-hidden |  | yes | div# | div1: divide(629, 300, 2) → 29 — hides 600 ÷ 300 = 2 |
-| 10 | `agfta` | number.euclid-algorithm | fam/b07.ts | hidden |  | yes | multiply | multiply: multiply("2 × 5") → 10 — hides 2 × 5 = 10 |
-| 10 | `aiwiper` | measurement.sectors | fam/b09.ts | hidden |  | yes | inner, outer, sector | outer: multiply("72/360", "22/7", 784) → "492.8" — hides 28 × 28 = 784 |
-| 10 | `alsump` | sequences.power-sums | fam/b12.ts | hidden |  | yes | formulas | formulas: evaluate(8) → "36, 204, 1296" — hides 6 × 6 = 36 |
-| 10 | `amceva` | geometry.ceva-menelaus | fam/b13.ts | hidden |  | yes | solve | solve: divide(1, "(1/4) × (2/5)") → "20/2" — hides 4 × 5 = 20 |
-| 10 | `amclock` | measurement.sectors | fam/b13.ts | hidden |  | yes | angle | angle: multiply(10, "30°") → "300°" — hides 10 × 30 = 300 |
-| 10 | `amcube` | measurement.combined-solids | fam/b13.ts | hidden |  | yes | part | part: note("The circle πr² lost from the top face is replaced by the curved surface 2πr², a gain of πr²") → "154" — hides 22 × 7 = 154 |
-| 10 | `ammodel` | measurement.combined-solids | fam/b13.ts | hidden |  | yes | p# | p0: note("Walls: 2πrH") → "88" — hides 4 × 22 = 88 |
-| 10 | `amrecast` | measurement.combined-solids | fam/b13.ts | hidden |  | yes | big, count, ratio, small | ratio: divide("2/3 × 8³", "4/3 × 2³") → 32 — hides 8 × 4 = 32 |
-| 10 | `amsarea` | geometry.similarity | fam/b13.ts | hidden |  | yes | area, ratio, side | area: multiply(22, "9/1") → 198 — hides 22 × 9 = 198 |
-| 10 | `amsimc` | geometry.similarity | fam/b13.ts | hidden |  | yes | ratios | ratios: note("PQ/AB = 20/8 = 5/2; QR/BC = 25/10 = 5/2; RP/CA = 30/12 = 5/2") → "" — hides 20 ÷ 10 = 2 |
-| 10 | `amtang` | geometry.circle-tangents | fam/b13.ts | partly-hidden |  | yes | oab | oab: subtract(90, 69) → 21 — hides 180 ÷ 2 = 90 |
-| 10 | `ancompa` | trigonometry.ratios | fam/b14.ts | hidden |  | yes | solve | solve: solve(4, 124) → 31 — hides 124 ÷ 4 = 31 |
-| 10 | `anfmed` | statistics.grouped-mean | fam/b14.ts | hidden |  | yes | cf | cf: add("9th and 10th") → "1, 3, 9, 10, 18" — hides 18 ÷ 6 = 3 |
-| 10 | `anheight` | trigonometry.heights-distances | fam/b14.ts | hidden |  | yes | solve | solve: divide(20, 30) → "40" — hides 20 × 2 = 40 |
-| 10 | `aqgst` | number.gst | fam/b29.ts | partly-hidden |  | yes | unitary | unitary: divide(1344, 112, 100) → 1200 — hides 100 × 12 = 1200 |
-| 10 | `aqogive` | statistics.ogive-quartiles | fam/b29.ts | hidden |  | yes | q#, total | total: add(3, 12, 9, 5, 11) → 40 — hides 4 × 3 = 12 |
-| 10 | `aqrd` | number.recurring-deposit | fam/b29.ts | partly-hidden |  | yes | maturity | maturity: add(14400, 1110) → 15510 — hides 36 × 400 = 14400 |
+| 10 | `amcube` | measurement.combined-solids | fam/b13.ts | partly-hidden |  | yes | cube, part | cube: note("Cube 6a²") → 2904 — hides 2904 ÷ 484 = 6 |
+| 10 | `ammodel` | measurement.combined-solids | fam/b13.ts | partly-hidden |  | yes | p# | p0: note("Walls: 2πrH") → "132" — hides 44 ÷ 22 = 2 |
+| 10 | `amrecast` | measurement.combined-solids | fam/b13.ts | partly-hidden |  | yes | x-third | x-third: divide(6912, 3) → 2304 — hides 12 ÷ 4 = 3 |
+| 10 | `amsarea` | geometry.similarity | fam/b13.ts | partly-hidden |  | yes | side, x-an | side: multiply(3, "7/1") → 21 — hides 49 ÷ 7 = 7 |
+| 10 | `amsimc` | geometry.similarity | fam/b13.ts | partly-hidden |  | yes | x-r#-a, x-r#-b | x-r1-b: divide(8, 4) → 2 — hides 20 ÷ 5 = 4 |
+| 10 | `amtang` | geometry.circle-tangents | fam/b13.ts | partly-hidden |  | yes | base, pab, x-right | pab: divide("180 − 42", 2) → 69 — hides 138 ÷ 69 = 2 |
+| 10 | `aqogive` | statistics.ogive-quartiles | fam/b29.ts | partly-hidden |  | yes | q#, q#-add, running#, total | total: add(3, 12, 9, 5, 11) → 40 — hides 4 × 3 = 12 |
 | 1 | `aasub` | number.subtraction | fam/b01.ts | hidden | ± | yes | count-back | count-back: count back(6, 2) → 4 — hides (−2) × (−2) = 4 |
 | 1 | `aamake` | measurement.money-totals | fam/b01.ts | partly-hidden |  | yes | coins | coins: share into coins(20, 5) → 4 — hides 20 ÷ 5 = 4 |
 | 2 | `abmiss` | algebra.number-patterns | fam/b02.ts | partly-hidden | ± | yes | rule | rule: difference(22, 17) → -5 — hides 17 − 22 = (−5) |

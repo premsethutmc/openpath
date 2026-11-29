@@ -15,6 +15,7 @@ import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { laObject, m2Object } from "../typed-contract.ts";
 import { fmt, gcd, simpson, near, sup, signed } from "../family-kit";
 import { evaluate, parse, type Node } from "../answer-types";
+import { arithmeticTag, IA as INT_ADD, IM as INT_MUL } from "../step-check";
 
 const LIN = "MATH.algebra.linear-equations";
 const VAR = "MATH.algebra.variables";
@@ -64,6 +65,68 @@ const P2 = (x: number, y: number) => `(${nf(x)}, ${nf(y)})`;
 const P3 = (q: number[]) => `(${q.map(nf).join(", ")})`;
 const st = (id: string, op: string, competency: string, text: string, value: Value): Step => ({ id, op, competency, inputs: [text], value });
 const bug = (id: string, kind: Bug["kind"], competency: string, says: string, predict: Value | null): Bug => ({ id, kind, competency, says, predict });
+
+// ---------------------------------------------------------------- arith-ops@1
+/**
+ * arith-ops@1: the arithmetic inside a method, one step per operation (two numbers in, one number out), so recovery can see
+ * it. A signed step stays a step of the family's skill (operationTagged adds `uses: integer-multiply / integer-add`); an
+ * unsigned whole-number fact is tagged with its arithmetic skill. A working is written once as a function of an Ops; run
+ * with the sign slip (a product or quotient of a positive and a negative number made positive, ×1 and ÷1 excepted), the
+ * same working gives the answer of a learner who makes that slip at every operation where it bites.
+ */
+interface Ops {
+  mul(id: string, a: number, b: number): number;
+  div(id: string, a: number, b: number): number;
+  add(id: string, a: number, b: number): number;
+  sub(id: string, a: number, b: number): number;
+  steps: Step[];
+  /** the operations the sign slip changed, in order */
+  hit: [op: string, a: number, b: number][];
+}
+const OPSYM: Record<string, string> = { multiply: "×", divide: "÷", add: "+", subtract: "−" };
+function ops(own: string, slip = false): Ops {
+  const steps: Step[] = [];
+  const hit: [string, number, number][] = [];
+  const rec = (id: string, op: string, a: number, b: number, v: number) => {
+    v = v === 0 ? 0 : v;
+    const s: Step = { id, op, competency: own, inputs: [a, b], value: v };
+    const t = arithmeticTag(s);
+    steps.push(t && t !== INT_ADD && t !== INT_MUL ? { ...s, competency: t } : s);
+    return v;
+  };
+  const sign = (op: string, a: number, b: number, v: number) => (slip && v !== 0 && Math.abs(a) !== 1 && Math.abs(b) !== 1 && (a < 0) !== (b < 0) ? (hit.push([op, a, b]), -v) : v);
+  return {
+    steps,
+    hit,
+    mul: (id, a, b) => rec(id, "multiply", a, b, sign("multiply", a, b, a * b)),
+    div: (id, a, b) => rec(id, "divide", a, b, sign("divide", a, b, a / b)),
+    add: (id, a, b) => rec(id, "add", a, b, a + b),
+    sub: (id, a, b) => rec(id, "subtract", a, b, a - b),
+  };
+}
+/** arith-ops@1: an operation step read aloud with its label: "2 × (−8) = −16". */
+const opSay = (label: string, s: Step) => `${label}: ${nf(Number(s.inputs[0]))} ${OPSYM[s.op]} ${pn(Number(s.inputs[1]))} = ${nf(Number(s.value))}`;
+/**
+ * arith-ops@1: the sign-rule explanation for a written answer: a hypothesis to check with an integer-multiplication question
+ * (prerequisite), never a diagnosis on its own. The multiple-choice form takes its wrong options from the bugs' predictions
+ * in order until it has three, so a family adds it (last) only where its own explanations already give three different
+ * wrong answers: the released options stay as they are. Kept only when the slip changes the answer to something no other
+ * explanation predicts.
+ */
+function signBug(work: (o: Ops) => string, answer: string, others: Bug[]): Bug[] {
+  const o = ops("", true);
+  let v: string;
+  try {
+    v = work(o);
+  } catch {
+    return [];
+  }
+  const wrong = new Set(others.map((b) => b.predict).filter((x): x is string => typeof x === "string" && x !== answer));
+  if (wrong.size < 3 || !o.hit.length || v === answer || /NaN|Infinity/.test(v) || wrong.has(v)) return [];
+  const [op, a, b] = o.hit[0];
+  const right = op === "multiply" ? a * b : a / b;
+  return [{ id: "sign-rule", kind: "prerequisite", competency: INT_MUL, says: `A positive and a negative number gave a positive answer: ${nf(a)} ${OPSYM[op]} ${pn(b)} is ${nf(right)}, not ${nf(-right)}. Different signs give a negative answer; the same signs give a positive one.`, predict: v }];
+}
 const node = (v: Value): Node | null => {
   if (typeof v !== "string") return null;
   try {
@@ -622,9 +685,20 @@ const auapk = F({
   solve: (p) => {
     const [k, a, d, N, n] = p;
     const l = apkL(p);
-    if (k === 0) return { steps: [st("set", "model", AP, `Put aₙ = a + (n − 1)d = ${nf(a + (n - 1) * d)}: (n − 1) × ${pn(d)} = ${nf((n - 1) * d)}`, (n - 1) * d), st("n", "divide", AP, `n − 1 = ${n - 1}, so n = ${n}`, n)], answer: n };
-    if (k === 1) return { steps: [st("reverse", "model", AP, `From the end the AP starts at ${nf(l)} and goes down by ${pn(d)} each step: the nth term from the end is l − (n − 1)d`, l), st("term", "substitute", AP, `${nf(l)} − ${n - 1} × ${pn(d)} = ${nf(l - (n - 1) * d)}`, l - (n - 1) * d)], answer: l - (n - 1) * d };
-    return { steps: [st("set", "model", AP, `Put l = a + (n − 1)d: ${nf(l)} = ${nf(a)} + (n − 1) × ${pn(d)}, so n − 1 = ${N - 1}`, N - 1), st("n", "add", AP, `n = ${N}`, N)], answer: N };
+    // arith-ops@1: the common difference from the first two terms, then each operation of the term rule as its own step
+    const o = ops(AP);
+    o.sub("difference", a + d, a);
+    if (k === 0) {
+      const steps = o.sub("gap", a + (n - 1) * d, a);
+      o.add("term-number", o.div("steps", steps, d), 1);
+      return { steps: [o.steps[0], st("set", "model", AP, `Put aₙ = a + (n − 1)d = ${nf(a + (n - 1) * d)}: (n − 1) × ${pn(d)} = ${nf((n - 1) * d)}`, (n - 1) * d), ...o.steps.slice(1), st("n", "divide", AP, `n − 1 = ${n - 1}, so n = ${n}`, n)], answer: n };
+    }
+    if (k === 1) {
+      o.sub("term-back", l, o.mul("back-by", o.sub("steps-back", n, 1), d));
+      return { steps: [o.steps[0], st("reverse", "model", AP, `From the end the AP starts at ${nf(l)} and goes down by ${pn(d)} each step: the nth term from the end is l − (n − 1)d`, l), ...o.steps.slice(1), st("term", "substitute", AP, `${nf(l)} − ${n - 1} × ${pn(d)} = ${nf(l - (n - 1) * d)}`, l - (n - 1) * d)], answer: l - (n - 1) * d };
+    }
+    o.add("term-count", o.div("steps", o.sub("gap", l, a), d), 1);
+    return { steps: [o.steps[0], st("set", "model", AP, `Put l = a + (n − 1)d: ${nf(l)} = ${nf(a)} + (n − 1) × ${pn(d)}, so n − 1 = ${N - 1}`, N - 1), ...o.steps.slice(1), st("n", "add", AP, `n = ${N}`, N)], answer: N };
   },
   // independent: write the terms out one by one and count
   validate: (p, v) => {
@@ -654,8 +728,9 @@ const auapk = F({
   },
   stepWhy: (s) => {
     const w: Record<string, string[]> = { "set": ["The nth term of an AP is a + (n − 1)d, so setting it equal to the given term gives an equation for n."], "n|divide": ["Dividing by d gives n − 1, then we add 1."], "reverse": ["Read backwards, an AP is still an AP: it starts at the last term and steps by −d."], "term": ["Putting the position into the term rule gives the term."], "n|add": ["The term rule uses n − 1, so we add 1 to get n."] };
-    return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+    return (APK_OPS[s.id] ? [APK_OPS[s.id][1]] : null) ?? w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
   },
+  explain: (s) => (APK_OPS[s.id] ? opSay(APK_OPS[s.id][0], s) : say(s)),
   domain: [[0, 2], [-10, 20], [-5, 9], [8, 40], [2, 30]],
   keep: ([k, , d, N, n]) => d !== 0 && (k === 0 ? N === 8 : k === 1 ? n <= N - 1 && n <= 15 : n === 2),
   why: "Whole-number APs: which term has a value, the nth term from the end, or how many terms there are (8 to 40 terms).",
@@ -732,6 +807,63 @@ const auaps = F({
 /** [k, p, r, t, q, s]: (pk + q), (rk + s), (tk + u) consecutive terms of an AP, u chosen so that k is the answer. */
 const apcU = ([k, p, r, t, q, s]: number[]) => 2 * (r * k + s) - (p * k + q) - t * k;
 const linK = (c: number, d: number) => `${c === 1 ? "" : c}k ${d < 0 ? "−" : "+"} ${Math.abs(d)}`;
+/** arith-ops@1 (auapc): 2b = a + c worked one operation at a time: the doubled middle term, the two ends added, the k terms
+ * and the numbers collected, then k = numbers ÷ coefficient. */
+function apcOps(p: number[]): Ops {
+  const [, pp, r, t, q, s] = p;
+  const o = ops(AP);
+  const r2 = o.mul("twice-k", 2, r), s2 = o.mul("twice-number", 2, s);
+  const kt = o.add("ends-k", pp, t), nt = o.add("ends-number", q, apcU(p));
+  o.div("k-value", o.sub("number-side", nt, s2), o.sub("k-coefficient", r2, kt));
+  return o;
+}
+/** arith-ops@1 (auqcs): h = b ÷ 2, then k = c − b²/4 over the denominator 4: b × b, 4 × c and 4c − b². */
+function cqsOps(b: number, c: number, o = ops(QUAD)): { o: Ops; hk: string } {
+  const h = o.div("half-b", b, 2);
+  const sq = o.mul("b-squared", b, b);
+  const top = o.sub("k-top", o.mul("four-c", 4, c), sq);
+  return { o, hk: tup([nf(h), rat(top, 4)]) };
+}
+const CQS_OPS: Record<string, [label: string, why: string]> = {
+  "half-b": ["h = half the coefficient of x", "(x + h)² = x² + 2hx + h², so 2h is the coefficient of x: halve it, keeping its sign."],
+  "b-squared": ["b², for h² = b²/4", "h² = (b/2)² = b²/4. Multiply b by itself: the same signs give a positive product."],
+  "four-c": ["c over 4: 4 × c", "To take b²/4 away from c, write c with the bottom 4 too: multiply c by 4, keeping its sign."],
+  "k-top": ["The top of k = (4c − b²)/4", "Take b² away from 4c. If the answer goes below zero, it is negative."],
+};
+/** arith-ops@1 (auqsplit): a × c, then the check that the two numbers found really have that product and the sum b. */
+function splitOps(p: number[]): Ops {
+  const [a, b, c, d] = p;
+  const [A, , C] = splitABC(p);
+  const o = ops(QUAD);
+  o.mul("a-times-c", A, C);
+  o.mul("check-product", a * d, b * c);
+  o.add("check-sum", a * d, b * c);
+  return o;
+}
+const SPLIT_OPS: Record<string, [label: string, why: string]> = {
+  "a-times-c": ["a × c", "The two numbers that split the middle term multiply to a × c. Keep the sign: different signs give a negative product."],
+  "check-product": ["Check the product of the two numbers", "Multiply the two numbers found, with their signs, to check they give a × c."],
+  "check-sum": ["Check their sum", "Add the two numbers with their signs to check they give b, the coefficient of x."],
+};
+const APK_OPS: Record<string, [label: string, why: string]> = {
+  "difference": ["The common difference d: second term − first term", "Each term is the one before plus d, so d is the second term take away the first. Taking away a negative number adds it."],
+  "gap": ["How far from the first term: (n − 1)d", "aₙ = a + (n − 1)d, so (n − 1)d is the gap between the term and the first term. Taking away a negative number adds it."],
+  "steps": ["The number of steps n − 1", "Each step adds d, so divide the gap by d to count the steps. Different signs give a negative answer."],
+  "term-number": ["The term number n", "The first term is term 1 after 0 steps, so the term number is one more than the number of steps."],
+  "term-count": ["The number of terms n", "There is one more term than steps between terms, like fence posts and gaps."],
+  "steps-back": ["Steps back from the last term: n − 1", "The last term is the 1st from the end, so the nth from the end is n − 1 steps back."],
+  "back-by": ["How far back: (n − 1)d", "Multiply the number of steps by d, keeping the sign: different signs give a negative product."],
+  "term-back": ["The term: l − (n − 1)d", "Go back from the last term by that amount. Taking away a negative number adds it."],
+};
+const APC_OPS: Record<string, [label: string, why: string]> = {
+  "twice-k": ["2b: the k part of the middle term, doubled", "2b doubles every part of the middle term, so double its number of k first."],
+  "twice-number": ["2b: the number part of the middle term, doubled", "Double the number part of the middle term too, keeping its sign: different signs give a negative product."],
+  "ends-k": ["a + c: the k parts of the ends", "Add the k parts of the first and last terms."],
+  "ends-number": ["a + c: the number parts of the ends", "Add the number parts of the first and last terms with their signs; adding a negative number takes it away."],
+  "number-side": ["Numbers on one side", "Move the doubled number across to the numbers of a + c: take it away, and taking away a negative number adds it."],
+  "k-coefficient": ["The number of k's on the other side", "Move the k terms of a + c across to 2b's k terms: take them away."],
+  "k-value": ["Divide to find k", "Divide by the number in front of k. Different signs give a negative answer, the same signs a positive one."],
+};
 const linK0 = (c: number, d: number) => (d === 0 ? `${c === 1 ? "" : c}k` : linK(c, d));
 const auapc = F({
   id: "auapc",
@@ -750,6 +882,7 @@ const auapc = F({
     return {
       steps: [
         st("condition", "model", AP, `Three numbers a, b, c are in AP when b − a = c − b, that is 2b = a + c: 2(${linK0(r, s)}) = (${linK0(pp, q)}) + (${linK0(t, u)})`, "2b = a + c"),
+        ...apcOps(p).steps,
         st("collect", "simplify", LIN, `${2 * r}k ${signed0(2 * s)} = ${pp + t}k ${signed0(q + u)}, so ${nf(2 * r - pp - t)}k = ${nf(q + u - 2 * s)}`, q + u - 2 * s),
         st("solve", "divide", LIN, `k = ${k}`, k),
       ],
@@ -775,8 +908,9 @@ const auapc = F({
   distractors: ([k]) => [k + 1, k - 1, -k],
   stepWhy: (s) => {
     const w: Record<string, string[]> = { "condition": ["Three numbers are in AP when the middle one is the same step from both ends, so 2b = a + c."], "collect": ["Collecting like terms on each side makes the equation simpler."], "solve": ["Dividing by the number in front of k leaves k on its own."] };
-    return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+    return (APC_OPS[s.id] ? [APC_OPS[s.id][1]] : null) ?? w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
   },
+  explain: (s) => (APC_OPS[s.id] ? opSay(APC_OPS[s.id][0], s) : say(s)),
   domain: [[-5, 8], [1, 4], [1, 5], [1, 4], [-9, 9], [-9, 9]],
   keep: (p) => {
     const [k, pp, r, t, q, s] = p;
@@ -1022,7 +1156,9 @@ const auqsplit = F({
     const [A, B, C] = splitABC(p);
     return {
       steps: [
+        ...splitOps(p).steps.slice(0, 1),
         st("product", "multiply", FAC, `a × c = ${A} × ${pn(C)} = ${nf(A * C)}: find two numbers with this product and sum ${nf(B)}: ${nf(a * d)} and ${nf(b * c)}`, `${nf(a * d)}, ${nf(b * c)}`),
+        ...splitOps(p).steps.slice(1),
         st("factor", "factorise", FAC, `Group and factorise: (${linT(a, b)})(${linT(c, d)}) = 0`, `(${linT(a, b)})(${linT(c, d)})`),
         st("roots", "solve", LIN, `Each bracket is 0: x = ${rat(-b, a)} or x = ${rat(-d, c)}`, `${rat(-b, a)}, ${rat(-d, c)}`),
       ],
@@ -1044,8 +1180,9 @@ const auqsplit = F({
   distractors: ([a, b, c, d]) => [[-b / a, d / c], [b / a, -d / c]],
   stepWhy: (s) => {
     const w: Record<string, string[]> = { "product": ["To split the middle term we need two numbers with product a × c and sum b."], "factor": ["Splitting the middle term lets us group the terms in pairs that share a bracket."], "roots": ["A product is 0 only when one of its brackets is 0, so each bracket gives a root."] };
-    return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+    return (SPLIT_OPS[s.id] ? [SPLIT_OPS[s.id][1]] : null) ?? w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
   },
+  explain: (s) => (SPLIT_OPS[s.id] ? opSay(SPLIT_OPS[s.id][0], s) : say(s)),
   domain: [[1, 6], [-9, 9], [1, 6], [-9, 9]],
   keep: ([a, b, c, d]) => a * c >= 2 && b !== 0 && d !== 0 && gcd(a, b) === 1 && gcd(c, d) === 1 && (a < c || (a === c && b < d)) && !near(-b / a, -d / c) && Math.abs(a * d + b * c) <= 30 && Math.abs(b * d) <= 40 && a * d + b * c !== 0,
   why: "(ax + b)(cx + d) = 0 with a·c ≥ 2, whole numbers up to 9, two different rational roots.",
@@ -1149,7 +1286,7 @@ const auqcs = F({
   // [b, c]
   prompt: ([b, c]) => `Write ${sum([[1, "x²"], [b, "x"], [c, ""]])} in the form (x + h)² + k by completing the square. Give (h, k); h and k may be negative or fractions.`,
   solve: ([b, c]) => ({
-    steps: [st("half", "divide", QUAD, `Half the coefficient of x: h = ${rat(b, 2)}`, rat(b, 2)), st("adjust", "subtract", QUAD, `(x + h)² adds h² = ${rat(b * b, 4)}, so k = ${nf(c)} − ${rat(b * b, 4)} = ${rat(4 * c - b * b, 4)}`, rat(4 * c - b * b, 4))],
+    steps: [...cqsOps(b, c).o.steps.slice(0, 1), st("half", "divide", QUAD, `Half the coefficient of x: h = ${rat(b, 2)}`, rat(b, 2)), ...cqsOps(b, c).o.steps.slice(1), st("adjust", "subtract", QUAD, `(x + h)² adds h² = ${rat(b * b, 4)}, so k = ${nf(c)} − ${rat(b * b, 4)} = ${rat(4 * c - b * b, 4)}`, rat(4 * c - b * b, 4))],
     answer: tup([rat(b, 2), rat(4 * c - b * b, 4)]),
   }),
   // independent: expand (x + h)² + k at three values of x and compare with x² + bx + c
@@ -1157,15 +1294,20 @@ const auqcs = F({
     const t = tupleNums(v, 2);
     return !!t && [-2, 0.5, 3].every((x) => Math.abs((x + t[0]) ** 2 + t[1] - (x * x + b * x + c)) < 1e-9);
   },
-  bugs: ([b, c]) => [
+  bugs: ([b, c]) => {
+    const own = [
     bug("square-added", "procedural", QUAD, `h² was added to c instead of taken away; (x + h)² already contains + h², so it must be removed again.`, tup([rat(b, 2), rat(4 * c + b * b, 4)])),
     bug("not-halved", "recall", QUAD, `h was taken as the whole coefficient ${nf(b)}; (x + h)² = x² + 2hx + h², so h is half of it.`, tup([nf(b), nf(c - b * b)])),
     bug("sign-of-h", "procedural", QUAD, `The sign of h was changed; with + ${nf(b)}x the bracket is (x ${b < 0 ? "−" : "+"} ${rat(Math.abs(b), 2)}).`, tup([rat(-b, 2), rat(4 * c - b * b, 4)])),
-  ],
+    ];
+    // arith-ops@1: a sign slip in b ÷ 2 or 4 × c (a positive times a negative made positive), operation by operation
+    return [...own, ...signBug((o) => cqsOps(b, c, o).hk, tup([rat(b, 2), rat(4 * c - b * b, 4)]), own)];
+  },
   stepWhy: (s) => {
     const w: Record<string, string[]> = { "half": ["(x + h)² = x² + 2hx + h², so h is half the coefficient of x."], "adjust": ["Writing (x + h)² adds h², so the same amount is taken away to keep the expression equal."] };
-    return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+    return (CQS_OPS[s.id] ? [CQS_OPS[s.id][1]] : null) ?? w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
   },
+  explain: (s) => (CQS_OPS[s.id] ? opSay(CQS_OPS[s.id][0], s) : say(s)),
   domain: [[-10, 10], [-15, 15]],
   keep: ([b]) => b !== 0,
   why: "Monic quadratics x² + bx + c with b from −10 to 10 (not 0) and c from −15 to 15.",
@@ -1260,6 +1402,26 @@ const auqwp = F({
 // ================================================================ section formula, ratio of division, centroid (plane)
 
 /** [x1, y1, ux, uy, m, n]: A, B = A + (m + n)u, and the point P = A + mu dividing AB in m : n. */
+/** arith-ops@1 (ausec): x = (m·x₂ + n·x₁)/(m + n) and the same for y, one operation at a time. */
+function secWork(o: Ops, p: number[]): { o: Ops; P: string } {
+  const [, , , , m, n] = p;
+  const { A, B } = secPts(p);
+  const w = o.add("weights", m, n);
+  const one = (c: "x" | "y", i: number) => o.div(`${c}-value`, o.add(`${c}-sum`, o.mul(`${c}-m`, m, B[i]), o.mul(`${c}-n`, n, A[i])), w);
+  const x = one("x", 0);
+  return { o, P: P2(x, one("y", 1)) };
+}
+const SEC_OPS: Record<string, [label: string, why: string]> = {
+  "weights": ["m + n, the bottom of the formula", "The weights m and n together say how many equal parts AB is cut into."],
+  "x-m": ["m × x₂", "B's x-coordinate is weighted by m, the part of the ratio next to A. Keep the sign: different signs give a negative product."],
+  "x-n": ["n × x₁", "A's x-coordinate is weighted by n. Keep the sign of the coordinate."],
+  "x-sum": ["m·x₂ + n·x₁", "Add the two weighted x-coordinates with their signs; adding a negative number takes it away."],
+  "x-value": ["x = (m·x₂ + n·x₁) ÷ (m + n)", "Divide by m + n to share the weighted sum out: different signs give a negative answer."],
+  "y-m": ["m × y₂", "Now the same for y: B's y-coordinate is weighted by m, keeping its sign."],
+  "y-n": ["n × y₁", "A's y-coordinate is weighted by n, keeping its sign."],
+  "y-sum": ["m·y₂ + n·y₁", "Add the two weighted y-coordinates with their signs."],
+  "y-value": ["y = (m·y₂ + n·y₁) ÷ (m + n)", "Divide by m + n; different signs give a negative answer, the same signs a positive one."],
+};
 const secPts = ([x1, y1, ux, uy, m, n]: number[]) => ({ A: [x1, y1], B: [x1 + (m + n) * ux, y1 + (m + n) * uy], P: [x1 + m * ux, y1 + m * uy] });
 const secAsk = ([, , , , m, n]: number[]) =>
   m === 1 && n === 1 ? "the midpoint of AB" : m + n === 3 ? `the point of trisection of AB nearer to ${m === 1 ? "A" : "B"}` : `the point that divides AB internally in the ratio ${m} : ${n}`;
@@ -1280,6 +1442,7 @@ const ausec = F({
     return {
       steps: [
         st("ratio", "read", DIST, m + n === 3 && m * n === 2 ? `Nearer to ${m === 1 ? "A" : "B"} means AP : PB = ${m} : ${n}` : `AP : PB = ${m} : ${n}`, `${m}:${n}`),
+        ...secWork(ops(DIST), p).o.steps,
         st("formula", "substitute", DIST, `P = ((${m} × ${pn(B[0])} + ${n} × ${pn(A[0])})/${m + n}, (${m} × ${pn(B[1])} + ${n} × ${pn(A[1])})/${m + n}) = ${P2(P[0], P[1])}`, P2(P[0], P[1])),
       ],
       answer: P2(P[0], P[1]),
@@ -1312,8 +1475,9 @@ const ausec = F({
   },
   stepWhy: (s) => {
     const w: Record<string, string[]> = { "ratio": ["The section formula needs the ratio in which P divides the segment."], "formula": ["The section formula takes a weighted average of the two ends: the further end gets the smaller weight."] };
-    return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+    return (SEC_OPS[s.id] ? [SEC_OPS[s.id][1]] : null) ?? w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
   },
+  explain: (s) => (SEC_OPS[s.id] ? opSay(SEC_OPS[s.id][0], s) : say(s)),
   domain: [[-6, 6], [-6, 6], [-3, 3], [-3, 3], [1, 4], [1, 4]],
   keep: (p) => {
     const [, , ux, uy, m, n] = p;
