@@ -21,6 +21,9 @@ const FIXTURES: Record<string, Case[]> = {
   smallerFromLarger: [["sub", 52, 27, 35], ["sub", 908, 235, 733], ["sub", 75, 23, null], ["sub", 27, 52, null]],
   // fbottom(b, d): the bottom two fractions are added over; fscale(b, L): what a top over b is multiplied by to rename it over L
   addTopsBottoms: [["fbottom", 2, 3, 5], ["fbottom", 4, 8, 12], ["fscale", 2, 5, 1], ["fscale", 3, 6, 1], ["fbottom", 5, 5, null], ["fscale", 6, 6, null], ["add", 1, 1, null], ["div", 2, 5, null]],
+  keepSign: [["move", 11, 5, 16], ["move", 9, 8, 17], ["move", -17, -20, -37], ["move", 1, -2, -1], ["move", 5, 0, null], ["add", 11, 5, null], ["sub", 11, 5, null]],
+  // an evaluation-order slip: no single operation changes; the worker applies it (below)
+  leftToRight: [["add", 2, 3, null], ["mul", 3, 4, null], ["sub", 20, 10, null], ["div", 12, 4, null]],
 };
 test("fixtures: every slip in the catalogue has hand-worked cases", () => {
   assert.deepEqual(Object.keys(FIXTURES).sort(), Object.keys(SLIPS).sort());
@@ -45,6 +48,18 @@ test("calculation: precedence, signs, powers and brackets", () => {
   assert.equal(val("2(3)"), null);
   assert.equal(val("x + 1"), null);
 });
+test("calculation: a child working strictly left to right (brackets still first)", () => {
+  const ltr = new LabChild(["leftToRight"], { kind: "unsuccessful" });
+  assert.equal(val("2 + 3 × 4", ltr), 20); // (2 + 3) × 4
+  assert.equal(val("27 − 3 × 5", ltr), 120); // (27 − 3) × 5
+  assert.equal(val("24 + 12 ÷ 4", ltr), 9); // 36 ÷ 4
+  assert.equal(val("2 × 3 + 4", ltr), 10); // left to right is right here
+  assert.equal(val("20 − 10 + 7", ltr), 17);
+  assert.equal(val("(2 + 3) × 4", ltr), 20);
+  assert.equal(val("11 × (10 − 5)", ltr), 55);
+  assert.equal(val("2 + (3 × 4)", ltr), 14); // brackets first
+  assert.equal(val("2 + 3 × 4"), 14);
+});
 test("calculation: the asked part of a question's words", () => {
   const cases: [string, string | null][] = [
     ["126 ÷ 7 = ?", "126 ÷ 7"], ["Work out (−8) × 4 − (−60) ÷ (−4).", "(−8) × 4 − (−60) ÷ (−4)"], ["Which equals 8 × 6?", "8 × 6"],
@@ -52,7 +67,7 @@ test("calculation: the asked part of a question's words", () => {
     ["4 + 13 = ? (You can count on from 4 on the number line.)", "4 + 13"], ["Find the value of 2⁰ + 4⁰.", "2⁰ + 4⁰"],
     ["6 × 2 = 12. Double it: 6 × 4 = ?", "6 × 4"], ["Work out 9 × 9 − (−48) ÷ 6. Choose one.", "9 × 9 − (−48) ÷ 6"],
     ["Build the 18 times table from facts you know: 18 × 7 = 10 × 7 + 8 × 7. What is 18 × 7? Choose one.", "10 × 7 + 8 × 7"],
-    ["? × 7 = 56. What is the missing number?", null], ["Solve x² − 5x + 6 = 0. Give both solutions, separated by a comma.", null],
+    ["? × 7 = 56. What is the missing number?", null], ["Find x: 5x = 5.", null], ["Find x: x ÷ 2 = 12.", null], ["Solve x² − 5x + 6 = 0. Give both solutions, separated by a comma.", null],
   ];
   for (const [p, want] of cases) assert.equal(askedCalculation(p), want, p);
 });
@@ -76,6 +91,14 @@ const WORKED: [slips: string[], qid: string, text: string, fired: string[]][] = 
   [["addTopsBottoms"], "gen:aefword:2,3,5,8,1,1", "1/24", []], // a jug, milk poured out: taken away, which the slip does not touch
   [[], "eq-d2", "2", []], // 1/3 = □/6: 6 ÷ 3 = 2, 1 × 2
   [[], "fm-d1", "B", []], // the pieces are not equal
+  [["leftToRight"], "gen:agbod:0,2,3,4", "20", ["leftToRight"]], // 2 + 3 = 5, then 5 × 4
+  [[], "gen:agbod:0,2,3,4", "14", []],
+  [["leftToRight"], "gen:agbod:2,17,2,7", "133", []], // (17 + 2) × 7: brackets first, right anyway
+  [["leftToRight"], "gen:agbod:2,33,7,11:w", "440", []], // the story acted out: (33 + 7) chairs in each of 11 rows
+  [["leftToRight"], "gen:agterm:59,0", "6", ["leftToRight"]], // (7 + 5) × 9 + (4 + 2) × 3 + 40 ÷ 4 cut at every sign: 6 pieces
+  [[], "gen:agterm:59,0", "3", []],
+  [["leftToRight"], "gen:agwrite:1,33,4,4", "A", ["leftToRight"]], // story 33 − 16 = 17; its own values 25, 116, 116, 33: nearest A
+  [[], "gen:agwrite:1,33,4,4", "B", []], // 33 − 4 × 4 = 17
   [["tables78"], "mt-p1", "B", ["tables78"]], // 8 × 6 = 46: option B
   [[], "mt-p1", "C", []],
   [["signMul"], "gen:apmmul:-3,-3,1,-2,4,-1,5,0", "[[27, 3], [14, 1]]", ["signMul"]], // (−3)(4)+(−3)(5) = 12+15 …
@@ -94,6 +117,16 @@ const WORKED: [slips: string[], qid: string, text: string, fired: string[]][] = 
   [["signMul"], "gen:ajfspl:3,-8,6,7", "(-7, 8)", ["signMul"]], // 18x² − 27x − 56: (−8) × 6 taken as 48, so no pair checks; the closest
   [[], "gen:alsplit:0,4,-5,3,-2", "-15,-8", []], // r + s = −23, rs = 120: 120 ÷ (−15) = −8 and −15 + (−8) = −23
   [["signMul"], "gen:alsplit:1,2,1,1,-3", "3,1/2", ["signMul"]], // 2x² − 5x − 3: 2 × (−3) taken as 6, 6 ÷ (−6) as 1 (sum −5), and the zero −1 ÷ 2 as 1/2
+  [["keepSign"], "gen:lin:2,5,3", "8", ["keepSign"]], // 2x + 5 = 11: the + 5 moved as + 5, 2x = 16
+  [[], "gen:lin:2,5,3", "3", []],
+  [["keepSign"], "gen:lboth:9,7,8,2", "16/17", ["keepSign"]], // 9x + 7 = 8x + 9: 9x + 8x = 9 + 7
+  [["keepSign"], "gen:lbrk:5,-4,2,1", "-37/7", ["keepSign"]], // 5(x − 4) = 2x − 17: 5x − 20; 5x + 2x = −17 + (−20)
+  [[], "gen:lbrk:5,-4,2,1", "1", []],
+  [["keepSign"], "gen:ahone:0,4,1", "9", ["keepSign"]], // x + 4 = 5: x = 5 + 4
+  [["keepSign"], "gen:ahone:3,2,1", "2", []], // x ÷ 2 = 1: undone by multiplying, no term moved
+  [[], "gen:linev:2,-10,1", "-8", []],
+  [["keepSign"], "gen:aulwp:0,2,1,3", "5", ["keepSign"]], // x + (x + 1) + (x + 2) = 12: 3x = 12 + 3
+  [["keepSign"], "gen:auleq:0,2,3,4", "A", []], // writing the story as 2x + 3 = 11 moves nothing
 ];
 for (const [slips, qid, text, fired] of WORKED) {
   test(`worked: ${qid} with ${slips.join("+") || "no slip"} → ${text}`, () => {
