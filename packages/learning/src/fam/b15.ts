@@ -5141,7 +5141,9 @@ const NEW15: Def[] = [
     solve: (p) => {
       const [f, a, b] = p;
       const cond = f % 2 === 0 ? `${b * b} − ${4 * a}k ${f < 2 ? "≥" : "<"} 0` : `k² − ${4 * a * b} ${f < 2 ? "≥" : "<"} 0`;
-      return { steps: [{ id: "disc", op: "write", competency: DISC, inputs: [f], value: cond }, { id: "solve", op: "solve", competency: f % 2 === 0 ? INEQ : NLI, inputs: [cond], value: dkrAns(p) }], answer: dkrAns(p) };
+      // arith-ops@1: b² of a negative b is its own step (operationTagged records the integer multiplication it uses)
+      const sq = f % 2 === 0 ? [{ id: "b-squared", op: "multiply", competency: DISC, inputs: [b, b], value: b * b }] : [];
+      return { steps: [...sq, { id: "disc", op: "write", competency: DISC, inputs: [f], value: cond }, { id: "solve", op: "solve", competency: f % 2 === 0 ? INEQ : NLI, inputs: [cond], value: dkrAns(p) }], answer: dkrAns(p) };
     },
     // independent: test every k = j/120 in [−30, 30]: does the quadratic with that k have real roots? (sign of b² − 4ac in whole numbers)
     validate: ([f, a, b], v) =>
@@ -5166,10 +5168,11 @@ const NEW15: Def[] = [
     variants: ([f, a, b]) => [[(f + 2) % 4, a, b]].filter(dkrOk),
     stepWhy: (s) =>
       ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+        "b-squared": ["b² is b times itself: two negatives give a positive, so b² is never negative."],
         "disc": ["The roots involve √(b² − 4ac). They are real when that number is not negative, and not real when it is negative."],
         "solve": ["Solve the inequality for k."],
       }),
-    explain: (s) => (s.id === "disc" ? `${s.inputs[0] === 0 || s.inputs[0] === 1 ? "Real roots" : "No real roots"} ⇔ ${s.value}` : `Solve for k: ${s.value}`),
+    explain: (s) => (s.id === "b-squared" ? `b² = ${Number(s.inputs[0]) < 0 ? `(−${-Number(s.inputs[0])})` : s.inputs[0]} × ${Number(s.inputs[1]) < 0 ? `(−${-Number(s.inputs[1])})` : s.inputs[1]} = ${s.value}` : s.id === "disc" ? `${s.inputs[0] === 0 || s.inputs[0] === 1 ? "Real roots" : "No real roots"} ⇔ ${s.value}` : `Solve for k: ${s.value}`),
     domain: D_DKR,
     keep: dkrOk,
     difficulty: ([f]) => (f === 0 ? 1 : f === 2 ? 2 : 3),
