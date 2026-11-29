@@ -467,6 +467,35 @@ const MRULES: { text: string; f: (i: number, j: number) => R }[] = [
 const MRULE_TYPED = ["i + j", "i - j", "2i + j", "i*j", "(i + 2j)^2/2", "abs(i - 3j)/2", "i^2 - j", "(i - j)^2", "3i - 2j", "i/j"];
 const D_MCON: [number, number][] = [[1, 3], [1, 3], [0, 9], [0, 1]];
 const mconOk = (p: number[]) => inD(p, D_MCON) && p[0] * p[1] >= 2;
+/**
+ * arith-ops@2 (apmcon): the signed or many-digit arithmetic of each entry as its own step (two numbers in, one out), so
+ * recovery can see i − 3j = −5 or 9 × 9 = 81. Rules whose entries are small positive facts (i + j, 2i + j, ij, i/j) have none.
+ */
+const SUBN = "₀₁₂₃₄₅₆₇₈₉";
+const sgn16 = (v: number) => (v < 0 ? `(−${-v})` : String(v));
+function mconOps([m, n, t]: number[]): Step[] {
+  const out: Step[] = [];
+  const mk = (id: string, op: string, a: number, b: number, v: number) => out.push(st(id, op, MAT, [a, b], v));
+  for (let i = 1; i <= m; i++)
+    for (let j = 1; j <= n; j++) {
+      const at = `${i}${j}`;
+      if (t === 1) mk(`diff-${at}`, "subtract", i, j, i - j);
+      else if (t === 4) { const u = i + 2 * j; mk(`square-${at}`, "multiply", u, u, u * u); if (u % 2 === 0) mk(`half-${at}`, "divide", u * u, 2, (u * u) / 2); }
+      else if (t === 5) { mk(`triple-${at}`, "multiply", 3, j, 3 * j); mk(`diff-${at}`, "subtract", i, 3 * j, i - 3 * j); }
+      else if (t === 6) mk(`diff-${at}`, "subtract", i * i, j, i * i - j);
+      else if (t === 7) { mk(`diff-${at}`, "subtract", i, j, i - j); mk(`square-${at}`, "multiply", i - j, i - j, (i - j) ** 2); }
+      else if (t === 8) mk(`diff-${at}`, "subtract", 3 * i, 2 * j, 3 * i - 2 * j);
+    }
+  return out;
+}
+const MCON_SAY: Record<string, string> = { triple: "3j", diff: "take away, with the sign", square: "square it", half: "halve it" };
+const MCON_WHY: Record<string, string> = {
+  triple: "The rule takes 3j away from i, so first multiply the column number j by 3.",
+  diff: "Put the row number i and the column number j into the rule. Taking a bigger number from a smaller one gives a negative number.",
+  square: "The rule squares this number: multiply it by itself; two negatives give a positive.",
+  half: "The rule then divides by 2: halve the square to get the entry.",
+};
+const mconAt = (id: string) => /-(\d)(\d)$/.exec(id);
 const mconA = ([m, n, t]: number[]): M => Array.from({ length: m }, (_, i) => Array.from({ length: n }, (_, j) => MRULES[t].f(i + 1, j + 1)));
 
 // ---------------------------------------------------------------- order and type of a matrix
@@ -534,6 +563,21 @@ function mtyRead(A: number[][]): number {
 // ---------------------------------------------------------------- equality of matrices
 const D_MEQ: [number, number][] = [[0, 2], [-6, 6], [-6, 6], [-5, 5]];
 const meqOk = (p: number[]) => inD(p, D_MEQ) && (p[0] === 2 || p[3] === 0) && !(p[1] === p[2] && p[0] < 2);
+/** apmeq: the equations from equal entries solved one operation at a time (two numbers in, one out). */
+function meqOps([f, x, y, z]: number[]): Step[] {
+  const o = (id: string, op: string, a: number, b: number, v: number) => st(id, op, MAT, [a, b], v);
+  if (f === 0) return [o("add-equations", "add", x + y, x - y, 2 * x), o("x-value", "divide", 2 * x, 2, x), o("y-value", "subtract", x + y, x, y)];
+  if (f === 1) return [o("double-first", "multiply", 2, 2 * x - y, 2 * (2 * x - y)), o("add-equations", "add", 2 * (2 * x - y), x + 2 * y, 5 * x), o("x-value", "divide", 5 * x, 5, x), o("twice-x", "multiply", 2, x, 2 * x), o("y-value", "subtract", 2 * x, 2 * x - y, y)];
+  return [o("x-value", "subtract", x + 3, 3, x), o("y-value", "divide", 2 * y, 2, y), o("z-value", "add", z - 4, 4, z)];
+}
+const MEQ_SAY: Record<string, [string, string]> = {
+  "double-first": ["Double the first equation", "Doubling 2x − y = … makes −2y, which cancels the +2y of the other equation when they are added. Keep the sign."],
+  "add-equations": ["Add the two equations", "Adding the equations makes the y terms cancel; add the right sides with their signs."],
+  "x-value": ["Find x", "Undo what was done to x: divide, or take away, keeping the sign."],
+  "twice-x": ["2x", "Put x back into 2x − y: work out 2x first, keeping the sign."],
+  "y-value": ["Find y", "What is left for y comes from taking away, with the signs: taking away a negative number adds."],
+  "z-value": ["Find z", "z − 4 equals the entry, so add 4 back, with the sign."],
+};
 function meqText([f, x, y, z]: number[]) {
   const M = (rows: string[][]) => `[${rows.map((r) => `[${r.join(", ")}]`).join(", ")}]`;
   if (f === 0) return `If ${M([["x + y", "3"], ["−1", "x − y"]])} = ${M([[n_(x + y), "3"], ["−1", n_(x - y)]])}, find x and y. Write the answer as (x, y).`;
@@ -3413,7 +3457,8 @@ const NEW16: Def[] = [
     prompt: ([m, n, t, T]) => `Construct the ${m} × ${n} matrix A = [aᵢⱼ] whose elements are given by aᵢⱼ = ${MRULES[t].text}${T ? ", and write its transpose Aᵀ" : ""}. Write ${T ? "Aᵀ" : "A"} as [[…], […]], row by row. (Fractions are fine as entries.)`,
     solve: (p) => {
       const A = mconA(p);
-      return { steps: [st("entries", "evaluate", MAT, [MRULES[p[2]].text], matS(A)), ...(p[3] ? [st("transpose", "transpose", "MATH.matrices.transpose-symmetry", ["Aᵀ"], matS(mT(A)))] : [])], answer: matS(p[3] ? mT(A) : A) };
+      // arith-ops@2: each entry's signed or many-digit arithmetic first, then the matrix it makes
+      return { steps: [...mconOps(p), st("entries", "evaluate", MAT, [MRULES[p[2]].text], matS(A)), ...(p[3] ? [st("transpose", "transpose", "MATH.matrices.transpose-symmetry", ["Aᵀ"], matS(mT(A)))] : [])], answer: matS(p[3] ? mT(A) : A) };
     },
     // independent: read the rule as an expression and evaluate it for each (i, j) with the expression evaluator
     validate: ([m, n, t, T], v) => {
@@ -3448,8 +3493,8 @@ const NEW16: Def[] = [
       ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
         "entries": ["aᵢⱼ is the entry in row i and column j. Putting each position into the rule gives every entry."],
         "transpose": ["The transpose swaps rows and columns, so row i becomes column i."],
-      }),
-    explain: (s) => (s.id === "entries" ? `Put i = row number and j = column number into aᵢⱼ = ${s.inputs[0]}: A = ${s.value}` : `Rows become columns: Aᵀ = ${s.value}`),
+      }) ?? (mconAt(s.id) ? [MCON_WHY[s.id.split("-")[0]]] : null),
+    explain: (s) => (mconAt(s.id) ? `a${SUBN[Number(mconAt(s.id)![1])]}${SUBN[Number(mconAt(s.id)![2])]}, ${MCON_SAY[s.id.split("-")[0]]}: ${sgn16(Number(s.inputs[0]))} ${({ subtract: "−", multiply: "×", divide: "÷" } as Record<string, string>)[s.op]} ${sgn16(Number(s.inputs[1]))} = ${String(s.value).replace(/^-/, "−")}` : s.id === "entries" ? `Put i = row number and j = column number into aᵢⱼ = ${s.inputs[0]}: A = ${s.value}` : `Rows become columns: Aᵀ = ${s.value}`),
     domain: D_MCON,
     keep: mconOk,
     difficulty: ([m, n, t, T]) => (m * n <= 4 && t <= 3 && !T ? 1 : t >= 4 || T ? 3 : 2),
@@ -3540,7 +3585,8 @@ const NEW16: Def[] = [
     prompt: meqText,
     solve: ([f, x, y, z]) => {
       const ans = f === 2 ? `(${n_(x)}, ${n_(y)}, ${n_(z)})` : `(${n_(x)}, ${n_(y)})`;
-      return { steps: [st("equate", "compare", MAT, ["corresponding entries"], f === 2 ? "three equations" : "two simultaneous equations"), st("solve", "solve", f === 2 ? LIN : "MATH.algebra.linear-systems", [f], ans)], answer: ans };
+      // arith-ops@2: solving the equations one operation at a time (adding them, dividing, putting back)
+      return { steps: [st("equate", "compare", MAT, ["corresponding entries"], f === 2 ? "three equations" : "two simultaneous equations"), ...meqOps([f, x, y, z]), st("solve", "solve", f === 2 ? LIN : "MATH.algebra.linear-systems", [f], ans)], answer: ans };
     },
     // independent: substitute into every entry
     validate: ([f, x, y, z], v) => {
@@ -3569,8 +3615,8 @@ const NEW16: Def[] = [
       ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
         "equate": ["Two matrices are equal only when every pair of matching entries is equal. That turns one matrix equation into ordinary equations."],
         "solve": ["Solve the equations together."],
-      }),
-    explain: (s) => (s.id === "equate" ? `Equal matrices have equal ${s.inputs[0]}: ${s.value}` : `Solving: ${s.value}`),
+      }) ?? (MEQ_SAY[s.id] ? [MEQ_SAY[s.id][1]] : null),
+    explain: (s) => (MEQ_SAY[s.id] ? `${MEQ_SAY[s.id][0]}: ${sgn16(Number(s.inputs[0]))} ${({ add: "+", subtract: "−", multiply: "×", divide: "÷" } as Record<string, string>)[s.op]} ${sgn16(Number(s.inputs[1]))} = ${String(s.value).replace(/^-/, "−")}` : s.id === "equate" ? `Equal matrices have equal ${s.inputs[0]}: ${s.value}` : `Solving: ${s.value}`),
     domain: D_MEQ,
     keep: meqOk,
     difficulty: ([f]) => (f === 2 ? 1 : f === 0 ? 2 : 3),

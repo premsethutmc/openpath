@@ -4,7 +4,7 @@
  * tenths and hundredths, even and odd, large numbers in the Indian system, × and ÷ by 10, 100, 1000, rounding,
  * and multi-step money and capacity problems. Written by OpenPath; CC0.
  */
-import type { Bug, Def, Value, Visual } from "../family-kit";
+import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { numericValue } from "../answer-types";
 
 const PATR = "MATH.algebra.pattern-rules";
@@ -5143,6 +5143,36 @@ const surOpQ = ([kind, x, y, mi]: number[]) => {
   const base = [String(x), surdS(x, m), String(x * x), `√${A - B}`];
   return { text: `√${A} ÷ √${B}`, base, val: x };
 };
+/**
+ * arith-ops@2 (aerat): the numbers of rationalising, one operation each (two numbers in, one out), so recovery sees the
+ * signed product a × (∓c) and b − c²: c², the new denominator, the number part of the top, and the common factor divided
+ * out (by −g when the denominator came out negative, which also moves its sign to the top).
+ */
+function ratOps([kind, a, b, c, sg]: number[]): Step[] {
+  const o = (id: string, op: string, x: number, y: number, v: number): Step => ({ id, op, competency: SURD, inputs: [x, y], value: v === 0 ? 0 : v });
+  if (kind === 0) {
+    const g = gcd2(a, b);
+    return g > 1 ? [o("simplify-top", "divide", a, g, a / g), o("simplify-bottom", "divide", b, g, b / g)] : [];
+  }
+  const d = b - c * c, q0 = (sg ? 1 : -1) * a * c;
+  const g = gcd2(gcd2(a, Math.abs(q0)), Math.abs(d)) * (d < 0 ? -1 : 1);
+  return [
+    o("c-squared", "multiply", c, c, c * c),
+    o("denominator", "subtract", b, c * c, d),
+    o("number-top", "multiply", a, (sg ? 1 : -1) * c, q0),
+    ...(g !== 1 ? [o("simplify-root", "divide", a, g, a / g), o("simplify-number", "divide", q0, g, q0 / g), o("simplify-bottom", "divide", d, g, d / g)] : []),
+  ];
+}
+const RAT_OPS: Record<string, [string, string]> = {
+  "c-squared": ["c²", "The conjugate makes the bottom (√b)² − c² = b − c², so square c first."],
+  "denominator": ["The new denominator b − c²", "Take c² away from b; if c² is bigger the denominator is negative."],
+  "number-top": ["The number part of the top", "The top a is multiplied by the conjugate; its number part is a times the conjugate's number, keeping the sign."],
+  "simplify-root": ["Divide by the common factor: the root's number", "Cancel the common factor of the top and the bottom; dividing by a negative number changes the sign."],
+  "simplify-number": ["Divide by the common factor: the number term", "Divide the number term by the same factor, keeping the sign."],
+  "simplify-top": ["Divide by the common factor: the top", "a√b over b: cancel the factor that a and b share."],
+  "simplify-bottom": ["Divide by the common factor: the bottom", "Divide the bottom by the same factor, keeping the sign, so the value does not change."],
+};
+const sgn05 = (v: number) => (v < 0 ? `(−${-v})` : String(v));
 const ratQ = ([kind, a, b, c, sg]: number[]) => {
   if (kind === 0) {
     // a/√b = a√b / b, simplified
@@ -5952,7 +5982,8 @@ const SURD_MORE: Def[] = [
     choices: (p) => shuffled(`aerat:${p}`, ratQ(p).base).choices,
     solve: (p) => {
       const q = shuffled(`aerat:${p}`, ratQ(p).base);
-      return { steps: [{ id: p[0] ? "conjugate" : "root", op: "multiply", competency: SURD, inputs: [ratQ(p).text], value: q.at(0) }], answer: q.at(0) };
+      // arith-ops@2: the numbers first, then the method's step (which writes the result)
+      return { steps: [...ratOps(p), { id: p[0] ? "conjugate" : "root", op: "multiply", competency: SURD, inputs: [ratQ(p).text], value: q.at(0) }], answer: q.at(0) };
     },
     // independent: evaluate the option and the original expression as decimals, and check the option's denominator has no root
     validate: (p, v) => {
@@ -5976,10 +6007,10 @@ const SURD_MORE: Def[] = [
           ];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "root"
+    stepWhy: (s) => (RAT_OPS[s.id] ? [RAT_OPS[s.id][1]] : s.id === "root"
         ? ["A root times itself gives a whole number, so multiplying top and bottom by it clears the root from the bottom. Multiplying top and bottom by the same thing keeps the value."]
         : ["(a + b)(a − b) = a² − b², so the conjugate squares each root and the roots disappear from the bottom."]),
-    explain: (s) => (s.id === "root" ? `Multiply top and bottom of ${s.inputs[0]} by the root in the bottom` : `Multiply top and bottom of ${s.inputs[0]} by the conjugate (change the sign between the terms); the bottom becomes a difference of squares`),
+    explain: (s) => (RAT_OPS[s.id] ? `${RAT_OPS[s.id][0]}: ${sgn05(Number(s.inputs[0]))} ${s.op === "multiply" ? "×" : s.op === "divide" ? "÷" : "−"} ${sgn05(Number(s.inputs[1]))} = ${String(s.value).replace(/^-/, "−")}` : s.id === "root" ? `Multiply top and bottom of ${s.inputs[0]} by the root in the bottom` : `Multiply top and bottom of ${s.inputs[0]} by the conjugate (change the sign between the terms); the bottom becomes a difference of squares`),
     domain: [[0, 1], [1, 12], [2, 15], [0, 4], [0, 1]],
     cap: 400,
     difficulty: ([kind, a, b]) => (kind === 1 ? 3 : a % b === 0 ? 1 : 2),
