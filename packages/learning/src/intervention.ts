@@ -169,8 +169,7 @@ function workTogether(m: Module, competency: string, records: LearnerRecords, se
   const last = walked.at(-1);
   const alone = last ? mine.filter((a) => a.at > last.at && independentAttempt(a)) : [];
   // after a walk-through: one like it alone; right, and the next is alone too (the ordinary checks take over once it shows)
-  // (at most three alone: a skill still not shown after three right is held by something else, which the ordinary steps handle)
-  if (last && alone.length < 3 && (!alone.length || rightAnswer(alone.at(-1)!))) {
+  if (last && (!alone.length || rightAnswer(alone.at(-1)!))) {
     // easier-first@1: the first one alone after a walk-through is the easiest fresh check; after a right one, the ordinary order
     const q = (!alone.length ? easiest(m, "check", records) : null) ?? fromPool(m, "check", records);
     if (q) return { phase: "check", question: q, why: `together@1: alone after walk-through ${walked.length}`, reason: alone.length ? "Right on your own. One more, to be sure." : "We did that one together. Now one like it on your own." };
@@ -665,9 +664,9 @@ function moduleStep(competency: string, records: LearnerRecords, ev: SkillEviden
   }
   // step-check@1: a skill held because a problem of it went wrong alone on a step from another skill opens that problem's recovery
   // (which checks the exact step), unless the recovery has already finished or stopped for a person
-  if (!established && ev.stepHeld) {
-    const r = evidence ? recovery(ev.stepHeld.original, records, evidence, now, session) : null;
-    if (r && !["escalate", "solved", "solved_on_retry", "solved_after_help", "attempt"].includes(r.phase)) return { ...base, phase: "recover", original: ev.stepHeld.original, diagnosis: d, reason: r.reason };
+  if (evidence && !established && ev.stepHeld) {
+    const r = recovery(ev.stepHeld.original, records, evidence, now, session);
+    if (!["escalate", "solved", "solved_on_retry", "solved_after_help", "attempt"].includes(r.phase)) return { ...base, phase: "recover", original: ev.stepHeld.original, diagnosis: d, reason: r.reason };
     // cover@1: otherwise a fresh question (typed, alone) that uses that exact step: of this skill first, else of the skill the step
     // belongs to; at most three since the problem went wrong, then a person
     const sd = stepDeps(records);

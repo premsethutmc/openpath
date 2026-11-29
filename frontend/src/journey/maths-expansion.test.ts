@@ -148,12 +148,17 @@ for (const S of SKILLS) test(`${S.domain}: a wrong delayed answer is kept as fai
   const seen = new Set(L.state().records.attempts.map((a) => exposureKey(a.questionId)));
   L.recover(n.question!);
   const asked: string[] = [];
-  for (let k = 0; k < 6; k++) {
+  let retaught = false;
+  for (let k = 0; k < 10; k++) {
     const v = L.next(S.competency, { inRecovery: true });
     if (v.phase === "done") break;
+    // cover@1: when the wrong delayed answer repeats an error that was taught, a different explanation comes first (as in the real
+    // UI), then the re-verification
+    if (v.phase === "chapter" && !asked.length && /showed again/.test(v.reason ?? "")) { L.taught(v as never); retaught = true; continue; }
+    if (retaught && v.phase === "guided") { L.submit(v.question!, question(v.question!).answer, "guided"); continue; }
     // re-verification, or (continuity) one diagnostic question first: both ask a fresh question on the competency, and no
     // second teaching cycle starts after the lapse
-    assert.ok(["verify", "explore"].includes(v.phase), `${v.phase}: ${v.reason}`);
+    assert.ok(["verify", "explore", ...(retaught ? ["check"] : [])].includes(v.phase), `${v.phase}: ${v.reason}`);
     assert.equal(question(v.question!).competency, S.competency, `verification question ${v.question}`);
     assert.ok(!seen.has(exposureKey(v.question!)), `a fresh question: ${v.question}`);
     seen.add(exposureKey(v.question!)); asked.push(v.question!);

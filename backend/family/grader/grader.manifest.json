@@ -14,7 +14,7 @@
   "research/geometry-reasoner/geometry_reasoner/worker.py": "88580574b3f3ee656c51918f822cc8c27d2454ce71ef965e5074420607c26b51"
  },
  "entry": "packages/learning/src/server-grader.ts",
- "sha256": "66a816002e2daa5b03f9639d6d235f108806fc1cc35fc67ed84d8e2858c91e28",
+ "sha256": "ab1419a2e6e0d602ab0a625e5dd64d96837ee84ed26e6daca97f43ef21076998",
  "inputs": {
   "content/english/framework/en-0.2.0.json": "29d5e2f911093de7d2eb78e2e8f2259512f5559f8b1d999f5545c084094f5031",
   "content/learning/competency-additions.v1.json": "8f752dcccfcefe908e6f0b1f880249edd3fe3b55652751f2433bd26dffb97108",
@@ -215,7 +215,7 @@
   "packages/learning/src/e6-series.ts": "a2eaf70479c2624dbd25223dfcac25ab63fd6abd908011ebd2f6feea1ef3a225",
   "packages/learning/src/evidence-binding.ts": "c806bab83e4b17e0b16c0c9cdcdd79a7622bc54dbbce006e5ecb1735e20f0a7e",
   "packages/learning/src/evidence-provenance.ts": "3faaaa062bdb81e70d1c7241b08563d6cc54d31963eecd7ab76cf457cb8a706c",
-  "packages/learning/src/evidence.ts": "3f426174195c3ca3d6d0d696253835f645e472541e8e8f2422fa33e067f7fabe",
+  "packages/learning/src/evidence.ts": "6c0a253a3d143d44efbe845d671c7bdf9eb746a6eb8ed99ca2bd543e68fcff63",
   "packages/learning/src/exact-e5.ts": "cb6811fdacee8f3fdcd0fa008648d0e71db4612f59e9b180b15472721bdf500e",
   "packages/learning/src/exact/rational.ts": "d77f86970d46ccf137d86a40ae12c4a484503a4905bfb5e66f6fd722b6cf19ea",
   "packages/learning/src/explanation-review.ts": "e85de098d5c21491003d60790236a30563efb90cec8420c6a53f6c4e54f38962",
@@ -285,7 +285,7 @@
   "packages/learning/src/graph.ts": "aff0e620e2114b5154f5ee1d55018b2169bb4d9ec8306ee4ff9e1618bb3de302",
   "packages/learning/src/hypotheses.ts": "0e63819ca74bd4d7f1734ba0fd58d64ea0f39bbb28ab4ec665a36aa149e18e21",
   "packages/learning/src/independent-checker.ts": "493b7e4c8670357021d4ccb929bf7b3b1ae9f20941651ca3d809cdfdb73266d3",
-  "packages/learning/src/intervention.ts": "8450cfd67ade53875512fb6e74baf6c292c3477b599ddfe933d9f1de207fdb53",
+  "packages/learning/src/intervention.ts": "6449259d457127a66adeeedccebe95bff011a1c0b12fc2472df48a9d50448687",
   "packages/learning/src/kernel-adapter.ts": "bfaf8e026ac0ed6038ebe4f53d7ebe827a80e8b474a57f2938d71bf0f8392b57",
   "packages/learning/src/learner-vector.ts": "dc40a1983f1ec75a4c8ce72827e5ab53d43da967bb51a67289fbe7c74bfc9523",
   "packages/learning/src/library.ts": "5a02a00db0e0ccd35b0d20da080524999bb9b6efa325a324dae9f0f6c56cf7ad",
