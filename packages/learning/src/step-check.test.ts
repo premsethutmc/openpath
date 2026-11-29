@@ -89,6 +89,29 @@ describe("step-check@1", () => {
   }, 60_000);
 });
 
+describe("confirm-step@1", () => {
+  test("a discriminant reading that names no cause checks subtracting a negative on its own before teaching integer addition", () => {
+    const l = learner(10);
+    // 4 × (−20) taken as 80: the same answers fit a lost product sign and a subtracted negative
+    l.answer("gen:disc:-4,-20", "0", "original");
+    let r = l.rec("gen:disc:-4,-20");
+    for (let i = 0; i < 3 && r.phase === "investigate" && r.question; i++) { l.answer(r.question, "0", "diagnostic", { context: r.context ?? investigateContext("gen:disc:-4,-20") }); r = l.rec("gen:disc:-4,-20"); }
+    expect(r.phase).toBe("support");
+    expect(r.active).toBe(IA);
+    const q = r.established?.confirm;
+    expect(q).toBeTruthy();
+    expect(question(q!).prompt).toMatch(/− \(−\d+\)/);
+    const ms = l.module(IA, r.established ?? null);
+    expect(ms.phase).toBe("verify");
+    expect(ms.question).toBe(q);
+    // answered (wrong) on its own: the finding is taught, as before
+    l.answer(q!, "0", "practice");
+    const r2 = l.rec("gen:disc:-4,-20");
+    expect(r2.established?.confirm).toBeUndefined();
+    expect(l.module(IA, r2.established ?? null).phase).toBe("chapter");
+  }, 60_000);
+});
+
 describe("cover@1", () => {
   test("subtracting a negative has its own key; adding keeps the signs it combines", async () => {
     const { opKey } = await import("./step-check.ts");

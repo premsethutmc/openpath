@@ -4,6 +4,30 @@
  "entries": [
   {
    "date": "2026-11-29",
+   "status": "pending",
+   "title": "Two slips at once in the discriminant: each one is now checked on its own",
+   "what": "When a wrong discriminant answer could come from more than one slip (losing the minus sign in 4 × (−20), or subtracting a negative as if it were positive), the app used to start a lesson on adding and subtracting integers straight away, without ever checking that step. Now it first asks one fresh typed question with exactly that step (such as 35 − (−11) = ?) on its own, and only then teaches it. The sign of a product is still checked and taught as before. Child lab: 24 of 26 (S09 now passes).",
+   "links": [
+    {
+     "label": "Discriminant (child's view)",
+     "href": "/year/#try-skill=MATH.algebra.quadratic-discriminant"
+    },
+    {
+     "label": "Adding and subtracting integers (child's view)",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Child lab scorecard",
+     "href": "/owner/#lab"
+    },
+    {
+     "label": "Changes (owner)",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-29",
    "status": "live",
    "title": "A skill is no longer counted as learned too quickly",
    "what": "Before, two right answers could mark a skill as shown on your own even when a sign step it uses (such as multiplying or dividing by a negative inside the discriminant or an inequality) had just come out wrong and was never answered right since. Now that sign step must come out right on its own first: the app asks a fresh typed question that uses exactly that step, at most three times, and then hands over to a teacher. Quick step checks now ask the plain calculation (\"−4 × (−20) = ?\") before word problems or missing-number forms. Child lab: 23 of 26 (S14 now passes).",

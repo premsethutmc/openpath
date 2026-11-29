@@ -27,7 +27,7 @@ import { learnerVector } from "./learner-vector";
 import { quarantined } from "./question-status";
 import { modulePhasePool } from "./library";
 import { discriminatingProbe, familyOf, hypothesesFor, investigateContext, investigation, investigationTrigger, openHypothesis, teachingMatchesMisconception } from "./hypotheses";
-import { claimWording, nextFromReasoning, probeReading, reason, withTail, type Reasoning } from "./reasoning";
+import { claimWording, NEUTRAL_CLAIM, nextFromReasoning, probeReading, reason, withTail, type Reasoning } from "./reasoning";
 import { alignedPractice, teachingEligibility, type TeachingEligibility } from "./teaching-contract";
 import { contentEligibility, isMisconceptionSpecific, teachingMode, type ContentEligibility } from "./explanation-review";
 import { evidenceBasis, type EvidenceBasis } from "./misconception-evidence";
@@ -577,6 +577,8 @@ export interface Established {
   id?: string;
   /** step-check@1: when the exact step's gap was first seen (explanations since then are not given twice) */
   since?: string;
+  /** confirm-step@1: a fresh question of this skill on the problem's exact step, asked on its own before the finding is taught */
+  confirm?: string;
 }
 /** bounded-input@1 (Milestone 2): an answer that cannot be read is never marked and never an attempt (approved policy P1), so on its own it never
  *  moves the module on. After UNREADABLE_LIMIT unreadable answers to the question the module would ask next, the module does not ask it again:
@@ -662,6 +664,9 @@ function moduleStep(competency: string, records: LearnerRecords, ev: SkillEviden
   // step-check@1: recovery found that the exact step a problem uses from this skill came out wrong twice on its own (est. id
   // "step:…"), even though the skill is shown on the whole: teach it, a different explanation each time since the gap was seen;
   // with none left, a person. The recheck on that step is recovery's (step-check.ts).
+  // confirm-step@1: a finding recovery could not pin on this skill (the answers fit more than one cause) is first checked here on
+  // the problem's own step, on its own; whatever that answer shows, the finding is then taught as before
+  if (established?.confirm && !answered(records, established.confirm)) return { ...base, phase: "verify", question: established.confirm, diagnosis: d, reason: "Your answers can come about in more than one way. First one question on this step on its own." };
   if (established?.id?.startsWith(STEP_CHECK)) {
     const since = established.since ?? "";
     const delivered = (x: Strategy) => records.teaching.some((t) => t.competency === competency && t.strategy === x.id && t.at >= since);
@@ -1378,7 +1383,17 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
     if (reasoning) plan = nextFromReasoning(reasoning, q.competency);
     if (plan && plan.kind !== "unsure" && plan.competency) {
       const best = reasoning!.best!;
-      const est: Established | null = best.kind === "secure" || best.kind === "unexplained" ? null : { kind: best.kind, says: claimWording(originalQid, best.id, best.says), id: best.id };
+      const est0: Established | null = best.kind === "secure" || best.kind === "unexplained" ? null : { kind: best.kind, says: claimWording(originalQid, best.id, best.says), id: best.id };
+      // confirm-step@1: a finding on a skill this problem builds on that names no cause (claimWording: no contrast backs it, so
+      // another skill's slip fits the same answers) is not taught before that skill's own step in this problem is seen on its own
+      // once since the first try: the module asks a fresh question on that step first (step-check@1 picks it)
+      const sd = est0 && plan.kind === "support" && est0.says === NEUTRAL_CLAIM ? stepDeps(records) : null;
+      const chk = sd ? stepCheck(originalQid, plan.competency, records, tries[0].at, sd) : null;
+      const key = chk && "question" in chk ? chk.key : null;
+      const unseen = !!key && !records.attempts.some((a) => a.at > tries[0].at && sd!.targetOf(a.questionId) === plan!.competency && independentAttempt(a) && keysOf(a.questionId, sd!).has(key));
+      // typed, like every step check on its own (a choice could be picked without doing the step)
+      const confirm = unseen ? sd!.candidates(plan.competency).find((id) => keysOf(id, sd!).has(key!) && sd!.askable(id) && !id.endsWith(":mc") && question(id).type !== "choice") : undefined;
+      const est: Established | null = est0 && confirm ? { ...est0, confirm } : est0;
       if (plan.kind === "practise") return { ...base, reasoning, plan, phase: "return", active: null, reason: `${plan.why} Try the problem again.` };
       if (moduleFor(plan.competency)) {
         const r = resolved(plan.competency, est);
