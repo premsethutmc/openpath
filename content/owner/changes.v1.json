@@ -28,7 +28,8 @@
   },
   {
    "date": "2026-11-29",
-   "status": "pending",
+   "status": "live",
+   "commit": "1d48183",
    "title": "Matrices: a sign slip now leads to multiplying negative numbers, not inverse functions",
    "what": "A Class 10 child who multiplied two matrices correctly but made (−3) × 4 positive used to be sent to inverse functions, asked about it twice and handed to a teacher. Now every product and sum inside a matrix product is a step the app can see, it predicts the answer a sign slip gives (product by product, so 4 + (−2)(5) becomes 14, not 6), checks it with a second matrix, teaches multiplying negative numbers and comes back to the matrix. Matrices are now a Class 10 skill for Tamil Nadu; inverse, orthogonal, rotation and symmetric-plus-skew matrix questions stay Class 12. The competency map no longer joins skills just because one was listed after the other: 27 such links are dropped (matrices ← inverse functions, linear equations in two variables ← factor theorem, and the rest of the Class 11–12 chain), 5 are kept as background only, and the dropped ones are replaced by what the maths actually needs. Child lab: S13 now passes, with a new control S13c (the lesson does not take: the app stops for a teacher and claims nothing).",
    "links": [
