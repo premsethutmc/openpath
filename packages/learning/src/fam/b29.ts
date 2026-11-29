@@ -475,4 +475,7 @@ const ogive: Def = {
   limits: "Five equal classes, a total that is a multiple of 4, readings by straight lines between the ogive's points; drawing the ogive itself is a written task, and more-than ogives are not included.",
 };
 
-export const B29: Def[] = [gst, rd, shares, ogive];
+// cue-guard@1 (as in b13): an added ogive step whose input is the answer itself (160 ÷ 8 when the quartile is 160) would give the
+// answer away in its cue, so it is left out for that problem
+const ogiveGuarded: Def = { ...ogive, solve: (p) => { const r = ogive.solve(p); const a = typeof r.answer === "number" ? r.answer : Number(String(r.answer).replace("−", "-")); return Number.isFinite(a) ? { ...r, steps: r.steps.filter((st, i) => !(/-(share|width|into|add)$/.test(st.id) && i < r.steps.length - 1 && st.inputs.some((v) => typeof v === "number" && Math.abs(v - a) < 1e-9))) } : r; } };
+export const B29: Def[] = [gst, rd, shares, ogiveGuarded];

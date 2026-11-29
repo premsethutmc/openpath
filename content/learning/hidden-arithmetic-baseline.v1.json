@@ -2,8 +2,8 @@
   "version": "hidden-arithmetic@1",
   "samples": 8,
   "counts": {
-    "exposed": 386,
-    "partly-hidden": 71,
+    "exposed": 385,
+    "partly-hidden": 72,
     "hidden": 149,
     "no-arithmetic": 513
   },
@@ -289,6 +289,10 @@
       "hiddenSteps": 2
     },
     "ampyrs": {
+      "verdict": "partly-hidden",
+      "hiddenSteps": 1
+    },
+    "ampyrv": {
       "verdict": "partly-hidden",
       "hiddenSteps": 1
     },

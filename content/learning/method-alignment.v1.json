@@ -85,7 +85,7 @@
     {
       "competency": "MATH.geometry.pythagoras",
       "strategy": "worked_steps",
-      "contentHash": "03d254785695ac2571805598bde84403d9644354b04cd8a9294fb82c24e5a721",
+      "contentHash": "7b57982fdee15c37b5d44c317b8102188086855b98d90bc0a700e85fd6f6e5aa",
       "methods": [
         "ahpyth:shorter side",
         "pythagoras-converse",
@@ -98,7 +98,7 @@
     {
       "competency": "MATH.geometry.pythagoras",
       "strategy": "squares_on_sides",
-      "contentHash": "d195aa59f3206fd16f92cb511d357ad601ad3f09eb336ac6e29d67bbadd1b7f1",
+      "contentHash": "c4c6f23d7b0ec684920de94b2eb37a689d6c9d203e9db4905ef2c6ed2009b64a",
       "methods": [
         "ahpyth:hypotenuse",
         "ahpyth:shorter side",

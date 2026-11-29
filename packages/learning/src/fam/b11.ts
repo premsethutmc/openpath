@@ -668,7 +668,7 @@ export const B11: Def[] = [
       const w: Record<string, string[]> = { "bigger": ["Work out the bigger square: the number multiplied by itself."], "smaller": ["Work out the smaller square the same way, to compare the two."], "gap": ["Taking the smaller square from the bigger one counts the numbers from one up to the other."], "inside": ["Only the numbers strictly between the squares are wanted, so the square at the end is left out."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "bigger" || s.id === "smaller" ? `${s.inputs[0]}² = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "gap" ? `${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : `Leave out the square at the end: ${s.inputs[0]} − 1 = ${s.value}`),
+    explain: (s) => (s.id === "bigger" || s.id === "smaller" ? `The ${s.id} square: ${s.inputs[0]}² = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "gap" ? `Bigger square take away smaller square: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : `Leave out the square at the end: ${s.inputs[0]} − 1 = ${s.value}`),
     domain: [[2, 99]],
     difficulty: ([n]) => (n <= 12 ? 1 : n <= 30 ? 2 : 3),
     word: ([n]) => `${nm(n)} lists every page number in a book that comes after page ${n * n} and before page ${(n + 1) * (n + 1)}. How many page numbers are on the list?`,

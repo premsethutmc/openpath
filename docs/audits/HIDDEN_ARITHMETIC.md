@@ -26,10 +26,10 @@ plain positive sums and small facts are not counted.
 
 | Band | Families | hidden | partly-hidden | exposed | no-arithmetic | signed hidden |
 | --- | --: | --: | --: | --: | --: | --: |
-| Classes 6–10 | 419 | 8 | 23 | 222 | 166 | 12 |
+| Classes 6–10 | 419 | 8 | 24 | 221 | 166 | 12 |
 | Classes 1–5 | 358 | 32 | 26 | 124 | 176 | 11 |
 | Classes 11–12 | 342 | 109 | 22 | 40 | 171 | 97 |
-| All | 1119 | 149 | 71 | 386 | 513 | 120 |
+| All | 1119 | 149 | 72 | 385 | 513 | 120 |
 
 ## Work list
 
@@ -56,6 +56,7 @@ product and sum as its own step, keep the method's own step after them.
 | 9 | `amherq` | measurement.heron | fam/b13.ts | partly-hidden |  | yes | acd, x-acd-s | x-acd-s: divide(36, 2) → 18 — hides 32 ÷ 16 = 2 |
 | 9 | `ampyrp` | measurement.pyramids | fam/b13.ts | partly-hidden |  | yes | base, x-a#h | base: note("Equilateral triangle base (√3/4)a²") → "9√3" — hides 24 ÷ 6 = 4 |
 | 9 | `ampyrs` | measurement.pyramids | fam/b13.ts | partly-hidden |  | yes | x-half | x-half: divide(40, 2) → 20 — hides 16 ÷ 8 = 2 |
+| 9 | `ampyrv` | measurement.pyramids | fam/b13.ts | partly-hidden |  | yes | x-xy# | x-xy2: divide(32, 2) → 16 — hides 2 × 16 = 32 |
 | 9 | `amshell` | measurement.cones-spheres | fam/b13.ts | partly-hidden |  | yes | volume | volume: multiply("4/3", 98) → "392/3" — hides 392 ÷ 98 = 4 |
 | 9 | `anpow0` | reasoning.mathematical-argument | fam/b14.ts | hidden |  | yes | decide | decide: compare(10) → 3 — hides 2 × 5 = 10 |
 | 10 | `ahzk` | algebra.polynomial-zeros | fam/b08.ts | partly-hidden | ± | yes | product | product: relate("k/a", 3, (−6)) → -18 — hides 3 × (−6) = (−18) |

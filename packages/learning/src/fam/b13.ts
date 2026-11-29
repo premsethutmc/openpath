@@ -4689,3 +4689,19 @@ B13.splice(0, B13.length, ...B13.map((d) => {
   if (d.id === "amclock") e.explain = say({ angle: "Angle turned, in degrees", whole: "Whole circle", part: "The part turned" });
   return e;
 }));
+/**
+ * cue-guard@1: a help cue names a step's inputs ("Next: multiply 128 by 8"). When an added arithmetic step takes the final answer
+ * itself as an input (a coincidence of the numbers, e.g. 16 × 8 = 128 inside a Brahmagupta area of 128), the cue would give the
+ * answer away before the last step, so that step is left out for that problem (robot@1 answer-in-cue).
+ */
+const answerNum = (v: Value) => (typeof v === "number" ? v : typeof v === "string" && /^[−-]?\d+(\.\d+)?$/.test(v) ? Number(v.replace("−", "-")) : null);
+export const cueGuard = (d: Def): Def => ({
+  ...d,
+  solve: (p) => {
+    const r = d.solve(p);
+    const a = answerNum(r.answer);
+    if (a === null) return r;
+    return { ...r, steps: r.steps.filter((st, i) => !(st.id.startsWith("x-") && i < r.steps.length - 1 && st.inputs.some((v) => typeof v === "number" && Math.abs(v - a) < 1e-9))) };
+  },
+});
+B13.splice(0, B13.length, ...B13.map(cueGuard));
