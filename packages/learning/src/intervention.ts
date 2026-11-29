@@ -640,11 +640,16 @@ function moduleStep(competency: string, records: LearnerRecords, ev: SkillEviden
     : asked;
   // resolution-probe@1: once taught (and not shown again since), an open hypothesis seen in this skill is resolved only
   // by a question that discriminates it; when none is left, it stays open and the module carries on as usual
+  // resolution-probe@2: a finding recovery passes in (established, with its id) is the same open hypothesis, seen in this
+  // skill: it is resolved the same way, by a discriminating question alone after teaching. Otherwise right answers to
+  // questions the misunderstanding gets right anyway (2 × 3 + 4 worked left to right) would show the skill on its own
+  const held = own ?? (established?.id ? hypothesesFor(competency, records).filter((h) => h.status === "established" && h.claim?.explanation === established.id).at(-1) ?? null : null);
   const here = !!own && own.scope.observedIn === competency;
+  const heldHere = !!held && held.scope.observedIn === competency;
   // claim-teaching@1: the open claim is named in a lesson's introduction only when that lesson addresses it
   const claimTaughtBy = (s: Strategy) => !!own?.claim && teachingMatchesMisconception(s, own.scope.question, own.claim.explanation, competency, own.scope.about);
-  const resProbe = here && own!.probeDue ? discriminatingProbe(own!, records) : null;
-  const hold = !!own && (own.teachingDue || !!resProbe);
+  const resProbe = heldHere && held!.probeDue ? discriminatingProbe(held!, records) : null;
+  const hold = !!held && (held.teachingDue || !!resProbe);
   const shown = (ev.status === "independent" || ev.status === "transfer" || ev.status === "verified") && !hold;
   // together@1: every stop "for a person" on wrong answers first tries the walk-through rung
   const orTogether = (stop: ModuleState): ModuleState => { const w = workTogether(m, competency, records, session); return !w ? stop : w === "tomorrow" ? { ...stop, why: "together@1: stopped for today", reason: TOMORROW } : { ...stop, strategy: null, ...w }; };
@@ -948,7 +953,7 @@ function moduleStep(competency: string, records: LearnerRecords, ev: SkillEviden
   if ((decision.action === "recommend_human" || decision.action === "content_gap") && !order.length) return { ...base, phase: "pause", diagnosis: d, decision, reason: NO_EXPLANATION() };
   if (decision.action === "content_gap") return { ...base, phase: "pause", diagnosis: d, decision, reason: "There is no new question left to check this on your own yet. Carry on, and go through it with a teacher or parent." };
   if (decision.action === "recommend_human") return orTogether({ ...base, phase: "pause", diagnosis: d, decision, reason: "Different explanations have not clicked yet. That is not a failure: carry on, and ask a teacher or parent to go through it with you." });
-  if (resProbe) return { ...base, phase: "verify", question: resProbe, diagnosis: d, decision, why: `resolution probe for ${own!.id}`, reason: "One question on your own that shows whether that misunderstanding has gone." };
+  if (resProbe) return { ...base, phase: "verify", question: resProbe, diagnosis: d, decision, why: `resolution probe for ${held!.id}`, reason: "One question on your own that shows whether that misunderstanding has gone." };
   if (decision.action === "done") {
     // after-pass@1 (#112): the planner ends the visit once the block's check alone was right ("progress, not yet mastery"). When the
     // learner's answers alone on what was taught have gone wrong since that check, that message is not true and the learner was left

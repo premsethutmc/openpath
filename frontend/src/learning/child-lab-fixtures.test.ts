@@ -22,6 +22,8 @@ const FIXTURES: Record<string, Case[]> = {
   // fbottom(b, d): the bottom two fractions are added over; fscale(b, L): what a top over b is multiplied by to rename it over L
   addTopsBottoms: [["fbottom", 2, 3, 5], ["fbottom", 4, 8, 12], ["fscale", 2, 5, 1], ["fscale", 3, 6, 1], ["fbottom", 5, 5, null], ["fscale", 6, 6, null], ["add", 1, 1, null], ["div", 2, 5, null]],
   keepSign: [["move", 11, 5, 16], ["move", 9, 8, 17], ["move", -17, -20, -37], ["move", 1, -2, -1], ["move", 5, 0, null], ["add", 11, 5, null], ["sub", 11, 5, null]],
+  // an evaluation-order slip: no single operation changes; the worker applies it (below)
+  leftToRight: [["add", 2, 3, null], ["mul", 3, 4, null], ["sub", 20, 10, null], ["div", 12, 4, null]],
 };
 test("fixtures: every slip in the catalogue has hand-worked cases", () => {
   assert.deepEqual(Object.keys(FIXTURES).sort(), Object.keys(SLIPS).sort());
@@ -45,6 +47,18 @@ test("calculation: precedence, signs, powers and brackets", () => {
   assert.equal(val("(3 + 4"), null); // an unclosed bracket is not a calculation
   assert.equal(val("2(3)"), null);
   assert.equal(val("x + 1"), null);
+});
+test("calculation: a child working strictly left to right (brackets still first)", () => {
+  const ltr = new LabChild(["leftToRight"], { kind: "unsuccessful" });
+  assert.equal(val("2 + 3 × 4", ltr), 20); // (2 + 3) × 4
+  assert.equal(val("27 − 3 × 5", ltr), 120); // (27 − 3) × 5
+  assert.equal(val("24 + 12 ÷ 4", ltr), 9); // 36 ÷ 4
+  assert.equal(val("2 × 3 + 4", ltr), 10); // left to right is right here
+  assert.equal(val("20 − 10 + 7", ltr), 17);
+  assert.equal(val("(2 + 3) × 4", ltr), 20);
+  assert.equal(val("11 × (10 − 5)", ltr), 55);
+  assert.equal(val("2 + (3 × 4)", ltr), 14); // brackets first
+  assert.equal(val("2 + 3 × 4"), 14);
 });
 test("calculation: the asked part of a question's words", () => {
   const cases: [string, string | null][] = [
@@ -77,6 +91,14 @@ const WORKED: [slips: string[], qid: string, text: string, fired: string[]][] = 
   [["addTopsBottoms"], "gen:aefword:2,3,5,8,1,1", "1/24", []], // a jug, milk poured out: taken away, which the slip does not touch
   [[], "eq-d2", "2", []], // 1/3 = □/6: 6 ÷ 3 = 2, 1 × 2
   [[], "fm-d1", "B", []], // the pieces are not equal
+  [["leftToRight"], "gen:agbod:0,2,3,4", "20", ["leftToRight"]], // 2 + 3 = 5, then 5 × 4
+  [[], "gen:agbod:0,2,3,4", "14", []],
+  [["leftToRight"], "gen:agbod:2,17,2,7", "133", []], // (17 + 2) × 7: brackets first, right anyway
+  [["leftToRight"], "gen:agbod:2,33,7,11:w", "440", []], // the story acted out: (33 + 7) chairs in each of 11 rows
+  [["leftToRight"], "gen:agterm:59,0", "6", ["leftToRight"]], // (7 + 5) × 9 + (4 + 2) × 3 + 40 ÷ 4 cut at every sign: 6 pieces
+  [[], "gen:agterm:59,0", "3", []],
+  [["leftToRight"], "gen:agwrite:1,33,4,4", "A", ["leftToRight"]], // story 33 − 16 = 17; its own values 25, 116, 116, 33: nearest A
+  [[], "gen:agwrite:1,33,4,4", "B", []], // 33 − 4 × 4 = 17
   [["tables78"], "mt-p1", "B", ["tables78"]], // 8 × 6 = 46: option B
   [[], "mt-p1", "C", []],
   [["signMul"], "gen:apmmul:-3,-3,1,-2,4,-1,5,0", "[[27, 3], [14, 1]]", ["signMul"]], // (−3)(4)+(−3)(5) = 12+15 …
