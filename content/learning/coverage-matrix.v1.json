@@ -1712,7 +1712,7 @@
    "id": "MATH.algebra.matrices",
    "name": "Operate on matrices",
    "grades": [
-    12,
+    10,
     12
    ],
    "mode": "automatic",
@@ -1743,7 +1743,8 @@
     "apmmod",
     "aprot",
     "aporth",
-    "apcode"
+    "apcode",
+    "ajimul"
    ],
    "writtenTasks": 2,
    "complete": true
@@ -5541,7 +5542,7 @@
    "id": "MATH.matrices.transpose-symmetry",
    "name": "Use transposes and symmetric/skew-symmetric decomposition",
    "grades": [
-    12,
+    10,
     12
    ],
    "mode": "automatic",
@@ -29514,8 +29515,7 @@
     "MATH.algebra.matrices"
    ],
    "class": "awaiting",
-   "why": "Awaiting educator review.",
-   "graphGradeRange": "a mapped competency's grade range in the graph does not include this grade"
+   "why": "Awaiting educator review."
   },
   {
    "release": "icse-cisce-mathematics-grade-10@1.3.0",
@@ -30056,8 +30056,7 @@
     "MATH.matrices.transpose-symmetry"
    ],
    "class": "awaiting",
-   "why": "Awaiting educator review.",
-   "graphGradeRange": "a mapped competency's grade range in the graph does not include this grade"
+   "why": "Awaiting educator review."
   },
   {
    "release": "tn-samacheer-mathematics-grade-10@1.1.0",

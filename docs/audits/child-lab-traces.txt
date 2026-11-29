@@ -17,17 +17,19 @@ learning: assumed: the first lesson on the slip's skill repairs it
   5 d0 recovery→number.integer-add        check        gen:aiint:-38,35,1 → -73 ✓ [computed] «(−38) − 35 = ?» {integer-multiply=not_started quadratic-discriminant=exposure}
   6 d0 recovery→number.integer-add        verify       gen:aiint:-3,1,0 → -2 ✓ [computed] «(−3) + 1 = ?» {integer-multiply=not_started quadratic-discriminant=exposure}
   7 d0 recovery                           return       gen:disc:-4,-20 → 0 ✗ [computed: signMul] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=not_started quadratic-discriminant=exposure}
-  8 d0 recovery→number.integer-multiply   explore      gen:aiintx:1,-8,4,-60,-4 → 17 ✗ [computed: signMul] «Work out (−8) × 4 − (−60) ÷ (−4).» {integer-multiply=exposure quadratic-discriminant=exposure}
-  9 d0 recovery→number.integer-multiply   explore      gen:aiintx:2,13,2,5,1 → 31 ✗ [computed: signMul] «In a quiz, every right answer scores +2 and every wrong answer scores » {integer-multiply=exposure quadratic-discriminant=exposure}
- 10 d0 recovery→number.integer-multiply   explore      gen:aiintx:0,-5,3,5,-5 → 40 ✗ [computed: signMul] «Work out (−5) × 3 + 5 × (−5).» {integer-multiply=exposure quadratic-discriminant=exposure}
- 11 d0 recovery→number.integer-multiply   chapter        «LESSON number_line» {integer-multiply=exposure quadratic-discriminant=exposure}
- 12 d0 recovery→number.integer-multiply   verify       gen:ajimul:-13,7 → -91 ✓ [computed] «−13 × 7 = ?» {integer-multiply=guided quadratic-discriminant=exposure}
- 13 d0 recovery→number.integer-multiply   verify       gen:ajidiv:12,-11 → 12 ✓ [computed] «−132 ÷ (−11) = ?» {integer-multiply=guided quadratic-discriminant=exposure}
- 14 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,9,9,-48,6 → 89 ✓ [computed] «Work out 9 × 9 − (−48) ÷ 6.» {integer-multiply=independent quadratic-discriminant=exposure}
- 15 d0 recovery                           return       gen:disc:-4,-20 → 2 ✓ [computed] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=independent quadratic-discriminant=guided}
- 16 d0 recovery                           investigate  gen:disc:10,-19 → 2 ✓ [computed] «How many different real solutions does x² + 10x − 19 = 0 have? (0, 1 o» {integer-multiply=independent quadratic-discriminant=guided}
- 17 d0 recovery                           investigate  gen:aodk:0,4,16 → 16 ✓ [computed] «Find the positive value of k for which the quadratic equation 4x² − kx» {integer-multiply=independent quadratic-discriminant=independent}
- 18 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {integer-multiply=independent quadratic-discriminant=independent}
+  8 d0 recovery→number.exponents          explore      gen:pow:7,2 → 49 ✓ [computed] «7² = ?» {integer-multiply=not_started quadratic-discriminant=exposure}
+  9 d0 recovery→number.exponents          explore      gen:pow:10,2 → 100 ✓ [computed] «10² = ?» {integer-multiply=not_started quadratic-discriminant=exposure}
+ 10 d0 recovery→number.integer-multiply   explore      gen:aiintx:1,-8,4,-60,-4 → 17 ✗ [computed: signMul] «Work out (−8) × 4 − (−60) ÷ (−4).» {integer-multiply=exposure quadratic-discriminant=exposure}
+ 11 d0 recovery→number.integer-multiply   explore      gen:aiintx:2,13,2,5,1 → 31 ✗ [computed: signMul] «In a quiz, every right answer scores +2 and every wrong answer scores » {integer-multiply=exposure quadratic-discriminant=exposure}
+ 12 d0 recovery→number.integer-multiply   explore      gen:aiintx:0,-5,3,5,-5 → 40 ✗ [computed: signMul] «Work out (−5) × 3 + 5 × (−5).» {integer-multiply=exposure quadratic-discriminant=exposure}
+ 13 d0 recovery→number.integer-multiply   chapter        «LESSON number_line» {integer-multiply=exposure quadratic-discriminant=exposure}
+ 14 d0 recovery→number.integer-multiply   verify       gen:aiintx:0,2,-2,-8,9 → -76 ✓ [computed] «Work out 2 × (−2) + (−8) × 9.» {integer-multiply=guided quadratic-discriminant=exposure}
+ 15 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,-3,-7,-24,-6 → 17 ✓ [computed] «Work out (−3) × (−7) − (−24) ÷ (−6).» {integer-multiply=guided quadratic-discriminant=exposure}
+ 16 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,9,9,-48,6 → 89 ✓ [computed] «Work out 9 × 9 − (−48) ÷ 6.» {integer-multiply=independent quadratic-discriminant=exposure}
+ 17 d0 recovery                           return       gen:disc:-4,-20 → 2 ✓ [computed] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=independent quadratic-discriminant=guided}
+ 18 d0 recovery                           investigate  gen:disc:10,-19 → 2 ✓ [computed] «How many different real solutions does x² + 10x − 19 = 0 have? (0, 1 o» {integer-multiply=independent quadratic-discriminant=guided}
+ 19 d0 recovery                           investigate  gen:aodk:0,4,16 → 16 ✓ [computed] «Find the positive value of k for which the quadratic equation 4x² − kx» {integer-multiply=independent quadratic-discriminant=independent}
+ 20 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {integer-multiply=independent quadratic-discriminant=independent}
     end: terminal (solved_after_help)
 
 ### S01c Control for S01: the same sign slip, and teaching does not take
@@ -49,23 +51,22 @@ learning: assumed: no lesson repairs anything
   5 d0 recovery→number.integer-add        check        gen:aiint:-38,35,1 → -73 ✓ [computed] «(−38) − 35 = ?» {integer-multiply=not_started quadratic-discriminant=exposure}
   6 d0 recovery→number.integer-add        verify       gen:aiint:-3,1,0 → -2 ✓ [computed] «(−3) + 1 = ?» {integer-multiply=not_started quadratic-discriminant=exposure}
   7 d0 recovery                           return       gen:disc:-4,-20 → 0 ✗ [computed: signMul] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=not_started quadratic-discriminant=exposure}
-  8 d0 recovery→number.integer-multiply   explore      gen:aiintx:1,-8,4,-60,-4 → 17 ✗ [computed: signMul] «Work out (−8) × 4 − (−60) ÷ (−4).» {integer-multiply=exposure quadratic-discriminant=exposure}
-  9 d0 recovery→number.integer-multiply   explore      gen:aiintx:2,13,2,5,1 → 31 ✗ [computed: signMul] «In a quiz, every right answer scores +2 and every wrong answer scores » {integer-multiply=exposure quadratic-discriminant=exposure}
- 10 d0 recovery→number.integer-multiply   explore      gen:aiintx:0,-5,3,5,-5 → 40 ✗ [computed: signMul] «Work out (−5) × 3 + 5 × (−5).» {integer-multiply=exposure quadratic-discriminant=exposure}
- 11 d0 recovery→number.integer-multiply   chapter        «LESSON number_line» {integer-multiply=exposure quadratic-discriminant=exposure}
- 12 d0 recovery→number.integer-multiply   verify       gen:ajimul:-13,7 → 91 ✗ [computed: signMul] «−13 × 7 = ?» {integer-multiply=exposure quadratic-discriminant=exposure}
- 13 d0 recovery→number.integer-multiply   chapter        «LESSON worked_steps» {integer-multiply=exposure quadratic-discriminant=exposure}
- 14 d0 recovery→number.integer-multiply   verify       gen:ajimul:-13,11 → 143 ✗ [computed: signMul] «−13 × 11 = ?» {integer-multiply=exposure quadratic-discriminant=exposure}
- 15 d0 recovery→number.integer-multiply   chapter        «LESSON sign_table» {integer-multiply=exposure quadratic-discriminant=exposure}
- 16 d0 recovery→number.integer-multiply   verify       gen:ajimul:4,-4 → 16 ✗ [computed: signMul] «4 × (−4) = ?» {integer-multiply=exposure quadratic-discriminant=exposure}
- 17 d0 recovery→number.integer-multiply   chapter        «LESSON check_what_it_uses» {integer-multiply=exposure quadratic-discriminant=exposure}
- 18 d0 recovery→number.integer-multiply   verify       gen:ajimul:-10,14 → 140 ✗ [computed: signMul] «−10 × 14 = ?» {integer-multiply=exposure quadratic-discriminant=exposure}
- 19 d0 recovery→number.integer-multiply   guided/together gen:ajimul:3,-3:mc → A ✗ [computed: signMul] «3 × (−3) = ? Choose one.» {integer-multiply=exposure quadratic-discriminant=exposure}
- 20 d0 recovery→number.integer-multiply   check        gen:ajimul:4,-8 → 32 ✗ [computed: signMul] «4 × (−8) = ?» {integer-multiply=exposure quadratic-discriminant=exposure}
- 21 d0 recovery→number.integer-multiply   guided/together gen:ajimul:3,-2 → 6 ✗ [computed: signMul] «3 × (−2) = ?» {integer-multiply=exposure quadratic-discriminant=exposure}
- 22 d0 recovery→number.integer-multiply   check        gen:ajimul:4,-9:mc → C ✗ [computed: signMul] «4 × (−9) = ? Choose one.» {integer-multiply=exposure quadratic-discriminant=exposure}
- 23 d0 recovery                           return       gen:disc:-4,-20 → 0 ✗ [computed: signMul] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=exposure quadratic-discriminant=exposure}
- 24 d0 recovery                           escalate       «This problem has been tried several times after the extra work, and it is still not coming out. That is not a » {integer-multiply=exposure quadratic-discriminant=exposure}
+  8 d0 recovery→number.exponents          explore      gen:pow:7,2 → 49 ✓ [computed] «7² = ?» {integer-multiply=not_started quadratic-discriminant=exposure}
+  9 d0 recovery→number.exponents          explore      gen:pow:10,2 → 100 ✓ [computed] «10² = ?» {integer-multiply=not_started quadratic-discriminant=exposure}
+ 10 d0 recovery→number.integer-multiply   explore      gen:aiintx:1,-8,4,-60,-4 → 17 ✗ [computed: signMul] «Work out (−8) × 4 − (−60) ÷ (−4).» {integer-multiply=exposure quadratic-discriminant=exposure}
+ 11 d0 recovery→number.integer-multiply   explore      gen:aiintx:2,13,2,5,1 → 31 ✗ [computed: signMul] «In a quiz, every right answer scores +2 and every wrong answer scores » {integer-multiply=exposure quadratic-discriminant=exposure}
+ 12 d0 recovery→number.integer-multiply   explore      gen:aiintx:0,-5,3,5,-5 → 40 ✗ [computed: signMul] «Work out (−5) × 3 + 5 × (−5).» {integer-multiply=exposure quadratic-discriminant=exposure}
+ 13 d0 recovery→number.integer-multiply   chapter        «LESSON number_line» {integer-multiply=exposure quadratic-discriminant=exposure}
+ 14 d0 recovery→number.integer-multiply   verify       gen:aiintx:0,2,-2,-8,9 → 76 ✗ [computed: signMul] «Work out 2 × (−2) + (−8) × 9.» {integer-multiply=exposure quadratic-discriminant=exposure}
+ 15 d0 recovery→number.integer-multiply   chapter        «LESSON worked_steps» {integer-multiply=exposure quadratic-discriminant=exposure}
+ 16 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,3,-6,-52,-4 → 5 ✗ [computed: signMul] «Work out 3 × (−6) − (−52) ÷ (−4).» {integer-multiply=exposure quadratic-discriminant=exposure}
+ 17 d0 recovery→number.integer-multiply   chapter        «LESSON sign_table» {integer-multiply=exposure quadratic-discriminant=exposure}
+ 18 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,6,-8,30,-3 → 38 ✗ [computed: signMul] «Work out 6 × (−8) − 30 ÷ (−3).» {integer-multiply=exposure quadratic-discriminant=exposure}
+ 19 d0 recovery→number.integer-multiply   chapter        «LESSON check_what_it_uses» {integer-multiply=exposure quadratic-discriminant=exposure}
+ 20 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,7,-8,20,5 → 52 ✗ [computed: signMul] «Work out 7 × (−8) − 20 ÷ 5.» {integer-multiply=exposure quadratic-discriminant=exposure}
+ 21 d0 recovery→number.integer-multiply   guided/together gen:ajimul:3,-3:mc → A ✗ [computed: signMul] «3 × (−3) = ? Choose one.» {integer-multiply=exposure quadratic-discriminant=exposure}
+ 22 d0 recovery                           return       gen:disc:-4,-20 → 0 ✗ [computed: signMul] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=exposure quadratic-discriminant=exposure}
+ 23 d0 recovery                           escalate       «This problem has been tried several times after the extra work, and it is still not coming out. That is not a » {integer-multiply=exposure quadratic-discriminant=exposure}
     end: terminal (escalate)
 
 ### S02 Class 5: 126 ÷ 7 with a 7 × 8 slip: the fact itself is asked and taught
@@ -84,14 +85,14 @@ learning: assumed: the first lesson on the slip's skill repairs it
   2 d0 recovery                           investigate  gen:ldiv:12,2 → 12 ✓ [computed] «24 ÷ 2 = ?» {long-division=guided multiplication-tables=not_started}
   3 d0 recovery                           investigate  gen:ldiv:12,3 → 12 ✓ [computed] «36 ÷ 3 = ?» {long-division=independent multiplication-tables=not_started}
   4 d0 recovery                           investigate  gen:ldiv:12,4 → 12 ✓ [computed] «48 ÷ 4 = ?» {long-division=independent multiplication-tables=not_started}
-  5 d0 recovery→number.equal-groups       explore      gen:abgroup:7,6 → 42 ✓ [computed] «In the picture there are 7 plates, one in each row, with 6 laddoos on » {long-division=independent multiplication-tables=not_started}
-  6 d0 recovery→number.multiplication-tables explore      mt-d1 → 54 ✗ [computed: fact78] «7 × 8 = ?» {long-division=guided multiplication-tables=exposure}
-  7 d0 recovery→number.multiplication-tables explore      mt-d2 → 42 ✓ [computed] «6 × 7 = ?» {long-division=guided multiplication-tables=guided}
-  8 d0 recovery→number.multiplication-tables verify       mt-p1 → C ✓ [computed] «Which equals 8 × 6?» {long-division=guided multiplication-tables=guided}
-  9 d0 recovery→number.multiplication-tables verify       mt-p2 → 42 ✓ [computed] «7 × 6 = ?» {long-division=guided multiplication-tables=guided}
- 10 d0 recovery→number.addition           explore      gen:aaadd:4,13 → 17 ✓ [computed] «4 + 13 = ? (You can count on from 4 on the number line.)» {long-division=guided multiplication-tables=guided}
- 11 d0 recovery→number.multiplication-tables verify       mt-t1 → 54 ✗ [computed: fact78] «Chairs are set out in 8 rows of 7. How many chairs are there?» {long-division=guided multiplication-tables=guided}
- 12 d0 recovery→number.equal-groups       explore      gen:abgroup:4,3 → 12 ✓ [computed] «In the picture there are 4 plates, one in each row, with 3 laddoos on » {long-division=guided multiplication-tables=guided}
+  5 d0 recovery→number.multiplication-tables explore      mt-d1 → 54 ✗ [computed: fact78] «7 × 8 = ?» {long-division=guided multiplication-tables=exposure}
+  6 d0 recovery→number.multiplication-tables explore      mt-d2 → 42 ✓ [computed] «6 × 7 = ?» {long-division=guided multiplication-tables=guided}
+  7 d0 recovery→number.multiplication-tables verify       mt-p1 → C ✓ [computed] «Which equals 8 × 6?» {long-division=guided multiplication-tables=guided}
+  8 d0 recovery→number.multiplication-tables verify       mt-p2 → 42 ✓ [computed] «7 × 6 = ?» {long-division=guided multiplication-tables=guided}
+  9 d0 recovery→number.multiplication-tables verify       mt-t1 → 54 ✗ [computed: fact78] «Chairs are set out in 8 rows of 7. How many chairs are there?» {long-division=guided multiplication-tables=guided}
+ 10 d0 recovery→number.equal-groups       explore      gen:abgroup:7,6 → 42 ✓ [computed] «In the picture there are 7 plates, one in each row, with 6 laddoos on » {long-division=guided multiplication-tables=guided}
+ 11 d0 recovery→number.equal-groups       explore      gen:abgroup:4,3 → 12 ✓ [computed] «In the picture there are 4 plates, one in each row, with 3 laddoos on » {long-division=guided multiplication-tables=guided}
+ 12 d0 recovery→number.addition           explore      gen:aaadd:4,13 → 17 ✓ [computed] «4 + 13 = ? (You can count on from 4 on the number line.)» {long-division=guided multiplication-tables=guided}
  13 d0 recovery→number.addition           explore      gen:aaadd:5,1 → 6 ✓ [computed] «5 + 1 = ? (You can count on from 5 on the number line.)» {long-division=guided multiplication-tables=guided}
  14 d0 recovery→number.multiplication-tables chapter        «LESSON visual_groups» {long-division=guided multiplication-tables=guided}
  15 d0 recovery→number.multiplication-tables verify       gen:amf69:1,8,1 → 56 ✓ [computed] «8 × 7 = ?» {long-division=independent multiplication-tables=independent}
@@ -117,14 +118,14 @@ learning: assumed: no lesson repairs anything
   2 d0 recovery                           investigate  gen:ldiv:12,2 → 12 ✓ [computed] «24 ÷ 2 = ?» {long-division=guided multiplication-tables=not_started}
   3 d0 recovery                           investigate  gen:ldiv:12,3 → 12 ✓ [computed] «36 ÷ 3 = ?» {long-division=independent multiplication-tables=not_started}
   4 d0 recovery                           investigate  gen:ldiv:12,4 → 12 ✓ [computed] «48 ÷ 4 = ?» {long-division=independent multiplication-tables=not_started}
-  5 d0 recovery→number.equal-groups       explore      gen:abgroup:7,6 → 42 ✓ [computed] «In the picture there are 7 plates, one in each row, with 6 laddoos on » {long-division=independent multiplication-tables=not_started}
-  6 d0 recovery→number.multiplication-tables explore      mt-d1 → 54 ✗ [computed: fact78] «7 × 8 = ?» {long-division=guided multiplication-tables=exposure}
-  7 d0 recovery→number.multiplication-tables explore      mt-d2 → 42 ✓ [computed] «6 × 7 = ?» {long-division=guided multiplication-tables=guided}
-  8 d0 recovery→number.multiplication-tables verify       mt-p1 → C ✓ [computed] «Which equals 8 × 6?» {long-division=guided multiplication-tables=guided}
-  9 d0 recovery→number.multiplication-tables verify       mt-p2 → 42 ✓ [computed] «7 × 6 = ?» {long-division=guided multiplication-tables=guided}
- 10 d0 recovery→number.addition           explore      gen:aaadd:4,13 → 17 ✓ [computed] «4 + 13 = ? (You can count on from 4 on the number line.)» {long-division=guided multiplication-tables=guided}
- 11 d0 recovery→number.multiplication-tables verify       mt-t1 → 54 ✗ [computed: fact78] «Chairs are set out in 8 rows of 7. How many chairs are there?» {long-division=guided multiplication-tables=guided}
- 12 d0 recovery→number.equal-groups       explore      gen:abgroup:4,3 → 12 ✓ [computed] «In the picture there are 4 plates, one in each row, with 3 laddoos on » {long-division=guided multiplication-tables=guided}
+  5 d0 recovery→number.multiplication-tables explore      mt-d1 → 54 ✗ [computed: fact78] «7 × 8 = ?» {long-division=guided multiplication-tables=exposure}
+  6 d0 recovery→number.multiplication-tables explore      mt-d2 → 42 ✓ [computed] «6 × 7 = ?» {long-division=guided multiplication-tables=guided}
+  7 d0 recovery→number.multiplication-tables verify       mt-p1 → C ✓ [computed] «Which equals 8 × 6?» {long-division=guided multiplication-tables=guided}
+  8 d0 recovery→number.multiplication-tables verify       mt-p2 → 42 ✓ [computed] «7 × 6 = ?» {long-division=guided multiplication-tables=guided}
+  9 d0 recovery→number.multiplication-tables verify       mt-t1 → 54 ✗ [computed: fact78] «Chairs are set out in 8 rows of 7. How many chairs are there?» {long-division=guided multiplication-tables=guided}
+ 10 d0 recovery→number.equal-groups       explore      gen:abgroup:7,6 → 42 ✓ [computed] «In the picture there are 7 plates, one in each row, with 6 laddoos on » {long-division=guided multiplication-tables=guided}
+ 11 d0 recovery→number.equal-groups       explore      gen:abgroup:4,3 → 12 ✓ [computed] «In the picture there are 4 plates, one in each row, with 3 laddoos on » {long-division=guided multiplication-tables=guided}
+ 12 d0 recovery→number.addition           explore      gen:aaadd:4,13 → 17 ✓ [computed] «4 + 13 = ? (You can count on from 4 on the number line.)» {long-division=guided multiplication-tables=guided}
  13 d0 recovery→number.addition           explore      gen:aaadd:5,1 → 6 ✓ [computed] «5 + 1 = ? (You can count on from 5 on the number line.)» {long-division=guided multiplication-tables=guided}
  14 d0 recovery→number.multiplication-tables chapter        «LESSON visual_groups» {long-division=guided multiplication-tables=guided}
  15 d0 recovery→number.multiplication-tables verify       gen:amf69:1,8,1 → 54 ✗ [computed: fact78] «8 × 7 = ?» {long-division=guided multiplication-tables=guided}
@@ -157,15 +158,15 @@ learning: assumed: the first lesson on the slip's skill repairs it
   6 d40 recent                             recent       gen:mul:7,7 → 47 ✗ [computed: tables78] «7 × 7 = ?» {multiplication-tables=independent long-division=not_started}
   7 d40 recent                             recent       gen:mul:2,8 → 14 ✗ [computed: tables78] «2 × 8 = ?» {multiplication-tables=guided long-division=not_started}
   8 d40 recovery                           attempt      gen:ldiv:18,7 → 21 ✗ [computed: tables78] «126 ÷ 7 = ?» {multiplication-tables=guided long-division=exposure}
-  9 d40 recovery→number.equal-groups       explore      gen:abgroup:7,6 → 40 ✗ [computed: tables78] «In the picture there are 7 plates, one in each row, with 6 laddoos on » {multiplication-tables=guided long-division=exposure}
- 10 d40 recovery→number.equal-groups       explore      gen:abgroup:4,3 → 12 ✓ [computed] «In the picture there are 4 plates, one in each row, with 3 laddoos on » {multiplication-tables=guided long-division=exposure}
- 11 d40 recovery→number.equal-groups       explore      gen:abgroup:5,4 → 20 ✓ [computed] «In the picture there are 5 plates, one in each row, with 4 laddoos on » {multiplication-tables=guided long-division=exposure}
- 12 d40 recovery→number.addition           explore      gen:aaadd:4,13 → 17 ✓ [computed] «4 + 13 = ? (You can count on from 4 on the number line.)» {multiplication-tables=guided long-division=exposure}
- 13 d40 recovery→number.addition           explore      gen:aaadd:5,1 → 6 ✓ [computed] «5 + 1 = ? (You can count on from 5 on the number line.)» {multiplication-tables=guided long-division=exposure}
- 14 d40 recovery→number.multiplication-tables explore/investigate:gen:mul:2,8 gen:mul:3,3 → 9 ✓ [computed] «3 × 3 = ?» {multiplication-tables=independent long-division=exposure}
- 15 d40 recovery                           investigate  gen:amf69:1,10,0:mc → A ✓ [computed: tables78] «7 × 10 = ? Choose one.» {multiplication-tables=independent long-division=exposure}
- 16 d40 recovery                           investigate  gen:amf69:1,8,1 → 54 ✗ [computed: tables78] «8 × 7 = ?» {multiplication-tables=independent long-division=exposure}
- 17 d40 recovery                           investigate  gen:amf69:1,8,0:mc → B ✓ [computed: tables78] «7 × 8 = ? Choose one.» {multiplication-tables=independent long-division=exposure}
+  9 d40 recovery→number.multiplication-tables explore/investigate:gen:mul:2,8 gen:mul:3,3 → 9 ✓ [computed] «3 × 3 = ?» {multiplication-tables=independent long-division=exposure}
+ 10 d40 recovery                           investigate  gen:avtab:14,10,1 → 140 ✓ [computed] «Build the 14 times table by doubling the 7 times table: 7 × 10 = 70. W» {multiplication-tables=independent long-division=exposure}
+ 11 d40 recovery                           investigate  gen:amf69:1,8,3 → 9 ✗ [computed: tables78] «? × 7 = 56. What is the missing number?» {multiplication-tables=independent long-division=exposure}
+ 12 d40 recovery                           investigate  gen:avtab:18,7,0:mc → A ✓ [computed: tables78] «Build the 18 times table from facts you know: 18 × 7 = 10 × 7 + 8 × 7.» {multiplication-tables=independent long-division=exposure}
+ 13 d40 recovery→number.equal-groups       explore      gen:abgroup:7,6 → 40 ✗ [computed: tables78] «In the picture there are 7 plates, one in each row, with 6 laddoos on » {multiplication-tables=independent long-division=exposure}
+ 14 d40 recovery→number.equal-groups       explore      gen:abgroup:4,3 → 12 ✓ [computed] «In the picture there are 4 plates, one in each row, with 3 laddoos on » {multiplication-tables=independent long-division=exposure}
+ 15 d40 recovery→number.equal-groups       explore      gen:abgroup:5,4 → 20 ✓ [computed] «In the picture there are 5 plates, one in each row, with 4 laddoos on » {multiplication-tables=independent long-division=exposure}
+ 16 d40 recovery→number.addition           explore      gen:aaadd:4,13 → 17 ✓ [computed] «4 + 13 = ? (You can count on from 4 on the number line.)» {multiplication-tables=independent long-division=exposure}
+ 17 d40 recovery→number.addition           explore      gen:aaadd:5,1 → 6 ✓ [computed] «5 + 1 = ? (You can count on from 5 on the number line.)» {multiplication-tables=independent long-division=exposure}
  18 d40 recovery                           return       gen:ldiv:18,7 → 21 ✗ [computed: tables78] «126 ÷ 7 = ?» {multiplication-tables=independent long-division=exposure}
  19 d40 recovery→number.long-division      explore      gen:ldiv:65,7 → 68 ✗ [computed: tables78] «455 ÷ 7 = ?» {multiplication-tables=independent long-division=exposure}
  20 d40 recovery→number.long-division      explore      gen:ldiv:90,5 → 90 ✓ [computed] «450 ÷ 5 = ?» {multiplication-tables=independent long-division=guided}
@@ -208,13 +209,13 @@ learning: assumed: the first lesson on the slip's skill repairs it
   6 d0 recovery                           investigate  gen:ldiv:12,2 → 12 ✓ [computed] «24 ÷ 2 = ?» {multiplication-tables=independent long-division=guided}
   7 d0 recovery                           investigate  gen:ldiv:12,3 → 12 ✓ [computed] «36 ÷ 3 = ?» {multiplication-tables=independent long-division=independent}
   8 d0 recovery                           investigate  gen:ldiv:12,4 → 12 ✓ [computed] «48 ÷ 4 = ?» {multiplication-tables=independent long-division=independent}
-  9 d0 recovery→number.equal-groups       explore      gen:abgroup:7,6 → 42 ✓ [computed] «In the picture there are 7 plates, one in each row, with 6 laddoos on » {multiplication-tables=independent long-division=independent}
- 10 d0 recovery→number.addition           explore      gen:aaadd:4,13 → 17 ✓ [computed] «4 + 13 = ? (You can count on from 4 on the number line.)» {multiplication-tables=independent long-division=independent}
- 11 d0 recovery→number.equal-groups       explore      gen:abgroup:4,3 → 12 ✓ [computed] «In the picture there are 4 plates, one in each row, with 3 laddoos on » {multiplication-tables=independent long-division=independent}
- 12 d0 recovery→number.addition           explore      gen:aaadd:5,1 → 6 ✓ [computed] «5 + 1 = ? (You can count on from 5 on the number line.)» {multiplication-tables=independent long-division=independent}
- 13 d0 recovery                           investigate  gen:amf69:1,10,0:mc → A ✓ [computed] «7 × 10 = ? Choose one.» {multiplication-tables=independent long-division=independent}
- 14 d0 recovery                           investigate  mt-d1 → 54 ✗ [computed: fact78] «7 × 8 = ?» {multiplication-tables=independent long-division=guided}
- 15 d0 recovery                           investigate  gen:amf69:1,8,1 → 54 ✗ [computed: fact78] «8 × 7 = ?» {multiplication-tables=guided long-division=guided}
+  9 d0 recovery                           investigate  gen:avtab:14,10,1 → 140 ✓ [computed] «Build the 14 times table by doubling the 7 times table: 7 × 10 = 70. W» {multiplication-tables=independent long-division=independent}
+ 10 d0 recovery                           investigate  mt-d1 → 54 ✗ [computed: fact78] «7 × 8 = ?» {multiplication-tables=independent long-division=guided}
+ 11 d0 recovery                           investigate  gen:amf69:1,8,3 → 9 ✗ [computed: fact78] «? × 7 = 56. What is the missing number?» {multiplication-tables=guided long-division=guided}
+ 12 d0 recovery→number.equal-groups       explore      gen:abgroup:7,6 → 42 ✓ [computed] «In the picture there are 7 plates, one in each row, with 6 laddoos on » {multiplication-tables=guided long-division=guided}
+ 13 d0 recovery→number.equal-groups       explore      gen:abgroup:4,3 → 12 ✓ [computed] «In the picture there are 4 plates, one in each row, with 3 laddoos on » {multiplication-tables=guided long-division=guided}
+ 14 d0 recovery→number.addition           explore      gen:aaadd:4,13 → 17 ✓ [computed] «4 + 13 = ? (You can count on from 4 on the number line.)» {multiplication-tables=guided long-division=guided}
+ 15 d0 recovery→number.addition           explore      gen:aaadd:5,1 → 6 ✓ [computed] «5 + 1 = ? (You can count on from 5 on the number line.)» {multiplication-tables=guided long-division=guided}
  16 d0 recovery→number.multiplication-tables chapter        «LESSON visual_groups» {multiplication-tables=guided long-division=guided}
  17 d0 recovery→number.multiplication-tables guided       mt-arr-g → 18 ✓ [computed] «An array has 3 rows of 6 dots. How many dots?» {multiplication-tables=guided long-division=guided}
  18 d0 recovery→number.multiplication-tables check        mt-arr-c → 24 ✓ [computed] «An array has 4 rows of 6 dots. How many dots?» {multiplication-tables=independent long-division=guided}
@@ -261,23 +262,22 @@ learning: assumed: no lesson repairs anything
   1 d0 recovery                           attempt      gen:disc:-12,-20 → 1 ✗ [staged] «How many different real solutions does x² − 12x − 20 = 0 have? (0, 1 o» {exponents=not_started}
   2 d0 recovery                           investigate  gen:disc:-2,-1 → 1 ✗ [staged] «How many different real solutions does x² − 2x − 1 = 0 have? (0, 1 or » {exponents=not_started}
   3 d0 recovery                           investigate  gen:disc:-1,-1 → 1 ✗ [staged] «How many different real solutions does x² − x − 1 = 0 have? (0, 1 or 2» {exponents=not_started}
-  4 d0 recovery→algebra.quadratics        explore      qd-d1 → 2,3 ✓ [computed] «Solve x² − 5x + 6 = 0. Give both solutions, separated by a comma.» {exponents=not_started}
-  5 d0 recovery→number.integer-add        explore      gen:aiint:-26,29,0 → 3 ✓ [computed] «(−26) + 29 = ?» {exponents=not_started}
-  6 d0 recovery→number.exponents          explore      gen:pow:7,2 → 14 ✗ [computed: powAsMul] «7² = ?» {exponents=exposure}
-  7 d0 recovery→number.exponents          explore      gen:pow:10,2 → 20 ✗ [computed: powAsMul] «10² = ?» {exponents=exposure}
-  8 d0 recovery→number.multiplication-tables explore      mt-d1 → 56 ✓ [computed] «7 × 8 = ?» {exponents=exposure}
-  9 d0 recovery→number.multiplication-tables explore      mt-d2 → 42 ✓ [computed] «6 × 7 = ?» {exponents=exposure}
- 10 d0 recovery→number.exponents          chapter        «LESSON count_factors» {exponents=exposure}
- 11 d0 recovery→number.exponents          guided       gen:pow:11,2 → 22 ✗ [computed: powAsMul] «11² = ?» {exponents=exposure}
- 12 d0 recovery→number.exponents          check        gen:pow:5,4 → 20 ✗ [computed: powAsMul] «5⁴ = ?» {exponents=exposure}
- 13 d0 recovery→number.exponents          explore/investigate:gen:pow:5,4 gen:pow:2,3 → 6 ✗ [computed: powAsMul] «2³ = ?» {exponents=exposure}
- 14 d0 recovery→number.exponents          chapter        «LESSON build_up» {exponents=exposure}
- 15 d0 recovery→number.exponents          guided       gen:pow:4,4 → 16 ✗ [computed: powAsMul] «4⁴ = ?» {exponents=exposure}
- 16 d0 recovery→number.exponents          check        gen:pow:5,5:mc → B ✗ [computed: powAsMul] «5⁵ = ? Choose one.» {exponents=exposure}
- 17 d0 recovery→number.exponents          chapter        «LESSON facts_first» {exponents=exposure}
- 18 d0 recovery→number.exponents          guided       gen:pow:5,2 → 10 ✗ [computed: powAsMul] «5² = ?» {exponents=exposure}
- 19 d0 recovery→number.exponents          check        gen:pow:4,3 → 12 ✗ [computed: powAsMul] «4³ = ?» {exponents=exposure}
- 20 d0 recovery                           escalate       «Use integer exponent laws: different explanations have not clicked yet. Ask a teacher or parent; you can still» {exponents=exposure}
+  4 d0 recovery→number.integer-add        explore      gen:aiint:-26,29,0 → 3 ✓ [computed] «(−26) + 29 = ?» {exponents=not_started}
+  5 d0 recovery→number.exponents          explore      gen:pow:7,2 → 14 ✗ [computed: powAsMul] «7² = ?» {exponents=exposure}
+  6 d0 recovery→number.exponents          explore      gen:pow:10,2 → 20 ✗ [computed: powAsMul] «10² = ?» {exponents=exposure}
+  7 d0 recovery→number.multiplication-tables explore      mt-d1 → 56 ✓ [computed] «7 × 8 = ?» {exponents=exposure}
+  8 d0 recovery→number.multiplication-tables explore      mt-d2 → 42 ✓ [computed] «6 × 7 = ?» {exponents=exposure}
+  9 d0 recovery→number.exponents          chapter        «LESSON count_factors» {exponents=exposure}
+ 10 d0 recovery→number.exponents          guided       gen:pow:11,2 → 22 ✗ [computed: powAsMul] «11² = ?» {exponents=exposure}
+ 11 d0 recovery→number.exponents          check        gen:pow:5,4 → 20 ✗ [computed: powAsMul] «5⁴ = ?» {exponents=exposure}
+ 12 d0 recovery→number.exponents          explore/investigate:gen:pow:5,4 gen:pow:2,3 → 6 ✗ [computed: powAsMul] «2³ = ?» {exponents=exposure}
+ 13 d0 recovery→number.exponents          chapter        «LESSON build_up» {exponents=exposure}
+ 14 d0 recovery→number.exponents          guided       gen:pow:4,4 → 16 ✗ [computed: powAsMul] «4⁴ = ?» {exponents=exposure}
+ 15 d0 recovery→number.exponents          check        gen:pow:5,5:mc → B ✗ [computed: powAsMul] «5⁵ = ? Choose one.» {exponents=exposure}
+ 16 d0 recovery→number.exponents          chapter        «LESSON facts_first» {exponents=exposure}
+ 17 d0 recovery→number.exponents          guided       gen:pow:5,2 → 10 ✗ [computed: powAsMul] «5² = ?» {exponents=exposure}
+ 18 d0 recovery→number.exponents          check        gen:pow:4,3 → 12 ✗ [computed: powAsMul] «4³ = ?» {exponents=exposure}
+ 19 d0 recovery                           escalate       «Use integer exponent laws: different explanations have not clicked yet. Ask a teacher or parent; you can still» {exponents=exposure}
     end: terminal (escalate)
 
 ### S06 A first answer right after a hint or the worked solution is never 'on your own'
@@ -364,17 +364,19 @@ learning: assumed: the first lesson on the slip's skill repairs it
   5 d0 recovery→number.integer-add        check        gen:aiint:-38,35,1 → -73 ✓ [computed] «(−38) − 35 = ?» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
   6 d0 recovery→number.integer-add        verify       gen:aiint:-3,1,0 → -2 ✓ [computed] «(−3) + 1 = ?» {integer-multiply=not_started integer-add=independent quadratic-discriminant=exposure}
   7 d0 recovery                           return       gen:disc:-4,-20 → 0 ✗ [computed: signMul] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=not_started integer-add=independent quadratic-discriminant=exposure}
-  8 d0 recovery→number.integer-multiply   explore      gen:aiintx:1,-8,4,-60,-4 → 17 ✗ [computed: signMul] «Work out (−8) × 4 − (−60) ÷ (−4).» {integer-multiply=exposure integer-add=independent quadratic-discriminant=exposure}
-  9 d0 recovery→number.integer-multiply   explore      gen:aiintx:2,13,2,5,1 → 31 ✗ [computed: signMul] «In a quiz, every right answer scores +2 and every wrong answer scores » {integer-multiply=exposure integer-add=independent quadratic-discriminant=exposure}
- 10 d0 recovery→number.integer-multiply   explore      gen:aiintx:0,-5,3,5,-5 → 40 ✗ [computed: signMul] «Work out (−5) × 3 + 5 × (−5).» {integer-multiply=exposure integer-add=independent quadratic-discriminant=exposure}
- 11 d0 recovery→number.integer-multiply   chapter        «LESSON number_line» {integer-multiply=exposure integer-add=independent quadratic-discriminant=exposure}
- 12 d0 recovery→number.integer-multiply   verify       gen:ajimul:-13,7 → -91 ✓ [computed] «−13 × 7 = ?» {integer-multiply=guided integer-add=independent quadratic-discriminant=exposure}
- 13 d0 recovery→number.integer-multiply   verify       gen:ajidiv:12,-11 → 12 ✓ [computed] «−132 ÷ (−11) = ?» {integer-multiply=guided integer-add=independent quadratic-discriminant=exposure}
- 14 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,9,9,-48,6 → 89 ✓ [computed] «Work out 9 × 9 − (−48) ÷ 6.» {integer-multiply=independent integer-add=independent quadratic-discriminant=exposure}
- 15 d0 recovery                           return       gen:disc:-4,-20 → 2 ✓ [computed] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=independent integer-add=independent quadratic-discriminant=guided}
- 16 d0 recovery                           investigate  gen:disc:10,-19 → 2 ✓ [computed] «How many different real solutions does x² + 10x − 19 = 0 have? (0, 1 o» {integer-multiply=independent integer-add=independent quadratic-discriminant=guided}
- 17 d0 recovery                           investigate  gen:aodk:0,4,16 → 16 ✓ [computed] «Find the positive value of k for which the quadratic equation 4x² − kx» {integer-multiply=independent integer-add=independent quadratic-discriminant=independent}
- 18 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {integer-multiply=independent integer-add=independent quadratic-discriminant=independent}
+  8 d0 recovery→number.exponents          explore      gen:pow:7,2 → 49 ✓ [computed] «7² = ?» {integer-multiply=not_started integer-add=independent quadratic-discriminant=exposure}
+  9 d0 recovery→number.exponents          explore      gen:pow:10,2 → 100 ✓ [computed] «10² = ?» {integer-multiply=not_started integer-add=independent quadratic-discriminant=exposure}
+ 10 d0 recovery→number.integer-multiply   explore      gen:aiintx:1,-8,4,-60,-4 → 17 ✗ [computed: signMul] «Work out (−8) × 4 − (−60) ÷ (−4).» {integer-multiply=exposure integer-add=independent quadratic-discriminant=exposure}
+ 11 d0 recovery→number.integer-multiply   explore      gen:aiintx:2,13,2,5,1 → 31 ✗ [computed: signMul] «In a quiz, every right answer scores +2 and every wrong answer scores » {integer-multiply=exposure integer-add=independent quadratic-discriminant=exposure}
+ 12 d0 recovery→number.integer-multiply   explore      gen:aiintx:0,-5,3,5,-5 → 40 ✗ [computed: signMul] «Work out (−5) × 3 + 5 × (−5).» {integer-multiply=exposure integer-add=independent quadratic-discriminant=exposure}
+ 13 d0 recovery→number.integer-multiply   chapter        «LESSON number_line» {integer-multiply=exposure integer-add=independent quadratic-discriminant=exposure}
+ 14 d0 recovery→number.integer-multiply   verify       gen:aiintx:0,2,-2,-8,9 → -76 ✓ [computed] «Work out 2 × (−2) + (−8) × 9.» {integer-multiply=guided integer-add=independent quadratic-discriminant=exposure}
+ 15 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,-3,-7,-24,-6 → 17 ✓ [computed] «Work out (−3) × (−7) − (−24) ÷ (−6).» {integer-multiply=guided integer-add=independent quadratic-discriminant=exposure}
+ 16 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,9,9,-48,6 → 89 ✓ [computed] «Work out 9 × 9 − (−48) ÷ 6.» {integer-multiply=independent integer-add=independent quadratic-discriminant=exposure}
+ 17 d0 recovery                           return       gen:disc:-4,-20 → 2 ✓ [computed] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=independent integer-add=independent quadratic-discriminant=guided}
+ 18 d0 recovery                           investigate  gen:disc:10,-19 → 2 ✓ [computed] «How many different real solutions does x² + 10x − 19 = 0 have? (0, 1 o» {integer-multiply=independent integer-add=independent quadratic-discriminant=guided}
+ 19 d0 recovery                           investigate  gen:aodk:0,4,16 → 16 ✓ [computed] «Find the positive value of k for which the quadratic equation 4x² − kx» {integer-multiply=independent integer-add=independent quadratic-discriminant=independent}
+ 20 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {integer-multiply=independent integer-add=independent quadratic-discriminant=independent}
     end: terminal (solved_after_help)
 
 ### S10 Stopping halfway and coming back the next day from the saved records: nothing repeated, same outcome
@@ -505,18 +507,62 @@ learning: assumed: the first lesson repairs the slip, and it comes back 5 days l
 child: drops the minus sign when exactly one number in a product or quotient is negative (4 × (−20) = 80)
 learning: assumed: the first lesson on the slip's skill repairs it
 ✓ the first answer is wrong because of the sign slip
-✗ not sent to inverse functions or sequences
-✗ integer multiplication is a support
-✗ a question on integer multiplication is asked
-✗ matrices are a Class 10 skill in Tamil Nadu
+✓ not sent to inverse functions or sequences
+✓ integer multiplication is a support
+✓ a question on integer multiplication is asked
+✓ matrices are a Class 10 skill in Tamil Nadu
 ✓ harness: every computed answer is re-derived from the child's own working
 ✓ harness: no critical answer is one the lab could not work out
-✗ harness: the run did not end on an answer the lab could not work out
+✓ harness: the run did not end on an answer the lab could not work out
 ✓ harness: the run ended by the engine's own stop, not by running out of steps
   1 d0 recovery                           attempt      gen:apmmul:-3,-3,1,-2,4,-1,5,0 → [[27, 3], [14, 1]] ✗ [computed: signMul] «A = [[−3, −3], [1, −2]] and B = [[4, −1], [5, 0]]. Find AB, written as» {integer-multiply=not_started matrices=exposure}
-  2 d0 recovery→algebra.inverse-functions explore      gen:apinvf:5,-2,0,1 → ? · [unsupported] «The function f : ℝ → ℝ, f(x) = 5x − 2, is a bijection. Find f⁻¹(x).» {integer-multiply=not_started matrices=exposure}
-  3 d0 recovery→algebra.inverse-functions explore      gen:apinvf:5,-2,0,1 → ? · [unsupported] «The function f : ℝ → ℝ, f(x) = 5x − 2, is a bijection. Find f⁻¹(x).» {integer-multiply=not_started matrices=exposure}
-  4 d0 recovery                           escalate       «Analyse inverse functions: different explanations have not clicked yet. Ask a teacher or parent; you can still» {integer-multiply=not_started matrices=exposure}
+  2 d0 recovery                           investigate  gen:apmmul:2,1,2,2,-2,2,2,1 → [[6, 5], [8, 6]] ✗ [computed: signMul] «A = [[2, 1], [2, 2]] and B = [[−2, 2], [2, 1]]. Find AB, written as [[» {integer-multiply=not_started matrices=exposure}
+  3 d0 recovery→number.integer-multiply   chapter        «LESSON worked_steps» {integer-multiply=exposure matrices=exposure}
+  4 d0 recovery→number.integer-multiply   guided       gen:aiintx:1,-9,9,45,-3 → -66 ✓ [computed] «Work out (−9) × 9 − 45 ÷ (−3).» {integer-multiply=guided matrices=exposure}
+  5 d0 recovery→number.integer-multiply   check        gen:aiintx:0,2,-2,-8,9 → -76 ✓ [computed] «Work out 2 × (−2) + (−8) × 9.» {integer-multiply=guided matrices=exposure}
+  6 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,9,9,-48,6 → 89 ✓ [computed] «Work out 9 × 9 − (−48) ÷ 6.» {integer-multiply=independent matrices=exposure}
+  7 d0 recovery                           return       gen:apmmul:-3,-3,1,-2,4,-1,5,0 → [[-27, 3], [-6, -1]] ✓ [computed] «A = [[−3, −3], [1, −2]] and B = [[4, −1], [5, 0]]. Find AB, written as» {integer-multiply=independent matrices=guided}
+  8 d0 recovery                           investigate  gen:apmmul:-3,0,-1,-1,-1,-2,4,-2 → [[3, 6], [-3, 4]] ✓ [computed] «A = [[−3, 0], [−1, −1]] and B = [[−1, −2], [4, −2]]. Find AB, written » {integer-multiply=independent matrices=guided}
+  9 d0 recovery                           investigate  gen:apmlin:2,1,3,-3,2,-3,-6,0,4,4 → ? · [unsupported] «A = [[−6, 0], [4, 4]] and B = [[12, −6], [0, −10]]. Find the matrix X » {integer-multiply=independent matrices=guided}
+ 10 d0 recovery                           investigate  gen:apmlin:2,1,-2,1,5,-4,-6,3,-5,3 → ? · [unsupported] «A = [[−6, 3], [−5, 3]] and B = [[2, −1], [15, −11]]. Find the matrix X» {integer-multiply=independent matrices=guided}
+ 11 d0 recovery                           investigate  gen:apmmul:5,-2,2,5,0,-3,0,1:mc → C ✓ [computed] «A = [[5, −2], [2, 5]] and B = [[0, −3], [0, 1]]. Find AB, written as [» {integer-multiply=independent matrices=independent}
+ 12 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {integer-multiply=independent matrices=independent}
+    end: terminal (solved_after_help)
+
+### S13c Control for S13: the same sign slip in a matrix product, and teaching does not take
+child: drops the minus sign when exactly one number in a product or quotient is negative (4 × (−20) = 80)
+learning: assumed: no lesson repairs anything
+✓ the first answer is wrong because of the sign slip
+✓ a question on integer multiplication is asked
+✓ stops for a teacher or parent
+✓ integer multiplication is never shown on your own
+✓ matrices are never shown on your own
+✓ harness: every computed answer is re-derived from the child's own working
+✓ harness: no critical answer is one the lab could not work out
+✓ harness: the run did not end on an answer the lab could not work out
+✓ harness: the run ended by the engine's own stop, not by running out of steps
+  1 d0 recovery                           attempt      gen:apmmul:-3,-3,1,-2,4,-1,5,0 → [[27, 3], [14, 1]] ✗ [computed: signMul] «A = [[−3, −3], [1, −2]] and B = [[4, −1], [5, 0]]. Find AB, written as» {integer-multiply=not_started matrices=exposure}
+  2 d0 recovery                           investigate  gen:apmmul:2,1,2,2,-2,2,2,1 → [[6, 5], [8, 6]] ✗ [computed: signMul] «A = [[2, 1], [2, 2]] and B = [[−2, 2], [2, 1]]. Find AB, written as [[» {integer-multiply=not_started matrices=exposure}
+  3 d0 recovery→number.integer-multiply   chapter        «LESSON worked_steps» {integer-multiply=exposure matrices=exposure}
+  4 d0 recovery→number.integer-multiply   guided       gen:aiintx:1,-9,9,45,-3 → 66 ✗ [computed: signMul] «Work out (−9) × 9 − 45 ÷ (−3).» {integer-multiply=exposure matrices=exposure}
+  5 d0 recovery→number.integer-multiply   check        gen:aiintx:0,2,-2,-8,9 → 76 ✗ [computed: signMul] «Work out 2 × (−2) + (−8) × 9.» {integer-multiply=exposure matrices=exposure}
+  6 d0 recovery→number.integer-multiply   chapter        «LESSON number_line» {integer-multiply=exposure matrices=exposure}
+  7 d0 recovery→number.integer-multiply   guided       gen:aiintx:0,-4,4,-7,9 → 79 ✗ [computed: signMul] «Work out (−4) × 4 + (−7) × 9.» {integer-multiply=exposure matrices=exposure}
+  8 d0 recovery→number.integer-multiply   check        gen:aiintx:1,-8,-8,-54,9:mc → A ✗ [computed: signMul] «Work out (−8) × (−8) − (−54) ÷ 9. Choose one.» {integer-multiply=exposure matrices=exposure}
+  9 d0 recovery→number.integer-multiply   chapter        «LESSON sign_table» {integer-multiply=exposure matrices=exposure}
+ 10 d0 recovery→number.integer-multiply   guided       gen:aiintx:1,3,-7,-54,6 → 12 ✗ [computed: signMul] «Work out 3 × (−7) − (−54) ÷ 6.» {integer-multiply=exposure matrices=exposure}
+ 11 d0 recovery→number.integer-multiply   check        gen:aiintx:1,3,-6,-52,-4 → 5 ✗ [computed: signMul] «Work out 3 × (−6) − (−52) ÷ (−4).» {integer-multiply=exposure matrices=exposure}
+ 12 d0 recovery→number.integer-multiply   guided/together gen:ajimul:3,-3:mc → A ✗ [computed: signMul] «3 × (−3) = ? Choose one.» {integer-multiply=exposure matrices=exposure}
+ 13 d0 recovery→number.integer-multiply   check        gen:ajimul:4,-8 → 32 ✗ [computed: signMul] «4 × (−8) = ?» {integer-multiply=exposure matrices=exposure}
+ 14 d0 recovery→number.integer-multiply   guided/together gen:ajimul:3,-2 → 6 ✗ [computed: signMul] «3 × (−2) = ?» {integer-multiply=exposure matrices=exposure}
+ 15 d0 recovery→number.integer-multiply   check        gen:ajimul:4,-9:mc → C ✗ [computed: signMul] «4 × (−9) = ? Choose one.» {integer-multiply=exposure matrices=exposure}
+ 16 d0 recovery→number.integers           explore      gen:ajord:8,-5,-8,-1 → -8, -5, -1, 8 ✓ [computed] «Arrange these integers in increasing order (smallest first): 8, −5, −8» {integer-multiply=exposure matrices=exposure}
+ 17 d0 recovery→number.integers           explore      gen:ajord:7,-3,2,-7 → -7, -3, 2, 7 ✓ [computed] «Arrange these integers in increasing order (smallest first): 7, −3, 2,» {integer-multiply=exposure matrices=exposure}
+ 18 d0 recovery→number.integer-add        explore      gen:aiint:-26,29,0 → 3 ✓ [computed] «(−26) + 29 = ?» {integer-multiply=exposure matrices=exposure}
+ 19 d0 recovery→number.integer-add        explore      gen:aiint:-23,-22,1 → -1 ✓ [computed] «(−23) − (−22) = ?» {integer-multiply=exposure matrices=exposure}
+ 20 d0 recovery→number.integer-multiply   chapter        «LESSON check_what_it_uses» {integer-multiply=exposure matrices=exposure}
+ 21 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,-8,4,-60,-4 → 17 ✗ [computed: signMul] «Work out (−8) × 4 − (−60) ÷ (−4).» {integer-multiply=exposure matrices=exposure}
+ 22 d0 recovery                           escalate       «Multiply integers using sign rules: different explanations have not clicked yet. Ask a teacher or parent; you » {integer-multiply=exposure matrices=exposure}
     end: terminal (escalate)
 
 ### S14 Class 10 child opens the discriminant normally: sign slip found, nothing overclaimed on the way
@@ -532,34 +578,49 @@ learning: assumed: the first lesson on the slip's skill repairs it
 ✓ harness: the run ended by the engine's own stop, not by running out of steps
   1 d0 algebra.quadratic-discriminant     explore      gen:disc:5,14 → 0 ✓ [computed] «How many different real solutions does x² + 5x + 14 = 0 have? (0, 1 or» {quadratic-discriminant=guided integer-multiply=not_started}
   2 d0 algebra.quadratic-discriminant     explore      gen:disc:-7,-18 → 0 ✗ [computed: signMul] «How many different real solutions does x² − 7x − 18 = 0 have? (0, 1 or» {quadratic-discriminant=guided integer-multiply=not_started}
-  3 d0 recovery                           investigate  gen:disc:-1,-1 → 0 ✗ [computed: signMul] «How many different real solutions does x² − x − 1 = 0 have? (0, 1 or 2» {quadratic-discriminant=guided integer-multiply=not_started}
-  4 d0 recovery→number.integer-add        chapter        «LESSON worked_steps» {quadratic-discriminant=guided integer-multiply=not_started}
-  5 d0 recovery→number.integer-add        guided       gen:aiint:-28,-31,1 → 3 ✓ [computed] «(−28) − (−31) = ?» {quadratic-discriminant=guided integer-multiply=not_started}
-  6 d0 recovery→number.integer-add        check        gen:aiint:-38,35,1 → -73 ✓ [computed] «(−38) − 35 = ?» {quadratic-discriminant=guided integer-multiply=not_started}
-  7 d0 recovery→number.integer-add        verify       gen:aiint:-3,1,0 → -2 ✓ [computed] «(−3) + 1 = ?» {quadratic-discriminant=guided integer-multiply=not_started}
-  8 d0 recovery                           return       gen:disc:-7,-18 → 0 ✗ [computed: signMul] «How many different real solutions does x² − 7x − 18 = 0 have? (0, 1 or» {quadratic-discriminant=guided integer-multiply=not_started}
-  9 d0 recovery→number.integer-multiply   explore      gen:aiintx:1,-8,4,-60,-4 → 17 ✗ [computed: signMul] «Work out (−8) × 4 − (−60) ÷ (−4).» {quadratic-discriminant=guided integer-multiply=exposure}
- 10 d0 recovery→number.integer-multiply   explore      gen:aiintx:2,13,2,5,1 → 31 ✗ [computed: signMul] «In a quiz, every right answer scores +2 and every wrong answer scores » {quadratic-discriminant=guided integer-multiply=exposure}
- 11 d0 recovery→number.integer-multiply   explore      gen:aiintx:0,-5,3,5,-5 → 40 ✗ [computed: signMul] «Work out (−5) × 3 + 5 × (−5).» {quadratic-discriminant=guided integer-multiply=exposure}
- 12 d0 recovery→number.integer-multiply   chapter        «LESSON number_line» {quadratic-discriminant=guided integer-multiply=exposure}
- 13 d0 recovery→number.integer-multiply   verify       gen:ajimul:-13,7 → -91 ✓ [computed] «−13 × 7 = ?» {quadratic-discriminant=guided integer-multiply=guided}
- 14 d0 recovery→number.integer-multiply   verify       gen:ajidiv:12,-11 → 12 ✓ [computed] «−132 ÷ (−11) = ?» {quadratic-discriminant=guided integer-multiply=guided}
- 15 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,9,9,-48,6 → 89 ✓ [computed] «Work out 9 × 9 − (−48) ÷ 6.» {quadratic-discriminant=guided integer-multiply=independent}
- 16 d0 recovery                           return       gen:disc:-7,-18 → 2 ✓ [computed] «How many different real solutions does x² − 7x − 18 = 0 have? (0, 1 or» {quadratic-discriminant=guided integer-multiply=independent}
- 17 d0 recovery                           investigate  gen:disc:10,-19 → 2 ✓ [computed] «How many different real solutions does x² + 10x − 19 = 0 have? (0, 1 o» {quadratic-discriminant=independent integer-multiply=independent}
- 18 d0 recovery                           investigate  gen:aodk:0,4,16 → 16 ✓ [computed] «Find the positive value of k for which the quadratic equation 4x² − kx» {quadratic-discriminant=independent integer-multiply=independent}
- 19 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {quadratic-discriminant=independent integer-multiply=independent}
- 20 d0 algebra.quadratic-discriminant     verify       gen:disc:-1,4 → 0 ✓ [computed] «How many different real solutions does x² − x + 4 = 0 have? (0, 1 or 2» {quadratic-discriminant=independent integer-multiply=independent}
- 21 d0 algebra.quadratic-discriminant     verify       gen:disc:5,10:mc → A ✓ [computed] «How many different real solutions does x² + 5x + 10 = 0 have? Choose o» {quadratic-discriminant=independent integer-multiply=independent}
- 22 d0 algebra.quadratic-discriminant     verify       gen:disc:-2,-7 → 2 ✓ [computed] «How many different real solutions does x² − 2x − 7 = 0 have? (0, 1 or » {quadratic-discriminant=independent integer-multiply=independent}
- 23 d0 algebra.quadratic-discriminant     verify       gen:aodk:0,5,5 → 10 ✓ [computed] «Find the positive value of k for which the quadratic equation 5x² − kx» {quadratic-discriminant=independent integer-multiply=independent}
- 24 d0 algebra.quadratic-discriminant     verify       gen:aodkr:1,1,25 → k ≤ -10 or k ≥ 10 ✓ [computed] «Find all the real values of k for which the equation x² + kx + 25 = 0 » {quadratic-discriminant=independent integer-multiply=independent}
- 25 d0 algebra.quadratic-discriminant     verify       gen:disc:-1,5:mc → A ✓ [computed] «How many different real solutions does x² − x + 5 = 0 have? Choose one» {quadratic-discriminant=transfer integer-multiply=independent}
- 26 d0 algebra.quadratic-discriminant     verify       gen:aodk:2,3,19:w → 361/12 ✓ [computed] «On a small moon, a stone thrown straight up has height h = 19t − kt² m» {quadratic-discriminant=transfer integer-multiply=independent}
- 27 d0 algebra.quadratic-discriminant     verify       gen:disc:-2,-2 → 2 ✓ [computed] «How many different real solutions does x² − 2x − 2 = 0 have? (0, 1 or » {quadratic-discriminant=transfer integer-multiply=independent}
- 28 d0 algebra.quadratic-discriminant     verify       gen:disc:-2,-3:mc → C ✓ [computed] «How many different real solutions does x² − 2x − 3 = 0 have? Choose on» {quadratic-discriminant=transfer integer-multiply=independent}
- 29 d0 algebra.quadratic-discriminant     verify       gen:disc:-10,20 → 2 ✓ [computed] «How many different real solutions does x² − 10x + 20 = 0 have? (0, 1 o» {quadratic-discriminant=transfer integer-multiply=independent}
- 30 d0 algebra.quadratic-discriminant     done           «» {quadratic-discriminant=transfer integer-multiply=independent}
+  3 d0 algebra.quadratic-discriminant     explore      gen:disc:-11,-11 → 2 ✓ [computed: signMul] «How many different real solutions does x² − 11x − 11 = 0 have? (0, 1 o» {quadratic-discriminant=independent integer-multiply=not_started}
+  4 d0 algebra.quadratic-discriminant     verify       gen:disc:-1,4 → 0 ✓ [computed] «How many different real solutions does x² − x + 4 = 0 have? (0, 1 or 2» {quadratic-discriminant=independent integer-multiply=not_started}
+  5 d0 algebra.quadratic-discriminant     verify       gen:disc:5,10:mc → A ✓ [computed] «How many different real solutions does x² + 5x + 10 = 0 have? Choose o» {quadratic-discriminant=independent integer-multiply=not_started}
+  6 d0 algebra.quadratic-discriminant     verify       gen:disc:-2,-7 → 0 ✗ [computed: signMul] «How many different real solutions does x² − 2x − 7 = 0 have? (0, 1 or » {quadratic-discriminant=independent integer-multiply=not_started}
+  7 d0 algebra.quadratic-discriminant     explore/investigate:gen:disc:-2,-7 gen:disc:-1,-1 → 0 ✗ [computed: signMul] «How many different real solutions does x² − x − 1 = 0 have? (0, 1 or 2» {quadratic-discriminant=guided integer-multiply=not_started}
+  8 d0 recovery→number.integer-add        chapter        «LESSON worked_steps» {quadratic-discriminant=guided integer-multiply=not_started}
+  9 d0 recovery→number.integer-add        guided       gen:aiint:-28,-31,1 → 3 ✓ [computed] «(−28) − (−31) = ?» {quadratic-discriminant=guided integer-multiply=not_started}
+ 10 d0 recovery→number.integer-add        check        gen:aiint:-38,35,1 → -73 ✓ [computed] «(−38) − 35 = ?» {quadratic-discriminant=guided integer-multiply=not_started}
+ 11 d0 recovery→number.exponents          explore      gen:pow:7,2 → 49 ✓ [computed] «7² = ?» {quadratic-discriminant=guided integer-multiply=not_started}
+ 12 d0 recovery→number.integer-multiply   explore      gen:aiintx:1,-8,4,-60,-4 → 17 ✗ [computed: signMul] «Work out (−8) × 4 − (−60) ÷ (−4).» {quadratic-discriminant=guided integer-multiply=exposure}
+ 13 d0 recovery→number.integer-multiply   explore      gen:aiintx:2,13,2,5,1 → 31 ✗ [computed: signMul] «In a quiz, every right answer scores +2 and every wrong answer scores » {quadratic-discriminant=guided integer-multiply=exposure}
+ 14 d0 recovery→number.integers           explore      gen:ajord:8,-5,-8,-1 → -8, -5, -1, 8 ✓ [computed] «Arrange these integers in increasing order (smallest first): 8, −5, −8» {quadratic-discriminant=guided integer-multiply=exposure}
+ 15 d0 recovery→number.integers           explore      gen:ajord:7,-3,2,-7 → -7, -3, 2, 7 ✓ [computed] «Arrange these integers in increasing order (smallest first): 7, −3, 2,» {quadratic-discriminant=guided integer-multiply=exposure}
+ 16 d0 recovery→number.integer-add        verify       gen:aiint:-3,1,0 → -2 ✓ [computed] «(−3) + 1 = ?» {quadratic-discriminant=guided integer-multiply=exposure}
+ 17 d0 recovery→number.integer-multiply   explore      gen:aiintx:0,-5,3,5,-5 → 40 ✗ [computed: signMul] «Work out (−5) × 3 + 5 × (−5).» {quadratic-discriminant=guided integer-multiply=exposure}
+ 18 d0 recovery→number.integer-multiply   chapter        «LESSON number_line» {quadratic-discriminant=guided integer-multiply=exposure}
+ 19 d0 recovery→number.integer-multiply   verify       gen:aiintx:0,2,-2,-8,9 → -76 ✓ [computed] «Work out 2 × (−2) + (−8) × 9.» {quadratic-discriminant=guided integer-multiply=guided}
+ 20 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,-3,-7,-24,-6 → 17 ✓ [computed] «Work out (−3) × (−7) − (−24) ÷ (−6).» {quadratic-discriminant=guided integer-multiply=guided}
+ 21 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,9,9,-48,6 → 89 ✓ [computed] «Work out 9 × 9 − (−48) ÷ 6.» {quadratic-discriminant=guided integer-multiply=independent}
+ 22 d0 recovery→number.exponents          explore      gen:pow:10,2 → 100 ✓ [computed] «10² = ?» {quadratic-discriminant=guided integer-multiply=independent}
+ 23 d0 recovery                           investigate  gen:aitemp:-6,5,0 → 11 ✓ [computed] «At 5 a.m. the temperature in a hill town was −6 °C. By noon it was 5 °» {quadratic-discriminant=guided integer-multiply=independent}
+ 24 d0 recovery→algebra.quadratics        explore      qd-d1 → 2,3 ✓ [computed] «Solve x² − 5x + 6 = 0. Give both solutions, separated by a comma.» {quadratic-discriminant=guided integer-multiply=independent}
+ 25 d0 recovery→algebra.quadratics        explore      qd-d2 → 7 ✓ [computed] «x² = 49 and x is positive. What is x?» {quadratic-discriminant=guided integer-multiply=independent}
+ 26 d0 recovery→algebra.identities        explore      gen:expand:-6,4 → -2 ✓ [computed] «Expand (x − 6)(x + 4) = x² + □x − 24. What number goes in the box (it » {quadratic-discriminant=guided integer-multiply=independent}
+ 27 d0 recovery→algebra.factorisation     explore      gen:factor:-6,-8 → -8 ✓ [computed] «Factorise: x² − 14x + 48 = (x − 6)(x + □). What number goes in the box» {quadratic-discriminant=guided integer-multiply=independent}
+ 28 d0 recovery→number.square-roots       explore      gen:root:16 → 16 ✓ [computed] «√256 = ?» {quadratic-discriminant=guided integer-multiply=independent}
+ 29 d0 recovery→number.multiplication-tables explore      mt-d1 → 56 ✓ [computed] «7 × 8 = ?» {quadratic-discriminant=guided integer-multiply=independent}
+ 30 d0 recovery→algebra.factorisation     explore      gen:factor:-7,-3 → -3 ✓ [computed] «Factorise: x² − 10x + 21 = (x − 7)(x + □). What number goes in the box» {quadratic-discriminant=guided integer-multiply=independent}
+ 31 d0 recovery→number.multiplication-tables explore      mt-d2 → 42 ✓ [computed] «6 × 7 = ?» {quadratic-discriminant=guided integer-multiply=independent}
+ 32 d0 recovery→number.square-roots       explore      gen:root:50 → 50 ✓ [computed] «√2500 = ?» {quadratic-discriminant=guided integer-multiply=independent}
+ 33 d0 recovery→algebra.identities        explore      gen:expand:-1,3 → 2 ✓ [computed] «Expand (x − 1)(x + 3) = x² + □x − 3. What number goes in the box (it m» {quadratic-discriminant=guided integer-multiply=independent}
+ 34 d0 recovery                           return       gen:disc:-7,-18 → 2 ✓ [computed] «How many different real solutions does x² − 7x − 18 = 0 have? (0, 1 or» {quadratic-discriminant=guided integer-multiply=independent}
+ 35 d0 recovery                           investigate  gen:disc:10,-19 → 2 ✓ [computed] «How many different real solutions does x² + 10x − 19 = 0 have? (0, 1 o» {quadratic-discriminant=independent integer-multiply=independent}
+ 36 d0 recovery                           investigate  gen:aodk:0,4,16 → 16 ✓ [computed] «Find the positive value of k for which the quadratic equation 4x² − kx» {quadratic-discriminant=independent integer-multiply=independent}
+ 37 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {quadratic-discriminant=independent integer-multiply=independent}
+ 38 d0 algebra.quadratic-discriminant     verify       gen:aodk:0,5,5 → 10 ✓ [computed] «Find the positive value of k for which the quadratic equation 5x² − kx» {quadratic-discriminant=independent integer-multiply=independent}
+ 39 d0 algebra.quadratic-discriminant     verify       gen:aodkr:1,1,25 → k ≤ -10 or k ≥ 10 ✓ [computed] «Find all the real values of k for which the equation x² + kx + 25 = 0 » {quadratic-discriminant=independent integer-multiply=independent}
+ 40 d0 algebra.quadratic-discriminant     verify       gen:disc:-2,-2 → 2 ✓ [computed] «How many different real solutions does x² − 2x − 2 = 0 have? (0, 1 or » {quadratic-discriminant=independent integer-multiply=independent}
+ 41 d0 algebra.quadratic-discriminant     verify       gen:disc:-1,5:mc → A ✓ [computed] «How many different real solutions does x² − x + 5 = 0 have? Choose one» {quadratic-discriminant=transfer integer-multiply=independent}
+ 42 d0 algebra.quadratic-discriminant     verify       gen:aodk:2,3,19:w → 361/12 ✓ [computed] «On a small moon, a stone thrown straight up has height h = 19t − kt² m» {quadratic-discriminant=transfer integer-multiply=independent}
+ 43 d0 algebra.quadratic-discriminant     verify       gen:disc:-2,-3:mc → C ✓ [computed] «How many different real solutions does x² − 2x − 3 = 0 have? Choose on» {quadratic-discriminant=transfer integer-multiply=independent}
+ 44 d0 algebra.quadratic-discriminant     verify       gen:disc:-10,20 → 2 ✓ [computed] «How many different real solutions does x² − 10x + 20 = 0 have? (0, 1 o» {quadratic-discriminant=transfer integer-multiply=independent}
+ 45 d0 algebra.quadratic-discriminant     done           «» {quadratic-discriminant=transfer integer-multiply=independent}
     end: terminal (done)
 
 ### S15 Class 2: adding without carrying (47 + 38 = 75) is found and taught
@@ -671,14 +732,14 @@ learning: assumed: no lesson repairs anything
  15 d0 recovery→number.subtraction-regroup guided/together gen:acsubn:67,22:mc → B ✓ [computed] «67 − 22 = ? Choose one.» {subtraction-regroup=guided}
  16 d0 recovery→number.subtraction-regroup check        gen:acsubn:39,35:mc → B ✓ [computed] «39 − 35 = ? Choose one.» {subtraction-regroup=guided}
  17 d0 recovery→number.subtraction-regroup check        gen:acsub3:881,223 → 662 ✗ [computed: smallerFromLarger] «881 − 223 = ?» {subtraction-regroup=guided}
- 18 d0 recovery→number.compare-numbers    explore      gen:aacmp:52,90,1 → 52 ✓ [computed] «Which number is less: 52 or 90?» {subtraction-regroup=guided}
- 19 d0 recovery→number.place-value-tens   explore      gen:aatens:4,5 → 45 ✓ [computed] «What number do the blocks in the picture show? (Each long block is a t» {subtraction-regroup=guided}
- 20 d0 recovery→number.subtraction        explore      gen:aasub:17,12 → 5 ✓ [computed] «17 − 12 = ? (The ten frames show 17. Take away 12.)» {subtraction-regroup=guided}
- 21 d0 recovery→number.addition           explore      gen:aaadd:4,13 → 17 ✓ [computed] «4 + 13 = ? (You can count on from 4 on the number line.)» {subtraction-regroup=guided}
- 22 d0 recovery→number.addition           explore      gen:aaadd:5,1 → 6 ✓ [computed] «5 + 1 = ? (You can count on from 5 on the number line.)» {subtraction-regroup=guided}
- 23 d0 recovery→number.place-value-tens   explore      gen:aatens:6,14 → 74 ✓ [computed] «What number do the blocks in the picture show? (Each long block is a t» {subtraction-regroup=guided}
- 24 d0 recovery→number.compare-numbers    explore      gen:aacmp:18,6,0 → 18 ✓ [computed] «Which number is more: 18 or 6?» {subtraction-regroup=guided}
- 25 d0 recovery→number.subtraction        explore      gen:aasub:15,3 → 12 ✓ [computed] «15 − 3 = ? (The ten frames show 15. Take away 3.)» {subtraction-regroup=guided}
+ 18 d0 recovery→number.place-value-tens   explore      gen:aatens:4,5 → 45 ✓ [computed] «What number do the blocks in the picture show? (Each long block is a t» {subtraction-regroup=guided}
+ 19 d0 recovery→number.subtraction        explore      gen:aasub:17,12 → 5 ✓ [computed] «17 − 12 = ? (The ten frames show 17. Take away 12.)» {subtraction-regroup=guided}
+ 20 d0 recovery→number.place-value-tens   explore      gen:aatens:6,14 → 74 ✓ [computed] «What number do the blocks in the picture show? (Each long block is a t» {subtraction-regroup=guided}
+ 21 d0 recovery→number.subtraction        explore      gen:aasub:15,3 → 12 ✓ [computed] «15 − 3 = ? (The ten frames show 15. Take away 3.)» {subtraction-regroup=guided}
+ 22 d0 recovery→number.compare-numbers    explore      gen:aacmp:52,90,1 → 52 ✓ [computed] «Which number is less: 52 or 90?» {subtraction-regroup=guided}
+ 23 d0 recovery→number.addition           explore      gen:aaadd:4,13 → 17 ✓ [computed] «4 + 13 = ? (You can count on from 4 on the number line.)» {subtraction-regroup=guided}
+ 24 d0 recovery→number.addition           explore      gen:aaadd:5,1 → 6 ✓ [computed] «5 + 1 = ? (You can count on from 5 on the number line.)» {subtraction-regroup=guided}
+ 25 d0 recovery→number.compare-numbers    explore      gen:aacmp:18,6,0 → 18 ✓ [computed] «Which number is more: 18 or 6?» {subtraction-regroup=guided}
  26 d0 recovery                           escalate       «Subtract with regrouping: different explanations have not clicked yet. Ask a teacher or parent.» {subtraction-regroup=guided}
     end: terminal (escalate)
 
@@ -695,26 +756,24 @@ learning: assumed: the first lesson on the slip's skill repairs it
 ✓ harness: the run ended by the engine's own stop, not by running out of steps
   1 d0 recovery                           attempt      gen:disc:-4,-20 → 7 ✗ [guessed] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {quadratic-discriminant=exposure}
   2 d0 recovery                           investigate  gen:disc:-1,-1 → 14 ✗ [guessed] «How many different real solutions does x² − x − 1 = 0 have? (0, 1 or 2» {quadratic-discriminant=exposure}
-  3 d0 recovery→algebra.quadratics        explore      qd-d1 → 21 ✗ [guessed] «Solve x² − 5x + 6 = 0. Give both solutions, separated by a comma.» {quadratic-discriminant=exposure}
-  4 d0 recovery→algebra.quadratics        explore      qd-d3 → A ✓ [guessed] «How many real solutions does x² + 1 = 0 have?» {quadratic-discriminant=exposure}
-  5 d0 recovery→number.integer-add        explore      gen:aiint:-26,29,0 → 12 ✗ [guessed] «(−26) + 29 = ?» {quadratic-discriminant=exposure}
-  6 d0 recovery→number.integer-add        explore      gen:aiint:-23,-22,1 → 19 ✗ [guessed] «(−23) − (−22) = ?» {quadratic-discriminant=exposure}
-  7 d0 recovery→number.integers           explore      gen:ajord:8,-5,-8,-1 → 3 ✗ [guessed] «Arrange these integers in increasing order (smallest first): 8, −5, −8» {quadratic-discriminant=exposure}
-  8 d0 recovery→number.integers           explore      gen:ajord:7,-3,2,-7 → 10 ✗ [guessed] «Arrange these integers in increasing order (smallest first): 7, −3, 2,» {quadratic-discriminant=exposure}
-  9 d0 recovery→number.integers           explore      gen:ajord:-6,-3,8,0 → 17 ✗ [guessed] «Arrange these integers in increasing order (smallest first): −6, −3, 8» {quadratic-discriminant=exposure}
- 10 d0 recovery→number.integers           chapter        «LESSON thermometer» {quadratic-discriminant=exposure}
- 11 d0 recovery→number.integers           guided       gen:ajord:-5,2,-1,8 → 1 ✗ [guessed] «Arrange these integers in increasing order (smallest first): −5, 2, −1» {quadratic-discriminant=exposure}
- 12 d0 recovery→number.integers           check        gen:ajord:-2,-3,3,-6:mc → D ✗ [guessed] «Arrange these integers in increasing order (smallest first): −2, −3, 3» {quadratic-discriminant=exposure}
- 13 d0 recovery→number.integers           chapter        «LESSON worked_steps» {quadratic-discriminant=exposure}
- 14 d0 recovery→number.integers           guided       gen:ajord:7,-3,-2,-5 → 15 ✗ [guessed] «Arrange these integers in increasing order (smallest first): 7, −3, −2» {quadratic-discriminant=exposure}
- 15 d0 recovery→number.integers           check        gen:ajord:-3,-7,4,0 → 22 ✗ [guessed] «Arrange these integers in increasing order (smallest first): −3, −7, 4» {quadratic-discriminant=exposure}
- 16 d0 recovery→number.integers           guided/together gen:aeints:1,6,3,3 → C ✗ [guessed] «The integers are the counting numbers (1, 2, 3, …), zero and the negat» {quadratic-discriminant=exposure}
- 17 d0 recovery→number.integers           check        gen:ajintl:2,-1,1 → 13 ✗ [guessed] «The opposite of a rise is a fall, and the opposite of a gain is a loss» {quadratic-discriminant=exposure}
- 18 d0 recovery→number.integers           explore/investigate:gen:ajintl:2,-1,1 gen:ajintl:2,-14,1 → 20 ✗ [guessed] «The opposite of a rise is a fall, and the opposite of a gain is a loss» {quadratic-discriminant=exposure}
- 19 d0 recovery→number.integers           guided/together gen:aeints:1,4,4,0 → B ✗ [guessed] «The integers are the counting numbers (1, 2, 3, …), zero and the negat» {quadratic-discriminant=exposure}
- 20 d0 recovery→number.integers           check        gen:ajintl:2,-1,0:mc → C ✗ [guessed] «What is the opposite of −1? Choose one.» {quadratic-discriminant=exposure}
- 21 d0 recovery→number.integers           explore/investigate:gen:ajintl:2,-1,0:mc gen:ajintl:1,-32,4 → 18 ✗ [guessed] «Using positive numbers for above zero, above sea level, a gain or a de» {quadratic-discriminant=exposure}
- 22 d0 recovery                           escalate       «Order signed integers: different explanations have not clicked yet. Ask a teacher or parent; you can still try» {quadratic-discriminant=exposure}
+  3 d0 recovery→number.integer-add        explore      gen:aiint:-26,29,0 → 21 ✗ [guessed] «(−26) + 29 = ?» {quadratic-discriminant=exposure}
+  4 d0 recovery→number.integer-add        explore      gen:aiint:-23,-22,1 → 5 ✗ [guessed] «(−23) − (−22) = ?» {quadratic-discriminant=exposure}
+  5 d0 recovery→number.integers           explore      gen:ajord:8,-5,-8,-1 → 12 ✗ [guessed] «Arrange these integers in increasing order (smallest first): 8, −5, −8» {quadratic-discriminant=exposure}
+  6 d0 recovery→number.integers           explore      gen:ajord:7,-3,2,-7 → 19 ✗ [guessed] «Arrange these integers in increasing order (smallest first): 7, −3, 2,» {quadratic-discriminant=exposure}
+  7 d0 recovery→number.integers           explore      gen:ajord:-6,-3,8,0 → 3 ✗ [guessed] «Arrange these integers in increasing order (smallest first): −6, −3, 8» {quadratic-discriminant=exposure}
+  8 d0 recovery→number.integers           chapter        «LESSON thermometer» {quadratic-discriminant=exposure}
+  9 d0 recovery→number.integers           guided       gen:ajord:-5,2,-1,8 → 10 ✗ [guessed] «Arrange these integers in increasing order (smallest first): −5, 2, −1» {quadratic-discriminant=exposure}
+ 10 d0 recovery→number.integers           check        gen:ajord:-2,-3,3,-6:mc → B ✓ [guessed] «Arrange these integers in increasing order (smallest first): −2, −3, 3» {quadratic-discriminant=exposure}
+ 11 d0 recovery→number.integers           verify       gen:ajord:-4,1,5,-3 → 1 ✗ [guessed] «Arrange these integers in increasing order (smallest first): −4, 1, 5,» {quadratic-discriminant=exposure}
+ 12 d0 recovery→number.integers           verify       gen:ajord:-5,-1,-2,9:mc → D ✗ [guessed] «Arrange these integers in increasing order (smallest first): −5, −1, −» {quadratic-discriminant=exposure}
+ 13 d0 recovery→number.integers           guided/together gen:aeints:1,6,3,3 → A ✗ [guessed] «The integers are the counting numbers (1, 2, 3, …), zero and the negat» {quadratic-discriminant=exposure}
+ 14 d0 recovery→number.integers           check        gen:ajintl:2,-1,1 → 22 ✗ [guessed] «The opposite of a rise is a fall, and the opposite of a gain is a loss» {quadratic-discriminant=exposure}
+ 15 d0 recovery→number.integers           explore/investigate:gen:ajintl:2,-1,1 gen:ajintl:2,-14,1 → 6 ✗ [guessed] «The opposite of a rise is a fall, and the opposite of a gain is a loss» {quadratic-discriminant=exposure}
+ 16 d0 recovery→number.integers           guided/together gen:aeints:1,4,4,0 → D ✗ [guessed] «The integers are the counting numbers (1, 2, 3, …), zero and the negat» {quadratic-discriminant=exposure}
+ 17 d0 recovery→number.integers           check        gen:ajintl:2,-1,0:mc → A ✓ [guessed] «What is the opposite of −1? Choose one.» {quadratic-discriminant=exposure}
+ 18 d0 recovery→number.integers           verify       gen:ajord:-2,4,-1,-9 → 4 ✗ [guessed] «Arrange these integers in increasing order (smallest first): −2, 4, −1» {quadratic-discriminant=exposure}
+ 19 d0 recovery→number.integers           check        gen:ajord:-3,-7,4,0 → 11 ✗ [guessed] «Arrange these integers in increasing order (smallest first): −3, −7, 4» {quadratic-discriminant=exposure}
+ 20 d0 recovery                           escalate       «Order signed integers: different explanations have not clicked yet. Ask a teacher or parent; you can still try» {quadratic-discriminant=exposure}
     end: terminal (escalate)
 
 ### S18 The child remembers the answer to the problem but has not learned it: new questions catch it

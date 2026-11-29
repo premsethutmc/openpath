@@ -1272,14 +1272,15 @@
    "strand": "algebra",
    "domain": "matrices",
    "gradeRange": [
-    12,
+    10,
     12
    ],
    "objectives": [
     "Use transposes and symmetric/skew-symmetric decomposition"
    ],
    "evidence": [
-    "cbse-g12:cbse-g12-c03-o04"
+    "cbse-g12:cbse-g12-c03-o04",
+    "tn-g10:tn-g10-c03-o08"
    ],
    "status": "provisional"
   },
