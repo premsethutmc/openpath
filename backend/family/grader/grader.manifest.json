@@ -14,7 +14,7 @@
   "research/geometry-reasoner/geometry_reasoner/worker.py": "88580574b3f3ee656c51918f822cc8c27d2454ce71ef965e5074420607c26b51"
  },
  "entry": "packages/learning/src/server-grader.ts",
- "sha256": "69fd76d409b9e2173cded145d462f04c34268db60ce915220d18c07c87326b89",
+ "sha256": "8f6a9eb25cec7f39999b5255ddfd55a2e5673472ac9426973531c20f83b5daa0",
  "inputs": {
   "content/english/framework/en-0.2.0.json": "29d5e2f911093de7d2eb78e2e8f2259512f5559f8b1d999f5545c084094f5031",
   "content/learning/competency-additions.v1.json": "aec3a4f598e5bdbbe8d5a157f93f425ede925f5d499177c25c4c9164e96beff4",
