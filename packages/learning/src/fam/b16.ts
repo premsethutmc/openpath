@@ -7,7 +7,7 @@
  */
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { laObject } from "../typed-contract.ts";
-import { gcd, near, sup } from "../family-kit";
+import { entryOps, gcd, matrixProductSteps, near, sup } from "../family-kit";
 import { evaluate, parse } from "../answer-types";
 
 // ---------------------------------------------------------------- competencies
@@ -208,6 +208,25 @@ const cofactors = (A: number[][]) =>
 const minors = (A: number[][]) => cofactors(A).map((r, i) => r.map((x, j) => ((i + j) % 2 ? -x : x)));
 const m3 = (p: number[], o = 0) => [p.slice(o, o + 3), p.slice(o + 3, o + 6), p.slice(o + 6, o + 9)];
 const m2 = (p: number[], o = 0) => [p.slice(o, o + 2), p.slice(o + 2, o + 4)];
+/**
+ * matrix-ops@1: the product a learner gets who applies a faulty sign rule at each multiplication (exactly one negative
+ * factor gives a positive product); the sums are then done correctly. Not the absolute value of the answer:
+ * 4 + (−2)(5) = −6 becomes 4 + 10 = 14, not 6. null when no product has exactly one negative factor.
+ */
+const signDroppedProduct = (A: number[][], Bm: number[][]): number[][] | null => {
+  let changed = false;
+  const P = A.map((row) => Bm[0].map((_, j) => row.reduce((s, a, k) => { const x = a * Bm[k][j]; if (x < 0 && (a < 0) !== (Bm[k][j] < 0)) { changed = true; return s - x; } return s + x; }, 0)));
+  return changed ? P : null;
+};
+/** matrix-ops@1: the first product in A·B with exactly one negative factor that an integer-multiplication question can ask. */
+const signProbe = (A: number[][], Bm: number[][]): string | undefined => {
+  for (let i = 0; i < A.length; i++) for (let j = 0; j < Bm[0].length; j++) for (let k = 0; k < A[i].length; k++) {
+    const a = A[i][k], b = Bm[k][j];
+    if ((a < 0) !== (b < 0) && Math.abs(a) >= 2 && Math.abs(b) >= 2 && Math.abs(a) <= 15 && Math.abs(b) <= 15) return `gen:ajimul:${a},${b}`;
+  }
+  return undefined;
+};
+const matW = (P: number[][]) => `[${P.map((r) => `[${r.map((x) => n_(x)).join(", ")}]`).join(", ")}]`;
 /** A linear equation in x, y, z as printed: "2x − y + 3z = 7". */
 const eqS = (cs: number[], rhs: number, vars = ["x", "y", "z"]) => {
   let out = "";
@@ -2138,7 +2157,8 @@ export const B16: Def[] = [
     prompt: (p) => `A = ${matN(m2(p))} and B = ${matN(m2(p, 4))}. Find AB, written as [[a, b], [c, d]].`,
     solve: (p) => {
       const P = mmul(toM(m2(p)), toM(m2(p, 4)));
-      return { steps: [st("row1", "multiply", MAT, ["row 1 of A", "columns of B"], `[${P[0].map(rs).join(", ")}]`), st("row2", "multiply", MAT, ["row 2 of A", "columns of B"], `[${P[1].map(rs).join(", ")}]`)], answer: matS(P) };
+      // matrix-ops@1: every product and sum inside the four entries is its own step, then the two rows as before
+      return { steps: [...matrixProductSteps(m2(p), m2(p, 4), MAT), st("row1", "multiply", MAT, ["row 1 of A", "columns of B"], `[${P[0].map(rs).join(", ")}]`), st("row2", "multiply", MAT, ["row 2 of A", "columns of B"], `[${P[1].map(rs).join(", ")}]`)], answer: matS(P) };
     },
     // independent: (AB)v = A(Bv) for vectors v that span the plane
     validate: (p, v) => {
@@ -2159,12 +2179,15 @@ export const B16: Def[] = [
         B("entry-by-entry", "conceptual", MAT, "Matching entries were multiplied; in a matrix product each entry is a row of A times a column of B, added up.", matS(A.map((r, i) => r.map((x, j) => rmul(x, Bm[i][j]))))),
         B("order-reversed", "conceptual", MAT, "BA was found; matrix multiplication is not commutative, and AB uses the rows of A with the columns of B.", matS(mmul(Bm, A))),
         B("row-by-row", "procedural", MAT, "Rows of A were multiplied with rows of B; use the COLUMNS of B.", matS(mmul(A, mT(Bm)))),
+        // matrix-ops@1: the sign rule inside the products (a prerequisite slip, not a matrix one): a hypothesis to check with
+        // an integer-multiplication question, never a diagnosis on its own
+        ...((d) => (d ? [B("sign-dropped", "prerequisite", "MATH.number.integer-multiply", "A product of a positive and a negative number was made positive. Inside each entry, a positive times a negative is negative; two negatives give a positive.", matW(d), signProbe(m2(p), m2(p, 4)))] : []))(signDroppedProduct(m2(p), m2(p, 4))),
       ];
     },
     distractors: (p) => [matS(mmul(toM(m2(p)), toM(m2(p, 4))).map((r) => r.map((x) => rmul(x, rr(-1)))))],
     variants: () => [],
     stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+      ((w: Record<string, string[]>) => w[s.id] ?? null)({
         "row1": ["Each entry of AB is a row of A times a column of B: multiply matching entries and add. Row 1 of A gives row 1 of AB."],
         "row2": ["In the same way, row 2 of A with each column of B gives row 2 of AB."],
       }),
@@ -2200,7 +2223,9 @@ export const B16: Def[] = [
     solve: (p) => {
       const X = m2(p, 2);
       const rhs = mlinB(p).map((r, i) => r.map((x, j) => (p[1] ? x + p[6 + 2 * i + j] : x - p[6 + 2 * i + j])));
-      return { steps: [st("move", p[1] ? "add" : "subtract", MAT, ["A"], matN(rhs)), st("divide", "divide", MAT, [p[0]], matN(X))], answer: matN(X) };
+      // matrix-ops@1: each entry's move (b ∓ a) and division by k is its own step, then the two matrix steps as before
+      const ent = [0, 1].flatMap((i) => [0, 1].flatMap((j) => { const b = mlinB(p)[i][j], a = p[6 + 2 * i + j], at = `r${i + 1}c${j + 1}`; return [st(`${at}-move`, p[1] ? "add" : "subtract", MAT, [b, a], rhs[i][j]), st(`${at}-divide`, "divide", MAT, [rhs[i][j], p[0]], X[i][j])]; }));
+      return { steps: [...ent, st("move", p[1] ? "add" : "subtract", MAT, ["A"], matN(rhs)), st("divide", "divide", MAT, [p[0]], matN(X))], answer: matN(X) };
     },
     // independent: put X back into the equation
     validate: (p, v) => {
@@ -2256,7 +2281,7 @@ export const B16: Def[] = [
     prompt: (p) => `Q = ${matN([p.slice(0, 3), p.slice(3, 6)])} (order 2 × 3) and P = ${matN(costP(p))} (order 3 × 1). Find QP, written as a column [[a], [b]].`,
     solve: (p) => {
       const T = costT(p);
-      return { steps: [st("row1", "multiply", MAT, [p.slice(0, 3).join(","), costP(p).flat().join(",")], T[0]), st("row2", "multiply", MAT, [p.slice(3, 6).join(","), costP(p).flat().join(",")], T[1])], answer: matN([[T[0]], [T[1]]]) };
+      return { steps: [...matrixProductSteps([p.slice(0, 3), p.slice(3, 6)], costP(p), MAT), st("row1", "multiply", MAT, [p.slice(0, 3).join(","), costP(p).flat().join(",")], T[0]), st("row2", "multiply", MAT, [p.slice(3, 6).join(","), costP(p).flat().join(",")], T[1])], answer: matN([[T[0]], [T[1]]]) };
     },
     // independent: the column totals give t₁ + t₂ and the differences give t₁ − t₂
     validate: (p, v) => {
@@ -3440,6 +3465,8 @@ const NEW16: Def[] = [
     arity: 3,
     title: "The order and the type of a matrix",
     competency: MAT,
+    // question-needs@1: reading the order and type of a matrix needs no arithmetic; a wrong answer is about the matrix itself
+    needs: [],
     type: "choice",
     parse: none,
     // [q, t, seed]: q 0 the order (MORD[t]); q 1 the type MTYPE[t]
@@ -3568,7 +3595,7 @@ const NEW16: Def[] = [
     prompt: (p) => mmodText(p),
     solve: (p) => {
       const P = mmodP(p);
-      return { steps: [st("model", "write", MAT, [matN(mmodQ(p)), matN(MMR[p[7]])], "(2 × 3)(3 × 2) gives a 2 × 2 matrix"), st("product", "multiply", MAT, ["rows × columns"], matS(P))], answer: matS(P) };
+      return { steps: [st("model", "write", MAT, [matN(mmodQ(p)), matN(MMR[p[7]])], "(2 × 3)(3 × 2) gives a 2 × 2 matrix"), ...matrixProductSteps(mmodQ(p), MMR[p[7]], MAT), st("product", "multiply", MAT, ["rows × columns"], matS(P))], answer: matS(P) };
     },
     // independent: add up each total item by item (quantity × need), straight from the situation
     validate: (p, v) => {
@@ -3837,6 +3864,9 @@ const NEW16: Def[] = [
     arity: 3,
     title: "Rotating and reflecting points with a 2 × 2 matrix",
     competency: MAT,
+    // matrix-placement@1: Class 12 matrix work (inverses, orthogonal and transformation matrices, symmetric + skew parts); never
+    // served to a Class 10 learner, for whom the elementary matrix families of the same skill are
+    grade: () => 12,
     type: "tuple",
     mc: true,
     parse: none,
@@ -3892,6 +3922,9 @@ const NEW16: Def[] = [
     arity: 3,
     title: "The inverse of an orthogonal matrix",
     competency: MAT,
+    // matrix-placement@1: Class 12 matrix work (inverses, orthogonal and transformation matrices, symmetric + skew parts); never
+    // served to a Class 10 learner, for whom the elementary matrix families of the same skill are
+    grade: () => 12,
     type: "matrix",
     mc: true,
     parse: none,
@@ -3937,6 +3970,9 @@ const NEW16: Def[] = [
     arity: 4,
     title: "Encoding and decoding a message with a matrix",
     competency: MAT,
+    // matrix-placement@1: Class 12 matrix work (inverses, orthogonal and transformation matrices, symmetric + skew parts); never
+    // served to a Class 10 learner, for whom the elementary matrix families of the same skill are
+    grade: () => 12,
     type: "tuple",
     mc: true,
     parse: none,
@@ -4275,3 +4311,5 @@ const NEW16: Def[] = [
   },
 ];
 B16.push(...NEW16);
+// matrix-ops@1: the per-entry arithmetic steps (r1c1-p1, r1c1-sum1, r1c1-move …) explain themselves the same way in every family
+B16.splice(0, B16.length, ...B16.map(entryOps));

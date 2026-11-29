@@ -193,12 +193,26 @@
   {
    "id": "S13",
    "policy": "immediate",
+   "pairedWith": "S13c",
    "mustCheck": [
     "the first answer is wrong because of the sign slip",
     "not sent to inverse functions or sequences",
     "integer multiplication is a support",
     "a question on integer multiplication is asked",
     "matrices are a Class 10 skill in Tamil Nadu"
+   ],
+   "kills": []
+  },
+  {
+   "id": "S13c",
+   "policy": "unsuccessful",
+   "pairedWith": "S13",
+   "mustCheck": [
+    "the first answer is wrong because of the sign slip",
+    "a question on integer multiplication is asked",
+    "stops for a teacher or parent",
+    "integer multiplication is never shown on your own",
+    "matrices are never shown on your own"
    ],
    "kills": []
   },

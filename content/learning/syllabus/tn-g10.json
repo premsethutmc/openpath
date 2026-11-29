@@ -956,7 +956,22 @@
        "why": "Transposes (of products, and symmetric/skew-symmetric parts) are assessed in the transpose-symmetry competency; the order and type of a matrix and constructing Aᵀ are now in apmtype and apmcon (MATH.algebra.matrices)."
       }
      ],
-     "proposed": [],
+     "proposed": [
+      {
+       "id": "MATH.matrices.transpose-symmetry",
+       "name": "Use transposes and symmetric/skew-symmetric decomposition",
+       "strand": "matrices",
+       "gradeRange": [
+        10,
+        12
+       ],
+       "prerequisites": [
+        "MATH.algebra.matrices"
+       ],
+       "supports": [],
+       "why": "matrix-placement@1: TN Class 10 teaches the transpose and its properties ((AB)ᵀ = BᵀAᵀ, aqtrab); writing a 3 × 3 matrix as symmetric plus skew-symmetric parts (aqsym) stays Class 12 by its family's grade."
+      }
+     ],
      "mapped": [
       "MATH.algebra.matrices",
       "MATH.matrices.transpose-symmetry"

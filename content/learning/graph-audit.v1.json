@@ -1,7 +1,7 @@
 {
  "schema": "math-relation-audit@1",
  "graph": "prerequisites 1.1.0",
- "version": "1.1.2",
+ "version": "1.1.3",
  "status": "proposal: not educator-reviewed",
  "reviewer": "OpenPath engineering (mathematical review by Claude); needs educator review",
  "scope": "Every mandatory edge of graph 1.1.0 whose target is assigned by a sample curriculum, has a learning module, or is a learning support.",
@@ -12,7 +12,7 @@
   "disputed": "not mathematically needed: not traced in recovery; proposed for removal from the mandatory graph",
   "trivial": "true but uninformative (remote foundations): not traced"
  },
- "note": "The mandatory graph is not changed by this file. It changes only which relations recovery follows; no evidence or competency ID changes. 1.1.0 adds the mandatory edges into the competencies of the synthesised modules (6 edges); the 41 edges of 1.0.0 are unchanged. 1.1.1 adds one edge found in a product walkthrough: Find missing operands < Extend additive number patterns is disputed (a sequence-order artefact); its learning supports are listed in competency-additions 1.1.1. 1.1.2 (diagnosis walkthrough m112) disputes Use elementary triangle properties < Construct simple figures with ruler and compass, and, under expansionEdges, the expansion@1 support angle pairs < Use angles with parallel lines (reversed: parallel-line angles build on angle pairs). expansionEdges classifies relations of competency-expansion.v1.json the same way; the expansion file itself is unchanged.",
+ "note": "The mandatory graph is not changed by this file. It changes only which relations recovery follows; no evidence or competency ID changes. 1.1.0 adds the mandatory edges into the competencies of the synthesised modules (6 edges); the 41 edges of 1.0.0 are unchanged. 1.1.1 adds one edge found in a product walkthrough: Find missing operands < Extend additive number patterns is disputed (a sequence-order artefact); its learning supports are listed in competency-additions 1.1.1. 1.1.2 (diagnosis walkthrough m112) disputes Use elementary triangle properties < Construct simple figures with ruler and compass, and, under expansionEdges, the expansion@1 support angle pairs < Use angles with parallel lines (reversed: parallel-line angles build on angle pairs). expansionEdges classifies relations of competency-expansion.v1.json the same way; the expansion file itself is unchanged. 1.1.3 (sequence-audit@1) classifies the remaining edges of graph 1.1.0 that only join one competency to the one listed just before it (the inventory was built as a chain within each grade): 26 are disputed (not needed: matrices ← inverse functions, linear equations in two variables ← factor theorem, and the rest of the Grade 11–12 chain) and 6 become supports. Edges in the chain that are mathematically right are kept as they were.",
  "edges": [
   {
    "target": "MATH.algebra.arithmetic-sequences",
@@ -301,6 +301,198 @@
    "source": "MATH.geometry.basic-constructions",
    "classification": "disputed",
    "reason": "The angle sum, isosceles base angles and exterior angle are reasoned from angle facts; none needs a ruler-and-compass construction (a sequence-order artefact). A wrong angle answer is not a construction gap."
+  },
+  {
+   "target": "MATH.geometry.positions",
+   "source": "MATH.geometry.shapes",
+   "classification": "disputed",
+   "reason": "Position words (above, below, left of) need no knowledge of shapes: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.algebra.growing-patterns",
+   "source": "MATH.algebra.missing-number",
+   "classification": "disputed",
+   "reason": "Continuing a growing pattern does not need missing-number sentences: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.number.decimal-tenths",
+   "source": "MATH.number.fraction-add-like",
+   "classification": "support",
+   "reason": "Tenths as decimals rest on tenths as fractions and place value; adding like fractions (3/10 + 4/10) is helpful background for adding tenths, not a gate."
+  },
+  {
+   "target": "MATH.algebra.algebra-simplify",
+   "source": "MATH.algebra.linear-equations",
+   "classification": "disputed",
+   "reason": "Collecting like terms does not need equations (solving equations uses simplifying, not the other way round): a sequence-order artefact."
+  },
+  {
+   "target": "MATH.geometry.congruence",
+   "source": "MATH.geometry.parallel-angles",
+   "classification": "disputed",
+   "reason": "Congruence criteria (SSS, SAS, ASA, RHS) need no angles made by parallel lines: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.number.scientific-notation",
+   "source": "MATH.number.cubes",
+   "classification": "disputed",
+   "reason": "Standard form needs powers of ten, not cubes: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.number.compound-interest",
+   "source": "MATH.number.scientific-notation",
+   "classification": "disputed",
+   "reason": "Compound interest needs percentages and repeated multiplication, not standard form: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.algebra.inverse-proportion",
+   "source": "MATH.algebra.factorisation",
+   "classification": "disputed",
+   "reason": "Inverse proportion (xy constant) needs multiplication and ratio, not factorising: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.geometry.solid-views",
+   "source": "MATH.geometry.polygon-angles",
+   "classification": "disputed",
+   "reason": "Drawing and reading views of solids needs no polygon angle sums: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.measurement.trapezium-area",
+   "source": "MATH.measurement.cylinder",
+   "classification": "disputed",
+   "reason": "The area of a trapezium needs areas of rectangles and triangles, not the cylinder: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.algebra.linear-two-variables",
+   "source": "MATH.algebra.factor-theorem",
+   "classification": "disputed",
+   "reason": "Linear equations in two variables need no polynomial factor theorem: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.geometry.constructions-bisectors",
+   "source": "MATH.geometry.circle-theorems",
+   "classification": "disputed",
+   "reason": "Constructing bisectors uses equal arcs (congruence), not the circle theorems: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.measurement.cones-spheres",
+   "source": "MATH.measurement.heron",
+   "classification": "disputed",
+   "reason": "Surface areas and volumes of cones and spheres need no Heron's formula: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.geometry.circle-tangents",
+   "source": "MATH.geometry.similarity",
+   "classification": "disputed",
+   "reason": "Tangent properties are proved with congruent triangles and Pythagoras, not similarity: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.measurement.sectors",
+   "source": "MATH.measurement.combined-solids",
+   "classification": "disputed",
+   "reason": "The area and arc of a sector need the circle, not combined solids: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.trigonometry.heights-distances",
+   "source": "MATH.trigonometry.identities",
+   "classification": "disputed",
+   "reason": "Heights and distances need the trigonometric ratios, not the identities: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.algebra.quadratic-complex",
+   "source": "MATH.algebra.functions",
+   "classification": "disputed",
+   "reason": "Solving quadratics with complex roots needs the quadratic formula and i, not functions: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.algebra.permutations",
+   "source": "MATH.algebra.inequalities",
+   "classification": "disputed",
+   "reason": "Counting arrangements needs no linear inequalities: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.algebra.geometric-sequences",
+   "source": "MATH.algebra.binomial",
+   "classification": "disputed",
+   "reason": "A geometric progression needs powers, not the binomial theorem: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.coordinate.space-coordinates",
+   "source": "MATH.coordinate.conics",
+   "classification": "disputed",
+   "reason": "Coordinates in three dimensions need plane coordinates, not conic sections: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.algebra.inverse-functions",
+   "source": "MATH.algebra.geometric-sequences",
+   "classification": "disputed",
+   "reason": "The inverse of a function needs functions and solving for x, not geometric progressions: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.algebra.matrices",
+   "source": "MATH.algebra.inverse-functions",
+   "classification": "disputed",
+   "reason": "Matrix order, addition, scalar multiples and products need integer arithmetic, not inverse functions (TN teaches matrices in Class 10 before functions are inverted): a sequence-order artefact. Its arithmetic is a support (additions@1) and each product step names it (matrix-ops@1)."
+  },
+  {
+   "target": "MATH.algebra.linear-programming",
+   "source": "MATH.algebra.matrix-systems",
+   "classification": "disputed",
+   "reason": "Linear programming needs graphs of linear inequalities and corner points, not solving systems by matrices: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.probability.random-variables",
+   "source": "MATH.probability.bayes",
+   "classification": "disputed",
+   "reason": "A random variable and its distribution need probability of events, not Bayes' theorem: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.measurement.perimeter-intro",
+   "source": "MATH.measurement.length-conversion",
+   "classification": "support",
+   "reason": "Perimeter needs measuring lengths; converting units only helps when the sides are given in different units."
+  },
+  {
+   "target": "MATH.measurement.surface-area-intro",
+   "source": "MATH.measurement.circle-area",
+   "classification": "support",
+   "reason": "Only the cylinder's curved and circular faces use it; the surface area of a cuboid does not."
+  },
+  {
+   "target": "MATH.number.cubes",
+   "source": "MATH.number.square-roots",
+   "classification": "support",
+   "reason": "Square roots are the parallel idea; cubes and cube roots do not need them."
+  },
+  {
+   "target": "MATH.number.decimal-product",
+   "source": "MATH.number.fraction-product",
+   "classification": "support",
+   "reason": "Multiplying decimals can be explained as multiplying tenths and hundredths, but it is not needed."
+  },
+  {
+   "target": "MATH.calculus.differential-equations",
+   "source": "MATH.calculus.area-integrals",
+   "classification": "support",
+   "reason": "Solving a differential equation needs integration, not areas under curves."
+  },
+  {
+   "target": "MATH.geometry.scaled-construction",
+   "source": "MATH.geometry.circle-tangents",
+   "classification": "disputed",
+   "reason": "Constructing a similar figure to a scale needs similarity, not tangents: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.geometry.similarity",
+   "source": "MATH.geometry.constructions-bisectors",
+   "classification": "disputed",
+   "reason": "Similar triangles need ratio and angles, not constructing bisectors: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.number.complex",
+   "source": "MATH.number.euclid-algorithm",
+   "classification": "disputed",
+   "reason": "Complex numbers need real numbers and square roots, not Euclid's division algorithm: a sequence-order artefact."
   }
  ],
  "expansionEdges": [
