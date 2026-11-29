@@ -28,7 +28,7 @@
   },
   {
    "date": "2026-11-29",
-   "status": "proposed",
+   "status": "live",
    "title": "Subtracting a negative now counts as its own fact",
    "what": "Before, the app treated (−28) − (−31) as the same kind of sum as (−3) + 1, because it works both out as an addition. So a child who still got subtracting a negative wrong could be shown as knowing integer addition after getting an easy addition right. Now subtracting a negative is a fact of its own: it stays held until the child gets one right on their own. Child lab: S20 is now handled.",
    "links": [
@@ -40,7 +40,8 @@
      "label": "Child lab scorecard",
      "href": "/owner/#lab"
     }
-   ]
+   ],
+   "commit": "2fde6ff"
   },
   {
    "date": "2026-11-28",
