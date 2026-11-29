@@ -13,7 +13,8 @@
  */
 import type { Question } from "../content";
 
-export type Op = "mul" | "div" | "add" | "sub" | "pow" | "root";
+/** "move" (a, b): a term b carried across "=" to the side that holds a — exactly a − b (it changes its sign on the way) */
+export type Op = "mul" | "div" | "add" | "sub" | "pow" | "root" | "fbottom" | "fscale" | "move";
 /** one fact the child recalls or one operation it performs, with which slip (if any) changed it */
 export interface Fact { op: Op; a: number; b: number; result: number; slip: string | null }
 export interface Ops {
@@ -25,8 +26,11 @@ export interface Step { n: number; op: Op | "compare" | "order" | "pick"; args: 
 export interface Work { route: string; steps: Step[]; text: string; note?: string }
 export type Worked = { ok: true; work: Work } | { ok: false; why: string };
 
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : Math.abs(a));
+/** fbottom: the bottom two fractions (bottoms a and b) are added over; fscale: what a top over bottom a is multiplied by
+ * to rename it over bottom b */
 export const exact = (op: Op, a: number, b: number): number =>
-  op === "mul" ? a * b : op === "div" ? a / b : op === "add" ? a + b : op === "sub" ? a - b : op === "pow" ? a ** b : Math.sqrt(a);
+  op === "fbottom" ? (a * b) / gcd(a, b) : op === "fscale" ? b / a : op === "mul" ? a * b : op === "div" ? a / b : op === "add" ? a + b : op === "sub" ? a - b : op === "pow" ? a ** b : op === "move" ? a - b : Math.sqrt(a);
 
 interface Val { v: number; ref: number | "given" }
 /** a calculation in progress: every value carries where it came from */
@@ -84,6 +88,8 @@ export class Calc {
   sub(x: Val, y: Val) { return this.fact("sub", x, y); }
   pow(x: Val, y: Val) { return this.fact("pow", x, y); }
   root(x: Val) { return this.fact("root", x, this.given(2)); }
+  /** a term `t` (with its sign) moved across "=" to the side that holds `x` */
+  move(x: Val, t: Val) { return this.fact("move", x, t); }
   /** the whole number whose square is x, found as the child does: the largest t whose square (its own t × t) fits in x */
   sqrtBy(x: Val): Val {
     let best = 0;
@@ -110,7 +116,8 @@ export class Calc {
 const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 /** the calculation written in the prompt, in plain symbols ("(−8) × 4" → "(-8)*4"), or null */
 export function normalise(src: string): string | null {
-  const s = src.replace(/[−–]/g, "-").replace(/×/g, "*").replace(/÷/g, "/")
+  // a written fraction ("7/8") is one number: "−7/8 ÷ 3/5" is (−7/8) ÷ (3/5), not ((−7 ÷ 8) ÷ 3) ÷ 5
+  const s = src.replace(/(\d+)\/(\d+)/g, "($1/$2)").replace(/[−–]/g, "-").replace(/×/g, "*").replace(/÷/g, "/")
     .replace(/⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => { const neg = m.startsWith("⁻"); const n = [...m.replace("⁻", "")].map((c) => SUP.indexOf(c)).join(""); return neg ? `^(-${n})` : `^${n}`; })
     .replace(/\s+/g, "");
   return /^[-+*/^().√\d]+$/.test(s) && /\d/.test(s) ? s : null;
@@ -157,6 +164,8 @@ export function askedCalculation(prompt: string): string | null {
   last = last.replace(/^(?:So|Now)\s+/i, "").replace(/^[A-Z][A-Za-z ,']*:\s*(?=[(√\d−-])/, "").replace(/^(?:Work out|Calculate|Find the value of|Find|Evaluate|What is|Which equals|Quick one:)\s*/i, "").replace(/\s*(?:=\s*\?|\?|\.)\s*$/, "").trim();
   // "7 × 6 = 7 × 5 + 7 × 1 = 35 + 7 = ?": the child works the last expression of the chain
   const chain = last.split(/\s=\s/); last = chain.at(-1)!.trim();
+  // an equation with an unknown ("5x = 5") is not a chain of calculations: its right side is not what is asked
+  if (chain.slice(0, -1).some((x) => normalise(x.trim()) === null)) return null;
   if (normalise(last) === null) return null;
   // the method the question gives ("18 × 7 = 10 × 7 + 8 × 7. What is 18 × 7?") is the one the child follows
   for (const s of sentences.slice(0, -1)) { const parts = s.replace(/[.:]\s*$/, "").split(/\s=\s/).map((x) => x.replace(/^.*:\s*/, "").trim()); const at = parts.findIndex((x) => normalise(x) === normalise(last)); if (at >= 0 && at < parts.length - 1 && normalise(parts.at(-1)!) !== null && !/^\d+$/.test(normalise(parts.at(-1)!)!)) return parts.at(-1)!; }
@@ -207,6 +216,65 @@ function splitPair(calc: Calc, P: number, S: number): { r: number; s: number; ex
   return { r: best.r, s: best.s, exact: best.sum === S };
 }
 
+/** a + c over a common bottom, the child's way: the wholes added, a bottom both share (fbottom), each top renamed over it
+ * (fscale, then × with its own facts), the tops added */
+function fracSum(calc: Calc, w1: Val | null, a: Val, b: Val, w2: Val | null, c: Val, d: Val): number {
+  const L = calc.fact("fbottom", b, d);
+  const top = calc.add(calc.mul(a, calc.fact("fscale", b, L)), calc.mul(c, calc.fact("fscale", d, L)));
+  const part = calc.fact("div", top, L);
+  const whole = w1 && w2 ? calc.add(w1, w2) : w1 ?? w2;
+  return whole ? calc.add(whole, part).v : part.v;
+}
+/** a − c: both written as improper fractions, over a common bottom (the smallest multiple of both, listed, not recalled), then
+ * the tops taken away with its own facts */
+function fracDiff(calc: Calc, w1: Val | null, a: Val, b: Val, w2: Val | null, c: Val, d: Val): number {
+  const top1 = w1 ? calc.add(calc.mul(w1, b), a) : a, top2 = w2 ? calc.add(calc.mul(w2, d), c) : c;
+  let l = b.v; while (l % d.v !== 0) l += b.v;
+  calc.steps.push({ n: calc.steps.length + 1, op: "pick", args: [b.v, d.v], from: [b.ref, d.ref], value: l, slip: null, note: "smallest multiple of both bottoms" });
+  const L: Val = { v: l, ref: calc.steps.length };
+  const top = calc.sub(calc.mul(top1, calc.div(L, b)), calc.mul(top2, calc.div(L, d)));
+  return calc.fact("div", top, L).v;
+}
+/** a value as a mixed number in its simplest form ("3 51/56"), a whole number, or a proper fraction */
+function mixedText(v: number): string | null {
+  if (!Number.isFinite(v) || v < 0) return null;
+  const w = Math.floor(v + 1e-9), f = fmt(v - w);
+  return f === null ? null : f === "0" ? String(w) : w === 0 ? f : `${w} ${f}`;
+}
+/** one side of a linear equation as written ("2x + 5", "x − 11", "5(x − 4)", "19 − 4"), term by term with signs; null if not */
+type Term = { x: number; n: number; bracket?: number };
+export function linearSide(src: string): Term[] | null {
+  const s = src.replace(/[−–]/g, "-").replace(/\s+/g, "");
+  const re = /([+-]?)(?:(\d*)\(x([+-])(\d+)\)|(\d*)x|(\d+))/y;
+  const out: Term[] = []; let i = 0;
+  while (i < s.length) {
+    re.lastIndex = i; const m = re.exec(s); if (!m || m[0] === "" || (out.length && !m[1])) return null;
+    const sg = m[1] === "-" ? -1 : 1;
+    if (m[4] !== undefined) out.push({ x: sg * (m[2] ? Number(m[2]) : 1), n: (m[3] === "-" ? -1 : 1) * Number(m[4]), bracket: sg * (m[2] ? Number(m[2]) : 1) });
+    else if (m[6] !== undefined) out.push({ x: 0, n: sg * Number(m[6]) });
+    else out.push({ x: sg * (m[5] ? Number(m[5]) : 1), n: 0 });
+    i = re.lastIndex;
+  }
+  return out.length ? out : null;
+}
+/**
+ * a linear equation solved as a child is taught to: open any bracket (k × the number inside), gather the numbers on the
+ * right (in order), move every x term on the right to the left and every number on the left to the right (each a `move`,
+ * done with the child's own facts), then divide by the number of x's
+ */
+function solveLinear(calc: Calc, left: Term[], right: Term[]): Val | null {
+  const open = (ts: Term[]) => ts.flatMap((t): { x: number; n: Val | null }[] => (t.bracket === undefined ? [{ x: t.x, n: t.n ? calc.given(t.n) : null }] : [{ x: t.bracket, n: null }, { x: 0, n: calc.mul(calc.given(t.bracket), calc.given(t.n)) }]));
+  const L = open(left), R = open(right);
+  const gather = (vs: Val[]) => vs.slice(1).reduce((acc, v) => (v.ref === "given" && v.v < 0 ? calc.sub(acc, calc.given(-v.v)) : calc.add(acc, v)), vs[0]);
+  const lx = L.filter((t) => t.x).map((t) => calc.given(t.x)); if (!lx.length) return null;
+  let coef = gather(lx);
+  const rn = R.map((t) => t.n).filter((v): v is Val => v !== null);
+  let num = rn.length ? gather(rn) : calc.given(0);
+  for (const t of R) if (t.x) coef = calc.move(coef, calc.given(t.x));
+  for (const t of L) if (t.n) num = calc.move(num, t.n);
+  return calc.div(num, coef);
+}
+
 type Shape = (q: Question, calc: Calc) => { value: number | null; text?: string; route: string } | null;
 // order of operations: a story acted out step by step, in the order the story tells it (the six stories of Class 5–6 order
 // of operations). Acting a story out is not working a written expression, so the left-to-right slip does not touch it
@@ -234,6 +302,64 @@ const termsOf = (e: string, everySign: boolean): string[] => {
   return out;
 };
 const SHAPES: Shape[] = [
+  // Solve ax + b = c (or with x on both sides, or a bracket): the child's own moves across "="
+  (q, calc) => {
+    const m = /^Solve ([^=.]+?) = ([^=]+?)\. What is x\?/.exec(q.prompt); if (!m || /[²³]/.test(m[0])) return null;
+    const l = linearSide(m[1]), r = linearSide(m[2]); if (!l || !r) return null;
+    const x = solveLinear(calc, l, r);
+    return x ? { value: x.v, route: "move terms across =, then divide" } : null;
+  },
+  // Find x: x + b = c, x − b = c, ax = c (moves and a division, as above); x ÷ a = c is undone by multiplying
+  (q, calc) => {
+    const m = /^Find x: ([^=]+?) = ([−-]?\d+)\./.exec(q.prompt); if (!m) return null;
+    const d = /^x ÷ (\d+)$/.exec(m[1].trim());
+    if (d) return { value: calc.mul(calc.given(num(m[2])), calc.given(Number(d[1]))).v, route: "undo ÷ by ×" };
+    const l = linearSide(m[1]), r = linearSide(m[2]); if (!l || !r) return null;
+    const x = solveLinear(calc, l, r);
+    return x ? { value: x.v, route: "move terms across =, then divide" } : null;
+  },
+  // the same one-step equations told as stories: worked straight from the story, no equation written
+  (q, calc) => {
+    let m = /gave \w+ (\d+) more, and now \w+ has (\d+)\. How many/.exec(q.prompt);
+    if (m) return { value: calc.sub(calc.given(Number(m[2])), calc.given(Number(m[1]))).v, route: "now − given" };
+    if ((m = /spent ₹(\d+) on a \w+\. ₹(\d+) is left\. How many rupees/.exec(q.prompt))) return { value: calc.add(calc.given(Number(m[2])), calc.given(Number(m[1]))).v, route: "left + spent" };
+    if ((m = /^(\d+) boxes each hold the same number of \w+\. Together they hold (\d+) \w+\. How many/.exec(q.prompt))) return { value: calc.div(calc.given(Number(m[2])), calc.given(Number(m[1]))).v, route: "total ÷ boxes" };
+    if ((m = /shared some \w+ equally among (\d+) friends, and each friend got (\d+)\. How many/.exec(q.prompt))) return { value: calc.mul(calc.given(Number(m[2])), calc.given(Number(m[1]))).v, route: "each × friends" };
+    return null;
+  },
+  // If y = ax ± b, what is y when x = n?
+  (q, calc) => {
+    const m = /^If y = (\d*)x(?: ([+−]) (\d+))?, what is y when x = ([−-]?\d+)\?/.exec(q.prompt); if (!m) return null;
+    const ax = calc.mul(calc.given(m[1] ? Number(m[1]) : 1), calc.given(num(m[4])));
+    const y = !m[2] ? ax : m[2] === "+" ? calc.add(ax, calc.given(Number(m[3]))) : calc.sub(ax, calc.given(Number(m[3])));
+    return { value: y.v, route: "substitute" };
+  },
+  // a story to write as an equation (think of a number, shopping, sweets given away): a·x ± b = c, in the story's order
+  (q) => {
+    const m = /multiplies it by (\d+) and then adds (\d+)\. The result is (\d+)\./.exec(q.prompt) ?? /buys (\d+) \w+ at ₹x each and one \w+ for ₹(\d+), and pays ₹(\d+) in all\./.exec(q.prompt)
+      ?? /had (\d+) boxes with x sweets in each\. After giving away (\d+) sweets, .*? has (\d+) sweets left\./.exec(q.prompt);
+    if (!m || !/Which equation describes this situation\?/.test(q.prompt)) return null;
+    return { value: null, text: `${m[1]}x ${/giving away/.test(m[0]) ? "−" : "+"} ${m[2]} = ${m[3]}`, route: "write the story as an equation" };
+  },
+  // a word problem to form and solve: the child writes each amount with x, adds them up, and solves with its own moves
+  (q, calc) => {
+    const T = (re: RegExp) => { const m = re.exec(q.prompt); return m ? m.slice(1).map(Number) : null; };
+    const solve = (coef: Val, k: Val, total: number) => calc.div(calc.move(calc.given(total), k), coef);
+    let v: number[] | null;
+    // x + (x + 1) + (x + 2) = T
+    if ((v = T(/sum of three consecutive whole numbers is (\d+)\. Form an equation and find the smallest/) ?? T(/three door numbers add up to (\d+)\. What is the smallest door number/)))
+      return { value: solve(calc.add(calc.add(calc.given(1), calc.given(1)), calc.given(1)), calc.add(calc.given(1), calc.given(2)), v[0]).v, route: "x + (x + 1) + (x + 2) = total" };
+    // (x + b) + (ax + b) = T
+    if ((v = T(/One number is (\d+) times another\. When (\d+) is added to each of them, the two new numbers add up to (\d+)\./) ?? T(/mother is (\d+) times as old as \w+ is now\. In (\d+) years, their two ages will add up to (\d+) years\./)))
+      return { value: solve(calc.add(calc.given(1), calc.given(v[0])), calc.add(calc.given(v[1]), calc.given(v[1])), v[2]).v, route: "(x + b) + (ax + b) = total" };
+    // 2(x + x + b) = T
+    if ((v = T(/length of a rectangle is (\d+) cm more than its width, and its perimeter is (\d+) cm/) ?? T(/uses (\d+) m of fencing to go once round a rectangular \w+ \w+ whose length is (\d+) m more than its width/)?.reverse() ?? null))
+      return { value: solve(calc.mul(calc.given(2), calc.add(calc.given(1), calc.given(1))), calc.mul(calc.given(2), calc.given(v[0])), v[1]).v, route: "2(x + x + b) = perimeter" };
+    // 5x + 10(x + b) = T
+    if ((v = T(/ten times the number that is (\d+) more than it, gives (\d+)\./) ?? T(/with (\d+) more ₹10 coins than ₹5 coins\. Together the coins are worth ₹(\d+)\./)))
+      return { value: solve(calc.add(calc.given(5), calc.given(10)), calc.mul(calc.given(10), calc.given(v[0])), v[1]).v, route: "5x + 10(x + b) = total" };
+    return null;
+  },
   // a story with numbers (the order-of-operations stories): acted out step by step
   (q, calc) => (q.type === "choice" ? null : ((v) => (v ? { value: v.v, route: "act out the story" } : null))(storyOf(q.prompt, calc))),
   // which expression gives the story's answer: act the story out, then work out each option the child's own way (its slips
@@ -406,6 +532,42 @@ const SHAPES: Shape[] = [
     const p = (m[1] === "+" ? 1 : -1) * Number(m[2]), r = (m[3] === "+" ? 1 : -1) * Number(m[4]);
     return { value: calc.add(calc.given(p), calc.given(r)).v, route: "box = p + q" };
   },
+  // fractions added or taken away, plain ("1/2 + 1/3 = ?", "1 5/8 − 2/7 = ? …") or in a story (a jug, a ribbon, a walk)
+  (q, calc) => {
+    const F = String.raw`(?:(\d+) )?(\d+)\/(\d+)`;
+    let m = new RegExp(String.raw`^${F} ([+−-]) ${F} = \?`).exec(q.prompt), minus = false;
+    let t: [string | undefined, string, string, string | undefined, string, string];
+    if (m) { minus = m[4] !== "+"; t = [m[1], m[2], m[3], m[5], m[6], m[7]]; }
+    else {
+      const st = new RegExp(String.raw`(\d+)\/(\d+) (?:km|kg|m|litre)\b.*?(\d+)\/(\d+) (?:km|kg|m|litre)\b.*How many [a-z ]+? (?:are|is|does|do)\b(.*)\?`).exec(q.prompt);
+      if (!st) return null;
+      minus = /left|still to go/.test(st[5]); t = [undefined, st[1], st[2], undefined, st[3], st[4]];
+    }
+    const [w1, a1, b1, w2, a2, b2] = t.map((x) => (x === undefined ? null : calc.given(Number(x))));
+    const v = minus ? fracDiff(calc, w1, a1!, b1!, w2, a2!, b2!) : fracSum(calc, w1, a1!, b1!, w2, a2!, b2!);
+    return q.type === "mixed" || /as a mixed number/.test(q.prompt) ? { value: null, text: mixedText(v) ?? undefined, route: minus ? "fractions: take away over a common bottom" : "fractions: add the wholes, then the parts over a common bottom" }
+      : { value: v, route: minus ? "fractions: take away over a common bottom" : "fractions: common bottom, rename, add the tops" };
+  },
+  // pieces of a whole: N equal pieces, K eaten (or K left): how many are left (or were eaten); K of N shaded: K/N
+  (q, calc) => {
+    const m = /has (\d+) equal pieces\. (?:\w+ eats (\d+)\. How many \w+ are left|(\d+) (?:is|are) left\. How many \w+ were eaten)\?/.exec(q.prompt);
+    if (m) return { value: calc.sub(calc.given(Number(m[1])), calc.given(Number(m[2] ?? m[3]))).v, route: "pieces: all − taken" };
+    const f = /cut into (\d+) equal parts and (\d+) (?:is|are) shaded\. What fraction is shaded\?/.exec(q.prompt);
+    return f ? { value: null, text: `${f[2]}/${f[1]}`, route: "pieces: shaded of all" } : null;
+  },
+  // N pieces of different sizes, one eaten: a fraction counts equal pieces, so the option that says the pieces are not equal
+  (q) => {
+    if (!/cut into \d+ pieces of different sizes.*Is 1\/\d+ of/.test(q.prompt) || !q.options) return null;
+    const hit = q.options.filter((o) => /not equal/i.test(o));
+    return hit.length === 1 ? { value: null, text: hit[0], route: "fractions count equal pieces" } : null;
+  },
+  // an equivalent fraction with a box: 1/3 = □/6 (the top times what the bottom was multiplied by), or 1/3 = 2/□
+  (q, calc) => {
+    const m = /(\d+)\/(\d+) = (□|\d+)\/(□|\d+)/.exec(q.prompt); if (!m || !/box|□/.test(q.prompt) || (m[3] === "□") === (m[4] === "□")) return null;
+    const [a, b] = [calc.given(Number(m[1])), calc.given(Number(m[2]))];
+    if (m[3] === "□") return { value: calc.mul(a, calc.div(calc.given(Number(m[4])), b)).v, route: "equivalent fraction: same multiplier top and bottom" };
+    return { value: calc.mul(b, calc.div(calc.given(Number(m[3])), a)).v, route: "equivalent fraction: same multiplier top and bottom" };
+  },
   // ? × 7 = 56
   (q, calc) => { const m = new RegExp(String.raw`^(?:\?\s*×\s*(${NUM})|(${NUM})\s*×\s*\?)\s*=\s*(${NUM})`).exec(q.prompt); return m ? { value: calc.div(calc.given(num(m[3])), calc.given(num(m[1] ?? m[2]))).v, route: "missing factor" } : null; },
   // splitting 196 into 140 + 56 … 196 ÷ 7
@@ -534,6 +696,10 @@ export function pickOption(options: string[], value: number | null, text: string
   const asNum = (x: string) => { const n = norm(x); return n in NUMBER_WORDS ? NUMBER_WORDS[n] : /^-?\d+(\.\d+)?$/.test(n) ? Number(n) : null; };
   const want = text ?? (value === null ? null : fmt(value));
   if (want === null) return null;
+  // written exactly as offered first, so a mixed number "4 1/10" is not taken for the improper "41/10"
+  const sp = (x: string) => x.replace(/[−–]/g, "-").trim().replace(/\s+/g, " ").toLowerCase();
+  const k0 = options.findIndex((o) => sp(o) === sp(want));
+  if (k0 >= 0) return { letter: String.fromCharCode(65 + k0) };
   const k = options.findIndex((o) => norm(o) === norm(want) || (value !== null && asNum(o) === value));
   if (k >= 0) return { letter: String.fromCharCode(65 + k) };
   // its own numbers, as a tuple or list, are not offered: the option whose numbers are nearest, place by place (noted)

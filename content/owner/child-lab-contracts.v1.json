@@ -350,6 +350,68 @@
    "kills": []
   },
   {
+   "id": "S22",
+   "policy": "immediate",
+   "pairedWith": "S22c",
+   "mustCheck": [
+    "the first answer is wrong because of the adding-tops-and-bottoms slip",
+    "a question on adding unlike fractions is asked",
+    "a lesson on adding unlike fractions is given",
+    "adding unlike fractions is not shown on your own at any step while the slip remains",
+    "after the lesson, a never-asked fraction sum is answered right alone, and the slip would have got it wrong"
+   ],
+   "kills": [
+    "answer-leak",
+    "repeat-transfer",
+    "incomplete-recovery"
+   ]
+  },
+  {
+   "id": "S22c",
+   "policy": "unsuccessful",
+   "pairedWith": "S22",
+   "mustCheck": [
+    "the first answer is wrong because of the adding-tops-and-bottoms slip",
+    "stops for a teacher or parent",
+    "adding unlike fractions is never shown on your own"
+   ],
+   "kills": [
+    "premature-mastery"
+   ]
+  },
+  {
+   "id": "S23",
+   "policy": "immediate",
+   "pairedWith": "S23c",
+   "mustCheck": [
+    "the first answer is wrong because of the sign slip in moving a term",
+    "a question on linear equations is asked",
+    "a lesson on linear equations is given",
+    "linear equations are not shown on your own at any step while the slip remains",
+    "after the lesson, a never-asked equation is answered right alone, and the slip would have got it wrong",
+    "solved only after linear equations are taught"
+   ],
+   "kills": [
+    "answer-leak",
+    "incomplete-recovery"
+   ]
+  },
+  {
+   "id": "S23c",
+   "policy": "unsuccessful",
+   "pairedWith": "S23",
+   "mustCheck": [
+    "the first answer is wrong because of the sign slip in moving a term",
+    "a question on linear equations is asked",
+    "stops for a teacher or parent",
+    "linear equations are never shown on your own",
+    "not counted as solved"
+   ],
+   "kills": [
+    "premature-mastery"
+   ]
+  },
+  {
    "id": "S24",
    "policy": "immediate",
    "pairedWith": "S24c",

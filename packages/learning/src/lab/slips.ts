@@ -55,6 +55,10 @@ export const SLIPS: Record<string, Slip> = {
     faulty: () => null },
   smallerFromLarger: { id: "smallerFromLarger", says: "in each column takes the smaller digit from the larger instead of borrowing (52 − 27 = 35)", repairedBy: "MATH.number.subtraction-regroup",
     faulty: (op, a, b) => (op === "sub" && a > b && b > 0 && int(a, b) && smallerFromLarger(a, b) !== a - b ? smallerFromLarger(a, b) : null) },
+  addTopsBottoms: { id: "addTopsBottoms", says: "adds the tops and adds the bottoms when the bottoms differ (1/2 + 1/3 = 2/5)", repairedBy: "MATH.number.fraction-add",
+    faulty: (op, a, b) => (op === "fbottom" && a !== b ? a + b : op === "fscale" && a !== b ? 1 : null) },
+  keepSign: { id: "keepSign", says: "moves a term across \"=\" without changing its sign (2x + 5 = 11 → 2x = 16, so x = 8)", repairedBy: "MATH.algebra.linear-equations",
+    faulty: (op, a, b) => (op === "move" && b !== 0 ? a + b : null) },
 };
 
 /**

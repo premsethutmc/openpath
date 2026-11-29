@@ -20,6 +20,38 @@
   },
   {
    "date": "2026-11-29",
+   "status": "pending",
+   "title": "The child lab now tests a Class 7 equation mistake: moving a number across \"=\" without changing its sign",
+   "what": "Two new practice children (S23 and its control S23c) solve equations like 2x + 5 = 11 by moving the 5 across the equals sign but keeping it as + 5, so they get 2x = 16 and x = 8. With the first child, the app spotted the mistake, taught linear equations, and then gave a new equation the child had never seen, which it solved on its own; it never claimed the skill was learned while the mistake was still there. With the control child, where teaching does not help, the app tried three explanations, checked the skills underneath, and then asked for a teacher or parent without claiming anything. The lab child also now reads one-step equations (\"Find x: 5x = 5\") and written fractions correctly; before, it sometimes read them wrongly and gave wrong answers that were not the child's mistake. Nothing a child sees in the app changes.",
+   "links": [
+    {
+     "label": "Linear equations (child's view)",
+     "href": "/year/#try-skill=MATH.algebra.linear-equations"
+    },
+    {
+     "label": "Child lab scorecard",
+     "href": "/owner/#lab"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-29",
+   "status": "pending",
+   "title": "The child lab now tests a Class 5 child who adds fractions the wrong way",
+   "what": "A new practice child (S22) adds fractions by adding the tops and adding the bottoms, so it says 1/2 + 1/3 = 2/5. The lab checks that the app spots this mistake, teaches adding fractions with different bottoms, then asks a new fraction sum the child has not seen and gets it right without help, and never says the child can do it alone while the mistake is still there. A second child (S22c) makes the same mistake but the teaching never takes: the app stops and asks a teacher or parent, and claims nothing. Both pass. Nothing a child sees in the app changes.",
+   "links": [
+    {
+     "label": "Adding fractions (child's view)",
+     "href": "/year/#try-skill=MATH.number.fraction-add"
+    },
+    {
+     "label": "Child lab scorecard",
+     "href": "/owner/#lab"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-29",
    "status": "live",
    "commit": "7305895",
    "title": "Wrong links removed across the skill map, and hidden arithmetic shown in 20 more question types",
