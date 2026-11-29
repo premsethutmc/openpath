@@ -16,7 +16,11 @@ import type { Question } from "../content";
 export type Op = "mul" | "div" | "add" | "sub" | "pow" | "root";
 /** one fact the child recalls or one operation it performs, with which slip (if any) changed it */
 export interface Fact { op: Op; a: number; b: number; result: number; slip: string | null }
-export interface Ops { fact(op: Op, a: number, b: number): Fact }
+export interface Ops {
+  fact(op: Op, a: number, b: number): Fact;
+  /** the slip (if any) that makes this child work a chain of + − × ÷ strictly from left to right, brackets still first */
+  leftToRight?(): string | null;
+}
 export interface Step { n: number; op: Op | "compare" | "order" | "pick"; args: number[]; from: (number | "given")[]; value: number; slip: string | null; note?: string }
 export interface Work { route: string; steps: Step[]; text: string; note?: string }
 export type Worked = { ok: true; work: Work } | { ok: false; why: string };
@@ -94,6 +98,10 @@ export class Calc {
     for (let t = Math.min(Math.abs(x.v), Math.abs(y.v)); t >= 1 && !g; t--) if (Number.isInteger(this.ops.fact("div", x.v, t).result) && Number.isInteger(this.ops.fact("div", y.v, t).result)) g = t;
     return this.push("pick", [x.v, y.v], [x.ref, y.ref], g || NaN, null, "largest number that divides both");
   }
+  /** this child's evaluation-order slip, if it has one */
+  leftToRight(): string | null { return this.ops.leftToRight?.() ?? null; }
+  /** the step that made v was done in the wrong order because of `slip` (an operation's own slip, if any, stays) */
+  mark(v: Val, slip: string): void { if (v.ref !== "given") { const st = this.steps[v.ref - 1]; if (st && !st.slip) st.slip = slip; } }
   compare(x: Val, note: string): Val { return this.push("compare", [x.v], [x.ref], x.v > 0 ? 2 : x.v === 0 ? 1 : 0, null, note); }
 }
 
@@ -113,7 +121,7 @@ export function evaluate(src: string, calc: Calc): Val | null {
   let i = 0;
   const fail = () => { throw new Error("parse"); };
   const atom = (): Val => {
-    if (s[i] === "(") { i++; const v = expr(); if (s[i] !== ")") fail(); i++; return v; }
+    if (s[i] === "(") { i++; const v = top(); if (s[i] !== ")") fail(); i++; return v; }
     if (s[i] === "√") { i++; return calc.root(atom()); }
     const m = /^\d+(\.\d+)?/.exec(s.slice(i)); if (!m) fail(); i += m![0].length; return calc.given(Number(m![0]));
   };
@@ -122,7 +130,22 @@ export function evaluate(src: string, calc: Calc): Val | null {
   const unary = (): Val => { if (s[i] === "-") { i++; const v = unary(); return v.ref === "given" ? calc.given(-v.v) : calc.mul(calc.given(-1), v); } if (s[i] === "+") { i++; return unary(); } return power(); };
   const term = (): Val => { let v = unary(); while (s[i] === "*" || s[i] === "/") { const o = s[i++]; const r = unary(); v = o === "*" ? calc.mul(v, r) : calc.div(v, r); } return v; };
   const expr = (): Val => { let v = term(); while (s[i] === "+" || s[i] === "-") { const o = s[i++]; const r = term(); v = o === "+" ? calc.add(v, r) : calc.sub(v, r); } return v; };
-  try { const v = expr(); return i === s.length ? v : null; } catch { return null; }
+  // the left-to-right slip: one chain of + − × ÷ is worked strictly in the order it is written (2 + 3 × 4 = 20); brackets
+  // are still worked first. An adding or taking-away done while a × or ÷ still waits to its right is the slip firing
+  const slip = calc.leftToRight();
+  const chain = (): Val => {
+    const ops: string[] = []; const vals: Val[] = [unary()];
+    while (s[i] === "+" || s[i] === "-" || s[i] === "*" || s[i] === "/") { ops.push(s[i++]); vals.push(unary()); }
+    let v = vals[0];
+    ops.forEach((o, k) => {
+      const r = vals[k + 1];
+      v = o === "+" ? calc.add(v, r) : o === "-" ? calc.sub(v, r) : o === "*" ? calc.mul(v, r) : calc.div(v, r);
+      if ((o === "+" || o === "-") && ops.slice(k + 1).some((x) => x === "*" || x === "/")) calc.mark(v, slip!);
+    });
+    return v;
+  };
+  const top = (): Val => (slip ? chain() : expr());
+  try { const v = top(); return i === s.length ? v : null; } catch { return null; }
 }
 
 /** the calculation a prompt asks for, after the words around it ("Work out", "= ?", "(Split 8 into 5 + 3 if it helps.)") */
@@ -185,7 +208,64 @@ function splitPair(calc: Calc, P: number, S: number): { r: number; s: number; ex
 }
 
 type Shape = (q: Question, calc: Calc) => { value: number | null; text?: string; route: string } | null;
+// order of operations: a story acted out step by step, in the order the story tells it (the six stories of Class 5–6 order
+// of operations). Acting a story out is not working a written expression, so the left-to-right slip does not touch it
+const STORIES: { re: RegExp; act: (calc: Calc, a: Val, b: Val, c: Val) => Val }[] = [
+  { re: /has (\d+) marbles and buys (\d+) packets with (\d+) marbles in each\. How many marbles/, act: (k, a, b, c) => k.add(a, k.mul(b, c)) },
+  { re: /has ₹(\d+) and buys (\d+) pens costing ₹(\d+) each\. How many rupees are left/, act: (k, a, b, c) => k.sub(a, k.mul(b, c)) },
+  { re: /A hall has (\d+) rows of chairs\. Each row has (\d+) red chairs and (\d+) blue chairs\. How many chairs/, act: (k, rows, r, bl) => k.mul(k.add(r, bl), rows) },
+  { re: /A bus has (\d+) passengers\. At a stop, (\d+) people get off and then (\d+) people get on\. How many passengers/, act: (k, a, b, c) => k.add(k.sub(a, b), c) },
+  { re: /has (\d+) stickers\. A packet of (\d+) stickers is shared equally among (\d+) friends, and \S+ is one of them\. How many stickers/, act: (k, a, b, c) => k.add(a, k.div(b, c)) },
+  { re: /There are (\d+) boxes with (\d+) mangoes in each\. From every box, (\d+) mangoes are taken out for a neighbour\. How many mangoes are left/, act: (k, a, b, c) => k.mul(a, k.sub(b, c)) },
+];
+const storyOf = (prompt: string, calc: Calc): Val | null => {
+  for (const s of STORIES) { const m = s.re.exec(prompt); if (m) return s.act(calc, calc.given(Number(m[1])), calc.given(Number(m[2])), calc.given(Number(m[3]))); }
+  return null;
+};
+/** an expression cut into its terms at + and − outside brackets; a child working strictly left to right also cuts at × and ÷ */
+const termsOf = (e: string, everySign: boolean): string[] => {
+  const out: string[] = []; let depth = 0, cur = "";
+  for (const t of e.split(/\s+/)) {
+    const cut = depth === 0 && (t === "+" || t === "−" || (everySign && (t === "×" || t === "÷")));
+    if (cut) { out.push(cur.trim()); cur = t === "−" ? "− " : ""; continue; }
+    depth += (t.match(/\(/g) ?? []).length - (t.match(/\)/g) ?? []).length; cur += `${t} `;
+  }
+  out.push(cur.trim());
+  return out;
+};
 const SHAPES: Shape[] = [
+  // a story with numbers (the order-of-operations stories): acted out step by step
+  (q, calc) => (q.type === "choice" ? null : ((v) => (v ? { value: v.v, route: "act out the story" } : null))(storyOf(q.prompt, calc))),
+  // which expression gives the story's answer: act the story out, then work out each option the child's own way (its slips
+  // included) and pick the one that comes to the story's answer; when none does, the nearest (noted)
+  (q, calc) => {
+    if (q.type !== "choice" || !q.options || !/Which expression (?:gives the answer|should \S+ write)\?/.test(q.prompt)) return null;
+    const want = storyOf(q.prompt, calc); if (!want) return null;
+    const before = calc.steps.length;
+    // an option the slip changed (its own working had a step the slip made) is why the pick can go wrong: kept as a step
+    let changed = false;
+    const own = q.options.map((o) => { const v = evaluate(o, calc); changed ||= calc.steps.slice(before).some((x) => x.slip); calc.steps.length = before; return v ? v.v : NaN; });
+    let k = own.findIndex((v) => v === want.v); const exact = k >= 0;
+    if (!exact) own.forEach((v, j) => { if (Number.isFinite(v) && (k < 0 || Math.abs(v - want.v) < Math.abs(own[k] - want.v))) k = j; });
+    if (k < 0) return { value: null, text: undefined, route: "story, then each option (none could be worked out)" };
+    const picked = evaluate(q.options[k], calc); // the working of the option picked
+    const order = calc.leftToRight();
+    calc.steps.push({ n: calc.steps.length + 1, op: "pick", args: own, from: q.options.map(() => "given" as const), value: k, slip: changed && order ? order : null, note: `the option that comes to ${want.v}${picked ? "" : " (not worked)"}` });
+    return { value: null, text: q.options[k], route: exact ? "act out the story, then work out each option" : `act out the story, then work out each option (none came to its own ${want.v}; the nearest)` };
+  },
+  // the terms of an expression: cut at + and − outside brackets (how many; or the value of one, with its sign)
+  (q, calc) => {
+    const m = /^How many terms does the expression (.+) have\?$/.exec(q.prompt) ?? /^In the expression (.+), what is the value of the (first|second|third|fourth) term\?/.exec(q.prompt);
+    if (!m) return null;
+    const slip = calc.leftToRight();
+    const right = termsOf(m[1], false), mine = termsOf(m[1], !!slip);
+    const changed = mine.length !== right.length;
+    calc.steps.push({ n: calc.steps.length + 1, op: "pick", args: [mine.length], from: ["given"], value: mine.length, slip: changed ? slip : null, note: `terms: ${mine.join(" | ")}` });
+    if (!m[2]) return { value: mine.length, route: "cut into terms, then count" };
+    const piece = mine[["first", "second", "third", "fourth"].indexOf(m[2])]; if (!piece) return { value: null, text: undefined, route: "cut into terms (no such term)" };
+    const v = evaluate(piece.replace(/^−\s*(.*)$/, "−($1)"), calc);
+    return v ? { value: v.v, route: "cut into terms, then work out the one asked" } : null;
+  },
   // How many (different) real solutions does Q = 0 have?
   (q, calc) => {
     if (!/How many (?:different )?real solutions does/.test(q.prompt)) return null;

@@ -348,6 +348,37 @@
     "solved only after integer multiplication is taught"
    ],
    "kills": []
+  },
+  {
+   "id": "S24",
+   "policy": "immediate",
+   "pairedWith": "S24c",
+   "mustCheck": [
+    "the first answer is wrong because of the left-to-right slip",
+    "a question on order of operations is asked",
+    "a lesson on order of operations is given",
+    "order of operations is not shown on your own at any step while the slip remains",
+    "after the lesson, a never-asked question the slip would get wrong is answered right alone"
+   ],
+   "kills": [
+    "answer-leak",
+    "incomplete-recovery"
+   ]
+  },
+  {
+   "id": "S24c",
+   "policy": "unsuccessful",
+   "pairedWith": "S24",
+   "mustCheck": [
+    "the first answer is wrong because of the left-to-right slip",
+    "answers left to right gets right anyway are given while the slip remains, and none shows order of operations on your own",
+    "stops for a teacher or parent",
+    "order of operations is never shown on your own",
+    "not counted as solved"
+   ],
+   "kills": [
+    "premature-mastery"
+   ]
   }
  ]
 }

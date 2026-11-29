@@ -28,6 +28,8 @@ export interface Slip {
   faulty: (op: Op, a: number, b: number) => number | null;
   /** the skill whose lesson repairs it */
   repairedBy: string;
+  /** a slip in the order a calculation is worked, not in any one operation: the worker applies it (./work.ts) */
+  order?: "left-to-right";
 }
 const int = (...x: number[]) => x.every(Number.isInteger);
 const digits = (n: number) => String(Math.abs(n)).split("").reverse().map(Number);
@@ -49,6 +51,8 @@ export const SLIPS: Record<string, Slip> = {
     faulty: (op, a, b) => (op === "pow" && int(b) && b >= 2 && a !== 0 && a ** b !== a * b ? a * b : null) },
   noCarry: { id: "noCarry", says: "adds column by column and never carries (47 + 38 = 75)", repairedBy: "MATH.number.addition-regroup",
     faulty: (op, a, b) => (op === "add" && a > 0 && b > 0 && int(a, b) && noCarry(a, b) !== a + b ? noCarry(a, b) : null) },
+  leftToRight: { id: "leftToRight", says: "works a calculation strictly from left to right, doing + and − before a × or ÷ that comes later (2 + 3 × 4 = 20); brackets still first", repairedBy: "MATH.number.order-of-operations", order: "left-to-right",
+    faulty: () => null },
   smallerFromLarger: { id: "smallerFromLarger", says: "in each column takes the smaller digit from the larger instead of borrowing (52 − 27 = 35)", repairedBy: "MATH.number.subtraction-regroup",
     faulty: (op, a, b) => (op === "sub" && a > b && b > 0 && int(a, b) && smallerFromLarger(a, b) !== a - b ? smallerFromLarger(a, b) : null) },
 };
@@ -121,6 +125,8 @@ export class LabChild {
     for (const s of this.active.values()) { const f = s.faulty(op, a, b); if (f !== null) return { op, a, b, result: f, slip: s.id }; }
     return { op, a, b, result: exact(op, a, b), slip: null };
   }
+  /** the active slip that makes this child work a calculation strictly from left to right, if any */
+  leftToRight(): string | null { for (const s of this.active.values()) if (s.order === "left-to-right") return s.id; return null; }
   /** what this child would answer if it worked the question with its own facts (no guessing, no remembered answers) */
   compute(qid: string): Response {
     const q = question(qid);

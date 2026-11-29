@@ -22,6 +22,7 @@ export const IA = "MATH.number.integer-add";
 export const MT = "MATH.number.multiplication-tables";
 export const MMUL = "MATH.number.multi-multiplication";
 export const LDIV = "MATH.number.long-division";
+export const OO = "MATH.number.order-of-operations";
 /** The arithmetic competencies whose step tags are set by the operation (operation-tags@1). */
 export const ARITHMETIC = new Set([IM, IA, MT, MMUL, LDIV]);
 export const STEP_CHECK = "step:";
@@ -65,6 +66,10 @@ export function operationTagged<T extends Step>(steps: T[], own: string): T[] {
 }
 /** step-check@1: the exact thing a step needs within its (arithmetic) skill. */
 export function opKey(s: Step): string | null {
+  // own-fact@2: in order of operations, a × or ÷ written to the right of a + or − and worked before it (2 + 3 × 4) is one exact
+  // step of its own: working left to right gets it wrong, and right answers on questions that never need it ((2 + 3) × 4,
+  // 9 − 4 + 3, where left to right comes out right anyway) do not show it
+  if (s.competency === OO && (s as { id?: string }).id === "first" && (s.op === "multiply" || s.op === "divide")) return "OO:before-left";
   const n = nums(s);
   if (!n || !RESULT[s.op]) return null;
   const [a, b, v] = n;

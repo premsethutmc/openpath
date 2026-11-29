@@ -20,6 +20,8 @@ import { freshOf, LabRun, TERMINAL, type Mutant, type Row } from "./drive";
 import { work } from "./work";
 
 const IM = "MATH.number.integer-multiply", IA = "MATH.number.integer-add", MT = "MATH.number.multiplication-tables", EXP = "MATH.number.exponents", LD = "MATH.number.long-division";
+const OO = "MATH.number.order-of-operations";
+const BOD = "gen:agbod:0,2,3,4"; // 2 + 3 × 4: left to right gives 20
 const QD = "MATH.algebra.quadratic-discriminant", AR = "MATH.number.addition-regroup", SR = "MATH.number.subtraction-regroup";
 const SHOWN = ["independent", "transfer", "verified"];
 const SOLVED = ["solved", "solved_on_retry", "solved_after_help"];
@@ -216,6 +218,24 @@ const S: Scenario[] = [
   { id: "S21", title: "Class 10: a sign slip while factorising x² − x − 72 is checked as integer multiplication and taught", slips: ["signMul"], policy: { kind: "immediate" }, pairedWith: "S01c", originals: [FACT], critical: [IM, FA], ends: "terminal", run: (m) => {
     const run = lab("lab-s21", child(["signMul"], { kind: "immediate" }), 10, [IM, FA], m); run.recover(FACT, 90);
     return { run, checks: [c("the first answer is wrong because of the sign slip", firstWrongBy(run, FACT, "signMul")), c("a question on integer multiplication is asked", assessed(run, IM, 1)), c("a lesson on integer multiplication is given", lessons(run, IM).length > 0), c("factorising is not shown on your own at any step while the slip remains", heldWhile(run, FA, "signMul")), c("solved only after integer multiplication is taught", solvedOnlyAfter(run, IM))] };
+  } },
+  { id: "S24", title: "Class 5: working left to right (2 + 3 × 4 = 20) is found and order of operations is taught", slips: ["leftToRight"], policy: { kind: "immediate" }, pairedWith: "S24c", originals: [BOD], critical: [OO], ends: "terminal", run: (m) => {
+    const run = lab("lab-s24", child(["leftToRight"], { kind: "immediate" }), 5, [OO], m); run.recover(BOD, 60);
+    const lesson = lessons(run, OO).at(0)?.n ?? Infinity;
+    const slipChild = child(["leftToRight"], { kind: "unsuccessful" });
+    // a question left to right would get wrong, never asked before, answered right alone after the lesson
+    const fresh = run.rows.find((t) => t.qid && t.n > lesson && base(t.qid) !== BOD && question(t.qid).competency === OO && !run.rows.some((x) => x.n < t.n && x.qid && base(x.qid) === base(t.qid!))
+      && t.hints === 0 && !t.solution && t.activity !== "guided" && t.right === true && t.provenance === "computed" && slipChild.compute(t.qid).text !== t.response);
+    return { run, checks: [c("the first answer is wrong because of the left-to-right slip", firstWrongBy(run, BOD, "leftToRight")), c("a question on order of operations is asked", assessed(run, OO, 1)), c("a lesson on order of operations is given", lessons(run, OO).length > 0),
+      c("order of operations is not shown on your own at any step while the slip remains", heldWhile(run, OO, "leftToRight")),
+      c("after the lesson, a never-asked question the slip would get wrong is answered right alone", !!fresh)] };
+  } },
+  { id: "S24c", title: "Control for S24: the same left-to-right slip, and teaching does not take", slips: ["leftToRight"], policy: { kind: "unsuccessful" }, pairedWith: "S24", originals: [BOD], critical: [OO], ends: "terminal", run: (m) => {
+    const run = lab("lab-s24c", child(["leftToRight"], { kind: "unsuccessful" }), 5, [OO], m); const r = run.recover(BOD, 120);
+    // answers left to right gets right anyway ((8 + 7) × 5, 14 − 3 + 4): right, the child's own, given while the slip remains
+    const lucky = run.rows.filter((t) => t.qid && question(t.qid).competency === OO && t.slips.includes("leftToRight") && t.right === true && t.provenance === "computed" && !t.fired?.includes("leftToRight"));
+    return { run, checks: [c("answers left to right gets right anyway are given while the slip remains, and none shows order of operations on your own", lucky.length >= 2 && lucky.every((t) => !SHOWN.includes(t.status[OO]))), c("the first answer is wrong because of the left-to-right slip", firstWrongBy(run, BOD, "leftToRight")), c("stops for a teacher or parent", r.phase === "escalate"), c("within 60 steps", run.rows.length < 60),
+      c("order of operations is never shown on your own", neverShown(run, OO)), c("not counted as solved", !SOLVED.includes(r.phase))] };
   } },
 ];
 export const SCENARIOS: Scenario[] = S;

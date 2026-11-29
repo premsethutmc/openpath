@@ -19,6 +19,8 @@ const FIXTURES: Record<string, Case[]> = {
   powAsMul: [["pow", 7, 2, 14], ["pow", 5, 4, 20], ["pow", 10, 2, 20], ["pow", 2, 2, null], ["pow", 6, -3, null], ["pow", 0, 3, null]],
   noCarry: [["add", 47, 38, 75], ["add", 19, 37, 46], ["add", 70, 56, 26], ["add", 23, 45, null], ["add", -3, 5, null]],
   smallerFromLarger: [["sub", 52, 27, 35], ["sub", 908, 235, 733], ["sub", 75, 23, null], ["sub", 27, 52, null]],
+  // an evaluation-order slip: no single operation changes; the worker applies it (below)
+  leftToRight: [["add", 2, 3, null], ["mul", 3, 4, null], ["sub", 20, 10, null], ["div", 12, 4, null]],
 };
 test("fixtures: every slip in the catalogue has hand-worked cases", () => {
   assert.deepEqual(Object.keys(FIXTURES).sort(), Object.keys(SLIPS).sort());
@@ -43,6 +45,18 @@ test("calculation: precedence, signs, powers and brackets", () => {
   assert.equal(val("2(3)"), null);
   assert.equal(val("x + 1"), null);
 });
+test("calculation: a child working strictly left to right (brackets still first)", () => {
+  const ltr = new LabChild(["leftToRight"], { kind: "unsuccessful" });
+  assert.equal(val("2 + 3 × 4", ltr), 20); // (2 + 3) × 4
+  assert.equal(val("27 − 3 × 5", ltr), 120); // (27 − 3) × 5
+  assert.equal(val("24 + 12 ÷ 4", ltr), 9); // 36 ÷ 4
+  assert.equal(val("2 × 3 + 4", ltr), 10); // left to right is right here
+  assert.equal(val("20 − 10 + 7", ltr), 17);
+  assert.equal(val("(2 + 3) × 4", ltr), 20);
+  assert.equal(val("11 × (10 − 5)", ltr), 55);
+  assert.equal(val("2 + (3 × 4)", ltr), 14); // brackets first
+  assert.equal(val("2 + 3 × 4"), 14);
+});
 test("calculation: the asked part of a question's words", () => {
   const cases: [string, string | null][] = [
     ["126 ÷ 7 = ?", "126 ÷ 7"], ["Work out (−8) × 4 − (−60) ÷ (−4).", "(−8) × 4 − (−60) ÷ (−4)"], ["Which equals 8 × 6?", "8 × 6"],
@@ -66,6 +80,14 @@ const WORKED: [slips: string[], qid: string, text: string, fired: string[]][] = 
   [[], "gen:ldiv:18,7", "18", []],
   [["noCarry"], "gen:addr:47,38", "75", ["noCarry"]],
   [["smallerFromLarger"], "gen:acsub2:52,27", "35", ["smallerFromLarger"]],
+  [["leftToRight"], "gen:agbod:0,2,3,4", "20", ["leftToRight"]], // 2 + 3 = 5, then 5 × 4
+  [[], "gen:agbod:0,2,3,4", "14", []],
+  [["leftToRight"], "gen:agbod:2,17,2,7", "133", []], // (17 + 2) × 7: brackets first, right anyway
+  [["leftToRight"], "gen:agbod:2,33,7,11:w", "440", []], // the story acted out: (33 + 7) chairs in each of 11 rows
+  [["leftToRight"], "gen:agterm:59,0", "6", ["leftToRight"]], // (7 + 5) × 9 + (4 + 2) × 3 + 40 ÷ 4 cut at every sign: 6 pieces
+  [[], "gen:agterm:59,0", "3", []],
+  [["leftToRight"], "gen:agwrite:1,33,4,4", "A", ["leftToRight"]], // story 33 − 16 = 17; its own values 25, 116, 116, 33: nearest A
+  [[], "gen:agwrite:1,33,4,4", "B", []], // 33 − 4 × 4 = 17
   [["tables78"], "mt-p1", "B", ["tables78"]], // 8 × 6 = 46: option B
   [[], "mt-p1", "C", []],
   [["signMul"], "gen:apmmul:-3,-3,1,-2,4,-1,5,0", "[[27, 3], [14, 1]]", ["signMul"]], // (−3)(4)+(−3)(5) = 12+15 …
