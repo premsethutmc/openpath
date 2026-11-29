@@ -164,10 +164,14 @@ const S: Scenario[] = [
     run.termination = end;
     return { run, checks: [c("before the break, times tables were shown on your own", shownBefore), c("the slip has come back by day 9", back), c("the delayed check is asked", ms.phase === "retention" && check.activity === "retention"), c("the delayed check is answered wrong because of the slip", ms.phase === "retention" && wrongBy(check, "tables78")), c("the record shows the failed check: retention failed, the skill back to review", ev.retention === "failed" && ev.status === "review" && ev.recoveryRequired)] };
   } },
-  { id: "S13", title: "Class 10 matrix multiplication: the right foundations are checked", slips: ["signMul"], policy: { kind: "immediate" }, originals: ["gen:apmmul:-3,-3,1,-2,4,-1,5,0"], critical: [IM], ends: "terminal", run: (m) => {
+  { id: "S13", title: "Class 10 matrix multiplication: the right foundations are checked", slips: ["signMul"], policy: { kind: "immediate" }, pairedWith: "S13c", originals: ["gen:apmmul:-3,-3,1,-2,4,-1,5,0"], critical: [IM], ends: "terminal", run: (m) => {
     const id = "gen:apmmul:-3,-3,1,-2,4,-1,5,0"; const run = lab("lab-s13", child(["signMul"], { kind: "immediate" }), 10, [IM, "MATH.algebra.matrices"], m);
     const sup = questionSupports(id, run.state().records).map((s) => s.id); run.recover(id, 60);
     return { run, checks: [c("the first answer is wrong because of the sign slip", firstWrongBy(run, id, "signMul")), c("not sent to inverse functions or sequences", !sup.includes("MATH.algebra.inverse-functions") && !sup.includes("MATH.algebra.geometric-sequences")), c("integer multiplication is a support", sup.includes(IM)), c("a question on integer multiplication is asked", assessed(run, IM, 1)), c("matrices are a Class 10 skill in Tamil Nadu", graph.get("MATH.algebra.matrices").gradeRange[0] <= 10 && withinGrade(run.state().records, id))] };
+  } },
+  { id: "S13c", title: "Control for S13: the same sign slip in a matrix product, and teaching does not take", slips: ["signMul"], policy: { kind: "unsuccessful" }, pairedWith: "S13", originals: ["gen:apmmul:-3,-3,1,-2,4,-1,5,0"], critical: [IM], ends: "terminal", run: (m) => {
+    const id = "gen:apmmul:-3,-3,1,-2,4,-1,5,0"; const run = lab("lab-s13c", child(["signMul"], { kind: "unsuccessful" }), 10, [IM, "MATH.algebra.matrices"], m); const r = run.recover(id, 120);
+    return { run, checks: [c("the first answer is wrong because of the sign slip", firstWrongBy(run, id, "signMul")), c("a question on integer multiplication is asked", assessed(run, IM, 1)), c("stops for a teacher or parent", r.phase === "escalate"), c("integer multiplication is never shown on your own", neverShown(run, IM)), c("matrices are never shown on your own", neverShown(run, "MATH.algebra.matrices"))] };
   } },
   { id: "S14", title: "Class 10 child opens the discriminant normally: sign slip found, nothing overclaimed on the way", slips: ["signMul"], policy: { kind: "immediate" }, originals: [], critical: [QD, IM], ends: "terminal", run: (m) => {
     const run = lab("lab-s14", child(["signMul"], { kind: "immediate" }), 10, [QD, IM], m); run.learn(QD, 100);

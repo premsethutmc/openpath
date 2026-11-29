@@ -40,7 +40,7 @@ test("difficulty: a hard question right says more than an easy one right; an eas
 });
 
 test("graph: wrong answers on a skill cast doubt on what it builds on; the learner's own answers on the lower skill outweigh that", () => {
-  const S = "MATH.number.decimal-tenths", P = "MATH.number.fraction-add-like";
+  const S = "MATH.algebra.linear-equations", P = "MATH.algebra.linear-intro"; // decimal-tenths ← fraction-add-like is disputed (sequence-audit@1)
   assert.ok(below(S).some((b) => b.id === P && b.type === "mandatory"));
   const wrongOnS = questionsOf(S, 3).map((q) => answer(q, S, false));
   const v = learnerVector(records(wrongOnS));
