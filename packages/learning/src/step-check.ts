@@ -70,18 +70,15 @@ export function opKey(s: Step): string | null {
   const [a, b, v] = n;
   if (s.competency === MT && (s.op === "multiply" || s.op === "divide")) { const [x, y] = s.op === "multiply" ? [a, b] : [b, v]; return `MT:${Math.min(x, y)}x${Math.max(x, y)}`; }
   if (s.competency === IM && (s.op === "multiply" || s.op === "divide")) return `IM:${s.op}:${(a < 0 ? 1 : 0) + (b < 0 ? 1 : 0)}`;
-  // subtracting a negative is its own step (16 − (−80)); any other a − b is the same step as a + (−b), which is how integer-add's
-  // own problems write it in their steps ("(−4) − 35" is (−4) + (−35))
-  if (s.competency === IA && s.op === "subtract" && b < 0) return `IA:subtract:${a < 0 ? "-" : "+"}-`;
-  if (s.competency === IA && (s.op === "add" || s.op === "subtract")) { const c = s.op === "subtract" ? -b : b; return `IA:add:${a < 0 ? "-" : "+"}${c < 0 ? "-" : "+"}`; }
+  if (s.competency === IA && (s.op === "add" || s.op === "subtract")) return `IA:${s.op}:${a < 0 ? "-" : "+"}${b < 0 ? "-" : "+"}`;
   return null;
 }
-/** A plain calculation in a prompt ("7 × 8 = ?", "(−13) × 9 = ?", "56 ÷ 7 = ?", "(−23) − (−22) = ?") read as one step of the question's skill. */
+/** A plain calculation in a prompt ("7 × 8 = ?", "(−13) × 9 = ?", "56 ÷ 7 = ?") read as one step of the question's skill. */
 export function promptStep(prompt: string, competency: string): Step | null {
-  const m = /^\s*\(?(−?\d+)\)?\s*([×÷+−])\s*\(?(−?\d+)\)?\s*=\s*\?/.exec(prompt);
+  const m = /^\s*\(?(−?\d+)\)?\s*([×÷])\s*\(?(−?\d+)\)?\s*=\s*\?/.exec(prompt);
   if (!m) return null;
   const a = Number(m[1].replace("−", "-")), b = Number(m[3].replace("−", "-"));
-  const op = m[2] === "×" ? "multiply" : m[2] === "÷" ? "divide" : m[2] === "+" ? "add" : "subtract";
+  const op = m[2] === "×" ? "multiply" : "divide";
   return { op, competency, inputs: [a, b], value: RESULT[op](a, b) };
 }
 
