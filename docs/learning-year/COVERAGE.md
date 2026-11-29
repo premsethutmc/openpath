@@ -173,7 +173,7 @@ Every competency that has some content:
 | Simplify linear expressions (`MATH.algebra.algebra-simplify`) | 7–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ahlike draft, ahsub draft, ahcoef draft, ahpyr draft). |
 | Express and justify a general pattern with an algebraic expression (`MATH.algebra.generalise-with-expressions`) | 7–8 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ahmatch draft, ahthink draft, ahcal draft). |
 | Expand simple products (`MATH.algebra.identities-intro`) | 7–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families dist submitted, aubin draft, mul draft). |
-| Solve simple inequations over whole numbers or integers (`MATH.algebra.inequations-intro`) | 7–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aeineqz draft). |
+| Solve simple inequations over whole numbers or integers (`MATH.algebra.inequations-intro`) | 7–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aeineqz draft, aiint draft). |
 | Solve linear equations (`MATH.algebra.linear-equations`) | 7–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families lin draft, lboth draft, lbrk draft, auleq draft, aulwp draft). |
 | Apply triangle congruence (`MATH.geometry.congruence`) | 7–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ahcong draft, ahcfig draft). |
 | Construct triangles from sufficient data (`MATH.geometry.construction-triangles`) | 7–7 | Partially supported | No question family: only the module's own questions, so a learner can run out. |
@@ -251,7 +251,7 @@ Every competency that has some content:
 | Calculate and interpret weighted and combined means (`MATH.statistics.weighted-mean`) | 9–11 | Complete, awaiting review | Complete; awaiting educator review (module draft; families anwmean draft, anaddv draft, anavgav draft, avmix draft). |
 | Use arithmetic progressions (`MATH.algebra.arithmetic-sequences`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families apn draft, auapis draft, auapk draft, auaps draft, auapc draft, auaprec draft, auapln draft). |
 | Combine functions by sum, difference, product, quotient and composition (`MATH.algebra.function-operations`) | 10–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families alcomp draft, alcompx draft, alfop draft). |
-| Solve pairs of linear equations (`MATH.algebra.linear-systems`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families alsys draft, alsysw draft, alcons draft, almeth draft, alkcase draft, alsysx draft). |
+| Solve pairs of linear equations (`MATH.algebra.linear-systems`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families alsys draft, alsysw draft, alcons draft, almeth draft, alkcase draft, alsysx draft, aiint draft). |
 | Solve linear systems in three variables (`MATH.algebra.linear-systems-three-variables`) | 10–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families al3sys draft, al3cons draft). |
 | Operate on matrices (`MATH.algebra.matrices`) | 10–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families apmmul draft, apmlin draft, apmcost draft, apmcon draft, apmtype draft, apmeq draft, apmmod draft, aprot draft, aporth draft, apcode draft, ajimul draft). |
 | Find square roots of polynomials (`MATH.algebra.polynomial-square-root`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families alpsq draft). |
@@ -303,7 +303,7 @@ Every competency that has some content:
 | Derive the equation of a locus (`MATH.coordinate.locus`) | 11–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aslocus draft, aslocpar draft). |
 | Analyse pairs of straight lines from second-degree equations (`MATH.coordinate.pair-of-lines`) | 11–11 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aspair draft, aspairang draft, aspairbis draft). |
 | Locate points in three dimensions (`MATH.coordinate.space-coordinates`) | 11–11 | Complete, awaiting review | Complete; awaiting educator review (module draft; families asdist3 draft, assect3 draft, asoct draft, au3cl draft, au3ce draft, au3ex draft). |
-| Use straight-line equations (`MATH.coordinate.straight-lines`) | 11–11 | Complete, awaiting review | Complete; awaiting educator review (module draft; families asline draft, asperpd draft, asparld draft, aslang draft, aspar draft, asslope draft, ascoll draft, aslineq draft, aslinpar draft, asgenf draft, asside draft, asfam draft). |
+| Use straight-line equations (`MATH.coordinate.straight-lines`) | 11–11 | Complete, awaiting review | Complete; awaiting educator review (module draft; families asline draft, asperpd draft, asparld draft, aslang draft, aspar draft, asslope draft, ascoll draft, aslineq draft, aslinpar draft, asgenf draft, asside draft, asfam draft, aiint draft). |
 | Represent and calculate with complex numbers (`MATH.number.complex`) | 11–11 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ascop draft, ascmod draft, ascpow draft, ascsqrt draft, ascinv draft, asconj draft). |
 | Write complex numbers in modulus-argument (polar) form (`MATH.number.complex-polar-form`) | 11–11 | Complete, awaiting review | Complete; awaiting educator review (module draft; families asarg draft, aspolm draft). |
 | Apply event algebra (`MATH.probability.events`) | 11–11 | Complete, awaiting review | Complete; awaiting educator review (module draft; families asaddp draft, asmex draft, asevset draft, asadd3 draft). |
@@ -675,7 +675,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aeaddn: Adding two-digit numbers without regrouping, and totals up to 200 | `MATH.number.addition-regroup` | 450 | 0 | 225/119/106 | `d8f505a6` |
 | aeadd3: Adding three-digit numbers without regrouping | `MATH.number.multi-digit-add-subtract` | 400 | 0 | 68/264/68 | `dbf5ebc4` |
 | aecol4: Adding and subtracting four- and five-digit numbers with regrouping | `MATH.number.multi-digit-add-subtract` | 450 | 0 | 50/177/223 | `3a76dd5d` |
-| aeineqz: Solving an inequation over whole numbers, natural numbers or integers | `MATH.algebra.inequations-intro` | 450 | 0 | 300/86/64 | `b216acc9` |
+| aeineqz: Solving an inequation over whole numbers, natural numbers or integers | `MATH.algebra.inequations-intro` | 450 | 0 | 300/86/64 | `c196cbd1` |
 | aeineqs: Solving a system of two linear inequalities | `MATH.algebra.inequalities` | 450 | 0 | 43/131/276 | `6a0a795e` |
 | aeineqw: Modelling a word problem with a linear inequality | `MATH.algebra.inequalities` | 450 | 0 | 202/203/45 | `e3ef3775` |
 | aenbhd: Neighbourhoods of a point in interval notation | `MATH.algebra.inequalities` | 567 | 0 | 198/180/189 | `aed354b3` |
@@ -744,7 +744,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | agpfrac: Writing a percentage or a decimal as a fraction in its simplest form | `MATH.number.percentage` | 238 | 0 | 58/82/98 | `413950eb` |
 | agfdec: Writing a fraction as a decimal or a percentage | `MATH.number.percentage` | 300 | 0 | 12/144/144 | `5f262d7d` |
 | agptest: Testing for primes by dividing up to the square root | `MATH.number.primes` | 393 | 0 | 63/187/143 | `1875528c` |
-| agediv: The steps of Euclid's division algorithm | `MATH.number.euclid-algorithm` | 400 | 0 | 32/190/178 | `13743ef2` |
+| agediv: The steps of Euclid's division algorithm | `MATH.number.euclid-algorithm` | 400 | 0 | 32/190/178 | `d72d35b3` |
 | agfta: HCF and LCM from prime factorisations | `MATH.number.euclid-algorithm` | 400 | 0 | 53/0/347 | `1e53463b` |
 | agclass: Proper fractions, improper fractions and mixed numbers | `MATH.number.mixed-fractions` | 191 | 0 | 45/135/11 | `ccc80e13` |
 | agtree: The value of an expression given as a tree diagram | `MATH.algebra.expression-trees` | 85 | 0 | 0/47/38 | `3af0c614` |
@@ -790,7 +790,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | ahcal: Patterns in calendar and number-grid squares | `MATH.algebra.generalise-with-expressions` | 366 | 0 | 104/79/183 | `3bf6c96e` |
 | ahmap: Using a coordinate grid for a floor plan | `MATH.coordinate.cartesian` | 400 | 0 | 4/130/266 | `df11c823` |
 | ahexp: From an explicit rule to its terms and its recursive rule | `MATH.sequences.explicit-recursive-rules` | 504 | 0 | 144/324/36 | `40a3ea69` |
-| ahzk: Finding an unknown coefficient from a condition on the zeros | `MATH.algebra.polynomial-zeros` | 400 | 0 | 100/133/167 | `2a83606f` |
+| ahzk: Finding an unknown coefficient from a condition on the zeros | `MATH.algebra.polynomial-zeros` | 400 | 0 | 100/133/167 | `2ed5c60d` |
 | ahpsq: Is it a perfect square? Last digits of squares | `MATH.number.square-roots` | 131 | 0 | 81/21/29 | `c1b2e3a1` |
 | ahsqd: The square root of a non-square, to one decimal place | `MATH.number.square-roots` | 186 | 0 | 42/67/77 | `492170f5` |
 | aipolymiss: The missing angle of a polygon | `MATH.geometry.polygon-angles` | 203 | 0 | 56/51/96 | `259ddc42` |
@@ -859,7 +859,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | ajsi: Simple interest, amount, rate or time | `MATH.number.profit-loss` | 500 | 0 | 100/102/298 | `6bdad981` |
 | ajdisc: Discount and GST | `MATH.number.profit-loss` | 400 | 0 | 151/181/68 | `955f9f14` |
 | ajrdiv: Sharing an amount in a given ratio | `MATH.number.ratio-division` | 450 | 0 | 4/10/436 | `3488d3ba` |
-| ajrq: Adding, subtracting, multiplying and dividing rational numbers | `MATH.number.rational-numbers` | 500 | 0 | 134/158/208 | `08416097` |
+| ajrq: Adding, subtracting, multiplying and dividing rational numbers | `MATH.number.rational-numbers` | 500 | 0 | 134/158/208 | `3c175863` |
 | ajci: Compound interest and depreciation | `MATH.number.compound-interest` | 400 | 0 | 143/254/3 | `81ace804` |
 | ajcube: Cubes and cube roots | `MATH.number.cubes` | 102 | 0 | 27/20/55 | `c71d78be` |
 | ajcmul: The smallest multiplier that makes a perfect cube | `MATH.number.cubes` | 101 | 0 | 57/15/29 | `e11ebfa0` |
@@ -933,8 +933,8 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | akmex: Mutually exclusive and exhaustive events | `MATH.probability.chance-language` | 118 | 0 | 8/19/91 | `dd812140` |
 | alpmul: Multiplying a binomial by a trinomial | `MATH.algebra.polynomials` | 400 | 0 | 20/280/100 | `f8797029` |
 | alpdiv: The quotient when a cubic is divided by x − r | `MATH.algebra.polynomials` | 400 | 0 | 2/286/112 | `6d7c6b76` |
-| alrem: The remainder theorem | `MATH.algebra.factor-theorem` | 400 | 0 | 70/199/131 | `c4cacb7c` |
-| alfack: Finding k so that x − r is a factor | `MATH.algebra.factor-theorem` | 300 | 0 | 77/152/71 | `b009864c` |
+| alrem: The remainder theorem | `MATH.algebra.factor-theorem` | 400 | 0 | 70/199/131 | `eaab3a22` |
+| alfack: Finding k so that x − r is a factor | `MATH.algebra.factor-theorem` | 300 | 0 | 77/152/71 | `db9f8584` |
 | alcub: All the zeros of a cubic, by the factor theorem | `MATH.algebra.factor-theorem` | 165 | 0 | 81/28/56 | `698e21f5` |
 | alrule: The rule behind a table of values | `MATH.algebra.linear-two-variables` | 300 | 0 | 51/186/63 | `4babe891` |
 | alsol2: Completing a solution of ax + by = c | `MATH.algebra.linear-two-variables` | 300 | 0 | 112/158/30 | `41e30db6` |
@@ -944,23 +944,23 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | alratx: Excluded values of a rational expression | `MATH.algebra.rational-expressions` | 300 | 0 | 57/137/106 | `21a47b1d` |
 | alcomp: Evaluating a composite function | `MATH.algebra.function-operations` | 400 | 0 | 58/257/85 | `4776f8b2` |
 | alcompx: The composite of two linear functions | `MATH.algebra.function-operations` | 400 | 0 | 17/74/309 | `1c951f2b` |
-| alsys: Solving a pair of linear equations | `MATH.algebra.linear-systems` | 500 | 0 | 91/292/117 | `db913d6a` |
+| alsys: Solving a pair of linear equations | `MATH.algebra.linear-systems` | 500 | 0 | 91/292/117 | `cb479449` |
 | alsysw: A pair of linear equations from a shopping problem | `MATH.algebra.linear-systems` | 300 | 0 | 124/81/95 | `0fda3ad1` |
 | alcons: How many solutions a pair of equations has | `MATH.algebra.linear-systems` | 360 | 0 | 146/108/106 | `caf89571` |
 | al3sys: Solving three linear equations in three variables | `MATH.algebra.linear-systems-three-variables` | 300 | 0 | 75/38/187 | `de232662` |
 | alpsq: The square root of a perfect-square polynomial | `MATH.algebra.polynomial-square-root` | 300 | 0 | 18/122/160 | `1b2e4712` |
-| alsym: A symmetric expression in the zeros of a quadratic | `MATH.algebra.polynomial-zeros` | 450 | 0 | 37/261/152 | `8c0aed46` |
+| alsym: A symmetric expression in the zeros of a quadratic | `MATH.algebra.polynomial-zeros` | 450 | 0 | 37/261/152 | `d682da65` |
 | alform: A quadratic polynomial from its zeros | `MATH.algebra.polynomial-zeros` | 456 | 0 | 150/162/144 | `5ba2ebba` |
 | alqline: Which line to draw with y = ax² to solve a quadratic | `MATH.algebra.quadratic-graphs` | 300 | 0 | 36/114/150 | `afb4425a` |
 | alqtab: Solving a quadratic equation from a table of values | `MATH.algebra.quadratic-graphs` | 300 | 0 | 25/142/133 | `3b778733` |
 | alsum: Sums of natural numbers, odd numbers, squares and cubes | `MATH.sequences.power-sums` | 104 | 0 | 32/36/36 | `a38f4e8e` |
 | alsumr: Sums of powers that start partway | `MATH.sequences.power-sums` | 300 | 0 | 100/35/165 | `ebf3a1cc` |
 | aldist: The distance between two points as a surd | `MATH.coordinate.distance-intro` | 400 | 0 | 15/256/129 | `75162e41` |
-| almid: Midpoints, and the other end of a segment | `MATH.coordinate.distance-intro` | 400 | 0 | 59/141/200 | `cc5154bb` |
+| almid: Midpoints, and the other end of a segment | `MATH.coordinate.distance-intro` | 400 | 0 | 59/141/200 | `cdc65775` |
 | alpar: The fourth vertex of a parallelogram | `MATH.coordinate.distance-intro` | 400 | 0 | 176/103/121 | `0a26766e` |
 | altri: Is the triangle right-angled or isosceles? | `MATH.coordinate.distance-intro` | 400 | 0 | 23/129/248 | `6b7bb8d5` |
-| altria: The area of a triangle from its vertices | `MATH.coordinate.polygon-area` | 400 | 0 | 6/137/257 | `eff79b97` |
-| alcoll: The unknown coordinate that makes three points collinear | `MATH.coordinate.polygon-area` | 300 | 0 | 35/32/233 | `7c66bf2c` |
+| altria: The area of a triangle from its vertices | `MATH.coordinate.polygon-area` | 400 | 0 | 6/137/257 | `2831cdb0` |
+| alcoll: The unknown coordinate that makes three points collinear | `MATH.coordinate.polygon-area` | 300 | 0 | 35/32/233 | `22ecb1fa` |
 | alangle: Angles in a circle | `MATH.geometry.circle-theorems` | 628 | 0 | 263/233/132 | `a5a9abc1` |
 | alchord: Chords and their distance from the centre | `MATH.geometry.circle-theorems` | 208 | 0 | 16/72/120 | `d42ca7d9` |
 | altheo: Which circle fact justifies a step | `MATH.geometry.circle-theorems` | 400 | 0 | 153/100/147 | `8c91ba18` |
@@ -974,7 +974,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | algcd3: GCD of cubics, and of three polynomials | `MATH.algebra.polynomial-gcd-lcm` | 300 | 0 | 0/33/267 | `a3f3be7e` |
 | alglp: Using GCD × LCM = the product of two polynomials | `MATH.algebra.polynomial-gcd-lcm` | 300 | 0 | 0/230/70 | `c6e4b1d9` |
 | alrop: Multiplying, dividing, adding and subtracting rational expressions | `MATH.algebra.rational-expressions` | 400 | 0 | 100/100/200 | `1f38aba3` |
-| aldisk: The value of k for equal roots | `MATH.algebra.polynomial-zeros` | 300 | 0 | 12/288/0 | `4fdd998d` |
+| aldisk: The value of k for equal roots | `MATH.algebra.polynomial-zeros` | 300 | 0 | 12/288/0 | `52e28783` |
 | alquad: The area of a quadrilateral from its vertices | `MATH.coordinate.polygon-area` | 300 | 0 | 0/187/113 | `946b16cd` |
 | alpred: Steady increase or decrease: a rule to predict | `MATH.algebra.linear-two-variables` | 400 | 0 | 94/222/84 | `de1f39c4` |
 | alinf: Solutions of a linear equation in two variables | `MATH.algebra.linear-two-variables` | 300 | 0 | 154/68/78 | `3ff98061` |
@@ -1134,7 +1134,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aogpuse: Using the sum to infinity: recurring decimals, a bouncing ball, nested shapes | `MATH.algebra.geometric-sequences` | 569 | 0 | 27/348/194 | `905961a4` |
 | aogpcv: Does a geometric series converge, and to what? | `MATH.algebra.geometric-sequences` | 630 | 0 | 162/162/306 | `e01f46ff` |
 | aodk: Finding a parameter for which a quadratic has equal roots | `MATH.algebra.quadratic-discriminant` | 321 | 0 | 92/229/0 | `c77785d3` |
-| aodkr: Values of a parameter for real or no real roots | `MATH.algebra.quadratic-discriminant` | 190 | 0 | 72/72/46 | `9825d1a8` |
+| aodkr: Values of a parameter for real or no real roots | `MATH.algebra.quadratic-discriminant` | 190 | 0 | 72/72/46 | `492e1910` |
 | aoexpeq: Solving simple exponential equations by writing powers of one base | `MATH.algebra.logarithms` | 400 | 0 | 68/81/251 | `225c21ed` |
 | aochb: Change of base: products and sums of logarithms | `MATH.algebra.logarithms` | 192 | 0 | 0/156/36 | `2b74f1c9` |
 | aopfint: Integrating by partial fractions or by decomposition | `MATH.algebra.partial-fractions` | 400 | 0 | 80/80/240 | `1eab57be` |
@@ -1273,11 +1273,11 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aslocpar: The locus of a point equidistant from a point and a line | `MATH.coordinate.locus` | 400 | 0 | 4/74/322 | `74c979d6` |
 | aspair: The slopes of a pair of lines through the origin | `MATH.coordinate.pair-of-lines` | 300 | 0 | 11/58/231 | `ba66ecf7` |
 | aspairang: The angle between a pair of lines through the origin | `MATH.coordinate.pair-of-lines` | 300 | 0 | 16/55/229 | `e9ee688a` |
-| asline: The equation of a line through two points | `MATH.coordinate.straight-lines` | 400 | 0 | 20/124/256 | `6cefb893` |
-| asperpd: The perpendicular distance from a point to a line | `MATH.coordinate.straight-lines` | 400 | 0 | 124/276/0 | `a0e91a50` |
+| asline: The equation of a line through two points | `MATH.coordinate.straight-lines` | 400 | 0 | 20/124/256 | `63a5b7c6` |
+| asperpd: The perpendicular distance from a point to a line | `MATH.coordinate.straight-lines` | 400 | 0 | 124/276/0 | `ad050566` |
 | asparld: The distance between two parallel lines | `MATH.coordinate.straight-lines` | 400 | 0 | 29/114/257 | `7e56c57d` |
 | aslang: The angle between two lines in general form | `MATH.coordinate.straight-lines` | 400 | 0 | 40/181/179 | `a74c46d2` |
-| aspar: Parallel, perpendicular or neither | `MATH.coordinate.straight-lines` | 300 | 0 | 11/58/231 | `7695dea2` |
+| aspar: Parallel, perpendicular or neither | `MATH.coordinate.straight-lines` | 300 | 0 | 11/58/231 | `aa6fa972` |
 | astan: The tangent or normal to a circle or parabola at a point | `MATH.coordinate.conic-tangents-normals` | 372 | 0 | 144/156/72 | `c7d28d53` |
 | astanc: The condition for y = mx + c to be a tangent | `MATH.coordinate.conic-tangents-normals` | 584 | 0 | 102/270/212 | `837696f8` |
 | asdist3: The distance between two points in space | `MATH.coordinate.space-coordinates` | 400 | 0 | 15/185/200 | `247df9e5` |
@@ -1310,10 +1310,10 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | ascinv: Adding and subtracting complex numbers, and the multiplicative inverse | `MATH.number.complex` | 400 | 0 | 165/168/67 | `5212c8af` |
 | asconj: Conjugates of complex numbers and their properties | `MATH.number.complex` | 300 | 0 | 17/162/121 | `e7594d79` |
 | asslope: Slope from the inclination, and the inclination from the slope | `MATH.coordinate.straight-lines` | 350 | 0 | 4/10/336 | `92a8d8b0` |
-| ascoll: Collinear points by equal slopes | `MATH.coordinate.straight-lines` | 300 | 0 | 132/168/0 | `0ba0238c` |
-| aslineq: Equations of lines in point–slope, intercept and normal form, and lines parallel to the axes | `MATH.coordinate.straight-lines` | 400 | 0 | 182/182/36 | `d5873223` |
+| ascoll: Collinear points by equal slopes | `MATH.coordinate.straight-lines` | 300 | 0 | 132/168/0 | `b1588d0d` |
+| aslineq: Equations of lines in point–slope, intercept and normal form, and lines parallel to the axes | `MATH.coordinate.straight-lines` | 400 | 0 | 182/182/36 | `033b445f` |
 | aslinpar: The parametric form of a line: the point at a given distance | `MATH.coordinate.straight-lines` | 300 | 0 | 60/106/134 | `c4506005` |
-| asgenf: From the general form Ax + By + C = 0: slope, intercepts, normal form, parallel and perpendicular lines | `MATH.coordinate.straight-lines` | 500 | 0 | 144/214/142 | `77859d6e` |
+| asgenf: From the general form Ax + By + C = 0: slope, intercepts, normal form, parallel and perpendicular lines | `MATH.coordinate.straight-lines` | 500 | 0 | 144/214/142 | `5d7baa7c` |
 | asevset: Events as sets of outcomes: not A, A and B, A or B | `MATH.probability.events` | 300 | 0 | 143/157/0 | `7cf6d428` |
 | asadd3: The addition theorem for three events | `MATH.probability.events` | 300 | 0 | 0/97/203 | `804ad558` |
 | asbern: One-point, two-point and Bernoulli distributions | `MATH.probability.binomial-distribution` | 300 | 0 | 54/146/100 | `e8cde7a6` |
@@ -1373,7 +1373,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | atcsimp: Simplifying with the compound-angle formulas | `MATH.trigonometry.compound-angle-identities` | 126 | 0 | 42/42/42 | `bc0f4b5d` |
 | athalf: Half-angle values from one ratio | `MATH.trigonometry.compound-angle-identities` | 120 | 0 | 10/30/80 | `4684ad8b` |
 | atmdf: Mean deviation of a frequency distribution | `MATH.statistics.mean-deviation` | 400 | 0 | 134/133/133 | `a41a377d` |
-| atgvar: Variance of grouped data by the step-deviation method | `MATH.statistics.dispersion` | 400 | 0 | 143/143/114 | `b9de9d59` |
+| atgvar: Variance of grouped data by the step-deviation method | `MATH.statistics.dispersion` | 400 | 0 | 143/143/114 | `0a3455d0` |
 | atpara: Area of a parallelogram by the cross product | `MATH.vectors.products` | 300 | 0 | 13/137/150 | `0a6c1cb6` |
 | athalft: Half-angle formulae in a triangle | `MATH.trigonometry.triangle-laws` | 300 | 0 | 100/100/100 | `f1906abc` |
 | atapp: Distances and heights with the sine and cosine rules | `MATH.trigonometry.triangle-laws` | 400 | 0 | 0/282/118 | `e1264c01` |
@@ -1698,7 +1698,7 @@ By grade (a competency spanning grades counts in each):
 |---|---|---|
 | Use set operations (`MATH.algebra.sets`) | Complete, awaiting review | Complete; awaiting educator review (module draft; families aosetop draft, aosub draft, aoinex draft, aosetform draft, aosetcl draft, aosetlaw draft, aoven3 draft, aosamp draft, aonlread draft). |
 | Identify domain range and functions (`MATH.algebra.functions`) | Complete, awaiting review | Complete; awaiting educator review (module draft; families aodom draft, aorange draft, aofclass draft, aoisfn draft, aofname draft). |
-| Use straight-line equations (`MATH.coordinate.straight-lines`) | Complete, awaiting review | Complete; awaiting educator review (module draft; families asline draft, asperpd draft, asparld draft, aslang draft, aspar draft, asslope draft, ascoll draft, aslineq draft, aslinpar draft, asgenf draft, asside draft, asfam draft). |
+| Use straight-line equations (`MATH.coordinate.straight-lines`) | Complete, awaiting review | Complete; awaiting educator review (module draft; families asline draft, asperpd draft, asparld draft, aslang draft, aspar draft, asslope draft, ascoll draft, aslineq draft, aslinpar draft, asgenf draft, asside draft, asfam draft, aiint draft). |
 | Solve linear inequalities (`MATH.algebra.inequalities`) | Complete, awaiting review | Complete; awaiting educator review (module draft; families lineq draft, aeineqs draft, aeineqw draft, aenbhd draft). |
 | Evaluate elementary limits (`MATH.calculus.limits`) | Complete, awaiting review | Complete; awaiting educator review (module draft; families lim draft, aultab draft, aulpow draft, auspd draft, aulstd draft, auliinf draft). |
 | Differentiate from first principles (`MATH.calculus.derivatives`) | Complete, awaiting review | Complete; awaiting educator review (module draft; families aqfp draft, aqvel draft). |
