@@ -10,6 +10,18 @@
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { b1Object, m2Object } from "../typed-contract.ts";
 import { gcd, near, neg, sup } from "../family-kit";
+import { arithmeticTag, IA, IM } from "../step-check";
+
+/**
+ * arith-ops@1: one operation as its own step, two numbers in and one number out, so recovery can see it. A whole-number
+ * fact is tagged with its arithmetic skill (a times-table fact, multi-digit multiplication, long division: operationTagged
+ * moves it between these by its numbers); anything else (decimals, signed numbers) stays a step of `own`.
+ */
+const op2 = (id: string, op: "multiply" | "divide" | "add" | "subtract", own: string, a: number, b: number, v: number): Step => {
+  const s: Step = { id, op, competency: own, inputs: [a, b], value: v };
+  const t = arithmeticTag(s);
+  return t && t !== IM && t !== IA ? { ...s, competency: t } : s;
+};
 
 const SCI = "MATH.number.scientific-notation";
 const SQ = "MATH.number.square-roots";
@@ -569,8 +581,8 @@ export const B11: Def[] = [
       while ((a + 1) * (a + 1) < N) a++;
       return {
         steps: [
-          { id: "below", op: "square", competency: SQ, inputs: [a], value: a * a },
-          { id: "above", op: "square", competency: SQ, inputs: [a + 1], value: (a + 1) * (a + 1) },
+          op2("below", "multiply", SQ, a, a, a * a),
+          op2("above", "multiply", SQ, a + 1, a + 1, (a + 1) * (a + 1)),
           { id: "between", op: "conclude", competency: SQ, inputs: [a, a + 1], value: T2(a, a + 1) },
         ],
         answer: T2(a, a + 1),
@@ -633,6 +645,8 @@ export const B11: Def[] = [
     prompt: ([n]) => (n <= 12 ? `How many whole numbers lie between ${n}² = ${n * n} and ${n + 1}² = ${(n + 1) * (n + 1)}, not counting these two squares?` : `How many whole numbers lie between ${n}² and ${n + 1}², not counting these two squares? (Look for a pattern instead of listing them.)`),
     solve: ([n]) => ({
       steps: [
+        op2("bigger", "multiply", SQ, n + 1, n + 1, (n + 1) * (n + 1)),
+        op2("smaller", "multiply", SQ, n, n, n * n),
         { id: "gap", op: "subtract", competency: SQ, inputs: [(n + 1) * (n + 1), n * n], value: 2 * n + 1 },
         { id: "inside", op: "subtract", competency: SQ, inputs: [2 * n + 1, 1], value: 2 * n },
       ],
@@ -651,10 +665,10 @@ export const B11: Def[] = [
     ],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "gap": ["Taking the smaller square from the bigger one counts the numbers from one up to the other."], "inside": ["Only the numbers strictly between the squares are wanted, so the square at the end is left out."] };
+      const w: Record<string, string[]> = { "bigger": ["Work out the bigger square: the number multiplied by itself."], "smaller": ["Work out the smaller square the same way, to compare the two."], "gap": ["Taking the smaller square from the bigger one counts the numbers from one up to the other."], "inside": ["Only the numbers strictly between the squares are wanted, so the square at the end is left out."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "gap" ? `${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : `Leave out the square at the end: ${s.inputs[0]} − 1 = ${s.value}`),
+    explain: (s) => (s.id === "bigger" || s.id === "smaller" ? `${s.inputs[0]}² = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "gap" ? `${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : `Leave out the square at the end: ${s.inputs[0]} − 1 = ${s.value}`),
     domain: [[2, 99]],
     difficulty: ([n]) => (n <= 12 ? 1 : n <= 30 ? 2 : 3),
     word: ([n]) => `${nm(n)} lists every page number in a book that comes after page ${n * n} and before page ${(n + 1) * (n + 1)}. How many page numbers are on the list?`,
@@ -1204,8 +1218,8 @@ export const B11: Def[] = [
     solve: ([n, s]) => ({
       steps: [
         { id: "count", op: "count", competency: CONJ, inputs: [2 * n - 1], value: n },
-        { id: "square", op: "square", competency: CONJ, inputs: [n], value: n * n },
-        ...(s ? [{ id: "remove", op: "subtract", competency: CONJ, inputs: [n * n, s * s, 2 * s - 1], value: n * n - s * s } as Step] : []),
+        op2("square", "multiply", CONJ, n, n, n * n),
+        ...(s ? [op2("start-square", "multiply", CONJ, s, s, s * s), { id: "remove", op: "subtract", competency: CONJ, inputs: [n * n, s * s, 2 * s - 1], value: n * n - s * s } as Step] : []),
       ],
       answer: n * n - s * s,
     }),
@@ -1222,10 +1236,10 @@ export const B11: Def[] = [
     ],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "count": ["The odd numbers from 1 make a square pattern: the first n of them always add to n²."], "square": ["The first n odd numbers add up to n × n, so we square the count."], "remove": ["The sum wanted does not start at 1, so we take away the odd numbers before it, which also make a square."] };
+      const w: Record<string, string[]> = { "count": ["The odd numbers from 1 make a square pattern: the first n of them always add to n²."], "square": ["The first n odd numbers add up to n × n, so we square the count."], "start-square": ["The odd numbers before the start, 1 + 3 + … , also make a square: count them and multiply the count by itself."], "remove": ["The sum wanted does not start at 1, so we take away the odd numbers before it, which also make a square."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "count" ? `From 1 to ${s.inputs[0]} there are ${s.value} odd numbers` : s.id === "square" ? `So 1 + 3 + … + ${2 * Number(s.inputs[0]) - 1} = ${s.inputs[0]}² = ${s.value}` : `Take away 1 + 3 + … + ${s.inputs[2]} = ${Math.sqrt(Number(s.inputs[1]))}² = ${s.inputs[1]}: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "count" ? `From 1 to ${s.inputs[0]} there are ${s.value} odd numbers` : s.id === "start-square" ? `The ${s.inputs[0]} odd numbers before the start add to ${s.inputs[0]} × ${s.inputs[0]} = ${s.value}` : s.id === "square" ? `So 1 + 3 + … + ${2 * Number(s.inputs[0]) - 1} = ${s.inputs[0]}² = ${s.value}` : `Take away 1 + 3 + … + ${s.inputs[2]} = ${Math.sqrt(Number(s.inputs[1]))}² = ${s.inputs[1]}: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`),
     domain: [[4, 50], [0, 20]],
     keep: ([n, s]) => s <= n - 3 && (s === 0 || s >= 2 || n <= 20),
     cap: 300,
@@ -1640,6 +1654,7 @@ export const B11: Def[] = [
       steps: [
         { id: "times", op: "multiply", competency: VAR, inputs: [k * d], value: `${k * d}n` },
         { id: "plus", op: "add", competency: VAR, inputs: [r * d], value: `${k * d}n + ${r * d}` },
+        op2("share", "divide", VAR, r * d, d, r),
         { id: "divide", op: "divide", competency: VAR, inputs: [d], value: `${k === 1 ? "" : k}n + ${r}` },
         { id: "minus", op: "subtract", competency: PROOF, inputs: [k], value: r },
         ...(b ? [{ id: "end", op: "add", competency: ADD, inputs: [r, b], value: r + b } as Step] : []),
@@ -1658,10 +1673,10 @@ export const B11: Def[] = [
     ],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "times": ["Calling the number n lets us follow the trick for every number at once."], "plus": ["Each instruction is done to the whole expression."], "divide": ["Dividing everything by the same number divides each term."], "minus": ["Taking away the starting number removes n, so the answer no longer depends on it."], "end": ["What is left is a plain number, the same whatever number was chosen."] };
+      const w: Record<string, string[]> = { "times": ["Calling the number n lets us follow the trick for every number at once."], "plus": ["Each instruction is done to the whole expression."], "share": ["Dividing the whole expression divides the number part too, so work that division out on its own first."], "divide": ["Dividing everything by the same number divides each term."], "minus": ["Taking away the starting number removes n, so the answer no longer depends on it."], "end": ["What is left is a plain number, the same whatever number was chosen."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "times" ? `Call the number n. Multiply by ${s.inputs[0]}: ${s.value}` : s.id === "plus" ? `Add ${s.inputs[0]}: ${s.value}` : s.id === "divide" ? `Divide everything by ${s.inputs[0]}: ${s.value}` : s.id === "minus" ? `Take away ${Number(s.inputs[0]) === 1 ? "n" : `${s.inputs[0]}n`}: the n is gone, leaving ${s.value}` : `Add ${s.inputs[1]}: ${s.value}`),
+    explain: (s) => (s.id === "times" ? `Call the number n. Multiply by ${s.inputs[0]}: ${s.value}` : s.id === "share" ? `The number part: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}` : s.id === "plus" ? `Add ${s.inputs[0]}: ${s.value}` : s.id === "divide" ? `Divide everything by ${s.inputs[0]}: ${s.value}` : s.id === "minus" ? `Take away ${Number(s.inputs[0]) === 1 ? "n" : `${s.inputs[0]}n`}: the n is gone, leaving ${s.value}` : `Add ${s.inputs[1]}: ${s.value}`),
     domain: [[2, 5], [1, 4], [1, 12], [0, 6]],
     cap: 300,
     difficulty: ([, k, , b]) => (k === 1 && !b ? 1 : k === 1 || !b ? 2 : 3),
@@ -2001,8 +2016,13 @@ export const B11: Def[] = [
       const fx = xs.map((x, i) => x * fs[i]);
       return {
         steps: [
+          // arith-ops@1: each value × frequency as its own step (a times-table or multi-digit product recovery can check)
+          { id: "table", op: "read", competency: MED, inputs: ["the table"], value: xs.map((x, i) => `${x}: ${fs[i]}`).join(", ") },
+          ...xs.map((x, i) => op2(`fx${i + 1}`, "multiply", MED, x, fs[i], fx[i])),
           { id: "products", op: "multiply", competency: MED, inputs: xs.map((x, i) => `${x} × ${fs[i]}`), value: fx.join(", ") },
           { id: "sum-fx", op: "add", competency: ADD, inputs: fx, value: sum(fx) },
+          // arith-ops@1: the frequencies added one at a time (a running count), so each addition is a step of its own
+          ...fs.slice(1).map((f, i) => op2(`count${i + 1}`, "add", ADD, sum(fs.slice(0, i + 1)), f, sum(fs.slice(0, i + 2)))),
           { id: "sum-f", op: "add", competency: ADD, inputs: fs, value: sum(fs) },
           { id: "mean", op: "divide", competency: AVG, inputs: [sum(fx), sum(fs)], value: sum(fx) / sum(fs) },
         ],
@@ -2029,10 +2049,10 @@ export const B11: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "products": ["Each value appears as many times as its frequency, so value × frequency gives the total for that value."], "sum-fx": ["Adding these gives the total of all the values."], "sum-f": ["Adding the frequencies counts how many values there are."], "mean": ["The mean shares the total equally, so it is the total divided by how many values."] };
+      const w: Record<string, string[]> = { "count#": ["Add the frequencies one at a time to count how many values there are altogether."], "table": ["Read each value and how often it occurs (its frequency) from the table before working with them."], "fx#": ["A value that occurs f times adds f lots of itself to the total, so multiply the value by its frequency."], "products": ["Each value appears as many times as its frequency, so value × frequency gives the total for that value."], "sum-fx": ["Adding these gives the total of all the values."], "sum-f": ["Adding the frequencies counts how many values there are."], "mean": ["The mean shares the total equally, so it is the total divided by how many values."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "products" ? `Multiply each value by its frequency: ${s.inputs.join(", ")} = ${s.value}` : s.id === "sum-fx" ? `Total of all values: ${s.value}` : s.id === "sum-f" ? `Number of values: ${s.inputs.join(" + ")} = ${s.value}` : `Mean = ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (/^count\d+$/.test(s.id) ? `Counting the values: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "table" ? `Each value with its frequency: ${s.value}` : /^fx\d+$/.test(s.id) ? `Value × frequency: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "products" ? `Multiply each value by its frequency: ${s.inputs.join(", ")} = ${s.value}` : s.id === "sum-fx" ? `Total of all values: ${s.value}` : s.id === "sum-f" ? `Number of values: ${s.inputs.join(" + ")} = ${s.value}` : `Mean = ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`),
     figure: ([s]) => {
       const { C, xs, fs } = fmeanData(s);
       return { type: "table", head: [C.x, C.f], rows: xs.map((x, i) => [x, fs[i]]) };

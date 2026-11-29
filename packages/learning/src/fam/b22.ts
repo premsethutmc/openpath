@@ -16,6 +16,7 @@
  */
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { b1Object } from "../typed-contract.ts";
+import { arithmeticTag, IA, IM } from "../step-check";
 import { EXP, MT, factSlip, fmt, gcd, near, neg, show, sup } from "../family-kit";
 
 const DR = "MATH.number.division-remainders";
@@ -54,6 +55,16 @@ const hsh = (p: number[], salt = 0) => {
   return (h ^ (h >>> 13)) >>> 0;
 };
 const st = (id: string, op: string, competency: string, inputs: (number | string)[], value: Value): Step => ({ id, op, competency, inputs, value });
+/**
+ * arith-ops@1: one operation as its own step, two numbers in and one number out, so recovery can see it. A whole-number
+ * fact is tagged with its arithmetic skill (a times-table fact, multi-digit multiplication, long division: operationTagged
+ * moves it between these by its numbers); anything else (decimals, signed numbers) stays a step of `own`.
+ */
+const op2 = (id: string, op: "multiply" | "divide" | "add" | "subtract", own: string, a: number, b: number, v: number): Step => {
+  const s = st(id, op, own, [a, b], v);
+  const t = arithmeticTag(s);
+  return t && t !== IM && t !== IA ? { ...s, competency: t } : s;
+};
 const inBox = (p: number[], d: [number, number][]) => p.length === d.length && p.every((v, i) => Number.isInteger(v) && v >= d[i][0] && v <= d[i][1]);
 const gate = (d: [number, number][], keep: (p: number[]) => boolean, why: string) => (p: number[]) => (inBox(p, d) && keep(p) ? null : why);
 const lv = (x: number, a: number, b: number): 1 | 2 | 3 => (x <= a ? 1 : x <= b ? 2 : 3);
@@ -2145,7 +2156,8 @@ const P3: Def[] = [
       // the product of the extremes equals the product of the means
       const other = pos === 0 ? t[1] * t[2] : pos === 3 ? t[1] * t[2] : t[0] * t[3];
       const by = pos === 0 ? t[3] : pos === 3 ? t[0] : pos === 1 ? t[2] : t[1];
-      return { steps: [st("product", "multiply", PROP, known, other), st("divide", "divide", PROP, [other, by], t[pos])], answer: t[pos] };
+      const pair = pos === 0 || pos === 3 ? [t[1], t[2]] : [t[0], t[3]];
+      return { steps: [op2("pair", "multiply", PROP, pair[0], pair[1], other), st("product", "multiply", PROP, known, other), st("divide", "divide", PROP, [other, by], t[pos])], answer: t[pos] };
     },
     // independent: put the answer back and compare the cross-products by repeated addition
     validate: (p, v) => {
@@ -2167,10 +2179,11 @@ const P3: Def[] = [
     variants: () => [],
     stepWhy: (s) =>
       ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+        "pair": ["The pair with no missing number is complete, so multiply its two numbers."],
         "product": ["In a proportion the product of the extremes equals the product of the means. Multiplying the known pair gives that product."],
         "divide": ["The missing number times its partner must give the same product, so divide."],
       }),
-    explain: (s) => (s.id === "product" ? `Extremes × means: the known pair multiplies to ${s.value}` : `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "pair" ? `The complete pair: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "product" ? `Extremes × means: the known pair multiplies to ${s.value}` : `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`),
     domain: D_PMISS,
     keep: K_PMISS,
     cap: 400,
@@ -2353,7 +2366,10 @@ const P3: Def[] = [
       const f = p.slice(1);
       const N = f.reduce((s, x) => s + x, 0);
       const cum = f.map((_, i) => f.slice(0, i + 1).reduce((s, x) => s + x, 0));
-      return { steps: [st("n", "add", ADD, f, N), st("cumulative", "add", MED, cum, cum[cum.length - 1]), st("middle", "evaluate", MED, N % 2 ? [(N + 1) / 2] : [N / 2, N / 2 + 1], fmedAns(p))], answer: fmedAns(p) };
+      // arith-ops@1: the running totals one addition at a time
+      // and the middle position worked out (halving written as × 0.5): (N + 1) ÷ 2 for an odd count, N ÷ 2 and the one after it for an even count
+      const mid = N % 2 ? [op2("plus-one", "add", MED, N, 1, N + 1), op2("half", "multiply", MED, N + 1, 0.5, (N + 1) / 2)] : [op2("half", "multiply", MED, N, 0.5, N / 2), op2("next", "add", MED, N / 2, 1, N / 2 + 1)];
+      return { steps: [st("n", "add", ADD, f, N), ...f.slice(1).map((x, i) => op2(`running${i + 1}`, "add", ADD, cum[i], x, cum[i + 1])), st("cumulative", "add", MED, cum, cum[cum.length - 1]), ...mid, st("middle", "evaluate", MED, N % 2 ? [(N + 1) / 2] : [N / 2, N / 2 + 1], fmedAns(p))], answer: fmedAns(p) };
     },
     // independent: write the list out in full and take its middle entry
     validate: (p, v) => {
@@ -2374,12 +2390,16 @@ const P3: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "")] ?? null)({
+        "plus-one": ["With an odd number of values the middle one is value number (N + 1) ÷ 2, so add 1 first."],
+        "half": ["Halve to find the middle position in the ordered list."],
+        "next": ["With an even number of values there are two middle ones: this position and the next."],
+        "running": ["Add the frequencies row by row: each running total says how many values there are up to that row."],
         "n": ["The median is the middle value, so first count how many values there are."],
         "cumulative": ["Running totals show which row each position in the ordered list falls in."],
         "middle": ["Find the middle position, or the two middle positions for an even count, and read the value in that row."],
       }),
-    explain: (s) => (s.id === "n" ? `There are ${s.inputs.join(" + ")} = ${s.value} values in all` : s.id === "cumulative" ? `Running totals: ${s.inputs.join(", ")}` : (s.inputs.length === 2 ? `The number of values is even, so the median is halfway between value number ${s.inputs[0]} and value number ${s.inputs[1]}; both fall in the row of ${s.value}, so the median is ${s.value}` : `The number of values is odd, so the middle is value number ${s.inputs[0]}; it falls in the row of ${s.value}`)),
+    explain: (s) => (s.id === "plus-one" || s.id === "next" ? `${s.inputs[0]} + 1 = ${s.value}` : s.id === "half" ? `Half of ${s.inputs[0]} is ${s.value}` : /^running\d+$/.test(s.id) ? `Running total: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "n" ? `There are ${s.inputs.join(" + ")} = ${s.value} values in all` : s.id === "cumulative" ? `Running totals: ${s.inputs.join(", ")}` : (s.inputs.length === 2 ? `The number of values is even, so the median is halfway between value number ${s.inputs[0]} and value number ${s.inputs[1]}; both fall in the row of ${s.value}, so the median is ${s.value}` : `The number of values is odd, so the middle is value number ${s.inputs[0]}; it falls in the row of ${s.value}`)),
     domain: D_FMED,
     keep: K_FMED,
     cap: 420,

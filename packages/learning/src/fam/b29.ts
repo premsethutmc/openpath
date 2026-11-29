@@ -8,6 +8,7 @@
  */
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { near } from "../family-kit";
+import { arithmeticTag, IA, IM } from "../step-check";
 
 const GST = "MATH.number.gst";
 const RD = "MATH.number.recurring-deposit";
@@ -19,6 +20,16 @@ const none = () => null;
 const NAMES = ["Anu", "Ravi", "Meena", "Arjun", "Kavya", "Imran", "Divya", "Selvi", "Karthik", "Priya"];
 const name = (k: number) => NAMES[((k % NAMES.length) + NAMES.length) % NAMES.length];
 const st = (id: string, op: string, competency: string, inputs: (number | string)[], value: Value): Step => ({ id, op, competency, inputs, value });
+/**
+ * arith-ops@1: one operation as its own step, two numbers in and one number out, so recovery can see it. A whole-number
+ * fact is tagged with its arithmetic skill (a times-table fact, multi-digit multiplication, long division: operationTagged
+ * moves it between these by its numbers); anything else (decimals, signed numbers) stays a step of `own`.
+ */
+const op2 = (id: string, op: "multiply" | "divide" | "add" | "subtract", own: string, a: number, b: number, v: number): Step => {
+  const s = st(id, op, own, [a, b], v);
+  const t = arithmeticTag(s);
+  return t && t !== IM && t !== IA ? { ...s, competency: t } : s;
+};
 const money = (x: number) => (Number.isInteger(x) ? String(x) : (Math.round(x * 100) / 100).toFixed(2));
 const keepBugs = (list: Bug[], right: number) => list.filter((b) => b.predict !== null && typeof b.predict === "number" && Number.isFinite(b.predict) && b.predict > 0 && !near(b.predict, right));
 
@@ -49,13 +60,14 @@ const gst: Def = {
     const R = RATE[r];
     if (m === 2) {
       const A = (100 * L * (100 + R)) / 100;
-      return { steps: [st("total-percent", "add", GST, [100, R], 100 + R), st("unitary", "divide", GST, [A, 100 + R, 100], 100 * L)], answer: 100 * L };
+      // arith-ops@1: 1% of the price (amount paid ÷ (100 + rate)), then 100% (× 100), each its own step
+      return { steps: [st("plan", "plan", GST, ["the amount paid"], "work backwards"), st("total-percent", "add", GST, [100, R], 100 + R), op2("one-percent", "divide", GST, A, 100 + R, L), op2("hundred-percent", "multiply", GST, L, 100, 100 * L), st("unitary", "divide", GST, [A, 100 + R], 100 * L)], answer: 100 * L };
     }
     const S = gstSale([L, d]);
     const tax = (S * R) / 100;
     const steps: Step[] = [];
     if (DISC[d]) steps.push(st("discount", "percentage", PL, [100 * L, DISC[d]], S));
-    steps.push(st("tax", "percentage", GST, [S, R], tax));
+    steps.push(op2("rate-times-price", "multiply", GST, S, R, S * R), op2("per-hundred", "divide", GST, S * R, 100, tax), st("tax", "percentage", GST, [S, R], tax));
     if (m === 1) {
       steps.push(st("half", "halve", GST, [tax], tax / 2));
       return { steps, answer: tax / 2 };
@@ -96,11 +108,21 @@ const gst: Def = {
   },
   variants: () => [],
   stepWhy: (s) => {
-    const w: Record<string, string[]> = { "tax": ["GST is a percentage of the price before tax."], "pay": ["The buyer pays the price plus the tax."], "half": ["Inside a state, GST is shared equally between the centre (CGST) and the state (SGST)."], "total-percent": ["The price before GST is 100%, so the amount paid is 100% plus the GST rate."], "unitary": ["The amount paid is a known percentage of the price, so we find 1% and then 100%."], "discount": ["The discount is taken off first, and GST is charged on the price after discount."] };
+    const w: Record<string, string[]> = { "tax": ["GST is a percentage of the price before tax."], "pay": ["The buyer pays the price plus the tax."], "half": ["Inside a state, GST is shared equally between the centre (CGST) and the state (SGST)."], "total-percent": ["The price before GST is 100%, so the amount paid is 100% plus the GST rate."], "unitary": ["The amount paid is a known percentage of the price, so we find 1% and then 100%."], "plan": ["The amount paid already includes the GST, so the price before GST is found by working backwards from it."], "one-percent": ["The amount paid is (100 + rate)% of the price, so dividing by that number gives 1% of the price."], "hundred-percent": ["The price before GST is 100%, so multiply 1% by 100."], "rate-times-price": ["A percentage of a price is the price × the rate ÷ 100; multiply the price by the rate first."], "per-hundred": ["Per cent means out of 100, so divide the product by 100."], "discount": ["The discount is taken off first, and GST is charged on the price after discount."] };
     return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
   },
   explain: (s) =>
-    s.id === "discount"
+    s.id === "plan"
+      ? "Work backwards from the amount paid: find one per cent of the price before GST, then the whole price"
+      : s.id === "one-percent"
+      ? `1% of the price: ₹${s.inputs[0]} ÷ ${s.inputs[1]} = ₹${money(s.value as number)}`
+      : s.id === "hundred-percent"
+        ? `100% of the price: ₹${money(s.inputs[0] as number)} × 100 = ₹${money(s.value as number)}`
+        : s.id === "rate-times-price"
+          ? `Price × rate: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`
+          : s.id === "per-hundred"
+            ? `÷ 100: ${s.inputs[0]} ÷ 100 = ${money(s.value as number)}`
+          : s.id === "discount"
       ? `Price after a ${s.inputs[1]}% discount: ₹${s.inputs[0]} − ${s.inputs[1]}% of ₹${s.inputs[0]} = ₹${money(s.value as number)}`
       : s.id === "tax"
         ? `GST = ${s.inputs[1]}% of ₹${money(s.inputs[0] as number)} = ₹${money(s.value as number)}`
@@ -147,7 +169,8 @@ const rd: Def = {
   solve: ([P, n, r, m]) => {
     const N = MONTHS[n], I = rdInterest([P, n, r]);
     const steps: Step[] = [st("months", "sum", RD, [N], (N * (N + 1)) / 2), st("interest", "multiply", RD, [100 * P, (N * (N + 1)) / 2, r], I)];
-    if (m) steps.push(st("maturity", "add", RD, [100 * P * N, I], 100 * P * N + I));
+    // arith-ops@1: the money deposited (monthly deposit × number of months) as its own step
+    if (m) steps.push(op2("deposited", "multiply", RD, 100 * P, N, 100 * P * N), st("maturity", "add", RD, [100 * P * N, I], 100 * P * N + I));
     return { steps, answer: m ? 100 * P * N + I : I };
   },
   // independent: add up the interest month by month on the balance standing in the account
@@ -186,7 +209,7 @@ const rd: Def = {
   },
   variants: () => [],
   stepWhy: (s) => {
-    const w: Record<string, string[]> = { "months": ["Each monthly deposit earns interest only for the months it stays in the account, so we add up those months."], "interest": ["Interest is principal × rate × time, with the time in years, so months are divided by 12."], "maturity": ["At the end you get back all you put in plus the interest."] };
+    const w: Record<string, string[]> = { "months": ["Each monthly deposit earns interest only for the months it stays in the account, so we add up those months."], "interest": ["Interest is principal × rate × time, with the time in years, so months are divided by 12."], "deposited": ["You put in the same amount every month, so the money deposited is the monthly amount × the number of months."], "maturity": ["At the end you get back all you put in plus the interest."] };
     return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
   },
   explain: (s) =>
@@ -194,7 +217,9 @@ const rd: Def = {
       ? `Money is in the account for ${s.inputs[0]} + ${Number(s.inputs[0]) - 1} + … + 1 = ${s.inputs[0]} × ${Number(s.inputs[0]) + 1} ÷ 2 = ${s.value} month-deposits`
       : s.id === "interest"
         ? `Interest = ₹${s.inputs[0]} × ${s.inputs[1]} × ${s.inputs[2]}/100 × 1/12 = ₹${money(s.value as number)}`
-        : `Maturity value = ₹${s.inputs[0]} deposited + ₹${money(s.inputs[1] as number)} interest = ₹${money(s.value as number)}`,
+        : s.id === "deposited"
+          ? `Money deposited: ₹${s.inputs[0]} × ${s.inputs[1]} months = ₹${s.value}`
+          : `Maturity value = ₹${s.inputs[0]} deposited + ₹${money(s.inputs[1] as number)} interest = ₹${money(s.value as number)}`,
   domain: [[1, 20], [0, MONTHS.length - 1], [4, 10], [0, 1]],
   cap: 400,
   difficulty: ([, n, , m]) => (n <= 1 ? 1 : m ? 3 : 2),
@@ -314,6 +339,16 @@ const WIDTH = [5, 10, 20];
 // frequency, 1 Q1, 2 the median, 3 Q3, 4 the interquartile range (each by linear reading along the less-than ogive)
 const freqs = (seed: number) => [0, 1, 2, 3, 4].map((i) => 2 + ((seed * (i + 3) * 7 + i * i * 5) % 11));
 const classes = ([w, s]: number[]) => [0, 1, 2, 3, 4].map((i) => [(s + i) * WIDTH[w], (s + i + 1) * WIDTH[w]]);
+/** arith-ops@1 (aqogive): the label and why of each operation step, by kind (q1-pos → pos, running3 → running). */
+const ogOp = (id: string) => id.replace(/^q\d-/, "").replace(/\d+$/, "");
+const OGIVE_OPS: Record<string, [label: string, why: string]> = {
+  running: ["Cumulative frequency", "Add each class's frequency to the running total: that is how many students scored below the class's upper limit."],
+  pos: ["The position (n × ¼, ½ or ¾)", "Q1 is a quarter of the way through the n values, the median half-way and Q3 three quarters of the way."],
+  into: ["How far into its class", "Take away the cumulative frequency before the class: that many of the class's values come before the position."],
+  width: ["Times the class width", "Along the straight line the marks go up evenly through the class, so multiply by the class width."],
+  share: ["Divided by the class frequency", "Divide by the number of students in the class to get how many marks into the class the position is."],
+  add: ["Added to the start of the class", "The class starts at its lower limit, so add the marks into the class to it."],
+};
 function quartile(p: number[], q: number) {
   const f = freqs(p[2]), c = classes(p), n = f.reduce((a, b) => a + b, 0), pos = (q * n) / 4;
   let cf = 0;
@@ -351,9 +386,14 @@ const ogive: Def = {
     const m = p[3], f = freqs(p[2]), c = classes(p);
     const n = f.reduce((a, b) => a + b, 0);
     if (m === 0) return { steps: [st("cumulate", "add", OG, f.slice(0, 3), f[0] + f[1] + f[2])], answer: f[0] + f[1] + f[2] };
-    const steps: Step[] = [st("total", "add", OG, f, n)];
+    // arith-ops@1: the total, then the running totals (the cumulative frequencies) one addition at a time
+    const steps: Step[] = [st("total", "add", OG, f, n), ...f.slice(1).map((x, i) => op2(`running${i + 1}`, "add", OG, f.slice(0, i + 1).reduce((a, b) => a + b, 0), x, f.slice(0, i + 2).reduce((a, b) => a + b, 0)))];
     const read = (q: number) => {
       const r = quartile(p, q);
+      // arith-ops@1: the position (a quarter, half or three quarters of n), how far into the class it lies, that share of the
+      // class width, and the start of the class added on: each its own step before the method's reading
+      const h = c[r.i][1] - c[r.i][0], into = r.pos - r.cf;
+      steps.push(op2(`q${q}-pos`, "multiply", OG, n, q / 4, r.pos), op2(`q${q}-into`, "subtract", OG, r.pos, r.cf, into), op2(`q${q}-width`, "multiply", OG, into, h, into * h), op2(`q${q}-share`, "divide", OG, into * h, f[r.i], (into * h) / f[r.i]), op2(`q${q}-add`, "add", OG, c[r.i][0], (into * h) / f[r.i], r.value));
       steps.push(st(`q${q}`, "interpolate", OG, [r.pos, c[r.i][0], r.cf, f[r.i], c[r.i][1] - c[r.i][0]], r.value));
       return r.value;
     };
@@ -403,10 +443,12 @@ const ogive: Def = {
   variants: () => [],
   stepWhy: (s) => {
     const w: Record<string, string[]> = { "cumulate": ["A cumulative frequency counts all the values below a limit, so we add the classes below it."], "total": ["The total frequency is needed to find the quartile positions."], "q1": ["The lower quartile is a quarter of the way through the data; we assume values are spread evenly in its class."], "q2": ["The median is half-way through the data; we assume values are spread evenly in its class."], "q3": ["The upper quartile is three quarters of the way through the data; we assume values are spread evenly in its class."], "iqr": ["The interquartile range is the spread of the middle half of the data: upper quartile minus lower quartile."] };
-    return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+    return OGIVE_OPS[ogOp(s.id)]?.slice(1) ?? w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
   },
   explain: (s) =>
-    s.id === "cumulate"
+    OGIVE_OPS[ogOp(s.id)]
+      ? `${OGIVE_OPS[ogOp(s.id)][0]}: ${money(s.inputs[0] as number)} ${s.op === "add" ? "+" : s.op === "subtract" ? "−" : s.op === "divide" ? "÷" : "×"} ${money(s.inputs[1] as number)} = ${money(s.value as number)}`
+      : s.id === "cumulate"
       ? `Add the frequencies of the classes below the limit: ${s.inputs.join(" + ")} = ${s.value}`
       : s.id === "total"
         ? `Total frequency n = ${s.inputs.join(" + ")} = ${s.value}`

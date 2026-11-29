@@ -7,6 +7,7 @@
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { gcd, near, par, fmt, simpson } from "../family-kit";
 import { evaluate, parse } from "../answer-types";
+import { arithmeticTag, IA, IM } from "../step-check";
 
 const none = () => null;
 /** "a" or "an" before a number as it is read ("an 8 m", "an 11 cm", "an 18%", "a 7 m"). */
@@ -111,12 +112,23 @@ const hash = (t: string) => {
 };
 const B = (id: string, kind: Bug["kind"], competency: string, says: string, predict: Value | null, probe?: string): Bug => ({ id, kind, competency, says, predict, ...(probe ? { probe } : {}) });
 const step = (id: string, op: string, competency: string, inputs: (number | string)[], value: Value): Step => ({ id, op, competency, inputs, value });
+/**
+ * arith-ops@1: one operation as its own step, two numbers in and one number out, so recovery can see it. A whole-number
+ * fact is tagged with its arithmetic skill (a times-table fact, multi-digit multiplication, long division: operationTagged
+ * moves it between these by its numbers); anything else (decimals, signed numbers) stays a step of `own`.
+ */
+const op2 = (id: string, op: "multiply" | "divide" | "add" | "subtract", own: string, a: number, b: number, v: number): Step => {
+  const s = step(id, op, own, [a, b], v);
+  const t = arithmeticTag(s);
+  return t && t !== IM && t !== IA ? { ...s, competency: t } : s;
+};
 const vs = (v: Value) => (typeof v === "number" ? (Number.isInteger(v) ? String(v).replace(/^-/, "−") : fmt(v)) : String(v));
 /** A learner-facing sentence for an arithmetic step, with an optional label per step id. */
 const say = (labels: Record<string, string> = {}) => (s: Step) => {
   const i = s.inputs.map((x) => (typeof x === "number" ? par(x) : x));
   const body =
-    s.op === "multiply" ? `${i.join(" × ")} = ${vs(s.value)}`
+    s.op === "multiply" && s.inputs.length === 2 && s.inputs[1] === 0.5 ? `half of ${i[0]} = ${vs(s.value)}`
+    : s.op === "multiply" ? `${i.join(" × ")} = ${vs(s.value)}`
     : s.op === "add" ? `${i.join(" + ")} = ${vs(s.value)}`
     : s.op === "subtract" ? `${i.join(" − ")} = ${vs(s.value)}`
     : s.op === "divide" ? `${i[0]} ÷ ${i[1]} = ${vs(s.value)}`
@@ -129,6 +141,44 @@ const PI314: R = [157, 50];
 const piText = (pm: number) => (pm === 0 ? "22/7" : "3.14");
 const piOf = (pm: number) => (pm === 0 ? PI7 : PI314);
 
+const turnStep = (own: string) => step("turn", "recall", own, ["a full turn"], 360);
+/**
+ * arith-ops@1: th/360 of a whole, worked as a product and a quotient (× th, then ÷ 360), so the multi-digit multiplication
+ * and the division are steps recovery can see. The quotient is shown only when it is a whole number or a terminating
+ * decimal (otherwise the fraction stays in the method's own step).
+ */
+function shareSteps(prefix: string, whole: number, th: number, own: string): Step[] {
+  const out: Step[] = [op2(`${prefix}-times`, "multiply", own, whole, th, whole * th)];
+  if (!dec(q(whole * th, 360)).includes("/")) out.push(op2(`${prefix}-share`, "divide", own, whole * th, 360, (whole * th) / 360));
+  return out;
+}
+/** arith-ops@1: why and how each of these operation steps reads, by step id (…-times and …-share by their ending). */
+const ARC_OPS: Record<string, [why: string, say: (s: Step) => string]> = {
+  "turn": ["The angle at the centre is compared with a full turn: 360° takes you all the way round the circle.", () => "A full turn is 360°"],
+  "-times": ["The sector is angle/360 of the whole circle. Multiply the whole by the angle first.", (s) => `The whole times the angle: ${s.inputs[0]} × ${s.inputs[1]} = ${vs(s.value)}`],
+  "-share": ["Then divide by 360, because 360° is the full turn: the sector is that share of the whole.", (s) => `Divided by 360°: ${s.inputs[0]} ÷ 360 = ${vs(s.value)}`],
+};
+/**
+ * arith-ops@1: a product of fractions (n1/d1) × (n2/d2) worked as its whole-number operations: the tops multiplied, the
+ * bottoms multiplied (a factor of 1 is copying and is not a step), then both divided by their HCF to simplify, so a slip
+ * in a times-table fact or in the division shows as its own step.
+ */
+function fracSteps(own: string, n1: number, n2: number, d1: number, d2: number): Step[] {
+  const t = n1 * n2, b = d1 * d2, g = gcd(t, b);
+  return [
+    ...(n1 > 1 && n2 > 1 ? [op2("tops", "multiply", own, n1, n2, t)] : []),
+    ...(d1 > 1 && d2 > 1 ? [op2("bottoms", "multiply", own, d1, d2, b)] : []),
+    ...(g > 1 ? [step("hcf", "hcf", own, [t, b], g), op2("simplify-top", "divide", own, t, g, t / g), op2("simplify-bottom", "divide", own, b, g, b / g)] : []),
+  ];
+}
+const FRAC_OPS: Record<string, [why: string, say: (s: Step) => string]> = {
+  "tops": ["Multiplying fractions: the tops (numerators) multiply together to give the new top.", (s) => `Tops: ${s.inputs[0]} × ${s.inputs[1]} = ${vs(s.value)}`],
+  "bottoms": ["The bottoms (denominators) multiply together to give the new bottom.", (s) => `Bottoms: ${s.inputs[0]} × ${s.inputs[1]} = ${vs(s.value)}`],
+  "hcf": ["The top and the bottom share a factor, so the fraction can be simplified. The HCF is the largest number that divides both.", (s) => `The HCF of ${s.inputs[0]} and ${s.inputs[1]} is ${vs(s.value)}`],
+  "simplify-top": ["To write the fraction in its simplest form, divide the top and the bottom by the same number, their HCF.", (s) => `Simplify the top: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${vs(s.value)}`],
+  "simplify-bottom": ["The bottom is divided by the same number as the top, so the fraction keeps its value.", (s) => `Simplify the bottom: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${vs(s.value)}`],
+};
+const arcOp = (id: string) => ARC_OPS[id] ?? (id.endsWith("-times") ? ARC_OPS["-times"] : id.endsWith("-share") ? ARC_OPS["-share"] : undefined);
 const PNAME: Record<number, string> = { 3: "triangle", 4: "quadrilateral", 5: "pentagon", 6: "hexagon", 7: "heptagon", 8: "octagon", 9: "nonagon", 10: "decagon" };
 const pname = (n: number) => PNAME[n] ?? `${n}-sided polygon`;
 const ADJ: Record<number, string> = { 3: "triangular", 4: "square", 5: "pentagonal", 6: "hexagonal", 7: "heptagonal", 8: "octagonal", 9: "nonagonal", 10: "decagonal", 11: "11-sided", 12: "12-sided" };
@@ -635,7 +685,7 @@ export const B09: Def[] = [
       const n = RATIOS[i];
       const cm = d * n;
       const out = n <= 1000 ? D(cm, 100) : D(cm, 100000);
-      return { steps: [step("real-cm", "multiply", SCALE, [d, n], cm), step("convert", "divide", UNIT, [cm, n <= 1000 ? 100 : 100000], out)], answer: out };
+      return { steps: [step("real-cm", "multiply", SCALE, [d, n], cm), step("convert", "divide", UNIT, [cm, n <= 1000 ? 100 : 100000], Number(out))], answer: out };
     },
     // independent: shrink the answer back to the drawing (to cm, then divide by n) and compare with the given length
     validate: ([i, d], v) => {
@@ -1064,10 +1114,10 @@ export const B09: Def[] = [
       const th = ANGLES[t];
       const arc = qm(q(th, 360), qm(PI7, [2 * r, 1]));
       const area = qm(q(th, 360), qm(PI7, [r * r, 1]));
-      if (a === 0) return { steps: [step("circle", "multiply", CIRC, [2, "22/7", r], 44 * k), step("arc", "multiply", CIRC, [`${th}/360`, 44 * k], dec(arc))], answer: dec(arc) };
-      if (a === 1) return { steps: [step("circle-area", "multiply", CIRC, ["22/7", r, r], 154 * k * k), step("area", "multiply", CIRC, [`${th}/360`, 154 * k * k], dec(area))], answer: dec(area) };
+      if (a === 0) return { steps: [step("circle", "multiply", CIRC, [2, "22/7", r], 44 * k), turnStep(CIRC), ...shareSteps("arc", 44 * k, th, CIRC), step("arc", "multiply", CIRC, [`${th}/360`, 44 * k], dec(arc))], answer: dec(arc) };
+      if (a === 1) return { steps: [step("circle-area", "multiply", CIRC, ["22/7", r, r], 154 * k * k), turnStep(CIRC), ...shareSteps("area", 154 * k * k, th, CIRC), step("area", "multiply", CIRC, [`${th}/360`, 154 * k * k], dec(area))], answer: dec(area) };
       const per = qa(arc, [2 * r, 1]);
-      return { steps: [step("circle", "multiply", CIRC, [2, "22/7", r], 44 * k), step("arc", "multiply", CIRC, [`${th}/360`, 44 * k], dec(arc)), step("perimeter", "add", CIRC, [dec(arc), r, r], dec(per))], answer: dec(per) };
+      return { steps: [step("circle", "multiply", CIRC, [2, "22/7", r], 44 * k), turnStep(CIRC), ...shareSteps("arc", 44 * k, th, CIRC), step("arc", "multiply", CIRC, [`${th}/360`, 44 * k], dec(arc)), step("perimeter", "add", CIRC, [dec(arc), r, r], dec(per))], answer: dec(per) };
     },
     // independent: arc ÷ whole circumference must equal angle ÷ 360; the area is ½ × arc × radius (a thin triangle-like slice)
     validate: ([k, t, a], v) => {
@@ -1098,9 +1148,9 @@ export const B09: Def[] = [
     variants: () => [],
     stepWhy: (s) => {
       const w: Record<string, string[]> = { "circle": ["An arc is part of the whole circumference, so we find the whole first."], "arc": ["The angle at the centre out of 360° tells what fraction of the circle the sector is."], "circle-area": ["A sector is part of the whole circle, so we find the whole area first."], "area": ["The angle at the centre out of 360° tells what fraction of the circle's area the sector has."], "perimeter": ["The edge of a sector is the curved arc plus the two straight radii."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+      return (arcOp(s.id) ? [arcOp(s.id)![0]] : null) ?? w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "circle" ? `Whole circumference: 2 × 22/7 × ${s.inputs[2]} = ${s.value} cm` : s.id === "arc" ? `Arc: ${s.inputs[0]} of ${s.inputs[1]} = ${s.value} cm` : s.id === "circle-area" ? `Whole circle: 22/7 × ${s.inputs[1]} × ${s.inputs[2]} = ${s.value} cm²` : s.id === "area" ? `Sector: ${s.inputs[0]} of ${s.inputs[1]} = ${s.value} cm²` : `Perimeter: arc + 2 radii = ${s.inputs.join(" + ")} = ${s.value} cm`),
+    explain: (s) => (arcOp(s.id) ? arcOp(s.id)![1](s) : s.id === "circle" ? `Whole circumference: 2 × 22/7 × ${s.inputs[2]} = ${s.value} cm` : s.id === "arc" ? `Arc: ${s.inputs[0]} of ${s.inputs[1]} = ${s.value} cm` : s.id === "circle-area" ? `Whole circle: 22/7 × ${s.inputs[1]} × ${s.inputs[2]} = ${s.value} cm²` : s.id === "area" ? `Sector: ${s.inputs[0]} of ${s.inputs[1]} = ${s.value} cm²` : `Perimeter: arc + 2 radii = ${s.inputs.join(" + ")} = ${s.value} cm`),
     domain: [[1, 6], [0, ANGLES.length - 1], [0, 2]],
     difficulty: ([k, t]) => ([90, 180].includes(ANGLES[t]) ? 1 : 360 % ANGLES[t] === 0 ? 2 : 3),
     // level@1: Grade 7 meets semicircles and quarter circles; a sector with any other angle is Grade 8 work
@@ -1132,7 +1182,7 @@ export const B09: Def[] = [
     solve: ([r, w]) => {
       const R = r + w;
       const ans = qm(PI314, [R * R - r * r, 1]);
-      return { steps: [step("outer", "add", CIRC, [r, w], R), step("squares", "subtract", "MATH.number.exponents", [R * R, r * r], R * R - r * r), step("area", "multiply", CIRC, ["3.14", R * R - r * r], dec(ans))], answer: dec(ans) };
+      return { steps: [step("outer", "add", CIRC, [r, w], R), op2("outer-square", "multiply", CIRC, R, R, R * R), op2("inner-square", "multiply", CIRC, r, r, r * r), step("squares", "subtract", "MATH.number.exponents", [R * R, r * r], R * R - r * r), step("area", "multiply", CIRC, ["3.14", R * R - r * r], dec(ans))], answer: dec(ans) };
     },
     // independent: the ring's area as π × width × (outer radius + inner radius) (difference of two squares)
     validate: ([r, w], v) => is(v, qm(PI314, [w * (2 * r + w), 1])),
@@ -1143,10 +1193,10 @@ export const B09: Def[] = [
     distractors: ([r, w]) => [dec(qm(PI314, [2 * r * w, 1])), dec(qm(PI314, [r * r, 1])), dec(qm(PI314, [(r + w) * (r + w) + r * r, 1]))],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "outer": ["The path goes all round the outside, so the outer radius is the inner radius plus the path's width."], "squares": ["The path is the big circle with the small circle taken away. Both areas have π, so we can take away the squares first."], "area": ["The path's area is π times the difference of the squares of the radii."] };
+      const w: Record<string, string[]> = { "outer": ["The path goes all round the outside, so the outer radius is the inner radius plus the path's width."], "squares": ["The path is the big circle with the small circle taken away. Both areas have π, so we can take away the squares first."], "outer-square": ["The big circle's area is π × R², so square the outer radius: multiply it by itself."], "inner-square": ["The garden's area is π × r², so square the inner radius too."], "area": ["The path's area is π times the difference of the squares of the radii."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ outer: "Outer radius", squares: "R² − r²", area: "Path area" }),
+    explain: say({ outer: "Outer radius", "outer-square": "R²", "inner-square": "r²", squares: "R² − r²", area: "Path area" }),
     domain: [[2, 20], [1, 6]],
     difficulty: ([r, w]) => (r <= 10 && w <= 2 ? 1 : r <= 15 ? 2 : 3),
     word: ([r, w]) => `${name(r)}'s village has a round pond of radius ${r} m with ${aN(w)} m wide stone walkway all round it. Taking π = 3.14, how much ground does the walkway cover, in m²?`,
@@ -1233,7 +1283,7 @@ export const B09: Def[] = [
     solve: ([p, d, m]) =>
       m === 0
         ? { steps: [step("product", "multiply", PARA, [p, d], p * d), step("half", "half", PARA, [p * d], D(p * d, 2))], answer: D(p * d, 2) }
-        : { steps: [step("double", "multiply", PARA, [2, D(p * d, 2)], p * d), step("diagonal", "divide", PARA, [p * d, p], d)], answer: String(d) },
+        : { steps: [step("double", "multiply", PARA, [2, (p * d) / 2], p * d), step("diagonal", "divide", PARA, [p * d, p], d)], answer: String(d) },
     // independent: shoelace formula on the four corners (±p/2, 0) and (0, ±d/2)
     validate: ([p, d, m], v) => {
       if (m === 0) return is(v, q(Math.round(2 * shoelace([[p / 2, 0], [0, d / 2], [-p / 2, 0], [0, -d / 2]])), 2));
@@ -1364,7 +1414,7 @@ export const B09: Def[] = [
     solve: ([k, h]) => {
       const r = q(7 * k, 2);
       const base = qm(PI7, qm(r, r));
-      return { steps: [step("base", "multiply", CIRC, ["22/7", dec(r), dec(r)], dec(base)), step("volume", "multiply", CYL, [dec(base), h], dec(qm(base, [h, 1])))], answer: dec(qm(base, [h, 1])) };
+      return { steps: [step("base", "multiply", CIRC, ["22/7", dec(r), dec(r)], dec(base)), step("volume", "multiply", CYL, [Number(dec(base)), h], Number(dec(qm(base, [h, 1]))))], answer: dec(qm(base, [h, 1])) };
     },
     // independent: base area as ½ × circumference × radius (the circle unrolled into slices), times the height
     validate: ([k, h], v) => {
@@ -1813,7 +1863,7 @@ export const B09: Def[] = [
     prompt: ([a, b, c, d]) => `${a}/${b} ÷ ${d === 1 ? c : `${c}/${d}`} = ? (Write the answer as a fraction in its simplest form, e.g. 7/4.)`,
     solve: ([a, b, c, d]) => {
       const ans = (a * d) / (b * c);
-      return { steps: [step("reciprocal", "note", FRP, [d === 1 ? String(c) : `${c}/${d}`], `${d}/${c}`), step("multiply", "multiply", FRP, [`${a}/${b}`, `${d}/${c}`], fmt(ans))], answer: ans };
+      return { steps: [step("reciprocal", "note", FRP, [d === 1 ? String(c) : `${c}/${d}`], `${d}/${c}`), ...fracSteps(FRP, a, d, b, c), step("multiply", "multiply", FRP, [`${a}/${b}`, `${d}/${c}`], fmt(ans))], answer: ans };
     },
     // independent: multiply the answer by the divisor and check it gives the dividend (inverse operation)
     validate: ([a, b, c, d], v) => {
@@ -1828,9 +1878,9 @@ export const B09: Def[] = [
     variants: () => [],
     stepWhy: (s) => {
       const w: Record<string, string[]> = { "reciprocal": ["Dividing asks how many of the divisor fit in. Multiplying by the flipped fraction gives the same answer."], "multiply": ["Now it is a multiplication: multiply tops and multiply bottoms."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+      return (FRAC_OPS[s.id] ? [FRAC_OPS[s.id][0]] : null) ?? w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "reciprocal" ? `Dividing by ${s.inputs[0]} is the same as multiplying by its reciprocal ${s.value}` : `${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (FRAC_OPS[s.id] ? FRAC_OPS[s.id][1](s) : ((s) => (s.id === "reciprocal" ? `Dividing by ${s.inputs[0]} is the same as multiplying by its reciprocal ${s.value}` : `${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`))(s)),
     domain: [[1, 11], [2, 12], [1, 12], [1, 12]],
     keep: ([a, b, c, d]) => a < b && gcd(a, b) === 1 && (d === 1 ? c >= 2 && c <= 9 : c < d && gcd(c, d) === 1),
     cap: 400,
@@ -2243,7 +2293,7 @@ B09.push(
     parse: none,
     reject: ([w, c, d]) => (w < 2 || w > 12 || d < 2 || d > 10 || c < 1 || c >= d || gcd(c, d) !== 1 ? "A whole number from 2 to 12 divided by a proper fraction with denominator up to 10." : null),
     prompt: ([w, c, d]) => `${w} ÷ ${c}/${d} = ? (Write the answer as a whole number or a fraction in its simplest form.)`,
-    solve: ([w, c, d]) => ({ steps: [step("reciprocal", "note", FRP, [`${c}/${d}`], `${d}/${c}`), step("multiply", "multiply", FRP, [w, `${d}/${c}`], dec(q(w * d, c)))], answer: num(q(w * d, c)) }),
+    solve: ([w, c, d]) => ({ steps: [step("reciprocal", "note", FRP, [`${c}/${d}`], `${d}/${c}`), ...fracSteps(FRP, w, d, 1, c), step("multiply", "multiply", FRP, [w, `${d}/${c}`], dec(q(w * d, c)))], answer: num(q(w * d, c)) }),
     // independent: multiply back: the answer × c/d must give w
     validate: ([w, c, d], v) => {
       const x = val(v);
@@ -2257,9 +2307,9 @@ B09.push(
     variants: () => [],
     stepWhy: (s) => {
       const w: Record<string, string[]> = { "reciprocal": ["Dividing by a fraction is the same as multiplying by its reciprocal, the fraction turned upside down."], "multiply": ["Now it is a multiplication: multiply tops and multiply bottoms."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+      return (FRAC_OPS[s.id] ? [FRAC_OPS[s.id][0]] : null) ?? w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ reciprocal: "The reciprocal of the divisor", multiply: "Multiply by it" }),
+    explain: (s) => (FRAC_OPS[s.id] ? FRAC_OPS[s.id][1](s) : (say({ reciprocal: "The reciprocal of the divisor", multiply: "Multiply by it" }))(s)),
     domain: [[2, 12], [1, 9], [2, 10]],
     keep: ([w, c, d]) => c < d && gcd(c, d) === 1,
     difficulty: ([w, c, d]) => (c === 1 ? 1 : (w * d) % c === 0 ? 2 : 3),
@@ -2289,7 +2339,7 @@ B09.push(
     solve: (p) => {
       const [ctx, a, b, c, d] = p;
       const first = d === 1 ? String(c) : `${c}/${d}`;
-      return { steps: [step("choose", "choose", FRP, [FW[ctx].op], FW[ctx].op === "÷" ? "how many fit: divide" : "a fraction of an amount: multiply"), step("work", FW[ctx].op === "÷" ? "divide" : "multiply", FRP, [first, `${a}/${b}`], dec(fwAns(p)))], answer: num(fwAns(p)) };
+      return { steps: [step("choose", "choose", FRP, [FW[ctx].op], FW[ctx].op === "÷" ? "how many fit: divide" : "a fraction of an amount: multiply"), ...(FW[ctx].op === "÷" ? fracSteps(FRP, c, b, d, a) : fracSteps(FRP, c, a, d, b)), step("work", FW[ctx].op === "÷" ? "divide" : "multiply", FRP, [first, `${a}/${b}`], dec(fwAns(p)))], answer: num(fwAns(p)) };
     },
     // independent: undo the operation: (answer) × (a/b) gives the amount (÷), or (answer) ÷ (amount) gives a/b (×)
     validate: ([ctx, a, b, c, d], v) => {
@@ -2308,9 +2358,9 @@ B09.push(
     variants: () => [],
     stepWhy: (s) => {
       const w: Record<string, string[]> = { "choose": ["The story tells us the operation: 'how many fit' means divide, and 'a part of' means multiply."], "work|divide": ["Dividing by a fraction counts how many of those parts fit into the amount."], "work|multiply": ["Taking a fraction of an amount means multiplying by that fraction."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+      return (FRAC_OPS[s.id] ? [FRAC_OPS[s.id][0]] : null) ?? w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "choose" ? `Decide the operation: ${s.value}` : `${s.inputs[0]} ${s.op === "divide" ? "÷" : "×"} ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (FRAC_OPS[s.id] ? FRAC_OPS[s.id][1](s) : ((s) => (s.id === "choose" ? `Decide the operation: ${s.value}` : `${s.inputs[0]} ${s.op === "divide" ? "÷" : "×"} ${s.inputs[1]} = ${s.value}`))(s)),
     domain: [[0, 5], [1, 9], [2, 10], [1, 12], [1, 10]],
     keep: fwOk,
     cap: 400,
@@ -2529,10 +2579,10 @@ B09.push(
             : `A plot shaped like a trapezium has an area of ${D((a + b) * c, 2)} m². Its parallel sides are ${a} m and ${b} m. How far apart are the parallel sides, in m?`,
     solve: (p) => {
       const [mode, a, b, c, d] = p;
-      if (mode === 0) return { steps: [step("t1", "half", TRI, [a * b], D(a * b, 2)), step("t2", "half", TRI, [a * c], D(a * c, 2)), step("sum", "add", TRAP, [D(a * b, 2), D(a * c, 2)], dec(splitAns(p)))], answer: num(splitAns(p)) };
-      if (mode === 1) return { steps: [step("rect", "multiply", RAREA, [a, b], a * b), step("tri", "half", TRI, [a * c], D(a * c, 2)), step("sum", "add", TRAP, [a * b, D(a * c, 2)], dec(splitAns(p)))], answer: num(splitAns(p)) };
-      if (mode === 2) return { steps: [step("area", "half", TRAP, [(a + b) * c], D((a + b) * c, 2)), step("cost", "multiply", TRAP, [D((a + b) * c, 2), d], dec(splitAns(p)))], answer: num(splitAns(p)) };
-      return { steps: [step("double", "multiply", TRAP, [D((a + b) * c, 2), 2], (a + b) * c), step("height", "divide", TRAP, [(a + b) * c, a + b], c)], answer: c };
+      if (mode === 0) return { steps: [op2("bh1", "multiply", TRI, a, b, a * b), step("t1", "multiply", TRI, [a * b, 0.5], (a * b) / 2), op2("bh2", "multiply", TRI, a, c, a * c), step("t2", "multiply", TRI, [a * c, 0.5], (a * c) / 2), step("sum", "add", TRAP, [(a * b) / 2, (a * c) / 2], num(splitAns(p)))], answer: num(splitAns(p)) };
+      if (mode === 1) return { steps: [step("rect", "multiply", RAREA, [a, b], a * b), op2("bh", "multiply", TRI, a, c, a * c), step("tri", "multiply", TRI, [a * c, 0.5], (a * c) / 2), step("sum", "add", TRAP, [a * b, (a * c) / 2], num(splitAns(p)))], answer: num(splitAns(p)) };
+      if (mode === 2) return { steps: [op2("sides", "add", TRAP, a, b, a + b), op2("times-h", "multiply", TRAP, a + b, c, (a + b) * c), step("area", "multiply", TRAP, [(a + b) * c, 0.5], ((a + b) * c) / 2), step("cost", "multiply", TRAP, [((a + b) * c) / 2, d], ((a + b) * c * d) / 2)], answer: num(splitAns(p)) };
+      return { steps: [step("double", "multiply", TRAP, [((a + b) * c) / 2, 2], (a + b) * c), op2("sides", "add", TRAP, a, b, a + b), step("height", "divide", TRAP, [(a + b) * c, a + b], c)], answer: c };
     },
     // independent: put the corners on a grid and use the shoelace formula (for the plot, try the height until it fits)
     validate: (p, v) => {
@@ -2553,10 +2603,10 @@ B09.push(
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "t1": ["A diagonal splits the shape into two triangles, and each triangle is half of base × height."], "t2": ["A diagonal splits the shape into two triangles, and each triangle is half of base × height."], "sum": ["The two parts cover the whole shape with no overlap, so their areas add."], "rect": ["The shape is split into simple pieces whose areas we know how to find."], "tri": ["A triangle is half of a rectangle with the same base and height."], "area": ["A triangle is half of a rectangle with the same base and height."], "cost": ["The cost is the same for each unit of area, so we multiply by the area."], "double": ["A triangle's area is half of base × height, so twice the area is base × height."], "height": ["Dividing base × height by the base leaves the height, the distance we want."] };
+      const w: Record<string, string[]> = { "t1": ["A diagonal splits the shape into two triangles, and each triangle is half of base × height."], "t2": ["A diagonal splits the shape into two triangles, and each triangle is half of base × height."], "sum": ["The two parts cover the whole shape with no overlap, so their areas add."], "rect": ["The shape is split into simple pieces whose areas we know how to find."], "tri": ["A triangle is half of a rectangle with the same base and height."], "area": ["A triangle is half of a rectangle with the same base and height."], "cost": ["The cost is the same for each unit of area, so we multiply by the area."], "double": ["A triangle's area is half of base × height, so twice the area is base × height."], "height": ["Dividing base × height by the base leaves the height, the distance we want."], "bh1": ["First multiply the base AC by triangle ABC's height; the triangle is half of that rectangle."], "bh2": ["Then multiply the base AC by triangle ACD's height in the same way."], "bh": ["The triangle stands on the whole width, so multiply the width by the triangle's height first."], "sides": ["A trapezium's area uses the two parallel sides together, so add them first."], "times-h": ["Multiply the sum of the parallel sides by the distance between them; the trapezium is half of that."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ t1: "Triangle ABC", t2: "Triangle ACD", sum: "Total area", rect: "The rectangle", tri: "The triangle", area: "Area of the field", cost: "Cost", double: "Twice the area", height: "The distance" }),
+    explain: say({ bh1: "Base × height of ABC", bh2: "Base × height of ACD", bh: "Width × height of the triangle", sides: "The parallel sides together", "times-h": "Times the distance between them", t1: "Triangle ABC", t2: "Triangle ACD", sum: "Total area", rect: "The rectangle", tri: "The triangle", area: "Area of the field", cost: "Cost", double: "Twice the area", height: "The distance" }),
     domain: [[0, 3], [4, 60], [3, 25], [2, 40], [0, 12]],
     keep: splitOk,
     cap: 400,
@@ -2742,10 +2792,10 @@ B09.push(
     solve: (p) => {
       const [mode, a, b, t] = p;
       const ans = wipAns(p);
-      if (mode === 0) return { steps: [step("outer", "multiply", SECT, [`${WANG[t]}/360`, "22/7", b * b], dec(qm(qm(PI7, q(WANG[t], 360)), q(b * b, 1)))), step("inner", "multiply", SECT, [`${WANG[t]}/360`, "22/7", a * a], dec(qm(qm(PI7, q(WANG[t], 360)), q(a * a, 1)))), step("clean", "subtract", SECT, ["outer sector", "inner sector"], dec(ans))], answer: num(ans) };
-      if (mode === 1) return { steps: [step("square", "multiply", RAREA, [2 * a, 2 * a], 4 * a * a), step("quarters", "multiply", SECT, [4, `¼ × 22/7 × ${a}²`], dec(qm(PI7, q(a * a, 1)))), step("left", "subtract", SECT, [4 * a * a, dec(qm(PI7, q(a * a, 1)))], dec(ans))], answer: num(ans) };
-      if (mode === 2) return { steps: [step("quarter", "multiply", SECT, ["¼", "22/7", a * a], dec(qm(PI7, q(a * a, 4)))), step("segment", "subtract", SECT, [dec(qm(PI7, q(a * a, 4))), D(a * a, 2)], dec(q(ans[0], 2 * ans[1]))), step("leaf", "multiply", SECT, [2, dec(q(ans[0], 2 * ans[1]))], dec(ans))], answer: num(ans) };
-      return { steps: [step("sector", "multiply", SECT, [`${WANG[t]}/360`, "22/7", b * b], dec(ans))], answer: num(ans) };
+      if (mode === 0) return { steps: [op2("outer-r2", "multiply", SECT, b, b, b * b), step("outer", "multiply", SECT, [`${WANG[t]}/360`, "22/7", b * b], dec(qm(qm(PI7, q(WANG[t], 360)), q(b * b, 1)))), op2("inner-r2", "multiply", SECT, a, a, a * a), step("inner", "multiply", SECT, [`${WANG[t]}/360`, "22/7", a * a], dec(qm(qm(PI7, q(WANG[t], 360)), q(a * a, 1)))), step("clean", "subtract", SECT, ["outer sector", "inner sector"], dec(ans))], answer: num(ans) };
+      if (mode === 1) return { steps: [step("square", "multiply", RAREA, [2 * a, 2 * a], 4 * a * a), op2("r2", "multiply", SECT, a, a, a * a), step("quarters", "multiply", SECT, [4, `¼ × 22/7 × ${a}²`], dec(qm(PI7, q(a * a, 1)))), step("left", "subtract", SECT, [4 * a * a, dec(qm(PI7, q(a * a, 1)))], dec(ans))], answer: num(ans) };
+      if (mode === 2) return { steps: [op2("r2", "multiply", SECT, a, a, a * a), step("quarter", "multiply", SECT, ["¼", "22/7", a * a], dec(qm(PI7, q(a * a, 4)))), step("segment", "subtract", SECT, [dec(qm(PI7, q(a * a, 4))), D(a * a, 2)], dec(q(ans[0], 2 * ans[1]))), step("leaf", "multiply", SECT, [2, dec(q(ans[0], 2 * ans[1]))], dec(ans))], answer: num(ans) };
+      return { steps: [op2("outer-r2", "multiply", SECT, b, b, b * b), step("sector", "multiply", SECT, [`${WANG[t]}/360`, "22/7", b * b], dec(ans))], answer: num(ans) };
     },
     // independent: work out the areas by numerical integration (Simpson's rule) with the true π, then rescale to π = 22/7
     validate: (p, v) => {
@@ -2770,10 +2820,10 @@ B09.push(
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "outer": ["The blade sweeps a sector, a slice of a circle, out to its tip."], "inner": ["The part near the centre that the blade does not reach is a smaller sector of the same angle."], "clean": ["The cleaned area is the big sector with the small sector taken away."], "square": ["The shaded part is what is left of the square tile, so we find the whole square first."], "quarters": ["Four quarter circles together make one whole circle, so we find one circle's area."], "left": ["The part left is the square with the circle parts taken away."], "quarter": ["A quarter circle is one quarter of a whole circle."], "segment": ["A segment is a sector with its triangle cut off, so we take the triangle away."], "leaf": ["The leaf shape is made of two equal segments back to back."], "sector": ["The angle at the centre out of 360° tells what fraction of the circle the sector is."] };
+      const w: Record<string, string[]> = { "outer": ["The blade sweeps a sector, a slice of a circle, out to its tip."], "inner": ["The part near the centre that the blade does not reach is a smaller sector of the same angle."], "clean": ["The cleaned area is the big sector with the small sector taken away."], "square": ["The shaded part is what is left of the square tile, so we find the whole square first."], "quarters": ["Four quarter circles together make one whole circle, so we find one circle's area."], "left": ["The part left is the square with the circle parts taken away."], "quarter": ["A quarter circle is one quarter of a whole circle."], "segment": ["A segment is a sector with its triangle cut off, so we take the triangle away."], "leaf": ["The leaf shape is made of two equal segments back to back."], "sector": ["The angle at the centre out of 360° tells what fraction of the circle the sector is."], "outer-r2": ["A sector's area uses the radius squared, so multiply the longer radius by itself."], "inner-r2": ["Square the shorter radius too: multiply it by itself."], "r2": ["A circle's area uses the radius squared, so multiply the radius by itself."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ outer: "Sector out to the blade's tip", inner: "Sector the blade does not reach", clean: "Area cleaned", square: "The tile", quarters: "Four quarter circles = one circle", left: "Area left", quarter: "Quarter circle", segment: "One segment (quarter circle − triangle)", leaf: "The leaf (two segments)", sector: "The lit sector" }),
+    explain: say({ "outer-r2": "The radius squared", "inner-r2": "The smaller radius squared", r2: "The radius squared", outer: "Sector out to the blade's tip", inner: "Sector the blade does not reach", clean: "Area cleaned", square: "The tile", quarters: "Four quarter circles = one circle", left: "Area left", quarter: "Quarter circle", segment: "One segment (quarter circle − triangle)", leaf: "The leaf (two segments)", sector: "The lit sector" }),
     domain: [[0, 3], [0, 42], [0, 56], [0, 7]],
     keep: wipOk,
     cap: 300,
@@ -2820,7 +2870,9 @@ B09.push(
       const out = qm(qm(PI7, q(2 * h, 1)), Ro);
       const inn = qm(qm(PI7, q(2 * h, 1)), ri);
       const ring = qm(PI7, qs(qm(Ro, Ro), qm(ri, ri)));
-      const steps = ask === 2 ? [step("ring", "subtract", CYL, ["πR²", "πr²"], dec(ring)), step("volume", "multiply", CYL, [dec(ring), h], dec(holAns(p)))] : [step("outside", "multiply", CYL, ["2π", dec(Ro), h], dec(out)), step("inside", "multiply", CYL, ["2π", dec(ri), h], dec(inn)), ...(ask === 1 ? [step("ends", "multiply", CYL, [2, dec(ring)], dec(qm(q(2, 1), ring)))] : []), step("total", "add", CYL, ask === 1 ? [dec(out), dec(inn), dec(qm(q(2, 1), ring))] : [dec(out), dec(inn)], dec(holAns(p)))];
+      const Rr = num(qs(qm(Ro, Ro), qm(ri, ri)));
+      const squares = [op2("outer-sq", "multiply", CYL, num(Ro), num(Ro), num(qm(Ro, Ro))), op2("inner-sq", "multiply", CYL, num(ri), num(ri), num(qm(ri, ri))), op2("sq-diff", "subtract", CYL, num(qm(Ro, Ro)), num(qm(ri, ri)), Rr)];
+      const steps = ask === 2 ? [...squares, step("ring", "subtract", CYL, ["πR²", "πr²"], dec(ring)), step("volume", "multiply", CYL, [num(ring), h], num(holAns(p)))] : [step("diam-out", "add", CYL, [num(Ro), num(Ro)], 7 * R), step("round-out", "multiply", CYL, ["22/7", 7 * R], 22 * R), op2("times-length-out", "multiply", CYL, 22 * R, h, 22 * R * h), step("outside", "multiply", CYL, ["π", 7 * R, h], dec(out)), step("diam-in", "add", CYL, [num(ri), num(ri)], 7 * r), step("round-in", "multiply", CYL, ["22/7", 7 * r], 22 * r), op2("times-length-in", "multiply", CYL, 22 * r, h, 22 * r * h), step("inside", "multiply", CYL, ["π", 7 * r, h], dec(inn)), ...(ask === 1 ? [...squares, step("ring-area", "multiply", CYL, ["22/7", Rr], num(ring)), step("ends", "add", CYL, [num(ring), num(ring)], num(qm(q(2, 1), ring)))] : []), step("total", "add", CYL, ask === 1 ? [dec(out), dec(inn), dec(qm(q(2, 1), ring))] : [dec(out), dec(inn)], dec(holAns(p)))];
       return { steps, answer: num(holAns(p)) };
     },
     // independent: the ring is found by Simpson's rule (thin circles of radius ρ from r to R), the curved parts by unrolling
@@ -2847,10 +2899,10 @@ B09.push(
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "outside": ["The outside curved surface unrolls into a rectangle: the distance round × the length."], "inside": ["The inside of a hollow pipe has its own curved surface, using the inner radius."], "total": ["All the surfaces that are painted or covered are added together."], "ends": ["Each end is a ring, and there are two of them."], "ring": ["A ring is the big circle with the small circle taken away."], "volume": ["The metal is a ring-shaped slice stacked through the length, so we multiply its area by the length."] };
+      const w: Record<string, string[]> = { "outside": ["The outside curved surface unrolls into a rectangle: the distance round × the length."], "inside": ["The inside of a hollow pipe has its own curved surface, using the inner radius."], "total": ["All the surfaces that are painted or covered are added together."], "ends": ["Each end is a ring, and there are two of them."], "ring": ["A ring is the big circle with the small circle taken away."], "volume": ["The metal is a ring-shaped slice stacked through the length, so we multiply its area by the length."], "outer-sq": ["Each end is a ring: the big circle πR² with the hole πr² taken out. Square the outer radius first."], "inner-sq": ["Square the inner radius too, for the hole."], "sq-diff": ["Both circles have π, so take the squares away first: π(R² − r²)."], "ring-area": ["Now multiply by π to get the area of one ring-shaped end."], "diam-out": ["The distance round a circle is π × diameter, and the diameter is the radius twice over."], "diam-in": ["The inner diameter is the inner radius twice over."], "round-out": ["The outside unrolls into a rectangle whose width is the distance round the outside, 2πR."], "times-length-out": ["The rectangle is as long as the pipe, so multiply the distance round by the length."], "round-in": ["The inside unrolls too, into a rectangle as wide as the distance round the inside, 2πr."], "times-length-in": ["Multiply the distance round the inside by the pipe's length."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ outside: "Outside curved surface", inside: "Inside curved surface", ends: "Two ring-shaped ends", total: "Total", ring: "Area of the ring", volume: "Volume of metal" }),
+    explain: say({ "outer-sq": "R²", "inner-sq": "r²", "sq-diff": "R² − r²", "ring-area": "One ring-shaped end", "diam-out": "Outer diameter", "diam-in": "Inner diameter", "round-out": "Distance round the outside (π × diameter)", "round-in": "Distance round the inside (π × diameter)", "times-length-out": "Times the length", "times-length-in": "Times the length", outside: "Outside curved surface", inside: "Inside curved surface", ends: "Two ring-shaped ends", total: "Total", ring: "Area of the ring", volume: "Volume of metal" }),
     domain: [[0, 2], [2, 12], [1, 11], [15, 140]],
     keep: holOk,
     cap: 400,
