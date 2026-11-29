@@ -5,7 +5,7 @@
  * place-value systems in other bases. Written by OpenPath; CC0.
  */
 import type { Bug, Def, Step, Value } from "../family-kit";
-import { EXP, MT, factSlip, gcd, near, signed, sup } from "../family-kit";
+import { EXP, MT, factSlip, fmt, gcd, near, signed, sup } from "../family-kit";
 const primesOf = (n: number) => { const out: number[] = []; for (let p = 2; n > 1; p++) while (n % p === 0) { out.push(p); n /= p; } return out; };
 
 const INT = "MATH.number.integers";
@@ -104,6 +104,41 @@ const ratioNums = (v: Value): [number, number] | null => {
 const big = (a: number, n: number) => BigInt(a) ** BigInt(n);
 const keepBugs = (xs: (Bug | null | false)[]) => xs.filter((b): b is Bug => !!b && b.predict !== null);
 const intOrNull = (v: number) => (Number.isInteger(v) ? v : null);
+
+// ---------------------------------------------------------------- arith-ops@1 (b10)
+/**
+ * arith-ops@1 (b10, 29 Nov 2026): the whole-number work inside a method step (cross products, the parts of a ratio
+ * divided by the HCF, numerators over a common denominator) is its own step with two numbers in and one out, so recovery
+ * can see it; operationTagged adds `uses: integer-multiply` / `integer-add` where a number is negative.
+ */
+type Arith = "multiply" | "divide" | "add" | "subtract";
+const ARITH: Record<Arith, [sym: string, f: (a: number, b: number) => number]> = { multiply: ["×", (a, b) => a * b], divide: ["÷", (a, b) => a / b], add: ["+", (a, b) => a + b], subtract: ["−", (a, b) => a - b] };
+const opStep = (id: string, op: Arith, competency: string, a: number, b: number): Step => {
+  const v = ARITH[op][1](a, b);
+  return { id, op, competency, inputs: [a, b], value: v === 0 ? 0 : v };
+};
+const numW = (v: number) => (v < 0 ? `−${fmt(-v)}` : fmt(v));
+const numP = (v: number) => (v < 0 ? `(−${fmt(-v)})` : fmt(v));
+function withOps(d: Def, labels: Record<string, [say: string, why: string]>): Def {
+  const why = d.stepWhy, explain = d.explain;
+  const at = (s: Step) => labels[s.id] ?? labels[s.id.replace(/\d+$/, "#")];
+  return {
+    ...d,
+    stepWhy: (s) => { const l = at(s); return l ? [l[1]] : why ? why(s) : null; },
+    explain: (s) => {
+      const l = at(s);
+      if (!l) return explain(s);
+      if (s.op === "hcf") return `${l[0]}: the highest common factor of ${s.inputs[0]} and ${s.inputs[1]} is ${s.value}`;
+      if (s.op === "find-pair") return `${l[0]}: ${(s.value as number[]).map(numW).join(" and ")}`;
+      return `${l[0]}: ${numW(Number(s.inputs[0]))} ${ARITH[s.op as Arith][0]} ${numP(Number(s.inputs[1]))} = ${numW(Number(s.value))}`;
+    },
+  };
+}
+/** a/b reduced: the steps that divide top and bottom by their HCF (none when it is 1). */
+const reduceOps = (id: string, competency: string, n: number, d: number): Step[] => {
+  const g = gcd(Math.abs(n), Math.abs(d));
+  return g > 1 && n !== 0 ? [{ id: `${id}-hcf`, op: "hcf", competency, inputs: [Math.abs(n), Math.abs(d)], value: g }, opStep(`${id}-top`, "divide", competency, n, g), opStep(`${id}-bottom`, "divide", competency, d, g)] : [];
+};
 
 export const B10: Def[] = [
   // ------------------------------------------------------------------ integers: order
@@ -437,6 +472,8 @@ export const B10: Def[] = [
       steps: [
         ...(u ? [{ id: "units", op: "convert", competency: "MATH.measurement.unit-conversions", inputs: [(y * g) / 100], value: y * g } as Step] : []),
         { id: "hcf", op: "hcf", competency: RAT, inputs: [x * g, y * g], value: g },
+        opStep("op-first", "divide", RAT, x * g, g),
+        opStep("op-second", "divide", RAT, y * g, g),
         { id: "divide", op: "divide", competency: RAT, inputs: [x * g, y * g, g], value: `${x}:${y}` },
       ],
       answer: `${x}:${y}`,
@@ -648,6 +685,8 @@ export const B10: Def[] = [
     solve: ([a, b]) => ({
       steps: [
         { id: "rates", op: "add", competency: "MATH.number.fraction-add", inputs: [`1/${a}`, `1/${b}`], value: (a + b) / (a * b) },
+        opStep("op-bottom", "multiply", "MATH.number.fraction-add", a, b),
+        opStep("op-top", "add", "MATH.number.fraction-add", a, b),
         { id: "invert", op: "divide", competency: UR, inputs: [a * b, a + b], value: (a * b) / (a + b) },
       ],
       answer: (a * b) / (a + b),
@@ -1341,7 +1380,7 @@ export const B10: Def[] = [
       const top = o === 2 ? a * c : a * d, bottom = o === 2 ? b * d : b * c;
       const steps: Step[] =
         o < 2
-          ? [{ id: "common", op: "rewrite", competency: "MATH.number.equivalent-fractions", inputs: [b, d], value: L }, op("top-1", "multiply", a, L / b, n1), op("top-2", "multiply", c, L / d, n2), op("tops", o ? "subtract" : "add", n1, n2, o ? n1 - n2 : n1 + n2), op("over", "divide", o ? n1 - n2 : n1 + n2, L, v), { id: "combine", op: o ? "subtract" : "add", competency: RQ, inputs: [`${a}/${b}`, `${c}/${d}`], value: v }]
+          ? [...(L !== b && L !== d ? [op("op-lcm", "multiply", b, d / gcd(b, d), L)] : []), { id: "common", op: "rewrite", competency: "MATH.number.equivalent-fractions", inputs: [b, d], value: L }, op("top-1", "multiply", a, L / b, n1), op("top-2", "multiply", c, L / d, n2), op("tops", o ? "subtract" : "add", n1, n2, o ? n1 - n2 : n1 + n2), op("over", "divide", o ? n1 - n2 : n1 + n2, L, v), { id: "combine", op: o ? "subtract" : "add", competency: RQ, inputs: [`${a}/${b}`, `${c}/${d}`], value: v }]
           : o === 2
             ? [op("tops", "multiply", a, c, top), op("bottoms", "multiply", b, d, bottom), op("over", "divide", top, bottom, v), { id: "multiply", op: "multiply", competency: RQ, inputs: [`${a}/${b}`, `${c}/${d}`], value: v }]
             : [{ id: "flip", op: "reciprocal", competency: RQ, inputs: [`${c}/${d}`], value: d / c }, op("tops", "multiply", a, d, top), op("bottoms", "multiply", b, c, bottom), op("over", "divide", top, bottom, v), { id: "multiply", op: "multiply", competency: RQ, inputs: [`${a}/${b}`, `${d}/${c}`], value: v }];
@@ -2373,7 +2412,7 @@ export const B10: Def[] = [
       const t = a * d > b * c ? 0 : a * d < b * c ? 1 : 2;
       const ans = order([a, b, c, d], 3, "rcmp").indexOf(t);
       const said = [`${a} : ${b} is greater than ${c} : ${d}`, `${c} : ${d} is greater than ${a} : ${b}`, `${a} : ${b} and ${c} : ${d} are equivalent`][t];
-      return { steps: [{ id: "cross", op: "multiply", competency: RAT, inputs: [a * d, b * c], value: "" }, { id: "pick", op: "choose the option", competency: RAT, inputs: [said], value: ans }], answer: ans };
+      return { steps: [opStep("op-ad", "multiply", RAT, a, d), opStep("op-bc", "multiply", RAT, b, c), { id: "cross", op: "multiply", competency: RAT, inputs: [a * d, b * c], value: "" }, { id: "pick", op: "choose the option", competency: RAT, inputs: [said], value: ans }], answer: ans };
     },
     // independent: compare the decimal values of a ÷ b and c ÷ d
     validate: ([a, b, c, d], v) => {
@@ -2613,6 +2652,9 @@ export const B10: Def[] = [
     solve: ([p, q, k, s]) => ({
       steps: [
         ...(s ? [{ id: "sign", op: "rewrite", competency: RQ, inputs: [-k * p, -k * q], value: `${n_(k * p)}/${k * q}` } as Step] : []),
+        { id: "op-hcf", op: "hcf", competency: RQ, inputs: [k * Math.abs(p), k * q], value: k } as Step,
+        opStep("op-top", "divide", RQ, k * p, k),
+        opStep("op-bottom", "divide", RQ, k * q, k),
         { id: "divide", op: "divide", competency: RQ, inputs: [k * p, k * q, k], value: `${n_(p)}/${q}` },
       ],
       answer: `${n_(p)}/${q}`,
@@ -2675,7 +2717,7 @@ export const B10: Def[] = [
       const t = a * d > b * c ? 0 : a * d < b * c ? 1 : 2;
       const answer = order([a, b, c, d], 3, "rcq").indexOf(t);
       const why = t === 2 ? "The numerators are equal, so the numbers are equal" : `${n_(t === 0 ? a * d : c * b)} is greater than ${n_(t === 0 ? c * b : a * d)}, so the greater numerator gives the greater number`;
-      return { steps: [{ id: "common", op: "compare", competency: RQ, inputs: [`${n_(a * d)}/${b * d}`, `${n_(c * b)}/${b * d}`], value: "" }, { id: "pick", op: "choose", competency: RQ, inputs: [rcqChoices([a, b, c, d])[answer], why], value: answer }], answer };
+      return { steps: [opStep("op-top-1", "multiply", RQ, a, d), opStep("op-top-2", "multiply", RQ, c, b), opStep("op-bottom", "multiply", RQ, b, d), { id: "common", op: "compare", competency: RQ, inputs: [`${n_(a * d)}/${b * d}`, `${n_(c * b)}/${b * d}`], value: "" }, { id: "pick", op: "choose", competency: RQ, inputs: [rcqChoices([a, b, c, d])[answer], why], value: answer }], answer };
     },
     // independent: compare the decimal values
     validate: ([a, b, c, d], v) => {
@@ -2736,11 +2778,18 @@ export const B10: Def[] = [
     solve: ([m, p, q, s, t]) => {
       if (m === 0) {
         const v = t === 2 ? p + s / q : p + 1 - s / q;
-        return { steps: [{ id: "mark", op: t === 2 ? "add" : "subtract", competency: RQ, inputs: [t === 2 ? p : p + 1, `${s}/${q}`], value: v }], answer: v };
+        // arith-ops@1: the whole number as parts of size 1/q, then the s parts added or taken away, then simplified
+        const from = t === 2 ? p : p + 1, top = t === 2 ? from * q + s : from * q - s;
+        const ops = [...(from !== 0 ? [opStep("op-whole", "multiply", RQ, from, q), opStep(t === 2 ? "op-move-right" : "op-move-left", t === 2 ? "add" : "subtract", RQ, from * q, s)] : []), ...reduceOps("op-simplify", RQ, top, q)];
+        return { steps: [...ops, { id: "mark", op: t === 2 ? "add" : "subtract", competency: RQ, inputs: [t === 2 ? p : p + 1, `${s}/${q}`], value: v }], answer: v };
       }
       const v = (p / q + s / t) / 2;
+      // arith-ops@1: over a common denominator, the tops added, the bottom doubled (halving), then simplified
+      const L = (q * t) / gcd(q, t), n1 = p * (L / q), n2 = s * (L / t);
+      const ops = [...(L !== q && L !== t ? [opStep("op-lcm", "multiply", RQ, q, t / gcd(q, t))] : []), opStep("op-top-1", "multiply", RQ, p, L / q), opStep("op-top-2", "multiply", RQ, s, L / t), opStep("op-tops", "add", RQ, n1, n2), opStep("op-double", "multiply", RQ, L, 2), ...reduceOps("op-simplify", RQ, n1 + n2, 2 * L)];
       return {
         steps: [
+          ...ops,
           { id: "sum", op: "add", competency: RQ, inputs: [`${p}/${q}`, `${s}/${t}`], value: p / q + s / t },
           { id: "half", op: "divide", competency: RQ, inputs: [p / q + s / t, 2], value: v },
         ],
@@ -2929,7 +2978,7 @@ export const B10: Def[] = [
     },
     solve: ([m, p, q, k]) => ({
       steps: [
-        ...(m === 3 ? [{ id: "common", op: "factorise", competency: FACT, inputs: [p], value: `${p}(x² − ${q * q})` } as Step] : []),
+        ...(m === 3 ? [opStep("op-inside", "divide", FACT, -p * q * q, p), { id: "common", op: "factorise", competency: FACT, inputs: [p], value: `${p}(x² − ${q * q})` } as Step] : []),
         { id: "identity", op: "factorise", competency: "MATH.algebra.identities", inputs: [m, p, q, k], value: fsqForm(m, p, q, k) },
         { id: "read", op: "read", competency: FACT, inputs: [m, p, q, k], value: `(${p}, ${q})` },
       ],
@@ -3130,6 +3179,9 @@ export const B10: Def[] = [
     solve: ([p, q, r, s]) => ({
       steps: [
         { id: "product", op: "multiply", competency: FACT, inputs: [p * r, q * s], value: p * r * q * s },
+        { id: "op-pair", op: "find-pair", competency: FACT, inputs: [p * r * q * s, p * s + q * r], value: [p * s, q * r] } as Step,
+        opStep("op-check-product", "multiply", FACT, p * s, q * r),
+        opStep("op-check-sum", "add", FACT, p * s, q * r),
         { id: "split", op: "split", competency: FACT, inputs: [p * s, q * r], value: p * s + q * r },
         { id: "group", op: "factorise", competency: FACT, inputs: [p, q, r, s], value: `(${lin(p, q)})(${lin(r, s)})` },
       ],
@@ -3236,7 +3288,18 @@ export const B10: Def[] = [
     },
     solve: (p) => {
       const t = zchkTruth(p);
-      return { steps: [{ id: "check", op: "compare", competency: ZERO, inputs: zchkWhy(p), value: "" }], answer: order(p, 4, "zchk").indexOf(t) };
+      // arith-ops@1: α + β and αβ over the claimed zeros' denominators, then −b/a and c/a, each simplified
+      const [[n1, d1], [n2, d2]] = zchkClaim(p);
+      const a = p[0] * p[2], b = p[0] * p[3] + p[1] * p[2], c = p[1] * p[3];
+      const top = n1 * d2 + n2 * d1;
+      const ops = [
+        ...(d1 === 1 && d2 === 1 ? [opStep("op-sum", "add", ZERO, n1, n2)] : [opStep("op-sum-top-1", "multiply", ZERO, n1, d2), opStep("op-sum-top-2", "multiply", ZERO, n2, d1), opStep("op-sum-top", "add", ZERO, n1 * d2, n2 * d1), opStep("op-sum-bottom", "multiply", ZERO, d1, d2), ...reduceOps("op-sum-simplify", ZERO, top, d1 * d2)]),
+        opStep("op-product-top", "multiply", ZERO, n1, n2),
+        ...(d1 * d2 > 1 ? [opStep("op-product-bottom", "multiply", ZERO, d1, d2), ...reduceOps("op-product-simplify", ZERO, n1 * n2, d1 * d2)] : []),
+        ...reduceOps("op-minus-b-over-a", ZERO, -b, a),
+        ...reduceOps("op-c-over-a", ZERO, c, a),
+      ];
+      return { steps: [...ops, { id: "check", op: "compare", competency: ZERO, inputs: zchkWhy(p), value: "" }], answer: order(p, 4, "zchk").indexOf(t) };
     },
     // independent: put the claimed zeros into a(α + β) + b and a·αβ − c in decimals; each check holds when that is 0
     validate: (p, v) => {
@@ -3744,3 +3807,71 @@ function rqWord(a: number, b: number, c: number, d: number, o: number) {
   // a negative divisor with a negative dividend (the keep drops a positive dividend): a steady fall, how long it takes
   return `A tank's water level falls steadily by ${fr(-c, d)} m every hour. How many hours does it take to fall by ${fr(-a, b)} m? (A fraction is fine.)`;
 }
+
+// arith-ops@1 (b10): what each per-operation step says, and why
+const OPS10: Record<string, Record<string, [say: string, why: string]>> = {
+  ajrat: {
+    "op-first": ["First term ÷ HCF", "Dividing both terms by the same number keeps the ratio the same; the HCF makes it as small as it can be."],
+    "op-second": ["Second term ÷ HCF", "The second term is divided by the same number as the first, so the ratio does not change."],
+  },
+  ajwork: {
+    "op-bottom": ["A common bottom for 1/a + 1/b", "Fractions are added over the same bottom; the two numbers of days multiplied together is one both divide into."],
+    "op-top": ["The top: a + b", "Over the bottom a × b, 1/a becomes b parts and 1/b becomes a parts, so the tops add to a + b."],
+  },
+  ajrq: { "op-lcm": ["Common denominator", "The smallest number both bottoms divide into: multiply one bottom by just enough of the other."] },
+  ajrcmp: {
+    "op-ad": ["First term of the first ratio × second term of the second", "Cross-multiplying compares both ratios over the same denominator without working out fractions."],
+    "op-bc": ["Second term of the first ratio × first term of the second", "This is the other cross product; the bigger one belongs to the greater ratio."],
+  },
+  ajrstd: {
+    "op-hcf": ["The common factor", "The top and bottom share this factor, so dividing both by it gives the standard form."],
+    "op-top": ["Numerator ÷ HCF", "Dividing top and bottom by their highest common factor gives an equal fraction in lowest terms; keep the sign."],
+    "op-bottom": ["Denominator ÷ HCF", "The bottom is divided by the same number as the top, so the value does not change."],
+  },
+  ajrcq: {
+    "op-top-1": ["First numerator over the common denominator", "Multiplying top and bottom by the other denominator keeps the value; keep the sign of the top."],
+    "op-top-2": ["Second numerator over the common denominator", "Multiplying top and bottom by the other denominator keeps the value; keep the sign of the top."],
+    "op-bottom": ["Common denominator", "The product of the two bottoms is a denominator both fractions can be written over."],
+  },
+  ajrline: {
+    "op-whole": ["The whole number in parts", "Writing the whole number as parts of the same size lets us count the parts on from it."],
+    "op-move-right": ["Count the parts to the right", "Moving right on the number line adds; from a negative number, adding brings it closer to zero."],
+    "op-move-left": ["Count the parts to the left", "Moving left on the number line takes away the parts."],
+    "op-simplify-hcf": ["The common factor", "The top and bottom share this factor, so dividing both by it writes the number in lowest terms."],
+    "op-simplify-top": ["Simplify: top ÷ HCF", "Dividing top and bottom by their highest common factor gives the same number in lowest terms."],
+    "op-simplify-bottom": ["Simplify: bottom ÷ HCF", "The bottom is divided by the same number as the top, so the value stays the same."],
+    "op-lcm": ["Common denominator", "The smallest number both bottoms divide into: multiply one bottom by just enough of the other."],
+    "op-top-1": ["First top over the common denominator", "Rewrite the first fraction over the common bottom; multiply its top by the same number, keeping the sign."],
+    "op-top-2": ["Second top over the common denominator", "Rewrite the second fraction over the common bottom; multiply its top by the same number, keeping the sign."],
+    "op-tops": ["The tops added", "Over the same bottom, the tops are added with their signs: adding a negative number takes it away."],
+    "op-double": ["Halving doubles the bottom", "Half of a fraction has the same top and twice the bottom."],
+  },
+  ajfsq: { "op-inside": ["The number term ÷ the common factor", "Taking out the common factor divides every term by it; a negative divided by a positive stays negative."] },
+  ajfspl: {
+    "op-pair": ["Two numbers that multiply to a × c and add to b", "Splitting the middle term needs two parts whose product is a × c and whose sum is b; try the factor pairs of a × c."],
+    "op-check-product": ["Check: the parts multiply to a × c", "Multiplying the two parts back must give a × c exactly; different signs give a negative product."],
+    "op-check-sum": ["Check: the parts add to b", "The two parts must also add up to the middle coefficient, with their signs."],
+  },
+  ajzchk: {
+    "op-sum": ["α + β", "The sum check adds the claimed zeros, keeping their signs."],
+    "op-sum-top-1": ["α's top over the common bottom", "To add the fractions, write them over the product of their bottoms; keep the sign of the top."],
+    "op-sum-top-2": ["β's top over the common bottom", "To add the fractions, write them over the product of their bottoms; keep the sign of the top."],
+    "op-sum-top": ["The tops added", "Over the same bottom the tops add, with their signs: adding a negative number takes it away."],
+    "op-sum-bottom": ["The common bottom", "The product of the two bottoms is a bottom both fractions can be written over."],
+    "op-sum-simplify-hcf": ["The common factor", "The top and bottom share this factor, so dividing both by it writes the number in lowest terms."],
+    "op-sum-simplify-top": ["Simplify: top ÷ HCF", "Dividing top and bottom by their highest common factor makes the two sides easy to compare."],
+    "op-sum-simplify-bottom": ["Simplify: bottom ÷ HCF", "The bottom is divided by the same number as the top, so the value stays the same."],
+    "op-product-top": ["αβ: top × top", "To multiply fractions, multiply the tops; different signs give a negative product."],
+    "op-product-bottom": ["αβ: bottom × bottom", "To multiply fractions, multiply the bottoms as well."],
+    "op-product-simplify-hcf": ["The common factor", "The top and bottom share this factor, so dividing both by it writes the number in lowest terms."],
+    "op-product-simplify-top": ["Simplify: top ÷ HCF", "Dividing top and bottom by their highest common factor makes the two sides easy to compare."],
+    "op-product-simplify-bottom": ["Simplify: bottom ÷ HCF", "The bottom is divided by the same number as the top, so the value stays the same."],
+    "op-minus-b-over-a-hcf": ["The common factor", "The top and bottom share this factor, so dividing both by it writes the number in lowest terms."],
+    "op-minus-b-over-a-top": ["−b/a: top ÷ HCF", "Writing −b/a in lowest terms lets it be compared with the sum straight away; keep the sign."],
+    "op-minus-b-over-a-bottom": ["−b/a: bottom ÷ HCF", "The bottom is divided by the same number as the top, so the value stays the same."],
+    "op-c-over-a-hcf": ["The common factor", "The top and bottom share this factor, so dividing both by it writes the number in lowest terms."],
+    "op-c-over-a-top": ["c/a: top ÷ HCF", "Writing c/a in lowest terms lets it be compared with the product straight away; keep the sign."],
+    "op-c-over-a-bottom": ["c/a: bottom ÷ HCF", "The bottom is divided by the same number as the top, so the value stays the same."],
+  },
+};
+B10.splice(0, B10.length, ...B10.map((d) => (OPS10[d.id] ? withOps(d, OPS10[d.id]) : d)));

@@ -112,6 +112,34 @@ const tup = (xs: number[]) => `(${xs.map(n_).join(", ")})`;
 const isInt = (v: number) => Number.isInteger(v);
 const keepPred = (b: Bug[]) => b.filter((x) => x.predict !== null);
 
+// ---------------------------------------------------------------- arith-ops@1 (b08)
+/**
+ * arith-ops@1 (b08, 29 Nov 2026): the whole-number work inside a method step (a square in Pythagoras, a common
+ * denominator, a signed sum in a sequence rule) is its own step with two numbers in and one number out, so recovery can
+ * see it; operationTagged adds `uses: integer-multiply` / `integer-add` where a number is negative. The method's own
+ * steps stay as they were.
+ */
+type Arith = "multiply" | "divide" | "add" | "subtract";
+const IMUL = "MATH.number.integer-multiply";
+const ARITH: Record<Arith, [sym: string, f: (a: number, b: number) => number]> = { multiply: ["×", (a, b) => a * b], divide: ["÷", (a, b) => a / b], add: ["+", (a, b) => a + b], subtract: ["−", (a, b) => a - b] };
+/** One operation as its own step (−0 is written 0). */
+const opStep = (id: string, op: Arith, competency: string, a: number, b: number): Step => {
+  const v = ARITH[op][1](a, b);
+  return { id, op, competency, inputs: [a, b], value: v === 0 ? 0 : v };
+};
+const numW = (v: number) => (v < 0 ? `−${fmt(-v)}` : fmt(v));
+const numP = (v: number) => (v < 0 ? `(−${fmt(-v)})` : fmt(v));
+/** A family whose solution has per-operation steps explains them in one line each ("t₁ − d: 5 − (−3) = 8") and says why. */
+function withOps(d: Def, labels: Record<string, [say: string, why: string]>): Def {
+  const why = d.stepWhy, explain = d.explain;
+  const at = (s: Step) => labels[s.id] ?? labels[s.id.replace(/\d+$/, "#")];
+  return {
+    ...d,
+    stepWhy: (s) => { const l = at(s); return l ? [l[1]] : why ? why(s) : null; },
+    explain: (s) => { const l = at(s); return l ? `${l[0]}: ${numW(Number(s.inputs[0]))} ${ARITH[s.op as Arith][0]} ${numP(Number(s.inputs[1]))} = ${numW(Number(s.value))}` : explain(s); },
+  };
+}
+
 // one-step equations: [form, a, t]
 const oneStep = ([f, a, t]: number[]) => {
   // the equation x ∘ a = b, its answer x
@@ -574,6 +602,8 @@ export const B08: Def[] = [
     solve: ([a, b, c]) => ({
       steps: [
         { id: "build", op: "write", competency: GEN, inputs: [a, b, c], value: `${c}(${a}n + ${b}) − ${b * c}` },
+        opStep("op-n-term", "multiply", SIMP, c, a),
+        opStep("op-number", "multiply", SIMP, c, b),
         { id: "expand", op: "distribute", competency: SIMP, inputs: [c, a, b], value: `${a * c}n + ${b * c} − ${b * c}` },
         { id: "simplify", op: "combine", competency: SIMP, inputs: [a * c], value: `${a * c}n` },
       ],
@@ -691,6 +721,7 @@ export const B08: Def[] = [
     solve: ([a, d]) => ({
       steps: [
         { id: "jumps", op: "multiply", competency: AP, inputs: [d], value: poly([[d, "n"], [-d, ""]]) },
+        opStep("op-constant", "subtract", SEQ, a, d),
         { id: "formula", op: "add", competency: SEQ, inputs: [a], value: poly([[d, "n"], [a - d, ""]]) },
       ],
       answer: poly([[d, "n"], [a - d, ""]]),
@@ -714,6 +745,9 @@ export const B08: Def[] = [
       { id: "one-jump-too-many", kind: "procedural", competency: AP, says: `t₁ = ${n_(a)} was used as the fixed part. To reach tₙ from t₁ there are n − 1 jumps of ${n_(d)}, not n.`, predict: poly([[d, "n"], [a, ""]]) },
       { id: "step-added-to-n", kind: "conceptual", competency: SEQ, says: `The rule was copied with n in place of tₙ. Each step adds ${n_(d)}, so n steps add ${n_(d)} × n.`, predict: poly([[1, "n"], [d, ""]]) },
       { id: "swapped", kind: "procedural", competency: SEQ, says: "The first term and the step were swapped. The number multiplying n is the step (what is added each time).", predict: poly([[a, "n"], [d, ""]]) },
+      // arith-ops@1: t₁ − d with a negative step, done as taking away a positive one (a written answer: a one-item list, so
+      // the multiple-choice options stay as released)
+      ...(d < 0 ? [{ id: "subtract-negative", kind: "prerequisite" as const, competency: INTADD, says: `Taking away a negative number was done as taking away a positive one: ${n_(a)} − (−${-d}) = ${n_(a)} + ${-d} = ${n_(a - d)}, not ${n_(a + d)}.`, predict: [poly([[d, "n"], [a + d, ""]])] as Value }] : []),
     ],
     distractors: ([a, d]) => [poly([[d, "n"], [a + d, ""]]), poly([[-d, "n"], [a - d, ""]])],
     variants: () => [],
@@ -919,6 +953,11 @@ export const B08: Def[] = [
       return {
         steps: [
           { id: "lcd", op: "multiply", competency: FRADD, inputs: [l, c], value: l * c },
+          // arith-ops@1: why that number: the bottoms' least common multiple (a × b, or a × (b ÷ their HCF)); then the
+          // new number of x in each term
+          opStep("op-lcm", "multiply", FRADD, a, b / gcd(a, b)),
+          opStep("op-part-a", "divide", FRADD, l, a),
+          opStep("op-part-b", "divide", FRADD, l, b),
           { id: "collect", op: "combine", competency: LRAT, inputs: [l / a, l / b], value: m },
           { id: "divide", op: "divide", competency: LIN, inputs: [l * c, m], value: x },
         ],
@@ -1602,8 +1641,8 @@ export const B08: Def[] = [
       const q = 5 * qq - 10;
       const s = rel === 0 ? p * x + q - r * x : 180 - p * x - q - r * x;
       return rel === 0
-        ? { steps: [{ id: "equal", op: "equate", competency: PAR, inputs: [poly([[p, "x"], [q, ""]]), poly([[r, "x"], [s, ""]])], value: `${poly([[p - r, "x"]])} = ${n_(s - q)}` }, { id: "divide", op: "divide", competency: LIN, inputs: [s - q, p - r], value: x }], answer: x }
-        : { steps: [{ id: "sum", op: "add", competency: PAR, inputs: [poly([[p, "x"], [q, ""]]), poly([[r, "x"], [s, ""]])], value: `${poly([[p + r, "x"]])} = ${180 - q - s}` }, { id: "divide", op: "divide", competency: LIN, inputs: [180 - q - s, p + r], value: x }], answer: x };
+        ? { steps: [opStep("op-x-terms", "subtract", PAR, p, r), opStep("op-numbers", "subtract", PAR, s, q), { id: "equal", op: "equate", competency: PAR, inputs: [poly([[p, "x"], [q, ""]]), poly([[r, "x"], [s, ""]])], value: `${poly([[p - r, "x"]])} = ${n_(s - q)}` }, { id: "divide", op: "divide", competency: LIN, inputs: [s - q, p - r], value: x }], answer: x }
+        : { steps: [opStep("op-x-terms", "add", PAR, p, r), opStep("op-straight", "subtract", PAR, 180, q), opStep("op-numbers", "subtract", PAR, 180 - q, s), { id: "sum", op: "add", competency: PAR, inputs: [poly([[p, "x"], [q, ""]]), poly([[r, "x"], [s, ""]])], value: `${poly([[p + r, "x"]])} = ${180 - q - s}` }, { id: "divide", op: "divide", competency: LIN, inputs: [180 - q - s, p + r], value: x }], answer: x };
     },
     // independent: substitute the answer into both angle expressions and test the angle fact
     validate: ([rel, p, r, x, qq], v) => {
@@ -1667,10 +1706,10 @@ export const B08: Def[] = [
     },
     solve: ([a, b, f]) => {
       const c = Math.sqrt(a * a + b * b);
-      if (f === 0) return { steps: [{ id: "squares", op: "add", competency: PYTH, inputs: [a * a, b * b], value: c * c }, { id: "root", op: "square-root", competency: SQRT, inputs: [c * c], value: c }], answer: c };
+      if (f === 0) return { steps: [opStep("op-square-a", "multiply", PYTH, a, a), opStep("op-square-b", "multiply", PYTH, b, b), { id: "squares", op: "add", competency: PYTH, inputs: [a * a, b * b], value: c * c }, { id: "root", op: "square-root", competency: SQRT, inputs: [c * c], value: c }], answer: c };
       const k = f === 1 ? b : a;
       const u = f === 1 ? a : b;
-      return { steps: [{ id: "difference", op: "subtract", competency: PYTH, inputs: [c * c, k * k], value: u * u }, { id: "root", op: "square-root", competency: SQRT, inputs: [u * u], value: u }], answer: u };
+      return { steps: [opStep("op-square-c", "multiply", PYTH, c, c), opStep("op-square-k", "multiply", PYTH, k, k), { id: "difference", op: "subtract", competency: PYTH, inputs: [c * c, k * k], value: u * u }, { id: "root", op: "square-root", competency: SQRT, inputs: [u * u], value: u }], answer: u };
     },
     // independent: square the answer back and check the three sides satisfy the theorem (no square roots)
     validate: ([a, b, f], v) => {
@@ -1758,6 +1797,8 @@ export const B08: Def[] = [
         steps: [
           { id: "angle1", op: "interior-angle", competency: POLY, inputs: [n1], value: interior(n1) },
           ...(k2 ? [{ id: "angle2", op: "interior-angle", competency: POLY, inputs: [n2], value: interior(n2) }] : []),
+          ...(k1 > 1 ? [opStep("op-corners1", "multiply", TILE, k1, interior(n1))] : []),
+          ...(k2 > 1 ? [opStep("op-corners2", "multiply", TILE, k2, interior(n2))] : []),
           { id: "used", op: "add", competency: TILE, inputs: [k1, interior(n1), k2, interior(n2)], value: used },
           { id: "rest", op: "subtract", competency: TILE, inputs: [360, used], value: 360 - used },
           ...(t === 2 ? [{ id: "share", op: "divide", competency: TILE, inputs: [360 - used, 2], value: (360 - used) / 2 }] : []),
@@ -2450,7 +2491,11 @@ B08.push(
     solve: ([form, B, b]) => {
       const a = 10 * B;
       const ans = form === 0 ? a * a + 2 * a * b + b * b : form === 1 ? a * a - 2 * a * b + b * b : a * a - b * b;
-      return { steps: [{ id: "split", op: "rewrite", competency: IDN, inputs: [a, b], value: form === 0 ? `(${a} + ${b})²` : form === 1 ? `(${a} − ${b})²` : `(${a} + ${b})(${a} − ${b})` }, { id: "use", op: "evaluate", competency: IDN, inputs: [a * a, 2 * a * b, b * b, form], value: ans }], answer: ans };
+      // arith-ops@1: a², 2ab and b², then the identity's sum or difference, one operation at a time
+      const ops = form === 2
+        ? [opStep("op-a-squared", "multiply", IDN, a, a), opStep("op-b-squared", "multiply", IDN, b, b), opStep("op-difference", "subtract", IDN, a * a, b * b)]
+        : [opStep("op-a-squared", "multiply", IDN, a, a), opStep("op-ab", "multiply", IDN, a, b), opStep("op-two-ab", "multiply", IDN, 2, a * b), opStep("op-b-squared", "multiply", IDN, b, b), opStep(form === 0 ? "op-plus-two-ab" : "op-minus-two-ab", form === 0 ? "add" : "subtract", IDN, a * a, 2 * a * b), opStep("op-plus-b-squared", "add", IDN, form === 0 ? a * a + 2 * a * b : a * a - 2 * a * b, b * b)];
+      return { steps: [{ id: "split", op: "rewrite", competency: IDN, inputs: [a, b], value: form === 0 ? `(${a} + ${b})²` : form === 1 ? `(${a} − ${b})²` : `(${a} + ${b})(${a} − ${b})` }, ...ops, { id: "use", op: "evaluate", competency: IDN, inputs: [a * a, 2 * a * b, b * b, form], value: ans }], answer: ans };
     },
     // independent: multiply the two numbers out in full, column by column
     validate: ([form, B, b], v) => {
@@ -2567,7 +2612,7 @@ B08.push(
     solve: (p) => {
       const s = [...convSides(p)].sort((a, b) => a - b);
       const right = s[0] ** 2 + s[1] ** 2 === s[2] ** 2;
-      return { steps: [{ id: "longest", op: "compare", competency: PYTH, inputs: convSides(p), value: s[2] }, { id: "squares", op: "add", competency: PYTH, inputs: [s[0] ** 2, s[1] ** 2], value: s[0] ** 2 + s[1] ** 2 }, { id: "test", op: "compare", competency: PYTH, inputs: [s[0] ** 2 + s[1] ** 2, s[2] ** 2], value: right ? "equal" : "not equal" }, { id: "pick", op: "choose the option", competency: PYTH, inputs: [CONV_CH[right ? 0 : 1]], value: convOpts(p).indexOf(CONV_CH[right ? 0 : 1]) }], answer: convOpts(p).indexOf(CONV_CH[right ? 0 : 1]) };
+      return { steps: [{ id: "longest", op: "compare", competency: PYTH, inputs: convSides(p), value: s[2] }, opStep("op-square1", "multiply", PYTH, s[0], s[0]), opStep("op-square2", "multiply", PYTH, s[1], s[1]), opStep("op-square-longest", "multiply", PYTH, s[2], s[2]), { id: "squares", op: "add", competency: PYTH, inputs: [s[0] ** 2, s[1] ** 2], value: s[0] ** 2 + s[1] ** 2 }, { id: "test", op: "compare", competency: PYTH, inputs: [s[0] ** 2 + s[1] ** 2, s[2] ** 2], value: right ? "equal" : "not equal" }, { id: "pick", op: "choose the option", competency: PYTH, inputs: [CONV_CH[right ? 0 : 1]], value: convOpts(p).indexOf(CONV_CH[right ? 0 : 1]) }], answer: convOpts(p).indexOf(CONV_CH[right ? 0 : 1]) };
     },
     // independent: work out the largest angle with the cosine rule and see whether it is 90°
     validate: (p, v) => {
@@ -2788,8 +2833,8 @@ B08.push(
     solve: ([ctx, seed]) => {
       const d = compData(ctx, seed)!;
       return ctx === 0
-        ? { steps: [{ id: "total", op: "multiply", competency: INV, inputs: [d.m1, d.x1, d.d1], value: d.m1 * d.x1 * d.d1 }, { id: "share", op: "divide", competency: INV, inputs: [d.m1 * d.x1 * d.d1, d.m2 * d.x2], value: d.d2 }], answer: d.d2 }
-        : { steps: [{ id: "total", op: "multiply", competency: INV, inputs: [d.m1, d.d1, d.x2], value: d.m1 * d.d1 * d.x2 }, { id: "share", op: "divide", competency: INV, inputs: [d.m1 * d.d1 * d.x2, d.m2 * d.x1], value: d.d2 }], answer: d.d2 };
+        ? { steps: [{ id: "total", op: "multiply", competency: INV, inputs: [d.m1, d.x1, d.d1], value: d.m1 * d.x1 * d.d1 }, opStep("op-new-day", "multiply", INV, d.m2, d.x2), { id: "share", op: "divide", competency: INV, inputs: [d.m1 * d.x1 * d.d1, d.m2 * d.x2], value: d.d2 }], answer: d.d2 }
+        : { steps: [{ id: "total", op: "multiply", competency: INV, inputs: [d.m1, d.d1, d.x2], value: d.m1 * d.d1 * d.x2 }, opStep("op-new-day", "multiply", INV, d.m2, d.x1), { id: "share", op: "divide", competency: INV, inputs: [d.m1 * d.d1 * d.x2, d.m2 * d.x1], value: d.d2 }], answer: d.d2 };
     },
     // independent: work per worker-hour (or per sari) must come out the same in both situations
     validate: ([ctx, seed], v) => {
@@ -2928,8 +2973,10 @@ B08.push(
     },
     solve: ([mode, x, y, w, h]) => {
       if (mode === 0) return { steps: [{ id: "same-x", op: "read", competency: CART, inputs: ["A", x], value: x }, { id: "same-y", op: "read", competency: CART, inputs: ["C", y + h], value: y + h }], answer: tup([x, y + h]) };
-      if (mode === 1) return { steps: [{ id: "mid-x", op: "average", competency: CART, inputs: [x, x + w], value: x + w / 2 }], answer: tup([x + w / 2, y]) };
-      return { steps: [{ id: "mid-x", op: "average", competency: CART, inputs: [x, x + w], value: x + w / 2 }, { id: "mid-y", op: "average", competency: CART, inputs: [y, y + h], value: y + h / 2 }], answer: tup([x + w / 2, y + h / 2]) };
+      const midX = [opStep("op-sum-x", "add", CART, x, x + w), opStep("op-half-x", "divide", CART, 2 * x + w, 2)];
+      const midY = [opStep("op-sum-y", "add", CART, y, y + h), opStep("op-half-y", "divide", CART, 2 * y + h, 2)];
+      if (mode === 1) return { steps: [...midX, { id: "mid-x", op: "average", competency: CART, inputs: [x, x + w], value: x + w / 2 }], answer: tup([x + w / 2, y]) };
+      return { steps: [...midX, { id: "mid-x", op: "average", competency: CART, inputs: [x, x + w], value: x + w / 2 }, ...midY, { id: "mid-y", op: "average", competency: CART, inputs: [y, y + h], value: y + h / 2 }], answer: tup([x + w / 2, y + h / 2]) };
     },
     // independent: mode 0, the four points must make a rectangle (equal opposite sides, a right angle at A);
     // modes 1 and 2, the point must be the same distance from the ends of the wall (or from all four corners), on that wall or inside
@@ -2990,9 +3037,11 @@ B08.push(
           ? `A sequence has the explicit rule ${linText(a, b)}. Write the same sequence with a recursive rule: t₁ = ?, and tₙ = tₙ₋₁ + d for n ≥ 2. Give the pair (t₁, d).`
           : `A sequence has the explicit rule tₙ = ${b === 1 ? "" : `${b} × `}${a}ⁿ⁻¹. Write it with a recursive rule: t₁ = ?, and tₙ = r × tₙ₋₁ for n ≥ 2. Give the pair (t₁, r).`,
     solve: ([mode, a, b]) => {
-      if (mode === 0) return { steps: [1, 2, 3].map((n) => ({ id: `t${n}`, op: "substitute", competency: SEQ, inputs: [n], value: a * n + b })), answer: tup([a + b, 2 * a + b, 3 * a + b]) };
-      if (mode === 1) return { steps: [{ id: "t1", op: "substitute", competency: SEQ, inputs: [1], value: a + b }, { id: "d", op: "subtract", competency: SEQ, inputs: [2 * a + b, a + b], value: a }], answer: tup([a + b, a]) };
-      return { steps: [{ id: "t1", op: "substitute", competency: SEQ, inputs: [1], value: b }, { id: "r", op: "divide", competency: SEQ, inputs: [a * b, b], value: a }], answer: tup([b, a]) };
+      // arith-ops@1: each term as a × n, then + b (a signed product and a signed sum), before the term is written
+      const term = (n: number): Step[] => [...(n > 1 ? [opStep(`op-times${n}`, "multiply", SEQ, a, n)] : []), opStep(`op-plus${n}`, "add", SEQ, a * n, b), { id: `t${n}`, op: "substitute", competency: SEQ, inputs: [n], value: a * n + b }];
+      if (mode === 0) return { steps: [1, 2, 3].flatMap(term), answer: tup([a + b, 2 * a + b, 3 * a + b]) };
+      if (mode === 1) return { steps: [...term(1), opStep("op-times2", "multiply", SEQ, a, 2), opStep("op-plus2", "add", SEQ, 2 * a, b), { id: "d", op: "subtract", competency: SEQ, inputs: [2 * a + b, a + b], value: a }], answer: tup([a + b, a]) };
+      return { steps: [{ id: "t1", op: "substitute", competency: SEQ, inputs: [1], value: b }, opStep("op-t2", "multiply", SEQ, b, a), { id: "r", op: "divide", competency: SEQ, inputs: [a * b, b], value: a }], answer: tup([b, a]) };
     },
     // independent: generate six terms from the answer (directly, or by the recursive rule) and compare with the explicit rule
     validate: ([mode, a, b], v) => {
@@ -3009,7 +3058,8 @@ B08.push(
       return true;
     },
     bugs: ([mode, a, b]) => {
-      if (mode === 0) return [Bq("start-at-zero", "procedural", SEQ, "The terms were started at n = 0. The first term is t₁: put n = 1, 2, 3.", tup([b, a + b, 2 * a + b])), Bq("added-b-only", "procedural", SEQ, `a and n were added instead of multiplied: ${a}n means ${a} × n.`, a === 2 ? null : tup([a + 1 + b, a + 2 + b, a + 3 + b]))];
+      // arith-ops@1: a negative a times n made positive (a written answer: a one-item list, options unchanged)
+      if (mode === 0) return [Bq("start-at-zero", "procedural", SEQ, "The terms were started at n = 0. The first term is t₁: put n = 1, 2, 3.", tup([b, a + b, 2 * a + b])), Bq("added-b-only", "procedural", SEQ, `a and n were added instead of multiplied: ${a}n means ${a} × n.`, a === 2 ? null : tup([a + 1 + b, a + 2 + b, a + 3 + b])), ...(a < -1 ? [Bq("sign-rule", "prerequisite", IMUL, `A negative and a positive number gave a positive answer: ${n_(a)} × 2 is ${n_(2 * a)}, not ${-2 * a}. Different signs give a negative answer; the same signs give a positive one.`, [tup([a + b, -2 * a + b, -3 * a + b])] as Value)] : [])];
       if (mode === 1) return [Bq("b-as-t1", "procedural", SEQ, `The constant ${b} was taken as the first term. t₁ = ${a} × 1 ${b < 0 ? "−" : "+"} ${Math.abs(b)} = ${a + b}.`, tup([b, a])), Bq("b-as-d", "conceptual", SEQ, `The constant was taken as the step. The step d is the number multiplying n (${a}): each term is ${a} more than the one before.`, a + b === a ? null : tup([a + b, b]))];
       return [Bq("t1-times-r", "procedural", SEQ, `t₁ was taken as ${b} × ${a}. For n = 1 the power is ${a}⁰ = 1, so t₁ = ${b}.`, tup([a * b, a])), Bq("swapped", "procedural", SEQ, "The ratio and the first term were swapped.", a === b ? null : tup([a, b]))];
     },
@@ -3132,7 +3182,7 @@ B08.push(
     solve: (p) => {
       const [mode, m] = p;
       const { opts, right } = psqOpts(p);
-      return { steps: [...(mode === 0 ? [{ id: "last-digits", op: "rule-out", competency: SQRT, inputs: opts, value: "a square never ends in 2, 3, 7 or 8" }, { id: "root", op: "square-root", competency: SQRT, inputs: [m * m], value: m }] : [{ id: "units", op: "square", competency: SQRT, inputs: [m % 10], value: (m % 10) ** 2 }]), { id: "pick", op: "choose the option", competency: SQRT, inputs: [opts[opts.indexOf(right)]], value: opts.indexOf(right) }] as Step[], answer: opts.indexOf(right) };
+      return { steps: [...(mode === 0 ? [{ id: "last-digits", op: "rule-out", competency: SQRT, inputs: opts, value: "a square never ends in 2, 3, 7 or 8" }, { id: "root", op: "square-root", competency: SQRT, inputs: [m * m], value: m }, opStep("op-check", "multiply", SQRT, m, m)] : [{ id: "units", op: "square", competency: SQRT, inputs: [m % 10], value: (m % 10) ** 2 }]), { id: "pick", op: "choose the option", competency: SQRT, inputs: [opts[opts.indexOf(right)]], value: opts.indexOf(right) }] as Step[], answer: opts.indexOf(right) };
     },
     // independent: test each option by searching for a whole number whose square it is (or square the number in full)
     validate: ([mode, m], v) => {
@@ -3247,3 +3297,60 @@ function sqrtLongDivision(n: number): string {
   const s = String(root);
   return `${out.join("; ")}. So √${n} = ${s.slice(0, -2)}.${s.slice(-2)} to two decimal places`;
 }
+
+// arith-ops@1 (b08): what each per-operation step says, and why
+const OPS08: Record<string, Record<string, [say: string, why: string]>> = {
+  ahthink: {
+    "op-n-term": ["The n term, multiplied out", "The whole result is multiplied, so the n term inside the bracket is multiplied by the number outside."],
+    "op-number": ["The number, multiplied out", "The number added inside the bracket is multiplied too, and that is exactly what the trick takes away at the end."],
+  },
+  ahnth: { "op-constant": ["The number on its own, t₁ − step", "Going back one step from t₁ gives the term before it, which is the number left in the formula. Taking away a negative step adds it."] },
+  ahfrac: {
+    "op-lcm": ["The smallest number both bottoms divide into", "Multiplying one bottom by just enough of the other gives the least common multiple, which clears both fractions."],
+    "op-part-a": ["The first fraction of x becomes", "Multiplying x over a bottom by a multiple of that bottom leaves a whole number of x: divide the multiple by the bottom."],
+    "op-part-b": ["The second fraction of x becomes", "The same for the other fraction: the common multiple divided by its bottom is how many x it becomes."],
+  },
+  ahparx: {
+    "op-x-terms": ["The x terms together", "Collecting the x terms on one side of the equation makes one number of x, ready to divide by."],
+    "op-numbers": ["The numbers together", "The numbers move to the other side of the equation; taking away a negative number adds it."],
+    "op-straight": ["180° without the first number", "Co-interior angles make 180°, so the numbers in the two angles are taken away from 180 to leave the x part."],
+  },
+  ahpyth: {
+    "op-square-a": ["The square of one shorter side", "Baudhayana's rule is about the squares on the sides, so each side is multiplied by itself first."],
+    "op-square-b": ["The square of the other shorter side", "Baudhayana's rule is about the squares on the sides, so each side is multiplied by itself first."],
+    "op-square-c": ["The square of the hypotenuse", "Baudhayana's rule is about the squares on the sides, so the longest side is multiplied by itself first."],
+    "op-square-k": ["The square of the known shorter side", "This square is taken away from the hypotenuse's square, so we need it as a number."],
+  },
+  ahtile: {
+    "op-corners#": ["The corners of these tiles together", "Several equal corners meet at the point, so one corner's angle is multiplied by how many there are."],
+  },
+  ahidn: {
+    "op-a-squared": ["a²", "The round number is easy to square, and its square is the biggest part of the answer."],
+    "op-ab": ["a × b", "The middle term of the identity is 2ab, so first multiply the round number by the small one."],
+    "op-two-ab": ["2ab", "The middle term is twice a × b, because the cross part of the square appears two times."],
+    "op-b-squared": ["b²", "The small number's square is the last term of the identity."],
+    "op-plus-two-ab": ["a² + 2ab", "For (a + b)² the middle term is added to a²."],
+    "op-minus-two-ab": ["a² − 2ab", "For (a − b)² the middle term is taken away from a²."],
+    "op-plus-b-squared": ["Then + b²", "In both (a + b)² and (a − b)² the last term b² is added, because a negative times a negative is positive."],
+    "op-difference": ["a² − b²", "(a + b)(a − b) leaves only a² − b²: the middle parts cancel each other out."],
+  },
+  ahconv: {
+    "op-square1": ["The square of the first shorter side", "The test compares squares of the sides, so each side is multiplied by itself."],
+    "op-square2": ["The square of the second shorter side", "The test compares squares of the sides, so each side is multiplied by itself."],
+    "op-square-longest": ["The square of the longest side", "This is the square the other two must add up to if the angle is a right angle."],
+  },
+  ahcomp: { "op-new-day": ["Work the new team does in one day", "The total work stays the same, so we need how much the new team does each day to divide it by."] },
+  ahmap: {
+    "op-sum-x": ["The two x-coordinates added", "The half-way point is the average: add the two numbers first, keeping their signs."],
+    "op-half-x": ["Halved", "Halving the total gives the number exactly in the middle of the two."],
+    "op-sum-y": ["The two y-coordinates added", "The half-way point is the average: add the two numbers first, keeping their signs."],
+    "op-half-y": ["Halved", "Halving the total gives the number exactly in the middle of the two."],
+  },
+  ahexp: {
+    "op-times#": ["a × n", "The rule says a times n first; different signs give a negative product, the same signs a positive one."],
+    "op-plus#": ["Then + b", "Then the number on its own is added, with its sign: adding a negative number takes it away."],
+    "op-t2": ["t₂ = t₁ × a", "The second term of the rule is the first term times a, so it is needed to find the ratio."],
+  },
+  ahpsq: { "op-check": ["Check by squaring", "Multiplying the root by itself must give the number back exactly, which proves it is a perfect square."] },
+};
+B08.splice(0, B08.length, ...B08.map((d) => (OPS08[d.id] ? withOps(d, OPS08[d.id]) : d)));
