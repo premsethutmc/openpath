@@ -14,7 +14,7 @@
   "research/geometry-reasoner/geometry_reasoner/worker.py": "88580574b3f3ee656c51918f822cc8c27d2454ce71ef965e5074420607c26b51"
  },
  "entry": "packages/learning/src/server-grader.ts",
- "sha256": "1936dcb3108cb307ba4f194aa55b917cc29b8662fd876924a02c89dea4c89fdc",
+ "sha256": "69fd76d409b9e2173cded145d462f04c34268db60ce915220d18c07c87326b89",
  "inputs": {
   "content/english/framework/en-0.2.0.json": "29d5e2f911093de7d2eb78e2e8f2259512f5559f8b1d999f5545c084094f5031",
   "content/learning/competency-additions.v1.json": "aec3a4f598e5bdbbe8d5a157f93f425ede925f5d499177c25c4c9164e96beff4",
@@ -116,7 +116,7 @@
   "content/learning/grading-certifications.v1.json": "79e4144eb331173f070c9fa09826a7414856523dbd8ffdb09e78c6b629cd08a7",
   "content/learning/graph-audit.v1.json": "07e522127940e308ea7e537192a651a15495c6bfd4bc31e7e9d3a67b2e33949e",
   "content/learning/library.v1.json": "98d5e6ffbf5f06bf168261faa3fa21309621fdbed89a2e24dece0536839fdf04",
-  "content/learning/machine-validation.v1.json": "11fb0a6d9422230e8cd587b1fae040c754c52a7a38a6202c621903232bb2b099",
+  "content/learning/machine-validation.v1.json": "e93ef2f98e0c861bc49d05cc6eca95a81184436dcde95778e508ea47fd1f11fc",
   "content/learning/mapping-exemplars.v1.json": "2e321587d70fccd32e395f21cf24d4ac4bbfbe52abc7d631b6acecc07dab8f61",
   "content/learning/method-alignment.v1.json": "8a1d5f45ac9292bc1fb2c5ff9be5435672d71eff161a5243b29ba131fd6f3618",
   "content/learning/modules.v1.json": "acb55049bd752eed7a64744d3b7f282d37a67c8cc52f5768b789516d92f3721b",
