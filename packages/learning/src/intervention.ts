@@ -27,7 +27,7 @@ import { learnerVector } from "./learner-vector";
 import { quarantined } from "./question-status";
 import { modulePhasePool } from "./library";
 import { discriminatingProbe, familyOf, hypothesesFor, investigateContext, investigation, investigationTrigger, openHypothesis, teachingMatchesMisconception } from "./hypotheses";
-import { claimWording, nextFromReasoning, probeReading, reason, withTail, type Reasoning } from "./reasoning";
+import { claimWording, NEUTRAL_CLAIM, nextFromReasoning, probeReading, reason, withTail, type Reasoning } from "./reasoning";
 import { alignedPractice, teachingEligibility, type TeachingEligibility } from "./teaching-contract";
 import { contentEligibility, isMisconceptionSpecific, teachingMode, type ContentEligibility } from "./explanation-review";
 import { evidenceBasis, type EvidenceBasis } from "./misconception-evidence";
@@ -577,6 +577,8 @@ export interface Established {
   id?: string;
   /** step-check@1: when the exact step's gap was first seen (explanations since then are not given twice) */
   since?: string;
+  /** confirm-step@1: a fresh question of this skill on the problem's exact step, asked on its own before the finding is taught */
+  confirm?: string;
 }
 /** bounded-input@1 (Milestone 2): an answer that cannot be read is never marked and never an attempt (approved policy P1), so on its own it never
  *  moves the module on. After UNREADABLE_LIMIT unreadable answers to the question the module would ask next, the module does not ask it again:
@@ -662,6 +664,9 @@ function moduleStep(competency: string, records: LearnerRecords, ev: SkillEviden
   // step-check@1: recovery found that the exact step a problem uses from this skill came out wrong twice on its own (est. id
   // "step:…"), even though the skill is shown on the whole: teach it, a different explanation each time since the gap was seen;
   // with none left, a person. The recheck on that step is recovery's (step-check.ts).
+  // confirm-step@1: a finding recovery could not pin on this skill (the answers fit more than one cause) is first checked here on
+  // the problem's own step, on its own; whatever that answer shows, the finding is then taught as before
+  if (established?.confirm && !answered(records, established.confirm)) return { ...base, phase: "verify", question: established.confirm, diagnosis: d, reason: "Your answers can come about in more than one way. First one question on this step on its own." };
   if (established?.id?.startsWith(STEP_CHECK)) {
     const since = established.since ?? "";
     const delivered = (x: Strategy) => records.teaching.some((t) => t.competency === competency && t.strategy === x.id && t.at >= since);
@@ -1274,6 +1279,11 @@ function stepDeps(records: LearnerRecords): StepCheckDeps {
   return { stepsOf, target, candidates, targetOf: (qid) => { try { return target(question(qid).competency); } catch { return ""; } }, askable: (id) => !answered(records, id) && !records.unresolved.some((u) => exposureKey(u.questionId) === exposureKey(id)) && withinGrade(records, id) && !quarantined(id) && keyboardOffered(id), independent: independentAttempt, right: rightAnswer };
 }
 
+/** return-after-support@1: the problem goes back once more when support work (a lesson or an answer on another question) happened
+ * after its last try and bounded-retry@1 allows another try. */
+export const returnAfterSupport = (records: LearnerRecords, lastTryAt: string, tries: number) =>
+  tries < 1 + RETRY_LIMIT && (records.teaching.some((t) => t.at > lastTryAt) || records.attempts.some((a) => a.at > lastTryAt));
+
 export function recovery(originalQid: string, records: LearnerRecords, evidence: (id: string) => SkillEvidence, now: number, session: string): RecoveryState {
   const q = question(originalQid);
   const tries = records.attempts.filter((a) => a.questionId === originalQid);
@@ -1343,6 +1353,17 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
     return { ms, done: shown(id) || ms.phase === "done" };
   };
 
+  // return-after-support@1: the problem went back after a support's explanations were used up (worked on between the two tries
+  // before, and nothing on it since), and it is still wrong: stop for a person on that support, as before the return
+  if (tries.length >= 2) {
+    const prev = tries[tries.length - 2].at;
+    const worked = (id: string, from: string, to?: string) => records.teaching.some((t) => graph.evidenceTarget(t.competency) === graph.evidenceTarget(id) && t.at > from && (!to || t.at < to)) || records.attempts.some((a) => graph.evidenceTarget(a.competency) === graph.evidenceTarget(id) && a.at > from && (!to || a.at < to));
+    for (const s0 of supports) {
+      if (!s0.assessable || shown(s0.id) || !worked(s0.id, prev, lastTry.at) || worked(s0.id, lastTry.at)) continue;
+      const r = resolved(s0.id);
+      if (r.ms.phase === "pause") return { ...base, phase: "escalate", active: s0.id, ...(r.ms.handover ? { handover: r.ms.handover } : {}), reason: `${graph.get(s0.id).name}: different explanations have not clicked yet, and the problem is still not coming out. Ask a teacher or parent.` };
+    }
+  }
   // the late check (branch-parity@1, above): shown skills by their exact step, others through their module, then one more try
   if (lateChecks.length) {
     for (const s0 of lateChecks) {
@@ -1378,7 +1399,17 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
     if (reasoning) plan = nextFromReasoning(reasoning, q.competency);
     if (plan && plan.kind !== "unsure" && plan.competency) {
       const best = reasoning!.best!;
-      const est: Established | null = best.kind === "secure" || best.kind === "unexplained" ? null : { kind: best.kind, says: claimWording(originalQid, best.id, best.says), id: best.id };
+      const est0: Established | null = best.kind === "secure" || best.kind === "unexplained" ? null : { kind: best.kind, says: claimWording(originalQid, best.id, best.says), id: best.id };
+      // confirm-step@1: a finding on a skill this problem builds on that names no cause (claimWording: no contrast backs it, so
+      // another skill's slip fits the same answers) is not taught before that skill's own step in this problem is seen on its own
+      // once since the first try: the module asks a fresh question on that step first (step-check@1 picks it)
+      const sd = est0 && plan.kind === "support" && est0.says === NEUTRAL_CLAIM ? stepDeps(records) : null;
+      const chk = sd ? stepCheck(originalQid, plan.competency, records, tries[0].at, sd) : null;
+      const key = chk && "question" in chk ? chk.key : null;
+      const unseen = !!key && !records.attempts.some((a) => a.at > tries[0].at && sd!.targetOf(a.questionId) === plan!.competency && independentAttempt(a) && keysOf(a.questionId, sd!).has(key));
+      // typed, like every step check on its own (a choice could be picked without doing the step)
+      const confirm = unseen ? sd!.candidates(plan.competency).find((id) => keysOf(id, sd!).has(key!) && sd!.askable(id) && !id.endsWith(":mc") && question(id).type !== "choice") : undefined;
+      const est: Established | null = est0 && confirm ? { ...est0, confirm } : est0;
       if (plan.kind === "practise") return { ...base, reasoning, plan, phase: "return", active: null, reason: `${plan.why} Try the problem again.` };
       if (moduleFor(plan.competency)) {
         const r = resolved(plan.competency, est);
@@ -1432,6 +1463,10 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
       visited.add(child.id);
       s = { ...child, depth: s.depth + 1, via: s.id, assessable: true }; r = resolved(child.id);
     }
+    // return-after-support@1: the support's explanations are used up, but work on it has been done since the problem's last try and
+    // bounded-retry@1 still allows another try: back to the problem first (a right answer there is then proved by new questions,
+    // prove-repair@1), and stop for a person only when it is still wrong
+    if (r.ms.phase === "pause" && returnAfterSupport(records, lastTry.at, tries.length)) return { ...base, reasoning, plan, phase: "return", active: null, reason: `${graph.get(s.id).name}: different explanations have not clicked yet. Before stopping, back to the original problem once more.` };
     if (r.ms.phase === "pause") return { ...base, reasoning, plan, phase: "escalate", active: s.id, ...(r.ms.handover ? { handover: r.ms.handover } : {}), reason: `${graph.get(s.id).name}: different explanations have not clicked yet. Ask a teacher or parent; you can still try the problem again.` };
     return { ...base, reasoning, plan, phase: "support", active: s.id, reason: `${plan?.kind === "unsure" ? `${plan.why} ` : ""}${s.type === "uses" ? `This problem uses a skill that is not shown yet: ${graph.get(s.id).name}.` : s.type === "mandatory" ? `This problem rests on a skill that is not shown yet: ${graph.get(s.id).name}.` : `A related skill that is not shown yet may help: ${graph.get(s.id).name}.`} We check it first, then come back to the problem.` };
   }
