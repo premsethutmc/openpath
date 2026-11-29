@@ -94,6 +94,9 @@ def main():
                 e['mergedFrom'].add(pid)
     allids = known | set(new)
     grade_of = {i: base[i]['gradeRange'][0] for i in base}
+    # matrix-placement@1: a board placement in competency-additions overrides the frozen inventory's grade
+    for pl in json.loads((ROOT / 'competency-additions.v1.json').read_text()).get('placements', []):
+        grade_of[pl['competency']] = pl['gradeRange'][0]
     grade_of.update({i: e['lo'] for i, e in new.items()})
     comps, relations, disputed, dropped = [], [], [], []
     for tid in sorted(new):
