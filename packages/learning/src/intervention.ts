@@ -1279,6 +1279,11 @@ function stepDeps(records: LearnerRecords): StepCheckDeps {
   return { stepsOf, target, candidates, targetOf: (qid) => { try { return target(question(qid).competency); } catch { return ""; } }, askable: (id) => !answered(records, id) && !records.unresolved.some((u) => exposureKey(u.questionId) === exposureKey(id)) && withinGrade(records, id) && !quarantined(id) && keyboardOffered(id), independent: independentAttempt, right: rightAnswer };
 }
 
+/** return-after-support@1: the problem goes back once more when support work (a lesson or an answer on another question) happened
+ * after its last try and bounded-retry@1 allows another try. */
+export const returnAfterSupport = (records: LearnerRecords, lastTryAt: string, tries: number) =>
+  tries < 1 + RETRY_LIMIT && (records.teaching.some((t) => t.at > lastTryAt) || records.attempts.some((a) => a.at > lastTryAt));
+
 export function recovery(originalQid: string, records: LearnerRecords, evidence: (id: string) => SkillEvidence, now: number, session: string): RecoveryState {
   const q = question(originalQid);
   const tries = records.attempts.filter((a) => a.questionId === originalQid);
@@ -1348,6 +1353,17 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
     return { ms, done: shown(id) || ms.phase === "done" };
   };
 
+  // return-after-support@1: the problem went back after a support's explanations were used up (worked on between the two tries
+  // before, and nothing on it since), and it is still wrong: stop for a person on that support, as before the return
+  if (tries.length >= 2) {
+    const prev = tries[tries.length - 2].at;
+    const worked = (id: string, from: string, to?: string) => records.teaching.some((t) => graph.evidenceTarget(t.competency) === graph.evidenceTarget(id) && t.at > from && (!to || t.at < to)) || records.attempts.some((a) => graph.evidenceTarget(a.competency) === graph.evidenceTarget(id) && a.at > from && (!to || a.at < to));
+    for (const s0 of supports) {
+      if (!s0.assessable || shown(s0.id) || !worked(s0.id, prev, lastTry.at) || worked(s0.id, lastTry.at)) continue;
+      const r = resolved(s0.id);
+      if (r.ms.phase === "pause") return { ...base, phase: "escalate", active: s0.id, ...(r.ms.handover ? { handover: r.ms.handover } : {}), reason: `${graph.get(s0.id).name}: different explanations have not clicked yet, and the problem is still not coming out. Ask a teacher or parent.` };
+    }
+  }
   // the late check (branch-parity@1, above): shown skills by their exact step, others through their module, then one more try
   if (lateChecks.length) {
     for (const s0 of lateChecks) {
@@ -1447,6 +1463,10 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
       visited.add(child.id);
       s = { ...child, depth: s.depth + 1, via: s.id, assessable: true }; r = resolved(child.id);
     }
+    // return-after-support@1: the support's explanations are used up, but work on it has been done since the problem's last try and
+    // bounded-retry@1 still allows another try: back to the problem first (a right answer there is then proved by new questions,
+    // prove-repair@1), and stop for a person only when it is still wrong
+    if (r.ms.phase === "pause" && returnAfterSupport(records, lastTry.at, tries.length)) return { ...base, reasoning, plan, phase: "return", active: null, reason: `${graph.get(s.id).name}: different explanations have not clicked yet. Before stopping, back to the original problem once more.` };
     if (r.ms.phase === "pause") return { ...base, reasoning, plan, phase: "escalate", active: s.id, ...(r.ms.handover ? { handover: r.ms.handover } : {}), reason: `${graph.get(s.id).name}: different explanations have not clicked yet. Ask a teacher or parent; you can still try the problem again.` };
     return { ...base, reasoning, plan, phase: "support", active: s.id, reason: `${plan?.kind === "unsure" ? `${plan.why} ` : ""}${s.type === "uses" ? `This problem uses a skill that is not shown yet: ${graph.get(s.id).name}.` : s.type === "mandatory" ? `This problem rests on a skill that is not shown yet: ${graph.get(s.id).name}.` : `A related skill that is not shown yet may help: ${graph.get(s.id).name}.`} We check it first, then come back to the problem.` };
   }

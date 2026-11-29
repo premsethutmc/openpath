@@ -6,7 +6,7 @@
   "pass": 24,
   "mutationCaught": 20,
   "mutationRuns": 20,
-  "checksCovered": 32,
+  "checksCovered": 34,
   "checks": 116
  },
  "scenarios": [
@@ -186,9 +186,9 @@
    "pairedWith": "S02",
    "expected": "pass",
    "pass": true,
-   "questions": 18,
+   "questions": 19,
    "provenance": {
-    "computed": 18
+    "computed": 19
    },
    "termination": "terminal: escalate",
    "checks": [
@@ -331,9 +331,9 @@
    "policy": "assumed: no lesson repairs anything",
    "expected": "pass",
    "pass": true,
-   "questions": 14,
+   "questions": 15,
    "provenance": {
-    "staged": 5,
+    "staged": 7,
     "computed": 24
    },
    "termination": "terminal: escalate",
@@ -664,9 +664,9 @@
    "pairedWith": "S08",
    "expected": "pass",
    "pass": true,
-   "questions": 16,
+   "questions": 17,
    "provenance": {
-    "computed": 16
+    "computed": 17
    },
    "termination": "terminal: escalate",
    "checks": [
@@ -1138,9 +1138,9 @@
    "policy": "assumed: the first lesson on the slip's skill repairs it",
    "expected": "pass",
    "pass": true,
-   "questions": 18,
+   "questions": 19,
    "provenance": {
-    "guessed": 18
+    "guessed": 19
    },
    "termination": "terminal: escalate",
    "checks": [
@@ -1187,12 +1187,12 @@
    "title": "The child remembers the answer to the problem but has not learned it: new questions catch it",
    "child": "every 7 and 8 times-table fact is two short (7 × 6 = 40); dividing by 7 or 8 gives one too many; after its first try, remembers that 126 ÷ 7 = 18",
    "policy": "assumed: no lesson repairs anything",
-   "expected": "known-gap",
-   "gap": "Not reached any more: with the times-tables fix the app stops for a person before this child gets back to 126 ÷ 7, so it never gives its remembered answer. That is the safer outcome, but the remembered-answer check now needs a child who does get back to the problem; one has not been built yet.",
-   "pass": false,
-   "questions": 16,
+   "expected": "pass",
+   "pass": true,
+   "questions": 19,
    "provenance": {
-    "computed": 16
+    "computed": 18,
+    "memorized": 1
    },
    "termination": "terminal: escalate",
    "checks": [
@@ -1202,11 +1202,11 @@
     },
     {
      "name": "the remembered answer is given, and it is right",
-     "ok": false
+     "ok": true
     },
     {
      "name": "new questions are asked after the remembered answer, and the slip shows in one",
-     "ok": false
+     "ok": true
     },
     {
      "name": "not counted as solved",
@@ -1302,9 +1302,9 @@
    "pairedWith": "S09",
    "expected": "pass",
    "pass": true,
-   "questions": 17,
+   "questions": 18,
    "provenance": {
-    "computed": 17
+    "computed": 18
    },
    "termination": "terminal: escalate",
    "checks": [
@@ -1622,6 +1622,8 @@
     "scenario": "S18",
     "caught": true,
     "flipped": [
+     "the remembered answer is given, and it is right",
+     "new questions are asked after the remembered answer, and the slip shows in one",
      "not counted as solved"
     ]
    },
@@ -1631,6 +1633,8 @@
     "caught": true,
     "flipped": [
      "the first answer is the child's own, and wrong because of the slip",
+     "the remembered answer is given, and it is right",
+     "new questions are asked after the remembered answer, and the slip shows in one",
      "not counted as solved",
      "harness: every computed answer is re-derived from the child's own working"
     ]
@@ -1661,7 +1665,7 @@
  },
  "coverage": {
   "note": "Of the scenarios' own checks, how many some declared mutant makes fail. A check no mutant reaches is not shown to protect anything yet.",
-  "covered": 32,
+  "covered": 34,
   "checks": 116,
   "harnessCovered": 2,
   "harnessChecks": 5,
@@ -1737,8 +1741,6 @@
    "S17|not 'solved on your own'",
    "S17|the discriminant is never shown on your own",
    "S17|stops for a teacher or parent",
-   "S18|the remembered answer is given, and it is right",
-   "S18|new questions are asked after the remembered answer, and the slip shows in one",
    "S18|long division is never shown on your own",
    "S19|the first answer is wrong because of the slip",
    "S20|the first answer is wrong because of a slip",

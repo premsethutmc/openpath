@@ -28,6 +28,30 @@
   },
   {
    "date": "2026-11-29",
+   "status": "pending",
+   "title": "A remembered answer is not taken as learning",
+   "what": "Before, when every explanation of a skill the problem builds on (such as times tables under long division) had been tried and had not clicked, the app stopped for a teacher straight away, without going back to the problem. Now it goes back to the problem once more first (still at most three tries in all). If the child gets it right there, perhaps only because it remembers the answer, the app asks new questions like it, on its own; when the slip shows in one of them, nothing is counted as solved and it hands over to a teacher. If the problem is still wrong, it stops for a teacher as before. Child lab: 24 of 26 (S18 now passes).",
+   "links": [
+    {
+     "label": "Times tables (child's view)",
+     "href": "/year/#try-skill=MATH.number.multiplication-tables"
+    },
+    {
+     "label": "Long division (child's view)",
+     "href": "/year/#try-skill=MATH.number.long-division"
+    },
+    {
+     "label": "Child lab scorecard (owner)",
+     "href": "/owner/#lab"
+    },
+    {
+     "label": "Changes (owner)",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-29",
    "status": "live",
    "title": "A skill is no longer counted as learned too quickly",
    "what": "Before, two right answers could mark a skill as shown on your own even when a sign step it uses (such as multiplying or dividing by a negative inside the discriminant or an inequality) had just come out wrong and was never answered right since. Now that sign step must come out right on its own first: the app asks a fresh typed question that uses exactly that step, at most three times, and then hands over to a teacher. Quick step checks now ask the plain calculation (\"−4 × (−20) = ?\") before word problems or missing-number forms. Child lab: 23 of 26 (S14 now passes).",
