@@ -7,7 +7,7 @@
  * Runge–Kutta integration of the differential equation. Written by OpenPath; CC0.
  */
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
-import { coef, fmt, gcd, near, simpson, sup } from "../family-kit";
+import { coef, entryOps, fmt, gcd, matrixProductSteps, near, simpson, sup } from "../family-kit";
 import { evaluate, parse } from "../answer-types";
 
 const SC = "MATH.matrices.system-consistency";
@@ -561,6 +561,9 @@ export const B17: Def[] = [
     arity: 7,
     title: "Writing a 3 × 3 matrix as a symmetric plus a skew-symmetric matrix",
     competency: TS,
+    // matrix-placement@1: Class 12 matrix work (inverses, orthogonal and transformation matrices, symmetric + skew parts); never
+    // served to a Class 10 learner, for whom the elementary matrix families of the same skill are
+    grade: () => 12,
     type: "matrix",
     mc: true,
     parse: none,
@@ -635,7 +638,7 @@ export const B17: Def[] = [
       const At = [[a, c], [b, d]];
       const Bt = [[e, g], [f, h]];
       const R = [0, 1].map((i) => [0, 1].map((j) => Bt[i][0] * At[0][j] + Bt[i][1] * At[1][j]));
-      return { steps: [step("transposes", "transpose", MAT, [mat(At), mat(Bt)], mat(Bt)), step("product", "multiply", TS, ["B′A′"], mat(R))], answer: mat(R) };
+      return { steps: [step("transposes", "transpose", MAT, [mat(At), mat(Bt)], mat(Bt)), ...matrixProductSteps(Bt, At, TS), step("product", "multiply", TS, ["B′A′"], mat(R))], answer: mat(R) };
     },
     // independent: multiply A by B entry by entry, then swap rows and columns
     validate: ([a, b, c, d, e, f, g, h], v) => {
@@ -2760,6 +2763,8 @@ export const B17: Def[] = [
     limits: "Rules modulo n up to 12, tables on three elements built from a few standard operations, and five operations on 2 × 2 matrices; identity elements in tables are left out.",
   },
 ];
+// matrix-ops@1: per-entry arithmetic steps explain themselves the same way in every family
+B17.splice(0, B17.length, ...B17.map(entryOps));
 
 // ---------------------------------------------------------------- family-specific helpers (hoisted functions)
 

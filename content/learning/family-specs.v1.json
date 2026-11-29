@@ -60368,7 +60368,8 @@
    "explanations": [
     "entry-by-entry (conceptual): Matching entries were multiplied; in a matrix product each entry is a row of A times a column of B, added up.",
     "order-reversed (conceptual): BA was found; matrix multiplication is not commutative, and AB uses the rows of A with the columns of B.",
-    "row-by-row (procedural): Rows of A were multiplied with rows of B; use the COLUMNS of B."
+    "row-by-row (procedural): Rows of A were multiplied with rows of B; use the COLUMNS of B.",
+    "sign-dropped (prerequisite): A product of a positive and a negative number was made positive. Inside each entry, a positive times a negative is negative; two negatives give a positive."
    ],
    "teach": {
     "idea": "Entry (i, j) of AB combines row i of A with column j of B: multiply matching entries and add. In general AB ≠ BA.",
@@ -60385,7 +60386,7 @@
      }
     ]
    },
-   "fingerprint": "36dde471",
+   "fingerprint": "772fca9e",
    "validation": {
     "family": "apmmul",
     "deterministic": {
@@ -60488,7 +60489,7 @@
      }
     ]
    },
-   "fingerprint": "4fe31af0",
+   "fingerprint": "44a239d0",
    "validation": {
     "family": "apmlin",
     "deterministic": {
@@ -60587,7 +60588,7 @@
      }
     ]
    },
-   "fingerprint": "6632164b",
+   "fingerprint": "0d7993e6",
    "validation": {
     "family": "apmcost",
     "deterministic": {
@@ -62096,7 +62097,7 @@
      }
     ]
    },
-   "fingerprint": "68ad8103",
+   "fingerprint": "887561d2",
    "validation": {
     "family": "apmmod",
     "deterministic": {
@@ -62439,7 +62440,7 @@
      }
     ]
    },
-   "fingerprint": "0f1d0a7c",
+   "fingerprint": "a8498ec0",
    "validation": {
     "family": "aprot",
     "deterministic": {
@@ -62513,7 +62514,7 @@
      }
     ]
    },
-   "fingerprint": "e3d91669",
+   "fingerprint": "77e00d57",
    "validation": {
     "family": "aporth",
     "deterministic": {
@@ -62592,7 +62593,7 @@
      }
     ]
    },
-   "fingerprint": "61b2f304",
+   "fingerprint": "4bd42c08",
    "validation": {
     "family": "apcode",
     "deterministic": {
@@ -63236,7 +63237,7 @@
      }
     ]
    },
-   "fingerprint": "50667d56",
+   "fingerprint": "ccc96fc0",
    "validation": {
     "family": "aqsym",
     "deterministic": {
@@ -63331,7 +63332,7 @@
      }
     ]
    },
-   "fingerprint": "8308ea4f",
+   "fingerprint": "2e6054f3",
    "validation": {
     "family": "aqtrab",
     "deterministic": {

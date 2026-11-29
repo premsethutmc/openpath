@@ -1037,7 +1037,7 @@
    "kind": "card",
    "competency": "MATH.algebra.matrices",
    "title": "Operate on matrices",
-   "hash": "f9713e05",
+   "hash": "c6d60455",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -18265,7 +18265,7 @@
    "kind": "help",
    "competency": "MATH.algebra.matrices",
    "title": "A matrix product as a total bill",
-   "hash": "bbc6a5cd",
+   "hash": "acdd33aa",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18299,7 +18299,7 @@
    "kind": "help",
    "competency": "MATH.algebra.matrices",
    "title": "Solving a matrix equation kX ± A = B",
-   "hash": "76efe0ae",
+   "hash": "dfa44730",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18316,7 +18316,7 @@
    "kind": "help",
    "competency": "MATH.algebra.matrices",
    "title": "Modelling a situation with a matrix product",
-   "hash": "50f2ba32",
+   "hash": "8275d1a0",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18333,7 +18333,7 @@
    "kind": "help",
    "competency": "MATH.algebra.matrices",
    "title": "Multiplying two 2 × 2 matrices",
-   "hash": "ae93782d",
+   "hash": "dddf2ca9",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19191,7 +19191,7 @@
    "kind": "help",
    "competency": "MATH.matrices.transpose-symmetry",
    "title": "The transpose of a product of 2 × 2 matrices",
-   "hash": "5e4d4147",
+   "hash": "6aa27a77",
    "source": "rule",
    "from": "steps",
    "classes": [

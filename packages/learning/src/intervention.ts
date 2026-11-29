@@ -21,7 +21,7 @@ import { rateOf, type InterventionSummary, type MisconceptionRecord, type RuleSt
 import { poolFamilies, moduleFor, question, type Module, type Strategy } from "./content";
 import { diagnose, type Diagnosis } from "./diagnostic";
 import { DAY, evidenceFor, independentAttempt, nativeItem, questionSteps, rightAnswer, type SkillEvidence } from "./evidence";
-import { exposureKey, gradeOfQuestion, parseProblem, phaseOf as phaseOfQ, phasePool, problemKeyOf, problemOf, type Phase } from "./families";
+import { exposureKey, FAMILIES, gradeOfQuestion, parseProblem, phaseOf as phaseOfQ, phasePool, problemKeyOf, problemOf, type Phase } from "./families";
 import { graph, walkSupports } from "./graph";
 import { learnerVector } from "./learner-vector";
 import { quarantined } from "./question-status";
@@ -114,10 +114,17 @@ export const proveRepair = () => (PREREQ as { __openpathProveRepair?: boolean })
 export const proveContext = (original: string) => `prove:${original}`;
 const PROVE_WRONG = 2;
 /** The same supports, most doubtful first by the learner vector; equal doubt keeps the graph's order. */
-function byDoubt<T extends { id: string }>(supports: T[], records: LearnerRecords): T[] {
+/**
+ * relevance-first@1: doubt orders supports only within one relevance tier, never across them. A skill the problem's own steps
+ * use comes before what the competency graph names, and a direct support before a deeper one: a skill is checked because the
+ * problem needs it, and only then because the learner may be weak in it (a low estimate on an unrelated skill never jumps
+ * ahead of the arithmetic inside the problem).
+ */
+function byDoubt<T extends { id: string; type?: string; depth?: number }>(supports: T[], records: LearnerRecords): T[] {
   const vector = learnerVector(records);
   const doubt = (id: string) => vector.get(graph.evidenceTarget(id))?.estimate ?? 0.5;
-  return supports.map((s, i) => ({ s, i, d: doubt(s.id) })).sort((x, y) => x.d - y.d || x.i - y.i).map((x) => x.s);
+  const tier = (s: T) => (s.type === "uses" ? 0 : s.depth ?? 1);
+  return supports.map((s, i) => ({ s, i, t: tier(s), d: doubt(s.id) })).sort((x, y) => x.t - y.t || x.d - y.d || x.i - y.i).map((x) => x.s);
 }
 /** When a lesson on a skill this one builds on was last given (null: never, or the switch is off). */
 function reopenedAt(competency: string, records: LearnerRecords): string | null {
@@ -1183,7 +1190,12 @@ export function questionSupports(originalQid: string, records: LearnerRecords): 
   const steps = problemOf(originalQid)?.steps ?? [];
   // operation-tags@2: a step's `uses` (the integer arithmetic inside a factorising step) is a skill it uses too
   const used = [...new Set(steps.flatMap((s) => [String(s.competency ?? ""), ...((s as { uses?: string }).uses ? [(s as { uses?: string }).uses!] : [])]).filter((id) => graph.byId.has(id)).map((id) => graph.evidenceTarget(id)))].filter((id) => id !== own && eligible(id));
-  if (!used.length) return walk;
+  // question-needs@1: a family that declares what its questions need is checked on exactly that, not on the whole skill's supports
+  const needs = !used.length ? FAMILIES.get(problemOf(originalQid)?.family ?? "")?.needs : undefined;
+  if (needs) used.push(...needs.filter((id) => graph.byId.has(id)).map((id) => graph.evidenceTarget(id)).filter((id) => id !== own && eligible(id)));
+  // grade-eligible@1: the graph's supports pass the same grade check as the skills the steps use (a readiness route keeps its own)
+  if (needs && !used.length) return [];
+  if (!used.length) return walk.filter((s) => grade === null || !!records.readinessRoute?.includes(s.id) || graph.get(s.id).gradeRange[0] <= grade);
   // closest to the problem's own topic first: a used skill the competency-level relations also name, then one of the same
   // strand, then the rest in solution order (a stable sort keeps step order within each rank)
   const rank = (id: string) => (walk.some((s) => s.id === id) ? 0 : graph.get(id).strand === graph.get(own).strand ? 1 : 2);
@@ -1199,7 +1211,8 @@ export function questionSupports(originalQid: string, records: LearnerRecords): 
   };
   if (near.length) withSupports([...near, ...far]);
   else { for (const s of walk) put(s); withSupports(far); }
-  return out;
+  // relevance-first@1: a skill the problem's own steps use is marked so even when the graph also names it
+  return out.map((s) => (used.includes(s.id) && s.type !== "uses" ? { ...s, depth: 1, via: q.competency, type: "uses" as const, assessable: true } : s));
 }
 
 /** prove-repair@1: the next question that proves a repair, or that it is proven, or that it failed. */

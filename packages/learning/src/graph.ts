@@ -53,7 +53,11 @@ export interface RelationOptions {
   audit?: boolean;
 }
 
-const base: Competency[] = curriculum.competencies.map((c) => ({ id: c.id, name: c.name, description: c.description, strand: c.strand, gradeRange: c.gradeRange as [number, number], objectives: c.objectives, status: "provisional" }));
+// matrix-placement@1: where a board teaches a competency earlier than the frozen inventory says (TN Class 10 matrices), the
+// learning graph uses that placement; curriculum.v1.json itself stays byte-for-byte unchanged
+const placed = new Map(((additions as { placements?: { competency: string; gradeRange: number[] }[] }).placements ?? []).map((p) => [p.competency, p.gradeRange as [number, number]]));
+const base: Competency[] = curriculum.competencies.map((c) => ({ id: c.id, name: c.name, description: c.description, strand: c.strand, gradeRange: placed.get(c.id) ?? (c.gradeRange as [number, number]), objectives: c.objectives, status: "provisional" }));
+for (const id of placed.keys()) if (!curriculum.competencies.some((c) => c.id === id)) throw new Error(`Placement ${id}: not an inventory competency`);
 const extra: Competency[] = additions.competencies.map((c) => {
   const parent = base.find((b) => b.id === c.partOf);
   if (!parent) throw new Error(`Addition ${c.id}: unknown parent ${c.partOf}`);
