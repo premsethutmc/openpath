@@ -378,6 +378,38 @@
    "kills": [
     "premature-mastery"
    ]
+  },
+  {
+   "id": "S23",
+   "policy": "immediate",
+   "pairedWith": "S23c",
+   "mustCheck": [
+    "the first answer is wrong because of the sign slip in moving a term",
+    "a question on linear equations is asked",
+    "a lesson on linear equations is given",
+    "linear equations are not shown on your own at any step while the slip remains",
+    "after the lesson, a never-asked equation is answered right alone, and the slip would have got it wrong",
+    "solved only after linear equations are taught"
+   ],
+   "kills": [
+    "answer-leak",
+    "incomplete-recovery"
+   ]
+  },
+  {
+   "id": "S23c",
+   "policy": "unsuccessful",
+   "pairedWith": "S23",
+   "mustCheck": [
+    "the first answer is wrong because of the sign slip in moving a term",
+    "a question on linear equations is asked",
+    "stops for a teacher or parent",
+    "linear equations are never shown on your own",
+    "not counted as solved"
+   ],
+   "kills": [
+    "premature-mastery"
+   ]
   }
  ]
 }

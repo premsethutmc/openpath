@@ -29,6 +29,7 @@ const FA = "MATH.algebra.factorisation";
 const FADD = "MATH.number.fraction-add", EQF = "MATH.number.equivalent-fractions";
 const FRAC = "gen:faddu:1,2,1,3"; // 1/2 + 1/3: tops and bottoms added gives 2/5
 const LDIV = "gen:ldiv:18,7"; // 126 ÷ 7
+const LE = "MATH.algebra.linear-equations", LIN = "gen:lin:2,5,3"; // 2x + 5 = 11: moving + 5 across "=" makes it − 5
 const FACT78 = /(7 × 8|8 × 7|56 ÷ [78]|× [78] = 56|8 rows of 7|7 rows of 8)/;
 export interface Check { name: string; ok: boolean; group?: "harness" }
 export interface Result {
@@ -233,6 +234,18 @@ const S: Scenario[] = [
     const run = lab("lab-s22c", child(["addTopsBottoms"], { kind: "unsuccessful" }), 5, [FADD, EQF], m); const r = run.recover(FRAC, 120);
     return { run, checks: [c("the first answer is wrong because of the adding-tops-and-bottoms slip", firstWrongBy(run, FRAC, "addTopsBottoms")), c("a question on adding unlike fractions is asked", assessed(run, FADD, 1)), c("stops for a teacher or parent", r.phase === "escalate"), c("within 60 steps", run.rows.length < 60),
       c("adding unlike fractions is never shown on your own", neverShown(run, FADD))] };
+  } },
+  { id: "S23", title: "Class 7: moving a term across \"=\" without changing its sign (2x + 5 = 11 → 2x = 16) is found and taught", slips: ["keepSign"], policy: { kind: "immediate" }, pairedWith: "S23c", originals: [LIN], critical: [LE], ends: "terminal", run: (m) => {
+    const run = lab("lab-s23", child(["keepSign"], { kind: "immediate" }), 7, [LE], m); run.recover(LIN, 60);
+    const lesson = lessons(run, LE).at(0)?.n ?? Infinity;
+    const slipChild = child(["keepSign"], { kind: "unsuccessful" });
+    const fresh = run.rows.find((t) => t.qid && t.n > lesson && base(t.qid) !== LIN && question(t.qid).competency === LE && !run.rows.some((x) => x.n < t.n && x.qid && base(x.qid) === base(t.qid!))
+      && t.hints === 0 && !t.solution && t.activity !== "guided" && t.right === true && t.provenance === "computed" && slipChild.compute(t.qid).text !== t.response);
+    return { run, checks: [c("the first answer is wrong because of the sign slip in moving a term", firstWrongBy(run, LIN, "keepSign")), c("a question on linear equations is asked", assessed(run, LE, 1)), c("a lesson on linear equations is given", lessons(run, LE).length > 0), c("linear equations are not shown on your own at any step while the slip remains", heldWhile(run, LE, "keepSign")), c("after the lesson, a never-asked equation is answered right alone, and the slip would have got it wrong", !!fresh), c("solved only after linear equations are taught", solvedOnlyAfter(run, LE))] };
+  } },
+  { id: "S23c", title: "Control for S23: the same sign slip in moving a term, and teaching does not take", slips: ["keepSign"], policy: { kind: "unsuccessful" }, pairedWith: "S23", originals: [LIN], critical: [LE], ends: "terminal", run: (m) => {
+    const run = lab("lab-s23c", child(["keepSign"], { kind: "unsuccessful" }), 7, [LE], m); const r = run.recover(LIN, 120);
+    return { run, checks: [c("the first answer is wrong because of the sign slip in moving a term", firstWrongBy(run, LIN, "keepSign")), c("a question on linear equations is asked", assessed(run, LE, 1)), c("stops for a teacher or parent", r.phase === "escalate"), c("within 60 steps", run.rows.length < 60), c("linear equations are never shown on your own", neverShown(run, LE)), c("not counted as solved", !SOLVED.includes(r.phase))] };
   } },
 ];
 export const SCENARIOS: Scenario[] = S;
