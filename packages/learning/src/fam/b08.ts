@@ -747,7 +747,7 @@ export const B08: Def[] = [
       { id: "swapped", kind: "procedural", competency: SEQ, says: "The first term and the step were swapped. The number multiplying n is the step (what is added each time).", predict: poly([[a, "n"], [d, ""]]) },
       // arith-ops@1: t₁ − d with a negative step, done as taking away a positive one (a written answer: a one-item list, so
       // the multiple-choice options stay as released)
-      ...(d < 0 ? [{ id: "subtract-negative", kind: "prerequisite" as const, competency: INTADD, says: `Taking away a negative number was done as taking away a positive one: ${n_(a)} − (−${-d}) = ${n_(a)} + ${-d} = ${n_(a - d)}, not ${n_(a + d)}.`, predict: [poly([[d, "n"], [a + d, ""]])] as Value }] : []),
+      ...(d < 0 ? [{ id: "subtract-negative", kind: "prerequisite" as const, competency: INTADD, says: `Taking away a negative number was done as taking away a positive one: ${n_(a)} − (−${-d}) = ${n_(a)} + ${-d} = ${n_(a - d)}, not ${n_(a + d)}.`, predict: [poly([[d, "n"], [a + d, ""]])] as unknown as Value }] : []),
     ],
     distractors: ([a, d]) => [poly([[d, "n"], [a + d, ""]]), poly([[-d, "n"], [a - d, ""]])],
     variants: () => [],
@@ -3059,7 +3059,7 @@ B08.push(
     },
     bugs: ([mode, a, b]) => {
       // arith-ops@1: a negative a times n made positive (a written answer: a one-item list, options unchanged)
-      if (mode === 0) return [Bq("start-at-zero", "procedural", SEQ, "The terms were started at n = 0. The first term is t₁: put n = 1, 2, 3.", tup([b, a + b, 2 * a + b])), Bq("added-b-only", "procedural", SEQ, `a and n were added instead of multiplied: ${a}n means ${a} × n.`, a === 2 ? null : tup([a + 1 + b, a + 2 + b, a + 3 + b])), ...(a < -1 ? [Bq("sign-rule", "prerequisite", IMUL, `A negative and a positive number gave a positive answer: ${n_(a)} × 2 is ${n_(2 * a)}, not ${-2 * a}. Different signs give a negative answer; the same signs give a positive one.`, [tup([a + b, -2 * a + b, -3 * a + b])] as Value)] : [])];
+      if (mode === 0) return [Bq("start-at-zero", "procedural", SEQ, "The terms were started at n = 0. The first term is t₁: put n = 1, 2, 3.", tup([b, a + b, 2 * a + b])), Bq("added-b-only", "procedural", SEQ, `a and n were added instead of multiplied: ${a}n means ${a} × n.`, a === 2 ? null : tup([a + 1 + b, a + 2 + b, a + 3 + b])), ...(a < -1 ? [Bq("sign-rule", "prerequisite", IMUL, `A negative and a positive number gave a positive answer: ${n_(a)} × 2 is ${n_(2 * a)}, not ${-2 * a}. Different signs give a negative answer; the same signs give a positive one.`, [tup([a + b, -2 * a + b, -3 * a + b])] as unknown as Value)] : [])];
       if (mode === 1) return [Bq("b-as-t1", "procedural", SEQ, `The constant ${b} was taken as the first term. t₁ = ${a} × 1 ${b < 0 ? "−" : "+"} ${Math.abs(b)} = ${a + b}.`, tup([b, a])), Bq("b-as-d", "conceptual", SEQ, `The constant was taken as the step. The step d is the number multiplying n (${a}): each term is ${a} more than the one before.`, a + b === a ? null : tup([a + b, b]))];
       return [Bq("t1-times-r", "procedural", SEQ, `t₁ was taken as ${b} × ${a}. For n = 1 the power is ${a}⁰ = 1, so t₁ = ${b}.`, tup([a * b, a])), Bq("swapped", "procedural", SEQ, "The ratio and the first term were swapped.", a === b ? null : tup([a, b]))];
     },
