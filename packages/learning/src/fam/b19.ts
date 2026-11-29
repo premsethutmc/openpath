@@ -114,6 +114,76 @@ const lin3 = (a: number, b: number, c: number, d: number) => `${poly([[R_(a), "x
 const sqTerm = (v: string, a: number) => (a === 0 ? `${v}²` : `(${v} ${a > 0 ? "−" : "+"} ${Math.abs(a)})²`);
 const P2 = (x: number, y: number) => `(${mi(x)}, ${mi(y)})`;
 const P3 = (p: number[]) => `(${p.map(mi).join(", ")})`;
+
+// ---- line-ops@1: the whole-number arithmetic inside a line's working (rise and run, m·x₁, ax₀ + by₀ + c), one step per
+// operation with two numbers in and one out, so recovery can see the sign rule it uses (operationTagged adds `uses:
+// integer-add` to a difference with a negative number and `uses: integer-multiply` to a product with a negative factor).
+// The method's own steps stay as they were. Step ids start with "op-" and are explained by `lineOps` below.
+type ArOp = "add" | "subtract" | "multiply" | "divide";
+const AR: Record<ArOp, (a: number, b: number) => number> = { add: (a, b) => a + b, subtract: (a, b) => a - b, multiply: (a, b) => a * b, divide: (a, b) => a / b };
+const ar = (id: string, op: ArOp, a: number, b: number): Step => S(`op-${id}`, op, LINE, [a, b], AR[op](a, b));
+/** A product with a factor 0 says nothing about the sign rule: it is left out (the sum after it stays). */
+const nz = (steps: Step[]) => steps.filter((s) => !(s.op === "multiply" && s.inputs.includes(0)));
+/** A second number as printed after an operation sign: (−6) in brackets. */
+const pn = (v: number) => (v < 0 ? `(−${-v})` : String(v));
+/** subtract-negative@1: taking away a negative number done as taking away its size (−3 − (−6) worked out as −3 − 6). */
+const subSlip = (a: number, b: number) => (b < 0 ? a + b : a - b);
+/** sign-rule@1: a product with exactly one negative factor given a positive sign. */
+const mulSlip = (a: number, b: number) => (a < 0 !== b < 0 && a !== 0 && b !== 0 ? -a * b : a * b);
+/** A question of integer addition on exactly this subtraction (gen:aiint takes a − b with numbers from −40 to 40, not 0). */
+const subProbe = (a: number, b: number) => (a !== 0 && b < 0 && Math.abs(a) <= 40 && Math.abs(b) <= 40 ? { probe: `gen:aiint:${a},${b},1` } : {});
+/** A question of integer multiplication on exactly this product (gen:ajimul takes −15 to 15, not 0 or ±1, one negative). */
+const mulProbe = (a: number, b: number) => (Math.abs(a) >= 2 && Math.abs(b) >= 2 && Math.abs(a) <= 15 && Math.abs(b) <= 15 && (a < 0 || b < 0) ? { probe: `gen:ajimul:${a},${b}` } : {});
+/**
+ * A prerequisite slip's answer given as a list of one: it is read in a typed answer like any prediction, but the
+ * multiple-choice options (built from single predictions) stay exactly as they were.
+ */
+const oneOf = (v: Value | null): Value | null => (v === null ? null : ([v] as unknown as Value));
+const OP_SYM: Record<string, string> = { add: "+", subtract: "−", multiply: "×", divide: "÷" };
+const SUB_WHY = "Taking away a negative number is the same as adding its size: 5 − (−3) = 5 + 3. Taking away a positive number moves down.";
+const MUL_WHY = "Multiply the sizes, then the sign: different signs give a negative product, the same signs a positive one.";
+const ADD_WHY = "Adding a negative number is the same as taking away its size: 4 + (−6) = 4 − 6 = −2.";
+const DIV_WHY = "Divide the sizes, then the sign: different signs give a negative answer, the same signs a positive one.";
+/** What each exposed operation is called in the working, and why it is done. */
+const OP_LABEL: Record<string, [string, string[]]> = {
+  "rise": ["Rise: y₂ − y₁", ["Up is the difference of the y numbers, B's minus A's.", SUB_WHY]],
+  "run": ["Run: x₂ − x₁", ["Across is the difference of the x numbers, in the same order, B's minus A's.", SUB_WHY]],
+  "run-c": ["Run from A to C: x₃ − x₁", ["C is on the same line, so the rise from A to C is the slope times this run.", SUB_WHY]],
+  "m-run": ["Rise from A to C: m × (x₃ − x₁)", ["Rise = slope × run, for any two points of a line.", MUL_WHY]],
+  "k": ["k = y₁ + rise from A to C", ["C's y is A's y moved up by that rise.", ADD_WHY]],
+  "m-x1": ["m × x₁", ["The slope times A's x is the part of A's y that comes from mx.", MUL_WHY]],
+  "c": ["c = y₁ − m·x₁", ["What is left of A's y is the number c.", SUB_WHY]],
+  "ax0": ["a × x₀", ["Put the point's x into ax.", MUL_WHY]],
+  "by0": ["b × y₀", ["Put the point's y into by.", MUL_WHY]],
+  "axby": ["ax₀ + by₀", ["Add the two parts together, keeping their signs.", ADD_WHY]],
+  "axbyc": ["ax₀ + by₀ + c", ["Then add the constant c.", ADD_WHY]],
+  "a2": ["a²", ["a² is a × a; a negative number times itself is positive."]],
+  "b2": ["b²", ["b² is b × b; a negative number times itself is positive."]],
+  "ab": ["a² + b²", ["Add the two squares: the distance formula divides by the square root of this sum."]],
+  "a1b2": ["a₁ × b₂", ["The first product of the parallel test a₁b₂ − a₂b₁.", MUL_WHY]],
+  "a2b1": ["a₂ × b₁", ["The second product of the parallel test.", MUL_WHY]],
+  "cross": ["a₁b₂ − a₂b₁", ["Take the second product from the first.", SUB_WHY]],
+  "a1a2": ["a₁ × a₂", ["The first product of the perpendicular test a₁a₂ + b₁b₂.", MUL_WHY]],
+  "b1b2": ["b₁ × b₂", ["The second product of the perpendicular test.", MUL_WHY]],
+  "dot": ["a₁a₂ + b₁b₂", ["Add the two products.", ADD_WHY]],
+  "sum": ["The sum", ["Add the two numbers, with their signs.", ADD_WHY]],
+  "half": ["Half of it", ["The midpoint is halfway: divide the sum by 2.", DIV_WHY]],
+  "twice": ["2 × y₁", ["The point nearer A counts A twice: (2y₁ + y₂)/3.", MUL_WHY]],
+  "third": ["Divide by 3", ["2 parts of A and 1 part of B make 3 parts.", DIV_WHY]],
+  "slope": ["Slope = −A ÷ B", ["From Ax + By + C = 0, y = −(A/B)x − C/B.", DIV_WHY]],
+  "y-int": ["y-intercept = −C ÷ B", ["The line crosses the y-axis where x = 0, so By = −C.", DIV_WHY]],
+  "x-int": ["x-intercept = −C ÷ A", ["The line crosses the x-axis where y = 0, so Ax = −C.", DIV_WHY]],
+};
+const opText = (s: Step) => {
+  const [a, b] = s.inputs as number[];
+  const v = s.op === "divide" ? rs(R_(a, b)) : mi(Number(s.value));
+  return `${OP_LABEL[s.id.slice(3)]?.[0] ?? "Work out"} = ${mi(a)} ${OP_SYM[s.op]} ${pn(b)} = ${v}`;
+};
+/** line-ops@1: a family whose steps include exposed operations explains them the same way (other steps unchanged). */
+const lineOps = (d: Def): Def => {
+  const why = d.stepWhy, explain = d.explain;
+  return { ...d, stepWhy: (s) => (s.id.startsWith("op-") ? OP_LABEL[s.id.slice(3)]?.[1] ?? [] : why ? why(s) : null), explain: (s) => (s.id.startsWith("op-") ? opText(s) : explain(s)) };
+};
 /** A vector a î + b ĵ + c k̂ as printed. */
 const vec = (p: number[]) => {
   const u = ["î", "ĵ", "k̂"];
@@ -491,6 +561,18 @@ const aspairang: Def = {
 };
 
 // ---- straight lines
+/**
+ * subtract-negative@1 in a slope: y₂ − y₁ and x₂ − x₁ worked out with a negative y₁ (or x₁) taken away as its size
+ * (−3 − (−6) as −3 − 6 = −9), each difference on its own; the rest of the working is right. `from` turns the slipped
+ * rise and run into the family's answer.
+ */
+const riseRunSlip = (x1: number, y1: number, x2: number, y2: number, from: (rise: number, run: number) => Value | null): Bug[] => {
+  if (y1 >= 0 && x1 >= 0) return [];
+  const rise = subSlip(y2, y1), run = subSlip(x2, x1);
+  if (run === 0) return [];
+  const [a, b] = y1 < 0 ? [y2, y1] : [x2, x1];
+  return [{ id: "subtract-negative", kind: "prerequisite", competency: "MATH.number.integer-add", says: `Taking away a negative number was done as taking away its size: ${mi(a)} − ${pn(b)} = ${mi(a)} + ${-b} = ${mi(a - b)}, not ${mi(subSlip(a, b))}.`, predict: oneOf(from(rise, run)), ...subProbe(a, b) }];
+};
 const asline: Def = {
   id: "asline",
   arity: 4,
@@ -505,7 +587,9 @@ const asline: Def = {
     const m = R_(y2 - y1, x2 - x1);
     const c = rsub(R_(y1), rmul(m, R_(x1)));
     const ans = poly([[m, "x"], [c, ""]]);
-    return { steps: [S("slope", "divide", LINE, [y2 - y1, x2 - x1], rs(m)), S("intercept", "substitute", LINE, [x1, y1, rs(m)], rs(c)), S("equation", "write", LINE, [rs(m), rs(c)], ans)], answer: ans };
+    // line-ops@1: rise and run, and (for a whole-number slope) m·x₁ and y₁ − m·x₁, as their own steps
+    const mx = m[1] === 1 && x1 !== 0 && m[0] !== 0 ? [ar("m-x1", "multiply", m[0], x1), ar("c", "subtract", y1, m[0] * x1)] : [];
+    return { steps: [ar("rise", "subtract", y2, y1), ar("run", "subtract", x2, x1), S("slope", "divide", LINE, [y2 - y1, x2 - x1], rs(m)), ...mx, S("intercept", "substitute", LINE, [x1, y1, rs(m)], rs(c)), S("equation", "write", LINE, [rs(m), rs(c)], ans)], answer: ans };
   },
   // independent: the answer must pass through both points and be a straight line (collinear sample points)
   validate: ([x1, y1, x2, y2], v) => {
@@ -521,6 +605,7 @@ const asline: Def = {
       B("slope-upside-down", "conceptual", LINE, "The slope was found as (change in x)/(change in y); slope is rise over run, (y₂ − y₁)/(x₂ − x₁).", y1 !== y2 ? withC(R_(x2 - x1, y2 - y1)) : null),
       B("mixed-order", "procedural", LINE, "The subtraction order was mixed (y₂ − y₁ on top but x₁ − x₂ below), which changes the sign of the slope.", m[0] !== 0 ? withC([-m[0], m[1]]) : null),
       B("intercept-sign", "procedural", LINE, `In y − y₁ = m(x − x₁), the term −m·x₁ was added instead of subtracted when finding c.`, x1 !== 0 && m[0] !== 0 ? poly([[m, "x"], [radd(R_(y1), rmul(m, R_(x1))), ""]]) : null),
+      ...riseRunSlip(x1, y1, x2, y2, (rise, run) => withC(R_(rise, run))),
     ];
   },
   distractors: ([x1, y1, x2, y2]) => {
@@ -547,6 +632,14 @@ const asline: Def = {
   limits: "Lines through two whole-number points that are not vertical; the answer is written in slope-intercept form.",
 };
 
+/** sign-rule@1 in ax₀ + by₀ + c: each product with one negative factor made positive, then added as usual. */
+const signSlip = (a: number, x0: number, b: number, y0: number, c: number, N: number): Bug[] => {
+  const p1 = mulSlip(a, x0), p2 = mulSlip(b, y0);
+  if (p1 === a * x0 && p2 === b * y0) return [];
+  const n = p1 + p2 + c;
+  const [u, w] = p1 !== a * x0 ? [a, x0] : [b, y0];
+  return [{ id: "sign-rule", kind: "prerequisite", competency: "MATH.number.integer-multiply", says: `A product with one negative number was made positive: ${mi(u)} × ${pn(w)} = ${mi(u * w)}. Different signs give a negative product.`, predict: n === 0 ? null : oneOf(sq(R_(Math.abs(n), N), N)), ...mulProbe(u, w) }];
+};
 const asperpd: Def = {
   id: "asperpd",
   arity: 5,
@@ -568,7 +661,10 @@ const asperpd: Def = {
     const n = a * x0 + b * y0 + c;
     const N = a * a + b * b;
     const ans = sq(R_(Math.abs(n), N), N);
-    return { steps: [S("substitute", "substitute", LINE, [x0, y0], n), S("normal", "evaluate", DIST, [a, b], `√${N}`), S("divide", "divide", LINE, [Math.abs(n), N], ans)], answer: ans };
+    // line-ops@1: ax₀, by₀, their sum, + c, and a², b², a² + b² as their own steps
+    const put = nz([ar("ax0", "multiply", a, x0), ar("by0", "multiply", b, y0), ar("axby", "add", a * x0, b * y0), ar("axbyc", "add", a * x0 + b * y0, c)]);
+    const sqs = nz([ar("a2", "multiply", a, a), ar("b2", "multiply", b, b), ar("ab", "add", a * a, b * b)]);
+    return { steps: [...put, S("substitute", "substitute", LINE, [x0, y0], n), ...sqs, S("normal", "evaluate", DIST, [a, b], `√${N}`), S("divide", "divide", LINE, [Math.abs(n), N], ans)], answer: ans };
   },
   // independent: twice the area of the triangle formed with two points of the line, divided by their distance
   validate: ([a, b, c, x0, y0], v) => {
@@ -585,6 +681,7 @@ const asperpd: Def = {
       B("no-absolute-value", "procedural", LINE, "The value of ax₀ + by₀ + c was negative and its sign was kept; a distance is never negative, so take the absolute value.", n < 0 ? sq(R_(n, N), N) : null),
       B("no-square-root", "recall", LINE, `The denominator is √(a² + b²) = √${N}, not ${N}.`, N !== 1 ? rs(R_(Math.abs(n), N)) : null),
       B("constant-left-out", "procedural", LINE, `The constant ${mi(c)} was left out when the point was substituted into ax + by + c.`, c !== 0 ? sq(R_(Math.abs(a * x0 + b * y0), N), N) : null),
+      ...signSlip(a, x0, b, y0, c, N),
     ];
   },
   distractors: ([a, b, c, x0, y0]) => {
@@ -787,7 +884,10 @@ const aspar: Def = {
   choices: () => PARCH,
   solve: ([a1, b1, a2, b2]) => {
     const kind = a1 * b2 - a2 * b1 === 0 ? 0 : a1 * a2 + b1 * b2 === 0 ? 1 : 2;
-    return { steps: [S("cross", "evaluate", LINE, [a1, b1, a2, b2], a1 * b2 - a2 * b1), S("dot", "evaluate", LINE, [a1, a2, b1, b2], a1 * a2 + b1 * b2), S("decide", "compare", LINE, [kind], kind)], answer: kind };
+    // line-ops@1: the products and their difference (parallel test) and sum (perpendicular test) as their own steps
+    const cross = nz([ar("a1b2", "multiply", a1, b2), ar("a2b1", "multiply", a2, b1), ar("cross", "subtract", a1 * b2, a2 * b1)]);
+    const dot = nz([ar("a1a2", "multiply", a1, a2), ar("b1b2", "multiply", b1, b2), ar("dot", "add", a1 * a2, b1 * b2)]);
+    return { steps: [...cross, S("cross", "evaluate", LINE, [a1, b1, a2, b2], a1 * b2 - a2 * b1), ...dot, S("dot", "evaluate", LINE, [a1, a2, b1, b2], a1 * a2 + b1 * b2), S("decide", "compare", LINE, [kind], kind)], answer: kind };
   },
   // independent: the angle between the direction vectors (b, −a), measured with arccos
   validate: ([a1, b1, a2, b2], v) => {
@@ -3383,7 +3483,9 @@ const ascoll: Def = {
   solve: ([x1, y1, x2, y2, x3]) => {
     const m = R_(y2 - y1, x2 - x1);
     const k = radd(R_(y1), rmul(m, R_(x3 - x1)));
-    return { steps: [S("slope", "divide", LINE, [y2 - y1, x2 - x1], rs(m)), S("equal", "solve", LINE, ["slope AC = slope AB"], rs(k))], answer: rs(k) };
+    // line-ops@1: rise and run of AB, the run from A to C and (for a whole-number slope) the rise to C and k, as their own steps
+    const toC = m[1] === 1 && m[0] !== 0 && x3 !== x1 ? [ar("m-run", "multiply", m[0], x3 - x1), ar("k", "add", y1, m[0] * (x3 - x1))] : [];
+    return { steps: [ar("rise", "subtract", y2, y1), ar("run", "subtract", x2, x1), S("slope", "divide", LINE, [y2 - y1, x2 - x1], rs(m)), ar("run-c", "subtract", x3, x1), ...toC, S("equal", "solve", LINE, ["slope AC = slope AB"], rs(k))], answer: rs(k) };
   },
   // independent: the area of triangle ABC (shoelace) is zero for the answer
   validate: ([x1, y1, x2, y2, x3], v) => {
@@ -3397,6 +3499,8 @@ const ascoll: Def = {
     return [
       B("run-over-rise", "conceptual", LINE, "The slope was taken as (change in x)/(change in y); slope is (y₂ − y₁)/(x₂ − x₁).", rs(inv) !== rs(k) ? rs(inv) : null),
       B("order-mixed", "procedural", LINE, "The subtraction order was mixed (y₂ − y₁ over x₁ − x₂), which changes the sign of the slope.", rs(mixedOrder) !== rs(k) ? rs(mixedOrder) : null),
+      // subtract-negative@1: the same slip in every difference with a negative A (rise, run, and the run from A to C)
+      ...riseRunSlip(x1, y1, x2, y2, (rise, run) => rs(radd(R_(y1), rmul(R_(rise, run), R_(subSlip(x3, x1)))))),
     ];
   },
   distractors: ([x1, y1, x2, y2, x3]) => {
@@ -3479,7 +3583,15 @@ const aslineq: Def = {
   solve: (p) => {
     const ans = aslineqAns(p);
     const form = ["y − y₁ = m(x − x₁)", "x/a + y/b = 1", "x/k + y/k = 1 through the point", "x/a + y/b = 1 with a, b twice the coordinates", "x = (x₁ + x₂)/2", "y = (2y₁ + y₂)/3", "x cos ω + y sin ω = p"][p[0]];
-    return { steps: [S("form", "write", LINE, [p[0]], form), S("answer", "rearrange", LINE, [], ans)], answer: ans };
+    // line-ops@1: the whole-number arithmetic of each kind as its own steps (m·x₁ and y₁ − m·x₁; a + b; (x₁ + x₂)/2; 2y₁ + y₂)
+    const [kind, a, b, c, d] = p;
+    const ops =
+      kind === 0 && d === 1 && a !== 0 ? [ar("m-x1", "multiply", c, a), ar("c", "subtract", b, c * a)]
+      : kind === 2 ? [ar("sum", "add", a, b)]
+      : kind === 4 ? [ar("sum", "add", a, c), ar("half", "divide", a + c, 2)]
+      : kind === 5 ? [ar("twice", "multiply", 2, b), ar("sum", "add", 2 * b, d), ...((2 * b + d) % 3 === 0 ? [ar("third", "divide", 2 * b + d, 3)] : [])]
+      : [];
+    return { steps: [S("form", "write", LINE, [p[0]], form), ...ops, S("answer", "rearrange", LINE, [], ans)], answer: ans };
   },
   // independent: the answer line checked against the data (points, slope, intercepts found from the line, the foot of the perpendicular from O)
   validate: (p, v) => {
@@ -3658,7 +3770,9 @@ const asgenf: Def = {
     const ans = asgenfAns(p);
     const [kind, A, Bc, Cc] = p;
     const how = kind === 3 || kind === 6 ? `divide by ${Cc > 0 ? "−" : ""}√(${A * A + Bc * Bc})` : kind <= 2 ? `y = ${rhsR(R_(-A, Bc), R_(-Cc, Bc))}` : `slope ${kind === 4 ? rs(R_(-A, Bc)) : rs(R_(Bc, A))}`;
-    return { steps: [S("convert", "rearrange", LINE, [kind], how), S("answer", "read", LINE, [], ans)], answer: ans };
+    // line-ops@1: the signed division that gives the slope or an intercept as its own step
+    const ops = kind === 0 ? [ar("slope", "divide", -A, Bc)] : kind === 1 ? [ar("y-int", "divide", -Cc, Bc)] : kind === 2 ? [ar("x-int", "divide", -Cc, A)] : [];
+    return { steps: [S("convert", "rearrange", LINE, [kind], how), ...ops, S("answer", "read", LINE, [], ans)], answer: ans };
   },
   // independent: points of the given line found by solving it at two values of x (or y), and the answer checked against them
   validate: (p, v) => {
@@ -4721,7 +4835,7 @@ const asfam: Def = {
 export const B19: Def[] = [
   aslocus, aslocpar,
   aspair, aspairang,
-  asline, asperpd, asparld, aslang, aspar,
+  lineOps(asline), lineOps(asperpd), asparld, aslang, lineOps(aspar),
   astan, astanc,
   asdist3, assect3, asoct,
   asdcos, aslrel, asangl, asfoot,
@@ -4734,6 +4848,6 @@ export const B19: Def[] = [
   asaddp, asmex,
   asbayes, astotp,
   asbinom, asbinmv,
-  ascinv, asconj, asslope, ascoll, aslineq, aslinpar, asgenf, asevset, asadd3, asbern, asleq, asint3, asplaneq, asplang, astaneh, aspairbis, asside, asfam,
+  ascinv, asconj, asslope, lineOps(ascoll), lineOps(aslineq), aslinpar, lineOps(asgenf), asevset, asadd3, asbern, asleq, asint3, asplaneq, asplang, astaneh, aspairbis, asside, asfam,
 ];
 void RV;

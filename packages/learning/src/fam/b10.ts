@@ -1333,12 +1333,18 @@ export const B10: Def[] = [
       const x = a / b;
       const y = c / d;
       const v = [x + y, x - y, x * y, x / y][o];
+      // arith-ops@1: the signed whole-number work inside (new numerators, their sum or difference, the products of tops
+      // and of bottoms, the last division) is its own steps, so a sign slip there is seen as integer arithmetic
+      const L = (b * d) / gcd(b, d);
+      const n1 = a * (L / b), n2 = c * (L / d);
+      const op = (id: string, o2: string, x1: number, x2: number, val: number): Step => ({ id, op: o2, competency: RQ, inputs: [x1, x2], value: val });
+      const top = o === 2 ? a * c : a * d, bottom = o === 2 ? b * d : b * c;
       const steps: Step[] =
         o < 2
-          ? [{ id: "common", op: "rewrite", competency: "MATH.number.equivalent-fractions", inputs: [b, d], value: (b * d) / gcd(b, d) }, { id: "combine", op: o ? "subtract" : "add", competency: RQ, inputs: [`${a}/${b}`, `${c}/${d}`], value: v }]
+          ? [{ id: "common", op: "rewrite", competency: "MATH.number.equivalent-fractions", inputs: [b, d], value: L }, op("top-1", "multiply", a, L / b, n1), op("top-2", "multiply", c, L / d, n2), op("tops", o ? "subtract" : "add", n1, n2, o ? n1 - n2 : n1 + n2), op("over", "divide", o ? n1 - n2 : n1 + n2, L, v), { id: "combine", op: o ? "subtract" : "add", competency: RQ, inputs: [`${a}/${b}`, `${c}/${d}`], value: v }]
           : o === 2
-            ? [{ id: "multiply", op: "multiply", competency: RQ, inputs: [`${a}/${b}`, `${c}/${d}`], value: v }]
-            : [{ id: "flip", op: "reciprocal", competency: RQ, inputs: [`${c}/${d}`], value: d / c }, { id: "multiply", op: "multiply", competency: RQ, inputs: [`${a}/${b}`, `${d}/${c}`], value: v }];
+            ? [op("tops", "multiply", a, c, top), op("bottoms", "multiply", b, d, bottom), op("over", "divide", top, bottom, v), { id: "multiply", op: "multiply", competency: RQ, inputs: [`${a}/${b}`, `${c}/${d}`], value: v }]
+            : [{ id: "flip", op: "reciprocal", competency: RQ, inputs: [`${c}/${d}`], value: d / c }, op("tops", "multiply", a, d, top), op("bottoms", "multiply", b, c, bottom), op("over", "divide", top, bottom, v), { id: "multiply", op: "multiply", competency: RQ, inputs: [`${a}/${b}`, `${d}/${c}`], value: v }];
       return { steps, answer: v };
     },
     // independent: the inverse operation takes the answer back to the first number
@@ -1363,10 +1369,10 @@ export const B10: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "common": ["Fractions can only be added or taken away when their denominators are the same."], "combine": ["With the same denominator, the numerators are combined, keeping their signs."], "multiply": ["To multiply fractions, multiply the tops and multiply the bottoms. Two negatives multiply to a positive."], "flip": ["Dividing by a number is the same as multiplying by its reciprocal."] };
+      const w: Record<string, string[]> = { "common": ["Fractions can only be added or taken away when their denominators are the same."], "combine": ["With the same denominator, the numerators are combined, keeping their signs."], "multiply": ["To multiply fractions, multiply the tops and multiply the bottoms. Two negatives multiply to a positive."], "flip": ["Dividing by a number is the same as multiplying by its reciprocal."], "top-1": ["Rewrite the first fraction over the common denominator: multiply its top by the same number as its bottom, keeping the sign."], "top-2": ["Do the same for the second fraction."], "tops|add": ["Add the new tops with their signs: adding a negative number takes it away."], "tops|subtract": ["Take the second top away from the first, with their signs: taking away a negative number adds it."], "tops|multiply": ["Multiply the tops: different signs give a negative product, the same signs a positive one."], "bottoms": ["Multiply the bottoms, keeping the sign."], "over": ["The result is the new top over the new bottom, in lowest terms, with its sign."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "common" ? `Common denominator: ${s.value}` : s.id === "flip" ? `Dividing by ${s.inputs[0]} is multiplying by its reciprocal` : `${String(s.inputs[0]).replace(/^-/, "−")} ${s.op === "add" ? "+" : s.op === "subtract" ? "−" : "×"} ${String(s.inputs[1]).startsWith("-") ? `(${String(s.inputs[1]).replace(/^-/, "−")})` : s.inputs[1]} = ${fmtQ(Number(s.value))}`),
+    explain: (s) => (["top-1", "top-2", "tops", "bottoms", "over"].includes(s.id) ? `${{ "top-1": "First top", "top-2": "Second top", tops: "Tops", bottoms: "Bottoms", over: "Top ÷ bottom" }[s.id]}: ${n_(Number(s.inputs[0]))} ${{ add: "+", subtract: "−", multiply: "×", divide: "÷" }[s.op]} ${Number(s.inputs[1]) < 0 ? `(${n_(Number(s.inputs[1]))})` : s.inputs[1]} = ${fmtQ(Number(s.value))}` : s.id === "common" ? `Common denominator: ${s.value}` : s.id === "flip" ? `Dividing by ${s.inputs[0]} is multiplying by its reciprocal` : `${String(s.inputs[0]).replace(/^-/, "−")} ${s.op === "add" ? "+" : s.op === "subtract" ? "−" : "×"} ${String(s.inputs[1]).startsWith("-") ? `(${String(s.inputs[1]).replace(/^-/, "−")})` : s.inputs[1]} = ${fmtQ(Number(s.value))}`),
     domain: [[-8, 8], [2, 9], [-8, 8], [2, 9], [0, 3]],
     // dividing a positive number by a negative one has no sensible everyday form (a negative time)
     keep: ([a, , c, , o]) => !(o === 3 && c < 0 && a > 0),
