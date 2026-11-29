@@ -80,6 +80,20 @@ export class Calc {
   sub(x: Val, y: Val) { return this.fact("sub", x, y); }
   pow(x: Val, y: Val) { return this.fact("pow", x, y); }
   root(x: Val) { return this.fact("root", x, this.given(2)); }
+  /** the whole number whose square is x, found as the child does: the largest t whose square (its own t × t) fits in x */
+  sqrtBy(x: Val): Val {
+    let best = 0;
+    for (let t = 1; t <= 20; t++) if (this.ops.fact("mul", t, t).result <= x.v) best = t;
+    if (!best) return this.push("pick", [x.v], [x.ref], NaN, null, "no square fits");
+    const sq = this.fact("mul", this.given(best), this.given(best));
+    return this.push("pick", [x.v, sq.v], [x.ref, sq.ref], best, null, "largest number whose square fits");
+  }
+  /** the highest common factor, found as the child does: the largest g that its own division facts say divides both */
+  hcfBy(x: Val, y: Val): Val {
+    let g = 0;
+    for (let t = Math.min(Math.abs(x.v), Math.abs(y.v)); t >= 1 && !g; t--) if (Number.isInteger(this.ops.fact("div", x.v, t).result) && Number.isInteger(this.ops.fact("div", y.v, t).result)) g = t;
+    return this.push("pick", [x.v, y.v], [x.ref, y.ref], g || NaN, null, "largest number that divides both");
+  }
   compare(x: Val, note: string): Val { return this.push("compare", [x.v], [x.ref], x.v > 0 ? 2 : x.v === 0 ? 1 : 0, null, note); }
 }
 
@@ -146,6 +160,30 @@ const fmt = (v: number): string | null => {
   return null;
 };
 
+/** numbers typed as a tuple, "(3, -2)"; null when one of them is not a whole number */
+const tuple = (xs: number[]): string | undefined => (xs.every(Number.isInteger) ? `(${xs.join(", ")})` : undefined);
+
+/**
+ * two numbers r, s with r × s = P and r + s = S: for each number r that divides P, s = P ÷ r with the child's own
+ * division, kept when its own r + s comes to S; when none does (a slip changed a quotient), the pair whose sum came
+ * closest. Listing the divisors of P is not a fact any slip touches. The working of the pair given is recorded.
+ */
+function splitPair(calc: Calc, P: number, S: number): { r: number; s: number; exact: boolean } | null {
+  if (!Number.isInteger(P) || P === 0) return null;
+  const tryPair = (r: number) => { const s = calc.div(calc.given(P), calc.given(r)); return { r, s: s.v, sum: calc.add(calc.given(r), s).v }; };
+  let best: { r: number; s: number; sum: number } | null = null;
+  for (let r = -Math.abs(P); r <= Math.abs(P); r++) {
+    if (!r || P % r !== 0) continue;
+    const before = calc.steps.length; const t = tryPair(r); calc.steps.length = before;
+    if (!Number.isInteger(t.s) || !t.s) continue;
+    if (t.sum === S) { best = t; break; }
+    if (!best || Math.abs(t.sum - S) < Math.abs(best.sum - S)) best = t;
+  }
+  if (!best) return null;
+  tryPair(best.r);
+  return { r: best.r, s: best.s, exact: best.sum === S };
+}
+
 type Shape = (q: Question, calc: Calc) => { value: number | null; text?: string; route: string } | null;
 const SHAPES: Shape[] = [
   // How many (different) real solutions does Q = 0 have?
@@ -187,6 +225,99 @@ const SHAPES: Shape[] = [
     if (!m) return null;
     const c = (m[3] === "+" ? 1 : -1) * Number(m[4]), p = (m[5] === "+" ? 1 : -1) * Number(m[6]);
     return { value: calc.div(calc.given(c), calc.given(p)).v, route: "box = c ÷ p" };
+  },
+  // Factorise with an identity, typed as (a, b) or (c, b): a and b are the square roots of the first and last terms;
+  // c(x + b)(x − b) takes out the common factor c first (the number before x²) and roots what is left
+  (q, calc) => {
+    // the expression to factorise, from the plain question or its story (a garden, tiles, a rangoli)
+    const want = /type \((a|c), b\)\.|what is \((a|c), b\)\?/.exec(q.prompt);
+    const poly = /^Factorise (.+?) using an identity\./.exec(q.prompt) ?? /(?:area left for plants is|area left is|has an area of) (.+?) square (?:metres|cm|units)\b/.exec(q.prompt);
+    if (!want || !poly) return null;
+    const m = [poly[0], poly[1], "", want[1] ?? want[2]];
+    const co = (x: string) => calc.given(x === "" ? 1 : Number(x));
+    if (m[3] === "c") {
+      const t = /^(\d+)x² − (\d+)$/.exec(m[1]); if (!t) return null;
+      const c = co(t[1]); const b = calc.sqrtBy(calc.div(calc.given(Number(t[2])), c));
+      return { value: null, text: Number.isFinite(b.v) ? `(${c.v}, ${b.v})` : undefined, route: "common factor, then difference of squares" };
+    }
+    const t = /^(\d*)x² − (\d*)(y²)?$/.exec(m[1]) ?? /^(\d*)x² [+−] \d+xy? \+ (\d*)(y²)?$/.exec(m[1]);
+    if (!t || (t[2] === "" && !t[3])) return null;
+    const a = calc.sqrtBy(co(t[1])), b = calc.sqrtBy(co(t[2]));
+    return { value: null, text: Number.isFinite(a.v) && Number.isFinite(b.v) ? `(${a.v}, ${b.v})` : undefined, route: "square roots of the end terms" };
+  },
+  // Use an identity to factorise a cube sum or difference (or a³ + b³ + c³ − 3abc): the box is the product of the first
+  // bracket's two terms (a × b), read from the question's own first bracket
+  (q, calc) => {
+    if (!/^Use an identity to factorise: .* (?:What|Which) number goes in the box\?/.test(q.prompt)) return null;
+    const m = /= \((\d*)x \+ (\d*)y \+ (\d*)z\)\([^)]*□xy/.exec(q.prompt) ?? /= \((\d*)x [+−] (\d+)\)\([^)]*□x\s/.exec(q.prompt);
+    if (!m) return null;
+    const co = (x: string) => calc.given(x === "" ? 1 : Number(x));
+    return { value: calc.mul(co(m[1]), co(m[2])).v, route: "box = a × b" };
+  },
+  // Factorise g·xy(ax ± by) by the highest common factor: g is the HCF of the two coefficients, a and b what is left
+  (q, calc) => {
+    const m = /^Factorise (\d+)x²y [+−] (\d+)xy² completely by taking out the highest common factor\. Write it as g·xy\(ax [+−] by\) and type \(g, a, b\)\./.exec(q.prompt);
+    if (!m) return null;
+    const A = calc.given(Number(m[1])), B = calc.given(Number(m[2]));
+    const g = calc.hcfBy(A, B); if (!Number.isFinite(g.v)) return { value: null, text: undefined, route: "highest common factor" };
+    const a = calc.div(A, g), b = calc.div(B, g);
+    return { value: null, text: tuple([g.v, a.v, b.v]), route: "highest common factor" };
+  },
+  // Factorise by grouping, one factor (px + s) given: the other is (ax + b) with a = (x² term) ÷ p and b = (number term) ÷ s
+  (q, calc) => {
+    const m = /^Factorise (.+?) by grouping the first two terms and the last two terms\. One factor is \((−?\d*)x ([+−]) (\d+)\)\. Write the other as \(ax \+ b\) and type \(a, b\)\./.exec(q.prompt);
+    if (!m) return null;
+    const first = /^(\d*)x²/.exec(m[1]), last = /([+−]) (\d+)$/.exec(m[1]); if (!first || !last) return null;
+    const p = m[2] === "" ? 1 : m[2] === "−" ? -1 : num(m[2]), sv = (m[3] === "+" ? 1 : -1) * Number(m[4]);
+    const a = calc.div(calc.given(first[1] === "" ? 1 : Number(first[1])), calc.given(p));
+    const b = calc.div(calc.given((last[1] === "+" ? 1 : -1) * Number(last[2])), calc.given(sv));
+    return { value: null, text: tuple([a.v, b.v]), route: "grouping: divide the end terms by the given factor" };
+  },
+  // Factorise Ax² + Bx + C as (px + □)(rx + □) by splitting the middle term: for each number u that divides C, the
+  // other is v = C ÷ u, and the pair is kept when p × v + u × r comes to B — all with the child's own facts. When its own
+  // check never comes out (a slip changed a product), the child gives the pair whose middle term came closest
+  (q, calc) => {
+    // the plain question, or its story: "A rectangular mat has an area of (Ax² + Bx + C) square units. Its sides are (px + □) and (rx + □)"
+    const m = /^Factorise (\d*)x²(?: ([+−]) (\d*)x)? ([+−]) (\d+) by splitting the middle term\. Write it as \((\d*)x \+ □\)\((\d*)x \+ □\)/.exec(q.prompt)
+      ?? /has an area of \((\d*)x²(?: ([+−]) (\d*)x)? ([+−]) (\d+)\) square units\. Its sides are \((\d*)x \+ □\) and \((\d*)x \+ □\) units long/.exec(q.prompt);
+    if (!m) return null;
+    const B = m[2] ? (m[2] === "+" ? 1 : -1) * (m[3] ? Number(m[3]) : 1) : 0, C = (m[4] === "+" ? 1 : -1) * Number(m[5]);
+    const p = calc.given(m[6] ? Number(m[6]) : 1), r = calc.given(m[7] ? Number(m[7]) : 1);
+    const tryPair = (u: number) => {
+      const v = calc.div(calc.given(C), calc.given(u));
+      return { u, v: v.v, mid: calc.add(calc.mul(p, v), calc.mul(calc.given(u), r)).v };
+    };
+    let best: { u: number; v: number; mid: number } | null = null;
+    for (let u = -Math.abs(C); u <= Math.abs(C); u++) {
+      if (!u || C % u !== 0) continue; // the divisors of C: listing them is not a fact any slip touches
+      const before = calc.steps.length;
+      const t = tryPair(u);
+      calc.steps.length = before; // a pair tried and dropped is not part of the working
+      if (!Number.isInteger(t.v) || !t.v || !Number.isFinite(t.mid)) continue;
+      if (t.mid === B) { best = t; break; }
+      if (!best || Math.abs(t.mid - B) < Math.abs(best.mid - B)) best = t;
+    }
+    if (!best) return { value: null, text: undefined, route: "split the middle term (none found)" };
+    tryPair(best.u); // the working of the pair given
+    return { value: null, text: tuple([best.u, best.v]), route: best.mid === B ? "split the middle term" : `split the middle term (its own check never came to ${B}; the closest pair)` };
+  },
+  // splitting bx as rx + sx with rs = P (the product the question states) and r + s = S: the two numbers asked for
+  (q, calc) => {
+    const m = /where r \+ s = ([−-]?\d+) and rs = .*?= ([−-]?\d+)\. Find r and s\./.exec(q.prompt);
+    if (!m) return null;
+    const pr = splitPair(calc, num(m[2]), num(m[1]));
+    return { value: null, text: pr ? [pr.r, pr.s].join(",") : undefined, route: pr?.exact === false ? "r × s and r + s (its own check never came out; the closest pair)" : "r × s and r + s" };
+  },
+  // Factorise Ax² + Bx + C by splitting the middle term, and hence the zeros: r + s = B, rs = A × C, so
+  // Ax² + Bx + C = (Ax + r)(Ax + s) ÷ A and the zeros are −r ÷ A and −s ÷ A
+  (q, calc) => {
+    const m = /^Factorise (\d*)x² ([+−]) (\d*)x ([+−]) (\d+) by splitting the middle term, and hence find the zeros/.exec(q.prompt);
+    if (!m) return null;
+    const A = calc.given(m[1] ? Number(m[1]) : 1), B = (m[2] === "+" ? 1 : -1) * (m[3] ? Number(m[3]) : 1), C = calc.given((m[4] === "+" ? 1 : -1) * Number(m[5]));
+    const P = calc.mul(A, C);
+    const pr = splitPair(calc, P.v, B); if (!pr) return { value: null, text: undefined, route: "split, then zeros (none found)" };
+    const zs = [pr.r, pr.s].map((x) => fmt(calc.fact("div", calc.given(-x), A).v));
+    return { value: null, text: zs.every((z) => z !== null) ? zs.join(",") : undefined, route: pr.exact ? "split, then zeros" : "split, then zeros (its own check never came out; the closest pair)" };
   },
   // Expand (x + p)(x + q) = x² + □x + …: the box is p + q
   (q, calc) => {
@@ -325,6 +456,14 @@ export function pickOption(options: string[], value: number | null, text: string
   if (want === null) return null;
   const k = options.findIndex((o) => norm(o) === norm(want) || (value !== null && asNum(o) === value));
   if (k >= 0) return { letter: String.fromCharCode(65 + k) };
+  // its own numbers, as a tuple or list, are not offered: the option whose numbers are nearest, place by place (noted)
+  const nums = (x: string) => { const t = norm(x).replace(/^\((.*)\)$/, "$1").split(","); return t.every((y) => /^-?\d+(\.\d+)?$/.test(y)) ? t.map(Number) : null; };
+  const own = value === null && text !== null ? nums(text) : null;
+  if (own && own.length > 1) {
+    let bestT = -1, gapT = Infinity;
+    options.forEach((o, j) => { const n = nums(o); if (n && n.length === own.length) { const g = n.reduce((sum, x, i) => sum + Math.abs(x - own[i]), 0); if (g < gapT) { gapT = g; bestT = j; } } });
+    if (bestT >= 0) return { letter: String.fromCharCode(65 + bestT), note: `its own answer ${text} is not offered; picks the nearest` };
+  }
   if (value === null) return null;
   let best = -1, gap = Infinity;
   options.forEach((o, j) => { const n = asNum(o); if (n !== null && Math.abs(n - value) < gap) { gap = Math.abs(n - value); best = j; } });

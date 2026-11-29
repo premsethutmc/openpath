@@ -73,6 +73,17 @@ const WORKED: [slips: string[], qid: string, text: string, fired: string[]][] = 
   [["signMul"], "gen:aiintx:2,13,2,5,1", "31", ["signMul"]], // 13 × 2 + 5 × (−1) taken as 26 + 5
   [["subNeg"], "gen:aitemp:-6,5,0", "-1", ["subNeg"]], // 5 − (−6) taken as 5 + (−6)
   [["fact78"], "gen:amf69:1,8,3", "9", ["fact78"]],
+  [[], "gen:ajfsq:1,5,8,1", "(5, 8)", []], // 25x² + 80xy + 64y²: 5 × 5 = 25 and 8 × 8 = 64 are the largest squares that fit
+  [[], "gen:ajfsq:0,10,1,1", "(10, 1)", []], // 100x² − y²: y² on its own is 1y²
+  [[], "gen:ajfsq:3,7,3,0", "(7, 3)", []], // 7x² − 63: take out 7, 63 ÷ 7 = 9 = 3²
+  [[], "gen:ajfcub:2,3,2,2", "6", []], // (3x + 2y + 2z)(…): the xy term is 3 × 2
+  [["tables78"], "gen:ajfcub:0,2,7,0", "12", ["tables78"]], // (2x + 7)(4x² − □x + 49): 2 × 7 recalled as 12
+  [["signMul"], "gen:ajfgrp:1,5,1,-2,2", "(1, 2)", ["signMul"]], // 5x² + 2x − 10x − 4, factor (5x + 2): −4 ÷ 2 taken as 2
+  [[], "gen:ajfgrp:0,6,2,3,1", "(6, 2, 3)", []], // 12x²y − 18xy²: 6 is the largest number dividing 12 and 18
+  [[], "gen:ajfspl:1,-3,2,5", "(-3, 5)", []], // 2x² − x − 15 = (x + □)(2x + □): −3 × 5 = −15 and 1 × 5 + (−3) × 2 = −1
+  [["signMul"], "gen:ajfspl:3,-8,6,7", "(-7, 8)", ["signMul"]], // 18x² − 27x − 56: (−8) × 6 taken as 48, so no pair checks; the closest
+  [[], "gen:alsplit:0,4,-5,3,-2", "-15,-8", []], // r + s = −23, rs = 120: 120 ÷ (−15) = −8 and −15 + (−8) = −23
+  [["signMul"], "gen:alsplit:1,2,1,1,-3", "3,1/2", ["signMul"]], // 2x² − 5x − 3: 2 × (−3) taken as 6, 6 ÷ (−6) as 1 (sum −5), and the zero −1 ÷ 2 as 1/2
 ];
 for (const [slips, qid, text, fired] of WORKED) {
   test(`worked: ${qid} with ${slips.join("+") || "no slip"} → ${text}`, () => {
