@@ -4,7 +4,7 @@
  "entries": [
   {
    "date": "2026-11-29",
-   "status": "pending",
+   "status": "live",
    "title": "A skill is no longer counted as learned too quickly",
    "what": "Before, two right answers could mark a skill as shown on your own even when a sign step it uses (such as multiplying or dividing by a negative inside the discriminant or an inequality) had just come out wrong and was never answered right since. Now that sign step must come out right on its own first: the app asks a fresh typed question that uses exactly that step, at most three times, and then hands over to a teacher. Quick step checks now ask the plain calculation (\"−4 × (−20) = ?\") before word problems or missing-number forms. Child lab: 23 of 26 (S14 now passes).",
    "links": [
@@ -24,7 +24,8 @@
      "label": "Changes (owner)",
      "href": "/owner/#changes"
     }
-   ]
+   ],
+   "commit": "7e5aaa3"
   },
   {
    "date": "2026-11-29",
