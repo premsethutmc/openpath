@@ -4,6 +4,34 @@
  "entries": [
   {
    "date": "2026-11-29",
+   "status": "pending",
+   "title": "Wrong links removed across the skill map, and hidden arithmetic shown in 20 more question types",
+   "what": "Two sweeps instead of one fix at a time. 1) Every remaining link in the skill map was checked against the maths: 28 links that were only there because of list order are dropped (for example parallel-line angles no longer depend on triangle properties, continuity no longer on derivatives, circle area no longer on cube volume), 16 become background only, and 16 real ones are added where a skill had nothing left to fall back on. 2) An automatic checker now looks at all 1,119 question types for arithmetic the app cannot see; 20 of them in Classes 7–10 (simultaneous equations, straight lines, factor theorem, triangle area by coordinates, zeros of polynomials, Euclid's division, step-deviation variance, inequations and more) now show every signed or multi-digit step, and several also predict the answer a sign slip gives, so a slip there is traced to multiplying or subtracting negative numbers. The questions, answers and choices themselves are unchanged. The checker fails the build if a new question type hides its arithmetic; 310 older ones (some only partly) are on its list to fix next.",
+   "links": [
+    {
+     "label": "Simultaneous equations (child's view)",
+     "href": "/year/#try-skill=MATH.algebra.linear-systems"
+    },
+    {
+     "label": "Straight lines (child's view)",
+     "href": "/year/#try-skill=MATH.coordinate.straight-lines"
+    },
+    {
+     "label": "Factor theorem (child's view)",
+     "href": "/year/#try-skill=MATH.algebra.factor-theorem"
+    },
+    {
+     "label": "Parallel-line angles (child's view)",
+     "href": "/year/#try-skill=MATH.geometry.parallel-angles"
+    },
+    {
+     "label": "Child lab scorecard",
+     "href": "/owner/#lab"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-29",
    "status": "live",
    "title": "The child lab now works out every factorising question itself",
    "what": "The lab's practice child could not work out some factorising questions (with an identity, by grouping, by the highest common factor, by splitting the middle term, and the story versions), so it answered them with a question mark. Now it works each one out from the question's own words, with its own mistakes applied, so a sign slip shows in those answers too. Scenario S21 (a sign slip while factorising x² − x − 72) now passes on the lab scorecard. Nothing a child sees in the app changes.",

@@ -1,7 +1,7 @@
 {
  "schema": "math-relation-audit@1",
  "graph": "prerequisites 1.1.0",
- "version": "1.1.3",
+ "version": "1.1.4",
  "status": "proposal: not educator-reviewed",
  "reviewer": "OpenPath engineering (mathematical review by Claude); needs educator review",
  "scope": "Every mandatory edge of graph 1.1.0 whose target is assigned by a sample curriculum, has a learning module, or is a learning support.",
@@ -12,7 +12,7 @@
   "disputed": "not mathematically needed: not traced in recovery; proposed for removal from the mandatory graph",
   "trivial": "true but uninformative (remote foundations): not traced"
  },
- "note": "The mandatory graph is not changed by this file. It changes only which relations recovery follows; no evidence or competency ID changes. 1.1.0 adds the mandatory edges into the competencies of the synthesised modules (6 edges); the 41 edges of 1.0.0 are unchanged. 1.1.1 adds one edge found in a product walkthrough: Find missing operands < Extend additive number patterns is disputed (a sequence-order artefact); its learning supports are listed in competency-additions 1.1.1. 1.1.2 (diagnosis walkthrough m112) disputes Use elementary triangle properties < Construct simple figures with ruler and compass, and, under expansionEdges, the expansion@1 support angle pairs < Use angles with parallel lines (reversed: parallel-line angles build on angle pairs). expansionEdges classifies relations of competency-expansion.v1.json the same way; the expansion file itself is unchanged. 1.1.3 (sequence-audit@1) classifies the remaining edges of graph 1.1.0 that only join one competency to the one listed just before it (the inventory was built as a chain within each grade): 26 are disputed (not needed: matrices ← inverse functions, linear equations in two variables ← factor theorem, and the rest of the Grade 11–12 chain) and 6 become supports. Edges in the chain that are mathematically right are kept as they were.",
+ "note": "The mandatory graph is not changed by this file. It changes only which relations recovery follows; no evidence or competency ID changes. 1.1.0 adds the mandatory edges into the competencies of the synthesised modules (6 edges); the 41 edges of 1.0.0 are unchanged. 1.1.1 adds one edge found in a product walkthrough: Find missing operands < Extend additive number patterns is disputed (a sequence-order artefact); its learning supports are listed in competency-additions 1.1.1. 1.1.2 (diagnosis walkthrough m112) disputes Use elementary triangle properties < Construct simple figures with ruler and compass, and, under expansionEdges, the expansion@1 support angle pairs < Use angles with parallel lines (reversed: parallel-line angles build on angle pairs). expansionEdges classifies relations of competency-expansion.v1.json the same way; the expansion file itself is unchanged. 1.1.3 (sequence-audit@1) classifies the remaining edges of graph 1.1.0 that only join one competency to the one listed just before it (the inventory was built as a chain within each grade): 26 are disputed (not needed: matrices ← inverse functions, linear equations in two variables ← factor theorem, and the rest of the Grade 11–12 chain) and 6 become supports. Edges in the chain that are mathematically right are kept as they were. 1.1.4 (sequence-audit@2) reviews every remaining unclassified mandatory edge of graph 1.1.0 (86) and every expansion@1 relation not yet classified (384): of the base edges 16 are disputed (sequence-order artefacts or reversed: parallel-line angles ← triangle properties, continuity ← derivatives, circle area ← cuboid volume and the rest), 2 trivial (adding within 20 under trigonometry and vectors), 14 become supports and 21 are confirmed plausible, the other 33 stay mandatory; of the expansion relations 12 are disputed as reversed (Bayes → total probability, relations → Cartesian product and others) and 2 become supports, the rest keep their expansion classification.",
  "edges": [
   {
    "target": "MATH.algebra.arithmetic-sequences",
@@ -493,6 +493,324 @@
    "source": "MATH.number.euclid-algorithm",
    "classification": "disputed",
    "reason": "Complex numbers need real numbers and square roots, not Euclid's division algorithm: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.number.place-value-tens",
+   "source": "MATH.number.compare-numbers",
+   "classification": "support",
+   "reason": "Composing tens and ones needs counting in tens and ones; comparing numbers is related but comes after place value, not before it."
+  },
+  {
+   "target": "MATH.number.hundreds",
+   "source": "MATH.number.zero",
+   "classification": "plausible",
+   "reason": "A hundreds, tens and ones numeral such as 305 uses zero as a place holder."
+  },
+  {
+   "target": "MATH.number.addition-regroup",
+   "source": "MATH.number.hundreds",
+   "classification": "plausible",
+   "reason": "A two-digit sum can pass 100, and the regrouped ten is read through place value."
+  },
+  {
+   "target": "MATH.number.subtraction-regroup",
+   "source": "MATH.number.addition-regroup",
+   "classification": "support",
+   "reason": "Exchanging a ten for ten ones is the reverse of the carry and can be checked by adding back, but subtraction does not need the carry."
+  },
+  {
+   "target": "MATH.number.sharing",
+   "source": "MATH.number.equal-groups",
+   "classification": "plausible",
+   "reason": "Sharing equally makes equal groups, and the share is read as the size of each group."
+  },
+  {
+   "target": "MATH.algebra.number-patterns",
+   "source": "MATH.algebra.repeating-patterns",
+   "classification": "support",
+   "reason": "Extending an additive pattern needs adding the step; spotting a repeating pattern is only background."
+  },
+  {
+   "target": "MATH.geometry.shape-properties",
+   "source": "MATH.geometry.positions",
+   "classification": "disputed",
+   "reason": "Counting sides, corners and faces does not need words for relative position: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.geometry.symmetry-fold",
+   "source": "MATH.geometry.shape-properties",
+   "classification": "support",
+   "reason": "Folding a shape so the halves match uses the shape, not a count of its sides or corners."
+  },
+  {
+   "target": "MATH.reasoning.operation-choice",
+   "source": "MATH.reasoning.explain-counting",
+   "classification": "support",
+   "reason": "Choosing an operation needs the meaning of adding and taking away; explaining a counting strategy is related reasoning, not a gate."
+  },
+  {
+   "target": "MATH.geometry.shape-tiling",
+   "source": "MATH.geometry.lines-segments",
+   "classification": "disputed",
+   "reason": "Fitting shapes together without gaps does not need lines, rays and segments: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.statistics.tables",
+   "source": "MATH.statistics.pictographs",
+   "classification": "support",
+   "reason": "Putting counts in a table needs counting and tallying; a pictograph is another display of the same counts."
+  },
+  {
+   "target": "MATH.statistics.bar-charts",
+   "source": "MATH.statistics.tables",
+   "classification": "support",
+   "reason": "Reading a bar needs reading its height on the scale; a table of the same counts helps but is not needed."
+  },
+  {
+   "target": "MATH.reasoning.estimate-check",
+   "source": "MATH.reasoning.operation-choice",
+   "classification": "support",
+   "reason": "Estimating needs rounding and the operation already chosen; choosing the operation for a story is background."
+  },
+  {
+   "target": "MATH.reasoning.multi-step",
+   "source": "MATH.reasoning.estimate-check",
+   "classification": "support",
+   "reason": "Explaining a multi-step solution does not need estimation, though checking an answer by estimate helps."
+  },
+  {
+   "target": "MATH.geometry.triangle-types",
+   "source": "MATH.geometry.angle-measure",
+   "classification": "plausible",
+   "reason": "Acute, right and obtuse triangles are told apart by the size of their angles."
+  },
+  {
+   "target": "MATH.probability.chance-language",
+   "source": "MATH.number.addition",
+   "classification": "disputed",
+   "reason": "Saying whether an event is possible, impossible or certain needs no addition: an inventory artefact."
+  },
+  {
+   "target": "MATH.reasoning.divisibility",
+   "source": "MATH.reasoning.counterexamples-intro",
+   "classification": "support",
+   "reason": "Justifying a divisibility test uses place value and multiples; testing a claim on examples is background."
+  },
+  {
+   "target": "MATH.number.profit-loss",
+   "source": "MATH.number.proportion",
+   "classification": "plausible",
+   "reason": "Profit, loss and simple interest are percentages of a price, worked as proportions."
+  },
+  {
+   "target": "MATH.geometry.parallel-angles",
+   "source": "MATH.geometry.triangle-properties",
+   "classification": "disputed",
+   "reason": "Reversed: corresponding and alternate angles are found from angle pairs, and the triangle angle sum is proved with parallel lines, not the other way round."
+  },
+  {
+   "target": "MATH.geometry.construction-triangles",
+   "source": "MATH.geometry.congruence",
+   "classification": "plausible",
+   "reason": "The congruence conditions (SSS, SAS, ASA, RHS) are what make the given data sufficient for a unique triangle."
+  },
+  {
+   "target": "MATH.measurement.circle-area",
+   "source": "MATH.measurement.cube-volume",
+   "classification": "disputed",
+   "reason": "The area and circumference of a circle do not need the volume of a cuboid: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.statistics.median-mode",
+   "source": "MATH.statistics.data-frequency",
+   "classification": "plausible",
+   "reason": "The mode is read from a frequency table and the median from data put in order."
+  },
+  {
+   "target": "MATH.probability.experimental",
+   "source": "MATH.probability.chance-language",
+   "classification": "plausible",
+   "reason": "Experimental probability puts a number on how likely an event is, after saying it in words."
+  },
+  {
+   "target": "MATH.reasoning.proportional-check",
+   "source": "MATH.reasoning.divisibility",
+   "classification": "disputed",
+   "reason": "Telling additive from proportional change needs ratio, not divisibility tests: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.algebra.linear-rational",
+   "source": "MATH.algebra.identities-intro",
+   "classification": "support",
+   "reason": "Equations with rational coefficients need fractions and one-step equations; expanding a bracket helps only when one appears."
+  },
+  {
+   "target": "MATH.geometry.quadrilaterals",
+   "source": "MATH.geometry.construction-triangles",
+   "classification": "disputed",
+   "reason": "The angle sum of a quadrilateral comes from splitting it into two triangles, not from constructing triangles: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.geometry.polygon-angles",
+   "source": "MATH.geometry.quadrilaterals",
+   "classification": "plausible",
+   "reason": "The polygon angle sum generalises the quadrilateral case by splitting into triangles."
+  },
+  {
+   "target": "MATH.measurement.cylinder",
+   "source": "MATH.measurement.surface-area-intro",
+   "classification": "plausible",
+   "reason": "Cylinder surface area adds the areas of its faces, as for a cuboid, using its net."
+  },
+  {
+   "target": "MATH.statistics.histograms",
+   "source": "MATH.statistics.median-mode",
+   "classification": "disputed",
+   "reason": "Reading a grouped histogram needs class intervals and frequencies, not the median or mode: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.probability.sample-space",
+   "source": "MATH.probability.experimental",
+   "classification": "support",
+   "reason": "Listing outcomes does not need experiments; running an experiment shows why the list matters."
+  },
+  {
+   "target": "MATH.reasoning.proof-intro",
+   "source": "MATH.reasoning.proportional-check",
+   "classification": "disputed",
+   "reason": "Telling a proof from examples does not need proportional reasoning: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.number.real-numbers",
+   "source": "MATH.number.compound-interest",
+   "classification": "disputed",
+   "reason": "Rational and irrational numbers need fractions, decimals and square roots, not compound interest: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.number.radicals",
+   "source": "MATH.number.real-numbers",
+   "classification": "plausible",
+   "reason": "Simplifying a surd works with irrational square roots as numbers on the real line."
+  },
+  {
+   "target": "MATH.algebra.polynomials",
+   "source": "MATH.algebra.inverse-proportion",
+   "classification": "disputed",
+   "reason": "Operating on polynomials needs expressions and expanding brackets, not inverse proportion: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.geometry.euclidean",
+   "source": "MATH.geometry.solid-views",
+   "classification": "disputed",
+   "reason": "Axioms and deductive arguments do not need views of solids: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.geometry.circle-theorems",
+   "source": "MATH.geometry.triangle-proof",
+   "classification": "plausible",
+   "reason": "Chord and angle theorems are proved with congruent and isosceles triangles."
+  },
+  {
+   "target": "MATH.measurement.heron",
+   "source": "MATH.measurement.trapezium-area",
+   "classification": "support",
+   "reason": "Heron's formula needs the area of a triangle and square roots; composite areas are only background."
+  },
+  {
+   "target": "MATH.statistics.grouped-data",
+   "source": "MATH.statistics.histograms",
+   "classification": "plausible",
+   "reason": "A grouped distribution is read and drawn as a histogram."
+  },
+  {
+   "target": "MATH.reasoning.mathematical-argument",
+   "source": "MATH.reasoning.proof-intro",
+   "classification": "plausible",
+   "reason": "Building an argument starts from knowing why examples alone do not prove a claim."
+  },
+  {
+   "target": "MATH.number.euclid-algorithm",
+   "source": "MATH.number.radicals",
+   "classification": "disputed",
+   "reason": "Euclid's division algorithm and prime factorisation need division and primes, not surds: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.trigonometry.ratios",
+   "source": "MATH.number.addition",
+   "classification": "trivial",
+   "reason": "True but remote: trigonometric ratios use arithmetic, but adding within 20 is never what a trigonometry slip shows."
+  },
+  {
+   "target": "MATH.reasoning.model-selection",
+   "source": "MATH.reasoning.mathematical-argument",
+   "classification": "plausible",
+   "reason": "Justifying a choice of model is an argument for it."
+  },
+  {
+   "target": "MATH.trigonometry.radians",
+   "source": "MATH.trigonometry.heights-distances",
+   "classification": "disputed",
+   "reason": "Radian measure needs angles and the arc length of a circle, not heights and distances: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.trigonometry.functions",
+   "source": "MATH.trigonometry.radians",
+   "classification": "plausible",
+   "reason": "Trigonometric functions of real numbers take their arguments in radians."
+  },
+  {
+   "target": "MATH.coordinate.conics",
+   "source": "MATH.coordinate.straight-lines",
+   "classification": "plausible",
+   "reason": "Conics are found with the distance formula and lines (directrix, axis, tangents)."
+  },
+  {
+   "target": "MATH.probability.events",
+   "source": "MATH.probability.complements",
+   "classification": "plausible",
+   "reason": "Event algebra includes the complement and the addition rule built from it."
+  },
+  {
+   "target": "MATH.reasoning.logic",
+   "source": "MATH.reasoning.model-selection",
+   "classification": "disputed",
+   "reason": "Implications and counterexamples do not need choosing a model: a sequence-order artefact."
+  },
+  {
+   "target": "MATH.trigonometry.inverse",
+   "source": "MATH.trigonometry.equations",
+   "classification": "support",
+   "reason": "Inverse functions need the trigonometric functions and their principal ranges; solving equations is related background."
+  },
+  {
+   "target": "MATH.calculus.continuity",
+   "source": "MATH.calculus.derivatives",
+   "classification": "disputed",
+   "reason": "Reversed: continuity needs limits, and a differentiable function is continuous, so continuity comes before derivatives, not after."
+  },
+  {
+   "target": "MATH.vectors.algebra",
+   "source": "MATH.number.addition",
+   "classification": "trivial",
+   "reason": "True but remote: adding vectors adds components, but adding within 20 is never what a vector slip shows."
+  },
+  {
+   "target": "MATH.vectors.algebra",
+   "source": "MATH.coordinate.space-coordinates",
+   "classification": "plausible",
+   "reason": "Vectors in space are written in components along three axes."
+  },
+  {
+   "target": "MATH.coordinate.space-planes",
+   "source": "MATH.coordinate.space-lines",
+   "classification": "plausible",
+   "reason": "Plane problems (angle and distance between a line and a plane) use the equation of a line in space."
+  },
+  {
+   "target": "MATH.reasoning.synthesis",
+   "source": "MATH.reasoning.logic",
+   "classification": "plausible",
+   "reason": "Justifying a multi-concept solution uses implications and counterexamples."
   }
  ],
  "expansionEdges": [
@@ -501,6 +819,90 @@
    "source": "MATH.geometry.parallel-angles",
    "classification": "disputed",
    "reason": "Reversed: angles with parallel lines (Grade 7) are found with linear pairs and vertically opposite angles; complementary, supplementary and vertically opposite angles do not need parallel lines. Following it sent an angle-pair slip to parallel-line lessons and the triangle angle sum."
+  },
+  {
+   "target": "MATH.algebra.function-operations",
+   "source": "MATH.algebra.inverse-functions",
+   "classification": "disputed",
+   "reason": "Reversed: an inverse is defined through composition (f of its inverse is the identity), so combining functions does not need inverses."
+  },
+  {
+   "target": "MATH.algebra.inequalities-two-variables",
+   "source": "MATH.algebra.linear-programming",
+   "classification": "disputed",
+   "reason": "Reversed: graphical linear programming shades systems of inequalities, so it builds on this skill, not the other way round."
+  },
+  {
+   "target": "MATH.matrices.adjoint-inverse",
+   "source": "MATH.algebra.matrix-systems",
+   "classification": "disputed",
+   "reason": "Reversed: solving a system by matrices uses the inverse, so the inverse does not need it."
+  },
+  {
+   "target": "MATH.number.hcf-lcm",
+   "source": "MATH.number.fraction-add",
+   "classification": "disputed",
+   "reason": "Reversed: adding unlike fractions uses the LCM of the denominators, so finding an LCM does not need it."
+  },
+  {
+   "target": "MATH.number.order-of-operations",
+   "source": "MATH.algebra.variables",
+   "classification": "disputed",
+   "reason": "Reversed: evaluating a variable expression applies the order of operations, so the order of operations does not need variables."
+  },
+  {
+   "target": "MATH.probability.total-probability",
+   "source": "MATH.probability.bayes",
+   "classification": "disputed",
+   "reason": "Reversed: Bayes' theorem uses the total probability rule in its denominator, so total probability does not need it."
+  },
+  {
+   "target": "MATH.sets-relations.cartesian-product",
+   "source": "MATH.algebra.relations",
+   "classification": "disputed",
+   "reason": "Reversed: a relation is defined as a subset of a Cartesian product, so the product does not need relations."
+  },
+  {
+   "target": "MATH.sets-relations.function-types",
+   "source": "MATH.algebra.inverse-functions",
+   "classification": "disputed",
+   "reason": "Reversed: a function has an inverse exactly when it is one-one and onto, so the types of function come first."
+  },
+  {
+   "target": "MATH.number.rounding",
+   "source": "MATH.reasoning.estimate-check",
+   "classification": "disputed",
+   "reason": "Reversed: estimating an answer rounds the numbers first, so rounding does not need estimation."
+  },
+  {
+   "target": "MATH.measurement.money-totals",
+   "source": "MATH.measurement.money-change",
+   "classification": "disputed",
+   "reason": "Reversed: giving change subtracts the total from the amount paid, so finding a total does not need it."
+  },
+  {
+   "target": "MATH.measurement.parallelogram-rhombus-area",
+   "source": "MATH.measurement.trapezium-area",
+   "classification": "disputed",
+   "reason": "Reversed: the trapezium area is derived by doubling it into a parallelogram or splitting it, so parallelogram area does not need it."
+  },
+  {
+   "target": "MATH.vectors.direction-cosines",
+   "source": "MATH.coordinate.space-lines",
+   "classification": "disputed",
+   "reason": "Reversed: a line in space is written with direction ratios or cosines, so direction cosines do not need lines in space."
+  },
+  {
+   "target": "MATH.number.gst",
+   "source": "MATH.number.profit-loss",
+   "classification": "support",
+   "reason": "GST is a percentage of a price; profit and loss is related commercial arithmetic but not needed."
+  },
+  {
+   "target": "MATH.number.roman-numerals",
+   "source": "MATH.number.multi-digit-add-subtract",
+   "classification": "support",
+   "reason": "Roman numerals add and subtract symbol values within a few hundred; multi-digit written methods are not needed."
   }
  ]
 }

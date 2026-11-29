@@ -5369,7 +5369,9 @@ const CORE_MORE: Def[] = [
     solve: (p) => {
       const [, a, b, c] = p;
       const sol = ineqSol(p);
-      return { steps: [{ id: "bound", op: "divide", competency: INEQ, inputs: [c - b, a], value: (c - b) / a }, { id: "list", op: "list", competency: INEQ, inputs: [DOMN[p[0]]], value: sol }], answer: sol };
+      // inequation-ops@1: undoing + b as its own step, c − b (a negative b is taken away: 1 − (−7) = 8), in the family's own
+      // skill so recovery sees the integer addition it uses; then the division by a, as before
+      return { steps: [{ id: "move", op: "subtract", competency: "MATH.algebra.inequations-intro", inputs: [c, b], value: c - b }, { id: "bound", op: "divide", competency: INEQ, inputs: [c - b, a], value: (c - b) / a }, { id: "list", op: "list", competency: INEQ, inputs: [DOMN[p[0]]], value: sol }], answer: sol };
     },
     // independent: test every number of the set in the inequation itself
     validate: (p, v) => {
@@ -5390,13 +5392,18 @@ const CORE_MORE: Def[] = [
       if (dom === 0 && sol.includes(0)) out.push({ id: "zero-left-out", kind: "recall", competency: INEQ, says: "0 was left out; the whole numbers start at 0 (the natural numbers start at 1).", predict: sol.filter((x) => x !== 0) });
       if (dom === 1) out.push({ id: "zero-put-in", kind: "recall", competency: INEQ, says: "0 was put in; the natural numbers start at 1.", predict: [0, ...sol] });
       if (a < 0) out.push({ id: "sign-kept", kind: "conceptual", competency: INEQ, says: `Both sides were divided by ${n_(a)}, a negative number, without reversing the sign.`, predict: ineqSol([dom, -a, -b, -c, op]).length ? (() => { const xs: number[] = []; for (let x = -5; x <= 5; x++) if (op ? x <= r : x < r) xs.push(x); return xs; })() : null });
+      // move-keep-sign@1: b moved to the other side without changing its sign (c + b instead of c − b), then solved as usual
+      const kept = ineqSol([dom, a, -b, c, op]);
+      if (JSON.stringify(kept) !== JSON.stringify(sol)) out.push({ id: "move-keep-sign", kind: "prerequisite", competency: "MATH.number.integer-add", says: `${n_(b)} was moved to the other side without changing its sign: undoing ${b < 0 ? `− ${-b}` : `+ ${b}`} gives ${n_(c)} ${b < 0 ? "+" : "−"} ${Math.abs(b)} = ${n_(c - b)}.`, predict: kept, ...(c !== 0 && Math.abs(c) <= 40 && Math.abs(b) <= 40 && (c < 0 || b < 0) ? { probe: `gen:aiint:${c},${b},1` } : {}) });
       return out.filter((b) => b.predict === null || (Array.isArray(b.predict) && b.predict.length > 0));
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "bound"
+    stepWhy: (s) => (s.id === "move"
+        ? ["Take the number added to x away from both sides, so x is left with its coefficient. Taking away a negative number is the same as adding its size."]
+        : s.id === "bound"
         ? ["An inequality is solved like an equation: doing the same to both sides keeps it true. Dividing by a negative number turns the sign round."]
         : ["The answer is every number of the kind asked for on the right side of the boundary."]),
-    explain: (s) => (s.id === "bound" ? `Undo the + or − and divide by ${n_(Number(s.inputs[1]))}${Number(s.inputs[1]) < 0 ? " (reversing the sign)" : ""}: the boundary is ${fmtQ(Number(s.value))}` : `The ${s.inputs[0]}s that fit: ${setStr(s.value as number[])}`),
+    explain: (s) => (s.id === "move" ? `Undo the ${Number(s.inputs[1]) < 0 ? `− ${-Number(s.inputs[1])}` : `+ ${s.inputs[1]}`} on both sides: ${n_(Number(s.inputs[0]))} − ${Number(s.inputs[1]) < 0 ? `(${n_(Number(s.inputs[1]))})` : s.inputs[1]} = ${n_(Number(s.value))}` : s.id === "bound" ? `Undo the + or − and divide by ${n_(Number(s.inputs[1]))}${Number(s.inputs[1]) < 0 ? " (reversing the sign)" : ""}: the boundary is ${fmtQ(Number(s.value))}` : `The ${s.inputs[0]}s that fit: ${setStr(s.value as number[])}`),
     domain: [[0, 2], [-4, 5], [-9, 9], [-15, 30], [0, 1]],
     cap: 450,
     // level@1: inequations over whole numbers, natural numbers or integers are TN Grade 7 work
