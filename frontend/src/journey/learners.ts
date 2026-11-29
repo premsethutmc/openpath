@@ -47,6 +47,11 @@ export const learners = {
     if (v.taught >= untilTaught) return { answer: right(v.q) };
     return { answer: misconception(v.q, new Set(ids)) ?? (elsewhere === "right" ? right(v.q) : wrong(v.q)) };
   }),
+  /** the same, but only on questions of one skill (right on every other skill): a learner with no gap in what that skill builds on */
+  misconceptionOnly: (ids: string[], skill: string, untilTaught = 1) => L(`misconception ${ids.join("+")} on ${skill} only, until ${untilTaught === Infinity ? "never" : untilTaught} explanation(s)`, (v) => {
+    if (v.taught >= untilTaught || skillOf(v.q) !== skill) return { answer: right(v.q) };
+    return { answer: misconception(v.q, new Set(ids)) ?? right(v.q) };
+  }),
   /** never right: readable wrong answers only */
   alwaysWrong: () => L("always wrong (readable)", (v) => ({ answer: wrong(v.q) })),
   /** types something that cannot be read */
