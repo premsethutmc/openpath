@@ -265,7 +265,11 @@ describe("fraction-dependent geometry", () => {
     expect(between.slice(0, 2).map((r) => r.phase)).toEqual(["guided", "check"]);
     // the last one before the return: a division that does not come out whole, alone and right (the slip would floor it)
     const last = rows[back - 1];
-    expect([last.phase, keyOf(last.qid!), last.right, independent(last)]).toEqual(["investigate", "DP:divide", true, true]);
+    // (written-numbers@1: "32.8 ÷ 8 = ?" is now known to be a division of that kind, so when it comes up in the skill's own practice
+    // after the lesson and is right alone, that answer is the check on the step: no further question on it is asked. Before, only
+    // whole-number prompts carried the key and one more, "investigate", question followed.)
+    expect([last.phase, keyOf(last.qid!), last.right, independent(last)]).toEqual(["verify", "DP:divide", true, true]);
+    expect(question(last.qid!).prompt).toBe("32.8 ÷ 8 = ?"); // 32.8 ÷ 8 = 4.1
     const c = calc(last.qid!);
     expect<unknown[]>([c.op, Number.isInteger(c.a / c.b), Number(last.response)]).toEqual(["divide", false, c.a / c.b]);
   });

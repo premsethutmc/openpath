@@ -70,7 +70,7 @@ Four scripted learners, each with one slip, driven through the shipped engine (`
 | Midpoint with a half | drops the half when halving an odd number | decimals were not linked to the question at all | decimal division asked on its own, wrong twice; taught decimal multiplication and division; returned; solved after help |
 | Combined solid, 539/6 + 385/6 | adds tops and bottoms | not reachable | not reachable: the addition is one text step. Asserted as a gap so it is not mistaken for covered. |
 
-One weakness seen in every long run, not caused and not changed by this work: after the lesson has been given and checked, recovery does not go straight back to the problem. It first checks every other skill the problem touches (8 more questions in the grouped-mean run, 19 in the midpoint run). The tests record those numbers so they cannot grow unnoticed.
+One weakness was seen in every long run of this work: after the lesson had been given and checked, recovery did not go straight back to the problem. It first checked every other skill the problem touches (8 more questions in the grouped-mean run, 19 in the midpoint run). Fixed since by return-after-repair@1 (`packages/learning/src/intervention.ts`): once the skill that got the lesson has come out right on the learner's own, the problem comes back at once, and the other skills are looked at only if it is still wrong. Both runs now have no question on another skill between the lesson and the return, and the tests assert that.
 
 ### Not changed, on purpose
 
