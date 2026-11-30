@@ -12446,7 +12446,7 @@
     "joined (conceptual): 9 m 8 cm was read as 98 cm, the two numbers side by side. 9 m is 900 cm, so 9 m 8 cm is 908 cm."
    ],
    "teach": {
-    "idea": "A metre is a hundred centimetres. So 2 m 15 cm is 200 cm and 15 cm more: 215 cm.",
+    "idea": "A metre is a hundred centimetres. So to write metres and centimetres as centimetres only, change the metres into centimetres and add on the centimetres.",
     "method": "Change the length in metres and centimetres into centimetres, then compare the two numbers of centimetres.",
     "alternatives": [
      {
@@ -12460,7 +12460,7 @@
      }
     ]
    },
-   "fingerprint": "aacf6a08",
+   "fingerprint": "c861bf85",
    "validation": {
     "family": "acmcmp",
     "deterministic": {
@@ -29305,7 +29305,7 @@
     "equal-for-supplementary (conceptual): The two angles were set equal. Co-interior angles at parallel lines add up to 180°."
    ],
    "teach": {
-    "idea": "The angle facts become equations: alternate angles give 'angle = angle', co-interior angles give 'angle + angle = a straight angle' (one hundred and eighty degrees).",
+    "idea": "The angle facts become equations: alternate angles give 'angle = angle', co-interior angles give 'angle + angle = 180°'.",
     "method": "Write the equation from the angle fact, collect the x terms and the numbers, and divide. Then check both angles with your x.",
     "alternatives": [
      {
@@ -29319,7 +29319,7 @@
      }
     ]
    },
-   "fingerprint": "1407189e",
+   "fingerprint": "e13078b4",
    "validation": {
     "family": "ahparx",
     "deterministic": {
@@ -38212,7 +38212,7 @@
     "three-abc (procedural): The coefficient 3abc = 192 was copied into the bracket; each cross term in the second bracket is just the product of two of the terms."
    ],
    "teach": {
-    "idea": "a³ + b³ = (a + b)(a² − ab + b²), a³ − b³ = (a − b)(a² + ab + b²), and a³ + b³ + c³ minus three times abc = (a + b + c)(a² + b² + c² − ab − bc − ca).",
+    "idea": "a³ + b³ = (a + b)(a² − ab + b²), a³ − b³ = (a − b)(a² + ab + b²), and a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca).",
     "method": "Write each cube term as (something)³ to find a, b (and c), then fill the second bracket from the identity.",
     "alternatives": [
      {
@@ -38226,7 +38226,7 @@
      }
     ]
    },
-   "fingerprint": "3524340a",
+   "fingerprint": "ba8727db",
    "validation": {
     "family": "ajfcub",
     "deterministic": {
@@ -44985,7 +44985,7 @@
      }
     ]
    },
-   "fingerprint": "cfb1e8fb",
+   "fingerprint": "b83f114c",
    "validation": {
     "family": "alsplit",
     "deterministic": {
@@ -88130,8 +88130,8 @@
     "top-as-tenths (conceptual): The top number was read as tenths. 4/5 is 4 out of 5 equal parts, not 4 tenths."
    ],
    "teach": {
-    "idea": "A decimal is a fraction with a denominator of 10, 100 or 1000. A half, a quarter, a fifth and a tenth can each be written as tenths or hundredths, and so as a decimal.",
-    "method": "Make the denominator 10 or 100 by multiplying top and bottom by the same number. Then write the tenths or hundredths after the point, and put any whole number in front.",
+    "idea": "A decimal is a number of tenths, hundredths or thousandths, written after a point. A half, a quarter, a fifth and a tenth can each be written as tenths or hundredths, and so as a decimal.",
+    "method": "Turn the fraction into tenths or hundredths by multiplying the top and the bottom by the same number. Then write the tenths or hundredths after the point, and put any whole number in front.",
     "alternatives": [
      {
       "id": "money",
@@ -88144,7 +88144,7 @@
      }
     ]
    },
-   "fingerprint": "04ed595e",
+   "fingerprint": "e57444d9",
    "validation": {
     "family": "aedfrl",
     "deterministic": {
@@ -88199,7 +88199,7 @@
     "zero-inside (conceptual): A zero was put straight after the point, which changes the value: 0.0 something is hundredths, not tenths. A zero added at the END keeps the value the same."
    ],
    "teach": {
-    "idea": "Like decimals have the same number of decimal places (2.35 and 4.71); unlike decimals do not (2.3 and 4.71). Adding zeros at the end of a decimal does not change its value, so 2.3 and 2.30 are equivalent.",
+    "idea": "Like decimals have the same number of decimal places; unlike decimals do not. Adding zeros at the end of a decimal does not change its value, so a decimal and the same decimal with zeros added at the end are equivalent.",
     "method": "To compare places, count the digits after the point in each number. To make unlike decimals like, add zeros at the end until they have the same number of places.",
     "alternatives": [
      {
@@ -88213,7 +88213,7 @@
      }
     ]
    },
-   "fingerprint": "22f402ce",
+   "fingerprint": "23173983",
    "validation": {
     "family": "aedlike",
     "deterministic": {
@@ -88677,7 +88677,7 @@
    ],
    "teach": {
     "idea": "A share has a face value (printed on it) and a market value (what it costs to buy today). A dividend is a percentage of the face value, but the money you pay is the market value.",
-    "method": "Investment = number of shares × market value. Income = number of shares × dividend% of the face value. Return % = income ÷ investment × 100 (for one share: dividend on the face value ÷ market value × 100).",
+    "method": "Investment = number of shares × market value. Income = number of shares × dividend% of the face value. The return is the income as a percentage of the investment (for one share: the dividend on one share as a percentage of its market value).",
     "alternatives": [
      {
       "id": "one_share",
@@ -88690,7 +88690,7 @@
      }
     ]
    },
-   "fingerprint": "789d5f42",
+   "fingerprint": "0bb677b4",
    "validation": {
     "family": "aqshare",
     "deterministic": {
@@ -88835,7 +88835,7 @@
     "indian-name (conceptual): That is the name in the Indian system (lakhs and crores). The international system uses thousands and millions."
    ],
    "teach": {
-    "idea": "The international system groups digits in threes from the right: ones, thousands, millions. One million is 10 lakh, and ten million is one crore.",
+    "idea": "The international system groups digits in threes from the right: ones, thousands, millions. One million is ten lakh, and ten million is one crore.",
     "method": "Start at the right and put a comma after every three digits. Read each group of three with its name: so many million, so many thousand, and the rest.",
     "alternatives": [
      {
@@ -88850,7 +88850,7 @@
      }
     ]
    },
-   "fingerprint": "abc575d2",
+   "fingerprint": "5f8d6462",
    "validation": {
     "family": "aeintl",
     "deterministic": {
@@ -89348,7 +89348,7 @@
    ],
    "teach": {
     "idea": "Per cent means 'out of 100'. A fraction with 100 at the bottom, or a decimal in hundredths, can be read straight off as a percentage.",
-    "method": "For a fraction, find what to multiply the bottom number by to make 100, and multiply the top by the same. For a decimal, the hundredths are the percentage: 0.35 = 35%.",
+    "method": "For a fraction, find what to multiply the bottom number by to make 100, and multiply the top by the same. For a decimal, the number of hundredths is the percentage.",
     "alternatives": [
      {
       "id": "grid",
@@ -89361,7 +89361,7 @@
      }
     ]
    },
-   "fingerprint": "b8906acd",
+   "fingerprint": "1d55e537",
    "validation": {
     "family": "aefpct",
     "deterministic": {

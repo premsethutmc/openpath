@@ -9092,7 +9092,7 @@
     {
      "title": "Comparing lengths written in metres and centimetres",
      "text": [
-      "A metre is a hundred centimetres. So 2 m 15 cm is 200 cm and 15 cm more: 215 cm.",
+      "A metre is a hundred centimetres. So to write metres and centimetres as centimetres only, change the metres into centimetres and add on the centimetres.",
       "Change the length in metres and centimetres into centimetres, then compare the two numbers of centimetres."
      ],
      "math": [
@@ -14175,12 +14175,12 @@
     {
      "title": "Factorising with the cube identities",
      "text": [
-      "a³ + b³ = (a + b)(a² − ab + b²), a³ − b³ = (a − b)(a² + ab + b²), and a³ + b³ + c³ minus three times abc = (a + b + c)(a² + b² + c² − ab − bc − ca).",
+      "A sum of two cubes factorises as a³ + b³ = (a + b)(a² − ab + b²), and a difference of two cubes as a³ − b³ = (a − b)(a² + ab + b²).",
       "Write each cube term as (something)³ to find a, b (and c), then fill the second bracket from the identity."
      ],
      "math": [
       "Use an identity to factorise: 8x³ + 729 = (2x + 9)(4x² − □x + 81). What number goes in the box?",
-      "Match the identity: a = 2x, b = 9",
+      "Match a³ + b³ = (a + b)(a² − ab + b²): a = 2x, b = 9",
       "The middle term is 2 × 9 = 18"
      ],
      "role": "worked-example",
@@ -14229,7 +14229,8 @@
       "a × c = 12 × 6 = 72",
       "Two numbers with sum 17 and product a × c: 8 and 9",
       "Check: the two parts multiplied: 8 × 9 = 72",
-      "Check: the two parts added: 8 + 9 = 17"
+      "Check: the two parts added: 8 + 9 = 17",
+      "Both checks hold, so r and s are 8 and 9"
      ],
      "role": "worked-example",
      "instance": "gen:alsplit:0,4,3,3,2"
@@ -32080,8 +32081,8 @@
     {
      "title": "Halves, quarters, fifths and tenths as decimals, with lengths and money",
      "text": [
-      "A decimal is a fraction with a denominator of 10, 100 or 1000. A half, a quarter, a fifth and a tenth can each be written as tenths or hundredths, and so as a decimal.",
-      "Make the denominator 10 or 100 by multiplying top and bottom by the same number. Then write the tenths or hundredths after the point, and put any whole number in front."
+      "A decimal is a number of tenths, hundredths or thousandths, written after a point. A half, a quarter, a fifth and a tenth can each be written as tenths or hundredths, and so as a decimal.",
+      "Turn the fraction into tenths or hundredths by multiplying the top and the bottom by the same number. Then write the tenths or hundredths after the point, and put any whole number in front."
      ],
      "math": [
       "Arjun needs 4 7/10 metres of cloth for a bag. Write this length in metres as a decimal.",
@@ -32100,7 +32101,7 @@
     {
      "title": "Like, unlike and equivalent decimals",
      "text": [
-      "Like decimals have the same number of decimal places (2.35 and 4.71). Unlike decimals do not (2.3 and 4.71). Adding zeros at the end of a decimal does not change its value, so 2.3 and 2.30 are equivalent.",
+      "Like decimals have the same number of decimal places. Unlike decimals do not. Adding zeros at the end of a decimal does not change its value, so a decimal and the same decimal with zeros added at the end are equivalent.",
       "To compare places, count the digits after the point in each number. To make unlike decimals like, add zeros at the end until they have the same number of places."
      ],
      "math": [
@@ -37625,7 +37626,7 @@
      "title": "Fractions and decimals as percentages",
      "text": [
       "Per cent means 'out of 100'. A fraction with 100 at the bottom, or a decimal in hundredths, can be read straight off as a percentage.",
-      "For a fraction, find what to multiply the bottom number by to make 100, and multiply the top by the same. For a decimal, the hundredths are the percentage: 0.35 = 35%."
+      "For a fraction, find what to multiply the bottom number by to make 100, and multiply the top by the same. For a decimal, the number of hundredths is the percentage."
      ],
      "math": [
       "Write 5/50 as a percentage.",
@@ -39439,7 +39440,7 @@
     {
      "title": "Finding x from angles at parallel lines",
      "text": [
-      "The angle facts become equations: alternate angles give 'angle = angle', co-interior angles give 'angle + angle = a straight angle' (one hundred and eighty degrees).",
+      "Alternate angles are equal, so the angle fact becomes an equation: one angle = the other angle.",
       "Write the equation from the angle fact, collect the x terms and the numbers, and divide. Then check both angles with your x."
      ],
      "math": [
@@ -45003,7 +45004,7 @@
     {
      "title": "Large numbers in the international system",
      "text": [
-      "The international system groups digits in threes from the right: ones, thousands, millions. One million is 10 lakh, and ten million is one crore.",
+      "The international system groups digits in threes from the right: ones, thousands, millions. One million is ten lakh, and ten million is one crore.",
       "Start at the right and put a comma after every three digits. Read each group of three with its name: so many million, so many thousand, and the rest."
      ],
      "math": [
@@ -74695,7 +74696,7 @@
       {
        "title": "The method",
        "text": [
-        "Investment = number of shares × market value. Income = number of shares × dividend% of the face value. Return % = income ÷ investment × 100 (for one share: dividend on the face value ÷ market value × 100)."
+        "Investment = number of shares × market value. Income = number of shares × dividend% of the face value. The return is the income as a percentage of the investment (for one share: the dividend on one share as a percentage of its market value)."
        ],
        "math": [
         "Arjun buys 190 shares of face value ₹50 each, at ₹40 each (at a discount). The company pays a dividend of 8% (on the face value). What is Arjun's yearly income from the dividend, in rupees?",
