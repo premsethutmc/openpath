@@ -4,6 +4,38 @@
  "entries": [
   {
    "date": "2026-11-30",
+   "status": "waiting for approval",
+   "title": "The app can now check fraction and decimal arithmetic on its own when a bigger problem goes wrong",
+   "what": "When a child gets a problem wrong, the app tries to find which small calculation inside it went wrong by asking that one calculation on its own. It could already do this for signs, times tables, long multiplication and decimal division. It could not for adding or subtracting decimals (5 + 2.5 in a grouped-mean table), multiplying decimals (2 × 10.5 in an area), or fractions (35 ÷ 12 and 5 + 35/12 in an ogive): the app knew the step was decimal or fraction work but had no question to ask, so it skipped it. The questions were there all along ('Work out 7.7 + 5.82.', '5.7 × 1.4 = ?', '1/5 + 3/8 = ?', '5 × 4/7 = ?'); the app simply did not recognise them as that calculation. It now does. Example: a child who leaves out the decimal point (2 × 10.5 = 210) in a rhombus question is asked '5.7 × 1.4 = ?' and '0.21 × 0.51 = ?', gets both wrong, is taught multiplying decimals, and is taken back to the rhombus question. One thing a child sees differently: the worked steps of 'a whole number times a fraction' (5 × 4/7) have one more line, '20 pieces of size 1/7: 20 ÷ 7 = 20/7'. No question, answer or choice changed. One limit, said plainly: there is no question that reads '35 ÷ 12 = ?' as a fraction, so that step is checked with a question like '5 × 4/7 = ?', whose last move is the same division (20 ÷ 7). It is the nearest question the app has, not an exact match.",
+   "links": [
+    {
+     "label": "Add and subtract decimals (child's view)",
+     "href": "/year/#try-skill=MATH.number.decimal-operations"
+    },
+    {
+     "label": "Multiply and divide decimals (child's view)",
+     "href": "/year/#try-skill=MATH.number.decimal-product"
+    },
+    {
+     "label": "Add unlike fractions (child's view)",
+     "href": "/year/#try-skill=MATH.number.fraction-add"
+    },
+    {
+     "label": "Multiply fractions by whole numbers (child's view; the new line in the steps)",
+     "href": "/year/#try-skill=MATH.number.fraction-multiply"
+    },
+    {
+     "label": "Rhombus area, the example above (child's view)",
+     "href": "/year/#try-skill=MATH.measurement.parallelogram-rhombus-area"
+    },
+    {
+     "label": "Ogive quartiles (child's view)",
+     "href": "/year/#try-skill=MATH.statistics.ogive-quartiles"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
    "status": "live",
    "commit": "b652054",
    "pr": 419,

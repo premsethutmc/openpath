@@ -3779,7 +3779,7 @@
    "kind": "card",
    "competency": "MATH.number.fraction-multiply",
    "title": "Multiply fractions by whole numbers",
-   "hash": "b5299b02",
+   "hash": "3cc3ad0d",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -22998,7 +22998,7 @@
    "kind": "help",
    "competency": "MATH.number.fraction-multiply",
    "title": "A fraction times a whole number",
-   "hash": "8d4058dc",
+   "hash": "387004f1",
    "source": "rule",
    "from": "steps",
    "classes": [
