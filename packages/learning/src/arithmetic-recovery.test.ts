@@ -218,7 +218,7 @@ describe("grouped statistics: the third sign key of Σfd", () => {
     expect(between.map((r) => r.phase)).toEqual(["guided", "check", "investigate"]);
     // the last one before the return is the slip's own operation, alone and right: (−5) + 34 = 29, negative + positive
     const last = between.at(-1)!;
-    expect([calc(last.qid!.replace(/:mc$/, "")), keyOf(last.qid!), last.right, independent(last)]).toEqual([{ op: "add", a: -5, b: 34 }, "IA:add:-+", true, true]);
+    expect<unknown[]>([calc(last.qid!.replace(/:mc$/, "")), keyOf(last.qid!), last.right, independent(last)]).toEqual([{ op: "add", a: -5, b: 34 }, "IA:add:-+", true, true]);
     expect(independent(between[0])).toBe(false); // the helped practice does not count as alone
     // every row from the lesson to the return is the next one: nothing sits between them
     expect(rows[back - 1]).toBe(last);
@@ -267,7 +267,7 @@ describe("fraction-dependent geometry", () => {
     const last = rows[back - 1];
     expect([last.phase, keyOf(last.qid!), last.right, independent(last)]).toEqual(["investigate", "DP:divide", true, true]);
     const c = calc(last.qid!);
-    expect([c.op, Number.isInteger(c.a / c.b), Number(last.response)]).toEqual(["divide", false, c.a / c.b]);
+    expect<unknown[]>([c.op, Number.isInteger(c.a / c.b), Number(last.response)]).toEqual(["divide", false, c.a / c.b]);
   });
 
   // Not yet recoverable, asserted so it is not mistaken for covered:
