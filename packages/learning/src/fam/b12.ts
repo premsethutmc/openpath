@@ -2955,7 +2955,7 @@ export const B12: Def[] = [
       const T = [m * n, m * q + n * p, p * q];
       return {
         // arith-ops@2: the split checked by its product and sum, and each common factor taken out of a pair, as steps
-        steps: ((c: Calc) => (splitWork(c, [k, m, p, n, q]), [st("product", "multiply", IMUL, [T[0], T[2]], T[0] * T[2]), st("split", "factorise", FAC, [T[1]], [m * q, n * p]), ...c.steps, ...(k === 1 ? [st("factors", "factorise", FAC, [pl(T)], `(${pl([m, p])})(${pl([n, q])})`), st("zeros", "solve", LIN, [m, p, n, q], [-p / m, -q / n])] : [])]))(calc(FAC)),
+        steps: ((c: Calc) => (splitWork(c, [k, m, p, n, q]), [st("product", "multiply", IMUL, [T[0], T[2]], T[0] * T[2]), st("split", "factorise", FAC, [T[1]], [m * q, n * p]), ...c.steps, ...(k === 1 ? [st("factors", "factorise", FAC, [pl(T)], `(${pl([m, p])})(${pl([n, q])})`), st("zeros", "solve", LIN, [m, p, n, q], [-p / m, -q / n])] : [st("rs", "read", FAC, [m * q, n * p], [m * q, n * p])])]))(calc(FAC)),
         answer: k === 0 ? [m * q, n * p] : [-p / m, -q / n],
       };
     },
@@ -2979,10 +2979,10 @@ export const B12: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "product": ["To factorise ax² + bx + c we need two numbers with product a × c and sum b."], "split": ["Splitting the middle term with those numbers lets us group the terms in pairs."], "factors": ["Each pair shares a bracket, which is then taken out."], "zeros": ["A product is 0 when one of its brackets is 0, so each bracket gives a zero."] };
+      const w: Record<string, string[]> = { "product": ["To factorise ax² + bx + c we need two numbers with product a × c and sum b."], "rs": ["The two numbers that pass both checks are r and s."], "split": ["Splitting the middle term with those numbers lets us group the terms in pairs."], "factors": ["Each pair shares a bracket, which is then taken out."], "zeros": ["A product is 0 when one of its brackets is 0, so each bracket gives a zero."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "product" ? `a × c = ${s.inputs[0]} × ${par(Number(s.inputs[1]))} = ${s.value}` : s.id === "split" ? `Two numbers with sum ${N(Number(s.inputs[0]))} and product a × c: ${(s.value as number[]).map(N).join(" and ")}` : s.id === "factors" ? `Group in pairs and take out common factors: ${s.inputs[0]} = ${s.value}` : `Each bracket equal to 0: x = ${(s.value as number[]).map(Q).join(" or x = ")}`),
+    explain: (s) => (s.id === "product" ? `a × c = ${s.inputs[0]} × ${par(Number(s.inputs[1]))} = ${s.value}` : s.id === "rs" ? `Both checks hold, so r and s are ${(s.value as number[]).map(N).join(" and ")}` : s.id === "split" ? `Two numbers with sum ${N(Number(s.inputs[0]))} and product a × c: ${(s.value as number[]).map(N).join(" and ")}` : s.id === "factors" ? `Group in pairs and take out common factors: ${s.inputs[0]} = ${s.value}` : `Each bracket equal to 0: x = ${(s.value as number[]).map(Q).join(" or x = ")}`),
     domain: [[0, 1], [1, 4], [-6, 6], [1, 4], [-6, 6]],
     cap: 400,
     // level@1 (grade7-teaching@1): a learner below Grade 9 is not asked this family's problems

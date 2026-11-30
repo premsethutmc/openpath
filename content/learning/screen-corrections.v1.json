@@ -61,18 +61,6 @@
    "severity": "medium"
   },
   {
-   "competency": "MATH.algebra.factorisation",
-   "section": "chapter",
-   "index": 2,
-   "original": "a³ + b³ = (a + b)(a² − ab + b²), a³ − b³ = (a − b)(a² + ab + b²), and a³ + b³ + c³ minus three times abc = (a + b + c)(a² + b² + c² − ab − bc − ca). / Write each cube term as (something)³ to find a, b (and c), then fill the second bracket from the identity.",
-   "text": [
-    "a³ + b³ = (a + b)(a² − ab + b²), a³ − b³ = (a − b)(a² + ab + b²), and a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca).",
-    "Write each cube term as (something)³ to find a, b (and c), then fill the second bracket from the identity."
-   ],
-   "problem": "The a³ + b³ + c³ − 3abc identity is Class 9 work, too hard for a Class 7 lesson, and 'minus three times abc' is clumsy notation.",
-   "severity": "medium"
-  },
-  {
    "competency": "MATH.algebra.figurate-numbers",
    "section": "worked_steps",
    "index": 0,
@@ -491,8 +479,7 @@
    "original": "Write the curve as F(x, y) = constant. / Then dy/dx = −F_x / F_y, where F_x treats y as a constant and F_y treats x as a constant.",
    "text": [
     "Write the curve as F(x, y) = constant.",
-    "Then dy/dx = −F_x",
-    "F_y, where F_x is the derivative of F treating y as a fixed number, and F_y is the derivative treating x as a fixed number. Example: for x² + y² = 25, F_x = 2x and F_y = 2y, so dy/dx = −x/y."
+    "Then dy/dx = −F_x ÷ F_y, where F_x is the derivative of F treating y as a fixed number, and F_y is the derivative treating x as a fixed number. In the working below, F_x is the part without dy/dx and F_y is the bracket that multiplies dy/dx."
    ],
    "problem": "Partial derivatives are not taught in Class 11, so this shortcut uses notation the learner has not met.",
    "severity": "low"
@@ -729,18 +716,6 @@
     "Pick a square as the bottom and fold up the squares round it one at a time, saying which face each becomes (front, back, left, right, top). Opposite pairs are bottom–top, front–back, left–right. In a straight row of squares, two squares with exactly one square between them are opposite."
    ],
    "problem": "'the squares one apart are opposite' is ambiguous; it should say squares with one square between them.",
-   "severity": "low"
-  },
-  {
-   "competency": "MATH.geometry.parallel-angles",
-   "section": "chapter",
-   "index": 1,
-   "original": "The angle facts become equations: alternate angles give 'angle = angle', co-interior angles give 'angle + angle = a straight angle' (one hundred and eighty degrees). / Write the equation from the angle fact, collect the x terms and the numbers, and divide. Then check both angles with your x.",
-   "text": [
-    "The angle facts become equations: corresponding and alternate angles give 'angle = angle', co-interior angles give 'angle + angle = 180°'.",
-    "Write the equation from the angle fact, collect the x terms and the numbers, and divide. Then check both angles with your x."
-   ],
-   "problem": "Writes 'a straight angle (one hundred and eighty degrees)' in words instead of 180°.",
    "severity": "low"
   },
   {
@@ -1034,7 +1009,7 @@
    "original": "Every whole number greater than 1 is a product of primes in exactly one way. Powers say how many times each prime appears. / Divide by 2 as often as possible, then by 3, 5 and 7, counting the divisions: the counts are the powers.",
    "text": [
     "Every whole number greater than 1 is a product of primes in exactly one way. Powers say how many times each prime appears.",
-    "Divide by 2 as often as possible, then by 3, 5, 7, 11 and so on until 1 is left, counting the divisions: the counts are the powers."
+    "Divide by 2 as often as possible, then by 3, then 5, then 7, then each bigger prime in turn, until 1 is left, counting the divisions: the counts are the powers."
    ],
    "problem": "Dividing only by 2, 3, 5 and 7 misses numbers with larger prime factors.",
    "severity": "low"
@@ -1092,7 +1067,7 @@
    "index": 5,
    "original": "For two numbers, HCF × LCM = the product of the numbers: for each prime factor, the HCF uses it the smaller number of times it appears in the two numbers and the LCM the larger number of times, so together they use it exactly as often as the two numbers do altogether. / Write HCF × LCM = first number × second number, put in the three values you know, and divide to find the fourth.",
    "text": [
-    "For two numbers, HCF × LCM = the product of the numbers. For 4 and 6: HCF 2, LCM 12, and 2 × 12 = 24 = 4 × 6. (Why: the HCF uses each prime factor the smaller number of times and the LCM the larger number of times, so together they use it as often as the two numbers do.)",
+    "For two numbers, HCF × LCM = the product of the numbers. (Why: the HCF uses each prime factor the smaller number of times and the LCM the larger number of times, so together they use it as often as the two numbers do.)",
     "Write HCF × LCM = first number × second number, put in the three values you know, and divide to find the fourth."
    ],
    "problem": "The prime-power justification of HCF × LCM is too advanced for class 4.",
@@ -1140,7 +1115,7 @@
    "index": 0,
    "original": "Adding tens changes the tens digit. Adding hundreds changes the hundreds digit. The ones stay the same.",
    "text": [
-    "Adding or taking away tens changes the tens digit. Adding or taking away hundreds changes the hundreds digit. The ones stay the same. If the tens go past 9 or below 0, the hundreds change too: 622 − 30 = 592."
+    "Adding or taking away tens changes the tens digit. Adding or taking away hundreds changes the hundreds digit. The ones stay the same. If the tens carry over into the hundreds (or you have to borrow a hundred), the hundreds digit changes too."
    ],
    "problem": "'Adding tens changes the tens digit' ignores crossing a hundred; the lesson's own example 622 − 30 = 592 also changes the hundreds digit.",
    "severity": "medium"
@@ -1175,7 +1150,7 @@
    "index": 1,
    "original": "Doubling one factor and halving the other leaves the product unchanged. A factor next to a multiple of ten is that multiple minus (or plus) one group. / Keep doubling one factor and halving the other until one of them is a ten, a hundred or another easy number. Or round a factor to the nearest multiple of ten, multiply, then take away (or add) the extra group.",
    "text": [
-    "Doubling one factor and halving the other leaves the product unchanged. Is a factor one less (or one more) than a multiple of ten? Multiply by that multiple of ten. Then take away (or add) one group of the other factor: 19 × 4 = 20 × 4 − 4.",
+    "Doubling one factor and halving the other leaves the product unchanged. Is a factor one less (or one more) than a multiple of ten? Multiply by that multiple of ten. Then take away (or add) one group of the other factor.",
     "Keep doubling one factor and halving the other until one of them is a ten, a hundred or another easy number. Or round a factor to the nearest multiple of ten, multiply, then take away (or add) the extra group."
    ],
    "problem": "'a factor next to a multiple of ten is that multiple minus (or plus) one group' is garbled.",
@@ -1260,7 +1235,7 @@
    "original": "Between two integers the number line can be cut into q equal parts. Each part is 1/q. A rational number halfway between x and y is their average. / Start at the named end and move s parts of 1/q (right adds, left subtracts). For halfway, add the two numbers and divide by 2.",
    "text": [
     "Between two integers the number line can be cut into q equal parts. Each part is 1/q. A rational number halfway between x and y is their average.",
-    "Start at the number the question names and move the given number of parts, each 1/q long (right adds, left subtracts): for example, starting at 2 and moving 3 parts of 1/4 to the right gives 2 3/4. For halfway, add the two numbers and divide by 2."
+    "Start at the number the question names and move the given number of parts, each 1/q long (right adds, left subtracts). For halfway, add the two numbers and divide by 2."
    ],
    "problem": "Uses q, s and 'the named end' without saying what they are.",
    "severity": "low"

@@ -1680,7 +1680,9 @@ export const B08: Def[] = [
       return `A ladder-like design has two parallel bars crossed by a slanting rod. Two angles between the bars, ${rel ? "on the same side of the rod" : "on opposite sides of the rod"}, are marked (${poly([[p, "x"], [q, ""]])})° and (${poly([[r, "x"], [s, ""]])})°. What is x?`;
     },
     teach: {
-      idea: "The angle facts become equations: alternate angles give 'angle = angle', co-interior angles give 'angle + angle = a straight angle' (one hundred and eighty degrees).",
+      idea: "The angle facts become equations: alternate angles give 'angle = angle', co-interior angles give 'angle + angle = 180°'.",
+      // the fact the section's own example uses (co-interior angles add to 180° is taught with the lesson's first picture)
+      ideaFor: ([rel]) => (rel === 1 ? "Co-interior angles add up to 180°, so the angle fact becomes an equation: one angle + the other angle = 180°." : "Alternate angles are equal, so the angle fact becomes an equation: one angle = the other angle."),
       method: "Write the equation from the angle fact, collect the x terms and the numbers, and divide. Then check both angles with your x.",
       alternatives: [
         { id: "check_angles", title: "Check the angles", kind: "procedural", text: ["Put your x into both expressions to get the two angles.", "Alternate angles must come out equal; co-interior angles must add to 180°."] },
