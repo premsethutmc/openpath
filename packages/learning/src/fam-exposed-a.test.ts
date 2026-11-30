@@ -10,6 +10,8 @@ import { auditFamily } from "./hidden-arithmetic.ts";
 
 const IM = "MATH.number.integer-multiply";
 const IA = "MATH.number.integer-add";
+// exact-ops@1 (hidden-arithmetic@2): a multi-digit product, a long division and a decimal quotient inside the method record their skill too
+const MMUL = "MATH.number.multi-multiplication", LDIV = "MATH.number.long-division", DECP = "MATH.number.decimal-product";
 const norm = (v: unknown) => String(v).replace(/−/g, "-").replace(/\s+/g, "");
 /** the steps of a problem by id: [first input, second input, value, uses] */
 function ops(qid: string): Record<string, [unknown, unknown, unknown, string | undefined]> {
@@ -243,8 +245,8 @@ describe("systems, coordinates, circles, series", () => {
     // by hand: 1 + 16 + 49 + 100 + 169 + 256 + 361 + 484 = 1436
     expect(norm(problemOf(q)!.answer)).toBe("1436");
     const s = ops(q);
-    expect(s["sum-k"]).toEqual([72, 2, 36, undefined]);
-    expect(s["sum-k2"]).toEqual([1224, 6, 204, undefined]);
+    expect(s["sum-k"]).toEqual([72, 2, 36, LDIV]);
+    expect(s["sum-k2"]).toEqual([1224, 6, 204, LDIV]);
     expect(s["middle-part"]).toEqual([-12, 36, -432, IM]);
     expect(s["partial"]).toEqual([1836, -432, 1404, IA]);
     expect(s["total"]).toEqual([1404, 32, 1436, undefined]);
@@ -272,7 +274,7 @@ describe("surds, discriminant, matrices", () => {
     const s = ops(q);
     expect(s["b-squared"]).toEqual([-16, -16, 256, IM]);
     expect(s["four-a"]).toEqual([4, 5, 20, undefined]);
-    expect(s["k-top"]).toEqual([256, 4, 64, undefined]);
+    expect(s["k-top"]).toEqual([256, 4, 64, LDIV]);
     expect(s["k-bottom"]).toEqual([20, 4, 5, undefined]);
     expect(ids(q).slice(0, 2)).toEqual(["rule", "disc"]);
   });
@@ -281,9 +283,9 @@ describe("surds, discriminant, matrices", () => {
     const s = ops("gen:aodkr:1,1,49");
     // k² − 4 × 1 × 49 ≥ 0: 4 × 1 = 4, 4 × 49 = 196
     expect(s["four-a"]).toEqual([4, 1, 4, undefined]);
-    expect(s["four-ac"]).toEqual([4, 49, 196, undefined]);
+    expect(s["four-ac"]).toEqual([4, 49, 196, MMUL]);
     // 81 − 4k ≥ 0: the end point 81 ÷ 4 = 20.25
-    expect(ops("gen:aodkr:0,1,-9")["end-point"]).toEqual([81, 4, 20.25, undefined]);
+    expect(ops("gen:aodkr:0,1,-9")["end-point"]).toEqual([81, 4, 20.25, DECP]);
   });
 
   test("apmcon: aᵢⱼ = |i − 3j|/2 for a 2 × 2 matrix", () => {

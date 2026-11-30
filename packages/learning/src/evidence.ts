@@ -390,12 +390,15 @@ function heldByStep(id: string, ind: Attempt[], records: LearnerRecords, indepen
  * skill was first shown holds it until that fact is answered right alone again. status@2 is unchanged: a slip after the skill is shown is the
  * two-of-the-last-three rule's to judge, not this one's.
  */
+/** own-fact@1 is about a skill's own exact facts and sign cases; the shape keys of exact-ops@1 (a 2 × 1-digit product, a carry)
+ *  are for checking a step another skill uses, not for holding the arithmetic skill itself */
+const OWN_FACT_KEY = /^(?:MT|IM|IA|OO):/;
 function ownKeys(id: string, qid: string): string[] {
   const out: string[] = [];
   // own-fact@2: a story told in words (":w") is acted out, not read as a written expression: it never shows (or breaks) the order a
   // written expression is worked in
   const story = /:w$/.test(qid);
-  for (const s of questionSteps(qid.replace(/:(mc|w)$/, ""))) { const t = stepTarget(s.competency); if (t !== id) continue; const key = opKey({ ...s, competency: t }); if (key && !(story && key.startsWith("OO:"))) out.push(key); }
+  for (const s of questionSteps(qid.replace(/:(mc|w)$/, ""))) { const t = stepTarget(s.competency); if (t !== id) continue; const key = opKey({ ...s, competency: t }); if (key && OWN_FACT_KEY.test(key) && !(story && key.startsWith("OO:"))) out.push(key); }
   return out;
 }
 function heldByOwnFact(id: string, events: Attempt[], independentAt: string | null): { key: string; question: string; at: string } | null {
