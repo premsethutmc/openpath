@@ -6,8 +6,7 @@ import { keysOf, operationTagged } from "./step-check";
 import { candidates, FAMILIES, gradeOfQuestion, problemOf } from "./families";
 import { graph } from "./graph";
 import { moduleFor } from "./content";
-import { modulePhasePool } from "./library";
-import { questionSteps } from "./evidence";
+import { stepDeps } from "./intervention";
 import { firstClassOf } from "./first-class";
 import type { Def } from "./family-kit";
 import { judge, MIN_BRANCH, fold, type FamilyReport, type RecoveryView, type Sample } from "./arithmetic-check-core";
@@ -22,6 +21,7 @@ const TOP_UP = 96;
 
 const target = (c: string) => (graph.byId.has(c) ? graph.evidenceTarget(c) : c);
 const keyIndex = new Map<string, Map<string, string>>();
+let DEPS: ReturnType<typeof stepDeps> | null = null;
 /** What recovery can reach, read from the same places recovery reads (intervention.ts stepDeps, questionSupports). */
 export const RECOVERY: RecoveryView = {
   target,
@@ -31,9 +31,10 @@ export const RECOVERY: RecoveryView = {
     let ix = keyIndex.get(skill);
     if (!ix) {
       ix = new Map();
-      const m = moduleFor(skill);
-      const ids = m ? [...new Set([...m.diagnostics, ...m.practice, ...m.strategies.map((x) => x.check), ...(["diagnostic", "practice", "check"] as const).flatMap((ph) => modulePhasePool(m, ph))])] : [];
-      for (const id of ids) for (const k of keysOf(id, { stepsOf: questionSteps, target })) if (!ix.has(k)) ix.set(k, id);
+      // the step check's own candidate list and key reading (intervention.ts stepDeps): this file chooses no question itself.
+      // The list does not depend on the learner; whether a question may be asked of one learner now is not asked here.
+      const deps = (DEPS ??= stepDeps({ attempts: [], unresolved: [], teaching: [], enrolments: [] } as never));
+      for (const id of deps.candidates(skill)) for (const k of keysOf(id, deps)) if (!ix.has(k)) ix.set(k, id);
       keyIndex.set(skill, ix);
     }
     return ix.get(key) ?? null;
