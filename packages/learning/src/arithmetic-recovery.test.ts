@@ -254,14 +254,14 @@ describe("fraction-dependent geometry", () => {
   test("return-after-repair@1: between the decimal lesson and the return every question is on decimals, the last one the division itself", () => {
     const lesson = rows.findIndex((r) => r.prompt.startsWith("LESSON")), back = rows.findIndex((r) => r.phase === "return");
     const between = rows.slice(lesson + 1, back).filter((r) => r.qid);
-    // nothing on any other skill (before this rule: 19 questions on Pythagoras, triangles, integers, area… came first)
+    // nothing on any other skill (before this rule: 18 questions on Pythagoras, triangles, integers, area… came first)
     expect(between.filter((r) => r.active !== DP && target(r.qid!) !== DP)).toEqual([]);
     // The lesson cycle (1 helped practice, 1 check alone), then the skill's own questions alone until it counts as shown
     // (it was not shown before, unlike integer addition above), then the problem's own step once more alone. How many
     // questions "until shown" takes is the evidence rule's business, not this rule's, so it is bounded, not pinned:
-    // at least 1 + 1 + 1, and fewer than the 19 unrelated ones that used to follow.
+    // at least 1 + 1 + 1, and fewer than the 18 unrelated ones that used to follow.
     expect(between.length).toBeGreaterThanOrEqual(3);
-    expect(between.length).toBeLessThan(19);
+    expect(between.length).toBeLessThan(18);
     expect(between.slice(0, 2).map((r) => r.phase)).toEqual(["guided", "check"]);
     // the last one before the return: a division that does not come out whole, alone and right (the slip would floor it)
     const last = rows[back - 1];
