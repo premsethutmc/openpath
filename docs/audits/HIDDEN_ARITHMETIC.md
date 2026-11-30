@@ -26,10 +26,10 @@ plain positive sums and small facts are not counted.
 
 | Band | Families | hidden | partly-hidden | exposed | no-arithmetic | signed hidden |
 | --- | --: | --: | --: | --: | --: | --: |
-| Classes 6–10 | 419 | 8 | 24 | 221 | 166 | 12 |
+| Classes 6–10 | 419 | 8 | 24 | 227 | 160 | 9 |
 | Classes 1–5 | 358 | 32 | 26 | 124 | 176 | 11 |
 | Classes 11–12 | 342 | 109 | 22 | 40 | 171 | 97 |
-| All | 1119 | 149 | 72 | 385 | 513 | 120 |
+| All | 1119 | 149 | 72 | 391 | 507 | 117 |
 
 ## Work list
 
@@ -59,19 +59,19 @@ product and sum as its own step, keep the method's own step after them.
 | 9 | `ampyrv` | measurement.pyramids | fam/b13.ts | partly-hidden |  | yes | x-xy# | x-xy2: divide(32, 2) → 16 — hides 2 × 16 = 32 |
 | 9 | `amshell` | measurement.cones-spheres | fam/b13.ts | partly-hidden |  | yes | volume | volume: multiply("4/3", 98) → "392/3" — hides 392 ÷ 98 = 4 |
 | 9 | `anpow0` | reasoning.mathematical-argument | fam/b14.ts | hidden |  | yes | decide | decide: compare(10) → 3 — hides 2 × 5 = 10 |
-| 10 | `ahzk` | algebra.polynomial-zeros | fam/b08.ts | partly-hidden | ± | yes | product | product: relate("k/a", 3, (−6)) → -18 — hides 3 × (−6) = (−18) |
-| 10 | `angstep` | statistics.grouped-mean | fam/b14.ts | partly-hidden | ± | yes | x-f# | x-f5: multiply(6, 10) → 60 — hides 30 ÷ 5 = 6 |
+| 10 | `angstep` | statistics.grouped-mean | fam/b14.ts | partly-hidden | ± | yes | x-f#, x-x# | x-x5: add(30, 2.5) → 32.5 — hides 15 × 2 = 30 |
 | 10 | `apcode` | algebra.matrices | fam/b16.ts | hidden | ± | yes | decode | decode: multiply("A⁻¹[[64], [89]]") → "(14, 25)" — hides (−1) + 26 = 25 |
 | 10 | `aqsym` | matrices.transpose-symmetry | fam/b17.ts | hidden | ± |  | combine | combine: subtract("A − A′") → "[[0, −6, 5], [6, 0, 1], [−5, −1, 0]]" — hides (−4) − 2 = (−6) |
-| 10 | `cdist` | coordinate.distance | families.ts | partly-hidden | ± | yes | squares | squares: add(9, 16) → 25 — hides (−3) × (−3) = 9 |
-| 10 | `disc` | algebra.quadratic-discriminant | families.ts | partly-hidden | ± | yes | square | square: evaluate((−11), 2) → 121 — hides (−11) × (−11) = 121 |
-| 10 | `amcube` | measurement.combined-solids | fam/b13.ts | partly-hidden |  | yes | cube, part | cube: note("Cube 6a²") → 2904 — hides 2904 ÷ 484 = 6 |
+| 10 | `amcombs` | measurement.combined-solids | fam/b13.ts | partly-hidden |  | yes | hem, side, x-base-e | hem: note("Hemisphere 2πr²") → "3617.28" — hides 48 ÷ 24 = 2 |
+| 10 | `amcombv` | measurement.combined-solids | fam/b13.ts | partly-hidden |  | yes | hem, sphere, x-cone-c#, x-cone-e, x-cyl-c#, x-hem-c#, x-hem-rule, x-sphere-c# | x-hem-rule: note("Hemisphere 2/3 πr³") → "" — hides 21 ÷ 7 = 3 |
+| 10 | `amcube` | measurement.combined-solids | fam/b13.ts | partly-hidden |  | yes | cube, part, x-part-e | cube: note("Cube 6a²") → 2904 — hides 2904 ÷ 484 = 6 |
 | 10 | `ammodel` | measurement.combined-solids | fam/b13.ts | partly-hidden |  | yes | p# | p0: note("Walls: 2πrH") → "132" — hides 44 ÷ 22 = 2 |
 | 10 | `amrecast` | measurement.combined-solids | fam/b13.ts | partly-hidden |  | yes | x-third | x-third: divide(6912, 3) → 2304 — hides 12 ÷ 4 = 3 |
 | 10 | `amsarea` | geometry.similarity | fam/b13.ts | partly-hidden |  | yes | side, x-an | side: multiply(3, "7/1") → 21 — hides 49 ÷ 7 = 7 |
 | 10 | `amsimc` | geometry.similarity | fam/b13.ts | partly-hidden |  | yes | x-r#-a, x-r#-b | x-r1-b: divide(8, 4) → 2 — hides 20 ÷ 5 = 4 |
 | 10 | `amtang` | geometry.circle-tangents | fam/b13.ts | partly-hidden |  | yes | base, pab, x-right | pab: divide("180 − 42", 2) → 69 — hides 138 ÷ 69 = 2 |
 | 10 | `aqogive` | statistics.ogive-quartiles | fam/b29.ts | partly-hidden |  | yes | q#, q#-add, running#, total | total: add(3, 12, 9, 5, 11) → 40 — hides 4 × 3 = 12 |
+| 10 | `auaps` | algebra.arithmetic-sequences | fam/b21.ts | partly-hidden |  | yes | sum | sum: substitute("Sₙ = n(a + l)/2 = 25 × (13 + 277) ÷ 2 = 3625") → 3625 — hides 7250 ÷ 3625 = 2 |
 | 1 | `aasub` | number.subtraction | fam/b01.ts | hidden | ± | yes | count-back | count-back: count back(6, 2) → 4 — hides (−2) × (−2) = 4 |
 | 1 | `aamake` | measurement.money-totals | fam/b01.ts | partly-hidden |  | yes | coins | coins: share into coins(20, 5) → 4 — hides 20 ÷ 5 = 4 |
 | 2 | `abmiss` | algebra.number-patterns | fam/b02.ts | partly-hidden | ± | yes | rule | rule: difference(22, 17) → -5 — hides 17 − 22 = (−5) |

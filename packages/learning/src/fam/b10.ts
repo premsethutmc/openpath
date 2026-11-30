@@ -3233,13 +3233,23 @@ export const B10: Def[] = [
     parse: none,
     reject: (p) => (zeroOk(p) ? null : "(px + q)(rx + s) with p, r from 1 to 6, q, s from −9 to 9 and two different zeros."),
     prompt: ([p, q, r, s]) => `Find the zeros of p(x) = ${quad(p * r, p * s + q * r, q * s)} by factorising. Type both zeros separated by a comma (fractions are fine).`,
-    solve: ([p, q, r, s]) => ({
-      steps: [
-        { id: "factor", op: "factorise", competency: FACT, inputs: [p, q, r, s], value: `(${lin(p, q)})(${lin(r, s)})` },
-        { id: "zeros", op: "solve", competency: ZERO, inputs: [p, q, r, s], value: [-q / p, -s / r] },
-      ],
-      answer: [-q / p, -s / r],
-    }),
+    solve: ([p, q, r, s]) => {
+      // exposed@3: each bracket set to 0 is worked as its own steps: the number goes to the other side with its sign changed,
+      // (−1) × q, and what is left is divided by the number in front of x (operationTagged adds uses: integer-multiply)
+      const bracket = (i: number, a: number, b: number): Step[] => [
+        ...(b !== 0 ? [{ id: `move${i}`, op: "multiply", competency: ZERO, inputs: [-1, b], value: -b }] : []),
+        ...(a !== 1 && b !== 0 ? [{ id: `zero${i}`, op: "divide", competency: ZERO, inputs: [-b, a], value: -b / a }] : []),
+      ];
+      return {
+        steps: [
+          { id: "factor", op: "factorise", competency: FACT, inputs: [p, q, r, s], value: `(${lin(p, q)})(${lin(r, s)})` },
+          ...bracket(1, p, q),
+          ...bracket(2, r, s),
+          { id: "zeros", op: "solve", competency: ZERO, inputs: [p, q, r, s], value: [-q / p, -s / r] },
+        ],
+        answer: [-q / p, -s / r],
+      };
+    },
     // independent: substitute each typed number into the polynomial (it must give 0) and check there are two different ones
     validate: ([p, q, r, s], v) => {
       if (!Array.isArray(v) || v.length !== 2 || near(v[0], v[1], 1e-12)) return false;
@@ -3255,10 +3265,15 @@ export const B10: Def[] = [
       ]),
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "factor": ["Factorising turns the polynomial into a product of brackets."], "zeros": ["A product is 0 only when one of its factors is 0, so each bracket gives one zero."] };
+      const w: Record<string, string[]> = { "factor": ["Factorising turns the polynomial into a product of brackets."], "zeros": ["A product is 0 only when one of its factors is 0, so each bracket gives one zero."], "move#": ["Set the bracket equal to 0. The number in it moves to the other side and its sign changes, which is multiplying it by −1: a negative number becomes positive, a positive one negative."], "zero#": ["x still has a number in front of it, so divide by that number. Keep the sign: a negative number divided by a positive one is negative."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "factor" ? `p(x) = ${s.value}` : `Each bracket is 0: x = ${(s.value as number[]).map(fmtQ).join(" or x = ")}`),
+    explain: (s) => {
+      const which = /1$/.test(s.id) ? "first" : "second", [x, y] = [Number(s.inputs[0]), Number(s.inputs[1])];
+      if (/^move\d$/.test(s.id)) return `The ${which} bracket = 0: move its number across and change the sign: (−1) × ${y < 0 ? `(${n_(y)})` : n_(y)} = ${n_(Number(s.value))}`;
+      if (/^zero\d$/.test(s.id)) return `The ${which} bracket: divide by the number in front of x: ${n_(x)} ÷ ${y} = ${fmtQ(Number(s.value))}`;
+      return s.id === "factor" ? `p(x) = ${s.value}` : `Each bracket is 0: x = ${(s.value as number[]).map(fmtQ).join(" or x = ")}`;
+    },
     domain: [[1, 6], [-9, 9], [1, 6], [-9, 9]],
     keep: zeroOk,
     cap: 400,

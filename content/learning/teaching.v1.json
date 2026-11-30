@@ -1213,7 +1213,7 @@
    "kind": "card",
    "competency": "MATH.algebra.polynomial-zeros",
    "title": "Relate zeros of a polynomial to its graph and coefficients",
-   "hash": "5710538f",
+   "hash": "56ba5cf3",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1259,7 +1259,7 @@
    "kind": "card",
    "competency": "MATH.algebra.quadratic-discriminant",
    "title": "Interpret the quadratic discriminant",
-   "hash": "72a60f61",
+   "hash": "670d7d39",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1841,7 +1841,7 @@
    "kind": "card",
    "competency": "MATH.coordinate.distance",
    "title": "Use coordinate distance and section formulas",
-   "hash": "5a8accf6",
+   "hash": "583dcb18",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -2873,7 +2873,7 @@
    "kind": "card",
    "competency": "MATH.measurement.combined-solids",
    "title": "Calculate measures of combined solids",
-   "hash": "f4628b04",
+   "hash": "c336fc4b",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -12395,7 +12395,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomial-zeros",
    "title": "Finding an unknown coefficient from a condition on the zeros",
-   "hash": "3f8cab41",
+   "hash": "f3de0978",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13985,7 +13985,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomial-zeros",
    "title": "The zeros of a quadratic polynomial by factorising",
-   "hash": "2d3083de",
+   "hash": "f81b8fd4",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15706,7 +15706,7 @@
    "kind": "help",
    "competency": "MATH.measurement.combined-solids",
    "title": "Surface area of a combined solid (only the outside faces)",
-   "hash": "412a1718",
+   "hash": "7b776b25",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15720,7 +15720,7 @@
    "kind": "help",
    "competency": "MATH.measurement.combined-solids",
    "title": "Volume of a solid made of two or three basic solids",
-   "hash": "1adabd36",
+   "hash": "d8b9fe9f",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15810,7 +15810,7 @@
    "kind": "help",
    "competency": "MATH.measurement.combined-solids",
    "title": "Surface area and volume of a cube combined with a hemisphere or cylinder",
-   "hash": "64160cd2",
+   "hash": "5813d062",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16151,7 +16151,7 @@
    "kind": "help",
    "competency": "MATH.measurement.combined-solids",
    "title": "Melting and recasting solids",
-   "hash": "a83d8377",
+   "hash": "8c1fa139",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16633,7 +16633,7 @@
    "kind": "help",
    "competency": "MATH.statistics.grouped-mean",
    "title": "The assumed-mean and step-deviation methods for a grouped mean",
-   "hash": "11569ff7",
+   "hash": "5205e401",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21422,7 +21422,7 @@
    "kind": "help",
    "competency": "MATH.algebra.arithmetic-sequences",
    "title": "Deciding whether a list is an AP, with its first term and common difference",
-   "hash": "c6c644e5",
+   "hash": "b6da0458",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21458,7 +21458,7 @@
    "kind": "help",
    "competency": "MATH.algebra.arithmetic-sequences",
    "title": "An AP as points on a straight line",
-   "hash": "91c1d586",
+   "hash": "0806f0e4",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21494,7 +21494,7 @@
    "kind": "help",
    "competency": "MATH.algebra.arithmetic-sequences",
    "title": "The sum of the first n terms of an AP",
-   "hash": "b9c6e917",
+   "hash": "9f2b2d67",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22754,7 +22754,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.distance",
    "title": "The distance between two points",
-   "hash": "92fd4900",
+   "hash": "14caa20a",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22829,7 +22829,7 @@
    "kind": "help",
    "competency": "MATH.algebra.quadratic-discriminant",
    "title": "How many real solutions a quadratic has",
-   "hash": "d6db6a5f",
+   "hash": "7e6a3841",
    "source": "rule",
    "from": "steps",
    "classes": [

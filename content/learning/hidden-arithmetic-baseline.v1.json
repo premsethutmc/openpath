@@ -2,10 +2,10 @@
   "version": "hidden-arithmetic@1",
   "samples": 8,
   "counts": {
-    "exposed": 385,
+    "exposed": 391,
     "partly-hidden": 72,
     "hidden": 149,
-    "no-arithmetic": 513
+    "no-arithmetic": 507
   },
   "families": {
     "aamake": {
@@ -232,10 +232,6 @@
       "verdict": "partly-hidden",
       "hiddenSteps": 1
     },
-    "ahzk": {
-      "verdict": "partly-hidden",
-      "hiddenSteps": 1
-    },
     "aieuler": {
       "verdict": "partly-hidden",
       "hiddenSteps": 1
@@ -264,13 +260,21 @@
       "verdict": "hidden",
       "hiddenSteps": 1
     },
+    "amcombs": {
+      "verdict": "partly-hidden",
+      "hiddenSteps": 3
+    },
+    "amcombv": {
+      "verdict": "partly-hidden",
+      "hiddenSteps": 8
+    },
     "amcshape": {
       "verdict": "partly-hidden",
       "hiddenSteps": 1
     },
     "amcube": {
       "verdict": "partly-hidden",
-      "hiddenSteps": 2
+      "hiddenSteps": 3
     },
     "amherq": {
       "verdict": "partly-hidden",
@@ -322,7 +326,7 @@
     },
     "angstep": {
       "verdict": "partly-hidden",
-      "hiddenSteps": 1
+      "hiddenSteps": 2
     },
     "anpow0": {
       "verdict": "hidden",
@@ -840,6 +844,10 @@
       "verdict": "hidden",
       "hiddenSteps": 2
     },
+    "auaps": {
+      "verdict": "partly-hidden",
+      "hiddenSteps": 1
+    },
     "audt3": {
       "verdict": "hidden",
       "hiddenSteps": 1
@@ -871,14 +879,6 @@
     "avtab": {
       "verdict": "partly-hidden",
       "hiddenSteps": 2
-    },
-    "cdist": {
-      "verdict": "partly-hidden",
-      "hiddenSteps": 1
-    },
-    "disc": {
-      "verdict": "partly-hidden",
-      "hiddenSteps": 1
     },
     "dprod": {
       "verdict": "hidden",

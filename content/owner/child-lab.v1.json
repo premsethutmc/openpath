@@ -18,9 +18,9 @@
    "pairedWith": "S01c",
    "expected": "pass",
    "pass": true,
-   "questions": 17,
+   "questions": 18,
    "provenance": {
-    "computed": 17
+    "computed": 18
    },
    "termination": "terminal: solved_after_help",
    "checks": [
@@ -549,9 +549,9 @@
    "policy": "assumed: the first lesson on the slip's skill repairs it",
    "expected": "pass",
    "pass": true,
-   "questions": 20,
+   "questions": 21,
    "provenance": {
-    "computed": 20
+    "computed": 21
    },
    "termination": "terminal: solved_after_help",
    "checks": [
@@ -887,9 +887,9 @@
    "policy": "assumed: the first lesson on the slip's skill repairs it",
    "expected": "pass",
    "pass": true,
-   "questions": 28,
+   "questions": 29,
    "provenance": {
-    "computed": 28
+    "computed": 29
    },
    "termination": "terminal: done",
    "checks": [
