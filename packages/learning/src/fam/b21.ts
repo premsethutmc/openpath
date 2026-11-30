@@ -630,7 +630,10 @@ const auapis = F({
     const diffs = T.slice(1).map((x, i) => x - T[i]);
     const o = apisOpts(p);
     const right = diffs.every((x) => x === diffs[0]) ? o.ap : o.not;
-    return { steps: [st("diffs", "subtract", INT, `Each term minus the one before: ${diffs.map(nf).join(", ")}`, diffs.map(nf).join(", ")), st("decide", "compare", AP, diffs.every((x) => x === diffs[0]) ? `All the differences are ${nf(diffs[0])}, so it is an AP with a = ${nf(T[0])} and d = ${nf(diffs[0])}` : "The differences are not all the same, so it is not an AP", right)], answer: right };
+    // exposed@3: each difference is its own subtraction (a term take away the one before it, with its sign)
+    const w = ops(AP);
+    diffs.forEach((_, i) => w.sub(`diff${i + 1}`, T[i + 1], T[i]));
+    return { steps: [...w.steps, st("diffs", "subtract", INT, `Each term minus the one before: ${diffs.map(nf).join(", ")}`, diffs.map(nf).join(", ")), st("decide", "compare", AP, diffs.every((x) => x === diffs[0]) ? `All the differences are ${nf(diffs[0])}, so it is an AP with a = ${nf(T[0])} and d = ${nf(diffs[0])}` : "The differences are not all the same, so it is not an AP", right)], answer: right };
   },
   // independent: read the chosen statement and test it term by term (a + (n − 1)d for every term)
   validate: (p, v) => {
@@ -650,8 +653,10 @@ const auapis = F({
   },
   stepWhy: (s) => {
     const w: Record<string, string[]> = { "diffs": ["An arithmetic progression adds the same amount each time, so we check the differences."], "decide": ["It is an AP only if every difference is the same."] };
+    if (APIS_OPS[s.id]) return [APIS_OPS[s.id][1]];
     return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
   },
+  explain: (s) => (APIS_OPS[s.id] ? opSay(APIS_OPS[s.id][0], s) : say(s)),
   domain: [[-10, 20], [-6, 7], [0, 2], [2, 4]],
   keep: ([a, d, t, j]) => d !== 0 && (t === 1 ? ((a + 20) % 3 === 0) : j === 2),
   why: "Five whole-number terms: an AP, an AP with one term changed, or a list whose differences grow by 1.",
@@ -761,7 +766,14 @@ const auaps = F({
   solve: (p) => {
     const [a, d, n] = p;
     const l = a + (n - 1) * d;
-    return { steps: [st("last", "substitute", AP, `The ${n}th term is l = ${a} + ${n - 1} × ${pn(d)} = ${l}`, l), st("sum", "substitute", AP, `Sₙ = n(a + l)/2 = ${n} × (${a} + ${l}) ÷ 2 = ${apsSum(p)}`, apsSum(p))], answer: apsSum(p) };
+    // exposed@3: the common difference from the first two terms, the last term one operation at a time, then the sum:
+    // first + last, × n, ÷ 2 (n(a + l) is always even)
+    const o = ops(AP);
+    const dd = o.sub("difference", a + d, a);
+    o.add("last-term", a, o.mul("jump", o.sub("steps", n, 1), dd));
+    const k = o.steps.length;
+    o.div("half", o.mul("n-times", n, o.add("ends", a, l)), 2);
+    return { steps: [...o.steps.slice(0, k), st("last", "substitute", AP, `The ${n}th term is l = ${a} + ${n - 1} × ${pn(d)} = ${l}`, l), ...o.steps.slice(k), st("sum", "substitute", AP, `Sₙ = n(a + l)/2 = ${n} × (${a} + ${l}) ÷ 2 = ${apsSum(p)}`, apsSum(p))], answer: apsSum(p) };
   },
   // independent: add the terms one at a time
   validate: ([a, d, n], v) => {
@@ -777,8 +789,10 @@ const auaps = F({
   ],
   stepWhy: (s) => {
     const w: Record<string, string[]> = { "last": ["The sum rule needs the last term, which comes from a + (n − 1)d."], "sum": ["Pairing the first and last, the second and second-last, and so on, gives equal pairs, so the sum is n × (first + last) ÷ 2."] };
+    if (APS_OPS[s.id]) return [APS_OPS[s.id][1]];
     return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
   },
+  explain: (s) => (APS_OPS[s.id] ? opSay(APS_OPS[s.id][0], s) : say(s)),
   domain: [[1, 60], [-6, 12], [5, 25]],
   keep: ([a, d, n]) => d !== 0 && (d < 0 ? a + (n - 1) * d >= 1 : true),
   why: "Whole-number APs with 5 to 25 terms, every term positive (savings and instalments grow; rows of logs shrink).",
@@ -854,6 +868,28 @@ const APK_OPS: Record<string, [label: string, why: string]> = {
   "steps-back": ["Steps back from the last term: n − 1", "The last term is the 1st from the end, so the nth from the end is n − 1 steps back."],
   "back-by": ["How far back: (n − 1)d", "Multiply the number of steps by d, keeping the sign: different signs give a negative product."],
   "term-back": ["The term: l − (n − 1)d", "Go back from the last term by that amount. Taking away a negative number adds it."],
+};
+// exposed@3: the subtractions and products the AP families worked inside a sentence
+const APIS_WHY = "An AP adds the same number each time, so take each term away from the one after it. Taking away a negative number adds it; a smaller number take away a bigger one is negative.";
+const APIS_OPS: Record<string, [label: string, why: string]> = {
+  "diff1": ["2nd term − 1st term", APIS_WHY],
+  "diff2": ["3rd term − 2nd term", APIS_WHY],
+  "diff3": ["4th term − 3rd term", APIS_WHY],
+  "diff4": ["5th term − 4th term", APIS_WHY],
+};
+const APS_OPS: Record<string, [label: string, why: string]> = {
+  "difference": ["The common difference d: second term − first term", "Each term is the one before plus d, so d is the second term take away the first. When the terms go down, d is negative."],
+  "steps": ["Steps from the first term to the last: n − 1", "The first term needs no step, so the last of n terms is n − 1 steps on."],
+  "jump": ["All the steps together: (n − 1) × d", "Every step adds d, so multiply the number of steps by d. Keep the sign: a positive number times a negative one is negative."],
+  "last-term": ["The last term l = a + (n − 1)d", "Add all the steps to the first term; adding a negative number takes its size away."],
+  "ends": ["First term + last term", "The first and last terms make one pair; every other pair adds up to the same."],
+  "n-times": ["n × (first + last)", "Writing the sum forwards and backwards gives n such pairs, which is twice the sum."],
+  "half": ["Half of it", "n pairs count every term twice, so halve to get the sum."],
+};
+const APLN_OPS: Record<string, [label: string, why: string]> = {
+  "common-difference": ["The common difference d: second term − first term", "Each term is the one before plus d, so d is the second term take away the first."],
+  "c-value": ["c = first term − d", "The line meets the y-axis at n = 0, one step before the first term, so take d away from the first term. A smaller number take away a bigger one is negative."],
+  "first-term": ["a = m + c", "The first term is the line's value at x = 1: the slope plus the constant. Adding a negative number takes its size away."],
 };
 const APC_OPS: Record<string, [label: string, why: string]> = {
   "twice-k": ["2b: the k part of the middle term, doubled", "2b doubles every part of the middle term, so double its number of k first."],
@@ -1014,10 +1050,18 @@ const auapln = F({
       ? `The terms of the AP ${a}, ${a + d}, ${a + 2 * d}, ${a + 3 * d}, … are plotted as points (n, aₙ) for n = 1, 2, 3, 4, as in the picture. They lie on a straight line y = mx + c. Find m and c, as (m, c).`
       : `The terms of an AP are plotted as points (n, aₙ) for n = 1, 2, 3, …, and they lie on the line y = ${sum([[d, "x"], [a - d, ""]])}. Find the first term a and the common difference d of the AP, as (a, d).`,
   figure: ([k, a, d]) => (k === 0 ? ({ type: "plane", points: [1, 2, 3, 4].map((n) => [n, a + (n - 1) * d]), quadrant: 1 } as Visual) : null),
-  solve: ([k, a, d]) =>
-    k === 0
-      ? { steps: [st("slope", "subtract", AP, `Each step of 1 in n raises aₙ by d = ${d}: that is the slope, m = ${d}`, d), st("intercept", "substitute", AP, `At n = 1, y = ${a}: c = ${a} − ${d} = ${a - d}`, a - d)], answer: tup([d, a - d]) }
-      : { steps: [st("d", "read", AP, `The slope is the common difference: d = ${d}`, d), st("a", "substitute", AP, `The first term is the value at x = 1: ${d} + ${pn(a - d)} = ${a}`, a)], answer: tup([a, d]) },
+  solve: ([k, a, d]) => {
+    // exposed@3: the common difference (second term − first term), c = a − d and a = m + c are each a step on two numbers;
+    // c is negative when the first term is smaller than the common difference
+    const o = ops(AP);
+    if (k === 0) {
+      o.sub("common-difference", a + d, a);
+      o.sub("c-value", a, d);
+      return { steps: [o.steps[0], st("slope", "subtract", AP, `Each step of 1 in n raises aₙ by d = ${d}: that is the slope, m = ${d}`, d), o.steps[1], st("intercept", "substitute", AP, `At n = 1, y = ${a}: c = ${a} − ${d} = ${a - d}`, a - d)], answer: tup([d, a - d]) };
+    }
+    o.add("first-term", d, a - d);
+    return { steps: [st("d", "read", AP, `The slope is the common difference: d = ${d}`, d), o.steps[0], st("a", "substitute", AP, `The first term is the value at x = 1: ${d} + ${pn(a - d)} = ${a}`, a)], answer: tup([a, d]) };
+  },
   // independent: put n = 1, 2, 3, 4 into the line (or the AP) and compare with the terms built by repeated addition
   validate: ([k, a, d], v) => {
     const t = tupleNums(v, 2);
@@ -1033,8 +1077,10 @@ const auapln = F({
   distractors: ([k, a, d]) => (k === 0 ? [tup([d, a + d]), tup([-d, a - d])] : [tup([a + d, d]), tup([a, -d])]),
   stepWhy: (s) => {
     const w: Record<string, string[]> = { "slope": ["The terms of an AP lie on a straight line; each step of 1 in n adds d, so d is the slope."], "intercept": ["The line meets the y-axis at n = 0, one step before the first term, so c = a − d."], "d": ["The terms of an AP lie on a straight line whose slope is the common difference."], "a": ["The first term is the value of the line at n = 1."] };
+    if (APLN_OPS[s.id]) return [APLN_OPS[s.id][1]];
     return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
   },
+  explain: (s) => (APLN_OPS[s.id] ? opSay(APLN_OPS[s.id][0], s) : say(s)),
   domain: [[0, 1], [1, 30], [1, 9]],
   keep: ([k, a, d]) => a !== d && (k === 0 ? a <= 15 : true) && a - d !== d,
   why: "APs with a positive first term up to 30 and a positive whole-number difference up to 9.",

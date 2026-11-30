@@ -98,16 +98,24 @@ describe("the pipeline, link by link", () => {
     expect(fact.level).toBe(0);
     expect(fact.stops).toBe("filed under algebra.matrices, not number.multiplication-tables");
   });
-  test("the discriminant: 4 × (−20) and 16 − (−80) are recoverable; (−4)² is not even a step", () => {
+  test("the discriminant: (−4) × (−4), 4 × (−20) and 16 − (−80) are recoverable (b × b is a step since exposed@3)", () => {
     const q = "gen:disc:-4,-20";
-    expect(stagesOf(q, "four-q", specOf("multiply", 4, -20), 10)).toMatchObject({ level: 3, productionKey: "IM:multiply:1", askedFirst: true });
+    // (−4) × (−4) = 16 is the problem's first integer-multiplication step, so its key (two negative factors) is asked first
+    expect(step(q, "b-times-b")).toMatchObject({ op: "multiply", inputs: [-4, -4], value: 16, competency: IM });
+    const sq = stagesOf(q, "b-times-b", specOf("multiply", -4, -4), 10);
+    expect(sq).toMatchObject({ level: 3, filedUnder: IM, productionKey: "IM:multiply:2", askedFirst: true });
+    const m = numbersOf(sq.question!.replace(/:mc$/, ""));
+    expect([m.op, m.a < 0, m.b < 0]).toEqual(["×", true, true]); // a negative number times a negative one
+    // 4 × (−20) = −80 is the second key of the same skill: still reached, no longer first
+    expect(stagesOf(q, "four-q", specOf("multiply", 4, -20), 10)).toMatchObject({ level: 3, productionKey: "IM:multiply:1", askedFirst: false, reachable: true });
     const d = stagesOf(q, "discriminant", specOf("subtract", 16, -80), 10);
     expect(d).toMatchObject({ level: 3, filedUnder: IA, productionKey: "IA:subtract:+-" });
     const n = numbersOf(d.question!.replace(/:mc$/, ""));
     expect([n.op, n.a > 0, n.b < 0]).toEqual(["−", true, true]); // a positive number minus a negative one
-    // square: evaluate(−4, 2) = 16 is not two numbers in and one out under ×
+    // the method's own b² step stays after it: evaluate(−4, 2) = 16 is not two numbers in and one out under ×
     expect(step(q, "square")).toMatchObject({ op: "evaluate", inputs: [-4, 2], value: 16 });
     expect(operationSkill(step(q, "square"))).toBeNull();
+    expect(problemOf(q)!.steps.map((s) => s.id)).toEqual(["b-times-b", "square", "four-q", "discriminant", "count"]);
   });
   test("grouped statistics: the third sign key of Σfd is now reached (it was cut off after two)", () => {
     // gen:angstep:0,0,0,1, integer addition steps in order: 2.5 − 12.5 (positive + negative), (−60) + (−25) (negative + negative),

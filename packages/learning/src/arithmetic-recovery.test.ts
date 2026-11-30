@@ -37,7 +37,13 @@ const SLIP: Record<string, KidSlip> = {
   negPlusPos: { id: "negPlusPos", skill: IA, faulty: (op, a, b) => (op === "add" && a < 0 && b > 0 ? -(Math.abs(a) + b) : null) },
   // 7 ÷ 2 = 3: the part left over is dropped
   halfOdd: { id: "halfOdd", skill: DP, faulty: (op, a, b) => (op === "divide" && a > 0 && b > 0 && !Number.isInteger(a / b) ? Math.floor(a / b) : null) },
+  // 539/6 + 385/6 = 924/12: the tops are added and the bottoms are added
+  topsBottoms: { id: "topsBottoms", skill: FA, faulty: (op, a, b) => { if (op !== "add" || (whole(a) && whole(b))) return null; const [x, y] = [frac(a), frac(b)]; return (x[0] + y[0]) / (x[1] + y[1]); } },
 };
+const whole = (x: number) => Math.abs(x - Math.round(x)) < 1e-9;
+/** a value as the fraction in lowest terms a learner would have written it as: 89.8333… is 539/6 */
+function frac(x: number): [number, number] { for (let d = 1; d <= 1000; d++) if (whole(x * d)) return [Math.round(x * d), d]; throw new Error(`not a small fraction: ${x}`); }
+const written = (x: number) => { const [n, d] = frac(x); return d === 1 ? String(n) : `${n}/${d}`; };
 /** how the learner works each family, on its own arithmetic */
 const WORK: Record<string, Worker> = {
   // AB entry (i, j) = a_i1 × b_1j + a_i2 × b_2j
@@ -52,8 +58,15 @@ const WORK: Record<string, Worker> = {
     return String(sum);
   },
   // midpoint: ((x1 + x2) ÷ 2, (y1 + y2) ÷ 2)
-  // a learner who cannot add the two parts of a combined solid gets every such volume wrong (a fixed wrong answer)
-  amcombv: () => "1",
+  // a combined solid of radius 3.5k with π = 22/7: each part by its formula (worked right), then the parts added on the
+  // learner's own arithmetic. [s, k, H, h]: 0 a cone (h) on a hemisphere, 1 a cylinder (H) with a cone (h), 2 a capsule,
+  // 3 a cylinder with a hemisphere
+  amcombv: ([s, k, H, h], f) => {
+    const r = 3.5 * k, pi = 22 / 7, cyl = pi * r * r * H, cone = (pi * r * r * h) / 3, hem = (2 * pi * r * r * r) / 3;
+    return written(s === 0 ? f("add", hem, cone) : s === 1 ? f("add", cyl, cone) : s === 2 ? f("add", cyl, 2 * hem) : f("add", cyl, hem));
+  },
+  // a/b + c/d, on the learner's own arithmetic
+  faddu: ([a, b, c, d], f) => written(f("add", a / b, c / d)),
   almid: (_p, f, q) => { const m = /A\(([−\d]+), ([−\d]+)\) and B\(([−\d]+), ([−\d]+)\)/.exec(q.prompt); if (!m) return "?"; const [x1, y1, x2, y2] = m.slice(1).map((t) => Number(t.replace("−", "-"))); return `(${f("divide", f("add", x1, x2), 2)}, ${f("divide", f("add", y1, y2), 2)})`; },
 };
 function drive(slip: KidSlip, original: string, o: { seed?: string[]; staged?: Record<string, string[]>; max?: number } = {}) {
@@ -163,7 +176,9 @@ describe("quadratic discriminant: subtracting a negative", () => {
     expect(back).toBe(9);
     expect([rows[back].qid, rows[back].response, rows[back].right, rows[back].activity, rows[back].hints]).toEqual([Q, "2", true, "original", 0]);
     const proof = rows.slice(back + 1).filter((r) => r.qid);
-    expect(proof.map((r) => [r.qid, r.right])).toEqual([["gen:disc:10,-19", true], ["gen:aodk:0,4,16", true]]);
+    // (the second question was gen:aodk:0,4,16 until exposed@3 made b × b a step of the discriminant; which new question
+    // of the skill is drawn is not the point, only that both are of the discriminant and right)
+    expect(proof.map((r) => [r.qid, r.right])).toEqual([["gen:disc:10,-19", true], ["gen:aodkr:2,1,-1:mc", true]]);
     expect(proof.every((r) => target(r.qid!) === QD)).toBe(true);
     expect(end.phase).toBe("solved_after_help");
   });
@@ -203,7 +218,8 @@ describe("grouped statistics: the third sign key of Σfd", () => {
   test("return to the original, right and alone; solved after help", () => {
     const back = rows.findIndex((r) => r.phase === "return");
     expect([rows[back].qid, rows[back].response, rows[back].right, rows[back].activity]).toEqual([Q, "85", true, "original"]);
-    expect(rows.slice(back + 1).filter((r) => r.qid).map((r) => [r.qid, r.right])).toEqual([["gen:angstep:0,5,2,131", true], ["gen:angmean:0,1,66", true]]);
+    // (the second question was gen:angmean:0,1,66 until exposed@3 made the half class width, 5 ÷ 2 = 2.5, a step)
+    expect(rows.slice(back + 1).filter((r) => r.qid).map((r) => [r.qid, r.right])).toEqual([["gen:angstep:0,5,2,131", true], ["gen:angmedian:0,1,174:mc", true]]);
     expect(end.phase).toBe("solved_after_help");
   });
   test("known weakness, recorded so it cannot grow: unrelated skills are checked between the lesson and the return", () => {
@@ -242,19 +258,44 @@ describe("fraction-dependent geometry", () => {
     expect(end.phase).toBe("solved_after_help");
   });
 
-  // Not yet recoverable, asserted so it is not mistaken for covered:
+  // Recoverable since exposed@3 (it was "not reachable": the addition was one text step, "539/6" + "385/6" → "154").
   // gen:amcombv:0,1,2,5, a cone on a hemisphere, r = 3.5, h = 5, π = 22/7: 539/6 + 385/6 = 924/6 = 154.
   // A learner who adds the tops and adds the bottoms gets 924/12 = 77.
-  test("combined solids: adding the two fractional volumes is one text step; recovery never reaches fraction addition", () => {
+  describe("combined solids: adding the two fractional volumes", () => {
     const C = "gen:amcombv:0,1,2,5";
-    const total = problemOf(C)!.steps.find((s) => s.id === "total")!;
-    expect([total.inputs, total.value]).toEqual([["539/6", "385/6"], "154"]);
-    const g = drive({ id: "topsBottoms", skill: FA, faulty: () => null }, C, { staged: { [C]: ["77", "77", "77", "77", "77", "77"] } });
-    expect([g.rows[0].response, g.rows[0].right]).toEqual(["77", false]);
-    expect(questionSupports(C, g.run.state().records).map((s) => s.id)).not.toContain(FA);
-    expect(g.rows.filter((r) => r.qid && target(r.qid) === FA)).toEqual([]);
-    expect(lessons(g.rows)).not.toContain(FA);
-    // it ends with a person, having found no gap: the honest outcome while the step is hidden
-    expect(g.end.phase).toBe("escalate");
+    const g = drive(SLIP.topsBottoms, C);
+    test("the addition is a step on two numbers, filed under fraction addition, and a skill the problem uses", () => {
+      const total = problemOf(C)!.steps.find((s) => s.id === "total")! as { op: string; inputs: number[]; value: number; uses?: string };
+      expect([total.op, total.value, total.uses]).toEqual(["add", 154, FA]);
+      expect(total.inputs.map(written)).toEqual(["539/6", "385/6"]);
+      expect(questionSupports(C, g.run.state().records).find((s) => s.id === FA)?.type).toBe("uses");
+    });
+    test("wrong on its own working; fraction addition is asked alone and is wrong twice", () => {
+      expect([g.rows[0].qid, g.rows[0].response, g.rows[0].right, g.rows[0].fired]).toEqual([C, "77", false, ["topsBottoms"]]);
+      const lesson = g.rows.findIndex((r) => r.prompt.startsWith("LESSON"));
+      const checks = g.rows.slice(0, lesson).filter((r) => r.qid && target(r.qid) === FA);
+      // 1/5 + 3/8 = 8/40 + 15/40 = 23/40 (tops and bottoms: 4/13); 1/4 + 1/7 = 7/28 + 4/28 = 11/28 (tops and bottoms: 2/11)
+      expect(checks.map((r) => [r.qid, r.response, r.right, r.fired])).toEqual([["gen:faddu:1,5,3,8", "4/13", false, ["topsBottoms"]], ["gen:faddu:1,4,1,7", "2/11", false, ["topsBottoms"]]]);
+      expect(checks.every(independent)).toBe(true);
+    });
+    test("the limit that remains: the questions asked are of the skill, not of the problem's own operation", () => {
+      // the problem adds two fractions with the SAME bottom (539/6 + 385/6); both questions asked have different bottoms. No
+      // fraction question shows one operation as a step yet, so there is no exact-operation key to ask on.
+      expect(question("gen:faddu:1,5,3,8").prompt).toBe("1/5 + 3/8 = ? (A fraction is fine.)");
+      expect(specOf("add", 539 / 6, 385 / 6).key).toBe("FR:add");
+    });
+    test("teaching scope: fraction addition only; return right and alone; solved after help", () => {
+      expect(lessons(g.rows)).toEqual([FA]);
+      const lesson = g.rows.findIndex((r) => r.prompt.startsWith("LESSON"));
+      // after the lesson: 2/3 + 3/4 = 8/12 + 9/12 = 17/12; 6/8 + 8/9 = 54/72 + 64/72 = 59/36; 2/3 + 3/6 = 4/6 + 3/6 = 7/6
+      expect(g.rows.slice(lesson + 1, lesson + 4).map((r) => [r.phase, r.qid, r.response, r.right])).toEqual([["guided", "gen:faddu:2,3,3,4", "17/12", true], ["check", "gen:faddu:6,8,8,9", "59/36", true], ["verify", "gen:faddu:2,3,3,6", "7/6", true]]);
+      const back = g.rows.findIndex((r) => r.phase === "return");
+      expect([g.rows[back].qid, g.rows[back].response, g.rows[back].right, g.rows[back].activity, g.rows[back].hints]).toEqual([C, "154", true, "original", 0]);
+      // then a capsule, r = 21, length 14: 22/7 × 441 × 14 = 19404 and 4/3 × 22/7 × 9261 = 38808; 19404 + 38808 = 58212
+      const proof = g.rows.slice(back + 1).filter((r) => r.qid);
+      expect([proof[0].qid, proof[0].response, proof[0].right]).toEqual(["gen:amcombv:2,6,14,2", "58212", true]);
+      expect(proof.every((r) => r.right && r.qid !== C)).toBe(true);
+      expect(g.end.phase).toBe("solved_after_help");
+    });
   });
 });

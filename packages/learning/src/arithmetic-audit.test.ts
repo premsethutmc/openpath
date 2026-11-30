@@ -385,29 +385,36 @@ describe("released families (controls named in the audit brief)", () => {
     expect(s.operations.filter((o) => o.state === "exposed").length).toBe(12);
     expect(auditFamily("apmmul").classification).toBe("exposed");
   });
-  test("disc: (−4)² is worked out of sight; 4 × (−20) and 16 − (−80) are steps", () => {
+  test("disc: (−4) × (−4), 4 × (−20) and 16 − (−80) are all steps (b × b was worked out of sight until exposed@3)", () => {
     // x² − 4x − 20: b² = (−4)(−4) = 16 (two negative factors), 4ac = 4 × (−20) = −80, 16 − (−80) = 96
     const [s] = analyse([sample("gen:disc:-4,-20")]);
-    expect(s.operations.map((o) => [o.step, o.state, o.spec.key])).toEqual([["four-q", "exposed", "IM:multiply:1"], ["discriminant", "exposed", "IA:subtract:+-"], ["square", "hidden", "IM:multiply:2"]]);
+    expect(s.operations.filter((o) => o.state === "hidden")).toEqual([]);
+    expect(s.operations.filter((o) => o.state === "exposed").map((o) => [o.step, o.op, o.a.v, o.b.v, o.v, o.spec.key])).toEqual([["b-times-b", "multiply", -4, -4, 16, "IM:multiply:2"], ["four-q", "multiply", 4, -20, -80, "IM:multiply:1"], ["discriminant", "subtract", 16, -80, 96, "IA:subtract:+-"]]);
+    expect(auditFamily("disc").classification).toBe("exposed");
   });
-  test("cdist: the squares are hidden, and a step whose numbers do not make its value is not counted as exposed", () => {
-    // (−5, 3) to (−2, −1): across (−2) − (−5) = 3; up is written subtract(−1, 3) = 4, but (−1) − 3 = −4: not that operation.
-    // 3 × 3 = 9 and 4 × 4 = 16 are never steps.
+  test("cdist: every step's numbers make its value, and the squares are steps (exposed@3)", () => {
+    // (−5, 3) to (−2, −1): across (−2) − (−5) = 3; up (−1) − 3 = −4 (it was written as 4, which is not that subtraction);
+    // 3 × 3 = 9 and (−4) × (−4) = 16 (two negative factors); 9 + 16 = 25
     const [s] = analyse([sample("gen:cdist:-5,3,-2,-1")]);
-    expect(s.operations.filter((o) => o.state === "exposed").map((o) => [o.step, o.spec.key])).toEqual([["across", "IA:subtract:--"], ["squares", null]]);
-    expect(auditFamily("cdist").operations.filter((o) => o.state === "hidden").map((o) => o.sig)).toContain("squares·multiply·MT");
+    expect(s.operations.filter((o) => o.state === "exposed").map((o) => [o.step, o.a.v, o.b.v, o.v, o.spec.key])).toEqual([["across", -2, -5, 3, "IA:subtract:--"], ["up", -1, 3, -4, "IA:add:--"], ["across-squared", 3, 3, 9, "MT:3x3"], ["up-squared", -4, -4, 16, "IM:multiply:2"], ["squares", 9, 16, 25, null]]);
+    expect(auditFamily("cdist").operations.filter((o) => o.state === "hidden")).toEqual([]);
   });
-  test("ahzk: k = a × (product of zeros) is one verified hidden signed product", () => {
+  test("ahzk: k = a × (product of zeros) is a step, a signed product (it was hidden in a sentence until exposed@3)", () => {
     // gen:ahzk:1,2,-5,1: 2x² + x + k, product −5: k = 2 × (−5) = −10
     expect(problemOf("gen:ahzk:1,2,-5,1")!.answer).toBe("-10");
-    expect(auditFamily("ahzk").operations.filter((o) => o.state === "hidden" && o.kind === "product").map((o) => o.sig)).toContain("product·multiply·IM:multiply:1");
+    const [s] = analyse([sample("gen:ahzk:1,2,-5,1")]);
+    expect(s.operations.map((o) => [o.step, o.state, o.a.v, o.b.v, o.v, o.spec.key])).toEqual([["product", "exposed", 2, -5, -10, "IM:multiply:1"]]);
+    expect(auditFamily("ahzk").operations.filter((o) => o.state === "hidden")).toEqual([]);
   });
-  test("combined solids: the final addition of two volumes is hidden fraction or decimal work", () => {
-    // gen:amcombv:0,1,2,5: hemisphere 539/6 + cone 385/6 = 924/6 = 154, written as one text step
+  test("combined solids: the final addition of two volumes is a step, fraction or decimal work (hidden until exposed@3)", () => {
+    // gen:amcombv:0,1,2,5: hemisphere 539/6 + cone 385/6 = 924/6 = 154. The step carries the values 89.8333… and 64.1666…
+    const [s] = analyse([sample("gen:amcombv:0,1,2,5")]);
+    const total = s.operations.find((o) => o.step === "total")!;
+    expect([total.state, total.op, total.v, total.spec.cls, total.spec.key]).toEqual(["exposed", "add", 154, "fraction", "FR:add"]);
+    expect(Math.abs(total.a.v - 539 / 6) < 1e-9 && Math.abs(total.b.v - 385 / 6) < 1e-9).toBe(true);
     const a = auditFamily("amcombv");
-    expect(a.classification).toBe("hidden");
-    expect(a.operations.filter((o) => o.state === "hidden").map((o) => o.cls).sort()).toEqual(expect.arrayContaining(["fraction"]));
-    expect(a.operations.every((o) => o.kind === "total" && o.op === "add")).toBe(true);
+    expect(a.operations.filter((o) => o.state === "hidden")).toEqual([]);
+    expect(a.operations.filter((o) => o.kind === "total").map((o) => o.cls).sort()).toEqual(expect.arrayContaining(["decimal", "fraction"]));
   });
   test("effective placement is reported apart from the introduction class: apcode and aqsym are Class 12 questions", () => {
     for (const f of ["apcode", "aqsym"]) {

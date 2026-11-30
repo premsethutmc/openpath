@@ -1187,8 +1187,10 @@ export const B13: Def[] = [
       const cyl = qm(r2, Q(H));
       const cone = qm(r2, q(h, 3));
       const hem = qm(r2, qm(r, q(2, 3)));
-      const parts: [string, string, R][] = s === 0 ? [["hem", "Hemisphere 2/3 πr³", hem], ["cone", "Cone ⅓πr²h", cone]] : s === 1 ? [["cyl", "Cylinder πr²H", cyl], ["cone", "Cone ⅓πr²h", cone]] : s === 2 ? [["cyl", "Cylinder πr²H", cyl], ["hem", "Two hemispheres = one sphere 4/3 πr³", qm(hem, Q(2))]] : [["cyl", "Cylinder πr²H", cyl], ["hem", "Hemisphere 2/3 πr³", hem]];
+      const parts: [string, string, R][] = s === 0 ? [["hem", "Hemisphere 2/3 πr³", hem], ["cone", "Cone ⅓πr²h", cone]] : s === 1 ? [["cyl", "Cylinder πr²H", cyl], ["cone", "Cone ⅓πr²h", cone]] : s === 2 ? [["cyl", "Cylinder πr²H", cyl], ["sphere", "Two hemispheres = one sphere 4/3 πr³", qm(hem, Q(2))]] : [["cyl", "Cylinder πr²H", cyl], ["hem", "Hemisphere 2/3 πr³", hem]];
       const total = parts.reduce((acc, p) => qa(acc, p[2]), Q(0));
+      // exposed@3: the two ends of a capsule are their own step, "sphere" (they were a second kind of "hem" step: one id for a
+      // 2/3 πr³ part and a 4/3 πr³ part)
       return { steps: [...parts.map(([id, lab, v]) => step(id, "note", id === "cone" ? CS : id === "cyl" ? CYL : CS, [lab], dec(v))), step("total", "add", COMB, parts.map((p) => dec(p[2])), dec(total))], answer: dec(total) };
     },
     // independent: slice the solid across its axis and add the slices (Simpson's rule on each piece)
@@ -1219,7 +1221,7 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "hem": ["A combined solid is worked out part by part, using the rule for each simple shape."], "cone": ["A combined solid is worked out part by part, using the rule for each simple shape."], "cyl": ["A combined solid is worked out part by part, using the rule for each simple shape."], "total": ["The parts fill the solid with no overlap, so their volumes add."] };
+      const w: Record<string, string[]> = { "hem": ["A combined solid is worked out part by part, using the rule for each simple shape."], "sphere": ["A combined solid is worked out part by part, using the rule for each simple shape. The two rounded ends together make one whole sphere."], "cone": ["A combined solid is worked out part by part, using the rule for each simple shape."], "cyl": ["A combined solid is worked out part by part, using the rule for each simple shape."], "total": ["The parts fill the solid with no overlap, so their volumes add."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
     explain: say({ total: "Total volume" }),
@@ -4279,7 +4281,7 @@ const asOp = (s: Step, op: Op4, a: number, b: number): Step => xop(s.competency,
  * number that cancelling changes), the whole numbers left are multiplied one pair at a time, and the product is divided
  * once more if that goes exactly. Ids `${id}-c#`, `${id}-m#`, `${id}-d`.
  */
-function chain(own: string, id: string, fr: R[]): Step[] {
+function chain(own: string, id: string, fr: R[], decimalEnd = false): Step[] {
   const out: Step[] = [];
   const num = fr.map((f) => f[0]);
   let D = 1, c = 0, m = 0;
@@ -4301,6 +4303,9 @@ function chain(own: string, id: string, fr: R[]): Step[] {
     run *= n;
   }
   if (D > 1 && run % D === 0) out.push(xop(own, `${id}-d`, "divide", run, D));
+  // exposed@3: a division that does not go exactly but ends (231 ÷ 2 = 115.5) is worked too; one that never ends (385 ÷ 6)
+  // is left as the fraction it is, which is not a calculation
+  else if (decimalEnd && D > 1 && terminating(q(run, D))) out.push(xop(own, `${id}-e`, "divide", run, D));
   return out;
 }
 /** Insert steps just before the first step with this id (at the end when there is none). */
@@ -4312,8 +4317,9 @@ function put(steps: Step[], before: string, more: Step[]): Step[] {
 const swap = (steps: Step[], id: string, f: (s: Step) => Step) => steps.map((s) => (s.id === id ? f(s) : s));
 type Lab = [say: string, why: string];
 /** The family with its extra steps; each extra step explains itself in one line and says why (labels by id, digits as #). */
-function exposed(d: Def, more: (p: number[], steps: Step[]) => Step[], labels: Record<string, Lab>): Def {
+function exposed(d: Def, more: (p: number[], steps: Step[]) => Step[], labels: Record<string, Lab>, opts: Shown = {}): Def {
   const solve = d.solve, why = d.stepWhy, explain = d.explain;
+  const num = opts.num ?? vs;
   const at = (s: Step) => (s.id.startsWith("x-") ? labels[s.id] ?? labels[s.id.replace(/\d+/g, "#")] : undefined);
   return {
     ...d,
@@ -4327,11 +4333,50 @@ function exposed(d: Def, more: (p: number[], steps: Step[]) => Step[], labels: R
     },
     explain: (s) => {
       const l = at(s);
-      if (!l) return explain(s);
       const [a, b] = s.inputs;
-      return s.op in OP4 && typeof a === "number" && typeof b === "number" ? `${l[0]}: ${vs(a)} ${OP4[s.op as Op4][0]} ${par(b)} = ${vs(s.value)}` : l[0];
+      const sum = s.op in OP4 && typeof a === "number" && typeof b === "number";
+      // exposed@3: a method step that is now one calculation on numbers keeps its own label
+      if (!l) return sum && opts.own?.[s.id] && typeof s.value === "number" ? `${opts.own[s.id]}: ${num(a)} ${OP4[s.op as Op4][0]} ${num(b)} = ${num(s.value)}` : explain(s);
+      return sum ? `${l[0]}: ${num(a)} ${OP4[s.op as Op4][0]} ${opts.num ? (b < 0 ? `(${num(b)})` : num(b)) : par(b)} = ${num(s.value as number)}` : l[0];
     },
   };
+}
+/** exposed@3: a number as the question writes it: a decimal when it ends (38.5, 103.62), otherwise a fraction (539/6). */
+const vd = (x: number): string => {
+  if (Number.isInteger(x)) return vs(x);
+  const m = fmt(x).match(/^(-?)(\d+)\/(\d+)$/);
+  return m ? dec(q(Number(m[1] + m[2]), Number(m[3]))).replace(/^-/, "−") : String(x);
+};
+/** How an exposed family writes its numbers (`num`), and the labels of method steps that became one calculation (`own`). */
+type Shown = { num?: (x: number) => string; own?: Record<string, string> };
+/**
+ * exposed@3: the last addition of a combined solid as numbers. Two parts: the method's own "total" step is that addition
+ * (539/6 + 385/6 = 154; its words do not change). Three parts: the first two are added in a step of their own, and "total"
+ * adds the third. A part that is a fraction is carried as its value, so the step is filed under fraction addition.
+ */
+function totalled(st: Step[], vals: R[], sub = false): Step[] {
+  if (vals.length < 2 || vals.length > 3) return st;
+  const first = vals.length === 3 ? qa(vals[0], vals[1]) : vals[0], last = vals[vals.length - 1];
+  const out = vals.length === 3 ? put(st, "total", [step("x-sum", "add", COMB, [qn(vals[0]), qn(vals[1])], qn(first))]) : st;
+  return swap(out, "total", (s) => step("total", sub ? "subtract" : "add", s.competency, [qn(first), qn(last)], qn(sub ? qs(first, last) : qa(first, last))));
+}
+const SUM3: Record<string, Lab> = { "x-sum": ["The first two parts", "Three numbers are added two at a time: the first two parts now, then the third part is added to their sum."] };
+const ENDS = "What is left on the bottom of the fraction does not divide exactly into the product, so the answer is a decimal: divide and carry on past the decimal point.";
+/** exposed@3: one part of a solid, π = 22/7 or 3.14: the whole numbers first, then π (cancelled as a fraction, or × 3.14). */
+function piPart(id: string, pi: R, fr: R[]): Step[] {
+  if (pi[0] === 22) return chain(COMB, id, [PI7, ...fr], true);
+  const whole = fr.reduce((a, f) => a * f[0], 1);
+  return [...chain(COMB, id, fr), step(`${id}-pi`, "multiply", COMB, [3.14, whole], qn(q(157 * whole, 50)))];
+}
+const partLabs = (id: string, what: string): Record<string, Lab> => ({ ...chainLabs(id, what), [`${id}-e`]: [`${what}, divide`, ENDS], [`${id}-pi`]: [`${what}, × π`, "π is taken as 3.14 here. Multiply as whole numbers (by 314), then put the decimal point back: two decimal places."] });
+/** The whole-number and radius factors of each outside piece of amcombs (without π), in the order of its parts. */
+function combsFactors([s, t, k, o, H]: number[]): { pi: R; parts: [string, R[]][] } {
+  if (s >= 2) {
+    const r = q(7 * k, 2);
+    return { pi: PI7, parts: s === 2 ? [["side", [pr(2), r, pr(H)]], ["hem", [pr(4), r, r]]] : [["base", [r, r]], ["side", [pr(2), r, pr(H)]], ["hem", [pr(2), r, r]]] };
+  }
+  const [r, , l] = leg(t, k, o);
+  return { pi: piFor(r), parts: s === 0 ? [["cone", [pr(r), pr(l)]], ["hem", [pr(2), pr(r), pr(r)]]] : [["base", [pr(r), pr(r)]], ["side", [pr(2), pr(r), pr(H)]], ["cone", [pr(r), pr(l)]]] };
 }
 const CANCEL = "Cancelling first keeps the numbers small: a number on the bottom of the fraction divides into one on the top.";
 const PAIRS = "The whole numbers are multiplied one pair at a time, so each multiplication can be checked on its own.";
@@ -4369,7 +4414,29 @@ function cshapeFactors([m, x, y, k]: number[]): (R[] | null)[] {
   if (m === 3) return [[pr(x), pr(y)], [pr(1, 2), pr(x), pr(k)]];
   return [[pr(1, 2), pr(d + y), pr(x)], semi];
 }
-const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string, Lab>]> = {
+const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string, Lab>, Shown?]> = {
+  // exposed@3: the combined solids of Class 10. Each part's arithmetic is its own steps (as ammodel's already was), and the
+  // last addition of the parts is a step on numbers.
+  amcombv: [
+    ([s, k, H, h], st) => {
+      const r = q(7 * k, 2);
+      const fr: Record<string, R[]> = { hem: [pr(2, 3), PI7, r, r, r], sphere: [pr(4, 3), PI7, r, r, r], cone: [pr(1, 3), PI7, r, r, pr(h)], cyl: [PI7, r, r, pr(H)] };
+      const ids = st.filter((x) => x.op === "note").map((x) => x.id);
+      const out = ids.reduce((acc, id) => put(acc, id, chain(COMB, `x-${id}`, fr[id], true)), put(st, ids[0], halves(k)));
+      return totalled(out, ids.map((id) => val(st.find((x) => x.id === id)!.value)!));
+    },
+    { ...HALVES, ...partLabs("x-hem", "Hemisphere"), ...partLabs("x-sphere", "The two ends (one sphere)"), ...partLabs("x-cone", "Cone"), ...partLabs("x-cyl", "Cylinder") },
+    { num: vd, own: { total: "Total volume" } },
+  ],
+  amcombs: [
+    (p, st) => {
+      const { pi, parts } = combsFactors(p);
+      const out = parts.reduce((acc, [id, fr]) => put(acc, id, piPart(`x-${id}`, pi, fr)), p[0] >= 2 ? put(st, parts[0][0], halves(p[2])) : st);
+      return totalled(out, parts.map(([id]) => val(st.find((x) => x.id === id)!.value)!));
+    },
+    { ...HALVES, ...SUM3, ...partLabs("x-cone", "Cone"), ...partLabs("x-hem", "Hemisphere"), ...partLabs("x-base", "Base"), ...partLabs("x-side", "Cylinder side") },
+    { num: vd, own: { total: "Outside surface" } },
+  ],
   amshell: [
     ([r, t, s], st) => {
       const R = r + t;
@@ -4488,8 +4555,12 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
       if (m === 1) {
         const top = 4 * a ** 3, bot = 3 * b * b;
         const cube = [sq(COMB, "x-a2", a), xop(COMB, "x-a3", "multiply", a * a, a), xop(COMB, "x-top", "multiply", 4, a ** 3)];
-        if (top % 3 === 0) return put(st, "length", [...cube, xop(COMB, "x-third", "divide", top, 3), sq(COMB, "x-b2", b), ...((top / 3) % (b * b) === 0 ? [xop(COMB, "x-q", "divide", top / 3, b * b)] : [])]);
-        return put(st, "length", [...cube, sq(COMB, "x-b2", b), xop(COMB, "x-bot", "multiply", 3, b * b), ...(top % bot === 0 ? [xop(COMB, "x-q", "divide", top, bot)] : [])]);
+        // exposed@3: the method's own step is the division of the two numbers just worked out (it was "256/3" ÷ 4, numbers no
+        // step had made), so no separate step repeats it when it goes exactly; a fraction answer is put in lowest terms by dividing top and bottom by their highest common factor
+        const len = (x: number, y: number) => (all: Step[]) => swap(all, "length", (s0) => step("length", "divide", s0.competency, [x, y], x / y));
+        if (top % 3 === 0) return len(top / 3, b * b)(put(st, "length", [...cube, xop(COMB, "x-third", "divide", top, 3), sq(COMB, "x-rod", b)]));
+        const g = gcd(top, bot);
+        return len(top, bot)(put(st, "length", [...cube, sq(COMB, "x-rod", b), xop(COMB, "x-bot", "multiply", 3, b * b), ...(g > 1 ? [xop(COMB, "x-ltop", "divide", top, g), xop(COMB, "x-lbot", "divide", bot, g)] : [])]));
       }
       const top = 3 * a * a * b, bot = c * c * d;
       return put(st, "count", [sq(COMB, "x-a2", a), xop(COMB, "x-a2b", "multiply", a * a, b), xop(COMB, "x-top", "multiply", 3, a * a * b), sq(COMB, "x-c2", c), xop(COMB, "x-bot", "multiply", c * c, d), ...(top % bot === 0 ? [xop(COMB, "x-q", "divide", top, bot)] : [])]);
@@ -4497,6 +4568,9 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
     {
       "x-b": ["How many times bigger the radius is", "Dividing the big radius by the small one tells how many times bigger it is."],
       "x-third": ["Divide by 3", "The sphere's volume has 4/3 in it; here the division by 3 is exact."],
+      "x-rod": ["Rod radius squared", "The rod is a cylinder, π × radius² × length, so the rod's radius is squared."],
+      "x-ltop": ["Lowest terms: top ÷ their highest common factor", "The length is the top divided by the bottom. Dividing both by the same number gives the fraction in its lowest terms."],
+      "x-lbot": ["Lowest terms: bottom ÷ the same factor", "The bottom is divided by the same number as the top, so the fraction's value does not change."],
       "x-b2": ["How many times bigger the radius is, squared", "The volumes compare as the cubes of the radii; π and 4/3 cancel. Square the ratio first."],
       "x-b3": ["… and cubed", "Volume grows with the cube of the radius, so multiply by the ratio once more."],
       "x-half": ["Half, for the hemisphere", "The big piece is a hemisphere, half a sphere, so it holds half as much metal."],
@@ -4509,6 +4583,7 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
       "x-bot": ["Bottom of the fraction", "The other side of the equation gives the number to divide by; multiply it out too."],
       "x-q": ["Divide", "The total amount of metal shared out over one piece gives the answer, and here it divides exactly."],
     },
+    { num: vd, own: { length: "Length" } },
   ],
   amclock: [
     ([, t, hand], st) => swap(st, "angle", (s) => asOp(s, "multiply", hand ? t : 5 * t, hand ? 30 : 6)),
@@ -4613,21 +4688,25 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
   amcube: [
     ([m, w, a, k, h], st) => {
       const r = q(7 * k, 2);
+      // exposed@3: the change's last division when it ends in a decimal (231 ÷ 2 = 115.5), and the final sum or difference
+      const sum = (all: Step[]) => totalled(all, [Q(w === 1 ? a ** 3 : 6 * a * a), val(st.find((x) => x.id === "part")!.value)!], w === 1 && m === 2);
       st = put(st, "part", halves(k));
-      if (w === 1) return put(put(st, "cube", [sq(CVOL, "x-a2", a), xop(CVOL, "x-a3", "multiply", a * a, a)]), "part", chain(m === 1 ? CYL : CS, "x-part", m === 1 ? [PI7, r, r, pr(h)] : [pr(2, 3), PI7, r, r, r]));
-      return put(put(st, "cube", [sq(COMB, "x-a2", a), xop(COMB, "x-6a2", "multiply", 6, a * a)]), "part", chain(COMB, "x-part", m === 1 ? [pr(2), PI7, r, pr(h)] : [PI7, r, r]));
+      if (w === 1) return sum(put(put(st, "cube", [sq(CVOL, "x-a2", a), xop(CVOL, "x-a3", "multiply", a * a, a)]), "part", chain(COMB, "x-part", m === 1 ? [PI7, r, r, pr(h)] : [pr(2, 3), PI7, r, r, r], true)));
+      return sum(put(put(st, "cube", [sq(COMB, "x-a2", a), xop(COMB, "x-6a2", "multiply", 6, a * a)]), "part", chain(COMB, "x-part", m === 1 ? [pr(2), PI7, r, pr(h)] : [PI7, r, r], true)));
     },
     {
       "x-a2": ["Edge squared", "One face of the cube is a square, edge × edge."],
       "x-a3": ["Edge cubed", "A cube's volume is edge × edge × edge: the square times the edge once more."],
       "x-6a2": ["Six faces", "A cube has six equal square faces."],
-      ...chainLabs("x-part", "The change, with π = 22/7"),
+      ...partLabs("x-part", "The change, with π = 22/7"),
       ...HALVES,
     },
+    { num: vd, own: { total: "Total" } },
   ],
   ammodel: [
-    (p, st) => modelFactors(p).reduce((out, fr, i) => put(out, `p${i}`, chain(COMB, `x-p${i}`, fr)), p[0] === 0 ? st : put(st, "p0", halves(p[1]))),
-    { ...HALVES, "x-p#-c#": ["Cancel", CANCEL], "x-p#-m#": ["Multiply", PAIRS], "x-p#-d": ["Divide", ONCE] },
+    (p, st) => totalled(modelFactors(p).reduce((out, fr, i) => put(out, `p${i}`, chain(COMB, `x-p${i}`, fr, true)), p[0] === 0 ? st : put(st, "p0", halves(p[1]))), st.filter((x) => /^p\d$/.test(x.id)).map((x) => val(x.value)!)),
+    { ...HALVES, "x-p#-c#": ["Cancel", CANCEL], "x-p#-m#": ["Multiply", PAIRS], "x-p#-d": ["Divide", ONCE], "x-p#-e": ["Divide", ENDS] },
+    { num: vd, own: { total: "Total" } },
   ],
   amcshape: [
     (p, st) => {
@@ -4685,7 +4764,7 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
 B13.splice(0, B13.length, ...B13.map((d) => {
   const ops = B13_OPS[d.id];
   if (!ops) return d;
-  const e = exposed(d, ops[0], ops[1]);
+  const e = exposed(d, ops[0], ops[1], ops[2]);
   if (d.id === "amclock") e.explain = say({ angle: "Angle turned, in degrees", whole: "Whole circle", part: "The part turned" });
   return e;
 }));
