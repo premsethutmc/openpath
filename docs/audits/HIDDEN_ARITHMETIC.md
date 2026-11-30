@@ -46,7 +46,7 @@ product and sum as its own step, keep the method's own step after them.
 | 7 | `ajrline` | number.rational-numbers | fam/b10.ts | partly-hidden | ± | yes | mark, op-move-right | op-move-right: add((−32), 5) → -27 — hides 8 + (−3) = 5 |
 | 7 | `ahrhy` | sequences.virahanka-numbers | fam/b08.ts | hidden |  | yes | len# | len4: add(4, 3, 2) → 5 — hides 15 ÷ 3 = 5 |
 | 7 | `ahtile` | geometry.tessellations | fam/b08.ts | partly-hidden |  | yes | rest | rest: subtract(360, 300) → 60 — hides 3 × 120 = 360 |
-| 7 | `pct` | number.percentage | families.ts | partly-hidden |  | yes | scale | scale: multiply(2, 24, 20) → 48 — hides 20 ÷ 10 = 2 |
+| 7 | `pct` | number.percentage | families.ts | partly-hidden |  | yes | lots | lots: divide(20, 10) → 2 — hides 240 ÷ 24 = 10 |
 | 8 | `ajbase` | number.number-bases | fam/b10.ts | hidden | ± | yes | div#, read | div2: divide(7, 2, 1) → 3 — hides 1 − (−2) = 3 |
 | 8 | `ajfspl` | algebra.factorisation | fam/b10.ts | partly-hidden | ± | yes | op-pair | op-pair: find-pair((−90), (−9)) → [6,-15] — hides 3 × (−2) = (−6) |
 | 8 | `aieuler` | geometry.polyhedra-euler | fam/b09.ts | partly-hidden |  | yes | faces | faces: add(8, 2) → 10 — hides 16 ÷ 8 = 2 |

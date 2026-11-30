@@ -116,7 +116,7 @@ Version 2, the same audit code run on the engine before this change and after it
 | | hidden | partly-hidden | exposed | no-arithmetic | unsupported | insufficient-coverage | audit-error |
 | --- | --: | --: | --: | --: | --: | --: | --: |
 | before (main 1ac6deb) | 240 | 160 | 163 | 192 | 295 | 69 | 0 |
-| after (this branch) | 234 | 153 | 169 | 192 | 298 | 73 | 0 |
+| after (this branch) | 234 | 153 | 169 | 192 | 299 | 72 | 0 |
 
 Actual diagnostic coverage: exposed calculations (one per kind of step, operator and exact-operation key in a family), by how far recovery can follow them:
 
@@ -131,9 +131,9 @@ Actual diagnostic coverage: exposed calculations (one per kind of step, operator
 | fraction | before | 57 | 0 | 0 | 0 | 144 |
 |  | after | 12 | 0 | 0 | 52 | 137 |
 | fact | before | 343 | 0 | 28 | 175 | 191 |
-|  | after | 346 | 0 | 4 | 223 | 189 |
+|  | after | 345 | 0 | 4 | 226 | 189 |
 | all | before | 954 | 191 | 68 | 771 | 1106 |
-|  | after | 549 | 3 | 11 | 1525 | 1068 |
+|  | after | 548 | 3 | 11 | 1528 | 1068 |
 
 The step check looked at the first 2 operation keys of a support; it now looks at 4.
 
@@ -141,7 +141,7 @@ Where exposed calculations stop short of recoverable (after):
 
 | Reason | Calculations |
 | --- | --: |
-| not filed under number.multiplication-tables | 346 |
+| not filed under number.multiplication-tables | 345 |
 | not filed under number.multi-digit-add-subtract | 84 |
 | not filed under number.long-division | 30 |
 | not filed under number.decimal-product | 26 |
@@ -158,7 +158,7 @@ Where exposed calculations stop short of recoverable (after):
 
 | Band | Families | hidden | partly-hidden | exposed | no-arithmetic | unsupported | insufficient-coverage | audit-error |
 | --- | --: | --: | --: | --: | --: | --: | --: | --: |
-| Classes 6–10 | 410 | 57 | 89 | 91 | 49 | 90 | 34 | 0 |
+| Classes 6–10 | 410 | 57 | 89 | 91 | 49 | 91 | 33 | 0 |
 | Classes 1–5 | 359 | 54 | 37 | 70 | 110 | 75 | 13 | 0 |
 | Classes 11–12 | 350 | 123 | 27 | 8 | 33 | 133 | 26 | 0 |
 
@@ -297,7 +297,7 @@ question-needs@1 no longer silences a finding. Families whose `needs` disagree w
 ## Version 1 against version 2
 
 - 138 families hide arithmetic in both.
-- 83 families version 1 listed are not confirmed by version 2 (9 exposed, 5 no-arithmetic, 52 unsupported, 17 insufficient-coverage). Those now exposed or no-arithmetic were version 1 false positives or have a calculation version 2 cannot verify; those now unsupported are unknown, not cleared.
+- 83 families version 1 listed are not confirmed by version 2 (9 exposed, 5 no-arithmetic, 53 unsupported, 16 insufficient-coverage). Those now exposed or no-arithmetic were version 1 false positives or have a calculation version 2 cannot verify; those now unsupported are unknown, not cleared.
 - 249 families version 2 finds hiding verified arithmetic were not in version 1 (its false negatives: rare branches, decimals, fractions, sums that regroup, families silenced by `needs`).
 
 Version 1 findings not confirmed:
@@ -386,7 +386,7 @@ Version 1 findings not confirmed:
 | `avlow` | hidden | insufficient-coverage | 1 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (hcf) |
 | `avpest` | partly-hidden | unsupported | 1 kind of step name arithmetic the audit cannot take apart (digits) |
 | `avtab` | partly-hidden | exposed | every calculation found is a step |
-| `pct` | partly-hidden | insufficient-coverage | 2 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (one, scale) |
+| `pct` | partly-hidden | unsupported | 1 kind of step name arithmetic the audit cannot take apart (one) |
 
 ## Remaining unknowns
 
@@ -394,7 +394,7 @@ Version 1 findings not confirmed:
 
 None.
 
-### unsupported (298)
+### unsupported (299)
 
 | Class | Family | Competency | Why |
 | --: | --- | --- | --- |
@@ -503,6 +503,7 @@ None.
 | 7 | `avzero` | number.exponents | 2 kinds of step name arithmetic the audit cannot take apart (subtract-powers, value) |
 | 7 | `awinc` | geometry.triangle-concurrency | 1 kind of step name arithmetic the audit cannot take apart (base) |
 | 7 | `meet` | algebra.linear-equations | 1 kind of step name arithmetic the audit cannot take apart (try) |
+| 7 | `pct` | number.percentage | 1 kind of step name arithmetic the audit cannot take apart (one) |
 | 7 | `pow` | number.exponents | 1 kind of step name arithmetic the audit cannot take apart (power) |
 | 8 | `aelinw` | algebra.linear-rational | 14 new numbers the audit cannot derive |
 | 8 | `ahfrac` | algebra.linear-rational | 1 kind of step name arithmetic the audit cannot take apart (collect) |
@@ -697,7 +698,7 @@ None.
 | 12 | `austd` | calculus.indefinite-integrals | 1 kind of step name arithmetic the audit cannot take apart (sum) |
 | 12 | `avdraw` | probability.conditional | 3 kinds of step name arithmetic the audit cannot take apart (bb, rr, second) |
 
-### insufficient-coverage (73)
+### insufficient-coverage (72)
 
 | Class | Family | Competency | Why |
 | --: | --- | --- | --- |
@@ -729,7 +730,6 @@ None.
 | 7 | `ajmilr` | number.indian-international-numeration | 1 unverified candidate calculations; 13 new numbers the audit cannot derive |
 | 7 | `akcrypt` | reasoning.digit-puzzles | 1 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (ones, tens) |
 | 7 | `akpar` | reasoning.parity | 9 of 23 solution shapes not sampled (18% of candidates) |
-| 7 | `pct` | number.percentage | 2 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (one, scale) |
 | 8 | `ahidn` | algebra.identities | 4 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (use) |
 | 8 | `aipolyreg` | geometry.polygon-angles | 5 unverified candidate calculations; 3 kinds of step name arithmetic the audit cannot take apart (sides, sum, triangles) |
 | 8 | `ajcip` | number.compound-interest | 3 unverified candidate calculations; 3 kinds of step name arithmetic the audit cannot take apart (amount, period, si) |

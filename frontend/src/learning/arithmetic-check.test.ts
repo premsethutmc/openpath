@@ -235,21 +235,21 @@ const FIXTURES: Record<string, { params: number[]; answer: number; steps: Line[]
   ],
   cdist: [
     // (−2, −1) to (1, 3): 1 − (−2) = 3, 3 − (−1) = 4, 9 + 16 = 25, √25 = 5
-    { params: [-2, -1, 1, 3], answer: 5, steps: [["across", "subtract", [1, -2], 3, IA], ["up", "subtract", [3, -1], 4, IA], ["across-square", "multiply", [3, 3], 9, MT], ["up-square", "multiply", [4, 4], 16, MT], ["squares", "add", [9, 16], 25, EXP], ["root", "evaluate", [25], 5, ROOT]] },
+    { params: [-2, -1, 1, 3], answer: 5, steps: [["across", "subtract", [1, -2], 3, IA], ["up", "subtract", [3, -1], 4, IA], ["across-squared", "multiply", [3, 3], 9, MT], ["up-squared", "multiply", [4, 4], 16, MT], ["squares", "add", [9, 16], 25, EXP], ["root", "evaluate", [25], 5, ROOT]] },
     // (1, 3) to (4, −1): the up difference is −4, and (−4) × (−4) = 16
-    { params: [1, 3, 4, -1], answer: 5, steps: [["across", "subtract", [4, 1], 3, IA], ["up", "subtract", [-1, 3], -4, IA], ["across-square", "multiply", [3, 3], 9, MT], ["up-square", "multiply", [-4, -4], 16, IM], ["squares", "add", [9, 16], 25, EXP], ["root", "evaluate", [25], 5, ROOT]] },
+    { params: [1, 3, 4, -1], answer: 5, steps: [["across", "subtract", [4, 1], 3, "MATH.coordinate.distance"], ["up", "subtract", [-1, 3], -4, IA], ["across-squared", "multiply", [3, 3], 9, MT], ["up-squared", "multiply", [-4, -4], 16, IM], ["squares", "add", [9, 16], 25, EXP], ["root", "evaluate", [25], 5, ROOT]] },
     // (−6, 1) to (2, −5): 8 and −6, 64 + 36 = 100, √100 = 10
-    { params: [-6, 1, 2, -5], answer: 10, steps: [["across", "subtract", [2, -6], 8, IA], ["up", "subtract", [-5, 1], -6, IA], ["across-square", "multiply", [8, 8], 64, MT], ["up-square", "multiply", [-6, -6], 36, IM], ["squares", "add", [64, 36], 100, EXP], ["root", "evaluate", [100], 10, ROOT]] },
+    { params: [-6, 1, 2, -5], answer: 10, steps: [["across", "subtract", [2, -6], 8, IA], ["up", "subtract", [-5, 1], -6, IA], ["across-squared", "multiply", [8, 8], 64, MT], ["up-squared", "multiply", [-6, -6], 36, IM], ["squares", "add", [64, 36], 100, EXP], ["root", "evaluate", [100], 10, ROOT]] },
   ],
   disc: [
     // x² + 5x + 6: 25 − 24 = 1, positive, two solutions
-    { params: [5, 6], answer: 2, steps: [["square", "multiply", [5, 5], 25, MT], ["four-q", "multiply", [4, 6], 24, MT], ["discriminant", "subtract", [25, 24], 1, IA], ["count", "compare", [1], 2, DISC]] },
+    { params: [5, 6], answer: 2, steps: [["b-times-b", "multiply", [5, 5], 25, MT], ["square", "evaluate", [5, 2], 25, EXP], ["four-q", "multiply", [4, 6], 24, MT], ["discriminant", "subtract", [25, 24], 1, IA], ["count", "compare", [1], 2, DISC]] },
     // x² − 4x + 4: (−4) × (−4) = 16, 16 − 16 = 0, one solution
-    { params: [-4, 4], answer: 1, steps: [["square", "multiply", [-4, -4], 16, IM], ["four-q", "multiply", [4, 4], 16, MT], ["discriminant", "subtract", [16, 16], 0, IA], ["count", "compare", [0], 1, DISC]] },
+    { params: [-4, 4], answer: 1, steps: [["b-times-b", "multiply", [-4, -4], 16, IM], ["square", "evaluate", [-4, 2], 16, EXP], ["four-q", "multiply", [4, 4], 16, MT], ["discriminant", "subtract", [16, 16], 0, IA], ["count", "compare", [0], 1, DISC]] },
     // x² + 2x + 5: 4 − 20 = −16, negative, no real solution
-    { params: [2, 5], answer: 0, steps: [["square", "multiply", [2, 2], 4, MT], ["four-q", "multiply", [4, 5], 20, MT], ["discriminant", "subtract", [4, 20], -16, IA], ["count", "compare", [-16], 0, DISC]] },
+    { params: [2, 5], answer: 0, steps: [["b-times-b", "multiply", [2, 2], 4, MT], ["square", "evaluate", [2, 2], 4, EXP], ["four-q", "multiply", [4, 5], 20, MT], ["discriminant", "subtract", [4, 20], -16, IA], ["count", "compare", [-16], 0, DISC]] },
     // x² − 3x − 10: 9 − (−40) = 49, two solutions
-    { params: [-3, -10], answer: 2, steps: [["square", "multiply", [-3, -3], 9, IM], ["four-q", "multiply", [4, -10], -40, IM], ["discriminant", "subtract", [9, -40], 49, IA], ["count", "compare", [49], 2, DISC]] },
+    { params: [-3, -10], answer: 2, steps: [["b-times-b", "multiply", [-3, -3], 9, IM], ["square", "evaluate", [-3, 2], 9, EXP], ["four-q", "multiply", [4, -10], -40, IM], ["discriminant", "subtract", [9, -40], 49, IA], ["count", "compare", [49], 2, DISC]] },
   ],
 };
 /** the class each family's questions are placed in, read off the curriculum by hand */
@@ -321,25 +321,25 @@ test("pct: the unit is not the divisor; every equation is true as written", () =
   assert.equal(real("pct").explain({ id: "lots", op: "divide", competency: MT, inputs: [35, 5], value: 7 }), "35% is 35 ÷ 5 = 7 lots of 5%");
 });
 
-test("cdist: differences keep their sign in both directions; both squares are products", () => {
+test("cdist (fixed on main in #424): differences keep their sign in both directions; both squares are products", () => {
   // the registered questions always have x1 < x2; the up difference takes both signs
   const signs = new Set<string>();
   for (const p of PARAMS.cdist) {
     const s = Object.fromEntries(real("cdist").solve(p).steps.map((x) => [x.id, x]));
     assert.equal(s.across.value, p[2] - p[0]);
     assert.equal(s.up.value, p[3] - p[1]);
-    assert.deepEqual([s["across-square"].inputs, s["up-square"].inputs], [[p[2] - p[0], p[2] - p[0]], [p[3] - p[1], p[3] - p[1]]]);
+    assert.deepEqual([s["across-squared"].inputs, s["up-squared"].inputs], [[p[2] - p[0], p[2] - p[0]], [p[3] - p[1], p[3] - p[1]]]);
     signs.add(Math.sign(s.up.value as number) < 0 ? "down" : "up");
   }
   assert.deepEqual([...signs].sort(), ["down", "up"]);
 });
 
-test("disc: the square is a signed product, in the positive, zero and negative cases", () => {
+test("disc (fixed on main in #424): b × b is a signed product, in the positive, zero and negative cases", () => {
   const cases: [number[], number, number][] = [[[5, 6], 1, 2], [[-7, 10], 9, 2], [[-4, 4], 0, 1], [[6, 9], 0, 1], [[2, 5], -16, 0], [[-3, 7], -19, 0]];
   for (const [p, d, n] of cases) {
     const s = real("disc").solve(p);
-    assert.deepEqual([s.steps[0].op, s.steps[0].inputs, s.steps[0].value], ["multiply", [p[0], p[0]], p[0] * p[0]]);
-    assert.equal(s.steps[2].value, d);
+    assert.deepEqual([s.steps[0].id, s.steps[0].op, s.steps[0].inputs, s.steps[0].value], ["b-times-b", "multiply", [p[0], p[0]], p[0] * p[0]]);
+    assert.equal(s.steps.find((x) => x.id === "discriminant")!.value, d);
     assert.equal(s.answer, n);
   }
   // the registered family is sampled in all three cases, each with enough questions to be judged
@@ -354,7 +354,7 @@ const MUTANTS: { name: string; of: string; fails: (keyof typeof CHECKS)[]; solve
   {
     // the differences lose their sign (the defect at 43569c5): −1 − 3 declared as 4
     name: "wrong sign", of: "cdist", fails: ["fixtures", "declared", "audit"],
-    solve: ([x1, y1, x2, y2]) => { const dx = Math.abs(x2 - x1), dy = Math.abs(y2 - y1); return { steps: [step("across", "subtract", IA, [x2, x1], dx), step("up", "subtract", IA, [y2, y1], dy), step("across-square", "multiply", MT, [dx, dx], dx * dx), step("up-square", "multiply", MT, [dy, dy], dy * dy), step("squares", "add", EXP, [dx * dx, dy * dy], dx * dx + dy * dy), step("root", "evaluate", ROOT, [dx * dx + dy * dy], Math.hypot(dx, dy))], answer: Math.hypot(dx, dy) }; },
+    solve: ([x1, y1, x2, y2]) => { const dx = Math.abs(x2 - x1), dy = Math.abs(y2 - y1); return { steps: [step("across", "subtract", IA, [x2, x1], dx), step("up", "subtract", IA, [y2, y1], dy), step("across-squared", "multiply", MT, [dx, dx], dx * dx), step("up-squared", "multiply", MT, [dy, dy], dy * dy), step("squares", "add", EXP, [dx * dx, dy * dy], dx * dx + dy * dy), step("root", "evaluate", ROOT, [dx * dx + dy * dy], Math.hypot(dx, dy))], answer: Math.hypot(dx, dy) }; },
   },
   {
     // the percentage unit written where the divisor belongs (the defect at 43569c5): 80 ÷ 5 declared as 4
@@ -369,7 +369,7 @@ const MUTANTS: { name: string; of: string; fails: (keyof typeof CHECKS)[]; solve
   {
     // the squares are added before the steps that make them
     name: "reversed dependency", of: "cdist", fails: ["fixtures", "audit"],
-    solve: ([x1, y1, x2, y2]) => { const dx = x2 - x1, dy = y2 - y1; return { steps: [step("across", "subtract", IA, [x2, x1], dx), step("up", "subtract", IA, [y2, y1], dy), step("squares", "add", EXP, [dx * dx, dy * dy], dx * dx + dy * dy), step("across-square", "multiply", MT, [dx, dx], dx * dx), step("up-square", "multiply", MT, [dy, dy], dy * dy), step("root", "evaluate", ROOT, [dx * dx + dy * dy], Math.hypot(dx, dy))], answer: Math.hypot(dx, dy) }; },
+    solve: ([x1, y1, x2, y2]) => { const dx = x2 - x1, dy = y2 - y1; return { steps: [step("across", "subtract", IA, [x2, x1], dx), step("up", "subtract", IA, [y2, y1], dy), step("squares", "add", EXP, [dx * dx, dy * dy], dx * dx + dy * dy), step("across-squared", "multiply", MT, [dx, dx], dx * dx), step("up-squared", "multiply", MT, [dy, dy], dy * dy), step("root", "evaluate", ROOT, [dx * dx + dy * dy], Math.hypot(dx, dy))], answer: Math.hypot(dx, dy) }; },
   },
   {
     // (the grade override is on the Def, below) the steps are the real ones
@@ -379,7 +379,7 @@ const MUTANTS: { name: string; of: string; fails: (keyof typeof CHECKS)[]; solve
   {
     // the square of the across difference is no longer declared: 9 appears in "squares" from nowhere
     name: "omitted arithmetic declaration", of: "cdist", fails: ["fixtures", "audit"],
-    solve: ([x1, y1, x2, y2]) => { const dx = x2 - x1, dy = y2 - y1; return { steps: [step("across", "subtract", IA, [x2, x1], dx), step("up", "subtract", IA, [y2, y1], dy), step("up-square", "multiply", MT, [dy, dy], dy * dy), step("squares", "add", EXP, [dx * dx, dy * dy], dx * dx + dy * dy), step("root", "evaluate", ROOT, [dx * dx + dy * dy], Math.hypot(dx, dy))], answer: Math.hypot(dx, dy) }; },
+    solve: ([x1, y1, x2, y2]) => { const dx = x2 - x1, dy = y2 - y1; return { steps: [step("across", "subtract", IA, [x2, x1], dx), step("up", "subtract", IA, [y2, y1], dy), step("up-squared", "multiply", MT, [dy, dy], dy * dy), step("squares", "add", EXP, [dx * dx, dy * dy], dx * dx + dy * dy), step("root", "evaluate", ROOT, [dx * dx + dy * dy], Math.hypot(dx, dy))], answer: Math.hypot(dx, dy) }; },
   },
 ];
 for (const m of MUTANTS)
@@ -397,7 +397,8 @@ test("mutations: each defect is reported as what it is", () => {
   assert.deepEqual([...new Set(rows(audit("wrong sign"), "invalid-declared").map((x) => x.step))], ["up"]);
   assert.match(rows(audit("wrong sign"), "invalid-declared")[0].note!, /declares (.*) − (.*) = \d+; it is \(−\d+\)/);
   assert.deepEqual([...new Set(rows(audit("wrong divisor"), "invalid-declared").map((x) => x.step))], ["one"]);
-  assert.deepEqual(rows(audit("hidden square"), "confirmed-hidden").map((x) => [x.step, x.op, x.operands.map((o) => o.from)]).slice(0, 1), [["square", "multiply", ["step:square.in0#0", "step:square.in0#0"]]]);
+  // main's disc keeps square as evaluate(b, 2) AFTER b × b; without the product step, b² = b × b is hidden in it
+    assert.deepEqual(rows(audit("hidden square"), "confirmed-hidden").map((x) => [x.step, x.op, x.operands.map((o) => o.from)]).slice(0, 1), [["square", "multiply", ["step:square.in0#0", "step:square.in0#0"]]]);
   assert.deepEqual([...new Set(rows(audit("reversed dependency"), "reversed-dependency").map((x) => x.step))], ["squares"]);
   assert.deepEqual(rows(audit("omitted arithmetic declaration"), "confirmed-hidden").map((x) => [x.step, x.construction]), [["squares", "multiply(step:across.out#0, step:across.out#0)"]]);
   const low = auditDef({ ...real("cdist"), grade: () => 4 }, PARAMS.cdist, SCHOOL);

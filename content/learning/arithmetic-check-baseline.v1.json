@@ -1,10 +1,10 @@
 {
  "version": "arithmetic-check@1",
  "counts": {
-  "exposed": 428,
-  "partly-hidden": 52,
-  "hidden": 105,
-  "no-arithmetic": 534,
+  "exposed": 435,
+  "partly-hidden": 51,
+  "hidden": 102,
+  "no-arithmetic": 531,
   "unknown": 0
  },
  "families": {
@@ -373,12 +373,6 @@
     "confirmed-hidden t# add(step:t#.in0#0, step:t#.in2#0)"
    ]
   },
-  "ahzk": {
-   "verdict": "partly-hidden",
-   "defects": [
-    "confirmed-hidden product multiply(step:product.in1#0, step:product.in2#0)"
-   ]
-  },
   "aiddiv": {
    "verdict": "hidden",
    "defects": [
@@ -655,7 +649,7 @@
    "verdict": "partly-hidden",
    "defects": [
     "confirmed-hidden deviations add(prompt#3, step:x-d#.out#0)",
-    "confirmed-hidden deviations add(step:x-d#.out#0, step:x-x#.in0#0)"
+    "confirmed-hidden deviations add(step:x-d#.out#0, step:x-h.out#0)"
    ]
   },
   "anmod": {
@@ -1183,32 +1177,11 @@
     "confirmed-hidden formula subtract(prompt#6, prompt#7)"
    ]
   },
-  "auapis": {
-   "verdict": "hidden",
-   "defects": [
-    "confirmed-hidden diffs subtract(prompt#1, prompt#0)",
-    "confirmed-hidden diffs subtract(prompt#2, prompt#1)",
-    "confirmed-hidden diffs subtract(prompt#3, prompt#2)",
-    "confirmed-hidden diffs subtract(prompt#4, prompt#3)"
-   ]
-  },
   "auapk": {
    "verdict": "partly-hidden",
    "defects": [
     "confirmed-hidden set subtract(prompt#3, prompt#0)",
     "reversed-dependency set later(step:set.in0#6)"
-   ]
-  },
-  "auapln": {
-   "verdict": "hidden",
-   "defects": [
-    "confirmed-hidden intercept subtract(figure.points[0][1], step:slope.out#0)"
-   ]
-  },
-  "auaps": {
-   "verdict": "hidden",
-   "defects": [
-    "confirmed-hidden last subtract(prompt#2, prompt#1)"
    ]
   },
   "aubin": {

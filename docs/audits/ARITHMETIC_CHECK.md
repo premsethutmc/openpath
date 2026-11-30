@@ -30,40 +30,40 @@ The class is the lowest one a sampled question is placed in (level@1 / number-ba
 
 | Band | Families | hidden | partly-hidden | exposed | no-arithmetic | unknown | with a suspected step | with an invalid step |
 | --- | --: | --: | --: | --: | --: | --: | --: | --: |
-| Classes 6–10 | 444 | 33 | 27 | 223 | 161 | 0 | 91 | 23 |
+| Classes 6–10 | 444 | 30 | 26 | 230 | 158 | 0 | 88 | 23 |
 | Classes 1–5 | 386 | 22 | 18 | 164 | 182 | 0 | 42 | 23 |
 | Classes 11–12 | 289 | 50 | 7 | 41 | 191 | 0 | 98 | 14 |
-| All | 1119 | 105 | 52 | 428 | 534 | 0 | 231 | 60 |
+| All | 1119 | 102 | 51 | 435 | 531 | 0 | 228 | 60 |
 
 | Class of operation | Found |
 | --- | --- |
-| confirmed-hidden | 272 rows in 157 families |
-| suspected | 397 rows in 231 families |
-| hidden-unsupported | 323 rows in 170 families |
+| confirmed-hidden | 265 rows in 153 families |
+| suspected | 391 rows in 228 families |
+| hidden-unsupported | 301 rows in 162 families |
 | invalid-declared | 85 rows in 60 families |
 | reversed-dependency | 9 rows in 6 families |
-| exposed-untagged | 484 rows in 205 families |
+| exposed-untagged | 486 rows in 206 families |
 | exposed-not-binary | 90 rows in 61 families |
-| exposed-no-check | 692 rows in 307 families |
+| exposed-no-check | 811 rows in 316 families |
 | tagged-unreachable | 13 rows in 11 families |
-| checkable | 1379 rows in 274 families |
+| checkable | 1586 rows in 280 families |
 | own | 44 rows in 16 families |
 
 ## Before and after (hidden-arithmetic@1 at 43569c5 → this check)
 
-@1 flagged 221 families (149 hidden, 72 partly-hidden). This check confirms hidden arithmetic in 157.
+@1 flagged 221 families (149 hidden, 72 partly-hidden). This check confirms hidden arithmetic in 153.
 The two numbers are not a backlog going down: the rules changed, in both directions.
 
 | @1 → this check | Families |
 | --- | --: |
-| flagged → confirmed hidden | 81 |
-| flagged → not flagged | 68 |
-| flagged → suspected only | 72 |
-| not flagged → confirmed hidden | 76 |
-| not flagged → not flagged | 719 |
-| not flagged → suspected only | 103 |
+| flagged → confirmed hidden | 80 |
+| flagged → not flagged | 70 |
+| flagged → suspected only | 71 |
+| not flagged → confirmed hidden | 73 |
+| not flagged → not flagged | 723 |
+| not flagged → suspected only | 102 |
 
-### False positives of @1 (68): flagged then, nothing found now
+### False positives of @1 (70): flagged then, nothing found now
 
 | Family | Class | @1 | Now | Why |
 | --- | --: | --- | --- | --- |
@@ -81,9 +81,11 @@ The two numbers are not a backlog going down: the rules changed, in both directi
 | `afpie` | 4 | hidden | no-arithmetic | the operation is one recovery has no check for: part (0, 0, 7, 0): 240 × 0.5 = 120 |
 | `agjump` | 5 | hidden | no-arithmetic | the numbers are given by the question or its picture, read, counted, or restate a number in play |
 | `agpct` | 5 | hidden | no-arithmetic | the numbers are given, read, counted or restated; some new numbers are not explained by one operation |
+| `ahzk` | 10 | partly-hidden | exposed | the numbers are given by the question or its picture, read, counted, or restate a number in play |
 | `aieuler` | 7 | partly-hidden | exposed | the numbers are given by the question or its picture, read, counted, or restate a number in play |
 | `akfreq` | 6 | partly-hidden | exposed | the numbers are given, read, counted or restated; some new numbers are not explained by one operation |
 | `amcshape` | 6 | partly-hidden | exposed | the operation is one recovery has no check for: total (0, 10, 0, 2): 140 + 77 = 217 |
+| `amcube` | 10 | partly-hidden | exposed | the numbers are given, read, counted or restated; some new numbers are not explained by one operation |
 | `amherq` | 9 | partly-hidden | exposed | the numbers are given, read, counted or restated; some new numbers are not explained by one operation |
 | `ampyrv` | 9 | partly-hidden | exposed | the numbers are given, read, counted or restated; some new numbers are not explained by one operation |
 | `amshell` | 9 | partly-hidden | exposed | the operation is one recovery has no check for: cubes (2, 3, 0): 125 − 8 = 117 |
@@ -136,7 +138,7 @@ The two numbers are not a backlog going down: the rules changed, in both directi
 | `ldiv` | 4 | partly-hidden | exposed | the numbers are given, read, counted or restated; some new numbers are not explained by one operation |
 | `pct` | 5 | partly-hidden | exposed | the numbers are given, read, counted or restated; some new numbers are not explained by one operation |
 
-### Flagged by @1, suspected now (72): not confirmed, not cleared
+### Flagged by @1, suspected now (71): not confirmed, not cleared
 
 | Family | Class | @1 | Now | What is suspected, and what is missing |
 | --- | --: | --- | --- | --- |
@@ -154,7 +156,6 @@ The two numbers are not a backlog going down: the rules changed, in both directi
 | `ahtile` | 4 | partly-hidden | exposed | now suspected, not confirmed: angle# (3, 1, 4, 2, 1): 2 × 2 = 4 (the operands do not vary between questions) |
 | `ajbase` | 8 | hidden | no-arithmetic | now suspected, not confirmed: div# (2, 14): 14 ÷ 2 = 7 (no one construction makes it in every question) |
 | `akmex` | 11 | hidden | no-arithmetic | now suspected, not confirmed: sets (1, 0, 4): 1 + 3 = 4 (no one construction makes it in every question) |
-| `amcube` | 10 | partly-hidden | exposed | now suspected, not confirmed: part (1, 1, 21, 3, 3): 2079 ÷ 2 = 1039.5 (the step declares an observation (count, read); the number is also this opera… |
 | `ammodel` | 10 | partly-hidden | exposed | now suspected, not confirmed: x-p#-m# (0, 2, 3, 15): 14 ÷ 7 = 2 (the operands do not vary between questions) |
 | `ampyrp` | 9 | partly-hidden | exposed | now suspected, not confirmed: x-a# (2, 6, 24, 0): 2 × 2 = 4 (the operands do not vary between questions) |
 | `ampyrs` | 9 | partly-hidden | exposed | now suspected, not confirmed: slant (0, 1, 0, 0, 1): 3 + 2 = 5 (no one construction makes it in every question) |
@@ -213,7 +214,7 @@ The two numbers are not a backlog going down: the rules changed, in both directi
 | `atvol` | 12 | partly-hidden | exposed | now suspected, not confirmed: volume (1, -2, -3, -2, -2, -3, 3, -3, 0, -1): (−2) × (−3) = 6 (no one construction makes it in every question) |
 | `aulpow` | 11 | hidden | no-arithmetic | now suspected, not confirmed: value (1, 1, 1, -5, -1): (−5) − 5 = (−10) (no one construction makes it in every question) |
 
-### Missed by @1 (76): confirmed now, not flagged then
+### Missed by @1 (73): confirmed now, not flagged then
 
 | Family | Class | File | Example |
 | --- | --: | --- | --- |
@@ -247,10 +248,7 @@ The two numbers are not a backlog going down: the rules changed, in both directi
 | `anumean` | 9 | fam/b14.ts | mean (5, 1, 13): hides 287 ÷ 41 = 7 |
 | `anwmean` | 9 | fam/b14.ts | mean (16, 69, 36, 43): hides 2652 ÷ 52 = 51 |
 | `aochb` | 9 | fam/b15.ts | flip (1, 0, 3, 3, 0): hides 2 × 5 = 10 |
-| `auapis` | 9 | fam/b21.ts | diffs (-8, -5, 1, 3): hides (−13) − (−8) = (−5) |
 | `auapk` | 9 | fam/b21.ts | set (0, -7, 5, 8, 23): hides 103 − (−7) = 110 |
-| `auapln` | 9 | fam/b21.ts | intercept (0, 1, 9): hides 1 − 9 = (−8) |
-| `auaps` | 9 | fam/b21.ts | last (7, -1, 7): hides 6 − 7 = (−1) |
 | `ajzchk` | 10 | fam/b10.ts | check (2, -9, 5, 8, 0): hides (−72) ÷ 10 = (−7.2) |
 | `alsump` | 10 | fam/b12.ts | general (1, 6, 2, -1): hides 2 × 2 = 4 |
 | `amalt` | 10 | fam/b13.ts | answer (0, 1, 3, 50): hides 50 × 3 = 150 |
@@ -305,29 +303,29 @@ numbers it could not make with one operation (for example a bracket opened with 
 
 | Production audit | This check | Families |
 | --- | --- | --: |
-| exposed | confirmed hidden | 3 |
-| exposed | nothing hidden found | 104 |
+| exposed | confirmed hidden | 4 |
+| exposed | nothing hidden found | 108 |
 | exposed | seen, not confirmed hidden | 29 |
 | exposed | unexplained numbers only | 28 |
-| hidden | confirmed hidden | 95 |
-| hidden | seen, not confirmed hidden | 99 |
+| hidden | confirmed hidden | 92 |
+| hidden | seen, not confirmed hidden | 96 |
 | hidden | unexplained numbers only | 46 |
 | insufficient-coverage | confirmed hidden | 3 |
 | insufficient-coverage | nothing hidden found | 5 |
-| insufficient-coverage | seen, not confirmed hidden | 19 |
-| insufficient-coverage | unexplained numbers only | 41 |
+| insufficient-coverage | seen, not confirmed hidden | 21 |
+| insufficient-coverage | unexplained numbers only | 43 |
 | no-arithmetic | confirmed hidden | 2 |
 | no-arithmetic | nothing hidden found | 88 |
 | no-arithmetic | seen, not confirmed hidden | 30 |
 | no-arithmetic | unexplained numbers only | 72 |
-| partly-hidden | confirmed hidden | 41 |
+| partly-hidden | confirmed hidden | 39 |
 | partly-hidden | nothing hidden found | 6 |
-| partly-hidden | seen, not confirmed hidden | 81 |
+| partly-hidden | seen, not confirmed hidden | 78 |
 | partly-hidden | unexplained numbers only | 30 |
 | unsupported | confirmed hidden | 13 |
-| unsupported | nothing hidden found | 12 |
+| unsupported | nothing hidden found | 13 |
 | unsupported | seen, not confirmed hidden | 96 |
-| unsupported | unexplained numbers only | 176 |
+| unsupported | unexplained numbers only | 177 |
 
 ### Hidden in the production audit, nothing found here (6)
 
@@ -342,7 +340,7 @@ Each is a disagreement to settle by reading the family: one of the two is wrong.
 | `ajimul` | 7 | fam/b10.ts | sign: (−15) × 12 = (−180); sign: (−12) × (−12) = 144 |
 | `apmeq` | 10 | fam/b16.ts | solve: (−12) ÷ (−12) = 1; solve: (−10) − (−10) = 0 |
 
-### Confirmed hidden here, clean in the production audit (5)
+### Confirmed hidden here, clean in the production audit (6)
 
 | Family | Class | File | Production | This check says |
 | --- | --: | --- | --- | --- |
@@ -350,11 +348,12 @@ Each is a disagreement to settle by reading the family: one of the two is wrong.
 | `accoll` | 3 | fam/b03.ts | no-arithmetic | steps (2, -2, 3): hides (−1) − (−3) = 2 |
 | `aglcm` | 4 | fam/b07.ts | exposed | lcm (6, 14): hides 6 ÷ 2 = 3 |
 | `ajrcq` | 7 | fam/b10.ts | exposed | common (-9, 4, -5, 4): hides (−5) ÷ 4 = (−1.25) |
+| `angstep` | 9 | fam/b14.ts | exposed | deviations (0, 1, 0, 118): hides 5 + (−5) = 0 |
 | `auapk` | 9 | fam/b21.ts | exposed | set (0, -7, 5, 8, 23): hides 103 − (−7) = 110 |
 
 Confirmed hidden here where the production audit has no verdict (unsupported, insufficient coverage): 16 families (`adm2h`, `aeparts`, `affig`, `ajsi`, `ajrstd`, `alpar`, `almono`, `aofclass`, `aogpcv`, `astan`, `aslineq`, `auspd`, `audquo`, `audel`, `auprq`, `avlat`).
 
-## Confirmed hidden arithmetic (272 rows, 157 families)
+## Confirmed hidden arithmetic (265 rows, 153 families)
 
 The work list. Operands are written with where they came from; the tag is what recovery would check once the operation is a step of its own.
 
@@ -424,23 +423,16 @@ The work list. Operands are written with where they came from; the tag is what r
 | 9 | `amsph` | fam/b13.ts | radius:half curved:multiply flat:multiply total:add | flat | (10, 1, 0, 1) | 7700 ÷ 2 = 3850 | step:curved.out#0, step:curved.in0#0 | long-division | medium | 4/4 |
 | 9 | `amsph` | fam/b13.ts | curved:multiply flat:multiply total:add | flat | (6, 1, 0, 0) | 2772 ÷ 2 = 1386 | step:curved.out#0, step:curved.in0#0 | long-division | medium | 3/3 |
 | 9 | `angmean` | fam/b14.ts | marks:add fx:multiply f:add mean:divide | mean | (1, 2, 27) | 3380 ÷ 52 = 65 | step:mean.in0#0, step:mean.in1#0 | long-division | high | 23/24 |
-| 9 | `angstep` | fam/b14.ts | x-x#:add x-d#:subtract deviations:subtract x-f#:multiply x-s#:add sum… | deviations | (0, 1, 0, 118) | 10 + (−10) = 0 | step:x-x#.in0#0, step:x-d#.out#0 | integer-add | high | 6/12 |
-| 9 | `angstep` | fam/b14.ts | x-x#:add x-d#:subtract x-u#:divide deviations:subtract x-f#:multiply … | deviations | (1, 1, 0, 20) | 5 + (−5) = 0 | prompt#3, step:x-d#.out#0 | integer-add | high | 10/12 |
+| 9 | `angstep` | fam/b14.ts | x-h:subtract x-half:divide x-x#:add x-d#:subtract deviations:subtract… | deviations | (0, 1, 0, 118) | 5 + (−5) = 0 | step:x-h.out#0, step:x-d#.out#0 | integer-add | high | 11/12 |
+| 9 | `angstep` | fam/b14.ts | x-half:divide x-x#:add x-d#:subtract x-u#:divide deviations:subtract … | deviations | (1, 1, 0, 20) | 5 + (−5) = 0 | prompt#3, step:x-d#.out#0 | integer-add | high | 10/12 |
 | 9 | `anumean` | fam/b14.ts | fx:multiply f:add mean:divide | mean | (5, 1, 13) | 287 ÷ 41 = 7 | step:mean.in0#0, step:mean.in1#0 | long-division | high | 24/24 |
 | 9 | `anwmean` | fam/b14.ts | total-a:multiply total-b:multiply total:add mean:divide | mean | (16, 69, 36, 43) | 2652 ÷ 52 = 51 | step:mean.in0#0, step:mean.in1#0 | long-division | high | 24/24 |
 | 9 | `aochb` | fam/b15.ts | flip:rewrite value:evaluate | flip | (1, 0, 3, 3, 0) | 2 × 5 = 10 | step:flip.in0#0, step:flip.in1#0 | multiplication-tables | medium | 3/5 |
 | 9 | `aogpcv` | fam/b15.ts | ratio:divide pick:compare | pick | (-8, 4, 5) | (−8) × 5 = (−40) | prompt#0, step:ratio.in0#0.d | integer-multiply | high | 6/24 |
 | 9 | `aogpid` | fam/b15.ts | ratio:divide check:check | ratio | (1, 3, 1, 1) | (−27) ÷ 81 = (−0.333333333) | step:ratio.in0#0, step:ratio.in1#0 | integer-multiply | high | 23/24 |
 | 9 | `aogpid` | fam/b15.ts | ratio:divide check:check | ratio | (1, 0, 1, 1) | 16 ÷ 8 = 2 | step:ratio.in1#0, step:ratio.in0#0 | multiplication-tables | high | 6/24 |
-| 9 | `auapis` | fam/b21.ts | diffs:subtract decide:compare | diffs | (-8, -5, 1, 3) | (−13) − (−8) = (−5) | prompt#1, prompt#0 | integer-add | high | 17/24 |
-| 9 | `auapis` | fam/b21.ts | diffs:subtract decide:compare | diffs | (-8, -5, 1, 3) | (−18) − (−13) = (−5) | prompt#2, prompt#1 | integer-add | high | 16/24 |
-| 9 | `auapis` | fam/b21.ts | diffs:subtract decide:compare | diffs | (-8, -5, 1, 3) | (−22) − (−18) = (−4) | prompt#3, prompt#2 | integer-add | high | 18/24 |
-| 9 | `auapis` | fam/b21.ts | diffs:subtract decide:compare | diffs | (-8, -5, 1, 3) | (−28) − (−22) = (−6) | prompt#4, prompt#3 | integer-add | high | 18/24 |
 | 9 | `auapk` | fam/b21.ts | difference:subtract set:model gap:subtract steps:divide term-number:a… | set | (0, -7, 5, 8, 23) | 103 − (−7) = 110 | prompt#3, prompt#0 | integer-add | medium | 4/5 |
-| 9 | `auapln` | fam/b21.ts | slope:subtract intercept:substitute | intercept | (0, 1, 9) | 1 − 9 = (−8) | figure.points[0][1], step:slope.out#0 | integer-add | high | 7/8 |
-| 9 | `auaps` | fam/b21.ts | last:substitute sum:substitute | last | (7, -1, 7) | 6 − 7 = (−1) | prompt#2, prompt#1 | integer-add | high | 24/24 |
 | 10 | `above` | families.ts | compare:compare | compare | (1, -3, 3) | 3 × 3 = 9 | prompt#0, prompt#0 | multiplication-tables | high | 12/24 |
-| 10 | `ahzk` | fam/b08.ts | product:relate | product | (1, 2, -4, -2) | 2 × (−4) = (−8) | step:product.in1#0, step:product.in2#0 | integer-multiply | high | 6/6 |
 | 10 | `ajzchk` | fam/b10.ts | op-sum-top-#:multiply op-sum-top:add op-sum-bottom:multiply op-produc… | check | (2, -9, 5, 8, 0) | (−72) ÷ 10 = (−7.2) | step:op-product-simplify-top.in0#0, prompt#0 | integer-multiply | high | 5/9 |
 | 10 | `ajzchk` | fam/b10.ts | op-sum-top-#:multiply op-sum-top:add op-sum-bottom:multiply op-produc… | check | (2, -9, 5, 8, 0) | (−72) ÷ 10 = (−7.2) | step:op-c-over-a-top.in0#0, prompt#0 | integer-multiply | high | 5/9 |
 | 10 | `ajzchk` | fam/b10.ts | op-sum:add op-product-top:multiply op-minus-b-over-a-hcf:hcf op-minus… | check | (4, 5, 6, 1, 2) | (−34) ÷ 24 = (−1.416666667) | step:op-minus-b-over-a-top.in0#0, prompt#0 | integer-multiply | medium | 4/4 |
@@ -633,7 +625,7 @@ The work list. Operands are written with where they came from; the tag is what r
 | 12 | `asdcos` | fam/b19.ts | ratios:subtract length:evaluate divide:divide | ratios | (-4, 1, 3, 3, 0, -4) | (−4) − 3 = (−7) | prompt#5, prompt#2 | integer-add | high | 8/24 |
 | 12 | `astan` | fam/b19.ts | slope-curve:differentiate slope-line:choose equation:substitute | equation | (0, -6, -3, 1) | (−3) ÷ (−6) = 0.5 | prompt#2, prompt#1 | integer-multiply | medium | 3/24 |
 
-## Suspected arithmetic (397 rows, 231 families)
+## Suspected arithmetic (391 rows, 228 families)
 
 Not confirmed; each row says what is missing.
 
@@ -717,15 +709,12 @@ Not confirmed; each row says what is missing.
 | 9 | `aologlaw` | fam/b15.ts | factor:factorise five:rewrite laws:combine | five | (-2, 0, 2) | 3 − 2 = 1 | – | the operands do not vary between questions | 13/24 |
 | 9 | `aologlaw` | fam/b15.ts | factor:factorise five:rewrite laws:combine | factor | (-2, 4, -2) | 2 × 2 = 4 | multiplication-tables | the operands do not vary between questions | 7/24 |
 | 9 | `aologlaw` | fam/b15.ts | factor:factorise five:rewrite laws:combine | factor | (-1, 4, -1) | 2 − 3 = (−1) | integer-add | the operands do not vary between questions | 5/24 |
-| 9 | `auapln` | fam/b21.ts | d:read a:substitute | a | (1, 4, 7) | 2 × 2 = 4 | multiplication-tables | no one construction makes it in every question | 15/16 |
 | 9 | `auaprec` | fam/b21.ts | start:read next:substitute | next | (1, 1, -2, -1) | (−1) − 2 = (−3) | integer-add | no one construction makes it in every question | 3/12 |
 | 9 | `aucen` | fam/b21.ts | add:add divide:divide | divide | (0, -2, 3, -6, 2, 5, 6) | 6 ÷ 2 = 3 | multiplication-tables | no one construction makes it in every question | 3/12 |
 | 9 | `aucen` | fam/b21.ts | times#:multiply subtract:subtract | times# | (1, -4, 3, 2, 2, -5, 5) | 3 × 3 = 9 | multiplication-tables | the operands do not vary between questions | 3/12 |
 | 10 | `agediv` | fam/b07.ts | div#-q:quotient div#-bq:multiply div#-r:subtract div#:divide div#-q:d… | div#-q | (0, 441, 174) | 174 ÷ 174 = 1 | long-division | no one construction makes it in every question | 7/7 |
 | 10 | `agediv` | fam/b07.ts | div#-q:quotient div#-r:subtract div#:divide div#-bq:multiply second:r… | div#-q | (1, 150, 101) | 1 + 1 = 2 | – | the operands do not vary between questions | 3/3 |
 | 10 | `ajzchk` | fam/b10.ts | op-sum-top-#:multiply op-sum-top:add op-sum-bottom:multiply op-sum-si… | check | (5, -3, 5, 2, 3) | 6 ÷ (−25) = (−0.24) | integer-multiply | no one construction makes it in every question | 3/4 |
-| 10 | `ajzero` | fam/b10.ts | factor:factorise zeros:solve | zeros | (1, -9, 1, 2) | 18 ÷ (−9) = (−2) | integer-multiply | no one construction makes it in every question | 13/24 |
-| 10 | `ajzero` | fam/b10.ts | factor:factorise zeros:solve | zeros | (1, 2, 4, 7) | 2 − 4 = (−2) | integer-add | no one construction makes it in every question | 17/24 |
 | 10 | `al3sys` | fam/b12.ts | eliminate:subtract pair:solve back:substitute | back | (0, -1, 0, -3) | 2 + (−3) = (−1) | integer-add | no one construction makes it in every question | 4/24 |
 | 10 | `al3sys` | fam/b12.ts | eliminate:subtract pair:solve back:substitute | pair | (0, 4, -2, 2) | 8 ÷ 4 = 2 | multiplication-tables | no one construction makes it in every question | 8/24 |
 | 10 | `alfop` | fam/b12.ts | f:evaluate g:evaluate combine:multiply | f | (2, -2, 4, 3, -4, 2) | 2 + (−2) = 0 | integer-add | no one construction makes it in every question | 3/4 |
@@ -737,13 +726,10 @@ Not confirmed; each row says what is missing.
 | 10 | `amalt` | fam/b13.ts | root:root scale:note answer:multiply | answer | (2, 7, 2, 60) | 60 × 2 = 120 | multi-multiplication | seen in 2 questions of the branch (3 needed) | 2/8 |
 | 10 | `ambpt` | fam/b13.ts | ratio:note ec:divide | ec | (0, 1, 8, 4) | 4 × 8 = 32 | multiplication-tables | no one construction makes it in every question | 4/8 |
 | 10 | `ambptc` | fam/b13.ts | ratios:note pick:choose the option | ratios | (0, 1, 2, 3, 1) | 1 ÷ 2 = 0.5 | – | no one construction makes it in every question | 15/24 |
-| 10 | `amcombs` | fam/b13.ts | base:note side:note hem:note total:add | hem | (3, 0, 2, 0, 8) | 2 × 154 = 308 | multi-multiplication | the step declares an observation (count, read); the number is also this operation | 4/4 |
+| 10 | `amcombs` | fam/b13.ts | x-base-rule:note x-base-m#:multiply base:note x-side-rule:note x-side… | x-slant | (1, 3, 1, 0, 21) | 49 − 24 = 25 | – | the operands do not vary between questions | 3/3 |
+| 10 | `amcombs` | fam/b13.ts | x-base-rule:note x-base-c#:divide x-base-m#:multiply base:note x-side… | x-slant | (1, 4, 1, 1, 24) | 22 + 7 = 29 | – | the operands do not vary between questions | 3/3 |
 | 10 | `amctan` | fam/b13.ts | right:note pyth:root | pyth | (1, 10, 1, 15) | 1 − 10 = (−9) | integer-add | no one construction makes it in every question | 14/14 |
-| 10 | `amcube` | fam/b13.ts | x-a#:multiply cube:note x-r#:multiply x-part-c#:divide x-part-m#:mult… | part | (1, 1, 21, 3, 3) | 2079 ÷ 2 = 1039.5 | – | the step declares an observation (count, read); the number is also this operation | 3/3 |
-| 10 | `amcube` | fam/b13.ts | x-a#:multiply cube:note x-r#:multiply x-part-c#:divide x-part-m#:mult… | total | (2, 1, 23, 3, 0) | 12167 − 2425.5 = 9741.5 | – | seen in 2 questions of the branch (3 needed) | 2/2 |
 | 10 | `ammodel` | fam/b13.ts | model:note x-p#-m#:multiply p#:note total:add | x-p#-m# | (0, 2, 3, 15) | 14 ÷ 7 = 2 | multiplication-tables | the operands do not vary between questions | 5/7 |
-| 10 | `ammodel` | fam/b13.ts | model:note x-p#-m#:multiply p#:note total:add | total | (3, 2, 0, 17) | 2618 + 2156 = 4774 | – | seen in 1 question of the branch (3 needed) | 1/7 |
-| 10 | `ammodel` | fam/b13.ts | model:note x-p#-c#:divide x-p#-m#:multiply p#:note total:add | total | (3, 4, 0, 7) | 4312 + 17248 = 21560 | – | seen in 1 question of the branch (3 needed) | 1/10 |
 | 10 | `amsarea` | fam/b13.ts | x-am:divide x-an:divide ratio:note x-unit:divide x-scaled:multiply si… | ratio | (1, 2, 5, 10) | 6 − 4 = 2 | – | no one construction makes it in every question | 3/10 |
 | 10 | `amtang` | fam/b13.ts | x-sup:subtract x-half:divide pab:divide x-right:note oab:subtract | x-right | (21, 2) | 180 ÷ 2 = 90 | long-division | the step declares an observation (count, read); the number is also this operation | 6/6 |
 | 10 | `ancong` | fam/b14.ts | lift:add divide:divide | lift | (5, 2, 6) | 6 ÷ 2 = 3 | multiplication-tables | no one construction makes it in every question | 7/24 |
@@ -1165,7 +1151,7 @@ The step names an arithmetic skill recovery cannot reach for a question placed i
 | 3 | `divr` | families.ts | groups:multiply left:subtract | groups | (33, 2) | 16 × 2 = 32 | multi-multiplication | MATH.number.multi-multiplication starts in class 4; the question is placed in class 3 |
 | 4 | `aerefl` | fam/b05.ts | distance:subtract image:reflect | distance | (0, 1, 0, 8) | 0 − 1 = (−1) | integer-add | MATH.number.integer-add starts in class 6; the question is placed in class 4 |
 
-## Unsupported recovery operations: declared, names no arithmetic skill (484 rows, 205 families)
+## Unsupported recovery operations: declared, names no arithmetic skill (486 rows, 206 families)
 
 A correct two-number step recovery would tag, but the step carries only the family's own skill, so recovery never checks it.
 
@@ -1413,7 +1399,8 @@ A correct two-number step recovery would tag, but the step carries only the fami
 | 9 | `lineq` | fam/core.ts | move:subtract divide:divide check:check | divide | (2, 6, 18) | 12 ÷ 2 = 6 | multiplication-tables | 3/24 |
 | 9 | `surd` | fam/core.ts | split:factorise op-square:multiply op-rest:divide root:evaluate | op-square | (24) | 2 × 2 = 4 | multiplication-tables | 22/24 |
 | 9 | `surd` | fam/core.ts | split:factorise op-square:multiply op-rest:divide root:evaluate | op-rest | (24) | 24 ÷ 4 = 6 | multiplication-tables | 1/24 |
-| 10 | `ahzk` | fam/b08.ts | other:divide zsum:add substitute:substitute | other | (2, 1, 5, 0) | 5 ÷ 1 = 5 | multiplication-tables | 2/6 |
+| 10 | `ahzk` | fam/b08.ts | sum:multiply k-sign:multiply | sum | (0, 2, 3, -1) | 2 × 3 = 6 | multiplication-tables | 3/4 |
+| 10 | `ahzk` | fam/b08.ts | other:divide zsum:add k-sign:multiply substitute:substitute | other | (2, 1, 5, 0) | 5 ÷ 1 = 5 | multiplication-tables | 2/6 |
 | 10 | `ajzchk` | fam/b10.ts | op-sum-top-#:multiply op-sum-top:add op-sum-bottom:multiply op-produc… | op-sum-bottom | (1, -6, 3, -5, 1) | 1 × 3 = 3 | multiplication-tables | 9/9 |
 | 10 | `ajzchk` | fam/b10.ts | op-sum-top-#:multiply op-sum-top:add op-sum-bottom:multiply op-produc… | op-product-bottom | (1, -6, 3, -5, 1) | 1 × 3 = 3 | multiplication-tables | 9/9 |
 | 10 | `ajzchk` | fam/b10.ts | op-sum-top-#:multiply op-sum-top:add op-sum-bottom:multiply op-produc… | op-product-simplify-top | (1, -6, 3, -5, 1) | 30 ÷ 3 = 10 | multiplication-tables | 5/9 |
@@ -1621,6 +1608,7 @@ A correct two-number step recovery would tag, but the step carries only the fami
 | 5 | `avfwq` | fam/b22.ts | one-part:divide parts:multiply | one-part | (1, 8, 6, 1) | 48 ÷ 8 = 6 | multiplication-tables | 12/12 |
 | 5 | `avmiss` | fam/b22.ts | total:multiply given:add fifth:subtract | total | (7, -5, -3, 1, 8, 0) | 5 × 7 = 35 | multiplication-tables | 5/12 |
 | 5 | `faddu` | families.ts | common:multiply rename:multiply add:add | common | (1, 3, 2, 7) | 3 × 7 = 21 | multiplication-tables | 14/24 |
+| 5 | `fmulw` | families.ts | tops:multiply keep:evaluate over:divide result:evaluate | over | (2, 9, 9) | 18 ÷ 9 = 2 | multiplication-tables | 4/24 |
 | 5 | `mean4` | families.ts | total:add share:divide | share | (1, 2, 4, 5) | 12 ÷ 4 = 3 | multiplication-tables | 24/24 |
 | 5 | `vol` | families.ts | layer:multiply layers:multiply | layers | (2, 2, 6) | 4 × 6 = 24 | multiplication-tables | 5/24 |
 | 11 | `ahexp` | fam/b08.ts | op-plus#:add t#:substitute op-times#:multiply | op-times# | (0, 2, -5) | 2 × 2 = 4 | multiplication-tables | 7/11 |
@@ -1656,7 +1644,7 @@ A correct two-number step recovery would tag, but the step carries only the fami
 | 12 | `atpdfk` | fam/b20.ts | total:integrate solve:divide | solve | (2, 0, 1) | 3 ÷ 1 = 3 | multiplication-tables | 1/24 |
 | 12 | `atvol` | fam/b20.ts | triple:evaluate volume:divide | volume | (0, -3, -2, -1, -3, 1, -2, 3, -3, -2) | 42 ÷ 1 = 42 | long-division | 13/24 |
 
-## Unsupported recovery operations: hidden, no check exists (323 rows, 170 families)
+## Unsupported recovery operations: hidden, no check exists (301 rows, 162 families)
 
 Undeclared operations recovery has no check for (plain positive sums and differences, decimals and fractions).
 
@@ -1749,8 +1737,6 @@ Undeclared operations recovery has no check for (plain positive sums and differe
 | 9 | `ancomp` | fam/b14.ts | known:add complement:subtract | known | (1, 1, 1, 15) | 0.066666667 + 0.066666667 = 0.133333333 | high | 14/14 |
 | 9 | `ancomp` | fam/b14.ts | known:add complement:subtract | complement | (1, 1, 1, 15) | 1 − 0.133333333 = 0.866666667 | high | 14/14 |
 | 9 | `ancomps` | fam/b14.ts | complement:rewrite evaluate:evaluate | complement | (0, 16, 6, 5) | 16 + 74 = 90 | high | 24/24 |
-| 9 | `angstep` | fam/b14.ts | x-x#:add x-d#:subtract deviations:subtract x-f#:multiply x-s#:add sum… | x-x# | (0, 1, 0, 118) | 22.5 − 20 = 2.5 | high | 6/12 |
-| 9 | `angstep` | fam/b14.ts | x-x#:add x-d#:subtract x-u#:divide deviations:subtract x-f#:multiply … | x-x# | (1, 0, 1, 32) | 25 − 20 = 5 | high | 9/12 |
 | 9 | `ansecpt` | fam/b14.ts | conjugate:divide | conjugate | (2, 1, 1, 0) | 1 ÷ 2 = 0.5 | high | 6/6 |
 | 9 | `ansecpt` | fam/b14.ts | conjugate:divide add:add | conjugate | (3, 1, 1, 1) | 1 ÷ 3 = 0.333333333 | high | 6/6 |
 | 9 | `ansecpt` | fam/b14.ts | conjugate:divide subtract:subtract | conjugate | (3, 2, 1, 2) | 1 ÷ 1.5 = 0.666666667 | high | 6/6 |
@@ -1764,8 +1750,6 @@ Undeclared operations recovery has no check for (plain positive sums and differe
 | 9 | `aogpuse` | fam/b15.ts | ups:sum total:add | total | (1, 11, 4, 0) | 44 + 44 = 88 | medium | 3/7 |
 | 9 | `aogpuse` | fam/b15.ts | ratio:divide sum:divide | sum | (2, 5, 0, 0) | 25 ÷ 0.5 = 50 | medium | 3/3 |
 | 9 | `apn` | families.ts | steps:subtract jump:multiply term:add | jump | (1, 5, 10) | 6 − 1 = 5 | high | 16/24 |
-| 9 | `auapln` | fam/b21.ts | slope:subtract intercept:substitute | slope | (0, 1, 9) | 10 − 1 = 9 | medium | 3/8 |
-| 9 | `auapln` | fam/b21.ts | slope:subtract intercept:substitute | slope | (0, 1, 9) | 10 − 1 = 9 | medium | 3/8 |
 | 9 | `avfexp` | fam/b22.ts | index:convert | index | (2, 1, 3, 1) | 1 ÷ 3 = 0.333333333 | high | 6/6 |
 | 9 | `avmix` | fam/b22.ts | first:multiply second:multiply total:add share:divide | share | (1, 3, 4, 10, 1) | 1 + 4 = 5 | high | 24/24 |
 | 10 | `ajzchk` | fam/b10.ts | op-sum-top-#:multiply op-sum-top:add op-sum-bottom:multiply op-sum-si… | check | (5, -7, 5, 6, 3) | 5 ÷ 25 = 0.2 | medium | 3/4 |
@@ -1775,28 +1759,11 @@ Undeclared operations recovery has no check for (plain positive sums and differe
 | 10 | `ambptc` | fam/b13.ts | ratios:note pick:choose the option | ratios | (0, 1, 2, 3, 1) | 4 ÷ 6 = 0.666666667 | high | 11/24 |
 | 10 | `ambptc` | fam/b13.ts | ratios:note pick:choose the option | ratios | (0, 1, 6, 2, 1) | 3.5 ÷ 15 = 0.233333333 | high | 12/24 |
 | 10 | `amceva` | fam/b13.ts | rule:note x-bd:multiply x-ac:multiply solve:divide simplify:divide | solve | (0, 1, 2, 1, 4) | 4 ÷ 8 = 0.5 | high | 5/14 |
-| 10 | `amcombs` | fam/b13.ts | cone:note hem:note total:add | total | (0, 0, 4, 0, 3) | 753.6 + 904.32 = 1657.92 | medium | 3/3 |
-| 10 | `amcombs` | fam/b13.ts | side:note hem:note total:add | total | (2, 0, 1, 0, 20) | 440 + 154 = 594 | medium | 3/3 |
-| 10 | `amcombv` | fam/b13.ts | hem:note cone:note total:add | total | (0, 1, 2, 18) | 89.833333333 + 231 = 320.833333333 | high | 6/6 |
-| 10 | `amcombv` | fam/b13.ts | cyl:note cone:note total:add | total | (1, 1, 12, 6) | 462 + 77 = 539 | high | 6/6 |
-| 10 | `amcombv` | fam/b13.ts | cyl:note hem:note total:add | total | (2, 1, 9, 2) | 346.5 + 179.666666667 = 526.166666667 | high | 12/12 |
 | 10 | `amctan` | fam/b13.ts | compare:note | compare | (0, 8, 8, 18) | 8 + 8 = 16 | high | 10/10 |
 | 10 | `amctan` | fam/b13.ts | compare:note | compare | (0, 12, 1, 9) | 12 − 1 = 11 | high | 9/10 |
-| 10 | `amcube` | fam/b13.ts | x-a#:multiply x-#a#:multiply cube:note x-part-m#:multiply part:note t… | total | (0, 0, 14, 2, 0) | 1176 + 154 = 1330 | high | 9/9 |
-| 10 | `amcube` | fam/b13.ts | x-a#:multiply x-#a#:multiply cube:note x-r#:multiply x-part-c#:divide… | total | (0, 0, 27, 3, 0) | 4374 + 346.5 = 4720.5 | medium | 3/3 |
-| 10 | `amcube` | fam/b13.ts | x-a#:multiply cube:note x-part-c#:divide x-part-m#:multiply part:note… | total | (0, 1, 11, 1, 0) | 1331 + 89.833333333 = 1420.833333333 | high | 5/5 |
-| 10 | `amcube` | fam/b13.ts | x-a#:multiply cube:note x-part-m#:multiply part:note total:add | total | (0, 1, 26, 2, 0) | 17576 + 718.666666667 = 18294.666666667 | medium | 3/3 |
-| 10 | `amcube` | fam/b13.ts | x-a#:multiply cube:note x-r#:multiply x-part-c#:divide x-part-m#:mult… | total | (1, 1, 21, 3, 3) | 9261 + 1039.5 = 10300.5 | medium | 3/3 |
-| 10 | `amcube` | fam/b13.ts | x-a#:multiply x-#a#:multiply cube:note x-part-c#:divide x-part-m#:mul… | total | (2, 0, 25, 1, 0) | 3750 + 38.5 = 3788.5 | medium | 3/3 |
-| 10 | `amcube` | fam/b13.ts | x-a#:multiply cube:note x-part-m#:multiply part:note total:subtract | total | (2, 1, 16, 2, 0) | 4096 − 718.666666667 = 3377.333333333 | medium | 3/3 |
-| 10 | `amcube` | fam/b13.ts | x-a#:multiply cube:note x-part-c#:divide x-part-m#:multiply part:note… | total | (2, 1, 28, 4, 0) | 21952 − 5749.333333333 = 16202.666666667 | medium | 3/3 |
 | 10 | `amfrust` | fam/b13.ts | slant:root csa:multiply | slant | (1, 0, 1, 0, 2) | 5 − 2 = 3 | high | 5/5 |
 | 10 | `amfrust` | fam/b13.ts | slant:root csa:multiply ends:multiply tsa:add | slant | (2, 0, 1, 0, 8) | 11 − 8 = 3 | high | 8/9 |
 | 10 | `amfrust` | fam/b13.ts | slant:root csa:multiply ends:multiply tsa:add | tsa | (2, 0, 1, 0, 8) | 298.571428571 + 581.428571429 = 880 | high | 9/9 |
-| 10 | `ammodel` | fam/b13.ts | model:note x-p#-m#:multiply p#:note x-p#-c#:divide total:add | total | (0, 1, 2, 21) | 44 + 231 = 275 | high | 7/7 |
-| 10 | `ammodel` | fam/b13.ts | model:note x-p#-m#:multiply p#:note total:add | total | (0, 2, 3, 15) | 132 + 330 = 462 | high | 7/7 |
-| 10 | `ammodel` | fam/b13.ts | model:note x-p#-c#:divide x-p#-m#:multiply p#:note total:add | total | (0, 3, 2, 19) | 132 + 627 = 759 | high | 10/10 |
-| 10 | `amrecast` | fam/b13.ts | equal:note x-a#:multiply x-top:multiply x-b#:multiply x-bot:multiply … | length | (1, 2, 1, 1, 1) | 1.333333333 × 8 = 10.666666667 | medium | 3/3 |
 | 10 | `amsarea` | fam/b13.ts | x-m#:multiply x-n#:multiply ratio:note x-unit:divide x-scaled:multipl… | area | (0, 2, 5, 16) | 400 ÷ 64 = 6.25 | high | 8/12 |
 | 10 | `amsarea` | fam/b13.ts | x-am:divide x-an:divide ratio:note x-unit:divide x-scaled:multiply si… | side | (1, 2, 5, 10) | 15 ÷ 6 = 2.5 | high | 8/10 |
 | 10 | `amtquad` | fam/b13.ts | pitot:note da:subtract | da | (0, 4, 9, 19) | 4 + 19 = 23 | high | 12/12 |
@@ -1949,7 +1916,6 @@ Undeclared operations recovery has no check for (plain positive sums and differe
 | 5 | `faddu` | families.ts | common:multiply rename:multiply add:add | rename | (1, 3, 2, 7) | 0.285714286 × 21 = 6 | high | 19/24 |
 | 5 | `faddu` | families.ts | common:multiply rename:multiply add:add | add | (1, 3, 2, 7) | 0.333333333 + 0.285714286 = 0.619047619 | high | 23/24 |
 | 5 | `faddu` | families.ts | common:multiply rename:multiply add:add | rename | (1, 6, 1, 10) | 0.166666667 × 30 = 5 | high | 16/24 |
-| 5 | `fmulw` | families.ts | tops:multiply keep:evaluate result:evaluate | result | (1, 3, 5) | 5 × 0.333333333 = 1.666666667 | high | 23/24 |
 | 11 | `anncr` | fam/b14.ts | total:count none:count x-rest:subtract complement:subtract | total | (2, 2, 6, 2, 0) | 2 + 6 = 8 | medium | 3/3 |
 | 11 | `anncr` | fam/b14.ts | total:count none:count x-rest:subtract x-top:divide x-bottom:divide c… | total | (2, 4, 2, 2, 0) | 4 + 2 = 6 | medium | 3/3 |
 | 11 | `aoagp` | fam/b15.ts | shift:subtract gp:sum divide:divide | shift | (1, 4, 2, 3) | 5 − 1 = 4 | high | 14/24 |
@@ -1988,7 +1954,7 @@ Undeclared operations recovery has no check for (plain positive sums and differe
 
 ## Unsupported recovery operations: declared, no check exists
 
-Declared and correct, an operation recovery has no check for: 692 rows in 307 families. Three or more numbers in one step: 90 rows in 61 families (`aipolymiss`, `aiquad`, `ajrdiv`, `akbarpct`, `akfmean`, `akfreq`, `akmagic`, `avfmed`, `ailshape`, `ajsqm`, `akchance`, `ahcomp`, `aicap`, `aipack`, `aitsa`, `ajb10`, `ajcube`, `akhist`, `amsim`, `aofund`, `ambrahma`, `amheron`, `ampyrp`, `amshell`, `anbag`, `anfmed`, `anpct`, `alform`, `apcartn`, `aqogive`, `abgroup`, `abneed`, `abside`, `adtally`, `advenn`, `abhto`, `abreg`, `acpicttab`, `addr`, `adcol3`, `adcolx`, `addur`, `adestcost`, `adbar`, `admper`, `adperim`, `aetab`, `afdigits`, `afhidden`, `afmissd`, `afview`, `akdivd`, `akromr`, `afcross`, `agrupee`, `ajsize`, `avmiss`, `avvcmp`, `mean4`, `aonpr`, `aqabsint`).
+Declared and correct, an operation recovery has no check for: 811 rows in 316 families. Three or more numbers in one step: 90 rows in 61 families (`aipolymiss`, `aiquad`, `ajrdiv`, `akbarpct`, `akfmean`, `akfreq`, `akmagic`, `avfmed`, `ailshape`, `ajsqm`, `akchance`, `ahcomp`, `aicap`, `aipack`, `aitsa`, `ajb10`, `ajcube`, `akhist`, `amsim`, `aofund`, `ambrahma`, `amheron`, `ampyrp`, `amshell`, `anbag`, `anfmed`, `anpct`, `alform`, `apcartn`, `aqogive`, `abgroup`, `abneed`, `abside`, `adtally`, `advenn`, `abhto`, `abreg`, `acpicttab`, `addr`, `adcol3`, `adcolx`, `addur`, `adestcost`, `adbar`, `admper`, `adperim`, `aetab`, `afdigits`, `afhidden`, `afmissd`, `afview`, `akdivd`, `akromr`, `afcross`, `agrupee`, `ajsize`, `avmiss`, `avvcmp`, `mean4`, `aonpr`, `aqabsint`).
 
 ## Declared needs against observed arithmetic (0 families)
 
@@ -1998,7 +1964,7 @@ No family's declared needs contradict what its sampled questions do.
 
 Families that could not be judged: none.
 
-Branches with fewer than 3 questions (28); nothing in them is confirmed or called clean:
+Branches with fewer than 3 questions (33); nothing in them is confirmed or called clean:
 
 | Family | Class | Branch | Questions | Fixture |
 | --- | --: | --- | --: | --- |
@@ -2017,6 +1983,10 @@ Branches with fewer than 3 questions (28); nothing in them is confirmed or calle
 | `amherq` | 9 | x-abc-xy:add x-abc-per:add x-abc-s:divide x-abc-a:subtract x-abc-b:subtract x-abc-c:subtr… | 1 | (2) |
 | `ampyrv` | 9 | base:multiply volume:third | 2 | (0, 20, 20, 3) |
 | `ampyrv` | 9 | x-xy#:divide base:multiply x-v#:divide volume:third | 1 | (2, 2, 16, 3) |
+| `amcombv` | 10 | x-r#:multiply x-cyl-rule:note x-cyl-c#:divide x-cyl-m#:multiply x-cyl-e:divide cyl:note x… | 2 | (3, 3, 13, 2) |
+| `amcombv` | 10 | x-cyl-rule:note x-cyl-m#:multiply cyl:note x-cone-rule:note x-cone-c#:divide x-cone-m#:mu… | 2 | (1, 2, 3, 12) |
+| `amcombv` | 10 | x-r#:multiply x-cyl-rule:note x-cyl-c#:divide x-cyl-m#:multiply x-cyl-e:divide cyl:note x… | 2 | (1, 3, 9, 9) |
+| `amcombv` | 10 | x-r#:multiply x-cyl-rule:note x-cyl-c#:divide x-cyl-m#:multiply cyl:note x-hem-rule:note … | 2 | (3, 3, 14, 2) |
 | `amrecast` | 10 | big:note small:note x-b#:multiply ratio:divide | 1 | (0, 9, 3, 1, 1) |
 | `amrecast` | 10 | big:note small:note x-b#:multiply x-half:divide ratio:divide | 2 | (0, 2, 2, 2, 1) |
 | `amrecast` | 10 | equal:note x-a#:multiply x-a#b:multiply x-c#:multiply x-bot:multiply x-q:divide count:div… | 1 | (2, 5, 10, 1, 3) |
@@ -2024,14 +1994,15 @@ Branches with fewer than 3 questions (28); nothing in them is confirmed or calle
 | `amrecast` | 10 | equal:note x-a#b:multiply x-top:multiply x-c#:multiply x-bot:multiply x-q:divide count:di… | 1 | (2, 12, 6, 6, 6) |
 | `amrop` | 9 | identity:note value:subtract | 1 | (1, 2, 1, 2, 1) |
 | `amrop` | 9 | identity:note x-mk:multiply value:note | 2 | (2, 1, 1, 2, 6) |
-| `amcube` | 10 | x-a#:multiply cube:note x-r#:multiply x-part-c#:divide x-part-m#:multiply part:note total… | 2 | (2, 1, 23, 3, 0) |
+| `amcube` | 10 | x-a#:multiply cube:note x-r#:multiply x-part-c#:divide x-part-m#:multiply x-part-e:divide… | 2 | (2, 1, 23, 3, 0) |
+| `amcube` | 10 | x-a#:multiply cube:note x-r#:multiply x-part-c#:divide x-part-m#:multiply part:note total… | 2 | (1, 1, 21, 3, 4) |
 | `anheight` | 10 | ratio:choose x-nd:multiply x-den:divide solve:divide | 2 | (2, 45, 2) |
 | `asperpd` | 10 | op-axby:add op-axbyc:add substitute:substitute op-b#:multiply op-ab:add normal:evaluate d… | 2 | (0, 4, -7, -2, 0) |
 | `aslineq` | 10 | form:write op-twice:multiply op-sum:add op-third:divide answer:rearrange | 2 | (5, -2, -1, 1, 2) |
 | `aqogive` | 10 | total:add running#:add q#-pos:multiply q#-into:subtract q#-width:multiply q#-share:divide… | 2 | (0, 0, 3, 1) |
 | `aqogive` | 10 | total:add running#:add q#-pos:multiply q#-share:divide q#:interpolate | 1 | (1, 0, 3, 1) |
 
-New numbers that no single operation explains, or that one explains only by an unrepeated coincidence (800 families). These are not classified:
+New numbers that no single operation explains, or that one explains only by an unrepeated coincidence (797 families). These are not classified:
 a square root, a count, a formula constant, or two or more undeclared operations in one step all land here.
 
 | Family | Class | Verdict | Unexplained numbers per question |
@@ -2078,7 +2049,6 @@ a square root, a count, a formula constant, or two or more undeclared operations
 | `aidmul` | 5 | partly-hidden | 3.5 |
 | `amseg` | 8 | no-arithmetic | 3.5 |
 | `alp` | 12 | no-arithmetic | 3.5 |
-| `ajzero` | 10 | no-arithmetic | 3.5 |
 | `angmedian` | 9 | exposed | 3.5 |
 | `asdemo` | 12 | no-arithmetic | 3.5 |
 | `apexlog` | 11 | hidden | 3.4 |
@@ -2086,7 +2056,6 @@ a square root, a count, a formula constant, or two or more undeclared operations
 | `anstd` | 9 | no-arithmetic | 3.4 |
 | `amfrust` | 10 | no-arithmetic | 3.3 |
 | `audfp` | 12 | no-arithmetic | 3.3 |
-| `amcombs` | 10 | no-arithmetic | 3.3 |
 | `adcol3` | 3 | exposed | 3.3 |
 | `aslocus` | 10 | hidden | 3.3 |
 | `ajbase` | 8 | no-arithmetic | 3.3 |
@@ -2099,7 +2068,6 @@ a square root, a count, a formula constant, or two or more undeclared operations
 | `akmex` | 11 | no-arithmetic | 3.1 |
 | `aemulm` | 4 | hidden | 3.0 |
 | `akdig` | 6 | no-arithmetic | 3.0 |
-| `amcombv` | 10 | no-arithmetic | 3.0 |
 | `aologeq` | 9 | no-arithmetic | 3.0 |
 | `armvt` | 12 | no-arithmetic | 3.0 |
 | `aaword` | 1 | no-arithmetic | 3.0 |
@@ -2131,7 +2099,6 @@ a square root, a count, a formula constant, or two or more undeclared operations
 | `aesurc` | 9 | no-arithmetic | 2.8 |
 | `apsapp` | 11 | no-arithmetic | 2.8 |
 | `aslocpar` | 10 | hidden | 2.8 |
-| `auaps` | 9 | hidden | 2.8 |
 | `auqsplit` | 10 | exposed | 2.7 |
 | `aeestp` | 3 | exposed | 2.7 |
 | `aobinind` | 11 | hidden | 2.7 |
@@ -2143,6 +2110,7 @@ a square root, a count, a formula constant, or two or more undeclared operations
 | `akfreq` | 6 | exposed | 2.6 |
 | `ammid` | 9 | exposed | 2.6 |
 | `arrolle` | 12 | no-arithmetic | 2.6 |
+| `ajzero` | 10 | exposed | 2.6 |
 | `acsticks` | 1 | no-arithmetic | 2.5 |
 | `ajneg` | 8 | exposed | 2.5 |
 | `atsec` | 11 | no-arithmetic | 2.5 |
@@ -2506,7 +2474,6 @@ a square root, a count, a formula constant, or two or more undeclared operations
 | `arpartial` | 12 | no-arithmetic | 0.9 |
 | `audsg` | 11 | no-arithmetic | 0.9 |
 | `aefpct` | 5 | hidden | 0.9 |
-| `amcube` | 10 | exposed | 0.9 |
 | `abunit` | 3 | no-arithmetic | 0.8 |
 | `afsolid` | 4 | no-arithmetic | 0.8 |
 | `agpfrac` | 5 | exposed | 0.8 |
@@ -2542,7 +2509,6 @@ a square root, a count, a formula constant, or two or more undeclared operations
 | `aglcm` | 4 | partly-hidden | 0.8 |
 | `aitrap` | 7 | exposed | 0.8 |
 | `ajcube` | 8 | exposed | 0.8 |
-| `ammodel` | 10 | exposed | 0.8 |
 | `aocomm` | 11 | exposed | 0.8 |
 | `aqorddeg` | 11 | no-arithmetic | 0.8 |
 | `arodemod` | 12 | exposed | 0.8 |
@@ -2557,6 +2523,7 @@ a square root, a count, a formula constant, or two or more undeclared operations
 | `acmmkm` | 3 | partly-hidden | 0.7 |
 | `ahcal` | 6 | hidden | 0.7 |
 | `aifmul` | 5 | partly-hidden | 0.7 |
+| `ammodel` | 10 | exposed | 0.7 |
 | `aomix` | 11 | exposed | 0.7 |
 | `aprrt` | 12 | no-arithmetic | 0.7 |
 | `aqsym` | 12 | hidden | 0.7 |
@@ -2678,7 +2645,6 @@ a square root, a count, a formula constant, or two or more undeclared operations
 | `abmeas` | 2 | no-arithmetic | 0.3 |
 | `aecons` | 4 | exposed | 0.3 |
 | `afquad` | 5 | no-arithmetic | 0.3 |
-| `ahzk` | 10 | partly-hidden | 0.3 |
 | `aipolyreg` | 6 | exposed | 0.3 |
 | `aihollow` | 8 | exposed | 0.3 |
 | `akhist` | 8 | exposed | 0.3 |
@@ -2692,6 +2658,8 @@ a square root, a count, a formula constant, or two or more undeclared operations
 | `atarc` | 11 | exposed | 0.3 |
 | `auleq` | 6 | no-arithmetic | 0.3 |
 | `aeidesc` | 5 | no-arithmetic | 0.3 |
+| `amcube` | 10 | exposed | 0.3 |
+| `amcombv` | 10 | exposed | 0.3 |
 | `aedfrl` | 5 | no-arithmetic | 0.3 |
 | `aapass` | 6 | no-arithmetic | 0.3 |
 | `aeturn` | 4 | exposed | 0.3 |
@@ -2730,7 +2698,6 @@ a square root, a count, a formula constant, or two or more undeclared operations
 | `ajfgrp` | 8 | hidden | 0.2 |
 | `akloop` | 6 | exposed | 0.2 |
 | `algcd3` | 9 | exposed | 0.2 |
-| `angstep` | 9 | partly-hidden | 0.2 |
 | `apamgm` | 11 | hidden | 0.2 |
 | `aplpfeas` | 12 | no-arithmetic | 0.2 |
 | `aqsep` | 11 | no-arithmetic | 0.2 |
@@ -2773,6 +2740,7 @@ a square root, a count, a formula constant, or two or more undeclared operations
 | `alqline` | 10 | no-arithmetic | 0.1 |
 | `alrop` | 9 | exposed | 0.1 |
 | `ampyrs` | 9 | exposed | 0.1 |
+| `amcombs` | 10 | exposed | 0.1 |
 | `anidsimp` | 9 | no-arithmetic | 0.1 |
 | `aocorner` | 11 | no-arithmetic | 0.1 |
 | `apgent` | 11 | partly-hidden | 0.1 |
@@ -2804,8 +2772,8 @@ a square root, a count, a formula constant, or two or more undeclared operations
 | `aprot` | 12 | no-arithmetic | 0.1 |
 | `ausec` | 9 | exposed | 0.1 |
 | `audel` | 11 | hidden | 0.1 |
-| `amrecast` | 10 | partly-hidden | 0.1 |
 | `aspar` | 10 | exposed | 0.1 |
+| `amrecast` | 10 | partly-hidden | 0.1 |
 | `disc` | 10 | exposed | 0.1 |
 | `lneg` | 8 | exposed | 0.0 |
 | `aacalmo` | 1 | exposed | 0.0 |

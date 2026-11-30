@@ -1485,7 +1485,7 @@
     "idea": "Per cent means out of a hundred: a percentage of an amount is that many parts out of every hundred equal parts of it.",
     "method": "Find ten per cent (divide by ten) or five per cent (divide by twenty), then take as many lots of it as the percentage needs."
    },
-   "fingerprint": "05d45983",
+   "fingerprint": "2622ad33",
    "validation": {
     "family": "pct",
     "deterministic": {

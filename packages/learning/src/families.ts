@@ -14,7 +14,7 @@
  * Anything else is UNSUPPORTED: `parseProblem` says so, with a reason, and nothing downstream guesses.
  */
 import { graph } from "./graph";
-import { arithmeticTag, operationTagged } from "./step-check";
+import { operationTagged } from "./step-check";
 import { firstClassOf } from "./first-class";
 import { bandClass, numericAnswer } from "./number-band";
 import { selectable } from "./question-status";
@@ -25,9 +25,6 @@ import { divide } from "./worked-out";
 
 import type { InstanceTeaching } from "./family-kit";
 import { pictured, EXP, MT, SUP, SUPREAD, addForMul, coef, factId, factSlip, fmt, gcd, int, mul, near, neg, neighbours, norm, pairs, par, powerOf, powerSlip, show, signed, simpson, sup, unsup, xp, type Bug, type Def, type Problem, type Step, type Value } from "./family-kit";
-  const uses = arithmeticTag(s);
-  return uses ? { ...s, uses } : s;
-};
 import { twoStepTeaching } from "./fam/linear-teaching";
 export { show, neighbours, factId, type Bug, type Problem, type Step, type Value, type Def } from "./family-kit";
 

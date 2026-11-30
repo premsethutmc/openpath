@@ -47489,6 +47489,48 @@
       "demonstration"
      ],
      "supersedes": "sha256:4a3a085b69e4abff670fe2e548cd0b036b84167ecb502297f4415a789ffc12f2"
+    },
+    {
+     "contentHash": "sha256:a4d51416ec05b3631a1043703037f54af2d8d4d9b56ae065135b5156179516da",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-11-30T19:26:18.539Z",
+      "note": "content changed: the decision on sha256:50312379af3d (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:50312379af3d55fab698313f7259de9efa78fee4eb175fa06abbdbbd9a4fb013"
+    }
+   ]
+  },
+  {
+   "id": "MATH.number.percentage#check_what_it_uses",
+   "subject": "mathematics",
+   "competency": "MATH.number.percentage",
+   "strategy": "check_what_it_uses",
+   "intervention": "prerequisite",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:aa9ac763822bad27200e7e92ef979f76c77b5e8a0ad660b7362a2d0304bcaf7b",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-11-30T19:26:18.539Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
     }
    ]
   },
@@ -47573,6 +47615,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:143e2612ada36fa7fbca3d00d922946e6671e143a055aed2953a006f2f65cb8d"
+    },
+    {
+     "contentHash": "sha256:b6a6e8de8a5ac54abef363162c7510005a341751d3fdf3d21a05ba458574babc",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-11-30T19:26:18.538Z",
+      "note": "content changed: the decision on sha256:dd9009961380 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:dd9009961380f0bee82afb49adf8a00b8edc084326c91db004e2a9c58d995032"
     }
    ]
   },
