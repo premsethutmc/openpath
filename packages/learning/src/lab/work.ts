@@ -408,6 +408,33 @@ const SHAPES: Shape[] = [
     const k2 = calc.mul(calc.given(4), calc.mul(calc.given(e.a), calc.given(e.c)));
     return { value: calc.root(k2).v, route: "equal roots" };
   },
+  // exposed@3: the discriminant questions recovery now draws after a discriminant problem (they share its b × b step).
+  // Find k for which ax² + bx + k = 0 (or kx² + bx + c = 0) has two equal real roots: b² = 4 × a × k, so k = b² ÷ (4 × the other number)
+  (q, calc) => {
+    const m = /value of k (?:\(k ≠ 0\) )?for which the quadratic equation (k|\d*)x² ([+−]) (\d*)x ([+−]) (k|\d+) = 0 has two equal real roots/.exec(q.prompt);
+    if (!m || (m[1] === "k") === (m[5] === "k")) return null;
+    const b = (m[2] === "−" ? -1 : 1) * (m[3] ? Number(m[3]) : 1);
+    const other = m[1] === "k" ? (m[4] === "−" ? -1 : 1) * Number(m[5]) : m[1] ? Number(m[1]) : 1;
+    const k = quotient(calc, calc.mul(calc.given(b), calc.given(b)), calc.mul(calc.given(4), calc.given(other)));
+    return { value: k.v, route: "equal roots: k = b² ÷ 4a" };
+  },
+  // Find all k for which ax² + bx + k = 0 has real roots (b² − 4ak ≥ 0: k ≤ b²/4a) or no real roots (k > b²/4a)
+  (q, calc) => {
+    const m = /equation (\d*)x² ([+−]) (\d*)x \+ k = 0 has (no real roots|real roots)\./.exec(q.prompt);
+    if (!m) return null;
+    const b = (m[2] === "−" ? -1 : 1) * (m[3] ? Number(m[3]) : 1);
+    const e = quotient(calc, calc.mul(calc.given(b), calc.given(b)), calc.mul(calc.given(4), calc.given(m[1] ? Number(m[1]) : 1)));
+    const end = fmt(e.v);
+    return end === null ? { value: null, text: undefined, route: "discriminant range (no end point)" } : { value: null, text: `k ${m[4] === "real roots" ? "≤" : ">"} ${end.replace(/^-/, "−")}`, route: "discriminant range" };
+  },
+  // … and ax² + kx + c = 0: k² ≥ 4ac (k ≤ −r or k ≥ r) or k² < 4ac (−r < k < r), with r = √(4ac)
+  (q, calc) => {
+    const m = /equation (\d*)x² \+ kx \+ (\d+) = 0 has (no real roots|real roots)\./.exec(q.prompt);
+    if (!m) return null;
+    const r = calc.root(calc.mul(calc.mul(calc.given(4), calc.given(m[1] ? Number(m[1]) : 1)), calc.given(Number(m[2]))));
+    const end = fmt(r.v);
+    return end === null ? { value: null, text: undefined, route: "discriminant range (no end point)" } : { value: null, text: m[3] === "real roots" ? `k ≤ −${end} or k ≥ ${end}` : `−${end} < k < ${end}`, route: "discriminant range" };
+  },
   // Solve x² + bx + c = 0: two numbers whose product is c and whose sum is b, found with the child's own facts
   (q, calc) => {
     if (!/^Solve .*x²/.test(q.prompt) || !/both solutions/.test(q.prompt)) return null;
@@ -716,6 +743,8 @@ export function pickOption(options: string[], value: number | null, text: string
   return best >= 0 ? { letter: String.fromCharCode(65 + best), note: `its own value ${want} is not offered; picks the nearest` } : null;
 }
 
+/** a ÷ b left as a fraction when it does not go exactly (49 ÷ 4 is 49/4, not the 12 of a long division) */
+function quotient(calc: Calc, x: Val, y: Val): Val { return y.v !== 0 && Number.isInteger(x.v / y.v) ? calc.div(x, y) : calc.fact("div", x, y); }
 /** how this child works the question out (with its facts), or why it cannot */
 export function work(q: Question, ops: Ops): Worked {
   const calc = new Calc(ops);
