@@ -5,6 +5,7 @@
   {
    "date": "2026-11-30",
    "status": "built",
+   "pr": 421,
    "title": "Hidden-arithmetic checker rebuilt (version 2); percentage, distance and discriminant steps corrected",
    "what": "Three question types had steps that were wrong as written, although their answers were right. Percentages: the help said to divide by 5 where it meant divide by 20 (for 5%), and one step mixed three numbers; it is now one true calculation per step (80 ÷ 20 = 4, 35 ÷ 5 = 7, 7 × 4 = 28). Distance between two points: the differences now keep their sign (−1 − 3 = −4) and each square is its own step ((−4) × (−4) = 16). The discriminant: b² is now shown as b × b, with the sign. Questions, answers and choices are unchanged (checked on all 3,776 forms). The checker that looks for arithmetic the app cannot trace was rebuilt: it now keeps signs, reads a step only with what came before it, tells labels, counts and choices apart from quantities, reads the numbers in pictures and tables, judges each kind of question on its own, and says 'unknown' or 'suspected' instead of guessing. It is not a smaller list: of the 221 question types the old checker flagged, 81 are confirmed, 72 are only suspected and 68 were false alarms; it also confirms 76 the old one missed, and found 60 question types with a step that is wrong as written (like the percentage one). Nothing else was fixed in this change; the lists are the work to do. This is not live: it waits for an independent review and your approval.",
    "links": [
