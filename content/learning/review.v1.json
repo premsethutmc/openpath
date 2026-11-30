@@ -33920,7 +33920,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "ae871336",
+   "contentHash": "94613d54",
    "state": "draft",
    "history": [
     {
@@ -33969,6 +33969,14 @@
      "role": "engineer",
      "at": "2026-11-08T05:20:18.115Z",
      "contentHash": "ae871336",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-11-30T09:03:03.632Z",
+     "contentHash": "94613d54",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -50530,7 +50538,7 @@
    "competency": "MATH.number.fraction-multiply",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "af77c608",
+   "contentHash": "1bf3cfea",
    "state": "draft",
    "history": [
     {
@@ -50643,6 +50651,14 @@
      "role": "engineer",
      "at": "2026-11-26T17:05:26.047Z",
      "contentHash": "af77c608",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-11-30T09:03:03.632Z",
+     "contentHash": "1bf3cfea",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
