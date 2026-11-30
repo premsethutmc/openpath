@@ -259,7 +259,7 @@ Every competency that has some content:
 | Interpret the quadratic discriminant (`MATH.algebra.quadratic-discriminant`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families disc draft, aodk draft, aodkr draft). |
 | Solve quadratics graphically (`MATH.algebra.quadratic-graphs`) | 10–11 | Complete, awaiting review | Complete; awaiting educator review (module draft; families alqline draft, alqtab draft). |
 | Solve quadratic equations (`MATH.algebra.quadratics`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families quad draft, auqstd draft, auqsplit draft, auqf draft, auqcs draft, auqwp draft). |
-| Use coordinate distance and section formulas (`MATH.coordinate.distance`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families cdist submitted, ausec draft, aurat draft, aucen draft). |
+| Use coordinate distance and section formulas (`MATH.coordinate.distance`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families cdist draft, ausec draft, aurat draft, aucen draft). |
 | Find polygon areas from coordinates (`MATH.coordinate.polygon-area`) | 10–11 | Complete, awaiting review | Complete; awaiting educator review (module draft; families altria draft, alcoll draft, alquad draft). |
 | Apply Ceva and Menelaus theorems (`MATH.geometry.ceva-menelaus`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families amceva draft, ammen draft). |
 | Use tangent properties (`MATH.geometry.circle-tangents`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families amtlen draft, amtang draft, amtquad draft, amtcount draft, amline draft, amctan draft). |
@@ -405,14 +405,14 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | dpow: The derivative of k xⁿ at a point | `MATH.calculus.derivative-rules` | 138 | 0 | 36/56/46 | `e3f78c9b` |
 | pint: The definite integral of k xⁿ | `MATH.calculus.indefinite-integrals` | 360 | 0 | 48/192/120 | `552b485b` |
 | subst: An integral by substitution | `MATH.calculus.integration-methods` | 72 | 0 | 24/24/24 | `ff41c625` |
-| disc: How many real solutions a quadratic has | `MATH.algebra.quadratic-discriminant` | 960 | 0 | 240/720/0 | `2b42a164` |
+| disc: How many real solutions a quadratic has | `MATH.algebra.quadratic-discriminant` | 960 | 0 | 240/720/0 | `dfb118d0` |
 | rperim: The perimeter of a rectangle | `MATH.measurement.rectangle-perimeter` | 190 | 0 | 30/96/64 | `aa3e134c` |
 | mmul: Multiplying a two-digit number by a one-digit number | `MATH.number.multi-multiplication` | 640 | 0 | 118/232/290 | `8e6face3` |
 | divr: The remainder of a division | `MATH.number.division-remainders` | 536 | 0 | 109/282/145 | `f343608a` |
 | ldiv: Dividing a number exactly | `MATH.number.long-division` | 704 | 0 | 72/312/320 | `9679c474` |
 | fmulw: A fraction times a whole number | `MATH.number.fraction-multiply` | 528 | 0 | 87/155/286 | `ae871336` |
 | faddu: Adding fractions with different denominators | `MATH.number.fraction-add` | 870 | 0 | 107/225/538 | `40d2c521` |
-| pct: A percentage of an amount | `MATH.number.percentage` | 380 | 0 | 60/140/180 | `05d45983` |
+| pct: A percentage of an amount | `MATH.number.percentage` | 380 | 0 | 60/140/180 | `2622ad33` |
 | mean4: The mean of four numbers | `MATH.statistics.averages-intro` | 126 | 0 | 18/36/72 | `77dfc843` |
 | root: The square root of a perfect square | `MATH.number.square-roots` | 99 | 0 | 9/5/85 | `fbbee837` |
 | vol: The volume of a cuboid in unit cubes | `MATH.measurement.volume-cubes` | 196 | 0 | 32/86/78 | `a4a7d050` |
@@ -420,7 +420,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | prop: A direct proportion | `MATH.number.proportion` | 980 | 0 | 400/402/178 | `e2a7f27e` |
 | factor: Factorising x² + px + q | `MATH.algebra.factorisation` | 288 | 0 | 72/72/144 | `7a772ff8` |
 | apn: The nth term of an arithmetic progression | `MATH.algebra.arithmetic-sequences` | 2560 | 0 | 480/1280/800 | `700c9b53` |
-| cdist: The distance between two points | `MATH.coordinate.distance` | 548 | 0 | 48/312/188 | `a08920e8` |
+| cdist: The distance between two points | `MATH.coordinate.distance` | 548 | 0 | 48/312/188 | `42e26a6c` |
 | hcf: The highest common factor | `MATH.number.euclid-algorithm` | 1402 | 0 | 197/398/807 | `81deeef6` |
 | det2: A 2 × 2 determinant | `MATH.algebra.determinants` | 2076 | 0 | 576/1500/0 | `e06062d9` |
 | lim: A limit that needs factorising | `MATH.calculus.limits` | 54 | 0 | 9/17/28 | `8b410c42` |
@@ -1683,7 +1683,7 @@ By grade (a competency spanning grades counts in each):
 | Solve quadratic equations (`MATH.algebra.quadratics`) | Complete, awaiting review | Complete; awaiting educator review (module draft; families quad draft, auqstd draft, auqsplit draft, auqf draft, auqcs draft, auqwp draft). |
 | Interpret the quadratic discriminant (`MATH.algebra.quadratic-discriminant`) | Complete, awaiting review | Complete; awaiting educator review (module draft; families disc draft, aodk draft, aodkr draft). |
 | Use arithmetic progressions (`MATH.algebra.arithmetic-sequences`) | Complete, awaiting review | Complete; awaiting educator review (module draft; families apn draft, auapis draft, auapk draft, auaps draft, auapc draft, auaprec draft, auapln draft). |
-| Use coordinate distance and section formulas (`MATH.coordinate.distance`) | Complete, awaiting review | Complete; awaiting educator review (module draft; families cdist submitted, ausec draft, aurat draft, aucen draft). |
+| Use coordinate distance and section formulas (`MATH.coordinate.distance`) | Complete, awaiting review | Complete; awaiting educator review (module draft; families cdist draft, ausec draft, aurat draft, aucen draft). |
 
 ### Grade 11: OpenPath Sample Mathematics, Grade 11 (openpath-sample-mathematics-grade-11@1.1.0)
 

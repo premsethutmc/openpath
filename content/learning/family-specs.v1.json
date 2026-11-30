@@ -1046,7 +1046,7 @@
     "idea": "The discriminant b² − 4ac of ax² + bx + c = 0 decides how many real solutions there are: positive, two; zero, one; negative, none.",
     "method": "Work out b², then 4ac with each sign kept, then subtract, and read the sign of the result."
    },
-   "fingerprint": "2b42a164",
+   "fingerprint": "dfb118d0",
    "validation": {
     "family": "disc",
     "deterministic": {
@@ -1485,7 +1485,7 @@
     "idea": "Per cent means out of a hundred: a percentage of an amount is that many parts out of every hundred equal parts of it.",
     "method": "Find ten per cent (divide by ten) or five per cent (divide by twenty), then take as many lots of it as the percentage needs."
    },
-   "fingerprint": "05d45983",
+   "fingerprint": "2622ad33",
    "validation": {
     "family": "pct",
     "deterministic": {
@@ -2000,7 +2000,7 @@
     "idea": "The distance between two points is the hypotenuse of a right triangle whose sides are the across and up distances.",
     "method": "Find across and up (differences of coordinates), square them, add, and take the square root."
    },
-   "fingerprint": "a08920e8",
+   "fingerprint": "42e26a6c",
    "validation": {
     "family": "cdist",
     "deterministic": {

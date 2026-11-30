@@ -1677,7 +1677,7 @@
      "tip": "b² is never negative, even when b is.",
      "math": [
       "How many different real solutions does x² + 2x + 5 = 0 have?",
-      "b² = 2² = 4",
+      "b² = 2 × 2 = 4",
       "4ac = 4 × 5 = 20",
       "b² − 4ac = 4 − 20 = −16",
       "−16 is negative: no real solutions"
@@ -1753,7 +1753,7 @@
        ],
        "math": [
         "How many different real solutions does x² − x + 3 = 0 have?",
-        "b² = (−1)² = 1",
+        "b² = (−1) × (−1) = 1",
         "4ac = 4 × 3 = 12",
         "b² − 4ac = 1 − 12 = −11",
         "−11 is negative: no real solutions"
@@ -13177,7 +13177,8 @@
      "math": [
       "What is 60% of 100?",
       "10% of 100 is 100 ÷ 10 = 10",
-      "60% is 6 lots of that: 6 × 10 = 60"
+      "60% is 60 ÷ 10 = 6 lots of 10%",
+      "6 lots of 10: 6 × 10 = 60"
      ],
      "widget": {
       "type": "grid",
@@ -13256,7 +13257,8 @@
        "math": [
         "What is 45% of 180?",
         "5% of 180 is 180 ÷ 20 = 9",
-        "45% is 9 lots of that: 9 × 9 = 81"
+        "45% is 45 ÷ 5 = 9 lots of 5%",
+        "9 lots of 9: 9 × 9 = 81"
        ],
        "widget": {
         "type": "grid",
@@ -13292,18 +13294,35 @@
      ],
      "guided": "gen:pct:90,60",
      "check": "gen:pct:80,380:mc"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "role": "prerequisite",
+       "title": "What it uses",
+       "text": [
+        "Each step builds on another skill: Use multiplication facts. If a step is slow, practise that skill first."
+       ]
+      }
+     ],
+     "guided": "gen:pct:5,360",
+     "check": "gen:pct:75,140"
     }
    ],
    "practice": [
-    "gen:pct:5,360",
-    "gen:pct:65,60:mc",
-    "gen:pct:80,320",
+    "gen:pct:65,60",
+    "gen:pct:80,320:mc",
+    "gen:pct:90,200",
     "gen:agpfrac:1,4,5",
     "gen:agfdec:1,9,8",
     "gen:avpctof:40,360,2"
    ],
    "transfer": [
-    "gen:pct:90,200:mc",
+    "gen:pct:95,120:mc",
     "gen:agpfrac:0,71,40:w",
     "gen:agfdec:1,1,50:w"
    ],
@@ -14655,8 +14674,10 @@
      ],
      "math": [
       "What is the distance between (−5, −2) and (−1, 1)?",
-      "Across: from −5 to −1 is 4",
-      "Up or down: from −2 to 1 is 3",
+      "Across: −1 − (−5) = 4",
+      "Up or down: 1 − (−2) = 3",
+      "4 × 4 = 16",
+      "3 × 3 = 9",
       "16 + 9 = 25",
       "√25 = 5"
      ],
@@ -14729,8 +14750,10 @@
        ],
        "math": [
         "What is the distance between (−6, 3) and (6, −6)?",
-        "Across: from −6 to 6 is 12",
-        "Up or down: from 3 to −6 is 9",
+        "Across: 6 − (−6) = 12",
+        "Up or down: −6 − 3 = −9",
+        "12 × 12 = 144",
+        "(−9) × (−9) = 81",
         "144 + 81 = 225",
         "√225 = 15"
        ],
@@ -14773,7 +14796,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Add and subtract integers; Use integer exponent laws; Find squares and square roots. If a step is slow, practise that skill first.",
+        "Each step builds on another skill: Add and subtract integers; Use multiplication facts; Use integer exponent laws; Find squares and square roots. If a step is slow, practise that skill first.",
         "Then the method is: Find across and up (differences of coordinates), square them, add, and take the square root."
        ]
       }

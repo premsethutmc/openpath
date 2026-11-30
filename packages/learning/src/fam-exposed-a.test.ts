@@ -309,7 +309,11 @@ describe("surds, discriminant, matrices", () => {
   });
 });
 
-test("every family of this sweep now exposes its arithmetic (hidden-arithmetic@1)", () => {
-  const fams = "aladd alchord alcompx alcub aldist algcd3 alglp alkcase allcm alldiv almono alpdiv alpmul alpsq alratl alratx alrem alrop alsplit alsump alsysw aerat aodk aodkr apmcon apmeq".split(" ");
+test("every family of this sweep exposes its arithmetic, but for the steps hidden-arithmetic@2 still finds", () => {
+  const fams = "aladd alchord alcompx alcub aldist algcd3 alkcase allcm alldiv alpdiv alpmul alpsq alratl alratx alrem alrop alsplit alsysw aerat aodkr apmcon apmeq".split(" ");
   for (const f of fams) expect([f, auditFamily(f).verdict]).toEqual([f, "exposed"]);
+  // hidden-arithmetic@2 (signed values, no future results) confirms one hidden step in each of these; they are in the
+  // baseline (content/learning/hidden-arithmetic-baseline.v2.json) and must not gain another
+  const still: Record<string, string[]> = { alglp: ["pair-product#"], almono: ["each"], alsump: ["general"], aodk: ["disc"] };
+  for (const [f, steps] of Object.entries(still)) expect([f, auditFamily(f).hiddenSteps]).toEqual([f, steps]);
 });

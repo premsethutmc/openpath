@@ -1259,7 +1259,7 @@
    "kind": "card",
    "competency": "MATH.algebra.quadratic-discriminant",
    "title": "Interpret the quadratic discriminant",
-   "hash": "72a60f61",
+   "hash": "35974fa6",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1841,7 +1841,7 @@
    "kind": "card",
    "competency": "MATH.coordinate.distance",
    "title": "Use coordinate distance and section formulas",
-   "hash": "5a8accf6",
+   "hash": "f4f109cf",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4170,7 +4170,7 @@
    "kind": "card",
    "competency": "MATH.number.percentage",
    "title": "Calculate percentages",
-   "hash": "71a5cdc7",
+   "hash": "69281bc3",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -22754,7 +22754,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.distance",
    "title": "The distance between two points",
-   "hash": "92fd4900",
+   "hash": "0e1c5041",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22829,7 +22829,7 @@
    "kind": "help",
    "competency": "MATH.algebra.quadratic-discriminant",
    "title": "How many real solutions a quadratic has",
-   "hash": "d6db6a5f",
+   "hash": "f49652dc",
    "source": "rule",
    "from": "steps",
    "classes": [

@@ -1,0 +1,1393 @@
+{
+ "version": "hidden-arithmetic@2",
+ "counts": {
+  "exposed": 428,
+  "partly-hidden": 52,
+  "hidden": 105,
+  "no-arithmetic": 534,
+  "unknown": 0
+ },
+ "families": {
+  "aamake": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden coins divide(step:coins.in0#0, step:coins.in1#0)"
+   ]
+  },
+  "abdiag": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared total add(step:total.in0, step:total.in1)"
+   ]
+  },
+  "abdisp": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden share divide(step:share.in0#0, step:share.in1#0)",
+    "invalid-declared rise add(step:rise.in0, step:rise.in1)",
+    "reversed-dependency rise later(step:rise.in0#0)"
+   ]
+  },
+  "abmiss": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden rule subtract(step:rule.in1#0, step:rule.in0#0)"
+   ]
+  },
+  "above": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden compare multiply(prompt#0, prompt#0)"
+   ]
+  },
+  "abroute": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden scale multiply(step:scale.in0#0, step:scale.in1#0)"
+   ]
+  },
+  "abseq": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden rule subtract(step:rule.in1#0, step:rule.in0#0)"
+   ]
+  },
+  "accal": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared rounds divide(step:rounds.in0, step:rounds.in1)"
+   ]
+  },
+  "accmpx": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden change subtract(prompt#2, prompt#0)",
+    "confirmed-hidden change subtract(prompt#3, prompt#1)"
+   ]
+  },
+  "accoll": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden steps subtract(figure.points[3][0], figure.points[1][0])"
+   ]
+  },
+  "achalf": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden total multiply(step:total.in0#0, step:total.in1#0)"
+   ]
+  },
+  "achalfof": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden part divide(step:part.in0#0, step:part.in1#0)"
+   ]
+  },
+  "acmmkm": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden convert multiply(step:convert.in0#0, step:convert.in2#0)"
+   ]
+  },
+  "acp2r": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden paise multiply(step:rupees.in1#0, step:rupees.out#0)",
+    "invalid-declared rupees divide(step:rupees.in0, step:rupees.in1)"
+   ]
+  },
+  "acpicttab": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden longest divide(figure.counts[0], figure.key)",
+    "confirmed-hidden longest divide(figure.counts[1], figure.key)",
+    "confirmed-hidden longest divide(figure.counts[2], figure.key)",
+    "confirmed-hidden longest divide(figure.counts[3], figure.key)",
+    "confirmed-hidden pictures divide(figure.counts[1], figure.key)",
+    "confirmed-hidden pictures divide(figure.counts[2], figure.key)",
+    "confirmed-hidden pictures divide(figure.counts[3], figure.key)"
+   ]
+  },
+  "acshare": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden share divide(step:share.in0#0, step:share.in1#0)"
+   ]
+  },
+  "acstory": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden work divide(step:work.in0#0, step:work.in1#0)",
+    "confirmed-hidden work multiply(step:work.in0#0, step:work.in1#0)"
+   ]
+  },
+  "ad1000": {
+   "verdict": "no-arithmetic",
+   "defects": [
+    "invalid-declared to-hundred add(step:to-hundred.in0, step:to-hundred.in1)",
+    "invalid-declared to-ten add(step:to-ten.in0, step:to-ten.in1)",
+    "invalid-declared to-thousand add(step:to-thousand.in0, step:to-thousand.in1)"
+   ]
+  },
+  "adbarmk": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden lines divide(step:lines.in4#0, step:lines.in5#0)"
+   ]
+  },
+  "addur": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden left multiply(step:minutes.in1#0, step:minutes.out#0)",
+    "invalid-declared minutes divide(step:minutes.in0, step:minutes.in1)"
+   ]
+  },
+  "adfname": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden parts multiply(step:parts.in0#0, step:parts.in1#0)"
+   ]
+  },
+  "adfordu": {
+   "verdict": "no-arithmetic",
+   "defects": [
+    "reversed-dependency rewrite later(step:rewrite.in2#0)"
+   ]
+  },
+  "adm2h": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden left multiply(step:hours.in1#0, step:hours.out#0)",
+    "invalid-declared hours divide(step:hours.in0, step:hours.in1)"
+   ]
+  },
+  "adwtcap": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared work add(step:work.in0, step:work.in1)"
+   ]
+  },
+  "aecons": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared pairs multiply(step:pairs.in0, step:pairs.in1)"
+   ]
+  },
+  "aeconv": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden big multiply(step:big.in0#0, step:big.in1#0)"
+   ]
+  },
+  "aedivm": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden small divide(step:small.in0#0, step:small.in1#0)"
+   ]
+  },
+  "aedrip": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden minutes multiply(step:minutes.in0#0, step:minutes.in1#0)"
+   ]
+  },
+  "aeeuc": {
+   "verdict": "no-arithmetic",
+   "defects": [
+    "invalid-declared first divide(step:first.in0, step:first.in1)"
+   ]
+  },
+  "aeexpb": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden place multiply(prompt#0, prompt#1)",
+    "confirmed-hidden place multiply(prompt#10, prompt#11)",
+    "confirmed-hidden place multiply(prompt#2, prompt#3)",
+    "confirmed-hidden place multiply(prompt#4, prompt#5)",
+    "confirmed-hidden place multiply(prompt#6, prompt#7)",
+    "confirmed-hidden place multiply(prompt#8, prompt#9)"
+   ]
+  },
+  "aefpct": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden scale multiply(step:scale.in0#0, step:scale.in2#0)"
+   ]
+  },
+  "aefword": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared common multiply(step:common.in0, step:common.in1)"
+   ]
+  },
+  "aehund": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared down add(step:down.in0, step:down.in1)"
+   ]
+  },
+  "aeind": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden lakhs multiply(step:lakhs.in0#0, step:lakhs.in1#0)",
+    "confirmed-hidden thousands multiply(step:thousands.in0#0, step:thousands.in1#0)"
+   ]
+  },
+  "aemulm": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden small multiply(step:small.in0#0, step:small.in1#0)"
+   ]
+  },
+  "aenbhd": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden ends add(step:ends.in0#0, step:ends.in1#0)",
+    "confirmed-hidden ends subtract(step:ends.in0#0, step:ends.in1#0)"
+   ]
+  },
+  "aepair": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared pairs divide(step:pairs.in0, step:pairs.in1)"
+   ]
+  },
+  "aeparts": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden small multiply(step:small.in0#0, step:small.in1#0)"
+   ]
+  },
+  "aeperar": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared perimeter add(step:perimeter.in0, step:perimeter.in1)"
+   ]
+  },
+  "aerot": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden half subtract(figure.points[1][0], step:half.in0#0)",
+    "confirmed-hidden half subtract(figure.points[1][0], step:half.in1#0)",
+    "confirmed-hidden sign subtract(figure.points[1][0], step:sign.in1#0)"
+   ]
+  },
+  "afapr": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared perimeter add(step:perimeter.in0, step:perimeter.in1)"
+   ]
+  },
+  "affig": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden term multiply(step:term.in0#0, step:term.in0#0)"
+   ]
+  },
+  "affigrel": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden square multiply(step:square.in0#0, step:square.in0#0)",
+    "confirmed-hidden tri multiply(step:tri.in0#0, step:tri.in0#0)"
+   ]
+  },
+  "afhidden": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden size# multiply(step:size#.in1#0, step:size#.in2#0)"
+   ]
+  },
+  "afnim": {
+   "verdict": "no-arithmetic",
+   "defects": [
+    "invalid-declared take divide(step:take.in0, step:take.in1)"
+   ]
+  },
+  "afriver": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared rounds divide(step:rounds.in0, step:rounds.in1)"
+   ]
+  },
+  "agbod": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden first divide(step:first.in0#0, step:first.in1#0)",
+    "confirmed-hidden first multiply(step:first.in0#0, step:first.in1#0)",
+    "confirmed-hidden then multiply(step:then.in0#0, step:then.in1#0)"
+   ]
+  },
+  "agfdec": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden divide divide(step:divide.in0#0, step:divide.in1#0)"
+   ]
+  },
+  "aglcm": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden lcm divide(prompt#0, step:hcf.out#0)"
+   ]
+  },
+  "agmix": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden left multiply(prompt#0.d, step:divide.out#0)",
+    "invalid-declared divide divide(step:divide.in0, step:divide.in1)"
+   ]
+  },
+  "agspdc": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden first divide(step:first.in1#0, step:first.in2#0)",
+    "confirmed-hidden second divide(step:second.in1#0, step:second.in2#0)"
+   ]
+  },
+  "ahcal": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden expr multiply(prompt#0, prompt#0)"
+   ]
+  },
+  "ahfrac": {
+   "verdict": "exposed",
+   "defects": [
+    "reversed-dependency lcd later(step:lcd.in0#0)"
+   ]
+  },
+  "ahid": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden b# multiply(prompt#3, step:b#.in0#0)"
+   ]
+  },
+  "ahpsq": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden units multiply(step:units.in0#0, step:units.in0#0)"
+   ]
+  },
+  "ahrec": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden t# add(step:t#.in0#0, step:t#.in2#0)"
+   ]
+  },
+  "ahzk": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden product multiply(step:product.in1#0, step:product.in2#0)"
+   ]
+  },
+  "aiddiv": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden divide divide(step:divide.in0#0, step:divide.in1#0)",
+    "confirmed-hidden shift multiply(step:shift.in0#0, step:shift.in1#0)"
+   ]
+  },
+  "aidmul": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden point divide(step:point.in0#0, step:point.in1#0)"
+   ]
+  },
+  "aidword": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden divide divide(step:shift.out#0, step:shift.out#1)"
+   ]
+  },
+  "aifmul": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden improper multiply(prompt#0, prompt#1.d)"
+   ]
+  },
+  "aipack": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared across divide(step:across.in0, step:across.in1)",
+    "invalid-declared along divide(step:along.in0, step:along.in1)",
+    "invalid-declared up divide(step:up.in0, step:up.in1)"
+   ]
+  },
+  "aipi": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared ratio divide(step:ratio.in0, step:ratio.in1)"
+   ]
+  },
+  "aitrih": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden double multiply(step:double.in0#0, step:double.in1#0)"
+   ]
+  },
+  "aiwiper": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden leaf multiply(step:leaf.in0#0, step:leaf.in1#0)"
+   ]
+  },
+  "ajdisc": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared amount multiply(step:amount.in0, step:amount.in1)"
+   ]
+  },
+  "ajfgrp": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden read divide(prompt#0, step:hcf.out#0)",
+    "confirmed-hidden read divide(prompt#1, step:hcf.out#0)"
+   ]
+  },
+  "ajfspl": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden group divide(step:op-check-product.in0#0, prompt#3)"
+   ]
+  },
+  "ajintl": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden count subtract(step:count.in1#0, step:count.in0#0)",
+    "confirmed-hidden move add(step:move.in0#0, step:move.in1#0)"
+   ]
+  },
+  "ajinv": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden reciprocal divide(prompt#0.d, step:reciprocal.in0#0.n)"
+   ]
+  },
+  "ajpl": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared amount multiply(step:amount.in0, step:amount.in1)",
+    "invalid-declared back divide(step:back.in0, step:back.in1)",
+    "invalid-declared percent subtract(step:percent.in0, step:percent.in1)"
+   ]
+  },
+  "ajrcq": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden common divide(prompt#1, prompt#2)"
+   ]
+  },
+  "ajrline": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden mark add(step:mark.in0#0, step:mark.in1#0)",
+    "confirmed-hidden mark subtract(step:mark.in0#0, step:mark.in1#0)",
+    "confirmed-hidden sum add(step:sum.in0#0, step:sum.in1#0)",
+    "confirmed-hidden sum divide(step:op-top-#.out#0, step:op-double.in0#0)"
+   ]
+  },
+  "ajrq": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden combine subtract(step:over.out#0, prompt#0)"
+   ]
+  },
+  "ajrstd": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden sign divide(step:sign.in0#0, step:sign.in1#0)"
+   ]
+  },
+  "ajsi": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden rate multiply(prompt#0, prompt#1)",
+    "invalid-declared year multiply(step:year.in0, step:year.in1)"
+   ]
+  },
+  "ajudig": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden cycle multiply(step:cycle.in0#0, step:cycle.in0#0)",
+    "invalid-declared position divide(step:position.in0, step:position.in1)"
+   ]
+  },
+  "ajzchk": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden check divide(step:op-c-over-a-top.in0#0, prompt#0)",
+    "confirmed-hidden check divide(step:op-minus-b-over-a-top.in0#0, prompt#0)",
+    "confirmed-hidden check divide(step:op-product-simplify-top.in0#0, prompt#0)"
+   ]
+  },
+  "akbarpct": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared percent divide(step:percent.in0, step:percent.in1)"
+   ]
+  },
+  "akcrypt": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared ones subtract(step:ones.in0, step:ones.in1)"
+   ]
+  },
+  "akdivd": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared alternate subtract(step:alternate.in0, step:alternate.in1)"
+   ]
+  },
+  "akscalc": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden answer add(prompt#5, step:normal.in1#0)",
+    "confirmed-hidden normal subtract(prompt#5, step:normal.in1#0)"
+   ]
+  },
+  "alfack": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden square-term multiply(prompt#0, prompt#0)"
+   ]
+  },
+  "alglp": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden pair-product# add(prompt#4, step:row-times#.in1#0)"
+   ]
+  },
+  "almono": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden each divide(prompt#2, step:each.in0#0)"
+   ]
+  },
+  "alpar": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden midpoint add(step:midpoint.in0#0, step:midpoint.in2#0)",
+    "confirmed-hidden midpoint add(step:midpoint.in1#0, step:midpoint.in3#0)"
+   ]
+  },
+  "alsump": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden general multiply(step:general.in1#0, step:general.in1#0)"
+   ]
+  },
+  "alsys": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared eliminate subtract(step:eliminate.in0, step:eliminate.in1)"
+   ]
+  },
+  "alsysw": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared eliminate subtract(step:eliminate.in0, step:eliminate.in1)"
+   ]
+  },
+  "altria": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared half divide(step:half.in0, step:half.in1)"
+   ]
+  },
+  "amabis": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden ac multiply(step:ac.in0#0, step:ac.in1#0)"
+   ]
+  },
+  "amalt": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden answer multiply(step:answer.in0#0, step:answer.in1#0)"
+   ]
+  },
+  "ammen": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden product multiply(step:product.in0#0.d, step:product.in1#0.d)"
+   ]
+  },
+  "amnline": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden inside subtract(step:inside.in0#0, step:inside.in1#0)",
+    "confirmed-hidden move add(step:move.in0#0, step:move.in1#0)"
+   ]
+  },
+  "amrecast": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden x-top multiply(prompt#1, step:x-a#.out#0)"
+   ]
+  },
+  "amrop": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden expand multiply(prompt#1, prompt#3)"
+   ]
+  },
+  "amsim": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden perim-scaled multiply(step:perim-scaled.in0#0, step:perim-scaled.in1#0)",
+    "confirmed-hidden scale divide(step:scale.in0#0, step:scale.in1#0)",
+    "confirmed-hidden side multiply(step:side.in0#0, step:side.in1#0)"
+   ]
+  },
+  "amsph": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden flat divide(step:curved.out#0, step:curved.in0#0)"
+   ]
+  },
+  "angmean": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden mean divide(step:mean.in0#0, step:mean.in1#0)",
+    "invalid-declared marks add(step:marks.in0, step:marks.in1)"
+   ]
+  },
+  "angstep": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden deviations add(prompt#3, step:x-d#.out#0)",
+    "confirmed-hidden deviations add(step:x-d#.out#0, step:x-x#.in0#0)"
+   ]
+  },
+  "anmod": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared quotient divide(step:quotient.in0, step:quotient.in1)"
+   ]
+  },
+  "anncr": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared complement subtract(step:complement.in0, step:complement.in1)"
+   ]
+  },
+  "anumean": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden mean divide(step:mean.in0#0, step:mean.in1#0)"
+   ]
+  },
+  "anweek": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared count-on add(step:count-on.in0, step:count-on.in1)",
+    "invalid-declared residue divide(step:residue.in0, step:residue.in1)"
+   ]
+  },
+  "anwmean": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden mean divide(step:mean.in0#0, step:mean.in1#0)"
+   ]
+  },
+  "aoabseq": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden divide divide(step:cases.out#0, step:divide.in0#0)",
+    "confirmed-hidden divide divide(step:cases.out#1, step:divide.in0#0)"
+   ]
+  },
+  "aoarr": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared power multiply(step:power.in0, step:power.in1)"
+   ]
+  },
+  "aobinind": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden general multiply(step:general.in0#0, step:general.in1#0)",
+    "confirmed-hidden r divide(step:r.in0#0, step:r.in1#0)"
+   ]
+  },
+  "aobinmid": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden value multiply(step:term.in1#0, step:term.in1#0)"
+   ]
+  },
+  "aochb": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden flip multiply(step:flip.in0#0, step:flip.in1#0)"
+   ]
+  },
+  "aoconj": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden coefficients multiply(step:coefficients.in0#0, step:product.out#0)",
+    "invalid-declared product multiply(step:product.in0, step:product.in1)",
+    "invalid-declared sum add(step:sum.in0, step:sum.in1)"
+   ]
+  },
+  "aodk": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden disc multiply(prompt#1, prompt#1)"
+   ]
+  },
+  "aofact": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden cancel multiply(step:cancel.in0#0, step:cancel.in1#0)"
+   ]
+  },
+  "aofclass": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden onto divide(prompt#2, step:vertex.out#0)"
+   ]
+  },
+  "aogeoc": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared collinear subtract(step:collinear.in0, step:collinear.in1)"
+   ]
+  },
+  "aogpcv": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden pick multiply(prompt#0, step:ratio.in0#0.d)"
+   ]
+  },
+  "aogpid": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden ratio divide(step:ratio.in0#0, step:ratio.in1#0)",
+    "confirmed-hidden ratio divide(step:ratio.in1#0, step:ratio.in0#0)"
+   ]
+  },
+  "aohm": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared reciprocals add(step:reciprocals.in0, step:reciprocals.in1)"
+   ]
+  },
+  "aoncr": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared arrange multiply(step:arrange.in0, step:arrange.in1)"
+   ]
+  },
+  "aopf": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden A divide(step:A.in1#0, step:A.in2#0)",
+    "confirmed-hidden A subtract(step:factor.in0#0, step:factor.in1#0)"
+   ]
+  },
+  "aopfq": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden A divide(step:A.in1#0, step:A.in2#0)"
+   ]
+  },
+  "aosetop": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden A multiply(prompt#1, step:A.in0#0)",
+    "confirmed-hidden A multiply(prompt#2, step:A.in0#0)",
+    "confirmed-hidden B multiply(prompt#1, step:B.in0#0)",
+    "confirmed-hidden B multiply(prompt#2, step:B.in0#0)"
+   ]
+  },
+  "aosub": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden adjust divide(step:power.out#0, step:power.in0#0)"
+   ]
+  },
+  "apamgm": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden product multiply(step:product.in0#0, step:product.in1#0)"
+   ]
+  },
+  "apbin": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden choose divide(step:choose.in0#0, step:choose.in1#0)",
+    "confirmed-hidden choose multiply(step:choose.in0#0.d, step:falling.in0#0.d)"
+   ]
+  },
+  "apcartn": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden count-a subtract(step:count-a.in0#1, step:count-a.in0#0)"
+   ]
+  },
+  "apexlog": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden coefficient divide(step:coefficient.in0#0, step:coefficient.in1#0)"
+   ]
+  },
+  "apgent": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden fit subtract(step:fit.in0#0, step:fit.in1#0)",
+    "confirmed-hidden second-diff subtract(prompt#2, prompt#1)"
+   ]
+  },
+  "apgms": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden means divide(prompt#2, step:means.in1#0)",
+    "confirmed-hidden means multiply(step:means.in0#0, step:means.in1#0)",
+    "confirmed-hidden ratio-power divide(step:ratio-power.in0#0, step:ratio-power.in1#0)",
+    "confirmed-hidden ratio-power divide(step:ratio-power.in1#0, step:ratio-power.in0#0)"
+   ]
+  },
+  "apineq": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden subtract subtract(step:subtract.in0#0, step:subtract.in1#0)",
+    "confirmed-hidden subtract subtract(step:subtract.in2#0, step:subtract.in1#0)"
+   ]
+  },
+  "apins": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden difference subtract(prompt#2, prompt#1)",
+    "confirmed-hidden means add(step:means.in0#0, step:means.in1#0)",
+    "confirmed-hidden means subtract(prompt#2, step:means.in1#0)"
+   ]
+  },
+  "apinv2": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden divide divide(prompt#0, step:divide.in0#0)",
+    "confirmed-hidden divide divide(step:adj.out#1, step:divide.in0#0)"
+   ]
+  },
+  "apinvv": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden solve divide(step:solve.in0#0, step:solve.in1#0)"
+   ]
+  },
+  "aplpmax": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden evaluate multiply(prompt#0, step:corners.out#2)",
+    "confirmed-hidden evaluate multiply(prompt#1, step:corners.out#7)"
+   ]
+  },
+  "aplpmin": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden evaluate multiply(prompt#0, step:corners.out#0)"
+   ]
+  },
+  "aplpopt": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden evaluate multiply(prompt#0, step:corners.out#2)"
+   ]
+  },
+  "approg": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden middle divide(prompt#1, prompt#0)"
+   ]
+  },
+  "apredu": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden back multiply(step:back.in0#0, step:back.in0#0)"
+   ]
+  },
+  "apsigch": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden kth subtract(prompt#1, prompt#0)",
+    "confirmed-hidden kth subtract(step:kth.in0#0, step:kth.in1#0)"
+   ]
+  },
+  "apsysw": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden solve divide(step:cramer.out#0, step:det.out#0)"
+   ]
+  },
+  "aqgst": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared unitary divide(step:unitary.in0, step:unitary.in1)"
+   ]
+  },
+  "aqking": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden halve divide(step:add.out#0, step:halve.in0#0)",
+    "invalid-declared add add(step:add.in0, step:add.in1)"
+   ]
+  },
+  "aqshare": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared return divide(step:return.in0, step:return.in1)"
+   ]
+  },
+  "aqsym": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden combine add(prompt#1, prompt#3)",
+    "confirmed-hidden combine add(prompt#4, step:transpose.out#4)",
+    "confirmed-hidden combine add(prompt#5, prompt#7)",
+    "confirmed-hidden combine subtract(step:transpose.out#2, step:transpose.out#6)"
+   ]
+  },
+  "archain": {
+   "verdict": "no-arithmetic",
+   "defects": [
+    "invalid-declared chain multiply(step:chain.in0, step:chain.in1)"
+   ]
+  },
+  "arcircle": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden divide divide(prompt#2, step:divide.in0#0)",
+    "confirmed-hidden divide divide(prompt#3, step:divide.in0#0)",
+    "confirmed-hidden divide divide(prompt#4, step:divide.in0#0)",
+    "confirmed-hidden radius subtract(step:radius.in0#0, step:radius.in1#0)"
+   ]
+  },
+  "arerror": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared pct divide(step:pct.in0, step:pct.in1)"
+   ]
+  },
+  "arlinapp": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden estimate subtract(prompt#1, prompt#0)"
+   ]
+  },
+  "arlinde": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden constant subtract(step:constant.in0#0, step:integrate.out#0)",
+    "confirmed-hidden integrate subtract(prompt#2, step:integrate.in0#0)"
+   ]
+  },
+  "arlindx": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden integrate subtract(prompt#3, step:integrate.in0#0)"
+   ]
+  },
+  "arlogdiff": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden diff multiply(step:diff.in0#0, step:diff.in1#0)"
+   ]
+  },
+  "armix": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden constant subtract(step:constant.in0#0, step:solve.out#0)",
+    "confirmed-hidden model divide(step:model.in2#0, step:model.in0#0)",
+    "confirmed-hidden model multiply(step:model.in0#0, step:model.in1#0)",
+    "confirmed-hidden solve multiply(step:model.out#0, step:solve.in0#0)"
+   ]
+  },
+  "arparaeq": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden k multiply(step:a.out#0, step:k.in0#0)"
+   ]
+  },
+  "asangl": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden cos multiply(step:lengths.out#0, step:lengths.out#1)"
+   ]
+  },
+  "asbayes": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared joint multiply(step:joint.in0, step:joint.in1)"
+   ]
+  },
+  "asbinmv": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden mean multiply(step:mean.in0#0, step:mean.in1#0.n)",
+    "confirmed-hidden variance multiply(step:mean.out#0.n, step:variance.in2#0.n)",
+    "confirmed-hidden variance multiply(step:variance.in1#0.d, step:variance.in1#0.d)"
+   ]
+  },
+  "ascinv": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden imag add(step:imag.in0#0, step:imag.in1#0)",
+    "confirmed-hidden imag subtract(step:imag.in0#0, step:imag.in1#0)",
+    "confirmed-hidden real add(step:real.in0#0, step:real.in1#0)",
+    "confirmed-hidden real subtract(step:real.in0#0, step:real.in1#0)"
+   ]
+  },
+  "ascop": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden expand add(step:expand.in1#0, step:expand.in2#0)",
+    "confirmed-hidden i-squared subtract(step:expand.out#0, step:expand.out#2)",
+    "confirmed-hidden split divide(step:conjugate.out#0, step:split.in0#0)"
+   ]
+  },
+  "ascpow": {
+   "verdict": "no-arithmetic",
+   "defects": [
+    "invalid-declared remainder divide(step:remainder.in0, step:remainder.in1)"
+   ]
+  },
+  "asdcos": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden ratios subtract(prompt#3, prompt#0)",
+    "confirmed-hidden ratios subtract(prompt#4, prompt#1)",
+    "confirmed-hidden ratios subtract(prompt#5, prompt#2)"
+   ]
+  },
+  "asdist3": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden differences subtract(prompt#3, prompt#0)",
+    "confirmed-hidden differences subtract(prompt#4, prompt#1)",
+    "confirmed-hidden differences subtract(prompt#5, prompt#2)"
+   ]
+  },
+  "aslang": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden tan subtract(step:slopes.out#0, step:slopes.out#1)"
+   ]
+  },
+  "aslineq": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden form subtract(prompt#2, prompt#0)"
+   ]
+  },
+  "aslocpar": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden divide divide(step:cancel.out#2, step:cancel.out#0)"
+   ]
+  },
+  "aslocus": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden divide divide(step:expand.out#2, step:divide.in0#0)",
+    "confirmed-hidden divide divide(step:expand.out#3, step:divide.in0#0)",
+    "confirmed-hidden square multiply(prompt#2, prompt#2)"
+   ]
+  },
+  "aspairang": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden tan add(prompt#0, step:coefficients.in2#0)"
+   ]
+  },
+  "asparld": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden match divide(prompt#4, prompt#0)"
+   ]
+  },
+  "aspolm": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden modulus multiply(step:modulus.in0#0, step:modulus.in1#0)"
+   ]
+  },
+  "astan": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden equation divide(prompt#2, prompt#1)"
+   ]
+  },
+  "atarc": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared area multiply(step:area.in0, step:area.in1)"
+   ]
+  },
+  "atcosr": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden rule multiply(prompt#0, prompt#0)",
+    "confirmed-hidden rule multiply(prompt#1, prompt#1)",
+    "confirmed-hidden rule multiply(prompt#2, prompt#2)"
+   ]
+  },
+  "atcv": {
+   "verdict": "no-arithmetic",
+   "defects": [
+    "invalid-declared cv# divide(step:cv#.in0, step:cv#.in1)"
+   ]
+  },
+  "atdc": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden ratios subtract(prompt#3, prompt#0)",
+    "confirmed-hidden ratios subtract(prompt#5, prompt#2)"
+   ]
+  },
+  "atgen": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden answer multiply(step:general.in1#0, step:principal.out#0)"
+   ]
+  },
+  "atindt": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden compare multiply(prompt#3, step:count.out#0)",
+    "confirmed-hidden count divide(prompt#5, prompt#4)"
+   ]
+  },
+  "atrvvar": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared var subtract(step:var.in0, step:var.in1)"
+   ]
+  },
+  "atvar": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared var subtract(step:var.in0, step:var.in1)"
+   ]
+  },
+  "atvarea": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden sides subtract(prompt#3, prompt#0)",
+    "confirmed-hidden sides subtract(prompt#4, prompt#1)",
+    "confirmed-hidden sides subtract(prompt#5, prompt#2)"
+   ]
+  },
+  "au3ex": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden formula subtract(prompt#6, prompt#7)"
+   ]
+  },
+  "auapis": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden diffs subtract(prompt#1, prompt#0)",
+    "confirmed-hidden diffs subtract(prompt#2, prompt#1)",
+    "confirmed-hidden diffs subtract(prompt#3, prompt#2)",
+    "confirmed-hidden diffs subtract(prompt#4, prompt#3)"
+   ]
+  },
+  "auapk": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden set subtract(prompt#3, prompt#0)",
+    "reversed-dependency set later(step:set.in0#6)"
+   ]
+  },
+  "auapln": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden intercept subtract(figure.points[0][1], step:slope.out#0)"
+   ]
+  },
+  "auaps": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden last subtract(prompt#2, prompt#1)"
+   ]
+  },
+  "aubin": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden cells multiply(figure.rows[1][0]#0, prompt#0)",
+    "confirmed-hidden cells multiply(prompt#0, prompt#1)",
+    "confirmed-hidden coef multiply(figure.rows[0][0]#0, prompt#1)",
+    "confirmed-hidden collect add(figure.rows[1][0]#0, step:cells.in0#2)",
+    "confirmed-hidden collect add(step:cells.out#1, step:cells.out#2)"
+   ]
+  },
+  "audel": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden apply multiply(prompt#0, prompt#1)"
+   ]
+  },
+  "audinv": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden simplify multiply(prompt#0, prompt#1)",
+    "confirmed-hidden simplify multiply(prompt#1, prompt#1)"
+   ]
+  },
+  "audk": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden det subtract(prompt#1, prompt#3)"
+   ]
+  },
+  "audquo": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden apply multiply(prompt#0, prompt#2)"
+   ]
+  },
+  "audt3": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden product multiply(step:each.out#0, step:each.out#1)"
+   ]
+  },
+  "aulwp": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden divide divide(step:subtract.out#0, step:subtract.in0#1)"
+   ]
+  },
+  "auprq": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden split divide(prompt#1, prompt#2)"
+   ]
+  },
+  "auqcs": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden adjust multiply(step:half-b.out#0, step:half-b.out#0)"
+   ]
+  },
+  "auqwp": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden form multiply(prompt#0, prompt#1)",
+    "confirmed-hidden form multiply(prompt#1, prompt#2)"
+   ]
+  },
+  "auspd": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden times multiply(prompt#1, step:standard.out#0)"
+   ]
+  },
+  "avdiv": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared long divide(step:long.in0, step:long.in1)"
+   ]
+  },
+  "avfas": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared common multiply(step:common.in0, step:common.in1)"
+   ]
+  },
+  "avlat": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden carry multiply(prompt#0, prompt#1)"
+   ]
+  },
+  "avmarked": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared mp divide(step:mp.in0, step:mp.in1)",
+    "invalid-declared percent divide(step:percent.in0, step:percent.in1)"
+   ]
+  },
+  "avmiss": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden balance subtract(prompt#5, step:balance.in0#0)",
+    "confirmed-hidden devs subtract(prompt#1, prompt#0)",
+    "confirmed-hidden devs subtract(prompt#2, prompt#0)",
+    "confirmed-hidden devs subtract(prompt#3, prompt#0)"
+   ]
+  },
+  "avpctof": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared part multiply(step:part.in0, step:part.in1)"
+   ]
+  },
+  "avrem": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared count divide(step:count.in0, step:count.in1)",
+    "invalid-declared next add(step:next.in0, step:next.in1)",
+    "invalid-declared reduce divide(step:reduce.in0, step:reduce.in1)"
+   ]
+  },
+  "awcen": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden part divide(step:part.in0#0, step:part.in1#0)"
+   ]
+  },
+  "dprod": {
+   "verdict": "hidden",
+   "defects": [
+    "confirmed-hidden product multiply(prompt#1, step:product.in0#0)"
+   ]
+  },
+  "faddu": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared common multiply(step:common.in0, step:common.in1)"
+   ]
+  },
+  "hcf": {
+   "verdict": "no-arithmetic",
+   "defects": [
+    "invalid-declared div# divide(step:div#.in0, step:div#.in1)"
+   ]
+  },
+  "ldiv": {
+   "verdict": "exposed",
+   "defects": [
+    "reversed-dependency tens later(step:tens.in0#0)"
+   ]
+  },
+  "pint": {
+   "verdict": "partly-hidden",
+   "defects": [
+    "confirmed-hidden antiderivative divide(step:antiderivative.in0#0, step:antiderivative.in1#0)",
+    "invalid-declared difference subtract(step:difference.in0, step:difference.in1)"
+   ]
+  },
+  "pow": {
+   "verdict": "exposed",
+   "defects": [
+    "invalid-declared power multiply(step:power.in0, step:power.in1)"
+   ]
+  },
+  "subst": {
+   "verdict": "no-arithmetic",
+   "defects": [
+    "invalid-declared difference subtract(step:difference.in0, step:difference.in1)"
+   ]
+  },
+  "surd": {
+   "verdict": "exposed",
+   "defects": [
+    "reversed-dependency op-square later(step:op-square.in0#0)",
+    "reversed-dependency op-square later(step:op-square.in1#0)",
+    "reversed-dependency split later(step:split.in1#0)",
+    "reversed-dependency split later(step:split.in2#0)"
+   ]
+  }
+ }
+}
