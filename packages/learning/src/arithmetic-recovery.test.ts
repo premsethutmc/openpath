@@ -222,12 +222,22 @@ describe("grouped statistics: the third sign key of Σfd", () => {
     expect(rows.slice(back + 1).filter((r) => r.qid).map((r) => [r.qid, r.right])).toEqual([["gen:angstep:0,5,2,131", true], ["gen:angmedian:0,1,174:mc", true]]);
     expect(end.phase).toBe("solved_after_help");
   });
-  test("known weakness, recorded so it cannot grow: unrelated skills are checked between the lesson and the return", () => {
+  test("return-after-repair@1: after the lesson, only integer addition is asked, then the problem comes straight back", () => {
     const lesson = rows.findIndex((r) => r.prompt.startsWith("LESSON")), back = rows.findIndex((r) => r.phase === "return");
     const between = rows.slice(lesson + 1, back).filter((r) => r.qid);
-    // after the lesson the learner answers 11 more questions, 8 of them on skills that have nothing to do with the slip
-    expect(between.length).toBeLessThanOrEqual(11);
-    expect(between.filter((r) => r.active !== IA && target(r.qid!) !== IA).length).toBeLessThanOrEqual(8);
+    // Reasoned from the rules, not read off a run. One lesson cycle is one helped practice question and one check alone
+    // (the module policy: guidedItems 1, reassessItems 1); the check is 40 − (−11), another sign case, so the problem's own
+    // step (negative + positive) is still last seen wrong and is asked once more alone (step-check@1). 1 + 1 + 1 = 3, all on
+    // integer addition; nothing on any other skill. (Before this rule: 11 questions, 8 of them on unrelated skills.)
+    expect(between.length).toBe(3);
+    expect(between.filter((r) => r.active !== IA && target(r.qid!) !== IA)).toEqual([]);
+    expect(between.map((r) => r.phase)).toEqual(["guided", "check", "investigate"]);
+    // the last one before the return is the slip's own operation, alone and right: (−5) + 34 = 29, negative + positive
+    const last = between.at(-1)!;
+    expect<unknown[]>([calc(last.qid!.replace(/:mc$/, "")), keyOf(last.qid!), last.right, independent(last)]).toEqual([{ op: "add", a: -5, b: 34 }, "IA:add:-+", true, true]);
+    expect(independent(between[0])).toBe(false); // the helped practice does not count as alone
+    // every row from the lesson to the return is the next one: nothing sits between them
+    expect(rows[back - 1]).toBe(last);
   });
 });
 
@@ -256,6 +266,24 @@ describe("fraction-dependent geometry", () => {
     expect([rows[back].qid, rows[back].response, rows[back].right, rows[back].activity]).toEqual([Q, "(3.5, 2)", true, "original"]);
     expect(rows.slice(back + 1).filter((r) => r.qid).every((r) => r.right && r.qid !== Q)).toBe(true);
     expect(end.phase).toBe("solved_after_help");
+  });
+  test("return-after-repair@1: between the decimal lesson and the return every question is on decimals, the last one the division itself", () => {
+    const lesson = rows.findIndex((r) => r.prompt.startsWith("LESSON")), back = rows.findIndex((r) => r.phase === "return");
+    const between = rows.slice(lesson + 1, back).filter((r) => r.qid);
+    // nothing on any other skill (before this rule: 18 questions on Pythagoras, triangles, integers, area… came first)
+    expect(between.filter((r) => r.active !== DP && target(r.qid!) !== DP)).toEqual([]);
+    // The lesson cycle (1 helped practice, 1 check alone), then the skill's own questions alone until it counts as shown
+    // (it was not shown before, unlike integer addition above), then the problem's own step once more alone. How many
+    // questions "until shown" takes is the evidence rule's business, not this rule's, so it is bounded, not pinned:
+    // at least 1 + 1 + 1, and fewer than the 18 unrelated ones that used to follow.
+    expect(between.length).toBeGreaterThanOrEqual(3);
+    expect(between.length).toBeLessThan(18);
+    expect(between.slice(0, 2).map((r) => r.phase)).toEqual(["guided", "check"]);
+    // the last one before the return: a division that does not come out whole, alone and right (the slip would floor it)
+    const last = rows[back - 1];
+    expect([last.phase, keyOf(last.qid!), last.right, independent(last)]).toEqual(["investigate", "DP:divide", true, true]);
+    const c = calc(last.qid!);
+    expect<unknown[]>([c.op, Number.isInteger(c.a / c.b), Number(last.response)]).toEqual(["divide", false, c.a / c.b]);
   });
 
   // Recoverable since exposed@3 (it was "not reachable": the addition was one text step, "539/6" + "385/6" → "154").
