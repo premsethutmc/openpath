@@ -36,7 +36,7 @@ import { connectedSkill, connectionConfig } from "./skill-connections";
 import { classifyQuestionWith } from "./subskill-projection";
 import { keyboardOffered, writtenTask } from "./written";
 import { stepsHelp } from "./step-help";
-import { keysOf, STEP_CHECK, stepCheck, stepCheckContext, type StepCheckDeps, promptStep } from "./step-check";
+import { keysOf, opKey, STEP_CHECK, stepCheck, stepCheckContext, type StepCheckDeps, promptStep } from "./step-check";
 import { blocksTransfer, heldByTeaching, presentedProblems, unitOfQuestion, unitOfStrategy, unitStates, type SkillUnit, type UnitState } from "./skill-units";
 
 /** The shared planner's draft policy with this engine's block size (one guided question, one fresh check, no contrast). */
@@ -1252,7 +1252,10 @@ function provingStep(originalQid: string, records: LearnerRecords, after: string
   const otherKind = pools.filter((id) => familyOf(id) !== fam && question(id).competency === competency);
   // step-check@1: a proof uses the exact steps the problem needed from other skills (7 × 8 inside 126 ÷ 7) where one can
   const deps = stepDeps(records);
-  const need = keysOf(base, deps);
+  // (exact-ops@1: not the shape of the problem's own calculation, a 3-digit ÷ 1-digit division: every question of the skill has one)
+  const ownT = deps.targetOf(base);
+  const ownShape = new Set(deps.stepsOf(base).filter((s) => (s.uses ?? deps.target(s.competency)) === ownT).map((s) => opKey({ ...s, competency: ownT })).filter((k): k is string => !!k && !/^(?:MT|IM|IA|OO):/.test(k)));
+  const need = new Set([...keysOf(base, deps)].filter((k) => !ownShape.has(k)));
   const shares = (id: string) => [...keysOf(id, deps)].some((k) => need.has(k));
   const pick = (ids: string[]) => ids.find((id) => shares(id) && fresh(id)) ?? ids.find(fresh);
   if (!sameDone) {
@@ -1265,7 +1268,7 @@ function provingStep(originalQid: string, records: LearnerRecords, after: string
 
 /** step-check@1: the questions of a support skill a step check may ask (its own lists, then its pools), once per skill. */
 const stepCandidates = new Map<string, string[]>();
-function stepDeps(records: LearnerRecords): StepCheckDeps {
+export function stepDeps(records: LearnerRecords): StepCheckDeps {
   const stepsOf = questionSteps;
   const target = (c: string) => (graph.byId.has(c) ? graph.evidenceTarget(c) : c);
   const candidates = (support: string) => {

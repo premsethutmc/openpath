@@ -1478,10 +1478,18 @@ function build(def: Def, p: number[], form: Problem["form"] = "typed"): Problem 
   const q = buildRaw(def, p, form);
   return { ...q, prompt: prose(q.prompt), bugs: q.bugs.map((b) => ({ ...b, says: prose(b.says) })), ...(def.expanded && q.form !== "mc" ? { expanded: true as const } : {}) };
 }
+/** exact-ops@1: the skill is first taught in an earlier class than the competency (so a step may be said to "use" it) */
+const earlierCache = new Map<string, boolean>();
+function taughtEarlier(skill: string, competency: string): boolean {
+  const k = `${skill}|${competency}`;
+  let v = earlierCache.get(k);
+  if (v === undefined) { const a = firstClassOf(skill), b = firstClassOf(competency); v = a !== null && b !== null && a < b; earlierCache.set(k, v); }
+  return v;
+}
 function buildRaw(def: Def, p: number[], form: Problem["form"] = "typed"): Problem {
   const solved = def.solve(p);
   // operation-tags@1 (step-check.ts): an arithmetic step carries the competency of the operation it really performs
-  const steps = operationTagged(solved.steps, def.competency), answer = solved.answer;
+  const steps = operationTagged(solved.steps, def.competency, (skill) => taughtEarlier(skill, def.competency)), answer = solved.answer;
   if (!def.validate(p, answer)) throw new Error(`families@1: ${def.id}(${p}) failed its independent check`);
   const raw = def.bugs(p);
   // an explanation that predicts the right answer here cannot be seen on this problem: drop those predictions
