@@ -1,5 +1,5 @@
 /**
- * hidden-arithmetic@2: the regression suite of the detector and of the three corrected generators (pct, cdist, disc).
+ * arithmetic-check@1: the regression suite of the independent arithmetic check and of the three corrected generators (pct, cdist, disc).
  *
  * Independence. Nothing expected here is computed by what is tested:
  *   - detector fixtures (D01–D15) are hand-written questions (literal prompts, steps and answers) read with a literal
@@ -10,16 +10,16 @@
  * Mutations. Six deliberately defective generators (wrong sign, wrong divisor, hidden square, reversed dependency, wrong
  * grade override, omitted declaration) are run through the SAME checks the real generators pass; each must make its
  * check fail. A check that a mutant cannot fail is not a check.
- * Ratchet. The whole registry against content/learning/hidden-arithmetic-baseline.v2.json: no new defect anywhere,
+ * Ratchet. The whole registry against content/learning/arithmetic-check-baseline.v1.json: no new defect anywhere,
  * including in a family that is already listed.
  */
 import test from "node:test";
 import assert from "node:assert/strict";
-import baseline from "../../../content/learning/hidden-arithmetic-baseline.v2.json";
+import baseline from "../../../content/learning/arithmetic-check-baseline.v1.json";
 import { FAMILIES } from "../../../packages/learning/src/families";
 import { operationTagged } from "../../../packages/learning/src/step-check";
 import type { Def, Step } from "../../../packages/learning/src/family-kit";
-import { auditAll, auditDef, auditFamily, baselineOf, compare, defectKeys, figureNumbers, judge, placedGrade, readNumbers, VERSION, type Baseline, type Cls, type FamilyReport, type RecoveryView, type Sample } from "../../../packages/learning/src/hidden-arithmetic";
+import { auditAll, auditDef, auditFamily, baselineOf, compare, defectKeys, figureNumbers, judge, placedGrade, readNumbers, VERSION, type Baseline, type Cls, type FamilyReport, type RecoveryView, type Sample } from "../../../packages/learning/src/arithmetic-check";
 
 const IA = "MATH.number.integer-add", IM = "MATH.number.integer-multiply", MT = "MATH.number.multiplication-tables", MMUL = "MATH.number.multi-multiplication", LDIV = "MATH.number.long-division";
 const OWN = "MATH.test.own-skill";
@@ -408,7 +408,7 @@ test("mutations: each defect is reported as what it is", () => {
 const BASE = baseline as unknown as Baseline;
 let ALL: FamilyReport[] | null = null;
 const all = () => (ALL ??= auditAll());
-const RERUN = "cd frontend && node --import tsx ../packages/learning/scripts/hidden-arithmetic.ts";
+const RERUN = "cd frontend && node --import tsx ../packages/learning/scripts/arithmetic-check.ts";
 
 test("ratchet: no family has a defect the baseline does not record, and the baseline is current", { timeout: 600_000 }, () => {
   assert.equal(BASE.version, VERSION);
@@ -416,7 +416,7 @@ test("ratchet: no family has a defect the baseline does not record, and the base
   assert.equal(rs.length, FAMILIES.size);
   const { worse, stale } = compare(BASE, rs);
   assert.deepEqual(worse, [], `${VERSION}: new defects. A hidden operation becomes a step of its own (two numbers in, one out, tagged as the arithmetic it is); a declared step must equal its operation; a step may only use numbers produced before it:\n${worse.join("\n")}`);
-  assert.deepEqual(stale, [], `${VERSION}: these recorded defects are gone. Lower the baseline: \`${RERUN}\`, and commit content/learning/hidden-arithmetic-baseline.v2.json, hidden-arithmetic-audit.v2.json and docs/audits/HIDDEN_ARITHMETIC.md:\n${stale.join("\n")}`);
+  assert.deepEqual(stale, [], `${VERSION}: these recorded defects are gone. Lower the baseline: \`${RERUN}\`, and commit content/learning/arithmetic-check-baseline.v1.json, arithmetic-check-branches.v1.json and docs/audits/ARITHMETIC_CHECK.md:\n${stale.join("\n")}`);
   assert.deepEqual(baselineOf(rs).counts, BASE.counts);
 });
 

@@ -98,16 +98,20 @@ describe("the pipeline, link by link", () => {
     expect(fact.level).toBe(0);
     expect(fact.stops).toBe("filed under algebra.matrices, not number.multiplication-tables");
   });
-  test("the discriminant: 4 × (−20) and 16 − (−80) are recoverable; (−4)² is not even a step", () => {
+  test("the discriminant: (−4) × (−4), 4 × (−20) and 16 − (−80) are all recoverable", () => {
     const q = "gen:disc:-4,-20";
-    expect(stagesOf(q, "four-q", specOf("multiply", 4, -20), 10)).toMatchObject({ level: 3, productionKey: "IM:multiply:1", askedFirst: true });
+    // in step order the square comes first, so on integer multiplication the step check asks "two negative factors" before
+    // "one negative factor"; both are within its key limit and both are followed to the end
+    expect(stagesOf(q, "four-q", specOf("multiply", 4, -20), 10)).toMatchObject({ level: 3, productionKey: "IM:multiply:1", askedFirst: false });
     const d = stagesOf(q, "discriminant", specOf("subtract", 16, -80), 10);
     expect(d).toMatchObject({ level: 3, filedUnder: IA, productionKey: "IA:subtract:+-" });
     const n = numbersOf(d.question!.replace(/:mc$/, ""));
     expect([n.op, n.a > 0, n.b < 0]).toEqual(["−", true, true]); // a positive number minus a negative one
-    // square: evaluate(−4, 2) = 16 is not two numbers in and one out under ×
-    expect(step(q, "square")).toMatchObject({ op: "evaluate", inputs: [-4, 2], value: 16 });
-    expect(operationSkill(step(q, "square"))).toBeNull();
+    // square (corrected in PR #421; it was evaluate(−4, 2) = 16, not two numbers in and one out under ×): (−4) × (−4) = 16
+    // stays a step of exponents and uses integer multiplication with two negative factors
+    expect(step(q, "square")).toMatchObject({ op: "multiply", inputs: [-4, -4], value: 16, uses: "MATH.number.integer-multiply" });
+    expect(operationSkill(step(q, "square"))).toBe("MATH.number.integer-multiply");
+    expect(stagesOf(q, "square", specOf("multiply", -4, -4), 10)).toMatchObject({ level: 3, filedUnder: "MATH.number.integer-multiply", productionKey: "IM:multiply:2", askedFirst: true });
   });
   test("grouped statistics: the third sign key of Σfd is now reached (it was cut off after two)", () => {
     // gen:angstep:0,0,0,1, integer addition steps in order: 2.5 − 12.5 (positive + negative), (−60) + (−25) (negative + negative),

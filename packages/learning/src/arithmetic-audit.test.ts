@@ -385,17 +385,17 @@ describe("released families (controls named in the audit brief)", () => {
     expect(s.operations.filter((o) => o.state === "exposed").length).toBe(12);
     expect(auditFamily("apmmul").classification).toBe("exposed");
   });
-  test("disc: (−4)² is worked out of sight; 4 × (−20) and 16 − (−80) are steps", () => {
+  test("disc: (−4) × (−4), 4 × (−20) and 16 − (−80) are steps (b² was worked out of sight until PR #421)", () => {
     // x² − 4x − 20: b² = (−4)(−4) = 16 (two negative factors), 4ac = 4 × (−20) = −80, 16 − (−80) = 96
     const [s] = analyse([sample("gen:disc:-4,-20")]);
-    expect(s.operations.map((o) => [o.step, o.state, o.spec.key])).toEqual([["four-q", "exposed", "IM:multiply:1"], ["discriminant", "exposed", "IA:subtract:+-"], ["square", "hidden", "IM:multiply:2"]]);
+    expect(s.operations.map((o) => [o.step, o.state, o.spec.key])).toEqual([["square", "exposed", "IM:multiply:2"], ["four-q", "exposed", "IM:multiply:1"], ["discriminant", "exposed", "IA:subtract:+-"]]);
   });
-  test("cdist: the squares are hidden, and a step whose numbers do not make its value is not counted as exposed", () => {
-    // (−5, 3) to (−2, −1): across (−2) − (−5) = 3; up is written subtract(−1, 3) = 4, but (−1) − 3 = −4: not that operation.
-    // 3 × 3 = 9 and 4 × 4 = 16 are never steps.
+  test("cdist: the differences keep their sign and each square is a step (corrected in PR #421)", () => {
+    // (−5, 3) to (−2, −1): across (−2) − (−5) = 3; up (−1) − 3 = −4 (it was written as 4, which is not that subtraction);
+    // 3 × 3 = 9 and (−4) × (−4) = 16 are steps; 9 + 16 = 25.
     const [s] = analyse([sample("gen:cdist:-5,3,-2,-1")]);
-    expect(s.operations.filter((o) => o.state === "exposed").map((o) => [o.step, o.spec.key])).toEqual([["across", "IA:subtract:--"], ["squares", null]]);
-    expect(auditFamily("cdist").operations.filter((o) => o.state === "hidden").map((o) => o.sig)).toContain("squares·multiply·MT");
+    expect(s.operations.map((o) => [o.step, o.state, o.spec.key])).toEqual([["across", "exposed", "IA:subtract:--"], ["up", "exposed", "IA:add:--"], ["across-square", "exposed", "MT:3x3"], ["up-square", "exposed", "IM:multiply:2"], ["squares", "exposed", null]]);
+    expect(auditFamily("cdist").operations.filter((o) => o.state === "hidden")).toEqual([]);
   });
   test("ahzk: k = a × (product of zeros) is one verified hidden signed product", () => {
     // gen:ahzk:1,2,-5,1: 2x² + x + k, product −5: k = 2 × (−5) = −10

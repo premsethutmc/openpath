@@ -10,7 +10,7 @@ import { questionSupports } from "./intervention.ts";
 import { learnerState, make } from "./session.ts";
 import { boardFor } from "./curricula.ts";
 import type { LearningRecord } from "./records.ts";
-import { auditFamily, hides } from "./hidden-arithmetic.ts";
+import { auditFamily } from "./hidden-arithmetic.ts";
 
 const IM = "MATH.number.integer-multiply";
 const IA = "MATH.number.integer-add";
@@ -198,10 +198,7 @@ describe("multi-digit products, fraction products and divisions are their own st
   });
 
   test("the families listed no longer hide arithmetic (aqogive keeps reading its picture's numbers)", () => {
-    for (const f of ["aicylv", "aifdiv", "aifword", "aihollow", "airatio", "airhomb", "airing", "aisector", "aisplit", "aiwdiv", "akfmean", "akodd", "aksqb", "aksqe", "akthink", "agediv", "agfta", "agpfrac", "agtree", "auapc", "auqsplit", "ausec", "avfmed", "avpmiss", "aqgst", "aqrd"])
-      expect([f, hides(auditFamily(f))]).toEqual([f, false]);
-    // hidden-arithmetic@2 confirms one hidden step in each of these (in the baseline; they must not gain another)
-    const still: Record<string, string[]> = { aiwiper: ["leaf"], auapk: ["set"], auqcs: ["adjust"] };
-    for (const [f, steps] of Object.entries(still)) expect([f, auditFamily(f).hiddenSteps]).toEqual([f, steps]);
+    for (const f of ["aicylv", "aifdiv", "aifword", "aihollow", "airatio", "airhomb", "airing", "aisector", "aisplit", "aiwdiv", "aiwiper", "akfmean", "akodd", "aksqb", "aksqe", "akthink", "agediv", "agfta", "agpfrac", "agtree", "auapc", "auapk", "auqcs", "auqsplit", "ausec", "avfmed", "avpmiss", "aqgst", "aqrd"])
+      expect([f, auditFamily(f).verdict]).toEqual([f, "exposed"]);
   }, 60_000);
 });

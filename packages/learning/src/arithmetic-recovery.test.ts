@@ -163,7 +163,9 @@ describe("quadratic discriminant: subtracting a negative", () => {
     expect(back).toBe(9);
     expect([rows[back].qid, rows[back].response, rows[back].right, rows[back].activity, rows[back].hints]).toEqual([Q, "2", true, "original", 0]);
     const proof = rows.slice(back + 1).filter((r) => r.qid);
-    expect(proof.map((r) => [r.qid, r.right])).toEqual([["gen:disc:10,-19", true], ["gen:aodk:0,4,16", true]]);
+    // the second proof question was gen:aodk:0,4,16 until disc showed b² as a step ((−4) × (−4), PR #421); it is another
+    // discriminant question, as the next line requires
+    expect(proof.map((r) => [r.qid, r.right])).toEqual([["gen:disc:10,-19", true], ["gen:aodkr:2,1,-1:mc", true]]);
     expect(proof.every((r) => target(r.qid!) === QD)).toBe(true);
     expect(end.phase).toBe("solved_after_help");
   });

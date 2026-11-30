@@ -1,5 +1,5 @@
 {
- "version": "hidden-arithmetic@2",
+ "version": "arithmetic-check@1",
  "counts": {
   "exposed": 428,
   "partly-hidden": 52,

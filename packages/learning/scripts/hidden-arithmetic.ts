@@ -1,19 +1,18 @@
 /**
- * hidden-arithmetic@2: writes the ratchet baseline (content/learning/hidden-arithmetic-baseline.v2.json), the branch-level
- * audit (content/learning/hidden-arithmetic-audit.v2.json) and the report (docs/audits/HIDDEN_ARITHMETIC.md).
- * Run from frontend/: node --import tsx ../packages/learning/scripts/hidden-arithmetic.ts
- * Rerun it after a family is fixed (the ratchet test asks for this when a recorded defect is gone).
- * content/learning/hidden-arithmetic-flags.at1.json is the last list hidden-arithmetic@1 wrote (PR #417, 43569c5). It is
- * kept, read-only, so the report can say what each @1 flag became.
+ * hidden-arithmetic@1: writes the ratchet baseline (content/learning/hidden-arithmetic-baseline.v1.json) and the work list
+ * (docs/audits/HIDDEN_ARITHMETIC.md). Run from frontend/: node --import tsx ../packages/learning/scripts/hidden-arithmetic.ts
+ * Rerun it after a family is fixed (the ratchet test asks for this when a listed family no longer hides arithmetic).
  */
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { auditAll, baselineOf, hides, MIN_BRANCH, SAMPLES, VERSION, type Cls, type FamilyReport, type Row } from "../src/hidden-arithmetic";
+import { auditAll, baselineOf, hides, type FamilyReport } from "../src/hidden-arithmetic";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "../../..");
 const src = join(here, "../src");
+
+// the file a family is written in (its `id: "…"`)
 const fileOf = new Map<string, string>();
 for (const f of ["families.ts", ...readdirSync(join(src, "fam")).filter((x) => x.endsWith(".ts")).map((x) => `fam/${x}`)])
   for (const m of readFileSync(join(src, f), "utf8").matchAll(/\bid: "([a-z0-9]+)"/g)) if (!fileOf.has(m[1])) fileOf.set(m[1], f);
@@ -21,131 +20,66 @@ for (const f of ["families.ts", ...readdirSync(join(src, "fam")).filter((x) => x
 const t0 = Date.now();
 const rs = auditAll();
 const base = baselineOf(rs);
-writeFileSync(join(root, "content/learning/hidden-arithmetic-baseline.v2.json"), JSON.stringify(base, null, 1) + "\n");
+writeFileSync(join(root, "content/learning/hidden-arithmetic-baseline.v1.json"), JSON.stringify(base, null, 2) + "\n");
 
-// ---- the branch-level audit: every row that is not plainly fine, and how many plainly fine ones stand beside it
-const FINE: Cls[] = ["own", "checkable"];
-const audit = {
-  version: VERSION, samples: SAMPLES, minBranch: MIN_BRANCH,
-  families: Object.fromEntries(rs.filter((r) => r.branches.some((b) => !b.sufficient || b.unexplained || b.rows.some((x) => !FINE.includes(x.cls))) || r.contradictions.length || r.verdict === "unknown").sort((a, b) => a.id.localeCompare(b.id)).map((r) => [r.id, {
-    competency: r.competency, grade: r.grade, verdict: r.verdict, ...(r.note ? { note: r.note } : {}), ...(r.contradictions.length ? { contradictions: r.contradictions } : {}),
-    branches: r.branches.map((b) => ({ branch: b.key, effectiveGrade: b.grade, questions: b.n, sufficient: b.sufficient, fixture: b.fixture, unexplained: b.unexplained, fine: b.rows.filter((x) => FINE.includes(x.cls)).length,
-      rows: b.rows.filter((x) => !FINE.includes(x.cls)).map((x) => ({ class: x.cls, step: x.step, target: x.target, operation: x.operation, construction: x.construction, operands: x.operands, expected: x.expected, ...(x.declared !== undefined ? { declared: x.declared } : {}), tag: x.tag, ...(x.skill ? { skill: x.skill } : {}), diagnostic: x.diagnostic, confidence: x.confidence, fixture: x.fixture, seen: x.seen, ...(x.note ? { note: x.note } : {}) })) })),
-  }])),
-};
-writeFileSync(join(root, "content/learning/hidden-arithmetic-audit.v2.json"), JSON.stringify(audit) + "\n");
-
-// ---- the report
 const band = (g: number | null) => (g === null ? "unplaced" : g <= 5 ? "Classes 1–5" : g <= 10 ? "Classes 6–10" : "Classes 11–12");
 const bands = ["Classes 6–10", "Classes 1–5", "Classes 11–12", "unplaced"];
 const order = (g: number | null) => (g === null ? 99 : g >= 6 && g <= 10 ? g : g < 6 ? 20 + g : 40 + g);
+const work = rs.filter(hides).sort((a, b) => order(a.grade) - order(b.grade) || Number(b.signedHidden) - Number(a.signedHidden) || a.id.localeCompare(b.id));
 const cell = (t: string) => t.replace(/\|/g, "\\|").replace(/\n/g, " ");
-const short = (t: string, n = 150) => (t.length > n ? t.slice(0, n - 1) + "…" : t);
+const short = (t: string | null, n = 160) => (t ? (t.length > n ? t.slice(0, n - 1) + "…" : t) : "");
 const count = (xs: FamilyReport[], v: string) => xs.filter((r) => r.verdict === v).length;
-const rowsOf = (r: FamilyReport, ...c: Cls[]) => r.branches.flatMap((b) => b.rows.filter((x) => c.includes(x.cls)).map((x) => ({ ...x, branch: b })));
-const withRows = (...c: Cls[]) => rs.filter((r) => rowsOf(r, ...c).length).sort((a, b) => order(a.grade) - order(b.grade) || a.id.localeCompare(b.id));
-const sk = (t: string | null | undefined) => (t ? t.replace(/^MATH\.number\./, "") : "–");
-const fx = (x: Row) => `(${x.fixture.join(", ")})`;
-const at1 = JSON.parse(readFileSync(join(root, "content/learning/hidden-arithmetic-flags.at1.json"), "utf8")) as { counts: Record<string, number>; families: Record<string, { verdict: string }> };
-const by = new Map(rs.map((r) => [r.id, r]));
 
-const L: string[] = [
-  `# Hidden arithmetic in question families (${VERSION})`,
+const lines: string[] = [
+  "# Hidden arithmetic in question families (hidden-arithmetic@1)",
   "",
-  "Generated by `packages/learning/scripts/hidden-arithmetic.ts`; do not edit by hand. The rules are written at the top of",
-  "`packages/learning/src/hidden-arithmetic-core.ts`. The ratchet is `frontend/src/learning/hidden-arithmetic.test.ts` against",
-  "`content/learning/hidden-arithmetic-baseline.v2.json`; every row below is in `content/learning/hidden-arithmetic-audit.v2.json`",
-  "with its branch, class, parameter fixture, operands and where each came from, expected result, tag, diagnostic and confidence.",
+  "Generated by `packages/learning/scripts/hidden-arithmetic.ts`; do not edit by hand. The ratchet is",
+  "`packages/learning/src/hidden-arithmetic.test.ts` against `content/learning/hidden-arithmetic-baseline.v1.json`.",
   "",
   "## What this is",
   "",
-  "Recovery can check a calculation inside a question only when a step declares it as one operation of two numbers, the",
-  "value really is that operation, and the step names an arithmetic skill. This audit reads sampled questions of every",
-  `family (${SAMPLES} spread over its parameters, more for a rare kind of question) and sorts each operation it finds.`,
-  "Questions are grouped into branches (the kinds of step their working takes); a branch is judged on its own questions.",
+  "Recovery can check a calculation inside a question only when a step shows it as two numbers in and one number out",
+  "(multiply, divide, add, subtract). Then a sign slip in (−3) × 9 inside a matrix product, or a wrong 21 × 21 inside a",
+  "Pythagoras question, can be checked on its own with an integer or multiplication question. When a family works the",
+  "calculation out inside a bigger step (\"row 1 of A\" × \"columns of B\" → \"[−27, 3]\", 3x² → 6x), recovery cannot see it.",
   "",
-  "- **confirmed hidden**: a number no step declares, made by one operation recovery would check, by the same construction",
-  `  in every question of the branch (at least ${MIN_BRANCH}, on different numbers). The construction is one that makes the number;`,
-  "  where a step does several undeclared operations it need not be the one the method uses.",
-  "- **suspected**: an operation makes the number, without that evidence (too few questions, an observation step, not every question).",
-  "- **unsupported**: arithmetic recovery cannot act on: declared but naming no arithmetic skill, declared as three or more",
-  "  numbers at once, an operation recovery has no check for (a plain positive sum, decimals), or a skill it cannot reach.",
-  "- **invalid**: a step declares one operation of two numbers and its value is not that operation.",
-  "- **unknown**: not enough questions in a branch, or new numbers no single operation explains. Never counted as clean.",
+  "For each family, 8 questions are built (a fixed spread of its parameters). A number in a step, or in the answer, that the",
+  "question does not show and no visible calculation makes is *new*. A new number is *hidden arithmetic* when one",
+  "calculation recovery would check makes it from numbers already in play: a product or quotient that is signed or has",
+  "two digits or more, or a sum or difference with a negative number. A step counts when this happens in at least half",
+  "of the questions it appears in, so one coincidence of small numbers does not count. Counting, reading, square roots,",
+  "plain positive sums and small facts are not counted.",
   "",
-  "Family verdicts count confirmed hidden arithmetic only: **hidden** (confirmed hidden, nothing declared), **partly-hidden**",
-  "(both), **exposed** (declared arithmetic, nothing confirmed hidden), **no-arithmetic** (neither), **unknown** (could not be judged).",
+  "- **hidden**: arithmetic happens, none of it is visible to recovery.",
+  "- **partly-hidden**: some calculations are visible steps, others are hidden.",
+  "- **exposed**: every calculation found is a visible step.",
+  "- **no-arithmetic**: no calculation found (or the family declares `needs` with no arithmetic, question-needs@1).",
   "",
   "## Counts",
   "",
-  "The class is the lowest one a sampled question is placed in (level@1 / number-band@2), not where the skill starts.",
-  "",
-  "| Band | Families | hidden | partly-hidden | exposed | no-arithmetic | unknown | with a suspected step | with an invalid step |",
-  "| --- | --: | --: | --: | --: | --: | --: | --: | --: |",
+  "| Band | Families | hidden | partly-hidden | exposed | no-arithmetic | signed hidden |",
+  "| --- | --: | --: | --: | --: | --: | --: |",
 ];
-const line = (name: string, xs: FamilyReport[]) => `| ${name} | ${xs.length} | ${count(xs, "hidden")} | ${count(xs, "partly-hidden")} | ${count(xs, "exposed")} | ${count(xs, "no-arithmetic")} | ${count(xs, "unknown")} | ${xs.filter((r) => r.suspectedSteps.length).length} | ${xs.filter((r) => rowsOf(r, "invalid-declared").length).length} |`;
-for (const b of bands) { const xs = rs.filter((r) => band(r.grade) === b); if (xs.length) L.push(line(b, xs)); }
-L.push(line("All", rs), "");
-const classCount = (c: Cls) => `${rs.reduce((n, r) => n + rowsOf(r, c).length, 0)} rows in ${withRows(c).length} families`;
-L.push("| Class of operation | Found |", "| --- | --- |", ...(["confirmed-hidden", "suspected", "hidden-unsupported", "invalid-declared", "reversed-dependency", "exposed-untagged", "exposed-not-binary", "exposed-no-check", "tagged-unreachable", "checkable", "own"] as Cls[]).map((c) => `| ${c} | ${classCount(c)} |`), "");
-
-// ---- before / after
-L.push("## Before and after (hidden-arithmetic@1 at 43569c5 → @2)", "",
-  `@1 flagged ${Object.keys(at1.families).length} families (${at1.counts.hidden} hidden, ${at1.counts["partly-hidden"]} partly-hidden). @2 confirms hidden arithmetic in ${rs.filter(hides).length}.`,
-  "The two numbers are not a backlog going down: the rules changed, in both directions.", "");
-const was = (id: string) => at1.families[id]?.verdict ?? "not flagged";
-const trans = new Map<string, string[]>();
-for (const r of rs) { const k = `${at1.families[r.id] ? "flagged" : "not flagged"} → ${hides(r) ? "confirmed hidden" : r.verdict === "unknown" ? "unknown" : r.suspectedSteps.length ? "suspected only" : "not flagged"}`; trans.set(k, [...(trans.get(k) ?? []), r.id]); }
-L.push("| @1 → @2 | Families |", "| --- | --: |", ...[...trans].sort().map(([k, v]) => `| ${k} | ${v.length} |`), "");
-const why = (r: FamilyReport) => {
-  const un = rowsOf(r, "hidden-unsupported"), su = rowsOf(r, "suspected");
-  if (su.length) return `now suspected, not confirmed: ${short(`${su[0].step} ${fx(su[0])}: ${su[0].operation} (${su[0].note ?? ""})`, 120)}`;
-  if (un.length) return `the operation is one recovery has no check for: ${short(`${un[0].step} ${fx(un[0])}: ${un[0].operation}`, 110)}`;
-  if (r.branches.some((b) => b.unexplained)) return "the numbers are given, read, counted or restated; some new numbers are not explained by one operation";
-  return "the numbers are given by the question or its picture, read, counted, or restate a number in play";
-};
-const cleared = rs.filter((r) => at1.families[r.id] && !hides(r) && !r.suspectedSteps.length).sort((a, b) => a.id.localeCompare(b.id));
-L.push(`### False positives of @1 (${cleared.length}): flagged then, nothing found now`, "", "| Family | Class | @1 | @2 | Why |", "| --- | --: | --- | --- | --- |", ...cleared.map((r) => `| \`${r.id}\` | ${r.grade ?? "–"} | ${was(r.id)} | ${r.verdict} | ${cell(why(r))} |`), "");
-const down = rs.filter((r) => at1.families[r.id] && !hides(r) && r.suspectedSteps.length).sort((a, b) => a.id.localeCompare(b.id));
-L.push(`### Flagged by @1, suspected now (${down.length}): not confirmed, not cleared`, "", "| Family | Class | @1 | @2 | What is suspected, and what is missing |", "| --- | --: | --- | --- | --- |", ...down.map((r) => `| \`${r.id}\` | ${r.grade ?? "–"} | ${was(r.id)} | ${r.verdict} | ${cell(why(r))} |`), "");
-const fresh = rs.filter((r) => !at1.families[r.id] && hides(r)).sort((a, b) => order(a.grade) - order(b.grade) || a.id.localeCompare(b.id));
-L.push(`### Missed by @1 (${fresh.length}): confirmed now, not flagged then`, "", "| Family | Class | File | Example |", "| --- | --: | --- | --- |", ...fresh.map((r) => `| \`${r.id}\` | ${r.grade ?? "–"} | ${fileOf.get(r.id) ?? "?"} | ${cell(short(r.example ?? ""))} |`), "");
-
-// ---- the sections
-const table = (title: string, intro: string[], cls: Cls[], cols: string, f: (r: FamilyReport, x: Row & { branch: FamilyReport["branches"][number] }) => string) => {
-  const fams = withRows(...cls);
-  L.push(`## ${title} (${fams.reduce((n, r) => n + rowsOf(r, ...cls).length, 0)} rows, ${fams.length} families)`, "", ...intro, "", cols, cols.replace(/[^|]+/g, " --- "));
-  for (const r of fams) for (const x of rowsOf(r, ...cls)) L.push(f(r, x));
-  L.push("");
-};
-const common = (r: FamilyReport, x: Row & { branch: FamilyReport["branches"][number] }) => `| ${x.branch.grade ?? "–"} | \`${r.id}\` | ${fileOf.get(r.id) ?? "?"} | ${cell(short(x.branch.key, 70))} | ${cell(x.step)} | ${fx(x)} | ${cell(x.operation)}`;
-table("Confirmed hidden arithmetic", ["The work list. Operands are written with where they came from; the tag is what recovery would check once the operation is a step of its own."], ["confirmed-hidden"],
-  "| Class | Family | File | Branch | Step | Fixture | Operation | Operands from | Tag | Confidence | Seen |", (r, x) => `${common(r, x)} | ${cell(x.operands.map((o) => o.from).join(", "))} | ${sk(x.tag)} | ${x.confidence} | ${x.seen}/${x.branch.n} |`);
-table("Suspected arithmetic", ["Not confirmed; each row says what is missing."], ["suspected"],
-  "| Class | Family | File | Branch | Step | Fixture | Operation | Tag | Why not confirmed | Seen |", (r, x) => `${common(r, x)} | ${sk(x.tag)} | ${cell(x.note ?? "")} | ${x.seen}/${x.branch.n} |`);
-table("Invalid declared steps", ["A step that says it is one operation of two numbers, and is not. The expected value is computed here from the step's own inputs."], ["invalid-declared"],
-  "| Class | Family | File | Branch | Step | Fixture | The inputs give | The step declares | Seen |", (r, x) => `${common(r, x)} | ${x.declared} | ${x.seen}/${x.branch.n} |`);
-table("Steps that use a number before it is produced", ["A step is handed a number that only a later step produces."], ["reversed-dependency"],
-  "| Class | Family | File | Branch | Step | Fixture | Finding | Seen |", (r, x) => `${common(r, x)} | ${x.seen}/${x.branch.n} |`);
-table("Unsupported recovery operations: tagged, not reachable", ["The step names an arithmetic skill recovery cannot reach for a question placed in this class."], ["tagged-unreachable"],
-  "| Class | Family | File | Branch | Step | Fixture | Operation | Skill | Why |", (r, x) => `${common(r, x)} | ${sk(x.skill)} | ${cell(x.note ?? "")} |`);
-table("Unsupported recovery operations: declared, names no arithmetic skill", ["A correct two-number step recovery would tag, but the step carries only the family's own skill, so recovery never checks it."], ["exposed-untagged"],
-  "| Class | Family | File | Branch | Step | Fixture | Operation | Would be tagged | Seen |", (r, x) => `${common(r, x)} | ${sk(x.tag)} | ${x.seen}/${x.branch.n} |`);
-table("Unsupported recovery operations: hidden, no check exists", ["Undeclared operations recovery has no check for (plain positive sums and differences, decimals and fractions)."], ["hidden-unsupported"],
-  "| Class | Family | File | Branch | Step | Fixture | Operation | Confidence | Seen |", (r, x) => `${common(r, x)} | ${x.confidence} | ${x.seen}/${x.branch.n} |`);
-const tally = (c: Cls) => withRows(c).map((r) => `\`${r.id}\``).join(", ");
-L.push("## Unsupported recovery operations: declared, no check exists", "", `Declared and correct, an operation recovery has no check for: ${classCount("exposed-no-check")}. Three or more numbers in one step: ${classCount("exposed-not-binary")} (${tally("exposed-not-binary")}).`, "");
-const contra = rs.filter((r) => r.contradictions.length);
-L.push(`## Declared needs against observed arithmetic (${contra.length} families)`, "", ...(contra.length ? contra.flatMap((r) => r.contradictions.map((c) => `- \`${r.id}\`: ${c}`)) : ["No family's declared needs contradict what its sampled questions do."]), "");
-const unknown = rs.filter((r) => r.verdict === "unknown"), thin = rs.flatMap((r) => r.branches.filter((b) => !b.sufficient).map((b) => ({ r, b })));
-const unexplained = rs.map((r) => ({ r, n: r.branches.reduce((n, b) => n + b.unexplained, 0) })).filter((x) => x.n).sort((a, b) => b.n / b.r.samples - a.n / a.r.samples);
-L.push("## Unknown coverage", "",
-  `Families that could not be judged: ${unknown.length ? unknown.map((r) => `\`${r.id}\` (${r.note})`).join(", ") : "none"}.`, "",
-  `Branches with fewer than ${MIN_BRANCH} questions (${thin.length}); nothing in them is confirmed or called clean:`, "", "| Family | Class | Branch | Questions | Fixture |", "| --- | --: | --- | --: | --- |",
-  ...thin.map(({ r, b }) => `| \`${r.id}\` | ${b.grade ?? "–"} | ${cell(short(b.key, 90))} | ${b.n} | (${b.fixture.join(", ")}) |`), "",
-  `New numbers that no single operation explains, or that one explains only by an unrepeated coincidence (${unexplained.length} families). These are not classified:`,
-  "a square root, a count, a formula constant, or two or more undeclared operations in one step all land here.", "",
-  "| Family | Class | Verdict | Unexplained numbers per question |", "| --- | --: | --- | --: |",
-  ...unexplained.map(({ r, n }) => `| \`${r.id}\` | ${r.grade ?? "–"} | ${r.verdict} | ${(n / r.samples).toFixed(1)} |`), "");
-writeFileSync(join(root, "docs/audits/HIDDEN_ARITHMETIC.md"), L.join("\n"));
-console.log(`${VERSION}: ${rs.length} families in ${((Date.now() - t0) / 1000).toFixed(1)} s`, base.counts, `${Object.keys(base.families).length} in the baseline`);
+for (const b of bands) {
+  const xs = rs.filter((r) => band(r.grade) === b);
+  if (xs.length) lines.push(`| ${b} | ${xs.length} | ${count(xs, "hidden")} | ${count(xs, "partly-hidden")} | ${count(xs, "exposed")} | ${count(xs, "no-arithmetic")} | ${xs.filter((r) => hides(r) && r.signedHidden).length} |`);
+}
+lines.push(`| All | ${rs.length} | ${base.counts.hidden} | ${base.counts["partly-hidden"]} | ${base.counts.exposed} | ${base.counts["no-arithmetic"]} | ${rs.filter((r) => hides(r) && r.signedHidden).length} |`, "");
+const unsampled = rs.filter((r) => r.samples === 0);
+if (unsampled.length) lines.push(`Families that could not be sampled (counted as no-arithmetic): ${unsampled.map((r) => `\`${r.id}\``).join(", ")}.`, "");
+lines.push(
+  "## Work list",
+  "",
+  "Sorted by the class the skill starts in, Classes 6–10 first, then signed-number families first. **±** marks a family whose",
+  "hidden calculations need signed arithmetic (integer multiply / integer add): the sign slips recovery most needs to see.",
+  "The fix pattern is `matrixProductSteps` / `entryOps` in `packages/learning/src/family-kit.ts` (matrix-ops@1): emit each",
+  "product and sum as its own step, keep the method's own step after them.",
+  "",
+  "| Class | Family | Competency | File | Verdict | ± | Multi-digit | Hidden steps | Example |",
+  "| --: | --- | --- | --- | --- | :-: | :-: | --- | --- |",
+);
+for (const r of work)
+  lines.push(`| ${r.grade ?? "–"} | \`${r.id}\` | ${r.competency.replace(/^MATH\./, "")} | ${fileOf.get(r.id) ?? "?"} | ${r.verdict} | ${r.signedHidden ? "±" : ""} | ${r.multiDigit ? "yes" : ""} | ${cell(r.hiddenSteps.join(", "))} | ${cell(short(r.example))} |`);
+lines.push("");
+writeFileSync(join(root, "docs/audits/HIDDEN_ARITHMETIC.md"), lines.join("\n"));
+console.log(`hidden-arithmetic@1: ${rs.length} families in ${((Date.now() - t0) / 1000).toFixed(1)} s`, base.counts);

@@ -1,5 +1,10 @@
 /**
- * hidden-arithmetic@2 (core): which arithmetic a question family does, and what recovery can do about each operation.
+ * arithmetic-check@1 (core): which arithmetic a question family does, and what recovery can do about each operation.
+ *
+ * This is an independent check, written against the eleven detector requirements of the hidden-arithmetic@2 corrections
+ * brief from the state of main at 43569c5. The production audit is arithmetic-audit.ts (hidden-arithmetic@2, merged while
+ * this was written); it follows exposed calculations through the real recovery pipeline. This module shares no code with
+ * it. Where the two disagree, docs/audits/ARITHMETIC_CHECK.md lists the difference; neither is silently right.
  *
  * Recovery (step-check.ts, intervention.ts questionSupports) can check a calculation only when a step declares it: two
  * numbers in, one number out, op multiply / divide / add / subtract, the value really that operation of the inputs, AND
@@ -22,7 +27,7 @@
  *   hidden-unsupported  as confirmed-hidden, but the operation is one recovery has no check for
  *   suspected           not declared: an operation makes the number, without the evidence to confirm it
  *
- * What changed from @1 (each is a correctness rule, none is a tuning knob):
+ * The rules, against hidden-arithmetic@1 (each is a correctness rule, none is a tuning knob):
  *   signed, origin-aware   every number carries its sign, where it came from, and what it is. −27 and 27 are different
  *                          numbers. Only a minus written between two operands ("x − 27") leaves the sign open.
  *   causal                 a step is judged with what is in play BEFORE it: the prompt, the picture, earlier steps. Nothing a
@@ -51,7 +56,7 @@
 import { arithmeticTag, ARITHMETIC, opKey } from "./step-check";
 import type { Def, Step, Value } from "./family-kit";
 
-export const VERSION = "hidden-arithmetic@2";
+export const VERSION = "arithmetic-check@1";
 /** a picture with more numbers than this is a table to read from, not a set of operands */
 export const FIGURE_OPERANDS = 12;
 /** questions a branch needs before anything in it can be confirmed (or called clean) */
