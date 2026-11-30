@@ -197,7 +197,8 @@ function gapBelow(competency: string, records: LearnerRecords, evidence: ((id: s
   const wrong = [...records.attempts].reverse().filter((a) => !rightAnswer(a) && graph.evidenceTarget(question(a.questionId).competency) === own && (!walked || a.at < walked)).map((a) => a.questionId);
   for (const id of [...new Set(wrong)].slice(0, 3)) {
     const r = recovery(id, records, evidence, now, session);
-    if (r.phase === "support" || (r.phase === "teach" && r.active && graph.evidenceTarget(r.active) !== own)) return { original: id, reason: r.reason };
+    // return-after-repair@1: a skill below was taught and has come right since: the problem is owed its return, on the Recovery screen
+    if (r.phase === "support" || (r.phase === "return" && r.repaired) || (r.phase === "teach" && r.active && graph.evidenceTarget(r.active) !== own)) return { original: id, reason: r.reason };
   }
   return null;
 }
@@ -812,7 +813,8 @@ function moduleStep(competency: string, records: LearnerRecords, ev: SkillEviden
       // has a scoped skill unit that covers the wrong answer (its own teaching for that question kind), prefer the
       // module's own teaching path. The prerequisite bugs are correct (a carrying error rests on place value), but the
       // module's carrying-specific explanations should be tried before routing away. §16.5
-      const ownUnit = (r.phase === "support" || (r.phase === "teach" && r.active !== competency)) ? unitOfQuestion(m, wrong) : null;
+      // (return-after-repair@1: the same when recovery would only come back from a prerequisite that was repaired meanwhile)
+      const ownUnit = (r.phase === "support" || (r.phase === "return" && r.repaired) || (r.phase === "teach" && r.active !== competency)) ? unitOfQuestion(m, wrong) : null;
       if (r.phase === "investigate" || ((r.phase === "support" || r.phase === "teach" || (r.phase === "return" && again < 2)) && !ownUnit))
         return { ...base, phase: "recover", original: wrong, diagnosis: d, reason: r.reason };
       if (r.phase === "escalate") return { ...base, phase: "pause", diagnosis: d, reason: r.reason };
@@ -1173,6 +1175,8 @@ export interface RecoveryState {
   plan: ReturnType<typeof nextFromReasoning> | null;
   /** What was established, to pass to the module that teaches it. */
   established: Established | null;
+  /** return-after-repair@1: phase "return" because this support was taught and has come out right alone since */
+  repaired?: string;
   reason: string;
 }
 
@@ -1443,6 +1447,24 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   }
   // 2. not a supported problem, or the diagnosis is unsure: check supporting skills along the relations
   const walkList: RecoveryState["supports"] = diagPaused ? [{ id: diagPaused.competency, type: "uses", depth: 1, via: null, assessable: true }, ...supports.filter((x) => x.id !== diagPaused!.competency)] : supports;
+  // return-after-repair@1 (extends return-after-support@1; the walk's counterpart of step 1's "Back to the original problem" once the
+  // diagnosed skill is resolved): a support that got a lesson since the problem's only try, and has since been answered right on
+  // the learner's own with nothing left open on it (shown: no step of this problem still to check, step-check@1; otherwise its
+  // module is done), is the gap found and repaired: back to the problem now, before the other supports are looked at. Only for the
+  // FIRST return: when the problem is still wrong after it, the walk goes through every remaining support exactly as before, and
+  // the last try (bounded-retry@1) is still kept for after the own-skill lesson. A right answer there is proved by new questions
+  // (prove-repair@1) and counts as "solved after help", as on every return after a lesson.
+  if (tries.length === 1) {
+    for (const s0 of walkList) {
+      if (!s0.assessable) continue;
+      const id = graph.evidenceTarget(s0.id);
+      const lessonAt = records.teaching.filter((t) => graph.evidenceTarget(t.competency) === id && t.at > lastTry.at).map((t) => t.at).sort().at(-1);
+      if (!lessonAt) continue;
+      if (!records.attempts.some((a) => a.at > lessonAt && graph.evidenceTarget(a.competency) === id && independentAttempt(a) && rightAnswer(a))) continue;
+      const open = shown(s0.id) ? stepCheck(originalQid, s0.id, records, tries[0].at, stepDeps(records)) !== null : !resolved(s0.id).done;
+      if (!open) return { ...base, reasoning, plan, phase: "return", active: null, repaired: s0.id, reason: `${graph.get(s0.id).name} came out on your own after the explanation. Back to the original problem.` };
+    }
+  }
   for (const s0 of walkList) {
     if (!s0.assessable) continue;
     if (shown(s0.id)) {
