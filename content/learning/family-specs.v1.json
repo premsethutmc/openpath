@@ -1356,7 +1356,7 @@
     "idea": "k × a/b means k lots of a/b: the pieces stay the same size, there are just more of them.",
     "method": "Multiply the top (the number of pieces) by the whole number and keep the bottom (the size of each piece) the same."
    },
-   "fingerprint": "ae871336",
+   "fingerprint": "94613d54",
    "validation": {
     "family": "fmulw",
     "deterministic": {

@@ -72,7 +72,9 @@ function regroups(op: "add" | "subtract", a: number, b: number): boolean {
 /**
  * What one operation exercises (curriculum table, independent of step-check.ts):
  *   a negative operand, or a difference below zero        integer multiply (×, ÷) / integer add (+, −); key by signs
- *   a fraction (a number that does not end)               fraction multiply (×, ÷) / fraction add (+, −)
+ *   a fraction (a number that does not end, or, when     fraction multiply (×, ÷) / fraction add (+, −)
+ *   `asFractions` says so, one written as a fraction:
+ *   1/2 + 1/4 in a prompt is not 0.5 + 0.25)
  *   a decimal                                             decimal product (×, ÷) / decimal operations (+, −)
  *   whole × whole                                         a fact when both are at most 12, else multi-digit multiplication
  *                                                         (key: by a one-digit number, or by two digits or more)
@@ -82,7 +84,7 @@ function regroups(op: "add" | "subtract", a: number, b: number): boolean {
  *   whole ± whole with a carry or a borrow, both 10 or more (or one 100 or more)    multi-digit addition and subtraction
  *   anything else (7 + 2, 40 + 30, × 1, + 0)              basic: not a recovery target
  */
-export function specOf(op: Op, a: number, b: number): Spec {
+export function specOf(op: Op, a: number, b: number, asFractions = false): Spec {
   const v = F[op](a, b);
   const mul = op === "multiply" || op === "divide";
   if (!Number.isFinite(v)) return { cls: "basic", skill: null, key: null };
@@ -95,7 +97,7 @@ export function specOf(op: Op, a: number, b: number): Spec {
   const identity = op === "multiply" ? a === 1 || b === 1 || a === 0 || b === 0 : op === "divide" ? b === 1 || a === 0 || a === b : a === 0 || b === 0;
   if (identity) return { cls: "basic", skill: null, key: null };
   if (![a, b].every(isInt)) {
-    if (![a, b].every(terminates)) return { cls: "fraction", skill: mul ? SKILL.FM : SKILL.FA, key: `FR:${op}` };
+    if (asFractions || ![a, b].every(terminates)) return { cls: "fraction", skill: mul ? SKILL.FM : SKILL.FA, key: `FR:${op}` };
     return { cls: "decimal", skill: mul ? SKILL.DP : SKILL.DO, key: `${mul ? "DP" : "DO"}:${op}` };
   }
   if (op === "multiply") return a <= 12 && b <= 12 ? { cls: "fact", skill: SKILL.MT, key: `MT:${Math.min(a, b)}x${Math.max(a, b)}` } : { cls: "multi-digit", skill: SKILL.MM, key: `MM:${Math.min(digits(a), digits(b)) === 1 ? 1 : 2}` };

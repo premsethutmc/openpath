@@ -41,6 +41,38 @@
   {
    "date": "2026-11-30",
    "status": "waiting for approval",
+   "title": "The app can now check fraction and decimal arithmetic on its own when a bigger problem goes wrong",
+   "what": "When a child gets a problem wrong, the app tries to find which small calculation inside it went wrong by asking that one calculation on its own. It could already do this for signs, times tables, long multiplication and decimal division. It could not for adding or subtracting decimals (5 + 2.5 in a grouped-mean table), multiplying decimals (2 × 10.5 in an area), or fractions (35 ÷ 12 and 5 + 35/12 in an ogive): the app knew the step was decimal or fraction work but had no question to ask, so it skipped it. The questions were there all along ('Work out 7.7 + 5.82.', '5.7 × 1.4 = ?', '1/5 + 3/8 = ?', '5 × 4/7 = ?'); the app simply did not recognise them as that calculation. It now does. Example: a child who leaves out the decimal point (2 × 10.5 = 210) in a rhombus question is asked '5.7 × 1.4 = ?' and '0.21 × 0.51 = ?', gets both wrong, is taught multiplying decimals, and is taken back to the rhombus question. One thing a child sees differently: the worked steps of 'a whole number times a fraction' (5 × 4/7) have one more line, '20 pieces of size 1/7: 20 ÷ 7 = 20/7'. No question, answer or choice changed. One limit, said plainly: there is no question that reads '35 ÷ 12 = ?' as a fraction, so that step is checked with a question like '5 × 4/7 = ?', whose last move is the same division (20 ÷ 7). It is the nearest question the app has, not an exact match.",
+   "links": [
+    {
+     "label": "Add and subtract decimals (child's view)",
+     "href": "/year/#try-skill=MATH.number.decimal-operations"
+    },
+    {
+     "label": "Multiply and divide decimals (child's view)",
+     "href": "/year/#try-skill=MATH.number.decimal-product"
+    },
+    {
+     "label": "Add unlike fractions (child's view)",
+     "href": "/year/#try-skill=MATH.number.fraction-add"
+    },
+    {
+     "label": "Multiply fractions by whole numbers (child's view; the new line in the steps)",
+     "href": "/year/#try-skill=MATH.number.fraction-multiply"
+    },
+    {
+     "label": "Rhombus area, the example above (child's view)",
+     "href": "/year/#try-skill=MATH.measurement.parallelogram-rhombus-area"
+    },
+    {
+     "label": "Ogive quartiles (child's view)",
+     "href": "/year/#try-skill=MATH.statistics.ogive-quartiles"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "status": "waiting for approval",
    "title": "After the missing step is taught, the child goes straight back to the problem",
    "what": "When a child gets a problem wrong, the app looks for the small step underneath that went wrong, teaches it, and checks it. Until now it did not then return to the problem: it first asked questions on every other skill the problem touches, even ones the child had no trouble with. In our test runs a child who slipped on adding a negative and a positive number inside a grouped-mean question answered 11 more questions after the lesson, 8 of them on unrelated topics (histograms, equal groups, plain addition), before seeing the problem again; a child who dropped the half in a midpoint answered 18 unrelated questions (Pythagoras, triangles, area and others). Now, as soon as the child has answered the taught step right on their own, the problem comes back: 3 questions after the lesson in the first run and 7 in the second, all on the step that was taught, none on anything else. If the problem is still wrong after that, the app carries on checking the other skills exactly as before. Nothing is counted more generously: a problem solved after a lesson still counts as 'solved after help', and new questions like it must still come out right alone. The 32 simulated children in the child lab still all pass. Also in this change: two automatic checks on which skills recovery may look at had fallen out of date with rules added on 29 November and were corrected. Two other automatic checks on lesson quality are failing and are NOT fixed here: 19 lesson sections in 15 skills (for example the cube identities in factorising and the HCF × LCM lesson) quote numbers that are not in their own example, or show a worked example the app cannot verify. They need their lesson text rewritten and are reported separately.",
    "links": [

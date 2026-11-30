@@ -9,16 +9,29 @@ import { describe, expect, test } from "bun:test";
 import { auditFamily, SKILL, specOf } from "./arithmetic-audit.ts";
 import { coverageOf, referenceLearner, stagesOf } from "./arithmetic-pipeline.ts";
 import { question } from "./content.ts";
-import { problemOf } from "./families.ts";
+import { explainStep, problemOf } from "./families.ts";
 import { graph } from "./graph.ts";
 import { questionSupports } from "./intervention.ts";
-import { DEC_OPS, DEC_PROD, FR_ADD, FR_MUL, IA, IM, LDIV, MDAS, MMUL, MT, opKey, operationSkill, STEP_KEY_LIMIT, stepCheck, type StepCheckDeps } from "./step-check.ts";
+import { questionSteps } from "./evidence.ts";
+import { DEC_OPS, DEC_PROD, FR_ADD, FR_MUL, IA, IM, keysOf, LDIV, MDAS, MMUL, MT, opKey, operationSkill, promptStep, STEP_KEY_LIMIT, stepCheck, writtenStep, type StepCheckDeps } from "./step-check.ts";
 import type { Attempt, LearnerRecords } from "./records.ts";
 
 const step = (qid: string, id: string) => problemOf(qid)!.steps.find((s) => s.id === id)! as { id: string; op: string; competency: string; uses?: string; inputs: number[]; value: number };
 const S13 = "gen:apmmul:-3,-3,1,-2,4,-1,5,0";
 /** the two numbers of a plain calculation prompt: "−13 × 7 = ?", "(−26) + 29 = ?", "120 ÷ 25 = ?" */
 const numbersOf = (qid: string) => { const m = /\(?(−?\d+(?:\.\d+)?)\)?\s*([×÷+−])\s*\(?(−?\d+(?:\.\d+)?)\)?\s*=\s*\?/.exec(question(qid).prompt)!; return { a: Number(m[1].replace("−", "-")), op: m[2], b: Number(m[3].replace("−", "-")) }; };
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+/** top/bottom written as a decimal ends exactly when the bottom, in lowest terms, has no prime factor but 2 and 5 (school rule) */
+const endsAsDecimal = (top: number, bottom: number) => { let r = bottom / gcd(top, bottom); for (const p of [2, 5]) while (r % p === 0) r /= p; return r === 1; };
+/** a plain calculation with decimals or fractions, read from the question's own prompt (independently of step-check.ts):
+ *  "5.7 × 1.4 = ?", "5 × 4/7 = ? (A fraction is fine.)", "1/5 + 3/8 = ?", "Work out 7.7 + 5.82." */
+function plain(qid: string) {
+  const prompt = question(qid.replace(/:mc$/, "")).prompt;
+  const m = /^(Work out )?(\S+) ([×÷+−]) (\S+?)(?: = \?|\.(?: |$))/.exec(prompt)!;
+  const read = (t: string) => { const f = /^(\d+)\/(\d+)$/.exec(t); return { v: f ? Number(f[1]) / Number(f[2]) : Number(t), frac: f ? ([Number(f[1]), Number(f[2])] as [number, number]) : null, decimal: /^\d+\.\d+$/.test(t) }; };
+  const a = read(m[2]), b = read(m[4]);
+  return { form: m[1] ? "Work out" : "= ?", op: m[3], a: a.v, b: b.v, aFrac: a.frac, bFrac: b.frac, fraction: !!(a.frac || b.frac), decimal: a.decimal || b.decimal };
+}
 
 describe("exact-ops@1: what a step is filed under (production, against hand-worked expectations)", () => {
   test("operationSkill beyond the sign rules and whole-number products", () => {
@@ -79,6 +92,86 @@ describe("exact-ops@1: what a step is filed under (production, against hand-work
   });
 });
 
+describe("written-numbers@1: a decimal or fraction calculation in a prompt is a step (hand-worked)", () => {
+  const read = (prompt: string, competency: string) => { const s = writtenStep(prompt, competency)!; return s && { op: s.op, inputs: s.inputs, value: s.value, fractions: !!s.fractions, key: opKey(s) }; };
+  test("decimals: the two ways the decimal questions are written", () => {
+    // 5.7 × 1.4: 57 × 14 = 798, two decimal places: 7.98. Decimal multiplication.
+    const m = read("5.7 × 1.4 = ?", DEC_PROD);
+    expect([m.op, m.inputs, m.fractions, m.key]).toEqual(["multiply", [5.7, 1.4], false, "DP:multiply"]);
+    expect(m.value as number).toBeCloseTo(7.98, 9);
+    // 17.4 − 1.29 = 17.40 − 1.29 = 16.11; 7.7 + 5.82 = 13.52. Decimal subtraction and addition.
+    const d = read("Work out 17.4 − 1.29.", DEC_OPS), a = read("Work out 7.7 + 5.82.", DEC_OPS);
+    expect([d.op, d.inputs, d.key]).toEqual(["subtract", [17.4, 1.29], "DO:subtract"]);
+    expect(d.value as number).toBeCloseTo(16.11, 9);
+    expect([a.op, a.inputs, a.key]).toEqual(["add", [7.7, 5.82], "DO:add"]);
+    expect(a.value as number).toBeCloseTo(13.52, 9);
+    // 32.8 ÷ 8 = 4.1 and 0.04 × 1000 = 40 are decimal division and multiplication
+    expect(read("32.8 ÷ 8 = ?", DEC_PROD).key).toBe("DP:divide");
+    expect(read("0.04 × 1000 = ?", DEC_PROD).key).toBe("DP:multiply");
+    // the multiple-choice wording of the same question reads the same
+    expect(read("Work out 4.7 + 7.95. Choose one.", DEC_OPS).inputs).toEqual([4.7, 7.95]);
+  });
+  test("fractions: written fractions are fraction work even when they end as decimals", () => {
+    // 1/5 + 3/8 = 8/40 + 15/40 = 23/40. As numbers 0.2 and 0.375 both end; the child sees fractions: fraction addition.
+    const a = read("1/5 + 3/8 = ? (A fraction is fine.)", FR_ADD);
+    expect([a.op, a.inputs, a.fractions, a.key]).toEqual(["add", [1 / 5, 3 / 8], true, "FR:add"]);
+    expect(a.value as number).toBeCloseTo(23 / 40, 12);
+    // the same two numbers written as decimals are decimal addition: no fraction key, and under the decimal skill a decimal key
+    expect(opKey({ op: "add", competency: FR_ADD, inputs: [0.2, 0.375], value: 0.575 })).toBeNull();
+    expect(opKey({ op: "add", competency: DEC_OPS, inputs: [0.2, 0.375], value: 0.575 })).toBe("DO:add");
+    expect(operationSkill({ op: "add", inputs: [0.2, 0.375], value: 0.575, fractions: true })).toBe(FR_ADD);
+    // 6 × 1/4 = 6/4: a whole number times a fraction is fraction multiplication (as numbers, 6 × 0.25 is decimal work)
+    const m = read("6 × 1/4 = ? (A fraction is fine.)", FR_MUL);
+    expect([m.op, m.inputs, m.value, m.fractions, m.key]).toEqual(["multiply", [6, 0.25], 1.5, true, "FR:multiply"]);
+    expect(operationSkill({ op: "multiply", inputs: [6, 0.25], value: 1.5 })).toBe(DEC_PROD);
+    // a mixed number: 2 8/9 − 2 1/5 = 26/9 − 11/5 = 130/45 − 99/45 = 31/45
+    const s = read("2 8/9 − 2 1/5 = ? Write the answer in its simplest form, as a mixed number if it is more than 1.", FR_ADD);
+    expect([s.op, s.fractions, s.key]).toEqual(["subtract", true, "FR:subtract"]);
+    expect(s.inputs[0] as number).toBeCloseTo(26 / 9, 12);
+    expect(s.inputs[1] as number).toBeCloseTo(11 / 5, 12);
+    expect(s.value as number).toBeCloseTo(31 / 45, 12);
+    // the audit's independent table says the same when told the numbers are written as fractions, and not otherwise
+    expect(specOf("add", 1 / 5, 3 / 8, true)).toEqual({ cls: "fraction", skill: SKILL.FA, key: "FR:add" });
+    expect(specOf("add", 1 / 5, 3 / 8)).toEqual({ cls: "decimal", skill: SKILL.DO, key: "DO:add" });
+    expect(specOf("multiply", 6, 1 / 4, true)).toEqual({ cls: "fraction", skill: SKILL.FM, key: "FR:multiply" });
+    expect(specOf("subtract", 26 / 9, 11 / 5, true)).toEqual({ cls: "fraction", skill: SKILL.FA, key: "FR:subtract" });
+  });
+  test("what is not read: whole-number prompts (promptStep's, unchanged), estimates, stories, missing numbers", () => {
+    // whole and signed numbers stay with promptStep, read exactly as before; it does not read a decimal point or a fraction bar
+    expect(promptStep("120 ÷ 25 = ?", DEC_PROD)).toMatchObject({ op: "divide", inputs: [120, 25], value: 4.8 });
+    expect(promptStep("(−13) × 9 = ?", IM)).toMatchObject({ inputs: [-13, 9], value: -117 });
+    for (const p of ["5.7 × 1.4 = ?", "5 × 4/7 = ?", "Work out 7.7 + 5.82."]) expect(promptStep(p, DEC_PROD)).toBeNull();
+    for (const p of ["Estimate 1.6 × 2.6 by first rounding each number to the nearest whole number.", "A ribbon 2.6 m long is cut into pieces of 0.65 m each. How many pieces are there?", "? × 0.5 = 3", "₹10.55 + ₹19.60 = ? Give the answer in rupees.", "Work out 345 + 278.", "7 × 8 = ?", "5.5 ÷ 0 = ?"]) expect(writtenStep(p, DEC_PROD)).toBeNull();
+  });
+  test("the questions of the four skills now carry their own operation, and only that", () => {
+    const d = { stepsOf: questionSteps, target: (c: string) => graph.evidenceTarget(c) };
+    const own = (qid: string) => [...keysOf(qid, d)].filter((k) => /^(?:FR|DO|DP):/.test(k)).sort();
+    expect(own("gen:agdec:77,582,0")).toEqual(["DO:add"]); // Work out 7.7 + 5.82.
+    expect(own("gen:agdec:174,129,1")).toEqual(["DO:subtract"]); // Work out 17.4 − 1.29.
+    expect(own("gen:aidmul:57,1,14,1")).toEqual(["DP:multiply"]); // 5.7 × 1.4 = ?
+    expect(own("gen:aiddiv:48,1,25,0")).toEqual(["DP:divide"]); // 120 ÷ 25 = ? (as before)
+    expect(own("gen:faddu:1,5,3,8")).toEqual(["FR:add"]); // 1/5 + 3/8 = ?
+    // 5 × 4/7: the product (FR:multiply) and its last move 20 ÷ 7, which does not end (FR:divide)
+    expect(own("gen:fmulw:4,7,5")).toEqual(["FR:divide", "FR:multiply"]);
+    // 6 × 1/4: 6 ÷ 4 = 1.5 ends, so by its numbers alone the step is not fraction work: no FR:divide claimed
+    expect(own("gen:fmulw:1,4,6")).toEqual(["FR:multiply"]);
+    // 6 × 1/3 = 2: 6 ÷ 3 is a times-table fact
+    expect(own("gen:fmulw:1,3,6")).toEqual(["FR:multiply"]);
+    // a story has no plain calculation in its prompt: no key of its own (unchanged)
+    expect(own("gen:agmeas:0,11,18,0")).toEqual([]);
+  });
+  test("fmulw's new step is the division its method ends on, with a child-facing sentence", () => {
+    // 5 × 4/7: 5 × 4 = 20 pieces, each 1/7: 20 ÷ 7 = 20/7. Answer, prompt and the other three steps are as they were.
+    const p = problemOf("gen:fmulw:4,7,5")!;
+    expect(p.prompt).toBe("5 × 4/7 = ? (A fraction is fine.)");
+    expect(p.answer).toBe("20/7");
+    expect(p.steps.map((s) => s.id)).toEqual(["tops", "keep", "over", "result"]);
+    expect(p.steps[2]).toMatchObject({ op: "divide", competency: FR_MUL, inputs: [20, 7] });
+    expect(p.steps[2].value as number).toBeCloseTo(20 / 7, 12);
+    expect(p.steps.map((s) => explainStep(p, s))).toEqual(["5 lots of 4 pieces: 5 × 4 = 20 pieces", "The pieces are still the same size (each is 1/7): the bottom stays 7", "20 pieces of size 1/7: 20 ÷ 7 = 20/7", "So 5 × 4/7 = 20/7"]);
+  });
+});
+
 describe("the pipeline, link by link", () => {
   test("S13 (−3) × 4: tagged, keyed, assessable, a support, reachable: recoverable", () => {
     const s = stagesOf(S13, "r1c1-p1", specOf("multiply", -3, 4), 10);
@@ -129,12 +222,23 @@ describe("the pipeline, link by link", () => {
     const n = numbersOf(third.question!);
     expect([n.op, n.a < 0, n.b > 0]).toEqual(["+", true, true]);
   });
-  test("grouped statistics: decimal class marks are tagged and a support, but no question can check them yet", () => {
+  test("grouped statistics: a decimal class mark is checked by a decimal addition asked on its own (it stopped at level 1: no question carried the key)", () => {
+    // gen:angstep:0,0,0,1, class 5–10: the class mark is 5 + 2.5 = 7.5. A whole number plus a decimal: decimal addition, key DO:add.
+    // Before, "Work out 7.7 + 5.82." showed no step for its own sum (its method step holds the texts "7.70", "5.82"), so the
+    // check found nothing to ask. Its prompt is now read as the step 7.7 + 5.82.
     const q = "gen:angstep:0,0,0,1";
     const s = stagesOf(q, "x-x2", specOf("add", 5, 2.5), 10);
-    expect(s).toMatchObject({ level: 1, filedUnder: DEC_OPS, tagged: true, productionKey: "DO:add", assessable: false, supported: true });
-    expect(s.stops).toBe("no askable decimal-operations question on DO:add");
+    expect(s).toMatchObject({ level: 3, filedUnder: DEC_OPS, tagged: true, productionKey: "DO:add", keyAgrees: true, assessable: true, supported: true, reachable: true, askedFirst: true, stops: "" });
     expect(questionSupports(q, referenceLearner(10).records).find((x) => x.id === DEC_OPS)?.type).toBe("uses");
+    // the question asked, read from its own prompt: a question of the decimal add-and-subtract skill, "Work out a + b." with a decimal
+    const w = plain(s.question!);
+    expect(graph.evidenceTarget(question(s.question!).competency)).toBe(DEC_OPS);
+    expect([w.form, w.op, w.fraction, w.decimal]).toEqual(["Work out", "+", false, true]);
+    // and the difference 17.5 − 12.5 = 5 in the same table (x − a for the class 15–20): decimal subtraction, a "Work out a − b."
+    const d = stagesOf(q, "x-d4", specOf("subtract", 17.5, 12.5), 10);
+    expect(d).toMatchObject({ level: 3, productionKey: "DO:subtract", keyAgrees: true });
+    const wd = plain(d.question!);
+    expect([wd.form, wd.op, wd.decimal, wd.a > wd.b]).toEqual(["Work out", "−", true, true]);
   });
   test("midpoint: halving an odd sum is decimal division, with a question on that exact operation", () => {
     // gen:almid:0,1,3,6,1: A(1, 3), B(6, 1): x = (1 + 6) ÷ 2 = 3.5
@@ -146,12 +250,39 @@ describe("the pipeline, link by link", () => {
     expect(n.op).toBe("÷");
     expect(Number.isInteger(n.a / n.b)).toBe(false); // a division that does not come out whole
   });
-  test("a missing diagnostic question is a lower level, not a silent skip", () => {
-    // fraction quotients (35 ÷ 12 in an ogive) are tagged, but no fraction question exposes that operation: level 1
+  test("the ogive: its fraction and decimal steps are each checked by one calculation of that kind (35 ÷ 12 stopped at level 1)", () => {
+    // gen:aqogive:0,0,10,1, lower quartile. n = 40; position 40 × 0.25 = 10; 10 − 3 = 7 into the class 5–10 (frequency 12, width 5);
+    // 7 × 5 = 35; 35 ÷ 12 = 2.9166…; 5 + 2.9166… = 7.9166…
     const q = "gen:aqogive:0,0,10,1";
+    // 35 ÷ 12 does not end (12 = 4 × 3; a 3 in the bottom never ends): a whole number divided by a whole number, written as a fraction
     expect(step(q, "q1-share")).toMatchObject({ inputs: [35, 12], uses: FR_MUL });
-    const s = stagesOf(q, "q1-share", specOf("divide", 35, 12), 10);
-    expect([s.level, s.tagged, s.assessable, s.question]).toEqual([1, true, false, null]);
+    const share = stagesOf(q, "q1-share", specOf("divide", 35, 12), 10);
+    expect(share).toMatchObject({ level: 3, productionKey: "FR:divide", keyAgrees: true, assessable: true, supported: true, reachable: true, stops: "" });
+    // The skill ("multiply fractions by whole numbers") has no question that reads "35 ÷ 12 = ?". What it has is k × a/b, whose
+    // last move is that division: k × a pieces of size 1/b is (k × a) ÷ b. The question asked is a plain "k × a/b = ?" whose own
+    // numbers give a division that does not end, worked here from the prompt alone.
+    const m = plain(share.question!);
+    expect(graph.evidenceTarget(question(share.question!).competency)).toBe(FR_MUL);
+    expect([m.form, m.op, m.fraction, Number.isInteger(m.a)]).toEqual(["= ?", "×", true, true]);
+    const [top, bottom] = m.bFrac!; // k × a/b: (k × top) ÷ bottom
+    const pieces = m.a * top;
+    expect(pieces % bottom).not.toBe(0); // not a whole number
+    expect(endsAsDecimal(pieces, bottom)).toBe(false); // nor a decimal that ends: a fraction
+    // and that question really has the division as a step of its own (5 × 4/7: 20 ÷ 7)
+    expect(problemOf(share.question!)!.steps.find((x) => x.id === "over")).toMatchObject({ op: "divide", inputs: [pieces, bottom] });
+    // 5 + 2.9166…: adding a number that does not end is fraction addition; asked as a plain "a/b + c/d = ?"
+    const add = stagesOf(q, "q1-add", specOf("add", 5, 35 / 12), 10);
+    expect(add).toMatchObject({ level: 3, filedUnder: FR_ADD, productionKey: "FR:add", keyAgrees: true });
+    const fa = plain(add.question!);
+    expect(graph.evidenceTarget(question(add.question!).competency)).toBe(FR_ADD);
+    expect([fa.form, fa.op, fa.fraction]).toEqual(["= ?", "+", true]);
+    // 40 × 0.25: a whole number times a decimal is decimal multiplication; asked as a plain product with a decimal in it
+    expect(step(q, "q1-pos")).toMatchObject({ inputs: [40, 0.25], value: 10, uses: DEC_PROD });
+    const pos = stagesOf(q, "q1-pos", specOf("multiply", 40, 0.25), 10);
+    expect(pos).toMatchObject({ level: 3, productionKey: "DP:multiply", keyAgrees: true, askedFirst: true });
+    const dp = plain(pos.question!);
+    expect(graph.evidenceTarget(question(pos.question!).competency)).toBe(DEC_PROD);
+    expect([dp.form, dp.op, dp.fraction, dp.decimal]).toEqual(["= ?", "×", false, true]);
   });
   test("a step filed under the wrong skill stops at level 0 with the reason", () => {
     // gen:disc:12,2, x² + 12x + 2: 144 − 4 × 2 = 144 − 8 = 136 is a positive subtraction that borrows; the family files it under integer addition
