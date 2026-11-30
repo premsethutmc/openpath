@@ -72,7 +72,9 @@ function regroups(op: "add" | "subtract", a: number, b: number): boolean {
 /**
  * What one operation exercises (curriculum table, independent of step-check.ts):
  *   a negative operand, or a difference below zero        integer multiply (×, ÷) / integer add (+, −); key by signs
- *   a fraction (a number that does not end)               fraction multiply (×, ÷) / fraction add (+, −)
+ *   a fraction (a number that does not end, or, when     fraction multiply (×, ÷) / fraction add (+, −)
+ *   `asFractions` says so, one written as a fraction:
+ *   1/2 + 1/4 in a prompt is not 0.5 + 0.25)
  *   a decimal                                             decimal product (×, ÷) / decimal operations (+, −)
  *   whole × whole                                         a fact when both are at most 12, else multi-digit multiplication
  *                                                         (key: by a one-digit number, or by two digits or more)
@@ -82,7 +84,7 @@ function regroups(op: "add" | "subtract", a: number, b: number): boolean {
  *   whole ± whole with a carry or a borrow, both 10 or more (or one 100 or more)    multi-digit addition and subtraction
  *   anything else (7 + 2, 40 + 30, × 1, + 0)              basic: not a recovery target
  */
-export function specOf(op: Op, a: number, b: number): Spec {
+export function specOf(op: Op, a: number, b: number, asFractions = false): Spec {
   const v = F[op](a, b);
   const mul = op === "multiply" || op === "divide";
   if (!Number.isFinite(v)) return { cls: "basic", skill: null, key: null };
@@ -95,7 +97,7 @@ export function specOf(op: Op, a: number, b: number): Spec {
   const identity = op === "multiply" ? a === 1 || b === 1 || a === 0 || b === 0 : op === "divide" ? b === 1 || a === 0 || a === b : a === 0 || b === 0;
   if (identity) return { cls: "basic", skill: null, key: null };
   if (![a, b].every(isInt)) {
-    if (![a, b].every(terminates)) return { cls: "fraction", skill: mul ? SKILL.FM : SKILL.FA, key: `FR:${op}` };
+    if (asFractions || ![a, b].every(terminates)) return { cls: "fraction", skill: mul ? SKILL.FM : SKILL.FA, key: `FR:${op}` };
     return { cls: "decimal", skill: mul ? SKILL.DP : SKILL.DO, key: `${mul ? "DP" : "DO"}:${op}` };
   }
   if (op === "multiply") return a <= 12 && b <= 12 ? { cls: "fact", skill: SKILL.MT, key: `MT:${Math.min(a, b)}x${Math.max(a, b)}` } : { cls: "multi-digit", skill: SKILL.MM, key: `MM:${Math.min(digits(a), digits(b)) === 1 ? 1 : 2}` };
@@ -661,7 +663,14 @@ export function compare(base: Baseline, now: Record<string, BaselineFamily>): { 
       else if (n.e[sig] < level) regressions.push({ family: id, kind: "lost-diagnostic-coverage", detail: `${sig}: ${LEVELS[level]} → ${LEVELS[n.e[sig]]}` });
       else if (n.e[sig] > level) improvements.push(`${id}: ${sig} ${LEVELS[level]} → ${LEVELS[n.e[sig]]}`);
     }
-    if (RANK[n.c] > RANK[b.c]) regressions.push({ family: id, kind: "worse-classification", detail: `${b.c} → ${n.c}` });
+    // unmasked@1: "hidden" and "partly-hidden" take precedence over "cannot tell" when a family is classified, so a family
+    // that hid verified calculations AND had steps the audit cannot read was recorded as hidden. When every one of its
+    // verified hidden calculations has become a step, what is left is the part the audit could never read: that was there
+    // before, behind the hidden verdict, and is not a new fault. Anything that really got worse is still caught above (a new
+    // hidden operation, a new opaque step, a lost or less followed exposure).
+    const unmasked = (b.c === "hidden" || b.c === "partly-hidden") && (n.c === "insufficient-coverage" || n.c === "unsupported") && Object.keys(n.h).length === 0;
+    if (unmasked) improvements.push(`${id}: ${b.c} → ${n.c} (no verified hidden calculation is left; what remains is what the audit cannot read)`);
+    else if (RANK[n.c] > RANK[b.c]) regressions.push({ family: id, kind: "worse-classification", detail: `${b.c} → ${n.c}` });
     else if (RANK[n.c] < RANK[b.c]) improvements.push(`${id}: ${b.c} → ${n.c}`);
     for (const sig of Object.keys(b.h)) if (!(sig in n.h)) improvements.push(`${id}: no longer hides ${sig}`);
     for (const k of b.o) if (!n.o.includes(k)) improvements.push(`${id}: step ${k} is no longer opaque`);

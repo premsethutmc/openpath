@@ -25,10 +25,6 @@ import { divide } from "./worked-out";
 
 import type { InstanceTeaching } from "./family-kit";
 import { pictured, EXP, MT, SUP, SUPREAD, addForMul, coef, factId, factSlip, fmt, gcd, int, mul, near, neg, neighbours, norm, pairs, par, powerOf, powerSlip, show, signed, simpson, sup, unsup, xp, type Bug, type Def, type Problem, type Step, type Value } from "./family-kit";
-/** hidden-arithmetic@2: b² as the product it is, two numbers in and one out. It stays a step of exponents (what a square
- *  means) and records the multiplication it uses (a fact, or a product of two negative numbers), so recovery can check both. */
-const squareOf = (b: number, id = "square"): Step => {
-  const s: Step = { id, op: "multiply", competency: EXP, inputs: [b, b], value: b * b };
   const uses = arithmeticTag(s);
   return uses ? { ...s, uses } : s;
 };
@@ -597,7 +593,8 @@ const F: Def[] = [
     solve: ([p, q]) => {
       const d = p * p - 4 * q;
       const count = d > 0 ? 2 : d === 0 ? 1 : 0;
-      return { steps: [squareOf(p), mul(4, q, MT, "four-q"), { id: "discriminant", op: "subtract", competency: "MATH.number.integer-add", inputs: [p * p, 4 * q], value: d }, { id: "count", op: "compare", competency: "MATH.algebra.quadratic-discriminant", inputs: [d], value: count }], answer: count };
+      // exposed@3: b² is b × b, worked as its own step (two negatives make a positive) before the method's own b² step
+      return { steps: [mul(p, p, MT, "b-times-b"), { id: "square", op: "evaluate", competency: EXP, inputs: [p, 2], value: p * p }, mul(4, q, MT, "four-q"), { id: "discriminant", op: "subtract", competency: "MATH.number.integer-add", inputs: [p * p, 4 * q], value: d }, { id: "count", op: "compare", competency: "MATH.algebra.quadratic-discriminant", inputs: [d], value: count }], answer: count };
     },
     // independent: the lowest point of y = x² + px + q, by evaluating the function at its axis of symmetry
     validate: ([p, q], v) => {
@@ -614,14 +611,16 @@ const F: Def[] = [
       ].filter((x) => x.predict !== null && x.predict !== right) as Bug[];
     },
     variants: (p) => pairs(p, [[-6, 6], [-9, 9]], ([pp, qq]) => pp !== 0 && qq !== 0),
-    stepWhy: (s) => (s.id === "square"
-        ? ["The discriminant b² − 4ac decides how many real solutions there are, so we work out each part. First b²."]
+    stepWhy: (s) => (s.id === "b-times-b"
+        ? ["The discriminant b² − 4ac decides how many real solutions there are, so we work out each part. b² means b multiplied by itself; two negative numbers multiply to a positive one."]
+        : s.id === "square"
+        ? ["So b² is that product. A square is never negative."]
         : s.id === "four-q"
           ? ["Next is the 4ac part of b² − 4ac."]
           : s.id === "discriminant"
             ? ["The discriminant is the part under the square root in the quadratic formula."]
             : ["A positive discriminant gives two real solutions, zero gives one, and a negative one gives none, because a negative number has no real square root."]),
-    explain: (s) => (s.id === "square" ? `b² = ${par(s.inputs[0])} × ${par(s.inputs[1])} = ${show(s.value)}` : s.id === "four-q" ? `4ac = 4 × ${par(s.inputs[1])} = ${neg(show(s.value))}` : s.id === "discriminant" ? `b² − 4ac = ${s.inputs[0]} − ${par(s.inputs[1])} = ${neg(show(s.value))}` : `${show(s.inputs[0] as number)} is ${(s.inputs[0] as number) > 0 ? "positive: two solutions" : s.inputs[0] === 0 ? "zero: one solution" : "negative: no real solutions"}`),
+    explain: (s) => (s.id === "b-times-b" ? `b × b = ${par(s.inputs[0])} × ${par(s.inputs[1])} = ${show(s.value)}` : s.id === "square" ? `b² = ${par(s.inputs[0])}² = ${show(s.value)}` : s.id === "four-q" ? `4ac = 4 × ${par(s.inputs[1])} = ${neg(show(s.value))}` : s.id === "discriminant" ? `b² − 4ac = ${s.inputs[0]} − ${par(s.inputs[1])} = ${neg(show(s.value))}` : `${show(s.inputs[0] as number)} is ${(s.inputs[0] as number) > 0 ? "positive: two solutions" : s.inputs[0] === 0 ? "zero: one solution" : "negative: no real solutions"}`),
     teach: {
       idea: "The discriminant b² − 4ac of ax² + bx + c = 0 decides how many real solutions there are: positive, two; zero, one; negative, none.",
       method: "Work out b², then 4ac with each sign kept, then subtract, and read the sign of the result.",
@@ -801,8 +800,11 @@ const F: Def[] = [
     // [a, b, k]: k × a/b
     reject: ([a, b, k]) => (b < 2 || b > 12 || a < 1 || a >= b || k < 2 || k > 9 ? "Only k × a/b with a proper fraction (denominator up to 12) and k from 2 to 9 is supported." : null),
     prompt: ([a, b, k]) => `${k} × ${a}/${b} = ? (A fraction is fine.)`,
-    // the last step states the product, so the worked example ends at the answer
-    solve: ([a, b, k]) => ({ steps: [mul(k, a, MT, "tops"), { id: "keep", op: "evaluate", competency: "MATH.number.fraction-multiply", inputs: [b], value: b }, { id: "result", op: "evaluate", competency: "MATH.number.fraction-multiply", inputs: [k, a, b], value: (k * a) / b }], answer: (k * a) / b }),
+    // the last step states the product, so the worked example ends at the answer. "over" (written-numbers@1) is the one
+    // calculation the method ends on, as two numbers in and one out: k × a pieces of size 1/b is (k × a) ÷ b. It is the only place
+    // in this skill's questions where a whole number divided by a whole number is written as a fraction, which is what a later
+    // problem does when it writes 35 ÷ 12 (recovery asks a question with this step when that goes wrong)
+    solve: ([a, b, k]) => ({ steps: [mul(k, a, MT, "tops"), { id: "keep", op: "evaluate", competency: "MATH.number.fraction-multiply", inputs: [b], value: b }, { id: "over", op: "divide", competency: "MATH.number.fraction-multiply", inputs: [k * a, b], value: (k * a) / b }, { id: "result", op: "evaluate", competency: "MATH.number.fraction-multiply", inputs: [k, a, b], value: (k * a) / b }], answer: (k * a) / b }),
     // repeated addition of a/b, k times
     validate: ([a, b, k], v) => typeof v === "number" && near([...Array(k)].reduce((s) => s + a / b, 0), v),
     bugs: ([a, b, k]) => [
@@ -817,8 +819,10 @@ const F: Def[] = [
         ? ["Multiplying a fraction by a whole number takes that many lots of the pieces, so we multiply the number of pieces."]
         : s.id === "keep"
           ? ["Taking more lots does not change the size of each piece, so the bottom number stays the same."]
-          : ["We write the answer as a fraction, and as a whole or simpler fraction when the pieces allow."]),
-    explain: (s) => (s.id === "result" ? fmulwResult(s.inputs as number[], s.value as number) : s.id === "tops" ? `${s.inputs[0]} lots of ${s.inputs[1]} ${s.inputs[1] === 1 ? "piece" : "pieces"}: ${s.inputs[0]} × ${s.inputs[1]} = ${show(s.value)} pieces` : `The pieces are still the same size (each is 1/${s.inputs[0]}): the bottom stays ${s.inputs[0]}`),
+          : s.id === "over"
+            ? ["A fraction is a division: the top number shared into as many equal parts as the bottom number says."]
+            : ["We write the answer as a fraction, and as a whole or simpler fraction when the pieces allow."]),
+    explain: (s) => (s.id === "result" ? fmulwResult(s.inputs as number[], s.value as number) : s.id === "over" ? `${s.inputs[0]} pieces of size 1/${s.inputs[1]}: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.inputs[0]}/${s.inputs[1]}` : s.id === "tops" ? `${s.inputs[0]} lots of ${s.inputs[1]} ${s.inputs[1] === 1 ? "piece" : "pieces"}: ${s.inputs[0]} × ${s.inputs[1]} = ${show(s.value)} pieces` : `The pieces are still the same size (each is 1/${s.inputs[0]}): the bottom stays ${s.inputs[0]}`),
     domain: [[1, 11], [2, 12], [2, 9]],
     keep: ([a, b]) => a < b,
     difficulty: ([a, b, k]) => (k * a < b ? 1 : k * a <= 2 * b ? 2 : 3),
@@ -1171,10 +1175,12 @@ const F: Def[] = [
     },
     prompt: ([x1, y1, x2, y2]) => `What is the distance between (${neg(x1)}, ${neg(y1)}) and (${neg(x2)}, ${neg(y2)})?`,
     solve: ([x1, y1, x2, y2]) => {
-      // hidden-arithmetic@2: the differences keep their signs (x2 − x1 is what the subtraction gives), and each square is its own
-      // product of two numbers ((−4) × (−4) = 16 is where a sign slip happens)
-      const dx = x2 - x1, dy = y2 - y1, sum = dx * dx + dy * dy;
-      return { steps: [{ id: "across", op: "subtract", competency: "MATH.number.integer-add", inputs: [x2, x1], value: dx }, { id: "up", op: "subtract", competency: "MATH.number.integer-add", inputs: [y2, y1], value: dy }, mul(dx, dx, MT, "across-square"), mul(dy, dy, MT, "up-square"), { id: "squares", op: "add", competency: EXP, inputs: [dx * dx, dy * dy], value: sum }, { id: "root", op: "evaluate", competency: "MATH.number.square-roots", inputs: [sum], value: Math.sqrt(sum) }], answer: Math.sqrt(sum) };
+      // exposed@3: each difference is the real one, with its sign (y₂ − y₁ can be negative), and each square is its own
+      // product (a negative difference times itself is positive); the differences are steps of this skill, so a signed one
+      // records the integer addition it uses and a plain one (5 − 2) does not
+      const [dx, dy] = [x2 - x1, y2 - y1];
+      const own = "MATH.coordinate.distance";
+      return { steps: [{ id: "across", op: "subtract", competency: own, inputs: [x2, x1], value: dx }, { id: "up", op: "subtract", competency: own, inputs: [y2, y1], value: dy }, mul(dx, dx, MT, "across-squared"), mul(dy, dy, MT, "up-squared"), { id: "squares", op: "add", competency: EXP, inputs: [dx * dx, dy * dy], value: dx * dx + dy * dy }, { id: "root", op: "evaluate", competency: "MATH.number.square-roots", inputs: [dx * dx + dy * dy], value: Math.sqrt(dx * dx + dy * dy) }], answer: Math.sqrt(dx * dx + dy * dy) };
     },
     // a whole number k with k × k equal to across² + up², found by counting up (squares by repeated addition)
     validate: ([x1, y1, x2, y2], v) => {
@@ -1196,13 +1202,13 @@ const F: Def[] = [
     stepWhy: (s) => (s.id === "across"
         ? ["The straight line between the points is the long side of a right triangle. Its across side is the difference of the x values."]
         : s.id === "up"
-          ? ["The up or down side is the difference of the y values."]
-          : s.id === "across-square" || s.id === "up-square"
-            ? ["Pythagoras' theorem uses the square of each side: the number times itself. A negative number times itself is positive, so the direction does not matter."]
+          ? ["The up or down side is the difference of the y values. It is negative when the second point is lower; that is fine, because it is squared next."]
+          : s.id === "across-squared" || s.id === "up-squared"
+            ? ["Pythagoras' theorem needs the square of each side: the difference multiplied by itself. A negative number times itself is positive."]
           : s.id === "squares"
             ? ["By Pythagoras' theorem, the square of the long side equals the sum of the squares of the other two sides."]
             : ["Taking the square root undoes the squaring and gives the distance."]),
-    explain: (s) => (s.id === "across" ? `Across: ${neg(s.inputs[0])} − ${par(s.inputs[1])} = ${neg(show(s.value))}` : s.id === "up" ? `Up or down: ${neg(s.inputs[0])} − ${par(s.inputs[1])} = ${neg(show(s.value))}` : s.id === "across-square" || s.id === "up-square" ? `${par(s.inputs[0])} × ${par(s.inputs[1])} = ${show(s.value)}` : s.id === "squares" ? `${s.inputs[0]} + ${s.inputs[1]} = ${show(s.value)}` : `√${s.inputs[0]} = ${show(s.value)}`),
+    explain: (s) => (s.id === "across" ? `Across: x₂ − x₁ = ${neg(s.inputs[0])} − ${par(s.inputs[1])} = ${neg(show(s.value))}` : s.id === "up" ? `Up or down: y₂ − y₁ = ${neg(s.inputs[0])} − ${par(s.inputs[1])} = ${neg(show(s.value))}` : s.id === "across-squared" ? `Across squared: ${par(s.inputs[0])} × ${par(s.inputs[1])} = ${show(s.value)}` : s.id === "up-squared" ? `Up or down squared: ${par(s.inputs[0])} × ${par(s.inputs[1])} = ${show(s.value)}` : s.id === "squares" ? `${s.inputs[0]} + ${s.inputs[1]} = ${show(s.value)}` : `√${s.inputs[0]} = ${show(s.value)}`),
     domain: [[-6, 6], [-6, 6], [-6, 6], [-6, 6]],
     keep: ([x1, y1, x2, y2]) => x1 < x2 || (x1 === x2 && y1 < y2),
     difficulty: ([x1, y1, x2, y2]) => ([x1, y1, x2, y2].every((v) => v >= 0) ? 1 : Math.hypot(x2 - x1, y2 - y1) <= 5 ? 2 : 3),

@@ -55,7 +55,7 @@ This part is written by hand and included in the generated report. Everything af
 
 - 343 exposed times-table facts are filed under the question's own skill and stop there (by design, see above).
 - 84 positive sums and differences that regroup are filed under another arithmetic skill, usually integer addition (`disc`: 144 − 8 = 136 is filed as integer addition), so they are checked as a sign case they are not.
-- **Missing diagnostic questions.** Fraction multiply and divide (40 calculations), fraction add (5), decimal add and subtract (19) and decimal multiply (19) are now tagged, but no question of those skills shows that one operation as a step, so nothing can be asked on its own. This is the largest gap left for Class 10 (grouped statistics class marks, ogive quartiles, combined solids).
+- **Missing diagnostic questions.** Fraction multiply and divide (40 calculations), fraction add (5), decimal add and subtract (19) and decimal multiply (19) are now tagged, but no question of those skills shows that one operation as a step, so nothing can be asked on its own. This is the largest gap left for Class 10 (grouped statistics class marks, ogive quartiles, combined solids). *Closed on 30 Nov 2026 by the change described in the last section below.*
 - `cdist` (distance between two points): the step `up` states (−1) − 3 = 4. The value is the size, not the result. Reported, not changed.
 
 ### What the end-to-end recoveries showed
@@ -70,7 +70,7 @@ Four scripted learners, each with one slip, driven through the shipped engine (`
 | Midpoint with a half | drops the half when halving an odd number | decimals were not linked to the question at all | decimal division asked on its own, wrong twice; taught decimal multiplication and division; returned; solved after help |
 | Combined solid, 539/6 + 385/6 | adds tops and bottoms | not reachable | not reachable: the addition is one text step. Asserted as a gap so it is not mistaken for covered. |
 
-One weakness seen in every long run, not caused and not changed by this work: after the lesson has been given and checked, recovery does not go straight back to the problem. It first checks every other skill the problem touches (8 more questions in the grouped-mean run, 19 in the midpoint run). The tests record those numbers so they cannot grow unnoticed.
+One weakness was seen in every long run of this work: after the lesson had been given and checked, recovery did not go straight back to the problem. It first checked every other skill the problem touches (8 more questions in the grouped-mean run, 19 in the midpoint run). Fixed since by return-after-repair@1 (`packages/learning/src/intervention.ts`): once the skill that got the lesson has come out right on the learner's own, the problem comes back at once, and the other skills are looked at only if it is still wrong. Both runs now have no question on another skill between the lesson and the return, and the tests assert that.
 
 ### Not changed, on purpose
 
@@ -78,37 +78,62 @@ One weakness seen in every long run, not caused and not changed by this work: af
 - No question family was edited. Every hidden calculation in the work list is still hidden.
 - Four `packages/learning` tests fail on `main` before this change and still fail (two in `question-supports.test.ts`, the ratchets in `teaching-contract.test.ts` and `teaching-stage2.test.ts`). They are not part of this work.
 
+### Fraction and decimal step checks (written-numbers@1, 30 Nov 2026)
+
+The 83 calculations above that were tagged but could not be asked about are now recoverable (level 3): fraction multiply and divide 40, fraction add and subtract 5, decimal add and subtract 19, decimal multiply 19.
+
+- **Cause.** The questions existed. `agdec` ("Work out 7.7 + 5.82."), `aidmul` ("5.7 × 1.4 = ?"), `faddu` ("1/5 + 3/8 = ?") and `fmulw` ("5 × 4/7 = ?") show no step for their own calculation: their method steps work in whole numbers or in text (the digits, then the decimal places; a common denominator, then the tops). Decimal division worked only because "120 ÷ 25 = ?" happens to be written in whole numbers, which the prompt reader understood.
+- **Change.** A plain calculation written with decimals or fractions in a prompt is now read as a step of the question (`writtenStep` in `step-check.ts`, used by `questionSteps`), as whole-number prompts already were. A calculation written with fractions is marked as such, so 1/5 + 3/8 is fraction addition although 0.2 and 0.375 end as decimals; `specOf` has the same switch. Whole-number prompts are read exactly as before and are still asked first (a step 7 ÷ 2 is still checked with "120 ÷ 25 = ?").
+- **One family edited: `fmulw`.** It gains one step, `over`: "20 pieces of size 1/7: 20 ÷ 7 = 20/7". The audit had this division as a *hidden* calculation of `fmulw` (`result`: 6 ÷ 4 = 1.5); it is now exposed and the family moves from partly-hidden to exposed. Prompts, answers, options and the other steps are unchanged. Re-certified.
+- **Limits, said plainly.**
+  - No question of "multiply fractions by whole numbers" reads "35 ÷ 12 = ?". A fraction quotient is checked with "5 × 4/7 = ?", whose last step is a division of that kind (20 ÷ 7). The same question carries the key for the product. A learner who slips on the product and not on the division is still counted wrong on the division key. A family that asks "35 ÷ 12 = ? (as a fraction)" would be the exact check; adding one needs new question ids and is not done here.
+  - The fraction keys are coarse. `FR:multiply` covers a whole number times a fraction and a fraction times a fraction (3/8 × 2/7 in a probability tree); it is checked with a whole number times a fraction, the only kind this skill has. Fraction times fraction belongs to `fraction-product`, which a step cannot record yet. `FR:add` covers 5 + 35/12 and is checked with two unlike fractions.
+  - `DP:multiply` and `DP:divide` include multiplying and dividing by 10, 100, 1000 (`aidp10`), which is a different procedure from 5.7 × 1.4.
+  - A step still carries numbers. 6 ÷ 4 = 1.5 inside `fmulw` is, by its numbers, a decimal quotient filed under fractions: it stays at level 0 and gets no fraction key. Only a prompt can say its numbers are written as fractions.
+- **End to end.** Rhombus, area 10.5 cm², one diagonal 3 cm (`gen:airhomb:3,7,1`), learner who drops the point in a product (2 × 10.5 = 210): before, nothing was asked about the product. After: "5.7 × 1.4 = ?" and "0.21 × 0.51 = ?" asked alone and wrong, one lesson on decimal multiplication and division, back to the rhombus, right and alone, solved after help.
+
+### Class 10 round (exposed@3, 30 Nov 2026)
+
+The first edit of question families from this work list. It supersedes "No question family was edited" above, the `cdist` line under the pipeline findings, and the last row of the recoveries table.
+
+- **Done (13 families).** `disc` (b × b), `cdist` (the real differences; each square), `ahzk` (the multiplication and the sign reversal), `angstep` (class width and its half), `amcombv`, `amcombs` (every part, the slant height, the final sum), `amcube`, `ammodel` (the final sum or difference, a decimal part divided out), `amrecast` (the rod's length; partly), `auapis`, `auapln`, `auaps`, `ajzero`. Class 10 families with a verified hidden calculation: 52 → 40. Verified hidden calculations in them: 142 → 107. Ids, prompts, answers, options and bugs of every pool question are unchanged.
+- **Combined solid, 539/6 + 385/6.** Now recoverable at the level of the skill: the sum is a step filed under fraction addition; a learner who adds tops and bottoms is asked a fraction addition alone (1/5 + 3/8), is wrong twice, is taught fraction addition, returns and solves the solid. Still missing: a question on the same operation (same denominators); the questions asked have unlike denominators.
+- **A rule of the ratchet changed (unmasked@1).** "hidden" takes precedence over "cannot tell" when a family is classified, and the ratchet ranked "cannot tell" as worse than "hidden". So a family that lost every verified hidden calculation but still has steps the audit cannot read (`cdist`'s square root, the cancelling steps of `amcube`) counted as a regression. It no longer does when no verified hidden calculation is left; a new hidden operation, a new opaque step and a lost exposure are still regressions. Seven of the families above depend on this rule.
+- **Blocked: `aqogive`.** The class-width step (100 − 80 = 20) is honest and was written, but adding it changes which questions the audit samples, and two operations that are still steps are no longer seen (lost-exposure). Reverted; it needs either an accepted baseline entry or a sampler that keeps every operation kind.
+- **Left: `amrecast`** keeps four findings. A step whose input equals the answer is dropped so the help's cue cannot give the answer away (cue-guard), and the calculation it showed is then hidden again.
+- **Not attempted, by kind.** Identities the audit reads as calculations (n ÷ n = 1 for a leading coefficient 1: `aldisk`, `aodkr`, `apmeq`, `alquad`, `alsump`). Two routes to one number in the same help (`auqcs`: exposing (4c − b²) ÷ 4 creates the identities of c − b²/4). Fraction and decimal families owned by other work. The rest of the list was not reached.
+
 ## Before and after
 
 Version 1 (merged in #407) classified 1,119 families by a guess with a 50% threshold:
 
 | | hidden | partly-hidden | exposed | no-arithmetic |
 | --- | --: | --: | --: | --: |
-| hidden-arithmetic@1 | 149 | 70 | 387 | 513 |
+| hidden-arithmetic@1 | 149 | 72 | 391 | 507 |
 
 Version 2, the same audit code run on the engine before this change and after it:
 
 | | hidden | partly-hidden | exposed | no-arithmetic | unsupported | insufficient-coverage | audit-error |
 | --- | --: | --: | --: | --: | --: | --: | --: |
 | before (main 1ac6deb) | 240 | 160 | 163 | 192 | 295 | 69 | 0 |
-| after (this branch) | 240 | 158 | 164 | 192 | 297 | 68 | 0 |
+| after (this branch) | 234 | 153 | 169 | 192 | 298 | 73 | 0 |
 
 Actual diagnostic coverage: exposed calculations (one per kind of step, operator and exact-operation key in a family), by how far recovery can follow them:
 
 | Class of calculation | | exposed only | tagged | assessable | recoverable | hidden (verified) |
 | --- | --- | --: | --: | --: | --: | --: |
 | signed | before | 27 | 0 | 40 | 583 | 331 |
-|  | after | 27 | 0 | 2 | 624 | 328 |
+|  | after | 27 | 0 | 2 | 638 | 317 |
 | multi-digit | before | 417 | 191 | 0 | 13 | 239 |
-|  | after | 137 | 3 | 5 | 476 | 239 |
+|  | after | 137 | 3 | 5 | 512 | 232 |
 | decimal | before | 110 | 0 | 0 | 0 | 201 |
-|  | after | 26 | 38 | 0 | 46 | 201 |
+|  | after | 27 | 0 | 0 | 100 | 193 |
 | fraction | before | 57 | 0 | 0 | 0 | 144 |
-|  | after | 12 | 45 | 0 | 0 | 144 |
+|  | after | 12 | 0 | 0 | 52 | 137 |
 | fact | before | 343 | 0 | 28 | 175 | 191 |
-|  | after | 342 | 0 | 3 | 205 | 190 |
+|  | after | 346 | 0 | 4 | 223 | 189 |
 | all | before | 954 | 191 | 68 | 771 | 1106 |
-|  | after | 544 | 86 | 10 | 1351 | 1102 |
+|  | after | 549 | 3 | 11 | 1525 | 1068 |
 
 The step check looked at the first 2 operation keys of a support; it now looks at 4.
 
@@ -116,27 +141,25 @@ Where exposed calculations stop short of recoverable (after):
 
 | Reason | Calculations |
 | --- | --: |
-| not filed under number.multiplication-tables | 342 |
+| not filed under number.multiplication-tables | 346 |
 | not filed under number.multi-digit-add-subtract | 84 |
-| no askable fraction-multiply question on that key | 40 |
 | not filed under number.long-division | 30 |
-| not filed under number.decimal-product | 25 |
+| not filed under number.decimal-product | 26 |
 | not filed under number.multi-multiplication | 23 |
 | not filed under number.integer-add | 20 |
-| no askable decimal-product question on that key | 19 |
-| no askable decimal-operations question on that key | 19 |
 | not filed under number.fraction-multiply | 12 |
 | the skill is not among the problem's supports | 9 |
 | not filed under number.integer-multiply | 7 |
-| no askable fraction-add question on that key | 5 |
 | no askable long-division question on that key | 3 |
+| beyond the 4 the step check looks at | 2 |
+| not filed under number.decimal-operations | 1 |
 
 ## By class band (after)
 
 | Band | Families | hidden | partly-hidden | exposed | no-arithmetic | unsupported | insufficient-coverage | audit-error |
 | --- | --: | --: | --: | --: | --: | --: | --: | --: |
-| Classes 6–10 | 410 | 63 | 93 | 87 | 49 | 89 | 29 | 0 |
-| Classes 1–5 | 359 | 54 | 38 | 69 | 110 | 75 | 13 | 0 |
+| Classes 6–10 | 410 | 57 | 89 | 91 | 49 | 90 | 34 | 0 |
+| Classes 1–5 | 359 | 54 | 37 | 70 | 110 | 75 | 13 | 0 |
 | Classes 11–12 | 350 | 123 | 27 | 8 | 33 | 133 | 26 | 0 |
 
 The band is the class the questions are actually placed in (effective placement), not the class the competency is introduced in.
@@ -249,19 +272,19 @@ Families whose generated questions are placed in a different class from the one 
 | Family | v1 | v2 | Introduced → placed | Hidden (verified) | Exposed: recoverable / all | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | `abcupord` | hidden | no-arithmetic | 2 → 2–2 | none | 0 / 0 |  |
-| `aqogive` | partly-hidden | partly-hidden | 10 → 10–10 | q#-width·subtract·MA:subtract:borrow (2%) | 9 / 15 | 1 kind of step name arithmetic the audit cannot take apart (q#-share); opaque: q#-share |
+| `aqogive` | partly-hidden | partly-hidden | 10 → 10–10 | q#-width·subtract·MA:subtract:borrow (2%) | 15 / 15 | 1 kind of step name arithmetic the audit cannot take apart (q#-share); opaque: q#-share |
 | `apmmul` | not listed | exposed | 10 → 10–10 | none | 5 / 6 |  |
 | `apcode` | hidden | hidden | 10 → 12–12 | inverse·multiply·IM:multiply:1 (50%) | 0 / 0 | 7 new numbers the audit cannot derive; 2 kinds of step name arithmetic the audit cannot take apart (decode, encode); opaque: decode; opaque: encode |
 | `aqsym` | hidden | hidden | 10 → 12–12 | combine·add·IA:add:-- (20%); combine·add·IA:add:-+ (20%); combine·add·IA:add:+- (20%); combine·multiply·MT (50%); combine·subtract·IA:add:-- (40%); combine·subtract·IA:add:+- (30%); combine·subtract·IA:subtract:-- (20%); combine·subtract·IA:subtract:+- (40%); halve·divide·DP:divide (80%); halve·divide·IM:divide:1 (80%); halve·divide·MT (60%) | 0 / 0 |  |
-| `angstep` | partly-hidden | partly-hidden | 10 → 10–10 | x-x#·subtract·DO:subtract (31%) | 9 / 11 |  |
-| `ahzk` | partly-hidden | partly-hidden | 10 → 10–10 | product·multiply·IM:multiply:1 (22%); substitute·multiply·IM:multiply:1 (22%); substitute·multiply·IM:multiply:2 (13%) | 5 / 6 | 6 new numbers the audit cannot derive |
+| `angstep` | partly-hidden | exposed | 10 → 10–10 | none | 13 / 13 |  |
+| `ahzk` | not listed | unsupported | 10 → 10–10 | none | 10 / 13 | 2 new numbers the audit cannot derive |
 | `cdist` | not listed | unsupported | 10 → 10–10 | none | 7 / 8 | 1 kind of step name arithmetic the audit cannot take apart (root); opaque: root |
 | `disc` | not listed | exposed | 10 → 10–10 | none | 4 / 5 |  |
-| `amcombv` | not listed | hidden | 10 → 10–10 | total·add·DO:add (33%); total·add·FR:add (47%); total·add·MA:add:carry (20%) | 0 / 0 |  |
-| `amcombs` | not listed | hidden | 10 → 10–10 | hem·multiply·DP:multiply (15%); hem·multiply·MM:1 (10%); total·add·DO:add (55%); total·add·MA:add:carry (40%) | 0 / 0 |  |
-| `amrecast` | partly-hidden | partly-hidden | 10 → 10–10 | length·divide·FR:divide (7%); length·multiply·FR:multiply (11%); x-b#·divide·MT (3%); x-top·multiply·MM:1 (1%); x-top·multiply·MM:2 (8%); x-top·multiply·MT (1%) | 21 / 22 | 4 of 18 solution shapes not sampled (2% of candidates); 2 kinds of step name arithmetic the audit cannot take apart (x-half, x-q); opaque: x-half; opaque: x-q |
-| `amcube` | partly-hidden | partly-hidden | 10 → 10–10 | part·divide·DP:divide (13%); total·add·DO:add (30%); total·add·FR:add (17%); total·add·MA:add:carry (33%); total·subtract·FR:subtract (14%) | 8 / 9 | 8 of 22 solution shapes not sampled (18% of candidates); 2 kinds of step name arithmetic the audit cannot take apart (x-part-c#, x-part-m#); opaque: x-part-c#;… |
-| `ammodel` | partly-hidden | partly-hidden | 10 → 10–10 | total·add·DO:add (20%); total·add·FR:add (38%); total·add·MA:add:carry (26%) | 4 / 5 | 6 of 20 solution shapes not sampled (4% of candidates); 2 kinds of step name arithmetic the audit cannot take apart (x-p#-c#, x-p#-m#); opaque: x-p#-c#; opaque… |
+| `amcombv` | partly-hidden | insufficient-coverage | 10 → 10–10 | none | 19 / 19 | 60 of 74 solution shapes not sampled (60% of candidates); 5 unverified candidate calculations |
+| `amcombs` | partly-hidden | insufficient-coverage | 10 → 10–10 | none | 31 / 32 | 19 unverified candidate calculations |
+| `amrecast` | partly-hidden | partly-hidden | 10 → 10–10 | x-b#·divide·MT (3%); x-top·multiply·MM:1 (1%); x-top·multiply·MM:2 (8%); x-top·multiply·MT (1%) | 29 / 30 | 4 of 18 solution shapes not sampled (2% of candidates); 2 kinds of step name arithmetic the audit cannot take apart (x-half, x-q); opaque: x-half; opaque: x-q |
+| `amcube` | partly-hidden | insufficient-coverage | 10 → 10–10 | none | 14 / 14 | 8 of 22 solution shapes not sampled (18% of candidates); 19 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (x-p… |
+| `ammodel` | partly-hidden | insufficient-coverage | 10 → 10–10 | none | 9 / 9 | 12 of 26 solution shapes not sampled (6% of candidates); 30 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (x-p… |
 
 ## Declared needs against what the questions do
 
@@ -273,9 +296,9 @@ question-needs@1 no longer silences a finding. Families whose `needs` disagree w
 
 ## Version 1 against version 2
 
-- 142 families hide arithmetic in both.
-- 77 families version 1 listed are not confirmed by version 2 (7 exposed, 5 no-arithmetic, 53 unsupported, 12 insufficient-coverage). Those now exposed or no-arithmetic were version 1 false positives or have a calculation version 2 cannot verify; those now unsupported are unknown, not cleared.
-- 256 families version 2 finds hiding verified arithmetic were not in version 1 (its false negatives: rare branches, decimals, fractions, sums that regroup, families silenced by `needs`).
+- 138 families hide arithmetic in both.
+- 83 families version 1 listed are not confirmed by version 2 (9 exposed, 5 no-arithmetic, 52 unsupported, 17 insufficient-coverage). Those now exposed or no-arithmetic were version 1 false positives or have a calculation version 2 cannot verify; those now unsupported are unknown, not cleared.
+- 249 families version 2 finds hiding verified arithmetic were not in version 1 (its false negatives: rare branches, decimals, fractions, sums that regroup, families silenced by `needs`).
 
 Version 1 findings not confirmed:
 
@@ -301,6 +324,11 @@ Version 1 findings not confirmed:
 | `aieuler` | partly-hidden | exposed | every calculation found is a step |
 | `akfreq` | partly-hidden | insufficient-coverage | 15 of 29 solution shapes not sampled (23% of candidates) |
 | `akmex` | hidden | insufficient-coverage | 19 of 33 solution shapes not sampled (31% of candidates); 12 unverified candidate calculations |
+| `amcombs` | partly-hidden | insufficient-coverage | 19 unverified candidate calculations |
+| `amcombv` | partly-hidden | insufficient-coverage | 60 of 74 solution shapes not sampled (60% of candidates); 5 unverified candidate calculations |
+| `amcube` | partly-hidden | insufficient-coverage | 8 of 22 solution shapes not sampled (18% of candidates); 19 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take … |
+| `ammodel` | partly-hidden | insufficient-coverage | 12 of 26 solution shapes not sampled (6% of candidates); 30 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take … |
+| `angstep` | partly-hidden | exposed | every calculation found is a step |
 | `anpow0` | hidden | unsupported | 10 new numbers the audit cannot derive |
 | `aofclass` | hidden | insufficient-coverage | 2 unverified candidate calculations; 8 new numbers the audit cannot derive |
 | `aogpcv` | hidden | unsupported | 1 kind of step name arithmetic the audit cannot take apart (ratio) |
@@ -351,13 +379,14 @@ Version 1 findings not confirmed:
 | `atvar` | partly-hidden | unsupported | 3 kinds of step name arithmetic the audit cannot take apart (ex#, mean, var) |
 | `atvol` | partly-hidden | unsupported | 2 kinds of step name arithmetic the audit cannot take apart (triple, volume) |
 | `atvtp` | hidden | unsupported | 2 kinds of step name arithmetic the audit cannot take apart (combine, dots) |
+| `auaps` | partly-hidden | exposed | every calculation found is a step |
 | `aulpow` | hidden | unsupported | 1 kind of step name arithmetic the audit cannot take apart (value) |
 | `ausbd` | hidden | unsupported | 2 kinds of step name arithmetic the audit cannot take apart (sub, value) |
 | `avlat` | hidden | unsupported | 3 kinds of step name arithmetic the audit cannot take apart (carry, d#, diag) |
 | `avlow` | hidden | insufficient-coverage | 1 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (hcf) |
 | `avpest` | partly-hidden | unsupported | 1 kind of step name arithmetic the audit cannot take apart (digits) |
 | `avtab` | partly-hidden | exposed | every calculation found is a step |
-| `pct` | partly-hidden | unsupported | 1 kind of step name arithmetic the audit cannot take apart (one) |
+| `pct` | partly-hidden | insufficient-coverage | 2 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (one, scale) |
 
 ## Remaining unknowns
 
@@ -365,7 +394,7 @@ Version 1 findings not confirmed:
 
 None.
 
-### unsupported (297)
+### unsupported (298)
 
 | Class | Family | Competency | Why |
 | --: | --- | --- | --- |
@@ -474,7 +503,6 @@ None.
 | 7 | `avzero` | number.exponents | 2 kinds of step name arithmetic the audit cannot take apart (subtract-powers, value) |
 | 7 | `awinc` | geometry.triangle-concurrency | 1 kind of step name arithmetic the audit cannot take apart (base) |
 | 7 | `meet` | algebra.linear-equations | 1 kind of step name arithmetic the audit cannot take apart (try) |
-| 7 | `pct` | number.percentage | 1 kind of step name arithmetic the audit cannot take apart (one) |
 | 7 | `pow` | number.exponents | 1 kind of step name arithmetic the audit cannot take apart (power) |
 | 8 | `aelinw` | algebra.linear-rational | 14 new numbers the audit cannot derive |
 | 8 | `ahfrac` | algebra.linear-rational | 1 kind of step name arithmetic the audit cannot take apart (collect) |
@@ -507,6 +535,8 @@ None.
 | 9 | `anstack` | statistics.stacked-bar-charts | 1 kind of step name arithmetic the audit cannot take apart (shares) |
 | 9 | `antree` | probability.tree-diagrams | 2 kinds of step name arithmetic the audit cannot take apart (branches, second) |
 | 9 | `surd` | number.radicals | 16 new numbers the audit cannot derive; 1 kind of step name arithmetic the audit cannot take apart (op-square) |
+| 10 | `ahzk` | algebra.polynomial-zeros | 2 new numbers the audit cannot derive |
+| 10 | `ajzero` | algebra.polynomial-zeros | 27 new numbers the audit cannot derive |
 | 10 | `al3sys` | algebra.linear-systems-three-variables | 2 new numbers the audit cannot derive; 2 kinds of step name arithmetic the audit cannot take apart (back, eliminate) |
 | 10 | `alcomp` | algebra.function-operations | 2 kinds of step name arithmetic the audit cannot take apart (inner, outer) |
 | 10 | `alfop` | algebra.function-operations | 2 new numbers the audit cannot derive; 2 kinds of step name arithmetic the audit cannot take apart (f, g) |
@@ -667,7 +697,7 @@ None.
 | 12 | `austd` | calculus.indefinite-integrals | 1 kind of step name arithmetic the audit cannot take apart (sum) |
 | 12 | `avdraw` | probability.conditional | 3 kinds of step name arithmetic the audit cannot take apart (bb, rr, second) |
 
-### insufficient-coverage (68)
+### insufficient-coverage (73)
 
 | Class | Family | Competency | Why |
 | --: | --- | --- | --- |
@@ -699,6 +729,7 @@ None.
 | 7 | `ajmilr` | number.indian-international-numeration | 1 unverified candidate calculations; 13 new numbers the audit cannot derive |
 | 7 | `akcrypt` | reasoning.digit-puzzles | 1 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (ones, tens) |
 | 7 | `akpar` | reasoning.parity | 9 of 23 solution shapes not sampled (18% of candidates) |
+| 7 | `pct` | number.percentage | 2 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (one, scale) |
 | 8 | `ahidn` | algebra.identities | 4 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (use) |
 | 8 | `aipolyreg` | geometry.polygon-angles | 5 unverified candidate calculations; 3 kinds of step name arithmetic the audit cannot take apart (sides, sum, triangles) |
 | 8 | `ajcip` | number.compound-interest | 3 unverified candidate calculations; 3 kinds of step name arithmetic the audit cannot take apart (amount, period, si) |
@@ -709,6 +740,10 @@ None.
 | 10 | `agediv` | number.euclid-algorithm | 41 of 55 solution shapes not sampled (35% of candidates); 35 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (div#-q) |
 | 10 | `alpsq` | algebra.polynomial-square-root | 6 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (first) |
 | 10 | `alsysx` | algebra.linear-systems | 2 unverified candidate calculations; 18 new numbers the audit cannot derive |
+| 10 | `amcombs` | measurement.combined-solids | 19 unverified candidate calculations |
+| 10 | `amcombv` | measurement.combined-solids | 60 of 74 solution shapes not sampled (60% of candidates); 5 unverified candidate calculations |
+| 10 | `amcube` | measurement.combined-solids | 8 of 22 solution shapes not sampled (18% of candidates); 19 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (x-part-c#, x-… |
+| 10 | `ammodel` | measurement.combined-solids | 12 of 26 solution shapes not sampled (6% of candidates); 30 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (x-p#-c#, x-p#… |
 | 10 | `ansure` | probability.complements | 3 unverified candidate calculations |
 | 10 | `antwo` | trigonometry.heights-distances | 2 unverified candidate calculations; 14 new numbers the audit cannot derive |
 | 10 | `apmcon` | algebra.matrices | 86 of 100 solution shapes not sampled (68% of candidates); 8 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (diff-#, entr… |
@@ -746,9 +781,7 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 
 | Class | Family | Competency | File | Verdict | Hidden calculations (rate, forms, how verified) | Example |
 | --: | --- | --- | --- | --- | --- | --- |
-| 10 | `ahzk` | algebra.polynomial-zeros | fam/b08.ts | partly-hidden | product·multiply·IM:multiply:1 (22%, mt, law); substitute·multiply·IM:multiply:1 (22%, t, law); substitute·multiply·IM:multiply:2 (13%, mt, law) | product: 2 × (−2) = (−4) |
 | 10 | `ajzchk` | algebra.polynomial-zeros | fam/b10.ts | partly-hidden | check·divide·IM:divide:1 (32%, t, law); check·divide·DP:divide (30%, t, law); check·divide·FR:divide (17%, t, law); op-minus-b-over-a-top·multiply·IM:multiply:1 (15%, t, law); check·multiply·IM:multiply:1 (13%, t, law); +8 more | check: (−50) ÷ 8 = (−6.25) |
-| 10 | `ajzero` | algebra.polynomial-zeros | fam/b10.ts | hidden | zeros·add·IA:add:+- (33%, t, law); zeros·multiply·IM:multiply:1 (20%, t, law); zeros·multiply·IM:multiply:2 (13%, t, law) | zeros: 14 + (−9) = 5 |
 | 10 | `aldisk` | algebra.polynomial-zeros | fam/b12.ts | partly-hidden | disc·divide·IM:divide:2 (62%, mt, law) | disc: (−10) ÷ (−10) = 1 |
 | 10 | `alform` | algebra.polynomial-zeros | fam/b12.ts | hidden | product·multiply·IM:multiply:1 (17%, t, declared) | product: 1 × (−4) = (−4) |
 | 10 | `almeth` | algebra.linear-systems | fam/b12.ts | hidden | solve·divide·IM:divide:1 (47%, t, law); solve·divide·MT (13%, t, law); solve·divide·IM:divide:2 (7%, t, law) | solve: (−65) ÷ 13 = (−5) |
@@ -756,9 +789,6 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 10 | `alsump` | sequences.power-sums | fam/b12.ts | partly-hidden | general·multiply·MT (29%, mt, law); general·multiply·IM:multiply:2 (4%, t, law) | general: 2 × 2 = 4 |
 | 10 | `aodkr` | algebra.quadratic-discriminant | fam/b15.ts | partly-hidden | four-a·divide·IM:divide:2 (31%, mt, law) | four-a: (−7) ÷ (−7) = 1 |
 | 10 | `apmeq` | algebra.matrices | fam/b16.ts | partly-hidden | solve·subtract·IA:subtract:-- (21%, mt, law); solve·divide·IM:divide:2 (13%, mt, law) | solve: (−10) − (−10) = 0 |
-| 10 | `auapis` | algebra.arithmetic-sequences | fam/b21.ts | hidden | diffs·subtract·IA:add:+- (30%, t, law); diffs·subtract·IA:subtract:-- (20%, t, law); diffs·subtract·IA:add:-- (10%, t, law); diffs·subtract·MA:subtract:borrow (10%, t, law) | diffs: 11 − 13 = (−2) |
-| 10 | `auapln` | algebra.arithmetic-sequences | fam/b21.ts | hidden | intercept·subtract·IA:add:+- (30%, mtw, law); slope·subtract·MA:subtract:borrow (10%, t, law) | intercept: 2 − 6 = (−4) |
-| 10 | `auaps` | algebra.arithmetic-sequences | fam/b21.ts | hidden | last·subtract·IA:add:+- (40%, mtw, law) | last: 6 − 7 = (−1) |
 | 10 | `auqcs` | algebra.quadratics | fam/b21.ts | partly-hidden | adjust·divide·IM:divide:1 (100%, mt, law); adjust·divide·LD:1 (88%, mt, law); adjust·divide·DP:divide (13%, mt, law) | adjust: (−141) ÷ 4 = (−35.25) |
 | 10 | `auqsplit` | algebra.quadratics | fam/b21.ts | partly-hidden | factor·divide·IM:divide:1 (31%, t, law) | factor: (−18) ÷ 2 = (−9) |
 | 10 | `aiwiper` | measurement.sectors | fam/b09.ts | partly-hidden | inner·multiply·FR:multiply (27%, mt, law2); outer·multiply·FR:multiply (27%, mt, law2); sector·multiply·FR:multiply (27%, mt, law2); leaf·multiply·MM:1 (23%, mt, law); quarters·multiply·FR:multiply (23%, mt, law); +5 more | inner: 120/360 × 22/7 = 1.047619048 |
@@ -767,14 +797,10 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 10 | `ambptc` | geometry.similarity | fam/b13.ts | hidden | ratios·divide·DP:divide (80%, t, law); ratios·divide·FR:divide (60%, t, law) | ratios: 1 ÷ 8 = 0.125 |
 | 10 | `amceva` | geometry.ceva-menelaus | fam/b13.ts | partly-hidden | solve·divide·DP:divide (94%, mtw, law); solve·divide·FR:divide (38%, mtw, law) | solve: 1 ÷ 2 = 0.5 |
 | 10 | `amclock` | measurement.sectors | fam/b13.ts | partly-hidden | part·multiply·FR:multiply (80%, mtw, law); whole·multiply·DP:multiply (40%, mtw, law2); part·multiply·DP:multiply (20%, mtw, law); whole·multiply·FR:multiply (10%, mtw, law2) | part: 60/360 × 154 = 25.666666667 |
-| 10 | `amcombs` | measurement.combined-solids | fam/b13.ts | hidden | total·add·DO:add (55%, mtw, law); total·add·MA:add:carry (40%, mtw, law); hem·multiply·DP:multiply (15%, mtw, law); hem·multiply·MM:1 (10%, mtw, law) | total: 113.04 + 339.12 = 452.16 |
-| 10 | `amcombv` | measurement.combined-solids | fam/b13.ts | hidden | total·add·FR:add (47%, mtw, law); total·add·DO:add (33%, mtw, law); total·add·MA:add:carry (20%, t, law) | total: 1386 + 4312/3 = 2823.333333333 |
 | 10 | `amctan` | geometry.circle-tangents | fam/b13.ts | hidden | compare·add·MA:add:carry (10%, t, law) | compare: 18 + 13 = 31 |
-| 10 | `amcube` | measurement.combined-solids | fam/b13.ts | partly-hidden | total·add·MA:add:carry (33%, mtw, law); total·add·DO:add (30%, mtw, law); total·add·FR:add (17%, mtw, law); total·subtract·FR:subtract (14%, mtw, law); part·divide·DP:divide (13%, mtw, law) | total: 2166 + 154 = 2320 |
 | 10 | `amfrust` | measurement.frustum | fam/b13.ts | hidden | tsa·add·FR:add (33%, mtw, law); slant·subtract·MA:subtract:borrow (7%, t, law) | tsa: 3740/7 + 12892/7 = 2376 |
 | 10 | `ammen` | geometry.ceva-menelaus | fam/b13.ts | hidden | product·multiply·FR:multiply (80%, t, law2); product·multiply·DP:multiply (40%, t, law2); product·multiply·MT (20%, t, law2) | product: 1/4 × 2/3 = 0.166666667 |
-| 10 | `ammodel` | measurement.combined-solids | fam/b13.ts | partly-hidden | total·add·FR:add (38%, mt, law); total·add·MA:add:carry (26%, mt, law); total·add·DO:add (20%, mt, law) | total: 308 + 2156/3 = 1026.666666667 |
-| 10 | `amrecast` | measurement.combined-solids | fam/b13.ts | partly-hidden | length·multiply·FR:multiply (11%, mtw, law); x-top·multiply·MM:2 (8%, t, law); length·divide·FR:divide (7%, t, law); x-b#·divide·MT (3%, mtw, law); x-top·multiply·MM:1 (1%, mtw, law); +1 more | length: 4/3 × 8 = 10.666666667 |
+| 10 | `amrecast` | measurement.combined-solids | fam/b13.ts | partly-hidden | x-top·multiply·MM:2 (8%, t, law); x-b#·divide·MT (3%, mtw, law); x-top·multiply·MM:1 (1%, mtw, law); x-top·multiply·MT (1%, mtw, law) | x-top: 16 × 16 = 256 |
 | 10 | `amsecinv` | measurement.sectors | fam/b13.ts | hidden | angle·divide·DP:divide (67%, mtw, law2); angle·multiply·DP:multiply (67%, mtw, law2); circ·multiply·FR:multiply (33%, mtw, law2) | angle: 77 ÷ 154 = 0.5 |
 | 10 | `amsim` | geometry.similarity | fam/b13.ts | hidden | scale·divide·DP:divide (80%, mtw, law); perim-scaled·multiply·DP:multiply (40%, mtw, law); side·multiply·DP:multiply (40%, mtw, law); scale·divide·MT (20%, t, law); perim-scaled·multiply·MM:1 (10%, t, law); +1 more | scale: 2.25 ÷ 3 = 0.75 |
 | 10 | `amsimang` | geometry.similarity | fam/b13.ts | hidden | angle·subtract·MA:subtract:borrow (80%, mtw, declared) | angle: 150 − 55 = 95 |
@@ -785,7 +811,6 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 10 | `ancomps` | trigonometry.ratios | fam/b14.ts | hidden | complement·add·MA:add:carry (40%, t, law) | complement: 42 + 48 = 90 |
 | 10 | `angmean` | statistics.grouped-mean | fam/b14.ts | hidden | mean·divide·DP:divide (60%, t, law); mean·divide·LD:2 (40%, mtw, law) | mean: 2070 ÷ 50 = 41.4 |
 | 10 | `angmode` | statistics.grouped-mean | fam/b14.ts | hidden | formula·subtract·MA:subtract:borrow (20%, t, law) | formula: 50 − 45 = 5 |
-| 10 | `angstep` | statistics.grouped-mean | fam/b14.ts | partly-hidden | x-x#·subtract·DO:subtract (31%, mt, law) | x-x1: 12.5 − 10 = 2.5 |
 | 10 | `anratio` | trigonometry.ratios | fam/b14.ts | hidden | ratio·divide·FR:divide (15%, mt, law); ratio·divide·DP:divide (10%, mt, law) | ratio: 1 ÷ 3 = 0.333333333 |
 | 10 | `ansecpt` | trigonometry.identities | fam/b14.ts | hidden | conjugate·divide·DP:divide (60%, mtw, law); conjugate·divide·FR:divide (40%, t, law) | conjugate: 1 ÷ 3/2 = 0.666666667 |
 | 10 | `antable` | trigonometry.ratios | fam/b14.ts | hidden | mean-difference·subtract·MA:subtract:borrow (13%, t, law) | mean-difference: 50 − 48 = 2 |
@@ -989,7 +1014,6 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 5 | `avfwq` | number.fraction-multiply | fam/b22.ts | partly-hidden | keep·divide·FR:divide (31%, mtw, law); keep·divide·MT (13%, t, law); keep·divide·DP:divide (6%, t, law) | keep: 2 ÷ 3 = 0.666666667 |
 | 5 | `avvcmp` | measurement.volume-cubes | fam/b22.ts | hidden | a·multiply·MT (100%, tw, declared); b·multiply·MT (100%, tw, declared); a·multiply·MM:1 (60%, t, declared); b·multiply·MM:1 (40%, tw, declared) | a: 2 × 2 = 4 |
 | 5 | `faddu` | number.fraction-add | families.ts | partly-hidden | add·add·FR:add (75%, mt, law); rename·multiply·FR:multiply (50%, mt, law); rename·multiply·DP:multiply (38%, mt, law); add·add·DO:add (13%, mt, law) | add: 1/2 + 1/3 = 0.833333333 |
-| 5 | `fmulw` | number.fraction-multiply | families.ts | partly-hidden | result·divide·DP:divide (38%, t, law); result·divide·MT (38%, t, law); result·divide·FR:divide (13%, mt, law) | result: 6 ÷ 4 = 1.5 |
 | 5 | `mean4` | statistics.averages-intro | families.ts | partly-hidden | total·add·MA:add:carry (13%, t, declared) | total: 28 + 12 = 40 |
 | 5 | `afpaint` | geometry.nets | fam/b06.ts | hidden | count·multiply·MT (27%, mtw, law2) | count: 2 × 4 = 8 |
 | 5 | `afpside` | geometry.quadrilateral-classification | fam/b06.ts | partly-hidden | side·multiply·MT (28%, mtw, law2) | side: 2 × 2 = 4 |

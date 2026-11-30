@@ -38,7 +38,13 @@ export const ARITHMETIC = new Set([IM, IA, MT, MMUL, LDIV]);
 export const STEP_CHECK = "step:";
 export const stepCheckContext = (original: string) => `step-check:${original}`;
 
-type Step = { op: string; competency: string; inputs: readonly unknown[]; value: unknown; uses?: string };
+type Step = {
+  op: string; competency: string; inputs: readonly unknown[]; value: unknown; uses?: string;
+  /** written-fractions@1: the numbers are written as fractions ("1/2 + 1/4", "6 × 3/4"), so the step is fraction work even though,
+   *  as numbers, they end (0.5, 0.25). Only a calculation read from a prompt sets it: a step carries numbers, and 0.5 alone cannot
+   *  say whether the child saw 1/2 or 0.5. */
+  fractions?: boolean;
+};
 const nums = (s: Pick<Step, "inputs" | "value">): [number, number, number] | null =>
   s.inputs.length === 2 && s.inputs.every((x) => typeof x === "number" && Number.isFinite(x)) && typeof s.value === "number" ? [s.inputs[0] as number, s.inputs[1] as number, s.value] : null;
 const RESULT: Record<string, (a: number, b: number) => number> = { multiply: (a, b) => a * b, divide: (a, b) => a / b, add: (a, b) => a + b, subtract: (a, b) => a - b };
@@ -73,11 +79,12 @@ function identity(s: Pick<Step, "op" | "inputs">): boolean {
 /**
  * exact-ops@1: the arithmetic skill a step's operation exercises, wider than operation-tags@1. The sign rules and whole-number
  * products and quotients are arithmeticTag's, unchanged. Beyond them: an operand that does not end (1/3) is fraction work, one
- * that ends (2.5) is decimal work (× and ÷: the product skills; + and −: the adding skills); a whole-number quotient that is not
+ * that ends (2.5) is decimal work (× and ÷: the product skills; + and −: the adding skills), unless the step says its numbers are
+ * written as fractions (1/2 + 1/4 is fraction work, 0.5 + 0.25 is decimal work); a whole-number quotient that is not
  * whole is a decimal (7 ÷ 2) or a fraction (25 ÷ 6); a whole-number sum or difference that regroups, with both numbers of two
  * digits or one of three, is multi-digit addition and subtraction. Anything else (7 + 2, 40 + 30, × 1) is null.
  */
-export function operationSkill(s: Pick<Step, "op" | "inputs" | "value">): string | null {
+export function operationSkill(s: Pick<Step, "op" | "inputs" | "value" | "fractions">): string | null {
   const t = arithmeticTag(s);
   if (t) return t;
   const n = nums(s), f = RESULT[s.op];
@@ -86,7 +93,7 @@ export function operationSkill(s: Pick<Step, "op" | "inputs" | "value">): string
   if (a < 0 || b < 0) return null;
   const product = s.op === "multiply" || s.op === "divide";
   if (product ? a === 0 || b === 0 || b === 1 || (s.op === "multiply" && a === 1) : a === 0 || b === 0) return null;
-  if (!whole(a) || !whole(b)) return !ends(a) || !ends(b) ? (product ? FR_MUL : FR_ADD) : product ? DEC_PROD : DEC_OPS;
+  if (!whole(a) || !whole(b)) return s.fractions || !ends(a) || !ends(b) ? (product ? FR_MUL : FR_ADD) : product ? DEC_PROD : DEC_OPS;
   if (s.op === "divide") return whole(v) ? null : ends(v) ? DEC_PROD : FR_MUL;
   if (product) return null;
   return (Math.min(a, b) >= 10 || Math.max(a, b) >= 100) && regroup(s.op, a, b) ? MDAS : null;
@@ -152,6 +159,31 @@ export function promptStep(prompt: string, competency: string): Step | null {
   const a = Number(m[1].replace("−", "-")), b = Number(m[3].replace("−", "-"));
   const op = m[2] === "×" ? "multiply" : m[2] === "÷" ? "divide" : m[2] === "+" ? "add" : "subtract";
   return { op, competency, inputs: [a, b], value: RESULT[op](a, b) };
+}
+/**
+ * written-numbers@1: the same for a prompt whose numbers are decimals or fractions, in the two ways the decimal and fraction
+ * questions are written: "5.7 × 1.4 = ?", "0.04 × 1000 = ?", "1/5 + 3/8 = ?", "5 × 4/7 = ?", "1/2 + 1 1/9 = ?" and
+ * "Work out 17.4 − 1.29." Without it a decimal or a fraction question shows no step for its own calculation (its method steps
+ * work in whole numbers: the digits, then the decimal places; a common denominator, then the tops), so recovery had nothing to
+ * ask on that operation alone. A calculation with a written fraction is marked `fractions` (1/2 + 1/4 is fraction addition, not
+ * 0.5 + 0.25). Kept apart from promptStep, which is also how the step check ranks its questions: a whole-number prompt
+ * ("120 ÷ 25 = ?" for a step 7 ÷ 2) is still asked before one written with a decimal point ("32.8 ÷ 8 = ?").
+ */
+const WRITTEN = String.raw`(\d+ \d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)`;
+const WRITTEN_PROMPT = [new RegExp(String.raw`^\s*${WRITTEN}\s*([×÷+−])\s*${WRITTEN}\s*=\s*\?`), new RegExp(String.raw`^\s*Work out ${WRITTEN} ([×÷+−]) ${WRITTEN}\.`)];
+/** "1 1/9" → 10/9, "4/7", "1.29", "25" */
+const written = (t: string): number => { const m = /^(?:(\d+) )?(\d+)\/(\d+)$/.exec(t); return m ? Number(m[1] ?? 0) + Number(m[2]) / Number(m[3]) : Number(t); };
+const OPS: Record<string, string> = { "×": "multiply", "÷": "divide", "+": "add", "−": "subtract" };
+export function writtenStep(prompt: string, competency: string): Step | null {
+  for (const re of WRITTEN_PROMPT) {
+    const w = re.exec(prompt);
+    // two whole numbers are promptStep's, in its one form: "Work out 345 + 278." is read no differently from before
+    if (!w || !/[./]/.test(w[1] + w[3])) continue;
+    const a = written(w[1]), b = written(w[3]), op = OPS[w[2]], value = RESULT[op](a, b);
+    if (!Number.isFinite(value)) return null;
+    return { op, competency, inputs: [a, b], value, ...(w[1].includes("/") || w[3].includes("/") ? { fractions: true } : {}) };
+  }
+  return null;
 }
 
 export interface StepCheckDeps {

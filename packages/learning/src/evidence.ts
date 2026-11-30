@@ -24,7 +24,7 @@ import { creditOf } from "./grade";
 import { canonical, isCorrect, moduleFor, question, questions, problems, type Question } from "./content";
 import { graph } from "./graph";
 import { problemOf } from "./families";
-import { ARITHMETIC, keysOf, opKey, promptStep } from "./step-check";
+import { ARITHMETIC, keysOf, opKey, promptStep, writtenStep } from "./step-check";
 import type { Attempt, LearnerRecords } from "./records";
 import { heldByTeaching, unitStates } from "./skill-units";
 import { releaseOf, setActiveRegistry, type Registry } from "./review";
@@ -340,7 +340,8 @@ export function questionSteps(qid: string) {
   // a plain calculation in the prompt is a step too, as the child sees it: "35 − (−11) = ?" subtracts a negative, even where the
   // problem's own steps write it as 35 + 11
   let shown: ReturnType<typeof promptStep> = null;
-  try { const q = question(qid); shown = promptStep(q.prompt, q.competency); } catch { /* not a question */ }
+  // (written-numbers@1: also when it is written with decimals or fractions, "5.7 × 1.4 = ?", "1/5 + 3/8 = ?")
+  try { const q = question(qid); shown = promptStep(q.prompt, q.competency) ?? writtenStep(q.prompt, q.competency); } catch { /* not a question */ }
   if (!p) return shown ? [shown] : [];
   let own = ""; try { own = stepTarget(question(qid).competency); } catch { /* unknown */ }
   const steps = own === "MATH.number.integer-add" ? asWorked(p.steps) : p.steps;

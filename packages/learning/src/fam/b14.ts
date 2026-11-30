@@ -3225,7 +3225,9 @@ function put(steps: Step[], before: string, more: Step[]): Step[] {
   return [...steps.slice(0, at), ...more, ...steps.slice(at)];
 }
 const pn = (x: number) => (x < 0 ? `(${n_(x)})` : n_(x));
-const xn = (x: number) => (Number.isInteger(x) ? n_(x) : fmt(x).replace(/^-/, "−"));
+/** exposed@3: a number that ends within two decimal places is written as that decimal (a class mark is 12.5, as the question
+ *  writes it, not 25/2); any other as a fraction */
+const xn = (x: number) => (Number.isInteger(x) ? n_(x) : Number.isInteger(Math.round(x * 100)) && Math.abs(Math.round(x * 100) - x * 100) < 1e-6 ? String(dv(x)).replace(/^-/, "−") : fmt(x).replace(/^-/, "−"));
 type Lab = [say: string, why: string];
 function exposed(d: Def, more: (p: number[], steps: Step[]) => Step[], labels: Record<string, Lab>): Def {
   const solve = d.solve, why = d.stepWhy, explain = d.explain;
@@ -3294,7 +3296,10 @@ const B14_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
       const marks = g.lows.map((l) => l + g.h / 2), a = marks[2];
       const us = [-2, -1, 0, 1, 2], vals = us.map((u) => (p[0] === 0 ? u * g.h : u));
       const nz = [0, 1, 3, 4];
-      const mk = g.lows.map((l, i) => xop(GM, `x-x${i + 1}`, "add", l, g.h / 2));
+      // exposed@3: the half class width every class mark adds is worked out first (in the assumed-mean form the width is not
+      // given, so it is read from the first class: upper limit − lower limit)
+      const half = [...(p[0] === 0 ? [xop(GM, "x-h", "subtract", g.lows[0] + g.h, g.lows[0])] : []), xop(GM, "x-half", "divide", g.h, 2)];
+      const mk = [...half, ...g.lows.map((l, i) => xop(GM, `x-x${i + 1}`, "add", l, g.h / 2))];
       const dev = nz.flatMap((i) => [xop(GM, `x-d${i + 1}`, "subtract", marks[i], a), ...(p[0] === 1 ? [xop(GM, `x-u${i + 1}`, "divide", us[i] * g.h, g.h)] : [])]);
       const prods = nz.map((i) => xop(GM, `x-f${i + 1}`, "multiply", g.fs[i], vals[i]));
       let run = g.fs[0] * vals[0];
@@ -3306,6 +3311,8 @@ const B14_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
       return put(put(st, "deviations", [...mk, ...dev]), "sum", [...prods, ...sums]);
     },
     {
+      "x-h": ["Class width", "The class width is a class's upper limit take away its lower limit; every class in the table has the same width."],
+      "x-half": ["Half-width of a class", "The middle of a class is half a class width above its lower limit, so halve the width first. Half of an odd number ends in .5."],
       "x-x#": ["Class mark", "A class is represented by its middle: the lower limit plus half the class width."],
       "x-d#": ["x − a", "Each deviation is the class mark take away the assumed mean; below the assumed mean it is negative."],
       "x-u#": ["u = d ÷ h", "Dividing by the class width makes the numbers smaller; a negative divided by a positive stays negative."],

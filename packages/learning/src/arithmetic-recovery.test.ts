@@ -37,7 +37,13 @@ const SLIP: Record<string, KidSlip> = {
   negPlusPos: { id: "negPlusPos", skill: IA, faulty: (op, a, b) => (op === "add" && a < 0 && b > 0 ? -(Math.abs(a) + b) : null) },
   // 7 ÷ 2 = 3: the part left over is dropped
   halfOdd: { id: "halfOdd", skill: DP, faulty: (op, a, b) => (op === "divide" && a > 0 && b > 0 && !Number.isInteger(a / b) ? Math.floor(a / b) : null) },
+  // 539/6 + 385/6 = 924/12: the tops are added and the bottoms are added
+  topsBottoms: { id: "topsBottoms", skill: FA, faulty: (op, a, b) => { if (op !== "add" || (whole(a) && whole(b))) return null; const [x, y] = [frac(a), frac(b)]; return (x[0] + y[0]) / (x[1] + y[1]); } },
 };
+const whole = (x: number) => Math.abs(x - Math.round(x)) < 1e-9;
+/** a value as the fraction in lowest terms a learner would have written it as: 89.8333… is 539/6 */
+function frac(x: number): [number, number] { for (let d = 1; d <= 1000; d++) if (whole(x * d)) return [Math.round(x * d), d]; throw new Error(`not a small fraction: ${x}`); }
+const written = (x: number) => { const [n, d] = frac(x); return d === 1 ? String(n) : `${n}/${d}`; };
 /** how the learner works each family, on its own arithmetic */
 const WORK: Record<string, Worker> = {
   // AB entry (i, j) = a_i1 × b_1j + a_i2 × b_2j
@@ -52,8 +58,15 @@ const WORK: Record<string, Worker> = {
     return String(sum);
   },
   // midpoint: ((x1 + x2) ÷ 2, (y1 + y2) ÷ 2)
-  // a learner who cannot add the two parts of a combined solid gets every such volume wrong (a fixed wrong answer)
-  amcombv: () => "1",
+  // a combined solid of radius 3.5k with π = 22/7: each part by its formula (worked right), then the parts added on the
+  // learner's own arithmetic. [s, k, H, h]: 0 a cone (h) on a hemisphere, 1 a cylinder (H) with a cone (h), 2 a capsule,
+  // 3 a cylinder with a hemisphere
+  amcombv: ([s, k, H, h], f) => {
+    const r = 3.5 * k, pi = 22 / 7, cyl = pi * r * r * H, cone = (pi * r * r * h) / 3, hem = (2 * pi * r * r * r) / 3;
+    return written(s === 0 ? f("add", hem, cone) : s === 1 ? f("add", cyl, cone) : s === 2 ? f("add", cyl, 2 * hem) : f("add", cyl, hem));
+  },
+  // a/b + c/d, on the learner's own arithmetic
+  faddu: ([a, b, c, d], f) => written(f("add", a / b, c / d)),
   almid: (_p, f, q) => { const m = /A\(([−\d]+), ([−\d]+)\) and B\(([−\d]+), ([−\d]+)\)/.exec(q.prompt); if (!m) return "?"; const [x1, y1, x2, y2] = m.slice(1).map((t) => Number(t.replace("−", "-"))); return `(${f("divide", f("add", x1, x2), 2)}, ${f("divide", f("add", y1, y2), 2)})`; },
 };
 function drive(slip: KidSlip, original: string, o: { seed?: string[]; staged?: Record<string, string[]>; max?: number } = {}) {
@@ -163,8 +176,8 @@ describe("quadratic discriminant: subtracting a negative", () => {
     expect(back).toBe(9);
     expect([rows[back].qid, rows[back].response, rows[back].right, rows[back].activity, rows[back].hints]).toEqual([Q, "2", true, "original", 0]);
     const proof = rows.slice(back + 1).filter((r) => r.qid);
-    // the second proof question was gen:aodk:0,4,16 until disc showed b² as a step ((−4) × (−4), PR #421); it is another
-    // discriminant question, as the next line requires
+    // (the second question was gen:aodk:0,4,16 until exposed@3 made b × b a step of the discriminant; which new question
+    // of the skill is drawn is not the point, only that both are of the discriminant and right)
     expect(proof.map((r) => [r.qid, r.right])).toEqual([["gen:disc:10,-19", true], ["gen:aodkr:2,1,-1:mc", true]]);
     expect(proof.every((r) => target(r.qid!) === QD)).toBe(true);
     expect(end.phase).toBe("solved_after_help");
@@ -205,15 +218,26 @@ describe("grouped statistics: the third sign key of Σfd", () => {
   test("return to the original, right and alone; solved after help", () => {
     const back = rows.findIndex((r) => r.phase === "return");
     expect([rows[back].qid, rows[back].response, rows[back].right, rows[back].activity]).toEqual([Q, "85", true, "original"]);
-    expect(rows.slice(back + 1).filter((r) => r.qid).map((r) => [r.qid, r.right])).toEqual([["gen:angstep:0,5,2,131", true], ["gen:angmean:0,1,66", true]]);
+    // (the second question was gen:angmean:0,1,66 until exposed@3 made the half class width, 5 ÷ 2 = 2.5, a step)
+    expect(rows.slice(back + 1).filter((r) => r.qid).map((r) => [r.qid, r.right])).toEqual([["gen:angstep:0,5,2,131", true], ["gen:angmedian:0,1,174:mc", true]]);
     expect(end.phase).toBe("solved_after_help");
   });
-  test("known weakness, recorded so it cannot grow: unrelated skills are checked between the lesson and the return", () => {
+  test("return-after-repair@1: after the lesson, only integer addition is asked, then the problem comes straight back", () => {
     const lesson = rows.findIndex((r) => r.prompt.startsWith("LESSON")), back = rows.findIndex((r) => r.phase === "return");
     const between = rows.slice(lesson + 1, back).filter((r) => r.qid);
-    // after the lesson the learner answers 11 more questions, 8 of them on skills that have nothing to do with the slip
-    expect(between.length).toBeLessThanOrEqual(11);
-    expect(between.filter((r) => r.active !== IA && target(r.qid!) !== IA).length).toBeLessThanOrEqual(8);
+    // Reasoned from the rules, not read off a run. One lesson cycle is one helped practice question and one check alone
+    // (the module policy: guidedItems 1, reassessItems 1); the check is 40 − (−11), another sign case, so the problem's own
+    // step (negative + positive) is still last seen wrong and is asked once more alone (step-check@1). 1 + 1 + 1 = 3, all on
+    // integer addition; nothing on any other skill. (Before this rule: 11 questions, 8 of them on unrelated skills.)
+    expect(between.length).toBe(3);
+    expect(between.filter((r) => r.active !== IA && target(r.qid!) !== IA)).toEqual([]);
+    expect(between.map((r) => r.phase)).toEqual(["guided", "check", "investigate"]);
+    // the last one before the return is the slip's own operation, alone and right: (−5) + 34 = 29, negative + positive
+    const last = between.at(-1)!;
+    expect<unknown[]>([calc(last.qid!.replace(/:mc$/, "")), keyOf(last.qid!), last.right, independent(last)]).toEqual([{ op: "add", a: -5, b: 34 }, "IA:add:-+", true, true]);
+    expect(independent(between[0])).toBe(false); // the helped practice does not count as alone
+    // every row from the lesson to the return is the next one: nothing sits between them
+    expect(rows[back - 1]).toBe(last);
   });
 });
 
@@ -243,20 +267,131 @@ describe("fraction-dependent geometry", () => {
     expect(rows.slice(back + 1).filter((r) => r.qid).every((r) => r.right && r.qid !== Q)).toBe(true);
     expect(end.phase).toBe("solved_after_help");
   });
+  test("return-after-repair@1: between the decimal lesson and the return every question is on decimals, the last one the division itself", () => {
+    const lesson = rows.findIndex((r) => r.prompt.startsWith("LESSON")), back = rows.findIndex((r) => r.phase === "return");
+    const between = rows.slice(lesson + 1, back).filter((r) => r.qid);
+    // nothing on any other skill (before this rule: 18 questions on Pythagoras, triangles, integers, area… came first)
+    expect(between.filter((r) => r.active !== DP && target(r.qid!) !== DP)).toEqual([]);
+    // The lesson cycle (1 helped practice, 1 check alone), then the skill's own questions alone until it counts as shown
+    // (it was not shown before, unlike integer addition above), then the problem's own step once more alone. How many
+    // questions "until shown" takes is the evidence rule's business, not this rule's, so it is bounded, not pinned:
+    // at least 1 + 1 + 1, and fewer than the 18 unrelated ones that used to follow.
+    expect(between.length).toBeGreaterThanOrEqual(3);
+    expect(between.length).toBeLessThan(18);
+    expect(between.slice(0, 2).map((r) => r.phase)).toEqual(["guided", "check"]);
+    // the last one before the return: a division that does not come out whole, alone and right (the slip would floor it)
+    const last = rows[back - 1];
+    // (written-numbers@1: "32.8 ÷ 8 = ?" is now known to be a division of that kind, so when it comes up in the skill's own practice
+    // after the lesson and is right alone, that answer is the check on the step: no further question on it is asked. Before, only
+    // whole-number prompts carried the key and one more, "investigate", question followed.)
+    expect([last.phase, keyOf(last.qid!), last.right, independent(last)]).toEqual(["verify", "DP:divide", true, true]);
+    expect(question(last.qid!).prompt).toBe("32.8 ÷ 8 = ?"); // 32.8 ÷ 8 = 4.1
+    const c = calc(last.qid!);
+    expect<unknown[]>([c.op, Number.isInteger(c.a / c.b), Number(last.response)]).toEqual(["divide", false, c.a / c.b]);
+  });
 
-  // Not yet recoverable, asserted so it is not mistaken for covered:
+  // Recoverable since exposed@3 (it was "not reachable": the addition was one text step, "539/6" + "385/6" → "154").
   // gen:amcombv:0,1,2,5, a cone on a hemisphere, r = 3.5, h = 5, π = 22/7: 539/6 + 385/6 = 924/6 = 154.
   // A learner who adds the tops and adds the bottoms gets 924/12 = 77.
-  test("combined solids: adding the two fractional volumes is one text step; recovery never reaches fraction addition", () => {
+  describe("combined solids: adding the two fractional volumes", () => {
     const C = "gen:amcombv:0,1,2,5";
-    const total = problemOf(C)!.steps.find((s) => s.id === "total")!;
-    expect([total.inputs, total.value]).toEqual([["539/6", "385/6"], "154"]);
-    const g = drive({ id: "topsBottoms", skill: FA, faulty: () => null }, C, { staged: { [C]: ["77", "77", "77", "77", "77", "77"] } });
-    expect([g.rows[0].response, g.rows[0].right]).toEqual(["77", false]);
-    expect(questionSupports(C, g.run.state().records).map((s) => s.id)).not.toContain(FA);
-    expect(g.rows.filter((r) => r.qid && target(r.qid) === FA)).toEqual([]);
-    expect(lessons(g.rows)).not.toContain(FA);
-    // it ends with a person, having found no gap: the honest outcome while the step is hidden
-    expect(g.end.phase).toBe("escalate");
+    const g = drive(SLIP.topsBottoms, C);
+    test("the addition is a step on two numbers, filed under fraction addition, and a skill the problem uses", () => {
+      const total = problemOf(C)!.steps.find((s) => s.id === "total")! as { op: string; inputs: number[]; value: number; uses?: string };
+      expect([total.op, total.value, total.uses]).toEqual(["add", 154, FA]);
+      expect(total.inputs.map(written)).toEqual(["539/6", "385/6"]);
+      expect(questionSupports(C, g.run.state().records).find((s) => s.id === FA)?.type).toBe("uses");
+    });
+    test("wrong on its own working; fraction addition is asked alone and is wrong twice", () => {
+      expect([g.rows[0].qid, g.rows[0].response, g.rows[0].right, g.rows[0].fired]).toEqual([C, "77", false, ["topsBottoms"]]);
+      const lesson = g.rows.findIndex((r) => r.prompt.startsWith("LESSON"));
+      const checks = g.rows.slice(0, lesson).filter((r) => r.qid && target(r.qid) === FA);
+      // 1/5 + 3/8 = 8/40 + 15/40 = 23/40 (tops and bottoms: 4/13); 1/4 + 1/7 = 7/28 + 4/28 = 11/28 (tops and bottoms: 2/11)
+      expect(checks.map((r) => [r.qid, r.response, r.right, r.fired])).toEqual([["gen:faddu:1,5,3,8", "4/13", false, ["topsBottoms"]], ["gen:faddu:1,4,1,7", "2/11", false, ["topsBottoms"]]]);
+      expect(checks.every(independent)).toBe(true);
+    });
+    test("the limit that remains: the questions asked are of the skill, not of the problem's own operation", () => {
+      // the problem adds two fractions with the SAME bottom (539/6 + 385/6); both questions asked have different bottoms. No
+      // fraction question shows one operation as a step yet, so there is no exact-operation key to ask on.
+      expect(question("gen:faddu:1,5,3,8").prompt).toBe("1/5 + 3/8 = ? (A fraction is fine.)");
+      expect(specOf("add", 539 / 6, 385 / 6).key).toBe("FR:add");
+    });
+    test("teaching scope: fraction addition only; return right and alone; solved after help", () => {
+      expect(lessons(g.rows)).toEqual([FA]);
+      const lesson = g.rows.findIndex((r) => r.prompt.startsWith("LESSON"));
+      // after the lesson: 2/3 + 3/4 = 8/12 + 9/12 = 17/12; 6/8 + 8/9 = 54/72 + 64/72 = 59/36; 2/3 + 3/6 = 4/6 + 3/6 = 7/6
+      expect(g.rows.slice(lesson + 1, lesson + 4).map((r) => [r.phase, r.qid, r.response, r.right])).toEqual([["guided", "gen:faddu:2,3,3,4", "17/12", true], ["check", "gen:faddu:6,8,8,9", "59/36", true], ["verify", "gen:faddu:2,3,3,6", "7/6", true]]);
+      const back = g.rows.findIndex((r) => r.phase === "return");
+      expect([g.rows[back].qid, g.rows[back].response, g.rows[back].right, g.rows[back].activity, g.rows[back].hints]).toEqual([C, "154", true, "original", 0]);
+      // then a capsule, r = 21, length 14: 22/7 × 441 × 14 = 19404 and 4/3 × 22/7 × 9261 = 38808; 19404 + 38808 = 58212
+      const proof = g.rows.slice(back + 1).filter((r) => r.qid);
+      expect([proof[0].qid, proof[0].response, proof[0].right]).toEqual(["gen:amcombv:2,6,14,2", "58212", true]);
+      expect(proof.every((r) => r.right && r.qid !== C)).toBe(true);
+      expect(g.end.phase).toBe("solved_after_help");
+    });
+  });
+});
+
+describe("a decimal product inside an area problem (written-numbers@1: decimal multiplication can now be asked on its own)", () => {
+  // gen:airhomb:3,7,1: "A rhombus has an area of 10.5 cm². One diagonal is 3 cm long. How long is the other diagonal, in cm?"
+  // Area = half the product of the diagonals, so the product is 2 × 10.5 = 21 and the other diagonal is 21 ÷ 3 = 7.
+  // The slip: in a product with a decimal, the digits are multiplied and the point is left out: 2 × 105 = 210; 210 ÷ 3 = 70.
+  const Q = "gen:airhomb:3,7,1";
+  const digits = (x: number) => Number(String(x).replace(".", ""));
+  const pointDropped: KidSlip = { id: "pointDropped", skill: DP, faulty: (op, a, b) => (op === "multiply" && !(Number.isInteger(a) && Number.isInteger(b)) ? digits(a) * digits(b) : null) };
+  // how the learner works a rhombus question, from what the question shows: the area is the product of the diagonals ÷ 2; the
+  // other diagonal is 2 × the area ÷ the diagonal given
+  WORK.airhomb = (_p, f, q) => {
+    const back = /area of (\d+(?:\.\d+)?) cm²\. One diagonal is (\d+) cm/.exec(q.prompt), area = /diagonals of a rhombus are (\d+) cm and (\d+) cm/.exec(q.prompt);
+    return back ? String(f("divide", f("multiply", 2, Number(back[1])), Number(back[2]))) : area ? String(f("divide", f("multiply", Number(area[1]), Number(area[2])), 2)) : "?";
+  };
+  const { rows, end, run } = drive(pointDropped, Q);
+  /** a plain product in a question's own prompt: "5.7 × 1.4 = ?" */
+  const product = (qid: string) => { const m = /^(\d+(?:\.\d+)?) × (\d+(?:\.\d+)?) = \?/.exec(question(qid.replace(/:mc$/, "")).prompt)!; return { a: Number(m[1]), b: Number(m[2]), decimal: m[1].includes(".") || m[2].includes(".") }; };
+  test("doubling the area is a step of the problem that uses decimal multiplication", () => {
+    const double = problemOf(Q)!.steps.find((s) => s.id === "double")! as { inputs: number[]; value: number; uses?: string };
+    expect([double.inputs, double.value, double.uses]).toEqual([[2, 10.5], 21, DP]);
+    // 2 × 10.5: a whole number times a decimal
+    expect(specOf("multiply", 2, 10.5)).toMatchObject({ cls: "decimal", skill: DP, key: "DP:multiply" });
+    expect(questionSupports(Q, run.state().records).find((s) => s.id === DP)?.type).toBe("uses");
+  });
+  test("wrong on its own working; decimal multiplication is asked on its own, as a plain product, and is wrong alone twice", () => {
+    expect([rows[0].qid, rows[0].response, rows[0].right, rows[0].fired]).toEqual([Q, "70", false, ["pointDropped"]]);
+    const lesson = rows.findIndex((r) => r.prompt.startsWith("LESSON"));
+    const checks = rows.slice(1, lesson).filter((r) => r.qid && target(r.qid) === DP && r.right !== null);
+    // 5.7 × 1.4 = 7.98 (57 × 14 = 570 + 228 = 798, two decimal places); the slip gives 798
+    // 0.21 × 0.51 = 0.1071 (21 × 51 = 1050 + 21 = 1071, four decimal places); the slip gives 1071
+    expect(checks.map((r) => [r.qid, r.response, r.right])).toEqual([["gen:aidmul:57,1,14,1", "798", false], ["gen:aidmul:21,2,51,2", "1071", false]]);
+    expect(checks.map((r) => question(r.qid!).prompt)).toEqual(["5.7 × 1.4 = ?", "0.21 × 0.51 = ?"]);
+    // independently of the ids: each is a plain product with a decimal in it, the operation of the step 2 × 10.5
+    for (const r of checks) { const c = product(r.qid!); expect([c.decimal, specOf("multiply", c.a, c.b).key]).toEqual([true, "DP:multiply"]); }
+    expect(specOf("multiply", 2, 10.5).key).toBe("DP:multiply");
+    expect(checks.every(independent)).toBe(true);
+    expect(checks.every((r) => r.fired?.includes("pointDropped"))).toBe(true);
+    // before this change no decimal-product question carried the key of a product (only "120 ÷ 25 = ?" carried a key, for division),
+    // so nothing was asked about 2 × 10.5 and the lesson could not be on decimal multiplication
+  });
+  test("teaching scope: decimal multiplication and division only (not the rhombus, not fractions)", () => {
+    expect(lessons(rows)).toEqual([DP]);
+    // after the lesson the slip is gone (the scripted assumption): 1.8 × 7.4 = 13.32 (18 × 74 = 1332) with help, then alone
+    // 0.9 × 80 = 72 and 0.2 × 67 = 13.4
+    const lesson = rows.findIndex((r) => r.prompt.startsWith("LESSON"));
+    const after = rows.slice(lesson + 1).filter((r) => r.qid && target(r.qid) === DP);
+    expect(after.map((r) => [question(r.qid!).prompt, r.response, r.right])).toEqual([["1.8 × 7.4 = ?", "13.32", true], ["0.9 × 80 = ?", "72", true], ["0.2 × 67 = ?", "13.4", true]]);
+    // the first with help (guided, one hint), then the lesson's check and a practice question with no help
+    expect(after.map((r) => [r.activity, r.hints ?? 0])).toEqual([["guided", 1], ["check", 0], ["practice", 0]]);
+  });
+  test("return to the original, right and alone; new questions like it; solved after help", () => {
+    const back = rows.findIndex((r) => r.phase === "return");
+    // 2 × 10.5 = 21; 21 ÷ 3 = 7
+    expect([rows[back].qid, rows[back].response, rows[back].right, rows[back].activity, rows[back].hints ?? 0]).toEqual([Q, "7", true, "original", 0]);
+    const more = rows.slice(back + 1).filter((r) => r.qid);
+    expect(more.length).toBeGreaterThanOrEqual(1);
+    expect(more.every((r) => r.right && r.qid !== Q)).toBe(true);
+    // the first is another rhombus worked by the learner: area 19.5, diagonal 3: 2 × 19.5 = 39; 39 ÷ 3 = 13
+    expect(question(more[0].qid!.replace(/:mc$/, "")).prompt).toBe("A rhombus has an area of 19.5 cm². One diagonal is 3 cm long. How long is the other diagonal, in cm?");
+    expect(question(more[0].qid!).options?.["ABCD".indexOf(more[0].response!)] ?? more[0].response).toBe("13");
+    expect(end.phase).toBe("solved_after_help");
+    expect(rows.some((r) => r.phase === "solved" || r.phase === "solved_on_retry")).toBe(false);
   });
 });
