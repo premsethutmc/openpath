@@ -23,6 +23,16 @@ export const MT = "MATH.number.multiplication-tables";
 export const MMUL = "MATH.number.multi-multiplication";
 export const LDIV = "MATH.number.long-division";
 export const OO = "MATH.number.order-of-operations";
+// exact-ops@1: the other arithmetic a step can really perform (hidden-arithmetic@2, item 10)
+export const MDAS = "MATH.number.multi-digit-add-subtract";
+export const DEC_OPS = "MATH.number.decimal-operations";
+export const DEC_PROD = "MATH.number.decimal-product";
+export const FR_ADD = "MATH.number.fraction-add";
+export const FR_MUL = "MATH.number.fraction-multiply";
+/** the skills a step of another skill may record in `uses`: the sign rules (operation-tags@2) and, exact-ops@1, multi-digit
+ *  multiplication and division, addition and subtraction that regroup, decimals and fractions. A single times-table fact inside
+ *  another skill's step is not escalated (it is far more often right than the cause). */
+export const USES = new Set([IM, IA, MMUL, LDIV, MDAS, DEC_OPS, DEC_PROD, FR_ADD, FR_MUL]);
 /** The arithmetic competencies whose step tags are set by the operation (operation-tags@1). */
 export const ARITHMETIC = new Set([IM, IA, MT, MMUL, LDIV]);
 export const STEP_CHECK = "step:";
@@ -46,12 +56,47 @@ export function arithmeticTag(s: Pick<Step, "op" | "inputs" | "value">): string 
   }
   return a < 0 || b < 0 || (s.op === "subtract" && a < b) ? IA : null;
 }
+const whole = (x: number) => Math.abs(x - Math.round(x)) <= 1e-9;
+/** a number that ends within four decimal places is a decimal (2.5); one that does not is a fraction (1/3) */
+const ends = (x: number) => whole(x * 1e4);
+const places = (x: number) => String(Math.round(Math.abs(x))).length;
+/** a carry (a + b) or a borrow (a − b, a ≥ b) when the whole numbers are written in columns */
+function regroup(op: string, a: number, b: number): boolean {
+  for (let x = Math.round(a), y = Math.round(b); x > 0 || y > 0; x = Math.floor(x / 10), y = Math.floor(y / 10)) if (op === "add" ? (x % 10) + (y % 10) >= 10 : x % 10 < y % 10) return true;
+  return false;
+}
+/** × 1, × 0, ÷ 1, 0 ÷ n, n ÷ n, + 0, − 0: nothing to work out, whatever the size of the other number (49 × 1 is not multi-digit work) */
+function identity(s: Pick<Step, "op" | "inputs">): boolean {
+  const [a, b] = s.inputs as number[];
+  return s.op === "multiply" ? a === 0 || b === 0 || a === 1 || b === 1 : s.op === "divide" ? b === 1 || a === 0 || a === b : a === 0 || b === 0;
+}
+/**
+ * exact-ops@1: the arithmetic skill a step's operation exercises, wider than operation-tags@1. The sign rules and whole-number
+ * products and quotients are arithmeticTag's, unchanged. Beyond them: an operand that does not end (1/3) is fraction work, one
+ * that ends (2.5) is decimal work (× and ÷: the product skills; + and −: the adding skills); a whole-number quotient that is not
+ * whole is a decimal (7 ÷ 2) or a fraction (25 ÷ 6); a whole-number sum or difference that regroups, with both numbers of two
+ * digits or one of three, is multi-digit addition and subtraction. Anything else (7 + 2, 40 + 30, × 1) is null.
+ */
+export function operationSkill(s: Pick<Step, "op" | "inputs" | "value">): string | null {
+  const t = arithmeticTag(s);
+  if (t) return t;
+  const n = nums(s), f = RESULT[s.op];
+  if (!n || !f || Math.abs(f(n[0], n[1]) - n[2]) > 1e-9 * Math.max(1, Math.abs(n[2]))) return null;
+  const [a, b, v] = n;
+  if (a < 0 || b < 0) return null;
+  const product = s.op === "multiply" || s.op === "divide";
+  if (product ? a === 0 || b === 0 || b === 1 || (s.op === "multiply" && a === 1) : a === 0 || b === 0) return null;
+  if (!whole(a) || !whole(b)) return !ends(a) || !ends(b) ? (product ? FR_MUL : FR_ADD) : product ? DEC_PROD : DEC_OPS;
+  if (s.op === "divide") return whole(v) ? null : ends(v) ? DEC_PROD : FR_MUL;
+  if (product) return null;
+  return (Math.min(a, b) >= 10 || Math.max(a, b) >= 100) && regroup(s.op, a, b) ? MDAS : null;
+}
 /**
  * operation-tags@1: a step tagged with an arithmetic competency carries the competency of the operation it really performs.
  * Steps tagged with an arithmetic family's own skill keep their tag (a times-table family's own facts stay facts). In any other
  * skill, a signed step keeps the skill's tag and records the integer arithmetic it uses in `uses` (operation-tags@2).
  */
-export function operationTagged<T extends Step>(steps: T[], own: string): T[] {
+export function operationTagged<T extends Step>(steps: T[], own: string, earlier: (skill: string) => boolean = () => false): T[] {
   return steps.map((s) => {
     if (ARITHMETIC.has(s.competency)) {
       if (s.competency === own) return s;
@@ -60,7 +105,14 @@ export function operationTagged<T extends Step>(steps: T[], own: string): T[] {
     }
     // operation-tags@2: a signed product, quotient, sum or difference inside a non-arithmetic skill (the sign rule inside
     // factorising: 72 ÷ (−9), −17 − (−9)) stays a step of that skill and also records the integer arithmetic it uses
-    if (s.competency === own && !ARITHMETIC.has(own)) { const t = arithmeticTag(s); return t === IM || t === IA ? { ...s, uses: t } : s; }
+    if (s.competency === own && !ARITHMETIC.has(own)) {
+      const t = arithmeticTag(s);
+      if (t === IM || t === IA) return { ...s, uses: t };
+      // exact-ops@1: the same for multi-digit, decimal and fraction arithmetic, when that skill is taught in an earlier class than
+      // this one (`earlier`: a Class 2 addition question does not "use" Class 4 arithmetic; it is that arithmetic)
+      const u = identity(s) ? null : operationSkill(s);
+      return u && u !== own && USES.has(u) && earlier(u) ? { ...s, uses: u } : s;
+    }
     return s;
   });
 }
@@ -79,6 +131,18 @@ export function opKey(s: Step): string | null {
   // own problems write it in their steps ("(−4) − 35" is (−4) + (−35))
   if (s.competency === IA && s.op === "subtract" && b < 0) return `IA:subtract:${a < 0 ? "-" : "+"}-`;
   if (s.competency === IA && (s.op === "add" || s.op === "subtract")) { const c = s.op === "subtract" ? -b : b; return `IA:add:${a < 0 ? "-" : "+"}${c < 0 ? "-" : "+"}`; }
+  // exact-ops@1: the shape of the calculation within the other arithmetic skills. Only for the operation the skill is about, on
+  // numbers that are that kind of work (operationSkill), so a times-table fact inside a long-division problem has no key here.
+  if (s.competency === MMUL || s.competency === LDIV || s.competency === MDAS || s.competency === DEC_OPS || s.competency === DEC_PROD || s.competency === FR_ADD || s.competency === FR_MUL) {
+    if (operationSkill(s) !== s.competency || identity(s)) return null;
+    // by a one-digit number, or by a number of two digits or more: the two procedures a learner is taught
+    if (s.competency === MMUL) return `MM:${Math.min(places(a), places(b)) === 1 ? 1 : 2}`;
+    if (s.competency === LDIV) return `LD:${places(b) === 1 ? 1 : 2}`;
+    if (s.competency === MDAS) return `MA:${s.op}:${s.op === "add" ? "carry" : "borrow"}`;
+    if (s.competency === DEC_OPS) return `DO:${s.op}`;
+    if (s.competency === DEC_PROD) return `DP:${s.op}`;
+    return `FR:${s.op}`;
+  }
   return null;
 }
 /** A plain calculation in a prompt ("7 × 8 = ?", "(−13) × 9 = ?", "56 ÷ 7 = ?", "(−23) − (−22) = ?") read as one step of the question's skill. */
@@ -111,6 +175,10 @@ export function keysOf(qid: string, d: Pick<StepCheckDeps, "stepsOf" | "target">
   if (!k) { k = new Set(d.stepsOf(id).map((s) => opKey({ ...s, competency: s.uses ?? d.target(s.competency) })).filter((x): x is string => !!x)); keyCache.set(id, k); }
   return k;
 }
+/** how many of a support's distinct operation keys one problem's step check looks at, in step order. It was 2: a matrix product
+ *  that adds (−, +), (+, −) and then (−, −) never had its third sum checked (hidden-arithmetic@2 found 4,814 questions in 49
+ *  families with more than two keys on one support). Four covers every sign key of a skill but one, and is still bounded. */
+export const STEP_KEY_LIMIT = 4;
 export type StepCheck = { key: string; question: string } | { key: string; gap: true; since: string } | null;
 /**
  * step-check@1 for one support of one problem. null: nothing to check (no key, every key's latest answer alone is right, or no
@@ -118,7 +186,7 @@ export type StepCheck = { key: string; question: string } | { key: string; gap: 
  * first try or since the last lesson on the support (or one, with no fresh question left to ask): teach the support.
  */
 export function stepCheck(original: string, support: string, records: LearnerRecords, firstTryAt: string, d: StepCheckDeps): StepCheck {
-  const keys = [...new Set(d.stepsOf(original.replace(/:(mc|w)$/, "")).filter((s) => (s.uses ?? d.target(s.competency)) === support).map((s) => opKey({ ...s, competency: support })).filter((x): x is string => !!x))].slice(0, 2);
+  const keys = [...new Set(d.stepsOf(original.replace(/:(mc|w)$/, "")).filter((s) => (s.uses ?? d.target(s.competency)) === support).map((s) => opKey({ ...s, competency: support })).filter((x): x is string => !!x))].slice(0, STEP_KEY_LIMIT);
   if (!keys.length) return null;
   const lessonAt = records.teaching.filter((t) => d.target(t.competency) === support).map((t) => t.at).sort().at(-1) ?? "";
   for (const key of keys) {

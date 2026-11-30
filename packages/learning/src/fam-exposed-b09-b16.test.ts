@@ -174,7 +174,20 @@ describe("the question bank is unchanged", () => {
           if (Math.abs(R[s.op](a, b) - s.value) > 1e-9) continue; // a method step that only quotes numbers (alsys "eliminate")
           const signed = s.op === "multiply" || s.op === "divide" ? a < 0 || b < 0 : a < 0 || b < 0 || (s.op === "subtract" && a < b);
           const uses = (s as Step & { uses?: string }).uses;
-          if (s.competency === p.competency) expect([p.id, s.id, uses]).toEqual([p.id, s.id, signed ? (s.op === "multiply" || s.op === "divide" ? IM : IA) : undefined]);
+          // exact-ops@1 (hidden-arithmetic@2): an unsigned step records multi-digit, decimal or fraction arithmetic; a times-table
+          // fact, a plain sum and n ÷ n record nothing. The rule is restated here, not read from step-check.ts.
+          const int = (x: number) => Math.abs(x - Math.round(x)) < 1e-9, ends = (x: number) => int(x * 1e4);
+          const carries = (x: number, y: number) => { for (; x > 0 || y > 0; x = Math.floor(x / 10), y = Math.floor(y / 10)) if (s.op === "add" ? (x % 10) + (y % 10) >= 10 : x % 10 < y % 10) return true; return false; };
+          const N = "MATH.number.";
+          const plain = (): string | undefined => {
+            const times = s.op === "multiply" || s.op === "divide";
+            if (times ? a === 0 || b === 0 || b === 1 || (s.op === "multiply" && a === 1) || (s.op === "divide" && a === b) : a === 0 || b === 0) return undefined;
+            if (!int(a) || !int(b)) return N + (!ends(a) || !ends(b) ? (times ? "fraction-multiply" : "fraction-add") : times ? "decimal-product" : "decimal-operations");
+            if (s.op === "multiply") return a <= 12 && b <= 12 ? undefined : N + "multi-multiplication";
+            if (s.op === "divide") return !int(s.value as number) ? N + (ends(s.value as number) ? "decimal-product" : "fraction-multiply") : b <= 12 && (s.value as number) <= 12 ? undefined : N + "long-division";
+            return (Math.min(a, b) >= 10 || Math.max(a, b) >= 100) && carries(a, b) ? N + "multi-digit-add-subtract" : undefined;
+          };
+          if (s.competency === p.competency) expect([p.id, s.id, uses]).toEqual([p.id, s.id, signed ? (s.op === "multiply" || s.op === "divide" ? IM : IA) : plain()]);
         }
   });
 });

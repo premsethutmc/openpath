@@ -24,6 +24,36 @@
    ]
   },
   {
+   "date": "2026-11-30",
+   "status": "live",
+   "commit": "b652054",
+   "pr": 419,
+   "title": "The arithmetic checker was rebuilt, and recovery now follows decimals, long multiplication and division, and every sign case",
+   "what": "The checker that looks for arithmetic hidden inside a question (merged yesterday) guessed too much: it invented a division between cups of water and a container's number, missed arithmetic that only some questions need, and filed questions it could not read under 'no arithmetic'. The new checker accepts a hidden calculation only when it can prove it, says 'cannot tell' when it cannot, and follows every calculation that is shown as a step all the way to a question the app can ask about it. Three things change for a child. When a problem goes wrong, the app used to check only the first two kinds of signed step in it; in a grouped-mean question the third kind (a negative plus a positive) was never checked, the app taught the wrong lesson and stopped for a teacher. It now checks up to four, finds the slip, teaches adding integers and returns to the problem. A step that halves an odd number, multiplies by a two-digit number, divides by long division, adds with a carry or works with decimals is now recognised as that arithmetic, so the app can check it (a child who drops the half in a midpoint is now taken to decimal division and back). Questions, answers and choices are unchanged. Not yet covered, and listed in the report: fraction arithmetic has no question the app can ask on its own, and about 230 question types the checker still cannot read.",
+   "links": [
+    {
+     "label": "Grouped mean (child's view)",
+     "href": "/year/#try-skill=MATH.statistics.grouped-mean"
+    },
+    {
+     "label": "Midpoint and distance (child's view)",
+     "href": "/year/#try-skill=MATH.coordinate.distance-intro"
+    },
+    {
+     "label": "Matrices (child's view)",
+     "href": "/year/#try-skill=MATH.algebra.matrices"
+    },
+    {
+     "label": "Discriminant (child's view)",
+     "href": "/year/#try-skill=MATH.algebra.quadratic-discriminant"
+    },
+    {
+     "label": "Child lab scorecard",
+     "href": "/owner/#lab"
+    }
+   ]
+  },
+  {
    "date": "2026-11-29",
    "status": "live",
    "commit": "43569c5",
