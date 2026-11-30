@@ -2,6 +2,7 @@
 import { describe, expect, test } from "bun:test";
 import { boardFor } from "./curricula.ts";
 import { moduleFor, question } from "./content.ts";
+import { FAMILIES, problemOf } from "./families.ts";
 import { graph, walkSupports } from "./graph.ts";
 import { questionSupports, recovery, RECOVERY_DEPTH } from "./intervention.ts";
 import { readRecords, type LearningRecord } from "./records.ts";
@@ -47,7 +48,14 @@ describe("question-supports@1", () => {
   test("a step skill outside the learner's grade falls back to the competency-level walk", () => {
     const l = learner("cbse", 2); // multiplication facts are a Grade 3 skill
     const got = questionSupports(ORIGINAL, l.state().records).map((s) => s.id);
-    expect(got).toEqual(walkSupports(question(ORIGINAL).competency, RECOVERY_DEPTH).map((s) => s.id));
+    // grade-eligible@1 (S13 audit, 29 Nov 2026, later than this test): the walk it falls back to passes the same grade check
+    // as the step skills. So a Grade 2 learner gets the competency-level walk WITHOUT multiplication facts (Grade 3): the one
+    // skill of that walk above Grade 2. The rest of the walk is unchanged, in the same order.
+    expect(graph.get("MATH.number.multiplication-tables").gradeRange[0]).toBe(3);
+    const walk = walkSupports(question(ORIGINAL).competency, RECOVERY_DEPTH).map((s) => s.id);
+    expect(walk).toContain("MATH.number.multiplication-tables");
+    expect(got).toEqual(walk.filter((id) => id !== "MATH.number.multiplication-tables"));
+    expect(got.length).toBe(walk.length - 1);
   });
 
   test("a question whose steps name no other skill keeps the competency-level walk", () => {
@@ -65,6 +73,7 @@ describe("question-supports@1", () => {
   test("across every module question: never the own skill, no repeats, depth bounded, no question loses its only assessable support", () => {
     const rec = readRecords("x", []);
     let lost = 0;
+    const needNothing = new Set<string>();
     for (const c of graph.competencies) {
       const m = moduleFor(c.id); if (!m) continue;
       for (const id of new Set([...m.diagnostics, ...m.practice, ...m.strategies.map((s) => s.check)])) {
@@ -75,9 +84,17 @@ describe("question-supports@1", () => {
         expect(new Set(got.map((s) => s.id)).size).toBe(got.length);
         expect(got.every((s) => s.depth >= 1 && s.depth <= RECOVERY_DEPTH)).toBe(true);
         const before = walkSupports(q.competency, RECOVERY_DEPTH).some((s) => moduleFor(s.id));
+        // question-needs@1 (S13 audit, later than this test): a family that DECLARES what its questions need is checked on
+        // exactly that. One that declares it needs nothing has no support on purpose, so it is counted apart, not as lost.
+        const declared = FAMILIES.get(problemOf(id)?.family ?? "")?.needs;
+        if (declared && !declared.length) { expect(got).toEqual([]); needNothing.add(problemOf(id)!.family); continue; }
         if (before && !got.some((s) => s.assessable)) lost++;
       }
     }
     expect(lost).toBe(0);
+    // Exactly one family may say so today: "What is the order of A?" (apmtype) is read off the matrix by counting rows and
+    // columns; no arithmetic is done, so there is no arithmetic skill to send the learner back to. A second family joining
+    // this list must be argued the same way here.
+    expect([...needNothing]).toEqual(["apmtype"]);
   }, 60_000);
 });
