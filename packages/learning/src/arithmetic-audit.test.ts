@@ -340,6 +340,22 @@ describe("the ratchet is per family and per operation", () => {
     expect(kinds(F({ "row·multiply·IM:multiply:1": "t" }, { "s·add·IA:add:-+": 3, "p·multiply·MM:1": 2 }, "audit-error"))).toEqual(["worse-classification"]);
     expect(compare(base, { fam1: base.families.fam1, fam2: F({ "x·multiply·MM:2": "t" }, {}, "hidden") }).regressions.map((r) => [r.family, r.kind])).toEqual([["fam2", "new-family-hides"]]);
   });
+  test("unmasked@1: a family whose hidden calculations all became steps is not worse for what the audit still cannot read", () => {
+    // fam1 was partly-hidden (one hidden product). The product is now a step; the audit still cannot read the rest of the family
+    const shown = { "row·multiply·IM:multiply:1": 3, "s·add·IA:add:-+": 3, "p·multiply·MM:1": 2 };
+    for (const c of ["unsupported", "insufficient-coverage"] as const) {
+      const r = compare(base, { fam1: F({}, shown, c) });
+      expect(r.regressions).toEqual([]);
+      expect(r.improvements).toContain(`fam1: partly-hidden → ${c} (no verified hidden calculation is left; what remains is what the audit cannot read)`);
+    }
+    // still caught: a hidden calculation left, a new opaque step, a lost exposure, an audit error, and a family that was clean
+    expect(kinds(F({ "row·multiply·IM:multiply:1": "t" }, { "s·add·IA:add:-+": 3, "p·multiply·MM:1": 2 }, "unsupported"))).toEqual(["worse-classification"]);
+    expect(kinds(F({}, shown, "unsupported", ["decode"]))).toEqual(["new-opaque-step"]);
+    expect(kinds(F({}, { "row·multiply·IM:multiply:1": 3, "p·multiply·MM:1": 2 }, "unsupported"))).toEqual(["lost-exposure"]);
+    expect(kinds(F({}, shown, "audit-error"))).toEqual(["worse-classification"]);
+    const clean = { version: base.version, families: { fam1: F({}, shown, "exposed") } };
+    expect(compare(clean, { fam1: F({}, shown, "unsupported") }).regressions.map((r) => r.kind)).toEqual(["worse-classification"]);
+  });
   test("improvements are listed, not failed", () => {
     const r = compare(base, { fam1: F({}, { "s·add·IA:add:-+": 3, "p·multiply·MM:1": 3, "row·multiply·IM:multiply:1": 3 }, "exposed") });
     expect(r.regressions).toEqual([]);

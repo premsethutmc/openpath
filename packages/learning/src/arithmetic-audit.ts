@@ -661,7 +661,14 @@ export function compare(base: Baseline, now: Record<string, BaselineFamily>): { 
       else if (n.e[sig] < level) regressions.push({ family: id, kind: "lost-diagnostic-coverage", detail: `${sig}: ${LEVELS[level]} → ${LEVELS[n.e[sig]]}` });
       else if (n.e[sig] > level) improvements.push(`${id}: ${sig} ${LEVELS[level]} → ${LEVELS[n.e[sig]]}`);
     }
-    if (RANK[n.c] > RANK[b.c]) regressions.push({ family: id, kind: "worse-classification", detail: `${b.c} → ${n.c}` });
+    // unmasked@1: "hidden" and "partly-hidden" take precedence over "cannot tell" when a family is classified, so a family
+    // that hid verified calculations AND had steps the audit cannot read was recorded as hidden. When every one of its
+    // verified hidden calculations has become a step, what is left is the part the audit could never read: that was there
+    // before, behind the hidden verdict, and is not a new fault. Anything that really got worse is still caught above (a new
+    // hidden operation, a new opaque step, a lost or less followed exposure).
+    const unmasked = (b.c === "hidden" || b.c === "partly-hidden") && (n.c === "insufficient-coverage" || n.c === "unsupported") && Object.keys(n.h).length === 0;
+    if (unmasked) improvements.push(`${id}: ${b.c} → ${n.c} (no verified hidden calculation is left; what remains is what the audit cannot read)`);
+    else if (RANK[n.c] > RANK[b.c]) regressions.push({ family: id, kind: "worse-classification", detail: `${b.c} → ${n.c}` });
     else if (RANK[n.c] < RANK[b.c]) improvements.push(`${id}: ${b.c} → ${n.c}`);
     for (const sig of Object.keys(b.h)) if (!(sig in n.h)) improvements.push(`${id}: no longer hides ${sig}`);
     for (const k of b.o) if (!n.o.includes(k)) improvements.push(`${id}: step ${k} is no longer opaque`);

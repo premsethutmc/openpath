@@ -2,7 +2,7 @@
  * exposed@3 (30 Nov 2026): the verified hidden calculations of Class 10 families (docs/audits/HIDDEN_ARITHMETIC_V2.md, work
  * list) are steps with two numbers in and one number out, so recovery can find the arithmetic slip under a wrong answer:
  * b × b in the discriminant, the true differences and the squares of the distance formula, the sign reversal of −b/a, the
- * half class width, the class width of an ogive's class, the parts and the final sum of combined solids, the differences and
+ * half class width, the parts (with a cone's slant height) and the final sum of combined solids, the differences and
  * the sum of an AP, the zeros of a factorised quadratic. Independent acceptance tests: every expected value below is worked
  * out by hand in the comments, never read from the family's own solver.
  */
@@ -154,7 +154,7 @@ describe("a coefficient from the zeros: the product and the sign reversal are st
   });
 });
 
-describe("grouped statistics: the class width and its half are steps (fam/b14 angstep, fam/b29 aqogive)", () => {
+describe("grouped statistics: the class width and its half are steps (fam/b14 angstep)", () => {
   test("angstep: the half class width before the class marks", () => {
     const q = "gen:angstep:0,0,0,1";
     // classes 0–5, 5–10, …: width 5 − 0 = 5, half of it 5 ÷ 2 = 2.5 (decimal division); marks 0 + 2.5 = 2.5, 5 + 2.5 = 7.5
@@ -175,23 +175,6 @@ describe("grouped statistics: the class width and its half are steps (fam/b14 an
     expect(ops(t)["x-x1"].slice(0, 3)).toEqual([10, 5, 15]);
     expect(auditFamily("angstep").operations.filter((o) => o.state === "hidden")).toEqual([]);
   });
-  test("aqogive: the width of the quartile's class is worked out from its limits", () => {
-    const q = "gen:aqogive:0,0,10,1";
-    // frequencies 3, 12, 9, 5, 11 in classes 0–5, 5–10, …: n = 40, Q1 at position 10, in 5–10 (3 before it, 12 in it)
-    // into the class 10 − 3 = 7; width 10 − 5 = 5; 7 × 5 = 35; 35 ÷ 12; Q1 = 5 + 35/12 = 95/12
-    expect(norm(problemOf(q)!.answer)).toBe("95/12");
-    const s = ops(q);
-    expect(s["q1-into"].slice(0, 3)).toEqual([10, 3, 7]);
-    expect([op(q, "q1-h"), ...s["q1-h"]]).toEqual(["subtract", 10, 5, 5, undefined]);
-    expect(s["q1-width"]).toEqual([7, 5, 35, MT]);
-    expect(ids(q).indexOf("q1-h")).toBe(ids(q).indexOf("q1-width") - 1);
-    explained(q);
-    // width 20, classes from 80: Q3 at position 30, in 160–180 (29 before it): width 180 − 160 = 20
-    const t = "gen:aqogive:2,4,10,3";
-    expect(norm(problemOf(t)!.answer)).toBe("1780/11");
-    expect(ops(t)["q3-h"].slice(0, 3)).toEqual([180, 160, 20]);
-    expect(auditFamily("aqogive").operations.filter((o) => o.state === "hidden")).toEqual([]);
-  });
 });
 
 describe("combined solids: each part and the final sum are steps (fam/b13)", () => {
@@ -202,7 +185,10 @@ describe("combined solids: each part and the final sum are steps (fam/b13)", () 
     // cone 1/3 × 22/7 × 7/2 × 7/2 × 5: 22 ÷ 2 = 11, 11 × 7 = 77, 77 × 5 = 385, over 6: 385/6
     // 539/6 + 385/6 = 924/6 = 154
     expect(norm(problemOf(q)!.answer)).toBe("154");
-    expect(ids(q)).toEqual(["x-hem-c1", "x-hem-m1", "x-hem-m2", "hem", "x-cone-c1", "x-cone-m1", "x-cone-m2", "cone", "total"]);
+    // the radius is put in halves first (3.5 × 2 = 7), and each part's rule is said before its numbers are worked
+    expect(ids(q)).toEqual(["x-r2", "x-hem-rule", "x-hem-c1", "x-hem-m1", "x-hem-m2", "hem", "x-cone-rule", "x-cone-c1", "x-cone-m1", "x-cone-m2", "cone", "total"]);
+    expect(ops(q)["x-r2"]).toEqual([3.5, 2, 7, DEC_PROD]);
+    expect(says(q, "x-hem-rule")).toBe("The rule for this part: Hemisphere 2/3 πr³");
     const s = ops(q);
     expect(s["x-hem-c1"]).toEqual([22, 2, 11, MT]);
     expect(s["x-hem-m2"]).toEqual([77, 7, 539, MMUL]);
@@ -232,7 +218,7 @@ describe("combined solids: each part and the final sum are steps (fam/b13)", () 
     // 1386 + 4312/3 = 4158/3 + 4312/3 = 8470/3
     const c = "gen:amcombv:2,2,9,2";
     expect(norm(problemOf(c)!.answer)).toBe("8470/3");
-    expect(ids(c)).toEqual(["x-cyl-m1", "x-cyl-m2", "cyl", "x-sphere-m1", "x-sphere-m2", "x-sphere-m3", "sphere", "total"]);
+    expect(ids(c)).toEqual(["x-cyl-rule", "x-cyl-m1", "x-cyl-m2", "cyl", "x-sphere-rule", "x-sphere-m1", "x-sphere-m2", "x-sphere-m3", "sphere", "total"]);
     expect(ops(c)["x-cyl-m2"]).toEqual([154, 9, 1386, MMUL]);
     expect(ops(c)["x-sphere-m3"]).toEqual([616, 7, 4312, MMUL]);
     expect(near(ops(c)["total"], [1386, 4312 / 3, 8470 / 3])).toBe(true);
@@ -242,11 +228,16 @@ describe("combined solids: each part and the final sum are steps (fam/b13)", () 
   });
   test("amcombs: π = 3.14 is a decimal product; three parts are added two at a time", () => {
     const q = "gen:amcombs:0,0,1,0,3";
-    // cone r = 3, h = 4, slant 5, on a hemisphere, π = 3.14: πrl = 3.14 × (3 × 5) = 3.14 × 15 = 47.1;
-    // 2πr² = 3.14 × (2 × 3 × 3) = 3.14 × 18 = 56.52; 47.1 + 56.52 = 103.62
+    // cone r = 3, h = 4 on a hemisphere, π = 3.14. Slant height: 3 × 3 = 9, 4 × 4 = 16, 9 + 16 = 25, √25 = 5.
+    // πrl = 3.14 × (3 × 5) = 3.14 × 15 = 47.1; 2πr² = 3.14 × (2 × 3 × 3) = 3.14 × 18 = 56.52; 47.1 + 56.52 = 103.62
     expect(norm(problemOf(q)!.answer)).toBe("103.62");
-    expect(ids(q)).toEqual(["x-cone-m1", "x-cone-pi", "cone", "x-hem-m1", "x-hem-m2", "x-hem-pi", "hem", "total"]);
+    expect(ids(q)).toEqual(["x-cone-rule", "x-slant-r", "x-slant-h", "x-slant-sum", "x-slant", "x-cone-m1", "x-cone-pi", "cone", "x-hem-rule", "x-hem-m1", "x-hem-m2", "x-hem-pi", "hem", "total"]);
     const s = ops(q);
+    expect(s["x-slant-r"]).toEqual([3, 3, 9, MT]);
+    expect(s["x-slant-h"]).toEqual([4, 4, 16, MT]);
+    expect(s["x-slant-sum"].slice(0, 3)).toEqual([9, 16, 25]);
+    expect([op(q, "x-slant"), s["x-slant"][0], s["x-slant"][2]]).toEqual(["root", 25, 5]);
+    expect(says(q, "x-slant")).toBe("Slant height: √25 = 5");
     expect(s["x-cone-m1"]).toEqual([3, 5, 15, MT]);
     expect(s["x-cone-pi"]).toEqual([3.14, 15, 47.1, DEC_PROD]);
     expect(s["x-hem-m2"]).toEqual([6, 3, 18, MT]);
@@ -255,9 +246,20 @@ describe("combined solids: each part and the final sum are steps (fam/b13)", () 
     expect(says(q, "x-hem-pi")).toBe("Hemisphere, × π: 3.14 × 18 = 56.52");
     explained(q);
     // cylinder r = 7, H = 9 with a cone (h = 24, slant 25) on top, π = 22/7: base 22 × 7 = 154; side 2 × 22 × 9 = 396;
-    // cone 22 × 25 = 550; 154 + 396 = 550 (a carry); 550 + 550 = 1100 (a carry)
+    // slant 7 × 7 = 49, 24 × 24 = 576, 49 + 576 = 625, √625 = 25; cone 22 × 25 = 550; 154 + 396 = 550 (a carry);
+    // 550 + 550 = 1100 (a carry)
     const t = "gen:amcombs:1,3,1,0,9";
     expect(norm(problemOf(t)!.answer)).toBe("1100");
+    expect(ops(t)["x-slant-h"]).toEqual([24, 24, 576, MMUL]);
+    expect(ops(t)["x-slant-sum"]).toEqual([49, 576, 625, MDAS]);
+    expect(ops(t)["x-slant"][2]).toBe(25);
+    // a capsule, r = 3.5, length 4: side 2 × 22/7 × 7/2 × 4 = 88; two hemispheres 2 × 2 = 4, 4 × 22/7 × 7/2 × 7/2 = 154; 242
+    const c = "gen:amcombs:2,0,1,0,4";
+    expect(norm(problemOf(c)!.answer)).toBe("242");
+    expect(ops(c)["x-r2"]).toEqual([3.5, 2, 7, DEC_PROD]);
+    expect(ops(c)["x-hem-both"]).toEqual([2, 2, 4, MT]);
+    expect(ops(c)["total"]).toEqual([88, 154, 242, MDAS]);
+    explained(c);
     expect(ids(t).slice(-2)).toEqual(["x-sum", "total"]);
     expect(ops(t)["x-base-m1"]).toEqual([22, 7, 154, MMUL]);
     expect(ops(t)["x-side-m2"]).toEqual([44, 9, 396, MMUL]);

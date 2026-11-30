@@ -4337,6 +4337,8 @@ function exposed(d: Def, more: (p: number[], steps: Step[]) => Step[], labels: R
       const sum = s.op in OP4 && typeof a === "number" && typeof b === "number";
       // exposed@3: a method step that is now one calculation on numbers keeps its own label
       if (!l) return sum && opts.own?.[s.id] && typeof s.value === "number" ? `${opts.own[s.id]}: ${num(a)} ${OP4[s.op as Op4][0]} ${num(b)} = ${num(s.value)}` : explain(s);
+      if (s.op === "note" && opts.num) return `${l[0]}: ${a}`;
+      if (s.op === "root" && opts.num) return `${l[0]}: √${a} = ${num(s.value as number)}`;
       return sum ? `${l[0]}: ${num(a)} ${OP4[s.op as Op4][0]} ${opts.num ? (b < 0 ? `(${num(b)})` : num(b)) : par(b)} = ${num(s.value as number)}` : l[0];
     },
   };
@@ -4368,7 +4370,11 @@ function piPart(id: string, pi: R, fr: R[]): Step[] {
   const whole = fr.reduce((a, f) => a * f[0], 1);
   return [...chain(COMB, id, fr), step(`${id}-pi`, "multiply", COMB, [3.14, whole], qn(q(157 * whole, 50)))];
 }
-const partLabs = (id: string, what: string): Record<string, Lab> => ({ ...chainLabs(id, what), [`${id}-e`]: [`${what}, divide`, ENDS], [`${id}-pi`]: [`${what}, × π`, "π is taken as 3.14 here. Multiply as whole numbers (by 314), then put the decimal point back: two decimal places."] });
+/** exposed@3: the part's formula, said before its numbers are worked (the method's own step then gives the result). */
+const ruleOf = (st: Step[], id: string): Step => step(`x-${id}-rule`, "note", COMB, [String(st.find((x) => x.id === id)!.inputs[0])], "");
+/** r = 7k/2 written as a decimal in the question (3.5, 10.5): the number of halves, for every odd k. */
+const inHalves = (k: number): Step[] => (k % 2 === 1 ? [xop(COMB, "x-r2", "multiply", (7 * k) / 2, 2)] : []);
+const partLabs = (id: string, what: string): Record<string, Lab> => ({ [`${id}-rule`]: ["The rule for this part", "Name the part and its formula first; then put the numbers in, one calculation at a time."], ...chainLabs(id, what), [`${id}-e`]: [`${what}, divide`, ENDS], [`${id}-pi`]: [`${what}, × π`, "π is taken as 3.14 here. Multiply as whole numbers (by 314), then put the decimal point back: two decimal places."] });
 /** The whole-number and radius factors of each outside piece of amcombs (without π), in the order of its parts. */
 function combsFactors([s, t, k, o, H]: number[]): { pi: R; parts: [string, R[]][] } {
   if (s >= 2) {
@@ -4422,7 +4428,7 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
       const r = q(7 * k, 2);
       const fr: Record<string, R[]> = { hem: [pr(2, 3), PI7, r, r, r], sphere: [pr(4, 3), PI7, r, r, r], cone: [pr(1, 3), PI7, r, r, pr(h)], cyl: [PI7, r, r, pr(H)] };
       const ids = st.filter((x) => x.op === "note").map((x) => x.id);
-      const out = ids.reduce((acc, id) => put(acc, id, chain(COMB, `x-${id}`, fr[id], true)), put(st, ids[0], halves(k)));
+      const out = ids.reduce((acc, id) => put(acc, id, [ruleOf(st, id), ...chain(COMB, `x-${id}`, fr[id], true)]), put(st, ids[0], inHalves(k)));
       return totalled(out, ids.map((id) => val(st.find((x) => x.id === id)!.value)!));
     },
     { ...HALVES, ...partLabs("x-hem", "Hemisphere"), ...partLabs("x-sphere", "The two ends (one sphere)"), ...partLabs("x-cone", "Cone"), ...partLabs("x-cyl", "Cylinder") },
@@ -4431,10 +4437,21 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
   amcombs: [
     (p, st) => {
       const { pi, parts } = combsFactors(p);
-      const out = parts.reduce((acc, [id, fr]) => put(acc, id, piPart(`x-${id}`, pi, fr)), p[0] >= 2 ? put(st, parts[0][0], halves(p[2])) : st);
+      // the cone's slant height is not given: l² = r² + h², each square and their sum a step, then the root. The two ends of a
+      // capsule are 2 × 2πr²: the 2 × 2 is a step too
+      const [r, h, l] = p[0] <= 1 ? leg(p[1], p[2], p[3]) : [0, 0, 0];
+      const before = (id: string): Step[] => (id === "cone" ? [sq(COMB, "x-slant-r", r), sq(COMB, "x-slant-h", h), xop(COMB, "x-slant-sum", "add", r * r, h * h), step("x-slant", "root", PYTH, [r * r + h * h], l)] : id === "hem" && p[0] === 2 ? [xop(COMB, "x-hem-both", "multiply", 2, 2)] : []);
+      const out = parts.reduce((acc, [id, fr]) => put(acc, id, [ruleOf(st, id), ...before(id), ...piPart(`x-${id}`, pi, fr)]), p[0] >= 2 ? put(st, parts[0][0], inHalves(p[2])) : st);
       return totalled(out, parts.map(([id]) => val(st.find((x) => x.id === id)!.value)!));
     },
-    { ...HALVES, ...SUM3, ...partLabs("x-cone", "Cone"), ...partLabs("x-hem", "Hemisphere"), ...partLabs("x-base", "Base"), ...partLabs("x-side", "Cylinder side") },
+    {
+      "x-slant-r": ["Slant height: radius squared", "The cone's surface needs its slant height. The radius, the height and the slant height make a right triangle, so start with the radius squared."],
+      "x-slant-h": ["Slant height: height squared", "By Pythagoras' theorem the slant height squared is the radius squared plus the height squared."],
+      "x-slant-sum": ["Slant height: add the squares", "Add the two squares to get the slant height squared."],
+      "x-slant": ["Slant height", "The slant height is the square root of that sum."],
+      "x-hem-both": ["Two hemispheres, each 2πr²", "There is a hemisphere on each end, so the 2 in 2πr² is doubled: 4πr² in all."],
+      ...HALVES, ...SUM3, ...partLabs("x-cone", "Cone"), ...partLabs("x-hem", "Hemisphere"), ...partLabs("x-base", "Base"), ...partLabs("x-side", "Cylinder side"),
+    },
     { num: vd, own: { total: "Outside surface" } },
   ],
   amshell: [
