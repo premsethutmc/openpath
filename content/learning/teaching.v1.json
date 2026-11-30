@@ -4431,7 +4431,7 @@
    "kind": "card",
    "competency": "MATH.number.shares-dividends",
    "title": "Calculate dividends and returns on shares",
-   "hash": "f0383f4d",
+   "hash": "9e87c00b",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -13421,7 +13421,7 @@
    "kind": "help",
    "competency": "MATH.algebra.factorisation",
    "title": "Factorising with the cube identities",
-   "hash": "5eca8fe9",
+   "hash": "32646ff7",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15411,7 +15411,7 @@
    "kind": "help",
    "competency": "MATH.algebra.factorisation",
    "title": "Splitting the middle term of ax² + bx + c",
-   "hash": "d4fd6b89",
+   "hash": "1810c615",
    "source": "rule",
    "from": "steps",
    "classes": [

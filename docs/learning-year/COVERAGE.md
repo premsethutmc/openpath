@@ -557,7 +557,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | acsubn: Subtracting two-digit numbers without regrouping | `MATH.number.subtraction-regroup` | 300 | 0 | 50/225/25 | `99081036` |
 | acequal: Are the parts equal? Checking halves and quarters | `MATH.number.unit-fractions` | 144 | 0 | 48/66/30 | `7e1eece2` |
 | acnlcmp: Comparing four-digit numbers by where they lie on a number line | `MATH.number.number-line` | 400 | 0 | 200/100/100 | `7ff7d494` |
-| acmcmp: Comparing lengths written in metres and centimetres | `MATH.measurement.length-conversion` | 400 | 0 | 0/357/43 | `aacf6a08` |
+| acmcmp: Comparing lengths written in metres and centimetres | `MATH.measurement.length-conversion` | 400 | 0 | 0/357/43 | `c861bf85` |
 | acplace: Placing digit cards to make the largest or smallest sum or difference | `MATH.algebra.missing-number` | 300 | 0 | 100/100/100 | `cb27e8a6` |
 | acelhm: Time intervals in hours and minutes | `MATH.measurement.elapsed-time` | 400 | 0 | 43/166/191 | `6d7bd2dd` |
 | acpicttab: Pictographs and tables: completing, totals and the largest group | `MATH.statistics.pictographs` | 300 | 0 | 16/236/48 | `f1252adb` |
@@ -773,7 +773,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | ahineq: How long can the third side be? | `MATH.geometry.triangle-properties` | 380 | 0 | 42/319/19 | `89cb615b` |
 | ahcong: Corresponding parts of congruent triangles | `MATH.geometry.congruence` | 400 | 0 | 160/197/43 | `cf8258a0` |
 | ahpar: Angles made by a transversal with parallel lines | `MATH.geometry.parallel-angles` | 400 | 0 | 160/80/160 | `7af72054` |
-| ahparx: Finding x from angles at parallel lines | `MATH.geometry.parallel-angles` | 400 | 0 | 115/85/200 | `1407189e` |
+| ahparx: Finding x from angles at parallel lines | `MATH.geometry.parallel-angles` | 400 | 0 | 115/85/200 | `e13078b4` |
 | ahpyth: A missing side of a right triangle | `MATH.geometry.pythagoras` | 156 | 0 | 24/44/88 | `6b1cdae0` |
 | ahtile: The missing angle at a point of a tiling | `MATH.geometry.tessellations` | 119 | 0 | 4/79/36 | `80bbe0e3` |
 | ahname: Naming corresponding, alternate, co-interior and vertically opposite angles | `MATH.geometry.parallel-angles` | 108 | 0 | 48/24/36 | `443975f0` |
@@ -883,7 +883,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | ajrline: Rational numbers on the number line, and one halfway between two | `MATH.number.rational-numbers` | 450 | 0 | 76/101/273 | `cad6d639` |
 | ajcip: Compound interest half-yearly or quarterly, and compared with simple interest | `MATH.number.compound-interest` | 400 | 0 | 0/389/11 | `6366c58e` |
 | ajfsq: Factorising a difference of squares or a perfect square | `MATH.algebra.factorisation` | 450 | 0 | 57/297/96 | `876f761c` |
-| ajfcub: Factorising with the cube identities | `MATH.algebra.factorisation` | 130 | 0 | 18/48/64 | `3524340a` |
+| ajfcub: Factorising with the cube identities | `MATH.algebra.factorisation` | 130 | 0 | 18/48/64 | `ba8727db` |
 | ajfgrp: Factorising by a common factor or by grouping | `MATH.algebra.factorisation` | 400 | 0 | 200/36/164 | `8fa36df7` |
 | ajfspl: Factorising ax² + bx + c by splitting the middle term | `MATH.algebra.factorisation` | 450 | 0 | 110/116/224 | `ea9e40c3` |
 | ajzero: The zeros of a quadratic polynomial by factorising | `MATH.algebra.polynomial-zeros` | 400 | 0 | 24/53/323 | `54ac7a76` |
@@ -970,7 +970,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aleval: The value of a polynomial and the zero of a linear polynomial | `MATH.algebra.polynomials` | 202 | 0 | 6/151/45 | `91ff88bf` |
 | almono: Dividing a polynomial by a monomial | `MATH.algebra.polynomials` | 300 | 0 | 25/199/76 | `264b62b9` |
 | alldiv: The division algorithm with a non-monic or quadratic divisor | `MATH.algebra.polynomials` | 400 | 0 | 0/194/206 | `d227a22c` |
-| alsplit: Splitting the middle term of ax² + bx + c | `MATH.algebra.factorisation` | 400 | 0 | 62/215/123 | `cfb1e8fb` |
+| alsplit: Splitting the middle term of ax² + bx + c | `MATH.algebra.factorisation` | 400 | 0 | 62/215/123 | `b83f114c` |
 | algcd3: GCD of cubics, and of three polynomials | `MATH.algebra.polynomial-gcd-lcm` | 300 | 0 | 0/33/267 | `c0a5e6ba` |
 | alglp: Using GCD × LCM = the product of two polynomials | `MATH.algebra.polynomial-gcd-lcm` | 300 | 0 | 0/230/70 | `188760df` |
 | alrop: Multiplying, dividing, adding and subtracting rational expressions | `MATH.algebra.rational-expressions` | 400 | 0 | 100/100/200 | `ff7de8cb` |
@@ -1488,23 +1488,23 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | amf69: Times tables: 6, 7, 8 and 9 | `MATH.number.multiplication-tables` | 160 | 0 | 64/16/80 | `69eadd2f` |
 | amderive: A new fact from one you know | `MATH.number.multiplication-tables` | 140 | 0 | 49/35/56 | `485c5cd0` |
 | aefword: Adding and subtracting fractions in everyday stories | `MATH.number.fraction-add` | 400 | 0 | 38/221/141 | `8179163e` |
-| aedfrl: Halves, quarters, fifths and tenths as decimals, with lengths and money | `MATH.number.decimal-tenths` | 440 | 0 | 200/24/216 | `04ed595e` |
-| aedlike: Like, unlike and equivalent decimals | `MATH.number.decimal-tenths` | 400 | 0 | 200/200/0 | `22f402ce` |
+| aedfrl: Halves, quarters, fifths and tenths as decimals, with lengths and money | `MATH.number.decimal-tenths` | 440 | 0 | 200/24/216 | `e57444d9` |
+| aedlike: Like, unlike and equivalent decimals | `MATH.number.decimal-tenths` | 400 | 0 | 200/200/0 | `23173983` |
 | agtwin: Twin primes | `MATH.number.primes` | 300 | 0 | 152/148/0 | `351b222a` |
 | agpgrid: A percentage read from a shaded hundred grid | `MATH.number.percent-intro` | 198 | 0 | 9/90/99 | `70fa79ec` |
 | aapat2: A pattern that changes in two ways at once | `MATH.algebra.repeating-patterns` | 128 | 0 | 0/64/64 | `68299fd8` |
 | aqgst: GST on a bill, and the price before GST | `MATH.number.gst` | 400 | 0 | 77/285/38 | `5ecf204a` |
 | aqrd: Interest and maturity value of a recurring deposit | `MATH.number.recurring-deposit` | 400 | 0 | 142/129/129 | `ffe10e45` |
-| aqshare: Dividend, investment and return on shares | `MATH.number.shares-dividends` | 400 | 0 | 167/172/61 | `789d5f42` |
+| aqshare: Dividend, investment and return on shares | `MATH.number.shares-dividends` | 400 | 0 | 167/172/61 | `0bb677b4` |
 | aqogive: Cumulative frequency, median and quartiles from a less-than ogive | `MATH.statistics.ogive-quartiles` | 300 | 0 | 60/60/180 | `11e3b87f` |
-| aeintl: Large numbers in the international system | `MATH.number.indian-international-numeration` | 400 | 0 | 14/386/0 | `abc575d2` |
+| aeintl: Large numbers in the international system | `MATH.number.indian-international-numeration` | 400 | 0 | 14/386/0 | `5f8d6462` |
 | aeexpb: From expanded form back to the number | `MATH.number.large-numbers` | 360 | 0 | 160/200/0 | `3a5c8c5c` |
 | aedesc: Large numbers in descending order | `MATH.number.compare-numbers` | 240 | 0 | 120/120/0 | `d75048a8` |
 | aeestq: Estimating a quotient by rounding | `MATH.reasoning.estimate-check` | 300 | 0 | 64/236/0 | `2ad42d86` |
 | aecomp: Composite and prime numbers | `MATH.number.primes` | 400 | 0 | 284/116/0 | `549503b1` |
 | aeints: Which numbers are integers | `MATH.number.integers` | 300 | 0 | 150/150/0 | `97e9e09f` |
 | aeidesc: Integers in descending order | `MATH.number.integers` | 250 | 0 | 137/113/0 | `51276c95` |
-| aefpct: Fractions and decimals as percentages | `MATH.number.percent-intro` | 208 | 0 | 116/92/0 | `b8906acd` |
+| aefpct: Fractions and decimals as percentages | `MATH.number.percent-intro` | 208 | 0 | 116/92/0 | `1d55e537` |
 | afmkang: Making an angle on a protractor | `MATH.geometry.angle-measure` | 192 | 0 | 48/48/96 | `c53b0326` |
 | adbarmk: Drawing a bar graph from a table | `MATH.statistics.bar-charts` | 798 | 0 | 198/400/200 | `6793044d` |
 | aind: The inductive step, in numbers | `MATH.reasoning.mathematical-induction` | 107 | 0 | 50/40/17 | `1c0266f2` |
