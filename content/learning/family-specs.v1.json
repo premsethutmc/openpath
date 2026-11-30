@@ -1046,7 +1046,7 @@
     "idea": "The discriminant b² − 4ac of ax² + bx + c = 0 decides how many real solutions there are: positive, two; zero, one; negative, none.",
     "method": "Work out b², then 4ac with each sign kept, then subtract, and read the sign of the result."
    },
-   "fingerprint": "2b42a164",
+   "fingerprint": "50cbfc70",
    "validation": {
     "family": "disc",
     "deterministic": {
@@ -2000,7 +2000,7 @@
     "idea": "The distance between two points is the hypotenuse of a right triangle whose sides are the across and up distances.",
     "method": "Find across and up (differences of coordinates), square them, add, and take the square root."
    },
-   "fingerprint": "a08920e8",
+   "fingerprint": "3f388172",
    "validation": {
     "family": "cdist",
     "deterministic": {
@@ -30835,7 +30835,7 @@
      }
     ]
    },
-   "fingerprint": "c9ff13d5",
+   "fingerprint": "ad5f171d",
    "validation": {
     "family": "ahzk",
     "deterministic": {
@@ -38467,7 +38467,7 @@
      }
     ]
    },
-   "fingerprint": "83af39d3",
+   "fingerprint": "54ac7a76",
    "validation": {
     "family": "ajzero",
     "deterministic": {
@@ -47206,7 +47206,7 @@
      }
     ]
    },
-   "fingerprint": "bf0549c0",
+   "fingerprint": "a47dd68c",
    "validation": {
     "family": "amcombv",
     "deterministic": {
@@ -47291,7 +47291,7 @@
      }
     ]
    },
-   "fingerprint": "1df8a155",
+   "fingerprint": "58c57317",
    "validation": {
     "family": "amcombs",
     "deterministic": {
@@ -47377,7 +47377,7 @@
      }
     ]
    },
-   "fingerprint": "3d62080f",
+   "fingerprint": "6ae2a25d",
    "validation": {
     "family": "amrecast",
     "deterministic": {
@@ -49535,7 +49535,7 @@
      }
     ]
    },
-   "fingerprint": "0fc45fc3",
+   "fingerprint": "94e8cbf4",
    "validation": {
     "family": "amcube",
     "deterministic": {
@@ -49618,7 +49618,7 @@
      }
     ]
    },
-   "fingerprint": "2914f74a",
+   "fingerprint": "243b6914",
    "validation": {
     "family": "ammodel",
     "deterministic": {
@@ -53016,7 +53016,7 @@
      }
     ]
    },
-   "fingerprint": "b12836ca",
+   "fingerprint": "b05b5e7e",
    "validation": {
     "family": "angstep",
     "deterministic": {
@@ -79673,7 +79673,7 @@
      }
     ]
    },
-   "fingerprint": "5e4f0771",
+   "fingerprint": "c6d71b44",
    "validation": {
     "family": "auapis",
     "deterministic": {
@@ -79852,7 +79852,7 @@
      }
     ]
    },
-   "fingerprint": "e333b5a5",
+   "fingerprint": "be30d1e4",
    "validation": {
     "family": "auaps",
     "deterministic": {
@@ -80122,7 +80122,7 @@
      }
     ]
    },
-   "fingerprint": "7d2253f1",
+   "fingerprint": "ea06392b",
    "validation": {
     "family": "auapln",
     "deterministic": {
