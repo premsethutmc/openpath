@@ -265,7 +265,11 @@ describe("fraction-dependent geometry", () => {
     expect(between.slice(0, 2).map((r) => r.phase)).toEqual(["guided", "check"]);
     // the last one before the return: a division that does not come out whole, alone and right (the slip would floor it)
     const last = rows[back - 1];
-    expect([last.phase, keyOf(last.qid!), last.right, independent(last)]).toEqual(["investigate", "DP:divide", true, true]);
+    // (written-numbers@1: "32.8 ÷ 8 = ?" is now known to be a division of that kind, so when it comes up in the skill's own practice
+    // after the lesson and is right alone, that answer is the check on the step: no further question on it is asked. Before, only
+    // whole-number prompts carried the key and one more, "investigate", question followed.)
+    expect([last.phase, keyOf(last.qid!), last.right, independent(last)]).toEqual(["verify", "DP:divide", true, true]);
+    expect(question(last.qid!).prompt).toBe("32.8 ÷ 8 = ?"); // 32.8 ÷ 8 = 4.1
     const c = calc(last.qid!);
     expect<unknown[]>([c.op, Number.isInteger(c.a / c.b), Number(last.response)]).toEqual(["divide", false, c.a / c.b]);
   });
@@ -284,5 +288,69 @@ describe("fraction-dependent geometry", () => {
     expect(lessons(g.rows)).not.toContain(FA);
     // it ends with a person, having found no gap: the honest outcome while the step is hidden
     expect(g.end.phase).toBe("escalate");
+  });
+});
+
+describe("a decimal product inside an area problem (written-numbers@1: decimal multiplication can now be asked on its own)", () => {
+  // gen:airhomb:3,7,1: "A rhombus has an area of 10.5 cm². One diagonal is 3 cm long. How long is the other diagonal, in cm?"
+  // Area = half the product of the diagonals, so the product is 2 × 10.5 = 21 and the other diagonal is 21 ÷ 3 = 7.
+  // The slip: in a product with a decimal, the digits are multiplied and the point is left out: 2 × 105 = 210; 210 ÷ 3 = 70.
+  const Q = "gen:airhomb:3,7,1";
+  const digits = (x: number) => Number(String(x).replace(".", ""));
+  const pointDropped: KidSlip = { id: "pointDropped", skill: DP, faulty: (op, a, b) => (op === "multiply" && !(Number.isInteger(a) && Number.isInteger(b)) ? digits(a) * digits(b) : null) };
+  // how the learner works a rhombus question, from what the question shows: the area is the product of the diagonals ÷ 2; the
+  // other diagonal is 2 × the area ÷ the diagonal given
+  WORK.airhomb = (_p, f, q) => {
+    const back = /area of (\d+(?:\.\d+)?) cm²\. One diagonal is (\d+) cm/.exec(q.prompt), area = /diagonals of a rhombus are (\d+) cm and (\d+) cm/.exec(q.prompt);
+    return back ? String(f("divide", f("multiply", 2, Number(back[1])), Number(back[2]))) : area ? String(f("divide", f("multiply", Number(area[1]), Number(area[2])), 2)) : "?";
+  };
+  const { rows, end, run } = drive(pointDropped, Q);
+  /** a plain product in a question's own prompt: "5.7 × 1.4 = ?" */
+  const product = (qid: string) => { const m = /^(\d+(?:\.\d+)?) × (\d+(?:\.\d+)?) = \?/.exec(question(qid.replace(/:mc$/, "")).prompt)!; return { a: Number(m[1]), b: Number(m[2]), decimal: m[1].includes(".") || m[2].includes(".") }; };
+  test("doubling the area is a step of the problem that uses decimal multiplication", () => {
+    const double = problemOf(Q)!.steps.find((s) => s.id === "double")! as { inputs: number[]; value: number; uses?: string };
+    expect([double.inputs, double.value, double.uses]).toEqual([[2, 10.5], 21, DP]);
+    // 2 × 10.5: a whole number times a decimal
+    expect(specOf("multiply", 2, 10.5)).toMatchObject({ cls: "decimal", skill: DP, key: "DP:multiply" });
+    expect(questionSupports(Q, run.state().records).find((s) => s.id === DP)?.type).toBe("uses");
+  });
+  test("wrong on its own working; decimal multiplication is asked on its own, as a plain product, and is wrong alone twice", () => {
+    expect([rows[0].qid, rows[0].response, rows[0].right, rows[0].fired]).toEqual([Q, "70", false, ["pointDropped"]]);
+    const lesson = rows.findIndex((r) => r.prompt.startsWith("LESSON"));
+    const checks = rows.slice(1, lesson).filter((r) => r.qid && target(r.qid) === DP && r.right !== null);
+    // 5.7 × 1.4 = 7.98 (57 × 14 = 570 + 228 = 798, two decimal places); the slip gives 798
+    // 0.21 × 0.51 = 0.1071 (21 × 51 = 1050 + 21 = 1071, four decimal places); the slip gives 1071
+    expect(checks.map((r) => [r.qid, r.response, r.right])).toEqual([["gen:aidmul:57,1,14,1", "798", false], ["gen:aidmul:21,2,51,2", "1071", false]]);
+    expect(checks.map((r) => question(r.qid!).prompt)).toEqual(["5.7 × 1.4 = ?", "0.21 × 0.51 = ?"]);
+    // independently of the ids: each is a plain product with a decimal in it, the operation of the step 2 × 10.5
+    for (const r of checks) { const c = product(r.qid!); expect([c.decimal, specOf("multiply", c.a, c.b).key]).toEqual([true, "DP:multiply"]); }
+    expect(specOf("multiply", 2, 10.5).key).toBe("DP:multiply");
+    expect(checks.every(independent)).toBe(true);
+    expect(checks.every((r) => r.fired?.includes("pointDropped"))).toBe(true);
+    // before this change no decimal-product question carried the key of a product (only "120 ÷ 25 = ?" carried a key, for division),
+    // so nothing was asked about 2 × 10.5 and the lesson could not be on decimal multiplication
+  });
+  test("teaching scope: decimal multiplication and division only (not the rhombus, not fractions)", () => {
+    expect(lessons(rows)).toEqual([DP]);
+    // after the lesson the slip is gone (the scripted assumption): 1.8 × 7.4 = 13.32 (18 × 74 = 1332) with help, then alone
+    // 0.9 × 80 = 72 and 0.2 × 67 = 13.4
+    const lesson = rows.findIndex((r) => r.prompt.startsWith("LESSON"));
+    const after = rows.slice(lesson + 1).filter((r) => r.qid && target(r.qid) === DP);
+    expect(after.map((r) => [question(r.qid!).prompt, r.response, r.right])).toEqual([["1.8 × 7.4 = ?", "13.32", true], ["0.9 × 80 = ?", "72", true], ["0.2 × 67 = ?", "13.4", true]]);
+    // the first with help (guided, one hint), then the lesson's check and a practice question with no help
+    expect(after.map((r) => [r.activity, r.hints ?? 0])).toEqual([["guided", 1], ["check", 0], ["practice", 0]]);
+  });
+  test("return to the original, right and alone; new questions like it; solved after help", () => {
+    const back = rows.findIndex((r) => r.phase === "return");
+    // 2 × 10.5 = 21; 21 ÷ 3 = 7
+    expect([rows[back].qid, rows[back].response, rows[back].right, rows[back].activity, rows[back].hints ?? 0]).toEqual([Q, "7", true, "original", 0]);
+    const more = rows.slice(back + 1).filter((r) => r.qid);
+    expect(more.length).toBeGreaterThanOrEqual(1);
+    expect(more.every((r) => r.right && r.qid !== Q)).toBe(true);
+    // the first is another rhombus worked by the learner: area 19.5, diagonal 3: 2 × 19.5 = 39; 39 ÷ 3 = 13
+    expect(question(more[0].qid!.replace(/:mc$/, "")).prompt).toBe("A rhombus has an area of 19.5 cm². One diagonal is 3 cm long. How long is the other diagonal, in cm?");
+    expect(question(more[0].qid!).options?.["ABCD".indexOf(more[0].response!)] ?? more[0].response).toBe("13");
+    expect(end.phase).toBe("solved_after_help");
+    expect(rows.some((r) => r.phase === "solved" || r.phase === "solved_on_retry")).toBe(false);
   });
 });

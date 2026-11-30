@@ -794,8 +794,11 @@ const F: Def[] = [
     // [a, b, k]: k × a/b
     reject: ([a, b, k]) => (b < 2 || b > 12 || a < 1 || a >= b || k < 2 || k > 9 ? "Only k × a/b with a proper fraction (denominator up to 12) and k from 2 to 9 is supported." : null),
     prompt: ([a, b, k]) => `${k} × ${a}/${b} = ? (A fraction is fine.)`,
-    // the last step states the product, so the worked example ends at the answer
-    solve: ([a, b, k]) => ({ steps: [mul(k, a, MT, "tops"), { id: "keep", op: "evaluate", competency: "MATH.number.fraction-multiply", inputs: [b], value: b }, { id: "result", op: "evaluate", competency: "MATH.number.fraction-multiply", inputs: [k, a, b], value: (k * a) / b }], answer: (k * a) / b }),
+    // the last step states the product, so the worked example ends at the answer. "over" (written-numbers@1) is the one
+    // calculation the method ends on, as two numbers in and one out: k × a pieces of size 1/b is (k × a) ÷ b. It is the only place
+    // in this skill's questions where a whole number divided by a whole number is written as a fraction, which is what a later
+    // problem does when it writes 35 ÷ 12 (recovery asks a question with this step when that goes wrong)
+    solve: ([a, b, k]) => ({ steps: [mul(k, a, MT, "tops"), { id: "keep", op: "evaluate", competency: "MATH.number.fraction-multiply", inputs: [b], value: b }, { id: "over", op: "divide", competency: "MATH.number.fraction-multiply", inputs: [k * a, b], value: (k * a) / b }, { id: "result", op: "evaluate", competency: "MATH.number.fraction-multiply", inputs: [k, a, b], value: (k * a) / b }], answer: (k * a) / b }),
     // repeated addition of a/b, k times
     validate: ([a, b, k], v) => typeof v === "number" && near([...Array(k)].reduce((s) => s + a / b, 0), v),
     bugs: ([a, b, k]) => [
@@ -810,8 +813,10 @@ const F: Def[] = [
         ? ["Multiplying a fraction by a whole number takes that many lots of the pieces, so we multiply the number of pieces."]
         : s.id === "keep"
           ? ["Taking more lots does not change the size of each piece, so the bottom number stays the same."]
-          : ["We write the answer as a fraction, and as a whole or simpler fraction when the pieces allow."]),
-    explain: (s) => (s.id === "result" ? fmulwResult(s.inputs as number[], s.value as number) : s.id === "tops" ? `${s.inputs[0]} lots of ${s.inputs[1]} ${s.inputs[1] === 1 ? "piece" : "pieces"}: ${s.inputs[0]} × ${s.inputs[1]} = ${show(s.value)} pieces` : `The pieces are still the same size (each is 1/${s.inputs[0]}): the bottom stays ${s.inputs[0]}`),
+          : s.id === "over"
+            ? ["A fraction is a division: the top number shared into as many equal parts as the bottom number says."]
+            : ["We write the answer as a fraction, and as a whole or simpler fraction when the pieces allow."]),
+    explain: (s) => (s.id === "result" ? fmulwResult(s.inputs as number[], s.value as number) : s.id === "over" ? `${s.inputs[0]} pieces of size 1/${s.inputs[1]}: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.inputs[0]}/${s.inputs[1]}` : s.id === "tops" ? `${s.inputs[0]} lots of ${s.inputs[1]} ${s.inputs[1] === 1 ? "piece" : "pieces"}: ${s.inputs[0]} × ${s.inputs[1]} = ${show(s.value)} pieces` : `The pieces are still the same size (each is 1/${s.inputs[0]}): the bottom stays ${s.inputs[0]}`),
     domain: [[1, 11], [2, 12], [2, 9]],
     keep: ([a, b]) => a < b,
     difficulty: ([a, b, k]) => (k * a < b ? 1 : k * a <= 2 * b ? 2 : 3),
