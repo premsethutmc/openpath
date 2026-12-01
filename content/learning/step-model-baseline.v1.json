@@ -379,49 +379,19 @@
   "ancong": {
    "wrong": 30
   },
-  "anfmed": {
-   "opaque": 30
-  },
-  "angstep": {
-   "opaque": 60
-  },
   "anheight": {
    "opaque": 20,
    "wrong": 10
   },
-  "anidsimp": {
-   "opaque": 19
-  },
   "anncr": {
    "wrong": 7
-  },
-  "anpair": {
-   "opaque": 30
-  },
-  "anratio": {
-   "opaque": 30
   },
   "ansecpt": {
    "opaque": 36,
    "wrong": 18
   },
-  "anstack": {
-   "opaque": 30
-  },
-  "anstd": {
-   "opaque": 30
-  },
   "antable": {
    "wrong": 37
-  },
-  "antree": {
-   "arity": 30
-  },
-  "antwo": {
-   "opaque": 30
-  },
-  "anumean": {
-   "opaque": 60
   },
   "aoabseq": {
    "opaque": 30
