@@ -340,7 +340,7 @@ export const B04: Def[] = [
     prompt: ([h, f]) => `Write ${60 * h + 5 * f} minutes in hours and minutes. Write the answer as (hours, minutes), for example (1, 20).`,
     solve: ([h, f]) => ({
       steps: [
-        { id: "hours", op: "divide", competency: TIME, inputs: [60 * h + 5 * f, 60], value: h },
+        { id: "hours", op: "quotient", competency: TIME, inputs: [60 * h + 5 * f, 60], value: h },
         { id: "left", op: "subtract", competency: TIME, inputs: [60 * h + 5 * f, 60 * h], value: 5 * f },
       ],
       answer: `(${h}, ${5 * f})`,
@@ -1025,14 +1025,11 @@ export const B04: Def[] = [
     solve: ([n]) => {
       const up10 = Math.ceil(n / 10) * 10;
       const up100 = Math.ceil(up10 / 100) * 100;
-      return {
-        steps: [
-          { id: "to-ten", op: "add", competency: PV, inputs: [n, up10], value: up10 - n },
-          { id: "to-hundred", op: "add", competency: "MATH.number.hundreds", inputs: [up10, up100], value: up100 - up10 },
-          { id: "to-thousand", op: "add", competency: TH, inputs: [up100, 1000], value: 1000 - up100 },
-        ],
-        answer: 1000 - n,
-      };
+      // step-model@1: each jump is the larger round number − where we are (empty jumps are left out), then the jumps are added
+      const jumps: [string, string, number, number][] = [["to-ten", PV, up10, n], ["to-hundred", "MATH.number.hundreds", up100, up10], ["to-thousand", TH, 1000, up100]];
+      const steps: Step[] = jumps.filter(([, , b, a]) => b > a).map(([id, competency, b, a]) => ({ id, op: "subtract", competency, inputs: [b, a], value: b - a }));
+      if (steps.length > 1) steps.push({ id: "jumps", op: "add", competency: TH, inputs: steps.map((x) => x.value), value: 1000 - n });
+      return { steps, answer: 1000 - n };
     },
     // independent: count on from n to 1000 one at a time
     validate: ([n], v) => {
@@ -1049,10 +1046,12 @@ export const B04: Def[] = [
       ];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "to-thousand"
-        ? ["From a round hundred, we count up in hundreds to reach 1000. Adding all the jumps gives how much is needed."]
-        : ["Counting up in easy jumps to the next round number is quicker than counting one by one."]),
-    explain: (s) => `${s.inputs[0]} to ${s.inputs[1]} is ${s.value}`,
+    stepWhy: (s) => (s.id === "jumps"
+        ? ["The jumps together take us from the number all the way to 1000, so adding them gives how much is needed."]
+        : s.id === "to-thousand"
+          ? ["From a round hundred, we count up in hundreds to reach 1000."]
+          : ["Counting up in easy jumps to the next round number is quicker than counting one by one."]),
+    explain: (s) => (s.id === "jumps" ? `Add the jumps: ${s.inputs.join(" + ")} = ${s.value}` : `${s.inputs[1]} to ${s.inputs[0]} is a jump of ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`),
     figure: ([n]) => ({ type: "blocks", hundreds: digits(n)[0], tens: digits(n)[1], ones: digits(n)[2], note: `${n}: how much more to make 1000?` }),
     domain: [[100, 999]],
     cap: 300,
@@ -1518,6 +1517,10 @@ export const B04: Def[] = [
     prompt: (p) => wcText(p, false),
     solve: (p) => {
       const W = wcNums(p);
+      const [a, b] = W.inputs;
+      // step-model@1: how far off = the larger − the smaller; kilograms become grams (× 1000) before the grams are added
+      if (p[0] === 0) return { steps: [sp("off", "subtract", EST, [Math.max(a, b), Math.min(a, b)], W.ans)], answer: W.ans };
+      if (p[0] === 2) return { steps: [sp("grams", "multiply", "MATH.measurement.standard-mass", [a, 1000], 1000 * a), sp("work", "add", EST, [1000 * a, b], W.ans)], answer: W.ans };
       return { steps: [sp("work", W.op, EST, W.inputs, W.ans)], answer: W.ans };
     },
     // independent: count it out (kilograms one by one, glasses poured one at a time)
@@ -1556,12 +1559,20 @@ export const B04: Def[] = [
       return [r + 1, r + 2, r > 1 ? r - 1 : r + 3];
     },
     variants: () => [],
-    stepWhy: (s) => (s.op === "difference"
+    stepWhy: (s) => (s.id === "off"
         ? ["To check an estimate we see how far it is from the real measure, which is the difference between them."]
+        : s.id === "grams"
+          ? ["Both weights must be in one unit before they can be added, so we change kilograms into grams: 1 kg = 1000 g."]
+          : s.op === "add"
+            ? ["With both weights in grams, the total is the two added together."]
+            : ["We see how many times the small amount fits into the big one, which tells how many fills are needed."]),
+    explain: (s) => (s.id === "off"
+      ? `${s.inputs[0]} and ${s.inputs[1]} differ by ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`
+      : s.id === "grams"
+        ? `${s.inputs[0]} kg in grams: ${s.inputs[0]} × 1000 = ${s.value} g`
         : s.op === "add"
-          ? ["Both weights must be in one unit before they can be added, so we change kilograms into grams."]
-          : ["We see how many times the small amount fits into the big one, which tells how many fills are needed."]),
-    explain: (s) => `${s.op === "difference" ? `${s.inputs[0]} and ${s.inputs[1]} differ by` : s.op === "add" ? `${s.inputs[0]} kg and ${s.inputs[1]} g together are` : `${s.inputs[0]} mL holds ${s.inputs[1]} mL this many times:`} ${s.value}`,
+          ? `${s.inputs[0]} g and ${s.inputs[1]} g together are ${s.value} g`
+          : `${s.inputs[0]} mL holds ${s.inputs[1]} mL this many times: ${s.value}`),
     domain: [[0, 3], [0, 39]],
     // level@1: rounding whole numbers to tens to estimate is Grade 3 (not evidence for the Grade 7 decimal-estimation outcomes)
     grade: () => 3,
@@ -2312,7 +2323,7 @@ export const B04: Def[] = [
     solve: ([mode, x]) => {
       if (mode === 2) {
         const N = durSecs(x);
-        return { steps: [sp("minutes", "divide", TIME, [N, 60], Math.floor(N / 60)), sp("left", "subtract", TIME, [N, 60 * Math.floor(N / 60)], N % 60)], answer: `(${Math.floor(N / 60)}, ${N % 60})` };
+        return { steps: [sp("minutes", "quotient", TIME, [N, 60], Math.floor(N / 60)), sp("left", "subtract", TIME, [N, 60 * Math.floor(N / 60)], N % 60)], answer: `(${Math.floor(N / 60)}, ${N % 60})` };
       }
       const [a, b, c, d] = durParts(mode, x);
       const small = b + d;
