@@ -2903,7 +2903,7 @@ export const B10: Def[] = [
           steps: [
             { id: "period", op: "divide", competency: CI, inputs: [m === 0 ? 2 * i : 4 * i, m === 0 ? 2 : 4], value: i },
             ...grow,
-            { id: "interest", op: "subtract", competency: CI, inputs: [A, P], value: A - P },
+            { id: "interest", op: "subtract", competency: CI, inputs: [A, P], value: c12(A - P) },
           ],
           answer: A - P,
         };
@@ -2911,11 +2911,12 @@ export const B10: Def[] = [
       return {
         steps: [
           ...grow,
-          { id: "ci", op: "subtract", competency: CI, inputs: [A, P], value: A - P },
+          { id: "ci", op: "subtract", competency: CI, inputs: [A, P], value: c12(A - P) },
           { id: "si-pr", op: "multiply", competency: PL, inputs: [P, i], value: P * i },
           { id: "si-year", op: "divide", competency: PL, inputs: [P * i, 100], value: (P * i) / 100 },
           { id: "si", op: "multiply", competency: PL, inputs: [(P * i) / 100, n], value: si },
-          { id: "diff", op: "subtract", competency: CI, inputs: [A - P, si], value: A - P - si },
+          // the money is exact in paise: values are cleaned of floating-point noise (1593.8999999999996 is 1593.9)
+          { id: "diff", op: "subtract", competency: CI, inputs: [c12(A - P), si], value: c12(A - P - si) },
         ],
         answer: A - P - si,
       };
