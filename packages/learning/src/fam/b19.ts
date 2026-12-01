@@ -37,6 +37,8 @@ const RV = "MATH.probability.random-variables";
 
 const none = () => null;
 const S = (id: string, op: string, competency: string, inputs: (number | string)[], value: Value): Step => ({ id, op, competency, inputs, value });
+/** step-model@1: a dot product as its three products (dot1, dot2, dot3), then their sum (id). */
+const dotSteps = (id: string, u: number[], v: number[], competency: string): Step[] => [...u.map((x, i) => S(`dot${i + 1}`, "multiply", competency, [x, v[i]], x * v[i])), S(id, "add", competency, u.map((x, i) => x * v[i]), u.reduce((a, x, i) => a + x * v[i], 0))];
 const B = (id: string, kind: Bug["kind"], competency: string, says: string, predict: Value | null): Bug => ({ id, kind, competency, says, predict });
 const NAMES = ["Anu", "Ravi", "Meena", "Arjun", "Kavya", "Imran", "Divya", "Karthik"];
 const nm = (k: number) => NAMES[((k % NAMES.length) + NAMES.length) % NAMES.length];
@@ -508,7 +510,7 @@ const aspairang: Def = {
       steps: [
         S("coefficients", "read", PAIR, [A, rs(h), Bc], `a = ${mi(A)}, h = ${rs(h)}, b = ${Bc}`),
         S("discriminant", "evaluate", PAIR, [rs(disc)], rs(disc)),
-        S("tan", "divide", PAIR, [rs(disc), A + Bc], rs(ans)),
+        S("tan", "tan-formula", PAIR, [rs(disc), A + Bc], rs(ans)),
       ],
       answer: rs(ans),
     };
@@ -664,7 +666,7 @@ const asperpd: Def = {
     // line-ops@1: ax₀, by₀, their sum, + c, and a², b², a² + b² as their own steps
     const put = nz([ar("ax0", "multiply", a, x0), ar("by0", "multiply", b, y0), ar("axby", "add", a * x0, b * y0), ar("axbyc", "add", a * x0 + b * y0, c)]);
     const sqs = nz([ar("a2", "multiply", a, a), ar("b2", "multiply", b, b), ar("ab", "add", a * a, b * b)]);
-    return { steps: [...put, S("substitute", "substitute", LINE, [x0, y0], n), ...sqs, S("normal", "evaluate", DIST, [a, b], `√${N}`), S("divide", "divide", LINE, [Math.abs(n), N], ans)], answer: ans };
+    return { steps: [...put, S("substitute", "substitute", LINE, [x0, y0], n), ...sqs, S("normal", "evaluate", DIST, [a, b], `√${N}`), S("divide", "divide-root", LINE, [Math.abs(n), N], ans)], answer: ans };
   },
   // independent: twice the area of the triangle formed with two points of the line, divided by their distance
   validate: ([a, b, c, x0, y0], v) => {
@@ -730,7 +732,7 @@ const asparld: Def = {
     const N = a * a + b * b;
     const ans = sq(R_(Math.abs(k * c1 - c2), k * N), N);
     return {
-      steps: [S("match", "divide", LINE, [k, rs(R_(c2, k))], k === 1 ? lin2(a, b, c2) : `${poly([[R_(a), "x"], [R_(b), "y"], [R_(c2, k), ""]])} = 0`), S("divide", "divide", LINE, [rs(rabs(rsub(R_(c1), R_(c2, k)))), N], ans)],
+      steps: [S("match", "scale", LINE, [k, rs(R_(c2, k))], k === 1 ? lin2(a, b, c2) : `${poly([[R_(a), "x"], [R_(b), "y"], [R_(c2, k), ""]])} = 0`), S("divide", "divide-root", LINE, [rs(rabs(rsub(R_(c1), R_(c2, k)))), N], ans)],
       answer: ans,
     };
   },
@@ -1424,7 +1426,7 @@ const asangl: Def = {
     const d = dot(u, v);
     const N = dot(u, u) * dot(v, v);
     const ans = sq(R_(Math.abs(d), N), N);
-    return { steps: [S("dot", "multiply", VEC, [d], d), S("lengths", "evaluate", SPC, [dot(u, u), dot(v, v)], `√${dot(u, u)} · √${dot(v, v)}`), S("cos", "divide", SL, [Math.abs(d), N], ans)], answer: ans };
+    return { steps: [...dotSteps("dot", u, v, VEC), S("lengths", "evaluate", SPC, [dot(u, u), dot(v, v)], `√${dot(u, u)} · √${dot(v, v)}`), S("cos", "divide-root", SL, [Math.abs(d), N], ans)], answer: ans };
   },
   // independent: sin θ from the cross product, then cos θ = √(1 − sin² θ)
   validate: (p, v) => {
@@ -1458,12 +1460,13 @@ const asangl: Def = {
   },
   variants: () => [],
   stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d$/, "#")] ?? null)({
+      "dot#": ["Multiply the matching components of the two direction vectors."],
       "dot": ["The angle between lines is the angle between their direction vectors. The dot product of two vectors is |u||v| cos θ."],
       "lengths": ["To get cos θ from the dot product, we need the lengths of both vectors."],
       "cos": ["Divide the dot product by the product of the lengths. The modulus gives the acute angle, since a line has no preferred direction."],
     }),
-  explain: (s) => (s.id === "dot" ? `Dot product of the direction vectors: u·v = ${s.value}` : s.id === "lengths" ? `|u||v| = ${s.value}` : `cos θ = |u·v|/(|u||v|) = ${s.value}`),
+  explain: (s) => (/^dot\d$/.test(s.id) ? `Matching components multiplied: ${mi(Number(s.inputs[0]))} × ${mi(Number(s.inputs[1]))} = ${mi(Number(s.value))}` : s.id === "dot" ? `Dot product of the direction vectors: u·v = ${s.inputs.map((x) => mi(Number(x))).join(" + ")} = ${s.value}` : s.id === "lengths" ? `|u||v| = ${s.value}` : `cos θ = |u·v|/(|u||v|) = ${s.value}`),
   domain: Array(6).fill([-3, 3]) as [number, number][],
   cap: 400,
   difficulty: (p) => (dot(p.slice(0, 3), p.slice(3)) === 0 ? 1 : 2),
@@ -1762,7 +1765,7 @@ const asparl3: Def = {
     const M = dot(c, c);
     const U = dot(u, u);
     const ans = sq(R_(1, U), M * U);
-    return { steps: [S("cross", "cross", VEC, [P3(w), P3(u)], P3(c)), S("divide", "divide", SKEW, [M, U], ans)], answer: ans };
+    return { steps: [S("cross", "cross", VEC, [P3(w), P3(u)], P3(c)), S("divide", "root-quotient", SKEW, [M, U], ans)], answer: ans };
   },
   // independent: Pythagoras with the projection of B − A on the direction: d² = |w|² − (w·u)²/|u|²
   validate: (p, v) => {
@@ -1839,7 +1842,7 @@ const asplaned: Def = {
     const n = a * x0 + b * y0 + c * z0 + d;
     const N = a * a + b * b + c * c;
     const ans = sq(R_(Math.abs(n), N), N);
-    return { steps: [S("substitute", "substitute", PL, [x0, y0, z0], n), S("normal", "evaluate", SPC, [N], `√${N}`), S("divide", "divide", PL, [Math.abs(n), N], ans)], answer: ans };
+    return { steps: [S("substitute", "substitute", PL, [x0, y0, z0], n), S("normal", "evaluate", SPC, [N], `√${N}`), S("divide", "divide-root", PL, [Math.abs(n), N], ans)], answer: ans };
   },
   // independent: three points of the plane and the point form a tetrahedron; distance = 3 × volume ÷ base area
   validate: ([a, b, c, d, x0, y0, z0], v) => {
@@ -2183,7 +2186,7 @@ const ascpow: Def = {
   choices: () => IPOW,
   solve: ([n]) => {
     const r = ((n % 4) + 4) % 4;
-    return { steps: [S("remainder", "divide", CX, [n, 4], r), S("cycle", "recall", CX, [r], r)], answer: r };
+    return { steps: [S("remainder", "remainder", CX, [n, 4], r), S("cycle", "recall", CX, [r], r)], answer: r };
   },
   // independent: multiply by i (or by −i for negative powers) one step at a time
   validate: ([n], v) => {
@@ -2721,13 +2724,15 @@ const asaddp: Def = {
   solve: ([N, a, b, c, q]) => {
     const u = a + b - c;
     const ans = [u, c, N - u, a - c][q] / N;
+    // step-model@1: P(A) + P(B) first, then the overlap (or the union) taken away; the complement is 1 − P(A ∪ B)
+    const both = S("both", "add", EV, [pf(a, N), pf(b, N)], pf(a + b, N));
     const st = [
-      S("add", "add", EV, [pf(a, N), pf(b, N), pf(c, N)], u / N),
-      S("rearrange", "subtract", EV, [pf(a, N), pf(b, N), pf(u, N)], c / N),
-      S("complement", "subtract", COMP, [pf(u, N)], (N - u) / N),
+      S("add", "subtract", EV, [pf(a + b, N), pf(c, N)], u / N),
+      S("rearrange", "subtract", EV, [pf(a + b, N), pf(u, N)], c / N),
+      S("complement", "subtract", COMP, [1, pf(u, N)], (N - u) / N),
       S("only", "subtract", EV, [pf(a, N), pf(c, N)], (a - c) / N),
     ];
-    return { steps: q === 2 ? [st[0], st[2]] : [st[q]], answer: ans };
+    return { steps: q === 2 ? [both, st[0], st[2]] : q === 3 ? [st[3]] : [both, st[q]], answer: ans };
   },
   // independent: build a sample space of N equally likely outcomes with the right counts and count outcomes
   validate: ([N, a, b, c, q], v) => {
@@ -2750,12 +2755,13 @@ const asaddp: Def = {
   variants: () => [],
   stepWhy: (s) =>
     ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+      "both": ["The addition rule starts from P(A) + P(B)."],
       "add": ["Adding P(A) and P(B) counts the outcomes in both twice, so take P(A ∩ B) away once."],
       "rearrange": ["The addition rule links all four probabilities, so rearrange it to find the one that is missing."],
       "complement": ["Neither happening is the opposite of at least one happening, so the probabilities add to 1."],
       "only": ["A splits into the part also in B and the part not in B, so take the overlap away from P(A)."],
     }),
-  explain: (s) => (s.id === "add" ? `P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = ${s.inputs[0]} + ${s.inputs[1]} − ${s.inputs[2]}` : s.id === "rearrange" ? `P(A ∩ B) = P(A) + P(B) − P(A ∪ B) = ${s.inputs[0]} + ${s.inputs[1]} − ${s.inputs[2]}` : s.id === "complement" ? `Neither = 1 − P(A ∪ B) = 1 − ${s.inputs[0]}` : `P(A ∩ B′) = P(A) − P(A ∩ B) = ${s.inputs[0]} − ${s.inputs[1]}`),
+  explain: (s) => (s.id === "both" ? `P(A) + P(B) = ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "add" ? `P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = ${s.inputs[0]} − ${s.inputs[1]}` : s.id === "rearrange" ? `P(A ∩ B) = P(A) + P(B) − P(A ∪ B) = ${s.inputs[0]} − ${s.inputs[1]}` : s.id === "complement" ? `Neither = 1 − P(A ∪ B) = 1 − ${s.inputs[1]}` : `P(A ∩ B′) = P(A) − P(A ∩ B) = ${s.inputs[0]} − ${s.inputs[1]}`),
   domain: [[10, 30], [1, 29], [1, 29], [0, 15], [0, 3]],
   cap: 400,
   difficulty: ([N, , , , q]) => (q === 0 && N % 10 === 0 ? 1 : q <= 1 ? 2 : 3),
@@ -2874,7 +2880,10 @@ const asbayes: Def = {
     const r = [p[2], p[3], p[4]].slice(0, sh.length);
     const joint = sh.map((s, i) => s * r[i]);
     const tot = joint.reduce((a, b) => a + b, 0);
-    return { steps: [S("joint", "multiply", COND, [sh[p[5]], r[p[5]]], joint[p[5]] / 1000), S("total", "add", BAY, joint, tot / 1000), S("bayes", "divide", BAY, [joint[p[5]], tot], joint[p[5]] / tot)], answer: joint[p[5]] / tot };
+    // step-model@1: the share and the defect rate as probabilities (tenths and per cent), their product, the sum of the
+    // joint chances, then the exact division
+    const c = (x: number) => Number(x.toPrecision(12));
+    return { steps: [S("joint", "multiply", COND, [c(sh[p[5]] / 10), c(r[p[5]] / 100)], c(joint[p[5]] / 1000)), S("total", "add", BAY, joint.map((j) => c(j / 1000)), c(tot / 1000)), S("bayes", "divide", BAY, [c(joint[p[5]] / 1000), c(tot / 1000)], joint[p[5]] / tot)], answer: joint[p[5]] / tot };
   },
   // independent: count 10 000 bolts one by one (natural frequencies) and the defective ones from machine j
   validate: (p, v) => {
@@ -2913,7 +2922,7 @@ const asbayes: Def = {
       "total": ["A defective bolt came from exactly one machine, so add the three joint chances to get the total probability."],
       "bayes": ["Given that the bolt is defective, the chance it came from this machine is its share of all the defectives."],
     }),
-  explain: (s) => (s.id === "joint" ? `P(${"machine"} and defective) = ${Number(s.inputs[0]) * 10}% × ${s.inputs[1]}% = ${s.value}` : s.id === "total" ? `Total probability of a defective bolt = ${s.value}` : `Bayes: divide the machine's share of defectives by the total: ${s.inputs[0]}/${s.inputs[1]}`),
+  explain: (s) => (s.id === "joint" ? `P(${"machine"} and defective) = ${Math.round(Number(s.inputs[0]) * 100)}% × ${Math.round(Number(s.inputs[1]) * 100)}% = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "total" ? `Total probability of a defective bolt = ${s.inputs.join(" + ")} = ${s.value}` : `Bayes: divide the machine's share of defectives by the total: ${s.inputs[0]} ÷ ${s.inputs[1]}`),
   domain: [[1, 8], [1, 9], [1, 9], [1, 9], [1, 9], [0, 2]],
   cap: 400,
   difficulty: (p) => (shares(p).length === 2 ? 1 : p[0] + p[1] < 10 && p[2] === p[3] ? 2 : 3),
@@ -4000,10 +4009,13 @@ const asadd3: Def = {
     if (p[6] === 2) {
       // exactly one: the singles count the pair regions twice and the triple three times
       const E1 = c.A + c.B + c.C - 2 * (c.AB + c.BC + c.AC) + 3 * c.ABC;
-      return { steps: [S("singles", "add", EV, [c.A, c.B, c.C], pf(c.A + c.B + c.C, c.N)), S("pairs2", "subtract", EV, [c.AB, c.BC, c.AC], pf(2 * (c.AB + c.BC + c.AC), c.N)), S("triple3", "add", EV, [c.ABC], pf(E1, c.N))], answer: E1 / c.N };
+      // step-model@1: each probability as a fraction of N; the pairs added, doubled and taken away, the triple tripled and added
+      const s1 = c.A + c.B + c.C, P2 = c.AB + c.BC + c.AC;
+      return { steps: [S("singles", "add", EV, [pf(c.A, c.N), pf(c.B, c.N), pf(c.C, c.N)], pf(s1, c.N)), S("pair-sum", "add", EV, [pf(c.AB, c.N), pf(c.BC, c.N), pf(c.AC, c.N)], pf(P2, c.N)), S("pairs2", "multiply", EV, [2, pf(P2, c.N)], pf(2 * P2, c.N)), S("less-pairs", "subtract", EV, [pf(s1, c.N), pf(2 * P2, c.N)], pf(s1 - 2 * P2, c.N)), S("triple3", "multiply", EV, [3, pf(c.ABC, c.N)], pf(3 * c.ABC, c.N)), S("exactly-one", "add", EV, [pf(s1 - 2 * P2, c.N), pf(3 * c.ABC, c.N)], pf(E1, c.N))], answer: E1 / c.N };
     }
     const ans = p[6] ? (c.N - U) / c.N : U / c.N;
-    return { steps: [S("singles", "add", EV, [c.A, c.B, c.C], pf(c.A + c.B + c.C, c.N)), S("pairs", "subtract", EV, [c.AB, c.BC, c.AC], pf(c.AB + c.BC + c.AC, c.N)), S("triple", "add", EV, [c.ABC], pf(U, c.N)), ...(p[6] ? [S("complement", "subtract", COMP, [U, c.N], pf(c.N - U, c.N))] : [])], answer: ans };
+    const s1 = c.A + c.B + c.C, P2 = c.AB + c.BC + c.AC;
+    return { steps: [S("singles", "add", EV, [pf(c.A, c.N), pf(c.B, c.N), pf(c.C, c.N)], pf(s1, c.N)), S("pair-sum", "add", EV, [pf(c.AB, c.N), pf(c.BC, c.N), pf(c.AC, c.N)], pf(P2, c.N)), S("pairs", "subtract", EV, [pf(s1, c.N), pf(P2, c.N)], pf(s1 - P2, c.N)), S("triple", "add", EV, [pf(s1 - P2, c.N), pf(c.ABC, c.N)], pf(U, c.N)), ...(p[6] ? [S("complement", "subtract", COMP, [1, pf(U, c.N)], pf(c.N - U, c.N))] : [])], answer: ans };
   },
   // independent: count the outcomes region by region in the Venn diagram
   validate: (p, v) => {
@@ -4041,13 +4053,16 @@ const asadd3: Def = {
   stepWhy: (s) =>
     ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
       "singles": ["Start by adding the three single probabilities. This overcounts outcomes in more than one event."],
+      "pair-sum": ["Add the three pairwise probabilities, so they can be taken away together."],
+      "less-pairs": ["Take away twice the pairwise probabilities."],
+      "exactly-one": ["Add back three times the triple probability."],
       "pairs": ["Outcomes in two events were counted twice, so subtract each pairwise overlap once."],
       "triple": ["Outcomes in all three were added three times and taken away three times, so add them back once."],
       "pairs2": ["For exactly one event, outcomes in two events must not count at all. They were counted twice, so subtract the pairwise overlaps twice."],
       "triple3": ["Outcomes in all three were added three times and then taken away six times, so add them back three times to leave zero."],
       "complement": ["None of the events is the opposite of at least one, so subtract the union from 1."],
     }),
-  explain: (s) => (s.id === "singles" ? `P(A) + P(B) + P(C) = ${s.value}` : s.id === "pairs" ? `Subtract P(A ∩ B) + P(B ∩ C) + P(A ∩ C) = ${s.value}` : s.id === "triple" ? `Add back P(A ∩ B ∩ C): P(A ∪ B ∪ C) = ${s.value}` : s.id === "pairs2" ? `Subtract twice P(A ∩ B) + P(B ∩ C) + P(A ∩ C): 2 × that = ${s.value}` : s.id === "triple3" ? `Add back three times P(A ∩ B ∩ C): P(exactly one) = ${s.value}` : `None of them: 1 − P(A ∪ B ∪ C) = ${s.value}`),
+  explain: (s) => (s.id === "singles" ? `P(A) + P(B) + P(C) = ${s.inputs.join(" + ")} = ${s.value}` : s.id === "pair-sum" ? `P(A ∩ B) + P(B ∩ C) + P(A ∩ C) = ${s.inputs.join(" + ")} = ${s.value}` : s.id === "pairs" ? `Subtract the pairs: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "triple" ? `Add back P(A ∩ B ∩ C): P(A ∪ B ∪ C) = ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "pairs2" ? `Twice the pairs: 2 × ${s.inputs[1]} = ${s.value}` : s.id === "less-pairs" ? `Subtract twice the pairs: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "triple3" ? `Three times P(A ∩ B ∩ C): 3 × ${s.inputs[1]} = ${s.value}` : s.id === "exactly-one" ? `Add it back: P(exactly one) = ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : `None of them: 1 − P(A ∪ B ∪ C) = 1 − ${s.inputs[1]} = ${s.value}`),
   range: [0, 1],
   domain: [[1, 6], [1, 6], [1, 6], [0, 4], [0, 4], [0, 4], [0, 2]],
   keep: (p) => thin(p, 8),
@@ -4434,7 +4449,7 @@ const asplang: Def = {
   solve: ([kind, i, j]) => {
     const [u, w] = kind === 0 ? [NORMALS[i], NORMALS[j]] : [DIRS[i], NORMALS[j]];
     const ans = es(angleE(u, w));
-    return { steps: [S("vectors", "read", PL, [], kind === 0 ? `normals ${vec(u)} and ${vec(w)}` : `direction ${vec(u)}, normal ${vec(w)}`), S("dot", "multiply", VEC, [], Math.abs(dot(u, w))), S("value", "divide", PL, [dot(u, u), dot(w, w)], ans)], answer: ans };
+    return { steps: [S("vectors", "read", PL, [], kind === 0 ? `normals ${vec(u)} and ${vec(w)}` : `direction ${vec(u)}, normal ${vec(w)}`), ...dotSteps(dot(u, w) < 0 ? "dot-signed" : "dot", u, w, VEC), ...(dot(u, w) < 0 ? [S("dot", "size", VEC, [dot(u, w)], -dot(u, w))] : []), S("value", "divide-root", PL, [dot(u, u), dot(w, w)], ans)], answer: ans };
   },
   // independent: planes — the angle between lines drawn in each plane perpendicular to their common line; line and plane — the angle between the line and its projection on the plane
   validate: ([kind, i, j], v) => {
@@ -4467,12 +4482,14 @@ const asplang: Def = {
   },
   variants: () => [],
   stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d$/, "#")] ?? null)({
       "vectors": ["The angle between two planes is the angle between their normals. The normal's components are the coefficients of x, y and z."],
+      "dot#": ["Multiply the matching components of the two vectors."],
+      "dot-signed": ["Add the three products to get the dot product."],
       "dot": ["The dot product of the normals is |n₁||n₂| cos θ. The modulus keeps the angle acute."],
       "value": ["Divide by the product of the normals' lengths to get cos θ."],
     }),
-  explain: (s) => (s.id === "vectors" ? `Use the ${s.value}` : s.id === "dot" ? `|dot product| = ${s.value}` : `Divide by √${s.inputs[0]} × √${s.inputs[1]}: ${s.value}`),
+  explain: (s) => (s.id === "vectors" ? `Use the ${s.value}` : /^dot\d$/.test(s.id) ? `Matching components multiplied: ${mi(Number(s.inputs[0]))} × ${mi(Number(s.inputs[1]))} = ${mi(Number(s.value))}` : s.id === "dot-signed" ? `The dot product: ${s.inputs.map((x) => mi(Number(x))).join(" + ")} = ${mi(Number(s.value))}` : s.id === "dot" && s.op === "add" ? `The dot product: ${s.inputs.map((x) => mi(Number(x))).join(" + ")} = ${s.value}, its size is ${s.value}` : s.id === "dot" ? `|dot product| = ${s.value}` : `Divide by √${s.inputs[0]} × √${s.inputs[1]}: ${s.value}`),
   range: [0, 1],
   domain: [[0, 1], [0, 11], [0, 11]],
   keep: (p) => asplangOk(p),
