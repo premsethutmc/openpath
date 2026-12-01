@@ -389,7 +389,7 @@ describe("fractions and decimals written in the question: the calculation on the
     const q = "gen:anunion:6,6,2,11";
     expect(norm(problemOf(q)!.answer)).toBe("10/11");
     const s = ops(q);
-    expect([near(s["add"][2], 12 / 11), near(s["overlap"][0], 12 / 11), near(s["overlap"][1], 2 / 11), near(s["overlap"][2], 10 / 11), s["overlap"][3]]).toEqual([true, true, true, true, FR_ADD]);
+    expect([near(s["add"][2], 12 / 11), near(s["overlap"][0], 12 / 11), near(s["overlap"][1], 2 / 11), near(s["overlap"][2], 10 / 11), s["overlap"][3]]).toEqual([true, true, true, true, "MATH.number.fraction-add-like"]); // same-operation@1: elevenths, the same bottom
     expect(says(q, "add")).toBe("P(A) + P(B) = 6/11 + 6/11");
     explained(q);
     honest(q);

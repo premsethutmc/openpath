@@ -1,10 +1,10 @@
 {
  "version": "arithmetic-check@1",
  "counts": {
-  "exposed": 392,
-  "partly-hidden": 83,
-  "hidden": 132,
-  "no-arithmetic": 501,
+  "exposed": 412,
+  "partly-hidden": 78,
+  "hidden": 123,
+  "no-arithmetic": 495,
   "unknown": 11
  },
  "families": {
@@ -1087,12 +1087,6 @@
     "recovery other-operation split-product MATH.number.multi-multiplication whole multiply by a power of ten; asked: whole multiply by more digits"
    ]
   },
-  "alsump": {
-   "verdict": "partly-hidden",
-   "defects": [
-    "confirmed-hidden general multiply(step:general.in1#0, step:general.in1#0)"
-   ]
-  },
   "alsym": {
    "verdict": "exposed",
    "defects": [
@@ -1142,15 +1136,28 @@
    ]
   },
   "amalt": {
-   "verdict": "hidden",
+   "verdict": "exposed",
    "defects": [
-    "confirmed-hidden answer multiply(step:answer.in0#0, step:answer.in1#0)"
+    "recovery no-probe answer MATH.number.long-division ",
+    "recovery no-probe x-times MATH.number.multiplication-tables key MT:1x9",
+    "recovery other-operation answer MATH.number.fraction-multiply whole divide not whole; asked: fraction multiply by a whole number"
+   ]
+  },
+  "ambpt": {
+   "verdict": "exposed",
+   "defects": [
+    "recovery no-probe ec MATH.number.long-division ",
+    "recovery no-probe x-times MATH.number.multi-multiplication ",
+    "recovery other-operation x MATH.number.decimal-product whole divide by a power of ten; asked: whole divide not whole",
+    "recovery other-operation x MATH.number.multiplication-tables whole divide by a power of ten; asked: whole multiply by a power of ten"
    ]
   },
   "ambptc": {
-   "verdict": "hidden",
+   "verdict": "exposed",
    "defects": [
-    "confirmed-hidden ratios divide(prompt#2, prompt#3)"
+    "recovery other-operation x-r# MATH.number.decimal-product decimal divide by a decimal; asked: whole divide not whole",
+    "recovery other-operation x-r# MATH.number.decimal-product decimal divide by a whole number; asked: whole divide not whole",
+    "recovery other-operation x-r# MATH.number.fraction-multiply whole divide not whole; asked: fraction multiply by a whole number"
    ]
   },
   "ambrahma": {
@@ -1218,13 +1225,6 @@
     "recovery other-operation x-p#-m# MATH.number.multi-multiplication whole multiply by a power of ten; asked: whole multiply by more digits"
    ]
   },
-  "amctan": {
-   "verdict": "hidden",
-   "defects": [
-    "confirmed-hidden compare add(prompt#0, prompt#1)",
-    "confirmed-hidden compare subtract(prompt#0, prompt#1)"
-   ]
-  },
   "amcube": {
    "verdict": "unknown",
    "defects": [
@@ -1252,11 +1252,10 @@
    ]
   },
   "amherq": {
-   "verdict": "unknown",
+   "verdict": "exposed",
    "defects": [
     "recovery other-operation x-abc-p-m# MATH.number.multi-multiplication whole multiply by a power of ten; asked: whole multiply by more digits",
-    "recovery other-operation x-acd-p-m# MATH.number.multi-multiplication whole multiply by a power of ten; asked: whole multiply by one digit",
-    "unknown"
+    "recovery other-operation x-acd-p-m# MATH.number.multi-multiplication whole multiply by a power of ten; asked: whole multiply by one digit"
    ]
   },
   "ammen": {
@@ -1310,9 +1309,8 @@
    ]
   },
   "amrecast": {
-   "verdict": "partly-hidden",
+   "verdict": "unknown",
    "defects": [
-    "confirmed-hidden x-top multiply(prompt#1, step:x-a#.out#0)",
     "recovery no-probe x-c# MATH.number.multiplication-tables key MT:1x1",
     "recovery no-probe x-rod MATH.number.multiplication-tables key MT:1x1",
     "recovery other-operation length MATH.number.fraction-multiply whole divide not whole; asked: fraction multiply by a whole number",
@@ -1320,7 +1318,8 @@
     "recovery other-operation x-a#b MATH.number.multi-multiplication whole multiply by a power of ten; asked: whole multiply by more digits",
     "recovery other-operation x-b MATH.number.multiplication-tables whole divide by a power of ten; asked: whole multiply by a power of ten",
     "recovery other-operation x-q MATH.number.long-division whole divide by a power of ten; asked: whole divide by more digits",
-    "recovery other-operation x-top MATH.number.multi-multiplication whole multiply by a power of ten; asked: whole multiply by one digit"
+    "recovery other-operation x-top MATH.number.multi-multiplication whole multiply by a power of ten; asked: whole multiply by one digit",
+    "unknown"
    ]
   },
   "amrop": {
@@ -1334,7 +1333,6 @@
    "defects": [
     "confirmed-hidden area divide(step:x-scaled.out#0, prompt#2)",
     "confirmed-hidden side divide(step:x-scaled.out#0, prompt#2)",
-    "recovery no-probe x-am MATH.number.multiplication-tables key MT:1x6",
     "recovery no-probe x-m# MATH.number.multiplication-tables key MT:1x1",
     "recovery no-probe x-unit MATH.number.long-division ",
     "recovery no-probe x-unit MATH.number.multiplication-tables key MT:1x1",
@@ -1361,11 +1359,11 @@
    ]
   },
   "amsim": {
-   "verdict": "partly-hidden",
+   "verdict": "exposed",
    "defects": [
-    "confirmed-hidden perim-scaled multiply(step:perim-scaled.in0#0, step:perim-scaled.in1#0)",
-    "confirmed-hidden scale divide(step:scale.in0#0, step:scale.in1#0)",
-    "confirmed-hidden side multiply(step:side.in0#0, step:side.in1#0)"
+    "recovery other-operation perim-scaled MATH.number.decimal-product decimal multiply by a whole number; asked: decimal multiply by a decimal",
+    "recovery other-operation scale MATH.number.decimal-product decimal divide by a whole number; asked: whole divide not whole",
+    "recovery other-operation side MATH.number.decimal-product decimal multiply by a whole number; asked: decimal multiply by a decimal"
    ]
   },
   "amsimc": {
@@ -1373,7 +1371,8 @@
    "defects": [
     "confirmed-hidden ratios divide(prompt#1, prompt#0)",
     "confirmed-hidden ratios divide(prompt#3, prompt#2)",
-    "confirmed-hidden ratios divide(prompt#5, prompt#4)"
+    "confirmed-hidden ratios divide(prompt#5, prompt#4)",
+    "confirmed-hidden ratios divide(step:x-r#-a.out#0, step:x-r#-b.out#0)"
    ]
   },
   "amsph": {
@@ -1381,13 +1380,6 @@
    "defects": [
     "confirmed-hidden flat divide(step:curved.out#0, step:curved.in0#0)",
     "confirmed-hidden total add(step:total.in0#0, step:total.in1#0)"
-   ]
-  },
-  "amtquad": {
-   "verdict": "partly-hidden",
-   "defects": [
-    "confirmed-hidden af subtract(step:af.in0#0, step:af.in1#0)",
-    "confirmed-hidden da add(prompt#0, prompt#2)"
    ]
   },
   "anaddv": {
@@ -1417,16 +1409,10 @@
    ]
   },
   "ancomp": {
-   "verdict": "hidden",
+   "verdict": "exposed",
    "defects": [
-    "confirmed-hidden complement subtract(step:complement.in0#0, step:complement.in1#0)",
-    "confirmed-hidden known add(step:known.in0#0, step:known.in1#0)"
-   ]
-  },
-  "ancomps": {
-   "verdict": "hidden",
-   "defects": [
-    "confirmed-hidden complement add(step:complement.in0#0, step:complement.in1#0)"
+    "recovery no-probe complement MATH.number.fraction-add key FR:subtract:whole",
+    "recovery other-operation complement MATH.number.decimal-operations decimal subtract with a whole number; asked: decimal subtract different places"
    ]
   },
   "andice": {
@@ -1436,10 +1422,17 @@
    ]
   },
   "angmean": {
-   "verdict": "hidden",
+   "verdict": "exposed",
    "defects": [
-    "confirmed-hidden mean divide(step:mean.in0#0, step:mean.in1#0)",
     "invalid-declared marks add(step:marks.in0, step:marks.in1)"
+   ]
+  },
+  "angmode": {
+   "verdict": "exposed",
+   "defects": [
+    "recovery other-operation x-mode MATH.number.decimal-operations decimal add with a whole number; asked: decimal add different places",
+    "recovery other-operation x-part MATH.number.decimal-product decimal multiply by a whole number; asked: decimal multiply by a decimal",
+    "recovery other-operation x-share MATH.number.decimal-product whole divide by a power of ten; asked: whole divide not whole"
    ]
   },
   "angstep": {
@@ -1480,15 +1473,31 @@
    ]
   },
   "ansecpt": {
-   "verdict": "hidden",
+   "verdict": "exposed",
    "defects": [
-    "confirmed-hidden conjugate divide(step:conjugate.in1#0, step:conjugate.in1#1)"
+    "recovery no-probe x-both MATH.number.fraction-add key FR:add:whole",
+    "recovery no-probe x-both MATH.number.fraction-add key FR:subtract:whole",
+    "recovery other-operation x-both MATH.number.decimal-operations decimal add same places; asked: decimal add different places",
+    "recovery other-operation x-both MATH.number.decimal-operations decimal add with a whole number; asked: decimal add different places",
+    "recovery other-operation x-halve MATH.number.decimal-product decimal divide by a whole number; asked: whole divide not whole",
+    "recovery other-operation x-halve MATH.number.fraction-multiply fraction divide by a whole number; asked: fraction multiply by a whole number",
+    "recovery other-operation x-recip MATH.number.decimal-product decimal divide by a whole number; asked: whole divide not whole",
+    "recovery other-operation x-recip MATH.number.fraction-multiply fraction divide by a whole number; asked: fraction multiply by a whole number",
+    "recovery other-operation x-recip MATH.number.fraction-multiply whole divide not whole; asked: fraction multiply by a whole number"
    ]
   },
   "anstack": {
    "verdict": "exposed",
    "defects": [
     "recovery other-operation x-c# MATH.number.multi-multiplication whole multiply by a power of ten; asked: whole multiply by more digits"
+   ]
+  },
+  "antable": {
+   "verdict": "exposed",
+   "defects": [
+    "recovery other-operation x-md MATH.number.decimal-product whole divide by a power of ten; asked: whole divide not whole",
+    "recovery other-operation x-read MATH.number.decimal-operations decimal add same places; asked: decimal add different places",
+    "recovery other-operation x-read MATH.number.decimal-operations decimal subtract same places; asked: decimal subtract different places"
    ]
   },
   "antree": {
@@ -1505,10 +1514,11 @@
    ]
   },
   "anunion": {
-   "verdict": "hidden",
+   "verdict": "exposed",
    "defects": [
-    "confirmed-hidden add add(step:add.in0#0, step:add.in1#0)",
-    "confirmed-hidden overlap subtract(step:overlap.in0#0, step:overlap.in1#0)"
+    "recovery no-probe overlap MATH.number.fraction-add key FR:subtract:whole",
+    "recovery other-operation overlap MATH.number.decimal-operations decimal subtract same places; asked: decimal subtract different places",
+    "recovery other-operation overlap MATH.number.decimal-operations decimal subtract with a whole number; asked: decimal subtract different places"
    ]
   },
   "anweek": {
@@ -1591,10 +1601,8 @@
    ]
   },
   "aodk": {
-   "verdict": "partly-hidden",
+   "verdict": "exposed",
    "defects": [
-    "confirmed-hidden disc multiply(prompt#1, prompt#1)",
-    "confirmed-hidden solve divide(step:solve.in0#0, step:solve.in0#1)",
     "recovery other-operation k-value MATH.number.fraction-multiply whole divide not whole; asked: fraction multiply by a whole number"
    ]
   },
@@ -1847,6 +1855,7 @@
    "verdict": "exposed",
    "defects": [
     "invalid-declared unitary divide(step:unitary.in0, step:unitary.in1)",
+    "recovery other-operation half MATH.number.decimal-product decimal divide by a whole number; asked: whole divide not whole",
     "recovery other-operation hundred-percent MATH.number.multi-multiplication whole multiply by a power of ten; asked: whole multiply by more digits",
     "recovery other-operation pay MATH.number.decimal-operations decimal add with a whole number; asked: decimal add different places",
     "recovery other-operation per-hundred MATH.number.decimal-product whole divide by a power of ten; asked: whole divide not whole",
@@ -2332,11 +2341,17 @@
     "recovery no-probe b-squared MATH.number.multiplication-tables key MT:1x1"
    ]
   },
-  "auqwp": {
-   "verdict": "hidden",
+  "auqsplit": {
+   "verdict": "exposed",
    "defects": [
-    "confirmed-hidden form multiply(prompt#0, prompt#1)",
-    "confirmed-hidden form multiply(prompt#1, prompt#2)"
+    "recovery other-operation zero# MATH.number.fraction-multiply whole divide not whole; asked: fraction multiply by a whole number"
+   ]
+  },
+  "auqwp": {
+   "verdict": "exposed",
+   "defects": [
+    "recovery no-probe t-times-s MATH.number.multi-multiplication ",
+    "recovery other-operation d-times-s MATH.number.multi-multiplication whole multiply by a power of ten; asked: whole multiply by more digits"
    ]
   },
   "ausec": {

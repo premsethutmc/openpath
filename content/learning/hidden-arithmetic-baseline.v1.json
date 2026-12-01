@@ -2,8 +2,8 @@
   "version": "hidden-arithmetic@1",
   "samples": 8,
   "counts": {
-    "exposed": 408,
-    "partly-hidden": 71,
+    "exposed": 407,
+    "partly-hidden": 72,
     "hidden": 149,
     "no-arithmetic": 491
   },
@@ -251,6 +251,10 @@
     "ajrline": {
       "verdict": "partly-hidden",
       "hiddenSteps": 2
+    },
+    "ajsi": {
+      "verdict": "partly-hidden",
+      "hiddenSteps": 1
     },
     "akfreq": {
       "verdict": "partly-hidden",
