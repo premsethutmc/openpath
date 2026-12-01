@@ -3295,6 +3295,8 @@ const B14_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
       const g = grouped(p), mo = modeOf(g), h = g.h;
       const top = mo.f1 - mo.f0, bot = 2 * mo.f1 - mo.f0 - mo.f2, part = (top / bot) * h;
       return put(st, "formula", [
+        // the three frequencies the formula uses, read from the table (f₀ the class before, f₁ the modal class, f₂ the one after)
+        step("x-freqs", "read", GM, [`${mo.l}–${mo.l + h}`], [mo.f0, mo.f1, mo.f2]),
         xop(GM, "x-h", "subtract", mo.l + h, mo.l),
         xop(GM, "x-top", "subtract", mo.f1, mo.f0),
         xop(GM, "x-twice", "multiply", 2, mo.f1),
@@ -3306,6 +3308,7 @@ const B14_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
       ]);
     },
     {
+      "x-freqs": ["f₀, f₁, f₂", "Read three frequencies from the table: the modal class (f₁), the class just before it (f₀) and the class just after it (f₂)."],
       "x-h": ["Class width h", "The class width is the modal class's upper limit take away its lower limit."],
       "x-top": ["f₁ − f₀", "The top of the formula is the modal class's frequency take away the frequency of the class before it."],
       "x-twice": ["2f₁", "The bottom of the formula starts with twice the modal class's frequency."],
@@ -3436,6 +3439,11 @@ const B14_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
 };
 B14.splice(0, B14.length, ...B14.map((d) => (B14_OPS[d.id] ? exposed(d, B14_OPS[d.id][0], B14_OPS[d.id][1]) : d)));
 // exposed@4: antable's decimals are table entries to four places (0.1908 + 0.0006), not fractions
+// exposed@4: angmode's reading of the three frequencies is not a calculation
+{
+  const i = B14.findIndex((d) => d.id === "angmode"), d = B14[i], explain = d.explain;
+  B14[i] = { ...d, explain: (s) => (s.id === "x-freqs" ? `Around the modal class ${s.inputs[0]}: f₀ = ${(s.value as number[])[0]}, f₁ = ${(s.value as number[])[1]}, f₂ = ${(s.value as number[])[2]}` : explain(s)) };
+}
 // exposed@4: ansecpt's added steps write their numbers as fractions, as the question does (1 ÷ 3/2, not 1 ÷ 1.5)
 {
   const i = B14.findIndex((d) => d.id === "ansecpt"), d = B14[i], explain = d.explain;

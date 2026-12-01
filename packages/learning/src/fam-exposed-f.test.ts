@@ -292,6 +292,9 @@ describe("multi-digit and decimal work: sums, differences and divisions on numbe
     expect(s["x-part"]).toEqual([0.25, 5, 1.25, DEC_PROD]);
     expect(s["x-mode"]).toEqual([45, 1.25, 46.25, DEC_OPS]);
     expect(ids(q).at(-1)).toBe("formula");
+    // the three frequencies are read from the table first (a reading, not a calculation)
+    expect([op(q, "x-freqs"), problemOf(q)!.steps.find((x) => x.id === "x-freqs")!.value]).toEqual(["read", [18, 20, 14]]);
+    expect(says(q, "x-freqs")).toBe("Around the modal class 45–50: f₀ = 18, f₁ = 20, f₂ = 14");
     explained(q);
     honest(q);
     noHidden("angmode");
