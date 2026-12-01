@@ -83,3 +83,85 @@ shards only run `frontend/src/**`). This contract's test is placed in `frontend/
 
 The hidden-arithmetic patch line (PR #426 and further rounds) is paused. It adds declarations beside the steps, which
 this contract replaces. PR #421's independent arithmetic check overlaps with `checkStep` and is kept for reference.
+
+## Part 4: who rebuilds what (Claude and Codex), and how
+
+### Who owns what
+
+| | Claude | Codex |
+| --- | --- | --- |
+| Families | the 31 pilot families and the 80 `wrong` families (branches `feat/step-model-wrong-a`, `-b`) | the 192 families below (`opaque` or `arity`, not `wrong`) |
+| Family list | `CLAUDE_FAMILIES` in `step-model-audit.ts` | `CODEX_FAMILIES` in `step-model-codex.ts` |
+| The contract and its tools | `step-model.ts`, `step-model-audit.ts`, `scripts/step-model-*.ts`, this document's parts 1–3 | never edits these; asks in the PR if one needs to change |
+| Tightening the contract (step 2: two operands, every operand derived) | Claude, and only on families already in either list | — |
+
+Ownership is per family, not per file. Both may edit the same `fam/*.ts` file in different families. Rules for that:
+- Change only the solve, explain, stepWhy and exposure entries of your own families. Do not reformat other lines.
+- Keep pull requests small, one or a few `fam/*.ts` files each.
+- Merge `main` into your branch before merging, then regenerate (`node tools/regen.mjs`) and let CI run again.
+- If a family you need is owned by the other, leave it and say so in the PR.
+
+### Codex's families (as of 1 Dec 2026)
+
+- `fam/b01.ts`: aazero
+- `fam/b02.ts`: abcurved abkg abneed
+- `fam/b03.ts`: acaddten acbalance acelhm acmissing acmoneyadd acstory acstory4 acstory9 actrain
+- `fam/b05.ts`: aeconv aeconvu aedivm aemix aemulm aerat aerev expand
+- `fam/b06.ts`: affrule afletter afpaint afrot
+- `fam/b07.ts`: agbod agdec agfta agmeas agpctd agptest agspdc
+- `fam/b08.ts`: ahid ahnth ahparx ahpyr ahvary
+- `fam/b09.ts`: aidword aihollow aiwiper
+- `fam/b10.ts`: ajbase ajci ajcmul ajrat ajrcmp ajrq ajrstd ajsqm
+- `fam/b11.ts`: akcollatz akdig akfmean akscalc akshift aksmag akthink
+- `fam/b12.ts`: al3cons al3sys aladd alchord alcub alglp allcm almono alpdeg alpmul alpsq alratl alrop alsump
+- `fam/b13.ts`: amceva amclock amfrust ampyrp ampyrs ampyrv amrecast amrop amsecinv amseg amshell amsph amtang amtlen
+- `fam/b14.ts`: anfmed angstep anidsimp anpair anratio anstack anstd antree antwo anumean
+- `fam/b15.ts`: aoabseq aoagp aobinexp aocq aogpcv aogpuse aomulti aopfint aosub aoven3
+- `fam/b16.ts`: apamgm apcode apconj apgms apineq apins apinv2 apinvv apmcost apmlin apmmod apmmul approg aprecip aprot aprrt apsys2 apsys3 apsysw
+- `fam/b17.ts`: aqsym aqtrab
+- `fam/b18.ts`: arcircle arlogdiff armvlimx arodemod arparabola arparaeq arparam artaylor
+- `fam/b19.ts`: asbinmv asbinom ascinv ascloc ascmod asconj ascop asdcos asdemo aslang aslocpar aslocus aspolm asroot assect3 asskew astotp
+- `fam/b20.ts`: atang atcexp atdc atdeg atgvar atinv atlin atmdf atmdmean atmdmed atper atpmf atproj atrad atrvmean attorq attotal atvarea atvtp
+- `fam/b21.ts`: au3ce auapc auapis auapk auapln aubin aucen audsum audt3 auinv auliinf aulwp aupfr auqcs auqsplit auspd
+- `fam/b22.ts`: avdirv avlat avlow avzero
+- `fam/b23.ts`: awcen
+- `fam/b24.ts`: ajsize
+- `fam/b31.ts`: adbarmk
+- `families.ts`: dist
+
+A family in this list that Claude's `wrong` batch has also fixed is skipped. Check `docs/audits/STEP_MODEL.md` on `main` first.
+
+### How to rebuild one family
+
+All commands are run from `frontend/`.
+
+1. Before editing:
+   `node --import tsx ../packages/learning/scripts/step-model-check.ts --snapshot /tmp/before.json <ids>`
+2. See the steps the app builds, including the exposure layers at the end of the file (`put(`, `xop(`, `exposed@`):
+   `node --import tsx ../packages/learning/scripts/step-model-check.ts --steps gen:<family>:<params>`
+3. Rebuild the working:
+   - An arithmetic step (add, subtract, multiply, divide, quotient, remainder, power) has numeric inputs only, and its
+     value is exactly that operation of them.
+   - A step whose inputs are text ("row 1 of A", "Σfx") is either given its numbers, or becomes a named op (for example
+     `matrix-multiply`, `apply-formula`), with the arithmetic shown as steps of its own.
+   - Prefer two numbers per step. Squares are written x × x. An exact division stays `divide`. A whole-number quotient
+     with a remainder uses `quotient` and `remainder`.
+   - A numeric answer equals the value of the last step. Add a named `read` step if needed. Choice answers are exempt.
+   - The questions themselves never change.
+4. Update `explain` and `stepWhy` for every new step id. Every explanation must contain words, not a bare `3 × 4 = 12`.
+5. Check:
+   - `--check <ids>`: every family OK.
+   - `--compare /tmp/before.json <ids>`: 0 changed.
+   - `npm run typecheck`.
+   - `node --import tsx --test src/learning/step-model.test.ts src/learning/lesson-checks.test.ts src/learning/child-lab.test.ts`.
+   - Recovery must not lose coverage. From `packages/learning`, run `bun test src/arithmetic-ratchet.test.ts`. A
+     `lost-diagnostic-coverage` or `lost-exposure` line for your family must be fixed. A `new-hidden-operation` line is
+     acceptable.
+6. Add the ids to `CODEX_FAMILIES`. Then, from `frontend/`:
+   - `node --import tsx ../packages/learning/scripts/step-model-audit.ts` (baseline and report)
+   - `bun packages/learning/scripts/arithmetic-audit.ts --accept "<why>"` (from the repo root), only when the old
+     detector reports new-hidden lines for your families
+   - `node tools/regen.mjs` and `tools/recertify.sh` (from the repo root)
+   - if `child-lab.test.ts` says the scorecard is out of date, `node --import tsx ../packages/learning/scripts/child-lab.ts`
+7. Add an entry at the top of `content/owner/changes.v1.json` with child's-view links (`/year/#try-skill=<competency>`).
+   Open the PR, and merge only when every check in `CLAUDE.md` is green.
