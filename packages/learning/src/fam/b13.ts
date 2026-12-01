@@ -4662,6 +4662,18 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
     },
     { num: vd, own: { ec: "EC = that product ÷ AD", x: "Divide by AB" } },
   ],
+  // exposed@4: each ratio is the division the comparison quotes (1 ÷ 8 = 0.125; 10 ÷ 6 = 5/3)
+  ambptc: [
+    (p, st) => {
+      const [a, b, c, d] = bptcLens(p).map((x) => x[0] / x[1]);
+      return put(st, "ratios", [xop(SIM, "x-r1", "divide", a, b), xop(SIM, "x-r2", "divide", c, d)]);
+    },
+    {
+      "x-r1": ["The first ratio", "Write each ratio as one number to compare them: divide the first length by the second."],
+      "x-r2": ["The second ratio", "Divide the same way for the other pair; the line is parallel exactly when the two ratios are equal."],
+    },
+    { num: vd },
+  ],
   // exposed@4: the scale factor and the products by it are steps on numbers (the question writes them as decimals)
   amsim: [
     (_p, st) => st.map((s) => (["scale", "side", "perim-scaled"].includes(s.id) && s.inputs.length === 2 ? { ...s, inputs: s.inputs.map(Number), value: Number(s.value) } : s)),

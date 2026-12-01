@@ -469,3 +469,46 @@ describe("fractions and decimals written in the question: the calculation on the
     noHidden("amrecast");
   });
 });
+
+describe("the last Class 10 group of this round", () => {
+  test("alform: 2 × u, u × u − v, and the x coefficient as (−1) × sum", () => {
+    // zeros −3 + √5 and −3 − √5: sum 2 × (−3) = −6; product (−3) × (−3) = 9, 9 − 5 = 4; x coefficient (−1) × (−6) = 6: x² + 6x + 4
+    const q = "gen:alform:0,-3,5";
+    expect(norm(problemOf(q)!.answer)).toBe("x²+6x+4");
+    expect(ids(q)).toEqual(["two-u", "u-squared", "u2-minus-v", "sum", "product", "b-coefficient", "form"]);
+    const s = ops(q);
+    expect([s["two-u"], s["u-squared"], s["u2-minus-v"], s["b-coefficient"]]).toEqual([[2, -3, -6, IM], [-3, -3, 9, IM], [9, 5, 4, undefined], [-1, -6, 6, IM]]);
+    expect(problemOf(q)!.steps.find((x) => x.id === "sum")!.inputs).toEqual([]);
+    explained(q);
+    honest(q);
+    // sum 1 and product −4: (−1) × 1 = −1: x² − x − 4
+    expect(ops("gen:alform:1,1,-4")["b-coefficient"]).toEqual([-1, 1, -1, IM]);
+    noHidden("alform");
+  });
+
+  test("ansecpt: 1 ÷ the given fraction; the two equations added (or taken away) and halved", () => {
+    // cosec θ + cot θ = 3/2: cosec θ − cot θ = 1 ÷ 3/2 = 2/3; cosec θ = (3/2 + 2/3) ÷ 2 = 13/6 ÷ 2 = 13/12;
+    // cot θ = (3/2 − 2/3) ÷ 2 = 5/6 ÷ 2 = 5/12
+    const q = "gen:ansecpt:3,2,1,1";
+    expect(norm(problemOf(q)!.answer)).toBe("13/12");
+    const s = ops(q);
+    expect([s["x-recip"][0], s["x-recip"][1], near(s["x-recip"][2], 2 / 3)]).toEqual([1, 1.5, true]);
+    expect([near(s["x-both"][2], 13 / 6), near(s["x-halve"][2], 13 / 12)]).toEqual([true, true]);
+    expect(says(q, "x-recip")).toBe("1 ÷ the given value: 1 ÷ 3/2 = 2/3");
+    expect(says("gen:ansecpt:3,2,1,2", "x-halve")).toBe("Halve: 5/6 ÷ 2 = 5/12");
+    explained(q);
+    honest(q);
+    noHidden("ansecpt");
+  });
+
+  test("ambptc: each ratio is the division the comparison quotes", () => {
+    // AD = 1, DB = 8, AE = 3, EC = 25: 1 ÷ 8 = 0.125, 3 ÷ 25 = 0.12: not equal, DE is not parallel to BC
+    const q = "gen:ambptc:0,1,8,3,2";
+    expect(ids(q)).toEqual(["x-r1", "x-r2", "ratios", "pick"]);
+    expect([ops(q)["x-r1"], ops(q)["x-r2"]]).toEqual([[1, 8, 0.125, DEC_PROD], [3, 25, 0.12, DEC_PROD]]);
+    // AD = 5, DB = 3, AE = 10, EC = 6: 5 ÷ 3 = 5/3 and 10 ÷ 6 = 5/3: equal
+    expect(says("gen:ambptc:0,5,3,1,0", "x-r2")).toBe("The second ratio: 10 ÷ 6 = 5/3");
+    explained(q);
+    noHidden("ambptc");
+  });
+});

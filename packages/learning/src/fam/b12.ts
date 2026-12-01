@@ -1736,7 +1736,13 @@ export const B12: Def[] = [
     solve: ([kind, u, v]) => {
       const S = kind === 0 ? 2 * u : u;
       const P = kind === 0 ? u * u - v : v;
-      return { steps: [st("sum", "add", SURD, [kind, u, v], S), st("product", "multiply", kind === 0 ? IDN : ZER, [kind, u, v], P), st("form", "write", ZER, [S, P], pl([1, -S, P]))], answer: pl([1, -S, P]) };
+      // exposed@4: the sum and the product of u + √v and u − √v worked as steps (2 × u; u × u, then − v), and the x coefficient
+      // as the sum with its sign changed, (−1) × sum; the method's steps no longer carry the question's parameters as numbers
+      const c = calc(ZER);
+      if (kind === 0) { c.mul("two-u", 2, u); c.sub("u2-minus-v", c.mul("u-squared", u, u), v); }
+      if (S !== 0) c.mul("b-coefficient", -1, S);
+      const late = new Set(["b-coefficient"]);
+      return { steps: [...c.steps.filter((x) => !late.has(x.id)), st("sum", "add", SURD, [], S), st("product", "multiply", kind === 0 ? IDN : ZER, [], P), ...c.steps.filter((x) => late.has(x.id)), st("form", "write", ZER, [S, P], pl([1, -S, P]))], answer: pl([1, -S, P]) };
     },
     // independent: kind 0: the answer must vanish at both zeros and equal (x − r₁)(x − r₂); kind 1: find its zeros
     // (real or complex) and add and multiply them
@@ -4613,6 +4619,12 @@ const OPS: Record<string, Record<string, [string, string]>> = {
     "difference": ["Take the squares away", "The radius is the hypotenuse, so the unknown side squared is radius² minus the other side squared."],
   },
   alquad: QUAD_OPS,
+  alform: {
+    "two-u": ["Sum of the zeros: 2 × the whole-number part", "Adding the two zeros, the + √ and the − √ cancel, leaving the whole-number part twice. Keep the sign: 2 times a negative is negative."],
+    "u-squared": ["The whole-number part squared", "The product of the zeros is a difference of two squares: the whole-number part squared take away the number under the √. Square it first; two negatives give a positive."],
+    "u2-minus-v": ["Product of the zeros: take away the number under the √", "(√ of a number) × (√ of the same number) is that number, and it is taken away."],
+    "b-coefficient": ["The x coefficient: (−1) × sum", "In x² − (sum)x + (product) the sum is taken away, so the x coefficient is the sum with its sign changed."],
+  },
   alkcase: { "k-value": ["m times the first coefficient", "The second equation is m times the first, so the matching coefficient is m times as big, with its sign."] },
 };
 B12.splice(0, B12.length, ...B12.map((d) => (OPS[d.id] ? withOps(d, OPS[d.id]) : d)));

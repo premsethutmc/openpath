@@ -3260,6 +3260,15 @@ const LOWEST: Record<string, Lab> = {
   "x-bottom": ["Lowest terms: bottom ÷ the same factor", "The bottom is divided by the same number as the top, so the fraction's value does not change."],
 };
 const B14_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string, Lab>]> = {
+  // exposed@4: 1 ÷ (the given value) is a division on the fraction; adding or taking away the two equations, then halving, too
+  ansecpt: [
+    ([p, q, , ask], st) => put(put(st, "conjugate", [xop(IDN, "x-recip", "divide", 1, p / q)]), ask === 2 ? "subtract" : "add", ask >= 1 ? [xop(IDN, "x-both", ask === 2 ? "subtract" : "add", p / q, q / p), xop(IDN, "x-halve", "divide", ask === 2 ? (p * p - q * q) / (p * q) : (p * p + q * q) / (p * q), 2)] : []),
+    {
+      "x-recip": ["1 ÷ the given value", "The two expressions multiply to 1, so one is 1 divided by the other. Dividing by a fraction is multiplying by it turned upside down."],
+      "x-both": ["Add (or take away) the two equations", "Adding the two equations cancels one ratio; taking one away from the other cancels the other one. Use a common denominator."],
+      "x-halve": ["Halve", "That gives twice the ratio, so divide by 2."],
+    },
+  ],
   // exposed@4: the probabilities are added and taken from 1 as numbers (the fractions the question writes), so each is a step
   // with two numbers in and one out; the explanation still writes them as fractions
   ancomp: [
@@ -3427,6 +3436,12 @@ const B14_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
 };
 B14.splice(0, B14.length, ...B14.map((d) => (B14_OPS[d.id] ? exposed(d, B14_OPS[d.id][0], B14_OPS[d.id][1]) : d)));
 // exposed@4: antable's decimals are table entries to four places (0.1908 + 0.0006), not fractions
+// exposed@4: ansecpt's added steps write their numbers as fractions, as the question does (1 ÷ 3/2, not 1 ÷ 1.5)
+{
+  const i = B14.findIndex((d) => d.id === "ansecpt"), d = B14[i], explain = d.explain;
+  const LAB: Record<string, string> = { "x-recip": "1 ÷ the given value", "x-both": "Add (or take away) the two equations", "x-halve": "Halve" };
+  B14[i] = { ...d, explain: (s) => (LAB[s.id] ? `${LAB[s.id]}: ${fmt(Number(s.inputs[0]))} ${OP4[s.op as Op4][0]} ${fmt(Number(s.inputs[1]))} = ${fmt(Number(s.value))}` : explain(s)) };
+}
 // exposed@4: ancomp's and anunion's steps carry the probabilities as numbers; they are written as the fractions the question uses
 for (const id of ["ancomp", "anunion"]) {
   const i = B14.findIndex((d) => d.id === id), d = B14[i], explain = d.explain;
