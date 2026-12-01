@@ -426,7 +426,8 @@ describe("released families (controls named in the audit brief)", () => {
     // gen:amcombv:0,1,2,5: hemisphere 539/6 + cone 385/6 = 924/6 = 154. The step carries the values 89.8333… and 64.1666…
     const [s] = analyse([sample("gen:amcombv:0,1,2,5")]);
     const total = s.operations.find((o) => o.step === "total")!;
-    expect([total.state, total.op, total.v, total.spec.cls, total.spec.key]).toEqual(["exposed", "add", 154, "fraction", "FR:add"]);
+    // same-operation@1: two sixths added, like denominators (its own Class 4 skill), not a common denominator to find
+    expect([total.state, total.op, total.v, total.spec.cls, total.spec.key, total.spec.skill]).toEqual(["exposed", "add", 154, "fraction", "FL:add", "MATH.number.fraction-add-like"]);
     expect(Math.abs(total.a.v - 539 / 6) < 1e-9 && Math.abs(total.b.v - 385 / 6) < 1e-9).toBe(true);
     const a = auditFamily("amcombv");
     expect(a.operations.filter((o) => o.state === "hidden")).toEqual([]);

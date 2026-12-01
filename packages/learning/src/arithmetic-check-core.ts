@@ -12,7 +12,8 @@
  * operation it finds into one of these classes:
  *
  *   own                 a declared step of the family's own arithmetic skill (the question is the check)
- *   checkable           declared, valid, names an arithmetic skill recovery can reach; `diagnostic` says how it is checked
+ *   checkable           declared, valid, names an arithmetic skill recovery can reach; `recovery` says what recovery actually
+ *                       asks about it (see "three questions" below)
  *                       (exact-step: a question on this exact operation exists; whole-skill: the skill as a whole)
  *   tagged-unreachable  declared, valid, names an arithmetic skill, but recovery cannot reach it (no module, or the skill
  *                       starts after the class the question is placed in)
@@ -46,6 +47,15 @@
  *   declared needs         a family's question-needs@1 is checked against what its questions do, both ways.
  *   placement              the class is the one each question is placed in (level@1 / number-band@2), not where the skill starts.
  *
+ * Three questions, answered separately for every finding (a low count of hidden arithmetic answers only the first):
+ *   found      is there arithmetic, and is it declared (a step), hidden (confirmed), suspected, or declared wrongly?
+ *   recovery   for a declared step of an arithmetic skill: what does recovery actually ask? The production step check is run
+ *              on the question after one wrong try (RecoveryView.probe, actual selection, not a key lookup), and the question
+ *              it asks is read HERE, from its own prompt, by sameOperation: it must be the same operation (same kind of
+ *              numbers, same signs, like or unlike denominators, carrying or not...). "verified" means exactly that.
+ *   evidence   were there enough questions (MIN_BRANCH per branch, every candidate built) to say anything? A family with a
+ *              thin branch is "unknown" unless something is confirmed hidden: it is never called clean.
+ *
  * confirmed: within one branch, the number is new in at least MIN_BRANCH questions, the SAME construction (operation, and the
  * role of each operand: "2nd number of the prompt", "value of step four-q") makes it in every one of them, and the operand
  * values differ between questions. A coincidence of small numbers does not repeat by the same construction on different
@@ -53,7 +63,7 @@
  * Limit, stated plainly: only ONE operation is searched. A number made by two or more undeclared operations (b² − 4ac in
  * one step) is counted as `unexplained`, not classified.
  */
-import { arithmeticTag, ARITHMETIC, opKey } from "./step-check";
+import { ARITHMETIC, FR_ADD_LIKE, USES, operationSkill } from "./step-check";
 import type { Def, Step, Value } from "./family-kit";
 
 export const VERSION = "arithmetic-check@1";
@@ -89,6 +99,8 @@ export interface Sample {
   answer: Value;
   /** the class this question is placed in (null: no particular class) */
   grade: number | null;
+  /** the question's id (for actual selection; fixtures may leave it out) */
+  qid?: string;
   /** the family's own name for this kind of question (teach.caseOf) */
   caseOf?: string;
   /** numbers the family declares as labels (number-band@2 `labels`) */
@@ -102,9 +114,26 @@ export interface RecoveryView {
   assessable: (skill: string) => boolean;
   /** the class the skill starts in (null: not known) */
   startGrade: (skill: string) => number | null;
-  /** a question of the skill that checks this exact operation key (null: none) */
-  keyQuestion: (skill: string, key: string) => string | null;
+  /** what recovery actually asks about this step of this question (actual selection: see arithmetic-check.ts) */
+  probe: (qid: string, step: string, skill: string) => Probe;
 }
+/** What the production step check asked, after one wrong try at the question, about one step's operation. */
+export interface Probe {
+  /** asked: it asked `question` on this step's key. no-probe: it asks nothing on this key (no askable question).
+   *  beyond-limit: the key is past the keys the check looks at. not-a-support: recovery does not check this skill for the question. */
+  status: "asked" | "no-probe" | "beyond-limit" | "not-a-support";
+  question?: string;
+  prompt?: string;
+  key?: string | null;
+  /** the questions asked (and answered right) on earlier keys before this one */
+  before?: string[];
+}
+export type Found = "declared" | "hidden" | "suspected" | "invalid" | "none";
+/** verified: asked, and the asked question's own prompt is the same operation. other-operation: asked, and it is not.
+ *  unverified: asked, but its prompt is not a plain calculation this file can read. own: the question is the check.
+ *  no-skill: the step names no arithmetic skill. unreachable: the skill cannot be asked in this class. */
+export type RecoveryStatus = "verified" | "inverse-fact" | "other-operation" | "unverified" | "no-probe" | "beyond-limit" | "not-a-support" | "own" | "no-skill" | "unreachable" | "none";
+export interface RecoveryCheck { status: RecoveryStatus; question?: string; prompt?: string; why?: string }
 export interface Row {
   cls: Cls;
   /** kind of step (digits folded), or "answer" */
@@ -126,6 +155,10 @@ export interface Row {
   /** the arithmetic skill the step names (declared steps only) */
   skill?: string | null;
   diagnostic: string;
+  /** the three questions, apart */
+  found: Found;
+  recovery: RecoveryCheck;
+  evidence: "sufficient" | "thin";
   confidence: Confidence;
   /** the parameter fixture this row is written out on */
   fixture: number[];
@@ -162,6 +195,10 @@ export interface FamilyReport {
   contradictions: string[];
   /** how many declared steps (per question, mean) fall in each class */
   recovery: Partial<Record<Cls, number>>;
+  /** rows by recovery status (declared steps of an arithmetic skill) */
+  checks: Partial<Record<RecoveryStatus, number>>;
+  /** enough questions in every branch, every candidate built */
+  evidence: "sufficient" | "insufficient";
   /** the arithmetic skills the hidden operations would be tagged with */
   skills: string[];
   example: string | null;
@@ -220,7 +257,7 @@ export function readNumbers(text: string, origin: string, labels: readonly numbe
     const span = spans.find(([a, b]) => i >= a && i < b);
     const ordinal = /^(st|nd|rd|th)\b/.test(t.slice(end));
     let kd: Kind = span ? span[2] : ordinal || LABEL_WORD.test(head) || labels.includes(v) ? "label" : kind;
-    const fr = !m[2] && t[i - 1] !== "/" ? /^\/(\d+)(?![\d./])/.exec(t.slice(end)) : null;
+    const fr = !m[2] && t[i - 1] !== "/" ? /^\/(\d+)(?![\d/]|\.\d)/.exec(t.slice(end)) : null;
     const slot = `${origin}#${k++}`;
     if (fr && Number(fr[1]) !== 0) {
       const d = Number(fr[1]);
@@ -297,13 +334,13 @@ function deriveWith(x: Num, own: Num[], pool: Num[], negativeTerms: boolean): De
         const canon = op === "multiply" || op === "add" ? `${op}(${[a.slot, b.slot].sort().join(", ")})` : construction;
         if (got.has(canon)) continue;
         got.add(canon);
-        out.push({ op, a, b, v, tag: arithmeticTag({ op, inputs: [a.v, b.v], value: v }), construction: canon });
+        out.push({ op, a, b, v, tag: operationSkill({ op, inputs: [a.v, b.v], value: v }), construction: canon });
       }
   return out;
 }
 
 interface Hit { step: string; target: string; x: Num; ders: Derivation[]; observational: boolean; later: boolean }
-interface Declared { step: string; op: string; a: number; b: number; value: number; expected: number; valid: boolean; tag: string | null; skill: string | null; cls: Cls; diagnostic: string; note?: string }
+interface Declared { id: string; step: string; op: string; a: number; b: number; value: number; expected: number; valid: boolean; tag: string | null; skill: string | null; cls: Cls; diagnostic: string; note?: string }
 /** `slots`: every (step, number) examined, new or not: a finding is weighed against the questions that have the number at all */
 export interface Scan { hits: Hit[]; declared: Declared[]; unexplained: number; slots: string[] }
 
@@ -312,20 +349,126 @@ const binary = (s: Sample["steps"][number]) => !!RESULT[s.op] && s.inputs.length
 /** a sum or a product of three or more numbers, declared whole and correct */
 const nary = (s: Sample["steps"][number]) => (s.op === "add" || s.op === "multiply") && s.inputs.length >= 3 && s.inputs.every((x) => typeof x === "number" && Number.isFinite(x)) && typeof s.value === "number" && eq((s.inputs as number[]).reduce((t, x) => RESULT[s.op](t, x)), s.value);
 /** One declared binary step, as recovery meets it. */
+/** the skills recovery has an exact-step check for */
+export const RECOVERABLE: ReadonlySet<string> = new Set([...ARITHMETIC, ...USES, FR_ADD_LIKE]);
+/**
+ * A tag recovery would act on in a question of this class. Signed and whole-number facts and long operations always
+ * (operation-tags@1). The wider kinds (multi-digit adding, decimals, fractions: exact-ops@1) only when that skill starts in an
+ * earlier class than the question: in a Class 2 addition question, 47 + 38 is the question's own work, not a skill it uses.
+ */
+export function usableTag(tag: string | null, grade: number | null, view: RecoveryView): string | null {
+  if (!tag) return null;
+  if (ARITHMETIC.has(tag)) return tag;
+  const start = view.startGrade(tag);
+  return start !== null && grade !== null && start < grade ? tag : null;
+}
 function classify(s: Sample["steps"][number], own: string, grade: number | null, view: RecoveryView): Declared {
   const [a, b] = s.inputs as number[], value = s.value as number, expected = RESULT[s.op](a, b);
-  const base = { step: fold(s.id), op: s.op, a, b, value, expected };
+  const base = { id: s.id, step: fold(s.id), op: s.op, a, b, value, expected };
   if (!eq(expected, value)) return { ...base, valid: false, tag: null, skill: null, cls: "invalid-declared", diagnostic: "none", note: `declares ${w(a)} ${SYM[s.op]} ${w(b)} = ${w(value)}; it is ${w(expected)}` };
-  const tag = arithmeticTag(s);
+  const tag = usableTag(operationSkill(s), grade, view);
   const skill = s.uses ?? view.target(s.competency);
-  if (ARITHMETIC.has(skill) && skill === own) return { ...base, valid: true, tag, skill, cls: "own", diagnostic: "the question itself" };
-  if (!ARITHMETIC.has(skill)) return { ...base, valid: true, tag, skill: null, cls: tag ? "exposed-untagged" : "exposed-no-check", diagnostic: "none", note: tag ? `recovery would check this as ${tag}, but the step names no arithmetic skill` : "recovery has no check for this operation" };
+  if (RECOVERABLE.has(skill) && skill === own) return { ...base, valid: true, tag, skill, cls: "own", diagnostic: "the question itself" };
+  if (!RECOVERABLE.has(skill)) return { ...base, valid: true, tag, skill: null, cls: tag ? "exposed-untagged" : "exposed-no-check", diagnostic: "none", note: tag ? `recovery would check this as ${tag}, but the step names no arithmetic skill` : "recovery has no check for this operation" };
   const start = view.startGrade(skill);
   if (!view.assessable(skill)) return { ...base, valid: true, tag, skill, cls: "tagged-unreachable", diagnostic: "none", note: `${skill} has no module recovery can use` };
   if (grade !== null && start !== null && start > grade) return { ...base, valid: true, tag, skill, cls: "tagged-unreachable", diagnostic: "none", note: `${skill} starts in class ${start}; the question is placed in class ${grade}` };
-  const key = opKey({ ...s, competency: skill });
-  const q = key ? view.keyQuestion(skill, key) : null;
-  return { ...base, valid: true, tag, skill, cls: "checkable", diagnostic: q ? `exact-step ${key} (${q})` : "whole-skill" };
+  return { ...base, valid: true, tag, skill, cls: "checkable", diagnostic: "step check" };
+}
+
+// ------------------------------------------------------------------------------------------ same operation, read independently
+const stepOperandOf = (v: number, skill: string | null) => stepOperand(v, skill);
+type Kind2 = "integer" | "decimal" | "fraction";
+interface Operand { v: number; kind: Kind2; den: number }
+const isWhole = (x: number) => Math.abs(x - Math.round(x)) <= 1e-9;
+const smallDen = (x: number) => { for (let d = 1; d <= 1000; d++) if (isWhole(x * d)) return d; return 0; };
+const placesOf = (x: number) => { for (let k = 0; k <= 6; k++) if (isWhole(x * 10 ** k)) return k; return 7; };
+const FRACTION_SKILLS = /fraction/, DECIMAL_SKILLS = /decimal/;
+/** a step's operand: what kind of number it is, from its value (and, for a number that is not whole, the step's own skill:
+ *  0.25 is a decimal in a decimal step, 1/4 in a fraction step) */
+function stepOperand(v: number, skill: string | null): Operand {
+  if (isWhole(v)) return { v, kind: "integer", den: 1 };
+  const fraction = skill ? FRACTION_SKILLS.test(skill) || (!DECIMAL_SKILLS.test(skill) && placesOf(v) > 4) : placesOf(v) > 4;
+  return { v, kind: fraction ? "fraction" : "decimal", den: fraction ? smallDen(v) : 1 };
+}
+/** a written operand: "−13", "(−13)", "7.25", "3/8", "1 5/8" */
+function writtenOperand(t: string): Operand | null {
+  const u = t.replace(/[()\s]+$/g, "").replace(/^[(\s]+/, "").replace(/−/g, "-").trim();
+  let m = /^(-?)(?:(\d+) )?(\d+)\/(\d+)$/.exec(u);
+  if (m) { const sign = m[1] ? -1 : 1, den = Number(m[4]); return { v: sign * (Number(m[2] ?? 0) + Number(m[3]) / den), kind: "fraction", den }; }
+  m = /^-?\d+(?:\.\d+)?$/.exec(u);
+  if (m) { const v = Number(u); return { v, kind: u.includes(".") ? "decimal" : "integer", den: 1 }; }
+  return null;
+}
+const OPERAND = String.raw`\(?\s*[−-]?\s*(?:\d+ \d+\/\d+|\d+\/\d+|\d+(?:\.\d+)?)\s*\)?`;
+const CALC = [new RegExp(String.raw`^\s*(${OPERAND})\s*([×÷+−])\s*(${OPERAND})\s*=\s*\?`), new RegExp(String.raw`(?:^|\b)(?:[Ww]ork out|[Ww]hat is|[Ff]ind|[Cc]alculate)\s+(${OPERAND})\s*([×÷+−])\s*(${OPERAND})(?=\s*(?:[.?,]|$|using|by|with|in))`)];
+const OP_OF: Record<string, string> = { "×": "multiply", "÷": "divide", "+": "add", "−": "subtract" };
+/** a plain calculation written in a prompt, read here (not by step-check.ts) */
+export function readCalculation(prompt: string): { op: string; a: Operand; b: Operand } | null {
+  for (const re of CALC) {
+    const m = re.exec(prompt);
+    if (!m) continue;
+    const a = writtenOperand(m[1]), b = writtenOperand(m[3]);
+    if (a && b) return { op: OP_OF[m[2]], a, b };
+  }
+  return null;
+}
+const regroups = (op: string, a: number, b: number) => { for (let x = Math.round(a), y = Math.round(b); x > 0 || y > 0; x = Math.floor(x / 10), y = Math.floor(y / 10)) if (op === "add" ? (x % 10) + (y % 10) >= 10 : x % 10 < y % 10) return true; return false; };
+const digits = (x: number) => String(Math.round(Math.abs(x))).length;
+const sg = (x: number) => (x < 0 ? "-" : "+");
+/**
+ * What makes two calculations the same operation for a learner, written out here so recovery is checked against it:
+ *   fractions   + and −: like denominators, unlike, or one whole number; × and ÷: by a whole number or by a fraction
+ *   decimals    + and −: the same number of decimal places, different places, or with a whole number; × and ÷: by a whole or a decimal
+ *   signed      × and ÷: how many of the two numbers are negative; + and −: a − b with b positive is a + (−b); subtracting a
+ *               negative is its own operation; then the sign of each number
+ *   whole       ×: a fact (both up to 12), by a one-digit number, or by a longer one; ÷: a fact, a whole quotient by a one-digit
+ *               or a longer divisor, or a quotient that is not whole; + and −: carrying or borrowing or not
+ */
+export function shapeOf(op: string, a: Operand, b: Operand): string {
+  if (a.kind === "fraction" || b.kind === "fraction") {
+    if (op === "add" || op === "subtract") return `fraction ${op} ${a.kind !== "fraction" || b.kind !== "fraction" ? "with a whole number" : a.den === b.den ? "like denominators" : "unlike denominators"}`;
+    return `fraction ${op} ${a.kind !== "fraction" || b.kind !== "fraction" ? "by a whole number" : "by a fraction"}`;
+  }
+  if (a.kind === "decimal" || b.kind === "decimal") {
+    if (op === "add" || op === "subtract") return `decimal ${op} ${a.kind !== "decimal" || b.kind !== "decimal" ? "with a whole number" : placesOf(a.v) === placesOf(b.v) ? "same places" : "different places"}`;
+    return `decimal ${op} ${a.kind !== "decimal" || b.kind !== "decimal" ? "by a whole number" : "by a decimal"}`;
+  }
+  const value = RESULT[op](a.v, b.v);
+  if (op === "multiply" || op === "divide") {
+    if (a.v < 0 || b.v < 0) return `signed ${op} ${(a.v < 0 ? 1 : 0) + (b.v < 0 ? 1 : 0)} negative`;
+    // × or ÷ by 10, 100, 1000: moving digits (place value), not a written multiplication or division
+    if ((b.v >= 10 && /^10+$/.test(String(b.v))) || (op === "multiply" && a.v >= 10 && /^10+$/.test(String(a.v)))) return `whole ${op} by a power of ten`;
+    if (op === "multiply") return `whole multiply ${a.v <= 12 && b.v <= 12 ? "fact" : Math.min(digits(a.v), digits(b.v)) === 1 ? "by one digit" : "by more digits"}`;
+    if (!isWhole(value)) return "whole divide not whole";
+    return `whole divide ${b.v <= 12 && value <= 12 ? "fact" : digits(b.v) === 1 ? "by one digit" : "by more digits"}`;
+  }
+  if (op === "subtract" && b.v < 0) return `signed subtract a negative from ${sg(a.v)}`;
+  const c = op === "subtract" ? -b.v : b.v;
+  if (a.v < 0 || c < 0) return `signed add ${sg(a.v)}${sg(c)}`;
+  return `whole ${op} ${regroups(op, a.v, b.v) ? "regrouping" : "no regrouping"}`;
+}
+/** Is the question recovery asked the same operation as the step? Read from the question's own prompt. */
+export function sameOperation(step: { op: string; a: number; b: number; skill: string | null }, prompt: string): { verdict: "same" | "inverse" | "other" | "unreadable"; step: string; probe: string } {
+  const st = shapeOf(step.op, stepOperand(step.a, step.skill), stepOperand(step.b, step.skill));
+  const c = readCalculation(prompt);
+  if (!c) return { verdict: "unreadable", step: st, probe: "" };
+  const pr = shapeOf(c.op, c.a, c.b);
+  if (pr === st) return { verdict: "same", step: st, probe: pr };
+  // 21 ÷ 7 asked as 3 × 7: the same table fact, the other way round (kept apart: it is not the division itself)
+  const inverse = st === "whole divide fact" && pr === "whole multiply fact" && [c.a.v, c.b.v].sort().join() === [step.b, step.a / step.b].sort().join();
+  return { verdict: inverse ? "inverse" : "other", step: st, probe: pr };
+}
+/** recovery for one declared step, from the probe the production step check asked */
+export function recoveryOf(d: { id: string; cls: Cls; op: string; a: number; b: number; skill: string | null; note?: string }, qid: string | undefined, view: RecoveryView): RecoveryCheck {
+  if (d.cls === "own") return { status: "own" };
+  if (d.cls === "tagged-unreachable") return { status: "unreachable", why: d.note };
+  if (d.cls !== "checkable") return { status: d.cls === "invalid-declared" ? "none" : "no-skill" };
+  if (!qid) return { status: "none", why: "no question id: the step check cannot be run" };
+  const p = view.probe(qid, d.id, d.skill!);
+  if (p.status !== "asked") return { status: p.status, why: p.key ? `key ${p.key}` : undefined };
+  const v = sameOperation(d, p.prompt ?? "");
+  return { status: v.verdict === "same" ? "verified" : v.verdict === "inverse" ? "inverse-fact" : v.verdict === "other" ? "other-operation" : "unverified", question: p.question, prompt: (p.prompt ?? "").slice(0, 80), why: v.verdict === "unreadable" ? `step: ${v.step}; the question is not a plain calculation` : `step: ${v.step}; asked: ${v.probe}` };
 }
 
 /** One question, read in order: what is declared, and which new numbers an undeclared operation makes. */
@@ -383,7 +526,7 @@ export function scan(q: Sample, own: string, view: RecoveryView, constants: Read
     const vals = numbersOf(s.value, `step:${id}.out`, obs ?? "quantity");
     // a declared operation explains its own value (an invalid one is reported as such, not searched again)
     if (binary(s)) declared.push(classify(s, own, q.grade, view));
-    else if (nary(s)) declared.push({ step: id, op: s.op, a: s.inputs[0] as number, b: s.inputs[1] as number, value: s.value as number, expected: s.value as number, valid: true, tag: null, skill: null, cls: "exposed-not-binary", diagnostic: "none", note: `${(s.inputs as number[]).map(w).join(` ${SYM[s.op]} `)} = ${w(s.value as number)}: ${s.inputs.length} numbers in one step` });
+    else if (nary(s)) declared.push({ id: s.id, step: id, op: s.op, a: s.inputs[0] as number, b: s.inputs[1] as number, value: s.value as number, expected: s.value as number, valid: true, tag: null, skill: null, cls: "exposed-not-binary", diagnostic: "none", note: `${(s.inputs as number[]).map(w).join(` ${SYM[s.op]} `)} = ${w(s.value as number)}: ${s.inputs.length} numbers in one step` });
     else if (obs !== "choice") targets(vals, [...seen, ...ins], given, id, obs !== null, ins.filter((x) => x.kind === "quantity" && !given.includes(x)));
     seen.push(...ins, ...vals);
     ground.push(...given, ...vals);
@@ -415,19 +558,24 @@ export function judge(def: Pick<Def, "id" | "competency" | "needs">, qs: Sample[
   const branches: BranchReport[] = [...groups].map(([key, list]) => {
     const constants = methodConstants(list);
     const scans = list.map((q) => scan(q, own, view, constants));
+    const branchGrade = lowest(list.map((q) => q.grade));
+    for (const sc of scans) for (const h of sc.hits) for (const d of h.ders) d.tag = usableTag(d.tag, branchGrade, view);
     const rows: Row[] = [];
     let coincidences = 0;
     // ---- declared steps: one row per (step, class, skill), on the first question that shows it
-    const dec = new Map<string, { d: Declared; fixture: number[]; seen: Set<number> }>();
+    const evidence = list.length >= MIN_BRANCH ? "sufficient" : "thin";
+    const dec = new Map<string, { d: Declared; fixture: number[]; qid?: string; seen: Set<number> }>();
     scans.forEach((sc, i) => sc.declared.forEach((d) => {
       recovery[d.cls] = (recovery[d.cls] ?? 0) + 1 / qs.length;
-      const k = `${d.step}|${d.cls}|${d.skill}|${d.diagnostic.split(" ")[0]}`;
-      const e = dec.get(k) ?? { d, fixture: list[i].params, seen: new Set<number>() };
+      // one row per operation as a learner meets it: the same step on numbers of another shape is another row
+      const shape = d.cls === "checkable" ? shapeOf(d.op, stepOperandOf(d.a, d.skill), stepOperandOf(d.b, d.skill)) : "";
+      const k = `${d.step}|${d.cls}|${d.skill}|${shape}`;
+      const e = dec.get(k) ?? { d, fixture: list[i].params, qid: list[i].qid, seen: new Set<number>() };
       e.seen.add(i);
       dec.set(k, e);
     }));
-    for (const { d, fixture, seen } of dec.values())
-      rows.push({ cls: d.cls, step: d.step, target: `step:${d.step}.out`, operation: `${w(d.a)} ${SYM[d.op]} ${w(d.b)} = ${w(d.expected)}`, op: d.op, construction: `${d.op}(step:${d.step}.in0, step:${d.step}.in1)`, operands: [{ v: d.a, from: `step:${d.step}.in0` }, { v: d.b, from: `step:${d.step}.in1` }], expected: r9(d.expected), declared: d.value, tag: d.tag, skill: d.skill, diagnostic: d.diagnostic, confidence: "high", fixture, seen: seen.size, ...(d.note ? { note: d.note } : {}) });
+    for (const { d, fixture, qid, seen } of dec.values())
+      rows.push({ found: d.cls === "invalid-declared" ? "invalid" : "declared", recovery: recoveryOf(d, qid, view), evidence, cls: d.cls, step: d.step, target: `step:${d.step}.out`, operation: `${w(d.a)} ${SYM[d.op]} ${w(d.b)} = ${w(d.expected)}`, op: d.op, construction: `${d.op}(step:${d.step}.in0, step:${d.step}.in1)`, operands: [{ v: d.a, from: `step:${d.step}.in0` }, { v: d.b, from: `step:${d.step}.in1` }], expected: r9(d.expected), declared: d.value, tag: d.tag, skill: d.skill, diagnostic: d.diagnostic, confidence: "high", fixture, seen: seen.size, ...(d.note ? { note: d.note } : {}) });
     // ---- undeclared numbers: by (step, target), judged on this branch's questions only
     const by = new Map<string, { hit: Hit; i: number }[]>();
     scans.forEach((sc, i) => sc.hits.forEach((hit) => { const k = `${hit.step}|${hit.target}`; by.set(k, [...(by.get(k) ?? []), { hit, i }]); }));
@@ -440,7 +588,7 @@ export function judge(def: Pick<Def, "id" | "competency" | "needs">, qs: Sample[
       if (sure || hs.every((h) => h.hit.later && !h.hit.ders.length)) {
         // in a few questions only: a constant that a later value happens to equal there
         if (!sure && questions * 2 < list.length) { coincidences++; continue; }
-        rows.push({ cls: sure ? "reversed-dependency" : "suspected", ...(sure ? {} : { note: "a later step makes this number in some questions; it may be a constant" }), step: first.hit.step, target: first.hit.target, operation: `${w(first.hit.x.v)} is used here, and only a later step produces it`, op: "none", construction: `later(${first.hit.target})`, operands: [], expected: null, tag: null, diagnostic: "none", confidence: !sure ? "low" : questions >= MIN_BRANCH ? "high" : "medium", fixture: list[first.i].params, seen: questions });
+        rows.push({ found: sure ? "invalid" : "suspected", recovery: { status: "none" }, evidence, cls: sure ? "reversed-dependency" : "suspected", ...(sure ? {} : { note: "a later step makes this number in some questions; it may be a constant" }), step: first.hit.step, target: first.hit.target, operation: `${w(first.hit.x.v)} is used here, and only a later step produces it`, op: "none", construction: `later(${first.hit.target})`, operands: [], expected: null, tag: null, diagnostic: "none", confidence: !sure ? "low" : questions >= MIN_BRANCH ? "high" : "medium", fixture: list[first.i].params, seen: questions });
         continue;
       }
       const withDers = hs.filter((h) => h.hit.ders.length);
@@ -477,7 +625,7 @@ export function judge(def: Pick<Def, "id" | "competency" | "needs">, qs: Sample[
         if (!whole && !half) { coincidences++; continue; }
       }
       const why = confirmed ? undefined : first.hit.observational ? "the step declares an observation (count, read); the number is also this operation" : questions < MIN_BRANCH ? `seen in ${questions} question${questions === 1 ? "" : "s"} of the branch (${MIN_BRANCH} needed)` : !mostly ? `new in ${questions} of the ${has} questions that have this number` : !best || !all ? "no one construction makes it in every question" : "the operands do not vary between questions";
-      rows.push({ cls, step: first.hit.step, target: first.hit.target, operation: `${w(use.d.a.v)} ${SYM[use.d.op]} ${w(use.d.b.v)} = ${w(use.d.v)}`, op: use.d.op, construction: use.d.construction, operands: [{ v: use.d.a.v, from: use.d.a.slot }, { v: use.d.b.v, from: use.d.b.slot }], expected: r9(use.d.v), tag: use.d.tag, diagnostic: use.d.tag ? "none until it is a step of its own" : "none", confidence: confirmed ? (questions >= 5 && varied >= 3 ? "high" : "medium") : "low", fixture: list[use.i].params, seen: questions, ...(why ? { note: why } : {}) });
+      rows.push({ found: confirmed ? "hidden" : "suspected", recovery: { status: "none", why: "not a step: recovery cannot ask about it" }, evidence, cls, step: first.hit.step, target: first.hit.target, operation: `${w(use.d.a.v)} ${SYM[use.d.op]} ${w(use.d.b.v)} = ${w(use.d.v)}`, op: use.d.op, construction: use.d.construction, operands: [{ v: use.d.a.v, from: use.d.a.slot }, { v: use.d.b.v, from: use.d.b.slot }], expected: r9(use.d.v), tag: use.d.tag, diagnostic: use.d.tag ? "none until it is a step of its own" : "none", confidence: confirmed ? (questions >= 5 && varied >= 3 ? "high" : "medium") : "low", fixture: list[use.i].params, seen: questions, ...(why ? { note: why } : {}) });
     }
     return { key, n: list.length, sufficient: list.length >= MIN_BRANCH, grade: lowest(list.map((q) => q.grade)), fixture: list[0].params, rows, unexplained: scans.reduce((n, s) => n + s.unexplained, 0) + coincidences };
   });
@@ -494,17 +642,21 @@ export function judge(def: Pick<Def, "id" | "competency" | "needs">, qs: Sample[
     if (NO_ARITH(def.needs) && named.length) contradictions.push(`declares needs with no arithmetic, but its steps name ${named.sort().join(", ")} (recovery then ignores the declared needs)`);
     if (NO_ARITH(def.needs) && wouldTag.length) contradictions.push(`declares needs with no arithmetic, but its questions do ${wouldTag.sort().join(", ")}`);
     const seenSkills = new Set([...named, ...wouldTag, ...rows.filter((r) => r.cls === "own").map((r) => r.skill!)]);
-    for (const n of def.needs.filter((c) => ARITHMETIC.has(view.target(c)) && !seenSkills.has(view.target(c)))) contradictions.push(`declares it needs ${n}, but no sampled question does that arithmetic`);
+    for (const n of def.needs.filter((c) => RECOVERABLE.has(view.target(c)) && !seenSkills.has(view.target(c)))) contradictions.push(`declares it needs ${n}, but no sampled question does that arithmetic`);
   }
-  const anySufficient = branches.some((b) => b.sufficient);
-  const unknownWhy = !qs.length ? "no question could be sampled" : failed ? `${failed} candidate${failed === 1 ? "" : "s"} could not be built` : !anySufficient ? `no branch has ${MIN_BRANCH} questions` : null;
+  const thin = branches.filter((b) => !b.sufficient);
+  // not enough evidence: no questions, a candidate that could not be built, or ANY branch short of MIN_BRANCH questions. Only
+  // something confirmed hidden elsewhere can be said of such a family; it is never called clean.
+  const unknownWhy = !qs.length ? "no question could be sampled" : failed ? `${failed} candidate${failed === 1 ? "" : "s"} could not be built` : thin.length ? `${thin.length} branch${thin.length === 1 ? " has" : "es have"} fewer than ${MIN_BRANCH} questions` : null;
+  const checks: Partial<Record<RecoveryStatus, number>> = {};
+  for (const r of rows) if (r.found === "declared" && r.recovery.status !== "no-skill") checks[r.recovery.status] = (checks[r.recovery.status] ?? 0) + 1;
   const verdict: Verdict = hidden.length ? (exposed ? "partly-hidden" : "hidden") : unknownWhy ? "unknown" : exposed ? "exposed" : "no-arithmetic";
   const ex = hidden[0] ?? null;
   return {
     id: def.id, competency: def.competency, grade: lowest(qs.map((q) => q.grade)), verdict, samples: qs.length, failed, branches,
     hiddenSteps: [...new Set(hidden.map((r) => r.step))].sort(),
     suspectedSteps: [...new Set(rows.filter((r) => r.cls === "suspected").map((r) => r.step))].sort(),
-    contradictions, recovery,
+    contradictions, recovery, checks, evidence: unknownWhy ? "insufficient" : "sufficient",
     skills: [...new Set(hidden.map((r) => r.tag!))].sort(),
     example: ex ? `${ex.step} (${ex.fixture.join(", ")}): hides ${ex.operation}` : null,
     ...(unknownWhy ? { note: unknownWhy } : {}),
@@ -515,7 +667,9 @@ export const hides = (r: FamilyReport) => r.verdict === "hidden" || r.verdict ==
 /** The defects of a family the ratchet holds still, as stable keys (no numbers: the construction, not the fixture). */
 export function defectKeys(r: FamilyReport): string[] {
   const keys = r.branches.flatMap((b) => b.rows.filter((x) => x.cls === "confirmed-hidden" || x.cls === "invalid-declared" || x.cls === "reversed-dependency").map((x) => `${x.cls} ${x.step} ${x.construction}`));
-  return [...new Set([...keys, ...r.contradictions.map((c) => `contradiction ${c}`), ...(r.verdict === "unknown" ? ["unknown"] : [])])].sort();
+  // recovery that asks about another operation, or nothing, on a declared arithmetic step
+  const rec = r.branches.flatMap((b) => b.rows.filter((x) => x.recovery.status === "other-operation" || x.recovery.status === "no-probe").map((x) => `recovery ${x.recovery.status} ${x.step} ${x.skill} ${(x.recovery.why ?? "").replace(/^step: /, "")}`));
+  return [...new Set([...keys, ...rec, ...r.contradictions.map((c) => `contradiction ${c}`), ...(r.verdict === "unknown" ? ["unknown"] : [])])].sort();
 }
 /** The ratchet file: every family with a defect today, and exactly which defects. */
 export interface Baseline { version: string; counts: Record<Verdict, number>; families: Record<string, { verdict: Verdict; defects: string[] }> }

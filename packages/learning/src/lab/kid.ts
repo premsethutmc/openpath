@@ -44,6 +44,18 @@ export function workOut(prompt: string, f: Arith): number | null {
   const v = sum();
   return i === toks.length && Number.isFinite(v) ? v : null;
 }
+/**
+ * arithmetic-check@1: a written sum or difference of two fractions ("3/8 + 2/8 = ?", "Which equals 2/5 + 1/5?"), worked with the kid's
+ * arithmetic on the two values and written back as a fraction in lowest terms (the slip decides what the kid gets). null when the
+ * prompt is not just that.
+ */
+export function fractionSum(prompt: string, f: Arith): string | null {
+  const m = /^\s*(?:Which equals\s+)?(\d+)\/(\d+)\s*([+−-])\s*(\d+)\/(\d+)\s*(?:=\s*)?\?/.exec(prompt);
+  if (!m) return null;
+  const v = f(m[3] === "+" ? "add" : "subtract", Number(m[1]) / Number(m[2]), Number(m[4]) / Number(m[5]));
+  for (let d = 1; d <= 1000; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) { const n = Math.round(v * d); return d === 1 ? String(n) : `${n}/${d}`; }
+  return null;
+}
 const norm = (t: string) => t.replace(/−/g, "-").replace(/\s+/g, "");
 export class Kid {
   active = new Map<string, KidSlip>();
@@ -73,6 +85,8 @@ export class Kid {
       const text = this.workers[g[1]](g[2].split(",").map(Number), f, { prompt: q.prompt, figure: (q as { figure?: unknown }).figure });
       return { text: q.type === "choice" ? letter(text) : text, provenance: "computed", fired: [...fired], route: `worker ${g[1]}` };
     }
+    const fr = fractionSum(q.prompt, f);
+    if (fr !== null) return { text: q.type === "choice" ? letter(fr) : fr, provenance: "computed", fired: [...fired], route: "written fraction sum" };
     const v = workOut(q.prompt, f);
     if (v !== null) { const text = String(Math.round(v * 1e6) / 1e6); return { text: q.type === "choice" ? letter(text) : text, provenance: "computed", fired: [...fired], route: "written calculation" }; }
     const own = graph.byId.has(q.competency) ? graph.evidenceTarget(q.competency) : q.competency;

@@ -29,10 +29,12 @@ export const DEC_OPS = "MATH.number.decimal-operations";
 export const DEC_PROD = "MATH.number.decimal-product";
 export const FR_ADD = "MATH.number.fraction-add";
 export const FR_MUL = "MATH.number.fraction-multiply";
+/** same-operation@1: adding or subtracting fractions with the same denominator is its own (Class 4) skill: no common denominator */
+export const FR_ADD_LIKE = "MATH.number.fraction-add-like";
 /** the skills a step of another skill may record in `uses`: the sign rules (operation-tags@2) and, exact-ops@1, multi-digit
  *  multiplication and division, addition and subtraction that regroup, decimals and fractions. A single times-table fact inside
  *  another skill's step is not escalated (it is far more often right than the cause). */
-export const USES = new Set([IM, IA, MMUL, LDIV, MDAS, DEC_OPS, DEC_PROD, FR_ADD, FR_MUL]);
+export const USES = new Set([IM, IA, MMUL, LDIV, MDAS, DEC_OPS, DEC_PROD, FR_ADD, FR_ADD_LIKE, FR_MUL]);
 /** The arithmetic competencies whose step tags are set by the operation (operation-tags@1). */
 export const ARITHMETIC = new Set([IM, IA, MT, MMUL, LDIV]);
 export const STEP_CHECK = "step:";
@@ -44,6 +46,8 @@ type Step = {
    *  as numbers, they end (0.5, 0.25). Only a calculation read from a prompt sets it: a step carries numbers, and 0.5 alone cannot
    *  say whether the child saw 1/2 or 0.5. */
   fractions?: boolean;
+  /** same-operation@1: the denominators as written, when a prompt writes the calculation ("2/6 + 1/6": [6, 6]; a whole: 1) */
+  denominators?: [number, number];
 };
 const nums = (s: Pick<Step, "inputs" | "value">): [number, number, number] | null =>
   s.inputs.length === 2 && s.inputs.every((x) => typeof x === "number" && Number.isFinite(x)) && typeof s.value === "number" ? [s.inputs[0] as number, s.inputs[1] as number, s.value] : null;
@@ -93,10 +97,29 @@ export function operationSkill(s: Pick<Step, "op" | "inputs" | "value" | "fracti
   if (a < 0 || b < 0) return null;
   const product = s.op === "multiply" || s.op === "divide";
   if (product ? a === 0 || b === 0 || b === 1 || (s.op === "multiply" && a === 1) : a === 0 || b === 0) return null;
-  if (!whole(a) || !whole(b)) return s.fractions || !ends(a) || !ends(b) ? (product ? FR_MUL : FR_ADD) : product ? DEC_PROD : DEC_OPS;
+  if (!product && s.fractions && likeDenominators(s)) return FR_ADD_LIKE;
+  if (!whole(a) || !whole(b)) return s.fractions || !ends(a) || !ends(b) ? (product ? FR_MUL : likeDenominators(s) ? FR_ADD_LIKE : FR_ADD) : product ? DEC_PROD : DEC_OPS;
   if (s.op === "divide") return whole(v) ? null : ends(v) ? DEC_PROD : FR_MUL;
   if (product) return null;
   return (Math.min(a, b) >= 10 || Math.max(a, b) >= 100) && regroup(s.op, a, b) ? MDAS : null;
+}
+/** the smallest denominator of a number that is a fraction with a small denominator (179.666… is 539/3: 3); 0 if none */
+export function denominatorOf(x: number): number {
+  for (let d = 1; d <= 1000; d++) if (whole(x * d)) return d;
+  return 0;
+}
+/**
+ * same-operation@1: two fractions with the same denominator, neither a whole number (5/22 + 5/22, 11/7 − 3/7). From the denominators
+ * as written when a prompt gives them, else from the numbers in lowest terms (a step carries numbers: 3/6 + 1/6 written by a
+ * generator as 0.5 + 0.1666… reads as 1/2 + 1/6, unlike; that is a limit, stated).
+ */
+export function likeDenominators(s: Pick<Step, "inputs" | "denominators">): boolean {
+  // written: 11/5 − 10/5 is like denominators although 10/5 is a whole number
+  if (s.denominators) return s.denominators[0] > 1 && s.denominators[0] === s.denominators[1];
+  const [a, b] = s.inputs as number[];
+  if (whole(a) || whole(b)) return false;
+  const p = denominatorOf(a);
+  return p > 1 && p === denominatorOf(b);
 }
 /**
  * operation-tags@1: a step tagged with an arithmetic competency carries the competency of the operation it really performs.
@@ -140,7 +163,7 @@ export function opKey(s: Step): string | null {
   if (s.competency === IA && (s.op === "add" || s.op === "subtract")) { const c = s.op === "subtract" ? -b : b; return `IA:add:${a < 0 ? "-" : "+"}${c < 0 ? "-" : "+"}`; }
   // exact-ops@1: the shape of the calculation within the other arithmetic skills. Only for the operation the skill is about, on
   // numbers that are that kind of work (operationSkill), so a times-table fact inside a long-division problem has no key here.
-  if (s.competency === MMUL || s.competency === LDIV || s.competency === MDAS || s.competency === DEC_OPS || s.competency === DEC_PROD || s.competency === FR_ADD || s.competency === FR_MUL) {
+  if (s.competency === MMUL || s.competency === LDIV || s.competency === MDAS || s.competency === DEC_OPS || s.competency === DEC_PROD || s.competency === FR_ADD || s.competency === FR_ADD_LIKE || s.competency === FR_MUL) {
     if (operationSkill(s) !== s.competency || identity(s)) return null;
     // by a one-digit number, or by a number of two digits or more: the two procedures a learner is taught
     if (s.competency === MMUL) return `MM:${Math.min(places(a), places(b)) === 1 ? 1 : 2}`;
@@ -148,6 +171,10 @@ export function opKey(s: Step): string | null {
     if (s.competency === MDAS) return `MA:${s.op}:${s.op === "add" ? "carry" : "borrow"}`;
     if (s.competency === DEC_OPS) return `DO:${s.op}`;
     if (s.competency === DEC_PROD) return `DP:${s.op}`;
+    // same-operation@1: like denominators are their own skill; a whole number with a fraction (77 + 539/3) needs no common
+    // denominator, so it is not the same step as 1/5 + 3/8
+    if (s.competency === FR_ADD_LIKE) return `FL:${s.op}`;
+    if (s.competency === FR_ADD && (whole(a) || whole(b))) return `FR:${s.op}:whole`;
     return `FR:${s.op}`;
   }
   return null;
@@ -181,7 +208,8 @@ export function writtenStep(prompt: string, competency: string): Step | null {
     if (!w || !/[./]/.test(w[1] + w[3])) continue;
     const a = written(w[1]), b = written(w[3]), op = OPS[w[2]], value = RESULT[op](a, b);
     if (!Number.isFinite(value)) return null;
-    return { op, competency, inputs: [a, b], value, ...(w[1].includes("/") || w[3].includes("/") ? { fractions: true } : {}) };
+    const den = (t: string) => { const m = /\/(\d+)$/.exec(t); return m ? Number(m[1]) : 1; };
+    return { op, competency, inputs: [a, b], value, ...(w[1].includes("/") || w[3].includes("/") ? { fractions: true, denominators: [den(w[1]), den(w[3])] as [number, number] } : {}) };
   }
   return null;
 }

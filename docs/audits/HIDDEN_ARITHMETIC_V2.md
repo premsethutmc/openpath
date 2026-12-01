@@ -109,7 +109,7 @@ Version 1 (merged in #407) classified 1,119 families by a guess with a 50% thres
 
 | | hidden | partly-hidden | exposed | no-arithmetic |
 | --- | --: | --: | --: | --: |
-| hidden-arithmetic@1 | 149 | 72 | 391 | 507 |
+| hidden-arithmetic@1 | 149 | 73 | 390 | 507 |
 
 Version 2, the same audit code run on the engine before this change and after it:
 
@@ -125,15 +125,15 @@ Actual diagnostic coverage: exposed calculations (one per kind of step, operator
 | signed | before | 27 | 0 | 40 | 583 | 331 |
 |  | after | 27 | 0 | 2 | 638 | 317 |
 | multi-digit | before | 417 | 191 | 0 | 13 | 239 |
-|  | after | 137 | 3 | 5 | 512 | 232 |
+|  | after | 139 | 3 | 5 | 515 | 232 |
 | decimal | before | 110 | 0 | 0 | 0 | 201 |
 |  | after | 27 | 0 | 0 | 100 | 193 |
 | fraction | before | 57 | 0 | 0 | 0 | 144 |
-|  | after | 12 | 0 | 0 | 52 | 137 |
+|  | after | 12 | 8 | 0 | 48 | 148 |
 | fact | before | 343 | 0 | 28 | 175 | 191 |
-|  | after | 345 | 0 | 4 | 226 | 189 |
+|  | after | 347 | 0 | 4 | 225 | 189 |
 | all | before | 954 | 191 | 68 | 771 | 1106 |
-|  | after | 548 | 3 | 11 | 1528 | 1068 |
+|  | after | 552 | 11 | 11 | 1526 | 1079 |
 
 The step check looked at the first 2 operation keys of a support; it now looks at 4.
 
@@ -141,14 +141,15 @@ Where exposed calculations stop short of recoverable (after):
 
 | Reason | Calculations |
 | --- | --: |
-| not filed under number.multiplication-tables | 345 |
+| not filed under number.multiplication-tables | 347 |
 | not filed under number.multi-digit-add-subtract | 84 |
-| not filed under number.long-division | 30 |
+| not filed under number.long-division | 31 |
 | not filed under number.decimal-product | 26 |
-| not filed under number.multi-multiplication | 23 |
+| not filed under number.multi-multiplication | 24 |
 | not filed under number.integer-add | 20 |
 | not filed under number.fraction-multiply | 12 |
 | the skill is not among the problem's supports | 9 |
+| no askable fraction-add question on that key | 8 |
 | not filed under number.integer-multiply | 7 |
 | no askable long-division question on that key | 3 |
 | beyond the 4 the step check looks at | 2 |
@@ -272,7 +273,7 @@ Families whose generated questions are placed in a different class from the one 
 | Family | v1 | v2 | Introduced → placed | Hidden (verified) | Exposed: recoverable / all | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | `abcupord` | hidden | no-arithmetic | 2 → 2–2 | none | 0 / 0 |  |
-| `aqogive` | partly-hidden | partly-hidden | 10 → 10–10 | q#-width·subtract·MA:subtract:borrow (2%) | 15 / 15 | 1 kind of step name arithmetic the audit cannot take apart (q#-share); opaque: q#-share |
+| `aqogive` | partly-hidden | partly-hidden | 10 → 10–10 | q#-width·subtract·MA:subtract:borrow (2%) | 14 / 16 | 1 kind of step name arithmetic the audit cannot take apart (q#-share); opaque: q#-share |
 | `apmmul` | not listed | exposed | 10 → 10–10 | none | 5 / 6 |  |
 | `apcode` | hidden | hidden | 10 → 12–12 | inverse·multiply·IM:multiply:1 (50%) | 0 / 0 | 7 new numbers the audit cannot derive; 2 kinds of step name arithmetic the audit cannot take apart (decode, encode); opaque: decode; opaque: encode |
 | `aqsym` | hidden | hidden | 10 → 12–12 | combine·add·IA:add:-- (20%); combine·add·IA:add:-+ (20%); combine·add·IA:add:+- (20%); combine·multiply·MT (50%); combine·subtract·IA:add:-- (40%); combine·subtract·IA:add:+- (30%); combine·subtract·IA:subtract:-- (20%); combine·subtract·IA:subtract:+- (40%); halve·divide·DP:divide (80%); halve·divide·IM:divide:1 (80%); halve·divide·MT (60%) | 0 / 0 |  |
@@ -280,11 +281,11 @@ Families whose generated questions are placed in a different class from the one 
 | `ahzk` | not listed | unsupported | 10 → 10–10 | none | 10 / 13 | 2 new numbers the audit cannot derive |
 | `cdist` | not listed | unsupported | 10 → 10–10 | none | 7 / 8 | 1 kind of step name arithmetic the audit cannot take apart (root); opaque: root |
 | `disc` | not listed | exposed | 10 → 10–10 | none | 4 / 5 |  |
-| `amcombv` | partly-hidden | insufficient-coverage | 10 → 10–10 | none | 19 / 19 | 60 of 74 solution shapes not sampled (60% of candidates); 5 unverified candidate calculations |
+| `amcombv` | partly-hidden | insufficient-coverage | 10 → 10–10 | none | 18 / 19 | 60 of 74 solution shapes not sampled (60% of candidates); 5 unverified candidate calculations |
 | `amcombs` | partly-hidden | insufficient-coverage | 10 → 10–10 | none | 31 / 32 | 19 unverified candidate calculations |
 | `amrecast` | partly-hidden | partly-hidden | 10 → 10–10 | x-b#·divide·MT (3%); x-top·multiply·MM:1 (1%); x-top·multiply·MM:2 (8%); x-top·multiply·MT (1%) | 29 / 30 | 4 of 18 solution shapes not sampled (2% of candidates); 2 kinds of step name arithmetic the audit cannot take apart (x-half, x-q); opaque: x-half; opaque: x-q |
-| `amcube` | partly-hidden | insufficient-coverage | 10 → 10–10 | none | 14 / 14 | 8 of 22 solution shapes not sampled (18% of candidates); 19 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (x-p… |
-| `ammodel` | partly-hidden | insufficient-coverage | 10 → 10–10 | none | 9 / 9 | 12 of 26 solution shapes not sampled (6% of candidates); 30 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (x-p… |
+| `amcube` | partly-hidden | insufficient-coverage | 10 → 10–10 | none | 12 / 14 | 8 of 22 solution shapes not sampled (18% of candidates); 19 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (x-p… |
+| `ammodel` | partly-hidden | insufficient-coverage | 10 → 10–10 | none | 10 / 11 | 12 of 26 solution shapes not sampled (6% of candidates); 31 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (x-p… |
 
 ## Declared needs against what the questions do
 
@@ -297,7 +298,7 @@ question-needs@1 no longer silences a finding. Families whose `needs` disagree w
 ## Version 1 against version 2
 
 - 138 families hide arithmetic in both.
-- 83 families version 1 listed are not confirmed by version 2 (9 exposed, 5 no-arithmetic, 53 unsupported, 16 insufficient-coverage). Those now exposed or no-arithmetic were version 1 false positives or have a calculation version 2 cannot verify; those now unsupported are unknown, not cleared.
+- 84 families version 1 listed are not confirmed by version 2 (9 exposed, 5 no-arithmetic, 54 unsupported, 16 insufficient-coverage). Those now exposed or no-arithmetic were version 1 false positives or have a calculation version 2 cannot verify; those now unsupported are unknown, not cleared.
 - 249 families version 2 finds hiding verified arithmetic were not in version 1 (its false negatives: rare branches, decimals, fractions, sums that regroup, families silenced by `needs`).
 
 Version 1 findings not confirmed:
@@ -322,12 +323,13 @@ Version 1 findings not confirmed:
 | `aglcm3` | hidden | unsupported | 6 new numbers the audit cannot derive |
 | `ahrhy` | hidden | insufficient-coverage | 18 of 32 solution shapes not sampled (50% of candidates); 431 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take… |
 | `aieuler` | partly-hidden | exposed | every calculation found is a step |
+| `ajsi` | partly-hidden | unsupported | 4 kinds of step name arithmetic the audit cannot take apart (hundred, p-times-r, p-times-t, time) |
 | `akfreq` | partly-hidden | insufficient-coverage | 15 of 29 solution shapes not sampled (23% of candidates) |
 | `akmex` | hidden | insufficient-coverage | 19 of 33 solution shapes not sampled (31% of candidates); 12 unverified candidate calculations |
 | `amcombs` | partly-hidden | insufficient-coverage | 19 unverified candidate calculations |
 | `amcombv` | partly-hidden | insufficient-coverage | 60 of 74 solution shapes not sampled (60% of candidates); 5 unverified candidate calculations |
 | `amcube` | partly-hidden | insufficient-coverage | 8 of 22 solution shapes not sampled (18% of candidates); 19 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take … |
-| `ammodel` | partly-hidden | insufficient-coverage | 12 of 26 solution shapes not sampled (6% of candidates); 30 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take … |
+| `ammodel` | partly-hidden | insufficient-coverage | 12 of 26 solution shapes not sampled (6% of candidates); 31 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take … |
 | `angstep` | partly-hidden | exposed | every calculation found is a step |
 | `anpow0` | hidden | unsupported | 10 new numbers the audit cannot derive |
 | `aofclass` | hidden | insufficient-coverage | 2 unverified candidate calculations; 8 new numbers the audit cannot derive |
@@ -491,7 +493,7 @@ None.
 | 7 | `ajmill` | number.indian-international-numeration | 9 new numbers the audit cannot derive |
 | 7 | `ajrdiv` | number.ratio-division | 1 kind of step name arithmetic the audit cannot take apart (one) |
 | 7 | `ajrstd` | number.rational-numbers | 16 new numbers the audit cannot derive |
-| 7 | `ajsi` | number.profit-loss | 4 kinds of step name arithmetic the audit cannot take apart (principal, rate, time, year) |
+| 7 | `ajsi` | number.profit-loss | 4 kinds of step name arithmetic the audit cannot take apart (hundred, p-times-r, p-times-t, time) |
 | 7 | `akcrypt2` | reasoning.digit-puzzles | 18 new numbers the audit cannot derive |
 | 7 | `aksci` | number.scientific-notation | 37 new numbers the audit cannot derive |
 | 7 | `akscid` | number.scientific-notation | 1 kind of step name arithmetic the audit cannot take apart (shift) |
@@ -743,7 +745,7 @@ None.
 | 10 | `amcombs` | measurement.combined-solids | 19 unverified candidate calculations |
 | 10 | `amcombv` | measurement.combined-solids | 60 of 74 solution shapes not sampled (60% of candidates); 5 unverified candidate calculations |
 | 10 | `amcube` | measurement.combined-solids | 8 of 22 solution shapes not sampled (18% of candidates); 19 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (x-part-c#, x-… |
-| 10 | `ammodel` | measurement.combined-solids | 12 of 26 solution shapes not sampled (6% of candidates); 30 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (x-p#-c#, x-p#… |
+| 10 | `ammodel` | measurement.combined-solids | 12 of 26 solution shapes not sampled (6% of candidates); 31 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (x-p#-c#, x-p#… |
 | 10 | `ansure` | probability.complements | 3 unverified candidate calculations |
 | 10 | `antwo` | trigonometry.heights-distances | 2 unverified candidate calculations; 14 new numbers the audit cannot derive |
 | 10 | `apmcon` | algebra.matrices | 86 of 100 solution shapes not sampled (68% of candidates); 8 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (diff-#, entr… |
@@ -798,7 +800,7 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 10 | `amceva` | geometry.ceva-menelaus | fam/b13.ts | partly-hidden | solve·divide·DP:divide (94%, mtw, law); solve·divide·FR:divide (38%, mtw, law) | solve: 1 ÷ 2 = 0.5 |
 | 10 | `amclock` | measurement.sectors | fam/b13.ts | partly-hidden | part·multiply·FR:multiply (80%, mtw, law); whole·multiply·DP:multiply (40%, mtw, law2); part·multiply·DP:multiply (20%, mtw, law); whole·multiply·FR:multiply (10%, mtw, law2) | part: 60/360 × 154 = 25.666666667 |
 | 10 | `amctan` | geometry.circle-tangents | fam/b13.ts | hidden | compare·add·MA:add:carry (10%, t, law) | compare: 18 + 13 = 31 |
-| 10 | `amfrust` | measurement.frustum | fam/b13.ts | hidden | tsa·add·FR:add (33%, mtw, law); slant·subtract·MA:subtract:borrow (7%, t, law) | tsa: 3740/7 + 12892/7 = 2376 |
+| 10 | `amfrust` | measurement.frustum | fam/b13.ts | hidden | tsa·add·FL:add (33%, mtw, law); slant·subtract·MA:subtract:borrow (7%, t, law) | tsa: 3740/7 + 12892/7 = 2376 |
 | 10 | `ammen` | geometry.ceva-menelaus | fam/b13.ts | hidden | product·multiply·FR:multiply (80%, t, law2); product·multiply·DP:multiply (40%, t, law2); product·multiply·MT (20%, t, law2) | product: 1/4 × 2/3 = 0.166666667 |
 | 10 | `amrecast` | measurement.combined-solids | fam/b13.ts | partly-hidden | x-top·multiply·MM:2 (8%, t, law); x-b#·divide·MT (3%, mtw, law); x-top·multiply·MM:1 (1%, mtw, law); x-top·multiply·MT (1%, mtw, law) | x-top: 16 × 16 = 256 |
 | 10 | `amsecinv` | measurement.sectors | fam/b13.ts | hidden | angle·divide·DP:divide (67%, mtw, law2); angle·multiply·DP:multiply (67%, mtw, law2); circ·multiply·FR:multiply (33%, mtw, law2) | angle: 77 ÷ 154 = 0.5 |
@@ -807,14 +809,14 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 10 | `amsimc` | geometry.similarity | fam/b13.ts | partly-hidden | x-r#-a·divide·MT (35%, t, law); ratios·divide·DP:divide (29%, t, law); ratios·divide·FR:divide (24%, t, law) | x-r2-a: 8 ÷ 2 = 4 |
 | 10 | `amtang` | geometry.circle-tangents | fam/b13.ts | partly-hidden | quad·subtract·MA:subtract:borrow (23%, mtw, declared) | quad: 360 − 90 = 270 |
 | 10 | `amtquad` | geometry.circle-tangents | fam/b13.ts | partly-hidden | af·subtract·MA:subtract:borrow (9%, t, law) | af: 27 − 19 = 8 |
-| 10 | `ancomp` | probability.complements | fam/b14.ts | hidden | complement·subtract·FR:subtract (80%, mtw, law); known·add·FR:add (40%, mtw, law); complement·subtract·DO:subtract (20%, t, law); known·add·DO:add (10%, t, law) | complement: 1 − 11/19 = 0.421052632 |
+| 10 | `ancomp` | probability.complements | fam/b14.ts | hidden | complement·subtract·FR:subtract:whole (80%, mtw, law); complement·subtract·DO:subtract (20%, t, law); known·add·FL:add (20%, mtw, law); known·add·FR:add (20%, t, law); known·add·DO:add (10%, t, law) | complement: 1 − 11/19 = 0.421052632 |
 | 10 | `ancomps` | trigonometry.ratios | fam/b14.ts | hidden | complement·add·MA:add:carry (40%, t, law) | complement: 42 + 48 = 90 |
 | 10 | `angmean` | statistics.grouped-mean | fam/b14.ts | hidden | mean·divide·DP:divide (60%, t, law); mean·divide·LD:2 (40%, mtw, law) | mean: 2070 ÷ 50 = 41.4 |
 | 10 | `angmode` | statistics.grouped-mean | fam/b14.ts | hidden | formula·subtract·MA:subtract:borrow (20%, t, law) | formula: 50 − 45 = 5 |
 | 10 | `anratio` | trigonometry.ratios | fam/b14.ts | hidden | ratio·divide·FR:divide (15%, mt, law); ratio·divide·DP:divide (10%, mt, law) | ratio: 1 ÷ 3 = 0.333333333 |
 | 10 | `ansecpt` | trigonometry.identities | fam/b14.ts | hidden | conjugate·divide·DP:divide (60%, mtw, law); conjugate·divide·FR:divide (40%, t, law) | conjugate: 1 ÷ 3/2 = 0.666666667 |
 | 10 | `antable` | trigonometry.ratios | fam/b14.ts | hidden | mean-difference·subtract·MA:subtract:borrow (13%, t, law) | mean-difference: 50 − 48 = 2 |
-| 10 | `anunion` | probability.complements | fam/b14.ts | hidden | add·add·FR:add (80%, mtw, law); overlap·subtract·FR:subtract (80%, mtw, law); add·add·DO:add (20%, mtw, law); overlap·subtract·DO:subtract (20%, mtw, law) | add: 6/11 + 6/11 = 1.090909091 |
+| 10 | `anunion` | probability.complements | fam/b14.ts | hidden | add·add·FL:add (80%, mtw, law); overlap·subtract·FL:subtract (40%, mtw, law); overlap·subtract·FR:subtract (40%, t, law); add·add·DO:add (20%, mtw, law); overlap·subtract·DO:subtract (20%, mtw, law) | add: 6/11 + 6/11 = 1.090909091 |
 | 10 | `aodk` | algebra.quadratic-discriminant | fam/b15.ts | partly-hidden | disc·multiply·MT (33%, mtw, law); solve·divide·DP:divide (21%, t, law); solve·divide·FR:divide (13%, mtw, law) | disc: 2 × 2 = 4 |
 | 10 | `aqgst` | number.gst | fam/b29.ts | partly-hidden | half·divide·DP:divide (21%, mt, declared); half·divide·LD:1 (21%, mt, declared) | half: 43.2 ÷ 2 = 21.6 |
 | 10 | `aqogive` | statistics.ogive-quartiles | fam/b29.ts | partly-hidden | q#-width·subtract·MA:subtract:borrow (2%, t, law) | q3-width: 100 − 80 = 20 |
@@ -987,9 +989,9 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 4 | `aetab` | reasoning.multi-step | fam/b05.ts | partly-hidden | total·add·MA:add:carry (33%, mtw, declared) | total: 286 + 480 = 766 |
 | 4 | `afdigits` | reasoning.systematic-enumeration | fam/b06.ts | partly-hidden | multiply·multiply·MT (38%, mtw, declared); multiply·multiply·MM:1 (8%, t, declared) | multiply: 2 × 2 = 4 |
 | 4 | `afhidden` | reasoning.systematic-enumeration | fam/b06.ts | partly-hidden | all·add·MA:add:carry (24%, mtw, declared) | all: 28 + 18 = 46 |
-| 4 | `afpie` | statistics.pie-charts | fam/b06.ts | hidden | part·multiply·DP:multiply (80%, mtw, law); missing·subtract·DO:subtract (40%, mtw, law); part·multiply·FR:multiply (20%, t, law); missing·subtract·FR:subtract (10%, t, law) | part: 1/2 × 24 = 12 |
+| 4 | `afpie` | statistics.pie-charts | fam/b06.ts | hidden | part·multiply·DP:multiply (80%, mtw, law); missing·subtract·DO:subtract (40%, mtw, law); part·multiply·FR:multiply (20%, t, law); missing·subtract·FR:subtract:whole (10%, t, law) | part: 1/2 × 24 = 12 |
 | 4 | `afpieang` | statistics.pie-charts | fam/b06.ts | hidden | fraction·divide·FR:divide (70%, mtw, law); angle·multiply·FR:multiply (40%, t, law); fraction·add·MA:add:carry (40%, mtw, law); count·multiply·FR:multiply (30%, mtw, law); fraction·divide·DP:divide (30%, mtw, law); +2 more | fraction: 10 ÷ 60 = 0.166666667 |
-| 4 | `fadd` | number.fraction-add-like | families.ts | hidden | answer·add·FR:add (50%, mt, law); answer·subtract·FR:subtract (50%, mt, law) | answer: 1/7 + 3/7 = 0.571428571 |
+| 4 | `fadd` | number.fraction-add-like | families.ts | hidden | answer·add·FR:add (30%, t, law); answer·subtract·FR:subtract (30%, mt, law); answer·add·FL:add (20%, mt, law); answer·subtract·FL:subtract (20%, mt, law) | answer: 3/6 + 2/6 = 0.833333333 |
 | 4 | `ldiv` | number.long-division | families.ts | partly-hidden | tens·divide·LD:1 (38%, mt, law) | tens: 160 ÷ 8 = 20 |
 | 4 | `aetrip` | reasoning.multi-step | fam/b05.ts | partly-hidden | time·multiply·MT (57%, mtw, law) | time: 2 × 2 = 4 |
 | 4 | `afriver` | reasoning.puzzle-strategy | fam/b06.ts | partly-hidden | total·multiply·MT (50%, mtw, law) | total: 2 × 5 = 10 |
@@ -1004,13 +1006,13 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 5 | `agbod` | number.order-of-operations | fam/b07.ts | hidden | first·multiply·MT (33%, mtw, declared); first·divide·MT (13%, mtw, declared); then·multiply·MM:1 (13%, mtw, declared); then·multiply·MM:2 (7%, mtw, declared); then·add·MA:add:carry (3%, t, declared); +2 more | first: 3 × 9 = 27 |
 | 5 | `agdec` | number.decimal-operations | fam/b07.ts | hidden | combine·add·DO:add (50%, mtw, law); combine·subtract·DO:subtract (50%, mtw, law) | combine: 3.7 + 2.78 = 6.48 |
 | 5 | `agfac` | number.factors-multiples | fam/b07.ts | hidden | pair#·multiply·MM:1 (7%, t, law); pair#·divide·LD:1 (5%, tw, law); pair#·multiply·MT (5%, tw, law); pair#·divide·MT (2%, tw, law) | pair2: 2 × 13 = 26 |
-| 5 | `agimp` | number.mixed-fractions | fam/b07.ts | partly-hidden | result·add·DO:add (63%, mtw, law); result·add·FR:add (38%, t, law) | result: 1 + 1/5 = 1.2 |
+| 5 | `agimp` | number.mixed-fractions | fam/b07.ts | partly-hidden | result·add·DO:add (63%, mtw, law); result·add·FR:add:whole (38%, t, law) | result: 1 + 1/5 = 1.2 |
 | 5 | `agmeas` | number.decimal-operations | fam/b07.ts | hidden | convert·divide·DP:divide (100%, mt, law); combine·add·DO:add (50%, mt, law); combine·subtract·DO:subtract (50%, mt, law) | convert: 75 ÷ 100 = 0.75 |
-| 5 | `agmix` | number.mixed-fractions | fam/b07.ts | hidden | left·multiply·MT (80%, mtw, law); answer·subtract·DO:subtract (60%, t, law); answer·subtract·FR:subtract (40%, mtw, law); left·subtract·MA:subtract:borrow (20%, mtw, law) | left: 9 × 2 = 18 |
+| 5 | `agmix` | number.mixed-fractions | fam/b07.ts | hidden | left·multiply·MT (80%, mtw, law); answer·subtract·DO:subtract (60%, t, law); answer·subtract·FR:subtract:whole (40%, mtw, law); left·subtract·MA:subtract:borrow (20%, mtw, law) | left: 9 × 2 = 18 |
 | 5 | `agrupee` | number.decimal-operations | fam/b07.ts | partly-hidden | total·add·DO:add (50%, mtw, law); total·subtract·DO:subtract (50%, mtw, law); rupees·add·MA:add:carry (20%, t, declared) | total: 15.95 + 23.2 = 39.15 |
 | 5 | `agspdc` | measurement.time-speed-intro | fam/b07.ts | hidden | first·divide·LD:1 (100%, mtw, declared); second·divide·LD:1 (100%, mtw, declared) | first: 84 ÷ 4 = 21 |
 | 5 | `ajsize` | number.multiply-divide-powers-of-ten | fam/b24.ts | partly-hidden | per·multiply·MM:2 (29%, mtw, declared) | per: 60 × 60 = 3600 |
-| 5 | `avfas` | number.fraction-add | fam/b22.ts | partly-hidden | combine·divide·FR:divide (75%, mtw, law2); rename·multiply·DP:multiply (38%, mtw, law); simplify·subtract·FR:subtract (29%, mtw, law); rename·multiply·FR:multiply (21%, t, law); combine·subtract·MA:subtract:borrow (17%, mtw, law2); +2 more | combine: 29 ÷ 18 = 1.611111111 |
+| 5 | `avfas` | number.fraction-add | fam/b22.ts | partly-hidden | combine·divide·FR:divide (75%, mtw, law2); rename·multiply·DP:multiply (38%, mtw, law); simplify·subtract·FR:subtract:whole (29%, mtw, law); rename·multiply·FR:multiply (21%, t, law); combine·subtract·MA:subtract:borrow (17%, mtw, law2); +2 more | combine: 29 ÷ 18 = 1.611111111 |
 | 5 | `avfwq` | number.fraction-multiply | fam/b22.ts | partly-hidden | keep·divide·FR:divide (31%, mtw, law); keep·divide·MT (13%, t, law); keep·divide·DP:divide (6%, t, law) | keep: 2 ÷ 3 = 0.666666667 |
 | 5 | `avvcmp` | measurement.volume-cubes | fam/b22.ts | hidden | a·multiply·MT (100%, tw, declared); b·multiply·MT (100%, tw, declared); a·multiply·MM:1 (60%, t, declared); b·multiply·MM:1 (40%, tw, declared) | a: 2 × 2 = 4 |
 | 5 | `faddu` | number.fraction-add | families.ts | partly-hidden | add·add·FR:add (75%, mt, law); rename·multiply·FR:multiply (50%, mt, law); rename·multiply·DP:multiply (38%, mt, law); add·add·DO:add (13%, mt, law) | add: 1/2 + 1/3 = 0.833333333 |
@@ -1063,12 +1065,12 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 11 | `ahrec` | sequences.explicit-recursive-rules | fam/b08.ts | hidden | t#·add·MA:add:carry (50%, mtw, law2); t#·multiply·MM:1 (50%, mtw, law2); t#·multiply·MT (50%, mtw, law2) | t5: 315 + 6 = 321 |
 | 11 | `aind` | reasoning.mathematical-induction | fam/b32.ts | partly-hidden | times#·multiply·MM:1 (27%, t, law); times#·multiply·MT (9%, mt, law) | times4: 3 × 21 = 63 |
 | 11 | `anncr` | probability.classical | fam/b14.ts | partly-hidden | complement·divide·FR:divide (33%, mt, law); complement·divide·DP:divide (13%, mt, law) | complement: 18 ÷ 21 = 0.857142857 |
-| 11 | `aoagp` | sequences.agp-hp | fam/b15.ts | partly-hidden | divide·subtract·DO:subtract (67%, mt, law); gp·multiply·DP:multiply (67%, mt, law); divide·subtract·FR:subtract (33%, mt, law); gp·multiply·FR:multiply (33%, mt, law) | divide: 1 − 0.4 = 0.6 |
+| 11 | `aoagp` | sequences.agp-hp | fam/b15.ts | partly-hidden | divide·subtract·DO:subtract (67%, mt, law); gp·multiply·DP:multiply (67%, mt, law); divide·subtract·FR:subtract:whole (33%, mt, law); gp·multiply·FR:multiply (33%, mt, law) | divide: 1 − 0.4 = 0.6 |
 | 11 | `aochb` | algebra.logarithms | fam/b15.ts | hidden | flip·multiply·MT (50%, mt, law); powers·divide·DP:divide (30%, mt, law); powers·divide·MT (20%, t, law); value·divide·DP:divide (20%, mt, law); value·divide·FR:divide (10%, t, law) | flip: 2 × 4 = 8 |
 | 11 | `aoexpeq` | algebra.logarithms | fam/b15.ts | hidden | solve·divide·DP:divide (13%, t, law); solve·divide·FR:divide (13%, mtw, law) | solve: 1 ÷ 2 = 0.5 |
 | 11 | `aofact` | algebra.permutations | fam/b15.ts | partly-hidden | cancel·multiply·MT (22%, mt, law); cancel·multiply·MM:1 (11%, mt, law2); common·multiply·FR:multiply (8%, mt, law); cancel·multiply·MM:2 (6%, t, law); common·multiply·DP:multiply (6%, mt, law) | cancel: 5 × 4 = 20 |
 | 11 | `aofund` | algebra.permutations | fam/b15.ts | partly-hidden | slots·multiply·MT (28%, mtw, declared); slots·multiply·MM:1 (22%, mtw, declared); mult·multiply·MT (14%, mtw, declared); mult·multiply·MM:1 (6%, t, declared) | slots: 3 × 2 = 6 |
-| 11 | `aogpuse` | algebra.geometric-sequences | fam/b15.ts | hidden | sum·divide·DP:divide (75%, mtw, law); whole·add·FR:add (25%, mtw, law); total·multiply·MM:1 (20%, mtw, law); total·add·MA:add:carry (15%, t, law); ups·multiply·DP:multiply (15%, mtw, law); +2 more | sum: 1/10 ÷ 99/100 = 0.101010101 |
+| 11 | `aogpuse` | algebra.geometric-sequences | fam/b15.ts | hidden | sum·divide·DP:divide (75%, mtw, law); whole·add·FR:add:whole (25%, mtw, law); total·multiply·MM:1 (20%, mtw, law); total·add·MA:add:carry (15%, t, law); ups·multiply·DP:multiply (15%, mtw, law); +2 more | sum: 1/10 ÷ 99/100 = 0.101010101 |
 | 11 | `aoinex` | algebra.sets | fam/b15.ts | partly-hidden | formula·add·MA:add:carry (44%, mtw, law2); formula·subtract·MA:subtract:borrow (31%, mtw, law2) | formula: 43 + 49 = 92 |
 | 11 | `aomulti` | algebra.permutations | fam/b15.ts | hidden | divide·divide·LD:1 (100%, mtw, declared); divide·divide·LD:2 (80%, mtw, declared) | divide: 40320 ÷ 6 = 6720 |
 | 11 | `aoncrp` | algebra.permutations | fam/b15.ts | partly-hidden | equation·multiply·MM:1 (19%, mt, law); equation·multiply·MT (5%, mt, law) | equation: 2 × 36 = 72 |
@@ -1077,16 +1079,16 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 11 | `apamgm` | sequences.am-gm-relation | fam/b16.ts | hidden | least·multiply·MT (63%, mtw, law); product·multiply·MM:1 (23%, mtw, law); product·multiply·MT (23%, mtw, law); product·multiply·MM:2 (3%, t, law) | least: 2 × 4 = 8 |
 | 11 | `apcartn` | sets-relations.cartesian-product | fam/b16.ts | partly-hidden | product·multiply·MT (17%, mtw, declared); product·multiply·MM:1 (10%, t, declared) | product: 2 × 4 = 8 |
 | 11 | `apgms` | sequences.am-gm-relation | fam/b16.ts | hidden | means·divide·DP:divide (50%, mtw, law); means·divide·LD:1 (50%, mtw, law); means·multiply·DP:multiply (50%, mtw, law); means·multiply·MT (40%, mt, law); ratio-power·divide·FR:divide (30%, mtw, law); +3 more | means: 1 ÷ 1/5 = 5 |
-| 11 | `aptel` | sequences.series-summation | fam/b16.ts | hidden | cancel·subtract·FR:subtract (90%, mt, law); scale·multiply·FR:multiply (40%, mt, law); cancel·subtract·DO:subtract (10%, mt, law); scale·multiply·DP:multiply (10%, mt, law) | cancel: 1/3 − 1/31 = 0.301075269 |
+| 11 | `aptel` | sequences.series-summation | fam/b16.ts | hidden | cancel·subtract·FR:subtract (65%, mt, law); scale·multiply·FR:multiply (40%, mt, law); cancel·subtract·FR:subtract:whole (25%, mt, law); cancel·subtract·DO:subtract (10%, mt, law); scale·multiply·DP:multiply (10%, mt, law) | cancel: 1/3 − 1/31 = 0.301075269 |
 | 11 | `areccentric` | coordinate.conics | fam/b18.ts | hidden | e·divide·DP:divide (15%, mtw, law) | e: 15 ÷ 4 = 3.75 |
-| 11 | `asaddp` | probability.events | fam/b19.ts | hidden | add·add·FR:add (35%, mtw, law2); add·subtract·FR:subtract (35%, mtw, law2); only·subtract·FR:subtract (20%, mtw, law); add·add·DO:add (15%, t, law2); rearrange·add·FR:add (15%, mtw, law2); +5 more | add: 15/17 + 2/17 = 1 |
+| 11 | `asaddp` | probability.events | fam/b19.ts | hidden | add·add·FL:add (20%, mtw, law2); add·add·DO:add (15%, t, law2); add·add·FR:add (15%, mtw, law2); add·subtract·FL:subtract (15%, mtw, law2); only·subtract·FL:subtract (15%, mtw, law); +11 more | add: 15/17 + 2/17 = 1 |
 | 11 | `ascmod` | number.complex | fam/b19.ts | hidden | combine·multiply·MM:2 (7%, mtw, law); combine·multiply·MT (7%, mtw, law); combine·multiply·MM:1 (2%, t, law) | combine: 41 × 34 = 1394 |
 | 11 | `aslocus` | coordinate.locus | fam/b19.ts | hidden | square·multiply·MT (54%, mtw, law); divide·divide·DP:divide (35%, mtw, law); divide·divide·MT (30%, mtw, law); divide·divide·FR:divide (16%, mtw, law); divide·divide·LD:1 (5%, mtw, law) | square: 2 × 2 = 4 |
 | 11 | `asperpd` | coordinate.straight-lines | fam/b19.ts | partly-hidden | divide·divide·DP:divide (9%, t, law); divide·divide·FR:divide (4%, t, law) | divide: 1 ÷ 2 = 0.5 |
 | 11 | `aspolm` | number.complex-polar-form | fam/b19.ts | hidden | modulus·multiply·MT (30%, mtw, law); modulus·divide·DP:divide (13%, mtw, law); modulus·divide·FR:divide (13%, mtw, law); modulus·divide·MT (8%, t, law) | modulus: 2 × 4 = 8 |
 | 11 | `atarc` | trigonometry.radians | fam/b20.ts | partly-hidden | arc·multiply·FR:multiply (29%, mtw, law) | arc: 7 × 11/3 = 25.666666667 |
 | 11 | `athalft` | trigonometry.triangle-laws | fam/b20.ts | partly-hidden | formula·multiply·MT (44%, mt, law); formula·multiply·MM:2 (6%, mt, law) | formula: 3 × 3 = 9 |
-| 11 | `atmdmean` | statistics.mean-deviation | fam/b20.ts | partly-hidden | deviations·subtract·FR:subtract (50%, mtw, law); deviations·subtract·DO:subtract (25%, t, law) | deviations: 25.666666667 − 4 = 21.666666667 |
+| 11 | `atmdmean` | statistics.mean-deviation | fam/b20.ts | partly-hidden | deviations·subtract·FR:subtract:whole (50%, mtw, law); deviations·subtract·DO:subtract (25%, t, law) | deviations: 25.666666667 − 4 = 21.666666667 |
 | 11 | `atprinc` | trigonometry.equations | fam/b20.ts | hidden | answer·divide·FR:divide (29%, tw, law); answer·divide·DP:divide (16%, tw, law); answer·multiply·DP:multiply (4%, tw, law); answer·multiply·FR:multiply (4%, t, law) | answer: 0.833333333 ÷ 0.166666667 = 5 |
 | 11 | `aobinind` | algebra.binomial | fam/b15.ts | hidden | r·divide·MT (80%, mt, law); general·multiply·MT (60%, t, law) | r: 8 ÷ 2 = 4 |
 | 11 | `aosetop` | algebra.sets | fam/b15.ts | hidden | A·multiply·MT (92%, tw, law); B·multiply·MT (66%, tw, law) | A: 2 × 4 = 8 |
@@ -1116,7 +1118,7 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 12 | `aqsym` | matrices.transpose-symmetry | fam/b17.ts | hidden | halve·divide·DP:divide (80%, mtw, law); halve·divide·IM:divide:1 (80%, mtw, law); halve·divide·MT (60%, mtw, law); combine·multiply·MT (50%, mtw, law); combine·subtract·IA:add:-- (40%, mtw, law); +6 more | halve: 1 ÷ 2 = 0.5 |
 | 12 | `aqtann` | calculus.applications | fam/b17.ts | hidden | point·multiply·IM:multiply:2 (4%, mt, law) | point: (−1) × (−2) = 2 |
 | 12 | `archain` | calculus.partial-derivatives | fam/b18.ts | partly-hidden | chain·multiply·IM:multiply:1 (29%, mt, law); chain·multiply·MT (29%, t, law) | chain: 2 × (−2) = (−4) |
-| 12 | `arlinapp` | calculus.linear-approximation | fam/b18.ts | hidden | estimate·add·FR:add (40%, mtw, law2); estimate·add·IA:add:-+ (40%, mtw, law2); estimate·multiply·FR:multiply (40%, mtw, law2); estimate·multiply·IM:multiply:1 (40%, mtw, law2); estimate·subtract·IA:add:+- (40%, mtw, law); +3 more | estimate: 0.357142857 + 7 = 7.357142857 |
+| 12 | `arlinapp` | calculus.linear-approximation | fam/b18.ts | hidden | estimate·add·FR:add:whole (40%, mtw, law2); estimate·add·IA:add:-+ (40%, mtw, law2); estimate·multiply·FR:multiply (40%, mtw, law2); estimate·multiply·IM:multiply:1 (40%, mtw, law2); estimate·subtract·IA:add:+- (40%, mtw, law); +3 more | estimate: 0.357142857 + 7 = 7.357142857 |
 | 12 | `arlinde` | calculus.linear-first-order-de | fam/b18.ts | hidden | integrate·multiply·IM:multiply:1 (40%, mtw, law); constant·subtract·IA:add:-- (16%, mtw, law); constant·subtract·IA:subtract:+- (16%, mtw, law); integrate·divide·IM:divide:1 (16%, mtw, law); constant·subtract·IA:subtract:-- (12%, mtw, law); +5 more | integrate: (−1) × 2 = (−2) |
 | 12 | `arlindx` | calculus.linear-first-order-de | fam/b18.ts | hidden | integrate·multiply·IM:multiply:1 (12%, mt, law); integrate·subtract·IA:add:-- (7%, mt, law); integrate·divide·DP:divide (5%, mt, law); integrate·divide·IM:divide:1 (5%, mt, law); integrate·divide·FR:divide (2%, t, law) | integrate: (−1) × 2 = (−2) |
 | 12 | `armix` | calculus.ode-modelling | fam/b18.ts | hidden | solve·multiply·MM:1 (50%, mt, law); constant·subtract·IA:add:+- (40%, mt, law); model·multiply·MT (40%, mt, law); model·multiply·MM:1 (10%, t, law) | solve: 2 × 100 = 200 |
@@ -1151,7 +1153,7 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 12 | `asangl` | coordinate.space-lines | fam/b19.ts | hidden | cos·multiply·MM:2 (50%, mtw, law); cos·multiply·MM:1 (30%, t, law); cos·multiply·MT (20%, t, law) | cos: 19 × 27 = 513 |
 | 12 | `asbayes` | probability.bayes | fam/b19.ts | partly-hidden | total·multiply·MT (36%, mtw, law); bayes·add·MA:add:carry (9%, t, law) | total: 6 × 7 = 42 |
 | 12 | `asbinmv` | probability.binomial-distribution | fam/b19.ts | hidden | n·divide·DP:divide (40%, mtw, law); q·divide·DP:divide (40%, mtw, law); mean·multiply·DP:multiply (30%, mtw, law); variance·multiply·DP:multiply (30%, mtw, law); mean·multiply·FR:multiply (20%, mtw, law); +3 more | n: 6 ÷ 3/4 = 8 |
-| 12 | `asbinom` | probability.binomial-distribution | fam/b19.ts | hidden | combine·subtract·FR:subtract (41%, mtw, law); formula·subtract·DO:subtract (10%, mtw, law); combine·subtract·DO:subtract (5%, mtw, law); formula·subtract·FR:subtract (2%, t, law) | combine: 1 − 0.765625 = 0.234375 |
+| 12 | `asbinom` | probability.binomial-distribution | fam/b19.ts | hidden | combine·subtract·FR:subtract:whole (41%, mtw, law); formula·subtract·DO:subtract (10%, mtw, law); combine·subtract·DO:subtract (5%, mtw, law); formula·subtract·FR:subtract:whole (2%, t, law) | combine: 1 − 0.765625 = 0.234375 |
 | 12 | `asplang` | coordinate.space-planes | fam/b19.ts | hidden | value·divide·DP:divide (2%, t, law) | value: 1 ÷ 2 = 0.5 |
 | 12 | `astotp` | probability.bayes | fam/b19.ts | hidden | bag#·multiply·FR:multiply (100%, mtw, law); bayes·divide·FR:divide (100%, mtw, law); total·add·FR:add (100%, mtw, law); bag#·multiply·DP:multiply (20%, t, law) | bag1: 1/6 × 1/2 = 0.083333333 |
 | 12 | `atindt` | probability.independent-events | fam/b20.ts | hidden | compare·multiply·MM:1 (80%, tw, law); compare·multiply·MT (60%, tw, law); compare·multiply·MM:2 (20%, t, law) | compare: 16 × 3 = 48 |

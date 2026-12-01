@@ -26,10 +26,10 @@ plain positive sums and small facts are not counted.
 
 | Band | Families | hidden | partly-hidden | exposed | no-arithmetic | signed hidden |
 | --- | --: | --: | --: | --: | --: | --: |
-| Classes 6–10 | 419 | 8 | 24 | 227 | 160 | 9 |
+| Classes 6–10 | 419 | 8 | 25 | 226 | 160 | 9 |
 | Classes 1–5 | 358 | 32 | 26 | 124 | 176 | 11 |
 | Classes 11–12 | 342 | 109 | 22 | 40 | 171 | 97 |
-| All | 1119 | 149 | 72 | 391 | 507 | 117 |
+| All | 1119 | 149 | 73 | 390 | 507 | 117 |
 
 ## Work list
 
@@ -46,6 +46,7 @@ product and sum as its own step, keep the method's own step after them.
 | 7 | `ajrline` | number.rational-numbers | fam/b10.ts | partly-hidden | ± | yes | mark, op-move-right | op-move-right: add((−32), 5) → -27 — hides 8 + (−3) = 5 |
 | 7 | `ahrhy` | sequences.virahanka-numbers | fam/b08.ts | hidden |  | yes | len# | len4: add(4, 3, 2) → 5 — hides 15 ÷ 3 = 5 |
 | 7 | `ahtile` | geometry.tessellations | fam/b08.ts | partly-hidden |  | yes | rest | rest: subtract(360, 300) → 60 — hides 3 × 120 = 360 |
+| 7 | `ajsi` | number.profit-loss | fam/b10.ts | partly-hidden |  | yes | amount | amount: add(1500, 120) → 1620 — hides 6000 ÷ 4 = 1500 |
 | 7 | `pct` | number.percentage | families.ts | partly-hidden |  | yes | lots | lots: divide(20, 10) → 2 — hides 240 ÷ 24 = 10 |
 | 8 | `ajbase` | number.number-bases | fam/b10.ts | hidden | ± | yes | div#, read | div2: divide(7, 2, 1) → 3 — hides 1 − (−2) = 3 |
 | 8 | `ajfspl` | algebra.factorisation | fam/b10.ts | partly-hidden | ± | yes | op-pair | op-pair: find-pair((−90), (−9)) → [6,-15] — hides 3 × (−2) = (−6) |

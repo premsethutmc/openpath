@@ -272,10 +272,10 @@ describe("the pipeline, link by link", () => {
     expect(problemOf(share.question!)!.steps.find((x) => x.id === "over")).toMatchObject({ op: "divide", inputs: [pieces, bottom] });
     // 5 + 2.9166…: adding a number that does not end is fraction addition; asked as a plain "a/b + c/d = ?"
     const add = stagesOf(q, "q1-add", specOf("add", 5, 35 / 12), 10);
-    expect(add).toMatchObject({ level: 3, filedUnder: FR_ADD, productionKey: "FR:add", keyAgrees: true });
-    const fa = plain(add.question!);
-    expect(graph.evidenceTarget(question(add.question!).competency)).toBe(FR_ADD);
-    expect([fa.form, fa.op, fa.fraction]).toEqual(["= ?", "+", true]);
+    // same-operation@1: 5 + 35/12 is a whole number with a fraction (no common denominator to find), its own key. No question of
+    // the skill is that operation, so it stops at level 1, instead of being "assessed" by 1/5 + 3/8 as before
+    expect(add).toMatchObject({ level: 1, filedUnder: FR_ADD, productionKey: "FR:add:whole", keyAgrees: true, assessable: false, stops: "no askable fraction-add question on FR:add:whole" });
+    expect(add.question).toBeNull();
     // 40 × 0.25: a whole number times a decimal is decimal multiplication; asked as a plain product with a decimal in it
     expect(step(q, "q1-pos")).toMatchObject({ inputs: [40, 0.25], value: 10, uses: DEC_PROD });
     const pos = stagesOf(q, "q1-pos", specOf("multiply", 40, 0.25), 10);

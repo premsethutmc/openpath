@@ -1038,7 +1038,7 @@
     "gen:disc:1,-20:mc"
    ],
    "explanations": [
-    "negative-square (prerequisite): b² was taken as negative for a negative b; a square is never negative.",
+    "negative-square (prerequisite): b × b was taken as negative for a negative b; a negative number times a negative number is positive, so b² is never negative.",
     "minus-c-sign (prerequisite): The sign of −4ac was lost when c is negative: − 4 × (a negative number) adds.",
     "forgot-four (procedural): The discriminant was taken as b² − c; it is b² − 4ac."
    ],
@@ -1046,7 +1046,7 @@
     "idea": "The discriminant b² − 4ac of ax² + bx + c = 0 decides how many real solutions there are: positive, two; zero, one; negative, none.",
     "method": "Work out b², then 4ac with each sign kept, then subtract, and read the sign of the result."
    },
-   "fingerprint": "50cbfc70",
+   "fingerprint": "c698d930",
    "validation": {
     "family": "disc",
     "deterministic": {
@@ -1485,7 +1485,7 @@
     "idea": "Per cent means out of a hundred: a percentage of an amount is that many parts out of every hundred equal parts of it.",
     "method": "Find ten per cent (divide by ten) or five per cent (divide by twenty), then take as many lots of it as the percentage needs."
    },
-   "fingerprint": "2622ad33",
+   "fingerprint": "a8f4edcb",
    "validation": {
     "family": "pct",
     "deterministic": {
@@ -36083,7 +36083,7 @@
      }
     ]
    },
-   "fingerprint": "6bdad981",
+   "fingerprint": "e480fb47",
    "validation": {
     "family": "ajsi",
     "deterministic": {

@@ -13867,7 +13867,7 @@
    "kind": "help",
    "competency": "MATH.number.profit-loss",
    "title": "Simple interest, amount, rate or time",
-   "hash": "022374e1",
+   "hash": "4985b11c",
    "source": "rule",
    "from": "steps",
    "classes": [

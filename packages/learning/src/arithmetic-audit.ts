@@ -50,6 +50,7 @@ export const SKILL = {
   DO: "MATH.number.decimal-operations",
   DP: "MATH.number.decimal-product",
   FA: "MATH.number.fraction-add",
+  FL: "MATH.number.fraction-add-like",
   FM: "MATH.number.fraction-multiply",
 } as const;
 export type Op = "multiply" | "divide" | "add" | "subtract";
@@ -97,7 +98,12 @@ export function specOf(op: Op, a: number, b: number, asFractions = false): Spec 
   const identity = op === "multiply" ? a === 1 || b === 1 || a === 0 || b === 0 : op === "divide" ? b === 1 || a === 0 || a === b : a === 0 || b === 0;
   if (identity) return { cls: "basic", skill: null, key: null };
   if (![a, b].every(isInt)) {
-    if (asFractions || ![a, b].every(terminates)) return { cls: "fraction", skill: mul ? SKILL.FM : SKILL.FA, key: `FR:${op}` };
+    if (asFractions || ![a, b].every(terminates)) {
+      // same-operation@1 (step-check.ts): like denominators are their own skill; a whole number with a fraction its own key
+      const den = (x: number) => { for (let d = 1; d <= 1000; d++) if (Math.abs(x * d - Math.round(x * d)) < 1e-9) return d; return 0; };
+      if (!mul && !isInt(a) && !isInt(b) && den(a) > 1 && den(a) === den(b)) return { cls: "fraction", skill: SKILL.FL, key: `FL:${op}` };
+      return { cls: "fraction", skill: mul ? SKILL.FM : SKILL.FA, key: !mul && (isInt(a) || isInt(b)) ? `FR:${op}:whole` : `FR:${op}` };
+    }
     return { cls: "decimal", skill: mul ? SKILL.DP : SKILL.DO, key: `${mul ? "DP" : "DO"}:${op}` };
   }
   if (op === "multiply") return a <= 12 && b <= 12 ? { cls: "fact", skill: SKILL.MT, key: `MT:${Math.min(a, b)}x${Math.max(a, b)}` } : { cls: "multi-digit", skill: SKILL.MM, key: `MM:${Math.min(digits(a), digits(b)) === 1 ? 1 : 2}` };

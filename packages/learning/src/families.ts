@@ -604,7 +604,9 @@ const F: Def[] = [
       return [
         { id: "forgot-four", kind: "procedural", competency: "MATH.algebra.quadratic-discriminant", says: "The discriminant was taken as b² − c; it is b² − 4ac.", predict: count(p * p - q) },
         { id: "minus-c-sign", kind: "prerequisite", competency: "MATH.number.integer-add", says: "The sign of −4ac was lost when c is negative: − 4 × (a negative number) adds.", predict: q < 0 ? count(p * p + 4 * q) : null },
-        { id: "negative-square", kind: "prerequisite", competency: EXP, says: "b² was taken as negative for a negative b; a square is never negative.", predict: p < 0 ? count(-(p * p) - 4 * q) : null },
+        // arithmetic-check@1: the slip is in b × b, the step tagged integer multiplication since b² became a product of its own;
+        // filed under exponents it was taught with powers of positive numbers (11², 5⁴), which cannot repair it
+        { id: "negative-square", kind: "prerequisite", competency: "MATH.number.integer-multiply", says: "b × b was taken as negative for a negative b; a negative number times a negative number is positive, so b² is never negative.", predict: p < 0 ? count(-(p * p) - 4 * q) : null },
       ].filter((x) => x.predict !== null && x.predict !== right) as Bug[];
     },
     variants: (p) => pairs(p, [[-6, 6], [-9, 9]], ([pp, qq]) => pp !== 0 && qq !== 0),
@@ -884,9 +886,12 @@ const F: Def[] = [
       // hidden-arithmetic@2: the unit (10% or 5%) is not the divisor (100 ÷ unit = 10 or 20); each step is one operation of
       // two numbers, tagged as the arithmetic it is (operationTagged sets fact, multi-digit or long division by its numbers)
       const unit = p % 10 === 0 ? 10 : 5, divisor = 100 / unit, per = n / divisor, lots = p / unit;
-      const steps: Step[] = [{ id: "one", op: "divide", competency: MT, inputs: [n, divisor], value: per }];
+      // ÷ 10 is place value (arithmetic-check@1: tagged as a table fact or long division, recovery asked 1815 ÷ 33 about 400 ÷ 10),
+      // so a step by 10 is filed under powers of ten; ÷ 5 and ÷ 20 are the arithmetic they are
+      const by = (d: number) => (d === 10 ? "MATH.number.multiply-divide-powers-of-ten" : MT);
+      const steps: Step[] = [{ id: "one", op: "divide", competency: by(divisor), inputs: [n, divisor], value: per }];
       // one lot is the answer itself (10% or 5% asked for): nothing to count or scale
-      if (lots !== 1) steps.push({ id: "lots", op: "divide", competency: MT, inputs: [p, unit], value: lots }, { id: "scale", op: "multiply", competency: MT, inputs: [lots, per], value: lots * per });
+      if (lots !== 1) steps.push({ id: "lots", op: "divide", competency: by(unit), inputs: [p, unit], value: lots }, { id: "scale", op: "multiply", competency: MT, inputs: [lots, per], value: lots * per });
       return { steps, answer: lots * per };
     },
     // counting: share n into 100 equal parts by repeated subtraction of whole hundredths… done on 100·n so it stays

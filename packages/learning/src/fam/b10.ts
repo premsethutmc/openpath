@@ -1122,11 +1122,15 @@ export const B10: Def[] = [
       const P = 500 * k;
       const I = (P * r * t) / 100;
       const year = (P * r) / 100;
-      const steps: Step[] = [{ id: "year", op: "multiply", competency: PCT, inputs: [P, r], value: year }];
+      // arithmetic-check@1: one year's interest is P × r, then ÷ 100 (the step declared P × r = P × r ÷ 100); the rate and the
+      // principal show SI × 100 and P × T (or R × T) as steps of their own. P × r records the multi-digit product it uses;
+      // × 100 and ÷ 100 are place value (the percent), not long multiplication or long division, so they record nothing
+      const steps: Step[] = [{ id: "p-times-r", op: "multiply", competency: PCT, uses: "MATH.number.multi-multiplication", inputs: [P, r], value: P * r }, { id: "year", op: "divide", competency: PCT, inputs: [P * r, 100], value: year }];
+      const hundred: Step = { id: "hundred", op: "multiply", competency: PCT, inputs: [I, 100], value: I * 100 };
       if (m === 0) return { steps: [...steps, { id: "years", op: "multiply", competency: PL, inputs: [year, t], value: I }], answer: I };
       if (m === 1) return { steps: [...steps, { id: "years", op: "multiply", competency: PL, inputs: [year, t], value: I }, { id: "amount", op: "add", competency: PL, inputs: [P, I], value: P + I }], answer: P + I };
-      if (m === 2) return { steps: [{ id: "rate", op: "divide", competency: PL, inputs: [I * 100, P * t], value: r }], answer: r };
-      if (m === 4) return { steps: [{ id: "principal", op: "divide", competency: PL, inputs: [I * 100, r * t], value: P }], answer: P };
+      if (m === 2) return { steps: [hundred, { id: "p-times-t", op: "multiply", competency: PL, inputs: [P, t], value: P * t }, { id: "rate", op: "divide", competency: PL, inputs: [I * 100, P * t], value: r }], answer: r };
+      if (m === 4) return { steps: [hundred, { id: "r-times-t", op: "multiply", competency: PL, inputs: [r, t], value: r * t }, { id: "principal", op: "divide", competency: PL, inputs: [I * 100, r * t], value: P }], answer: P };
       return { steps: [...steps, { id: "time", op: "divide", competency: PL, inputs: [I, year], value: t }], answer: t };
     },
     // independent: add one year's interest at a time and check the totals
@@ -1180,10 +1184,10 @@ export const B10: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "year": ["Simple interest is the same every year: the rate percent of the principal."], "years": ["The same interest is added each year, so we multiply by the number of years."], "amount": ["The amount is what you get back: the principal plus the interest."], "rate": ["Simple interest = principal × rate × time ÷ 100, so the rate is the interest × 100 divided by principal × time."], "time": ["The interest is the same each year, so dividing the total by one year's interest counts the years."], "principal": ["Simple interest = principal × rate × time ÷ 100, so the principal is the interest × 100 divided by rate × time."] };
+      const w: Record<string, string[]> = { "p-times-r": ["The rate percent of the principal: first the principal times the rate."], "year": ["Simple interest is the same every year: the rate percent of the principal, so the product is divided by 100."], "hundred": ["The rate is out of 100, so the interest is multiplied by 100."], "p-times-t": ["The interest grows with the principal and with the years, so they are multiplied."], "r-times-t": ["The interest grows with the rate and with the years, so they are multiplied."], "years": ["The same interest is added each year, so we multiply by the number of years."], "amount": ["The amount is what you get back: the principal plus the interest."], "rate": ["Simple interest = principal × rate × time ÷ 100, so the rate is the interest × 100 divided by principal × time."], "time": ["The interest is the same each year, so dividing the total by one year's interest counts the years."], "principal": ["Simple interest = principal × rate × time ÷ 100, so the principal is the interest × 100 divided by rate × time."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "year" ? `One year's interest: ${s.inputs[1]}% of ₹${s.inputs[0]} = ₹${s.value}` : s.id === "years" ? `For ${s.inputs[1]} ${s.inputs[1] === 1 ? "year" : "years"}: ₹${s.inputs[0]} × ${s.inputs[1]} = ₹${s.value}` : s.id === "amount" ? `Amount = ₹${s.inputs[0]} + ₹${s.inputs[1]} = ₹${s.value}` : s.id === "rate" ? `R = ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}%` : s.id === "principal" ? `P = ${s.inputs[0]} ÷ ${s.inputs[1]} = ₹${s.value}` : `T = ₹${s.inputs[0]} ÷ ₹${s.inputs[1]} = ${s.value} ${s.value === 1 ? "year" : "years"}`),
+    explain: (s) => (s.id === "p-times-r" ? `₹${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "year" ? `One year's interest: ${s.inputs[0]} ÷ 100 = ₹${s.value}` : s.id === "hundred" ? `₹${s.inputs[0]} × 100 = ${s.value}` : s.id === "p-times-t" ? `₹${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "r-times-t" ? `${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "years" ? `For ${s.inputs[1]} ${s.inputs[1] === 1 ? "year" : "years"}: ₹${s.inputs[0]} × ${s.inputs[1]} = ₹${s.value}` : s.id === "amount" ? `Amount = ₹${s.inputs[0]} + ₹${s.inputs[1]} = ₹${s.value}` : s.id === "rate" ? `R = ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}%` : s.id === "principal" ? `P = ${s.inputs[0]} ÷ ${s.inputs[1]} = ₹${s.value}` : `T = ₹${s.inputs[0]} ÷ ₹${s.inputs[1]} = ${s.value} ${s.value === 1 ? "year" : "years"}`),
     domain: [[1, 40], [2, 15], [1, 6], [0, 4]],
     cap: 500,
     difficulty: ([, , , m]) => (m === 0 ? 1 : m === 1 ? 2 : 3),

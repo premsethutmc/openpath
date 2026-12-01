@@ -26,7 +26,7 @@ import { LabRun, type Row } from "./lab/drive.ts";
 import { Kid, workOut, type Arith, type KidSlip, type Worker } from "./lab/kid.ts";
 
 const N = "MATH.number.";
-const IM = `${N}integer-multiply`, IA = `${N}integer-add`, DP = `${N}decimal-product`, FA = `${N}fraction-add`;
+const IM = `${N}integer-multiply`, IA = `${N}integer-add`, DP = `${N}decimal-product`, FA = `${N}fraction-add`, FL = `${N}fraction-add-like`;
 const MAT = "MATH.algebra.matrices", QD = "MATH.algebra.quadratic-discriminant", GM = "MATH.statistics.grouped-mean";
 const SLIP: Record<string, KidSlip> = {
   // 4 × (−20) = 80: the minus is dropped when exactly one of the two numbers is negative
@@ -37,8 +37,9 @@ const SLIP: Record<string, KidSlip> = {
   negPlusPos: { id: "negPlusPos", skill: IA, faulty: (op, a, b) => (op === "add" && a < 0 && b > 0 ? -(Math.abs(a) + b) : null) },
   // 7 ÷ 2 = 3: the part left over is dropped
   halfOdd: { id: "halfOdd", skill: DP, faulty: (op, a, b) => (op === "divide" && a > 0 && b > 0 && !Number.isInteger(a / b) ? Math.floor(a / b) : null) },
-  // 539/6 + 385/6 = 924/12: the tops are added and the bottoms are added
-  topsBottoms: { id: "topsBottoms", skill: FA, faulty: (op, a, b) => { if (op !== "add" || (whole(a) && whole(b))) return null; const [x, y] = [frac(a), frac(b)]; return (x[0] + y[0]) / (x[1] + y[1]); } },
+  // 539/6 + 385/6 = 924/12: the tops are added and the bottoms are added. same-operation@1: adding fractions with the same
+  // bottom is its own (Class 4) skill, so that is the lesson that repairs it
+  topsBottoms: { id: "topsBottoms", skill: FL, faulty: (op, a, b) => { if (op !== "add" || (whole(a) && whole(b))) return null; const [x, y] = [frac(a), frac(b)]; return (x[0] + y[0]) / (x[1] + y[1]); } },
 };
 const whole = (x: number) => Math.abs(x - Math.round(x)) < 1e-9;
 /** a value as the fraction in lowest terms a learner would have written it as: 89.8333… is 539/6 */
@@ -296,31 +297,33 @@ describe("fraction-dependent geometry", () => {
   describe("combined solids: adding the two fractional volumes", () => {
     const C = "gen:amcombv:0,1,2,5";
     const g = drive(SLIP.topsBottoms, C);
-    test("the addition is a step on two numbers, filed under fraction addition, and a skill the problem uses", () => {
+    test("the addition is a step on two numbers, filed under adding like fractions, and a skill the problem uses", () => {
       const total = problemOf(C)!.steps.find((s) => s.id === "total")! as { op: string; inputs: number[]; value: number; uses?: string };
-      expect([total.op, total.value, total.uses]).toEqual(["add", 154, FA]);
+      // same-operation@1: two sixths (same bottom) are added: like fractions, not fraction addition with a common denominator
+      expect([total.op, total.value, total.uses]).toEqual(["add", 154, FL]);
       expect(total.inputs.map(written)).toEqual(["539/6", "385/6"]);
-      expect(questionSupports(C, g.run.state().records).find((s) => s.id === FA)?.type).toBe("uses");
+      expect(questionSupports(C, g.run.state().records).find((s) => s.id === FL)?.type).toBe("uses");
     });
-    test("wrong on its own working; fraction addition is asked alone and is wrong twice", () => {
+    test("wrong on its own working; like fractions are asked alone and are wrong twice", () => {
       expect([g.rows[0].qid, g.rows[0].response, g.rows[0].right, g.rows[0].fired]).toEqual([C, "77", false, ["topsBottoms"]]);
       const lesson = g.rows.findIndex((r) => r.prompt.startsWith("LESSON"));
-      const checks = g.rows.slice(0, lesson).filter((r) => r.qid && target(r.qid) === FA);
-      // 1/5 + 3/8 = 8/40 + 15/40 = 23/40 (tops and bottoms: 4/13); 1/4 + 1/7 = 7/28 + 4/28 = 11/28 (tops and bottoms: 2/11)
-      expect(checks.map((r) => [r.qid, r.response, r.right, r.fired])).toEqual([["gen:faddu:1,5,3,8", "4/13", false, ["topsBottoms"]], ["gen:faddu:1,4,1,7", "2/11", false, ["topsBottoms"]]]);
+      const checks = g.rows.slice(0, lesson).filter((r) => r.qid && target(r.qid) === FL);
+      // 3/8 + 2/8 = 5/8; the kid reads 2/8 as 1/4 and adds tops and bottoms: 4/12 = 1/3. 7/10 − 4/10 = 3/10 (no slip on −).
+      // Which equals 2/5 + 1/5? 3/5; tops and bottoms: 3/10, option B
+      expect(checks.map((r) => [r.qid, r.response, r.right])).toEqual([["fa-d1", "1/3", false], ["fa-d2", "3/10", true], ["fa-p1", "B", false]]);
       expect(checks.every(independent)).toBe(true);
     });
-    test("the limit that remains: the questions asked are of the skill, not of the problem's own operation", () => {
-      // the problem adds two fractions with the SAME bottom (539/6 + 385/6); both questions asked have different bottoms. No
-      // fraction question shows one operation as a step yet, so there is no exact-operation key to ask on.
-      expect(question("gen:faddu:1,5,3,8").prompt).toBe("1/5 + 3/8 = ? (A fraction is fine.)");
-      expect(specOf("add", 539 / 6, 385 / 6).key).toBe("FR:add");
+    test("same-operation@1: the questions asked are the problem's own operation (fractions with the same bottom)", () => {
+      // until this change both questions asked had different bottoms (1/5 + 3/8, 1/4 + 1/7): another operation
+      expect(question("fa-d1").prompt).toBe("3/8 + 2/8 = ?");
+      expect(question("fa-p1").prompt.startsWith("Which equals 2/5 + 1/5?")).toBe(true);
+      expect(specOf("add", 539 / 6, 385 / 6).key).toBe("FL:add");
     });
-    test("teaching scope: fraction addition only; return right and alone; solved after help", () => {
-      expect(lessons(g.rows)).toEqual([FA]);
+    test("teaching scope: like fractions only; return right and alone; solved after help", () => {
+      expect(lessons(g.rows)).toEqual([FL]);
       const lesson = g.rows.findIndex((r) => r.prompt.startsWith("LESSON"));
-      // after the lesson: 2/3 + 3/4 = 8/12 + 9/12 = 17/12; 6/8 + 8/9 = 54/72 + 64/72 = 59/36; 2/3 + 3/6 = 4/6 + 3/6 = 7/6
-      expect(g.rows.slice(lesson + 1, lesson + 4).map((r) => [r.phase, r.qid, r.response, r.right])).toEqual([["guided", "gen:faddu:2,3,3,4", "17/12", true], ["check", "gen:faddu:6,8,8,9", "59/36", true], ["verify", "gen:faddu:2,3,3,6", "7/6", true]]);
+      // after the lesson: 2/6 + 3/6 = 5/6 (with help), 4/9 + 3/9 = 7/9 (alone)
+      expect(g.rows.slice(lesson + 1, lesson + 3).map((r) => [r.phase, r.qid, r.response, r.right])).toEqual([["guided", "fa-g1", "5/6", true], ["check", "fa-c1", "7/9", true]]);
       const back = g.rows.findIndex((r) => r.phase === "return");
       expect([g.rows[back].qid, g.rows[back].response, g.rows[back].right, g.rows[back].activity, g.rows[back].hints]).toEqual([C, "154", true, "original", 0]);
       // then a capsule, r = 21, length 14: 22/7 × 441 × 14 = 19404 and 4/3 × 22/7 × 9261 = 38808; 19404 + 38808 = 58212

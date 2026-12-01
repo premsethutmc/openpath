@@ -19,20 +19,30 @@ import baseline from "../../../content/learning/arithmetic-check-baseline.v1.jso
 import { FAMILIES } from "../../../packages/learning/src/families";
 import { operationTagged } from "../../../packages/learning/src/step-check";
 import type { Def, Step } from "../../../packages/learning/src/family-kit";
-import { auditAll, auditDef, auditFamily, baselineOf, compare, defectKeys, figureNumbers, judge, placedGrade, readNumbers, VERSION, type Baseline, type Cls, type FamilyReport, type RecoveryView, type Sample } from "../../../packages/learning/src/arithmetic-check";
+import { auditAll, auditDef, auditFamily, baselineOf, compare, defectKeys, figureNumbers, judge, placedGrade, probeOf, readCalculation, readNumbers, recoveryOf, sameOperation, shapeOf, VERSION, type Baseline, type Cls, type FamilyReport, type Probe, type RecoveryView, type Sample } from "../../../packages/learning/src/arithmetic-check";
+import { problemOf } from "../../../packages/learning/src/families";
+import { opKey } from "../../../packages/learning/src/step-check";
 
 const IA = "MATH.number.integer-add", IM = "MATH.number.integer-multiply", MT = "MATH.number.multiplication-tables", MMUL = "MATH.number.multi-multiplication", LDIV = "MATH.number.long-division";
 const OWN = "MATH.test.own-skill";
-/** A literal picture of recovery: where each arithmetic skill starts, and which exact-step questions exist. */
+/** What a literal recovery asks about each step (by step id): the question it would pick, written out. */
+const ASKS: Record<string, string> = {
+  fact: "7 × 8 = ?",
+  signed: "35 − (−11) = ?",
+  named: "(−13) × 7 = ?",
+  // asked about a product of two negatives, a question with ONE negative: matching the skill is not the same operation
+  wrongsign: "(−13) × 7 = ?",
+};
+/** A literal picture of recovery: where each arithmetic skill starts, and what the step check asks (no content read). */
 const VIEW: RecoveryView = {
   target: (c) => c,
   assessable: (s) => s !== LDIV,
-  startGrade: (s) => ({ [IA]: 6, [IM]: 7, [MT]: 3, [MMUL]: 4, [LDIV]: 4 })[s] ?? null,
-  keyQuestion: (_s, key) => (key === "MT:7x8" || key === "IA:subtract:+-" || key === "IM:multiply:1" ? `q(${key})` : null),
+  startGrade: (s) => ({ [IA]: 6, [IM]: 7, [MT]: 3, [MMUL]: 4, [LDIV]: 4, "MATH.number.decimal-product": 5, "MATH.number.decimal-operations": 5, "MATH.number.fraction-add": 5, "MATH.number.fraction-add-like": 4, "MATH.number.multi-digit-add-subtract": 3 })[s] ?? null,
+  probe: (_qid, step): Probe => (ASKS[step] ? { status: "asked", question: `q-${step}`, prompt: ASKS[step] } : { status: "no-probe", key: null }),
 };
 type S = Sample["steps"][number];
 const st = (id: string, op: string, inputs: (number | string)[], value: unknown, competency = OWN, uses?: string): S => ({ id, op, competency, inputs, value: value as never, ...(uses ? { uses } : {}) });
-const q = (params: number[], prompt: string, steps: S[], answer: unknown, more: Partial<Sample> = {}): Sample => ({ params, prompt, steps, answer: answer as never, grade: 8, ...more });
+const q = (params: number[], prompt: string, steps: S[], answer: unknown, more: Partial<Sample> = {}): Sample => ({ qid: `zz:${params.join(",")}`, params, prompt, steps, answer: answer as never, grade: 8, ...more });
 const DEF = { id: "zzfix", competency: OWN } as Pick<Def, "id" | "competency" | "needs">;
 const run = (qs: Sample[], def = DEF, failed = 0) => judge(def, qs, VIEW, failed);
 const rows = (r: FamilyReport, ...cls: Cls[]) => r.branches.flatMap((b) => b.rows.filter((x) => !cls.length || cls.includes(x.cls)));
@@ -129,7 +139,8 @@ test("D09 zero, one and rationals are numbers: 5 + (−5) = 0, (−4) + 5 = 1, 0
   assert.deepEqual(brief(one), ["confirmed-hidden move: (−4) + 5 = 1"]);
   assert.equal(rows(one)[0].tag, IA);
   const rational = run([[0.3, 0.2, 0.06], [0.5, 0.4, 0.2], [1.5, 0.2, 0.3]].map(([a, b, v]) => q([a, b], `A strip is ${a} m by ${b} m.`, [st("area", "evaluate", [], v)], v)));
-  assert.deepEqual(brief(rational), ["hidden-unsupported area: 0.3 × 0.2 = 0.06"]);
+  // a decimal product is a step recovery can check (exact-ops@1), so hiding it is confirmed hidden arithmetic
+  assert.deepEqual(brief(rational), ["confirmed-hidden area: 0.3 × 0.2 = 0.06"]);
   // a 0 or 1 the question does not write (the coefficient of x², "+ 0") is not a number from nowhere
   const implied = run([[4], [6], [9]].map(([a]) => q([a], `Solve x² − ${a * a} = 0.`, [st("coefficients", "note", [1, 0, -a * a], "a = 1, b = 0")], "")));
   assert.deepEqual(brief(implied), []);
@@ -162,7 +173,8 @@ test("D12 a branch is judged on its own questions: a rare branch is not outvoted
   const rare = [[-3, 9], [-4, 7], [-6, 5]].map(([a, b]) => q([a, b], `Find ${a} lots of ${b}.`, [st("signs", "note", ["one negative"], "negative"), st("entry", "evaluate", [], `${a * b}`)], a * b));
   const r = run([...plain, ...rare]);
   assert.equal(r.branches.length, 2);
-  assert.deepEqual(r.branches.map((b) => [b.n, b.rows.map((x) => x.cls)]), [[12, ["checkable"]], [3, ["confirmed-hidden"]]]);
+  // (the plain branch has one row per operation: facts, and 13 × 3 by one digit)
+  assert.deepEqual(r.branches.map((b) => [b.n, [...new Set(b.rows.map((x) => x.cls))]]), [[12, ["checkable"]], [3, ["confirmed-hidden"]]]);
   assert.equal(r.verdict, "partly-hidden");
 });
 
@@ -178,6 +190,140 @@ test("D13 unknown is not clean: no samples, a failed candidate, or no branch wit
   assert.equal(two.verdict, "unknown");
   assert.deepEqual(two.hiddenSteps, []);
   assert.equal(two.branches[0].sufficient, false);
+});
+
+// =========================================================================================== found / recovery / evidence, apart
+test("T1 a thin branch is never clean: three clean questions and a branch of two is unknown, and it is a recorded defect", () => {
+  const clean = [[6, 7], [8, 9], [4, 12]].map(([a, b]) => q([a, b], `Find ${a} lots of ${b}.`, [st("product", "multiply", [a, b], a * b, MT)], a * b));
+  assert.equal(run(clean).verdict, "exposed");
+  assert.equal(run(clean).evidence, "sufficient");
+  // two more questions of another kind (a second step): nothing in them is wrong, and there are too few to say so
+  const thin = [[3, 5], [2, 9]].map(([a, b]) => q([a, b], `Find ${a} lots of ${b}, then double it.`, [st("product", "multiply", [a, b], a * b, MT), st("double", "multiply", [a * b, 2], a * b * 2, MMUL)], a * b * 2));
+  const r = run([...clean, ...thin]);
+  assert.deepEqual(r.branches.map((b) => [b.n, b.sufficient]), [[3, true], [2, false]]);
+  assert.equal(r.verdict, "unknown");
+  assert.equal(r.evidence, "insufficient");
+  assert.equal(r.note, "1 branch has fewer than 3 questions");
+  assert.ok(defectKeys(r).includes("unknown"));
+  // the rows of the thin branch say so themselves
+  assert.deepEqual([...new Set(r.branches[1].rows.map((x) => x.evidence))], ["thin"]);
+  // and something confirmed elsewhere is still reported: thin coverage hides nothing
+  const hidden = [[-3, 9], [-4, 7], [-6, 5]].map(([a, b]) => q([a, b], `Multiply the row [${a}] by ${b}.`, [st("row", "evaluate", [], `[${a * b}]`)], ""));
+  assert.equal(run([...hidden, ...thin]).verdict, "partly-hidden");
+});
+
+test("T2 found, recovery and evidence are three answers: a declared step can be asked about the wrong operation", () => {
+  const r = run([[-6, -4], [-5, -7], [-8, -3]].map(([a, b]) => q([a, b], `Use ${a} and ${b}.`, [st("wrongsign", "multiply", [a, b], a * b, IM)], "")));
+  const x = rows(r)[0];
+  assert.deepEqual([x.found, x.cls, x.recovery.status, x.evidence], ["declared", "checkable", "other-operation", "sufficient"]);
+  assert.equal(x.recovery.why, "step: signed multiply 2 negative; asked: signed multiply 1 negative");
+  // the verdict is about arithmetic found (exposed), the defect list about recovery: neither hides the other
+  assert.equal(r.verdict, "exposed");
+  assert.deepEqual(defectKeys(r), [`recovery other-operation wrongsign ${IM} signed multiply 2 negative; asked: signed multiply 1 negative`]);
+});
+
+test("T3 the same-operation reader, on written calculations", () => {
+  const shape = (p: string) => { const c = readCalculation(p)!; return shapeOf(c.op, c.a, c.b); };
+  assert.equal(shape("−13 × (−9) = ?"), "signed multiply 2 negative");
+  assert.equal(shape("Work out 7.7 + 5.82."), "decimal add different places");
+  assert.equal(shape("3/8 + 2/8 = ?"), "fraction add like denominators");
+  assert.equal(shape("1/5 + 3/8 = ? (A fraction is fine.)"), "fraction add unlike denominators");
+  assert.equal(shape("1 5/8 + 2 2/7 = ? Write the answer as a mixed number."), "fraction add unlike denominators");
+  assert.equal(shape("Use long division to work out 330 ÷ 55."), "whole divide by more digits");
+  assert.equal(shape("Work out 19 × 18 using the nearest ten."), "whole multiply by more digits");
+  assert.equal(shape("497 + 308 = ?"), "whole add regrouping");
+  assert.equal(readCalculation("In a quiz, every right answer scores +2. What is the total?"), null);
+  // 21 ÷ 7 asked as 3 × 7: the same fact the other way round, reported as such
+  assert.equal(sameOperation({ op: "divide", a: 21, b: 7, skill: MT }, "3 × 7 = ?").verdict, "inverse");
+  assert.equal(sameOperation({ op: "divide", a: 21, b: 7, skill: MT }, "4 × 7 = ?").verdict, "other");
+});
+
+const DEC = "MATH.number.decimal-operations", FRA = "MATH.number.fraction-add", FRL = "MATH.number.fraction-add-like";
+test("T4 a tagged decimal sum: recovery asks a decimal sum of the same kind (actual selection, read from its prompt)", () => {
+  // literal: 2.75 + 0.5 (two places and one place)
+  const step = { id: "s", cls: "checkable" as Cls, op: "add", a: 2.75, b: 0.5, skill: DEC };
+  const asked = (prompt: string): RecoveryView => ({ ...VIEW, probe: () => ({ status: "asked", question: "q", prompt }) });
+  assert.equal(recoveryOf(step, "zz", asked("Work out 7.7 + 5.82.")).status, "verified");
+  assert.equal(recoveryOf(step, "zz", asked("4.2 + 1.3 = ?")).status, "other-operation"); // same places: no lining up to do
+  assert.equal(recoveryOf(step, "zz", asked("3 + 4 = ?")).status, "other-operation");
+  assert.equal(recoveryOf(step, "zz", asked("A shop sells pens at ₹7.50 each.")).status, "unverified");
+  // real: a combined-solid question adds 803.84 + 1507.2 (= 2311.04, worked by hand) and the step records decimal addition
+  const qid = "gen:amcombs:1,2,2,0,15";
+  const s = problemOf(qid)!.steps.find((x) => x.id === "x-sum")!;
+  assert.deepEqual([s.op, s.inputs, s.value, s.uses], ["add", [803.84, 1507.2], 2311.04, DEC]);
+  // the production step check, for a Class 10 learner who has just got it wrong, asks:
+  const p = probeOf(qid, "x-sum", DEC);
+  assert.equal(p.status, "asked");
+  const c = readCalculation(p.prompt!)!;
+  assert.deepEqual([c.op, c.a.kind, c.b.kind], ["add", "decimal", "decimal"]);
+  assert.equal(sameOperation({ op: "add", a: 803.84, b: 1507.2, skill: DEC }, p.prompt!).verdict, "same");
+});
+
+test("T5 a fraction probe must be the same operation: like denominators are asked with like denominators", () => {
+  const step = { id: "s", cls: "checkable" as Cls, op: "add", a: 5 / 22, b: 5 / 22, skill: FRL };
+  const asked = (prompt: string): RecoveryView => ({ ...VIEW, probe: () => ({ status: "asked", question: "q", prompt }) });
+  assert.equal(recoveryOf(step, "zz", asked("3/8 + 2/8 = ?")).status, "verified");
+  // what the step check asked before same-operation@1: a common denominator to find, which 5/22 + 5/22 does not need
+  assert.equal(recoveryOf(step, "zz", asked("1/5 + 3/8 = ? (A fraction is fine.)")).status, "other-operation");
+  // real: P(either) = 5/22 + 5/22 is filed under adding like fractions, keyed FL:add, and asked as such
+  const qid = "gen:avdraw:6,6,2";
+  const s = problemOf(qid)!.steps.find((x) => x.id === "either")!;
+  assert.deepEqual([s.op, s.uses], ["add", FRL]);
+  assert.equal(opKey({ ...s, competency: FRL }), "FL:add");
+  const p = probeOf(qid, "either", FRL);
+  assert.equal(p.status, "asked");
+  assert.equal(sameOperation({ op: "add", a: 5 / 22, b: 5 / 22, skill: FRL }, p.prompt!).verdict, "same");
+  // a whole number with a fraction (77 + 539/3) is its own key, and no question asks it: nothing is asked rather than
+  // 1/5 + 3/8 (recovery reports it as no probe, a recorded gap)
+  const w = problemOf("gen:amcombv:2,1,2,2")!.steps.find((x) => x.id === "total")!;
+  assert.deepEqual([w.inputs[0], Math.round((w.inputs[1] as number) * 3), w.uses], [77, 539, FRA]);
+  assert.equal(opKey({ ...w, competency: FRA }), "FR:add:whole");
+  assert.equal(probeOf("gen:amcombv:2,1,2,2", "total", FRA).status, "no-probe");
+});
+
+test("T6 negative control ajrcq: comparing two negative fractions is clean, and its signed product is asked as one", () => {
+  // the fraction at the end of a sentence ("−5/4.") was read as −5 by this check, which made −20/16 look like (−5) ÷ 4
+  assert.deepEqual(readNumbers("Compare −9/4 and −5/4. Which statement is true?", "p").filter((n) => n.kind === "quantity").map((n) => n.v), [-2.25, -1.25]);
+  const r = auditFamily("ajrcq");
+  assert.deepEqual(rows(r).filter((x) => x.found !== "declared").map((x) => `${x.cls} ${x.step}: ${x.operation}`), []);
+  assert.deepEqual(r.contradictions, []);
+  assert.deepEqual([r.verdict, r.evidence], ["exposed", "sufficient"]);
+  assert.deepEqual(rows(r, "checkable").map((x) => [x.step, x.recovery.status]), [["op-top-#", "verified"]]);
+});
+
+const PCT = "MATH.number.percentage", PL = "MATH.commercial.profit-loss";
+test("T7 ajsi: the division by 100 that the step left out is found, and the corrected steps are right", () => {
+  // the steps as they were: one year's interest declared as P × r with the value P × r ÷ 100; P × T and SI × 100 not steps
+  const was: Def = { ...FAMILIES.get("ajsi")!, solve: ([k, r, t, m]) => {
+    const P = 500 * k, I = (P * r * t) / 100, year = (P * r) / 100;
+    const steps: Step[] = [{ id: "year", op: "multiply", competency: PCT, inputs: [P, r], value: year }];
+    if (m === 2) return { steps: [{ id: "rate", op: "divide", competency: PL, inputs: [I * 100, P * t], value: r }], answer: r };
+    return { steps: [...steps, { id: "years", op: "multiply", competency: PL, inputs: [year, t], value: I }], answer: I };
+  } };
+  const old = auditDef(was, [[3, 4, 2, 0], [5, 2, 3, 0], [2, 6, 4, 0], [3, 4, 2, 2], [5, 2, 3, 2], [2, 6, 4, 2]], VIEW, () => 7);
+  // ₹1,500 at 4%: 1500 × 4 = 6000, declared 60 (hand-worked)
+  assert.deepEqual(rows(old, "invalid-declared").map((x) => [x.step, x.expected, x.declared]).slice(0, 1), [["year", 6000, 60]]);
+  assert.ok(rows(old, "confirmed-hidden").some((x) => x.step === "rate"));
+  // the corrected steps, hand-worked for ₹1,500 at 4% for 2 years: SI 120, amount 1620, rate 4, time 2, principal 1500
+  const want: Record<number, [string, string, number[], number][]> = {
+    0: [["p-times-r", "multiply", [1500, 4], 6000], ["year", "divide", [6000, 100], 60], ["years", "multiply", [60, 2], 120]],
+    1: [["p-times-r", "multiply", [1500, 4], 6000], ["year", "divide", [6000, 100], 60], ["years", "multiply", [60, 2], 120], ["amount", "add", [1500, 120], 1620]],
+    2: [["hundred", "multiply", [120, 100], 12000], ["p-times-t", "multiply", [1500, 2], 3000], ["rate", "divide", [12000, 3000], 4]],
+    3: [["p-times-r", "multiply", [1500, 4], 6000], ["year", "divide", [6000, 100], 60], ["time", "divide", [120, 60], 2]],
+    4: [["hundred", "multiply", [120, 100], 12000], ["r-times-t", "multiply", [4, 2], 8], ["principal", "divide", [12000, 8], 1500]],
+  };
+  const answers = [120, 1620, 4, 2, 1500];
+  for (let m = 0; m <= 4; m++) {
+    const s = FAMILIES.get("ajsi")!.solve([3, 4, 2, m]);
+    assert.deepEqual(s.steps.map((x) => [x.id, x.op, x.inputs, x.value]), want[m], `form ${m}`);
+    assert.equal(s.answer, answers[m]);
+    for (const x of s.steps) assert.equal(arith(x.op, x.inputs[0] as number, x.inputs[1] as number), x.value, `${m} ${x.id}`);
+  }
+  // × 100 and ÷ 100 are place value: they record no long multiplication or division
+  assert.deepEqual(FAMILIES.get("ajsi")!.solve([3, 4, 2, 2]).steps.map((x) => x.uses ?? null), [null, null, null]);
+  assert.equal(FAMILIES.get("ajsi")!.solve([3, 4, 2, 0]).steps[0].uses, MMUL);
+  const now = auditFamily("ajsi");
+  assert.deepEqual(rows(now, "invalid-declared", "confirmed-hidden", "reversed-dependency").map((x) => x.step), []);
 });
 
 test("D14 declared needs are checked against the arithmetic the questions do, both ways", () => {
@@ -206,7 +352,9 @@ test("D15 placement and exposure: valid, tagged and reachable are three differen
   const at = (grade: number) => run([[6, 9], [4, 7], [8, 5]].map(([a, b]) => q([a, b], `Use ${a} and ${b}.`, steps(a, b), "", { grade })));
   const cls = (r: FamilyReport) => Object.fromEntries(rows(r).map((x) => [x.step, x.cls]));
   assert.deepEqual(cls(at(8)), { fact: "checkable", big: "checkable", signed: "checkable", plain: "exposed-untagged", named: "checkable", sum: "exposed-no-check", long: "tagged-unreachable", three: "exposed-not-binary" });
-  assert.deepEqual(Object.fromEntries(rows(at(8), "checkable").map((x) => [x.step, x.diagnostic])), { fact: "exact-step MT:7x8 (q(MT:7x8))", big: "whole-skill", signed: "exact-step IA:subtract:+- (q(IA:subtract:+-))", named: "exact-step IM:multiply:1 (q(IM:multiply:1))" });
+  // recovery, apart from exposure: what was asked, and whether its own prompt is the same operation
+  assert.deepEqual(Object.fromEntries(rows(at(8), "checkable").map((x) => [x.step, x.recovery.status])), { fact: "verified", big: "no-probe", signed: "verified", named: "verified" });
+  assert.deepEqual(Object.fromEntries(rows(at(8)).filter((x) => x.cls !== "checkable").map((x) => [x.step, x.recovery.status])), { plain: "no-skill", sum: "no-skill", long: "unreachable", three: "no-skill" });
   // the same steps in a question placed in Class 5: integer arithmetic (Classes 6 and 7) is not reachable there
   assert.deepEqual(cls(at(5)), { fact: "checkable", big: "checkable", signed: "tagged-unreachable", plain: "exposed-untagged", named: "tagged-unreachable", sum: "exposed-no-check", long: "tagged-unreachable", three: "exposed-not-binary" });
   assert.equal(rows(at(5), "tagged-unreachable").find((x) => x.step === "signed")!.note, `${IA} starts in class 6; the question is placed in class 5`);
@@ -219,15 +367,17 @@ test("D15 placement and exposure: valid, tagged and reachable are three differen
 // =========================================================================================== generator fixtures
 /** A step as a person writes it: id, operation, the two numbers, the result, the arithmetic skill recovery is told. */
 type Line = [id: string, op: string, inputs: number[], value: number, skill: string];
+const P10 = "MATH.number.multiply-divide-powers-of-ten";
 const EXP = "MATH.number.exponents", ROOT = "MATH.number.square-roots", DISC = "MATH.algebra.quadratic-discriminant";
 const FIXTURES: Record<string, { params: number[]; answer: number; steps: Line[] }[]> = {
   pct: [
     // 35% of 80: 5% is 80 ÷ 20 = 4; 35% is 35 ÷ 5 = 7 lots; 7 × 4 = 28
     { params: [35, 80], answer: 28, steps: [["one", "divide", [80, 20], 4, LDIV], ["lots", "divide", [35, 5], 7, MT], ["scale", "multiply", [7, 4], 28, MT]] },
     // 40% of 60: 10% is 60 ÷ 10 = 6; 40 ÷ 10 = 4 lots; 4 × 6 = 24
-    { params: [40, 60], answer: 24, steps: [["one", "divide", [60, 10], 6, MT], ["lots", "divide", [40, 10], 4, MT], ["scale", "multiply", [4, 6], 24, MT]] },
+    // (÷ 10 is place value: filed under powers of ten, not as a table fact or long division)
+    { params: [40, 60], answer: 24, steps: [["one", "divide", [60, 10], 6, P10], ["lots", "divide", [40, 10], 4, P10], ["scale", "multiply", [4, 6], 24, MT]] },
     // 10% of 80 is one lot: 80 ÷ 10 = 8
-    { params: [10, 80], answer: 8, steps: [["one", "divide", [80, 10], 8, MT]] },
+    { params: [10, 80], answer: 8, steps: [["one", "divide", [80, 10], 8, P10]] },
     // 5% of 200 is one lot: 200 ÷ 20 = 10 (a divisor above 12 is long division, not a table fact)
     { params: [5, 200], answer: 10, steps: [["one", "divide", [200, 20], 10, LDIV]] },
     // 65% of 320: 320 ÷ 20 = 16; 65 ÷ 5 = 13; 13 × 16 = 208
@@ -260,6 +410,9 @@ const PARAMS: Record<string, number[][]> = {
   disc: [[5, 6], [-3, -10], [7, 10], [-9, 8], [6, -7], [-11, 10], [8, 12], [-5, -14]],
 };
 
+/** correct steps that recovery would check but that name no arithmetic skill (found by this check, not fixed here):
+ *  cdist adds the two squares (64 + 36, with carrying) as a step of exponents */
+const UNTAGGED: Record<string, string[]> = { cdist: ["squares"], pct: ["one", "lots"] };
 /** for the generators: every arithmetic skill has a module (as in the product); the start classes are VIEW's */
 const SCHOOL: RecoveryView = { ...VIEW, assessable: () => true };
 /** The checks a generator must pass. Each returns what is wrong (nothing: the check passes). */
@@ -291,7 +444,10 @@ const CHECKS = {
    *  one recovery is told about (a suspicion is by definition not a finding, and does not fail a generator) */
   audit(def: Def): string[] {
     const r = auditDef(def, PARAMS[def.id], SCHOOL, () => PLACED[def.id]);
-    const bad = rows(r, "confirmed-hidden", "hidden-unsupported", "invalid-declared", "reversed-dependency", "exposed-untagged", "exposed-not-binary").map((x) => `${def.id} ${x.cls} ${x.step}: ${x.operation}`);
+    const bad = rows(r, "confirmed-hidden", "hidden-unsupported", "invalid-declared", "reversed-dependency", "exposed-not-binary").map((x) => `${def.id} ${x.cls} ${x.step}: ${x.operation}`);
+    // a correct step that names no arithmetic skill is not a generator error, but it is listed here by hand, so a new one fails
+    const untagged = [...new Set(rows(r, "exposed-untagged").map((x) => x.step))];
+    if (JSON.stringify(untagged) !== JSON.stringify(UNTAGGED[def.id] ?? [])) bad.push(`${def.id}: steps naming no arithmetic skill ${JSON.stringify(untagged)}`);
     return [...bad, ...(r.verdict === "exposed" ? [] : [`${def.id}: verdict ${r.verdict}`])];
   },
   /** its questions are placed in the class written above, and every arithmetic skill its steps name is reachable there */
@@ -421,11 +577,13 @@ test("ratchet: no family has a defect the baseline does not record, and the base
   assert.deepEqual(baselineOf(rs).counts, BASE.counts);
 });
 
-test("ratchet: pct, cdist and disc have no recorded defect and none today", { timeout: 600_000 }, () => {
-  for (const id of ["pct", "cdist", "disc"]) {
-    assert.equal(BASE.families[id], undefined, `${id} is in the baseline`);
-    assert.deepEqual(defectKeys(all().find((r) => r.id === id)!), []);
-  }
+test("ratchet: pct, cdist and disc have no arithmetic defect; their recovery gaps are exactly these", { timeout: 600_000 }, () => {
+  const arithmetic = (id: string) => defectKeys(all().find((r) => r.id === id)!).filter((k) => !k.startsWith("recovery "));
+  for (const id of ["pct", "cdist", "disc"]) assert.deepEqual(arithmetic(id), [], id);
+  assert.equal(BASE.families.pct, undefined);
+  assert.equal(BASE.families.cdist, undefined);
+  // x² + x + c (b = 1): b × b = 1 × 1, a table fact no question asks on its own
+  assert.deepEqual(BASE.families.disc?.defects, ["recovery no-probe b-times-b MATH.number.multiplication-tables key MT:1x1"]);
 });
 
 test("ratchet: a family already in the baseline cannot get worse and stay inside it", { timeout: 600_000 }, () => {

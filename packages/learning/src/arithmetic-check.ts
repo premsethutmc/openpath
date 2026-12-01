@@ -2,43 +2,83 @@
  * arithmetic-check@1: the independent check of the registered question families (the rules are in arithmetic-check-core.ts).
  * This file only gathers what the core reads: sampled questions with their placement, and what recovery can reach.
  */
-import { keysOf, operationTagged } from "./step-check";
+import { opKey, operationTagged, STEP_KEY_LIMIT, stepCheck } from "./step-check";
 import { candidates, FAMILIES, gradeOfQuestion, problemOf } from "./families";
 import { graph } from "./graph";
-import { moduleFor } from "./content";
-import { stepDeps } from "./intervention";
+import { moduleFor, question } from "./content";
+import { questionSupports, stepDeps } from "./intervention";
+import { boardFor } from "./curricula";
+import { learnerState, make } from "./session";
+import type { LearningRecord } from "./records";
 import { firstClassOf } from "./first-class";
 import type { Def } from "./family-kit";
-import { judge, MIN_BRANCH, fold, type FamilyReport, type RecoveryView, type Sample } from "./arithmetic-check-core";
+import { judge, MIN_BRANCH, fold, type FamilyReport, type Probe, type RecoveryView, type Sample } from "./arithmetic-check-core";
 
 // named, not `export *`: the frontend tests load this file as a CommonJS module, where only named re-exports are seen
-export { VERSION, MIN_BRANCH, FIGURE_OPERANDS, fold, readNumbers, numbersOf, figureNumbers, derive, scan, methodConstants, judge, hides, defectKeys, baselineOf, compare } from "./arithmetic-check-core";
-export type { Kind, Num, Verdict, Cls, Confidence, Sample, RecoveryView, Row, BranchReport, FamilyReport, Derivation, Scan, Baseline } from "./arithmetic-check-core";
+export { VERSION, MIN_BRANCH, FIGURE_OPERANDS, RECOVERABLE, fold, readNumbers, numbersOf, figureNumbers, derive, scan, methodConstants, judge, hides, defectKeys, baselineOf, compare, readCalculation, shapeOf, sameOperation, recoveryOf } from "./arithmetic-check-core";
+export type { Kind, Num, Verdict, Cls, Confidence, Sample, RecoveryView, Row, BranchReport, FamilyReport, Derivation, Scan, Baseline, Probe, Found, RecoveryStatus, RecoveryCheck } from "./arithmetic-check-core";
 /** questions in the first spread of a family's candidates */
 export const SAMPLES = 24;
 /** further candidates tried to bring a thin branch up to MIN_BRANCH questions */
 const TOP_UP = 96;
 
 const target = (c: string) => (graph.byId.has(c) ? graph.evidenceTarget(c) : c);
-const keyIndex = new Map<string, Map<string, string>>();
-let DEPS: ReturnType<typeof stepDeps> | null = null;
-/** What recovery can reach, read from the same places recovery reads (intervention.ts stepDeps, questionSupports). */
+/** A learner of a class (Tamil Nadu, else CBSE) who has answered nothing: the learner recovery is run for. */
+function learnerOf(grade: number) {
+  const id = `check-${grade}`, start = Date.parse("2026-12-01T09:00:00Z");
+  const board = boardFor("tn", grade) ?? boardFor("cbse", grade);
+  const events = board ? [make.enrol({ learnerId: id, sessionId: "s1", at: new Date(start + 60_000).toISOString() }, grade, "2026-27", board) as LearningRecord] : [];
+  return { id, events, now: start + 120_000 };
+}
+const probes = new Map<string, Probe>();
+/**
+ * Actual selection: what the production step check asks about one step of one question, for a learner of the question's
+ * class who has just got the question wrong. Recovery checks a skill only when it is one of the question's supports
+ * (questionSupports); within it the step check takes the question's keys in step order (at most STEP_KEY_LIMIT) and asks on
+ * the first key not yet shown. So the learner answers each question it asks right (from the answer key, recorded as an
+ * independent diagnostic answer) until it asks on this step's key, or asks nothing more. Which question is asked is the step
+ * check's choice; this file only reads it. Whether that question is the same operation is decided in the core, from its prompt.
+ */
+export function probeOf(qid: string, stepId: string, skill: string): Probe {
+  const grade = Math.min(12, Math.max(1, gradeOfQuestion(qid) ?? placedGrade({ id: qid.split(":")[1], competency: question(qid).competency }, qid.split(":")[2].split(",").map(Number)) ?? 8));
+  const L = learnerOf(grade);
+  const r0 = learnerState(L.id, L.events, L.now, { currentSession: "s1" }).records;
+  if (!questionSupports(qid, r0).some((x) => x.type === "uses" && x.id === skill)) return { status: "not-a-support" };
+  const d0 = stepDeps(r0);
+  const step = d0.stepsOf(qid).find((x) => (x as { id?: string }).id === stepId);
+  const key = step ? opKey({ ...step, competency: skill }) : null;
+  const keys = [...new Set(d0.stepsOf(qid).filter((x) => (x.uses ?? target(x.competency)) === skill).map((x) => opKey({ ...x, competency: skill })).filter((x): x is string => !!x))];
+  const at = keys.indexOf(key ?? "");
+  if (!key || at < 0) return { status: "no-probe", key };
+  if (at >= STEP_KEY_LIMIT) return { status: "beyond-limit", key };
+  const ck = `${grade}|${skill}|${keys.slice(0, at + 1).join(",")}`;
+  const hit = probes.get(ck);
+  if (hit) return hit;
+  let now = L.now;
+  const ctx = () => ({ learnerId: L.id, sessionId: "s1", at: new Date((now += 60_000)).toISOString() });
+  const wrong = make.attempt(ctx(), qid, "999999", "original", {}) as LearningRecord;
+  const firstTry = wrong.at;
+  const events = [...L.events, wrong], before: string[] = [];
+  let out: Probe = { status: "no-probe", key };
+  for (let i = 0; i < 3 * STEP_KEY_LIMIT + 2; i++) {
+    const records = learnerState(L.id, events, (now += 60_000), { currentSession: "s1" }).records;
+    const c = stepCheck(qid, skill, records, firstTry, stepDeps(records));
+    if (!c || !("question" in c) || !c.question) break;
+    if (c.key === key) { out = { status: "asked", question: c.question, prompt: question(c.question).prompt, key, before }; break; }
+    const right = make.attempt(ctx(), c.question, String(question(c.question).answer), "diagnostic", {}) as LearningRecord & { assessment?: { answerCorrect?: boolean | null } };
+    before.push(c.question);
+    events.push(right);
+    if (right.assessment?.answerCorrect === false) break;
+  }
+  probes.set(ck, out);
+  return out;
+}
+/** What recovery can reach, read from the places recovery reads (graph, modules) and asks (probeOf). */
 export const RECOVERY: RecoveryView = {
   target,
   assessable: (skill) => !!moduleFor(skill),
   startGrade: (skill) => { try { return graph.get(skill).gradeRange[0]; } catch { return null; } },
-  keyQuestion: (skill, key) => {
-    let ix = keyIndex.get(skill);
-    if (!ix) {
-      ix = new Map();
-      // the step check's own candidate list and key reading (intervention.ts stepDeps): this file chooses no question itself.
-      // The list does not depend on the learner; whether a question may be asked of one learner now is not asked here.
-      const deps = (DEPS ??= stepDeps({ attempts: [], unresolved: [], teaching: [], enrolments: [] } as never));
-      for (const id of deps.candidates(skill)) for (const k of keysOf(id, deps)) if (!ix.has(k)) ix.set(k, id);
-      keyIndex.set(skill, ix);
-    }
-    return ix.get(key) ?? null;
-  },
+  probe: probeOf,
 };
 /** The class a question is placed in: its own (level@1 / number-band@2), else the first class any board teaches its skill
  *  in, else where the graph says the skill starts. */
@@ -57,7 +97,7 @@ export function sampleOf(def: Def, p: number[], grade: number | null): Sample | 
   let caseOf: string | undefined, labels: number[] | undefined;
   try { caseOf = def.teach?.caseOf?.(p); } catch { /* no case */ }
   try { labels = def.band?.(p).labels; } catch { /* no labels */ }
-  return { params: p, prompt: pr.prompt, figure: (pr as { figure?: unknown }).figure, steps: pr.steps, answer, grade, ...(caseOf ? { caseOf } : {}), ...(labels ? { labels } : {}) };
+  return { qid: `gen:${def.id}:${p.join(",")}`, params: p, prompt: pr.prompt, figure: (pr as { figure?: unknown }).figure, steps: pr.steps, answer, grade, ...(caseOf ? { caseOf } : {}), ...(labels ? { labels } : {}) };
 }
 const branchOf = (q: Sample) => `${q.caseOf ?? ""}|${[...new Set(q.steps.map((s) => `${fold(s.id)}:${s.op}`))].join(" ")}`;
 /** A fixed spread of a family's candidates (the same every run), then more candidates for any branch still short of

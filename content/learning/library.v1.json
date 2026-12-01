@@ -13309,7 +13309,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Use multiplication facts. If a step is slow, practise that skill first."
+        "Each step builds on another skill: Multiply and divide by 10, 100 and 1000; Use multiplication facts. If a step is slow, practise that skill first."
        ]
       }
      ],
@@ -45250,7 +45250,8 @@
      ],
      "math": [
       "₹500 is lent for 1 year at 7% simple interest per year. What is the amount (principal + interest) at the end, in rupees?",
-      "One year's interest: 7% of ₹500 = ₹35",
+      "₹500 × 7 = 3500",
+      "One year's interest: 3500 ÷ 100 = ₹35",
       "For 1 year: ₹35 × 1 = ₹35",
       "Amount = ₹500 + ₹35 = ₹535"
      ],
