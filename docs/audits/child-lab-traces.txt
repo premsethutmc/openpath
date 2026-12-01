@@ -246,23 +246,24 @@ learning: assumed: no lesson repairs anything
 ✓ harness: the run ended by the engine's own stop, not by running out of steps
   1 d0 recovery                           attempt      gen:disc:-12,-20 → 0 ✗ [staged] «How many different real solutions does x² − 12x − 20 = 0 have? (0, 1 o» {exponents=not_started}
   2 d0 recovery                           investigate  gen:disc:-2,-1 → 1 ✗ [staged] «How many different real solutions does x² − 2x − 1 = 0 have? (0, 1 or » {exponents=not_started}
-  3 d0 recovery→number.exponents          chapter        «LESSON count_factors» {exponents=exposure}
-  4 d0 recovery→number.exponents          guided       gen:pow:11,2 → 22 ✗ [computed: powAsMul] «11² = ?» {exponents=exposure}
-  5 d0 recovery→number.exponents          check        gen:pow:5,4 → 20 ✗ [computed: powAsMul] «5⁴ = ?» {exponents=exposure}
-  6 d0 recovery→number.exponents          chapter        «LESSON build_up» {exponents=exposure}
-  7 d0 recovery→number.exponents          guided       gen:pow:4,4 → 16 ✗ [computed: powAsMul] «4⁴ = ?» {exponents=exposure}
-  8 d0 recovery→number.exponents          check        gen:pow:5,5:mc → B ✗ [computed: powAsMul] «5⁵ = ? Choose one.» {exponents=exposure}
-  9 d0 recovery→number.exponents          chapter        «LESSON facts_first» {exponents=exposure}
- 10 d0 recovery→number.exponents          guided       gen:pow:5,2 → 10 ✗ [computed: powAsMul] «5² = ?» {exponents=exposure}
- 11 d0 recovery→number.exponents          check        gen:pow:4,3 → 12 ✗ [computed: powAsMul] «4³ = ?» {exponents=exposure}
- 12 d0 recovery→number.exponents          guided/together gen:ajneg:6,5,3 → 5/36 ✗ [computed: powAsMul] «Find the value of 6⁵ × 6⁻³. (A fraction is fine.)» {exponents=exposure}
- 13 d0 recovery→number.exponents          check        gen:pow:4,2:mc → C ✗ [computed: powAsMul] «4² = ? Choose one.» {exponents=exposure}
- 14 d0 recovery→number.exponents          guided/together gen:avzero:2,2,4,2 → 2 ✓ [computed] «Find the value of 2⁰ + 4⁰.» {exponents=guided}
- 15 d0 recovery→number.exponents          check        gen:pow:9,4 → 36 ✗ [computed: powAsMul] «9⁴ = ?» {exponents=guided}
- 16 d0 recovery→number.multiplication-tables explore      mt-d1 → 56 ✓ [computed] «7 × 8 = ?» {exponents=guided}
- 17 d0 recovery→number.multiplication-tables explore      mt-d2 → 42 ✓ [computed] «6 × 7 = ?» {exponents=guided}
- 18 d0 recovery                           return       gen:disc:-12,-20 → 0 ✗ [staged] «How many different real solutions does x² − 12x − 20 = 0 have? (0, 1 o» {exponents=guided}
- 19 d0 recovery                           escalate       «Use integer exponent laws: different explanations have not clicked yet, and the problem is still not coming ou» {exponents=guided}
+  3 d0 recovery→number.integer-multiply   verify       gen:ajimul:-13,-9 → 117 ✓ [computed] «−13 × (−9) = ?» {exponents=not_started}
+  4 d0 recovery→number.integer-multiply   verify       gen:ajimul:-13,7 → -91 ✓ [computed] «−13 × 7 = ?» {exponents=not_started}
+  5 d0 recovery→number.exponents          explore      gen:pow:7,2 → 14 ✗ [computed: powAsMul] «7² = ?» {exponents=exposure}
+  6 d0 recovery→number.exponents          explore      gen:pow:10,2 → 20 ✗ [computed: powAsMul] «10² = ?» {exponents=exposure}
+  7 d0 recovery→number.multiplication-tables explore      mt-d1 → 56 ✓ [computed] «7 × 8 = ?» {exponents=exposure}
+  8 d0 recovery→number.multiplication-tables explore      mt-d2 → 42 ✓ [computed] «6 × 7 = ?» {exponents=exposure}
+  9 d0 recovery→number.exponents          chapter        «LESSON count_factors» {exponents=exposure}
+ 10 d0 recovery→number.exponents          guided       gen:pow:11,2 → 22 ✗ [computed: powAsMul] «11² = ?» {exponents=exposure}
+ 11 d0 recovery→number.exponents          check        gen:pow:5,4 → 20 ✗ [computed: powAsMul] «5⁴ = ?» {exponents=exposure}
+ 12 d0 recovery→number.exponents          explore/investigate:gen:pow:5,4 gen:pow:2,3 → 6 ✗ [computed: powAsMul] «2³ = ?» {exponents=exposure}
+ 13 d0 recovery→number.exponents          chapter        «LESSON build_up» {exponents=exposure}
+ 14 d0 recovery→number.exponents          guided       gen:pow:4,4 → 16 ✗ [computed: powAsMul] «4⁴ = ?» {exponents=exposure}
+ 15 d0 recovery→number.exponents          check        gen:pow:5,5:mc → B ✗ [computed: powAsMul] «5⁵ = ? Choose one.» {exponents=exposure}
+ 16 d0 recovery→number.exponents          chapter        «LESSON facts_first» {exponents=exposure}
+ 17 d0 recovery→number.exponents          guided       gen:pow:5,2 → 10 ✗ [computed: powAsMul] «5² = ?» {exponents=exposure}
+ 18 d0 recovery→number.exponents          check        gen:pow:4,3 → 12 ✗ [computed: powAsMul] «4³ = ?» {exponents=exposure}
+ 19 d0 recovery                           return       gen:disc:-12,-20 → 0 ✗ [staged] «How many different real solutions does x² − 12x − 20 = 0 have? (0, 1 o» {exponents=exposure}
+ 20 d0 recovery                           escalate       «Use integer exponent laws: different explanations have not clicked yet, and the problem is still not coming ou» {exponents=exposure}
     end: terminal (escalate)
 --- found by checking supports:
   1 d0 recovery                           attempt      gen:disc:-12,-20 → 1 ✗ [staged] «How many different real solutions does x² − 12x − 20 = 0 have? (0, 1 o» {exponents=not_started}

@@ -195,11 +195,12 @@ describe("combined solids: each part and the final sum are steps (fam/b13)", () 
     expect(s["x-cone-m2"]).toEqual([77, 5, 385, MMUL]);
     expect(op(q, "total")).toBe("add");
     expect(near(s["total"], [539 / 6, 385 / 6, 154])).toBe(true);
-    expect(s["total"][3]).toBe(FR_ADD);
+    // same-operation@1: two sixths, the same bottom: adding like fractions (fraction-add-like), not a common denominator to find
+    expect(s["total"][3]).toBe("MATH.number.fraction-add-like");
     // the learner still reads fractions, not 89.8333…
     expect(says(q, "total")).toBe("Total volume: 539/6 + 385/6 = 154");
     explained(q);
-    expect(questionSupports(q, records(10)).find((x) => x.id === FR_ADD)?.type).toBe("uses");
+    expect(questionSupports(q, records(10)).find((x) => x.id === "MATH.number.fraction-add-like")?.type).toBe("uses");
   }, 60_000);
   test("amcombv: a part that ends in a decimal is divided out; a capsule's ends are a step of their own", () => {
     const q = "gen:amcombv:3,3,20,2";
