@@ -134,7 +134,7 @@
     {
       "competency": "MATH.calculus.integration-methods",
       "strategy": "limits_table",
-      "contentHash": "26772c7e750d34262f2fb67bd702753937d59a06f4a7a8873ea356a4633a2ec0",
+      "contentHash": "0e5f2f9d9ddae80dfbf11a40c451c592d029b11e1e1bf0495525b62f8ead17a1",
       "methods": [
         "quadratic-substitution",
         "change-integral-limits",

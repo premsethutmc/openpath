@@ -1028,7 +1028,7 @@ export const B04: Def[] = [
       // step-model@1: each jump is the larger round number − where we are (empty jumps are left out), then the jumps are added
       const jumps: [string, string, number, number][] = [["to-ten", PV, up10, n], ["to-hundred", "MATH.number.hundreds", up100, up10], ["to-thousand", TH, 1000, up100]];
       const steps: Step[] = jumps.filter(([, , b, a]) => b > a).map(([id, competency, b, a]) => ({ id, op: "subtract", competency, inputs: [b, a], value: b - a }));
-      if (steps.length > 1) steps.push({ id: "jumps", op: "add", competency: TH, inputs: steps.map((x) => x.value), value: 1000 - n });
+      if (steps.length > 1) steps.push({ id: "jumps", op: "add", competency: TH, inputs: steps.map((x) => Number(x.value)), value: 1000 - n });
       return { steps, answer: 1000 - n };
     },
     // independent: count on from n to 1000 one at a time

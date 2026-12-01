@@ -46,7 +46,8 @@
      "math": [
       "What is the units digit of 19⁵⁸?",
       "Units digits of the powers of 9 repeat: 9, 1, …",
-      "58 ÷ 2 leaves the place 2 in the cycle",
+      "58 ÷ 2 leaves remainder 0",
+      "A remainder of 0 means the last place of the cycle: place 2",
       "The digit in place 2 is 1"
      ],
      "role": "worked-example",
@@ -1032,7 +1033,11 @@
       "Raise the power and divide: F(x) = 3x³ ⁄ 3",
       "2³ = 8",
       "0³ = 0",
-      "F(2) − F(0) = 8"
+      "Times the number in front: 3 × 8 = 24",
+      "F at the upper limit: 24 ÷ 3 = 8",
+      "Times the number in front: 3 × 0 = 0",
+      "F at the lower limit: 0 ÷ 3 = 0",
+      "F(upper) − F(lower) = 8 − 0 = 8"
      ],
      "role": "concept",
      "instance": "gen:pint:0,2,3,2"
@@ -1130,7 +1135,11 @@
         "Raise the power and divide: F(x) = 12x² ⁄ 2",
         "1² = 1",
         "0² = 0",
-        "F(1) − F(0) = 6"
+        "Times the number in front: 12 × 1 = 12",
+        "F at the upper limit: 12 ÷ 2 = 6",
+        "Times the number in front: 12 × 0 = 0",
+        "F at the lower limit: 0 ÷ 2 = 0",
+        "F(upper) − F(lower) = 6 − 0 = 6"
        ],
        "role": "worked-example",
        "instance": "gen:pint:0,1,12,1"
@@ -1558,7 +1567,9 @@
         "2x dx = du, so the integral is ∫ u¹ du = u² ⁄ 2",
         "3² = 9",
         "2² = 4",
-        "Between u = 2 and u = 3: 5/2"
+        "The antiderivative at the upper u limit: 9 ÷ 2 = 9/2",
+        "The antiderivative at the lower u limit: 4 ÷ 2 = 2",
+        "Top limit's value take away the bottom's: 9/2 − 2 = 5/2"
        ],
        "role": "worked-example",
        "instance": "gen:subst:0,1,2,1"
@@ -2722,7 +2733,9 @@
      ],
      "math": [
       "Find the area (in cm²) of a sector of a circle of radius 6 cm whose angle at the centre is 0.5 radians.",
-      "A = ½r²θ = ½ × 6² × 0.5 = 9"
+      "The radius squared: r² = 6 × 6 = 36",
+      "r² times the angle: 36 × 1/2 = 18",
+      "A = ½r²θ = 18 ÷ 2 = 9"
      ]
     }
    ],
@@ -8807,7 +8820,8 @@
      "math": [
       "Change 720 paise into rupees. Write the answer in rupees, like 4.50.",
       "720 paise holds 7 groups of 100 paise: ₹7",
-      "20 paise are left over, written after the point"
+      "20 paise are left over, written after the point",
+      "Write 7 rupees and 20 paise as ₹7.20"
      ],
      "widget": {
       "type": "blocks",
@@ -10672,7 +10686,8 @@
      "math": [
       "Find the missing digit: 57□ + 239 = 811. Which digit goes in the box □?",
       "The column to the right needs no regrouping (nothing is carried or exchanged)",
-      "Work the hidden column, using the carry: the missing digit is 2"
+      "This column is too small, so it regroups: 1 becomes 11",
+      "Work the hidden column: 11 − 9 = 2, so the missing digit is 2"
      ],
      "role": "concept",
      "instance": "gen:afmissd:25,2,0,0"
@@ -10703,7 +10718,10 @@
      "math": [
       "16 scouts must cross a river in one small boat. The boat holds at most 2 people, and someone must be in it to row it, so after each trip across someone rows it back. What is the smallest number of crossings needed to get all 16 scouts across?",
       "Each round trip (across and back) leaves 1 more person on the far bank, because one rows the boat back",
-      "Before the last trip, 14 people must be moved by round trips: 14 ÷ 1 rounded up = 14 round trips",
+      "The last trip takes a full boat of 2, so 16 − 2 = 14 people must be moved by round trips before it",
+      "14 people, 1 for each round trip: 14 full round trips",
+      "Nobody is left over after them",
+      "14 round trips of 2 crossings each: 14 × 2 = 28 crossings",
       "28 crossings for the round trips + 1 last trip with a full boat = 29"
      ]
     }
@@ -13796,7 +13814,7 @@
      ],
      "math": [
       "A measuring jar has water up to the 100 ml mark. A metal block of volume 45 cm³ is dropped in and sinks. To which mark",
-      "The water goes from 100 ml to 145 ml: a rise of 45 ml.",
+      "The water rises by the block's 45 cm³: 100 + 45 = 145 ml.",
       "So the answer is 145."
      ],
      "widget": {
@@ -22199,7 +22217,7 @@
      "math": [
       "There are 3 hexagons, as in the table. How many corners do they have in all?",
       "A hexagon has 6 corners.",
-      "3 × 6: 18 in all."
+      "3 shapes with 6 each: 6 × 3 = 18."
      ],
      "widget": {
       "type": "shape",
@@ -22238,7 +22256,7 @@
       "Kavya has 1 cube and 1 square pyramid. How many flat faces do they have in all?",
       "A cube has 6 flat faces.",
       "A square pyramid has 5 flat faces.",
-      "Add for every solid: 11 in all."
+      "Add for every kind of solid: 6 + 5 = 11 in all."
      ],
      "widget": {
       "type": "solid",
@@ -22283,8 +22301,9 @@
      "math": [
       "There are 2 pentagons and 1 triangle. How many corners do they have in all?",
       "A pentagon has 5 corners.",
+      "2 shapes with 5 each: 5 × 2 = 10.",
       "A triangle has 3 corners.",
-      "That makes 13."
+      "Add the two kinds: 10 + 3 = 13 in all."
      ],
      "widget": {
       "type": "shape",
@@ -22330,8 +22349,10 @@
        "math": [
         "There are 2 squares and 3 pentagons, as in the table. How many sides do they have in all?",
         "A square has 4 sides.",
+        "2 shapes with 4 each: 4 × 2 = 8.",
         "A pentagon has 5 sides.",
-        "2 × 4 and 3 × 5: 23 in all."
+        "3 shapes with 5 each: 5 × 3 = 15.",
+        "Add the two kinds: 8 + 15 = 23 in all."
        ],
        "widget": {
         "type": "shape",
@@ -22360,8 +22381,9 @@
        "math": [
         "There are 3 squares and 1 triangle, as in the table. How many corners do they have in all?",
         "A square has 4 corners.",
+        "3 shapes with 4 each: 4 × 3 = 12.",
         "A triangle has 3 corners.",
-        "3 × 4 and 1 × 3: 15 in all."
+        "Add the two kinds: 12 + 3 = 15 in all."
        ],
        "widget": {
         "type": "array",
@@ -22407,7 +22429,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Combine quantities within 20. If a step is slow, practise that skill first.",
+        "Each step builds on another skill: Represent multiplication as equal groups. If a step is slow, practise that skill first.",
         "Then the method is: Put a finger on one corner and go round the shape, counting each side (or corner) once. For several shapes, add the counts for every shape."
        ]
       }
@@ -28289,9 +28311,7 @@
      ],
      "math": [
       "990 + ? = 1000. What number goes in the box?",
-      "990 to 990 is 0",
-      "990 to 1000 is 10",
-      "1000 to 1000 is 0"
+      "990 to 1000 is a jump of 1000 − 990 = 10"
      ],
      "widget": {
       "type": "numberline",
@@ -29555,7 +29575,8 @@
      ],
      "math": [
       "On a 1–100 number grid there are 10 numbers in each row (1 to 10 in the first row, 11 to 20 in the next, and so on). Start at 28. Move 3 rows down. Which number do you land on?",
-      "3 rows down adds 30: 28 → 58",
+      "3 rows down, 10 for each row: 3 × 10 = 30",
+      "Moving down adds 30: 28 → 58",
       "0 to the right adds 0: 58"
      ],
      "widget": {
@@ -29602,7 +29623,9 @@
      ],
      "math": [
       "What is the sum of the 4 consecutive numbers starting at 19 (that is, 19, 20, 21, …)?",
-      "Pair the first and last, the second and second-last …: the sum is 4 × (first + last) ÷ 2 = 82"
+      "First + last: 19 + 22 = 41",
+      "4 numbers, each paired to make 41: 4 × 41 = 164",
+      "Every number was counted twice, so halve it: 164 ÷ 2 = 82"
      ],
      "role": "worked-example",
      "instance": "gen:aecons:0,19,4"
@@ -31982,7 +32005,7 @@
       "In the picture, a big square (flat) is 1 whole, a rod is one tenth and a small cube is one hundredth. The picture shows 3 flats, 8 rods and 7 small cubes. Write the number they show as a decimal.",
       "8 tenths = 0.8",
       "7 hundredths = 0.07",
-      "3 + 0.8 + 0.07 = 3.87"
+      "Put the wholes, tenths and hundredths together: 3 + 0.8 + 0.07 = 3.87"
      ],
      "widget": {
       "type": "grid",
@@ -32188,7 +32211,7 @@
         "In the picture, a big square (flat) is 1 whole, a rod is one tenth and a small cube is one hundredth. The picture shows 1 flat, 4 rods and 8 small cubes. Write the number they show as a decimal.",
         "4 tenths = 0.4",
         "8 hundredths = 0.08",
-        "1 + 0.4 + 0.08 = 1.48"
+        "Put the wholes, tenths and hundredths together: 1 + 0.4 + 0.08 = 1.48"
        ],
        "widget": {
         "type": "grid",
@@ -32220,7 +32243,7 @@
         "In the picture, a big square (flat) is 1 whole, a rod is one tenth and a small cube is one hundredth. The picture shows 1 flat, 4 rods and 9 small cubes. Write the number they show as a decimal.",
         "4 tenths = 0.4",
         "9 hundredths = 0.09",
-        "1 + 0.4 + 0.09 = 1.49"
+        "Put the wholes, tenths and hundredths together: 1 + 0.4 + 0.09 = 1.49"
        ],
        "role": "strategy",
        "instance": "gen:aedec:1,4,9",
@@ -37172,7 +37195,7 @@
      "math": [
       "Write 33/5 as a mixed number (for example 2 1/3).",
       "33 ÷ 5 = 6 whole ones",
-      "33 − 30 = 3 pieces left over"
+      "33 ÷ 5 leaves 3 pieces left over"
      ],
      "widget": {
       "type": "grid",
@@ -38596,10 +38619,14 @@
      ],
      "math": [
       "A sequence has t₁ = 2 and tₙ₊₁ = 2tₙ + 2. Write the first five terms as (t₁, t₂, t₃, t₄, t₅).",
-      "Term 2: 2 × 2 + 2 = 6",
-      "Term 3: 2 × 6 + 2 = 14",
-      "Term 4: 2 × 14 + 2 = 30",
-      "Term 5: 2 × 30 + 2 = 62",
+      "Term 2: first multiply the term before, 2 × 2 = 4",
+      "Term 2: 4 + 2 = 6",
+      "Term 3: first multiply the term before, 2 × 6 = 12",
+      "Term 3: 12 + 2 = 14",
+      "Term 4: first multiply the term before, 2 × 14 = 28",
+      "Term 4: 28 + 2 = 30",
+      "Term 5: first multiply the term before, 2 × 30 = 60",
+      "Term 5: 60 + 2 = 62",
       "The first five terms: (2, 6, 14, 30, 62)"
      ],
      "tip": "2 was added before multiplying by 2. The rule multiplies the term first, then adds.",
@@ -38657,10 +38684,14 @@
        ],
        "math": [
         "A sequence has t₁ = 2 and tₙ₊₁ = 2tₙ + 3. Write the first five terms as (t₁, t₂, t₃, t₄, t₅).",
-        "Term 2: 2 × 2 + 3 = 7",
-        "Term 3: 2 × 7 + 3 = 17",
-        "Term 4: 2 × 17 + 3 = 37",
-        "Term 5: 2 × 37 + 3 = 77",
+        "Term 2: first multiply the term before, 2 × 2 = 4",
+        "Term 2: 4 + 3 = 7",
+        "Term 3: first multiply the term before, 2 × 7 = 14",
+        "Term 3: 14 + 3 = 17",
+        "Term 4: first multiply the term before, 2 × 17 = 34",
+        "Term 4: 34 + 3 = 37",
+        "Term 5: first multiply the term before, 2 × 37 = 74",
+        "Term 5: 74 + 3 = 77",
         "The first five terms: (2, 7, 17, 37, 77)"
        ],
        "role": "worked-example",
@@ -38711,10 +38742,14 @@
        ],
        "math": [
         "A sequence has t₁ = 5 and tₙ₊₁ = 2tₙ + 3. Write the first five terms as (t₁, t₂, t₃, t₄, t₅).",
-        "Term 2: 2 × 5 + 3 = 13",
-        "Term 3: 2 × 13 + 3 = 29",
-        "Term 4: 2 × 29 + 3 = 61",
-        "Term 5: 2 × 61 + 3 = 125",
+        "Term 2: first multiply the term before, 2 × 5 = 10",
+        "Term 2: 10 + 3 = 13",
+        "Term 3: first multiply the term before, 2 × 13 = 26",
+        "Term 3: 26 + 3 = 29",
+        "Term 4: first multiply the term before, 2 × 29 = 58",
+        "Term 4: 58 + 3 = 61",
+        "Term 5: first multiply the term before, 2 × 61 = 122",
+        "Term 5: 122 + 3 = 125",
         "The first five terms: (5, 13, 29, 61, 125)"
        ],
        "role": "strategy",
@@ -40017,7 +40052,7 @@
       "At one point of a floor tiling, one regular pentagon (each corner 108°) and one regular nonagon (each corner 140°) meet, together with one more tile, with no gaps and no overlaps. What angle must the corner of the last tile be, in degrees?",
       "Each corner of a regular 5-sided polygon is 180° − 360° ÷ 5 = 108°",
       "Each corner of a regular 9-sided polygon is 180° − 360° ÷ 9 = 140°",
-      "Corners already there: 1 × 108° + 1 × 140° = 248°",
+      "Corners already there: 108° + 140° = 248°",
       "The gap left: 360° − 248° = 112°"
      ],
      "tip": "The angle of each polygon was taken as 360° ÷ (number of sides), which is its exterior angle. A tile's corner is the interior angle, 180° − 360° ÷ n.",
@@ -40047,7 +40082,7 @@
         "Each corner of a regular 3-sided polygon is 180° − 360° ÷ 3 = 60°",
         "Each corner of a regular 12-sided polygon is 180° − 360° ÷ 12 = 150°",
         "The corners of these tiles together: 3 × 60 = 180",
-        "Corners already there: 3 × 60° + 1 × 150° = 330°",
+        "Corners already there: 180° + 150° = 330°",
         "The gap left: 360° − 330° = 30°"
        ],
        "role": "worked-example",
@@ -40074,7 +40109,7 @@
         "Each corner of a regular 3-sided polygon is 180° − 360° ÷ 3 = 60°",
         "Each corner of a regular 10-sided polygon is 180° − 360° ÷ 10 = 144°",
         "The corners of these tiles together: 3 × 60 = 180",
-        "Corners already there: 3 × 60° + 1 × 144° = 324°",
+        "Corners already there: 180° + 144° = 324°",
         "The gap left: 360° − 324° = 36°"
        ],
        "role": "strategy",
@@ -40101,7 +40136,7 @@
         "At one point of a floor tiling, one regular octagon (each corner 135°) and one regular decagon (each corner 144°) meet, together with one more tile, with no gaps and no overlaps. What angle must the corner of the last tile be, in degrees?",
         "Each corner of a regular 8-sided polygon is 180° − 360° ÷ 8 = 135°",
         "Each corner of a regular 10-sided polygon is 180° − 360° ÷ 10 = 144°",
-        "Corners already there: 1 × 135° + 1 × 144° = 279°",
+        "Corners already there: 135° + 144° = 279°",
         "The gap left: 360° − 279° = 81°"
        ],
        "role": "strategy",
@@ -41694,7 +41729,8 @@
      ],
      "math": [
       "Anu measures a bicycle wheel with a tape: its circumference is 1916 mm and its diameter is 610 mm. Work out circumference ÷ diameter, correct to two decimal places.",
-      "1916 ÷ 610 ≈ 3.14 (rounded)",
+      "Circumference ÷ diameter: 1916 ÷ 610 ≈ 3.14098",
+      "Rounded to 2 decimal places: 3.14",
       "The same ratio comes out for every circle, whatever its size: this constant is π",
       "So for this wheel, circumference ÷ diameter = 3.14, correct to two decimal places"
      ],
@@ -42920,7 +42956,9 @@
       "2/11 × 3/4 = ?",
       "Tops: 2 × 3 = 6",
       "Bottoms: 11 × 4 = 44",
-      "Simplify 6/44 (divide top and bottom by 2): 3/22"
+      "Divide the top by 2: 6 ÷ 2 = 3",
+      "Divide the bottom by 2: 44 ÷ 2 = 22",
+      "In simplest form: 3/22 = 3/22"
      ],
      "tip": "The fractions were added; 'of' and '×' mean multiply.",
      "role": "concept",
@@ -43016,10 +43054,13 @@
        ],
        "math": [
         "1 3/7 × 7/8 = ?",
+        "The 1 wholes in 7ths: 1 × 7 = 7 parts",
         "Mixed number to improper fraction: 7 + 3 = 10 on top",
         "Tops: 10 × 7 = 70",
         "Bottoms: 7 × 8 = 56",
-        "Simplify 70/56 (divide top and bottom by 14): 5/4"
+        "Divide the top by 14: 70 ÷ 14 = 5",
+        "Divide the bottom by 14: 56 ÷ 14 = 4",
+        "In simplest form: 5/4 = 5/4"
        ],
        "role": "worked-example",
        "instance": "gen:aifmul:1,3,7,7,8"
@@ -43044,7 +43085,7 @@
         "1/7 × 8/11 = ?",
         "Tops: 1 × 8 = 8",
         "Bottoms: 7 × 11 = 77",
-        "Simplify 8/77 (divide top and bottom by 1): 8/77"
+        "In simplest form: 8/77 = 8/77"
        ],
        "role": "strategy",
        "instance": "gen:aifmul:0,1,7,8,11"
@@ -45253,7 +45294,8 @@
      ],
      "math": [
       "A shopkeeper buys a table lamp for ₹180 and sells it at a 5% profit. What is the selling price, in rupees?",
-      "5% of ₹180 = ₹9",
+      "For 5% of ₹180, first multiply: 180 × 5 = 900",
+      "Then divide by 100: 900 ÷ 100 = ₹9",
       "₹180 + ₹9 = ₹189"
      ],
      "tip": "The profit was taken away. A profit means selling for more than the cost; a loss means selling for less.",
@@ -45268,7 +45310,8 @@
      ],
      "math": [
       "₹500 is lent for 1 year at 7% simple interest per year. What is the amount (principal + interest) at the end, in rupees?",
-      "One year's interest: 7% of ₹500 = ₹35",
+      "For 7% of ₹500, first multiply: 500 × 7 = 3500",
+      "One year's interest: 3500 ÷ 100 = ₹35",
       "For 1 year: ₹35 × 1 = ₹35",
       "Amount = ₹500 + ₹35 = ₹535"
      ],
@@ -45283,7 +45326,8 @@
      ],
      "math": [
       "A shirt is marked ₹1,550. The shop gives a 30% discount. What is the selling price, in rupees?",
-      "30% of ₹1550 = ₹465",
+      "For 30% of ₹1550, first multiply: 1550 × 30 = 46500",
+      "Then divide by 100: 46500 ÷ 100 = ₹465",
       "₹1550 − ₹465 = ₹1085"
      ],
      "role": "worked-example",
@@ -45312,7 +45356,8 @@
       "A trader buys an old bicycle for ₹280, spends ₹120 on repairs, and sells it for ₹540. What is the profit per cent?",
       "Cost price = price paid + overheads: 280 + 120 = ₹400",
       "540 − 400 = ₹140",
-      "140 ÷ 400 × 100 = 35%"
+      "The profit or loss times 100: 140 × 100 = 14000",
+      "Divide by the cost price: 14000 ÷ 400 = 35%"
      ],
      "role": "worked-example",
      "instance": "gen:avmarked:14,12,35,0"
@@ -45337,8 +45382,9 @@
        ],
        "math": [
         "A shopkeeper sells a table lamp for ₹546 and makes a 30% loss on it. What did the table lamp cost him (the cost price), in rupees?",
-        "The selling price is 70% of the cost price",
-        "Cost price = ₹546 × 100 ÷ 70 = ₹780"
+        "The selling price is 100 − 30 = 70% of the cost price",
+        "Multiply the selling price by 100: 546 × 100 = 54600",
+        "Cost price = 54600 ÷ 70 = ₹780"
        ],
        "role": "worked-example",
        "instance": "gen:ajpl:39,30,1,1"
@@ -45361,7 +45407,8 @@
        ],
        "math": [
         "A shopkeeper buys a table lamp for ₹380 and sells it at a 5% profit. What is the selling price, in rupees?",
-        "5% of ₹380 = ₹19",
+        "For 5% of ₹380, first multiply: 380 × 5 = 1900",
+        "Then divide by 100: 1900 ÷ 100 = ₹19",
         "₹380 + ₹19 = ₹399"
        ],
        "role": "strategy",
@@ -45929,9 +45976,14 @@
      ],
      "math": [
       "Find the difference between the compound interest (compounded yearly) and the simple interest on ₹20,000 for 2 years at 8% per year, in rupees.",
-      "Amount = ₹20000 × (1 + 8/100)^2 = ₹23,328",
+      "Each period the balance becomes 100 + 8 = 108% of itself",
+      "Growth factor for one period: 108 ÷ 100 = 1.08",
+      "After period 1: ₹20,000 × 1.08 = ₹21,600",
+      "Amount at the end: ₹21,600 × 1.08 = ₹23,328",
       "Interest = ₹23,328 − ₹20000 = ₹3,328",
-      "Simple interest = ₹20000 × 8 × 2 ÷ 100 = ₹3,200",
+      "Simple interest: first ₹20000 × 8 = 160000",
+      "One year's simple interest: 160000 ÷ 100 = ₹1,600",
+      "Simple interest for 2 years: ₹1,600 × 2 = ₹3,200",
       "Difference = ₹3,328 − ₹3,200 = ₹128"
      ],
      "role": "worked-example",
@@ -46494,9 +46546,10 @@
      ],
      "math": [
       "The numeral 406 is written in base 8. What is its value in base ten?",
-      "4 × 8² = 256",
-      "0 × 8¹ = 0",
-      "6 × 8⁰ = 6",
+      "Place value 8²: 8 × 8 = 64",
+      "The digit 4 in the 64s place is worth 4 × 64 = 256",
+      "The digit 0 in the 8s place is worth 0 × 8 = 0",
+      "The digit 6 in the 1s place is worth 6 × 1 = 6",
       "Add the place values: 256 + 0 + 6 = 262"
      ],
      "tip": "The digits were read as a base-ten number. In base 8 the places are worth 1, 8, 64, …, not 1, 10, 100.",
@@ -46539,10 +46592,12 @@
        ],
        "math": [
         "The numeral 2121 is written in base 3. What is its value in base ten?",
-        "2 × 3³ = 54",
-        "1 × 3² = 9",
-        "2 × 3¹ = 6",
-        "1 × 3⁰ = 1",
+        "Place value 3²: 3 × 3 = 9",
+        "Place value 3³: 9 × 3 = 27",
+        "The digit 2 in the 27s place is worth 2 × 27 = 54",
+        "The digit 1 in the 9s place is worth 1 × 9 = 9",
+        "The digit 2 in the 3s place is worth 2 × 3 = 6",
+        "The digit 1 in the 1s place is worth 1 × 1 = 1",
         "Add the place values: 54 + 9 + 6 + 1 = 70"
        ],
        "role": "worked-example",
@@ -46566,11 +46621,14 @@
        ],
        "math": [
         "The numeral 20121 is written in base 3. What is its value in base ten?",
-        "2 × 3⁴ = 162",
-        "0 × 3³ = 0",
-        "1 × 3² = 9",
-        "2 × 3¹ = 6",
-        "1 × 3⁰ = 1",
+        "Place value 3²: 3 × 3 = 9",
+        "Place value 3³: 9 × 3 = 27",
+        "Place value 3⁴: 27 × 3 = 81",
+        "The digit 2 in the 81s place is worth 2 × 81 = 162",
+        "The digit 0 in the 27s place is worth 0 × 27 = 0",
+        "The digit 1 in the 9s place is worth 1 × 9 = 9",
+        "The digit 2 in the 3s place is worth 2 × 3 = 6",
+        "The digit 1 in the 1s place is worth 1 × 1 = 1",
         "Add the place values: 162 + 0 + 9 + 6 + 1 = 178"
        ],
        "role": "strategy",
@@ -46678,7 +46736,8 @@
      ],
      "math": [
       "Write 5.84 × 10⁵ as an ordinary number.",
-      "Multiply 5.84 by 10, 5 times: move the point 5 places to the right to get 584000"
+      "10 to the power 5 is 10 × 10 × 10 × 10 × 10 = 100000",
+      "Multiply 5.84 by 100000: move the point 5 places to the right to get 584000"
      ],
      "role": "worked-example",
      "instance": "gen:akscid:584,5"
@@ -47620,7 +47679,9 @@
      "math": [
       "How many numbers from 1 to 140 leave remainder 4 when divided by 5?",
       "The first such number is 4; then every 5th number",
-      "136 ÷ 5, rounded down, plus 1: 28"
+      "From the first one to the end: 140 − 4 = 136",
+      "136 ÷ 5, rounded down: 27 steps",
+      "Plus 1 for the first number: 27 + 1 = 28"
      ],
      "role": "worked-example",
      "instance": "gen:avrem:5,4,14,3"
@@ -47921,7 +47982,7 @@
      ],
      "math": [
       "In this addition, the letters P and Q stand for two different digits: 3P + Q2 = 116. What digit is P?",
-      "Ones column: P + 2 ends in 6, so P = 4"
+      "Ones column: P + 2 = 6, so P = 6 − 2 = 4"
      ],
      "tip": "The ones digit of the answer (6) was copied. P plus 2 must end in 6.",
      "role": "concept",
@@ -47960,7 +48021,8 @@
        ],
        "math": [
         "In this addition, the letters P and Q stand for two different digits: 7P + Q6 = 140. What digit is Q?",
-        "Ones column: P + 6 ends in 0, so P = 4",
+        "P + something ends in 0, which is too small, so the ones made 10",
+        "Ones column: P + 6 = 10, so P = 10 − 6 = 4",
         "4 + 6 = 10: carry 1 ten",
         "Tens: 7 + Q + 1 = 14, so Q = 6"
        ],
@@ -47985,7 +48047,7 @@
        ],
        "math": [
         "In this addition, the letters P and Q stand for two different digits: 7P + Q0 = 104. What digit is P?",
-        "Ones column: P + 0 ends in 4, so P = 4"
+        "Ones column: P + 0 = 4, so P = 4 − 0 = 4"
        ],
        "role": "strategy",
        "instance": "gen:akcrypt:74,30,0"
@@ -49856,7 +49918,8 @@
      "math": [
       "The table in the picture shows pairs (x, y). y is always the same number times x, plus or minus a fixed number. Write the expression in x that gives y (just the expression in x, without \"y =\").",
       "Each time x goes up by 1, y changes by 1",
-      "Go back to x = 0: y = 0",
+      "Going back 1 step to x = 0 changes y by 1 × 1 = 1",
+      "Go back to x = 0: y = 1 − 1 = 0",
       "So y = x"
      ],
      "tip": "The first y in the table was taken as the starting value, but the table starts at x = 1; the starting value is y when x = 0.",
@@ -49926,7 +49989,8 @@
        "math": [
         "The table in the picture shows pairs (x, y). y is always the same number times x, plus or minus a fixed number. Write the expression in x that gives y (just the expression in x, without \"y =\").",
         "Each time x goes up by 1, y changes by −1",
-        "Go back to x = 0: y = 2",
+        "Going back 2 steps to x = 0 changes y by 2 × −1 = −2",
+        "Go back to x = 0: y = 0 − −2 = 2",
         "So y = −x + 2"
        ],
        "role": "worked-example",
@@ -49951,7 +50015,8 @@
        "math": [
         "The table in the picture shows pairs (x, y). y is always the same number times x, plus or minus a fixed number. Write the expression in x that gives y (just the expression in x, without \"y =\").",
         "Each time x goes up by 1, y changes by −4",
-        "Go back to x = 0: y = 9",
+        "Going back 2 steps to x = 0 changes y by 2 × −4 = −8",
+        "Go back to x = 0: y = 1 − −8 = 9",
         "So y = −4x + 9"
        ],
        "widget": {
@@ -50019,7 +50084,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Add and subtract integers. If a step is slow, practise that skill first."
+        "Each step builds on another skill: Add and subtract integers; Use multiplication facts. If a step is slow, practise that skill first."
        ]
       }
      ],
@@ -52067,7 +52132,8 @@
       "Add the three products: 0 + 6 = 6",
       "Add the three products: 6 + (−16) = −10",
       "x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂) = −10",
-      "Area = ½ × |−10| = 5"
+      "Without its sign, −10 becomes 10",
+      "Area = ½ × 10 = 5"
      ],
      "tip": "The ½ in front of the formula was left out.",
      "role": "concept",
@@ -52149,7 +52215,7 @@
         "Add the three products: 3 + 15 = 18",
         "Add the three products: 18 + 2 = 20",
         "x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂) = 20",
-        "Area = ½ × |20| = 10"
+        "Area = ½ × 20 = 10"
        ],
        "role": "worked-example",
        "instance": "gen:altria:-1,-3,3,-1,-1,2"
@@ -52181,7 +52247,7 @@
         "Add the three products: 3 + 2 = 5",
         "Add the three products: 5 + (−3) = 2",
         "x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂) = 2",
-        "Area = ½ × |2| = 1"
+        "Area = ½ × 2 = 1"
        ],
        "widget": {
         "type": "plane",
@@ -53898,7 +53964,9 @@
      ],
      "math": [
       "Without dividing it out, decide what kind of decimal expansion 40/100 has.",
-      "Simplify first: 40/100 ÷ 20 = 2/5",
+      "Divide the top by their HCF: 40 ÷ 20 = 2",
+      "Divide the bottom by their HCF: 100 ÷ 20 = 5",
+      "Simplify first: 40/100 → 2/5",
       "Look at the denominator's prime factors: denominator 5: only 2s and 5s"
      ]
     },
@@ -53910,7 +53978,7 @@
      ],
      "math": [
       "11/8000 has a terminating decimal expansion. After how many decimal places does it terminate?",
-      "Simplify: 11/8000 ÷ 1 = 11/8000",
+      "Simplify: 11/8000 → 11/8000",
       "Denominator: 8000 = 2⁶ × 5³",
       "Places: the larger power: 6"
      ]
@@ -55351,7 +55419,7 @@
      ],
      "math": [
       "Solve 5x ≡ 5 (mod 11). Give the least non-negative solution x.",
-      "Add 11 to 5 (0 times) until it divides by the coefficient: 5",
+      "Add that to 5 so it divides by the coefficient: 5 + 0 = 5",
       "5 ÷ 5 = 1, so x ≡ 1"
      ]
     },
@@ -57965,7 +58033,8 @@
      ],
      "math": [
       "For finite sets A and B, n(A) = 44, n(B) = 15 and n(A ∩ B) = 8. Find n(A ∪ B).",
-      "n(A ∪ B) = 44 + 15 − 8 = 51"
+      "n(A) + n(B) = 44 + 15 = 59",
+      "n(A ∪ B) = n(A) + n(B) − n(A ∩ B) = 59 − 8 = 51"
      ]
     },
     {
@@ -59444,7 +59513,8 @@
      "math": [
       "Find ⁹C₆, the number of ways of choosing 6 of 9 distinct objects.",
       "⁹C₆ = ⁹C₃ (choosing 6 to take is choosing 3 to leave)",
-      "In order: ⁹P₃ = 504",
+      "In order, the next place has 8 choices: 9 × 8 = 72",
+      "In order, the next place has 7 choices: 72 × 7 = 504",
       "Each choice was counted 6 times (its arrangements): 504 ÷ 6 = 84"
      ],
      "role": "worked-example",
@@ -59542,7 +59612,7 @@
      ],
      "math": [
       "How many 2-letter codes can be made from 6 different letters if a letter may be used more than once?",
-      "2 places with 6 choices each: 6² = 36"
+      "One more place, with 6 choices for each of the 6 codes so far: 6 × 6 = 36"
      ],
      "role": "worked-example",
      "instance": "gen:aoarr:0,6,2"
@@ -60012,7 +60082,9 @@
      ],
      "math": [
       "Find the harmonic mean of 1 and 16.",
-      "1/1 + 1/16 = 17/16",
+      "The reciprocal of 1 is 1 ÷ 1 = 1",
+      "The reciprocal of 16 is 1 ÷ 16 = 1/16",
+      "Add the reciprocals: 1 + 1/16 = 17/16",
       "H = 2 ÷ 17/16 = 32/17"
      ]
     }
@@ -60565,9 +60637,11 @@
      ],
      "math": [
       "Find the coefficient of x² in the expansion of (1 + x)^(−1/3) in ascending powers of x, for |x| < 1.",
-      "n(n − 1)… with 2 factors, n = −1/3: 4/9",
+      "The next factor on top: −1/3 − 1 = −4/3",
+      "Multiply the factors on top: (−1/3) × (−4/3) = 4/9",
       "Divide by 2: 2/9",
-      "Multiply by 1²: 2/9"
+      "The number in front of x, multiplied by itself: (1) × (1) = 1",
+      "Multiply by 1: 2/9"
      ],
      "tip": "The factors were taken as n(n + 1)(n + 2)…; the general term uses n(n − 1)(n − 2)… even when n is negative or a fraction.",
      "role": "concept",
@@ -60582,8 +60656,8 @@
      "math": [
       "Find the coefficient of x² in the expansion of log(1 + x) in ascending powers of x (log is the natural logarithm, |x| < 1).",
       "log(1 + y): the term in y^2 is (−1)^(2+1) yʳ/2",
-      "(1)^2 = 1",
-      "Divide by 2 (with the sign): −1/2"
+      "Raise the number in front of x one more power: (1) × (1) = 1",
+      "Divide by −2 (with the sign): −1/2"
      ]
     },
     {
@@ -60618,9 +60692,11 @@
        ],
        "math": [
         "Find the coefficient of x² in the expansion of (1 − 2x)^(−3/2) in ascending powers of x, for |2x| < 1.",
-        "n(n − 1)… with 2 factors, n = −3/2: 15/4",
+        "The next factor on top: −3/2 − 1 = −5/2",
+        "Multiply the factors on top: (−3/2) × (−5/2) = 15/4",
         "Divide by 2: 15/8",
-        "Multiply by −2²: 15/2"
+        "The number in front of x, multiplied by itself: (−2) × (−2) = 4",
+        "Multiply by 4: 15/2"
        ],
        "role": "worked-example",
        "instance": "gen:apbin:-3,2,-2,2"
@@ -60643,9 +60719,14 @@
        ],
        "math": [
         "Find the coefficient of x³ in the expansion of (1 − x)^(−2) in ascending powers of x, for |x| < 1.",
-        "n(n − 1)… with 3 factors, n = −2: −24",
+        "The next factor on top: −2 − 1 = −3",
+        "Multiply the factors on top: (−2) × (−3) = 6",
+        "The next factor on top: −2 − 2 = −4",
+        "Multiply the factors on top: (6) × (−4) = −24",
         "Divide by 6: −4",
-        "Multiply by −1³: 4"
+        "The number in front of x, multiplied by itself: (−1) × (−1) = 1",
+        "The number in front of x, multiplied by itself: (1) × (−1) = −1",
+        "Multiply by −1: 4"
        ],
        "role": "strategy",
        "instance": "gen:apbin:-2,1,-1,3"
@@ -60954,7 +61035,9 @@
       "Σk² = n(n + 1)(2n + 1)/6 = 2470",
       "Σk = n(n + 1)/2 = 190",
       "Σ −6 over 19 terms = −114",
-      "Combine with the coefficients: 6536"
+      "Its coefficient times the standard sum: 3 × 2470 = 7410",
+      "Its coefficient times the standard sum: −4 × 190 = −760",
+      "Add the parts: 7410 + −760 + −114 = 6536"
      ]
     }
    ],
@@ -64430,7 +64513,7 @@
       "Evaluate ∫₄¹⁴ x³/(x³ + (18 − x)³) dx.",
       "Replace x by 18 − x: I = ∫ g(a + b − x)/(g(a + b − x) + g(x)) dx",
       "Add the two forms: 2I = ∫ 1 dx = 14 − 4 = 10",
-      "So I = 5"
+      "Halve 2I, so I = 10 ÷ 2 = 5"
      ]
     },
     {
@@ -65663,7 +65746,8 @@
       "Use the linear approximation of f(x) = √x at x = 16 to estimate √14. Give the value of the approximation as a fraction or a decimal.",
       "Start from a nearby value you know: f(16) = 4",
       "The slope there: f′(16) = 1/8",
-      "f(x₀ + Δx) ≈ f(x₀) + f′(x₀)Δx = 4 + 1/8 × (−2) = 15/4"
+      "The change along the tangent: f′(x₀) × Δx = 1/8 × (−2) = −1/4",
+      "f(x₀ + Δx) ≈ f(x₀) + f′(x₀)Δx = 4 + (−1/4) = 15/4"
      ],
      "tip": "The derivative of √x was taken as 1/√x; it is 1/(2√x).",
      "role": "concept",
@@ -65690,7 +65774,9 @@
      "math": [
       "For f(x, y) = −2x² + 2y², find the total differential df at (2, 2) when dx = 0.1 and dy = 0.2.",
       "At (2, 2): f_x = −8, f_y = 8",
-      "df = f_x dx + f_y dy = 4/5"
+      "The change through x: f_x dx = −8 × (1/10) = −4/5",
+      "The change through y: f_y dy = 8 × (1/5) = 8/5",
+      "df = f_x dx + f_y dy = −4/5 + (8/5) = 4/5"
      ]
     }
    ],
@@ -65715,7 +65801,8 @@
         "Use the linear approximation of f(x) = √x at x = 9 to estimate √8. Give the value of the approximation as a fraction or a decimal.",
         "Start from a nearby value you know: f(9) = 3",
         "The slope there: f′(9) = 1/6",
-        "f(x₀ + Δx) ≈ f(x₀) + f′(x₀)Δx = 3 + 1/6 × (−1) = 17/6"
+        "The change along the tangent: f′(x₀) × Δx = 1/6 × (−1) = −1/6",
+        "f(x₀ + Δx) ≈ f(x₀) + f′(x₀)Δx = 3 + (−1/6) = 17/6"
        ],
        "role": "worked-example",
        "instance": "gen:arlinapp:0,3,-1"
@@ -65740,7 +65827,8 @@
         "Use the linear approximation of f(x) = √x at x = 9 to estimate √7. Give the value of the approximation as a fraction or a decimal.",
         "Start from a nearby value you know: f(9) = 3",
         "The slope there: f′(9) = 1/6",
-        "f(x₀ + Δx) ≈ f(x₀) + f′(x₀)Δx = 3 + 1/6 × (−2) = 8/3"
+        "The change along the tangent: f′(x₀) × Δx = 1/6 × (−2) = −1/3",
+        "f(x₀ + Δx) ≈ f(x₀) + f′(x₀)Δx = 3 + (−1/3) = 8/3"
        ],
        "role": "strategy",
        "instance": "gen:arlinapp:0,3,-2"
@@ -66767,7 +66855,10 @@
       "w = −x² − 3xy, where x = −3t + 2 and y = t² + 1. Use the chain rule to find dw/dt when t = 1.",
       "At t = 1: x = −1, y = 2",
       "∂w/∂x = −4, ∂w/∂y = 3",
-      "dw/dt = (∂w/∂x)(−3) + (∂w/∂y)(2) = 18"
+      "dy/dt = 2t = 2 × 1 = 2",
+      "Through x: (∂w/∂x)(dx/dt) = −4 × (−3) = 12",
+      "Through y: (∂w/∂y)(dy/dt) = 3 × (2) = 6",
+      "dw/dt = the two effects added = 12 + (6) = 18"
      ]
     }
    ],
@@ -69316,7 +69407,10 @@
      ],
      "math": [
       "Find cos θ, where θ is the acute angle between the lines r⃗ = (−2î + ĵ − 2k̂) + λ(−2ĵ + k̂) and r⃗ = (2ĵ) + μ(î + 3ĵ + 2k̂).",
-      "Dot product of the direction vectors: u·v = −4",
+      "Matching components multiplied: 0 × 1 = 0",
+      "Matching components multiplied: −2 × 3 = −6",
+      "Matching components multiplied: 1 × 2 = 2",
+      "Dot product of the direction vectors: u·v = 0 + −6 + 2 = −4",
       "|u||v| = √5 · √14",
       "cos θ = |u·v|/(|u||v|) = 2√70/35"
      ]
@@ -69778,7 +69872,10 @@
      "math": [
       "Find cos θ, where θ (0° ≤ θ ≤ 90°) is the angle between the planes 2x − y + z = −6 and x − z = 8.",
       "Use the normals 2î − ĵ + k̂ and î − k̂",
-      "|dot product| = 1",
+      "Matching components multiplied: 2 × 1 = 2",
+      "Matching components multiplied: −1 × 0 = 0",
+      "Matching components multiplied: 1 × −1 = −1",
+      "The dot product: 2 + 0 + −1 = 1, its size is 1",
       "Divide by √6 × √2: √3/6"
      ]
     }
@@ -70699,7 +70796,8 @@
      ],
      "math": [
       "For two events A and B, P(A) = 18/19, P(B) = 14/19 and P(A ∩ B) = 13/19. Find P(A ∪ B).",
-      "P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 18/19 + 14/19 − 13/19"
+      "P(A) + P(B) = 18/19 + 14/19 = 32/19",
+      "P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 32/19 − 13/19"
      ],
      "tip": "P(A) + P(B) counts the outcomes in both events twice; subtract P(A ∩ B) once.",
      "role": "concept",
@@ -70739,9 +70837,10 @@
      ],
      "math": [
       "For events A, B and C, P(A) = 13/27, P(B) = 11/27, P(C) = 8/27, P(A ∩ B) = 5/27, P(B ∩ C) = 4/27, P(A ∩ C) = 5/27 and P(A ∩ B ∩ C) = 1/9. Find P(A ∪ B ∪ C).",
-      "P(A) + P(B) + P(C) = 32/27",
-      "Subtract P(A ∩ B) + P(B ∩ C) + P(A ∩ C) = 14/27",
-      "Add back P(A ∩ B ∩ C): P(A ∪ B ∪ C) = 7/9"
+      "P(A) + P(B) + P(C) = 13/27 + 11/27 + 8/27 = 32/27",
+      "P(A ∩ B) + P(B ∩ C) + P(A ∩ C) = 5/27 + 4/27 + 5/27 = 14/27",
+      "Subtract the pairs: 32/27 − 14/27 = 2/3",
+      "Add back P(A ∩ B ∩ C): P(A ∪ B ∪ C) = 2/3 + 1/9 = 7/9"
      ]
     }
    ],
@@ -70892,9 +70991,9 @@
      ],
      "math": [
       "A factory has 3 machines. Machine A makes 30%, Machine B makes 20% and Machine C makes 50% of the bolts. 8% of A's, 8% of B's and 2% of C's bolts are defective. A bolt is picked at random and is found to be defective. Find the probability that it was made by machine C.",
-      "P(machine and defective) = 50% × 2% = 0.01",
-      "Total probability of a defective bolt = 0.05",
-      "Bayes: divide the machine's share of defectives by the total: 10/50"
+      "P(machine and defective) = 50% × 2% = 0.5 × 0.02 = 0.01",
+      "Total probability of a defective bolt = 0.024 + 0.016 + 0.01 = 0.05",
+      "Bayes: divide the machine's share of defectives by the total; times 1000 top and bottom, that is 10 ÷ 50"
      ],
      "tip": "The defect rates were compared without the machines' shares; a machine that makes more bolts also makes more of the defective ones. Multiply each rate by the share first.",
      "role": "concept",
@@ -70934,9 +71033,9 @@
        ],
        "math": [
         "A factory has 3 machines. Machine A makes 20%, Machine B makes 10% and Machine C makes 70% of the bolts. 7% of A's, 2% of B's and 1% of C's bolts are defective. A bolt is picked at random and is found to be defective. Find the probability that it was made by machine B.",
-        "P(machine and defective) = 10% × 2% = 0.002",
-        "Total probability of a defective bolt = 0.023",
-        "Bayes: divide the machine's share of defectives by the total: 2/23"
+        "P(machine and defective) = 10% × 2% = 0.1 × 0.02 = 0.002",
+        "Total probability of a defective bolt = 0.014 + 0.002 + 0.007 = 0.023",
+        "Bayes: divide the machine's share of defectives by the total; times 1000 top and bottom, that is 2 ÷ 23"
        ],
        "role": "worked-example",
        "instance": "gen:asbayes:2,1,7,2,1,1"
@@ -70959,9 +71058,9 @@
        ],
        "math": [
         "A factory has 3 machines. Machine A makes 40%, Machine B makes 50% and Machine C makes 10% of the bolts. 5% of A's, 6% of B's and 4% of C's bolts are defective. A bolt is picked at random and is found to be defective. Find the probability that it was made by machine B.",
-        "P(machine and defective) = 50% × 6% = 0.03",
-        "Total probability of a defective bolt = 0.054",
-        "Bayes: divide the machine's share of defectives by the total: 30/54"
+        "P(machine and defective) = 50% × 6% = 0.5 × 0.06 = 0.03",
+        "Total probability of a defective bolt = 0.02 + 0.03 + 0.004 = 0.054",
+        "Bayes: divide the machine's share of defectives by the total; times 1000 top and bottom, that is 30 ÷ 54"
        ],
        "role": "strategy",
        "instance": "gen:asbayes:4,5,5,6,4,1"
@@ -72356,8 +72455,10 @@
      ],
      "math": [
       "Over a season, Imran's cricket scores have mean 45 runs and standard deviation 8 runs; Kavya's scores have mean 33 runs and standard deviation 4 runs. Using the coefficient of variation, who is the more consistent batter?",
-      "CV = 8/45 × 100 = 17.78%",
-      "CV = 4/33 × 100 = 12.12%",
+      "The standard deviation times 100: 8 × 100 = 800",
+      "CV = σ × 100 ÷ x̄ = 800 ÷ 45 = 17.78%",
+      "The standard deviation times 100: 4 × 100 = 400",
+      "CV = σ × 100 ÷ x̄ = 400 ÷ 33 = 12.12%",
       "The smaller CV is more consistent"
      ]
     },
@@ -74625,7 +74726,9 @@
      "math": [
       "Imran deposits ₹700 every month in a recurring deposit account for 24 months. The bank pays simple interest at 5% per year. How much interest does the account earn, in rupees?",
       "Money is in the account for 24 + 23 + … + 1 = 24 × 25 ÷ 2 = 300 month-deposits",
-      "Interest = ₹700 × 300 × 5/100 × 1/12 = ₹875"
+      "The monthly amount times the month-deposits: ₹700 × 300 = ₹210000",
+      "Times the rate: 210000 × 5 = 1050000",
+      "Interest: divide by 100 for the per cent and by 12 for months, 1050000 ÷ 1200 = ₹875"
      ],
      "widget": {
       "type": "table",
@@ -74682,7 +74785,9 @@
        "math": [
         "Selvi deposits ₹2000 every month in a recurring deposit account for 12 months. The bank pays simple interest at 6% per year. What is the maturity value (the money paid out at the end), in rupees?",
         "Money is in the account for 12 + 11 + … + 1 = 12 × 13 ÷ 2 = 78 month-deposits",
-        "Interest = ₹2000 × 78 × 6/100 × 1/12 = ₹780",
+        "The monthly amount times the month-deposits: ₹2000 × 78 = ₹156000",
+        "Times the rate: 156000 × 6 = 936000",
+        "Interest: divide by 100 for the per cent and by 12 for months, 936000 ÷ 1200 = ₹780",
         "Money deposited: ₹2000 × 12 months = ₹24000",
         "Maturity value = ₹24000 deposited + ₹780 interest = ₹24780"
        ],
@@ -74738,7 +74843,9 @@
        "math": [
         "Selvi deposits ₹200 every month in a recurring deposit account for 6 months. The bank pays simple interest at 5% per year. How much interest does the account earn, in rupees?",
         "Money is in the account for 6 + 5 + … + 1 = 6 × 7 ÷ 2 = 21 month-deposits",
-        "Interest = ₹200 × 21 × 5/100 × 1/12 = ₹17.50"
+        "The monthly amount times the month-deposits: ₹200 × 21 = ₹4200",
+        "Times the rate: 4200 × 5 = 21000",
+        "Interest: divide by 100 for the per cent and by 12 for months, 21000 ÷ 1200 = ₹17.50"
        ],
        "role": "strategy",
        "instance": "gen:aqrd:2,0,5,0"
@@ -74768,15 +74875,33 @@
      ],
      "guided": "gen:aqrd:17,3,8,0",
      "check": "gen:aqrd:5,0,9,1:mc"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "role": "prerequisite",
+       "title": "What it uses",
+       "text": [
+        "Each step builds on another skill: Multiply multi-digit numbers. If a step is slow, practise that skill first.",
+        "Then the method is: Interest I = P × N(N + 1)/2 × r/100 × 1/12, where P is the monthly deposit and r the yearly rate. The maturity value is P × N + I."
+       ]
+      }
+     ],
+     "guided": "gen:aqrd:7,3,5,1",
+     "check": "gen:aqrd:16,3,5,0"
     }
    ],
    "practice": [
-    "gen:aqrd:7,3,5,1",
-    "gen:aqrd:18,3,10,1:mc",
-    "gen:aqrd:2,0,5,1"
+    "gen:aqrd:18,3,10,1",
+    "gen:aqrd:2,0,5,1:mc",
+    "gen:aqrd:1,4,4,1"
    ],
    "transfer": [
-    "gen:aqrd:1,4,4,1:mc"
+    "gen:aqrd:17,3,8,1:mc"
    ],
    "retention": [
     "gen:aqrd:14,0,5,0",
