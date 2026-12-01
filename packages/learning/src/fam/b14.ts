@@ -881,10 +881,31 @@ export const B14: Def[] = [
     },
     prompt: ([r, b, w, e]) => `A bag has ${r} red and ${b} blue counters. Two counters are taken out one after the other, ${w ? "putting the first one back before the second is taken" : "without putting the first one back"}. What is the probability that ${TREEEV[e]}? Give a fraction.`,
     solve: ([r, b, w, e]) => {
-      const T = r + b;
-      const second = w ? T : T - 1;
-      const p = treeP(r, b, w, e);
-      return { steps: [step("first", "divide", PROB, [r, T], r / T), step("second", "divide", TREE, [w ? r : r - 1, second], (w ? r : r - 1) / second), step("branches", "multiply", FPROD, [e], p)], answer: p };
+      const T = r + b, N = w ? T : T - 1;
+      const steps = [xop(TREE, "total", "add", r, b)];
+      if (!w) steps.push(xop(TREE, "second-total", "subtract", T, 1));
+      // Keep these two checked branch probabilities available, even when the event uses other paths.
+      const first = step("first", "divide", PROB, [r, T], r / T);
+      if (!w) steps.push(xop(TREE, "remaining-red", "subtract", r, 1));
+      const second = step("second", "divide", TREE, [w ? r : r - 1, N], (w ? r : r - 1) / N);
+      steps.push(first, second);
+      const paths: Record<string, number> = {};
+      for (const path of [["RR"], ["RR", "BB"], ["RB", "BR"], ["BB"]][e]) {
+        const [a, c] = path;
+        if (a === "B" && !steps.some((s) => s.id === "first-blue")) steps.push(xop(TREE, "first-blue", "divide", b, T));
+        if (path === "BB" && !w) steps.push(xop(TREE, "remaining-blue", "subtract", b, 1));
+        const f1 = a === "R" ? r / T : b / T;
+        const count = (c === "R" ? r : b) - Number(!w && a === c);
+        const f2 = count / N;
+        if (path !== "RR") steps.push(xop(TREE, `second-${path}`, "divide", count, N));
+        const branch = step(`path-${path}`, "multiply", FPROD, [f1, f2], f1 * f2);
+        steps.push(branch);
+        paths[path] = f1 * f2;
+      }
+      if (e === 1) steps.push(xop(TREE, "same", "add", paths.RR, paths.BB));
+      if (e === 2) steps.push(xop(TREE, "different", "add", paths.RB, paths.BR));
+      if (e === 3) steps.push(xop(COMP, "at-least-one", "subtract", 1, paths.BB));
+      return { steps, answer: treeP(r, b, w, e) };
     },
     // independent: list every ordered pair of counters and count
     validate: ([r, b, w, e], v) => {
@@ -916,11 +937,15 @@ export const B14: Def[] = [
       return [1 - p, treeP(r, b, w, (e + 1) % 4)].filter((x) => x > 0 && !close(x, p));
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "first": ["The first draw's chance is the fitting balls out of all the balls."], "second": ["Without replacement, the first ball is gone, so the second draw has fewer balls and the counts change."], "branches": ["Along a path both things must happen, so the chances multiply; different paths cannot both happen, so they add."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+    stepWhy: (s) => [s.id === "total" ? "The denominator counts all counters available on this draw." : s.op === "divide" ? "Each available counter is equally likely, so use the fitting count divided by the available count." : s.op === "multiply" ? "Both draws on the same path must happen, so multiply their conditional chances." : s.op === "add" ? "The two paths are mutually exclusive, so their probabilities add." : s.id === "at-least-one" ? "At least one red means any outcome except two blues." : "Without replacement, remove the first counter from the relevant count."],
+    explain: (s) => {
+      const colour = (c: string) => c === "R" ? "red" : "blue";
+      const pair = s.id.at(-2)! + s.id.at(-1)!;
+      const labels: Record<string, string> = { total: "Count all the counters", "second-total": "Take one counter out of the bag", "remaining-red": "Remove one from the red count", "remaining-blue": "Remove one from the blue count", first: "Find the chance of red on the first draw", second: "Find the chance of a second red after red", "first-blue": "Find the chance of blue on the first draw", same: "Add both same-colour paths", different: "Add both orders for different colours", "at-least-one": "Take the chance of no red away from one" };
+      const label = labels[s.id] ?? (s.id.startsWith("path-") ? `Find the chance of ${colour(pair[0])} then ${colour(pair[1])}` : `Find the chance of ${colour(pair[1])} after ${colour(pair[0])}`);
+      const [a, b] = s.inputs as number[];
+      return `${label}: ${xn(a)} ${OP4[s.op as Op4][0]} ${b < 0 ? `(${xn(b)})` : xn(b)} = ${xn(Number(s.value))}`;
     },
-    explain: (s) => (s.id === "first" ? `First draw: P(red) = ${s.inputs[0]}/${s.inputs[1]}` : s.id === "second" ? `Second draw, after a red: P(red) = ${s.inputs[0]}/${s.inputs[1]}` : "Multiply along each path of the tree and add the paths that give the event"),
     domain: [[1, 8], [1, 8], [0, 1], [0, 3]],
     keep: ([r, b, w, e]) => r + b >= 3 && !(w === 0 && e === 0 && r < 2),
     cap: 400,
@@ -1277,15 +1302,23 @@ export const B14: Def[] = [
     solve: ([x, y, k]) => {
       const [a1, b1, a2, b2] = PAIRK[k];
       const [c1, c2] = [a1 * x + b1 * y, a2 * x + b2 * y];
-      return {
-        steps: [
-          step("model", "write", MODEL, [`${a1}x + ${b1}y = ${c1}`, `${a2}x + ${b2}y = ${c2}`], 2),
-          step("eliminate", "subtract", LIN, [`${a2} × first − ${a1} × second`], `${a2 * b1 - a1 * b2}y = ${a2 * c1 - a1 * c2}`),
-          step("y", "divide", LIN, [a2 * c1 - a1 * c2, a2 * b1 - a1 * b2], y),
-          step("x", "substitute", LIN, [c1, b1, y, a1], x),
-        ],
-        answer: `(${x}, ${y})`,
-      };
+      const coef = a2 * b1 - a1 * b2, rhs = a2 * c1 - a1 * c2;
+      const yy = rhs / coef, xx = (c1 - b1 * yy) / a1;
+      const pair = `(${xx}, ${yy})`;
+      return { steps: [
+        step("model", "write", MODEL, [`${a1}x + ${b1}y = ${c1}`, `${a2}x + ${b2}y = ${c2}`], "Two equations"),
+        xop(LIN, "equal-x", "multiply", a1, a2),
+        xop(LIN, "coef-one", "multiply", a2, b1), xop(LIN, "right-one", "multiply", a2, c1),
+        xop(LIN, "coef-two", "multiply", a1, b2), xop(LIN, "right-two", "multiply", a1, c2),
+        xop(LIN, "coef-diff", "subtract", a2 * b1, a1 * b2),
+        xop(LIN, "right-diff", "subtract", a2 * c1, a1 * c2),
+        step("eliminate", "write", LIN, [coef, rhs], `${coef}y = ${rhs}`),
+        step("y", "divide", LIN, [rhs, coef], yy),
+        xop(LIN, "known-part", "multiply", b1, yy),
+        xop(LIN, "leftover", "subtract", c1, b1 * yy),
+        xop(LIN, "x", "divide", c1 - b1 * yy, a1),
+        step("pair", "write", MODEL, [xx, yy], pair),
+      ], answer: `(${x}, ${y})` };
     },
     // independent: put the pair back into both conditions
     validate: ([x, y, k], v) => {
@@ -1300,11 +1333,16 @@ export const B14: Def[] = [
       return [[x + b1, y - a1], [x - b2, y + a2], [x + 1, y + 1]].filter(([u, w]) => u > 0 && w > 0).map(([u, w]) => `(${u}, ${w})`);
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "model": ["Each condition in the story becomes an equation in the two unknowns."], "eliminate": ["Making the x terms equal and subtracting removes x, leaving one equation in y."], "y": ["Dividing both sides by the number in front of y leaves y."], "x": ["Putting y back into an equation gives x."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+    stepWhy: (s) => [s.id === "model" ? "Each condition gives one equation in the same two unknowns." : s.id === "pair" ? "The question asks for x then y, so their order matters." : s.id === "y" ? "Divide both sides by the remaining coefficient to find y." : s.id === "x" || s.id === "known-part" || s.id === "leftover" ? "Once y is known, the first equation contains only one unknown." : "Scale both sides of each equation so that subtracting them cancels x."],
+    explain: (s) => {
+      if (s.id === "model") return `Translate the two conditions: ${s.inputs.join(" and ")}`;
+      if (s.id === "eliminate") return `Subtract the scaled equations to remove x: ${s.value}`;
+      if (s.id === "pair") return `Write x first and y second: ${s.value}`;
+      const labels: Record<string, string> = { "equal-x": "Make the x coefficients equal", "coef-one": "Scale the first y coefficient", "right-one": "Scale the first right side", "coef-two": "Scale the second y coefficient", "right-two": "Scale the second right side", "coef-diff": "Subtract the y coefficients", "right-diff": "Subtract the right sides", y: "Divide to find y", "known-part": "Substitute y into the first equation", leftover: "Take away the known part", x: "Divide to find x" };
+      const label = labels[s.id];
+      const [a, b] = s.inputs as number[];
+      return `${label}: ${xn(a)} ${OP4[s.op as Op4][0]} ${b < 0 ? `(${xn(b)})` : xn(b)} = ${xn(Number(s.value))}`;
     },
-    explain: (s) => (s.id === "model" ? `The conditions: ${s.inputs.join(" and ")}` : s.id === "eliminate" ? `Make the x terms equal and subtract: ${s.value}` : s.id === "y" ? `y = ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}` : `Put y = ${s.inputs[2]} into the first equation: ${s.inputs[3]}x = ${s.inputs[0]} − ${s.inputs[1]} × ${s.inputs[2]}, so x = ${s.value}`),
     domain: [[5, 30], [10, 60], [0, 5]],
     keep: ([x, y]) => x !== y,
     cap: 400,
@@ -1461,8 +1499,17 @@ export const B14: Def[] = [
       return { type: "table", head: ["x", ...xs.map(String)], rows: [["f", ...fs]] };
     },
     solve: (p) => {
-      const { sf, sfx } = umean(p);
-      return { steps: [step("fx", "multiply", GD, ["Σfx"], sfx), step("f", "add", "MATH.number.addition", ["Σf"], sf), step("mean", "divide", AVG, [sfx, sf], dv(sfx / sf))], answer: dv(sfx / sf) };
+      const { xs, fs, sf, sfx } = umean(p);
+      const products = xs.map((x, i) => xop(GD, `fx-${i + 1}`, "multiply", x, fs[i]));
+      const sum = (values: number[], prefix: string) => {
+        let total = values[0];
+        return values.slice(1).map((value, i) => {
+          const next = xop(GD, `${prefix}-${i + 2}`, "add", total, value);
+          total = Number(next.value);
+          return next;
+        });
+      };
+      return { steps: [...products, ...sum(products.map((st) => Number(st.value)), "total"), ...sum(fs, "count"), xop(AVG, "mean", "divide", sfx, sf)], answer: dv(sfx / sf) };
     },
     // independent: write out every value as often as it occurs and average the list
     validate: (p, v) => {
@@ -1490,11 +1537,12 @@ export const B14: Def[] = [
       return [dv((sfx + 1) / sf), dv(sf / 5)].filter((x) => !close(nv(x), sfx / sf) && typeof x === "string");
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "fx": ["Each value appears as many times as its frequency, so value × frequency added gives the total of all the values."], "f": ["Adding the frequencies counts how many values there are."], "mean": ["The mean shares the total equally, so it is the total divided by the count."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+    stepWhy: (s) => [s.id.startsWith("fx-") ? "Each value appears as many times as its frequency." : s.id.startsWith("total-") ? "Add the row products to count the total value of all observations." : s.id.startsWith("count-") ? "The frequencies, not the number of rows, tell how many values were observed." : "The mean shares the total equally among all observations."],
+    explain: (s) => {
+      const label = s.id.startsWith("fx-") ? "Value times its frequency" : s.id.startsWith("total-") ? "Add to the total of the observations" : s.id.startsWith("count-") ? "Add to the number of observations" : "Divide the total by the number of observations";
+      const [a, b] = s.inputs as number[];
+      return `${label}: ${xn(a)} ${OP4[s.op as Op4][0]} ${b < 0 ? `(${xn(b)})` : xn(b)} = ${xn(Number(s.value))}`;
     },
-    explain: (s) => (s.id === "fx" ? `Multiply each value by its frequency and add: Σfx = ${s.value}` : s.id === "f" ? `Number of observations: Σf = ${s.value}` : `Mean = ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`),
     domain: [[1, 30], [1, 5], [0, 39]],
     keep: (p) => {
       const { sf, sfx } = umean(p);
@@ -1535,7 +1583,7 @@ export const B14: Def[] = [
     choices: () => ["Class 9A", "Class 9B", "Both would be the same length"],
     solve: (p) => {
       const [a1, b1, a2, b2] = p;
-      return { steps: [step("shares", "divide", RATIO, [`${a1}/${a1 + b1}`, `${a2}/${a2 + b2}`], `${a1}/${a1 + b1} and ${a2}/${a2 + b2}`), step("compare", "compare", STACK, [a1 * (a2 + b2), a2 * (a1 + b1)], stackAnswer(p))], answer: stackAnswer(p) };
+      return { steps: [step("shares", "form-shares", RATIO, [`${a1}/${a1 + b1}`, `${a2}/${a2 + b2}`], `${a1}/${a1 + b1} and ${a2}/${a2 + b2}`), step("compare", "compare", STACK, [a1 * (a2 + b2), a2 * (a1 + b1)], stackAnswer(p))], answer: stackAnswer(p) };
     },
     // independent: the share of walkers as a percentage of each class, compared to 4 decimal places
     validate: ([a1, b1, a2, b2], v) => {
@@ -2042,16 +2090,22 @@ export const B14: Def[] = [
       return `From a point on level ground, the angle of elevation of the top of a tower is ${a}°. After walking ${d} m straight towards the tower, the angle of elevation becomes ${b}°. Find ${ask === 0 ? "the height of the tower" : "the distance from the second point to the foot of the tower"} in metres. Give the exact value with a rational denominator (rationalise the denominator if a surd is left in it).`;
     },
     solve: ([pi, d, ask]) => {
-      const [a, b] = TWO[pi];
-      const h = twoH(pi, d);
+      const [a, b] = TWO[pi], far = T3(a), near = T3(b);
+      const diff = qsub(near, far), rhs = qscale(far, d);
+      const [u, , v] = diff.c;
+      const reciprocal = q4([u * diff.d, 0, -v * diff.d, 0], u * u - 3 * v * v);
+      const x = qmul(rhs, reciprocal);
+      const result = ask === 0 ? qmul(x, near) : x;
       return {
         steps: [
-          step("near", "write", TR, [`h = x tan ${HA[b]}°`], qstr(T3(b))),
-          step("far", "write", TR, [`h = (x + ${d}) tan ${HA[a]}°`], qstr(T3(a))),
-          step("x", "solve", LIN, [d], qstr(twoX(pi, d))),
-          step("h", "multiply", HD, [qstr(twoX(pi, d)), qstr(T3(b))], qstr(h)),
+          step("near", "write", TR, [`h = x tan ${HA[b]}°`], qstr(near)),
+          step("far", "write", TR, [`h = (x + ${d}) tan ${HA[a]}°`], qstr(far)),
+          step("difference", "gather-x", LIN, [qstr(near), qstr(far)], qstr(diff)),
+          step("right-side", "scale-surd", LIN, [d, qstr(far)], qstr(rhs)),
+          step("x", "solve-linear", LIN, [qstr(rhs), qstr(diff)], qstr(x)),
+          ...(ask === 0 ? [step("h", "find-height", HD, [qstr(x), qstr(near)], qstr(result))] : []),
         ],
-        answer: qstr(ask === 0 ? h : twoX(pi, d)),
+        answer: qstr(ask === 0 ? twoH(pi, d) : twoX(pi, d)),
       };
     },
     // independent: floating-point trigonometry: h = d tan α tan β ÷ (tan β − tan α), x = h ÷ tan β
@@ -2088,11 +2142,14 @@ export const B14: Def[] = [
       return [qscale(right, 2), qscale(right, 1, 2), qadd(right, Qn(d))].filter((x) => !qeq(x, right)).map(qstr);
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "near": ["From the near point, tan of the angle links the height with the distance."], "far": ["From the far point the same height gives a second equation."], "x": ["Both expressions are the same height, so setting them equal gives the distance."], "h": ["Putting the distance back gives the height."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+    stepWhy: (s) => [s.id === "near" || s.id === "far" ? "The tangent is height divided by ground distance for this right triangle." : s.id === "difference" || s.id === "right-side" ? "Both expressions give the same height. Expand and gather the terms in x on one side." : s.id === "x" ? "Division by the remaining x coefficient gives the distance from the near point." : "Multiplying the near distance by the tangent of the near angle gives the height."],
+    explain: (s) => {
+      if (s.id === "near" || s.id === "far") return `Write the height from this point: ${s.inputs[0]}, with tan = ${s.value}`;
+      if (s.id === "difference") return `Gather the x terms: the coefficient is (${s.inputs[0]}) − (${s.inputs[1]}) = ${s.value}`;
+      if (s.id === "right-side") return `Expand the far-point equation: the part without x is ${s.inputs[0]} × (${s.inputs[1]}) = ${s.value}`;
+      if (s.id === "x") return `Solve for the near distance: x = (${s.inputs[0]}) ÷ (${s.inputs[1]}) = ${s.value}`;
+      return `Find the height from the near point: h = (${s.inputs[0]}) × (${s.inputs[1]}) = ${s.value}`;
     },
-    explain: (s) => (s.id === "near" || s.id === "far" ? `${s.inputs[0]}, with tan = ${s.value}` : s.id === "x" ? `Equate the two expressions for h and solve: x = ${s.value}` : `h = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`),
     domain: [[0, 2], [4, 80], [0, 1]],
     keep: ([, d]) => d % 2 === 0,
     cap: 300,
@@ -2192,7 +2249,32 @@ export const B14: Def[] = [
     reject: ([t, m]) => (t < 0 || t >= IDS.length || m < 1 || m > 6 ? "One of the sixteen expressions with a whole-number factor 1 to 6." : null),
     prompt: ([t, m]) => `Simplify ${m === 1 ? IDS[t][0] : IDS[t][1] ? `${m}[${IDS[t][0]}]` : `${m}${IDS[t][0].startsWith("(") ? "" : " "}${IDS[t][0]}`}. Which of these is it equal to?`,
     choices: (p) => idsOptions(p),
-    solve: ([t, m]) => ({ steps: [step("identity", "rewrite", IDN, [IDS[t][0]], IDS[t][2]), ...(m > 1 ? [step("factor", "multiply", IDN, [m, IDS[t][2]], scaleExpr(m, IDS[t][2]))] : [])], answer: idsOptions([t, m]).indexOf(scaleExpr(m, IDS[t][2])) }),
+    solve: ([t, m]) => {
+      const substitutions = [
+        ["Replace 1 − cos²θ by sin²θ and sec²θ by 1/cos²θ", "sin²θ/cos²θ"],
+        ["Replace 1 + tan²θ by sec²θ, then use its reciprocal", "cos²θ/cos²θ"],
+        ["Replace cot θ by cos θ/sin θ", "sin θ · cos θ/sin θ"],
+        ["Replace tan θ by sin θ/cos θ", "cos θ · sin θ/cos θ"],
+        ["Replace sec²θ − 1 by tan²θ", "(sin²θ/cos²θ) · cos²θ"],
+        ["Divide by sec θ by multiplying by cos θ", "(sin θ/cos θ) · cos θ"],
+        ["Divide by cosec θ by multiplying by sin θ", "(cos θ/sin θ) · sin θ"],
+        ["Replace 1 + cot²θ by cosec²θ, then use its reciprocal", "sin²θ/sin²θ"],
+        ["Replace cosec²θ − 1 by cot²θ", "(cos²θ/sin²θ) · (sin²θ/cos²θ)"],
+        ["Write sec θ as 1/cos θ and use a common denominator", "(1 − cos²θ)/cos θ"],
+        ["Replace 1 − sin²θ by cos²θ and sec θ by 1/cos θ", "cos²θ/cos θ"],
+        ["Replace sec θ by 1/cos θ", "sin θ/cos θ"],
+        ["Replace cosec θ and tan θ by their sine and cosine forms", "(1/sin θ) · (sin θ/cos θ)"],
+        ["Expand both squares and cancel the opposite cross terms", "2(sin²θ + cos²θ)"],
+        ["Factor the difference of two squares", "(sin²θ − cos²θ)(sin²θ + cos²θ)"],
+        ["Multiply the conjugates as a difference of squares", "1 − cos²θ"],
+      ];
+      const [why, middle] = substitutions[t], plain = IDS[t][2], answer = scaleExpr(m, plain);
+      return { steps: [
+        step("identity", "rewrite", IDN, [why, IDS[t][0]], middle),
+        ...(middle === plain ? [] : [step("simplify", "simplify", IDN, [middle], plain)]),
+        ...(m > 1 ? [step("factor", "scale-expression", IDN, [m, plain], answer)] : []),
+      ], answer: idsOptions([t, m]).indexOf(answer) };
+    },
     // independent: evaluate every option numerically at several angles; the chosen one must be the only option that
     // agrees with the original expression
     validate: ([t, m], v) => {
@@ -2212,10 +2294,10 @@ export const B14: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "identity": ["sin²θ + cos²θ = 1 and its relatives let us replace an expression with a simpler one."], "factor": ["The number in front is carried along."] };
+      const w: Record<string, string[]> = { "identity": ["sin²θ + cos²θ = 1 and its relatives let us replace an expression with a simpler one."], "simplify": ["Cancel the common factors or apply sin²θ + cos²θ = 1, then express the result in standard form."], "factor": ["The number in front is carried along."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "identity" ? `Using the identities, ${s.inputs[0]} = ${s.value}` : `Multiply by ${s.inputs[0]}: ${s.value}`),
+    explain: (s) => (s.id === "identity" ? `${s.inputs[0]}: ${s.inputs[1]} = ${s.value}` : s.id === "simplify" ? `Simplify the equivalent expression: ${s.inputs[0]} = ${s.value}` : `Multiply by the original factor: ${s.inputs[0]} × (${s.inputs[1]}) = ${s.value}`),
     domain: [[0, IDS.length - 1], [1, 6]],
     difficulty: ([t]) => (t <= 3 || t === 11 ? 1 : t >= 13 ? 3 : 2),
     teach: {
@@ -2246,7 +2328,21 @@ export const B14: Def[] = [
     prompt: ([f1, t1, f2, t2, op]) => `Find the exact value of ${op <= 2 ? `${stdTerm(f1, t1, false)}${op === 2 ? " " : ` ${STDOP[op]} `}${stdTerm(f2, t2, false)}` : `${stdTerm(f1, t1, true)} ${op === 3 ? "+" : "−"} ${stdTerm(f2, t2, true)}`}.`,
     solve: (p) => {
       const [f1, t1, f2, t2, op] = p;
-      return { steps: [step("first", "recall", TR, [FN[f1], ANG[t1]], qstr(TRIG[f1][t1]!)), step("second", "recall", TR, [FN[f2], ANG[t2]], qstr(TRIG[f2][t2]!)), step("combine", ["add", "subtract", "multiply", "add", "subtract"][op], op >= 3 ? "MATH.number.exponents" : SURD, [STDOP[op]], qstr(stdValue(p)))], answer: qstr(stdValue(p)) };
+      const original = [TRIG[f1][t1]!, TRIG[f2][t2]!];
+      const values = op >= 3 ? original.map((v) => qmul(v, v)) : original;
+      const result = stdValue(p);
+      const operation = (["add", "subtract", "multiply", "add", "subtract"] as const)[op];
+      const opText = OP4[operation][0];
+      const rational = (v: Q4) => v.c.slice(1).every((x) => x === 0);
+      return { steps: [
+        step("first", "recall", TR, [FN[f1], ANG[t1]], qstr(original[0])),
+        step("second", "recall", TR, [FN[f2], ANG[t2]], qstr(original[1])),
+        ...(op >= 3 ? original.map((v, i) => rational(v)
+          ? step(`square-${i + 1}`, "multiply", "MATH.number.exponents", [qval(v), qval(v)], qval(values[i]))
+          : step(`square-${i + 1}`, "square-surd", "MATH.number.exponents", [qstr(v)], qstr(values[i]))) : []),
+        ...(values.every(rational) ? [xop(SURD, "combine-numbers", operation, qval(values[0]), qval(values[1]))] : []),
+        step("combine", "simplify-exact", SURD, [qstr(values[0]), opText, qstr(values[1])], qstr(result)),
+      ], answer: qstr(result) };
     },
     // independent: floating-point sine, cosine and tangent of the angles in radians
     validate: ([f1, t1, f2, t2, op], v) => {
@@ -2278,11 +2374,17 @@ export const B14: Def[] = [
       return [0, 1, 2, 3, 4].filter((o) => o !== op).map((o) => stdCombine(TRIG[f1][t1]!, TRIG[f2][t2]!, o)).filter((x) => !qeq(x, right)).map(qstr);
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "first": ["Values for standard angles like 30°, 45° and 60° come from half an equilateral triangle or half a square."], "second": ["Values for standard angles like 30°, 45° and 60° come from half an equilateral triangle or half a square."], "combine": ["Putting in the known values turns the expression into arithmetic."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+    stepWhy: (s) => [s.id === "first" || s.id === "second" ? "A standard angle has an exact ratio from a special right triangle." : s.id.startsWith("square-") ? "A square means multiplying the value by itself before combining it with the other term." : "The operation joins the values of the ratios, not the angles. Keep any radicals exact."],
+    explain: (s) => {
+      if (s.id === "first" || s.id === "second") return `Recall the standard angle value: ${s.inputs[0]} ${s.inputs[1]}° = ${s.value}`;
+      if (s.id.startsWith("square-")) return `Square this value: (${typeof s.inputs[0] === "number" ? fmt(s.inputs[0]) : s.inputs[0]})² = ${typeof s.value === "number" ? fmt(s.value) : s.value}`;
+      if (s.id === "combine-numbers") {
+        const label = "Combine the two rational values";
+      const [a, b] = s.inputs as number[];
+      return `${label}: ${xn(a)} ${OP4[s.op as Op4][0]} ${b < 0 ? `(${xn(b)})` : xn(b)} = ${xn(Number(s.value))}`;
+      }
+      return `Write the exact result: (${s.inputs[0]}) ${s.inputs[1]} (${s.inputs[2]}) = ${s.value}`;
     },
-    explain: (s) => (s.id === "first" || s.id === "second" ? `${s.inputs[0]} ${s.inputs[1]}° = ${s.value}` : `Combine the values: ${s.value}`),
     domain: [[0, 2], [0, 4], [0, 2], [0, 4], [0, 4]],
     keep: (p) => {
       const [f1, t1, f2, t2, op] = p;
@@ -2327,9 +2429,19 @@ export const B14: Def[] = [
       return { type: "triangle", right: true, sides: [g === 1 ? sideStr(s.adj) : g === 2 ? sideStr(s.adj) : "?", g === 2 ? "?" : sideStr(s.hyp), g === 1 ? "?" : sideStr(s.opp)], angles: ["", "θ", ""] };
     },
     solve: ([g, p, q, a]) => {
-      const s = ratioSides(g, p, q);
-      const third = g === 0 ? s.adj : g === 1 ? s.opp : s.hyp;
-      return { steps: [step("sides", "write", TR, [RN[g], p, q], `${p} and ${q}`), step("third", "pythagoras", PYTH, [p, q], sideStr(third)), step("ratio", "divide", TR, [RN[a]], ratioOf(a, s))], answer: ratioOf(a, s) };
+      const sides = ratioSides(g, p, q);
+      const third = g === 0 ? sides.adj : g === 1 ? sides.opp : sides.hyp;
+      const [top, bottom] = [[sides.opp, sides.hyp], [sides.adj, sides.hyp], [sides.opp, sides.adj], [sides.hyp, sides.opp], [sides.hyp, sides.adj], [sides.adj, sides.opp]][a];
+      const answer = sdiv(top, bottom);
+      const square = g === 2 ? p * p + q * q : q * q - p * p;
+      return { steps: [
+        step("sides", "write", TR, [RN[g], p, q], `${p} and ${q}`),
+        xop(PYTH, "square-first", "multiply", p, p),
+        xop(PYTH, "square-second", "multiply", q, q),
+        xop(PYTH, "side-square", g === 2 ? "add" : "subtract", q * q, p * p),
+        step("third", "root", PYTH, [square], sideStr(third)),
+        step("ratio", "form-ratio", TR, [RN[a], sideStr(top), sideStr(bottom)], answer),
+      ], answer };
     },
     // independent: the angle itself, by inverse trigonometry in floating point
     validate: ([g, p, q, a], v) => {
@@ -2362,11 +2474,15 @@ export const B14: Def[] = [
       return [0, 1, 2, 3, 4, 5].filter((b) => b !== a).map((b) => ratioOf(b, s)).filter((x) => !close(ev(x), right));
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "sides": ["A trigonometric ratio compares two sides of a right triangle, so we draw one with those sides."], "third": ["Pythagoras gives the third side."], "ratio": ["With all three sides known, any ratio can be read off."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+    stepWhy: (s) => [s.id === "sides" ? "Each trigonometric ratio names two sides of the right triangle." : s.id === "ratio" ? "Use the sides in the order specified by the definition of the requested ratio." : s.id === "third" ? "A side length is positive, so use the positive root." : "Pythagoras adds the squares of the legs to give the hypotenuse squared."],
+    explain: (s) => {
+      if (s.id === "sides") return `Read the given sides: ${s.inputs[0]} θ = ${s.inputs[1]}/${s.inputs[2]}`;
+      if (s.id === "third") return `Take the positive square root: √${s.inputs[0]} = ${s.value}`;
+      if (s.id === "ratio") return `Form the requested ratio: ${s.inputs[0]} θ is ${s.inputs[1]} divided by ${s.inputs[2]}, which simplifies to ${s.value}`;
+      const label = s.id === "square-first" ? "Square the first given side" : s.id === "square-second" ? "Square the second given side" : "Find the square of the missing side";
+      const [a, b] = s.inputs as number[];
+      return `${label}: ${xn(a)} ${OP4[s.op as Op4][0]} ${b < 0 ? `(${xn(b)})` : xn(b)} = ${xn(Number(s.value))}`;
     },
-    explain: (s) => (s.id === "sides" ? `${s.inputs[0]} θ = ${s.inputs[1]}/${s.inputs[2]}: take those two sides of a right triangle` : s.id === "third" ? `By Pythagoras the third side is ${s.value}` : `${s.inputs[0]} θ = ${s.value}`),
     domain: [[0, 2], [1, 9], [1, 10], [0, 5]],
     keep: ([g, p, q, a]) => gcd(p, q) === 1 && (g === 2 ? p * p + q * q <= 100 : p < q) && a !== g && a !== g + 3,
     cap: 400,
@@ -2543,7 +2659,7 @@ export const B14: Def[] = [
       const g = grouped(p.slice(1));
       const us = [-2, -1, 0, 1, 2];
       const vals = us.map((u) => (p[0] === 0 ? u * g.h : u));
-      return { steps: [step("deviations", "subtract", GM, [p[0] === 0 ? "d" : "u"], vals.join(", ")), step("sum", "multiply", GM, [], stepSum(p))], answer: stepSum(p) };
+      return { steps: [step("deviations", "list", GM, [p[0] === 0 ? "d" : "u"], vals.join(", ")), step("sum", "read", GM, [], stepSum(p))], answer: stepSum(p) };
     },
     // independent: from the totals: Σf(x − a) = Σfx − a·Σf (divided by h for u), with the class marks added up directly
     validate: (p, v) => {
@@ -2604,7 +2720,17 @@ export const B14: Def[] = [
     },
     solve: (p) => {
       const t = fmedOf(p);
-      return { steps: [step("n", "add", "MATH.number.addition", t.fs, t.N), step("cf", "add", GM, [t.N % 2 ? `${(t.N + 1) / 2}th` : `${t.N / 2}th and ${t.N / 2 + 1}th`], t.cf.join(", ")), step("median", "read", GM, [], dv(t.med))], answer: dv(t.med) };
+      const positions = t.N % 2 ? [(t.N + 1) / 2] : [t.N / 2, t.N / 2 + 1];
+      const middle = positions.map((pos, i) => {
+        const row = t.cf.findIndex((cf) => cf >= pos);
+        return step(`middle-${i + 1}`, "locate-observation", GM, [pos, row ? t.cf[row - 1] : 0, t.cf[row]], t.xs[row]);
+      });
+      const middleValues = middle.map((s) => Number(s.value));
+      return {
+        steps: [step("cf", "list", GM, positions, t.cf.join(", ")), ...middle,
+          ...(middleValues.length === 2 ? [xop(GM, "middle-sum", "add", middleValues[0], middleValues[1]), xop(GM, "median-average", "divide", middleValues[0] + middleValues[1], 2)] : [])],
+        answer: dv(t.med),
+      };
     },
     // independent: write out every value as often as its frequency, sort, and take the middle
     validate: (p, v) => {
@@ -2633,11 +2759,14 @@ export const B14: Def[] = [
       return t.xs.filter((x) => !close(x, t.med)).map(dv);
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "n": ["We need the number of values to find where the middle is."], "cf": ["Running totals show which value is in each position, so we can find the middle ones."], "median": ["The median is the value in the middle position."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+    stepWhy: (s) => [s.id === "cf" ? "Running totals locate the rows containing the middle observations." : s.op === "locate-observation" ? "Read down to the first cumulative frequency that reaches the position." : "For an even count, the median is the mean of the two middle observations."],
+    explain: (s) => {
+      if (s.id === "cf") return `Locate the middle position: ${s.inputs.join(" and ")} in the cumulative totals ${s.value}`;
+      if (s.op === "locate-observation") return `Read the value at position ${s.inputs[0]}: it lies above ${s.inputs[1]} and at or below ${s.inputs[2]}, so this observation is ${s.value}`;
+      const label = s.id === "middle-sum" ? "Add the two middle values" : "Divide by two to find the median";
+      const [a, b] = s.inputs as number[];
+      return `${label}: ${xn(a)} ${OP4[s.op as Op4][0]} ${b < 0 ? `(${xn(b)})` : xn(b)} = ${xn(Number(s.value))}`;
     },
-    explain: (s) => (s.id === "n" ? `N = Σf = ${s.value}` : s.id === "cf" ? `The cumulative frequencies are ${s.value}; the median is the ${s.inputs[0]} observation` : `So the median is ${s.value}`),
     domain: [[1, 30], [1, 5], [0, 39]],
     cap: 300,
     difficulty: (p) => (fmedOf(p).N % 2 ? 1 : fmedOf(p).med % 1 ? 3 : 2),
