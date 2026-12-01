@@ -4,6 +4,26 @@
  "entries": [
   {
    "date": "2026-12-01",
+   "status": "built",
+   "title": "Show the measurements and calculations behind 14 more kinds of geometry question",
+   "what": "The working now shows the steps for tangent lengths and angles, sectors, pyramids, shells, recasting solids and related questions. Each numerical calculation uses its own inputs. All 10,658 typed, multiple-choice and story variants kept their prompts, answers, choices and wrong-answer predictions.",
+   "links": [
+    {
+     "label": "Tangents (child's view)",
+     "href": "/year/#try-skill=MATH.geometry.circle-tangents"
+    },
+    {
+     "label": "Combined solids (child's view)",
+     "href": "/year/#try-skill=MATH.measurement.combined-solids"
+    },
+    {
+     "label": "Pyramids (child's view)",
+     "href": "/year/#try-skill=MATH.measurement.pyramids"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-01",
    "status": "live",
    "commit": "cf0273b",
    "pr": 428,

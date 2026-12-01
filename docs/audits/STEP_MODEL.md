@@ -17,12 +17,12 @@ and claims no arithmetic.
 | | families | steps |
 | --- | --: | --: |
 | all families | 1119 | |
-| breaking the contract | 272 | |
+| breaking the contract | 258 | |
 | wrong | 80 | 2184 |
-| opaque | 177 | 6178 |
+| opaque | 163 | 5722 |
 | arity | 41 | 1121 |
 
-## Migrated families (31), checked on up to 400 questions each
+## Migrated families (45), checked on up to 400 questions each
 
 | family | skill | questions | broken steps | answer ≠ last step |
 | --- | --- | --: | --: | --: |
@@ -57,8 +57,22 @@ and claims no arithmetic.
 | `atmag` | vectors.algebra | 300 | 0 | 0 |
 | `aeperar` | measurement.area-squares | 400 | 0 | 0 |
 | `afapr` | measurement.area-perimeter-relation | 300 | 0 | 0 |
+| `amceva` | geometry.ceva-menelaus | 300 | 0 | 0 |
+| `amclock` | measurement.sectors | 300 | 0 | 0 |
+| `amfrust` | measurement.frustum | 300 | 0 | 0 |
+| `ampyrp` | measurement.pyramids | 400 | 0 | 0 |
+| `ampyrs` | measurement.pyramids | 92 | 0 | 0 |
+| `ampyrv` | measurement.pyramids | 300 | 0 | 0 |
+| `amrecast` | measurement.combined-solids | 300 | 0 | 0 |
+| `amrop` | number.real-numbers | 400 | 0 | 0 |
+| `amsecinv` | measurement.sectors | 212 | 0 | 0 |
+| `amseg` | measurement.sectors | 122 | 0 | 0 |
+| `amshell` | measurement.cones-spheres | 300 | 0 | 0 |
+| `amsph` | measurement.cones-spheres | 112 | 0 | 0 |
+| `amtang` | geometry.circle-tangents | 248 | 0 | 0 |
+| `amtlen` | geometry.circle-tangents | 300 | 0 | 0 |
 
-## Families still breaking the contract (272)
+## Families still breaking the contract (258)
 
 | family | skill | wrong | opaque | arity |
 | --- | --- | --: | --: | --: |
@@ -212,20 +226,6 @@ and claims no arithmetic.
 | `alratl` | algebra.rational-expressions |  | 30 |  |
 | `alrop` | algebra.rational-expressions |  | 45 |  |
 | `alsump` | sequences.power-sums |  | 30 |  |
-| `amceva` | geometry.ceva-menelaus |  | 60 |  |
-| `amclock` | measurement.sectors |  | 30 |  |
-| `amfrust` | measurement.frustum |  | 40 |  |
-| `ampyrp` | measurement.pyramids |  | 53 |  |
-| `ampyrs` | measurement.pyramids |  | 30 |  |
-| `ampyrv` | measurement.pyramids |  | 10 |  |
-| `amrecast` | measurement.combined-solids |  | 14 |  |
-| `amrop` | number.real-numbers |  | 14 |  |
-| `amsecinv` | measurement.sectors |  | 32 |  |
-| `amseg` | measurement.sectors |  | 75 |  |
-| `amshell` | measurement.cones-spheres |  | 50 |  |
-| `amsph` | measurement.cones-spheres |  | 14 |  |
-| `amtang` | geometry.circle-tangents |  | 17 |  |
-| `amtlen` | geometry.circle-tangents |  | 17 |  |
 | `anfmed` | statistics.grouped-mean |  | 30 |  |
 | `angstep` | statistics.grouped-mean |  | 60 |  |
 | `anidsimp` | trigonometry.identities |  | 19 |  |
