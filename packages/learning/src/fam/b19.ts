@@ -2881,9 +2881,9 @@ const asbayes: Def = {
     const joint = sh.map((s, i) => s * r[i]);
     const tot = joint.reduce((a, b) => a + b, 0);
     // step-model@1: the share and the defect rate as probabilities (tenths and per cent), their product, the sum of the
-    // joint chances, then the exact division
+    // joint chances, then the exact division (top and bottom times 1000, so it is a division of whole numbers)
     const c = (x: number) => Number(x.toPrecision(12));
-    return { steps: [S("joint", "multiply", COND, [c(sh[p[5]] / 10), c(r[p[5]] / 100)], c(joint[p[5]] / 1000)), S("total", "add", BAY, joint.map((j) => c(j / 1000)), c(tot / 1000)), S("bayes", "divide", BAY, [c(joint[p[5]] / 1000), c(tot / 1000)], joint[p[5]] / tot)], answer: joint[p[5]] / tot };
+    return { steps: [S("joint", "multiply", COND, [c(sh[p[5]] / 10), c(r[p[5]] / 100)], c(joint[p[5]] / 1000)), S("total", "add", BAY, joint.map((j) => c(j / 1000)), c(tot / 1000)), S("bayes", "divide", BAY, [joint[p[5]], tot], joint[p[5]] / tot)], answer: joint[p[5]] / tot };
   },
   // independent: count 10 000 bolts one by one (natural frequencies) and the defective ones from machine j
   validate: (p, v) => {
@@ -2922,7 +2922,7 @@ const asbayes: Def = {
       "total": ["A defective bolt came from exactly one machine, so add the three joint chances to get the total probability."],
       "bayes": ["Given that the bolt is defective, the chance it came from this machine is its share of all the defectives."],
     }),
-  explain: (s) => (s.id === "joint" ? `P(${"machine"} and defective) = ${Math.round(Number(s.inputs[0]) * 100)}% × ${Math.round(Number(s.inputs[1]) * 100)}% = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "total" ? `Total probability of a defective bolt = ${s.inputs.join(" + ")} = ${s.value}` : `Bayes: divide the machine's share of defectives by the total: ${s.inputs[0]} ÷ ${s.inputs[1]}`),
+  explain: (s) => (s.id === "joint" ? `P(${"machine"} and defective) = ${Math.round(Number(s.inputs[0]) * 100)}% × ${Math.round(Number(s.inputs[1]) * 100)}% = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "total" ? `Total probability of a defective bolt = ${s.inputs.join(" + ")} = ${s.value}` : `Bayes: divide the machine's share of defectives by the total; times 1000 top and bottom, that is ${s.inputs[0]} ÷ ${s.inputs[1]}`),
   domain: [[1, 8], [1, 9], [1, 9], [1, 9], [1, 9], [0, 2]],
   cap: 400,
   difficulty: (p) => (shares(p).length === 2 ? 1 : p[0] + p[1] < 10 && p[2] === p[3] ? 2 : 3),
