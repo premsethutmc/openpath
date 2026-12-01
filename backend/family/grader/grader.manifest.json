@@ -14,7 +14,7 @@
   "research/geometry-reasoner/geometry_reasoner/worker.py": "88580574b3f3ee656c51918f822cc8c27d2454ce71ef965e5074420607c26b51"
  },
  "entry": "packages/learning/src/server-grader.ts",
- "sha256": "640424901eb318d588cd58a052bc4af33d02c8a71a2f2d8eb4ab52c1cead5c2e",
+ "sha256": "a8c46b85ed2b8e3cac097d3eba2063b19e8c1cc1eb5bc0f719e4a1c4ce343d08",
  "inputs": {
   "content/english/framework/en-0.2.0.json": "29d5e2f911093de7d2eb78e2e8f2259512f5559f8b1d999f5545c084094f5031",
   "content/learning/competency-additions.v1.json": "2f85fc98f562c664f5accc0760f82614cab897c1917126ef3fdb6752c2b3d0be",
@@ -118,7 +118,7 @@
   "content/learning/library.v1.json": "6ec0a6f343d196fb2a02f9cb294d3c05d11fa8ec3469ead8820f99428fd89636",
   "content/learning/machine-validation.v1.json": "0807226512baa49a3f6d0cee9470cc4a0676a8fd1861bee2b4b09e1cde5244c6",
   "content/learning/mapping-exemplars.v1.json": "2e321587d70fccd32e395f21cf24d4ac4bbfbe52abc7d631b6acecc07dab8f61",
-  "content/learning/method-alignment.v1.json": "6bfbd0d2e15326a8d745190792e4cf1f6207cbc552a728b4e89934ec349c46cd",
+  "content/learning/method-alignment.v1.json": "9477ad0126f67a89cdd2fa6c91f2bd75f3caedb3c91f4a40b7eb7c40d282d231",
   "content/learning/modules.v1.json": "acb55049bd752eed7a64744d3b7f282d37a67c8cc52f5768b789516d92f3721b",
   "content/learning/problems.v1.json": "2d0cca6da92e398d4077e07be65162787e59652cda5319b8928ab0ab52c4e727",
   "content/learning/question-status.v1.json": "4a368546d264f94ed741ac32a4aebe75d610bbdd55e8f39aae17809a82144a61",
