@@ -14,6 +14,7 @@ import { mx } from "../year/MatrixText";
 import "./owner.css";
 import changes from "../../../content/owner/changes.v1.json";
 import lab from "../../../content/owner/child-lab.v1.json";
+import { Rehearsal } from "./Rehearsal";
 import { stepWhys } from "../../../packages/learning/src/families";
 
 /** one draw per page load: the picture questions change when the page is opened again, not while it is being read */
@@ -104,7 +105,7 @@ function Lab() {
 }
 
 function App() {
-  const [view, setView] = useState(location.hash === "#changes" ? "changes" : location.hash === "#lab" ? "lab" : "maths");
+  const [view, setView] = useState(location.hash === "#changes" ? "changes" : location.hash === "#lab" || location.hash === "#rehearsal" ? "lab" : "maths");
   const [topic, setTopic] = useState(topics[0]);
   const [q, setQ] = useState("");
   const all = useMemo(() => skillsOf(topic), [topic]);
@@ -113,7 +114,7 @@ function App() {
   return (
     <main className="owner">
       <nav className="chips" aria-label="Pages"><button className={view === "changes" ? "chip on" : "chip"} onClick={() => { setView("changes"); history.replaceState(null, "", "#changes"); }}>What changed</button><button className={view === "maths" ? "chip on" : "chip"} onClick={() => { setView("maths"); history.replaceState(null, "", "#"); }}>Maths by topic</button><button className={view === "lab" ? "chip on" : "chip"} onClick={() => { setView("lab"); history.replaceState(null, "", "#lab"); }}>Child lab</button></nav>
-      {view === "lab" ? <><h1>Child lab</h1><p className="muted">Simulated children, each with a real slip (a dropped minus sign, 7 × 8 = 54, no carrying), go through the app on every change. Every answer is worked out from the question’s own words with the child’s slips, never copied from the answer key. Each scenario says what it assumes a lesson does; a lesson shown is never counted as learning. A scenario the app handles must keep passing, or the change cannot go in. This shows how the app behaves; only real children can show that they learn.</p><Lab /></> : view === "changes" ? <><h1>What changed</h1><p className="muted">Newest first. Each change links to the exact place to see it.</p><Changes /></> : <>
+      {view === "lab" ? <><h1>Child lab</h1><p className="muted">Simulated children, each with a real slip (a dropped minus sign, 7 × 8 = 54, no carrying), go through the app on every change. Every answer is worked out from the question’s own words with the child’s slips, never copied from the answer key. Each scenario says what it assumes a lesson does; a lesson shown is never counted as learning. A scenario the app handles must keep passing, or the change cannot go in. This shows how the app behaves; only real children can show that they learn.</p><Rehearsal /><h2>Scenarios</h2><Lab /></> : view === "changes" ? <><h1>What changed</h1><p className="muted">Newest first. Each change links to the exact place to see it.</p><Changes /></> : <>
       <h1>Maths, topic by topic</h1>
       <p className="muted">Everything a learner is told, and where the checks stand. This page always shows the version that is live.</p>
       <nav className="chips" aria-label="Topics">{topics.map((x) => <button key={x} className={x === topic ? "chip on" : "chip"} onClick={() => { setTopic(x); setQ(""); }}>{topicName(x)}</button>)}</nav>

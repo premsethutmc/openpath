@@ -123,6 +123,34 @@ const radiusOf = (prompt: string, f: Arith) => { const r = new RegExp(`radius (?
 const piOf = (prompt: string) => (/π = 3\.14/.test(prompt) ? 3.14 : /π = 22\/7/.test(prompt) ? 22 / 7 : NaN);
 
 export const WORKERS: Record<string, Worker> = {
+  // ── the slips' own skills: the questions the app asks to check one operation on its own ──
+  // a written calculation, or a quiz score (right × points + wrong × (−1)), or a temperature falling by d every hour for n hours
+  aiintx: (_p, f, q) => {
+    const v = workOut(q.prompt, f); if (v !== null) return written(v);
+    const quiz = /scores \+(\d+) and every wrong answer scores −(\d+)\. \w+ gives (\d+) right answers and (\d+) wrong/.exec(q.prompt);
+    if (quiz) return written(f("add", f("multiply", num(quiz[3]), num(quiz[1])), f("multiply", num(quiz[4]), -num(quiz[2]))));
+    const temp = /was (−?\d+) °C\. It then fell by (\d+) °C every hour for (\d+) hours/.exec(q.prompt);
+    if (temp) return written(f("add", num(temp[1]), f("multiply", num(temp[3]), -num(temp[2]))));
+    return "?";
+  },
+  // how far up from the first to the second: second − first
+  aitemp: (_p, f, q) => { const ns = (q.prompt.match(/−?\d+(?= ?(?:°C|m\b))/g) ?? []).map(num); return ns.length === 2 ? written(f("subtract", ns[1], ns[0])) : "?"; },
+  // a start, then each rise added and each fall subtracted, in order
+  aimulti: (_p, f, q) => {
+    const start = /(?:was|starts at floor|is at) (−?\d+)/.exec(q.prompt); if (!start) return "?";
+    let v = num(start[1]); const moves = [...q.prompt.slice(start.index + start[0].length).matchAll(/(risen(?: again)? by|rises|up|fell by|down|dives down) (\d+)/g)];
+    if (!moves.length) return "?";
+    for (const m of moves) v = /fell|down/.test(m[1]) ? f("subtract", v, num(m[2])) : f("add", v, num(m[2]));
+    return written(v);
+  },
+  // a decimal shared or measured out: the first amount ÷ the second
+  aidword: (_p, f, q) => { const ns = (q.prompt.match(/\d+(?:\.\d+)?/g) ?? []).map(Number); return ns.length >= 2 ? written(f("divide", ns[0], ns[1])) : "?"; },
+  // a/b + c/d, on the learner's own arithmetic
+  faddu: ([a, b, c, d], f) => written(f("add", a / b, c / d)),
+  // two fractions in a story: put together (added) or taken away (subtracted); the last parameter says which
+  aefword: (p, f, q) => { const fr = [...q.prompt.matchAll(/(\d+)\/(\d+)/g)].map((m) => num(m[1]) / num(m[2])); return fr.length === 2 ? written(f(p.at(-1) === 1 ? "subtract" : "add", fr[0], fr[1])) : "?"; },
+  // a + ? = total: total − a
+  admental: (_p, f, q) => { const m = /([\d,]+) \+ \? = ([\d,]+)/.exec(q.prompt); return m ? written(f("subtract", Number(m[2].replace(/,/g, "")), Number(m[1].replace(/,/g, "")))) : "?"; },
   // ── Chapter 1: relations and functions ──
   // (f ∘ g)(t): the inner function at t, then the outer at that value
   alcomp: (_p, f, q) => {
@@ -464,9 +492,25 @@ export function classify(rows: Row[], original: string, slip: RehearsalSlip, end
     questions: rows.filter((r) => r.qid).length, between: back >= 0 ? rows.slice(firstOn + 1, back).filter((r) => r.qid).length : null, failure, firstWrong,
     stuck: rows.filter((r) => r.qid && (r.provenance === "unsupported" || (r.right === null && r.provenance === "computed"))).length };
 }
+/** a plain number or fraction written as text ("−3", "13/5", "2.5"), else null */
+export function valueOf(t: string): number | null { const m = /^\s*(-?\d+(?:\.\d+)?)(?:\/(\d+))?\s*$/.exec(t.replace(/−/g, "-")); return m ? Number(m[1]) / (m[2] ? Number(m[2]) : 1) : null; }
 /** a learner with one slip meets the problem, gets it wrong on its own working, and the Recovery screen runs until it ends */
 export function rehearse(original: string, slip: RehearsalSlip, max = 60) {
   const kid = new Kid(slip, { workers: WORKERS });
+  // a lesson on any skill that is right for the slip repairs it (the same assumption as ./kid.ts, over the slip's accepted skills)
+  const taught = kid.taught.bind(kid);
+  kid.taught = (c: string) => { taught(c); if (slip.accepts.includes(skillOf(c))) kid.active.delete(slip.id); };
+  // a multiple-choice question whose choices do not include the learner's own answer: it picks the choice nearest in value
+  // to that answer (when the answer and the choices are plain numbers or fractions; otherwise it cannot choose)
+  const own = kid.answer.bind(kid);
+  kid.answer = (qid: string) => {
+    const r = own(qid), q = question(qid);
+    if (q.type !== "choice" || r.provenance !== "computed" || /^[ABCD]$/.test(r.text)) return r;
+    const v = valueOf(r.text), opts = (q.options ?? []).map(valueOf);
+    if (v === null || opts.some((o) => o === null)) return r;
+    const i = opts.reduce((b, o, k) => (Math.abs(o! - v) < Math.abs(opts[b]! - v) ? k : b), 0);
+    return { ...r, text: "ABCD"[i], note: `nearest choice to its own answer ${r.text}` };
+  };
   const run = new LabRun("class10-rehearsal", kid as never, { grade: 10, board: "tn" });
   run.answer(original, "original", "year", "attempt", null);
   const end = run.recover(original, max);

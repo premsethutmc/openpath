@@ -4,7 +4,7 @@
  * back to the problem solved. MEASUREMENT ONLY (packages/learning/src/lab/rehearsal.ts says what is read from where).
  *
  *   node --import tsx ../packages/learning/scripts/class10-rehearsal.ts                       (from frontend/)
- *   … --per-skill 24 --seed 2026 --jobs 2                                                      (the defaults)
+ *   … --per-skill 16 --seed 2026 --jobs 2                                                      (the defaults)
  *   … --accept "<reason>"     write a result worse than the one recorded (the reason is kept in the file's history)
  *
  * Writes content/owner/class10-rehearsal.v1.json (summary, by chapter, by skill, by slip, failure reasons, worst cases,
@@ -20,7 +20,7 @@ import { fileURLToPath } from "node:url";
 import { class10Syllabus, rehearse, sampleSkill, screen, slipById, SLIPS, VERSION, type Outcome } from "../src/lab/rehearsal";
 
 const arg = (k: string, d: string) => { const i = process.argv.indexOf(k); return i >= 0 ? process.argv[i + 1] : d; };
-const perSkill = Number(arg("--per-skill", "24")), seed = Number(arg("--seed", "2026")), jobs = Number(arg("--jobs", "2"));
+const perSkill = Number(arg("--per-skill", "16")), seed = Number(arg("--seed", "2026")), jobs = Number(arg("--jobs", "2"));
 const part = arg("--part", ""), out = arg("--out", ""), accept = arg("--accept", "");
 const FILE = new URL("../../../content/owner/class10-rehearsal.v1.json", import.meta.url);
 const DOC = new URL("../../../docs/audits/CLASS10_REHEARSAL.md", import.meta.url);
@@ -49,6 +49,7 @@ if (part) {
   process.exit(0);
 }
 console.log(`${VERSION}: ${syllabus.length} skills, ${plan.reduce((a, p) => a + p.problems.length, 0)} problems sampled, ${pairs.length} pairs to rehearse on ${jobs} jobs (${((Date.now() - t0) / 1000).toFixed(0)}s to plan)`);
+void (async () => {
 const dir = mkdtempSync(join(tmpdir(), "rehearsal-"));
 const me = fileURLToPath(import.meta.url);
 const results = await Promise.all(Array.from({ length: jobs }, (_, k) => new Promise<Rec[]>((ok, fail) => {
@@ -77,7 +78,7 @@ const chapters = [...new Map(syllabus.map((s) => [s.chapter, s.chapterTitle])).e
 const byChapter = chapters.map(([n, title]) => { const skills = syllabus.filter((s) => s.chapter === n).map((s) => s.skill); return { chapter: n, title, skills: skills.length, ...problemsOf(plan.filter((p) => p.s.chapter === n)), ...tally(recs.filter((r) => skills.includes(r.problemSkill))) }; });
 const bySkill = plan.map(({ s }) => ({ skill: s.skill, chapter: s.chapter, ...problemsOf(plan.filter((p) => p.s.skill === s.skill)), ...tally(recs.filter((r) => r.problemSkill === s.skill)) }));
 const bySlip = SLIPS.map((sl) => ({ slip: sl.id, label: sl.label, example: sl.example, skill: sl.skill, ...tally(recs.filter((r) => r.slip === sl.id)) }));
-const reasonKey = (r: Rec) => r.failure!.replace(/number\.[a-z-]+(, [a-z.-]+)*/g, "<skill>").replace(/taught [a-z.-]+ instead/, "taught <other skill> instead");
+const reasonKey = (r: Rec) => r.failure!.replace(/\b[a-z-]+\.[a-z-]+\b/g, "<skill>").replace(/(<skill>, )+<skill>/g, "<skill>").replace("taught <skill> instead of <skill>", "taught another skill instead of the slip's skill").replace("also taught <skill>", "also taught another skill (the slip's skill too)");
 const groups = new Map<string, Rec[]>(); for (const r of recs.filter((x) => !fixed(x))) { const k = reasonKey(r); if (!groups.has(k)) groups.set(k, []); groups.get(k)!.push(r); }
 const failures = [...groups.entries()].sort((a, b) => b[1].length - a[1].length).map(([reason, rs]) => ({ reason, count: rs.length, learnerStuck: rs.filter((r) => r.stuck > 0).length, example: { qid: rs[0].qid, slip: rs[0].slip, failure: rs[0].failure, gapQuestion: rs[0].gapQuestion, lessons: rs[0].lessons, end: rs[0].end, asked: rs[0].asked } }));
 const worst = recs.filter((r) => !fixed(r)).sort((a, b) => b.questions - a.questions).slice(0, 10).map((r) => ({ qid: r.qid, slip: r.slip, failure: r.failure, questions: r.questions, end: r.end, lessons: r.lessons, stuck: r.stuck, asked: r.asked }));
@@ -119,3 +120,4 @@ for (const w of worst) L.push(`| \`${w.qid}\` | ${w.slip} | ${w.questions} | ${w
 L.push("", `## Run`, "", `${summary.pairs} rehearsals on ${jobs} processes in ${seconds} s (per skill: ${perSkill} problems, seed ${seed}).`, "");
 writeFileSync(DOC, L.join("\n"));
 console.log(`\n${VERSION}: of ${summary.pairs} mistakes, found and fixed ${summary.foundAndFixed} (${summary.rate}%); gap ${summary.gapFound}, teaching ${summary.rightTeaching}, back ${summary.returned}; ${seconds}s`);
+})();

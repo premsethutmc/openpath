@@ -37,3 +37,19 @@ test("changes@1: every change says what and links to the exact place to see it, 
     }
   });
 });
+
+test("class10-rehearsal@1: the owner sees the rehearsal's headline and its table by chapter, beside the child lab", async () => {
+  const { createElement } = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { Rehearsal } = await import("./Rehearsal");
+  const card = (await import("../../../content/owner/class10-rehearsal.v1.json")).default;
+  const html = renderToStaticMarkup(createElement(Rehearsal));
+  const s = card.summary;
+  assert.ok(html.includes('id="rehearsal"'));
+  assert.ok(html.includes(`Of ${s.pairs} struggling-learner mistakes in Class 10 problems, the app found and fixed ${s.foundAndFixed} (${s.rate}%).`));
+  for (const c of card.byChapter) assert.ok(html.includes(`<td>${c.chapter}. ${c.title}</td><td>${c.pairs}</td>`), `chapter ${c.chapter}`);
+  const { readFileSync } = await import("node:fs");
+  const main = readFileSync(new URL("./Main.tsx", import.meta.url), "utf8");
+  assert.match(main, /location\.hash === "#rehearsal"/);
+  assert.match(main, /<Rehearsal \/><h2>Scenarios<\/h2><Lab \/>/);
+});
