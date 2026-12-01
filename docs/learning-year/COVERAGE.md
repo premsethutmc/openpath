@@ -931,24 +931,24 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | akcode: Encoding and decoding with shift and substitution codes | `MATH.reasoning.coding-ciphers` | 450 | 0 | 150/150/150 | `cb17db62` |
 | akprim: Primary or secondary data? | `MATH.statistics.data-frequency` | 303 | 0 | 148/155/0 | `c1f74403` |
 | akmex: Mutually exclusive and exhaustive events | `MATH.probability.chance-language` | 118 | 0 | 8/19/91 | `dd812140` |
-| alpmul: Multiplying a binomial by a trinomial | `MATH.algebra.polynomials` | 400 | 0 | 20/280/100 | `0ddcf4bd` |
+| alpmul: Multiplying a binomial by a trinomial | `MATH.algebra.polynomials` | 400 | 0 | 20/280/100 | `f0a2319d` |
 | alpdiv: The quotient when a cubic is divided by x − r | `MATH.algebra.polynomials` | 400 | 0 | 2/286/112 | `fcd0f27f` |
 | alrem: The remainder theorem | `MATH.algebra.factor-theorem` | 400 | 0 | 70/199/131 | `78d91f38` |
 | alfack: Finding k so that x − r is a factor | `MATH.algebra.factor-theorem` | 300 | 0 | 77/152/71 | `e1576c64` |
-| alcub: All the zeros of a cubic, by the factor theorem | `MATH.algebra.factor-theorem` | 165 | 0 | 81/28/56 | `dfa1b2fe` |
+| alcub: All the zeros of a cubic, by the factor theorem | `MATH.algebra.factor-theorem` | 165 | 0 | 81/28/56 | `160adf4b` |
 | alrule: The rule behind a table of values | `MATH.algebra.linear-two-variables` | 300 | 0 | 51/186/63 | `4babe891` |
 | alsol2: Completing a solution of ax + by = c | `MATH.algebra.linear-two-variables` | 300 | 0 | 112/158/30 | `41e30db6` |
 | algcd: GCD of two quadratics | `MATH.algebra.polynomial-gcd-lcm` | 300 | 0 | 18/114/168 | `0279c287` |
-| allcm: LCM of two quadratics | `MATH.algebra.polynomial-gcd-lcm` | 300 | 0 | 35/109/156 | `eb255be0` |
-| alratl: A rational expression in lowest terms | `MATH.algebra.rational-expressions` | 300 | 0 | 18/116/166 | `f76e3e86` |
+| allcm: LCM of two quadratics | `MATH.algebra.polynomial-gcd-lcm` | 300 | 0 | 35/109/156 | `2cad3954` |
+| alratl: A rational expression in lowest terms | `MATH.algebra.rational-expressions` | 300 | 0 | 18/116/166 | `3aad9fb2` |
 | alratx: Excluded values of a rational expression | `MATH.algebra.rational-expressions` | 300 | 0 | 57/137/106 | `4ae10148` |
 | alcomp: Evaluating a composite function | `MATH.algebra.function-operations` | 400 | 0 | 58/257/85 | `4776f8b2` |
 | alcompx: The composite of two linear functions | `MATH.algebra.function-operations` | 400 | 0 | 17/74/309 | `a7003eae` |
 | alsys: Solving a pair of linear equations | `MATH.algebra.linear-systems` | 500 | 0 | 91/292/117 | `28c440b8` |
 | alsysw: A pair of linear equations from a shopping problem | `MATH.algebra.linear-systems` | 300 | 0 | 124/81/95 | `09aa89d4` |
 | alcons: How many solutions a pair of equations has | `MATH.algebra.linear-systems` | 360 | 0 | 146/108/106 | `caf89571` |
-| al3sys: Solving three linear equations in three variables | `MATH.algebra.linear-systems-three-variables` | 300 | 0 | 75/38/187 | `de232662` |
-| alpsq: The square root of a perfect-square polynomial | `MATH.algebra.polynomial-square-root` | 300 | 0 | 18/122/160 | `b7bf8e2c` |
+| al3sys: Solving three linear equations in three variables | `MATH.algebra.linear-systems-three-variables` | 300 | 0 | 75/38/187 | `9bb5e02b` |
+| alpsq: The square root of a perfect-square polynomial | `MATH.algebra.polynomial-square-root` | 300 | 0 | 18/122/160 | `fe541072` |
 | alsym: A symmetric expression in the zeros of a quadratic | `MATH.algebra.polynomial-zeros` | 450 | 0 | 37/261/152 | `d682da65` |
 | alform: A quadratic polynomial from its zeros | `MATH.algebra.polynomial-zeros` | 456 | 0 | 150/162/144 | `f0363aa6` |
 | alqline: Which line to draw with y = ax² to solve a quadratic | `MATH.algebra.quadratic-graphs` | 300 | 0 | 36/114/150 | `afb4425a` |
@@ -962,13 +962,13 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | altria: The area of a triangle from its vertices | `MATH.coordinate.polygon-area` | 400 | 0 | 6/137/257 | `2831cdb0` |
 | alcoll: The unknown coordinate that makes three points collinear | `MATH.coordinate.polygon-area` | 300 | 0 | 35/32/233 | `22ecb1fa` |
 | alangle: Angles in a circle | `MATH.geometry.circle-theorems` | 628 | 0 | 263/233/132 | `a5a9abc1` |
-| alchord: Chords and their distance from the centre | `MATH.geometry.circle-theorems` | 208 | 0 | 16/72/120 | `7b45b7ff` |
+| alchord: Chords and their distance from the centre | `MATH.geometry.circle-theorems` | 208 | 0 | 16/72/120 | `178063ae` |
 | altheo: Which circle fact justifies a step | `MATH.geometry.circle-theorems` | 400 | 0 | 153/100/147 | `8c91ba18` |
 | alpoly: Recognising and classifying polynomials | `MATH.algebra.polynomials` | 236 | 0 | 60/117/59 | `22f95f6d` |
-| alpdeg: Degree and coefficients of a polynomial | `MATH.algebra.polynomials` | 239 | 0 | 120/59/60 | `da2d0eb9` |
+| alpdeg: Degree and coefficients of a polynomial | `MATH.algebra.polynomials` | 239 | 0 | 120/59/60 | `0700d60b` |
 | aladd: Adding and subtracting polynomials | `MATH.algebra.polynomials` | 300 | 0 | 44/106/150 | `abf076b3` |
 | aleval: The value of a polynomial and the zero of a linear polynomial | `MATH.algebra.polynomials` | 202 | 0 | 6/151/45 | `91ff88bf` |
-| almono: Dividing a polynomial by a monomial | `MATH.algebra.polynomials` | 300 | 0 | 25/199/76 | `264b62b9` |
+| almono: Dividing a polynomial by a monomial | `MATH.algebra.polynomials` | 300 | 0 | 25/199/76 | `983b9dd1` |
 | alldiv: The division algorithm with a non-monic or quadratic divisor | `MATH.algebra.polynomials` | 400 | 0 | 0/194/206 | `d227a22c` |
 | alsplit: Splitting the middle term of ax² + bx + c | `MATH.algebra.factorisation` | 400 | 0 | 62/215/123 | `b83f114c` |
 | algcd3: GCD of cubics, and of three polynomials | `MATH.algebra.polynomial-gcd-lcm` | 300 | 0 | 0/33/267 | `c0a5e6ba` |
@@ -982,12 +982,12 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | alkcase: The value of k for no solution or infinitely many | `MATH.algebra.linear-systems` | 300 | 0 | 100/104/96 | `4da413fe` |
 | alsysx: Pairs of linear equations from ages, digits, speeds and rectangles | `MATH.algebra.linear-systems` | 400 | 0 | 109/72/219 | `1a4e75be` |
 | alfop: Sum, difference, product and quotient of functions | `MATH.algebra.function-operations` | 400 | 0 | 160/80/160 | `67c04d23` |
-| alsump: Sums of series whose general term is a polynomial in k | `MATH.sequences.power-sums` | 300 | 0 | 80/156/64 | `1a783f0f` |
+| alsump: Sums of series whose general term is a polynomial in k | `MATH.sequences.power-sums` | 300 | 0 | 80/156/64 | `67b48357` |
 | alcvoc: Parts of a circle and its symmetry | `MATH.geometry.circle-theorems` | 400 | 0 | 165/160/75 | `6f4da6c0` |
 | alnear: Chords and their distances from the centre: which is longer, which is nearer | `MATH.geometry.circle-theorems` | 300 | 0 | 145/119/36 | `38f81621` |
 | alcyc: Deciding whether four points lie on a circle | `MATH.geometry.circle-theorems` | 300 | 0 | 133/79/88 | `e47ab2c2` |
 | alzgr: The number of zeros of a polynomial from its graph | `MATH.algebra.polynomial-zeros` | 244 | 0 | 50/42/152 | `57a17183` |
-| al3cons: How many solutions a system of three linear equations has | `MATH.algebra.linear-systems-three-variables` | 300 | 0 | 44/127/129 | `f2fc986c` |
+| al3cons: How many solutions a system of three linear equations has | `MATH.algebra.linear-systems-three-variables` | 300 | 0 | 44/127/129 | `25f18a78` |
 | amcone: Slant height and surface area of a cone | `MATH.measurement.cones-spheres` | 159 | 0 | 53/53/53 | `8fba764e` |
 | amconev: Volume of a cone | `MATH.measurement.cones-spheres` | 106 | 0 | 8/45/53 | `9f4bfad0` |
 | amsph: Surface area and volume of a sphere or hemisphere | `MATH.measurement.cones-spheres` | 112 | 0 | 28/56/28 | `9c8a4c51` |

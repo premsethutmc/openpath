@@ -129,24 +129,24 @@ Version 2, the same audit code run on the engine before this change and after it
 | | hidden | partly-hidden | exposed | no-arithmetic | unsupported | insufficient-coverage | audit-error |
 | --- | --: | --: | --: | --: | --: | --: | --: |
 | before (main 1ac6deb) | 240 | 160 | 163 | 192 | 295 | 69 | 0 |
-| after (this branch) | 212 | 149 | 187 | 192 | 300 | 79 | 0 |
+| after (this branch) | 212 | 150 | 188 | 191 | 298 | 80 | 0 |
 
 Actual diagnostic coverage: exposed calculations (one per kind of step, operator and exact-operation key in a family), by how far recovery can follow them:
 
 | Class of calculation | | exposed only | tagged | assessable | recoverable | hidden (verified) |
 | --- | --- | --: | --: | --: | --: | --: |
 | signed | before | 27 | 0 | 40 | 583 | 331 |
-|  | after | 28 | 0 | 2 | 754 | 309 |
+|  | after | 28 | 0 | 4 | 779 | 312 |
 | multi-digit | before | 417 | 191 | 0 | 13 | 239 |
-|  | after | 191 | 3 | 8 | 760 | 215 |
+|  | after | 191 | 3 | 8 | 770 | 215 |
 | decimal | before | 110 | 0 | 0 | 0 | 201 |
 |  | after | 33 | 0 | 0 | 141 | 175 |
 | fraction | before | 57 | 0 | 0 | 0 | 144 |
 |  | after | 17 | 0 | 0 | 72 | 121 |
 | fact | before | 343 | 0 | 28 | 175 | 191 |
-|  | after | 421 | 0 | 4 | 260 | 178 |
+|  | after | 429 | 0 | 4 | 260 | 178 |
 | all | before | 954 | 191 | 68 | 771 | 1106 |
-|  | after | 690 | 3 | 14 | 1987 | 998 |
+|  | after | 698 | 3 | 16 | 2022 | 1001 |
 
 The step check looked at the first 2 operation keys of a support; it now looks at 4.
 
@@ -154,7 +154,7 @@ Where exposed calculations stop short of recoverable (after):
 
 | Reason | Calculations |
 | --- | --: |
-| not filed under number.multiplication-tables | 421 |
+| not filed under number.multiplication-tables | 429 |
 | not filed under number.multi-digit-add-subtract | 95 |
 | not filed under number.multi-multiplication | 53 |
 | not filed under number.long-division | 43 |
@@ -163,16 +163,16 @@ Where exposed calculations stop short of recoverable (after):
 | not filed under number.fraction-multiply | 15 |
 | the skill is not among the problem's supports | 12 |
 | not filed under number.integer-multiply | 8 |
+| beyond the 4 the step check looks at | 4 |
 | no askable long-division question on that key | 3 |
 | not filed under number.decimal-operations | 3 |
-| beyond the 4 the step check looks at | 2 |
 | not filed under number.fraction-add | 2 |
 
 ## By class band (after)
 
 | Band | Families | hidden | partly-hidden | exposed | no-arithmetic | unsupported | insufficient-coverage | audit-error |
 | --- | --: | --: | --: | --: | --: | --: | --: | --: |
-| Classes 6–10 | 410 | 38 | 80 | 108 | 49 | 96 | 39 | 0 |
+| Classes 6–10 | 410 | 38 | 81 | 109 | 48 | 94 | 40 | 0 |
 | Classes 1–5 | 359 | 53 | 38 | 71 | 110 | 73 | 14 | 0 |
 | Classes 11–12 | 350 | 121 | 31 | 8 | 33 | 131 | 26 | 0 |
 
@@ -312,7 +312,7 @@ question-needs@1 no longer silences a finding. Families whose `needs` disagree w
 
 - 136 families hide arithmetic in both.
 - 87 families version 1 listed are not confirmed by version 2 (11 exposed, 5 no-arithmetic, 51 unsupported, 20 insufficient-coverage). Those now exposed or no-arithmetic were version 1 false positives or have a calculation version 2 cannot verify; those now unsupported are unknown, not cleared.
-- 225 families version 2 finds hiding verified arithmetic were not in version 1 (its false negatives: rare branches, decimals, fractions, sums that regroup, families silenced by `needs`).
+- 226 families version 2 finds hiding verified arithmetic were not in version 1 (its false negatives: rare branches, decimals, fractions, sums that regroup, families silenced by `needs`).
 
 Version 1 findings not confirmed:
 
@@ -412,7 +412,7 @@ Version 1 findings not confirmed:
 
 None.
 
-### unsupported (300)
+### unsupported (298)
 
 | Class | Family | Competency | Why |
 | --: | --- | --- | --- |
@@ -511,7 +511,6 @@ None.
 | 7 | `akcrypt2` | reasoning.digit-puzzles | 18 new numbers the audit cannot derive |
 | 7 | `aksci` | number.scientific-notation | 37 new numbers the audit cannot derive |
 | 7 | `akscid` | number.scientific-notation | 1 kind of step name arithmetic the audit cannot take apart (shift) |
-| 7 | `alpdeg` | algebra.polynomials | 1 kind of step name arithmetic the audit cannot take apart (read) |
 | 7 | `alpred` | algebra.linear-two-variables | 1 kind of step name arithmetic the audit cannot take apart (predict) |
 | 7 | `avdirv` | number.proportion | 1 kind of step name arithmetic the audit cannot take apart (ratios) |
 | 7 | `avmarked` | number.profit-loss | 2 kinds of step name arithmetic the audit cannot take apart (mp, percent) |
@@ -532,7 +531,7 @@ None.
 | 8 | `akshift` | reasoning.coding-ciphers | 1 kind of step name arithmetic the audit cannot take apart (first) |
 | 8 | `aksqe` | number.square-roots | 2 kinds of step name arithmetic the audit cannot take apart (above, below) |
 | 8 | `aleval` | algebra.polynomials | 3 new numbers the audit cannot derive; 1 kind of step name arithmetic the audit cannot take apart (substitute) |
-| 8 | `almono` | algebra.polynomials | 1 kind of step name arithmetic the audit cannot take apart (each) |
+| 8 | `almono` | algebra.polynomials | 2 new numbers the audit cannot derive |
 | 8 | `aoarr` | algebra.permutations | 33 new numbers the audit cannot derive; 3 kinds of step name arithmetic the audit cannot take apart (inside, power, together) |
 | 8 | `root` | number.square-roots | 1 kind of step name arithmetic the audit cannot take apart (root) |
 | 9 | `aesurop` | number.radicals | 30 new numbers the audit cannot derive; 4 kinds of step name arithmetic the audit cannot take apart (add, divide, multiply, subtract) |
@@ -553,7 +552,6 @@ None.
 | 9 | `surd` | number.radicals | 16 new numbers the audit cannot derive; 1 kind of step name arithmetic the audit cannot take apart (op-square) |
 | 10 | `ahzk` | algebra.polynomial-zeros | 2 new numbers the audit cannot derive |
 | 10 | `ajzero` | algebra.polynomial-zeros | 27 new numbers the audit cannot derive |
-| 10 | `al3sys` | algebra.linear-systems-three-variables | 2 new numbers the audit cannot derive; 2 kinds of step name arithmetic the audit cannot take apart (back, eliminate) |
 | 10 | `alcomp` | algebra.function-operations | 2 kinds of step name arithmetic the audit cannot take apart (inner, outer) |
 | 10 | `alfop` | algebra.function-operations | 2 new numbers the audit cannot derive; 2 kinds of step name arithmetic the audit cannot take apart (f, g) |
 | 10 | `alkcase` | algebra.linear-systems | 1 kind of step name arithmetic the audit cannot take apart (k-value) |
@@ -717,7 +715,7 @@ None.
 | 12 | `austd` | calculus.indefinite-integrals | 1 kind of step name arithmetic the audit cannot take apart (sum) |
 | 12 | `avdraw` | probability.conditional | 3 kinds of step name arithmetic the audit cannot take apart (bb, rr, second) |
 
-### insufficient-coverage (79)
+### insufficient-coverage (80)
 
 | Class | Family | Competency | Why |
 | --: | --- | --- | --- |
@@ -750,6 +748,7 @@ None.
 | 7 | `ajmilr` | number.indian-international-numeration | 1 unverified candidate calculations; 13 new numbers the audit cannot derive |
 | 7 | `akcrypt` | reasoning.digit-puzzles | 1 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (ones, tens) |
 | 7 | `akpar` | reasoning.parity | 9 of 23 solution shapes not sampled (18% of candidates) |
+| 7 | `alpdeg` | algebra.polynomials | 19 of 33 solution shapes not sampled (16% of candidates); 4 unverified candidate calculations |
 | 8 | `ahidn` | algebra.identities | 4 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (use) |
 | 8 | `aipolyreg` | geometry.polygon-angles | 5 unverified candidate calculations; 3 kinds of step name arithmetic the audit cannot take apart (sides, sum, triangles) |
 | 8 | `ajcip` | number.compound-interest | 3 unverified candidate calculations; 3 kinds of step name arithmetic the audit cannot take apart (amount, period, si) |
@@ -808,6 +807,7 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | Class | Family | Competency | File | Verdict | Hidden calculations (rate, forms, how verified) | Example |
 | --: | --- | --- | --- | --- | --- | --- |
 | 10 | `ajzchk` | algebra.polynomial-zeros | fam/b10.ts | partly-hidden | check·divide·IM:divide:1 (32%, t, law); check·divide·DP:divide (30%, t, law); check·divide·FR:divide (17%, t, law); op-minus-b-over-a-top·multiply·IM:multiply:1 (15%, t, law); check·multiply·IM:multiply:1 (13%, t, law); +8 more | check: (−50) ÷ 8 = (−6.25) |
+| 10 | `al3cons` | algebra.linear-systems-three-variables | fam/b12.ts | partly-hidden | eliminate-#-row-#-difference-#·multiply·IM:multiply:2 (8%, t, law); eliminate-#-row-#-difference-#·subtract·IA:add:+- (2%, t, law); eliminate-#-row-#-difference-#·multiply·IM:multiply:1 (1%, t, law) | eliminate-1-row-2-difference-2: (−1) × (−1) = 1 |
 | 10 | `aldisk` | algebra.polynomial-zeros | fam/b12.ts | partly-hidden | disc·divide·IM:divide:2 (62%, mt, law) | disc: (−10) ÷ (−10) = 1 |
 | 10 | `aodkr` | algebra.quadratic-discriminant | fam/b15.ts | partly-hidden | four-a·divide·IM:divide:2 (31%, mt, law) | four-a: (−7) ÷ (−7) = 1 |
 | 10 | `apmeq` | algebra.matrices | fam/b16.ts | partly-hidden | solve·subtract·IA:subtract:-- (21%, mt, law); solve·divide·IM:divide:2 (13%, mt, law) | solve: (−10) − (−10) = 0 |
