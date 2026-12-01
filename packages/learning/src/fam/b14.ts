@@ -1509,7 +1509,7 @@ export const B14: Def[] = [
           return next;
         });
       };
-      return { steps: [...products, ...sum(products.map((st) => Number(st.value)), "total"), ...sum(fs, "count"), xop(AVG, "mean", "divide", sfx, sf)], answer: dv(sfx / sf) };
+      return { steps: [step("values", "read", GD, xs, xs.join(", ")), ...products, ...sum(products.map((st) => Number(st.value)), "total"), ...sum(fs, "count"), xop(AVG, "mean", "divide", sfx, sf)], answer: dv(sfx / sf) };
     },
     // independent: write out every value as often as it occurs and average the list
     validate: (p, v) => {
@@ -1537,8 +1537,9 @@ export const B14: Def[] = [
       return [dv((sfx + 1) / sf), dv(sf / 5)].filter((x) => !close(nv(x), sfx / sf) && typeof x === "string");
     },
     variants: () => [],
-    stepWhy: (s) => [s.id.startsWith("fx-") ? "Each value appears as many times as its frequency." : s.id.startsWith("total-") ? "Add the row products to count the total value of all observations." : s.id.startsWith("count-") ? "The frequencies, not the number of rows, tell how many values were observed." : "The mean shares the total equally among all observations."],
+    stepWhy: (s) => [s.id === "values" ? "The top row contains the values we are averaging; the row below gives their frequencies." : s.id.startsWith("fx-") ? "Each value appears as many times as its frequency." : s.id.startsWith("total-") ? "Add the row products to count the total value of all observations." : s.id.startsWith("count-") ? "The frequencies, not the number of rows, tell how many values were observed." : "The mean shares the total equally among all observations."],
     explain: (s) => {
+      if (s.id === "values") return `Read the x row: the observed values are ${s.value}`;
       const label = s.id.startsWith("fx-") ? "Value times its frequency" : s.id.startsWith("total-") ? "Add to the total of the observations" : s.id.startsWith("count-") ? "Add to the number of observations" : "Divide the total by the number of observations";
       const [a, b] = s.inputs as number[];
       return `${label}: ${xn(a)} ${OP4[s.op as Op4][0]} ${b < 0 ? `(${xn(b)})` : xn(b)} = ${xn(Number(s.value))}`;
@@ -2102,7 +2103,7 @@ export const B14: Def[] = [
           step("far", "write", TR, [`h = (x + ${d}) tan ${HA[a]}°`], qstr(far)),
           step("difference", "gather-x", LIN, [qstr(near), qstr(far)], qstr(diff)),
           step("right-side", "scale-surd", LIN, [d, qstr(far)], qstr(rhs)),
-          step("x", "solve-linear", LIN, [qstr(rhs), qstr(diff)], qstr(x)),
+          ...(pi === 0 ? [xop(LIN, "x", "divide", d, 2), ...(ask === 1 ? [step("distance", "read", HD, [], qstr(x))] : [])] : [step("x", "solve-linear", LIN, [qstr(rhs), qstr(diff)], qstr(x))]),
           ...(ask === 0 ? [step("h", "find-height", HD, [qstr(x), qstr(near)], qstr(result))] : []),
         ],
         answer: qstr(ask === 0 ? twoH(pi, d) : twoX(pi, d)),
@@ -2142,11 +2143,13 @@ export const B14: Def[] = [
       return [qscale(right, 2), qscale(right, 1, 2), qadd(right, Qn(d))].filter((x) => !qeq(x, right)).map(qstr);
     },
     variants: () => [],
-    stepWhy: (s) => [s.id === "near" || s.id === "far" ? "The tangent is height divided by ground distance for this right triangle." : s.id === "difference" || s.id === "right-side" ? "Both expressions give the same height. Expand and gather the terms in x on one side." : s.id === "x" ? "Division by the remaining x coefficient gives the distance from the near point." : "Multiplying the near distance by the tangent of the near angle gives the height."],
+    stepWhy: (s) => [s.id === "near" || s.id === "far" ? "The tangent is height divided by ground distance for this right triangle." : s.id === "difference" || s.id === "right-side" ? "Both expressions give the same height. Expand and gather the terms in x on one side." : s.id === "x" || s.id === "distance" ? "Division by the remaining x coefficient gives the distance from the near point." : "Multiplying the near distance by the tangent of the near angle gives the height."],
     explain: (s) => {
       if (s.id === "near" || s.id === "far") return `Write the height from this point: ${s.inputs[0]}, with tan = ${s.value}`;
       if (s.id === "difference") return `Gather the x terms: the coefficient is (${s.inputs[0]}) − (${s.inputs[1]}) = ${s.value}`;
       if (s.id === "right-side") return `Expand the far-point equation: the part without x is ${s.inputs[0]} × (${s.inputs[1]}) = ${s.value}`;
+      if (s.id === "distance") return `State the near distance in metres: ${s.value}`;
+      if (s.id === "x" && s.op === "divide") return `Cancel the common factor √3/3, leaving 2x = ${s.inputs[0]}; divide by two to find x = ${s.value}`;
       if (s.id === "x") return `Solve for the near distance: x = (${s.inputs[0]}) ÷ (${s.inputs[1]}) = ${s.value}`;
       return `Find the height from the near point: h = (${s.inputs[0]}) × (${s.inputs[1]}) = ${s.value}`;
     },
@@ -2251,18 +2254,18 @@ export const B14: Def[] = [
     choices: (p) => idsOptions(p),
     solve: ([t, m]) => {
       const substitutions = [
-        ["Replace 1 − cos²θ by sin²θ and sec²θ by 1/cos²θ", "sin²θ/cos²θ"],
-        ["Replace 1 + tan²θ by sec²θ, then use its reciprocal", "cos²θ/cos²θ"],
+        ["Replace one minus cos²θ by sin²θ, and take the reciprocal of cos²θ for sec²θ", "sin²θ/cos²θ"],
+        ["Replace one plus tan²θ by sec²θ, then use its reciprocal", "cos²θ/cos²θ"],
         ["Replace cot θ by cos θ/sin θ", "sin θ · cos θ/sin θ"],
         ["Replace tan θ by sin θ/cos θ", "cos θ · sin θ/cos θ"],
-        ["Replace sec²θ − 1 by tan²θ", "(sin²θ/cos²θ) · cos²θ"],
+        ["Replace sec²θ minus one by tan²θ", "(sin²θ/cos²θ) · cos²θ"],
         ["Divide by sec θ by multiplying by cos θ", "(sin θ/cos θ) · cos θ"],
         ["Divide by cosec θ by multiplying by sin θ", "(cos θ/sin θ) · sin θ"],
-        ["Replace 1 + cot²θ by cosec²θ, then use its reciprocal", "sin²θ/sin²θ"],
-        ["Replace cosec²θ − 1 by cot²θ", "(cos²θ/sin²θ) · (sin²θ/cos²θ)"],
-        ["Write sec θ as 1/cos θ and use a common denominator", "(1 − cos²θ)/cos θ"],
-        ["Replace 1 − sin²θ by cos²θ and sec θ by 1/cos θ", "cos²θ/cos θ"],
-        ["Replace sec θ by 1/cos θ", "sin θ/cos θ"],
+        ["Replace one plus cot²θ by cosec²θ, then use its reciprocal", "sin²θ/sin²θ"],
+        ["Replace cosec²θ minus one by cot²θ", "(cos²θ/sin²θ) · (sin²θ/cos²θ)"],
+        ["Write sec θ as the reciprocal of cos θ and use a common denominator", "(1 − cos²θ)/cos θ"],
+        ["Replace one minus sin²θ by cos²θ and take the reciprocal of cos θ for sec θ", "cos²θ/cos θ"],
+        ["Take the reciprocal of cos θ for sec θ", "(1/cos θ) · sin θ"],
         ["Replace cosec θ and tan θ by their sine and cosine forms", "(1/sin θ) · (sin θ/cos θ)"],
         ["Expand both squares and cancel the opposite cross terms", "2(sin²θ + cos²θ)"],
         ["Factor the difference of two squares", "(sin²θ − cos²θ)(sin²θ + cos²θ)"],
@@ -2270,7 +2273,7 @@ export const B14: Def[] = [
       ];
       const [why, middle] = substitutions[t], plain = IDS[t][2], answer = scaleExpr(m, plain);
       return { steps: [
-        step("identity", "rewrite", IDN, [why, IDS[t][0]], middle),
+        step("identity", "rewrite", IDN, [why], middle),
         ...(middle === plain ? [] : [step("simplify", "simplify", IDN, [middle], plain)]),
         ...(m > 1 ? [step("factor", "scale-expression", IDN, [m, plain], answer)] : []),
       ], answer: idsOptions([t, m]).indexOf(answer) };
@@ -2297,7 +2300,7 @@ export const B14: Def[] = [
       const w: Record<string, string[]> = { "identity": ["sin²θ + cos²θ = 1 and its relatives let us replace an expression with a simpler one."], "simplify": ["Cancel the common factors or apply sin²θ + cos²θ = 1, then express the result in standard form."], "factor": ["The number in front is carried along."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "identity" ? `${s.inputs[0]}: ${s.inputs[1]} = ${s.value}` : s.id === "simplify" ? `Simplify the equivalent expression: ${s.inputs[0]} = ${s.value}` : `Multiply by the original factor: ${s.inputs[0]} × (${s.inputs[1]}) = ${s.value}`),
+    explain: (s) => (s.id === "identity" ? `${s.inputs[0]}: the expression becomes ${s.value}` : s.id === "simplify" ? `Simplify the equivalent expression: ${s.inputs[0]} = ${s.value}` : `Multiply by the original factor: ${s.inputs[0]} × (${s.inputs[1]}) = ${s.value}`),
     domain: [[0, IDS.length - 1], [1, 6]],
     difficulty: ([t]) => (t <= 3 || t === 11 ? 1 : t >= 13 ? 3 : 2),
     teach: {
@@ -2727,7 +2730,7 @@ export const B14: Def[] = [
       });
       const middleValues = middle.map((s) => Number(s.value));
       return {
-        steps: [step("cf", "list", GM, positions, t.cf.join(", ")), ...middle,
+        steps: [step("values", "read", GM, t.xs, t.xs.join(", ")), step("cf", "list", GM, positions, t.cf.join(", ")), ...middle,
           ...(middleValues.length === 2 ? [xop(GM, "middle-sum", "add", middleValues[0], middleValues[1]), xop(GM, "median-average", "divide", middleValues[0] + middleValues[1], 2)] : [])],
         answer: dv(t.med),
       };
@@ -2759,8 +2762,9 @@ export const B14: Def[] = [
       return t.xs.filter((x) => !close(x, t.med)).map(dv);
     },
     variants: () => [],
-    stepWhy: (s) => [s.id === "cf" ? "Running totals locate the rows containing the middle observations." : s.op === "locate-observation" ? "Read down to the first cumulative frequency that reaches the position." : "For an even count, the median is the mean of the two middle observations."],
+    stepWhy: (s) => [s.id === "values" ? "The x row contains the actual observations, while f counts their repetitions." : s.id === "cf" ? "Running totals locate the rows containing the middle observations." : s.op === "locate-observation" ? "Read down to the first cumulative frequency that reaches the position." : "For an even count, the median is the mean of the two middle observations."],
     explain: (s) => {
+      if (s.id === "values") return `Read the x row: the observed values are ${s.value}`;
       if (s.id === "cf") return `Locate the middle position: ${s.inputs.join(" and ")} in the cumulative totals ${s.value}`;
       if (s.op === "locate-observation") return `Read the value at position ${s.inputs[0]}: it lies above ${s.inputs[1]} and at or below ${s.inputs[2]}, so this observation is ${s.value}`;
       const label = s.id === "middle-sum" ? "Add the two middle values" : "Divide by two to find the median";

@@ -4,6 +4,27 @@
  "entries": [
   {
    "date": "2026-12-01",
+   "status": "waiting for approval",
+   "pr": 433,
+   "title": "The working behind ten more probability, statistics and trigonometry question types",
+   "what": "Break it down now shows the actual calculations behind cumulative frequencies, weighted observations, probability paths, walking shares and pairs of equations. In trigonometry it names the identity used, shows the exact working, and stops at the distance or height asked for. The prompts, answer choices and correct answers did not change.",
+   "links": [
+    {
+     "label": "Grouped mean (child's view)",
+     "href": "/year/#try-skill=MATH.statistics.grouped-mean"
+    },
+    {
+     "label": "Probability tree diagrams (child's view)",
+     "href": "/year/#try-skill=MATH.probability.tree-diagrams"
+    },
+    {
+     "label": "Heights and distances (child's view)",
+     "href": "/year/#try-skill=MATH.trigonometry.heights-distances"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-01",
    "status": "live",
    "commit": "cf0273b",
    "pr": 428,
