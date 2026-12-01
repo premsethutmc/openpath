@@ -3275,6 +3275,84 @@ const LOWEST: Record<string, Lab> = {
   "x-bottom": ["Lowest terms: bottom ÷ the same factor", "The bottom is divided by the same number as the top, so the fraction's value does not change."],
 };
 const B14_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string, Lab>]> = {
+  // exposed@4: 1 ÷ (the given value) is a division on the fraction; adding or taking away the two equations, then halving, too
+  ansecpt: [
+    ([p, q, , ask], st) => put(put(st, "conjugate", [xop(IDN, "x-recip", "divide", 1, p / q)]), ask === 2 ? "subtract" : "add", ask >= 1 ? [xop(IDN, "x-both", ask === 2 ? "subtract" : "add", p / q, q / p), xop(IDN, "x-halve", "divide", ask === 2 ? (p * p - q * q) / (p * q) : (p * p + q * q) / (p * q), 2)] : []),
+    {
+      "x-recip": ["1 ÷ the given value", "The two expressions multiply to 1, so one is 1 divided by the other. Dividing by a fraction is multiplying by it turned upside down."],
+      "x-both": ["Add (or take away) the two equations", "Adding the two equations cancels one ratio; taking one away from the other cancels the other one. Use a common denominator."],
+      "x-halve": ["Halve", "That gives twice the ratio, so divide by 2."],
+    },
+  ],
+  // exposed@4: the probabilities are added and taken from 1 as numbers (the fractions the question writes), so each is a step
+  // with two numbers in and one out; the explanation still writes them as fractions
+  ancomp: [
+    ([m, a, c, d], st) => st.map((s) => (s.id === "known" ? { ...s, inputs: [a / d, c / d] } : s.id === "complement" ? { ...s, inputs: [1, (m === 0 ? a : a + c) / d] } : s)),
+    {},
+  ],
+  anunion: [
+    ([x, y, z, d], st) => st.map((s) => (s.id === "add" ? { ...s, inputs: [x / d, y / d] } : s.id === "overlap" ? { ...s, inputs: [(x + y) / d, z / d] } : s)),
+    {},
+  ],
+  // exposed@4: the mean is the division Σfx ÷ Σf itself, a step on numbers (as anaddv)
+  angmean: [
+    (_p, st) => st.map((s) => (s.id === "mean" && typeof s.inputs[0] === "number" && typeof s.inputs[1] === "number" ? xop(s.competency, "mean", "divide", s.inputs[0], s.inputs[1]) : s)),
+    {},
+  ],
+  // exposed@4: when the identities leave a plain number, the factor in front multiplies that number (a step on numbers)
+  anidsimp: [
+    ([, m], st) => st.map((s) => (s.id === "factor" && /^\d+$/.test(String(s.inputs[1])) ? xop(s.competency, "factor", "multiply", m, Number(s.inputs[1])) : s)),
+    {},
+  ],
+  // exposed@4: the class width from the modal class's limits, then the mode formula one operation at a time
+  angmode: [
+    (p, st) => {
+      const g = grouped(p), mo = modeOf(g), h = g.h;
+      const top = mo.f1 - mo.f0, bot = 2 * mo.f1 - mo.f0 - mo.f2, part = (top / bot) * h;
+      return put(st, "formula", [
+        // the three frequencies the formula uses, read from the table (f₀ the class before, f₁ the modal class, f₂ the one after)
+        step("x-freqs", "read", GM, [`${mo.l}–${mo.l + h}`], [mo.f0, mo.f1, mo.f2]),
+        xop(GM, "x-h", "subtract", mo.l + h, mo.l),
+        xop(GM, "x-top", "subtract", mo.f1, mo.f0),
+        xop(GM, "x-twice", "multiply", 2, mo.f1),
+        xop(GM, "x-less0", "subtract", 2 * mo.f1, mo.f0),
+        xop(GM, "x-bot", "subtract", 2 * mo.f1 - mo.f0, mo.f2),
+        xop(GM, "x-share", "divide", top, bot),
+        { ...xop(GM, "x-part", "multiply", top / bot, h), value: Math.round(part * 1e9) / 1e9 },
+        { ...xop(GM, "x-mode", "add", mo.l, part), value: mo.value },
+      ]);
+    },
+    {
+      "x-freqs": ["f₀, f₁, f₂", "Read three frequencies from the table: the modal class (f₁), the class just before it (f₀) and the class just after it (f₂)."],
+      "x-h": ["Class width h", "The class width is the modal class's upper limit take away its lower limit."],
+      "x-top": ["f₁ − f₀", "The top of the formula is the modal class's frequency take away the frequency of the class before it."],
+      "x-twice": ["2f₁", "The bottom of the formula starts with twice the modal class's frequency."],
+      "x-less0": ["2f₁ − f₀", "Take away the frequency of the class before."],
+      "x-bot": ["2f₁ − f₀ − f₂", "Then take away the frequency of the class after."],
+      "x-share": ["(f₁ − f₀) ÷ (2f₁ − f₀ − f₂)", "Divide the top by the bottom: this is how far into the modal class the mode lies, as a part of the class."],
+      "x-part": ["… × h", "Multiply that part by the class width to turn it into marks (or units of the data)."],
+      "x-mode": ["l + that", "The mode is the lower limit of the modal class plus that distance into the class."],
+    },
+  ],
+  // exposed@4: the extra minutes past the table's column are the minutes take away the column's minutes
+  antable: [
+    // and the mean difference, given in the last (fourth) decimal place, is written as a decimal and added to (for a cosine,
+    // taken from) the value read
+    (p, st) => {
+      const [f, , m6, k] = p, t = tableRead(p);
+      return put(st, "mean-difference", [xop(TR, "x-extra", "subtract", 6 * m6 + k, 6 * m6), xop(TR, "x-md", "divide", t.md, 10000), { ...xop(TR, "x-read", f === 1 ? "subtract" : "add", t.base, t.md / 10000), value: t.value }]);
+    },
+    {
+      "x-extra": ["The extra minutes", "The table has a column for every 6′. Take the column's minutes away from the angle's minutes to find the extra minutes the mean difference is for."],
+      "x-md": ["The mean difference as a decimal", "The mean difference is in the fourth decimal place: 6 there means 0.0006, so divide it by 10 000."],
+      "x-read": ["Correct the value read", "Line up the decimal points and add (for a cosine, take away, because a cosine gets smaller as the angle grows)."],
+    },
+  ],
+  // exposed@4: the two angles are checked to be complementary by adding them
+  ancomps: [
+    ([, t], st) => put(st, "complement", [xop(TR, "x-sum", "add", t, 90 - t)]),
+    { "x-sum": ["The two angles together", "Two angles are complementary when they add up to 90°. Add them to check; when the ones make ten or more, carry the ten."] },
+  ],
   anaddv: [
     ([n, m, v, op], st) => {
       const [t, c] = op === 0 ? [n * m + v, n + 1] : [n * m - v, n - 1];
@@ -3375,3 +3453,24 @@ const B14_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
   ],
 };
 B14.splice(0, B14.length, ...B14.map((d) => (B14_OPS[d.id] ? exposed(d, B14_OPS[d.id][0], B14_OPS[d.id][1]) : d)));
+// exposed@4: antable's decimals are table entries to four places (0.1908 + 0.0006), not fractions
+// exposed@4: angmode's reading of the three frequencies is not a calculation
+{
+  const i = B14.findIndex((d) => d.id === "angmode"), d = B14[i], explain = d.explain;
+  B14[i] = { ...d, explain: (s) => (s.id === "x-freqs" ? `Around the modal class ${s.inputs[0]}: f₀ = ${(s.value as number[])[0]}, f₁ = ${(s.value as number[])[1]}, f₂ = ${(s.value as number[])[2]}` : explain(s)) };
+}
+// exposed@4: ansecpt's added steps write their numbers as fractions, as the question does (1 ÷ 3/2, not 1 ÷ 1.5)
+{
+  const i = B14.findIndex((d) => d.id === "ansecpt"), d = B14[i], explain = d.explain;
+  const LAB: Record<string, string> = { "x-recip": "1 ÷ the given value", "x-both": "Add (or take away) the two equations", "x-halve": "Halve" };
+  B14[i] = { ...d, explain: (s) => (LAB[s.id] ? `${LAB[s.id]}: ${fmt(Number(s.inputs[0]))} ${OP4[s.op as Op4][0]} ${fmt(Number(s.inputs[1]))} = ${fmt(Number(s.value))}` : explain(s)) };
+}
+// exposed@4: ancomp's and anunion's steps carry the probabilities as numbers; they are written as the fractions the question uses
+for (const id of ["ancomp", "anunion"]) {
+  const i = B14.findIndex((d) => d.id === id), d = B14[i], explain = d.explain;
+  B14[i] = { ...d, explain: (s) => explain({ ...s, inputs: s.inputs.map((v) => (typeof v === "number" ? fmt(v) : v)) }) };
+}
+{
+  const i = B14.findIndex((d) => d.id === "antable"), d = B14[i], explain = d.explain, f4 = (x: number) => x.toFixed(4);
+  B14[i] = { ...d, explain: (s) => (s.id === "x-md" ? `The mean difference as a decimal: ${s.inputs[0]} ÷ 10 000 = ${f4(Number(s.value))}` : s.id === "x-read" ? `Correct the value read: ${f4(Number(s.inputs[0]))} ${s.op === "add" ? "+" : "−"} ${f4(Number(s.inputs[1]))} = ${f4(Number(s.value))}` : explain(s)) };
+}

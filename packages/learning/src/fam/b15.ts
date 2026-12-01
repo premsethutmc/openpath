@@ -3233,6 +3233,7 @@ const DK_OPS_WHY: Record<string, string[]> = {
   "four-a": ["The discriminant takes away 4 × a × c, so first multiply 4 by the x² coefficient."],
   "four-ac": ["Then multiply by the number term: this is the 4ac that the discriminant takes away."],
   "k-value": ["b² − 4ak = 0 means 4a times k is b², so k is b² divided by 4a."],
+  "k-hcf": ["The top and the bottom of b² over 4a share a factor; find the biggest number that divides both."],
   "k-top": ["k is b² over 4a; divide the top and the bottom by their common factor so the fraction is in lowest terms."],
   "k-bottom": ["Divide the bottom by the same common factor, so the value of the fraction does not change."],
   "end-point": ["b² − 4ak changes sign where 4ak = b², that is at k = b² ÷ 4a: this is the end point of the answer."],
@@ -5097,14 +5098,16 @@ const NEW15: Def[] = [
     prompt: (p) => dkText(p),
     solve: (p) => {
       const [f, a, b] = p;
-      const cond = f === 0 ? `k² − ${4 * a * b} = 0` : f === 1 ? `${b * b} − ${4 * a}k = 0` : `${b * b} − ${4 * a}k = 0`;
+      // exposed@4: the condition writes b² as (−b)², not its value: b × b is worked in the b-squared step that follows
+      const cond = f === 0 ? `k² − ${4 * a * b} = 0` : `(−${b})² − ${4 * a}k = 0`;
       // arith-ops@2: the products inside b² − 4ac, and k = b² ÷ 4a, are their own steps, after the condition is written
       // (the condition first: a bare product first could read as the answer)
       const mul = (id: string, x: number, y: number) => ({ id, op: "multiply", competency: DISC, inputs: [x, y], value: x * y });
       const div = (id: string, x: number, y: number) => ({ id, op: "divide", competency: DISC, inputs: [x, y], value: x / y });
       const g = gcd(b * b, 4 * a);
       // k = b² ÷ 4a: a whole number, or a fraction cut down by the common factor of b² and 4a
-      const kv = (b * b) % (4 * a) === 0 || g === 1 ? [div("k-value", b * b, 4 * a)] : [div("k-top", b * b, g), div("k-bottom", 4 * a, g)];
+      // exposed@4: when the fraction cuts down, the division b² ÷ 4a is still worked first (written as a fraction), then cut down
+      const kv = (b * b) % (4 * a) === 0 || g === 1 ? [div("k-value", b * b, 4 * a)] : [div("k-value", b * b, 4 * a), { id: "k-hcf", op: "hcf", competency: DISC, inputs: [b * b, 4 * a], value: g }, div("k-top", b * b, g), div("k-bottom", 4 * a, g)];
       const ops = f === 0 ? [mul("four-a", 4, a), mul("four-ac", 4 * a, b)] : [mul("b-squared", -b, -b), mul("four-a", 4, a), ...kv];
       // the rule first (it is the plan, and it holds the 4 of 4ac), then the condition for this equation
       return { steps: [{ id: "rule", op: "recall", competency: DISC, inputs: [], value: "b² − 4ac = 0" }, { id: "disc", op: "write", competency: DISC, inputs: [f], value: cond }, ...ops, { id: "solve", op: "solve", competency: f === 0 ? QUAD : LIN, inputs: [cond], value: dkAns(p) }], answer: dkAns(p) };
@@ -5127,6 +5130,8 @@ const NEW15: Def[] = [
       } else {
         out.push({ id: "four-forgotten", kind: "recall", competency: DISC, says: `The discriminant was taken as b² − ac; it is b² − 4ac.`, predict: (b * b) / a });
         out.push({ id: "b-not-squared", kind: "procedural", competency: DISC, says: `b was not squared: the discriminant uses b² = ${b * b}.`, predict: b / (4 * a) });
+        // exposed@4: the sign slip in the b-squared step: (−b) × (−b) taken as −b², so −b² − 4ak = 0 and k = −b² ÷ 4a
+        out.push({ id: "b-squared-sign", kind: "prerequisite", competency: "MATH.number.integer-multiply", says: `(−${b}) × (−${b}) was taken as −${b * b}. Two negatives multiply to a positive: (−${b}) × (−${b}) = ${b * b}.`, predict: -(b * b) / (4 * a), ...(b >= 2 && b <= 15 ? { probe: `gen:ajimul:${-b},${-b}` } : {}) });
       }
       return out.filter((x) => !near(Number(x.predict), ans));
     },
@@ -5140,7 +5145,7 @@ const NEW15: Def[] = [
         "solve": ["Solving that equation gives the values of k. Keep the one the question asks for."],
         ...DK_OPS_WHY,
       }),
-    explain: (s) => (DK_OPS_SAY[s.id] ? dkOpSay(s) : s.id === "rule" ? `Equal roots: the discriminant ${s.value}` : s.id === "disc" ? `Equal roots ⇔ the discriminant b² − 4ac is 0: ${s.value}` : `Solve: k = ${fr(Number(s.value))}`),
+    explain: (s) => (DK_OPS_SAY[s.id] ? dkOpSay(s) : s.id === "k-hcf" ? `The biggest number that divides both ${s.inputs[0]} and ${s.inputs[1]}: ${s.value}` : s.id === "rule" ? `Equal roots: the discriminant ${s.value}` : s.id === "disc" ? `Equal roots ⇔ the discriminant b² − 4ac is 0: ${s.value}` : `Solve: k = ${fr(Number(s.value))}`),
     domain: D_DK,
     keep: dkOk,
     difficulty: ([f]) => (f === 0 ? 2 : f === 1 ? 1 : 2),

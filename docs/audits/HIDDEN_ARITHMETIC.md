@@ -26,10 +26,10 @@ plain positive sums and small facts are not counted.
 
 | Band | Families | hidden | partly-hidden | exposed | no-arithmetic | signed hidden |
 | --- | --: | --: | --: | --: | --: | --: |
-| Classes 6–10 | 419 | 8 | 26 | 230 | 155 | 9 |
+| Classes 6–10 | 419 | 8 | 25 | 245 | 141 | 9 |
 | Classes 1–5 | 358 | 32 | 27 | 126 | 173 | 11 |
 | Classes 11–12 | 342 | 108 | 23 | 42 | 169 | 96 |
-| All | 1119 | 148 | 76 | 398 | 497 | 116 |
+| All | 1119 | 148 | 75 | 413 | 483 | 116 |
 
 ## Work list
 
@@ -56,7 +56,6 @@ product and sum as its own step, keep the method's own step after them.
 | 9 | `amherq` | measurement.heron | fam/b13.ts | partly-hidden |  | yes | acd, x-acd-s | x-acd-s: divide(36, 2) → 18 — hides 32 ÷ 16 = 2 |
 | 9 | `ampyrp` | measurement.pyramids | fam/b13.ts | partly-hidden |  | yes | base, x-a#h | base: note("Equilateral triangle base (√3/4)a²") → "9√3" — hides 24 ÷ 6 = 4 |
 | 9 | `ampyrs` | measurement.pyramids | fam/b13.ts | partly-hidden |  | yes | x-half | x-half: divide(40, 2) → 20 — hides 16 ÷ 8 = 2 |
-| 9 | `ampyrv` | measurement.pyramids | fam/b13.ts | partly-hidden |  | yes | x-xy# | x-xy2: divide(32, 2) → 16 — hides 2 × 16 = 32 |
 | 9 | `amshell` | measurement.cones-spheres | fam/b13.ts | partly-hidden |  | yes | volume | volume: multiply("4/3", 98) → "392/3" — hides 392 ÷ 98 = 4 |
 | 9 | `anpct` | statistics.stacked-bar-charts | fam/b14.ts | partly-hidden |  | yes | percent | percent: divide(200, 20) → "10" — hides 200 ÷ 20 = 10 |
 | 9 | `anpow0` | reasoning.mathematical-argument | fam/b14.ts | hidden |  | yes | decide | decide: compare(10) → 3 — hides 2 × 5 = 10 |
@@ -72,7 +71,7 @@ product and sum as its own step, keep the method's own step after them.
 | 10 | `amsimc` | geometry.similarity | fam/b13.ts | partly-hidden |  | yes | x-r#-a, x-r#-b | x-r1-b: divide(8, 4) → 2 — hides 20 ÷ 5 = 4 |
 | 10 | `amtang` | geometry.circle-tangents | fam/b13.ts | partly-hidden |  | yes | base, pab, x-right | pab: divide("180 − 42", 2) → 69 — hides 138 ÷ 69 = 2 |
 | 10 | `angmean` | statistics.grouped-mean | fam/b14.ts | partly-hidden |  | yes | f, fx# | fx2: multiply(7, 15) → 105 — hides 35 ÷ 5 = 7 |
-| 10 | `aqogive` | statistics.ogive-quartiles | fam/b29.ts | partly-hidden |  | yes | q#, q#-add, running#, total | total: add(3, 12, 9, 5, 11) → 40 — hides 4 × 3 = 12 |
+| 10 | `aqogive` | statistics.ogive-quartiles | fam/b29.ts | partly-hidden |  | yes | q#, q#-add, q#-h, running# | running1: add(3, 12) → 15 — hides 3 × 4 = 12 |
 | 10 | `auaps` | algebra.arithmetic-sequences | fam/b21.ts | partly-hidden |  | yes | sum | sum: substitute("Sₙ = n(a + l)/2 = 25 × (13 + 277) ÷ 2 = 3625") → 3625 — hides 7250 ÷ 3625 = 2 |
 | 1 | `aasub` | number.subtraction | fam/b01.ts | hidden | ± | yes | count-back | count-back: count back(6, 2) → 4 — hides (−2) × (−2) = 4 |
 | 1 | `aamake` | measurement.money-totals | fam/b01.ts | partly-hidden |  | yes | coins | coins: share into coins(20, 5) → 4 — hides 20 ÷ 5 = 4 |

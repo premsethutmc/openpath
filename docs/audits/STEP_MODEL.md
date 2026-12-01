@@ -17,9 +17,9 @@ and claims no arithmetic.
 | | families | steps |
 | --- | --: | --: |
 | all families | 1119 | |
-| breaking the contract | 273 | |
+| breaking the contract | 272 | |
 | wrong | 80 | 2184 |
-| opaque | 178 | 6208 |
+| opaque | 177 | 6178 |
 | arity | 41 | 1121 |
 
 ## Migrated families (31), checked on up to 400 questions each
@@ -58,7 +58,7 @@ and claims no arithmetic.
 | `aeperar` | measurement.area-squares | 400 | 0 | 0 |
 | `afapr` | measurement.area-perimeter-relation | 300 | 0 | 0 |
 
-## Families still breaking the contract (273)
+## Families still breaking the contract (272)
 
 | family | skill | wrong | opaque | arity |
 | --- | --- | --: | --: | --: |
@@ -212,7 +212,6 @@ and claims no arithmetic.
 | `alratl` | algebra.rational-expressions |  | 30 |  |
 | `alrop` | algebra.rational-expressions |  | 45 |  |
 | `alsump` | sequences.power-sums |  | 30 |  |
-| `ambpt` | geometry.similarity |  | 30 |  |
 | `amceva` | geometry.ceva-menelaus |  | 60 |  |
 | `amclock` | measurement.sectors |  | 30 |  |
 | `amfrust` | measurement.frustum |  | 40 |  |

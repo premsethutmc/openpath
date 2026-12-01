@@ -43371,7 +43371,7 @@
      }
     ]
    },
-   "fingerprint": "590cf54e",
+   "fingerprint": "f0363aa6",
    "validation": {
     "family": "alform",
     "deterministic": {
@@ -45401,7 +45401,7 @@
      }
     ]
    },
-   "fingerprint": "946b16cd",
+   "fingerprint": "7eaf755f",
    "validation": {
     "family": "alquad",
     "deterministic": {
@@ -45661,7 +45661,7 @@
      }
     ]
    },
-   "fingerprint": "d6ab346f",
+   "fingerprint": "ca04b7ec",
    "validation": {
     "family": "almeth",
     "deterministic": {
@@ -46002,7 +46002,7 @@
      }
     ]
    },
-   "fingerprint": "bc15abf1",
+   "fingerprint": "1a783f0f",
    "validation": {
     "family": "alsump",
     "deterministic": {
@@ -46813,7 +46813,7 @@
      }
     ]
    },
-   "fingerprint": "06873f20",
+   "fingerprint": "6aee1dc0",
    "validation": {
     "family": "amheron",
     "deterministic": {
@@ -46880,7 +46880,7 @@
      }
     ]
    },
-   "fingerprint": "ffc92b40",
+   "fingerprint": "57348d44",
    "validation": {
     "family": "amherq",
     "deterministic": {
@@ -46960,7 +46960,7 @@
      }
     ]
    },
-   "fingerprint": "b60745ca",
+   "fingerprint": "fae89c12",
    "validation": {
     "family": "ambrahma",
     "deterministic": {
@@ -47125,7 +47125,7 @@
      }
     ]
    },
-   "fingerprint": "b96904e8",
+   "fingerprint": "05920014",
    "validation": {
     "family": "ampyrv",
     "deterministic": {
@@ -47377,7 +47377,7 @@
      }
     ]
    },
-   "fingerprint": "6ae2a25d",
+   "fingerprint": "b5ac4c07",
    "validation": {
     "family": "amrecast",
     "deterministic": {
@@ -48184,7 +48184,7 @@
      }
     ]
    },
-   "fingerprint": "d03874e6",
+   "fingerprint": "01c7d50b",
    "validation": {
     "family": "ambpt",
     "deterministic": {
@@ -48265,7 +48265,7 @@
      }
     ]
    },
-   "fingerprint": "582a25db",
+   "fingerprint": "0f755043",
    "validation": {
     "family": "amsarea",
     "deterministic": {
@@ -48419,7 +48419,7 @@
      }
     ]
    },
-   "fingerprint": "4771eb10",
+   "fingerprint": "77ace2a0",
    "validation": {
     "family": "amtang",
     "deterministic": {
@@ -48499,7 +48499,7 @@
      }
     ]
    },
-   "fingerprint": "1747d9f2",
+   "fingerprint": "de46a24f",
    "validation": {
     "family": "amtquad",
     "deterministic": {
@@ -49447,7 +49447,7 @@
      }
     ]
    },
-   "fingerprint": "3d70f730",
+   "fingerprint": "4f77ab2c",
    "validation": {
     "family": "amrop",
     "deterministic": {
@@ -49937,7 +49937,7 @@
      }
     ]
    },
-   "fingerprint": "78ee8cdc",
+   "fingerprint": "3c625c1b",
    "validation": {
     "family": "amsimc",
     "deterministic": {
@@ -50013,7 +50013,7 @@
      }
     ]
    },
-   "fingerprint": "97e929bd",
+   "fingerprint": "3b494697",
    "validation": {
     "family": "amsimang",
     "deterministic": {
@@ -50091,7 +50091,7 @@
      }
     ]
    },
-   "fingerprint": "fe353d53",
+   "fingerprint": "2b6f0d21",
    "validation": {
     "family": "amalt",
     "deterministic": {
@@ -50173,7 +50173,7 @@
      }
     ]
    },
-   "fingerprint": "b407a4b5",
+   "fingerprint": "9cdf013a",
    "validation": {
     "family": "ambptc",
     "deterministic": {
@@ -50331,7 +50331,7 @@
      }
     ]
    },
-   "fingerprint": "b6da4b61",
+   "fingerprint": "379d63ef",
    "validation": {
     "family": "amctan",
     "deterministic": {
@@ -52131,7 +52131,7 @@
      }
     ]
    },
-   "fingerprint": "a91ea6d7",
+   "fingerprint": "094dacf7",
    "validation": {
     "family": "angmean",
     "deterministic": {
@@ -52294,7 +52294,7 @@
      }
     ]
    },
-   "fingerprint": "ae4e5f7c",
+   "fingerprint": "b8caa2e3",
    "validation": {
     "family": "angmode",
     "deterministic": {
@@ -52533,7 +52533,7 @@
      }
     ]
    },
-   "fingerprint": "4312adbb",
+   "fingerprint": "32a6ff81",
    "validation": {
     "family": "ansecpt",
     "deterministic": {
@@ -52604,7 +52604,7 @@
      }
     ]
    },
-   "fingerprint": "8ea9931e",
+   "fingerprint": "3b5aba72",
    "validation": {
     "family": "anidsimp",
     "deterministic": {
@@ -53399,7 +53399,7 @@
      }
     ]
    },
-   "fingerprint": "133cdb13",
+   "fingerprint": "86c93d3b",
    "validation": {
     "family": "ancomps",
     "deterministic": {
@@ -53480,7 +53480,7 @@
      }
     ]
    },
-   "fingerprint": "80fdb551",
+   "fingerprint": "de2f708d",
    "validation": {
     "family": "antable",
     "deterministic": {
@@ -58235,6 +58235,7 @@
    "explanations": [
     "four-forgotten (recall): The discriminant was taken as b² − ac; it is b² − 4ac.",
     "no-root (procedural): k² = 1296 was found but the square root was not taken.",
+    "b-squared-sign (prerequisite): (−20) × (−20) was taken as −400. Two negatives multiply to a positive: (−20) × (−20) = 400.",
     "b-not-squared (procedural): b was not squared: the discriminant uses b² = 400."
    ],
    "teach": {
@@ -58261,7 +58262,7 @@
      }
     ]
    },
-   "fingerprint": "147dce43",
+   "fingerprint": "a7b84e96",
    "validation": {
     "family": "aodk",
     "deterministic": {
@@ -80279,7 +80280,8 @@
    "explanations": [
     "signs-of-roots (procedural): The numbers in the brackets were taken as the roots with their signs; ax + b = 0 gives x = −b/a.",
     "not-divided (procedural): The coefficient of x in each bracket was not divided out: ax + b = 0 gives x = −b/a, not −b.",
-    "inverted (procedural): The fraction was turned upside down: ax + b = 0 gives x = −b/a, not −a/b."
+    "inverted (procedural): The fraction was turned upside down: ax + b = 0 gives x = −b/a, not −a/b.",
+    "group-sign (prerequisite): −6 ÷ 6 was taken as 1. A negative number divided by a positive number is negative: −6 ÷ 6 = −1."
    ],
    "teach": {
     "idea": "Splitting the middle term reverses the expansion of (ax + b)(cx + d): the two middle products ad and bc multiply to ac × bd and add to the x coefficient.",
@@ -80305,7 +80307,7 @@
      }
     ]
    },
-   "fingerprint": "7a8f90fc",
+   "fingerprint": "d99c4773",
    "validation": {
     "family": "auqsplit",
     "deterministic": {
@@ -80560,7 +80562,7 @@
      }
     ]
    },
-   "fingerprint": "bb7a3197",
+   "fingerprint": "b4bd5203",
    "validation": {
     "family": "auqwp",
     "deterministic": {
@@ -88524,7 +88526,7 @@
      }
     ]
    },
-   "fingerprint": "5ecf204a",
+   "fingerprint": "2f0b86a6",
    "validation": {
     "family": "aqgst",
     "deterministic": {
@@ -88771,7 +88773,7 @@
      }
     ]
    },
-   "fingerprint": "11e3b87f",
+   "fingerprint": "1f56a5d3",
    "validation": {
     "family": "aqogive",
     "deterministic": {

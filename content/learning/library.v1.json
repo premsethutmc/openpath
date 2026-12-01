@@ -2964,7 +2964,10 @@
        ],
        "math": [
         "If sec θ + tan θ = 7/3 for an acute angle θ, find sec θ.",
+        "1 ÷ the given value: 1 ÷ 7/3 = 3/7",
         "(sec θ + tan θ)(sec θ − tan θ) = 1, so sec θ − tan θ = 1 ÷ 7/3 = 3/7",
+        "Add (or take away) the two equations: 7/3 + 3/7 = 58/21",
+        "Halve: 58/21 ÷ 2 = 29/21",
         "Add the two equations and halve: (7/3 + 3/7) ÷ 2 = 29/21"
        ],
        "role": "worked-example",
@@ -40264,6 +40267,7 @@
       "Write the quadratic polynomial of the form x² + bx + c whose zeros have sum 6 and product −2.",
       "Sum of the zeros: 6",
       "Product of the zeros: −2",
+      "The x coefficient: (−1) × sum: −1 × 6 = −6",
       "x² − (sum)x + (product) = x² − 6x − 2"
      ]
     },
@@ -50774,6 +50778,7 @@
      "math": [
       "Solve 4x + y = −15 and 2x − 4y = 6 by substitution: make y the subject of the first equation and substitute it into the second. Which equation in x do you get after simplifying?",
       "Substituting gives 18x = −54",
+      "x = −54 ÷ 18 = −3",
       "which leads to the solution (−3, −3)"
      ]
     },
@@ -51547,6 +51552,12 @@
      ],
      "math": [
       "Find the sum of the first 5 terms of the series 4² + 6² + 8² + ….",
+      "a = second base − first base: 6 − 4 = 2",
+      "b = first base − a: 4 − 2 = 2",
+      "a² = a × a: 2 × 2 = 4",
+      "b² = b × b: 2 × 2 = 4",
+      "2 × a: 2 × 2 = 4",
+      "2a × b: 4 × 2 = 8",
       "The general term is 4k² + 8k + 4",
       "n + 1: 5 + 1 = 6",
       "n(n + 1): 5 × 6 = 30",
@@ -52090,6 +52101,21 @@
      ],
      "math": [
       "Find the area of the quadrilateral ABCD with vertices A(−4, −4), B(4, −1), C(2, 4) and D(−4, 2), in square units.",
+      "x₁ × y₂: −4 × (−1) = 4",
+      "x₂ × y₁: 4 × (−4) = −16",
+      "x₁y₂ − x₂y₁: 4 − (−16) = 20",
+      "x₂ × y₃: 4 × 4 = 16",
+      "x₃ × y₂: 2 × (−1) = −2",
+      "x₂y₃ − x₃y₂: 16 − (−2) = 18",
+      "Add it to the total so far: 20 + 18 = 38",
+      "x₃ × y₄: 2 × 2 = 4",
+      "x₄ × y₃: −4 × 4 = −16",
+      "x₃y₄ − x₄y₃: 4 − (−16) = 20",
+      "Add it to the total so far: 38 + 20 = 58",
+      "x₄ × y₁: −4 × (−4) = 16",
+      "x₁ × y₄: −4 × 2 = −8",
+      "x₄y₁ − x₁y₄: 16 − (−8) = 24",
+      "Add it to the total so far: 58 + 24 = 82",
       "(x₁y₂ − x₂y₁) + (x₂y₃ − x₃y₂) + (x₃y₄ − x₄y₃) + (x₄y₁ − x₁y₄) = 82",
       "Area = ½ × |82| = 41"
      ]
@@ -53465,8 +53491,9 @@
      ],
      "math": [
       "A solid metal cylinder of radius 12 cm and height 20 cm is melted and recast into solid cones, each of radius 6 cm and height 12 cm. How many cones are made?",
-      "Same volume of metal: n × ⅓π × 6² × 12 = π × 12² × 20",
+      "Same volume of metal: n × (1/3)π × 6² × 12 = π × 12² × 20",
       "Radius squared: 12 × 12 = 144",
+      "r² × height: 144 × 20 = 2880",
       "Top of the fraction: 3 × 2880 = 8640",
       "Cone radius squared: 6 × 6 = 36",
       "Bottom of the fraction: 36 × 12 = 432",
@@ -54150,7 +54177,8 @@
      "math": [
       "In ΔABC, D is on AB and E is on AC with DE ∥ BC. AD = 1 cm, DB = 9 cm and AE = 4 cm. Find EC, in cm.",
       "Equal ratios: AD/DB = AE/EC, so 1/9 = 4/EC",
-      "EC: 4 × 9 ÷ 1 = 36"
+      "Cross-multiply: the product: 4 × 9 = 36",
+      "EC = that product ÷ AD: 36 ÷ 1 = 36"
      ],
      "role": "worked-example",
      "instance": "gen:ambpt:0,1,9,4"
@@ -54201,6 +54229,8 @@
      "math": [
       "In ΔABC and ΔPQR, ∠A = ∠P = 45° and ∠B = ∠Q = 80°. The triangles are similar by AA. What is ∠R, in degrees?",
       "Two pairs of equal angles: similar by AA, so ∠R = ∠C",
+      "180° take away the first angle: 180 − 45 = 135",
+      "Take away the other known angle: 135 − 80 = 55",
       "Angle sum: 180 − 45 − 80 = 55"
      ],
      "role": "worked-example",
@@ -54215,7 +54245,8 @@
      "math": [
       "Two similar triangles have corresponding sides in the ratio 8 : 7. The altitude of the first triangle is 51 cm. What is the corresponding altitude of the second, in cm?",
       "Altitudes are in the same ratio as the sides: 8 : 7",
-      "Corresponding length: 51 × 7/8 = 44.625"
+      "Times the second number of the ratio: 51 × 7 = 357",
+      "Divide by the first number of the ratio: 357 ÷ 8 = 44.625"
      ],
      "role": "worked-example",
      "instance": "gen:amalt:0,8,7,51"
@@ -54228,6 +54259,8 @@
      ],
      "math": [
       "In ΔABC, D is on AB and E is on AC, with AD = 8 cm, DB = 7 cm, AE = 20 cm and EC = 17.5 cm. Which statement is true?",
+      "The first ratio: 8 ÷ 7 = 8/7",
+      "The second ratio: 20 ÷ 17.5 = 8/7",
       "8/7 = 8/7 and 20/17.5 = 8/7: equal",
       "So the answer is: DE ∥ BC (by the converse of the basic proportionality theorem)"
      ],
@@ -54416,6 +54449,9 @@
      "math": [
       "PA and PB are tangents from a point P to a circle with centre O, touching it at A and B. ∠APB = 40°. Find ∠AOB, in degrees.",
       "Tangent ⟂ radius: ∠OAP = ∠OBP = 90°",
+      "360° take away the first right angle: 360 − 90 = 270",
+      "Take away the second right angle: 270 − 90 = 180",
+      "Take away ∠APB: 180 − 40 = 140",
       "Angles of OAPB add to 360°: 360 − 90 − 90 − 40 = 140"
      ]
     },
@@ -54427,7 +54463,9 @@
      ],
      "math": [
       "The incircle of ΔABC touches AB at F, BC at D and CA at E. AB = 14 cm, BC = 6 cm and CA = 18 cm. Find AF, in cm.",
-      "Semi-perimeter s: half of 38 = 19",
+      "AB + BC: 14 + 6 = 20",
+      "… + CA: the perimeter: 20 + 18 = 38",
+      "Semi-perimeter s = perimeter ÷ 2: 38 ÷ 2 = 19",
       "AF = s − BC: 19 − 6 = 13"
      ]
     },
@@ -54461,6 +54499,8 @@
      ],
      "math": [
       "Two circles have radii 11 cm and 5 cm, and their centres are 13 cm apart. How many common tangents do they have?",
+      "r1 + r2: 11 + 5 = 16",
+      "r1 − r2: 11 − 5 = 6",
       "d = 13, r1 + r2 = 16, r1 − r2 = 6: 2"
      ]
     }
@@ -57020,6 +57060,15 @@
      "math": [
       "Find the mode of the grouped frequency distribution in the table.",
       "The highest frequency is 17, so the modal class is 70–80",
+      "Around the modal class 70–80: f₀ = 15, f₁ = 17, f₂ = 11",
+      "Class width h: 80 − 70 = 10",
+      "f₁ − f₀: 17 − 15 = 2",
+      "2f₁: 2 × 17 = 34",
+      "2f₁ − f₀: 34 − 15 = 19",
+      "2f₁ − f₀ − f₂: 19 − 11 = 8",
+      "(f₁ − f₀) ÷ (2f₁ − f₀ − f₂): 2 ÷ 8 = 0.25",
+      "… × h: 0.25 × 10 = 2.5",
+      "l + that: 70 + 2.5 = 72.5",
       "Mode = l + ((f₁ − f₀) ÷ (2f₁ − f₀ − f₂)) × h = 70 + ((17 − 15) ÷ (2 × 17 − 15 − 11)) × 10 = 72.5"
      ]
     },
@@ -57634,6 +57683,7 @@
      ],
      "math": [
       "Without using tables, find the value of 2 sin 50° ÷ cos 40° + tan 65° ÷ cot 25°.",
+      "The two angles together: 50 + 40 = 90",
       "Use cos(90° − θ) = sin θ and cot(90° − θ) = tan θ",
       "So the value is 3"
      ]
@@ -57647,6 +57697,9 @@
      "math": [
       "Using the table of natural sines in the picture (with its mean differences), find sin 46°32′.",
       "In the 46° row, under 30′: 0.7254",
+      "The extra minutes: 32 − 30 = 2",
+      "The mean difference as a decimal: 4 ÷ 10 000 = 0.0004",
+      "Correct the value read: 0.7254 + 0.0004 = 0.7258",
       "Add the mean difference for 2′ (4 in the last place): 0.7258"
      ]
     }
@@ -74948,6 +75001,7 @@
       "Cumulative frequency: 29 + 11 = 40",
       "The position (n × ¼, ½ or ¾): 40 × 0.50 = 20",
       "How far into its class: 20 − 15 = 5",
+      "The class width (upper limit − lower limit): 70 − 60 = 10",
       "Times the class width: 5 × 10 = 50",
       "Divided by the class frequency: 50 ÷ 9 = 5.56",
       "Added to the start of the class: 60 + 5.56 = 65.56",
@@ -75013,6 +75067,7 @@
         "Cumulative frequency: 25 + 7 = 32",
         "The position (n × ¼, ½ or ¾): 32 × 0.75 = 24",
         "How far into its class: 24 − 14 = 10",
+        "The class width (upper limit − lower limit): 80 − 70 = 10",
         "Times the class width: 10 × 10 = 100",
         "Divided by the class frequency: 100 ÷ 11 = 9.09",
         "Added to the start of the class: 70 + 9.09 = 79.09",
@@ -75075,6 +75130,7 @@
         "Cumulative frequency: 29 + 11 = 40",
         "The position (n × ¼, ½ or ¾): 40 × 0.25 = 10",
         "How far into its class: 10 − 3 = 7",
+        "The class width (upper limit − lower limit): 60 − 50 = 10",
         "Times the class width: 7 × 10 = 70",
         "Divided by the class frequency: 70 ÷ 12 = 5.83",
         "Added to the start of the class: 50 + 5.83 = 55.83",
