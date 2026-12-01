@@ -129,7 +129,7 @@ Version 2, the same audit code run on the engine before this change and after it
 | | hidden | partly-hidden | exposed | no-arithmetic | unsupported | insufficient-coverage | audit-error |
 | --- | --: | --: | --: | --: | --: | --: | --: |
 | before (main 1ac6deb) | 240 | 160 | 163 | 192 | 295 | 69 | 0 |
-| after (this branch) | 212 | 149 | 187 | 192 | 300 | 79 | 0 |
+| after (this branch) | 208 | 144 | 195 | 192 | 298 | 82 | 0 |
 
 Actual diagnostic coverage: exposed calculations (one per kind of step, operator and exact-operation key in a family), by how far recovery can follow them:
 
@@ -138,15 +138,15 @@ Actual diagnostic coverage: exposed calculations (one per kind of step, operator
 | signed | before | 27 | 0 | 40 | 583 | 331 |
 |  | after | 28 | 0 | 2 | 754 | 309 |
 | multi-digit | before | 417 | 191 | 0 | 13 | 239 |
-|  | after | 191 | 3 | 8 | 760 | 215 |
+|  | after | 212 | 3 | 8 | 823 | 208 |
 | decimal | before | 110 | 0 | 0 | 0 | 201 |
-|  | after | 33 | 0 | 0 | 141 | 175 |
+|  | after | 41 | 0 | 0 | 161 | 163 |
 | fraction | before | 57 | 0 | 0 | 0 | 144 |
-|  | after | 17 | 0 | 0 | 72 | 121 |
+|  | after | 22 | 0 | 0 | 87 | 113 |
 | fact | before | 343 | 0 | 28 | 175 | 191 |
-|  | after | 421 | 0 | 4 | 260 | 178 |
+|  | after | 468 | 0 | 4 | 260 | 178 |
 | all | before | 954 | 191 | 68 | 771 | 1106 |
-|  | after | 690 | 3 | 14 | 1987 | 998 |
+|  | after | 771 | 3 | 14 | 2085 | 971 |
 
 The step check looked at the first 2 operation keys of a support; it now looks at 4.
 
@@ -154,13 +154,13 @@ Where exposed calculations stop short of recoverable (after):
 
 | Reason | Calculations |
 | --- | --: |
-| not filed under number.multiplication-tables | 421 |
-| not filed under number.multi-digit-add-subtract | 95 |
-| not filed under number.multi-multiplication | 53 |
-| not filed under number.long-division | 43 |
-| not filed under number.decimal-product | 30 |
+| not filed under number.multiplication-tables | 468 |
+| not filed under number.multi-digit-add-subtract | 100 |
+| not filed under number.multi-multiplication | 62 |
+| not filed under number.long-division | 50 |
+| not filed under number.decimal-product | 38 |
+| not filed under number.fraction-multiply | 20 |
 | not filed under number.integer-add | 20 |
-| not filed under number.fraction-multiply | 15 |
 | the skill is not among the problem's supports | 12 |
 | not filed under number.integer-multiply | 8 |
 | no askable long-division question on that key | 3 |
@@ -172,7 +172,7 @@ Where exposed calculations stop short of recoverable (after):
 
 | Band | Families | hidden | partly-hidden | exposed | no-arithmetic | unsupported | insufficient-coverage | audit-error |
 | --- | --: | --: | --: | --: | --: | --: | --: | --: |
-| Classes 6–10 | 410 | 38 | 80 | 108 | 49 | 96 | 39 | 0 |
+| Classes 6–10 | 410 | 34 | 75 | 116 | 49 | 94 | 42 | 0 |
 | Classes 1–5 | 359 | 53 | 38 | 71 | 110 | 73 | 14 | 0 |
 | Classes 11–12 | 350 | 121 | 31 | 8 | 33 | 131 | 26 | 0 |
 
@@ -296,7 +296,7 @@ Families whose generated questions are placed in a different class from the one 
 | `disc` | not listed | exposed | 10 → 10–10 | none | 7 / 8 |  |
 | `amcombv` | partly-hidden | insufficient-coverage | 10 → 10–10 | none | 19 / 19 | 60 of 74 solution shapes not sampled (60% of candidates); 5 unverified candidate calculations |
 | `amcombs` | partly-hidden | insufficient-coverage | 10 → 10–10 | none | 31 / 32 | 19 unverified candidate calculations |
-| `amrecast` | partly-hidden | insufficient-coverage | 10 → 10–10 | none | 36 / 38 | 1 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (x-q); opaque: x-q |
+| `amrecast` | partly-hidden | exposed | 10 → 10–10 | none | 52 / 70 |  |
 | `amcube` | partly-hidden | insufficient-coverage | 10 → 10–10 | none | 14 / 14 | 8 of 22 solution shapes not sampled (18% of candidates); 19 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (x-p… |
 | `ammodel` | partly-hidden | insufficient-coverage | 10 → 10–10 | none | 9 / 9 | 12 of 26 solution shapes not sampled (6% of candidates); 30 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (x-p… |
 
@@ -310,9 +310,9 @@ question-needs@1 no longer silences a finding. Families whose `needs` disagree w
 
 ## Version 1 against version 2
 
-- 136 families hide arithmetic in both.
-- 87 families version 1 listed are not confirmed by version 2 (11 exposed, 5 no-arithmetic, 51 unsupported, 20 insufficient-coverage). Those now exposed or no-arithmetic were version 1 false positives or have a calculation version 2 cannot verify; those now unsupported are unknown, not cleared.
-- 225 families version 2 finds hiding verified arithmetic were not in version 1 (its false negatives: rare branches, decimals, fractions, sums that regroup, families silenced by `needs`).
+- 133 families hide arithmetic in both.
+- 90 families version 1 listed are not confirmed by version 2 (14 exposed, 5 no-arithmetic, 51 unsupported, 20 insufficient-coverage). Those now exposed or no-arithmetic were version 1 false positives or have a calculation version 2 cannot verify; those now unsupported are unknown, not cleared.
+- 219 families version 2 finds hiding verified arithmetic were not in version 1 (its false negatives: rare branches, decimals, fractions, sums that regroup, families silenced by `needs`).
 
 Version 1 findings not confirmed:
 
@@ -343,8 +343,11 @@ Version 1 findings not confirmed:
 | `amcombv` | partly-hidden | insufficient-coverage | 60 of 74 solution shapes not sampled (60% of candidates); 5 unverified candidate calculations |
 | `amcube` | partly-hidden | insufficient-coverage | 8 of 22 solution shapes not sampled (18% of candidates); 19 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take … |
 | `ammodel` | partly-hidden | insufficient-coverage | 12 of 26 solution shapes not sampled (6% of candidates); 30 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take … |
-| `amrecast` | partly-hidden | insufficient-coverage | 1 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (x-q) |
+| `ampyrp` | partly-hidden | insufficient-coverage | 3 unverified candidate calculations |
+| `ampyrs` | partly-hidden | exposed | coincidence refuted: gen:ampyrs:0,1,0,0,1 slant: 2 + 3 = 5 here, but not in the other questions of this shape |
+| `amrecast` | partly-hidden | exposed | every calculation found is a step |
 | `amsarea` | partly-hidden | exposed | coincidence refuted: gen:amsarea:1,1,2,10 ratio: 3 − 1 = 2 here, but not in the other questions of this shape |
+| `amshell` | partly-hidden | exposed | coincidence refuted: gen:amshell:3,2,0 volume-rule: 9 − 5 = 4 here, but not in the other questions of this shape |
 | `amtang` | partly-hidden | insufficient-coverage | 5 unverified candidate calculations |
 | `angstep` | partly-hidden | exposed | every calculation found is a step |
 | `anpow0` | hidden | unsupported | 10 new numbers the audit cannot derive |
@@ -412,7 +415,7 @@ Version 1 findings not confirmed:
 
 None.
 
-### unsupported (300)
+### unsupported (298)
 
 | Class | Family | Competency | Why |
 | --: | --- | --- | --- |
@@ -547,7 +550,6 @@ None.
 | 9 | `altri` | coordinate.distance-intro | 1 kind of step name arithmetic the audit cannot take apart (sides) |
 | 9 | `amconev` | measurement.cones-spheres | 10 new numbers the audit cannot derive |
 | 9 | `ammidc` | geometry.midpoint-theorem | 1 kind of step name arithmetic the audit cannot take apart (half) |
-| 9 | `ampyrv` | measurement.pyramids | 21 new numbers the audit cannot derive; 1 kind of step name arithmetic the audit cannot take apart (base) |
 | 9 | `anstack` | statistics.stacked-bar-charts | 1 kind of step name arithmetic the audit cannot take apart (shares) |
 | 9 | `antree` | probability.tree-diagrams | 2 kinds of step name arithmetic the audit cannot take apart (branches, second) |
 | 9 | `surd` | number.radicals | 16 new numbers the audit cannot derive; 1 kind of step name arithmetic the audit cannot take apart (op-square) |
@@ -562,7 +564,6 @@ None.
 | 10 | `alsum` | sequences.power-sums | 1 kind of step name arithmetic the audit cannot take apart (formula) |
 | 10 | `alsumr` | sequences.power-sums | 2 kinds of step name arithmetic the audit cannot take apart (to-m, to-n) |
 | 10 | `alsym` | algebra.polynomial-zeros | 1 kind of step name arithmetic the audit cannot take apart (sum-value) |
-| 10 | `amtlen` | geometry.circle-tangents | 10 new numbers the audit cannot derive; 1 kind of step name arithmetic the audit cannot take apart (diff) |
 | 10 | `ancomps` | trigonometry.ratios | 1 kind of step name arithmetic the audit cannot take apart (evaluate) |
 | 10 | `ancong` | number.modular-arithmetic | 1 kind of step name arithmetic the audit cannot take apart (lift) |
 | 10 | `anempir` | statistics.grouped-mean | 1 kind of step name arithmetic the audit cannot take apart (evaluate) |
@@ -717,7 +718,7 @@ None.
 | 12 | `austd` | calculus.indefinite-integrals | 1 kind of step name arithmetic the audit cannot take apart (sum) |
 | 12 | `avdraw` | probability.conditional | 3 kinds of step name arithmetic the audit cannot take apart (bb, rr, second) |
 
-### insufficient-coverage (79)
+### insufficient-coverage (82)
 
 | Class | Family | Competency | Why |
 | --: | --- | --- | --- |
@@ -754,8 +755,11 @@ None.
 | 8 | `aipolyreg` | geometry.polygon-angles | 5 unverified candidate calculations; 3 kinds of step name arithmetic the audit cannot take apart (sides, sum, triangles) |
 | 8 | `ajcip` | number.compound-interest | 3 unverified candidate calculations; 3 kinds of step name arithmetic the audit cannot take apart (amount, period, si) |
 | 8 | `alpmul` | algebra.polynomials | 4 of 18 solution shapes not sampled (4% of candidates) |
+| 8 | `amseg` | measurement.sectors | 2 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (triangle) |
 | 9 | `aerat` | number.radicals | 1 unverified candidate calculations; 4 kinds of step name arithmetic the audit cannot take apart (number-top, root, simplify-root, simplify-top) |
 | 9 | `alpoly` | algebra.polynomials | 3 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (collect) |
+| 9 | `ampyrp` | measurement.pyramids | 3 unverified candidate calculations |
+| 9 | `ampyrv` | measurement.pyramids | 6 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (base) |
 | 9 | `amterm` | number.real-numbers | 2 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (simplify) |
 | 10 | `agediv` | number.euclid-algorithm | 41 of 55 solution shapes not sampled (35% of candidates); 35 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (div#-q) |
 | 10 | `alpsq` | algebra.polynomial-square-root | 6 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (first) |
@@ -764,8 +768,8 @@ None.
 | 10 | `amcombs` | measurement.combined-solids | 19 unverified candidate calculations |
 | 10 | `amcombv` | measurement.combined-solids | 60 of 74 solution shapes not sampled (60% of candidates); 5 unverified candidate calculations |
 | 10 | `amcube` | measurement.combined-solids | 8 of 22 solution shapes not sampled (18% of candidates); 19 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (x-part-c#, x-… |
+| 10 | `amfrust` | measurement.frustum | 6 unverified candidate calculations |
 | 10 | `ammodel` | measurement.combined-solids | 12 of 26 solution shapes not sampled (6% of candidates); 30 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (x-p#-c#, x-p#… |
-| 10 | `amrecast` | measurement.combined-solids | 1 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (x-q) |
 | 10 | `amtang` | geometry.circle-tangents | 5 unverified candidate calculations |
 | 10 | `ansure` | probability.complements | 3 unverified candidate calculations |
 | 10 | `antwo` | trigonometry.heights-distances | 2 unverified candidate calculations; 14 new numbers the audit cannot derive |
@@ -813,11 +817,7 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 10 | `apmeq` | algebra.matrices | fam/b16.ts | partly-hidden | solve·subtract·IA:subtract:-- (21%, mt, law); solve·divide·IM:divide:2 (13%, mt, law) | solve: (−10) − (−10) = 0 |
 | 10 | `auqcs` | algebra.quadratics | fam/b21.ts | partly-hidden | adjust·divide·IM:divide:1 (100%, mt, law); adjust·divide·LD:1 (88%, mt, law); adjust·divide·DP:divide (13%, mt, law) | adjust: (−141) ÷ 4 = (−35.25) |
 | 10 | `aiwiper` | measurement.sectors | fam/b09.ts | partly-hidden | inner·multiply·FR:multiply (27%, mt, law2); outer·multiply·FR:multiply (27%, mt, law2); sector·multiply·FR:multiply (27%, mt, law2); leaf·multiply·MM:1 (23%, mt, law); quarters·multiply·FR:multiply (23%, mt, law); +5 more | inner: 120/360 × 22/7 = 1.047619048 |
-| 10 | `amceva` | geometry.ceva-menelaus | fam/b13.ts | partly-hidden | solve·divide·DP:divide (94%, mtw, law); solve·divide·FR:divide (38%, mtw, law) | solve: 1 ÷ 2 = 0.5 |
-| 10 | `amclock` | measurement.sectors | fam/b13.ts | partly-hidden | part·multiply·FR:multiply (80%, mtw, law); whole·multiply·DP:multiply (40%, mtw, law2); part·multiply·DP:multiply (20%, mtw, law); whole·multiply·FR:multiply (10%, mtw, law2) | part: 60/360 × 154 = 25.666666667 |
-| 10 | `amfrust` | measurement.frustum | fam/b13.ts | hidden | tsa·add·FR:add (33%, mtw, law); slant·subtract·MA:subtract:borrow (7%, t, law) | tsa: 3740/7 + 12892/7 = 2376 |
 | 10 | `ammen` | geometry.ceva-menelaus | fam/b13.ts | hidden | product·multiply·FR:multiply (80%, t, law2); product·multiply·DP:multiply (40%, t, law2); product·multiply·MT (20%, t, law2) | product: 1/4 × 2/3 = 0.166666667 |
-| 10 | `amsecinv` | measurement.sectors | fam/b13.ts | hidden | angle·divide·DP:divide (67%, mtw, law2); angle·multiply·DP:multiply (67%, mtw, law2); circ·multiply·FR:multiply (33%, mtw, law2) | angle: 77 ÷ 154 = 0.5 |
 | 10 | `amsimc` | geometry.similarity | fam/b13.ts | partly-hidden | x-r#-a·divide·MT (38%, t, law); ratios·divide·DP:divide (23%, t, law); ratios·divide·FR:divide (23%, t, law) | x-r2-a: 8 ÷ 2 = 4 |
 | 10 | `angmean` | statistics.grouped-mean | fam/b14.ts | partly-hidden | fx·add·MA:add:carry (100%, mtw, declared); f·add·MA:add:carry (63%, t, declared); fx·add·DO:add (25%, mtw, declared); mark#·subtract·MA:subtract:borrow (13%, mtw, law) | fx: 80 + 125 = 205 |
 | 10 | `anratio` | trigonometry.ratios | fam/b14.ts | hidden | ratio·divide·FR:divide (15%, mt, law); ratio·divide·DP:divide (10%, mt, law) | ratio: 1 ÷ 3 = 0.333333333 |
@@ -840,11 +840,7 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 9 | `amheron` | measurement.heron | fam/b13.ts | partly-hidden | s·divide·MT (55%, mtw, declared); s·divide·LD:1 (45%, mtw, declared) | s: 12 ÷ 2 = 6 |
 | 9 | `amherq` | measurement.heron | fam/b13.ts | partly-hidden | acd·subtract·MA:subtract:borrow (16%, mtw, law); x-abc-p-m#·multiply·MM:1 (16%, mtw, law); abc·multiply·MT (13%, mtw, law) | acd: 162 − 54 = 108 |
 | 9 | `ammid` | geometry.midpoint-theorem | fam/b13.ts | partly-hidden | perimeter·add·DO:add (22%, mtw, law2) | perimeter: 3 + 8.5 = 11.5 |
-| 9 | `ampyrp` | measurement.pyramids | fam/b13.ts | partly-hidden | base·divide·DP:divide (15%, mtw, law); base·multiply·DP:multiply (15%, mtw, law); total·add·MA:add:carry (13%, mtw, declared) | base: 6 ÷ 4 = 1.5 |
-| 9 | `ampyrs` | measurement.pyramids | fam/b13.ts | partly-hidden | slant·add·MA:add:carry (44%, t, law) | slant: 64 + 36 = 100 |
 | 9 | `amrec` | number.real-numbers | fam/b13.ts | hidden | divide·divide·FR:divide (67%, mtw, law); times·subtract·DO:subtract (33%, mtw, law); times#·subtract·DO:subtract (33%, mtw, law) | divide: 28 ÷ 99 = 0.282828283 |
-| 9 | `amshell` | measurement.cones-spheres | fam/b13.ts | partly-hidden | cubes·subtract·MA:subtract:borrow (50%, mtw, law); volume·divide·FR:divide (33%, mtw, law); volume·multiply·FR:multiply (33%, mtw, law); total·add·MA:add:carry (21%, t, declared) | cubes: 216 − 8 = 208 |
-| 9 | `amsph` | measurement.cones-spheres | fam/b13.ts | hidden | flat·divide·LD:1 (20%, mtw, law); total·add·MA:add:carry (20%, mtw, law); flat·divide·DP:divide (13%, mtw, law); total·add·DO:add (13%, mtw, law) | flat: 308 ÷ 2 = 154 |
 | 9 | `anaddv` | statistics.weighted-mean | fam/b14.ts | partly-hidden | mean·divide·DP:divide (52%, mtw, law) | mean: 283 ÷ 5 = 56.6 |
 | 9 | `anavgav` | statistics.weighted-mean | fam/b14.ts | partly-hidden | true-mean·divide·LD:2 (36%, t, law); true-mean·divide·DP:divide (9%, t, law) | true-mean: 1738 ÷ 22 = 79 |
 | 9 | `anpct` | statistics.stacked-bar-charts | fam/b14.ts | partly-hidden | percent·divide·LD:2 (67%, mtw, law); total·add·MA:add:carry (50%, tw, declared); percent·divide·DP:divide (33%, mtw, law) | percent: 200 ÷ 40 = 5 |
@@ -870,7 +866,6 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 8 | `aksmag` | number.scientific-notation | fam/b11.ts | partly-hidden | value·multiply·MM:2 (25%, mt, law2); value·multiply·MM:1 (2%, t, law2) | value: 50 × 1000 = 50000 |
 | 8 | `aksqf` | number.square-roots | fam/b11.ts | partly-hidden | pairs·multiply·MT (27%, mtw, law); pairs·multiply·MM:1 (23%, mtw, law) | pairs: 5 × 7 = 35 |
 | 8 | `amcshape` | measurement.trapezium-area | fam/b13.ts | partly-hidden | total·add·DO:add (34%, mtw, law); total·add·MA:add:carry (26%, mtw, law) | total: 42 + 19.25 = 61.25 |
-| 8 | `amseg` | measurement.sectors | fam/b13.ts | hidden | minor·subtract·DO:subtract (100%, mtw, law); major·subtract·DO:subtract (50%, mtw, law); circle·divide·DP:divide (25%, mtw, law); circle·divide·FR:divide (25%, mtw, law) | minor: 38.465 − 24.5 = 13.965 |
 | 8 | `ahpsq` | number.square-roots | fam/b08.ts | partly-hidden | units·multiply·MT (40%, t, declared) | units: 9 × 9 = 81 |
 | 8 | `ajcmul` | number.cubes | fam/b10.ts | hidden | complete·multiply·MT (5%, mtw, law) | complete: 2 × 2 = 4 |
 | 8 | `ajfgrp` | algebra.factorisation | fam/b10.ts | hidden | group·divide·MT (20%, t, law); read·divide·MT (20%, t, law) | group: 6 ÷ 2 = 3 |

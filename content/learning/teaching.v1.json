@@ -2069,7 +2069,7 @@
    "kind": "card",
    "competency": "MATH.geometry.ceva-menelaus",
    "title": "Apply Ceva and Menelaus theorems",
-   "hash": "cccbdc88",
+   "hash": "1bf1e0e5",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -2081,7 +2081,7 @@
    "kind": "card",
    "competency": "MATH.geometry.circle-tangents",
    "title": "Use tangent properties",
-   "hash": "6d008519",
+   "hash": "c28ad920",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -2970,7 +2970,7 @@
    "kind": "card",
    "competency": "MATH.measurement.frustum",
    "title": "Calculate frustum surface area and volume",
-   "hash": "1632358f",
+   "hash": "99e33127",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3152,7 +3152,7 @@
    "kind": "card",
    "competency": "MATH.measurement.pyramids",
    "title": "Calculate surface area and volume of pyramids",
-   "hash": "19a8b94f",
+   "hash": "7f1926c2",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -15664,7 +15664,7 @@
    "kind": "help",
    "competency": "MATH.geometry.ceva-menelaus",
    "title": "Ceva's and Menelaus' theorems: the missing ratio",
-   "hash": "bb1c397a",
+   "hash": "0a31fe34",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15692,7 +15692,7 @@
    "kind": "help",
    "competency": "MATH.measurement.sectors",
    "title": "Area swept and distance travelled by a clock hand",
-   "hash": "c453b535",
+   "hash": "566958ef",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15920,7 +15920,7 @@
    "kind": "help",
    "competency": "MATH.measurement.frustum",
    "title": "Volume and surface area of a frustum of a cone",
-   "hash": "c2dcc6df",
+   "hash": "53025d7b",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16087,7 +16087,7 @@
    "kind": "help",
    "competency": "MATH.measurement.pyramids",
    "title": "Surface area of pyramids with rectangular, triangular, hexagonal and other bases",
-   "hash": "5347e19e",
+   "hash": "019e976d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16099,7 +16099,7 @@
    "kind": "help",
    "competency": "MATH.measurement.pyramids",
    "title": "Surface area of a square pyramid",
-   "hash": "a238eb35",
+   "hash": "0f8b04c6",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16111,7 +16111,7 @@
    "kind": "help",
    "competency": "MATH.measurement.pyramids",
    "title": "Volume of a pyramid",
-   "hash": "fd7cd1e4",
+   "hash": "78ab3953",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16151,7 +16151,7 @@
    "kind": "help",
    "competency": "MATH.measurement.combined-solids",
    "title": "Melting and recasting solids",
-   "hash": "f6d77a0c",
+   "hash": "fb38873f",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16165,7 +16165,7 @@
    "kind": "help",
    "competency": "MATH.number.real-numbers",
    "title": "Operations on real numbers: adding and multiplying surds",
-   "hash": "14a7e18b",
+   "hash": "6092a6ff",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16196,7 +16196,7 @@
    "kind": "help",
    "competency": "MATH.measurement.sectors",
    "title": "Finding the angle or radius of a sector",
-   "hash": "ea93879b",
+   "hash": "debddee9",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16210,7 +16210,7 @@
    "kind": "help",
    "competency": "MATH.measurement.sectors",
    "title": "Area of a segment of a circle",
-   "hash": "8c782138",
+   "hash": "47f616df",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16224,7 +16224,7 @@
    "kind": "help",
    "competency": "MATH.measurement.cones-spheres",
    "title": "Hollow spheres and hemispherical bowls",
-   "hash": "9fc5c66d",
+   "hash": "0915d9aa",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16283,7 +16283,7 @@
    "kind": "help",
    "competency": "MATH.measurement.cones-spheres",
    "title": "Surface area and volume of a sphere or hemisphere",
-   "hash": "6f00d9d3",
+   "hash": "8c8ef444",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16297,7 +16297,7 @@
    "kind": "help",
    "competency": "MATH.geometry.circle-tangents",
    "title": "Angles made by tangents",
-   "hash": "87b57a3d",
+   "hash": "79c1a1b3",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16341,7 +16341,7 @@
    "kind": "help",
    "competency": "MATH.geometry.circle-tangents",
    "title": "Length of a tangent from an external point",
-   "hash": "6094cca3",
+   "hash": "1b710f88",
    "source": "rule",
    "from": "steps",
    "classes": [
