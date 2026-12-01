@@ -39,7 +39,10 @@ test("changes@1: every change says what and links to the exact place to see it, 
 });
 
 test("class10-rehearsal@1: the owner sees the rehearsal's headline and its table by chapter, beside the child lab", async () => {
-  const { createElement } = await import("react");
+  const React = await import("react");
+  // the test runner may compile .tsx with the classic JSX transform (React.createElement); give it the same React
+  (globalThis as { React?: unknown }).React = React;
+  const { createElement } = React;
   const { renderToStaticMarkup } = await import("react-dom/server");
   const { Rehearsal } = await import("./Rehearsal");
   const card = (await import("../../../content/owner/class10-rehearsal.v1.json")).default;

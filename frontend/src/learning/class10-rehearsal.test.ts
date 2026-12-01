@@ -35,8 +35,9 @@ test("the learner's own answer decides which slips change a problem (no app invo
   assert.equal(s.status, "ok");
   assert.equal(s.exact, "[[-27, 3], [-6, -1]]");
   assert.deepEqual(s.slipped.find((x) => x.slip === "signMul"), { slip: "signMul", text: "[[27, 3], [14, 1]]", changes: true, unfinished: false });
-  // 1 + 2 × 2 = 5 (no negative, no carry, no decimal): no slip changes term 3 of 1, 3, 5, …
-  assert.equal(screen("gen:apn:1,2,3").slipped.some((x) => x.changes), false);
+  // d = 3 − 1 = 2, then 1 + (5 − 1) × 2 = 9 (no negative, no carry, no decimal): no slip changes term 5 of 1, 3, 5, …
+  assert.equal(screen("gen:apn:1,2,5").exact, "9");
+  assert.equal(screen("gen:apn:1,2,5").slipped.some((x) => x.changes), false);
 });
 
 // hand-checked in packages/learning/src/arithmetic-recovery.test.ts: both must come out found + taught + returned

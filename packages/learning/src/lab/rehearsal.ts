@@ -105,9 +105,9 @@ function evalAt(expr: string, x: number, f: Arith): number {
   for (const t of parts) {
     const m = /^([+-]?)(\d*(?:\.\d+)?)(x²|x)?$/.exec(t); if (!m) return NaN;
     const c = m[2] === "" ? 1 : Number(m[2]), neg = m[1] === "-";
-    const first = acc === null;
-    const cc = first && neg ? -c : c;
-    let v = m[3] === "x²" ? f("multiply", cc, f("multiply", x, x)) : m[3] === "x" ? (cc === 1 ? x : f("multiply", cc, x)) : cc;
+    const first: boolean = acc === null;
+    const cc: number = first && neg ? -c : c;
+    let v: number = m[3] === "x²" ? f("multiply", cc, f("multiply", x, x)) : m[3] === "x" ? (cc === 1 ? x : f("multiply", cc, x)) : cc;
     if (first && neg && m[3] === "x" && c === 1) v = f("multiply", -1, x);
     acc = first ? v : neg ? f("subtract", acc!, v) : f("add", acc!, v);
   }
@@ -508,7 +508,7 @@ export function rehearse(original: string, slip: RehearsalSlip, max = 60) {
     if (q.type !== "choice" || r.provenance !== "computed" || /^[ABCD]$/.test(r.text)) return r;
     const v = valueOf(r.text), opts = (q.options ?? []).map(valueOf);
     if (v === null || opts.some((o) => o === null)) return r;
-    const i = opts.reduce((b, o, k) => (Math.abs(o! - v) < Math.abs(opts[b]! - v) ? k : b), 0);
+    const i = opts.reduce<number>((b, o, k) => (Math.abs(o! - v) < Math.abs(opts[b]! - v) ? k : b), 0);
     return { ...r, text: "ABCD"[i], note: `nearest choice to its own answer ${r.text}` };
   };
   const run = new LabRun("class10-rehearsal", kid as never, { grade: 10, board: "tn" });
