@@ -155,7 +155,7 @@ function subSkills(competency: string, family: string, used: Set<string>) {
     used.add(id);
     const e = typedOf(id);
     const w = d.teach!.visual?.(e.params);
-    chapter.push({ title: d.title, text: [d.teach!.idea, d.teach!.method], math: worked(e), ...(w ? { widget: w as Screen["widget"] } : {}), ...(WHOLE_LESSON.has(competency) ? { role: "worked-example" as const, instance: id } : {}) });
+    chapter.push({ title: d.title, text: [d.teach!.ideaFor?.(e.params) ?? d.teach!.idea, d.teach!.method], math: worked(e), ...(w ? { widget: w as Screen["widget"] } : {}), ...(WHOLE_LESSON.has(competency) ? { role: "worked-example" as const, instance: id } : {}) });
   }
   const practice = others.flatMap((f) => [tryTake(f, "practice", "typed")].filter((x): x is string => !!x));
   const transfer = others.filter((f) => FAMILIES.get(f)!.word).slice(0, 2).flatMap((f) => [tryTake(f, "practice", "word")].filter((x): x is string => !!x));
@@ -352,7 +352,7 @@ export function fromTemplate(family: string, competency: string, version: string
   return {
     competency,
     title: def.title,
-    chapter: [{ title: inst ? inst(first.params).concept.title : def.title, text: inst ? inst(first.params).concept.text : [def.teach.idea], math: worked(first), ...(inst ? {} : vis(def.teach.visual, first)), ...(conceptual(first) ? { tip: conceptual(first)!.says } : {}), role: "concept", instance: first.id, ...(inst ? { textFrom: "instance" as const } : {}) }, ...sub.chapter],
+    chapter: [{ title: inst ? inst(first.params).concept.title : def.title, text: inst ? inst(first.params).concept.text : [def.teach.ideaFor?.(first.params) ?? def.teach.idea], math: worked(first), ...(inst ? {} : vis(def.teach.visual, first)), ...(conceptual(first) ? { tip: conceptual(first)!.says } : {}), role: "concept", instance: first.id, ...(inst ? { textFrom: "instance" as const } : {}) }, ...sub.chapter],
     diagnostics,
     strategies,
     practice: [...own, ...sub.practice],

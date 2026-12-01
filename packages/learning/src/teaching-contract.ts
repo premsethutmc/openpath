@@ -22,6 +22,7 @@ import scopeData from "../../../content/learning/showcase-grade10.v1.json";
 import grade7ScopeData from "../../../content/learning/teaching-scope-grade7.v1.json";
 import grade5ScopeData from "../../../content/learning/teaching-scope-grade5.v1.json";
 import grade8ScopeData from "../../../content/learning/teaching-scope-grade8.v1.json";
+import icse10ScopeData from "../../../content/learning/teaching-scope-icse10.v1.json";
 import exemptionData from "../../../content/learning/teaching-contract-exemptions.v1.json";
 import type { Representation, TeachRole } from "./family-kit";
 import { chapterExplanation, contentEligibility } from "./explanation-review";
@@ -36,7 +37,10 @@ export const GRADE8_SCOPE = grade8ScopeData as { competencies: string[]; curated
 const WHOLE_CHAPTER = new Set([...GRADE7_SCOPE.competencies, ...GRADE8_SCOPE.competencies]);
 /** Grade 5 stage-2 scope (grade5-lessons@1): the worked-example rule only, for skills repaired one at a time. */
 export const GRADE5_SCOPE = grade5ScopeData as { competencies: string[]; curated: string[] };
-const SCOPE = new Set([...SHOWCASE.competencies, ...GRADE7_SCOPE.competencies, ...GRADE8_SCOPE.competencies, ...GRADE5_SCOPE.competencies]);
+/** ICSE Class 10 stage-2 scope (icse10-lessons@1): the worked-example rule only, as for Grade 5, for the ICSE-only skills (GST,
+ *  recurring deposits, shares, the ogive) whose worked example is their question's own checked solver steps. */
+export const ICSE10_SCOPE = icse10ScopeData as { competencies: string[]; curated: string[] };
+const SCOPE = new Set([...SHOWCASE.competencies, ...GRADE7_SCOPE.competencies, ...GRADE8_SCOPE.competencies, ...GRADE5_SCOPE.competencies, ...ICSE10_SCOPE.competencies]);
 /** Reviewed decisions that a flagged section is not a defect (each with its reason), e.g. a general fact, not an example. */
 export const EXEMPTIONS = exemptionData as { entries: { competency: string; title: string; rule: Violation; reason: string }[] };
 

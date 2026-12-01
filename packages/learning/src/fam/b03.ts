@@ -1915,7 +1915,7 @@ export const B03: Def[] = [
     difficulty: ([, b, t]) => (t === 0 ? 2 : b < 10 ? 3 : 2),
     word: ([a, b, t, k]) => `${girl(a + b)}'s skipping rope is ${a} m ${b} cm long. ${boy(a + k)}'s rope is ${100 * a + (mcE(b, t, k) ?? 0)} cm long. Whose rope is longer?`,
     teach: {
-      idea: "A metre is a hundred centimetres. So 2 m 15 cm is 200 cm and 15 cm more: 215 cm.",
+      idea: "A metre is a hundred centimetres. So to write metres and centimetres as centimetres only, change the metres into centimetres and add on the centimetres.",
       method: "Change the length in metres and centimetres into centimetres, then compare the two numbers of centimetres.",
       visual: ([a, b]) => ({ type: "numberline", from: 100 * a, to: 100 * a + 100, step: 10, marks: [100 * a + b] }),
       alternatives: [

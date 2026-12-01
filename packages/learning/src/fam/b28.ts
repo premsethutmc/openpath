@@ -182,8 +182,8 @@ const fracDec: Def = {
   domain: [[0, 9], [0, SIMPLE.length - 1], [0, MEASURE.length - 1]],
   difficulty: ([n, k]) => (SIMPLE[k][1] === 10 || SIMPLE[k][1] === 2 ? 1 : n ? 3 : 2),
   teach: {
-    idea: "A decimal is a fraction with a denominator of 10, 100 or 1000. A half, a quarter, a fifth and a tenth can each be written as tenths or hundredths, and so as a decimal.",
-    method: "Make the denominator 10 or 100 by multiplying top and bottom by the same number. Then write the tenths or hundredths after the point, and put any whole number in front.",
+    idea: "A decimal is a number of tenths, hundredths or thousandths, written after a point. A half, a quarter, a fifth and a tenth can each be written as tenths or hundredths, and so as a decimal.",
+    method: "Turn the fraction into tenths or hundredths by multiplying the top and the bottom by the same number. Then write the tenths or hundredths after the point, and put any whole number in front.",
     visual: ([, k]) => ({ type: "grid", rows: 10, cols: 10, shaded: Math.round((SIMPLE[k][0] / SIMPLE[k][1]) * 100) }),
     alternatives: [
       { id: "money", title: "Think of money", kind: "conceptual", text: ["One rupee is 100 paise. A half of a rupee is 50 paise, a quarter is 25 paise and a fifth is 20 paise.", "So a half is 0.50 (0.5), a quarter is 0.25 and a fifth is 0.20 (0.2) of a rupee: the same decimals work for metres, kilograms and litres."] },
@@ -270,7 +270,7 @@ const likeDec: Def = {
   cap: 400,
   difficulty: ([m]) => (m === 0 ? 1 : 2),
   teach: {
-    idea: "Like decimals have the same number of decimal places (2.35 and 4.71); unlike decimals do not (2.3 and 4.71). Adding zeros at the end of a decimal does not change its value, so 2.3 and 2.30 are equivalent.",
+    idea: "Like decimals have the same number of decimal places; unlike decimals do not. Adding zeros at the end of a decimal does not change its value, so a decimal and the same decimal with zeros added at the end are equivalent.",
     method: "To compare places, count the digits after the point in each number. To make unlike decimals like, add zeros at the end until they have the same number of places.",
     visual: () => ({ type: "table", head: ["Number", "Digits after the point"], rows: [["2.3", 1], ["2.30", 2], ["4.71", 2]] }),
     alternatives: [

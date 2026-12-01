@@ -324,7 +324,7 @@ const shares: Def = {
   difficulty: ([, , , , m]) => (m === 1 ? 1 : m === 0 ? 2 : 3),
   teach: {
     idea: "A share has a face value (printed on it) and a market value (what it costs to buy today). A dividend is a percentage of the face value, but the money you pay is the market value.",
-    method: "Investment = number of shares × market value. Income = number of shares × dividend% of the face value. Return % = income ÷ investment × 100 (for one share: dividend on the face value ÷ market value × 100).",
+    method: "Investment = number of shares × market value. Income = number of shares × dividend% of the face value. The return is the income as a percentage of the investment (for one share: the dividend on one share as a percentage of its market value).",
     visual: ([f, k, , d]) => ({ type: "table", head: ["", "One share"], rows: [["Face value", `₹${FV[f]}`], ["Market value", `₹${money(mv(f, k))}`], [`Dividend (${DIV[d]}% of face value)`, `₹${money((FV[f] * DIV[d]) / 100)}`]] }),
     alternatives: [
       { id: "one_share", title: "Think about one share", kind: "procedural", text: ["Work out what one share costs and what one share earns in a year.", "Multiply by the number of shares for the totals; the return is the same for one share as for all of them."] },
