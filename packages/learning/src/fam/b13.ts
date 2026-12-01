@@ -1355,7 +1355,7 @@ export const B13: Def[] = [
         return { steps: [step("equal", "note", COMB, [`π × ${b}² × length = 4/3 π × ${a}³`], ""), step("length", "divide", COMB, [dec(q(4 * a ** 3, 3)), b * b], dec(L))], answer: dec(L) };
       }
       const n = q(3 * a * a * b, c * c * d);
-      return { steps: [step("equal", "note", COMB, [`n × ⅓π × ${c}² × ${d} = π × ${a}² × ${b}`], ""), step("count", "divide", COMB, [3 * a * a * b, c * c * d], dec(n))], answer: dec(n) };
+      return { steps: [step("equal", "note", COMB, [`n × (1/3)π × ${c}² × ${d} = π × ${a}² × ${b}`], ""), step("count", "divide", COMB, [3 * a * a * b, c * c * d], dec(n))], answer: dec(n) };
     },
     // independent: work out both volumes with π itself (not cancelled) and check that the metal is the same before and after
     validate: ([m, a, b, c, d], v) => {
@@ -4551,7 +4551,10 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
       }
       const xy = x * y;
       const half = xy % 2 === 0;
-      const V = half ? [xop(PYR, "x-vh", "multiply", xy / 2, h), ...((xy / 2) * h % 3 === 0 ? [xop(PYR, "x-v3", "divide", (xy / 2) * h, 3)] : [])] : [xop(PYR, "x-vh", "multiply", xy, h), ...(xy * h % 6 === 0 ? [xop(PYR, "x-v6", "divide", xy * h, 6)] : [])];
+      // exposed@4 (cue-guard@2 keeps steps whose input is a short answer): with a height of 3 the volume is the base area itself (no
+      // step after it, as for the other bases); with a height of 6 and an odd x × y, the base area (13.5) is multiplied by the
+      // height, as the method says, not x × y, which no step works out
+      const V = h === 3 ? [] : h === 6 && !half ? [xop(PYR, "x-vh", "multiply", xy / 2, h), xop(PYR, "x-v3", "divide", 3 * xy, 3)] : half ? [xop(PYR, "x-vh", "multiply", xy / 2, h), ...((xy / 2) * h % 3 === 0 ? [xop(PYR, "x-v3", "divide", (xy / 2) * h, 3)] : [])] : [xop(PYR, "x-vh", "multiply", xy, h), ...(xy * h % 6 === 0 ? [xop(PYR, "x-v6", "divide", xy * h, 6)] : [])];
       // with a height of 6, x × y is the volume itself: it is not put first, where it would give the answer away
       return put(put(st, "base", h === 6 ? [] : [xop(TRI, "x-xy", "multiply", x, y), ...(half ? [xop(TRI, "x-xy2", "divide", xy, 2)] : [])]), "volume", V);
     },
@@ -4562,6 +4565,8 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
       "x-v3": ["Divide by 3", "A pyramid holds one third of that prism, and here the division by 3 is exact."],
       "x-v6": ["Divide by 6", "Half for the triangle and a third for the pyramid make one sixth, and here it divides exactly."],
     },
+    // exposed@4: a half base area is written as the question's base step writes it (13.5, not 27/2)
+    { num: vd },
   ],
   amrecast: [
     ([m, a, b, c, d], st) => {
@@ -4571,7 +4576,11 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
       }
       if (m === 1) {
         const top = 4 * a ** 3, bot = 3 * b * b;
-        const cube = [sq(COMB, "x-a2", a), xop(COMB, "x-a3", "multiply", a * a, a), xop(COMB, "x-top", "multiply", 4, a ** 3)];
+        // exposed@4: when r² is itself the length and has three digits, "multiply 144 by 12" would give the answer away (cue-guard@2
+        // leaves it out and hides r³); then 4r³ is worked as 4 × r, × r, × r, which does not name it
+        const cube = top === a * a * bot && a * a >= 100
+          ? [xop(COMB, "x-4a", "multiply", 4, a), xop(COMB, "x-4a2", "multiply", 4 * a, a), xop(COMB, "x-top", "multiply", 4 * a * a, a)]
+          : [sq(COMB, "x-a2", a), xop(COMB, "x-a3", "multiply", a * a, a), xop(COMB, "x-top", "multiply", 4, a ** 3)];
         // exposed@3: the method's own step is the division of the two numbers just worked out (it was "256/3" ÷ 4, numbers no
         // step had made), so no separate step repeats it when it goes exactly; a fraction answer is put in lowest terms by dividing top and bottom by their highest common factor
         const len = (x: number, y: number) => (all: Step[]) => swap(all, "length", (s0) => step("length", "divide", s0.competency, [x, y], x / y));
@@ -4580,6 +4589,11 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
         return len(top, bot)(put(st, "length", [...cube, sq(COMB, "x-rod", b), xop(COMB, "x-bot", "multiply", 3, b * b), ...(g > 1 ? [xop(COMB, "x-ltop", "divide", top, g), xop(COMB, "x-lbot", "divide", bot, g)] : [])]));
       }
       const top = 3 * a * a * b, bot = c * c * d;
+      // exposed@4: when r² is itself the number of cones and has three digits (100 cones from a radius of 10), "multiply 100 by
+      // the height" would give the answer away and is left out (cue-guard@2), hiding the product; then r²h is worked as
+      // r × (r × h), which does not name it
+      if (top === a * a * bot && a * a >= 100)
+        return put(st, "count", [xop(COMB, "x-ah", "multiply", a, b), xop(COMB, "x-rah", "multiply", a, a * b), xop(COMB, "x-top", "multiply", 3, a * a * b), sq(COMB, "x-c2", c), xop(COMB, "x-bot", "multiply", c * c, d), xop(COMB, "x-q", "divide", top, bot)]);
       return put(st, "count", [sq(COMB, "x-a2", a), xop(COMB, "x-a2b", "multiply", a * a, b), xop(COMB, "x-top", "multiply", 3, a * a * b), sq(COMB, "x-c2", c), xop(COMB, "x-bot", "multiply", c * c, d), ...(top % bot === 0 ? [xop(COMB, "x-q", "divide", top, bot)] : [])]);
     },
     {
@@ -4594,6 +4608,10 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
       "x-twice": ["Twice, for hemispheres", "Each small piece is a hemisphere, half a sphere, so twice as many are made."],
       "x-a2": ["Radius squared", "The volumes are written as numbers times π; the radius squared comes first."],
       "x-a3": ["Radius cubed", "A sphere's volume uses the radius cubed: the square times the radius once more."],
+      "x-4a": ["4 × radius", "The sphere's volume is 4/3 × π × r × r × r; multiply 4 by the radius first."],
+      "x-4a2": ["× radius", "Multiply by the radius again."],
+      "x-ah": ["Radius × height", "A cylinder's volume is π × r × r × height; multiply the radius by the height first."],
+      "x-rah": ["Radius × that", "Then multiply by the radius once more: r × r × height is r² × height."],
       "x-a2b": ["r² × height", "A cylinder's volume is πr² × height, so multiply the squared radius by the height."],
       "x-top": ["Top of the fraction", "π is on both sides and cancels; what is left on top is multiplied out first."],
       "x-c2": ["Cone radius squared", "Each cone's volume is ⅓πr²h, so the cone's radius is squared."],
@@ -4610,10 +4628,6 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
   // difference before the square root
   amctan: [
     ([m, r1, r2, d], st) => {
-      // when a radius is the answer itself, the cue of r1 ± r2 would name it (cue-guard@1 leaves such a step out, and the steps
-      // after it would start from a number no step made): the question keeps its method steps only
-      const ans = Number(st[st.length - 1].value);
-      if (r1 === ans || r2 === ans) return st;
       if (m === 0) return put(st, "compare", [xop(TAN, "x-sum", "add", r1, r2), xop(TAN, "x-diff", "subtract", r1, r2)]);
       const t = m === 1 ? r1 - r2 : r1 + r2;
       return put(st, "pyth", [m === 1 ? xop(TAN, "x-diff", "subtract", r1, r2) : xop(TAN, "x-sum", "add", r1, r2), sq(TAN, "x-d2", d), sq(TAN, "x-t2", t), xop(TAN, "x-left", "subtract", d * d, t * t)]);
@@ -4625,6 +4639,34 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
       "x-t2": ["The other leg squared", "Square the leg made by the radii the same way."],
       "x-left": ["d² − leg²", "The tangent's length squared is the hypotenuse squared take away the other leg squared (Pythagoras)."],
     },
+  ],
+  // exposed@4: the length times the second ratio number, then divided by the first: two steps on numbers (the method's step is
+  // the division)
+  amalt: [
+    ([, m, n, x], st) => {
+      return swap(put(st, "answer", [xop(SIM, "x-times", "multiply", x, n)]), "answer", (s0) => asOp(s0, "divide", x * n, m));
+    },
+    { "x-times": ["Times the second number of the ratio", "The lengths are in the same ratio as the sides, so the unknown length is the known one × the second number ÷ the first. Multiply first."] },
+    { num: vd, own: { answer: "Divide by the first number of the ratio" } },
+  ],
+  // exposed@4: the same for the basic proportionality theorem: the cross-multiplication's product, AB = AD + DB, then the division
+  ambpt: [
+    (p, st) => {
+      const [mode, a, b, r] = p;
+      if (mode === 0) return swap(put(st, "ec", [xop(SIM, "x-times", "multiply", r, b)]), "ec", (s0) => asOp(s0, "divide", r * b, a));
+      return swap(put(st, "x", [xop(SIM, "x-ab", "add", a, b), xop(SIM, "x-times", "multiply", r, a)]), "x", (s0) => asOp(s0, "divide", r * a, a + b));
+    },
+    {
+      "x-times": ["Cross-multiply: the product", "Two equal fractions cross-multiply: the unknown times one number equals the product of the other two. Multiply those two first."],
+      "x-ab": ["AB = AD + DB", "D is on AB, so the whole side is the two parts added."],
+    },
+    { num: vd, own: { ec: "EC = that product ÷ AD", x: "Divide by AB" } },
+  ],
+  // exposed@4: the scale factor and the products by it are steps on numbers (the question writes them as decimals)
+  amsim: [
+    (_p, st) => st.map((s) => (["scale", "side", "perim-scaled"].includes(s.id) && s.inputs.length === 2 ? { ...s, inputs: s.inputs.map(Number), value: Number(s.value) } : s)),
+    {},
+    { num: vd, own: { scale: "Scale factor PQ ÷ AB", side: "Multiply the matching side", "perim-scaled": "Perimeters scale by the same factor: perimeter of ΔPQR" } },
   ],
   // exposed@4: the sums of the sides and the subtraction worked on numbers; the semi-perimeter as a division by 2
   amtquad: [
@@ -4839,12 +4881,23 @@ B13.splice(0, B13.length, ...B13.map((d) => {
  * answer away before the last step, so that step is left out for that problem (robot@1 answer-in-cue).
  */
 const answerNum = (v: Value) => (typeof v === "number" ? v : typeof v === "string" && /^[−-]?\d+(\.\d+)?$/.test(v) ? Number(v.replace("−", "-")) : null);
+/**
+ * cue-guard@2: the cue gives the answer away only when the answer can be read in it and not already in the question (robot@1
+ * answer-in-cue: an answer of three characters or more, such as 2.75 or 256, that the prompt does not print). A short answer
+ * (16, 90) or one the question itself prints (its height is 16 cm) gives nothing away, and leaving the step out hid its
+ * calculation (amrecast, amsarea, amtang): such a step is kept. The test is the robot's own, on the typed and the word prompt.
+ */
+const flat = (t: string) => t.replace(/(\d),(?=\d{3}\b)/g, "$1").replace(/-(?=\d)/g, "−");
+const saysAns = (text: string, answer: string) => { const a = flat(answer).trim(); if (a.length < 3 || !/\d/.test(a)) return false; return new RegExp(`(^|[^\\d./−])${a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^\\d./]|$)`).test(flat(text)); };
 export const cueGuard = (d: Def): Def => ({
   ...d,
   solve: (p) => {
     const r = d.solve(p);
     const a = answerNum(r.answer);
     if (a === null) return r;
+    const shown = String(r.answer);
+    const hidesNothing = !saysAns(` ${shown} `, shown) || (saysAns(d.prompt(p), shown) && (!d.word || saysAns(d.word(p), shown)));
+    if (hidesNothing) return r;
     return { ...r, steps: r.steps.filter((st, i) => !(st.id.startsWith("x-") && i < r.steps.length - 1 && st.inputs.some((v) => typeof v === "number" && Math.abs(v - a) < 1e-9))) };
   },
 });

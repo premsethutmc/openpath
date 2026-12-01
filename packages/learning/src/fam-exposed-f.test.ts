@@ -177,7 +177,7 @@ describe("signed arithmetic: the last division and the sign rules are their own 
   });
 });
 
-const MDAS = `${N}multi-digit-add-subtract`, MMUL = `${N}multi-multiplication`, DEC_OPS = `${N}decimal-operations`;
+const MDAS = `${N}multi-digit-add-subtract`, MMUL = `${N}multi-multiplication`, DEC_OPS = `${N}decimal-operations`, FR_ADD = `${N}fraction-add`;
 
 describe("multi-digit and decimal work: sums, differences and divisions on numbers", () => {
   test("aqogive: the class width from its limits; the operations the sample used to miss are still seen (census)", () => {
@@ -220,8 +220,11 @@ describe("multi-digit and decimal work: sums, differences and divisions on numbe
     expect(ids(q)).toEqual(["right", "x-q1", "x-q2", "x-q3", "quad"]);
     expect([ops(q)["x-q1"], ops(q)["x-q2"], ops(q)["x-q3"]]).toEqual([[360, 90, 270, MDAS], [270, 90, 180, MDAS], [180, 34, 146, MDAS]]);
     explained(q);
-    // ∠APB = 90°: ∠AOB = 90° too, so "take 90 from 360" would name the answer before the end (cue-guard@1): the steps are left out
-    expect(ids("gen:amtang:45,0")).toEqual(["right", "quad"]);
+    // ∠APB = 90°: ∠AOB = 90° too. "Take 90 from 360" names 90, but a two-figure answer gives nothing away (cue-guard@2), so the
+    // steps stay: 360 − 90 = 270, 270 − 90 = 180, 180 − 90 = 90
+    expect(ids("gen:amtang:45,0")).toEqual(["right", "x-q1", "x-q2", "x-q3", "quad"]);
+    expect(ops("gen:amtang:45,0")["x-q3"]).toEqual([180, 90, 90, MDAS]);
+    noHidden("amtang");
   });
 
   test("amtquad: the perimeter two sides at a time, half of it, then s − BC; AB + CD for a quadrilateral", () => {
@@ -328,9 +331,11 @@ describe("multi-digit and decimal work: sums, differences and divisions on numbe
     const d = ops("gen:amctan:1,6,1,13");
     expect([d["x-diff"][2], d["x-d2"].slice(0, 3), d["x-t2"][2], d["x-left"].slice(0, 3)]).toEqual([5, [13, 13, 169], 25, [169, 25, 144]]);
     expect(norm(problemOf("gen:amctan:1,6,1,13")!.answer)).toBe("12");
-    // transverse, radii 16 and 14, d = 34: √(34² − 30²) = √256 = 16, a radius: "16 + 14" would name the answer (cue-guard@1)
+    // transverse, radii 16 and 14, d = 34: 16 + 14 = 30 (carry); 34 × 34 = 1156; 30 × 30 = 900; 1156 − 900 = 256; √256 = 16. The
+    // answer is a radius, but a two-figure answer in "16 + 14" gives nothing away (cue-guard@2): the steps stay
     expect(norm(problemOf("gen:amctan:2,16,14,34")!.answer)).toBe("16");
-    expect(ids("gen:amctan:2,16,14,34")).toEqual(["right", "pyth"]);
+    const t = ops("gen:amctan:2,16,14,34");
+    expect([t["x-sum"], t["x-d2"][2], t["x-t2"][2], t["x-left"].slice(0, 3)]).toEqual([[16, 14, 30, MDAS], 1156, 900, [1156, 900, 256]]);
     noHidden("amctan");
   });
 
@@ -356,5 +361,111 @@ describe("multi-digit and decimal work: sums, differences and divisions on numbe
     expect(ops("gen:angmean:3,0,7")["mean"].slice(0, 3)).toEqual([2070, 50, 41.4]);
     expect(says(q, "mean")).toBe("Mean = 945 ÷ 35 = 27");
     noHidden("angmean");
+  });
+});
+
+describe("fractions and decimals written in the question: the calculation on them is a step", () => {
+  test("ancomp: the known probabilities added, then taken from 1", () => {
+    // P(win) = 1/19, P(draw) = 10/19: 1/19 + 10/19 = 11/19; P(loss) = 1 − 11/19 = 8/19
+    const q = "gen:ancomp:1,1,10,19";
+    expect(norm(problemOf(q)!.answer)).toBe("8/19");
+    const s = ops(q);
+    expect([near(s["known"][0], 1 / 19), near(s["known"][1], 10 / 19), near(s["known"][2], 11 / 19)]).toEqual([true, true, true]);
+    expect([s["complement"][0], near(s["complement"][1], 11 / 19), near(s["complement"][2], 8 / 19), s["complement"][3]]).toEqual([1, true, true, FR_ADD]);
+    expect(says(q, "known")).toBe("1/19 + 10/19 = 11/19");
+    expect(says(q, "complement")).toBe("P(the rest) = 1 − 11/19: the probabilities of all the outcomes add up to 1");
+    explained(q);
+    honest(q);
+    // P(E) = 3/8: 1 − 3/8 = 5/8 (0.625 as a number, so it is filed under decimals: a step carries numbers)
+    expect(ops("gen:ancomp:0,3,0,8")["complement"]).toEqual([1, 0.375, 0.625, DEC_OPS]);
+    noHidden("ancomp");
+  });
+
+  test("anunion: P(A) + P(B), then P(A and B) taken away", () => {
+    // 6/11 + 6/11 = 12/11; 12/11 − 2/11 = 10/11
+    const q = "gen:anunion:6,6,2,11";
+    expect(norm(problemOf(q)!.answer)).toBe("10/11");
+    const s = ops(q);
+    expect([near(s["add"][2], 12 / 11), near(s["overlap"][0], 12 / 11), near(s["overlap"][1], 2 / 11), near(s["overlap"][2], 10 / 11), s["overlap"][3]]).toEqual([true, true, true, true, FR_ADD]);
+    expect(says(q, "add")).toBe("P(A) + P(B) = 6/11 + 6/11");
+    explained(q);
+    honest(q);
+    noHidden("anunion");
+  });
+
+  test("amsim: the scale factor and the products by it, as the decimals the question writes", () => {
+    // AB = 3, PQ = 2.25: 2.25 ÷ 3 = 0.75; QR = 4 × 0.75 = 3
+    const q = "gen:amsim:1,3,2,0";
+    expect(norm(problemOf(q)!.answer)).toBe("3");
+    expect(ops(q)["scale"]).toEqual([2.25, 3, 0.75, DEC_PROD]);
+    expect(ops(q)["side"]).toEqual([4, 0.75, 3, DEC_PROD]);
+    expect(says(q, "scale")).toBe("Scale factor PQ ÷ AB: 2.25 ÷ 3 = 0.75");
+    // PQ = 1.8: 1.8 ÷ 3 = 0.6; perimeter 3 + 4 + 5 = 12; 12 × 0.6 = 7.2
+    const p = "gen:amsim:1,3,3,2";
+    expect(ops(p)["perim-scaled"]).toEqual([12, 0.6, 7.2, DEC_PROD]);
+    expect(says(p, "perim-scaled")).toBe("Perimeters scale by the same factor: perimeter of ΔPQR: 12 × 0.6 = 7.2");
+    explained(q);
+    honest(p);
+    noHidden("amsim");
+  });
+
+  test("amalt: the length times the second ratio number, then divided by the first", () => {
+    // ratio 4 : 1, altitude 11: 11 × 1 = 11, 11 ÷ 4 = 2.75
+    const q = "gen:amalt:0,4,1,11";
+    expect(norm(problemOf(q)!.answer)).toBe("2.75");
+    expect(ids(q)).toEqual(["scale", "x-times", "answer"]);
+    expect([op(q, "answer"), ...ops(q)["answer"]]).toEqual(["divide", 11, 4, 2.75, DEC_PROD]);
+    // ratio 7 : 6, altitude 22: 22 × 6 = 132, 132 ÷ 7 = 132/7
+    const t = "gen:amalt:0,7,6,22";
+    expect(ops(t)["x-times"].slice(0, 3)).toEqual([22, 6, 132]);
+    expect([ops(t)["answer"][0], ops(t)["answer"][1], near(ops(t)["answer"][2], 132 / 7), ops(t)["answer"][3]]).toEqual([132, 7, true, FR_MUL]);
+    expect(says(t, "answer")).toBe("Divide by the first number of the ratio: 132 ÷ 7 = 132/7");
+    explained(q);
+    noHidden("amalt");
+  });
+
+  test("ambpt: AB = AD + DB, the cross-multiplied product, then the division", () => {
+    // AD = 4, DB = 6, BC = 12: AB = 4 + 6 = 10; DE = 12 × 4 ÷ 10: 48 ÷ 10 = 4.8
+    const q = "gen:ambpt:1,4,6,12";
+    expect(norm(problemOf(q)!.answer)).toBe("4.8");
+    expect(ids(q)).toEqual(["ratio", "x-ab", "x-times", "x"]);
+    expect([ops(q)["x-ab"][2], ops(q)["x-times"].slice(0, 3), ops(q)["x"]]).toEqual([10, [12, 4, 48], [48, 10, 4.8, DEC_PROD]]);
+    // AD = 1, DB = 8, AE = 8: 1/8 = 8/EC, EC = 8 × 8 ÷ 1 = 64
+    expect(ops("gen:ambpt:0,1,8,8")["x-times"].slice(0, 3)).toEqual([8, 8, 64]);
+    expect(says(q, "x")).toBe("Divide by AB: 48 ÷ 10 = 4.8");
+    explained(q);
+    noHidden("ambpt");
+  });
+
+  test("amsarea and amrecast: steps that take a short answer, or one the question prints, are kept (cue-guard@2)", () => {
+    // areas 200 and 512, side 5: 200 ÷ 8 = 25 and 512 ÷ 8 = 64 (sides 5 : 8); 5 ÷ 5 = 1, 1 × 8 = 8. The common factor 8 is also the
+    // answer; "8" gives nothing away, so the divisions stay (they were left out, and 5 × 5 = 25 was hidden)
+    const q = "gen:amsarea:1,5,8,8";
+    expect(norm(problemOf(q)!.answer)).toBe("8");
+    expect(ids(q).slice(0, 2)).toEqual(["x-am", "x-an"]);
+    expect([ops(q)["x-am"].slice(0, 3), ops(q)["x-an"].slice(0, 3)]).toEqual([[200, 8, 25], [512, 8, 64]]);
+    noHidden("amsarea");
+    // cylinder r 4, h 16 into cones r 2, h 12: 4 × 4 = 16, 16 × 16 = 256, 3 × 256 = 768; 2 × 2 = 4, 4 × 12 = 48; 768 ÷ 48 = 16
+    const c = "gen:amrecast:2,4,16,2,12";
+    expect(norm(problemOf(c)!.answer)).toBe("16");
+    expect(ops(c)["x-a2b"].slice(0, 3)).toEqual([16, 16, 256]);
+    // r 10, h 8 into cones r 2, h 6: 100 cones, and r² = 100 would be named by "multiply 100 by 8": r²h is worked as
+    // 10 × 8 = 80, 10 × 80 = 800; 3 × 800 = 2400; 2 × 2 = 4, 4 × 6 = 24; 2400 ÷ 24 = 100
+    const h = "gen:amrecast:2,10,8,2,6";
+    expect(norm(problemOf(h)!.answer)).toBe("100");
+    expect(ids(h)).toEqual(["equal", "x-ah", "x-rah", "x-top", "x-c2", "x-bot", "x-q", "count"]);
+    expect([ops(h)["x-rah"].slice(0, 3), ops(h)["x-q"].slice(0, 3)]).toEqual([[10, 80, 800], [2400, 24, 100]]);
+    // a sphere of radius 12 drawn into a rod of radius 4: 4 × 12³ ÷ (3 × 16) = 144 = 12²: 4 × 12 = 48, 48 × 12 = 576,
+    // 576 × 12 = 6912; 6912 ÷ 3 = 2304; 4 × 4 = 16; 2304 ÷ 16 = 144
+    const r = "gen:amrecast:1,12,4,1,1";
+    expect(norm(problemOf(r)!.answer)).toBe("144");
+    expect(ids(r)).toEqual(["equal", "x-4a", "x-4a2", "x-top", "x-third", "x-rod", "length"]);
+    expect(ops(r)["length"].slice(0, 3)).toEqual([2304, 16, 144]);
+    // the guard still works where the cue would give the answer away: r 5, h 10 into cones r 1, h 3 makes 3 × 25 × 10 ÷ 3 = 250
+    // cones, and "multiply 3 by 250" would print 250, which the question does not: that step is left out
+    expect(norm(problemOf("gen:amrecast:2,5,10,1,3")!.answer)).toBe("250");
+    expect(ids("gen:amrecast:2,5,10,1,3")).not.toContain("x-top");
+    for (const x of [q, c, h, r]) { explained(x); honest(x); }
+    noHidden("amrecast");
   });
 });

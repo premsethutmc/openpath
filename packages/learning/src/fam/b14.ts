@@ -3260,6 +3260,16 @@ const LOWEST: Record<string, Lab> = {
   "x-bottom": ["Lowest terms: bottom ÷ the same factor", "The bottom is divided by the same number as the top, so the fraction's value does not change."],
 };
 const B14_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string, Lab>]> = {
+  // exposed@4: the probabilities are added and taken from 1 as numbers (the fractions the question writes), so each is a step
+  // with two numbers in and one out; the explanation still writes them as fractions
+  ancomp: [
+    ([m, a, c, d], st) => st.map((s) => (s.id === "known" ? { ...s, inputs: [a / d, c / d] } : s.id === "complement" ? { ...s, inputs: [1, (m === 0 ? a : a + c) / d] } : s)),
+    {},
+  ],
+  anunion: [
+    ([x, y, z, d], st) => st.map((s) => (s.id === "add" ? { ...s, inputs: [x / d, y / d] } : s.id === "overlap" ? { ...s, inputs: [(x + y) / d, z / d] } : s)),
+    {},
+  ],
   // exposed@4: the mean is the division Σfx ÷ Σf itself, a step on numbers (as anaddv)
   angmean: [
     (_p, st) => st.map((s) => (s.id === "mean" && typeof s.inputs[0] === "number" && typeof s.inputs[1] === "number" ? xop(s.competency, "mean", "divide", s.inputs[0], s.inputs[1]) : s)),
@@ -3417,6 +3427,11 @@ const B14_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
 };
 B14.splice(0, B14.length, ...B14.map((d) => (B14_OPS[d.id] ? exposed(d, B14_OPS[d.id][0], B14_OPS[d.id][1]) : d)));
 // exposed@4: antable's decimals are table entries to four places (0.1908 + 0.0006), not fractions
+// exposed@4: ancomp's and anunion's steps carry the probabilities as numbers; they are written as the fractions the question uses
+for (const id of ["ancomp", "anunion"]) {
+  const i = B14.findIndex((d) => d.id === id), d = B14[i], explain = d.explain;
+  B14[i] = { ...d, explain: (s) => explain({ ...s, inputs: s.inputs.map((v) => (typeof v === "number" ? fmt(v) : v)) }) };
+}
 {
   const i = B14.findIndex((d) => d.id === "antable"), d = B14[i], explain = d.explain, f4 = (x: number) => x.toFixed(4);
   B14[i] = { ...d, explain: (s) => (s.id === "x-md" ? `The mean difference as a decimal: ${s.inputs[0]} ÷ 10 000 = ${f4(Number(s.value))}` : s.id === "x-read" ? `Correct the value read: ${f4(Number(s.inputs[0]))} ${s.op === "add" ? "+" : "−"} ${f4(Number(s.inputs[1]))} = ${f4(Number(s.value))}` : explain(s)) };
