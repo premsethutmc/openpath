@@ -69,7 +69,8 @@ const gst: Def = {
     if (DISC[d]) steps.push(st("discount", "percentage", PL, [100 * L, DISC[d]], S));
     steps.push(op2("rate-times-price", "multiply", GST, S, R, S * R), op2("per-hundred", "divide", GST, S * R, 100, tax), st("tax", "percentage", GST, [S, R], tax));
     if (m === 1) {
-      steps.push(st("half", "halve", GST, [tax], tax / 2));
+      // exposed@4: halving is the division by 2 itself
+      steps.push(op2("half", "divide", GST, tax, 2, tax / 2));
       return { steps, answer: tax / 2 };
     }
     steps.push(st("pay", "add", GST, [S, tax], S + tax));
@@ -345,6 +346,7 @@ const OGIVE_OPS: Record<string, [label: string, why: string]> = {
   running: ["Cumulative frequency", "Add each class's frequency to the running total: that is how many students scored below the class's upper limit."],
   pos: ["The position (n × ¼, ½ or ¾)", "Q1 is a quarter of the way through the n values, the median half-way and Q3 three quarters of the way."],
   into: ["How far into its class", "Take away the cumulative frequency before the class: that many of the class's values come before the position."],
+  h: ["The class width (upper limit − lower limit)", "The class width is the class's upper limit take away its lower limit; every class in the table has the same width."],
   width: ["Times the class width", "Along the straight line the marks go up evenly through the class, so multiply by the class width."],
   share: ["Divided by the class frequency", "Divide by the number of students in the class to get how many marks into the class the position is."],
   add: ["Added to the start of the class", "The class starts at its lower limit, so add the marks into the class to it."],
@@ -393,7 +395,8 @@ const ogive: Def = {
       // arith-ops@1: the position (a quarter, half or three quarters of n), how far into the class it lies, that share of the
       // class width, and the start of the class added on: each its own step before the method's reading
       const h = c[r.i][1] - c[r.i][0], into = r.pos - r.cf;
-      steps.push(op2(`q${q}-pos`, "multiply", OG, n, q / 4, r.pos), op2(`q${q}-into`, "subtract", OG, r.pos, r.cf, into), op2(`q${q}-width`, "multiply", OG, into, h, into * h), op2(`q${q}-share`, "divide", OG, into * h, f[r.i], (into * h) / f[r.i]), op2(`q${q}-add`, "add", OG, c[r.i][0], (into * h) / f[r.i], r.value));
+      // exposed@4: the class width is worked from the class's limits (upper − lower) before it is used
+      steps.push(op2(`q${q}-pos`, "multiply", OG, n, q / 4, r.pos), op2(`q${q}-into`, "subtract", OG, r.pos, r.cf, into), op2(`q${q}-h`, "subtract", OG, c[r.i][1], c[r.i][0], h), op2(`q${q}-width`, "multiply", OG, into, h, into * h), op2(`q${q}-share`, "divide", OG, into * h, f[r.i], (into * h) / f[r.i]), op2(`q${q}-add`, "add", OG, c[r.i][0], (into * h) / f[r.i], r.value));
       steps.push(st(`q${q}`, "interpolate", OG, [r.pos, c[r.i][0], r.cf, f[r.i], c[r.i][1] - c[r.i][0]], r.value));
       return r.value;
     };

@@ -250,7 +250,10 @@ describe("systems, coordinates, circles, series", () => {
     expect(s["middle-part"]).toEqual([-12, 36, -432, IM]);
     expect(s["partial"]).toEqual([1836, -432, 1404, IA]);
     expect(s["total"]).toEqual([1404, 32, 1436, undefined]);
-    expect(ids(q)[0]).toBe("general");
+    // exposed@4: the general term (3k − 2)² = 9k² − 12k + 4 is worked first: 4 − 1 = 3 = a, 1 − 3 = −2 = b, 3 × 3 = 9,
+    // (−2) × (−2) = 4, 2 × 3 = 6, 6 × (−2) = −12 (fam-exposed-f.test.ts)
+    expect(ids(q).slice(0, 7)).toEqual(["find-a", "find-b", "a-squared", "b-squared", "two-a", "two-ab", "general"]);
+    expect([s["b-squared"][2], s["two-ab"][2]]).toEqual([4, -12]);
   });
 });
 
