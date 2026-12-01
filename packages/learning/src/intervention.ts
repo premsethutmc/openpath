@@ -1440,7 +1440,8 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
         // refuted-diagnosis@1: a prerequisite the diagnosis pointed to that came out right on the learner's own, with no lesson on
         // it since the first try, is not the gap. Going back to the problem then spends a try with nothing changed (the same
         // wrong answer follows); the supports are checked instead (step 2), as when the diagnosis is unsure.
-        const refuted = graph.evidenceTarget(plan.competency) !== ownTarget && !records.teaching.some((t) => graph.evidenceTarget(t.competency) === graph.evidenceTarget(plan.competency) && t.at > tries[0].at);
+        const diagnosed = graph.evidenceTarget(plan.competency);
+        const refuted = diagnosed !== ownTarget && !records.teaching.some((t) => graph.evidenceTarget(t.competency) === diagnosed && t.at > tries[0].at);
         if (!ownPaused && !diagPaused && !refuted && (tries.length < 2 || graph.evidenceTarget(plan.competency) === ownTarget))
           return { ...base, reasoning, plan, phase: "return", active: null, reason: "Back to the original problem." };
       } else {
