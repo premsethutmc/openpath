@@ -841,8 +841,9 @@ export const B07: Def[] = [
       const r = n % d;
       return {
         steps: [
-          { id: "divide", op: "divide", competency: DIVR, inputs: [n, d], value: w },
-          { id: "left", op: "remainder", competency: MIX, inputs: [n, w * d], value: r },
+          // step-model@1: the whole ones are the quotient of n ÷ d and the pieces left over its remainder
+          { id: "divide", op: "quotient", competency: DIVR, inputs: [n, d], value: w },
+          { id: "left", op: "remainder", competency: MIX, inputs: [n, d], value: r },
         ],
         answer: `${w} ${r}/${d}`,
       };
@@ -872,7 +873,7 @@ export const B07: Def[] = [
     stepWhy: (st) => (st.id === "divide"
         ? ["Each whole is made of as many pieces as the bottom number, so dividing shows how many full wholes the pieces make."]
         : ["The pieces that do not make a full whole are the fraction part."]),
-    explain: (st) => (st.id === "divide" ? `${st.inputs[0]} ÷ ${st.inputs[1]} = ${st.value} whole ones` : `${st.inputs[0]} − ${st.inputs[1]} = ${st.value} pieces left over`),
+    explain: (st) => (st.id === "divide" ? `${st.inputs[0]} ÷ ${st.inputs[1]} = ${st.value} whole ones` : `${st.inputs[0]} ÷ ${st.inputs[1]} leaves ${st.value} ${Number(st.value) === 1 ? "piece" : "pieces"} left over`),
     domain: [[3, 99], [2, 10]],
     keep: ([n, d]) => n > d && n < 10 * d && n % d !== 0 && gcd(n, d) === 1,
     cap: 400,
