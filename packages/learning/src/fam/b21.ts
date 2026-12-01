@@ -1405,6 +1405,13 @@ const auqcs = F({
 });
 
 /** [k, x, s, t]: the story's equation for a trial value y (true when y is the answer). */
+const QWP_OPS: Record<string, [label: string, why: string]> = {
+  "t-times-s": ["Hours saved × extra speed", "Multiply both sides by x(x + s) to clear the fractions: the distance times the extra speed equals the hours saved times x(x + s). So the x term's number is the hours saved times the extra speed."],
+  "d-times-s": ["Distance × extra speed", "The distance times the extra speed is the number that moves to the other side as the constant term."],
+  "two-s": ["2 × the difference", "(x + s)² = x² + 2sx + s²: the x term is 2 times the difference times x."],
+  "s-squared": ["The difference squared", "The number term of (x + s)² is the difference times itself."],
+  "constant": ["Total − the difference squared", "Move the total to the left: the number term is the difference squared take away the total, which is negative here."],
+};
 const qwpD = ([, x, s, t]: number[]) => (t * x * (x + s)) / s;
 const qwpHolds = (p: number[], y: number) => {
   const [k, x, s, t] = p;
@@ -1436,7 +1443,12 @@ const auqwp = F({
     const [k, x, s, t] = p;
     const eq = k === 0 ? `x(x + 1) = ${x * (x + 1)}, so x² + x − ${x * (x + 1)} = 0` : k === 1 ? `x(x + ${s}) = ${x * (x + s)}, so x² + ${s}x − ${x * (x + s)} = 0` : k === 2 ? `${qwpD(p)}/x − ${qwpD(p)}/(x + ${s}) = ${t}, so ${t}x² + ${t * s}x − ${qwpD(p) * s} = 0` : `x² + (x + ${s})² = ${x * x + (x + s) ** 2}, so 2x² + ${2 * s}x − ${x * x + (x + s) ** 2 - s * s} = 0`;
     const other = k === 0 ? -(x + 1) : -(x + s);
-    return { steps: [st("form", "model", QUAD, `Let x be the quantity asked for: ${eq}`, eq), st("roots", "factorise", FAC, `The roots are x = ${x} and x = ${other}`, `${x}, ${other}`), st("reject", "interpret", "MATH.reasoning.model-selection", `${other} is negative, which does not fit the situation, so x = ${x}`, x)], answer: x };
+    // exposed@4: the numbers of the quadratic are worked before it is written: for the train, multiplying through by x(x + s)
+    // gives D × s = t × x(x + s), so t × s and D × s; for the squares, (x + s)² = x² + 2sx + s², so 2 × s, s × s and total − s²
+    const o = ops(QUAD);
+    if (k === 2) { o.mul("t-times-s", t, s); o.mul("d-times-s", qwpD(p), s); }
+    if (k === 3) { o.mul("two-s", 2, s); o.mul("s-squared", s, s); o.sub("constant", x * x + (x + s) ** 2, s * s); }
+    return { steps: [...o.steps, st("form", "model", QUAD, `Let x be the quantity asked for: ${eq}`, eq), st("roots", "factorise", FAC, `The roots are x = ${x} and x = ${other}`, `${x}, ${other}`), st("reject", "interpret", "MATH.reasoning.model-selection", `${other} is negative, which does not fit the situation, so x = ${x}`, x)], answer: x };
   },
   // independent: try every whole number from 1 to 400 in the story itself
   validate: (p, v) => {
@@ -1455,9 +1467,11 @@ const auqwp = F({
     ];
   },
   stepWhy: (s) => {
+    if (QWP_OPS[s.id]) return [QWP_OPS[s.id][1]];
     const w: Record<string, string[]> = { "form": ["Calling the unknown x and writing the facts with it turns the story into a quadratic equation."], "roots": ["Factorising shows the two values that make the equation true."], "reject": ["Both roots solve the equation, but only one makes sense in the story."] };
     return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
   },
+  explain: (s) => (QWP_OPS[s.id] ? opSay(QWP_OPS[s.id][0], s) : say(s)),
   domain: [[0, 3], [3, 80], [1, 20], [1, 3]],
   keep: (p) => {
     const [k, x, s, t] = p;

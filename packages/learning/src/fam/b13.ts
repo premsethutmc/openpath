@@ -4606,6 +4606,49 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
     ([, t, hand], st) => swap(st, "angle", (s) => asOp(s, "multiply", hand ? t : 5 * t, hand ? 30 : 6)),
     {},
   ],
+  // exposed@4: r1 + r2 and r1 − r2 worked before they are compared with d; for a length, the leg, both squares and their
+  // difference before the square root
+  amctan: [
+    ([m, r1, r2, d], st) => {
+      // when a radius is the answer itself, the cue of r1 ± r2 would name it (cue-guard@1 leaves such a step out, and the steps
+      // after it would start from a number no step made): the question keeps its method steps only
+      const ans = Number(st[st.length - 1].value);
+      if (r1 === ans || r2 === ans) return st;
+      if (m === 0) return put(st, "compare", [xop(TAN, "x-sum", "add", r1, r2), xop(TAN, "x-diff", "subtract", r1, r2)]);
+      const t = m === 1 ? r1 - r2 : r1 + r2;
+      return put(st, "pyth", [m === 1 ? xop(TAN, "x-diff", "subtract", r1, r2) : xop(TAN, "x-sum", "add", r1, r2), sq(TAN, "x-d2", d), sq(TAN, "x-t2", t), xop(TAN, "x-left", "subtract", d * d, t * t)]);
+    },
+    {
+      "x-sum": ["r1 + r2", "Add the radii: when the centres are farther apart than this, the circles are apart and have four common tangents."],
+      "x-diff": ["r1 − r2", "Take the smaller radius from the bigger: when the centres are closer than this, one circle is inside the other."],
+      "x-d2": ["d²", "The distance between the centres is the hypotenuse of the right triangle; square it by multiplying it by itself."],
+      "x-t2": ["The other leg squared", "Square the leg made by the radii the same way."],
+      "x-left": ["d² − leg²", "The tangent's length squared is the hypotenuse squared take away the other leg squared (Pythagoras)."],
+    },
+  ],
+  // exposed@4: the sums of the sides and the subtraction worked on numbers; the semi-perimeter as a division by 2
+  amtquad: [
+    ([m, p, qq, r], st) => {
+      if (m === 0) return put(st, "da", [xop(TAN, "x-opp", "add", p, r)]);
+      // the method's own steps become the division and the subtraction on the numbers just worked out
+      const per = p + qq + r;
+      return swap(swap(put(st, "s", [xop(TAN, "x-p1", "add", p, qq), xop(TAN, "x-p2", "add", p + qq, r)]), "s", (s0) => asOp(s0, "divide", per, 2)), "af", (s0) => asOp(s0, "subtract", per / 2, qq));
+    },
+    {
+      "x-opp": ["AB + CD", "The two tangents from each corner are equal, so the opposite sides AB and CD together equal BC and DA together. Add AB and CD first."],
+      "x-p1": ["AB + BC", "The semi-perimeter is half of all three sides added; add them two at a time."],
+      "x-p2": ["… + CA: the perimeter", "Add the third side to get the perimeter."],
+    },
+    { num: vd, own: { s: "Semi-perimeter s = perimeter ÷ 2", af: "AF = s − BC" } },
+  ],
+  // exposed@4: 180° − one angle − the other, one subtraction at a time
+  amsimang: [
+    ([m, x, y], st) => put(st, "angle", [xop(SIM, "x-rest", "subtract", 180, x), xop(SIM, "x-third", "subtract", 180 - x, m === 2 ? 180 - x - y : y)]),
+    {
+      "x-rest": ["180° take away the first angle", "The three angles of a triangle add up to 180°. Take away the known angles one at a time, starting with the first."],
+      "x-third": ["Take away the other known angle", "What is left after both known angles is the missing angle. Line up the digits: borrow from the tens when the top digit is smaller."],
+    },
+  ],
   amsarea: [
     ([mode, m, n, x], st) => {
       const t = (x % 4) + 1;
@@ -4624,12 +4667,17 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
   amtang: [
     ([u, mode], st) => {
       const x = 2 * u;
-      if (mode === 0 || mode === 3) return st;
+      // exposed@4: 360° − 90° − 90° − ∠APB, one subtraction at a time
+      if (mode === 0) return put(st, "quad", [xop(TAN, "x-q1", "subtract", 360, 90), xop(TAN, "x-q2", "subtract", 270, 90), xop(TAN, "x-q3", "subtract", 180, x)]);
+      if (mode === 3) return st;
       const pair = [xop(TPROP, "x-sup", "subtract", 180, x), xop(TPROP, "x-half", "divide", 180 - x, 2)];
       if (mode === 1) return put(st, "base", pair);
       return put(put(st, "pab", pair), "oab", [step("x-right", "note", TAN, ["∠OAP"], 90)]);
     },
     {
+      "x-q1": ["360° take away the first right angle", "The four angles of the quadrilateral OAPB add up to 360°; two of them are right angles, where each tangent meets a radius. Take them away one at a time."],
+      "x-q2": ["Take away the second right angle", "The other tangent also meets its radius at 90°."],
+      "x-q3": ["Take away ∠APB", "What is left after the two right angles and ∠APB is ∠AOB."],
       "x-sup": ["The two base angles together", "The angles of triangle PAB add up to 180°, so the two base angles share what is left after ∠APB."],
       "x-half": ["One base angle", "PA = PB, so the two base angles are equal: halve what they share."],
       "x-right": ["∠OAP = 90° (a tangent is perpendicular to the radius)", "A tangent meets the radius at its point of contact at a right angle."],

@@ -176,3 +176,185 @@ describe("signed arithmetic: the last division and the sign rules are their own 
     noHidden("auqsplit");
   });
 });
+
+const MDAS = `${N}multi-digit-add-subtract`, MMUL = `${N}multi-multiplication`, DEC_OPS = `${N}decimal-operations`;
+
+describe("multi-digit and decimal work: sums, differences and divisions on numbers", () => {
+  test("aqogive: the class width from its limits; the operations the sample used to miss are still seen (census)", () => {
+    // frequencies 3, 12, 9, 5, 11 in classes of 20 from 0: n = 40, 3n/4 = 40 × 0.75 = 30; running totals 15, 24, 29, 40; 30 is in
+    // 80–100: 30 − 29 = 1 into it; width 100 − 80 = 20; 1 × 20 = 20; 20 ÷ 11 = 20/11; Q3 = 80 + 20/11 = 900/11
+    const q = "gen:aqogive:2,0,10,3";
+    expect((problemOf(q) as unknown as { figure: { rows: unknown[] } }).figure.rows).toEqual([["0 – 20", 3], ["20 – 40", 12], ["40 – 60", 9], ["60 – 80", 5], ["80 – 100", 11]]);
+    expect(norm(problemOf(q)!.answer)).toBe("900/11");
+    const s = ops(q);
+    expect(s["q3-into"]).toEqual([30, 29, 1, MDAS]);
+    expect([op(q, "q3-h"), ...s["q3-h"]]).toEqual(["subtract", 100, 80, 20, MDAS]);
+    expect(ids(q).indexOf("q3-h")).toBe(ids(q).indexOf("q3-width") - 1);
+    expect(says(q, "q3-h")).toBe("The class width (upper limit − lower limit): 100 − 80 = 20");
+    explained(q);
+    honest(q);
+    // every-sig@1: dividing by a one-digit class frequency (LD:1) and multiplying two-digit numbers (MM:2) are steps of a few
+    // questions only; adding the class-width step moved the sample away from them, and the census still sees them
+    const a = auditFamily("aqogive");
+    expect(a.operations.filter((o) => o.state === "hidden")).toEqual([]);
+    for (const sig of ["q#-share·divide·LD:1", "q#-width·multiply·MM:2"]) expect(a.operations.find((o) => o.sig === sig && o.state === "exposed")?.occurrences).toBe(0);
+  });
+
+  test("amsimang: 180° take away one known angle, then the other", () => {
+    // ∠A = 30°, ∠B = 55°: 180 − 30 = 150, 150 − 55 = 95 (borrow from the tens)
+    const q = "gen:amsimang:0,30,55";
+    expect(norm(problemOf(q)!.answer)).toBe("95");
+    expect(ids(q)).toEqual(["match", "x-rest", "x-third", "angle"]);
+    expect(ops(q)["x-rest"]).toEqual([180, 30, 150, undefined]);
+    expect(ops(q)["x-third"]).toEqual([150, 55, 95, MDAS]);
+    explained(q);
+    // ∠P = 30°, ∠R = 180 − 30 − 55 = 95°: ∠Q = 180 − 30 − 95 = 55
+    expect(ops("gen:amsimang:2,30,55")["x-third"]).toEqual([150, 95, 55, MDAS]);
+    noHidden("amsimang");
+  });
+
+  test("amtang: 360° − 90° − 90° − ∠APB one subtraction at a time; none when a right angle is the answer", () => {
+    // ∠APB = 34°: 360 − 90 = 270, 270 − 90 = 180, 180 − 34 = 146 (each borrows)
+    const q = "gen:amtang:17,0";
+    expect(norm(problemOf(q)!.answer)).toBe("146");
+    expect(ids(q)).toEqual(["right", "x-q1", "x-q2", "x-q3", "quad"]);
+    expect([ops(q)["x-q1"], ops(q)["x-q2"], ops(q)["x-q3"]]).toEqual([[360, 90, 270, MDAS], [270, 90, 180, MDAS], [180, 34, 146, MDAS]]);
+    explained(q);
+    // ∠APB = 90°: ∠AOB = 90° too, so "take 90 from 360" would name the answer before the end (cue-guard@1): the steps are left out
+    expect(ids("gen:amtang:45,0")).toEqual(["right", "quad"]);
+  });
+
+  test("amtquad: the perimeter two sides at a time, half of it, then s − BC; AB + CD for a quadrilateral", () => {
+    // 17 + 19 = 36, 36 + 18 = 54, 54 ÷ 2 = 27, 27 − 19 = 8
+    const q = "gen:amtquad:1,17,19,18";
+    expect(norm(problemOf(q)!.answer)).toBe("8");
+    expect(ids(q)).toEqual(["x-p1", "x-p2", "s", "af"]);
+    const s = ops(q);
+    expect(s["x-p1"]).toEqual([17, 19, 36, MDAS]);
+    expect(s["x-p2"]).toEqual([36, 18, 54, MDAS]);
+    expect([op(q, "s"), ...s["s"].slice(0, 3)]).toEqual(["divide", 54, 2, 27]);
+    expect([op(q, "af"), ...s["af"]]).toEqual(["subtract", 27, 19, 8, MDAS]);
+    expect(says(q, "s")).toBe("Semi-perimeter s = perimeter ÷ 2: 54 ÷ 2 = 27");
+    explained(q);
+    honest(q);
+    // AB = 12, BC = 15, CD = 17: 12 + 17 = 29, 29 − 15 = 14
+    expect(ops("gen:amtquad:0,12,15,17")["x-opp"]).toEqual([12, 17, 29, undefined]);
+    expect(ops("gen:amtquad:0,12,15,17")["da"]).toEqual([29, 15, 14, undefined]);
+    noHidden("amtquad");
+  });
+
+  test("ancomps: the two angles are checked to add up to 90°", () => {
+    // 5(cos²42° + cos²48°): 42 + 48 = 90 (carry), so cos 48° = sin 42° and the bracket is 1: 5
+    const q = "gen:ancomps:3,42,5,1";
+    expect(norm(problemOf(q)!.answer)).toBe("5");
+    expect(ids(q)[0]).toBe("x-sum");
+    expect(ops(q)["x-sum"]).toEqual([42, 48, 90, MDAS]);
+    explained(q);
+    noHidden("ancomps");
+  });
+
+  test("antable: the extra minutes, the mean difference as a decimal, and the correction", () => {
+    // tan 10°50′: the 48′ column gives 0.1908; 50 − 48 = 2 extra minutes; the mean difference for 2′ is 6 in the fourth place:
+    // 6 ÷ 10 000 = 0.0006; 0.1908 + 0.0006 = 0.1914
+    const q = "gen:antable:2,10,8,2";
+    expect(norm(problemOf(q)!.answer)).toBe("0.1914");
+    expect(ids(q)).toEqual(["column", "x-extra", "x-md", "x-read", "mean-difference"]);
+    const s = ops(q);
+    expect(s["x-extra"]).toEqual([50, 48, 2, MDAS]);
+    expect(s["x-md"].slice(0, 2)).toEqual([6, 10000]);
+    expect([near(s["x-md"][2], 0.0006), s["x-md"][3]]).toEqual([true, DEC_PROD]);
+    expect(s["x-read"]).toEqual([0.1908, 0.0006, 0.1914, DEC_OPS]);
+    expect(says(q, "x-read")).toBe("Correct the value read: 0.1908 + 0.0006 = 0.1914");
+    explained(q);
+    // cos 68°41′: 0.3649 at 36′; 41 − 36 = 5; 14 in the fourth place is 0.0014, taken away because a cosine falls: 0.3635
+    const c = ops("gen:antable:1,68,6,5");
+    expect([c["x-extra"], [op("gen:antable:1,68,6,5", "x-read"), ...c["x-read"].slice(0, 3)]]).toEqual([[41, 36, 5, MDAS], ["subtract", 0.3649, 0.0014, 0.3635]]);
+    noHidden("antable");
+  });
+
+  test("angmode: the class width from the modal class's limits, then the mode formula one operation at a time", () => {
+    // modal class 45–50 (f₁ = 20), the class before 18, the class after 14: 50 − 45 = 5; 20 − 18 = 2; 2 × 20 = 40; 40 − 18 = 22;
+    // 22 − 14 = 8; 2 ÷ 8 = 0.25; 0.25 × 5 = 1.25; 45 + 1.25 = 46.25
+    const q = "gen:angmode:3,0,14";
+    const rows = (problemOf(q) as unknown as { figure: { rows: [string, number][] } }).figure.rows;
+    const at = rows.findIndex((r) => /^45\D+50$/.test(String(r[0])));
+    expect([rows[at - 1][1], rows[at][1], rows[at + 1][1]]).toEqual([18, 20, 14]);
+    expect(norm(problemOf(q)!.answer)).toBe("46.25");
+    const s = ops(q);
+    expect(s["x-h"]).toEqual([50, 45, 5, MDAS]); // 0 − 5 borrows from the tens
+    expect(s["x-top"]).toEqual([20, 18, 2, MDAS]);
+    expect(s["x-less0"]).toEqual([40, 18, 22, MDAS]);
+    expect(s["x-bot"]).toEqual([22, 14, 8, MDAS]);
+    expect(s["x-share"]).toEqual([2, 8, 0.25, DEC_PROD]);
+    expect(s["x-part"]).toEqual([0.25, 5, 1.25, DEC_PROD]);
+    expect(s["x-mode"]).toEqual([45, 1.25, 46.25, DEC_OPS]);
+    expect(ids(q).at(-1)).toBe("formula");
+    explained(q);
+    honest(q);
+    noHidden("angmode");
+  });
+
+  test("auqwp: the numbers of the quadratic are worked before it is written", () => {
+    // differ by 6, squares add to 146: x² + (x + 6)² = 146; 2 × 6 = 12, 6 × 6 = 36, 146 − 36 = 110: 2x² + 12x − 110 = 0, x = 5
+    const q = "gen:auqwp:3,5,6,1";
+    expect(norm(problemOf(q)!.answer)).toBe("5");
+    expect(ids(q).slice(0, 4)).toEqual(["two-s", "s-squared", "constant", "form"]);
+    expect(ops(q)["constant"]).toEqual([146, 36, 110, undefined]);
+    explained(q);
+    // 120 km, 20 km/h faster saves 3 hours: 120/x − 120/(x + 20) = 3; × x(x + 20): 120 × 20 = 3x(x + 20); 3 × 20 = 60, 120 × 20 = 2400
+    const t = "gen:auqwp:2,20,20,3";
+    expect(ops(t)["t-times-s"].slice(0, 3)).toEqual([3, 20, 60]);
+    expect(ops(t)["d-times-s"]).toEqual([120, 20, 2400, MMUL]);
+    expect(says(t, "d-times-s")).toBe("Distance × extra speed: 120 × 20 = 2400");
+    noHidden("auqwp");
+  });
+
+  test("anidsimp: the factor in front multiplies the number the identities leave", () => {
+    // 2[(sin θ + cos θ)² + (sin θ − cos θ)²] = 2 × 2 = 4
+    const q = "gen:anidsimp:13,2";
+    expect([op(q, "factor"), ...ops(q)["factor"].slice(0, 3)]).toEqual(["multiply", 2, 2, 4]);
+    explained(q);
+    noHidden("anidsimp");
+  });
+
+  test("amctan: r1 + r2 and r1 − r2; for a length, the leg, both squares and their difference", () => {
+    // radii 18 and 13, centres 15 apart: 18 + 13 = 31 (carry), 18 − 13 = 5; 5 < 15 < 31: the circles cross, 2 common tangents
+    const q = "gen:amctan:0,18,13,15";
+    expect(norm(problemOf(q)!.answer)).toBe("2");
+    expect(ops(q)["x-sum"]).toEqual([18, 13, 31, MDAS]);
+    expect(ops(q)["x-diff"]).toEqual([18, 13, 5, undefined]);
+    explained(q);
+    // direct, radii 6 and 1, d = 13: 6 − 1 = 5; 13 × 13 = 169; 5 × 5 = 25; 169 − 25 = 144; √144 = 12
+    const d = ops("gen:amctan:1,6,1,13");
+    expect([d["x-diff"][2], d["x-d2"].slice(0, 3), d["x-t2"][2], d["x-left"].slice(0, 3)]).toEqual([5, [13, 13, 169], 25, [169, 25, 144]]);
+    expect(norm(problemOf("gen:amctan:1,6,1,13")!.answer)).toBe("12");
+    // transverse, radii 16 and 14, d = 34: √(34² − 30²) = √256 = 16, a radius: "16 + 14" would name the answer (cue-guard@1)
+    expect(norm(problemOf("gen:amctan:2,16,14,34")!.answer)).toBe("16");
+    expect(ids("gen:amctan:2,16,14,34")).toEqual(["right", "pyth"]);
+    noHidden("amctan");
+  });
+
+  test("aqgst: CGST is the division by 2", () => {
+    // ₹300 less 20% = ₹240; GST 18%: 240 × 18 = 4320, ÷ 100 = 43.2; CGST 43.2 ÷ 2 = 21.6
+    const q = "gen:aqgst:3,4,2,1";
+    expect(norm(problemOf(q)!.answer)).toBe("21.6");
+    expect(ids(q)).toEqual(["discount", "rate-times-price", "per-hundred", "tax", "half"]);
+    expect([op(q, "half"), ...ops(q)["half"]]).toEqual(["divide", 43.2, 2, 21.6, DEC_PROD]);
+    expect(says(q, "half")).toBe("CGST is half of the GST: ₹43.20 ÷ 2 = ₹21.60");
+    explained(q);
+    honest(q);
+    // ₹700 less 20% = ₹560; 5%: 2800, 28; 28 ÷ 2 = 14
+    expect(ops("gen:aqgst:7,4,0,1")["half"].slice(0, 3)).toEqual([28, 2, 14]);
+    noHidden("aqgst");
+  });
+
+  test("angmean: the mean is the division Σfx ÷ Σf on numbers", () => {
+    // Σfx = 945, Σf = 35: 945 ÷ 35 = 27 (35 × 27 = 945)
+    const q = "gen:angmean:0,1,139";
+    expect([op(q, "mean"), ...ops(q)["mean"]]).toEqual(["divide", 945, 35, 27, LDIV]);
+    // Σfx = 2070, Σf = 50: 2070 ÷ 50 = 41.4
+    expect(ops("gen:angmean:3,0,7")["mean"].slice(0, 3)).toEqual([2070, 50, 41.4]);
+    expect(says(q, "mean")).toBe("Mean = 945 ÷ 35 = 27");
+    noHidden("angmean");
+  });
+});
