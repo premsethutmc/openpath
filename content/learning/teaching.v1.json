@@ -996,7 +996,7 @@
    "kind": "card",
    "competency": "MATH.algebra.linear-systems-three-variables",
    "title": "Solve linear systems in three variables",
-   "hash": "c3169841",
+   "hash": "857befb7",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1201,7 +1201,7 @@
    "kind": "card",
    "competency": "MATH.algebra.polynomial-square-root",
    "title": "Find square roots of polynomials",
-   "hash": "1a362404",
+   "hash": "3aa6f57b",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1226,7 +1226,7 @@
    "kind": "card",
    "competency": "MATH.algebra.polynomials",
    "title": "Operate on polynomials",
-   "hash": "ea36a337",
+   "hash": "93502baf",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1304,7 +1304,7 @@
    "kind": "card",
    "competency": "MATH.algebra.rational-expressions",
    "title": "Simplify rational algebraic expressions",
-   "hash": "c7cbd8fc",
+   "hash": "9c5607bf",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -14706,7 +14706,7 @@
    "kind": "help",
    "competency": "MATH.algebra.linear-systems-three-variables",
    "title": "How many solutions a system of three linear equations has",
-   "hash": "9ce5b26c",
+   "hash": "7f715998",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14718,7 +14718,7 @@
    "kind": "help",
    "competency": "MATH.algebra.linear-systems-three-variables",
    "title": "Solving three linear equations in three variables",
-   "hash": "65df54ab",
+   "hash": "3d5f3fd1",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14765,7 +14765,7 @@
    "kind": "help",
    "competency": "MATH.geometry.circle-theorems",
    "title": "Chords and their distance from the centre",
-   "hash": "9cb356e6",
+   "hash": "fe4ea37e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14844,7 +14844,7 @@
    "kind": "help",
    "competency": "MATH.algebra.factor-theorem",
    "title": "All the zeros of a cubic, by the factor theorem",
-   "hash": "2bf7121e",
+   "hash": "4dd14248",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15008,7 +15008,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomial-gcd-lcm",
    "title": "Using GCD × LCM = the product of two polynomials",
-   "hash": "92fcb865",
+   "hash": "a3244374",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15053,7 +15053,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomial-gcd-lcm",
    "title": "LCM of two quadratics",
-   "hash": "f2cfc162",
+   "hash": "7ca09eca",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15116,7 +15116,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomials",
    "title": "Dividing a polynomial by a monomial",
-   "hash": "fb7a3c22",
+   "hash": "19813ba0",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15180,7 +15180,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomials",
    "title": "Degree and coefficients of a polynomial",
-   "hash": "94742a00",
+   "hash": "13a9ab86",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15218,7 +15218,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomials",
    "title": "Multiplying a binomial by a trinomial",
-   "hash": "e4c2f4ad",
+   "hash": "99dc301d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15272,7 +15272,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomial-square-root",
    "title": "The square root of a perfect-square polynomial",
-   "hash": "7cf5710e",
+   "hash": "4815af07",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15325,7 +15325,7 @@
    "kind": "help",
    "competency": "MATH.algebra.rational-expressions",
    "title": "A rational expression in lowest terms",
-   "hash": "9756d1d8",
+   "hash": "46871980",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15366,7 +15366,7 @@
    "kind": "help",
    "competency": "MATH.algebra.rational-expressions",
    "title": "Multiplying, dividing, adding and subtracting rational expressions",
-   "hash": "3fbadda1",
+   "hash": "7d39aaf7",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15443,7 +15443,7 @@
    "kind": "help",
    "competency": "MATH.sequences.power-sums",
    "title": "Sums of series whose general term is a polynomial in k",
-   "hash": "0b52ce7d",
+   "hash": "b4f33464",
    "source": "rule",
    "from": "steps",
    "classes": [
