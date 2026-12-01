@@ -965,7 +965,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | alchord: Chords and their distance from the centre | `MATH.geometry.circle-theorems` | 208 | 0 | 16/72/120 | `178063ae` |
 | altheo: Which circle fact justifies a step | `MATH.geometry.circle-theorems` | 400 | 0 | 153/100/147 | `8c91ba18` |
 | alpoly: Recognising and classifying polynomials | `MATH.algebra.polynomials` | 236 | 0 | 60/117/59 | `22f95f6d` |
-| alpdeg: Degree and coefficients of a polynomial | `MATH.algebra.polynomials` | 239 | 0 | 120/59/60 | `0700d60b` |
+| alpdeg: Degree and coefficients of a polynomial | `MATH.algebra.polynomials` | 239 | 0 | 120/59/60 | `9966211f` |
 | aladd: Adding and subtracting polynomials | `MATH.algebra.polynomials` | 300 | 0 | 44/106/150 | `abf076b3` |
 | aleval: The value of a polynomial and the zero of a linear polynomial | `MATH.algebra.polynomials` | 202 | 0 | 6/151/45 | `91ff88bf` |
 | almono: Dividing a polynomial by a monomial | `MATH.algebra.polynomials` | 300 | 0 | 25/199/76 | `983b9dd1` |

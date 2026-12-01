@@ -49315,8 +49315,8 @@
      ],
      "math": [
       "What is the degree of the monomial −5y²z²?",
-      "Read the next exponent in −5y²z²: 2",
-      "Read the next exponent in −5y²z²: 2",
+      "Read the power of y: in −5y²z², it is 2",
+      "Read the power of z: in −5y²z², it is 2",
       "Add the powers in this term: 2 + 2 = 4",
       "The highest of the term degrees (4) is 4"
      ],

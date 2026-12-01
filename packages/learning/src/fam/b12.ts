@@ -2644,8 +2644,11 @@ export const B12: Def[] = [
       const w = calc(POLY);
       const terms = g.text.split(/\s+[+−]\s+/);
       const degrees = terms.map((term, i) => {
-        const powers = Array.from(term.matchAll(/[xyz](?:[⁰¹²³⁴])?/g), ([token]) => token.length === 1 ? 1 : "⁰¹²³⁴".indexOf(token[1]));
-        powers.forEach((power, j) => w.steps.push(st(`term-${i + 1}-read-${j + 1}`, "read-exponent", POLY, [term], power)));
+        const powers = Array.from(term.matchAll(/[xyz](?:[⁰¹²³⁴])?/g), ([token], j) => {
+          const power = token.length === 1 ? 1 : "⁰¹²³⁴".indexOf(token[1]);
+          w.steps.push(st(`term-${i + 1}-read-${j + 1}`, "read-exponent", POLY, [term, token[0]], power));
+          return power;
+        });
         return powers.reduce((sum, power, j) => j === 0 ? power : w.add(`term-${i + 1}-power-${j + 1}`, sum, power), 0);
       });
       const answer = Math.max(...degrees);
@@ -2680,7 +2683,7 @@ export const B12: Def[] = [
       const w: Record<string, string[]> = { "read|read": ["The degree of a polynomial is the highest power of x in it."], "highest-degree": ["The highest term degree is the degree of the whole polynomial."], "read-exponent": ["A letter with no written exponent is raised to the first power."], "*": ["Add the powers within this term, not across different terms."] };
       return w[s.op] ?? w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => s.op === "read-exponent" ? `Read the next exponent in ${s.inputs[0]}: ${s.value}` : s.op === "add" ? `Add the powers in this term: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "highest-degree" ? `The highest of the term degrees (${s.inputs.join(", ")}) is ${s.value}` : `In ${s.inputs[0]} the answer is ${N(Number(s.value))}`,
+    explain: (s) => s.op === "read-exponent" ? `Read the power of ${s.inputs[1]}: in ${s.inputs[0]}, it is ${s.value}` : s.op === "add" ? `Add the powers in this term: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "highest-degree" ? `The highest of the term degrees (${s.inputs.join(", ")}) is ${s.value}` : `In ${s.inputs[0]} the answer is ${N(Number(s.value))}`,
     domain: [[0, 3], [0, 59]],
     keep: (p) => firstOnly("alpdeg", [[0, 3], [0, 59]], (p) => B12.find((d) => d.id === "alpdeg")!.prompt(p))(p),
     // level@1 (grade7-teaching@1): a learner below Grade 7 is not asked this family's problems

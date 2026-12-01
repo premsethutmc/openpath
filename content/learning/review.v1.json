@@ -17770,7 +17770,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "0700d60b",
+   "contentHash": "9966211f",
    "state": "draft",
    "history": [
     {
@@ -17795,6 +17795,14 @@
      "role": "engineer",
      "at": "2026-12-01T15:04:04.467Z",
      "contentHash": "0700d60b",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-01T15:47:34.502Z",
+     "contentHash": "9966211f",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -39528,7 +39536,7 @@
    "competency": "MATH.algebra.polynomials",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "d0799182",
+   "contentHash": "db917aff",
    "state": "draft",
    "history": [
     {
@@ -39633,6 +39641,14 @@
      "role": "engineer",
      "at": "2026-12-01T15:04:04.467Z",
      "contentHash": "d0799182",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-01T15:47:34.502Z",
+     "contentHash": "db917aff",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]

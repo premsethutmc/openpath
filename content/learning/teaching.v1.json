@@ -15180,7 +15180,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomials",
    "title": "Degree and coefficients of a polynomial",
-   "hash": "13a9ab86",
+   "hash": "3e34e561",
    "source": "rule",
    "from": "steps",
    "classes": [

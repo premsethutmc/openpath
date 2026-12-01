@@ -11231,6 +11231,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:ffd2e91ba40d6811b17e5338772262a7f561bad0cdab8d7947e00cc9df9fa58d"
+    },
+    {
+     "contentHash": "sha256:73849ae19ac89c40a2e8382c69a628302e34851f7c5b5a31a04e6e1f8b53a9a6",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-01T15:52:46.885Z",
+      "note": "content changed: the decision on sha256:98bc552ed7f0 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:98bc552ed7f0cbe06b2a652cdf97bf4cbf909883c6f7139d4347a6a27f28d0be"
     }
    ]
   },
