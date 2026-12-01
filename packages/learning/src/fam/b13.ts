@@ -8,6 +8,7 @@
  */
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { gcd, near, par, fmt, simpson } from "../family-kit";
+import { stepModel } from "../step-model";
 
 const none = () => null;
 const NAMES = ["Anu", "Ravi", "Meena", "Arjun", "Kavya", "Imran", "Divya", "Karthik", "Lakshmi", "Selvi", "Farhan", "Priya"];
@@ -714,23 +715,21 @@ export const B13: Def[] = [
     reject: rj(SPH_DOM, () => true, "Radii from 3.5 cm to 49 cm in steps of 3.5 cm."),
     prompt: ([k, s, a, g]) => `A ${s ? "solid hemisphere" : "sphere"} has a ${g ? `diameter of ${7 * k}` : `radius of ${D(7 * k, 2)}`} cm. Taking π = 22/7, find its ${a ? "volume, in cm³" : s ? "total surface area (curved surface and flat face), in cm²" : "surface area, in cm²"}. (Give the exact value; a fraction or mixed number is fine.)`,
     solve: ([k, s, a, g]) => {
+      const w = stepModel(CS);
       const r = q(7 * k, 2);
-      const steps: Step[] = g ? [step("radius", "half", CS, [7 * k], dec(r))] : [];
-      const r2 = qm(r, r);
+      const radius = g ? w.divide("radius", 7 * k, 2) : qn(r);
+      const square = w.multiply("radius-square", radius, radius);
       if (a === 0) {
-        if (!s) {
-          const A = qm(qm(PI7, Q(4)), r2);
-          steps.push(step("surface", "multiply", CS, [4, "22/7", dec(r), dec(r)], dec(A)));
-          return { steps, answer: dec(A) };
-        }
-        const curved = qm(qm(PI7, Q(2)), r2);
-        const flat = qm(PI7, r2);
-        steps.push(step("curved", "multiply", CS, [2, "22/7", dec(r), dec(r)], dec(curved)), step("flat", "multiply", CIRC, ["22/7", dec(r), dec(r)], dec(flat)), step("total", "add", CS, [dec(curved), dec(flat)], dec(qa(curved, flat))));
-        return { steps, answer: dec(qa(curved, flat)) };
+        const flat = w.op("flat", "multiply", [qn(PI7), square], { competency: CIRC });
+        const curved = w.multiply(s ? "curved" : "surface", s ? 2 : 4, flat);
+        if (s) w.add("total", curved, flat);
+        return { steps: w.steps, answer: dec(qm(qm(PI7, Q(s ? 3 : 4)), qm(r, r))) };
       }
-      const V = qm(qm(PI7, s ? q(2, 3) : q(4, 3)), qm(r2, r));
-      steps.push(step("volume", "multiply", CS, [s ? "2/3" : "4/3", "22/7", `${dec(r)}³`], dec(V)));
-      return { steps, answer: dec(V) };
+      const cube = w.multiply("radius-cube", square, radius);
+      const timesPi = w.multiply("times-pi", qn(PI7), cube);
+      const timesFactor = w.multiply("times-factor", s ? 2 : 4, timesPi);
+      w.divide("volume", timesFactor, 3);
+      return { steps: w.steps, answer: dec(qm(qm(PI7, s ? q(2, 3) : q(4, 3)), qm(qm(r, r), r))) };
     },
     // independent: volume by adding thin circular slices π(r² − x²) (Simpson's rule); surface area by Archimedes'
     // result that a sphere's surface equals the curved surface of the cylinder that just wraps it (2πr × 2r)
@@ -765,10 +764,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "surface": ["A sphere's surface is exactly four times the area of its biggest circle: 4πr²."], "radius": ["The rules use the radius, which is half the diameter."], "volume": ["A sphere's volume is 4/3 π r³."], "curved": ["A hemisphere's curved surface is half the sphere's surface, 2πr²."], "flat": ["A solid hemisphere also has a flat circle on top."], "total": ["The total surface is the curved part plus the flat circle."] };
+      const w: Record<string, string[]> = { "radius-square": ["Use the radius twice for a square."], "radius-cube": ["A volume needs the cube of the radius."], "times-pi": ["The volume formula includes π."], "times-factor": ["Multiply by four for a sphere or two for a hemisphere before dividing by three."], "surface": ["A sphere's surface is exactly four times the area of its biggest circle: 4πr²."], "radius": ["The rules use the radius, which is half the diameter."], "volume": ["A sphere's volume is 4/3 π r³."], "curved": ["A hemisphere's curved surface is half the sphere's surface, 2πr²."], "flat": ["A solid hemisphere also has a flat circle on top."], "total": ["The total surface is the curved part plus the flat circle."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ radius: "Radius", surface: "Surface area 4πr²", curved: "Curved surface 2πr²", flat: "Flat face πr²", total: "Total surface area", volume: "Volume" }),
+    explain: say({ "radius-square": "Square the radius", "radius-cube": "Multiply by the radius again", "times-pi": "Multiply by π", "times-factor": "Apply the sphere or hemisphere factor", radius: "Radius", surface: "Surface area 4πr²", curved: "Curved surface 2πr²", flat: "Flat face πr²", total: "Total surface area", volume: "Volume" }),
     domain: SPH_DOM,
     difficulty: ([, s, , g]) => (!s && !g ? 1 : s && g ? 3 : 2),
     figure: ([k, s, , g]) => (s ? null : { type: "solid", name: "sphere", dims: [g ? `d = ${7 * k} cm` : `r = ${D(7 * k, 2)} cm`] }),
@@ -806,15 +805,22 @@ export const B13: Def[] = [
       return `${what} Write the answer as a multiple of π and give only the number in front of π (for 52π, write 52; give the exact value, a fraction or mixed number is fine).`;
     },
     solve: ([r, t, s]) => {
-      const R = r + t;
+      const w = stepModel(CS);
+      const R = w.add("outer-radius", r, t);
+      const R2 = w.multiply("outer-square", R, R), r2 = w.multiply("inner-square", r, r);
       if (s < 2) {
-        const c = qm(s ? q(2, 3) : q(4, 3), Q(R ** 3 - r ** 3));
-        return { steps: [step("cubes", "subtract", EXP, [`${R}³`, `${r}³`], R ** 3 - r ** 3), step("volume", "multiply", CS, [s ? "2/3" : "4/3", R ** 3 - r ** 3], dec(c))], answer: dec(c) };
+        const outerCube = w.multiply("outer-cube", R2, R), innerCube = w.multiply("inner-cube", r2, r);
+        const cubes = w.subtract("cubes", outerCube, innerCube);
+        const factor = s ? 2 : 4;
+        const numerator = w.multiply("scale-volume", factor, cubes);
+        w.divide("volume", numerator, 3);
+        return { steps: w.steps, answer: D(numerator.value, 3) };
       }
-      return {
-        steps: [step("outer", "multiply", CS, [2, `${R}²`], 2 * R * R), step("inner", "multiply", CS, [2, `${r}²`], 2 * r * r), step("rim", "subtract", CIRC, [`${R}²`, `${r}²`], R * R - r * r), step("total", "add", CS, [2 * R * R, 2 * r * r, R * R - r * r], 3 * R * R + r * r)],
-        answer: String(3 * R * R + r * r),
-      };
+      const outer = w.multiply("outer", 2, R2), inner = w.multiply("inner", 2, r2);
+      const rim = w.op("rim", "subtract", [R2, r2], { competency: CIRC });
+      const curved = w.add("curved", outer, inner);
+      const total = w.add("total", curved, rim);
+      return { steps: w.steps, answer: String(total.value) };
     },
     // independent: the metal as thin slices (outer disc minus inner disc, Simpson's rule, in units of π); the
     // surfaces by Archimedes' wrapping cylinder and the rim ring as thin circular strips 2x dx
@@ -838,10 +844,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "cubes": ["The metal is the outer ball with the hollow inside taken away; both volumes have 4/3 π, so we take away the cubes first."], "volume": ["Multiplying the difference of the cubes by 4/3 gives the metal's volume as a multiple of π."], "outer": ["A hemisphere's curved surface is 2πr², so the outside uses the outer radius."], "inner": ["The inside of a hollow bowl has its own curved surface, using the inner radius."], "rim": ["The flat rim is a ring: the big circle with the small circle taken away."], "total": ["All the surfaces are added together."] };
+      const w: Record<string, string[]> = { "outer-radius": ["The shell thickness extends beyond the inner surface."], "outer-square": ["Square the outer radius first."], "inner-square": ["Square the inner radius first."], "outer-cube": ["Multiply the radius squared by the radius to get its cube."], "inner-cube": ["Do the same with the inner radius."], "scale-volume": ["Use four for a sphere or two for a hemisphere, then divide by three."], "curved": ["The two curved surfaces are both exposed."], "cubes": ["The metal is the outer ball with the hollow inside taken away; both volumes have 4/3 π, so we take away the cubes first."], "volume": ["Multiplying the difference of the cubes by 4/3 gives the metal's volume as a multiple of π."], "outer": ["A hemisphere's curved surface is 2πr², so the outside uses the outer radius."], "inner": ["The inside of a hollow bowl has its own curved surface, using the inner radius."], "rim": ["The flat rim is a ring: the big circle with the small circle taken away."], "total": ["All the surfaces are added together."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ cubes: "R³ − r³", volume: "Metal, as a multiple of π", outer: "Outside 2πR²", inner: "Inside 2πr²", rim: "Rim ring π(R² − r²)", total: "Total, as a multiple of π" }),
+    explain: say({ "outer-radius": "Add the shell thickness", "outer-square": "Square the outer radius", "inner-square": "Square the inner radius", "outer-cube": "Multiply once more for the outer cube", "inner-cube": "Multiply once more for the inner cube", "scale-volume": "Multiply by the volume formula’s numerator", curved: "Add the inner and outer curved surfaces", cubes: "R³ − r³", volume: "Metal, as a multiple of π", outer: "Outside 2πR²", inner: "Inside 2πr²", rim: "Rim ring π(R² − r²)", total: "Total, as a multiple of π" }),
     domain: SHELL_DOM,
     cap: 300,
     difficulty: ([, , s]) => (s === 0 ? 1 : s === 1 ? 2 : 3),
@@ -1059,10 +1065,18 @@ export const B13: Def[] = [
     },
     solve: ([t, k, o, a, g]) => {
       const [m, h, l] = leg(t, k, o);
-      const steps: Step[] = g ? [step("slant", "root", PYTH, [`${h}² + ${m}² = ${h * h + m * m}`], l)] : [];
-      steps.push(step("face", "multiply", TRI, ["½", 2 * m, l], m * l), step("lateral", "multiply", PYR, [4, m * l], 4 * m * l));
-      if (a) steps.push(step("base", "multiply", PYR, [2 * m, 2 * m], 4 * m * m), step("total", "add", PYR, [4 * m * l, 4 * m * m], 4 * m * l + 4 * m * m));
-      return { steps, answer: String(a ? 4 * m * l + 4 * m * m : 4 * m * l) };
+      const w = stepModel(PYR);
+      const side = w.divide("half-base", 2 * m, 2);
+      if (g) {
+        const h2 = w.op("height-square", "multiply", [h, h], { competency: PYTH });
+        const m2 = w.op("half-base-square", "multiply", [side, side], { competency: PYTH });
+        const sum = w.op("slant-square", "add", [h2, m2], { competency: PYTH });
+        w.named("slant", "root", [sum], l, { competency: PYTH });
+      }
+      const face = w.op("face", "multiply", [side, l], { competency: TRI });
+      const lateral = w.multiply("lateral", 4, face);
+      const result = a ? w.add("total", lateral, w.multiply("base", 2 * m, 2 * m)) : lateral;
+      return { steps: w.steps, answer: String(result.value) };
     },
     // independent: each face is an isosceles triangle with sides e, e and the base side, where the sloping edge
     // e² = l² + m²; its area comes from ½ab sin C (cosine rule)
@@ -1089,10 +1103,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "face": ["Each sloping face of a pyramid is a triangle: half of base × slant height."], "lateral": ["A square pyramid has four equal sloping faces."], "slant": ["The height, half the base and the slant height make a right triangle, so Pythagoras gives the slant height."], "base": ["The square base is also part of the surface."], "total": ["The total surface is the sloping faces plus the base."] };
+      const w: Record<string, string[]> = { "half-base": ["Half the triangle’s base is used both in its area and in finding the slant."], "height-square": ["Square the vertical leg of the right triangle."], "half-base-square": ["Square the other leg of that triangle."], "slant-square": ["Pythagoras adds the squares of the two legs."], "face": ["Each sloping face of a pyramid is a triangle: half of base × slant height."], "lateral": ["A square pyramid has four equal sloping faces."], "slant": ["The height, half the base and the slant height make a right triangle, so Pythagoras gives the slant height."], "base": ["The square base is also part of the surface."], "total": ["The total surface is the sloping faces plus the base."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ slant: "Slant height", face: "One face", lateral: "Four faces", base: "Base", total: "Total surface area" }),
+    explain: say({ "half-base": "Halve the base edge", "height-square": "Square the vertical height", "half-base-square": "Square half the base edge", "slant-square": "Add the two squares for the slant height squared", slant: "Slant height", face: "One face", lateral: "Four faces", base: "Base", total: "Total surface area" }),
     domain: PYRS_DOM,
     difficulty: ([, , , a, g]) => (a + g === 0 ? 1 : a + g === 1 ? 2 : 3),
     figure: ([t, k, o, , g]) => {
@@ -1123,9 +1137,12 @@ export const B13: Def[] = [
     reject: rj(PYRV_DOM, pyrvOk, "Square, rectangular or right-triangle bases with sides 2–20 cm and heights 3–30 cm."),
     prompt: ([bt, x, y, h]) => `A pyramid has ${bt === 0 ? `a square base of side ${x} cm` : bt === 1 ? `a rectangular base ${x} cm by ${y} cm` : `a base that is a right-angled triangle with shorter sides ${x} cm and ${y} cm`} and a vertical height of ${h} cm. Find its volume, in cm³. (Give the exact value; a fraction or mixed number is fine.)`,
     solve: ([bt, x, y, h]) => {
-      const base = bt === 2 ? q(x * y, 2) : Q(x * y);
-      const V = qm(base, q(h, 3));
-      return { steps: [step("base", "multiply", bt === 2 ? TRI : CVOL, bt === 2 ? ["½", x, y] : [x, y], dec(base)), step("volume", "third", PYR, [dec(base), h], dec(V))], answer: dec(V) };
+      const w = stepModel(PYR);
+      const xy = w.op(bt === 2 ? "base-product" : "base", "multiply", [x, y], { competency: bt === 2 ? TRI : CVOL });
+      const base = bt === 2 ? w.op("base", "divide", [xy, 2], { competency: TRI }) : xy;
+      const prism = w.multiply("prism", base, h);
+      w.divide("volume", prism, 3);
+      return { steps: w.steps, answer: dec(qm(q(base.value * 2, 2), q(h, 3))) };
     },
     // independent: add up thin slices parallel to the base, each a smaller copy scaled by (1 − z/h) (Simpson's rule)
     validate: ([bt, x, y, h], v) => {
@@ -1146,10 +1163,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "base": ["The volume of a pyramid starts with the area of its base."], "volume": ["A pyramid holds one third of the prism with the same base and height."] };
+      const w: Record<string, string[]> = { "base-product": ["The area of a triangle is half of base times perpendicular height."], "prism": ["A prism of this base area and perpendicular height has three times the pyramid’s volume."], "base": ["The volume of a pyramid starts with the area of its base."], "volume": ["A pyramid holds one third of the prism with the same base and height."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ base: "Base area", volume: "Volume" }),
+    explain: say({ "base-product": "Multiply the triangle’s base by its perpendicular height", prism: "Multiply base area by perpendicular height", base: "Base area", volume: "Volume" }),
     domain: PYRV_DOM,
     cap: 300,
     difficulty: ([bt]) => (bt === 0 ? 1 : bt === 1 ? 2 : 3),
@@ -1346,16 +1363,28 @@ export const B13: Def[] = [
       : m === 1 ? `A solid metal sphere of radius ${a} cm is melted and drawn into a solid cylindrical rod of radius ${b} cm. How long is the rod, in cm? (Give the exact value; a fraction or mixed number is fine.)`
       : `A solid metal cylinder of radius ${a} cm and height ${b} cm is melted and recast into solid cones, each of radius ${c} cm and height ${d} cm. How many cones are made?`,
     solve: ([m, a, b, c, d]) => {
-      if (m === 0) {
-        const n = c === 1 ? b ** 3 : c === 2 ? b ** 3 / 2 : 2 * b ** 3;
-        return { steps: [step("big", "note", CS, [`${c === 2 ? "2/3" : "4/3"} π × ${a * b}³`], ""), step("small", "note", CS, [`${c === 3 ? "2/3" : "4/3"} π × ${a}³`], ""), step("ratio", "divide", COMB, [`${c === 2 ? "2/3" : "4/3"} × ${a * b}³`, `${c === 3 ? "2/3" : "4/3"} × ${a}³`], n)], answer: String(n) };
+      const w = stepModel(COMB);
+      const ac = m < 2 ? w.multiply("radius-cube", w.multiply("radius-square", a, a), a) : null;
+      if (m === 0 && ac) {
+        const B = w.multiply("large-radius", a, b);
+        const B3 = w.multiply("large-cube", w.multiply("large-square", B, B), B);
+        const top = w.multiply("big", c === 2 ? 2 : 4, B3);
+        const bottom = w.multiply("small", c === 3 ? 2 : 4, ac);
+        const { value } = w.divide("ratio", top, bottom);
+        return { steps: w.steps, answer: String(value) };
       }
-      if (m === 1) {
-        const L = q(4 * a ** 3, 3 * b * b);
-        return { steps: [step("equal", "note", COMB, [`π × ${b}² × length = 4/3 π × ${a}³`], ""), step("length", "divide", COMB, [dec(q(4 * a ** 3, 3)), b * b], dec(L))], answer: dec(L) };
+      w.named("equal", "note", ["The total amount of metal is unchanged; cancel π from both volumes"], "");
+      if (m === 1 && ac) {
+        const top = w.multiply("sphere-numerator", 4, ac);
+        const r2 = w.multiply("cylinder-square", b, b);
+        const divisor = w.multiply("cylinder-denominator", 3, r2);
+        w.divide("length", top, divisor);
+        return { steps: w.steps, answer: D(top.value, divisor.value) };
       }
-      const n = q(3 * a * a * b, c * c * d);
-      return { steps: [step("equal", "note", COMB, [`n × (1/3)π × ${c}² × ${d} = π × ${a}² × ${b}`], ""), step("count", "divide", COMB, [3 * a * a * b, c * c * d], dec(n))], answer: dec(n) };
+      const top = w.multiply("triple-cylinder", 3, w.multiply("cylinder-volume-factor", w.multiply("cylinder-square", a, a), b));
+      const bottom = w.multiply("cone-volume-factor", w.multiply("cone-square", c, c), d);
+      w.divide("count", top, bottom);
+      return { steps: w.steps, answer: D(top.value, bottom.value) };
     },
     // independent: work out both volumes with π itself (not cancelled) and check that the metal is the same before and after
     validate: ([m, a, b, c, d], v) => {
@@ -1381,10 +1410,10 @@ export const B13: Def[] = [
     distractors: ([m, a, b, c, d]) => (m === 0 ? [String((c === 1 ? b ** 3 : c === 2 ? b ** 3 / 2 : 2 * b ** 3) * 2), String(3 * b)] : m === 1 ? [dec(q(2 * a ** 3, 3 * b * b)), dec(q(4 * a * a, 3 * b))] : [dec(q(6 * a * a * b, c * c * d)), dec(q(a * a * b, 3 * c * c * d))]),
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "big": ["When metal is melted and recast, its volume does not change, so we find the volume we start with."], "small": ["Then the volume of one new piece."], "ratio": ["The number of pieces is the total volume divided by the volume of one piece."], "equal": ["The metal's volume stays the same when it is reshaped, so the two volumes are equal."], "length": ["Solving that equation gives the unknown length."], "count": ["The number of pieces is the total volume divided by the volume of one piece."] };
+      const w: Record<string, string[]> = { "*": ["Use the given radius and height in the volume formula, preserving the volume of metal."], "big": ["When metal is melted and recast, its volume does not change, so we find the volume we start with."], "small": ["Then the volume of one new piece."], "ratio": ["The number of pieces is the total volume divided by the volume of one piece."], "equal": ["The metal's volume stays the same when it is reshaped, so the two volumes are equal."], "length": ["Solving that equation gives the unknown length."], "count": ["The number of pieces is the total volume divided by the volume of one piece."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ big: "Volume of the big solid", small: "Volume of one small piece", ratio: "Number of small pieces", equal: "Same volume of metal", length: "Length", count: "Number of cones" }),
+    explain: say({ "radius-square": "Square the known radius", "radius-cube": "Find the cube of the known radius", "large-radius": "Find the larger radius", "large-square": "Square the larger radius", "large-cube": "Cube the larger radius", "sphere-numerator": "Multiply the cube by four", "cylinder-square": "Square the cylinder radius", "cylinder-denominator": "Include the factor of three", "triple-cylinder": "Multiply by three to undo the cone’s one third", "cylinder-volume-factor": "Multiply the cylinder’s squared radius by height", "cone-volume-factor": "Multiply the cone’s squared radius by height", "cone-square": "Square the cone radius", big: "Volume of the big solid", small: "Volume of one small piece", ratio: "Number of small pieces", equal: "Same volume of metal", length: "Length", count: "Number of cones" }),
     domain: RC_DOM,
     cap: 300,
     difficulty: ([m, , , c]) => (m === 0 ? (c === 1 ? 1 : 2) : m === 2 ? 2 : 3),
@@ -1416,11 +1445,32 @@ export const B13: Def[] = [
     },
     solve: (p) => {
       const { R, r, h, l } = frParts(p);
-      const ans = frAnswer(p);
-      if (p[0] === 0) return { steps: [step("sum", "add", FR, [`${R}²`, `${r}²`, `${R} × ${r}`], R * R + r * r + R * r), step("volume", "third", FR, ["22/7", h, R * R + r * r + R * r], dec(ans))], answer: dec(ans) };
-      const steps: Step[] = [step("slant", "root", PYTH, [`${h}² + ${R - r}² = ${h * h + (R - r) ** 2}`], l), step("csa", "multiply", FR, ["22/7", l, `(${R} + ${r})`], dec(qm(PI7, Q(l * (R + r)))))];
-      if (p[0] === 2) steps.push(step("ends", "multiply", CIRC, ["22/7", `(${R}² + ${r}²)`], dec(qm(PI7, Q(R * R + r * r)))), step("tsa", "add", FR, [dec(qm(PI7, Q(l * (R + r)))), dec(qm(PI7, Q(R * R + r * r)))], dec(ans)));
-      return { steps, answer: dec(ans) };
+      const w = stepModel(FR);
+      const ans = dec(frAnswer(p));
+      if (p[0] === 0) {
+        const R2 = w.multiply("large-square", R, R), r2 = w.multiply("small-square", r, r);
+        const squares = w.add("sum-squares", R2, r2);
+        const mixed = w.multiply("radius-product", R, r);
+        const sum = w.add("sum", squares, mixed);
+        const prism = w.multiply("scale-height", sum, h);
+        const pi = w.multiply("scale-pi", prism, qn(PI7));
+        w.divide("volume", pi, 3);
+        return { steps: w.steps, answer: ans };
+      }
+      const gap = w.subtract("radius-gap", R, r);
+      const h2 = w.multiply("height-square", h, h), gap2 = w.multiply("gap-square", gap, gap);
+      const l2 = w.add("slant-square", h2, gap2);
+      w.named("slant", "root", [l2], l, { competency: PYTH });
+      const sum = w.add("sum-radii", R, r);
+      const product = w.multiply("slant-times-radii", l, sum);
+      const curved = w.multiply("csa", qn(PI7), product);
+      if (p[0] === 2) {
+        const R2 = w.multiply("large-square", R, R), r2 = w.multiply("small-square", r, r);
+        const squares = w.add("sum-squares", R2, r2);
+        const ends = w.op("ends", "multiply", [qn(PI7), squares], { competency: CIRC });
+        w.add("tsa", curved, ends);
+      }
+      return { steps: w.steps, answer: ans };
     },
     // independent: the frustum is a big cone minus the small cone cut off; similar triangles give the big cone's
     // height H = hR/(R − r) and slant L = lR/(R − r)
@@ -1452,10 +1502,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "sum": ["A frustum is a cone with its top cut off; its volume rule uses R² + r² + Rr."], "volume": ["The frustum's volume is ⅓πh(R² + r² + Rr)."], "slant": ["The height and the difference of the radii make a right triangle with the slant height, so Pythagoras gives it."], "csa": ["The curved surface of a frustum is π × slant height × (R + r)."], "ends": ["A closed frustum also has a circle at each end."], "tsa": ["The total surface is the curved part plus both ends."] };
+      const w: Record<string, string[]> = { "large-square": ["The formula uses the larger radius multiplied by itself."], "small-square": ["Do the same for the smaller radius."], "sum-squares": ["Both squares enter the formula."], "radius-product": ["The frustum volume also uses the product of the radii."], "scale-height": ["The frustum volume is proportional to its vertical height."], "scale-pi": ["The volume formula includes π before dividing by three."], "radius-gap": ["The horizontal leg of the right triangle is the difference in radii."], "height-square": ["Pythagoras squares the vertical leg."], "gap-square": ["Pythagoras squares the horizontal leg."], "slant-square": ["The slant height is the hypotenuse."], "sum-radii": ["The curved area uses the sum, rather than the difference, of the radii."], "slant-times-radii": ["Multiply this sum by the slant height before multiplying by π."], "sum": ["A frustum is a cone with its top cut off; its volume rule uses R² + r² + Rr."], "volume": ["The frustum's volume is ⅓πh(R² + r² + Rr)."], "slant": ["The height and the difference of the radii make a right triangle with the slant height, so Pythagoras gives it."], "csa": ["The curved surface of a frustum is π × slant height × (R + r)."], "ends": ["A closed frustum also has a circle at each end."], "tsa": ["The total surface is the curved part plus both ends."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ sum: "R² + r² + Rr", volume: "Volume ⅓πh(R² + r² + Rr)", slant: "Slant height l", csa: "Curved surface π l (R + r)", ends: "Two ends π(R² + r²)", tsa: "Total surface area" }),
+    explain: say({ "large-square": "Square the larger radius", "small-square": "Square the smaller radius", "sum-squares": "Add the two squared radii", "radius-product": "Multiply the radii", "scale-height": "Multiply by the height", "scale-pi": "Multiply by π", "radius-gap": "Find the difference in radii", "height-square": "Square the vertical height", "gap-square": "Square the difference in radii", "slant-square": "Add the squares to get the slant height squared", "sum-radii": "Add the two radii", "slant-times-radii": "Multiply the slant height by the sum", sum: "R² + r² + Rr", volume: "Volume ⅓πh(R² + r² + Rr)", slant: "Slant height l", csa: "Curved surface π l (R + r)", ends: "Two ends π(R² + r²)", tsa: "Total surface area" }),
     domain: FR_DOM,
     cap: 300,
     difficulty: ([a]) => (a === 1 ? 1 : a === 0 ? 2 : 3),
@@ -1485,15 +1535,19 @@ export const B13: Def[] = [
     reject: rj(SEG_DOM, segOk, "Radii 3–42 cm (multiples of 6 for 60°, of 3 for 120°) so that the decimals stay short."),
     prompt: ([r, ai, ask]) => `In a circle of radius ${r} cm, the chord AB makes an angle of ${SEG_ANG[ai]}° at the centre O. Taking π = 3.14${ai === 1 ? "" : " and √3 = 1.73"}, find the area of the ${ask ? "major" : "minor"} segment cut off by AB, in cm².`,
     solve: ([r, ai, ask]) => {
+      const w = stepModel(SEC);
       const th = SEG_ANG[ai];
-      const sector = qm(q(th, 360), qm(PI314, Q(r * r)));
-      const tri = ai === 1 ? q(r * r, 2) : qm(q(173, 400), Q(r * r));
-      const minor = qs(sector, tri);
-      const steps: Step[] = [step("sector", "multiply", SEC, [`${th}/360`, "3.14", `${r}²`], dec(sector)), step("triangle", "multiply", TRI, ai === 1 ? ["½", r, r] : ["1.73/4", `${r}²`], dec(tri)), step("minor", "subtract", SEC, [dec(sector), dec(tri)], dec(minor))];
-      if (!ask) return { steps, answer: dec(minor) };
-      const circle = qm(PI314, Q(r * r));
-      steps.push(step("circle", "multiply", CIRC, ["3.14", `${r}²`], dec(circle)), step("major", "subtract", SEC, [dec(circle), dec(minor)], dec(qs(circle, minor))));
-      return { steps, answer: dec(qs(circle, minor)) };
+      const square = w.multiply("radius-square", r, r);
+      const circle = w.op("circle", "multiply", [3.14, square], { competency: CIRC });
+      const fraction = w.divide("fraction", th, 360);
+      const sector = w.multiply("sector", fraction, circle);
+      const tri = w.op("triangle", ai === 1 ? "divide" : "multiply", ai === 1 ? [square, 2] : [173 / 400, square], { competency: TRI });
+      const minor = w.subtract("minor", sector, tri);
+      if (ask) w.subtract("major", circle, minor);
+      const whole = qm(PI314, Q(square.value));
+      const triangle = ai === 1 ? q(square.value, 2) : qm(q(173, 400), Q(square.value));
+      const small = qs(qm(q(th, 360), whole), triangle);
+      return { steps: w.steps, answer: dec(ask ? qs(whole, small) : small) };
     },
     // independent: the segment as ½r²(θ − sin θ), with θ in radians (θ° × 3.14/180) and sin 60° = sin 120° = 1.73/2
     validate: ([r, ai, ask], v) => {
@@ -1525,10 +1579,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "sector": ["A segment is a sector with a triangle cut off, so we find the sector first."], "triangle": ["The triangle is made by the two radii and the chord."], "minor": ["Taking the triangle from the sector leaves the small segment."], "circle": ["The big segment is the rest of the circle, so we need the whole circle."], "major": ["The big segment is the whole circle minus the small segment."] };
+      const w: Record<string, string[]> = { "radius-square": ["Circle and triangle areas both use the radius squared here."], "fraction": ["The central angle is this fraction of a full turn."], "sector": ["A segment is a sector with a triangle cut off, so we find the sector first."], "triangle": ["The triangle is made by the two radii and the chord."], "minor": ["Taking the triangle from the sector leaves the small segment."], "circle": ["The big segment is the rest of the circle, so we need the whole circle."], "major": ["The big segment is the whole circle minus the small segment."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ sector: "Sector OAB", triangle: "Triangle OAB", minor: "Minor segment", circle: "Whole circle", major: "Major segment" }),
+    explain: say({ "radius-square": "Square the radius", fraction: "Find the sector’s fraction of the circle", sector: "Sector OAB", triangle: "Triangle OAB", minor: "Minor segment", circle: "Whole circle", major: "Major segment" }),
     // level@1: a segment cut off by a right angle at the centre (sector minus a right triangle) is Grade 8 combined-shape work;
     // the 60° and 120° segments need (√3/4)r², which is Grade 10
     grade: ([, ai]) => (SEG_ANG[ai] === 90 ? 8 : 10),
@@ -1554,11 +1608,14 @@ export const B13: Def[] = [
     reject: rj(CLK_DOM, () => true, "Hands 4–21 cm long, 5–55 minutes or 1–11 hours."),
     prompt: ([L, t, hand, ask]) => `The ${hand ? "hour" : "minute"} hand of a clock is ${L} cm long. Taking π = ${piName(piFor(L))}, find the ${ask ? "distance its tip travels" : "area it sweeps"} in ${hand ? `${t} hour${t === 1 ? "" : "s"}` : `${5 * t} minutes`}, in ${ask ? "cm" : "cm²"}. (Give the exact value; a fraction or mixed number is fine.)`,
     solve: ([L, t, hand, ask]) => {
-      const pi = piFor(L);
-      const angle = 30 * t;
-      const whole = ask ? qm(pi, Q(2 * L)) : qm(pi, Q(L * L));
-      const part = qm(q(angle, 360), whole);
-      return { steps: [step("angle", "multiply", SEC, hand ? [t, "30°"] : [5 * t, "6°"], `${angle}°`), step("whole", "multiply", CIRC, ask ? [2, piName(pi), L] : [piName(pi), `${L}²`], dec(whole)), step("part", "multiply", SEC, [`${angle}/360`, dec(whole)], dec(part))], answer: dec(part) };
+      const w = stepModel(SEC);
+      const pi = piFor(L), rate = hand ? 30 : 6;
+      const angle = w.multiply("angle", hand ? t : 5 * t, rate); // elapsed hours or minutes as given
+      const measure = ask ? w.multiply("diameter", 2, L) : w.multiply("radius-square", L, L);
+      const whole = w.op("whole", "multiply", [qn(pi), measure], { competency: CIRC });
+      const fraction = w.divide("fraction", angle, 360);
+      w.multiply("part", fraction, whole);
+      return { steps: w.steps, answer: dec(qm(q(angle.value, 360), qm(pi, Q(measure.value)))) };
     },
     // independent: count the marks the hand passes (minute marks out of 60, or hour marks out of 12); the circle's area as ½ × circumference × radius
     validate: ([L, t, hand, ask], v) => {
@@ -1586,10 +1643,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "angle": ["A full turn of 360° takes 60 minutes, so the minute hand turns 6° each minute."], "whole": ["The hand sweeps part of a circle, so we find the whole circle's area."], "part": ["The angle turned out of 360° is the fraction of the circle swept."] };
+      const w: Record<string, string[]> = { "diameter": ["The circumference is π times the diameter."], "radius-square": ["The full circle area uses the radius squared."], "fraction": ["The same fraction applies to arc length or area."], "angle": ["A full turn of 360° takes 60 minutes, so the minute hand turns 6° each minute."], "whole": ["The hand sweeps part of a circle, so we find the whole circle's area."], "part": ["The angle turned out of 360° is the fraction of the circle swept."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ angle: "Angle turned", whole: "Whole circle", part: "The part turned" }),
+    explain: say({ diameter: "Double the hand length for the diameter", "radius-square": "Square the radius for the circle area", fraction: "Divide the angle by a full turn", angle: "Angle turned", whole: "Whole circle", part: "The part turned" }),
     domain: CLK_DOM,
     cap: 300,
     difficulty: ([, t, hand]) => (!hand && [3, 6, 9].includes(t) ? 1 : !hand ? 2 : 3),
@@ -1619,9 +1676,20 @@ export const B13: Def[] = [
     },
     solve: (p) => {
       const { r, th, arc, area } = invData(p);
-      if (p[2] === 0) return { steps: [step("circ", "multiply", CIRC, [2, "22/7", r], dec(qm(PI7, Q(2 * r)))), step("angle", "multiply", SEC, [`${dec(arc)} ÷ ${dec(qm(PI7, Q(2 * r)))}`, 360], th)], answer: String(th) };
-      if (p[2] === 1) return { steps: [step("circle", "multiply", CIRC, ["22/7", `${r}²`], dec(qm(PI7, Q(r * r)))), step("angle", "multiply", SEC, [`${dec(area)} ÷ ${dec(qm(PI7, Q(r * r)))}`, 360], th)], answer: String(th) };
-      return { steps: [step("r2", "note", SEC, [`r² = ${dec(area)} × 360 ÷ (${th} × 22/7)`], r * r), step("radius", "root", SURD, [r * r], r)], answer: String(r) };
+      const w = stepModel(SEC);
+      if (p[2] < 2) {
+        const length = p[2] === 0;
+        const radiusMeasure = length ? w.multiply("diameter", 2, r) : w.multiply("radius-square", r, r);
+        const whole = w.op(length ? "circ" : "circle", "multiply", [qn(PI7), radiusMeasure], { competency: CIRC });
+        const fraction = w.divide("fraction", qn(length ? arc : area), whole);
+        w.multiply("angle", fraction, 360);
+        return { steps: w.steps, answer: String(th) };
+      }
+      const top = w.multiply("area-times-turn", qn(area), 360);
+      const bottom = w.multiply("angle-times-pi", th, qn(PI7));
+      const square = w.divide("r2", top, bottom);
+      w.named("radius", "root", [square], r, { competency: SURD });
+      return { steps: w.steps, answer: String(r) };
     },
     // independent: put the answer back: the arc or area it gives must be the one stated
     validate: (p, v) => {
@@ -1644,10 +1712,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "circ": ["The arc is a fraction of the whole circumference, so we find the whole first."], "angle": ["The arc's fraction of the circumference is the same fraction of 360°."], "circle": ["The sector is a fraction of the whole circle's area."], "r2": ["Rearranging the sector formula gives r²."], "radius": ["The square root of r² is the radius."] };
+      const w: Record<string, string[]> = { "diameter": ["The whole circumference uses the diameter."], "radius-square": ["The whole circle area uses the squared radius."], "fraction": ["Divide the arc length or sector area by its whole-circle measurement."], "area-times-turn": ["Rearrange the sector formula by multiplying both sides by 360."], "angle-times-pi": ["Divide by the central angle times π to leave the squared radius."], "circ": ["The arc is a fraction of the whole circumference, so we find the whole first."], "angle": ["The arc's fraction of the circumference is the same fraction of 360°."], "circle": ["The sector is a fraction of the whole circle's area."], "r2": ["Rearranging the sector formula gives r²."], "radius": ["The square root of r² is the radius."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ circ: "Whole circumference", circle: "Whole circle's area", angle: "Angle = fraction of the circle × 360°", r2: "r²", radius: "Radius" }),
+    explain: say({ diameter: "Double the radius", "radius-square": "Square the radius", fraction: "Find the fraction of the full circle", "area-times-turn": "Multiply the sector area by a full turn", "angle-times-pi": "Multiply the central angle by π", circ: "Whole circumference", circle: "Whole circle's area", angle: "Angle = fraction of the circle × 360°", r2: "r²", radius: "Radius" }),
     domain: INV_DOM,
     difficulty: ([, , ask]) => (ask === 0 ? 1 : ask === 1 ? 2 : 3),
     word: (p) => {
@@ -2086,9 +2154,14 @@ export const B13: Def[] = [
       : ask === 1 ? `The tangent from a point P to a circle with centre O and radius ${x} cm touches the circle at T, and PT = ${y} cm. How far is P from O, in cm? Give the exact value (a surd such as 2√6 is fine).`
       : `The tangent from a point P touches a circle with centre O at T. PT = ${x} cm and OP = ${y} cm. Find the radius of the circle, in cm. Give the exact value (a surd such as 2√6 is fine).`,
     solve: ([x, y, ask]) => {
-      const right = step("right", "note", TAN, ["OT ⟂ PT (a tangent is perpendicular to the radius at the point of contact)"], "");
-      if (ask === 1) return { steps: [right, step("squares", "squares", PYTH, [x, y], x * x + y * y), step("root", "root", SURD, [x * x + y * y], surd(x * x + y * y))], answer: surd(x * x + y * y) };
-      return { steps: [right, step("diff", "subtract", PYTH, [`${y}²`, `${x}²`], y * y - x * x), step("root", "root", SURD, [y * y - x * x], surd(y * y - x * x))], answer: surd(y * y - x * x) };
+      const w = stepModel(PYTH);
+      w.named("right", "note", ["OT ⟂ PT (the tangent is perpendicular to the radius at contact)"], "", { competency: TAN });
+      const x2 = w.multiply("first-square", x, x);
+      const y2 = w.multiply("second-square", y, y);
+      const square = ask === 1 ? w.add("squares", x2, y2) : w.subtract("diff", y2, x2);
+      const answer = surd(square.value);
+      w.named("root", "root", [square], answer, { competency: SURD });
+      return { steps: w.steps, answer };
     },
     // independent: construct the tangent point T on coordinates (the angle at O has cos = radius ÷ OP) and measure PT
     validate: ([x, y, ask], v) => {
@@ -2112,10 +2185,10 @@ export const B13: Def[] = [
     distractors: ([x, y, ask]) => (ask === 1 ? [surd(x * x + y * y + 1), surd(2 * (x * x + y * y))] : [surd(y * y - x * x + 1), surd(2 * (y * y - x * x))]),
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "right": ["A tangent meets the radius at right angles, so the radius, tangent and line to the centre form a right triangle."], "diff": ["By Pythagoras, the tangent's square is the hypotenuse's square minus the radius's square."], "root": ["The square root gives the length."], "squares": ["By Pythagoras, the square of the line to the centre is the sum of the other two squares."] };
+      const w: Record<string, string[]> = { "first-square": ["Multiply that side by itself for Pythagoras."], "second-square": ["Multiply the other known side by itself."], "right": ["A tangent meets the radius at right angles, so the radius, tangent and line to the centre form a right triangle."], "diff": ["By Pythagoras, the tangent's square is the hypotenuse's square minus the radius's square."], "root": ["The square root gives the length."], "squares": ["By Pythagoras, the square of the line to the centre is the sum of the other two squares."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ right: "Right angle at T", squares: "OT² + PT²", diff: "OP² − OT²", root: "Length" }),
+    explain: say({ "first-square": "Square the first known side", "second-square": "Square the second known side", right: "Right angle at T", squares: "OT² + PT²", diff: "OP² − OT²", root: "Length" }),
     domain: TL_DOM,
     cap: 300,
     difficulty: ([x, y, ask]) => (isqrt(ask === 1 ? x * x + y * y : y * y - x * x) !== null ? 1 : ask === 0 ? 2 : 3),
@@ -2147,11 +2220,24 @@ export const B13: Def[] = [
       return `PA and PB are tangents from a point P to a circle with centre O, touching it at A and B. ∠APB = ${x}°. Find ${["∠AOB", "∠PAB", "∠OAB"][mode]}, in degrees.`;
     },
     solve: ([u, mode]) => {
-      const x = 2 * u;
-      if (mode === 0) return { steps: [step("right", "note", TAN, ["∠OAP = ∠OBP = 90°"], ""), step("quad", "subtract", TAN, [360, 90, 90, x], 180 - x)], answer: 180 - x };
-      if (mode === 1) return { steps: [step("equal", "note", TAN, ["PA = PB, so ΔPAB is isosceles"], ""), step("base", "divide", TPROP, [`180 − ${x}`, 2], 90 - u)], answer: 90 - u };
-      if (mode === 2) return { steps: [step("pab", "divide", TPROP, [`180 − ${x}`, 2], 90 - u), step("oab", "subtract", TAN, [90, 90 - u], u)], answer: u };
-      return { steps: [step("alt", "note", TAN, ["the angle between a tangent and a chord equals the angle in the alternate segment"], x)], answer: x };
+      const x = 2 * u; // the angle given in the prompt
+      const w = stepModel(TAN);
+      if (mode === 0) {
+        w.named("right", "note", ["∠OAP = ∠OBP = 90°"], "");
+        const rightAngles = w.add("right-total", 90, 90);
+        const remaining = w.subtract("after-right", 360, rightAngles);
+        const { value: answer } = w.subtract("quad", remaining, x);
+        return { steps: w.steps, answer };
+      }
+      if (mode === 3) {
+        w.named("alt", "read-angle", ["The tangent–chord angle equals the angle in the alternate segment"], x);
+        return { steps: w.steps, answer: x };
+      }
+      w.named("equal", "note", ["PA = PB, so ΔPAB is isosceles"], "");
+      const rest = w.op("base-total", "subtract", [180, x], { competency: TPROP });
+      const base = w.op(mode === 1 ? "base" : "pab", "divide", [rest, 2], { competency: TPROP });
+      const answer = mode === 1 ? base.value : w.subtract("oab", 90, base).value;
+      return { steps: w.steps, answer };
     },
     // independent: build the figure on coordinates with a unit circle and measure the angle
     validate: ([u, mode], v) => {
@@ -2190,10 +2276,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "right": ["A tangent meets the radius at right angles."], "quad": ["The four angles of a four-sided shape add up to 360°."], "equal": ["Two tangents from the same outside point are equal, so the triangle they make with the chord is isosceles."], "base": ["The two base angles of an isosceles triangle are equal, so they share what is left of 180°."], "pab": ["The two base angles of an isosceles triangle are equal, so they share what is left of 180°."], "oab": ["The tangent and radius make 90°, so the angle beside it is 90° minus the other part."], "alt": ["The alternate segment theorem says the angle between a tangent and a chord equals the angle in the other segment."] };
+      const w: Record<string, string[]> = { "right-total": ["Both tangents make right angles with the radii."], "after-right": ["Remove the two known right angles before subtracting the third known angle."], "base-total": ["These two angles share what is left of the triangle’s 180°."], "right": ["A tangent meets the radius at right angles."], "quad": ["The four angles of a four-sided shape add up to 360°."], "equal": ["Two tangents from the same outside point are equal, so the triangle they make with the chord is isosceles."], "base": ["The two base angles of an isosceles triangle are equal, so they share what is left of 180°."], "pab": ["The two base angles of an isosceles triangle are equal, so they share what is left of 180°."], "oab": ["The tangent and radius make 90°, so the angle beside it is 90° minus the other part."], "alt": ["The alternate segment theorem says the angle between a tangent and a chord equals the angle in the other segment."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ right: "Tangent ⟂ radius", quad: "Angles of OAPB add to 360°", equal: "Equal tangents", base: "Base angle", pab: "∠PAB", oab: "∠OAB = 90° − ∠PAB", alt: "Alternate segment theorem" }),
+    explain: say({ "right-total": "Add the two right angles", "after-right": "Subtract the right angles from the full turn", "base-total": "Subtract the given angle from 180°", right: "Tangent ⟂ radius", quad: "Angles of OAPB add to 360°", equal: "Equal tangents", base: "Base angle", pab: "∠PAB", oab: "∠OAB = 90° − ∠PAB", alt: "Alternate segment theorem" }),
     domain: TG_DOM,
     difficulty: ([, mode]) => (mode === 0 ? 1 : mode === 1 ? 2 : 3),
     word: ([u, mode]) => {
@@ -2276,8 +2362,16 @@ export const B13: Def[] = [
     reject: rj(CEVA_DOM, cevaOk, "Ratios with parts from 1 to 6, in simplest form."),
     prompt: ([m, a, b, c, d]) => `${m === 0 ? "In ΔABC, the lines AD, BE and CF meet at one point, with D on BC, E on CA and F on AB." : "A straight line cuts side AB of ΔABC at F, side CA at E, and side BC extended at D."} BD : DC = ${a} : ${b} and CE : EA = ${c} : ${d}. Find AF : FB in its simplest form.`,
     solve: ([m, a, b, c, d]) => {
-      const g = gcd(b * d, a * c);
-      return { steps: [step("rule", "note", CEVA, [`${m === 0 ? "Ceva" : "Menelaus"}: (BD/DC) × (CE/EA) × (AF/FB) = 1`], ""), step("solve", "divide", CEVA, [1, `(${a}/${b}) × (${c}/${d})`], `${b * d}/${a * c}`), step("simplify", "divide", RAT, [`${b * d} : ${a * c}`, g], `${(b * d) / g}:${(a * c) / g}`)], answer: `${(b * d) / g}:${(a * c) / g}` };
+      const w = stepModel(CEVA);
+      w.named("rule", "note", [`${m === 0 ? "Ceva" : "Menelaus"}: (BD/DC) × (CE/EA) × (AF/FB) = 1`], "");
+      const numerator = w.multiply("top", b, d), denominator = w.multiply("bottom", a, c);
+      const common = gcd(numerator.value, denominator.value);
+      w.named("common-factor", "gcd", [numerator, denominator], common, { competency: RAT });
+      const left = w.op("reduce-top", "divide", [numerator, common], { competency: RAT });
+      const right = w.op("reduce-bottom", "divide", [denominator, common], { competency: RAT });
+      const answer = `${left.value}:${right.value}`;
+      w.named("simplify", "write-ratio", [left, right], answer, { competency: RAT });
+      return { steps: w.steps, answer };
     },
     // independent: draw the triangle on coordinates, construct D and E, find F as an intersection, and measure AF/FB
     validate: ([m, a, b, c, d], v) => {
@@ -2314,10 +2408,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "rule": ["Ceva's theorem says three lines from the corners meet at one point exactly when the product of these ratios is 1."], "solve": ["Rearranging the product gives the missing ratio."], "simplify": ["A ratio is written with whole numbers in its simplest form."] };
+      const w: Record<string, string[]> = { "top": ["The missing ratio is the reciprocal of the product of the two known fractions."], "bottom": ["The top of the known product becomes the bottom of the missing fraction."], "common-factor": ["Find the largest whole number dividing both parts of the ratio."], "reduce-top": ["Divide both parts by their greatest common factor to keep the same ratio."], "reduce-bottom": ["Use the same divisor for the second part."], "rule": ["Ceva's theorem says three lines from the corners meet at one point exactly when the product of these ratios is 1."], "solve": ["Rearranging the product gives the missing ratio."], "simplify": ["A ratio is written with whole numbers in its simplest form."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ rule: "The theorem", solve: "AF/FB", simplify: "Simplest form" }),
+    explain: say({ top: "Multiply the bottoms of the given fractions", bottom: "Multiply their tops", "common-factor": "Find the greatest common factor", "reduce-top": "Divide the first part by the common factor", "reduce-bottom": "Divide the second part by the same factor", rule: "The theorem", solve: "AF/FB", simplify: "Simplest form" }),
     domain: CEVA_DOM,
     cap: 300,
     difficulty: ([m, a, b, c, d]) => (m === 0 && gcd(b * d, a * c) === 1 ? 1 : m === 0 ? 2 : 3),
@@ -2948,11 +3042,30 @@ export const B13: Def[] = [
     prompt: (p) => (p[0] === 0 ? `Simplify ${ropText(p)} to a single surd c√${p[3]}. What is c?` : `Simplify: ${ropText(p)}. (Write the answer without brackets, like 7, 5√3 or 4 + 2√6.)`),
     solve: (p) => {
       const [t, a, b, m, k] = p;
-      const ans = ropAns(p);
-      if (t === 0) return { steps: [step("simplify", "note", SURD, [`√${k * k * m} = ${k}√${m}`], ""), step("collect", "add", RN, [`${a}√${m}`, `${b * k}√${m}`], `${ans}√${m}`)], answer: ans };
-      if (t === 1) return { steps: [step("identity", "note", RN, ["(x + y)(x − y) = x² − y²"], ""), step("value", "subtract", RN, [a * a, m], ans)], answer: ans };
-      if (t === 2) return { steps: [step("identity", "note", RN, ["(x + y)² = x² + 2xy + y²"], ""), step("value", "note", RN, [`${m} + ${k} + 2√${m * k}`], ans)], answer: ans };
-      return { steps: [step("expand", "note", RN, [`${a} × ${k} + ${a}√${m} + ${b * k}√${m} + ${b}(√${m})²`], ""), step("value", "note", RN, [`${a * k + b * m} + ${a + b * k}√${m}`], ans)], answer: ans };
+      const w = stepModel(RN);
+      const answer = ropAns(p);
+      if (t === 0) {
+        w.named("simplify", "note", [`√${k * k * m} = ${k}√${m}`], "");
+        const bk = w.multiply("scaled-coefficient", b, k);
+        w.add("collect", a, bk);
+      } else if (t === 1) {
+        w.named("identity", "note", ["(x + y)(x − y) = x² − y²"], "");
+        const square = w.multiply("number-square", a, a);
+        w.subtract("value", square, m);
+      } else if (t === 2) {
+        w.named("identity", "note", ["(x + y)² = x² + 2xy + y²"], "");
+        const radicand = w.multiply("radicand-product", m, k);
+        const whole = w.add("whole-sum", m, k);
+        w.named("value", "combine-surd", [whole, `2√${radicand.value}`], answer);
+      } else {
+        w.named("expand", "note", [`(${a} + ${b}√${m})(${k} + √${m})`], "");
+        const ak = w.multiply("number-product", a, k), bm = w.multiply("square-root-product", b, m);
+        const number = w.add("whole-sum", ak, bm);
+        const bk = w.multiply("scaled-coefficient", b, k);
+        const coefficient = w.add("root-sum", a, bk);
+        w.named("value", "combine-surd", [number, `${coefficient.value}√${m}`], answer);
+      }
+      return { steps: w.steps, answer };
     },
     // independent: compare the decimal value of the typed answer with the decimal value of the expression
     validate: (p, v) => {
@@ -2982,10 +3095,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "simplify": ["Taking square factors out of a surd lets like surds be seen."], "collect": ["Like surds have the same root part, so they are added like like terms."], "identity": ["The identity (x + y)(x − y) = x² − y² removes the surds, because squaring a square root gives a whole number."], "value|subtract": ["Squaring each surd gives a whole number, so the result has no roots."], "value|note": ["Squaring a square root gives the number inside, so the whole-number parts can be added."], "expand": ["Every term of the first bracket multiplies every term of the second."] };
+      const w: Record<string, string[]> = { "value|combine-surd": ["Keep the exact whole part and the root part separate."], "*": ["Carry out the numerical part before writing the exact surd."], "simplify": ["Taking square factors out of a surd lets like surds be seen."], "collect": ["Like surds have the same root part, so they are added like like terms."], "identity": ["The identity (x + y)(x − y) = x² − y² removes the surds, because squaring a square root gives a whole number."], "value|subtract": ["Squaring each surd gives a whole number, so the result has no roots."], "value|note": ["Squaring a square root gives the number inside, so the whole-number parts can be added."], "expand": ["Every term of the first bracket multiplies every term of the second."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ simplify: "Simplify", collect: "Collect like surds", identity: "Identity", expand: "Expand" }),
+    explain: say({ "scaled-coefficient": "Find the coefficient of the like surd", "number-square": "Square the whole number", "radicand-product": "Multiply the numbers inside the two roots", "whole-sum": "Add the whole-number terms", "number-product": "Multiply the two whole numbers", "square-root-product": "Multiply the coefficient by the squared root", "root-sum": "Add the coefficients of the root", value: "Write the result", simplify: "Simplify", collect: "Collect like surds", identity: "Identity", expand: "Expand" }),
     domain: [[0, 3], [1, 9], [1, 6], [2, 7], [1, 7]],
     keep: ropOk,
     cap: 400,
@@ -3278,15 +3391,29 @@ export const B13: Def[] = [
     prompt: (p) => pyrpText(p),
     solve: (p) => {
       const [m, a, s, i] = p;
+      const w = stepModel(PYR);
       if (m === 0) {
         const [l, b, , s1, s2] = RPYR[i];
-        return { steps: [step("base", "multiply", PYR, [l, b], l * b), step("faces1", "multiply", TRI, [2, "½", l, s1], l * s1), step("faces2", "multiply", TRI, [2, "½", b, s2], b * s2), step("total", "add", PYR, [l * b, l * s1, b * s2], l * b + l * s1 + b * s2)], answer: String(l * b + l * s1 + b * s2) };
+        const base = w.multiply("base", l, b);
+        const faces1 = w.op("faces1", "multiply", [l, s1], { competency: TRI });
+        const faces2 = w.op("faces2", "multiply", [b, s2], { competency: TRI });
+        const lateral = w.add("faces", faces1, faces2);
+        const { value } = w.add("total", base, lateral);
+        return { steps: w.steps, answer: String(value) };
       }
       const n = m === 1 ? POLY[i] : m === 2 ? 3 : 6;
-      const lat = q(n * a * s, 2);
-      if (m === 1) return { steps: [step("perimeter", "multiply", PYR, [n, a], n * a), step("lateral", "multiply", PYR, ["½", n * a, s], dec(lat))], answer: dec(lat) };
-      const baseCoef = m === 2 ? q(a * a, 4) : q(3 * a * a, 2);
-      return { steps: [step("lateral", "multiply", PYR, ["½", n * a, s], dec(lat)), step("base", "note", PYR, [m === 2 ? "Equilateral triangle base (√3/4)a²" : "Regular hexagon base (3√3/2)a²"], `${dec(baseCoef)}√3`), step("total", "add", PYR, [dec(lat), `${dec(baseCoef)}√3`], pyrpAns(p))], answer: pyrpAns(p) };
+      const perimeter = w.multiply("perimeter", n, a);
+      const product = w.multiply("perimeter-times-slant", perimeter, s);
+      const lateral = w.divide("lateral", product, 2);
+      if (m === 1) return { steps: w.steps, answer: D(product.value, 2) };
+      const side2 = w.multiply("base-square", a, a);
+      const numerator = m === 2 ? side2 : w.multiply("hexagon-factor", 3, side2);
+      const divisor = m === 2 ? 4 : 2;
+      const coefficient = w.divide("base-coefficient", numerator, divisor);
+      w.named("base", "write-surd", [coefficient], `${D(numerator.value, divisor)}√3`);
+      const answer = pyrpAns(p);
+      w.named("total", "combine-exact-areas", [lateral, `${D(numerator.value, divisor)}√3`], answer);
+      return { steps: w.steps, answer };
     },
     // independent: each face is a triangle with sides a, e, e where e (the slant edge) = √(s² + (a/2)²); its area by
     // Heron's formula, and the regular base split into triangles from its centre
@@ -3333,10 +3460,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "base|multiply": ["The base is part of the surface, so we find its area."], "base|note": ["The base is an equilateral triangle, whose area is (√3/4) × side²."], "faces1": ["Opposite faces are equal triangles, so we take two of each: each is half of base × slant height."], "faces2": ["Opposite faces are equal triangles, so we take two of each: each is half of base × slant height."], "perimeter": ["All the sloping faces have the same slant height, so their total is half the base's perimeter × slant height."], "lateral": ["Half of perimeter × slant height adds all the triangular faces at once."], "total": ["The total surface is all the faces added."] };
+      const w: Record<string, string[]> = { "base|write-surd": ["Keep the square root exact when giving the area of the regular polygon."], "faces": ["The rectangular pyramid has two pairs of equal triangles."], "perimeter-times-slant": ["Half of this product sums all the triangles with the same slant height."], "base-square": ["Both regular polygon formulas use the side length squared."], "hexagon-factor": ["Six equilateral triangles form a regular hexagon, giving the factor three after simplification."], "base-coefficient": ["Keep the numerical coefficient separate from the square root of three."], "base|multiply": ["The base is part of the surface, so we find its area."], "base|note": ["The base is an equilateral triangle, whose area is (√3/4) × side²."], "faces1": ["Opposite faces are equal triangles, so we take two of each: each is half of base × slant height."], "faces2": ["Opposite faces are equal triangles, so we take two of each: each is half of base × slant height."], "perimeter": ["All the sloping faces have the same slant height, so their total is half the base's perimeter × slant height."], "lateral": ["Half of perimeter × slant height adds all the triangular faces at once."], "total": ["The total surface is all the faces added."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ total: "Total surface area" }),
+    explain: say({ base: "Area of the base", faces1: "Combined area of the first face pair", faces2: "Combined area of the other face pair", faces: "Add both pairs of triangular faces", perimeter: "Find the base perimeter", "perimeter-times-slant": "Multiply the perimeter by the slant height", lateral: "Halve this product for the side area", "base-square": "Square the side of the base", "hexagon-factor": "Multiply by three for the hexagon formula", "base-coefficient": "Divide to get the coefficient of the square root", total: "Total surface area" }),
     domain: [[0, 3], [2, 20], [3, 30], [0, 131]],
     keep: pyrpOk,
     cap: 400,
