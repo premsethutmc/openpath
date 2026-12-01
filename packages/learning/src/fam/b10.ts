@@ -140,6 +140,8 @@ const reduceOps = (id: string, competency: string, n: number, d: number): Step[]
   return g > 1 && n !== 0 ? [{ id: `${id}-hcf`, op: "hcf", competency, inputs: [Math.abs(n), Math.abs(d)], value: g }, opStep(`${id}-top`, "divide", competency, n, g), opStep(`${id}-bottom`, "divide", competency, d, g)] : [];
 };
 
+/** ajfcub: the identity each kind of question uses (m 0 sum, 1 difference, 2 three cubes). */
+const CUBE_IDENTITY = ["a³ + b³ = (a + b)(a² − ab + b²)", "a³ − b³ = (a − b)(a² + ab + b²)", "a³ + b³ + c³ − 3abc = (a + b + c)(a² + b² + c² − ab − bc − ca)"];
 export const B10: Def[] = [
   // ------------------------------------------------------------------ integers: order
   {
@@ -3052,7 +3054,7 @@ export const B10: Def[] = [
     prompt: ([m, a, b, c]) => `Use an identity to factorise: ${fcubLeft(m, a, b, c)} = ${fcubRight(m, a, b, c)}. What number goes in the box?`,
     solve: ([m, a, b, c]) => ({
       steps: [
-        { id: "match", op: "match", competency: "MATH.algebra.identities", inputs: [m === 2 ? `a = ${a}x, b = ${b}y, c = ${c}z` : `a = ${a}x, b = ${b}`], value: "" },
+        { id: "match", op: "match", competency: "MATH.algebra.identities", inputs: [m === 2 ? `a = ${a}x, b = ${b}y, c = ${c}z` : `a = ${a}x, b = ${b}`, CUBE_IDENTITY[m]], value: "" },
         { id: "box", op: "multiply", competency: FACT, inputs: [a, b], value: a * b },
       ],
       answer: a * b,
@@ -3080,14 +3082,16 @@ export const B10: Def[] = [
       const w: Record<string, string[]> = { "match": ["Matching the expression with the identity tells us what a and b are."], "box": ["Once a and b are known, the identity gives the missing term."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "match" ? `Match the identity: ${s.inputs[0]}` : `The middle term is ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "match" ? `Match ${s.inputs[1]}: ${s.inputs[0]}` : `The middle term is ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`),
     domain: [[0, 2], [1, 5], [1, 9], [0, 4]],
     keep: fcubOk,
     // level@1: x³ ± a³ and x³ + y³ + z³ − 3xyz are Class 9 identities
     grade: () => 9,
     difficulty: ([m, a]) => (m === 2 ? 3 : a === 1 ? 1 : 2),
     teach: {
-      idea: "a³ + b³ = (a + b)(a² − ab + b²), a³ − b³ = (a − b)(a² + ab + b²), and a³ + b³ + c³ minus three times abc = (a + b + c)(a² + b² + c² − ab − bc − ca).",
+      idea: `${CUBE_IDENTITY[0]}, ${CUBE_IDENTITY[1]}, and ${CUBE_IDENTITY[2]}.`,
+      // the identity the section's own example uses (each is also named in its question's first step)
+      ideaFor: ([m]) => (m === 2 ? `Three cubes less three times their product factorise as ${CUBE_IDENTITY[2]}.` : `A sum of two cubes factorises as ${CUBE_IDENTITY[0]}, and a difference of two cubes as ${CUBE_IDENTITY[1]}.`),
       method: "Write each cube term as (something)³ to find a, b (and c), then fill the second bracket from the identity.",
       alternatives: [
         { id: "check", title: "Check by multiplying", kind: "procedural", text: ["Multiply the two brackets out: the x² and x terms must cancel, leaving only the cubes.", "If a middle term is left over, the number in the box is wrong."] },

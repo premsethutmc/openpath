@@ -3,8 +3,86 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
-   "date": "2026-11-30",
+   "date": "2026-12-01",
    "status": "waiting for approval",
+   "title": "18 lesson sections in 16 skills now match the example on the screen",
+   "what": "Two lesson checks were failing because 18 lesson sections had drifted (19 problems; the shares section had two). In 14 of them the words quoted numbers from a different example than the one on screen: the HCF × LCM section talked about 4 and 6 while its example was 22 and 99; the cube section showed a³ + b³ + c³ − 3abc beside an example that only uses a³ + b³; others used 2 m 15 cm, 19 × 4, 622 − 30, 0.35, 2.35 and 4.71, 2 3/4, x² + y² = 25, or 10 lakh. Now each section explains the rule in words and the worked example on screen supplies every number. The cube section and the parallel-lines section state the fact their own example uses (sum or difference of cubes; alternate or co-interior angles), and the cube working now names the identity it matches. The implicit differentiation tip had a broken formula split over two lines; it now reads dy/dx = −F_x ÷ F_y. In the other 5 the worked example could not be checked: splitting the middle term now ends with a step that states the answer (r and s), and GST, recurring deposit, shares and the ogive now show their own checked steps, labelled Worked example instead of Method. Questions, answers and choices are unchanged.",
+   "links": [
+    {
+     "label": "Factorising (cube identities, splitting the middle term) (child's view)",
+     "href": "/year/#try-skill=MATH.algebra.factorisation"
+    },
+    {
+     "label": "HCF and LCM (child's view)",
+     "href": "/year/#try-skill=MATH.number.hcf-lcm"
+    },
+    {
+     "label": "Prime powers (child's view)",
+     "href": "/year/#try-skill=MATH.number.exponents"
+    },
+    {
+     "label": "Metres and centimetres (child's view)",
+     "href": "/year/#try-skill=MATH.measurement.length-conversion"
+    },
+    {
+     "label": "Doubling and halving (child's view)",
+     "href": "/year/#try-skill=MATH.number.multi-multiplication"
+    },
+    {
+     "label": "Tens and hundreds in your head (child's view)",
+     "href": "/year/#try-skill=MATH.number.mental-arithmetic"
+    },
+    {
+     "label": "Decimals (child's view)",
+     "href": "/year/#try-skill=MATH.number.decimal-tenths"
+    },
+    {
+     "label": "Percentages (child's view)",
+     "href": "/year/#try-skill=MATH.number.percent-intro"
+    },
+    {
+     "label": "Angles at parallel lines (child's view)",
+     "href": "/year/#try-skill=MATH.geometry.parallel-angles"
+    },
+    {
+     "label": "International number system (child's view)",
+     "href": "/year/#try-skill=MATH.number.indian-international-numeration"
+    },
+    {
+     "label": "Rational numbers on the number line (child's view)",
+     "href": "/year/#try-skill=MATH.number.rational-numbers"
+    },
+    {
+     "label": "Implicit differentiation (child's view)",
+     "href": "/year/#try-skill=MATH.calculus.implicit-parametric-differentiation"
+    },
+    {
+     "label": "GST (child's view)",
+     "href": "/year/#try-skill=MATH.number.gst"
+    },
+    {
+     "label": "Recurring deposit (child's view)",
+     "href": "/year/#try-skill=MATH.number.recurring-deposit"
+    },
+    {
+     "label": "Shares and dividends (child's view)",
+     "href": "/year/#try-skill=MATH.number.shares-dividends"
+    },
+    {
+     "label": "Ogive and quartiles (child's view)",
+     "href": "/year/#try-skill=MATH.statistics.ogive-quartiles"
+    },
+    {
+     "label": "Changes (owner's view)",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "status": "live",
+   "commit": "81cd7de",
+   "pr": 424,
    "title": "Class 10: the arithmetic inside 13 more question types is shown step by step, so the app can find the slip",
    "what": "The checker listed 52 Class 10 question types that still worked some arithmetic out of sight. In 13 of them every such calculation is now its own step in the help, two numbers in and one out, so when a child's answer is wrong the app can trace it to the exact arithmetic underneath. The discriminant shows b × b before b² (a negative times a negative). The distance between two points shows the real differences (from 3 down to −1 is −4; the step used to say 4) and then each square. Finding k from the zeros shows the multiplication and the change of sign. The grouped mean shows the class width halved (5 ÷ 2 = 2.5) and writes class marks as 12.5, not 25/2. Combined solids (cone on a hemisphere, capsule, cylinder with a dome, cube with a dome or a hollow, tents and tanks) show each part worked with π = 22/7 or 3.14, the cone's slant height, and the last addition of the parts. This matters most: a child who adds 539/6 + 385/6 as 924/12 used to end with 'ask a teacher'; the app now asks a fraction addition on its own, teaches adding fractions and returns to the solid, which the child then gets right. Arithmetic progressions show each difference, the last term and the sum one operation at a time; zeros by factorising show the sign change and the division. Questions, answers and choices are unchanged. The Class 10 list fell from 52 question types to 40, and from 142 hidden calculations to 107. Not done: the ogive's class width (the checker's own sampling blocks it, a decision is needed), melting and recasting is only partly done, and the fraction question the app asks is of the right skill but not yet the very same kind of addition (another change is working on that).",
    "links": [
@@ -40,7 +118,9 @@
   },
   {
    "date": "2026-11-30",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "9406ffb",
+   "pr": 423,
    "title": "The app can now check fraction and decimal arithmetic on its own when a bigger problem goes wrong",
    "what": "When a child gets a problem wrong, the app tries to find which small calculation inside it went wrong by asking that one calculation on its own. It could already do this for signs, times tables, long multiplication and decimal division. It could not for adding or subtracting decimals (5 + 2.5 in a grouped-mean table), multiplying decimals (2 × 10.5 in an area), or fractions (35 ÷ 12 and 5 + 35/12 in an ogive): the app knew the step was decimal or fraction work but had no question to ask, so it skipped it. The questions were there all along ('Work out 7.7 + 5.82.', '5.7 × 1.4 = ?', '1/5 + 3/8 = ?', '5 × 4/7 = ?'); the app simply did not recognise them as that calculation. It now does. Example: a child who leaves out the decimal point (2 × 10.5 = 210) in a rhombus question is asked '5.7 × 1.4 = ?' and '0.21 × 0.51 = ?', gets both wrong, is taught multiplying decimals, and is taken back to the rhombus question. One thing a child sees differently: the worked steps of 'a whole number times a fraction' (5 × 4/7) have one more line, '20 pieces of size 1/7: 20 ÷ 7 = 20/7'. No question, answer or choice changed. One limit, said plainly: there is no question that reads '35 ÷ 12 = ?' as a fraction, so that step is checked with a question like '5 × 4/7 = ?', whose last move is the same division (20 ÷ 7). It is the nearest question the app has, not an exact match.",
    "links": [
@@ -72,7 +152,9 @@
   },
   {
    "date": "2026-11-30",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "21017b8",
+   "pr": 422,
    "title": "After the missing step is taught, the child goes straight back to the problem",
    "what": "When a child gets a problem wrong, the app looks for the small step underneath that went wrong, teaches it, and checks it. Until now it did not then return to the problem: it first asked questions on every other skill the problem touches, even ones the child had no trouble with. In our test runs a child who slipped on adding a negative and a positive number inside a grouped-mean question answered 11 more questions after the lesson, 8 of them on unrelated topics (histograms, equal groups, plain addition), before seeing the problem again; a child who dropped the half in a midpoint answered 18 unrelated questions (Pythagoras, triangles, area and others). Now, as soon as the child has answered the taught step right on their own, the problem comes back: 3 questions after the lesson in the first run and 7 in the second, all on the step that was taught, none on anything else. If the problem is still wrong after that, the app carries on checking the other skills exactly as before. Nothing is counted more generously: a problem solved after a lesson still counts as 'solved after help', and new questions like it must still come out right alone. The 32 simulated children in the child lab still all pass. Also in this change: two automatic checks on which skills recovery may look at had fallen out of date with rules added on 29 November and were corrected. Two other automatic checks on lesson quality are failing and are NOT fixed here: 19 lesson sections in 15 skills (for example the cube identities in factorising and the HCF × LCM lesson) quote numbers that are not in their own example, or show a worked example the app cannot verify. They need their lesson text rewritten and are reported separately.",
    "links": [

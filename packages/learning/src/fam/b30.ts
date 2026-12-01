@@ -133,7 +133,7 @@ const intl: Def = {
   cap: 400,
   difficulty: ([a, , m]) => (m ? 2 : a < 10 ? 1 : 2),
   teach: {
-    idea: "The international system groups digits in threes from the right: ones, thousands, millions. One million is 10 lakh, and ten million is one crore.",
+    idea: "The international system groups digits in threes from the right: ones, thousands, millions. One million is ten lakh, and ten million is one crore.",
     method: "Start at the right and put a comma after every three digits. Read each group of three with its name: so many million, so many thousand, and the rest.",
     visual: (p) => ({ type: "table", head: ["Millions", "Thousands", "Ones"], rows: [intlCommas(intlNum(p)).split(",").length === 3 ? intlCommas(intlNum(p)).split(",") : ["", ...intlCommas(intlNum(p)).split(",")]] }),
     alternatives: [{ id: "compare", title: "Compare with the Indian system", kind: "conceptual", text: ["Indian: 3 digits, then groups of 2 (thousand, lakh, crore).", "International: groups of 3 all the way (thousand, million).", "The digits are the same; only the commas and names change."] }],
@@ -533,7 +533,7 @@ const fpct: Def = {
   difficulty: ([m, d]) => (m ? 1 : DEN[d] >= 20 ? 2 : 1),
   teach: {
     idea: "Per cent means 'out of 100'. A fraction with 100 at the bottom, or a decimal in hundredths, can be read straight off as a percentage.",
-    method: "For a fraction, find what to multiply the bottom number by to make 100, and multiply the top by the same. For a decimal, the hundredths are the percentage: 0.35 = 35%.",
+    method: "For a fraction, find what to multiply the bottom number by to make 100, and multiply the top by the same. For a decimal, the number of hundredths is the percentage.",
     visual: ([m, d, n]) => ({ type: "table", head: ["Fraction", "Decimal", "Percentage"], rows: [[m ? `${n}/100` : `${n}/${DEN[d]}`, ((m ? n / 100 : n / DEN[d])).toFixed(2), `${m ? n : (n * 100) / DEN[d]}%`]] }),
     alternatives: [{ id: "grid", title: "Shade a hundred grid", kind: "conceptual", text: ["Shade the fraction of a 10 × 10 grid.", "Count the shaded squares: that number is the percentage."] }],
   },

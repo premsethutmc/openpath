@@ -335,6 +335,10 @@ export type Def = {
   teach?: {
     idea: string;
     method: string;
+    /** The idea as a lesson states it beside one example, for a family that mixes cases with different facts (a sum or a
+     *  difference of cubes, alternate or co-interior angles): the fact that example uses, so every number it quotes is on
+     *  screen. Still checked against the example (teaching-contract@1). Default: `idea`. */
+    ideaFor?: (p: number[]) => string;
     alternatives?: TeachAlternative[];
     visual?: (p: number[]) => Visual | null;
     /** teaching-contract@1: the teaching for one concrete question. A family that gives it is taught instance by instance
