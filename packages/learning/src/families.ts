@@ -397,7 +397,7 @@ const F: Def[] = [
     ],
     variants: (p) => pairs(p, [[2, 9], [2, 4]], ([a, n]) => powerOf(a, n) <= 1300),
     stepWhy: () => ["A power means multiplying the base by itself. The small raised number says how many times the base is used."],
-    explain: (s) => `${s.inputs[0]} × ${s.inputs[1]} = ${show(s.value)}`,
+    explain: (s) => (s.id === "power2" || (s.id === "power" && s.inputs[0] === s.inputs[1]) ? `Two ${s.inputs[1]}s multiplied: ${s.inputs[0]} × ${s.inputs[1]} = ${show(s.value)}` : `One more ${s.inputs[1]}: ${s.inputs[0]} × ${s.inputs[1]} = ${show(s.value)}`),
   },
   {
     id: "dist",

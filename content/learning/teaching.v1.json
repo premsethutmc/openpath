@@ -3673,7 +3673,7 @@
    "kind": "card",
    "competency": "MATH.number.exponents",
    "title": "Use integer exponent laws",
-   "hash": "775a8a01",
+   "hash": "1784efde",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -22472,7 +22472,7 @@
    "kind": "help",
    "competency": "MATH.number.percentage",
    "title": "Percentage of one quantity in another, and percentage change",
-   "hash": "e525f965",
+   "hash": "10e1b7df",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -23256,7 +23256,7 @@
    "kind": "help",
    "competency": "MATH.number.exponents",
    "title": "A power of a whole number",
-   "hash": "80fcb6db",
+   "hash": "f45be36f",
    "source": "rule",
    "from": "steps",
    "classes": [

@@ -16,10 +16,10 @@
      "tip": "2⁵ is not 2 × 5 = 10. It is 2 × 2 × 2 × 2 × 2 = 32.",
      "math": [
       "2⁵ = ?",
-      "2 × 2 = 4",
-      "4 × 2 = 8",
-      "8 × 2 = 16",
-      "16 × 2 = 32"
+      "Two 2s multiplied: 2 × 2 = 4",
+      "One more 2: 4 × 2 = 8",
+      "One more 2: 8 × 2 = 16",
+      "One more 2: 16 × 2 = 32"
      ],
      "role": "concept",
      "instance": "gen:pow:2,5"
@@ -129,8 +129,8 @@
        ],
        "math": [
         "11³ = ?",
-        "11 × 11 = 121",
-        "121 × 11 = 1331"
+        "Two 11s multiplied: 11 × 11 = 121",
+        "One more 11: 121 × 11 = 1331"
        ],
        "role": "worked-example",
        "instance": "gen:pow:11,3"
@@ -152,9 +152,9 @@
        ],
        "math": [
         "11⁴ = ?",
-        "11 × 11 = 121",
-        "121 × 11 = 1331",
-        "1331 × 11 = 14641"
+        "Two 11s multiplied: 11 × 11 = 121",
+        "One more 11: 121 × 11 = 1331",
+        "One more 11: 1331 × 11 = 14641"
        ],
        "role": "worked-example",
        "instance": "gen:pow:11,4"
@@ -13256,9 +13256,9 @@
      ],
      "math": [
       "Increase ₹300 by 45%. What is the new amount, in rupees?",
-      "45 × 300 = 13500",
+      "45 per cent of 300: first multiply, 45 × 300 = 13500",
       "13500 ÷ 100 = 135, the percent of the amount",
-      "300 + 135 = 435"
+      "The new amount: 300 + 135 = 435"
      ],
      "role": "worked-example",
      "instance": "gen:avpctof:45,300,3"

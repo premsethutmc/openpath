@@ -1926,7 +1926,7 @@ const P3: Def[] = [
         "new|add": ["An increase is added to the original amount."],
         "new|subtract": ["A decrease is taken away from the original amount."],
       }),
-    explain: (s) => (s.id === "change" ? `The change: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "fraction" ? `As a fraction of the original: ${s.inputs[0]}/${s.inputs[1]}` : s.id === "percent" ? `Times 100: ${s.value}%` : s.id === "times" ? `${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "part" ? `${s.inputs[0]} ÷ 100 = ${s.value}, the percent of the amount` : `${s.inputs[0]} ${s.op === "add" ? "+" : "−"} ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "change" ? `The change: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "fraction" ? `As a fraction of the original: ${s.inputs[0]}/${s.inputs[1]}` : s.id === "percent" ? `Times 100: ${s.value}%` : s.id === "times" ? `${s.inputs[0]} per cent of ${s.inputs[1]}: first multiply, ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "part" ? `${s.inputs[0]} ÷ 100 = ${s.value}, the percent of the amount` : `The new amount: ${s.inputs[0]} ${s.op === "add" ? "+" : "−"} ${s.inputs[1]} = ${s.value}`),
     domain: D_PCTOF,
     keep: K_PCTOF,
     cap: 450,

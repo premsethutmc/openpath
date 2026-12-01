@@ -331,10 +331,10 @@
    "policy": "assumed: no lesson repairs anything",
    "expected": "pass",
    "pass": true,
-   "questions": 15,
+   "questions": 16,
    "provenance": {
     "staged": 7,
-    "computed": 24
+    "computed": 25
    },
    "termination": "terminal: escalate",
    "checks": [

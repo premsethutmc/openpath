@@ -658,7 +658,7 @@
     "idea": "aⁿ multiplies a by itself n times.",
     "method": "Multiply step by step: 3, 9, 27, 81 for 3⁴."
    },
-   "fingerprint": "d7489fb3",
+   "fingerprint": "1d8fd1c5",
    "validation": {
     "family": "pow",
     "deterministic": {
@@ -85521,7 +85521,7 @@
      }
     ]
    },
-   "fingerprint": "59d5f655",
+   "fingerprint": "7ce7fd36",
    "validation": {
     "family": "avpctof",
     "deterministic": {
