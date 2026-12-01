@@ -5,6 +5,42 @@
   {
    "date": "2026-12-01",
    "status": "waiting for approval",
+   "title": "The working behind 31 kinds of question is now the real calculation, checked step by step",
+   "what": "Every question's answer was already checked, but the steps shown under \"Break it down\" and used by recovery were written by hand and never checked. Some said things like 0 + 5 = 2.5. Now a step that says add, subtract, multiply, divide, quotient, remainder or power is worked out from its own numbers, and a test fails if any step is not exactly true. 31 question types were rebuilt this way, so their steps are now what a child actually does. A class mark is shown as the two ends added, then halved. A borrow in column subtraction is two steps: the next place gives 1 away, then this place becomes ten more. A percentage is the part × 100, then divided by the whole. A fraction sum renames each top, adds them, then puts the result over the common bottom. The questions themselves did not change: all 34,848 questions of these types (typed, multiple-choice and story forms) have the same words, answers, choices and pictures as before. Across all 1,119 question types, steps that break the rule fell from 304 types to 273. The rest are listed in docs/audits/STEP_MODEL.md and will be rebuilt next; until then a test stops any type from getting worse.",
+   "links": [
+    {
+     "label": "Mean of grouped data (child's view)",
+     "href": "/year/#try-skill=MATH.statistics.grouped-mean"
+    },
+    {
+     "label": "Adding fractions (child's view)",
+     "href": "/year/#try-skill=MATH.number.fraction-add"
+    },
+    {
+     "label": "Percentages (child's view)",
+     "href": "/year/#try-skill=MATH.number.percentage"
+    },
+    {
+     "label": "Euclid's algorithm (child's view)",
+     "href": "/year/#try-skill=MATH.number.euclid-algorithm"
+    },
+    {
+     "label": "Column adding and taking away (child's view)",
+     "href": "/year/#try-skill=MATH.number.multi-digit-add-subtract"
+    },
+    {
+     "label": "Variance of a random variable (child's view)",
+     "href": "/year/#try-skill=MATH.probability.random-variables"
+    },
+    {
+     "label": "Distance in space (child's view)",
+     "href": "/year/#try-skill=MATH.coordinate.space-coordinates"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "status": "waiting for approval",
    "title": "18 lesson sections in 16 skills now match the example on the screen",
    "what": "Two lesson checks were failing because 18 lesson sections had drifted (19 problems; the shares section had two). In 14 of them the words quoted numbers from a different example than the one on screen: the HCF × LCM section talked about 4 and 6 while its example was 22 and 99; the cube section showed a³ + b³ + c³ − 3abc beside an example that only uses a³ + b³; others used 2 m 15 cm, 19 × 4, 622 − 30, 0.35, 2.35 and 4.71, 2 3/4, x² + y² = 25, or 10 lakh. Now each section explains the rule in words and the worked example on screen supplies every number. The cube section and the parallel-lines section state the fact their own example uses (sum or difference of cubes; alternate or co-interior angles), and the cube working now names the identity it matches. The implicit differentiation tip had a broken formula split over two lines; it now reads dy/dx = −F_x ÷ F_y. In the other 5 the worked example could not be checked: splitting the middle term now ends with a step that states the answer (r and s), and GST, recurring deposit, shares and the ogive now show their own checked steps, labelled Worked example instead of Method. Questions, answers and choices are unchanged.",
    "links": [

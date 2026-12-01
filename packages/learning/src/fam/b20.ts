@@ -1000,7 +1000,11 @@ export const B20: Def[] = [
       const { xs, w, T } = rvData(p);
       const mu = xs.reduce((a, x, i) => a + x * w[i], 0) / T;
       const ex2 = xs.reduce((a, x, i) => a + x * x * w[i], 0) / T;
-      return { steps: [st("mean", "multiply", RV, [], mu), st("ex2", "multiply", RV, [], ex2), st("var", "subtract", RV, [ex2, mu], ex2 - mu * mu)], answer: ex2 - mu * mu };
+      // step-model@1: each x·P(x), their sum E(X); each x·x·P(x), their sum E(X²); E(X) squared; then the difference
+      const P = w.map((v) => v / T);
+      const xp = xs.map((x, i) => st(`xp${i + 1}`, "multiply", RV, [x, P[i]], x * P[i]));
+      const x2p = xs.map((x, i) => st(`x2p${i + 1}`, "multiply", RV, [x, x, P[i]], x * x * P[i]));
+      return { steps: [...xp, st("mean", "add", RV, xp.map((s) => s.value as number), mu), ...x2p, st("ex2", "add", RV, x2p.map((s) => s.value as number), ex2), st("mean-squared", "power", RV, [mu, 2], mu * mu), st("var", "subtract", RV, [ex2, mu * mu], ex2 - mu * mu)], answer: ex2 - mu * mu };
     },
     // independent: weighted squared deviations from the mean of the listed outcomes
     validate: (p, v) => {
@@ -1029,7 +1033,7 @@ export const B20: Def[] = [
         "ex2": ["The shortcut formula for variance uses the mean of the squares, E(X²)."],
         "var": ["Var(X) = E(X²) − [E(X)]². This comes from expanding the average of (X − mean)²."],
       }),
-    explain: (s) => (s.id === "mean" ? `E(X) = Σ x P(x) = ${F(Number(s.value))}` : s.id === "ex2" ? `E(X²) = Σ x² P(x) = ${F(Number(s.value))}` : `Var(X) = E(X²) − [E(X)]² = ${F(Number(s.inputs[0]))} − (${F(Number(s.inputs[1]))})² = ${F(Number(s.value))}`),
+    explain: (s) => (/^xp\d/.test(s.id) ? `${F(Number(s.inputs[0]))} × ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}` : /^x2p\d/.test(s.id) ? `${F(Number(s.inputs[0]))}² × ${F(Number(s.inputs[2]))} = ${F(Number(s.value))}` : s.id === "mean" ? `E(X) = Σ x P(x) = ${F(Number(s.value))}` : s.id === "ex2" ? `E(X²) = Σ x² P(x) = ${F(Number(s.value))}` : s.id === "mean-squared" ? `[E(X)]² = (${F(Number(s.inputs[0]))})² = ${F(Number(s.value))}` : `Var(X) = E(X²) − [E(X)]² = ${F(Number(s.inputs[0]))} − ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}`),
     domain: D_RV,
     keep: K_RV,
     cap: 400,
@@ -1339,7 +1343,8 @@ export const B20: Def[] = [
       const S = xs.reduce((a, x, i) => a + f[i] * x, 0);
       const Q = xs.reduce((a, x, i) => a + f[i] * x * x, 0);
       const v = (N * Q - S * S) / (N * N);
-      return { steps: [st("mean", "divide", MEAN, [S, N], S / N), st("ex2", "divide", DISP, [Q, N], Q / N), st("var", "subtract", DISP, [Q / N, S / N], v)], answer: v };
+      // step-model@1: x̄², worked out, is what is taken away from Σfx²/N
+      return { steps: [st("mean", "divide", MEAN, [S, N], S / N), st("ex2", "divide", DISP, [Q, N], Q / N), st("mean-squared", "power", DISP, [S / N, 2], (S / N) ** 2), st("var", "subtract", DISP, [Q / N, (S / N) ** 2], v)], answer: v };
     },
     // independent: the pairwise formula σ² = ΣΣ fᵢfⱼ(xᵢ − xⱼ)² / (2N²)
     validate: (p, v) => {
@@ -1369,7 +1374,7 @@ export const B20: Def[] = [
         "ex2": ["The shortcut formula needs the mean of the squares, again weighting each value by its frequency."],
         "var": ["Variance is the mean of the squares minus the square of the mean, which is the same as averaging the squared distances from the mean."],
       }),
-    explain: (s) => (s.id === "mean" ? `x̄ = Σfx/N = ${s.inputs[0]}/${s.inputs[1]} = ${F(Number(s.value))}` : s.id === "ex2" ? `Σfx²/N = ${s.inputs[0]}/${s.inputs[1]} = ${F(Number(s.value))}` : `σ² = Σfx²/N − x̄² = ${F(Number(s.inputs[0]))} − (${F(Number(s.inputs[1]))})² = ${F(Number(s.value))}`),
+    explain: (s) => (s.id === "mean" ? `x̄ = Σfx/N = ${s.inputs[0]}/${s.inputs[1]} = ${F(Number(s.value))}` : s.id === "ex2" ? `Σfx²/N = ${s.inputs[0]}/${s.inputs[1]} = ${F(Number(s.value))}` : s.id === "mean-squared" ? `x̄² = (${F(Number(s.inputs[0]))})² = ${F(Number(s.value))}` : `σ² = Σfx²/N − x̄² = ${F(Number(s.inputs[0]))} − ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}`),
     domain: D_VAR,
     cap: 400,
     difficulty: ([a, d]) => (a <= 5 && d === 1 ? 1 : a <= 12 ? 2 : 3),
@@ -2513,7 +2518,11 @@ export const B20: Def[] = [
     prompt: (x) => `Points A and B have position vectors ${vt(x.slice(0, 3))} and ${vt(x.slice(3))}. Find the magnitude |AB| of the vector AB. Give the exact value.`,
     solve: (x) => {
       const d = sub(x.slice(3), x.slice(0, 3));
-      return { steps: [st("vector", "subtract", VA, [], tupS(d)), st("square", "add", VA, d, len2(d)), st("root", "root", SURDS, [len2(d)], rootS(len2(d)))], answer: rootS(len2(d)) };
+      // step-model@1: AB one coordinate at a time, each square, their sum, then the root
+      const ax = ["x", "y", "z"];
+      const parts = d.map((c, i) => st(`d${ax[i]}`, "subtract", VA, [x[i + 3], x[i]], c));
+      const sqs = d.map((c, i) => st(`d${ax[i]}2`, "power", VA, [c, 2], c * c));
+      return { steps: [...parts, st("vector", "write", VA, d, tupS(d)), ...sqs, st("square", "add", VA, d.map((c) => c * c), len2(d)), st("root", "root", SURDS, [len2(d)], rootS(len2(d)))], answer: rootS(len2(d)) };
     },
     // independent: Math.hypot of the coordinate differences
     validate: (x, v) => {
@@ -2537,7 +2546,7 @@ export const B20: Def[] = [
         "square": ["By Pythagoras in three dimensions, the squared length is the sum of the squared components."],
         "root": ["The length is the square root of that sum."],
       }),
-    explain: (s) => (s.id === "vector" ? `AB = OB − OA = ${s.value}` : s.id === "square" ? `x² + y² + z² = ${s.value}` : `|AB| = √${s.inputs[0]} = ${s.value}`),
+    explain: (s) => (/^d[xyz]$/.test(s.id) ? `${s.id.slice(1)}: ${F(Number(s.inputs[0]))} − ${Number(s.inputs[1]) < 0 ? `(${F(Number(s.inputs[1]))})` : s.inputs[1]} = ${F(Number(s.value))}` : /^d[xyz]2$/.test(s.id) ? `${Number(s.inputs[0]) < 0 ? `(${F(Number(s.inputs[0]))})` : s.inputs[0]}² = ${s.value}` : s.id === "vector" ? `AB = OB − OA = ${s.value}` : s.id === "square" ? `x² + y² + z² = ${s.inputs.join(" + ")} = ${s.value}` : `|AB| = √${s.inputs[0]} = ${s.value}`),
     domain: D_MAG,
     keep: K_MAG,
     cap: 300,

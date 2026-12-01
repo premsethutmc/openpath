@@ -43,7 +43,7 @@
     {
       "competency": "MATH.number.fraction-add",
       "strategy": "worked_steps",
-      "contentHash": "c18ef70b4da91f1bbd4066c7928ed92e76e0e4ab5cc16d3a15b174b554a55d59",
+      "contentHash": "3c702605119fa83437d217eb369959bdbe598396c49f32710e58ba414faa22f4",
       "methods": [
         "common-denominator-add"
       ],

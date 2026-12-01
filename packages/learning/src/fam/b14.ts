@@ -8,6 +8,7 @@
 import type { Bug, Def, InstanceTeaching, Step, Value, Visual } from "../family-kit";
 import { b1Object } from "../typed-contract.ts";
 import { fmt, gcd } from "../family-kit";
+import { stepModel } from "../step-model";
 import { evaluate, parse } from "../answer-types";
 
 const MOD = "MATH.number.modular-arithmetic";
@@ -502,7 +503,8 @@ export const B14: Def[] = [
     solve: ([N, n]) => {
       const q = Math.floor(N / n);
       const r = N - q * n;
-      return { steps: [step("quotient", "divide", N < 0 ? INT : DIVR, [N, n], q), step("residue", "subtract", MOD, [N, q * n], r)], answer: r };
+      // step-model@1: the whole-number quotient, the multiple it makes, then what is left above it
+      return { steps: [step("quotient", "quotient", N < 0 ? INT : DIVR, [N, n], q), step("multiple", "multiply", N < 0 ? INT : DIVR, [n, q], q * n), step("residue", "subtract", MOD, [N, q * n], r)], answer: r };
     },
     // independent: step from the answer to N in jumps of n; it must land exactly
     validate: ([N, n], v) => {
@@ -532,7 +534,7 @@ export const B14: Def[] = [
       const w: Record<string, string[]> = { "quotient": ["The remainder must be between 0 and one less than the modulus, so we use the largest multiple that is not bigger than the number, even for a negative number."], "residue": ["What is left above that multiple is the remainder."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "quotient" ? `The largest multiple of ${s.inputs[1]} not above ${n_(Number(s.inputs[0]))} is ${s.inputs[1]} × ${n_(Number(s.value))} = ${n_(Number(s.value) * Number(s.inputs[1]))}` : `${n_(Number(s.inputs[0]))} − (${n_(Number(s.inputs[1]))}) = ${s.value}, which is between 0 and the modulus`),
+    explain: (s) => (s.id === "quotient" ? `The largest multiple of ${s.inputs[1]} not above ${n_(Number(s.inputs[0]))} is ${s.inputs[1]} × ${n_(Number(s.value))}` : s.id === "multiple" ? `${s.inputs[0]} × ${n_(Number(s.inputs[1]))} = ${n_(Number(s.value))}` : `${n_(Number(s.inputs[0]))} − (${n_(Number(s.inputs[1]))}) = ${s.value}, which is between 0 and the modulus`),
     domain: [[-80, 250], [3, 13]],
     keep: ([N, n]) => Math.abs(N) >= n && N % n !== 0,
     cap: 400,
@@ -618,7 +620,10 @@ export const B14: Def[] = [
     choices: (p) => weekOpts(p).map((i) => DAYS[i]),
     solve: ([s, d]) => {
       const r = d % 7;
-      return { steps: [step("residue", "divide", MOD, [d, 7], r), step("count-on", "add", MOD, [s, r], (s + r) % 7)], answer: weekOpts([s, d]).indexOf((s + d) % 7) };
+      // step-model@1: the leftover days (d ÷ 7 leaves r), counted on from the starting day, and past Saturday the week starts again
+      const steps = [step("residue", "remainder", MOD, [d, 7], r), step("count-on", "add", MOD, [s, r], s + r)];
+      if (s + r >= 7) steps.push(step("wrap", "remainder", MOD, [s + r, 7], (s + r) % 7));
+      return { steps, answer: weekOpts([s, d]).indexOf((s + d) % 7) };
     },
     // independent: walk through the calendar one day at a time
     validate: ([s, d], v) => {
@@ -642,7 +647,7 @@ export const B14: Def[] = [
       const w: Record<string, string[]> = { "residue": ["Days of the week repeat every 7 days, so whole weeks bring us back to the same day; only the remainder matters."], "count-on": ["Counting the leftover days on from the starting day gives the answer."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "residue" ? `${s.inputs[0]} = 7 × ${Math.floor(Number(s.inputs[0]) / 7)} + ${s.value}: the whole weeks change nothing` : `Count ${s.inputs[1]} days on from ${DAYS[Number(s.inputs[0])]}: ${DAYS[Number(s.value)]}`),
+    explain: (s) => (s.id === "residue" ? `${s.inputs[0]} = 7 × ${Math.floor(Number(s.inputs[0]) / 7)} + ${s.value}: the whole weeks change nothing` : s.id === "wrap" ? `${s.inputs[0]} is past the end of the week: ${s.inputs[0]} − 7 = ${s.value}, which is ${DAYS[Number(s.value)]}` : `Count ${s.inputs[1]} days on from ${DAYS[Number(s.inputs[0])]}: ${Number(s.value) < 7 ? DAYS[Number(s.value)] : `day ${s.value}`}`),
     domain: [[0, 6], [10, 400]],
     keep: ([, d]) => d % 7 !== 0,
     cap: 300,
@@ -1577,7 +1582,7 @@ export const B14: Def[] = [
     solve: ([a, b, c, s]) => {
       const k = [a, b, c][s];
       const T = a + b + c;
-      return { steps: [step("total", "add", "MATH.number.addition", [a, b, c], T), step("percent", "divide", PCT, [k, T], dv((100 * k) / T))], answer: dv((100 * k) / T) };
+      return { steps: [step("total", "add", "MATH.number.addition", [a, b, c], T), step("hundredfold", "multiply", PCT, [k, 100], 100 * k), step("percent", "divide", PCT, [100 * k, T], dv((100 * k) / T))], answer: dv((100 * k) / T) };
     },
     // independent: share out 100% among the children one at a time
     validate: ([a, b, c, s], v) => {
@@ -1607,7 +1612,7 @@ export const B14: Def[] = [
       const w: Record<string, string[]> = { "total": ["A percentage is a part out of the whole, so we need the whole first."], "percent": ["Dividing the part by the whole and multiplying by 100 gives the percentage."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "total" ? `Whole class: ${s.inputs.join(" + ")} = ${s.value}` : `${s.inputs[0]}/${s.inputs[1]} × 100 = ${s.value}%`),
+    explain: (s) => (s.id === "total" ? `Whole class: ${s.inputs.join(" + ")} = ${s.value}` : s.id === "hundredfold" ? `${s.inputs[0]} out of the whole, as a number out of 100: ${s.inputs[0]} × 100 = ${s.value}` : `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}%`),
     domain: [[1, 40], [1, 40], [1, 40], [0, 2]],
     keep: ([a, b, c, s]) => (1000 * [a, b, c][s]) % (a + b + c) === 0,
     cap: 300,
@@ -1760,7 +1765,17 @@ export const B14: Def[] = [
     figure: (p) => gtable(grouped(p)),
     solve: (p) => {
       const g = grouped(p);
-      return { steps: [step("marks", "add", GM, [g.lows[0], g.lows[0] + g.h], (2 * g.lows[0] + g.h) / 2), step("fx", "multiply", GM, ["Σfx"], g.sfm2 / 2), step("f", "add", "MATH.number.addition", ["Σf"], g.n), step("mean", "divide", AVG, [g.sfm2 / 2, g.n], dv(g.mean))], answer: dv(g.mean) };
+      // step-model@1: the first class mark is (lower + upper) ÷ 2; each next one is a class width more; each f × x; Σfx and Σf;
+      // then Σfx ÷ Σf. Every number recovery can ask about is a step of its own.
+      const r = stepModel(GM);
+      const ends = r.add("marks-sum", g.lows[0], g.lows[0] + g.h);
+      const xs = [r.divide("marks", ends, 2)];
+      for (let i = 1; i < 5; i++) xs.push(r.add(`mark${i + 1}`, xs[i - 1], g.h));
+      const fx = xs.map((x, i) => r.multiply(`fx${i + 1}`, g.fs[i], x));
+      const sfx = r.add("fx", ...fx);
+      const sf = r.op("f", "add", g.fs, { competency: "MATH.number.addition" });
+      r.op("mean", "divide", [sfx, sf], { competency: AVG });
+      return { steps: r.steps, answer: dv(g.mean) };
     },
     // independent: the step-deviation method about the middle class mark
     validate: (p, v) => {
@@ -1781,10 +1796,10 @@ export const B14: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "marks": ["In grouped data we do not know each value, so we use the middle of each class to stand for it."], "fx": ["Each class mark counts as many times as its frequency."], "f": ["Adding the frequencies counts the values."], "mean": ["The mean is the total divided by the count."] };
+      const w: Record<string, string[]> = { "marks-sum": ["The middle of a class is halfway between its ends: add the ends, then halve."], "marks": ["In grouped data we do not know each value, so we use the middle of each class to stand for it."], "mark#": ["The classes are all the same width, so each class mark is one class width more than the one before."], "fx#": ["Each class mark counts as many times as its frequency."], "fx": ["Adding f × x for every class gives the total of all the values."], "f": ["Adding the frequencies counts the values."], "mean": ["The mean is the total divided by the count."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "marks" ? `Class mark = (lower + upper) ÷ 2, e.g. (${s.inputs[0]} + ${s.inputs[1]}) ÷ 2 = ${s.value}` : s.id === "fx" ? `Σfx = ${s.value}` : s.id === "f" ? `Σf = ${s.value}` : `Mean = ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "marks-sum" ? `Ends of the first class: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "marks" ? `Class mark = ${s.inputs[0]} ÷ 2 = ${s.value}` : /^mark\d/.test(s.id) ? `Next class mark: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : /^fx\d/.test(s.id) ? `f × x: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "fx" ? `Σfx = ${s.inputs.join(" + ")} = ${s.value}` : s.id === "f" ? `Σf = ${s.inputs.join(" + ")} = ${s.value}` : `Mean = ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`),
     domain: [[0, 5], [0, 2], [0, 199]],
     keep: (p) => {
       const g = grouped(p);

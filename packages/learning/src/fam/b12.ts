@@ -1377,9 +1377,9 @@ export const B12: Def[] = [
       return {
         steps: [
           ...op(["y1-scaled", "c1-scaled", "y2-scaled", "c2-scaled"]),
-          st("scale", "multiply", LIN, [a2, a1], `${eq2(a1 * a2, b1 * a2, c1 * a2)} and ${eq2(a1 * a2, b2 * a1, c2 * a1)}`),
+          st("scale", "scale-equations", LIN, [a2, a1], `${eq2(a1 * a2, b1 * a2, c1 * a2)} and ${eq2(a1 * a2, b2 * a1, c2 * a1)}`),
           ...op(["y-coefficient", "right-side", "y-value"]),
-          st("eliminate", "subtract", SYS, [b1 * a2 - b2 * a1, c1 * a2 - c2 * a1], y),
+          st("eliminate", "eliminate", SYS, [b1 * a2 - b2 * a1, c1 * a2 - c2 * a1], y),
           ...op(["y-term", "x-term", "x-value"]),
           st("back", "substitute", LIN, [a1, b1, c1, y], x),
         ],
@@ -1448,7 +1448,7 @@ export const B12: Def[] = [
         steps: [
           st("model", "write", SYS, [a1, b1, a2, b2], `${eq2(a1, b1, a1 * x + b1 * y)} and ${eq2(a2, b2, a2 * x + b2 * y)}`),
           ...op(["y1-scaled", "c1-scaled", "y2-scaled", "c2-scaled", "y-coefficient", "right-side", "y-value"]),
-          st("eliminate", "subtract", SYS, [a2 * b1 - a1 * b2, a2 * (a1 * x + b1 * y) - a1 * (a2 * x + b2 * y)], y),
+          st("eliminate", "eliminate", SYS, [a2 * b1 - a1 * b2, a2 * (a1 * x + b1 * y) - a1 * (a2 * x + b2 * y)], y),
           ...op(["y-term", "x-term", "x-value"]),
           st("back", "substitute", LIN, [a1, b1, a1 * x + b1 * y, y], x),
         ],
@@ -1730,7 +1730,11 @@ export const B12: Def[] = [
     solve: ([kind, u, v]) => {
       const S = kind === 0 ? 2 * u : u;
       const P = kind === 0 ? u * u - v : v;
-      return { steps: [st("sum", "add", SURD, [kind, u, v], S), st("product", "multiply", kind === 0 ? IDN : ZER, [kind, u, v], P), st("form", "write", ZER, [S, P], pl([1, -S, P]))], answer: pl([1, -S, P]) };
+      // step-model@1: kind 0 (zeros u ± √v): sum 2 × u, product u² − v, each worked out; kind 1: sum and product are read off
+      const work = kind === 0
+        ? [st("sum", "multiply", SURD, [2, u], S), st("square", "power", IDN, [u, 2], u * u), st("product", "subtract", IDN, [u * u, v], P)]
+        : [st("sum", "read", ZER, [u], S), st("product", "read", ZER, [v], P)];
+      return { steps: [...work, st("form", "write", ZER, [S, P], pl([1, -S, P]))], answer: pl([1, -S, P]) };
     },
     // independent: kind 0: the answer must vanish at both zeros and equal (x − r₁)(x − r₂); kind 1: find its zeros
     // (real or complex) and add and multiply them
@@ -1764,7 +1768,7 @@ export const B12: Def[] = [
       const w: Record<string, string[]> = { "sum": ["A quadratic with x² first is x² − (sum of zeros)x + (product of zeros), so we need the sum."], "product": ["We also need the product of the zeros."], "form": ["Putting the sum and product into the pattern gives the quadratic."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "sum" ? `Sum of the zeros: ${N(Number(s.value))}` : s.id === "product" ? `Product of the zeros: ${N(Number(s.value))}` : `x² − (sum)x + (product) = ${s.value}`),
+    explain: (s) => (s.id === "sum" ? `Sum of the zeros: ${N(Number(s.value))}` : s.id === "square" ? `${N(Number(s.inputs[0]))}² = ${N(Number(s.value))}` : s.id === "product" ? `Product of the zeros: ${N(Number(s.value))}` : `x² − (sum)x + (product) = ${s.value}`),
     domain: [[0, 1], [-6, 6], [-12, 15]],
     difficulty: ([kind, u]) => (kind === 1 && u > 0 ? 1 : kind === 1 || u === 0 ? 2 : 3),
     teach: {

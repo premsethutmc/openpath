@@ -911,7 +911,7 @@ export const B05: Def[] = [
       const unit = ctx === 1 ? "cm" : "m";
       return `A rectangular ${thing} is ${b} ${unit} long and ${a} ${unit} wide. ${need ? round : cover}?`;
     },
-    solve: ([need, a, b]) => (need ? { steps: [{ id: "perimeter", op: "add", competency: PERIM, inputs: [a, b], value: 2 * (a + b) }], answer: 2 * (a + b) } : { steps: [{ id: "area", op: "multiply", competency: AREA, inputs: [a, b], value: a * b }], answer: a * b }),
+    solve: ([need, a, b]) => (need ? { steps: [{ id: "perimeter", op: "add", competency: PERIM, inputs: [a, b, a, b], value: 2 * (a + b) }], answer: 2 * (a + b) } : { steps: [{ id: "area", op: "multiply", competency: AREA, inputs: [a, b], value: a * b }], answer: a * b }),
     // independent: for covering, lay the unit squares row by row; for going round, walk the edge one unit at a time
     validate: ([need, a, b], v) => {
       let n = 0;
@@ -4976,7 +4976,8 @@ const DEC_MORE: Def[] = [
     },
     solve: ([kind, a, b]) => {
       const rs = euclid(a, b);
-      return { steps: [{ id: "first", op: "divide", competency: "MATH.number.long-division", inputs: [a, b], value: rs[0] }, { id: "steps", op: "count", competency: "MATH.number.euclid-algorithm", inputs: [a, b], value: rs.length }], answer: kind === 0 ? rs.length : rs[1] };
+      const first = { id: "first", op: "remainder", competency: "MATH.number.long-division", inputs: [a, b], value: rs[0] };
+      return { steps: kind === 0 ? [first, { id: "steps", op: "count", competency: "MATH.number.euclid-algorithm", inputs: [a, b], value: rs.length }] : [first, { id: "second", op: "remainder", competency: "MATH.number.euclid-algorithm", inputs: [b, rs[0]], value: rs[1] }], answer: kind === 0 ? rs.length : rs[1] };
     },
     // independent: subtract the smaller number from the larger again and again (each run of subtractions is one division)
     validate: ([kind, a, b], v) => {
@@ -5009,7 +5010,7 @@ const DEC_MORE: Def[] = [
     stepWhy: (s) => (s.id === "first"
         ? ["Any number that divides both numbers also divides the remainder. So the HCF of the two numbers is the HCF of the smaller one and the remainder."]
         : ["We keep dividing the last divisor by the last remainder, and the numbers shrink each time, until the remainder is 0."]),
-    explain: (s) => (s.id === "first" ? `${s.inputs[0]} ÷ ${s.inputs[1]} leaves remainder ${s.value}` : `Repeated division of ${s.inputs[0]} and ${s.inputs[1]} takes ${s.value} divisions`),
+    explain: (s) => (s.id === "first" || s.id === "second" ? `${s.inputs[0]} ÷ ${s.inputs[1]} leaves remainder ${s.value}` : `Repeated division of ${s.inputs[0]} and ${s.inputs[1]} takes ${s.value} divisions`),
     domain: [[0, 1], [20, 240], [8, 239]],
     cap: 300,
     // level@1 (grade7-teaching@1): a learner below Grade 7 is not asked this family's problems
@@ -5345,7 +5346,7 @@ const CORE_MORE: Def[] = [
       return b >= a || borrows(a, b) < 2 ? "A difference (larger first) that regroups at least twice." : null;
     },
     prompt: ([op, a, b]) => `${ind(a)} ${op ? "−" : "+"} ${ind(b)} = ?`,
-    solve: ([op, a, b]) => ({ steps: [{ id: op ? "subtract" : "add", op: op ? "subtract" : "add", competency: ADDSUB, inputs: [a, b, op ? borrows(a, b) : carries(a, b)], value: op ? a - b : a + b }], answer: op ? a - b : a + b }),
+    solve: ([op, a, b]) => ({ steps: [{ id: op ? "subtract" : "add", op: op ? "subtract" : "add", competency: ADDSUB, inputs: [a, b], value: op ? a - b : a + b }], answer: op ? a - b : a + b }),
     // independent: the inverse operation (add back for a difference, take away for a sum)
     validate: ([op, a, b], v) => isInt(v) && (op ? v + b === a : v - b === a),
     bugs: ([op, a, b]) =>
@@ -5363,7 +5364,7 @@ const CORE_MORE: Def[] = [
     stepWhy: (s) => (s.op === "add"
         ? ["We add column by column from the ones. When a column makes 10 or more, a ten is carried to the next place."]
         : ["We take away column by column from the ones. When a column has too few, we take one from the next place."]),
-    explain: (s) => `${ind(Number(s.inputs[0]))} ${s.op === "add" ? "+" : "−"} ${ind(Number(s.inputs[1]))}: column by column from the ones, ${s.op === "add" ? "carrying" : "regrouping"} ${s.inputs[2]} times: ${ind(Number(s.value))}`,
+    explain: (s) => `${ind(Number(s.inputs[0]))} ${s.op === "add" ? "+" : "−"} ${ind(Number(s.inputs[1]))}: column by column from the ones, ${s.op === "add" ? "carrying" : "regrouping"} ${(s.op === "add" ? carries : borrows)(Number(s.inputs[0]), Number(s.inputs[1]))} times: ${ind(Number(s.value))}`,
     domain: [[0, 1], [1000, 99999], [1000, 99999]],
     cap: 450,
     difficulty: ([op, a]) => (a < 10000 ? (op ? 2 : 1) : op ? 3 : 2),

@@ -57,9 +57,12 @@ const fword: Def = {
     return {
       steps: [
         st("operation", "choose", FADD, [op ? "take away" : "join"], op ? "subtract" : "add"),
-        st("common", "multiply", EQF, [b, d], l),
-        st("rename", "multiply", EQF, [x, y], [x, y]),
-        st("combine", op ? "subtract" : "add", FADD, [x, y, l], r / l),
+        // step-model@1: the common bottom, each top renamed, the tops combined, the result over the common bottom
+        st("common", "lcm", EQF, [b, d], l),
+        st("rename-1", "multiply", EQF, [a, l / b], x),
+        st("rename-2", "multiply", EQF, [c, l / d], y),
+        st("combine", op ? "subtract" : "add", FADD, [x, y], r),
+        st("total", "divide", FADD, [r, l], r / l),
       ],
       answer: r / l,
     };
@@ -98,9 +101,11 @@ const fword: Def = {
       ? s.value === "add" ? "The story puts two amounts together, so add" : "The story takes one amount away from another, so subtract"
       : s.id === "common"
         ? `A common denominator of ${s.inputs[0]} and ${s.inputs[1]}: ${s.value}`
-        : s.id === "rename"
-          ? `Write both with that denominator: ${(s.value as number[])[0]} and ${(s.value as number[])[1]} of those pieces`
-          : `${s.inputs[0]} ${s.op === "add" ? "+" : "−"} ${s.inputs[1]} = ${s.op === "add" ? (s.inputs[0] as number) + (s.inputs[1] as number) : (s.inputs[0] as number) - (s.inputs[1] as number)} pieces of ${s.inputs[2]}: ${frac(Math.round((s.value as number) * (s.inputs[2] as number)), s.inputs[2] as number)}`,
+        : s.id.startsWith("rename")
+          ? `Rename the top: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value} of the new pieces`
+          : s.id === "combine"
+          ? `${s.inputs[0]} ${s.op === "add" ? "+" : "−"} ${s.inputs[1]} = ${s.value} pieces`
+          : `${s.inputs[0]} pieces of size 1/${s.inputs[1]}: ${frac(Number(s.inputs[0]), Number(s.inputs[1]))}`,
   domain: [[1, 9], [2, 10], [1, 9], [2, 10], [0, 3], [0, 1]],
   keep: ([a, b, c, d]) => a < b && c < d && b !== d && b <= 8 && d <= 8 && gcd(a, b) === 1 && gcd(c, d) === 1,
   cap: 400,

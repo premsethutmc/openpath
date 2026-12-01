@@ -24,6 +24,7 @@ import { DOMAIN_FAMILIES } from "./fam";
 import { divide } from "./worked-out";
 
 import type { InstanceTeaching } from "./family-kit";
+import { stepModel } from "./step-model";
 import { pictured, EXP, MT, SUP, SUPREAD, addForMul, coef, factId, factSlip, fmt, gcd, int, mul, near, neg, neighbours, norm, pairs, par, powerOf, powerSlip, show, signed, simpson, sup, unsup, xp, type Bug, type Def, type Problem, type Step, type Value } from "./family-kit";
 import { twoStepTeaching } from "./fam/linear-teaching";
 export { show, neighbours, factId, type Bug, type Problem, type Step, type Value, type Def } from "./family-kit";
@@ -386,7 +387,7 @@ const F: Def[] = [
     },
     reject: ([a, n]) => (a < 2 || a > 12 || n < 2 || n > 5 || powerOf(a, n) > 100000 ? "Only powers aⁿ with 2 ≤ a ≤ 12, 2 ≤ n ≤ 5 (up to 100 000) are supported." : null),
     prompt: ([a, n]) => `${a}${String(n).replace(/./g, (c) => SUP[c])} = ?`,
-    solve: ([a, n]) => ({ steps: [{ id: "power", op: "multiply", competency: EXP, inputs: [a, n], value: powerOf(a, n) }], answer: powerOf(a, n) }),
+    solve: ([a, n]) => ({ steps: [{ id: "power", op: "power", competency: EXP, inputs: [a, n], value: powerOf(a, n) }], answer: powerOf(a, n) }),
     validate: ([a, n], v) => v === Number(BigInt(a) ** BigInt(n)),
     bugs: ([a, n]) => [
       powerSlip(a, n, a * n, "conceptual"),
@@ -837,8 +838,14 @@ const F: Def[] = [
     reject: ([a, b, c, d]) => (b < 2 || d < 2 || b > 10 || d > 10 || b === d || a < 1 || c < 1 || a >= b || c >= d ? "Only proper fractions with different denominators up to 10 are supported." : null),
     prompt: ([a, b, c, d]) => `${a}/${b} + ${c}/${d} = ? (A fraction is fine.)`,
     solve: ([a, b, c, d]) => {
-      const l = (b * d) / gcd(b, d);
-      return { steps: [{ id: "common", op: "multiply", competency: "MATH.number.equivalent-fractions", inputs: [b, d], value: l }, { id: "rename", op: "multiply", competency: "MATH.number.equivalent-fractions", inputs: [a * (l / b), c * (l / d)], value: [a * (l / b), c * (l / d)] }, { id: "add", op: "add", competency: "MATH.number.fraction-add", inputs: [a * (l / b), c * (l / d), l], value: a / b + c / d }], answer: a / b + c / d };
+      const l = (b * d) / gcd(b, d), EQ = "MATH.number.equivalent-fractions";
+      // step-model@1: the common bottom, each top renamed, the tops added, the sum over the common bottom
+      const r = stepModel("MATH.number.fraction-add");
+      r.named("common", "lcm", [b, d], l, { competency: EQ });
+      const ta = r.op("rename-1", "multiply", [a, l / b], { competency: EQ }), tc = r.op("rename-2", "multiply", [c, l / d], { competency: EQ });
+      const top = r.add("add", ta, tc);
+      const sum = r.divide("total", top, l);
+      return { steps: r.steps, answer: sum.value };
     },
     // counting pieces: find a piece size both denominators share by trying multiples, then count pieces
     validate: ([a, b, c, d], v) => {
@@ -859,10 +866,12 @@ const F: Def[] = [
     variants: (p) => pairs(p, [[1, 3], [2, 6], [1, 3], [2, 6]], ([a, b, c, d]) => a < b && c < d && b < d).slice(0, 80),
     stepWhy: (s) => (s.id === "common"
         ? ["Fractions can only be added when the pieces are the same size, so we first find a bottom number both can share."]
-        : s.id === "rename"
+        : s.id.startsWith("rename")
           ? ["Multiplying the top and bottom by the same number keeps each fraction's value, so we rewrite both with the new bottom."]
-          : ["Now the pieces are the same size, so we add how many pieces there are and keep the bottom."]),
-    explain: (s) => (s.id === "common" ? `A common denominator of ${s.inputs[0]} and ${s.inputs[1]}: ${show(s.value)}` : s.id === "rename" ? `Rename both: ${(s.value as number[])[0]} and ${(s.value as number[])[1]} of those pieces` : `${s.inputs[0]} + ${s.inputs[1]} = ${(s.inputs[0] as number) + (s.inputs[1] as number)} pieces of ${s.inputs[2]}: ${show(s.value)}`),
+          : s.id === "add"
+            ? ["Now the pieces are the same size, so we add how many pieces there are."]
+            : ["The bottom stays the same: it says what size the pieces are."]),
+    explain: (s) => (s.id === "common" ? `A common denominator of ${s.inputs[0]} and ${s.inputs[1]}: ${show(s.value)}` : s.id.startsWith("rename") ? `Rename the top: ${s.inputs[0]} × ${s.inputs[1]} = ${show(s.value)} of the new pieces` : s.id === "add" ? `${s.inputs[0]} + ${s.inputs[1]} = ${show(s.value)} pieces` : `${s.inputs[0]} pieces of size 1/${s.inputs[1]}: ${s.inputs[0]}/${s.inputs[1]} = ${show(s.value)}`),
     domain: [[1, 9], [2, 10], [1, 9], [2, 10]],
     keep: ([a, b, c, d]) => a < b && c < d && b < d,
     difficulty: ([, b, , d]) => (d % b === 0 ? 1 : gcd(b, d) > 1 ? 2 : 3),
@@ -882,7 +891,11 @@ const F: Def[] = [
     solve: ([p, n]) => {
       // through 10% (or 5%), which is a whole number here
       const [part, per] = p % 10 === 0 ? [10, n / 10] : [5, n / 20];
-      return { steps: [{ id: "one", op: "divide", competency: "MATH.number.percentage", inputs: [n, part], value: per }, { id: "scale", op: "multiply", competency: "MATH.number.percentage", inputs: [p / part, per, p], value: (p * n) / 100 }], answer: (p * n) / 100 };
+      // step-model@1: n ÷ 10 (or ÷ 20) is 10% (or 5%); p% is p/part lots of it
+      const r = stepModel("MATH.number.percentage");
+      const one = r.divide("one", n, 100 / part);
+      const all = r.op("scale", "multiply", [p / part, one], { justification: { rule: "scaling", factor: p / part, what: `${p}%` } });
+      return { steps: r.steps, answer: all.value };
     },
     // counting: share n into 100 equal parts by repeated subtraction of whole hundredths… done on 100·n so it stays
     // whole: p of the 100 parts of n is the number that, added up 100 times, gives p × n
@@ -903,7 +916,7 @@ const F: Def[] = [
     stepWhy: (s) => (s.id === "one"
         ? ["Percent means out of 100. We first find an easy part, like 1%, 5% or 10%, by dividing."]
         : ["The percent asked for is a number of those easy parts, so we multiply."]),
-    explain: (s) => (s.id === "one" ? `${s.inputs[1]}% of ${s.inputs[0]} is ${s.inputs[0]} ÷ ${100 / (s.inputs[1] as number)} = ${show(s.value)}` : `${s.inputs[2]}% is ${s.inputs[0]} ${s.inputs[0] === 1 ? "lot" : "lots"} of that: ${s.inputs[0]} × ${show(s.inputs[1] as number)} = ${show(s.value)}`),
+    explain: (s) => (s.id === "one" ? `${100 / (s.inputs[1] as number)}% of ${s.inputs[0]} is ${s.inputs[0]} ÷ ${s.inputs[1]} = ${show(s.value)}` : `${s.justification?.rule === "scaling" ? s.justification.what : "The percent"} is ${s.inputs[0]} ${s.inputs[0] === 1 ? "lot" : "lots"} of that: ${s.inputs[0]} × ${show(s.inputs[1] as number)} = ${show(s.value)}`),
     domain: [[5, 95], [20, 400]],
     keep: ([p, n]) => p % 5 === 0 && n % 20 === 0,
     difficulty: ([p]) => ([10, 25, 50].includes(p) ? 1 : p % 10 === 0 ? 2 : 3),
@@ -1218,9 +1231,10 @@ const F: Def[] = [
       const steps: Step[] = [];
       let [x, y] = [b, a];
       while (y) {
-        steps.push({ id: `div${steps.length}`, op: "divide", competency: "MATH.number.euclid-algorithm", inputs: [x, y], value: x % y });
+        steps.push({ id: `div${steps.length}`, op: "remainder", competency: "MATH.number.euclid-algorithm", inputs: [x, y], value: x % y });
         [x, y] = [y, x % y];
       }
+      steps.push({ id: "hcf", op: "read", competency: "MATH.number.euclid-algorithm", inputs: [x], value: x });
       return { steps, answer: x };
     },
     // the largest number that divides both, by trying every candidate
@@ -1240,7 +1254,7 @@ const F: Def[] = [
     },
     variants: (p) => pairs(p, [[12, 40], [14, 60]], ([a, b]) => a < b && gcd(a, b) >= 2 && gcd(a, b) !== a).slice(0, 80),
     stepWhy: () => ["Any number that divides both numbers also divides the remainder. So the HCF does not change when we replace the bigger number by the remainder, and we repeat until the remainder is 0."],
-    explain: (s) => `${s.inputs[0]} = ${Math.floor((s.inputs[0] as number) / (s.inputs[1] as number))} × ${s.inputs[1]} + ${show(s.value)}${s.value === 0 ? `: the remainder is 0, so the HCF is ${s.inputs[1]}` : ""}`,
+    explain: (s) => (s.id === "hcf" ? `The last number divided by, ${show(s.value)}, is the HCF` : `${s.inputs[0]} = ${Math.floor((s.inputs[0] as number) / (s.inputs[1] as number))} × ${s.inputs[1]} + ${show(s.value)}${s.value === 0 ? `: the remainder is 0, so the HCF is ${s.inputs[1]}` : ""}`),
     domain: [[12, 98], [13, 99]],
     keep: ([a, b]) => a < b,
     // level@1 (grade7-teaching@1): a learner below Grade 7 is not asked this family's problems

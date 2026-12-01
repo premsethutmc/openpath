@@ -1136,7 +1136,11 @@ const asdist3: Def = {
   solve: (p) => {
     const d = [p[3] - p[0], p[4] - p[1], p[5] - p[2]];
     const N = dot(d, d);
-    return { steps: [S("differences", "subtract", SPC, d, P3(d)), S("squares", "add", SPC, d, N), S("root", "evaluate", "MATH.number.radicals", [N], sq(R_(1), N))], answer: sq(R_(1), N) };
+    // step-model@1: each difference, each square, their sum, then the root
+    const ax = ["x", "y", "z"];
+    const diffs = d.map((x, i) => S(`d${ax[i]}`, "subtract", SPC, [p[i + 3], p[i]], x));
+    const squares = d.map((x, i) => S(`d${ax[i]}2`, "power", SPC, [x, 2], x * x));
+    return { steps: [...diffs, ...squares, S("squares", "add", SPC, d.map((x) => x * x), N), S("root", "evaluate", "MATH.number.radicals", [N], sq(R_(1), N))], answer: sq(R_(1), N) };
   },
   // independent: |PQ|² = |P|² + |Q|² − 2 P·Q (the cosine rule with the origin), compared with the answer squared
   validate: (p, v) => {
@@ -1167,7 +1171,7 @@ const asdist3: Def = {
       "squares": ["Square each difference and add, as Pythagoras' theorem does in three dimensions."],
       "root": ["The distance is the square root of that sum."],
     }),
-  explain: (s) => (s.id === "differences" ? `Differences of the coordinates: ${s.value}` : s.id === "squares" ? `Sum of their squares: ${(s.inputs as number[]).map((x) => (x < 0 ? `(${mi(x)})²` : `${x}²`)).join(" + ")} = ${s.value}` : `Distance = √${s.inputs[0]} = ${s.value}`),
+  explain: (s) => (/^d[xyz]$/.test(s.id) ? `${s.id.slice(1)}: ${mi(Number(s.inputs[0]))} − ${Number(s.inputs[1]) < 0 ? `(${mi(Number(s.inputs[1]))})` : s.inputs[1]} = ${mi(Number(s.value))}` : /^d[xyz]2$/.test(s.id) ? `${Number(s.inputs[0]) < 0 ? `(${mi(Number(s.inputs[0]))})` : s.inputs[0]}² = ${s.value}` : s.id === "squares" ? `Sum of their squares: ${s.inputs.join(" + ")} = ${s.value}` : `Distance = √${s.inputs[0]} = ${s.value}`),
   domain: Array(6).fill([-5, 5]) as [number, number][],
   cap: 400,
   difficulty: (p) => {

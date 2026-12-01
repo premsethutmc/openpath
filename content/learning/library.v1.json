@@ -12386,7 +12386,8 @@
      ],
      "math": [
       "Start at 25 and take away 6 again and again, as long as you can. How many times can you take away 6?",
-      "25 − 6 − 6 − … : 6 is taken away 4 times and 1 is left",
+      "6 taken away 4 times is 6 × 4 = 24",
+      "25 − 24 = 1 is left",
       "So 25 ÷ 6 = 4 remainder 1"
      ],
      "widget": {
@@ -12615,7 +12616,8 @@
       "Use long division to work out 4201 ÷ 5. What is the quotient?",
       "4201 ÷ 5: the quotient is 840",
       "5 × 840 = 4200",
-      "4201 − 4200 = 1 is the remainder"
+      "4201 − 4200 = 1 is the remainder",
+      "The quotient is 840"
      ]
     },
     {
@@ -12974,8 +12976,10 @@
      "math": [
       "5/6 + 7/8 = ?",
       "A common denominator of 6 and 8: 24",
-      "Rename both: 20 and 21 of those pieces",
-      "20 + 21 = 41 pieces of 24: 41/24"
+      "Rename the top: 5 × 4 = 20 of the new pieces",
+      "Rename the top: 7 × 3 = 21 of the new pieces",
+      "20 + 21 = 41 pieces",
+      "41 pieces of size 1/24: 41/24 = 41/24"
      ],
      "widget": {
       "type": "strips",
@@ -13001,8 +13005,14 @@
      "math": [
       "2 7/10 + 4 1/6 = ? Write the answer in its simplest form, as a mixed number if it is more than 1.",
       "A common denominator of 10 and 6: 30",
-      "As improper fractions over 30: 81/30 and 125/30",
-      "81 + 125 = 206 pieces of size 1/30",
+      "The whole number in pieces: 2 × 10 = 20",
+      "As an improper fraction, the top is 20 + 7 = 27",
+      "Over the common bottom: 27 × 3 = 81 pieces",
+      "The whole number in pieces: 4 × 6 = 24",
+      "As an improper fraction, the top is 24 + 1 = 25",
+      "Over the common bottom: 25 × 5 = 125 pieces",
+      "81 + 125 = 206 pieces",
+      "206 pieces of size 1/30",
       "In simplest form: 6 13/15"
      ]
     },
@@ -13016,8 +13026,10 @@
       "Priya walks 2/5 km to the market and then 5/6 km to the temple. How many kilometres does Priya walk in all?",
       "The story puts two amounts together, so add",
       "A common denominator of 5 and 6: 30",
-      "Write both with that denominator: 12 and 25 of those pieces",
-      "12 + 25 = 37 pieces of 30: 37/30"
+      "Rename the top: 2 × 6 = 12 of the new pieces",
+      "Rename the top: 5 × 5 = 25 of the new pieces",
+      "12 + 25 = 37 pieces",
+      "37 pieces of size 1/30: 37/30"
      ],
      "widget": {
       "type": "strips",
@@ -13052,8 +13064,10 @@
        "math": [
         "3/6 + 1/7 = ?",
         "A common denominator of 6 and 7: 42",
-        "Rename both: 21 and 6 of those pieces",
-        "21 + 6 = 27 pieces of 42: 9/14"
+        "Rename the top: 3 × 7 = 21 of the new pieces",
+        "Rename the top: 1 × 6 = 6 of the new pieces",
+        "21 + 6 = 27 pieces",
+        "27 pieces of size 1/42: 27/42 = 9/14"
        ],
        "widget": {
         "type": "strips",
@@ -13233,7 +13247,8 @@
      ],
      "math": [
       "Increase ₹300 by 45%. What is the new amount, in rupees?",
-      "45% of 300 = 135",
+      "45 × 300 = 13500",
+      "13500 ÷ 100 = 135, the percent of the amount",
       "300 + 135 = 435"
      ],
      "role": "worked-example",
@@ -14876,7 +14891,8 @@
      "math": [
       "What is the highest common factor (HCF) of 30 and 33?",
       "33 = 1 × 30 + 3",
-      "30 = 10 × 3 + 0: the remainder is 0, so the HCF is 3"
+      "30 = 10 × 3 + 0: the remainder is 0, so the HCF is 3",
+      "The last number divided by, 3, is the HCF"
      ],
      "tip": "The lowest common multiple was found; the HCF is the largest number that divides both.",
      "role": "concept",
@@ -14892,7 +14908,7 @@
      "math": [
       "Find the HCF of 28 and 19 by repeated division: divide 28 by 19, then divide 19 by the remainder, and keep dividing the last divisor by the last remainder until the remainder is 0. What is the remainder in the second division?",
       "28 ÷ 19 leaves remainder 9",
-      "Repeated division of 28 and 19 takes 3 divisions"
+      "19 ÷ 9 leaves remainder 1"
      ],
      "role": "worked-example",
      "instance": "gen:aeeuc:1,28,19"
@@ -14964,7 +14980,8 @@
         "96 = 1 × 54 + 42",
         "54 = 1 × 42 + 12",
         "42 = 3 × 12 + 6",
-        "12 = 2 × 6 + 0: the remainder is 0, so the HCF is 6"
+        "12 = 2 × 6 + 0: the remainder is 0, so the HCF is 6",
+        "The last number divided by, 6, is the HCF"
        ],
        "role": "worked-example",
        "instance": "gen:hcf:54,96",
@@ -27932,9 +27949,10 @@
      ],
      "math": [
       "570 + 28 = ?",
-      "Ones: 0 + 8: write 8",
-      "Tens: 7 + 2: write 9",
-      "Hundreds: 5 + 0: write 5"
+      "Ones: 0 + 8 = 8",
+      "Tens: 7 + 2 = 9",
+      "Hundreds: 5 + 0 = 5",
+      "Put the place values together: 500 + 90 + 8 = 598"
      ],
      "widget": {
       "type": "table",
@@ -28045,8 +28063,12 @@
        ],
        "math": [
         "502 − 303 = ?",
-        "Ones: take 1 ten to make 12 ones; 12 − 3 = 9",
-        "Tens: take 1 hundred to make 9 tens; 9 − 0 = 9",
+        "Ones: take 1 ten, so 2 ones become 12 ones",
+        "Ones: 12 − 3 = 9",
+        "Tens: take 1 hundred, so 0 tens become 10 tens",
+        "Tens: 1 ten was given to the ones, so 10 − 1 = 9",
+        "Tens: 9 − 0 = 9",
+        "Hundreds: 1 hundred was given to the tens, so 5 − 1 = 4",
         "Hundreds: 4 − 3 = 1",
         "Put the place values together: 100 + 90 + 9 = 199."
        ],
@@ -28078,7 +28100,9 @@
        "math": [
         "706 − 640 = ?",
         "Ones: 6 − 0 = 6",
-        "Tens: take 1 hundred to make 10 tens; 10 − 4 = 6",
+        "Tens: take 1 hundred, so 0 tens become 10 tens",
+        "Tens: 10 − 4 = 6",
+        "Hundreds: 1 hundred was given to the tens, so 7 − 1 = 6",
         "Hundreds: 6 − 6 = 0",
         "Put the place values together: 0 + 60 + 6 = 66."
        ],
@@ -35934,7 +35958,8 @@
       "The rectangle in the picture is 10 cm long and 2 cm wide (each square is 1 cm by 1 cm). Another rectangle has the same area, and one of its sides is 1 cm. What is the perimeter of the other rectangle, in cm?",
       "Area of the first rectangle: 10 × 2 = 20 square cm",
       "The other side: 20 ÷ 1 = 20 cm",
-      "Perimeter: 2 × (1 + 20) = 42 cm"
+      "Half the perimeter, one length and one width: 1 + 20 = 21 cm",
+      "Perimeter: 2 × 21 = 42 cm"
      ],
      "widget": {
       "type": "grid",
@@ -35965,9 +35990,10 @@
        ],
        "math": [
         "The rectangle in the picture is 9 cm long and 3 cm wide (each square is 1 cm by 1 cm). Another rectangle has the same perimeter, and one of its sides is 1 cm. What is the area of the other rectangle, in square cm?",
-        "Perimeter: 2 × (9 + 3) = 24 cm",
+        "Half the perimeter, one length and one width: 9 + 3 = 12 cm",
+        "Perimeter: 2 × 12 = 24 cm",
         "The other side: 12 − 1 = 11 cm",
-        "Area of the first rectangle: 1 × 11 = 11 square cm"
+        "Area: 1 × 11 = 11 square cm"
        ],
        "widget": {
         "type": "grid",
@@ -35997,7 +36023,8 @@
         "The rectangle in the picture is 11 cm long and 8 cm wide (each square is 1 cm by 1 cm). Another rectangle has the same area, and one of its sides is 22 cm. What is the perimeter of the other rectangle, in cm?",
         "Area of the first rectangle: 11 × 8 = 88 square cm",
         "The other side: 88 ÷ 22 = 4 cm",
-        "Perimeter: 2 × (22 + 4) = 52 cm"
+        "Half the perimeter, one length and one width: 22 + 4 = 26 cm",
+        "Perimeter: 2 × 26 = 52 cm"
        ],
        "widget": {
         "type": "grid",
@@ -55253,7 +55280,8 @@
      ],
      "math": [
       "Find the least non-negative integer r such that 174 ≡ r (mod 7).",
-      "The largest multiple of 7 not above 174 is 7 × 24 = 168",
+      "The largest multiple of 7 not above 174 is 7 × 24",
+      "7 × 24 = 168",
       "The multiple of the modulus: 24 × 7 = 168",
       "174 − (168) = 6, which is between 0 and the modulus"
      ],
@@ -55291,7 +55319,8 @@
      "math": [
       "Today is Thursday. Which day of the week will it be 152 days from today?",
       "152 = 7 × 21 + 5: the whole weeks change nothing",
-      "Count 5 days on from Thursday: Tuesday"
+      "Count 5 days on from Thursday: day 9",
+      "9 is past the end of the week: 9 − 7 = 2, which is Tuesday"
      ]
     }
    ],
@@ -55314,7 +55343,8 @@
        ],
        "math": [
         "Find the least non-negative integer r such that 213 ≡ r (mod 4).",
-        "The largest multiple of 4 not above 213 is 4 × 53 = 212",
+        "The largest multiple of 4 not above 213 is 4 × 53",
+        "4 × 53 = 212",
         "The multiple of the modulus: 53 × 4 = 212",
         "213 − (212) = 1, which is between 0 and the modulus"
        ],
@@ -55348,7 +55378,8 @@
        ],
        "math": [
         "Find the least non-negative integer r such that 73 ≡ r (mod 9).",
-        "The largest multiple of 9 not above 73 is 9 × 8 = 72",
+        "The largest multiple of 9 not above 73 is 9 × 8",
+        "9 × 8 = 72",
         "The multiple of the modulus: 8 × 9 = 72",
         "73 − (72) = 1, which is between 0 and the modulus"
        ],
@@ -55373,7 +55404,8 @@
        ],
        "math": [
         "Find the least non-negative integer r such that 139 ≡ r (mod 3).",
-        "The largest multiple of 3 not above 139 is 3 × 46 = 138",
+        "The largest multiple of 3 not above 139 is 3 × 46",
+        "3 × 46 = 138",
         "The multiple of the modulus: 46 × 3 = 138",
         "139 − (138) = 1, which is between 0 and the modulus"
        ],
@@ -56532,7 +56564,8 @@
      "math": [
       "The bar chart shows how the 52 children of Class 9C come to school. In a 100% stacked bar chart of this data, what percentage of the bar is the part for children who cycle? Give the number without the % sign.",
       "Whole class: 3 + 36 + 13 = 52",
-      "13/52 × 100 = 25%"
+      "13 out of the whole, as a number out of 100: 13 × 100 = 1300",
+      "1300 ÷ 52 = 25%"
      ]
     }
    ],
@@ -56944,9 +56977,19 @@
      ],
      "math": [
       "Find the mean of the grouped frequency distribution in the table.",
-      "Class mark = (lower + upper) ÷ 2, e.g. (0 + 10) ÷ 2 = 5",
-      "Σfx = 980",
-      "Σf = 50",
+      "Ends of the first class: 0 + 10 = 10",
+      "Class mark = 10 ÷ 2 = 5",
+      "Next class mark: 5 + 10 = 15",
+      "Next class mark: 15 + 10 = 25",
+      "Next class mark: 25 + 10 = 35",
+      "Next class mark: 35 + 10 = 45",
+      "f × x: 13 × 5 = 65",
+      "f × x: 20 × 15 = 300",
+      "f × x: 2 × 25 = 50",
+      "f × x: 11 × 35 = 385",
+      "f × x: 4 × 45 = 180",
+      "Σfx = 65 + 300 + 50 + 385 + 180 = 980",
+      "Σf = 13 + 20 + 2 + 11 + 4 = 50",
       "Mean = 980 ÷ 50 = 19.6"
      ],
      "tip": "The class marks were averaged without their frequencies; each class mark counts as many times as its frequency.",
@@ -57059,9 +57102,19 @@
        ],
        "math": [
         "Find the mean of the grouped frequency distribution in the table.",
-        "Class mark = (lower + upper) ÷ 2, e.g. (0 + 5) ÷ 2 = 2.5",
-        "Σfx = 755",
-        "Σf = 50",
+        "Ends of the first class: 0 + 5 = 5",
+        "Class mark = 5 ÷ 2 = 2.5",
+        "Next class mark: 2.5 + 5 = 7.5",
+        "Next class mark: 7.5 + 5 = 12.5",
+        "Next class mark: 12.5 + 5 = 17.5",
+        "Next class mark: 17.5 + 5 = 22.5",
+        "f × x: 6 × 2.5 = 15",
+        "f × x: 8 × 7.5 = 60",
+        "f × x: 5 × 12.5 = 62.5",
+        "f × x: 16 × 17.5 = 280",
+        "f × x: 15 × 22.5 = 337.5",
+        "Σfx = 15 + 60 + 62.5 + 280 + 337.5 = 755",
+        "Σf = 6 + 8 + 5 + 16 + 15 = 50",
         "Mean = 755 ÷ 50 = 15.1"
        ],
        "role": "worked-example",
@@ -57085,9 +57138,19 @@
        ],
        "math": [
         "Find the mean of the grouped frequency distribution in the table.",
-        "Class mark = (lower + upper) ÷ 2, e.g. (20 + 40) ÷ 2 = 30",
-        "Σfx = 4690",
-        "Σf = 67",
+        "Ends of the first class: 20 + 40 = 60",
+        "Class mark = 60 ÷ 2 = 30",
+        "Next class mark: 30 + 20 = 50",
+        "Next class mark: 50 + 20 = 70",
+        "Next class mark: 70 + 20 = 90",
+        "Next class mark: 90 + 20 = 110",
+        "f × x: 14 × 30 = 420",
+        "f × x: 7 × 50 = 350",
+        "f × x: 19 × 70 = 1330",
+        "f × x: 19 × 90 = 1710",
+        "f × x: 8 × 110 = 880",
+        "Σfx = 420 + 350 + 1330 + 1710 + 880 = 4690",
+        "Σf = 14 + 7 + 19 + 19 + 8 = 67",
         "Mean = 4690 ÷ 67 = 70"
        ],
        "role": "strategy",
@@ -57111,9 +57174,19 @@
        ],
        "math": [
         "Find the mean of the grouped frequency distribution in the table.",
-        "Class mark = (lower + upper) ÷ 2, e.g. (0 + 10) ÷ 2 = 5",
-        "Σfx = 1020",
-        "Σf = 48",
+        "Ends of the first class: 0 + 10 = 10",
+        "Class mark = 10 ÷ 2 = 5",
+        "Next class mark: 5 + 10 = 15",
+        "Next class mark: 15 + 10 = 25",
+        "Next class mark: 25 + 10 = 35",
+        "Next class mark: 35 + 10 = 45",
+        "f × x: 15 × 5 = 75",
+        "f × x: 9 × 15 = 135",
+        "f × x: 6 × 25 = 150",
+        "f × x: 15 × 35 = 525",
+        "f × x: 3 × 45 = 135",
+        "Σfx = 75 + 135 + 150 + 525 + 135 = 1020",
+        "Σf = 15 + 9 + 6 + 15 + 3 = 48",
         "Mean = 1020 ÷ 48 = 21.25"
        ],
        "role": "strategy",
@@ -60064,7 +60137,9 @@
       "The number −1 + 5i is a root of x² + px + q = 0, where p and q are real. Find (p, q).",
       "Real coefficients: the conjugate −1 − 5i is also a root",
       "Sum of roots = −2",
-      "Product of roots = a² + b² = 26",
+      "−1² = 1",
+      "5² = 25",
+      "Product of roots = a² + b² = 1 + 25 = 26",
       "(x² − (sum)x + product), so (p, q) = (2, 26)"
      ]
     }
@@ -68884,8 +68959,13 @@
      ],
      "math": [
       "Find the distance between the points P(4, −2, 0) and Q(1, −5, −3).",
-      "Differences of the coordinates: (−3, −3, −3)",
-      "Sum of their squares: (−3)² + (−3)² + (−3)² = 27",
+      "x: 1 − 4 = −3",
+      "y: −5 − (−2) = −3",
+      "z: −3 − 0 = −3",
+      "(−3)² = 9",
+      "(−3)² = 9",
+      "(−3)² = 9",
+      "Sum of their squares: 9 + 9 + 9 = 27",
       "Distance = √27 = 3√3"
      ],
      "tip": "The differences were added; in space the straight distance is √(Δx² + Δy² + Δz²).",
@@ -68972,8 +69052,13 @@
        ],
        "math": [
         "Find the distance between the points P(−3, 3, 5) and Q(−1, 1, −2).",
-        "Differences of the coordinates: (2, −2, −7)",
-        "Sum of their squares: 2² + (−2)² + (−7)² = 57",
+        "x: −1 − (−3) = 2",
+        "y: 1 − 3 = −2",
+        "z: −2 − 5 = −7",
+        "2² = 4",
+        "(−2)² = 4",
+        "(−7)² = 49",
+        "Sum of their squares: 4 + 4 + 49 = 57",
         "Distance = √57 = √57"
        ],
        "role": "worked-example",
@@ -68997,8 +69082,13 @@
        ],
        "math": [
         "Find the distance between the points P(−2, −3, −2) and Q(4, 4, 1).",
-        "Differences of the coordinates: (6, 7, 3)",
-        "Sum of their squares: 6² + 7² + 3² = 94",
+        "x: 4 − (−2) = 6",
+        "y: 4 − (−3) = 7",
+        "z: 1 − (−2) = 3",
+        "6² = 36",
+        "7² = 49",
+        "3² = 9",
+        "Sum of their squares: 36 + 49 + 9 = 94",
         "Distance = √94 = √94"
        ],
        "widget": {
@@ -71527,9 +71617,18 @@
      ],
      "math": [
       "The probability distribution of a random variable X is given in the table. Find the variance Var(X).",
+      "1 × 1/3 = 1/3",
+      "2 × 4/9 = 8/9",
+      "3 × 1/9 = 1/3",
+      "4 × 1/9 = 4/9",
       "E(X) = Σ x P(x) = 2",
+      "1² × 1/3 = 1/3",
+      "2² × 4/9 = 16/9",
+      "3² × 1/9 = 1",
+      "4² × 1/9 = 16/9",
       "E(X²) = Σ x² P(x) = 44/9",
-      "Var(X) = E(X²) − [E(X)]² = 44/9 − (2)² = 8/9"
+      "[E(X)]² = (2)² = 4",
+      "Var(X) = E(X²) − [E(X)]² = 44/9 − 4 = 8/9"
      ]
     },
     {
@@ -72170,7 +72269,8 @@
       "Find the variance of the distribution in the table (x is the value, f its frequency).",
       "x̄ = Σfx/N = 237/17 = 237/17",
       "Σfx²/N = 4157/17 = 4157/17",
-      "σ² = Σfx²/N − x̄² = 4157/17 − (237/17)² = 14500/289"
+      "x̄² = (237/17)² = 56169/289",
+      "σ² = Σfx²/N − x̄² = 4157/17 − 56169/289 = 14500/289"
      ],
      "tip": "The sum of squared deviations was divided by N − 1 = 16; for the variance of a distribution divide by N = 17.",
      "role": "concept",
@@ -72244,7 +72344,8 @@
         "Find the variance of the distribution in the table (x is the value, f its frequency).",
         "x̄ = Σfx/N = 174/14 = 87/7",
         "Σfx²/N = 2884/14 = 206",
-        "σ² = Σfx²/N − x̄² = 206 − (87/7)² = 2525/49"
+        "x̄² = (87/7)² = 7569/49",
+        "σ² = Σfx²/N − x̄² = 206 − 7569/49 = 2525/49"
        ],
        "role": "worked-example",
        "instance": "gen:atvar:1,5,1,5,2,1,5"
@@ -72269,7 +72370,8 @@
         "Find the variance of the distribution in the table (x is the value, f its frequency).",
         "x̄ = Σfx/N = 312/18 = 52/3",
         "Σfx²/N = 5664/18 = 944/3",
-        "σ² = Σfx²/N − x̄² = 944/3 − (52/3)² = 128/9"
+        "x̄² = (52/3)² = 2704/9",
+        "σ² = Σfx²/N − x̄² = 944/3 − 2704/9 = 128/9"
        ],
        "role": "strategy",
        "instance": "gen:atvar:10,3,1,4,4,4,5"
@@ -72608,8 +72710,14 @@
      ],
      "math": [
       "Points A and B have position vectors −6î − k̂ and 3î + 3ĵ + 4k̂. Find the magnitude |AB| of the vector AB. Give the exact value.",
+      "x: 3 − (−6) = 9",
+      "y: 3 − 0 = 3",
+      "z: 4 − (−1) = 5",
       "AB = OB − OA = (9, 3, 5)",
-      "x² + y² + z² = 115",
+      "9² = 81",
+      "3² = 9",
+      "5² = 25",
+      "x² + y² + z² = 81 + 9 + 25 = 115",
       "|AB| = √115 = √115"
      ]
     },

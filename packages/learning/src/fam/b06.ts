@@ -1979,10 +1979,10 @@ export const B06: Def[] = [
     solve: ([kind, l, w, c]) => {
       if (kind === 0) {
         const o = (l * w) / c;
-        return { steps: [st("area", "multiply", RAREA, [l, w], l * w), st("side", "divide", APR, [l * w, c], o), st("perimeter", "add", RPER, [c, o], 2 * (c + o))], answer: 2 * (c + o) };
+        return { steps: [st("area", "multiply", RAREA, [l, w], l * w), st("side", "divide", APR, [l * w, c], o), st("half", "add", RPER, [c, o], c + o), st("perimeter", "multiply", RPER, [2, c + o], 2 * (c + o))], answer: 2 * (c + o) };
       }
       const o = l + w - c;
-      return { steps: [st("perimeter", "add", RPER, [l, w], 2 * (l + w)), st("side", "subtract", APR, [l + w, c], o), st("area", "multiply", RAREA, [c, o], c * o)], answer: c * o };
+      return { steps: [st("half", "add", RPER, [l, w], l + w), st("perimeter", "multiply", RPER, [2, l + w], 2 * (l + w)), st("side", "subtract", APR, [l + w, c], o), st("new-area", "multiply", RAREA, [c, o], c * o)], answer: c * o };
     },
     // independent: search for the other side by trying lengths, then count squares or walk round the edges
     validate: ([kind, l, w, c], v) => {
@@ -2009,7 +2009,7 @@ export const B06: Def[] = [
             { id: "gave-perimeter", kind: "procedural", competency: APR, says: "The perimeter was given; the question asks for the area (the squares inside).", predict: 2 * (l + w) },
           ],
     variants: () => [],
-    stepWhy: (s) => (s.id === "area"
+    stepWhy: (s) => (s.id === "area" || s.id === "new-area"
         ? ["A rectangle holds rows of unit squares, so its area is length times breadth."]
         : s.id === "side"
           ? (s.op === "divide"
@@ -2019,8 +2019,10 @@ export const B06: Def[] = [
     explain: (s) =>
       s.id === "area"
         ? `Area of the first rectangle: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value} square cm`
-        : s.id === "perimeter" && s.inputs.length === 2 && Number(s.value) === 2 * (Number(s.inputs[0]) + Number(s.inputs[1]))
-          ? `Perimeter: 2 × (${s.inputs[0]} + ${s.inputs[1]}) = ${s.value} cm`
+        : s.id === "half"
+          ? `Half the perimeter, one length and one width: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value} cm`
+          : s.id === "perimeter"
+          ? `Perimeter: 2 × ${s.inputs[1]} = ${s.value} cm`
           : s.id === "side"
             ? `The other side: ${s.op === "divide" ? `${s.inputs[0]} ÷ ${s.inputs[1]}` : `${s.inputs[0]} − ${s.inputs[1]}`} = ${s.value} cm`
             : `Area: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value} square cm`,

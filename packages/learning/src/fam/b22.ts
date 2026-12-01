@@ -185,7 +185,8 @@ const P1: Def[] = [
         : `Start at ${d * q + r} and keep taking away ${d} until you cannot take away ${d} any more. What number is left at the end?`,
     solve: ([d, q, r, ask]) => {
       const n = d * q + r;
-      return { steps: [st("takes", "subtract", DR, [n, d, q], r), st("division", "divide", DR, [n, d, q, r], ask === 0 ? q : r)], answer: ask === 0 ? q : r };
+      // step-model@1: d taken away q times is d × q; what is left is n − d × q
+      return { steps: [st("taken", "multiply", DR, [d, q], d * q), st("takes", "subtract", DR, [n, d * q], r), st("division", "division-statement", DR, [n, d, q, r], ask === 0 ? q : r)], answer: ask === 0 ? q : r };
     },
     // independent: count up in steps of d from what is left back to the start
     validate: ([d, q, r, ask], v) => {
@@ -217,7 +218,7 @@ const P1: Def[] = [
         "takes": ["Dividing asks how many times one number fits into another. Taking it away again and again, and counting, answers exactly that."],
         "division": ["The count of take-aways is the answer to the division, and whatever is left over is the remainder."],
       }),
-    explain: (s) => (s.id === "takes" ? `${s.inputs[0]} − ${s.inputs[1]} − ${s.inputs[1]} − … : ${s.inputs[1]} is taken away ${s.inputs[2]} times and ${s.value} is left` : `So ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.inputs[2]}${s.inputs[3] ? ` remainder ${s.inputs[3]}` : ""}`),
+    explain: (s) => (s.id === "taken" ? `${s.inputs[0]} taken away ${s.inputs[1]} times is ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "takes" ? `${s.inputs[0]} − ${s.inputs[1]} = ${s.value} is left` : `So ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.inputs[2]}${s.inputs[3] ? ` remainder ${s.inputs[3]}` : ""}`),
     domain: D_RSUB,
     keep: K_RSUB,
     cap: 400,
@@ -597,7 +598,9 @@ const P1: Def[] = [
     solve: ([d, q, r, ask]) => {
       const n = d * q + r;
       if (ask === 2) return { steps: [st("dq", "multiply", LD, [d, q], d * q), st("plus", "add", ADD, [d * q, r], n)], answer: n };
-      return { steps: [st("long", "divide", LD, [n, d], q), st("back", "multiply", LD, [d, q], d * q), st("left", "subtract", DR, [n, d * q], r)], answer: ask === 0 ? q : r };
+      // step-model@1: the whole-number quotient, the check back (d × q), what is left; asked for the quotient, it is read last
+      const work = [st("long", "quotient", LD, [n, d], q), st("back", "multiply", LD, [d, q], d * q), st("left", "subtract", DR, [n, d * q], r)];
+      return { steps: ask === 0 ? [...work, st("answer", "read", LD, [q], q)] : work, answer: ask === 0 ? q : r };
     },
     // independent: repeated subtraction of the divisor, counting the subtractions
     validate: ([d, q, r, ask], v) => {
@@ -643,7 +646,7 @@ const P1: Def[] = [
         "dq": ["Division and multiplication undo each other. To check, or to find the number divided, multiply the divisor by the quotient."],
         "plus": ["Add the remainder back on, because it was left over from the division."],
       }),
-    explain: (s) => (s.id === "long" ? `${s.inputs[0]} ÷ ${s.inputs[1]}: the quotient is ${s.value}` : s.id === "back" || s.id === "dq" ? `${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "left" ? `${s.inputs[0]} − ${s.inputs[1]} = ${s.value} is the remainder` : `${s.inputs[0]} + ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "answer" ? `The quotient is ${s.value}` : s.id === "long" ? `${s.inputs[0]} ÷ ${s.inputs[1]}: the quotient is ${s.value}` : s.id === "back" || s.id === "dq" ? `${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "left" ? `${s.inputs[0]} − ${s.inputs[1]} = ${s.value} is the remainder` : `${s.inputs[0]} + ${s.inputs[1]} = ${s.value}`),
     domain: D_DIV,
     keep: K_DIV,
     cap: 500,
@@ -1075,7 +1078,13 @@ const P2: Def[] = [
       const n1 = (w1 * b + a) * (L / b);
       const n2 = (w2 * d + c) * (L / d);
       const n = op ? n1 - n2 : n1 + n2;
-      return { steps: [st("common", "multiply", EQF, [b, d], L), st("rename", "multiply", EQF, [n1, n2, L], [n1, n2]), st("combine", op ? "subtract" : "add", FA, [n1, n2, L, op], n / L), st("simplify", "simplify", EQF, [n, L], mixedStr(n, L))], answer: mixedStr(n, L) };
+      // step-model@1: each mixed number as an improper fraction (whole × bottom + top), renamed over the common bottom, the tops
+      // combined, the result over the common bottom, then simplified
+      const improper = (k: number, w: number, top: number, bot: number): Step[] => [
+        ...(w ? [st(`whole${k}`, "multiply", EQF, [w, bot], w * bot), st(`top${k}`, "add", EQF, [w * bot, top], w * bot + top)] : []),
+        st(`rename${k}`, "multiply", EQF, [w * bot + top, L / bot], (w * bot + top) * (L / bot)),
+      ];
+      return { steps: [st("common", "lcm", EQF, [b, d], L), ...improper(1, w1, a, b), ...improper(2, w2, c, d), st("combine", op ? "subtract" : "add", FA, [n1, n2], n), st("total", "divide", FA, [n, L], n / L), st("simplify", "simplify", EQF, [n, L], mixedStr(n, L))], answer: mixedStr(n, L) };
     },
     // independent: count pieces of a common size found by stepping through multiples, then check the form
     validate: ([w1, a, b, w2, c, d, op], v) => {
@@ -1125,10 +1134,16 @@ const P2: Def[] = [
     explain: (s) =>
       s.id === "common"
         ? `A common denominator of ${s.inputs[0]} and ${s.inputs[1]}: ${s.value}`
-        : s.id === "rename"
-          ? `As improper fractions over ${s.inputs[2]}: ${s.inputs[0]}/${s.inputs[2]} and ${s.inputs[1]}/${s.inputs[2]}`
+        : /^whole\d$/.test(s.id)
+          ? `The whole number in pieces: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`
+          : /^top\d$/.test(s.id)
+          ? `As an improper fraction, the top is ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}`
+          : /^rename\d$/.test(s.id)
+          ? `Over the common bottom: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value} pieces`
           : s.id === "combine"
-            ? `${s.inputs[0]} ${s.inputs[3] ? "−" : "+"} ${s.inputs[1]} = ${s.inputs[3] ? Number(s.inputs[0]) - Number(s.inputs[1]) : Number(s.inputs[0]) + Number(s.inputs[1])} pieces of size 1/${s.inputs[2]}`
+            ? `${s.inputs[0]} ${s.op === "subtract" ? "−" : "+"} ${s.inputs[1]} = ${s.value} pieces`
+            : s.id === "total"
+            ? `${s.inputs[0]} pieces of size 1/${s.inputs[1]}`
             : `In simplest form: ${s.value}`,
     domain: D_FAS,
     keep: K_FAS,
@@ -1873,7 +1888,7 @@ const P3: Def[] = [
       const part = (p * n) / 100;
       if (m === 0) return { steps: [st("fraction", "divide", PCT, [part, n], part / n), st("percent", "multiply", PCT, [part / n, 100], p)], answer: p };
       if (m <= 2) return { steps: [st("change", "subtract", SUB, m === 1 ? [n + part, n] : [n, n - part], part), st("fraction", "divide", PCT, [part, n], part / n), st("percent", "multiply", PCT, [part / n, 100], p)], answer: p };
-      return { steps: [st("part", "multiply", PCT, [p, n], part), st("new", m === 3 ? "add" : "subtract", ADD, [n, part], m === 3 ? n + part : n - part)], answer: m === 3 ? n + part : n - part };
+      return { steps: [st("times", "multiply", PCT, [p, n], p * n), st("part", "divide", PCT, [p * n, 100], part), st("new", m === 3 ? "add" : "subtract", ADD, [n, part], m === 3 ? n + part : n - part)], answer: m === 3 ? n + part : n - part };
     },
     // independent: the answer checked by repeated addition (answer × n against 100 × part, or 100 × answer against n × (100 ± p))
     validate: ([p, n, m], v) => {
@@ -1910,7 +1925,7 @@ const P3: Def[] = [
         "new|add": ["An increase is added to the original amount."],
         "new|subtract": ["A decrease is taken away from the original amount."],
       }),
-    explain: (s) => (s.id === "change" ? `The change: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "fraction" ? `As a fraction of the original: ${s.inputs[0]}/${s.inputs[1]}` : s.id === "percent" ? `Times 100: ${s.value}%` : s.id === "part" ? `${s.inputs[0]}% of ${s.inputs[1]} = ${s.value}` : `${s.inputs[0]} ${s.op === "add" ? "+" : "−"} ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "change" ? `The change: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "fraction" ? `As a fraction of the original: ${s.inputs[0]}/${s.inputs[1]}` : s.id === "percent" ? `Times 100: ${s.value}%` : s.id === "times" ? `${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "part" ? `${s.inputs[0]} ÷ 100 = ${s.value}, the percent of the amount` : `${s.inputs[0]} ${s.op === "add" ? "+" : "−"} ${s.inputs[1]} = ${s.value}`),
     domain: D_PCTOF,
     keep: K_PCTOF,
     cap: 450,
@@ -2282,7 +2297,8 @@ const P3: Def[] = [
       const s = xs.reduce((a, b) => a + b, 0);
       const d5 = -(d1 + d2 + d3 + d4);
       if (mode === 0) return { steps: [st("total", "multiply", AVG, [5, m], 5 * m), st("given", "add", ADD, xs, s), st("fifth", "subtract", SUB, [5 * m, s], 5 * m - s)], answer: 5 * m - s };
-      return { steps: [st("devs", "subtract", AVG, xs.map((x) => x - m), d1 + d2 + d3 + d4), st("balance", "evaluate", AVG, [d1 + d2 + d3 + d4], d5)], answer: d5 };
+      // step-model@1: each deviation is its own subtraction from the mean, then they are added
+      return { steps: [...xs.map((x, i) => st(`dev${i + 1}`, "subtract", AVG, [x, m], x - m)), st("devs", "add", AVG, xs.map((x) => x - m), d1 + d2 + d3 + d4), st("balance", "evaluate", AVG, [d1 + d2 + d3 + d4], d5)], answer: d5 };
     },
     // independent: put the fifth value in and level the five numbers out one unit at a time: they must all reach the mean
     validate: ([m, d1, d2, d3, d4, mode], v) => {
@@ -2323,7 +2339,7 @@ const P3: Def[] = [
         "devs": ["The distances above and below the mean always balance out to zero. Adding the known ones shows how much the missing one must balance."],
         "balance": ["The missing number's distance from the mean must cancel the others, which fixes it."],
       }),
-    explain: (s) => (s.id === "total" ? `The five numbers add up to 5 × ${s.inputs[1]} = ${s.value}` : s.id === "given" ? `The four given numbers add up to ${s.value}` : s.id === "fifth" ? `${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "devs" ? `Deviations of the four: ${(s.inputs as number[]).map((d) => (d < 0 ? `−${-d}` : `+${d}`)).join(", ")}; they add up to ${neg(Number(s.value))}` : `The fifth balances them: ${neg(Number(s.value))}`),
+    explain: (s) => (s.id === "total" ? `The five numbers add up to 5 × ${s.inputs[1]} = ${s.value}` : s.id === "given" ? `The four given numbers add up to ${s.value}` : s.id === "fifth" ? `${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : /^dev\d$/.test(s.id) ? `${s.inputs[0]} − ${s.inputs[1]} = ${neg(Number(s.value))}` : s.id === "devs" ? `Deviations of the four: ${(s.inputs as number[]).map((d) => (d < 0 ? `−${-d}` : `+${d}`)).join(", ")}; they add up to ${neg(Number(s.value))}` : `The fifth balances them: ${neg(Number(s.value))}`),
     domain: D_MISS,
     keep: K_MISS,
     cap: 420,
@@ -2369,7 +2385,7 @@ const P3: Def[] = [
       // arith-ops@1: the running totals one addition at a time
       // and the middle position worked out (halving written as × 0.5): (N + 1) ÷ 2 for an odd count, N ÷ 2 and the one after it for an even count
       const mid = N % 2 ? [op2("plus-one", "add", MED, N, 1, N + 1), op2("half", "multiply", MED, N + 1, 0.5, (N + 1) / 2)] : [op2("half", "multiply", MED, N, 0.5, N / 2), op2("next", "add", MED, N / 2, 1, N / 2 + 1)];
-      return { steps: [st("n", "add", ADD, f, N), ...f.slice(1).map((x, i) => op2(`running${i + 1}`, "add", ADD, cum[i], x, cum[i + 1])), st("cumulative", "add", MED, cum, cum[cum.length - 1]), ...mid, st("middle", "evaluate", MED, N % 2 ? [(N + 1) / 2] : [N / 2, N / 2 + 1], fmedAns(p))], answer: fmedAns(p) };
+      return { steps: [st("n", "add", ADD, f, N), ...f.slice(1).map((x, i) => op2(`running${i + 1}`, "add", ADD, cum[i], x, cum[i + 1])), st("cumulative", "list", MED, cum, cum[cum.length - 1]), ...mid, st("middle", "evaluate", MED, N % 2 ? [(N + 1) / 2] : [N / 2, N / 2 + 1], fmedAns(p))], answer: fmedAns(p) };
     },
     // independent: write the list out in full and take its middle entry
     validate: (p, v) => {
