@@ -1567,9 +1567,8 @@
         "2x dx = du, so the integral is ∫ u¹ du = u² ⁄ 2",
         "3² = 9",
         "2² = 4",
-        "The antiderivative at the upper u limit: 9 ÷ 2 = 9/2",
-        "The antiderivative at the lower u limit: 4 ÷ 2 = 2",
-        "Top limit's value take away the bottom's: 9/2 − 2 = 5/2"
+        "Top limit's power take away the bottom limit's: 9 − 4 = 5",
+        "Both values are divided by 2, so divide once at the end: 5 ÷ 2 = 5/2"
        ],
        "role": "worked-example",
        "instance": "gen:subst:0,1,2,1"

@@ -987,7 +987,7 @@
     "idea": "With u = x² + c, 2x dx becomes du.",
     "method": "Change the limits to u, integrate uⁿ, and evaluate between the u limits."
    },
-   "fingerprint": "55fd4393",
+   "fingerprint": "a6778969",
    "validation": {
     "family": "subst",
     "deterministic": {

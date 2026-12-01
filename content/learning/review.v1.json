@@ -36150,7 +36150,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "55fd4393",
+   "contentHash": "a6778969",
    "state": "draft",
    "history": [
     {
@@ -36191,6 +36191,14 @@
      "role": "engineer",
      "at": "2026-12-01T15:52:14.184Z",
      "contentHash": "55fd4393",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-01T21:56:57.604Z",
+     "contentHash": "a6778969",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -42043,7 +42051,7 @@
    "competency": "MATH.calculus.integration-methods",
    "origin": "synthesised",
    "author": "OpenPath (written with AI assistance; not educator-reviewed)",
-   "contentHash": "03ec9de3",
+   "contentHash": "8fe3daab",
    "state": "draft",
    "history": [
     {
@@ -42156,6 +42164,14 @@
      "role": "engineer",
      "at": "2026-12-01T15:52:14.184Z",
      "contentHash": "03ec9de3",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-01T21:56:57.604Z",
+     "contentHash": "8fe3daab",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]

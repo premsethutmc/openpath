@@ -1622,7 +1622,7 @@
    "kind": "card",
    "competency": "MATH.calculus.integration-methods",
    "title": "Integrate by substitution and parts",
-   "hash": "78f49159",
+   "hash": "9bde20e7",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -23361,7 +23361,7 @@
    "kind": "help",
    "competency": "MATH.calculus.integration-methods",
    "title": "An integral by substitution",
-   "hash": "8fce7911",
+   "hash": "7fce2ac7",
    "source": "rule",
    "from": "steps",
    "classes": [

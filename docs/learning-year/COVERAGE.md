@@ -404,7 +404,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | expand: Expanding (x + a)(x + b) | `MATH.algebra.identities` | 144 | 0 | 36/36/72 | `3b99ba99` |
 | dpow: The derivative of k xⁿ at a point | `MATH.calculus.derivative-rules` | 138 | 0 | 36/56/46 | `e3f78c9b` |
 | pint: The definite integral of k xⁿ | `MATH.calculus.indefinite-integrals` | 360 | 0 | 48/192/120 | `48f587fd` |
-| subst: An integral by substitution | `MATH.calculus.integration-methods` | 72 | 0 | 24/24/24 | `55fd4393` |
+| subst: An integral by substitution | `MATH.calculus.integration-methods` | 72 | 0 | 24/24/24 | `a6778969` |
 | disc: How many real solutions a quadratic has | `MATH.algebra.quadratic-discriminant` | 960 | 0 | 240/720/0 | `50cbfc70` |
 | rperim: The perimeter of a rectangle | `MATH.measurement.rectangle-perimeter` | 190 | 0 | 30/96/64 | `aa3e134c` |
 | mmul: Multiplying a two-digit number by a one-digit number | `MATH.number.multi-multiplication` | 640 | 0 | 118/232/290 | `8e6face3` |
