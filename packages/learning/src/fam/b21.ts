@@ -854,7 +854,32 @@ function splitOps(p: number[]): Ops {
   o.add("check-sum", a * d, b * c);
   return o;
 }
+/** exposed@4: auqsplit's grouping: (acx² + adx) + (bcx + bd) = ax(cx + d) + b(cx + d); what each pair takes out is a division. */
+function groupOps(p: number[]): Step[] {
+  const [a, b, c, d] = p;
+  const o = ops(QUAD);
+  // the first pair acx² + adx: its common factor is a (c and d share none), and each term divided by it gives the bracket
+  if (a !== 1) { o.div("bracket-x", a * c, a); o.div("bracket-number", a * d, a); }
+  // the second pair bcx + bd must give the same bracket cx + d: what it takes out is bc ÷ c
+  if (c !== 1) o.div("second-factor", b * c, c);
+  return [...(a !== 1 ? [{ id: "first-factor", op: "hcf", competency: QUAD, inputs: [a * c, a * d], value: a }] : []), ...o.steps];
+}
+/** exposed@4: each bracket set to 0, as in ajzero: the number goes across with its sign changed, (−1) × b, then ÷ a. */
+function rootOps(p: number[]): Step[] {
+  const [a, b, c, d] = p;
+  const o = ops(QUAD);
+  for (const [i, x, y] of [[1, a, b], [2, c, d]] as const) {
+    o.mul(`move${i}`, -1, y);
+    if (x !== 1) o.div(`zero${i}`, -y, x);
+  }
+  return o.steps;
+}
 const SPLIT_OPS: Record<string, [label: string, why: string]> = {
+  "bracket-x": ["First pair, inside the bracket: the x term", "Group the first two terms and take out their common factor. Divide the x² term's number by it to get the x term of the bracket."],
+  "bracket-number": ["First pair, inside the bracket: the number", "Divide the second term's number by the same common factor. Keep the sign: a negative divided by a positive is negative."],
+  "second-factor": ["Second pair: what is outside the bracket", "The second pair must give the same bracket. Its x term is (the number outside) × the x term of the bracket, so divide. A negative number divided by a positive one is negative."],
+  "move#": ["A bracket = 0: move its number across", "Set the bracket equal to 0. The number in it moves to the other side and its sign changes, which is multiplying it by −1."],
+  "zero#": ["Divide by the number in front of x", "x still has a number in front of it, so divide by that number. Keep the sign: a negative divided by a positive is negative."],
   "a-times-c": ["a × c", "The two numbers that split the middle term multiply to a × c. Keep the sign: different signs give a negative product."],
   "check-product": ["Check the product of the two numbers", "Multiply the two numbers found, with their signs, to check they give a × c."],
   "check-sum": ["Check their sum", "Add the two numbers with their signs to check they give b, the coefficient of x."],
@@ -1205,7 +1230,9 @@ const auqsplit = F({
         ...splitOps(p).steps.slice(0, 1),
         st("product", "multiply", FAC, `a × c = ${A} × ${pn(C)} = ${nf(A * C)}: find two numbers with this product and sum ${nf(B)}: ${nf(a * d)} and ${nf(b * c)}`, `${nf(a * d)}, ${nf(b * c)}`),
         ...splitOps(p).steps.slice(1),
+        ...groupOps(p),
         st("factor", "factorise", FAC, `Group and factorise: (${linT(a, b)})(${linT(c, d)}) = 0`, `(${linT(a, b)})(${linT(c, d)})`),
+        ...rootOps(p),
         st("roots", "solve", LIN, `Each bracket is 0: x = ${rat(-b, a)} or x = ${rat(-d, c)}`, `${rat(-b, a)}, ${rat(-d, c)}`),
       ],
       answer: [-b / a, -d / c],
@@ -1222,13 +1249,21 @@ const auqsplit = F({
     bug("signs-of-roots", "procedural", LIN, "The numbers in the brackets were taken as the roots with their signs; ax + b = 0 gives x = −b/a.", [b / a, d / c]),
     bug("not-divided", "procedural", LIN, "The coefficient of x in each bracket was not divided out: ax + b = 0 gives x = −b/a, not −b.", b !== d ? [-b, -d] : null),
     bug("inverted", "procedural", LIN, "The fraction was turned upside down: ax + b = 0 gives x = −b/a, not −a/b.", b !== 0 && d !== 0 && !near(a / b, c / d) ? [-a / b, -c / d] : null),
+    // exposed@4: the sign slip in the second pair's division (b × c) ÷ c: a negative divided by a positive taken as positive,
+    // so the bracket ax + b comes out as ax − b and its root is b/a; the other bracket (cx + d) is unchanged
+    bug("group-sign", "prerequisite", INT_MUL, `${nf(b * c)} ÷ ${c} was taken as ${nf(-b)}. A negative number divided by a positive number is negative: ${nf(b * c)} ÷ ${c} = ${nf(b)}.`, b < 0 && c !== 1 ? [b / a, -d / c] : null),
   ],
   distractors: ([a, b, c, d]) => [[-b / a, d / c], [b / a, -d / c]],
   stepWhy: (s) => {
-    const w: Record<string, string[]> = { "product": ["To split the middle term we need two numbers with product a × c and sum b."], "factor": ["Splitting the middle term lets us group the terms in pairs that share a bracket."], "roots": ["A product is 0 only when one of its brackets is 0, so each bracket gives a root."] };
-    return (SPLIT_OPS[s.id] ? [SPLIT_OPS[s.id][1]] : null) ?? w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+    const w: Record<string, string[]> = { "first-factor": ["Group the first two terms. Their common factor is the biggest number that divides both of their numbers; it goes outside the bracket with x."], "product": ["To split the middle term we need two numbers with product a × c and sum b."], "factor": ["Splitting the middle term lets us group the terms in pairs that share a bracket."], "roots": ["A product is 0 only when one of its brackets is 0, so each bracket gives a root."] };
+    const lab = SPLIT_OPS[s.id] ?? SPLIT_OPS[s.id.replace(/\d+$/, "#")];
+    return (lab ? [lab[1]] : null) ?? w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
   },
-  explain: (s) => (SPLIT_OPS[s.id] ? opSay(SPLIT_OPS[s.id][0], s) : say(s)),
+  explain: (s) => {
+    const lab = SPLIT_OPS[s.id] ?? SPLIT_OPS[s.id.replace(/\d+$/, "#")];
+    if (s.id === "first-factor") return `First pair: the common factor of ${s.inputs[0]} and ${nf(Number(s.inputs[1]))} is ${s.value}`;
+    return lab ? opSay(s.id.startsWith("move") || s.id.startsWith("zero") ? `${lab[0]} (${s.id.endsWith("1") ? "first" : "second"} bracket)` : lab[0], s) : say(s);
+  },
   domain: [[1, 6], [-9, 9], [1, 6], [-9, 9]],
   keep: ([a, b, c, d]) => a * c >= 2 && b !== 0 && d !== 0 && gcd(a, b) === 1 && gcd(c, d) === 1 && (a < c || (a === c && b < d)) && !near(-b / a, -d / c) && Math.abs(a * d + b * c) <= 30 && Math.abs(b * d) <= 40 && a * d + b * c !== 0,
   why: "(ax + b)(cx + d) = 0 with a·c ≥ 2, whole numbers up to 9, two different rational roots.",

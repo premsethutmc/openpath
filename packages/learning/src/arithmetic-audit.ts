@@ -190,7 +190,10 @@ export function readFigure(fig: unknown): Operand[] {
 // ───────────────────────────── samples and operations ─────────────────────────────
 export type Form = "typed" | "word" | "mc";
 export interface StepLike { id: string; op: string; competency?: string; uses?: string; inputs: readonly unknown[]; value: unknown }
-export interface QSample { form: Form; params: number[]; qid: string; prompt: string; figure?: unknown; steps: StepLike[]; answer: Value | unknown }
+export interface QSample { form: Form; params: number[]; qid: string; prompt: string; figure?: unknown; steps: StepLike[]; answer: Value | unknown;
+  /** every-sig@1: a question sampled only so that every operation that is a step is seen (census): it adds exposed operations,
+   *  never hidden ones, opaque steps, laws or coverage */
+  census?: boolean }
 export type Verified = "step" | "declared" | "law" | "law2";
 export interface Operation {
   state: "exposed" | "hidden";
@@ -477,14 +480,16 @@ export function sampleFamily(def: Def, o: { candidates?: () => number[][]; build
   coverage.candidates = cs.length;
   const scanned = spread(cs, SCAN);
   coverage.scanned = scanned.length;
-  const shapes = new Map<string, { p: number[]; ops: string }[]>();
+  const shapes = new Map<string, { p: number[]; ops: string; sigs: string[] }[]>();
   for (const p of scanned) {
     try {
       const s = def.solve(p);
       const count = (x: unknown) => readValue(x, "value", "").length;
       const shape = `${s.steps.map((t) => `${t.id}:${t.op}:${t.inputs.map((x) => (isNum(x) ? "n" : count(x))).join("")}>${isNum(t.value) ? "n" : count(t.value)}`).join("|")}|${count(s.answer)}`;
       const ops = [...new Set(s.steps.map((t) => { const e = exposedOp(t); return e ? specOf(e, t.inputs[0] as number, t.inputs[1] as number).key ?? "" : ""; }).filter(Boolean))].sort().join(",");
-      shapes.set(shape, [...(shapes.get(shape) ?? []), { p, ops }]);
+      // every-sig@1: the exposed operations this question has, as the ratchet names them (kind of step · operator · key)
+      const sigs = [...new Set(s.steps.flatMap((t) => { const e = exposedOp(t); const k = e && specOf(e, t.inputs[0] as number, t.inputs[1] as number).key; return k ? [`${fold(t.id)}·${e}·${k}`] : []; }))];
+      shapes.set(shape, [...(shapes.get(shape) ?? []), { p, ops, sigs }]);
     } catch (e) { if (errors.length < 5) errors.push({ stage: "solve", params: p.join(","), message: msg(e) }); }
   }
   coverage.shapes = shapes.size;
@@ -495,14 +500,14 @@ export function sampleFamily(def: Def, o: { candidates?: () => number[][]; build
   coverage.share = scanned.length ? Math.round((chosen.reduce((n, g) => n + g.length, 0) / scanned.length) * 1000) / 1000 : 0;
   const build = o.build ?? problemOf;
   const samples: QSample[] = [];
-  const one = (p: number[], form: Form) => {
+  const one = (p: number[], form: Form, census = false) => {
     const qid = `gen:${def.id}:${p.join(",")}${form === "mc" ? ":mc" : form === "word" ? ":w" : ""}`;
     try {
       const pr = build(qid);
       if (!pr) { errors.push({ stage: "build", form, params: p.join(","), message: "the question could not be built" }); return; }
       const answer = pr.type === "choice" && pr.options ? pr.options["ABCD".indexOf(pr.answer as string)] ?? pr.answer : pr.answer;
-      samples.push({ form, params: p, qid, prompt: pr.prompt, figure: (pr as { figure?: unknown }).figure, steps: pr.steps as StepLike[], answer });
-      coverage[form]++;
+      samples.push({ form, params: p, qid, prompt: pr.prompt, figure: (pr as { figure?: unknown }).figure, steps: pr.steps as StepLike[], answer, ...(census ? { census } : {}) });
+      if (!census) coverage[form]++;
     } catch (e) { errors.push({ stage: "build", form, params: p.join(","), message: msg(e) }); }
   };
   for (const g of chosen) {
@@ -512,11 +517,27 @@ export function sampleFamily(def: Def, o: { candidates?: () => number[][]; build
     const picks: number[][] = [];
     const lists = [...byOps.values()].map((xs) => spread(xs, PER_SHAPE));
     for (let i = 0; picks.length < Math.max(PER_SHAPE, Math.min(lists.length, PER_SHAPE + 3)) && lists.some((l) => l[i]); i++) for (const l of lists) if (l[i] && picks.length < PER_SHAPE + 3) picks.push(l[i]);
+    // every-sig@1: the picks above take one question per SET of operation keys, so a shape with many steps (and many sets) can
+    // leave out a question with an operation that is still a step (a halving that is a times-table fact in a few questions
+    // only). Then a family that gained a step lost an exposure it still has. When an exposed operation of the shape is not in
+    // any pick, the typed question that has the most of the missing ones is added as a census question, until every one is
+    // seen. A census question only adds the exposed operations it shows (judge): the search for hidden calculations, opaque
+    // steps and laws runs on the picks above, exactly as before, so no family's findings change because it was censused.
+    const have = new Set(picks.flatMap((p) => g.find((x) => x.p === p)!.sigs));
+    const extra: number[][] = [];
+    for (;;) {
+      let best: (typeof g)[number] | null = null, gain = 0;
+      for (const x of g) { const n = x.sigs.filter((k) => !have.has(k)).length; if (n > gain) { best = x; gain = n; } }
+      if (!best) break;
+      best.sigs.forEach((k) => have.add(k));
+      extra.push(best.p);
+    }
     picks.forEach((p, i) => {
       one(p, "typed");
       if (i < 2 && def.word) one(p, "word");
       if (i < 2 && def.mc && def.type !== "set" && def.type !== "choice") one(p, "mc");
     });
+    extra.forEach((p) => one(p, "typed", true));
   }
   return { samples, errors, coverage };
 }
@@ -532,7 +553,8 @@ export function placementOf(def: Pick<Def, "id" | "competency">, qids: string[],
 export function judge(def: Pick<Def, "id" | "competency" | "needs">, sampled: Sampled, o: { gradeOf?: (qid: string) => number | null } = {}): FamilyAudit {
   const errors = [...sampled.errors];
   let scans: SampleScan[] = [];
-  try { scans = analyse(sampled.samples); } catch (e) { errors.push({ stage: "analyse", message: msg(e) }); }
+  const census = sampled.samples.filter((q) => q.census), searched = sampled.samples.filter((q) => !q.census);
+  try { scans = analyse(searched); } catch (e) { errors.push({ stage: "analyse", message: msg(e) }); }
   const typed = scans.filter((s) => s.form === "typed");
   const byQ = new Map(sampled.samples.map((q) => [q.qid, q]));
   const base = (qid: string) => qid.replace(/:(mc|w)$/, "");
@@ -557,6 +579,13 @@ export function judge(def: Pick<Def, "id" | "competency" | "needs">, sampled: Sa
     const forms = formsOf(op);
     if (cur) { if (!cur.qs.has(op.qid) && cur.at.length < 2) cur.at.push({ qid: op.qid, step: op.step }); cur.qs.add(op.qid); for (const f of forms) if (!cur.forms.includes(f)) cur.forms.push(f); if (STRENGTH[op.verified] > STRENGTH[cur.verified]) cur.verified = op.verified; }
     else ops.set(k, { sig, state: op.state, verified: op.verified, kind: op.kind, op: op.op, cls: op.spec.cls, skill: op.spec.skill, key: op.spec.key, occurrences: 0, rate: 0, forms, example: `${op.step}: ${say(op)}`, exampleQid: op.qid, at: [{ qid: op.qid, step: op.step }], operands: { a: `${op.a.role} (${op.a.at})`, b: `${op.b.role} (${op.b.at})` }, qs: new Set([op.qid]) });
+  }
+  // every-sig@1: an operation that is a step in a census question only is recorded as exposed (seen in no searched question:
+  // occurrences 0); census questions add nothing else
+  for (const q of census) for (const op of lay(q).ops) {
+    if (op.spec.cls === "basic") continue;
+    const sig = `${op.kind}·${op.op}·${op.spec.cls === "fact" ? "MT" : op.spec.key ?? op.spec.cls}`;
+    if (!ops.has(`exposed|${sig}`)) ops.set(`exposed|${sig}`, { sig, state: "exposed", verified: "step", kind: op.kind, op: op.op, cls: op.spec.cls, skill: op.spec.skill, key: op.spec.key, occurrences: 0, rate: 0, forms: ["typed"], example: `${op.step}: ${say(op)}`, exampleQid: op.qid, at: [{ qid: op.qid, step: op.step }], operands: { a: `${op.a.role} (${op.a.at})`, b: `${op.b.role} (${op.b.at})` }, qs: new Set() });
   }
   const operations = [...ops.values()].map(({ qs, ...x }) => ({ ...x, occurrences: qs.size, rate: typed.length ? Math.round((qs.size / typed.length) * 100) / 100 : 0, forms: [...x.forms].sort() })).sort((a, b) => a.state.localeCompare(b.state) || a.sig.localeCompare(b.sig));
   const tally = (pick: (s: SampleScan) => Finding[]) => {
@@ -591,7 +620,7 @@ export function judge(def: Pick<Def, "id" | "competency" | "needs">, sampled: Sa
   else classification = exposed.length ? "exposed" : "no-arithmetic";
   return {
     id: def.id, competency: def.competency, classification, reasons,
-    placement: placementOf(def as Def, sampled.samples.filter((q) => q.form === "typed").map((q) => q.qid), o.gradeOf),
+    placement: placementOf(def as Def, searched.filter((q) => q.form === "typed").map((q) => q.qid), o.gradeOf),
     coverage: c, operations, opaque: opaqueOnly, candidates: cands, refuted, unexplained, needs, errors,
     signedHidden: hidden.some((x) => x.cls === "signed"),
   };

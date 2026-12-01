@@ -1,0 +1,178 @@
+/**
+ * exposed@4 (1 Dec 2026): the next Class 10 families of the work list (docs/audits/HIDDEN_ARITHMETIC_V2.md) show their verified
+ * hidden calculations as steps with two numbers in and one number out, so recovery can find the arithmetic slip under a wrong
+ * answer. Independent acceptance tests: every expected value below is worked out by hand in the comments, never read from the
+ * family's own solver.
+ */
+import { describe, expect, test } from "bun:test";
+import { auditFamily } from "./arithmetic-audit.ts";
+import { FAMILIES, explainStep, problemOf, type Step } from "./families.ts";
+
+const N = "MATH.number.";
+const IM = `${N}integer-multiply`, IA = `${N}integer-add`, LDIV = `${N}long-division`, DEC_PROD = `${N}decimal-product`, FR_MUL = `${N}fraction-multiply`;
+const norm = (v: unknown) => String(v).replace(/−/g, "-").replace(/\s+/g, "");
+/** the steps of a problem by id: [first input, second input, value, uses or, for an arithmetic step, its competency] */
+function ops(qid: string): Record<string, [unknown, unknown, unknown, string | undefined]> {
+  const p = problemOf(qid)!;
+  return Object.fromEntries(p.steps.map((s) => [s.id, [s.inputs[0], s.inputs[1], s.value, (s as Step & { uses?: string }).uses ?? (s.competency.startsWith(N) ? s.competency : undefined)]]));
+}
+const op = (qid: string, id: string) => problemOf(qid)!.steps.find((s) => s.id === id)!.op;
+const ids = (qid: string) => problemOf(qid)!.steps.map((s) => s.id);
+const says = (qid: string, id: string) => { const p = problemOf(qid)!; return explainStep(p, p.steps.find((s) => s.id === id)!); };
+const bug = (qid: string, id: string) => problemOf(qid)!.bugs.find((b) => b.id === id);
+/** a fraction's value to nine places */
+const near = (got: unknown, want: number) => Math.abs(Number(got) - want) < 1e-9;
+/** every step of the problem explains itself in one line and says why */
+function explained(qid: string) {
+  const p = problemOf(qid)!;
+  const f = FAMILIES.get(p.family)!;
+  for (const s of p.steps) {
+    expect(f.explain(s)).toMatch(/\S/);
+    expect(f.explain(s)).not.toMatch(/undefined|NaN|\d\.\d{5}/);
+    const w = f.stepWhy!(s)!;
+    expect([s.id, w.length > 0]).toEqual([s.id, true]);
+    expect(w[0]).toMatch(/\.$/);
+  }
+}
+/** every step that states one of the four operations on two numbers is true */
+function honest(qid: string) {
+  const F: Record<string, (a: number, b: number) => number> = { multiply: (a, b) => a * b, divide: (a, b) => a / b, add: (a, b) => a + b, subtract: (a, b) => a - b };
+  for (const s of problemOf(qid)!.steps) {
+    const [a, b] = s.inputs;
+    if (F[s.op] && s.inputs.length === 2 && typeof a === "number" && typeof b === "number" && typeof s.value === "number") expect([s.id, Math.abs(F[s.op](a, b) - s.value) < 1e-9]).toEqual([s.id, true]);
+  }
+}
+const noHidden = (fam: string) => expect(auditFamily(fam).operations.filter((o) => o.state === "hidden").map((o) => o.sig)).toEqual([]);
+
+describe("signed arithmetic: the last division and the sign rules are their own steps", () => {
+  test("almeth: x = r ÷ k after the method's equation; both divisions of cross-multiplication", () => {
+    // 3x + y = −15 and 4x − 3y = −20 by substitution: y = −15 − 3x; 4x − 3(−15 − 3x) = −20; 4x + 45 + 9x = −20; 13x = −65;
+    // x = (−65) ÷ 13 = −5 (then y = −15 + 15 = 0)
+    const q = "gen:almeth:0,3,1,4,-3,-5,0";
+    expect(ids(q)).toEqual(["method", "x-value", "solve"]);
+    expect(problemOf(q)!.steps[0].value).toBe("13x = −65");
+    expect([op(q, "x-value"), ...ops(q)["x-value"]]).toEqual(["divide", -65, 13, -5, IM]);
+    expect(says(q, "x-value")).toBe("x = −65 ÷ 13 = −5");
+    explained(q);
+    honest(q);
+    // 3x − 2y + 9 = 0 and 4x − 3y + 13 = 0: b₁c₂ − b₂c₁ = (−2)(13) − (−3)(9) = −26 + 27 = 1; c₁a₂ − c₂a₁ = 9 × 4 − 13 × 3 = −3;
+    // a₁b₂ − a₂b₁ = 3(−3) − 4(−2) = −1. x = 1 ÷ (−1) = −1, y = (−3) ÷ (−1) = 3
+    const c = "gen:almeth:2,3,-2,4,-3,-1,3";
+    expect(ids(c)).toEqual(["method", "x-value", "y-value", "solve"]);
+    expect(ops(c)["x-value"]).toEqual([1, -1, -1, IM]);
+    expect(ops(c)["y-value"]).toEqual([-3, -1, 3, IM]);
+    expect(says(c, "y-value")).toBe("y = −3 ÷ (−1) = 3");
+    explained(c);
+    // 4x + y = 23 (× 3) and 2x + 3y = 19: 12x + 3y = 69, take away: 10x = 50, x = 50 ÷ 10 = 5 (a times-table fact)
+    expect(ops("gen:almeth:1,4,1,2,3,5,3")["x-value"]).toEqual([50, 10, 5, undefined]);
+    noHidden("almeth");
+  });
+
+  test("aodk: the condition writes (−b)², b × b is the step after it; b² ÷ 4a is worked before it is cut down", () => {
+    // 5x² − 16x + k = 0, equal roots: (−16)² − 4 × 5 × k = 0; (−16) × (−16) = 256; 4 × 5 = 20; k = 256 ÷ 20 = 64/5;
+    // the biggest number dividing 256 and 20 is 4: 256 ÷ 4 = 64, 20 ÷ 4 = 5
+    const q = "gen:aodk:1,5,16";
+    expect(norm(problemOf(q)!.answer)).toBe("64/5");
+    expect(ids(q)).toEqual(["rule", "disc", "b-squared", "four-a", "k-value", "k-hcf", "k-top", "k-bottom", "solve"]);
+    expect(problemOf(q)!.steps[1].value).toBe("(−16)² − 20k = 0");
+    const s = ops(q);
+    expect(s["b-squared"]).toEqual([-16, -16, 256, IM]);
+    expect(s["k-value"]).toEqual([256, 20, 12.8, DEC_PROD]);
+    expect(s["k-hcf"].slice(0, 3)).toEqual([256, 20, 4]);
+    expect(s["k-top"]).toEqual([256, 4, 64, LDIV]);
+    expect(s["k-bottom"]).toEqual([20, 4, 5, undefined]);
+    expect(says(q, "k-value")).toBe("k = b² ÷ 4a: 256 ÷ 20 = 64/5");
+    explained(q);
+    honest(q);
+    // the sign slip in b × b: −256 − 20k = 0 gives k = −256/20 = −64/5 (16 is past the integer-multiplication questions: no probe)
+    expect([near(bug(q, "b-squared-sign")!.predict, -12.8), bug(q, "b-squared-sign")!.kind, bug(q, "b-squared-sign")!.probe]).toEqual([true, "prerequisite", undefined]);
+    // 3x² − 2x + k = 0: (−2) × (−2) = 4, 4 × 3 = 12, k = 4 ÷ 12 = 1/3; the slip gives −4 − 12k = 0, k = −1/3, checked with (−2) × (−2)
+    const t = "gen:aodk:1,3,2";
+    expect(ops(t)["b-squared"]).toEqual([-2, -2, 4, IM]);
+    expect(ops(t)["k-value"].slice(0, 2)).toEqual([4, 12]);
+    expect([near(ops(t)["k-value"][2], 1 / 3), ops(t)["k-value"][3]]).toEqual([true, FR_MUL]);
+    expect([near(bug(t, "b-squared-sign")!.predict, -1 / 3), bug(t, "b-squared-sign")!.probe]).toEqual([true, "gen:ajimul:-2,-2"]);
+    expect(norm(problemOf("gen:ajimul:-2,-2")!.answer)).toBe("4");
+    // 4x² − kx + 16 = 0 (k is the x coefficient): k² − 4 × 4 × 16 = 0, no b × b to work, and no sign slip to predict
+    expect(ids("gen:aodk:0,4,16")).toEqual(["rule", "disc", "four-a", "four-ac", "solve"]);
+    expect(bug("gen:aodk:0,4,16", "b-squared-sign")).toBeUndefined();
+    noHidden("aodk");
+  });
+
+  test("alsump: a and b read from the series, then a × a, b × b, 2 × a × b before the general term", () => {
+    // 1² + 3² + 5² + …: the numbers squared go up by 3 − 1 = 2 = a; the first is a + b, so b = 1 − 2 = −1. (2k − 1)² =
+    // 4k² − 4k + 1: 2 × 2 = 4, (−1) × (−1) = 1, 2 × 2 = 4, 4 × (−1) = −4. Σk² = 55, Σk = 15 for n = 5: 4 × 55 − 4 × 15 + 5 = 165
+    // (1 + 9 + 25 + 49 + 81 = 165)
+    const q = "gen:alsump:1,5,2,-1";
+    expect(norm(problemOf(q)!.answer)).toBe("165");
+    expect(ids(q).slice(0, 7)).toEqual(["find-a", "find-b", "a-squared", "b-squared", "two-a", "two-ab", "general"]);
+    const s = ops(q);
+    expect(s["find-a"]).toEqual([3, 1, 2, undefined]);
+    expect(s["find-b"]).toEqual([1, 2, -1, IA]);
+    expect(s["a-squared"]).toEqual([2, 2, 4, undefined]);
+    expect(s["b-squared"]).toEqual([-1, -1, 1, IM]);
+    expect(s["two-ab"]).toEqual([4, -1, -4, IM]);
+    expect(problemOf(q)!.steps[6].value).toBe("4k² − 4k + 1");
+    expect(says(q, "b-squared")).toBe("b² = b × b: −1 × (−1) = 1");
+    explained(q);
+    honest(q);
+    // Σ k(k + a) has no square to expand: no new steps
+    expect(ids("gen:alsump:0,5,2,0")[0]).toBe("general");
+    noHidden("alsump");
+  });
+
+  test("alquad: the shoelace sum one product, difference and running total at a time", () => {
+    // A(−1, −2), B(3, −3), C(4, 4), D(−2, 4): (−1)(−3) = 3, 3 × (−2) = −6, 3 − (−6) = 9; 3 × 4 = 12, 4 × (−3) = −12, 12 − (−12) = 24;
+    // 4 × 4 = 16, (−2) × 4 = −8, 16 − (−8) = 24; (−2)(−2) = 4, (−1) × 4 = −4, 4 − (−4) = 8. 9 + 24 = 33, + 24 = 57, + 8 = 65;
+    // area = 65 ÷ 2 = 32.5
+    const q = "gen:alquad:1,2,3,3,4,4,2,4";
+    expect(norm(problemOf(q)!.answer)).toBe("32.5");
+    const s = ops(q);
+    expect(s["down1"]).toEqual([-1, -3, 3, IM]);
+    expect(s["up1"]).toEqual([3, -2, -6, IM]);
+    expect(s["term1"]).toEqual([3, -6, 9, IA]);
+    expect(s["term2"]).toEqual([12, -12, 24, IA]);
+    expect(s["up3"]).toEqual([-2, 4, -8, IM]);
+    expect(s["down4"]).toEqual([-2, -2, 4, IM]);
+    expect(s["term4"]).toEqual([4, -4, 8, IA]);
+    expect([s["total2"][2], s["total3"][2], s["total4"][2]]).toEqual([33, 57, 65]);
+    expect(ids(q).slice(-2)).toEqual(["sum", "half"]);
+    expect(problemOf(q)!.steps.at(-2)!.inputs).toEqual([-1, -2, 3, -3, 4, 4, -2, 4]);
+    expect(says(q, "up1")).toBe("x₂ × y₁: 3 × (−2) = −6");
+    explained(q);
+    honest(q);
+    noHidden("alquad");
+  });
+
+  test("auqsplit: what each pair takes out, then each bracket set to 0", () => {
+    // 6x² − 19x + 15: a × c = 90, the two numbers −10 and −9. 6x² − 10x − 9x + 15: the first pair's common factor is 2 (2x):
+    // 6 ÷ 2 = 3, (−10) ÷ 2 = −5, so 2x(3x − 5); the second pair gives the same bracket: (−9) ÷ 3 = −3, so −3(3x − 5).
+    // (2x − 3)(3x − 5) = 0: (−1) × (−3) = 3, 3 ÷ 2 = 3/2; (−1) × (−5) = 5, 5 ÷ 3 = 5/3
+    const q = "gen:auqsplit:2,-3,3,-5";
+    expect(norm(problemOf(q)!.answer)).toBe("3/2,5/3");
+    expect(ids(q)).toEqual(["a-times-c", "product", "check-product", "check-sum", "first-factor", "bracket-x", "bracket-number", "second-factor", "factor", "move1", "zero1", "move2", "zero2", "roots"]);
+    const s = ops(q);
+    expect(s["first-factor"].slice(0, 3)).toEqual([6, -10, 2]);
+    expect(s["bracket-x"]).toEqual([6, 2, 3, `${N}multiplication-tables`]);
+    expect(s["bracket-number"]).toEqual([-10, 2, -5, IM]);
+    expect(s["second-factor"]).toEqual([-9, 3, -3, IM]);
+    expect(s["move1"]).toEqual([-1, -3, 3, IM]);
+    expect(s["zero1"]).toEqual([3, 2, 1.5, DEC_PROD]);
+    expect(s["move2"]).toEqual([-1, -5, 5, IM]);
+    expect(s["zero2"].slice(0, 2)).toEqual([5, 3]);
+    expect([near(s["zero2"][2], 5 / 3), s["zero2"][3]]).toEqual([true, FR_MUL]);
+    explained(q);
+    honest(q);
+    // the sign slip in (−9) ÷ 3: +3 outside the bracket gives (2x + 3)(3x − 5), roots −3/2 and 5/3
+    const b = bug(q, "group-sign")!;
+    expect([b.kind, b.competency, near((b.predict as number[])[0], -1.5), near((b.predict as number[])[1], 5 / 3)]).toEqual(["prerequisite", IM, true, true]);
+    // 2x² − 15x − 27 = (x − 9)(2x + 3): x(2x + 3) needs no division; −18x − 27 = −9(2x + 3): (−18) ÷ 2 = −9. x − 9 = 0: (−1) × (−9) = 9
+    // (no division by 1); 2x + 3 = 0: (−1) × 3 = −3, (−3) ÷ 2 = −3/2
+    const t = "gen:auqsplit:1,-9,2,3";
+    expect(ids(t)).toEqual(["a-times-c", "product", "check-product", "check-sum", "second-factor", "factor", "move1", "move2", "zero2", "roots"]);
+    expect(ops(t)["second-factor"]).toEqual([-18, 2, -9, IM]);
+    expect(ops(t)["move1"]).toEqual([-1, -9, 9, IM]);
+    expect(ops(t)["zero2"]).toEqual([-3, 2, -1.5, IM]);
+    noHidden("auqsplit");
+  });
+});
