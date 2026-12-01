@@ -1587,10 +1587,16 @@ const P2: Def[] = [
             : `How many numbers from 1 to ${10 * y} leave remainder ${x} when divided by ${d}?`,
     solve: (p) => {
       const [d, x, y, f] = p;
-      if (f === 0) return { steps: [st("add", "add", ADD, [x, y], x + y), st("reduce", "divide", DR, [x + y, d], remAns(p))], answer: remAns(p) };
-      if (f === 1) return { steps: [st("mult", "multiply", MT, [x, y], x * y), st("reduce", "divide", DR, [x * y, d], remAns(p))], answer: remAns(p) };
-      if (f === 2) return { steps: [st("multiple", "evaluate", DIVB, [10 * y, d], 10 * y - ((10 * y) % d)), st("next", "add", DIVB, [d, x], remAns(p))], answer: remAns(p) };
-      return { steps: [st("first", "evaluate", DIVB, [x, d], x), st("count", "divide", DIVB, [10 * y - x, d], remAns(p))], answer: remAns(p) };
+      // step-model@1: a remainder is a remainder step; the multiple below N is N take away N's remainder; the count is the
+      // whole-number quotient plus 1
+      if (f === 0) return { steps: [st("add", "add", ADD, [x, y], x + y), st("reduce", "remainder", DR, [x + y, d], remAns(p))], answer: remAns(p) };
+      if (f === 1) return { steps: [st("mult", "multiply", MT, [x, y], x * y), st("reduce", "remainder", DR, [x * y, d], remAns(p))], answer: remAns(p) };
+      const N = 10 * y;
+      if (f === 2) {
+        const M = N - (N % d);
+        return { steps: [st("left", "remainder", DR, [N, d], N % d), st("multiple", "subtract", DIVB, [N, N % d], M), st("next", "add", DIVB, [M, x], M + x), ...(M + x <= N ? [st("again", "add", DIVB, [M + x, d], M + x + d)] : [])], answer: remAns(p) };
+      }
+      return { steps: [st("first", "evaluate", DIVB, [x, d], x), st("gap", "subtract", DIVB, [N, x], N - x), st("steps", "quotient", DIVB, [N - x, d], Math.floor((N - x) / d)), st("count", "add", DIVB, [Math.floor((N - x) / d), 1], remAns(p))], answer: remAns(p) };
     },
     // independent: try actual numbers (several with the given remainders), or search and count one number at a time
     validate: ([d, x, y, f], v) => {
@@ -1648,8 +1654,12 @@ const P2: Def[] = [
         "add": ["Only the remainders affect the remainder of a sum, since the multiples of the divisor divide exactly. So add the remainders."],
         "mult": ["Only the remainders affect the remainder of a product, since every other part is a multiple of the divisor. So multiply the remainders."],
         "reduce": ["If that result is not smaller than the divisor, divide again to get a true remainder."],
+        "left": ["Find what the number leaves over on division by the divisor."],
         "multiple": ["Start from the nearest multiple of the divisor, because it leaves remainder 0."],
         "next": ["Adding the wanted remainder to a multiple gives a number with that remainder. If it is too small, add the divisor again."],
+        "again": ["That number is not greater than the given one, so add the divisor once more; the remainder stays the same."],
+        "gap": ["Measure from the first such number up to the end of the range."],
+        "steps": ["They come every divisor-many numbers, so the whole-number part of the division counts the steps after the first one."],
         "first": ["Numbers with the same remainder come once in every block of divisor-many numbers, starting from the first one."],
         "count": ["They come every divisor-many numbers, so dividing and rounding down counts the steps, and 1 more counts the first number."],
       }),
@@ -1658,13 +1668,21 @@ const P2: Def[] = [
         ? `The remainders ${s.id === "add" ? "added" : "multiplied"}: ${s.value}`
         : s.id === "reduce"
           ? `${s.inputs[0]} ÷ ${s.inputs[1]} leaves ${s.value}`
-          : s.id === "multiple"
-            ? `The multiple of ${s.inputs[1]} at or below ${s.inputs[0]} is ${s.value}`
-            : s.id === "next"
-              ? `Add ${s.inputs[1]} (and ${s.inputs[0]} more if needed to pass the number): ${s.value}`
-              : s.id === "first"
-                ? `The first such number is ${s.value}; then every ${s.inputs[1]}th number`
-                : `${s.inputs[0]} ÷ ${s.inputs[1]}, rounded down, plus 1: ${s.value}`,
+          : s.id === "left"
+            ? `${s.inputs[0]} ÷ ${s.inputs[1]} leaves ${s.value}`
+            : s.id === "multiple"
+              ? `The multiple of the divisor at or below ${s.inputs[0]}: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`
+              : s.id === "next"
+                ? `Add the wanted remainder: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}`
+                : s.id === "again"
+                  ? `Still not past the number, so add the divisor: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}`
+                  : s.id === "first"
+                    ? `The first such number is ${s.value}; then every ${s.inputs[1]}th number`
+                    : s.id === "gap"
+                      ? `From the first one to the end: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`
+                      : s.id === "steps"
+                        ? `${s.inputs[0]} ÷ ${s.inputs[1]}, rounded down: ${s.value} steps`
+                        : `Plus 1 for the first number: ${s.inputs[0]} + 1 = ${s.value}`,
     domain: D_REM,
     keep: K_REM,
     cap: 400,
@@ -1971,11 +1989,13 @@ const P3: Def[] = [
     solve: ([A, B, r, m]) => {
       if (m === 1) {
         const sp = (20 * A * (100 - r)) / 100;
-        return { steps: [st("pays", "subtract", PL, [100, r], 100 - r), st("mp", "divide", PL, [sp, 100 - r], 20 * A)], answer: 20 * A };
+        // step-model@1: 1% of the marked price (exact division), then 100%
+        const one = Number((sp / (100 - r)).toPrecision(12));
+        return { steps: [st("pays", "subtract", PL, [100, r], 100 - r), st("one", "divide", PL, [sp, 100 - r], one), st("mp", "multiply", PL, [one, 100], 20 * A)], answer: 20 * A };
       }
       const cp = 20 * A + 10 * B;
       const sp = (cp * (100 + r)) / 100;
-      return { steps: [st("cp", "add", ADD, [20 * A, 10 * B], cp), st("gain", "subtract", SUB, r > 0 ? [sp, cp] : [cp, sp], Math.abs(sp - cp)), st("percent", "divide", PCT, [Math.abs(sp - cp), cp], Math.abs(r))], answer: Math.abs(r) };
+      return { steps: [st("cp", "add", ADD, [20 * A, 10 * B], cp), st("gain", "subtract", SUB, r > 0 ? [sp, cp] : [cp, sp], Math.abs(sp - cp)), st("hundred", "multiply", PCT, [Math.abs(sp - cp), 100], Math.abs(sp - cp) * 100), st("percent", "divide", PCT, [Math.abs(sp - cp) * 100, cp], Math.abs(r))], answer: Math.abs(r) };
     },
     // independent: m 0 by repeated addition (answer × CP against 100 × gain); m 1 by taking the discount off the answer
     validate: ([A, B, r, m], v) => {
@@ -2008,12 +2028,14 @@ const P3: Def[] = [
     stepWhy: (s) =>
       ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
         "pays": ["A discount is a percentage of the marked price, so the customer pays the rest of 100%."],
+        "one": ["We know what that percentage of the marked price is in rupees. Dividing by the percentage gives 1%."],
         "mp": ["We know what that percentage of the marked price is in rupees. Find 1% and then 100%."],
+        "hundred": ["A percentage is out of 100, so multiply the profit (or loss) by 100 before dividing by the cost price."],
         "cp": ["Overheads such as repairs or transport are part of what the item cost, so add them to the price paid."],
         "gain": ["Profit is selling price minus cost price."],
         "percent": ["Profit percentage compares the profit with the cost price, so divide by the cost price and multiply by 100."],
       }),
-    explain: (s) => (s.id === "cp" ? `Cost price = price paid + overheads: ${s.inputs[0]} + ${s.inputs[1]} = ₹${s.value}` : s.id === "gain" ? `${s.inputs[0]} − ${s.inputs[1]} = ₹${s.value}` : s.id === "percent" ? `${s.inputs[0]} ÷ ${s.inputs[1]} × 100 = ${s.value}%` : s.id === "pays" ? `The shirt sells for ${s.value}% of its marked price` : `${s.value}% of the marked price is ₹${s.inputs[0]}, so the marked price is ₹${s.inputs[0]} ÷ ${s.inputs[1]} × 100 = ₹${s.value}`),
+    explain: (s) => (s.id === "cp" ? `Cost price = price paid + overheads: ${s.inputs[0]} + ${s.inputs[1]} = ₹${s.value}` : s.id === "gain" ? `${s.inputs[0]} − ${s.inputs[1]} = ₹${s.value}` : s.id === "hundred" ? `The profit or loss times 100: ${s.inputs[0]} × 100 = ${s.value}` : s.id === "percent" ? `Divide by the cost price: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}%` : s.id === "pays" ? `The shirt sells for ${s.value}% of its marked price` : s.id === "one" ? `${s.inputs[1]}% of the marked price is ₹${s.inputs[0]}, so 1% is ₹${s.inputs[0]} ÷ ${s.inputs[1]} = ₹${s.value}` : `The marked price is 100%: ₹${s.inputs[0]} × 100 = ₹${s.value}`),
     domain: D_MARK,
     keep: K_MARK,
     cap: 420,
@@ -2173,7 +2195,7 @@ const P3: Def[] = [
       const other = pos === 0 ? t[1] * t[2] : pos === 3 ? t[1] * t[2] : t[0] * t[3];
       const by = pos === 0 ? t[3] : pos === 3 ? t[0] : pos === 1 ? t[2] : t[1];
       const pair = pos === 0 || pos === 3 ? [t[1], t[2]] : [t[0], t[3]];
-      return { steps: [op2("pair", "multiply", PROP, pair[0], pair[1], other), st("product", "multiply", PROP, known, other), st("divide", "divide", PROP, [other, by], t[pos])], answer: t[pos] };
+      return { steps: [op2("pair", "multiply", PROP, pair[0], pair[1], other), st("product", "equate", PROP, known, other), st("divide", "divide", PROP, [other, by], t[pos])], answer: t[pos] };
     },
     // independent: put the answer back and compare the cross-products by repeated addition
     validate: (p, v) => {
