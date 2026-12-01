@@ -523,20 +523,20 @@ function sumpWork(c: Calc, [f, n, a, b]: number[]): number {
 const SUMP_OPS: Record<string, [string, string]> = {
   "find-a": ["a = second base − first base", "The numbers being squared go up by the same step each time; that step is a, the number in front of k."],
   "find-b": ["b = first base − a", "The first number being squared is a × 1 + b, so take a away from it to get b. It can be negative."],
-  "a-squared": ["a² = a × a", "The general term is (ak + b)² = a²k² + 2abk + b². Square the number in front of k first: multiply it by itself."],
-  "b-squared": ["b² = b × b", "The number term of (ak + b)² is b², b times itself. Two negatives give a positive, so b² is never negative."],
-  "two-a": ["2 × a", "The middle term of (ak + b)² is 2abk, so first double a."],
-  "two-ab": ["2a × b", "Then multiply by b, keeping its sign: a positive times a negative is negative."],
-  "next": ["n + 1", "Σk = n(n + 1)/2, so we need n + 1 first."],
-  "n-times-next": ["n(n + 1)", "Multiply n by n + 1; both the formula for Σk and for Σk² use this product."],
-  "sum-k": ["Σk = n(n + 1) ÷ 2", "Half of n(n + 1) is the sum 1 + 2 + … + n."],
-  "twice-n": ["2n", "Σk² = n(n + 1)(2n + 1)/6 needs 2n + 1."],
-  "odd": ["2n + 1", "Add 1 to 2n: this is the last factor of the formula for Σk²."],
-  "times-odd": ["n(n + 1)(2n + 1)", "Multiply the product found before by 2n + 1."],
+  "a-squared": ["Square the coefficient a", "The general term is (ak + b)² = a²k² + 2abk + b². Square the number in front of k first: multiply it by itself."],
+  "b-squared": ["Square the constant b", "The number term of (ak + b)² is b², b times itself. Two negatives give a positive, so b² is never negative."],
+  "two-a": ["Double the coefficient a", "The middle term of (ak + b)² is 2abk, so first double a."],
+  "two-ab": ["Multiply double a by b", "Then multiply by b, keeping its sign: a positive times a negative is negative."],
+  "next": ["Add one to the last index", "Σk = n(n + 1)/2, so we need n + 1 first."],
+  "n-times-next": ["Multiply n by the next number", "Multiply n by n + 1; both the formula for Σk and for Σk² use this product."],
+  "sum-k": ["Divide by two for the sum of the first n numbers", "Half of n(n + 1) is the sum 1 + 2 + … + n."],
+  "twice-n": ["Double the last index", "Σk² = n(n + 1)(2n + 1)/6 needs 2n + 1."],
+  "odd": ["Add one to twice n", "Add 1 to 2n: this is the last factor of the formula for Σk²."],
+  "times-odd": ["Multiply by the last factor", "Multiply the product found before by 2n + 1."],
   "sum-k2": ["Σk² = that ÷ 6", "Dividing by 6 gives 1² + 2² + … + n²."],
-  "sum-k3": ["Σk³ = (Σk)²", "The sum of the first n cubes is the square of the sum of the first n numbers."],
+  "sum-k3": ["Square the sum to get the sum of cubes", "The sum of the first n cubes is the square of the sum of the first n numbers."],
   "a-part": ["a times the second sum", "A number multiplying every term multiplies the whole sum."],
-  "square-part": ["a² × Σk²", "The k² part of the general term, summed: a² times Σk²."],
+  "square-part": ["Multiply for the squared term", "The k² part of the general term, summed: a² times Σk²."],
   "middle-part": ["2ab × Σk", "The k part of the general term, summed, keeping its sign: different signs give a negative product."],
   "partial": ["Add the first two parts", "Add the parts with their signs; adding a negative number takes away."],
   "number-part": ["b² added n times", "A number added once for each of the n terms is b² × n."],
@@ -703,7 +703,7 @@ export const B12: Def[] = [
       const w: Record<string, string[]> = { "first": ["Every term of the first polynomial must multiply every term of the second, so we take one term at a time."], "second": ["The next term multiplies the whole second polynomial too."], "collect": ["Terms with the same power of x are like terms, so they are added together."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "first" ? `${s.inputs[0]} × (${s.inputs[1]}) = ${s.value}` : s.id === "second" ? `${s.inputs[0]} × (${s.inputs[1]}) = ${s.value}` : `Add the two rows and collect like terms: the coefficients are ${s.value}`),
+    explain: (s) => (s.id === "first" ? `Multiply this term by every term of the second bracket: ${s.inputs[0]} × (${s.inputs[1]}) = ${s.value}` : s.id === "second" ? `Multiply this term by every term of the second bracket: ${s.inputs[0]} × (${s.inputs[1]}) = ${s.value}` : `Add the two rows and collect like terms: the coefficients are ${s.value}`),
     domain: [[1, 4], [-6, 6], [1, 3], [-5, 5], [-6, 6]],
     cap: 400,
     // level@1 (grade7-teaching@1): a learner below Grade 8 is not asked this family's problems
@@ -948,7 +948,7 @@ export const B12: Def[] = [
       const w: Record<string, string[]> = { "try": ["If p(a) = 0 then x − a is a factor (factor theorem), so we try small numbers that divide the constant term."], "divide": ["Dividing by the factor we found leaves a quadratic, which is easier to factorise."], "factorise": ["A quadratic splits into two brackets using two numbers with the right sum and product."], "zeros": ["A product is 0 when one of its brackets is 0, so each bracket gives a zero."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "try" ? `p(${N(Number(s.inputs[0]))}) = 0, so x − (${N(Number(s.inputs[0]))}) is a factor` : s.id === "divide" ? `Divide by it: the quotient is ${s.value}` : s.id === "factorise" ? `${s.inputs[0]} = ${s.value}` : `The zeros are ${(s.value as number[]).map(N).join(", ")}`),
+    explain: (s) => (s.id === "try" ? `p(${N(Number(s.inputs[0]))}) = 0, so x − (${N(Number(s.inputs[0]))}) is a factor` : s.id === "divide" ? `Divide by it: the quotient is ${s.value}` : s.id === "factorise" ? `Factor the quotient: ${s.inputs[0]} = ${s.value}` : `The zeros are ${(s.value as number[]).map(N).join(", ")}`),
     domain: [[-5, 5], [-5, 5], [-5, 5]],
     difficulty: ([r1, r2, r3]) => ([r1, r2, r3].includes(1) || [r1, r2, r3].includes(-1) ? 1 : [r1, r2, r3].includes(0) ? 2 : 3),
     teach: {
@@ -1156,7 +1156,7 @@ export const B12: Def[] = [
       const w: Record<string, string[]> = { "factor1": ["Factorising writes an expression as a product of simpler brackets, so shared parts can be seen."], "factor2": ["Factorising writes an expression as a product of simpler brackets, so shared parts can be seen."], "lcm": ["The lowest common multiple must contain each factor of both, but a shared factor only once."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "lcm" ? `Take every factor once: ${s.value}` : `${s.inputs[0]} = ${s.value}`),
+    explain: (s) => (s.id === "lcm" ? `Take every factor once: ${s.value}` : `Factor the polynomial: ${s.inputs[0]} = ${s.value}`),
     domain: [[-6, 6], [-6, 6], [-6, 6]],
     cap: 300,
     difficulty: ([a, b, c]) => (a > 0 && b > 0 && c > 0 ? 1 : a > 0 ? 2 : 3),
@@ -1212,7 +1212,7 @@ export const B12: Def[] = [
       const w: Record<string, string[]> = { "top": ["Factorising writes an expression as a product of simpler brackets, so shared parts can be seen."], "bottom": ["Factorising writes an expression as a product of simpler brackets, so shared parts can be seen."], "cancel": ["A factor on both top and bottom divides out, just as with numbers in a fraction."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "cancel" ? `Cancel the common factor ${s.inputs[0]}: ${s.value}` : `${s.inputs[0]} = ${s.value}`),
+    explain: (s) => (s.id === "cancel" ? `Cancel the common factor ${s.inputs[0]}: ${s.value}` : `Factor the ${s.id === "top" ? "numerator" : "denominator"}: ${s.inputs[0]} = ${s.value}`),
     domain: [[-6, 6], [-6, 6], [-6, 6]],
     cap: 300,
     difficulty: ([a, b, c]) => (a > 0 && b > 0 && c > 0 ? 1 : a > 0 ? 2 : 3),
@@ -1641,7 +1641,7 @@ export const B12: Def[] = [
       const w: Record<string, string[]> = { "first": ["The square root's first term squared must give the first term of the polynomial."], "second": ["Each new term of the root comes from dividing the next leftover term by twice the first term, as in long division for square roots."], "third": ["Each new term of the root comes from dividing the next leftover term by twice the first term, as in long division for square roots."], "check": ["Squaring the root back checks that it gives the polynomial."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "first" ? `√(${s.inputs[0]}x⁴) = ${s.value}` : s.id === "check" ? `Check: (${s.inputs[0]})² = ${s.value}` : `${N(Number(s.inputs[0]))} ÷ ${N(Number(s.inputs[1]))} gives the next term ${s.value}`),
+    explain: (s) => (s.id === "first" ? `Take the square root of the leading term: √(${s.inputs[0]}x⁴) = ${s.value}` : s.id === "check" ? `Check: (${s.inputs[0]})² = ${s.value}` : `${N(Number(s.inputs[0]))} ÷ ${N(Number(s.inputs[1]))} gives the next term ${s.value}`),
     domain: [[1, 4], [-6, 6], [-6, 6]],
     cap: 300,
     difficulty: ([a, b, c]) => (a === 1 && b > 0 && c > 0 ? 1 : a === 1 || (b > 0 && c > 0) ? 2 : 3),
@@ -2487,7 +2487,7 @@ export const B12: Def[] = [
       const w: Record<string, string[]> = { "bisect": ["The line from the centre at right angles to a chord cuts it in half, making a right triangle with the radius as its longest side."], "half": ["By Pythagoras, half the chord is the square root of radius² minus distance²."], "double": ["That was only half the chord, so we double it."], "distance": ["By Pythagoras, the distance from the centre is the square root of radius² minus (half the chord)²."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "bisect" ? `Use: ${s.value}, making a right triangle with the radius as hypotenuse` : s.id === "double" ? `The chord is twice that: ${s.value} cm` : `√(${s.inputs[0]} − ${s.inputs[1]}) = ${s.value}`),
+    explain: (s) => (s.id === "bisect" ? `Use: ${s.value}, making a right triangle with the radius as hypotenuse` : s.id === "double" ? `The chord is twice that: ${s.value} cm` : `Take the square root to find ${s.id === "half" ? "half the chord" : "the distance"}: √(${s.inputs[0]} − ${s.inputs[1]}) = ${s.value} cm`),
     // right triangle: sides 0 and 2 are the legs, side 1 the hypotenuse (the radius)
     figure: ([k, r, d]) => ({ type: "triangle", sides: k === 0 ? [`${d} cm`, `${r} cm`, "half the chord"] : [`${d} cm`, `${r} cm`, "distance"], right: true }),
     domain: [[0, 1], [3, 15], [1, 14]],
@@ -2645,6 +2645,7 @@ export const B12: Def[] = [
       const terms = g.text.split(/\s+[+−]\s+/);
       const degrees = terms.map((term, i) => {
         const powers = Array.from(term.matchAll(/[xyz](?:[⁰¹²³⁴])?/g), ([token]) => token.length === 1 ? 1 : "⁰¹²³⁴".indexOf(token[1]));
+        powers.forEach((power, j) => w.steps.push(st(`term-${i + 1}-read-${j + 1}`, "read-exponent", POLY, [term], power)));
         return powers.reduce((sum, power, j) => j === 0 ? power : w.add(`term-${i + 1}-power-${j + 1}`, sum, power), 0);
       });
       const answer = Math.max(...degrees);
@@ -2676,10 +2677,10 @@ export const B12: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "read|read": ["The degree of a polynomial is the highest power of x in it."], "highest-degree": ["The highest term degree is the degree of the whole polynomial."], "*": ["Add the powers within this term, not across different terms."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+      const w: Record<string, string[]> = { "read|read": ["The degree of a polynomial is the highest power of x in it."], "highest-degree": ["The highest term degree is the degree of the whole polynomial."], "read-exponent": ["A letter with no written exponent is raised to the first power."], "*": ["Add the powers within this term, not across different terms."] };
+      return w[s.op] ?? w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => s.op === "add" ? `Add the powers in this term: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "highest-degree" ? `The highest of the term degrees (${s.inputs.join(", ")}) is ${s.value}` : `In ${s.inputs[0]} the answer is ${N(Number(s.value))}`,
+    explain: (s) => s.op === "read-exponent" ? `Read the next exponent in ${s.inputs[0]}: ${s.value}` : s.op === "add" ? `Add the powers in this term: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "highest-degree" ? `The highest of the term degrees (${s.inputs.join(", ")}) is ${s.value}` : `In ${s.inputs[0]} the answer is ${N(Number(s.value))}`,
     domain: [[0, 3], [0, 59]],
     keep: (p) => firstOnly("alpdeg", [[0, 3], [0, 59]], (p) => B12.find((d) => d.id === "alpdeg")!.prompt(p))(p),
     // level@1 (grade7-teaching@1): a learner below Grade 7 is not asked this family's problems
