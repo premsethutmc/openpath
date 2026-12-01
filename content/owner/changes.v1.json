@@ -4,6 +4,26 @@
  "entries": [
   {
    "date": "2026-12-01",
+   "status": "built",
+   "title": "Show the real working for 14 algebra, geometry and series question families",
+   "what": "The steps now show the arithmetic behind eliminating variables, finding the degree of a term, solving chord problems and working with polynomials and sums. Algebraic actions are named separately from numerical calculations. A comparison of 9,267 typed, multiple-choice and story questions found no changes to the questions, choices, answers or predicted wrong answers.",
+   "links": [
+    {
+     "label": "Three-variable systems (child's view)",
+     "href": "/year/#try-skill=MATH.algebra.linear-systems-three-variables"
+    },
+    {
+     "label": "Polynomials (child's view)",
+     "href": "/year/#try-skill=MATH.algebra.polynomials"
+    },
+    {
+     "label": "Circle theorems (child's view)",
+     "href": "/year/#try-skill=MATH.geometry.circle-theorems"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-01",
    "status": "live",
    "commit": "cf0273b",
    "pr": 428,

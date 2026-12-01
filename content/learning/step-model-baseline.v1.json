@@ -275,55 +275,12 @@
    "opaque": 90,
    "arity": 30
   },
-  "al3cons": {
-   "opaque": 30
-  },
-  "al3sys": {
-   "opaque": 30
-  },
-  "aladd": {
-   "opaque": 30
-  },
-  "alchord": {
-   "opaque": 13,
-   "arity": 2
-  },
-  "alcub": {
-   "opaque": 30
-  },
-  "alglp": {
-   "opaque": 30
-  },
-  "allcm": {
-   "opaque": 30
-  },
   "alldiv": {
    "opaque": 17,
    "wrong": 3
   },
-  "almono": {
-   "opaque": 30
-  },
-  "alpdeg": {
-   "opaque": 14
-  },
-  "alpmul": {
-   "opaque": 90
-  },
-  "alpsq": {
-   "opaque": 60
-  },
-  "alratl": {
-   "opaque": 30
-  },
-  "alrop": {
-   "opaque": 45
-  },
   "alrule": {
    "wrong": 29
-  },
-  "alsump": {
-   "opaque": 30
   },
   "altria": {
    "wrong": 1

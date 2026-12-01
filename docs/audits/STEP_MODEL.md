@@ -17,12 +17,12 @@ and claims no arithmetic.
 | | families | steps |
 | --- | --: | --: |
 | all families | 1119 | |
-| breaking the contract | 272 | |
+| breaking the contract | 258 | |
 | wrong | 80 | 2184 |
-| opaque | 177 | 6178 |
-| arity | 41 | 1121 |
+| opaque | 163 | 5686 |
+| arity | 40 | 1119 |
 
-## Migrated families (31), checked on up to 400 questions each
+## Migrated families (45), checked on up to 400 questions each
 
 | family | skill | questions | broken steps | answer ≠ last step |
 | --- | --- | --: | --: | --: |
@@ -57,8 +57,22 @@ and claims no arithmetic.
 | `atmag` | vectors.algebra | 300 | 0 | 0 |
 | `aeperar` | measurement.area-squares | 400 | 0 | 0 |
 | `afapr` | measurement.area-perimeter-relation | 300 | 0 | 0 |
+| `al3cons` | algebra.linear-systems-three-variables | 300 | 0 | 0 |
+| `al3sys` | algebra.linear-systems-three-variables | 300 | 0 | 0 |
+| `aladd` | algebra.polynomials | 300 | 0 | 0 |
+| `alchord` | geometry.circle-theorems | 208 | 0 | 0 |
+| `alcub` | algebra.factor-theorem | 165 | 0 | 0 |
+| `alglp` | algebra.polynomial-gcd-lcm | 300 | 0 | 0 |
+| `allcm` | algebra.polynomial-gcd-lcm | 300 | 0 | 0 |
+| `almono` | algebra.polynomials | 300 | 0 | 0 |
+| `alpdeg` | algebra.polynomials | 239 | 0 | 0 |
+| `alpmul` | algebra.polynomials | 400 | 0 | 0 |
+| `alpsq` | algebra.polynomial-square-root | 300 | 0 | 0 |
+| `alratl` | algebra.rational-expressions | 300 | 0 | 0 |
+| `alrop` | algebra.rational-expressions | 400 | 0 | 0 |
+| `alsump` | sequences.power-sums | 300 | 0 | 0 |
 
-## Families still breaking the contract (272)
+## Families still breaking the contract (258)
 
 | family | skill | wrong | opaque | arity |
 | --- | --- | --: | --: | --: |
@@ -198,20 +212,6 @@ and claims no arithmetic.
 | `akshift` | reasoning.coding-ciphers |  | 30 |  |
 | `aksmag` | number.scientific-notation |  | 30 |  |
 | `akthink` | reasoning.proof-intro |  | 90 | 30 |
-| `al3cons` | algebra.linear-systems-three-variables |  | 30 |  |
-| `al3sys` | algebra.linear-systems-three-variables |  | 30 |  |
-| `aladd` | algebra.polynomials |  | 30 |  |
-| `alchord` | geometry.circle-theorems |  | 13 | 2 |
-| `alcub` | algebra.factor-theorem |  | 30 |  |
-| `alglp` | algebra.polynomial-gcd-lcm |  | 30 |  |
-| `allcm` | algebra.polynomial-gcd-lcm |  | 30 |  |
-| `almono` | algebra.polynomials |  | 30 |  |
-| `alpdeg` | algebra.polynomials |  | 14 |  |
-| `alpmul` | algebra.polynomials |  | 90 |  |
-| `alpsq` | algebra.polynomial-square-root |  | 60 |  |
-| `alratl` | algebra.rational-expressions |  | 30 |  |
-| `alrop` | algebra.rational-expressions |  | 45 |  |
-| `alsump` | sequences.power-sums |  | 30 |  |
 | `amceva` | geometry.ceva-menelaus |  | 60 |  |
 | `amclock` | measurement.sectors |  | 30 |  |
 | `amfrust` | measurement.frustum |  | 40 |  |
