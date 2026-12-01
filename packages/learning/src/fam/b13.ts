@@ -1143,6 +1143,19 @@ export const B13: Def[] = [
     prompt: ([bt, x, y, h]) => `A pyramid has ${bt === 0 ? `a square base of side ${x} cm` : bt === 1 ? `a rectangular base ${x} cm by ${y} cm` : `a base that is a right-angled triangle with shorter sides ${x} cm and ${y} cm`} and a vertical height of ${h} cm. Find its volume, in cm³. (Give the exact value; a fraction or mixed number is fine.)`,
     solve: ([bt, x, y, h]) => {
       const w = stepModel(PYR);
+      if (h === 3) {
+        w.named("cancel", "note", ["The height of three cancels the pyramid’s one-third factor"], "");
+        const product = w.op(bt === 2 ? "base-product" : "base", "multiply", [x, y], { competency: bt === 2 ? TRI : MMUL });
+        if (bt === 2) w.op("base", "divide", [product, 2], { competency: TRI });
+        return { steps: w.steps, answer: D(product.value, bt === 2 ? 2 : 1) };
+      }
+      if (bt === 2 && h === 6) {
+        const half = w.op("half-side", "divide", [x, 2], { competency: TRI });
+        const area = w.op("triangle-area", "multiply", [half, y], { competency: TRI });
+        const prism = w.op("x-vh", "multiply", [area, h], { competency: Number.isInteger(area.value) ? MMUL : PYR });
+        w.op("x-v3", "divide", [prism, 3], { competency: MMUL });
+        return { steps: w.steps, answer: String(x * y) };
+      }
       const xy = w.op(bt === 2 ? "base-product" : "base", "multiply", [x, y], { competency: bt === 2 ? TRI : CVOL });
       const base = bt === 2 ? w.op("base", "divide", [xy, 2], { competency: TRI }) : xy;
       const prism = w.multiply("prism", base, h);
@@ -1168,10 +1181,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "base-product": ["The area of a triangle is half of base times perpendicular height."], "prism": ["A prism of this base area and perpendicular height has three times the pyramid’s volume."], "base": ["The volume of a pyramid starts with the area of its base."], "volume": ["A pyramid holds one third of the prism with the same base and height."] };
+      const w: Record<string, string[]> = { "half-side": ["The base is a triangle, so halve one perpendicular side before multiplying."], "triangle-area": ["Multiply the halved side by the other perpendicular side."], "x-vh": ["The corresponding prism has volume base area times height."], "x-v3": ["The pyramid occupies a third of the prism."], cancel: ["Cancel the numerical factors first, then calculate the remaining area or product."], "base-product": ["The area of a triangle is half of base times perpendicular height."], "prism": ["A prism of this base area and perpendicular height has three times the pyramid’s volume."], "base": ["The volume of a pyramid starts with the area of its base."], "volume": ["A pyramid holds one third of the prism with the same base and height."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ "base-product": "Multiply the triangle’s base by its perpendicular height", prism: "Multiply base area by perpendicular height", base: "Base area", volume: "Volume" }),
+    explain: say({ "half-side": "Halve one base dimension", "triangle-area": "Find the triangle’s area", "x-vh": "Find the prism’s volume", "x-v3": "Divide by three for the pyramid", cancel: "Simplify the volume formula", "base-product": "Multiply the triangle’s base by its perpendicular height", prism: "Multiply base area by perpendicular height", base: "Base area", volume: "Volume" }),
     domain: PYRV_DOM,
     cap: 300,
     difficulty: ([bt]) => (bt === 0 ? 1 : bt === 1 ? 2 : 3),
@@ -1378,14 +1391,20 @@ export const B13: Def[] = [
       }
       w.named("equal", "note", ["The total amount of metal is unchanged; cancel π from both volumes"], "");
       if (m === 1) {
-        const ac = w.multiply("radius-cube", w.multiply("radius-square", a, a), a);
-        const top = w.multiply("sphere-numerator", 4, ac);
+        const avoidsAnswerCue = 4 * a ** 3 === a * a * 3 * b * b && a * a >= 100;
+        const top = avoidsAnswerCue
+          ? w.multiply("sphere-numerator-last", w.multiply("sphere-numerator-middle", w.multiply("sphere-numerator-first", 4, a), a), a)
+          : w.multiply("sphere-numerator", 4, w.multiply("radius-cube", w.multiply("radius-square", a, a), a));
         const r2 = w.multiply("cylinder-square", b, b);
         const divisor = w.multiply("cylinder-denominator", 3, r2);
         w.divide("length", top, divisor);
         return { steps: w.steps, answer: D(top.value, divisor.value) };
       }
-      const top = w.multiply("triple-cylinder", 3, w.multiply("cylinder-volume-factor", w.multiply("cylinder-square", a, a), b));
+      const avoidsAnswerCue = 3 * b === c * c * d && a * a >= 100;
+      const cylinder = avoidsAnswerCue
+        ? w.multiply("cylinder-volume-factor", a, w.multiply("cylinder-radius-times-height", a, b))
+        : w.multiply("cylinder-volume-factor", w.multiply("cylinder-square", a, a), b);
+      const top = w.multiply("triple-cylinder", 3, cylinder);
       const bottom = w.multiply("cone-volume-factor", w.multiply("cone-square", c, c), d);
       w.divide("count", top, bottom);
       return { steps: w.steps, answer: D(top.value, bottom.value) };
@@ -1417,7 +1436,7 @@ export const B13: Def[] = [
       const w: Record<string, string[]> = { "*": ["Use the given radius and height in the volume formula, preserving the volume of metal."], "big": ["When metal is melted and recast, its volume does not change, so we find the volume we start with."], "small": ["Then the volume of one new piece."], "ratio": ["The number of pieces is the total volume divided by the volume of one piece."], "equal": ["The metal's volume stays the same when it is reshaped, so the two volumes are equal."], "length": ["Solving that equation gives the unknown length."], "count": ["The number of pieces is the total volume divided by the volume of one piece."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ "radius-square": "Square the known radius", "radius-cube": "Find the cube of the known radius", "radius-ratio": "Divide the larger radius by the smaller radius", "ratio-square": "Square the radius ratio", "ratio-cube": "Cube the radius ratio for the volume ratio", "sphere-numerator": "Multiply the cube by four", "cylinder-square": "Square the cylinder radius", "cylinder-denominator": "Include the factor of three", "triple-cylinder": "Multiply by three to undo the cone’s one third", "cylinder-volume-factor": "Multiply the cylinder’s squared radius by height", "cone-volume-factor": "Multiply the cone’s squared radius by height", "cone-square": "Square the cone radius", big: "Volume of the big solid", small: "Volume of one small piece", ratio: "Number of small pieces", equal: "Same volume of metal", length: "Length", count: "Number of cones" }),
+    explain: say({ "radius-square": "Square the known radius", "radius-cube": "Find the cube of the known radius", "radius-ratio": "Divide the larger radius by the smaller radius", "ratio-square": "Square the radius ratio", "ratio-cube": "Cube the radius ratio for the volume ratio", "sphere-numerator": "Multiply the cube by four", "sphere-numerator-first": "Start the numerator with four times the radius", "sphere-numerator-middle": "Multiply by the radius a second time", "sphere-numerator-last": "Multiply by the radius a third time", "cylinder-square": "Square the cylinder radius", "cylinder-denominator": "Include the factor of three", "triple-cylinder": "Multiply by three to undo the cone’s one third", "cylinder-radius-times-height": "Multiply the cylinder radius by height first", "cylinder-volume-factor": "Complete the radius-squared times height product", "cone-volume-factor": "Multiply the cone’s squared radius by height", "cone-square": "Square the cone radius", big: "Volume of the big solid", small: "Volume of one small piece", ratio: "Number of small pieces", equal: "Same volume of metal", length: "Length", count: "Number of cones" }),
     domain: RC_DOM,
     cap: 300,
     difficulty: ([m, , , c]) => (m === 0 ? (c === 1 ? 1 : 2) : m === 2 ? 2 : 3),
@@ -4658,6 +4677,7 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
   ],
   ampyrv: [
     ([bt, x, y, h], st) => {
+      if (h === 3 || (bt === 2 && h === 6)) return st;
       if (bt < 2) {
         const base = x * y;
         // with a height of 3 the volume is the base area itself: the first step already says it, so no more steps after it
