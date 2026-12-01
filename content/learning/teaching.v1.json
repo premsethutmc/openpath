@@ -12274,7 +12274,7 @@
    "kind": "help",
    "competency": "MATH.sequences.virahanka-numbers",
    "title": "Counting rhythms, climbs and tilings: Virahanka numbers",
-   "hash": "bf01aa33",
+   "hash": "84cc71e0",
    "source": "rule",
    "from": "steps",
    "classes": [

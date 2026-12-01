@@ -2316,7 +2316,10 @@ B08.push(
       const [, mode, n] = p;
       const steps = [];
       let [a, b] = [1, 1];
-      for (let i = 2; i <= n; i++) {
+      // the rhythms asked about are counted by the length the start leaves (n − 2 after a long first beat, n − 1 after a short
+      // one): the counts stop there, so no step works past the answer
+      const upTo = mode === 0 ? n : mode === 1 ? n - 2 : n - 1;
+      for (let i = 2; i <= upTo; i++) {
         [a, b] = [b, a + b];
         // step-model@1: the count for length i is the two counts before it added (the length is in the step id)
         steps.push({ id: `len${i}`, op: "add", competency: SEQ, inputs: [a, b - a], value: b });

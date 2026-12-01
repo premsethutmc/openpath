@@ -744,7 +744,7 @@ None.
 | 7 | `agfta` | number.euclid-algorithm | 73 of 87 solution shapes not sampled (67% of candidates) |
 | 7 | `ahfibp` | sequences.virahanka-numbers | 31 of 45 solution shapes not sampled (66% of candidates); 43 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (s#) |
 | 7 | `ahpyr` | algebra.algebra-simplify | 3 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (top) |
-| 7 | `ahrhy` | sequences.virahanka-numbers | 18 of 32 solution shapes not sampled (50% of candidates); 27 new numbers the audit cannot derive |
+| 7 | `ahrhy` | sequences.virahanka-numbers | 19 of 33 solution shapes not sampled (50% of candidates); 34 unverified candidate calculations; 34 new numbers the audit cannot derive |
 | 7 | `ahtile` | geometry.tessellations | 2 unverified candidate calculations; 153 new numbers the audit cannot derive |
 | 7 | `ajmilr` | number.indian-international-numeration | 1 unverified candidate calculations; 13 new numbers the audit cannot derive |
 | 7 | `akpar` | reasoning.parity | 9 of 23 solution shapes not sampled (18% of candidates) |
