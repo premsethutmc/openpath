@@ -30,6 +30,9 @@ export const REGISTERED_SELECTORS = ["frontend/src/curriculum/TeachingContent.ts
       // lab/drive.ts: added with child-lab@1 (test bench only). freshOf reads pool() to stage a simulated child's earlier history with
       // questions it has not been asked; it serves nothing to a learner and is imported only by the lab's scenarios and its test
       "packages/learning/src/lab/drive.ts",
+      // lab/rehearsal.ts: added with class10-rehearsal@1 (measurement only). sampleSkill reads pool() to draw a fixed-seed sample of Class 10
+      // problems for simulated learners; it serves nothing to a learner and is imported only by its script and its test
+      "packages/learning/src/lab/rehearsal.ts",
       // lesson-checks.ts: added in a reviewed change (lesson-checks@1, report only). pageCandidates reads modulePhasePool (phasePool applies
       // selectable()) to rebuild the lesson page's practice candidates exactly as TeachingContent.tsx does; nothing it returns is served
       "packages/learning/src/lesson-checks.ts",
