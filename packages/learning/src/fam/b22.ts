@@ -598,8 +598,9 @@ const P1: Def[] = [
     solve: ([d, q, r, ask]) => {
       const n = d * q + r;
       if (ask === 2) return { steps: [st("dq", "multiply", LD, [d, q], d * q), st("plus", "add", ADD, [d * q, r], n)], answer: n };
-      // step-model@1: the whole-number quotient, the check back (d × q), what is left; asked for the quotient, it is read last
-      const work = [st("long", "quotient", LD, [n, d], q), st("back", "multiply", LD, [d, q], d * q), st("left", "subtract", DR, [n, d * q], r)];
+      // step-model@1: the whole-number quotient (an exact division when nothing is left), the check back (d × q), what is left;
+      // asked for the quotient, it is read last
+      const work = [st("long", r === 0 ? "divide" : "quotient", LD, [n, d], q), st("back", "multiply", LD, [d, q], d * q), st("left", "subtract", DR, [n, d * q], r)];
       return { steps: ask === 0 ? [...work, st("answer", "read", LD, [q], q)] : work, answer: ask === 0 ? q : r };
     },
     // independent: repeated subtraction of the divisor, counting the subtractions
@@ -1084,7 +1085,7 @@ const P2: Def[] = [
         ...(w ? [st(`whole${k}`, "multiply", EQF, [w, bot], w * bot), st(`top${k}`, "add", EQF, [w * bot, top], w * bot + top)] : []),
         st(`rename${k}`, "multiply", EQF, [w * bot + top, L / bot], (w * bot + top) * (L / bot)),
       ];
-      return { steps: [st("common", "lcm", EQF, [b, d], L), ...improper(1, w1, a, b), ...improper(2, w2, c, d), st("combine", op ? "subtract" : "add", FA, [n1, n2], n), st("total", "divide", FA, [n, L], n / L), st("simplify", "simplify", EQF, [n, L], mixedStr(n, L))], answer: mixedStr(n, L) };
+      return { steps: [st("common", gcd(b, d) === 1 ? "multiply" : "lcm", EQF, [b, d], L), ...improper(1, w1, a, b), ...improper(2, w2, c, d), st("combine", op ? "subtract" : "add", FA, [n1, n2], n), st("total", "divide", FA, [n, L], n / L), st("simplify", "simplify", EQF, [n, L], mixedStr(n, L))], answer: mixedStr(n, L) };
     },
     // independent: count pieces of a common size found by stepping through multiples, then check the form
     validate: ([w1, a, b, w2, c, d, op], v) => {
@@ -2298,7 +2299,7 @@ const P3: Def[] = [
       const d5 = -(d1 + d2 + d3 + d4);
       if (mode === 0) return { steps: [st("total", "multiply", AVG, [5, m], 5 * m), st("given", "add", ADD, xs, s), st("fifth", "subtract", SUB, [5 * m, s], 5 * m - s)], answer: 5 * m - s };
       // step-model@1: each deviation is its own subtraction from the mean, then they are added
-      return { steps: [...xs.map((x, i) => st(`dev${i + 1}`, "subtract", AVG, [x, m], x - m)), st("devs", "add", AVG, xs.map((x) => x - m), d1 + d2 + d3 + d4), st("balance", "evaluate", AVG, [d1 + d2 + d3 + d4], d5)], answer: d5 };
+      return { steps: [...xs.map((x, i) => st(`dev${i + 1}`, "subtract", AVG, [x, m], x - m)), st("devs", "add", AVG, xs.map((x) => x - m), d1 + d2 + d3 + d4), st("balance", "subtract", AVG, [0, d1 + d2 + d3 + d4], d5)], answer: d5 };
     },
     // independent: put the fifth value in and level the five numbers out one unit at a time: they must all reach the mean
     validate: ([m, d1, d2, d3, d4, mode], v) => {

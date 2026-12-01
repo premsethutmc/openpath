@@ -60,15 +60,24 @@ shards only run `frontend/src/**`). This contract's test is placed in `frontend/
 
 1. **Done (1 Dec 2026).** The contract, the builder, the audit, the ratchet. 31 pilot families across statistics,
    fractions, percentages, whole-number arithmetic and division, algebra, geometry, coordinates and vectors (listed in
-   the audit). Main had 304 families breaking the contract; 273 remain.
-2. **Next.** The remaining `wrong` families (80), largest first. Most are a single mislabelled step: a whole-number
+   the audit). Main had 304 families breaking the contract; 273 remain. Squares are written as `x × x` and powers as
+   repeated multiplication, so recovery's existing checks (times tables, signed products) apply to them. An exact long
+   division stays a `divide` step, so diagnostic questions for division keep their source.
+2. **Next: every operand derived, two numbers per step.** The pilot steps are true, but some operands are still
+   written in rather than derived. For example, the factor 7 in `rename: 3 × 7` is 42 ÷ 6 worked out in the code, and
+   sums of three or more numbers are one step. Recovery checks a step with two numbers in and one out, so the contract
+   tightens to: an arithmetic step takes two operands, and each operand is a number given in the question or the
+   result of an earlier step (`from`). The old hidden-arithmetic detector reports exactly these cases for the pilot
+   families. Its baselines were re-recorded with `--accept` and that reason, because the families' steps were wrong or
+   opaque before and could not be evaluated at all.
+3. **Then.** The remaining `wrong` families (80), largest first. Most are a single mislabelled step: a whole-number
    quotient written as `divide`, a percentage missing its × 100, a perimeter written as one addition.
-3. **Then.** The `opaque` families (178). Most use an arithmetic op as a label for a method step with text inputs
+4. **Then.** The `opaque` families (178). Most use an arithmetic op as a label for a method step with text inputs
    ("row 1 of A" × "columns of B", "Σfx"). Each becomes a named step plus the arithmetic shown underneath, as
    `matrixProductSteps` already does for entries.
-4. **Then.** With every family clean, `op` becomes a closed vocabulary, and recovery reads operations straight from the
+5. **Then.** With every family clean, `op` becomes a closed vocabulary, and recovery reads operations straight from the
    steps. The hidden-arithmetic detector, its baselines and the `needs` declarations are retired.
-5. **Curriculum expansion stays frozen** until step 3 is done. Teaching and lesson work is unaffected.
+6. **Curriculum expansion stays frozen** until step 4 is done. Teaching and lesson work is unaffected.
 
 ## Paused
 

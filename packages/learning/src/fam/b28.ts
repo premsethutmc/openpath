@@ -58,7 +58,7 @@ const fword: Def = {
       steps: [
         st("operation", "choose", FADD, [op ? "take away" : "join"], op ? "subtract" : "add"),
         // step-model@1: the common bottom, each top renamed, the tops combined, the result over the common bottom
-        st("common", "lcm", EQF, [b, d], l),
+        st("common", gcd(b, d) === 1 ? "multiply" : "lcm", EQF, [b, d], l),
         st("rename-1", "multiply", EQF, [a, l / b], x),
         st("rename-2", "multiply", EQF, [c, l / d], y),
         st("combine", op ? "subtract" : "add", FADD, [x, y], r),

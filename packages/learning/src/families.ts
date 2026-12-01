@@ -387,7 +387,8 @@ const F: Def[] = [
     },
     reject: ([a, n]) => (a < 2 || a > 12 || n < 2 || n > 5 || powerOf(a, n) > 100000 ? "Only powers aⁿ with 2 ≤ a ≤ 12, 2 ≤ n ≤ 5 (up to 100 000) are supported." : null),
     prompt: ([a, n]) => `${a}${String(n).replace(/./g, (c) => SUP[c])} = ?`,
-    solve: ([a, n]) => ({ steps: [{ id: "power", op: "power", competency: EXP, inputs: [a, n], value: powerOf(a, n) }], answer: powerOf(a, n) }),
+    // step-model@1: a power is repeated multiplication, one multiplication at a time (a × a, then × a again …); the last is "power"
+    solve: ([a, n]) => ({ steps: Array.from({ length: n - 1 }, (_, i) => ({ id: i === n - 2 ? "power" : `power${i + 2}`, op: "multiply", competency: EXP, inputs: [powerOf(a, i + 1), a], value: powerOf(a, i + 2) })), answer: powerOf(a, n) }),
     validate: ([a, n], v) => v === Number(BigInt(a) ** BigInt(n)),
     bugs: ([a, n]) => [
       powerSlip(a, n, a * n, "conceptual"),
@@ -396,7 +397,7 @@ const F: Def[] = [
     ],
     variants: (p) => pairs(p, [[2, 9], [2, 4]], ([a, n]) => powerOf(a, n) <= 1300),
     stepWhy: () => ["A power means multiplying the base by itself. The small raised number says how many times the base is used."],
-    explain: (s) => `${[...Array(Number(s.inputs[1]))].map(() => s.inputs[0]).join(" × ")} = ${show(s.value)}`,
+    explain: (s) => `${s.inputs[0]} × ${s.inputs[1]} = ${show(s.value)}`,
   },
   {
     id: "dist",
@@ -841,7 +842,8 @@ const F: Def[] = [
       const l = (b * d) / gcd(b, d), EQ = "MATH.number.equivalent-fractions";
       // step-model@1: the common bottom, each top renamed, the tops added, the sum over the common bottom
       const r = stepModel("MATH.number.fraction-add");
-      r.named("common", "lcm", [b, d], l, { competency: EQ });
+      if (gcd(b, d) === 1) r.op("common", "multiply", [b, d], { competency: EQ });
+      else r.named("common", "lcm", [b, d], l, { competency: EQ });
       const ta = r.op("rename-1", "multiply", [a, l / b], { competency: EQ }), tc = r.op("rename-2", "multiply", [c, l / d], { competency: EQ });
       const top = r.add("add", ta, tc);
       const sum = r.divide("total", top, l);

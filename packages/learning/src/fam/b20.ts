@@ -1003,8 +1003,9 @@ export const B20: Def[] = [
       // step-model@1: each x·P(x), their sum E(X); each x·x·P(x), their sum E(X²); E(X) squared; then the difference
       const P = w.map((v) => v / T);
       const xp = xs.map((x, i) => st(`xp${i + 1}`, "multiply", RV, [x, P[i]], x * P[i]));
-      const x2p = xs.map((x, i) => st(`x2p${i + 1}`, "multiply", RV, [x, x, P[i]], x * x * P[i]));
-      return { steps: [...xp, st("mean", "add", RV, xp.map((s) => s.value as number), mu), ...x2p, st("ex2", "add", RV, x2p.map((s) => s.value as number), ex2), st("mean-squared", "power", RV, [mu, 2], mu * mu), st("var", "subtract", RV, [ex2, mu * mu], ex2 - mu * mu)], answer: ex2 - mu * mu };
+      const x2 = xs.map((x, i) => st(`x2-${i + 1}`, "multiply", RV, [x, x], x * x));
+      const x2p = xs.map((x, i) => st(`x2p${i + 1}`, "multiply", RV, [x * x, P[i]], x * x * P[i]));
+      return { steps: [...xp, st("mean", "add", RV, xp.map((s) => s.value as number), mu), ...x2.flatMap((s, i) => [s, x2p[i]]), st("ex2", "add", RV, x2p.map((s) => s.value as number), ex2), st("mean-squared", "multiply", RV, [mu, mu], mu * mu), st("var", "subtract", RV, [ex2, mu * mu], ex2 - mu * mu)], answer: ex2 - mu * mu };
     },
     // independent: weighted squared deviations from the mean of the listed outcomes
     validate: (p, v) => {
@@ -1033,7 +1034,7 @@ export const B20: Def[] = [
         "ex2": ["The shortcut formula for variance uses the mean of the squares, E(X²)."],
         "var": ["Var(X) = E(X²) − [E(X)]². This comes from expanding the average of (X − mean)²."],
       }),
-    explain: (s) => (/^xp\d/.test(s.id) ? `${F(Number(s.inputs[0]))} × ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}` : /^x2p\d/.test(s.id) ? `${F(Number(s.inputs[0]))}² × ${F(Number(s.inputs[2]))} = ${F(Number(s.value))}` : s.id === "mean" ? `E(X) = Σ x P(x) = ${F(Number(s.value))}` : s.id === "ex2" ? `E(X²) = Σ x² P(x) = ${F(Number(s.value))}` : s.id === "mean-squared" ? `[E(X)]² = (${F(Number(s.inputs[0]))})² = ${F(Number(s.value))}` : `Var(X) = E(X²) − [E(X)]² = ${F(Number(s.inputs[0]))} − ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}`),
+    explain: (s) => (/^xp\d/.test(s.id) ? `${F(Number(s.inputs[0]))} × ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}` : /^x2-\d/.test(s.id) ? `${F(Number(s.inputs[0]))} × ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}` : /^x2p\d/.test(s.id) ? `${F(Number(s.inputs[0]))} × ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}` : s.id === "mean" ? `E(X) = Σ x P(x) = ${F(Number(s.value))}` : s.id === "ex2" ? `E(X²) = Σ x² P(x) = ${F(Number(s.value))}` : s.id === "mean-squared" ? `[E(X)]² = (${F(Number(s.inputs[0]))})² = ${F(Number(s.value))}` : `Var(X) = E(X²) − [E(X)]² = ${F(Number(s.inputs[0]))} − ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}`),
     domain: D_RV,
     keep: K_RV,
     cap: 400,
@@ -1344,7 +1345,7 @@ export const B20: Def[] = [
       const Q = xs.reduce((a, x, i) => a + f[i] * x * x, 0);
       const v = (N * Q - S * S) / (N * N);
       // step-model@1: x̄², worked out, is what is taken away from Σfx²/N
-      return { steps: [st("mean", "divide", MEAN, [S, N], S / N), st("ex2", "divide", DISP, [Q, N], Q / N), st("mean-squared", "power", DISP, [S / N, 2], (S / N) ** 2), st("var", "subtract", DISP, [Q / N, (S / N) ** 2], v)], answer: v };
+      return { steps: [st("mean", "divide", MEAN, [S, N], S / N), st("ex2", "divide", DISP, [Q, N], Q / N), st("mean-squared", "multiply", DISP, [S / N, S / N], (S / N) ** 2), st("var", "subtract", DISP, [Q / N, (S / N) ** 2], v)], answer: v };
     },
     // independent: the pairwise formula σ² = ΣΣ fᵢfⱼ(xᵢ − xⱼ)² / (2N²)
     validate: (p, v) => {
@@ -2521,7 +2522,7 @@ export const B20: Def[] = [
       // step-model@1: AB one coordinate at a time, each square, their sum, then the root
       const ax = ["x", "y", "z"];
       const parts = d.map((c, i) => st(`d${ax[i]}`, "subtract", VA, [x[i + 3], x[i]], c));
-      const sqs = d.map((c, i) => st(`d${ax[i]}2`, "power", VA, [c, 2], c * c));
+      const sqs = d.map((c, i) => st(`d${ax[i]}2`, "multiply", VA, [c, c], c * c));
       return { steps: [...parts, st("vector", "write", VA, d, tupS(d)), ...sqs, st("square", "add", VA, d.map((c) => c * c), len2(d)), st("root", "root", SURDS, [len2(d)], rootS(len2(d)))], answer: rootS(len2(d)) };
     },
     // independent: Math.hypot of the coordinate differences

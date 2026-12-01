@@ -2338,8 +2338,8 @@ export const B15: Def[] = [
         { id: "conjugate", op: "conjugate", competency: QC, inputs: [a, b], value: cconj(a, b) },
         // step-model@1: (a + bi) + (a − bi) = a + a; (a + bi)(a − bi) = a² + b², each square its own step
         { id: "sum", op: "add", competency: QC, inputs: [a, a], value: 2 * a },
-        { id: "a-squared", op: "power", competency: QC, inputs: [a, 2], value: a * a },
-        { id: "b-squared", op: "power", competency: QC, inputs: [b, 2], value: b * b },
+        { id: "a-squared", op: "multiply", competency: QC, inputs: [a, a], value: a * a },
+        { id: "b-squared", op: "multiply", competency: QC, inputs: [b, b], value: b * b },
         { id: "product", op: "add", competency: QC, inputs: [a * a, b * b], value: a * a + b * b },
         { id: "coefficients", op: "scale-coefficients", competency: QUAD, inputs: [k], value: tup(-2 * a * k, k * (a * a + b * b)) },
       ],

@@ -3673,7 +3673,7 @@
    "kind": "card",
    "competency": "MATH.number.exponents",
    "title": "Use integer exponent laws",
-   "hash": "34ef7c52",
+   "hash": "775a8a01",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4014,7 +4014,7 @@
    "kind": "card",
    "competency": "MATH.number.modular-arithmetic",
    "title": "Use congruence modulo n",
-   "hash": "e49d15a7",
+   "hash": "5fbcd7e8",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -9826,7 +9826,7 @@
    "kind": "help",
    "competency": "MATH.number.fraction-add",
    "title": "Adding and subtracting fractions in everyday stories",
-   "hash": "268f2920",
+   "hash": "ac944611",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14969,7 +14969,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomial-zeros",
    "title": "A quadratic polynomial from its zeros",
-   "hash": "cde2736b",
+   "hash": "a6109750",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16680,7 +16680,7 @@
    "kind": "help",
    "competency": "MATH.number.modular-arithmetic",
    "title": "The least non-negative residue modulo n",
-   "hash": "83c8b371",
+   "hash": "f5ae9b53",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17145,7 +17145,7 @@
    "kind": "help",
    "competency": "MATH.algebra.quadratic-complex",
    "title": "A real quadratic from one complex root",
-   "hash": "204515bc",
+   "hash": "8cc3722f",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19997,7 +19997,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.space-coordinates",
    "title": "The distance between two points in space",
-   "hash": "1d7eee7c",
+   "hash": "6c110101",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20944,7 +20944,7 @@
    "kind": "help",
    "competency": "MATH.vectors.algebra",
    "title": "Magnitude of the vector joining two points",
-   "hash": "5b9a35bf",
+   "hash": "3a271f64",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21145,7 +21145,7 @@
    "kind": "help",
    "competency": "MATH.probability.random-variables",
    "title": "Variance of a discrete random variable",
-   "hash": "c0eac5d2",
+   "hash": "d5db9ac1",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21295,7 +21295,7 @@
    "kind": "help",
    "competency": "MATH.statistics.dispersion",
    "title": "Variance of a frequency distribution",
-   "hash": "d704f541",
+   "hash": "5072dfcc",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22440,7 +22440,7 @@
    "kind": "help",
    "competency": "MATH.statistics.averages-intro",
    "title": "A missing value from the mean, and deviations from the mean",
-   "hash": "5f05268c",
+   "hash": "48bd3ab4",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -23256,7 +23256,7 @@
    "kind": "help",
    "competency": "MATH.number.exponents",
    "title": "A power of a whole number",
-   "hash": "0b2ebfe6",
+   "hash": "80fcb6db",
    "source": "rule",
    "from": "steps",
    "classes": [

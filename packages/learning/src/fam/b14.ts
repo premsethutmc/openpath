@@ -503,8 +503,8 @@ export const B14: Def[] = [
     solve: ([N, n]) => {
       const q = Math.floor(N / n);
       const r = N - q * n;
-      // step-model@1: the whole-number quotient, the multiple it makes, then what is left above it
-      return { steps: [step("quotient", "quotient", N < 0 ? INT : DIVR, [N, n], q), step("multiple", "multiply", N < 0 ? INT : DIVR, [n, q], q * n), step("residue", "subtract", MOD, [N, q * n], r)], answer: r };
+      // step-model@1: the whole-number quotient (the multiple it makes, q × n, is added as its own step below: x-qn)
+      return { steps: [step("quotient", "quotient", N < 0 ? INT : DIVR, [N, n], q), step("residue", "subtract", MOD, [N, q * n], r)], answer: r };
     },
     // independent: step from the answer to N in jumps of n; it must land exactly
     validate: ([N, n], v) => {
@@ -534,7 +534,7 @@ export const B14: Def[] = [
       const w: Record<string, string[]> = { "quotient": ["The remainder must be between 0 and one less than the modulus, so we use the largest multiple that is not bigger than the number, even for a negative number."], "residue": ["What is left above that multiple is the remainder."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "quotient" ? `The largest multiple of ${s.inputs[1]} not above ${n_(Number(s.inputs[0]))} is ${s.inputs[1]} × ${n_(Number(s.value))}` : s.id === "multiple" ? `${s.inputs[0]} × ${n_(Number(s.inputs[1]))} = ${n_(Number(s.value))}` : `${n_(Number(s.inputs[0]))} − (${n_(Number(s.inputs[1]))}) = ${s.value}, which is between 0 and the modulus`),
+    explain: (s) => (s.id === "quotient" ? `The largest multiple of ${s.inputs[1]} not above ${n_(Number(s.inputs[0]))} is ${s.inputs[1]} × ${n_(Number(s.value))}` : `${n_(Number(s.inputs[0]))} − (${n_(Number(s.inputs[1]))}) = ${s.value}, which is between 0 and the modulus`),
     domain: [[-80, 250], [3, 13]],
     keep: ([N, n]) => Math.abs(N) >= n && N % n !== 0,
     cap: 400,

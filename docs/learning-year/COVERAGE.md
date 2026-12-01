@@ -399,7 +399,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | meet: Where a line meets y = x², by trying whole numbers | `MATH.algebra.linear-equations` | 13 | 0 | 0/13/0 | `160d13a5` |
 | above: Which graph is higher at a point | `MATH.algebra.functions` | 215 | 0 | 215/0/0 | `3cf29737` |
 | alp: The area between a parabola and a line | `MATH.calculus.area-integrals` | 17 | 0 | 0/0/17 | `6cd0f1f4` |
-| pow: A power of a whole number | `MATH.number.exponents` | 42 | 0 | 15/11/16 | `c9172b8d` |
+| pow: A power of a whole number | `MATH.number.exponents` | 42 | 0 | 15/11/16 | `d7489fb3` |
 | dist: Expanding a(x + b) | `MATH.algebra.identities-intro` | 132 | 0 | 57/45/30 | `24831898` |
 | expand: Expanding (x + a)(x + b) | `MATH.algebra.identities` | 144 | 0 | 36/36/72 | `3b99ba99` |
 | dpow: The derivative of k xⁿ at a point | `MATH.calculus.derivative-rules` | 138 | 0 | 36/56/46 | `e3f78c9b` |
@@ -1038,7 +1038,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | amline: Tangent, secant or not meeting the circle? | `MATH.geometry.circle-tangents` | 400 | 0 | 190/20/190 | `89e16181` |
 | amctan: Common tangents to two circles: how many, and how long | `MATH.geometry.circle-tangents` | 400 | 0 | 0/232/168 | `b6da4b61` |
 | ammen: Testing concurrency with Ceva's theorem and collinearity with Menelaus' theorem | `MATH.geometry.ceva-menelaus` | 1526 | 0 | 0/1026/500 | `7bd359d1` |
-| anmod: The least non-negative residue modulo n | `MATH.number.modular-arithmetic` | 400 | 0 | 138/179/83 | `ccaccd30` |
+| anmod: The least non-negative residue modulo n | `MATH.number.modular-arithmetic` | 400 | 0 | 138/179/83 | `01087882` |
 | ancong: Solving a linear congruence ax ≡ b (mod n) | `MATH.number.modular-arithmetic` | 300 | 0 | 52/35/213 | `bdbb8c05` |
 | anweek: Day of the week after d days (modulo 7) | `MATH.number.modular-arithmetic` | 300 | 0 | 15/151/134 | `a0ab55c9` |
 | anbag: Probability of a colour drawn from a bag | `MATH.probability.classical` | 400 | 0 | 36/174/190 | `84d2abea` |
@@ -1330,7 +1330,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | atindu: Probabilities of independent events | `MATH.probability.independent-events` | 324 | 0 | 81/81/162 | `f74148a2` |
 | atindt: Independent or mutually exclusive? | `MATH.probability.independent-events` | 400 | 0 | 87/108/205 | `b6877130` |
 | atrvmean: Mean of a discrete random variable | `MATH.probability.random-variables` | 400 | 0 | 266/67/67 | `e42057a1` |
-| atrvvar: Variance of a discrete random variable | `MATH.probability.random-variables` | 400 | 0 | 0/266/134 | `e6d0c775` |
+| atrvvar: Variance of a discrete random variable | `MATH.probability.random-variables` | 400 | 0 | 0/266/134 | `265b8e75` |
 | attotal: The law of total probability (two bags) | `MATH.probability.total-probability` | 400 | 0 | 80/160/160 | `ee17675f` |
 | atconv: A statement and its converse | `MATH.reasoning.logic` | 271 | 0 | 104/138/29 | `5caee77c` |
 | atcex: A counterexample to a 'prime for every n' claim | `MATH.reasoning.logic` | 126 | 0 | 65/36/25 | `af4b44fa` |
@@ -1515,7 +1515,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 - With a complete learning module (validate@1): **345/347 (99%)**; with an incomplete module: 0; with none: 2
 - Modules: 345 (hand-written 24, synthesised from blueprints 321)
 - Problem families (generated questions with independent checks): 1119
-- Review registry (repository copy): draft 1457, submitted 7, changes_requested 0, rejected 0, approved 0, released 0 (families and modules)
+- Review registry (repository copy): draft 1458, submitted 6, changes_requested 0, rejected 0, approved 0, released 0 (families and modules)
 
 | Category | Competencies |
 |---|---|

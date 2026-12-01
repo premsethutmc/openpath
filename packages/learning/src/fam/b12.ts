@@ -1732,7 +1732,7 @@ export const B12: Def[] = [
       const P = kind === 0 ? u * u - v : v;
       // step-model@1: kind 0 (zeros u ± √v): sum 2 × u, product u² − v, each worked out; kind 1: sum and product are read off
       const work = kind === 0
-        ? [st("sum", "multiply", SURD, [2, u], S), st("square", "power", IDN, [u, 2], u * u), st("product", "subtract", IDN, [u * u, v], P)]
+        ? [st("sum", "multiply", SURD, [2, u], S), st("square", "multiply", IDN, [u, u], u * u), st("product", "subtract", IDN, [u * u, v], P)]
         : [st("sum", "read", ZER, [u], S), st("product", "read", ZER, [v], P)];
       return { steps: [...work, st("form", "write", ZER, [S, P], pl([1, -S, P]))], answer: pl([1, -S, P]) };
     },

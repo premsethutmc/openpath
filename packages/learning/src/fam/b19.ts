@@ -1139,7 +1139,7 @@ const asdist3: Def = {
     // step-model@1: each difference, each square, their sum, then the root
     const ax = ["x", "y", "z"];
     const diffs = d.map((x, i) => S(`d${ax[i]}`, "subtract", SPC, [p[i + 3], p[i]], x));
-    const squares = d.map((x, i) => S(`d${ax[i]}2`, "power", SPC, [x, 2], x * x));
+    const squares = d.map((x, i) => S(`d${ax[i]}2`, "multiply", SPC, [x, x], x * x));
     return { steps: [...diffs, ...squares, S("squares", "add", SPC, d.map((x) => x * x), N), S("root", "evaluate", "MATH.number.radicals", [N], sq(R_(1), N))], answer: sq(R_(1), N) };
   },
   // independent: |PQ|² = |P|² + |Q|² − 2 P·Q (the cosine rule with the origin), compared with the answer squared
