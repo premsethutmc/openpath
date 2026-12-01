@@ -218,8 +218,10 @@ describe("grouped statistics: the third sign key of Σfd", () => {
   test("return to the original, right and alone; solved after help", () => {
     const back = rows.findIndex((r) => r.phase === "return");
     expect([rows[back].qid, rows[back].response, rows[back].right, rows[back].activity]).toEqual([Q, "85", true, "original"]);
-    // (the second question was gen:angmean:0,1,66 until exposed@3 made the half class width, 5 ÷ 2 = 2.5, a step)
-    expect(rows.slice(back + 1).filter((r) => r.qid).map((r) => [r.qid, r.right])).toEqual([["gen:angstep:0,5,2,131", true], ["gen:angmedian:0,1,174:mc", true]]);
+    // (the second question was gen:angmean:0,1,66 until exposed@3 made the half class width, 5 ÷ 2 = 2.5, a step; then
+    // gen:angmedian:0,1,174:mc until exposed@4 worked the mode formula as steps, so a mode question now shares the grouped-data
+    // keys and is the one drawn)
+    expect(rows.slice(back + 1).filter((r) => r.qid).map((r) => [r.qid, r.right])).toEqual([["gen:angstep:0,5,2,131", true], ["gen:angmode:4,1,51", true]]);
     expect(end.phase).toBe("solved_after_help");
   });
   test("return-after-repair@1: after the lesson, only integer addition is asked, then the problem comes straight back", () => {

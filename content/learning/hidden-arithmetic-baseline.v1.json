@@ -2,10 +2,10 @@
   "version": "hidden-arithmetic@1",
   "samples": 8,
   "counts": {
-    "exposed": 391,
-    "partly-hidden": 72,
+    "exposed": 408,
+    "partly-hidden": 71,
     "hidden": 149,
-    "no-arithmetic": 507
+    "no-arithmetic": 491
   },
   "families": {
     "aamake": {
@@ -293,10 +293,6 @@
       "hiddenSteps": 2
     },
     "ampyrs": {
-      "verdict": "partly-hidden",
-      "hiddenSteps": 1
-    },
-    "ampyrv": {
       "verdict": "partly-hidden",
       "hiddenSteps": 1
     },

@@ -521,6 +521,12 @@ function sumpWork(c: Calc, [f, n, a, b]: number[]): number {
   return b === 0 ? t1 : c.add("total", t, c.mul("number-part", b * b, n));
 }
 const SUMP_OPS: Record<string, [string, string]> = {
+  "find-a": ["a = second base − first base", "The numbers being squared go up by the same step each time; that step is a, the number in front of k."],
+  "find-b": ["b = first base − a", "The first number being squared is a × 1 + b, so take a away from it to get b. It can be negative."],
+  "a-squared": ["a² = a × a", "The general term is (ak + b)² = a²k² + 2abk + b². Square the number in front of k first: multiply it by itself."],
+  "b-squared": ["b² = b × b", "The number term of (ak + b)² is b², b times itself. Two negatives give a positive, so b² is never negative."],
+  "two-a": ["2 × a", "The middle term of (ak + b)² is 2abk, so first double a."],
+  "two-ab": ["2a × b", "Then multiply by b, keeping its sign: a positive times a negative is negative."],
   "next": ["n + 1", "Σk = n(n + 1)/2, so we need n + 1 first."],
   "n-times-next": ["n(n + 1)", "Multiply n by n + 1; both the formula for Σk and for Σk² use this product."],
   "sum-k": ["Σk = n(n + 1) ÷ 2", "Half of n(n + 1) is the sum 1 + 2 + … + n."],
@@ -1730,7 +1736,13 @@ export const B12: Def[] = [
     solve: ([kind, u, v]) => {
       const S = kind === 0 ? 2 * u : u;
       const P = kind === 0 ? u * u - v : v;
-      return { steps: [st("sum", "add", SURD, [kind, u, v], S), st("product", "multiply", kind === 0 ? IDN : ZER, [kind, u, v], P), st("form", "write", ZER, [S, P], pl([1, -S, P]))], answer: pl([1, -S, P]) };
+      // exposed@4: the sum and the product of u + √v and u − √v worked as steps (2 × u; u × u, then − v), and the x coefficient
+      // as the sum with its sign changed, (−1) × sum; the method's steps no longer carry the question's parameters as numbers
+      const c = calc(ZER);
+      if (kind === 0) { c.mul("two-u", 2, u); c.sub("u2-minus-v", c.mul("u-squared", u, u), v); }
+      if (S !== 0) c.mul("b-coefficient", -1, S);
+      const late = new Set(["b-coefficient"]);
+      return { steps: [...c.steps.filter((x) => !late.has(x.id)), st("sum", "add", SURD, [], S), st("product", "multiply", kind === 0 ? IDN : ZER, [], P), ...c.steps.filter((x) => late.has(x.id)), st("form", "write", ZER, [S, P], pl([1, -S, P]))], answer: pl([1, -S, P]) };
     },
     // independent: kind 0: the answer must vanish at both zeros and equal (x − r₁)(x − r₂); kind 1: find its zeros
     // (real or complex) and add and multiply them
@@ -3278,8 +3290,17 @@ export const B12: Def[] = [
       return `Find the area of the quadrilateral ABCD with vertices A${tup(...V[0])}, B${tup(...V[1])}, C${tup(...V[2])} and D${tup(...V[3])}, in square units.`;
     },
     solve: (p) => {
-      const S = quadS(quadV(p));
-      return { steps: [st("sum", "evaluate", PA, p, S), st("half", "divide", TAREA, [S, 2], Math.abs(S) / 2)], answer: Math.abs(S) / 2 };
+      const V = quadV(p), S = quadS(V);
+      // exposed@4: the shoelace sum one operation at a time: for each pair of corners in turn, xᵢ × yⱼ and xⱼ × yᵢ with their
+      // signs, their difference, then the running total; the method's step then states the sum with the coordinates as given
+      const c = calc(PA);
+      let run = 0;
+      V.forEach((P, i) => {
+        const Q2 = V[(i + 1) % 4];
+        const d = c.sub(`term${i + 1}`, c.mul(`down${i + 1}`, P[0], Q2[1]), c.mul(`up${i + 1}`, Q2[0], P[1]));
+        run = i === 0 ? d : c.add(`total${i + 1}`, run, d);
+      });
+      return { steps: [...c.steps, st("sum", "evaluate", PA, V.flat(), S), st("half", "divide", TAREA, [S, 2], Math.abs(S) / 2)], answer: Math.abs(S) / 2 };
     },
     // independent: split ABCD into the four triangles OAB, OBC, OCD, ODA (the origin is inside) and find each by Pick's
     // theorem
@@ -3456,7 +3477,16 @@ export const B12: Def[] = [
       return `Solve ${lin([[a1, "x"], [b1, "y"], [-c1, ""]])} = 0 and ${lin([[a2, "x"], [b2, "y"], [-c2, ""]])} = 0 by cross-multiplication. Which is the correct cross-multiplication statement?`;
     },
     choices: (p) => perm(p, 4).map((i) => methOpts(p)[i].text),
-    solve: (p) => ({ steps: [st("method", "rewrite", SYS, [p[0]], methOpts(p)[0].text), st("solve", "solve", LIN, [], tup(p[5], p[6]))], answer: perm(p, 4).indexOf(0) }),
+    solve: (p) => {
+      // exposed@4: the division that the method's equation leaves is its own step: kx = r gives x = r ÷ k; the
+      // cross-multiplication ratios give x = (x's denominator) ÷ (the last denominator), and y the same way
+      const [m, a1, b1, a2, b2, x, y] = p;
+      const c1 = a1 * x + b1 * y, c2 = a2 * x + b2 * y;
+      const D = a1 * b2 - a2 * b1;
+      const k = m === 0 ? a2 - b2 * a1 : D, r = m === 0 ? c2 - b2 * c1 : c1 * b2 - c2 * b1;
+      const divs: Step[] = m === 2 ? [st("x-value", "divide", SYS, [b1 * -c2 - b2 * -c1, D], x), st("y-value", "divide", SYS, [-c1 * a2 + c2 * a1, D], y)] : [st("x-value", "divide", SYS, [r, k], x)];
+      return { steps: [st("method", "rewrite", SYS, [m], methOpts(p)[0].text), ...divs, st("solve", "solve", LIN, [], tup(x, y))], answer: perm(p, 4).indexOf(0) };
+    },
     // independent: solve the chosen option for x (and y), and substitute into both original equations
     validate: (p, v) => {
       if (typeof v !== "number") return false;
@@ -3473,10 +3503,19 @@ export const B12: Def[] = [
     bugs: (p) => methOpts(p).slice(1).map((o, j) => B(o.id, "procedural", p[0] === 1 ? SYS : p[0] === 0 ? LIN : SYS, o.says, perm(p, 4).indexOf(j + 1))),
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "method": ["Using one equation to replace a letter in the other leaves one equation with one unknown."], "solve": ["Solving it and putting the answer back gives both unknowns."] };
+      const w: Record<string, string[]> = {
+        "method": ["Using one equation to replace a letter in the other leaves one equation with one unknown."],
+        "x-value": ["The number in front of x multiplies x, so divide by it to get x alone. With cross-multiplication, x is its denominator divided by the last denominator. Two negatives give a positive; a negative and a positive give a negative."],
+        "y-value": ["In the same way, y is its denominator divided by the last denominator. Watch the signs: two negatives give a positive."],
+        "solve": ["Solving it and putting the answer back gives both unknowns."],
+      };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "method" ? `${["Substituting", "Eliminating y", "Cross-multiplying"][Number(s.inputs[0])]} gives ${s.value}` : `which leads to the solution ${s.value}`),
+    explain: (s) => {
+      const pn = (v: number) => (v < 0 ? `(${N(v)})` : N(v));
+      if (s.id === "x-value" || s.id === "y-value") return `${s.id[0]} = ${N(Number(s.inputs[0]))} ÷ ${pn(Number(s.inputs[1]))} = ${N(Number(s.value))}`;
+      return s.id === "method" ? `${["Substituting", "Eliminating y", "Cross-multiplying"][Number(s.inputs[0])]} gives ${s.value}` : `which leads to the solution ${s.value}`;
+    },
     domain: [[0, 2], [1, 5], [-4, 4], [1, 5], [-4, 4], [-5, 5], [-5, 5]],
     cap: 450,
     difficulty: ([m]) => (m === 0 ? 1 : m === 1 ? 2 : 3),
@@ -3700,7 +3739,16 @@ export const B12: Def[] = [
       const w = calc(PS);
       sumpWork(w, [f, n, a, b]);
       const late = new Set(["a-part", "square-part", "middle-part", "partial", "number-part", "total"]);
-      return { steps: [st("general", "write", PS, [f, a, b], f === 0 ? `k² + ${a === 1 ? "" : a}k` : f === 1 ? pl([a * a, 2 * a * b, b * b], "k") : `k³ + ${a === 1 ? "" : a}k²`), ...w.steps.filter((x) => !late.has(x.id)), st("formulas", "evaluate", PS, [n], `${S1}, ${S2}, ${S3}`), ...w.steps.filter((x) => late.has(x.id)), st("combine", "add", PS, [], v)], answer: v };
+      // exposed@4: (ak + b)² = a²k² + 2abk + b²: each number of the general term is worked before it is written
+      const t = calc(PS);
+      if (f === 1) {
+        // the bases go up by a each time (second − first), and the first base is a + b, so b = first − a
+        t.sub("find-a", 2 * a + b, a + b);
+        t.sub("find-b", a + b, a);
+        if (a !== 1) t.mul("a-squared", a, a);
+        if (b !== 0) { t.mul("b-squared", b, b); t.mul("two-ab", t.mul("two-a", 2, a), b); }
+      }
+      return { steps: [...t.steps, st("general", "write", PS, [f, a, b], f === 0 ? `k² + ${a === 1 ? "" : a}k` : f === 1 ? pl([a * a, 2 * a * b, b * b], "k") : `k³ + ${a === 1 ? "" : a}k²`), ...w.steps.filter((x) => !late.has(x.id)), st("formulas", "evaluate", PS, [n], `${S1}, ${S2}, ${S3}`), ...w.steps.filter((x) => late.has(x.id)), st("combine", "add", PS, [], v)], answer: v };
     },
     // independent: add the n terms one by one
     validate: ([f, n, a, b], v) => {
@@ -4269,6 +4317,17 @@ function gcdPolys([k, a, b, c, d]: number[]): number[][] {
 function quadV([a1, b1, a2, b2, a3, b3, a4, b4]: number[]): P2[] {
   return [[-a1, -b1], [a2, -b2], [a3, b3], [-a4, b4]];
 }
+/** exposed@4: alquad's shoelace sum, one operation at a time (corner i with the next corner j, D with A at the end). */
+const SUB_ = "₁₂₃₄";
+const QUAD_OPS: Record<string, [string, string]> = Object.fromEntries([0, 1, 2, 3].flatMap((i) => {
+  const a = SUB_[i], b = SUB_[(i + 1) % 4];
+  return [
+    [`down${i + 1}`, [`x${a} × y${b}`, "Multiply this corner's x by the next corner's y. Keep the signs: different signs give a negative product, the same signs a positive one."]],
+    [`up${i + 1}`, [`x${b} × y${a}`, "Then the other way: the next corner's x times this corner's y, with the same sign rule."]],
+    [`term${i + 1}`, [`x${a}y${b} − x${b}y${a}`, "Take the second product away from the first. Taking away a negative number adds it."]],
+    ...(i > 0 ? [[`total${i + 1}`, ["Add it to the total so far", "Add the differences with their signs; adding a negative number takes away."]]] : []),
+  ];
+}));
 /** Twice the signed area of a polygon (shoelace sum). */
 function quadS(V: P2[]): number {
   return V.reduce((s, P, i) => s + P[0] * V[(i + 1) % V.length][1] - V[(i + 1) % V.length][0] * P[1], 0);
@@ -4558,6 +4617,13 @@ const OPS: Record<string, Record<string, [string, string]>> = {
     "radius-squared": ["The radius squared", "The radius is the longest side of the right triangle; square it by multiplying it by itself."],
     "other-squared": ["The other side squared", "Square the known shorter side the same way."],
     "difference": ["Take the squares away", "The radius is the hypotenuse, so the unknown side squared is radius² minus the other side squared."],
+  },
+  alquad: QUAD_OPS,
+  alform: {
+    "two-u": ["Sum of the zeros: 2 × the whole-number part", "Adding the two zeros, the + √ and the − √ cancel, leaving the whole-number part twice. Keep the sign: 2 times a negative is negative."],
+    "u-squared": ["The whole-number part squared", "The product of the zeros is a difference of two squares: the whole-number part squared take away the number under the √. Square it first; two negatives give a positive."],
+    "u2-minus-v": ["Product of the zeros: take away the number under the √", "(√ of a number) × (√ of the same number) is that number, and it is taken away."],
+    "b-coefficient": ["The x coefficient: (−1) × sum", "In x² − (sum)x + (product) the sum is taken away, so the x coefficient is the sum with its sign changed."],
   },
   alkcase: { "k-value": ["m times the first coefficient", "The second equation is m times the first, so the matching coefficient is m times as big, with its sign."] },
 };

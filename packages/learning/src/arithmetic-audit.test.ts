@@ -300,6 +300,31 @@ describe("defect mutations: each deliberate defect gives its exact finding", () 
     expect(a.classification).toBe("audit-error");
   });
 
+  test("every-sig@1: an operation that is a step in an unpicked question is still seen (census), and adds nothing else", () => {
+    // one solution shape; each question's set of operation keys differs (the times-table fact a × b is part of the key), so the
+    // picks are the first eight sets in order and the ninth question, 3 × 4 = 12 then 12 ÷ 2 = 6 (a times-table fact), is left
+    // out. Its halving is a step: before every-sig@1 the audit did not see it, and a family whose other questions changed could
+    // lose it as an exposure.
+    const halves = fam("zzcensus", ([a, b]) => `${a} rows of ${b} chairs; half of them are red. How many red chairs?`, ([a, b]) => ({ steps: [st("p", "multiply", [a, b], a * b), st("half", "divide", [a * b, 2], (a * b) / 2)], answer: (a * b) / 2 }));
+    const cs = [[12, 11], [12, 9], [11, 9], [12, 7], [11, 7], [9, 7], [12, 5], [11, 5], [3, 4]];
+    const build = (qid: string) => { const p = qid.split(":")[2].split(",").map(Number); const v = halves.solve(p); return { prompt: halves.prompt(p), steps: v.steps, answer: v.answer, type: "number" } as never; };
+    const s = sampleFamily(halves, { candidates: () => cs, build });
+    // 132 ÷ 2, 108 ÷ 2, 84 ÷ 2, 60 ÷ 2 are long division; 99 ÷ 2, 77 ÷ 2, 63 ÷ 2, 55 ÷ 2 end in .5; only 12 ÷ 2 = 6 is a fact
+    expect(s.samples.filter((q) => !q.census).map((q) => q.params.join(","))).toEqual(cs.slice(0, 8).map((p) => p.join(",")));
+    expect(s.samples.filter((q) => q.census).map((q) => q.qid)).toEqual(["gen:zzcensus:3,4"]);
+    expect(s.coverage.typed).toBe(8);
+    const a = judge(halves, s, { gradeOf: () => null });
+    expect(exposed(a)).toEqual(["half·divide·DP:divide", "half·divide·LD:1", "half·divide·MT", "p·multiply·MT"]);
+    const seen = a.operations.find((o) => o.sig === "half·divide·MT")!;
+    expect([seen.occurrences, seen.rate, seen.at]).toEqual([0, 0, [{ qid: "gen:zzcensus:3,4", step: "half" }]]);
+    // without the census question the audit is the same in everything but that exposure: the census adds no hidden calculation,
+    // opaque step, law, coverage or placement
+    const b = judge(halves, { ...s, samples: s.samples.filter((q) => !q.census) }, { gradeOf: () => null });
+    expect({ ...a, operations: a.operations.filter((o) => o !== seen) }).toEqual(b);
+    // a shape whose picks already show every exposed operation gets no census question (it is sampled exactly as before)
+    expect(sampleFamily(halves, { candidates: () => cs.slice(0, 8), build }).samples.some((q) => q.census)).toBe(false);
+  });
+
   test("a word form that prints the result is not affected; one that does not, is", () => {
     // typed: k = a × p out of sight. Word form A prints the product in its story; word form B does not.
     const P4 = [[2, -5], [3, -6], [5, -2], [4, -7]];
