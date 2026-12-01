@@ -144,6 +144,9 @@ export interface Step {
   /** operation-tags@2: an arithmetic skill this step's operation also needs while it stays a step of `competency` (the sign rule
    *  in 72 ÷ (−9) inside factorising): recovery checks it as a support; evidence stays with `competency` */
   uses?: string;
+  /** step-model@1: for each input, the id of the earlier step whose result it is (null: a number given in the question or a
+   *  constant). Set by the step-model builder (step-model.ts); absent on steps written by hand. */
+  from?: (string | null)[];
 }
 export interface Bug {
   id: string;

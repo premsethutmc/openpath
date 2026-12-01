@@ -5,6 +5,42 @@
   {
    "date": "2026-12-01",
    "status": "waiting for approval",
+   "title": "The working behind 31 kinds of question is now the real calculation, checked step by step",
+   "what": "Every question's answer was already checked, but the steps shown under \"Break it down\" and used by recovery were written by hand and never checked. Some said things like 0 + 5 = 2.5. Now a step that says add, subtract, multiply, divide, quotient, remainder or power is worked out from its own numbers, and a test fails if any step is not exactly true. 31 question types were rebuilt this way, so their steps are now what a child actually does. A class mark is shown as the two ends added, then halved. A borrow in column subtraction is two steps: the next place gives 1 away, then this place becomes ten more. A percentage is the part × 100, then divided by the whole. A fraction sum renames each top, adds them, then puts the result over the common bottom. The questions themselves did not change: all 34,848 questions of these types (typed, multiple-choice and story forms) have the same words, answers, choices and pictures as before. Across all 1,119 question types, steps that break the rule fell from 304 types to 273. The rest are listed in docs/audits/STEP_MODEL.md and will be rebuilt next; until then a test stops any type from getting worse.",
+   "links": [
+    {
+     "label": "Mean of grouped data (child's view)",
+     "href": "/year/#try-skill=MATH.statistics.grouped-mean"
+    },
+    {
+     "label": "Adding fractions (child's view)",
+     "href": "/year/#try-skill=MATH.number.fraction-add"
+    },
+    {
+     "label": "Percentages (child's view)",
+     "href": "/year/#try-skill=MATH.number.percentage"
+    },
+    {
+     "label": "Euclid's algorithm (child's view)",
+     "href": "/year/#try-skill=MATH.number.euclid-algorithm"
+    },
+    {
+     "label": "Column adding and taking away (child's view)",
+     "href": "/year/#try-skill=MATH.number.multi-digit-add-subtract"
+    },
+    {
+     "label": "Variance of a random variable (child's view)",
+     "href": "/year/#try-skill=MATH.probability.random-variables"
+    },
+    {
+     "label": "Distance in space (child's view)",
+     "href": "/year/#try-skill=MATH.coordinate.space-coordinates"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "status": "waiting for approval",
    "title": "Class 10 rehearsal: a number for how often the app finds and fixes a struggling learner's real mistake",
    "what": "Until now we judged the app one fix at a time. Now simulated struggling Class 10 learners, each with one everyday arithmetic slip (a minus sign lost in a product, a negative subtracted wrongly, a carry or borrow dropped, the half dropped in a division, the decimal point left out, fractions added top and bottom), work sampled problems of every Class 10 skill. For each mistake we count whether the app found the real gap, taught that one skill and nothing else, and brought the learner back to solve the original problem alone. The headline number and a table by chapter are on the owner page beside the child lab; the full report, with the main reasons mistakes are not fixed, is in docs/audits/CLASS10_REHEARSAL.md. This only measures: nothing about how the app teaches has changed.",
    "links": [

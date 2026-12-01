@@ -658,7 +658,7 @@
     "idea": "aⁿ multiplies a by itself n times.",
     "method": "Multiply step by step: 3, 9, 27, 81 for 3⁴."
    },
-   "fingerprint": "c9172b8d",
+   "fingerprint": "1d8fd1c5",
    "validation": {
     "family": "pow",
     "deterministic": {
@@ -1424,7 +1424,7 @@
     "idea": "Fractions can be added only when they count the same size of piece.",
     "method": "Write both with a common denominator (an equivalent fraction for each), then add the tops."
    },
-   "fingerprint": "40d2c521",
+   "fingerprint": "2ab6b3bf",
    "validation": {
     "family": "faddu",
     "deterministic": {
@@ -2061,7 +2061,7 @@
     "idea": "The HCF is the largest number that divides both exactly. Euclid: it also divides their difference and the remainder.",
     "method": "Divide the larger by the smaller and keep the remainder; repeat with the smaller number and the remainder until the remainder is 0."
    },
-   "fingerprint": "81deeef6",
+   "fingerprint": "cf42f9e8",
    "validation": {
     "family": "hcf",
     "deterministic": {
@@ -14634,7 +14634,7 @@
      }
     ]
    },
-   "fingerprint": "dd7b8a64",
+   "fingerprint": "1817feba",
    "validation": {
     "family": "adcol3",
     "deterministic": {
@@ -15712,7 +15712,7 @@
      }
     ]
    },
-   "fingerprint": "244f04f0",
+   "fingerprint": "b4a24712",
    "validation": {
     "family": "adcolx",
     "deterministic": {
@@ -21101,7 +21101,7 @@
      }
     ]
    },
-   "fingerprint": "4c6e6fd0",
+   "fingerprint": "261e3d76",
    "validation": {
     "family": "aeeuc",
     "deterministic": {
@@ -23945,7 +23945,7 @@
      }
     ]
    },
-   "fingerprint": "9575c2a9",
+   "fingerprint": "cb40a335",
    "validation": {
     "family": "afapr",
     "deterministic": {
@@ -40354,7 +40354,7 @@
      }
     ]
    },
-   "fingerprint": "37331a36",
+   "fingerprint": "968f98af",
    "validation": {
     "family": "akbarpct",
     "deterministic": {
@@ -50497,7 +50497,7 @@
      }
     ]
    },
-   "fingerprint": "6902ac66",
+   "fingerprint": "01087882",
    "validation": {
     "family": "anmod",
     "deterministic": {
@@ -50654,7 +50654,7 @@
      }
     ]
    },
-   "fingerprint": "62085423",
+   "fingerprint": "a0ab55c9",
    "validation": {
     "family": "anweek",
     "deterministic": {
@@ -51888,7 +51888,7 @@
      }
     ]
    },
-   "fingerprint": "9e56a97c",
+   "fingerprint": "551606ca",
    "validation": {
     "family": "anpct",
     "deterministic": {
@@ -52131,7 +52131,7 @@
      }
     ]
    },
-   "fingerprint": "5df1987e",
+   "fingerprint": "094dacf7",
    "validation": {
     "family": "angmean",
     "deterministic": {
@@ -56362,7 +56362,7 @@
      }
     ]
    },
-   "fingerprint": "5b3349b9",
+   "fingerprint": "fb800d51",
    "validation": {
     "family": "aoconj",
     "deterministic": {
@@ -70450,7 +70450,7 @@
      }
     ]
    },
-   "fingerprint": "247df9e5",
+   "fingerprint": "80cb814f",
    "validation": {
     "family": "asdist3",
     "deterministic": {
@@ -74657,7 +74657,7 @@
      }
     ]
    },
-   "fingerprint": "69289761",
+   "fingerprint": "265b8e75",
    "validation": {
     "family": "atrvvar",
     "deterministic": {
@@ -75155,7 +75155,7 @@
      }
     ]
    },
-   "fingerprint": "18321df5",
+   "fingerprint": "8cb5c3e7",
    "validation": {
     "family": "atvar",
     "deterministic": {
@@ -76817,7 +76817,7 @@
      }
     ]
    },
-   "fingerprint": "582c2359",
+   "fingerprint": "1a8c0a9e",
    "validation": {
     "family": "atmag",
     "deterministic": {
@@ -83841,7 +83841,7 @@
      }
     ]
    },
-   "fingerprint": "4ac2dd35",
+   "fingerprint": "002fd4f0",
    "validation": {
     "family": "avrsub",
     "deterministic": {
@@ -84310,7 +84310,7 @@
      }
     ]
    },
-   "fingerprint": "8c52379a",
+   "fingerprint": "ac04f3b7",
    "validation": {
     "family": "avdiv",
     "deterministic": {
@@ -84712,7 +84712,7 @@
      }
     ]
    },
-   "fingerprint": "884ea8de",
+   "fingerprint": "72b0991b",
    "validation": {
     "family": "avfas",
     "deterministic": {
@@ -85521,7 +85521,7 @@
      }
     ]
    },
-   "fingerprint": "9bac9c75",
+   "fingerprint": "7ce7fd36",
    "validation": {
     "family": "avpctof",
     "deterministic": {
@@ -86016,7 +86016,7 @@
      }
     ]
    },
-   "fingerprint": "2441a138",
+   "fingerprint": "7fe97d28",
    "validation": {
     "family": "avmiss",
     "deterministic": {
@@ -88070,7 +88070,7 @@
      }
     ]
    },
-   "fingerprint": "8179163e",
+   "fingerprint": "a0d9fa8c",
    "validation": {
     "family": "aefword",
     "deterministic": {

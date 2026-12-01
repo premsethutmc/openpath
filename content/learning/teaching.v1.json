@@ -1930,7 +1930,7 @@
    "kind": "card",
    "competency": "MATH.coordinate.space-coordinates",
    "title": "Locate points in three dimensions",
-   "hash": "5ea63582",
+   "hash": "bad98a09",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -2760,7 +2760,7 @@
    "kind": "card",
    "competency": "MATH.measurement.area-perimeter-relation",
    "title": "Compare shapes with equal area or equal perimeter",
-   "hash": "4a0c698b",
+   "hash": "c55ef164",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3628,7 +3628,7 @@
    "kind": "card",
    "competency": "MATH.number.euclid-algorithm",
    "title": "Use Euclidean algorithm and prime factorisation",
-   "hash": "7e8367ba",
+   "hash": "42adab04",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3673,7 +3673,7 @@
    "kind": "card",
    "competency": "MATH.number.exponents",
    "title": "Use integer exponent laws",
-   "hash": "34ef7c52",
+   "hash": "1784efde",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3711,7 +3711,7 @@
    "kind": "card",
    "competency": "MATH.number.fraction-add",
    "title": "Add unlike fractions",
-   "hash": "6d7b6868",
+   "hash": "1446658e",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4014,7 +4014,7 @@
    "kind": "card",
    "competency": "MATH.number.modular-arithmetic",
    "title": "Use congruence modulo n",
-   "hash": "f2abf6a6",
+   "hash": "5fbcd7e8",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4026,7 +4026,7 @@
    "kind": "card",
    "competency": "MATH.number.multi-digit-add-subtract",
    "title": "Add and subtract multi-digit numbers with regrouping",
-   "hash": "552574d4",
+   "hash": "1a2c0288",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5338,7 +5338,7 @@
    "kind": "card",
    "competency": "MATH.statistics.dispersion",
    "title": "Calculate variance and standard deviation",
-   "hash": "b5b3066d",
+   "hash": "1187808b",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5382,7 +5382,7 @@
    "kind": "card",
    "competency": "MATH.statistics.grouped-mean",
    "title": "Calculate grouped mean median and mode",
-   "hash": "def2f42b",
+   "hash": "59956b93",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5455,7 +5455,7 @@
    "kind": "card",
    "competency": "MATH.statistics.ogive-quartiles",
    "title": "Read the median and quartiles from a cumulative frequency curve",
-   "hash": "867ff5a4",
+   "hash": "99346c2c",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5651,7 +5651,7 @@
    "kind": "card",
    "competency": "MATH.trigonometry.identities",
    "title": "Prove elementary trigonometric identities",
-   "hash": "70172224",
+   "hash": "15297d97",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -8358,7 +8358,7 @@
    "kind": "help",
    "competency": "MATH.number.multi-digit-add-subtract",
    "title": "Adding and subtracting three-digit numbers with regrouping",
-   "hash": "45f3034b",
+   "hash": "b5ca6c0e",
    "source": "written",
    "from": null,
    "classes": [
@@ -8377,7 +8377,7 @@
    "kind": "help",
    "competency": "MATH.number.multi-digit-add-subtract",
    "title": "Column addition and subtraction from three to five digits, with and without regrouping",
-   "hash": "28b100ce",
+   "hash": "c7aee48d",
    "source": "written",
    "from": null,
    "classes": [
@@ -9739,7 +9739,7 @@
    "kind": "help",
    "competency": "MATH.number.euclid-algorithm",
    "title": "The HCF by repeated division, step by step",
-   "hash": "03b71343",
+   "hash": "dc9f3c74",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -9826,7 +9826,7 @@
    "kind": "help",
    "competency": "MATH.number.fraction-add",
    "title": "Adding and subtracting fractions in everyday stories",
-   "hash": "8bc836af",
+   "hash": "ac944611",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10604,7 +10604,7 @@
    "kind": "help",
    "competency": "MATH.measurement.area-perimeter-relation",
    "title": "Rectangles with the same area or the same perimeter",
-   "hash": "3abc81db",
+   "hash": "328ee79e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -11263,7 +11263,7 @@
    "kind": "help",
    "competency": "MATH.number.euclid-algorithm",
    "title": "The steps of Euclid's division algorithm",
-   "hash": "d5d7f50e",
+   "hash": "e50ad89e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13998,7 +13998,7 @@
    "kind": "help",
    "competency": "MATH.statistics.evaluate-data-displays",
    "title": "Reading a percentage from a bar chart",
-   "hash": "d7a48b9a",
+   "hash": "72acab63",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14969,7 +14969,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomial-zeros",
    "title": "A quadratic polynomial from its zeros",
-   "hash": "3bb37f32",
+   "hash": "60719d9c",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15085,7 +15085,7 @@
    "kind": "help",
    "competency": "MATH.algebra.linear-systems",
    "title": "Substitution, elimination and cross-multiplication: the key step",
-   "hash": "9c9c43c4",
+   "hash": "16b496fc",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15310,7 +15310,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.polygon-area",
    "title": "The area of a quadrilateral from its vertices",
-   "hash": "ab904069",
+   "hash": "dd36d7a4",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15443,7 +15443,7 @@
    "kind": "help",
    "competency": "MATH.sequences.power-sums",
    "title": "Sums of series whose general term is a polynomial in k",
-   "hash": "b4c0879a",
+   "hash": "0b52ce7d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15607,7 +15607,7 @@
    "kind": "help",
    "competency": "MATH.geometry.similarity",
    "title": "Altitudes and perimeters of similar triangles",
-   "hash": "19fdb82e",
+   "hash": "8c749ca1",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15622,7 +15622,7 @@
    "kind": "help",
    "competency": "MATH.geometry.similarity",
    "title": "The basic proportionality theorem",
-   "hash": "000ec2f3",
+   "hash": "12c49828",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15637,7 +15637,7 @@
    "kind": "help",
    "competency": "MATH.geometry.similarity",
    "title": "Using the converses of the BPT and the angle bisector theorem",
-   "hash": "b3a6b6a3",
+   "hash": "b4fcafcb",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15652,7 +15652,7 @@
    "kind": "help",
    "competency": "MATH.measurement.brahmagupta-formula",
    "title": "Area of a cyclic quadrilateral by Brahmagupta's formula",
-   "hash": "346f96d3",
+   "hash": "516f126e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15796,7 +15796,7 @@
    "kind": "help",
    "competency": "MATH.geometry.circle-tangents",
    "title": "Common tangents to two circles: how many, and how long",
-   "hash": "37b50c58",
+   "hash": "9a5c057d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16151,7 +16151,7 @@
    "kind": "help",
    "competency": "MATH.measurement.combined-solids",
    "title": "Melting and recasting solids",
-   "hash": "8c1fa139",
+   "hash": "f6d77a0c",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16181,7 +16181,7 @@
    "kind": "help",
    "competency": "MATH.geometry.similarity",
    "title": "Areas of similar triangles",
-   "hash": "adc99a43",
+   "hash": "08fca6e2",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16253,7 +16253,7 @@
    "kind": "help",
    "competency": "MATH.geometry.similarity",
    "title": "Unknown angles from AA similarity",
-   "hash": "0e22458b",
+   "hash": "c381e43c",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16297,7 +16297,7 @@
    "kind": "help",
    "competency": "MATH.geometry.circle-tangents",
    "title": "Angles made by tangents",
-   "hash": "49860560",
+   "hash": "87b57a3d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16355,7 +16355,7 @@
    "kind": "help",
    "competency": "MATH.geometry.circle-tangents",
    "title": "Tangent lengths in shapes drawn round a circle",
-   "hash": "d5ae7147",
+   "hash": "2cf4912f",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16480,7 +16480,7 @@
    "kind": "help",
    "competency": "MATH.trigonometry.ratios",
    "title": "Simplifying with complementary angles",
-   "hash": "3c1da7e6",
+   "hash": "5b01e028",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16588,7 +16588,7 @@
    "kind": "help",
    "competency": "MATH.statistics.grouped-mean",
    "title": "Mean of grouped data",
-   "hash": "536f0b9f",
+   "hash": "0b786b7e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16618,7 +16618,7 @@
    "kind": "help",
    "competency": "MATH.statistics.grouped-mean",
    "title": "Mode of grouped data",
-   "hash": "53cf2d4e",
+   "hash": "2af134ba",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16680,7 +16680,7 @@
    "kind": "help",
    "competency": "MATH.number.modular-arithmetic",
    "title": "The least non-negative residue modulo n",
-   "hash": "bd774830",
+   "hash": "f5ae9b53",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16727,7 +16727,7 @@
    "kind": "help",
    "competency": "MATH.statistics.stacked-bar-charts",
    "title": "The percentage of a part in a 100% stacked bar",
-   "hash": "04725110",
+   "hash": "43bc3ad6",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16805,7 +16805,7 @@
    "kind": "help",
    "competency": "MATH.trigonometry.identities",
    "title": "Using sec²θ − tan²θ = 1 when sec θ + tan θ is known",
-   "hash": "bb83ebe9",
+   "hash": "103d2c90",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16865,7 +16865,7 @@
    "kind": "help",
    "competency": "MATH.trigonometry.ratios",
    "title": "Reading trigonometric tables (degrees, minutes, mean differences)",
-   "hash": "33d9dd9e",
+   "hash": "44df8f37",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16955,7 +16955,7 @@
    "kind": "help",
    "competency": "MATH.number.modular-arithmetic",
    "title": "Day of the week after d days (modulo 7)",
-   "hash": "1798196d",
+   "hash": "c8ea6fb0",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17145,7 +17145,7 @@
    "kind": "help",
    "competency": "MATH.algebra.quadratic-complex",
    "title": "A real quadratic from one complex root",
-   "hash": "78bbeb4b",
+   "hash": "8cc3722f",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17187,7 +17187,7 @@
    "kind": "help",
    "competency": "MATH.algebra.quadratic-discriminant",
    "title": "Finding a parameter for which a quadratic has equal roots",
-   "hash": "6a00bf12",
+   "hash": "8341eb04",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18890,7 +18890,7 @@
    "kind": "help",
    "competency": "MATH.number.gst",
    "title": "GST on a bill, and the price before GST",
-   "hash": "5fb67b32",
+   "hash": "8e923ea7",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19014,7 +19014,7 @@
    "kind": "help",
    "competency": "MATH.statistics.ogive-quartiles",
    "title": "Cumulative frequency, median and quartiles from a less-than ogive",
-   "hash": "a02f0d42",
+   "hash": "a413724a",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19997,7 +19997,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.space-coordinates",
    "title": "The distance between two points in space",
-   "hash": "520509aa",
+   "hash": "6c110101",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20944,7 +20944,7 @@
    "kind": "help",
    "competency": "MATH.vectors.algebra",
    "title": "Magnitude of the vector joining two points",
-   "hash": "1aaeaad7",
+   "hash": "3a271f64",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21145,7 +21145,7 @@
    "kind": "help",
    "competency": "MATH.probability.random-variables",
    "title": "Variance of a discrete random variable",
-   "hash": "4dd31daa",
+   "hash": "d5db9ac1",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21295,7 +21295,7 @@
    "kind": "help",
    "competency": "MATH.statistics.dispersion",
    "title": "Variance of a frequency distribution",
-   "hash": "6dd7253a",
+   "hash": "5072dfcc",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21955,7 +21955,7 @@
    "kind": "help",
    "competency": "MATH.algebra.quadratics",
    "title": "Solving ax² + bx + c = 0 by splitting the middle term",
-   "hash": "f5e8707c",
+   "hash": "be9a780a",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21987,7 +21987,7 @@
    "kind": "help",
    "competency": "MATH.algebra.quadratics",
    "title": "Quadratic word problems: numbers, ages and speeds",
-   "hash": "4cef10dc",
+   "hash": "6c9da771",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22200,7 +22200,7 @@
    "kind": "help",
    "competency": "MATH.number.long-division",
    "title": "Long division with a remainder, and dividend = divisor × quotient + remainder",
-   "hash": "a54ba812",
+   "hash": "52cbaaf1",
    "source": "written",
    "from": null,
    "classes": [
@@ -22440,7 +22440,7 @@
    "kind": "help",
    "competency": "MATH.statistics.averages-intro",
    "title": "A missing value from the mean, and deviations from the mean",
-   "hash": "bed5e570",
+   "hash": "48bd3ab4",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22472,7 +22472,7 @@
    "kind": "help",
    "competency": "MATH.number.percentage",
    "title": "Percentage of one quantity in another, and percentage change",
-   "hash": "30457109",
+   "hash": "10e1b7df",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22611,7 +22611,7 @@
    "kind": "help",
    "competency": "MATH.number.division-remainders",
    "title": "Dividing by repeated subtraction",
-   "hash": "d8bb9fa4",
+   "hash": "e36fafa7",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -23256,7 +23256,7 @@
    "kind": "help",
    "competency": "MATH.number.exponents",
    "title": "A power of a whole number",
-   "hash": "0ce8c7ca",
+   "hash": "f45be36f",
    "source": "rule",
    "from": "steps",
    "classes": [

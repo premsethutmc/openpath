@@ -680,6 +680,13 @@ const SHAPES: Shape[] = [
     const m = /h = (\d+)t − kt² .* greatest height it reaches is exactly (\d+) m\. Find k/.exec(q.prompt); if (!m) return null;
     return { value: calc.fact("div", calc.pow(calc.given(Number(m[1])), calc.given(2)), calc.mul(calc.given(4), calc.given(Number(m[2])))).v, route: "k = b² ÷ 4H" };
   },
+  // the units digit of aⁿ: only a's own units digit matters, raised to the power (the child's own power fact), then its last digit
+  (q, calc) => {
+    const m = /^What is the units digit of (\d+)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\?/.exec(q.prompt); if (!m) return null;
+    const n = Number([...m[2]].map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).join(""));
+    const v = calc.pow(calc.given(Number(m[1]) % 10), calc.given(n)).v;
+    return { value: ((Math.round(v) % 10) + 10) % 10, route: "units digit of the power" };
+  },
   // dividend = divisor × quotient + remainder
   (q, calc) => {
     const m = /divisor (\d+), quotient (\d+) and remainder (\d+)\..*What is the dividend\?/.exec(q.prompt); if (!m) return null;

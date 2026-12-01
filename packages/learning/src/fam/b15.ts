@@ -2336,9 +2336,12 @@ export const B15: Def[] = [
     solve: ([k, a, b]) => ({
       steps: [
         { id: "conjugate", op: "conjugate", competency: QC, inputs: [a, b], value: cconj(a, b) },
-        { id: "sum", op: "add", competency: QC, inputs: [a, b], value: 2 * a },
-        { id: "product", op: "multiply", competency: QC, inputs: [a, b], value: a * a + b * b },
-        { id: "coefficients", op: "multiply", competency: QUAD, inputs: [k], value: tup(-2 * a * k, k * (a * a + b * b)) },
+        // step-model@1: (a + bi) + (a − bi) = a + a; (a + bi)(a − bi) = a² + b², each square its own step
+        { id: "sum", op: "add", competency: QC, inputs: [a, a], value: 2 * a },
+        { id: "a-squared", op: "multiply", competency: QC, inputs: [a, a], value: a * a },
+        { id: "b-squared", op: "multiply", competency: QC, inputs: [b, b], value: b * b },
+        { id: "product", op: "add", competency: QC, inputs: [a * a, b * b], value: a * a + b * b },
+        { id: "coefficients", op: "scale-coefficients", competency: QUAD, inputs: [k], value: tup(-2 * a * k, k * (a * a + b * b)) },
       ],
       answer: tup(-2 * a * k, k * (a * a + b * b)),
     }),
@@ -2363,7 +2366,7 @@ export const B15: Def[] = [
         "product": ["The product of the roots is q. A number times its conjugate is a² + b², a real number."],
         "coefficients": ["A quadratic with given roots is x² − (sum of roots)x + (product of roots). Comparing with the equation gives p and q."],
       }),
-    explain: (s) => (s.id === "conjugate" ? `Real coefficients: the conjugate ${s.value} is also a root` : s.id === "sum" ? `Sum of roots = ${n_(Number(s.value))}` : s.id === "product" ? `Product of roots = a² + b² = ${s.value}` : `${s.inputs[0] === 1 ? "" : s.inputs[0]}(x² − (sum)x + product), so (p, q) = ${s.value}`),
+    explain: (s) => (s.id === "conjugate" ? `Real coefficients: the conjugate ${s.value} is also a root` : s.id === "sum" ? `Sum of roots = ${n_(Number(s.value))}` : s.id === "a-squared" || s.id === "b-squared" ? `${n_(Number(s.inputs[0]))}² = ${s.value}` : s.id === "product" ? `Product of roots = a² + b² = ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : `${s.inputs[0] === 1 ? "" : s.inputs[0]}(x² − (sum)x + product), so (p, q) = ${s.value}`),
     domain: D_CJ,
     difficulty: ([k, a]) => (k === 1 && a >= 0 ? 1 : k === 1 ? 2 : 3),
     teach: {

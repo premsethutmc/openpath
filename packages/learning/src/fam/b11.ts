@@ -1830,7 +1830,8 @@ export const B11: Def[] = [
         steps: [
           { id: "read", op: "read", competency: BAR, inputs: BPC[c].labels, value: v.join(", ") },
           { id: "total", op: "add", competency: ADD, inputs: v, value: T },
-          { id: "percent", op: "divide", competency: PCT, inputs: [v[j], T], value: (100 * v[j]) / T },
+          { id: "hundredfold", op: "multiply", competency: PCT, inputs: [v[j], 100], value: 100 * v[j] },
+          { id: "percent", op: "divide", competency: PCT, inputs: [100 * v[j], T], value: (100 * v[j]) / T },
         ],
         answer: (100 * v[j]) / T,
       };
@@ -1857,7 +1858,7 @@ export const B11: Def[] = [
       const w: Record<string, string[]> = { "read": ["Each bar's height is its amount, read against the scale."], "total": ["A percentage is a part out of the whole, so we need the whole total first."], "percent": ["Dividing the part by the whole and multiplying by 100 gives the percentage."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "read" ? `Read the bars: ${s.value}` : s.id === "total" ? `Total: ${s.inputs.join(" + ")} = ${s.value}` : `${s.inputs[0]} out of ${s.inputs[1]} = ${s.inputs[0]} ÷ ${s.inputs[1]} × 100% = ${s.value}%`),
+    explain: (s) => (s.id === "read" ? `Read the bars: ${s.value}` : s.id === "total" ? `Total: ${s.inputs.join(" + ")} = ${s.value}` : s.id === "hundredfold" ? `${s.inputs[0]} × 100 = ${s.value}` : `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}%`),
     figure: ([c, s]) => ({ type: "bars", title: BPC[c].desc, labels: BPC[c].labels, values: barData(c, s).v, scale: barData(c, s).u }),
     domain: [[0, 2], [0, 49], [0, 3]],
     cap: 400,

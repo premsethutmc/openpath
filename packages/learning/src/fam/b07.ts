@@ -2361,7 +2361,7 @@ B07.push(
         s.r === 0 ? op2(`div${i + 1}-q`, "divide", EUC, s.a, s.b, s.q) : { id: `div${i + 1}-q`, op: "quotient", competency: EUC, inputs: [s.a, s.b], value: s.q },
         ...(s.q === 1 ? [] : [{ id: `div${i + 1}-bq`, op: "multiply", competency: "MATH.number.multi-multiplication", inputs: [s.b, s.q], value: s.b * s.q }]),
         { id: `div${i + 1}-r`, op: "subtract", competency: EUC, inputs: [s.a, s.b * s.q], value: s.r },
-        { id: `div${i + 1}`, op: "divide", competency: EUC, inputs: [s.a, s.b, s.q], value: s.r },
+        { id: `div${i + 1}`, op: "division-lemma", competency: EUC, inputs: [s.a, s.b, s.q], value: s.r },
       ]);
       const answer = mode === 0 ? S.length : S[1].r;
       const last = mode === 0 ? { id: "count", op: "count", competency: EUC, inputs: [S.length], value: answer } : { id: "second", op: "read", competency: EUC, inputs: [S[1].a, S[1].b], value: answer };

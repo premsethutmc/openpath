@@ -122,31 +122,31 @@ Version 1 (merged in #407) classified 1,119 families by a guess with a 50% thres
 
 | | hidden | partly-hidden | exposed | no-arithmetic |
 | --- | --: | --: | --: | --: |
-| hidden-arithmetic@1 | 149 | 71 | 408 | 491 |
+| hidden-arithmetic@1 | 148 | 75 | 413 | 483 |
 
 Version 2, the same audit code run on the engine before this change and after it:
 
 | | hidden | partly-hidden | exposed | no-arithmetic | unsupported | insufficient-coverage | audit-error |
 | --- | --: | --: | --: | --: | --: | --: | --: |
 | before (main 1ac6deb) | 240 | 160 | 163 | 192 | 295 | 69 | 0 |
-| after (this branch) | 217 | 141 | 184 | 192 | 306 | 79 | 0 |
+| after (this branch) | 212 | 149 | 187 | 192 | 300 | 79 | 0 |
 
 Actual diagnostic coverage: exposed calculations (one per kind of step, operator and exact-operation key in a family), by how far recovery can follow them:
 
 | Class of calculation | | exposed only | tagged | assessable | recoverable | hidden (verified) |
 | --- | --- | --: | --: | --: | --: | --: |
 | signed | before | 27 | 0 | 40 | 583 | 331 |
-|  | after | 28 | 0 | 2 | 711 | 311 |
+|  | after | 28 | 0 | 2 | 754 | 309 |
 | multi-digit | before | 417 | 191 | 0 | 13 | 239 |
-|  | after | 183 | 3 | 8 | 735 | 215 |
+|  | after | 191 | 3 | 8 | 760 | 215 |
 | decimal | before | 110 | 0 | 0 | 0 | 201 |
-|  | after | 30 | 0 | 0 | 132 | 177 |
+|  | after | 33 | 0 | 0 | 141 | 175 |
 | fraction | before | 57 | 0 | 0 | 0 | 144 |
-|  | after | 14 | 0 | 0 | 67 | 126 |
+|  | after | 17 | 0 | 0 | 72 | 121 |
 | fact | before | 343 | 0 | 28 | 175 | 191 |
-|  | after | 399 | 0 | 4 | 260 | 177 |
+|  | after | 421 | 0 | 4 | 260 | 178 |
 | all | before | 954 | 191 | 68 | 771 | 1106 |
-|  | after | 654 | 3 | 14 | 1905 | 1006 |
+|  | after | 690 | 3 | 14 | 1987 | 998 |
 
 The step check looked at the first 2 operation keys of a support; it now looks at 4.
 
@@ -154,14 +154,14 @@ Where exposed calculations stop short of recoverable (after):
 
 | Reason | Calculations |
 | --- | --: |
-| not filed under number.multiplication-tables | 399 |
-| not filed under number.multi-digit-add-subtract | 94 |
-| not filed under number.multi-multiplication | 47 |
-| not filed under number.long-division | 42 |
-| not filed under number.decimal-product | 27 |
+| not filed under number.multiplication-tables | 421 |
+| not filed under number.multi-digit-add-subtract | 95 |
+| not filed under number.multi-multiplication | 53 |
+| not filed under number.long-division | 43 |
+| not filed under number.decimal-product | 30 |
 | not filed under number.integer-add | 20 |
+| not filed under number.fraction-multiply | 15 |
 | the skill is not among the problem's supports | 12 |
-| not filed under number.fraction-multiply | 12 |
 | not filed under number.integer-multiply | 8 |
 | no askable long-division question on that key | 3 |
 | not filed under number.decimal-operations | 3 |
@@ -172,9 +172,9 @@ Where exposed calculations stop short of recoverable (after):
 
 | Band | Families | hidden | partly-hidden | exposed | no-arithmetic | unsupported | insufficient-coverage | audit-error |
 | --- | --: | --: | --: | --: | --: | --: | --: | --: |
-| Classes 6–10 | 410 | 40 | 77 | 106 | 49 | 98 | 40 | 0 |
-| Classes 1–5 | 359 | 54 | 37 | 70 | 110 | 75 | 13 | 0 |
-| Classes 11–12 | 350 | 123 | 27 | 8 | 33 | 133 | 26 | 0 |
+| Classes 6–10 | 410 | 38 | 80 | 108 | 49 | 96 | 39 | 0 |
+| Classes 1–5 | 359 | 53 | 38 | 71 | 110 | 73 | 14 | 0 |
+| Classes 11–12 | 350 | 121 | 31 | 8 | 33 | 131 | 26 | 0 |
 
 The band is the class the questions are actually placed in (effective placement), not the class the competency is introduced in.
 
@@ -310,8 +310,8 @@ question-needs@1 no longer silences a finding. Families whose `needs` disagree w
 
 ## Version 1 against version 2
 
-- 133 families hide arithmetic in both.
-- 87 families version 1 listed are not confirmed by version 2 (10 exposed, 5 no-arithmetic, 52 unsupported, 20 insufficient-coverage). Those now exposed or no-arithmetic were version 1 false positives or have a calculation version 2 cannot verify; those now unsupported are unknown, not cleared.
+- 136 families hide arithmetic in both.
+- 87 families version 1 listed are not confirmed by version 2 (11 exposed, 5 no-arithmetic, 51 unsupported, 20 insufficient-coverage). Those now exposed or no-arithmetic were version 1 false positives or have a calculation version 2 cannot verify; those now unsupported are unknown, not cleared.
 - 225 families version 2 finds hiding verified arithmetic were not in version 1 (its false negatives: rare branches, decimals, fractions, sums that regroup, families silenced by `needs`).
 
 Version 1 findings not confirmed:
@@ -325,11 +325,12 @@ Version 1 findings not confirmed:
 | `acelhm` | hidden | unsupported | 2 kinds of step name arithmetic the audit cannot take apart (minutes, total) |
 | `acpictmore` | partly-hidden | exposed | coincidence refuted: gen:acpictmore:2,7,3 big: 20 ÷ 5 = 4 here, but not in the other questions of this shape |
 | `acsubn` | partly-hidden | unsupported | 1 kind of step name arithmetic the audit cannot take apart (tens) |
-| `adcol3` | partly-hidden | unsupported | 7 kinds of step name arithmetic the audit cannot take apart (compose, hundreds, hundreds-sub, ones) |
+| `adcolx` | partly-hidden | insufficient-coverage | 47 of 61 solution shapes not sampled (38% of candidates); 10 unverified candidate calculations; 25 new numbers the audit cannot derive; 1 kind of ste… |
 | `adfcmpu` | hidden | unsupported | 4 new numbers the audit cannot derive |
 | `adline` | hidden | exposed | coincidence refuted: gen:adline:0,0,12 read1: 8 − 2 = 6 here, but not in the other questions of this shape |
 | `adm2h` | partly-hidden | unsupported | 2 kinds of step name arithmetic the audit cannot take apart (hours, left) |
 | `aeparts` | partly-hidden | insufficient-coverage | 5 unverified candidate calculations; 5 new numbers the audit cannot derive |
+| `afapr` | partly-hidden | exposed | every calculation found is a step |
 | `afbar` | partly-hidden | exposed | coincidence refuted: gen:afbar:0,0,12 read1: 6 ÷ 2 = 3 here, but not in the other questions of this shape |
 | `agcop` | hidden | unsupported | 45 new numbers the audit cannot derive |
 | `agjump` | hidden | no-arithmetic | every calculation found is a step |
@@ -386,7 +387,6 @@ Version 1 findings not confirmed:
 | `atdbl` | hidden | unsupported | 2 kinds of step name arithmetic the audit cannot take apart (double, other) |
 | `athalf` | hidden | unsupported | 2 kinds of step name arithmetic the audit cannot take apart (half, other) |
 | `atinv` | hidden | insufficient-coverage | 36 of 50 solution shapes not sampled (31% of candidates); 2 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take … |
-| `atmag` | hidden | unsupported | 2 kinds of step name arithmetic the audit cannot take apart (square, vector) |
 | `atpara` | hidden | unsupported | 1 kind of step name arithmetic the audit cannot take apart (cross) |
 | `atproj` | hidden | unsupported | 2 kinds of step name arithmetic the audit cannot take apart (divide, dot) |
 | `atsd` | partly-hidden | unsupported | 2 kinds of step name arithmetic the audit cannot take apart (mean, var) |
@@ -394,7 +394,7 @@ Version 1 findings not confirmed:
 | `atsiner` | hidden | unsupported | 1 kind of step name arithmetic the audit cannot take apart (evaluate) |
 | `atstp` | hidden | unsupported | 2 kinds of step name arithmetic the audit cannot take apart (expand, minors) |
 | `attorq` | hidden | unsupported | 2 kinds of step name arithmetic the audit cannot take apart (arm, cross) |
-| `atvar` | partly-hidden | unsupported | 3 kinds of step name arithmetic the audit cannot take apart (ex#, mean, var) |
+| `atvar` | partly-hidden | unsupported | 2 kinds of step name arithmetic the audit cannot take apart (ex#, mean) |
 | `atvol` | partly-hidden | unsupported | 2 kinds of step name arithmetic the audit cannot take apart (triple, volume) |
 | `atvtp` | hidden | unsupported | 2 kinds of step name arithmetic the audit cannot take apart (combine, dots) |
 | `auaps` | partly-hidden | exposed | every calculation found is a step |
@@ -404,7 +404,7 @@ Version 1 findings not confirmed:
 | `avlow` | hidden | insufficient-coverage | 1 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (hcf) |
 | `avpest` | partly-hidden | unsupported | 1 kind of step name arithmetic the audit cannot take apart (digits) |
 | `avtab` | partly-hidden | exposed | every calculation found is a step |
-| `pct` | partly-hidden | insufficient-coverage | 2 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (one, scale) |
+| `pct` | partly-hidden | unsupported | 2 kinds of step name arithmetic the audit cannot take apart (one, scale) |
 
 ## Remaining unknowns
 
@@ -412,7 +412,7 @@ Version 1 findings not confirmed:
 
 None.
 
-### unsupported (306)
+### unsupported (300)
 
 | Class | Family | Competency | Why |
 | --: | --- | --- | --- |
@@ -440,8 +440,6 @@ None.
 | 3 | `acfacts` | algebra.missing-number | 25 new numbers the audit cannot derive |
 | 3 | `acmcm` | measurement.length-conversion | 10 new numbers the audit cannot derive |
 | 3 | `acpaise` | measurement.money-decimals | 5 new numbers the audit cannot derive |
-| 3 | `adcol3` | number.multi-digit-add-subtract | 7 kinds of step name arithmetic the audit cannot take apart (compose, hundreds, hundreds-sub, ones) |
-| 3 | `adcolx` | number.multi-digit-add-subtract | 29 new numbers the audit cannot derive; 2 kinds of step name arithmetic the audit cannot take apart (ones, thousands) |
 | 3 | `adday` | measurement.time-unit-conversion | 1 kind of step name arithmetic the audit cannot take apart (convert) |
 | 3 | `adexp` | number.thousands | 1 kind of step name arithmetic the audit cannot take apart (place) |
 | 3 | `adfcmpu` | number.fraction-comparison | 4 new numbers the audit cannot derive |
@@ -451,11 +449,13 @@ None.
 | 3 | `admental` | number.multi-digit-add-subtract | 2 kinds of step name arithmetic the audit cannot take apart (nines, round) |
 | 3 | `adrace` | measurement.time-unit-conversion | 52 new numbers the audit cannot derive |
 | 3 | `adwtcap` | reasoning.estimate-check | 1 kind of step name arithmetic the audit cannot take apart (work) |
+| 3 | `avrsub` | number.division-remainders | 1 kind of step name arithmetic the audit cannot take apart (taken) |
 | 4 | `abkgg` | measurement.standard-mass | 8 new numbers the audit cannot derive |
 | 4 | `abnine` | algebra.number-patterns | 11 new numbers the audit cannot derive |
 | 4 | `aeampm` | measurement.24-hour-clock | 3 new numbers the audit cannot derive |
 | 4 | `aebig` | reasoning.multi-step | 4 kinds of step name arithmetic the audit cannot take apart (add, cost, left, sub) |
 | 4 | `aechk` | number.rounding | 2 new numbers the audit cannot derive |
+| 4 | `aecol4` | number.multi-digit-add-subtract | 2 kinds of step name arithmetic the audit cannot take apart (add, subtract) |
 | 4 | `aeconvd` | measurement.unit-conversions | 1 kind of step name arithmetic the audit cannot take apart (divide) |
 | 4 | `aedec` | number.decimal-tenths | 1 kind of step name arithmetic the audit cannot take apart (total) |
 | 4 | `aedfr` | number.decimal-tenths | 6 new numbers the audit cannot derive |
@@ -465,7 +465,6 @@ None.
 | 4 | `aematch` | reasoning.multi-step | 6 new numbers the audit cannot derive |
 | 4 | `aemirror` | geometry.symmetry-lines | 3 new numbers the audit cannot derive |
 | 4 | `aepair` | number.even-odd | 1 kind of step name arithmetic the audit cannot take apart (pairs) |
-| 4 | `aeperar` | measurement.area-squares | 1 kind of step name arithmetic the audit cannot take apart (perimeter) |
 | 4 | `aerefl` | geometry.transformations | 2 new numbers the audit cannot derive |
 | 4 | `aet12` | measurement.24-hour-clock | 2 new numbers the audit cannot derive |
 | 4 | `aet24` | measurement.24-hour-clock | 2 new numbers the audit cannot derive |
@@ -479,7 +478,6 @@ None.
 | 4 | `avpest` | number.rounding | 1 kind of step name arithmetic the audit cannot take apart (digits) |
 | 5 | `aapat2` | algebra.repeating-patterns | 10 new numbers the audit cannot derive |
 | 5 | `aeintl` | number.indian-international-numeration | 20 new numbers the audit cannot derive |
-| 5 | `afapr` | measurement.area-perimeter-relation | 1 kind of step name arithmetic the audit cannot take apart (perimeter) |
 | 5 | `afclock` | geometry.angles-as-turns | 1 kind of step name arithmetic the audit cannot take apart (turn) |
 | 5 | `afface` | geometry.angles-as-turns | 4 new numbers the audit cannot derive |
 | 5 | `affig` | algebra.figurate-numbers | 6 new numbers the audit cannot derive; 1 kind of step name arithmetic the audit cannot take apart (term) |
@@ -496,7 +494,7 @@ None.
 | 6 | `ajpf` | number.prime-factorisation | 1 kind of step name arithmetic the audit cannot take apart (div#) |
 | 6 | `ajrat` | number.ratio | 9 new numbers the audit cannot derive |
 | 6 | `akdivd` | reasoning.divisibility | 2 kinds of step name arithmetic the audit cannot take apart (alternate, digit-sum) |
-| 7 | `aeeuc` | number.euclid-algorithm | 2 new numbers the audit cannot derive; 1 kind of step name arithmetic the audit cannot take apart (first) |
+| 7 | `aeeuc` | number.euclid-algorithm | 14 new numbers the audit cannot derive |
 | 7 | `ahpar` | geometry.parallel-angles | 10 new numbers the audit cannot derive |
 | 7 | `ahvary` | algebra.inverse-proportion | 2 kinds of step name arithmetic the audit cannot take apart (products, ratios) |
 | 7 | `aipath` | measurement.trapezium-area | 2 kinds of step name arithmetic the audit cannot take apart (inner, outer) |
@@ -517,11 +515,10 @@ None.
 | 7 | `alpred` | algebra.linear-two-variables | 1 kind of step name arithmetic the audit cannot take apart (predict) |
 | 7 | `avdirv` | number.proportion | 1 kind of step name arithmetic the audit cannot take apart (ratios) |
 | 7 | `avmarked` | number.profit-loss | 2 kinds of step name arithmetic the audit cannot take apart (mp, percent) |
-| 7 | `avpctof` | number.percentage | 1 kind of step name arithmetic the audit cannot take apart (part) |
 | 7 | `avzero` | number.exponents | 2 kinds of step name arithmetic the audit cannot take apart (subtract-powers, value) |
 | 7 | `awinc` | geometry.triangle-concurrency | 1 kind of step name arithmetic the audit cannot take apart (base) |
 | 7 | `meet` | algebra.linear-equations | 1 kind of step name arithmetic the audit cannot take apart (try) |
-| 7 | `pow` | number.exponents | 1 kind of step name arithmetic the audit cannot take apart (power) |
+| 7 | `pct` | number.percentage | 2 kinds of step name arithmetic the audit cannot take apart (one, scale) |
 | 8 | `aelinw` | algebra.linear-rational | 14 new numbers the audit cannot derive |
 | 8 | `ahfrac` | algebra.linear-rational | 1 kind of step name arithmetic the audit cannot take apart (collect) |
 | 8 | `ahmove` | coordinate.cartesian | 2 kinds of step name arithmetic the audit cannot take apart (x, y) |
@@ -569,7 +566,6 @@ None.
 | 10 | `ancomps` | trigonometry.ratios | 1 kind of step name arithmetic the audit cannot take apart (evaluate) |
 | 10 | `ancong` | number.modular-arithmetic | 1 kind of step name arithmetic the audit cannot take apart (lift) |
 | 10 | `anempir` | statistics.grouped-mean | 1 kind of step name arithmetic the audit cannot take apart (evaluate) |
-| 10 | `angmean` | statistics.grouped-mean | 3 kinds of step name arithmetic the audit cannot take apart (f, fx, marks) |
 | 10 | `angmedian` | statistics.grouped-mean | 2 kinds of step name arithmetic the audit cannot take apart (formula, half) |
 | 10 | `anmod` | number.modular-arithmetic | 1 kind of step name arithmetic the audit cannot take apart (quotient) |
 | 10 | `anpair` | reasoning.model-selection | 2 kinds of step name arithmetic the audit cannot take apart (eliminate, x) |
@@ -578,7 +574,7 @@ None.
 | 10 | `ansecpt` | trigonometry.identities | 1 kind of step name arithmetic the audit cannot take apart (quotient) |
 | 10 | `anstd` | trigonometry.ratios | 1 kind of step name arithmetic the audit cannot take apart (combine) |
 | 10 | `antable` | trigonometry.ratios | 1 kind of step name arithmetic the audit cannot take apart (height) |
-| 10 | `anweek` | number.modular-arithmetic | 2 kinds of step name arithmetic the audit cannot take apart (count-on, residue) |
+| 10 | `anweek` | number.modular-arithmetic | 8 new numbers the audit cannot derive; 1 kind of step name arithmetic the audit cannot take apart (count-on) |
 | 10 | `aqgst` | number.gst | 1 kind of step name arithmetic the audit cannot take apart (discount) |
 | 10 | `aqrd` | number.recurring-deposit | 2 kinds of step name arithmetic the audit cannot take apart (interest, months) |
 | 10 | `aqshare` | number.shares-dividends | 2 kinds of step name arithmetic the audit cannot take apart (per-share, return) |
@@ -638,7 +634,7 @@ None.
 | 11 | `atsiner` | trigonometry.triangle-laws | 1 kind of step name arithmetic the audit cannot take apart (evaluate) |
 | 11 | `atunit` | trigonometry.functions | 12 new numbers the audit cannot derive; 1 kind of step name arithmetic the audit cannot take apart (point) |
 | 11 | `atval` | trigonometry.functions | 8 new numbers the audit cannot derive; 2 kinds of step name arithmetic the audit cannot take apart (reference, sign) |
-| 11 | `atvar` | statistics.dispersion | 3 kinds of step name arithmetic the audit cannot take apart (ex#, mean, var) |
+| 11 | `atvar` | statistics.dispersion | 2 kinds of step name arithmetic the audit cannot take apart (ex#, mean) |
 | 11 | `au3ce` | coordinate.space-coordinates | 2 kinds of step name arithmetic the audit cannot take apart (add, divide) |
 | 11 | `au3cl` | coordinate.space-coordinates | 1 kind of step name arithmetic the audit cannot take apart (dist) |
 | 11 | `auliinf` | calculus.limits | 1 kind of step name arithmetic the audit cannot take apart (value) |
@@ -694,7 +690,6 @@ None.
 | 12 | `atcross` | vectors.products | 3 kinds of step name arithmetic the audit cannot take apart (i, j, k) |
 | 12 | `atindu` | probability.independent-events | 1 kind of step name arithmetic the audit cannot take apart (combine) |
 | 12 | `atinveq` | trigonometry.inverse | 2 new numbers the audit cannot derive |
-| 12 | `atmag` | vectors.algebra | 2 kinds of step name arithmetic the audit cannot take apart (square, vector) |
 | 12 | `atpara` | vectors.products | 1 kind of step name arithmetic the audit cannot take apart (cross) |
 | 12 | `atpdfk` | probability.continuous-random-variables | 4 new numbers the audit cannot derive |
 | 12 | `atpdfp` | probability.continuous-random-variables | 1 kind of step name arithmetic the audit cannot take apart (limits) |
@@ -702,7 +697,6 @@ None.
 | 12 | `atproj` | vectors.products | 2 kinds of step name arithmetic the audit cannot take apart (divide, dot) |
 | 12 | `atrows` | reasoning.propositional-logic | 1 kind of step name arithmetic the audit cannot take apart (rows) |
 | 12 | `atrvmean` | probability.random-variables | 1 kind of step name arithmetic the audit cannot take apart (products) |
-| 12 | `atrvvar` | probability.random-variables | 3 kinds of step name arithmetic the audit cannot take apart (ex#, mean, var) |
 | 12 | `atsec` | vectors.algebra | 1 kind of step name arithmetic the audit cannot take apart (evaluate) |
 | 12 | `atstmt` | reasoning.propositional-logic | 1 kind of step name arithmetic the audit cannot take apart (decide) |
 | 12 | `atstp` | vectors.triple-products | 2 kinds of step name arithmetic the audit cannot take apart (expand, minors) |
@@ -732,6 +726,7 @@ None.
 | 2 | `abwunit` | measurement.standard-mass | 5 unverified candidate calculations |
 | 3 | `acmcmp` | measurement.length-conversion | 1 unverified candidate calculations; 10 new numbers the audit cannot derive |
 | 3 | `acmissing` | algebra.missing-number | 1 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (undo) |
+| 3 | `adcolx` | number.multi-digit-add-subtract | 47 of 61 solution shapes not sampled (38% of candidates); 10 unverified candidate calculations; 25 new numbers the audit cannot derive; 1 kind of step name arithmetic th… |
 | 3 | `advenn` | statistics.tables | 5 unverified candidate calculations |
 | 4 | `aeest` | number.rounding | 1 unverified candidate calculations |
 | 4 | `aenumf` | number.large-numbers | 1 unverified candidate calculations; 36 new numbers the audit cannot derive |
@@ -755,7 +750,6 @@ None.
 | 7 | `ajmilr` | number.indian-international-numeration | 1 unverified candidate calculations; 13 new numbers the audit cannot derive |
 | 7 | `akcrypt` | reasoning.digit-puzzles | 1 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (ones, tens) |
 | 7 | `akpar` | reasoning.parity | 9 of 23 solution shapes not sampled (18% of candidates) |
-| 7 | `pct` | number.percentage | 2 unverified candidate calculations; 2 kinds of step name arithmetic the audit cannot take apart (one, scale) |
 | 8 | `ahidn` | algebra.identities | 4 unverified candidate calculations; 1 kind of step name arithmetic the audit cannot take apart (use) |
 | 8 | `aipolyreg` | geometry.polygon-angles | 5 unverified candidate calculations; 3 kinds of step name arithmetic the audit cannot take apart (sides, sum, triangles) |
 | 8 | `ajcip` | number.compound-interest | 3 unverified candidate calculations; 3 kinds of step name arithmetic the audit cannot take apart (amount, period, si) |
@@ -825,6 +819,7 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 10 | `ammen` | geometry.ceva-menelaus | fam/b13.ts | hidden | product·multiply·FR:multiply (80%, t, law2); product·multiply·DP:multiply (40%, t, law2); product·multiply·MT (20%, t, law2) | product: 1/4 × 2/3 = 0.166666667 |
 | 10 | `amsecinv` | measurement.sectors | fam/b13.ts | hidden | angle·divide·DP:divide (67%, mtw, law2); angle·multiply·DP:multiply (67%, mtw, law2); circ·multiply·FR:multiply (33%, mtw, law2) | angle: 77 ÷ 154 = 0.5 |
 | 10 | `amsimc` | geometry.similarity | fam/b13.ts | partly-hidden | x-r#-a·divide·MT (38%, t, law); ratios·divide·DP:divide (23%, t, law); ratios·divide·FR:divide (23%, t, law) | x-r2-a: 8 ÷ 2 = 4 |
+| 10 | `angmean` | statistics.grouped-mean | fam/b14.ts | partly-hidden | fx·add·MA:add:carry (100%, mtw, declared); f·add·MA:add:carry (63%, t, declared); fx·add·DO:add (25%, mtw, declared); mark#·subtract·MA:subtract:borrow (13%, mtw, law) | fx: 80 + 125 = 205 |
 | 10 | `anratio` | trigonometry.ratios | fam/b14.ts | hidden | ratio·divide·FR:divide (15%, mt, law); ratio·divide·DP:divide (10%, mt, law) | ratio: 1 ÷ 3 = 0.333333333 |
 | 9 | `ajfspl` | algebra.factorisation | fam/b10.ts | partly-hidden | group·divide·IM:divide:1 (100%, mtw, law); group·divide·IM:divide:2 (44%, mtw, law) | group: (−20) ÷ 4 = (−5) |
 | 9 | `aladd` | algebra.polynomials | fam/b12.ts | partly-hidden | signs·multiply·IM:multiply:2 (13%, mt, law); signs·multiply·IM:multiply:1 (6%, t, law) | signs: (−1) × (−7) = 7 |
@@ -852,7 +847,7 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 9 | `amsph` | measurement.cones-spheres | fam/b13.ts | hidden | flat·divide·LD:1 (20%, mtw, law); total·add·MA:add:carry (20%, mtw, law); flat·divide·DP:divide (13%, mtw, law); total·add·DO:add (13%, mtw, law) | flat: 308 ÷ 2 = 154 |
 | 9 | `anaddv` | statistics.weighted-mean | fam/b14.ts | partly-hidden | mean·divide·DP:divide (52%, mtw, law) | mean: 283 ÷ 5 = 56.6 |
 | 9 | `anavgav` | statistics.weighted-mean | fam/b14.ts | partly-hidden | true-mean·divide·LD:2 (36%, t, law); true-mean·divide·DP:divide (9%, t, law) | true-mean: 1738 ÷ 22 = 79 |
-| 9 | `anpct` | statistics.stacked-bar-charts | fam/b14.ts | hidden | total·add·MA:add:carry (80%, tw, declared) | total: 24 + 16 = 40 |
+| 9 | `anpct` | statistics.stacked-bar-charts | fam/b14.ts | partly-hidden | percent·divide·LD:2 (67%, mtw, law); total·add·MA:add:carry (50%, tw, declared); percent·divide·DP:divide (33%, mtw, law) | percent: 200 ÷ 40 = 5 |
 | 9 | `anumean` | statistics.grouped-data | fam/b14.ts | hidden | mean·divide·LD:2 (60%, mt, law); mean·divide·DP:divide (40%, t, law) | mean: 324 ÷ 36 = 9 |
 | 9 | `anwmean` | statistics.weighted-mean | fam/b14.ts | partly-hidden | mean·divide·DP:divide (67%, mtw, law); mean·divide·LD:2 (33%, mtw, law) | mean: 2121 ÷ 35 = 60.6 |
 | 9 | `avfexp` | number.radicals | fam/b22.ts | partly-hidden | index·divide·DP:divide (25%, mt, law); power·multiply·MT (19%, mt, declared); index·divide·FR:divide (6%, mt, law) | index: 3 ÷ 4 = 0.75 |
@@ -925,7 +920,7 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 6 | `aitrih` | measurement.triangle-area | fam/b09.ts | partly-hidden | double·multiply·MT (75%, mtw, law); double·multiply·DP:multiply (13%, t, law); double·multiply·MM:1 (13%, t, law) | double: 2 × 4 = 8 |
 | 6 | `aiwdiv` | number.fraction-product | fam/b09.ts | partly-hidden | multiply·multiply·DP:multiply (44%, mtw, law); multiply·multiply·FR:multiply (6%, t, law) | multiply: 2 × 3/2 = 3 |
 | 6 | `ajd99` | number.operation-properties | fam/b10.ts | partly-hidden | part·subtract·MA:subtract:borrow (42%, mtw, law) | part: 100 − 98 = 2 |
-| 6 | `akbarpct` | statistics.evaluate-data-displays | fam/b11.ts | hidden | total·add·MA:add:carry (100%, mtw, declared) | total: 50 + 70 = 120 |
+| 6 | `akbarpct` | statistics.evaluate-data-displays | fam/b11.ts | partly-hidden | total·add·MA:add:carry (100%, mtw, declared) | total: 50 + 70 = 120 |
 | 6 | `akflow` | reasoning.algorithms-flowcharts | fam/b11.ts | hidden | trace·multiply·MT (17%, mt, law); trace·divide·LD:1 (13%, mt, law); trace·add·MA:add:carry (7%, t, law); trace·divide·MT (3%, t, law) | trace: 4 × 10 = 40 |
 | 6 | `akmagic` | reasoning.number-grid-puzzles | fam/b11.ts | partly-hidden | total·add·MA:add:carry (25%, t, declared) | total: 29 + 13 = 42 |
 | 6 | `akodd` | reasoning.conjecture-testing | fam/b11.ts | partly-hidden | remove·subtract·MA:subtract:borrow (15%, t, law) | remove: 64 − 16 = 48 |
@@ -964,15 +959,14 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 3 | `adfname` | number.fraction-models | fam/b04.ts | hidden | name·divide·FR:divide (60%, mtw, law); name·divide·DP:divide (40%, t, law) | name: 4 ÷ 7 = 0.571428571 |
 | 3 | `adseq` | number.thousands | fam/b04.ts | partly-hidden | next·subtract·MA:subtract:borrow (17%, t, law) | next: 7050 − 7025 = 25 |
 | 3 | `adtally` | statistics.tables | fam/b04.ts | hidden | total·add·MA:add:carry (20%, mtw, declared) | total: 29 + 16 = 45 |
-| 3 | `avrsub` | number.division-remainders | fam/b22.ts | hidden | takes·multiply·MT (100%, mtw, law2); takes·subtract·MA:subtract:borrow (20%, t, law2) | takes: 3 × 4 = 12 |
 | 3 | `adbarmk` | statistics.bar-charts | fam/b31.ts | hidden | lines·divide·MT (80%, t, law) | lines: 25 ÷ 5 = 5 |
+| 3 | `adcol3` | number.multi-digit-add-subtract | fam/b04.ts | hidden | compose·multiply·MT (16%, mtw, law) | compose: 10 × 2 = 20 |
 | 4 | `ab24h` | measurement.clock | fam/b02.ts | hidden | convert·subtract·MA:subtract:borrow (5%, t, law) | convert: 20 − 12 = 8 |
 | 4 | `acbill` | measurement.money-decimals | fam/b03.ts | hidden | row#·multiply·DP:multiply (50%, mtw, law); total·add·DO:add (50%, mtw, law2); row·multiply·DP:multiply (40%, mtw, law) | row0: 3 × 52.5 = 157.5 |
 | 4 | `acdecu` | measurement.length-conversion | fam/b03.ts | partly-hidden | convert·multiply·DP:multiply (50%, mtw, law) | convert: 1.5 × 100 = 150 |
 | 4 | `acmoneymul` | measurement.money-decimals | fam/b03.ts | partly-hidden | rupees·divide·DP:divide (50%, mtw, law); rupees·multiply·DP:multiply (50%, mtw, law) | rupees: 19.2 ÷ 3 = 6.4 |
 | 4 | `acstory4` | reasoning.operation-choice | fam/b03.ts | hidden | work·add·MA:add:carry (50%, mtw, declared); work·subtract·MA:subtract:borrow (50%, mtw, declared) | work: 1480 + 3901 = 5381 |
 | 4 | `aecf` | measurement.unit-conversions | fam/b05.ts | partly-hidden | factor·multiply·DP:multiply (30%, t, law); factor·multiply·FR:multiply (20%, mtw, law) | factor: 5 × 18/5 = 18 |
-| 4 | `aecol4` | number.multi-digit-add-subtract | fam/b05.ts | hidden | add·add·MA:add:carry (50%, mtw, law); subtract·subtract·MA:subtract:borrow (50%, mtw, law) | add: 5936 + 67876 = 73812 |
 | 4 | `aecons` | algebra.pattern-rules | fam/b05.ts | partly-hidden | pairs·multiply·MM:1 (31%, mtw, law); pairs·add·MA:add:carry (15%, t, law); pairs·multiply·MT (8%, mtw, law) | pairs: 3 × 14 = 42 |
 | 4 | `aeconv` | measurement.unit-conversions | fam/b05.ts | hidden | big·multiply·MM:1 (60%, mtw, declared); big·multiply·MT (20%, t, declared) | big: 2 × 100 = 200 |
 | 4 | `aeconvu` | measurement.unit-conversions | fam/b05.ts | hidden | left·multiply·MM:1 (40%, mtw, law); left·multiply·MT (20%, t, law) | left: 100 × 7 = 700 |
@@ -986,6 +980,7 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 4 | `aemix` | measurement.compute-with-measures | fam/b05.ts | hidden | small·add·MA:add:carry (50%, mtw, declared); small·subtract·MA:subtract:borrow (50%, mtw, declared) | small: 80 + 95 = 175 |
 | 4 | `aemulm` | measurement.compute-with-measures | fam/b05.ts | hidden | small·multiply·MM:1 (100%, mtw, declared); big·multiply·MT (80%, mtw, law2) | small: 30 × 4 = 120 |
 | 4 | `aemult` | number.multiply-divide-powers-of-ten | fam/b05.ts | partly-hidden | zeros·divide·MT (80%, mtw, law); zeros·divide·LD:1 (20%, t, law) | zeros: 50 ÷ 5 = 10 |
+| 4 | `aeperar` | measurement.area-squares | fam/b05.ts | partly-hidden | perimeter·add·MA:add:carry (15%, t, declared) | perimeter: 29 + 13 = 42 |
 | 4 | `aerev` | algebra.pattern-rules | fam/b05.ts | hidden | sum·add·MA:add:carry (25%, mtw, law) | sum: 19 + 91 = 110 |
 | 4 | `aetab` | reasoning.multi-step | fam/b05.ts | partly-hidden | total·add·MA:add:carry (33%, mtw, declared) | total: 286 + 480 = 766 |
 | 4 | `afdigits` | reasoning.systematic-enumeration | fam/b06.ts | partly-hidden | multiply·multiply·MT (38%, mtw, declared); multiply·multiply·MM:1 (8%, t, declared) | multiply: 2 × 2 = 4 |
@@ -996,10 +991,9 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 4 | `ldiv` | number.long-division | families.ts | partly-hidden | tens·divide·LD:1 (38%, mt, law) | tens: 160 ÷ 8 = 20 |
 | 4 | `aetrip` | reasoning.multi-step | fam/b05.ts | partly-hidden | time·multiply·MT (57%, mtw, law) | time: 2 × 2 = 4 |
 | 4 | `afriver` | reasoning.puzzle-strategy | fam/b06.ts | partly-hidden | total·multiply·MT (50%, mtw, law) | total: 2 × 5 = 10 |
-| 5 | `avmiss` | statistics.averages-intro | fam/b22.ts | partly-hidden | balance·multiply·IM:multiply:1 (31%, mtw, law); devs·subtract·IA:add:+- (31%, mtw, law); devs·subtract·MA:subtract:borrow (23%, mtw, law); balance·multiply·IM:multiply:2 (8%, t, law); given·add·MA:add:carry (8%, t, declared) | balance: (−1) × 5 = (−5) |
+| 5 | `avmiss` | statistics.averages-intro | fam/b22.ts | partly-hidden | devs·add·IA:add:-+ (50%, mtw, declared); devs·add·IA:add:-- (44%, mtw, declared); given·add·MA:add:carry (6%, t, declared) | devs: (−17) + 2 = (−15) |
 | 5 | `abdisp` | measurement.volume-cubes | fam/b02.ts | partly-hidden | share·divide·LD:1 (35%, mtw, law) | share: 100 ÷ 2 = 50 |
 | 5 | `aefpct` | number.percent-intro | fam/b30.ts | hidden | scale·multiply·MM:1 (40%, mt, law); scale·multiply·MT (10%, mt, law) | scale: 16 × 5 = 80 |
-| 5 | `aefword` | number.fraction-add | fam/b28.ts | partly-hidden | rename·multiply·DP:multiply (75%, mt, law); rename·multiply·FR:multiply (69%, mt, law); combine·add·FR:add (38%, mt, law); combine·subtract·FR:subtract (31%, mt, law); combine·subtract·DO:subtract (13%, mt, law); +1 more | rename: 1/2 × 14 = 7 |
 | 5 | `afcross` | geometry.angle-pairs | fam/b06.ts | partly-hidden | all·add·MA:add:carry (29%, mtw, declared) | all: 36 + 144 = 180 |
 | 5 | `affigrel` | algebra.figurate-numbers | fam/b06.ts | hidden | between·multiply·MM:1 (15%, t, law); square·multiply·MM:2 (15%, t, law); tri·multiply·MT (15%, mtw, law); between·multiply·MT (10%, mtw, law); gap·add·MA:add:carry (10%, t, law); +2 more | between: 2 × 14 = 28 |
 | 5 | `affrule` | algebra.figurate-numbers | fam/b06.ts | hidden | gaps·subtract·MA:subtract:borrow (60%, tw, law) | gaps: 64 − 49 = 15 |
@@ -1013,14 +1007,15 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 5 | `agrupee` | number.decimal-operations | fam/b07.ts | partly-hidden | total·add·DO:add (50%, mtw, law); total·subtract·DO:subtract (50%, mtw, law); rupees·add·MA:add:carry (20%, t, declared) | total: 15.95 + 23.2 = 39.15 |
 | 5 | `agspdc` | measurement.time-speed-intro | fam/b07.ts | hidden | first·divide·LD:1 (100%, mtw, declared); second·divide·LD:1 (100%, mtw, declared) | first: 84 ÷ 4 = 21 |
 | 5 | `ajsize` | number.multiply-divide-powers-of-ten | fam/b24.ts | partly-hidden | per·multiply·MM:2 (29%, mtw, declared) | per: 60 × 60 = 3600 |
-| 5 | `avfas` | number.fraction-add | fam/b22.ts | partly-hidden | combine·divide·FR:divide (75%, mtw, law2); rename·multiply·DP:multiply (38%, mtw, law); simplify·subtract·FR:subtract (29%, mtw, law); rename·multiply·FR:multiply (21%, t, law); combine·subtract·MA:subtract:borrow (17%, mtw, law2); +2 more | combine: 29 ÷ 18 = 1.611111111 |
+| 5 | `avfas` | number.fraction-add | fam/b22.ts | partly-hidden | rename#·divide·MT (37%, mtw, law); simplify·subtract·FR:subtract (8%, mtw, law); simplify·subtract·DO:subtract (1%, t, law) | rename1: 9 ÷ 3 = 3 |
 | 5 | `avfwq` | number.fraction-multiply | fam/b22.ts | partly-hidden | keep·divide·FR:divide (31%, mtw, law); keep·divide·MT (13%, t, law); keep·divide·DP:divide (6%, t, law) | keep: 2 ÷ 3 = 0.666666667 |
 | 5 | `avvcmp` | measurement.volume-cubes | fam/b22.ts | hidden | a·multiply·MT (100%, tw, declared); b·multiply·MT (100%, tw, declared); a·multiply·MM:1 (60%, t, declared); b·multiply·MM:1 (40%, tw, declared) | a: 2 × 2 = 4 |
-| 5 | `faddu` | number.fraction-add | families.ts | partly-hidden | add·add·FR:add (75%, mt, law); rename·multiply·FR:multiply (50%, mt, law); rename·multiply·DP:multiply (38%, mt, law); add·add·DO:add (13%, mt, law) | add: 1/2 + 1/3 = 0.833333333 |
 | 5 | `mean4` | statistics.averages-intro | families.ts | partly-hidden | total·add·MA:add:carry (13%, t, declared) | total: 28 + 12 = 40 |
+| 5 | `aefword` | number.fraction-add | fam/b28.ts | partly-hidden | rename-#·divide·MT (50%, mt, law) | rename-1: 6 ÷ 3 = 2 |
 | 5 | `afpaint` | geometry.nets | fam/b06.ts | hidden | count·multiply·MT (27%, mtw, law2) | count: 2 × 4 = 8 |
 | 5 | `afpside` | geometry.quadrilateral-classification | fam/b06.ts | partly-hidden | side·multiply·MT (28%, mtw, law2) | side: 2 × 2 = 4 |
 | 5 | `agpct` | number.percent-intro | fam/b07.ts | hidden | scale·multiply·MT (30%, mtw, law) | scale: 3 × 10 = 30 |
+| 5 | `faddu` | number.fraction-add | families.ts | partly-hidden | rename-#·divide·MT (50%, mt, law) | rename-1: 6 ÷ 2 = 3 |
 | 11 | `aenbhd` | algebra.inequalities | fam/b05.ts | hidden | ends·add·IA:add:-+ (40%, mtw, law); ends·subtract·IA:add:-- (40%, mtw, law); ends·subtract·IA:add:+- (40%, mtw, law) | ends: (−4) + 3 = (−1) |
 | 11 | `aoabseq` | algebra.absolute-value | fam/b15.ts | hidden | cases·multiply·IM:multiply:1 (100%, tw, law); divide·divide·IM:divide:1 (50%, tw, law); divide·divide·DP:divide (40%, tw, law); divide·divide·FR:divide (10%, tw, law) | cases: (−1) × 4 = (−4) |
 | 11 | `aoabsin` | algebra.absolute-value | fam/b15.ts | hidden | unfold·multiply·IM:multiply:1 (67%, mtw, law) | unfold: (−1) × 8 = (−8) |
@@ -1028,7 +1023,7 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 11 | `aobinco` | algebra.binomial | fam/b15.ts | partly-hidden | powers·divide·IM:divide:1 (44%, mt, law) | powers: (−3) ÷ 3 = (−1) |
 | 11 | `aobinexp` | algebra.binomial | fam/b15.ts | hidden | terms·multiply·MT (33%, mt, law); terms·multiply·IM:multiply:1 (28%, mt, law); terms·multiply·IM:multiply:2 (13%, mt, law) | terms: 2 × 2 = 4 |
 | 11 | `aobinmid` | algebra.binomial | fam/b15.ts | hidden | value·multiply·MM:2 (50%, mt, law); value·multiply·MM:1 (30%, mt, law2); value·multiply·MT (30%, mt, law); value·multiply·IM:multiply:1 (10%, t, law2) | value: 20 × 27 = 540 |
-| 11 | `aoconj` | algebra.quadratic-complex | fam/b15.ts | hidden | coefficients·multiply·MM:1 (31%, t, law); sum·multiply·IM:multiply:1 (31%, mt, law); sum·multiply·MT (23%, mt, law); coefficients·multiply·MT (8%, t, law) | coefficients: 34 × 3 = 102 |
+| 11 | `aoconj` | algebra.quadratic-complex | fam/b15.ts | partly-hidden | coefficients·multiply·IM:multiply:2 (50%, mt, law); coefficients·multiply·IM:multiply:1 (6%, t, law) | coefficients: (−1) × (−10) = 10 |
 | 11 | `aocq` | algebra.quadratic-complex | fam/b15.ts | hidden | root·multiply·IM:multiply:2 (100%, mtw, law); roots·multiply·IM:multiply:2 (73%, mtw, law); roots·multiply·MT (73%, mtw, law); roots·divide·DP:divide (47%, mtw, law); roots·divide·FR:divide (27%, t, law); +3 more | root: (−1) × (−19) = 19 |
 | 11 | `aogpid` | algebra.geometric-sequences | fam/b15.ts | hidden | check·multiply·IM:multiply:2 (60%, t, law); ratio·divide·IM:divide:1 (60%, t, law); check·multiply·MM:1 (40%, t, law); ratio·divide·MT (40%, t, law) | check: (−27) × (−1/3) = 9 |
 | 11 | `aologlaw` | algebra.logarithms | fam/b15.ts | hidden | laws·subtract·IA:subtract:+- (24%, t, law); laws·subtract·IA:add:-- (6%, mt, law) | laws: 1 − (−2) = 3 |
@@ -1050,7 +1045,6 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 11 | `ascoll` | coordinate.straight-lines | fam/b19.ts | partly-hidden | slope·divide·IM:divide:1 (44%, t, law); slope·divide·FR:divide (19%, mt, law); slope·divide·MT (13%, mt, law) | slope: (−4) ÷ 8 = (−0.5) |
 | 11 | `asconj` | number.complex | fam/b19.ts | hidden | answer·subtract·IA:subtract:-- (5%, mt, law); product·add·IA:add:+- (3%, mt, law2); product·multiply·IM:multiply:1 (3%, mt, law2); product·multiply·IM:multiply:2 (3%, t, law2); product·subtract·IA:subtract:-- (3%, mt, law2); +4 more | answer: (−6) − (−6) = 0 |
 | 11 | `ascop` | number.complex | fam/b19.ts | hidden | split·divide·IM:divide:1 (24%, mtw, law); expand·add·IA:add:-- (8%, mtw, law); expand·add·IA:add:+- (8%, mtw, law); i-squared·subtract·IA:subtract:+- (8%, mtw, law); split·divide·DP:divide (8%, mtw, law); +4 more | split: (−5) ÷ 61 = (−0.081967213) |
-| 11 | `asdist3` | coordinate.space-coordinates | fam/b19.ts | hidden | differences·subtract·IA:add:-- (60%, mtw, law); differences·subtract·IA:subtract:-- (50%, mtw, law); differences·subtract·IA:subtract:+- (20%, t, law); differences·subtract·IA:add:+- (10%, t, law) | differences: (−2) − 2 = (−4) |
 | 11 | `aslang` | coordinate.straight-lines | fam/b19.ts | hidden | tan·subtract·DO:subtract (20%, mtw, law); tan·subtract·IA:add:-- (20%, t, law); tan·subtract·IA:subtract:-- (20%, t, law) | tan: 2 − 1/2 = 1.5 |
 | 11 | `asline` | coordinate.straight-lines | fam/b19.ts | partly-hidden | slope·divide·IM:divide:1 (51%, mtw, law); intercept·multiply·IM:multiply:2 (14%, t, law2); intercept·multiply·IM:multiply:1 (9%, mtw, law2); intercept·subtract·IA:add:+- (9%, t, law2); intercept·subtract·IA:subtract:-- (9%, mtw, law2); +3 more | slope: (−7) ÷ 4 = (−1.75) |
 | 11 | `aslocpar` | coordinate.locus | fam/b19.ts | hidden | divide·divide·DP:divide (23%, mtw, law); cancel·multiply·MT (15%, mtw, law); divide·divide·FR:divide (15%, mtw, law); cancel·multiply·IM:multiply:1 (13%, mtw, law); cancel·multiply·IM:multiply:2 (10%, mtw, law); +1 more | divide: 9 ÷ 6 = 1.5 |
@@ -1084,6 +1078,7 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 11 | `areccentric` | coordinate.conics | fam/b18.ts | hidden | e·divide·DP:divide (15%, mtw, law) | e: 15 ÷ 4 = 3.75 |
 | 11 | `asaddp` | probability.events | fam/b19.ts | hidden | add·add·FR:add (35%, mtw, law2); add·subtract·FR:subtract (35%, mtw, law2); only·subtract·FR:subtract (20%, mtw, law); add·add·DO:add (15%, t, law2); rearrange·add·FR:add (15%, mtw, law2); +5 more | add: 15/17 + 2/17 = 1 |
 | 11 | `ascmod` | number.complex | fam/b19.ts | hidden | combine·multiply·MM:2 (7%, mtw, law); combine·multiply·MT (7%, mtw, law); combine·multiply·MM:1 (2%, t, law) | combine: 41 × 34 = 1394 |
+| 11 | `asdist3` | coordinate.space-coordinates | fam/b19.ts | partly-hidden | squares·add·MA:add:carry (31%, mtw, declared) | squares: 149 + 25 = 174 |
 | 11 | `aslocus` | coordinate.locus | fam/b19.ts | hidden | square·multiply·MT (54%, mtw, law); divide·divide·DP:divide (35%, mtw, law); divide·divide·MT (30%, mtw, law); divide·divide·FR:divide (16%, mtw, law); divide·divide·LD:1 (5%, mtw, law) | square: 2 × 2 = 4 |
 | 11 | `asperpd` | coordinate.straight-lines | fam/b19.ts | partly-hidden | divide·divide·DP:divide (9%, t, law); divide·divide·FR:divide (4%, t, law) | divide: 1 ÷ 2 = 0.5 |
 | 11 | `aspolm` | number.complex-polar-form | fam/b19.ts | hidden | modulus·multiply·MT (30%, mtw, law); modulus·divide·DP:divide (13%, mtw, law); modulus·divide·FR:divide (13%, mtw, law); modulus·divide·MT (8%, t, law) | modulus: 2 × 4 = 8 |
@@ -1136,6 +1131,7 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 12 | `atdc` | vectors.direction-cosines | fam/b20.ts | hidden | ratios·subtract·IA:subtract:-- (62%, mtw, law); ratios·subtract·IA:subtract:+- (41%, mtw, law); ratios·subtract·IA:add:-- (27%, mtw, law); ratios·subtract·IA:add:+- (11%, mtw, law); divide·divide·IM:divide:1 (3%, mtw, law); +1 more | ratios: (−6) − (−1) = (−5) |
 | 12 | `atinvc` | trigonometry.inverse | fam/b20.ts | hidden | branch·subtract·IA:subtract:-- (26%, mt, law) | branch: (−13) − (−13) = 0 |
 | 12 | `atlin` | vectors.algebra | fam/b20.ts | hidden | add·add·IA:add:+- (80%, tw, law); add·add·IA:add:-+ (40%, mtw, law); add·add·IA:add:-- (20%, t, law) | add: 4 + (−6) = (−2) |
+| 12 | `atrvvar` | probability.random-variables | fam/b20.ts | partly-hidden | mean·add·IA:add:-+ (100%, mtw, declared); ex#·add·DO:add (63%, mtw, declared); mean·add·IA:add:-- (50%, mtw, declared); ex#·add·FR:add (38%, mtw, declared); mean·add·DO:add (13%, t, declared); +1 more | mean: (−0.5) + 0 = (−0.5) |
 | 12 | `atvarea` | vectors.products | fam/b20.ts | hidden | sides·subtract·IA:add:-- (70%, mtw, law); sides·subtract·IA:subtract:-- (70%, mtw, law); sides·subtract·IA:subtract:+- (70%, mtw, law); sides·subtract·IA:add:+- (20%, t, law) | sides: (−3) − 1 = (−4) |
 | 12 | `audinv` | calculus.derivative-rules | fam/b21.ts | hidden | rule·multiply·IM:multiply:1 (19%, mt, law); simplify·multiply·MT (19%, mt, law) | rule: (−1) × 2 = (−2) |
 | 12 | `audk` | algebra.determinants | fam/b21.ts | hidden | equation·multiply·MT (100%, tw, law); det·subtract·IA:add:-- (20%, tw, law); det·subtract·IA:subtract:-- (10%, t, law); det·subtract·IA:subtract:+- (10%, t, law) | equation: 2 × 11 = 22 |
@@ -1158,6 +1154,7 @@ Class 10 first (the SSLC objective), then Classes 9 to 6, then the rest; inside 
 | 12 | `asplang` | coordinate.space-planes | fam/b19.ts | hidden | value·divide·DP:divide (2%, t, law) | value: 1 ÷ 2 = 0.5 |
 | 12 | `astotp` | probability.bayes | fam/b19.ts | hidden | bag#·multiply·FR:multiply (100%, mtw, law); bayes·divide·FR:divide (100%, mtw, law); total·add·FR:add (100%, mtw, law); bag#·multiply·DP:multiply (20%, t, law) | bag1: 1/6 × 1/2 = 0.083333333 |
 | 12 | `atindt` | probability.independent-events | fam/b20.ts | hidden | compare·multiply·MM:1 (80%, tw, law); compare·multiply·MT (60%, tw, law); compare·multiply·MM:2 (20%, t, law) | compare: 16 × 3 = 48 |
+| 12 | `atmag` | vectors.algebra | fam/b20.ts | partly-hidden | square·add·MA:add:carry (50%, mtw, declared) | square: 265 + 9 = 274 |
 | 12 | `attotal` | probability.total-probability | fam/b20.ts | hidden | bag#·multiply·FR:multiply (100%, mtw, law); total·add·FR:add (100%, mtw, law) | bag1: 1/6 × 4/5 = 0.133333333 |
 | 12 | `auinvf` | calculus.integration-methods | fam/b21.ts | hidden | answer·divide·DP:divide (8%, mt, law); answer·divide·FR:divide (6%, mt, law); answer·multiply·MM:1 (6%, mt, law); answer·divide·MT (2%, mt, law); answer·multiply·MT (2%, mt, law) | answer: 5 ÷ 2 = 2.5 |
 | 12 | `apredu` | algebra.polynomial-equation-solving | fam/b16.ts | hidden | back·multiply·MT (60%, t, law) | back: 3 × 3 = 9 |

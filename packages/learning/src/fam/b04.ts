@@ -848,12 +848,22 @@ export const B04: Def[] = [
         return { steps, answer: c.h * 100 + (c.t % 10) * 10 + (c.o % 10) };
       }
       const c = colSub(a, b);
-      const steps: Step[] = [
-        { id: "ones-sub", op: "subtract", competency: SUBR, inputs: [c.ao + 10 * c.b1, c.bo, c.b1], value: c.o },
-        { id: "tens-sub", op: "subtract", competency: SUBR, inputs: [c.at - c.b1 + 10 * c.b2, c.bt, c.b2], value: c.t },
-        { id: "hundreds-sub", op: "subtract", competency: MDAS, inputs: [c.ah - c.b2, c.bh], value: c.h },
-        { id: "compose", op: "add", competency: MDAS, inputs: [c.h * 100, c.t * 10, c.o], value: c.h * 100 + c.t * 10 + c.o },
-      ];
+      // step-model@1: a borrow is two steps of its own: the next place gives 1 away, and this place regroups to ten more. A
+      // place that is 0 and must give 1 away regroups first (0 tens become 10 tens, then 1 is given: 9), as in school.
+      const steps: Step[] = [];
+      if (c.b1) steps.push({ id: "ones-regroup", op: "regroup", competency: SUBR, inputs: [c.ao], value: c.ao + 10 });
+      steps.push({ id: "ones-sub", op: "subtract", competency: SUBR, inputs: [c.ao + 10 * c.b1, c.bo], value: c.o });
+      if (c.b1 && c.b2 && c.at === 0) {
+        steps.push({ id: "tens-regroup", op: "regroup", competency: SUBR, inputs: [c.at], value: c.at + 10 });
+        steps.push({ id: "tens-give", op: "subtract", competency: SUBR, inputs: [c.at + 10, 1], value: c.at + 9 });
+      } else {
+        if (c.b1) steps.push({ id: "tens-give", op: "subtract", competency: SUBR, inputs: [c.at, 1], value: c.at - 1 });
+        if (c.b2) steps.push({ id: "tens-regroup", op: "regroup", competency: SUBR, inputs: [c.at - c.b1], value: c.at - c.b1 + 10 });
+      }
+      steps.push({ id: "tens-sub", op: "subtract", competency: SUBR, inputs: [c.at - c.b1 + 10 * c.b2, c.bt], value: c.t });
+      if (c.b2) steps.push({ id: "hundreds-give", op: "subtract", competency: SUBR, inputs: [c.ah, 1], value: c.ah - 1 });
+      steps.push({ id: "hundreds-sub", op: "subtract", competency: MDAS, inputs: [c.ah - c.b2, c.bh], value: c.h });
+      steps.push({ id: "compose", op: "add", competency: MDAS, inputs: [c.h * 100, c.t * 10, c.o], value: c.h * 100 + c.t * 10 + c.o });
       return { steps, answer: c.h * 100 + c.t * 10 + c.o };
     },
     // independent: count on from the first number one at a time (addition), or count up from b to a (subtraction)
@@ -886,7 +896,7 @@ export const B04: Def[] = [
     variants: () => [],
     stepWhy: (s) => (s.id === "compose"
         ? ["Each column gave the digit for one place. Putting the place values together gives the whole number."]
-        : s.id === "ones-sub" || s.id === "tens-sub" || s.id === "hundreds-sub"
+        : /-(?:sub|give|regroup)$/.test(s.id)
           ? ["We take away place by place from the right. When a column has too few, we break one from the next place into ten of this place."]
           : ["We add place by place from the ones. Ten of one place make one of the next, so anything 10 or more is carried."]),
     explain: (s) => {
@@ -895,8 +905,12 @@ export const B04: Def[] = [
       if (s.id === "ones") return `Ones: ${x} + ${y} = ${s.value}${Number(s.value) >= 10 ? `: write ${Number(s.value) % 10}, carry 1 ten` : ""}`;
       if (s.id === "tens") return `Tens: ${x} + ${y}${c ? " + 1 carried" : ""} = ${s.value}${Number(s.value) >= 10 ? `: write ${Number(s.value) % 10}, carry 1 hundred` : ""}`;
       if (s.id === "hundreds") return `Hundreds: ${x} + ${y}${c ? " + 1 carried" : ""} = ${s.value}`;
-      if (s.id === "ones-sub") return c ? `Ones: take 1 ten to make ${x} ones; ${x} − ${y} = ${s.value}` : `Ones: ${x} − ${y} = ${s.value}`;
-      if (s.id === "tens-sub") return c ? `Tens: take 1 hundred to make ${x} tens; ${x} − ${y} = ${s.value}` : `Tens: ${x} − ${y} = ${s.value}`;
+      if (s.id === "ones-regroup") return `Ones: take 1 ten, so ${x} ones become ${s.value} ones`;
+      if (s.id === "tens-regroup") return `Tens: take 1 hundred, so ${x} tens become ${s.value} tens`;
+      if (s.id === "tens-give") return `Tens: 1 ten was given to the ones, so ${x} − 1 = ${s.value}`;
+      if (s.id === "hundreds-give") return `Hundreds: 1 hundred was given to the tens, so ${x} − 1 = ${s.value}`;
+      if (s.id === "ones-sub") return `Ones: ${x} − ${y} = ${s.value}`;
+      if (s.id === "tens-sub") return `Tens: ${x} − ${y} = ${s.value}`;
       return `Hundreds: ${x} − ${y} = ${s.value}`;
     },
     figure: ([a, b, op]) => {
@@ -1906,14 +1920,31 @@ export const B04: Def[] = [
       const names = ["ones", "tens", "hundreds", "thousands", "ten thousands"];
       const steps: Step[] = [];
       let c = 0;
+      // step-model@1: each column's working is true arithmetic. Adding: the column's full sum (a carry is the 1 added in the
+      // next column). Taking away: a place that gave 1 away (x − 1), a place that regroups (ten more), then the difference.
       for (let i = L - 1; i >= 0; i--) {
-        let v = op ? A[i] - Bd[i] - c : A[i] + Bd[i] + c;
-        const nc = op ? (v < 0 ? 1 : 0) : v >= 10 ? 1 : 0;
-        if (op && v < 0) v += 10;
-        steps.push(sp(names[L - 1 - i], op ? "subtract" : "add", nc || c ? (op ? SUBR : ADDR) : op ? "MATH.number.subtraction" : ADD, [A[i], Bd[i], c], op ? v : v % 10));
+        const name = names[L - 1 - i];
+        if (!op) {
+          const v = A[i] + Bd[i] + c;
+          steps.push(sp(name, "add", v >= 10 || c ? ADDR : ADD, c ? [A[i], Bd[i], c] : [A[i], Bd[i]], v));
+          c = v >= 10 ? 1 : 0;
+          continue;
+        }
+        let x = A[i];
+        const nc = x - c < Bd[i] ? 1 : 0;
+        // a 0 that must give 1 away regroups first (0 becomes 10, then 1 is given: 9), so no place is ever negative
+        if (c && nc && x === 0) { steps.push(sp(`${name}-regroup`, "regroup", SUBR, [x], x + 10)); steps.push(sp(`${name}-give`, "subtract", SUBR, [x + 10, 1], x + 9)); x += 9; }
+        else {
+          if (c) { steps.push(sp(`${name}-give`, "subtract", SUBR, [x, 1], x - 1)); x -= 1; }
+          if (nc) { steps.push(sp(`${name}-regroup`, "regroup", SUBR, [x], x + 10)); x += 10; }
+        }
+        steps.push(sp(name, "subtract", nc || c ? SUBR : "MATH.number.subtraction", [x, Bd[i]], x - Bd[i]));
         c = nc;
       }
-      return { steps, answer: op ? a - b : a + b };
+      const ans = op ? a - b : a + b;
+      const parts = String(ans).padStart(L, "0").split("").map((d, i, all) => Number(d) * 10 ** (all.length - 1 - i));
+      if (parts.length > 1) steps.push(sp("compose", "add", "MATH.number.place-value", parts, ans));
+      return { steps, answer: ans };
     },
     // independent: the inverse operation (the answer and the second number give back the first)
     validate: (p, v) => {
@@ -1960,8 +1991,13 @@ export const B04: Def[] = [
         : ["We take away place by place from the right. When a column has too few, we take one from the next place and make it ten of this place."]),
     explain: (s) => {
       const [x, y, c] = s.inputs.map(Number);
-      const name = `${s.id[0].toUpperCase()}${s.id.slice(1)}`;
-      return s.op === "add" ? `${name}: ${x} + ${y}${c ? " + 1 carried" : ""}: write ${s.value}` : `${name}: ${c ? `${x} − 1 given away, ` : ""}${x - c < y ? "regroup, " : ""}${x - c < y ? x - c + 10 : x - c} − ${y} = ${s.value}`;
+      const place = s.id.replace(/-(?:give|regroup)$/, "");
+      const name = `${place[0].toUpperCase()}${place.slice(1)}`;
+      if (s.id === "compose") return `Put the place values together: ${s.inputs.join(" + ")} = ${s.value}`;
+      if (s.id.endsWith("-give")) return `${name}: 1 was given to the place on the right, so ${x} − 1 = ${s.value}`;
+      if (s.id.endsWith("-regroup")) return `${name}: too few to take away, so take 1 from the next place: ${x} becomes ${s.value}`;
+      const v = Number(s.value);
+      return s.op === "add" ? `${name}: ${x} + ${y}${c ? " + 1 carried" : ""} = ${v}${v >= 10 ? `: write ${v % 10}, carry 1` : ""}` : `${name}: ${x} − ${y} = ${v}`;
     },
     domain: [[0, 3], [0, 149], [0, 1]],
     cap: 500,

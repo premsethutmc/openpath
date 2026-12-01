@@ -2,10 +2,10 @@
   "version": "hidden-arithmetic@1",
   "samples": 8,
   "counts": {
-    "exposed": 408,
-    "partly-hidden": 71,
-    "hidden": 149,
-    "no-arithmetic": 491
+    "exposed": 413,
+    "partly-hidden": 75,
+    "hidden": 148,
+    "no-arithmetic": 483
   },
   "families": {
     "aamake": {
@@ -96,6 +96,10 @@
       "verdict": "partly-hidden",
       "hiddenSteps": 1
     },
+    "adcolx": {
+      "verdict": "partly-hidden",
+      "hiddenSteps": 2
+    },
     "addr": {
       "verdict": "partly-hidden",
       "hiddenSteps": 1
@@ -173,6 +177,10 @@
       "hiddenSteps": 1
     },
     "aeparts": {
+      "verdict": "partly-hidden",
+      "hiddenSteps": 1
+    },
+    "afapr": {
       "verdict": "partly-hidden",
       "hiddenSteps": 1
     },
@@ -320,9 +328,17 @@
       "verdict": "partly-hidden",
       "hiddenSteps": 3
     },
+    "angmean": {
+      "verdict": "partly-hidden",
+      "hiddenSteps": 2
+    },
     "angstep": {
       "verdict": "partly-hidden",
       "hiddenSteps": 2
+    },
+    "anpct": {
+      "verdict": "partly-hidden",
+      "hiddenSteps": 1
     },
     "anpow0": {
       "verdict": "hidden",
@@ -346,7 +362,7 @@
     },
     "aoconj": {
       "verdict": "partly-hidden",
-      "hiddenSteps": 2
+      "hiddenSteps": 1
     },
     "aocq": {
       "verdict": "hidden",
@@ -780,10 +796,6 @@
       "verdict": "hidden",
       "hiddenSteps": 2
     },
-    "atmag": {
-      "verdict": "hidden",
-      "hiddenSteps": 1
-    },
     "atmdmean": {
       "verdict": "partly-hidden",
       "hiddenSteps": 1
@@ -798,6 +810,10 @@
     },
     "atproj": {
       "verdict": "hidden",
+      "hiddenSteps": 1
+    },
+    "atrvvar": {
+      "verdict": "partly-hidden",
       "hiddenSteps": 1
     },
     "atsd": {
@@ -862,10 +878,6 @@
     },
     "avlow": {
       "verdict": "hidden",
-      "hiddenSteps": 1
-    },
-    "avmiss": {
-      "verdict": "partly-hidden",
       "hiddenSteps": 1
     },
     "avpest": {
