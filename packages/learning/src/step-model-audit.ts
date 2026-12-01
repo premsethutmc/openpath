@@ -10,9 +10,10 @@
  */
 import { candidates, FAMILIES } from "./families";
 import { checkStep, isArithmetic, numberOf, type Violation } from "./step-model";
+import { CODEX_FAMILIES } from "./step-model-codex";
 
 /** Families whose working is the calculation their answer comes from (step-model@1). Add a family here only when it is clean. */
-export const STEP_MODEL_FAMILIES: readonly string[] = [
+const CLAUDE_FAMILIES: readonly string[] = [
   // statistics
   "angmean", "atvar", "atrvvar", "avfmed", "avmiss",
   // fractions and percentages
@@ -24,6 +25,8 @@ export const STEP_MODEL_FAMILIES: readonly string[] = [
   // geometry, coordinates and vectors
   "asdist3", "atmag", "aeperar", "afapr",
 ];
+/** Every migrated family: Claude's (above) and Codex's (step-model-codex.ts). */
+export const STEP_MODEL_FAMILIES: readonly string[] = [...CLAUDE_FAMILIES, ...CODEX_FAMILIES];
 
 export const SAMPLE = 30;
 export const FULL = 400;
