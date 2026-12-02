@@ -917,7 +917,7 @@
     "idea": "An antiderivative of xⁿ is xⁿ⁺¹ ⁄ (n + 1).",
     "method": "Raise the power, divide by the new power, then F(upper) − F(lower)."
    },
-   "fingerprint": "48f587fd",
+   "fingerprint": "51a9f917",
    "validation": {
     "family": "pint",
     "deterministic": {
@@ -987,7 +987,7 @@
     "idea": "With u = x² + c, 2x dx becomes du.",
     "method": "Change the limits to u, integrate uⁿ, and evaluate between the u limits."
    },
-   "fingerprint": "a6778969",
+   "fingerprint": "edd771c5",
    "validation": {
     "family": "subst",
     "deterministic": {
@@ -1424,7 +1424,7 @@
     "idea": "Fractions can be added only when they count the same size of piece.",
     "method": "Write both with a common denominator (an equivalent fraction for each), then add the tops."
    },
-   "fingerprint": "2ab6b3bf",
+   "fingerprint": "18a171d5",
    "validation": {
     "family": "faddu",
     "deterministic": {
@@ -1485,7 +1485,7 @@
     "idea": "Per cent means out of a hundred: a percentage of an amount is that many parts out of every hundred equal parts of it.",
     "method": "Find ten per cent (divide by ten) or five per cent (divide by twenty), then take as many lots of it as the percentage needs."
    },
-   "fingerprint": "05d45983",
+   "fingerprint": "8c5363f3",
    "validation": {
     "family": "pct",
     "deterministic": {
@@ -7926,7 +7926,7 @@
      }
     ]
    },
-   "fingerprint": "907efc1a",
+   "fingerprint": "08a11e4e",
    "validation": {
     "family": "absolid",
     "deterministic": {
@@ -12934,7 +12934,7 @@
      }
     ]
    },
-   "fingerprint": "d02d2001",
+   "fingerprint": "027851b5",
    "validation": {
     "family": "accal",
     "deterministic": {
@@ -14003,7 +14003,7 @@
      }
     ]
    },
-   "fingerprint": "8b8e1401",
+   "fingerprint": "f820853b",
    "validation": {
     "family": "adm2h",
     "deterministic": {
@@ -14634,7 +14634,7 @@
      }
     ]
    },
-   "fingerprint": "1817feba",
+   "fingerprint": "2150a3a6",
    "validation": {
     "family": "adcol3",
     "deterministic": {
@@ -14783,7 +14783,7 @@
      }
     ]
    },
-   "fingerprint": "d355f633",
+   "fingerprint": "14c5d129",
    "validation": {
     "family": "ad1000",
     "deterministic": {
@@ -15333,7 +15333,7 @@
      }
     ]
    },
-   "fingerprint": "085a3aef",
+   "fingerprint": "112dbf0b",
    "validation": {
     "family": "adwtcap",
     "deterministic": {
@@ -15712,7 +15712,7 @@
      }
     ]
    },
-   "fingerprint": "b4a24712",
+   "fingerprint": "8a088df0",
    "validation": {
     "family": "adcolx",
     "deterministic": {
@@ -16099,7 +16099,7 @@
      }
     ]
    },
-   "fingerprint": "9a76a1cd",
+   "fingerprint": "33094d95",
    "validation": {
     "family": "addur",
     "deterministic": {
@@ -17634,7 +17634,7 @@
      }
     ]
    },
-   "fingerprint": "1b4e9f54",
+   "fingerprint": "0089ad44",
    "validation": {
     "family": "aeperar",
     "deterministic": {
@@ -18021,7 +18021,7 @@
      }
     ]
    },
-   "fingerprint": "3835b82b",
+   "fingerprint": "3b4abb6e",
    "validation": {
     "family": "aedec",
     "deterministic": {
@@ -19500,7 +19500,7 @@
      }
     ]
    },
-   "fingerprint": "2df7b8ac",
+   "fingerprint": "11dd304c",
    "validation": {
     "family": "aecons",
     "deterministic": {
@@ -21101,7 +21101,7 @@
      }
     ]
    },
-   "fingerprint": "261e3d76",
+   "fingerprint": "42da6dfc",
    "validation": {
     "family": "aeeuc",
     "deterministic": {
@@ -22067,7 +22067,7 @@
      }
     ]
    },
-   "fingerprint": "f5dd6081",
+   "fingerprint": "9fc524ff",
    "validation": {
     "family": "afmissd",
     "deterministic": {
@@ -22143,7 +22143,7 @@
      }
     ]
    },
-   "fingerprint": "1321243b",
+   "fingerprint": "f19fe29e",
    "validation": {
     "family": "afnim",
     "deterministic": {
@@ -29502,7 +29502,7 @@
      }
     ]
    },
-   "fingerprint": "5c93de68",
+   "fingerprint": "1aa52ef9",
    "validation": {
     "family": "ahtile",
     "deterministic": {
@@ -31918,7 +31918,7 @@
      }
     ]
    },
-   "fingerprint": "3d0c33e1",
+   "fingerprint": "c3b873d8",
    "validation": {
     "family": "aipack",
     "deterministic": {
@@ -33476,7 +33476,7 @@
      }
     ]
    },
-   "fingerprint": "0ccd042a",
+   "fingerprint": "0640ae63",
    "validation": {
     "family": "aifmul",
     "deterministic": {
@@ -35696,7 +35696,7 @@
      }
     ]
    },
-   "fingerprint": "12f82d2a",
+   "fingerprint": "92cf685e",
    "validation": {
     "family": "ajudig",
     "deterministic": {
@@ -36083,7 +36083,7 @@
      }
     ]
    },
-   "fingerprint": "90b9987b",
+   "fingerprint": "41a49415",
    "validation": {
     "family": "ajsi",
     "deterministic": {
@@ -36709,7 +36709,7 @@
      }
     ]
    },
-   "fingerprint": "f1351c39",
+   "fingerprint": "7b6e47be",
    "validation": {
     "family": "ajb10",
     "deterministic": {
@@ -38066,7 +38066,7 @@
      }
     ]
    },
-   "fingerprint": "e207037d",
+   "fingerprint": "e36a996e",
    "validation": {
     "family": "ajcip",
     "deterministic": {
@@ -38695,7 +38695,7 @@
      }
     ]
    },
-   "fingerprint": "b4e70309",
+   "fingerprint": "66cd9c0e",
    "validation": {
     "family": "akscid",
     "deterministic": {
@@ -39666,7 +39666,7 @@
      }
     ]
    },
-   "fingerprint": "2efd1304",
+   "fingerprint": "31b8e3c0",
    "validation": {
     "family": "akdivd",
     "deterministic": {
@@ -39823,7 +39823,7 @@
      }
     ]
    },
-   "fingerprint": "6222ec08",
+   "fingerprint": "083d507e",
    "validation": {
     "family": "akcrypt",
     "deterministic": {
@@ -40354,7 +40354,7 @@
      }
     ]
    },
-   "fingerprint": "968f98af",
+   "fingerprint": "d21a32df",
    "validation": {
     "family": "akbarpct",
     "deterministic": {
@@ -47862,7 +47862,7 @@
      }
     ]
    },
-   "fingerprint": "85b0c6a5",
+   "fingerprint": "5544e6a0",
    "validation": {
     "family": "amterm",
     "deterministic": {
@@ -47938,7 +47938,7 @@
      }
     ]
    },
-   "fingerprint": "03d4ac27",
+   "fingerprint": "d3646556",
    "validation": {
     "family": "amplaces",
     "deterministic": {
@@ -50582,7 +50582,7 @@
      }
     ]
    },
-   "fingerprint": "4c3ac610",
+   "fingerprint": "6c150c2f",
    "validation": {
     "family": "ancong",
     "deterministic": {
@@ -50654,7 +50654,7 @@
      }
     ]
    },
-   "fingerprint": "a0ab55c9",
+   "fingerprint": "904ee6ce",
    "validation": {
     "family": "anweek",
     "deterministic": {
@@ -51888,7 +51888,7 @@
      }
     ]
    },
-   "fingerprint": "551606ca",
+   "fingerprint": "f8566934",
    "validation": {
     "family": "anpct",
     "deterministic": {
@@ -52131,7 +52131,7 @@
      }
     ]
    },
-   "fingerprint": "094dacf7",
+   "fingerprint": "a36e00f0",
    "validation": {
     "family": "angmean",
     "deterministic": {
@@ -52533,7 +52533,7 @@
      }
     ]
    },
-   "fingerprint": "21f1fe52",
+   "fingerprint": "1cc96220",
    "validation": {
     "family": "ansecpt",
     "deterministic": {
@@ -53480,7 +53480,7 @@
      }
     ]
    },
-   "fingerprint": "a286cf1d",
+   "fingerprint": "9268b27d",
    "validation": {
     "family": "antable",
     "deterministic": {
@@ -53565,7 +53565,7 @@
      }
     ]
    },
-   "fingerprint": "46a087e1",
+   "fingerprint": "ccd800ff",
    "validation": {
     "family": "anncr",
     "deterministic": {
@@ -55204,7 +55204,7 @@
      }
     ]
    },
-   "fingerprint": "cc5c9045",
+   "fingerprint": "61acdd46",
    "validation": {
     "family": "aoncr",
     "deterministic": {
@@ -57553,7 +57553,7 @@
      }
     ]
    },
-   "fingerprint": "770b7256",
+   "fingerprint": "5833ce8a",
    "validation": {
     "family": "aoarr",
     "deterministic": {
@@ -59030,7 +59030,7 @@
      }
     ]
    },
-   "fingerprint": "78a7d94b",
+   "fingerprint": "fa55bf0b",
    "validation": {
     "family": "apbin",
     "deterministic": {
@@ -59112,7 +59112,7 @@
      }
     ]
    },
-   "fingerprint": "927125ab",
+   "fingerprint": "78f10b7f",
    "validation": {
     "family": "apexlog",
     "deterministic": {
@@ -59429,7 +59429,7 @@
      }
     ]
    },
-   "fingerprint": "b86bff9f",
+   "fingerprint": "9cdee9a5",
    "validation": {
     "family": "apsumk",
     "deterministic": {
@@ -66591,7 +66591,7 @@
      }
     ]
    },
-   "fingerprint": "53d0b540",
+   "fingerprint": "a4b6a0b4",
    "validation": {
     "family": "arlinapp",
     "deterministic": {
@@ -66672,7 +66672,7 @@
      }
     ]
    },
-   "fingerprint": "49c21231",
+   "fingerprint": "2bfb5ad9",
    "validation": {
     "family": "arerror",
     "deterministic": {
@@ -69218,7 +69218,7 @@
      }
     ]
    },
-   "fingerprint": "d1027ead",
+   "fingerprint": "06239133",
    "validation": {
     "family": "arlinapp2",
     "deterministic": {
@@ -70450,7 +70450,7 @@
      }
     ]
    },
-   "fingerprint": "80cb814f",
+   "fingerprint": "aebba951",
    "validation": {
     "family": "asdist3",
     "deterministic": {
@@ -70878,7 +70878,7 @@
      }
     ]
    },
-   "fingerprint": "61900bcf",
+   "fingerprint": "db9c5735",
    "validation": {
     "family": "asangl",
     "deterministic": {
@@ -71667,7 +71667,7 @@
      }
     ]
    },
-   "fingerprint": "8fe9472f",
+   "fingerprint": "e84ee083",
    "validation": {
     "family": "ascpow",
     "deterministic": {
@@ -72383,7 +72383,7 @@
      }
     ]
    },
-   "fingerprint": "0ab00f5e",
+   "fingerprint": "ee2d77d5",
    "validation": {
     "family": "asbayes",
     "deterministic": {
@@ -73837,7 +73837,7 @@
      }
     ]
    },
-   "fingerprint": "cd1cf07a",
+   "fingerprint": "da25da40",
    "validation": {
     "family": "asplang",
     "deterministic": {
@@ -74657,7 +74657,7 @@
      }
     ]
    },
-   "fingerprint": "265b8e75",
+   "fingerprint": "f1bd5f35",
    "validation": {
     "family": "atrvvar",
     "deterministic": {
@@ -75155,7 +75155,7 @@
      }
     ]
    },
-   "fingerprint": "8cb5c3e7",
+   "fingerprint": "868d199b",
    "validation": {
     "family": "atvar",
     "deterministic": {
@@ -76817,7 +76817,7 @@
      }
     ]
    },
-   "fingerprint": "1a8c0a9e",
+   "fingerprint": "eb0e217b",
    "validation": {
     "family": "atmag",
     "deterministic": {
@@ -84712,7 +84712,7 @@
      }
     ]
    },
-   "fingerprint": "72b0991b",
+   "fingerprint": "68e58f3b",
    "validation": {
     "family": "avfas",
     "deterministic": {
@@ -86016,7 +86016,7 @@
      }
     ]
    },
-   "fingerprint": "7fe97d28",
+   "fingerprint": "7a850dc8",
    "validation": {
     "family": "avmiss",
     "deterministic": {
@@ -86104,7 +86104,7 @@
      }
     ]
    },
-   "fingerprint": "1090dffa",
+   "fingerprint": "6f28187f",
    "validation": {
     "family": "avfmed",
     "deterministic": {
@@ -88070,7 +88070,7 @@
      }
     ]
    },
-   "fingerprint": "a0d9fa8c",
+   "fingerprint": "f2905f58",
    "validation": {
     "family": "aefword",
     "deterministic": {
@@ -88607,7 +88607,7 @@
      }
     ]
    },
-   "fingerprint": "d2cbf745",
+   "fingerprint": "c1270709",
    "validation": {
     "family": "aqrd",
     "deterministic": {
