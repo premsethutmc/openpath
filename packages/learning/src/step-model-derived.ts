@@ -121,12 +121,14 @@ export function checkDerived(q: Pick<Problem, "prompt" | "options" | "picks" | "
 /** Claude's families (CLAUDE_FAMILIES in step-model-audit.ts) whose working passes derived@1 on every checked question. Add a
  *  family only when it passes. Codex's families (step-model-codex.ts) are not listed here. */
 export const DERIVED_FAMILIES: readonly string[] = [
-  "angmean", "atvar", "atrvvar", "avfmed", "avmiss", "faddu", "avfas", "pct", "avpctof", "anpct", "akbarpct", "hcf",
-  "aeeuc", "agediv", "aecol4", "avdiv", "alsys", "alsysw", "alform", "aoconj", "pow", "asdist3", "atmag", "aeperar",
-  "afapr", "abdiag", "abdisp", "abside", "absolid", "aedec", "aehund", "aepair", "afmissd", "afriver", "agmix",
-  "ahrhy", "aipack", "aipi", "ajdisc", "ajpl", "akscid", "alldiv", "alrule", "altria", "anheight", "aogeoc", "aohm",
-  "aoinex", "apsumk", "archain", "areccentric", "asangl", "asbayes", "ascpow", "aspairang", "asparl3", "asparld",
-  "asperpd", "asplaned", "asplang", "atarc", "atarea", "atcv", "avmarked", "avpmiss", "aqgst", "aqshare", "subst",
+  "angmean", "atvar", "atrvvar", "avfmed", "avmiss", "faddu", "avfas", "aefword", "pct", "avpctof", "anpct",
+  "akbarpct", "hcf", "aeeuc", "agediv", "aecol4", "avdiv", "anweek", "alsys", "alsysw", "alform", "aoconj", "pow",
+  "asdist3", "atmag", "aeperar", "afapr", "abdiag", "abdisp", "abside", "absolid", "accal", "addur", "adm2h",
+  "adwtcap", "aecons", "aedec", "aehund", "aepair", "afmissd", "afnim", "afriver", "agmix", "ahrhy", "ahtile",
+  "aifmul", "aipack", "aipi", "ajdisc", "ajpl", "akscid", "alldiv", "alrule", "altria", "amplaces", "amterm",
+  "anheight", "aogeoc", "aohm", "aoinex", "apsumk", "archain", "areccentric", "asangl", "asbayes", "ascpow",
+  "aspairang", "asparl3", "asparld", "asperpd", "asplaned", "asplang", "atarc", "atarea", "atcv", "avmarked",
+  "avpmiss", "aqgst", "aqshare", "pint", "subst",
 ];
 
 export interface DerivedCheck { id: string; checked: number; underived: number; nary: number; first: string | null; error?: string }
