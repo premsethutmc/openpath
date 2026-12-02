@@ -11,6 +11,16 @@ import { laObject } from "../typed-contract.ts";
 import { entryOps, gcd, matrixProductSteps, near, sup } from "../family-kit";
 import { evaluate, parse } from "../answer-types";
 
+/** derived@1: r! from its own list of numbers (r, r − 1, … 1), multiplied one at a time; 2! is the constant 2, so it needs none. */
+const factSteps = (r: number, competency: string): Step[] =>
+  r < 3 ? [] : [{ id: "factorial-list", op: "list", competency, inputs: [r], value: Array.from({ length: r }, (_, i) => r - i).join(", ") }, ...runningSteps("factorial", "multiply", competency, Array.from({ length: r - 1 }, (_, i) => r - i), { part: "fact" })];
+const FACT_WHY: Record<string, string[]> = {
+  "factorial-list": ["r! is r × (r − 1) × … × 1, so we list its numbers first."],
+  "fact#": ["Multiply the numbers of r! one at a time."],
+  "factorial": ["Multiply the numbers of r! one at a time."],
+};
+const factSay = (s: Step) => (s.id === "factorial-list" ? `${s.inputs[0]}! is the product of ${s.value}` : `Work out the factorial one step at a time: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`);
+
 // ---------------------------------------------------------------- competencies
 const AMGM = "MATH.sequences.am-gm-relation";
 const SER = "MATH.sequences.infinite-series-expansions";
@@ -1126,6 +1136,7 @@ export const B16: Def[] = [
       return {
         steps: [
           ...top,
+          ...factSteps(r, BIN),
           st("choose", "divide", BIN, [rs(fall), fact(r)], rs(cnr)),
           ...kp,
           st("power", "multiply", SER, [rs(cnr), k ** r], rs(ans)),
@@ -1164,6 +1175,7 @@ export const B16: Def[] = [
     variants: () => [],
     stepWhy: (s) =>
       ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? null)({
+        ...FACT_WHY,
         "less#": ["Each factor on top is one less than the one before: n, n − 1, n − 2, …"],
         "falling#": ["Multiply the factors on top together, one at a time."],
         "kpow#": ["The number in front of x is raised to the power r: multiply it by itself."],
@@ -1171,7 +1183,7 @@ export const B16: Def[] = [
         "choose": ["Divide by r! to finish the binomial coefficient, just as in ⁿCᵣ."],
         "power": ["The term also carries the number in front of x raised to the same power r, so multiply by that too."],
       }),
-    explain: (s) => (/^less\d$/.test(s.id) ? `The next factor on top: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : /^falling\d?$/.test(s.id) ? `Multiply the factors on top: (${s.inputs[0]}) × (${s.inputs[1]}) = ${s.value}` : /^kpow\d$/.test(s.id) ? `The number in front of x, multiplied by itself: (${n_(Number(s.inputs[0]))}) × (${n_(Number(s.inputs[1]))}) = ${n_(Number(s.value))}` : s.id === "choose" ? `Divide by ${s.inputs[1]}: ${s.value}` : `Multiply by ${n_(Number(s.inputs[1]))}: ${s.value}`),
+    explain: (s) => (/^fact|^factorial/.test(s.id) ? factSay(s) : /^less\d$/.test(s.id) ? `The next factor on top: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : /^falling\d?$/.test(s.id) ? `Multiply the factors on top: (${s.inputs[0]}) × (${s.inputs[1]}) = ${s.value}` : /^kpow\d$/.test(s.id) ? `The number in front of x, multiplied by itself: (${n_(Number(s.inputs[0]))}) × (${n_(Number(s.inputs[1]))}) = ${n_(Number(s.value))}` : s.id === "choose" ? `Divide by ${s.inputs[1]}: ${s.value}` : `Multiply by ${n_(Number(s.inputs[1]))}: ${s.value}`),
     domain: [[-3, 3], [1, 3], [-3, 3], [2, 3]],
     keep: ([p, q, k]) => p !== 0 && k !== 0 && gcd(Math.abs(p), q) === 1 && (q > 1 || p < 0),
     difficulty: ([p, q, k, r]) => (q === 1 && Math.abs(k) === 1 ? 1 : r === 3 || k < 0 ? 3 : 2),
@@ -1206,8 +1218,11 @@ export const B16: Def[] = [
       return {
         steps: [
           st("general", "recall", SER, [f ? "log" : "exp", r], f ? `(−1)^(${r}+1) yʳ/${r}` : `yʳ/${r}!`),
-          // step-model@1: (a/b)^r as repeated multiplication; the log series' sign is a division by −r
+          // step-model@1: (a/b)^r as repeated multiplication; the log series' sign is a division by −r. derived@1: the number
+          // in front of x (a ÷ b), r! and −r are steps before they are used
+          ...(b !== 1 ? [st("base", "divide", SER, [a, b], rs(rr(a, b)))] : []),
           ...Array.from({ length: r - 1 }, (_, j) => st(j === r - 2 ? "power" : `pow${j + 2}`, "multiply", "MATH.number.exponents", [rs(rpow(rr(a, b), j + 1)), rs(rr(a, b))], rs(rpow(rr(a, b), j + 2)))),
+          ...(f ? (r % 2 ? [] : [st("sign", "multiply", SER, [r, -1], -r)]) : factSteps(r, SER)),
           st("coefficient", "divide", SER, [rs(kr), f ? (r % 2 ? r : -r) : fact(r)], rs(ans)),
         ],
         answer: rs(ans),
@@ -1239,14 +1254,18 @@ export const B16: Def[] = [
     distractors: ([f, a, b, r]) => [rs(rmul(rr(-1), f ? rmul(rpow(rr(a, b), r), rr(r % 2 ? 1 : -1, r)) : rdiv(rpow(rr(a, b), r), rr(fact(r))))), rs(rpow(rr(a, b), r - 1))],
     variants: () => [],
     stepWhy: (s) =>
-      s.id === "general"
+      FACT_WHY[s.id.replace(/\d+$/, "#")] ?? FACT_WHY[s.id] ?? (s.id === "base"
+        ? ["The number in front of x is a fraction, so write it as one number first."]
+        : s.id === "sign"
+        ? ["In the log series the terms with an even power are taken away, so this term is divided by −r."]
+        : s.id === "general"
         ? s.inputs[0] === "log"
           ? ["The series for log(1 + y) is y − y²/2 + y³/3 − …, with signs taking turns. Knowing its general term picks out the power we need."]
           : ["The series for e^y is 1 + y + y²/2! + y³/3! + …. Knowing its general term picks out the power we need."]
         : s.id === "power" || /^pow\d$/.test(s.id)
           ? ["Here y is a number times x, so raising y to the power also raises that number to the same power."]
-          : ["Finish the term by dividing as the general term says, keeping its sign."],
-    explain: (s) => (s.id === "general" ? (s.inputs[0] === "log" ? `log(1 + y): the term in y^${s.inputs[1]} is ${s.value}` : `e^y: the term in y^${s.inputs[1]} is ${s.value}`) : s.id === "power" || /^pow\d$/.test(s.id) ? `Raise the number in front of x one more power: (${s.inputs[0]}) × (${s.inputs[1]}) = ${s.value}` : `Divide by ${n_(Number(s.inputs[1]))} (with the sign): ${s.value}`),
+          : ["Finish the term by dividing as the general term says, keeping its sign."]),
+    explain: (s) => (/^fact|^factorial/.test(s.id) ? factSay(s) : s.id === "base" ? `The number in front of x: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}` : s.id === "sign" ? `With the sign: ${s.inputs[0]} × (−1) = ${n_(Number(s.value))}` : s.id === "general" ? (s.inputs[0] === "log" ? `log(1 + y): the term in y^${s.inputs[1]} is ${s.value}` : `e^y: the term in y^${s.inputs[1]} is ${s.value}`) : s.id === "power" || /^pow\d$/.test(s.id) ? `Raise the number in front of x one more power: (${s.inputs[0]}) × (${s.inputs[1]}) = ${s.value}` : `Divide by ${n_(Number(s.inputs[1]))} (with the sign): ${s.value}`),
     domain: [[0, 1], [-4, 4], [1, 3], [2, 5]],
     keep: ([f, a, b]) => a !== 0 && gcd(Math.abs(a), b) === 1 && (f === 0 || Math.abs(a) < b * 2),
     difficulty: ([, a, b, r]) => (b === 1 && Math.abs(a) === 1 ? 1 : r >= 4 || b > 1 ? 3 : 2),
