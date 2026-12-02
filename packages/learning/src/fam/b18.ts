@@ -807,7 +807,8 @@ export const B18: Def[] = [
         steps: [
           st("base", "evaluate", LA, [x0], a),
           st("slope", "differentiate", DR, [x0], der),
-          // step-model@1: the change f′ × Δx first, then added to the known value
+          // step-model@1: the change f′ × Δx first, then added to the known value. derived@1: Δx is a step of its own
+          st("dx", "subtract", LA, [x0 + d, x0], d),
           st("change", "multiply", LA, [der, d], der * d),
           st("estimate", "add", LA, [a, der * d], linAns([f, a, d])),
         ],
@@ -839,10 +840,11 @@ export const B18: Def[] = [
       ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
         "base": ["Near a point, a curve is almost the same as its tangent line. Start from a nearby point where f is easy to work out."],
         "slope": ["The tangent's slope there is f′, which says how fast f changes near the point."],
+        "dx": ["The small step Δx is how far the number we want is from the one we know."],
         "change": ["Moving a small step Δx along the tangent changes f by about f′ × Δx."],
         "estimate": ["Moving a small step Δx along the tangent changes f by about f′ × Δx. Add that to the known value."],
       }),
-    explain: (s) => (s.id === "base" ? `Start from a nearby value you know: f(${s.inputs[0]}) = ${s.value}` : s.id === "slope" ? `The slope there: f′(${s.inputs[0]}) = ${nf(Number(s.value))}` : s.id === "change" ? `The change along the tangent: f′(x₀) × Δx = ${nf(Number(s.inputs[0]))} × (${nf(Number(s.inputs[1]))}) = ${nf(Number(s.value))}` : `f(x₀ + Δx) ≈ f(x₀) + f′(x₀)Δx = ${s.inputs[0]} + (${nf(Number(s.inputs[1]))}) = ${nf(Number(s.value))}`),
+    explain: (s) => (s.id === "dx" ? `The small step: Δx = ${s.inputs[0]} − ${s.inputs[1]} = ${nf(Number(s.value))}` : s.id === "base" ? `Start from a nearby value you know: f(${s.inputs[0]}) = ${s.value}` : s.id === "slope" ? `The slope there: f′(${s.inputs[0]}) = ${nf(Number(s.value))}` : s.id === "change" ? `The change along the tangent: f′(x₀) × Δx = ${nf(Number(s.inputs[0]))} × (${nf(Number(s.inputs[1]))}) = ${nf(Number(s.value))}` : `f(x₀ + Δx) ≈ f(x₀) + f′(x₀)Δx = ${s.inputs[0]} + (${nf(Number(s.inputs[1]))}) = ${nf(Number(s.value))}`),
     domain: LIN_D,
     keep: linKeep,
     difficulty: ([f, a, d]) => (f === 0 && d > 0 && a <= 5 ? 1 : f === 0 ? 2 : 3),
@@ -883,7 +885,8 @@ export const B18: Def[] = [
       if (p[3]) {
         steps.push(st("sq", "multiply", LA, [x, x], x * x));
         if (n === 3) steps.push(st("cube", "multiply", LA, [x * x, x], x ** 3));
-        if (c !== 1) steps.push(st("whole", "multiply", LA, [c, x ** n], c * x ** n));
+        // derived@1: a cube's 6 faces are recalled before they are used
+        if (c !== 1) steps.push(st("faces", "recall", LA, ["the faces of a cube"], c), st("whole", "multiply", LA, [c, x ** n], c * x ** n));
         steps.push(st("hundred", "multiply", LA, [dV, 100], dV * 100), st("pct", "divide", LA, [dV * 100, c * x ** n], errAns(p)));
       }
       return { steps, answer: errAns(p) };
@@ -928,11 +931,12 @@ export const B18: Def[] = [
         "abs": ["The approximate error is the derivative times the error in the measurement."],
         "sq": ["The percentage error compares the error with the whole value, so first work the value out from the side."],
         "cube": ["A cube's volume is the side times itself three times."],
+        "faces": ["A cube's surface is made of its square faces, all the same size, so we need how many there are."],
         "whole": ["A cube has 6 equal square faces."],
         "hundred": ["A percentage is out of 100, so multiply the error by 100 before dividing by the value."],
         "pct": ["A percentage error compares the error with the whole value, so divide by the value and multiply by 100."],
       }),
-    explain: (s) => (s.id === "derivative" ? `dV/dx = ${s.value} at x = ${s.inputs[2]}` : s.id === "sq" || s.id === "cube" ? `The value from the side: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "whole" ? `Six faces: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "hundred" ? `The error times 100: ${nf(Number(s.inputs[0]))} × 100 = ${nf(Number(s.value))}` : s.id === "abs" ? `ΔV ≈ (dV/dx) Δx = ${s.inputs[0]} × ${s.inputs[1]} = ${nf(Number(s.value))}` : `Percentage error = ΔV × 100 ÷ V = ${nf(Number(s.inputs[0]))} ÷ ${s.inputs[1]} = ${nf(Number(s.value))}%`),
+    explain: (s) => (s.id === "derivative" ? `dV/dx = ${s.value} at x = ${s.inputs[2]}` : s.id === "sq" || s.id === "cube" ? `The value from the side: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "faces" ? `A cube has ${s.value} faces` : s.id === "whole" ? `Six faces: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "hundred" ? `The error times 100: ${nf(Number(s.inputs[0]))} × 100 = ${nf(Number(s.value))}` : s.id === "abs" ? `ΔV ≈ (dV/dx) Δx = ${s.inputs[0]} × ${s.inputs[1]} = ${nf(Number(s.value))}` : `Percentage error = ΔV × 100 ÷ V = ${nf(Number(s.inputs[0]))} ÷ ${s.inputs[1]} = ${nf(Number(s.value))}%`),
     domain: ERR_D,
     keep: errKeep,
     cap: 400,
@@ -2991,7 +2995,9 @@ export const B18: Def[] = [
       const f0 = a * x0 * x0 + b * x0 * y0 + c * y0 * y0;
       const df = fx * dx + fy * dy;
       const ans = la2Answer(p);
-      return { steps: [st("partials", "differentiate", PD, [x0, y0], `f_x = ${nf(fx)}, f_y = ${nf(fy)}`), st("dfx", "multiply", LA, [fx, dx], fx * dx), st("dfy", "multiply", LA, [fy, dy], fy * dy), st("df", "add", LA, [fx * dx, fy * dy], df), ...(ask ? [] : [st("add", "add", LA, [f0, df], ans)])], answer: ans };
+      // derived@1: the small changes dx and dy, and f at the known point, are steps before they are used
+      const c6 = (v: number) => Number(v.toFixed(6));
+      return { steps: [st("partials", "differentiate", PD, [x0, y0], `f_x = ${nf(fx)}, f_y = ${nf(fy)}`), ...(ask ? [] : [st("dx", "subtract", LA, [c6(x0 + dx), x0], dx)]), st("dfx", "multiply", LA, [fx, dx], fx * dx), ...(ask ? [] : [st("dy", "subtract", LA, [c6(y0 + dy), y0], dy)]), st("dfy", "multiply", LA, [fy, dy], fy * dy), st("df", "add", LA, [fx * dx, fy * dy], df), ...(ask ? [] : [st("f0", "evaluate", LA, [x0, y0], f0), st("add", "add", LA, [f0, df], ans)])], answer: ans };
     },
     // independent: both partial derivatives by central differences at the point
     validate: (p, v) => {
@@ -3032,9 +3038,12 @@ export const B18: Def[] = [
         "dfx": ["The change through x is f_x times the small change in x."],
         "dfy": ["The change through y is f_y times the small change in y."],
         "df": ["The total differential adds the two effects: f_x dx + f_y dy."],
+        "dx": ["dx is how far the new x is from the known point's x."],
+        "dy": ["dy is how far the new y is from the known point's y."],
+        "f0": ["The estimate starts from the value of f at the known point."],
         "add": ["The new value is about the old value plus the small change."],
       }),
-    explain: (s) => (s.id === "partials" ? `At (${nf(Number(s.inputs[0]))}, ${nf(Number(s.inputs[1]))}): ${s.value}` : s.id === "dfx" ? `The change through x: f_x dx = ${nf(Number(s.inputs[0]))} × (${nf(Number(s.inputs[1]))}) = ${nf(Number(s.value))}` : s.id === "dfy" ? `The change through y: f_y dy = ${nf(Number(s.inputs[0]))} × (${nf(Number(s.inputs[1]))}) = ${nf(Number(s.value))}` : s.id === "df" ? `df = f_x dx + f_y dy = ${nf(Number(s.inputs[0]))} + (${nf(Number(s.inputs[1]))}) = ${nf(Number(s.value))}` : `f ≈ ${nf(Number(s.inputs[0]))} + (${nf(Number(s.inputs[1]))}) = ${nf(Number(s.value))}`),
+    explain: (s) => (s.id === "partials" ? `At (${nf(Number(s.inputs[0]))}, ${nf(Number(s.inputs[1]))}): ${s.value}` : s.id === "dx" || s.id === "dy" ? `The small change: ${s.id} = ${nf(Number(s.inputs[0]))} − (${nf(Number(s.inputs[1]))}) = ${nf(Number(s.value))}` : s.id === "f0" ? `At the known point: f(${nf(Number(s.inputs[0]))}, ${nf(Number(s.inputs[1]))}) = ${nf(Number(s.value))}` : s.id === "dfx" ? `The change through x: f_x dx = ${nf(Number(s.inputs[0]))} × (${nf(Number(s.inputs[1]))}) = ${nf(Number(s.value))}` : s.id === "dfy" ? `The change through y: f_y dy = ${nf(Number(s.inputs[0]))} × (${nf(Number(s.inputs[1]))}) = ${nf(Number(s.value))}` : s.id === "df" ? `df = f_x dx + f_y dy = ${nf(Number(s.inputs[0]))} + (${nf(Number(s.inputs[1]))}) = ${nf(Number(s.value))}` : `f ≈ ${nf(Number(s.inputs[0]))} + (${nf(Number(s.inputs[1]))}) = ${nf(Number(s.value))}`),
     domain: [[-2, 3], [-3, 3], [-2, 3], [1, 4], [-3, 4], [0, 7], [0, 1]],
     keep: (p) => la2Ok(p),
     cap: 300,
