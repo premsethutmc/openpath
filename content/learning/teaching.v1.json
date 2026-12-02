@@ -23361,7 +23361,7 @@
    "kind": "help",
    "competency": "MATH.calculus.integration-methods",
    "title": "An integral by substitution",
-   "hash": "9efb4a3d",
+   "hash": "4aed501e",
    "source": "rule",
    "from": "steps",
    "classes": [

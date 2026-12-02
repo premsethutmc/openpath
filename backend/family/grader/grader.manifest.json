@@ -14,7 +14,7 @@
   "research/geometry-reasoner/geometry_reasoner/worker.py": "88580574b3f3ee656c51918f822cc8c27d2454ce71ef965e5074420607c26b51"
  },
  "entry": "packages/learning/src/server-grader.ts",
- "sha256": "c47bf457a1c38bc6b4eca300785e221327824033f5cbeca82aa62715f6280fab",
+ "sha256": "12c97ad5208c311eac51416a59f46d1c465f6a2716d8d7346f1115fd0deee2ed",
  "inputs": {
   "content/english/framework/en-0.2.0.json": "29d5e2f911093de7d2eb78e2e8f2259512f5559f8b1d999f5545c084094f5031",
   "content/learning/competency-additions.v1.json": "2f85fc98f562c664f5accc0760f82614cab897c1917126ef3fdb6752c2b3d0be",
@@ -118,7 +118,7 @@
   "content/learning/library.v1.json": "74225886ce7be2852c2c86e3624e21298646b9abf98e7b0e963dc071e1b698c0",
   "content/learning/machine-validation.v1.json": "92fe9346928380e8c74d6285761684f05335fe6770ac585ad734e8ad7e7b4187",
   "content/learning/mapping-exemplars.v1.json": "2e321587d70fccd32e395f21cf24d4ac4bbfbe52abc7d631b6acecc07dab8f61",
-  "content/learning/method-alignment.v1.json": "9477ad0126f67a89cdd2fa6c91f2bd75f3caedb3c91f4a40b7eb7c40d282d231",
+  "content/learning/method-alignment.v1.json": "a3a32bffe759c6e63e4d3b3ad68931293c667eac3d6d348c0aba9d2e0a11a70d",
   "content/learning/modules.v1.json": "acb55049bd752eed7a64744d3b7f282d37a67c8cc52f5768b789516d92f3721b",
   "content/learning/problems.v1.json": "2d0cca6da92e398d4077e07be65162787e59652cda5319b8928ab0ab52c4e727",
   "content/learning/question-status.v1.json": "4a368546d264f94ed741ac32a4aebe75d610bbdd55e8f39aae17809a82144a61",
@@ -256,7 +256,7 @@
   "packages/learning/src/fam/core.ts": "479b4ea16efaed037ae35e38214eb3fc1e175dafaa5e6a57f75478582d8b9ae2",
   "packages/learning/src/fam/index.ts": "2d97fb55fa5b50be32e0401783caf2e2c62266dc905ef119619db15ed886f3a5",
   "packages/learning/src/fam/linear-teaching.ts": "dda131607d6c27336c788b3bf9df2c7a559d3326a11978b38f5dfb8f5e43c947",
-  "packages/learning/src/families.ts": "8d65158312234c8cb2251dbd5b9a163e3ab7863be8065a38508c15006ceb319d",
+  "packages/learning/src/families.ts": "42f6ed52784eefbaa01ee693093aa9fb592dd088b3ec79e5de3f44c60cfa126e",
   "packages/learning/src/family-kit.ts": "2bf13a0f4008755d5a549245b7ea9ec3618dbe8d1abc144c6f6af4cb4b949c76",
   "packages/learning/src/first-class.ts": "2bb861d74f8bedc87fda137cddf764e8e1afefa81fc934c4c1a8aee144e19f97",
   "packages/learning/src/foundation-runtime.ts": "3413cfae1ffb0be03261805a6b2f50fadaf98444331a011f9bc4b3afe29e050c",
