@@ -14,6 +14,7 @@
  * Every `validate` uses a different method from `solve`: repeated addition or subtraction, counting, brute-force
  * search, substitution back, enumeration of outcomes, or cross-multiplication.
  */
+import { runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { b1Object } from "../typed-contract.ts";
 import { arithmeticTag, IA, IM } from "../step-check";
@@ -65,13 +66,7 @@ const op2 = (id: string, op: "multiply" | "divide" | "add" | "subtract", own: st
   const t = arithmeticTag(s);
   return t && t !== IM && t !== IA ? { ...s, competency: t } : s;
 };
-/** derived@1: a sum of several numbers as running totals, two numbers per step (id1, id2, …; the last step is `id`). */
-const runningSum = (id: string, competency: string, xs: number[]): Step[] => {
-  const out: Step[] = [];
-  let t = xs[0];
-  for (let i = 1; i < xs.length; i++) { out.push(st(i === xs.length - 1 ? id : `${id}${i}`, "add", competency, [t, xs[i]], t + xs[i])); t += xs[i]; }
-  return out;
-};
+const runningSum = (id: string, competency: string, xs: number[]): Step[] => runningSteps(id, "add", competency, xs);
 const inBox = (p: number[], d: [number, number][]) => p.length === d.length && p.every((v, i) => Number.isInteger(v) && v >= d[i][0] && v <= d[i][1]);
 const gate = (d: [number, number][], keep: (p: number[]) => boolean, why: string) => (p: number[]) => (inBox(p, d) && keep(p) ? null : why);
 const lv = (x: number, a: number, b: number): 1 | 2 | 3 => (x <= a ? 1 : x <= b ? 2 : 3);
