@@ -13,7 +13,7 @@ import { checkStep, isArithmetic, numberOf, type Violation } from "./step-model"
 import { CODEX_FAMILIES } from "./step-model-codex";
 
 /** Families whose working is the calculation their answer comes from (step-model@1). Add a family here only when it is clean. */
-const CLAUDE_FAMILIES: readonly string[] = [
+export const CLAUDE_FAMILIES: readonly string[] = [
   // statistics
   "angmean", "atvar", "atrvvar", "avfmed", "avmiss",
   // fractions and percentages

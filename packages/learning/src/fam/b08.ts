@@ -1809,6 +1809,8 @@ export const B08: Def[] = [
           ...(k2 > 1 ? [opStep("op-corners2", "multiply", TILE, k2, interior(n2))] : []),
           // step-model@1: the corners already there are the two kinds' products added (one kind alone needs no addition)
           ...(k2 ? [{ id: "used", op: "add", competency: TILE, inputs: [k1 * interior(n1), k2 * interior(n2)], value: used }] : []),
+          // derived@1: the 360° of a full turn is recalled as a step before it is used
+          { id: "full-turn", op: "recall", competency: TILE, inputs: ["angles round a point"], value: 360 },
           { id: "rest", op: "subtract", competency: TILE, inputs: [360, used], value: 360 - used },
           ...(t === 2 ? [{ id: "share", op: "divide", competency: TILE, inputs: [360 - used, 2], value: (360 - used) / 2 }] : []),
         ],
@@ -1837,10 +1839,10 @@ export const B08: Def[] = [
     distractors: ([n1, k1, n2, k2, t]) => [interior(n1), (360 - k1 * interior(n1) - k2 * interior(n2)) / t + 10, Math.abs(180 - (360 - k1 * interior(n1) - k2 * interior(n2)) / t)],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "angle#": ["The corners of a regular polygon are all equal. Its outside turns add to 360°, so each corner is 180° minus one outside turn."], "used": ["We first find how much of the full turn the known tiles already take up."], "rest": ["Around a point where tiles meet with no gaps or overlaps, the corners add up to 360°."], "share": ["The remaining tiles have equal corners, so they share the gap equally."] };
+      const w: Record<string, string[]> = { "angle#": ["The corners of a regular polygon are all equal. Its outside turns add to 360°, so each corner is 180° minus one outside turn."], "used": ["We first find how much of the full turn the known tiles already take up."], "rest": ["Around a point where tiles meet with no gaps or overlaps, the corners add up to 360°."], "full-turn": ["Tiles that meet at a point with no gaps or overlaps go once all the way round it: a full turn, 360°."], "share": ["The remaining tiles have equal corners, so they share the gap equally."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.op === "interior-angle" ? `Each corner of a regular ${s.inputs[0]}-sided polygon is 180° − 360° ÷ ${s.inputs[0]} = ${s.value}°` : s.id === "used" ? `Corners already there: ${s.inputs[0]}° + ${s.inputs[1]}° = ${s.value}°` : s.id === "rest" ? `The gap left: 360° − ${s.inputs[1]}° = ${s.value}°` : `Two equal corners share it: ${s.inputs[0]}° ÷ 2 = ${s.value}°`),
+    explain: (s) => (s.id === "full-turn" ? "The corners round a point make a full turn: 360°" : s.op === "interior-angle" ? `Each corner of a regular ${s.inputs[0]}-sided polygon is 180° − 360° ÷ ${s.inputs[0]} = ${s.value}°` : s.id === "used" ? `Corners already there: ${s.inputs[0]}° + ${s.inputs[1]}° = ${s.value}°` : s.id === "rest" ? `The gap left: 360° − ${s.inputs[1]}° = ${s.value}°` : `Two equal corners share it: ${s.inputs[0]}° ÷ 2 = ${s.value}°`),
     domain: [[3, 12], [1, 5], [3, 12], [0, 4], [1, 2]],
     difficulty: ([n1, , , k2, t]) => (k2 === 0 && t === 1 && (n1 === 3 || n1 === 4 || n1 === 6) ? 1 : k2 === 0 || t === 1 ? 2 : 3),
     word: ([n1, k1, n2, k2, t]) => `${name(n1 + k1)} is making a rangoli pattern from paper tiles. At one point, ${k1 === 1 && k2 === 0 ? `there is ${tileList([n1, k1, n2, k2])}` : `${tileList([n1, k1, n2, k2])} fit together`}, and ${t === 1 ? "one more tile must close the gap exactly. What angle must that tile's corner be" : "two more tiles with equal corners must close the gap exactly. What angle must each of their corners be"}, in degrees?`,

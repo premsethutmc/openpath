@@ -4,6 +4,7 @@
  * tenths and hundredths, even and odd, large numbers in the Indian system, × and ÷ by 10, 100, 1000, rounding,
  * and multi-step money and capacity problems. Written by OpenPath; CC0.
  */
+import { runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { numericValue } from "../answer-types";
 
@@ -913,7 +914,7 @@ export const B05: Def[] = [
       const unit = ctx === 1 ? "cm" : "m";
       return `A rectangular ${thing} is ${b} ${unit} long and ${a} ${unit} wide. ${need ? round : cover}?`;
     },
-    solve: ([need, a, b]) => (need ? { steps: [{ id: "perimeter", op: "add", competency: PERIM, inputs: [a, b, a, b], value: 2 * (a + b) }], answer: 2 * (a + b) } : { steps: [{ id: "area", op: "multiply", competency: AREA, inputs: [a, b], value: a * b }], answer: a * b }),
+    solve: ([need, a, b]) => (need ? { steps: runningSteps("perimeter", "add", PERIM, [a, b, a, b]), answer: 2 * (a + b) } : { steps: [{ id: "area", op: "multiply", competency: AREA, inputs: [a, b], value: a * b }], answer: a * b }),
     // independent: for covering, lay the unit squares row by row; for going round, walk the edge one unit at a time
     validate: ([need, a, b], v) => {
       let n = 0;
@@ -933,8 +934,8 @@ export const B05: Def[] = [
     variants: () => [],
     stepWhy: (s) => (s.id === "area"
         ? ["Covering a surface is about the space inside, which is the area, so we count the squares in rows."]
-        : ["Going round the edge is about the distance around, which is the perimeter, so we add all four sides."]),
-    explain: (s) => (s.id === "area" ? `Covering needs the area: ${s.inputs[0]} rows of ${s.inputs[1]} squares = ${s.value}` : `Going round needs the perimeter: ${s.inputs[1]} + ${s.inputs[0]} + ${s.inputs[1]} + ${s.inputs[0]} = ${s.value}`),
+        : ["Going round the edge is about the distance around, which is the perimeter, so we add all four sides, one at a time."]),
+    explain: (s) => (s.id === "area" ? `Covering needs the area: ${s.inputs[0]} rows of ${s.inputs[1]} squares = ${s.value}` : s.id === "perimeter1" ? `Going round needs the perimeter: start with two sides, ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "perimeter2" ? `Add the third side: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : `Add the fourth side: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value} all the way round`),
     figure: ([need, a, b, ctx]) => ({ type: "shape", kind: "rectangle", lengths: [`${b} ${ctx === 1 ? "cm" : "m"}`, `${a} ${ctx === 1 ? "cm" : "m"}`] }),
     domain: [[0, 1], [2, 15], [3, 16], [0, 2]],
     cap: 400,
@@ -1330,8 +1331,12 @@ export const B05: Def[] = [
       steps: [
         { id: "tenths", op: "place", competency: DEC, inputs: [t], value: t / 10 },
         { id: "hundredths", op: "place", competency: DEC, inputs: [h], value: h / 100 },
-        // step-model@1: the wholes, the tenths and the hundredths, added as numbers
-        { id: "total", op: "add", competency: DEC, inputs: [w, t / 10, h / 100], value: ds(100 * w + 10 * t + h) },
+        // step-model@1: the wholes, the tenths and the hundredths, added as numbers. derived@1: two at a time, leaving out a
+        // place that has none (so no running total is already the answer)
+        ...((xs: number[]): Step[] => xs.slice(1).map((x, k) => {
+          const last = k === xs.length - 2, before = Number(xs.slice(0, k + 1).reduce((a, b) => a + b, 0).toFixed(2));
+          return { id: last ? "total" : "total-sum", op: "add", competency: DEC, inputs: [before, x], value: last ? ds(100 * w + 10 * t + h) : Number((before + x).toFixed(2)) };
+        }))([w, t / 10, h / 100].filter((x) => x !== 0)),
       ],
       answer: ds(100 * w + 10 * t + h),
     }),
@@ -1356,7 +1361,7 @@ export const B05: Def[] = [
         : s.id === "hundredths"
           ? ["The second digit after the point counts hundredths."]
           : ["The number is all its place values added together."]),
-    explain: (s) => (s.id === "tenths" ? `${s.inputs[0]} tenths = ${ds(10 * Number(s.inputs[0]))}` : s.id === "hundredths" ? `${s.inputs[0]} hundredths = ${ds(Number(s.inputs[0]))}` : `Put the wholes, tenths and hundredths together: ${s.inputs[0]} + ${ds(Math.round(100 * Number(s.inputs[1])))} + ${ds(Math.round(100 * Number(s.inputs[2])))} = ${s.value}`),
+    explain: (s) => (s.id === "tenths" ? `${s.inputs[0]} tenths = ${ds(10 * Number(s.inputs[0]))}` : s.id === "hundredths" ? `${s.inputs[0]} hundredths = ${ds(Number(s.inputs[0]))}` : `Put the place values together: ${ds(Math.round(100 * Number(s.inputs[0])))} + ${ds(Math.round(100 * Number(s.inputs[1])))} = ${s.value}`),
     domain: [[0, 5], [0, 9], [0, 9]],
     cap: 400,
     difficulty: ([w, t, h]) => (t === 0 || h === 0 ? 3 : w === 0 ? 1 : 2),
@@ -3194,6 +3199,9 @@ const NUM_MORE: Def[] = [
       return kind === 0
         // step-model@1: first + last, times how many numbers, then halved (each pair is counted twice that way)
         ? { steps: [
+          // derived@1: the last number is k − 1 more than the first: a + k, then one back
+          { id: "past", op: "add", competency: PATR, inputs: [a, k], value: a + k },
+          { id: "last", op: "subtract", competency: PATR, inputs: [a + k, 1], value: a + k - 1 },
           { id: "ends", op: "add", competency: PATR, inputs: [a, a + k - 1], value: 2 * a + k - 1 },
           { id: "pairs", op: "multiply", competency: PATR, inputs: [k, 2 * a + k - 1], value: 2 * S },
           { id: "half", op: "divide", competency: PATR, inputs: [2 * S, 2], value: S },
@@ -3223,7 +3231,9 @@ const NUM_MORE: Def[] = [
           ],
     distractors: ([kind, a, k]) => (kind === 0 ? [k * a + (k * (k - 1)) / 2 + k, k * a + (k * (k + 1)) / 2] : [a + 1, a - 1].filter((x) => x > 0)),
     variants: () => [],
-    stepWhy: (s) => (s.id === "ends"
+    stepWhy: (s) => (s.id === "past" || s.id === "last"
+        ? ["The numbers go up by 1, so the last of k numbers is k − 1 more than the first: count k on, then one back."]
+        : s.id === "ends"
         ? ["The first and last numbers add to the same as the second and second-last, and so on. So one pair's sum is all we need."]
         : s.id === "pairs"
           ? ["Writing the numbers forwards and backwards under each other makes one pair sum for every number, so we multiply."]
@@ -3232,7 +3242,7 @@ const NUM_MORE: Def[] = [
             : s.id === "middle"
           ? ["Consecutive numbers balance around the middle one, so their sum shared equally gives the middle number."]
           : ["The numbers go up by 1, so the smallest is that many steps below the middle."]),
-    explain: (s) => (s.id === "ends" ? `First + last: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "pairs" ? `${s.inputs[0]} numbers, each paired to make ${s.inputs[1]}: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "half" ? `Every number was counted twice, so halve it: ${s.inputs[0]} ÷ 2 = ${s.value}` : s.id === "middle" ? `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}, the middle number` : `The smallest is ${s.inputs[1]} less than the middle: ${s.value}`),
+    explain: (s) => (s.id === "past" ? `${s.inputs[1]} on from the first number: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "last" ? `One back gives the last number: ${s.inputs[0]} − 1 = ${s.value}` : s.id === "ends" ? `First + last: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "pairs" ? `${s.inputs[0]} numbers, each paired to make ${s.inputs[1]}: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "half" ? `Every number was counted twice, so halve it: ${s.inputs[0]} ÷ 2 = ${s.value}` : s.id === "middle" ? `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}, the middle number` : `The smallest is ${s.inputs[1]} less than the middle: ${s.value}`),
     domain: [[0, 1], [1, 40], [3, 6]],
     difficulty: ([kind, a, k]) => (kind === 1 ? 3 : k <= 4 && a <= 20 ? 1 : 2),
     word: ([kind, a, k]) => (kind === 0 ? `${name(a)} saves ₹${a} on the first day, ₹${a + 1} on the second, ₹${a + 2} on the third, and so on, one rupee more each day, for ${k} days. How many rupees is that altogether?` : `The house numbers of ${k === 3 ? "three" : "five"} houses in a row on a street go up by 1 (they are consecutive) and add up to ${k * a + (k * (k - 1)) / 2}. What is the smallest house number?`),

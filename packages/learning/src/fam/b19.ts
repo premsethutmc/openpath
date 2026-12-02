@@ -5,6 +5,7 @@
  * and exhaustive events, total probability, Bayes' theorem, binomial probabilities, mean and variance).
  * Written by OpenPath; CC0.
  */
+import { runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { b1Object, complexObject, laObject } from "../typed-contract.ts";
 import { gcd, sup } from "../family-kit";
@@ -38,7 +39,7 @@ const RV = "MATH.probability.random-variables";
 const none = () => null;
 const S = (id: string, op: string, competency: string, inputs: (number | string)[], value: Value): Step => ({ id, op, competency, inputs, value });
 /** step-model@1: a dot product as its three products (dot1, dot2, dot3), then their sum (id). */
-const dotSteps = (id: string, u: number[], v: number[], competency: string): Step[] => [...u.map((x, i) => S(`dot${i + 1}`, "multiply", competency, [x, v[i]], x * v[i])), S(id, "add", competency, u.map((x, i) => x * v[i]), u.reduce((a, x, i) => a + x * v[i], 0))];
+const dotSteps = (id: string, u: number[], v: number[], competency: string): Step[] => [...u.map((x, i) => S(`dot${i + 1}`, "multiply", competency, [x, v[i]], x * v[i])), ...runningSteps(id, "add", competency, u.map((x, i) => x * v[i]), { part: `${id}-sum` })];
 const B = (id: string, kind: Bug["kind"], competency: string, says: string, predict: Value | null): Bug => ({ id, kind, competency, says, predict });
 const NAMES = ["Anu", "Ravi", "Meena", "Arjun", "Kavya", "Imran", "Divya", "Karthik"];
 const nm = (k: number) => NAMES[((k % NAMES.length) + NAMES.length) % NAMES.length];
@@ -1142,7 +1143,7 @@ const asdist3: Def = {
     const ax = ["x", "y", "z"];
     const diffs = d.map((x, i) => S(`d${ax[i]}`, "subtract", SPC, [p[i + 3], p[i]], x));
     const squares = d.map((x, i) => S(`d${ax[i]}2`, "multiply", SPC, [x, x], x * x));
-    return { steps: [...diffs, ...squares, S("squares", "add", SPC, d.map((x) => x * x), N), S("root", "evaluate", "MATH.number.radicals", [N], sq(R_(1), N))], answer: sq(R_(1), N) };
+    return { steps: [...diffs, ...squares, ...runningSteps("squares", "add", SPC, d.map((x) => x * x)), S("root", "evaluate", "MATH.number.radicals", [N], sq(R_(1), N))], answer: sq(R_(1), N) };
   },
   // independent: |PQ|² = |P|² + |Q|² − 2 P·Q (the cosine rule with the origin), compared with the answer squared
   validate: (p, v) => {
@@ -1168,12 +1169,12 @@ const asdist3: Def = {
   },
   variants: () => [],
   stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "")] ?? null)({
       "differences": ["Distance in space comes from Pythagoras, using how far apart the points are along each axis."],
       "squares": ["Square each difference and add, as Pythagoras' theorem does in three dimensions."],
       "root": ["The distance is the square root of that sum."],
     }),
-  explain: (s) => (/^d[xyz]$/.test(s.id) ? `${s.id.slice(1)}: ${mi(Number(s.inputs[0]))} − ${Number(s.inputs[1]) < 0 ? `(${mi(Number(s.inputs[1]))})` : s.inputs[1]} = ${mi(Number(s.value))}` : /^d[xyz]2$/.test(s.id) ? `${Number(s.inputs[0]) < 0 ? `(${mi(Number(s.inputs[0]))})` : s.inputs[0]}² = ${s.value}` : s.id === "squares" ? `Sum of their squares: ${s.inputs.join(" + ")} = ${s.value}` : `Distance = √${s.inputs[0]} = ${s.value}`),
+  explain: (s) => (/^d[xyz]$/.test(s.id) ? `${s.id.slice(1)}: ${mi(Number(s.inputs[0]))} − ${Number(s.inputs[1]) < 0 ? `(${mi(Number(s.inputs[1]))})` : s.inputs[1]} = ${mi(Number(s.value))}` : /^d[xyz]2$/.test(s.id) ? `${Number(s.inputs[0]) < 0 ? `(${mi(Number(s.inputs[0]))})` : s.inputs[0]}² = ${s.value}` : /^squares\d$/.test(s.id) ? `Add the squares one at a time: ${s.inputs.join(" + ")} = ${s.value}` : s.id === "squares" ? `Add the last square: ${s.inputs.join(" + ")} = ${s.value}, the sum of the squares` : `Distance = √${s.inputs[0]} = ${s.value}`),
   domain: Array(6).fill([-5, 5]) as [number, number][],
   cap: 400,
   difficulty: (p) => {
@@ -1462,11 +1463,12 @@ const asangl: Def = {
   stepWhy: (s) =>
     ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d$/, "#")] ?? null)({
       "dot#": ["Multiply the matching components of the two direction vectors."],
+      "dot-sum#": ["The dot product is the sum of those products: add them two at a time."],
       "dot": ["The angle between lines is the angle between their direction vectors. The dot product of two vectors is |u||v| cos θ."],
       "lengths": ["To get cos θ from the dot product, we need the lengths of both vectors."],
       "cos": ["Divide the dot product by the product of the lengths. The modulus gives the acute angle, since a line has no preferred direction."],
     }),
-  explain: (s) => (/^dot\d$/.test(s.id) ? `Matching components multiplied: ${mi(Number(s.inputs[0]))} × ${mi(Number(s.inputs[1]))} = ${mi(Number(s.value))}` : s.id === "dot" ? `Dot product of the direction vectors: u·v = ${s.inputs.map((x) => mi(Number(x))).join(" + ")} = ${s.value}` : s.id === "lengths" ? `|u||v| = ${s.value}` : `cos θ = |u·v|/(|u||v|) = ${s.value}`),
+  explain: (s) => (/^dot\d$/.test(s.id) ? `Matching components multiplied: ${mi(Number(s.inputs[0]))} × ${mi(Number(s.inputs[1]))} = ${mi(Number(s.value))}` : /^dot-sum\d$/.test(s.id) ? `Add the products one at a time: ${s.inputs.map((x) => mi(Number(x))).join(" + ")} = ${mi(Number(s.value))}` : s.id === "dot" ? `Add the last product: ${s.inputs.map((x) => mi(Number(x))).join(" + ")} = ${mi(Number(s.value))}, so u·v = ${mi(Number(s.value))}` : s.id === "lengths" ? `|u||v| = ${s.value}` : `cos θ = |u·v|/(|u||v|) = ${s.value}`),
   domain: Array(6).fill([-3, 3]) as [number, number][],
   cap: 400,
   difficulty: (p) => (dot(p.slice(0, 3), p.slice(3)) === 0 ? 1 : 2),
@@ -2186,7 +2188,8 @@ const ascpow: Def = {
   choices: () => IPOW,
   solve: ([n]) => {
     const r = ((n % 4) + 4) % 4;
-    return { steps: [S("remainder", "remainder", CX, [n, 4], r), S("cycle", "recall", CX, [r], r)], answer: r };
+    // derived@1: the 4 is the length of the cycle of powers of i (i⁴ = 1), recalled as a step of its own
+    return { steps: [S("period", "recall", CX, ["i⁴ = 1"], 4), S("remainder", "remainder", CX, [n, 4], r), S("cycle", "recall", CX, [r], r)], answer: r };
   },
   // independent: multiply by i (or by −i for negative powers) one step at a time
   validate: ([n], v) => {
@@ -2209,10 +2212,11 @@ const ascpow: Def = {
   variants: () => [],
   stepWhy: (s) =>
     ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+      "period": ["i² = −1, so i⁴ = (−1)² = 1: after every four powers the pattern i, −1, −i, 1 starts again."],
       "remainder": ["The powers of i repeat every 4, because i⁴ = 1. So only the remainder on dividing by 4 matters."],
       "cycle": ["Read the answer from the cycle i, −1, −i, 1."],
     }),
-  explain: (s) => (s.id === "remainder" ? `${mi(Number(s.inputs[0]))} = 4 × ${Math.floor(Number(s.inputs[0]) / 4) < 0 ? `(${mi(Math.floor(Number(s.inputs[0]) / 4))})` : Math.floor(Number(s.inputs[0]) / 4)} + ${s.value}: the remainder is ${s.value}` : `The powers repeat every 4, so i${sup(Number(s.inputs[0]))} = ${IPOW[Number(s.value)]}`),
+  explain: (s) => (s.id === "period" ? "i⁴ = 1, so the powers of i repeat every 4 steps" : s.id === "remainder" ? `${mi(Number(s.inputs[0]))} = 4 × ${Math.floor(Number(s.inputs[0]) / 4) < 0 ? `(${mi(Math.floor(Number(s.inputs[0]) / 4))})` : Math.floor(Number(s.inputs[0]) / 4)} + ${s.value}: the remainder is ${s.value}` : `The powers repeat every 4, so i${sup(Number(s.inputs[0]))} = ${IPOW[Number(s.value)]}`),
   domain: [[-60, 200]],
   difficulty: ([n]) => (n > 0 && n <= 40 ? 1 : n > 0 ? 2 : 3),
   word: ([n]) => `${nm(Math.abs(n))}'s calculator app shows complex numbers and has a key that ${n > 0 ? "multiplies" : "divides"} the number on the screen by i. Starting from 1, the key is pressed ${Math.abs(n)} times, so the screen shows i${sup(n)}. Which number is on the screen?`,
@@ -2883,7 +2887,13 @@ const asbayes: Def = {
     // step-model@1: the share and the defect rate as probabilities (tenths and per cent), their product, the sum of the
     // joint chances, then the exact division (top and bottom times 1000, so it is a division of whole numbers)
     const c = (x: number) => Number(x.toPrecision(12));
-    return { steps: [S("joint", "multiply", COND, [c(sh[p[5]] / 10), c(r[p[5]] / 100)], c(joint[p[5]] / 1000)), S("total", "add", BAY, joint.map((j) => c(j / 1000)), c(tot / 1000)), S("bayes", "divide", BAY, [joint[p[5]], tot], joint[p[5]] / tot)], answer: joint[p[5]] / tot };
+    // derived@1: each percentage as a decimal, each source's joint chance (the asked one is "joint"), the total two at a time,
+    // then both scaled by 1000 so the last division is of whole numbers
+    const perSource = sh.flatMap((x, i) => {
+      const k = i + 1, id = i === p[5] ? "joint" : `joint${k}`;
+      return [S(`share${k}`, "divide", COND, [10 * x, 100], c(x / 10)), S(`rate${k}`, "divide", COND, [r[i], 100], c(r[i] / 100)), S(id, "multiply", COND, [c(x / 10), c(r[i] / 100)], c(joint[i] / 1000))];
+    });
+    return { steps: [...perSource, ...runningSteps("total", "add", BAY, joint.map((j) => c(j / 1000)), { part: "total-sum" }), S("top", "multiply", BAY, [c(joint[p[5]] / 1000), 1000], joint[p[5]]), S("bottom", "multiply", BAY, [c(tot / 1000), 1000], tot), S("bayes", "divide", BAY, [joint[p[5]], tot], joint[p[5]] / tot)], answer: joint[p[5]] / tot };
   },
   // independent: count 10 000 bolts one by one (natural frequencies) and the defective ones from machine j
   validate: (p, v) => {
@@ -2917,12 +2927,17 @@ const asbayes: Def = {
   },
   variants: () => [],
   stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "")] ?? null)({
+      "share": ["A percentage is a number of hundredths, so dividing by 100 writes the share as a probability."],
+      "rate": ["A percentage is a number of hundredths, so dividing by 100 writes the rate as a probability."],
+      "total-sum": ["A defective item came from exactly one source, so the joint chances are added, two at a time."],
+      "top": ["Multiplying the top and the bottom by the same number does not change the fraction, and makes both whole numbers."],
+      "bottom": ["Multiplying the top and the bottom by the same number does not change the fraction, and makes both whole numbers."],
       "joint": ["The chance a bolt comes from a machine and is defective is that machine's share times its defect rate, by the multiplication rule."],
       "total": ["A defective bolt came from exactly one machine, so add the three joint chances to get the total probability."],
       "bayes": ["Given that the bolt is defective, the chance it came from this machine is its share of all the defectives."],
     }),
-  explain: (s) => (s.id === "joint" ? `P(${"machine"} and defective) = ${Math.round(Number(s.inputs[0]) * 100)}% × ${Math.round(Number(s.inputs[1]) * 100)}% = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "total" ? `Total probability of a defective bolt = ${s.inputs.join(" + ")} = ${s.value}` : `Bayes: divide the machine's share of defectives by the total; times 1000 top and bottom, that is ${s.inputs[0]} ÷ ${s.inputs[1]}`),
+  explain: (s) => (/^share\d$/.test(s.id) ? `Source ${MACH[Number(s.id.slice(5)) - 1]}'s share as a decimal: ${s.inputs[0]}% = ${s.inputs[0]} ÷ 100 = ${s.value}` : /^rate\d$/.test(s.id) ? `Source ${MACH[Number(s.id.slice(4)) - 1]}'s faulty rate as a decimal: ${s.inputs[0]}% = ${s.inputs[0]} ÷ 100 = ${s.value}` : /^joint\d?$/.test(s.id) ? `P(this source and faulty) = share × rate = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : /^total-sum\d$/.test(s.id) ? `Add the joint chances, two at a time: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "total" ? `Total probability of a faulty item = ${s.inputs.join(" + ")} = ${s.value}` : s.id === "top" || s.id === "bottom" ? `Times 1000 to make the ${s.id} a whole number: ${s.inputs[0]} × 1000 = ${s.value}` : `Bayes: divide the machine's share of defectives by the total; times 1000 top and bottom, that is ${s.inputs[0]} ÷ ${s.inputs[1]}`),
   domain: [[1, 8], [1, 9], [1, 9], [1, 9], [1, 9], [0, 2]],
   cap: 400,
   difficulty: (p) => (shares(p).length === 2 ? 1 : p[0] + p[1] < 10 && p[2] === p[3] ? 2 : 3),
@@ -4485,11 +4500,13 @@ const asplang: Def = {
     ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d$/, "#")] ?? null)({
       "vectors": ["The angle between two planes is the angle between their normals. The normal's components are the coefficients of x, y and z."],
       "dot#": ["Multiply the matching components of the two vectors."],
+      "dot-sum#": ["The dot product is the sum of those products: add them two at a time."],
+      "dot-signed-sum#": ["The dot product is the sum of those products: add them two at a time."],
       "dot-signed": ["Add the three products to get the dot product."],
       "dot": ["The dot product of the normals is |n₁||n₂| cos θ. The modulus keeps the angle acute."],
       "value": ["Divide by the product of the normals' lengths to get cos θ."],
     }),
-  explain: (s) => (s.id === "vectors" ? `Use the ${s.value}` : /^dot\d$/.test(s.id) ? `Matching components multiplied: ${mi(Number(s.inputs[0]))} × ${mi(Number(s.inputs[1]))} = ${mi(Number(s.value))}` : s.id === "dot-signed" ? `The dot product: ${s.inputs.map((x) => mi(Number(x))).join(" + ")} = ${mi(Number(s.value))}` : s.id === "dot" && s.op === "add" ? `The dot product: ${s.inputs.map((x) => mi(Number(x))).join(" + ")} = ${s.value}, its size is ${s.value}` : s.id === "dot" ? `|dot product| = ${s.value}` : `Divide by √${s.inputs[0]} × √${s.inputs[1]}: ${s.value}`),
+  explain: (s) => (s.id === "vectors" ? `Use the ${s.value}` : /^dot\d$/.test(s.id) ? `Matching components multiplied: ${mi(Number(s.inputs[0]))} × ${mi(Number(s.inputs[1]))} = ${mi(Number(s.value))}` : /-sum\d$/.test(s.id) ? `Add the products one at a time: ${s.inputs.map((x) => mi(Number(x))).join(" + ")} = ${mi(Number(s.value))}` : s.id === "dot-signed" ? `The dot product: ${s.inputs.map((x) => mi(Number(x))).join(" + ")} = ${mi(Number(s.value))}` : s.id === "dot" && s.op === "add" ? `The dot product: ${s.inputs.map((x) => mi(Number(x))).join(" + ")} = ${s.value}, its size is ${s.value}` : s.id === "dot" ? `|dot product| = ${s.value}` : `Divide by √${s.inputs[0]} × √${s.inputs[1]}: ${s.value}`),
   range: [0, 1],
   domain: [[0, 1], [0, 11], [0, 11]],
   keep: (p) => asplangOk(p),

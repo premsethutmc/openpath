@@ -4,7 +4,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { checkStep, StepModel } from "../../../packages/learning/src/step-model";
-import { auditAll, checkFamily, FULL, STEP_MODEL_FAMILIES, type Counts } from "../../../packages/learning/src/step-model-audit";
+import { auditAll, checkFamily, CLAUDE_FAMILIES, FULL, STEP_MODEL_FAMILIES, type Counts } from "../../../packages/learning/src/step-model-audit";
+import { checkDerived, checkFamilyDerived, DERIVED_FAMILIES, numbersIn } from "../../../packages/learning/src/step-model-derived";
 
 const baseline = JSON.parse(readFileSync(new URL("../../../content/learning/step-model-baseline.v1.json", import.meta.url), "utf8")) as { families: Record<string, Counts> };
 
@@ -52,4 +53,31 @@ test("every other family: no more broken steps than the baseline (content/learni
   }
   assert.deepEqual(worse, [], "a family's steps claim arithmetic that is not true: build them with the step model (step-model.ts)");
   assert.deepEqual(better, [], "fewer broken steps than the baseline: run node --import tsx ../packages/learning/scripts/step-model-audit.ts and commit");
+});
+
+// derived@1 (step-model-derived.ts): every operand is shown in the question, an earlier step's value or a constant, and
+// add / subtract / multiply take two numbers.
+test("derived@1: numbers a question shows, and operands that come from nowhere", () => {
+  assert.deepEqual([...numbersIn("Add 3,260 and −4, then 2.5")].sort((a, b) => a - b), [-4, 2.5, 3260]);
+  assert.ok(numbersIn("x − 4y = 7").has(-4) && numbersIn("x − 4y = 7").has(4), "a subtracted term shows both 4 and −4");
+  assert.ok(numbersIn("P(−2, 3)").has(-2) && !numbersIn("P(−2, 3)").has(2), "a sign is kept");
+  assert.ok(numbersIn("3/4 of 2 1/4").has(0.75) && numbersIn("3/4 of 2 1/4").has(2.25));
+  assert.ok(numbersIn("three boxes").has(3));
+  const q = { prompt: "Write 3/5 as a fraction with denominator 45." };
+  const hidden = [{ id: "rename", op: "multiply", competency: "c", inputs: [3, 9], value: 27 }];
+  assert.equal(checkDerived({ ...q, steps: hidden })[0]?.violation, "underived");
+  const shown = [{ id: "factor", op: "divide", competency: "c", inputs: [45, 5], value: 9 }, ...hidden];
+  assert.deepEqual(checkDerived({ ...q, steps: shown }), []);
+  assert.equal(checkDerived({ prompt: "3 + 4 + 5", steps: [{ id: "s", op: "add", competency: "c", inputs: [3, 4, 5], value: 12 }] })[0]?.violation, "nary");
+});
+
+test("derived@1: listed families derive every operand, two numbers per step, on every checked question", () => {
+  const claude = new Set(CLAUDE_FAMILIES);
+  assert.deepEqual(DERIVED_FAMILIES.filter((id) => !claude.has(id)), [], "derived@1 applies only to Claude's migrated families");
+  const bad: string[] = [];
+  for (const id of DERIVED_FAMILIES) {
+    const r = checkFamilyDerived(id, FULL);
+    if (r.error || !r.checked || r.underived || r.nary) bad.push(`${id}: ${r.error ?? ""} underived ${r.underived}, nary ${r.nary}: ${r.first ?? ""}`);
+  }
+  assert.deepEqual(bad, []);
 });

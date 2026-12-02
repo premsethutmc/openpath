@@ -2363,7 +2363,8 @@ export const B03: Def[] = [
     solve: ([mode, x, y]) => {
       if (mode === 0) {
         const m = [9, 4, 3, 3][y];
-        return { steps: [st("centre", "add", ADD, [x, 8], x + 8), st("pattern", "multiply", TIME, [m, x + 8], m * (x + 8))], answer: m * (x + 8) };
+        // derived@1: the date below is a week (7) later, and the middle is the next day after that
+        return { steps: [st("below", "add", ADD, [x, 7], x + 7), st("centre", "add", ADD, [x + 7, 1], x + 8), st("pattern", "multiply", TIME, [m, x + 8], m * (x + 8))], answer: m * (x + 8) };
       }
       if (mode === 1) return { steps: [st("share", "divide", TIME, [9 * x, 9], x)], answer: x };
       const r = ((x - 1 + y) % 12) + 1;
@@ -2397,8 +2398,8 @@ export const B03: Def[] = [
       return mode === 2 ? [(r % 12) + 1, r === 1 ? 12 : r - 1, ((r + 5) % 12) + 1] : [r + 7, r - 1, r + 9];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "centre"
-        ? ["In a calendar, one row down adds 7 and one column right adds 1. So the middle of a 3 by 3 block is 8 more than its top-left date."]
+    stepWhy: (s) => (s.id === "below" || s.id === "centre"
+        ? ["In a calendar, one row down adds 7 and one column right adds 1. So the middle of a 3 by 3 block is one row down and one column right of its top-left date."]
         : s.id === "pattern"
           ? ["Dates on opposite sides of the middle are as much above it as below it. So each pair evens out, and the sum is the middle date times how many dates there are."]
           : s.id === "share"
@@ -2406,7 +2407,7 @@ export const B03: Def[] = [
             : s.id === "rounds"
               ? ["The hour hand goes all the way round in 12 hours, so whole turns of 12 hours bring it back to the same place."]
               : ["After the whole turns are taken out, we move the hand on by the hours that are left."]),
-    explain: (s) => (s.id === "centre" ? `The middle date is ${s.inputs[0]} + 8 = ${s.value}` : s.id === "pattern" ? `The dates balance around the middle: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "share" ? `Nine dates balance around the middle: ${s.inputs[0]} ÷ 9 = ${s.value}` : s.id === "rounds" ? `Every 12 hours the hand is back where it started; ${s.inputs[0]} hours is ${s.value} hours more than whole turns` : `${s.inputs[1]} hours on from ${s.inputs[0]}: ${s.value}`),
+    explain: (s) => (s.id === "below" ? `The date just below ${s.inputs[0]} is a week later: ${s.inputs[0]} + 7 = ${s.value}` : s.id === "centre" ? `The middle date is the next day: ${s.inputs[0]} + 1 = ${s.value}` : s.id === "pattern" ? `The dates balance around the middle: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "share" ? `Nine dates balance around the middle: ${s.inputs[0]} ÷ 9 = ${s.value}` : s.id === "rounds" ? `Every 12 hours the hand is back where it started; ${s.inputs[0]} hours is ${s.value} hours more than whole turns` : `${s.inputs[1]} hours on from ${s.inputs[0]}: ${s.value}`),
     domain: [[0, 2], [1, 23], [0, 40]],
     difficulty: ([mode, , y]) => (mode === 2 ? (y <= 24 ? 2 : 3) : mode === 1 ? 2 : y === 0 ? 1 : 2),
     figure: ([mode, x]) => (mode === 0 ? { type: "table", head: ["", "", ""], rows: [0, 1, 2].map((r) => [0, 1, 2].map((c) => x + 7 * r + c)) } : mode === 2 ? { type: "clock", h: x, m: 0 } : null),
@@ -2721,6 +2722,7 @@ export const B03: Def[] = [
     variants: () => [],
     stepWhy: (s) => (s.id === "rupees"
         ? ["100 paise make ₹1, so each full hundred paise is one rupee."]
+
         : s.id === "write"
           ? ["The rupees go before the point and the paise, as two digits, after it."]
           : ["The paise that do not make a full rupee are written as two digits after the point."]),
