@@ -622,7 +622,8 @@ export const B14: Def[] = [
     solve: ([s, d]) => {
       const r = d % 7;
       // step-model@1: the leftover days (d ÷ 7 leaves r), counted on from the starting day, and past Saturday the week starts again
-      const steps = [step("residue", "remainder", MOD, [d, 7], r), step("count-on", "add", MOD, [s, r], s + r)];
+      // derived@1: today's day as a number (Sunday 0 … Saturday 6) is read as a step before it is counted on from
+      const steps = [step("residue", "remainder", MOD, [d, 7], r), step("day-number", "read", MOD, [DAYS[s]], s), step("count-on", "add", MOD, [s, r], s + r)];
       if (s + r >= 7) steps.push(step("wrap", "remainder", MOD, [s + r, 7], (s + r) % 7));
       return { steps, answer: weekOpts([s, d]).indexOf((s + d) % 7) };
     },
@@ -645,10 +646,10 @@ export const B14: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "residue": ["Days of the week repeat every 7 days, so whole weeks bring us back to the same day; only the remainder matters."], "count-on": ["Counting the leftover days on from the starting day gives the answer."] };
+      const w: Record<string, string[]> = { "residue": ["Days of the week repeat every 7 days, so whole weeks bring us back to the same day; only the remainder matters."], "count-on": ["Counting the leftover days on from the starting day gives the answer."], "day-number": ["Giving each day a number turns counting on into adding."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "residue" ? `${s.inputs[0]} = 7 × ${Math.floor(Number(s.inputs[0]) / 7)} + ${s.value}: the whole weeks change nothing` : s.id === "wrap" ? `${s.inputs[0]} is past the end of the week: ${s.inputs[0]} − 7 = ${s.value}, which is ${DAYS[Number(s.value)]}` : `Count ${s.inputs[1]} days on from ${DAYS[Number(s.inputs[0])]}: ${Number(s.value) < 7 ? DAYS[Number(s.value)] : `day ${s.value}`}`),
+    explain: (s) => (s.id === "day-number" ? `Number the days from Sunday (0) to Saturday (6): ${s.inputs[0]} is day ${s.value}` : s.id === "residue" ? `${s.inputs[0]} = 7 × ${Math.floor(Number(s.inputs[0]) / 7)} + ${s.value}: the whole weeks change nothing` : s.id === "wrap" ? `${s.inputs[0]} is past the end of the week: ${s.inputs[0]} − 7 = ${s.value}, which is ${DAYS[Number(s.value)]}` : `Count ${s.inputs[1]} days on from ${DAYS[Number(s.inputs[0])]}: ${Number(s.value) < 7 ? DAYS[Number(s.value)] : `day ${s.value}`}`),
     domain: [[0, 6], [10, 400]],
     keep: ([, d]) => d % 7 !== 0,
     cap: 300,
