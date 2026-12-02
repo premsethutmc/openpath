@@ -151,28 +151,6 @@
   "ajsqm": {
    "arity": 14
   },
-  "akcollatz": {
-   "arity": 121
-  },
-  "akdig": {
-   "arity": 96
-  },
-  "akfmean": {
-   "opaque": 30
-  },
-  "akscalc": {
-   "opaque": 60
-  },
-  "akshift": {
-   "opaque": 30
-  },
-  "aksmag": {
-   "opaque": 30
-  },
-  "akthink": {
-   "opaque": 90,
-   "arity": 30
-  },
   "al3cons": {
    "opaque": 30
   },

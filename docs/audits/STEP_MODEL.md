@@ -17,12 +17,12 @@ and claims no arithmetic.
 | | families | steps |
 | --- | --: | --: |
 | all families | 1119 | |
-| breaking the contract | 192 | |
+| breaking the contract | 185 | |
 | wrong | 0 | 0 |
-| opaque | 165 | 5811 |
-| arity | 35 | 1001 |
+| opaque | 160 | 5571 |
+| arity | 32 | 754 |
 
-## Migrated families (111), checked on up to 400 questions each
+## Migrated families (118), checked on up to 400 questions each
 
 | family | skill | questions | broken steps | answer ≠ last step |
 | --- | --- | --: | --: | --: |
@@ -137,8 +137,15 @@ and claims no arithmetic.
 | `aqshare` | number.shares-dividends | 400 | 0 | 0 |
 | `pint` | calculus.indefinite-integrals | 360 | 0 | 0 |
 | `subst` | calculus.integration-methods | 72 | 0 | 0 |
+| `akcollatz` | reasoning.conjecture-testing | 331 | 0 | 0 |
+| `akdig` | reasoning.conjecture-testing | 400 | 0 | 0 |
+| `akfmean` | statistics.median-mode | 203 | 0 | 0 |
+| `akscalc` | number.scientific-notation | 400 | 0 | 0 |
+| `akshift` | reasoning.coding-ciphers | 400 | 0 | 0 |
+| `aksmag` | number.scientific-notation | 400 | 0 | 0 |
+| `akthink` | reasoning.proof-intro | 300 | 0 | 0 |
 
-## Families still breaking the contract (192)
+## Families still breaking the contract (185)
 
 | family | skill | wrong | opaque | arity |
 | --- | --- | --: | --: | --: |
@@ -191,13 +198,6 @@ and claims no arithmetic.
 | `ajrstd` | number.rational-numbers |  |  | 30 |
 | `ajsize` | number.multiply-divide-powers-of-ten |  |  | 5 |
 | `ajsqm` | number.prime-factorisation |  |  | 14 |
-| `akcollatz` | reasoning.conjecture-testing |  |  | 121 |
-| `akdig` | reasoning.conjecture-testing |  |  | 96 |
-| `akfmean` | statistics.median-mode |  | 30 |  |
-| `akscalc` | number.scientific-notation |  | 60 |  |
-| `akshift` | reasoning.coding-ciphers |  | 30 |  |
-| `aksmag` | number.scientific-notation |  | 30 |  |
-| `akthink` | reasoning.proof-intro |  | 90 | 30 |
 | `al3cons` | algebra.linear-systems-three-variables |  | 30 |  |
 | `al3sys` | algebra.linear-systems-three-variables |  | 30 |  |
 | `aladd` | algebra.polynomials |  | 30 |  |
