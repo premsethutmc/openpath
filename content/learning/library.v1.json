@@ -12420,6 +12420,8 @@
      ],
      "math": [
       "Start at 25 and take away 6 again and again, as long as you can. How many times can you take away 6?",
+      "Take away 6 once: 25 − 6 = 19 is left",
+      "Keep taking away 6 while 6 or more is left: from 25 that is 4 times",
       "6 taken away 4 times is 6 × 4 = 24",
       "25 − 24 = 1 is left",
       "So 25 ÷ 6 = 4 remainder 1"
@@ -55632,7 +55634,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Interpret quotients and remainders; Multiply multi-digit numbers. If a step is slow, practise that skill first.",
+        "Each step builds on another skill: Divide multi-digit numbers; Multiply multi-digit numbers. If a step is slow, practise that skill first.",
         "Then the method is: Find the largest multiple of n that is not more than the number (for a negative number this multiple is more negative), then subtract it."
        ]
       }
@@ -70956,8 +70958,10 @@
      ],
      "math": [
       "For events A, B and C, P(A) = 13/27, P(B) = 11/27, P(C) = 8/27, P(A ∩ B) = 5/27, P(B ∩ C) = 4/27, P(A ∩ C) = 5/27 and P(A ∩ B ∩ C) = 1/9. Find P(A ∪ B ∪ C).",
-      "P(A) + P(B) + P(C) = 13/27 + 11/27 + 8/27 = 32/27",
-      "P(A ∩ B) + P(B ∩ C) + P(A ∩ C) = 5/27 + 4/27 + 5/27 = 14/27",
+      "P(A) + P(B) = 13/27 + 11/27 = 8/9",
+      "Add P(C): 8/9 + 8/27 = 32/27",
+      "P(A ∩ B) + P(B ∩ C) = 5/27 + 4/27 = 1/3",
+      "Add P(A ∩ C): 1/3 + 5/27 = 14/27",
       "Subtract the pairs: 32/27 − 14/27 = 2/3",
       "Add back P(A ∩ B ∩ C): P(A ∪ B ∪ C) = 2/3 + 1/9 = 7/9"
      ]
