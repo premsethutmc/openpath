@@ -1079,7 +1079,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | antable: Reading trigonometric tables (degrees, minutes, mean differences) | `MATH.trigonometry.ratios` | 400 | 0 | 100/200/100 | `a286cf1d` |
 | anncr: Probability by counting selections | `MATH.probability.classical` | 400 | 0 | 92/212/96 | `46a087e1` |
 | aosetop: Union, intersection, difference and complement of finite sets | `MATH.algebra.sets` | 400 | 0 | 157/157/86 | `b6edaff6` |
-| aosub: Counting subsets and proper subsets of a finite set | `MATH.algebra.sets` | 110 | 0 | 4/29/77 | `775d3d95` |
+| aosub: Counting subsets and proper subsets of a finite set | `MATH.algebra.sets` | 110 | 0 | 4/29/77 | `c453381e` |
 | aoinex: Counting with n(A ∪ B) = n(A) + n(B) − n(A ∩ B) | `MATH.algebra.sets` | 300 | 0 | 93/104/103 | `f99a9be7` |
 | aocart: Counting elements of A × B and relations from A to B | `MATH.algebra.relations` | 228 | 0 | 99/99/30 | `a9b169d3` |
 | aorel: Is a relation given by a rule reflexive, symmetric, transitive? | `MATH.algebra.relations` | 102 | 0 | 24/36/42 | `2456e45f` |
@@ -1089,7 +1089,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aotrans: A point on a transformed graph | `MATH.algebra.function-transformations` | 300 | 0 | 19/134/147 | `a0b1c2ab` |
 | aostd: Evaluating the greatest integer function | `MATH.algebra.standard-function-graphs` | 300 | 0 | 0/206/94 | `94c6e375` |
 | aocorner: The corner point of a feasible region off the axes | `MATH.algebra.inequalities-two-variables` | 300 | 0 | 0/227/73 | `f86ec368` |
-| aoabseq: Solving |ax + b| = c | `MATH.algebra.absolute-value` | 300 | 0 | 50/94/156 | `a8003ec4` |
+| aoabseq: Solving |ax + b| = c | `MATH.algebra.absolute-value` | 300 | 0 | 50/94/156 | `11bc36c8` |
 | aoabsin: Solving |ax + b| < c, ≤ c, > c, ≥ c | `MATH.algebra.absolute-value` | 400 | 0 | 36/171/193 | `64c6b2a8` |
 | aoqin: Solving a quadratic inequality | `MATH.algebra.nonlinear-inequalities` | 400 | 0 | 60/150/190 | `6b945e83` |
 | aorat: Solving a rational inequality (x − a)/(x − b) compared with 0 | `MATH.algebra.nonlinear-inequalities` | 300 | 0 | 0/148/152 | `ea981aac` |
@@ -1099,24 +1099,24 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aonpr: Permutations of r out of n distinct objects | `MATH.algebra.permutations` | 110 | 0 | 28/28/54 | `9fd6ed4c` |
 | aoncr: Combinations: choosing r out of n | `MATH.algebra.permutations` | 153 | 0 | 33/28/92 | `cc5c9045` |
 | aocomm: Selections with a condition: exactly k from one group | `MATH.algebra.permutations` | 300 | 0 | 61/138/101 | `3a15d156` |
-| aomulti: Arrangements when some objects are identical | `MATH.algebra.permutations` | 111 | 0 | 22/33/56 | `ac7655ab` |
+| aomulti: Arrangements when some objects are identical | `MATH.algebra.permutations` | 111 | 0 | 22/33/56 | `b22f18ed` |
 | aobinco: A coefficient in the expansion of (ax + b)ⁿ | `MATH.algebra.binomial` | 400 | 0 | 35/112/253 | `7646a40f` |
-| aobinexp: Expanding (ax + b)ⁿ | `MATH.algebra.binomial` | 116 | 0 | 10/70/36 | `2c97788c` |
+| aobinexp: Expanding (ax + b)ⁿ | `MATH.algebra.binomial` | 116 | 0 | 10/70/36 | `d60f3982` |
 | aobinind: The term independent of x in (xᵖ ± k/x^q)ⁿ | `MATH.algebra.binomial` | 216 | 0 | 18/114/84 | `fef5edfa` |
 | aogp: The nth term of a geometric progression | `MATH.algebra.geometric-sequences` | 300 | 0 | 32/124/144 | `c3ee73a6` |
 | aogpsum: The sum of the first n terms of a GP | `MATH.algebra.geometric-sequences` | 300 | 0 | 33/129/138 | `08891241` |
 | aogpinf: The sum to infinity of a geometric series | `MATH.algebra.geometric-sequences` | 300 | 0 | 18/125/157 | `806a52a6` |
-| aoagp: The sum to infinity of an arithmetico-geometric series | `MATH.sequences.agp-hp` | 300 | 0 | 39/117/144 | `f1f504f1` |
+| aoagp: The sum to infinity of an arithmetico-geometric series | `MATH.sequences.agp-hp` | 300 | 0 | 39/117/144 | `b6318d9d` |
 | aohm: The harmonic mean of two numbers | `MATH.sequences.agp-hp` | 300 | 0 | 57/62/181 | `6ab5be63` |
 | aologlaw: Using the laws of logarithms: log N in terms of log 2 and log 3 | `MATH.algebra.logarithms` | 190 | 0 | 27/57/106 | `4fa54000` |
 | aolog: Evaluating a logarithm by writing both numbers as powers of one base | `MATH.algebra.logarithms` | 212 | 0 | 20/77/115 | `f126d18a` |
 | aologeq: Solving log x + log(x ± c) = k | `MATH.algebra.logarithms` | 268 | 0 | 34/46/188 | `5f836628` |
-| aocq: Solving a quadratic with negative discriminant over ℂ | `MATH.algebra.quadratic-complex` | 300 | 0 | 52/48/200 | `67625471` |
+| aocq: Solving a quadratic with negative discriminant over ℂ | `MATH.algebra.quadratic-complex` | 300 | 0 | 52/48/200 | `fe3a457d` |
 | aoconj: A real quadratic from one complex root | `MATH.algebra.quadratic-complex` | 234 | 0 | 42/36/156 | `fb800d51` |
 | aosetform: Converting between roster, set-builder and descriptive forms | `MATH.algebra.sets` | 255 | 0 | 85/136/34 | `c1f323df` |
 | aosetcl: Empty, singleton, finite, infinite, equal, equivalent and disjoint sets, subsets and power sets | `MATH.algebra.sets` | 438 | 0 | 36/384/18 | `217e7597` |
 | aosetlaw: Verifying the associative property of union and intersection | `MATH.algebra.sets` | 530 | 0 | 336/194/0 | `443af2f4` |
-| aoven3: Counting with three overlapping sets in a survey | `MATH.algebra.sets` | 400 | 0 | 0/76/324 | `ec5bd9cf` |
+| aoven3: Counting with three overlapping sets in a survey | `MATH.algebra.sets` | 400 | 0 | 0/76/324 | `a535b7f6` |
 | aosamp: Sample spaces and events in set notation | `MATH.algebra.sets` | 87 | 0 | 2/44/41 | `bcbd5ddd` |
 | aoisfn: Deciding whether a relation is a function | `MATH.algebra.functions` | 190 | 0 | 20/100/70 | `6a549520` |
 | aofname: Naming a function: one-one or many-one, onto or into, identity or constant | `MATH.algebra.functions` | 161 | 0 | 21/69/71 | `a19fcbb0` |
@@ -1131,13 +1131,13 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aobinmid: The middle term or terms of (ax + b)ⁿ | `MATH.algebra.binomial` | 162 | 0 | 27/45/90 | `a35bd622` |
 | aogpid: Identifying a geometric progression | `MATH.algebra.geometric-sequences` | 144 | 0 | 36/36/72 | `6cd99a96` |
 | aogpgr: Growth, depreciation and compound interest with geometric progressions | `MATH.algebra.geometric-sequences` | 228 | 0 | 24/140/64 | `7fb261f4` |
-| aogpuse: Using the sum to infinity: recurring decimals, a bouncing ball, nested shapes | `MATH.algebra.geometric-sequences` | 569 | 0 | 27/348/194 | `905961a4` |
-| aogpcv: Does a geometric series converge, and to what? | `MATH.algebra.geometric-sequences` | 630 | 0 | 162/162/306 | `e01f46ff` |
+| aogpuse: Using the sum to infinity: recurring decimals, a bouncing ball, nested shapes | `MATH.algebra.geometric-sequences` | 569 | 0 | 27/348/194 | `9947afdd` |
+| aogpcv: Does a geometric series converge, and to what? | `MATH.algebra.geometric-sequences` | 630 | 0 | 162/162/306 | `265997c9` |
 | aodk: Finding a parameter for which a quadratic has equal roots | `MATH.algebra.quadratic-discriminant` | 321 | 0 | 92/229/0 | `a7b84e96` |
 | aodkr: Values of a parameter for real or no real roots | `MATH.algebra.quadratic-discriminant` | 190 | 0 | 72/72/46 | `cfa2ba20` |
 | aoexpeq: Solving simple exponential equations by writing powers of one base | `MATH.algebra.logarithms` | 400 | 0 | 68/81/251 | `225c21ed` |
 | aochb: Change of base: products and sums of logarithms | `MATH.algebra.logarithms` | 192 | 0 | 0/156/36 | `2b74f1c9` |
-| aopfint: Integrating by partial fractions or by decomposition | `MATH.algebra.partial-fractions` | 400 | 0 | 80/80/240 | `1eab57be` |
+| aopfint: Integrating by partial fractions or by decomposition | `MATH.algebra.partial-fractions` | 400 | 0 | 80/80/240 | `49a60d7c` |
 | aonlread: Reading an interval from its number-line picture | `MATH.algebra.sets` | 480 | 0 | 48/144/288 | `165defca` |
 | apins: Inserting arithmetic means between two numbers | `MATH.sequences.am-gm-relation` | 400 | 0 | 40/202/158 | `29041bc9` |
 | apgms: Inserting geometric means between two numbers | `MATH.sequences.am-gm-relation` | 134 | 0 | 18/49/67 | `739a094d` |
