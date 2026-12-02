@@ -13,6 +13,7 @@ import type { Bug, Def, Step, Value } from "../family-kit";
 import { b1Object, laObject, m2Object } from "../typed-contract.ts";
 import { fmt, gcd, near, neg, simpson, sup } from "../family-kit";
 import { evaluate, parse } from "../answer-types";
+import { stepModel, type Operand, type StepModel } from "../step-model";
 
 const CRV = "MATH.probability.continuous-random-variables";
 const IND = "MATH.probability.independent-events";
@@ -50,6 +51,21 @@ const hsh = (p: number[], salt = 0) => {
   return h ^ (h >>> 13);
 };
 const st = (id: string, op: string, competency: string, inputs: (number | string)[], value: Value): Step => ({ id, op, competency, inputs, value });
+const n20 = (x: Operand): number => typeof x === "number" ? x : x.value;
+const sum20 = (w: StepModel, prefix: string, terms: Operand[]): Operand =>
+  terms.reduce<Operand>((a, b, i) => i === 0 ? b : w.add(`${prefix}-${i}`, a, b), 0);
+const dot20 = (w: StepModel, prefix: string, a: Operand[], b: Operand[]) =>
+  sum20(w, `${prefix}-sum`, a.map((x, i) => w.multiply(`${prefix}-part-${i}`, x, b[i])));
+const diff20 = (w: StepModel, prefix: string, a: Operand[], b: Operand[]) =>
+  a.map((x, i) => w.subtract(`${prefix}-${i}`, x, b[i]));
+const cross20 = (w: StepModel, a: Operand[], b: Operand[]) => [0, 1, 2].map(i => {
+  const j = (i + 1) % 3, k = (i + 2) % 3;
+  return w.subtract(`cross-${i}`, w.multiply(`left-product-${i}`, a[j], b[k]), w.multiply(`right-product-${i}`, a[k], b[j]));
+});
+const print20 = (s: Step): string => {
+  const op = ({ add: "+", subtract: "−", multiply: "×", divide: "÷" } as Record<string, string>)[s.op];
+  return op ? `Work out ${s.inputs.map(String).join(` ${op} `)} = ${F(Number(s.value))}.` : `The working gives ${s.value}.`;
+};
 /** A fraction as printed, with a true minus sign. */
 const F = (x: number) => neg(fmt(x));
 const inBox = (p: number[], d: [number, number][]) => p.length === d.length && p.every((v, i) => Number.isInteger(v) && v >= d[i][0] && v <= d[i][1]);
@@ -945,9 +961,11 @@ export const B20: Def[] = [
     reject: gate(D_RV, K_RV, "Four consecutive values with probabilities in small whole-number proportions (in lowest terms: weights 2, 2, 2, 2 are the same table as 1, 1, 1, 1)."),
     prompt: () => `The probability distribution of a random variable X is given in the table. Find the mean E(X).`,
     solve: (p) => {
-      const { xs, w, T } = rvData(p);
-      const s = xs.reduce((a, x, i) => a + x * w[i], 0);
-      return { steps: [st("products", "multiply", RV, [xs.map((x, i) => `${neg(x)} × ${F(w[i] / T)}`).join(" + ")], s / T)], answer: s / T };
+      const w = stepModel(RV), { xs, w: counts, T } = rvData(p);
+      const products = xs.map((x, i) => w.multiply(`weighted-${i}`, x, counts[i]));
+      const numerator = sum20(w, "sum", products);
+      w.divide("mean", numerator, T);
+      return { steps: w.steps, answer: n20(numerator) / T };
     },
     // independent: list T equally likely outcomes (each value repeated in proportion) and average them
     validate: (p, v) => {
@@ -967,11 +985,8 @@ export const B20: Def[] = [
       ];
     },
     variants: (p) => [[p[0] + 1, ...p.slice(1)]].filter((q) => inBox(q, D_RV)),
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "products": ["The mean of a random variable is a weighted average: each value counts in proportion to its probability. So multiply each value by its probability and add."],
-      }),
-    explain: (s) => `E(X) = Σ x P(x) = ${s.inputs.join("")} = ${F(Number(s.value))}`,
+    stepWhy: (s) => s.id === "result" ? ["Divide the weighted sum by the total weight to read the mean."] : [s.id.startsWith("weighted") ? "Multiply the outcome by its probability numerator." : s.id.startsWith("sum") ? "Add the weighted outcomes, using the common probability denominator." : s.id.startsWith("mean") ? "Divide by the common probability denominator to find the mean." : "Carry out the indicated calculation."],
+    explain: (s) => print20(s),
     domain: D_RV,
     keep: K_RV,
     cap: 400,
@@ -1060,17 +1075,15 @@ export const B20: Def[] = [
     parse: none,
     reject: gate(D_TOT, () => true, "A die chooses one of two bags of up to 12 balls."),
     prompt: ([k, r1, b1, r2, b2]) => `A die is thrown. If it shows ${dieFaces(k)}, a ball is drawn from Bag I, which has ${r1} red and ${b1} black balls; otherwise a ball is drawn from Bag II, which has ${r2} red and ${b2} black balls. Find the probability that the ball drawn is red.`,
-    solve: ([k, r1, b1, r2, b2]) => {
-      const p1 = k / 6;
-      const ans = p1 * (r1 / (r1 + b1)) + (1 - p1) * (r2 / (r2 + b2));
-      return {
-        steps: [
-          st("bag1", "multiply", COND, [F(p1), F(r1 / (r1 + b1))], p1 * (r1 / (r1 + b1))),
-          st("bag2", "multiply", COND, [F(1 - p1), F(r2 / (r2 + b2))], (1 - p1) * (r2 / (r2 + b2))),
-          st("total", "add", TOT, [], ans),
-        ],
-        answer: ans,
-      };
+    solve: ([k,r1,b1,r2,b2]) => {
+      const w=stepModel(TOT), a=w.add("bag1-size",r1,b1), b=w.add("bag2-size",r2,b2);
+      const other=w.subtract("other-faces",6,k);
+      const left=w.multiply("bag1",w.multiply("first-favourable",k,r1),b);
+      const right=w.multiply("bag2",w.multiply("second-favourable",other,r2),a);
+      const total=w.add("total",left,right);
+      w.divide("probability",total,w.multiply("sample-size",w.multiply("pair-size",a,b),6));
+      const p1=k/6;
+      return {steps:w.steps,answer:p1*(r1/(r1+b1))+(1-p1)*(r2/(r2+b2))};
     },
     // independent: count equally likely (die face, ball slot) outcomes with L = lcm of the bag sizes slots per bag
     validate: ([k, r1, b1, r2, b2], v) => {
@@ -1090,13 +1103,8 @@ export const B20: Def[] = [
       { id: "one-case-only", kind: "procedural", competency: TOT, says: "Only the Bag I case was counted; a red ball can also come from Bag II, so add both cases.", predict: (k / 6) * (r1 / (r1 + b1)) },
     ],
     variants: ([k, ...r]) => [[k === 3 ? 2 : 3, ...r]],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "bag1": ["A red ball through Bag I needs Bag I to be chosen and then a red ball from it, so multiply the two probabilities."],
-        "bag2": ["The same for the path through Bag II."],
-        "total": ["The ball comes from exactly one bag, so the two paths cannot both happen. Add them for the total probability."],
-      }),
-    explain: (s) => (s.id === "total" ? `Add the two cases: P(red) = ${F(Number(s.value))}` : `P(${s.id === "bag1" ? "Bag I" : "Bag II"}) × P(red | ${s.id === "bag1" ? "Bag I" : "Bag II"}) = ${s.inputs[0]} × ${s.inputs[1]} = ${F(Number(s.value))}`),
+    stepWhy: (s) => ["Count equally likely outcomes by pairing a die face with a candidate ball from each bag. Add the favourable counts for the two bag choices and divide by all outcomes."],
+    explain: (s) => s.id === "result" ? `The exact result is ${s.value}.` : print20(s),
     domain: D_TOT,
     cap: 400,
     difficulty: ([k]) => (k === 3 ? 1 : k === 2 || k === 4 ? 2 : 3),
@@ -1513,9 +1521,16 @@ export const B20: Def[] = [
     reject: gate(D_MD6, K_MD6, "Six whole numbers from 1 to 40, at least four different."),
     prompt: (p) => `Find the mean deviation about the mean of the data ${p.join(", ")}.`,
     solve: (p) => {
-      const S = p.reduce((a, b) => a + b, 0);
-      const md = p.reduce((a, x) => a + Math.abs(6 * x - S), 0) / 36;
-      return { steps: [st("mean", "divide", MEAN, [S, 6], S / 6), st("deviations", "subtract", MD, [p.map((x) => F(Math.abs(x - S / 6))).join(", ")], md * 6), st("md", "divide", MD, [md * 6, 6], md)], answer: md };
+      const w = stepModel(MD), total = sum20(w,"value-sum",p);
+      w.divide("mean",total,6);
+      const gaps = p.map((x,i) => {
+        const scaled = w.multiply(`scale-${i}`,6,x);
+        return n20(total) <= scaled.value ? w.subtract(`gap-${i}`,scaled,total) : w.subtract(`gap-${i}`,total,scaled);
+      });
+      const numerator = sum20(w,"deviation-sum",gaps);
+      const den = w.multiply("deviation-denominator",6,6);
+      w.divide("md",numerator,den);
+      return {steps:w.steps,answer:n20(numerator)/den.value};
     },
     // independent: twice the sum of the deviations above the mean, divided by n (they balance those below)
     validate: (p, v) => {
@@ -1535,13 +1550,8 @@ export const B20: Def[] = [
       ];
     },
     variants: (p) => [p.map((x) => x + 2)].filter((q) => inBox(q, D_MD6)),
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "mean": ["Mean deviation about the mean measures the average distance from the mean, so find the mean first."],
-        "deviations": ["Distances are never negative, so take |x − x̄| for each value and add them."],
-        "md": ["Divide the total distance by the number of values to get the average distance."],
-      }),
-    explain: (s) => (s.id === "mean" ? `x̄ = ${s.inputs[0]}/6 = ${F(Number(s.value))}` : s.id === "deviations" ? `The distances |x − x̄| are ${s.inputs[0]}; they add up to ${F(Number(s.value))}` : `M.D. = ${F(Number(s.inputs[0]))}/6 = ${F(Number(s.value))}`),
+    stepWhy: (s) => ["Keep the mean as sum over six. Work in sixths for the distances, then divide their sum by six again to average."],
+    explain: (s) => s.id === "result" ? `The exact result is ${s.value}.` : print20(s),
     domain: D_MD6,
     keep: K_MD6,
     cap: 400,
@@ -1566,9 +1576,12 @@ export const B20: Def[] = [
     reject: gate(D_MD7, K_MD7, "Seven different whole numbers from 1 to 50, not listed in order."),
     prompt: (p) => `Find the mean deviation about the median of the data ${p.join(", ")}.`,
     solve: (p) => {
-      const M = median7(p);
-      const s = p.reduce((a, x) => a + Math.abs(x - M), 0);
-      return { steps: [st("order", "sort", MD, [[...p].sort((a, b) => a - b).join(", ")], M), st("distances", "subtract", MD, [M], s), st("md", "divide", MD, [s, 7], s / 7)], answer: s / 7 };
+      const w = stepModel(MD), order = [...p].sort((a,b) => a-b), M = order[3];
+      w.named("order", "read median", [order.join(", ")], M);
+      const gaps = p.map((x,i) => w.subtract(`distance-${i}`, Math.max(x,M), Math.min(x,M)));
+      const total = sum20(w,"distance-sum",gaps);
+      w.divide("md",total,7);
+      return { steps:w.steps, answer:n20(total)/7 };
     },
     // independent: (sum of the three largest − sum of the three smallest) / 7
     validate: (p, v) => {
@@ -1583,13 +1596,8 @@ export const B20: Def[] = [
       ];
     },
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "order": ["The median is the middle value, so put the data in order first."],
-        "distances": ["Find how far each value is from the median, ignoring signs, and add."],
-        "md": ["Divide by the number of values to get the average distance."],
-      }),
-    explain: (s) => (s.id === "order" ? `In order: ${s.inputs[0]}; the median is ${s.value}` : s.id === "distances" ? `The distances |x − ${s.inputs[0]}| add up to ${s.value}` : `M.D. = ${s.inputs[0]}/7 = ${F(Number(s.value))}`),
+    stepWhy: (s) => ["Take the middle of the seven sorted values. Use the larger minus the smaller for each distance, then divide their sum by seven."],
+    explain: (s) => s.id === "result" ? `The exact result is ${s.value}.` : print20(s),
     domain: D_MD7,
     keep: K_MD7,
     cap: 400,
@@ -1979,9 +1987,15 @@ export const B20: Def[] = [
     choices: (p) => perOrder(p).map((kind) => perText(kind, p[1])),
     prompt: (p) => `What is the period of ${perExpr(p)}?`,
     solve: (p) => {
+      const w = stepModel(TF);
       const [f, k] = p;
       const kind = f === 2 || f === 5 ? 1 : 0;
-      return { steps: [st("base", "recall", TF, [FN[f]], f === 2 || f === 5 ? "π" : "2π"), st("divide", "divide", TF, [k], perText(kind, k))], answer: perOrder(p).indexOf(kind) };
+      const n = kind ? 1 : 2;
+      w.named("base", "recall", [FN[f]], kind ? "π" : "2π");
+      const g = gcd(n, k) || 1;
+      if (g > 1) w.divide("period-denominator", k, g);
+      w.named("result", "write exact period", [n, k], perText(kind, k));
+      return { steps: w.steps, answer: perOrder(p).indexOf(kind) };
     },
     // independent: test numerically that y(x + T) = y(x) for T but not for T/2 … T/6
     validate: (p, v) => {
@@ -2007,12 +2021,8 @@ export const B20: Def[] = [
       ];
     },
     variants: ([f, k, a, c]) => [[f, k === 6 ? 2 : k + 1, a, c]],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "base": ["Start from the period of the basic function."],
-        "divide": ["Multiplying x by k makes the graph run through its cycle k times as fast, so the period is divided by k."],
-      }),
-    explain: (s) => (s.id === "base" ? `${s.inputs[0]} x repeats every ${s.value}` : `Multiplying x by ${s.inputs[0]} divides the period by ${s.inputs[0]}: ${s.value}`),
+    stepWhy: (s) => s.id === "result" ? ["Divide the basic period by the magnitude of the argument multiplier."] : [s.id.startsWith("base") ? "Tangent and cotangent repeat after π; the other four basic functions repeat after 2π." : s.id.startsWith("period") ? "Reduce the coefficient of π by cancelling the common factor." : "Carry out the indicated calculation."],
+    explain: (s) => s.id === "base" ? `The unscaled period is ${s.value}.` : s.id === "result" ? `After scaling the angle, the period is ${s.value}.` : print20(s),
     domain: D_PER,
     cap: 300,
     difficulty: ([f, , a, c]) => (f <= 1 && a === 1 && c === 0 ? 1 : f <= 2 ? 2 : 3),
@@ -2037,8 +2047,13 @@ export const B20: Def[] = [
     reject: gate(D_RAD, ([m]) => m !== 0, "A non-zero multiple of 5° between −720° and 720°."),
     prompt: ([m]) => `Convert ${neg(5 * m)}° into radians. Write the answer in terms of π (you may type pi).`,
     solve: ([m]) => {
-      const ans = piStr(5 * m, 180);
-      return { steps: [st("multiply", "multiply", RAD, [5 * m, "π/180"], ans)], answer: ans };
+      const w = stepModel(RAD), degrees = 5 * m;
+      const g = gcd(Math.abs(degrees), 180) || 1;
+      const top = g === 1 ? degrees : w.divide("simplify-numerator", degrees, g).value;
+      const bottom = g === 1 ? 180 : w.divide("simplify-denominator", 180, g).value;
+      const ans = piStr(top, bottom);
+      w.named("result", "write radian angle", [top, bottom], ans);
+      return { steps: w.steps, answer: ans };
     },
     // independent: the inverse conversion (radians back to degrees) must give the angle
     validate: ([m], v) => {
@@ -2052,11 +2067,8 @@ export const B20: Def[] = [
     ],
     distractors: ([m]) => [piStr(5 * m, 90), piStr(-5 * m, 180)],
     variants: ([m]) => [[-m]],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "multiply": ["A full turn is 360° or 2π radians, so 180° = π radians. Multiplying by π/180 converts degrees into radians."],
-      }),
-    explain: (s) => `${neg(Number(s.inputs[0]))}° × π/180 = ${s.value}`,
+    stepWhy: (s) => s.id === "result" ? ["Multiply the given degrees by π over 180 to convert to radians, then write the reduced fraction of π."] : [s.id.startsWith("simplify") ? "Divide this part of the fraction by the common factor." : "Carry out the indicated calculation."],
+    explain: (s) => s.id === "result" ? `The exact result is ${s.value}.` : print20(s),
     domain: D_RAD,
     keep: ([m]) => m !== 0,
     difficulty: ([m]) => lv(Math.abs(5 * m), 180, 360),
@@ -2079,7 +2091,12 @@ export const B20: Def[] = [
     parse: none,
     reject: gate(D_DEG, K_DEG, "kπ/d radians with d from 1 to 12 (not 7 or 11)."),
     prompt: ([k, d]) => `Convert ${piStr(k, d)} radians into degrees.`,
-    solve: ([k, d]) => ({ steps: [st("multiply", "multiply", RAD, [piStr(k, d), "180°/π"], (180 * k) / d)], answer: (180 * k) / d }),
+    solve: ([k, d]) => {
+      const w = stepModel(RAD);
+      const top = w.multiply("degree-numerator", 180, k);
+      w.divide("multiply", top, d);
+      return { steps: w.steps, answer: top.value / d };
+    },
     // independent: inverse — the answer times π/180 must equal kπ/d (cross-multiplied)
     validate: ([k, d], v) => typeof v === "number" && near(v * d, 180 * k, 1e-9),
     bugs: ([k, d]) => [
@@ -2088,11 +2105,8 @@ export const B20: Def[] = [
     ],
     distractors: ([k, d]) => [(90 * k) / d, (180 * d) / k, -(180 * k) / d],
     variants: ([k, d]) => [[-k, d]],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "multiply": ["π radians is 180°, so replacing π by 180° converts radians into degrees."],
-      }),
-    explain: (s) => `Replace π by 180°: ${s.inputs[0]} = ${F(Number(s.value))}°`,
+    stepWhy: (s) => s.id === "result" ? ["A half-turn is 180 degrees, so π radians cancels."] : [s.id.startsWith("degree-numerator") ? "Multiply the numerator of the π fraction by 180 degrees." : s.id.startsWith("multiply") ? "Divide by the original fraction denominator." : "Carry out the indicated calculation."],
+    explain: (s) => print20(s),
     domain: D_DEG,
     keep: K_DEG,
     cap: 300,
@@ -2349,9 +2363,16 @@ export const B20: Def[] = [
     reject: gate(D_INV, K_INV, "Principal values of sin⁻¹ … cosec⁻¹ at standard arguments, alone or as a sum or difference of two."),
     prompt: (p) => `Find the value of ${invExpr(p)} using principal values. Write the answer in terms of π (you may type pi).`,
     solve: (p) => {
+      const w = stepModel(INV);
       const ts = invTerms(p);
-      const K = ts.reduce((s, t) => s + t.sg * t.a.k, 0);
-      return { steps: [...ts.map((t, i) => st(`term${i}`, "evaluate", INV, [INVT[t.f].n, t.a.t], piStr(t.a.k, 12))), st("total", "add", INV, [], piStr(K, 12))], answer: piStr(K, 12) };
+      const terms = ts.map((t, i) => {
+        w.named(`term${i}`, "lookup principal inverse angle", [INVT[t.f].n, t.a.t], t.a.k);
+        return t.sg === 1 ? t.a.k : w.subtract(`negative-${i}`, 0, t.a.k);
+      });
+      const K = sum20(w, "total", terms);
+      const ans = piStr(n20(K), 12);
+      w.named("result", "write angle", [K], ans);
+      return { steps: w.steps, answer: ans };
     },
     // independent: Math.asin / Math.acos / Math.atan of the arguments, added numerically
     validate: (p, v) => {
@@ -2374,15 +2395,8 @@ export const B20: Def[] = [
       return [piStr(K + 6, 12), piStr(K - 6, 12), piStr(12 - K, 12), piStr(-K, 12)];
     },
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "term0": ["Each inverse trig value means the principal value, the one angle in the function's fixed range."],
-        "term1": ["Find this principal value in the same way."],
-        "term2": ["Find this principal value in the same way."],
-        "term3": ["Find this principal value in the same way."],
-        "total": ["With each term as a single angle, add them."],
-      }),
-    explain: (s) => (s.id === "total" ? `Add the principal values: ${s.value}` : `${s.inputs[0]}(${s.inputs[1]}) = ${s.value}`),
+    stepWhy: (s) => s.id === "result" ? ["Express the combined angle as a reduced multiple of π."] : [s.id.startsWith("term") ? "Read the principal inverse angle and express it as a signed count of twelfths of π." : s.id.startsWith("negative") ? "Subtract this term by taking its negative." : s.id.startsWith("total") ? "Add the signed terms in the common angle unit." : "Carry out the indicated calculation."],
+    explain: (s) => s.id.startsWith("term") ? `The principal angle is ${s.value} twelfths of π.` : s.id === "result" ? `Write the angle as ${s.value}.` : print20(s),
     domain: D_INV,
     keep: K_INV,
     difficulty: (p) => (p[4] !== 0 ? 3 : INVT[p[0]].args[p[1]].v < 0 ? 2 : 1),
@@ -2459,11 +2473,12 @@ export const B20: Def[] = [
       return `If a = ${vt(x.slice(0, 3))} and b = ${vt(x.slice(3, 6))}, find ${p === 1 ? "" : p === -1 ? "−" : neg(p)}a ${q < 0 ? "−" : "+"} ${Math.abs(q) === 1 ? "" : Math.abs(q)}b. Write it as components (x, y, z).`;
     },
     solve: (x) => {
-      const a = x.slice(0, 3);
-      const b = x.slice(3, 6);
+      const w = stepModel(VA), a = x.slice(0, 3), b = x.slice(3, 6);
       const [p, q] = x.slice(6);
-      const r = a.map((v, i) => p * v + q * b[i]);
-      return { steps: [st("scale", "multiply", VA, [p, q], tupS(a.map((v) => p * v))), st("add", "add", VA, [tupS(b.map((v) => q * v))], tupS(r))], answer: tupS(r) };
+      const r = a.map((v, i) => w.add(`component-${i}`, w.multiply(`scale-a-${i}`, p, v), w.multiply(`scale-b-${i}`, q, b[i])));
+      const ans = tupS(r.map(n20));
+      w.named("result", "assemble vector", r, ans);
+      return { steps: w.steps, answer: ans };
     },
     // independent: repeated addition of a and b, one copy at a time
     validate: (x, v) => {
@@ -2492,12 +2507,8 @@ export const B20: Def[] = [
       return [tupS(a.map((v, i) => p * v - q * b[i])), tupS(a.map((v, i) => q * v + p * b[i]))];
     },
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "scale": ["Multiplying a vector by a number multiplies every component by it."],
-        "add": ["Vectors are added component by component: x with x, y with y, z with z."],
-      }),
-    explain: (s) => (s.id === "scale" ? `${s.inputs[0]}a = ${s.value}` : `Add ${s.inputs[0]} component by component: ${s.value}`),
+    stepWhy: (s) => s.id === "result" ? ["Write the three components of the linear combination in order."] : [s.id.startsWith("scale-a") ? "Multiply this component of the first vector by its scalar." : s.id.startsWith("scale-b") ? "Multiply this component of the second vector by its scalar." : s.id.startsWith("component") ? "Add the two scaled values to find this component." : "Carry out the indicated calculation."],
+    explain: (s) => s.id === "result" ? `The exact result is ${s.value}.` : print20(s),
     domain: D_LIN,
     keep: K_LIN,
     cap: 300,
@@ -2648,10 +2659,11 @@ export const B20: Def[] = [
       return `A and B are the points ${pt(A)} and ${pt(B)}. Find the direction cosines of the vector AB. Write them as (l, m, n); square roots may stay in the answer.`;
     },
     solve: (x) => {
-      const d = x.slice(0, 3);
-      const N = len2(d);
-      const ans = tupS(d.map((c) => overRoot(c, N)));
-      return { steps: [st("ratios", "subtract", "MATH.coordinate.space-coordinates", [], tupS(d)), st("length", "root", VA, [N], rootS(N)), st("divide", "divide", DC, [rootS(N)], ans)], answer: ans };
+      const w = stepModel(DC), d = x.slice(0, 3);
+      const N = dot20(w, "length", d, d);
+      const ans = tupS(d.map(c => overRoot(c, n20(N))));
+      w.named("result", "normalise vector", [...d, N], ans);
+      return { steps: w.steps, answer: ans };
     },
     // independent: l² + m² + n² = 1, and (l, m, n) points the same way as B − A (zero cross product, positive dot)
     validate: (x, v) => {
@@ -2672,13 +2684,8 @@ export const B20: Def[] = [
     },
     distractors: (x) => [tupS(x.slice(0, 3).map((c) => c / len2(x.slice(0, 3))))],
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "ratios": ["The direction of AB is the vector B − A; its components are the direction ratios."],
-        "length": ["Direction cosines describe a unit vector, so we need the length."],
-        "divide": ["Dividing each component by the length gives a unit vector, whose components are the cosines of the angles with the axes."],
-      }),
-    explain: (s) => (s.id === "ratios" ? `Direction ratios: B − A = ${s.value}` : s.id === "length" ? `|AB| = √${s.inputs[0]} = ${s.value}` : `Divide each by ${s.inputs[0]}: ${s.value}`),
+    stepWhy: (s) => s.id === "result" ? ["The numbers in the line equation already give the direction ratios. Divide each by the positive length to get the direction cosines."] : [s.id.startsWith("left-product") ? "Multiply the components in this cyclic cross-product term." : s.id.startsWith("right-product") ? "Multiply the components in the other term of this cross-product component." : s.id.startsWith("cross-") ? "Subtract the two products in their stated order." : s.id.startsWith("arm-") ? "Subtract the reference point from the point at which the force acts." : s.id.startsWith("side-") ? "Subtract the starting vertex from the endpoint of this side." : s.id.startsWith("length") ? "Square and sum the corresponding components to find the squared length." : s.id.startsWith("dot") ? "Multiply corresponding components and add the products." : s.id.startsWith("norm") ? "Square and add the components to obtain the squared length." : "Carry out the indicated calculation."],
+    explain: (s) => s.id === "result" ? `The exact result is ${s.value}.` : print20(s),
     domain: D_DC,
     keep: K_DC,
     cap: 300,
@@ -2708,10 +2715,13 @@ export const B20: Def[] = [
     reject: gate(D_VV, K_ANG, "Two non-parallel vectors with components from −4 to 4."),
     prompt: (x) => `Find cos θ, where θ is the angle between the vectors a = ${vt(x.slice(0, 3))} and b = ${vt(x.slice(3))}. Give the exact value.`,
     solve: (x) => {
-      const a = x.slice(0, 3);
-      const b = x.slice(3);
-      const ans = overRoot(dot(a, b), len2(a) * len2(b));
-      return { steps: [st("dot", "multiply", VP, [], dot(a, b)), st("lengths", "root", VA, [len2(a), len2(b)], `${rootS(len2(a))}, ${rootS(len2(b))}`), st("cos", "divide", VP, [dot(a, b)], ans)], answer: ans };
+      const w = stepModel(VP), a = x.slice(0, 3), b = x.slice(3);
+      const inner = dot20(w, "dot", a, b);
+      const lenA = dot20(w, "length-a", a, a), lenB = dot20(w, "length-b", b, b);
+      const N = w.multiply("norm-product", lenA, lenB);
+      const ans = overRoot(n20(inner), N.value);
+      w.named("result", "write exact cosine", [inner, N], ans);
+      return { steps: w.steps, answer: ans };
     },
     // independent: the cosine rule in the triangle with sides |a|, |b|, |a − b|
     validate: (x, v) => {
@@ -2741,13 +2751,8 @@ export const B20: Def[] = [
       return [overRoot(-d === 0 ? 1 : -d, len2(a) * len2(b)), overRoot(e, len2(a) + len2(b)), overRoot(d, len2(b)), overRoot(e, (len2(a) * len2(b)) ** 2), overRoot(e, (len2(a) + len2(b)) ** 2)];
     },
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "dot": ["The dot product of two vectors equals |a||b| cos θ, so it carries the angle."],
-        "lengths": ["To get cos θ out, we need both lengths."],
-        "cos": ["Divide the dot product by the product of the lengths."],
-      }),
-    explain: (s) => (s.id === "dot" ? `a · b = ${s.value}` : s.id === "lengths" ? `|a| = ${String(s.value).split(", ")[0]}, |b| = ${String(s.value).split(", ")[1]}` : `cos θ = ${s.inputs[0]}/(|a||b|) = ${s.value}`),
+    stepWhy: (s) => s.id === "result" ? ["The cosine is the dot product divided by the product of the two lengths."] : [s.id.startsWith("left-product") ? "Multiply the components in this cyclic cross-product term." : s.id.startsWith("right-product") ? "Multiply the components in the other term of this cross-product component." : s.id.startsWith("cross-") ? "Subtract the two products in their stated order." : s.id.startsWith("arm-") ? "Subtract the reference point from the point at which the force acts." : s.id.startsWith("side-") ? "Subtract the starting vertex from the endpoint of this side." : s.id.startsWith("length") ? "Square and sum the corresponding components to find the squared length." : s.id.startsWith("dot") ? "Multiply corresponding components and add the products." : s.id.startsWith("norm") ? "Square and add the components to obtain the squared length." : "Carry out the indicated calculation."],
+    explain: (s) => s.id === "result" ? `The exact result is ${s.value}.` : print20(s),
     domain: D_VV,
     keep: K_ANG,
     cap: 400,
@@ -2771,10 +2776,11 @@ export const B20: Def[] = [
     reject: gate(D_VV, (x) => K_ANG(x) && dot(x.slice(0, 3), x.slice(3)) !== 0, "Two non-parallel, non-perpendicular vectors with components from −4 to 4."),
     prompt: (x) => `Find the projection of the vector a = ${vt(x.slice(0, 3))} on the vector b = ${vt(x.slice(3))}. Give the exact value.`,
     solve: (x) => {
-      const a = x.slice(0, 3);
-      const b = x.slice(3);
-      const ans = overRoot(dot(a, b), len2(b));
-      return { steps: [st("dot", "multiply", VP, [], dot(a, b)), st("length", "root", VA, [len2(b)], rootS(len2(b))), st("divide", "divide", VP, [dot(a, b), rootS(len2(b))], ans)], answer: ans };
+      const w = stepModel(VP), a = x.slice(0, 3), b = x.slice(3);
+      const inner = dot20(w, "dot", a, b), N = dot20(w, "length", b, b);
+      const ans = overRoot(n20(inner), n20(N));
+      w.named("result", "write exact projection", [inner, N], ans);
+      return { steps: w.steps, answer: ans };
     },
     // independent: |a| cos θ with cos θ from the cosine rule in the triangle a, b, a − b
     validate: (x, v) => {
@@ -2798,13 +2804,8 @@ export const B20: Def[] = [
     },
     distractors: (x) => [overRoot(-dot(x.slice(0, 3), x.slice(3)), len2(x.slice(3)))],
     variants: (x) => [[...x.slice(3), ...x.slice(0, 3)]],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "dot": ["The projection of a on b is |a| cos θ, and a · b = |a||b| cos θ. So the dot product is the starting point."],
-        "length": ["We need |b| to divide by."],
-        "divide": ["Dividing a · b by |b| leaves |a| cos θ, the projection."],
-      }),
-    explain: (s) => (s.id === "dot" ? `a · b = ${s.value}` : s.id === "length" ? `|b| = ${s.value}` : `Projection = a · b/|b| = ${s.inputs[0]}/${s.inputs[1]} = ${s.value}`),
+    stepWhy: (s) => s.id === "result" ? ["Divide the signed dot product by the positive length of the vector being projected onto."] : [s.id.startsWith("left-product") ? "Multiply the components in this cyclic cross-product term." : s.id.startsWith("right-product") ? "Multiply the components in the other term of this cross-product component." : s.id.startsWith("cross-") ? "Subtract the two products in their stated order." : s.id.startsWith("arm-") ? "Subtract the reference point from the point at which the force acts." : s.id.startsWith("side-") ? "Subtract the starting vertex from the endpoint of this side." : s.id.startsWith("length") ? "Square and sum the corresponding components to find the squared length." : s.id.startsWith("dot") ? "Multiply corresponding components and add the products." : s.id.startsWith("norm") ? "Square and add the components to obtain the squared length." : "Carry out the indicated calculation."],
+    explain: (s) => s.id === "result" ? `The exact result is ${s.value}.` : print20(s),
     domain: D_VV,
     keep: (x) => K_ANG(x) && dot(x.slice(0, 3), x.slice(3)) !== 0,
     cap: 400,
@@ -2889,12 +2890,13 @@ export const B20: Def[] = [
       return `Find the area of the triangle with vertices A${pt(A)}, B${pt(B)} and C${pt(C)}. Give the exact value.`;
     },
     solve: (x) => {
-      const { AB, AC } = triV(x);
-      const c = cross(AB, AC);
-      const N = len2(c);
-      const [k, m] = sqf(N);
+      const w = stepModel(VP), { A, B, C } = triV(x);
+      const ab = diff20(w, "side-ab", B, A), ac = diff20(w, "side-ac", C, A);
+      const c = cross20(w, ab, ac), N = dot20(w, "length", c, c);
+      const [k, m] = sqf(n20(N));
       const ans = surdQ(k, 2, m);
-      return { steps: [st("sides", "subtract", VA, [tupS(AB)], tupS(AC)), st("cross", "evaluate", VP, [], tupS(c)), st("area", "root", VP, [N], ans)], answer: ans };
+      w.named("result", "write exact area", [N], ans);
+      return { steps: w.steps, answer: ans };
     },
     // independent: Heron's formula from the three side lengths
     validate: (x, v) => {
@@ -2919,13 +2921,8 @@ export const B20: Def[] = [
       return [overRoot(Math.abs(dot(AB, AC)) || 1, 4), rootS(len2(cross(AB, AC)) * 4)];
     },
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "sides": ["Two sides from the same corner describe the triangle, so find the vectors AB and AC."],
-        "cross": ["The length of AB × AC is the area of the parallelogram on those sides."],
-        "area": ["The triangle is half of that parallelogram."],
-      }),
-    explain: (s) => (s.id === "sides" ? `AB = ${s.inputs[0]}, AC = ${s.value}` : s.id === "cross" ? `AB × AC = ${s.value}` : `Area = ½|AB × AC| = ½√${s.inputs[0]} = ${s.value}`),
+    stepWhy: (s) => s.id === "result" ? ["The cross product magnitude is the parallelogram area. Halve it for the triangle."] : [s.id.startsWith("left-product") ? "Multiply the components in this cyclic cross-product term." : s.id.startsWith("right-product") ? "Multiply the components in the other term of this cross-product component." : s.id.startsWith("cross-") ? "Subtract the two products in their stated order." : s.id.startsWith("arm-") ? "Subtract the reference point from the point at which the force acts." : s.id.startsWith("side-") ? "Subtract the starting vertex from the endpoint of this side." : s.id.startsWith("length") ? "Square and sum the corresponding components to find the squared length." : s.id.startsWith("dot") ? "Multiply corresponding components and add the products." : s.id.startsWith("norm") ? "Square and add the components to obtain the squared length." : "Carry out the indicated calculation."],
+    explain: (s) => s.id === "result" ? `The exact result is ${s.value}.` : print20(s),
     domain: D_TRI,
     keep: K_TRI,
     cap: 300,
@@ -3068,11 +3065,12 @@ export const B20: Def[] = [
       return `Find a × (b × c) for a = ${vt(a)}, b = ${vt(b)} and c = ${vt(c)}. Write it as components (x, y, z).`;
     },
     solve: (x) => {
-      const [a, b, c] = abc(x);
-      const ac = dot(a, c);
-      const ab = dot(a, b);
-      const r = b.map((t, i) => ac * t - ab * c[i]);
-      return { steps: [st("dots", "multiply", VP, [ac], ab), st("combine", "combine", TP, [ac, ab], tupS(r))], answer: tupS(r) };
+      const w = stepModel(TP), [a, b, c] = abc(x);
+      const ac = dot20(w, "dot-ac", a, c), ab = dot20(w, "dot-ab", a, b);
+      const r = b.map((v, i) => w.subtract(`component-${i}`, w.multiply(`scale-b-${i}`, ac, v), w.multiply(`scale-c-${i}`, ab, c[i])));
+      const ans = tupS(r.map(n20));
+      w.named("result", "assemble vector", r, ans);
+      return { steps: w.steps, answer: ans };
     },
     // independent: two cross products, b × c first, then a × (that)
     validate: (x, v) => {
@@ -3095,12 +3093,8 @@ export const B20: Def[] = [
       return [tupS(cross(b, c)), tupS(cross(a, b))];
     },
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "dots": ["The vector triple product follows a × (b × c) = (a · c)b − (a · b)c, so only two dot products are needed."],
-        "combine": ["Put the dot products into the identity and combine the vectors component by component."],
-      }),
-    explain: (s) => (s.id === "dots" ? `a · c = ${s.inputs[0]}, a · b = ${s.value}` : `(a · c)b − (a · b)c = ${s.inputs[0]}b − (${s.inputs[1]})c = ${s.value}`),
+    stepWhy: (s) => s.id === "result" ? ["The vector triple-product identity gives b times a dot c, minus c times a dot b."] : [s.id.startsWith("left-product") ? "Multiply the components in this cyclic cross-product term." : s.id.startsWith("right-product") ? "Multiply the components in the other term of this cross-product component." : s.id.startsWith("cross-") ? "Subtract the two products in their stated order." : s.id.startsWith("arm-") ? "Subtract the reference point from the point at which the force acts." : s.id.startsWith("side-") ? "Subtract the starting vertex from the endpoint of this side." : s.id.startsWith("length") ? "Square and sum the corresponding components to find the squared length." : s.id.startsWith("dot") ? "Multiply corresponding components and add the products." : s.id.startsWith("norm") ? "Square and add the components to obtain the squared length." : s.id.startsWith("scale") ? "Scale this component by its vector’s dot-product factor." : s.id.startsWith("component") ? "Subtract the two scaled components." : "Carry out the indicated calculation."],
+    explain: (s) => s.id === "result" ? `The exact result is ${s.value}.` : print20(s),
     domain: D_V3,
     keep: K_VTP,
     cap: 300,
@@ -3373,8 +3367,26 @@ export const B20: Def[] = [
     prompt: ([kind]) => (kind === 2 ? "Find the mean deviation about the mean for the grouped frequency distribution in the table (use the mid-points of the classes)." : `Find the mean deviation about the ${kind === 0 ? "mean" : "median"} for the frequency distribution in the table (x is the value, f its frequency).`),
     figure: (p) => mdfTable(p),
     solve: (p) => {
-      const d = mdfData(p);
-      return { steps: [st("centre", p[0] === 1 ? "read" : "divide", p[0] === 1 ? MD : MEAN, [d.N], F(d.c)), st("deviations", "multiply", MD, [], F(d.S)), st("md", "divide", MD, [d.S, d.N], d.S / d.N)], answer: d.S / d.N };
+      const w = stepModel(MD), d = mdfData(p);
+      const xs: Operand[] = p[0] !== 2 ? d.xs : d.lows.map((lo,i) => w.divide(`midpoint-${i}`,w.add(`ends-${i}`,lo,lo+d.h),2));
+      const N = sum20(w,"frequency-sum",d.fs);
+      let numerator: Operand, den: Operand;
+      if (p[0] === 1) {
+        w.named("centre", "read weighted median", [], d.c);
+        numerator = d.c; den = 1;
+      } else {
+        numerator = sum20(w,"weighted-sum",xs.map((x,i) => w.multiply(`weighted-${i}`,x,d.fs[i])));
+        den = N;
+        w.divide("centre",numerator,den);
+      }
+      const distances = xs.map((x,i) => {
+        const scaled = den === 1 ? x : w.multiply(`common-unit-${i}`,x,den);
+        const gap = n20(scaled) >= n20(numerator) ? w.subtract(`gap-${i}`,scaled,numerator) : w.subtract(`gap-${i}`,numerator,scaled);
+        return w.multiply(`weighted-gap-${i}`,gap,d.fs[i]);
+      });
+      const total = sum20(w,"weighted-gap-sum",distances);
+      w.divide("md",total,den === 1 ? N : w.multiply("mean-denominator",den,N));
+      return {steps:w.steps,answer:d.S/d.N};
     },
     // independent: write every observation out; the mean deviation about the centre found from the list (the median by
     // sorting, the mean by adding)
@@ -3404,13 +3416,8 @@ export const B20: Def[] = [
       ].filter((b) => b.predict !== null);
     },
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "centre": ["Mean deviation is measured from a centre, the mean or the median, so find it first using the frequencies."],
-        "deviations": ["Each value's distance from the centre counts once for every time the value occurs, so multiply by the frequency and add."],
-        "md": ["Divide by the total frequency to get the average distance."],
-      }),
-    explain: (s) => (s.id === "centre" ? `N = ${s.inputs[0]}; the centre is ${s.value}` : s.id === "deviations" ? `Σf|x − centre| = ${s.value}` : `M.D. = ${F(Number(s.inputs[0]))}/${s.inputs[1]} = ${dp2(Number(s.value)) ? neg(String(Math.round(Number(s.value) * 100) / 100)) : F(Number(s.value))}`),
+    stepWhy: (s) => ["Use class midpoints for intervals, find the weighted centre, then average the distances after weighting by frequency."],
+    explain: (s) => s.id === "result" ? `The exact result is ${s.value}.` : print20(s),
     domain: [[0, 2], [1, 20], [1, 4], [0, 59]],
     keep: (p) => firstOnly("atmdf", [[0, 2], [1, 20], [1, 4], [0, 59]], mdfOk, shown("atmdf"))(p),
     cap: 400,
@@ -3440,10 +3447,29 @@ export const B20: Def[] = [
     },
     figure: (p) => gvarTable(p),
     solve: (p) => {
-      const d = gvarData(p);
-      const v = d.h * d.h * (d.Su2 / d.N - (d.Su / d.N) ** 2);
-      const ans = p[0] === 0 ? v : p[0] === 1 ? d.Su2 : d.h * d.h * d.Su2;
-      return { steps: [st("u", "subtract", DISP, [d.A, d.h], "−2, −1, 0, 1, 2"), ...gvarOps(d, p[0] === 0), st("sums", "multiply", DISP, [d.Su, d.Su2], `Σfu = ${d.Su}, Σfu² = ${d.Su2}`), ...(p[0] === 0 ? [st("variance", "evaluate", DISP, [d.h, d.N], v)] : [])], answer: ans };
+      const d = gvarData(p), w = stepModel(DISP);
+      const old = gvarOps(d,p[0]===0);
+      w.steps.push(...old);
+      const lookup = (id:string,n:number): Operand => old.some(s=>s.id===id) ? {id,value:n} : n;
+      const su2 = sum20(w,"fu2-sum",d.fs.flatMap((f,i) => {
+        if (i===2) return [];
+        const u = lookup(`op-u${i+1}`,i-2);
+        return [w.multiply(`fu2-${i}`,f,w.multiply(`u-square-${i}`,u,u))];
+      }));
+      if(p[0]===1){
+        w.named("result","read coded square sum",[su2],n20(su2));
+        return {steps:w.steps,answer:n20(su2)};
+      }
+      const h2=w.multiply("width-square",d.h,d.h);
+      if(p[0]===2) {
+        const r=w.multiply("scaled-squares",h2,su2);
+        return {steps:w.steps,answer:r.value};
+      }
+      const su=lookup("op-sum3",d.Su), N=sum20(w,"frequency-sum",d.fs);
+      const first=w.multiply("variance-first",su2,N), second=w.multiply("variance-second",su,su);
+      const numerator=w.multiply("variance-scaled",w.subtract("variance-difference",first,second),h2);
+      w.divide("variance",numerator,w.multiply("variance-denominator",N,N));
+      return {steps:w.steps,answer:d.h*d.h*(d.Su2/d.N-(d.Su/d.N)**2)};
     },
     // independent: the mid-points themselves: Σf(x − A)² directly, and the variance by the pairwise formula
     validate: (p, v) => {
@@ -3481,17 +3507,8 @@ export const B20: Def[] = [
       ].filter((b) => b.predict !== null);
     },
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "")] ?? null)({
-        "u": ["Shifting all values by A and dividing by the class width h gives small whole numbers u, which make the sums easy."],
-        "op-d": ["How far the mid-point is from A: below A it is negative. Taking away a bigger number gives a negative answer."],
-        "op-u": ["Divide by the class width h, keeping the sign: a negative divided by a positive is negative."],
-        "op-fu": ["Multiply the frequency by u, keeping the sign: a positive times a negative is negative."],
-        "op-sum": ["Add the products with their signs; adding a negative number takes its size away."],
-        "sums": ["The variance of u needs Σfu and Σfu²."],
-        "variance": ["Shifting does not change the spread, but dividing by h shrinks the variance by h². So find the variance of u and multiply by h²."],
-      }),
-    explain: (s) => (s.id.startsWith("op-") ? gvarText(s) : s.id === "u" ? `A = ${s.inputs[0]}, h = ${s.inputs[1]}: u = −2, −1, 0, 1, 2` : s.id === "sums" ? s.value as string : `σ² = ${s.inputs[0]}² × [Σfu²/${s.inputs[1]} − (Σfu/${s.inputs[1]})²] = ${F(Number(s.value))}`),
+    stepWhy: (s) => s.id.startsWith("op-") ? ["Code each class relative to the assumed centre, then weight by its frequency."] : ["Use the coded differences, frequencies and class width to compute the requested sum or variance."],
+    explain: (s) => s.id.startsWith("op-") ? gvarText(s) : print20(s),
     domain: [[0, 2], [0, 5], [0, 2], [0, 79]],
     keep: (p) => gvarOk(p),
     cap: 400,
@@ -3849,9 +3866,11 @@ export const B20: Def[] = [
     reject: gate([V3, V3, V3, V3, V3, V3, V3, V3, V3], (p) => torqOk(p), "Points and a force with components from −3 to 3, the arm not parallel to the force."),
     prompt: (x) => `A force F = ${vt(x.slice(6))} (in newtons) acts at the point P${pt(x.slice(0, 3))}. Find the torque (moment) of F about the point A${pt(x.slice(3, 6))}, as components (x, y, z). Coordinates are in metres.`,
     solve: (x) => {
-      const r = sub(x.slice(0, 3), x.slice(3, 6));
-      const t = cross(r, x.slice(6));
-      return { steps: [st("arm", "subtract", VA, [], tupS(r)), st("cross", "evaluate", VP, [], tupS(t))], answer: tupS(t) };
+      const w = stepModel(VP);
+      const arm = diff20(w, "arm", x.slice(0, 3), x.slice(3, 6));
+      const t = cross20(w, arm, x.slice(6)), ans = tupS(t.map(n20));
+      w.named("result", "assemble torque vector", t, ans);
+      return { steps: w.steps, answer: ans };
     },
     // independent: the torque must be perpendicular to the arm AP and to F, with |τ|² = |r|²|F|² − (r · F)², right-handed
     validate: (x, v) => {
@@ -3875,12 +3894,8 @@ export const B20: Def[] = [
       return [tupS([t[0], -t[1], t[2]]), tupS([t[0] + 1, t[1], t[2]])];
     },
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "arm": ["Torque is measured about a point, so the arm is the vector from that point to where the force acts."],
-        "cross": ["Torque is r × F: its size is the turning effect and its direction is the axis of turning."],
-      }),
-    explain: (s) => (s.id === "arm" ? `The arm is r = P − A = ${s.value}` : `τ = r × F = ${s.value}`),
+    stepWhy: (s) => s.id === "result" ? ["The torque is the lever arm cross the force, in that order."] : [s.id.startsWith("left-product") ? "Multiply the components in this cyclic cross-product term." : s.id.startsWith("right-product") ? "Multiply the components in the other term of this cross-product component." : s.id.startsWith("cross-") ? "Subtract the two products in their stated order." : s.id.startsWith("arm-") ? "Subtract the reference point from the point at which the force acts." : s.id.startsWith("side-") ? "Subtract the starting vertex from the endpoint of this side." : s.id.startsWith("length") ? "Square and sum the corresponding components to find the squared length." : s.id.startsWith("dot") ? "Multiply corresponding components and add the products." : s.id.startsWith("norm") ? "Square and add the components to obtain the squared length." : "Carry out the indicated calculation."],
+    explain: (s) => s.id === "result" ? `The exact result is ${s.value}.` : print20(s),
     domain: [V3, V3, V3, V3, V3, V3, V3, V3, V3],
     keep: (p) => torqOk(p),
     cap: 300,
@@ -3969,8 +3984,22 @@ export const B20: Def[] = [
     reject: gate([[0, 11], [0, 6], [0, 12]], (p) => pmfOk(p), "A random variable on coins, two dice or a bag, with a value in its range."),
     prompt: ([kind, n, k]) => `${pmfSay(kind, n)} Find ${PMF_CDF.includes(kind) ? `F(${k}) = P(X ≤ ${k}), the value of its distribution function at ${k}` : `P(X = ${k})`}.`,
     solve: (p) => {
-      const ans = pmfAns(p);
-      return { steps: [st("space", "count", "MATH.probability.sample-space", [p[0]], p[0] <= 1 ? 2 ** p[1] : p[0] === 6 ? 30 : 36), st("value", PMF_CDF.includes(p[0]) ? "add" : "count", RV, [p[2]], ans)], answer: ans };
+      const [kind,n,k]=p, w=stepModel(RV);
+      let all: Operand=36;
+      if(kind<=1) {
+        all=2;
+        for(let j=2;j<=n;j++) all=w.multiply(`all-outcomes-${j}`,all,2);
+      } else if(kind===6) all=w.multiply("all-outcomes",6,5);
+      else all=w.multiply("all-outcomes",6,6);
+      const pointCount=(j:number) => {
+        const count=Math.round(pmfAns([kind,n,j],true)*n20(all));
+        w.named(`count-${j}`,"count favourable outcomes",[j],count);
+        return count;
+      };
+      const counts=PMF_CDF.includes(kind)?Array.from({length:k+1},(_,j)=>pointCount(j)):[pointCount(k)];
+      const favourable=sum20(w,"cumulative-count",counts);
+      w.divide("probability",favourable,all);
+      return {steps:w.steps,answer:pmfAns(p)};
     },
     // independent: list the whole sample space, work out X for each outcome, and count
     validate: ([kind, n, k], v) => {
@@ -3995,13 +4024,8 @@ export const B20: Def[] = [
       return [r / 2, Math.min(1, r * 2), 1 - r].filter((x) => !near(x, r, 1e-12) && x > 0);
     },
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "space": ["With equally likely outcomes, a probability is a count divided by the total number of outcomes. So count the whole sample space first."],
-        "value|count": ["Count the outcomes that give the asked-for value; that share of all outcomes is the probability."],
-        "value|add": ["The event is made of several values of X that cannot happen together, so add their probabilities."],
-      }),
-    explain: (s) => (s.id === "space" ? `The sample space has ${s.value} equally likely outcomes` : `${F(Number(s.value))} of the probability belongs to the event`),
+    stepWhy: (s) => ["Count outcomes with each qualifying value of X. For a cumulative probability, add the disjoint counts up to and including the cutoff, then divide by the sample size."],
+    explain: (s) => s.id === "result" ? `The exact result is ${s.value}.` : print20(s),
     domain: [[0, 11], [0, 6], [0, 12]],
     keep: (p) => pmfOk(p),
     range: [0, 1],
@@ -4093,11 +4117,28 @@ export const B20: Def[] = [
           ? `A random variable X has mean E(X) = ${u}. Find E(${c === 1 ? "" : c === -1 ? "−" : neg(c)}X ${d < 0 ? "−" : "+"} ${Math.abs(d)}).`
           : `A random variable X has variance Var(X) = ${u}. Find Var(${c === 1 ? "" : c === -1 ? "−" : neg(c)}X ${d < 0 ? "−" : "+"} ${Math.abs(d)}).`,
     solve: (p) => {
-      const [kind, u, c, d] = p;
-      const ans = cexpAns(p);
-      if (kind === 0) return { steps: [st("integral", "integrate", INTG, [u, c], ans)], answer: ans };
-      if (kind === 1) return { steps: [st("ex2", "integrate", INTG, [u, c], ((u + 1) * c * c) / (u + 3)), st("var", "subtract", CRV, [], ans)], answer: ans };
-      return { steps: [st("property", "rewrite", RV, [kind], kind === 2 ? "E(cX + d) = cE(X) + d" : "Var(cX + d) = c²Var(X)"), st("evaluate", "evaluate", RV, [u, c, d], ans)], answer: ans };
+      const [kind,u,c,d]=p, w=stepModel(kind<=1?CRV:RV);
+      if(kind<=1) {
+        const density=w.add("density-index",u,1), first=w.add("first-index",u,2);
+        const firstTop=w.multiply("first-moment-top",density,c);
+        w.divide("integral",firstTop,first);
+        if(kind===1) {
+          const second=w.add("second-index",u,3);
+          const secondTop=w.multiply("second-moment-top",firstTop,c);
+          w.divide("ex2",secondTop,second);
+          const firstSq=w.multiply("first-denominator-square",first,first);
+          const left=w.multiply("second-common",secondTop,firstSq);
+          const right=w.multiply("first-square-common",w.multiply("first-numerator-square",firstTop,firstTop),second);
+          const top=w.subtract("variance-numerator",left,right);
+          w.divide("var",top,w.multiply("variance-denominator",firstSq,second));
+        }
+      } else if(kind===2) {
+        const scale=w.multiply("scale-mean",c,u);
+        w.add("mean",scale,d);
+      } else {
+        w.multiply("variance",w.multiply("scale-square",c,c),u);
+      }
+      return {steps:w.steps,answer:cexpAns(p)};
     },
     // independent: kinds 0, 1 by Simpson's rule on x f(x) and x² f(x); kinds 2, 3 on a two-point random variable with
     // that mean (or variance), transformed value by value
@@ -4131,15 +4172,8 @@ export const B20: Def[] = [
       return [r + 1, r / 2, -r].filter((x) => !near(x, r, 1e-12));
     },
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "integral": ["The mean of a continuous variable is a weighted average: each x is weighted by its density. Integrating x f(x) adds these up."],
-        "ex2": ["The variance shortcut needs E(X²), the average of x², found the same way."],
-        "var": ["Var(X) = E(X²) − [E(X)]², which comes from expanding the average of (X − mean)²."],
-        "property": ["Scaling and shifting X change the mean and variance in simple ways: E(cX + d) = cE(X) + d, and Var(cX + d) = c²Var(X), since a shift moves every value but does not change the spread. So there is no need to integrate again."],
-        "evaluate": ["Put in the known values."],
-      }),
-    explain: (s) => (s.id === "integral" ? `E(X) = ∫₀^${s.inputs[1]} x f(x) dx = ${F(Number(s.value))}` : s.id === "ex2" ? `E(X²) = ∫ x² f(x) dx = ${F(Number(s.value))}` : s.id === "var" ? `Var(X) = E(X²) − [E(X)]² = ${F(Number(s.value))}` : s.id === "property" ? `Use ${s.value}` : `= ${F(Number(s.value))}`),
+    stepWhy: (s) => ["Integrate the corresponding power for each moment, then subtract the square of the first moment for variance. For a transformed variable, the shift affects its mean but not its variance."],
+    explain: (s) => s.id === "result" ? `The exact result is ${s.value}.` : print20(s),
     // a variance is never negative; a mean of X on [0, c] lies in [0, c]
     range: ([kind, , c]) => (kind === 1 || kind === 3 ? [0, Infinity] : kind === 0 ? [0, c] : null),
     domain: [[0, 3], [1, 6], [-3, 6], [-5, 5]],
