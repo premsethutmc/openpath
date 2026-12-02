@@ -3199,6 +3199,9 @@ const NUM_MORE: Def[] = [
       return kind === 0
         // step-model@1: first + last, times how many numbers, then halved (each pair is counted twice that way)
         ? { steps: [
+          // derived@1: the last number is k − 1 more than the first: a + k, then one back
+          { id: "past", op: "add", competency: PATR, inputs: [a, k], value: a + k },
+          { id: "last", op: "subtract", competency: PATR, inputs: [a + k, 1], value: a + k - 1 },
           { id: "ends", op: "add", competency: PATR, inputs: [a, a + k - 1], value: 2 * a + k - 1 },
           { id: "pairs", op: "multiply", competency: PATR, inputs: [k, 2 * a + k - 1], value: 2 * S },
           { id: "half", op: "divide", competency: PATR, inputs: [2 * S, 2], value: S },
@@ -3228,7 +3231,9 @@ const NUM_MORE: Def[] = [
           ],
     distractors: ([kind, a, k]) => (kind === 0 ? [k * a + (k * (k - 1)) / 2 + k, k * a + (k * (k + 1)) / 2] : [a + 1, a - 1].filter((x) => x > 0)),
     variants: () => [],
-    stepWhy: (s) => (s.id === "ends"
+    stepWhy: (s) => (s.id === "past" || s.id === "last"
+        ? ["The numbers go up by 1, so the last of k numbers is k − 1 more than the first: count k on, then one back."]
+        : s.id === "ends"
         ? ["The first and last numbers add to the same as the second and second-last, and so on. So one pair's sum is all we need."]
         : s.id === "pairs"
           ? ["Writing the numbers forwards and backwards under each other makes one pair sum for every number, so we multiply."]
@@ -3237,7 +3242,7 @@ const NUM_MORE: Def[] = [
             : s.id === "middle"
           ? ["Consecutive numbers balance around the middle one, so their sum shared equally gives the middle number."]
           : ["The numbers go up by 1, so the smallest is that many steps below the middle."]),
-    explain: (s) => (s.id === "ends" ? `First + last: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "pairs" ? `${s.inputs[0]} numbers, each paired to make ${s.inputs[1]}: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "half" ? `Every number was counted twice, so halve it: ${s.inputs[0]} ÷ 2 = ${s.value}` : s.id === "middle" ? `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}, the middle number` : `The smallest is ${s.inputs[1]} less than the middle: ${s.value}`),
+    explain: (s) => (s.id === "past" ? `${s.inputs[1]} on from the first number: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "last" ? `One back gives the last number: ${s.inputs[0]} − 1 = ${s.value}` : s.id === "ends" ? `First + last: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "pairs" ? `${s.inputs[0]} numbers, each paired to make ${s.inputs[1]}: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "half" ? `Every number was counted twice, so halve it: ${s.inputs[0]} ÷ 2 = ${s.value}` : s.id === "middle" ? `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}, the middle number` : `The smallest is ${s.inputs[1]} less than the middle: ${s.value}`),
     domain: [[0, 1], [1, 40], [3, 6]],
     difficulty: ([kind, a, k]) => (kind === 1 ? 3 : k <= 4 && a <= 20 ? 1 : 2),
     word: ([kind, a, k]) => (kind === 0 ? `${name(a)} saves ₹${a} on the first day, ₹${a + 1} on the second, ₹${a + 2} on the third, and so on, one rupee more each day, for ${k} days. How many rupees is that altogether?` : `The house numbers of ${k === 3 ? "three" : "five"} houses in a row on a street go up by 1 (they are consecutive) and add up to ${k * a + (k * (k - 1)) / 2}. What is the smallest house number?`),
