@@ -519,7 +519,7 @@ const F: Def[] = [
     prompt: ([a, b, k, n]) => `∫ from ${a} to ${b} of ${coef(k)}${xp(n)} dx = ? (A fraction is fine.)`,
     solve: ([a, b, k, n]) => {
       const F = (x: number) => (k * powerOf(x, n + 1)) / (n + 1);
-      return { steps: [{ id: "antiderivative", op: "integrate", competency: "MATH.calculus.indefinite-integrals", inputs: [k, n + 1], value: k / (n + 1) }, { id: "upper", op: "evaluate", competency: EXP, inputs: [b, n + 1], value: powerOf(b, n + 1) }, { id: "lower", op: "evaluate", competency: EXP, inputs: [a, n + 1], value: powerOf(a, n + 1) }, ...fAt("upper", k, powerOf(b, n + 1), n + 1, "MATH.calculus.definite-integrals"), ...fAt("lower", k, powerOf(a, n + 1), n + 1, "MATH.calculus.definite-integrals"), { id: "difference", op: "subtract", competency: "MATH.calculus.definite-integrals", inputs: [F(b), F(a)], value: F(b) - F(a) }], answer: F(b) - F(a) };
+      return { steps: [{ id: "new-power", op: "add", competency: "MATH.calculus.indefinite-integrals", inputs: [n, 1], value: n + 1 }, { id: "antiderivative", op: "integrate", competency: "MATH.calculus.indefinite-integrals", inputs: [k, n + 1], value: k / (n + 1) }, { id: "upper", op: "evaluate", competency: EXP, inputs: [b, n + 1], value: powerOf(b, n + 1) }, { id: "lower", op: "evaluate", competency: EXP, inputs: [a, n + 1], value: powerOf(a, n + 1) }, ...fAt("upper", k, powerOf(b, n + 1), n + 1, "MATH.calculus.definite-integrals"), ...fAt("lower", k, powerOf(a, n + 1), n + 1, "MATH.calculus.definite-integrals"), { id: "difference", op: "subtract", competency: "MATH.calculus.definite-integrals", inputs: [F(b), F(a)], value: F(b) - F(a) }], answer: F(b) - F(a) };
     },
     validate: ([a, b, k, n], v) => typeof v === "number" && near(simpson((x) => k * x ** n, a, b, 200), v),
     bugs: ([a, b, k, n]) => [
@@ -530,14 +530,16 @@ const F: Def[] = [
       ...(b >= 2 ? [powerSlip(b, n + 1, (k * ((n + 1) * b - (n + 1) * a)) / (n + 1))] : []),
     ],
     variants: (p) => pairs(p, [[0, 1], [2, 3], [1, 6], [1, 3]], () => true),
-    stepWhy: (s) => (s.id === "antiderivative"
+    stepWhy: (s) => (s.id === "new-power"
+        ? ["The power rule integrates xⁿ to xⁿ⁺¹ ⁄ (n + 1), so we first find the new power, one more than the old."]
+        : s.id === "antiderivative"
         ? ["Integrating undoes differentiating. Raising the power by 1 and dividing by the new power gives a function whose derivative is the one we started with."]
         : s.id === "difference"
           ? ["A definite integral is the antiderivative at the top limit minus its value at the bottom limit."]
           : /^F-|^k-/.test(s.id)
             ? [s.id.startsWith("k-") ? "The antiderivative keeps the number in front, so multiply the power by it." : "The antiderivative divides by the new power, so divide to get its value at this limit."]
             : ["We need the antiderivative's value at each limit, so we put that limit into the power."]),
-    explain: (s) => (s.id === "antiderivative" ? `Raise the power and divide: F(x) = ${s.inputs[0]}x${sup(s.inputs[1])} ⁄ ${s.inputs[1]}` : s.id === "difference" ? `F(upper) − F(lower) = ${show(s.inputs[0] as number)} − ${show(s.inputs[1] as number)} = ${show(s.value)}` : s.id.startsWith("k-") ? `Times the number in front: ${s.inputs[0]} × ${s.inputs[1]} = ${show(s.value)}` : s.id.startsWith("F-") ? `F at the ${s.id.slice(2)} limit: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${show(s.value)}` : `${s.inputs[0]}${sup(s.inputs[1])} = ${show(s.value)}`),
+    explain: (s) => (s.id === "new-power" ? `Integrating a power raises it by one: the new power is ${s.inputs[0]} + 1 = ${s.value}` : s.id === "antiderivative" ? `Raise the power and divide: F(x) = ${s.inputs[0]}x${sup(s.inputs[1])} ⁄ ${s.inputs[1]}` : s.id === "difference" ? `F(upper) − F(lower) = ${show(s.inputs[0] as number)} − ${show(s.inputs[1] as number)} = ${show(s.value)}` : s.id.startsWith("k-") ? `Times the number in front: ${s.inputs[0]} × ${s.inputs[1]} = ${show(s.value)}` : s.id.startsWith("F-") ? `F at the ${s.id.slice(2)} limit: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${show(s.value)}` : `${s.inputs[0]}${sup(s.inputs[1])} = ${show(s.value)}`),
   },
   {
     id: "subst",
