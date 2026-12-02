@@ -116,7 +116,10 @@ if (process.argv.includes("--samples")) {
     // step-model@1 (1 Dec 2026): angmean now shows every class mark (each one the class width more than the last). When the
     // mean happens to equal a class mark or the first class's two ends add up to it, the working shows that number before
     // the end: 29 cues and 2 first steps. The working is right; the number is not the answer there (+29 cue, +2 first step).
-    const CEILING: Partial<Record<Kind, number>> = { "answer-in-first-step": 259, "answer-in-cue": 34, "help-never-states-answer": 0, "mostly-one-word-cues": 11358, "help-is-one-step": 51368 };
+    // step-model@1 (#434): with 80 more families' working true, answers given in a first step fell 259 → 122 and thin help fell
+    // (help-is-one-step 51,368 → 42,110, one-word cues 11,358 → 4,946): lowered to hold them. Cues rose 34 → 38: ahtile and atarc
+    // show an interior angle (120°) or r² (100) that equals the answer for a few choices of numbers; the working is right.
+    const CEILING: Partial<Record<Kind, number>> = { "answer-in-first-step": 122, "answer-in-cue": 38, "help-never-states-answer": 0, "mostly-one-word-cues": 4946, "help-is-one-step": 42110 };
     const FLOOR = 350_000;
     const count = (k: Kind) => sum((f) => f.fails[k] ?? 0);
     const broken = [...HARD.filter((k) => count(k) > 0).map((k) => `${k}: ${count(k)} questions break the product`), ...(Object.entries(CEILING) as [Kind, number][]).filter(([k, n]) => count(k) > n).map(([k, n]) => `${k}: ${count(k)}, up from ${n}`), ...(questions < FLOOR ? [`only ${questions} questions were taken (at least ${FLOOR} expected): a part of the run is missing`] : [])];

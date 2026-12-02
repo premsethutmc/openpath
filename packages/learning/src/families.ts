@@ -27,6 +27,12 @@ import type { InstanceTeaching } from "./family-kit";
 import { stepModel } from "./step-model";
 import { pictured, EXP, MT, SUP, SUPREAD, addForMul, coef, factId, factSlip, fmt, gcd, int, mul, near, neg, neighbours, norm, pairs, par, powerOf, powerSlip, show, signed, simpson, sup, unsup, xp, type Bug, type Def, type Problem, type Step, type Value } from "./family-kit";
 import { twoStepTeaching } from "./fam/linear-teaching";
+
+/** step-model@1: the antiderivative k·xᵐ/m at one limit, from the limit's power p = xᵐ: k × p (when k ≠ 1), then ÷ m. */
+const fAt = (at: string, k: number, p: number, m: number, competency: string): Step[] => [
+  ...(k !== 1 ? [{ id: `k-${at}`, op: "multiply", competency, inputs: [k, p], value: k * p } as Step] : []),
+  { id: `F-${at}`, op: "divide", competency, inputs: [k * p, m], value: (k * p) / m },
+];
 export { show, neighbours, factId, type Bug, type Problem, type Step, type Value, type Def } from "./family-kit";
 
 // ---------------------------------------------------------------- the families
@@ -513,7 +519,7 @@ const F: Def[] = [
     prompt: ([a, b, k, n]) => `∫ from ${a} to ${b} of ${coef(k)}${xp(n)} dx = ? (A fraction is fine.)`,
     solve: ([a, b, k, n]) => {
       const F = (x: number) => (k * powerOf(x, n + 1)) / (n + 1);
-      return { steps: [{ id: "antiderivative", op: "integrate", competency: "MATH.calculus.indefinite-integrals", inputs: [k, n + 1], value: k / (n + 1) }, { id: "upper", op: "evaluate", competency: EXP, inputs: [b, n + 1], value: powerOf(b, n + 1) }, { id: "lower", op: "evaluate", competency: EXP, inputs: [a, n + 1], value: powerOf(a, n + 1) }, { id: "difference", op: "subtract", competency: "MATH.calculus.definite-integrals", inputs: [b, a], value: F(b) - F(a) }], answer: F(b) - F(a) };
+      return { steps: [{ id: "antiderivative", op: "integrate", competency: "MATH.calculus.indefinite-integrals", inputs: [k, n + 1], value: k / (n + 1) }, { id: "upper", op: "evaluate", competency: EXP, inputs: [b, n + 1], value: powerOf(b, n + 1) }, { id: "lower", op: "evaluate", competency: EXP, inputs: [a, n + 1], value: powerOf(a, n + 1) }, ...fAt("upper", k, powerOf(b, n + 1), n + 1, "MATH.calculus.definite-integrals"), ...fAt("lower", k, powerOf(a, n + 1), n + 1, "MATH.calculus.definite-integrals"), { id: "difference", op: "subtract", competency: "MATH.calculus.definite-integrals", inputs: [F(b), F(a)], value: F(b) - F(a) }], answer: F(b) - F(a) };
     },
     validate: ([a, b, k, n], v) => typeof v === "number" && near(simpson((x) => k * x ** n, a, b, 200), v),
     bugs: ([a, b, k, n]) => [
@@ -528,8 +534,10 @@ const F: Def[] = [
         ? ["Integrating undoes differentiating. Raising the power by 1 and dividing by the new power gives a function whose derivative is the one we started with."]
         : s.id === "difference"
           ? ["A definite integral is the antiderivative at the top limit minus its value at the bottom limit."]
-          : ["We need the antiderivative's value at each limit, so we put that limit into the power."]),
-    explain: (s) => (s.id === "antiderivative" ? `Raise the power and divide: F(x) = ${s.inputs[0]}x${sup(s.inputs[1])} ⁄ ${s.inputs[1]}` : s.id === "difference" ? `F(${s.inputs[0]}) − F(${s.inputs[1]}) = ${show(s.value)}` : `${s.inputs[0]}${sup(s.inputs[1])} = ${show(s.value)}`),
+          : /^F-|^k-/.test(s.id)
+            ? [s.id.startsWith("k-") ? "The antiderivative keeps the number in front, so multiply the power by it." : "The antiderivative divides by the new power, so divide to get its value at this limit."]
+            : ["We need the antiderivative's value at each limit, so we put that limit into the power."]),
+    explain: (s) => (s.id === "antiderivative" ? `Raise the power and divide: F(x) = ${s.inputs[0]}x${sup(s.inputs[1])} ⁄ ${s.inputs[1]}` : s.id === "difference" ? `F(upper) − F(lower) = ${show(s.inputs[0] as number)} − ${show(s.inputs[1] as number)} = ${show(s.value)}` : s.id.startsWith("k-") ? `Times the number in front: ${s.inputs[0]} × ${s.inputs[1]} = ${show(s.value)}` : s.id.startsWith("F-") ? `F at the ${s.id.slice(2)} limit: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${show(s.value)}` : `${s.inputs[0]}${sup(s.inputs[1])} = ${show(s.value)}`),
   },
   {
     id: "subst",
@@ -550,7 +558,7 @@ const F: Def[] = [
     solve: ([a, b, c, n]) => {
       const [u1, u2] = [a * a + c, b * b + c];
       const v = (powerOf(u2, n + 1) - powerOf(u1, n + 1)) / (n + 1);
-      return { steps: [{ id: "u-limits", op: "evaluate", competency: "MATH.algebra.variables", inputs: [a, b, c], value: [u1, u2] }, { id: "antiderivative", op: "integrate", competency: "MATH.calculus.indefinite-integrals", inputs: [n, n + 1], value: 1 / (n + 1) }, { id: "upper", op: "evaluate", competency: EXP, inputs: [u2, n + 1], value: powerOf(u2, n + 1) }, { id: "lower", op: "evaluate", competency: EXP, inputs: [u1, n + 1], value: powerOf(u1, n + 1) }, { id: "difference", op: "subtract", competency: "MATH.calculus.integration-methods", inputs: [u2, u1], value: v }], answer: v };
+      return { steps: [{ id: "u-limits", op: "evaluate", competency: "MATH.algebra.variables", inputs: [a, b, c], value: [u1, u2] }, { id: "antiderivative", op: "integrate", competency: "MATH.calculus.indefinite-integrals", inputs: [n, n + 1], value: 1 / (n + 1) }, { id: "upper", op: "evaluate", competency: EXP, inputs: [u2, n + 1], value: powerOf(u2, n + 1) }, { id: "lower", op: "evaluate", competency: EXP, inputs: [u1, n + 1], value: powerOf(u1, n + 1) }, { id: "difference", op: "subtract", competency: "MATH.calculus.integration-methods", inputs: [powerOf(u2, n + 1), powerOf(u1, n + 1)], value: powerOf(u2, n + 1) - powerOf(u1, n + 1) }, { id: "share", op: "divide", competency: "MATH.calculus.integration-methods", inputs: [powerOf(u2, n + 1) - powerOf(u1, n + 1), n + 1], value: v }], answer: v };
     },
     validate: ([a, b, c, n], v) => typeof v === "number" && near(simpson((x) => 2 * x * (x * x + c) ** n, a, b), v, 1e-9),
     bugs: ([a, b, c, n]) => {
@@ -569,8 +577,10 @@ const F: Def[] = [
           ? ["2x dx is exactly du, so the integral becomes a simple power of u, which we integrate by the power rule."]
           : s.id === "difference"
             ? ["A definite integral is the antiderivative at the top limit minus its value at the bottom limit."]
-            : ["We need the antiderivative's value at each u limit."]),
-    explain: (s) => (s.id === "u-limits" ? `Let u = x² + ${s.inputs[2]}: x = ${s.inputs[0]} gives u = ${(s.value as number[])[0]}, x = ${s.inputs[1]} gives u = ${(s.value as number[])[1]}` : s.id === "antiderivative" ? `2x dx = du, so the integral is ∫ u${sup(s.inputs[0])} du = u${sup(s.inputs[1])} ⁄ ${s.inputs[1]}` : s.id === "difference" ? `Between u = ${s.inputs[1]} and u = ${s.inputs[0]}: ${show(s.value)}` : `${s.inputs[0]}${sup(s.inputs[1])} = ${show(s.value)}`),
+            : s.id.startsWith("F-")
+              ? ["The antiderivative divides by the new power, so divide to get its value at this u limit."]
+              : ["We need the antiderivative's value at each u limit."]),
+    explain: (s) => (s.id === "u-limits" ? `Let u = x² + ${s.inputs[2]}: x = ${s.inputs[0]} gives u = ${(s.value as number[])[0]}, x = ${s.inputs[1]} gives u = ${(s.value as number[])[1]}` : s.id === "antiderivative" ? `2x dx = du, so the integral is ∫ u${sup(s.inputs[0])} du = u${sup(s.inputs[1])} ⁄ ${s.inputs[1]}` : s.id === "difference" ? `Top limit's power take away the bottom limit's: ${show(s.inputs[0] as number)} − ${show(s.inputs[1] as number)} = ${show(s.value)}` : s.id === "share" ? `Both values are divided by ${s.inputs[1]}, so divide once at the end: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${show(s.value)}` : `${s.inputs[0]}${sup(s.inputs[1])} = ${show(s.value)}`),
   },
   {
     id: "disc",

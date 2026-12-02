@@ -1008,7 +1008,7 @@
    "kind": "card",
    "competency": "MATH.algebra.linear-two-variables",
    "title": "Represent linear equations in two variables",
-   "hash": "901c5500",
+   "hash": "a88ab93b",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1608,7 +1608,7 @@
    "kind": "card",
    "competency": "MATH.calculus.indefinite-integrals",
    "title": "Find antiderivatives",
-   "hash": "87b4f6fb",
+   "hash": "2b4ae71a",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1622,7 +1622,7 @@
    "kind": "card",
    "competency": "MATH.calculus.integration-methods",
    "title": "Integrate by substitution and parts",
-   "hash": "07948574",
+   "hash": "9bde20e7",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1664,7 +1664,7 @@
    "kind": "card",
    "competency": "MATH.calculus.linear-approximation",
    "title": "Use differentials for linear approximation and error estimates",
-   "hash": "ba7f06bc",
+   "hash": "4163b2a1",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1901,7 +1901,7 @@
    "kind": "card",
    "competency": "MATH.coordinate.polygon-area",
    "title": "Find polygon areas from coordinates",
-   "hash": "345b82c1",
+   "hash": "b63a0a7d",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -2462,7 +2462,7 @@
    "kind": "card",
    "competency": "MATH.geometry.shape-properties",
    "title": "Describe sides corners and faces",
-   "hash": "d7a4f53a",
+   "hash": "69c70f5e",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -2600,7 +2600,7 @@
    "kind": "card",
    "competency": "MATH.geometry.tessellations",
    "title": "Decide which polygons tile the plane and create tilings",
-   "hash": "2515b6c1",
+   "hash": "f13dc35a",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3071,7 +3071,7 @@
    "kind": "card",
    "competency": "MATH.measurement.money-decimals",
    "title": "Read money in rupees and paise",
-   "hash": "2c3150f1",
+   "hash": "3394b0f4",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3556,7 +3556,7 @@
    "kind": "card",
    "competency": "MATH.number.decimal-tenths",
    "title": "Represent tenths and hundredths",
-   "hash": "f9f55bdf",
+   "hash": "f1f1a053",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3811,7 +3811,7 @@
    "kind": "card",
    "competency": "MATH.number.fraction-product",
    "title": "Multiply and divide fractions",
-   "hash": "a34b6b1d",
+   "hash": "97ca9f98",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4097,7 +4097,7 @@
    "kind": "card",
    "competency": "MATH.number.number-bases",
    "title": "Represent numbers in place-value systems with different bases",
-   "hash": "1fa00a72",
+   "hash": "a73a9279",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4245,7 +4245,7 @@
    "kind": "card",
    "competency": "MATH.number.profit-loss",
    "title": "Calculate profit loss and simple interest",
-   "hash": "237750fe",
+   "hash": "f24434a9",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4357,7 +4357,7 @@
    "kind": "card",
    "competency": "MATH.number.recurring-deposit",
    "title": "Find the interest and maturity value of a recurring deposit",
-   "hash": "185226d0",
+   "hash": "76d4ed81",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4568,7 +4568,7 @@
    "kind": "card",
    "competency": "MATH.probability.bayes",
    "title": "Apply Bayes theorem",
-   "hash": "799b75cb",
+   "hash": "13805bbf",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4826,7 +4826,7 @@
    "kind": "card",
    "competency": "MATH.reasoning.digit-puzzles",
    "title": "Solve cryptarithm (digits-in-disguise) puzzles",
-   "hash": "0c6fa431",
+   "hash": "9c2ccec2",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5058,7 +5058,7 @@
    "kind": "card",
    "competency": "MATH.reasoning.puzzle-strategy",
    "title": "Reason systematically to solve puzzles and strategy games",
-   "hash": "6b19db71",
+   "hash": "5e164d83",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5137,7 +5137,7 @@
    "kind": "card",
    "competency": "MATH.sequences.explicit-recursive-rules",
    "title": "Describe sequences with explicit and recursive rules",
-   "hash": "758dd8d8",
+   "hash": "9f2205da",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5150,7 +5150,7 @@
    "kind": "card",
    "competency": "MATH.sequences.infinite-series-expansions",
    "title": "Use binomial, exponential and logarithmic series",
-   "hash": "981c44d5",
+   "hash": "88a1f52c",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5651,7 +5651,7 @@
    "kind": "card",
    "competency": "MATH.trigonometry.identities",
    "title": "Prove elementary trigonometric identities",
-   "hash": "15297d97",
+   "hash": "c38d0cd0",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -6944,7 +6944,7 @@
    "kind": "help",
    "competency": "MATH.geometry.shape-properties",
    "title": "Sides, corners and diagonals of flat shapes, and sorting by them",
-   "hash": "d5de28f2",
+   "hash": "7c63f0c9",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -6982,7 +6982,7 @@
    "kind": "help",
    "competency": "MATH.measurement.volume-cubes",
    "title": "Volume of an object from the rise in water level",
-   "hash": "87414a65",
+   "hash": "171728e6",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7425,7 +7425,7 @@
    "kind": "help",
    "competency": "MATH.geometry.shape-properties",
    "title": "Counting sides and corners of flat shapes",
-   "hash": "d4cbf2ca",
+   "hash": "ef031d84",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7445,7 +7445,7 @@
    "kind": "help",
    "competency": "MATH.geometry.shape-properties",
    "title": "Faces, edges and corners of solids",
-   "hash": "49bdbd2e",
+   "hash": "14022953",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7566,7 +7566,7 @@
    "kind": "help",
    "competency": "MATH.measurement.elapsed-time",
    "title": "Patterns in calendars and on the clock",
-   "hash": "f80acd9e",
+   "hash": "0d57e302",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7920,7 +7920,7 @@
    "kind": "help",
    "competency": "MATH.measurement.money-decimals",
    "title": "Changing paise into rupees",
-   "hash": "f3f062c0",
+   "hash": "85fb5fec",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -8274,7 +8274,7 @@
    "kind": "help",
    "competency": "MATH.number.thousands",
    "title": "How much more makes 1000",
-   "hash": "583d47f6",
+   "hash": "bd4eac2f",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -8430,7 +8430,7 @@
    "kind": "help",
    "competency": "MATH.measurement.time-unit-conversion",
    "title": "Adding durations and changing seconds into minutes and seconds",
-   "hash": "76d35dfc",
+   "hash": "663a4e50",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -8765,7 +8765,7 @@
    "kind": "help",
    "competency": "MATH.measurement.time-unit-conversion",
    "title": "Minutes into hours and minutes",
-   "hash": "eb8310ef",
+   "hash": "28ac5c14",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -9018,7 +9018,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.estimate-check",
    "title": "Estimating and checking weights and capacities",
-   "hash": "226f5c9b",
+   "hash": "074c0e82",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -9311,7 +9311,7 @@
    "kind": "help",
    "competency": "MATH.algebra.pattern-rules",
    "title": "Sums of consecutive numbers",
-   "hash": "86795713",
+   "hash": "6d2fda10",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -9411,7 +9411,7 @@
    "kind": "help",
    "competency": "MATH.number.decimal-tenths",
    "title": "Writing ones, tenths and hundredths as a decimal",
-   "hash": "27c98262",
+   "hash": "0b6afd55",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -9841,7 +9841,7 @@
    "kind": "help",
    "competency": "MATH.algebra.pattern-rules",
    "title": "Moving on a 1–100 number grid",
-   "hash": "39cc3b08",
+   "hash": "f36ed3d3",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10151,7 +10151,7 @@
    "kind": "help",
    "competency": "MATH.number.even-odd",
    "title": "Even or odd by putting things in pairs",
-   "hash": "00eebf8d",
+   "hash": "ce405753",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10850,7 +10850,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.puzzle-strategy",
    "title": "Finding a missing digit in a sum or difference",
-   "hash": "6f3fe995",
+   "hash": "5c94f6af",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10899,7 +10899,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.puzzle-strategy",
    "title": "Winning move in a take-away game",
-   "hash": "3c14bacc",
+   "hash": "194e73fa",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -11037,7 +11037,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.puzzle-strategy",
    "title": "River-crossing puzzles: the fewest crossings",
-   "hash": "920e6bb0",
+   "hash": "c759b211",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12261,7 +12261,7 @@
    "kind": "help",
    "competency": "MATH.sequences.explicit-recursive-rules",
    "title": "Terms from a recursive rule",
-   "hash": "6817f510",
+   "hash": "a45a8185",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12274,7 +12274,7 @@
    "kind": "help",
    "competency": "MATH.sequences.virahanka-numbers",
    "title": "Counting rhythms, climbs and tilings: Virahanka numbers",
-   "hash": "e61f53d0",
+   "hash": "84cc71e0",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12332,7 +12332,7 @@
    "kind": "help",
    "competency": "MATH.geometry.tessellations",
    "title": "The missing angle at a point of a tiling",
-   "hash": "281fd237",
+   "hash": "3d0b97ab",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12645,7 +12645,7 @@
    "kind": "help",
    "competency": "MATH.number.fraction-product",
    "title": "Multiplying fractions and mixed numbers",
-   "hash": "4b2930c3",
+   "hash": "04b1fe79",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12783,7 +12783,7 @@
    "kind": "help",
    "competency": "MATH.measurement.cube-volume",
    "title": "Packing cubes into a box",
-   "hash": "acbb2cef",
+   "hash": "7f9dac71",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12851,7 +12851,7 @@
    "kind": "help",
    "competency": "MATH.measurement.circle-area",
    "title": "Circumference ÷ diameter, and values of π through history",
-   "hash": "d4fa96df",
+   "hash": "e5ccb34f",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13190,7 +13190,7 @@
    "kind": "help",
    "competency": "MATH.number.number-bases",
    "title": "A numeral in another base, in base ten",
-   "hash": "38510c60",
+   "hash": "230289c7",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13263,7 +13263,7 @@
    "kind": "help",
    "competency": "MATH.number.compound-interest",
    "title": "Compound interest half-yearly or quarterly, and compared with simple interest",
-   "hash": "07d3a87f",
+   "hash": "91ff2b95",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13371,7 +13371,7 @@
    "kind": "help",
    "competency": "MATH.number.profit-loss",
    "title": "Discount and GST",
-   "hash": "163826a0",
+   "hash": "901ebf82",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13690,7 +13690,7 @@
    "kind": "help",
    "competency": "MATH.number.profit-loss",
    "title": "Selling price or cost price from a profit or loss per cent",
-   "hash": "4304b5d5",
+   "hash": "7e5f786d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13867,7 +13867,7 @@
    "kind": "help",
    "competency": "MATH.number.profit-loss",
    "title": "Simple interest, amount, rate or time",
-   "hash": "022374e1",
+   "hash": "30e875ba",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13935,7 +13935,7 @@
    "kind": "help",
    "competency": "MATH.number.exponents",
    "title": "The units digit of a large power",
-   "hash": "e2aab011",
+   "hash": "bd22c357",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14064,7 +14064,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.digit-puzzles",
    "title": "Finding letters that stand for digits in an addition",
-   "hash": "5d346f53",
+   "hash": "5bb6c1c0",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14138,7 +14138,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.divisibility",
    "title": "The smallest missing digit that makes a number divisible",
-   "hash": "45bc05be",
+   "hash": "7913c697",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14405,7 +14405,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.conjecture-testing",
    "title": "Using the odd-number pattern for squares",
-   "hash": "3e28a6ac",
+   "hash": "2acc8af0",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14555,7 +14555,7 @@
    "kind": "help",
    "competency": "MATH.number.scientific-notation",
    "title": "Writing a number in scientific notation as an ordinary number",
-   "hash": "af67a066",
+   "hash": "602ef417",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15066,7 +15066,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomials",
    "title": "The division algorithm with a non-monic or quadratic divisor",
-   "hash": "c3f0017f",
+   "hash": "57d99dd5",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15379,7 +15379,7 @@
    "kind": "help",
    "competency": "MATH.algebra.linear-two-variables",
    "title": "The rule behind a table of values",
-   "hash": "681f7f26",
+   "hash": "451ba1bc",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15563,7 +15563,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.polygon-area",
    "title": "The area of a triangle from its vertices",
-   "hash": "aaebebee",
+   "hash": "b88dfe1e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16071,7 +16071,7 @@
    "kind": "help",
    "competency": "MATH.number.real-numbers",
    "title": "How many decimal places before a fraction terminates",
-   "hash": "e8e97b33",
+   "hash": "37dd95f4",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16325,7 +16325,7 @@
    "kind": "help",
    "competency": "MATH.number.real-numbers",
    "title": "Will the decimal terminate or recur?",
-   "hash": "2d1d0397",
+   "hash": "e2c28c5a",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16495,7 +16495,7 @@
    "kind": "help",
    "competency": "MATH.number.modular-arithmetic",
    "title": "Solving a linear congruence ax ≡ b (mod n)",
-   "hash": "fe3f150e",
+   "hash": "a59f1faa",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16648,7 +16648,7 @@
    "kind": "help",
    "competency": "MATH.trigonometry.heights-distances",
    "title": "Heights and distances with one right triangle",
-   "hash": "92244289",
+   "hash": "0f89b5c8",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16692,7 +16692,7 @@
    "kind": "help",
    "competency": "MATH.probability.classical",
    "title": "Probability by counting selections",
-   "hash": "d64a0d94",
+   "hash": "42e846cb",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16805,7 +16805,7 @@
    "kind": "help",
    "competency": "MATH.trigonometry.identities",
    "title": "Using sec²θ − tan²θ = 1 when sec θ + tan θ is known",
-   "hash": "103d2c90",
+   "hash": "48052646",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16865,7 +16865,7 @@
    "kind": "help",
    "competency": "MATH.trigonometry.ratios",
    "title": "Reading trigonometric tables (degrees, minutes, mean differences)",
-   "hash": "44df8f37",
+   "hash": "4d7e55e9",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17016,7 +17016,7 @@
    "kind": "help",
    "competency": "MATH.algebra.permutations",
    "title": "Arrangements with repetition, restrictions, around a circle, and the rank of a word",
-   "hash": "0fbfa3dd",
+   "hash": "fbbaae4f",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17310,7 +17310,7 @@
    "kind": "help",
    "competency": "MATH.algebra.permutations",
    "title": "Counting diagonals, triangles and lines with combinations",
-   "hash": "ec167daa",
+   "hash": "f02bba66",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17464,7 +17464,7 @@
    "kind": "help",
    "competency": "MATH.sequences.agp-hp",
    "title": "The harmonic mean of two numbers",
-   "hash": "d0ee8376",
+   "hash": "88ed8d53",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17476,7 +17476,7 @@
    "kind": "help",
    "competency": "MATH.algebra.sets",
    "title": "Counting with n(A ∪ B) = n(A) + n(B) − n(A ∩ B)",
-   "hash": "ee34d2ca",
+   "hash": "9d1174fa",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17580,7 +17580,7 @@
    "kind": "help",
    "competency": "MATH.algebra.permutations",
    "title": "Combinations: choosing r out of n",
-   "hash": "e2c8a9cb",
+   "hash": "d0e1aa22",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17937,7 +17937,7 @@
    "kind": "help",
    "competency": "MATH.sequences.infinite-series-expansions",
    "title": "A coefficient in the binomial series for a rational index",
-   "hash": "0ae2db0c",
+   "hash": "a2cc7e9d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18046,7 +18046,7 @@
    "kind": "help",
    "competency": "MATH.sequences.infinite-series-expansions",
    "title": "A coefficient in the exponential or logarithmic series",
-   "hash": "bb22ec93",
+   "hash": "183b1b5e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18503,7 +18503,7 @@
    "kind": "help",
    "competency": "MATH.sequences.series-summation",
    "title": "A sum using the standard sums of k, k² and k³",
-   "hash": "e43ab7cf",
+   "hash": "6f7f1e04",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18945,7 +18945,7 @@
    "kind": "help",
    "competency": "MATH.calculus.definite-integral-properties",
    "title": "Definite integrals with the property ∫ f(x) dx = ∫ f(a + b − x) dx",
-   "hash": "08745c4a",
+   "hash": "f218a0d8",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19068,7 +19068,7 @@
    "kind": "help",
    "competency": "MATH.number.recurring-deposit",
    "title": "Interest and maturity value of a recurring deposit",
-   "hash": "4a2fa6f0",
+   "hash": "4d1ba76f",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19220,7 +19220,7 @@
    "kind": "help",
    "competency": "MATH.calculus.partial-derivatives",
    "title": "The chain rule for w = f(x, y) with x and y depending on t",
-   "hash": "7a26a58a",
+   "hash": "f3bc5de9",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19367,7 +19367,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.conics",
    "title": "Eccentricity of an ellipse or a hyperbola",
-   "hash": "65972cdc",
+   "hash": "b2d6f15c",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19382,7 +19382,7 @@
    "kind": "help",
    "competency": "MATH.calculus.linear-approximation",
    "title": "Approximate absolute and percentage errors by differentials",
-   "hash": "d540cfb1",
+   "hash": "f9dc1ddd",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19456,7 +19456,7 @@
    "kind": "help",
    "competency": "MATH.calculus.linear-approximation",
    "title": "Estimating a root by linear approximation",
-   "hash": "baf412e2",
+   "hash": "52e563c1",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19468,7 +19468,7 @@
    "kind": "help",
    "competency": "MATH.calculus.linear-approximation",
    "title": "The total differential and the linear approximation of f(x, y)",
-   "hash": "4749156a",
+   "hash": "eb93f210",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19749,7 +19749,7 @@
    "kind": "help",
    "competency": "MATH.probability.events",
    "title": "The addition theorem for three events",
-   "hash": "3ef4256b",
+   "hash": "ad377fd0",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19765,7 +19765,7 @@
    "kind": "help",
    "competency": "MATH.probability.events",
    "title": "The addition rule for two events",
-   "hash": "440047ed",
+   "hash": "eb6de171",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19781,7 +19781,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.space-lines",
    "title": "The angle between two lines in space",
-   "hash": "6776c3f2",
+   "hash": "9a5abcb0",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19809,7 +19809,7 @@
    "kind": "help",
    "competency": "MATH.probability.bayes",
    "title": "Bayes' theorem: which source produced it",
-   "hash": "1986394a",
+   "hash": "0dc71b30",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19943,7 +19943,7 @@
    "kind": "help",
    "competency": "MATH.number.complex",
    "title": "Powers of i",
-   "hash": "840a582e",
+   "hash": "a588d224",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20275,7 +20275,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.pair-of-lines",
    "title": "The angle between a pair of lines through the origin",
-   "hash": "a8f508a8",
+   "hash": "ad135499",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20315,7 +20315,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.skew-line-distance",
    "title": "The distance between parallel lines in space",
-   "hash": "fbf509e6",
+   "hash": "c951a361",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20329,7 +20329,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.straight-lines",
    "title": "The distance between two parallel lines",
-   "hash": "6fa014f7",
+   "hash": "8bdacb19",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20345,7 +20345,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.straight-lines",
    "title": "The perpendicular distance from a point to a line",
-   "hash": "9bded175",
+   "hash": "d1ff495c",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20361,7 +20361,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.space-planes",
    "title": "The distance from a point to a plane",
-   "hash": "12212be9",
+   "hash": "5ba18d52",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20387,7 +20387,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.space-planes",
    "title": "The angle between two planes, or between a line and a plane",
-   "hash": "86f82051",
+   "hash": "953b4bef",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20563,7 +20563,7 @@
    "kind": "help",
    "competency": "MATH.trigonometry.radians",
    "title": "Arc length and sector area",
-   "hash": "06efaa24",
+   "hash": "b9df1645",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20718,7 +20718,7 @@
    "kind": "help",
    "competency": "MATH.statistics.dispersion",
    "title": "Comparing consistency by the coefficient of variation",
-   "hash": "3bc99b5f",
+   "hash": "841f6c9a",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22407,7 +22407,7 @@
    "kind": "help",
    "competency": "MATH.number.profit-loss",
    "title": "Overhead expenses and the marked price",
-   "hash": "2387d9b9",
+   "hash": "51e5054e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22513,7 +22513,7 @@
    "kind": "help",
    "competency": "MATH.number.proportion",
    "title": "The missing term of a proportion",
-   "hash": "9b512aca",
+   "hash": "79cf2776",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22591,7 +22591,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.divisibility",
    "title": "Reasoning about remainders",
-   "hash": "d63838f3",
+   "hash": "0f22e57e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -23242,7 +23242,7 @@
    "kind": "help",
    "competency": "MATH.calculus.indefinite-integrals",
    "title": "The definite integral of k xⁿ",
-   "hash": "0e237d70",
+   "hash": "c5670f50",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -23361,7 +23361,7 @@
    "kind": "help",
    "competency": "MATH.calculus.integration-methods",
    "title": "An integral by substitution",
-   "hash": "a2cb176c",
+   "hash": "7fce2ac7",
    "source": "rule",
    "from": "steps",
    "classes": [
