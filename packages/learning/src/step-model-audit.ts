@@ -24,6 +24,15 @@ const CLAUDE_FAMILIES: readonly string[] = [
   "alsys", "alsysw", "alform", "aoconj", "pow",
   // geometry, coordinates and vectors
   "asdist3", "atmag", "aeperar", "afapr",
+  // the 80 families whose steps stated wrong arithmetic (1 Dec 2026): Classes 1–8 topics, then senior topics
+  "abdiag", "abdisp", "abside", "absolid", "accal", "acp2r", "ad1000", "addur", "adm2h", "adwtcap", "aecons", "aedec",
+  "aehund", "aepair", "afmissd", "afnim", "afriver", "agmix", "ahrec", "ahrhy", "ahtile", "aifmul", "aipack", "aipi",
+  "ajb10", "ajcip", "ajdisc", "ajpl", "ajsi", "ajudig", "akcrypt", "akdivd", "akodd", "akscid", "alldiv", "alrule",
+  "altria", "amplaces", "amterm",
+  "ancong", "anheight", "anncr", "ansecpt", "antable", "aoarr", "aogeoc", "aohm", "aoinex", "aoncr", "apbin", "apexlog",
+  "apsumk", "aqking", "archain", "areccentric", "arerror", "arlinapp", "arlinapp2", "asadd3", "asaddp", "asangl", "asbayes", "ascpow",
+  "aspairang", "asparl3", "asparld", "asperpd", "asplaned", "asplang", "atarc", "atarea", "atcv", "avmarked", "avpmiss", "avrem",
+  "aqgst", "aqrd", "aqshare", "pint", "subst",
 ];
 /** Every migrated family: Claude's (above) and Codex's (step-model-codex.ts). */
 export const STEP_MODEL_FAMILIES: readonly string[] = [...CLAUDE_FAMILIES, ...CODEX_FAMILIES];

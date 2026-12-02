@@ -134,6 +134,13 @@ const isqrt = (n: number): number | null => {
 };
 const B = (id: string, kind: Bug["kind"], competency: string, says: string, predict: Value | null, probe?: string): Bug => ({ id, kind, competency, says, predict, ...(probe ? { probe } : {}) });
 const step = (id: string, op: string, competency: string, inputs: (number | string)[], value: Value): Step => ({ id, op, competency, inputs, value });
+/** step-model@1: a fraction simplified: top and bottom each divided by their HCF (when it is more than 1), then written. */
+const simpSteps = (a: number, q: number, g: number): Step[] => [
+  ...(g > 1 ? [step("simplify-top", "divide", RN, [a, g], a / g), step("simplify-bottom", "divide", RN, [q, g], q / g)] : []),
+  step("simplify", "simplify", RN, [`${a}/${q}`], `${a / g}/${q / g}`),
+];
+const SIMP_WHY: Record<string, string[]> = { "simplify-top": ["Dividing the top and the bottom by the same number (their HCF) gives an equal fraction in simplest form."], "simplify-bottom": ["Dividing the top and the bottom by the same number (their HCF) gives an equal fraction in simplest form."] };
+const SIMP_SAY = { "simplify-top": "Divide the top by their HCF", "simplify-bottom": "Divide the bottom by their HCF" };
 const vs = (v: Value) => (typeof v === "number" ? (Number.isInteger(v) ? String(v).replace(/^-/, "−") : fmt(v)) : String(v));
 /** A learner-facing sentence for an arithmetic step, with an optional label per step id. */
 const say = (labels: Record<string, string> = {}) => (s: Step) => {
@@ -720,13 +727,15 @@ export const B13: Def[] = [
       const radius = g ? w.divide("radius", 7 * k, 2) : qn(r);
       const square = w.multiply("radius-square", radius, radius);
       if (a === 0) {
-        const flat = w.op("flat", "multiply", [qn(PI7), square], { competency: CIRC });
+        const reducedSquare = w.divide("cancel-seven", square, 7);
+        const flat = w.op("flat", "multiply", [22, reducedSquare], { competency: CIRC });
         const curved = w.multiply(s ? "curved" : "surface", s ? 2 : 4, flat);
         if (s) w.add("total", curved, flat);
         return { steps: w.steps, answer: dec(qm(qm(PI7, Q(s ? 3 : 4)), qm(r, r))) };
       }
       const cube = w.multiply("radius-cube", square, radius);
-      const timesPi = w.multiply("times-pi", qn(PI7), cube);
+      const reducedCube = w.divide("cancel-seven", cube, 7);
+      const timesPi = w.multiply("times-pi", 22, reducedCube);
       const factor = s ? 2 : 4;
       w.named("volume-rule", "recall", [factor], s ? "A hemisphere uses two thirds" : "A sphere uses four thirds");
       const timesFactor = w.multiply("times-factor", factor, timesPi);
@@ -766,10 +775,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "volume-rule": ["Take the constant for the whole sphere or halve it for a hemisphere."], "radius-square": ["Use the radius twice for a square."], "radius-cube": ["A volume needs the cube of the radius."], "times-pi": ["The volume formula includes π."], "times-factor": ["Multiply by four for a sphere or two for a hemisphere before dividing by three."], "surface": ["A sphere's surface is exactly four times the area of its biggest circle: 4πr²."], "radius": ["The rules use the radius, which is half the diameter."], "volume": ["A sphere's volume is 4/3 π r³."], "curved": ["A hemisphere's curved surface is half the sphere's surface, 2πr²."], "flat": ["A solid hemisphere also has a flat circle on top."], "total": ["The total surface is the curved part plus the flat circle."] };
+      const w: Record<string, string[]> = { "cancel-seven": ["With π = 22/7, divide by seven first rather than multiply by a rounded decimal."], "volume-rule": ["Take the constant for the whole sphere or halve it for a hemisphere."], "radius-square": ["Use the radius twice for a square."], "radius-cube": ["A volume needs the cube of the radius."], "times-pi": ["The volume formula includes π."], "times-factor": ["Multiply by four for a sphere or two for a hemisphere before dividing by three."], "surface": ["A sphere's surface is exactly four times the area of its biggest circle: 4πr²."], "radius": ["The rules use the radius, which is half the diameter."], "volume": ["A sphere's volume is 4/3 π r³."], "curved": ["A hemisphere's curved surface is half the sphere's surface, 2πr²."], "flat": ["A solid hemisphere also has a flat circle on top."], "total": ["The total surface is the curved part plus the flat circle."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ "volume-rule": "Recall the volume rule", "radius-square": "Square the radius", "radius-cube": "Multiply by the radius again", "times-pi": "Multiply by π", "times-factor": "Apply the sphere or hemisphere factor", radius: "Radius", surface: "Surface area 4πr²", curved: "Curved surface 2πr²", flat: "Flat face πr²", total: "Total surface area", volume: "Volume" }),
+    explain: say({ "cancel-seven": "Divide by the 7 in 22/7", "volume-rule": "Recall the volume rule", "radius-square": "Square the radius", "radius-cube": "Multiply by the radius again", "times-pi": "Multiply by the 22 in 22/7", "times-factor": "Apply the sphere or hemisphere factor", radius: "Radius", surface: "Surface area 4πr²", curved: "Curved surface 2πr²", flat: "Multiply by 22 to get the circle area πr²", total: "Total surface area", volume: "Volume" }),
     domain: SPH_DOM,
     difficulty: ([, s, , g]) => (!s && !g ? 1 : s && g ? 3 : 2),
     figure: ([k, s, , g]) => (s ? null : { type: "solid", name: "sphere", dims: [g ? `d = ${7 * k} cm` : `r = ${D(7 * k, 2)} cm`] }),
@@ -1636,9 +1645,11 @@ export const B13: Def[] = [
       w.named("rate", "recall", [rate], hand ? "The hour hand moves 30 degrees per hour" : "The minute hand moves 6 degrees per minute");
       const angle = w.op("angle", "multiply", [hand ? t : 5 * t, rate], { competency: MMUL }); // elapsed hours or minutes as given
       const measure = ask ? w.multiply("diameter", 2, L) : w.multiply("radius-square", L, L);
-      const whole = w.op("whole", "multiply", [qn(pi), measure], { competency: CIRC });
-      const fraction = w.divide("fraction", angle, 360);
-      w.multiply("part", fraction, whole);
+      const whole = pi === PI7
+        ? w.op("whole", "multiply", [22, w.divide("cancel-seven", measure, 7)], { competency: CIRC })
+        : w.op("whole", "multiply", [qn(pi), measure], { competency: CIRC });
+      const numerator = w.multiply("part-numerator", angle, whole);
+      w.divide("part", numerator, 360);
       return { steps: w.steps, answer: dec(qm(q(angle.value, 360), qm(pi, Q(measure.value)))) };
     },
     // independent: count the marks the hand passes (minute marks out of 60, or hour marks out of 12); the circle's area as ½ × circumference × radius
@@ -1667,10 +1678,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { rate: ["Over a full 360-degree turn, the minute hand takes 60 minutes and the hour hand takes 12 hours."], "diameter": ["The circumference is π times the diameter."], "radius-square": ["The full circle area uses the radius squared."], "fraction": ["The same fraction applies to arc length or area."], "angle": ["A full turn of 360° takes 60 minutes, so the minute hand turns 6° each minute."], "whole": ["The hand sweeps part of a circle, so we find the whole circle's area."], "part": ["The angle turned out of 360° is the fraction of the circle swept."] };
+      const w: Record<string, string[]> = { rate: ["Over a full 360-degree turn, the minute hand takes 60 minutes and the hour hand takes 12 hours."], "diameter": ["The circumference is π times the diameter."], "radius-square": ["The full circle area uses the radius squared."], "cancel-seven": ["With π = 22/7, divide the diameter or radius squared by seven first."], "part-numerator": ["Multiply the whole-circle measure by the angle before dividing to keep the exact fraction."], "angle": ["Multiply the time by the chosen hand’s rotation rate."], "whole": ["Find the full area for the sweep, or the full circumference for the tip’s distance."], "part": ["The angle turned out of 360° is the fraction of the circle swept."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ rate: "Recall the rotation rate", diameter: "Double the hand length for the diameter", "radius-square": "Square the radius for the circle area", fraction: "Divide the angle by a full turn", angle: "Angle turned", whole: "Whole circle", part: "The part turned" }),
+    explain: say({ rate: "Recall the rotation rate", diameter: "Double the hand length for the diameter", "radius-square": "Square the radius for the circle area", "cancel-seven": "Divide by the 7 in 22/7", "part-numerator": "Multiply the whole-circle measure by the angle", angle: "Angle turned", whole: "Whole circle", part: "Divide by 360 to find the part turned" }),
     domain: CLK_DOM,
     cap: 300,
     difficulty: ([, t, hand]) => (!hand && [3, 6, 9].includes(t) ? 1 : !hand ? 2 : 3),
@@ -1836,7 +1847,7 @@ export const B13: Def[] = [
       let m = qq / g;
       while (m % 2 === 0) m /= 2;
       while (m % 5 === 0) m /= 5;
-      return { steps: [step("simplify", "divide", RN, [`${p[0]}/${qq}`, g], `${p[0] / g}/${qq / g}`), step("factors", "note", RN, [`denominator ${qq / g}: ${m === 1 ? "only 2s and 5s" : `has the factor ${m}`}`], "")], answer: m === 1 ? 0 : 1 };
+      return { steps: [...simpSteps(p[0], qq, g), step("factors", "note", RN, [`denominator ${qq / g}: ${m === 1 ? "only 2s and 5s" : `has the factor ${m}`}`], "")], answer: m === 1 ? 0 : 1 };
     },
     // independent: do the long division and see whether it stops within 60 digits
     validate: (p, v) => v === (digitsUntilExact(p[0], termQ(p)) === null ? 1 : 0),
@@ -1853,10 +1864,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "simplify": ["A fraction must be in its simplest form before its denominator is tested."], "factors": ["A fraction ends as a decimal exactly when its simplified denominator has no prime factors except 2 and 5, because only those divide powers of 10."] };
+      const w: Record<string, string[]> = { ...SIMP_WHY, "simplify": ["A fraction must be in its simplest form before its denominator is tested."], "factors": ["A fraction ends as a decimal exactly when its simplified denominator has no prime factors except 2 and 5, because only those divide powers of 10."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ simplify: "Simplify first", factors: "Look at the denominator's prime factors" }),
+    explain: say({ ...SIMP_SAY, simplify: "Simplify first", factors: "Look at the denominator's prime factors" }),
     domain: TERM_DOM,
     cap: 300,
     difficulty: ([p, , , mi]) => (mi === 0 ? 1 : p % TERM_M[mi] === 0 ? 3 : 2),
@@ -1886,7 +1897,7 @@ export const B13: Def[] = [
       let n = 0;
       while (d % 2 === 0) (d /= 2), m++;
       while (d % 5 === 0) (d /= 5), n++;
-      return { steps: [step("simplify", "divide", RN, [`${p[0]}/${qq}`, g], `${p[0] / g}/${qq / g}`), step("factors", "note", RN, [`${qq / g} = 2${sup(m)} × 5${sup(n)}`], ""), step("places", "note", RN, ["the larger power"], Math.max(m, n))], answer: Math.max(m, n) };
+      return { steps: [...simpSteps(p[0], qq, g), step("factors", "note", RN, [`${qq / g} = 2${sup(m)} × 5${sup(n)}`], ""), step("places", "note", RN, ["the larger power"], Math.max(m, n))], answer: Math.max(m, n) };
     },
     // independent: long division, counting digits until the remainder is 0
     validate: (p, v) => v === digitsUntilExact(p[0], plQ(p)),
@@ -1906,10 +1917,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "simplify": ["A fraction must be in its simplest form before its denominator is tested."], "factors": ["Writing the denominator as 2s and 5s shows which power of 10 it fits into."], "places": ["The decimal needs as many places as the larger of the two powers, since that power of 10 is the first one the denominator divides."] };
+      const w: Record<string, string[]> = { ...SIMP_WHY, "simplify": ["A fraction must be in its simplest form before its denominator is tested."], "factors": ["Writing the denominator as 2s and 5s shows which power of 10 it fits into."], "places": ["The decimal needs as many places as the larger of the two powers, since that power of 10 is the first one the denominator divides."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ simplify: "Simplify", factors: "Denominator", places: "Places" }),
+    explain: say({ ...SIMP_SAY, simplify: "Simplify", factors: "Denominator", places: "Places" }),
     domain: PL_DOM,
     cap: 300,
     difficulty: ([p, m, n]) => (gcd(p, plQ([p, m, n])) > 1 ? 3 : m === 0 || n === 0 ? 1 : 2),
@@ -2254,6 +2265,7 @@ export const B13: Def[] = [
         return { steps: w.steps, answer };
       }
       if (mode === 3) {
+        w.named("alt-locate", "identify", ["AB is the chord; C is on the opposite side of AB from T"], "");
         w.named("alt", "read-angle", ["The tangent–chord angle equals the angle in the alternate segment"], x);
         return { steps: w.steps, answer: x };
       }
@@ -2300,10 +2312,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "right-total": ["Both tangents make right angles with the radii."], "after-right": ["Remove the two known right angles before subtracting the third known angle."], "base-total": ["These two angles share what is left of the triangle’s 180°."], "right": ["A tangent meets the radius at right angles."], "quad": ["The four angles of a four-sided shape add up to 360°."], "equal": ["Two tangents from the same outside point are equal, so the triangle they make with the chord is isosceles."], "base": ["The two base angles of an isosceles triangle are equal, so they share what is left of 180°."], "pab": ["The two base angles of an isosceles triangle are equal, so they share what is left of 180°."], "oab": ["The tangent and radius make 90°, so the angle beside it is 90° minus the other part."], "alt": ["The alternate segment theorem says the angle between a tangent and a chord equals the angle in the other segment."] };
+      const w: Record<string, string[]> = { "right-total": ["Both tangents make right angles with the radii."], "after-right": ["Remove the two known right angles before subtracting the third known angle."], "base-total": ["These two angles share what is left of the triangle’s 180°."], "right": ["A tangent meets the radius at right angles."], "quad": ["The four angles of a four-sided shape add up to 360°."], "equal": ["Two tangents from the same outside point are equal, so the triangle they make with the chord is isosceles."], "base": ["The two base angles of an isosceles triangle are equal, so they share what is left of 180°."], "pab": ["The two base angles of an isosceles triangle are equal, so they share what is left of 180°."], "oab": ["The tangent and radius make 90°, so the angle beside it is 90° minus the other part."], "alt-locate": ["The segment across the chord from the tangent arm contains C, where we need the angle."], "alt": ["The alternate segment theorem says the angle between a tangent and a chord equals the angle in the other segment."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ "right-total": "Add the two right angles", "after-right": "Subtract the right angles from the full turn", "base-total": "Subtract the given angle from 180°", right: "Tangent ⟂ radius", quad: "Angles of OAPB add to 360°", equal: "Equal tangents", base: "Base angle", pab: "∠PAB", oab: "∠OAB = 90° − ∠PAB", alt: "Alternate segment theorem" }),
+    explain: say({ "right-total": "Add the two right angles", "after-right": "Subtract the right angles from the full turn", "base-total": "Subtract the given angle from 180°", right: "Tangent ⟂ radius", quad: "Angles of OAPB add to 360°", equal: "Equal tangents", base: "Base angle", pab: "∠PAB", oab: "∠OAB = 90° − ∠PAB", "alt-locate": "Find the chord and the angle in the opposite segment", alt: "Use the alternate segment theorem to read the angle" }),
     domain: TG_DOM,
     difficulty: ([, mode]) => (mode === 0 ? 1 : mode === 1 ? 2 : 3),
     word: ([u, mode]) => {
