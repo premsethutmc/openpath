@@ -65,7 +65,12 @@ const itemSignature = (p: Problem) => {
   return [p.id, p.prompt, p.answer, (p.options ?? []).join("|"), p.bugs.map((b) => `${b.id}:${b.kind}:${b.competency}:${b.says}:${JSON.stringify(b.predict)}:${b.probe ?? ""}${b.evidence ? `:evidence=${JSON.stringify(b.evidence)}` : ""}`).join(";"), p.steps.map((st) => `${st.competency}=${explainStep(p, st)}`).join("|"), difficultyOf(p), probes, ...(p.figure ? [JSON.stringify(p.figure)] : []), ...(NEW_TYPES.has(p.type) ? [p.type] : []), ...(def.grade ? [`grade=${def.grade(typed.params)}`] : [])].join("¦");
 };
 
+// regen-jobs@1: results a generating script had computed on its worker threads (scripts/parallel.ts); absent elsewhere
+const precomputed = () => (globalThis as { __openpathPrecomputed?: { spec: Map<string, FamilySpec | null>; validate: Map<string, ValidationReport> } }).__openpathPrecomputed;
+
 export function familySpec(fam: string): FamilySpec | null {
+  const pre = precomputed()?.spec;
+  if (pre?.has(fam)) return pre.get(fam)!;
   const def = FAMILIES.get(fam);
   if (!def?.domain) return null;
   const { items, excluded } = pool(fam);
@@ -156,6 +161,8 @@ function checkItem(p: Problem, out: string[]) {
 }
 
 export function validateFamily(fam: string, seed = 20261019): ValidationReport {
+  const pre = seed === 20261019 ? precomputed()?.validate.get(fam) : undefined;
+  if (pre) return pre;
   const def = FAMILIES.get(fam)!;
   const det: string[] = [];
   const { items, excluded } = pool(fam);

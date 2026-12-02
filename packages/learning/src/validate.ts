@@ -13,6 +13,9 @@ import { moduleQuestions } from "./library";
 export const VALIDATION_POLICY = "validate@1";
 
 export function validateModule(m: Module): string[] {
+  // regen-jobs@1: computed on a worker thread of a generating script (scripts/parallel.ts); absent elsewhere
+  const pre = (globalThis as { __openpathPrecomputed?: { module: Map<string, string[]> } }).__openpathPrecomputed?.module.get(m.competency);
+  if (pre) return pre;
   const out: string[] = [];
   if (!graph.byId.has(m.competency)) return [`unknown competency ${m.competency}`];
   const phases = moduleQuestions(m);
