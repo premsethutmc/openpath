@@ -341,6 +341,7 @@ export const B04: Def[] = [
     solve: ([h, f]) => ({
       steps: [
         { id: "hours", op: "quotient", competency: TIME, inputs: [60 * h + 5 * f, 60], value: h },
+        { id: "in-minutes", op: "multiply", competency: TIME, inputs: [h, 60], value: 60 * h },
         { id: "left", op: "subtract", competency: TIME, inputs: [60 * h + 5 * f, 60 * h], value: 5 * f },
       ],
       answer: `(${h}, ${5 * f})`,
@@ -362,8 +363,10 @@ export const B04: Def[] = [
     variants: () => [],
     stepWhy: (s) => (s.id === "hours"
         ? ["60 minutes make one hour, so each full group of 60 minutes is one hour."]
+        : s.id === "in-minutes"
+        ? ["To see what is left over, we find how many minutes the whole hours use up."]
         : ["The minutes that do not fill a whole hour are left over as minutes."]),
-    explain: (s) => (s.id === "hours" ? `${s.inputs[0]} minutes holds ${pl(Number(s.value), "group")} of 60 minutes: ${pl(Number(s.value), "hour")}` : `${s.inputs[0]} − ${s.inputs[1]} = ${s.value} minutes left over`),
+    explain: (s) => (s.id === "hours" ? `${s.inputs[0]} minutes holds ${pl(Number(s.value), "group")} of 60 minutes: ${pl(Number(s.value), "hour")}` : s.id === "in-minutes" ? `${pl(Number(s.inputs[0]), "hour")} ${Number(s.inputs[0]) === 1 ? "is" : "are"} ${s.inputs[0]} × 60 = ${s.value} minutes` : `${s.inputs[0]} − ${s.inputs[1]} = ${s.value} minutes left over`),
     domain: [[1, 8], [0, 11]],
     difficulty: ([h, f]) => (h === 1 ? 1 : h <= 3 || f === 0 ? 2 : 3),
     word: ([h, f]) => `${h <= 3 ? "A Tamil film lasts" : "A train journey from Chennai to Madurai takes"} ${60 * h + 5 * f} minutes. How long is it in hours and minutes? Write (hours, minutes).`,
@@ -1521,6 +1524,8 @@ export const B04: Def[] = [
       // step-model@1: how far off = the larger − the smaller; kilograms become grams (× 1000) before the grams are added
       if (p[0] === 0) return { steps: [sp("off", "subtract", EST, [Math.max(a, b), Math.min(a, b)], W.ans)], answer: W.ans };
       if (p[0] === 2) return { steps: [sp("grams", "multiply", "MATH.measurement.standard-mass", [a, 1000], 1000 * a), sp("work", "add", EST, [1000 * a, b], W.ans)], answer: W.ans };
+      // derived@1: litres become millilitres (× 1000) before the mugs are counted
+      if (p[0] === 3) return { steps: [sp("millilitres", "multiply", "MATH.measurement.capacity", [a / 1000, 1000], a), sp("work", W.op, EST, W.inputs, W.ans)], answer: W.ans };
       return { steps: [sp("work", W.op, EST, W.inputs, W.ans)], answer: W.ans };
     },
     // independent: count it out (kilograms one by one, glasses poured one at a time)
@@ -1563,6 +1568,8 @@ export const B04: Def[] = [
         ? ["To check an estimate we see how far it is from the real measure, which is the difference between them."]
         : s.id === "grams"
           ? ["Both weights must be in one unit before they can be added, so we change kilograms into grams: 1 kg = 1000 g."]
+        : s.id === "millilitres"
+          ? ["Both amounts must be in one unit before we can see how many times one fits into the other, so we change litres into millilitres: 1 L = 1000 mL."]
           : s.op === "add"
             ? ["With both weights in grams, the total is the two added together."]
             : ["We see how many times the small amount fits into the big one, which tells how many fills are needed."]),
@@ -1570,6 +1577,8 @@ export const B04: Def[] = [
       ? `${s.inputs[0]} and ${s.inputs[1]} differ by ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`
       : s.id === "grams"
         ? `${s.inputs[0]} kg in grams: ${s.inputs[0]} × 1000 = ${s.value} g`
+      : s.id === "millilitres"
+        ? `${s.inputs[0]} L in millilitres: ${s.inputs[0]} × 1000 = ${s.value} mL`
         : s.op === "add"
           ? `${s.inputs[0]} g and ${s.inputs[1]} g together are ${s.value} g`
           : `${s.inputs[0]} mL holds ${s.inputs[1]} mL this many times: ${s.value}`),
@@ -2323,11 +2332,12 @@ export const B04: Def[] = [
     solve: ([mode, x]) => {
       if (mode === 2) {
         const N = durSecs(x);
-        return { steps: [sp("minutes", "quotient", TIME, [N, 60], Math.floor(N / 60)), sp("left", "subtract", TIME, [N, 60 * Math.floor(N / 60)], N % 60)], answer: `(${Math.floor(N / 60)}, ${N % 60})` };
+        return { steps: [sp("minutes", "quotient", TIME, [N, 60], Math.floor(N / 60)), sp("in-seconds", "multiply", TIME, [Math.floor(N / 60), 60], 60 * Math.floor(N / 60)), sp("left", "subtract", TIME, [N, 60 * Math.floor(N / 60)], N % 60)], answer: `(${Math.floor(N / 60)}, ${N % 60})` };
       }
       const [a, b, c, d] = durParts(mode, x);
       const small = b + d;
-      return { steps: [sp("small", "add", ADD, [b, d], small), sp("big", "add", ADD, [a, c, small >= 60 ? 1 : 0], a + c + (small >= 60 ? 1 : 0))], answer: `(${a + c + (small >= 60 ? 1 : 0)}, ${small % 60})` };
+      // derived@1: two numbers per step: the big units, then the 1 carried (when there is one)
+      return { steps: [sp("small", "add", ADD, [b, d], small), sp("big", "add", ADD, [a, c], a + c), ...(small >= 60 ? [sp("carry-in", "add", ADD, [a + c, 1], a + c + 1)] : [])], answer: `(${a + c + (small >= 60 ? 1 : 0)}, ${small % 60})` };
     },
     // independent: everything in the small unit, counted one at a time; the answer must give the same total with the small part under 60
     validate: ([mode, x], v) => {
@@ -2364,12 +2374,16 @@ export const B04: Def[] = [
     variants: () => [],
     stepWhy: (s) => (s.id === "small"
         ? ["We add the smaller units first. Every 60 of them makes one of the bigger unit, which is carried."]
+        : s.id === "in-seconds"
+        ? ["To see what is left over, we find how many seconds the whole minutes use up."]
+        : s.id === "carry-in"
+        ? ["The 60 small units made one more big unit, so it is added to the big units."]
         : s.id === "big"
           ? ["Then we add the bigger units, including any one carried from the smaller units."]
           : s.id === "minutes"
             ? ["60 seconds make one minute, so each full group of 60 seconds is a minute."]
             : ["The seconds that do not fill a whole minute are left over as seconds."]),
-    explain: (s) => (s.id === "small" ? `${s.inputs[0]} + ${s.inputs[1]} = ${s.value}${Number(s.value) >= 60 ? `, which is 1 and ${Number(s.value) - 60} more` : ""}` : s.id === "big" ? `${s.inputs[0]} + ${s.inputs[1]}${s.inputs[2] ? " + 1 carried" : ""} = ${s.value}` : s.id === "minutes" ? `${s.inputs[0]} seconds hold ${s.value} groups of 60` : `${s.value} seconds are left over`),
+    explain: (s) => (s.id === "small" ? `${s.inputs[0]} + ${s.inputs[1]} = ${s.value}${Number(s.value) >= 60 ? `, which is 1 and ${Number(s.value) - 60} more` : ""}` : s.id === "carry-in" ? `Add the 1 carried: ${s.inputs[0]} + 1 = ${s.value}` : s.id === "big" ? `${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "minutes" ? `${s.inputs[0]} seconds hold ${s.value} groups of 60` : s.id === "in-seconds" ? `${s.inputs[0]} minutes are ${s.inputs[0]} × 60 = ${s.value} seconds` : `${s.value} seconds are left over`),
     domain: [[0, 2], [0, 99]],
     difficulty: ([mode, x]) => (mode === 2 ? 2 : durParts(mode, x)[1] + durParts(mode, x)[3] >= 60 ? 3 : 1),
     word: ([mode, x]) => {
