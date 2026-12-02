@@ -8,7 +8,7 @@
 import type { Bug, Def, InstanceTeaching, Step, Value, Visual } from "../family-kit";
 import { b1Object } from "../typed-contract.ts";
 import { fmt, gcd } from "../family-kit";
-import { stepModel } from "../step-model";
+import { runningSteps, stepModel } from "../step-model";
 import { evaluate, parse } from "../answer-types";
 
 const MOD = "MATH.number.modular-arithmetic";
@@ -1583,7 +1583,7 @@ export const B14: Def[] = [
     solve: ([a, b, c, s]) => {
       const k = [a, b, c][s];
       const T = a + b + c;
-      return { steps: [step("total", "add", "MATH.number.addition", [a, b, c], T), step("hundredfold", "multiply", PCT, [k, 100], 100 * k), step("percent", "divide", PCT, [100 * k, T], dv((100 * k) / T))], answer: dv((100 * k) / T) };
+      return { steps: [...runningSteps("total", "add", "MATH.number.addition", [a, b, c], { part: "total-sum" }), step("hundredfold", "multiply", PCT, [k, 100], 100 * k), step("percent", "divide", PCT, [100 * k, T], dv((100 * k) / T))], answer: dv((100 * k) / T) };
     },
     // independent: share out 100% among the children one at a time
     validate: ([a, b, c, s], v) => {
@@ -1610,10 +1610,10 @@ export const B14: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "total": ["A percentage is a part out of the whole, so we need the whole first."], "percent": ["Dividing the part by the whole and multiplying by 100 gives the percentage."] };
+      const w: Record<string, string[]> = { "total": ["A percentage is a part out of the whole, so we need the whole first."], "total-sum#": ["A percentage is a part out of the whole, so we need the whole first: add the groups two at a time."], "percent": ["Dividing the part by the whole and multiplying by 100 gives the percentage."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "total" ? `Whole class: ${s.inputs.join(" + ")} = ${s.value}` : s.id === "hundredfold" ? `${s.inputs[0]} out of the whole, as a number out of 100: ${s.inputs[0]} × 100 = ${s.value}` : `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}%`),
+    explain: (s) => (s.id.startsWith("total-sum") ? `Add the groups, two at a time: ${s.inputs.join(" + ")} = ${s.value}` : s.id === "total" ? `Add the last group: ${s.inputs.join(" + ")} = ${s.value}, the whole class` : s.id === "hundredfold" ? `${s.inputs[0]} out of the whole, as a number out of 100: ${s.inputs[0]} × 100 = ${s.value}` : `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}%`),
     domain: [[1, 40], [1, 40], [1, 40], [0, 2]],
     keep: ([a, b, c, s]) => (1000 * [a, b, c][s]) % (a + b + c) === 0,
     cap: 300,
@@ -1771,10 +1771,12 @@ export const B14: Def[] = [
       const r = stepModel(GM);
       const ends = r.add("marks-sum", g.lows[0], g.lows[0] + g.h);
       const xs = [r.divide("marks", ends, 2)];
-      for (let i = 1; i < 5; i++) xs.push(r.add(`mark${i + 1}`, xs[i - 1], g.h));
+      // derived@1: the class width read off the first class, each sum two numbers at a time
+      const h = r.subtract("width", g.lows[0] + g.h, g.lows[0]);
+      for (let i = 1; i < 5; i++) xs.push(r.add(`mark${i + 1}`, xs[i - 1], h));
       const fx = xs.map((x, i) => r.multiply(`fx${i + 1}`, g.fs[i], x));
-      const sfx = r.add("fx", ...fx);
-      const sf = r.op("f", "add", g.fs, { competency: "MATH.number.addition" });
+      const sfx = r.running("fx", "add", fx, { part: "fx-sum" });
+      const sf = r.running("f", "add", g.fs, { part: "f-sum", competency: "MATH.number.addition" });
       r.op("mean", "divide", [sfx, sf], { competency: AVG });
       return { steps: r.steps, answer: dv(g.mean) };
     },
@@ -1797,10 +1799,10 @@ export const B14: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "marks-sum": ["The middle of a class is halfway between its ends: add the ends, then halve."], "marks": ["In grouped data we do not know each value, so we use the middle of each class to stand for it."], "mark#": ["The classes are all the same width, so each class mark is one class width more than the one before."], "fx#": ["Each class mark counts as many times as its frequency."], "fx": ["Adding f × x for every class gives the total of all the values."], "f": ["Adding the frequencies counts the values."], "mean": ["The mean is the total divided by the count."] };
+      const w: Record<string, string[]> = { "marks-sum": ["The middle of a class is halfway between its ends: add the ends, then halve."], "marks": ["In grouped data we do not know each value, so we use the middle of each class to stand for it."], "width": ["The classes are all the same width; the first class's ends show it."], "mark#": ["The classes are all the same width, so each class mark is one class width more than the one before."], "fx-sum#": ["Adding f × x for every class, two at a time, gives the total of all the values."], "f-sum#": ["Adding the frequencies, two at a time, counts the values."], "fx#": ["Each class mark counts as many times as its frequency."], "fx": ["Adding f × x for every class gives the total of all the values."], "f": ["Adding the frequencies counts the values."], "mean": ["The mean is the total divided by the count."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "marks-sum" ? `Ends of the first class: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "marks" ? `Class mark = ${s.inputs[0]} ÷ 2 = ${s.value}` : /^mark\d/.test(s.id) ? `Next class mark: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : /^fx\d/.test(s.id) ? `f × x: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "fx" ? `Σfx = ${s.inputs.join(" + ")} = ${s.value}` : s.id === "f" ? `Σf = ${s.inputs.join(" + ")} = ${s.value}` : `Mean = ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "marks-sum" ? `Ends of the first class: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "marks" ? `Class mark = ${s.inputs[0]} ÷ 2 = ${s.value}` : s.id === "width" ? `Class width: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : /^mark\d/.test(s.id) ? `Next class mark: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : /^fx\d/.test(s.id) ? `f × x: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : /^fx-sum\d/.test(s.id) ? `Add the f × x column: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "fx" ? `Add the last f × x: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}, so Σfx = ${s.value}` : /^f-sum\d/.test(s.id) ? `Add the frequencies: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "f" ? `Add the last frequency: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}, so Σf = ${s.value}` : `Mean = ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`),
     domain: [[0, 5], [0, 2], [0, 199]],
     keep: (p) => {
       const g = grouped(p);
