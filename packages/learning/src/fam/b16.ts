@@ -2022,7 +2022,7 @@ export const B16: Def[] = [
       s.op === "multiply" ? ["Distribute the target across the two denominator terms."] :
       s.op === "subtract" ? ["Collect all x terms on one side and the constants on the other."] :
       ["Divide both sides by the coefficient of x to find the inverse output."],
-    explain: (s) => s.id === "set" ? "Set the function equal to the target: " + s.value : s.id === "multiply" ? "Clear the denominator: " + s.value :
+    explain: (s) => s.id === "set" ? "Set the function equal to the target: " + String(s.value).replace(" = ", " equals ") : s.id === "multiply" ? "Clear the denominator: " + String(s.value).replace(" = ", " equals ") :
       (s.op === "multiply" ? "Distribute the multiplier: " : s.op === "subtract" ? "Collect matching terms: " : "Divide to isolate x: ") +
       n_(Number(s.inputs[0])) + (s.op === "multiply" ? " × " : s.op === "subtract" ? " − " : " ÷ ") + "(" + n_(Number(s.inputs[1])) + ") = " + (s.op === "divide" ? rs(rr(Number(s.inputs[0]), Number(s.inputs[1]))) : s.value),
     domain: [[-5, 5], [-6, 6], [1, 3], [-6, 6], [-6, 6]],
@@ -2760,7 +2760,7 @@ export const B16: Def[] = [
         "quadratic": ["The two conjugate roots give two factors. Multiplying them makes the surds cancel, leaving a quadratic with rational coefficients."],
         "third": ["The cubic is the quadratic times one more linear factor, so dividing leaves that factor and the third root."],
       }),
-    explain: (s) => (s.id === "conjugate" ? `The coefficients are rational, so the conjugate ${s.value} is also a root` : s.id === "quadratic" ? `(x − (${s.inputs[0]}))(x − (${s.inputs[1]})) = ${s.value}` : `Dividing the cubic by ${s.inputs[0]} leaves x − (${s.value}), so the third root is ${s.value}`),
+    explain: (s) => (s.id === "conjugate" ? `The coefficients are rational, so the conjugate ${s.value} is also a root` : s.id === "quadratic" ? `Form the conjugate quadratic: multiplying the factors for ${s.inputs[0]} and ${s.inputs[1]} gives ${s.value}` : `Dividing the cubic by ${s.inputs[0]} leaves x − (${s.value}), so the third root is ${s.value}`),
     domain: [[-4, 4], [0, 4], [-5, 5]],
     cap: 300,
     difficulty: ([u, , r]) => (u === 0 ? 1 : r === 0 || u > 0 ? 2 : 3),
