@@ -6,6 +6,19 @@
  */
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { numericValue } from "../answer-types";
+import { stepModel, type Operand, type StepModel } from "../step-model";
+const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
+const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
+  if(!rs.length)return 0;
+  return rs.reduce<Operand>((t,x,i)=>i===0?x:w.add(i===rs.length-1?id:`${id}-${i}`,t,x),0);
+};
+const readEarly=(w:StepModel,id:string,v:number):Operand=>{w.named(id,"read",[],v);return {id,value:v};};
+const showEarly=(s:Step):string=>{
+ const op=({add:"+",subtract:"−",multiply:"×",divide:"÷"} as Record<string,string>)[s.op];
+ if(s.op==="quotient"||s.op==="remainder")return `Divide ${s.inputs[0]} by ${s.inputs[1]}. The ${s.op==="quotient"?"whole-number quotient":"remainder"} is ${s.value}.`;
+ return op&&s.inputs.length===2?`Work out ${s.inputs[0]} ${op} ${s.inputs[1]} = ${s.value}.`:`The working gives ${s.value}.`;
+};
+
 
 const PATR = "MATH.algebra.pattern-rules";
 const GROW = "MATH.algebra.growing-patterns";
@@ -979,30 +992,21 @@ export const B05: Def[] = [
       const u = UNITS[kind];
       return `${op ? "Subtract" : "Add"}: ${say(kind, b1, s1)} ${op ? "−" : "+"} ${say(kind, b2, s2)}. Write the answer as (${u.big}, ${u.small}); for example, 3 ${u.big} 45 ${u.small} is (3, 45).`;
     },
-    solve: ([kind, op, A, B]) => {
-      const f = UNITS[kind].f;
-      const { big: U, small: u } = UNITS[kind];
-      const [b1, s1] = mixed(kind, A);
-      const [b2, s2] = mixed(kind, B);
-      if (op === 0) {
-        const s = s1 + s2;
-        return {
-          steps: [
-            { id: "small", op: "add", competency: ADDSUB, inputs: [s1, s2, U, u], value: s },
-            { id: "regroup", op: "regroup", competency: CONV, inputs: [s, f, U, u], value: s - f },
-            { id: "big", op: "add", competency: MIX, inputs: [b1, b2, 1, U, u], value: b1 + b2 + 1 },
-          ],
-          answer: tup(b1 + b2 + 1, s - f),
-        };
+    solve: ([kind,op,A,B])=>{
+      const f=UNITS[kind].f,[b1,s1]=mixed(kind,A),[b2,s2]=mixed(kind,B),w=stepModel(MIX);
+      let big:Operand,small:Operand;
+      if(op===0){
+        const sum=w.op("small","add",[s1,s2],{competency:ADDSUB});
+        small=w.subtract("regroup",sum,f);
+        big=w.add("big",w.add("larger-sum",b1,b2),1);
+      }else{
+        const enriched=w.add("borrow",s1,f);
+        small=w.op("small","subtract",[enriched,s2],{competency:ADDSUB});
+        big=w.subtract("big",w.subtract("borrow-larger",b1,1),b2);
       }
-      return {
-        steps: [
-          { id: "borrow", op: "regroup", competency: CONV, inputs: [s1, f, U, u], value: s1 + f },
-          { id: "small", op: "subtract", competency: ADDSUB, inputs: [s1 + f, s2, U, u], value: s1 + f - s2 },
-          { id: "big", op: "subtract", competency: MIX, inputs: [b1 - 1, b2, U, u], value: b1 - 1 - b2 },
-        ],
-        answer: tup(b1 - 1 - b2, s1 + f - s2),
-      };
+      const ans=tup(valEarly(big),valEarly(small));
+      w.named("result","assemble mixed units",[big,small],ans);
+      return {steps:w.steps,answer:ans};
     },
     // independent: change both measures into the small unit, add or subtract, and compare with the answer
     validate: ([kind, op, A, B], v) => {
@@ -1041,25 +1045,8 @@ export const B05: Def[] = [
       return [tup(Math.floor(tot / f) + 1, tot % f), tup(Math.max(0, Math.floor(tot / f) - 1), tot % f), tup(Math.floor(tot / f), near)];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "regroup"
-        ? ["The small unit has reached a whole big unit or more, so we change that part into the big unit."]
-        : s.id === "borrow"
-          ? ["There are not enough of the small unit to take away, so we change one big unit into small units."]
-          : s.id === "small"
-            ? ["We work with the small units first, so any extra or shortage can be passed to the big units."]
-            : ["Then we work with the big units, including any carried or changed."]),
-    explain: (s) => {
-      const [U, u] = s.inputs.slice(-2);
-      return s.id === "regroup"
-        ? `${s.inputs[0]} ${u} = ${s.inputs[1]} ${u} + ${s.value} ${u}: change ${s.inputs[1]} ${u} into 1 ${U}`
-        : s.id === "borrow"
-          ? `Change 1 ${U} into ${s.inputs[1]} ${u}: ${s.inputs[0]} ${u} + ${s.inputs[1]} ${u} = ${s.value} ${u}`
-          : s.id === "small"
-            ? `${u}: ${s.inputs[0]} ${s.op === "add" ? "+" : "−"} ${s.inputs[1]} = ${s.value} ${u}`
-            : s.op === "add"
-              ? `${U}: ${s.inputs[0]} + ${s.inputs[1]} + 1 carried = ${s.value} ${U}`
-              : `${U}: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value} ${U}`;
-    },
+    stepWhy: (s)=>["Work with the smaller units first. Carry or borrow one larger unit, then finish the larger units."],
+    explain: (s)=>s.id==="result"?`Write the result in both units: ${s.value}.`:showEarly(s),
     domain: [[0, 2], [0, 1], [20, 179], [20, 179]],
     cap: 450,
     difficulty: ([kind, op]) => (kind === 0 && op === 0 ? 1 : op === 0 || kind === 0 ? 2 : 3),
@@ -1104,20 +1091,14 @@ export const B05: Def[] = [
       const u = UNITS[kind];
       return `Work out ${n} × ${say(kind, b, s)}. Write the answer as (${u.big}, ${u.small}); for example, 3 ${u.big} 45 ${u.small} is (3, 45).`;
     },
-    solve: ([kind, A, n]) => {
-      const f = UNITS[kind].f;
-      const { big: U, small: u } = UNITS[kind];
-      const [b, s] = mixed(kind, A);
-      const sm = s * n;
-      const carry = Math.floor(sm / f);
-      return {
-        steps: [
-          { id: "small", op: "multiply", competency: MM, inputs: [s, n, U, u], value: sm },
-          { id: "regroup", op: "regroup", competency: CONV, inputs: [sm, f, U, u], value: carry },
-          { id: "big", op: "multiply", competency: MIX, inputs: [b, n, carry, U, u], value: b * n + carry },
-        ],
-        answer: tup(b * n + carry, sm % f),
-      };
+    solve: ([kind,A,n])=>{
+      const f=UNITS[kind].f,[b,s]=mixed(kind,A),w=stepModel(MIX);
+      const sm=w.op("small","multiply",[s,n],{competency:MM});
+      const carry=w.quotient("regroup",sm,f),left=w.remainder("small-left",sm,f);
+      const big=w.add("big",w.multiply("larger-product",b,n),carry);
+      const ans=tup(big.value,left.value);
+      w.named("result","assemble mixed units",[big,left],ans);
+      return {steps:w.steps,answer:ans};
     },
     // independent: add the measure to itself n times in the small unit, then compare
     validate: ([kind, A, n], v) => {
@@ -1146,15 +1127,8 @@ export const B05: Def[] = [
       return [tup(Math.floor(tot / f) + 1, tot % f)];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "small"
-        ? ["We multiply the small units first, so any whole big units they make can be carried."]
-        : s.id === "regroup"
-          ? ["Every full group of small units makes one big unit, so we carry those to the big units."]
-          : ["Then we multiply the big units and add the big units carried from the small ones."]),
-    explain: (s) => {
-      const [U, u] = s.inputs.slice(-2);
-      return s.id === "small" ? `${u}: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value} ${u}` : s.id === "regroup" ? `${s.inputs[0]} ${u} make ${s.value} ${U}${Number(s.inputs[0]) % Number(s.inputs[1]) ? ` and ${Number(s.inputs[0]) % Number(s.inputs[1])} ${u} left over` : ""}` : `${U}: ${s.inputs[0]} × ${s.inputs[1]} + ${s.inputs[2]} = ${s.value} ${U}`;
-    },
+    stepWhy: (s)=>["Multiply the smaller units first. Carry any whole larger units to the larger-unit product."],
+    explain: (s)=>s.id==="result"?`Write the larger units and leftover smaller units: ${s.value}.`:showEarly(s),
     domain: [[0, 2], [20, 99], [2, 9]],
     cap: 400,
     difficulty: ([kind, , n]) => (kind === 0 && n <= 4 ? 1 : n <= 5 ? 2 : 3),
@@ -1188,15 +1162,12 @@ export const B05: Def[] = [
     parse: none,
     reject: (p) => (!inRange(p, [[0, 5], [1, 9], [1, 199]]) || (p[0] === 0 && p[2] > 99) || (p[0] === 4 && p[2] > 9) ? "1 to 9 large units and a small part (up to 99 cm, 9 mm, or 995 g, mL, m or mg)." : null),
     prompt: ([k, b, s]) => `${b} ${CONVK[k].big} ${convSmall(k, s)} ${CONVK[k].small} = how many ${CONVK[k].small}?`,
-    solve: ([k, b, s]) => {
-      const f = CONVK[k].f;
-      return {
-        steps: [
-          { id: "big", op: "multiply", competency: CONV, inputs: [b, f, CONVK[k].big, CONVK[k].small], value: b * f },
-          { id: "add", op: "add", competency: CONV, inputs: [b * f, convSmall(k, s), CONVK[k].big, CONVK[k].small], value: b * f + convSmall(k, s) },
-        ],
-        answer: b * f + convSmall(k, s),
-      };
+    solve: ([k,b,s])=>{
+      const w=stepModel(CONV), { f,big,small }=CONVK[k];
+      w.named("units","read unit relationship",[big,small],f);
+      const bigPart=w.multiply("big",b,{id:"units",value:f});
+      const out=w.add("add",bigPart,convSmall(k,s));
+      return {steps:w.steps,answer:out.value};
     },
     // independent: the inverse — share the answer back into whole large units and what is left over
     validate: ([k, b, s], v) => {
@@ -1227,10 +1198,8 @@ export const B05: Def[] = [
       return [(b + 1) * f + sm, (b - 1) * f + sm, b * f + sm + d, b * f + sm - d].filter((x) => x > 0 && x !== b * f + sm);
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "big"
-        ? ["One big unit is a fixed number of small units, so we multiply to change into the small unit."]
-        : ["Now both parts are in the same small unit, so we can add them."]),
-    explain: (s) => (s.id === "big" ? `${s.inputs[0]} ${s.inputs[2]} = ${s.inputs[0]} × ${s.inputs[1]} ${s.inputs[3]} = ${s.value} ${s.inputs[3]}` : `${s.inputs[0]} ${s.inputs[3]} + ${s.inputs[1]} ${s.inputs[3]} = ${s.value} ${s.inputs[3]}`),
+    stepWhy: (s)=>["Multiply by the number of smaller units in one larger unit, then add the smaller units already given."],
+    explain: (s)=>s.id==="units"?`One ${s.inputs[0]} contains ${s.value} ${s.inputs[1]}.`:showEarly(s),
     domain: [[0, 5], [1, 9], [1, 199]],
     cap: 450,
     difficulty: ([k, , s]) => {
@@ -3108,9 +3077,25 @@ const NUM_MORE: Def[] = [
         `In an addition chart, row ${x} lists the sums ${x} + 0, ${x} + 1, ${x} + 2, … up to ${x} + 10. How many of these 11 sums are even?`,
         `An addition chart has rows 0 to 10 and columns 0 to 10, and each cell shows row + column. How many cells show the sum ${x}?`,
       ][kind],
-    solve: ([kind, x]) => {
-      const ans = kind === 0 ? x + rev(x) : kind === 1 ? palSteps(x) : kind === 2 ? (x % 2 ? 5 : 6) : x <= 10 ? x + 1 : 21 - x;
-      return { steps: [{ id: ["sum", "steps", "row", "diagonal"][kind], op: kind === 0 ? "add" : "count", competency: PATR, inputs: [x], value: ans }], answer: ans };
+    solve: ([kind,x])=>{
+      const w=stepModel(PATR);
+      if(kind===0){
+        const r=readEarly(w,"reversed-digits",rev(x));
+        const out=w.add("sum",x,r);
+        return {steps:w.steps,answer:out.value};
+      }
+      if(kind===1){
+        let k=0, n:Operand=x;
+        while(!isPal(valEarly(n))&&k<30){
+          const reversed=readEarly(w,`reverse-${k}`,rev(valEarly(n)));
+          n=w.add(`reverse-add-${k}`,n,reversed);k++;
+        }
+        w.named("steps","count reverse-and-add turns",[],k);
+        return {steps:w.steps,answer:k};
+      }
+      const ans=kind===2?(x%2?5:6):x<=10?x+1:21-x;
+      w.named("pattern","identify pattern position",[x],ans);
+      return {steps:w.steps,answer:ans};
     },
     // independent: build the sums digit by digit, step through the chart cell by cell
     validate: ([kind, x], v) => {
@@ -3151,14 +3136,8 @@ const NUM_MORE: Def[] = [
     },
     distractors: ([kind, x]) => (kind === 0 ? [x + rev(x) + 10, x + rev(x) - 10, x + rev(x) + 11] : kind === 1 ? [palSteps(x) + 2, 1] : kind === 2 ? [10, 11, 4] : [11, 10, 21 - x === x + 1 ? 9 : Math.abs(10 - x) + 1]),
     variants: () => [],
-    stepWhy: (s) => (s.id === "sum"
-        ? ["A two-digit number and its reverse together have each digit once as tens and once as ones. So the sum is 11 times the sum of the digits."]
-        : s.id === "steps"
-          ? ["We keep reversing and adding until the number reads the same both ways, and count how many times that took."]
-          : s.id === "row"
-            ? ["Adding 1 to one number changes the sum by 1, so along a row the sums take turns between even and odd."]
-            : ["On an addition chart, one step right and one step up keeps the sum the same, so equal sums lie on one slanting line."]),
-    explain: (s) => (s.id === "sum" ? `${s.inputs[0]} + ${rev(Number(s.inputs[0]))} = ${s.value}; such sums are always multiples of 11` : s.id === "steps" ? `${s.value} reverse-and-add ${s.value === 1 ? "step makes" : "steps make"} a palindrome` : s.id === "row" ? `The sums go even, odd, even … in turn: ${s.value} of the 11 are even` : `The cells with sum ${s.inputs[0]} lie on one slanting line of the chart: ${s.value} cells`),
+    stepWhy: (s)=>["Read digits in reverse order, add them, and count repeats if asked. For a pattern, locate the requested row or diagonal."],
+    explain: (s)=>s.id.startsWith("reverse-")&&s.op==="read"||s.id==="reversed-digits"?`Reverse the digit order to get ${s.value}.`:s.id==="steps"?`Count the reverse-and-add turns: ${s.value}.`:showEarly(s),
     domain: [[0, 3], [0, 99]],
     difficulty: ([kind, x]) => (kind === 0 ? ((x % 10) + Math.floor(x / 10) >= 10 ? 2 : 1) : kind === 1 ? 3 : 2),
     figure: ([kind, x]) => (kind === 2 ? { type: "table", head: ["+", ...Array.from({ length: 11 }, (_, i) => String(i))], rows: [[String(x), ...Array.from({ length: 11 }, () => "")]] } : null),
@@ -3802,20 +3781,17 @@ const MEAS_MORE: Def[] = [
       const u = UNITS[kind];
       return `Divide ${say(kind, Math.floor(D / f), D % f)} into ${n} equal parts. How much is each part? Write the answer as (${u.big}, ${u.small}); for example, 3 ${u.big} 45 ${u.small} is (3, 45).`;
     },
-    solve: ([kind, A, n]) => {
-      const [b, s] = mixed(kind, A);
-      const f = UNITS[kind].f;
-      const D = n * (b * f + s);
-      const [B, S] = [Math.floor(D / f), D % f];
-      const { big: U, small: u } = UNITS[kind];
-      return {
-        steps: [
-          { id: "big", op: "divide", competency: MIX, inputs: [B, n, U, u], value: Math.floor(B / n) },
-          { id: "regroup", op: "regroup", competency: CONV, inputs: [B % n, f, S, U, u], value: (B % n) * f + S },
-          { id: "small", op: "divide", competency: "MATH.number.long-division", inputs: [(B % n) * f + S, n, U, u], value: ((B % n) * f + S) / n },
-        ],
-        answer: tup(b, s),
-      };
+    solve: ([kind,A,n])=>{
+      const [b,s]=mixed(kind,A), f=UNITS[kind].f, w=stepModel(MIX);
+      const D=n*(b*f+s), B=Math.floor(D/f),S=D%f;
+      const count=w.quotient("big",B,n);
+      const left=w.remainder("left",B,n);
+      const converted=w.multiply("convert-left",left,f);
+      const total=w.add("regroup",converted,S);
+      const small=w.op("small","divide",[total,n],{competency:"MATH.number.long-division"});
+      const answer=tup(count.value,small.value);
+      w.named("result","assemble mixed units",[count,small],answer);
+      return {steps:w.steps,answer};
     },
     // independent: multiply the answer back by n (the inverse) and compare with the measure shared
     validate: ([kind, A, n], v) => {
@@ -3843,15 +3819,8 @@ const MEAS_MORE: Def[] = [
       return [tup(b + 1, s), tup(b, (s + UNITS[kind].step) % UNITS[kind].f)];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "big"
-        ? ["We share the big units first, so what is left over can be changed into small units."]
-        : s.id === "regroup"
-          ? ["What is left of the big unit cannot be shared whole, so we change it into small units and add them to the small units already there."]
-          : ["Now we share the small units equally."]),
-    explain: (s) => {
-      const [U, u] = s.inputs.slice(-2);
-      return s.id === "big" ? `${U}: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}, with ${Number(s.inputs[0]) % Number(s.inputs[1])} ${U} left over` : s.id === "regroup" ? `Change the ${s.inputs[0]} ${U} left over into ${u} and add the ${s.inputs[2]} ${u}: ${s.value} ${u}` : `${u}: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value} ${u}`;
-    },
+    stepWhy: (s)=>["Divide the large units first. Convert what is left into small units, add the original small units, then divide those too."],
+    explain: (s)=>s.id==="result"?`Write one share using both units: ${s.value}.`:showEarly(s),
     domain: [[0, 2], [20, 99], [2, 9]],
     cap: 400,
     difficulty: ([kind, , n]) => (kind === 0 && n <= 4 ? 1 : n <= 5 ? 2 : 3),
@@ -3886,18 +3855,15 @@ const MEAS_MORE: Def[] = [
     parse: none,
     reject: (p) => (!inRange(p, [[0, 5], [0, 179]]) || cuAmount(p[0], p[1]) === null ? "An amount in cm, g, mL, m, mm or mg." : null),
     prompt: ([k, v]) => `${cuAmount(k, v)} ${CU[k].small} = how many ${CU[k].big} and ${CU[k].small}? Write the answer as (${CU[k].big}, ${CU[k].small}); for example, 3 ${CU[k].big} 5 ${CU[k].small} is (3, 5).`,
-    solve: ([k, v]) => {
-      const a = cuAmount(k, v)!;
-      const f = CU[k].f;
-      const { big: U, small: u } = CU[k];
-      return {
-        steps: [
-          { id: "big", op: "divide", competency: CONV, inputs: [a, f, U, u], value: Math.floor(a / f) },
-          { id: "left", op: "subtract", competency: CONV, inputs: [a, Math.floor(a / f) * f, U, u], value: a % f },
-          { id: "answer", op: "write", competency: CONV, inputs: [Math.floor(a / f), a % f, U, u], value: tup(Math.floor(a / f), a % f) },
-        ],
-        answer: tup(Math.floor(a / f), a % f),
-      };
+    solve: ([k,v])=>{
+      const a=cuAmount(k,v)!,{f,big,small}=CU[k],w=stepModel(CONV);
+      w.named("units","read unit relationship",[big,small],f);
+      const b=w.quotient("big",a,{id:"units",value:f});
+      const used=w.multiply("used",b,{id:"units",value:f});
+      const s=w.subtract("left",a,used);
+      const answer=tup(b.value,s.value);
+      w.named("answer","assemble mixed units",[b,s,big,small],answer);
+      return {steps:w.steps,answer};
     },
     // independent: build the amount back from the answer (large × factor + small) and check the small part is less than one large unit
     validate: ([k, v], ans) => {
@@ -3920,19 +3886,8 @@ const MEAS_MORE: Def[] = [
       return [tup(Math.floor(a / f) + 1, a % f), tup(Math.floor(a / f), (a % f) * 10 < f ? (a % f) * 10 : Math.floor((a % f) / 10))];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "big"
-        ? ["Each full group of small units makes one big unit, so we see how many whole big units there are."]
-        : s.id === "left"
-          ? ["What is left after the whole big units stays in the small unit."]
-          : ["The answer is the whole big units and the small units left, written together."]),
-    explain: (s) => {
-      const [U, u] = s.inputs.slice(-2);
-      return s.id === "big"
-        ? `${s.inputs[0]} ${u} ÷ ${s.inputs[1]}: ${s.value} whole ${U}`
-        : s.id === "left"
-          ? `${s.inputs[0]} ${u} − ${s.inputs[1]} ${u} = ${s.value} ${u} left`
-          : `${s.inputs[0]} ${U} ${s.inputs[1]} ${u}, written (${U}, ${u}): ${s.value}`;
-    },
+    stepWhy: (s)=>["Count whole larger units, then find how many smaller units are left."],
+    explain: (s)=>s.id==="units"?`One ${s.inputs[0]} contains ${s.value} ${s.inputs[1]}.`:s.id==="answer"?`Write the larger and smaller units together: ${s.value}.`:showEarly(s),
     domain: [[0, 5], [0, 179]],
     cap: 450,
     difficulty: ([k, v]) => {
@@ -5996,7 +5951,7 @@ const SURD_MORE: Def[] = [
     solve: (p) => {
       const q = shuffled(`aerat:${p}`, ratQ(p).base);
       // arith-ops@2: the numbers first, then the method's step (which writes the result)
-      return { steps: [...ratOps(p), { id: p[0] ? "conjugate" : "root", op: "multiply", competency: SURD, inputs: [ratQ(p).text], value: q.at(0) }], answer: q.at(0) };
+      return { steps: [...ratOps(p), { id: p[0] ? "conjugate" : "root", op: "rationalise denominator", competency: SURD, inputs: [ratQ(p).text], value: q.at(0) }], answer: q.at(0) };
     },
     // independent: evaluate the option and the original expression as decimals, and check the option's denominator has no root
     validate: (p, v) => {
