@@ -420,7 +420,7 @@ const F: Def[] = [
     },
     reject: ([a, b]) => (a < 2 || a > 12 || b < 1 || b > 12 ? "Only a(x + b) with whole numbers 2 ≤ a ≤ 12 and 1 ≤ b ≤ 12 is supported." : null),
     prompt: ([a, b]) => `Expand the bracket: ${a}(x + ${b}) = ${a}x + □. What number goes in the box?`,
-    solve: ([a, b]) => ({ steps: [{ id: "x-term", op: "multiply", competency: "MATH.algebra.identities-intro", inputs: [a, "x"], value: a }, mul(a, b, MT, "constant")], answer: a * b }),
+    solve: ([a, b]) => ({ steps: [{ id: "x-term", op: "distribute to variable", competency: "MATH.algebra.identities-intro", inputs: [a, "x"], value: a }, mul(a, b, MT, "constant")], answer: a * b }),
     validate: ([a, b], v) => {
       // the two sides agree at x = 3 and x = 7, by repeated addition of the bracket
       const left = (x: number) => [...Array(a)].reduce((s) => s + (x + b), 0);
@@ -435,7 +435,7 @@ const F: Def[] = [
     stepWhy: (s) => (s.id === "x-term"
         ? ["The number outside the bracket multiplies everything inside it, so it multiplies x."]
         : ["It also multiplies the number inside the bracket."]),
-    explain: (s) => (s.id === "x-term" ? `${s.inputs[0]} × x = ${s.inputs[0]}x` : `${s.inputs[0]} × ${s.inputs[1]} = ${show(s.value)}`),
+    explain: (s) => (s.id === "x-term" ? `Distribute the outside number to x to make ${s.inputs[0]}x.` : `Multiply the outside number by the constant: ${s.inputs[0]} × ${s.inputs[1]} = ${show(s.value)}.`),
   },
   {
     id: "expand",

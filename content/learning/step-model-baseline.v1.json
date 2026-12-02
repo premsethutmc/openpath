@@ -42,9 +42,6 @@
   "actrain": {
    "opaque": 44
   },
-  "adbarmk": {
-   "opaque": 30
-  },
   "aeconv": {
    "opaque": 60
   },
@@ -579,9 +576,6 @@
    "opaque": 5
   },
   "awcen": {
-   "opaque": 30
-  },
-  "dist": {
    "opaque": 30
   },
   "expand": {

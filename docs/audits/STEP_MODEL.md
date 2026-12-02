@@ -17,12 +17,12 @@ and claims no arithmetic.
 | | families | steps |
 | --- | --: | --: |
 | all families | 1119 | |
-| breaking the contract | 192 | |
+| breaking the contract | 190 | |
 | wrong | 0 | 0 |
-| opaque | 165 | 5811 |
+| opaque | 163 | 5751 |
 | arity | 35 | 1001 |
 
-## Migrated families (111), checked on up to 400 questions each
+## Migrated families (113), checked on up to 400 questions each
 
 | family | skill | questions | broken steps | answer ≠ last step |
 | --- | --- | --: | --: | --: |
@@ -137,8 +137,10 @@ and claims no arithmetic.
 | `aqshare` | number.shares-dividends | 400 | 0 | 0 |
 | `pint` | calculus.indefinite-integrals | 360 | 0 | 0 |
 | `subst` | calculus.integration-methods | 72 | 0 | 0 |
+| `adbarmk` | statistics.bar-charts | 400 | 0 | 0 |
+| `dist` | algebra.identities-intro | 132 | 0 | 0 |
 
-## Families still breaking the contract (192)
+## Families still breaking the contract (190)
 
 | family | skill | wrong | opaque | arity |
 | --- | --- | --: | --: | --: |
@@ -155,7 +157,6 @@ and claims no arithmetic.
 | `acstory4` | reasoning.operation-choice |  | 30 |  |
 | `acstory9` | reasoning.operation-choice |  | 30 |  |
 | `actrain` | measurement.elapsed-time |  | 44 |  |
-| `adbarmk` | statistics.bar-charts |  | 30 |  |
 | `aeconv` | measurement.unit-conversions |  | 60 |  |
 | `aeconvu` | measurement.unit-conversions |  | 60 |  |
 | `aedivm` | measurement.compute-with-measures |  | 60 |  |
@@ -332,5 +333,4 @@ and claims no arithmetic.
 | `avlow` | number.equivalent-fractions |  |  | 30 |
 | `avzero` | number.exponents |  | 5 |  |
 | `awcen` | geometry.triangle-concurrency |  | 30 |  |
-| `dist` | algebra.identities-intro |  | 30 |  |
 | `expand` | algebra.identities |  | 60 |  |
