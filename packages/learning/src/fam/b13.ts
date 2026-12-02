@@ -133,6 +133,13 @@ const isqrt = (n: number): number | null => {
 };
 const B = (id: string, kind: Bug["kind"], competency: string, says: string, predict: Value | null, probe?: string): Bug => ({ id, kind, competency, says, predict, ...(probe ? { probe } : {}) });
 const step = (id: string, op: string, competency: string, inputs: (number | string)[], value: Value): Step => ({ id, op, competency, inputs, value });
+/** step-model@1: a fraction simplified: top and bottom each divided by their HCF (when it is more than 1), then written. */
+const simpSteps = (a: number, q: number, g: number): Step[] => [
+  ...(g > 1 ? [step("simplify-top", "divide", RN, [a, g], a / g), step("simplify-bottom", "divide", RN, [q, g], q / g)] : []),
+  step("simplify", "simplify", RN, [`${a}/${q}`], `${a / g}/${q / g}`),
+];
+const SIMP_WHY: Record<string, string[]> = { "simplify-top": ["Dividing the top and the bottom by the same number (their HCF) gives an equal fraction in simplest form."], "simplify-bottom": ["Dividing the top and the bottom by the same number (their HCF) gives an equal fraction in simplest form."] };
+const SIMP_SAY = { "simplify-top": "Divide the top by their HCF", "simplify-bottom": "Divide the bottom by their HCF" };
 const vs = (v: Value) => (typeof v === "number" ? (Number.isInteger(v) ? String(v).replace(/^-/, "−") : fmt(v)) : String(v));
 /** A learner-facing sentence for an arithmetic step, with an optional label per step id. */
 const say = (labels: Record<string, string> = {}) => (s: Step) => {
@@ -1744,7 +1751,7 @@ export const B13: Def[] = [
       let m = qq / g;
       while (m % 2 === 0) m /= 2;
       while (m % 5 === 0) m /= 5;
-      return { steps: [step("simplify", "divide", RN, [`${p[0]}/${qq}`, g], `${p[0] / g}/${qq / g}`), step("factors", "note", RN, [`denominator ${qq / g}: ${m === 1 ? "only 2s and 5s" : `has the factor ${m}`}`], "")], answer: m === 1 ? 0 : 1 };
+      return { steps: [...simpSteps(p[0], qq, g), step("factors", "note", RN, [`denominator ${qq / g}: ${m === 1 ? "only 2s and 5s" : `has the factor ${m}`}`], "")], answer: m === 1 ? 0 : 1 };
     },
     // independent: do the long division and see whether it stops within 60 digits
     validate: (p, v) => v === (digitsUntilExact(p[0], termQ(p)) === null ? 1 : 0),
@@ -1761,10 +1768,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "simplify": ["A fraction must be in its simplest form before its denominator is tested."], "factors": ["A fraction ends as a decimal exactly when its simplified denominator has no prime factors except 2 and 5, because only those divide powers of 10."] };
+      const w: Record<string, string[]> = { ...SIMP_WHY, "simplify": ["A fraction must be in its simplest form before its denominator is tested."], "factors": ["A fraction ends as a decimal exactly when its simplified denominator has no prime factors except 2 and 5, because only those divide powers of 10."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ simplify: "Simplify first", factors: "Look at the denominator's prime factors" }),
+    explain: say({ ...SIMP_SAY, simplify: "Simplify first", factors: "Look at the denominator's prime factors" }),
     domain: TERM_DOM,
     cap: 300,
     difficulty: ([p, , , mi]) => (mi === 0 ? 1 : p % TERM_M[mi] === 0 ? 3 : 2),
@@ -1794,7 +1801,7 @@ export const B13: Def[] = [
       let n = 0;
       while (d % 2 === 0) (d /= 2), m++;
       while (d % 5 === 0) (d /= 5), n++;
-      return { steps: [step("simplify", "divide", RN, [`${p[0]}/${qq}`, g], `${p[0] / g}/${qq / g}`), step("factors", "note", RN, [`${qq / g} = 2${sup(m)} × 5${sup(n)}`], ""), step("places", "note", RN, ["the larger power"], Math.max(m, n))], answer: Math.max(m, n) };
+      return { steps: [...simpSteps(p[0], qq, g), step("factors", "note", RN, [`${qq / g} = 2${sup(m)} × 5${sup(n)}`], ""), step("places", "note", RN, ["the larger power"], Math.max(m, n))], answer: Math.max(m, n) };
     },
     // independent: long division, counting digits until the remainder is 0
     validate: (p, v) => v === digitsUntilExact(p[0], plQ(p)),
@@ -1814,10 +1821,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "simplify": ["A fraction must be in its simplest form before its denominator is tested."], "factors": ["Writing the denominator as 2s and 5s shows which power of 10 it fits into."], "places": ["The decimal needs as many places as the larger of the two powers, since that power of 10 is the first one the denominator divides."] };
+      const w: Record<string, string[]> = { ...SIMP_WHY, "simplify": ["A fraction must be in its simplest form before its denominator is tested."], "factors": ["Writing the denominator as 2s and 5s shows which power of 10 it fits into."], "places": ["The decimal needs as many places as the larger of the two powers, since that power of 10 is the first one the denominator divides."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ simplify: "Simplify", factors: "Denominator", places: "Places" }),
+    explain: say({ ...SIMP_SAY, simplify: "Simplify", factors: "Denominator", places: "Places" }),
     domain: PL_DOM,
     cap: 300,
     difficulty: ([p, m, n]) => (gcd(p, plQ([p, m, n])) > 1 ? 3 : m === 0 || n === 0 ? 1 : 2),
