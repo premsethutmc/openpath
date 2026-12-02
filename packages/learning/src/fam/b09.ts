@@ -4,6 +4,7 @@
  * trapeziums, composite shapes and pathways, circles and sectors, surface areas of cuboids and cylinders, decimal and
  * fraction products and quotients, and integer addition and subtraction. Written by OpenPath; CC0.
  */
+import { runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { gcd, near, par, fmt, simpson } from "../family-kit";
 import { evaluate, parse } from "../answer-types";
@@ -819,7 +820,7 @@ export const B09: Def[] = [
     prompt: ([a, L, W, H]) => `How many cubes of edge ${a} cm can be packed into a box ${L} cm long, ${W} cm wide and ${H} cm high? (The cubes cannot be cut.)`,
     solve: ([a, L, W, H]) => {
       const [x, y, z] = [Math.floor(L / a), Math.floor(W / a), Math.floor(H / a)];
-      return { steps: [step("along", "quotient", CVOL, [L, a], x), step("across", "quotient", CVOL, [W, a], y), step("up", "quotient", CVOL, [H, a], z), step("total", "multiply", CVOL, [x, y, z], x * y * z)], answer: x * y * z };
+      return { steps: [step("along", "quotient", CVOL, [L, a], x), step("across", "quotient", CVOL, [W, a], y), step("up", "quotient", CVOL, [H, a], z), ...runningSteps("total", "multiply", CVOL, [x, y, z], { part: "layer" })], answer: x * y * z };
     },
     // independent: place cubes one at a time, row by row, while they still fit inside the box
     validate: ([a, L, W, H], v) => {
@@ -833,10 +834,10 @@ export const B09: Def[] = [
     ],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "along": ["Only whole cubes fit, so we see how many fit along, and ignore any space too small for a cube."], "across": ["Only whole cubes fit, so we see how many fit across, and ignore any space too small for a cube."], "up": ["Only whole cubes fit, so we see how many fit going up, and ignore any space too small for a cube."], "total": ["The cubes form rows, layers and stacks, so we multiply the three counts."] };
+      const w: Record<string, string[]> = { "along": ["Only whole cubes fit, so we see how many fit along, and ignore any space too small for a cube."], "across": ["Only whole cubes fit, so we see how many fit across, and ignore any space too small for a cube."], "up": ["Only whole cubes fit, so we see how many fit going up, and ignore any space too small for a cube."], "layer#": ["The cubes along and across make one layer, so we multiply those two counts first."], "total": ["The layers stack up, so we multiply one layer by the number of layers."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "total" ? `${s.inputs.join(" × ")} = ${s.value} cubes` : `${s.inputs[0]} cm ÷ ${s.inputs[1]} cm: ${s.value} whole cubes fit`),
+    explain: (s) => (s.id === "layer1" ? `One layer: ${s.inputs[0]} along × ${s.inputs[1]} across = ${s.value} cubes` : s.id === "total" ? `${s.inputs[1]} layers of ${s.inputs[0]}: ${s.inputs.join(" × ")} = ${s.value} cubes` : `${s.inputs[0]} cm ÷ ${s.inputs[1]} cm: ${s.value} whole cubes fit`),
     domain: [[2, 5], [4, 20], [4, 20], [4, 20]],
     keep: ([a, L, W, H]) => L >= W && Math.min(L, W, H) >= a && !(L % a === 0 && W % a === 0 && H % a === 0),
     cap: 300,
