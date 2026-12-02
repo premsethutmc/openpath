@@ -1638,7 +1638,8 @@ export const B03: Def[] = [
     solve: ([op,a,b])=>{
       const w=stepModel(op?SUB:ADD);
       w.named("choose","choose operation",[op?"take away":"add"],op,{competency:OPC});
-      const r=op?w.subtract("work",a,b):w.add("work",a,b);
+      const first=readEarly(w,"first-amount",a), second=readEarly(w,"second-amount",b);
+      const r=op?w.subtract("work",first,second):w.add("work",first,second);
       return {steps:w.steps,answer:r.value};
     },
     // independent: act the story out with counters, one at a time
@@ -1996,8 +1997,11 @@ export const B03: Def[] = [
     solve: ([sh,sm5,dh,dm5,mode])=>{
       const w=stepModel(TIME),S=60*sh+5*sm5,D=60*dh+5*dm5,E=S+D;
       w.named("clock","read clock",[],mode===0?`Read the start ${pm(S)} and end ${pm(E)}`:`Read the start at ${pm(S)}`);
-      const use=mode===0?w.subtract("duration",E,S):w.add("end-minutes",S,D);
-      const h=w.quotient("whole-hours",use,60), min=w.remainder("minutes-left",use,60);
+      const hour=readEarly(w,"minutes-per-hour",60);
+      const start=readEarly(w,"start-in-minutes",S);
+      const other=readEarly(w,mode===0?"finish-in-minutes":"duration-in-minutes",mode===0?E:D);
+      const use=mode===0?w.subtract("duration",other,start):w.add("end-minutes",start,other);
+      const min=w.remainder("minutes-left",use,hour), h=w.divide("whole-hours",w.subtract("minutes-in-full-hours",use,min),hour);
       const out=`(${h.value}, ${min.value})`;
       w.named("result","assemble hours and minutes",[h,min],out);
       return {steps:w.steps,answer:out};
@@ -2616,7 +2620,8 @@ export const B03: Def[] = [
     solve: ([op,x])=>{
       const [a,b]=s4nums(op,x),w=stepModel("MATH.number.multi-digit-add-subtract");
       w.named("choose","choose operation",[op?"take away":"add"],op,{competency:OPC});
-      const r=op?w.subtract("work",a,b):w.add("work",a,b);
+      const first=readEarly(w,"first-amount",a),second=readEarly(w,"second-amount",b);
+      const r=op?w.subtract("work",first,second):w.add("work",first,second);
       return {steps:w.steps,answer:r.value};
     },
     // independent: the inverse — the answer added to (or taken from) the second number gives the first (or the total)
@@ -2643,7 +2648,7 @@ export const B03: Def[] = [
     },
     variants: () => [],
     stepWhy: (s)=>["Choose addition when putting amounts together, or subtraction when taking away or finding a missing part."],
-    explain: (s)=>s.id==="choose"?(s.value?"One amount is taken away or one part is missing, so subtract.":"Put the amounts together, so add.") : `Work out ${ind(Number(s.inputs[0]))} ${s.op==="add"?"+":"−"} ${ind(Number(s.inputs[1]))} = ${ind(Number(s.value))}.`,
+    explain: (s)=>s.id==="choose"?(s.value?"One amount is taken away or one part is missing, so subtract.":"Put the amounts together, so add.") : s.id.endsWith("-amount") ? `Read this amount: ${ind(Number(s.value))}.` : `Work out ${ind(Number(s.inputs[0]))} ${s.op==="add"?"+":"−"} ${ind(Number(s.inputs[1]))} = ${ind(Number(s.value))}.`,
     domain: [[0, 1], [0, 39], [0, 3]],
     // level@1: four-digit numbers are Grade 4
     grade: () => 4,
@@ -2944,15 +2949,18 @@ export const B03: Def[] = [
     solve: ([dh,dm5,Dh,Dm5,mode])=>{
       const w=stepModel(TIME),S=60*dh+5*dm5,D=60*Dh+5*Dm5,E=S+D;
       w.named("clock","read clock",[],`Read the departure at ${hhmm(S)}`);
+      const start=readEarly(w,"start-in-minutes",S), day=readEarly(w,"minutes-per-day",1440), hour=readEarly(w,"minutes-per-hour",60);
       let t:Operand;
       if(mode===0){
-        const first=w.subtract("to-midnight",1440,S), after=w.subtract("after",E,1440);
+        const end=readEarly(w,"finish-in-minutes",E);
+        const first=w.subtract("to-midnight",day,start), after=w.subtract("after",end,day);
         t=w.add("elapsed",first,after);
       }else{
-        const end=w.add("arrival-minutes",S,D);
-        t=w.remainder("next-day",end,1440);
+        const dur=readEarly(w,"duration-in-minutes",D);
+        const end=w.add("arrival-minutes",start,dur);
+        t=w.remainder("next-day",end,day);
       }
-      const h=w.quotient("whole-hours",t,60), min=w.remainder("minutes-left",t,60);
+      const min=w.remainder("minutes-left",t,hour), h=w.divide("whole-hours",w.subtract("minutes-in-full-hours",t,min),hour);
       const out=`(${h.value}, ${min.value})`;
       w.named("result","assemble hours and minutes",[h,min],out);
       return {steps:w.steps,answer:out};

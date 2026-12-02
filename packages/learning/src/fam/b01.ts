@@ -2058,6 +2058,7 @@ export const B01: Def[] = [
     prompt: ([kind, a]) => `${zeroExpr(kind, a)} = ?`,
     solve: ([kind,a])=>{
       const w=stepModel(ZERO);
+      w.named("look","recognise zero case",[],kind<2?"Notice what is being added":kind===2?"Notice what is being taken away":"Compare the two numbers");
       const out=kind===0?w.add("rule",a,0):kind===1?w.add("rule",0,a):kind===2?w.subtract("rule",a,0):w.subtract("rule",a,a);
       return {steps:w.steps,answer:out.value};
     },
@@ -2077,7 +2078,7 @@ export const B01: Def[] = [
         : [bug("nothing-taken", "conceptual", ZERO, `Taking away all ${a} leaves nothing: an empty group is 0.`, a)],
     variants: () => [],
     stepWhy: (s)=>["Adding or taking away zero leaves the number unchanged. Taking a number away from itself leaves zero."],
-    explain: showEarly,
+    explain: (s)=>s.id==="look"?`${s.value}.`:showEarly(s),
     domain: [[0, 3], [1, 20]],
     difficulty: ([kind]) => (kind <= 2 ? 1 : 2),
     distractors: ([, a]) => [a + 1, a - 1, 1].filter((x) => x >= 0),

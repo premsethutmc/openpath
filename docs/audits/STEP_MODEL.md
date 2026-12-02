@@ -17,12 +17,12 @@ and claims no arithmetic.
 | | families | steps |
 | --- | --: | --: |
 | all families | 1119 | |
-| breaking the contract | 192 | |
+| breaking the contract | 179 | |
 | wrong | 0 | 0 |
-| opaque | 165 | 5811 |
-| arity | 35 | 1001 |
+| opaque | 153 | 5430 |
+| arity | 34 | 1000 |
 
-## Migrated families (111), checked on up to 400 questions each
+## Migrated families (124), checked on up to 400 questions each
 
 | family | skill | questions | broken steps | answer ≠ last step |
 | --- | --- | --: | --: | --: |
@@ -137,24 +137,24 @@ and claims no arithmetic.
 | `aqshare` | number.shares-dividends | 400 | 0 | 0 |
 | `pint` | calculus.indefinite-integrals | 360 | 0 | 0 |
 | `subst` | calculus.integration-methods | 72 | 0 | 0 |
+| `aazero` | number.zero | 80 | 0 | 0 |
+| `abcurved` | geometry.shape-properties | 300 | 0 | 0 |
+| `abkg` | measurement.standard-mass | 83 | 0 | 0 |
+| `abneed` | measurement.money-change | 300 | 0 | 0 |
+| `acaddten` | number.mental-arithmetic | 400 | 0 | 0 |
+| `acbalance` | algebra.equality-inequality | 400 | 0 | 0 |
+| `acelhm` | measurement.elapsed-time | 400 | 0 | 0 |
+| `acmissing` | algebra.missing-number | 400 | 0 | 0 |
+| `acmoneyadd` | measurement.money-decimals | 400 | 0 | 0 |
+| `acstory` | reasoning.operation-choice | 400 | 0 | 0 |
+| `acstory4` | reasoning.operation-choice | 320 | 0 | 0 |
+| `acstory9` | reasoning.operation-choice | 288 | 0 | 0 |
+| `actrain` | measurement.elapsed-time | 400 | 0 | 0 |
 
-## Families still breaking the contract (192)
+## Families still breaking the contract (179)
 
 | family | skill | wrong | opaque | arity |
 | --- | --- | --: | --: | --: |
-| `aazero` | number.zero |  | 7 |  |
-| `abcurved` | geometry.shape-properties |  | 30 |  |
-| `abkg` | measurement.standard-mass |  | 30 |  |
-| `abneed` | measurement.money-change |  |  | 1 |
-| `acaddten` | number.mental-arithmetic |  | 30 |  |
-| `acbalance` | algebra.equality-inequality |  | 30 |  |
-| `acelhm` | measurement.elapsed-time |  | 44 |  |
-| `acmissing` | algebra.missing-number |  | 30 |  |
-| `acmoneyadd` | measurement.money-decimals |  | 60 |  |
-| `acstory` | reasoning.operation-choice |  | 16 |  |
-| `acstory4` | reasoning.operation-choice |  | 30 |  |
-| `acstory9` | reasoning.operation-choice |  | 30 |  |
-| `actrain` | measurement.elapsed-time |  | 44 |  |
 | `adbarmk` | statistics.bar-charts |  | 30 |  |
 | `aeconv` | measurement.unit-conversions |  | 60 |  |
 | `aeconvu` | measurement.unit-conversions |  | 60 |  |

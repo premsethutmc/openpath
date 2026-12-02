@@ -1200,7 +1200,7 @@ export const B02: Def[] = [
     prompt: (p) => `Anu has the coins in the picture. A storybook costs ₹${p[4]}. Is that enough? How much more money does she need, in rupees?`,
     solve: (p)=>{
       const w=stepModel(ADD),coins=coinsOf(p);
-      const total=sumEarly(w,"total",coins);
+      const total=coins.length===1?readEarly(w,"one-coin",coins[0]):sumEarly(w,"total",coins);
       const gap=w.op("more","subtract",[p[4],total],{competency:SUB});
       return {steps:w.steps,answer:gap.value};
     },
@@ -1226,7 +1226,7 @@ export const B02: Def[] = [
     },
     variants: () => [],
     stepWhy: (s)=>["Count the money already held and take that amount away from the price."],
-    explain: (s)=>s.id==="more" ? `Take the money Anu has away from the price: ₹${s.inputs[0]} − ₹${s.inputs[1]} = ₹${s.value} more.` : `Add the coins: ₹${s.inputs[0]} + ₹${s.inputs[1]} = ₹${s.value}.`,
+    explain: (s)=>s.id==="one-coin" ? `Read the coin she has: ₹${s.value}.` : s.id==="more" ? `Take the money Anu has away from the price: ₹${s.inputs[0]} − ₹${s.inputs[1]} = ₹${s.value} more.` : `Add the coins: ₹${s.inputs[0]} + ₹${s.inputs[1]} = ₹${s.value}.`,
     figure: (p) => ({ type: "coins", items: coinsOf(p) }),
     domain: [[0, 3], [0, 2], [0, 2], [0, 2], [4, 60]],
     keep: (p) => p[4] - sum(coinsOf(p)) <= 20,
@@ -1297,6 +1297,7 @@ export const B02: Def[] = [
     prompt: () => "The balance in the picture is level: the bag of rice weighs the same as the weights on the other side. How much does the bag weigh, in grams? (1 kg = 1000 g)",
     solve: (p)=>{
       const w=stepModel(MASS);
+      w.named("units","choose unit",[],"Use grams for every weight");
       const parts=p.flatMap((n,i)=>n===0?[]:[n===1?WEIGHTS[i]:w.multiply(i===0?"kg":`group-${i}`,n,WEIGHTS[i])]);
       const total=sumEarly(w,"total",parts);
       if(parts.length===1)w.named("total","read gram weight",[total],valEarly(total));
@@ -1322,7 +1323,7 @@ export const B02: Def[] = [
     },
     variants: () => [],
     stepWhy: (s)=>["A kilogram is one thousand grams. Work in grams, then multiply each weight by its count and add."],
-    explain: (s)=>s.id==="total" && s.op==="read gram weight" ? `Read the total weight: ${s.value} grams.` : showEarly(s),
+    explain: (s)=>s.id==="units" ? "Read the weights and use grams for all of them." : s.id==="total" && s.op==="read gram weight" ? `Read the total weight: ${s.value} grams.` : showEarly(s),
     figure: (p) => ({ type: "balance", left: "bag of rice", right: weightList(p).join(" + ") }),
     domain: [[0, 2], [0, 1], [0, 2], [0, 2], [0, 1]],
     difficulty: (p) => (p[0] === 0 && p[4] === 0 ? 1 : p[0] === 0 || p[4] === 0 ? 2 : 3),
@@ -2141,6 +2142,7 @@ const GAP02: Def[] = [
     solve: (p)=>{
       const [s1,k1,s2,k2,q]=p,w=stepModel(SHAPE);
       const per=(s:number)=>q===4?(s<=1?1:0):CS_FEC[s][q];
+      w.named("inspect","identify feature",[],`Look for ${CQ[q]} on each solid`);
       const v1=per(s1);
       w.named("each","count for one solid",[CS[s1][0],CQ[q]],v1);
       const count1=k1===1?{id:"each",value:v1}:w.multiply("first-group",k1,{id:"each",value:v1});
@@ -2181,7 +2183,7 @@ const GAP02: Def[] = [
     },
     variants: () => [],
     stepWhy: (s)=>["Count the requested feature on one solid, multiply by how many solids are alike, then add the two group totals."],
-    explain: (s)=>s.id==="each"||s.id==="each2" ? `Count ${s.inputs[1]} for one ${s.inputs[0]}: ${s.value}.` : showEarly(s),
+    explain: (s)=>s.id==="inspect" ? `${s.value}.` : s.id==="each"||s.id==="each2" ? `Count ${s.inputs[1]} for one ${s.inputs[0]}: ${s.value}.` : showEarly(s),
     domain: [[0, 2], [1, 3], [0, 4], [0, 3], [0, 4]],
     cap: 300,
     difficulty: ([, k1, , k2, q]) => (k1 === 1 && k2 === 0 ? (q <= 1 ? 1 : 2) : q === 4 ? 2 : 3),
