@@ -7,6 +7,7 @@
  * "think of a number" tricks; frequency tables (ungrouped and grouped); percentages read from a bar chart; median,
  * mode and the mean of a frequency table; reading histograms. Written by OpenPath; CC0.
  */
+import { runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { b1Object, m2Object } from "../typed-contract.ts";
 import { gcd, near, neg, sup } from "../family-kit";
@@ -451,7 +452,8 @@ export const B11: Def[] = [
     solve: ([m, e]) => ({
       // step-model@1: 10 to the power |e| as repeated multiplication, then the number multiplied by it (e ≥ 0) or divided by it (e < 0)
       steps: [
-        ...(Math.abs(e) > 1 ? [{ id: "ten", op: "multiply", competency: SCI, inputs: Array(Math.abs(e)).fill(10), value: 10 ** Math.abs(e) }] : []),
+        // derived@1: 10 × 10 × … one multiplication at a time (ten1, ten2, …, then ten)
+        ...(Math.abs(e) > 1 ? runningSteps("ten", "multiply", SCI, Array(Math.abs(e)).fill(10)) : []),
         { id: "shift", op: e >= 0 ? "multiply" : "divide", competency: SCI, inputs: [m / 100, 10 ** Math.abs(e)], value: sciValue(m, e) },
       ],
       answer: sciValue(m, e),
@@ -486,11 +488,12 @@ export const B11: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "ten": ["10 to a power is 1 followed by that many zeros; a negative power means dividing by it instead."], "shift": ["Multiplying by a power of ten moves the point right; a negative power means dividing by ten that many times, so the point moves left."] };
+      const w: Record<string, string[]> = { "ten": ["10 to a power is 1 followed by that many zeros; a negative power means dividing by it instead."], "ten#": ["10 to a power is that many tens multiplied together: multiply by 10 one more time."], "shift": ["Multiplying by a power of ten moves the point right; a negative power means dividing by ten that many times, so the point moves left."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
     explain: (s) => {
-      if (s.id === "ten") return `10 to the power ${s.inputs.length} is ${s.inputs.join(" × ")} = ${s.value}`;
+      if (/^ten\d+$/.test(s.id)) return `Multiply by 10 once more: ${s.inputs.join(" × ")} = ${s.value}`;
+      if (s.id === "ten") return `${s.inputs.join(" × ")} = ${s.value}, so 10 to the power ${String(s.value).length - 1} is ${s.value}`;
       const k = String(s.inputs[1]).length - 1;
       return s.op === "multiply" ? `Multiply ${s.inputs[0]} by ${s.inputs[1]}: move the point ${k} ${k === 1 ? "place" : "places"} to the right to get ${s.value}` : `Divide ${s.inputs[0]} by ${s.inputs[1]}: move the point ${k} ${k === 1 ? "place" : "places"} to the left to get ${s.value}`;
     },
@@ -1845,7 +1848,7 @@ export const B11: Def[] = [
       return {
         steps: [
           { id: "read", op: "read", competency: BAR, inputs: BPC[c].labels, value: v.join(", ") },
-          { id: "total", op: "add", competency: ADD, inputs: v, value: T },
+          ...runningSteps("total", "add", ADD, v, { part: "total-sum" }),
           { id: "hundredfold", op: "multiply", competency: PCT, inputs: [v[j], 100], value: 100 * v[j] },
           { id: "percent", op: "divide", competency: PCT, inputs: [100 * v[j], T], value: (100 * v[j]) / T },
         ],
@@ -1871,10 +1874,10 @@ export const B11: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "read": ["Each bar's height is its amount, read against the scale."], "total": ["A percentage is a part out of the whole, so we need the whole total first."], "percent": ["Dividing the part by the whole and multiplying by 100 gives the percentage."] };
+      const w: Record<string, string[]> = { "read": ["Each bar's height is its amount, read against the scale."], "total": ["A percentage is a part out of the whole, so we need the whole total first."], "total-sum#": ["A percentage is a part out of the whole, so we need the whole total first: add the bars two at a time."], "percent": ["Dividing the part by the whole and multiplying by 100 gives the percentage."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "read" ? `Read the bars: ${s.value}` : s.id === "total" ? `Total: ${s.inputs.join(" + ")} = ${s.value}` : s.id === "hundredfold" ? `${s.inputs[0]} × 100 = ${s.value}` : `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}%`),
+    explain: (s) => (s.id === "read" ? `Read the bars: ${s.value}` : s.id.startsWith("total-sum") ? `Add the bars, two at a time: ${s.inputs.join(" + ")} = ${s.value}` : s.id === "total" ? `Add the last bar: ${s.inputs.join(" + ")} = ${s.value}, the total` : s.id === "hundredfold" ? `${s.inputs[0]} × 100 = ${s.value}` : `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}%`),
     figure: ([c, s]) => ({ type: "bars", title: BPC[c].desc, labels: BPC[c].labels, values: barData(c, s).v, scale: barData(c, s).u }),
     domain: [[0, 2], [0, 49], [0, 3]],
     cap: 400,
