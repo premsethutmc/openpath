@@ -73,7 +73,8 @@ shards only run `frontend/src/**`). This contract's test is placed in `frontend/
 3. **Done (1 Dec 2026).** The 80 `wrong` families. Two side changes: a lesson's worked example whose true working is
    not one chain (180 + 9 after 5% of 180 = 9) is shown with the family's own checked steps instead of being rejected
    (`teaching-presentation.ts`); and 11 exposures of non-exact divisions are gone because those steps are now `quotient`
-   (61 ÷ 60 was written as 1). Recovery does not yet read `quotient` steps; that is part of step 2. Most are a single mislabelled step: a whole-number
+   (61 ÷ 60 was written as 1). Recovery now reads `quotient` and `remainder` steps (step 2, part one, 2 Dec 2026:
+   whole-division@1 in `step-check.ts`): tagged and keyed as an exact division of the same numbers, and the 11 exposures are back. Most are a single mislabelled step: a whole-number
    quotient written as `divide`, a percentage missing its × 100, a perimeter written as one addition.
 4. **Then.** The `opaque` families (178). Most use an arithmetic op as a label for a method step with text inputs
    ("row 1 of A" × "columns of B", "Σfx"). Each becomes a named step plus the arithmetic shown underneath, as
