@@ -19,6 +19,7 @@ import { FAMILIES } from "../src/families";
 import { decide, effectiveState, familyItem, itemOf, release, submit, sync, syncFamily, type Registry } from "../src/review";
 import { validateFamily } from "../src/spec";
 import { validateModule } from "../src/validate";
+import { precompute } from "./parallel";
 
 const file = join(import.meta.dirname, "../../../content/learning/review.v1.json");
 const reg = JSON.parse(readFileSync(file, "utf8")) as Registry;
@@ -50,6 +51,7 @@ const problemsOf = (item: string) => {
   return validateModule(modules.find((m) => itemOf(m.competency) === item)!);
 };
 if (cmd === "sync") {
+  await precompute({ spec: families }); // regen-jobs@1: each family's fingerprint on every core; the output is unchanged
   for (const f of families) put(syncFamily(reg.entries.find((x) => x.item === familyItem(f)), f, at));
   for (const m of modules) put(sync(reg.entries.find((x) => x.item === itemOf(m.competency)), m, authorOf(m.competency), at));
 } else if (cmd === "submit") {

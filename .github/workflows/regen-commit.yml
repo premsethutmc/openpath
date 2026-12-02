@@ -1,0 +1,78 @@
+name: Regenerate and re-certify ([regen])
+# regen-commit@1: a push to a branch (never main) whose head commit message contains [regen] rebuilds every generated
+# learning file on GitHub and commits the result back to the same branch:
+#   node tools/regen.mjs                              every generated file (the slow steps on every core: --jobs)
+#   tools/recertify.sh                                re-certify changed families (SymPy), rebuild the registry
+#   node tools/regen.mjs --check --only coverage      COVERAGE.md again, as it reads the review counts (it rewrites
+#                                                     the file; a difference is expected, so its exit status is ignored)
+# Nothing changed: no commit. The pushed commit's message has no [regen], so it does not start this again.
+# A push made with the workflow token starts no other workflow, so CI is then started by workflow_dispatch on the branch
+# (its checks attach to the same commit). With a REGEN_PUSH_TOKEN secret (a token that may push), the push itself starts
+# CI as any push does.
+on:
+  push:
+    branches-ignore: [main]
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: regen-commit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regen:
+    name: Regenerate, re-certify and commit back
+    if: contains(github.event.head_commit.message, '[regen]') && github.ref != 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      HAS_PUSH_TOKEN: ${{ secrets.REGEN_PUSH_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.REGEN_PUSH_TOKEN || github.token }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: npm ci
+        working-directory: frontend
+      - name: SymPy and mpmath for tools/recertify.sh (pinned tags, backend/vendor-deps.sh)
+        run: |
+          eval "$(backend/vendor-deps.sh --audit)"
+          echo "PYTHONPATH=$PYTHONPATH" >> "$GITHUB_ENV"
+      - run: node tools/regen.mjs
+      - run: tools/recertify.sh
+      - name: COVERAGE.md with the review counts after re-certification
+        run: node tools/regen.mjs --check --only coverage || true
+      - name: Commit and push the regenerated files
+        id: push
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          test "$BRANCH" != main
+          # what tools/regen.mjs (its GENERATED list) and tools/recertify.sh write; nothing else is committed
+          git add -A -- content/learning docs/learning-year/COVERAGE.md docs/mathematics/COVERAGE_MATRIX.md packages/learning/src/board-releases.ts backend/family/grader
+          if git diff --cached --quiet; then
+            echo "Nothing changed: no commit."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git diff --cached --stat
+          git -c user.name="github-actions[bot]" -c user.email="41898283+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Regenerate and re-certify (regen-commit)" -m "node tools/regen.mjs, tools/recertify.sh and COVERAGE.md, for ${GITHUB_SHA::7} (run ${GITHUB_RUN_ID})."
+          git push origin "HEAD:refs/heads/$BRANCH"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      - name: Start CI on the pushed commit (the workflow token's push starts none)
+        if: steps.push.outputs.pushed == 'true' && env.HAS_PUSH_TOKEN != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          for wf in ci.yml learning-year.yml more-browser-tests.yml; do
+            gh workflow run "$wf" --repo "$GITHUB_REPOSITORY" --ref "$BRANCH" || echo "::warning::could not start $wf (workflow_dispatch must be in its copy on main)"
+          done

@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # regen-commit@1: started on a branch after .github/workflows/regen-commit.yml pushes regenerated files
+  workflow_dispatch:
 
 permissions:
   contents: read

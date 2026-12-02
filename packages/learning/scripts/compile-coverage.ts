@@ -12,11 +12,22 @@ import { boardReleases } from "../src/board-releases";
 import { FAMILIES, pool } from "../src/families";
 import { poolDepth } from "../src/library";
 import { graph } from "../src/graph";
-import { modules } from "../src/content";
+import { moduleFor, modules } from "../src/content";
 import { writtenTasks } from "../src/written";
 import expansion from "../../../content/learning/competency-expansion.v1.json";
+import { allOutcomesOf } from "../src/curriculum";
+import { familiesOf } from "../src/review";
+import { validateModule } from "../src/validate";
+import { jobs, precompute } from "./parallel";
 
 const root = join(import.meta.dirname, "../../..");
+// regen-jobs@1: the slow parts on every core, then everything below as before (the output is unchanged): the modules of
+// the competencies the releases map (as compileRelease finds them), then the families of the modules that validate
+// (checkCompetency validates a module's families only then)
+const mapped = [...new Set(boardReleases.flatMap((r) => allOutcomesOf(r).flatMap(({ outcome }) => outcome.mapping.competencies.filter((m) => m.status === "accepted").map((m) => (graph.byId.has(m.id) ? graph.evidenceTarget(m.id) : m.id)))))];
+const mappedModules = mapped.map(moduleFor).filter((m) => m !== null);
+await precompute({ module: mappedModules.map((m) => m.competency) });
+if (jobs() > 1) await precompute({ validate: [...new Set(mappedModules.filter((m) => validateModule(m).length === 0).flatMap(familiesOf))] });
 const rows: RequirementRow[] = boardReleases.flatMap(compileRelease);
 const classes = Object.keys(CLASS_LABEL) as RequirementClass[];
 const count = (rs: RequirementRow[]) => Object.fromEntries(classes.map((k) => [k, rs.filter((r) => r.class === k).length])) as Record<RequirementClass, number>;

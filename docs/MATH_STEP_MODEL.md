@@ -167,7 +167,14 @@ All commands are run from `frontend/`.
    - `node --import tsx ../packages/learning/scripts/step-model-audit.ts` (baseline and report)
    - `bun packages/learning/scripts/arithmetic-audit.ts --accept "<why>"` (from the repo root), only when the old
      detector reports new-hidden lines for your families
-   - `node tools/regen.mjs` and `tools/recertify.sh` (from the repo root)
+   - `node tools/regen.mjs` and `tools/recertify.sh` (from the repo root). The slow steps use every core
+     (`--jobs N` to limit them; `--jobs 1` is one process). If recertification changed the review registry, run
+     `node tools/regen.mjs --check --only coverage` once more: it rewrites `docs/learning-year/COVERAGE.md`.
+   - **Or rebuild on GitHub: end a commit message with `[regen]`** and push your branch (never `main`). The
+     `Regenerate and re-certify ([regen])` workflow (`.github/workflows/regen-commit.yml`) runs all three commands above
+     and pushes a commit "Regenerate and re-certify (regen-commit)" to the same branch (none if nothing changed), which
+     starts CI. Pull it before you push again, e.g. `git commit --allow-empty -m "rebuild [regen]" && git push`, wait
+     for the workflow, then `git pull`.
    - if `child-lab.test.ts` says the scorecard is out of date, `node --import tsx ../packages/learning/scripts/child-lab.ts`
 7. Add an entry at the top of `content/owner/changes.v1.json` with child's-view links (`/year/#try-skill=<competency>`).
    Open the PR, and merge only when every check in `CLAUDE.md` is green.
