@@ -14,7 +14,7 @@
   "research/geometry-reasoner/geometry_reasoner/worker.py": "88580574b3f3ee656c51918f822cc8c27d2454ce71ef965e5074420607c26b51"
  },
  "entry": "packages/learning/src/server-grader.ts",
- "sha256": "eba015dbe6cf12c61003ea21190c72bf4b483757a9c3e9d9783f496164333d99",
+ "sha256": "7296eb037e6d86106a1a626b2e12319b2e6ee5631b21f68e92aead801301f868",
  "inputs": {
   "content/english/framework/en-0.2.0.json": "29d5e2f911093de7d2eb78e2e8f2259512f5559f8b1d999f5545c084094f5031",
   "content/learning/competency-additions.v1.json": "2f85fc98f562c664f5accc0760f82614cab897c1917126ef3fdb6752c2b3d0be",
@@ -338,7 +338,7 @@
   "packages/learning/src/spec.ts": "b2da1d427fcc43de48d60ec02db18ad783ad23543acf261d7f4bd6f14834f4e5",
   "packages/learning/src/step-ask.ts": "02423d8bfcb3a2a041de0430b8ed142a24d73af7a2f7fd62dc81257e7d71068d",
   "packages/learning/src/step-check.ts": "b681d2aa3e3c070d16e1305011dab1a73d7594f7a3c3c76c4ce1c074965540d5",
-  "packages/learning/src/step-help.ts": "83653fc33dd5b5be1d75de937c03445b93840371f5a168bf153f0fa94f428e3a",
+  "packages/learning/src/step-help.ts": "af8ad519f7f8f86d3101585b3fc79c3ac00f72f4d2afbec23aa1010e7ec8b3c9",
   "packages/learning/src/step-model.ts": "0f1c3401d42dc1cfee9d349a0f01780607264811288e90c58aa7961c53156953",
   "packages/learning/src/step-scenes.ts": "45964bf48a5bd4f1cff769fa7eb3dc7677645a64f6bffa33e250b8529b8c5d7b",
   "packages/learning/src/subskill-config-addition-regroup.ts": "ac87873b8ecbf3a8c771de36938d8edad51312d6ecdd74b964270d6ae48433a2",

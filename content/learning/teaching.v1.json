@@ -7566,7 +7566,7 @@
    "kind": "help",
    "competency": "MATH.measurement.elapsed-time",
    "title": "Patterns in calendars and on the clock",
-   "hash": "cb12e7c2",
+   "hash": "9d59f02a",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7920,7 +7920,7 @@
    "kind": "help",
    "competency": "MATH.measurement.money-decimals",
    "title": "Changing paise into rupees",
-   "hash": "6be850d5",
+   "hash": "9467524a",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -9739,7 +9739,7 @@
    "kind": "help",
    "competency": "MATH.number.euclid-algorithm",
    "title": "The HCF by repeated division, step by step",
-   "hash": "a989a7b5",
+   "hash": "363be4ea",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10899,7 +10899,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.puzzle-strategy",
    "title": "Winning move in a take-away game",
-   "hash": "0d884f73",
+   "hash": "a26175c2",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -11037,7 +11037,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.puzzle-strategy",
    "title": "River-crossing puzzles: the fewest crossings",
-   "hash": "4ed02703",
+   "hash": "9c59fa2d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13935,7 +13935,7 @@
    "kind": "help",
    "competency": "MATH.number.exponents",
    "title": "The units digit of a large power",
-   "hash": "6fc679b3",
+   "hash": "3b4f5b9e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16955,7 +16955,7 @@
    "kind": "help",
    "competency": "MATH.number.modular-arithmetic",
    "title": "Day of the week after d days (modulo 7)",
-   "hash": "25864300",
+   "hash": "a3e6b037",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19943,7 +19943,7 @@
    "kind": "help",
    "competency": "MATH.number.complex",
    "title": "Powers of i",
-   "hash": "99d4411e",
+   "hash": "dfef63b1",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22591,7 +22591,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.divisibility",
    "title": "Reasoning about remainders",
-   "hash": "f3f22f13",
+   "hash": "79cb966b",
    "source": "rule",
    "from": "steps",
    "classes": [
