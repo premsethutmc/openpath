@@ -381,30 +381,6 @@
   "aqtrab": {
    "opaque": 30
   },
-  "arcircle": {
-   "opaque": 19
-  },
-  "arlogdiff": {
-   "opaque": 30
-  },
-  "armvlimx": {
-   "opaque": 17
-  },
-  "arodemod": {
-   "arity": 30
-  },
-  "arparabola": {
-   "opaque": 30
-  },
-  "arparaeq": {
-   "arity": 30
-  },
-  "arparam": {
-   "opaque": 30
-  },
-  "artaylor": {
-   "arity": 30
-  },
   "asbinmv": {
    "arity": 22
   },

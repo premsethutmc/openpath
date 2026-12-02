@@ -10,6 +10,7 @@
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { fmt, gcd, simpson, near, sup } from "../family-kit";
 import { evaluate, parse, canonicalOf, type Node } from "../answer-types";
+import { stepModel, type Operand, type StepModel } from "../step-model";
 
 const IMP = "MATH.calculus.implicit-parametric-differentiation";
 const IMPG = "MATH.calculus.improper-gamma-integrals";
@@ -126,6 +127,18 @@ function quadRoot(p0: number, k: number, m: number, d: number): string {
 const cpRootTwice = (n: number): number | null => (Number.isInteger(Math.sqrt(n)) ? 2 * Math.sqrt(n) : null);
 const fact = (n: number): number => (n <= 1 ? 1 : n * fact(n - 1));
 const st = (id: string, op: string, competency: string, inputs: (number | string)[], value: Value): Step => ({ id, op, competency, inputs, value });
+const checkedWorking = (s: Step): string => {
+  const signs: Record<string, string> = { add: "+", subtract: "−", multiply: "×", divide: "÷" };
+  const symbol = signs[s.op];
+  return symbol ? `Work out ${s.inputs.map(x => nf(Number(x))).join(` ${symbol} `)} = ${nf(Number(s.value))}.` : `The working gives ${s.value}.`;
+};
+const workValue = (x: Operand): number => typeof x === "number" ? x : x.value;
+const repeatedProduct = (w: StepModel, prefix: string, base: number, n: number): Operand => {
+  if (base === 0 || base === 1) return n === 0 ? 1 : base;
+  let result: Operand = n === 0 ? 1 : base;
+  for (let i = 2; i <= n; i++) result = w.multiply(`${prefix}-${i}`, result, base);
+  return result;
+};
 const bug = (id: string, kind: Bug["kind"], competency: string, says: string, predict: Value | null): Bug => ({ id, kind, competency, says, predict });
 const node = (v: Value): Node | null => {
   if (typeof v !== "string") return null;
@@ -347,7 +360,6 @@ const MVLX_CHOICES = ["The limit exists and equals 0", "The limit exists and is 
 const ODE_D: [number, number][] = [[0, 2], [1, 9], [1, 6], [0, 4]];
 const odeKeep = ([t, a, b, c]: number[]) =>
   inDom([t, a, b, c], ODE_D) && (t === 0 ? b >= 2 && c >= 2 && c <= 4 : t === 1 ? a <= 5 && c >= 1 && c <= 4 : a >= 2 && a <= 6 && b <= 3 && c <= 3);
-const odeAns = ([t, a, b, c]: number[]) => (t === 0 ? 500 * a * 2 ** c : t === 1 ? (16 * a) / 2 ** c : 20 + 5 * c + a * b * b);
 /** Classical Runge–Kutta for y′ = g(y) from 0 to T. */
 function rk4(g: (y: number) => number, y0: number, T: number, n = 2000): number {
   const h = T / n;
@@ -604,15 +616,18 @@ export const B18: Def[] = [
     reject: (p) => (parKeep(p) ? null : "x = p tᵐ, y = q tⁿ with small whole p, q and different powers m, n up to 4."),
     prompt: ([p, m, q, n]) => `A curve is given by x = ${sum([[p, pw("t", m)]])}, y = ${sum([[q, pw("t", n)]])}. Find dy/dx in terms of t (t ≠ 0).`,
     solve: ([p, m, q, n]) => {
-      const ans = tpow((q * n) / (p * m), n - m);
-      return {
-        steps: [
-          st("dx", "differentiate", DR, [sum([[p, pw("t", m)]])], sum([[p * m, pw("t", m - 1)]])),
-          st("dy", "differentiate", DR, [sum([[q, pw("t", n)]])], sum([[q * n, pw("t", n - 1)]])),
-          st("divide", "divide", IMP, [], ans),
-        ],
-        answer: ans,
-      };
+      const w = stepModel(IMP);
+      const cx = p === 1 ? m : m === 1 ? p : w.op("dx-coefficient", "multiply", [p, m], { competency: DR });
+      const ex = w.op("dx-exponent", "subtract", [m, 1], { competency: DR });
+      w.named("dx", "differentiate", [cx, ex], sum([[workValue(cx), pw("t", ex.value)]]), { competency: DR });
+      const cy = q === 1 ? n : n === 1 ? q : w.op("dy-coefficient", "multiply", [q, n], { competency: DR });
+      const ey = w.op("dy-exponent", "subtract", [n, 1], { competency: DR });
+      w.named("dy", "differentiate", [cy, ey], sum([[workValue(cy), pw("t", ey.value)]]), { competency: DR });
+      const coefficient = w.divide("coefficient", cy, cx);
+      const exponent = w.subtract("exponent", ey, ex);
+      const ans = tpow(workValue(cy) / workValue(cx), exponent.value);
+      w.named("divide", "form derivative quotient", [coefficient, exponent], ans);
+      return { steps: w.steps, answer: ans };
     },
     // independent: (dy/dt)/(dx/dt) by central differences
     validate: ([p, m, q, n], v) => matches(v, ({ t }) => d1((s) => q * s ** n, t) / d1((s) => p * s ** m, t), [0.4, 0.75, 1.2, 1.6, 2.1].map((t) => ({ t }))),
@@ -624,12 +639,18 @@ export const B18: Def[] = [
     distractors: ([p, m, q, n]) => [tpow((q * n) / (p * m), n - m + 1), tpow((-q * n) / (p * m), n - m)],
     variants: () => [],
     stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "dx": ["Both x and y depend on t. To find how y changes with x, first find how each changes with t."],
-        "dy": ["Now the rate of change of y with t."],
-        "divide": ["By the chain rule, dy/dt = (dy/dx)(dx/dt). Dividing dy/dt by dx/dt therefore gives dy/dx."],
+      ((w: Record<string, string[]>) => w[s.id] ?? ["This calculation gives a number used in the next step."])({
+        "dx-coefficient": ["The power rule multiplies the original coefficient of x by its exponent."],
+        "dx-exponent": ["The power rule makes the exponent one less."],
+        "dx": ["Use the new coefficient and exponent to form the derivative of x."],
+        "dy-coefficient": ["The power rule multiplies the original coefficient of y by its exponent."],
+        "dy-exponent": ["The power rule makes the exponent one less."],
+        "dy": ["Use the new coefficient and exponent to form the derivative of y."],
+        "coefficient": ["Divide the coefficient of dy/dt by the coefficient of dx/dt."],
+        "exponent": ["When dividing like powers, subtract the exponent in the denominator."],
+        "divide": ["The chain rule gives dy/dx as the ratio of the derivatives with respect to t."],
       }),
-    explain: (s) => (s.id === "dx" ? `dx/dt = ${s.value}` : s.id === "dy" ? `dy/dt = ${s.value}` : `dy/dx = (dy/dt) ÷ (dx/dt) = ${s.value}`),
+    explain: (s) => s.id === "dx" ? `The derivative of x with respect to t is ${s.value}.` : s.id === "dy" ? `The derivative of y with respect to t is ${s.value}.` : s.id === "divide" ? `Combine the coefficient and power of t: dy/dx is ${s.value}.` : checkedWorking(s),
     domain: PAR_D,
     keep: parKeep,
     cap: 300,
@@ -658,15 +679,14 @@ export const B18: Def[] = [
     prompt: (p) => `Differentiate y = ${logdParts(p).y} with respect to x (x > 0).`,
     solve: (p) => {
       const [a, b, k] = p;
-      const { I, E, ans } = logdParts(p);
-      return {
-        steps: [
-          st("log", "take logarithms", LOG, [I, E], `ln y = ${E} ln(${I})`),
-          st("diff", "differentiate", DR, [I, E], b === 0 ? `(1/y) dy/dx = ${k}ln(${I}) + ${k}` : `(1/y) dy/dx = ${k}ln(${I}) + ${k * a}x/(${I})`),
-          st("multiply", "multiply", IMP, [], ans),
-        ],
-        answer: ans,
-      };
+      const { I, E, y, ans } = logdParts(p);
+      const w = stepModel(IMP);
+      w.named("log", "take logarithms", [I, E], `ln y = ${E} ln(${I})`, { competency: LOG });
+      const ka = b === 0 ? null : w.op("product-coefficient", "multiply", [k, a], { competency: DR });
+      const derivative = b === 0 ? `${k}ln(${I}) + ${k}` : `${k}ln(${I}) + ${ka!.value}x/(${I})`;
+      w.named("diff", "differentiate", [I, E], derivative, { competency: DR });
+      w.named("multiply", "isolate derivative", [y, derivative], ans);
+      return { steps: w.steps, answer: ans };
     },
     // independent: a central difference of y itself
     validate: ([a, b, k], v) => matches(v, ({ x }) => d1((s) => (a * s + b) ** (k * s), x), [0.5, 0.9, 1.3, 1.8, 2.2].map((x) => ({ x }))),
@@ -685,12 +705,13 @@ export const B18: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "log": ["When the power itself contains x, the usual rules do not apply. Taking logarithms brings the power down as a multiplier."],
-        "diff": ["The derivative of ln y is (1/y) dy/dx by the chain rule. The right side is now a product, so use the product rule."],
-        "multiply": ["Multiplying by y, which is the original function, leaves dy/dx on its own."],
+      ((w: Record<string, string[]>) => w[s.id] ?? ["This calculation gives a number used in the next step."])({
+        "log": ["Taking logarithms brings the variable exponent down as a multiplier."],
+        "product-coefficient": ["The second product-rule term contains kx times a, the derivative of the base."],
+        "diff": ["Differentiate kx times ln of the base using the product rule. When the base is ax, the factors ax in the second term cancel."],
+        "multiply": ["Multiplying by the original function y isolates dy/dx."],
       }),
-    explain: (s) => (s.id === "log" ? `Take logarithms: ${s.value}` : s.id === "diff" ? `Differentiate both sides (product rule on the right): ${s.value}` : `Multiply by y: dy/dx = ${s.value}`),
+    explain: (s) => s.id === "log" ? `Take logarithms: ${s.value}.` : s.id === "diff" ? `By the product and chain rules, the right side becomes ${s.value}. The left side is dy/dx divided by y.` : s.id === "multiply" ? `Multiply both sides by the original y. The derivative is ${s.value}.` : checkedWorking(s),
     domain: LOGD_D,
     difficulty: ([a, b]) => (a === 1 && b === 0 ? 1 : b === 0 ? 2 : 3),
     teach: {
@@ -1270,15 +1291,13 @@ export const B18: Def[] = [
     choices: () => MVLX_CHOICES,
     prompt: (p) => `Let f(x, y) = ${mvlxText(p)} for (x, y) ≠ (0, 0). Which statement about lim ((x, y) → (0, 0)) f(x, y) is true?`,
     solve: ([p, q, , , s]) => {
-      const idx = p + q > 2 ? (s ? 1 : 0) : 2;
-      return {
-        steps: [
-          ...(s ? [st("split", "divide", MVL, [], "f = 1 + (the fraction without the x² + cy² part)")] : []),
-          st("degree", "compare", MVL, [p + q, 2], p + q - 2),
-          st("paths", "compare", LIM, [p, q, s], idx),
-        ],
-        answer: idx,
-      };
+      const w = stepModel(MVL);
+      if (s) w.named("split", "split rational expression", [], "Split off 1 and analyse the remaining fraction");
+      const top = p === 0 ? q : q === 0 ? p : w.add("top-degree", p, q);
+      const degree = w.subtract("degree", top, 2);
+      const idx = degree.value > 0 ? (s ? 1 : 0) : 2;
+      w.named("paths", "compare", [degree], idx, { competency: LIM });
+      return { steps: w.steps, answer: idx };
     },
     // independent: values along six directions very close to the origin
     validate: (P, v) => {
@@ -1300,12 +1319,13 @@ export const B18: Def[] = [
           ],
     variants: ([p, q, k, c, s]) => [[p, q, k, c, 1 - s]],
     stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "split": ["Split off the part that is easy, so only the fraction that might cause trouble near the origin is left to study."],
-        "degree": ["Near the origin, a top of higher total degree than the bottom shrinks faster, while a lower degree can make the fraction stay large or depend on direction."],
-        "paths": ["A limit exists only if every path to the point gives the same value. Polar coordinates can show the value is squeezed to one number; two lines y = mx giving different values show there is no limit."],
+      ((w: Record<string, string[]>) => w[s.id] ?? ["This calculation gives a number used in the next step."])({
+        "split": ["The added copy of the denominator contributes the constant 1."],
+        "top-degree": ["Add the powers of x and y to get the total degree of the remaining numerator."],
+        "degree": ["Subtract the degree 2 of the denominator to find the power of the distance from the origin."],
+        "paths": ["A positive distance exponent forces the fraction to zero; otherwise compare directions or look for unbounded behaviour."],
       }),
-    explain: (s) => (s.id === "split" ? `Divide: ${s.value}` : s.id === "degree" ? `Top degree ${s.inputs[0]}, bottom degree ${s.inputs[1]}` : s.value === 0 ? "In polar form |f| ≤ (constant) × r^(p+q−2) → 0, so the limit is 0" : s.value === 1 ? "The fraction part is at most (constant) × r^(p+q−2) in polar form, so it tends to 0 and the limit is 1" : "Along y = mx the value depends on m (or grows without bound), so the limit does not exist"),
+    explain: (s) => s.id === "split" ? "Divide the denominator part of the numerator by itself to get 1; keep the other fraction." : s.id === "paths" ? s.value === 0 ? "In polar form the remaining fraction is bounded by a constant times a positive power of r, so the limit is 0." : s.value === 1 ? "The remaining fraction shrinks to zero and the constant 1 stays, so the limit is 1." : "Along rays the value depends on the direction or is unbounded, so the limit does not exist." : checkedWorking(s),
     domain: MVLX_D,
     keep: mvlxKeep,
     cap: 300,
@@ -1345,28 +1365,28 @@ export const B18: Def[] = [
         : t === 1
           ? `A hospital in Vellore receives ${16 * a} g of a radioactive tracer. It decays at a rate proportional to the amount left, with a half-life of ${5 * b} years. How many grams remain after ${5 * b * c} years?`
           : `A glass of hot milk at ${20 + 5 * c + 16 * a}°C is left on a table in a room at ${20 + 5 * c}°C and cools by Newton's law of cooling. After 10 minutes it is at ${20 + 5 * c + 4 * a * b}°C. What is its temperature, in °C, after 20 minutes?`,
-    solve: (p) => {
-      const [t, a, b, c] = p;
-      const ans = odeAns(p);
+    solve: ([t, a, b, c]) => {
+      const w = stepModel(ODE);
       if (t === 2) {
-        const S = 20 + 5 * c;
-        return {
-          steps: [
-            st("model", "solve", DE, [S, 16 * a], `T − ${S} = ${16 * a}e^(−kt)`),
-            st("ratio", "divide", ODE, [4 * a * b, 16 * a], b / 4),
-            st("square", "multiply", ODE, [b / 4], ans),
-          ],
-          answer: ans,
-        };
+        const room = 20 + 5 * c;
+        const T0 = room + 16 * a;
+        const T1 = room + 4 * a * b;
+        w.named("model", "solve", [room], "The temperature difference from the room changes by the same factor every 10 minutes", { competency: DE });
+        const initial = w.subtract("initial-gap", T0, room);
+        const afterTen = w.subtract("ten-gap", T1, room);
+        const ratio = w.divide("ratio", afterTen, initial);
+        const afterTwenty = w.multiply("next-gap", afterTen, ratio);
+        const temperature = w.add("temperature", room, afterTwenty);
+        return { steps: w.steps, answer: temperature.value };
       }
-      return {
-        steps: [
-          st("model", "solve", DE, [t === 0 ? 500 * a : 16 * a], t === 0 ? `N = ${500 * a}e^(kt)` : `A = ${16 * a}e^(−kt)`),
-          st("periods", "divide", ODE, [t === 0 ? b * c : 5 * b * c, t === 0 ? b : 5 * b], c),
-          st("value", "multiply", ODE, [c], ans),
-        ],
-        answer: ans,
-      };
+      const initial = t === 0 ? 500 * a : 16 * a;
+      const period = t === 0 ? b : 5 * b;
+      const elapsed = period * c;
+      w.named("model", "solve", [initial], t === 0 ? "Double the number each period" : "Halve the amount each period", { competency: DE });
+      const periods = w.divide("periods", elapsed, period);
+      const factor = repeatedProduct(w, "factor", 2, periods.value);
+      const value = t === 0 ? w.multiply("value", initial, factor) : w.divide("value", initial, factor);
+      return { steps: w.steps, answer: value.value };
     },
     // independent: the rate constant from the data, then the differential equation integrated numerically (Runge–Kutta)
     validate: ([t, a, b, c], v) => {
@@ -1407,14 +1427,20 @@ export const B18: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "model": ["A rate proportional to the amount present gives exponential change. Solving the differential equation gives that form."],
-        "ratio": ["In each equal time period the amount, or the difference from the surroundings, is multiplied by the same factor. The data give that factor."],
-        "square": ["Two periods means multiplying by that factor twice."],
-        "periods": ["Exponential change multiplies by the same factor every equal period, so count how many periods fit into the time."],
-        "value": ["Multiply the starting amount by the factor once for each period."],
+      ((w: Record<string, string[]>) => w[s.id] ?? ["This calculation gives a number used in the next step."])({
+        "model": ["A rate proportional to the amount or temperature difference produces exponential change."],
+        "initial-gap": ["Subtract room temperature to get the initial temperature difference."],
+        "ten-gap": ["Subtract room temperature again to get the difference after ten minutes."],
+        "ratio": ["Divide the later difference by the initial difference to get the factor for each ten minutes."],
+        "next-gap": ["Multiply the latest difference by the same factor for the next ten minutes."],
+        "temperature": ["Add the room temperature back to the difference."],
+        "periods": ["Divide total elapsed time by the length of one doubling period or half-life."],
+        "factor-2": ["Each period contributes another factor of 2."],
+        "factor-3": ["Each period contributes another factor of 2."],
+        "factor-4": ["Each period contributes another factor of 2."],
+        "value": ["Multiply the starting amount for doubling, or divide for halving, by the accumulated factor."],
       }),
-    explain: (s) => (s.id === "model" ? `Solving the differential equation: ${s.value}` : s.id === "periods" ? `${s.inputs[0]} is ${s.value} periods of ${s.inputs[1]}` : s.id === "ratio" ? `In 10 minutes the difference from the room is multiplied by ${s.inputs[0]}/${s.inputs[1]} = ${nf(Number(s.value))}` : s.id === "square" ? `In 20 minutes it is multiplied by that twice: T = ${nf(Number(s.value))}` : `So the answer is ${nf(Number(s.value))}`),
+    explain: (s) => s.id === "model" ? `Use the exponential model: ${s.value}.` : checkedWorking(s),
     domain: ODE_D,
     keep: odeKeep,
     difficulty: ([t, , , c]) => (t === 0 && c === 2 ? 1 : t === 2 ? 3 : 2),
@@ -1920,12 +1946,21 @@ export const B18: Def[] = [
     reject: (p) => (inDom(p, CIRC_D) ? null : "A circle with a whole-number centre, r² up to 30, and the equation possibly multiplied by 2 or 3."),
     prompt: (p) => `Find the centre and the radius of the circle ${circEq(p)}. Write them as (h, k, r), where (h, k) is the centre and r is the radius.`,
     solve: ([s, h, k, R]) => {
-      const ans = tup(h, k, rootOver(R, 1));
-      const steps: Step[] = [];
-      if (s > 1) steps.push(st("divide", "divide", POLY, [s], `x² + y² ${sum([[-2 * h, "x"], [-2 * k, "y"], [h * h + k * k - R, ""]]).replace(/^(?!−)/, "+ ").replace(/^−/, "− ")} = 0`));
-      steps.push(st("centre", "complete the square", CON, [-h, -k], tup(h, k)));
-      steps.push(st("radius", "evaluate", RAD, [h * h + k * k, h * h + k * k - R], rootOver(R, 1)));
-      return { steps, answer: ans };
+      const w = stepModel(CON);
+      const xTerm = -2 * h * s, yTerm = -2 * k * s, constant = s * (h * h + k * k - R);
+      const divideScale = (id: string, x: number): Operand => s > 1 ? w.op(id, "divide", [x, s], { competency: POLY }) : x;
+      const nx = divideScale("normalize-x", xTerm), ny = divideScale("normalize-y", yTerm), c = divideScale("normalize-constant", constant);
+      const g = w.divide("halve-x", nx, 2), f = w.divide("halve-y", ny, 2);
+      const cx = w.subtract("centre-x", 0, g), cy = w.subtract("centre-y", 0, f);
+      w.named("centre", "read centre", [cx, cy], tup(cx.value, cy.value));
+      const gg = w.multiply("square-g", g, g), ff = w.multiply("square-f", f, f);
+      const squares = w.add("sum-squares", gg, ff);
+      const rr = w.subtract("radius-squared", squares, c);
+      const radius = rootOver(rr.value, 1);
+      w.named("radius", "square root", [rr], radius, { competency: RAD });
+      const ans = tup(cx.value, cy.value, radius);
+      w.named("result", "assemble tuple", [cx, cy, radius], ans);
+      return { steps: w.steps, answer: ans };
     },
     // independent: three points of the answer's circle substituted into the given equation
     validate: ([s, h, k, R], v) => {
@@ -1948,12 +1983,23 @@ export const B18: Def[] = [
     distractors: ([, h, k, R]) => [tup(k, h, rootOver(R, 1)), tup(2 * h, 2 * k, rootOver(R, 1))],
     variants: () => [],
     stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "divide": ["The standard form needs x² and y² to have coefficient 1, so divide every term by their coefficient."],
-        "centre": ["x² + y² + 2gx + 2fy + c = 0 can be written (x + g)² + (y + f)² = g² + f² − c by completing the square. So the centre is (−g, −f)."],
-        "radius": ["The same completed square shows the radius squared is g² + f² − c."],
+      ((w: Record<string, string[]>) => w[s.id] ?? ["This calculation gives a number used in the next step."])({
+        "normalize-x": ["Divide the x coefficient by the common leading coefficient so the squared terms have coefficient 1."],
+        "normalize-y": ["Divide the y coefficient by the same leading coefficient."],
+        "normalize-constant": ["Divide the constant by the same leading coefficient."],
+        "halve-x": ["Halve the coefficient of x to get g in the standard circle equation."],
+        "halve-y": ["Halve the coefficient of y to get f in the standard circle equation."],
+        "centre-x": ["The x-coordinate of the centre is the opposite of g."],
+        "centre-y": ["The y-coordinate of the centre is the opposite of f."],
+        "centre": ["Completing the square makes the signs in the centre opposite the half coefficients."],
+        "square-g": ["The x square contributes g squared to the radius squared."],
+        "square-f": ["The y square contributes f squared to the radius squared."],
+        "sum-squares": ["Add both square contributions."],
+        "radius-squared": ["Move the constant term to the other side, subtracting it from the sum of squares."],
+        "radius": ["The radius is positive, so take the positive root of radius squared."],
+        "result": ["The requested tuple lists the centre first and the radius last."],
       }),
-    explain: (s) => (s.id === "divide" ? `Divide by ${s.inputs[0]}: ${s.value}` : s.id === "centre" ? `Compare with x² + y² + 2gx + 2fy + c = 0: g = ${nf(Number(s.inputs[0]))}, f = ${nf(Number(s.inputs[1]))}, so the centre is (−g, −f) = ${s.value}` : `r = √(g² + f² − c) = √(${s.inputs[0]} − (${nf(Number(s.inputs[1]))})) = ${s.value}`),
+    explain: (s) => s.id === "centre" ? `Completing the square gives centre ${s.value}.` : s.id === "radius" ? `Take the positive square root of ${s.inputs[0]} to get radius ${s.value}.` : s.id === "result" ? `Write the centre coordinates followed by the radius: ${s.value}.` : checkedWorking(s),
     domain: CIRC_D,
     cap: 400,
     difficulty: ([s, , , R]) => (s === 1 && Number.isInteger(Math.sqrt(R)) ? 1 : s === 1 ? 2 : 3),
@@ -1979,18 +2025,14 @@ export const B18: Def[] = [
     parse: none,
     reject: (p) => (inDom(p, PARA_D) ? null : "A parabola (y − k)² = ±N(x − h) or (x − h)² = ±N(y − k) with N up to 16."),
     prompt: (p) => `Find the coordinates of the focus of the parabola ${paraEq(p)}.`,
-    solve: (p) => {
-      const [o, sg, N, h, k] = p;
-      const a = (sg ? -N : N) / 4;
-      const F = paraFocus(p);
-      return {
-        steps: [
-          st("vertex", "read", CON, [h, k], tup(h, k)),
-          st("a", "divide", CON, [sg ? -N : N, 4], a),
-          st("focus", "add", CON, [o], tup(...F)),
-        ],
-        answer: tup(...F),
-      };
+    solve: ([o, sg, N, h, k]) => {
+      const w = stepModel(CON);
+      w.named("vertex", "read", [h, k], tup(h, k));
+      const a = w.divide("a", sg ? -N : N, 4);
+      const coordinate = w.add("axis-coordinate", o === 0 ? h : k, a);
+      const F = o === 0 ? tup(coordinate.value, k) : tup(h, coordinate.value);
+      w.named("focus", "read focus", [coordinate, o === 0 ? k : h], F);
+      return { steps: w.steps, answer: F };
     },
     // independent: the focus–directrix property at several points of the parabola
     validate: ([o, sg, N, h, k], v) => {
@@ -2017,12 +2059,13 @@ export const B18: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "vertex": ["The equation is a standard parabola shifted. The vertex is where the bracketed parts are 0."],
-        "a": ["In the standard form, the number multiplying the bracket is 4a, and a is the distance from the vertex to the focus."],
-        "focus": ["The focus is on the axis, a units from the vertex, on the side the parabola opens towards."],
+      ((w: Record<string, string[]>) => w[s.id] ?? ["This calculation gives a number used in the next step."])({
+        "vertex": ["The vertex is where both bracketed parts would be zero."],
+        "a": ["Divide the signed coefficient of the linear bracket by 4 to get the signed focal offset."],
+        "axis-coordinate": ["Add the signed offset to the vertex coordinate on the parabola’s axis."],
+        "focus": ["Only one coordinate moves, in the direction of the variable that is not squared."],
       }),
-    explain: (s) => (s.id === "vertex" ? `The vertex is ${s.value}` : s.id === "a" ? `4a = ${nf(Number(s.inputs[0]))}, so a = ${nf(Number(s.value))}` : `Move a units from the vertex along the axis: the focus is ${s.value}`),
+    explain: (s) => s.id === "vertex" ? `The vertex is ${s.value}.` : s.id === "focus" ? `Keep the coordinate across the axis unchanged. The focus is ${s.value}.` : checkedWorking(s),
     domain: PARA_D,
     cap: 300,
     difficulty: ([, sg, N, h, k]) => (h === 0 && k === 0 && N % 4 === 0 && !sg ? 1 : h === 0 && k === 0 ? 2 : 3),
@@ -2583,9 +2626,21 @@ export const B18: Def[] = [
     parse: none,
     reject: (p) => (peOk(p) ? null : "A parabola with vertex at the origin and one piece of data with whole numbers."),
     prompt: (p) => `${pePrompt(p)} Its equation is ${p[1] ? "x² = ky" : "y² = kx"}. Find k.`,
-    solve: (p) => {
-      const k = peK(p);
-      return { steps: [st("a", "find", CON, [p[0]], `a = ${nf(k / 4)}`), st("k", "multiply", CON, [4], k)], answer: k };
+    solve: ([kind, o, u, v]) => {
+      const w = stepModel(CON);
+      if (kind === 2) {
+        const cross = o ? u : v, along = o ? v : u;
+        const squared = w.multiply("cross-squared", cross, cross);
+        w.divide("from-point", squared, along);
+      } else if (kind === 3) {
+        w.named("latus-length", "read", [u], u);
+        if (v) w.subtract("opens-negative", 0, u);
+        else w.named("opens-positive", "select sign", [u], u);
+      } else {
+        const a = kind === 0 ? u : w.subtract("opposite-directrix", 0, u);
+        w.multiply("k", 4, a);
+      }
+      return { steps: w.steps, answer: peK([kind, o, u, v]) };
     },
     // independent: the focus–directrix property of the answer's parabola, checked against the given data at several of its points
     validate: (p, v) => typeof v === "number" && v !== 0 && peCheck(p, v),
@@ -2604,11 +2659,16 @@ export const B18: Def[] = [
     distractors: (p) => [peK(p) / 2, -peK(p)],
     variants: () => [],
     stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "a": ["For a parabola with vertex at the origin, a is the distance to the focus, with a sign showing which way it opens."],
-        "k": ["The standard form is y² = 4ax, so k = 4a."],
+      ((w: Record<string, string[]>) => w[s.id] ?? ["This calculation gives a number used in the next step."])({
+        "cross-squared": ["In the standard equation, square the coordinate across the axis."],
+        "from-point": ["Divide the squared cross-axis coordinate by the coordinate along the axis to find k."],
+        "latus-length": ["Read the length of the latus rectum. That gives the magnitude of k, but not the sign."],
+        "opens-negative": ["The latus rectum has length |k|, and the negative opening direction makes k negative."],
+        "opens-positive": ["The latus rectum has length |k|, and the positive opening direction makes k positive."],
+        "opposite-directrix": ["The focus is the same signed distance from the vertex as the directrix, but on the opposite side."],
+        "k": ["The coefficient in the standard equation is four times the signed focal offset."],
       }),
-    explain: (s) => (s.id === "a" ? `From the data, ${s.value}` : `k = 4a = ${nf(Number(s.value))}`),
+    explain: (s) => s.id === "latus-length" ? `The latus rectum has length ${s.value}, so that is the magnitude of k.` : s.id === "opens-positive" ? `The parabola opens in the positive direction, so k is the latus rectum length ${s.value}.` : checkedWorking(s),
     domain: [[0, 3], [0, 1], [-12, 12], [-12, 12]],
     keep: (p) => peOk(p),
     difficulty: ([kind]) => (kind === 0 ? 1 : kind === 2 ? 2 : 3),
@@ -2805,9 +2865,49 @@ export const B18: Def[] = [
     reject: (p) => (tyOk(p) ? null : "x⁴ + 2x³ − 3x², 1/x, log x, √x or xⁿ about a whole-number point, a coefficient of (x − a) to (x − a)⁴."),
     prompt: (p) => `Find the coefficient of ${tyPow(p)} in the Taylor series of f(x) = ${tyName(p)} about x = ${tyCentre(p)}.${p[0] === 2 ? " (log is the natural logarithm.)" : ""}`,
     solve: (p) => {
-      const [, , k] = p;
-      const c = tyCoef(p);
-      return { steps: [st("derivative", "differentiate", DR, [tyName(p), k], nf(c * fact(k))), st("divide", "divide", TAY, [fact(k)], c)], answer: c };
+      const [f, a, k] = p;
+      const w = stepModel(TAY);
+      w.named("method", "differentiate", [tyName(p), k], "The kth derivative at the centre, divided by k factorial, gives the coefficient", { competency: DR });
+      const falling = (prefix: string, n: Operand, order: number): Operand => {
+        let product = n, exponent = n;
+        for (let j = 1; j < order; j++) {
+          exponent = w.subtract(`${prefix}-exponent-${j}`, exponent, 1);
+          product = workValue(exponent) === 1 ? product : w.multiply(`${prefix}-${j}`, product, exponent);
+        }
+        return product;
+      };
+      const factorial = (prefix: string, n: number): Operand => {
+        let product: Operand = n < 2 ? 1 : 2;
+        for (let j = 3; j <= n; j++) product = w.multiply(`${prefix}-${j}`, product, j);
+        return product;
+      };
+      let numerator: Operand, denominator: Operand = 1;
+      if (f === 0 || f === 4) {
+        let total: Operand = 0;
+        const terms = f === 0 ? [{ degree: 2, coefficient: -3 }, { degree: 3, coefficient: 2 }, { degree: 4, coefficient: 1 }] : [{ degree: 5, coefficient: 1 }];
+        for (const { degree, coefficient } of terms) {
+          if (degree < k) continue;
+          const mult = falling(`term-${degree}-falling`, degree, k);
+          const coeff = coefficient === 1 ? mult : w.multiply(`term-${degree}-coefficient`, coefficient, mult);
+          const atCentre = degree === k || a === 1 ? coeff : a === 0 ? 0 : w.multiply(`term-${degree}-value`, coeff, repeatedProduct(w, `term-${degree}-centre`, a, degree - k));
+          total = total === 0 ? atCentre : w.add(`term-${degree}-sum`, total, atCentre);
+        }
+        numerator = total;
+      } else if (f === 1 || f === 2) {
+        const sign = (f === 1 ? k : k - 1) % 2 === 0 ? 1 : -1;
+        const magnitude = factorial("derivative-factorial", f === 1 ? k : k - 1);
+        numerator = sign === 1 ? magnitude : w.subtract("signed-derivative", 0, magnitude);
+        denominator = repeatedProduct(w, "centre-power", a, f === 1 ? k + 1 : k);
+      } else {
+        const half = w.divide("root-half", 1, 2);
+        numerator = falling("root-falling", half, k);
+        denominator = repeatedProduct(w, "root-denominator", a, 2 * k - 1);
+      }
+      const kf = factorial("coefficient-factorial", k);
+      const divisor = workValue(denominator) === 1 ? kf : workValue(kf) === 1 ? denominator : w.multiply("combined-denominator", denominator, kf);
+      if (workValue(divisor) !== 1) w.divide("divide", numerator, divisor);
+      else w.named("coefficient-result", "read coefficient", [numerator], workValue(numerator));
+      return { steps: w.steps, answer: tyCoef(p) };
     },
     // independent: the Cauchy integral formula round a small circle centred at a (a trapezoidal sum of the function in the complex plane)
     validate: (p, v) => {
@@ -2835,12 +2935,22 @@ export const B18: Def[] = [
     },
     distractors: (p) => [tyCoef(p) * 2, tyCoef(p) + 1],
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "derivative": ["The coefficient of (x − a)ᵏ in a Taylor series is f⁽ᵏ⁾(a)/k!, so find the kth derivative at a."],
-        "divide": ["Divide by k! to finish the coefficient."],
-      }),
-    explain: (s) => (s.id === "derivative" ? `f⁽ᵏ⁾(a) = ${s.value} for k = ${s.inputs[1]}` : `Divide by ${s.inputs[0]}: the coefficient is ${nf(Number(s.value))}`),
+    stepWhy: (s) => {
+      if (s.id === "method") return ["Differentiate k times at the expansion centre, then divide by k factorial."];
+      if (s.id === "root-half") return ["A square root is a power of one half."];
+      if (s.id === "coefficient-result") return ["The denominator is 1, so the derivative numerator is already the coefficient."];
+      if (s.id === "signed-derivative") return ["Each differentiation changes the sign for a negative power; for log x the first derivative starts positive."];
+      if (s.id === "combined-denominator") return ["Dividing the derivative by k factorial multiplies its denominator by k factorial."];
+      if (s.id === "divide") return ["Divide the derivative numerator by the combined denominator to read the Taylor coefficient."];
+      if (s.id.includes("falling") && s.op === "subtract") return ["Each differentiation lowers the exponent by one, so the next factor is one less."];
+      if (s.id.includes("falling")) return ["Multiply by the current exponent for this application of the power rule."];
+      if (s.id.includes("factorial")) return ["Multiply by the next whole number in the factorial."];
+      if (s.id.endsWith("-coefficient")) return ["Multiply the resulting factor by the original term's coefficient."];
+      if (s.id.endsWith("-value")) return ["Substitute the centre into the remaining power and multiply by the differentiated coefficient."];
+      if (s.id.endsWith("-sum")) return ["Add the evaluated derivative terms."];
+      return ["Multiply by the centre again to form the next power."];
+    },
+    explain: (s) => s.id === "method" ? `Taylor’s formula: ${s.value}.` : checkedWorking(s),
     domain: [[0, 4], [-3, 5], [1, 4]],
     keep: (p) => tyOk(p),
     difficulty: ([f, , k]) => (f === 4 || (f === 0 && k <= 2) ? 1 : f === 3 || k >= 3 ? 3 : 2),

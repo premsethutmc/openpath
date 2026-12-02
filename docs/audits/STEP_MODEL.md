@@ -17,12 +17,12 @@ and claims no arithmetic.
 | | families | steps |
 | --- | --: | --: |
 | all families | 1119 | |
-| breaking the contract | 192 | |
+| breaking the contract | 184 | |
 | wrong | 0 | 0 |
-| opaque | 165 | 5811 |
-| arity | 35 | 1001 |
+| opaque | 160 | 5685 |
+| arity | 32 | 911 |
 
-## Migrated families (111), checked on up to 400 questions each
+## Migrated families (119), checked on up to 400 questions each
 
 | family | skill | questions | broken steps | answer ≠ last step |
 | --- | --- | --: | --: | --: |
@@ -137,8 +137,16 @@ and claims no arithmetic.
 | `aqshare` | number.shares-dividends | 400 | 0 | 0 |
 | `pint` | calculus.indefinite-integrals | 360 | 0 | 0 |
 | `subst` | calculus.integration-methods | 72 | 0 | 0 |
+| `arcircle` | coordinate.conics | 400 | 0 | 0 |
+| `arlogdiff` | calculus.implicit-parametric-differentiation | 96 | 0 | 0 |
+| `armvlimx` | calculus.multivariable-limits | 300 | 0 | 0 |
+| `arodemod` | calculus.ode-modelling | 315 | 0 | 0 |
+| `arparabola` | coordinate.conics | 300 | 0 | 0 |
+| `arparaeq` | coordinate.conics | 400 | 0 | 0 |
+| `arparam` | calculus.implicit-parametric-differentiation | 300 | 0 | 0 |
+| `artaylor` | calculus.taylor-series | 115 | 0 | 0 |
 
-## Families still breaking the contract (192)
+## Families still breaking the contract (184)
 
 | family | skill | wrong | opaque | arity |
 | --- | --- | --: | --: | --: |
@@ -267,14 +275,6 @@ and claims no arithmetic.
 | `apsysw` | algebra.matrix-systems |  | 18 |  |
 | `aqsym` | matrices.transpose-symmetry |  | 60 |  |
 | `aqtrab` | matrices.transpose-symmetry |  | 30 |  |
-| `arcircle` | coordinate.conics |  | 19 |  |
-| `arlogdiff` | calculus.implicit-parametric-differentiation |  | 30 |  |
-| `armvlimx` | calculus.multivariable-limits |  | 17 |  |
-| `arodemod` | calculus.ode-modelling |  |  | 30 |
-| `arparabola` | coordinate.conics |  | 30 |  |
-| `arparaeq` | coordinate.conics |  |  | 30 |
-| `arparam` | calculus.implicit-parametric-differentiation |  | 30 |  |
-| `artaylor` | calculus.taylor-series |  |  | 30 |
 | `asbinmv` | probability.binomial-distribution |  |  | 22 |
 | `asbinom` | probability.binomial-distribution |  | 30 |  |
 | `ascinv` | number.complex |  | 6 |  |
