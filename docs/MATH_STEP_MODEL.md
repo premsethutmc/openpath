@@ -78,17 +78,28 @@ shards only run `frontend/src/**`). This contract's test is placed in `frontend/
      write a sum as running totals; `avoid` orders them so that no running total before the last is the answer.
 
    Families in `DERIVED_FAMILIES` must pass on every checked question (`step-model.test.ts`); it applies only to
-   Claude's families. 103 of the 111 pass. Not yet: `avrsub` (deriving the count either states the answer first or
-   loses the times-table exposure), `acp2r` (its lines are a reviewed lesson's; changing them needs a regeneration and
-   a review entry), and six whose word form shows other numbers than the steps use (`anmod`, `ahrec` a sign; `akodd`,
-   `avrem`, `asadd3`, `asaddp` counts where the steps use remainders or probabilities), which needs form-aware steps.
+   Claude's families. All 111 pass (3 Dec 2026: the last 8). `avrsub` shows the first take-away and the count (n ÷ d in
+   whole numbers) before d × q; `acp2r`'s paise are the remainder of the same division by 100 (its reviewed lesson's lines
+   are unchanged); `akodd` counts the odd numbers before the start (a named `count` step) before squaring that count;
+   `asadd3` adds two probabilities at a time. **word-steps@1**: a story form that shows other numbers than the prompt gets
+   its own working, `wordSteps(p)` on the family (`family-kit.ts`; null: the prompt's working), built from the story's
+   numbers with the same answer as its last step, and checked by step-model@1 and derived@1 like `solve`: `asaddp` and
+   `asadd3` work in counts of students and end with the count out of the class; `anmod`'s "80 posts backwards" takes off
+   the full circles and counts back from the top post; `ahrec`'s "₹2 is taken out" is a subtraction; `avrem`'s shop finds
+   the remainders of the boxes and the sweets first. Recovery's exact-operation keys still read the typed form's steps.
    The old hidden-arithmetic detector reports some new steps as opaque or hidden (it does not read superscripts, table
    figures or named steps); no exposure or diagnostic coverage is lost.
 3. **Done (1 Dec 2026).** The 80 `wrong` families. Two side changes: a lesson's worked example whose true working is
    not one chain (180 + 9 after 5% of 180 = 9) is shown with the family's own checked steps instead of being rejected
    (`teaching-presentation.ts`); and 11 exposures of non-exact divisions are gone because those steps are now `quotient`
    (61 ÷ 60 was written as 1). Recovery now reads `quotient` and `remainder` steps (step 2, part one, 2 Dec 2026:
-   whole-division@1 in `step-check.ts`): tagged and keyed as an exact division of the same numbers, and the 11 exposures are back. Most are a single mislabelled step: a whole-number
+   whole-division@1 in `step-check.ts`): tagged and keyed as an exact division of the same numbers, and the 11 exposures are back. **division-filed@1** (`divisionFiled` in `step-model.ts`, 3 Dec 2026): a quotient or remainder step of Claude's
+   families is filed under the times tables when it is a fact (divisor and quotient at most 12) and under long division
+   (or integer division, by its numbers) when the family's class comes after Class 4, where long division is taught;
+   otherwise it keeps its own skill. Recovery then follows it to the end: 31 quotient/remainder divisions are
+   recoverable, against 10 before; 12 stay at level 0 by the class rule (long division in Class 3–4 families: `acp2r`,
+   `addur`, `adm2h`, `aepair`, `afriver`, `avrem`) or as `avrsub`'s own Class 2 skill, and two ÷ 1 facts (MT:1x12,
+   MT:1x7) have no question to ask. Most are a single mislabelled step: a whole-number
    quotient written as `divide`, a percentage missing its × 100, a perimeter written as one addition.
 4. **Then.** The `opaque` families (178). Most use an arithmetic op as a label for a method step with text inputs
    ("row 1 of A" × "columns of B", "Σfx"). Each becomes a named step plus the arithmetic shown underneath, as

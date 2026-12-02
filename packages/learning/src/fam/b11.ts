@@ -1230,7 +1230,9 @@ export const B11: Def[] = [
       steps: [
         { id: "count", op: "count", competency: CONJ, inputs: [2 * n - 1], value: n },
         op2("square", "multiply", CONJ, n, n, n * n),
-        ...(s ? [op2("start-square", "multiply", CONJ, s, s, s * s), { id: "remove", op: "subtract", competency: CONJ, inputs: [n * n, s * s], value: n * n - s * s } as Step] : []),
+        // derived@1: how many odd numbers come before the start is counted (as the count up to the last one is), so the
+        // square taken away is of a number the working shows
+        ...(s ? [{ id: "start-count", op: "count", competency: CONJ, inputs: [2 * s - 1], value: s } as Step, op2("start-square", "multiply", CONJ, s, s, s * s), { id: "remove", op: "subtract", competency: CONJ, inputs: [n * n, s * s], value: n * n - s * s } as Step] : []),
       ],
       answer: n * n - s * s,
     }),
@@ -1247,10 +1249,10 @@ export const B11: Def[] = [
     ],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "count": ["The odd numbers from 1 make a square pattern: the first n of them always add to n²."], "square": ["The first n odd numbers add up to n × n, so we square the count."], "start-square": ["The odd numbers before the start, 1 + 3 + … , also make a square: count them and multiply the count by itself."], "remove": ["The sum wanted does not start at 1, so we take away the odd numbers before it, which also make a square."] };
+      const w: Record<string, string[]> = { "count": ["The odd numbers from 1 make a square pattern: the first n of them always add to n²."], "square": ["The first n odd numbers add up to n × n, so we square the count."], "start-count": ["The sum does not start at 1, so we count the odd numbers that come before it: they are left out of the square."], "start-square": ["The odd numbers before the start, 1 + 3 + … , also make a square: count them and multiply the count by itself."], "remove": ["The sum wanted does not start at 1, so we take away the odd numbers before it, which also make a square."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "count" ? `From 1 to ${s.inputs[0]} there are ${s.value} odd numbers` : s.id === "start-square" ? `The ${s.inputs[0]} odd numbers before the start add to ${s.inputs[0]} × ${s.inputs[0]} = ${s.value}` : s.id === "square" ? `So 1 + 3 + … + ${2 * Number(s.inputs[0]) - 1} = ${s.inputs[0]}² = ${s.value}` : `Take away 1 + 3 + … + ${2 * Math.sqrt(Number(s.inputs[1])) - 1} = ${Math.sqrt(Number(s.inputs[1]))}² = ${s.inputs[1]}: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "count" ? `From 1 to ${s.inputs[0]} there are ${s.value} odd numbers` : s.id === "start-count" ? `Before ${Number(s.inputs[0]) + 2} come the odd numbers 1 to ${s.inputs[0]}: there are ${s.value} of them` : s.id === "start-square" ? `The ${s.inputs[0]} odd numbers before the start add to ${s.inputs[0]} × ${s.inputs[0]} = ${s.value}` : s.id === "square" ? `So 1 + 3 + … + ${2 * Number(s.inputs[0]) - 1} = ${s.inputs[0]}² = ${s.value}` : `Take away 1 + 3 + … + ${2 * Math.sqrt(Number(s.inputs[1])) - 1} = ${Math.sqrt(Number(s.inputs[1]))}² = ${s.inputs[1]}: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`),
     domain: [[4, 50], [0, 20]],
     keep: ([n, s]) => s <= n - 3 && (s === 0 || s >= 2 || n <= 20),
     cap: 300,

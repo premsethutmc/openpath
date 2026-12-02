@@ -4,7 +4,7 @@
  * trapeziums, composite shapes and pathways, circles and sectors, surface areas of cuboids and cylinders, decimal and
  * fraction products and quotients, and integer addition and subtraction. Written by OpenPath; CC0.
  */
-import { runningSteps } from "../step-model";
+import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { gcd, near, par, fmt, simpson } from "../family-kit";
 import { evaluate, parse } from "../answer-types";
@@ -820,7 +820,7 @@ export const B09: Def[] = [
     prompt: ([a, L, W, H]) => `How many cubes of edge ${a} cm can be packed into a box ${L} cm long, ${W} cm wide and ${H} cm high? (The cubes cannot be cut.)`,
     solve: ([a, L, W, H]) => {
       const [x, y, z] = [Math.floor(L / a), Math.floor(W / a), Math.floor(H / a)];
-      return { steps: [step("along", "quotient", CVOL, [L, a], x), step("across", "quotient", CVOL, [W, a], y), step("up", "quotient", CVOL, [H, a], z), ...runningSteps("total", "multiply", CVOL, [x, y, z], { part: "layer" })], answer: x * y * z };
+      return { steps: [step("along", "quotient", divisionFiled(CVOL, L, a, true), [L, a], x), step("across", "quotient", divisionFiled(CVOL, W, a, true), [W, a], y), step("up", "quotient", divisionFiled(CVOL, H, a, true), [H, a], z), ...runningSteps("total", "multiply", CVOL, [x, y, z], { part: "layer" })], answer: x * y * z };
     },
     // independent: place cubes one at a time, row by row, while they still fit inside the box
     validate: ([a, L, W, H], v) => {

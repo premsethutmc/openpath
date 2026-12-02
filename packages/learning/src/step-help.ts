@@ -104,7 +104,9 @@ const NEXT: Record<string, string> = { note: "notice what the question gives you
   regroup: "trade ten of one for one of the next", identify: "find it in the question", factorise: "break it into its factors",
   hcf: "find the biggest number that divides them all", lcm: "find the smallest number they all go into", continue: "carry the pattern on",
   difference: "find the size of the jump", sort: "sort them into groups", simplify: "make it simpler", reflect: "flip it over the line",
-  add: "add them together", subtract: "take one away from the other", multiply: "multiply them", divide: "divide them", half: "halve it", double: "double it",
+  add: "add them together", subtract: "take one away from the other", multiply: "multiply them", divide: "divide them",
+  // whole-division@1: a division in whole numbers asks for how many times, or what is left over
+  quotient: "find how many whole times it goes in", remainder: "find what is left over", half: "halve it", double: "double it",
   measure: "read the measurement", estimate: "make a sensible guess first", pattern: "look for what repeats", share: "share them out equally", group: "make equal groups",
   total: "find how many in all", list: "list them all", match: "match each one to its partner", name: "give it its name", tally: "count the tally marks", rewrite: "write it another way",
   substitute: "put the number in place of the letter", solve: "find the number that makes it true", expand: "open the brackets", combine: "put the like parts together",

@@ -8,7 +8,7 @@
 import type { Bug, Def, InstanceTeaching, Step, Value, Visual } from "../family-kit";
 import { b1Object } from "../typed-contract.ts";
 import { fmt, gcd } from "../family-kit";
-import { runningSteps, stepModel } from "../step-model";
+import { divisionFiled, runningSteps, stepModel } from "../step-model";
 import { evaluate, parse } from "../answer-types";
 
 const MOD = "MATH.number.modular-arithmetic";
@@ -504,7 +504,7 @@ export const B14: Def[] = [
       const q = Math.floor(N / n);
       const r = N - q * n;
       // step-model@1: the whole-number quotient (the multiple it makes, q × n, is added as its own step below: x-qn)
-      return { steps: [step("quotient", "quotient", N < 0 ? INT : DIVR, [N, n], q), step("residue", "subtract", MOD, [N, q * n], r)], answer: r };
+      return { steps: [step("quotient", "quotient", divisionFiled(N < 0 ? INT : DIVR, N, n, true), [N, n], q), step("residue", "subtract", MOD, [N, q * n], r)], answer: r };
     },
     // independent: step from the answer to N in jumps of n; it must land exactly
     validate: ([N, n], v) => {
@@ -531,14 +531,21 @@ export const B14: Def[] = [
     distractors: ([N, n]) => [((N % n) + n + 1) % n, ((N % n) + n + 2) % n],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "quotient": ["The remainder must be between 0 and one less than the modulus, so we use the largest multiple that is not bigger than the number, even for a negative number."], "residue": ["What is left above that multiple is the remainder."] };
+      const w: Record<string, string[]> = { "quotient": ["The remainder must be between 0 and one less than the modulus, so we use the largest multiple that is not bigger than the number, even for a negative number."], "residue": ["What is left above that multiple is the remainder."], "circles": ["Every full circle of posts brings the walker back to post 0, so only the posts left after the full circles matter."], "back": ["What is left after the full circles is how far the walker goes back past post 0."], "count-back": ["Going back from post 0 lands on the top post first, so counting back that many from the number of posts gives the post."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "quotient" ? `The largest multiple of ${s.inputs[1]} not above ${n_(Number(s.inputs[0]))} is ${s.inputs[1]} × ${n_(Number(s.value))}` : `${n_(Number(s.inputs[0]))} − (${n_(Number(s.inputs[1]))}) = ${s.value}, which is between 0 and the modulus`),
+    explain: (s) => (s.id === "circles" ? `${s.inputs[0]} posts round a circle of ${s.inputs[1]} is ${s.value} full circles (${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value} remainder ${Number(s.inputs[0]) - Number(s.value) * Number(s.inputs[1])})` : s.id === "back" ? `After the full circles, ${s.inputs[0]} − ${s.inputs[1]} = ${s.value} posts back from post 0` : s.id === "count-back" ? `${s.inputs[1]} back from post 0 is post ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "quotient" ? `The largest multiple of ${s.inputs[1]} not above ${n_(Number(s.inputs[0]))} is ${s.inputs[1]} × ${n_(Number(s.value))}` : `${n_(Number(s.inputs[0]))} − (${n_(Number(s.inputs[1]))}) = ${s.value}, which is between 0 and the modulus`),
     domain: [[-80, 250], [3, 13]],
     keep: ([N, n]) => Math.abs(N) >= n && N % n !== 0,
     cap: 400,
     difficulty: ([N]) => (N < 0 ? 3 : N > 100 ? 2 : 1),
+    // word-steps@1: walking backwards shows the number of posts without its sign ("80 posts backwards" for −80): the whole circles
+    // walked back are taken off, and the posts walked back past post 0 are counted back from the top of the circle
+    wordSteps: ([N, n]) => {
+      if (N >= 0) return null;
+      const A = -N, k = Math.floor(A / n), b = A - k * n;
+      return [step("circles", "quotient", divisionFiled(DIVR, A, n, true), [A, n], k), xop(MOD, "x-qn", "multiply", k, n), step("back", "subtract", MOD, [A, k * n], b), step("count-back", "subtract", MOD, [n, b], n - b)];
+    },
     word: ([N, n]) => `${n} posts stand in a circle, numbered 0 to ${n - 1} in order. ${nm(N)} starts at post 0 and walks ${Math.abs(N)} posts ${N < 0 ? "backwards (from 0 to " + (n - 1) + ", then " + (n - 2) + " …)" : "forwards (0, 1, 2 …)"}. At which post does ${nm(N)} stop?`,
     teach: {
       idea: "a ≡ r (mod n) means n divides a − r. Every integer is congruent to exactly one of 0, 1, …, n − 1 — its least non-negative residue.",
@@ -624,8 +631,8 @@ export const B14: Def[] = [
       const r = d % 7;
       // step-model@1: the leftover days (d ÷ 7 leaves r), counted on from the starting day, and past Saturday the week starts again
       // derived@1: today's day as a number (Sunday 0 … Saturday 6) is read as a step before it is counted on from
-      const steps = [step("residue", "remainder", MOD, [d, 7], r), step("day-number", "read", MOD, [DAYS[s]], s), step("count-on", "add", MOD, [s, r], s + r)];
-      if (s + r >= 7) steps.push(step("wrap", "remainder", MOD, [s + r, 7], (s + r) % 7));
+      const steps = [step("residue", "remainder", divisionFiled(MOD, d, 7, true), [d, 7], r), step("day-number", "read", MOD, [DAYS[s]], s), step("count-on", "add", MOD, [s, r], s + r)];
+      if (s + r >= 7) steps.push(step("wrap", "remainder", divisionFiled(MOD, s + r, 7, true), [s + r, 7], (s + r) % 7));
       return { steps, answer: weekOpts([s, d]).indexOf((s + d) % 7) };
     },
     // independent: walk through the calendar one day at a time

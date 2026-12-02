@@ -1543,7 +1543,7 @@ function taughtEarlier(skill: string, competency: string): boolean {
 function buildRaw(def: Def, p: number[], form: Problem["form"] = "typed"): Problem {
   const solved = def.solve(p);
   // operation-tags@1 (step-check.ts): an arithmetic step carries the competency of the operation it really performs
-  const steps = operationTagged(solved.steps, def.competency, (skill) => taughtEarlier(skill, def.competency)), answer = solved.answer;
+  const steps = operationTagged((form === "word" && def.wordSteps?.(p)) || solved.steps, def.competency, (skill) => taughtEarlier(skill, def.competency)), answer = solved.answer;
   if (!def.validate(p, answer)) throw new Error(`families@1: ${def.id}(${p}) failed its independent check`);
   const raw = def.bugs(p);
   // an explanation that predicts the right answer here cannot be seen on this problem: drop those predictions

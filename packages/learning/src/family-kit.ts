@@ -356,6 +356,11 @@ export type Def = {
   figure?: (p: number[]) => Visual | null;
   /** The same problem in an everyday situation (the transfer form, "gen:<family>:<params>:w"). */
   word?: (p: number[]) => string;
+  /** word-steps@1 (derived@1): the working of the everyday form, when that form shows other numbers than the prompt (counts of
+   *  students where the prompt gives probabilities, "80 posts backwards" for −80, "₹2 is taken out" for − 2). The same answer:
+   *  its last step's value is the answer. Without it (or when it gives null) the everyday form shows the prompt's working. Recovery's exact-operation keys
+   *  still read the typed form's steps (step-check keysOf). */
+  wordSteps?: (p: number[]) => Step[] | null;
   /** For type "choice": the family's own options for these parameters (words or expressions: "North", "a square",
    * "y = 2x + 1"); `solve` returns the index of the right one (0 = A), explanations predict indices. */
   choices?: (p: number[]) => string[];
