@@ -17,12 +17,12 @@ and claims no arithmetic.
 | | families | steps |
 | --- | --: | --: |
 | all families | 1119 | |
-| breaking the contract | 192 | |
+| breaking the contract | 175 | |
 | wrong | 0 | 0 |
-| opaque | 165 | 5811 |
-| arity | 35 | 1001 |
+| opaque | 149 | 5271 |
+| arity | 32 | 974 |
 
-## Migrated families (111), checked on up to 400 questions each
+## Migrated families (128), checked on up to 400 questions each
 
 | family | skill | questions | broken steps | answer ≠ last step |
 | --- | --- | --: | --: | --: |
@@ -137,8 +137,25 @@ and claims no arithmetic.
 | `aqshare` | number.shares-dividends | 400 | 0 | 0 |
 | `pint` | calculus.indefinite-integrals | 360 | 0 | 0 |
 | `subst` | calculus.integration-methods | 72 | 0 | 0 |
+| `asbinmv` | probability.binomial-distribution | 400 | 0 | 0 |
+| `asbinom` | probability.binomial-distribution | 400 | 0 | 0 |
+| `ascinv` | number.complex | 400 | 0 | 0 |
+| `ascloc` | number.complex-locus | 400 | 0 | 0 |
+| `ascmod` | number.complex | 400 | 0 | 0 |
+| `asconj` | number.complex | 300 | 0 | 0 |
+| `ascop` | number.complex | 400 | 0 | 0 |
+| `asdcos` | coordinate.space-lines | 400 | 0 | 0 |
+| `asdemo` | number.de-moivre-roots | 110 | 0 | 0 |
+| `aslang` | coordinate.straight-lines | 400 | 0 | 0 |
+| `aslocpar` | coordinate.locus | 400 | 0 | 0 |
+| `aslocus` | coordinate.locus | 400 | 0 | 0 |
+| `aspolm` | number.complex-polar-form | 242 | 0 | 0 |
+| `asroot` | number.de-moivre-roots | 120 | 0 | 0 |
+| `assect3` | coordinate.space-coordinates | 400 | 0 | 0 |
+| `asskew` | coordinate.skew-line-distance | 400 | 0 | 0 |
+| `astotp` | probability.bayes | 400 | 0 | 0 |
 
-## Families still breaking the contract (192)
+## Families still breaking the contract (175)
 
 | family | skill | wrong | opaque | arity |
 | --- | --- | --: | --: | --: |
@@ -275,23 +292,6 @@ and claims no arithmetic.
 | `arparaeq` | coordinate.conics |  |  | 30 |
 | `arparam` | calculus.implicit-parametric-differentiation |  | 30 |  |
 | `artaylor` | calculus.taylor-series |  |  | 30 |
-| `asbinmv` | probability.binomial-distribution |  |  | 22 |
-| `asbinom` | probability.binomial-distribution |  | 30 |  |
-| `ascinv` | number.complex |  | 6 |  |
-| `ascloc` | number.complex-locus |  | 15 |  |
-| `ascmod` | number.complex |  | 28 | 2 |
-| `asconj` | number.complex |  | 30 |  |
-| `ascop` | number.complex |  | 44 |  |
-| `asdcos` | coordinate.space-lines |  | 60 |  |
-| `asdemo` | number.de-moivre-roots |  | 30 |  |
-| `aslang` | coordinate.straight-lines |  | 30 |  |
-| `aslocpar` | coordinate.locus |  | 30 |  |
-| `aslocus` | coordinate.locus |  | 30 |  |
-| `aspolm` | number.complex-polar-form |  | 27 | 3 |
-| `asroot` | number.de-moivre-roots |  | 30 |  |
-| `assect3` | coordinate.space-coordinates |  | 60 |  |
-| `asskew` | coordinate.skew-line-distance |  | 30 |  |
-| `astotp` | probability.bayes |  | 60 |  |
 | `atang` | vectors.products |  | 57 | 3 |
 | `atcexp` | probability.continuous-random-variables |  | 1 |  |
 | `atdc` | vectors.direction-cosines |  | 60 |  |

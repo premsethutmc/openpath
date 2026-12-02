@@ -3,6 +3,27 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-02",
+   "status": "waiting for approval",
+   "pr": 440,
+   "title": "Checked working for seventeen geometry, complex-number and probability question types",
+   "what": "Break it down now shows how coordinate differences, complex products, locus equations and binomial or Bayes calculations produce their results. The questions, answer choices and correct answers are unchanged.",
+   "links": [
+    {
+     "label": "Complex numbers (learner view)",
+     "href": "/year/#try-skill=MATH.number.complex"
+    },
+    {
+     "label": "Binomial distribution (learner view)",
+     "href": "/year/#try-skill=MATH.probability.binomial-distribution"
+    },
+    {
+     "label": "Coordinates in space (learner view)",
+     "href": "/year/#try-skill=MATH.coordinate.space-coordinates"
+    }
+   ]
+  },
+  {
    "date": "2026-12-01",
    "status": "waiting for approval",
    "title": "80 more kinds of question now show true working: no step states wrong arithmetic any more",

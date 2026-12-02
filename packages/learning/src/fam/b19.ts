@@ -41,6 +41,10 @@ const S = (id: string, op: string, competency: string, inputs: (number | string)
 /** step-model@1: a dot product as its three products (dot1, dot2, dot3), then their sum (id). */
 const dotSteps = (id: string, u: number[], v: number[], competency: string): Step[] => [...u.map((x, i) => S(`dot${i + 1}`, "multiply", competency, [x, v[i]], x * v[i])), S(id, "add", competency, u.map((x, i) => x * v[i]), u.reduce((a, x, i) => a + x * v[i], 0))];
 const bv = (x: Operand): number => typeof x === "number" ? x : x.value;
+const readB19 = (w: StepModel, id: string, value: number): Operand => {
+  w.named(id, "read", [], value);
+  return { id, value };
+};
 const checkedLine = (s: Step): string => {
   const signs: Record<string, string> = { add: "+", subtract: "−", multiply: "×", divide: "÷" };
   const sign = signs[s.op];
@@ -2406,13 +2410,18 @@ const aspolm: Def = {
     const w = stepModel(POLAR);
     if (op) w.divide("modulus", r1, r2);
     else w.multiply("modulus", r1, r2);
-    const raw = op ? w.subtract("argument", a1, a2) : w.add("argument", a1, a2);
+    const first = readB19(w, "read-first-angle", a1), second = readB19(w, "read-second-angle", a2);
+    const raw = op ? w.subtract("argument", first, second) : w.add("argument", first, second);
     let k = raw;
     for (let j = 0; k.value > 6 || k.value <= -6; j++) {
       k = k.value > 6 ? w.subtract(`turn-${j}`, k, 12) : w.add(`turn-${j}`, k, 12);
     }
-    const ans = piStr(R_(k.value, 6));
-    w.named("principal", "write principal angle", [k], ans);
+    const g = k.value === 0 ? 1 : gcd(Math.abs(k.value), 6) || 1;
+    const factor = g > 1 ? readB19(w, "read-common-factor", g) : 1;
+    const num = g > 1 ? w.divide("reduce-angle-numerator", k, factor).value : k.value;
+    const den = g > 1 ? w.divide("reduce-angle-denominator", 6, factor).value : 6;
+    const ans = piStr(R_(num, den));
+    w.named("principal", "write principal angle", [num, den], ans);
     return { steps: w.steps, answer: ans };
   },
   // independent: multiply or divide the numbers in the form x + iy, then compare the direction with (cos θ, sin θ)
@@ -2446,8 +2455,8 @@ const aspolm: Def = {
     return [piStr(R_(prin6(-s6 === -6 ? 3 : -s6), 6)), piStr(R_(prin6(s6 + 2), 6)), piStr(R_(prin6(s6 - 3), 6)), piStr(R_(prin6(s6 + 6), 6))];
   },
   variants: () => [],
-  stepWhy: (s) => s.id === "modulus" ? ["Multiply moduli for a product, or divide them for a quotient."] : s.id === "argument" ? ["Add or subtract the angles using their common unit, one sixth of π."] : s.id === "principal" ? ["Convert the signed count of sixths of π back into an angle."] : ["A full turn is twelve sixths of π; adjust by a full turn to enter the principal interval."],
-  explain: (s) => s.id === "principal" ? `Write the principal argument as an angle: ${s.value}.` : s.id === "argument" || s.id.startsWith("turn-") ? `Work in sixths of π. ${checkedLine(s)}` : checkedLine(s),
+  stepWhy: (s) => s.id === "read-common-factor" ? ["Find a common factor of the numerator and 6 to simplify the angle."] : s.id.startsWith("read-") ? ["Read this angle as a signed count of sixths of π."] : s.id.startsWith("reduce-") ? ["Divide the numerator and denominator by the common factor to simplify the angle."] : s.id === "modulus" ? ["Multiply moduli for a product, or divide them for a quotient."] : s.id === "argument" ? ["Add or subtract the angles using their common unit, one sixth of π."] : s.id === "principal" ? ["Convert the signed count of sixths of π back into an angle."] : ["A full turn is twelve sixths of π; adjust by a full turn to enter the principal interval."],
+  explain: (s) => s.id === "principal" ? `Write the principal argument as an angle: ${s.value}.` : s.id === "argument" || s.id.startsWith("turn-") ? `Work in sixths of π. ${checkedLine(s)}` : s.id === "read-common-factor" ? `The fraction reduces by a common factor of ${s.value}.` : s.id.startsWith("read-") ? `Read the angle as ${s.value} sixths of π.` : checkedLine(s),
   domain: [[1, 6], [-5, 6], [1, 6], [-5, 6], [0, 1]],
   keep: (p) => {
     const [r1, r2] = polmR(p);
@@ -2596,15 +2605,27 @@ const asdemo: Def = {
     const w = stepModel(DM);
     const b = DMB[j];
     w.named("polar", "convert to polar form", [es(b.mod), rs(b.k)], `${es(b.mod)}(cos ${pa(b.k)} + i sin ${pa(b.k)})`);
-    const angle = w.multiply("angle-numerator", b.k[0], n);
-    const nk = R_(angle.value, b.k[1]);
+    const anglePart = readB19(w, "read-angle-numerator", b.k[0]);
+    const power = readB19(w, "read-power", n);
+    const angle = w.multiply("angle-numerator", anglePart, power);
+    const angleDen = readB19(w, "read-angle-denominator", b.k[1]);
+    const angleFactor = gcd(Math.abs(angle.value), bv(angleDen)) || 1;
+    const reducedNum = angleFactor === 1 ? angle : w.divide("reduce-angle-numerator", angle, angleFactor);
+    const reducedDen = angleFactor === 1 ? angleDen : w.divide("reduce-angle-denominator", angleDen, angleFactor);
+    const nk = R_(bv(reducedNum), bv(reducedDen));
     const pairs = Math.floor(n / 2);
     const pairBase = b.mod.m;
     let radScale: Operand = 1;
     for (let i = 0; i < pairs; i++) radScale = bv(radScale) === 1 ? pairBase : w.multiply(`modulus-pair-${i}`, radScale, pairBase);
-    const r = R_(b.mod.q[0] ** n, b.mod.q[1] ** n);
+    const scalePower = (prefix: string, v: number): Operand => {
+      let t: Operand = v;
+      if (v === 1) return t;
+      for (let k = 2; k <= n; k++) t = w.multiply(`${prefix}-${k}`, t, v);
+      return t;
+    };
+    const r = R_(bv(scalePower("modulus-numerator", b.mod.q[0])), bv(scalePower("modulus-denominator", b.mod.q[1])));
     const R = E_(rmul(r, R_(bv(radScale))), n % 2 ? b.mod.m : 1);
-    w.named("power", "form polar power", [n, radScale, angle], `${es(R)}(cos ${pa(nk)} + i sin ${pa(nk)})`);
+    w.named("polar-power", "write polar result", [radScale, reducedNum, reducedDen], `The raised modulus scales the unit direction at the multiplied angle`);
     const [c, s] = trigE(nk);
     const ans = tup([es(emul(R, c)), es(emul(R, s))]);
     w.named("result", "evaluate exact trigonometry", [piStr(nk)], ans);
@@ -2642,8 +2663,8 @@ const asdemo: Def = {
     return [tup([es(emul(R, s)), es(emul(R, c))]), tup([es(emul(R, c)), es(emul(E_([-1, 1]), emul(R, s)))]), tup([es(emul(R, emul(E_([-1, 1]), c))), es(emul(R, s))])];
   },
   variants: () => [],
-  stepWhy: (s) => s.id === "polar" ? ["Read the base modulus and argument."] : s.id === "angle-numerator" ? ["A power multiplies the argument by the exponent; keep π and the denominator fixed."] : s.id.startsWith("modulus-") ? ["Two copies of a square root make its radicand, so multiply by that radicand for each further pair."] : s.id === "power" ? ["Put the raised modulus beside the new angle."] : ["The sine and cosine at the new angle give the imaginary and real direction components."],
-  explain: (s) => s.id === "polar" ? `Write the base in polar form: ${s.value}.` : s.id === "power" ? `Apply De Moivre’s theorem to form ${s.value}.` : s.id === "result" ? `Read the exact sine and cosine and scale by the new modulus to obtain ${s.value}.` : checkedLine(s),
+  stepWhy: (s) => s.id.startsWith("read-") ? ["Read the given power or the corresponding part of the exact polar angle."] : s.id.startsWith("reduce-") ? ["Reduce the fraction of π by dividing both parts by their common factor."] : s.id === "polar" ? ["Read the base modulus and argument."] : s.id === "angle-numerator" ? ["A power multiplies the argument by the exponent; keep π and the denominator fixed."] : s.id.startsWith("modulus-") ? ["Two copies of a square root make its radicand, so multiply by that radicand for each further pair."] : s.id === "polar-power" ? ["Put the raised modulus beside the new angle."] : ["The sine and cosine at the new angle give the imaginary and real direction components."],
+  explain: (s) => s.id === "polar" ? `Write the base in polar form: ${s.value}.` : s.id === "polar-power" ? `${s.value}.` : s.id === "result" ? `Read the exact sine and cosine and scale by the new modulus to obtain ${s.value}.` : checkedLine(s),
   domain: [[0, 9], [2, 12]],
   difficulty: ([j, n]) => (j < 4 && n <= 6 ? 1 : n <= 6 ? 2 : 3),
   teach: {

@@ -405,59 +405,6 @@
   "artaylor": {
    "arity": 30
   },
-  "asbinmv": {
-   "arity": 22
-  },
-  "asbinom": {
-   "opaque": 30
-  },
-  "ascinv": {
-   "opaque": 6
-  },
-  "ascloc": {
-   "opaque": 15
-  },
-  "ascmod": {
-   "opaque": 28,
-   "arity": 2
-  },
-  "asconj": {
-   "opaque": 30
-  },
-  "ascop": {
-   "opaque": 44
-  },
-  "asdcos": {
-   "opaque": 60
-  },
-  "asdemo": {
-   "opaque": 30
-  },
-  "aslang": {
-   "opaque": 30
-  },
-  "aslocpar": {
-   "opaque": 30
-  },
-  "aslocus": {
-   "opaque": 30
-  },
-  "aspolm": {
-   "opaque": 27,
-   "arity": 3
-  },
-  "asroot": {
-   "opaque": 30
-  },
-  "assect3": {
-   "opaque": 60
-  },
-  "asskew": {
-   "opaque": 30
-  },
-  "astotp": {
-   "opaque": 60
-  },
   "atang": {
    "opaque": 57,
    "arity": 3
