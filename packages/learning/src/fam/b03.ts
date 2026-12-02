@@ -2367,7 +2367,7 @@ export const B03: Def[] = [
       }
       if (mode === 1) return { steps: [st("share", "divide", TIME, [9 * x, 9], x)], answer: x };
       const r = ((x - 1 + y) % 12) + 1;
-      return { steps: [st("rounds", "divide", TIME, [y, 12], y % 12), st("move", "count on", TIME, [x, y % 12], r)], answer: r };
+      return { steps: [st("rounds", "remainder", TIME, [y, 12], y % 12), st("move", "count on", TIME, [x, y % 12], r)], answer: r };
     },
     // independent: build the calendar block and add the dates, or move the hand one hour at a time
     validate: ([mode, x, y], v) => {
@@ -2701,7 +2701,8 @@ export const B03: Def[] = [
     parse: none,
     reject: ([r, p5]) => (r < 1 || r > 50 || p5 < 0 || p5 > 19 ? "100 to 5095 paise in steps of 5." : null),
     prompt: ([r, p5]) => `Change ${ind(100 * r + 5 * p5)} paise into rupees. Write the answer in rupees, like 4.50.`,
-    solve: ([r, p5]) => ({ steps: [st("rupees", "divide", MONEY, [100 * r + 5 * p5, 100], r), st("paise", "subtract", SUB, [100 * r + 5 * p5, 100 * r], 5 * p5)], answer: money(100 * r + 5 * p5) }),
+    // step-model@1: the full rupees are the whole-number quotient by 100; the paise left over are written after the point
+    solve: ([r, p5]) => ({ steps: [st("rupees", "quotient", MONEY, [100 * r + 5 * p5, 100], r), st("paise", "subtract", SUB, [100 * r + 5 * p5, 100 * r], 5 * p5), st("write", "write", MONEY, [r, 5 * p5], money(100 * r + 5 * p5))], answer: money(100 * r + 5 * p5) }),
     // independent: count back ₹1 for every 100 paise, then check the paise left are the digits after the point
     validate: ([r, p5], v) => {
       const s = String(v);
@@ -2720,8 +2721,10 @@ export const B03: Def[] = [
     variants: () => [],
     stepWhy: (s) => (s.id === "rupees"
         ? ["100 paise make ₹1, so each full hundred paise is one rupee."]
-        : ["The paise that do not make a full rupee are written as two digits after the point."]),
-    explain: (s) => (s.id === "rupees" ? `${ind(Number(s.inputs[0]))} paise holds ${s.value} groups of 100 paise: ₹${s.value}` : `${s.value} paise are left over, written after the point`),
+        : s.id === "write"
+          ? ["The rupees go before the point and the paise, as two digits, after it."]
+          : ["The paise that do not make a full rupee are written as two digits after the point."]),
+    explain: (s) => (s.id === "rupees" ? `${ind(Number(s.inputs[0]))} paise holds ${s.value} groups of 100 paise: ₹${s.value}` : s.id === "write" ? `Write ${s.inputs[0]} rupees and ${s.inputs[1]} paise as ₹${s.value}` : `${s.value} paise are left over, written after the point`),
     domain: [[1, 50], [0, 19]],
     cap: 300,
     difficulty: ([r, p5]) => (r < 10 && p5 % 2 === 0 ? 1 : p5 * 5 < 10 ? 3 : 2),

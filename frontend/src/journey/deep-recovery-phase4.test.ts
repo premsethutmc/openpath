@@ -41,7 +41,9 @@ test("multiple gaps (held-out seed 2001): phase-3 settings stop at 40 with the g
   assert.equal(p3.r.final!.effort, 40);
   assert.ok(p3.fresh, "a fresh typed goal question exists");
   assert.equal(p3.can, false, "with the four taught skills repaired the learner still cannot do the goal (partial fractions itself is missing)");
-  const p4 = trace("p3-selective", "O1", "multiple-gaps", 2001, P4 as never);
+  // step-model@1 (#434): recovery now checks the arithmetic the true working shows, so this learner needs more than one sitting of
+  // 40; the comparison here is the phase-4 rule against phase 3, so the sitting limit is lifted (the episode cap of 120 stays)
+  const p4 = trace("p3-selective", "O1", "multiple-gaps", 2001, { ...P4, sessionBudget: undefined } as never);
   assert.equal(p4.r.final!.phase, "solved_after_help");
   assert.equal(p4.can, true);
   const returns = p4.r.steps.filter((x) => x.phase === "return");
