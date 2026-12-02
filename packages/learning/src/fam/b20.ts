@@ -1461,7 +1461,8 @@ export const B20: Def[] = [
       const c1 = (100 * s1) / m1;
       const c2 = (100 * s2) / m2;
       const ans = near(c1, c2, 1e-12) ? 2 : c1 < c2 ? 0 : 1;
-      return { steps: [st("cv1", "divide", DISP, [s1, m1], c1), st("cv2", "divide", DISP, [s2, m2], c2), st("compare", "compare", DISP, [c1, c2], ans)], answer: ans };
+      // step-model@1: CV = σ × 100 ÷ x̄, the × 100 first
+      return { steps: [st("pct1", "multiply", DISP, [s1, 100], 100 * s1), st("cv1", "divide", DISP, [100 * s1, m1], c1), st("pct2", "multiply", DISP, [s2, 100], 100 * s2), st("cv2", "divide", DISP, [100 * s2, m2], c2), st("compare", "compare", DISP, [c1, c2], ans)], answer: ans };
     },
     // independent: cross-multiply s₁m₂ against s₂m₁ (no division)
     validate: (p, v) => v === cvIndex(p),
@@ -1472,11 +1473,13 @@ export const B20: Def[] = [
     variants: () => [],
     stepWhy: (s) =>
       ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+        "pct1": ["A coefficient of variation is a percentage, so the standard deviation is multiplied by 100 before dividing by the mean."],
+        "pct2": ["Multiply the second standard deviation by 100 the same way."],
         "cv1": ["The coefficient of variation is the standard deviation as a percentage of the mean. It lets us compare spread fairly when the means are different."],
         "cv2": ["Work out the second coefficient of variation the same way."],
         "compare": ["A smaller CV means less variation compared with the average, which means more consistent."],
       }),
-    explain: (s) => (s.id === "compare" ? (Number(s.value) === 2 ? "The two CVs are equal, so they are equally consistent" : "The smaller CV is more consistent") : `CV = ${s.inputs[0]}/${s.inputs[1]} × 100 = ${+Number(s.value).toFixed(2)}%`),
+    explain: (s) => (s.id === "compare" ? (Number(s.value) === 2 ? "The two CVs are equal, so they are equally consistent" : "The smaller CV is more consistent") : s.id === "pct1" || s.id === "pct2" ? `The standard deviation times 100: ${s.inputs[0]} × 100 = ${s.value}` : `CV = σ × 100 ÷ x̄ = ${s.inputs[0]} ÷ ${s.inputs[1]} = ${+Number(s.value).toFixed(2)}%`),
     domain: D_CV,
     keep: K_CV,
     cap: 300,
@@ -2125,7 +2128,8 @@ export const B20: Def[] = [
         return { steps: [st("radians", "convert", RAD, [15 * b], th), st("arc", "multiply", RAD, [7 * a, F(th)], 7 * a * th)], answer: 7 * a * th };
       }
       if (kind === 1) return { steps: [st("angle", "divide", RAD, [a, b], a / b)], answer: a / b };
-      return { steps: [st("area", "multiply", RAD, [a, b / 4], (a * a * b) / 8)], answer: (a * a * b) / 8 };
+      // step-model@1: r × r, times θ, then halved
+      return { steps: [st("r2", "multiply", RAD, [a, a], a * a), st("r2theta", "multiply", RAD, [a * a, b / 4], (a * a * b) / 4), st("area", "divide", RAD, [(a * a * b) / 4, 2], (a * a * b) / 8)], answer: (a * a * b) / 8 };
     },
     // independent: as a fraction of the whole circle (circumference 2πr or area πr²)
     validate: ([kind, a, b], v) => {
@@ -2154,9 +2158,11 @@ export const B20: Def[] = [
         "radians": ["The formulas l = rθ and A = ½r²θ only work with θ in radians, so convert first."],
         "arc": ["An angle of θ radians cuts off an arc θ times the radius, which is what a radian means."],
         "angle": ["Since l = rθ, dividing the arc by the radius gives the angle in radians."],
+        "r2": ["The sector's area uses the square of the radius, the radius times itself."],
+        "r2theta": ["Multiply r² by the angle in radians."],
         "area": ["A sector is a fraction θ/(2π) of the whole circle, so its area is that fraction of πr², which is ½r²θ."],
       }),
-    explain: (s) => (s.id === "radians" ? `${s.inputs[0]}° = ${s.inputs[0]} × π/180 = ${F(Number(s.value))} radians (π = 22/7)` : s.id === "arc" ? `l = rθ = ${s.inputs[0]} × ${s.inputs[1]} = ${F(Number(s.value))}` : s.id === "angle" ? `θ = l/r = ${s.inputs[0]}/${s.inputs[1]} = ${F(Number(s.value))}` : `A = ½r²θ = ½ × ${s.inputs[0]}² × ${s.inputs[1]} = ${F(Number(s.value))}`),
+    explain: (s) => (s.id === "radians" ? `${s.inputs[0]}° = ${s.inputs[0]} × π/180 = ${F(Number(s.value))} radians (π = 22/7)` : s.id === "arc" ? `l = rθ = ${s.inputs[0]} × ${s.inputs[1]} = ${F(Number(s.value))}` : s.id === "angle" ? `θ = l/r = ${s.inputs[0]}/${s.inputs[1]} = ${F(Number(s.value))}` : s.id === "r2" ? `The radius squared: r² = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "r2theta" ? `r² times the angle: ${s.inputs[0]} × ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}` : `A = ½r²θ = ${F(Number(s.inputs[0]))} ÷ 2 = ${F(Number(s.value))}`),
     domain: D_ARC,
     keep: K_ARC,
     cap: 400,
@@ -2296,7 +2302,8 @@ export const B20: Def[] = [
     prompt: ([a, b, ci]) => `In triangle ABC, a = ${a} cm, b = ${b} cm and C = ${TANG[ci]}°. Find the area of the triangle in cm². Give the exact value.`,
     solve: ([a, b, ci]) => {
       const ans = sFmt(sScale(sinE(TANG[ci]), [a * b, 2]));
-      return { steps: [st("formula", "multiply", TRL, [a, b, sFmt(sinE(TANG[ci]))], ans)], answer: ans };
+      // step-model@1: ½ab sin C with an exact sine value is a formula step on a surd, so named
+      return { steps: [st("formula", "half-ab-sin", TRL, [a, b, sFmt(sinE(TANG[ci]))], ans)], answer: ans };
     },
     // independent: the third side from coordinates, then Heron's formula
     validate: ([a, b, ci], v) => {
