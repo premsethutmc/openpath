@@ -5,6 +5,7 @@
  * equations (roots in progression, rational roots, conjugate roots, Descartes' rule, Vieta), adjoint and inverse,
  * rank. Written by OpenPath; CC0.
  */
+import { runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { laObject } from "../typed-contract.ts";
 import { entryOps, gcd, matrixProductSteps, near, sup } from "../family-kit";
@@ -1486,7 +1487,7 @@ export const B16: Def[] = [
           ...(c0 ? [st("s0", "multiply", SUM, [c0, n], c0 * n)] : []),
           // step-model@1: each standard sum times its coefficient, then the parts added
           ...terms.map(([id, c, v]) => st(id, "multiply", SUM, [c, v], c * v)),
-          parts.length >= 2 ? st("combine", "add", SUM, parts, tot) : st("combine", "combine", SUM, parts, tot),
+          ...(parts.length >= 2 ? runningSteps("combine", "add", SUM, parts, { part: "combine-sum", avoid: tot }) : [st("combine", "combine", SUM, parts, tot)]),
         ],
         answer: tot,
       };
@@ -1513,7 +1514,7 @@ export const B16: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "")] ?? null)({
         "s3": ["The sum of a sum is the sum of each part, so we need Σk³ on its own. Its standard formula is the square of Σk."],
         "s2": ["Each power of k is summed separately, and Σk² has a standard formula."],
         "s1": ["Σk is the sum of the first n whole numbers, which has the formula n(n + 1)/2."],
@@ -1522,8 +1523,9 @@ export const B16: Def[] = [
         "t2": ["Multiply Σk² by the number in front of k²."],
         "t1": ["Multiply Σk by the number in front of k."],
         "combine": ["A number in front can be taken outside a sigma, so multiply each standard sum by its coefficient and add."],
+        "combine-sum": ["The parts are added two at a time."],
       }),
-    explain: (s) => (s.id === "s3" ? `Σk³ = [n(n + 1)/2]² = ${s.value}` : s.id === "s2" ? `Σk² = n(n + 1)(2n + 1)/6 = ${s.value}` : s.id === "s1" ? `Σk = n(n + 1)/2 = ${s.value}` : s.id === "s0" ? `Σ ${n_(Number(s.inputs[0]))} over ${s.inputs[1]} terms = ${n_(Number(s.value))}` : /^t\d$/.test(s.id) ? `Its coefficient times the standard sum: ${n_(Number(s.inputs[0]))} × ${n_(Number(s.inputs[1]))} = ${n_(Number(s.value))}` : `Add the parts: ${s.inputs.map((x) => n_(Number(x))).join(" + ")} = ${n_(Number(s.value))}`),
+    explain: (s) => (s.id === "s3" ? `Σk³ = [n(n + 1)/2]² = ${s.value}` : s.id === "s2" ? `Σk² = n(n + 1)(2n + 1)/6 = ${s.value}` : s.id === "s1" ? `Σk = n(n + 1)/2 = ${s.value}` : s.id === "s0" ? `Σ ${n_(Number(s.inputs[0]))} over ${s.inputs[1]} terms = ${n_(Number(s.value))}` : /^t\d$/.test(s.id) ? `Its coefficient times the standard sum: ${n_(Number(s.inputs[0]))} × ${n_(Number(s.inputs[1]))} = ${n_(Number(s.value))}` : /^combine-sum\d+$/.test(s.id) ? `Add the parts two at a time: ${s.inputs.map((x) => n_(Number(x))).join(" + ")} = ${n_(Number(s.value))}` : `Add the parts: ${s.inputs.map((x) => n_(Number(x))).join(" + ")} = ${n_(Number(s.value))}`),
     domain: [[0, 2], [-3, 3], [-5, 5], [-6, 6], [5, 20]],
     keep: ([c3, c2, c1, c0]) => (c3 !== 0 || c2 !== 0) && [c3, c2, c1, c0].filter((x) => x !== 0).length >= 2,
     cap: 400,
