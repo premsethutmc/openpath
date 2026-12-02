@@ -318,69 +318,6 @@
   "aoven3": {
    "arity": 5
   },
-  "apamgm": {
-   "opaque": 56
-  },
-  "apcode": {
-   "opaque": 30
-  },
-  "apconj": {
-   "opaque": 60
-  },
-  "apgms": {
-   "opaque": 30
-  },
-  "apineq": {
-   "opaque": 60
-  },
-  "apins": {
-   "opaque": 30
-  },
-  "apinv2": {
-   "opaque": 30
-  },
-  "apinvv": {
-   "opaque": 30
-  },
-  "apmcost": {
-   "opaque": 60
-  },
-  "apmlin": {
-   "opaque": 60
-  },
-  "apmmod": {
-   "opaque": 30
-  },
-  "apmmul": {
-   "opaque": 60
-  },
-  "approg": {
-   "opaque": 37
-  },
-  "aprecip": {
-   "opaque": 12
-  },
-  "aprot": {
-   "opaque": 30
-  },
-  "aprrt": {
-   "opaque": 30
-  },
-  "apsys2": {
-   "opaque": 30
-  },
-  "apsys3": {
-   "opaque": 30
-  },
-  "apsysw": {
-   "opaque": 18
-  },
-  "aqsym": {
-   "opaque": 60
-  },
-  "aqtrab": {
-   "opaque": 30
-  },
   "arcircle": {
    "opaque": 19
   },

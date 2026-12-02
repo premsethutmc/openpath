@@ -1139,9 +1139,9 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aochb: Change of base: products and sums of logarithms | `MATH.algebra.logarithms` | 192 | 0 | 0/156/36 | `2b74f1c9` |
 | aopfint: Integrating by partial fractions or by decomposition | `MATH.algebra.partial-fractions` | 400 | 0 | 80/80/240 | `1eab57be` |
 | aonlread: Reading an interval from its number-line picture | `MATH.algebra.sets` | 480 | 0 | 48/144/288 | `165defca` |
-| apins: Inserting arithmetic means between two numbers | `MATH.sequences.am-gm-relation` | 400 | 0 | 40/202/158 | `29041bc9` |
-| apgms: Inserting geometric means between two numbers | `MATH.sequences.am-gm-relation` | 134 | 0 | 18/49/67 | `739a094d` |
-| apamgm: The least value of ax + b/x by AM ≥ GM | `MATH.sequences.am-gm-relation` | 360 | 0 | 35/25/300 | `50c5ceba` |
+| apins: Inserting arithmetic means between two numbers | `MATH.sequences.am-gm-relation` | 400 | 0 | 40/202/158 | `934dac03` |
+| apgms: Inserting geometric means between two numbers | `MATH.sequences.am-gm-relation` | 134 | 0 | 18/49/67 | `e284816f` |
+| apamgm: The least value of ax + b/x by AM ≥ GM | `MATH.sequences.am-gm-relation` | 360 | 0 | 35/25/300 | `67bcc164` |
 | apbin: A coefficient in the binomial series for a rational index | `MATH.sequences.infinite-series-expansions` | 132 | 0 | 12/30/90 | `78a7d94b` |
 | apexlog: A coefficient in the exponential or logarithmic series | `MATH.sequences.infinite-series-expansions` | 120 | 0 | 16/12/92 | `927125ab` |
 | apgent: The general term of a sequence from its first terms | `MATH.sequences.sequence-notation` | 384 | 0 | 90/195/99 | `2069a31d` |
@@ -1151,26 +1151,26 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | apcartn: Counting the elements of Cartesian products | `MATH.sets-relations.cartesian-product` | 270 | 0 | 100/100/70 | `bbd30084` |
 | apcartset: Reading the sets from a Cartesian product | `MATH.sets-relations.cartesian-product` | 300 | 0 | 29/199/72 | `b9eb7118` |
 | apintop: Intersection, union and difference of intervals | `MATH.sets-relations.real-intervals` | 400 | 0 | 96/153/151 | `bb31a342` |
-| apineq: Solving a double linear inequality | `MATH.sets-relations.real-intervals` | 400 | 0 | 34/166/200 | `c7bc1b44` |
+| apineq: Solving a double linear inequality | `MATH.sets-relations.real-intervals` | 400 | 0 | 34/166/200 | `76ed27a6` |
 | apintch: Matching a set of real numbers with its interval notation | `MATH.sets-relations.real-intervals` | 300 | 0 | 17/128/155 | `3ff5e196` |
 | apinvf: The inverse of a linear or fractional linear function | `MATH.algebra.inverse-functions` | 400 | 0 | 5/5/390 | `9d99cbc1` |
-| apinvv: A value of an inverse function | `MATH.algebra.inverse-functions` | 300 | 0 | 34/31/235 | `115a8af4` |
+| apinvv: A value of an inverse function | `MATH.algebra.inverse-functions` | 300 | 0 | 34/31/235 | `a006732e` |
 | aplpmax: Maximising by the corner-point method | `MATH.algebra.linear-programming` | 400 | 0 | 0/165/235 | `6c59e58d` |
 | aplpmin: Minimising over an unbounded feasible region | `MATH.algebra.linear-programming` | 400 | 0 | 0/181/219 | `d12b29d4` |
 | aplpopt: The optimal corner point of a linear programme | `MATH.algebra.linear-programming` | 400 | 0 | 0/154/246 | `99b333c1` |
-| apmmul: Multiplying two 2 × 2 matrices | `MATH.algebra.matrices` | 400 | 0 | 13/170/217 | `772fca9e` |
+| apmmul: Multiplying two 2 × 2 matrices | `MATH.algebra.matrices` | 400 | 0 | 13/170/217 | `b3b2b0d0` |
 | apmlin: Solving a matrix equation kX ± A = B | `MATH.algebra.matrices` | 400 | 0 | 69/143/188 | `44a239d0` |
-| apmcost: A matrix product as a total bill | `MATH.algebra.matrices` | 300 | 0 | 3/297/0 | `0d7993e6` |
-| apsys3: Solving three equations by X = A⁻¹B | `MATH.algebra.matrix-systems` | 400 | 0 | 0/74/326 | `f6015875` |
-| apsys2: Solving two equations with an inverse matrix | `MATH.algebra.matrix-systems` | 400 | 0 | 27/135/238 | `a4bf92dc` |
-| approg: A cubic whose roots are in progression | `MATH.algebra.polynomial-equation-solving` | 192 | 0 | 72/72/48 | `c5f938f0` |
-| aprrt: Solving a cubic with the rational root theorem | `MATH.algebra.polynomial-equation-solving` | 300 | 0 | 19/212/69 | `0345b130` |
+| apmcost: A matrix product as a total bill | `MATH.algebra.matrices` | 300 | 0 | 3/297/0 | `5dcc462f` |
+| apsys3: Solving three equations by X = A⁻¹B | `MATH.algebra.matrix-systems` | 400 | 0 | 0/74/326 | `95f0ae29` |
+| apsys2: Solving two equations with an inverse matrix | `MATH.algebra.matrix-systems` | 400 | 0 | 27/135/238 | `7ac3f944` |
+| approg: A cubic whose roots are in progression | `MATH.algebra.polynomial-equation-solving` | 192 | 0 | 72/72/48 | `9d879474` |
+| aprrt: Solving a cubic with the rational root theorem | `MATH.algebra.polynomial-equation-solving` | 300 | 0 | 19/212/69 | `e2343e9f` |
 | apvolx: A cubic equation from a volume | `MATH.algebra.polynomial-equation-solving` | 360 | 0 | 46/127/187 | `28883776` |
-| apconj: Finding the other roots from a surd root | `MATH.algebra.polynomial-root-analysis` | 300 | 0 | 33/145/122 | `0aafa34f` |
+| apconj: Finding the other roots from a surd root | `MATH.algebra.polynomial-root-analysis` | 300 | 0 | 33/145/122 | `e464ffe1` |
 | apdesc: Descartes' rule of signs | `MATH.algebra.polynomial-root-analysis` | 486 | 0 | 32/130/324 | `4b4cffc3` |
 | apvsum: Symmetric functions of the roots of a cubic | `MATH.algebra.vieta-relations` | 400 | 0 | 44/90/266 | `11638169` |
 | apvform: Forming a quadratic with transformed roots | `MATH.algebra.vieta-relations` | 400 | 0 | 124/235/41 | `79b03c87` |
-| apinv2: The inverse of a 2 × 2 matrix | `MATH.matrices.adjoint-inverse` | 400 | 0 | 16/127/257 | `7831ec3c` |
+| apinv2: The inverse of a 2 × 2 matrix | `MATH.matrices.adjoint-inverse` | 400 | 0 | 16/127/257 | `fbdfcae3` |
 | apadj3: The adjoint of a 3 × 3 matrix | `MATH.matrices.adjoint-inverse` | 300 | 0 | 0/127/173 | `73a9abe5` |
 | aprank: The rank of a 3 × 4 matrix | `MATH.matrices.rank-row-reduction` | 300 | 0 | 100/100/100 | `5ef557b8` |
 | apcartl: Writing out the ordered pairs (or triples) of a Cartesian product | `MATH.sets-relations.cartesian-product` | 120 | 0 | 40/60/20 | `0a8b5d8e` |
@@ -1178,21 +1178,21 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | apmcon: Constructing a matrix from a rule aᵢⱼ (and its transpose) | `MATH.algebra.matrices` | 160 | 0 | 20/12/128 | `43f8a815` |
 | apmtype: The order and the type of a matrix | `MATH.algebra.matrices` | 279 | 0 | 213/0/66 | `5eab4334` |
 | apmeq: Equality of matrices | `MATH.algebra.matrices` | 2171 | 0 | 1859/156/156 | `cca66a31` |
-| apmmod: Modelling a situation with a matrix product | `MATH.algebra.matrices` | 300 | 0 | 0/5/295 | `887561d2` |
-| apsysw: Word problems with three unknowns, solved by the inverse, Cramer's rule or Gaussian elimination | `MATH.algebra.matrix-systems` | 400 | 0 | 0/180/220 | `e619a02b` |
+| apmmod: Modelling a situation with a matrix product | `MATH.algebra.matrices` | 300 | 0 | 0/5/295 | `a54a57ba` |
+| apsysw: Word problems with three unknowns, solved by the inverse, Cramer's rule or Gaussian elimination | `MATH.algebra.matrix-systems` | 400 | 0 | 0/180/220 | `3075df48` |
 | aplpfeas: Linear programming: bounded, unbounded or infeasible? | `MATH.algebra.linear-programming` | 400 | 0 | 100/100/200 | `89d636ed` |
 | apsapp: Approximate values from the binomial, exponential and logarithmic series | `MATH.sequences.infinite-series-expansions` | 102 | 0 | 18/26/58 | `bdcf8b77` |
-| aprot: Rotating and reflecting points with a 2 × 2 matrix | `MATH.algebra.matrices` | 400 | 0 | 266/134/0 | `a8498ec0` |
+| aprot: Rotating and reflecting points with a 2 × 2 matrix | `MATH.algebra.matrices` | 400 | 0 | 266/134/0 | `0ba98ad8` |
 | aporth: The inverse of an orthogonal matrix | `MATH.algebra.matrices` | 208 | 0 | 0/64/144 | `77e00d57` |
-| apcode: Encoding and decoding a message with a matrix | `MATH.algebra.matrices` | 300 | 0 | 150/150/0 | `4bd42c08` |
+| apcode: Encoding and decoding a message with a matrix | `MATH.algebra.matrices` | 300 | 0 | 150/150/0 | `caab5d17` |
 | apgj3: The inverse of a 3 × 3 matrix by the Gauss–Jordan method | `MATH.matrices.rank-row-reduction` | 200 | 0 | 0/108/92 | `f805c836` |
-| aprecip: Solving a reciprocal equation | `MATH.algebra.polynomial-equation-solving` | 132 | 0 | 0/6/126 | `b6195070` |
+| aprecip: Solving a reciprocal equation | `MATH.algebra.polynomial-equation-solving` | 132 | 0 | 0/6/126 | `4693476d` |
 | apredu: Equations reducible to quadratics: √x and exponential substitutions | `MATH.algebra.polynomial-equation-solving` | 129 | 0 | 36/21/72 | `faff99ef` |
 | apvolg: A volume condition giving a cubic equation | `MATH.algebra.polynomial-equation-solving` | 282 | 0 | 72/90/120 | `1b6baae1` |
 | apvbox: Roots and coefficients: the measurements of a box | `MATH.algebra.vieta-relations` | 660 | 0 | 330/165/165 | `82b62d05` |
 | aqrank: Deciding the number of solutions of a 3 × 3 system by ranks | `MATH.matrices.system-consistency` | 400 | 0 | 71/195/134 | `c2e9c6cf` |
 | aqcpar: Finding the parameter values that make a system singular or consistent | `MATH.matrices.system-consistency` | 400 | 0 | 97/199/104 | `4bef958a` |
-| aqsym: Writing a 3 × 3 matrix as a symmetric plus a skew-symmetric matrix | `MATH.matrices.transpose-symmetry` | 400 | 0 | 43/135/222 | `ccc96fc0` |
+| aqsym: Writing a 3 × 3 matrix as a symmetric plus a skew-symmetric matrix | `MATH.matrices.transpose-symmetry` | 400 | 0 | 43/135/222 | `b6b20c9a` |
 | aqtrab: The transpose of a product of 2 × 2 matrices | `MATH.matrices.transpose-symmetry` | 400 | 0 | 12/127/261 | `2e6054f3` |
 | aqbinid: The identity element and inverses for a binary operation | `MATH.sets-relations.binary-operations` | 300 | 0 | 12/152/136 | `569d7502` |
 | aqbinp: Is a binary operation commutative, associative, both or neither? | `MATH.sets-relations.binary-operations` | 147 | 0 | 62/46/39 | `248591d9` |

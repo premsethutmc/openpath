@@ -17,12 +17,12 @@ and claims no arithmetic.
 | | families | steps |
 | --- | --: | --: |
 | all families | 1119 | |
-| breaking the contract | 192 | |
+| breaking the contract | 171 | |
 | wrong | 0 | 0 |
-| opaque | 165 | 5811 |
+| opaque | 144 | 4998 |
 | arity | 35 | 1001 |
 
-## Migrated families (111), checked on up to 400 questions each
+## Migrated families (132), checked on up to 400 questions each
 
 | family | skill | questions | broken steps | answer ≠ last step |
 | --- | --- | --: | --: | --: |
@@ -137,8 +137,29 @@ and claims no arithmetic.
 | `aqshare` | number.shares-dividends | 400 | 0 | 0 |
 | `pint` | calculus.indefinite-integrals | 360 | 0 | 0 |
 | `subst` | calculus.integration-methods | 72 | 0 | 0 |
+| `apamgm` | sequences.am-gm-relation | 360 | 0 | 0 |
+| `apcode` | algebra.matrices | 300 | 0 | 0 |
+| `apconj` | algebra.polynomial-root-analysis | 300 | 0 | 0 |
+| `apgms` | sequences.am-gm-relation | 134 | 0 | 0 |
+| `apineq` | sets-relations.real-intervals | 400 | 0 | 0 |
+| `apins` | sequences.am-gm-relation | 400 | 0 | 0 |
+| `apinv2` | matrices.adjoint-inverse | 400 | 0 | 0 |
+| `apinvv` | algebra.inverse-functions | 300 | 0 | 0 |
+| `apmcost` | algebra.matrices | 300 | 0 | 0 |
+| `apmlin` | algebra.matrices | 400 | 0 | 0 |
+| `apmmod` | algebra.matrices | 300 | 0 | 0 |
+| `apmmul` | algebra.matrices | 400 | 0 | 0 |
+| `approg` | algebra.polynomial-equation-solving | 192 | 0 | 0 |
+| `aprecip` | algebra.polynomial-equation-solving | 132 | 0 | 0 |
+| `aprot` | algebra.matrices | 400 | 0 | 0 |
+| `aprrt` | algebra.polynomial-equation-solving | 300 | 0 | 0 |
+| `apsys2` | algebra.matrix-systems | 400 | 0 | 0 |
+| `apsys3` | algebra.matrix-systems | 400 | 0 | 0 |
+| `apsysw` | algebra.matrix-systems | 400 | 0 | 0 |
+| `aqsym` | matrices.transpose-symmetry | 400 | 0 | 0 |
+| `aqtrab` | matrices.transpose-symmetry | 400 | 0 | 0 |
 
-## Families still breaking the contract (192)
+## Families still breaking the contract (171)
 
 | family | skill | wrong | opaque | arity |
 | --- | --- | --: | --: | --: |
@@ -246,27 +267,6 @@ and claims no arithmetic.
 | `aopfint` | algebra.partial-fractions |  | 6 |  |
 | `aosub` | algebra.sets |  |  | 5 |
 | `aoven3` | algebra.sets |  |  | 5 |
-| `apamgm` | sequences.am-gm-relation |  | 56 |  |
-| `apcode` | algebra.matrices |  | 30 |  |
-| `apconj` | algebra.polynomial-root-analysis |  | 60 |  |
-| `apgms` | sequences.am-gm-relation |  | 30 |  |
-| `apineq` | sets-relations.real-intervals |  | 60 |  |
-| `apins` | sequences.am-gm-relation |  | 30 |  |
-| `apinv2` | matrices.adjoint-inverse |  | 30 |  |
-| `apinvv` | algebra.inverse-functions |  | 30 |  |
-| `apmcost` | algebra.matrices |  | 60 |  |
-| `apmlin` | algebra.matrices |  | 60 |  |
-| `apmmod` | algebra.matrices |  | 30 |  |
-| `apmmul` | algebra.matrices |  | 60 |  |
-| `approg` | algebra.polynomial-equation-solving |  | 37 |  |
-| `aprecip` | algebra.polynomial-equation-solving |  | 12 |  |
-| `aprot` | algebra.matrices |  | 30 |  |
-| `aprrt` | algebra.polynomial-equation-solving |  | 30 |  |
-| `apsys2` | algebra.matrix-systems |  | 30 |  |
-| `apsys3` | algebra.matrix-systems |  | 30 |  |
-| `apsysw` | algebra.matrix-systems |  | 18 |  |
-| `aqsym` | matrices.transpose-symmetry |  | 60 |  |
-| `aqtrab` | matrices.transpose-symmetry |  | 30 |  |
 | `arcircle` | coordinate.conics |  | 19 |  |
 | `arlogdiff` | calculus.implicit-parametric-differentiation |  | 30 |  |
 | `armvlimx` | calculus.multivariable-limits |  | 17 |  |

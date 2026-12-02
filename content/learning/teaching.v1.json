@@ -1037,7 +1037,7 @@
    "kind": "card",
    "competency": "MATH.algebra.matrices",
    "title": "Operate on matrices",
-   "hash": "c6d60455",
+   "hash": "4871e839",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1054,7 +1054,7 @@
    "kind": "card",
    "competency": "MATH.algebra.matrix-systems",
    "title": "Solve systems using matrices",
-   "hash": "b1c4ddec",
+   "hash": "b2fb2393",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1164,7 +1164,7 @@
    "kind": "card",
    "competency": "MATH.algebra.polynomial-equation-solving",
    "title": "Solve higher-degree polynomial equations using structure",
-   "hash": "39a8f6d2",
+   "hash": "fc759c50",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1189,7 +1189,7 @@
    "kind": "card",
    "competency": "MATH.algebra.polynomial-root-analysis",
    "title": "Determine the nature and number of roots of a polynomial",
-   "hash": "2324cbb6",
+   "hash": "7388ea2d",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -2689,7 +2689,7 @@
    "kind": "card",
    "competency": "MATH.matrices.adjoint-inverse",
    "title": "Find minors, cofactors, adjoint and inverse of a square matrix (up to 3x3)",
-   "hash": "7b7d5ed8",
+   "hash": "e9c41acd",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -2728,7 +2728,7 @@
    "kind": "card",
    "competency": "MATH.matrices.transpose-symmetry",
    "title": "Use transposes and symmetric/skew-symmetric decomposition",
-   "hash": "9154082b",
+   "hash": "47f635ac",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5124,7 +5124,7 @@
    "kind": "card",
    "competency": "MATH.sequences.am-gm-relation",
    "title": "Use arithmetic and geometric means and the AM-GM inequality",
-   "hash": "cef865bb",
+   "hash": "beff238e",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -17924,7 +17924,7 @@
    "kind": "help",
    "competency": "MATH.sequences.am-gm-relation",
    "title": "The least value of ax + b/x by AM ≥ GM",
-   "hash": "0c94dd49",
+   "hash": "ebdfb1e3",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18005,7 +18005,7 @@
    "kind": "help",
    "competency": "MATH.algebra.matrices",
    "title": "Encoding and decoding a message with a matrix",
-   "hash": "35f78291",
+   "hash": "b9fb9e80",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18022,7 +18022,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomial-root-analysis",
    "title": "Finding the other roots from a surd root",
-   "hash": "46d1c8bd",
+   "hash": "704bf1a0",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18082,7 +18082,7 @@
    "kind": "help",
    "competency": "MATH.sequences.am-gm-relation",
    "title": "Inserting geometric means between two numbers",
-   "hash": "1d10baf1",
+   "hash": "f8aa4baf",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18095,7 +18095,7 @@
    "kind": "help",
    "competency": "MATH.sets-relations.real-intervals",
    "title": "Solving a double linear inequality",
-   "hash": "691c5d5e",
+   "hash": "5dfa5f79",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18109,7 +18109,7 @@
    "kind": "help",
    "competency": "MATH.sequences.am-gm-relation",
    "title": "Inserting arithmetic means between two numbers",
-   "hash": "2e7a18f9",
+   "hash": "6d9a63a8",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18150,7 +18150,7 @@
    "kind": "help",
    "competency": "MATH.matrices.adjoint-inverse",
    "title": "The inverse of a 2 × 2 matrix",
-   "hash": "91ba417c",
+   "hash": "b55fad9d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18180,7 +18180,7 @@
    "kind": "help",
    "competency": "MATH.algebra.inverse-functions",
    "title": "A value of an inverse function",
-   "hash": "a18bf06d",
+   "hash": "89307906",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18265,7 +18265,7 @@
    "kind": "help",
    "competency": "MATH.algebra.matrices",
    "title": "A matrix product as a total bill",
-   "hash": "acdd33aa",
+   "hash": "d4ad16fc",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18316,7 +18316,7 @@
    "kind": "help",
    "competency": "MATH.algebra.matrices",
    "title": "Modelling a situation with a matrix product",
-   "hash": "8275d1a0",
+   "hash": "d5110f3c",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18333,7 +18333,7 @@
    "kind": "help",
    "competency": "MATH.algebra.matrices",
    "title": "Multiplying two 2 × 2 matrices",
-   "hash": "dddf2ca9",
+   "hash": "691d77eb",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18402,7 +18402,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomial-equation-solving",
    "title": "A cubic whose roots are in progression",
-   "hash": "8b55a528",
+   "hash": "c0cbbc62",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18426,7 +18426,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomial-equation-solving",
    "title": "Solving a reciprocal equation",
-   "hash": "e0708cf7",
+   "hash": "67d51626",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18450,7 +18450,7 @@
    "kind": "help",
    "competency": "MATH.algebra.matrices",
    "title": "Rotating and reflecting points with a 2 × 2 matrix",
-   "hash": "cf9174f7",
+   "hash": "17177dee",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18467,7 +18467,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomial-equation-solving",
    "title": "Solving a cubic with the rational root theorem",
-   "hash": "df48fd57",
+   "hash": "b33e4c12",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18516,7 +18516,7 @@
    "kind": "help",
    "competency": "MATH.algebra.matrix-systems",
    "title": "Solving two equations with an inverse matrix",
-   "hash": "dcd8ae42",
+   "hash": "17a5ef3e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18530,7 +18530,7 @@
    "kind": "help",
    "competency": "MATH.algebra.matrix-systems",
    "title": "Solving three equations by X = A⁻¹B",
-   "hash": "cef75fe2",
+   "hash": "255448ad",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18544,7 +18544,7 @@
    "kind": "help",
    "competency": "MATH.algebra.matrix-systems",
    "title": "Word problems with three unknowns, solved by the inverse, Cramer's rule or Gaussian elimination",
-   "hash": "e9f3e7af",
+   "hash": "22ecdbc8",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19162,7 +19162,7 @@
    "kind": "help",
    "competency": "MATH.matrices.transpose-symmetry",
    "title": "Writing a 3 × 3 matrix as a symmetric plus a skew-symmetric matrix",
-   "hash": "425b40e2",
+   "hash": "3ee89089",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19191,7 +19191,7 @@
    "kind": "help",
    "competency": "MATH.matrices.transpose-symmetry",
    "title": "The transpose of a product of 2 × 2 matrices",
-   "hash": "6aa27a77",
+   "hash": "aab044d7",
    "source": "rule",
    "from": "steps",
    "classes": [

@@ -60426,9 +60426,15 @@
      ],
      "math": [
       "Insert 4 arithmetic means between 17 and 52. Write the means in order, in brackets, separated by commas.",
-      "With 4 means there are 6 terms in all, so 5 equal gaps",
-      "d = 35 ÷ 5 = 7",
-      "Add d again and again: (24, 31, 38, 45)"
+      "Count the terms including both endpoints: 6",
+      "Count the equal gaps: 6 − (1) = 5",
+      "Find the total change: 52 − (17) = 35",
+      "Find the common difference: 35 ÷ (5) = 7",
+      "Find the next interior term: 17 + (7) = 24",
+      "Find the next interior term: 24 + (7) = 31",
+      "Find the next interior term: 31 + (7) = 38",
+      "Find the next interior term: 38 + (7) = 45",
+      "Read the inserted means in order: (24, 31, 38, 45)"
      ],
      "tip": "The difference 52 − 17 was split into 4 equal parts; 4 means make 5 gaps between 17 and 52.",
      "role": "concept",
@@ -60442,9 +60448,12 @@
      ],
      "math": [
       "Insert 3 geometric means between 3 and 48, all of them positive. Write the means in order, in brackets, separated by commas.",
-      "48 ÷ 3 = 16: this is r multiplied by itself once for each step",
-      "r = the fourth root of 16 = 2",
-      "Multiply by r again and again: (6, 12, 24)"
+      "Find the ratio of endpoints: 48 ÷ 3 = 16",
+      "Find the common ratio: root of degree 4 gives 2",
+      "Find the next mean: 3 × 2 = 6",
+      "Find the next mean: 6 × 2 = 12",
+      "Find the next mean: 12 × 2 = 24",
+      "Collect the inserted means in order: (6, 12, 24)"
      ]
     },
     {
@@ -60455,7 +60464,7 @@
      ],
      "math": [
       "For x > 0, find the least value of 7x + 28/x. Give the exact value (a surd such as 4√3 is fine).",
-      "(7x)(28/x) = 196: x cancels, so the product is fixed",
+      "Cancel x in the product: 7 × 28 = 196",
       "GM = √196 = 14",
       "AM ≥ GM: the sum ≥ 2 × 14 = 28, with equality when the two terms are equal"
      ]
@@ -60480,9 +60489,15 @@
        ],
        "math": [
         "Insert 4 arithmetic means between 7 and 12. Write the means in order, in brackets, separated by commas.",
-        "With 4 means there are 6 terms in all, so 5 equal gaps",
-        "d = 5 ÷ 5 = 1",
-        "Add d again and again: (8, 9, 10, 11)"
+        "Count the terms including both endpoints: 6",
+        "Count the equal gaps: 6 − (1) = 5",
+        "Find the total change: 12 − (7) = 5",
+        "Find the common difference: 5 ÷ (5) = 1",
+        "Find the next interior term: 7 + (1) = 8",
+        "Find the next interior term: 8 + (1) = 9",
+        "Find the next interior term: 9 + (1) = 10",
+        "Find the next interior term: 10 + (1) = 11",
+        "Read the inserted means in order: (8, 9, 10, 11)"
        ],
        "role": "worked-example",
        "instance": "gen:apins:7,1,4"
@@ -60505,9 +60520,16 @@
        ],
        "math": [
         "Insert 5 arithmetic means between 7 and 13. Write the means in order, in brackets, separated by commas.",
-        "With 5 means there are 7 terms in all, so 6 equal gaps",
-        "d = 6 ÷ 6 = 1",
-        "Add d again and again: (8, 9, 10, 11, 12)"
+        "Count the terms including both endpoints: 7",
+        "Count the equal gaps: 7 − (1) = 6",
+        "Find the total change: 13 − (7) = 6",
+        "Find the common difference: 6 ÷ (6) = 1",
+        "Find the next interior term: 7 + (1) = 8",
+        "Find the next interior term: 8 + (1) = 9",
+        "Find the next interior term: 9 + (1) = 10",
+        "Find the next interior term: 10 + (1) = 11",
+        "Find the next interior term: 11 + (1) = 12",
+        "Read the inserted means in order: (8, 9, 10, 11, 12)"
        ],
        "widget": {
         "type": "numberline",
@@ -61405,9 +61427,11 @@
      ],
      "math": [
       "Solve −5 ≤ 5x + 3 < 5 for real x. Write the solution set in interval notation.",
-      "Subtract 3 from all three parts: the ends become −8, 2",
-      "Divide all three parts by 5: signs stay",
-      "In interval notation: [−8/5, 2/5)"
+      "Subtract the constant from this bound: −5 − (3) = −8",
+      "Subtract the constant from this bound: 5 − (3) = 2",
+      "Divide this bound by the coefficient: −8 ÷ (5) = −8/5",
+      "Divide this bound by the coefficient: 2 ÷ (5) = 2/5",
+      "Write the interval: keep the order, giving [−8/5, 2/5)"
      ]
     },
     {
@@ -61594,9 +61618,13 @@
      ],
      "math": [
       "Let f(x) =",
-      "Solve (4x − 2)/(2x) = 1",
-      "Multiply up: 4x − 2 = 1(2x)",
-      "Collect x: x = −2 ÷ −2 = 1"
+      "Set the function equal to the target: (4x − 2)/(2x) equals 1",
+      "Clear the denominator: 4x − 2 equals 1(2x)",
+      "Distribute the multiplier: 2 × (1) = 2",
+      "Distribute the multiplier: 0 × (1) = 0",
+      "Collect matching terms: 2 − (4) = −2",
+      "Collect matching terms: −2 − (0) = −2",
+      "Divide to isolate x: −2 ÷ (−2) = 1"
      ]
     }
    ],
@@ -61965,7 +61993,8 @@
       "Entry (2, 2): 5 × 1 = 5",
       "Entry (2, 2): −6 + 5 = −1",
       "row 1 of A with each of the columns of B: [0, −17]",
-      "row 2 of A with each of the columns of B: [0, −1]"
+      "row 2 of A with each of the columns of B: [0, −1]",
+      "Write both product rows as a matrix: [[0, −17], [0, −1]]"
      ],
      "tip": "Matching entries were multiplied; in a matrix product each entry is a row of A times a column of B, added up.",
      "role": "concept",
@@ -62010,7 +62039,8 @@
       "Entry (2, 1): 150 + 360 = 510",
       "Entry (2, 1): 510 + 60 = 570",
       "Row (1,2,9) times column (50,45,60): 680",
-      "Row (3,8,1) times column (50,45,60): 570"
+      "Row (3,8,1) times column (50,45,60): 570",
+      "Write both costs as a column: [[680], [570]]"
      ]
     },
     {
@@ -62080,7 +62110,7 @@
       "Entry (2, 2): 2 × 4 = 8",
       "Entry (2, 2): 4 + 3 = 7",
       "Entry (2, 2): 7 + 8 = 15",
-      "Multiply rows × columns: [[19, 17], [15, 15]]"
+      "Collect the four entries into the product matrix: [[19, 17], [15, 15]]"
      ]
     },
     {
@@ -62091,6 +62121,12 @@
      ],
      "math": [
       "The matrix T = [[0, 1], [−1, 0]] represents a rotation through 270° anticlockwise about the origin. Find the image of the point (−2, −4) by working out T[[−2], [−4]]. Write it as (x, y).",
+      "Entry (1, 1): 0 × (−2) = 0",
+      "Entry (1, 1): 1 × (−4) = −4",
+      "Entry (1, 1): 0 + (−4) = −4",
+      "Entry (2, 1): −1 × (−2) = 2",
+      "Entry (2, 1): 0 × (−4) = 0",
+      "Entry (2, 1): 2 + 0 = 2",
       "[[0, 1], [−1, 0]] × [[−2], [−4]] = (−4, 2)"
      ]
     },
@@ -62114,8 +62150,17 @@
      ],
      "math": [
       "In a matrix code, each letter is replaced by its position in the alphabet (A = 1, B = 2, …, Z = 26), a pair of letters is written as a column M = [[m₁], [m₂]], and the coded column is C = AM with A = [[3, 2], [4, 3]]. A coded column [[13], [19]] is received. Decode it using A⁻¹: find (m₁, m₂).",
-      "A⁻¹ = [[3, −2], [−4, 3]]",
-      "A⁻¹[[13], [19]] = (1, 5), the letters AE"
+      "Multiply a determinant diagonal: 3 × (3) = 9",
+      "Multiply a determinant diagonal: 2 × (4) = 8",
+      "Find the determinant: 9 − (8) = 1",
+      "Write the inverse as adjugate divided by determinant: [[3, −2], [−4, 3]]",
+      "Entry (1, 1): 3 × 13 = 39",
+      "Entry (1, 1): −2 × 19 = −38",
+      "Entry (1, 1): 39 + (−38) = 1",
+      "Entry (2, 1): −4 × 13 = −52",
+      "Entry (2, 1): 3 × 19 = 57",
+      "Entry (2, 1): −52 + 57 = 5",
+      "Read the result from the two rows: (1, 5)"
      ]
     }
    ],
@@ -62153,7 +62198,8 @@
         "Entry (2, 2): 2 × 1 = 2",
         "Entry (2, 2): 6 + 2 = 8",
         "row 1 of A with each of the columns of B: [6, −3]",
-        "row 2 of A with each of the columns of B: [−1, 8]"
+        "row 2 of A with each of the columns of B: [−1, 8]",
+        "Write both product rows as a matrix: [[6, −3], [−1, 8]]"
        ],
        "role": "worked-example",
        "instance": "gen:apmmul:-3,3,3,2,-1,2,1,1"
@@ -62189,7 +62235,8 @@
         "Entry (2, 2): −1 × 2 = −2",
         "Entry (2, 2): 10 + (−2) = 8",
         "row 1 of A with each of the columns of B: [3, 6]",
-        "row 2 of A with each of the columns of B: [1, 8]"
+        "row 2 of A with each of the columns of B: [1, 8]",
+        "Write both product rows as a matrix: [[3, 6], [1, 8]]"
        ],
        "role": "strategy",
        "instance": "gen:apmmul:3,0,5,-1,1,2,4,2"
@@ -62329,9 +62376,27 @@
      ],
      "math": [
       "Solve by the matrix method (X = A⁻¹B): 2y + 2z = 6; x + y + z = 5; −x + 2y + 3z = 6. Write the solution as (x, y, z).",
-      "|A| = −2 (not 0, so A⁻¹ exists)",
-      "adj A = (matrix of cofactors)ᵀ = [[1, −2, 0], [−4, 2, 2], [3, −2, −2]]",
-      "X = (1/|A|) adj A · B: adj A · B = (−4, −2, −4), divided by −2, gives (2, 1, 2)"
+      "Find the determinant of A: −2",
+      "Transpose the cofactor matrix to make the adjugate: [[1, −2, 0], [−4, 2, 2], [3, −2, −2]]",
+      "Entry (1, 1): 1 × 6 = 6",
+      "Entry (1, 1): −2 × 5 = −10",
+      "Entry (1, 1): 0 × 6 = 0",
+      "Entry (1, 1): 6 + (−10) = −4",
+      "Entry (1, 1): −4 + 0 = −4",
+      "Entry (2, 1): −4 × 6 = −24",
+      "Entry (2, 1): 2 × 5 = 10",
+      "Entry (2, 1): 2 × 6 = 12",
+      "Entry (2, 1): −24 + 10 = −14",
+      "Entry (2, 1): −14 + 12 = −2",
+      "Entry (3, 1): 3 × 6 = 18",
+      "Entry (3, 1): −2 × 5 = −10",
+      "Entry (3, 1): −2 × 6 = −12",
+      "Entry (3, 1): 18 + (−10) = 8",
+      "Entry (3, 1): 8 + (−12) = −4",
+      "Entry (1, 1): −4 ÷ (−2) = 2",
+      "Entry (2, 1): −2 ÷ (−2) = 1",
+      "Entry (3, 1): −4 ÷ (−2) = 2",
+      "Read the solved column in order: (2, 1, 2)"
      ],
      "tip": "The matrix of cofactors was used instead of its transpose; adj A is the TRANSPOSE of the cofactor matrix.",
      "role": "concept",
@@ -62345,9 +62410,19 @@
      ],
      "math": [
       "Use the inverse of A = [[1, 2], [3, 2]] to solve AX = B, where X = [[x], [y]] and B = [[21], [27]]. Write the solution as (x, y).",
-      "|A| = −4",
-      "A⁻¹ = (1/−4)[[2, −2], [−3, 1]]",
-      "X = A⁻¹B = (3, 9)"
+      "Multiply this determinant diagonal: 1 × (2) = 2",
+      "Multiply this determinant diagonal: 2 × (3) = 6",
+      "Find the determinant: 2 − (6) = −4",
+      "Write the inverse: (1/−4)[[2, −2], [−3, 1]]",
+      "Entry (1, 1): 2 × 21 = 42",
+      "Entry (1, 1): −2 × 27 = −54",
+      "Entry (1, 1): 42 + (−54) = −12",
+      "Entry (2, 1): −3 × 21 = −63",
+      "Entry (2, 1): 1 × 27 = 27",
+      "Entry (2, 1): −63 + 27 = −36",
+      "Entry (1, 1): −12 ÷ (−4) = 3",
+      "Entry (2, 1): −36 ÷ (−4) = 9",
+      "Read the solution column: (3, 9)"
      ]
     },
     {
@@ -62358,10 +62433,15 @@
      ],
      "math": [
       "At a stationery shop in Erode, Anu buys 2 notebooks and 3 erasers for ₹29; Ravi buys 2 notebooks and 4 erasers for ₹32; Meena buys 2 notebooks, 1 pen and 1 eraser for ₹28. Form the equations and solve them by Cramer's rule to find the price of one notebook, one pen and one eraser, in rupees. Write the answer as (x, y, z).",
-      "Write the equations as AX = B with A = [[2, 0, 3], [2, 0, 4], [2, 1, 1]], B = [[29], [32], [28]]",
-      "|A| = −2 ≠ 0, so there is exactly one solution",
-      "Δ₁, Δ₂, Δ₃ = −20, −10, −6",
-      "So (x, y, z) = (10, 5, 3)"
+      "Write the equations as a matrix system: AX = B with A = [[2, 0, 3], [2, 0, 4], [2, 1, 1]], B = [[29], [32], [28]]",
+      "Find the original determinant: −2",
+      "Find the determinant with column 1 replaced: −20",
+      "Find the determinant with column 2 replaced: −10",
+      "Find the determinant with column 3 replaced: −6",
+      "Entry (1, 1): −20 ÷ (−2) = 10",
+      "Entry (2, 1): −10 ÷ (−2) = 5",
+      "Entry (3, 1): −6 ÷ (−2) = 3",
+      "Read the three unknowns in order: (10, 5, 3)"
      ]
     }
    ],
@@ -62384,9 +62464,27 @@
        ],
        "math": [
         "Solve by the matrix method (X = A⁻¹B): x + 3y − z = −1; −2x − 2y − z = 8; x + 3y + 2z = −7. Write the solution as (x, y, z).",
-        "|A| = 12 (not 0, so A⁻¹ exists)",
-        "adj A = (matrix of cofactors)ᵀ = [[−1, −9, −5], [3, 3, 3], [−4, 0, 4]]",
-        "X = (1/|A|) adj A · B: adj A · B = (−36, 0, −24), divided by 12, gives (−3, 0, −2)"
+        "Find the determinant of A: 12",
+        "Transpose the cofactor matrix to make the adjugate: [[−1, −9, −5], [3, 3, 3], [−4, 0, 4]]",
+        "Entry (1, 1): −1 × (−1) = 1",
+        "Entry (1, 1): −9 × 8 = −72",
+        "Entry (1, 1): −5 × (−7) = 35",
+        "Entry (1, 1): 1 + (−72) = −71",
+        "Entry (1, 1): −71 + 35 = −36",
+        "Entry (2, 1): 3 × (−1) = −3",
+        "Entry (2, 1): 3 × 8 = 24",
+        "Entry (2, 1): 3 × (−7) = −21",
+        "Entry (2, 1): −3 + 24 = 21",
+        "Entry (2, 1): 21 + (−21) = 0",
+        "Entry (3, 1): −4 × (−1) = 4",
+        "Entry (3, 1): 0 × 8 = 0",
+        "Entry (3, 1): 4 × (−7) = −28",
+        "Entry (3, 1): 4 + 0 = 4",
+        "Entry (3, 1): 4 + (−28) = −24",
+        "Entry (1, 1): −36 ÷ 12 = −3",
+        "Entry (2, 1): 0 ÷ 12 = 0",
+        "Entry (3, 1): −24 ÷ 12 = −2",
+        "Read the solved column in order: (−3, 0, −2)"
        ],
        "role": "worked-example",
        "instance": "gen:apsys3:1,3,-1,-2,-2,-1,1,3,2,-3,0,-2"
@@ -62409,9 +62507,27 @@
        ],
        "math": [
         "Solve by the matrix method (X = A⁻¹B): −x − 2y + 3z = 2; −x + y = −1; −2x − y + z = 5. Write the solution as (x, y, z).",
-        "|A| = 6 (not 0, so A⁻¹ exists)",
-        "adj A = (matrix of cofactors)ᵀ = [[1, −1, −3], [1, 5, −3], [3, 3, −3]]",
-        "X = (1/|A|) adj A · B: adj A · B = (−12, −18, −12), divided by 6, gives (−2, −3, −2)"
+        "Find the determinant of A: 6",
+        "Transpose the cofactor matrix to make the adjugate: [[1, −1, −3], [1, 5, −3], [3, 3, −3]]",
+        "Entry (1, 1): 1 × 2 = 2",
+        "Entry (1, 1): −1 × (−1) = 1",
+        "Entry (1, 1): −3 × 5 = −15",
+        "Entry (1, 1): 2 + 1 = 3",
+        "Entry (1, 1): 3 + (−15) = −12",
+        "Entry (2, 1): 1 × 2 = 2",
+        "Entry (2, 1): 5 × (−1) = −5",
+        "Entry (2, 1): −3 × 5 = −15",
+        "Entry (2, 1): 2 + (−5) = −3",
+        "Entry (2, 1): −3 + (−15) = −18",
+        "Entry (3, 1): 3 × 2 = 6",
+        "Entry (3, 1): 3 × (−1) = −3",
+        "Entry (3, 1): −3 × 5 = −15",
+        "Entry (3, 1): 6 + (−3) = 3",
+        "Entry (3, 1): 3 + (−15) = −12",
+        "Entry (1, 1): −12 ÷ 6 = −2",
+        "Entry (2, 1): −18 ÷ 6 = −3",
+        "Entry (3, 1): −12 ÷ 6 = −2",
+        "Read the solved column in order: (−2, −3, −2)"
        ],
        "role": "strategy",
        "instance": "gen:apsys3:-1,-2,3,-1,1,0,-2,-1,1,-2,-3,-2"
@@ -62536,9 +62652,16 @@
      ],
      "math": [
       "The roots of 2x³ − 12x² + 22x − 12 = 0 are in arithmetic progression. Solve the equation. Write the roots separated by commas.",
-      "The sum of the roots is three times the middle root, so the middle root is 12 ÷ 6 = 2",
-      "Dividing by (x − 2) leaves 2x² − 8x + 6",
-      "The roots are 1, 2, 3"
+      "Read the coefficient from the cubic: −12",
+      "Take its opposite for Viète’s formula: 12",
+      "Multiply the leading coefficient by three: 3 × (2) = 6",
+      "Find the middle root using the sum: 12 ÷ (6) = 2",
+      "Multiply by the known root: 2 × (2) = 4",
+      "Add the next coefficient: 4 + (−12) = −8",
+      "Multiply by the known root: −8 × (2) = −16",
+      "Add the next coefficient: −16 + (22) = 6",
+      "Remove the middle root’s factor: cofactor 2x² − 8x + 6",
+      "Combine the quadratic roots and the middle root: 1, 2, 3"
      ],
      "role": "concept",
      "instance": "gen:approg:0,2,1,2"
@@ -62551,10 +62674,16 @@
      ],
      "math": [
       "Solve 3x³ − 16x² + 25x − 12 = 0. (All its roots are rational: try ± (a factor of the constant term)/(a factor of the leading coefficient).) Write the roots separated by commas.",
-      "Possible rational roots: ±(factors of 12)/(factors of 3)",
-      "p(1) = 0, so x − (1) is a factor",
-      "Dividing leaves 3x² − 13x + 12",
-      "The roots are 1, 4/3, 3"
+      "List the rational-root candidates: ± factors of 12 over factors of 3",
+      "Choose a candidate to test: 1",
+      "Multiply by the candidate root: 3 × (1) = 3",
+      "Add the next coefficient: 3 + (−16) = −13",
+      "Multiply by the candidate root: −13 × (1) = −13",
+      "Add the next coefficient: −13 + (25) = 12",
+      "Multiply by the candidate root: 12 × (1) = 12",
+      "Add the next coefficient: 12 + (−12) = 0",
+      "Collect the quotient after a zero remainder: 3x² − 13x + 12",
+      "Combine the roots of the quotient with the tested root: 1, 4/3, 3"
      ]
     },
     {
@@ -62578,8 +62707,11 @@
      ],
      "math": [
       "8x⁴ − 54x³ + 101x² − 54x + 8 = 0 is a reciprocal equation. Solve it by dividing by x² and putting y = x + 1/x. Give every root, separated by commas.",
-      "Dividing by x² and putting y = x + 1/x gives a quadratic in y: y = 5/2 or y = 17/4",
-      "Solving x + 1/x = y for each y: x = 1/3, 1/2, 2, 4"
+      "Double the leading coefficient: 2 × (8) = 16",
+      "Adjust the quadratic constant: 101 − (16) = 85",
+      "Write the quadratic in y: 8y² − 54y + 85 = 0.",
+      "Solve the quadratic in y: 5/2 or 17/4",
+      "Solve x² − yx + 1 = 0 for each y; include any removed root: 1/4, 1/2, 2, 4"
      ]
     },
     {
@@ -62627,9 +62759,16 @@
        ],
        "math": [
         "The roots of 2x³ − 2x = 0 are in arithmetic progression. Solve the equation. Write the roots separated by commas.",
-        "The sum of the roots is three times the middle root, so the middle root is 0 ÷ 6 = 0",
-        "Dividing by (x − 0) leaves 2x² − 2",
-        "The roots are −1, 0, 1"
+        "Read the coefficient from the cubic: 0",
+        "Take its opposite for Viète’s formula: 0",
+        "Multiply the leading coefficient by three: 3 × (2) = 6",
+        "Find the middle root using the sum: 0 ÷ (6) = 0",
+        "Multiply by the known root: 2 × (0) = 0",
+        "Add the next coefficient: 0 + (0) = 0",
+        "Multiply by the known root: 0 × (0) = 0",
+        "Add the next coefficient: 0 + (−2) = −2",
+        "Remove the middle root’s factor: cofactor 2x² − 2",
+        "Combine the quadratic roots and the middle root: −1, 0, 1"
        ],
        "role": "worked-example",
        "instance": "gen:approg:0,0,1,2"
@@ -62652,9 +62791,16 @@
        ],
        "math": [
         "The roots of 2x³ + 14x² − 42x − 54 = 0 are in geometric progression. Solve the equation. Write the roots separated by commas.",
-        "The product of the roots is 54 ÷ 2 = 27, the cube of the middle root, so the middle root is ∛(27) = −1",
-        "Dividing by (x + 1) leaves 2x² + 12x − 54",
-        "The roots are −9, −1, 3"
+        "Read the coefficient from the cubic: −54",
+        "Take its opposite for Viète’s formula: 54",
+        "Use Viète to find the product: 54 ÷ (2) = 27",
+        "Take the cube root of the product: ∛(27) = −1",
+        "Multiply by the known root: 2 × (−1) = −2",
+        "Add the next coefficient: −2 + (14) = 12",
+        "Multiply by the known root: 12 × (−1) = −12",
+        "Add the next coefficient: −12 + (−42) = −54",
+        "Remove the middle root’s factor: cofactor 2x² + 12x − 54",
+        "Combine the quadratic roots and the middle root: −9, −1, 3"
        ],
        "role": "strategy",
        "instance": "gen:approg:1,-1,-3,2"
@@ -62764,7 +62910,7 @@
      "math": [
       "2 + √5 is a root of x³ + x² − 21x − 5 = 0. Find the other two roots. Write them separated by commas.",
       "The coefficients are rational, so the conjugate 2 − √5 is also a root",
-      "(x − (2 + √5))(x − (2 − √5)) = x² − 4x − 1",
+      "Form the conjugate quadratic: multiplying the factors for 2 + √5 and 2 − √5 gives x² − 4x − 1",
       "Dividing the cubic by x² − 4x − 1 leaves x − (−5), so the third root is −5"
      ],
      "tip": "Both parts of the root changed sign; the conjugate of 2 + √5 changes only the sign of the surd: 2 − √5.",
@@ -62803,7 +62949,7 @@
        "math": [
         "−1 + √5 is a root of x³ − 2x² − 12x + 16 = 0. Find the other two roots. Write them separated by commas.",
         "The coefficients are rational, so the conjugate −1 − √5 is also a root",
-        "(x − (−1 + √5))(x − (−1 − √5)) = x² + 2x − 4",
+        "Form the conjugate quadratic: multiplying the factors for −1 + √5 and −1 − √5 gives x² + 2x − 4",
         "Dividing the cubic by x² + 2x − 4 leaves x − (4), so the third root is 4"
        ],
        "role": "worked-example",
@@ -62828,7 +62974,7 @@
        "math": [
         "−2 + √7 is a root of x³ − x² − 23x + 15 = 0. Find the other two roots. Write them separated by commas.",
         "The coefficients are rational, so the conjugate −2 − √7 is also a root",
-        "(x − (−2 + √7))(x − (−2 − √7)) = x² + 4x − 3",
+        "Form the conjugate quadratic: multiplying the factors for −2 + √7 and −2 − √7 gives x² + 4x − 3",
         "Dividing the cubic by x² + 4x − 3 leaves x − (5), so the third root is 5"
        ],
        "role": "strategy",
@@ -63137,9 +63283,15 @@
      ],
      "math": [
       "A = [[4, 6], [−1, 0]]. Find A⁻¹.",
-      "|A| = ad − bc = 6 (not 0, so A⁻¹ exists)",
-      "adj A = [[0, −6], [1, 4]]",
-      "Divide every entry by 6: [[0, −1], [1/6, 2/3]]"
+      "Multiply this diagonal: 4 × (0) = 0",
+      "Multiply this diagonal: 6 × (−1) = −6",
+      "Subtract to find the determinant: 0 − (−6) = 6",
+      "Write the adjugate: [[0, −6], [1, 4]]",
+      "Entry (1, 1): 0 ÷ 6 = 0",
+      "Entry (1, 2): −6 ÷ 6 = −1",
+      "Entry (2, 1): 1 ÷ 6 = 0.16666666666666666",
+      "Entry (2, 2): 4 ÷ 6 = 0.6666666666666666",
+      "Assemble the inverse matrix: [[0, −1], [1/6, 2/3]]"
      ],
      "tip": "The adjoint was given; A⁻¹ = adj A / |A|, so every entry must be divided by 6.",
      "role": "concept",
@@ -63178,9 +63330,15 @@
        ],
        "math": [
         "A = [[4, −3], [5, 0]]. Find A⁻¹.",
-        "|A| = ad − bc = 15 (not 0, so A⁻¹ exists)",
-        "adj A = [[0, 3], [−5, 4]]",
-        "Divide every entry by 15: [[0, 1/5], [−1/3, 4/15]]"
+        "Multiply this diagonal: 4 × (0) = 0",
+        "Multiply this diagonal: −3 × (5) = −15",
+        "Subtract to find the determinant: 0 − (−15) = 15",
+        "Write the adjugate: [[0, 3], [−5, 4]]",
+        "Entry (1, 1): 0 ÷ 15 = 0",
+        "Entry (1, 2): 3 ÷ 15 = 0.2",
+        "Entry (2, 1): −5 ÷ 15 = −0.3333333333333333",
+        "Entry (2, 2): 4 ÷ 15 = 0.26666666666666666",
+        "Assemble the inverse matrix: [[0, 1/5], [−1/3, 4/15]]"
        ],
        "role": "worked-example",
        "instance": "gen:apinv2:4,-3,5,0"
@@ -63203,9 +63361,15 @@
        ],
        "math": [
         "A = [[−2, 0], [−3, 3]]. Find A⁻¹.",
-        "|A| = ad − bc = −6 (not 0, so A⁻¹ exists)",
-        "adj A = [[3, 0], [3, −2]]",
-        "Divide every entry by −6: [[−1/2, 0], [−1/2, 1/3]]"
+        "Multiply this diagonal: −2 × (3) = −6",
+        "Multiply this diagonal: 0 × (−3) = 0",
+        "Subtract to find the determinant: −6 − (0) = −6",
+        "Write the adjugate: [[3, 0], [3, −2]]",
+        "Entry (1, 1): 3 ÷ (−6) = −0.5",
+        "Entry (1, 2): 0 ÷ (−6) = 0",
+        "Entry (2, 1): 3 ÷ (−6) = −0.5",
+        "Entry (2, 2): −2 ÷ (−6) = 0.3333333333333333",
+        "Assemble the inverse matrix: [[−1/2, 0], [−1/2, 1/3]]"
        ],
        "role": "strategy",
        "instance": "gen:apinv2:-2,0,-3,3"
@@ -63669,8 +63833,25 @@
      "math": [
       "A = [[3, 2, −4], [4, −1, −1], [2, −1, 3]]. Write A = P + Q, where P is symmetric and Q is skew-symmetric. Find Q, written as [[a, b, c], [d, e, f], [g, h, k]].",
       "Swap rows and columns: A′ = [[3, 4, 2], [2, −1, −1], [−4, −1, 3]]",
-      "A − A′ = [[0, −2, −6], [2, 0, 0], [6, 0, 0]]",
-      "Halve every entry: [[0, −1, −3], [1, 0, 0], [3, 0, 0]]"
+      "Entry (1, 1): 3 − 3 = 0",
+      "Entry (1, 1): 0 ÷ 2 = 0",
+      "Entry (1, 2): 2 − 4 = −2",
+      "Entry (1, 2): −2 ÷ 2 = −1",
+      "Entry (1, 3): −4 − 2 = −6",
+      "Entry (1, 3): −6 ÷ 2 = −3",
+      "Entry (2, 1): 4 − 2 = 2",
+      "Entry (2, 1): 2 ÷ 2 = 1",
+      "Entry (2, 2): −1 − (−1) = 0",
+      "Entry (2, 2): 0 ÷ 2 = 0",
+      "Entry (2, 3): −1 − (−1) = 0",
+      "Entry (2, 3): 0 ÷ 2 = 0",
+      "Entry (3, 1): 2 − (−4) = 6",
+      "Entry (3, 1): 6 ÷ 2 = 3",
+      "Entry (3, 2): −1 − (−1) = 0",
+      "Entry (3, 2): 0 ÷ 2 = 0",
+      "Entry (3, 3): 3 − 3 = 0",
+      "Entry (3, 3): 0 ÷ 2 = 0",
+      "Collect the halved entries: [[0, −1, −3], [1, 0, 0], [3, 0, 0]]"
      ],
      "tip": "A′ − A was used; Q = ½(A − A′). The other order gives −Q.",
      "role": "concept",
@@ -63721,8 +63902,25 @@
        "math": [
         "A = [[2, 0, 5], [1, −1, 2], [−1, −1, 3]]. Write A = P + Q, where P is symmetric and Q is skew-symmetric. Find Q, written as [[a, b, c], [d, e, f], [g, h, k]].",
         "Swap rows and columns: A′ = [[2, 1, −1], [0, −1, −1], [5, 2, 3]]",
-        "A − A′ = [[0, −1, 6], [1, 0, 3], [−6, −3, 0]]",
-        "Halve every entry: [[0, −1/2, 3], [1/2, 0, 3/2], [−3, −3/2, 0]]"
+        "Entry (1, 1): 2 − 2 = 0",
+        "Entry (1, 1): 0 ÷ 2 = 0",
+        "Entry (1, 2): 0 − 1 = −1",
+        "Entry (1, 2): −1 ÷ 2 = −0.5",
+        "Entry (1, 3): 5 − (−1) = 6",
+        "Entry (1, 3): 6 ÷ 2 = 3",
+        "Entry (2, 1): 1 − 0 = 1",
+        "Entry (2, 1): 1 ÷ 2 = 0.5",
+        "Entry (2, 2): −1 − (−1) = 0",
+        "Entry (2, 2): 0 ÷ 2 = 0",
+        "Entry (2, 3): 2 − (−1) = 3",
+        "Entry (2, 3): 3 ÷ 2 = 1.5",
+        "Entry (3, 1): −1 − 5 = −6",
+        "Entry (3, 1): −6 ÷ 2 = −3",
+        "Entry (3, 2): −1 − 2 = −3",
+        "Entry (3, 2): −3 ÷ 2 = −1.5",
+        "Entry (3, 3): 3 − 3 = 0",
+        "Entry (3, 3): 0 ÷ 2 = 0",
+        "Collect the halved entries: [[0, −1/2, 3], [1/2, 0, 3/2], [−3, −3/2, 0]]"
        ],
        "role": "worked-example",
        "instance": "gen:aqsym:0,1,5,-1,2,-1,1"
@@ -63746,8 +63944,25 @@
        "math": [
         "A = [[1, −4, −3], [−4, −2, 2], [2, 0, 4]]. Write A = P + Q, where P is symmetric and Q is skew-symmetric. Find Q, written as [[a, b, c], [d, e, f], [g, h, k]].",
         "Swap rows and columns: A′ = [[1, −4, 2], [−4, −2, 0], [−3, 2, 4]]",
-        "A − A′ = [[0, 0, −5], [0, 0, 2], [5, −2, 0]]",
-        "Halve every entry: [[0, 0, −5/2], [0, 0, 1], [5/2, −1, 0]]"
+        "Entry (1, 1): 1 − 1 = 0",
+        "Entry (1, 1): 0 ÷ 2 = 0",
+        "Entry (1, 2): −4 − (−4) = 0",
+        "Entry (1, 2): 0 ÷ 2 = 0",
+        "Entry (1, 3): −3 − 2 = −5",
+        "Entry (1, 3): −5 ÷ 2 = −2.5",
+        "Entry (2, 1): −4 − (−4) = 0",
+        "Entry (2, 1): 0 ÷ 2 = 0",
+        "Entry (2, 2): −2 − (−2) = 0",
+        "Entry (2, 2): 0 ÷ 2 = 0",
+        "Entry (2, 3): 2 − 0 = 2",
+        "Entry (2, 3): 2 ÷ 2 = 1",
+        "Entry (3, 1): 2 − (−3) = 5",
+        "Entry (3, 1): 5 ÷ 2 = 2.5",
+        "Entry (3, 2): 0 − 2 = −2",
+        "Entry (3, 2): −2 ÷ 2 = −1",
+        "Entry (3, 3): 4 − 4 = 0",
+        "Entry (3, 3): 0 ÷ 2 = 0",
+        "Collect the halved entries: [[0, 0, −5/2], [0, 0, 1], [5/2, −1, 0]]"
        ],
        "role": "strategy",
        "instance": "gen:aqsym:-4,-4,-3,2,2,0,1"
