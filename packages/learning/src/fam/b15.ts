@@ -524,10 +524,16 @@ export const B15: Def[] = [
     prompt: ([n, q, r]) =>
       `A = ${setOf(n)}. ${["How many subsets does A have (that is, how many elements does the power set P(A) have)?", "How many proper subsets does A have?", "How many non-empty proper subsets does A have?", `How many subsets of A have exactly ${r} element${r === 1 ? "" : "s"}?`, "How many subsets of A contain the element a?"][q]}`,
     solve: ([n, q, r]) => {
-      const steps: Step[] = [{ id: "power", op: "evaluate", competency: EXPN, inputs: [2, n], value: 2 ** n }];
-      if (q === 3) steps.push({ id: "choose", op: "choose", competency: PERM, inputs: [n, r], value: choose(n, r) });
-      else if (q > 0) steps.push({ id: "adjust", op: q === 4 ? "halve" : "subtract", competency: SETS, inputs: [q], value: subCount([n, q, r]) });
-      return { steps, answer: subCount([n, q, r]) };
+      const answer = subCount([n, q, r]);
+      if (q === 3) return { steps: [{ id: "sizes", op: "read", competency: PERM, inputs: [n, r], value: [n, r] }, { id: "choose", op: "choose", competency: PERM, inputs: [n, r], value: answer }], answer };
+      const all = 2 ** n;
+      const steps: Step[] = [
+        { id: "decisions", op: "read", competency: SETS, inputs: [n], value: n },
+        { id: "power", op: "power", competency: EXPN, inputs: [2, n], value: all },
+      ];
+      if (q === 1 || q === 2) steps.push({ id: "adjust", op: "subtract", competency: SETS, inputs: [all, q], value: all - q });
+      if (q === 4) steps.push({ id: "adjust", op: "divide", competency: SETS, inputs: [all, 2], value: all / 2 });
+      return { steps, answer };
     },
     // independent: list every subset as a bit pattern and count the ones that qualify
     validate: ([n, q, r], v) => {
@@ -564,14 +570,17 @@ export const B15: Def[] = [
       ];
     },
     variants: ([n, q, r]) => [[n + 1, q, r], [n, (q + 1) % 3, 0]].filter(subOk),
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "power": ["To build a subset, decide for each element on its own whether it goes in or stays out. Two choices for every element multiply together, giving 2 to the power of the number of elements."],
-        "choose": ["A subset with a fixed number of elements is just a choice of that many elements, with order not mattering. That is exactly what the combination counts."],
-        "adjust|subtract": ["A proper subset is any subset except A itself, so A is taken away from the total. If the empty set is also not allowed, it is taken away as well."],
-        "adjust|halve": ["Pair each subset with the one that differs only in the given element. In every pair exactly one contains it, so exactly half of all subsets contain it."],
-      }),
-    explain: (s) => (s.id === "power" ? `Each of the ${s.inputs[1]} elements is either in a subset or not: 2${sup(Number(s.inputs[1]))} = ${s.value} subsets` : s.id === "choose" ? `Choose ${s.inputs[1]} of the ${s.inputs[0]} elements: ${sup(Number(s.inputs[0]))}C${sub(Number(s.inputs[1]))} = ${s.value}` : `So the number asked for is ${s.value}`),
+    stepWhy: (s) => s.id === "sizes" || s.id === "choose" ? ["Order does not matter in a subset, so choose the specified number of elements."] :
+      s.id === "decisions" ? ["There is one independent in-or-out decision for each element."] :
+      s.id === "power" ? ["Each element is independently in or out. Multiply two choices for every element."] :
+      s.op === "divide" ? ["Pair every subset containing the fixed element with its counterpart without it. Exactly half contain it."] :
+      ["A proper subset excludes the whole set. Non-empty proper subsets exclude the empty set as well."],
+    explain: (s) => s.id === "sizes" ? "Read the set and subset sizes: choose " + s.inputs[1] + " from " + s.inputs[0] :
+      s.id === "decisions" ? "Count the independent decisions: " + s.value + " elements, each in or out." :
+      s.id === "choose" ? "Choose the specified subset size: " + s.inputs[1] + " of " + s.inputs[0] + " elements gives " + s.value :
+      s.id === "power" ? "Raise two to the number of elements: 2" + sup(Number(s.inputs[1])) + " = " + s.value :
+      s.op === "divide" ? "Keep half the subsets: " + s.inputs[0] + " ÷ 2 = " + s.value :
+      "Remove the excluded subset" + (s.inputs[1] === 1 ? "" : "s") + ": " + s.inputs[0] + " − " + s.inputs[1] + " = " + s.value,
     domain: D_SUB,
     keep: subOk,
     difficulty: ([n, q]) => (q === 0 && n <= 5 ? 1 : q <= 2 ? 2 : 3),
@@ -1166,13 +1175,17 @@ export const B15: Def[] = [
     parse: none,
     reject: (p) => (inDom(p, D_ABSE) ? null : "|ax + b| = c with a from 1 to 6, b from −12 to 12, c from 1 to 15."),
     prompt: ([a, b, c]) => `Solve |${lin(a, b)}| = ${c}. Give every solution, separated by commas.`,
-    solve: ([a, b, c]) => ({
-      steps: [
-        { id: "cases", op: "split", competency: ABS, inputs: [`${lin(a, b)} = ${c}`, `${lin(a, b)} = −${c}`], value: [c - b, -c - b] },
-        { id: "divide", op: "divide", competency: LIN, inputs: [a], value: [(c - b) / a, (-c - b) / a].sort((x, y) => x - y) },
-      ],
-      answer: [(c - b) / a, (-c - b) / a].sort((x, y) => x - y),
-    }),
+    solve: ([a, b, c]) => {
+      const answer = [(c - b) / a, (-c - b) / a].sort((x, y) => x - y);
+      return { steps: [
+        { id: "cases", op: "split", competency: ABS, inputs: [lin(a, b), c], value: [c, -c] },
+        { id: "left-shift", op: "subtract", competency: LIN, inputs: [c, b], value: c - b },
+        { id: "left-divide", op: "divide", competency: LIN, inputs: [c - b, a], value: (c - b) / a },
+        { id: "right-shift", op: "subtract", competency: LIN, inputs: [-c, b], value: -c - b },
+        { id: "right-divide", op: "divide", competency: LIN, inputs: [-c - b, a], value: (-c - b) / a },
+        { id: "solutions", op: "read", competency: ABS, inputs: answer, value: answer },
+      ], answer };
+    },
     // independent: substitute each value back into |ax + b| and check there are exactly two
     validate: ([a, b, c], v) => Array.isArray(v) && v.length === 2 && !near(v[0], v[1]) && v.every((x) => near(Math.abs(a * x + b), c)),
     bugs: ([a, b, c]) => [
@@ -1181,12 +1194,15 @@ export const B15: Def[] = [
       ...(b !== 0 ? [{ id: "b-sign", kind: "procedural", competency: LIN, says: `${Math.abs(b)} was moved across without changing its sign.`, predict: [(c + b) / a, (b - c) / a] } as Bug] : []),
     ],
     variants: ([a, b, c]) => [[a, b, c + 1], [a, -b, c]].filter((p) => inDom(p, D_ABSE)),
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "cases": ["The modulus |A| is the distance of A from zero. A number at that distance can be on either side of zero, so A is that number or its negative."],
-        "divide": ["Each case is now an ordinary linear equation. Solving both gives the two solutions."],
-      }),
-    explain: (s) => (s.id === "cases" ? `|A| = ${s.inputs[0].toString().split(" = ")[1]} means A = ${s.inputs[0].toString().split(" = ")[1]} or A = −${s.inputs[0].toString().split(" = ")[1]}: ${s.inputs[0]} or ${s.inputs[1]}` : `Divide by ${s.inputs[0]}: x = ${(s.value as number[]).map(fr).join(" or x = ")}`),
+    stepWhy: (s) => s.id === "cases" ? ["A positive distance from zero has two positions. Solve both signs of the inner expression."] :
+      s.id === "solutions" ? ["Each root solves one of the two cases; keep both."] :
+      s.op === "subtract" ? ["Subtract the constant from both sides to isolate the x term."] :
+      ["Dividing both sides by the coefficient of x leaves x on its own."],
+    explain: (s) => s.id === "cases" ? "Consider two equations: " + s.inputs[0] + " = " + s.inputs[1] + " or " + s.inputs[0] + " = " + n_(-Number(s.inputs[1])) :
+      s.id === "solutions" ? "Keep both solutions: x = " + (s.value as number[]).map(fr).join(" or x = ") :
+      (s.id.startsWith("left") ? "Positive case: " : "Negative case: ") +
+      (s.op === "subtract" ? "isolate the x term: " + n_(Number(s.inputs[0])) + " − " + par2(Number(s.inputs[1])) :
+      "solve for x: " + n_(Number(s.inputs[0])) + " ÷ " + s.inputs[1]) + " = " + fr(Number(s.value)),
     domain: D_ABSE,
     cap: 300,
     difficulty: ([a, b]) => (a === 1 ? 1 : (b % a === 0) ? 2 : 3),
@@ -1628,13 +1644,19 @@ export const B15: Def[] = [
     prompt: ([r, b, g]) => `Find the number of distinct arrangements in a row of the ${r + b + g} letters ${[..."A".repeat(r), ..."B".repeat(b), ..."C".repeat(g)].join(", ")}, where equal letters are identical.`,
     solve: ([r, b, g]) => {
       const n = r + b + g;
-      return {
-        steps: [
-          { id: "all", op: "evaluate", competency: PERM, inputs: [n], value: fact(n) },
-          { id: "divide", op: "divide", competency: PERM, inputs: [fact(n), fact(r), fact(b), fact(g)], value: fact(n) / (fact(r) * fact(b) * fact(g)) },
-        ],
-        answer: fact(n) / (fact(r) * fact(b) * fact(g)),
-      };
+      const all = fact(n), rr = fact(r), bb = fact(b), gg = fact(g);
+      const pair = rr * bb, den = pair * gg;
+      const answer = all / den;
+      const steps: Step[] = [
+        { id: "all", op: "factorial", competency: PERM, inputs: [n], value: all },
+        { id: "same-a", op: "factorial", competency: PERM, inputs: [r], value: rr },
+        { id: "same-b", op: "factorial", competency: PERM, inputs: [b], value: bb },
+      ];
+      if (g) steps.push({ id: "same-c", op: "factorial", competency: PERM, inputs: [g], value: gg });
+      steps.push({ id: "pair-shuffles", op: "multiply", competency: PERM, inputs: [rr, bb], value: pair });
+      if (g) steps.push({ id: "all-shuffles", op: "multiply", competency: PERM, inputs: [pair, gg], value: den });
+      steps.push({ id: "divide", op: "divide", competency: PERM, inputs: [all, den], value: answer });
+      return { steps, answer };
     },
     // independent: count recursively by the first letter of the arrangement
     validate: ([r, b, g], v) => {
@@ -1658,12 +1680,14 @@ export const B15: Def[] = [
       ];
     },
     variants: ([r, b, g]) => [[r + 1, b, g], [r, b, g + 1]].filter(mulOk),
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "all": ["Start by pretending every letter is different. Then every order is a new arrangement, and there are n! of them."],
-        "divide": ["Swapping identical letters gives the same word, but the count above treated those as different. Each word was counted once for every shuffle of its equal letters, so divide by those."],
-      }),
-    explain: (s) => (s.id === "all" ? `If all letters were different: ${s.inputs[0]}! = ${s.value}` : `Divide by the shuffles of equal letters: ${s.inputs[0]} ÷ (${s.inputs.slice(1).join(" × ")}) = ${s.value}`),
+    stepWhy: (s) => s.id === "all" ? ["Count every possible ordered row first as if all objects were distinct."] :
+      s.op === "factorial" ? ["Swapping identical objects does not change a row. Count the swaps within this group."] :
+      s.op === "multiply" ? ["Swaps in independent groups can be combined in every possible way."] :
+      ["Every distinct arrangement was counted equally often, so divide out the repetitions."],
+    explain: (s) => s.id === "all" ? "First count all orders as distinct: " + s.inputs[0] + "! = " + s.value :
+      s.op === "factorial" ? "Shuffles of the " + ({ "same-a": "first", "same-b": "second", "same-c": "third" }[s.id] ?? "chosen") + " group: " + s.inputs[0] + "! = " + s.value :
+      s.op === "multiply" ? "Combine the group shuffles: " + s.inputs[0] + " × " + s.inputs[1] + " = " + s.value :
+      "Remove repeated counts: " + s.inputs[0] + " ÷ " + s.inputs[1] + " = " + s.value,
     domain: D_MUL,
     keep: mulOk,
     difficulty: ([r, b, g]) => (g === 0 ? 1 : r + b + g <= 7 ? 2 : 3),
@@ -1737,13 +1761,22 @@ export const B15: Def[] = [
     parse: none,
     reject: (p) => (bexOk(p) ? null : "(ax + b)ⁿ with a from 1 to 3, b from −5 to 5 (not 0), n from 2 to 5."),
     prompt: ([a, b, n]) => `Expand (${lin(a, b)})${sup(n)} using the binomial theorem.`,
-    solve: ([a, b, n]) => ({
-      steps: [
-        { id: "row", op: "pascal", competency: BIN, inputs: [n], value: Array.from({ length: n + 1 }, (_, i) => choose(n, i)) },
-        { id: "terms", op: "multiply", competency: BIN, inputs: [a, b, n], value: poly(bexCs(a, b, n)) },
-      ],
-      answer: poly(bexCs(a, b, n)),
-    }),
+    solve: ([a, b, n]) => {
+      const row = Array.from({ length: n + 1 }, (_, i) => choose(n, i));
+      const steps: Step[] = [{ id: "row", op: "pascal", competency: BIN, inputs: [n], value: row }];
+      const coeffs = row.map((coeff, i) => {
+        const ap = a ** (n - i), bp = b ** i;
+        if (n - i > 1 && a !== 1) steps.push({ id: "a-power-" + i, op: "power", competency: EXPN, inputs: [a, n - i], value: ap });
+        if (i > 1) steps.push({ id: "b-power-" + i, op: "power", competency: EXPN, inputs: [b, i], value: bp });
+        const first = coeff * ap;
+        if (ap !== 1 && coeff !== 1) steps.push({ id: "scale-" + i, op: "multiply", competency: BIN, inputs: [coeff, ap], value: first });
+        if (bp !== 1 && first !== 1) steps.push({ id: "coefficient-" + i, op: "multiply", competency: BIN, inputs: [first, bp], value: first * bp });
+        return first * bp;
+      });
+      const answer = poly(bexCs(a, b, n));
+      steps.push({ id: "terms", op: "assemble-polynomial", competency: BIN, inputs: coeffs, value: poly(coeffs) });
+      return { steps, answer };
+    },
     // independent: evaluate the written answer at several x and compare with (ax + b)ⁿ
     validate: ([a, b, n], v) => {
       if (typeof v !== "string") return false;
@@ -1761,12 +1794,14 @@ export const B15: Def[] = [
     ],
     distractors: ([a, b, n]) => [poly(bexCs(a, b, n).map((c, i) => (i === 1 ? c + 1 : c))), poly(bexCs(a, b, n).map((c, i) => (i === n ? c * 2 : c)))],
     variants: ([a, b, n]) => [[a, b, n + 1], [a, -b, n]].filter(bexOk),
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "row": ["The binomial coefficients for power n are the numbers in row n of Pascal's triangle. They say how many ways each term comes out of the brackets."],
-        "terms": ["In each term the first part's power goes down by one while the second part's goes up by one. Multiply each coefficient by its powers, keeping the signs."],
-      }),
-    explain: (s) => (s.id === "row" ? `Row ${s.inputs[0]} of Pascal's triangle: ${(s.value as number[]).join(", ")}` : `Multiply each by the powers of ${s.inputs[0] === 1 ? "x" : `${s.inputs[0]}x`} and ${n_(Number(s.inputs[1]))}: ${s.value}`),
+    stepWhy: (s) => s.id === "row" ? ["Row n of Pascal’s triangle counts how many ways to choose each distribution of factors from n brackets."] :
+      s.id === "terms" ? ["Attach the coefficients to x powers in descending order, starting at the original power and ending with the constant."] :
+      s.op === "power" ? ["Use a power for each factor’s repeated appearances in this term, preserving negative signs."] :
+      ["Multiply the binomial coefficient by the numeric parts contributed by both factors."],
+    explain: (s) => s.id === "row" ? "Use the coefficients from Pascal’s triangle: row " + s.inputs[0] + " gives " + (s.value as number[]).join(", ") :
+      s.id === "terms" ? "Write the coefficients beside descending powers: " + s.value :
+      (s.op === "power" ? "Work out the numeric power: " + par2(Number(s.inputs[0])) + sup(Number(s.inputs[1])) :
+      "Multiply to build this term’s coefficient: " + par2(Number(s.inputs[0])) + " × " + par2(Number(s.inputs[1]))) + " = " + s.value,
     domain: D_BEX,
     keep: bexOk,
     difficulty: ([a, b, n]) => (a === 1 && b > 0 && n <= 3 ? 1 : a === 1 || n <= 3 ? 2 : 3),
@@ -2005,15 +2040,19 @@ export const B15: Def[] = [
     reject: (p) => (agpOk(p) ? null : "Σ (a + (n − 1)d) rⁿ⁻¹ with a from 1 to 9, d from 1 to 6 and r = p/q < 1, q ≤ 5."),
     prompt: ([a, d, p, q]) => `Find the sum to infinity of the arithmetico-geometric series ${a} + ${a + d}(${fr(p / q)}) + ${a + 2 * d}(${fr(p / q)})² + ${a + 3 * d}(${fr(p / q)})³ + ⋯ (A fraction is fine.)`,
     solve: ([a, d, p, q]) => {
-      const r = p / q;
-      return {
-        steps: [
-          { id: "shift", op: "subtract", competency: AGP, inputs: [a, d, r], value: `S(1 − r) = ${a} + ${d}r + ${d}r² + ⋯` },
-          { id: "gp", op: "sum", competency: GP, inputs: [d * r, r], value: clean(a + (d * r) / (1 - r)) },
-          { id: "divide", op: "divide", competency: AGP, inputs: [clean(a + (d * r) / (1 - r)), 1 - r], value: agpSum(a, d, r) },
-        ],
-        answer: agpSum(a, d, r),
-      };
+      const gap = q - p, product = d * p, first = a * gap, sum = first + product;
+      const numerator = sum * q, den = gap * gap;
+      const answer = agpSum(a, d, p / q);
+      return { steps: [
+        { id: "shift", op: "align-series", competency: AGP, inputs: [a, d, p / q], value: "S(1 − r) = " + a + " + " + d + "r + " + d + "r² + ⋯" },
+        { id: "gap", op: "subtract", competency: GP, inputs: [q, p], value: gap },
+        { id: "geometric-num", op: "multiply", competency: GP, inputs: [d, p], value: product },
+        { id: "first-num", op: "multiply", competency: GP, inputs: [a, gap], value: first },
+        { id: "join-num", op: "add", competency: GP, inputs: [first, product], value: sum },
+        { id: "scale-num", op: "multiply", competency: AGP, inputs: [sum, q], value: numerator },
+        { id: "scale-den", op: "multiply", competency: AGP, inputs: [gap, gap], value: den },
+        { id: "divide", op: "divide", competency: AGP, inputs: [numerator, den], value: numerator / den },
+      ], answer };
     },
     // independent: add 600 terms
     validate: ([a, d, p, q], v) => {
@@ -2034,13 +2073,14 @@ export const B15: Def[] = [
       ];
     },
     variants: ([a, d, p, q]) => [[a, d + 1, p, q], [a, d, p, q + 1]].filter(agpOk),
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "shift": ["Each term is an AP number times a GP power. Multiplying the series by r and subtracting lines up equal powers, so the AP parts reduce to their common difference."],
-        "gp": ["What is left after the subtraction is a first term plus a geometric series, which we can sum with a/(1 − r)."],
-        "divide": ["That result is S times (1 − r), so divide by 1 − r to get S itself."],
-      }),
-    explain: (s) => (s.id === "shift" ? `Subtract r times the series from itself: ${s.value}` : s.id === "gp" ? `The geometric part sums to ${fr(Number(s.inputs[0]))}/(1 − ${fr(Number(s.inputs[1]))}), so S(1 − r) = ${fr(Number(s.value))}` : `Divide by 1 − r = ${fr(Number(s.inputs[1]))}: S = ${fr(Number(s.value))}`),
+    stepWhy: (s) => s.id === "shift" ? ["Subtract rS from S after lining up equal powers. The neighbouring coefficients differ by d."] :
+      s.id === "gap" ? ["For r = p/q, the factor 1 − r is (q − p)/q."] :
+      s.id === "geometric-num" ? ["The remaining geometric part dr/(1 − r) has numerator dp and denominator q − p."] :
+      s.id === "first-num" || s.id === "join-num" ? ["Write the original first term over the same denominator, then add the numerators."] :
+      ["Divide S(1 − r) by (q − p)/q. That multiplies the numerator by q and introduces another factor q − p in the denominator."],
+    explain: (s) => s.id === "shift" ? "Subtract the shifted series: " + s.value :
+      (({ "gap": "Subtract the ratio numerator", "geometric-num": "Find the geometric numerator", "first-num": "Write the first term over the same denominator", "join-num": "Add both numerators", "scale-num": "Multiply the numerator by q", "scale-den": "Multiply the denominator by q − p", "divide": "Find the sum S" } as Record<string, string>)[s.id]) +
+      ": " + s.inputs[0] + ({ subtract: " − ", multiply: " × ", add: " + ", divide: " ÷ " } as Record<string, string>)[s.op] + s.inputs[1] + " = " + fr(Number(s.value)),
     domain: D_AGP,
     keep: agpOk,
     cap: 300,
@@ -2286,15 +2326,18 @@ export const B15: Def[] = [
     reject: (p) => (cqOk(p) ? null : "ax² + bx + c = 0 with b² < 4ac, a from 1 to 3, |b| ≤ 8, c up to 20, no common factor."),
     prompt: ([a, b, c]) => `Solve ${poly([a, b, c])} = 0 over the complex numbers. The roots are p + qi and p − qi with q > 0; write the pair (p, q).`,
     solve: ([a, b, c]) => {
-      const D = b * b - 4 * a * c;
-      return {
-        steps: [
-          { id: "disc", op: "evaluate", competency: DISC, inputs: [a, b, c], value: D },
-          { id: "root", op: "simplify", competency: QC, inputs: [-D], value: `${surdOver(-D, 1)}i` },
-          { id: "roots", op: "divide", competency: QC, inputs: [-b, 2 * a], value: tup(-b / (2 * a), surdOver(-D, 2 * a)) },
-        ],
-        answer: tup(-b / (2 * a), surdOver(-D, 2 * a)),
-      };
+      const D = b * b - 4 * a * c, den = 2 * a;
+      const answer = tup(-b / den, surdOver(-D, den));
+      return { steps: [
+        { id: "b-squared", op: "multiply", competency: DISC, inputs: [b, b], value: b * b },
+        { id: "four-a", op: "multiply", competency: DISC, inputs: [4, a], value: 4 * a },
+        { id: "four-ac", op: "multiply", competency: DISC, inputs: [4 * a, c], value: 4 * a * c },
+        { id: "disc", op: "subtract", competency: DISC, inputs: [b * b, 4 * a * c], value: D },
+        { id: "denominator", op: "multiply", competency: QC, inputs: [2, a], value: den },
+        { id: "real", op: "divide", competency: QC, inputs: [-b, den], value: -b / den },
+        { id: "imaginary", op: "simplify-surd", competency: QC, inputs: [-D, den], value: surdOver(-D, den) },
+        { id: "roots", op: "read", competency: QC, inputs: [fr(-b / den), surdOver(-D, den)], value: answer },
+      ], answer };
     },
     // independent: substitute p + qi into the equation (real and imaginary parts)
     validate: ([a, b, c], v) => {
@@ -2315,13 +2358,15 @@ export const B15: Def[] = [
     },
     distractors: ([a, b, c]) => [tup(-b / (2 * a), surdOver(4 * a * c - b * b, 4 * a)), tup(-b / a, surdOver(4 * a * c - b * b, 2 * a)), tup(-b / (2 * a), surdOver(4 * a * c + b * b, 2 * a))],
     variants: ([a, b, c]) => [[a, -b, c], [a, b, c + 1]].filter(cqOk),
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "disc": ["The discriminant b² − 4ac decides the kind of roots. When it is negative, the square root in the formula is of a negative number, so the roots are complex."],
-        "root": ["The square root of a negative number −k is √k times i, because i² = −1."],
-        "roots": ["The quadratic formula still works with complex numbers. Split the answer into its real part and its i part to read off p and q."],
-      }),
-    explain: (s) => (s.id === "disc" ? `b² − 4ac = ${n_(Number(s.value))} < 0: the roots are not real` : s.id === "root" ? `√(${n_(-Number(s.inputs[0]))}) = ${s.value}` : `x = (${n_(Number(s.inputs[0]))} ± √(b² − 4ac))/${s.inputs[1]}, so (p, q) = ${s.value}`),
+    stepWhy: (s) => s.competency === DISC ? ["The discriminant is the square of b minus four times the product of a and c."] :
+      s.id === "denominator" ? ["The quadratic formula divides both parts of the numerator by 2a."] :
+      s.id === "real" ? ["Only the term −b contributes to the real part."] :
+      s.id === "imaginary" ? ["The discriminant is negative, so the square root contributes i times the square root of its magnitude."] :
+      ["The roots are conjugates: they share this real part and have opposite imaginary parts. The question wants the positive magnitude."],
+    explain: (s) => s.id === "imaginary" ? "Divide the magnitude of the imaginary numerator by 2a: √(" + s.inputs[0] + ") ÷ " + s.inputs[1] + " = " + s.value :
+      s.id === "roots" ? "Read off the requested pair (real part, positive imaginary magnitude): " + s.value :
+      ([ "b-squared", "four-a", "four-ac" ].includes(s.id) ? "Build the discriminant: " : s.id === "disc" ? "Find the discriminant: " : s.id === "real" ? "Find the real part: " : "Find the common denominator: ") +
+      par2(Number(s.inputs[0])) + (s.op === "multiply" ? " × " : s.op === "subtract" ? " − " : " ÷ ") + par2(Number(s.inputs[1])) + " = " + fr(Number(s.value)),
     domain: D_CQ,
     keep: cqOk,
     cap: 300,
@@ -3655,11 +3700,26 @@ const NEW15: Def[] = [
     reject: (p) => (v3Ok(p) ? null : "Venn regions of small sizes, with a total only when 'none' is asked."),
     prompt: (p) => v3Text(p, 0),
     solve: (p) => {
-      const g = v3Given(p);
-      const U = g.nA + g.nB + g.nC - g.nAB - g.nBC - g.nCA + g.z;
-      const steps: Step[] = [{ id: "union", op: "inclusion-exclusion", competency: SETS, inputs: [g.nA, g.nB, g.nC, g.nAB, g.nBC, g.nCA, g.z], value: U }];
-      if (p[8] === 1 || p[8] === 3) steps.push({ id: "only", op: "subtract", competency: SETS, inputs: [p[8]], value: v3Ans(p) });
-      if (p[8] === 2) steps.push({ id: "none", op: "subtract", competency: SETS, inputs: [g.N, U], value: g.N - U });
+      const g = v3Given(p), q = p[8], steps: Step[] = [];
+      const calc = (id: string, op: "add" | "subtract", x: number, y: number) => {
+        const value = op === "add" ? x + y : x - y;
+        steps.push({ id, op, competency: SETS, inputs: [x, y], value });
+        return value;
+      };
+      if (q === 0 || q === 2) {
+        const members = calc("all-sets", "add", calc("first-two", "add", g.nA, g.nB), g.nC);
+        const pairs = calc("all-pairs", "add", calc("first-pairs", "add", g.nAB, g.nBC), g.nCA);
+        const U = calc("union", "add", calc("remove-overlaps", "subtract", members, pairs), g.z);
+        if (q === 2) calc("none", "subtract", g.N, U);
+      } else {
+        const only = (id: string, total: number, pair1: number, pair2: number) =>
+          calc(id + "-only", "add", calc(id + "-second-pair", "subtract", calc(id + "-first-pair", "subtract", total, pair1), pair2), g.z);
+        const A = only("a", g.nA, g.nAB, g.nCA);
+        if (q === 1) {
+          const B = only("b", g.nB, g.nAB, g.nBC), C = only("c", g.nC, g.nBC, g.nCA);
+          calc("only", "add", calc("only-ab", "add", A, B), C);
+        }
+      }
       return { steps, answer: v3Ans(p) };
     },
     // independent: build the list of people region by region and count those who fit the question
@@ -3699,13 +3759,13 @@ const NEW15: Def[] = [
     },
     distractors: (p) => [v3Ans(p) + 1, v3Ans(p) + v3Given(p).z, Math.max(1, v3Ans(p) - 2)],
     variants: (p) => [[...p.slice(0, 8), p[8] === 0 ? 1 : 0]].filter(v3Ok),
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "union": ["Adding the three sets counts people in two sets twice and people in all three three times. Taking away the pairwise overlaps and adding back the triple overlap leaves each person counted once."],
-        "none": ["Everyone is either in at least one set or in none. So those in none are the total minus those in the union."],
-        "only": ["In a three-set Venn diagram, fill the centre first, then the pairwise-only regions, then each set alone. Each region is what is left after removing the parts already filled."],
-      }),
-    explain: (s) => (s.id === "union" ? `n(A ∪ B ∪ C) = ${s.inputs[0]} + ${s.inputs[1]} + ${s.inputs[2]} − ${s.inputs[3]} − ${s.inputs[4]} − ${s.inputs[5]} + ${s.inputs[6]} = ${s.value}` : s.id === "none" ? `None of the three: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : `Fill the Venn regions from the middle outwards: the number asked for is ${s.value}`),
+    stepWhy: (s) => s.id === "none" ? ["Everyone counted is either in the union or in none of the sets."] :
+      s.id === "union" || s.id.endsWith("-only") ? ["The triple overlap was subtracted once too often. Add it back once."] :
+      s.id.startsWith("only") ? ["The one-set-only groups are disjoint, so adding their counts does not duplicate anyone."] :
+      s.op === "subtract" ? ["Remove the overlapping memberships rather than counting them twice."] :
+      ["Combine the set or pair counts before correcting for overlap."],
+    explain: (s) => (s.id === "none" ? "Subtract the union from the survey total: " : s.id === "union" || s.id.endsWith("-only") ? "Add back the triple overlap: " : s.id.startsWith("only") ? "Add disjoint only-regions: " : s.op === "subtract" ? "Subtract an overlap: " : "Add the membership counts: ") +
+      s.inputs[0] + (s.op === "add" ? " + " : " − ") + par2(Number(s.inputs[1])) + " = " + s.value,
     domain: D_V3,
     keep: v3Ok,
     cap: 400,
@@ -4948,16 +5008,30 @@ const NEW15: Def[] = [
     reject: (p) => (gpuseOk(p) ? null : "A recurring decimal with a block of 1 or 2 digits, a bouncing ball, or shapes formed by joining midpoints."),
     prompt: (p) => gpuseText(p),
     solve: (p) => {
-      const [q, a, b, c] = p;
+      const [q, a, b, c] = p, answer = gpuseAns(p);
+      const steps: Step[] = [];
+      const step = (id: string, op: string, x: number, y: number, value: number) => { steps.push({ id, op, competency: GP, inputs: [x, y], value }); return value; };
       if (q === 0) {
-        const first = b / 10 ** a;
-        return { steps: [{ id: "series", op: "write", competency: GP, inputs: [fr(first), `1/${10 ** a}`], value: fr(first) }, { id: "sum", op: "divide", competency: GP, inputs: [fr(first), fr(1 - 1 / 10 ** a)], value: fr(b / (10 ** a - 1)) }, ...(c ? [{ id: "whole", op: "add", competency: GP, inputs: [c], value: fr(gpuseAns(p)) } as Step] : [])], answer: gpuseAns(p) };
+        const places = step("place-value", "power", 10, a, 10 ** a);
+        const gap = step("gap", "subtract", places, 1, places - 1);
+        const part = step("sum", "divide", b, gap, b / gap);
+        if (c) {
+          steps.push({ id: "whole-part", op: "read", competency: GP, inputs: [c], value: c });
+          step("whole", "add", c, part, c + part);
+        }
+      } else if (q === 1) {
+        const [s,t] = BOUNCE[b], gap = step("gap", "subtract", t, s, t - s);
+        const upTop = step("rebound-top", "multiply", a, s, a * s);
+        const ups = step("ups", "divide", upTop, gap, upTop / gap);
+        const twice = step("twice", "multiply", 2, ups, 2 * ups);
+        step("total", "add", a, twice, a + twice);
+      } else {
+        const area = q === 2 ? step("square-area", "multiply", a, a, a * a) : 3 * a;
+        const ratio = step("ratio", "divide", 1, q === 2 ? 2 : 4, q === 2 ? 0.5 : 0.25);
+        const gap = step("area-gap", "subtract", 1, ratio, 1 - ratio);
+        step("sum", "divide", area, gap, area / gap);
       }
-      if (q === 1) {
-        const [s, t] = BOUNCE[b];
-        return { steps: [{ id: "ups", op: "sum", competency: GP, inputs: [fr((a * s) / t), `${s}/${t}`], value: fr((a * s) / (t - s)) }, { id: "total", op: "add", competency: GP, inputs: [a, fr((2 * a * s) / (t - s))], value: fr(gpuseAns(p)) }], answer: gpuseAns(p) };
-      }
-      return { steps: [{ id: "ratio", op: "divide", competency: GP, inputs: [q === 2 ? "1/2" : "1/4"], value: q === 2 ? 0.5 : 0.25 }, { id: "sum", op: "divide", competency: GP, inputs: [q === 2 ? a * a : 3 * a, q === 2 ? "1/2" : "3/4"], value: gpuseAns(p) }], answer: gpuseAns(p) };
+      return { steps, answer };
     },
     // independent: add up the first 3000 terms of the series directly
     validate: ([q, a, b, c], v) => {
@@ -5008,16 +5082,17 @@ const NEW15: Def[] = [
     },
     distractors: (p) => [gpuseAns(p) + 1, gpuseAns(p) * 2],
     variants: ([q, a, b, c]) => [[q, a + 1, b, c]].filter(gpuseOk),
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "series": ["Each repeat of the block is the previous one shifted further right, which is multiplying by a fixed fraction. So the recurring part is a geometric series."],
-        "sum": ["The ratio is less than 1 in size, so the infinite geometric series has the sum a/(1 − r)."],
-        "whole": ["The recurring part was only what lies after the decimal point, so add back the whole-number part."],
-        "ups": ["Each rebound is the previous height times the same fraction, so the rebound heights form a geometric series."],
-        "total": ["The ball falls the first drop once, then every rebound height is travelled twice, up and down again."],
-        "ratio": ["Each term is the one before multiplied by the same number, which is what makes the sequence geometric."],
-      }),
-    explain: (s) => (s.id === "series" ? `The recurring part is ${s.inputs[0]} + ${s.inputs[0]} × ${s.inputs[1]} + …: a GP with r = ${s.inputs[1]}` : s.id === "sum" ? `S∞ = a/(1 − r): ${s.inputs[0]} ÷ ${s.inputs[1]} = ${typeof s.value === "number" ? fr(s.value) : s.value}` : s.id === "whole" ? `Add the whole-number part ${s.inputs[0]}: ${s.value}` : s.id === "ups" ? `The heights after the bounces form a GP: ${s.inputs[0]} + … = ${s.value}` : s.id === "total" ? `Total = first drop + 2 × (sum of the rebound heights) = ${s.value}` : `Each term is the one before × ${s.inputs[0]}`),
+    stepWhy: (s) => s.id === "place-value" ? ["Each repeated block shifts by this many places, so its ratio is 1 over this power of ten."] :
+      s.id === "gap" ? ["Write 1 − r with the denominator of the ratio and subtract the numerator from that denominator."] :
+      s.id === "whole-part" || s.id === "whole" ? ["The recurring fraction is only what follows the decimal point. Keep the whole part too."] :
+      s.id === "rebound-top" || s.id === "ups" ? ["The rebound heights form a geometric series. Their sum is the first drop times the ratio, divided by 1 − the ratio."] :
+      s.id === "twice" || s.id === "total" ? ["The first drop is travelled once; each rebound height is travelled up and down."] :
+      s.id === "square-area" ? ["The first square has area side times side."] :
+      s.id === "ratio" || s.id === "area-gap" ? ["The midpoint construction reduces each area by the same ratio. The denominator of the geometric sum is one minus that ratio."] :
+      ["For an infinite geometric series use its first term divided by 1 − r. For a recurring block, multiplying both sides of that division by the place value leaves block ÷ (place value − 1)."],
+    explain: (s) => s.id === "whole-part" ? "Read the whole-number part: " + s.value :
+      (s.id === "place-value" ? "Find the place value: " : s.id === "gap" ? "Find the denominator after subtracting the ratio: " : s.id === "sum" ? "Find the geometric sum: " : s.id === "whole" ? "Add the whole part: " : s.id === "ups" ? "Sum the rebound heights: " : s.id === "rebound-top" ? "Find the rebound sum numerator: " : s.id === "twice" ? "Count the rebound path twice: " : s.id === "total" ? "Add the first drop: " : s.id === "square-area" ? "Find the area of the first square: " : s.id === "ratio" ? "Find the area ratio: " : "Subtract the area ratio from one: ") +
+      fr(Number(s.inputs[0])) + ({ power: "^", subtract: " − ", multiply: " × ", add: " + ", divide: " ÷ " } as Record<string, string>)[s.op] + fr(Number(s.inputs[1])) + " = " + fr(Number(s.value)),
     domain: D_GPUSE,
     keep: gpuseOk,
     difficulty: ([q, a, , c]) => (q === 2 ? 1 : q === 0 ? (a === 1 && c === 0 ? 1 : 2) : 3),
@@ -5045,8 +5120,19 @@ const NEW15: Def[] = [
     prompt: ([a, p, q]) => `Consider the geometric series ${series([a, (a * p) / q, (a * p * p) / (q * q)])} + ⋯. Which statement is true?`,
     choices: gpcvChoices,
     solve: (p) => {
-      const lab = gpcvLabels(p)[gpcvRight(p)];
-      return { steps: [{ id: "ratio", op: "divide", competency: GP, inputs: [fr(p[1] / p[2])], value: Math.abs(p[1]) < p[2] ? 1 : 0 }, { id: "pick", op: "compare", competency: GP, inputs: [lab], value: gpcvChoices(p).indexOf(lab) }], answer: gpcvChoices(p).indexOf(lab) };
+      const [a, top, bottom] = p, r = top / bottom;
+      const lab = gpcvLabels(p)[gpcvRight(p)], answer = gpcvChoices(p).indexOf(lab);
+      const steps: Step[] = [
+        { id: "ratio", op: "divide", competency: GP, inputs: [top, bottom], value: r },
+        { id: "test", op: "compare", competency: GP, inputs: [Math.abs(r), 1], value: Math.abs(top) < bottom ? "converges" : "diverges" },
+      ];
+      if (Math.abs(top) < bottom) {
+        steps.push({ id: "gap", op: "subtract", competency: GP, inputs: [bottom, top], value: bottom - top });
+        steps.push({ id: "numerator", op: "multiply", competency: GP, inputs: [a, bottom], value: a * bottom });
+        steps.push({ id: "sum", op: "divide", competency: GP, inputs: [a * bottom, bottom - top], value: a * bottom / (bottom - top) });
+      }
+      steps.push({ id: "pick", op: "read", competency: GP, inputs: [lab], value: answer });
+      return { steps, answer };
     },
     // independent: add up terms; a convergent series settles (S₂₀₀₀ ≈ S₄₀₀₀), a divergent one does not; compare the settled sum with the option
     validate: ([a, p, q], v) => {
@@ -5079,12 +5165,15 @@ const NEW15: Def[] = [
       return out.filter((b) => b.predict !== ch.indexOf(L[right]));
     },
     variants: ([a, p, q]) => [[a, -p, q], [a, p, q + 1]].filter(gpcvOk),
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "ratio": ["An infinite geometric series has a sum only if |r| < 1. Then the terms shrink towards 0; otherwise they do not."],
-        "pick": ["Choose the statement that matches what the ratio showed."],
-      }),
-    explain: (s) => (s.id === "ratio" ? `r = ${s.inputs[0]}: |r| ${s.value ? "<" : "≥"} 1, so the series ${s.value ? "converges" : "diverges"}` : `So: ${s.inputs[0]}`),
+    stepWhy: (s) => s.id === "ratio" ? ["The common ratio is the factor from one term to the next."] :
+      s.id === "test" ? ["The terms approach zero only if the magnitude of the ratio is less than one. Check that before using the sum formula."] :
+      s.id === "gap" || s.id === "numerator" ? ["Write 1 − r with the same denominator as r. Dividing by that fraction multiplies the first term by its denominator."] :
+      s.id === "sum" ? ["For a converging geometric series, divide the first term by 1 − r."] :
+      ["The correct option must agree with both the convergence test and the sum, if it exists."],
+    explain: (s) => s.id === "test" ? "Compare |r| with 1: " + fr(Number(s.inputs[0])) + (s.value === "converges" ? " < 1, so it converges." : " ≥ 1, so it diverges.") :
+      s.id === "pick" ? "Choose the matching statement: " + s.inputs[0] :
+      (s.id === "ratio" ? "Find the common ratio: " : s.id === "gap" ? "Find the numerator of 1 − r: " : s.id === "numerator" ? "Scale the first term: " : "Find the sum to infinity: ") +
+      par2(Number(s.inputs[0])) + (s.op === "subtract" ? " − " : s.op === "multiply" ? " × " : " ÷ ") + par2(Number(s.inputs[1])) + " = " + fr(Number(s.value)),
     domain: D_GPCV,
     keep: gpcvOk,
     difficulty: ([, p, q]) => (Math.abs(p) < q ? (p > 0 ? 1 : 2) : 3),
@@ -5366,10 +5455,28 @@ const NEW15: Def[] = [
     reject: (p) => (pfiOk(p) ? null : "Two distinct linear factors with whole-number A, B, or (x + k)/(x − a)."),
     prompt: pfiText,
     solve: (p) => {
-      const [q, a, b, A, B] = p;
-      return q === 0
-        ? { steps: [{ id: "split", op: "partial-fractions", competency: PF, inputs: [A, a, B, b], value: `${A}/${bx(a)} + ${B}/${bx(b)}` }, { id: "integrate", op: "integrate", competency: "MATH.calculus.integration-methods", inputs: ["∫ 1/(x − a) dx = log|x − a|"], value: pfiAnswer(p) }], answer: pfiAnswer(p) }
-        : { steps: [{ id: "split", op: "divide", competency: PF, inputs: [a + A, a], value: `1 + ${a + A}/${bx(a)}` }, { id: "integrate", op: "integrate", competency: "MATH.calculus.integration-methods", inputs: ["∫ 1/(x − a) dx = log|x − a|"], value: pfiAnswer(p) }], answer: pfiAnswer(p) };
+      const [q, a, b, A, B] = p, answer = pfiAnswer(p);
+      const steps: Step[] = [];
+      if (q === 0) {
+        const coeff = A + B, constant = -(A * b + B * a);
+        steps.push({ id: "factors", op: "factor-polynomial", competency: PF, inputs: [a, b], value: [a, b] });
+        const cover = (side: string, root: number, other: number) => {
+          const product = coeff * root, top = product + constant, gap = root - other;
+          steps.push({ id: side + "-product", op: "multiply", competency: PF, inputs: [coeff, root], value: product });
+          steps.push({ id: side + "-top", op: "add", competency: PF, inputs: [product, constant], value: top });
+          steps.push({ id: side + "-gap", op: "subtract", competency: PF, inputs: [root, other], value: gap });
+          steps.push({ id: side + "-coefficient", op: "divide", competency: PF, inputs: [top, gap], value: top / gap });
+          return top / gap;
+        };
+        const first = cover("first", a, b), second = cover("second", b, a);
+        steps.push({ id: "split", op: "partial-fractions", competency: PF, inputs: [first, a, second, b], value: first + "/" + bx(a) + " + " + second + "/" + bx(b) });
+      } else {
+        steps.push({ id: "constants", op: "read", competency: PF, inputs: [a, A], value: [a, A] });
+        steps.push({ id: "remainder", op: "add", competency: PF, inputs: [a, A], value: a + A });
+        steps.push({ id: "split", op: "polynomial-division", competency: PF, inputs: [a + A, a], value: "1 + " + (a + A) + "/" + bx(a) });
+      }
+      steps.push({ id: "integrate", op: "integrate", competency: "MATH.calculus.integration-methods", inputs: ["∫ 1/(x − a) dx = log|x − a|"], value: answer });
+      return { steps, answer };
     },
     // independent: differentiate the answer numerically (central differences) and compare with the integrand at several x
     validate: ([q, a, b, A, B], v) => {
@@ -5400,12 +5507,20 @@ const NEW15: Def[] = [
     },
     distractors: (p) => (p[0] === 0 ? [pfiAnswer([0, p[1], p[2], p[3], -p[4]]), pfiAnswer([0, p[1], p[2], -p[3], p[4]])] : [`x${logT(-(p[1] + p[3]), p[1], false)}`, `2x${logT(p[1] + p[3], p[1], false)}`]),
     variants: ([q, a, b, A, B]) => [[q, a, b, A + 1, B]].filter(pfiOk),
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "split": ["We cannot integrate the fraction as it stands, but each simple fraction over a linear factor is easy. So split it into partial fractions first."],
-        "integrate": ["The integral of a sum is the sum of the integrals, and ∫ 1/(x − a) dx = log|x − a|."],
-      }),
-    explain: (s) => (s.id === "split" ? `Write the integrand as ${s.value}` : `Integrate term by term (${s.inputs[0]}): ${s.value} + C`),
+    stepWhy: (s) => s.id === "factors" ? ["The denominator factors into linear terms whose roots we can substitute."] :
+      /^(first|second)-/.test(s.id) ? ["Multiply through by both factors. At one root, one term vanishes. Evaluate the original numerator there and divide by the other, nonzero factor."] :
+      s.id === "constants" ? ["Read the numerator as x + A and the denominator as x − a, including the signs."] :
+      s.id === "split" ? ["Write the integrand as a sum so each term has an elementary antiderivative."] :
+      s.id === "remainder" ? ["Subtract the denominator x − a from the numerator x + A. The x terms cancel and the remainder is A + a."] :
+      ["Integrate each term separately. The reciprocal contributes a logarithm, and any constant term contributes a multiple of x."],
+    explain: (s) => s.id === "factors" ? "Factor the denominator: " + bx(Number(s.inputs[0])) + bx(Number(s.inputs[1])) :
+      /^(first|second)-/.test(s.id) ?
+      (s.op === "multiply" ? "Substitute the root into the numerator term: " : s.op === "add" ? "Add the numerator constant: " : s.op === "subtract" ? "Evaluate the other factor: " : "Read the partial-fraction coefficient: ") +
+      par2(Number(s.inputs[0])) + ({ multiply: " × ", add: " + ", subtract: " − ", divide: " ÷ " } as Record<string, string>)[s.op] + par2(Number(s.inputs[1])) + " = " + s.value :
+      s.id === "constants" ? "Read the two constants: numerator " + lin(1, Number(s.inputs[1])) + "; denominator " + fac(Number(s.inputs[0])) :
+      s.id === "split" ? "Write the integrand as " + s.value :
+      s.id === "remainder" ? "Cancel the x terms to find the remainder: " + n_(Number(s.inputs[0])) + " + " + par2(Number(s.inputs[1])) + " = " + s.value :
+      "Integrate term by term (" + s.inputs[0] + "): " + s.value + " + C",
     domain: D_PFI,
     keep: pfiOk,
     cap: 400,
