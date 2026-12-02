@@ -4,6 +4,7 @@
  * addition and subtraction with regrouping; numbers to thousands (expanded form, making 1000, counting between);
  * estimating by rounding; reading bar charts; reading tally tables and two-way tables. Written by OpenPath; CC0.
  */
+import { runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { MT, gcd, near } from "../family-kit";
 
@@ -48,6 +49,14 @@ const fr = (a: number, b: number) => `${a}/${b}`;
 const FRAC_WORD: Record<string, string> = { "1/2": "one-half", "1/4": "one-quarter", "3/4": "three-quarters", "1/3": "one-third" };
 const frw = (a: number, b: number) => (FRAC_WORD[fr(a, b)] ? `${fr(a, b)} (${FRAC_WORD[fr(a, b)]})` : fr(a, b));
 const digits = (n: number) => String(n).split("").map(Number);
+/** derived@1: a number read as its place values ("1 hundred, 0 tens and 4 ones"), so its digits are shown before columns use them. */
+const PLACE_NAMES: [string, string][] = [["one", "ones"], ["ten", "tens"], ["hundred", "hundreds"], ["thousand", "thousands"], ["ten thousand", "ten thousands"]];
+const placesOf = (n: number, L: number) => {
+  const ds = String(n).padStart(L, "0").split("").map(Number);
+  const words = ds.map((d, i) => `${d} ${PLACE_NAMES[L - 1 - i][d === 1 ? 0 : 1]}`);
+  return words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}` : words[0];
+};
+const readPlaces = (id: string, n: number, L: number, competency: string): Step => ({ id, op: "read-digits", competency, inputs: [n], value: placesOf(n, L) });
 /** Reads "a/b", "0.5" or "3" as a number (NaN when it is not one). */
 const num = (t: string) => {
   const s = t.trim().replace(/−/g, "-");
@@ -842,18 +851,23 @@ export const B04: Def[] = [
     solve: ([a, b, op]) => {
       if (op === 0) {
         const c = colAdd(a, b);
+        // derived@1: both numbers read as place values first; a carried 1 is added to the top digit as its own step, then the
+        // column is added; the written digits' place values are put together (a named step: place value, not a sum to work out)
         const steps: Step[] = [
+          readPlaces("places-top", a, 3, PV), readPlaces("places-bottom", b, 3, PV),
           { id: "ones", op: "add", competency: ADD, inputs: [c.ao, c.bo], value: c.o },
-          { id: "tens", op: "add", competency: ADDR, inputs: [c.at, c.bt, c.c1], value: c.t },
-          { id: "hundreds", op: "add", competency: MDAS, inputs: [c.ah, c.bh, c.c2], value: c.h },
-          { id: "compose", op: "add", competency: MDAS, inputs: [c.h * 100, (c.t % 10) * 10, c.o % 10], value: c.h * 100 + (c.t % 10) * 10 + c.o % 10 },
+          ...(c.c1 ? [{ id: "tens-carry", op: "add", competency: ADDR, inputs: [c.at, 1], value: c.at + 1 } as Step] : []),
+          { id: "tens", op: "add", competency: ADDR, inputs: [c.at + c.c1, c.bt], value: c.t },
+          ...(c.c2 ? [{ id: "hundreds-carry", op: "add", competency: ADDR, inputs: [c.ah, 1], value: c.ah + 1 } as Step] : []),
+          { id: "hundreds", op: "add", competency: MDAS, inputs: [c.ah + c.c2, c.bh], value: c.h },
+          { id: "compose", op: "compose", competency: MDAS, inputs: [c.h * 100, (c.t % 10) * 10, c.o % 10], value: c.h * 100 + (c.t % 10) * 10 + c.o % 10 },
         ];
         return { steps, answer: c.h * 100 + (c.t % 10) * 10 + (c.o % 10) };
       }
       const c = colSub(a, b);
       // step-model@1: a borrow is two steps of its own: the next place gives 1 away, and this place regroups to ten more. A
       // place that is 0 and must give 1 away regroups first (0 tens become 10 tens, then 1 is given: 9), as in school.
-      const steps: Step[] = [];
+      const steps: Step[] = [readPlaces("places-top", a, 3, PV), readPlaces("places-bottom", b, 3, PV)];
       if (c.b1) steps.push({ id: "ones-regroup", op: "regroup", competency: SUBR, inputs: [c.ao], value: c.ao + 10 });
       steps.push({ id: "ones-sub", op: "subtract", competency: SUBR, inputs: [c.ao + 10 * c.b1, c.bo], value: c.o });
       if (c.b1 && c.b2 && c.at === 0) {
@@ -866,7 +880,7 @@ export const B04: Def[] = [
       steps.push({ id: "tens-sub", op: "subtract", competency: SUBR, inputs: [c.at - c.b1 + 10 * c.b2, c.bt], value: c.t });
       if (c.b2) steps.push({ id: "hundreds-give", op: "subtract", competency: SUBR, inputs: [c.ah, 1], value: c.ah - 1 });
       steps.push({ id: "hundreds-sub", op: "subtract", competency: MDAS, inputs: [c.ah - c.b2, c.bh], value: c.h });
-      steps.push({ id: "compose", op: "add", competency: MDAS, inputs: [c.h * 100, c.t * 10, c.o], value: c.h * 100 + c.t * 10 + c.o });
+      steps.push({ id: "compose", op: "compose", competency: MDAS, inputs: [c.h * 100, c.t * 10, c.o], value: c.h * 100 + c.t * 10 + c.o });
       return { steps, answer: c.h * 100 + c.t * 10 + c.o };
     },
     // independent: count on from the first number one at a time (addition), or count up from b to a (subtraction)
@@ -899,15 +913,22 @@ export const B04: Def[] = [
     variants: () => [],
     stepWhy: (s) => (s.id === "compose"
         ? ["Each column gave the digit for one place. Putting the place values together gives the whole number."]
+        : s.id.startsWith("places-")
+          ? ["Column working goes place by place, so we read each number's hundreds, tens and ones."]
+        : s.id.endsWith("-carry")
+          ? ["The column on the right made 10 or more, so 1 was carried into this column; add it first."]
         : /-(?:sub|give|regroup)$/.test(s.id)
           ? ["We take away place by place from the right. When a column has too few, we break one from the next place into ten of this place."]
           : ["We add place by place from the ones. Ten of one place make one of the next, so anything 10 or more is carried."]),
     explain: (s) => {
       const [x, y, c] = s.inputs.map(Number);
       if (s.id === "compose") return `Put the place values together: ${x} + ${y} + ${c} = ${s.value}.`;
+      if (s.id.startsWith("places-")) return `${s.inputs[0]} is ${s.value}`;
+      if (s.id === "tens-carry") return `Tens: add the 1 carried first: ${x} + 1 = ${s.value}`;
+      if (s.id === "hundreds-carry") return `Hundreds: add the 1 carried first: ${x} + 1 = ${s.value}`;
       if (s.id === "ones") return `Ones: ${x} + ${y} = ${s.value}${Number(s.value) >= 10 ? `: write ${Number(s.value) % 10}, carry 1 ten` : ""}`;
-      if (s.id === "tens") return `Tens: ${x} + ${y}${c ? " + 1 carried" : ""} = ${s.value}${Number(s.value) >= 10 ? `: write ${Number(s.value) % 10}, carry 1 hundred` : ""}`;
-      if (s.id === "hundreds") return `Hundreds: ${x} + ${y}${c ? " + 1 carried" : ""} = ${s.value}`;
+      if (s.id === "tens") return `Tens: ${x} + ${y} = ${s.value}${Number(s.value) >= 10 ? `: write ${Number(s.value) % 10}, carry 1 hundred` : ""}`;
+      if (s.id === "hundreds") return `Hundreds: ${x} + ${y} = ${s.value}`;
       if (s.id === "ones-regroup") return `Ones: take 1 ten, so ${x} ones become ${s.value} ones`;
       if (s.id === "tens-regroup") return `Tens: take 1 hundred, so ${x} tens become ${s.value} tens`;
       if (s.id === "tens-give") return `Tens: 1 ten was given to the ones, so ${x} − 1 = ${s.value}`;
@@ -1030,8 +1051,12 @@ export const B04: Def[] = [
       const up100 = Math.ceil(up10 / 100) * 100;
       // step-model@1: each jump is the larger round number − where we are (empty jumps are left out), then the jumps are added
       const jumps: [string, string, number, number][] = [["to-ten", PV, up10, n], ["to-hundred", "MATH.number.hundreds", up100, up10], ["to-thousand", TH, 1000, up100]];
-      const steps: Step[] = jumps.filter(([, , b, a]) => b > a).map(([id, competency, b, a]) => ({ id, op: "subtract", competency, inputs: [b, a], value: b - a }));
-      if (steps.length > 1) steps.push({ id: "jumps", op: "add", competency: TH, inputs: steps.map((x) => Number(x.value)), value: 1000 - n });
+      // derived@1: the next ten and the next hundred are found (named round-up steps) before the jumps to them; the jumps are
+      // added two at a time
+      const ups: Record<string, Step> = { "to-ten": { id: "next-ten", op: "round-up", competency: PV, inputs: [n], value: up10 }, "to-hundred": { id: "next-hundred", op: "round-up", competency: "MATH.number.hundreds", inputs: [up10], value: up100 } };
+      const steps: Step[] = jumps.filter(([, , b, a]) => b > a).flatMap(([id, competency, b, a]): Step[] => [...(ups[id] ? [ups[id]] : []), { id, op: "subtract", competency, inputs: [b, a], value: b - a }]);
+      const sizes = steps.filter((x) => x.op === "subtract").map((x) => Number(x.value));
+      if (sizes.length > 1) steps.push(...runningSteps("jumps", "add", TH, sizes, { part: "jumps-", avoid: 1000 - n }));
       return { steps, answer: 1000 - n };
     },
     // independent: count on from n to 1000 one at a time
@@ -1049,12 +1074,14 @@ export const B04: Def[] = [
       ];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "jumps"
+    stepWhy: (s) => (s.id === "jumps" || s.id.startsWith("jumps-")
         ? ["The jumps together take us from the number all the way to 1000, so adding them gives how much is needed."]
+        : s.id === "next-ten" || s.id === "next-hundred"
+        ? ["Counting up is easiest in jumps to round numbers, so we find the next one first."]
         : s.id === "to-thousand"
           ? ["From a round hundred, we count up in hundreds to reach 1000."]
           : ["Counting up in easy jumps to the next round number is quicker than counting one by one."]),
-    explain: (s) => (s.id === "jumps" ? `Add the jumps: ${s.inputs.join(" + ")} = ${s.value}` : `${s.inputs[1]} to ${s.inputs[0]} is a jump of ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "next-ten" ? `The next ten after ${s.inputs[0]} is ${s.value}` : s.id === "next-hundred" ? `The next hundred after ${s.inputs[0]} is ${s.value}` : s.id.startsWith("jumps-") ? `Add the jumps two at a time: ${s.inputs.join(" + ")} = ${s.value}` : s.id === "jumps" ? `Add the jumps: ${s.inputs.join(" + ")} = ${s.value}` : `${s.inputs[1]} to ${s.inputs[0]} is a jump of ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`),
     figure: ([n]) => ({ type: "blocks", hundreds: digits(n)[0], tens: digits(n)[1], ones: digits(n)[2], note: `${n}: how much more to make 1000?` }),
     domain: [[100, 999]],
     cap: 300,
@@ -1938,7 +1965,8 @@ export const B04: Def[] = [
       const A = digitsL(a, L);
       const Bd = digitsL(b, L);
       const names = ["ones", "tens", "hundreds", "thousands", "ten thousands"];
-      const steps: Step[] = [];
+      // derived@1: both numbers read as place values first; a carried 1 is added to the top digit as its own step
+      const steps: Step[] = [readPlaces("places-top", a, L, PV), readPlaces("places-bottom", b, L, PV)];
       let c = 0;
       // step-model@1: each column's working is true arithmetic. Adding: the column's full sum (a carry is the 1 added in the
       // next column). Taking away: a place that gave 1 away (x − 1), a place that regroups (ten more), then the difference.
@@ -1946,7 +1974,8 @@ export const B04: Def[] = [
         const name = names[L - 1 - i];
         if (!op) {
           const v = A[i] + Bd[i] + c;
-          steps.push(sp(name, "add", v >= 10 || c ? ADDR : ADD, c ? [A[i], Bd[i], c] : [A[i], Bd[i]], v));
+          if (c) steps.push(sp(`${name}-carry`, "add", ADDR, [A[i], 1], A[i] + 1));
+          steps.push(sp(name, "add", v >= 10 || c ? ADDR : ADD, [A[i] + c, Bd[i]], v));
           c = v >= 10 ? 1 : 0;
           continue;
         }
@@ -1963,7 +1992,8 @@ export const B04: Def[] = [
       }
       const ans = op ? a - b : a + b;
       const parts = String(ans).padStart(L, "0").split("").map((d, i, all) => Number(d) * 10 ** (all.length - 1 - i));
-      if (parts.length > 1) steps.push(sp("compose", "add", "MATH.number.place-value", parts, ans));
+      // the written digits as place values put together: a named step (place value, not a sum to work out)
+      if (parts.length > 1) steps.push(sp("compose", "compose", "MATH.number.place-value", parts, ans));
       return { steps, answer: ans };
     },
     // independent: the inverse operation (the answer and the second number give back the first)
@@ -2006,7 +2036,13 @@ export const B04: Def[] = [
       return [r + 10, r - 100, r + 1000];
     },
     variants: () => [],
-    stepWhy: (s) => (s.op === "add"
+    stepWhy: (s) => (s.id.startsWith("places-")
+        ? ["Column working goes place by place, so we read each number's digits by place."]
+        : s.id === "compose"
+        ? ["Each column gave the digit for one place. Putting the digits in their places gives the whole number."]
+        : s.id.endsWith("-carry")
+        ? ["The column on the right made 10 or more, so 1 was carried into this column; add it first."]
+        : s.op === "add"
         ? ["We add place by place from the right. Ten of one place make one of the next, so a sum of 10 or more is carried."]
         : ["We take away place by place from the right. When a column has too few, we take one from the next place and make it ten of this place."]),
     explain: (s) => {
@@ -2014,10 +2050,12 @@ export const B04: Def[] = [
       const place = s.id.replace(/-(?:give|regroup)$/, "");
       const name = `${place[0].toUpperCase()}${place.slice(1)}`;
       if (s.id === "compose") return `Put the place values together: ${s.inputs.join(" + ")} = ${s.value}`;
+      if (s.id.startsWith("places-")) return `${s.inputs[0]} is ${s.value}`;
+      if (s.id.endsWith("-carry")) return `${name.replace(/-carry$/, "")}: add the 1 carried first: ${x} + 1 = ${s.value}`;
       if (s.id.endsWith("-give")) return `${name}: 1 was given to the place on the right, so ${x} − 1 = ${s.value}`;
       if (s.id.endsWith("-regroup")) return `${name}: too few to take away, so take 1 from the next place: ${x} becomes ${s.value}`;
       const v = Number(s.value);
-      return s.op === "add" ? `${name}: ${x} + ${y}${c ? " + 1 carried" : ""} = ${v}${v >= 10 ? `: write ${v % 10}, carry 1` : ""}` : `${name}: ${x} − ${y} = ${v}`;
+      return s.op === "add" ? `${name}: ${x} + ${y} = ${v}${v >= 10 ? `: write ${v % 10}, carry 1` : ""}` : `${name}: ${x} − ${y} = ${v}`;
     },
     domain: [[0, 3], [0, 149], [0, 1]],
     cap: 500,
