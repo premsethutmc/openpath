@@ -24,7 +24,7 @@ import { DOMAIN_FAMILIES } from "./fam";
 import { divide } from "./worked-out";
 
 import type { InstanceTeaching } from "./family-kit";
-import { stepModel } from "./step-model";
+import { stepModel, type Ref } from "./step-model";
 import { pictured, EXP, MT, SUP, SUPREAD, addForMul, coef, factId, factSlip, fmt, gcd, int, mul, near, neg, neighbours, norm, pairs, par, powerOf, powerSlip, show, signed, simpson, sup, unsup, xp, type Bug, type Def, type Problem, type Step, type Value } from "./family-kit";
 import { twoStepTeaching } from "./fam/linear-teaching";
 
@@ -558,7 +558,7 @@ const F: Def[] = [
     solve: ([a, b, c, n]) => {
       const [u1, u2] = [a * a + c, b * b + c];
       const v = (powerOf(u2, n + 1) - powerOf(u1, n + 1)) / (n + 1);
-      return { steps: [{ id: "u-limits", op: "evaluate", competency: "MATH.algebra.variables", inputs: [a, b, c], value: [u1, u2] }, { id: "antiderivative", op: "integrate", competency: "MATH.calculus.indefinite-integrals", inputs: [n, n + 1], value: 1 / (n + 1) }, { id: "upper", op: "evaluate", competency: EXP, inputs: [u2, n + 1], value: powerOf(u2, n + 1) }, { id: "lower", op: "evaluate", competency: EXP, inputs: [u1, n + 1], value: powerOf(u1, n + 1) }, { id: "difference", op: "subtract", competency: "MATH.calculus.integration-methods", inputs: [powerOf(u2, n + 1), powerOf(u1, n + 1)], value: powerOf(u2, n + 1) - powerOf(u1, n + 1) }, { id: "share", op: "divide", competency: "MATH.calculus.integration-methods", inputs: [powerOf(u2, n + 1) - powerOf(u1, n + 1), n + 1], value: v }], answer: v };
+      return { steps: [{ id: "u-limits", op: "evaluate", competency: "MATH.algebra.variables", inputs: [a, b, c], value: [u1, u2] }, { id: "new-power", op: "add", competency: "MATH.calculus.indefinite-integrals", inputs: [n, 1], value: n + 1 }, { id: "antiderivative", op: "integrate", competency: "MATH.calculus.indefinite-integrals", inputs: [n, n + 1], value: 1 / (n + 1) }, { id: "upper", op: "evaluate", competency: EXP, inputs: [u2, n + 1], value: powerOf(u2, n + 1) }, { id: "lower", op: "evaluate", competency: EXP, inputs: [u1, n + 1], value: powerOf(u1, n + 1) }, { id: "difference", op: "subtract", competency: "MATH.calculus.integration-methods", inputs: [powerOf(u2, n + 1), powerOf(u1, n + 1)], value: powerOf(u2, n + 1) - powerOf(u1, n + 1) }, { id: "share", op: "divide", competency: "MATH.calculus.integration-methods", inputs: [powerOf(u2, n + 1) - powerOf(u1, n + 1), n + 1], value: v }], answer: v };
     },
     validate: ([a, b, c, n], v) => typeof v === "number" && near(simpson((x) => 2 * x * (x * x + c) ** n, a, b), v, 1e-9),
     bugs: ([a, b, c, n]) => {
@@ -573,6 +573,8 @@ const F: Def[] = [
     variants: (p) => pairs(p, [[0, 1], [1, 2], [1, 3], [1, 2]], ([a, b]) => b > a),
     stepWhy: (s) => (s.id === "u-limits"
         ? ["Changing the variable to u means the limits must change too, so we find the u value at each x limit."]
+        : s.id === "new-power"
+          ? ["The power rule integrates uⁿ to uⁿ⁺¹ ⁄ (n + 1), so we first find the new power, one more than the old."]
         : s.id === "antiderivative"
           ? ["2x dx is exactly du, so the integral becomes a simple power of u, which we integrate by the power rule."]
           : s.id === "difference"
@@ -580,7 +582,7 @@ const F: Def[] = [
             : s.id.startsWith("F-")
               ? ["The antiderivative divides by the new power, so divide to get its value at this u limit."]
               : ["We need the antiderivative's value at each u limit."]),
-    explain: (s) => (s.id === "u-limits" ? `Let u = x² + ${s.inputs[2]}: x = ${s.inputs[0]} gives u = ${(s.value as number[])[0]}, x = ${s.inputs[1]} gives u = ${(s.value as number[])[1]}` : s.id === "antiderivative" ? `2x dx = du, so the integral is ∫ u${sup(s.inputs[0])} du = u${sup(s.inputs[1])} ⁄ ${s.inputs[1]}` : s.id === "difference" ? `Top limit's power take away the bottom limit's: ${show(s.inputs[0] as number)} − ${show(s.inputs[1] as number)} = ${show(s.value)}` : s.id === "share" ? `Both values are divided by ${s.inputs[1]}, so divide once at the end: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${show(s.value)}` : `${s.inputs[0]}${sup(s.inputs[1])} = ${show(s.value)}`),
+    explain: (s) => (s.id === "new-power" ? `Integrating a power raises it by one: the new power is ${s.inputs[0]} + 1 = ${s.value}` : s.id === "u-limits" ? `Let u = x² + ${s.inputs[2]}: x = ${s.inputs[0]} gives u = ${(s.value as number[])[0]}, x = ${s.inputs[1]} gives u = ${(s.value as number[])[1]}` : s.id === "antiderivative" ? `2x dx = du, so the integral is ∫ u${sup(s.inputs[0])} du = u${sup(s.inputs[1])} ⁄ ${s.inputs[1]}` : s.id === "difference" ? `Top limit's power take away the bottom limit's: ${show(s.inputs[0] as number)} − ${show(s.inputs[1] as number)} = ${show(s.value)}` : s.id === "share" ? `Both values are divided by ${s.inputs[1]}, so divide once at the end: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${show(s.value)}` : `${s.inputs[0]}${sup(s.inputs[1])} = ${show(s.value)}`),
   },
   {
     id: "disc",
@@ -854,7 +856,10 @@ const F: Def[] = [
       const r = stepModel("MATH.number.fraction-add");
       if (gcd(b, d) === 1) r.op("common", "multiply", [b, d], { competency: EQ });
       else r.named("common", "lcm", [b, d], l, { competency: EQ });
-      const ta = r.op("rename-1", "multiply", [a, l / b], { competency: EQ }), tc = r.op("rename-2", "multiply", [c, l / d], { competency: EQ });
+      // derived@1: each top's factor is the common bottom ÷ its own bottom, shown before it is used
+      const common = r.steps[0].value as number;
+      const fa = r.divide("factor-1", common, b), ta = r.op("rename-1", "multiply", [a, fa], { competency: EQ });
+      const fc = r.divide("factor-2", common, d), tc = r.op("rename-2", "multiply", [c, fc], { competency: EQ });
       const top = r.add("add", ta, tc);
       const sum = r.divide("total", top, l);
       return { steps: r.steps, answer: sum.value };
@@ -878,12 +883,14 @@ const F: Def[] = [
     variants: (p) => pairs(p, [[1, 3], [2, 6], [1, 3], [2, 6]], ([a, b, c, d]) => a < b && c < d && b < d).slice(0, 80),
     stepWhy: (s) => (s.id === "common"
         ? ["Fractions can only be added when the pieces are the same size, so we first find a bottom number both can share."]
+        : s.id.startsWith("factor")
+          ? ["To reach the common bottom, each bottom is multiplied by some number; dividing the common bottom by it finds that number."]
         : s.id.startsWith("rename")
           ? ["Multiplying the top and bottom by the same number keeps each fraction's value, so we rewrite both with the new bottom."]
           : s.id === "add"
             ? ["Now the pieces are the same size, so we add how many pieces there are."]
             : ["The bottom stays the same: it says what size the pieces are."]),
-    explain: (s) => (s.id === "common" ? `A common denominator of ${s.inputs[0]} and ${s.inputs[1]}: ${show(s.value)}` : s.id.startsWith("rename") ? `Rename the top: ${s.inputs[0]} × ${s.inputs[1]} = ${show(s.value)} of the new pieces` : s.id === "add" ? `${s.inputs[0]} + ${s.inputs[1]} = ${show(s.value)} pieces` : `${s.inputs[0]} pieces of size 1/${s.inputs[1]}: ${s.inputs[0]}/${s.inputs[1]} = ${show(s.value)}`),
+    explain: (s) => (s.id === "common" ? `A common denominator of ${s.inputs[0]} and ${s.inputs[1]}: ${show(s.value)}` : s.id.startsWith("factor") ? `How many times bigger the new bottom is: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${show(s.value)}` : s.id.startsWith("rename") ? `Rename the top: ${s.inputs[0]} × ${s.inputs[1]} = ${show(s.value)} of the new pieces` : s.id === "add" ? `${s.inputs[0]} + ${s.inputs[1]} = ${show(s.value)} pieces` : `${s.inputs[0]} pieces of size 1/${s.inputs[1]}: ${s.inputs[0]}/${s.inputs[1]} = ${show(s.value)}`),
     domain: [[1, 9], [2, 10], [1, 9], [2, 10]],
     keep: ([a, b, c, d]) => a < b && c < d && b < d,
     difficulty: ([, b, , d]) => (d % b === 0 ? 1 : gcd(b, d) > 1 ? 2 : 3),
@@ -902,11 +909,12 @@ const F: Def[] = [
     prompt: ([p, n]) => `What is ${p}% of ${n}?`,
     solve: ([p, n]) => {
       // through 10% (or 5%), which is a whole number here
-      const [part, per] = p % 10 === 0 ? [10, n / 10] : [5, n / 20];
-      // step-model@1: n ÷ 10 (or ÷ 20) is 10% (or 5%); p% is p/part lots of it
+      // step-model@1: n ÷ 10 is 10% (5% is half of it); p% is p ÷ 10 (or p ÷ 5) lots of it. derived@1: every number shown.
       const r = stepModel("MATH.number.percentage");
-      const one = r.divide("one", n, 100 / part);
-      const all = r.op("scale", "multiply", [p / part, one], { justification: { rule: "scaling", factor: p / part, what: `${p}%` } });
+      let one: Ref, lots: Ref;
+      if (p % 10 === 0) { one = r.divide("one", n, 10); lots = r.divide("lots", p, 10); }
+      else { const ten = r.divide("ten", n, 10); one = r.divide("one", ten, 2); lots = r.divide("lots", p, r.divide("size", 10, 2)); }
+      const all = r.op("scale", "multiply", [lots, one], { justification: { rule: "scaling", factor: lots.value, what: `${p}%` } });
       return { steps: r.steps, answer: all.value };
     },
     // counting: share n into 100 equal parts by repeated subtraction of whole hundredths… done on 100·n so it stays
@@ -925,10 +933,14 @@ const F: Def[] = [
       { id: "subtracted", kind: "procedural", competency: "MATH.number.percentage", says: `${p}% of ${n} is a part of ${n}, not ${n} minus ${p}.`, predict: n - p > 0 ? n - p : null },
     ].filter((b) => b.predict !== null) as Bug[],
     variants: (p) => pairs(p, [[2, 19], [1, 20]], () => true).map(([a, b]) => [5 * a, 20 * b]).filter(([a, b]) => (a * b) % 100 === 0).slice(0, 80),
-    stepWhy: (s) => (s.id === "one"
-        ? ["Percent means out of 100. We first find an easy part, like 1%, 5% or 10%, by dividing."]
-        : ["The percent asked for is a number of those easy parts, so we multiply."]),
-    explain: (s) => (s.id === "one" ? `${100 / (s.inputs[1] as number)}% of ${s.inputs[0]} is ${s.inputs[0]} ÷ ${s.inputs[1]} = ${show(s.value)}` : `${s.justification?.rule === "scaling" ? s.justification.what : "The percent"} is ${s.inputs[0]} ${s.inputs[0] === 1 ? "lot" : "lots"} of that: ${s.inputs[0]} × ${show(s.inputs[1] as number)} = ${show(s.value)}`),
+    stepWhy: (s) => (s.id === "one" || s.id === "ten"
+        ? ["Percent means out of 100. We first find an easy part, like 5% or 10%, by dividing."]
+        : s.id === "size"
+          ? ["5% is half of 10%, so the easy part here is a 5% part."]
+          : s.id === "lots"
+            ? ["We count how many of the easy parts make the percent asked for."]
+            : ["The percent asked for is a number of those easy parts, so we multiply."]),
+    explain: (s) => (s.id === "ten" ? `10% of ${s.inputs[0]} is ${s.inputs[0]} ÷ 10 = ${show(s.value)}` : s.id === "one" ? (s.inputs[1] === 2 ? `5% is half of 10%: ${s.inputs[0]} ÷ 2 = ${show(s.value)}` : `10% of ${s.inputs[0]} is ${s.inputs[0]} ÷ 10 = ${show(s.value)}`) : s.id === "size" ? `5% is half of 10%: 10 ÷ 2 = 5` : s.id === "lots" ? `${s.inputs[0]}% is ${s.inputs[0]} ÷ ${s.inputs[1]} = ${show(s.value)} lots of ${s.inputs[1]}%` : `${s.justification?.rule === "scaling" ? s.justification.what : "The percent"} is ${s.inputs[0]} ${s.inputs[0] === 1 ? "lot" : "lots"} of that: ${s.inputs[0]} × ${show(s.inputs[1] as number)} = ${show(s.value)}`),
     domain: [[5, 95], [20, 400]],
     keep: ([p, n]) => p % 5 === 0 && n % 20 === 0,
     difficulty: ([p]) => ([10, 25, 50].includes(p) ? 1 : p % 10 === 0 ? 2 : 3),

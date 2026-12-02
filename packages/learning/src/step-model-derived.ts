@@ -20,16 +20,17 @@ export const DERIVED_VERSION = "derived@1";
 
 /**
  * Numbers a step may use without their being shown, because they are part of the method, not of the question:
+ *   0      an absent term or an empty place (no k̂ part, no x term, nothing carried)
  *   1      one more / one less, the whole (1 − p), the next position
  *   −1     the coefficient of −x ("x − y"), and changing a sign
- *   2      halving and doubling (a midpoint, a mean of two, the two sides of a rectangle)
+ *   2, ½   halving and doubling (a midpoint, a mean of two, the two sides of a rectangle; half written × 0.5)
  *   10, 100, 1000   place value, per cent, and the metric units (mm–cm–m, g–kg, mL–L)
  *   60     seconds in a minute, minutes in an hour
  *   24     hours in a day
  *   7      days in a week
  *   12     months in a year
  */
-export const CONSTANTS: readonly number[] = [1, -1, 2, 10, 100, 1000, 60, 24, 7, 12];
+export const CONSTANTS: readonly number[] = [0, 1, -1, 2, 0.5, 10, 100, 1000, 60, 24, 7, 12];
 
 const WORDS: Record<string, number> = {
   zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
@@ -37,13 +38,13 @@ const WORDS: Record<string, number> = {
   forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100, thousand: 1000, dozen: 12,
   half: 0.5, double: 2, twice: 2, thrice: 3, triple: 3,
 };
-const NUM = /(\d+(?:,\d{3})*(?:\.\d+)?)(?:\s*\/\s*(\d+))?/g;
+const NUM = /(\d{1,2}(?:,\d{2})+,\d{3}(?!\d)|\d+(?:,\d{3}(?!\d))*(?:\.\d+)?)(?:\s*\/\s*(\d+))?/g;
 const UNARY_BEFORE = /(?:^|[\s(=,:;[{<>+×*÷/^−-])$/;
 
-/** Every number a piece of text shows, by value: "3,260" is 3260, "−4" is −4 (a minus that is a sign, not "x − 4"), "2.5",
- *  "3/4" is 3, 4 and 0.75, "2 1/4" also 2.25; number words ("three", "a dozen"). */
+/** Every number a piece of text shows, by value: "3,260" is 3260, "1,00,000" 100000, "−4" is −4 (a minus that is a sign, not "x − 4"), "2.5",
+ *  "3/4" is 3, 4 and 0.75, "2 1/4" also 2.25, a power "x²" 2; number words ("three", "a dozen"). */
 export function numbersIn(text: string, out: Set<number> = new Set()): Set<number> {
-  const t = text.replace(/[−–]/g, "−").replace(/(\d) (?=\d{3}\b)/g, "$1,");
+  const t = text.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => ` ${[...m].map((c) => (c === "⁻" ? "−" : String("⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)))).join("")} `).replace(/[−–]/g, "−").replace(/(\d) (?=\d{3}\b)/g, "$1,");
   for (const m of t.matchAll(NUM)) {
     const raw = m[1].replace(/,/g, "");
     let a = Number(raw);
@@ -120,10 +121,11 @@ export function checkDerived(q: Pick<Problem, "prompt" | "options" | "picks" | "
 /** Claude's families (CLAUDE_FAMILIES in step-model-audit.ts) whose working passes derived@1 on every checked question. Add a
  *  family only when it passes. Codex's families (step-model-codex.ts) are not listed here. */
 export const DERIVED_FAMILIES: readonly string[] = [
-  "avpctof", "hcf", "aeeuc", "agediv", "aecol4", "avdiv", "alsys", "alsysw", "aoconj", "pow", "afapr", "abdiag", "abdisp",
-  "abside", "aepair", "afriver", "agmix", "ahrhy", "aipi", "ajdisc", "ajpl", "alrule", "altria", "anheight", "aogeoc", "aohm",
-  "aoinex", "archain", "areccentric", "aspairang", "asparl3", "asparld", "asperpd", "asplaned", "atarc", "atarea", "atcv",
-  "avmarked", "avpmiss", "aqgst", "aqshare",
+  "avfmed", "avmiss", "faddu", "avfas", "pct", "avpctof", "hcf", "aeeuc", "agediv", "aecol4", "avdiv", "alsys",
+  "alsysw", "alform", "aoconj", "pow", "afapr", "abdiag", "abdisp", "abside", "aehund", "aepair", "afriver", "agmix",
+  "ahrhy", "aipi", "ajdisc", "ajpl", "alldiv", "alrule", "altria", "anheight", "aogeoc", "aohm", "aoinex", "archain",
+  "areccentric", "aspairang", "asparl3", "asparld", "asperpd", "asplaned", "atarc", "atarea", "atcv", "avmarked",
+  "avpmiss", "aqgst", "aqshare", "subst",
 ];
 
 export interface DerivedCheck { id: string; checked: number; underived: number; nary: number; first: string | null; error?: string }

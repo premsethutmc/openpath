@@ -65,6 +65,13 @@ const op2 = (id: string, op: "multiply" | "divide" | "add" | "subtract", own: st
   const t = arithmeticTag(s);
   return t && t !== IM && t !== IA ? { ...s, competency: t } : s;
 };
+/** derived@1: a sum of several numbers as running totals, two numbers per step (id1, id2, …; the last step is `id`). */
+const runningSum = (id: string, competency: string, xs: number[]): Step[] => {
+  const out: Step[] = [];
+  let t = xs[0];
+  for (let i = 1; i < xs.length; i++) { out.push(st(i === xs.length - 1 ? id : `${id}${i}`, "add", competency, [t, xs[i]], t + xs[i])); t += xs[i]; }
+  return out;
+};
 const inBox = (p: number[], d: [number, number][]) => p.length === d.length && p.every((v, i) => Number.isInteger(v) && v >= d[i][0] && v <= d[i][1]);
 const gate = (d: [number, number][], keep: (p: number[]) => boolean, why: string) => (p: number[]) => (inBox(p, d) && keep(p) ? null : why);
 const lv = (x: number, a: number, b: number): 1 | 2 | 3 => (x <= a ? 1 : x <= b ? 2 : 3);
@@ -1083,6 +1090,7 @@ const P2: Def[] = [
       // combined, the result over the common bottom, then simplified
       const improper = (k: number, w: number, top: number, bot: number): Step[] => [
         ...(w ? [st(`whole${k}`, "multiply", EQF, [w, bot], w * bot), st(`top${k}`, "add", EQF, [w * bot, top], w * bot + top)] : []),
+        st(`factor${k}`, "divide", EQF, [L, bot], L / bot),
         st(`rename${k}`, "multiply", EQF, [w * bot + top, L / bot], (w * bot + top) * (L / bot)),
       ];
       return { steps: [st("common", gcd(b, d) === 1 ? "multiply" : "lcm", EQF, [b, d], L), ...improper(1, w1, a, b), ...improper(2, w2, c, d), st("combine", op ? "subtract" : "add", FA, [n1, n2], n), st("total", "divide", FA, [n, L], n / L), st("simplify", "simplify", EQF, [n, L], mixedStr(n, L))], answer: mixedStr(n, L) };
@@ -1126,8 +1134,9 @@ const P2: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "")] ?? null)({
         "common": ["Fractions can be added or taken away only when the pieces are the same size, so find a common denominator."],
+        "factor": ["To reach the common denominator, each bottom is multiplied by some number; dividing the common denominator by it finds that number."],
         "rename": ["Write each number as an improper fraction with that denominator, multiplying top and bottom by the same number so its value does not change."],
         "combine": ["The pieces are now the same size, so just add or take away how many pieces there are."],
         "simplify": ["Give the answer in its simplest form, as a mixed number if it is more than 1."],
@@ -1139,6 +1148,8 @@ const P2: Def[] = [
           ? `The whole number in pieces: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`
           : /^top\d$/.test(s.id)
           ? `As an improper fraction, the top is ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}`
+          : /^factor\d$/.test(s.id)
+          ? `How many times bigger the common bottom is: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`
           : /^rename\d$/.test(s.id)
           ? `Over the common bottom: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value} pieces`
           : s.id === "combine"
@@ -2319,9 +2330,9 @@ const P3: Def[] = [
       const xs = [d1, d2, d3, d4].map((d) => m + d);
       const s = xs.reduce((a, b) => a + b, 0);
       const d5 = -(d1 + d2 + d3 + d4);
-      if (mode === 0) return { steps: [st("total", "multiply", AVG, [5, m], 5 * m), st("given", "add", ADD, xs, s), st("fifth", "subtract", SUB, [5 * m, s], 5 * m - s)], answer: 5 * m - s };
+      if (mode === 0) return { steps: [st("total", "multiply", AVG, [5, m], 5 * m), ...runningSum("given", ADD, xs), st("fifth", "subtract", SUB, [5 * m, s], 5 * m - s)], answer: 5 * m - s };
       // step-model@1: each deviation is its own subtraction from the mean, then they are added
-      return { steps: [...xs.map((x, i) => st(`dev${i + 1}`, "subtract", AVG, [x, m], x - m)), st("devs", "add", AVG, xs.map((x) => x - m), d1 + d2 + d3 + d4), st("balance", "subtract", AVG, [0, d1 + d2 + d3 + d4], d5)], answer: d5 };
+      return { steps: [...xs.map((x, i) => st(`dev${i + 1}`, "subtract", AVG, [x, m], x - m)), ...runningSum("devs", AVG, xs.map((x) => x - m)), st("balance", "subtract", AVG, [0, d1 + d2 + d3 + d4], d5)], answer: d5 };
     },
     // independent: put the fifth value in and level the five numbers out one unit at a time: they must all reach the mean
     validate: ([m, d1, d2, d3, d4, mode], v) => {
@@ -2355,14 +2366,14 @@ const P3: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "")] ?? null)({
         "total": ["The mean is the total shared equally, so the total is the mean times how many numbers there are."],
         "given": ["Add the numbers we already know."],
         "fifth": ["The missing number is whatever is needed to make up the total."],
         "devs": ["The distances above and below the mean always balance out to zero. Adding the known ones shows how much the missing one must balance."],
         "balance": ["The missing number's distance from the mean must cancel the others, which fixes it."],
       }),
-    explain: (s) => (s.id === "total" ? `The five numbers add up to 5 × ${s.inputs[1]} = ${s.value}` : s.id === "given" ? `The four given numbers add up to ${s.value}` : s.id === "fifth" ? `${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : /^dev\d$/.test(s.id) ? `${s.inputs[0]} − ${s.inputs[1]} = ${neg(Number(s.value))}` : s.id === "devs" ? `Deviations of the four: ${(s.inputs as number[]).map((d) => (d < 0 ? `−${-d}` : `+${d}`)).join(", ")}; they add up to ${neg(Number(s.value))}` : `The fifth balances them: ${neg(Number(s.value))}`),
+    explain: (s) => (s.id === "total" ? `The five numbers add up to 5 × ${s.inputs[1]} = ${s.value}` : /^given\d$/.test(s.id) ? `Running total of the given numbers: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "given" ? `Add the last one: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}, so the four given numbers add up to ${s.value}` : s.id === "fifth" ? `${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : /^dev\d$/.test(s.id) ? `${s.inputs[0]} − ${s.inputs[1]} = ${neg(Number(s.value))}` : /^devs\d$/.test(s.id) ? `Running total of the deviations: ${neg(Number(s.inputs[0]))} + ${neg(Number(s.inputs[1]))} = ${neg(Number(s.value))}` : s.id === "devs" ? `Add the last deviation: ${neg(Number(s.inputs[0]))} + ${neg(Number(s.inputs[1]))} = ${neg(Number(s.value))}, so the four deviations add up to ${neg(Number(s.value))}` : `The fifth balances them: ${neg(Number(s.value))}`),
     domain: D_MISS,
     keep: K_MISS,
     cap: 420,
@@ -2408,7 +2419,8 @@ const P3: Def[] = [
       // arith-ops@1: the running totals one addition at a time
       // and the middle position worked out (halving written as × 0.5): (N + 1) ÷ 2 for an odd count, N ÷ 2 and the one after it for an even count
       const mid = N % 2 ? [op2("plus-one", "add", MED, N, 1, N + 1), op2("half", "multiply", MED, N + 1, 0.5, (N + 1) / 2)] : [op2("half", "multiply", MED, N, 0.5, N / 2), op2("next", "add", MED, N / 2, 1, N / 2 + 1)];
-      return { steps: [st("n", "add", ADD, f, N), ...f.slice(1).map((x, i) => op2(`running${i + 1}`, "add", ADD, cum[i], x, cum[i + 1])), st("cumulative", "list", MED, cum, cum[cum.length - 1]), ...mid, st("middle", "evaluate", MED, N % 2 ? [(N + 1) / 2] : [N / 2, N / 2 + 1], fmedAns(p))], answer: fmedAns(p) };
+      // derived@1: the running totals, two numbers at a time; the last one is the number of values
+      return { steps: [...f.slice(1).map((x, i) => op2(`running${i + 1}`, "add", ADD, cum[i], x, cum[i + 1])), st("n", "read", MED, [cum[cum.length - 1]], N), st("cumulative", "list", MED, cum, cum[cum.length - 1]), ...mid, st("middle", "evaluate", MED, N % 2 ? [(N + 1) / 2] : [N / 2, N / 2 + 1], fmedAns(p))], answer: fmedAns(p) };
     },
     // independent: write the list out in full and take its middle entry
     validate: (p, v) => {
@@ -2434,11 +2446,11 @@ const P3: Def[] = [
         "half": ["Halve to find the middle position in the ordered list."],
         "next": ["With an even number of values there are two middle ones: this position and the next."],
         "running": ["Add the frequencies row by row: each running total says how many values there are up to that row."],
-        "n": ["The median is the middle value, so first count how many values there are."],
+        "n": ["The median is the middle value, so we need how many values there are: the last running total counts them all."],
         "cumulative": ["Running totals show which row each position in the ordered list falls in."],
         "middle": ["Find the middle position, or the two middle positions for an even count, and read the value in that row."],
       }),
-    explain: (s) => (s.id === "plus-one" ? `One more than the number of values: ${s.inputs[0]} + 1 = ${s.value}` : s.id === "next" ? `The next position: ${s.inputs[0]} + 1 = ${s.value}` : s.id === "half" ? `Half of ${s.inputs[0]} is ${s.value}` : /^running\d+$/.test(s.id) ? `Running total: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "n" ? `There are ${s.inputs.join(" + ")} = ${s.value} values in all` : s.id === "cumulative" ? `Running totals: ${s.inputs.join(", ")}` : (s.inputs.length === 2 ? `The number of values is even, so the median is halfway between value number ${s.inputs[0]} and value number ${s.inputs[1]}; both fall in the row of ${s.value}, so the median is ${s.value}` : `The number of values is odd, so the middle is value number ${s.inputs[0]}; it falls in the row of ${s.value}`)),
+    explain: (s) => (s.id === "plus-one" ? `One more than the number of values: ${s.inputs[0]} + 1 = ${s.value}` : s.id === "next" ? `The next position: ${s.inputs[0]} + 1 = ${s.value}` : s.id === "half" ? `Half of ${s.inputs[0]} is ${s.value}` : /^running\d+$/.test(s.id) ? `Running total: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "n" ? `The last running total is how many values there are: ${s.value}` : s.id === "cumulative" ? `Running totals: ${s.inputs.join(", ")}` : (s.inputs.length === 2 ? `The number of values is even, so the median is halfway between value number ${s.inputs[0]} and value number ${s.inputs[1]}; both fall in the row of ${s.value}, so the median is ${s.value}` : `The number of values is odd, so the middle is value number ${s.inputs[0]}; it falls in the row of ${s.value}`)),
     domain: D_FMED,
     keep: K_FMED,
     cap: 420,
