@@ -51,7 +51,7 @@ const problemsOf = (item: string) => {
   return validateModule(modules.find((m) => itemOf(m.competency) === item)!);
 };
 if (cmd === "sync") {
-  await precompute({ spec: families }); // regen-jobs@1: each family's fingerprint on every core; the output is unchanged
+  precompute({ spec: families }); // regen-jobs@1: each family's fingerprint on every core; the output is unchanged
   for (const f of families) put(syncFamily(reg.entries.find((x) => x.item === familyItem(f)), f, at));
   for (const m of modules) put(sync(reg.entries.find((x) => x.item === itemOf(m.competency)), m, authorOf(m.competency), at));
 } else if (cmd === "submit") {

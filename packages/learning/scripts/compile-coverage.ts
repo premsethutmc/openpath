@@ -26,8 +26,8 @@ const root = join(import.meta.dirname, "../../..");
 // (checkCompetency validates a module's families only then)
 const mapped = [...new Set(boardReleases.flatMap((r) => allOutcomesOf(r).flatMap(({ outcome }) => outcome.mapping.competencies.filter((m) => m.status === "accepted").map((m) => (graph.byId.has(m.id) ? graph.evidenceTarget(m.id) : m.id)))))];
 const mappedModules = mapped.map(moduleFor).filter((m) => m !== null);
-await precompute({ module: mappedModules.map((m) => m.competency) });
-if (jobs() > 1) await precompute({ validate: [...new Set(mappedModules.filter((m) => validateModule(m).length === 0).flatMap(familiesOf))] });
+precompute({ module: mappedModules.map((m) => m.competency) });
+if (jobs() > 1) precompute({ validate: [...new Set(mappedModules.filter((m) => validateModule(m).length === 0).flatMap(familiesOf))] });
 const rows: RequirementRow[] = boardReleases.flatMap(compileRelease);
 const classes = Object.keys(CLASS_LABEL) as RequirementClass[];
 const count = (rs: RequirementRow[]) => Object.fromEntries(classes.map((k) => [k, rs.filter((r) => r.class === k).length])) as Record<RequirementClass, number>;

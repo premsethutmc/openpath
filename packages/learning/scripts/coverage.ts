@@ -15,7 +15,7 @@ import { registry } from "../src/review";
 import { precompute } from "./parallel";
 
 // regen-jobs@1: the slow parts (each family's specification, each module's validation) on every core; the output is unchanged
-await precompute({ spec: [...FAMILIES.keys()].filter((f) => FAMILIES.get(f)!.domain), module: modules.map((m) => m.competency) });
+precompute({ spec: [...FAMILIES.keys()].filter((f) => FAMILIES.get(f)!.domain), module: modules.map((m) => m.competency) });
 
 const LABEL: Record<Category, string> = { diagnostic: "Diagnostic questions", strategies: "Teaching strategies", practice: "Practice (≥ 2)", independent: "Independent assessment", retention: "Retention check", approved: "Educator-approved" };
 const pct = (a: number, b: number) => (b ? `${a}/${b} (${Math.round((100 * a) / b)}%)` : "0/0");
