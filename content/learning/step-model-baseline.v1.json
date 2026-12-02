@@ -458,65 +458,6 @@
   "astotp": {
    "opaque": 60
   },
-  "atang": {
-   "opaque": 57,
-   "arity": 3
-  },
-  "atcexp": {
-   "opaque": 1
-  },
-  "atdc": {
-   "opaque": 60
-  },
-  "atdeg": {
-   "opaque": 30
-  },
-  "atgvar": {
-   "opaque": 60
-  },
-  "atinv": {
-   "opaque": 30
-  },
-  "atlin": {
-   "opaque": 60
-  },
-  "atmdf": {
-   "arity": 20,
-   "opaque": 30
-  },
-  "atmdmean": {
-   "opaque": 30
-  },
-  "atmdmed": {
-   "arity": 30
-  },
-  "atper": {
-   "opaque": 30
-  },
-  "atpmf": {
-   "arity": 12
-  },
-  "atproj": {
-   "opaque": 57
-  },
-  "atrad": {
-   "opaque": 30
-  },
-  "atrvmean": {
-   "opaque": 30
-  },
-  "attorq": {
-   "opaque": 30
-  },
-  "attotal": {
-   "opaque": 30
-  },
-  "atvarea": {
-   "opaque": 30
-  },
-  "atvtp": {
-   "arity": 30
-  },
   "au3ce": {
    "opaque": 60
   },

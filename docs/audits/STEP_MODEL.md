@@ -17,12 +17,12 @@ and claims no arithmetic.
 | | families | steps |
 | --- | --: | --: |
 | all families | 1119 | |
-| breaking the contract | 192 | |
+| breaking the contract | 173 | |
 | wrong | 0 | 0 |
-| opaque | 165 | 5811 |
-| arity | 35 | 1001 |
+| opaque | 149 | 5216 |
+| arity | 30 | 906 |
 
-## Migrated families (111), checked on up to 400 questions each
+## Migrated families (130), checked on up to 400 questions each
 
 | family | skill | questions | broken steps | answer ≠ last step |
 | --- | --- | --: | --: | --: |
@@ -137,8 +137,27 @@ and claims no arithmetic.
 | `aqshare` | number.shares-dividends | 400 | 0 | 0 |
 | `pint` | calculus.indefinite-integrals | 360 | 0 | 0 |
 | `subst` | calculus.integration-methods | 72 | 0 | 0 |
+| `atang` | vectors.products | 400 | 0 | 0 |
+| `atcexp` | probability.continuous-random-variables | 400 | 0 | 0 |
+| `atdc` | vectors.direction-cosines | 300 | 0 | 0 |
+| `atdeg` | trigonometry.radians | 236 | 0 | 0 |
+| `atgvar` | statistics.dispersion | 400 | 0 | 0 |
+| `atinv` | trigonometry.inverse | 384 | 0 | 0 |
+| `atlin` | vectors.algebra | 300 | 0 | 0 |
+| `atmdf` | statistics.mean-deviation | 400 | 0 | 0 |
+| `atmdmean` | statistics.mean-deviation | 400 | 0 | 0 |
+| `atmdmed` | statistics.mean-deviation | 400 | 0 | 0 |
+| `atper` | trigonometry.functions | 300 | 0 | 0 |
+| `atpmf` | probability.random-variables | 111 | 0 | 0 |
+| `atproj` | vectors.products | 400 | 0 | 0 |
+| `atrad` | trigonometry.radians | 288 | 0 | 0 |
+| `atrvmean` | probability.random-variables | 400 | 0 | 0 |
+| `attorq` | vectors.products | 300 | 0 | 0 |
+| `attotal` | probability.total-probability | 400 | 0 | 0 |
+| `atvarea` | vectors.products | 300 | 0 | 0 |
+| `atvtp` | vectors.triple-products | 300 | 0 | 0 |
 
-## Families still breaking the contract (192)
+## Families still breaking the contract (173)
 
 | family | skill | wrong | opaque | arity |
 | --- | --- | --: | --: | --: |
@@ -292,25 +311,6 @@ and claims no arithmetic.
 | `assect3` | coordinate.space-coordinates |  | 60 |  |
 | `asskew` | coordinate.skew-line-distance |  | 30 |  |
 | `astotp` | probability.bayes |  | 60 |  |
-| `atang` | vectors.products |  | 57 | 3 |
-| `atcexp` | probability.continuous-random-variables |  | 1 |  |
-| `atdc` | vectors.direction-cosines |  | 60 |  |
-| `atdeg` | trigonometry.radians |  | 30 |  |
-| `atgvar` | statistics.dispersion |  | 60 |  |
-| `atinv` | trigonometry.inverse |  | 30 |  |
-| `atlin` | vectors.algebra |  | 60 |  |
-| `atmdf` | statistics.mean-deviation |  | 30 | 20 |
-| `atmdmean` | statistics.mean-deviation |  | 30 |  |
-| `atmdmed` | statistics.mean-deviation |  |  | 30 |
-| `atper` | trigonometry.functions |  | 30 |  |
-| `atpmf` | probability.random-variables |  |  | 12 |
-| `atproj` | vectors.products |  | 57 |  |
-| `atrad` | trigonometry.radians |  | 30 |  |
-| `atrvmean` | probability.random-variables |  | 30 |  |
-| `attorq` | vectors.products |  | 30 |  |
-| `attotal` | probability.total-probability |  | 30 |  |
-| `atvarea` | vectors.products |  | 30 |  |
-| `atvtp` | vectors.triple-products |  |  | 30 |
 | `au3ce` | coordinate.space-coordinates |  | 60 |  |
 | `auapc` | algebra.arithmetic-sequences |  | 30 |  |
 | `auapis` | algebra.arithmetic-sequences |  | 30 |  |

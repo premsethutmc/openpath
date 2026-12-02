@@ -52,6 +52,10 @@ const hsh = (p: number[], salt = 0) => {
 };
 const st = (id: string, op: string, competency: string, inputs: (number | string)[], value: Value): Step => ({ id, op, competency, inputs, value });
 const n20 = (x: Operand): number => typeof x === "number" ? x : x.value;
+const read20 = (w: StepModel, id: string, value: number): Operand => {
+  w.named(id, "read", [], value);
+  return { id, value };
+};
 const sum20 = (w: StepModel, prefix: string, terms: Operand[]): Operand =>
   terms.reduce<Operand>((a, b, i) => i === 0 ? b : w.add(`${prefix}-${i}`, a, b), 0);
 const dot20 = (w: StepModel, prefix: string, a: Operand[], b: Operand[]) =>
@@ -1528,9 +1532,9 @@ export const B20: Def[] = [
         return n20(total) <= scaled.value ? w.subtract(`gap-${i}`,scaled,total) : w.subtract(`gap-${i}`,total,scaled);
       });
       const numerator = sum20(w,"deviation-sum",gaps);
-      const den = w.multiply("deviation-denominator",6,6);
-      w.divide("md",numerator,den);
-      return {steps:w.steps,answer:n20(numerator)/den.value};
+      const displaySum=w.divide("distance-total",numerator,6);
+      w.divide("md",displaySum,6);
+      return {steps:w.steps,answer:n20(numerator)/36};
     },
     // independent: twice the sum of the deviations above the mean, divided by n (they balance those below)
     validate: (p, v) => {
@@ -2049,8 +2053,9 @@ export const B20: Def[] = [
     solve: ([m]) => {
       const w = stepModel(RAD), degrees = 5 * m;
       const g = gcd(Math.abs(degrees), 180) || 1;
-      const top = g === 1 ? degrees : w.divide("simplify-numerator", degrees, g).value;
-      const bottom = g === 1 ? 180 : w.divide("simplify-denominator", 180, g).value;
+      const divisor=g>1 ? read20(w,"common-factor",g) : 1;
+      const top = g === 1 ? degrees : w.divide("simplify-numerator", degrees, divisor).value;
+      const bottom = g === 1 ? 180 : w.divide("simplify-denominator", 180, divisor).value;
       const ans = piStr(top, bottom);
       w.named("result", "write radian angle", [top, bottom], ans);
       return { steps: w.steps, answer: ans };
@@ -3369,23 +3374,26 @@ export const B20: Def[] = [
     solve: (p) => {
       const w = stepModel(MD), d = mdfData(p);
       const xs: Operand[] = p[0] !== 2 ? d.xs : d.lows.map((lo,i) => w.divide(`midpoint-${i}`,w.add(`ends-${i}`,lo,lo+d.h),2));
-      const N = sum20(w,"frequency-sum",d.fs);
+      const values=xs.map((x,i)=>typeof x==="number"?read20(w,`read-value-${i}`,x):x);
+      const frequencies=d.fs.map((f,i)=>read20(w,`read-frequency-${i}`,f));
+      const N = sum20(w,"frequency-sum",frequencies);
       let numerator: Operand, den: Operand;
       if (p[0] === 1) {
-        w.named("centre", "read weighted median", [], d.c);
-        numerator = d.c; den = 1;
+        const centre=read20(w,"centre",d.c);
+        den=2; numerator=w.multiply("double-centre",centre,2);
       } else {
-        numerator = sum20(w,"weighted-sum",xs.map((x,i) => w.multiply(`weighted-${i}`,x,d.fs[i])));
+        numerator = sum20(w,"weighted-sum",values.map((x,i) => w.multiply(`weighted-${i}`,x,frequencies[i])));
         den = N;
         w.divide("centre",numerator,den);
       }
-      const distances = xs.map((x,i) => {
-        const scaled = den === 1 ? x : w.multiply(`common-unit-${i}`,x,den);
-        const gap = n20(scaled) >= n20(numerator) ? w.subtract(`gap-${i}`,scaled,numerator) : w.subtract(`gap-${i}`,numerator,scaled);
-        return w.multiply(`weighted-gap-${i}`,gap,d.fs[i]);
+      const distances = values.map((x,i) => {
+        const left=w.multiply(`unit-left-${i}`,w.multiply(`repeated-value-${i}`,x,frequencies[i]),den);
+        const right=w.multiply(`unit-right-${i}`,numerator,frequencies[i]);
+        return left.value >= right.value ? w.subtract(`weighted-gap-${i}`,left,right) : w.subtract(`weighted-gap-${i}`,right,left);
       });
       const total = sum20(w,"weighted-gap-sum",distances);
-      w.divide("md",total,den === 1 ? N : w.multiply("mean-denominator",den,N));
+      const totalDistances=w.divide("distance-total",total,den);
+      w.divide("md",totalDistances,N);
       return {steps:w.steps,answer:d.S/d.N};
     },
     // independent: write every observation out; the mean deviation about the centre found from the list (the median by
@@ -3467,8 +3475,15 @@ export const B20: Def[] = [
       }
       const su=lookup("op-sum3",d.Su), N=sum20(w,"frequency-sum",d.fs);
       const first=w.multiply("variance-first",su2,N), second=w.multiply("variance-second",su,su);
-      const numerator=w.multiply("variance-scaled",w.subtract("variance-difference",first,second),h2);
-      w.divide("variance",numerator,w.multiply("variance-denominator",N,N));
+      const difference=w.subtract("variance-difference",first,second);
+      const g=gcd(d.h,n20(N))||1;
+      if(d.h===n20(N)) w.named("variance","read variance after cancelling equal factors",[difference],difference.value);
+      else {
+        const a=g===1 ? d.h : w.divide("reduce-width",d.h,g);
+        const b=g===1 ? N : w.divide("reduce-frequency-total",N,g);
+        const numerator=w.multiply("variance-scaled",difference,w.multiply("reduced-width-square",a,a));
+        w.divide("variance",numerator,w.multiply("variance-denominator",b,b));
+      }
       return {steps:w.steps,answer:d.h*d.h*(d.Su2/d.N-(d.Su/d.N)**2)};
     },
     // independent: the mid-points themselves: Σf(x − A)² directly, and the variance by the pairwise formula
@@ -3990,7 +4005,7 @@ export const B20: Def[] = [
         all=2;
         for(let j=2;j<=n;j++) all=w.multiply(`all-outcomes-${j}`,all,2);
       } else if(kind===6) all=w.multiply("all-outcomes",6,5);
-      else all=w.multiply("all-outcomes",6,6);
+      else { const faces=read20(w,"read-die-faces",6); all=w.multiply("all-outcomes",faces,faces); }
       const pointCount=(j:number) => {
         const count=Math.round(pmfAns([kind,n,j],true)*n20(all));
         w.named(`count-${j}`,"count favourable outcomes",[j],count);
@@ -4119,7 +4134,8 @@ export const B20: Def[] = [
     solve: (p) => {
       const [kind,u,c,d]=p, w=stepModel(kind<=1?CRV:RV);
       if(kind<=1) {
-        const density=w.add("density-index",u,1), first=w.add("first-index",u,2);
+        const order=read20(w,"read-density-order",u);
+        const density=w.add("density-index",order,1), first=w.add("first-index",order,2);
         const firstTop=w.multiply("first-moment-top",density,c);
         w.divide("integral",firstTop,first);
         if(kind===1) {
