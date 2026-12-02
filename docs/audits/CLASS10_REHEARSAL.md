@@ -141,4 +141,4 @@ The unfixed mistakes with the most questions asked.
 
 ## Run
 
-162 rehearsals on 2 processes in 713 s (per skill: 14 problems, seed 2026).
+162 rehearsals on 2 processes in 686 s (per skill: 14 problems, seed 2026).

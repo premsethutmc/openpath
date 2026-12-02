@@ -34,7 +34,9 @@ test("defaults unchanged: phase-4 held-out records reproduce exactly with the ph
   // operation-tags@1 (#383): the shared engine now tags 4 × (−20)-style steps by their operation, so recovery checks different
   // supports. Rows whose shared-engine outcome changed are re-baselined here (O2 typed-guesser: handed-over -> false-reassurance,
   // like O1 already was; the Class 10 audit's fresh-transfer gate, fix 4, is what addresses it). The phase-4 file is kept as recorded.
-  const over = readFileSync(new URL("../../../research/deep-recovery/results/phase4/rebaseline-step-check-383.jsonl", import.meta.url), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
+  // step-model@1 (#434): with every family's working true, recovery reaches supports it could not before (linear rules through
+  // alrule's true steps), so rows whose outcome changed are re-baselined again in a second file; the later file wins
+  const over = ["rebaseline-step-check-383.jsonl", "rebaseline-step-model-434.jsonl"].flatMap((f) => readFileSync(new URL(`../../../research/deep-recovery/results/phase4/${f}`, import.meta.url), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l))).reverse();
   const key = (r: { engine: string; orig: string; type: string; seed: number }) => `${r.engine}|${r.orig}|${r.type}|${r.seed}`;
   const pick = rows.filter((r) => r.seed === 4001 && ["typed-guesser", "strong-slips"].includes(r.type)).map((r) => over.find((o) => key(o) === key(r)) ?? r);
   assert.ok(pick.length >= 4);

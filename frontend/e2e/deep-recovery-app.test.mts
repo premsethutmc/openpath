@@ -189,12 +189,25 @@ try {
     await newPupil("multi", ORIG);
     const steps: Step[] = [];
     await open();
-    const end = await drive(LEARNERS.multi(), steps);
+    const L = LEARNERS.multi();
+    let end = await drive(L, steps);
+    // step-model@1: with every family's working true, five gaps can take more than one sitting (40 questions and lessons) to
+    // find and teach; a pause resumes in a later sitting on the same path, as the per-sitting case (7) checks in detail
+    let sittings = 1, offsetHours = 0;
+    for (; end === "pause" && clockFile && sittings < 4; sittings++) {
+      offsetHours += 3;
+      writeFileSync(clockFile, JSON.stringify({ [id]: offsetHours / 24 }));
+      await page.clock.setSystemTime(new Date(Date.now() + offsetHours * 3_600_000));
+      await page.goto(`http://127.0.0.1:${port}/year/?learner=${id}`);
+      await page.locator(`[data-deep-continue="${ORIG}"]`).click();
+      end = await drive(L, steps);
+    }
+    if (offsetHours && clockFile) { writeFileSync(clockFile, "{}"); await page.clock.setSystemTime(new Date()); }
     assert.equal(end, "solved_after_help", JSON.stringify(steps));
     const goal = goalChecks(steps);
     const lessons = await lessonsHaveIds();
     assert.ok(lessons.length >= 3, `several gaps taught: ${lessons}`);
-    results.multi = { end, steps: steps.length, lessons, goal, text: await endText() };
+    results.multi = { end, sittings, steps: steps.length, lessons, goal, text: await endText() };
   }
 
   // ---- 3. failed save: the API is unreachable for one answer
