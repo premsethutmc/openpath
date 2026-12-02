@@ -563,6 +563,8 @@ export const B06: Def[] = [
       return {
         steps: [
           st("safe", "find-pattern", PZ, [k, target], k + 1),
+          // derived@1: when the last counter loses, the counters that matter are all but that last one
+          ...(rule === 0 ? [] : [st("aim", "subtract", PZ, [n, 1], n - 1)]),
           st("take", "remainder", PZ, [rule === 0 ? n : n - 1, k + 1], t),
         ],
         answer: t,
@@ -587,8 +589,10 @@ export const B06: Def[] = [
     variants: () => [],
     stepWhy: (s) => (s.id === "safe"
         ? ["Whatever the other player takes, you can take enough to complete a fixed total for the pair of turns. So you can keep the counters at a safe number after each of your turns."]
-        : ["The remainder is what stops the counters being at a safe number, so taking exactly that many leaves the other player stuck."]),
-    explain: (s) => (s.id === "safe" ? `Whatever the other player takes, you can make the pair of turns add up to ${s.value}. So leave a number that is ${s.inputs[1] === 0 ? `a multiple of ${s.value}` : `1 more than a multiple of ${s.value}`}` : `${s.inputs[0]} ÷ ${s.inputs[1]} leaves remainder ${s.value}: take ${s.value}`),
+        : s.id === "aim"
+          ? ["The player who takes the last counter loses, so you want the other player left with exactly that one: set it aside and play for the rest."]
+          : ["The remainder is what stops the counters being at a safe number, so taking exactly that many leaves the other player stuck."]),
+    explain: (s) => (s.id === "safe" ? `Whatever the other player takes, you can make the pair of turns add up to ${s.value}. So leave a number that is ${s.inputs[1] === 0 ? `a multiple of ${s.value}` : `1 more than a multiple of ${s.value}`}` : s.id === "aim" ? `Set aside the last counter for the other player: ${s.inputs[0]} − 1 = ${s.value}` : `${s.inputs[0]} ÷ ${s.inputs[1]} leaves remainder ${s.value}: take ${s.value}`),
     domain: [[5, 30], [2, 5], [0, 1]],
     keep: ([n, k, rule]) => n >= k + 2 && (rule === 0 ? n % (k + 1) : (n - 1) % (k + 1)) !== 0,
     difficulty: ([n, , rule]) => (rule === 1 ? 3 : n <= 12 ? 1 : 2),
