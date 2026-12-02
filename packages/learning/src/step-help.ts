@@ -122,9 +122,10 @@ const plainCue = (c: string) => (/^[a-z-]+$/.test(c) && NEXT[c] ? NEXT[c] : c);
  * it is done with ("multiply 50 by 6", "take 300 away from 348"), never its result. The numbers are the step's own
  * inputs, and the wording is used only when the calculation it describes gives the step's own value, both numbers are
  * there in the step as it is shown, both are given (in the question, or worked out in an earlier step), and the result
- * is not one of them (5 × 1 would say its own answer).
+ * is not one of them (5 × 1 would say its own answer). Like cue-label@1, it never names the question's answer when the
+ * question does not show it (a running total that happens to equal the answer is still a step's own number).
  */
-function cueWith(op: string, inputs: unknown, value: unknown, shown: string, given: Set<number>): string | null {
+function cueWith(op: string, inputs: unknown, value: unknown, shown: string, given: Set<number>, answer?: number): string | null {
   // cue-money@1: an amount written as text ("35.75", "₹143.00") is the number it says
   const num = (v: unknown): unknown => (typeof v === "string" && /^₹?\s*\d[\d,]*(\.\d+)?$/.test(v.trim()) ? Number(v.replace(/[₹,\s]/g, "")) : v);
   value = num(value);
@@ -133,6 +134,7 @@ function cueWith(op: string, inputs: unknown, value: unknown, shown: string, giv
   // a number that is neither in the question nor the result of an earlier step is this step's own choice (the 50 in
   // "50 × 6" of a long division): naming it would do the thinking for the learner
   if (!xs.every((x) => given.has(x))) return null;
+  if (answer !== undefined && xs.some((x) => x === answer)) return null;
   if (xs.length < 2 || xs.length > 3 || !xs.every((x) => typeof x === "number" && Number.isFinite(x) && x >= 0 && Math.abs(x * 1000 - Math.round(x * 1000)) < 1e-6)) return null;
   const near = (a: number, b: number) => Math.abs(a - b) < 1e-9;
   const said = (x: number) => String(Math.round(x * 1000) / 1000);
@@ -253,7 +255,10 @@ export function stepsHelp(qid: string, method = 0): StepHelp[] | null {
     const given = new Set<number>([...inQuestion, ...p.steps.slice(0, i).flatMap((t) => { const v = (t as { value?: unknown }).value; return [...(typeof v === "number" ? [v] : []), ...numbersIn(explainStep(p, t))]; })]);
     const shownHere = explainStep(p, s), inputs = (s as { inputs?: unknown }).inputs, value = (s as { value?: unknown }).value;
     const young = STEP_SCENE_FAMILIES[p.family] ? youngStep(p.family, s as { op: string; inputs?: unknown; value?: unknown }, shownHere) : null;
-    const cue = young?.cue ?? plainCue(cueWith(s.op, inputs, value, shownHere, given) ?? cueOne(s.op, inputs, value, given) ?? cueLabel(shownHere, value, p.answer, given) ?? NEXT[s.op] ?? s.op);
+    // (as the robot judges it: an answer of three characters or more, with a digit, that the question does not show)
+    const flatAns = String(p.answer).replace(/,/g, "").trim(), ans = Number(flatAns.replace(/−/g, "-"));
+    const hidden = flatAns.length >= 3 && Number.isFinite(ans) && !inQuestion.includes(Math.abs(ans)) ? ans : undefined;
+    const cue = young?.cue ?? plainCue(cueWith(s.op, inputs, value, shownHere, given, hidden) ?? cueOne(s.op, inputs, value, given) ?? cueLabel(shownHere, value, p.answer, given) ?? NEXT[s.op] ?? s.op);
     const own: StepHelp = {
       next: `${i === 0 ? "First" : i === p.steps.length - 1 ? "Last" : "Next"}: ${cue}${young?.cue && /\?$/.test(cue) ? "" : "."}`,
       shown: explainStep(p, s),
