@@ -6,8 +6,9 @@ name: Regenerate and re-certify ([regen])
 #   node tools/regen.mjs --check --only coverage      COVERAGE.md again, as it reads the review counts (it rewrites
 #                                                     the file; a difference is expected, so its exit status is ignored)
 # Nothing changed: no commit. The pushed commit's message has no [regen], so it does not start this again.
-# A push made with the workflow token starts no other workflow, so CI is then started by workflow_dispatch on the branch
-# (its checks attach to the same commit). With a REGEN_PUSH_TOKEN secret (a token that may push), the push itself starts
+# A push made with the workflow token does not run CI by itself (its pull_request runs wait for a maintainer's approval,
+# "action_required"), so CI, My Learning Year and More browser tests are started by workflow_dispatch on the branch:
+# their checks attach to the same commit. With a REGEN_PUSH_TOKEN secret (a token that may push), the push itself starts
 # CI as any push does.
 on:
   push:
