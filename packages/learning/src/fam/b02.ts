@@ -5,6 +5,19 @@
  * Written by OpenPath; CC0.
  */
 import type { Bug, Def, Step, Visual } from "../family-kit";
+import { stepModel, type Operand, type StepModel } from "../step-model";
+const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
+const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
+  if(!rs.length)return 0;
+  return rs.reduce<Operand>((t,x,i)=>i===0?x:w.add(i===rs.length-1?id:`${id}-${i}`,t,x),0);
+};
+const readEarly=(w:StepModel,id:string,v:number):Operand=>{w.named(id,"read",[],v);return {id,value:v};};
+const showEarly=(s:Step):string=>{
+ const op=({add:"+",subtract:"−",multiply:"×",divide:"÷"} as Record<string,string>)[s.op];
+ if(s.op==="quotient"||s.op==="remainder")return `Divide ${s.inputs[0]} by ${s.inputs[1]}. The ${s.op==="quotient"?"whole-number quotient":"remainder"} is ${s.value}.`;
+ return op&&s.inputs.length===2?`Work out ${s.inputs[0]} ${op} ${s.inputs[1]} = ${s.value}.`:`The working gives ${s.value}.`;
+};
+
 
 const none = () => null;
 const SORT = "MATH.reasoning.sort-by-attribute";
@@ -1185,15 +1198,11 @@ export const B02: Def[] = [
       return p[0] > 3 || p[1] > 2 || p[2] > 2 || p[3] > 2 || p.slice(0, 4).some((n) => n < 0) || s < 3 || p[4] <= s || p[4] > 60 ? "Up to 9 coins of ₹10, ₹5, ₹2 and ₹1, not enough for a price up to ₹60." : null;
     },
     prompt: (p) => `Anu has the coins in the picture. A storybook costs ₹${p[4]}. Is that enough? How much more money does she need, in rupees?`,
-    solve: (p) => {
-      const s = sum(coinsOf(p));
-      return {
-        steps: [
-          { id: "total", op: "add", competency: ADD, inputs: coinsOf(p), value: s },
-          { id: "more", op: "subtract", competency: SUB, inputs: [p[4], s], value: p[4] - s },
-        ],
-        answer: p[4] - s,
-      };
+    solve: (p)=>{
+      const w=stepModel(ADD),coins=coinsOf(p);
+      const total=sumEarly(w,"total",coins);
+      const gap=w.op("more","subtract",[p[4],total],{competency:SUB});
+      return {steps:w.steps,answer:gap.value};
     },
     // independent: count the coins one by one, then count on a rupee at a time to the price
     validate: (p, v) => {
@@ -1216,10 +1225,8 @@ export const B02: Def[] = [
       ];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "total"
-        ? ["First we find how much money there already is by adding the coins."]
-        : ["The money still needed is the gap between the price and what we have, so we subtract."]),
-    explain: (s) => (s.id === "total" ? `Anu's coins: ${(s.inputs as number[]).map((c) => `₹${c}`).join(" + ")} = ₹${s.value}.` : `₹${s.inputs[0]} − ₹${s.inputs[1]} = ₹${s.value} more.`),
+    stepWhy: (s)=>["Count the money already held and take that amount away from the price."],
+    explain: (s)=>s.id==="more" ? `Take the money Anu has away from the price: ₹${s.inputs[0]} − ₹${s.inputs[1]} = ₹${s.value} more.` : `Add the coins: ₹${s.inputs[0]} + ₹${s.inputs[1]} = ₹${s.value}.`,
     figure: (p) => ({ type: "coins", items: coinsOf(p) }),
     domain: [[0, 3], [0, 2], [0, 2], [0, 2], [4, 60]],
     keep: (p) => p[4] - sum(coinsOf(p)) <= 20,
@@ -1288,15 +1295,12 @@ export const B02: Def[] = [
       return p[0] > 2 || p[1] > 1 || p[2] > 2 || p[3] > 2 || p[4] > 1 || p.some((x) => x < 0) || n < 2 || n > 5 ? "Two to five weights: 1 kg, 500 g, 200 g, 100 g and 50 g." : null;
     },
     prompt: () => "The balance in the picture is level: the bag of rice weighs the same as the weights on the other side. How much does the bag weigh, in grams? (1 kg = 1000 g)",
-    solve: (p) => {
-      const g = sum(p.map((n, i) => n * WEIGHTS[i]));
-      return {
-        steps: [
-          ...(p[0] ? [{ id: "kg", op: "convert", competency: MASS, inputs: [p[0]], value: p[0] * 1000 }] : []),
-          { id: "total", op: "add", competency: ADD, inputs: weightList(p), value: g },
-        ],
-        answer: g,
-      };
+    solve: (p)=>{
+      const w=stepModel(MASS);
+      const parts=p.flatMap((n,i)=>n===0?[]:[n===1?WEIGHTS[i]:w.multiply(i===0?"kg":`group-${i}`,n,WEIGHTS[i])]);
+      const total=sumEarly(w,"total",parts);
+      if(parts.length===1)w.named("total","read gram weight",[total],valEarly(total));
+      return {steps:w.steps,answer:valEarly(total)};
     },
     // independent: read each weight's label from the picture and add them one by one
     validate: (p, v) => {
@@ -1317,10 +1321,8 @@ export const B02: Def[] = [
       return [g + 100, g - 100, g + 50, g + 200].filter((x) => x > 0);
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "kg"
-        ? ["The answer is asked in grams, and 1 kg is 1000 g, so we change kilograms into grams first."]
-        : ["The balance is level, so the bag weighs the same as all the weights together. We add them in grams."]),
-    explain: (s) => (s.id === "kg" ? `${s.inputs[0]} kg = ${s.value} g.` : `${(s.inputs as string[]).join(" + ")} = ${s.value} g.`),
+    stepWhy: (s)=>["A kilogram is one thousand grams. Work in grams, then multiply each weight by its count and add."],
+    explain: (s)=>s.id==="total" && s.op==="read gram weight" ? `Read the total weight: ${s.value} grams.` : showEarly(s),
     figure: (p) => ({ type: "balance", left: "bag of rice", right: weightList(p).join(" + ") }),
     domain: [[0, 2], [0, 1], [0, 2], [0, 2], [0, 1]],
     difficulty: (p) => (p[0] === 0 && p[4] === 0 ? 1 : p[0] === 0 || p[4] === 0 ? 2 : 3),
@@ -2136,10 +2138,20 @@ const GAP02: Def[] = [
       if (k1 === 1 && k2 === 0 && q < 4) return `How many ${CQ[q]} does the ${CS[s1][0]} in the picture have?`;
       return `${name(p[0] + p[2] + p[4])} has ${csList(p)}. How many ${q === 4 ? CQ[4] : `${CQ[q]} do they have in all`}${q === 4 ? " are there" : ""}?`;
     },
-    solve: (p) => {
-      const [s1, , s2, k2, q] = p;
-      const ans = csAns(p);
-      return { steps: [st("each", "count for one solid", SHAPE, [CS[s1][0], CQ[q]], q === 4 ? (s1 <= 1 ? 1 : 0) : CS_FEC[s1][q]), ...(k2 ? [st("each2", "count for one solid", SHAPE, [CS[s2][0], CQ[q]], q === 4 ? (s2 <= 1 ? 1 : 0) : CS_FEC[s2][q])] : []), st("total", "add", ADD, [], ans)], answer: ans };
+    solve: (p)=>{
+      const [s1,k1,s2,k2,q]=p,w=stepModel(SHAPE);
+      const per=(s:number)=>q===4?(s<=1?1:0):CS_FEC[s][q];
+      const v1=per(s1);
+      w.named("each","count for one solid",[CS[s1][0],CQ[q]],v1);
+      const count1=k1===1?{id:"each",value:v1}:w.multiply("first-group",k1,{id:"each",value:v1});
+      let ans=valEarly(count1);
+      if(k2){
+        const v2=per(s2);
+        w.named("each2","count for one solid",[CS[s2][0],CQ[q]],v2);
+        const count2=k2===1?{id:"each2",value:v2}:w.multiply("second-group",k2,{id:"each2",value:v2});
+        ans=w.add("total",count1,count2).value;
+      }
+      return {steps:w.steps,answer:ans};
     },
     // independent: build each solid from its surfaces: a flat face meeting the curved surface makes an edge; a cone's
     // curved surface closes to a point (a corner); a box has 8 corners with 3 edges at each (12 edges) and faces F = E − V + 2
@@ -2168,10 +2180,8 @@ const GAP02: Def[] = [
       ].filter((b) => b.predict !== ans);
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "total"
-        ? ["The question asks about all the solids together, so we add what each one has."]
-        : ["Every solid of one kind has the same faces and edges, so we work it out for one of that kind."]),
-    explain: (s) => (s.id === "total" ? `In all: ${s.value}.` : `A ${s.inputs[0]}: ${s.value}.`),
+    stepWhy: (s)=>["Count the requested feature on one solid, multiply by how many solids are alike, then add the two group totals."],
+    explain: (s)=>s.id==="each"||s.id==="each2" ? `Count ${s.inputs[1]} for one ${s.inputs[0]}: ${s.value}.` : showEarly(s),
     domain: [[0, 2], [1, 3], [0, 4], [0, 3], [0, 4]],
     cap: 300,
     difficulty: ([, k1, , k2, q]) => (k1 === 1 && k2 === 0 ? (q <= 1 ? 1 : 2) : q === 4 ? 2 : 3),

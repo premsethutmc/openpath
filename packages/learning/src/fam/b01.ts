@@ -5,6 +5,19 @@
  * number lines, bars, a calendar). Written by OpenPath; CC0.
  */
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
+import { stepModel, type Operand, type StepModel } from "../step-model";
+const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
+const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
+  if(!rs.length)return 0;
+  return rs.reduce<Operand>((t,x,i)=>i===0?x:w.add(i===rs.length-1?id:`${id}-${i}`,t,x),0);
+};
+const readEarly=(w:StepModel,id:string,v:number):Operand=>{w.named(id,"read",[],v);return {id,value:v};};
+const showEarly=(s:Step):string=>{
+ const op=({add:"+",subtract:"−",multiply:"×",divide:"÷"} as Record<string,string>)[s.op];
+ if(s.op==="quotient"||s.op==="remainder")return `Divide ${s.inputs[0]} by ${s.inputs[1]}. The ${s.op==="quotient"?"whole-number quotient":"remainder"} is ${s.value}.`;
+ return op&&s.inputs.length===2?`Work out ${s.inputs[0]} ${op} ${s.inputs[1]} = ${s.value}.`:`The working gives ${s.value}.`;
+};
+
 
 // ---------------------------------------------------------------- competencies
 const PAT = "MATH.algebra.repeating-patterns";
@@ -2043,9 +2056,10 @@ export const B01: Def[] = [
     parse: none,
     reject: guard([[0, 3], [1, 20]], () => true, "A number up to 20 with 0 added or taken away, or all of it taken away."),
     prompt: ([kind, a]) => `${zeroExpr(kind, a)} = ?`,
-    solve: ([kind, a]) => {
-      const v = [a, a, a, 0][kind];
-      return { steps: [st("rule", kind === 3 ? "subtract" : "add or take away zero", ZERO, [zeroExpr(kind, a)], v)], answer: v };
+    solve: ([kind,a])=>{
+      const w=stepModel(ZERO);
+      const out=kind===0?w.add("rule",a,0):kind===1?w.add("rule",0,a):kind===2?w.subtract("rule",a,0):w.subtract("rule",a,a);
+      return {steps:w.steps,answer:out.value};
     },
     // independent: count on or count back, one at a time
     validate: ([kind, a], v) => {
@@ -2062,8 +2076,8 @@ export const B01: Def[] = [
         ? [bug("zero-makes-zero", "conceptual", ZERO, `It was thought that anything with 0 gives 0. ${kind === 2 ? "Taking away" : "Adding"} nothing leaves the number the same: ${a}.`, 0)]
         : [bug("nothing-taken", "conceptual", ZERO, `Taking away all ${a} leaves nothing: an empty group is 0.`, a)],
     variants: () => [],
-    stepWhy: () => ["Zero means nothing. Adding nothing or taking away nothing keeps the number the same, and taking away all of something leaves zero."],
-    explain: (s) => `${s.inputs[0]} = ${s.value}.`,
+    stepWhy: (s)=>["Adding or taking away zero leaves the number unchanged. Taking a number away from itself leaves zero."],
+    explain: showEarly,
     domain: [[0, 3], [1, 20]],
     difficulty: ([kind]) => (kind <= 2 ? 1 : 2),
     distractors: ([, a]) => [a + 1, a - 1, 1].filter((x) => x >= 0),
