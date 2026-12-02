@@ -208,6 +208,20 @@ function youngStep(family: string, s: { op: string; inputs?: unknown; value?: un
   if (nums.length === 2 && typeof v === "number" && (s.op === "subtract" || s.op === "take away") && Math.abs(nums[0] - nums[1] - v) < 1e-9) return { cue: `take ${m(nums[1])} away from ${m(nums[0])}`, ask: typed() };
   return null;
 }
+/**
+ * whole-division@1: a quotient or remainder step ("457 seconds hold 7 groups of 60", "57 ÷ 21 leaves remainder 15") is shown as a
+ * sentence, so it had no box: the learner now enters the whole number of times the divisor fits, or what is left. Only a true step
+ * of whole numbers (not signed: "how many 11s in −80" is not how it is said) and never the last step (the answer goes in the
+ * answer box). The box is right only for the step's own value (judge: the entry is checked against it).
+ */
+function wholeAsk(s: { op: string; inputs?: unknown; value?: unknown }, last: boolean): StepHelp["ask"] | null {
+  if (last || (s.op !== "quotient" && s.op !== "remainder") || !Array.isArray(s.inputs) || s.inputs.length !== 2) return null;
+  const [a, b] = s.inputs as unknown[], v = s.value;
+  if (![a, b, v].every((x) => typeof x === "number" && Number.isInteger(x)) || (a as number) < 0 || (b as number) <= 0) return null;
+  const q = Math.floor((a as number) / (b as number)), r = (a as number) - q * (b as number);
+  if (v !== (s.op === "quotient" ? q : r)) return null;
+  return s.op === "quotient" ? { lead: `How many whole ${b}s are in ${a}?`, value: String(v) } : { lead: `${a} ÷ ${b} leaves remainder`, value: String(v) };
+}
 /** The steps of a question as help, in order; null when it is not a generated question or has no steps. */
 /**
  * methods@1: the ways a question's help can be worked, by name, the taught method first. Where the taught method is
@@ -259,7 +273,7 @@ export function stepsHelp(qid: string, method = 0): StepHelp[] | null {
       shown: explainStep(p, s),
       needs: s.competency !== p.competency && cardFor(s.competency) ? s.competency : null,
       ...(cardFor(s.competency) ? { rule: s.competency } : {}),
-      ...(young?.ask ? { ask: young.ask } : {}),
+      ...(young?.ask ? { ask: young.ask } : wholeAsk(s, i === p.steps.length - 1) ? { ask: wholeAsk(s, false)! } : {}),
     };
     // deepen@1: the working inside the step, line by line, comes before the step itself (which then sums it up)
     if (worked.length) return i === 0 ? [own, ...worked.map((w) => ({ ...w, ...(own.rule ? { rule: own.rule } : {}) }))] : [own];

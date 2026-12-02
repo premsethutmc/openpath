@@ -6,6 +6,7 @@
  *                    negative number (or a difference below zero) is integer addition, a product of two numbers up to 12
  *                    is a multiplication fact, a larger one is multi-digit multiplication, a whole-number quotient of two
  *                    numbers up to 12 is a fact, a larger one is long division. (4 × (−20) in b² − 4ac is not a times-table fact.)
+ *                    A quotient or remainder step (61 ÷ 60 = 1 r 1) is tagged and keyed as that division (whole-division@1).
  *                    Only steps already tagged with one of these arithmetic skills are retagged.
  *   operation keys   Within a support skill, the exact thing a step needs: the fact 7 × 8 (from 56 ÷ 7 too), or "a product
  *                    with one negative factor", or "subtracting a negative number".
@@ -48,9 +49,31 @@ type Step = {
 const nums = (s: Pick<Step, "inputs" | "value">): [number, number, number] | null =>
   s.inputs.length === 2 && s.inputs.every((x) => typeof x === "number" && Number.isFinite(x)) && typeof s.value === "number" ? [s.inputs[0] as number, s.inputs[1] as number, s.value] : null;
 const RESULT: Record<string, (a: number, b: number) => number> = { multiply: (a, b) => a * b, divide: (a, b) => a / b, add: (a, b) => a + b, subtract: (a, b) => a - b };
+/**
+ * whole-division@1: a whole-number division with a remainder (step-model `quotient`, `remainder`: 61 ÷ 60 is 1 r 1, 3,260 paise
+ * are 32 rupees and 60 paise) is the same work as an exact division of those numbers: the same skill (a fact when the divisor and
+ * the quotient are at most 12, else long division; integer division when signed) and the same exact-operation key, so the exact
+ * division questions that check that key (MT:6x7 from 45 ÷ 7 = 6 r 3, LD:2 from 457 ÷ 60) can be asked about it. A remainder is
+ * the same division's work. Only whole numbers, a divisor above 0 and a true value; a quotient of 0 (5 ÷ 7: 0 r 5) and ÷ 1 are
+ * nothing to work out.
+ */
+const WHOLE: Record<string, (a: number, b: number) => number> = { quotient: (a, b) => Math.floor(a / b), remainder: (a, b) => ((a % b) + b) % b };
+/** the quotient of a true, non-trivial whole-number division step (null: not one) */
+function wholeQuotient(s: Pick<Step, "op" | "inputs" | "value">): number | null {
+  const n = nums(s), f = WHOLE[s.op];
+  if (!n || !f || !n.every(Number.isInteger) || n[1] <= 0 || f(n[0], n[1]) !== n[2]) return null;
+  const q = Math.floor(n[0] / n[1]);
+  return q === 0 || n[1] === 1 ? null : q;
+}
 
 /** operation-tags@1: the competency this arithmetic step exercises, from its operation and its numbers (null: not arithmetic). */
 export function arithmeticTag(s: Pick<Step, "op" | "inputs" | "value">): string | null {
+  if (WHOLE[s.op]) {
+    const q = wholeQuotient(s);
+    if (q === null) return null;
+    const [a, b] = s.inputs as number[];
+    return a < 0 ? IM : b <= 12 && q <= 12 ? MT : LDIV;
+  }
   const n = nums(s), f = RESULT[s.op];
   if (!n || !f || Math.abs(f(n[0], n[1]) - n[2]) > 1e-9) return null;
   const [a, b, v] = n;
@@ -74,7 +97,7 @@ function regroup(op: string, a: number, b: number): boolean {
 /** × 1, × 0, ÷ 1, 0 ÷ n, n ÷ n, + 0, − 0: nothing to work out, whatever the size of the other number (49 × 1 is not multi-digit work) */
 function identity(s: Pick<Step, "op" | "inputs">): boolean {
   const [a, b] = s.inputs as number[];
-  return s.op === "multiply" ? a === 0 || b === 0 || a === 1 || b === 1 : s.op === "divide" ? b === 1 || a === 0 || a === b : a === 0 || b === 0;
+  return s.op === "multiply" ? a === 0 || b === 0 || a === 1 || b === 1 : s.op === "divide" || WHOLE[s.op] ? b === 1 || a === 0 || a === b : a === 0 || b === 0;
 }
 /**
  * exact-ops@1: the arithmetic skill a step's operation exercises, wider than operation-tags@1. The sign rules and whole-number
@@ -130,10 +153,14 @@ export function opKey(s: Step): string | null {
   // 9 − 4 + 3, where left to right comes out right anyway) do not show it
   if (s.competency === OO && (s as { id?: string }).id === "first" && (s.op === "multiply" || s.op === "divide")) return "OO:before-left";
   const n = nums(s);
-  if (!n || !RESULT[s.op]) return null;
-  const [a, b, v] = n;
-  if (s.competency === MT && (s.op === "multiply" || s.op === "divide")) { const [x, y] = s.op === "multiply" ? [a, b] : [b, v]; return `MT:${Math.min(x, y)}x${Math.max(x, y)}`; }
-  if (s.competency === IM && (s.op === "multiply" || s.op === "divide")) return `IM:${s.op}:${(a < 0 ? 1 : 0) + (b < 0 ? 1 : 0)}`;
+  if (!n || !(RESULT[s.op] || WHOLE[s.op])) return null;
+  const [a, b] = n;
+  // whole-division@1: a quotient or remainder step is keyed as the division it works (45 ÷ 7 = 6 r 3 needs the fact 6 × 7)
+  const wq = WHOLE[s.op] ? wholeQuotient(s) : null;
+  if (WHOLE[s.op] && wq === null) return null;
+  const v = wq ?? n[2], op = wq === null ? s.op : "divide";
+  if (s.competency === MT && (op === "multiply" || op === "divide")) { const [x, y] = op === "multiply" ? [a, b] : [b, v]; return `MT:${Math.min(x, y)}x${Math.max(x, y)}`; }
+  if (s.competency === IM && (op === "multiply" || op === "divide")) return `IM:${op}:${(a < 0 ? 1 : 0) + (b < 0 ? 1 : 0)}`;
   // subtracting a negative is its own step (16 − (−80)); any other a − b is the same step as a + (−b), which is how integer-add's
   // own problems write it in their steps ("(−4) − 35" is (−4) + (−35))
   if (s.competency === IA && s.op === "subtract" && b < 0) return `IA:subtract:${a < 0 ? "-" : "+"}-`;
@@ -141,7 +168,7 @@ export function opKey(s: Step): string | null {
   // exact-ops@1: the shape of the calculation within the other arithmetic skills. Only for the operation the skill is about, on
   // numbers that are that kind of work (operationSkill), so a times-table fact inside a long-division problem has no key here.
   if (s.competency === MMUL || s.competency === LDIV || s.competency === MDAS || s.competency === DEC_OPS || s.competency === DEC_PROD || s.competency === FR_ADD || s.competency === FR_MUL) {
-    if (operationSkill(s) !== s.competency || identity(s)) return null;
+    if ((wq === null ? operationSkill(s) : arithmeticTag(s)) !== s.competency || identity(s)) return null;
     // by a one-digit number, or by a number of two digits or more: the two procedures a learner is taught
     if (s.competency === MMUL) return `MM:${Math.min(places(a), places(b)) === 1 ? 1 : 2}`;
     if (s.competency === LDIV) return `LD:${places(b) === 1 ? 1 : 2}`;
