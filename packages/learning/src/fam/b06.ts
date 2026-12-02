@@ -980,6 +980,7 @@ export const B06: Def[] = [
     },
     solve: ([kind,a,b])=>{
       const L=letterOf(a),w=stepModel(EXI),ans=rule(kind,a,b,L);
+      w.named("letter","read unknown letter",[L],L);
       w.named("rule","write algebraic rule",[L,a,...(kind===3?[b]:[])],ans);
       return {steps:w.steps,answer:ans};
     },
@@ -1020,7 +1021,7 @@ export const B06: Def[] = [
     },
     variants: () => [],
     stepWhy: (s)=>["Keep the letter for the unknown quantity and write the operation in algebraic form."],
-    explain: (s)=>`Write the rule using ${s.inputs[0]} for the unknown: ${s.value}.`,
+    explain: (s)=>s.id==="letter"?`Keep the unknown as ${s.value}.`:`Write the rule using ${s.inputs[0]} for the unknown: ${s.value}.`,
     domain: [[0, 3], [2, 12], [1, 9]],
     keep: ([kind, , b]) => kind === 3 || b === 1,
     difficulty: ([kind]) => (kind <= 1 ? 1 : kind === 2 ? 2 : 3),
@@ -1829,6 +1830,7 @@ export const B06: Def[] = [
     },
     solve: ([shape,ask,m])=>{
       const w=stepModel(RS),o=ROT[shape].o;
+      w.named("match","compare rotations",[],"Find the turns that make the shape match its starting position");
       const order=readEarly(w,"order",o);
       if(ask===0)return {steps:w.steps,answer:o};
       const base=w.divide(ask===2?"fraction":"angle",ask===2?1:360,order);
@@ -1862,7 +1864,7 @@ export const B06: Def[] = [
     },
     variants: () => [],
     stepWhy: (s)=>["Count the matching positions in a full turn. Divide the full turn by that order, then multiply by the requested number of turns if needed."],
-    explain: (s)=>s.id==="order"?`Count the positions that match in a full turn: ${s.value}.`:showEarly(s),
+    explain: (s)=>s.id==="match"?`${s.value}.`:s.id==="order"?`Count the positions that match in a full turn: ${s.value}.`:showEarly(s),
     domain: [[0, ROT.length - 1], [0, 3], [1, 11]],
     keep: ([shape, ask, m]) => (ask < 3 ? m === 1 : m >= 2 && m < ROT[shape].o),
     difficulty: ([shape, ask]) => (ask === 0 && ROT[shape].poly ? 1 : ask <= 1 ? 2 : 3),

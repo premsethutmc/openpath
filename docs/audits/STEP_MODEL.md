@@ -17,12 +17,12 @@ and claims no arithmetic.
 | | families | steps |
 | --- | --: | --: |
 | all families | 1119 | |
-| breaking the contract | 192 | |
+| breaking the contract | 173 | |
 | wrong | 0 | 0 |
-| opaque | 165 | 5811 |
-| arity | 35 | 1001 |
+| opaque | 149 | 5104 |
+| arity | 31 | 927 |
 
-## Migrated families (111), checked on up to 400 questions each
+## Migrated families (130), checked on up to 400 questions each
 
 | family | skill | questions | broken steps | answer ≠ last step |
 | --- | --- | --: | --: | --: |
@@ -137,8 +137,27 @@ and claims no arithmetic.
 | `aqshare` | number.shares-dividends | 400 | 0 | 0 |
 | `pint` | calculus.indefinite-integrals | 360 | 0 | 0 |
 | `subst` | calculus.integration-methods | 72 | 0 | 0 |
+| `aeconv` | measurement.unit-conversions | 400 | 0 | 0 |
+| `aeconvu` | measurement.unit-conversions | 400 | 0 | 0 |
+| `aedivm` | measurement.compute-with-measures | 400 | 0 | 0 |
+| `aemix` | measurement.compute-with-measures | 400 | 0 | 0 |
+| `aemulm` | measurement.compute-with-measures | 400 | 0 | 0 |
+| `aerat` | number.radicals | 400 | 0 | 0 |
+| `aerev` | algebra.pattern-rules | 126 | 0 | 0 |
+| `expand` | algebra.identities | 144 | 0 | 0 |
+| `affrule` | algebra.figurate-numbers | 189 | 0 | 0 |
+| `afletter` | algebra.expressions-intro | 132 | 0 | 0 |
+| `afpaint` | geometry.nets | 84 | 0 | 0 |
+| `afrot` | geometry.rotational-symmetry | 107 | 0 | 0 |
+| `agbod` | number.order-of-operations | 400 | 0 | 0 |
+| `agdec` | number.decimal-operations | 400 | 0 | 0 |
+| `agfta` | number.euclid-algorithm | 400 | 0 | 0 |
+| `agmeas` | number.decimal-operations | 400 | 0 | 0 |
+| `agpctd` | number.percent-intro | 149 | 0 | 0 |
+| `agptest` | number.primes | 393 | 0 | 0 |
+| `agspdc` | measurement.time-speed-intro | 400 | 0 | 0 |
 
-## Families still breaking the contract (192)
+## Families still breaking the contract (173)
 
 | family | skill | wrong | opaque | arity |
 | --- | --- | --: | --: | --: |
@@ -156,24 +175,6 @@ and claims no arithmetic.
 | `acstory9` | reasoning.operation-choice |  | 30 |  |
 | `actrain` | measurement.elapsed-time |  | 44 |  |
 | `adbarmk` | statistics.bar-charts |  | 30 |  |
-| `aeconv` | measurement.unit-conversions |  | 60 |  |
-| `aeconvu` | measurement.unit-conversions |  | 60 |  |
-| `aedivm` | measurement.compute-with-measures |  | 60 |  |
-| `aemix` | measurement.compute-with-measures |  | 60 |  |
-| `aemulm` | measurement.compute-with-measures |  | 60 |  |
-| `aerat` | number.radicals |  | 30 |  |
-| `aerev` | algebra.pattern-rules |  |  | 18 |
-| `affrule` | algebra.figurate-numbers |  | 30 |  |
-| `afletter` | algebra.expressions-intro |  | 30 |  |
-| `afpaint` | geometry.nets |  | 30 |  |
-| `afrot` | geometry.rotational-symmetry |  |  | 25 |
-| `agbod` | number.order-of-operations |  | 60 |  |
-| `agdec` | number.decimal-operations |  | 30 |  |
-| `agfta` | number.euclid-algorithm |  | 29 | 1 |
-| `agmeas` | number.decimal-operations |  | 30 |  |
-| `agpctd` | number.percent-intro |  |  | 30 |
-| `agptest` | number.primes |  | 18 |  |
-| `agspdc` | measurement.time-speed-intro |  | 60 |  |
 | `ahid` | algebra.identities |  | 23 |  |
 | `ahnth` | sequences.explicit-recursive-rules |  | 60 |  |
 | `ahparx` | geometry.parallel-angles |  | 15 |  |
@@ -333,4 +334,3 @@ and claims no arithmetic.
 | `avzero` | number.exponents |  | 5 |  |
 | `awcen` | geometry.triangle-concurrency |  | 30 |  |
 | `dist` | algebra.identities-intro |  | 30 |  |
-| `expand` | algebra.identities |  | 60 |  |

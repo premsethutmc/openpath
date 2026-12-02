@@ -994,13 +994,14 @@ export const B05: Def[] = [
     },
     solve: ([kind,op,A,B])=>{
       const f=UNITS[kind].f,[b1,s1]=mixed(kind,A),[b2,s2]=mixed(kind,B),w=stepModel(MIX);
+      const factor=readEarly(w,"unit-factor",f);
       let big:Operand,small:Operand;
       if(op===0){
         const sum=w.op("small","add",[s1,s2],{competency:ADDSUB});
-        small=w.subtract("regroup",sum,f);
+        small=w.subtract("regroup",sum,factor);
         big=w.add("big",w.add("larger-sum",b1,b2),1);
       }else{
-        const enriched=w.add("borrow",s1,f);
+        const enriched=w.add("borrow",s1,factor);
         small=w.op("small","subtract",[enriched,s2],{competency:ADDSUB});
         big=w.subtract("big",w.subtract("borrow-larger",b1,1),b2);
       }
@@ -1093,8 +1094,10 @@ export const B05: Def[] = [
     },
     solve: ([kind,A,n])=>{
       const f=UNITS[kind].f,[b,s]=mixed(kind,A),w=stepModel(MIX);
+      const factor=readEarly(w,"unit-factor",f);
       const sm=w.op("small","multiply",[s,n],{competency:MM});
-      const carry=w.quotient("regroup",sm,f),left=w.remainder("small-left",sm,f);
+      const left=w.remainder("small-left",sm,factor);
+      const carry=w.divide("regroup",w.subtract("units-to-carry",sm,left),factor);
       const big=w.add("big",w.multiply("larger-product",b,n),carry);
       const ans=tup(big.value,left.value);
       w.named("result","assemble mixed units",[big,left],ans);
@@ -3093,9 +3096,12 @@ const NUM_MORE: Def[] = [
         w.named("steps","count reverse-and-add turns",[],k);
         return {steps:w.steps,answer:k};
       }
-      const ans=kind===2?(x%2?5:6):x<=10?x+1:21-x;
-      w.named("pattern","identify pattern position",[x],ans);
-      return {steps:w.steps,answer:ans};
+      w.named("inspect","inspect pattern direction",[],kind===2?"See whether the row follows the odd or even rule":"Locate the position on the growing or shrinking part of the diagonal");
+      if(kind===2){const ans=x%2?5:6;w.named("pattern","identify pattern position",[x],ans);return {steps:w.steps,answer:ans};}
+      const position=readEarly(w,"read-position",x);
+      const anchor=x<=10?1:readEarly(w,"read-descending-anchor",21);
+      const out=x<=10?w.add("pattern",position,anchor):w.subtract("pattern",anchor,position);
+      return {steps:w.steps,answer:out.value};
     },
     // independent: build the sums digit by digit, step through the chart cell by cell
     validate: ([kind, x], v) => {
@@ -3784,9 +3790,10 @@ const MEAS_MORE: Def[] = [
     solve: ([kind,A,n])=>{
       const [b,s]=mixed(kind,A), f=UNITS[kind].f, w=stepModel(MIX);
       const D=n*(b*f+s), B=Math.floor(D/f),S=D%f;
+      const factor=readEarly(w,"unit-factor",f);
       const count=w.quotient("big",B,n);
       const left=w.remainder("left",B,n);
-      const converted=w.multiply("convert-left",left,f);
+      const converted=w.multiply("convert-left",left,factor);
       const total=w.add("regroup",converted,S);
       const small=w.op("small","divide",[total,n],{competency:"MATH.number.long-division"});
       const answer=tup(count.value,small.value);
