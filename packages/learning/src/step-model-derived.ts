@@ -36,15 +36,16 @@ const WORDS: Record<string, number> = {
   zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
   thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30,
   forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100, thousand: 1000, dozen: 12,
-  half: 0.5, double: 2, twice: 2, thrice: 3, triple: 3,
+  half: 0.5, double: 2, twice: 2, thrice: 3, triple: 3, quarterly: 4,
 };
 const NUM = /(\d{1,2}(?:,\d{2})+,\d{3}(?!\d)|\d+(?:,\d{3}(?!\d))*(?:\.\d+)?)(?:\s*\/\s*(\d+))?/g;
 const UNARY_BEFORE = /(?:^|[\s(=,:;[{<>+×*÷/^−-])$/;
 
 /** Every number a piece of text shows, by value: "3,260" is 3260, "1,00,000" 100000, "−4" is −4 (a minus that is a sign, not "x − 4"), "2.5",
- *  "3/4" is 3, 4 and 0.75, "2 1/4" also 2.25, a power "x²" 2; number words ("three", "a dozen"). */
+ *  "3/4" is 3, 4 and 0.75, "2 1/4" also 2.25, a power "x²" 2, a limit or index "∫₅", "⁴C₂"; number words ("three", "a dozen"). */
 export function numbersIn(text: string, out: Set<number> = new Set()): Set<number> {
-  const t = text.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => ` ${[...m].map((c) => (c === "⁻" ? "−" : String("⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)))).join("")} `).replace(/[−–]/g, "−").replace(/(\d) (?=\d{3}\b)/g, "$1,");
+  const t = text.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => ` ${[...m].map((c) => (c === "⁻" ? "−" : String("⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)))).join("")} `)
+    .replace(/[₋₀₁₂₃₄₅₆₇₈₉]+/g, (m) => ` ${[...m].map((c) => (c === "₋" ? "−" : String("₀₁₂₃₄₅₆₇₈₉".indexOf(c)))).join("")} `).replace(/[−–]/g, "−").replace(/(\d) (?=\d{3}\b)/g, "$1,");
   for (const m of t.matchAll(NUM)) {
     const raw = m[1].replace(/,/g, "");
     let a = Number(raw);
@@ -122,13 +123,14 @@ export function checkDerived(q: Pick<Problem, "prompt" | "options" | "picks" | "
  *  family only when it passes. Codex's families (step-model-codex.ts) are not listed here. */
 export const DERIVED_FAMILIES: readonly string[] = [
   "angmean", "atvar", "atrvvar", "avfmed", "avmiss", "faddu", "avfas", "aefword", "pct", "avpctof", "anpct",
-  "akbarpct", "hcf", "aeeuc", "agediv", "aecol4", "avdiv", "anweek", "alsys", "alsysw", "alform", "aoconj", "pow",
-  "asdist3", "atmag", "aeperar", "afapr", "abdiag", "abdisp", "abside", "absolid", "accal", "addur", "adm2h",
-  "adwtcap", "aecons", "aedec", "aehund", "aepair", "afmissd", "afnim", "afriver", "agmix", "ahrhy", "ahtile",
-  "aifmul", "aipack", "aipi", "ajdisc", "ajpl", "akscid", "alldiv", "alrule", "altria", "amplaces", "amterm",
-  "anheight", "aogeoc", "aohm", "aoinex", "apsumk", "archain", "areccentric", "asangl", "asbayes", "ascpow",
-  "aspairang", "asparl3", "asparld", "asperpd", "asplaned", "asplang", "atarc", "atarea", "atcv", "avmarked",
-  "avpmiss", "aqgst", "aqshare", "pint", "subst",
+  "akbarpct", "hcf", "aeeuc", "agediv", "adcol3", "adcolx", "aecol4", "avdiv", "anweek", "alsys", "alsysw", "alform",
+  "aoconj", "pow", "asdist3", "atmag", "aeperar", "afapr", "abdiag", "abdisp", "abside", "absolid", "accal", "ad1000",
+  "addur", "adm2h", "adwtcap", "aecons", "aedec", "aehund", "aepair", "afmissd", "afnim", "afriver", "agmix", "ahrhy",
+  "ahtile", "aifmul", "aipack", "aipi", "ajb10", "ajcip", "ajdisc", "ajpl", "ajsi", "ajudig", "akcrypt", "akdivd",
+  "akscid", "alldiv", "alrule", "altria", "amplaces", "amterm", "ancong", "anheight", "anncr", "ansecpt", "antable",
+  "aoarr", "aogeoc", "aohm", "aoinex", "aoncr", "apbin", "apexlog", "apsumk", "aqking", "archain", "areccentric",
+  "arerror", "arlinapp", "arlinapp2", "asangl", "asbayes", "ascpow", "aspairang", "asparl3", "asparld", "asperpd",
+  "asplaned", "asplang", "atarc", "atarea", "atcv", "avmarked", "avpmiss", "aqgst", "aqrd", "aqshare", "pint", "subst",
 ];
 
 export interface DerivedCheck { id: string; checked: number; underived: number; nary: number; first: string | null; error?: string }
