@@ -1044,17 +1044,17 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | anbag: Probability of a colour drawn from a bag | `MATH.probability.classical` | 400 | 0 | 36/174/190 | `84d2abea` |
 | ancardn: Probability with numbered cards | `MATH.probability.classical` | 400 | 0 | 44/334/22 | `249755b6` |
 | andice: Probability with two dice | `MATH.probability.classical` | 98 | 0 | 17/70/11 | `cebf993a` |
-| antree: Two counters drawn one after the other | `MATH.probability.tree-diagrams` | 400 | 0 | 53/143/204 | `ca9d0ef8` |
+| antree: Two counters drawn one after the other | `MATH.probability.tree-diagrams` | 400 | 0 | 53/143/204 | `58fbf3a0` |
 | ancomp: Complementary and exhaustive events | `MATH.probability.complements` | 300 | 0 | 30/197/73 | `9e38df40` |
 | anunion: The addition rule P(A or B) | `MATH.probability.complements` | 300 | 0 | 19/142/139 | `08643907` |
 | anvalid: Which number cannot be a probability | `MATH.probability.complements` | 200 | 0 | 61/69/70 | `72360263` |
 | angarr: The largest product from four digits | `MATH.reasoning.mathematical-argument` | 126 | 0 | 15/34/77 | `79e5e6ed` |
 | anpts: Deciding the shape of three points from their distances | `MATH.reasoning.mathematical-argument` | 300 | 0 | 0/225/75 | `289a1805` |
 | anpow0: Can aⁿ end in 0? Reasoning with prime factors | `MATH.reasoning.mathematical-argument` | 149 | 0 | 15/119/15 | `135a9522` |
-| anpair: Modelling with a pair of linear equations | `MATH.reasoning.model-selection` | 400 | 0 | 139/129/132 | `5faa1788` |
+| anpair: Modelling with a pair of linear equations | `MATH.reasoning.model-selection` | 400 | 0 | 139/129/132 | `4d1e6f11` |
 | anquad: Modelling with a quadratic and rejecting the impossible root | `MATH.reasoning.model-selection` | 300 | 0 | 103/92/105 | `97af0633` |
 | anfreq: Counting a class of a grouped frequency table from raw data | `MATH.statistics.grouped-data` | 300 | 0 | 60/64/176 | `f512d3b4` |
-| anumean: Mean of an ungrouped frequency distribution | `MATH.statistics.grouped-data` | 300 | 0 | 12/197/91 | `299cada2` |
+| anumean: Mean of an ungrouped frequency distribution | `MATH.statistics.grouped-data` | 300 | 0 | 12/197/91 | `bc37eecb` |
 | anstack: Absolute numbers versus proportions in bar charts | `MATH.statistics.stacked-bar-charts` | 300 | 0 | 85/213/2 | `b3e9f89a` |
 | anpct: The percentage of a part in a 100% stacked bar | `MATH.statistics.stacked-bar-charts` | 300 | 0 | 70/156/74 | `551606ca` |
 | anwmean: The combined mean of two groups | `MATH.statistics.weighted-mean` | 300 | 0 | 112/72/116 | `d4581f86` |
@@ -1063,15 +1063,15 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | angmedian: Median of grouped data | `MATH.statistics.grouped-mean` | 300 | 0 | 51/138/111 | `7bbea214` |
 | angmode: Mode of grouped data | `MATH.statistics.grouped-mean` | 300 | 0 | 100/114/86 | `b8caa2e3` |
 | anheight: Heights and distances with one right triangle | `MATH.trigonometry.heights-distances` | 180 | 0 | 60/40/80 | `da028b54` |
-| antwo: Heights and distances with two observation points | `MATH.trigonometry.heights-distances` | 234 | 0 | 39/39/156 | `0dcbb115` |
+| antwo: Heights and distances with two observation points | `MATH.trigonometry.heights-distances` | 234 | 0 | 39/39/156 | `1e793bab` |
 | ansecpt: Using sec²θ − tan²θ = 1 when sec θ + tan θ is known | `MATH.trigonometry.identities` | 216 | 0 | 54/108/54 | `21f1fe52` |
-| anidsimp: Simplifying with the trigonometric identities | `MATH.trigonometry.identities` | 96 | 0 | 30/48/18 | `3b5aba72` |
-| anstd: Evaluating expressions with standard angles | `MATH.trigonometry.ratios` | 400 | 0 | 85/158/157 | `09e85f91` |
-| anratio: Finding the other trigonometric ratios from one | `MATH.trigonometry.ratios` | 400 | 0 | 24/232/144 | `fe4a0391` |
+| anidsimp: Simplifying with the trigonometric identities | `MATH.trigonometry.identities` | 96 | 0 | 30/48/18 | `cb379759` |
+| anstd: Evaluating expressions with standard angles | `MATH.trigonometry.ratios` | 400 | 0 | 85/158/157 | `0c3cac54` |
+| anratio: Finding the other trigonometric ratios from one | `MATH.trigonometry.ratios` | 400 | 0 | 24/232/144 | `e34c4363` |
 | ancompa: Complementary angles: sin(…) = cos(…) | `MATH.trigonometry.ratios` | 300 | 0 | 1/168/131 | `7bba1542` |
 | anavgav: When the average of two means is not the mean of everyone | `MATH.statistics.weighted-mean` | 300 | 0 | 146/67/87 | `538c6b57` |
 | angstep: The assumed-mean and step-deviation methods for a grouped mean | `MATH.statistics.grouped-mean` | 300 | 0 | 74/150/76 | `b05b5e7e` |
-| anfmed: The median of a frequency table | `MATH.statistics.grouped-mean` | 300 | 0 | 142/139/19 | `ad9a042b` |
+| anfmed: The median of a frequency table | `MATH.statistics.grouped-mean` | 300 | 0 | 142/139/19 | `d51a4747` |
 | anempir: The mode of a frequency table and the empirical relation | `MATH.statistics.grouped-mean` | 400 | 0 | 100/100/200 | `a1bb9d53` |
 | ansure: Sure, impossible or neither | `MATH.probability.complements` | 118 | 0 | 15/59/44 | `7ce08bc0` |
 | anaxiom: Which assignment of probabilities is valid | `MATH.probability.classical` | 300 | 0 | 0/111/189 | `d90e9c20` |

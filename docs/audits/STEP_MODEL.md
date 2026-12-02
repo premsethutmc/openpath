@@ -17,12 +17,12 @@ and claims no arithmetic.
 | | families | steps |
 | --- | --: | --: |
 | all families | 1119 | |
-| breaking the contract | 192 | |
+| breaking the contract | 182 | |
 | wrong | 0 | 0 |
-| opaque | 165 | 5811 |
-| arity | 35 | 1001 |
+| opaque | 156 | 5492 |
+| arity | 34 | 971 |
 
-## Migrated families (111), checked on up to 400 questions each
+## Migrated families (121), checked on up to 400 questions each
 
 | family | skill | questions | broken steps | answer ≠ last step |
 | --- | --- | --: | --: | --: |
@@ -137,8 +137,18 @@ and claims no arithmetic.
 | `aqshare` | number.shares-dividends | 400 | 0 | 0 |
 | `pint` | calculus.indefinite-integrals | 360 | 0 | 0 |
 | `subst` | calculus.integration-methods | 72 | 0 | 0 |
+| `anfmed` | statistics.grouped-mean | 300 | 0 | 0 |
+| `angstep` | statistics.grouped-mean | 300 | 0 | 0 |
+| `anidsimp` | trigonometry.identities | 96 | 0 | 0 |
+| `anpair` | reasoning.model-selection | 400 | 0 | 0 |
+| `anratio` | trigonometry.ratios | 400 | 0 | 0 |
+| `anstack` | statistics.stacked-bar-charts | 300 | 0 | 0 |
+| `anstd` | trigonometry.ratios | 400 | 0 | 0 |
+| `antree` | probability.tree-diagrams | 400 | 0 | 0 |
+| `antwo` | trigonometry.heights-distances | 234 | 0 | 0 |
+| `anumean` | statistics.grouped-data | 300 | 0 | 0 |
 
-## Families still breaking the contract (192)
+## Families still breaking the contract (182)
 
 | family | skill | wrong | opaque | arity |
 | --- | --- | --: | --: | --: |
@@ -226,16 +236,6 @@ and claims no arithmetic.
 | `amsph` | measurement.cones-spheres |  | 14 |  |
 | `amtang` | geometry.circle-tangents |  | 17 |  |
 | `amtlen` | geometry.circle-tangents |  | 17 |  |
-| `anfmed` | statistics.grouped-mean |  | 30 |  |
-| `angstep` | statistics.grouped-mean |  | 60 |  |
-| `anidsimp` | trigonometry.identities |  | 19 |  |
-| `anpair` | reasoning.model-selection |  | 30 |  |
-| `anratio` | trigonometry.ratios |  | 30 |  |
-| `anstack` | statistics.stacked-bar-charts |  | 30 |  |
-| `anstd` | trigonometry.ratios |  | 30 |  |
-| `antree` | probability.tree-diagrams |  |  | 30 |
-| `antwo` | trigonometry.heights-distances |  | 30 |  |
-| `anumean` | statistics.grouped-data |  | 60 |  |
 | `aoabseq` | algebra.absolute-value |  | 30 |  |
 | `aoagp` | sequences.agp-hp |  | 30 |  |
 | `aobinexp` | algebra.binomial |  | 30 |  |

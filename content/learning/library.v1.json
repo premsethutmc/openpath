@@ -2909,8 +2909,9 @@
      ],
      "math": [
       "Simplify 3 tan θ ÷ sec θ. Which of these is it equal to?",
-      "Using the identities, tan θ ÷ sec θ = sin θ",
-      "Multiply by 3: 3 sin θ"
+      "Divide by sec θ by multiplying by cos θ: the expression becomes (sin θ/cos θ) · cos θ",
+      "Simplify the equivalent expression: (sin θ/cos θ) · cos θ = sin θ",
+      "Multiply by the original factor: 3 × (sin θ) = 3 sin θ"
      ]
     }
    ],
@@ -55632,9 +55633,10 @@
      ],
      "math": [
       "A bag has 2 red and 6 blue counters. Two counters are taken out one after the other, putting the first one back before the second is taken. What is the probability that both counters are red? Give a fraction.",
-      "First draw: P(red) = 2/8",
-      "Second draw, after a red: P(red) = 2/8",
-      "Multiply along each path of the tree and add the paths that give the event"
+      "Count all the counters: 2 + 6 = 8",
+      "Find the chance of red on the first draw: 2 ÷ 8 = 0.25",
+      "Find the chance of a second red after red: 2 ÷ 8 = 0.25",
+      "Find the chance of red then red: 0.25 × 0.25 = 1/16"
      ],
      "tip": "The two probabilities along the path were added; 'this and then that' multiplies along the branches.",
      "role": "concept",
@@ -55660,9 +55662,13 @@
        ],
        "math": [
         "A bag has 2 red and 6 blue counters. Two counters are taken out one after the other, putting the first one back before the second is taken. What is the probability that at least one counter is red? Give a fraction.",
-        "First draw: P(red) = 2/8",
-        "Second draw, after a red: P(red) = 2/8",
-        "Multiply along each path of the tree and add the paths that give the event"
+        "Count all the counters: 2 + 6 = 8",
+        "Find the chance of red on the first draw: 2 ÷ 8 = 0.25",
+        "Find the chance of a second red after red: 2 ÷ 8 = 0.25",
+        "Find the chance of blue on the first draw: 6 ÷ 8 = 0.75",
+        "Find the chance of blue after blue: 6 ÷ 8 = 0.75",
+        "Find the chance of blue then blue: 0.75 × 0.75 = 9/16",
+        "Take the chance of no red away from one: 1 − 9/16 = 7/16"
        ],
        "role": "worked-example",
        "instance": "gen:antree:2,6,1,3"
@@ -55685,9 +55691,15 @@
        ],
        "math": [
         "A bag has 1 red and 3 blue counters. Two counters are taken out one after the other, putting the first one back before the second is taken. What is the probability that one counter is red and the other is blue? Give a fraction.",
-        "First draw: P(red) = 1/4",
-        "Second draw, after a red: P(red) = 1/4",
-        "Multiply along each path of the tree and add the paths that give the event"
+        "Count all the counters: 1 + 3 = 4",
+        "Find the chance of red on the first draw: 1 ÷ 4 = 0.25",
+        "Find the chance of a second red after red: 1 ÷ 4 = 0.25",
+        "Find the chance of blue after red: 3 ÷ 4 = 0.75",
+        "Find the chance of red then blue: 0.25 × 0.75 = 3/16",
+        "Find the chance of blue on the first draw: 3 ÷ 4 = 0.75",
+        "Find the chance of red after blue: 1 ÷ 4 = 0.25",
+        "Find the chance of blue then red: 0.75 × 0.25 = 3/16",
+        "Add both orders for different colours: 3/16 + 3/16 = 3/8"
        ],
        "role": "strategy",
        "instance": "gen:antree:1,3,1,2"
@@ -56234,10 +56246,20 @@
      ],
      "math": [
       "For a school play, 3 children's tickets and 2 adult tickets cost ₹163, and 1 child's ticket and 4 adult tickets cost ₹241. Let a child's ticket cost ₹x and an adult's ticket ₹y. Write two equations, solve them, and give the answer as (x, y).",
-      "The conditions: 3x + 2y = 163 and 1x + 4y = 241",
-      "Make the x terms equal and subtract: −10y = −560",
-      "y = −560 ÷ −10 = 56",
-      "Put y = 56 into the first equation: 3x = 163 − 2 × 56, so x = 17"
+      "Translate the two conditions: 3x + 2y = 163 and 1x + 4y = 241",
+      "Make the x coefficients equal: 3 × 1 = 3",
+      "Scale the first y coefficient: 1 × 2 = 2",
+      "Scale the first right side: 1 × 163 = 163",
+      "Scale the second y coefficient: 3 × 4 = 12",
+      "Scale the second right side: 3 × 241 = 723",
+      "Subtract the y coefficients: 2 − 12 = −10",
+      "Subtract the right sides: 163 − 723 = −560",
+      "Subtract the scaled equations to remove x: −10y = −560",
+      "Divide to find y: −560 ÷ (−10) = 56",
+      "Substitute y into the first equation: 2 × 56 = 112",
+      "Take away the known part: 163 − 112 = 51",
+      "Divide to find x: 51 ÷ 3 = 17",
+      "Write x first and y second: (17, 56)"
      ],
      "tip": "The two values were written the wrong way round; the question asks for (x, y): the child's ticket first.",
      "role": "concept",
@@ -56276,10 +56298,20 @@
        ],
        "math": [
         "For a school play, 1 child's ticket and 2 adult tickets cost ₹47, and 3 children's tickets and 1 adult ticket cost ₹91. Let a child's ticket cost ₹x and an adult's ticket ₹y. Write two equations, solve them, and give the answer as (x, y).",
-        "The conditions: 1x + 2y = 47 and 3x + 1y = 91",
-        "Make the x terms equal and subtract: 5y = 50",
-        "y = 50 ÷ 5 = 10",
-        "Put y = 10 into the first equation: 1x = 47 − 2 × 10, so x = 27"
+        "Translate the two conditions: 1x + 2y = 47 and 3x + 1y = 91",
+        "Make the x coefficients equal: 1 × 3 = 3",
+        "Scale the first y coefficient: 3 × 2 = 6",
+        "Scale the first right side: 3 × 47 = 141",
+        "Scale the second y coefficient: 1 × 1 = 1",
+        "Scale the second right side: 1 × 91 = 91",
+        "Subtract the y coefficients: 6 − 1 = 5",
+        "Subtract the right sides: 141 − 91 = 50",
+        "Subtract the scaled equations to remove x: 5y = 50",
+        "Divide to find y: 50 ÷ 5 = 10",
+        "Substitute y into the first equation: 2 × 10 = 20",
+        "Take away the known part: 47 − 20 = 27",
+        "Divide to find x: 27 ÷ 1 = 27",
+        "Write x first and y second: (27, 10)"
        ],
        "role": "worked-example",
        "instance": "gen:anpair:27,10,1"
@@ -56302,10 +56334,20 @@
        ],
        "math": [
         "For a school play, 3 children's tickets and 2 adult tickets cost ₹143, and 1 child's ticket and 4 adult tickets cost ₹141. Let a child's ticket cost ₹x and an adult's ticket ₹y. Write two equations, solve them, and give the answer as (x, y).",
-        "The conditions: 3x + 2y = 143 and 1x + 4y = 141",
-        "Make the x terms equal and subtract: −10y = −280",
-        "y = −280 ÷ −10 = 28",
-        "Put y = 28 into the first equation: 3x = 143 − 2 × 28, so x = 29"
+        "Translate the two conditions: 3x + 2y = 143 and 1x + 4y = 141",
+        "Make the x coefficients equal: 3 × 1 = 3",
+        "Scale the first y coefficient: 1 × 2 = 2",
+        "Scale the first right side: 1 × 143 = 143",
+        "Scale the second y coefficient: 3 × 4 = 12",
+        "Scale the second right side: 3 × 141 = 423",
+        "Subtract the y coefficients: 2 − 12 = −10",
+        "Subtract the right sides: 143 − 423 = −280",
+        "Subtract the scaled equations to remove x: −10y = −280",
+        "Divide to find y: −280 ÷ (−10) = 28",
+        "Substitute y into the first equation: 2 × 28 = 56",
+        "Take away the known part: 143 − 56 = 87",
+        "Divide to find x: 87 ÷ 3 = 29",
+        "Write x first and y second: (29, 28)"
        ],
        "role": "strategy",
        "instance": "gen:anpair:29,28,2"
@@ -56346,7 +56388,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Solve linear equations. If a step is slow, practise that skill first.",
+        "Each step builds on another skill: Use multiplication facts; Multiply multi-digit numbers; Solve linear equations; Divide multi-digit numbers. If a step is slow, practise that skill first.",
         "Then the method is: Name the unknowns, write one equation per fact, eliminate one unknown (multiply so its coefficients match, then subtract), solve, substitute back, and check both facts."
        ]
       }
@@ -56457,9 +56499,21 @@
      ],
      "math": [
       "Find the mean of the frequency distribution in the table (x is the value, f its frequency).",
-      "Multiply each value by its frequency and add: Σfx = 1214",
-      "Number of observations: Σf = 50",
-      "Mean = 1214 ÷ 50 = 24.28"
+      "Read the x row: the observed values are 17, 21, 25, 29, 33",
+      "Value times its frequency: 17 × 11 = 187",
+      "Value times its frequency: 21 × 11 = 231",
+      "Value times its frequency: 25 × 10 = 250",
+      "Value times its frequency: 29 × 12 = 348",
+      "Value times its frequency: 33 × 6 = 198",
+      "Add to the total of the observations: 187 + 231 = 418",
+      "Add to the total of the observations: 418 + 250 = 668",
+      "Add to the total of the observations: 668 + 348 = 1016",
+      "Add to the total of the observations: 1016 + 198 = 1214",
+      "Add to the number of observations: 11 + 11 = 22",
+      "Add to the number of observations: 22 + 10 = 32",
+      "Add to the number of observations: 32 + 12 = 44",
+      "Add to the number of observations: 44 + 6 = 50",
+      "Divide the total by the number of observations: 1214 ÷ 50 = 24.28"
      ],
      "role": "worked-example",
      "instance": "gen:anumean:17,4,1"
@@ -57178,15 +57232,18 @@
      ],
      "math": [
       "The table shows the values x and their frequencies f. Find the median of the data.",
-      "N = Σf = 24",
+      "Read the x row: the observed values are 22, 23, 24, 25, 26",
       "Running total: 5 + 3 = 8",
       "Running total: 8 + 8 = 16",
       "Running total: 16 + 2 = 18",
       "Running total: 18 + 6 = 24",
       "Middle position: 24 ÷ 2 = 12",
       "The next position: 12 + 1 = 13",
-      "The cumulative frequencies are 5, 8, 16, 18, 24; the median is the 12th and 13th observation",
-      "So the median is 24"
+      "Locate the middle position: 12 and 13 in the cumulative totals 5, 8, 16, 18, 24",
+      "Read the value at position 12: it lies above 8 and at or below 16, so this observation is 24",
+      "Read the value at position 13: it lies above 8 and at or below 16, so this observation is 24",
+      "Add the two middle values: 24 + 24 = 48",
+      "Divide by two to find the median: 48 ÷ 2 = 24"
      ]
     },
     {
@@ -57466,10 +57523,12 @@
      ],
      "math": [
       "From a point on level ground, the angle of elevation of the top of a tower is 30°. After walking 6 m straight towards the tower, the angle of elevation becomes 60°. Find the distance from the second point to the foot of the tower in metres. Give the exact value with a rational denominator (rationalise the denominator if a surd is left in it).",
-      "h = x tan 60°, with tan = √3",
-      "h = (x + 6) tan 30°, with tan = √3/3",
-      "Equate the two expressions for h and solve: x = 3",
-      "h = 3 × √3 = 3√3"
+      "Write the height from this point: h = x tan 60°, with tan = √3",
+      "Write the height from this point: h = (x + 6) tan 30°, with tan = √3/3",
+      "Gather the x terms: the coefficient is (√3) − (√3/3) = 2√3/3",
+      "Expand the far-point equation: the part without x is 6 × (√3/3) = 2√3",
+      "Cancel the common factor √3/3, leaving 2x = 6; divide by two to find x = 3",
+      "State the near distance in metres: 3"
      ],
      "widget": {
       "type": "triangle",
@@ -57655,9 +57714,9 @@
      ],
      "math": [
       "Find the exact value of sin 45° sin 30°.",
-      "sin 45° = √2/2",
-      "sin 30° = 1/2",
-      "Combine the values: √2/4"
+      "Recall the standard angle value: sin 45° = √2/2",
+      "Recall the standard angle value: sin 30° = 1/2",
+      "Write the exact result: (√2/2) × (1/2) = √2/4"
      ],
      "widget": {
       "type": "table",
@@ -57708,9 +57767,12 @@
      ],
      "math": [
       "If cos θ = 4/9, where θ is an acute angle, find cot θ. Give the exact value.",
-      "cos θ = 4/9: take those two sides of a right triangle",
-      "By Pythagoras the third side is √65",
-      "cot θ = 4√65/65"
+      "Read the given sides: cos θ = 4/9",
+      "Square the first given side: 4 × 4 = 16",
+      "Square the second given side: 9 × 9 = 81",
+      "Find the square of the missing side: 81 − 16 = 65",
+      "Take the positive square root: √65 = √65",
+      "Form the requested ratio: cot θ is 4 divided by √65, which simplifies to 4√65/65"
      ]
     },
     {
@@ -57791,9 +57853,12 @@
        ],
        "math": [
         "Find the exact value of sin²45° + sin²30°.",
-        "sin 45° = √2/2",
-        "sin 30° = 1/2",
-        "Combine the values: 3/4"
+        "Recall the standard angle value: sin 45° = √2/2",
+        "Recall the standard angle value: sin 30° = 1/2",
+        "Square this value: (√2/2)² = 1/2",
+        "Square this value: (1/2)² = 1/4",
+        "Combine the two rational values: 0.5 + 0.25 = 0.75",
+        "Write the exact result: (1/2) + (1/4) = 3/4"
        ],
        "widget": {
         "type": "table",
@@ -57853,9 +57918,9 @@
        ],
        "math": [
         "Find the exact value of tan 45° − sin 60°.",
-        "tan 45° = 1",
-        "sin 60° = √3/2",
-        "Combine the values: (2 − √3)/2"
+        "Recall the standard angle value: tan 45° = 1",
+        "Recall the standard angle value: sin 60° = √3/2",
+        "Write the exact result: (1) − (√3/2) = (2 − √3)/2"
        ],
        "role": "strategy",
        "instance": "gen:anstd:2,2,0,3,1"
@@ -57878,9 +57943,12 @@
        ],
        "math": [
         "Find the exact value of tan²45° + sin²60°.",
-        "tan 45° = 1",
-        "sin 60° = √3/2",
-        "Combine the values: 7/4"
+        "Recall the standard angle value: tan 45° = 1",
+        "Recall the standard angle value: sin 60° = √3/2",
+        "Square this value: (1)² = 1",
+        "Square this value: (√3/2)² = 3/4",
+        "Combine the two rational values: 1 + 0.75 = 1.75",
+        "Write the exact result: (1) + (3/4) = 7/4"
        ],
        "role": "strategy",
        "instance": "gen:anstd:2,2,0,3,3"
