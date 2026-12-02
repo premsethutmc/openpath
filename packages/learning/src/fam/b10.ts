@@ -797,7 +797,9 @@ export const B10: Def[] = [
       return {
         steps: [
           { id: "cycle", op: "pattern", competency: EXP, inputs: [d], value: cyc.join(", ") },
-          { id: "position", op: "divide", competency: "MATH.number.division-remainders", inputs: [n, cyc.length], value: pos },
+          // step-model@1: the remainder of n ÷ the cycle length; a remainder of 0 is the last place of the cycle (a named step)
+          { id: "position", op: "remainder", competency: "MATH.number.division-remainders", inputs: [n, cyc.length], value: r },
+          ...(r === 0 ? [{ id: "place", op: "end of cycle", competency: EXP, inputs: [r, cyc.length], value: pos }] : []),
           { id: "digit", op: "read", competency: EXP, inputs: [pos], value: cyc[pos - 1] },
         ],
         answer: cyc[pos - 1],
@@ -825,10 +827,10 @@ export const B10: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "cycle": ["The last digit of a product depends only on the last digits, so the last digits of powers repeat in a cycle."], "position": ["The cycle repeats every few powers, so the remainder tells where in the cycle this power falls. A remainder of 0 means the end of the cycle."], "digit": ["Powers at the same place in the cycle end in the same digit."] };
+      const w: Record<string, string[]> = { "cycle": ["The last digit of a product depends only on the last digits, so the last digits of powers repeat in a cycle."], "position": ["The cycle repeats every few powers, so the remainder tells where in the cycle this power falls. A remainder of 0 means the end of the cycle."], "place": ["A remainder of 0 means the power finishes a whole cycle, so it is at the last place of the cycle."], "digit": ["Powers at the same place in the cycle end in the same digit."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "cycle" ? `Units digits of the powers of ${s.inputs[0]} repeat: ${s.value}, …` : s.id === "position" ? `${s.inputs[0]} ÷ ${s.inputs[1]} leaves the place ${s.value} in the cycle` : `The digit in place ${s.inputs[0]} is ${s.value}`),
+    explain: (s) => (s.id === "cycle" ? `Units digits of the powers of ${s.inputs[0]} repeat: ${s.value}, …` : s.id === "position" ? `${s.inputs[0]} ÷ ${s.inputs[1]} leaves remainder ${s.value}${Number(s.value) ? `: place ${s.value} in the cycle` : ""}` : s.id === "place" ? `A remainder of 0 means the last place of the cycle: place ${s.value}` : `The digit in place ${s.inputs[0]} is ${s.value}`),
     domain: [[2, 39], [10, 60]],
     cap: 350,
     difficulty: ([a]) => ([4, 9].includes(a % 10) ? 1 : a < 10 ? 2 : 3),
@@ -1038,8 +1040,10 @@ export const B10: Def[] = [
       const amt = (cp * p) / 100;
       const sp = s ? cp - amt : cp + amt;
       return m
-        ? { steps: [{ id: "percent", op: "subtract", competency: PL, inputs: [100, s ? -p : p], value: 100 + (s ? -p : p) }, { id: "back", op: "divide", competency: PCT, inputs: [sp, 100 + (s ? -p : p)], value: cp }], answer: cp }
-        : { steps: [{ id: "amount", op: "multiply", competency: PCT, inputs: [cp, p], value: amt }, { id: "price", op: s ? "subtract" : "add", competency: PL, inputs: [cp, amt], value: sp }], answer: sp };
+        // step-model@1: the selling price as a percent of the cost (100 ± p), then cost = selling price × 100 ÷ that percent
+        ? { steps: [{ id: "percent", op: s ? "subtract" : "add", competency: PL, inputs: [100, p], value: 100 + (s ? -p : p) }, { id: "scale", op: "multiply", competency: PCT, inputs: [sp, 100], value: sp * 100 }, { id: "back", op: "divide", competency: PCT, inputs: [sp * 100, 100 + (s ? -p : p)], value: cp }], answer: cp }
+        // p% of the cost: cost × p, then ÷ 100
+        : { steps: [{ id: "part", op: "multiply", competency: PCT, inputs: [cp, p], value: cp * p }, { id: "amount", op: "divide", competency: PCT, inputs: [cp * p, 100], value: amt }, { id: "price", op: s ? "subtract" : "add", competency: PL, inputs: [cp, amt], value: sp }], answer: sp };
     },
     // independent: substitute back: (SP − CP) × 100 must be ± p × CP
     validate: ([c, p, s, m], v) => {
@@ -1066,10 +1070,10 @@ export const B10: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "amount": ["A percentage profit or loss is worked out on the cost price, so we take that percentage of the cost."], "price|add": ["A profit means the selling price is more than the cost, so we add."], "price|subtract": ["A loss means the selling price is less than the cost, so we take away."], "percent": ["The cost price is 100%, so with a profit or loss the selling price is that many percent of the cost."], "back": ["The selling price is a known percentage of the cost, so we find 1% and then 100%."] };
+      const w: Record<string, string[]> = { "amount": ["A percentage profit or loss is worked out on the cost price, so we take that percentage of the cost."], "price|add": ["A profit means the selling price is more than the cost, so we add."], "price|subtract": ["A loss means the selling price is less than the cost, so we take away."], "percent": ["The cost price is 100%, so with a profit or loss the selling price is that many percent of the cost."], "back": ["The selling price is a known percentage of the cost, so we find 1% and then 100%."], "scale": ["The selling price is a known percentage of the cost; multiplying by 100 and then dividing by that percentage gives 100% of the cost."], "part": ["A percentage is a number of hundredths, so p% of an amount is the amount × p, then ÷ 100."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "amount" ? `${s.inputs[1]}% of ₹${s.inputs[0]} = ₹${s.value}` : s.id === "price" ? `₹${s.inputs[0]} ${s.op === "add" ? "+" : "−"} ₹${s.inputs[1]} = ₹${s.value}` : s.id === "percent" ? `The selling price is ${s.value}% of the cost price` : `Cost price = ₹${s.inputs[0]} × 100 ÷ ${s.inputs[1]} = ₹${s.value}`),
+    explain: (s) => (s.id === "part" ? `For ${s.inputs[1]}% of ₹${s.inputs[0]}, first multiply: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "amount" ? `Then divide by 100: ${s.inputs[0]} ÷ 100 = ₹${s.value}` : s.id === "price" ? `₹${s.inputs[0]} ${s.op === "add" ? "+" : "−"} ₹${s.inputs[1]} = ₹${s.value}` : s.id === "percent" ? `The selling price is 100 ${s.op === "add" ? "+" : "−"} ${s.inputs[1]} = ${s.value}% of the cost price` : s.id === "scale" ? `Multiply the selling price by 100: ${s.inputs[0]} × 100 = ${s.value}` : `Cost price = ${s.inputs[0]} ÷ ${s.inputs[1]} = ₹${s.value}`),
     domain: [[5, 50], [5, 40], [0, 1], [0, 1]],
     keep: ([, p]) => p % 5 === 0,
     cap: 400,
@@ -1122,7 +1126,8 @@ export const B10: Def[] = [
       const P = 500 * k;
       const I = (P * r * t) / 100;
       const year = (P * r) / 100;
-      const steps: Step[] = [{ id: "year", op: "multiply", competency: PCT, inputs: [P, r], value: year }];
+      // step-model@1: one year's interest is r% of P: P × r, then ÷ 100
+      const steps: Step[] = [{ id: "pr", op: "multiply", competency: PCT, inputs: [P, r], value: P * r }, { id: "year", op: "divide", competency: PCT, inputs: [P * r, 100], value: year }];
       if (m === 0) return { steps: [...steps, { id: "years", op: "multiply", competency: PL, inputs: [year, t], value: I }], answer: I };
       if (m === 1) return { steps: [...steps, { id: "years", op: "multiply", competency: PL, inputs: [year, t], value: I }, { id: "amount", op: "add", competency: PL, inputs: [P, I], value: P + I }], answer: P + I };
       if (m === 2) return { steps: [{ id: "rate", op: "divide", competency: PL, inputs: [I * 100, P * t], value: r }], answer: r };
@@ -1180,10 +1185,10 @@ export const B10: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "year": ["Simple interest is the same every year: the rate percent of the principal."], "years": ["The same interest is added each year, so we multiply by the number of years."], "amount": ["The amount is what you get back: the principal plus the interest."], "rate": ["Simple interest = principal × rate × time ÷ 100, so the rate is the interest × 100 divided by principal × time."], "time": ["The interest is the same each year, so dividing the total by one year's interest counts the years."], "principal": ["Simple interest = principal × rate × time ÷ 100, so the principal is the interest × 100 divided by rate × time."] };
+      const w: Record<string, string[]> = { "pr": ["A rate of r percent means r rupees for every 100, so we multiply by the rate and then divide by 100."], "year": ["Simple interest is the same every year: the rate percent of the principal."], "years": ["The same interest is added each year, so we multiply by the number of years."], "amount": ["The amount is what you get back: the principal plus the interest."], "rate": ["Simple interest = principal × rate × time ÷ 100, so the rate is the interest × 100 divided by principal × time."], "time": ["The interest is the same each year, so dividing the total by one year's interest counts the years."], "principal": ["Simple interest = principal × rate × time ÷ 100, so the principal is the interest × 100 divided by rate × time."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "year" ? `One year's interest: ${s.inputs[1]}% of ₹${s.inputs[0]} = ₹${s.value}` : s.id === "years" ? `For ${s.inputs[1]} ${s.inputs[1] === 1 ? "year" : "years"}: ₹${s.inputs[0]} × ${s.inputs[1]} = ₹${s.value}` : s.id === "amount" ? `Amount = ₹${s.inputs[0]} + ₹${s.inputs[1]} = ₹${s.value}` : s.id === "rate" ? `R = ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}%` : s.id === "principal" ? `P = ${s.inputs[0]} ÷ ${s.inputs[1]} = ₹${s.value}` : `T = ₹${s.inputs[0]} ÷ ₹${s.inputs[1]} = ${s.value} ${s.value === 1 ? "year" : "years"}`),
+    explain: (s) => (s.id === "pr" ? `For ${s.inputs[1]}% of ₹${s.inputs[0]}, first multiply: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "year" ? `One year's interest: ${s.inputs[0]} ÷ 100 = ₹${s.value}` : s.id === "years" ? `For ${s.inputs[1]} ${s.inputs[1] === 1 ? "year" : "years"}: ₹${s.inputs[0]} × ${s.inputs[1]} = ₹${s.value}` : s.id === "amount" ? `Amount = ₹${s.inputs[0]} + ₹${s.inputs[1]} = ₹${s.value}` : s.id === "rate" ? `R = ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}%` : s.id === "principal" ? `P = ${s.inputs[0]} ÷ ${s.inputs[1]} = ₹${s.value}` : `T = ₹${s.inputs[0]} ÷ ₹${s.inputs[1]} = ${s.value} ${s.value === 1 ? "year" : "years"}`),
     domain: [[1, 40], [2, 15], [1, 6], [0, 4]],
     cap: 500,
     difficulty: ([, , , m]) => (m === 0 ? 1 : m === 1 ? 2 : 3),
@@ -1232,7 +1237,8 @@ export const B10: Def[] = [
       const P = 50 * k;
       const pc = m ? GST[d - 1] : 5 * d;
       const amt = (P * pc) / 100;
-      return { steps: [{ id: "amount", op: "multiply", competency: PCT, inputs: [P, pc], value: amt }, { id: "price", op: m ? "add" : "subtract", competency: PL, inputs: [P, amt], value: m ? P + amt : P - amt }], answer: m ? P + amt : P - amt };
+      // step-model@1: pc% of the price is P × pc, then ÷ 100
+      return { steps: [{ id: "part", op: "multiply", competency: PCT, inputs: [P, pc], value: P * pc }, { id: "amount", op: "divide", competency: PCT, inputs: [P * pc, 100], value: amt }, { id: "price", op: m ? "add" : "subtract", competency: PL, inputs: [P, amt], value: m ? P + amt : P - amt }], answer: m ? P + amt : P - amt };
     },
     // independent: build the change 1% at a time (1% of the price, added up pc times)
     validate: ([k, d, m], v) => {
@@ -1255,10 +1261,10 @@ export const B10: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "amount": ["A percentage change is worked out on the original price, so we take that percentage of it."], "price|subtract": ["A discount makes the price lower, so we take it away."], "price|add": ["An increase makes the price higher, so we add it."] };
+      const w: Record<string, string[]> = { "part": ["A percentage is a number of hundredths, so p% of a price is the price × p, then ÷ 100."], "amount": ["A percentage change is worked out on the original price, so we take that percentage of it."], "price|subtract": ["A discount makes the price lower, so we take it away."], "price|add": ["An increase makes the price higher, so we add it."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "amount" ? `${s.inputs[1]}% of ₹${s.inputs[0]} = ₹${s.value}` : `₹${s.inputs[0]} ${s.op === "add" ? "+" : "−"} ₹${s.inputs[1]} = ₹${s.value}`),
+    explain: (s) => (s.id === "part" ? `For ${s.inputs[1]}% of ₹${s.inputs[0]}, first multiply: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "amount" ? `Then divide by 100: ${s.inputs[0]} ÷ 100 = ₹${s.value}` : `₹${s.inputs[0]} ${s.op === "add" ? "+" : "−"} ₹${s.inputs[1]} = ₹${s.value}`),
     domain: [[2, 60], [1, 10], [0, 1]],
     // GST slabs since September 2025: 5% and 18% (the 12% and 28% slabs are gone)
     keep: ([, d, m]) => !m || GST[d - 1] === 5 || GST[d - 1] === 18,
@@ -1736,9 +1742,11 @@ export const B10: Def[] = [
     solve: ([b, n]) => {
       const ds = n.toString(b).split("").map(Number);
       return {
+        // step-model@1: each place value is the one before × the base; each digit × its place value; the parts added
         steps: [
-          ...ds.map((d, i): Step => ({ id: `place${i}`, op: "multiply", competency: BASE, inputs: [d, b, ds.length - 1 - i], value: d * b ** (ds.length - 1 - i) })),
-          { id: "sum", op: "sum", competency: BASE, inputs: ds.map((d, i) => d * b ** (ds.length - 1 - i)), value: n },
+          ...ds.slice(2).map((_, j): Step => ({ id: `pow${j + 2}`, op: "multiply", competency: BASE, inputs: [b ** (j + 1), b], value: b ** (j + 2) })),
+          ...ds.map((d, i): Step => ({ id: `place${i}`, op: "multiply", competency: BASE, inputs: [d, b ** (ds.length - 1 - i)], value: d * b ** (ds.length - 1 - i) })),
+          { id: "sum", op: "add", competency: BASE, inputs: ds.map((d, i) => d * b ** (ds.length - 1 - i)), value: n },
         ],
         answer: n,
       };
@@ -1764,10 +1772,10 @@ export const B10: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "place#": ["In binary each place is worth a power of 2, so each digit is multiplied by the value of its place."], "sum": ["A number is the sum of its digits' place values."] };
+      const w: Record<string, string[]> = { "place#": ["In binary each place is worth a power of 2, so each digit is multiplied by the value of its place."], "pow#": ["Each place is worth the base times the place to its right, so we multiply by the base to get the next place value."], "sum": ["A number is the sum of its digits' place values."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "sum" ? `Add the place values: ${s.inputs.join(" + ")} = ${s.value}` : `${s.inputs[0]} × ${s.inputs[1]}${sup(Number(s.inputs[2]))} = ${s.value}`),
+    explain: (s) => (s.id === "sum" ? `Add the place values: ${s.inputs.join(" + ")} = ${s.value}` : s.id.startsWith("pow") ? `Place value ${s.inputs[1]}${sup(Number(s.id.slice(3)))}: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : `The digit ${s.inputs[0]} in the ${s.inputs[1]}s place is worth ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`),
     domain: [[2, 9], [4, 400]],
     cap: 400,
     difficulty: ([b, n]) => (b === 2 && n < 32 ? 1 : n.toString(b).length <= 3 ? 2 : 3),
@@ -2880,22 +2888,35 @@ export const B10: Def[] = [
     solve: ([k, i, n, m]) => {
       const P = 1000 * k;
       const A = cipAmount(P, i, n);
+      // step-model@1: each period the balance becomes (100 + i)% of itself, a growth factor of (100 + i) ÷ 100; the balance is
+      // multiplied by it once for each period (the last is the amount); simple interest is P × i, ÷ 100, × n
+      const c12 = (x: number) => Number(x.toPrecision(12));
+      const f = c12((100 + i) / 100);
+      const grow: Step[] = [{ id: "rate", op: "add", competency: CI, inputs: [100, i], value: 100 + i }, { id: "factor", op: "divide", competency: CI, inputs: [100 + i, 100], value: f }];
+      for (let t = 1, bal = P; t <= n; t++) {
+        const next = t === n ? A : c12(cipAmount(P, i, t));
+        grow.push({ id: t === n ? "amount" : `bal${t}`, op: "multiply", competency: EXP, inputs: [bal, f], value: next });
+        bal = next;
+      }
       if (m < 2)
         return {
           steps: [
             { id: "period", op: "divide", competency: CI, inputs: [m === 0 ? 2 * i : 4 * i, m === 0 ? 2 : 4], value: i },
-            { id: "amount", op: "multiply", competency: EXP, inputs: [P, i, n], value: A },
-            { id: "interest", op: "subtract", competency: CI, inputs: [A, P], value: A - P },
+            ...grow,
+            { id: "interest", op: "subtract", competency: CI, inputs: [A, P], value: c12(A - P) },
           ],
           answer: A - P,
         };
       const si = (P * i * n) / 100;
       return {
         steps: [
-          { id: "amount", op: "multiply", competency: EXP, inputs: [P, i, n], value: A },
-          { id: "ci", op: "subtract", competency: CI, inputs: [A, P], value: A - P },
-          { id: "si", op: "multiply", competency: PL, inputs: [P, i, n], value: si },
-          { id: "diff", op: "subtract", competency: CI, inputs: [A - P, si], value: A - P - si },
+          ...grow,
+          { id: "ci", op: "subtract", competency: CI, inputs: [A, P], value: c12(A - P) },
+          { id: "si-pr", op: "multiply", competency: PL, inputs: [P, i], value: P * i },
+          { id: "si-year", op: "divide", competency: PL, inputs: [P * i, 100], value: (P * i) / 100 },
+          { id: "si", op: "multiply", competency: PL, inputs: [(P * i) / 100, n], value: si },
+          // the money is exact in paise: values are cleaned of floating-point noise (1593.8999999999996 is 1593.9)
+          { id: "diff", op: "subtract", competency: CI, inputs: [c12(A - P), si], value: c12(A - P - si) },
         ],
         answer: A - P - si,
       };
@@ -2934,10 +2955,10 @@ export const B10: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "period": ["When interest is added more than once a year, each period gets its share of the yearly rate."], "amount": ["Each period's interest is added before the next, so the principal is multiplied by the same factor every period."], "interest": ["The interest is the amount at the end with the principal taken away."], "ci": ["The interest is the amount at the end with the principal taken away."], "si": ["Simple interest is worked out only on the principal, every time."], "diff": ["Compound interest earns interest on interest too, so it is more than simple interest; we find by how much."] };
+      const w: Record<string, string[]> = { "period": ["When interest is added more than once a year, each period gets its share of the yearly rate."], "amount": ["Each period's interest is added before the next, so the principal is multiplied by the same factor every period."], "interest": ["The interest is the amount at the end with the principal taken away."], "ci": ["The interest is the amount at the end with the principal taken away."], "si": ["Simple interest is worked out only on the principal, so it is the same every year: one year's interest times the years."], "si-pr": ["Simple interest is worked out only on the principal: i% of it is P × i, then ÷ 100."], "si-year": ["Dividing by 100 finishes taking the percentage: this is one year's simple interest."], "rate": ["Each period the balance keeps all of itself (100%) and gains the rate on top."], "factor": ["A percentage is a number of hundredths, so that percentage as a decimal is the number each period multiplies the balance by."], "bal#": ["Each period's interest is added before the next, so the balance is multiplied by the same factor every period."], "diff": ["Compound interest earns interest on interest too, so it is more than simple interest; we find by how much."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "period" ? `Rate for each period: ${s.inputs[0]}% ÷ ${s.inputs[1]} = ${s.value}%` : s.id === "amount" ? `Amount = ₹${s.inputs[0]} × (1 + ${s.inputs[1]}/100)^${s.inputs[2]} = ₹${fmtMoney(Number(s.value))}` : s.id === "si" ? `Simple interest = ₹${s.inputs[0]} × ${s.inputs[1]} × ${s.inputs[2]} ÷ 100 = ₹${fmtMoney(Number(s.value))}` : s.id === "diff" ? `Difference = ₹${fmtMoney(Number(s.inputs[0]))} − ₹${fmtMoney(Number(s.inputs[1]))} = ₹${fmtMoney(Number(s.value))}` : `Interest = ₹${fmtMoney(Number(s.inputs[0]))} − ₹${s.inputs[1]} = ₹${fmtMoney(Number(s.value))}`),
+    explain: (s) => (s.id === "period" ? `Rate for each period: ${s.inputs[0]}% ÷ ${s.inputs[1]} = ${s.value}%` : s.id === "rate" ? `Each period the balance becomes ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}% of itself` : s.id === "factor" ? `Growth factor for one period: ${s.inputs[0]} ÷ 100 = ${s.value}` : s.id.startsWith("bal") ? `After period ${s.id.slice(3)}: ₹${fmtMoney(Number(s.inputs[0]))} × ${s.inputs[1]} = ₹${fmtMoney(Number(s.value))}` : s.id === "amount" ? `Amount at the end: ₹${fmtMoney(Number(s.inputs[0]))} × ${s.inputs[1]} = ₹${fmtMoney(Number(s.value))}` : s.id === "si-pr" ? `Simple interest: first ₹${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "si-year" ? `One year's simple interest: ${s.inputs[0]} ÷ 100 = ₹${fmtMoney(Number(s.value))}` : s.id === "si" ? `Simple interest for ${s.inputs[1]} years: ₹${fmtMoney(Number(s.inputs[0]))} × ${s.inputs[1]} = ₹${fmtMoney(Number(s.value))}` : s.id === "diff" ? `Difference = ₹${fmtMoney(Number(s.inputs[0]))} − ₹${fmtMoney(Number(s.inputs[1]))} = ₹${fmtMoney(Number(s.value))}` : `Interest = ₹${fmtMoney(Number(s.inputs[0]))} − ₹${s.inputs[1]} = ₹${fmtMoney(Number(s.value))}`),
     domain: [[1, 100], [1, 20], [2, 4], [0, 2]],
     keep: cipOk,
     cap: 400,

@@ -17,12 +17,12 @@ and claims no arithmetic.
 | | families | steps |
 | --- | --: | --: |
 | all families | 1119 | |
-| breaking the contract | 262 | |
-| wrong | 80 | 2184 |
-| opaque | 168 | 5859 |
-| arity | 40 | 1091 |
+| breaking the contract | 192 | |
+| wrong | 0 | 0 |
+| opaque | 165 | 5811 |
+| arity | 35 | 1001 |
 
-## Migrated families (41), checked on up to 400 questions each
+## Migrated families (111), checked on up to 400 questions each
 
 | family | skill | questions | broken steps | answer ≠ last step |
 | --- | --- | --: | --: | --: |
@@ -57,101 +57,91 @@ and claims no arithmetic.
 | `atmag` | vectors.algebra | 300 | 0 | 0 |
 | `aeperar` | measurement.area-squares | 400 | 0 | 0 |
 | `afapr` | measurement.area-perimeter-relation | 300 | 0 | 0 |
-| `anfmed` | statistics.grouped-mean | 300 | 0 | 0 |
-| `angstep` | statistics.grouped-mean | 300 | 0 | 0 |
-| `anidsimp` | trigonometry.identities | 96 | 0 | 0 |
-| `anpair` | reasoning.model-selection | 400 | 0 | 0 |
-| `anratio` | trigonometry.ratios | 400 | 0 | 0 |
-| `anstack` | statistics.stacked-bar-charts | 300 | 0 | 0 |
-| `anstd` | trigonometry.ratios | 400 | 0 | 0 |
-| `antree` | probability.tree-diagrams | 400 | 0 | 0 |
-| `antwo` | trigonometry.heights-distances | 234 | 0 | 0 |
-| `anumean` | statistics.grouped-data | 300 | 0 | 0 |
+| `abdiag` | geometry.shape-properties | 300 | 0 | 0 |
+| `abdisp` | measurement.volume-cubes | 300 | 0 | 0 |
+| `abside` | geometry.shape-properties | 284 | 0 | 0 |
+| `absolid` | geometry.shape-properties | 93 | 0 | 0 |
+| `accal` | measurement.elapsed-time | 400 | 0 | 0 |
+| `acp2r` | measurement.money-decimals | 300 | 0 | 0 |
+| `ad1000` | number.thousands | 300 | 0 | 0 |
+| `addur` | measurement.time-unit-conversion | 298 | 0 | 0 |
+| `adm2h` | measurement.time-unit-conversion | 96 | 0 | 0 |
+| `adwtcap` | reasoning.estimate-check | 159 | 0 | 0 |
+| `aecons` | algebra.pattern-rules | 240 | 0 | 0 |
+| `aedec` | number.decimal-tenths | 400 | 0 | 0 |
+| `aehund` | algebra.pattern-rules | 400 | 0 | 0 |
+| `aepair` | number.even-odd | 92 | 0 | 0 |
+| `afmissd` | reasoning.puzzle-strategy | 400 | 0 | 0 |
+| `afnim` | reasoning.puzzle-strategy | 154 | 0 | 0 |
+| `afriver` | reasoning.puzzle-strategy | 150 | 0 | 0 |
+| `agmix` | number.mixed-fractions | 279 | 0 | 0 |
+| `ahrec` | sequences.explicit-recursive-rules | 262 | 0 | 0 |
+| `ahrhy` | sequences.virahanka-numbers | 192 | 0 | 0 |
+| `ahtile` | geometry.tessellations | 119 | 0 | 0 |
+| `aifmul` | number.fraction-product | 400 | 0 | 0 |
+| `aipack` | measurement.cube-volume | 300 | 0 | 0 |
+| `aipi` | measurement.circle-area | 300 | 0 | 0 |
+| `ajb10` | number.number-bases | 400 | 0 | 0 |
+| `ajcip` | number.compound-interest | 400 | 0 | 0 |
+| `ajdisc` | number.profit-loss | 400 | 0 | 0 |
+| `ajpl` | number.profit-loss | 400 | 0 | 0 |
+| `ajsi` | number.profit-loss | 400 | 0 | 0 |
+| `ajudig` | number.exponents | 350 | 0 | 0 |
+| `akcrypt` | reasoning.digit-puzzles | 400 | 0 | 0 |
+| `akdivd` | reasoning.divisibility | 400 | 0 | 0 |
+| `akodd` | reasoning.conjecture-testing | 300 | 0 | 0 |
+| `akscid` | number.scientific-notation | 400 | 0 | 0 |
+| `alldiv` | algebra.polynomials | 400 | 0 | 0 |
+| `alrule` | algebra.linear-two-variables | 300 | 0 | 0 |
+| `altria` | coordinate.polygon-area | 400 | 0 | 0 |
+| `amplaces` | number.real-numbers | 300 | 0 | 0 |
+| `amterm` | number.real-numbers | 300 | 0 | 0 |
+| `ancong` | number.modular-arithmetic | 300 | 0 | 0 |
+| `anheight` | trigonometry.heights-distances | 180 | 0 | 0 |
+| `anncr` | probability.classical | 400 | 0 | 0 |
+| `ansecpt` | trigonometry.identities | 216 | 0 | 0 |
+| `antable` | trigonometry.ratios | 400 | 0 | 0 |
+| `aoarr` | algebra.permutations | 91 | 0 | 0 |
+| `aogeoc` | algebra.permutations | 137 | 0 | 0 |
+| `aohm` | sequences.agp-hp | 300 | 0 | 0 |
+| `aoinex` | algebra.sets | 300 | 0 | 0 |
+| `aoncr` | algebra.permutations | 153 | 0 | 0 |
+| `apbin` | sequences.infinite-series-expansions | 132 | 0 | 0 |
+| `apexlog` | sequences.infinite-series-expansions | 120 | 0 | 0 |
+| `apsumk` | sequences.series-summation | 400 | 0 | 0 |
+| `aqking` | calculus.definite-integral-properties | 300 | 0 | 0 |
+| `archain` | calculus.partial-derivatives | 300 | 0 | 0 |
+| `areccentric` | coordinate.conics | 131 | 0 | 0 |
+| `arerror` | calculus.linear-approximation | 400 | 0 | 0 |
+| `arlinapp` | calculus.linear-approximation | 144 | 0 | 0 |
+| `arlinapp2` | calculus.linear-approximation | 300 | 0 | 0 |
+| `asadd3` | probability.events | 300 | 0 | 0 |
+| `asaddp` | probability.events | 400 | 0 | 0 |
+| `asangl` | coordinate.space-lines | 400 | 0 | 0 |
+| `asbayes` | probability.bayes | 400 | 0 | 0 |
+| `ascpow` | number.complex | 256 | 0 | 0 |
+| `aspairang` | coordinate.pair-of-lines | 300 | 0 | 0 |
+| `asparl3` | coordinate.skew-line-distance | 400 | 0 | 0 |
+| `asparld` | coordinate.straight-lines | 400 | 0 | 0 |
+| `asperpd` | coordinate.straight-lines | 400 | 0 | 0 |
+| `asplaned` | coordinate.space-planes | 400 | 0 | 0 |
+| `asplang` | coordinate.space-planes | 193 | 0 | 0 |
+| `atarc` | trigonometry.radians | 400 | 0 | 0 |
+| `atarea` | trigonometry.triangle-laws | 300 | 0 | 0 |
+| `atcv` | statistics.dispersion | 300 | 0 | 0 |
+| `avmarked` | number.profit-loss | 400 | 0 | 0 |
+| `avpmiss` | number.proportion | 400 | 0 | 0 |
+| `avrem` | reasoning.divisibility | 400 | 0 | 0 |
+| `aqgst` | number.gst | 400 | 0 | 0 |
+| `aqrd` | number.recurring-deposit | 400 | 0 | 0 |
+| `aqshare` | number.shares-dividends | 400 | 0 | 0 |
+| `pint` | calculus.indefinite-integrals | 360 | 0 | 0 |
+| `subst` | calculus.integration-methods | 72 | 0 | 0 |
 
-## Families still breaking the contract (262)
+## Families still breaking the contract (192)
 
 | family | skill | wrong | opaque | arity |
 | --- | --- | --: | --: | --: |
-| `ahrhy` | sequences.virahanka-numbers | 240 |  |  |
-| `ad1000` | number.thousands | 90 |  |  |
-| `asadd3` | probability.events | 68 |  | 30 |
-| `aipack` | measurement.cube-volume | 65 |  |  |
-| `ajb10` | number.number-bases | 63 |  |  |
-| `asbayes` | probability.bayes | 60 |  |  |
-| `atcv` | statistics.dispersion | 60 |  |  |
-| `ajcip` | number.compound-interest | 47 |  |  |
-| `ajpl` | number.profit-loss | 47 |  |  |
-| `apexlog` | sequences.infinite-series-expansions | 41 |  |  |
-| `ahrec` | sequences.explicit-recursive-rules | 40 |  |  |
-| `antable` | trigonometry.ratios | 37 |  |  |
-| `aedec` | number.decimal-tenths | 30 |  |  |
-| `aehund` | algebra.pattern-rules | 30 |  |  |
-| `afnim` | reasoning.puzzle-strategy | 30 |  |  |
-| `agmix` | number.mixed-fractions | 30 |  |  |
-| `ahtile` | geometry.tessellations | 30 |  |  |
-| `ajdisc` | number.profit-loss | 30 |  |  |
-| `ajudig` | number.exponents | 30 |  |  |
-| `akscid` | number.scientific-notation | 30 |  |  |
-| `ancong` | number.modular-arithmetic | 30 |  |  |
-| `aohm` | sequences.agp-hp | 30 |  |  |
-| `aoinex` | algebra.sets | 30 |  |  |
-| `aoncr` | algebra.permutations | 30 |  |  |
-| `apbin` | sequences.infinite-series-expansions | 30 | 30 |  |
-| `apsumk` | sequences.series-summation | 30 |  |  |
-| `aqrd` | number.recurring-deposit | 30 |  |  |
-| `arlinapp` | calculus.linear-approximation | 30 |  |  |
-| `ascpow` | number.complex | 30 |  |  |
-| `aspairang` | coordinate.pair-of-lines | 30 |  |  |
-| `avmarked` | number.profit-loss | 30 |  |  |
-| `avpmiss` | number.proportion | 30 |  |  |
-| `avrem` | reasoning.divisibility | 30 |  |  |
-| `subst` | calculus.integration-methods | 30 |  |  |
-| `acp2r` | measurement.money-decimals | 29 |  |  |
-| `afmissd` | reasoning.puzzle-strategy | 29 |  |  |
-| `alrule` | algebra.linear-two-variables | 29 |  |  |
-| `aqking` | calculus.definite-integral-properties | 29 |  | 30 |
-| `archain` | calculus.partial-derivatives | 29 |  |  |
-| `arlinapp2` | calculus.linear-approximation | 29 |  |  |
-| `pint` | calculus.indefinite-integrals | 29 |  |  |
-| `aipi` | measurement.circle-area | 28 |  |  |
-| `absolid` | geometry.shape-properties | 27 |  |  |
-| `akodd` | reasoning.conjecture-testing | 27 |  |  |
-| `abside` | geometry.shape-properties | 26 |  |  |
-| `adm2h` | measurement.time-unit-conversion | 26 |  |  |
-| `accal` | measurement.elapsed-time | 24 |  |  |
-| `aogeoc` | algebra.permutations | 23 |  | 11 |
-| `aecons` | algebra.pattern-rules | 20 |  |  |
-| `asaddp` | probability.events | 20 |  | 10 |
-| `ajsi` | number.profit-loss | 18 |  |  |
-| `ansecpt` | trigonometry.identities | 18 | 36 |  |
-| `abdiag` | geometry.shape-properties | 16 |  |  |
-| `aepair` | number.even-odd | 16 |  |  |
-| `atarea` | trigonometry.triangle-laws | 16 | 14 |  |
-| `amplaces` | number.real-numbers | 13 |  |  |
-| `akcrypt` | reasoning.digit-puzzles | 12 |  |  |
-| `amterm` | number.real-numbers | 12 |  |  |
-| `aoarr` | algebra.permutations | 11 |  | 9 |
-| `abdisp` | measurement.volume-cubes | 10 |  |  |
-| `addur` | measurement.time-unit-conversion | 10 |  |  |
-| `aifmul` | number.fraction-product | 10 |  |  |
-| `anheight` | trigonometry.heights-distances | 10 | 20 |  |
-| `arerror` | calculus.linear-approximation | 9 |  |  |
-| `adwtcap` | reasoning.estimate-check | 8 |  |  |
-| `asperpd` | coordinate.straight-lines | 8 | 20 |  |
-| `atarc` | trigonometry.radians | 8 |  |  |
-| `anncr` | probability.classical | 7 |  |  |
-| `aqshare` | number.shares-dividends | 6 |  |  |
-| `akdivd` | reasoning.divisibility | 4 |  |  |
-| `alldiv` | algebra.polynomials | 3 | 17 |  |
-| `asplaned` | coordinate.space-planes | 3 | 27 |  |
-| `asplang` | coordinate.space-planes | 3 | 57 |  |
-| `areccentric` | coordinate.conics | 2 | 41 |  |
-| `asangl` | coordinate.space-lines | 2 | 26 | 30 |
-| `asparl3` | coordinate.skew-line-distance | 2 | 27 |  |
-| `asparld` | coordinate.straight-lines | 2 | 52 |  |
-| `afriver` | reasoning.puzzle-strategy | 1 |  |  |
-| `altria` | coordinate.polygon-area | 1 |  |  |
-| `aqgst` | number.gst | 1 |  |  |
 | `aazero` | number.zero |  | 7 |  |
 | `abcurved` | geometry.shape-properties |  | 30 |  |
 | `abkg` | measurement.standard-mass |  | 30 |  |
@@ -236,6 +226,16 @@ and claims no arithmetic.
 | `amsph` | measurement.cones-spheres |  | 14 |  |
 | `amtang` | geometry.circle-tangents |  | 17 |  |
 | `amtlen` | geometry.circle-tangents |  | 17 |  |
+| `anfmed` | statistics.grouped-mean |  | 30 |  |
+| `angstep` | statistics.grouped-mean |  | 60 |  |
+| `anidsimp` | trigonometry.identities |  | 19 |  |
+| `anpair` | reasoning.model-selection |  | 30 |  |
+| `anratio` | trigonometry.ratios |  | 30 |  |
+| `anstack` | statistics.stacked-bar-charts |  | 30 |  |
+| `anstd` | trigonometry.ratios |  | 30 |  |
+| `antree` | probability.tree-diagrams |  |  | 30 |
+| `antwo` | trigonometry.heights-distances |  | 30 |  |
+| `anumean` | statistics.grouped-data |  | 60 |  |
 | `aoabseq` | algebra.absolute-value |  | 30 |  |
 | `aoagp` | sequences.agp-hp |  | 30 |  |
 | `aobinexp` | algebra.binomial |  | 30 |  |

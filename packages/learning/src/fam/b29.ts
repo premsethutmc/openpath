@@ -61,7 +61,7 @@ const gst: Def = {
     if (m === 2) {
       const A = (100 * L * (100 + R)) / 100;
       // arith-ops@1: 1% of the price (amount paid ÷ (100 + rate)), then 100% (× 100), each its own step
-      return { steps: [st("plan", "plan", GST, ["the amount paid"], "work backwards"), st("total-percent", "add", GST, [100, R], 100 + R), op2("one-percent", "divide", GST, A, 100 + R, L), op2("hundred-percent", "multiply", GST, L, 100, 100 * L), st("unitary", "divide", GST, [A, 100 + R], 100 * L)], answer: 100 * L };
+      return { steps: [st("plan", "plan", GST, ["the amount paid"], "work backwards"), st("total-percent", "add", GST, [100, R], 100 + R), op2("one-percent", "divide", GST, A, 100 + R, L), op2("hundred-percent", "multiply", GST, L, 100, 100 * L), st("unitary", "unitary", GST, [A, 100 + R], 100 * L)], answer: 100 * L };
     }
     const S = gstSale([L, d]);
     const tax = (S * R) / 100;
@@ -169,7 +169,9 @@ const rd: Def = {
   prompt: ([P, n, r, m]) => `${name(P + n + r)} deposits ₹${100 * P} every month in a recurring deposit account for ${MONTHS[n]} months. The bank pays simple interest at ${r}% per year. ${m ? "What is the maturity value (the money paid out at the end), in rupees?" : "How much interest does the account earn, in rupees?"}`,
   solve: ([P, n, r, m]) => {
     const N = MONTHS[n], I = rdInterest([P, n, r]);
-    const steps: Step[] = [st("months", "sum", RD, [N], (N * (N + 1)) / 2), st("interest", "multiply", RD, [100 * P, (N * (N + 1)) / 2, r], I)];
+    // step-model@1: deposit × month-deposits, × the rate, then ÷ 1200 (100 for the per cent, 12 for months to years)
+    const S2 = (N * (N + 1)) / 2;
+    const steps: Step[] = [st("months", "sum", RD, [N], S2), op2("principal", "multiply", RD, 100 * P, S2, 100 * P * S2), op2("with-rate", "multiply", RD, 100 * P * S2, r, 100 * P * S2 * r), st("interest", "divide", RD, [100 * P * S2 * r, 1200], I)];
     // arith-ops@1: the money deposited (monthly deposit × number of months) as its own step
     if (m) steps.push(op2("deposited", "multiply", RD, 100 * P, N, 100 * P * N), st("maturity", "add", RD, [100 * P * N, I], 100 * P * N + I));
     return { steps, answer: m ? 100 * P * N + I : I };
@@ -210,14 +212,18 @@ const rd: Def = {
   },
   variants: () => [],
   stepWhy: (s) => {
-    const w: Record<string, string[]> = { "months": ["Each monthly deposit earns interest only for the months it stays in the account, so we add up those months."], "interest": ["Interest is principal × rate × time, with the time in years, so months are divided by 12."], "deposited": ["You put in the same amount every month, so the money deposited is the monthly amount × the number of months."], "maturity": ["At the end you get back all you put in plus the interest."] };
+    const w: Record<string, string[]> = { "months": ["Each monthly deposit earns interest only for the months it stays in the account, so we add up those months."], "principal": ["Each month-deposit is the monthly amount kept for one month, so multiply the amount by the month-deposits."], "with-rate": ["Interest is principal × rate × time; multiply by the rate next."], "interest": ["Interest is principal × rate × time, with the time in years, so months are divided by 12."], "deposited": ["You put in the same amount every month, so the money deposited is the monthly amount × the number of months."], "maturity": ["At the end you get back all you put in plus the interest."] };
     return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
   },
   explain: (s) =>
     s.id === "months"
       ? `Money is in the account for ${s.inputs[0]} + ${Number(s.inputs[0]) - 1} + … + 1 = ${s.inputs[0]} × ${Number(s.inputs[0]) + 1} ÷ 2 = ${s.value} month-deposits`
       : s.id === "interest"
-        ? `Interest = ₹${s.inputs[0]} × ${s.inputs[1]} × ${s.inputs[2]}/100 × 1/12 = ₹${money(s.value as number)}`
+        ? `Interest: divide by 100 for the per cent and by 12 for months, ${s.inputs[0]} ÷ ${s.inputs[1]} = ₹${money(s.value as number)}`
+        : s.id === "principal"
+        ? `The monthly amount times the month-deposits: ₹${s.inputs[0]} × ${s.inputs[1]} = ₹${s.value}`
+        : s.id === "with-rate"
+        ? `Times the rate: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`
         : s.id === "deposited"
           ? `Money deposited: ₹${s.inputs[0]} × ${s.inputs[1]} months = ₹${s.value}`
           : `Maturity value = ₹${s.inputs[0]} deposited + ₹${money(s.inputs[1] as number)} interest = ₹${money(s.value as number)}`,
@@ -275,7 +281,8 @@ const shares: Def = {
     if (m === 1) return { steps: [st("invest", "multiply", SH, [n, M], n * M)], answer: n * M };
     const per = (F * D) / 100;
     if (m === 0) return { steps: [st("per-share", "percentage", SH, [F, D], per), st("income", "multiply", SH, [n, per], n * per)], answer: n * per };
-    return { steps: [st("per-share", "percentage", SH, [F, D], per), st("return", "divide", SH, [per, M], (per / M) * 100)], answer: (per / M) * 100 };
+    // step-model@1: the income per share × 100, then ÷ the price paid
+    return { steps: [st("per-share", "percentage", SH, [F, D], per), st("hundred", "multiply", SH, [per, 100], Number((per * 100).toPrecision(12))), st("return", "divide", SH, [Number((per * 100).toPrecision(12)), M], (per / M) * 100)], answer: (per / M) * 100 };
   },
   // independent: total income over total money invested, worked share by share
   validate: ([f, k, N, d, m], v) => {
@@ -309,7 +316,7 @@ const shares: Def = {
   },
   variants: () => [],
   stepWhy: (s) => {
-    const w: Record<string, string[]> = { "per-share": ["Dividend is paid as a percentage of a share's face value, not what was paid for it."], "income": ["Each share earns the same dividend, so we multiply by the number of shares."], "invest": ["The money invested is what was paid for the shares: the market price times the number."], "return": ["The return is the yearly income as a percentage of the money invested."] };
+    const w: Record<string, string[]> = { "per-share": ["Dividend is paid as a percentage of a share's face value, not what was paid for it."], "income": ["Each share earns the same dividend, so we multiply by the number of shares."], "invest": ["The money invested is what was paid for the shares: the market price times the number."], "hundred": ["A percentage is out of 100, so multiply the income on one share by 100 before dividing by what the share cost."], "return": ["The return is the yearly income as a percentage of the money invested."] };
     return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
   },
   explain: (s) =>
@@ -319,7 +326,9 @@ const shares: Def = {
         ? `Dividend on one share = ${s.inputs[1]}% of ₹${s.inputs[0]} = ₹${money(s.value as number)}`
         : s.id === "income"
           ? `Income = ${s.inputs[0]} × ₹${money(s.inputs[1] as number)} = ₹${money(s.value as number)}`
-          : `Return = ₹${money(s.inputs[0] as number)} ÷ ₹${money(s.inputs[1] as number)} × 100 = ${money(s.value as number)}%`,
+          : s.id === "hundred"
+            ? `The income on one share times 100: ₹${money(s.inputs[0] as number)} × 100 = ${money(s.value as number)}`
+            : `Return = ${money(s.inputs[0] as number)} ÷ ₹${money(s.inputs[1] as number)} = ${money(s.value as number)}%`,
   domain: [[0, FV.length - 1], [0, MULT.length - 1], [1, 50], [0, DIV.length - 1], [0, 2]],
   cap: 400,
   difficulty: ([, , , , m]) => (m === 1 ? 1 : m === 0 ? 2 : 3),

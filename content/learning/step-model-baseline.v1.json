@@ -9,32 +9,17 @@
   "abcurved": {
    "opaque": 30
   },
-  "abdiag": {
-   "wrong": 16
-  },
-  "abdisp": {
-   "wrong": 10
-  },
   "abkg": {
    "opaque": 30
   },
   "abneed": {
    "arity": 1
   },
-  "abside": {
-   "wrong": 26
-  },
-  "absolid": {
-   "wrong": 27
-  },
   "acaddten": {
    "opaque": 30
   },
   "acbalance": {
    "opaque": 30
-  },
-  "accal": {
-   "wrong": 24
   },
   "acelhm": {
    "opaque": 44
@@ -44,9 +29,6 @@
   },
   "acmoneyadd": {
    "opaque": 60
-  },
-  "acp2r": {
-   "wrong": 29
   },
   "acstory": {
    "opaque": 16
@@ -60,23 +42,8 @@
   "actrain": {
    "opaque": 44
   },
-  "ad1000": {
-   "wrong": 90
-  },
   "adbarmk": {
    "opaque": 30
-  },
-  "addur": {
-   "wrong": 10
-  },
-  "adm2h": {
-   "wrong": 26
-  },
-  "adwtcap": {
-   "wrong": 8
-  },
-  "aecons": {
-   "wrong": 20
   },
   "aeconv": {
    "opaque": 60
@@ -84,23 +51,14 @@
   "aeconvu": {
    "opaque": 60
   },
-  "aedec": {
-   "wrong": 30
-  },
   "aedivm": {
    "opaque": 60
-  },
-  "aehund": {
-   "wrong": 30
   },
   "aemix": {
    "opaque": 60
   },
   "aemulm": {
    "opaque": 60
-  },
-  "aepair": {
-   "wrong": 16
   },
   "aerat": {
    "opaque": 30
@@ -114,17 +72,8 @@
   "afletter": {
    "opaque": 30
   },
-  "afmissd": {
-   "wrong": 29
-  },
-  "afnim": {
-   "wrong": 30
-  },
   "afpaint": {
    "opaque": 30
-  },
-  "afriver": {
-   "wrong": 1
   },
   "afrot": {
    "arity": 25
@@ -141,9 +90,6 @@
   },
   "agmeas": {
    "opaque": 30
-  },
-  "agmix": {
-   "wrong": 30
   },
   "agpctd": {
    "arity": 30
@@ -166,38 +112,17 @@
   "ahpyr": {
    "opaque": 30
   },
-  "ahrec": {
-   "wrong": 40
-  },
-  "ahrhy": {
-   "wrong": 240
-  },
-  "ahtile": {
-   "wrong": 30
-  },
   "ahvary": {
    "opaque": 60
   },
   "aidword": {
    "opaque": 30
   },
-  "aifmul": {
-   "wrong": 10
-  },
   "aihollow": {
    "opaque": 51
   },
-  "aipack": {
-   "wrong": 65
-  },
-  "aipi": {
-   "wrong": 28
-  },
   "aiwiper": {
    "opaque": 27
-  },
-  "ajb10": {
-   "wrong": 63
   },
   "ajbase": {
    "arity": 122
@@ -205,17 +130,8 @@
   "ajci": {
    "arity": 30
   },
-  "ajcip": {
-   "wrong": 47
-  },
   "ajcmul": {
    "arity": 30
-  },
-  "ajdisc": {
-   "wrong": 30
-  },
-  "ajpl": {
-   "wrong": 47
   },
   "ajrat": {
    "opaque": 30
@@ -229,41 +145,23 @@
   "ajrstd": {
    "arity": 30
   },
-  "ajsi": {
-   "wrong": 18
-  },
   "ajsize": {
    "arity": 5
   },
   "ajsqm": {
    "arity": 14
   },
-  "ajudig": {
-   "wrong": 30
-  },
   "akcollatz": {
    "arity": 121
-  },
-  "akcrypt": {
-   "wrong": 12
   },
   "akdig": {
    "arity": 96
   },
-  "akdivd": {
-   "wrong": 4
-  },
   "akfmean": {
    "opaque": 30
   },
-  "akodd": {
-   "wrong": 27
-  },
   "akscalc": {
    "opaque": 60
-  },
-  "akscid": {
-   "wrong": 30
   },
   "akshift": {
    "opaque": 30
@@ -297,10 +195,6 @@
   "allcm": {
    "opaque": 30
   },
-  "alldiv": {
-   "opaque": 17,
-   "wrong": 3
-  },
   "almono": {
    "opaque": 30
   },
@@ -319,14 +213,8 @@
   "alrop": {
    "opaque": 45
   },
-  "alrule": {
-   "wrong": 29
-  },
   "alsump": {
    "opaque": 30
-  },
-  "altria": {
-   "wrong": 1
   },
   "amceva": {
    "opaque": 60
@@ -336,9 +224,6 @@
   },
   "amfrust": {
    "opaque": 40
-  },
-  "amplaces": {
-   "wrong": 13
   },
   "ampyrp": {
    "opaque": 53
@@ -370,28 +255,38 @@
   "amtang": {
    "opaque": 17
   },
-  "amterm": {
-   "wrong": 12
-  },
   "amtlen": {
    "opaque": 17
   },
-  "ancong": {
-   "wrong": 30
+  "anfmed": {
+   "opaque": 30
   },
-  "anheight": {
-   "opaque": 20,
-   "wrong": 10
+  "angstep": {
+   "opaque": 60
   },
-  "anncr": {
-   "wrong": 7
+  "anidsimp": {
+   "opaque": 19
   },
-  "ansecpt": {
-   "opaque": 36,
-   "wrong": 18
+  "anpair": {
+   "opaque": 30
   },
-  "antable": {
-   "wrong": 37
+  "anratio": {
+   "opaque": 30
+  },
+  "anstack": {
+   "opaque": 30
+  },
+  "anstd": {
+   "opaque": 30
+  },
+  "antree": {
+   "arity": 30
+  },
+  "antwo": {
+   "opaque": 30
+  },
+  "anumean": {
+   "opaque": 60
   },
   "aoabseq": {
    "opaque": 30
@@ -399,19 +294,11 @@
   "aoagp": {
    "opaque": 30
   },
-  "aoarr": {
-   "wrong": 11,
-   "arity": 9
-  },
   "aobinexp": {
    "opaque": 30
   },
   "aocq": {
    "opaque": 30
-  },
-  "aogeoc": {
-   "wrong": 23,
-   "arity": 11
   },
   "aogpcv": {
    "arity": 30
@@ -419,17 +306,8 @@
   "aogpuse": {
    "arity": 16
   },
-  "aohm": {
-   "wrong": 30
-  },
-  "aoinex": {
-   "wrong": 30
-  },
   "aomulti": {
    "arity": 30
-  },
-  "aoncr": {
-   "wrong": 30
   },
   "aopfint": {
    "opaque": 6
@@ -443,18 +321,11 @@
   "apamgm": {
    "opaque": 56
   },
-  "apbin": {
-   "wrong": 30,
-   "opaque": 30
-  },
   "apcode": {
    "opaque": 30
   },
   "apconj": {
    "opaque": 60
-  },
-  "apexlog": {
-   "wrong": 41
   },
   "apgms": {
    "opaque": 30
@@ -495,9 +366,6 @@
   "aprrt": {
    "opaque": 30
   },
-  "apsumk": {
-   "wrong": 30
-  },
   "apsys2": {
    "opaque": 30
   },
@@ -507,43 +375,14 @@
   "apsysw": {
    "opaque": 18
   },
-  "aqgst": {
-   "wrong": 1
-  },
-  "aqking": {
-   "wrong": 29,
-   "arity": 30
-  },
-  "aqrd": {
-   "wrong": 30
-  },
-  "aqshare": {
-   "wrong": 6
-  },
   "aqsym": {
    "opaque": 60
   },
   "aqtrab": {
    "opaque": 30
   },
-  "archain": {
-   "wrong": 29
-  },
   "arcircle": {
    "opaque": 19
-  },
-  "areccentric": {
-   "opaque": 41,
-   "wrong": 2
-  },
-  "arerror": {
-   "wrong": 9
-  },
-  "arlinapp": {
-   "wrong": 30
-  },
-  "arlinapp2": {
-   "wrong": 29
   },
   "arlogdiff": {
    "opaque": 30
@@ -565,22 +404,6 @@
   },
   "artaylor": {
    "arity": 30
-  },
-  "asadd3": {
-   "wrong": 68,
-   "arity": 30
-  },
-  "asaddp": {
-   "arity": 10,
-   "wrong": 20
-  },
-  "asangl": {
-   "arity": 30,
-   "opaque": 26,
-   "wrong": 2
-  },
-  "asbayes": {
-   "wrong": 60
   },
   "asbinmv": {
    "arity": 22
@@ -604,9 +427,6 @@
   "ascop": {
    "opaque": 44
   },
-  "ascpow": {
-   "wrong": 30
-  },
   "asdcos": {
    "opaque": 60
   },
@@ -621,29 +441,6 @@
   },
   "aslocus": {
    "opaque": 30
-  },
-  "aspairang": {
-   "wrong": 30
-  },
-  "asparl3": {
-   "opaque": 27,
-   "wrong": 2
-  },
-  "asparld": {
-   "opaque": 52,
-   "wrong": 2
-  },
-  "asperpd": {
-   "wrong": 8,
-   "opaque": 20
-  },
-  "asplaned": {
-   "wrong": 3,
-   "opaque": 27
-  },
-  "asplang": {
-   "opaque": 57,
-   "wrong": 3
   },
   "aspolm": {
    "opaque": 27,
@@ -665,18 +462,8 @@
    "opaque": 57,
    "arity": 3
   },
-  "atarc": {
-   "wrong": 8
-  },
-  "atarea": {
-   "wrong": 16,
-   "opaque": 14
-  },
   "atcexp": {
    "opaque": 1
-  },
-  "atcv": {
-   "wrong": 60
   },
   "atdc": {
    "opaque": 60
@@ -788,15 +575,6 @@
   "avlow": {
    "arity": 30
   },
-  "avmarked": {
-   "wrong": 30
-  },
-  "avpmiss": {
-   "wrong": 30
-  },
-  "avrem": {
-   "wrong": 30
-  },
   "avzero": {
    "opaque": 5
   },
@@ -808,12 +586,6 @@
   },
   "expand": {
    "opaque": 60
-  },
-  "pint": {
-   "wrong": 29
-  },
-  "subst": {
-   "wrong": 30
   }
  }
 }
