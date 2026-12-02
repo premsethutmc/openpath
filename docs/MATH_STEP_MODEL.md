@@ -40,6 +40,8 @@ the steps should have stated. That is why each audit produced a long list, and e
    `content/learning/step-model-baseline.v1.json`. Fewer also fails until the baseline is regenerated, so it always
    reflects the code. Regenerate it with
    `node --import tsx ../packages/learning/scripts/step-model-audit.ts` from `frontend/`.
+3. Families in `DERIVED_FAMILIES` (`step-model-derived.ts`) must also pass `derived@1` (step 2 below) on up to 400
+   questions each, in every form.
 
 Note: the `packages/learning/src/*.test.ts` files, including the hidden-arithmetic ratchet, are not run by CI (the
 shards only run `frontend/src/**`). This contract's test is placed in `frontend/src` for that reason.
@@ -63,13 +65,25 @@ shards only run `frontend/src/**`). This contract's test is placed in `frontend/
    the audit). Main had 304 families breaking the contract; 273 remain. Squares are written as `x × x` and powers as
    repeated multiplication, so recovery's existing checks (times tables, signed products) apply to them. An exact long
    division stays a `divide` step, so diagnostic questions for division keep their source.
-2. **Next: every operand derived, two numbers per step.** The pilot steps are true, but some operands are still
-   written in rather than derived. For example, the factor 7 in `rename: 3 × 7` is 42 ÷ 6 worked out in the code, and
-   sums of three or more numbers are one step. Recovery checks a step with two numbers in and one out, so the contract
-   tightens to: an arithmetic step takes two operands, and each operand is a number given in the question or the
-   result of an earlier step (`from`). The old hidden-arithmetic detector reports exactly these cases for the pilot
-   families. Its baselines were re-recorded with `--accept` and that reason, because the families' steps were wrong or
-   opaque before and could not be evaluated at all.
+2. **In progress (2 Dec 2026): every operand derived, two numbers per step (`derived@1`).** The pilot steps were true,
+   but some operands were written in rather than derived (the factor 7 in `rename: 3 × 7` was 42 ÷ 6 worked out in the
+   code), and sums of three or more numbers were one step, while recovery checks two numbers in and one out.
+   `derived@1` (`packages/learning/src/step-model-derived.ts`) checks every arithmetic step of a question as the app
+   builds it (exposure layers included), in each form it has (typed, multiple choice, word):
+   - every operand is a number the question shows (prompt, options, picks or figure; by value with its sign, so
+     "3,260", "1,00,000", "−4", "2.5", "3/4", "x²", "∫₅", number words), or the value of an earlier step (a named step's
+     value counts: `hcf`, `recall`, a read list of digits), or a constant: 0 (an absent term), 1 and −1, 2 and ½
+     (halving, doubling), 10, 100, 1000 (place value, per cent, metric units), 60, 24, 7, 12 (time units);
+   - `add`, `subtract` and `multiply` take exactly two operands. `runningSteps` / `StepModel.running` (step-model.ts)
+     write a sum as running totals; `avoid` orders them so that no running total before the last is the answer.
+
+   Families in `DERIVED_FAMILIES` must pass on every checked question (`step-model.test.ts`); it applies only to
+   Claude's families. 103 of the 111 pass. Not yet: `avrsub` (deriving the count either states the answer first or
+   loses the times-table exposure), `acp2r` (its lines are a reviewed lesson's; changing them needs a regeneration and
+   a review entry), and six whose word form shows other numbers than the steps use (`anmod`, `ahrec` a sign; `akodd`,
+   `avrem`, `asadd3`, `asaddp` counts where the steps use remainders or probabilities), which needs form-aware steps.
+   The old hidden-arithmetic detector reports some new steps as opaque or hidden (it does not read superscripts, table
+   figures or named steps); no exposure or diagnostic coverage is lost.
 3. **Done (1 Dec 2026).** The 80 `wrong` families. Two side changes: a lesson's worked example whose true working is
    not one chain (180 + 9 after 5% of 180 = 9) is shown with the family's own checked steps instead of being rejected
    (`teaching-presentation.ts`); and 11 exposures of non-exact divisions are gone because those steps are now `quotient`
