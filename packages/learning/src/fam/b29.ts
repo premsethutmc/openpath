@@ -171,7 +171,7 @@ const rd: Def = {
     const N = MONTHS[n], I = rdInterest([P, n, r]);
     // step-model@1: deposit × month-deposits, × the rate, then ÷ 1200 (100 for the per cent, 12 for months to years)
     const S2 = (N * (N + 1)) / 2;
-    const steps: Step[] = [st("months", "sum", RD, [N], S2), op2("principal", "multiply", RD, 100 * P, S2, 100 * P * S2), op2("with-rate", "multiply", RD, 100 * P * S2, r, 100 * P * S2 * r), st("interest", "divide", RD, [100 * P * S2 * r, 1200], I)];
+    const steps: Step[] = [st("months", "sum", RD, [N], S2), op2("principal", "multiply", RD, 100 * P, S2, 100 * P * S2), op2("with-rate", "multiply", RD, 100 * P * S2, r, 100 * P * S2 * r), st("divisor", "multiply", RD, [12, 100], 1200), st("interest", "divide", RD, [100 * P * S2 * r, 1200], I)];
     // arith-ops@1: the money deposited (monthly deposit × number of months) as its own step
     if (m) steps.push(op2("deposited", "multiply", RD, 100 * P, N, 100 * P * N), st("maturity", "add", RD, [100 * P * N, I], 100 * P * N + I));
     return { steps, answer: m ? 100 * P * N + I : I };
@@ -212,12 +212,14 @@ const rd: Def = {
   },
   variants: () => [],
   stepWhy: (s) => {
-    const w: Record<string, string[]> = { "months": ["Each monthly deposit earns interest only for the months it stays in the account, so we add up those months."], "principal": ["Each month-deposit is the monthly amount kept for one month, so multiply the amount by the month-deposits."], "with-rate": ["Interest is principal × rate × time; multiply by the rate next."], "interest": ["Interest is principal × rate × time, with the time in years, so months are divided by 12."], "deposited": ["You put in the same amount every month, so the money deposited is the monthly amount × the number of months."], "maturity": ["At the end you get back all you put in plus the interest."] };
+    const w: Record<string, string[]> = { "months": ["Each monthly deposit earns interest only for the months it stays in the account, so we add up those months."], "principal": ["Each month-deposit is the monthly amount kept for one month, so multiply the amount by the month-deposits."], "with-rate": ["Interest is principal × rate × time; multiply by the rate next."], "divisor": ["The rate is per cent (out of 100) per year (12 months), so the product is divided by 100 and by 12: by 12 × 100 at once."], "interest": ["Interest is principal × rate × time, with the time in years, so months are divided by 12."], "deposited": ["You put in the same amount every month, so the money deposited is the monthly amount × the number of months."], "maturity": ["At the end you get back all you put in plus the interest."] };
     return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
   },
   explain: (s) =>
     s.id === "months"
       ? `Money is in the account for ${s.inputs[0]} + ${Number(s.inputs[0]) - 1} + … + 1 = ${s.inputs[0]} × ${Number(s.inputs[0]) + 1} ÷ 2 = ${s.value} month-deposits`
+      : s.id === "divisor"
+        ? `100 for the per cent and 12 for the months: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`
       : s.id === "interest"
         ? `Interest: divide by 100 for the per cent and by 12 for months, ${s.inputs[0]} ÷ ${s.inputs[1]} = ₹${money(s.value as number)}`
         : s.id === "principal"
