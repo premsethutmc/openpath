@@ -479,10 +479,30 @@ function classifyKernelError(error: unknown, problem: Problem): KernelFailure {
  * 4. Transformation chain is contiguous (step N's before-state = step N-1's after-state).
  * 5. No reordered or missing steps.
  */
+/**
+ * grade7-lessons@1: the kernel's raw action ("multiply: 22/7, 56 → 176") and float evidence ("3.142857142857143 × 56") are not
+ * shown to a learner: the family's own written step is, and an evidence line with long floats is left out. The presentation
+ * builds its steps this way and the consistency check compares against the same display (step-model@1: once a family's steps
+ * are true arithmetic the kernel adapts them fully, and comparing with the raw kernel text rejected every such example).
+ */
+function kernelDisplaySteps(problem: Problem, kSteps: KernelWorkedStep[]): TeachingPresentationStep[] {
+  const fam = familyWorkedSteps(problem);
+  const aligned = fam.length === kSteps.length;
+  const raw = (x: string) => /^[a-z][\w-]*: .*→/.test(x);
+  const floaty = (x: string) => /\d\.\d{6,}/.test(x);
+  return kSteps.map((k, i) => ({
+    expression: raw(k.expression) && aligned && fam[i].expression ? fam[i].expression : k.expression,
+    explanation: floaty(k.explanation) || raw(k.explanation) ? (aligned ? fam[i].explanation : "") : k.explanation,
+    principle: k.principle,
+    before: k.before,
+    after: k.after,
+  }));
+}
+
 function verifyKernelConsistency(
   adapted: AdaptedProblem,
   displayedSteps: TeachingPresentationStep[],
-  kSteps: KernelWorkedStep[],
+  kSteps: TeachingPresentationStep[],
 ): string[] {
   const errors: string[] = [];
 
@@ -556,7 +576,7 @@ export function validateTeachingPresentation(problem: Problem, presentation: Pic
         const adapted = adaptProblem(problem);
         if (adapted.fullyAdapted) {
           const kSteps = kernelWorkedSteps(adapted);
-          errors.push(...verifyKernelConsistency(adapted, presentation.workedExample.steps, kSteps));
+          errors.push(...verifyKernelConsistency(adapted, presentation.workedExample.steps, kernelDisplaySteps(problem, kSteps)));
         } else {
           errors.push("Kernel-backed presentation claims kernel source but problem is not fully adapted.");
         }
@@ -637,21 +657,15 @@ export function teachingPresentationFrom(args: {
       const adapted = adaptProblem(problem);
       if (adapted.fullyAdapted) {
         const kSteps = kernelWorkedSteps(adapted);
-        if (kSteps.length > 0) {
+        // step-model@1: the kernel's worked steps are one chain (each step works on the previous result). A family whose true
+        // working combines results of earlier steps (180 + 9, after 5% of 180 = 9) is not a chain: it is shown in the family's
+        // own checked steps (compatibility), as it was before its steps were true.
+        const chained = adapted.steps.filter((s) => s.transformation !== null).every((s, i, all) => i === 0 || s.transformation!.before === all[i - 1].transformation!.after);
+        if (kSteps.length > 0 && !chained) {
+          steps = familyWorkedSteps(problem);
+        } else if (kSteps.length > 0) {
           // Kernel is authoritative: populate workedExample directly from kernel transformations
-          // grade7-lessons@1: the kernel's raw action ("multiply: 22/7, 56 → 176") and float evidence ("3.142857142857143 × 56")
-          // are not shown to a learner: the family's own written step is, and an evidence line with long floats is left out
-          const fam = familyWorkedSteps(problem);
-          const aligned = fam.length === kSteps.length;
-          const raw = (x: string) => /^[a-z][\w-]*: .*→/.test(x);
-          const floaty = (x: string) => /\d\.\d{6,}/.test(x);
-          steps = kSteps.map((k, i) => ({
-            expression: raw(k.expression) && aligned && fam[i].expression ? fam[i].expression : k.expression,
-            explanation: floaty(k.explanation) || raw(k.explanation) ? (aligned ? fam[i].explanation : "") : k.explanation,
-            principle: k.principle,
-            before: k.before,
-            after: k.after,
-          }));
+          steps = kernelDisplaySteps(problem, kSteps);
           teachingSource = "kernel";
         } else {
           // Kernel produced no steps despite full adaptation — implementation error

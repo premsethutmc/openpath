@@ -571,7 +571,8 @@ export const B14: Def[] = [
     solve: ([a, b, n]) => {
       let k = 0;
       while ((b + k * n) % a !== 0) k++;
-      return { steps: [step("lift", "add", MOD, [b, k, n], b + k * n), step("divide", "divide", DIVR, [b + k * n, a], (b + k * n) / a)], answer: (b + k * n) / a };
+      // step-model@1: k lots of the modulus, added to b, then the exact division by the coefficient
+      return { steps: [...(k > 0 ? [step("lots", "multiply", MOD, [k, n], k * n)] : []), step("lift", "add", MOD, [b, k * n], b + k * n), step("divide", "divide", DIVR, [b + k * n, a], (b + k * n) / a)], answer: (b + k * n) / a };
     },
     // independent: substitute back — a × v leaves remainder b on division by n
     validate: ([a, b, n], v) => typeof v === "number" && Number.isInteger(v) && v >= 0 && v < n && (a * v - b) % n === 0,
@@ -589,10 +590,10 @@ export const B14: Def[] = [
     distractors: ([a, b, n]) => [(b + 1) % n, (b + n - 1) % n],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "lift": ["Adding the modulus does not change a number's remainder, so we add it until the number can be divided exactly by the coefficient."], "divide": ["Now dividing gives a whole number that solves the congruence."] };
+      const w: Record<string, string[]> = { "lots": ["We need a whole number of lots of the modulus, so that the remainder stays the same."], "lift": ["Adding the modulus does not change a number's remainder, so we add it until the number can be divided exactly by the coefficient."], "divide": ["Now dividing gives a whole number that solves the congruence."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "lift" ? `Add ${s.inputs[2]} to ${s.inputs[0]} (${s.inputs[1]} times) until it divides by the coefficient: ${s.value}` : `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}, so x ≡ ${s.value}`),
+    explain: (s) => (s.id === "lots" ? `${s.inputs[0]} lots of the modulus ${s.inputs[1]} make ${s.value}` : s.id === "lift" ? `Add that to ${s.inputs[0]} so it divides by the coefficient: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}, so x ≡ ${s.value}`),
     domain: [[2, 12], [1, 12], [5, 13]],
     keep: ([a, b, n]) => a < n && b < n && gcd(a, n) === 1,
     cap: 300,
@@ -1986,7 +1987,7 @@ export const B14: Def[] = [
     figure: ([ti, d, mode]) => ({ type: "triangle", right: true, sides: [[`${d} m`, "?", ""][mode], ["", "", "?"][mode], ["?", `${d} m`, `${d} m`][mode]], angles: ["", `${HA[ti]}°`, ""] }),
     solve: ([ti, d, mode]) => {
       const fn = HMODE[mode].ans;
-      return { steps: [step("ratio", "choose", TR, [["tan", "tan", "sin"][mode], HA[ti]], hv(["tan", "tan", "sin"][mode], ti, 1)), step("solve", mode === 0 ? "multiply" : "divide", HD, [d, HA[ti]], hv(fn, ti, d))], answer: hv(fn, ti, d) };
+      return { steps: [step("ratio", "choose", TR, [["tan", "tan", "sin"][mode], HA[ti]], hv(["tan", "tan", "sin"][mode], ti, 1)), step("solve", "rearrange", HD, [d, HA[ti]], hv(fn, ti, d))], answer: hv(fn, ti, d) };
     },
     // independent: the answer's value against the floating-point trigonometry of the triangle
     validate: ([ti, d, mode], v) => {
@@ -2123,9 +2124,11 @@ export const B14: Def[] = [
     reject: ([p, q, f, ask]) => (p < 2 || p > 9 || q < 1 || q > 8 || p <= q || gcd(p, q) !== 1 || (f !== 0 && f !== 1) || ask < 0 || ask > 3 ? "sec θ + tan θ (or cosec θ + cot θ) = p/q > 1 in lowest terms, p up to 9." : null),
     prompt: ([p, q, f, ask]) => `If ${SECPT[f].given} = ${probText(p, q)} for an acute angle θ, find ${SECPT[f].asks[ask]}.`,
     solve: ([p, q, f, ask]) => {
-      const steps = [step("conjugate", "divide", IDN, [SECPT[f].asks[0], `1 ÷ ${probText(p, q)}`], q / p)];
-      if (ask >= 1) steps.push(step(ask === 2 ? "subtract" : "add", ask === 2 ? "subtract" : "add", IDN, [probText(p, q), probText(q, p)], ask === 2 ? (p * p - q * q) / (2 * p * q) : (p * p + q * q) / (2 * p * q)));
-      if (ask === 3) steps.push(step("quotient", "divide", IDN, [SECPT[f].asks[2], SECPT[f].asks[1]], secptAns(p, q, 3)));
+      // step-model@1: the conjugate and the halved sum or difference are summaries of the divisions the exposure layer shows
+      // (x-recip, x-both, x-halve), so they are named steps; sin θ = tan θ ÷ sec θ is a division on the two values
+      const steps = [step("conjugate", "use-identity", IDN, [SECPT[f].asks[0], `1 ÷ ${probText(p, q)}`], q / p)];
+      if (ask >= 1) steps.push(step(ask === 2 ? "subtract" : "add", ask === 2 ? "eliminate" : "combine", IDN, [probText(p, q), probText(q, p)], ask === 2 ? (p * p - q * q) / (2 * p * q) : (p * p + q * q) / (2 * p * q)));
+      if (ask === 3) steps.push(step("quotient", "divide", IDN, [secptAns(p, q, 2), secptAns(p, q, 1)], secptAns(p, q, 3)));
       return { steps, answer: secptAns(p, q, ask) };
     },
     // independent: find θ numerically (halving the interval) and evaluate the asked ratio
@@ -2163,7 +2166,7 @@ export const B14: Def[] = [
       const w: Record<string, string[]> = { "conjugate": ["Since sec²θ − tan²θ = 1, (sec θ + tan θ)(sec θ − tan θ) = 1, so knowing one bracket gives the other."], "add": ["Adding the two equations removes tan θ, leaving twice sec θ."], "subtract": ["Subtracting them removes sec θ, leaving twice tan θ."], "quotient": ["Dividing the two values gives the ratio asked for."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "conjugate" ? `(${SECPT[String(s.inputs[0]).startsWith("cosec") ? 1 : 0].given})(${s.inputs[0]}) = 1, so ${s.inputs[0]} = ${s.inputs[1]} = ${fmt(Number(s.value))}` : s.id === "quotient" ? `${s.inputs[0]} ÷ ${s.inputs[1]} = ${fmt(Number(s.value))}` : `${s.id === "add" ? "Add" : "Subtract"} the two equations and halve: (${s.inputs[0]} ${s.id === "add" ? "+" : "−"} ${s.inputs[1]}) ÷ 2 = ${fmt(Number(s.value))}`),
+    explain: (s) => (s.id === "conjugate" ? `(${SECPT[String(s.inputs[0]).startsWith("cosec") ? 1 : 0].given})(${s.inputs[0]}) = 1, so ${s.inputs[0]} = ${s.inputs[1]} = ${fmt(Number(s.value))}` : s.id === "quotient" ? `Divide the second ratio's value by the first's: ${fmt(Number(s.inputs[0]))} ÷ ${fmt(Number(s.inputs[1]))} = ${fmt(Number(s.value))}` : `${s.id === "add" ? "Add" : "Subtract"} the two equations and halve: (${s.inputs[0]} ${s.id === "add" ? "+" : "−"} ${s.inputs[1]}) ÷ 2 = ${fmt(Number(s.value))}`),
     domain: [[2, 9], [1, 8], [0, 1], [0, 3]],
     keep: ([p, q]) => p > q && gcd(p, q) === 1,
     cap: 300,
@@ -2942,7 +2945,7 @@ export const B14: Def[] = [
     solve: (p) => {
       const t = tableRead(p);
       const [f, d] = p;
-      return { steps: [step("column", "read", TR, [`${d}°${6 * p[2]}′`], t.base.toFixed(4)), step("mean-difference", f === 1 ? "subtract" : "add", TR, [p[3], t.md], t.value.toFixed(4)), ...(f === 3 ? [step("height", "multiply", HD, [4 + (d % 5), t.value.toFixed(4)], dvAns(f, t.answer))] : [])], answer: dvAns(f, t.answer) };
+      return { steps: [step("column", "read", TR, [`${d}°${6 * p[2]}′`], t.base.toFixed(4)), step("mean-difference", f === 1 ? "subtract-difference" : "add-difference", TR, [p[3], t.md], t.value.toFixed(4)), ...(f === 3 ? [step("height", "multiply", HD, [4 + (d % 5), t.value.toFixed(4)], Number(((4 + (d % 5)) * t.value).toPrecision(12))), step("round", "round", HD, [Number(((4 + (d % 5)) * t.value).toPrecision(12)), 2], dvAns(f, t.answer))] : [])], answer: dvAns(f, t.answer) };
     },
     // independent: the true value of the ratio from Math.sin / Math.cos / Math.tan, which a 4-figure table matches to
     // about one unit in the last place
@@ -2962,10 +2965,10 @@ export const B14: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "column": ["The table gives values for whole degrees and some minutes, so we read the nearest entry."], "mean-difference|add": ["The mean difference column adds the small change for the extra minutes; this ratio grows as the angle grows."], "mean-difference|subtract": ["This ratio gets smaller as the angle grows, so the change for the extra minutes is taken away."], "height": ["Multiplying the distance by the ratio from the table gives the height."] };
+      const w: Record<string, string[]> = { "column": ["The table gives values for whole degrees and some minutes, so we read the nearest entry."], "mean-difference|add-difference": ["The mean difference column adds the small change for the extra minutes; this ratio grows as the angle grows."], "mean-difference|subtract-difference": ["This ratio gets smaller as the angle grows, so the change for the extra minutes is taken away."], "height": ["Multiplying the distance by the ratio from the table gives the height."], "round": ["The question asks for the height to 2 decimal places."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "column" ? `In the ${String(s.inputs[0]).split("°")[0]}° row, under ${String(s.inputs[0]).split("°")[1]}: ${s.value}` : s.id === "mean-difference" ? `${s.op === "subtract" ? "Subtract" : "Add"} the mean difference for ${s.inputs[0]}′ (${s.inputs[1]} in the last place): ${s.value}` : `Height = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value} m`),
+    explain: (s) => (s.id === "column" ? `In the ${String(s.inputs[0]).split("°")[0]}° row, under ${String(s.inputs[0]).split("°")[1]}: ${s.value}` : s.id === "mean-difference" ? `${s.op === "subtract-difference" ? "Subtract" : "Add"} the mean difference for ${s.inputs[0]}′ (${s.inputs[1]} in the last place): ${s.value}` : s.id === "round" ? `Round the height ${s.inputs[0]} to 2 decimal places: ${s.value} m` : `Height = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value} m`),
     domain: [[0, 3], [10, 80], [0, 9], [1, 5]],
     keep: (p) => tableOk(p),
     cap: 400,
@@ -2999,7 +3002,7 @@ export const B14: Def[] = [
           : `A committee of ${r} is chosen at random from ${m} boys and ${w} girls. What is the probability that it has at least one girl?`,
     solve: ([kind, m, w, r, k]) => {
       const all = ncr(m + w, r);
-      if (kind === 2) return { steps: [step("total", "count", PERMC, [m + w, r], all), step("none", "count", PERMC, [m, r], ncr(m, r)), step("complement", "subtract", COMP, [ncr(m, r), all], 1 - ncr(m, r) / all)], answer: 1 - ncr(m, r) / all };
+      if (kind === 2) return { steps: [step("total", "count", PERMC, [m + w, r], all), step("none", "count", PERMC, [m, r], ncr(m, r)), step("complement", "divide", COMP, [all - ncr(m, r), all], 1 - ncr(m, r) / all)], answer: 1 - ncr(m, r) / all };
       const fav = ncr(w, k) * ncr(m, r - k);
       return { steps: [step("total", "count", PERMC, [m + w, r], all), step("favourable", "multiply", PERMC, [ncr(w, k), ncr(m, r - k)], fav), step("probability", "divide", PROB, [fav, all], fav / all)], answer: fav / all };
     },
@@ -3040,10 +3043,10 @@ export const B14: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "total": ["Any group of the right size is equally likely, so we count all groups with nCr."], "favourable": ["Choices from different groups are independent, so their counts multiply."], "probability": ["Probability is the number of fitting outcomes divided by the number of all equally likely outcomes."], "none": ["Counting the groups with none of them is easier than counting those with at least one."], "complement": ["'At least one' is everything except 'none', so we take that chance from 1."] };
+      const w: Record<string, string[]> = { "total": ["Any group of the right size is equally likely, so we count all groups with nCr."], "favourable": ["Choices from different groups are independent, so their counts multiply."], "probability": ["Probability is the number of fitting outcomes divided by the number of all equally likely outcomes."], "none": ["Counting the groups with none of them is easier than counting those with at least one."], "complement": ["'At least one' is everything except 'none', so the selections with at least one are all of them take away those with none; divide by all the selections."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "total" ? `All selections: ${s.inputs[0]}C${s.inputs[1]} = ${s.value}` : s.id === "favourable" ? `Favourable: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "none" ? `Selections with no girl: ${s.inputs[0]}C${s.inputs[1]} = ${s.value}` : `P = ${fmt(Number(s.value))}`),
+    explain: (s) => (s.id === "total" ? `All selections: ${s.inputs[0]}C${s.inputs[1]} = ${s.value}` : s.id === "favourable" ? `Favourable: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "none" ? `Selections with no girl: ${s.inputs[0]}C${s.inputs[1]} = ${s.value}` : s.id === "complement" ? `P(at least one girl) = selections with a girl ÷ all selections = ${s.inputs[0]} ÷ ${s.inputs[1]} = ${fmt(Number(s.value))}` : `P = ${fmt(Number(s.value))}`),
     domain: [[0, 2], [2, 8], [2, 8], [2, 4], [0, 4]],
     keep: (p) => ncrOk(p),
     range: [0, 1],
