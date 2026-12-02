@@ -517,54 +517,6 @@
   "atvtp": {
    "arity": 30
   },
-  "au3ce": {
-   "opaque": 60
-  },
-  "auapc": {
-   "opaque": 30
-  },
-  "auapis": {
-   "opaque": 30
-  },
-  "auapk": {
-   "opaque": 13
-  },
-  "auapln": {
-   "opaque": 10
-  },
-  "aubin": {
-   "opaque": 30
-  },
-  "aucen": {
-   "opaque": 60
-  },
-  "audsum": {
-   "opaque": 30
-  },
-  "audt3": {
-   "opaque": 30
-  },
-  "auinv": {
-   "opaque": 30
-  },
-  "auliinf": {
-   "opaque": 25
-  },
-  "aulwp": {
-   "opaque": 60
-  },
-  "aupfr": {
-   "opaque": 15
-  },
-  "auqcs": {
-   "opaque": 60
-  },
-  "auqsplit": {
-   "opaque": 30
-  },
-  "auspd": {
-   "opaque": 30
-  },
   "avdirv": {
    "arity": 10,
    "opaque": 20

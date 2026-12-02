@@ -17,12 +17,12 @@ and claims no arithmetic.
 | | families | steps |
 | --- | --: | --: |
 | all families | 1119 | |
-| breaking the contract | 192 | |
+| breaking the contract | 176 | |
 | wrong | 0 | 0 |
-| opaque | 165 | 5811 |
+| opaque | 149 | 5268 |
 | arity | 35 | 1001 |
 
-## Migrated families (111), checked on up to 400 questions each
+## Migrated families (127), checked on up to 400 questions each
 
 | family | skill | questions | broken steps | answer ≠ last step |
 | --- | --- | --: | --: | --: |
@@ -137,8 +137,24 @@ and claims no arithmetic.
 | `aqshare` | number.shares-dividends | 400 | 0 | 0 |
 | `pint` | calculus.indefinite-integrals | 360 | 0 | 0 |
 | `subst` | calculus.integration-methods | 72 | 0 | 0 |
+| `au3ce` | coordinate.space-coordinates | 400 | 0 | 0 |
+| `auapc` | algebra.arithmetic-sequences | 300 | 0 | 0 |
+| `auapis` | algebra.arithmetic-sequences | 300 | 0 | 0 |
+| `auapk` | algebra.arithmetic-sequences | 400 | 0 | 0 |
+| `auapln` | algebra.arithmetic-sequences | 371 | 0 | 0 |
+| `aubin` | algebra.identities-intro | 400 | 0 | 0 |
+| `aucen` | coordinate.distance | 400 | 0 | 0 |
+| `audsum` | calculus.derivative-rules | 400 | 0 | 0 |
+| `audt3` | algebra.determinants | 400 | 0 | 0 |
+| `auinv` | algebra.determinants | 400 | 0 | 0 |
+| `auliinf` | calculus.limits | 400 | 0 | 0 |
+| `aulwp` | algebra.linear-equations | 400 | 0 | 0 |
+| `aupfr` | calculus.integration-methods | 400 | 0 | 0 |
+| `auqcs` | algebra.quadratics | 400 | 0 | 0 |
+| `auqsplit` | algebra.quadratics | 400 | 0 | 0 |
+| `auspd` | calculus.limits | 95 | 0 | 0 |
 
-## Families still breaking the contract (192)
+## Families still breaking the contract (176)
 
 | family | skill | wrong | opaque | arity |
 | --- | --- | --: | --: | --: |
@@ -311,22 +327,6 @@ and claims no arithmetic.
 | `attotal` | probability.total-probability |  | 30 |  |
 | `atvarea` | vectors.products |  | 30 |  |
 | `atvtp` | vectors.triple-products |  |  | 30 |
-| `au3ce` | coordinate.space-coordinates |  | 60 |  |
-| `auapc` | algebra.arithmetic-sequences |  | 30 |  |
-| `auapis` | algebra.arithmetic-sequences |  | 30 |  |
-| `auapk` | algebra.arithmetic-sequences |  | 13 |  |
-| `auapln` | algebra.arithmetic-sequences |  | 10 |  |
-| `aubin` | algebra.identities-intro |  | 30 |  |
-| `aucen` | coordinate.distance |  | 60 |  |
-| `audsum` | calculus.derivative-rules |  | 30 |  |
-| `audt3` | algebra.determinants |  | 30 |  |
-| `auinv` | algebra.determinants |  | 30 |  |
-| `auliinf` | calculus.limits |  | 25 |  |
-| `aulwp` | algebra.linear-equations |  | 60 |  |
-| `aupfr` | calculus.integration-methods |  | 15 |  |
-| `auqcs` | algebra.quadratics |  | 60 |  |
-| `auqsplit` | algebra.quadratics |  | 30 |  |
-| `auspd` | calculus.limits |  | 30 |  |
 | `avdirv` | number.proportion |  | 20 | 10 |
 | `avlat` | number.multi-multiplication |  |  | 78 |
 | `avlow` | number.equivalent-fractions |  |  | 30 |
