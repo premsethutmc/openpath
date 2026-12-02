@@ -132,6 +132,10 @@ const checkedWorking = (s: Step): string => {
   const symbol = signs[s.op];
   return symbol ? `Work out ${s.inputs.map(x => nf(Number(x))).join(` ${symbol} `)} = ${nf(Number(s.value))}.` : `The working gives ${s.value}.`;
 };
+const readNumber = (w: StepModel, id: string, value: number): Operand => {
+  w.named(id, "read", [], value);
+  return { id, value };
+};
 const workValue = (x: Operand): number => typeof x === "number" ? x : x.value;
 const repeatedProduct = (w: StepModel, prefix: string, base: number, n: number): Operand => {
   if (base === 0 || base === 1) return n === 0 ? 1 : base;
@@ -617,11 +621,13 @@ export const B18: Def[] = [
     prompt: ([p, m, q, n]) => `A curve is given by x = ${sum([[p, pw("t", m)]])}, y = ${sum([[q, pw("t", n)]])}. Find dy/dx in terms of t (t ≠ 0).`,
     solve: ([p, m, q, n]) => {
       const w = stepModel(IMP);
-      const cx = p === 1 ? m : m === 1 ? p : w.op("dx-coefficient", "multiply", [p, m], { competency: DR });
-      const ex = w.op("dx-exponent", "subtract", [m, 1], { competency: DR });
+      const xFactor = readNumber(w, "read-x-coefficient", p), xPower = readNumber(w, "read-x-power", m);
+      const cx = p === 1 ? xPower : m === 1 ? xFactor : w.op("dx-coefficient", "multiply", [xFactor, xPower], { competency: DR });
+      const ex = w.op("dx-exponent", "subtract", [xPower, 1], { competency: DR });
       w.named("dx", "differentiate", [cx, ex], sum([[workValue(cx), pw("t", ex.value)]]), { competency: DR });
-      const cy = q === 1 ? n : n === 1 ? q : w.op("dy-coefficient", "multiply", [q, n], { competency: DR });
-      const ey = w.op("dy-exponent", "subtract", [n, 1], { competency: DR });
+      const yFactor = readNumber(w, "read-y-coefficient", q), yPower = readNumber(w, "read-y-power", n);
+      const cy = q === 1 ? yPower : n === 1 ? yFactor : w.op("dy-coefficient", "multiply", [yFactor, yPower], { competency: DR });
+      const ey = w.op("dy-exponent", "subtract", [yPower, 1], { competency: DR });
       w.named("dy", "differentiate", [cy, ey], sum([[workValue(cy), pw("t", ey.value)]]), { competency: DR });
       const coefficient = w.divide("coefficient", cy, cx);
       const exponent = w.subtract("exponent", ey, ex);
@@ -640,6 +646,10 @@ export const B18: Def[] = [
     variants: () => [],
     stepWhy: (s) =>
       ((w: Record<string, string[]>) => w[s.id] ?? ["This calculation gives a number used in the next step."])({
+        "read-x-coefficient": ["Read the factor in front of the power in the expression for x."],
+        "read-x-power": ["Read the exponent of t in the expression for x."],
+        "read-y-coefficient": ["Read the factor in front of the power in the expression for y."],
+        "read-y-power": ["Read the exponent of t in the expression for y."],
         "dx-coefficient": ["The power rule multiplies the original coefficient of x by its exponent."],
         "dx-exponent": ["The power rule makes the exponent one less."],
         "dx": ["Use the new coefficient and exponent to form the derivative of x."],
@@ -650,7 +660,7 @@ export const B18: Def[] = [
         "exponent": ["When dividing like powers, subtract the exponent in the denominator."],
         "divide": ["The chain rule gives dy/dx as the ratio of the derivatives with respect to t."],
       }),
-    explain: (s) => s.id === "dx" ? `The derivative of x with respect to t is ${s.value}.` : s.id === "dy" ? `The derivative of y with respect to t is ${s.value}.` : s.id === "divide" ? `Combine the coefficient and power of t: dy/dx is ${s.value}.` : checkedWorking(s),
+    explain: (s) => s.id.startsWith("read-") ? `Read the ${s.id.endsWith("-power") ? "exponent" : "coefficient"} of the t term in ${s.id.startsWith("read-x") ? "x" : "y"}: ${s.value}.` : s.id === "dx" ? `The derivative of x with respect to t is ${s.value}.` : s.id === "dy" ? `The derivative of y with respect to t is ${s.value}.` : s.id === "divide" ? `Combine the coefficient and power of t: dy/dx is ${s.value}.` : checkedWorking(s),
     domain: PAR_D,
     keep: parKeep,
     cap: 300,
@@ -1293,7 +1303,8 @@ export const B18: Def[] = [
     solve: ([p, q, , , s]) => {
       const w = stepModel(MVL);
       if (s) w.named("split", "split rational expression", [], "Split off 1 and analyse the remaining fraction");
-      const top = p === 0 ? q : q === 0 ? p : w.add("top-degree", p, q);
+      const xp = readNumber(w, "read-x-power", p), yp = readNumber(w, "read-y-power", q);
+      const top = p === 0 ? yp : q === 0 ? xp : w.add("top-degree", xp, yp);
       const degree = w.subtract("degree", top, 2);
       const idx = degree.value > 0 ? (s ? 1 : 0) : 2;
       w.named("paths", "compare", [degree], idx, { competency: LIM });
@@ -1321,11 +1332,13 @@ export const B18: Def[] = [
     stepWhy: (s) =>
       ((w: Record<string, string[]>) => w[s.id] ?? ["This calculation gives a number used in the next step."])({
         "split": ["The added copy of the denominator contributes the constant 1."],
+        "read-x-power": ["Read the power of x in the remaining numerator; it is zero if x is absent."],
+        "read-y-power": ["Read the power of y in the remaining numerator; it is zero if y is absent."],
         "top-degree": ["Add the powers of x and y to get the total degree of the remaining numerator."],
         "degree": ["Subtract the degree 2 of the denominator to find the power of the distance from the origin."],
         "paths": ["A positive distance exponent forces the fraction to zero; otherwise compare directions or look for unbounded behaviour."],
       }),
-    explain: (s) => s.id === "split" ? "Divide the denominator part of the numerator by itself to get 1; keep the other fraction." : s.id === "paths" ? s.value === 0 ? "In polar form the remaining fraction is bounded by a constant times a positive power of r, so the limit is 0." : s.value === 1 ? "The remaining fraction shrinks to zero and the constant 1 stays, so the limit is 1." : "Along rays the value depends on the direction or is unbounded, so the limit does not exist." : checkedWorking(s),
+    explain: (s) => s.id === "split" ? "Divide the denominator part of the numerator by itself to get 1; keep the other fraction." : s.id === "paths" ? s.value === 0 ? "In polar form the remaining fraction is bounded by a constant times a positive power of r, so the limit is 0." : s.value === 1 ? "The remaining fraction shrinks to zero and the constant 1 stays, so the limit is 1." : "Along rays the value depends on the direction or is unbounded, so the limit does not exist." : s.id.startsWith("read-") ? `Read the exponent of ${s.id.includes("-x-") ? "x" : "y"}: ${s.value}.` : checkedWorking(s),
     domain: MVLX_D,
     keep: mvlxKeep,
     cap: 300,
@@ -2887,7 +2900,8 @@ export const B18: Def[] = [
         const terms = f === 0 ? [{ degree: 2, coefficient: -3 }, { degree: 3, coefficient: 2 }, { degree: 4, coefficient: 1 }] : [{ degree: 5, coefficient: 1 }];
         for (const { degree, coefficient } of terms) {
           if (degree < k) continue;
-          const mult = falling(`term-${degree}-falling`, degree, k);
+          const exponent = readNumber(w, `term-${degree}-read-degree`, degree);
+          const mult = falling(`term-${degree}-falling`, exponent, k);
           const coeff = coefficient === 1 ? mult : w.multiply(`term-${degree}-coefficient`, coefficient, mult);
           const atCentre = degree === k || a === 1 ? coeff : a === 0 ? 0 : w.multiply(`term-${degree}-value`, coeff, repeatedProduct(w, `term-${degree}-centre`, a, degree - k));
           total = total === 0 ? atCentre : w.add(`term-${degree}-sum`, total, atCentre);
@@ -2899,7 +2913,7 @@ export const B18: Def[] = [
         numerator = sign === 1 ? magnitude : w.subtract("signed-derivative", 0, magnitude);
         denominator = repeatedProduct(w, "centre-power", a, f === 1 ? k + 1 : k);
       } else {
-        const half = w.divide("root-half", 1, 2);
+        const half = readNumber(w, "root-half", 0.5);
         numerator = falling("root-falling", half, k);
         denominator = repeatedProduct(w, "root-denominator", a, 2 * k - 1);
       }
@@ -2942,6 +2956,7 @@ export const B18: Def[] = [
       if (s.id === "signed-derivative") return ["Each differentiation changes the sign for a negative power; for log x the first derivative starts positive."];
       if (s.id === "combined-denominator") return ["Dividing the derivative by k factorial multiplies its denominator by k factorial."];
       if (s.id === "divide") return ["Divide the derivative numerator by the combined denominator to read the Taylor coefficient."];
+      if (s.id.endsWith("-read-degree")) return ["Read the exponent before applying the power rule to this term."];
       if (s.id.includes("falling") && s.op === "subtract") return ["Each differentiation lowers the exponent by one, so the next factor is one less."];
       if (s.id.includes("falling")) return ["Multiply by the current exponent for this application of the power rule."];
       if (s.id.includes("factorial")) return ["Multiply by the next whole number in the factorial."];
@@ -2950,7 +2965,7 @@ export const B18: Def[] = [
       if (s.id.endsWith("-sum")) return ["Add the evaluated derivative terms."];
       return ["Multiply by the centre again to form the next power."];
     },
-    explain: (s) => s.id === "method" ? `Taylor’s formula: ${s.value}.` : checkedWorking(s),
+    explain: (s) => s.id === "method" ? `Taylor’s formula: ${s.value}.` : s.id.endsWith("-read-degree") ? `Read the term’s original exponent: ${s.value}.` : s.id === "root-half" ? "Write the square root as the power one half." : checkedWorking(s),
     domain: [[0, 4], [-3, 5], [1, 4]],
     keep: (p) => tyOk(p),
     difficulty: ([f, , k]) => (f === 4 || (f === 0 && k <= 2) ? 1 : f === 3 || k >= 3 ? 3 : 2),
