@@ -3,6 +3,14 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-02",
+   "status": "waiting for approval",
+   "pr": 443,
+   "title": "Checked working for six number and geometry question types",
+   "what": "Break it down now checks the ratios for direct variation, the digits and carries in lattice multiplication, fraction reduction, zero powers, centroid lengths, and unit conversions. Questions, choices and answers are unchanged.",
+   "links": []
+  },
+  {
    "date": "2026-12-01",
    "status": "waiting for approval",
    "title": "80 more kinds of question now show true working: no step states wrong arithmetic any more",

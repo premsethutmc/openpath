@@ -145,9 +145,6 @@
   "ajrstd": {
    "arity": 30
   },
-  "ajsize": {
-   "arity": 5
-  },
   "ajsqm": {
    "arity": 14
   },
@@ -563,22 +560,6 @@
    "opaque": 30
   },
   "auspd": {
-   "opaque": 30
-  },
-  "avdirv": {
-   "arity": 10,
-   "opaque": 20
-  },
-  "avlat": {
-   "arity": 78
-  },
-  "avlow": {
-   "arity": 30
-  },
-  "avzero": {
-   "opaque": 5
-  },
-  "awcen": {
    "opaque": 30
   },
   "dist": {

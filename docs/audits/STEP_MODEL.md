@@ -17,12 +17,12 @@ and claims no arithmetic.
 | | families | steps |
 | --- | --: | --: |
 | all families | 1119 | |
-| breaking the contract | 192 | |
+| breaking the contract | 186 | |
 | wrong | 0 | 0 |
-| opaque | 165 | 5811 |
-| arity | 35 | 1001 |
+| opaque | 162 | 5756 |
+| arity | 31 | 878 |
 
-## Migrated families (111), checked on up to 400 questions each
+## Migrated families (117), checked on up to 400 questions each
 
 | family | skill | questions | broken steps | answer ≠ last step |
 | --- | --- | --: | --: | --: |
@@ -137,8 +137,14 @@ and claims no arithmetic.
 | `aqshare` | number.shares-dividends | 400 | 0 | 0 |
 | `pint` | calculus.indefinite-integrals | 360 | 0 | 0 |
 | `subst` | calculus.integration-methods | 72 | 0 | 0 |
+| `avdirv` | number.proportion | 300 | 0 | 0 |
+| `avlat` | number.multi-multiplication | 320 | 0 | 0 |
+| `avlow` | number.equivalent-fractions | 360 | 0 | 0 |
+| `avzero` | number.exponents | 350 | 0 | 0 |
+| `awcen` | geometry.triangle-concurrency | 172 | 0 | 0 |
+| `ajsize` | number.multiply-divide-powers-of-ten | 129 | 0 | 0 |
 
-## Families still breaking the contract (192)
+## Families still breaking the contract (186)
 
 | family | skill | wrong | opaque | arity |
 | --- | --- | --: | --: | --: |
@@ -189,7 +195,6 @@ and claims no arithmetic.
 | `ajrcmp` | number.ratio |  | 30 |  |
 | `ajrq` | number.rational-numbers |  | 2 |  |
 | `ajrstd` | number.rational-numbers |  |  | 30 |
-| `ajsize` | number.multiply-divide-powers-of-ten |  |  | 5 |
 | `ajsqm` | number.prime-factorisation |  |  | 14 |
 | `akcollatz` | reasoning.conjecture-testing |  |  | 121 |
 | `akdig` | reasoning.conjecture-testing |  |  | 96 |
@@ -327,10 +332,5 @@ and claims no arithmetic.
 | `auqcs` | algebra.quadratics |  | 60 |  |
 | `auqsplit` | algebra.quadratics |  | 30 |  |
 | `auspd` | calculus.limits |  | 30 |  |
-| `avdirv` | number.proportion |  | 20 | 10 |
-| `avlat` | number.multi-multiplication |  |  | 78 |
-| `avlow` | number.equivalent-fractions |  |  | 30 |
-| `avzero` | number.exponents |  | 5 |  |
-| `awcen` | geometry.triangle-concurrency |  | 30 |  |
 | `dist` | algebra.identities-intro |  | 30 |  |
 | `expand` | algebra.identities |  | 60 |  |
