@@ -59,7 +59,10 @@ const fword: Def = {
         st("operation", "choose", FADD, [op ? "take away" : "join"], op ? "subtract" : "add"),
         // step-model@1: the common bottom, each top renamed, the tops combined, the result over the common bottom
         st("common", gcd(b, d) === 1 ? "multiply" : "lcm", EQF, [b, d], l),
+        // derived@1: each top's factor (the common bottom ÷ its own bottom) is a step before it is used
+        st("factor-1", "divide", EQF, [l, b], l / b),
         st("rename-1", "multiply", EQF, [a, l / b], x),
+        st("factor-2", "divide", EQF, [l, d], l / d),
         st("rename-2", "multiply", EQF, [c, l / d], y),
         st("combine", op ? "subtract" : "add", FADD, [x, y], r),
         st("total", "divide", FADD, [r, l], r / l),
@@ -93,7 +96,7 @@ const fword: Def = {
   },
   variants: () => [],
   stepWhy: (s) => {
-    const w: Record<string, string[]> = { "operation": ["The story tells us what to do: putting amounts together means add, and finding what is left or the difference means take away."], "common": ["Fractions can only be added or taken away when the pieces are the same size, so we find a common denominator."], "rename": ["Each fraction is written with that denominator by multiplying its top and bottom by the same number, which keeps its value."], "combine": ["With same-sized pieces, we just add or take away the numbers of pieces."] };
+    const w: Record<string, string[]> = { "operation": ["The story tells us what to do: putting amounts together means add, and finding what is left or the difference means take away."], "common": ["Fractions can only be added or taken away when the pieces are the same size, so we find a common denominator."], "rename": ["Each fraction is written with that denominator by multiplying its top and bottom by the same number, which keeps its value."], "factor-#": ["To reach the common denominator, each bottom is multiplied by some number; dividing the common denominator by it finds that number."], "combine": ["With same-sized pieces, we just add or take away the numbers of pieces."] };
     return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
   },
   explain: (s) =>
@@ -101,6 +104,8 @@ const fword: Def = {
       ? s.value === "add" ? "The story puts two amounts together, so add" : "The story takes one amount away from another, so subtract"
       : s.id === "common"
         ? `A common denominator of ${s.inputs[0]} and ${s.inputs[1]}: ${s.value}`
+        : s.id.startsWith("factor")
+          ? `How many times bigger the new bottom is: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`
         : s.id.startsWith("rename")
           ? `Rename the top: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value} of the new pieces`
           : s.id === "combine"
