@@ -1230,8 +1230,8 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aqsubsep: dy/dx = f(ax + y + c) by a substitution that separates the variables | `MATH.calculus.differential-equations` | 300 | 0 | 25/74/201 | `f36dd600` |
 | aqbinmod: Binary operations modulo n, by a table and on matrices | `MATH.sets-relations.binary-operations` | 186 | 0 | 42/34/110 | `695c7e3b` |
 | arimpl: Implicit differentiation of a second-degree curve | `MATH.calculus.implicit-parametric-differentiation` | 300 | 0 | 20/23/257 | `be122078` |
-| arparam: dy/dx for a curve given in parametric form | `MATH.calculus.implicit-parametric-differentiation` | 300 | 0 | 37/124/139 | `bd4d8d59` |
-| arlogdiff: Logarithmic differentiation of (ax + b) to the power kx | `MATH.calculus.implicit-parametric-differentiation` | 96 | 0 | 4/12/80 | `baf8c27b` |
+| arparam: dy/dx for a curve given in parametric form | `MATH.calculus.implicit-parametric-differentiation` | 300 | 0 | 37/124/139 | `ff1b0738` |
+| arlogdiff: Logarithmic differentiation of (ax + b) to the power kx | `MATH.calculus.implicit-parametric-differentiation` | 96 | 0 | 4/12/80 | `a1aee3e3` |
 | arlhop: Indeterminate limits by l'Hôpital's rule | `MATH.calculus.lhopital` | 151 | 0 | 36/56/59 | `89b5f80e` |
 | arlinapp: Estimating a root by linear approximation | `MATH.calculus.linear-approximation` | 144 | 0 | 12/62/70 | `53d0b540` |
 | arerror: Approximate absolute and percentage errors by differentials | `MATH.calculus.linear-approximation` | 400 | 0 | 95/221/84 | `49c21231` |
@@ -1239,8 +1239,8 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | armvt: The point c in Lagrange's mean value theorem for a cubic | `MATH.calculus.mean-value-theorems` | 266 | 0 | 14/84/168 | `a9fcc968` |
 | armono: Where a cubic is increasing or decreasing | `MATH.calculus.monotonicity` | 180 | 0 | 15/75/90 | `07023765` |
 | armvlim: Limits of functions of two variables (0/0 that simplifies) | `MATH.calculus.multivariable-limits` | 160 | 0 | 10/70/80 | `f41a01ec` |
-| armvlimx: Does a two-variable limit at the origin exist? | `MATH.calculus.multivariable-limits` | 300 | 0 | 40/161/99 | `6a339df3` |
-| arodemod: Growth, decay and Newton's law of cooling | `MATH.calculus.ode-modelling` | 315 | 0 | 45/210/60 | `4559f1ac` |
+| armvlimx: Does a two-variable limit at the origin exist? | `MATH.calculus.multivariable-limits` | 300 | 0 | 40/161/99 | `c8417a73` |
+| arodemod: Growth, decay and Newton's law of cooling | `MATH.calculus.ode-modelling` | 315 | 0 | 45/210/60 | `36b6fbaf` |
 | arpartial: First partial derivatives of a polynomial in x and y | `MATH.calculus.partial-derivatives` | 400 | 0 | 29/143/228 | `29327a8e` |
 | areuler: Euler's theorem for a homogeneous polynomial | `MATH.calculus.partial-derivatives` | 300 | 0 | 16/184/100 | `ced8b34b` |
 | arpfint: Integrating by partial fractions (two linear factors) | `MATH.calculus.partial-fractions-integration` | 400 | 0 | 46/255/99 | `7b7fe305` |
@@ -1248,8 +1248,8 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | armaclaurin: A coefficient in a Maclaurin series | `MATH.calculus.taylor-series` | 105 | 0 | 36/21/48 | `19e021fd` |
 | arvolrev: Volume of a solid of revolution | `MATH.calculus.volumes-of-revolution` | 109 | 0 | 20/57/32 | `c0bedc0e` |
 | argamma: Improper integrals and the gamma integral | `MATH.calculus.improper-gamma-integrals` | 100 | 0 | 24/12/64 | `5767fb0f` |
-| arcircle: Centre and radius of a circle from its general equation | `MATH.coordinate.conics` | 400 | 0 | 16/118/266 | `055fc23b` |
-| arparabola: The focus of a parabola | `MATH.coordinate.conics` | 300 | 0 | 1/5/294 | `14035c72` |
+| arcircle: Centre and radius of a circle from its general equation | `MATH.coordinate.conics` | 400 | 0 | 16/118/266 | `14030742` |
+| arparabola: The focus of a parabola | `MATH.coordinate.conics` | 300 | 0 | 1/5/294 | `d8d5fd12` |
 | areccentric: Eccentricity of an ellipse or a hyperbola | `MATH.coordinate.conics` | 131 | 0 | 15/51/65 | `5ada0d20` |
 | arconicarea: Areas bounded by a parabola or an ellipse | `MATH.coordinate.conics` | 126 | 0 | 30/48/48 | `76997582` |
 | arconicid: Which conic does an equation represent? | `MATH.coordinate.conics` | 300 | 0 | 6/150/144 | `279b05ec` |
@@ -1258,11 +1258,11 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | arcircpos: Is a point inside, on or outside a circle? | `MATH.coordinate.conics` | 300 | 0 | 188/21/91 | `0b70eb55` |
 | arconprop: Latus rectum, directrix, foci and axes of a parabola, ellipse or hyperbola | `MATH.coordinate.conics` | 400 | 0 | 54/108/238 | `c3ff1d43` |
 | arconeq: The equation of an ellipse or a hyperbola from given data | `MATH.coordinate.conics` | 192 | 0 | 48/96/48 | `c08a277f` |
-| arparaeq: The equation of a parabola from its focus, directrix, a point or its latus rectum | `MATH.coordinate.conics` | 432 | 0 | 48/288/96 | `350c5ec0` |
+| arparaeq: The equation of a parabola from its focus, directrix, a point or its latus rectum | `MATH.coordinate.conics` | 432 | 0 | 48/288/96 | `f69ddeea` |
 | arconapp: Conics in real life: arches, reflectors, cables and orbits | `MATH.coordinate.conics` | 400 | 0 | 169/63/168 | `75318030` |
 | arxyconic: Which conic does a general second-degree equation with an xy term represent? | `MATH.coordinate.conics` | 300 | 0 | 0/200/100 | `7c270b6a` |
 | arrolle: The point c in Rolle's theorem | `MATH.calculus.mean-value-theorems` | 289 | 0 | 33/80/176 | `6ea868e8` |
-| artaylor: A coefficient in the Taylor series about a point a | `MATH.calculus.taylor-series` | 115 | 0 | 44/26/45 | `04b85ba5` |
+| artaylor: A coefficient in the Taylor series about a point a | `MATH.calculus.taylor-series` | 115 | 0 | 44/26/45 | `b90c1d5f` |
 | arlhinf: l'Hôpital's rule for ∞/∞, 0 × ∞ and ∞ − ∞ | `MATH.calculus.lhopital` | 152 | 0 | 36/72/44 | `3de0e111` |
 | armvcont: Is a function of two variables continuous at the origin? | `MATH.calculus.multivariable-limits` | 176 | 0 | 140/24/12 | `15aceac2` |
 | arlinapp2: The total differential and the linear approximation of f(x, y) | `MATH.calculus.linear-approximation` | 300 | 0 | 18/119/163 | `d1027ead` |
