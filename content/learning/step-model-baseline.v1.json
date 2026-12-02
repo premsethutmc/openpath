@@ -100,56 +100,8 @@
   "agspdc": {
    "opaque": 60
   },
-  "ahid": {
-   "opaque": 23
-  },
-  "ahnth": {
-   "opaque": 60
-  },
-  "ahparx": {
-   "opaque": 15
-  },
-  "ahpyr": {
-   "opaque": 30
-  },
-  "ahvary": {
-   "opaque": 60
-  },
-  "aidword": {
-   "opaque": 30
-  },
-  "aihollow": {
-   "opaque": 51
-  },
-  "aiwiper": {
-   "opaque": 27
-  },
-  "ajbase": {
-   "arity": 122
-  },
-  "ajci": {
-   "arity": 30
-  },
-  "ajcmul": {
-   "arity": 30
-  },
-  "ajrat": {
-   "opaque": 30
-  },
-  "ajrcmp": {
-   "opaque": 30
-  },
-  "ajrq": {
-   "opaque": 2
-  },
-  "ajrstd": {
-   "arity": 30
-  },
   "ajsize": {
    "arity": 5
-  },
-  "ajsqm": {
-   "arity": 14
   },
   "akcollatz": {
    "arity": 121

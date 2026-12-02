@@ -17,12 +17,12 @@ and claims no arithmetic.
 | | families | steps |
 | --- | --: | --: |
 | all families | 1119 | |
-| breaking the contract | 192 | |
+| breaking the contract | 176 | |
 | wrong | 0 | 0 |
-| opaque | 165 | 5811 |
-| arity | 35 | 1001 |
+| opaque | 154 | 5453 |
+| arity | 30 | 775 |
 
-## Migrated families (111), checked on up to 400 questions each
+## Migrated families (127), checked on up to 400 questions each
 
 | family | skill | questions | broken steps | answer ≠ last step |
 | --- | --- | --: | --: | --: |
@@ -137,8 +137,24 @@ and claims no arithmetic.
 | `aqshare` | number.shares-dividends | 400 | 0 | 0 |
 | `pint` | calculus.indefinite-integrals | 360 | 0 | 0 |
 | `subst` | calculus.integration-methods | 72 | 0 | 0 |
+| `ahid` | algebra.identities | 333 | 0 | 0 |
+| `ahnth` | sequences.explicit-recursive-rules | 300 | 0 | 0 |
+| `ahparx` | geometry.parallel-angles | 400 | 0 | 0 |
+| `ahpyr` | algebra.algebra-simplify | 300 | 0 | 0 |
+| `ahvary` | algebra.inverse-proportion | 120 | 0 | 0 |
+| `aidword` | number.decimal-product | 400 | 0 | 0 |
+| `aihollow` | measurement.cylinder | 400 | 0 | 0 |
+| `aiwiper` | measurement.sectors | 177 | 0 | 0 |
+| `ajbase` | number.number-bases | 400 | 0 | 0 |
+| `ajci` | number.compound-interest | 400 | 0 | 0 |
+| `ajcmul` | number.cubes | 101 | 0 | 0 |
+| `ajrat` | number.ratio | 400 | 0 | 0 |
+| `ajrcmp` | number.ratio | 400 | 0 | 0 |
+| `ajrq` | number.rational-numbers | 400 | 0 | 0 |
+| `ajrstd` | number.rational-numbers | 400 | 0 | 0 |
+| `ajsqm` | number.prime-factorisation | 173 | 0 | 0 |
 
-## Families still breaking the contract (192)
+## Families still breaking the contract (176)
 
 | family | skill | wrong | opaque | arity |
 | --- | --- | --: | --: | --: |
@@ -174,23 +190,7 @@ and claims no arithmetic.
 | `agpctd` | number.percent-intro |  |  | 30 |
 | `agptest` | number.primes |  | 18 |  |
 | `agspdc` | measurement.time-speed-intro |  | 60 |  |
-| `ahid` | algebra.identities |  | 23 |  |
-| `ahnth` | sequences.explicit-recursive-rules |  | 60 |  |
-| `ahparx` | geometry.parallel-angles |  | 15 |  |
-| `ahpyr` | algebra.algebra-simplify |  | 30 |  |
-| `ahvary` | algebra.inverse-proportion |  | 60 |  |
-| `aidword` | number.decimal-product |  | 30 |  |
-| `aihollow` | measurement.cylinder |  | 51 |  |
-| `aiwiper` | measurement.sectors |  | 27 |  |
-| `ajbase` | number.number-bases |  |  | 122 |
-| `ajci` | number.compound-interest |  |  | 30 |
-| `ajcmul` | number.cubes |  |  | 30 |
-| `ajrat` | number.ratio |  | 30 |  |
-| `ajrcmp` | number.ratio |  | 30 |  |
-| `ajrq` | number.rational-numbers |  | 2 |  |
-| `ajrstd` | number.rational-numbers |  |  | 30 |
 | `ajsize` | number.multiply-divide-powers-of-ten |  |  | 5 |
-| `ajsqm` | number.prime-factorisation |  |  | 14 |
 | `akcollatz` | reasoning.conjecture-testing |  |  | 121 |
 | `akdig` | reasoning.conjecture-testing |  |  | 96 |
 | `akfmean` | statistics.median-mode |  | 30 |  |
