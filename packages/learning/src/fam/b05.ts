@@ -4,6 +4,7 @@
  * tenths and hundredths, even and odd, large numbers in the Indian system, × and ÷ by 10, 100, 1000, rounding,
  * and multi-step money and capacity problems. Written by OpenPath; CC0.
  */
+import { runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { numericValue } from "../answer-types";
 
@@ -913,7 +914,7 @@ export const B05: Def[] = [
       const unit = ctx === 1 ? "cm" : "m";
       return `A rectangular ${thing} is ${b} ${unit} long and ${a} ${unit} wide. ${need ? round : cover}?`;
     },
-    solve: ([need, a, b]) => (need ? { steps: [{ id: "perimeter", op: "add", competency: PERIM, inputs: [a, b, a, b], value: 2 * (a + b) }], answer: 2 * (a + b) } : { steps: [{ id: "area", op: "multiply", competency: AREA, inputs: [a, b], value: a * b }], answer: a * b }),
+    solve: ([need, a, b]) => (need ? { steps: runningSteps("perimeter", "add", PERIM, [a, b, a, b]), answer: 2 * (a + b) } : { steps: [{ id: "area", op: "multiply", competency: AREA, inputs: [a, b], value: a * b }], answer: a * b }),
     // independent: for covering, lay the unit squares row by row; for going round, walk the edge one unit at a time
     validate: ([need, a, b], v) => {
       let n = 0;
@@ -933,8 +934,8 @@ export const B05: Def[] = [
     variants: () => [],
     stepWhy: (s) => (s.id === "area"
         ? ["Covering a surface is about the space inside, which is the area, so we count the squares in rows."]
-        : ["Going round the edge is about the distance around, which is the perimeter, so we add all four sides."]),
-    explain: (s) => (s.id === "area" ? `Covering needs the area: ${s.inputs[0]} rows of ${s.inputs[1]} squares = ${s.value}` : `Going round needs the perimeter: ${s.inputs[1]} + ${s.inputs[0]} + ${s.inputs[1]} + ${s.inputs[0]} = ${s.value}`),
+        : ["Going round the edge is about the distance around, which is the perimeter, so we add all four sides, one at a time."]),
+    explain: (s) => (s.id === "area" ? `Covering needs the area: ${s.inputs[0]} rows of ${s.inputs[1]} squares = ${s.value}` : s.id === "perimeter1" ? `Going round needs the perimeter: start with two sides, ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "perimeter2" ? `Add the third side: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : `Add the fourth side: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value} all the way round`),
     figure: ([need, a, b, ctx]) => ({ type: "shape", kind: "rectangle", lengths: [`${b} ${ctx === 1 ? "cm" : "m"}`, `${a} ${ctx === 1 ? "cm" : "m"}`] }),
     domain: [[0, 1], [2, 15], [3, 16], [0, 2]],
     cap: 400,
@@ -1330,8 +1331,12 @@ export const B05: Def[] = [
       steps: [
         { id: "tenths", op: "place", competency: DEC, inputs: [t], value: t / 10 },
         { id: "hundredths", op: "place", competency: DEC, inputs: [h], value: h / 100 },
-        // step-model@1: the wholes, the tenths and the hundredths, added as numbers
-        { id: "total", op: "add", competency: DEC, inputs: [w, t / 10, h / 100], value: ds(100 * w + 10 * t + h) },
+        // step-model@1: the wholes, the tenths and the hundredths, added as numbers. derived@1: two at a time, leaving out a
+        // place that has none (so no running total is already the answer)
+        ...((xs: number[]): Step[] => xs.slice(1).map((x, k) => {
+          const last = k === xs.length - 2, before = Number(xs.slice(0, k + 1).reduce((a, b) => a + b, 0).toFixed(2));
+          return { id: last ? "total" : "total-sum", op: "add", competency: DEC, inputs: [before, x], value: last ? ds(100 * w + 10 * t + h) : Number((before + x).toFixed(2)) };
+        }))([w, t / 10, h / 100].filter((x) => x !== 0)),
       ],
       answer: ds(100 * w + 10 * t + h),
     }),
@@ -1356,7 +1361,7 @@ export const B05: Def[] = [
         : s.id === "hundredths"
           ? ["The second digit after the point counts hundredths."]
           : ["The number is all its place values added together."]),
-    explain: (s) => (s.id === "tenths" ? `${s.inputs[0]} tenths = ${ds(10 * Number(s.inputs[0]))}` : s.id === "hundredths" ? `${s.inputs[0]} hundredths = ${ds(Number(s.inputs[0]))}` : `Put the wholes, tenths and hundredths together: ${s.inputs[0]} + ${ds(Math.round(100 * Number(s.inputs[1])))} + ${ds(Math.round(100 * Number(s.inputs[2])))} = ${s.value}`),
+    explain: (s) => (s.id === "tenths" ? `${s.inputs[0]} tenths = ${ds(10 * Number(s.inputs[0]))}` : s.id === "hundredths" ? `${s.inputs[0]} hundredths = ${ds(Number(s.inputs[0]))}` : `Put the place values together: ${ds(Math.round(100 * Number(s.inputs[0])))} + ${ds(Math.round(100 * Number(s.inputs[1])))} = ${s.value}`),
     domain: [[0, 5], [0, 9], [0, 9]],
     cap: 400,
     difficulty: ([w, t, h]) => (t === 0 || h === 0 ? 3 : w === 0 ? 1 : 2),
