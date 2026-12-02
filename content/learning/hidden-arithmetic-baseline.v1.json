@@ -2,10 +2,10 @@
   "version": "hidden-arithmetic@1",
   "samples": 8,
   "counts": {
-    "exposed": 413,
-    "partly-hidden": 75,
-    "hidden": 148,
-    "no-arithmetic": 483
+    "exposed": 426,
+    "partly-hidden": 80,
+    "hidden": 143,
+    "no-arithmetic": 470
   },
   "families": {
     "aamake": {
@@ -18,10 +18,6 @@
     },
     "abcupord": {
       "verdict": "hidden",
-      "hiddenSteps": 1
-    },
-    "abdisp": {
-      "verdict": "partly-hidden",
       "hiddenSteps": 1
     },
     "abmiss": {
@@ -196,6 +192,10 @@
       "verdict": "partly-hidden",
       "hiddenSteps": 1
     },
+    "afmissd": {
+      "verdict": "partly-hidden",
+      "hiddenSteps": 1
+    },
     "afpie": {
       "verdict": "hidden",
       "hiddenSteps": 1
@@ -220,10 +220,6 @@
       "verdict": "hidden",
       "hiddenSteps": 2
     },
-    "agmix": {
-      "verdict": "hidden",
-      "hiddenSteps": 1
-    },
     "agpct": {
       "verdict": "hidden",
       "hiddenSteps": 1
@@ -231,10 +227,6 @@
     "agspdc": {
       "verdict": "hidden",
       "hiddenSteps": 2
-    },
-    "ahrhy": {
-      "verdict": "hidden",
-      "hiddenSteps": 1
     },
     "ahtile": {
       "verdict": "partly-hidden",
@@ -248,6 +240,10 @@
       "verdict": "hidden",
       "hiddenSteps": 2
     },
+    "ajdisc": {
+      "verdict": "partly-hidden",
+      "hiddenSteps": 1
+    },
     "ajfspl": {
       "verdict": "partly-hidden",
       "hiddenSteps": 1
@@ -259,6 +255,10 @@
     "ajrline": {
       "verdict": "partly-hidden",
       "hiddenSteps": 2
+    },
+    "ajsi": {
+      "verdict": "partly-hidden",
+      "hiddenSteps": 1
     },
     "akfreq": {
       "verdict": "partly-hidden",
@@ -425,8 +425,8 @@
       "hiddenSteps": 1
     },
     "apbin": {
-      "verdict": "hidden",
-      "hiddenSteps": 1
+      "verdict": "partly-hidden",
+      "hiddenSteps": 2
     },
     "apcartn": {
       "verdict": "partly-hidden",
@@ -439,6 +439,10 @@
     "apconj": {
       "verdict": "hidden",
       "hiddenSteps": 1
+    },
+    "apexlog": {
+      "verdict": "hidden",
+      "hiddenSteps": 2
     },
     "apgent": {
       "verdict": "partly-hidden",
@@ -532,10 +536,6 @@
       "verdict": "hidden",
       "hiddenSteps": 1
     },
-    "aqking": {
-      "verdict": "hidden",
-      "hiddenSteps": 1
-    },
     "aqlinde": {
       "verdict": "hidden",
       "hiddenSteps": 1
@@ -560,10 +560,6 @@
       "verdict": "hidden",
       "hiddenSteps": 1
     },
-    "archain": {
-      "verdict": "hidden",
-      "hiddenSteps": 1
-    },
     "arcirceq": {
       "verdict": "hidden",
       "hiddenSteps": 1
@@ -582,10 +578,6 @@
     },
     "areccentric": {
       "verdict": "hidden",
-      "hiddenSteps": 1
-    },
-    "arerror": {
-      "verdict": "partly-hidden",
       "hiddenSteps": 1
     },
     "argamma": {
@@ -641,12 +633,12 @@
       "hiddenSteps": 2
     },
     "asangl": {
-      "verdict": "hidden",
-      "hiddenSteps": 1
+      "verdict": "partly-hidden",
+      "hiddenSteps": 2
     },
     "asbayes": {
       "verdict": "partly-hidden",
-      "hiddenSteps": 4
+      "hiddenSteps": 1
     },
     "asbinmv": {
       "verdict": "hidden",
@@ -724,6 +716,10 @@
       "verdict": "hidden",
       "hiddenSteps": 1
     },
+    "asplang": {
+      "verdict": "partly-hidden",
+      "hiddenSteps": 2
+    },
     "asroot": {
       "verdict": "hidden",
       "hiddenSteps": 1
@@ -762,6 +758,10 @@
     },
     "atcross": {
       "verdict": "hidden",
+      "hiddenSteps": 1
+    },
+    "atcv": {
+      "verdict": "partly-hidden",
       "hiddenSteps": 1
     },
     "atdbl": {
