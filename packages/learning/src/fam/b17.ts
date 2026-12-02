@@ -1577,7 +1577,7 @@ export const B17: Def[] = [
     parse: none,
     reject: ([kind, a, b]) => (kind < 0 || kind > 4 || a < 0 || a > 15 || b > 40 || b - a < 2 || (kind === 3 && a < 2) ? "∫ₐᵇ g(x)/(g(x) + g(a + b − x)) dx for √x, x², x³, log x or eˣ." : null),
     prompt: ([kind, a, b]) => `Evaluate ${intg(a, b)} ${KING[kind][0](a + b)} dx.`,
-    solve: ([, a, b]) => ({ steps: [step("reflect", "substitute", DIP, [a + b], "I = ∫ g(a + b − x)/(g(a + b − x) + g(x)) dx"), step("add", "add", DIP, [b, a], b - a), step("halve", "divide", DEFI, [2], (b - a) / 2)], answer: (b - a) / 2 }),
+    solve: ([, a, b]) => ({ steps: [step("reflect", "substitute", DIP, [a + b], "I = ∫ g(a + b − x)/(g(a + b − x) + g(x)) dx"), step("add", "subtract", DIP, [b, a], b - a), step("halve", "divide", DEFI, [b - a, 2], (b - a) / 2)], answer: (b - a) / 2 }),
     // independent: Simpson's rule on the integrand itself
     validate: ([kind, a, b], v) => typeof v === "number" && Math.abs(simpson((x) => KING[kind][1](x, a + b), a, b, 20000) - v) < 1e-4,
     bugs: ([, a, b]) => {
@@ -1592,7 +1592,7 @@ export const B17: Def[] = [
         "add": ["Adding the two forms, the tops add to the bottom, so the integrand becomes 1. The integral of 1 is just the length of the interval."],
         "halve": ["That sum is twice the integral, so halve it."],
       }),
-    explain: (s) => (s.id === "reflect" ? `Replace x by ${s.inputs[0]} − x: ${s.value}` : s.id === "add" ? `Add the two forms: 2I = ∫ 1 dx = ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : `So I = ${F(Number(s.value))}`),
+    explain: (s) => (s.id === "reflect" ? `Replace x by ${s.inputs[0]} − x: ${s.value}` : s.id === "add" ? `Add the two forms: 2I = ∫ 1 dx = ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : `Halve 2I, so I = ${s.inputs[0]} ÷ 2 = ${F(Number(s.value))}`),
     // the answer (b − a)/2 is the smallest of the explained answers: further options below or above it, varying
     distractors: ([kind, a, b]) => [[(b - a) / 4, (b - a) / 3], [(b - a) / 4, b - a + 1], [b - a + 1, b - a + 2]][(kind + a + 2 * b) % 3],
     domain: [[0, 4], [0, 15], [1, 40]],

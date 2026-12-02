@@ -140,11 +140,20 @@ test("single gap: probe -> lesson (with its recovery id) -> fresh unaided goal q
   assert.match((r.last as Extract<DeepScreen, { kind: "end" }>).title, /Solved after help/);
 });
 
-test("multi gap (default settings): several gaps taught bottom-up in one sitting, then fresh unaided goal questions", () => {
-  const s = seedWrong("multi");
-  const r = runApp(s, multi());
+// step-model@1 (#434): with every family's working true, recovery checks more of the arithmetic underneath, so five gaps can take
+// more than one sitting of 40; a pause resumes in a later sitting on the same path (the short-sitting case below checks how)
+test("multi gap (default settings): several gaps taught bottom-up over one or more sittings, then fresh unaided goal questions", () => {
+  let s = seedWrong("multi");
+  let r = runApp(s, multi());
+  let all = r;
+  for (let k = 0; k < 3 && screenOf(s, ORIG).state.phase === "pause"; k++) {
+    s = reload(s, SITTING_GAP_MS + 60_000);
+    r = runApp(s, multi());
+    all = { screens: [...all.screens, ...r.screens], asks: [...all.asks, ...r.asks], last: r.last };
+  }
   assert.equal(r.last.state.phase, "solved_after_help", r.last.state.reason);
   assert.ok(teachRecs(s).length >= 3, `several gaps taught: ${teachRecs(s).map((t) => t.competency).join(", ")}`);
+  r = all;
   const goal = r.asks.filter((a) => a.phase === "return");
   assert.ok(goal.length >= 2 && goal.slice(-2).every((a) => a.correct) && goal.every((a) => exposureKey(a.qid) !== exposureKey(ORIG)));
   for (const g of goal) assert.equal(question(g.qid.replace(/:(mc|w)$/, "")).competency, OWN);

@@ -449,7 +449,11 @@ export const B11: Def[] = [
     reject: ([m, e]) => (m < 101 || m > 999 || m % 10 === 0 || e < -3 || e > 8 || (e >= 0 && e <= 1) ? "a with three significant digits; powers 10² to 10⁸ or 10⁻¹ to 10⁻³." : null),
     prompt: ([m, e]) => `Write ${sciA(m)} × 10${sup(e)} as an ordinary number.`,
     solve: ([m, e]) => ({
-      steps: [{ id: "shift", op: "multiply", competency: SCI, inputs: [sciA(m), e], value: sciValue(m, e) }],
+      // step-model@1: 10 to the power |e| as repeated multiplication, then the number multiplied by it (e ≥ 0) or divided by it (e < 0)
+      steps: [
+        ...(Math.abs(e) > 1 ? [{ id: "ten", op: "multiply", competency: SCI, inputs: Array(Math.abs(e)).fill(10), value: 10 ** Math.abs(e) }] : []),
+        { id: "shift", op: e >= 0 ? "multiply" : "divide", competency: SCI, inputs: [m / 100, 10 ** Math.abs(e)], value: sciValue(m, e) },
+      ],
       answer: sciValue(m, e),
     }),
     // independent: divide or multiply the answer by 10 until it lies between 1 and 10, counting the steps
@@ -482,10 +486,14 @@ export const B11: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "shift": ["Multiplying by a power of ten moves the point right; a negative power means dividing by ten that many times, so the point moves left."] };
+      const w: Record<string, string[]> = { "ten": ["10 to a power is 1 followed by that many zeros; a negative power means dividing by it instead."], "shift": ["Multiplying by a power of ten moves the point right; a negative power means dividing by ten that many times, so the point moves left."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (Number(s.inputs[1]) > 0 ? `Multiply ${s.inputs[0]} by 10, ${s.inputs[1]} times: move the point ${s.inputs[1]} places to the right to get ${s.value}` : `Divide ${s.inputs[0]} by 10, ${-Number(s.inputs[1])} ${Number(s.inputs[1]) === -1 ? "time" : "times"}: move the point ${-Number(s.inputs[1])} places to the left to get ${s.value}`),
+    explain: (s) => {
+      if (s.id === "ten") return `10 to the power ${s.inputs.length} is ${s.inputs.join(" × ")} = ${s.value}`;
+      const k = String(s.inputs[1]).length - 1;
+      return s.op === "multiply" ? `Multiply ${s.inputs[0]} by ${s.inputs[1]}: move the point ${k} ${k === 1 ? "place" : "places"} to the right to get ${s.value}` : `Divide ${s.inputs[0]} by ${s.inputs[1]}: move the point ${k} ${k === 1 ? "place" : "places"} to the left to get ${s.value}`;
+    },
     // powers down to 10⁻³ only, so the answer and every option are written in ordinary place-value notation
     domain: [[101, 999], [-3, 8]],
     keep: ([m, e]) => m % 10 !== 0 && (e < 0 || e >= 2),
@@ -1219,7 +1227,7 @@ export const B11: Def[] = [
       steps: [
         { id: "count", op: "count", competency: CONJ, inputs: [2 * n - 1], value: n },
         op2("square", "multiply", CONJ, n, n, n * n),
-        ...(s ? [op2("start-square", "multiply", CONJ, s, s, s * s), { id: "remove", op: "subtract", competency: CONJ, inputs: [n * n, s * s, 2 * s - 1], value: n * n - s * s } as Step] : []),
+        ...(s ? [op2("start-square", "multiply", CONJ, s, s, s * s), { id: "remove", op: "subtract", competency: CONJ, inputs: [n * n, s * s], value: n * n - s * s } as Step] : []),
       ],
       answer: n * n - s * s,
     }),
@@ -1239,7 +1247,7 @@ export const B11: Def[] = [
       const w: Record<string, string[]> = { "count": ["The odd numbers from 1 make a square pattern: the first n of them always add to n²."], "square": ["The first n odd numbers add up to n × n, so we square the count."], "start-square": ["The odd numbers before the start, 1 + 3 + … , also make a square: count them and multiply the count by itself."], "remove": ["The sum wanted does not start at 1, so we take away the odd numbers before it, which also make a square."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "count" ? `From 1 to ${s.inputs[0]} there are ${s.value} odd numbers` : s.id === "start-square" ? `The ${s.inputs[0]} odd numbers before the start add to ${s.inputs[0]} × ${s.inputs[0]} = ${s.value}` : s.id === "square" ? `So 1 + 3 + … + ${2 * Number(s.inputs[0]) - 1} = ${s.inputs[0]}² = ${s.value}` : `Take away 1 + 3 + … + ${s.inputs[2]} = ${Math.sqrt(Number(s.inputs[1]))}² = ${s.inputs[1]}: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "count" ? `From 1 to ${s.inputs[0]} there are ${s.value} odd numbers` : s.id === "start-square" ? `The ${s.inputs[0]} odd numbers before the start add to ${s.inputs[0]} × ${s.inputs[0]} = ${s.value}` : s.id === "square" ? `So 1 + 3 + … + ${2 * Number(s.inputs[0]) - 1} = ${s.inputs[0]}² = ${s.value}` : `Take away 1 + 3 + … + ${2 * Math.sqrt(Number(s.inputs[1])) - 1} = ${Math.sqrt(Number(s.inputs[1]))}² = ${s.inputs[1]}: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`),
     domain: [[4, 50], [0, 20]],
     keep: ([n, s]) => s <= n - 3 && (s === 0 || s >= 2 || n <= 20),
     cap: 300,
@@ -1271,12 +1279,15 @@ export const B11: Def[] = [
       const { d, pos } = divData(di, s);
       const x = divSolve(di, s)!;
       const known = d.filter((_, i) => i !== pos);
-      const step: Step =
-        D === 11
-            ? { id: "alternate", op: "subtract", competency: DIV, inputs: [d.filter((_, i) => i !== pos && (d.length - 1 - i) % 2 === 0).reduce((a, b) => a + b, 0), d.filter((_, i) => i !== pos && (d.length - 1 - i) % 2 === 1).reduce((a, b) => a + b, 0)], value: x }
-            : { id: "digit-sum", op: "add", competency: DIV, inputs: known, value: sum(known) };
+      // step-model@1: for 11, each group of alternate digits (box left out) is added, then the second sum taken from the first
+      const steps: Step[] = [];
+      if (D === 11) {
+        const g = [0, 1].map((r) => d.filter((_, i) => i !== pos && (d.length - 1 - i) % 2 === r));
+        g.forEach((xs, r) => { if (xs.length > 1) steps.push({ id: r ? "alt-even" : "alt-odd", op: "add", competency: DIV, inputs: xs, value: sum(xs) }); });
+        steps.push({ id: "alternate", op: "subtract", competency: DIV, inputs: [sum(g[0]), sum(g[1])], value: sum(g[0]) - sum(g[1]) });
+      } else steps.push({ id: "digit-sum", op: "add", competency: DIV, inputs: known, value: sum(known) });
       // the choice says why: the digit sum (or the alternate sums) it makes, and that no smaller digit does
-      return { steps: [step, { id: "digit", op: "choose", competency: DIV, inputs: D === 11 ? [D] : [D, sum(known)], value: x }], answer: x };
+      return { steps: [...steps, { id: "digit", op: "choose", competency: DIV, inputs: D === 11 ? [D] : [D, sum(known)], value: x }], answer: x };
     },
     // independent: try every digit from 0 in the full number and divide
     validate: ([di, s], v) => {
@@ -1311,10 +1322,10 @@ export const B11: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "digit-sum": ["A number is divisible by 3 or 9 when its digit sum is, so we add the known digits."], "digit": ["We try the smallest digits first, so the first one that works is the smallest."], "alternate": ["A number is divisible by 11 when the difference of the sums of alternate digits is a multiple of 11 (or 0)."] };
+      const w: Record<string, string[]> = { "digit-sum": ["A number is divisible by 3 or 9 when its digit sum is, so we add the known digits."], "digit": ["We try the smallest digits first, so the first one that works is the smallest."], "alternate": ["A number is divisible by 11 when the difference of the sums of alternate digits is a multiple of 11 (or 0)."], "alt-odd": ["For 11 we need the sums of alternate digits, so we add every other digit, starting from the ones."], "alt-even": ["For 11 we need the sums of alternate digits, so we add the other digits too."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "digit-sum" ? `The known digits add to ${s.inputs.join(" + ")} = ${s.value}` : s.id === "alternate" ? `Alternate digits from the right: one group adds to ${s.inputs[0]}, the other to ${s.inputs[1]} (not counting the box)` : digitWhy(s)),
+    explain: (s) => (s.id === "digit-sum" ? `The known digits add to ${s.inputs.join(" + ")} = ${s.value}` : s.id === "alt-odd" || s.id === "alt-even" ? `${s.id === "alt-odd" ? "Ones, hundreds, … digits" : "Tens, thousands, … digits"} (not the box): ${s.inputs.join(" + ")} = ${s.value}` : s.id === "alternate" ? `Alternate digits from the right: one group adds to ${s.inputs[0]}, the other to ${s.inputs[1]} (not counting the box); ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : digitWhy(s)),
     domain: [[0, 3], [0, 149]],
     keep: ([di, s]) => divSolve(di, s) !== null,
     cap: 400,
@@ -1426,7 +1437,12 @@ export const B11: Def[] = [
       const P = x % 10;
       const c = P + (y % 10) >= 10 ? 1 : 0;
       const Q = Math.floor(y / 10);
-      const steps: Step[] = [{ id: "ones", op: "subtract", competency: DIG, inputs: [S % 10, y % 10], value: P }];
+      // step-model@1: when the answer's ones digit is smaller, the column made 10 or more: regroup to ten more, then take away
+      const short = S % 10 < y % 10;
+      const steps: Step[] = [
+        ...(short ? [{ id: "regroup", op: "regroup", competency: SUBR, inputs: [S % 10], value: (S % 10) + 10 } as Step] : []),
+        { id: "ones", op: "subtract", competency: DIG, inputs: [short ? (S % 10) + 10 : S % 10, y % 10], value: P },
+      ];
       if (w) {
         steps.push({ id: "carry", op: "compare", competency: ADDR, inputs: [P, y % 10], value: c });
         steps.push({ id: "tens", op: "subtract", competency: DIG, inputs: [Math.floor(S / 10), Math.floor(x / 10), c], value: Q });
@@ -1450,10 +1466,10 @@ export const B11: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "ones": ["Column addition starts at the ones, so we work out the ones digit first."], "carry": ["Anything 10 or more in a column carries 1 to the next column, so we check for a carry."], "tens": ["The tens column adds the tens digits and any carry."] };
+      const w: Record<string, string[]> = { "regroup": ["P + the ones digit ends in a smaller digit, so the ones column made 10 or more and carried a ten."], "ones": ["Column addition starts at the ones, so we work out the ones digit first."], "carry": ["Anything 10 or more in a column carries 1 to the next column, so we check for a carry."], "tens": ["The tens column adds the tens digits and any carry."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "ones" ? `Ones column: P + ${s.inputs[1]} ends in ${s.inputs[0]}, so P = ${s.value}` : s.id === "carry" ? (s.value ? `${s.inputs[0]} + ${s.inputs[1]} = ${Number(s.inputs[0]) + Number(s.inputs[1])}: carry 1 ten` : `${s.inputs[0]} + ${s.inputs[1]} = ${Number(s.inputs[0]) + Number(s.inputs[1])}: nothing to carry`) : `Tens: ${s.inputs[1]} + Q + ${s.inputs[2]} = ${s.inputs[0]}, so Q = ${s.value}`),
+    explain: (s) => (s.id === "regroup" ? `P + something ends in ${s.inputs[0]}, which is too small, so the ones made ${s.value}` : s.id === "ones" ? `Ones column: P + ${s.inputs[1]} = ${s.inputs[0]}, so P = ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "carry" ? (s.value ? `${s.inputs[0]} + ${s.inputs[1]} = ${Number(s.inputs[0]) + Number(s.inputs[1])}: carry 1 ten` : `${s.inputs[0]} + ${s.inputs[1]} = ${Number(s.inputs[0]) + Number(s.inputs[1])}: nothing to carry`) : `Tens: ${s.inputs[1]} + Q + ${s.inputs[2]} = ${s.inputs[0]}, so Q = ${s.value}`),
     domain: [[10, 99], [10, 99], [0, 1]],
     keep: ([x, y]) => x % 10 !== Math.floor(y / 10),
     cap: 400,
