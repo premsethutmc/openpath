@@ -8925,7 +8925,8 @@
        "math": [
         "Change 3,260 paise into rupees. Write the answer in rupees, like 4.50.",
         "3,260 paise holds 32 groups of 100 paise: ₹32",
-        "60 paise are left over, written after the point"
+        "60 paise are left over, written after the point",
+        "Write 32 rupees and 60 paise as ₹32.60"
        ],
        "role": "strategy",
        "instance": "gen:acp2r:32,12",
