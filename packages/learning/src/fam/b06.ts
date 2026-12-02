@@ -443,13 +443,27 @@ export const B06: Def[] = [
       const { a, b, res } = missSum(s, op);
       const d = digits3(where === 0 ? a : res)[pos];
       const inc = incoming(a, b, op, pos);
-      return {
-        steps: [
-          st("carry", op === 0 ? "carry" : "exchange", op === 0 ? "MATH.number.addition-regroup" : SUBR, [pos], inc),
-          st("column", where === 0 ? (op === 0 ? "subtract" : "add") : op === 0 ? "add" : "subtract", PZ, [pos, where, op, inc], d),
-        ],
-        answer: d,
-      };
+      // step-model@1: the hidden column worked as real digit arithmetic. Adding the digits (with the carry, or the 1 exchanged
+      // away) gives the column total, and a total of 10 or more writes only its ones (− 10). Taking away, a column with too
+      // little regroups to ten more first.
+      const [A, B, R] = [digits3(a)[pos], digits3(b)[pos], digits3(res)[pos]];
+      const steps: Step[] = [st("carry", op === 0 ? "carry" : "exchange", op === 0 ? "MATH.number.addition-regroup" : SUBR, [pos], inc)];
+      const tail = (xs: number[]) => (inc ? [...xs, inc] : xs);
+      if ((op === 0 && where === 1) || (op === 1 && where === 0)) {
+        // the hidden digit is a column total: A + B + carry (adding), or R + B + the 1 exchanged away (undoing a subtraction)
+        const xs = tail(op === 0 ? [A, B] : [R, B]);
+        const sum = xs.reduce((x, y) => x + y, 0);
+        steps.push(st("column", "add", PZ, xs, sum));
+        if (sum >= 10) steps.push(st("ones", "subtract", PZ, [sum, 10], sum - 10));
+      } else {
+        // the hidden digit is a column difference: R − B − carry (undoing an addition), or A − 1 exchanged away − B (subtracting)
+        const top = op === 0 ? R : A;
+        const takes = op === 0 ? tail([B]) : [inc, B].filter((x, i) => i === 1 || x);
+        const short = top < takes.reduce((x, y) => x + y, 0);
+        if (short) steps.push(st("regroup", "regroup", op === 0 ? PZ : SUBR, [top], top + 10));
+        steps.push(st("column", "subtract", PZ, [short ? top + 10 : top, ...takes], d));
+      }
+      return { steps, answer: d };
     },
     // independent: try every digit 0–9 in the box and keep the one that makes the whole sentence true
     validate: (p, v) => {
@@ -491,8 +505,12 @@ export const B06: Def[] = [
             ? ["A column that adds to 10 or more passes a ten into the next column. We must know this before working out the hidden column."]
             : ["A column that is too small borrows 1 from the next column on its left, so that column has 1 less. We must know this first."])
           : ["The column to the right fits without carrying or exchanging, so it changes nothing in the hidden column."])
-        : ["Each column of a sum must work by itself once we count what came from the column on its right. That leaves only one digit that fits."]),
-    explain: (s) => (s.id === "carry" ? (Number(s.value) ? (s.op === "carry" ? "The column to the right makes a carry of 1 into this column" : "The column to the right is regrouped: 1 from this column is exchanged for 10 there, so this column has 1 less") : "The column to the right needs no regrouping (nothing is carried or exchanged)") : `Work the hidden column, using the ${s.inputs[2] === 0 ? "carry" : "exchange"}: the missing digit is ${s.value}`),
+        : s.id === "regroup"
+          ? ["A column cannot take away more than it has, so it takes 1 from the column on its left, which is 10 in this column."]
+          : s.id === "ones"
+            ? ["A column total of 10 or more passes its ten to the next column, so only its ones digit is written in this column."]
+            : ["Each column of a sum must work by itself once we count what came from the column on its right. That leaves only one digit that fits."]),
+    explain: (s) => (s.id === "carry" ? (Number(s.value) ? (s.op === "carry" ? "The column to the right makes a carry of 1 into this column" : "The column to the right is regrouped: 1 from this column is exchanged for 10 there, so this column has 1 less") : "The column to the right needs no regrouping (nothing is carried or exchanged)") : s.id === "regroup" ? `This column is too small, so it regroups: ${s.inputs[0]} becomes ${s.value}` : s.id === "ones" ? `The column makes 10 or more, so only its ones are written: ${s.inputs[0]} − 10 = ${s.value}` : `Work the hidden column: ${s.inputs.join(s.op === "add" ? " + " : " − ")} = ${s.value}${Number(s.value) < 10 ? `, so the missing digit is ${s.value}` : ""}`),
     domain: [[0, 59], [0, 2], [0, 1], [0, 1]],
     cap: 400,
     difficulty: ([s, pos, where, op]) => {
@@ -539,7 +557,7 @@ export const B06: Def[] = [
       return {
         steps: [
           st("safe", "find-pattern", PZ, [k, target], k + 1),
-          st("take", "divide", PZ, [rule === 0 ? n : n - 1, k + 1], t),
+          st("take", "remainder", PZ, [rule === 0 ? n : n - 1, k + 1], t),
         ],
         answer: t,
       };
@@ -2517,8 +2535,15 @@ B06.push(
       const [mode, n, k] = p;
       if (mode === 1)
         return { steps: [st("one", "reason", PZ, [1], 4), st("all", "multiply", PZ, [n, 4], 4 * n)], answer: 4 * n };
-      const rounds = Math.ceil((n - k) / (k - 1));
-      return { steps: [st("net", "subtract", PZ, [k, 1], k - 1), st("rounds", "divide", PZ, [n - k, k - 1], rounds), st("total", "add", PZ, [2 * rounds, 1], riverAns(p))], answer: riverAns(p) };
+      // step-model@1: the people left for round trips (n − k), full round trips (quotient), a part trip (remainder) needs one
+      // more, two crossings each, and the last trip across
+      const q = Math.floor((n - k) / (k - 1));
+      const r = (n - k) % (k - 1);
+      const rounds = q + (r ? 1 : 0);
+      const steps = [st("net", "subtract", PZ, [k, 1], k - 1), st("left", "subtract", PZ, [n, k], n - k), st("full", "quotient", PZ, [n - k, k - 1], q), st("part", "remainder", PZ, [n - k, k - 1], r)];
+      if (r) steps.push(st("rounds", "add", PZ, [q, 1], rounds));
+      steps.push(st("trips", "multiply", PZ, [rounds, 2], 2 * rounds), st("total", "add", PZ, [2 * rounds, 1], riverAns(p)));
+      return { steps, answer: riverAns(p) };
     },
     // independent: search every possible sequence of trips (breadth first) for the shortest one
     validate: ([mode, n, k], v) => v === riverSearch(mode, n, k),
@@ -2544,9 +2569,13 @@ B06.push(
           ? ["Every person needs the same set of crossings, so we multiply by the number of people."]
           : s.id === "net"
             ? ["Someone has to row the boat back after each trip across, so a round trip moves fewer people than the boat holds."]
-            : s.id === "rounds"
-              ? ["The last trip does not need to come back, so it can carry a full boat. The others must be moved by round trips, and a part trip still needs a whole round trip."]
-              : ["Each round trip is two crossings, and the last trip across is one more."]),
+            : s.id === "left" || s.id === "full"
+              ? ["The last trip does not need to come back, so it can carry a full boat. The others must be moved by round trips."]
+              : s.id === "part" || s.id === "rounds"
+                ? ["A part trip still needs a whole round trip, so people left over after the full round trips need one more."]
+                : s.id === "trips"
+                  ? ["Each round trip is two crossings: one across and one back."]
+                  : ["The last trip across is one more crossing, and it does not come back."]),
     explain: (s) =>
       s.id === "one"
         ? "For one soldier: both children cross, one child rows back, the soldier crosses, the other child rows back: 4 crossings, and everything is as before except one soldier is across"
@@ -2554,9 +2583,17 @@ B06.push(
           ? `${s.inputs[0]} soldiers × 4 crossings = ${s.value}`
           : s.id === "net"
             ? `Each round trip (across and back) leaves ${s.value} more ${s.value === 1 ? "person" : "people"} on the far bank, because one rows the boat back`
-            : s.id === "rounds"
-              ? `Before the last trip, ${s.inputs[0]} people must be moved by round trips: ${s.inputs[0]} ÷ ${s.inputs[1]} rounded up = ${s.value} round trips`
-              : `${s.inputs[0]} crossings for the round trips + 1 last trip with a full boat = ${s.value}`,
+            : s.id === "left"
+              ? `The last trip takes a full boat of ${s.inputs[1]}, so ${s.inputs[0]} − ${s.inputs[1]} = ${s.value} people must be moved by round trips before it`
+              : s.id === "full"
+                ? `${s.inputs[0]} people, ${s.inputs[1]} for each round trip: ${s.value} full round trips`
+                : s.id === "part"
+                  ? (Number(s.value) ? `${s.value} ${Number(s.value) === 1 ? "person is" : "people are"} still left over after them` : "Nobody is left over after them")
+                  : s.id === "rounds"
+                    ? `They need one more round trip: ${s.inputs[0]} + 1 = ${s.value} round trips`
+                    : s.id === "trips"
+                      ? `${s.inputs[0]} round trips of 2 crossings each: ${s.inputs[0]} × 2 = ${s.value} crossings`
+                      : `${s.inputs[0]} crossings for the round trips + 1 last trip with a full boat = ${s.value}`,
     domain: [[0, 1], [1, 30], [2, 6]],
     keep: riverOk,
     difficulty: ([mode, n, k]) => (mode === 1 ? (n <= 5 ? 1 : 2) : k === 2 ? 2 : 3),

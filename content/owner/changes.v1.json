@@ -4,6 +4,42 @@
  "entries": [
   {
    "date": "2026-12-01",
+   "status": "waiting for approval",
+   "title": "80 more kinds of question now show true working: no step states wrong arithmetic any more",
+   "what": "The 80 question types whose steps said something false (61 ÷ 60 = 1, a percentage without its × 100, F(1) − F(0) written with the limits instead of the values) were rebuilt so every step is a true calculation a learner does. Examples: hours and minutes now use a whole-number quotient and a remainder; compound interest works the growth factor (100 + r) ÷ 100 year by year; a definite integral works F at each limit, then the difference; profit and loss shows the part × 100, then ÷ 100. The questions did not change: 67,127 questions compared before and after (typed, multiple-choice and story forms), none differ. Across all 1,119 question types none now has a step with wrong arithmetic (it was 110 on 30 Nov); 192 still have steps that hide their numbers, which are next (shared with Codex, see docs/MATH_STEP_MODEL.md part 4). Lessons whose working combines earlier results now show their worked example instead of hiding it.",
+   "links": [
+    {
+     "label": "Profit and loss (child's view)",
+     "href": "/year/#try-skill=MATH.number.profit-loss"
+    },
+    {
+     "label": "Long division (child's view)",
+     "href": "/year/#try-skill=MATH.number.long-division"
+    },
+    {
+     "label": "Euclid's algorithm (child's view)",
+     "href": "/year/#try-skill=MATH.number.euclid-algorithm"
+    },
+    {
+     "label": "Integrals (child's view)",
+     "href": "/year/#try-skill=MATH.calculus.indefinite-integrals"
+    },
+    {
+     "label": "Bayes' theorem (child's view)",
+     "href": "/year/#try-skill=MATH.probability.bayes"
+    },
+    {
+     "label": "Compound interest (child's view)",
+     "href": "/year/#try-skill=MATH.number.compound-interest"
+    },
+    {
+     "label": "What changed (owner's view)",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-01",
    "status": "live",
    "commit": "cf0273b",
    "pr": 428,

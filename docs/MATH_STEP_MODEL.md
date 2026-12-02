@@ -70,7 +70,10 @@ shards only run `frontend/src/**`). This contract's test is placed in `frontend/
    result of an earlier step (`from`). The old hidden-arithmetic detector reports exactly these cases for the pilot
    families. Its baselines were re-recorded with `--accept` and that reason, because the families' steps were wrong or
    opaque before and could not be evaluated at all.
-3. **Then.** The remaining `wrong` families (80), largest first. Most are a single mislabelled step: a whole-number
+3. **Done (1 Dec 2026).** The 80 `wrong` families. Two side changes: a lesson's worked example whose true working is
+   not one chain (180 + 9 after 5% of 180 = 9) is shown with the family's own checked steps instead of being rejected
+   (`teaching-presentation.ts`); and 11 exposures of non-exact divisions are gone because those steps are now `quotient`
+   (61 ÷ 60 was written as 1). Recovery does not yet read `quotient` steps; that is part of step 2. Most are a single mislabelled step: a whole-number
    quotient written as `divide`, a percentage missing its × 100, a perimeter written as one addition.
 4. **Then.** The `opaque` families (178). Most use an arithmetic op as a label for a method step with text inputs
    ("row 1 of A" × "columns of B", "Σfx"). Each becomes a named step plus the arithmetic shown underneath, as
@@ -90,7 +93,7 @@ this contract replaces. PR #421's independent arithmetic check overlaps with `ch
 
 | | Claude | Codex |
 | --- | --- | --- |
-| Families | the 31 pilot families and the 80 `wrong` families (branches `feat/step-model-wrong-a`, `-b`) | the 192 families below (`opaque` or `arity`, not `wrong`) |
+| Families | the 31 pilot families and the 80 `wrong` families (done 1 Dec 2026) | the 192 families below (`opaque` or `arity`, not `wrong`) |
 | Family list | `CLAUDE_FAMILIES` in `step-model-audit.ts` | `CODEX_FAMILIES` in `step-model-codex.ts` |
 | The contract and its tools | `step-model.ts`, `step-model-audit.ts`, `scripts/step-model-*.ts`, this document's parts 1–3 | never edits these; asks in the PR if one needs to change |
 | Tightening the contract (step 2: two operands, every operand derived) | Claude, and only on families already in either list | — |
@@ -100,6 +103,9 @@ Ownership is per family, not per file. Both may edit the same `fam/*.ts` file in
 - Keep pull requests small, one or a few `fam/*.ts` files each.
 - Merge `main` into your branch before merging, then regenerate (`node tools/regen.mjs`) and let CI run again.
 - If a family you need is owned by the other, leave it and say so in the PR.
+- **Say what you are working on.** Before starting a batch, open a draft pull request titled
+  `Step model (<Codex|Claude>): <files> — in progress`. Before starting a file, check the open pull requests for it. The
+  list of open pull requests is the record of who is working on what right now.
 
 ### Codex's families (as of 1 Dec 2026)
 
