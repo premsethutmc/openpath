@@ -5,6 +5,22 @@
   {
    "date": "2026-12-03",
    "status": "waiting for approval",
+   "title": "Class 10 rehearsal re-run after the working-steps rebuild",
+   "what": "The simulated Class 10 learners were run again on the rebuilt questions. The app now finds and fixes 91 of 162 slips (was 87; 75 before the earlier fixes). The gain is in Statistics (spread of data): 6 of 10 now fixed, up from 2. No chapter got worse. The biggest remaining gap: the app still does not check decimal multiplication on its own before teaching (25 cases).",
+   "links": [
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    },
+    {
+     "label": "Class 10 rehearsal",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "status": "waiting for approval",
    "pr": 451,
    "title": "Every remaining question type shows real, checked working",
    "what": "The last 178 question types (Codex's batches) now build their Break it down steps from numbers the child can see, and every number step is checked to be true. Questions, choices and correct answers are unchanged. With this, all 303 rebuilt question types follow the same working model.",
