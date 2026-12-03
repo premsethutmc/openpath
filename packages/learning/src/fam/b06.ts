@@ -6,7 +6,19 @@
 import type { Bug, Def, InstanceTeaching, Step, Visual } from "../family-kit";
 import { evaluate, parse } from "../answer-types";
 import { fmt } from "../family-kit";
-import { divisionFiled } from "../step-model";
+import { divisionFiled, stepModel, type Operand, type StepModel } from "../step-model";
+const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
+const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
+  if(!rs.length)return 0;
+  return rs.reduce<Operand>((t,x,i)=>i===0?x:w.add(i===rs.length-1?id:`${id}-${i}`,t,x),0);
+};
+const readEarly=(w:StepModel,id:string,v:number):Operand=>{w.named(id,"read",[],v);return {id,value:v};};
+const showEarly=(s:Step):string=>{
+ const op=({add:"+",subtract:"−",multiply:"×",divide:"÷"} as Record<string,string>)[s.op];
+ if(s.op==="quotient"||s.op==="remainder")return `Divide ${s.inputs[0]} by ${s.inputs[1]}. The ${s.op==="quotient"?"whole-number quotient":"remainder"} is ${s.value}.`;
+ return op&&s.inputs.length===2?`Work out ${s.inputs[0]} ${op} ${s.inputs[1]} = ${s.value}.`:`The working gives ${s.value}.`;
+};
+
 
 const PZ = "MATH.reasoning.puzzle-strategy";
 const EN = "MATH.reasoning.systematic-enumeration";
@@ -976,9 +988,11 @@ export const B06: Def[] = [
             ? `A number machine multiplies any number put in by ${a}. The number put in is ${L}. Write the number that comes out, using ${L}.`
             : `A number machine multiplies any number put in by ${a}, then adds ${b}. The number put in is ${L}. Write the number that comes out, using ${L}.`;
     },
-    solve: ([kind, a, b]) => {
-      const L = letterOf(a);
-      return { steps: [st("rule", kind === 0 ? "add" : kind === 1 ? "subtract" : "multiply", EXI, [L, a, kind === 3 ? b : 0], rule(kind, a, b, L))], answer: rule(kind, a, b, L) };
+    solve: ([kind,a,b])=>{
+      const L=letterOf(a),w=stepModel(EXI),ans=rule(kind,a,b,L);
+      w.named("letter","read unknown letter",[L],L);
+      w.named("rule","write algebraic rule",[L,a,...(kind===3?[b]:[])],ans);
+      return {steps:w.steps,answer:ans};
     },
     // independent: put numbers through the machine one step at a time and compare with the expression
     validate: ([kind, a, b], v) => {
@@ -1016,8 +1030,8 @@ export const B06: Def[] = [
       return [`${L} + ${a + 1}`, `${a + 1}${L}`, `${L}${a > 2 ? ` − ${a - 1}` : " + 1"}`, `${a}${L} − ${b}`];
     },
     variants: () => [],
-    stepWhy: () => ["The letter stands for any number we put in. Writing what the machine does to the letter gives a rule that works for every number."],
-    explain: (s) => `Start with ${s.inputs[0]} and do what the machine does: ${s.value}`,
+    stepWhy: (s)=>["Keep the letter for the unknown quantity and write the operation in algebraic form."],
+    explain: (s)=>s.id==="letter"?`Keep the unknown as ${s.value}.`:`Write the rule using ${s.inputs[0]} for the unknown: ${s.value}.`,
     domain: [[0, 3], [2, 12], [1, 9]],
     keep: ([kind, , b]) => kind === 3 || b === 1,
     difficulty: ([kind]) => (kind <= 1 ? 1 : kind === 2 ? 2 : 3),
@@ -1646,10 +1660,12 @@ export const B06: Def[] = [
     parse: none,
     reject: ([a, b, c, ask]) => (a < 2 || c > 6 || a > b || b > c || ask < 1 || ask > 3 ? "Blocks up to 6 × 6 × 6 cubes." : null),
     prompt: ([a, b, c, ask]) => `A ${a} × ${b} × ${c} block is built from small cubes, as in the picture. The whole outside of the block is painted. How many small cubes have ${ask === 1 ? "paint on exactly two faces" : ask === 2 ? "paint on exactly one face" : "no paint at all"}?`,
-    solve: ([a, b, c, ask]) => {
-      const [x, y, z] = [a - 2, b - 2, c - 2];
-      const v = paintCount(a, b, c, ask);
-      return { steps: [st("inner", "subtract", NETS, [a, b, c], `${x}, ${y}, ${z}`), st("count", ask === 1 ? "edges" : ask === 2 ? "faces" : "inside", NETS, [x, y, z, ask], v)], answer: v };
+    solve: ([a,b,c,ask])=>{
+      const w=stepModel(NETS),x=w.subtract("length-inner",a,2),y=w.subtract("width-inner",b,2),z=w.subtract("height-inner",c,2);
+      const ans=ask===1?w.multiply("edges",4,w.add("edge-count",w.add("first-edge-pair",x,y),z)):
+        ask===2?w.multiply("faces",2,w.add("face-count",w.add("first-face-pair",w.multiply("xy",x,y),w.multiply("yz",y,z)),w.multiply("xz",x,z))):
+        w.multiply("inside",w.multiply("base",x,y),z);
+      return {steps:w.steps,answer:ans.value};
     },
     // independent: go through every small cube and count its painted faces
     validate: ([a, b, c, ask], v) => {
@@ -1669,14 +1685,8 @@ export const B06: Def[] = [
           ? [{ id: "whole-faces", kind: "procedural", competency: NETS, says: "Every cube on a face was counted. Cubes on the edges of a face have paint on two or three faces; only the middle part of each face counts.", predict: 2 * (a * b + b * c + a * c) }]
           : [{ id: "one-layer", kind: "procedural", competency: NETS, says: "Only one layer was taken off each length. The paint is on both sides, so take 2 from each length.", predict: (a - 1) * (b - 1) * (c - 1) }, { id: "outside-cubes", kind: "conceptual", competency: NETS, says: "The question asks for the cubes with no paint: the hidden ones inside, not the ones on the outside.", predict: a * b * c - (a - 2) * (b - 2) * (c - 2) }],
     variants: () => [],
-    stepWhy: (s) => (s.id === "inner"
-        ? ["The outside layer of cubes is on the faces of the big block. Leaving it out on both sides gives the lengths of the inside part."]
-        : s.inputs[3] === 1
-          ? ["Cubes with exactly two painted faces sit along the edges but not at the corners. A block has 12 edges, 4 in each direction."]
-          : s.inputs[3] === 2
-            ? ["Cubes with exactly one painted face sit in the middle of a face, away from its edges. A block has 6 faces, in 3 matching pairs."]
-            : ["Cubes with no paint are hidden inside, away from every face, so they form a smaller block."]),
-    explain: (s) => (s.id === "inner" ? `Leave out the outside layer on both sides: the inside lengths are ${s.value}` : s.inputs[3] === 1 ? `Each of the 12 edges has its middle cubes: 4 × (${s.inputs[0]} + ${s.inputs[1]} + ${s.inputs[2]}) = ${s.value}` : s.inputs[3] === 2 ? `The middle of each of the 6 faces: 2 × (${s.inputs[0]} × ${s.inputs[1]} + ${s.inputs[1]} × ${s.inputs[2]} + ${s.inputs[0]} × ${s.inputs[2]}) = ${s.value}` : `The hidden block inside: ${s.inputs[0]} × ${s.inputs[1]} × ${s.inputs[2]} = ${s.value}`),
+    stepWhy: (s)=>["Remove the two outer layers in each direction. Use the remaining edge lengths, face areas or interior volume to count the cubes with the requested number of painted faces."],
+    explain: showEarly,
     domain: [[2, 6], [2, 6], [2, 6], [1, 3]],
     keep: ([a, b, c, ask]) => a <= b && b <= c && paintCount(a, b, c, ask) > 0,
     difficulty: ([a, b, c, ask]) => (a === b && b === c ? (ask === 3 ? 1 : 2) : ask === 2 ? 3 : 2),
@@ -1828,10 +1838,14 @@ export const B06: Def[] = [
             ? `${S.n[0].toUpperCase()}${S.n.slice(1)}${pic} is turned about its centre. What is the smallest fraction of a full turn after which it looks exactly the same?`
             : `${S.n[0].toUpperCase()}${S.n.slice(1)}${pic} is turned about its centre. It looks exactly the same several times during a full turn. At what angle, in degrees, does it look the same for the ${ord(m)} time?`;
     },
-    solve: ([shape, ask, m]) => {
-      const o = ROT[shape].o;
-      const ans = ask === 0 ? o : ask === 1 ? 360 / o : ask === 2 ? 1 / o : (360 / o) * m;
-      return { steps: [st("order", "count", RS, [shape], o), ...(ask >= 1 ? [st(ask === 2 ? "fraction" : "angle", "divide", RS, [ask === 2 ? 1 : 360, o, m], ask === 3 ? (360 / o) * m : ask === 1 ? 360 / o : fmt(1 / o))] : [])], answer: ans };
+    solve: ([shape,ask,m])=>{
+      const w=stepModel(RS),o=ROT[shape].o;
+      w.named("match","compare rotations",[],"Find the turns that make the shape match its starting position");
+      const order=readEarly(w,"order",o);
+      if(ask===0)return {steps:w.steps,answer:o};
+      const base=w.divide(ask===2?"fraction":"angle",ask===2?1:360,order);
+      if(ask===3)w.multiply("turns",base,m);
+      return {steps:w.steps,answer:ask===2?1/o:ask===1?360/o:(360/o)*m};
     },
     // independent: try every whole-degree turn from 1° to 360° and keep those that bring the design back onto itself
     validate: ([shape, ask, m], v) => {
@@ -1859,12 +1873,8 @@ export const B06: Def[] = [
       return ask === 2 ? [1 / (o + 1), 2 / o === 1 ? 1 / 4 : 2 / o] : [];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "order"
-        ? ["The order of rotational symmetry is how many times a shape looks the same during one full turn."]
-        : s.id === "fraction"
-          ? ["Those matching turns share a full turn equally, so each is that fraction of a full turn."]
-          : ["The matching positions are spread equally round 360°, so each turn is 360° shared by the order."]),
-    explain: (s) => (s.id === "order" ? `It looks the same ${s.value} times in a full turn` : s.id === "fraction" ? `Each matching turn is 1 ÷ ${s.inputs[1]} = ${s.value} of a full turn` : `360° ÷ ${s.inputs[1]} = ${360 / Number(s.inputs[1])}° each time${Number(s.inputs[2]) > 1 ? `; the ${ord(Number(s.inputs[2]))} time is ${s.value}°` : ""}`),
+    stepWhy: (s)=>["Count the matching positions in a full turn. Divide the full turn by that order, then multiply by the requested number of turns if needed."],
+    explain: (s)=>s.id==="match"?`${s.value}.`:s.id==="order"?`Count the positions that match in a full turn: ${s.value}.`:showEarly(s),
     domain: [[0, ROT.length - 1], [0, 3], [1, 11]],
     keep: ([shape, ask, m]) => (ask < 3 ? m === 1 : m >= 2 && m < ROT[shape].o),
     difficulty: ([shape, ask]) => (ask === 0 && ROT[shape].poly ? 1 : ask <= 1 ? 2 : 3),
@@ -3152,10 +3162,11 @@ B06.push(
     reject: (p) => (ruleOk(p) ? null : "Square, triangular, cube, power-of-2 and odd-number sequences from different starts, and add-k sequences."),
     choices: (p) => ruleOpts(p).rules.map((r) => r.text),
     prompt: (p) => `Look at the sequence ${ruleTerms(p).join(", ")}, … Which rule makes it?`,
-    solve: (p) => {
-      const t = ruleTerms(p);
-      const { rules, right } = ruleOpts(p);
-      return { steps: [st("gaps", "subtract", FIG, t, t.slice(1).map((x, i) => x - t[i]).join(", ")), st("rule", "match", FIG, [rules[right].text], right)], answer: right };
+    solve: (p)=>{
+      const t=ruleTerms(p),{rules,right}=ruleOpts(p),w=stepModel(FIG);
+      t.slice(1).forEach((x,i)=>w.subtract(`gap-${i}`,x,t[i]));
+      w.named("rule","match",[rules[right].text],right);
+      return {steps:w.steps,answer:right};
     },
     // independent: test every offered rule against all five terms; exactly one may fit, and it must be the chosen one
     validate: (p, v) => {
@@ -3184,10 +3195,8 @@ B06.push(
       ];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "gaps"
-        ? ["Looking at the gaps between numbers often shows the pattern, such as the gaps growing by the same amount."]
-        : ["A rule must work for every number in the list, not just the first few, so we check each choice against all of them."]),
-    explain: (s) => (s.id === "gaps" ? `The steps from one number to the next are ${s.value}` : `The rule that fits every number is option ${"ABCD"[Number(s.value)]}: ${s.inputs[0]}`),
+    stepWhy: (s)=>["Compare neighbouring terms and choose the rule that explains the pattern."],
+    explain: (s)=>s.id==="rule"?`Match the pattern to this rule: ${s.inputs[0]}.`:showEarly(s),
     domain: [[0, 5], [0, 30], [0, 12]],
     keep: ruleOk,
     cap: 300,

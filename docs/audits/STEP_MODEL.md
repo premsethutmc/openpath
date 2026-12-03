@@ -17,12 +17,12 @@ and claims no arithmetic.
 | | families | steps |
 | --- | --: | --: |
 | all families | 1119 | |
-| breaking the contract | 178 | |
+| breaking the contract | 0 | |
 | wrong | 0 | 0 |
-| opaque | 151 | 5355 |
-| arity | 35 | 1001 |
+| opaque | 0 | 0 |
+| arity | 0 | 0 |
 
-## Migrated families (125), checked on up to 400 questions each
+## Migrated families (303), checked on up to 400 questions each
 
 | family | skill | questions | broken steps | answer ≠ last step |
 | --- | --- | --: | --: | --: |
@@ -137,6 +137,20 @@ and claims no arithmetic.
 | `aqshare` | number.shares-dividends | 400 | 0 | 0 |
 | `pint` | calculus.indefinite-integrals | 360 | 0 | 0 |
 | `subst` | calculus.integration-methods | 72 | 0 | 0 |
+| `al3cons` | algebra.linear-systems-three-variables | 300 | 0 | 0 |
+| `al3sys` | algebra.linear-systems-three-variables | 300 | 0 | 0 |
+| `aladd` | algebra.polynomials | 300 | 0 | 0 |
+| `alchord` | geometry.circle-theorems | 208 | 0 | 0 |
+| `alcub` | algebra.factor-theorem | 165 | 0 | 0 |
+| `alglp` | algebra.polynomial-gcd-lcm | 300 | 0 | 0 |
+| `allcm` | algebra.polynomial-gcd-lcm | 300 | 0 | 0 |
+| `almono` | algebra.polynomials | 300 | 0 | 0 |
+| `alpdeg` | algebra.polynomials | 239 | 0 | 0 |
+| `alpmul` | algebra.polynomials | 400 | 0 | 0 |
+| `alpsq` | algebra.polynomial-square-root | 300 | 0 | 0 |
+| `alratl` | algebra.rational-expressions | 300 | 0 | 0 |
+| `alrop` | algebra.rational-expressions | 400 | 0 | 0 |
+| `alsump` | sequences.power-sums | 300 | 0 | 0 |
 | `amceva` | geometry.ceva-menelaus | 300 | 0 | 0 |
 | `amclock` | measurement.sectors | 300 | 0 | 0 |
 | `amfrust` | measurement.frustum | 300 | 0 | 0 |
@@ -151,186 +165,172 @@ and claims no arithmetic.
 | `amsph` | measurement.cones-spheres | 112 | 0 | 0 |
 | `amtang` | geometry.circle-tangents | 248 | 0 | 0 |
 | `amtlen` | geometry.circle-tangents | 300 | 0 | 0 |
+| `anfmed` | statistics.grouped-mean | 300 | 0 | 0 |
+| `angstep` | statistics.grouped-mean | 300 | 0 | 0 |
+| `anidsimp` | trigonometry.identities | 96 | 0 | 0 |
+| `anpair` | reasoning.model-selection | 400 | 0 | 0 |
+| `anratio` | trigonometry.ratios | 400 | 0 | 0 |
+| `anstack` | statistics.stacked-bar-charts | 300 | 0 | 0 |
+| `anstd` | trigonometry.ratios | 400 | 0 | 0 |
+| `antree` | probability.tree-diagrams | 400 | 0 | 0 |
+| `antwo` | trigonometry.heights-distances | 234 | 0 | 0 |
+| `anumean` | statistics.grouped-data | 300 | 0 | 0 |
+| `aoabseq` | algebra.absolute-value | 300 | 0 | 0 |
+| `aoagp` | sequences.agp-hp | 300 | 0 | 0 |
+| `aobinexp` | algebra.binomial | 116 | 0 | 0 |
+| `aocq` | algebra.quadratic-complex | 300 | 0 | 0 |
+| `aogpcv` | algebra.geometric-sequences | 400 | 0 | 0 |
+| `aogpuse` | algebra.geometric-sequences | 400 | 0 | 0 |
+| `aomulti` | algebra.permutations | 111 | 0 | 0 |
+| `aopfint` | algebra.partial-fractions | 400 | 0 | 0 |
+| `aosub` | algebra.sets | 110 | 0 | 0 |
+| `aoven3` | algebra.sets | 400 | 0 | 0 |
+| `apamgm` | sequences.am-gm-relation | 360 | 0 | 0 |
+| `apcode` | algebra.matrices | 300 | 0 | 0 |
+| `apconj` | algebra.polynomial-root-analysis | 300 | 0 | 0 |
+| `apgms` | sequences.am-gm-relation | 134 | 0 | 0 |
+| `apineq` | sets-relations.real-intervals | 400 | 0 | 0 |
+| `apins` | sequences.am-gm-relation | 400 | 0 | 0 |
+| `apinv2` | matrices.adjoint-inverse | 400 | 0 | 0 |
+| `apinvv` | algebra.inverse-functions | 300 | 0 | 0 |
+| `apmcost` | algebra.matrices | 300 | 0 | 0 |
+| `apmlin` | algebra.matrices | 400 | 0 | 0 |
+| `apmmod` | algebra.matrices | 300 | 0 | 0 |
+| `apmmul` | algebra.matrices | 400 | 0 | 0 |
+| `approg` | algebra.polynomial-equation-solving | 192 | 0 | 0 |
+| `aprecip` | algebra.polynomial-equation-solving | 132 | 0 | 0 |
+| `aprot` | algebra.matrices | 400 | 0 | 0 |
+| `aprrt` | algebra.polynomial-equation-solving | 300 | 0 | 0 |
+| `apsys2` | algebra.matrix-systems | 400 | 0 | 0 |
+| `apsys3` | algebra.matrix-systems | 400 | 0 | 0 |
+| `apsysw` | algebra.matrix-systems | 400 | 0 | 0 |
+| `aqsym` | matrices.transpose-symmetry | 400 | 0 | 0 |
+| `aqtrab` | matrices.transpose-symmetry | 400 | 0 | 0 |
+| `arcircle` | coordinate.conics | 400 | 0 | 0 |
+| `arlogdiff` | calculus.implicit-parametric-differentiation | 96 | 0 | 0 |
+| `armvlimx` | calculus.multivariable-limits | 300 | 0 | 0 |
+| `arodemod` | calculus.ode-modelling | 315 | 0 | 0 |
+| `arparabola` | coordinate.conics | 300 | 0 | 0 |
+| `arparaeq` | coordinate.conics | 400 | 0 | 0 |
+| `arparam` | calculus.implicit-parametric-differentiation | 300 | 0 | 0 |
+| `artaylor` | calculus.taylor-series | 115 | 0 | 0 |
+| `atang` | vectors.products | 400 | 0 | 0 |
+| `atcexp` | probability.continuous-random-variables | 400 | 0 | 0 |
+| `atdc` | vectors.direction-cosines | 300 | 0 | 0 |
+| `atdeg` | trigonometry.radians | 236 | 0 | 0 |
+| `atgvar` | statistics.dispersion | 400 | 0 | 0 |
+| `atinv` | trigonometry.inverse | 384 | 0 | 0 |
+| `atlin` | vectors.algebra | 300 | 0 | 0 |
+| `atmdf` | statistics.mean-deviation | 400 | 0 | 0 |
+| `atmdmean` | statistics.mean-deviation | 400 | 0 | 0 |
+| `atmdmed` | statistics.mean-deviation | 400 | 0 | 0 |
+| `atper` | trigonometry.functions | 300 | 0 | 0 |
+| `atpmf` | probability.random-variables | 111 | 0 | 0 |
+| `atproj` | vectors.products | 400 | 0 | 0 |
+| `atrad` | trigonometry.radians | 288 | 0 | 0 |
+| `atrvmean` | probability.random-variables | 400 | 0 | 0 |
+| `attorq` | vectors.products | 300 | 0 | 0 |
+| `attotal` | probability.total-probability | 400 | 0 | 0 |
+| `atvarea` | vectors.products | 300 | 0 | 0 |
+| `atvtp` | vectors.triple-products | 300 | 0 | 0 |
+| `au3ce` | coordinate.space-coordinates | 400 | 0 | 0 |
+| `auapc` | algebra.arithmetic-sequences | 300 | 0 | 0 |
+| `auapis` | algebra.arithmetic-sequences | 300 | 0 | 0 |
+| `auapk` | algebra.arithmetic-sequences | 400 | 0 | 0 |
+| `auapln` | algebra.arithmetic-sequences | 371 | 0 | 0 |
+| `aubin` | algebra.identities-intro | 400 | 0 | 0 |
+| `aucen` | coordinate.distance | 400 | 0 | 0 |
+| `audsum` | calculus.derivative-rules | 400 | 0 | 0 |
+| `audt3` | algebra.determinants | 400 | 0 | 0 |
+| `auinv` | algebra.determinants | 400 | 0 | 0 |
+| `auliinf` | calculus.limits | 400 | 0 | 0 |
+| `aulwp` | algebra.linear-equations | 400 | 0 | 0 |
+| `aupfr` | calculus.integration-methods | 400 | 0 | 0 |
+| `auqcs` | algebra.quadratics | 400 | 0 | 0 |
+| `auqsplit` | algebra.quadratics | 400 | 0 | 0 |
+| `auspd` | calculus.limits | 95 | 0 | 0 |
+| `avdirv` | number.proportion | 300 | 0 | 0 |
+| `avlat` | number.multi-multiplication | 320 | 0 | 0 |
+| `avlow` | number.equivalent-fractions | 360 | 0 | 0 |
+| `avzero` | number.exponents | 350 | 0 | 0 |
+| `awcen` | geometry.triangle-concurrency | 172 | 0 | 0 |
+| `ajsize` | number.multiply-divide-powers-of-ten | 129 | 0 | 0 |
+| `adbarmk` | statistics.bar-charts | 400 | 0 | 0 |
+| `dist` | algebra.identities-intro | 132 | 0 | 0 |
+| `ahid` | algebra.identities | 333 | 0 | 0 |
+| `ahnth` | sequences.explicit-recursive-rules | 300 | 0 | 0 |
+| `ahparx` | geometry.parallel-angles | 400 | 0 | 0 |
+| `ahpyr` | algebra.algebra-simplify | 300 | 0 | 0 |
+| `ahvary` | algebra.inverse-proportion | 120 | 0 | 0 |
+| `aidword` | number.decimal-product | 400 | 0 | 0 |
+| `aihollow` | measurement.cylinder | 400 | 0 | 0 |
+| `aiwiper` | measurement.sectors | 177 | 0 | 0 |
+| `ajbase` | number.number-bases | 400 | 0 | 0 |
+| `ajci` | number.compound-interest | 400 | 0 | 0 |
+| `ajcmul` | number.cubes | 101 | 0 | 0 |
+| `ajrat` | number.ratio | 400 | 0 | 0 |
+| `ajrcmp` | number.ratio | 400 | 0 | 0 |
+| `ajrq` | number.rational-numbers | 400 | 0 | 0 |
+| `ajrstd` | number.rational-numbers | 400 | 0 | 0 |
+| `ajsqm` | number.prime-factorisation | 173 | 0 | 0 |
+| `akcollatz` | reasoning.conjecture-testing | 331 | 0 | 0 |
+| `akdig` | reasoning.conjecture-testing | 400 | 0 | 0 |
+| `akfmean` | statistics.median-mode | 203 | 0 | 0 |
+| `akscalc` | number.scientific-notation | 400 | 0 | 0 |
+| `akshift` | reasoning.coding-ciphers | 400 | 0 | 0 |
+| `aksmag` | number.scientific-notation | 400 | 0 | 0 |
+| `akthink` | reasoning.proof-intro | 300 | 0 | 0 |
+| `asbinmv` | probability.binomial-distribution | 400 | 0 | 0 |
+| `asbinom` | probability.binomial-distribution | 400 | 0 | 0 |
+| `ascinv` | number.complex | 400 | 0 | 0 |
+| `ascloc` | number.complex-locus | 400 | 0 | 0 |
+| `ascmod` | number.complex | 400 | 0 | 0 |
+| `asconj` | number.complex | 300 | 0 | 0 |
+| `ascop` | number.complex | 400 | 0 | 0 |
+| `asdcos` | coordinate.space-lines | 400 | 0 | 0 |
+| `asdemo` | number.de-moivre-roots | 110 | 0 | 0 |
+| `aslang` | coordinate.straight-lines | 400 | 0 | 0 |
+| `aslocpar` | coordinate.locus | 400 | 0 | 0 |
+| `aslocus` | coordinate.locus | 400 | 0 | 0 |
+| `aspolm` | number.complex-polar-form | 242 | 0 | 0 |
+| `asroot` | number.de-moivre-roots | 120 | 0 | 0 |
+| `assect3` | coordinate.space-coordinates | 400 | 0 | 0 |
+| `asskew` | coordinate.skew-line-distance | 400 | 0 | 0 |
+| `astotp` | probability.bayes | 400 | 0 | 0 |
+| `aazero` | number.zero | 80 | 0 | 0 |
+| `abcurved` | geometry.shape-properties | 300 | 0 | 0 |
+| `abkg` | measurement.standard-mass | 83 | 0 | 0 |
+| `abneed` | measurement.money-change | 300 | 0 | 0 |
+| `acaddten` | number.mental-arithmetic | 400 | 0 | 0 |
+| `acbalance` | algebra.equality-inequality | 400 | 0 | 0 |
+| `acelhm` | measurement.elapsed-time | 400 | 0 | 0 |
+| `acmissing` | algebra.missing-number | 400 | 0 | 0 |
+| `acmoneyadd` | measurement.money-decimals | 400 | 0 | 0 |
+| `acstory` | reasoning.operation-choice | 400 | 0 | 0 |
+| `acstory4` | reasoning.operation-choice | 320 | 0 | 0 |
+| `acstory9` | reasoning.operation-choice | 288 | 0 | 0 |
+| `actrain` | measurement.elapsed-time | 400 | 0 | 0 |
+| `aeconv` | measurement.unit-conversions | 400 | 0 | 0 |
+| `aeconvu` | measurement.unit-conversions | 400 | 0 | 0 |
+| `aedivm` | measurement.compute-with-measures | 400 | 0 | 0 |
+| `aemix` | measurement.compute-with-measures | 400 | 0 | 0 |
+| `aemulm` | measurement.compute-with-measures | 400 | 0 | 0 |
+| `aerat` | number.radicals | 400 | 0 | 0 |
+| `aerev` | algebra.pattern-rules | 126 | 0 | 0 |
+| `expand` | algebra.identities | 144 | 0 | 0 |
+| `affrule` | algebra.figurate-numbers | 189 | 0 | 0 |
+| `afletter` | algebra.expressions-intro | 132 | 0 | 0 |
+| `afpaint` | geometry.nets | 84 | 0 | 0 |
+| `afrot` | geometry.rotational-symmetry | 107 | 0 | 0 |
+| `agbod` | number.order-of-operations | 400 | 0 | 0 |
+| `agdec` | number.decimal-operations | 400 | 0 | 0 |
+| `agfta` | number.euclid-algorithm | 400 | 0 | 0 |
+| `agmeas` | number.decimal-operations | 400 | 0 | 0 |
+| `agpctd` | number.percent-intro | 149 | 0 | 0 |
+| `agptest` | number.primes | 393 | 0 | 0 |
+| `agspdc` | measurement.time-speed-intro | 400 | 0 | 0 |
 
-## Families still breaking the contract (178)
+## Families still breaking the contract (0)
 
 | family | skill | wrong | opaque | arity |
 | --- | --- | --: | --: | --: |
-| `aazero` | number.zero |  | 7 |  |
-| `abcurved` | geometry.shape-properties |  | 30 |  |
-| `abkg` | measurement.standard-mass |  | 30 |  |
-| `abneed` | measurement.money-change |  |  | 1 |
-| `acaddten` | number.mental-arithmetic |  | 30 |  |
-| `acbalance` | algebra.equality-inequality |  | 30 |  |
-| `acelhm` | measurement.elapsed-time |  | 44 |  |
-| `acmissing` | algebra.missing-number |  | 30 |  |
-| `acmoneyadd` | measurement.money-decimals |  | 60 |  |
-| `acstory` | reasoning.operation-choice |  | 16 |  |
-| `acstory4` | reasoning.operation-choice |  | 30 |  |
-| `acstory9` | reasoning.operation-choice |  | 30 |  |
-| `actrain` | measurement.elapsed-time |  | 44 |  |
-| `adbarmk` | statistics.bar-charts |  | 30 |  |
-| `aeconv` | measurement.unit-conversions |  | 60 |  |
-| `aeconvu` | measurement.unit-conversions |  | 60 |  |
-| `aedivm` | measurement.compute-with-measures |  | 60 |  |
-| `aemix` | measurement.compute-with-measures |  | 60 |  |
-| `aemulm` | measurement.compute-with-measures |  | 60 |  |
-| `aerat` | number.radicals |  | 30 |  |
-| `aerev` | algebra.pattern-rules |  |  | 18 |
-| `affrule` | algebra.figurate-numbers |  | 30 |  |
-| `afletter` | algebra.expressions-intro |  | 30 |  |
-| `afpaint` | geometry.nets |  | 30 |  |
-| `afrot` | geometry.rotational-symmetry |  |  | 25 |
-| `agbod` | number.order-of-operations |  | 60 |  |
-| `agdec` | number.decimal-operations |  | 30 |  |
-| `agfta` | number.euclid-algorithm |  | 29 | 1 |
-| `agmeas` | number.decimal-operations |  | 30 |  |
-| `agpctd` | number.percent-intro |  |  | 30 |
-| `agptest` | number.primes |  | 18 |  |
-| `agspdc` | measurement.time-speed-intro |  | 60 |  |
-| `ahid` | algebra.identities |  | 23 |  |
-| `ahnth` | sequences.explicit-recursive-rules |  | 60 |  |
-| `ahparx` | geometry.parallel-angles |  | 15 |  |
-| `ahpyr` | algebra.algebra-simplify |  | 30 |  |
-| `ahvary` | algebra.inverse-proportion |  | 60 |  |
-| `aidword` | number.decimal-product |  | 30 |  |
-| `aihollow` | measurement.cylinder |  | 51 |  |
-| `aiwiper` | measurement.sectors |  | 27 |  |
-| `ajbase` | number.number-bases |  |  | 122 |
-| `ajci` | number.compound-interest |  |  | 30 |
-| `ajcmul` | number.cubes |  |  | 30 |
-| `ajrat` | number.ratio |  | 30 |  |
-| `ajrcmp` | number.ratio |  | 30 |  |
-| `ajrq` | number.rational-numbers |  | 2 |  |
-| `ajrstd` | number.rational-numbers |  |  | 30 |
-| `ajsize` | number.multiply-divide-powers-of-ten |  |  | 5 |
-| `ajsqm` | number.prime-factorisation |  |  | 14 |
-| `akcollatz` | reasoning.conjecture-testing |  |  | 121 |
-| `akdig` | reasoning.conjecture-testing |  |  | 96 |
-| `akfmean` | statistics.median-mode |  | 30 |  |
-| `akscalc` | number.scientific-notation |  | 60 |  |
-| `akshift` | reasoning.coding-ciphers |  | 30 |  |
-| `aksmag` | number.scientific-notation |  | 30 |  |
-| `akthink` | reasoning.proof-intro |  | 90 | 30 |
-| `al3cons` | algebra.linear-systems-three-variables |  | 30 |  |
-| `al3sys` | algebra.linear-systems-three-variables |  | 30 |  |
-| `aladd` | algebra.polynomials |  | 30 |  |
-| `alchord` | geometry.circle-theorems |  | 13 | 2 |
-| `alcub` | algebra.factor-theorem |  | 30 |  |
-| `alglp` | algebra.polynomial-gcd-lcm |  | 30 |  |
-| `allcm` | algebra.polynomial-gcd-lcm |  | 30 |  |
-| `almono` | algebra.polynomials |  | 30 |  |
-| `alpdeg` | algebra.polynomials |  | 14 |  |
-| `alpmul` | algebra.polynomials |  | 90 |  |
-| `alpsq` | algebra.polynomial-square-root |  | 60 |  |
-| `alratl` | algebra.rational-expressions |  | 30 |  |
-| `alrop` | algebra.rational-expressions |  | 45 |  |
-| `alsump` | sequences.power-sums |  | 30 |  |
-| `anfmed` | statistics.grouped-mean |  | 30 |  |
-| `angstep` | statistics.grouped-mean |  | 60 |  |
-| `anidsimp` | trigonometry.identities |  | 19 |  |
-| `anpair` | reasoning.model-selection |  | 30 |  |
-| `anratio` | trigonometry.ratios |  | 30 |  |
-| `anstack` | statistics.stacked-bar-charts |  | 30 |  |
-| `anstd` | trigonometry.ratios |  | 30 |  |
-| `antree` | probability.tree-diagrams |  |  | 30 |
-| `antwo` | trigonometry.heights-distances |  | 30 |  |
-| `anumean` | statistics.grouped-data |  | 60 |  |
-| `aoabseq` | algebra.absolute-value |  | 30 |  |
-| `aoagp` | sequences.agp-hp |  | 30 |  |
-| `aobinexp` | algebra.binomial |  | 30 |  |
-| `aocq` | algebra.quadratic-complex |  | 30 |  |
-| `aogpcv` | algebra.geometric-sequences |  |  | 30 |
-| `aogpuse` | algebra.geometric-sequences |  |  | 16 |
-| `aomulti` | algebra.permutations |  |  | 30 |
-| `aopfint` | algebra.partial-fractions |  | 6 |  |
-| `aosub` | algebra.sets |  |  | 5 |
-| `aoven3` | algebra.sets |  |  | 5 |
-| `apamgm` | sequences.am-gm-relation |  | 56 |  |
-| `apcode` | algebra.matrices |  | 30 |  |
-| `apconj` | algebra.polynomial-root-analysis |  | 60 |  |
-| `apgms` | sequences.am-gm-relation |  | 30 |  |
-| `apineq` | sets-relations.real-intervals |  | 60 |  |
-| `apins` | sequences.am-gm-relation |  | 30 |  |
-| `apinv2` | matrices.adjoint-inverse |  | 30 |  |
-| `apinvv` | algebra.inverse-functions |  | 30 |  |
-| `apmcost` | algebra.matrices |  | 60 |  |
-| `apmlin` | algebra.matrices |  | 60 |  |
-| `apmmod` | algebra.matrices |  | 30 |  |
-| `apmmul` | algebra.matrices |  | 60 |  |
-| `approg` | algebra.polynomial-equation-solving |  | 37 |  |
-| `aprecip` | algebra.polynomial-equation-solving |  | 12 |  |
-| `aprot` | algebra.matrices |  | 30 |  |
-| `aprrt` | algebra.polynomial-equation-solving |  | 30 |  |
-| `apsys2` | algebra.matrix-systems |  | 30 |  |
-| `apsys3` | algebra.matrix-systems |  | 30 |  |
-| `apsysw` | algebra.matrix-systems |  | 18 |  |
-| `aqsym` | matrices.transpose-symmetry |  | 60 |  |
-| `aqtrab` | matrices.transpose-symmetry |  | 30 |  |
-| `arcircle` | coordinate.conics |  | 19 |  |
-| `arlogdiff` | calculus.implicit-parametric-differentiation |  | 30 |  |
-| `armvlimx` | calculus.multivariable-limits |  | 17 |  |
-| `arodemod` | calculus.ode-modelling |  |  | 30 |
-| `arparabola` | coordinate.conics |  | 30 |  |
-| `arparaeq` | coordinate.conics |  |  | 30 |
-| `arparam` | calculus.implicit-parametric-differentiation |  | 30 |  |
-| `artaylor` | calculus.taylor-series |  |  | 30 |
-| `asbinmv` | probability.binomial-distribution |  |  | 22 |
-| `asbinom` | probability.binomial-distribution |  | 30 |  |
-| `ascinv` | number.complex |  | 6 |  |
-| `ascloc` | number.complex-locus |  | 15 |  |
-| `ascmod` | number.complex |  | 28 | 2 |
-| `asconj` | number.complex |  | 30 |  |
-| `ascop` | number.complex |  | 44 |  |
-| `asdcos` | coordinate.space-lines |  | 60 |  |
-| `asdemo` | number.de-moivre-roots |  | 30 |  |
-| `aslang` | coordinate.straight-lines |  | 30 |  |
-| `aslocpar` | coordinate.locus |  | 30 |  |
-| `aslocus` | coordinate.locus |  | 30 |  |
-| `aspolm` | number.complex-polar-form |  | 27 | 3 |
-| `asroot` | number.de-moivre-roots |  | 30 |  |
-| `assect3` | coordinate.space-coordinates |  | 60 |  |
-| `asskew` | coordinate.skew-line-distance |  | 30 |  |
-| `astotp` | probability.bayes |  | 60 |  |
-| `atang` | vectors.products |  | 57 | 3 |
-| `atcexp` | probability.continuous-random-variables |  | 1 |  |
-| `atdc` | vectors.direction-cosines |  | 60 |  |
-| `atdeg` | trigonometry.radians |  | 30 |  |
-| `atgvar` | statistics.dispersion |  | 60 |  |
-| `atinv` | trigonometry.inverse |  | 30 |  |
-| `atlin` | vectors.algebra |  | 60 |  |
-| `atmdf` | statistics.mean-deviation |  | 30 | 20 |
-| `atmdmean` | statistics.mean-deviation |  | 30 |  |
-| `atmdmed` | statistics.mean-deviation |  |  | 30 |
-| `atper` | trigonometry.functions |  | 30 |  |
-| `atpmf` | probability.random-variables |  |  | 12 |
-| `atproj` | vectors.products |  | 57 |  |
-| `atrad` | trigonometry.radians |  | 30 |  |
-| `atrvmean` | probability.random-variables |  | 30 |  |
-| `attorq` | vectors.products |  | 30 |  |
-| `attotal` | probability.total-probability |  | 30 |  |
-| `atvarea` | vectors.products |  | 30 |  |
-| `atvtp` | vectors.triple-products |  |  | 30 |
-| `au3ce` | coordinate.space-coordinates |  | 60 |  |
-| `auapc` | algebra.arithmetic-sequences |  | 30 |  |
-| `auapis` | algebra.arithmetic-sequences |  | 30 |  |
-| `auapk` | algebra.arithmetic-sequences |  | 13 |  |
-| `auapln` | algebra.arithmetic-sequences |  | 10 |  |
-| `aubin` | algebra.identities-intro |  | 30 |  |
-| `aucen` | coordinate.distance |  | 60 |  |
-| `audsum` | calculus.derivative-rules |  | 30 |  |
-| `audt3` | algebra.determinants |  | 30 |  |
-| `auinv` | algebra.determinants |  | 30 |  |
-| `auliinf` | calculus.limits |  | 25 |  |
-| `aulwp` | algebra.linear-equations |  | 60 |  |
-| `aupfr` | calculus.integration-methods |  | 15 |  |
-| `auqcs` | algebra.quadratics |  | 60 |  |
-| `auqsplit` | algebra.quadratics |  | 30 |  |
-| `auspd` | calculus.limits |  | 30 |  |
-| `avdirv` | number.proportion |  | 20 | 10 |
-| `avlat` | number.multi-multiplication |  |  | 78 |
-| `avlow` | number.equivalent-fractions |  |  | 30 |
-| `avzero` | number.exponents |  | 5 |  |
-| `awcen` | geometry.triangle-concurrency |  | 30 |  |
-| `dist` | algebra.identities-intro |  | 30 |  |
-| `expand` | algebra.identities |  | 60 |  |

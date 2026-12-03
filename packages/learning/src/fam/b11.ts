@@ -12,6 +12,19 @@ import type { Bug, Def, Step, Value } from "../family-kit";
 import { b1Object, m2Object } from "../typed-contract.ts";
 import { gcd, near, neg, sup } from "../family-kit";
 import { arithmeticTag, IA, IM } from "../step-check";
+import { stepModel, type Operand, type StepModel } from "../step-model";
+const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
+const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
+  if(!rs.length)return 0;
+  return rs.reduce<Operand>((t,x,i)=>i===0?x:w.add(i===rs.length-1?id:`${id}-${i}`,t,x),0);
+};
+const readEarly=(w:StepModel,id:string,v:number):Operand=>{w.named(id,"read",[],v);return {id,value:v};};
+const showEarly=(s:Step):string=>{
+ const op=({add:"+",subtract:"−",multiply:"×",divide:"÷"} as Record<string,string>)[s.op];
+ if(s.op==="quotient"||s.op==="remainder")return `Divide ${s.inputs[0]} by ${s.inputs[1]}. The ${s.op==="quotient"?"whole-number quotient":"remainder"} is ${s.value}.`;
+ return op&&s.inputs.length===2?`Work out ${s.inputs[0]} ${op} ${s.inputs[1]} = ${s.value}.`:`The working gives ${s.value}.`;
+};
+
 
 /**
  * arith-ops@1: one operation as its own step, two numbers in and one number out, so recovery can see it. A whole-number
@@ -1176,9 +1189,13 @@ export const B11: Def[] = [
     parse: none,
     reject: ([n, k]) => (n < 3 || n > 60 || k < 3 || k > 8 ? "Starting numbers 3 to 60, terms 3 to 8." : collatz(n, k - 1).includes(1) ? "The sequence must not reach 1 before the term asked." : null),
     prompt: ([n, k]) => `Start with ${n}. If a number is even, the next number is half of it; if it is odd, the next number is 3 times it plus 1. ${n} is the 1st number. What is the ${ord(k)} number?`,
-    solve: ([n, k]) => {
-      const seq = collatz(n, k);
-      return { steps: seq.slice(1).map((v, i) => ({ id: `t${i + 2}`, op: seq[i] % 2 ? "multiply" : "divide", competency: CONJ, inputs: [seq[i]], value: v })), answer: seq[k - 1] };
+    solve: ([n,k])=>{
+      const w=stepModel(CONJ);let v:Operand=n;
+      for(let i=1;i<k;i++){
+        v=valEarly(v)%2?w.add(`t${i+1}`,w.multiply(`triple-${i}`,3,v),1):w.divide(`t${i+1}`,v,2);
+      }
+      if(k===1)w.named("first","read starting value",[],n);
+      return {steps:w.steps,answer:valEarly(v)};
     },
     // independent: test parity with a remainder and apply the rule recursively
     validate: ([n, k], v) => {
@@ -1196,11 +1213,8 @@ export const B11: Def[] = [
       ];
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "t#|multiply": ["The rule for an odd number is multiply by 3 and add 1."], "t#|divide": ["The rule for an even number is halve it."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: (s) => (Number(s.inputs[0]) % 2 ? `${s.inputs[0]} is odd: 3 × ${s.inputs[0]} + 1 = ${s.value}` : `${s.inputs[0]} is even: ${s.inputs[0]} ÷ 2 = ${s.value}`),
+    stepWhy: (s)=>["Halve an even term. For an odd term, multiply by three and add one."],
+    explain: showEarly,
     domain: [[3, 60], [3, 8]],
     keep: ([n, k]) => !collatz(n, k - 1).includes(1),
     difficulty: ([, k]) => (k <= 4 ? 1 : k <= 6 ? 2 : 3),
@@ -1625,10 +1639,13 @@ export const B11: Def[] = [
     parse: none,
     reject: ([w, k]) => (w < 0 || w >= WORDS.length || k < 1 || k > 25 ? "One of the listed words and a shift from 1 to 25." : null),
     prompt: ([w, k]) => `In a shift code, every letter moves forward the same number of places along the alphabet (after Z it goes back to A). In this code, ${WORDS[w]} is written as ${shiftWord(WORDS[w], k)}. How many places forward does each letter move?`,
-    solve: ([w, k]) => {
-      const p = WORDS[w].charCodeAt(0) - 64;
-      const q = shiftWord(WORDS[w], k).charCodeAt(0) - 64;
-      return { steps: [{ id: "first", op: "subtract", competency: CIPH, inputs: [WORDS[w][0], p, shiftWord(WORDS[w], k)[0], q], value: (q - p + 26) % 26 }], answer: (q - p + 26) % 26 };
+    solve: ([i,k])=>{
+      const w=stepModel(CIPH);
+      const p=readEarly(w,"first-letter",WORDS[i].charCodeAt(0)-64);
+      const q=readEarly(w,"shifted-letter",shiftWord(WORDS[i],k).charCodeAt(0)-64);
+      const diff=w.subtract("first",q,p);
+      const ans=diff.value<0?w.add("wrap",diff,26).value:diff.value;
+      return {steps:w.steps,answer:ans};
     },
     // independent: encode the whole word with the answer, letter by letter along the alphabet, and compare
     validate: ([w, k], v) => {
@@ -1642,11 +1659,8 @@ export const B11: Def[] = [
     ],
     variants: () => [],
     distractors: ([, k]) => [k + 2, k - 1, k + 3].filter((v) => v >= 1 && v <= 25),
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "first": ["A shift code moves every letter the same number of places, so one letter and its code tell the shift."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: (s) => `${s.inputs[0]} is letter ${s.inputs[1]} and ${s.inputs[2]} is letter ${s.inputs[3]}: the shift is ${s.value} places${Number(s.inputs[3]) < Number(s.inputs[1]) ? " (going round past Z)" : ""}`,
+    stepWhy: (s)=>["Read the alphabet positions of matching letters. Subtract the original position and add 26 if the shift wraps through Z."],
+    explain: showEarly,
     domain: [[0, WORDS.length - 1], [1, 25]],
     cap: 400,
     difficulty: ([w, k]) => {
@@ -1675,17 +1689,18 @@ export const B11: Def[] = [
     parse: none,
     reject: ([d, k, r, b]) => (d < 2 || d > 5 || k < 1 || k > 4 || r < 1 || r > 12 || b < 0 || b > 6 ? "Multiply, add, divide and take away the number, with whole steps." : null),
     prompt: ([d, k, r, b]) => `${thinkText(d, k, r, b)} Whatever number you start with, you always end with the same number. What is it?`,
-    solve: ([d, k, r, b]) => ({
-      steps: [
-        { id: "times", op: "multiply", competency: VAR, inputs: [k * d], value: `${k * d}n` },
-        { id: "plus", op: "add", competency: VAR, inputs: [r * d], value: `${k * d}n + ${r * d}` },
-        op2("share", "divide", VAR, r * d, d, r),
-        { id: "divide", op: "divide", competency: VAR, inputs: [d], value: `${k === 1 ? "" : k}n + ${r}` },
-        { id: "minus", op: "subtract", competency: PROOF, inputs: [k], value: r },
-        ...(b ? [{ id: "end", op: "add", competency: ADD, inputs: [r, b], value: r + b } as Step] : []),
-      ],
-      answer: r + b,
-    }),
+    solve: ([d,k,r,b])=>{
+      const w=stepModel(VAR);
+      const nx=readEarly(w,"times",k*d), last=readEarly(w,"offset",r*d);
+      w.named("plus","write symbolic expression",[nx,last],`${k*d}n plus ${r*d}`);
+      const start=w.divide("divide-leading",nx,d);
+      const share=op2("share","divide",VAR,r*d,d,r);w.steps.push(share);
+      const offset={id:share.id,value:Number(share.value)};
+      w.named("divide","assemble symbolic quotient",[start,offset],`${start.value}n plus ${offset.value}`);
+      if(b)w.add("end",offset,b);
+      else w.named("minus","cancel the unknown term",[offset],offset.value);
+      return {steps:w.steps,answer:r+b};
+    },
     // independent: play the trick with several starting numbers
     validate: ([d, k, r, b], v) => {
       for (let x = 1; x <= 6; x++) if (((k * d * x + r * d) / d) - k * x + b !== v) return false;
@@ -1697,11 +1712,8 @@ export const B11: Def[] = [
       bug("divisor-given", "procedural", PROOF, `The number divided by was given. Follow each step with n for the secret number to see what is left.`, d),
     ],
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "times": ["Calling the number n lets us follow the trick for every number at once."], "plus": ["Each instruction is done to the whole expression."], "share": ["Dividing the whole expression divides the number part too, so work that division out on its own first."], "divide": ["Dividing everything by the same number divides each term."], "minus": ["Taking away the starting number removes n, so the answer no longer depends on it."], "end": ["What is left is a plain number, the same whatever number was chosen."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: (s) => (s.id === "times" ? `Call the number n. Multiply by ${s.inputs[0]}: ${s.value}` : s.id === "share" ? `The number part: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}` : s.id === "plus" ? `Add ${s.inputs[0]}: ${s.value}` : s.id === "divide" ? `Divide everything by ${s.inputs[0]}: ${s.value}` : s.id === "minus" ? `Take away ${Number(s.inputs[0]) === 1 ? "n" : `${s.inputs[0]}n`}: the n is gone, leaving ${s.value}` : `Add ${s.inputs[1]}: ${s.value}`),
+    stepWhy: (s)=>["Distribute during multiplication and divide both terms. The original variable term cancels, leaving only the known offset."],
+    explain: showEarly,
     domain: [[2, 5], [1, 4], [1, 12], [0, 6]],
     cap: 300,
     difficulty: ([, k, , b]) => (k === 1 && !b ? 1 : k === 1 || !b ? 2 : 3),
@@ -2037,23 +2049,15 @@ export const B11: Def[] = [
       return (10 * sum(xs.map((x, i) => x * fs[i]))) % sum(fs) !== 0 ? "A mean with at most one decimal place." : null;
     },
     prompt: ([s]) => `The frequency table shows the ${fmeanData(s).C.what} for a group. Find the mean ${fmeanData(s).C.what}. (A decimal is fine.)`,
-    solve: ([s]) => {
-      const { xs, fs } = fmeanData(s);
-      const fx = xs.map((x, i) => x * fs[i]);
-      return {
-        steps: [
-          // arith-ops@1: each value × frequency as its own step (a times-table or multi-digit product recovery can check)
-          { id: "table", op: "read", competency: MED, inputs: ["the table"], value: xs.map((x, i) => `${x}: ${fs[i]}`).join(", ") },
-          ...xs.map((x, i) => op2(`fx${i + 1}`, "multiply", MED, x, fs[i], fx[i])),
-          { id: "products", op: "multiply", competency: MED, inputs: xs.map((x, i) => `${x} × ${fs[i]}`), value: fx.join(", ") },
-          { id: "sum-fx", op: "add", competency: ADD, inputs: fx, value: sum(fx) },
-          // arith-ops@1: the frequencies added one at a time (a running count), so each addition is a step of its own
-          ...fs.slice(1).map((f, i) => op2(`count${i + 1}`, "add", ADD, sum(fs.slice(0, i + 1)), f, sum(fs.slice(0, i + 2)))),
-          { id: "sum-f", op: "add", competency: ADD, inputs: fs, value: sum(fs) },
-          { id: "mean", op: "divide", competency: AVG, inputs: [sum(fx), sum(fs)], value: sum(fx) / sum(fs) },
-        ],
-        answer: sum(fx) / sum(fs),
-      };
+    solve: ([s])=>{
+      const w=stepModel(MED),{xs,fs}=fmeanData(s);
+      w.named("table","read table",[],xs.map((x,i)=>`${x}: ${fs[i]}`).join(", "));
+      const products=xs.map((x,i)=>{const s=op2(`fx${i+1}`,"multiply",MED,x,fs[i],x*fs[i]);w.steps.push(s);return {id:s.id,value:Number(s.value)};});
+      const weighted=sumEarly(w,"sum-fx",products);
+      let total:Operand=fs[0];
+      fs.slice(1).forEach((f,i)=>{total=w.op(`count${i+1}`,"add",[total,f],{competency:ADD});});
+      w.op("mean","divide",[weighted,total],{competency:AVG});
+      return {steps:w.steps,answer:valEarly(weighted)/valEarly(total)};
     },
     // independent: write out every single value and average the list
     validate: ([s], v) => {
@@ -2074,11 +2078,8 @@ export const B11: Def[] = [
       ];
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "count#": ["Add the frequencies one at a time to count how many values there are altogether."], "table": ["Read each value and how often it occurs (its frequency) from the table before working with them."], "fx#": ["A value that occurs f times adds f lots of itself to the total, so multiply the value by its frequency."], "products": ["Each value appears as many times as its frequency, so value × frequency gives the total for that value."], "sum-fx": ["Adding these gives the total of all the values."], "sum-f": ["Adding the frequencies counts how many values there are."], "mean": ["The mean shares the total equally, so it is the total divided by how many values."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: (s) => (/^count\d+$/.test(s.id) ? `Counting the values: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "table" ? `Each value with its frequency: ${s.value}` : /^fx\d+$/.test(s.id) ? `Value × frequency: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "products" ? `Multiply each value by its frequency: ${s.inputs.join(", ")} = ${s.value}` : s.id === "sum-fx" ? `Total of all values: ${s.value}` : s.id === "sum-f" ? `Number of values: ${s.inputs.join(" + ")} = ${s.value}` : `Mean = ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`),
+    stepWhy: (s)=>["Multiply each value by its frequency. Add the products, add the frequencies, and divide the first total by the second."],
+    explain: (s)=>s.id==="table"?`Read the value and frequency pairs: ${s.value}.`:showEarly(s),
     figure: ([s]) => {
       const { C, xs, fs } = fmeanData(s);
       return { type: "table", head: [C.x, C.f], rows: xs.map((x, i) => [x, fs[i]]) };
@@ -2243,19 +2244,32 @@ export const B11: Def[] = [
         : m === 1
           ? `Add the digits of ${n}. If the result has more than one digit, add its digits, and keep going until a single digit is left. What digit is left?`
           : `Reverse the digits of ${n} and add the reversed number to it. Repeat with each answer until you get a palindrome (a number that reads the same both ways). How many additions does it take?`,
-    solve: ([m, n]) => {
-      if (m === 1) {
-        const steps: Step[] = [];
-        let x = n;
-        while (x >= 10) {
-          const y = sum(String(x).split("").map(Number));
-          steps.push({ id: `sum${steps.length}`, op: "add", competency: ADD, inputs: [x], value: y });
-          x = y;
+    solve: ([m,n])=>{
+      const w=stepModel(CONJ);let x:Operand=n;
+      if(m===1){
+        let j=0;
+        while(valEarly(x)>=10){
+          const digits=String(valEarly(x)).split("").map(Number).map((d,i)=>readEarly(w,`digit-${j}-${i}`,d));
+          x=sumEarly(w,`sum-${j}`,digits);j++;
         }
-        return { steps, answer: x };
+        if(!j)w.named("result","read single digit",[n],n);
+        return {steps:w.steps,answer:valEarly(x)};
       }
-      const seq = m === 0 ? kapSeq(n) : palSeq(n);
-      return { steps: seq.slice(1).map((v, i) => ({ id: `s${i + 1}`, op: m === 0 ? "subtract" : "add", competency: CONJ, inputs: [seq[i]], value: v })), answer: seq.length - 1 };
+      const seq=m===0?kapSeq(n):palSeq(n);
+      for(let i=0;i+1<seq.length;i++){
+        const curr=seq[i],ds=String(curr).padStart(m===0?4:1,"0").split("");
+        if(m===0){
+          const low=readEarly(w,`ascending-${i}`,Number([...ds].sort().join("")));
+          const high=readEarly(w,`descending-${i}`,Number([...ds].sort().reverse().join("")));
+          w.subtract(`s${i+1}`,high,low);
+        }else{
+          const back=readEarly(w,`reverse-${i}`,Number(ds.reverse().join("")));
+          w.add(`s${i+1}`,curr,back);
+        }
+      }
+      const count=seq.length-1;
+      w.named("turns","count iterations",[],count);
+      return {steps:w.steps,answer:count};
     },
     // independent: m 0 uses 999(a − d) + 90(b − c) for each step; m 1 the remainder on division by 9; m 2 checks that
     // the typed number of additions gives a palindrome and one fewer does not
@@ -2297,11 +2311,8 @@ export const B11: Def[] = [
       ];
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "s#|subtract": ["Kaprekar's routine makes the biggest and smallest numbers from the digits and takes one from the other; repeating it leads to a fixed number."], "s#|add": ["The routine adds a number to its reverse; repeating it usually leads to a palindrome."], "sum#": ["Adding the digits again and again keeps the same remainder on division by 9, until one digit is left."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: (s) => (s.op === "add" && s.competency === ADD ? `Digit sum of ${s.inputs[0]}: ${s.value}` : `${s.inputs[0]} → ${s.value}`),
+    stepWhy: (s)=>["Read each digit; add them for a digit sum. Otherwise rearrange or reverse the digits, apply the rule, and count the rounds."],
+    explain: showEarly,
     domain: [[0, 2], [10, 9999]],
     keep: digOk,
     cap: 450,
@@ -2435,10 +2446,15 @@ export const B11: Def[] = [
         ? `${MAG[c].q(x)} Write the answer as a × 10ⁿ with 1 ≤ a < 10. What is n (the order of magnitude)?`
         : `${MAG[c].q(x)} A website claims the answer is about 10${sup(n + d)}. By how many powers of ten is the claim off? (Give the claim's power minus the true power: positive if the claim is too big, negative if too small, 0 if it is right.)`;
     },
-    solve: ([c, x, m, d]) => {
-      const N = MAG[c].v(x);
-      const n = magN(c, x);
-      return { steps: [{ id: "value", op: "multiply", competency: SCI, inputs: [MAG[c].how(x)], value: N }, { id: "power", op: "order", competency: SCI, inputs: [N], value: n }, ...(m ? [{ id: "claim", op: "subtract", competency: SCI, inputs: [n + d, n], value: d } as Step] : [])], answer: m ? d : n };
+    solve: ([c,x,m,d])=>{
+      const w=stepModel(SCI);
+      const factors=MAG[c].how(x).split("×").map(y=>Number(y.replaceAll(",","").trim()));
+      const values=factors.map((y,i)=>readEarly(w,`factor-${i}`,y));
+      const v=values.reduce<Operand>((a,b,i)=>i===0?b:w.multiply(`product-${i}`,a,b),1);
+      const n=String(valEarly(v)).length-1;
+      w.named("power","read order of magnitude",[v],n);
+      if(m)w.subtract("claim",n+d,{id:"power",value:n});
+      return {steps:w.steps,answer:m?d:n};
     },
     // independent: 10^n ≤ N < 10^(n + 1), tested with whole numbers (BigInt)
     validate: ([c, x, m, d], v) => {
@@ -2453,11 +2469,8 @@ export const B11: Def[] = [
       return [...(d !== 0 ? [bug("difference-reversed", "procedural", SCI, "The difference was taken the other way round: claim's power minus the true power.", -d)] : []), bug("digits-for-power", "procedural", SCI, "The number of digits was used as the true power; the true power is one less than the number of digits.", d - 1)];
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "value": ["Multiplying the parts of the quantity gives its true size."], "power": ["The order of magnitude is the power of ten closest below it: one less than the number of digits."], "claim": ["Taking the true power from the claim's power tells how many times ten the claim is out by."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: (s) => (s.id === "value" ? `${s.inputs[0]} = ${inr(Number(s.value))}` : s.id === "power" ? `${inr(Number(s.inputs[0]))} has ${String(s.inputs[0]).length} digits, so it is about 10${sup(Number(s.value))}` : `${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`),
+    stepWhy: (s)=>["Multiply all the rates and unit-conversion factors. Count place values for the power of ten, then compare with the claimed exponent if asked."],
+    explain: showEarly,
     domain: [[0, 5], [1, 99], [0, 1], [-3, 3]],
     keep: magOk,
     cap: 450,
@@ -2485,16 +2498,26 @@ export const B11: Def[] = [
       const [x, y] = scalcOps(p);
       return `Work out (${x}) ${p[0] ? "÷" : "×"} (${y}). Give the answer in scientific notation as (a, n) for a × 10ⁿ with 1 ≤ a < 10: for example 3.5 × 10⁴ is (3.5, 4).`;
     },
-    solve: (p) => {
-      const [A, N, raw, rawN] = scalcAns(p);
-      return {
-        steps: [
-          { id: "front", op: p[0] ? "divide" : "multiply", competency: SCI, inputs: [p[0] ? "divide the numbers in front" : "multiply the numbers in front"], value: raw },
-          { id: "powers", op: p[0] ? "subtract" : "add", competency: EXP, inputs: [p[0] ? "subtract the powers" : "add the powers"], value: rawN },
-          { id: "normal", op: "rewrite", competency: SCI, inputs: [raw, rawN], value: `${A} × 10^${N}` },
-        ],
-        answer: `(${A}, ${neg(N)})`,
-      };
+    solve: (p)=>{
+      const w=stepModel(SCI),[mode,a,b,e,f]=p;
+      const [A,N]=scalcAns(p);
+      let front:Operand,power:Operand;
+      const right=readEarly(w,"read-right-coefficient",b/10), rightExp=readEarly(w,"read-right-exponent",f);
+      if(mode){
+        const big=a*b>=1000;
+        const left=readEarly(w,"read-left-coefficient",(a*b)/(big?1000:100));
+        front=w.divide("front",left,right);
+        const leftExp=readEarly(w,"read-left-exponent",big?e+1:e);
+        power=w.subtract("powers",leftExp,rightExp);
+        if(big){front=w.multiply("normalise-coefficient",front,10);power=w.subtract("normalise-exponent",power,1);}
+      }else{
+        const left=readEarly(w,"read-left-coefficient",a/10),leftExp=readEarly(w,"read-left-exponent",e);
+        front=w.multiply("front",left,right);power=w.add("powers",leftExp,rightExp);
+        if(valEarly(front)>=10){front=w.divide("normalise-coefficient",front,10);power=w.add("normalise-exponent",power,1);}
+      }
+      const ans=`(${A}, ${neg(N)})`;
+      w.named("normal","assemble scientific notation",[front,power],ans);
+      return {steps:w.steps,answer:ans};
     },
     // independent: compare the value of the typed a × 10ⁿ with the exact product or quotient, and check 1 ≤ a < 10
     validate: (p, v) => {
@@ -2519,11 +2542,8 @@ export const B11: Def[] = [
       return [`(${A}, ${neg(N + 1)})`, `(${A}, ${neg(N - 1)})`];
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "front|multiply": ["Multiplication can be done in any order, so the front numbers and the powers of ten are multiplied separately."], "front|divide": ["The front numbers and the powers of ten can be divided separately."], "powers|add": ["Multiplying powers of ten adds the powers."], "powers|subtract": ["Dividing powers of ten subtracts the powers."], "normal": ["The front number must be at least 1 and less than 10; moving the point changes the power to keep the value the same."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: (s) => (s.id === "front" ? `First ${s.inputs[0]}: ${s.value}` : s.id === "powers" ? `Then ${s.inputs[0]}: ${s.value}` : `In scientific notation: ${String(s.value).replace(/\^(-?\d+)/, (_, k) => sup(Number(k)))}`),
+    stepWhy: (s)=>["Combine the coefficients and add or subtract exponents. Shift the decimal one place only if the coefficient is outside the standard range."],
+    explain: (s)=>s.id==="normal"?`Write the normalised coefficient and exponent: ${s.value}.`:showEarly(s),
     domain: [[0, 1], [11, 99], [11, 99], [-8, 12], [-8, 12]],
     keep: ([, a, b, e, f]) => a % 10 !== 0 && b % 10 !== 0 && e !== 0 && f !== 0,
     cap: 450,

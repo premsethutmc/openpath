@@ -903,16 +903,20 @@ export const B16: Def[] = [
     reject: ([a, d, k]) => (d === 0 || k < 2 || k > 5 || a < -10 || a > 20 || d < -6 || d > 9 ? "Two to five means between whole numbers, with a whole-number common difference." : null),
     prompt: ([a, d, k]) => `Insert ${k} arithmetic means between ${n_(a)} and ${n_(a + (k + 1) * d)}. Write the means in order, in brackets, separated by commas.`,
     solve: ([a, d, k]) => {
-      const b = a + (k + 1) * d;
-      const means = Array.from({ length: k }, (_, i) => rr(a + (i + 1) * d));
-      return {
-        steps: [
-          st("terms", "count", AP, [k], k + 2),
-          st("difference", "divide", AP, [b - a, k + 1], d),
-          st("means", "add", AMGM, [a, d], tup(means)),
-        ],
-        answer: tup(means),
-      };
+      const gaps = k + 1, b = a + gaps * d, width = b - a;
+      const steps = [st("terms", "count", AP, [k], k + 2), st("gaps", "subtract", AP, [k + 2, 1], gaps),
+        st("span", "subtract", AP, [b, a], width), st("difference", "divide", AP, [width, gaps], d)];
+      const values = [];
+      let prev = a;
+      for (let i = 0; i < k; i++) {
+        const next = prev + d;
+        steps.push(st("term-" + (i + 1), "add", AMGM, [prev, d], next));
+        values.push(next);
+        prev = next;
+      }
+      const ans = tup(values.map(v => rr(v)));
+      steps.push(st("means", "read", AMGM, values, ans));
+      return { steps, answer: ans };
     },
     // independent: with the two given numbers at the ends, every gap must be the same
     validate: ([a, d, k], v) => {
@@ -933,13 +937,13 @@ export const B16: Def[] = [
     },
     distractors: ([a, d, k]) => [tup(Array.from({ length: k }, (_, i) => rr(a + (k - i) * d))), tup(Array.from({ length: k }, (_, i) => rr(a + (i + 1) * (d + 1))))],
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "terms": ["The two given numbers become the first and last terms, with the means in between. The number of equal gaps is one less than the number of terms."],
-        "difference": ["In an AP the whole distance from first to last is shared equally among the gaps, so divide it by the number of gaps to get the common difference."],
-        "means": ["Each term of an AP is the one before plus d, so keep adding d from the first number."],
-      }),
-    explain: (s) => (s.id === "terms" ? `With ${s.inputs[0]} means there are ${s.value} terms in all, so ${Number(s.value) - 1} equal gaps` : s.id === "difference" ? `d = ${n_(Number(s.inputs[0]))} ÷ ${s.inputs[1]} = ${n_(Number(s.value))}` : `Add d again and again: ${s.value}`),
+    stepWhy: (s) => s.id === "terms" || s.id === "gaps" ? ["There is one fewer gap than terms, counting the two known endpoints among the terms."] :
+      s.id === "difference" || s.id === "span" ? ["The endpoints give the total change. Equal gaps mean each step is that change divided by the number of gaps."] :
+      ["Use the same difference from each term to the next, and list only the requested interior terms."],
+    explain: (s) => s.id === "terms" ? "Count the terms including both endpoints: " + s.value :
+      s.id === "means" ? "Read the inserted means in order: " + s.value :
+      (s.id === "gaps" ? "Count the equal gaps: " : s.id === "span" ? "Find the total change: " : s.id === "difference" ? "Find the common difference: " : "Find the next interior term: ") +
+      n_(Number(s.inputs[0])) + (s.op === "add" ? " + " : s.op === "divide" ? " ÷ " : " − ") + "(" + n_(Number(s.inputs[1])) + ") = " + s.value,
     domain: [[-10, 20], [-6, 9], [2, 5]],
     keep: ([, d]) => d !== 0,
     cap: 400,
@@ -969,19 +973,19 @@ export const B16: Def[] = [
       return `Insert ${p[2]} geometric means between ${f} and ${l}, all of them positive. Write the means in order, in brackets, separated by commas.`;
     },
     solve: (p) => {
-      const [a, r, k, s] = p;
-      const [f, l] = gmEnds(p);
-      const R = s ? rr(1, r) : rr(r);
-      const means = gmMeans(p);
-      return {
-        steps: [
-          st("ratio-power", "divide", GP, [l, f], rs(rdiv(rr(l), rr(f)))),
-          st("ratio", "root", GP, [rs(rdiv(rr(l), rr(f))), k + 1], rs(R)),
-          st("means", "multiply", AMGM, [f, rs(R)], tup(means)),
-        ],
-        answer: tup(means),
-      };
-      void a;
+      const [, r, k, s] = p, [f, l] = gmEnds(p), steps: Step[] = [];
+      const ratio = l / f, R = s ? 1 / r : r, ans = tup(gmMeans(p));
+      steps.push(st("ratio-power", "divide", GP, [l, f], ratio), st("ratio", "root", GP, [ratio, k + 1], R));
+      if (s) steps.push(st("read-divisor","read",GP,[r],r));
+      let term = f;
+      const terms = [];
+      for (let i = 0; i < k; i++) {
+        const next = s ? term / r : term * r;
+        steps.push(st("mean-" + (i + 1), s ? "divide" : "multiply", AMGM, [term, r], next));
+        terms.push(next);term = next;
+      }
+      steps.push(st("means", "read", AMGM, terms, ans));
+      return { steps, answer: ans };
     },
     // independent: with the two given numbers at the ends, every ratio of neighbours must be the same and positive
     validate: (p, v) => {
@@ -1009,13 +1013,15 @@ export const B16: Def[] = [
     },
     distractors: (p) => [tup([...gmMeans(p)].reverse()), tup(gmMeans(p).map((x) => rmul(x, rr(2))))],
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "ratio-power": ["In a GP each step multiplies by r. Going from the first term to the last takes several steps, so last ÷ first is r multiplied by itself once per step."],
-        "ratio": ["Undo that repeated multiplication by taking the matching root. The means are to be positive, so take the positive root."],
-        "means": ["Each term of a GP is the one before times r, so keep multiplying by r from the first number."],
-      }),
-    explain: (s) => (s.id === "ratio-power" ? `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}: this is r multiplied by itself once for each step` : s.id === "ratio" ? `r = the ${s.inputs[1] === 3 ? "cube" : "fourth"} root of ${s.inputs[0]} = ${s.value}` : `Multiply by r again and again: ${s.value}`),
+    stepWhy: (s) => s.id === "ratio-power" ? ["The end divided by the start is the common ratio raised to the number of gaps."] :
+      s.id === "read-divisor" ? ["Multiplying by a unit fraction is the same as dividing by its denominator."] :
+      s.id === "ratio" ? ["Take the positive root whose degree equals the number of gaps."] :
+      ["Advance by the same common ratio and keep only the interior terms. Dividing by an integer is the same as multiplying by its reciprocal."],
+    explain: (s) => s.id === "means" ? "Collect the inserted means in order: " + s.value :
+      s.id === "read-divisor" ? "Read the divisor from the unit fraction: " + s.value :
+      s.id === "ratio" ? "Find the common ratio: root of degree " + s.inputs[1] + " gives " + (Number(s.value)<1 ? "1/" + Math.round(1/Number(s.value)) : s.value) :
+      (s.id === "ratio-power" ? "Find the ratio of endpoints: " : "Multiply by the common ratio: ") +
+      s.inputs[0] + (s.op === "divide" ? " ÷ " : " × ") + s.inputs[1] + " = " + s.value,
     domain: [[1, 9], [2, 5], [2, 3], [0, 1]],
     difficulty: ([, r, k, s]) => (k === 2 && r <= 3 && !s ? 1 : s ? 3 : 2),
     word: (p) => {
@@ -1048,9 +1054,9 @@ export const B16: Def[] = [
       const [k, m] = sqfree(a * b);
       return {
         steps: [
-          st("product", "multiply", AMGM, [`${a === 1 ? "" : a}x`, `${b}/x`], a * b),
+          st("product", "multiply", AMGM, [a, b], a * b),
           st("gm", "root", RAD, [a * b], surd(k, m)),
-          st("least", "multiply", AMGM, [2, surd(k, m)], surd(2 * k, m)),
+          st("least", "scale-surd", AMGM, [2, surd(k, m)], surd(2 * k, m)),
         ],
         answer: surd(2 * k, m),
       };
@@ -1091,7 +1097,7 @@ export const B16: Def[] = [
         "gm": ["The geometric mean of two positive numbers is the square root of their product. Here the product is fixed, so the GM is fixed too."],
         "least": ["The arithmetic mean is at least the geometric mean, so the sum, which is twice the AM, is at least twice the GM. Equality is possible when the two terms are equal, so this bound is the least value."],
       }),
-    explain: (s) => (s.id === "product" ? `${s.inputs[0] === "x" ? "x" : `(${s.inputs[0]})`}(${s.inputs[1]}) = ${s.value}: x cancels, so the product is fixed` : s.id === "gm" ? `GM = √${s.inputs[0]} = ${s.value}` : `AM ≥ GM: the sum ≥ 2 × ${s.inputs[1]} = ${s.value}, with equality when the two terms are equal`),
+    explain: (s) => (s.id === "product" ? "Cancel x in the product: " + s.inputs[0] + " × " + s.inputs[1] + " = " + s.value : s.id === "gm" ? `GM = √${s.inputs[0]} = ${s.value}` : `AM ≥ GM: the sum ≥ 2 × ${s.inputs[1]} = ${s.value}, with equality when the two terms are equal`),
     domain: [[1, 12], [1, 30]],
     cap: 360,
     difficulty: ([a, b]) => (sqfree(a * b)[1] === 1 ? 1 : a === 1 ? 2 : 3),
@@ -1799,16 +1805,14 @@ export const B16: Def[] = [
     reject: ([a, b, p, w, s]) => (a === 0 || Math.abs(a) < 2 || Math.abs(a) > 5 || Math.abs(b) > 9 || p < -15 || p > 10 || w < 2 || w > 12 || (s !== 0 && s !== 1) ? "p < ax + b ≤ q with 2 ≤ |a| ≤ 5." : null),
     prompt: ([a, b, p, w, s]) => `Solve ${n_(p)} ${s ? "≤" : "<"} ${polyS([a, b])} ${s ? "<" : "≤"} ${n_(p + w)} for real x. Write the solution set in interval notation.`,
     solve: (q) => {
-      const [a, b, p, w] = q;
-      const res = ivS(dblIv(q));
-      return {
-        steps: [
-          st("subtract", "subtract", LIN, [p, b, p + w], `${n_(p - b)}, ${n_(p + w - b)}`),
-          st("divide", "divide", INEQ, [a], a < 0 ? "reverse both signs" : "signs stay"),
-          st("write", "convert", IVL, [res], res),
-        ],
-        answer: res,
-      };
+      const [a, b, p, w] = q, hi = p + w, lo = p - b, top = hi - b, ans = ivS(dblIv(q));
+      return { steps: [
+        st("lower-shift", "subtract", LIN, [p, b], lo),
+        st("upper-shift", "subtract", LIN, [hi, b], top),
+        st("lower-divide", "divide", INEQ, [lo, a], lo / a),
+        st("upper-divide", "divide", INEQ, [top, a], top / a),
+        st("write", "write-interval", IVL, [a < 0 ? "reverse the order" : "keep the order"], ans),
+      ], answer: ans };
     },
     // independent: test x = j/N against the original inequality in whole-number arithmetic
     validate: ([a, b, p, w, s], v) => {
@@ -1842,13 +1846,12 @@ export const B16: Def[] = [
       return [ivS({ ...r, lc: false, hc: false }), ivS({ ...r, lc: !r.lc, hc: !r.hc })];
     },
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "subtract": ["Doing the same thing to all three parts keeps a double inequality true. Subtracting the constant leaves only the x term in the middle."],
-        "divide": ["Divide all three parts to get x alone. Dividing by a negative number reverses the inequality signs."],
-        "write": ["Interval notation uses a square bracket for an end that is included and a round bracket for one that is not."],
-      }),
-    explain: (s) => (s.id === "subtract" ? `Subtract ${n_(Number(s.inputs[1]))} from all three parts: the ends become ${s.value}` : s.id === "divide" ? `Divide all three parts by ${n_(Number(s.inputs[0]))}: ${s.value}` : `In interval notation: ${s.value}`),
+    stepWhy: (s) => s.id === "write" ? ["A negative coefficient reverses both inequalities. Keep the original inclusiveness of each bound when you put the endpoints in order."] :
+      s.op === "subtract" ? ["Subtract the constant at both ends to isolate the term with x."] :
+      ["Divide each bound by the coefficient of x; if it is negative the inequalities reverse."],
+    explain: (s) => s.id === "write" ? "Write the interval: " + s.inputs[0] + ", giving " + s.value :
+      (s.op === "subtract" ? "Subtract the constant from this bound: " : "Divide this bound by the coefficient: ") +
+      n_(Number(s.inputs[0])) + (s.op === "subtract" ? " − " : " ÷ ") + "(" + n_(Number(s.inputs[1])) + ") = " + (s.op === "divide" ? rs(rr(Number(s.inputs[0]), Number(s.inputs[1]))) : n_(Number(s.value))),
     domain: [[-5, 5], [-9, 9], [-15, 10], [2, 12], [0, 1]],
     keep: ([a]) => Math.abs(a) >= 2,
     cap: 400,
@@ -2009,15 +2012,16 @@ export const B16: Def[] = [
     reject: ([a, b, c, d, t]) => (Math.abs(a) > 5 || Math.abs(b) > 6 || c < 1 || c > 3 || Math.abs(d) > 6 || Math.abs(t) > 6 || a * d - b * c === 0 || c * t - a === 0 ? "f(x) = (ax + b)/(cx + d) with ad − bc ≠ 0 and t in its range." : null),
     prompt: ([a, b, c, d, t]) => `Let f(x) = ${fracS(a, b, c, d)} for x ≠ ${rs(rr(-d, c))}. Find f⁻¹(${n_(t)}). (A fraction is fine.)`,
     solve: ([a, b, c, d, t]) => {
-      const x = rr(b - d * t, c * t - a);
-      return {
-        steps: [
-          st("set", "write", INV, [t], `${fracS(a, b, c, d)} = ${n_(t)}`),
-          st("multiply", "multiply", LIN, [t], `${polyS([a, b])} = ${polyS([c, d]) === "x" ? polyS([t, 0]) : `${n_(t)}(${polyS([c, d])})`}`),
-          st("solve", "solve", LIN, [b - d * t, c * t - a], rs(x)),
-        ],
-        answer: rv(x),
-      };
+      const lhs = c * t - a, rhs = b - d * t, x = rr(rhs, lhs);
+      return { steps: [
+        st("set", "write", INV, [t], fracS(a,b,c,d) + " = " + n_(t)),
+        st("multiply", "cross-multiply", LIN, [t], polyS([a,b]) + " = " + n_(t) + "(" + polyS([c,d]) + ")"),
+        st("expand-x", "multiply", LIN, [c,t], c*t),
+        st("expand-constant", "multiply", LIN, [d,t], d*t),
+        st("coefficient", "subtract", LIN, [c*t,a], lhs),
+        st("constant", "subtract", LIN, [b,d*t], rhs),
+        st("solve", "divide", LIN, [rhs,lhs], rv(x)),
+      ], answer: rv(x) };
     },
     // independent: f of the answer must be t
     validate: ([a, b, c, d, t], v) => {
@@ -2035,13 +2039,13 @@ export const B16: Def[] = [
       return out;
     },
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "set": ["f⁻¹(k) is the x that f sends to k. So solve f(x) = k instead of finding the whole inverse."],
-        "multiply": ["Multiplying both sides by the bottom clears the fraction."],
-        "solve": ["Now it is a linear equation: collect the x terms on one side and divide."],
-      }),
-    explain: (s) => (s.id === "set" ? `Solve ${s.value}` : s.id === "multiply" ? `Multiply up: ${s.value}` : `Collect x: x = ${n_(Number(s.inputs[0]))} ÷ ${n_(Number(s.inputs[1]))} = ${s.value}`),
+    stepWhy: (s) => s.id === "set" || s.id === "multiply" ? ["The inverse output is the input that gives the target. Multiply the equation by its nonzero denominator."] :
+      s.op === "multiply" ? ["Distribute the target across the two denominator terms."] :
+      s.op === "subtract" ? ["Collect all x terms on one side and the constants on the other."] :
+      ["Divide both sides by the coefficient of x to find the inverse output."],
+    explain: (s) => s.id === "set" ? "Set the function equal to the target: " + String(s.value).replace(" = ", " equals ") : s.id === "multiply" ? "Clear the denominator: " + String(s.value).replace(" = ", " equals ") :
+      (s.op === "multiply" ? "Distribute the multiplier: " : s.op === "subtract" ? "Collect matching terms: " : "Divide to isolate x: ") +
+      n_(Number(s.inputs[0])) + (s.op === "multiply" ? " × " : s.op === "subtract" ? " − " : " ÷ ") + "(" + n_(Number(s.inputs[1])) + ") = " + (s.op === "divide" ? rs(rr(Number(s.inputs[0]), Number(s.inputs[1]))) : s.value),
     domain: [[-5, 5], [-6, 6], [1, 3], [-6, 6], [-6, 6]],
     keep: ([a, b, c, d, t]) => a * d - b * c !== 0 && c * t - a !== 0,
     cap: 300,
@@ -2244,7 +2248,7 @@ export const B16: Def[] = [
     solve: (p) => {
       const P = mmul(toM(m2(p)), toM(m2(p, 4)));
       // matrix-ops@1: every product and sum inside the four entries is its own step, then the two rows as before
-      return { steps: [...matrixProductSteps(m2(p), m2(p, 4), MAT), st("row1", "multiply", MAT, ["row 1 of A", "columns of B"], `[${P[0].map(rs).join(", ")}]`), st("row2", "multiply", MAT, ["row 2 of A", "columns of B"], `[${P[1].map(rs).join(", ")}]`)], answer: matS(P) };
+      return { steps: [...matrixProductSteps(m2(p), m2(p, 4), MAT), st("row1", "read-row", MAT, ["row 1 of A", "columns of B"], `[${P[0].map(rs).join(", ")}]`), st("row2", "read-row", MAT, ["row 2 of A", "columns of B"], `[${P[1].map(rs).join(", ")}]`), st("result", "assemble-matrix", MAT, [], matS(P))], answer: matS(P) };
     },
     // independent: (AB)v = A(Bv) for vectors v that span the plane
     validate: (p, v) => {
@@ -2277,7 +2281,7 @@ export const B16: Def[] = [
         "row1": ["Each entry of AB is a row of A times a column of B: multiply matching entries and add. Row 1 of A gives row 1 of AB."],
         "row2": ["In the same way, row 2 of A with each column of B gives row 2 of AB."],
       }),
-    explain: (s) => `${s.inputs[0]} with each of the ${s.inputs[1]}: ${s.value}`,
+    explain: (s) => s.id === "result" ? "Write both product rows as a matrix: " + s.value : `${s.inputs[0]} with each of the ${s.inputs[1]}: ${s.value}`,
     domain: [[-3, 5], [-3, 5], [-3, 5], [-3, 5], [-3, 5], [-3, 5], [-3, 5], [-3, 5]],
     keep: (p) => {
       const A = toM(m2(p));
@@ -2311,7 +2315,7 @@ export const B16: Def[] = [
       const rhs = mlinB(p).map((r, i) => r.map((x, j) => (p[1] ? x + p[6 + 2 * i + j] : x - p[6 + 2 * i + j])));
       // matrix-ops@1: each entry's move (b ∓ a) and division by k is its own step, then the two matrix steps as before
       const ent = [0, 1].flatMap((i) => [0, 1].flatMap((j) => { const b = mlinB(p)[i][j], a = p[6 + 2 * i + j], at = `r${i + 1}c${j + 1}`; return [st(`${at}-move`, p[1] ? "add" : "subtract", MAT, [b, a], rhs[i][j]), st(`${at}-divide`, "divide", MAT, [rhs[i][j], p[0]], X[i][j])]; }));
-      return { steps: [...ent, st("move", p[1] ? "add" : "subtract", MAT, ["A"], matN(rhs)), st("divide", "divide", MAT, [p[0]], matN(X))], answer: matN(X) };
+      return { steps: [...ent, st("move", "collect-matrix", MAT, [p[1] ? "Add" : "Subtract", "A"], matN(rhs)), st("divide", "assemble-matrix", MAT, [p[0]], matN(X))], answer: matN(X) };
     },
     // independent: put X back into the equation
     validate: (p, v) => {
@@ -2339,7 +2343,7 @@ export const B16: Def[] = [
         "move": ["Matrix equations are solved like ordinary ones. Moving A to the other side leaves only the X term."],
         "divide": ["Dividing a matrix by a number divides every entry, which leaves X."],
       }),
-    explain: (s) => (s.id === "move" ? `${s.op === "add" ? "Add" : "Subtract"} A on both sides: ${s.inputs[0] === "A" ? "" : ""}the right side is ${s.value}` : `Divide every entry by ${s.inputs[0]}: X = ${s.value}`),
+    explain: (s) => (s.id === "move" ? `${s.inputs[0]} A on both sides: the right side is ${s.value}` : `Divide every entry by ${s.inputs[0]}: X = ${s.value}`),
     domain: [[2, 4], [0, 1], [-4, 5], [-4, 5], [-4, 5], [-4, 5], [-6, 6], [-6, 6], [-6, 6], [-6, 6]],
     keep: (p) => p.slice(2, 6).filter((x) => x === 0).length <= 1 && !mT(m2(p, 2)).every((r, i) => r.every((x, j) => x === m2(p, 2)[i][j])),
     cap: 400,
@@ -2367,7 +2371,7 @@ export const B16: Def[] = [
     prompt: (p) => `Q = ${matN([p.slice(0, 3), p.slice(3, 6)])} (order 2 × 3) and P = ${matN(costP(p))} (order 3 × 1). Find QP, written as a column [[a], [b]].`,
     solve: (p) => {
       const T = costT(p);
-      return { steps: [...matrixProductSteps([p.slice(0, 3), p.slice(3, 6)], costP(p), MAT), st("row1", "multiply", MAT, [p.slice(0, 3).join(","), costP(p).flat().join(",")], T[0]), st("row2", "multiply", MAT, [p.slice(3, 6).join(","), costP(p).flat().join(",")], T[1])], answer: matN([[T[0]], [T[1]]]) };
+      return { steps: [...matrixProductSteps([p.slice(0, 3), p.slice(3, 6)], costP(p), MAT), st("row1", "read-entry", MAT, [p.slice(0, 3).join(","), costP(p).flat().join(",")], T[0]), st("row2", "read-entry", MAT, [p.slice(3, 6).join(","), costP(p).flat().join(",")], T[1]), st("result", "assemble-matrix", MAT, T, matN([[T[0]], [T[1]]]))], answer: matN([[T[0]], [T[1]]]) };
     },
     // independent: the column totals give t₁ + t₂ and the differences give t₁ − t₂
     validate: (p, v) => {
@@ -2400,7 +2404,7 @@ export const B16: Def[] = [
         "row1": ["An entry of a product is a row times a column: multiply matching entries and add. Here that adds up quantity times price."],
         "row2": ["The second row works the same way, giving the second entry of the product."],
       }),
-    explain: (s) => `Row (${s.inputs[0]}) times column (${s.inputs[1]}): ${s.value}`,
+    explain: (s) => s.id === "result" ? "Write both costs as a column: " + s.value : `Row (${s.inputs[0]}) times column (${s.inputs[1]}): ${s.value}`,
     domain: [[1, 9], [1, 9], [1, 9], [1, 9], [1, 9], [1, 9], [0, 7], [0, 7], [0, 7]],
     keep: (p) => new Set(p.slice(6)).size === 3,
     cap: 300,
@@ -2433,12 +2437,11 @@ export const B16: Def[] = [
     reject: (p) => (p.slice(0, 9).some((x) => x < -2 || x > 3) || p.slice(9).some((x) => x < -3 || x > 4) || sarrus(m3(p)) === 0 ? "Three equations, coefficients −2 to 3, a whole-number solution, |A| ≠ 0." : null),
     prompt: (p) => `Solve by the matrix method (X = A⁻¹B): ${sys3B(p).map((r, i) => eqS(m3(p)[i], r)).join("; ")}. Write the solution as (x, y, z).`,
     solve: (p) => {
-      const A = m3(p);
-      const D = sarrus(A);
-      const adj = mT(cofactors(A));
-      const AB = mmul(toM(adj), toM(sys3B(p).map((x) => [x])));
-      const X = AB.map((r) => rdiv(r[0], rr(D)));
-      return { steps: [st("det", "evaluate", DET, [matN(A)], D), st("adj", "transpose", ADJ, ["cofactors"], matN(adj)), st("solve", "multiply", MSYS, [`adj A · B = ${tup(AB.map((r) => r[0]))}`, D], tup(X))], answer: tup(X) };
+      const A=m3(p), D=sarrus(A), adj=mT(cofactors(A)), B=sys3B(p).map(x=>[x]), AB=mmul(toM(adj),toM(B));
+      const answer=tup(AB.map(r=>rdiv(r[0],rr(D))));
+      const steps=[st("det","determinant",DET,[matN(A)],D),st("adj","transpose",ADJ,[matN(cofactors(A))],matN(adj)),...matrixProductSteps(adj,B,MSYS)];
+      AB.forEach((r,i)=>steps.push(st("r"+(i+1)+"c1-divide","divide",MSYS,[rv(r[0]),D],rv(r[0])/D)));
+      steps.push(st("solve","read",MSYS,[],answer));return {steps,answer};
     },
     // independent: substitute into all three equations
     validate: (p, v) => {
@@ -2462,13 +2465,11 @@ export const B16: Def[] = [
     },
     distractors: (p) => [tup([p[10], p[9], p[11]].map((x) => rr(x))), tup([p[9], p[11], p[10]].map((x) => rr(x))), tup([p[9] + 1, p[10], p[11]].map((x) => rr(x))), tup([p[9], p[10] - 1, p[11]].map((x) => rr(x)))],
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "det": ["A system AX = B has exactly one solution when A has an inverse, and A has an inverse only when |A| ≠ 0. So check the determinant first."],
-        "adj": ["A⁻¹ is the adjoint divided by |A|. The adjoint is the transpose of the matrix of cofactors."],
-        "solve": ["Multiplying AX = B on the left by A⁻¹ leaves X = A⁻¹B. So multiply the adjoint by B and divide by |A|."],
-      }),
-    explain: (s) => (s.id === "det" ? `|A| = ${n_(Number(s.value))} (not 0, so A⁻¹ exists)` : s.id === "adj" ? `adj A = (matrix of cofactors)ᵀ = ${s.value}` : `X = (1/|A|) adj A · B: ${s.inputs[0]}, divided by ${n_(Number(s.inputs[1]))}, gives ${s.value}`),
+    stepWhy: (s) => s.id === "det" ? ["The matrix inverse exists when the determinant is nonzero. Use the three positive and three negative diagonal products."] :
+      s.id === "adj" ? ["The inverse numerator is the transpose of the cofactor matrix."] :
+      ["The three quotients make the solution column X = adj(A)B divided by det(A)."],
+    explain: (s) => s.id === "det" ? "Find the determinant of A: " + s.value :
+      s.id === "adj" ? "Transpose the cofactor matrix to make the adjugate: " + s.value : "Read the solved column in order: " + s.value,
     domain: [[-2, 3], [-2, 3], [-2, 3], [-2, 3], [-2, 3], [-2, 3], [-2, 3], [-2, 3], [-2, 3], [-3, 4], [-3, 4], [-3, 4]],
     keep: (p) => {
       const A = m3(p);
@@ -2498,11 +2499,15 @@ export const B16: Def[] = [
     // [a, b, c, d, x, y]: [[a, b], [c, d]] X = B with solution (x, y)
     reject: (p) => (p.slice(0, 4).some((v) => v < 1 || v > 6) || p.slice(4).some((v) => v < 1 || v > 12) || p[0] * p[3] - p[1] * p[2] === 0 ? "Positive coefficients up to 6, |A| ≠ 0, whole-number solution up to 12." : null),
     prompt: ([a, b, c, d, x, y]) => `Use the inverse of A = ${matN([[a, b], [c, d]])} to solve AX = B, where X = [[x], [y]] and B = ${matN([[a * x + b * y], [c * x + d * y]])}. Write the solution as (x, y).`,
-    solve: ([a, b, c, d, x, y]) => {
-      const D = a * d - b * c;
-      const e = a * x + b * y;
-      const f = c * x + d * y;
-      return { steps: [st("det", "evaluate", DET, [a, b, c, d], D), st("inverse", "invert", ADJ, [D], `(1/${n_(D)})${matN([[d, -b], [-c, a]])}`), st("solve", "multiply", MSYS, [e, f], `(${x}, ${y})`)], answer: `(${x}, ${y})` };
+    solve: ([a,b,c,d,x,y]) => {
+      const D=a*d-b*c, e=a*x+b*y, f=c*x+d*y, adj=[[d,-b],[-c,a]];
+      const ans="("+x+", "+y+")";
+      const steps=[st("main","multiply",DET,[a,d],a*d),st("other","multiply",DET,[b,c],b*c),
+        st("det","subtract",DET,[a*d,b*c],D),st("inverse","write-inverse",ADJ,[D,matN(adj)],"(1/"+n_(D)+")"+matN(adj)),
+        ...matrixProductSteps(adj, [[e],[f]], MSYS)];
+      for(const [j,v] of [d*e-b*f,-c*e+a*f].entries())steps.push(st("r"+(j+1)+"c1-divide","divide",MSYS,[v,D],v/D));
+      steps.push(st("solve","read",MSYS,[x,y],ans));
+      return {steps,answer:ans};
     },
     // independent: substitute
     validate: ([a, b, c, d, x, y], v) => {
@@ -2522,13 +2527,12 @@ export const B16: Def[] = [
     },
     distractors: ([, , , , x, y]) => [`(${x + 1}, ${y})`, `(${x}, ${y + 1})`],
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "det": ["A 2 × 2 matrix has an inverse only if its determinant ad − bc is not 0. The inverse also uses it."],
-        "inverse": ["For a 2 × 2 matrix, swap the diagonal entries, change the signs of the other two and divide by the determinant."],
-        "solve": ["Multiplying AX = B on the left by A⁻¹ leaves X alone, so X = A⁻¹B."],
-      }),
-    explain: (s) => (s.id === "det" ? `|A| = ${n_(Number(s.value))}` : s.id === "inverse" ? `A⁻¹ = ${s.value}` : `X = A⁻¹B = ${s.value}`),
+    stepWhy: (s) => s.id === "inverse" ? ["An invertible two-by-two system has X = adj(A)B divided by det(A)."] :
+      s.id === "solve" ? ["Read the first row as x and the second as y."] :
+      ["The determinant is the first diagonal product minus the second."],
+    explain: (s) => s.id === "inverse" ? "Write the inverse: " + s.value : s.id === "solve" ? "Read the solution column: " + s.value :
+      (s.id === "det" ? "Find the determinant: " : "Multiply this determinant diagonal: ") +
+      s.inputs[0] + (s.op === "multiply" ? " × " : " − ") + "(" + s.inputs[1] + ") = " + s.value,
     domain: [[1, 6], [1, 6], [1, 6], [1, 6], [1, 12], [1, 12]],
     keep: ([a, b, c, d]) => a * d - b * c !== 0,
     cap: 400,
@@ -2557,17 +2561,21 @@ export const B16: Def[] = [
     prompt: (p) => `The roots of ${polyS(fromRoots(p[3], progRoots(p)))} = 0 are in ${p[0] ? "geometric" : "arithmetic"} progression. Solve the equation. Write the roots separated by commas.`,
     word: (p) => `Engineers plan a new road through the Nilgiri hills. A survey models the height of the road above a reference level, in metres, by h = ${polyS(fromRoots(p[3], progRoots(p)))}, where x is the distance in km east of a check post (negative values are to the west) and a negative h means the road runs through a tunnel below the reference level. ${name(p[1] + p[2] + p[3])} notices that the road is exactly at the reference level (h = 0) at three places, whose x-values are in ${p[0] ? "geometric progression (each is the same multiple of the one before)" : "arithmetic progression (equally spaced)"}. Find these three x-values, in km. Write them separated by commas.`,
     solve: (p) => {
-      const cs = fromRoots(p[3], progRoots(p));
-      const rts = progRoots(p);
-      const mid = rts[1];
-      return {
-        steps: [
-          p[0] ? st("middle", "divide", VIETA, [-cs[3], cs[0], "product"], mid) : st("middle", "divide", VIETA, [-cs[1], 3 * cs[0]], mid),
-          st("factor", "divide", FACT, [mid], polyS(fromRoots(p[3], [rts[0], rts[2]]))),
-          st("roots", "solve", PES, [rts[0], rts[2]], [...rts].sort((a, b) => a - b)),
-        ],
-        answer: [...rts].sort((a, b) => a - b),
-      };
+      const roots=progRoots(p), cs=fromRoots(p[3],roots), mid=roots[1];
+      const coeff=p[0]?cs[3]:cs[1];
+      const steps: Step[] = [st("read-coefficient","read",VIETA,[coeff],coeff),st("opposite","subtract",VIETA,[0,coeff],-coeff)];
+      if(p[0]){
+        const prod=-cs[3]/cs[0];
+        steps.push(st("product","divide",VIETA,[-cs[3],cs[0]],prod),st("middle","cube-root",VIETA,[prod],mid));
+      } else {
+        const den=3*cs[0];
+        steps.push(st("triple","multiply",VIETA,[3,cs[0]],den),st("middle","divide",VIETA,[-cs[1],den],mid));
+      }
+      const q=[cs[0]];
+      for(let i=1;i<=2;i++){const v=q[i-1]*mid;steps.push(st("quotient-product-"+i,"multiply",FACT,[q[i-1],mid],v),st("quotient-sum-"+i,"add",FACT,[v,cs[i]],v+cs[i]));q.push(v+cs[i]);}
+      steps.push(st("factor","polynomial-division",FACT,q,polyS(q)),
+        st("roots","solve-quadratic",PES,[polyS(q),mid],[...roots].sort((a,b)=>a-b)));
+      return {steps,answer:[...roots].sort((a,b)=>a-b)};
     },
     // independent: each value is a root (substitute) and there are three of them
     validate: (p, v) => {
@@ -2583,15 +2591,19 @@ export const B16: Def[] = [
       ];
     },
     variants: () => [],
-    stepWhy: (s) =>
-      s.id === "middle"
-        ? s.inputs[2] === "product"
-          ? ["Write the roots in GP as a/r, a and ar. Their product is a³, and the product of the roots comes from the coefficients, so a is a cube root."]
-          : ["Write the roots in AP as a − d, a and a + d. Their sum is 3a, and the sum of the roots comes from the coefficients, so a is found at once."]
-        : s.id === "factor"
-          ? ["A known root r means (x − r) is a factor. Dividing it out leaves a quadratic, which is easier to solve."]
-          : ["Solve the quadratic to get the other two roots, then list all three."],
-    explain: (s) => (s.id === "middle" ? (s.inputs[2] === "product" ? `The product of the roots is ${n_(Number(s.inputs[0]))} ÷ ${n_(Number(s.inputs[1]))} = ${n_(Number(s.inputs[0]) / Number(s.inputs[1]))}, the cube of the middle root, so the middle root is ∛(${n_(Number(s.inputs[0]) / Number(s.inputs[1]))}) = ${n_(Number(s.value))}` : `The sum of the roots is three times the middle root, so the middle root is ${n_(Number(s.inputs[0]))} ÷ ${n_(Number(s.inputs[1]))} = ${n_(Number(s.value))}`) : s.id === "factor" ? `Dividing by (x ${Number(s.inputs[0]) < 0 ? "+" : "−"} ${Math.abs(Number(s.inputs[0]))}) leaves ${s.value}` : `The roots are ${(s.value as number[]).map(n_).join(", ")}`),
+    stepWhy: (s) => s.id.startsWith("quotient-") ? ["Synthetic division multiplies by the known middle root, then adds the next coefficient."] :
+      s.id === "factor" ? ["The middle root makes its linear factor divide the polynomial with no remainder."] :
+      s.id === "roots" ? ["Solve the remaining quadratic and include the middle root already found."] :
+      s.id === "product" || s.op === "cube-root" ? ["For a geometric progression the product of the three roots is the cube of the middle one. Viète gives that product."] :
+      ["For an arithmetic progression the two end roots balance around the middle. Their total with the middle root is three times the middle."],
+    explain: (s) => s.id === "read-coefficient" ? "Read the coefficient from the cubic: " + s.value :
+      s.id === "opposite" ? "Take its opposite for Viète’s formula: " + s.value :
+      s.id.startsWith("quotient-") ? (s.op === "multiply" ? "Multiply by the known root: " : "Add the next coefficient: ") + s.inputs[0] + (s.op === "multiply" ? " × " : " + ") + "(" + s.inputs[1] + ") = " + s.value :
+      s.id === "factor" ? "Remove the middle root’s factor: cofactor " + s.value :
+      s.id === "roots" ? "Combine the quadratic roots and the middle root: " + (s.value as number[]).map(n_).join(", ") :
+      s.op === "cube-root" ? "Take the cube root of the product: ∛(" + s.inputs[0] + ") = " + s.value :
+      (s.id === "product" ? "Use Viète to find the product: " : s.id === "triple" ? "Multiply the leading coefficient by three: " : "Find the middle root using the sum: ") +
+      s.inputs[0] + (s.op === "divide" ? " ÷ " : " × ") + "(" + s.inputs[1] + ") = " + s.value,
     domain: [[0, 1], [-5, 6], [-3, 6], [1, 2]],
     keep: ([g, u, v]) => (g === 0 ? v >= 1 : u !== 0 && Math.abs(u) <= 3 && [-3, -2, 2, 3].includes(v)),
     difficulty: ([g, , , k]) => (g === 0 && k === 1 ? 1 : g === 0 ? 2 : 3),
@@ -2614,17 +2626,20 @@ export const B16: Def[] = [
     // [p, q, s, t]: roots p/q, s, t of (qx − p)(x − s)(x − t)
     reject: ([p, q, s, t]) => (p === 0 || Math.abs(p) > 5 || q < 2 || q > 3 || gcd(Math.abs(p), q) !== 1 || Math.abs(s) > 4 || Math.abs(t) > 4 || s >= t || s * t === 0 ? "Roots p/q (q = 2 or 3) and two different non-zero whole numbers." : null),
     prompt: (p) => `Solve ${polyS(rrtPoly(p))} = 0. (All its roots are rational: try ± (a factor of the constant term)/(a factor of the leading coefficient).) Write the roots separated by commas.`,
-    solve: ([p, q, s, t]) => {
-      const cs = rrtPoly([p, q, s, t]);
-      return {
-        steps: [
-          st("candidates", "list", PES, [cs[3], cs[0]], `±(factors of ${Math.abs(cs[3])})/(factors of ${cs[0]})`),
-          st("test", "substitute", FACT, [s], 0),
-          st("divide", "divide", FACT, [s], polyS(fromRoots(q, [p / q, t]).map((x) => Math.round(x)))),
-          st("roots", "solve", PES, [p, q, t], [p / q, s, t].sort((a, b) => a - b)),
-        ],
-        answer: [p / q, s, t].sort((a, b) => a - b),
-      };
+    solve: ([p,q,s,t]) => {
+      const cs=rrtPoly([p,q,s,t]), steps=[st("candidates","list",PES,[cs[3],cs[0]],"± factors of "+Math.abs(cs[3])+" over factors of "+cs[0])];
+      steps.push(st("candidate","consider-root",FACT,[s],s));
+      let v=cs[0];
+      const Q=[v];
+      for(let k=1;k<cs.length;k++){
+        const m=v*s;
+        steps.push(st("horner-prod-"+k,"multiply",FACT,[v,s],m),st("horner-add-"+k,"add",FACT,[m,cs[k]],m+cs[k]));
+        v=m+cs[k];if(k<cs.length-1)Q.push(v);
+      }
+      const answer=[p/q,s,t].sort((a,b)=>a-b);
+      steps.push(st("divide","polynomial-division",FACT,[s,v],polyS(Q)),
+        st("roots","solve-quadratic",PES,[polyS(Q),s],answer));
+      return {steps,answer};
     },
     // independent: each value makes the polynomial zero, and there are three different values
     validate: (prm, v) => {
@@ -2637,14 +2652,16 @@ export const B16: Def[] = [
       B("signs-reversed", "recall", FACT, "All the signs were reversed; if x − s is a factor then x = s (not −s) is a root.", [-p / q, -s, -t]),
     ],
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "candidates": ["A rational root p/q in lowest terms must have p dividing the constant term and q dividing the leading coefficient. That gives a short list to try."],
-        "test": ["If p(a) = 0 then (x − a) is a factor, by the factor theorem."],
-        "divide": ["Dividing by the known factor lowers the degree, leaving a quadratic."],
-        "roots": ["Solve the quadratic and list all the roots."],
-      }),
-    explain: (s) => (s.id === "candidates" ? `Possible rational roots: ${s.value}` : s.id === "test" ? `p(${n_(Number(s.inputs[0]))}) = 0, so x − (${n_(Number(s.inputs[0]))}) is a factor` : s.id === "divide" ? `Dividing leaves ${s.value}` : `The roots are ${(s.value as number[]).map((x) => (Number.isInteger(x) ? n_(x) : rs(rr(Math.round(x * 6), 6)))).join(", ")}`),
+    stepWhy: (s) => s.id === "candidates" ? ["Any rational root in lowest terms uses a numerator dividing the constant and a denominator dividing the leading coefficient."] :
+      s.id === "candidate" ? ["Choose a candidate to test by synthetic division."] :
+      s.id === "divide" ? ["Synthetic division has remainder zero, so the remaining coefficients form the quadratic quotient."] :
+      s.id === "roots" ? ["Solve the quotient and include the root removed at the start."] :
+      ["Synthetic division works through the coefficients in descending order: multiply by the candidate, then add the next coefficient. The final result is the remainder."],
+    explain: (s) => s.id === "candidates" ? "List the rational-root candidates: " + s.value :
+      s.id === "candidate" ? "Choose a candidate to test: " + s.value :
+      s.id === "divide" ? "Collect the quotient after a zero remainder: " + s.value :
+      s.id === "roots" ? "Combine the roots of the quotient with the tested root: " + (s.value as number[]).map(x=>rs(rr(Math.round(x*60),60))).join(", ") :
+      (s.op === "multiply" ? "Multiply by the candidate root: " : "Add the next coefficient: ") + s.inputs[0] + (s.op === "multiply" ? " × " : " + ") + "(" + s.inputs[1] + ") = " + s.value,
     domain: [[-5, 5], [2, 3], [-4, 4], [-4, 4]],
     keep: ([p, q, s, t]) => p !== 0 && gcd(Math.abs(p), q) === 1 && s < t && s * t !== 0,
     cap: 300,
@@ -2729,8 +2746,8 @@ export const B16: Def[] = [
       return {
         steps: [
           st("conjugate", "recall", PRA, [surdPlus(u, 1, w)], surdPlus(u, -1, w)),
-          st("quadratic", "multiply", IDEN, [surdPlus(u, 1, w), surdPlus(u, -1, w)], polyS([1, -2 * u, u * u - w])),
-          st("third", "divide", FACT, [polyS([1, -2 * u, u * u - w])], n_(r)),
+          st("quadratic", "apply-conjugate-identity", IDEN, [surdPlus(u, 1, w), surdPlus(u, -1, w)], polyS([1, -2 * u, u * u - w])),
+          st("third", "read-linear-quotient", FACT, [polyS([1, -2 * u, u * u - w])], n_(r)),
         ],
         answer: ans,
       };
@@ -2764,7 +2781,7 @@ export const B16: Def[] = [
         "quadratic": ["The two conjugate roots give two factors. Multiplying them makes the surds cancel, leaving a quadratic with rational coefficients."],
         "third": ["The cubic is the quadratic times one more linear factor, so dividing leaves that factor and the third root."],
       }),
-    explain: (s) => (s.id === "conjugate" ? `The coefficients are rational, so the conjugate ${s.value} is also a root` : s.id === "quadratic" ? `(x − (${s.inputs[0]}))(x − (${s.inputs[1]})) = ${s.value}` : `Dividing the cubic by ${s.inputs[0]} leaves x − (${s.value}), so the third root is ${s.value}`),
+    explain: (s) => (s.id === "conjugate" ? `The coefficients are rational, so the conjugate ${s.value} is also a root` : s.id === "quadratic" ? `Form the conjugate quadratic: multiplying the factors for ${s.inputs[0]} and ${s.inputs[1]} gives ${s.value}` : `Dividing the cubic by ${s.inputs[0]} leaves x − (${s.value}), so the third root is ${s.value}`),
     domain: [[-4, 4], [0, 4], [-5, 5]],
     cap: 300,
     difficulty: ([u, , r]) => (u === 0 ? 1 : r === 0 || u > 0 ? 2 : 3),
@@ -3014,10 +3031,13 @@ export const B16: Def[] = [
     // [a, b, c, d]: A = [[a, b], [c, d]]
     reject: ([a, b, c, d]) => ([a, b, c, d].some((x) => x < -4 || x > 6) || a * d - b * c === 0 ? "Entries −4 to 6 and |A| ≠ 0." : null),
     prompt: ([a, b, c, d]) => `A = ${matN([[a, b], [c, d]])}. Find A⁻¹. (Fractions are fine as entries, e.g. [[1/2, 0], [−3/2, 1]].)`,
-    solve: ([a, b, c, d]) => {
-      const D = a * d - b * c;
-      const X = mscale(toM([[d, -b], [-c, a]]), rr(1, D));
-      return { steps: [st("det", "evaluate", DET, [a, b, c, d], D), st("adj", "write", ADJ, [a, b, c, d], matN([[d, -b], [-c, a]])), st("divide", "divide", ADJ, [D], matS(X))], answer: matS(X) };
+    solve: ([a,b,c,d]) => {
+      const D = a*d-b*c, adj = [[d,-b],[-c,a]], X = mscale(toM(adj),rr(1,D)), ans = matS(X);
+      const steps = [st("main", "multiply", DET, [a,d], a*d), st("other", "multiply", DET,[b,c],b*c),
+        st("det", "subtract", DET,[a*d,b*c],D),st("adj","write-adjugate",ADJ,[a,b,c,d],matN(adj))];
+      adj.forEach((row,i)=>row.forEach((v,j)=>steps.push(st("r"+(i+1)+"c"+(j+1)+"-divide","divide",ADJ,[v,D],v/D))));
+      steps.push(st("divide","assemble-matrix",ADJ,[D],ans));
+      return {steps,answer:ans};
     },
     // independent: A times the answer is the identity
     validate: ([a, b, c, d], v) => {
@@ -3036,13 +3056,11 @@ export const B16: Def[] = [
     },
     distractors: ([a, b, c, d]) => [matS(mscale(toM([[d, -b], [-c, a]]), rr(-1, a * d - b * c))), matN([[a, b], [c, d]]), matS(mscale(toM([[a, c], [b, d]]), rr(1, a * d - b * c)))],
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "det": ["A matrix has an inverse only when its determinant is not 0, and the inverse is divided by it."],
-        "adj": ["For a 2 × 2 matrix the adjoint is made by swapping the diagonal entries and changing the signs of the other two."],
-        "divide": ["A⁻¹ is the adjoint divided by the determinant, so divide every entry."],
-      }),
-    explain: (s) => (s.id === "det" ? `|A| = ad − bc = ${n_(Number(s.value))} (not 0, so A⁻¹ exists)` : s.id === "adj" ? `adj A = ${s.value}` : `Divide every entry by ${n_(Number(s.inputs[0]))}: ${s.value}`),
+    stepWhy: (s) => s.id === "adj" ? ["Swap the main diagonal and change the signs of the off-diagonal entries for a two-by-two adjugate."] :
+      s.id === "divide" ? ["Collect the entrywise quotients in their original positions."] :
+      ["The determinant is the first diagonal product minus the second. Invert only when the difference is nonzero."],
+    explain: (s) => s.id === "adj" ? "Write the adjugate: " + s.value : s.id === "divide" ? "Assemble the inverse matrix: " + s.value :
+      (s.id === "det" ? "Subtract to find the determinant: " : "Multiply this diagonal: ") + s.inputs[0] + (s.op === "multiply" ? " × " : " − ") + "(" + s.inputs[1] + ") = " + s.value,
     domain: [[-4, 6], [-4, 6], [-4, 6], [-4, 6]],
     keep: ([a, b, c, d]) => a * d - b * c !== 0 && [a, b, c, d].filter((x) => x === 0).length <= 1,
     cap: 400,
@@ -3683,7 +3701,7 @@ const NEW16: Def[] = [
     prompt: (p) => mmodText(p),
     solve: (p) => {
       const P = mmodP(p);
-      return { steps: [st("model", "write", MAT, [matN(mmodQ(p)), matN(MMR[p[7]])], "(2 × 3)(3 × 2) gives a 2 × 2 matrix"), ...matrixProductSteps(mmodQ(p), MMR[p[7]], MAT), st("product", "multiply", MAT, ["rows × columns"], matS(P))], answer: matS(P) };
+      return { steps: [st("model", "write", MAT, [matN(mmodQ(p)), matN(MMR[p[7]])], "(2 × 3)(3 × 2) gives a 2 × 2 matrix"), ...matrixProductSteps(mmodQ(p), MMR[p[7]], MAT), st("product", "assemble-matrix", MAT, ["rows × columns"], matS(P))], answer: matS(P) };
     },
     // independent: add up each total item by item (quantity × need), straight from the situation
     validate: (p, v) => {
@@ -3715,7 +3733,7 @@ const NEW16: Def[] = [
         "model": ["Each workshop's daily output times each item's needs, added up, gives that workshop's total need. That is exactly a row-times-column product, so the orders must match."],
         "product": ["Each entry is a row of the first matrix times a column of the second: multiply matching entries and add."],
       }),
-    explain: (s) => (s.id === "model" ? `Production ${s.inputs[0]} times needs ${s.inputs[1]}: ${s.value}` : `Multiply ${s.inputs[0]}: ${s.value}`),
+    explain: (s) => (s.id === "model" ? `Production ${s.inputs[0]} times needs ${s.inputs[1]}: ${s.value}` : "Collect the four entries into the product matrix: " + s.value),
     domain: D_MMOD,
     keep: mmodOk,
     cap: 300,
@@ -3742,18 +3760,45 @@ const NEW16: Def[] = [
     reject: (p) => (syswOk(p) ? null : "Three purchases, sales or mixtures with whole-number answers 1 to 12."),
     prompt: (p) => syswText(p),
     solve: (p) => {
-      const [x, y, z, , m, s] = p;
-      const A = sysA(s);
-      const D = sarrus(A);
-      const b = A.map((row) => row[0] * x + row[1] * y + row[2] * z);
-      const ans = `(${x}, ${y}, ${z})`;
-      const model = st("model", "write", MSYS, [matN(A), matN(b.map((v) => [v]))], `AX = B with A = ${matN(A)}, B = ${matN(b.map((v) => [v]))}`);
-      if (m === 0) return { steps: [model, st("det", "evaluate", DET, [matN(A)], D), st("inverse", "invert", ADJ, ["adj A / |A|"], matN(mT(cofactors(A)))), st("solve", "multiply", MSYS, ["A⁻¹B"], ans)], answer: ans };
-      if (m === 1) {
-        const Ds = [0, 1, 2].map((c) => sarrus(A.map((row, i) => row.map((v, j) => (j === c ? b[i] : v)))));
-        return { steps: [model, st("det", "evaluate", DET, [matN(A)], D), st("cramer", "evaluate", DET, Ds, Ds.join(", ")), st("solve", "divide", MSYS, ["Δᵢ/Δ"], ans)], answer: ans };
+      const [x,y,z,,m,seed]=p, A=sysA(seed), D=sarrus(A), rhs=A.map(r=>r[0]*x+r[1]*y+r[2]*z), B=rhs.map(v=>[v]);
+      const ans="("+x+", "+y+", "+z+")", steps=[st("model","write",MSYS,[matN(A),matN(B)],"AX = B with A = "+matN(A)+", B = "+matN(B))];
+      if (m === 0 || m === 1) {
+        steps.push(st("det","determinant",DET,[matN(A)],D));
+        let numerators: number[];
+        if (m === 0) {
+          const adj=mT(cofactors(A));
+          steps.push(st("inverse","transpose",ADJ,[matN(cofactors(A))],matN(adj)),...matrixProductSteps(adj,B,MSYS));
+          numerators=adj.map(r=>r[0]*rhs[0]+r[1]*rhs[1]+r[2]*rhs[2]);
+        } else {
+          numerators=[0,1,2].map(j=>{
+            const Aj=A.map((r,i)=>r.map((v,k)=>k===j?rhs[i]:v)), dj=sarrus(Aj);
+            steps.push(st("replace-"+j,"determinant",DET,[matN(Aj),j+1],dj));return dj;
+          });
+        }
+        numerators.forEach((v,i)=>steps.push(st("r"+(i+1)+"c1-divide","divide",MSYS,[v,D],v/D)));
+      } else {
+        const M=A.map((r,i)=>[...r,rhs[i]]);
+        for (let j=0;j<2;j++) {
+          const r=M.findIndex((row,i)=>i>=j && row[j]!==0);
+          if (r!==j) { [M[r],M[j]]=[M[j],M[r]];steps.push(st("swap-"+j,"row-swap",RANK,[j+1,r+1],matN(M))); }
+          for (let i=j+1;i<3;i++) if(M[i][j]!==0) {
+            const u=M[j][j],v=M[i][j];
+            M[i]=M[i].map((a,k)=>u*a-v*M[j][k]);
+            steps.push(st("eliminate-"+j+"-"+i,"row-reduce",RANK,[i+1,j+1,u,v],matN(M)));
+          }
+        }
+        const sol=[0,0,0];
+        for(let i=2;i>=0;i--){
+          let top=M[i][3];
+          for(let j=i+1;j<3;j++) {
+            const v=M[i][j]*sol[j];
+            steps.push(st("term-"+i+"-"+j,"multiply",MSYS,[M[i][j],sol[j]],v),
+              st("remove-"+i+"-"+j,"subtract",MSYS,[top,v],top-v));top-=v;
+          }
+          sol[i]=top/M[i][i];steps.push(st("r"+(i+1)+"c1-divide","divide",MSYS,[top,M[i][i]],sol[i]));
+        }
       }
-      return { steps: [model, st("echelon", "row-reduce", RANK, ["[A | B]"], "upper triangular form"), st("solve", "back-substitute", MSYS, ["z, then y, then x"], ans)], answer: ans };
+      steps.push(st("solve","read",MSYS,[],ans));return {steps,answer:ans};
     },
     // independent: substitute the three values into the three situations
     validate: (p, v) => {
@@ -3780,18 +3825,19 @@ const NEW16: Def[] = [
     },
     distractors: ([x, y, z]) => [`(${y}, ${x}, ${z})`, `(${x}, ${z}, ${y})`, `(${x + 1}, ${y}, ${z})`],
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "model": ["Writing the equations as AX = B puts the coefficients in A, the unknowns in X and the totals in B, so matrix methods can be used."],
-        "det": ["The system has exactly one solution when |A| ≠ 0, because then A has an inverse."],
-        "inverse": ["A⁻¹ is the adjoint divided by |A|, so find the adjoint first."],
-        "solve|multiply": ["Multiplying AX = B by A⁻¹ on the left leaves X = A⁻¹B."],
-        "cramer": ["Cramer's rule replaces one column of A at a time with B. Each such determinant over |A| gives one unknown."],
-        "solve|divide": ["Divide each of those determinants by |A| to get the unknowns."],
-        "echelon": ["Row operations do not change the solutions. In triangular form the last equation has one unknown."],
-        "solve|back-substitute": ["Solve the last equation, then put that value into the one above, and so on up."],
-      }),
-    explain: (s) => (s.id === "model" ? `Write the equations as ${s.value}` : s.id === "det" ? `|A| = ${n_(Number(s.value))} ≠ 0, so there is exactly one solution` : s.id === "inverse" ? `adj A = ${s.value}` : s.id === "cramer" ? `Δ₁, Δ₂, Δ₃ = ${s.value}` : s.id === "echelon" ? `Row-reduce ${s.inputs[0]} to ${s.value}` : `So (x, y, z) = ${s.value}`),
+    stepWhy: (s) => s.id === "model" ? ["Use the unknown quantities as the solution column and collect the coefficients and totals in order."] :
+      s.id === "det" || s.id.startsWith("replace") ? ["Cramer’s method replaces the column of the variable sought with the totals. Divide that determinant by the original determinant."] :
+      s.id === "inverse" ? ["Transpose cofactors to form the adjugate, then apply it to the right-hand side."] :
+      s.id.startsWith("swap") || s.id.startsWith("eliminate") ? ["Equivalent row operations preserve the solution while making all entries below the pivots zero."] :
+      ["After eliminating, substitute the variables already found to isolate the next one. Report the solution in x, y, z order."],
+    explain: (s) => s.id === "model" ? "Write the equations as a matrix system: " + s.value :
+      s.id === "det" ? "Find the original determinant: " + s.value :
+      s.id === "inverse" ? "Transpose the cofactors to make the adjugate: " + s.value :
+      s.id.startsWith("replace") ? "Find the determinant with column " + s.inputs[1] + " replaced: " + s.value :
+      s.id.startsWith("swap") ? "Swap rows to get a nonzero pivot: " + s.value :
+      s.id.startsWith("eliminate") ? "Eliminate the entry below the pivot: replace row " + s.inputs[0] + " with " + s.inputs[2] + " times itself minus " + s.inputs[3] + " times row " + s.inputs[1] + ", giving " + s.value :
+      s.id === "solve" ? "Read the three unknowns in order: " + s.value :
+      (s.op === "multiply" ? "Substitute the known variable: " : "Move its contribution to the right: ") + s.inputs[0] + (s.op === "multiply" ? " × " : " − ") + "(" + s.inputs[1] + ") = " + s.value,
     domain: D_SYSW,
     keep: syswOk,
     cap: 400,
@@ -3963,7 +4009,7 @@ const NEW16: Def[] = [
     prompt: ([t, x, y]) => `The matrix T = ${matN(TRM[t].M)} represents ${TRM[t].text}. Find the image of the point (${n_(x)}, ${n_(y)}) by working out T[[${n_(x)}], [${n_(y)}]]. Write it as (x, y).`,
     solve: (p) => {
       const [X, Y] = rotImg(p);
-      return { steps: [st("multiply", "multiply", MAT, [matN(TRM[p[0]].M), `[[${n_(p[1])}], [${n_(p[2])}]]`], `(${n_(X)}, ${n_(Y)})`)], answer: `(${n_(X)}, ${n_(Y)})` };
+      return { steps: [...matrixProductSteps(TRM[p[0]].M, [[p[1]], [p[2]]], MAT), st("multiply", "read-image", MAT, [matN(TRM[p[0]].M), `[[${n_(p[1])}], [${n_(p[2])}]]`], `(${n_(X)}, ${n_(Y)})`)], answer: `(${n_(X)}, ${n_(Y)})` };
     },
     // independent: the geometric rule itself (turning by multiplying x + iy by i, i², i³; reflections by changing signs or swapping)
     validate: ([t, x, y], v) => {
@@ -4068,13 +4114,25 @@ const NEW16: Def[] = [
     reject: (p) => (inD(p, D_CODE) ? null : "Two letters (1 to 26) and one of eight encoding matrices with determinant ±1."),
     prompt: (p) => codeText(p),
     solve: (p) => {
-      const [dir, i, m1, m2] = p;
-      const C = codeC(p);
-      const A = CODEA[i];
+      const [dir, i, m1, m2] = p, C = codeC(p), A = CODEA[i];
       const D = A[0][0] * A[1][1] - A[0][1] * A[1][0];
-      return dir === 0
-        ? { steps: [st("inverse", "invert", ADJ, [matN(A)], matS(mscale(toM([[A[1][1], -A[0][1]], [-A[1][0], A[0][0]]]), rr(1, D)))), st("decode", "multiply", MAT, [`A⁻¹[[${C[0]}], [${C[1]}]]`], `(${m1}, ${m2})`)], answer: `(${m1}, ${m2})` }
-        : { steps: [st("letters", "convert", MAT, [`${ABC[m1 - 1]}${ABC[m2 - 1]}`], `(${m1}, ${m2})`), st("encode", "multiply", MAT, [matN(A)], `(${C[0]}, ${C[1]})`)], answer: `(${C[0]}, ${C[1]})` };
+      const adj = [[A[1][1],-A[0][1]],[-A[1][0],A[0][0]]], ans = "(" + (dir ? C[0] : m1) + ", " + (dir ? C[1] : m2) + ")";
+      const steps: Step[] = [];
+      if (dir === 0) {
+        const left=A[0][0]*A[1][1],right=A[0][1]*A[1][0];
+        steps.push(st("det-left","multiply",DET,[A[0][0],A[1][1]],left),st("det-right","multiply",DET,[A[0][1],A[1][0]],right),st("det","subtract",DET,[left,right],D),
+          st("inverse","write-inverse",ADJ,[matN(A),D],matS(mscale(toM(adj),rr(1,D)))));
+        steps.push(...matrixProductSteps(adj, [[C[0]], [C[1]]], MAT));
+        if (D !== 1) for (const j of [0,1]) {
+          const v=adj[j][0]*C[0]+adj[j][1]*C[1];
+          steps.push(st("read-"+j,"divide",MAT,[v,D],v/D));
+        }
+      } else {
+        steps.push(st("letters","convert",MAT,[ABC[m1-1]+ABC[m2-1]],"("+m1+", "+m2+")"));
+        steps.push(...matrixProductSteps(A, [[m1],[m2]], MAT));
+      }
+      steps.push(st(dir ? "encode" : "decode","read",MAT,[],ans));
+      return {steps,answer:ans};
     },
     // independent: decoding is checked by encoding the answer again; encoding by decoding the answer with the adjugate
     validate: (p, v) => {
@@ -4111,14 +4169,14 @@ const NEW16: Def[] = [
       return p[0] === 0 ? [`(${p[2] + 1}, ${p[3]})`, `(${p[3]}, ${p[2]})`] : [`(${C[0] + 1}, ${C[1]})`, `(${C[1]}, ${C[0]})`];
     },
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "inverse": ["Coding multiplied by A, so decoding must undo that by multiplying by A⁻¹."],
-        "decode": ["Multiplying the coded column by A⁻¹ gives back the original numbers, which are letter positions."],
-        "letters": ["Each number is a position in the alphabet, so turn it back into its letter."],
-        "encode": ["Coding means multiplying the message column by A."],
-      }),
-    explain: (s) => (s.id === "inverse" ? `A⁻¹ = ${s.value}` : s.id === "decode" ? `${s.inputs[0]} = ${s.value}, the letters ${(() => { const m = String(s.value).match(/\d+/g)!; return m.map((x) => ABC[Number(x) - 1]).join(""); })()}` : s.id === "letters" ? `${s.inputs[0]} is ${s.value}` : `C = ${s.inputs[0]}M = ${s.value}`),
+    stepWhy: (s) => s.id === "letters" ? ["Use the stated alphabet-position rule before multiplying."] :
+      s.id === "inverse" || s.id.startsWith("det") ? ["The adjugate divided by the nonzero determinant reverses the encoding matrix."] :
+      ["Read the two entries of the resulting column in order."],
+    explain: (s) => s.id === "letters" ? "Convert both letters to positions: " + s.value :
+      s.id === "inverse" ? "Write the inverse as adjugate divided by determinant: " + s.value :
+      s.id === "decode" || s.id === "encode" ? "Read the result from the two rows: " + s.value :
+      (s.op === "multiply" ? "Multiply a determinant diagonal: " : s.op === "subtract" ? "Find the determinant: " : "Divide by the determinant: ") +
+      s.inputs[0] + (s.op === "multiply" ? " × " : s.op === "subtract" ? " − " : " ÷ ") + "(" + s.inputs[1] + ") = " + s.value,
     domain: D_CODE,
     cap: 300,
     difficulty: ([dir]) => (dir === 1 ? 1 : 2),
@@ -4192,9 +4250,18 @@ const NEW16: Def[] = [
     reject: (p) => (recOk(p) ? null : "Two different root pairs t, 1/t from a list, with or without the root −1."),
     prompt: (p) => `${polyS(recPoly(p))} = 0 is a reciprocal equation. Solve it${p[2] ? " (first divide by x + 1, as x = −1 is a root)" : ""} by dividing by x² and putting y = x + 1/x. Give every root, separated by commas.`,
     solve: (p) => {
-      const [i, j] = p;
-      const ys = [RT[i], RT[j]].map(([a, b]) => rs(rr(a * a + b * b, a * b)));
-      return { steps: [...(p[2] ? [st("factor", "divide", FACT, [-1], "x + 1 is a factor")] : []), st("substitute", "substitute", PES, ["y = x + 1/x"], `y = ${ys.join(" or y = ")}`), st("roots", "solve", PES, ys, recRoots(p))], answer: recRoots(p) };
+      const [i,j,odd]=p, P=recPoly(p), Q=[P[0]];
+      if(odd) for(let k=1;k<P.length-1;k++)Q.push(P[k]-Q[k-1]);
+      const [lead, linear, constant]=odd?Q:P;
+      const doubled=lead*2, k=constant-doubled, answer=recRoots(p);
+      const steps: Step[] = [];
+      if(odd) steps.push(st("factor","polynomial-division",FACT,[polyS(P),-1],polyS(Q)));
+      steps.push(st("twice","multiply",PES,[2,lead],doubled),st("constant","subtract",PES,[constant,doubled],k),
+        st("substitute","rewrite-reciprocal",PES,["y = x + 1/x"],polyS([lead,linear,k]).replace(/x/g,"y")));
+      const ys=[RT[i],RT[j]].map(([a,b])=>rs(rr(a*a+b*b,a*b)));
+      steps.push(st("y-roots","solve-quadratic",PES,[polyS([lead,linear,k]).replace(/x/g,"y")],ys.join(" or ")),
+        st("roots","solve-reciprocal",PES,ys,answer));
+      return {steps,answer};
     },
     // independent: substitute each value into the polynomial (exactly zero) and check the count matches the degree
     validate: (p, v) => {
@@ -4211,13 +4278,16 @@ const NEW16: Def[] = [
       return out;
     },
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "factor": ["In an odd-degree reciprocal equation of this kind, x = −1 is always a root. Dividing out (x + 1) leaves an even-degree reciprocal equation."],
-        "substitute": ["In a reciprocal equation the coefficients read the same from both ends. Dividing by x² pairs x² with 1/x² and x with 1/x, and y = x + 1/x turns these pairs into a quadratic in y."],
-        "roots": ["Each y gives x + 1/x = y, which is a quadratic in x. Solve each one."],
-      }),
-    explain: (s) => (s.id === "factor" ? `x = −1 is a root, so ${s.value}` : s.id === "substitute" ? `Dividing by x² and putting ${s.inputs[0]} gives a quadratic in y: ${s.value}` : `Solving x + 1/x = y for each y: x = ${(s.value as number[]).map((x) => rs(rr(Math.round(x * 6), 6))).join(", ")}`),
+    stepWhy: (s) => s.id === "factor" ? ["The odd-degree reciprocal polynomial has −1 as a root here; remove x + 1 first."] :
+      s.id === "twice" || s.id === "constant" ? ["After dividing by x², use x² + 1/x² = y² − 2. This subtracts twice the leading coefficient from the constant."] :
+      s.id === "substitute" || s.id === "y-roots" ? ["The substitution reduces the reciprocal equation to an ordinary quadratic in y."] :
+      ["For each y, multiply x + 1/x = y by x to recover a quadratic in x. Include the root −1 as well whenever it was removed first."],
+    explain: (s) => s.id === "factor" ? "Remove the factor x + 1: the quotient is " + s.value :
+      s.id === "substitute" ? "Write the quadratic in y: " + s.value + " = 0." :
+      s.id === "y-roots" ? "Solve the quadratic in y: " + s.value :
+      s.id === "roots" ? "Solve x² − yx + 1 = 0 for each y; include any removed root: " + (s.value as number[]).map(x=>rs(rr(Math.round(x*60),60))).join(", ") :
+      (s.id === "twice" ? "Double the leading coefficient: " : "Adjust the quadratic constant: ") +
+      s.inputs[0] + (s.op === "multiply" ? " × " : " − ") + "(" + s.inputs[1] + ") = " + s.value,
     domain: D_REC,
     keep: recOk,
     difficulty: ([i, j, odd]) => (i <= 3 && j <= 3 && !odd ? 2 : 3),

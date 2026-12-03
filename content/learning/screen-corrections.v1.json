@@ -907,18 +907,6 @@
    "severity": "low"
   },
   {
-   "competency": "MATH.measurement.standard-mass",
-   "section": "check_what_it_uses",
-   "index": 0,
-   "original": "Each step builds on another skill: Combine quantities within 20. If a step is slow, practise that skill first. / Then the method is: Change any kilograms to grams (1 kg = 1000 g). Add the grams of all the weights, biggest first.",
-   "text": [
-    "Each step builds on another skill: Add two-digit numbers with regrouping. If a step is slow, practise that skill first.",
-    "Then the method is: Change any kilograms to grams (1 kg = 1000 g). Add the grams of all the weights, biggest first."
-   ],
-   "problem": "Names 'Combine quantities within 20' but the skill adds hundreds and thousands of grams.",
-   "severity": "low"
-  },
-  {
    "competency": "MATH.measurement.time-unit-conversion",
    "section": "chapter",
    "index": 3,

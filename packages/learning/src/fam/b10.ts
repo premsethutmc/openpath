@@ -7,6 +7,19 @@
 import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { EXP, MT, factSlip, fmt, gcd, near, signed, sup } from "../family-kit";
+import { stepModel, type Operand, type StepModel } from "../step-model";
+const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
+const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
+  if(!rs.length)return 0;
+  return rs.reduce<Operand>((t,x,i)=>i===0?x:w.add(i===rs.length-1?id:`${id}-${i}`,t,x),0);
+};
+const readEarly=(w:StepModel,id:string,v:number):Operand=>{w.named(id,"read",[],v);return {id,value:v};};
+const showEarly=(s:Step):string=>{
+ const op=({add:"+",subtract:"−",multiply:"×",divide:"÷"} as Record<string,string>)[s.op];
+ if(s.op==="quotient"||s.op==="remainder")return `Divide ${s.inputs[0]} by ${s.inputs[1]}. The ${s.op==="quotient"?"whole-number quotient":"remainder"} is ${s.value}.`;
+ return op&&s.inputs.length===2?`Work out ${s.inputs[0]} ${op} ${s.inputs[1]} = ${s.value}.`:`The working gives ${s.value}.`;
+};
+
 const primesOf = (n: number) => { const out: number[] = []; for (let p = 2; n > 1; p++) while (n % p === 0) { out.push(p); n /= p; } return out; };
 
 const INT = "MATH.number.integers";
@@ -406,16 +419,13 @@ export const B10: Def[] = [
     // level@1: the smallest square multiplier is Class 8 work; small numbers stay as a Grade 7 extension
     grade: ([n]) => (n > 200 ? 8 : 7),
     prompt: ([n]) => `What is the smallest whole number that ${n} must be multiplied by so that the product is a perfect square?`,
-    solve: ([n]) => {
-      let m = 1;
-      for (const [p, e] of expo(n)) if (e % 2) m *= p;
-      return {
-        steps: [
-          { id: "factor", op: "factorise", competency: PF, inputs: [n], value: primeList(n).join(" × ") },
-          { id: "unpaired", op: "multiply", competency: PF, inputs: [...expo(n)].filter(([, e]) => e % 2).map(([p]) => p), value: m },
-        ],
-        answer: m,
-      };
+    solve: ([n])=>{
+      const w=stepModel(PF);
+      w.named("factor","factorise",[n],primeList(n).join(" × "));
+      const factors=[...expo(n)].filter(([,e])=>e%2).map(([p])=>readEarly(w,`unpaired-${p}`,p));
+      const ans=factors.reduce<Operand>((t,x,i)=>i===0?x:w.multiply(i===factors.length-1?"unpaired":`combine-${i}`,t,x),1);
+      w.named("result","read smallest multiplier",[ans],valEarly(ans));
+      return {steps:w.steps,answer:valEarly(ans)};
     },
     // independent: try multipliers 1, 2, 3 … until the product is a perfect square
     validate: ([n], v) => {
@@ -437,11 +447,8 @@ export const B10: Def[] = [
       return [primeList(n)[0], n / m, 2 * m];
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "factor": ["A perfect square has every prime in pairs, so we split the number into primes to see which are paired."], "unpaired": ["Multiplying by the primes without a partner gives each one a pair, so the result is a perfect square."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: (s) => (s.id === "factor" ? `${s.inputs[0]} = ${s.value}` : `Primes without a partner: ${s.inputs.join(" × ")} = ${s.value}`),
+    stepWhy: (s)=>["Pair the equal prime factors. Multiply the primes left unmatched to make a perfect square."],
+    explain: (s)=>s.id==="factor"?`Factorise into primes: ${s.value}.`:s.id==="result"?`The smallest multiplier is ${s.value}.`:showEarly(s),
     domain: [[8, 500]],
     difficulty: ([n]) => {
       const odd = [...expo(n)].filter(([, e]) => e % 2).length;
@@ -477,7 +484,7 @@ export const B10: Def[] = [
         { id: "hcf", op: "hcf", competency: RAT, inputs: [x * g, y * g], value: g },
         opStep("op-first", "divide", RAT, x * g, g),
         opStep("op-second", "divide", RAT, y * g, g),
-        { id: "divide", op: "divide", competency: RAT, inputs: [x * g, y * g, g], value: `${x}:${y}` },
+        { id: "divide", op: "assemble simplified ratio", competency: RAT, inputs: [x * g, y * g, g], value: `${x}:${y}` },
       ],
       answer: `${x}:${y}`,
     }),
@@ -1393,10 +1400,10 @@ export const B10: Def[] = [
       const top = o === 2 ? a * c : a * d, bottom = o === 2 ? b * d : b * c;
       const steps: Step[] =
         o < 2
-          ? [...(L !== b && L !== d ? [op("op-lcm", "multiply", b, d / gcd(b, d), L)] : []), { id: "common", op: "rewrite", competency: "MATH.number.equivalent-fractions", inputs: [b, d], value: L }, op("top-1", "multiply", a, L / b, n1), op("top-2", "multiply", c, L / d, n2), op("tops", o ? "subtract" : "add", n1, n2, o ? n1 - n2 : n1 + n2), op("over", "divide", o ? n1 - n2 : n1 + n2, L, v), { id: "combine", op: o ? "subtract" : "add", competency: RQ, inputs: [`${a}/${b}`, `${c}/${d}`], value: v }]
+          ? [...(L !== b && L !== d ? [op("op-lcm", "multiply", b, d / gcd(b, d), L)] : []), { id: "common", op: "rewrite", competency: "MATH.number.equivalent-fractions", inputs: [b, d], value: L }, op("top-1", "multiply", a, L / b, n1), op("top-2", "multiply", c, L / d, n2), op("tops", o ? "subtract" : "add", n1, n2, o ? n1 - n2 : n1 + n2), op("over", "divide", o ? n1 - n2 : n1 + n2, L, v), { id: "combine", op: "read fraction result", competency: RQ, inputs: [`${a}/${b}`, `${c}/${d}`], value: v }]
           : o === 2
-            ? [op("tops", "multiply", a, c, top), op("bottoms", "multiply", b, d, bottom), op("over", "divide", top, bottom, v), { id: "multiply", op: "multiply", competency: RQ, inputs: [`${a}/${b}`, `${c}/${d}`], value: v }]
-            : [{ id: "flip", op: "reciprocal", competency: RQ, inputs: [`${c}/${d}`], value: d / c }, op("tops", "multiply", a, d, top), op("bottoms", "multiply", b, c, bottom), op("over", "divide", top, bottom, v), { id: "multiply", op: "multiply", competency: RQ, inputs: [`${a}/${b}`, `${d}/${c}`], value: v }];
+            ? [op("tops", "multiply", a, c, top), op("bottoms", "multiply", b, d, bottom), op("over", "divide", top, bottom, v), { id: "multiply", op: "read fraction product", competency: RQ, inputs: [`${a}/${b}`, `${c}/${d}`], value: v }]
+            : [{ id: "flip", op: "reciprocal", competency: RQ, inputs: [`${c}/${d}`], value: d / c }, op("tops", "multiply", a, d, top), op("bottoms", "multiply", b, c, bottom), op("over", "divide", top, bottom, v), { id: "multiply", op: "read fraction product", competency: RQ, inputs: [`${a}/${b}`, `${d}/${c}`], value: v }];
       return { steps, answer: v };
     },
     // independent: the inverse operation takes the answer back to the first number
@@ -1458,15 +1465,16 @@ export const B10: Def[] = [
       return ciValue(k, r, n, m) === null ? "A whole-rupee answer." : null;
     },
     prompt: ([k, r, n, m]) => [`Find the compound interest on ${rs(1000 * k)} for ${n} years at ${r}% per year, compounded annually, in rupees.`, `Find the compound interest on ${rs(1000 * k)} for ${n} years at ${r}% per year, compounded half-yearly, in rupees.`, `A machine worth ${rs(1000 * k)} loses ${r}% of its value each year (on its value at the start of that year). What is it worth after ${n} years, in rupees?`][m],
-    solve: ([k, r, n, m]) => {
-      const P = 1000 * k;
-      const A = ciValue(k, r, n, m)!;
-      const steps: Step[] = [
-        { id: "factor", op: "convert", competency: CI, inputs: [m === 1 ? r / 2 : r, m === 1 ? 2 * n : n, m], value: m === 2 ? `(1 − ${r}/100)^${n}` : `(1 + ${m === 1 ? r / 2 : r}/100)^${m === 1 ? 2 * n : n}` },
-        { id: "value", op: "multiply", competency: EXP, inputs: [P], value: A },
-      ];
-      if (m === 2) return { steps, answer: A };
-      return { steps: [...steps, { id: "interest", op: "subtract", competency: CI, inputs: [A, P], value: A - P }], answer: A - P };
+    solve: ([k,r,n,m])=>{
+      const w=stepModel(CI),P=1000*k,A=ciValue(k,r,n,m)!;
+      const den=m===1?200:100, periods=m===1?2*n:n;
+      const unit=readEarly(w,"read-rate-denominator",den),rate=readEarly(w,"read-annual-rate",r),principal=readEarly(w,"read-principal",P);
+      const top=m===2?w.subtract("factor-top",unit,rate):w.add("factor-top",unit,rate);
+      const factor=w.divide("factor",top,unit);
+      let v:Operand=principal;
+      for(let i=1;i<=periods;i++)v=w.multiply(`period-${i}`,v,factor);
+      if(m!==2)w.subtract("interest",v,P);
+      return {steps:w.steps,answer:m===2?A:A-P};
     },
     // independent: year by year (or half-year by half-year), adding or taking away that period's interest
     validate: ([k, r, n, m], v) => {
@@ -1497,11 +1505,8 @@ export const B10: Def[] = [
       ]);
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "factor": ["In compound interest each year's interest is added before the next year starts, so the value is multiplied by the same factor every year."], "value": ["Multiplying the principal by the yearly factor once for each year gives the amount."], "interest": ["The interest is the amount at the end with the principal taken away."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: (s) => (s.id === "factor" ? `Each ${s.inputs[2] === 1 ? "half-year" : "year"} multiplies the value by ${String(s.value).replace(/\^\d+$/, "")}; over ${s.inputs[1]} ${s.inputs[2] === 1 ? "half-years" : "years"} that is ${s.value}` : s.id === "value" ? `₹${s.inputs[0]} becomes ₹${s.value}` : `Interest = ₹${s.inputs[0]} − ₹${s.inputs[1]} = ₹${s.value}`),
+    stepWhy: (s)=>["Use the factor for each period, including twice as many periods for half-yearly interest. Subtract the principal when asked for the interest."],
+    explain: showEarly,
     domain: [[1, 50], [2, 20], [2, 3], [0, 2]],
     cap: 400,
     difficulty: ([, , n, m]) => (m === 0 && n === 2 ? 1 : m === 1 ? 3 : 2),
@@ -1603,13 +1608,18 @@ export const B10: Def[] = [
       return k >= n || k > 50 || ![...expo(n).values()].some((e) => e >= 2) ? "A number with a repeated prime factor whose multiplier is at most 50." : null;
     },
     prompt: ([n]) => `What is the smallest whole number that ${n} must be multiplied by so that the product is a perfect cube?`,
-    solve: ([n]) => ({
-      steps: [
-        { id: "factor", op: "factorise", competency: PF, inputs: [n], value: primeList(n).join(" × ") },
-        { id: "complete", op: "multiply", competency: CUBE, inputs: [n], value: cubeMult(n) },
-      ],
-      answer: cubeMult(n),
-    }),
+    solve: ([n])=>{
+      const w=stepModel(CUBE);
+      w.named("factor","factorise",[n],primeList(n).join(" × "));
+      const factors:Operand[]=[];
+      for(const [p,e] of expo(n)){
+        const more=(3-e%3)%3;
+        for(let i=0;i<more;i++)factors.push(readEarly(w,`missing-${p}-${i}`,p));
+      }
+      const ans=factors.reduce<Operand>((t,x,i)=>i===0?x:w.multiply(`combine-${i}`,t,x),1);
+      w.named("result","read smallest multiplier",[ans],valEarly(ans));
+      return {steps:w.steps,answer:valEarly(ans)};
+    },
     // independent: try multipliers 1, 2, 3 … until the product is a perfect cube
     validate: ([n], v) => {
       for (let k = 1; k <= 1000; k++) if (isCube(n * k)) return v === k;
@@ -1631,11 +1641,8 @@ export const B10: Def[] = [
     },
     distractors: ([n]) => [cubeMult(n) * 2, cubeMult(n) * 3, primeList(n)[primeList(n).length - 1]],
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "factor": ["A perfect cube has every prime in groups of three, so we split the number into primes to see which groups are not complete."], "complete": ["Multiplying by the primes that are missing from each group makes every group of three complete, so the result is a cube."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: (s) => (s.id === "factor" ? `${s.inputs[0]} = ${s.value}` : `Complete each group of three equal primes: multiply by ${s.value}`),
+    stepWhy: (s)=>["Group equal prime factors in threes. Multiply the missing factors that complete those triples."],
+    explain: (s)=>s.id==="factor"?`Factorise into primes: ${s.value}.`:s.id==="result"?`The smallest multiplier is ${s.value}.`:showEarly(s),
     domain: [[16, 2000]],
     difficulty: ([n]) => ([...expo(n)].filter(([, e]) => e % 3).length === 1 ? 1 : n <= 300 ? 2 : 3),
     word: ([n]) => `A sweet shop packs small cube-shaped sweets in boxes of ${n}. The owner wants to take some full boxes and stack all their sweets, with none left over, into one large solid cube. What is the smallest number of boxes needed?`,
@@ -1819,15 +1826,18 @@ export const B10: Def[] = [
     parse: none,
     reject: ([b, n]) => (b < 2 || b > 9 || n < 4 || n > 400 || n.toString(b).length < 3 || n.toString(b).length > 6 ? "Bases 2 to 9, numerals with 3 to 6 digits, values up to 400." : null),
     prompt: ([b, n]) => `Write the base-ten number ${n} in base ${b}. What is the base-${b} numeral?`,
-    solve: ([b, n]) => {
-      const steps: Step[] = [];
-      let x = n;
-      while (x > 0) {
-        steps.push({ id: `div${steps.length}`, op: "divide", competency: BASE, inputs: [x, b, x % b], value: Math.floor(x / b) });
-        x = Math.floor(x / b);
+    solve: ([b,n])=>{
+      const w=stepModel(BASE);let x:Operand=n;
+      const digits:Operand[]=[],base=readEarly(w,"read-base",b);
+      for(let i=0;valEarly(x)>0;i++){
+        const remainder=w.remainder(`rem-${i}`,x,base);
+        digits.push(remainder);
+        const multiple=remainder.value===0?x:w.subtract(`remove-remainder-${i}`,x,remainder);
+        x=w.divide(`div-${i}`,multiple,base);
       }
-      steps.push({ id: "read", op: "read", competency: BASE, inputs: steps.map((st) => Number(st.inputs[2])).reverse(), value: Number(n.toString(b)) });
-      return { steps, answer: Number(n.toString(b)) };
+      const answer=Number(n.toString(b));
+      w.named("read","read digits in reverse",digits.reverse(),answer);
+      return {steps:w.steps,answer};
     },
     // independent: read the typed digits back in base b (multiply-and-add from the left) and compare with n
     validate: ([b, n], v) => {
@@ -1850,11 +1860,8 @@ export const B10: Def[] = [
       ]);
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "div#": ["Dividing by the base again and again splits the number into powers of the base; each remainder is one digit."], "read": ["The first remainder is the ones digit, so the digits are read from the last remainder to the first."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: (s) => (s.id === "read" ? `Read the remainders from the last to the first: ${s.inputs.join(", ")}, so the numeral is ${s.value}` : `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value} remainder ${s.inputs[2]}`),
+    stepWhy: (s)=>["Repeatedly divide by the base and keep the remainders. Read them from last to first."],
+    explain: (s)=>s.id==="read"?`Read the remainders from last to first: ${s.value}.`:s.op==="remainder"?`Keep the remainder: ${showEarly(s)}`:s.id==="read-base"?`Read the requested base: ${s.value}.`:showEarly(s),
     domain: [[2, 9], [4, 400]],
     cap: 400,
     difficulty: ([b, n]) => (b === 2 && n < 32 ? 1 : n.toString(b).length <= 3 ? 2 : 3),
@@ -2430,7 +2437,7 @@ export const B10: Def[] = [
       const t = a * d > b * c ? 0 : a * d < b * c ? 1 : 2;
       const ans = order([a, b, c, d], 3, "rcmp").indexOf(t);
       const said = [`${a} : ${b} is greater than ${c} : ${d}`, `${c} : ${d} is greater than ${a} : ${b}`, `${a} : ${b} and ${c} : ${d} are equivalent`][t];
-      return { steps: [opStep("op-ad", "multiply", RAT, a, d), opStep("op-bc", "multiply", RAT, b, c), { id: "cross", op: "multiply", competency: RAT, inputs: [a * d, b * c], value: "" }, { id: "pick", op: "choose the option", competency: RAT, inputs: [said], value: ans }], answer: ans };
+      return { steps: [opStep("op-ad", "multiply", RAT, a, d), opStep("op-bc", "multiply", RAT, b, c), { id: "cross", op: "compare cross products", competency: RAT, inputs: [a * d, b * c], value: "" }, { id: "pick", op: "choose the option", competency: RAT, inputs: [said], value: ans }], answer: ans };
     },
     // independent: compare the decimal values of a ÷ b and c ÷ d
     validate: ([a, b, c, d], v) => {
@@ -2673,7 +2680,7 @@ export const B10: Def[] = [
         { id: "op-hcf", op: "hcf", competency: RQ, inputs: [k * Math.abs(p), k * q], value: k } as Step,
         opStep("op-top", "divide", RQ, k * p, k),
         opStep("op-bottom", "divide", RQ, k * q, k),
-        { id: "divide", op: "divide", competency: RQ, inputs: [k * p, k * q, k], value: `${n_(p)}/${q}` },
+        { id: "divide", op: "assemble reduced fraction", competency: RQ, inputs: [k * p, k * q, k], value: `${n_(p)}/${q}` },
       ],
       answer: `${n_(p)}/${q}`,
     }),

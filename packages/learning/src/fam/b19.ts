@@ -10,6 +10,7 @@ import type { Bug, Def, Step, Value } from "../family-kit";
 import { b1Object, complexObject, laObject } from "../typed-contract.ts";
 import { gcd, sup } from "../family-kit";
 import { evaluate, parse } from "../answer-types";
+import { stepModel, type Operand, type StepModel } from "../step-model";
 
 const LOCUS = "MATH.coordinate.locus";
 const PAIR = "MATH.coordinate.pair-of-lines";
@@ -40,6 +41,35 @@ const none = () => null;
 const S = (id: string, op: string, competency: string, inputs: (number | string)[], value: Value): Step => ({ id, op, competency, inputs, value });
 /** step-model@1: a dot product as its three products (dot1, dot2, dot3), then their sum (id). */
 const dotSteps = (id: string, u: number[], v: number[], competency: string): Step[] => [...u.map((x, i) => S(`dot${i + 1}`, "multiply", competency, [x, v[i]], x * v[i])), ...runningSteps(id, "add", competency, u.map((x, i) => x * v[i]), { part: `${id}-sum` })];
+const bv = (x: Operand): number => typeof x === "number" ? x : x.value;
+const readB19 = (w: StepModel, id: string, value: number): Operand => {
+  w.named(id, "read", [], value);
+  return { id, value };
+};
+const checkedLine = (s: Step): string => {
+  const signs: Record<string, string> = { add: "+", subtract: "−", multiply: "×", divide: "÷" };
+  const sign = signs[s.op];
+  return sign ? `Work out ${s.inputs.map(x => mi(Number(x))).join(` ${sign} `)} = ${mi(Number(s.value))}.` : `The working gives ${s.value}.`;
+};
+const mulParts = (w: StepModel, a: Operand, b: Operand, c: Operand, d: Operand) => {
+  const ac = w.multiply("ac", a, c), bd = w.multiply("bd", b, d);
+  const ad = w.multiply("ad", a, d), bc = w.multiply("bc", b, c);
+  return [w.subtract("product-real", ac, bd), w.add("product-imag", ad, bc)] as const;
+};
+const normSquared = (w: StepModel, prefix: string, a: Operand, b: Operand) => w.add(
+  `${prefix}-norm-squared`, w.multiply(`${prefix}-real-square`, a, a), w.multiply(`${prefix}-imag-square`, b, b),
+);
+const pairWhy = (s: Step): string[] => {
+  if (s.id === "ac") return ["Multiply the two real components."];
+  if (s.id === "bd") return ["Multiply the two imaginary coefficients before using i squared."];
+  if (s.id === "ad" || s.id === "bc") return ["Multiply a real part by the other imaginary coefficient to form one imaginary term."];
+  if (s.id === "product-real") return ["Subtract the imaginary-coefficient product from the real product, because i squared is negative one."];
+  if (s.id === "product-imag") return ["Add the two terms that multiply i."];
+  if (s.id.includes("square")) return ["Square the components and add them to get the squared modulus."];
+  if (s.id.startsWith("conj")) return ["Conjugating keeps the real part and changes the sign of the imaginary part."];
+  if (s.id.startsWith("split")) return ["Divide this component by the common real denominator."];
+  return ["Write the real part first and the imaginary coefficient second."];
+};
 const B = (id: string, kind: Bug["kind"], competency: string, says: string, predict: Value | null): Bug => ({ id, kind, competency, says, predict });
 const NAMES = ["Anu", "Ravi", "Meena", "Arjun", "Kavya", "Imran", "Divya", "Karthik"];
 const nm = (k: number) => NAMES[((k % NAMES.length) + NAMES.length) % NAMES.length];
@@ -290,16 +320,18 @@ const aslocus: Def = {
   reject: (p) => (!allIn(p, [[-5, 5], [-5, 5], [-5, 5], [-5, 5], [2, 3]]) || (p[0] === p[2] && p[1] === p[3]) ? "Two different whole-number points from −5 to 5 and a ratio k = 2 or 3." : null),
   prompt: ([a, b, c, d, k]) => `A point P moves so that its distance from A${P2(a, b)} is always ${k} times its distance from B${P2(c, d)}. Find the equation of the locus of P. Write it as x² + y² + px + qy + r = 0 (the coefficient of x² must be 1) and type the left-hand side.`,
   solve: ([a, b, c, d, k]) => {
-    const K = k * k - 1;
-    const ans = circ(apo(a, b, c, d, k * k));
-    return {
-      steps: [
-        S("square", "square", LOCUS, [k, k * k], `${sqTerm("x", a)} + ${sqTerm("y", b)} = ${k * k}[${sqTerm("x", c)} + ${sqTerm("y", d)}]`),
-        S("expand", "expand", DIST, [K], `${circ(apo(a, b, c, d, k * k), [K, 1])} = 0`),
-        S("divide", "divide", LOCUS, [K], ans),
-      ],
-      answer: ans,
-    };
+    const w = stepModel(LOCUS);
+    const kk = w.multiply("ratio-squared", k, k), den = w.subtract("leading", 1, kk);
+    const x = w.multiply("linear-x", 2, w.subtract("x-difference", w.multiply("weighted-x", kk, c), a));
+    const y = w.multiply("linear-y", 2, w.subtract("y-difference", w.multiply("weighted-y", kk, d), b));
+    const N1 = normSquared(w, "first", a, b), N2 = normSquared(w, "second", c, d);
+    const constant = w.subtract("constant", N1, w.multiply("weighted-constant", kk, N2));
+    w.divide("normalize-x", x, den);
+    w.divide("normalize-y", y, den);
+    w.divide("normalize-constant", constant, den);
+    const ans = circ([R_(x.value, den.value), R_(y.value, den.value), R_(constant.value, den.value)]);
+    w.named("result", "assemble circle equation", [], ans);
+    return { steps: w.steps, answer: ans };
   },
   // independent: at sample points, (k² − 1) times the answer must equal k²·PB² − PA², computed from the distances
   validate: ([a, b, c, d, k], v) => {
@@ -325,18 +357,8 @@ const aslocus: Def = {
     return [circ([D, E, R_(-F[0], F[1])]), circ([E, D, F])];
   },
   variants: () => [],
-  stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-      "square": ["A locus is described by an equation that every position of P satisfies. Writing both distances with the distance formula and squaring removes the square roots."],
-      "expand": ["Expanding and collecting everything on one side gives the equation in the usual general form."],
-      "divide": ["The answer is wanted with x² having coefficient 1, so divide every term by the same number. That does not change which points satisfy it."],
-    }),
-  explain: (s) =>
-    s.id === "square"
-      ? `Write PA and PB with the distance formula and square PA = ${s.inputs[0]}·PB to remove the roots: ${s.value}`
-      : s.id === "expand"
-        ? `Expand the brackets and collect every term on one side: ${s.value}`
-        : `Divide by ${s.inputs[0]} so that x² has coefficient 1: ${s.value} = 0`,
+  stepWhy: (s) => s.id === "ratio-squared" ? ["Squaring both distances also squares their ratio."] : s.id === "leading" ? ["Move the second squared distance to the left so its squared terms are subtracted."] : s.id.startsWith("normalize-") ? ["Divide by the shared coefficient of x squared and y squared."] : s.id.includes("square") || s.id.includes("constant") ? ["The constant terms are squared coordinates, with the second pair scaled by the squared ratio."] : ["Expand and collect the corresponding coefficients of the two squared distances."],
+  explain: (s) => s.id === "result" ? `Assemble the equation with leading coefficient 1: ${s.value}.` : checkedLine(s),
   domain: [[-5, 5], [-5, 5], [-5, 5], [-5, 5], [2, 3]],
   cap: 400,
   difficulty: ([a, b, c, d, k]) => (k === 2 && [a, b, c, d].filter((x) => x === 0).length >= 2 ? 1 : k === 2 ? 2 : 3),
@@ -363,16 +385,18 @@ const aslocpar: Def = {
   reject: (p) => (!allIn(p, [[-6, 6], [-6, 6], [-6, 6]]) || p[0] === p[2] ? "A point S(a, b) not on the line x = h, whole numbers from −6 to 6." : null),
   prompt: ([a, b, h]) => `A point P moves so that it is always the same distance from the point S${P2(a, b)} as from the line x = ${mi(h)}. Find the equation of the locus of P in the form x = (an expression in y), and type the expression in y.`,
   solve: ([a, b, h]) => {
-    const den = 2 * (a - h);
-    const ans = poly([[R_(1, den), "y²"], [R_(-2 * b, den), "y"], [R_(b * b + a * a - h * h, den), ""]]);
-    return {
-      steps: [
-        S("equal", "square", LOCUS, [a, b, h], `${sqTerm("x", a)} + ${sqTerm("y", b)} = ${sqTerm("x", h)}`),
-        S("cancel", "simplify", LOCUS, [den], `${poly([[R_(den), "x"]])} = ${poly([[R_(1), "y²"], [R_(-2 * b), "y"], [R_(b * b + a * a - h * h), ""]])}`),
-        S("divide", "divide", LOCUS, [den], ans),
-      ],
-      answer: ans,
-    };
+    const w = stepModel(LOCUS);
+    w.named("equal", "write squared distances", [a, b, h], `${sqTerm("x", a)} + ${sqTerm("y", b)} = ${sqTerm("x", h)}`);
+    const den = w.multiply("linear-x", 2, w.subtract("focus-directrix-separation", a, h));
+    const y = w.multiply("linear-y", -2, b);
+    const a2 = w.multiply("focus-x-square", a, a), b2 = w.multiply("focus-y-square", b, b), h2 = w.multiply("directrix-square", h, h);
+    const num = w.subtract("constant", w.add("focus-squares", a2, b2), h2);
+    w.divide("divide-quadratic", 1, den);
+    w.divide("divide-linear", y, den);
+    w.divide("divide-constant", num, den);
+    const ans = poly([[R_(1, den.value), "y²"], [R_(y.value, den.value), "y"], [R_(num.value, den.value), ""]]);
+    w.named("result", "assemble locus", [], ans);
+    return { steps: w.steps, answer: ans };
   },
   // independent: for sample values of y, the point (x(y), y) must be as far from S as from the line
   validate: ([a, b, h], v) => {
@@ -396,13 +420,8 @@ const aslocpar: Def = {
     return [poly([[R_(1, den), "y²"], [R_(-2 * b, den), "y"], [R_(-(b * b + a * a - h * h), den), ""]]), poly([[R_(-1, den), "y²"], [R_(2 * b, den), "y"], [R_(b * b + a * a - h * h, den), ""]])];
   },
   variants: () => [],
-  stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-      "equal": ["P is equally far from the point and the line. Squaring both distances avoids the square root and the modulus."],
-      "cancel": ["After expanding, x² appears on both sides and cancels, leaving x only to the first power, as a parabola with a horizontal axis should."],
-      "divide": ["Divide by the coefficient of x to write x in terms of y."],
-    }),
-  explain: (s) => (s.id === "equal" ? `PS² = (distance to the line)²: ${s.value}` : s.id === "cancel" ? `Expand; the x² terms cancel: ${s.value}` : `Divide by ${s.inputs[0]}: x = ${s.value}`),
+  stepWhy: (s) => s.id === "equal" ? ["Equate the squared distance to the focus and to the directrix."] : s.id.startsWith("divide-") ? ["Divide each coefficient on the right by the coefficient of x."] : s.id === "linear-x" ? ["The x squared terms cancel and the remaining linear term has twice the difference of the two x positions."] : s.id.includes("square") || s.id === "constant" ? ["Expanding the squared distances and collecting their fixed terms gives the constant coefficient."] : ["Read the coefficients from the expanded distances and put x on its own."],
+  explain: (s) => s.id === "equal" ? `Set the squared distances equal: ${s.value}.` : s.id === "result" ? `After the x squared terms cancel, the resulting expression for x is ${s.value}.` : checkedLine(s),
   domain: [[-6, 6], [-6, 6], [-6, 6]],
   cap: 400,
   difficulty: ([a, b, h]) => (b === 0 && (a === -h) ? 1 : b === 0 || h === 0 ? 2 : 3),
@@ -802,10 +821,18 @@ const aslang: Def = {
     return `Find tan θ, where θ is the acute angle between the lines ${lin2(a1, b1, cA(p))} and ${lin2(a2, b2, cB(p))}.`;
   },
   solve: ([a1, b1, a2, b2]) => {
-    const m1 = R_(-a1, b1);
-    const m2 = R_(-a2, b2);
-    const ans = rabs(rdiv(rsub(m1, m2), radd(R_(1), rmul(m1, m2))));
-    return { steps: [S("slopes", "divide", LINE, [rs(m1), rs(m2)], `${rs(m1)} and ${rs(m2)}`), S("tan", "evaluate", LINE, [rs(rsub(m1, m2)), rs(radd(R_(1), rmul(m1, m2)))], rs(ans))], answer: rs(ans) };
+    const w = stepModel(LINE);
+    const n1 = w.subtract("negative-a-first", 0, a1), n2 = w.subtract("negative-a-second", 0, a2);
+    w.divide("slope-first", n1, b1);
+    w.divide("slope-second", n2, b2);
+    const left = w.multiply("first-cross", n1, b2), right = w.multiply("second-cross", n2, b1);
+    const numerator = w.subtract("slope-difference-numerator", left, right);
+    const common = w.multiply("common-denominator", b1, b2), slopeProduct = w.multiply("slope-product-numerator", n1, n2);
+    const denominator = w.add("one-plus-product-numerator", common, slopeProduct);
+    w.divide("tan-ratio", numerator, denominator);
+    const ans = rs(rabs(R_(numerator.value, denominator.value)));
+    w.named("tan", "absolute value", [numerator, denominator], ans);
+    return { steps: w.steps, answer: ans };
   },
   // independent: the angle between direction vectors (b, −a) from the dot product, then its tangent
   validate: ([a1, b1, a2, b2], v) => {
@@ -840,12 +867,8 @@ const aslang: Def = {
     return [rs(rdiv(R_(1), ans)), rs(radd(ans, R_(1)))];
   },
   variants: () => [],
-  stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-      "slopes": ["The angle between two lines depends on their slopes. Making y the subject of ax + by + c = 0 shows the slope is −a/b."],
-      "tan": ["The angle between lines is the difference of the angles they make with the x-axis. The tan of a difference gives |(m₁ − m₂)/(1 + m₁m₂)|; the modulus gives the acute angle."],
-    }),
-  explain: (s) => (s.id === "slopes" ? `The slope of ax + by + c = 0 is −a/b: the slopes are ${s.value}` : `tan θ = |(m₁ − m₂)/(1 + m₁m₂)| = |${s.inputs[0]}| ÷ |${s.inputs[1]}| = ${s.value}`),
+  stepWhy: (s) => s.id.startsWith("negative-a-") ? ["Rearranging the line equation makes the slope numerator the opposite of its x coefficient."] : s.id.startsWith("slope-") && s.id.endsWith("numerator") ? ["Put both slopes over the common denominator and work out the indicated numerator."] : s.id.startsWith("slope-") ? ["Divide the negated x coefficient by the y coefficient to get the slope."] : s.id === "tan-ratio" ? ["Both terms have the same denominator, so it cancels when taking their ratio."] : s.id === "tan" ? ["The acute angle uses the nonnegative tangent."] : ["Use the common denominator of the two slopes before applying the tangent difference formula."],
+  explain: (s) => s.id === "tan" ? `Take the magnitude of the tangent ratio: ${s.value}.` : checkedLine(s),
   domain: [[-5, 5], [1, 5], [-5, 5], [1, 5]],
   cap: 400,
   difficulty: ([, b1, , b2]) => (b1 === 1 && b2 === 1 ? 1 : b1 === 1 || b2 === 1 ? 2 : 3),
@@ -1207,10 +1230,18 @@ const assect3: Def = {
   },
   prompt: (p) => `Find the coordinates of the point that divides the segment from A${P3(p.slice(0, 3))} to B${P3(p.slice(3, 6))} internally in the ratio ${p[6]} : ${p[7]}${p[6] === 1 && p[7] === 1 ? " (the midpoint)" : ""}. Type it as (x, y, z).`,
   solve: (p) => {
+    const w = stepModel(SPC);
     const [m, n] = [p[6], p[7]];
-    const pt = [0, 1, 2].map((i) => R_(m * p[3 + i] + n * p[i], m + n));
+    const den = w.add("weight-total", m, n);
+    const pt = [0, 1, 2].map(i => {
+      const B = w.multiply(`weight-b-${i}`, m, p[3 + i]), A = w.multiply(`weight-a-${i}`, n, p[i]);
+      const num = w.add(`weighted-sum-${i}`, B, A);
+      w.divide(`coordinate-${i}`, num, den);
+      return R_(num.value, den.value);
+    });
     const ans = tup(pt.map(rs));
-    return { steps: [S("weights", "multiply", SPC, [m, n], `(${m}·B + ${n}·A)`), S("divide", "divide", SPC, [m + n], ans)], answer: ans };
+    w.named("result", "assemble tuple", [], ans);
+    return { steps: w.steps, answer: ans };
   },
   // independent: P must lie on AB between A and B, with AP : PB = m : n measured as distances
   validate: (p, v) => {
@@ -1234,12 +1265,8 @@ const assect3: Def = {
   },
   distractors: (p) => [tup([0, 1, 2].map((i) => rs(R_(p[3 + i] + p[i], 2)))), tup([0, 1, 2].map((i) => rs(R_(p[3 + i] - p[i], p[6] + p[7]))))],
   variants: () => [],
-  stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-      "weights": ["The dividing point is a weighted average of the two ends. For the ratio m : n, B gets weight m and A gets weight n, which pulls the point towards the end with the larger weight."],
-      "divide": ["Dividing by the total weight m + n finishes the average."],
-    }),
-  explain: (s) => (s.id === "weights" ? `Weight B by ${s.inputs[0]} and A by ${s.inputs[1]}: ${s.value}` : `Divide by m + n = ${s.inputs[0]}: ${s.value}`),
+  stepWhy: (s) => s.id === "weight-total" ? ["The denominator is the sum of the two weights."] : s.id.startsWith("weight-b-") ? ["Weight the corresponding coordinate of B by the first part of the ratio."] : s.id.startsWith("weight-a-") ? ["Weight the corresponding coordinate of A by the second part of the ratio."] : s.id.startsWith("weighted-sum-") ? ["Add both endpoint contributions for this coordinate."] : s.id.startsWith("coordinate-") ? ["Divide by the total weight to get the coordinate."] : ["Write the x, y and z coordinates in order."],
+  explain: (s) => s.id === "result" ? `Write the three section point coordinates in order: ${s.value}.` : checkedLine(s),
   domain: [...Array(6).fill([-5, 5]), [1, 4], [1, 4]] as [number, number][],
   cap: 400,
   difficulty: (p) => (p[6] === 1 && p[7] === 1 ? 1 : (p[6] + p[7]) % 2 === 0 || p[6] + p[7] <= 3 ? 2 : 3),
@@ -1352,10 +1379,14 @@ const asdcos: Def = {
   reject: (p) => (!allIn(p, Array(6).fill([-4, 4])) || (p[0] === p[3] && p[1] === p[4] && p[2] === p[5]) ? "Two different whole-number points with coordinates from −4 to 4." : null),
   prompt: (p) => `Find the direction cosines of the line through A${P3(p.slice(0, 3))} and B${P3(p.slice(3))}, directed from A to B. Type them as (l, m, n).`,
   solve: (p) => {
-    const d = [p[3] - p[0], p[4] - p[1], p[5] - p[2]];
-    const N = dot(d, d);
-    const ans = tup(d.map((x) => sq(R_(x, N), N)));
-    return { steps: [S("ratios", "subtract", SL, d, P3(d)), S("length", "evaluate", SPC, [N], sq(R_(1), N)), S("divide", "divide", SL, [N], ans)], answer: ans };
+    const w = stepModel(SL);
+    const d = [0, 1, 2].map(i => w.subtract(`difference-${i}`, p[3 + i], p[i]));
+    const squares = d.map((x, i) => w.multiply(`square-${i}`, x, x));
+    const N = w.add("length-squared", w.add("sum-two-squares", squares[0], squares[1]), squares[2]);
+    w.named("length", "square root", [N], sq(R_(1), N.value));
+    const ans = tup(d.map(x => sq(R_(x.value, N.value), N.value)));
+    w.named("divide", "normalise vector", [...d, N], ans);
+    return { steps: w.steps, answer: ans };
   },
   // independent: l² + m² + n² = 1, and (l, m, n) points the same way as B − A (cross product 0, dot product > 0)
   validate: (p, v) => {
@@ -1379,13 +1410,8 @@ const asdcos: Def = {
     return [tup(d.map((x) => rs(R_(x, s)))), tup([d[1], d[2], d[0]].map((x) => sq(R_(x, dot(d, d)), dot(d, d))))];
   },
   variants: () => [],
-  stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-      "ratios": ["The direction of the line from A to B is the vector B − A. Its components are direction ratios."],
-      "length": ["Direction cosines describe a unit vector, so we need the length of B − A."],
-      "divide": ["Dividing by the length makes it a unit vector, whose components are the direction cosines."],
-    }),
-  explain: (s) => (s.id === "ratios" ? `Direction ratios: B − A = ${s.value}` : s.id === "length" ? `Length |AB| = ${s.value}` : `Divide each ratio by the length: ${s.value}`),
+  stepWhy: (s) => s.id.startsWith("difference-") ? ["The line runs from A to B, so subtract the corresponding coordinate of A from B."] : s.id.startsWith("square-") ? ["Square this component for the squared length."] : s.id === "length" ? ["Take the positive square root to get the length."] : s.id === "divide" ? ["Divide by the exact length to form a unit vector."] : ["Add the square contributions to the squared length."],
+  explain: (s) => s.id === "length" ? `The square root of the sum of squares gives the length, ${s.value}.` : s.id === "divide" ? `Divide every component by the length to get direction cosines ${s.value}.` : checkedLine(s),
   domain: Array(6).fill([-4, 4]) as [number, number][],
   cap: 400,
   difficulty: (p) => {
@@ -1675,11 +1701,23 @@ const asskew: Def = {
     return `Find the shortest distance between the lines ${lineVec(A, p.slice(0, 3))} and ${lineVec(addv(A, p.slice(6)), p.slice(3, 6), "μ")}.`;
   },
   solve: (p) => {
-    const n = cross(p.slice(0, 3), p.slice(3, 6));
-    const w = p.slice(6);
-    const N = dot(n, n);
-    const ans = sq(R_(Math.abs(dot(w, n)), N), N);
-    return { steps: [S("normal", "cross", VEC, [P3(p.slice(0, 3)), P3(p.slice(3, 6))], P3(n)), S("join", "subtract", SL, [], P3(w)), S("project", "dot", VEC, [dot(w, n), N], ans)], answer: ans };
+    const w = stepModel(SKEW);
+    const n = [0, 1, 2].map(i => {
+      const j = (i + 1) % 3, k = (i + 2) % 3;
+      const first = w.multiply(`cross-first-${i}`, p[j], p[3 + k]);
+      const second = w.multiply(`cross-second-${i}`, p[k], p[3 + j]);
+      return w.subtract(`normal-${i}`, first, second);
+    });
+    const A = basePt(p);
+    const B = addv(A, p.slice(6));
+    const join = A.map((v, i) => w.subtract(`join-${i}`, B[i], v));
+    const project = n.map((v, i) => w.multiply(`project-${i}`, v, join[i]));
+    const dot = w.add("dot-total", w.add("dot-pair", project[0], project[1]), project[2]);
+    const squares = n.map((v, i) => w.multiply(`normal-square-${i}`, v, v));
+    const N = w.add("normal-length-squared", w.add("normal-square-pair", squares[0], squares[1]), squares[2]);
+    const ans = sq(R_(Math.abs(dot.value), N.value), N.value);
+    w.named("distance", "project onto unit normal", [dot, N], ans);
+    return { steps: w.steps, answer: ans };
   },
   // independent: minimise |A + λu − B − μv| by solving the two normal equations for λ and μ, and measure the gap
   validate: (p, v) => {
@@ -1715,13 +1753,8 @@ const asskew: Def = {
     return [sq(R_(t + 1, N), N), rs(R_(t, N)), sq(R_(2 * t, N), N)];
   },
   variants: () => [],
-  stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-      "normal": ["The shortest segment between two skew lines is perpendicular to both, so it points along u × v."],
-      "join": ["Take any vector from a point on one line to a point on the other."],
-      "project": ["The shortest distance is how much of that joining vector lies along the common perpendicular. Projecting it onto u × v gives |(B − A)·(u × v)|/|u × v|."],
-    }),
-  explain: (s) => (s.id === "normal" ? `The common perpendicular is u × v = ${s.value}` : s.id === "join" ? `The vector joining the given points: B − A = ${s.value}` : `Shortest distance = |(B − A)·(u × v)|/|u × v| = ${Math.abs(Number(s.inputs[0]))}/√${s.inputs[1]} = ${s.value}`),
+  stepWhy: (s) => s.id.startsWith("cross-") || /^normal-[012]$/.test(s.id) ? ["This component of the cross product is a difference of two signed products."] : s.id.startsWith("join-") ? ["Subtract the corresponding starting coordinates to get the vector joining the two lines."] : s.id.startsWith("project-") || s.id.startsWith("dot-") ? ["Multiply the corresponding components and sum to get the dot product with the common normal."] : s.id === "distance" ? ["The shortest segment is along the common normal; use the magnitude of the projection onto its unit vector."] : ["Square and add the normal components for its squared length."],
+  explain: (s) => s.id === "distance" ? `Divide the absolute dot product by the normal length to get exact distance ${s.value}.` : checkedLine(s),
   domain: [...Array(6).fill([-2, 2]), ...Array(3).fill([-3, 3])] as [number, number][],
   cap: 400,
   difficulty: (p) => {
@@ -2054,13 +2087,17 @@ const ascop: Def = {
   reject: (p) => (!allIn(p, [[-6, 6], [-6, 6], [-6, 6], [-6, 6], [0, 1]]) || p[1] === 0 || p[3] === 0 ? "Two complex numbers with whole-number parts from −6 to 6 and non-zero imaginary parts." : null),
   prompt: ([a, b, c, d, op]) => `Write ${op ? `(${cz(a, b)}) ÷ (${cz(c, d)})` : `(${cz(a, b)})(${cz(c, d)})`} in the form x + iy. Type the answer as the pair (x, y).`,
   solve: ([a, b, c, d, op]) => {
-    if (!op) {
-      const ans = pairT(R_(a * c - b * d), R_(a * d + b * c));
-      return { steps: [S("expand", "multiply", CX, [a * c, a * d, b * c, b * d], `${mi(a * c)} + ${mi(a * d + b * c)}i + ${mi(b * d)}i²`), S("i-squared", "simplify", CX, [b * d], ans)], answer: ans };
+    const w = stepModel(CX);
+    const last = op ? w.subtract("conj-denominator", 0, d) : d;
+    const [real, imag] = mulParts(w, a, b, c, last);
+    const N = op ? normSquared(w, "den", c, d) : 1;
+    if (op) {
+      w.divide("split-real", real, N);
+      w.divide("split-imag", imag, N);
     }
-    const N = c * c + d * d;
-    const ans = pairT(R_(a * c + b * d, N), R_(b * c - a * d, N));
-    return { steps: [S("conjugate", "multiply", CX, [cz(c, -d)], `(${cz(a * c + b * d, b * c - a * d)})/${N}`), S("split", "divide", CX, [N], ans)], answer: ans };
+    const ans = pairT(R_(real.value, bv(N)), R_(imag.value, bv(N)));
+    w.named("result", "assemble pair", [], ans);
+    return { steps: w.steps, answer: ans };
   },
   // independent: product via moduli and arguments (multiply lengths, add angles); quotient by multiplying back
   validate: ([a, b, c, d, op], v) => {
@@ -2089,14 +2126,8 @@ const ascop: Def = {
   },
   distractors: ([a, b, c, d, op]) => (op ? [pairT(R_(b * c - a * d, c * c + d * d), R_(a * c + b * d, c * c + d * d)), pairT(R_(-(a * c + b * d), c * c + d * d), R_(b * c - a * d, c * c + d * d))] : [pairT(R_(a * c - b * d), R_(-(a * d + b * c))), pairT(R_(a * d + b * c), R_(a * c - b * d))]),
   variants: () => [],
-  stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-      "expand": ["Multiply complex numbers like brackets in algebra: every part by every part."],
-      "i-squared": ["i² = −1, so the i² term becomes a real number. Then collect the real and imaginary parts."],
-      "conjugate": ["Multiplying top and bottom by the conjugate of the bottom makes the bottom real, because (a + bi)(a − bi) = a² + b²."],
-      "split": ["With a real bottom, divide the real and imaginary parts separately."],
-    }),
-  explain: (s) => (s.id === "expand" ? `Multiply every part by every part: ${s.value}` : s.id === "i-squared" ? `Use i² = −1 and collect: ${s.value}` : s.id === "conjugate" ? `Multiply the top and bottom by the conjugate ${s.inputs[0]}: ${s.value}` : `Split into real and imaginary parts: ${s.value}`),
+  stepWhy: pairWhy,
+  explain: (s) => s.id === "result" ? `Read the real and imaginary parts: ${s.value}.` : checkedLine(s),
   domain: [[-6, 6], [-6, 6], [-6, 6], [-6, 6], [0, 1]],
   cap: 400,
   difficulty: ([a, b, c, d, op]) => (op === 0 && Math.abs(a * b * c * d) <= 12 ? 1 : op === 0 ? 2 : 3),
@@ -2126,9 +2157,12 @@ const ascmod: Def = {
   },
   prompt: ([a, b, c, d, op]) => `Find |z|, where z = ${op ? `(${cz(a, b)})/(${cz(c, d)})` : `(${cz(a, b)})(${cz(c, d)})`}.`,
   solve: ([a, b, c, d, op]) => {
-    const [N1, N2] = [a * a + b * b, c * c + d * d];
-    const ans = op ? sq(R_(1, N2), N1 * N2) : sq(R_(1), N1 * N2);
-    return { steps: [S("moduli", "evaluate", CX, [N1, N2], `|z₁| = ${sq(R_(1), N1)}, |z₂| = ${sq(R_(1), N2)}`), S("combine", op ? "divide" : "multiply", CX, [op], ans)], answer: ans };
+    const w = stepModel(CX);
+    const N1 = normSquared(w, "first", a, b), N2 = normSquared(w, "second", c, d);
+    const both = w.multiply("radicand", N1, N2);
+    const ans = sq(op ? R_(1, N2.value) : R_(1), both.value);
+    w.named("combine", "simplify radical", [N1, N2, both], ans);
+    return { steps: w.steps, answer: ans };
   },
   // independent: work out z itself in the form x + iy, then its length √(x² + y²)
   validate: ([a, b, c, d, op], v) => {
@@ -2153,13 +2187,8 @@ const ascmod: Def = {
     return op ? [sq(R_(1, N1), N1 * N2), sq(R_(1, N2), N1 + N2), sq(R_(2, N2), N1 * N2)] : [sq(R_(1), N1 + N2), sq(R_(2), N1 * N2), sq(R_(1), N1 * N2 + 1)];
   },
   variants: () => [],
-  stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-      "moduli": ["The modulus is the distance from 0, √(x² + y²). It is easier to find the modulus of each factor than to multiply out first."],
-      "combine|multiply": ["The modulus of a product is the product of the moduli."],
-      "combine|divide": ["The modulus of a quotient is the quotient of the moduli."],
-    }),
-  explain: (s) => (s.id === "moduli" ? `The moduli: ${s.value}` : s.inputs[0] ? `|z₁/z₂| = |z₁|/|z₂| = ${s.value}` : `|z₁z₂| = |z₁||z₂| = ${s.value}`),
+  stepWhy: (s) => s.id === "radicand" ? ["The product of both squared moduli is the radicand. For a quotient, this also rationalises the denominator."] : s.id === "combine" ? ["Multiply the moduli for a product. For a quotient, divide the resulting square root by the second squared modulus."] : pairWhy(s),
+  explain: (s) => s.id === "combine" ? `Combine the moduli in exact radical form: ${s.value}.` : checkedLine(s),
   domain: [[-6, 6], [-6, 6], [-6, 6], [-6, 6], [0, 1]],
   cap: 400,
   difficulty: ([a, b, c, d]) => ([a, b, c, d].filter((x) => x === 0).length >= 1 ? 1 : 2),
@@ -2382,10 +2411,22 @@ const aspolm: Def = {
   reject: (p) => (!allIn(p, [[1, 6], [-5, 6], [1, 6], [-5, 6], [0, 1]]) || p[1] === 0 || p[3] === 0 ? "Moduli 1 to 6 and arguments that are non-zero multiples of π/6 in (−π, π]." : null),
   prompt: ([r1, a1, r2, a2, op]) => `z₁ = ${polarTxt(r1, a1)} and z₂ = ${polarTxt(r2, a2)}. Find the principal argument θ (−π < θ ≤ π) of ${op ? "z₁/z₂" : "z₁z₂"}. Write θ in radians, in terms of π (you may type pi).`,
   solve: ([r1, a1, r2, a2, op]) => {
-    const r = op ? R_(r1, r2) : R_(r1 * r2);
-    const raw = op ? a1 - a2 : a1 + a2;
-    const k = R_(prin6(raw), 6);
-    return { steps: [S("modulus", op ? "divide" : "multiply", POLAR, [r1, r2], rs(r)), S("argument", op ? "subtract" : "add", POLAR, [rs(R_(raw, 6))], piStr(R_(raw, 6))), S("principal", "adjust", POLAR, [rs(R_(raw, 6))], piStr(k))], answer: piStr(k) };
+    const w = stepModel(POLAR);
+    if (op) w.divide("modulus", r1, r2);
+    else w.multiply("modulus", r1, r2);
+    const first = readB19(w, "read-first-angle", a1), second = readB19(w, "read-second-angle", a2);
+    const raw = op ? w.subtract("argument", first, second) : w.add("argument", first, second);
+    let k = raw;
+    for (let j = 0; k.value > 6 || k.value <= -6; j++) {
+      k = k.value > 6 ? w.subtract(`turn-${j}`, k, 12) : w.add(`turn-${j}`, k, 12);
+    }
+    const g = k.value === 0 ? 1 : gcd(Math.abs(k.value), 6) || 1;
+    const factor = g > 1 ? readB19(w, "read-common-factor", g) : 1;
+    const num = g > 1 ? w.divide("reduce-angle-numerator", k, factor).value : k.value;
+    const den = g > 1 ? w.divide("reduce-angle-denominator", 6, factor).value : 6;
+    const ans = piStr(R_(num, den));
+    w.named("principal", "write principal angle", [num, den], ans);
+    return { steps: w.steps, answer: ans };
   },
   // independent: multiply or divide the numbers in the form x + iy, then compare the direction with (cos θ, sin θ)
   validate: ([r1, a1, r2, a2, op], v) => {
@@ -2418,15 +2459,8 @@ const aspolm: Def = {
     return [piStr(R_(prin6(-s6 === -6 ? 3 : -s6), 6)), piStr(R_(prin6(s6 + 2), 6)), piStr(R_(prin6(s6 - 3), 6)), piStr(R_(prin6(s6 + 6), 6))];
   },
   variants: () => [],
-  stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-      "modulus|multiply": ["Multiplying complex numbers multiplies their moduli. The modulus is a length, so it does not affect the angle."],
-      "modulus|divide": ["Dividing complex numbers divides their moduli. The modulus is a length, so it does not affect the angle."],
-      "argument|add": ["Multiplying complex numbers adds their arguments, because the angles turn one after the other."],
-      "argument|subtract": ["Dividing complex numbers subtracts their arguments."],
-      "principal": ["The principal argument must lie between −π and π. Adding or taking away a full turn, 2π, gives the same direction."],
-    }),
-  explain: (s) => (s.id === "modulus" ? `(The modulus is ${s.op === "divide" ? "r₁/r₂" : "r₁r₂"} = ${s.value}; it does not change the argument.)` : s.id === "argument" ? `${s.op === "subtract" ? "Subtract" : "Add"} the arguments: ${s.value}` : `The principal argument (add or subtract 2π if needed): ${s.value}`),
+  stepWhy: (s) => s.id === "read-common-factor" ? ["Find a common factor of the numerator and 6 to simplify the angle."] : s.id.startsWith("read-") ? ["Read this angle as a signed count of sixths of π."] : s.id.startsWith("reduce-") ? ["Divide the numerator and denominator by the common factor to simplify the angle."] : s.id === "modulus" ? ["Multiply moduli for a product, or divide them for a quotient."] : s.id === "argument" ? ["Add or subtract the angles using their common unit, one sixth of π."] : s.id === "principal" ? ["Convert the signed count of sixths of π back into an angle."] : ["A full turn is twelve sixths of π; adjust by a full turn to enter the principal interval."],
+  explain: (s) => s.id === "principal" ? `Write the principal argument as an angle: ${s.value}.` : s.id === "argument" || s.id.startsWith("turn-") ? `Work in sixths of π. ${checkedLine(s)}` : s.id === "read-common-factor" ? `The fraction reduces by a common factor of ${s.value}.` : s.id.startsWith("read-") ? `Read the angle as ${s.value} sixths of π.` : checkedLine(s),
   domain: [[1, 6], [-5, 6], [1, 6], [-5, 6], [0, 1]],
   keep: (p) => {
     const [r1, r2] = polmR(p);
@@ -2469,16 +2503,27 @@ const ascloc: Def = {
   },
   prompt: (p) => `In the Argand plane, the points z with ${clocCond(p)} form a circle. Find its centre x₀ + iy₀ and its radius r. Type them as (x₀, y₀, r).`,
   word: (p) => `On a map of a district drawn as the Argand plane (units in km), a drone flies so that its position z always satisfies ${clocCond(p)}. Its path is a circle. Find the centre x₀ + iy₀ and the radius r of the path, typed as (x₀, y₀, r).`,
-  solve: (p) => {
-    const [t, a, b, c, d, k] = p;
+  solve: ([t, a, b, c, d, k]) => {
+    const w = stepModel(CLOC);
+    let ans: string;
     if (t === 1) {
-      const ans = tup([rs(R_(a, k)), rs(R_(b, k)), rs(R_(c, k))]);
-      return { steps: [S("divide", "divide", CLOC, [k], `|z − (${cz(a, b)})/${k}| = ${c}/${k}`), S("read", "read", CLOC, [], ans)], answer: ans };
+      w.divide("scale-x", a, k);
+      w.divide("scale-y", b, k);
+      w.divide("scale-radius", c, k);
+      ans = tup([rs(R_(a, k)), rs(R_(b, k)), rs(R_(c, k))]);
+    } else {
+      const kk = w.multiply("ratio-squared", k, k), K = w.subtract("centre-denominator", kk, 1);
+      const x = w.subtract("centre-x-numerator", w.multiply("weighted-x", c, kk), a);
+      const y = w.subtract("centre-y-numerator", w.multiply("weighted-y", d, kk), b);
+      w.divide("centre-x", x, K);
+      w.divide("centre-y", y, K);
+      const dx = w.subtract("x-gap", a, c), dy = w.subtract("y-gap", b, d);
+      const N = normSquared(w, "separation", dx, dy);
+      w.named("radius", "simplify radical", [N, k, K], sq(R_(k, K.value), N.value));
+      ans = tup([rs(R_(x.value, K.value)), rs(R_(y.value, K.value)), sq(R_(k, K.value), N.value)]);
     }
-    const K = k * k - 1;
-    const N = (a - c) ** 2 + (b - d) ** 2;
-    const ans = tup([rs(R_(k * k * c - a, K)), rs(R_(k * k * d - b, K)), sq(R_(k, K), N)]);
-    return { steps: [S("square", "square", LOCUS, [k * k], `|z − z₁|² = ${k * k}|z − z₂|²`), S("expand", "expand", CLOC, [K], `${circ(apo(a, b, c, d, k * k))} = 0`), S("complete", "complete-square", CONIC, [], ans)], answer: ans };
+    w.named("result", "assemble circle data", [], ans);
+    return { steps: w.steps, answer: ans };
   },
   // independent: points on the claimed circle (centre + r(cos φ, sin φ)) must all satisfy the condition on z
   validate: (p, v) => {
@@ -2510,15 +2555,8 @@ const ascloc: Def = {
     return [tup([s[1], s[0], s[2]].map((x, i) => (i < 2 ? rs(R_(Math.round(x * 24), 24)) : aslocAns(p).split(", ")[2].replace(/\)$/, "")))), tup([rs(R_(Math.round(-s[0] * 24), 24)), rs(R_(Math.round(-s[1] * 24), 24)), aslocAns(p).split(", ")[2].replace(/\)$/, "")]), ...(p[0] === 1 ? [tup([rs(R_(p[1], p[5])), rs(R_(p[2], p[5])), String(p[3] * p[5])]), tup([rs(R_(p[1], p[5])), rs(R_(p[2], p[5])), String(p[3] + 1)])] : [])];
   },
   variants: () => [],
-  stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-      "divide": ["The rule is easier to read with a coefficient of 1 on z, so divide through."],
-      "read": ["|z − w| is the distance from z to w. A fixed distance from w is a circle with centre w."],
-      "square": ["Moduli are distances, which hold square roots. Writing z = x + iy and squaring removes them."],
-      "expand": ["Expanding gives a circle's equation. Dividing makes the coefficients of x² and y² equal to 1."],
-      "complete": ["Completing the square in x and in y writes it as (x − h)² + (y − k)² = r², which shows the centre and radius."],
-    }),
-  explain: (s) => (s.id === "divide" ? `Divide by ${s.inputs[0]}: ${s.value}` : s.id === "read" ? `|z − w| = r is the circle with centre w and radius r: ${s.value}` : s.id === "square" ? `Write z = x + iy and square: ${s.value}` : s.id === "expand" ? `Expand and divide by ${s.inputs[0]}: ${s.value}` : `Complete the squares to read the centre and radius: ${s.value}`),
+  stepWhy: (s) => s.id.startsWith("scale-") ? ["Divide the centre or radius by the common coefficient of z."] : s.id === "ratio-squared" ? ["Squaring both sides squares the ratio of the distances."] : s.id.startsWith("centre-") || s.id.startsWith("weighted-") ? ["Complete the square using the coefficient obtained by expanding both squared distances."] : s.id.includes("gap") || s.id.includes("square") ? ["Find the separation of the two fixed points from their coordinate differences."] : ["Combine the centre and exact scaled radius from the circle equation."],
+  explain: (s) => s.id === "radius" ? `Scale the exact separation of the fixed centres to get radius ${s.value}.` : s.id === "result" ? `Write the centre and radius in order: ${s.value}.` : checkedLine(s),
   domain: [[0, 1], [-5, 5], [-5, 5], [-5, 5], [-5, 5], [2, 3]],
   cap: 400,
   difficulty: ([t, a, b, , , k]) => (t === 1 ? ((a % k === 0 && b % k === 0) ? 1 : 2) : 3),
@@ -2568,12 +2606,34 @@ const asdemo: Def = {
   prompt: ([j, n]) => `Use de Moivre's theorem to write (${dmBase(j)})${sup(n)} in the form x + iy. Type the answer as (x, y).`,
   word: ([j, n]) => `In a computer-graphics program, each frame turns and stretches a point by multiplying its complex coordinate by w = ${dmBase(j)}. A point starts at 1. Use de Moivre's theorem to find where it is after ${n} frames, that is wⁿ, in the form x + iy. Type it as (x, y).`,
   solve: ([j, n]) => {
+    const w = stepModel(DM);
     const b = DMB[j];
-    const R = epow(b.mod, n);
-    const nk = rmul(b.k, R_(n));
+    w.named("polar", "convert to polar form", [es(b.mod), rs(b.k)], `${es(b.mod)}(cos ${pa(b.k)} + i sin ${pa(b.k)})`);
+    const anglePart = readB19(w, "read-angle-numerator", b.k[0]);
+    const power = readB19(w, "read-power", n);
+    const angle = w.multiply("angle-numerator", anglePart, power);
+    const angleDen = readB19(w, "read-angle-denominator", b.k[1]);
+    const angleFactor = gcd(Math.abs(angle.value), bv(angleDen)) || 1;
+    const reducedNum = angleFactor === 1 ? angle : w.divide("reduce-angle-numerator", angle, angleFactor);
+    const reducedDen = angleFactor === 1 ? angleDen : w.divide("reduce-angle-denominator", angleDen, angleFactor);
+    const nk = R_(bv(reducedNum), bv(reducedDen));
+    const pairs = Math.floor(n / 2);
+    const pairBase = b.mod.m;
+    let radScale: Operand = 1;
+    for (let i = 0; i < pairs; i++) radScale = bv(radScale) === 1 ? pairBase : w.multiply(`modulus-pair-${i}`, radScale, pairBase);
+    const scalePower = (prefix: string, v: number): Operand => {
+      let t: Operand = v;
+      if (v === 1) return t;
+      for (let k = 2; k <= n; k++) t = w.multiply(`${prefix}-${k}`, t, v);
+      return t;
+    };
+    const r = R_(bv(scalePower("modulus-numerator", b.mod.q[0])), bv(scalePower("modulus-denominator", b.mod.q[1])));
+    const R = E_(rmul(r, R_(bv(radScale))), n % 2 ? b.mod.m : 1);
+    w.named("polar-power", "write polar result", [radScale, reducedNum, reducedDen], `The raised modulus scales the unit direction at the multiplied angle`);
     const [c, s] = trigE(nk);
     const ans = tup([es(emul(R, c)), es(emul(R, s))]);
-    return { steps: [S("polar", "convert", POLAR, [es(b.mod), rs(b.k)], `${es(b.mod)}(cos ${pa(b.k)} + i sin ${pa(b.k)})`), S("power", "power", DM, [n, es(R)], `${es(R)}(cos ${pa(nk)} + i sin ${pa(nk)})`), S("evaluate", "evaluate", TRIG, [piStr(nk)], ans)], answer: ans };
+    w.named("result", "evaluate exact trigonometry", [piStr(nk)], ans);
+    return { steps: w.steps, answer: ans };
   },
   // independent: multiply the base by itself n times in the form x + iy (floating point)
   validate: ([j, n], v) => {
@@ -2607,13 +2667,8 @@ const asdemo: Def = {
     return [tup([es(emul(R, s)), es(emul(R, c))]), tup([es(emul(R, c)), es(emul(E_([-1, 1]), emul(R, s)))]), tup([es(emul(R, emul(E_([-1, 1]), c))), es(emul(R, s))])];
   },
   variants: () => [],
-  stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-      "polar": ["De Moivre's theorem works with the modulus and the argument, so write the number in polar form first."],
-      "power": ["Raising to a power multiplies the angle each time, so the argument is multiplied by n and the modulus is raised to the power n."],
-      "evaluate": ["Work out the cos and sin to return to x + iy."],
-    }),
-  explain: (s) => (s.id === "polar" ? `In polar form the base is ${s.value}` : s.id === "power" ? `De Moivre: raise the modulus to the power ${s.inputs[0]} and multiply the argument by ${s.inputs[0]}: ${s.value}` : `Evaluate cos and sin of ${s.inputs[0]}: ${s.value}`),
+  stepWhy: (s) => s.id.startsWith("read-") ? ["Read the given power or the corresponding part of the exact polar angle."] : s.id.startsWith("reduce-") ? ["Reduce the fraction of π by dividing both parts by their common factor."] : s.id === "polar" ? ["Read the base modulus and argument."] : s.id === "angle-numerator" ? ["A power multiplies the argument by the exponent; keep π and the denominator fixed."] : s.id.startsWith("modulus-") ? ["Two copies of a square root make its radicand, so multiply by that radicand for each further pair."] : s.id === "polar-power" ? ["Put the raised modulus beside the new angle."] : ["The sine and cosine at the new angle give the imaginary and real direction components."],
+  explain: (s) => s.id === "polar" ? `Write the base in polar form: ${s.value}.` : s.id === "polar-power" ? `${s.value}.` : s.id === "result" ? `Read the exact sine and cosine and scale by the new modulus to obtain ${s.value}.` : checkedLine(s),
   domain: [[0, 9], [2, 12]],
   difficulty: ([j, n]) => (j < 4 && n <= 6 ? 1 : n <= 6 ? 2 : 3),
   teach: {
@@ -2639,8 +2694,18 @@ const asroot: Def = {
   reject: (p) => (!allIn(p, [[2, 6], [0, 7], [1, 3]]) ? "zⁿ = w with n from 2 to 6, w at a multiple of π/4, and roots of modulus 1 to 3." : null),
   prompt: ([n, f, rho]) => `Solve z${sup(n)} = ${rootW(n, f, rho)}. Every solution has modulus ${rho}. Give the arguments θ of all the solutions, with 0 ≤ θ < 2π, as the numbers k with θ = kπ, separated by commas (for example 1/4, 5/4).`,
   solve: ([n, f, rho]) => {
-    const ks = rootArgs(n, f);
-    return { steps: [S("polar", "convert", POLAR, [rho ** n, rs(R_(f, 4))], `${rho ** n}(cos(${piStr(R_(f, 4))} + 2mπ) + i sin(${piStr(R_(f, 4))} + 2mπ))`), S("divide", "divide", DM, [n], `θ = (${piStr(R_(f, 4))} + 2mπ)/${n}, m = 0, 1, …, ${n - 1}`), S("list", "list", DM, [n], ks.map(rv))], answer: ks.map(rv) };
+    const w = stepModel(DM);
+    w.named("polar", "read polar form", [n, f, rho], `All roots have radius ${rho}; take the base angle and add a whole turn for each root`);
+    const den = w.multiply("angle-denominator", 4, n);
+    const ks = Array.from({ length: n }, (_, m) => {
+      const turns = m === 0 ? 0 : w.multiply(`turn-${m}`, 8, m);
+      const numerator = m === 0 ? f : w.add(`angle-numerator-${m}`, f, turns);
+      w.divide(`root-angle-${m}`, numerator, den);
+      return R_(bv(numerator), den.value);
+    });
+    const ans = ks.map(rv);
+    w.named("list", "list", [n], ans);
+    return { steps: w.steps, answer: ans };
   },
   // independent: raise each claimed root ρ(cos kπ + i sin kπ) to the power n by repeated multiplication
   validate: ([n, f, rho], v) => {
@@ -2669,13 +2734,8 @@ const asroot: Def = {
     ];
   },
   variants: () => [],
-  stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-      "polar": ["An angle and that angle plus any multiple of 2π give the same complex number. Writing all of them is what lets us find every root."],
-      "divide": ["Taking the nth root divides every one of these arguments by n, giving n different angles."],
-      "list": ["Keep the angles in the asked range; after n of them they start to repeat."],
-    }),
-  explain: (s) => (s.id === "polar" ? `Write the right-hand side with all its arguments: ${s.value}` : s.id === "divide" ? `Take the nth root: ${s.value}` : `So k = ${(s.value as number[]).map((x) => rs(R_(Math.round(x * 24), 24))).join(", ")}`),
+  stepWhy: (s) => s.id === "polar" ? ["Adding a full turn to the original argument leaves the same complex number."] : s.id === "angle-denominator" ? ["The original angle is in quarters of π; taking the nth root divides the angle by n."] : s.id.startsWith("turn-") ? ["Each full turn adds eight quarters of π."] : s.id.startsWith("angle-numerator-") ? ["Add the chosen whole turns to the starting angle."] : s.id.startsWith("root-angle-") ? ["Divide the complete angle, not just the turn, by n."] : ["The n distinct angles all lie in the required interval."],
+  explain: (s) => s.id === "polar" ? `${s.value}.` : s.id === "list" ? "List the fractional multiples of π, in increasing order." : checkedLine(s),
   domain: [[2, 6], [0, 7], [1, 3]],
   difficulty: ([n, f]) => (f === 0 && n <= 4 ? 1 : n <= 3 ? 2 : 3),
   teach: {
@@ -2992,10 +3052,15 @@ const astotp: Def = {
   reject: (p) => (!allIn(p, [[1, 5], [1, 6], [1, 6], [1, 6], [1, 6]]) || (p[1] * (p[3] + p[4]) === p[3] * (p[1] + p[2])) ? "Two bags of 1 to 6 red and 1 to 6 black balls with different proportions of red, chosen by a die." : null),
   prompt: ([f, r1, b1, r2, b2]) => `A die is thrown. If it shows ${facesTxt(f)}, a ball is drawn from Bag I, which has ${r1} red and ${b1} black balls; otherwise a ball is drawn from Bag II, which has ${r2} red and ${b2} black balls. The ball drawn is red. Find the probability that it was drawn from Bag I.`,
   solve: ([f, r1, b1, r2, b2]) => {
-    const [n1, n2] = [r1 + b1, r2 + b2];
-    const t1 = (f / 6) * (r1 / n1);
-    const t2 = ((6 - f) / 6) * (r2 / n2);
-    return { steps: [S("bag1", "multiply", COND, [pf(f, 6), pf(r1, n1)], t1), S("bag2", "multiply", COND, [pf(6 - f, 6), pf(r2, n2)], t2), S("total", "add", "MATH.probability.total-probability", [], t1 + t2), S("bayes", "divide", BAY, [], t1 / (t1 + t2))], answer: (f * r1 * n2) / (f * r1 * n2 + (6 - f) * r2 * n1) };
+    const w = stepModel(BAY);
+    w.named("model", "count equally likely cases", [r1, b1, r2, b2], "Compare equally likely red outcomes by allowing one candidate draw from each bag");
+    const n1 = w.add("bag1-size", r1, b1), n2 = w.add("bag2-size", r2, b2);
+    const rest = w.subtract("bag2-faces", 6, f);
+    const bag1 = w.multiply("bag1", w.multiply("bag1-face-red", f, r1), n2);
+    const bag2 = w.multiply("bag2", w.multiply("bag2-face-red", rest, r2), n1);
+    const total = w.add("total", bag1, bag2);
+    w.divide("bayes", bag1, total);
+    return { steps: w.steps, answer: bag1.value / total.value };
   },
   // independent: list every equally likely (die face, ball in Bag I, ball in Bag II); among the red draws, count those
   // from Bag I
@@ -3025,14 +3090,8 @@ const astotp: Def = {
     ];
   },
   variants: () => [],
-  stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-      "bag1": ["To get a red ball through Bag I, the die must choose Bag I and then the ball must be red, so multiply the two probabilities."],
-      "bag2": ["The same for the path through Bag II."],
-      "total": ["A red ball comes from exactly one of the bags, so add the two paths."],
-      "bayes": ["Given red, the chance it came from Bag I is that path's share of the total chance of red."],
-    }),
-  explain: (s) => (s.id === "bag1" ? `Bag I and red: ${s.inputs[0]} × ${s.inputs[1]}` : s.id === "bag2" ? `Bag II and red: ${s.inputs[0]} × ${s.inputs[1]}` : s.id === "total" ? "Add the two branches: P(red), the total probability" : "Bayes: P(Bag I | red) = P(Bag I and red) ÷ P(red)"),
+  stepWhy: (s) => s.id === "model" ? ["Imagine a die face and a candidate ball from each bag. Every such combination is equally likely."] : s.id.endsWith("-size") ? ["Add red and black counts to get the number of balls in that bag."] : s.id === "bag2-faces" ? ["Bag II is chosen by all faces that do not choose Bag I."] : s.id.endsWith("-face-red") ? ["Multiply the faces choosing the bag by its possible red balls."] : s.id === "bag1" || s.id === "bag2" ? ["The candidate ball in the unused bag can be any of its balls. Multiplying by that count puts the two branches in the same sample space."] : s.id === "total" ? ["Both paths produce red; add their possible counts."] : ["Given red, divide Bag I’s red count by the total red count."],
+  explain: (s) => s.id === "model" ? `${s.value}.` : checkedLine(s),
   domain: [[1, 5], [1, 6], [1, 6], [1, 6], [1, 6]],
   cap: 400,
   difficulty: ([f, r1, b1, r2, b2]) => (f === 3 ? 1 : (r1 + b1) === (r2 + b2) ? 2 : 3),
@@ -3075,17 +3134,30 @@ const asbinom: Def = {
   },
   prompt: ([n, a, d, r, mode]) => `X has a binomial distribution with n = ${n} and p = ${pf(a, d)}. Find P(X ${BMODE[mode]} ${r}).`,
   solve: ([n, a, d, r, mode]) => {
+    const w = stepModel(BIN);
     const ks = binSet(n, r, mode);
     const useComp = mode !== 0 && ks.length > (n + 1) / 2;
-    const ans = binP(n, a, d, ks);
-    return {
-      steps: [
-        S("formula", "recall", BIN, [n, pf(a, d), pf(d - a, d)], `P(X = k) = ${n}Cₖ (${pf(a, d)})ᵏ (${pf(d - a, d)})^(${n} − k)`),
-        S("terms", "evaluate", COMB, useComp ? Array.from({ length: n + 1 }, (_, k) => k).filter((k) => !ks.includes(k)) : ks, useComp ? 1 - ans : ans),
-        S("combine", useComp ? "subtract" : "add", BIN, [useComp ? "1 −" : "sum"], ans),
-      ],
-      answer: ans,
+    const terms = useComp ? Array.from({ length: n + 1 }, (_, k) => k).filter(k => !ks.includes(k)) : ks;
+    w.named("formula", "recall binomial distribution", [n, a, d], "All ordered sequences have a common denominator. Count the sequences with each requested number of successes");
+    const q = w.subtract("failure-numerator", d, a);
+    const powers = (prefix: string, b: Operand, limit: number): Operand[] => {
+      const out: Operand[] = [1, b];
+      for (let i = 2; i <= limit; i++) out.push(bv(b) === 1 ? b : w.multiply(`${prefix}-${i}`, out[i - 1], b));
+      return out;
     };
+    const ap = powers("success-power", a, Math.max(...terms)), qp = powers("failure-power", q, n - Math.min(...terms));
+    const dp = powers("denominator-power", d, n);
+    const times = (id: string, x: Operand, y: Operand): Operand => bv(x) === 1 ? y : bv(y) === 1 ? x : w.multiply(id, x, y);
+    let count: Operand = 0;
+    for (const k of terms) {
+      const choose = C(n, k);
+      if (choose !== 1) w.named(`choose-${k}`, "count combinations", [n, k], choose);
+      const branch = times(`branch-${k}`, times(`probability-numerator-${k}`, ap[k], qp[n - k]), choose);
+      count = bv(count) === 0 ? branch : w.add(`sum-${k}`, count, branch);
+    }
+    const wanted = useComp ? w.subtract("complement", dp[n], count) : count;
+    w.divide("probability", wanted, dp[n]);
+    return { steps: w.steps, answer: bv(wanted) / bv(dp[n]) };
   },
   // independent: list all 2ⁿ success/failure sequences with their weights and add those with the right count
   validate: ([n, a, d, r, mode], v) => {
@@ -3110,14 +3182,8 @@ const asbinom: Def = {
     return out;
   },
   variants: () => [],
-  stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-      "formula": ["Each of the n trials succeeds with probability p, independently. ⁿCₖ counts which trials succeed, and pᵏqⁿ⁻ᵏ is the chance of one such pattern."],
-      "terms": ["Different values of X cannot happen together, so add their probabilities."],
-      "combine|add": ["The values added are exactly the ones asked for, so their sum is the answer."],
-      "combine|subtract": ["When it is shorter, work out the opposite event and subtract from 1, because all the probabilities add to 1."],
-    }),
-  explain: (s) => (s.id === "formula" ? `For a binomial distribution: ${s.value}` : s.id === "terms" ? `Add P(X = k) for k = ${s.inputs.join(", ")}` : s.inputs[0] === "1 −" ? "Use the complement: subtract that sum from 1" : "That sum is the answer"),
+  stepWhy: (s) => s.id === "formula" ? ["A binomial outcome has independent trials; multiply the probability factors and count the success positions."] : s.id === "failure-numerator" ? ["The failure fraction has the same denominator as the success fraction."] : s.id.includes("-power-") ? ["Multiply by another copy of the same factor for the next trial."] : s.id.startsWith("choose-") ? ["The binomial coefficient counts where the successes can occur."] : s.id.startsWith("branch-") || s.id.startsWith("probability-numerator-") ? ["Combine the success and failure factors for this branch, then count the arrangements."] : s.id.startsWith("sum-") ? ["These cases are disjoint and all have the same denominator; add their numerators."] : s.id === "complement" ? ["Subtract the unwanted cases from the full count."] : ["Divide the desired count by the common denominator."],
+  explain: (s) => s.id === "formula" ? `${s.value}.` : s.id.startsWith("choose-") ? `Choose the ${s.inputs[1]} success positions out of ${s.inputs[0]} trials. There are ${s.value} ways.` : checkedLine(s),
   // exact fractions (one integer division each), so no option shows a rounding residue
   distractors: ([n, a, d, r]) => {
     const D = d ** n;
@@ -3160,10 +3226,27 @@ const asbinmv: Def = {
   },
   prompt: ([n, a, d, mode]) => (mode ? `A binomial random variable X has mean ${rs(R_(n * a, d))} and variance ${rs(R_(n * a * (d - a), d * d))}. Find n and p. Type them as (n, p).` : `X has a binomial distribution with n = ${n} and p = ${pf(a, d)}. Find the mean and the variance of X. Type them as (mean, variance).`),
   solve: ([n, a, d, mode]) => {
-    const mean = R_(n * a, d);
-    const v = R_(n * a * (d - a), d * d);
-    if (mode) return { steps: [S("q", "divide", BIN, [rs(v), rs(mean)], pf(d - a, d)), S("p", "subtract", BIN, [pf(d - a, d)], pf(a, d)), S("n", "divide", BIN, [rs(mean), pf(a, d)], n)], answer: tup([String(n), pf(a, d)]) };
-    return { steps: [S("mean", "multiply", BIN, [n, pf(a, d)], rs(mean)), S("variance", "multiply", BIN, [n, pf(a, d), pf(d - a, d)], rs(v))], answer: tup([rs(mean), rs(v)]) };
+    const w = stepModel(BIN);
+    let ans: string;
+    if (mode) {
+      const [mn, md] = R_(n * a, d), [vn, vd] = R_(n * a * (d - a), d * d);
+      const qn = w.multiply("q-numerator", vn, md), qd = w.multiply("q-denominator", vd, mn);
+      w.divide("q", qn, qd);
+      const pn = w.subtract("p-numerator", qd, qn);
+      w.divide("p", pn, qd);
+      const nn = w.multiply("trials-numerator", mn, qd), nd = w.multiply("trials-denominator", md, pn);
+      const trials = w.divide("n", nn, nd);
+      ans = tup([String(trials.value), rs(R_(pn.value, qd.value))]);
+    } else {
+      const q = w.subtract("q-numerator", d, a);
+      const mn = w.multiply("mean-numerator", n, a);
+      w.divide("mean", mn, d);
+      const vn = w.multiply("variance-numerator", mn, q), vd = w.multiply("variance-denominator", d, d);
+      w.divide("variance", vn, vd);
+      ans = tup([rs(R_(mn.value, d)), rs(R_(vn.value, vd.value))]);
+    }
+    w.named("result", "assemble pair", [], ans);
+    return { steps: w.steps, answer: ans };
   },
   // independent: mode 0 lists all 2ⁿ sequences and computes E(X) and E(X²); mode 1 substitutes (n, p) back
   validate: ([n, a, d, mode], v) => {
@@ -3199,15 +3282,8 @@ const asbinmv: Def = {
   },
   distractors: ([n, a, d, mode]) => (mode ? [tup([String(n + 1), pf(a, d)]), tup([String(2 * n), pf(a, 2 * d)])] : [tup([rs(R_(n * a, d)), rs(R_(n * a * (d - a), d))]), tup([rs(R_(n * (d - a), d)), rs(R_(n * a * (d - a), d * d))]), tup([rs(R_(n * a, d)), rs(R_(2 * n * a * (d - a), d * d))]), tup([rs(R_(n * a + d, d)), rs(R_(n * a * (d - a), d * d))])]),
   variants: () => [],
-  stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-      "q": ["For a binomial distribution the mean is np and the variance is npq. Dividing the variance by the mean leaves q."],
-      "p": ["Each trial either succeeds or fails, so p + q = 1."],
-      "n": ["The mean is np, so dividing it by p gives n."],
-      "mean": ["The mean of a binomial distribution is np: n trials, each succeeding a fraction p of the time."],
-      "variance": ["The variance of a binomial distribution is npq, with q = 1 − p."],
-    }),
-  explain: (s) => (s.id === "mean" ? `Mean = np = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "variance" ? `Variance = npq = ${s.inputs[0]} × ${s.inputs[1]} × ${s.inputs[2]} = ${s.value}` : s.id === "q" ? `q = npq ÷ np = ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}` : s.id === "p" ? `p = 1 − q = ${s.value}` : `n = mean ÷ p = ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`),
+  stepWhy: (s) => s.id === "q" || s.id.startsWith("q-") ? ["The failure probability is one minus p or, in the reverse problem, the variance divided by the mean."] : s.id === "p" || s.id === "p-numerator" ? ["Subtract q from one using q’s denominator to find the success probability."] : s.id === "n" || s.id.startsWith("trials-") ? ["Divide the mean by p, keeping the result as an exact fraction until it simplifies to the number of trials."] : s.id.startsWith("mean") ? ["The mean is the number of trials times p; multiply through its numerator."] : s.id.startsWith("variance") ? ["The variance is the mean times the failure probability; multiply the two numerators and denominators."] : ["Write the requested results as a pair."],
+  explain: (s) => s.id === "result" ? `Read the two results in the requested order: ${s.value}.` : checkedLine(s),
   domain: [[2, 40], [1, 9], [2, 10], [0, 1]],
   cap: 400,
   difficulty: ([n, a, d, mode]) => (mode === 0 && (n * a) % d === 0 ? 1 : mode === 0 ? 2 : 3),
@@ -3288,14 +3364,21 @@ const ascinv: Def = {
   reject: (p) => (ascinvOk(p) ? null : "Two complex numbers with small whole-number parts, or one non-zero complex number to invert."),
   prompt: ([a, b, c, d, op]) => (op === 2 ? `Find the multiplicative inverse of z = ${cz(a, b)} in the form x + iy. Type it as the pair (x, y).` : `Write (${cz(a, b)}) ${op ? "−" : "+"} (${cz(c, d)}) in the form x + iy. Type the answer as the pair (x, y).`),
   solve: ([a, b, c, d, op]) => {
+    const w = stepModel(CX);
+    let ans: string;
     if (op === 2) {
-      const N = a * a + b * b;
-      const ans = pairT(R_(a, N), R_(-b, N));
-      return { steps: [S("conjugate", "multiply", CX, [cz(a, -b)], `${cz(a, -b)}/${N}`), S("split", "divide", CX, [N], ans)], answer: ans };
+      const imag = w.subtract("conj-imag", 0, b);
+      const N = normSquared(w, "den", a, b);
+      w.divide("split-real", a, N);
+      w.divide("split-imag", imag, N);
+      ans = pairT(R_(a, N.value), R_(imag.value, N.value));
+    } else {
+      const real = op ? w.subtract("real", a, c) : w.add("real", a, c);
+      const imag = op ? w.subtract("imag", b, d) : w.add("imag", b, d);
+      ans = pairT(R_(real.value), R_(imag.value));
     }
-    const s = op ? -1 : 1;
-    const ans = pairT(R_(a + s * c), R_(b + s * d));
-    return { steps: [S("real", op ? "subtract" : "add", CX, [a, c], mi(a + s * c)), S("imag", op ? "subtract" : "add", CX, [b, d], mi(b + s * d))], answer: ans };
+    w.named("result", "assemble pair", [], ans);
+    return { steps: w.steps, answer: ans };
   },
   // independent: the inverse operation — subtract (or add) the second number back, or multiply the inverse by z to get 1
   validate: ([a, b, c, d, op], v) => {
@@ -3323,14 +3406,8 @@ const ascinv: Def = {
   },
   distractors: ([a, b, c, d, op]) => (op === 2 ? [pairT(R_(-a, a * a + b * b), R_(b, a * a + b * b)), pairT(R_(b, a * a + b * b), R_(a, a * a + b * b))] : [pairT(R_(a + c + 1), R_(b + (op ? -d : d))), pairT(R_(b + (op ? -d : d)), R_(a + (op ? -c : c)))]),
   variants: () => [],
-  stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-      "conjugate": ["The inverse is 1/z. Multiplying top and bottom by the conjugate makes the bottom real, a² + b²."],
-      "split": ["With a real bottom, divide the real and imaginary parts separately."],
-      "real": ["Complex numbers are added or subtracted part by part, so the real parts combine on their own."],
-      "imag": ["In the same way, the imaginary parts combine on their own."],
-    }),
-  explain: (s) => (s.id === "real" ? `Real parts: ${mi(Number(s.inputs[0]))} and ${mi(Number(s.inputs[1]))} give ${s.value}` : s.id === "imag" ? `Imaginary parts: ${mi(Number(s.inputs[0]))} and ${mi(Number(s.inputs[1]))} give ${s.value}` : s.id === "conjugate" ? `Multiply the top and the bottom by the conjugate ${s.inputs[0]}: ${s.value}` : `Divide each part by ${s.inputs[0]}: ${s.value}`),
+  stepWhy: (s) => s.id === "real" ? ["Add or subtract the real components only."] : s.id === "imag" ? ["Add or subtract the imaginary coefficients only."] : pairWhy(s),
+  explain: (s) => s.id === "result" ? `Read the ordered pair of real and imaginary parts: ${s.value}.` : checkedLine(s),
   domain: [[-6, 6], [-6, 6], [0, 4], [-3, 3], [0, 2]],
   keep: (p) => ascinvOk(p),
   cap: 400,
@@ -3362,18 +3439,28 @@ const asconj: Def = {
   reject: (p) => (asconjOk(p) ? null : "Complex numbers with small whole-number parts."),
   prompt: ([a, b, c, d, k]) => `Find ${conjTxt(k, a, b, c, d)}, in the form x + iy. Type it as the pair (x, y).`,
   solve: ([a, b, c, d, k]) => {
-    if (k === 2) return { steps: [S("property", "multiply", CX, [a, b], `z z̄ = |z|² = ${a * a + b * b}`)], answer: pairT(R_(a * a + b * b), R_(0)) };
-    if (k === 3) {
-      const ans = pairT(R_(a * c + b * d), R_(a * d - b * c));
-      return { steps: [S("conj", "conjugate", CX, [cz(a, b)], cz(a, -b)), S("product", "multiply", CX, [cz(a, -b), cz(c, d)], ans)], answer: ans };
+    const w = stepModel(CX);
+    let ans: string;
+    if (k === 2) {
+      const n = normSquared(w, "own", a, b);
+      ans = pairT(R_(n.value), R_(0));
+    } else {
+      const bi = w.subtract("conj-first", 0, b);
+      const di = k === 3 ? d : w.subtract("conj-second", 0, d);
+      if (k === 1) {
+        // (conj z1)/(conj z2): rationalise with z2, the conjugate of the new denominator.
+        const [real, imag] = mulParts(w, a, bi, c, d);
+        const N = normSquared(w, "den", c, di);
+        w.divide("split-real", real, N);
+        w.divide("split-imag", imag, N);
+        ans = pairT(R_(real.value, N.value), R_(imag.value, N.value));
+      } else {
+        const [real, imag] = mulParts(w, a, bi, c, di);
+        ans = pairT(R_(real.value), R_(imag.value));
+      }
     }
-    if (k === 0) {
-      const ans = pairT(R_(a * c - b * d), R_(-(a * d + b * c)));
-      return { steps: [S("property", "conjugate", CX, [], "conj(z₁z₂) = z̄₁ z̄₂"), S("product", "multiply", CX, [cz(a, -b), cz(c, -d)], ans)], answer: ans };
-    }
-    const N = c * c + d * d;
-    const ans = pairT(R_(a * c + b * d, N), R_(-(b * c - a * d), N));
-    return { steps: [S("property", "conjugate", CX, [], "conj(z₁/z₂) = z̄₁/z̄₂"), S("product", "divide", CX, [cz(a, -b), cz(c, -d)], ans)], answer: ans };
+    w.named("result", "assemble pair", [], ans);
+    return { steps: w.steps, answer: ans };
   },
   // independent: the answer is reached through moduli and arguments (a conjugate has the same modulus and the opposite argument)
   validate: ([a, b, c, d, k], v) => {
@@ -3395,14 +3482,8 @@ const asconj: Def = {
   },
   distractors: ([a, b]) => [pairT(R_(a), R_(-b)), pairT(R_(-a), R_(b))],
   variants: () => [],
-  stepWhy: (s) =>
-    ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-      "property|multiply": ["A number times its conjugate is a² + b², which is |z|², a real number."],
-      "property|conjugate": ["Taking the conjugate commutes with multiplying and dividing, so it can be done to each part separately."],
-      "conj": ["The conjugate keeps the real part and changes the sign of the imaginary part."],
-      "product": ["Now do the arithmetic, using i² = −1."],
-    }),
-  explain: (s) => (s.id === "property" ? `Use ${s.value}` : s.id === "conj" ? `The conjugate of ${s.inputs[0]} is ${s.value}` : `Work it out: ${s.value}`),
+  stepWhy: pairWhy,
+  explain: (s) => s.id === "result" ? `Read the real and imaginary parts: ${s.value}.` : checkedLine(s),
   domain: [[-6, 6], [-6, 6], [-4, 4], [0, 4], [0, 3]],
   keep: (p) => asconjOk(p),
   cap: 300,

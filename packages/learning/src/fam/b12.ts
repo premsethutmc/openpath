@@ -523,20 +523,20 @@ function sumpWork(c: Calc, [f, n, a, b]: number[]): number {
 const SUMP_OPS: Record<string, [string, string]> = {
   "find-a": ["a = second base − first base", "The numbers being squared go up by the same step each time; that step is a, the number in front of k."],
   "find-b": ["b = first base − a", "The first number being squared is a × 1 + b, so take a away from it to get b. It can be negative."],
-  "a-squared": ["a² = a × a", "The general term is (ak + b)² = a²k² + 2abk + b². Square the number in front of k first: multiply it by itself."],
-  "b-squared": ["b² = b × b", "The number term of (ak + b)² is b², b times itself. Two negatives give a positive, so b² is never negative."],
-  "two-a": ["2 × a", "The middle term of (ak + b)² is 2abk, so first double a."],
-  "two-ab": ["2a × b", "Then multiply by b, keeping its sign: a positive times a negative is negative."],
-  "next": ["n + 1", "Σk = n(n + 1)/2, so we need n + 1 first."],
-  "n-times-next": ["n(n + 1)", "Multiply n by n + 1; both the formula for Σk and for Σk² use this product."],
-  "sum-k": ["Σk = n(n + 1) ÷ 2", "Half of n(n + 1) is the sum 1 + 2 + … + n."],
-  "twice-n": ["2n", "Σk² = n(n + 1)(2n + 1)/6 needs 2n + 1."],
-  "odd": ["2n + 1", "Add 1 to 2n: this is the last factor of the formula for Σk²."],
-  "times-odd": ["n(n + 1)(2n + 1)", "Multiply the product found before by 2n + 1."],
+  "a-squared": ["Square the coefficient a", "The general term is (ak + b)² = a²k² + 2abk + b². Square the number in front of k first: multiply it by itself."],
+  "b-squared": ["Square the constant b", "The number term of (ak + b)² is b², b times itself. Two negatives give a positive, so b² is never negative."],
+  "two-a": ["Double the coefficient a", "The middle term of (ak + b)² is 2abk, so first double a."],
+  "two-ab": ["Multiply double a by b", "Then multiply by b, keeping its sign: a positive times a negative is negative."],
+  "next": ["Add one to the last index", "Σk = n(n + 1)/2, so we need n + 1 first."],
+  "n-times-next": ["Multiply n by the next number", "Multiply n by n + 1; both the formula for Σk and for Σk² use this product."],
+  "sum-k": ["Divide by two for the sum of the first n numbers", "Half of n(n + 1) is the sum 1 + 2 + … + n."],
+  "twice-n": ["Double the last index", "Σk² = n(n + 1)(2n + 1)/6 needs 2n + 1."],
+  "odd": ["Add one to twice n", "Add 1 to 2n: this is the last factor of the formula for Σk²."],
+  "times-odd": ["Multiply by the last factor", "Multiply the product found before by 2n + 1."],
   "sum-k2": ["Σk² = that ÷ 6", "Dividing by 6 gives 1² + 2² + … + n²."],
-  "sum-k3": ["Σk³ = (Σk)²", "The sum of the first n cubes is the square of the sum of the first n numbers."],
+  "sum-k3": ["Square the sum to get the sum of cubes", "The sum of the first n cubes is the square of the sum of the first n numbers."],
   "a-part": ["a times the second sum", "A number multiplying every term multiplies the whole sum."],
-  "square-part": ["a² × Σk²", "The k² part of the general term, summed: a² times Σk²."],
+  "square-part": ["Multiply for the squared term", "The k² part of the general term, summed: a² times Σk²."],
   "middle-part": ["2ab × Σk", "The k part of the general term, summed, keeping its sign: different signs give a negative product."],
   "partial": ["Add the first two parts", "Add the parts with their signs; adding a negative number takes away."],
   "number-part": ["b² added n times", "A number added once for each of the n terms is b² × n."],
@@ -673,11 +673,11 @@ export const B12: Def[] = [
       return {
         steps: [
           ...op(["ax-c", "ax-d", "ax-e"]),
-          st("first", "multiply", POLY, [pl([a, 0]), pl([c, d, e])], pl([a * c, a * d, a * e, 0])),
+          st("first", "distribute-term", POLY, [pl([a, 0]), pl([c, d, e])], pl([a * c, a * d, a * e, 0])),
           ...op(["b-c", "b-d", "b-e"]),
-          st("second", "multiply", POLY, [N(b), pl([c, d, e])], pl([b * c, b * d, b * e])),
+          st("second", "distribute-term", POLY, [N(b), pl([c, d, e])], pl([b * c, b * d, b * e])),
           ...op(["x2-terms", "x-terms"]),
-          st("collect", "add", SIMP, [pl([a * c, a * d, a * e, 0]), pl([b * c, b * d, b * e])], tup(...r)),
+          st("collect", "collect-coefficients", SIMP, [pl([a * c, a * d, a * e, 0]), pl([b * c, b * d, b * e])], tup(...r)),
         ],
         answer: tup(...r),
       };
@@ -703,7 +703,7 @@ export const B12: Def[] = [
       const w: Record<string, string[]> = { "first": ["Every term of the first polynomial must multiply every term of the second, so we take one term at a time."], "second": ["The next term multiplies the whole second polynomial too."], "collect": ["Terms with the same power of x are like terms, so they are added together."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "first" ? `${s.inputs[0]} × (${s.inputs[1]}) = ${s.value}` : s.id === "second" ? `${s.inputs[0]} × (${s.inputs[1]}) = ${s.value}` : `Add the two rows and collect like terms: the coefficients are ${s.value}`),
+    explain: (s) => (s.id === "first" ? `Multiply this term by every term of the second bracket: ${s.inputs[0]} × (${s.inputs[1]}) = ${s.value}` : s.id === "second" ? `Multiply this term by every term of the second bracket: ${s.inputs[0]} × (${s.inputs[1]}) = ${s.value}` : `Add the two rows and collect like terms: the coefficients are ${s.value}`),
     domain: [[1, 4], [-6, 6], [1, 3], [-5, 5], [-6, 6]],
     cap: 400,
     // level@1 (grade7-teaching@1): a learner below Grade 8 is not asked this family's problems
@@ -929,7 +929,7 @@ export const B12: Def[] = [
         steps: [
           st("try", "evaluate", FT, [r1], 0),
           ...k.steps,
-          st("divide", "divide", POLY, [pl(P), r1], pl(mulP([1, -r2], [1, -r3]))),
+          st("divide", "polynomial-divide", POLY, [pl(P), r1], pl(mulP([1, -r2], [1, -r3]))),
           ...m.steps,
           st("factorise", "factorise", FAC, [pl(mulP([1, -r2], [1, -r3]))], `(${pl([1, -r2])})(${pl([1, -r3])})`),
           st("zeros", "solve", FT, [r1, r2, r3], [r1, r2, r3]),
@@ -948,7 +948,7 @@ export const B12: Def[] = [
       const w: Record<string, string[]> = { "try": ["If p(a) = 0 then x − a is a factor (factor theorem), so we try small numbers that divide the constant term."], "divide": ["Dividing by the factor we found leaves a quadratic, which is easier to factorise."], "factorise": ["A quadratic splits into two brackets using two numbers with the right sum and product."], "zeros": ["A product is 0 when one of its brackets is 0, so each bracket gives a zero."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "try" ? `p(${N(Number(s.inputs[0]))}) = 0, so x − (${N(Number(s.inputs[0]))}) is a factor` : s.id === "divide" ? `Divide by it: the quotient is ${s.value}` : s.id === "factorise" ? `${s.inputs[0]} = ${s.value}` : `The zeros are ${(s.value as number[]).map(N).join(", ")}`),
+    explain: (s) => (s.id === "try" ? `p(${N(Number(s.inputs[0]))}) = 0, so x − (${N(Number(s.inputs[0]))}) is a factor` : s.id === "divide" ? `Divide by it: the quotient is ${s.value}` : s.id === "factorise" ? `Factor the quotient: ${s.inputs[0]} = ${s.value}` : `The zeros are ${(s.value as number[]).map(N).join(", ")}`),
     domain: [[-5, 5], [-5, 5], [-5, 5]],
     difficulty: ([r1, r2, r3]) => ([r1, r2, r3].includes(1) || [r1, r2, r3].includes(-1) ? 1 : [r1, r2, r3].includes(0) ? 2 : 3),
     teach: {
@@ -1134,7 +1134,7 @@ export const B12: Def[] = [
           st("factor1", "factorise", FAC, [pl(mulP([1, a], [1, b]))], `(${pl([1, a])})(${pl([1, b])})`),
           ...k2.steps,
           st("factor2", "factorise", FAC, [pl(mulP([1, a], [1, c]))], `(${pl([1, a])})(${pl([1, c])})`),
-          st("lcm", "multiply", GL, [pl([1, a]), pl([1, b]), pl([1, c])], `(${pl([1, a])})(${pl([1, b])})(${pl([1, c])})`),
+          st("lcm", "combine-factors", GL, [pl([1, a]), pl([1, b]), pl([1, c])], `(${pl([1, a])})(${pl([1, b])})(${pl([1, c])})`),
         ],
         answer: `(${pl([1, a])})(${pl([1, b])})(${pl([1, c])})`,
       };
@@ -1158,7 +1158,7 @@ export const B12: Def[] = [
       const w: Record<string, string[]> = { "factor1": ["Factorising writes an expression as a product of simpler brackets, so shared parts can be seen."], "factor2": ["Factorising writes an expression as a product of simpler brackets, so shared parts can be seen."], "lcm": ["The lowest common multiple must contain each factor of both, but a shared factor only once."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "lcm" ? `Take every factor once: ${s.value}` : `${s.inputs[0]} = ${s.value}`),
+    explain: (s) => (s.id === "lcm" ? `Take every factor once: ${s.value}` : `Factor the polynomial: ${s.inputs[0]} = ${s.value}`),
     domain: [[-6, 6], [-6, 6], [-6, 6]],
     cap: 300,
     difficulty: ([a, b, c]) => (a > 0 && b > 0 && c > 0 ? 1 : a > 0 ? 2 : 3),
@@ -1194,7 +1194,7 @@ export const B12: Def[] = [
           st("top", "factorise", FAC, [pl(mulP([1, a], [1, b]))], `(${pl([1, a])})(${pl([1, b])})`),
           ...k2.steps,
           st("bottom", "factorise", FAC, [pl(mulP([1, a], [1, c]))], `(${pl([1, a])})(${pl([1, c])})`),
-          st("cancel", "divide", RATX, [pl([1, a])], `(${pl([1, b])})/(${pl([1, c])})`),
+          st("cancel", "cancel-factors", RATX, [pl([1, a])], `(${pl([1, b])})/(${pl([1, c])})`),
         ],
         answer: tup(b, c),
       };
@@ -1214,7 +1214,7 @@ export const B12: Def[] = [
       const w: Record<string, string[]> = { "top": ["Factorising writes an expression as a product of simpler brackets, so shared parts can be seen."], "bottom": ["Factorising writes an expression as a product of simpler brackets, so shared parts can be seen."], "cancel": ["A factor on both top and bottom divides out, just as with numbers in a fraction."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "cancel" ? `Cancel the common factor ${s.inputs[0]}: ${s.value}` : `${s.inputs[0]} = ${s.value}`),
+    explain: (s) => (s.id === "cancel" ? `Cancel the common factor ${s.inputs[0]}: ${s.value}` : `Factor the ${s.id === "top" ? "numerator" : "denominator"}: ${s.inputs[0]} = ${s.value}`),
     domain: [[-6, 6], [-6, 6], [-6, 6]],
     cap: 300,
     difficulty: ([a, b, c]) => (a > 0 && b > 0 && c > 0 ? 1 : a > 0 ? 2 : 3),
@@ -1562,14 +1562,22 @@ export const B12: Def[] = [
     parse: none,
     reject: (p) => (!inR(p, [[0, M3.length - 1], [-4, 4], [-4, 4], [-4, 4]]) || det3(M3[p[0]]) === 0 ? "One of the fixed coefficient patterns with a whole-number solution from −4 to 4." : null),
     prompt: ([k, x, y, z]) => `Solve the system: ${M3[k].map((r) => eq3(r, r[0] * x + r[1] * y + r[2] * z)).join("; ")}. Give the solution as (x, y, z).`,
-    solve: ([k, x, y, z]) => ({
-      steps: [
-        st("eliminate", "subtract", SYS3, [k], "two equations in y and z"),
-        st("pair", "solve", SYS, [y, z], tup(y, z)),
-        st("back", "substitute", LIN, [x], x),
-      ],
-      answer: tup(x, y, z),
-    }),
+    solve: ([k, x, y, z]) => {
+      const { r, rows } = threeVariableWork(M3[k].map((coefficients) => [coefficients, coefficients[0] * x + coefficients[1] * y + coefficients[2] * z]));
+      const solution = [0, 0, 0];
+      for (let i = 2; i >= 0; i--) {
+        const [a, b, c, rhs] = rows[i];
+        const coefficients = [a, b, c];
+        let rest = rhs;
+        for (let j = i + 1; j < 3; j++) if (coefficients[j] !== 0) {
+          const term = r.mul(`substitute-${i + 1}-term-${j + 1}`, coefficients[j], solution[j]);
+          rest = r.sub(`isolate-${i + 1}-term-${j + 1}`, rest, term);
+        }
+        solution[i] = r.div(`variable-${i + 1}`, rest, coefficients[i]);
+      }
+      const answer = tup(...solution);
+      return { steps: [...r.steps, st("back", "read", SYS3, solution, answer)], answer };
+    },
     // independent: substitute into all three equations
     validate: ([k, x, y, z], v) => {
       const t = nums(v);
@@ -1582,11 +1590,8 @@ export const B12: Def[] = [
       ].filter((b) => b.predict !== null),
     distractors: ([, x, y, z]) => [tup(x + 1, y, z), tup(x, y + 1, z - 1), tup(-x, y, z)],
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "eliminate": ["Removing the same letter from two pairs of equations leaves two equations in two unknowns, which we know how to solve."], "pair": ["Solving the smaller system gives two of the unknowns."], "back": ["Putting them into an original equation gives the third."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: (s) => (s.id === "eliminate" ? "Use one equation to remove x from the other two: this leaves two equations in y and z" : s.id === "pair" ? `Solve those two: (y, z) = ${s.value}` : `Substitute back into an original equation: x = ${N(Number(s.value))}`),
+    stepWhy: (s) => s.id === "back" ? ["Read the three values in the requested order, first x, then y, then z."] : whyThreeVariableStep(s),
+    explain: (s) => s.id === "back" ? `The solution in order (x, y, z) is ${s.value}` : explainThreeVariableStep(s),
     domain: [[0, 7], [-4, 4], [-4, 4], [-4, 4]],
     cap: 300,
     difficulty: ([k, x, y, z]) => (k === 6 || k === 0 ? 1 : [x, y, z].some((v) => v < 0) ? 3 : 2),
@@ -1617,10 +1622,10 @@ export const B12: Def[] = [
       steps: ((k) => (psqWork(k, [a, b, c]), [
         st("first", "evaluate", SQRT, [a * a], pl([a, 0, 0])),
         ...k.steps.filter((x) => x.id === "twice-first" || x.id === "x-coefficient"),
-        st("second", "divide", PSQ, [2 * a * b, 2 * a], pl([b, 0])),
+        st("second", "write-term", PSQ, [2 * a * b, 2 * a], pl([b, 0])),
         ...k.steps.filter((x) => x.id === "twice-x" || x.id === "number-term"),
-        st("third", "divide", PSQ, [2 * b * c, 2 * b], N(c)),
-        st("check", "multiply", IDN, [pl([a, b, c])], pl(mulP([a, b, c], [a, b, c]))),
+        st("third", "write-term", PSQ, [2 * b * c, 2 * b], N(c)),
+        st("check", "check-polynomial-square", IDN, [pl([a, b, c])], pl(mulP([a, b, c], [a, b, c]))),
       ]))(calc(PSQ)),
       answer: pl([a, b, c]),
     }),
@@ -1638,7 +1643,7 @@ export const B12: Def[] = [
       const w: Record<string, string[]> = { "first": ["The square root's first term squared must give the first term of the polynomial."], "second": ["Each new term of the root comes from dividing the next leftover term by twice the first term, as in long division for square roots."], "third": ["Each new term of the root comes from dividing the next leftover term by twice the first term, as in long division for square roots."], "check": ["Squaring the root back checks that it gives the polynomial."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "first" ? `√(${s.inputs[0]}x⁴) = ${s.value}` : s.id === "check" ? `Check: (${s.inputs[0]})² = ${s.value}` : `${N(Number(s.inputs[0]))} ÷ ${N(Number(s.inputs[1]))} gives the next term ${s.value}`),
+    explain: (s) => (s.id === "first" ? `Take the square root of the leading term: √(${s.inputs[0]}x⁴) = ${s.value}` : s.id === "check" ? `Check: (${s.inputs[0]})² = ${s.value}` : `${N(Number(s.inputs[0]))} ÷ ${N(Number(s.inputs[1]))} gives the next term ${s.value}`),
     domain: [[1, 4], [-6, 6], [-6, 6]],
     cap: 300,
     difficulty: ([a, b, c]) => (a === 1 && b > 0 && c > 0 ? 1 : a === 1 || (b > 0 && c > 0) ? 2 : 3),
@@ -2449,12 +2454,15 @@ export const B12: Def[] = [
     reject: (p) => (!inR(p, [[0, 1], [3, 15], [1, 14]]) || p[2] >= p[1] ? "A radius from 3 to 15 cm, with the other length shorter than it." : null),
     prompt: ([k, r, d]) => (k === 0 ? `A chord of a circle with radius ${r} cm is ${d} cm from the centre. Find the length of the chord in cm (exact, as a surd if needed).` : `A chord of length ${2 * d} cm is drawn in a circle with radius ${r} cm. How far is the chord from the centre, in cm (exact, as a surd if needed)?`),
     solve: ([k, r, d]) => {
-      const h2 = r * r - d * d;
-      // arith-ops@2: halving the chord, each square and the difference of the squares are their own steps
-      const sq = ((c: Calc) => (c.sub("difference", c.mul("radius-squared", r, r), c.mul("other-squared", d, d)), c.steps))(calc(CT));
-      return k === 0
-        ? { steps: [st("bisect", "recall", CT, [r, d], "the perpendicular from the centre bisects the chord"), ...sq, st("half", "evaluate", PYTH, [r * r, d * d], surd(h2)), st("double", "multiply", SURD, [surd(h2)], surd(4 * h2))], answer: surd(4 * h2) }
-        : { steps: [st("bisect", "recall", CT, [2 * d, d], "the perpendicular from the centre bisects the chord"), ...sq, st("distance", "evaluate", PYTH, [r * r, d * d], surd(h2))], answer: surd(h2) };
+      const w = calc(CT);
+      const other = k === 0 ? d : w.div("halve-chord", 2 * d, 2);
+      const h2 = w.sub("difference", w.mul("radius-squared", r, r), w.mul("other-squared", other, other));
+      const bisect = st("bisect", "recall", CT, [k === 0 ? r : 2 * d, d], "the perpendicular from the centre bisects the chord");
+      const unknown = st(k === 0 ? "half" : "distance", "evaluate", PYTH, [r * r, other * other], surd(h2));
+      if (k !== 0) return { steps: [bisect, ...w.steps, unknown], answer: unknown.value };
+      const scaled = w.mul("four-times-square", 4, h2);
+      const answer = surd(scaled);
+      return { steps: [bisect, ...w.steps.slice(0, -1), unknown, w.steps[w.steps.length - 1], st("double", "evaluate", SURD, [surd(h2)], answer)], answer };
     },
     // independent: Pythagoras backwards: (half chord)² + distance² must give radius²
     validate: ([k, r, d], v) => {
@@ -2481,7 +2489,7 @@ export const B12: Def[] = [
       const w: Record<string, string[]> = { "bisect": ["The line from the centre at right angles to a chord cuts it in half, making a right triangle with the radius as its longest side."], "half": ["By Pythagoras, half the chord is the square root of radius² minus distance²."], "double": ["That was only half the chord, so we double it."], "distance": ["By Pythagoras, the distance from the centre is the square root of radius² minus (half the chord)²."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "bisect" ? `Use: ${s.value}, making a right triangle with the radius as hypotenuse` : s.id === "double" ? `The chord is twice that: ${s.value} cm` : `√(${s.inputs[0]} − ${s.inputs[1]}) = ${s.value}`),
+    explain: (s) => (s.id === "bisect" ? `Use: ${s.value}, making a right triangle with the radius as hypotenuse` : s.id === "double" ? `The chord is twice that: ${s.value} cm` : `Take the square root to find ${s.id === "half" ? "half the chord" : "the distance"}: √(${s.inputs[0]} − ${s.inputs[1]}) = ${s.value} cm`),
     // right triangle: sides 0 and 2 are the legs, side 1 the hypotenuse (the radius)
     figure: ([k, r, d]) => ({ type: "triangle", sides: k === 0 ? [`${d} cm`, `${r} cm`, "half the chord"] : [`${d} cm`, `${r} cm`, "distance"], right: true }),
     domain: [[0, 1], [3, 15], [1, 14]],
@@ -2634,7 +2642,19 @@ export const B12: Def[] = [
     },
     solve: ([k, s]) => {
       const g = degGen(k, s);
-      return { steps: [st("read", k <= 1 ? "read" : "add", k <= 1 ? POLY : INTADD, [g.text], g.answer)], answer: g.answer };
+      if (k <= 1) return { steps: [st("read", "read", POLY, [g.text], g.answer)], answer: g.answer };
+      const w = calc(POLY);
+      const terms = g.text.split(/\s+[+−]\s+/);
+      const degrees = terms.map((term, i) => {
+        const powers = Array.from(term.matchAll(/[xyz](?:[⁰¹²³⁴])?/g), ([token], j) => {
+          const power = token.length === 1 ? 1 : "⁰¹²³⁴".indexOf(token[1]);
+          w.steps.push(st(`term-${i + 1}-read-${j + 1}`, "read-exponent", POLY, [term, token[0]], power));
+          return power;
+        });
+        return powers.reduce((sum, power, j) => j === 0 ? power : w.add(`term-${i + 1}-power-${j + 1}`, sum, power), 0);
+      });
+      const answer = Math.max(...degrees);
+      return { steps: [...w.steps, st("highest-degree", "compare", POLY, degrees, answer)], answer };
     },
     // independent: kinds 0, 1 recover the coefficients from values of the expression; kinds 2, 3 scale every variable by
     // t and find the degree of the result in t from finite differences
@@ -2662,10 +2682,10 @@ export const B12: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "read|read": ["The degree of a polynomial is the highest power of x in it."], "read|add": ["The degree of a term with several letters is the total of their powers."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+      const w: Record<string, string[]> = { "read|read": ["The degree of a polynomial is the highest power of x in it."], "highest-degree": ["The highest term degree is the degree of the whole polynomial."], "read-exponent": ["A letter with no written exponent is raised to the first power."], "*": ["Add the powers within this term, not across different terms."] };
+      return w[s.op] ?? w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => `In ${s.inputs[0]} the answer is ${N(Number(s.value))}`,
+    explain: (s) => s.op === "read-exponent" ? `Read the power of ${s.inputs[1]}: in ${s.inputs[0]}, it is ${s.value}` : s.op === "add" ? `Add the powers in this term: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "highest-degree" ? `The highest of the term degrees (${s.inputs.join(", ")}) is ${s.value}` : `In ${s.inputs[0]} the answer is ${N(Number(s.value))}`,
     domain: [[0, 3], [0, 59]],
     keep: (p) => firstOnly("alpdeg", [[0, 3], [0, 59]], (p) => B12.find((d) => d.id === "alpdeg")!.prompt(p))(p),
     // level@1 (grade7-teaching@1): a learner below Grade 7 is not asked this family's problems
@@ -2696,9 +2716,9 @@ export const B12: Def[] = [
     },
     solve: ([op, s]) => {
       const { P, Qp } = addGen(op, s);
-      const r = P.map((c, i) => c + (op ? -1 : 1) * Qp[i]);
+      const k = calc(POLY), answer = addWork(k, op, P, Qp);
       // arith-ops@2: each power's coefficients added (or taken away) is its own step
-      return { steps: [...(op ? [st("signs", "negate", INTADD, [pl(Qp)], pl(Qp.map((c) => -c)))] : []), ...((k) => (addWork(k, op, P, Qp), k.steps))(calc(POLY)), st("collect", "add", SIMP, [pl(P)], tup(...r))], answer: tup(...r) };
+      return { steps: [...(op ? [st("signs", "negate", INTADD, [pl(Qp)], pl(Qp.map((c) => -c)))] : []), ...k.steps, st("collect", "collect-coefficients", SIMP, [pl(P)], answer)], answer: answer };
     },
     // independent: the cubic with these coefficients must agree with p(x) ± q(x) at four points
     validate: ([op, s], v) => {
@@ -2826,7 +2846,12 @@ export const B12: Def[] = [
     reject: (p) => (!inR(p, [[2, 9], [1, 3], [1, 6], [-6, 6], [-6, 6], [0, 0]]) || p[3] === 0 || p[4] === 0 ? "A trinomial with every coefficient a multiple of k, divided by kxʲ." : null),
     prompt: ([k, j, a, b, c]) => `Divide ${pl([k * a, k * b, k * c, ...Array(j).fill(0)])} by ${k}${j === 1 ? "x" : `x${sup(j)}`}. Write the quotient as px² + qx + r and give (p, q, r).`,
     // arith-ops@2: each coefficient divided by k is its own step, after the plan (divide every term) and before reading off
-    solve: ([k, j, a, b, c]) => ({ steps: [st("each", "divide", POLY, [k, j], pl([a, b, c])), ...((o) => (o.div("x2-coefficient", k * a, k), o.div("x-coefficient", k * b, k), o.div("number-term", k * c, k), o.steps))(calc(POLY)), st("collect", "write", POLY, [a, b, c], tup(a, b, c))], answer: tup(a, b, c) }),
+    solve: ([k, j, a, b, c]) => {
+      const w = calc(POLY);
+      const coefficients = [w.div("x2-coefficient", k * a, k), w.div("x-coefficient", k * b, k), w.div("number-term", k * c, k)];
+      const answer = tup(...coefficients);
+      return { steps: [...w.steps, st("each", "divide-polynomial-by-monomial", POLY, [k, j], pl(coefficients)), st("collect", "write", POLY, coefficients, answer)], answer };
+    },
     // independent: the divisor times the answer must give the dividend back, at four points
     validate: ([k, j, a, b, c], v) => {
       const t = nums(v);
@@ -3098,9 +3123,9 @@ export const B12: Def[] = [
     solve: ([k, a, b, c]) =>
       k === 0
         // arith-ops@2: GCD × LCM coefficient by coefficient, and q(x)'s two numbers checked by their product and sum
-        ? { steps: [st("relation", "rewrite", GL, [], "q(x) = GCD × LCM ÷ p(x)"), ...((w) => (linTimesWork(w, a, mulP(mulP([1, a], [1, b]), [1, c])), w.steps))(calc(GL)), ...((w) => (pairWork(w, "1", a, c), w.steps))(calc(GL)), st("divide", "divide", POLY, [pl(mulP(mulP([1, a], [1, a]), mulP([1, b], [1, c])))], pl(mulP([1, a], [1, c])))], answer: pl(mulP([1, a], [1, c])) }
+        ? { steps: [st("relation", "rewrite", GL, [], "q(x) = GCD × LCM ÷ p(x)"), ...((w) => (linTimesWork(w, a, mulP(mulP([1, a], [1, b]), [1, c])), w.steps))(calc(GL)), ...((w) => (pairWork(w, "1", a, c), w.steps))(calc(GL)), st("divide", "polynomial-divide", POLY, [pl(mulP(mulP([1, a], [1, a]), mulP([1, b], [1, c])))], pl(mulP([1, a], [1, c])))], answer: pl(mulP([1, a], [1, c])) }
         // arith-ops@2: the product divided by x + a synthetically (r = −a), one product and one sum at a time
-        : { steps: [st("relation", "rewrite", GL, [], "LCM = product ÷ GCD"), ...((w) => (synthWork(w, mulP(mulP([1, a], [1, b]), mulP([1, a], [1, c])), -a), w.steps))(calc(GL)), st("divide", "divide", POLY, [pl([1, a])], pl(mulP(mulP([1, a], [1, b]), [1, c])))], answer: pl(mulP(mulP([1, a], [1, b]), [1, c])) },
+        : { steps: [st("relation", "rewrite", GL, [], "LCM = product ÷ GCD"), ...((w) => (synthWork(w, mulP(mulP([1, a], [1, b]), mulP([1, a], [1, c])), -a), w.steps))(calc(GL)), st("divide", "polynomial-divide", POLY, [pl([1, a])], pl(mulP(mulP([1, a], [1, b]), [1, c])))], answer: pl(mulP(mulP([1, a], [1, b]), [1, c])) },
     // independent: by zeros: kind 0, the answer must be a monic quadratic whose zeros with p's give exactly the given GCD
     // and LCM; kind 1, the answer must be the monic cubic through the different zeros of the product (found by search)
     validate: ([k, a, b, c], v) => {
@@ -3172,9 +3197,9 @@ export const B12: Def[] = [
     solve: ([k, a, b, c, d]) =>
       k <= 1
         // arith-ops@2: the two factorisations' numbers checked by their product and sum
-        ? { steps: [...((w) => (pairWork(w, "1", a, b), k === 0 ? pairWork(w, "2", b, d) : pairWork(w, "2", c, d), w.steps))(calc(RATX)), st("factorise", "factorise", FAC, [k], k === 0 ? `(${pl([1, a])})(${pl([1, b])}) and (${pl([1, b])})(${pl([1, d])})` : `(${pl([1, a])})(${pl([1, b])}) and (${pl([1, c])})(${pl([1, d])})`), st(k === 0 ? "cancel" : "invert", k === 0 ? "divide" : "multiply", RATX, [k], `(${pl([1, a])})/(${pl([1, d])})`)], answer: tup(a, d) }
+        ? { steps: [...((w) => (pairWork(w, "1", a, b), k === 0 ? pairWork(w, "2", b, d) : pairWork(w, "2", c, d), w.steps))(calc(RATX)), st("factorise", "factorise", FAC, [k], k === 0 ? `(${pl([1, a])})(${pl([1, b])}) and (${pl([1, b])})(${pl([1, d])})` : `(${pl([1, a])})(${pl([1, b])}) and (${pl([1, c])})(${pl([1, d])})`), st(k === 0 ? "cancel" : "invert", k === 0 ? "cancel-factors" : "multiply-reciprocal", RATX, [k], `(${pl([1, a])})/(${pl([1, d])})`)], answer: tup(a, d) }
         // arith-ops@2: each product and each sum or difference of the numerator is its own step
-        : { steps: [st("common", "multiply", RATX, [c, b, d, a], `${c}(${pl([1, b])}) ${k === 2 ? "+" : "−"} ${d}(${pl([1, a])})`), ...((w) => (ropWork(w, [k, a, b, c, d]), w.steps))(calc(RATX)), st("collect", "add", SIMP, [], pl([k === 2 ? c + d : c - d, k === 2 ? c * b + d * a : c * b - d * a]))], answer: tup(k === 2 ? c + d : c - d, k === 2 ? c * b + d * a : c * b - d * a) },
+        : { steps: [st("common", "common-denominator", RATX, [c, b, d, a], `${c}(${pl([1, b])}) ${k === 2 ? "+" : "−"} ${d}(${pl([1, a])})`), ...((w) => (ropWork(w, [k, a, b, c, d]), w.steps))(calc(RATX)), st("collect", "collect-coefficients", SIMP, [], pl([k === 2 ? c + d : c - d, k === 2 ? c * b + d * a : c * b - d * a]))], answer: tup(k === 2 ? c + d : c - d, k === 2 ? c * b + d * a : c * b - d * a) },
     // independent: the answer's fraction must equal the original expression at three points
     validate: ([k, a, b, c, d], v) => {
       const t = nums(v);
@@ -3737,10 +3762,9 @@ export const B12: Def[] = [
     prompt: ([f, n, a, b]) => `Find the sum of the first ${n} terms of the series ${f === 0 ? `1 × ${1 + a} + 2 × ${2 + a} + 3 × ${3 + a} + …` : f === 1 ? `${a + b}² + ${2 * a + b}² + ${3 * a + b}² + …` : `1² × ${1 + a} + 2² × ${2 + a} + 3² × ${3 + a} + …`}.`,
     solve: ([f, n, a, b]) => {
       const [S1, S2, S3] = powSums(n);
-      const v = f === 0 ? S2 + a * S1 : f === 1 ? a * a * S2 + 2 * a * b * S1 + b * b * n : S3 + a * S2;
       // arith-ops@2: the standard sums, then the parts of the general term, one operation at a time
       const w = calc(PS);
-      sumpWork(w, [f, n, a, b]);
+      const v = sumpWork(w, [f, n, a, b]);
       const late = new Set(["a-part", "square-part", "middle-part", "partial", "number-part", "total"]);
       // exposed@4: (ak + b)² = a²k² + 2abk + b²: each number of the general term is worked before it is written
       const t = calc(PS);
@@ -3751,7 +3775,7 @@ export const B12: Def[] = [
         if (a !== 1) t.mul("a-squared", a, a);
         if (b !== 0) { t.mul("b-squared", b, b); t.mul("two-ab", t.mul("two-a", 2, a), b); }
       }
-      return { steps: [...t.steps, st("general", "write", PS, [f, a, b], f === 0 ? `k² + ${a === 1 ? "" : a}k` : f === 1 ? pl([a * a, 2 * a * b, b * b], "k") : `k³ + ${a === 1 ? "" : a}k²`), ...w.steps.filter((x) => !late.has(x.id)), st("formulas", "evaluate", PS, [n], `${S1}, ${S2}, ${S3}`), ...w.steps.filter((x) => late.has(x.id)), st("combine", "add", PS, [], v)], answer: v };
+      return { steps: [...t.steps, st("general", "write", PS, [f, a, b], f === 0 ? `k² + ${a === 1 ? "" : a}k` : f === 1 ? pl([a * a, 2 * a * b, b * b], "k") : `k³ + ${a === 1 ? "" : a}k²`), ...w.steps.filter((x) => !late.has(x.id)), st("formulas", "evaluate", PS, [n], `${S1}, ${S2}, ${S3}`), ...w.steps.filter((x) => late.has(x.id)), st("combine", "read", PS, [], v)], answer: v };
     },
     // independent: add the n terms one by one
     validate: ([f, n, a, b], v) => {
@@ -4020,7 +4044,14 @@ export const B12: Def[] = [
     reject: (p) => (!inR(p, [[0, 7], [-3, 3], [-3, 3], [-3, 3], [0, 2], [0, 2]]) || (p[4] === 0 && p[5] !== 0) ? "One of the fixed coefficient patterns, a solution from −3 to 3, and a third equation of one of three kinds." : null),
     prompt: (p) => `How many solutions does this system of equations have? ${sys3Eqs(p).map(([r, c]) => eq3(r, c)).join("; ")}.`,
     choices: () => ["Exactly one solution", "No solution", "Infinitely many solutions"],
-    solve: (p) => ({ steps: [st("eliminate", "subtract", SYS3, [p[4]], ["the elimination ends with one value for each variable", "the elimination ends with 0 = a non-zero number", "the elimination ends with 0 = 0"][p[4]]), st("decide", "decide", SYS3, [], p[4])], answer: p[4] }),
+    solve: (p) => {
+      const { r, rows, pivots } = threeVariableWork(sys3Eqs(p));
+      const contradiction = rows.find((row) => row.slice(0, 3).every((v) => v === 0) && row[3] !== 0);
+      const answer = contradiction ? 1 : pivots.length === 3 ? 0 : 2;
+      const reason = contradiction ? `The reduced equation 0 = ${N(contradiction[3])} is impossible` :
+        answer === 0 ? "Each variable has a non-zero leading coefficient" : "A zero row leaves one variable free";
+      return { steps: [...r.steps, st("eliminate", "interpret-system", SYS3, rows.map((row) => eq3(row, row[3])), reason), st("decide", "decide", SYS3, [], answer)], answer };
+    },
     // independent: the determinant of the coefficients decides whether there is exactly one solution; if it is 0, a
     // solution of the first two equations is found and tested in the third
     validate: (p, v) => {
@@ -4049,9 +4080,9 @@ export const B12: Def[] = [
     variants: () => [],
     stepWhy: (s) => {
       const w: Record<string, string[]> = { "eliminate": ["Removing letters one at a time shows whether the equations can all be true together."], "decide": ["A line like 0 = a non-zero number can never be true, so there is no solution; 0 = 0 means many solutions."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+      return w[s.id] ?? whyThreeVariableStep(s);
     },
-    explain: (s) => (s.id === "eliminate" ? `Eliminate one variable at a time: ${s.value}` : ["So there is exactly one solution", "So there is no solution", "So there are infinitely many solutions"][Number(s.value)]),
+    explain: (s) => (s.id === "eliminate" ? `Eliminate one variable at a time: ${s.value}` : s.id !== "decide" ? explainThreeVariableStep(s) : ["So there is exactly one solution", "So there is no solution", "So there are infinitely many solutions"][Number(s.value)]),
     domain: [[0, 7], [-3, 3], [-3, 3], [-3, 3], [0, 2], [0, 2]],
     keep: (p) => !(p[4] === 0 && p[5] !== 0) && (p[4] !== 0 || hsh(p.join(",")) % 3 === 0) && firstOnly("al3cons", [[0, 7], [-3, 3], [-3, 3], [-3, 3], [0, 2], [0, 2]], (q) => sys3Eqs(q).map(([r, c]) => eq3(r, c)).join(";"))(p),
     cap: 300,
@@ -4605,6 +4636,45 @@ function sys3Eqs([k, x, y, z, kind, m]: number[]): [number[], number][] {
   return [[rows[0], c(rows[0])], [rows[1], c(rows[1])], [r3, c(r3) + (kind === 1 ? m + 1 : 0)]];
 }
 
+/** al3sys and al3cons: eliminate one column at a time, recording the arithmetic on the printed equations. */
+function threeVariableWork(equations: [number[], number][]) {
+  const r = calc(SYS3);
+  const rows = equations.map(([coefficients, rhs]) => [...coefficients, rhs]);
+  const pivots: number[] = [];
+  for (let col = 0; col < 3; col++) {
+    const lead = pivots.length;
+    const pivot = rows.findIndex((row, i) => i >= lead && row[col] !== 0);
+    if (pivot === -1) continue;
+    if (pivot !== lead) {
+      r.steps.push(st(`swap-${lead + 1}`, "swap-equations", SYS3, [lead + 1, pivot + 1], "Swap the equations to use a non-zero coefficient"));
+      [rows[lead], rows[pivot]] = [rows[pivot], rows[lead]];
+    }
+    pivots.push(col);
+    for (let i = lead + 1; i < 3; i++) {
+      const a = rows[lead][col], b = rows[i][col];
+      if (b === 0) continue;
+      const label = `eliminate-${col + 1}-row-${i + 1}`;
+      r.steps.push(st(label, "row-elimination", SYS3, [lead + 1, i + 1, a, b], `Multiply equation ${i + 1} by ${a} and subtract ${b} times equation ${lead + 1}`));
+      rows[i] = rows[i].map((value, j) => j < col ? value : r.sub(`${label}-difference-${j + 1}`,
+        a === 1 ? value : r.mul(`${label}-scale-target-${j + 1}`, a, value),
+        b === 1 ? rows[lead][j] : r.mul(`${label}-scale-pivot-${j + 1}`, b, rows[lead][j])));
+    }
+  }
+  return { r, rows, pivots };
+}
+function explainThreeVariableStep(s: Step): string {
+  if (opSym[s.op]) {
+    const label = s.op === "multiply" ? "Multiply to scale a coefficient or substitute a known value" : s.op === "subtract" ? "Subtract to remove a term" : "Divide by the remaining coefficient";
+    return `${label}: ${Q(Number(s.inputs[0]))} ${opSym[s.op]} ${pq(Number(s.inputs[1]))} = ${Q(Number(s.value))}`;
+  }
+  return String(s.value);
+}
+const whyThreeVariableStep = (s: Step): string[] =>
+  s.op === "multiply" ? ["Scale the equation or substitute the known value, keeping the sign."] :
+  s.op === "subtract" ? ["Subtracting the scaled terms cancels the selected variable or leaves the term still to solve."] :
+  s.op === "divide" ? ["Once only one variable remains, divide both sides by its non-zero coefficient."] :
+  ["Swap equations when needed to use a non-zero coefficient, then combine them without changing their solutions."];
+
 // arith-ops@1: the families whose solutions show every signed operation explain those steps in one line each
 const OPS: Record<string, Record<string, [string, string]>> = {
   alsys: SYS_OPS, altria: SHOE_OPS, aldisk: DISK_OPS, alsym: SYM_OPS, alcoll: COLL_OPS, alrem: REM_OPS, alfack: FACK_OPS, almid: MID_OPS,
@@ -4617,6 +4687,8 @@ const OPS: Record<string, Record<string, [string, string]>> = {
     "up-squared": ["Up squared", "Square the up side the same way; a square is never negative."],
   },
   alchord: {
+    "halve-chord": ["Half the chord", "The perpendicular from the centre divides the chord into equal halves, so divide its length by two."],
+    "four-times-square": ["Move the factor inside the square root", "Doubling a square root multiplies the number under it by four, because two squared is four."],
     "radius-squared": ["The radius squared", "The radius is the longest side of the right triangle; square it by multiplying it by itself."],
     "other-squared": ["The other side squared", "Square the known shorter side the same way."],
     "difference": ["Take the squares away", "The radius is the hypotenuse, so the unknown side squared is radius² minus the other side squared."],

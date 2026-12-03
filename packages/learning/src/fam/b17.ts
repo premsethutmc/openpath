@@ -571,11 +571,16 @@ export const B17: Def[] = [
     prompt: (p) => `A = ${mat(symA(p))}. Write A = P + Q, where P is symmetric and Q is skew-symmetric. Find ${p[6] ? "Q" : "P"}, written as [[a, b, c], [d, e, f], [g, h, k]].`,
     word: (p) => `A survey records, for three bus stands A, B and C, the change in the number of buses between each pair of stands in a week (row = from, column = to; a negative number is a fall): the table is the matrix ${mat(symA(p))}. A planner splits the table as A = P + Q, where P (symmetric) shows the two-way part and Q (skew-symmetric) the one-way imbalance. Find ${p[6] ? "Q" : "P"}, written as [[a, b, c], [d, e, f], [g, h, k]].`,
     solve: (p) => {
-      const A = symA(p);
-      const At = A[0].map((_, j) => A.map((r) => r[j]));
-      const S = A.map((r, i) => r.map((x, j) => (p[6] ? x - At[i][j] : x + At[i][j])));
-      const R = S.map((r) => r.map((x) => x / 2));
-      return { steps: [step("transpose", "transpose", MAT, ["A"], mat(At)), step("combine", p[6] ? "subtract" : "add", TS, [p[6] ? "A − A′" : "A + A′"], mat(S)), step("halve", "divide", TS, [2], mat(R))], answer: mat(R) };
+      const A = symA(p), At = A[0].map((_, j) => A.map(r => r[j])), minus = p[6] !== 0;
+      const steps = [step("transpose", "transpose", MAT, [mat(A)], mat(At))];
+      const R = A.map((row, i) => row.map((x, j) => {
+        const y = At[i][j], sum = minus ? x - y : x + y, id = "r" + (i + 1) + "c" + (j + 1);
+        steps.push(step(id + "-move", minus ? "subtract" : "add", TS, [x, y], sum));
+        steps.push(step(id + "-divide", "divide", TS, [sum, 2], sum / 2));
+        return sum / 2;
+      }));
+      steps.push(step("halve", "assemble-matrix", TS, ["halved entries"], mat(R)));
+      return { steps, answer: mat(R) };
     },
     // independent: the answer has the required symmetry, and what is left over (A − answer) has the other one
     validate: (p, v) => {
@@ -605,14 +610,9 @@ export const B17: Def[] = [
       return [mat(A), mat(A.map((r, i) => r.map((x, j) => (i === j ? (p[6] ? x : 0) : x))))];
     },
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "transpose": ["Any square matrix is (A + A′)/2 plus (A − A′)/2. The first part is symmetric and the second skew-symmetric, so we need A′."],
-        "combine|add": ["A + A′ is unchanged when transposed, so it is symmetric."],
-        "combine|subtract": ["A − A′ changes sign when transposed, so it is skew-symmetric."],
-        "halve": ["Halving makes the two parts add back to A exactly."],
-      }),
-    explain: (s) => (s.id === "transpose" ? `Swap rows and columns: A′ = ${s.value}` : s.id === "combine" ? `${s.inputs[0]} = ${s.value}` : `Halve every entry: ${s.value}`),
+    stepWhy: (s) => s.id === "transpose" ? ["Exchange rows and columns so every entry can be paired with its reflected position."] :
+      ["The symmetric part is half of A plus its transpose; the skew-symmetric part is half of A minus its transpose. Keep each result in its own position."],
+    explain: (s) => s.id === "transpose" ? "Swap rows and columns: A′ = " + s.value : "Collect the halved entries: " + s.value,
     domain: [[-4, 5], [-4, 5], [-4, 5], [-4, 5], [-4, 5], [-4, 5], [0, 1]],
     keep: ([u, v, w, x, y, z]) => [u !== v, w !== x, y !== z].filter(Boolean).length >= 2,
     cap: 400,
@@ -638,7 +638,7 @@ export const B17: Def[] = [
       const At = [[a, c], [b, d]];
       const Bt = [[e, g], [f, h]];
       const R = [0, 1].map((i) => [0, 1].map((j) => Bt[i][0] * At[0][j] + Bt[i][1] * At[1][j]));
-      return { steps: [step("transposes", "transpose", MAT, [mat(At), mat(Bt)], mat(Bt)), ...matrixProductSteps(Bt, At, TS), step("product", "multiply", TS, ["B′A′"], mat(R))], answer: mat(R) };
+      return { steps: [step("transposes", "transpose", MAT, [mat(At), mat(Bt)], mat(Bt)), ...matrixProductSteps(Bt, At, TS), step("product", "assemble-matrix", TS, ["B′A′"], mat(R))], answer: mat(R) };
     },
     // independent: multiply A by B entry by entry, then swap rows and columns
     validate: ([a, b, c, d, e, f, g, h], v) => {
