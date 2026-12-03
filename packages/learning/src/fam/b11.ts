@@ -1692,7 +1692,7 @@ export const B11: Def[] = [
     solve: ([d,k,r,b])=>{
       const w=stepModel(VAR);
       const nx=readEarly(w,"times",k*d), last=readEarly(w,"offset",r*d);
-      w.named("plus","write symbolic expression",[nx,last],`${nx.value}n plus ${last.value}`);
+      w.named("plus","write symbolic expression",[nx,last],`${k*d}n plus ${r*d}`);
       const start=w.divide("divide-leading",nx,d);
       const share=op2("share","divide",VAR,r*d,d,r);w.steps.push(share);
       const offset={id:share.id,value:Number(share.value)};
