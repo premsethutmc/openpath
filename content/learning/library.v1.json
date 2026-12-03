@@ -106,8 +106,9 @@
      ],
      "math": [
       "Find the value of 2⁰ + 4⁰.",
-      "2⁰ = 1",
-      "So 2⁰ + 4⁰ = 2"
+      "The working gives 1.",
+      "The working gives 1.",
+      "Work out 1 + 1 = 2."
      ],
      "role": "worked-example",
      "instance": "gen:avzero:2,2,4,2"
@@ -281,8 +282,11 @@
      ],
      "math": [
       "Multiply 4x by 6x²y. The area model in the picture may help.",
-      "Multiply the numbers: 4 × 6 = 24",
-      "Multiply the powers of x by adding: x × x² = x³; y stays: 24x³y"
+      "Work out the corresponding coefficient or exponent: 4 × 6 = 24",
+      "Read the exponent of x in the first monomial: 1.",
+      "Read the exponent of x in the second monomial: 2.",
+      "Work out the corresponding coefficient or exponent: 1 + 2 = 3",
+      "Combine the coefficients with their corresponding powers: 24x³y"
      ],
      "widget": {
       "type": "table",
@@ -329,8 +333,8 @@
        ],
        "math": [
         "Expand the bracket: 7(x + 8) = 7x + □. What number goes in the box?",
-        "7 × x = 7x",
-        "7 × 8 = 56"
+        "Distribute the outside number to x to make 7x.",
+        "Multiply the outside number by the constant: 7 × 8 = 56."
        ],
        "role": "worked-example",
        "instance": "gen:dist:7,8"
@@ -354,8 +358,8 @@
        ],
        "math": [
         "Expand the bracket: 10(x + 10) = 10x + □. What number goes in the box?",
-        "10 × x = 10x",
-        "10 × 10 = 100"
+        "Distribute the outside number to x to make 10x.",
+        "Multiply the outside number by the constant: 10 × 10 = 100."
        ],
        "role": "worked-example",
        "instance": "gen:dist:10,10"
@@ -456,10 +460,11 @@
      ],
      "math": [
       "Use the identity",
-      "a² = (5x)² = 25x²",
-      "2ab = 2 × 5x × 2 = 20x",
-      "b² = 2² = 4",
-      "The box is the number in front of x, so it holds 20"
+      "Work out 5 × 5 = 25.",
+      "Work out 2 × 2 = 4.",
+      "Work out 5 × 2 = 10.",
+      "Work out 2 × 10 = 20.",
+      "The coefficient of x is 20."
      ],
      "role": "worked-example",
      "instance": "gen:ahid:0,5,2,1"
@@ -514,9 +519,9 @@
        ],
        "math": [
         "Expand (x + 2)(x + 6) = x² + □x + 12. What number goes in the box (it may be negative)?",
-        "x × 6 = 6x",
-        "2 × x = 2x",
-        "2x + 6x = 8x"
+        "Distribute to get the corresponding term with coefficient 6.",
+        "Distribute to get the corresponding term with coefficient 2.",
+        "Add the two coefficients to get 8 for the x term."
        ],
        "role": "worked-example",
        "instance": "gen:expand:2,6"
@@ -538,9 +543,9 @@
        ],
        "math": [
         "Expand (x + 2)(x + 3) = x² + □x + 6. What number goes in the box (it may be negative)?",
-        "x × 3 = 3x",
-        "2 × x = 2x",
-        "2x + 3x = 5x"
+        "Distribute to get the corresponding term with coefficient 3.",
+        "Distribute to get the corresponding term with coefficient 2.",
+        "Add the two coefficients to get 5 for the x term."
        ],
        "role": "worked-example",
        "instance": "gen:expand:2,3"
@@ -817,8 +822,11 @@
      ],
      "math": [
       "Differentiate f(x) = 2x⁴ + 4x² − 7x + 27 with respect to x.",
-      "Differentiate term by term: d/dx(2x⁴) = 8x³, d/dx(4x²) = 8x, d/dx(−7x) = −7, and a constant gives 0",
-      "f′(x) = 8x³ + 8x − 7"
+      "Bring the exponent down as a multiplier and decrease the exponent by one.",
+      "Apply the power rule to this term: 4 × 2 = 8",
+      "Apply the power rule to this term: 4 − 1 = 3",
+      "Apply the power rule to this term: 2 × 4 = 8",
+      "The derivative is 8x³ + 8x − 7. The linear term differentiates to its coefficient, and the constant to zero."
      ]
     },
     {
@@ -2141,8 +2149,13 @@
      ],
      "math": [
       "In a number pyramid each block is the sum of the two blocks just below it. The bottom row is x, 4, 9, 10. Write a simplified expression for the block at the top.",
-      "Second row: (x + 4), (4 + 9), (9 + 10)",
-      "Keep adding pairs to the top and collect like terms: x + 49"
+      "Every block is the sum of the two blocks directly below it.",
+      "Work out 4 + 9 = 13.",
+      "Work out 9 + 10 = 19.",
+      "Work out 4 + 13 = 17.",
+      "Work out 13 + 19 = 32.",
+      "Work out 17 + 32 = 49.",
+      "Write the top block as x + 49."
      ],
      "role": "worked-example",
      "instance": "gen:ahpyr:0,4,9,10"
@@ -2725,7 +2738,8 @@
      ],
      "math": [
       "Convert −7π/10 radians into degrees.",
-      "Replace π by 180°: −7π/10 = −126°"
+      "Work out 180 × −7 = −1260.",
+      "Work out −1260 ÷ 10 = −126."
      ]
     },
     {
@@ -2786,7 +2800,10 @@
        ],
        "math": [
         "Convert −695° into radians. Write the answer in terms of π (you may type pi).",
-        "−695° × π/180 = −139π/36"
+        "The working gives 5.",
+        "Work out −695 ÷ 5 = −139.",
+        "Work out 180 ÷ 5 = 36.",
+        "The exact result is −139π/36."
        ],
        "role": "worked-example",
        "instance": "gen:atrad:-139"
@@ -4726,8 +4743,12 @@
      ],
      "math": [
       "Evaluate lim (t → 1) of 3(t⁴ − 1)/(t − 1).",
-      "lim (tⁿ − aⁿ)/(t − a) = naⁿ⁻¹ = 4 × 1³ = 4",
-      "Multiply by 3: 12"
+      "The standard limit is n multiplied by a to the power n minus one.",
+      "Calculate the power-rule factor: 4 − 1 = 3",
+      "Calculate the power-rule factor: 1 × 1 = 1",
+      "Calculate the power-rule factor: 1 × 1 = 1",
+      "Calculate the power-rule factor: 4 × 1 = 4",
+      "Calculate the power-rule factor: 3 × 4 = 12"
      ]
     },
     {
@@ -4750,8 +4771,8 @@
      ],
      "math": [
       "Evaluate lim (x → ∞) of (2x² + 5x + 4)/(7x² + 5).",
-      "Divide top and bottom by x²: every term with 1/x or 1/x² tends to 0",
-      "What is left is 2/7 = 2/7"
+      "Divide the algebraic numerator and denominator by the highest power. The lower-order terms tend to zero.",
+      "Evaluate the remaining constants: 2 ÷ 7 = 2/7"
      ]
     }
    ],
@@ -5158,20 +5179,21 @@
      ],
      "math": [
       "The frequency table shows the number of goals per match for a group. Find the mean number of goals per match.",
-      "Each value with its frequency: 0: 6, 1: 1, 2: 9, 3: 6, 4: 8",
-      "Value × frequency: 0 × 6 = 0",
-      "Value × frequency: 1 × 1 = 1",
-      "Value × frequency: 2 × 9 = 18",
-      "Value × frequency: 3 × 6 = 18",
-      "Value × frequency: 4 × 8 = 32",
-      "Multiply each value by its frequency: 0 × 6, 1 × 1, 2 × 9, 3 × 6, 4 × 8 = 0, 1, 18, 18, 32",
-      "Total of all values: 69",
-      "Counting the values: 6 + 1 = 7",
-      "Counting the values: 7 + 9 = 16",
-      "Counting the values: 16 + 6 = 22",
-      "Counting the values: 22 + 8 = 30",
-      "Number of values: 6 + 1 + 9 + 6 + 8 = 30",
-      "Mean = 69 ÷ 30 = 2.3"
+      "Read the value and frequency pairs: 0: 6, 1: 1, 2: 9, 3: 6, 4: 8.",
+      "Work out 0 × 6 = 0.",
+      "Work out 1 × 1 = 1.",
+      "Work out 2 × 9 = 18.",
+      "Work out 3 × 6 = 18.",
+      "Work out 4 × 8 = 32.",
+      "Work out 0 + 1 = 1.",
+      "Work out 1 + 18 = 19.",
+      "Work out 19 + 18 = 37.",
+      "Work out 37 + 32 = 69.",
+      "Work out 6 + 1 = 7.",
+      "Work out 7 + 9 = 16.",
+      "Work out 16 + 6 = 22.",
+      "Work out 22 + 8 = 30.",
+      "Work out 69 ÷ 30 = 2.3."
      ],
      "role": "worked-example",
      "instance": "gen:akfmean:1257"
@@ -8794,8 +8816,9 @@
      ],
      "math": [
       "₹18.50 + ₹12.10 = ? Write the answer in rupees, like 4.50.",
-      "Paise: 50 + 10 = 60",
-      "Rupees: 18 + 12 = ₹30"
+      "Work out 50 + 10 = 60.",
+      "Work out 18 + 12 = 30.",
+      "Put the rupees and paise together: 30.60."
      ],
      "widget": {
       "type": "table",
@@ -9810,8 +9833,8 @@
      },
      "math": [
       "What number goes in the box? □ + 9 = 25",
-      "Undo the adding: take away",
-      "25 − 9 = 16"
+      "Take away to undo addition.",
+      "Work out 25 − 9 = 16."
      ],
      "role": "concept",
      "instance": "gen:acmissing:0,16,9"
@@ -11421,8 +11444,8 @@
      ],
      "math": [
       "What is the period of y = 3 sin(5x + 1)?",
-      "sin x repeats every 2π",
-      "Multiplying x by 5 divides the period by 5: 2π/5"
+      "The unscaled period is 2π.",
+      "After scaling the angle, the period is 2π/5."
      ]
     },
     {
@@ -12235,11 +12258,27 @@
      ],
      "math": [
       "The grid in the picture is the lattice for 27 × 21: 27 along the top, 21 down the right side, and each box holds the product of its digits written tens/ones. (The diagonals are not drawn: each runs from the top right to the bottom left, through the ones half of one box and the tens half of the next box below or to the left.) Add along the diagonals from the bottom right, carrying when a diagonal adds up to 10 or more. What is 27 × 21?",
-      "Diagonal 1 from the right adds up to 7",
-      "Diagonal 2 from the right adds up to 6",
-      "Diagonal 3 from the right adds up to 5",
-      "Diagonal 4 from the right adds up to 0",
-      "Diagonal totals 0, 5, 6, 7 (from the left), carried into place: 567"
+      "The working gives 7.",
+      "The working gives 2.",
+      "The working gives 1.",
+      "The working gives 2.",
+      "Work out 7 × 1 = 7.",
+      "Read the ones half of the cell: 7.",
+      "Read the tens half of the cell: 0.",
+      "Work out 7 × 2 = 14.",
+      "Read the ones half of the cell: 4.",
+      "Read the tens half of the cell: 1.",
+      "Work out 2 × 1 = 2.",
+      "Read the ones half of the cell: 2.",
+      "Read the tens half of the cell: 0.",
+      "Work out 2 × 2 = 4.",
+      "Read the ones half of the cell: 4.",
+      "Read the tens half of the cell: 0.",
+      "Work out 0 + 4 = 4.",
+      "Work out 4 + 2 = 6.",
+      "Work out 1 + 0 = 1.",
+      "Work out 1 + 4 = 5.",
+      "Read the retained digits by place value to get 567."
      ],
      "widget": {
       "type": "table",
@@ -14074,9 +14113,20 @@
      ],
      "math": [
       "The table in the picture shows four pairs of values of two quantities x and y. Do x and y vary directly?",
-      "y ÷ x for each pair: 15/6, 18/9, 21/12, 24/15 — not all equal",
-      "No, x and y do not vary directly",
-      "So the answer is option A: No, x and y do not vary directly, because y ÷ x is not the same for every pair"
+      "The working gives 6.",
+      "The working gives 15.",
+      "Work out 15 ÷ 6 = 2.5.",
+      "The working gives 9.",
+      "The working gives 18.",
+      "Work out 18 ÷ 9 = 2.",
+      "The working gives 12.",
+      "The working gives 21.",
+      "Work out 21 ÷ 12 = 1.75.",
+      "The working gives 15.",
+      "The working gives 24.",
+      "Work out 24 ÷ 15 = 1.6.",
+      "Compare all the ratios: No, x and y do not vary directly.",
+      "Choose the statement that matches the ratios: No, x and y do not vary directly."
      ],
      "role": "worked-example",
      "instance": "gen:avdirv:6,3,9,1"
@@ -14493,11 +14543,10 @@
      "math": [
       "Which term of the AP −7, −3, 1, … is 13?",
       "The common difference d: second term − first term: −3 − (−7) = 4",
-      "Put aₙ = a + (n − 1)d = 13: (n − 1) × 4 = 20",
+      "The distance from the first to the target term is the common difference times the number of steps.",
       "How far from the first term: (n − 1)d: 13 − (−7) = 20",
       "The number of steps n − 1: 20 ÷ 4 = 5",
-      "The term number n: 5 + 1 = 6",
-      "n − 1 = 5, so n = 6"
+      "The term number n: 5 + 1 = 6"
      ]
     },
     {
@@ -14527,16 +14576,14 @@
      ],
      "math": [
       "For which value of k are 3k − 6, 2k + 4 and 4k + 11 (in this order) consecutive terms of an AP?",
-      "Three numbers a, b, c are in AP when b − a = c − b, that is 2b = a + c: 2(2k + 4) = (3k − 6) + (4k + 11)",
+      "For three consecutive terms, double the middle term and equate it to the sum of the ends.",
       "2b: the k part of the middle term, doubled: 2 × 2 = 4",
       "2b: the number part of the middle term, doubled: 2 × 4 = 8",
       "a + c: the k parts of the ends: 3 + 4 = 7",
       "a + c: the number parts of the ends: −6 + 11 = 5",
       "Numbers on one side: 5 − 8 = −3",
       "The number of k's on the other side: 4 − 7 = −3",
-      "Divide to find k: −3 ÷ (−3) = 1",
-      "4k + 8 = 7k + 5, so −3k = −3",
-      "k = 1"
+      "Divide to find k: −3 ÷ (−3) = 1"
      ]
     },
     {
@@ -14796,8 +14843,14 @@
      ],
      "math": [
       "Find the centroid of the triangle with vertices A(−3, 2), B(3, −6) and C(−6, −8). Give it as (x, y).",
-      "Add the coordinates: (−6, −12)",
-      "Divide by 3: G = (−2, −4)"
+      "There are three corners in the triangle.",
+      "Use the centroid coordinate equation: −3 + 3 = 0",
+      "Use the centroid coordinate equation: 0 + (−6) = −6",
+      "Use the centroid coordinate equation: −6 ÷ 3 = −2",
+      "Use the centroid coordinate equation: 2 + (−6) = −4",
+      "Use the centroid coordinate equation: −4 + (−8) = −12",
+      "Use the centroid coordinate equation: −12 ÷ 3 = −4",
+      "Write the requested point: (−2, −4)"
      ]
     }
    ],
@@ -15157,8 +15210,14 @@
      ],
      "math": [
       "A = [[1, −3], [3, −1]] and B = [[4, −2], [3, 2]]. Find |AB|.",
-      "|A| = 8 and |B| = 14",
-      "|AB| = |A| × |B| = 112"
+      "Calculate each determinant separately, then multiply them.",
+      "Work out a minor, cofactor or determinant term: 1 × (−1) = −1",
+      "Work out a minor, cofactor or determinant term: −3 × 3 = −9",
+      "Work out a minor, cofactor or determinant term: −1 − (−9) = 8",
+      "Work out a minor, cofactor or determinant term: 4 × 2 = 8",
+      "Work out a minor, cofactor or determinant term: −2 × 3 = −6",
+      "Work out a minor, cofactor or determinant term: 8 − (−6) = 14",
+      "Work out a minor, cofactor or determinant term: 8 × 14 = 112"
      ]
     },
     {
@@ -15195,9 +15254,53 @@
      ],
      "math": [
       "A = [[2, −1, −1], [0, 0, 1], [3, −2, −1]]. Find A⁻¹, written as [[a, b, c], [d, e, f], [g, h, i]] (fractions are fine as entries).",
-      "|A| = 1 (not 0, so A has an inverse)",
-      "adj A (the transpose of the cofactor matrix) = [[2, 1, −1], [3, 1, −2], [0, 1, 0]]",
-      "A⁻¹ = adj A ÷ |A| = [[2, 1, −1], [3, 1, −2], [0, 1, 0]]"
+      "Calculate the corresponding matrix entry: 0 × (−1) = 0",
+      "Calculate the corresponding matrix entry: 1 × (−2) = −2",
+      "Calculate the corresponding matrix entry: 0 − (−2) = 2",
+      "Calculate the corresponding matrix entry: 0 × (−1) = 0",
+      "Calculate the corresponding matrix entry: 1 × 3 = 3",
+      "Calculate the corresponding matrix entry: 0 − 3 = −3",
+      "Calculate the corresponding matrix entry: 0 − (−3) = 3",
+      "Calculate the corresponding matrix entry: 0 × (−2) = 0",
+      "Calculate the corresponding matrix entry: 0 × 3 = 0",
+      "Calculate the corresponding matrix entry: 0 − 0 = 0",
+      "Calculate the corresponding matrix entry: −1 × (−1) = 1",
+      "Calculate the corresponding matrix entry: −1 × (−2) = 2",
+      "Calculate the corresponding matrix entry: 1 − 2 = −1",
+      "Calculate the corresponding matrix entry: 0 − (−1) = 1",
+      "Calculate the corresponding matrix entry: 2 × (−1) = −2",
+      "Calculate the corresponding matrix entry: −1 × 3 = −3",
+      "Calculate the corresponding matrix entry: −2 − (−3) = 1",
+      "Calculate the corresponding matrix entry: 2 × (−2) = −4",
+      "Calculate the corresponding matrix entry: −1 × 3 = −3",
+      "Calculate the corresponding matrix entry: −4 − (−3) = −1",
+      "Calculate the corresponding matrix entry: 0 − (−1) = 1",
+      "Calculate the corresponding matrix entry: −1 × 1 = −1",
+      "Calculate the corresponding matrix entry: −1 × 0 = 0",
+      "Calculate the corresponding matrix entry: −1 − 0 = −1",
+      "Calculate the corresponding matrix entry: 2 × 1 = 2",
+      "Calculate the corresponding matrix entry: −1 × 0 = 0",
+      "Calculate the corresponding matrix entry: 2 − 0 = 2",
+      "Calculate the corresponding matrix entry: 0 − 2 = −2",
+      "Calculate the corresponding matrix entry: 2 × 0 = 0",
+      "Calculate the corresponding matrix entry: −1 × 0 = 0",
+      "Calculate the corresponding matrix entry: 0 − 0 = 0",
+      "Calculate the corresponding matrix entry: 2 × 2 = 4",
+      "Calculate the corresponding matrix entry: −1 × 3 = −3",
+      "Calculate the corresponding matrix entry: −1 × 0 = 0",
+      "Calculate the corresponding matrix entry: 4 + (−3) = 1",
+      "Calculate the corresponding matrix entry: 1 + 0 = 1",
+      "Transpose the cofactor matrix to obtain the adjugate.",
+      "Calculate the corresponding matrix entry: 2 ÷ 1 = 2",
+      "Calculate the corresponding matrix entry: 1 ÷ 1 = 1",
+      "Calculate the corresponding matrix entry: −1 ÷ 1 = −1",
+      "Calculate the corresponding matrix entry: 3 ÷ 1 = 3",
+      "Calculate the corresponding matrix entry: 1 ÷ 1 = 1",
+      "Calculate the corresponding matrix entry: −2 ÷ 1 = −2",
+      "Calculate the corresponding matrix entry: 0 ÷ 1 = 0",
+      "Calculate the corresponding matrix entry: 1 ÷ 1 = 1",
+      "Calculate the corresponding matrix entry: 0 ÷ 1 = 0",
+      "Write the scaled adjugate as [[2, 1, −1], [3, 1, −2], [0, 1, 0]]."
      ]
     }
    ],
@@ -20492,7 +20595,8 @@
      ],
      "math": [
       "6 − 0 = ?",
-      "6 − 0 = 6."
+      "Notice what is being taken away.",
+      "Work out 6 − 0 = 6."
      ],
      "widget": {
       "type": "tenframe",
@@ -20539,7 +20643,8 @@
        ],
        "math": [
         "4 − 0 = ?",
-        "4 − 0 = 4."
+        "Notice what is being taken away.",
+        "Work out 4 − 0 = 4."
        ],
        "widget": {
         "type": "tenframe",
@@ -20567,7 +20672,8 @@
        ],
        "math": [
         "2 − 0 = ?",
-        "2 − 0 = 2."
+        "Notice what is being taken away.",
+        "Work out 2 − 0 = 2."
        ],
        "widget": {
         "type": "tenframe",
@@ -22349,9 +22455,12 @@
      ],
      "math": [
       "Priya has 3 cones and 2 cuboids. How many solids with both a flat face and a curved surface are there?",
-      "A cone: 1.",
-      "A cuboid: 0.",
-      "In all: 3."
+      "Look for solids with both a flat face and a curved surface on each solid.",
+      "Count solids with both a flat face and a curved surface for one cone: 1.",
+      "Work out 3 × 1 = 3.",
+      "Count solids with both a flat face and a curved surface for one cuboid: 0.",
+      "Work out 2 × 0 = 0.",
+      "Work out 3 + 0 = 3."
      ],
      "widget": {
       "type": "solid",
@@ -23154,8 +23263,11 @@
      ],
      "math": [
       "Anu has the coins in the picture. A storybook costs ₹15. Is that enough? How much more money does she need, in rupees?",
-      "Anu's coins: ₹5 + ₹2 + ₹2 + ₹1 + ₹1 = ₹11.",
-      "₹15 − ₹11 = ₹4 more."
+      "Add the coins: ₹5 + ₹2 = ₹7.",
+      "Add the coins: ₹7 + ₹2 = ₹9.",
+      "Add the coins: ₹9 + ₹1 = ₹10.",
+      "Add the coins: ₹10 + ₹1 = ₹11.",
+      "Take the money Anu has away from the price: ₹15 − ₹11 = ₹4 more."
      ]
     },
     {
@@ -23579,8 +23691,9 @@
      ],
      "math": [
       "The balance in the picture is level: the bag of rice weighs the same as the weights on the other side. How much does the bag weigh, in grams?",
-      "1 kg = 1000 g.",
-      "1 kg + 200 g + 100 g = 1300 g."
+      "Read the weights and use grams for all of them.",
+      "Work out 1000 + 200 = 1200.",
+      "Work out 1200 + 100 = 1300."
      ],
      "widget": {
       "type": "balance",
@@ -23672,8 +23785,11 @@
        ],
        "math": [
         "The balance in the picture is level: the bag of rice weighs the same as the weights on the other side. How much does the bag weigh, in grams?",
-        "2 kg = 2000 g.",
-        "1 kg + 1 kg + 200 g + 200 g + 100 g = 2500 g."
+        "Read the weights and use grams for all of them.",
+        "Work out 2 × 1000 = 2000.",
+        "Work out 2 × 200 = 400.",
+        "Work out 2000 + 400 = 2400.",
+        "Work out 2400 + 100 = 2500."
        ],
        "widget": {
         "type": "balance",
@@ -23701,8 +23817,9 @@
        ],
        "math": [
         "The balance in the picture is level: the bag of rice weighs the same as the weights on the other side. How much does the bag weigh, in grams?",
-        "1 kg = 1000 g.",
-        "1 kg + 200 g + 50 g = 1250 g."
+        "Read the weights and use grams for all of them.",
+        "Work out 1000 + 200 = 1200.",
+        "Work out 1200 + 50 = 1250."
        ],
        "widget": {
         "type": "bars",
@@ -23746,35 +23863,17 @@
      ],
      "guided": "gen:abkg:1,1,0,0,1",
      "check": "gen:abkg:2,1,0,0,1:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Combine quantities within 20. If a step is slow, practise that skill first.",
-        "Then the method is: Change any kilograms to grams (1 kg = 1000 g). Add the grams of all the weights, biggest first."
-       ]
-      }
-     ],
-     "guided": "gen:abkg:2,0,0,0,0",
-     "check": "gen:abkg:2,1,0,0,0"
     }
    ],
    "practice": [
-    "gen:abkg:2,0,0,0,1",
-    "gen:abkg:0,1,2,1,0:mc",
-    "gen:abkg:2,1,0,2,0",
+    "gen:abkg:2,0,0,0,0",
+    "gen:abkg:2,0,0,0,1:mc",
+    "gen:abkg:0,1,2,1,0",
     "gen:abwunit:1,11,2",
     "gen:abkgg:1,83"
    ],
    "transfer": [
-    "gen:abkg:0,1,2,1,1:w",
+    "gen:abkg:2,1,0,2,0:w",
     "gen:abwunit:2,11,0:w",
     "gen:abkgg:5,78:w"
    ],
@@ -24275,8 +24374,9 @@
      ],
      "math": [
       "Work it out in your head: 322 − 300 = ?",
-      "300 is 3 hundreds",
-      "Count back 3 hundreds from 322: 22"
+      "The change is 3 hundreds.",
+      "Work out 3 × 100 = 300.",
+      "Work out 322 − 300 = 22."
      ],
      "widget": {
       "type": "blocks",
@@ -24338,8 +24438,9 @@
        ],
        "math": [
         "Work it out in your head: 834 − 600 = ?",
-        "600 is 6 hundreds",
-        "Count back 6 hundreds from 834: 234"
+        "The change is 6 hundreds.",
+        "Work out 6 × 100 = 600.",
+        "Work out 834 − 600 = 234."
        ],
        "widget": {
         "type": "blocks",
@@ -24368,8 +24469,9 @@
        ],
        "math": [
         "Work it out in your head: 345 − 10 = ?",
-        "10 is 1 tens",
-        "Count back 1 tens from 345: 335"
+        "The change is 1 tens.",
+        "Work out 1 × 10 = 10.",
+        "Work out 345 − 10 = 335."
        ],
        "widget": {
         "type": "numberline",
@@ -24411,34 +24513,16 @@
      ],
      "guided": "gen:acaddten:757,3,1,1",
      "check": "gen:acaddten:405,6,0,1:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Compose tens and ones. If a step is slow, practise that skill first.",
-        "Then the method is: Say how many tens (or hundreds) you are adding. Count on (or back) that many from the number."
-       ]
-      }
-     ],
-     "guided": "gen:acaddten:502,2,1,1",
-     "check": "gen:acaddten:694,5,0,0"
     }
    ],
    "practice": [
-    "gen:acaddten:229,6,0,1",
-    "gen:acaddten:799,2,0,0:mc",
-    "gen:acaddten:467,8,0,1",
+    "gen:acaddten:502,2,1,1",
+    "gen:acaddten:229,6,0,1:mc",
+    "gen:acaddten:799,2,0,0",
     "gen:acpart:46,6"
    ],
    "transfer": [
-    "gen:acaddten:449,6,0,0:w",
+    "gen:acaddten:467,8,0,1:w",
     "gen:acpart:46,7:w"
    ],
    "retention": [
@@ -25413,8 +25497,8 @@
      ],
      "math": [
       "14 children are playing in the park. 9 more children come to play. How many children are in the park now?",
-      "The story puts things together: add",
-      "14 + 9 = 23"
+      "Put the groups together by adding.",
+      "Work out 14 + 9 = 23."
      ],
      "widget": {
       "type": "numberline",
@@ -25439,8 +25523,10 @@
      ],
      "math": [
       "Imran has 2 red marbles and 5 blue marbles. How many marbles does he have in all?",
-      "More come, or two groups are put together: add",
-      "2 + 5 = 7"
+      "More arrive, so add.",
+      "The working gives 2.",
+      "The working gives 5.",
+      "Work out 2 + 5 = 7."
      ],
      "widget": {
       "type": "numberline",
@@ -25465,8 +25551,10 @@
      ],
      "math": [
       "A lorry travels 3,395 m to the market and then 1,866 m more to a farm. How many metres does it travel in all?",
-      "Two amounts are put together: add",
-      "3,395 + 1,866 = 5,261"
+      "Put the amounts together, so add.",
+      "Read this amount: 3,395.",
+      "Read this amount: 1,866.",
+      "Work out 3,395 + 1,866 = 5,261."
      ],
      "widget": {
       "type": "bars",
@@ -25504,8 +25592,8 @@
        ],
        "math": [
         "14 flowers are put equally into 2 vases. How many flowers are in each vase?",
-        "It is shared equally: divide",
-        "14 ÷ 2 = 7"
+        "Divide to share equally.",
+        "Work out 14 ÷ 2 = 7."
        ],
        "widget": {
         "type": "array",
@@ -25533,8 +25621,8 @@
        ],
        "math": [
         "18 birds sit on a wire. 6 birds fly away. How many birds are still on the wire?",
-        "Some are taken away: subtract",
-        "18 − 6 = 12"
+        "Take away to find what remains.",
+        "Work out 18 − 6 = 12."
        ],
        "widget": {
         "type": "tenframe",
@@ -25655,8 +25743,8 @@
      ],
      "math": [
       "What number goes in the box to make both sides equal? 17 + 15 = □ + 16",
-      "The left side is 17 + 15 = 32",
-      "The right side must also be 32, so the box is 32 − 16 = 16"
+      "Work out 17 + 15 = 32.",
+      "Work out 32 − 16 = 16."
      ],
      "widget": {
       "type": "balance",
@@ -25704,8 +25792,8 @@
        ],
        "math": [
         "What number goes in the box to make both sides equal? 13 + 2 = □ + 1",
-        "The left side is 13 + 2 = 15",
-        "The right side must also be 15, so the box is 15 − 1 = 14"
+        "Work out 13 + 2 = 15.",
+        "Work out 15 − 1 = 14."
        ],
        "widget": {
         "type": "balance",
@@ -25733,8 +25821,8 @@
        ],
        "math": [
         "What number goes in the box to make both sides equal? 3 + 16 = □ + 1",
-        "The left side is 3 + 16 = 19",
-        "The right side must also be 19, so the box is 19 − 1 = 18"
+        "Work out 3 + 16 = 19.",
+        "Work out 19 − 1 = 18."
        ],
        "role": "strategy",
        "instance": "gen:acbalance:0,3,16,1"
@@ -26915,10 +27003,15 @@
      ],
      "math": [
       "A function in the school hall starts at 3:05 p.m. and ends at 5:15 p.m. How long does it last? Write the answer as (hours, minutes), for example (2, 15).",
-      "From 3:05 p.m. to 4:00 p.m.: 55",
-      "From 4:00 p.m. to 5:00 p.m.: 1",
-      "From 5:00 p.m. to 5:15 p.m.: 15",
-      "55 minutes and 15 minutes with the whole hours in between: (2, 10)"
+      "Read the start 3:05 p.m. and end 5:15 p.m..",
+      "The working gives 60.",
+      "The working gives 185.",
+      "The working gives 315.",
+      "Work out 315 − 185 = 130.",
+      "Divide 130 by 60. The remainder is 10.",
+      "Work out 130 − 10 = 120.",
+      "Work out 120 ÷ 60 = 2.",
+      "Write the hours and leftover minutes: (2, 10)."
      ],
      "widget": {
       "type": "clock",
@@ -26972,9 +27065,18 @@
      ],
      "math": [
       "The timetable in the picture is for the Palm Grove Express from Chennai to Madurai. How long does the journey take? Write the answer as (hours, minutes).",
-      "From 18:05 to midnight is 5 h 55 min",
-      "From midnight on to 11:25 is 11 h 25 min",
-      "Together: (17, 20)"
+      "Read the departure at 18:05.",
+      "The working gives 1085.",
+      "The working gives 1440.",
+      "The working gives 60.",
+      "The working gives 2125.",
+      "Work out 1440 − 1085 = 355.",
+      "Work out 2125 − 1440 = 685.",
+      "Work out 355 + 685 = 1040.",
+      "Divide 1040 by 60. The remainder is 20.",
+      "Work out 1040 − 20 = 1020.",
+      "Work out 1020 ÷ 60 = 17.",
+      "Write the hours and leftover minutes: (17, 20)."
      ],
      "widget": {
       "type": "numberline",
@@ -29046,8 +29148,10 @@
      ],
      "math": [
       "The table shows: Rainy days in each month. Draw the bar graph: make each bar as tall as the table says, on a scale where each line is 1 rainy day. Give the bar heights in the order of the table, as a list in brackets, for example (1, 2, 3).",
-      "How many lines tall each bar is: 3, 8, 5",
-      "So the bar heights, in order, are (3, 8, 5)"
+      "For this bar, divide the table value by the scale per line: 3 ÷ 1 = 3 lines.",
+      "For this bar, divide the table value by the scale per line: 8 ÷ 1 = 8 lines.",
+      "For this bar, divide the table value by the scale per line: 5 ÷ 1 = 5 lines.",
+      "Read the bar heights on the scale, in table order: (3, 8, 5)."
      ],
      "widget": {
       "type": "bars",
@@ -29653,7 +29757,8 @@
      ],
      "math": [
       "In an addition chart, row 19 lists the sums 19 + 0, 19 + 1, 19 + 2, … up to 19 + 10. How many of these 11 sums are even?",
-      "The sums go even, odd, even … in turn: 5 of the 11 are even"
+      "The working gives See whether the row follows the odd or even rule.",
+      "The working gives 5."
      ],
      "role": "worked-example",
      "instance": "gen:aerev:2,19"
@@ -31520,9 +31625,12 @@
      ],
      "math": [
       "Add: 2 kg 800 g + 1 kg 400 g. Write the answer as (kg, g); for example, 3 kg 45 g is (3, 45).",
-      "g: 800 + 400 = 1200 g",
-      "1200 g = 1000 g + 200 g: change 1000 g into 1 kg",
-      "kg: 2 + 1 + 1 carried = 4 kg"
+      "The working gives 1000.",
+      "Work out 800 + 400 = 1200.",
+      "Work out 1200 − 1000 = 200.",
+      "Work out 2 + 1 = 3.",
+      "Work out 3 + 1 = 4.",
+      "Write the result in both units: (4, 200)."
      ],
      "widget": {
       "type": "table",
@@ -31553,9 +31661,14 @@
      ],
      "math": [
       "Work out 4 × 1 m 60 cm. Write the answer as (m, cm); for example, 3 m 45 cm is (3, 45).",
-      "cm: 60 × 4 = 240 cm",
-      "240 cm make 2 m and 40 cm left over",
-      "m: 1 × 4 + 2 = 6 m"
+      "The working gives 100.",
+      "Work out 60 × 4 = 240.",
+      "Divide 240 by 100. The remainder is 40.",
+      "Work out 240 − 40 = 200.",
+      "Work out 200 ÷ 100 = 2.",
+      "Work out 1 × 4 = 4.",
+      "Work out 4 + 2 = 6.",
+      "Write the larger units and leftover smaller units: (6, 40)."
      ]
     },
     {
@@ -31566,9 +31679,13 @@
      ],
      "math": [
       "Divide 24 L 250 mL into 5 equal parts. How much is each part? Write the answer as (L, mL); for example, 3 L 45 mL is (3, 45).",
-      "L: 24 ÷ 5 = 4, with 4 L left over",
-      "Change the 4 L left over into mL and add the 250 mL: 4250 mL",
-      "mL: 4250 ÷ 5 = 850 mL"
+      "The working gives 1000.",
+      "Divide 24 by 5. The whole-number quotient is 4.",
+      "Divide 24 by 5. The remainder is 4.",
+      "Work out 4 × 1000 = 4000.",
+      "Work out 4000 + 250 = 4250.",
+      "Work out 4250 ÷ 5 = 850.",
+      "Write one share using both units: (4, 850)."
      ]
     }
    ],
@@ -31591,9 +31708,12 @@
        ],
        "math": [
         "Add: 2 m 80 cm + 6 m 30 cm. Write the answer as (m, cm); for example, 3 m 45 cm is (3, 45).",
-        "cm: 80 + 30 = 110 cm",
-        "110 cm = 100 cm + 10 cm: change 100 cm into 1 m",
-        "m: 2 + 6 + 1 carried = 9 m"
+        "The working gives 100.",
+        "Work out 80 + 30 = 110.",
+        "Work out 110 − 100 = 10.",
+        "Work out 2 + 6 = 8.",
+        "Work out 8 + 1 = 9.",
+        "Write the result in both units: (9, 10)."
        ],
        "widget": {
         "type": "table",
@@ -31633,9 +31753,12 @@
        ],
        "math": [
         "Add: 2 L 850 mL + 5 L 250 mL. Write the answer as (L, mL); for example, 3 L 45 mL is (3, 45).",
-        "mL: 850 + 250 = 1100 mL",
-        "1100 mL = 1000 mL + 100 mL: change 1000 mL into 1 L",
-        "L: 2 + 5 + 1 carried = 8 L"
+        "The working gives 1000.",
+        "Work out 850 + 250 = 1100.",
+        "Work out 1100 − 1000 = 100.",
+        "Work out 2 + 5 = 7.",
+        "Work out 7 + 1 = 8.",
+        "Write the result in both units: (8, 100)."
        ],
        "role": "strategy",
        "instance": "gen:aemix:2,0,57,105"
@@ -31676,7 +31799,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Add and subtract multi-digit numbers with regrouping; Convert common metric units. If a step is slow, practise that skill first.",
+        "Each step builds on another skill: Add and subtract multi-digit numbers with regrouping. If a step is slow, practise that skill first.",
         "Then the method is: Add or subtract the amounts in the smaller unit first. If they reach the change-over number, change them into 1 of the bigger unit. If there are too few to subtract, change 1 of the bigger unit into the smaller unit. Then do the bigger unit."
        ]
       }
@@ -31752,8 +31875,9 @@
      ],
      "math": [
       "4 L 605 mL = how many mL?",
-      "4 L = 4 × 1000 mL = 4000 mL",
-      "4000 mL + 605 mL = 4605 mL"
+      "One L contains 1000 mL.",
+      "Work out 4 × 1000 = 4000.",
+      "Work out 4000 + 605 = 4605."
      ],
      "widget": {
       "type": "table",
@@ -31810,9 +31934,11 @@
      ],
      "math": [
       "7560 mg = how many g and mg? Write the answer as (g, mg); for example, 3 g 5 mg is (3, 5).",
-      "7560 mg ÷ 1000: 7 whole g",
-      "7560 mg − 7000 mg = 560 mg left",
-      "7 g 560 mg, written (g, mg): (7, 560)"
+      "One g contains 1000 mg.",
+      "Divide 7560 by 1000. The whole-number quotient is 7.",
+      "Work out 7 × 1000 = 7000.",
+      "Work out 7560 − 7000 = 560.",
+      "Write the larger and smaller units together: (7, 560)."
      ],
      "role": "worked-example",
      "instance": "gen:aeconvu:5,168"
@@ -31890,8 +32016,9 @@
        ],
        "math": [
         "4 L 955 mL = how many mL?",
-        "4 L = 4 × 1000 mL = 4000 mL",
-        "4000 mL + 955 mL = 4955 mL"
+        "One L contains 1000 mL.",
+        "Work out 4 × 1000 = 4000.",
+        "Work out 4000 + 955 = 4955."
        ],
        "widget": {
         "type": "table",
@@ -31931,8 +32058,9 @@
        ],
        "math": [
         "6 L 745 mL = how many mL?",
-        "6 L = 6 × 1000 mL = 6000 mL",
-        "6000 mL + 745 mL = 6745 mL"
+        "One L contains 1000 mL.",
+        "Work out 6 × 1000 = 6000.",
+        "Work out 6000 + 745 = 6745."
        ],
        "role": "strategy",
        "instance": "gen:aeconv:2,6,149"
@@ -32955,9 +33083,11 @@
      ],
      "math": [
       "About how many days are 30 lakh (30,00,000) minutes? Give the answer to the nearest whole number of days.",
-      "60 × 24 = 1440",
-      "30,00,000 ÷ 1,440 = 2083.33",
-      "2083.33 is nearest to 2083"
+      "The working gives 60.",
+      "The working gives 24.",
+      "Work out 60 × 24 = 1440.",
+      "Work out 3000000 ÷ 1440 = 2083.33333333.",
+      "The working gives 2083."
      ],
      "role": "worked-example",
      "instance": "gen:ajsize:3,6,2"
@@ -34300,7 +34430,8 @@
      ],
      "math": [
       "A number machine adds 11 to any number put in. The number put in is x. Write the number that comes out, using x.",
-      "Start with x and do what the machine does: x + 11"
+      "Keep the unknown as x.",
+      "Write the rule using x for the unknown: x + 11."
      ],
      "tip": "11x means 11 × x. Adding 11 is written x + 11.",
      "role": "concept",
@@ -34341,7 +34472,8 @@
        ],
        "math": [
         "A number machine multiplies any number put in by 2, then adds 3. The number put in is m. Write the number that comes out, using m.",
-        "Start with m and do what the machine does: 2m + 3"
+        "Keep the unknown as m.",
+        "Write the rule using m for the unknown: 2m + 3."
        ],
        "role": "worked-example",
        "instance": "gen:afletter:3,2,3"
@@ -34364,7 +34496,8 @@
        ],
        "math": [
         "A number machine multiplies any number put in by 2, then adds 8. The number put in is m. Write the number that comes out, using m.",
-        "Start with m and do what the machine does: 2m + 8"
+        "Keep the unknown as m.",
+        "Write the rule using m for the unknown: 2m + 8."
        ],
        "widget": {
         "type": "table",
@@ -34508,8 +34641,11 @@
      ],
      "math": [
       "Look at the sequence 32, 64, 128, 256, 512, … Which rule makes it?",
-      "The steps from one number to the next are 32, 64, 128, 256",
-      "The rule that fits every number is option C: Each number is double the one before (powers of 2)"
+      "Work out 64 − 32 = 32.",
+      "Work out 128 − 64 = 64.",
+      "Work out 256 − 128 = 128.",
+      "Work out 512 − 256 = 256.",
+      "Match the pattern to this rule: Each number is double the one before (powers of 2)."
      ],
      "role": "worked-example",
      "instance": "gen:affrule:3,5,0"
@@ -35239,8 +35375,12 @@
      ],
      "math": [
       "A 2 × 3 × 4 block is built from small cubes, as in the picture. The whole outside of the block is painted. How many small cubes have paint on exactly two faces?",
-      "Leave out the outside layer on both sides: the inside lengths are 0, 1, 2",
-      "Each of the 12 edges has its middle cubes: 4 × (0 + 1 + 2) = 12"
+      "Work out 2 − 2 = 0.",
+      "Work out 3 − 2 = 1.",
+      "Work out 4 − 2 = 2.",
+      "Work out 0 + 1 = 1.",
+      "Work out 1 + 2 = 3.",
+      "Work out 4 × 3 = 12."
      ],
      "role": "worked-example",
      "instance": "gen:afpaint:2,3,4,1"
@@ -35707,8 +35847,9 @@
      ],
      "math": [
       "A parallelogram with no right angles and unequal sides is turned about its centre. What is the smallest angle, in degrees, after which it looks exactly the same?",
-      "It looks the same 2 times in a full turn",
-      "360° ÷ 2 = 180° each time"
+      "Find the turns that make the shape match its starting position.",
+      "Count the positions that match in a full turn: 2.",
+      "Work out 360 ÷ 2 = 180."
      ],
      "widget": {
       "type": "angle",
@@ -35738,7 +35879,8 @@
        ],
        "math": [
         "What is the order of rotational symmetry of a regular pentagon",
-        "It looks the same 5 times in a full turn"
+        "Find the turns that make the shape match its starting position.",
+        "Count the positions that match in a full turn: 5."
        ],
        "widget": {
         "type": "shape",
@@ -35765,8 +35907,9 @@
        ],
        "math": [
         "A paper windmill with 4 identical blades is turned about its centre. What is the smallest angle, in degrees, after which it looks exactly the same?",
-        "It looks the same 4 times in a full turn",
-        "360° ÷ 4 = 90° each time"
+        "Find the turns that make the shape match its starting position.",
+        "Count the positions that match in a full turn: 4.",
+        "Work out 360 ÷ 4 = 90."
        ],
        "widget": {
         "type": "angle",
@@ -36241,9 +36384,9 @@
      ],
      "math": [
       "The table shows how far Priya and Meena cycled and how long each took, each at a steady speed. How many metres in 1 minute does the faster child cycle?",
-      "Priya: 195 m ÷ 5 minutes = 39 m in each minute",
-      "Meena: 240 m ÷ 3 minutes = 80 m in each minute",
-      "39 and 80 metres a minute: the faster speed is 80 metres a minute"
+      "Work out 195 ÷ 5 = 39.",
+      "Work out 240 ÷ 3 = 80.",
+      "Choose the larger speed: 80."
      ]
     }
    ],
@@ -36438,8 +36581,10 @@
      ],
      "math": [
       "Work out 15.2 + 2.38.",
-      "Line up the decimal points: 15.2 = 15.20",
-      "15.20 + 2.38 = 17.58, column by column from the hundredths"
+      "The working gives 15.2.",
+      "The working gives 2.38.",
+      "Work out 15.2 + 2.38 = 17.58.",
+      "Write the result as 17.58."
      ],
      "widget": {
       "type": "table",
@@ -36515,8 +36660,11 @@
      ],
      "math": [
       "Divya buys 5.7 kg of tomatoes and 450 g of beans. What is the total mass, in kg?",
-      "450 g = 450 ÷ 1000 = 0.45 kg",
-      "5.7 kg + 0.45 kg = 6.15 kg, with the decimal points lined up"
+      "The working gives 5.7.",
+      "The working gives 1000.",
+      "Work out 450 ÷ 1000 = 0.45.",
+      "Work out 5.7 + 0.45 = 6.15.",
+      "Write the measurement as 6.15."
      ],
      "role": "worked-example",
      "instance": "gen:agmeas:1,57,9,0"
@@ -36555,8 +36703,10 @@
        ],
        "math": [
         "Work out 1.6 + 5.93.",
-        "Line up the decimal points: 1.6 = 1.60",
-        "1.60 + 5.93 = 7.53, column by column from the hundredths"
+        "The working gives 1.6.",
+        "The working gives 5.93.",
+        "Work out 1.6 + 5.93 = 7.53.",
+        "Write the result as 7.53."
        ],
        "widget": {
         "type": "table",
@@ -36605,8 +36755,10 @@
        ],
        "math": [
         "Work out 16.2 + 4.37.",
-        "Line up the decimal points: 16.2 = 16.20",
-        "16.20 + 4.37 = 20.57, column by column from the hundredths"
+        "The working gives 16.2.",
+        "The working gives 4.37.",
+        "Work out 16.2 + 4.37 = 20.57.",
+        "Write the result as 20.57."
        ],
        "role": "strategy",
        "instance": "gen:agdec:162,437,0",
@@ -36637,35 +36789,18 @@
      ],
      "guided": "gen:agdec:157,417,1",
      "check": "gen:agdec:119,781,1:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Represent tenths and hundredths. If a step is slow, practise that skill first."
-       ]
-      }
-     ],
-     "guided": "gen:agdec:66,298,1",
-     "check": "gen:agdec:98,317,0"
     }
    ],
    "practice": [
-    "gen:agdec:51,421,0",
-    "gen:agdec:47,795,0:mc",
-    "gen:agdec:96,263,1",
+    "gen:agdec:66,298,1",
+    "gen:agdec:51,421,0:mc",
+    "gen:agdec:47,795,0",
     "gen:agrupee:54,5,33,7,0",
     "gen:agmeas:2,83,8,1",
     "gen:agchange:120,1,153,5,2"
    ],
    "transfer": [
-    "gen:agdec:108,449,1:w",
+    "gen:agdec:96,263,1:w",
     "gen:agrupee:56,8,57,4,0:w",
     "gen:agchange:69,2,175,1,2:w"
    ],
@@ -37473,8 +37608,8 @@
      ],
      "math": [
       "Work out 4 × (12 − 4).",
-      "Brackets first: 12 − 4 = 8",
-      "Then 4 × 8 = 32"
+      "Work out 12 − 4 = 8.",
+      "Work out 4 × 8 = 32."
      ],
      "tip": "The brackets were ignored. Work out what is inside the brackets first.",
      "role": "concept",
@@ -37531,8 +37666,8 @@
        ],
        "math": [
         "Work out 10 − 9 + 10.",
-        "Left to right: 10 − 9 = 1",
-        "Then 1 + 10 = 11"
+        "Work out 10 − 9 = 1.",
+        "Work out 1 + 10 = 11."
        ],
        "role": "worked-example",
        "instance": "gen:agbod:3,10,9,10"
@@ -37555,8 +37690,8 @@
        ],
        "math": [
         "Work out 12 + 6 × 5.",
-        "Multiply first: 6 × 5 = 30",
-        "Then 12 + 30 = 42"
+        "Work out 6 × 5 = 30.",
+        "Work out 12 + 30 = 42."
        ],
        "role": "strategy",
        "instance": "gen:agbod:0,12,6,5",
@@ -37580,8 +37715,8 @@
        ],
        "math": [
         "Work out 11 + 8 × 8.",
-        "Multiply first: 8 × 8 = 64",
-        "Then 11 + 64 = 75"
+        "Work out 8 × 8 = 64.",
+        "Work out 11 + 64 = 75."
        ],
        "role": "strategy",
        "instance": "gen:agbod:0,11,8,8"
@@ -37701,7 +37836,8 @@
      ],
      "math": [
       "Write 43% as a decimal.",
-      "43% = 43/100 = 0.43"
+      "Work out 43 ÷ 100 = 0.43.",
+      "Write the equivalent decimal: 0.43."
      ],
      "widget": {
       "type": "grid",
@@ -37929,8 +38065,8 @@
      ],
      "math": [
       "To decide whether 541 is prime, Ravi divides it by the primes 2, 3, 5, 7, … in order. If none of them divides 541 exactly, what is the largest prime Ravi needs to have tried before saying 541 is prime?",
-      "√541 is a little more than 23 (23² = 529)",
-      "The largest prime not more than 23 is 23"
+      "Round the square root down to 23.",
+      "The working gives 23."
      ]
     },
     {
@@ -39157,10 +39293,24 @@
      ],
      "math": [
       "The table shows pairs of values of two quantities x and y. Are x and y in direct proportion, in inverse proportion, or neither?",
-      "x × y in each row: 32, 72, 128, 200",
-      "y ÷ x in each row: 2, 2, 2, 2",
-      "So: direct proportion",
-      "So the answer is option B: direct proportion, because y ÷ x is the same in every row"
+      "The working gives 4.",
+      "The working gives 8.",
+      "The working gives 6.",
+      "The working gives 12.",
+      "The working gives 8.",
+      "The working gives 16.",
+      "The working gives 10.",
+      "The working gives 20.",
+      "Work out 4 × 8 = 32.",
+      "Work out 6 × 12 = 72.",
+      "Work out 8 × 16 = 128.",
+      "Work out 10 × 20 = 200.",
+      "Work out 8 ÷ 4 = 2.",
+      "Work out 12 ÷ 6 = 2.",
+      "Work out 16 ÷ 8 = 2.",
+      "Work out 20 ÷ 10 = 2.",
+      "Compare the row results: direct proportion.",
+      "Select direct proportion."
      ],
      "role": "worked-example",
      "instance": "gen:ahvary:1,27"
@@ -42359,11 +42509,12 @@
      ],
      "math": [
       "A hollow metal pipe is 70 cm long. Its outer radius is 35 cm and its inner radius is 21 cm. Taking π = 22/7, find the volume of metal in it, in cm³.",
-      "Outer radius squared, R²: 35 × 35 = 1225",
-      "Inner radius squared, r²: 21 × 21 = 441",
-      "Take away the squares, R² − r²: 1225 − 441 = 784",
-      "Area of the ring: πR² − πr² = 2464",
-      "Volume of metal: 2464 × 70 = 172480"
+      "Work out 35 × 35 = 1225.",
+      "Work out 21 × 21 = 441.",
+      "Work out 1225 − 441 = 784.",
+      "Work out 784 ÷ 7 = 112.",
+      "Work out 22 × 112 = 2464.",
+      "Work out 2464 × 70 = 172480."
      ]
     }
    ],
@@ -42823,8 +42974,9 @@
      ],
      "math": [
       "₹103.18 is shared equally among 7 friends. How much does each friend get, in rupees?",
-      "Make the divisor a whole number: 103.18 ÷ 7",
-      "103.18 ÷ 7 = 14.74"
+      "The working gives 103.18.",
+      "The working gives 7.",
+      "Work out 103.18 ÷ 7 = 14.74."
      ],
      "role": "worked-example",
      "instance": "gen:aidword:1,1474,7"
@@ -43711,8 +43863,10 @@
      ],
      "math": [
       "A lighthouse lights up the sea in a sector of angle 90° out to a distance of 35 km. Taking π = 22/7, what area of sea does it light, in km²?",
-      "The radius squared: 35 × 35 = 1225",
-      "The lit sector: 90/360 × 22/7 × 1225 = 962.5"
+      "Work out 35 × 35 = 1225.",
+      "Work out 1225 × 22 = 26950.",
+      "Work out 26950 × 90 = 2425500.",
+      "Work out 2425500 ÷ 2520 = 962.5."
      ],
      "tip": "The area of the whole circle was found. The light covers only 90/360 of it.",
      "role": "concept",
@@ -43790,8 +43944,10 @@
        ],
        "math": [
         "A lighthouse lights up the sea in a sector of angle 135° out to a distance of 35 km. Taking π = 22/7, what area of sea does it light, in km²?",
-        "The radius squared: 35 × 35 = 1225",
-        "The lit sector: 135/360 × 22/7 × 1225 = 1443.75"
+        "Work out 35 × 35 = 1225.",
+        "Work out 1225 × 22 = 26950.",
+        "Work out 26950 × 135 = 3638250.",
+        "Work out 3638250 ÷ 2520 = 1443.75."
        ],
        "role": "worked-example",
        "instance": "gen:aiwiper:3,0,35,6"
@@ -43814,8 +43970,10 @@
        ],
        "math": [
         "A lighthouse lights up the sea in a sector of angle 72° out to a distance of 7 km. Taking π = 22/7, what area of sea does it light, in km²?",
-        "The radius squared: 7 × 7 = 49",
-        "The lit sector: 72/360 × 22/7 × 49 = 30.8"
+        "Work out 7 × 7 = 49.",
+        "Work out 49 × 22 = 1078.",
+        "Work out 1078 × 72 = 77616.",
+        "Work out 77616 ÷ 2520 = 30.8."
        ],
        "widget": {
         "type": "circle",
@@ -43844,11 +44002,12 @@
        ],
        "math": [
         "A car's wiper blade cleans the part of the windscreen between 7 cm and 56 cm from its pivot as it sweeps through 90°. Taking π = 22/7, what area does it clean in one sweep, in cm²?",
-        "The radius squared: 56 × 56 = 3136",
-        "Sector out to the blade's tip: 90/360 × 22/7 × 3136 = 2464",
-        "The smaller radius squared: 7 × 7 = 49",
-        "Sector the blade does not reach: 90/360 × 22/7 × 49 = 38.5",
-        "Area cleaned: outer sector − inner sector = 2425.5"
+        "Work out 56 × 56 = 3136.",
+        "Work out 7 × 7 = 49.",
+        "Work out 3136 − 49 = 3087.",
+        "Work out 3087 × 22 = 67914.",
+        "Work out 67914 × 90 = 6112260.",
+        "Work out 6112260 ÷ 2520 = 2425.5."
        ],
        "role": "strategy",
        "instance": "gen:aiwiper:0,7,56,2"
@@ -44463,8 +44622,9 @@
      ],
      "math": [
       "What is the smallest whole number that 396 must be multiplied by so that the product is a perfect square?",
-      "396 = 2 × 2 × 3 × 3 × 11",
-      "Primes without a partner: 11 = 11"
+      "Factorise into primes: 2 × 2 × 3 × 3 × 11.",
+      "The working gives 11.",
+      "The smallest multiplier is 11."
      ],
      "role": "worked-example",
      "instance": "gen:ajsqm:396"
@@ -45915,7 +46075,7 @@
         "Second top: 3 × 3 = 9",
         "Tops: −5 + 9 = 4",
         "Top ÷ bottom: 4 ÷ 15 = 4/15",
-        "−1/3 + 3/5 = 4/15"
+        "−1/3 × 3/5 = 4/15"
        ],
        "role": "strategy",
        "instance": "gen:ajrq:-1,3,3,5,0"
@@ -46025,9 +46185,14 @@
      ],
      "math": [
       "Find the compound interest on ₹20,000 for 2 years at 13% per year, compounded annually, in rupees.",
-      "Each year multiplies the value by (1 + 13/100); over 2 years that is (1 + 13/100)^2",
-      "₹20000 becomes ₹25538",
-      "Interest = ₹25538 − ₹20000 = ₹5538"
+      "The working gives 100.",
+      "The working gives 13.",
+      "The working gives 20000.",
+      "Work out 100 + 13 = 113.",
+      "Work out 113 ÷ 100 = 1.13.",
+      "Work out 20000 × 1.13 = 22600.",
+      "Work out 22600 × 1.13 = 25538.",
+      "Work out 25538 − 20000 = 5538."
      ],
      "tip": "Simple interest was found. With compound interest, each year's interest is added on and earns interest too.",
      "role": "concept",
@@ -46074,8 +46239,13 @@
        ],
        "math": [
         "A machine worth ₹40,000 loses 14% of its value each year (on its value at the start of that year). What is it worth after 2 years, in rupees?",
-        "Each year multiplies the value by (1 − 14/100); over 2 years that is (1 − 14/100)^2",
-        "₹40000 becomes ₹29584"
+        "The working gives 100.",
+        "The working gives 14.",
+        "The working gives 40000.",
+        "Work out 100 − 14 = 86.",
+        "Work out 86 ÷ 100 = 0.86.",
+        "Work out 40000 × 0.86 = 34400.",
+        "Work out 34400 × 0.86 = 29584."
        ],
        "role": "worked-example",
        "instance": "gen:ajci:40,14,2,2"
@@ -46098,8 +46268,13 @@
        ],
        "math": [
         "A machine worth ₹20,000 loses 13% of its value each year (on its value at the start of that year). What is it worth after 2 years, in rupees?",
-        "Each year multiplies the value by (1 − 13/100); over 2 years that is (1 − 13/100)^2",
-        "₹20000 becomes ₹15138"
+        "The working gives 100.",
+        "The working gives 13.",
+        "The working gives 20000.",
+        "Work out 100 − 13 = 87.",
+        "Work out 87 ÷ 100 = 0.87.",
+        "Work out 20000 × 0.87 = 17400.",
+        "Work out 17400 × 0.87 = 15138."
        ],
        "role": "strategy",
        "instance": "gen:ajci:20,13,2,2"
@@ -46129,33 +46304,16 @@
      ],
      "guided": "gen:ajci:41,20,2,0",
      "check": "gen:ajci:33,20,3,2:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Use integer exponent laws. If a step is slow, practise that skill first."
-       ]
-      }
-     ],
-     "guided": "gen:ajci:9,10,2,2",
-     "check": "gen:ajci:12,20,2,0"
     }
    ],
    "practice": [
-    "gen:ajci:40,9,2,2",
-    "gen:ajci:7,10,2,2:mc",
-    "gen:ajci:39,20,3,0",
+    "gen:ajci:9,10,2,2",
+    "gen:ajci:40,9,2,2:mc",
+    "gen:ajci:7,10,2,2",
     "gen:ajcip:3,4,2,2"
    ],
    "transfer": [
-    "gen:ajci:40,9,2,0:w",
+    "gen:ajci:39,20,3,0:w",
     "gen:ajcip:19,16,2,2:w"
    ],
    "retention": [
@@ -46230,8 +46388,11 @@
      ],
      "math": [
       "What is the smallest whole number that 100 must be multiplied by so that the product is a perfect cube?",
-      "100 = 2 × 2 × 5 × 5",
-      "Complete each group of three equal primes: multiply by 10"
+      "Factorise into primes: 2 × 2 × 5 × 5.",
+      "The working gives 2.",
+      "The working gives 5.",
+      "Work out 2 × 5 = 10.",
+      "The smallest multiplier is 10."
      ],
      "role": "worked-example",
      "instance": "gen:ajcmul:100"
@@ -46629,10 +46790,17 @@
      ],
      "math": [
       "Write the base-ten number 106 in base 5. What is the base-5 numeral?",
-      "106 ÷ 5 = 21 remainder 1",
-      "21 ÷ 5 = 4 remainder 1",
-      "4 ÷ 5 = 0 remainder 4",
-      "Read the remainders from the last to the first: 4, 1, 1, so the numeral is 411"
+      "Read the requested base: 5.",
+      "Keep the remainder: Divide 106 by 5. The remainder is 1.",
+      "Work out 106 − 1 = 105.",
+      "Work out 105 ÷ 5 = 21.",
+      "Keep the remainder: Divide 21 by 5. The remainder is 1.",
+      "Work out 21 − 1 = 20.",
+      "Work out 20 ÷ 5 = 4.",
+      "Keep the remainder: Divide 4 by 5. The remainder is 4.",
+      "Work out 4 − 4 = 0.",
+      "Work out 0 ÷ 5 = 0.",
+      "Read the remainders from last to first: 411."
      ],
      "role": "worked-example",
      "instance": "gen:ajbase:5,106"
@@ -46837,8 +47005,14 @@
      ],
      "math": [
       "A town of 33 thousand people uses about 135 litres of water per person each day. About how many litres does the town use in a year of 365 days? Write the answer as a × 10ⁿ with 1 ≤ a < 10. What is n (the order of magnitude)?",
-      "135 × 33 × 1000 × 365 = 1,62,60,75,000",
-      "1,62,60,75,000 has 10 digits, so it is about 10⁹"
+      "The working gives 135.",
+      "The working gives 33.",
+      "The working gives 1000.",
+      "The working gives 365.",
+      "Work out 135 × 33 = 4455.",
+      "Work out 4455 × 1000 = 4455000.",
+      "Work out 4455000 × 365 = 1626075000.",
+      "The working gives 9."
      ],
      "role": "worked-example",
      "instance": "gen:aksmag:4,33,0,0"
@@ -46851,9 +47025,13 @@
      ],
      "math": [
       "Work out (9.9 × 10¹²) ÷ (1.5 × 10⁻⁸). Give the answer in scientific notation as (a, n) for a × 10ⁿ with 1 ≤ a < 10: for example 3.5 × 10⁴ is (3.5, 4).",
-      "First divide the numbers in front: 6.6",
-      "Then subtract the powers: 20",
-      "In scientific notation: 6.6 × 10²⁰"
+      "The working gives 1.5.",
+      "The working gives −8.",
+      "The working gives 9.9.",
+      "Work out 9.9 ÷ 1.5 = 6.6.",
+      "The working gives 12.",
+      "Work out 12 − −8 = 20.",
+      "Write the normalised coefficient and exponent: (6.6, 20)."
      ],
      "role": "worked-example",
      "instance": "gen:akscalc:1,66,15,12,-8"
@@ -47432,8 +47610,9 @@
      ],
      "math": [
       "Start with 23. If a number is even, the next number is half of it; if it is odd, the next number is 3 times it plus 1. 23 is the 1st number. What is the 3rd number?",
-      "23 is odd: 3 × 23 + 1 = 70",
-      "70 is even: 70 ÷ 2 = 35"
+      "Work out 3 × 23 = 69.",
+      "Work out 69 + 1 = 70.",
+      "Work out 70 ÷ 2 = 35."
      ],
      "widget": {
       "type": "table",
@@ -47487,8 +47666,16 @@
      ],
      "math": [
       "Add the digits of 8030. If the result has more than one digit, add its digits, and keep going until a single digit is left. What digit is left?",
-      "Digit sum of 8030: 11",
-      "Digit sum of 11: 2"
+      "The working gives 8.",
+      "The working gives 0.",
+      "The working gives 3.",
+      "The working gives 0.",
+      "Work out 8 + 0 = 8.",
+      "Work out 8 + 3 = 11.",
+      "Work out 11 + 0 = 11.",
+      "The working gives 1.",
+      "The working gives 1.",
+      "Work out 1 + 1 = 2."
      ],
      "role": "worked-example",
      "instance": "gen:akdig:1,8030"
@@ -48576,7 +48763,9 @@
      ],
      "math": [
       "In a shift code, every letter moves forward the same number of places along the alphabet (after Z it goes back to A). In this code, CLOUD is written as HQTZI. How many places forward does each letter move?",
-      "C is letter 3 and H is letter 8: the shift is 5 places"
+      "The working gives 3.",
+      "The working gives 8.",
+      "Work out 8 − 3 = 5."
      ],
      "widget": {
       "type": "table",
@@ -48746,7 +48935,9 @@
        ],
        "math": [
         "In a shift code, every letter moves forward the same number of places along the alphabet (after Z it goes back to A). In this code, CLOUD is written as JSVBK. How many places forward does each letter move?",
-        "C is letter 3 and J is letter 10: the shift is 7 places"
+        "The working gives 3.",
+        "The working gives 10.",
+        "Work out 10 − 3 = 7."
        ],
        "widget": {
         "type": "table",
@@ -48834,7 +49025,10 @@
        ],
        "math": [
         "In a shift code, every letter moves forward the same number of places along the alphabet (after Z it goes back to A). In this code, RIVER is written as CTGPC. How many places forward does each letter move?",
-        "R is letter 18 and C is letter 3: the shift is 11 places (going round past Z)"
+        "The working gives 18.",
+        "The working gives 3.",
+        "Work out 3 − 18 = −15.",
+        "Work out −15 + 26 = 11."
        ],
        "role": "strategy",
        "instance": "gen:akshift:0,11"
@@ -65806,8 +66000,8 @@
      ],
      "math": [
       "Find the value of cos⁻¹(1/2) using principal values. Write the answer in terms of π (you may type pi).",
-      "cos⁻¹(1/2) = π/3",
-      "Add the principal values: π/3"
+      "The principal angle is 4 twelfths of π.",
+      "Write the angle as π/3."
      ]
     },
     {
@@ -68840,9 +69034,26 @@
      ],
      "math": [
       "A point P moves so that its distance from A(2, 3) is always 2 times its distance from B(3, 1). Find the equation of the locus of P. Write it as x² + y² + px + qy + r = 0 (the coefficient of x² must be 1) and type the left-hand side.",
-      "Write PA and PB with the distance formula and square PA = 2·PB to remove the roots: (x − 2)² + (y − 3)² = 4[(x − 3)² + (y − 1)²]",
-      "Expand the brackets and collect every term on one side: 3x² + 3y² − 20x − 2y + 27 = 0",
-      "Divide by 3 so that x² has coefficient 1: x² + y² − (20/3)x − (2/3)y + 9 = 0"
+      "Work out 2 × 2 = 4.",
+      "Work out 1 − 4 = −3.",
+      "Work out 4 × 3 = 12.",
+      "Work out 12 − 2 = 10.",
+      "Work out 2 × 10 = 20.",
+      "Work out 4 × 1 = 4.",
+      "Work out 4 − 3 = 1.",
+      "Work out 2 × 1 = 2.",
+      "Work out 2 × 2 = 4.",
+      "Work out 3 × 3 = 9.",
+      "Work out 4 + 9 = 13.",
+      "Work out 3 × 3 = 9.",
+      "Work out 1 × 1 = 1.",
+      "Work out 9 + 1 = 10.",
+      "Work out 4 × 10 = 40.",
+      "Work out 13 − 40 = −27.",
+      "Work out 20 ÷ −3 = −6.66666666667.",
+      "Work out 2 ÷ −3 = −0.666666666667.",
+      "Work out −27 ÷ −3 = 9.",
+      "Assemble the equation with leading coefficient 1: x² + y² − (20/3)x − (2/3)y + 9."
      ],
      "tip": "The ratio was applied the other way round (PB = 2·PA). Here P is 2 times as far from A as from B.",
      "role": "concept",
@@ -68856,9 +69067,19 @@
      ],
      "math": [
       "A point P moves so that it is always the same distance from the point S(−3, 0) as from the line x = 3. Find the equation of the locus of P in the form x = (an expression in y), and type the expression in y.",
-      "PS² = (distance to the line)²: (x + 3)² + y² = (x − 3)²",
-      "Expand; the x² terms cancel: −12x = y²",
-      "Divide by −12: x = −(1/12)y²"
+      "Set the squared distances equal: (x + 3)² + y² = (x − 3)².",
+      "Work out −3 − 3 = −6.",
+      "Work out 2 × −6 = −12.",
+      "Work out −2 × 0 = 0.",
+      "Work out −3 × −3 = 9.",
+      "Work out 0 × 0 = 0.",
+      "Work out 3 × 3 = 9.",
+      "Work out 9 + 0 = 9.",
+      "Work out 9 − 9 = 0.",
+      "Work out 1 ÷ −12 = −0.0833333333333.",
+      "Work out 0 ÷ −12 = 0.",
+      "Work out 0 ÷ −12 = 0.",
+      "After the x squared terms cancel, the resulting expression for x is −(1/12)y²."
      ]
     }
    ],
@@ -68881,9 +69102,26 @@
        ],
        "math": [
         "A point P moves so that its distance from A(−4, −5) is always 2 times its distance from B(−3, −2). Find the equation of the locus of P. Write it as x² + y² + px + qy + r = 0 (the coefficient of x² must be 1) and type the left-hand side.",
-        "Write PA and PB with the distance formula and square PA = 2·PB to remove the roots: (x + 4)² + (y + 5)² = 4[(x + 3)² + (y + 2)²]",
-        "Expand the brackets and collect every term on one side: 3x² + 3y² + 16x + 6y + 11 = 0",
-        "Divide by 3 so that x² has coefficient 1: x² + y² + (16/3)x + 2y + 11/3 = 0"
+        "Work out 2 × 2 = 4.",
+        "Work out 1 − 4 = −3.",
+        "Work out 4 × −3 = −12.",
+        "Work out −12 − −4 = −8.",
+        "Work out 2 × −8 = −16.",
+        "Work out 4 × −2 = −8.",
+        "Work out −8 − −5 = −3.",
+        "Work out 2 × −3 = −6.",
+        "Work out −4 × −4 = 16.",
+        "Work out −5 × −5 = 25.",
+        "Work out 16 + 25 = 41.",
+        "Work out −3 × −3 = 9.",
+        "Work out −2 × −2 = 4.",
+        "Work out 9 + 4 = 13.",
+        "Work out 4 × 13 = 52.",
+        "Work out 41 − 52 = −11.",
+        "Work out −16 ÷ −3 = 5.33333333333.",
+        "Work out −6 ÷ −3 = 2.",
+        "Work out −11 ÷ −3 = 3.66666666667.",
+        "Assemble the equation with leading coefficient 1: x² + y² + (16/3)x + 2y + 11/3."
        ],
        "role": "worked-example",
        "instance": "gen:aslocus:-4,-5,-3,-2,2"
@@ -68906,9 +69144,26 @@
        ],
        "math": [
         "A point P moves so that its distance from A(−4, 1) is always 3 times its distance from B(−2, −3). Find the equation of the locus of P. Write it as x² + y² + px + qy + r = 0 (the coefficient of x² must be 1) and type the left-hand side.",
-        "Write PA and PB with the distance formula and square PA = 3·PB to remove the roots: (x + 4)² + (y − 1)² = 9[(x + 2)² + (y + 3)²]",
-        "Expand the brackets and collect every term on one side: 8x² + 8y² + 28x + 56y + 100 = 0",
-        "Divide by 8 so that x² has coefficient 1: x² + y² + (7/2)x + 7y + 25/2 = 0"
+        "Work out 3 × 3 = 9.",
+        "Work out 1 − 9 = −8.",
+        "Work out 9 × −2 = −18.",
+        "Work out −18 − −4 = −14.",
+        "Work out 2 × −14 = −28.",
+        "Work out 9 × −3 = −27.",
+        "Work out −27 − 1 = −28.",
+        "Work out 2 × −28 = −56.",
+        "Work out −4 × −4 = 16.",
+        "Work out 1 × 1 = 1.",
+        "Work out 16 + 1 = 17.",
+        "Work out −2 × −2 = 4.",
+        "Work out −3 × −3 = 9.",
+        "Work out 4 + 9 = 13.",
+        "Work out 9 × 13 = 117.",
+        "Work out 17 − 117 = −100.",
+        "Work out −28 ÷ −8 = 3.5.",
+        "Work out −56 ÷ −8 = 7.",
+        "Work out −100 ÷ −8 = 12.5.",
+        "Assemble the equation with leading coefficient 1: x² + y² + (7/2)x + 7y + 25/2."
        ],
        "widget": {
         "type": "plane",
@@ -68954,34 +69209,16 @@
      ],
      "guided": "gen:aslocus:1,1,2,2,3",
      "check": "gen:aslocus:2,0,-2,0,3:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Use coordinate distance and section formulas. If a step is slow, practise that skill first.",
-        "Then the method is: Let P be (x, y). Write PA and PB with the distance formula, square both sides to remove the roots, expand, collect all terms on one side and divide by the coefficient of x²."
-       ]
-      }
-     ],
-     "guided": "gen:aslocus:-4,0,0,-3,2",
-     "check": "gen:aslocus:4,-2,-2,3,2"
     }
    ],
    "practice": [
-    "gen:aslocus:-2,-5,-2,-2,3",
-    "gen:aslocus:4,-3,5,0,3:mc",
-    "gen:aslocus:4,5,-5,4,3",
+    "gen:aslocus:-4,0,0,-3,2",
+    "gen:aslocus:-2,-5,-2,-2,3:mc",
+    "gen:aslocus:4,-3,5,0,3",
     "gen:aslocpar:0,6,-2"
    ],
    "transfer": [
-    "gen:aslocus:4,2,-3,-3,3:w",
+    "gen:aslocus:4,5,-5,4,3:w",
     "gen:aslocpar:-6,6,3:w"
    ],
    "retention": [
@@ -69255,8 +69492,18 @@
      ],
      "math": [
       "Find tan θ, where θ is the acute angle between the lines 5x + 4y − 4 = 0 and −x + y + 4 = 0.",
-      "The slope of ax + by + c = 0 is −a/b: the slopes are −5/4 and 1",
-      "tan θ = |(m₁ − m₂)/(1 + m₁m₂)| = |−9/4| ÷ |−1/4| = 9"
+      "Work out 0 − 5 = −5.",
+      "Work out 0 − −1 = 1.",
+      "Work out −5 ÷ 4 = −1.25.",
+      "Work out 1 ÷ 1 = 1.",
+      "Work out −5 × 1 = −5.",
+      "Work out 1 × 4 = 4.",
+      "Work out −5 − 4 = −9.",
+      "Work out 4 × 1 = 4.",
+      "Work out −5 × 1 = −5.",
+      "Work out 4 + −5 = −1.",
+      "Work out −9 ÷ −1 = 9.",
+      "Take the magnitude of the tangent ratio: 9."
      ]
     },
     {
@@ -69814,8 +70061,20 @@
      ],
      "math": [
       "Find the coordinates of the point that divides the segment from A(−5, −1, 3) to B(−4, 3, −2) internally in the ratio 1 : 3. Type it as (x, y, z).",
-      "Weight B by 1 and A by 3: (1·B + 3·A)",
-      "Divide by m + n = 4: (−19/4, 0, 7/4)"
+      "Work out 1 + 3 = 4.",
+      "Work out 1 × −4 = −4.",
+      "Work out 3 × −5 = −15.",
+      "Work out −4 + −15 = −19.",
+      "Work out −19 ÷ 4 = −4.75.",
+      "Work out 1 × 3 = 3.",
+      "Work out 3 × −1 = −3.",
+      "Work out 3 + −3 = 0.",
+      "Work out 0 ÷ 4 = 0.",
+      "Work out 1 × −2 = −2.",
+      "Work out 3 × 3 = 9.",
+      "Work out −2 + 9 = 7.",
+      "Work out 7 ÷ 4 = 1.75.",
+      "Write the three section point coordinates in order: (−19/4, 0, 7/4)."
      ]
     },
     {
@@ -69850,8 +70109,16 @@
      ],
      "math": [
       "Find the centroid of the triangle with vertices A(−2, 0, −3), B(−1, −4, 3) and C(6, −5, 0). Give it as (x, y, z).",
-      "Add the coordinates: (3, −9, 0)",
-      "Divide each by 3: (1, −3, 0)"
+      "Average this coordinate: −2 + (−1) = −3",
+      "Average this coordinate: −3 + 6 = 3",
+      "Average this coordinate: 3 ÷ 3 = 1",
+      "Average this coordinate: 0 + (−4) = −4",
+      "Average this coordinate: −4 + (−5) = −9",
+      "Average this coordinate: −9 ÷ 3 = −3",
+      "Average this coordinate: −3 + 3 = 0",
+      "Average this coordinate: 0 + 0 = 0",
+      "Average this coordinate: 0 ÷ 3 = 0",
+      "Write the three coordinate averages: (1, −3, 0)"
      ]
     },
     {
@@ -70068,9 +70335,16 @@
      ],
      "math": [
       "Find the direction cosines of the line through A(−3, 1, −2) and B(4, −1, −2), directed from A to B. Type them as (l, m, n).",
-      "Direction ratios: B − A = (7, −2, 0)",
-      "Length |AB| = √53",
-      "Divide each ratio by the length: (7√53/53, −2√53/53, 0)"
+      "Work out 4 − −3 = 7.",
+      "Work out −1 − 1 = −2.",
+      "Work out −2 − −2 = 0.",
+      "Work out 7 × 7 = 49.",
+      "Work out −2 × −2 = 4.",
+      "Work out 0 × 0 = 0.",
+      "Work out 49 + 4 = 53.",
+      "Work out 53 + 0 = 53.",
+      "The square root of the sum of squares gives the length, √53.",
+      "Divide every component by the length to get direction cosines (7√53/53, −2√53/53, 0)."
      ],
      "tip": "These are direction ratios; direction cosines are the ratios divided by the length √53, so that l² + m² + n² = 1.",
      "role": "concept",
@@ -70164,9 +70438,16 @@
        ],
        "math": [
         "Find the direction cosines of the line through A(2, 3, −1) and B(1, 1, 2), directed from A to B. Type them as (l, m, n).",
-        "Direction ratios: B − A = (−1, −2, 3)",
-        "Length |AB| = √14",
-        "Divide each ratio by the length: (−√14/14, −√14/7, 3√14/14)"
+        "Work out 1 − 2 = −1.",
+        "Work out 1 − 3 = −2.",
+        "Work out 2 − −1 = 3.",
+        "Work out −1 × −1 = 1.",
+        "Work out −2 × −2 = 4.",
+        "Work out 3 × 3 = 9.",
+        "Work out 1 + 4 = 5.",
+        "Work out 5 + 9 = 14.",
+        "The square root of the sum of squares gives the length, √14.",
+        "Divide every component by the length to get direction cosines (−√14/14, −√14/7, 3√14/14)."
        ],
        "role": "worked-example",
        "instance": "gen:asdcos:2,3,-1,1,1,2"
@@ -70189,9 +70470,16 @@
        ],
        "math": [
         "Find the direction cosines of the line through A(0, 2, −4) and B(−4, 4, 2), directed from A to B. Type them as (l, m, n).",
-        "Direction ratios: B − A = (−4, 2, 6)",
-        "Length |AB| = 2√14",
-        "Divide each ratio by the length: (−√14/7, √14/14, 3√14/14)"
+        "Work out −4 − 0 = −4.",
+        "Work out 4 − 2 = 2.",
+        "Work out 2 − −4 = 6.",
+        "Work out −4 × −4 = 16.",
+        "Work out 2 × 2 = 4.",
+        "Work out 6 × 6 = 36.",
+        "Work out 16 + 4 = 20.",
+        "Work out 20 + 36 = 56.",
+        "The square root of the sum of squares gives the length, 2√14.",
+        "Divide every component by the length to get direction cosines (−√14/7, √14/14, 3√14/14)."
        ],
        "role": "strategy",
        "instance": "gen:asdcos:0,2,-4,-4,4,2"
@@ -70221,30 +70509,12 @@
      ],
      "guided": "gen:asdcos:4,-4,1,0,-1,4",
      "check": "gen:asdcos:4,3,-1,4,3,2:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Locate points in three dimensions. If a step is slow, practise that skill first.",
-        "Then the method is: Find the direction ratios B − A, find the length √(a² + b² + c²), and divide each ratio by it."
-       ]
-      }
-     ],
-     "guided": "gen:asdcos:-2,4,2,-3,0,-2",
-     "check": "gen:asdcos:-3,2,-4,3,1,-1"
     }
    ],
    "practice": [
-    "gen:asdcos:3,4,2,2,-2,3",
-    "gen:asdcos:-2,-1,-4,-2,2,2:mc",
-    "gen:asdcos:2,1,0,-3,4,-2",
+    "gen:asdcos:-2,4,2,-3,0,-2",
+    "gen:asdcos:3,4,2,2,-2,3:mc",
+    "gen:asdcos:-2,-1,-4,-2,2,2",
     "gen:aslrel:2,2,-1,0,1",
     "gen:asangl:3,-2,-1,-2,1,2",
     "gen:asfoot:-3,1,1,-2,-1,2,2,-1",
@@ -70252,7 +70522,7 @@
     "gen:asint3:0,1,0,3,11,-1,-1"
    ],
    "transfer": [
-    "gen:asdcos:-3,4,4,-3,4,1:w",
+    "gen:asdcos:2,1,0,-3,4,-2:w",
     "gen:aslrel:4,5,-2,2,0:w",
     "gen:asangl:1,0,-3,-2,0,2:w"
    ],
@@ -70325,9 +70595,29 @@
      ],
      "math": [
       "Find the shortest distance between the lines r⃗ = (2î − ĵ) + λ(î − ĵ + k̂) and r⃗ = (2î − ĵ − k̂) + μ(−2î − ĵ − k̂).",
-      "The common perpendicular is u × v = (2, −1, −3)",
-      "The vector joining the given points: B − A = (0, 0, −1)",
-      "Shortest distance = |(B − A)·(u × v)|/|u × v| = 3/√14 = 3√14/14"
+      "Work out −1 × −1 = 1.",
+      "Work out 1 × −1 = −1.",
+      "Work out 1 − −1 = 2.",
+      "Work out 1 × −2 = −2.",
+      "Work out 1 × −1 = −1.",
+      "Work out −2 − −1 = −1.",
+      "Work out 1 × −1 = −1.",
+      "Work out −1 × −2 = 2.",
+      "Work out −1 − 2 = −3.",
+      "Work out 2 − 2 = 0.",
+      "Work out −1 − −1 = 0.",
+      "Work out −1 − 0 = −1.",
+      "Work out 2 × 0 = 0.",
+      "Work out −1 × 0 = 0.",
+      "Work out −3 × −1 = 3.",
+      "Work out 0 + 0 = 0.",
+      "Work out 0 + 3 = 3.",
+      "Work out 2 × 2 = 4.",
+      "Work out −1 × −1 = 1.",
+      "Work out −3 × −3 = 9.",
+      "Work out 4 + 1 = 5.",
+      "Work out 5 + 9 = 14.",
+      "Divide the absolute dot product by the normal length to get exact distance 3√14/14."
      ],
      "tip": "The distance between the two points written in the equations was found; the shortest distance is measured along the common perpendicular u × v.",
      "role": "concept",
@@ -70365,9 +70655,29 @@
        ],
        "math": [
         "Find the shortest distance between the lines r⃗ = (î − 2k̂) + λ(−2î + 2k̂) and r⃗ = (4î − 2ĵ − 5k̂) + μ(2î + 2ĵ).",
-        "The common perpendicular is u × v = (−4, 4, −4)",
-        "The vector joining the given points: B − A = (3, −2, −3)",
-        "Shortest distance = |(B − A)·(u × v)|/|u × v| = 8/√48 = 2√3/3"
+        "Work out 0 × 0 = 0.",
+        "Work out 2 × 2 = 4.",
+        "Work out 0 − 4 = −4.",
+        "Work out 2 × 2 = 4.",
+        "Work out −2 × 0 = 0.",
+        "Work out 4 − 0 = 4.",
+        "Work out −2 × 2 = −4.",
+        "Work out 0 × 2 = 0.",
+        "Work out −4 − 0 = −4.",
+        "Work out 4 − 1 = 3.",
+        "Work out −2 − 0 = −2.",
+        "Work out −5 − −2 = −3.",
+        "Work out −4 × 3 = −12.",
+        "Work out 4 × −2 = −8.",
+        "Work out −4 × −3 = 12.",
+        "Work out −12 + −8 = −20.",
+        "Work out −20 + 12 = −8.",
+        "Work out −4 × −4 = 16.",
+        "Work out 4 × 4 = 16.",
+        "Work out −4 × −4 = 16.",
+        "Work out 16 + 16 = 32.",
+        "Work out 32 + 16 = 48.",
+        "Divide the absolute dot product by the normal length to get exact distance 2√3/3."
        ],
        "role": "worked-example",
        "instance": "gen:asskew:-2,0,2,2,2,0,3,-2,-3"
@@ -70390,9 +70700,29 @@
        ],
        "math": [
         "Find the shortest distance between the lines r⃗ = λ(−2î − 2k̂) and r⃗ = (−î − 3ĵ + k̂) + μ(2î + ĵ).",
-        "The common perpendicular is u × v = (2, −4, −2)",
-        "The vector joining the given points: B − A = (−1, −3, 1)",
-        "Shortest distance = |(B − A)·(u × v)|/|u × v| = 8/√24 = 2√6/3"
+        "Work out 0 × 0 = 0.",
+        "Work out −2 × 1 = −2.",
+        "Work out 0 − −2 = 2.",
+        "Work out −2 × 2 = −4.",
+        "Work out −2 × 0 = 0.",
+        "Work out −4 − 0 = −4.",
+        "Work out −2 × 1 = −2.",
+        "Work out 0 × 2 = 0.",
+        "Work out −2 − 0 = −2.",
+        "Work out −1 − 0 = −1.",
+        "Work out −3 − 0 = −3.",
+        "Work out 1 − 0 = 1.",
+        "Work out 2 × −1 = −2.",
+        "Work out −4 × −3 = 12.",
+        "Work out −2 × 1 = −2.",
+        "Work out −2 + 12 = 10.",
+        "Work out 10 + −2 = 8.",
+        "Work out 2 × 2 = 4.",
+        "Work out −4 × −4 = 16.",
+        "Work out −2 × −2 = 4.",
+        "Work out 4 + 16 = 20.",
+        "Work out 20 + 4 = 24.",
+        "Divide the absolute dot product by the normal length to get exact distance 2√6/3."
        ],
        "role": "strategy",
        "instance": "gen:asskew:-2,0,-2,2,1,0,-1,-3,1"
@@ -70422,34 +70752,16 @@
      ],
      "guided": "gen:asskew:0,1,0,2,1,0,-2,-1,3",
      "check": "gen:asskew:1,-1,1,1,-1,-2,-2,-2,2:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Use dot and cross products; Represent lines in space. If a step is slow, practise that skill first.",
-        "Then the method is: Work out u × v, then d = |(B − A)·(u × v)| / |u × v|."
-       ]
-      }
-     ],
-     "guided": "gen:asskew:0,0,-2,1,1,2,-1,0,3",
-     "check": "gen:asskew:1,-2,2,-1,-1,1,0,1,3"
     }
    ],
    "practice": [
-    "gen:asskew:-2,-1,-2,-2,1,1,1,2,-3",
-    "gen:asskew:2,0,-2,1,-2,-2,3,-2,-3:mc",
-    "gen:asskew:1,0,2,-1,-2,-2,3,2,-2",
+    "gen:asskew:0,0,-2,1,1,2,-1,0,3",
+    "gen:asskew:-2,-1,-2,-2,1,1,1,2,-3:mc",
+    "gen:asskew:2,0,-2,1,-2,-2,3,-2,-3",
     "gen:asparl3:1,2,-2,-1,3,2,3"
    ],
    "transfer": [
-    "gen:asskew:-2,-1,1,2,-2,-1,-2,-1,2:w",
+    "gen:asskew:1,0,2,-1,-2,-2,3,2,-2:w",
     "gen:asparl3:2,-1,-1,-2,1,1,-2:w"
    ],
    "retention": [
@@ -70748,8 +71060,13 @@
      ],
      "math": [
       "Write (3 + 2i)(−5 + 6i) in the form x + iy. Type the answer as the pair (x, y).",
-      "Multiply every part by every part: −15 + 8i + 12i²",
-      "Use i² = −1 and collect: (−27, 8)"
+      "Work out 3 × −5 = −15.",
+      "Work out 2 × 6 = 12.",
+      "Work out 3 × 6 = 18.",
+      "Work out 2 × −5 = −10.",
+      "Work out −15 − 12 = −27.",
+      "Work out 18 + −10 = 8.",
+      "Read the real and imaginary parts: (−27, 8)."
      ],
      "tip": "Only the real parts and the imaginary parts were multiplied together; every part of one bracket multiplies every part of the other.",
      "role": "concept",
@@ -70763,8 +71080,14 @@
      ],
      "math": [
       "Find |z|, where z = (−4 − 2i)(2).",
-      "The moduli: |z₁| = 2√5, |z₂| = 2",
-      "|z₁z₂| = |z₁||z₂| = 4√5"
+      "Work out −4 × −4 = 16.",
+      "Work out −2 × −2 = 4.",
+      "Work out 16 + 4 = 20.",
+      "Work out 2 × 2 = 4.",
+      "Work out 0 × 0 = 0.",
+      "Work out 4 + 0 = 4.",
+      "Work out 20 × 4 = 80.",
+      "Combine the moduli in exact radical form: 4√5."
      ]
     },
     {
@@ -70801,8 +71124,9 @@
      ],
      "math": [
       "Write (1 + 4i) + (3 − 3i) in the form x + iy. Type the answer as the pair (x, y).",
-      "Real parts: 1 and 3 give 4",
-      "Imaginary parts: 4 and −3 give 1"
+      "Work out 1 + 3 = 4.",
+      "Work out 4 + −3 = 1.",
+      "Read the ordered pair of real and imaginary parts: (4, 1)."
      ]
     },
     {
@@ -70813,8 +71137,14 @@
      ],
      "math": [
       "Find z̄₁ z₂, where z₁ = −1 − i and z₂ = 3 + 3i, in the form x + iy. Type it as the pair (x, y).",
-      "The conjugate of −1 − i is −1 + i",
-      "Work it out: (−6, 0)"
+      "Work out 0 − −1 = 1.",
+      "Work out −1 × 3 = −3.",
+      "Work out 1 × 3 = 3.",
+      "Work out −1 × 3 = −3.",
+      "Work out 1 × 3 = 3.",
+      "Work out −3 − 3 = −6.",
+      "Work out −3 + 3 = 0.",
+      "Read the real and imaginary parts: (−6, 0)."
      ]
     }
    ],
@@ -70837,8 +71167,13 @@
        ],
        "math": [
         "Write (−3 − 5i)(−2 − 2i) in the form x + iy. Type the answer as the pair (x, y).",
-        "Multiply every part by every part: 6 + 16i + 10i²",
-        "Use i² = −1 and collect: (−4, 16)"
+        "Work out −3 × −2 = 6.",
+        "Work out −5 × −2 = 10.",
+        "Work out −3 × −2 = 6.",
+        "Work out −5 × −2 = 10.",
+        "Work out 6 − 10 = −4.",
+        "Work out 6 + 10 = 16.",
+        "Read the real and imaginary parts: (−4, 16)."
        ],
        "role": "worked-example",
        "instance": "gen:ascop:-3,-5,-2,-2,0"
@@ -70861,8 +71196,19 @@
        ],
        "math": [
         "Write (1 − 4i) ÷ (5 − 5i) in the form x + iy. Type the answer as the pair (x, y).",
-        "Multiply the top and bottom by the conjugate 5 + 5i: (25 − 15i)/50",
-        "Split into real and imaginary parts: (1/2, −3/10)"
+        "Work out 0 − −5 = 5.",
+        "Work out 1 × 5 = 5.",
+        "Work out −4 × 5 = −20.",
+        "Work out 1 × 5 = 5.",
+        "Work out −4 × 5 = −20.",
+        "Work out 5 − −20 = 25.",
+        "Work out 5 + −20 = −15.",
+        "Work out 5 × 5 = 25.",
+        "Work out −5 × −5 = 25.",
+        "Work out 25 + 25 = 50.",
+        "Work out 25 ÷ 50 = 0.5.",
+        "Work out −15 ÷ 50 = −0.3.",
+        "Read the real and imaginary parts: (1/2, −3/10)."
        ],
        "role": "strategy",
        "instance": "gen:ascop:1,-4,5,-5,1"
@@ -70993,9 +71339,14 @@
      ],
      "math": [
       "z₁ = 4(cos (−5π/6) + i sin (−5π/6)) and z₂ = 4(cos (−π/2) + i sin (−π/2)). Find the principal argument θ (−π < θ ≤ π) of z₁/z₂. Write θ in radians, in terms of π (you may type pi).",
-      "(The modulus is r₁/r₂ = 1; it does not change the argument.)",
-      "Subtract the arguments: −π/3",
-      "The principal argument (add or subtract 2π if needed): −π/3"
+      "Work out 4 ÷ 4 = 1.",
+      "Read the angle as −5 sixths of π.",
+      "Read the angle as −3 sixths of π.",
+      "Work in sixths of π. Work out −5 − −3 = −2.",
+      "The fraction reduces by a common factor of 2.",
+      "Work out −2 ÷ 2 = −1.",
+      "Work out 6 ÷ 2 = 3.",
+      "Write the principal argument as an angle: −π/3."
      ]
     }
    ],
@@ -71176,8 +71527,10 @@
      ],
      "math": [
       "In the Argand plane, the points z with |3z − (5 + 5i)| = 4 form a circle. Find its centre x₀ + iy₀ and its radius r. Type them as (x₀, y₀, r).",
-      "Divide by 3: |z − (5 + 5i)/3| = 4/3",
-      "|z − w| = r is the circle with centre w and radius r: (5/3, 5/3, 4/3)"
+      "Work out 5 ÷ 3 = 1.66666666667.",
+      "Work out 5 ÷ 3 = 1.66666666667.",
+      "Work out 4 ÷ 3 = 1.33333333333.",
+      "Write the centre and radius in order: (5/3, 5/3, 4/3)."
      ],
      "tip": "|z − w| = r has centre w (not −w): read the centre with the sign it has after the minus.",
      "role": "concept",
@@ -71203,9 +71556,21 @@
        ],
        "math": [
         "In the Argand plane, the points z with |z − (2 + 4i)| = 2|z − (−3 − i)| form a circle. Find its centre x₀ + iy₀ and its radius r. Type them as (x₀, y₀, r).",
-        "Write z = x + iy and square: |z − z₁|² = 4|z − z₂|²",
-        "Expand and divide by 3: x² + y² + (28/3)x + (16/3)y + 20/3 = 0",
-        "Complete the squares to read the centre and radius: (−14/3, −8/3, 10√2/3)"
+        "Work out 2 × 2 = 4.",
+        "Work out 4 − 1 = 3.",
+        "Work out −3 × 4 = −12.",
+        "Work out −12 − 2 = −14.",
+        "Work out −1 × 4 = −4.",
+        "Work out −4 − 4 = −8.",
+        "Work out −14 ÷ 3 = −4.66666666667.",
+        "Work out −8 ÷ 3 = −2.66666666667.",
+        "Work out 2 − −3 = 5.",
+        "Work out 4 − −1 = 5.",
+        "Work out 5 × 5 = 25.",
+        "Work out 5 × 5 = 25.",
+        "Work out 25 + 25 = 50.",
+        "Scale the exact separation of the fixed centres to get radius 10√2/3.",
+        "Write the centre and radius in order: (−14/3, −8/3, 10√2/3)."
        ],
        "role": "worked-example",
        "instance": "gen:ascloc:0,2,4,-3,-1,2"
@@ -71228,9 +71593,21 @@
        ],
        "math": [
         "In the Argand plane, the points z with |z − (−4 + 3i)| = 2|z − (2 − 4i)| form a circle. Find its centre x₀ + iy₀ and its radius r. Type them as (x₀, y₀, r).",
-        "Write z = x + iy and square: |z − z₁|² = 4|z − z₂|²",
-        "Expand and divide by 3: x² + y² − 8x + (38/3)y + 55/3 = 0",
-        "Complete the squares to read the centre and radius: (4, −19/3, 2√85/3)"
+        "Work out 2 × 2 = 4.",
+        "Work out 4 − 1 = 3.",
+        "Work out 2 × 4 = 8.",
+        "Work out 8 − −4 = 12.",
+        "Work out −4 × 4 = −16.",
+        "Work out −16 − 3 = −19.",
+        "Work out 12 ÷ 3 = 4.",
+        "Work out −19 ÷ 3 = −6.33333333333.",
+        "Work out −4 − 2 = −6.",
+        "Work out 3 − −4 = 7.",
+        "Work out −6 × −6 = 36.",
+        "Work out 7 × 7 = 49.",
+        "Work out 36 + 49 = 85.",
+        "Scale the exact separation of the fixed centres to get radius 2√85/3.",
+        "Write the centre and radius in order: (4, −19/3, 2√85/3)."
        ],
        "role": "strategy",
        "instance": "gen:ascloc:0,-4,3,2,-4,2"
@@ -71313,9 +71690,20 @@
      ],
      "math": [
       "Use de Moivre's theorem to write (1 + √3 i)⁶ in the form x + iy. Type the answer as (x, y).",
-      "In polar form the base is 2(cos π/3 + i sin π/3)",
-      "De Moivre: raise the modulus to the power 6 and multiply the argument by 6: 64(cos 2π + i sin 2π)",
-      "Evaluate cos and sin of 2π: (64, 0)"
+      "Write the base in polar form: 2(cos π/3 + i sin π/3).",
+      "The working gives 1.",
+      "The working gives 6.",
+      "Work out 1 × 6 = 6.",
+      "The working gives 3.",
+      "Work out 6 ÷ 3 = 2.",
+      "Work out 3 ÷ 3 = 1.",
+      "Work out 2 × 2 = 4.",
+      "Work out 4 × 2 = 8.",
+      "Work out 8 × 2 = 16.",
+      "Work out 16 × 2 = 32.",
+      "Work out 32 × 2 = 64.",
+      "The raised modulus scales the unit direction at the multiplied angle.",
+      "Read the exact sine and cosine and scale by the new modulus to obtain (64, 0)."
      ],
      "tip": "Each part was raised to the power separately, giving xⁿ + yⁿi; (x + iy)ⁿ cannot be found that way. Use the polar form.",
      "role": "concept",
@@ -71329,9 +71717,16 @@
      ],
      "math": [
       "Solve z³ = −8. Every solution has modulus 2. Give the arguments θ of all the solutions, with 0 ≤ θ < 2π, as the numbers k with θ = kπ, separated by commas (for example 1/4, 5/4).",
-      "Write the right-hand side with all its arguments: 8(cos(π + 2mπ) + i sin(π + 2mπ))",
-      "Take the nth root: θ = (π + 2mπ)/3, m = 0, 1, …, 2",
-      "So k = 1/3, 1, 5/3"
+      "All roots have radius 2; take the base angle and add a whole turn for each root.",
+      "Work out 4 × 3 = 12.",
+      "Work out 4 ÷ 12 = 0.333333333333.",
+      "Work out 8 × 1 = 8.",
+      "Work out 4 + 8 = 12.",
+      "Work out 12 ÷ 12 = 1.",
+      "Work out 8 × 2 = 16.",
+      "Work out 4 + 16 = 20.",
+      "Work out 20 ÷ 12 = 1.66666666667.",
+      "List the fractional multiples of π, in increasing order."
      ]
     }
    ],
@@ -71354,9 +71749,19 @@
        ],
        "math": [
         "Use de Moivre's theorem to write (1 + √3 i)⁷ in the form x + iy. Type the answer as (x, y).",
-        "In polar form the base is 2(cos π/3 + i sin π/3)",
-        "De Moivre: raise the modulus to the power 7 and multiply the argument by 7: 128(cos 7π/3 + i sin 7π/3)",
-        "Evaluate cos and sin of 7π/3: (64, 64√3)"
+        "Write the base in polar form: 2(cos π/3 + i sin π/3).",
+        "The working gives 1.",
+        "The working gives 7.",
+        "Work out 1 × 7 = 7.",
+        "The working gives 3.",
+        "Work out 2 × 2 = 4.",
+        "Work out 4 × 2 = 8.",
+        "Work out 8 × 2 = 16.",
+        "Work out 16 × 2 = 32.",
+        "Work out 32 × 2 = 64.",
+        "Work out 64 × 2 = 128.",
+        "The raised modulus scales the unit direction at the multiplied angle.",
+        "Read the exact sine and cosine and scale by the new modulus to obtain (64, 64√3)."
        ],
        "role": "worked-example",
        "instance": "gen:asdemo:7,7"
@@ -71379,9 +71784,16 @@
        ],
        "math": [
         "Use de Moivre's theorem to write (1 + √3 i)⁴ in the form x + iy. Type the answer as (x, y).",
-        "In polar form the base is 2(cos π/3 + i sin π/3)",
-        "De Moivre: raise the modulus to the power 4 and multiply the argument by 4: 16(cos 4π/3 + i sin 4π/3)",
-        "Evaluate cos and sin of 4π/3: (−8, −8√3)"
+        "Write the base in polar form: 2(cos π/3 + i sin π/3).",
+        "The working gives 1.",
+        "The working gives 4.",
+        "Work out 1 × 4 = 4.",
+        "The working gives 3.",
+        "Work out 2 × 2 = 4.",
+        "Work out 4 × 2 = 8.",
+        "Work out 8 × 2 = 16.",
+        "The raised modulus scales the unit direction at the multiplied angle.",
+        "Read the exact sine and cosine and scale by the new modulus to obtain (−8, −8√3)."
        ],
        "role": "strategy",
        "instance": "gen:asdemo:7,4"
@@ -71411,34 +71823,16 @@
      ],
      "guided": "gen:asdemo:0,11",
      "check": "gen:asdemo:1,12:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Write complex numbers in modulus-argument (polar) form; Use trigonometric functions and identities. If a step is slow, practise that skill first.",
-        "Then the method is: Write the base as r(cos θ + i sin θ), apply de Moivre's theorem, then evaluate cos nθ and sin nθ exactly."
-       ]
-      }
-     ],
-     "guided": "gen:asdemo:0,10",
-     "check": "gen:asdemo:2,8"
     }
    ],
    "practice": [
-    "gen:asdemo:1,10",
-    "gen:asdemo:1,11:mc",
-    "gen:asdemo:3,10",
+    "gen:asdemo:0,10",
+    "gen:asdemo:1,10:mc",
+    "gen:asdemo:1,11",
     "gen:asroot:4,6,2"
    ],
    "transfer": [
-    "gen:asdemo:3,11:w"
+    "gen:asdemo:3,10:w"
    ],
    "retention": [
     "gen:asdemo:7,9",
@@ -71713,10 +72107,16 @@
      ],
      "math": [
       "A die is thrown. If it shows a 1, 2 or 3, a ball is drawn from Bag I, which has 6 red and 1 black balls; otherwise a ball is drawn from Bag II, which has 6 red and 5 black balls. The ball drawn is red. Find the probability that it was drawn from Bag I.",
-      "Bag I and red: 1/2 × 6/7",
-      "Bag II and red: 1/2 × 6/11",
-      "Add the two branches: P(red), the total probability",
-      "Bayes: P(Bag I | red) = P(Bag I and red) ÷ P(red)"
+      "Compare equally likely red outcomes by allowing one candidate draw from each bag.",
+      "Work out 6 + 1 = 7.",
+      "Work out 6 + 5 = 11.",
+      "Work out 6 − 3 = 3.",
+      "Work out 3 × 6 = 18.",
+      "Work out 18 × 11 = 198.",
+      "Work out 3 × 6 = 18.",
+      "Work out 18 × 7 = 126.",
+      "Work out 198 + 126 = 324.",
+      "Work out 198 ÷ 324 = 0.611111111111."
      ]
     }
    ],
@@ -71901,9 +72301,17 @@
      ],
      "math": [
       "X has a binomial distribution with n = 3 and p = 4/7. Find P(X ≤ 1).",
-      "For a binomial distribution: P(X = k) = 3Cₖ (4/7)ᵏ (3/7)^(3 − k)",
-      "Add P(X = k) for k = 0, 1",
-      "That sum is the answer"
+      "All ordered sequences have a common denominator. Count the sequences with each requested number of successes.",
+      "Work out 7 − 4 = 3.",
+      "Work out 3 × 3 = 9.",
+      "Work out 9 × 3 = 27.",
+      "Work out 7 × 7 = 49.",
+      "Work out 49 × 7 = 343.",
+      "Choose the 1 success positions out of 3 trials. There are 3 ways.",
+      "Work out 4 × 9 = 36.",
+      "Work out 36 × 3 = 108.",
+      "Work out 27 + 108 = 135.",
+      "Work out 135 ÷ 343 = 0.393586005831."
      ],
      "tip": "'At most 1' includes every value from 0 up to 1, not only X = 1.",
      "role": "concept",
@@ -71917,8 +72325,13 @@
      ],
      "math": [
       "X has a binomial distribution with n = 7 and p = 1/4. Find the mean and the variance of X. Type them as (mean, variance).",
-      "Mean = np = 7 × 1/4 = 7/4",
-      "Variance = npq = 7 × 1/4 × 3/4 = 21/16"
+      "Work out 4 − 1 = 3.",
+      "Work out 7 × 1 = 7.",
+      "Work out 7 ÷ 4 = 1.75.",
+      "Work out 7 × 3 = 21.",
+      "Work out 4 × 4 = 16.",
+      "Work out 21 ÷ 16 = 1.3125.",
+      "Read the two results in the requested order: (7/4, 21/16)."
      ]
     },
     {
@@ -71953,9 +72366,13 @@
        ],
        "math": [
         "X has a binomial distribution with n = 3 and p = 5/9. Find P(X = 3).",
-        "For a binomial distribution: P(X = k) = 3Cₖ (5/9)ᵏ (4/9)^(3 − k)",
-        "Add P(X = k) for k = 3",
-        "That sum is the answer"
+        "All ordered sequences have a common denominator. Count the sequences with each requested number of successes.",
+        "Work out 9 − 5 = 4.",
+        "Work out 5 × 5 = 25.",
+        "Work out 25 × 5 = 125.",
+        "Work out 9 × 9 = 81.",
+        "Work out 81 × 9 = 729.",
+        "Work out 125 ÷ 729 = 0.17146776406."
        ],
        "role": "worked-example",
        "instance": "gen:asbinom:3,5,9,3,0"
@@ -71978,9 +72395,20 @@
        ],
        "math": [
         "X has a binomial distribution with n = 4 and p = 2/5. Find P(X ≥ 2).",
-        "For a binomial distribution: P(X = k) = 4Cₖ (2/5)ᵏ (3/5)^(4 − k)",
-        "Add P(X = k) for k = 0, 1",
-        "Use the complement: subtract that sum from 1"
+        "All ordered sequences have a common denominator. Count the sequences with each requested number of successes.",
+        "Work out 5 − 2 = 3.",
+        "Work out 3 × 3 = 9.",
+        "Work out 9 × 3 = 27.",
+        "Work out 27 × 3 = 81.",
+        "Work out 5 × 5 = 25.",
+        "Work out 25 × 5 = 125.",
+        "Work out 125 × 5 = 625.",
+        "Choose the 1 success positions out of 4 trials. There are 4 ways.",
+        "Work out 2 × 27 = 54.",
+        "Work out 54 × 4 = 216.",
+        "Work out 81 + 216 = 297.",
+        "Work out 625 − 297 = 328.",
+        "Work out 328 ÷ 625 = 0.5248."
        ],
        "role": "strategy",
        "instance": "gen:asbinom:4,2,5,2,1"
@@ -72010,35 +72438,17 @@
      ],
      "guided": "gen:asbinom:2,2,7,0,0",
      "check": "gen:asbinom:3,5,8,1,1:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Count permutations and combinations. If a step is slow, practise that skill first.",
-        "Then the method is: Use P(X = k) = nCk pᵏ qⁿ⁻ᵏ with q = 1 − p. For 'at least' or 'at most', add the values needed, or use 1 minus the complement when that is shorter."
-       ]
-      }
-     ],
-     "guided": "gen:asbinom:4,2,5,2,0",
-     "check": "gen:asbinom:3,5,8,1,0"
     }
    ],
    "practice": [
-    "gen:asbinom:6,2,3,3,0",
-    "gen:asbinom:3,1,7,1,1:mc",
-    "gen:asbinom:6,2,3,3,1",
+    "gen:asbinom:4,2,5,2,0",
+    "gen:asbinom:6,2,3,3,0:mc",
+    "gen:asbinom:3,1,7,1,1",
     "gen:asbinmv:14,1,2,1",
     "gen:asbern:3,1,9,5,-1"
    ],
    "transfer": [
-    "gen:asbinom:3,1,7,1,2:w",
+    "gen:asbinom:6,2,3,3,1:w",
     "gen:asbinmv:7,1,4,1:w"
    ],
    "retention": [
@@ -72135,8 +72545,8 @@
      ],
      "math": [
       "A random variable X has mean E(X) = 4. Find E(−3X + 5).",
-      "Use E(cX + d) = cE(X) + d",
-      "= −7"
+      "Work out −3 × 4 = −12.",
+      "Work out −12 + 5 = −7."
      ]
     }
    ],
@@ -72485,7 +72895,14 @@
      ],
      "math": [
       "The probability distribution of a random variable X is given in the table. Find the mean E(X).",
-      "E(X) = Σ x P(x) = 1 × 3/11 + 2 × 2/11 + 3 × 2/11 + 4 × 4/11 = 29/11"
+      "Work out 1 × 3 = 3.",
+      "Work out 2 × 2 = 4.",
+      "Work out 3 × 2 = 6.",
+      "Work out 4 × 4 = 16.",
+      "Work out 3 + 4 = 7.",
+      "Work out 7 + 6 = 13.",
+      "Work out 13 + 16 = 29.",
+      "Work out 29 ÷ 11 = 29/11."
      ],
      "tip": "The four values were averaged as if equally likely; each value must be weighted by its probability.",
      "role": "concept",
@@ -72529,8 +72946,10 @@
      ],
      "math": [
       "Two fair dice are thrown, and the random variable X is the sum of the two numbers shown. Find P(X = 9).",
-      "The sample space has 36 equally likely outcomes",
-      "1/9 of the probability belongs to the event"
+      "The working gives 6.",
+      "Work out 6 × 6 = 36.",
+      "The working gives 4.",
+      "Work out 4 ÷ 36 = 1/9."
      ]
     }
    ],
@@ -72553,7 +72972,14 @@
        ],
        "math": [
         "The probability distribution of a random variable X is given in the table. Find the mean E(X).",
-        "E(X) = Σ x P(x) = 0 × 3/13 + 1 × 3/13 + 2 × 3/13 + 3 × 4/13 = 21/13"
+        "Work out 0 × 3 = 0.",
+        "Work out 1 × 3 = 3.",
+        "Work out 2 × 3 = 6.",
+        "Work out 3 × 4 = 12.",
+        "Work out 0 + 3 = 3.",
+        "Work out 3 + 6 = 9.",
+        "Work out 9 + 12 = 21.",
+        "Work out 21 ÷ 13 = 21/13."
        ],
        "role": "worked-example",
        "instance": "gen:atrvmean:0,3,3,3,4"
@@ -72576,7 +73002,14 @@
        ],
        "math": [
         "The probability distribution of a random variable X is given in the table. Find the mean E(X).",
-        "E(X) = Σ x P(x) = 0 × 1/9 + 1 × 2/9 + 2 × 1/3 + 3 × 1/3 = 17/9"
+        "Work out 0 × 1 = 0.",
+        "Work out 1 × 2 = 2.",
+        "Work out 2 × 3 = 6.",
+        "Work out 3 × 3 = 9.",
+        "Work out 0 + 2 = 2.",
+        "Work out 2 + 6 = 8.",
+        "Work out 8 + 9 = 17.",
+        "Work out 17 ÷ 9 = 17/9."
        ],
        "role": "strategy",
        "instance": "gen:atrvmean:0,1,2,3,3"
@@ -72675,9 +73108,17 @@
      ],
      "math": [
       "A die is thrown. If it shows 1, 2, 3 or 4, a ball is drawn from Bag I, which has 4 red and 3 black balls; otherwise a ball is drawn from Bag II, which has 4 red and 2 black balls. Find the probability that the ball drawn is red.",
-      "P(Bag I) × P(red | Bag I) = 2/3 × 4/7 = 8/21",
-      "P(Bag II) × P(red | Bag II) = 1/3 × 2/3 = 2/9",
-      "Add the two cases: P(red) = 38/63"
+      "Work out 4 + 3 = 7.",
+      "Work out 4 + 2 = 6.",
+      "Work out 6 − 4 = 2.",
+      "Work out 4 × 4 = 16.",
+      "Work out 16 × 6 = 96.",
+      "Work out 2 × 4 = 8.",
+      "Work out 8 × 7 = 56.",
+      "Work out 96 + 56 = 152.",
+      "Work out 7 × 6 = 42.",
+      "Work out 42 × 6 = 252.",
+      "Work out 152 ÷ 252 = 38/63."
      ],
      "tip": "The two bags were treated as equally likely; the die chooses Bag I with probability 4/6, not 1/2.",
      "role": "concept",
@@ -72703,9 +73144,17 @@
        ],
        "math": [
         "A die is thrown. If it shows 1, 2, 3 or 4, a ball is drawn from Bag I, which has 5 red and 4 black balls; otherwise a ball is drawn from Bag II, which has 1 red and 1 black balls. Find the probability that the ball drawn is red.",
-        "P(Bag I) × P(red | Bag I) = 2/3 × 5/9 = 10/27",
-        "P(Bag II) × P(red | Bag II) = 1/3 × 1/2 = 1/6",
-        "Add the two cases: P(red) = 29/54"
+        "Work out 5 + 4 = 9.",
+        "Work out 1 + 1 = 2.",
+        "Work out 6 − 4 = 2.",
+        "Work out 4 × 5 = 20.",
+        "Work out 20 × 2 = 40.",
+        "Work out 2 × 1 = 2.",
+        "Work out 2 × 9 = 18.",
+        "Work out 40 + 18 = 58.",
+        "Work out 9 × 2 = 18.",
+        "Work out 18 × 6 = 108.",
+        "Work out 58 ÷ 108 = 29/54."
        ],
        "role": "worked-example",
        "instance": "gen:attotal:4,5,4,1,1"
@@ -72728,9 +73177,17 @@
        ],
        "math": [
         "A die is thrown. If it shows 1, 2, 3, 4 or 5, a ball is drawn from Bag I, which has 1 red and 2 black balls; otherwise a ball is drawn from Bag II, which has 2 red and 1 black balls. Find the probability that the ball drawn is red.",
-        "P(Bag I) × P(red | Bag I) = 5/6 × 1/3 = 5/18",
-        "P(Bag II) × P(red | Bag II) = 1/6 × 2/3 = 1/9",
-        "Add the two cases: P(red) = 7/18"
+        "Work out 1 + 2 = 3.",
+        "Work out 2 + 1 = 3.",
+        "Work out 6 − 5 = 1.",
+        "Work out 5 × 1 = 5.",
+        "Work out 5 × 3 = 15.",
+        "Work out 1 × 2 = 2.",
+        "Work out 2 × 3 = 6.",
+        "Work out 15 + 6 = 21.",
+        "Work out 3 × 3 = 9.",
+        "Work out 9 × 6 = 54.",
+        "Work out 21 ÷ 54 = 7/18."
        ],
        "role": "strategy",
        "instance": "gen:attotal:5,1,2,2,1"
@@ -72760,33 +73217,15 @@
      ],
      "guided": "gen:attotal:4,4,2,3,6",
      "check": "gen:attotal:5,3,3,6,5:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Calculate conditional probabilities. If a step is slow, practise that skill first.",
-        "Then the method is: List the cases, multiply the chance of each case by the chance of red in that case, and add: P(R) = P(E₁)P(R | E₁) + P(E₂)P(R | E₂)."
-       ]
-      }
-     ],
-     "guided": "gen:attotal:1,6,3,2,1",
-     "check": "gen:attotal:3,4,6,3,1"
     }
    ],
    "practice": [
-    "gen:attotal:5,5,5,6,1",
-    "gen:attotal:2,4,3,1,1:mc",
-    "gen:attotal:4,1,4,1,1"
+    "gen:attotal:1,6,3,2,1",
+    "gen:attotal:5,5,5,6,1:mc",
+    "gen:attotal:2,4,3,1,1"
    ],
    "transfer": [
-    "gen:attotal:5,4,1,2,5:w"
+    "gen:attotal:4,1,4,1,1:w"
    ],
    "retention": [
     "gen:attotal:5,1,2,3,2",
@@ -73224,7 +73663,6 @@
      ],
      "math": [
       "For the grouped frequency distribution in the table, take the assumed mean A as the mid-point of the middle class and use the mid-points x of the classes. With d = x − A, find Σfd².",
-      "A = 12.5, h = 5: u = −2, −1, 0, 1, 2",
       "Class 1: x − A = 2.5 − 12.5 = −10",
       "Class 1: u = −10 ÷ 5 = −2",
       "Class 2: x − A = 7.5 − 12.5 = −5",
@@ -73233,7 +73671,19 @@
       "Class 4: u = 5 ÷ 5 = 1",
       "Class 5: x − A = 22.5 − 12.5 = 10",
       "Class 5: u = 10 ÷ 5 = 2",
-      "Σfu = 1, Σfu² = 83"
+      "Work out −2 × −2 = 4.",
+      "Work out 9 × 4 = 36.",
+      "Work out −1 × −1 = 1.",
+      "Work out 5 × 1 = 5.",
+      "Work out 1 × 1 = 1.",
+      "Work out 6 × 1 = 6.",
+      "Work out 2 × 2 = 4.",
+      "Work out 9 × 4 = 36.",
+      "Work out 36 + 5 = 41.",
+      "Work out 41 + 6 = 47.",
+      "Work out 47 + 36 = 83.",
+      "Work out 5 × 5 = 25.",
+      "Work out 25 × 83 = 2075."
      ]
     }
    ],
@@ -73454,9 +73904,31 @@
      ],
      "math": [
       "Find the mean deviation about the mean of the data 8, 8, 6, 31, 36, 23.",
-      "x̄ = 112/6 = 56/3",
-      "The distances |x − x̄| are 32/3, 32/3, 38/3, 37/3, 52/3, 13/3; they add up to 68",
-      "M.D. = 68/6 = 34/3"
+      "Work out 8 + 8 = 16.",
+      "Work out 16 + 6 = 22.",
+      "Work out 22 + 31 = 53.",
+      "Work out 53 + 36 = 89.",
+      "Work out 89 + 23 = 112.",
+      "Work out 112 ÷ 6 = 56/3.",
+      "Work out 6 × 8 = 48.",
+      "Work out 112 − 48 = 64.",
+      "Work out 6 × 8 = 48.",
+      "Work out 112 − 48 = 64.",
+      "Work out 6 × 6 = 36.",
+      "Work out 112 − 36 = 76.",
+      "Work out 6 × 31 = 186.",
+      "Work out 186 − 112 = 74.",
+      "Work out 6 × 36 = 216.",
+      "Work out 216 − 112 = 104.",
+      "Work out 6 × 23 = 138.",
+      "Work out 138 − 112 = 26.",
+      "Work out 64 + 64 = 128.",
+      "Work out 128 + 76 = 204.",
+      "Work out 204 + 74 = 278.",
+      "Work out 278 + 104 = 382.",
+      "Work out 382 + 26 = 408.",
+      "Work out 408 ÷ 6 = 68.",
+      "Work out 68 ÷ 6 = 34/3."
      ],
      "tip": "The deviations x − x̄ were added with their signs, and they always add up to 0; mean deviation uses the distances |x − x̄|.",
      "role": "concept",
@@ -73470,9 +73942,21 @@
      ],
      "math": [
       "Find the mean deviation about the median of the data 8, 7, 9, 2, 6, 4, 19.",
-      "In order: 2, 4, 6, 7, 8, 9, 19; the median is 7",
-      "The distances |x − 7| add up to 24",
-      "M.D. = 24/7 = 24/7"
+      "The working gives 7.",
+      "Work out 8 − 7 = 1.",
+      "Work out 7 − 7 = 0.",
+      "Work out 9 − 7 = 2.",
+      "Work out 7 − 2 = 5.",
+      "Work out 7 − 6 = 1.",
+      "Work out 7 − 4 = 3.",
+      "Work out 19 − 7 = 12.",
+      "Work out 1 + 0 = 1.",
+      "Work out 1 + 2 = 3.",
+      "Work out 3 + 5 = 8.",
+      "Work out 8 + 1 = 9.",
+      "Work out 9 + 3 = 12.",
+      "Work out 12 + 12 = 24.",
+      "Work out 24 ÷ 7 = 24/7."
      ]
     },
     {
@@ -73483,9 +73967,48 @@
      ],
      "math": [
       "Find the mean deviation about the median for the frequency distribution in the table (x is the value, f its frequency).",
-      "N = 25; the centre is 23",
-      "Σf|x − centre| = 58",
-      "M.D. = 58/25 = 2.32"
+      "The working gives 19.",
+      "The working gives 21.",
+      "The working gives 23.",
+      "The working gives 25.",
+      "The working gives 27.",
+      "The working gives 5.",
+      "The working gives 6.",
+      "The working gives 7.",
+      "The working gives 1.",
+      "The working gives 6.",
+      "Work out 5 + 6 = 11.",
+      "Work out 11 + 7 = 18.",
+      "Work out 18 + 1 = 19.",
+      "Work out 19 + 6 = 25.",
+      "The working gives 23.",
+      "Work out 23 × 2 = 46.",
+      "Work out 19 × 5 = 95.",
+      "Work out 95 × 2 = 190.",
+      "Work out 46 × 5 = 230.",
+      "Work out 230 − 190 = 40.",
+      "Work out 21 × 6 = 126.",
+      "Work out 126 × 2 = 252.",
+      "Work out 46 × 6 = 276.",
+      "Work out 276 − 252 = 24.",
+      "Work out 23 × 7 = 161.",
+      "Work out 161 × 2 = 322.",
+      "Work out 46 × 7 = 322.",
+      "Work out 322 − 322 = 0.",
+      "Work out 25 × 1 = 25.",
+      "Work out 25 × 2 = 50.",
+      "Work out 46 × 1 = 46.",
+      "Work out 50 − 46 = 4.",
+      "Work out 27 × 6 = 162.",
+      "Work out 162 × 2 = 324.",
+      "Work out 46 × 6 = 276.",
+      "Work out 324 − 276 = 48.",
+      "Work out 40 + 24 = 64.",
+      "Work out 64 + 0 = 64.",
+      "Work out 64 + 4 = 68.",
+      "Work out 68 + 48 = 116.",
+      "Work out 116 ÷ 2 = 58.",
+      "Work out 58 ÷ 25 = 58/25."
      ]
     }
    ],
@@ -73508,9 +74031,31 @@
        ],
        "math": [
         "Find the mean deviation about the mean of the data 12, 13, 33, 12, 30, 30.",
-        "x̄ = 130/6 = 65/3",
-        "The distances |x − x̄| are 29/3, 26/3, 34/3, 29/3, 25/3, 25/3; they add up to 56",
-        "M.D. = 56/6 = 28/3"
+        "Work out 12 + 13 = 25.",
+        "Work out 25 + 33 = 58.",
+        "Work out 58 + 12 = 70.",
+        "Work out 70 + 30 = 100.",
+        "Work out 100 + 30 = 130.",
+        "Work out 130 ÷ 6 = 65/3.",
+        "Work out 6 × 12 = 72.",
+        "Work out 130 − 72 = 58.",
+        "Work out 6 × 13 = 78.",
+        "Work out 130 − 78 = 52.",
+        "Work out 6 × 33 = 198.",
+        "Work out 198 − 130 = 68.",
+        "Work out 6 × 12 = 72.",
+        "Work out 130 − 72 = 58.",
+        "Work out 6 × 30 = 180.",
+        "Work out 180 − 130 = 50.",
+        "Work out 6 × 30 = 180.",
+        "Work out 180 − 130 = 50.",
+        "Work out 58 + 52 = 110.",
+        "Work out 110 + 68 = 178.",
+        "Work out 178 + 58 = 236.",
+        "Work out 236 + 50 = 286.",
+        "Work out 286 + 50 = 336.",
+        "Work out 336 ÷ 6 = 56.",
+        "Work out 56 ÷ 6 = 28/3."
        ],
        "role": "worked-example",
        "instance": "gen:atmdmean:12,13,33,12,30,30"
@@ -73533,9 +74078,31 @@
        ],
        "math": [
         "Find the mean deviation about the mean of the data 33, 39, 30, 39, 30, 37.",
-        "x̄ = 208/6 = 104/3",
-        "The distances |x − x̄| are 5/3, 13/3, 14/3, 13/3, 14/3, 7/3; they add up to 22",
-        "M.D. = 22/6 = 11/3"
+        "Work out 33 + 39 = 72.",
+        "Work out 72 + 30 = 102.",
+        "Work out 102 + 39 = 141.",
+        "Work out 141 + 30 = 171.",
+        "Work out 171 + 37 = 208.",
+        "Work out 208 ÷ 6 = 104/3.",
+        "Work out 6 × 33 = 198.",
+        "Work out 208 − 198 = 10.",
+        "Work out 6 × 39 = 234.",
+        "Work out 234 − 208 = 26.",
+        "Work out 6 × 30 = 180.",
+        "Work out 208 − 180 = 28.",
+        "Work out 6 × 39 = 234.",
+        "Work out 234 − 208 = 26.",
+        "Work out 6 × 30 = 180.",
+        "Work out 208 − 180 = 28.",
+        "Work out 6 × 37 = 222.",
+        "Work out 222 − 208 = 14.",
+        "Work out 10 + 26 = 36.",
+        "Work out 36 + 28 = 64.",
+        "Work out 64 + 26 = 90.",
+        "Work out 90 + 28 = 118.",
+        "Work out 118 + 14 = 132.",
+        "Work out 132 ÷ 6 = 22.",
+        "Work out 22 ÷ 6 = 11/3."
        ],
        "role": "strategy",
        "instance": "gen:atmdmean:33,39,30,39,30,37"
@@ -73565,35 +74132,17 @@
      ],
      "guided": "gen:atmdmean:10,25,28,13,27,20",
      "check": "gen:atmdmean:7,18,34,28,7,27:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Calculate grouped mean median and mode. If a step is slow, practise that skill first.",
-        "Then the method is: Find x̄, write each |x − x̄|, add them and divide by the number of values."
-       ]
-      }
-     ],
-     "guided": "gen:atmdmean:19,30,12,14,34,25",
-     "check": "gen:atmdmean:29,31,39,33,4,29"
     }
    ],
    "practice": [
-    "gen:atmdmean:14,6,17,38,12,8",
-    "gen:atmdmean:20,39,23,6,13,40:mc",
-    "gen:atmdmean:25,6,35,36,34,39",
+    "gen:atmdmean:19,30,12,14,34,25",
+    "gen:atmdmean:14,6,17,38,12,8:mc",
+    "gen:atmdmean:20,39,23,6,13,40",
     "gen:atmdmed:25,19,16,13,49,29,48",
     "gen:atmdf:0,9,2,20"
    ],
    "transfer": [
-    "gen:atmdmean:22,31,1,30,1,19:w",
+    "gen:atmdmean:25,6,35,36,34,39:w",
     "gen:atmdmed:44,30,25,7,31,10,8:w"
    ],
    "retention": [
@@ -73653,8 +74202,16 @@
      ],
      "math": [
       "If a = −î − 4ĵ − 4k̂ and b = 3î − 4ĵ + 4k̂, find 3a − 3b. Write it as components (x, y, z).",
-      "3a = (−3, −12, −12)",
-      "Add (−9, 12, −12) component by component: (−12, 0, −24)"
+      "Work out 3 × −1 = −3.",
+      "Work out −3 × 3 = −9.",
+      "Work out −3 + −9 = −12.",
+      "Work out 3 × −4 = −12.",
+      "Work out −3 × −4 = 12.",
+      "Work out −12 + 12 = 0.",
+      "Work out 3 × −4 = −12.",
+      "Work out −3 × 4 = −12.",
+      "Work out −12 + −12 = −24.",
+      "The exact result is (−12, 0, −24)."
      ],
      "tip": "The number in front of a vector was multiplied into its first component only; it multiplies every component.",
      "role": "concept",
@@ -73723,8 +74280,16 @@
        ],
        "math": [
         "If a = −2î + ĵ and b = −5î + ĵ − 5k̂, find −3a − b. Write it as components (x, y, z).",
-        "−3a = (6, −3, 0)",
-        "Add (5, −1, 5) component by component: (11, −4, 5)"
+        "Work out −3 × −2 = 6.",
+        "Work out −1 × −5 = 5.",
+        "Work out 6 + 5 = 11.",
+        "Work out −3 × 1 = −3.",
+        "Work out −1 × 1 = −1.",
+        "Work out −3 + −1 = −4.",
+        "Work out −3 × 0 = 0.",
+        "Work out −1 × −5 = 5.",
+        "Work out 0 + 5 = 5.",
+        "The exact result is (11, −4, 5)."
        ],
        "role": "worked-example",
        "instance": "gen:atlin:-2,1,0,-5,1,-5,-3,-1"
@@ -73747,8 +74312,16 @@
        ],
        "math": [
         "If a = −î + 4ĵ − 3k̂ and b = −4î − 2ĵ + 4k̂, find −3a − 3b. Write it as components (x, y, z).",
-        "−3a = (3, −12, 9)",
-        "Add (12, 6, −12) component by component: (15, −6, −3)"
+        "Work out −3 × −1 = 3.",
+        "Work out −3 × −4 = 12.",
+        "Work out 3 + 12 = 15.",
+        "Work out −3 × 4 = −12.",
+        "Work out −3 × −2 = 6.",
+        "Work out −12 + 6 = −6.",
+        "Work out −3 × −3 = 9.",
+        "Work out −3 × 4 = −12.",
+        "Work out 9 + −12 = −3.",
+        "The exact result is (15, −6, −3)."
        ],
        "role": "strategy",
        "instance": "gen:atlin:-1,4,-3,-4,-2,4,-3,-3"
@@ -73855,9 +74428,12 @@
      ],
      "math": [
       "A and B are the points (3, −3, 2) and (−1, −1, 6). Find the direction cosines of the vector AB. Write them as (l, m, n); square roots may stay in the answer.",
-      "Direction ratios: B − A = (−4, 2, 4)",
-      "|AB| = √36 = 6",
-      "Divide each by 6: (−2/3, 1/3, 2/3)"
+      "Work out −4 × −4 = 16.",
+      "Work out 2 × 2 = 4.",
+      "Work out 4 × 4 = 16.",
+      "Work out 16 + 4 = 20.",
+      "Work out 20 + 16 = 36.",
+      "The exact result is (−2/3, 1/3, 2/3)."
      ],
      "tip": "The direction ratios (the components of AB) were given; direction cosines are the components divided by the length |AB|.",
      "role": "concept",
@@ -73883,9 +74459,12 @@
        ],
        "math": [
         "A and B are the points (1, −3, 4) and (5, −6, 9). Find the direction cosines of the vector AB. Write them as (l, m, n); square roots may stay in the answer.",
-        "Direction ratios: B − A = (4, −3, 5)",
-        "|AB| = √50 = 5√2",
-        "Divide each by 5√2: (2√2/5, −3√2/10, √2/2)"
+        "Work out 4 × 4 = 16.",
+        "Work out −3 × −3 = 9.",
+        "Work out 5 × 5 = 25.",
+        "Work out 16 + 9 = 25.",
+        "Work out 25 + 25 = 50.",
+        "The exact result is (2√2/5, −3√2/10, √2/2)."
        ],
        "role": "worked-example",
        "instance": "gen:atdc:4,-3,5,1,-3,4"
@@ -73908,9 +74487,12 @@
        ],
        "math": [
         "A and B are the points (−2, −2, 3) and (−7, −8, −3). Find the direction cosines of the vector AB. Write them as (l, m, n); square roots may stay in the answer.",
-        "Direction ratios: B − A = (−5, −6, −6)",
-        "|AB| = √97 = √97",
-        "Divide each by √97: (−5√97/97, −6√97/97, −6√97/97)"
+        "Work out −5 × −5 = 25.",
+        "Work out −6 × −6 = 36.",
+        "Work out −6 × −6 = 36.",
+        "Work out 25 + 36 = 61.",
+        "Work out 61 + 36 = 97.",
+        "The exact result is (−5√97/97, −6√97/97, −6√97/97)."
        ],
        "role": "strategy",
        "instance": "gen:atdc:-5,-6,-6,-2,-2,3"
@@ -73940,33 +74522,15 @@
      ],
      "guided": "gen:atdc:1,-6,-5,-4,3,0",
      "check": "gen:atdc:4,5,6,-4,3,1:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Locate points in three dimensions; Operate on vectors. If a step is slow, practise that skill first.",
-        "Then the method is: Find the direction ratios B − A, find the length √(a² + b² + c²), divide each ratio by it and rationalise."
-       ]
-      }
-     ],
-     "guided": "gen:atdc:-4,6,-2,-4,-2,3",
-     "check": "gen:atdc:1,4,-5,-2,-3,2"
     }
    ],
    "practice": [
-    "gen:atdc:-3,5,0,-4,0,-4",
-    "gen:atdc:4,-4,-5,2,3,2:mc",
-    "gen:atdc:0,-3,-5,0,3,-4"
+    "gen:atdc:-4,6,-2,-4,-2,3",
+    "gen:atdc:-3,5,0,-4,0,-4:mc",
+    "gen:atdc:4,-4,-5,2,3,2"
    ],
    "transfer": [
-    "gen:atdc:-3,3,3,1,1,-2:w"
+    "gen:atdc:0,-3,-5,0,3,-4:w"
    ],
    "retention": [
     "gen:atdc:5,6,5,3,3,-1",
@@ -74011,9 +74575,23 @@
      ],
      "math": [
       "Find cos θ, where θ is the angle between the vectors a = 4î + 2ĵ and b = −2î + 4ĵ − 3k̂. Give the exact value.",
-      "a · b = 0",
-      "|a| = 2√5, |b| = √29",
-      "cos θ = 0/(|a||b|) = 0"
+      "Work out 4 × −2 = −8.",
+      "Work out 2 × 4 = 8.",
+      "Work out 0 × −3 = 0.",
+      "Work out −8 + 8 = 0.",
+      "Work out 0 + 0 = 0.",
+      "Work out 4 × 4 = 16.",
+      "Work out 2 × 2 = 4.",
+      "Work out 0 × 0 = 0.",
+      "Work out 16 + 4 = 20.",
+      "Work out 20 + 0 = 20.",
+      "Work out −2 × −2 = 4.",
+      "Work out 4 × 4 = 16.",
+      "Work out −3 × −3 = 9.",
+      "Work out 4 + 16 = 20.",
+      "Work out 20 + 9 = 29.",
+      "Work out 20 × 29 = 580.",
+      "The exact result is 0."
      ],
      "role": "concept",
      "instance": "gen:atang:4,2,0,-2,4,-3"
@@ -74026,9 +74604,17 @@
      ],
      "math": [
       "Find the projection of the vector a = 4î + ĵ + k̂ on the vector b = 4î − 3ĵ − 3k̂. Give the exact value.",
-      "a · b = 10",
-      "|b| = √34",
-      "Projection = a · b/|b| = 10/√34 = 5√34/17"
+      "Work out 4 × 4 = 16.",
+      "Work out 1 × −3 = −3.",
+      "Work out 1 × −3 = −3.",
+      "Work out 16 + −3 = 13.",
+      "Work out 13 + −3 = 10.",
+      "Work out 4 × 4 = 16.",
+      "Work out −3 × −3 = 9.",
+      "Work out −3 × −3 = 9.",
+      "Work out 16 + 9 = 25.",
+      "Work out 25 + 9 = 34.",
+      "The exact result is 5√34/17."
      ]
     },
     {
@@ -74052,9 +74638,27 @@
      ],
      "math": [
       "Find the area of the triangle with vertices A(−1, 4, 0), B(2, −1, 3) and C(3, 3, −4). Give the exact value.",
-      "AB = (3, −5, 3), AC = (4, −1, −4)",
-      "AB × AC = (23, 24, 17)",
-      "Area = ½|AB × AC| = ½√1394 = √1394/2"
+      "Work out 2 − −1 = 3.",
+      "Work out −1 − 4 = −5.",
+      "Work out 3 − 0 = 3.",
+      "Work out 3 − −1 = 4.",
+      "Work out 3 − 4 = −1.",
+      "Work out −4 − 0 = −4.",
+      "Work out −5 × −4 = 20.",
+      "Work out 3 × −1 = −3.",
+      "Work out 20 − −3 = 23.",
+      "Work out 3 × 4 = 12.",
+      "Work out 3 × −4 = −12.",
+      "Work out 12 − −12 = 24.",
+      "Work out 3 × −1 = −3.",
+      "Work out −5 × 4 = −20.",
+      "Work out −3 − −20 = 17.",
+      "Work out 23 × 23 = 529.",
+      "Work out 24 × 24 = 576.",
+      "Work out 17 × 17 = 289.",
+      "Work out 529 + 576 = 1105.",
+      "Work out 1105 + 289 = 1394.",
+      "The exact result is √1394/2."
      ]
     },
     {
@@ -74077,8 +74681,19 @@
      ],
      "math": [
       "A force F = −2î + ĵ + 3k̂ (in newtons) acts at the point P(0, 1, 2). Find the torque (moment) of F about the point A(0, 1, −2), as components (x, y, z). Coordinates are in metres.",
-      "The arm is r = P − A = (0, 0, 4)",
-      "τ = r × F = (−4, −8, 0)"
+      "Work out 0 − 0 = 0.",
+      "Work out 1 − 1 = 0.",
+      "Work out 2 − −2 = 4.",
+      "Work out 0 × 3 = 0.",
+      "Work out 4 × 1 = 4.",
+      "Work out 0 − 4 = −4.",
+      "Work out 4 × −2 = −8.",
+      "Work out 0 × 3 = 0.",
+      "Work out −8 − 0 = −8.",
+      "Work out 0 × 1 = 0.",
+      "Work out 0 × −2 = 0.",
+      "Work out 0 − 0 = 0.",
+      "The exact result is (−4, −8, 0)."
      ]
     }
    ],
@@ -74101,9 +74716,23 @@
        ],
        "math": [
         "Find cos θ, where θ is the angle between the vectors a = −4î − 3ĵ − 4k̂ and b = î − 2ĵ + k̂. Give the exact value.",
-        "a · b = −2",
-        "|a| = √41, |b| = √6",
-        "cos θ = −2/(|a||b|) = −√246/123"
+        "Work out −4 × 1 = −4.",
+        "Work out −3 × −2 = 6.",
+        "Work out −4 × 1 = −4.",
+        "Work out −4 + 6 = 2.",
+        "Work out 2 + −4 = −2.",
+        "Work out −4 × −4 = 16.",
+        "Work out −3 × −3 = 9.",
+        "Work out −4 × −4 = 16.",
+        "Work out 16 + 9 = 25.",
+        "Work out 25 + 16 = 41.",
+        "Work out 1 × 1 = 1.",
+        "Work out −2 × −2 = 4.",
+        "Work out 1 × 1 = 1.",
+        "Work out 1 + 4 = 5.",
+        "Work out 5 + 1 = 6.",
+        "Work out 41 × 6 = 246.",
+        "The exact result is −√246/123."
        ],
        "role": "worked-example",
        "instance": "gen:atang:-4,-3,-4,1,-2,1"
@@ -74126,9 +74755,23 @@
        ],
        "math": [
         "Find cos θ, where θ is the angle between the vectors a = 4î − 4ĵ − 4k̂ and b = 2î − ĵ + 4k̂. Give the exact value.",
-        "a · b = −4",
-        "|a| = 4√3, |b| = √21",
-        "cos θ = −4/(|a||b|) = −√7/21"
+        "Work out 4 × 2 = 8.",
+        "Work out −4 × −1 = 4.",
+        "Work out −4 × 4 = −16.",
+        "Work out 8 + 4 = 12.",
+        "Work out 12 + −16 = −4.",
+        "Work out 4 × 4 = 16.",
+        "Work out −4 × −4 = 16.",
+        "Work out −4 × −4 = 16.",
+        "Work out 16 + 16 = 32.",
+        "Work out 32 + 16 = 48.",
+        "Work out 2 × 2 = 4.",
+        "Work out −1 × −1 = 1.",
+        "Work out 4 × 4 = 16.",
+        "Work out 4 + 1 = 5.",
+        "Work out 5 + 16 = 21.",
+        "Work out 48 × 21 = 1008.",
+        "The exact result is −√7/21."
        ],
        "role": "strategy",
        "instance": "gen:atang:4,-4,-4,2,-1,4"
@@ -74158,30 +74801,12 @@
      ],
      "guided": "gen:atang:1,-2,0,-2,2,-1",
      "check": "gen:atang:-4,-4,2,4,2,1:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Operate on vectors. If a step is slow, practise that skill first.",
-        "Then the method is: Multiply matching components and add (a · b), find |a| and |b|, then cos θ = a · b/(|a| |b|). Rationalise."
-       ]
-      }
-     ],
-     "guided": "gen:atang:4,2,1,2,-3,-4",
-     "check": "gen:atang:0,-1,4,2,0,-2"
     }
    ],
    "practice": [
-    "gen:atang:-3,4,-4,4,-3,-3",
-    "gen:atang:0,3,-4,0,-2,4:mc",
-    "gen:atang:1,1,3,0,4,-3",
+    "gen:atang:4,2,1,2,-3,-4",
+    "gen:atang:-3,4,-4,4,-3,-3:mc",
+    "gen:atang:0,3,-4,0,-2,4",
     "gen:atproj:1,3,-1,-3,0,-2",
     "gen:atcross:-2,-1,-4,-4,1,-4",
     "gen:atvarea:-4,-2,0,4,4,-3,3,-4,-1",
@@ -74189,7 +74814,7 @@
     "gen:attorq:3,2,-2,-2,-3,1,3,-3,0"
    ],
    "transfer": [
-    "gen:atang:-3,0,0,3,0,-2:w",
+    "gen:atang:1,1,3,0,4,-3:w",
     "gen:atproj:1,4,0,4,1,0:w",
     "gen:atcross:1,2,4,-2,-1,-3:w"
    ],
@@ -74289,8 +74914,26 @@
      ],
      "math": [
       "Find a × (b × c) for a = î + 2k̂, b = −3î − ĵ − 2k̂ and c = î + ĵ + k̂. Write it as components (x, y, z).",
-      "a · c = 3, a · b = −7",
-      "(a · c)b − (a · b)c = 3b − (−7)c = (−2, 4, 1)"
+      "Work out 1 × 1 = 1.",
+      "Work out 0 × 1 = 0.",
+      "Work out 2 × 1 = 2.",
+      "Work out 1 + 0 = 1.",
+      "Work out 1 + 2 = 3.",
+      "Work out 1 × −3 = −3.",
+      "Work out 0 × −1 = 0.",
+      "Work out 2 × −2 = −4.",
+      "Work out −3 + 0 = −3.",
+      "Work out −3 + −4 = −7.",
+      "Work out 3 × −3 = −9.",
+      "Work out −7 × 1 = −7.",
+      "Work out −9 − −7 = −2.",
+      "Work out 3 × −1 = −3.",
+      "Work out −7 × 1 = −7.",
+      "Work out −3 − −7 = 4.",
+      "Work out 3 × −2 = −6.",
+      "Work out −7 × 1 = −7.",
+      "Work out −6 − −7 = 1.",
+      "The exact result is (−2, 4, 1)."
      ]
     },
     {
@@ -74490,8 +75133,8 @@
      ],
      "math": [
       "In △ABC, AD is a median (D is the midpoint of BC) and G is the centroid. If AD = 15 cm, find AG, in cm.",
-      "One part: AD = 15 cm makes 3 parts, so one part is 5 cm",
-      "2 parts of 5 cm: 10 cm"
+      "Work out 15 ÷ 3 = 5.",
+      "Work out 5 × 2 = 10."
      ],
      "widget": {
       "type": "numberline",

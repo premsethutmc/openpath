@@ -172,7 +172,7 @@ Every competency that has some content:
 | Choose, design and critique data displays and infographics (`MATH.statistics.evaluate-data-displays`) | 6–8 | Complete, awaiting review | Complete; awaiting educator review (module draft; families akbarpct draft). |
 | Simplify linear expressions (`MATH.algebra.algebra-simplify`) | 7–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ahlike draft, ahsub draft, ahcoef draft, ahpyr draft). |
 | Express and justify a general pattern with an algebraic expression (`MATH.algebra.generalise-with-expressions`) | 7–8 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ahmatch draft, ahthink draft, ahcal draft). |
-| Expand simple products (`MATH.algebra.identities-intro`) | 7–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families dist submitted, aubin draft, mul draft). |
+| Expand simple products (`MATH.algebra.identities-intro`) | 7–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families dist draft, aubin draft, mul draft). |
 | Solve simple inequations over whole numbers or integers (`MATH.algebra.inequations-intro`) | 7–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aeineqz draft, aiint draft). |
 | Solve linear equations (`MATH.algebra.linear-equations`) | 7–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families lin draft, lboth draft, lbrk draft, auleq draft, aulwp draft). |
 | Apply triangle congruence (`MATH.geometry.congruence`) | 7–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ahcong draft, ahcfig draft). |
@@ -400,8 +400,8 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | above: Which graph is higher at a point | `MATH.algebra.functions` | 215 | 0 | 215/0/0 | `3cf29737` |
 | alp: The area between a parabola and a line | `MATH.calculus.area-integrals` | 17 | 0 | 0/0/17 | `6cd0f1f4` |
 | pow: A power of a whole number | `MATH.number.exponents` | 42 | 0 | 15/11/16 | `1d8fd1c5` |
-| dist: Expanding a(x + b) | `MATH.algebra.identities-intro` | 132 | 0 | 57/45/30 | `24831898` |
-| expand: Expanding (x + a)(x + b) | `MATH.algebra.identities` | 144 | 0 | 36/36/72 | `3b99ba99` |
+| dist: Expanding a(x + b) | `MATH.algebra.identities-intro` | 132 | 0 | 57/45/30 | `57cbd8f6` |
+| expand: Expanding (x + a)(x + b) | `MATH.algebra.identities` | 144 | 0 | 36/36/72 | `e461993d` |
 | dpow: The derivative of k xⁿ at a point | `MATH.calculus.derivative-rules` | 138 | 0 | 36/56/46 | `e3f78c9b` |
 | pint: The definite integral of k xⁿ | `MATH.calculus.indefinite-integrals` | 360 | 0 | 48/192/120 | `51a9f917` |
 | subst: An integral by substitution | `MATH.calculus.integration-methods` | 72 | 0 | 24/24/24 | `edd771c5` |
@@ -463,7 +463,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aaword: Writing a number name as a number | `MATH.number.place-value-tens` | 89 | 0 | 8/9/72 | `f51d94df` |
 | aasub: Taking away within 20 | `MATH.number.subtraction` | 190 | 0 | 36/64/90 | `ce233fd8` |
 | aamore: How many more: comparing two groups in a picture | `MATH.number.subtraction` | 300 | 0 | 90/76/134 | `d7151c6a` |
-| aazero: Adding and taking away 0 (and taking away all) | `MATH.number.zero` | 80 | 0 | 60/20/0 | `7f6fbe00` |
+| aazero: Adding and taking away 0 (and taking away all) | `MATH.number.zero` | 80 | 0 | 60/20/0 | `fe677b58` |
 | aawhere: Inside or outside, near or far, in front of or behind | `MATH.geometry.positions` | 240 | 0 | 80/80/80 | `4fb95415` |
 | aagrp: Which group has more or fewer, or are they the same | `MATH.number.compare-numbers` | 243 | 0 | 84/84/75 | `3ff16f44` |
 | aabig: Which of two things is bigger or smaller | `MATH.number.compare-numbers` | 90 | 0 | 42/30/18 | `3b985230` |
@@ -504,9 +504,9 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | abjug: Reading millilitres on a measuring jug | `MATH.measurement.capacity` | 94 | 0 | 27/47/20 | `66d7f85e` |
 | abclock: Reading the time on a clock | `MATH.measurement.clock` | 144 | 0 | 24/24/96 | `3fc4e023` |
 | abchange: Finding the change | `MATH.measurement.money-change` | 162 | 0 | 27/13/122 | `0f72b397` |
-| abneed: How much more money is needed | `MATH.measurement.money-change` | 300 | 0 | 83/101/116 | `8b56ebee` |
+| abneed: How much more money is needed | `MATH.measurement.money-change` | 300 | 0 | 83/101/116 | `683ac14e` |
 | ablen: Measuring length with a ruler | `MATH.measurement.standard-length` | 90 | 0 | 14/55/21 | `d78313a1` |
-| abkg: Weighing on a balance in kilograms and grams | `MATH.measurement.standard-mass` | 83 | 0 | 14/46/23 | `fc082782` |
+| abkg: Weighing on a balance in kilograms and grams | `MATH.measurement.standard-mass` | 83 | 0 | 14/46/23 | `e4d87a12` |
 | abgroup: Equal groups: how many in all | `MATH.number.equal-groups` | 81 | 0 | 27/35/19 | `53531fee` |
 | abhto: Hundreds, tens and ones from blocks | `MATH.number.hundreds` | 400 | 0 | 73/240/87 | `5250cefb` |
 | abreg: Building a number from extra tens or ones | `MATH.number.hundreds` | 400 | 0 | 33/178/189 | `a47e0270` |
@@ -514,7 +514,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | abroute: Distances on a map: using a scale and choosing the shortest route | `MATH.geometry.maps-directions` | 174 | 0 | 42/58/74 | `7f9241b9` |
 | abcurve: Shapes with straight sides, curved sides or both | `MATH.geometry.shape-properties` | 264 | 0 | 42/134/88 | `7980c471` |
 | abdiag: Sides, corners and diagonals of flat shapes, and sorting by them | `MATH.geometry.shape-properties` | 300 | 0 | 1/247/52 | `3ff664c1` |
-| abcurved: Faces, curved surfaces, edges and corners of cylinders, cones and spheres | `MATH.geometry.shape-properties` | 300 | 0 | 4/64/232 | `37afccde` |
+| abcurved: Faces, curved surfaces, edges and corners of cylinders, cones and spheres | `MATH.geometry.shape-properties` | 300 | 0 | 4/64/232 | `cf5f0694` |
 | abobj: Everyday things with straight or curved edges | `MATH.geometry.line-types` | 120 | 0 | 60/60/0 | `aec6bb2a` |
 | abcupord: Ordering containers by how much they hold | `MATH.measurement.capacity` | 300 | 0 | 30/30/240 | `4b3859f9` |
 | abdisp: Volume of an object from the rise in water level | `MATH.measurement.volume-cubes` | 300 | 0 | 100/100/100 | `e641a499` |
@@ -530,7 +530,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | ab24h: 12-hour and 24-hour clock times | `MATH.measurement.clock` | 300 | 0 | 150/128/22 | `05b4261e` |
 | abnine: Casting out nines: the nines check number | `MATH.algebra.number-patterns` | 293 | 0 | 99/100/94 | `c646263d` |
 | abpascal: Pascal's triangle: building rows, row sums and diagonals | `MATH.algebra.number-patterns` | 95 | 0 | 33/50/12 | `8ad2a8c4` |
-| acaddten: Adding and taking away tens or hundreds in your head | `MATH.number.mental-arithmetic` | 400 | 0 | 20/237/143 | `1996070d` |
+| acaddten: Adding and taking away tens or hundreds in your head | `MATH.number.mental-arithmetic` | 400 | 0 | 20/237/143 | `e235e202` |
 | acpart: Multiplying in your head by splitting into tens and ones | `MATH.number.mental-arithmetic` | 300 | 0 | 48/144/108 | `dfb01733` |
 | acnlpos: Finding a number on a number line | `MATH.number.number-line` | 300 | 0 | 120/60/120 | `513c7d3d` |
 | acnljump: Counting on and back in jumps on a number line | `MATH.number.number-line` | 300 | 0 | 95/102/103 | `bcfdcf5d` |
@@ -540,11 +540,11 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | acsub3: Subtracting three-digit numbers with regrouping | `MATH.number.subtraction-regroup` | 400 | 0 | 44/204/152 | `67a75c92` |
 | achalf: Naming the shaded part: a half, a quarter or three quarters | `MATH.number.unit-fractions` | 103 | 0 | 9/41/53 | `66204712` |
 | achalfof: A half, a quarter or three quarters of a number of things | `MATH.number.unit-fractions` | 240 | 0 | 36/144/60 | `53c1ccdc` |
-| acstory: Choosing whether to add, take away, multiply or share | `MATH.reasoning.operation-choice` | 400 | 0 | 89/111/200 | `e907ceba` |
+| acstory: Choosing whether to add, take away, multiply or share | `MATH.reasoning.operation-choice` | 400 | 0 | 89/111/200 | `0d50c00e` |
 | acpict: Reading a pictograph with a key | `MATH.statistics.pictographs` | 300 | 0 | 75/150/75 | `5a4a3a53` |
 | acpictmore: Comparing two rows of a pictograph | `MATH.statistics.pictographs` | 300 | 0 | 75/150/75 | `63438f78` |
-| acbalance: Making both sides of a number sentence equal | `MATH.algebra.equality-inequality` | 400 | 0 | 70/197/133 | `72accc7b` |
-| acmissing: Finding the missing number in a number sentence | `MATH.algebra.missing-number` | 400 | 0 | 41/172/187 | `87f5465d` |
+| acbalance: Making both sides of a number sentence equal | `MATH.algebra.equality-inequality` | 400 | 0 | 70/197/133 | `c9856fea` |
+| acmissing: Finding the missing number in a number sentence | `MATH.algebra.missing-number` | 400 | 0 | 41/172/187 | `c82a16f8` |
 | acgrow: Continuing a growing pattern | `MATH.algebra.growing-patterns` | 300 | 0 | 30/150/120 | `6a23acd9` |
 | acsticks: Matchstick shapes in a row | `MATH.algebra.growing-patterns` | 84 | 0 | 16/14/54 | `3c4bcbf4` |
 | aclines: Counting line segments and lines through points | `MATH.geometry.lines-segments` | 90 | 0 | 40/20/30 | `32c9fa25` |
@@ -552,14 +552,14 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | acelapsed: How long something lasts, from the clock | `MATH.measurement.elapsed-time` | 400 | 0 | 148/134/118 | `2fab11e4` |
 | acmcm: Changing metres and centimetres | `MATH.measurement.length-conversion` | 300 | 0 | 10/259/31 | `9271f493` |
 | acpaise: Changing rupees and paise into paise | `MATH.measurement.money-decimals` | 300 | 0 | 29/246/25 | `5a655ad5` |
-| acmoneyadd: Adding and taking away rupees and paise | `MATH.measurement.money-decimals` | 400 | 0 | 16/261/123 | `1a71e0cf` |
-| acstory9: Small number stories: adding or taking away within 9 | `MATH.reasoning.operation-choice` | 288 | 0 | 60/168/60 | `f88f3509` |
+| acmoneyadd: Adding and taking away rupees and paise | `MATH.measurement.money-decimals` | 400 | 0 | 16/261/123 | `5d5eeea9` |
+| acstory9: Small number stories: adding or taking away within 9 | `MATH.reasoning.operation-choice` | 288 | 0 | 60/168/60 | `fc83c99d` |
 | acsubn: Subtracting two-digit numbers without regrouping | `MATH.number.subtraction-regroup` | 300 | 0 | 50/225/25 | `99081036` |
 | acequal: Are the parts equal? Checking halves and quarters | `MATH.number.unit-fractions` | 144 | 0 | 48/66/30 | `7e1eece2` |
 | acnlcmp: Comparing four-digit numbers by where they lie on a number line | `MATH.number.number-line` | 400 | 0 | 200/100/100 | `7ff7d494` |
 | acmcmp: Comparing lengths written in metres and centimetres | `MATH.measurement.length-conversion` | 400 | 0 | 0/357/43 | `c861bf85` |
 | acplace: Placing digit cards to make the largest or smallest sum or difference | `MATH.algebra.missing-number` | 300 | 0 | 100/100/100 | `cb27e8a6` |
-| acelhm: Time intervals in hours and minutes | `MATH.measurement.elapsed-time` | 400 | 0 | 43/166/191 | `6d7bd2dd` |
+| acelhm: Time intervals in hours and minutes | `MATH.measurement.elapsed-time` | 400 | 0 | 43/166/191 | `588db6ff` |
 | acpicttab: Pictographs and tables: completing, totals and the largest group | `MATH.statistics.pictographs` | 300 | 0 | 16/236/48 | `f1252adb` |
 | acfacts: Related facts: addition and subtraction, multiplication and division | `MATH.algebra.missing-number` | 280 | 0 | 80/160/40 | `b259f1a1` |
 | acmmkm: Millimetres, centimetres, metres and kilometres | `MATH.measurement.length-conversion` | 400 | 0 | 144/143/113 | `2993636f` |
@@ -567,12 +567,12 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | acpicthalf: Reading a pictograph with half pictures | `MATH.statistics.pictographs` | 300 | 0 | 123/119/58 | `991e6a03` |
 | acdecu: Writing a length in a larger unit as a decimal | `MATH.measurement.length-conversion` | 400 | 0 | 87/239/74 | `8c014ec4` |
 | acparl: Parallel, perpendicular or neither | `MATH.geometry.lines-segments` | 300 | 0 | 36/182/82 | `3d78c3ab` |
-| acstory4: One-step word problems with four-digit numbers | `MATH.reasoning.operation-choice` | 320 | 0 | 0/228/92 | `8dc76a02` |
+| acstory4: One-step word problems with four-digit numbers | `MATH.reasoning.operation-choice` | 320 | 0 | 0/228/92 | `9730459e` |
 | acp2r: Changing paise into rupees | `MATH.measurement.money-decimals` | 300 | 0 | 38/230/32 | `f28a202b` |
 | accmpx: Comparing two expressions with <, > or = | `MATH.algebra.equality-inequality` | 400 | 0 | 64/70/266 | `368b9eba` |
 | acmoneymul: Total cost and cost of one item, with paise | `MATH.measurement.money-decimals` | 400 | 0 | 16/32/352 | `f88a1421` |
 | accoll: Which three points are collinear? | `MATH.geometry.lines-segments` | 180 | 0 | 36/48/96 | `246f1ec2` |
-| actrain: Journeys across midnight: railway and bus timetables | `MATH.measurement.elapsed-time` | 400 | 0 | 0/233/167 | `dedbb328` |
+| actrain: Journeys across midnight: railway and bus timetables | `MATH.measurement.elapsed-time` | 400 | 0 | 0/233/167 | `341c51fc` |
 | acbill: Preparing and checking a bill | `MATH.measurement.money-decimals` | 240 | 0 | 0/180/60 | `bffd8965` |
 | adperim: The perimeter of a shape from its side lengths | `MATH.measurement.perimeter-intro` | 178 | 0 | 12/93/73 | `16e058a3` |
 | admper: A missing side from the perimeter | `MATH.measurement.perimeter-intro` | 178 | 0 | 35/47/96 | `b1421631` |
@@ -625,9 +625,9 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aeel24: Time between two 24-hour times | `MATH.measurement.24-hour-clock` | 400 | 0 | 103/119/178 | `b226db6c` |
 | aearea: Area of a rectangle by counting unit squares | `MATH.measurement.area-squares` | 99 | 0 | 27/6/66 | `82661b3a` |
 | aeperar: Choosing area or perimeter in a problem | `MATH.measurement.area-squares` | 400 | 0 | 91/234/75 | `0089ad44` |
-| aemix: Adding and subtracting measures in two units | `MATH.measurement.compute-with-measures` | 450 | 0 | 50/245/155 | `9f8a403e` |
-| aemulm: Multiplying a measure in two units | `MATH.measurement.compute-with-measures` | 400 | 0 | 47/152/201 | `09a7312b` |
-| aeconv: Changing a measure into the smaller unit | `MATH.measurement.unit-conversions` | 450 | 0 | 65/356/29 | `b0fa1093` |
+| aemix: Adding and subtracting measures in two units | `MATH.measurement.compute-with-measures` | 450 | 0 | 50/245/155 | `5def7303` |
+| aemulm: Multiplying a measure in two units | `MATH.measurement.compute-with-measures` | 400 | 0 | 47/152/201 | `b83d7d71` |
+| aeconv: Changing a measure into the smaller unit | `MATH.measurement.unit-conversions` | 450 | 0 | 65/356/29 | `fd534d99` |
 | aeparts: How many parts make a kilogram or a litre | `MATH.measurement.unit-conversions` | 90 | 0 | 26/48/16 | `a2f547ca` |
 | aedec: Writing ones, tenths and hundredths as a decimal | `MATH.number.decimal-tenths` | 400 | 0 | 59/257/84 | `3b4abb6e` |
 | aedecc: Comparing a tenths decimal with a hundredths decimal | `MATH.number.decimal-tenths` | 300 | 0 | 146/14/140 | `38f5eb8b` |
@@ -648,15 +648,15 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aedigsym: Lines of symmetry in digits and numbers | `MATH.geometry.symmetry-lines` | 347 | 0 | 0/187/160 | `b932cf0c` |
 | aemirror: Which word looks the same in a mirror | `MATH.geometry.symmetry-lines` | 400 | 0 | 0/200/200 | `9b7ca11d` |
 | aepair: Even or odd by putting things in pairs | `MATH.number.even-odd` | 92 | 0 | 16/38/38 | `154ae69c` |
-| aerev: Patterns in reverse-and-add sums and in the addition chart | `MATH.algebra.pattern-rules` | 126 | 0 | 32/80/14 | `36a5a661` |
+| aerev: Patterns in reverse-and-add sums and in the addition chart | `MATH.algebra.pattern-rules` | 126 | 0 | 32/80/14 | `20f036a6` |
 | aecons: Sums of consecutive numbers | `MATH.algebra.pattern-rules` | 240 | 0 | 40/120/80 | `11dd304c` |
 | aenumf: Number names, commas and expanded forms of large numbers | `MATH.number.large-numbers` | 600 | 0 | 226/150/224 | `1985f56b` |
 | aernd: Rounding large numbers in real situations | `MATH.number.rounding` | 591 | 0 | 351/120/120 | `e1c4e7ab` |
 | aeestp: Estimating a product by rounding | `MATH.number.rounding` | 450 | 0 | 62/163/225 | `5243cd15` |
 | aechk: Judging answers with an estimate | `MATH.number.rounding` | 693 | 0 | 133/298/262 | `20b9dd70` |
 | aerdec: Rounding a decimal to a whole number, tenths or hundredths | `MATH.number.rounding` | 594 | 0 | 198/198/198 | `7e6108b0` |
-| aedivm: Dividing a measure in two units | `MATH.measurement.compute-with-measures` | 400 | 0 | 43/141/216 | `f7c59669` |
-| aeconvu: Changing a measure into the larger unit and what is left | `MATH.measurement.unit-conversions` | 450 | 0 | 142/149/159 | `ebee2c73` |
+| aedivm: Dividing a measure in two units | `MATH.measurement.compute-with-measures` | 400 | 0 | 43/141/216 | `6ee67797` |
+| aeconvu: Changing a measure into the larger unit and what is left | `MATH.measurement.unit-conversions` | 450 | 0 | 142/149/159 | `5e92edf8` |
 | aeconvd: Writing a measure as a decimal of the larger unit | `MATH.measurement.unit-conversions` | 450 | 0 | 0/276/174 | `ad167eb2` |
 | aewcmp: Comparing weights in different units with <, = or > | `MATH.measurement.unit-conversions` | 281 | 0 | 92/91/98 | `ac1e461c` |
 | aeftin: Feet, inches and centimetres, and estimating with a known length | `MATH.measurement.unit-conversions` | 138 | 0 | 11/85/42 | `bb836e76` |
@@ -690,7 +690,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | afpie: Reading a pie chart | `MATH.statistics.pie-charts` | 300 | 0 | 122/28/150 | `e103181b` |
 | afpieang: Sector angles in a pie chart | `MATH.statistics.pie-charts` | 300 | 0 | 52/122/126 | `155f057f` |
 | afbar: Reading a bar chart with a scale | `MATH.statistics.scaled-bars` | 360 | 0 | 60/180/120 | `ca9301ea` |
-| afletter: Writing a number rule with a letter | `MATH.algebra.expressions-intro` | 132 | 0 | 22/11/99 | `cfbb6f7a` |
+| afletter: Writing a number rule with a letter | `MATH.algebra.expressions-intro` | 132 | 0 | 22/11/99 | `2385d90a` |
 | afmatch: Writing the rule of a growing pattern with a letter | `MATH.algebra.expressions-intro` | 90 | 0 | 15/30/45 | `d9ff5775` |
 | affig: Continuing square, triangular and other number patterns | `MATH.algebra.figurate-numbers` | 98 | 0 | 16/68/14 | `ab6d33ee` |
 | affigrel: Links between square, odd and triangular numbers | `MATH.algebra.figurate-numbers` | 94 | 0 | 6/46/42 | `c0ad1fda` |
@@ -701,10 +701,10 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | afclock: Degrees turned by the minute hand | `MATH.geometry.angles-as-turns` | 132 | 0 | 36/48/48 | `796462d3` |
 | affrac: Counting the pieces at a stage of a repeating pattern | `MATH.geometry.fractal-iteration` | 118 | 0 | 44/52/22 | `a447ad0b` |
 | afsolid: Faces, edges and vertices of prisms and pyramids | `MATH.geometry.nets` | 96 | 0 | 12/36/48 | `3259ae85` |
-| afpaint: Painted faces in a block of small cubes | `MATH.geometry.nets` | 84 | 0 | 4/54/26 | `e3ce9010` |
+| afpaint: Painted faces in a block of small cubes | `MATH.geometry.nets` | 84 | 0 | 4/54/26 | `16d88f2e` |
 | afquad: Classifying quadrilaterals from their sides and angles | `MATH.geometry.quadrilateral-classification` | 180 | 0 | 60/60/60 | `1a30b5d7` |
 | afpara: Unknown angles in a parallelogram or rhombus | `MATH.geometry.quadrilateral-classification` | 108 | 0 | 48/48/12 | `b61e53e8` |
-| afrot: Order and angle of rotational symmetry | `MATH.geometry.rotational-symmetry` | 107 | 0 | 7/31/69 | `74200d09` |
+| afrot: Order and angle of rotational symmetry | `MATH.geometry.rotational-symmetry` | 107 | 0 | 7/31/69 | `942e3295` |
 | aftri: Classifying triangles by their angles | `MATH.geometry.triangle-types` | 180 | 0 | 60/60/60 | `d79d0aa0` |
 | aftris: Classifying triangles by their sides | `MATH.geometry.triangle-types` | 180 | 0 | 60/60/60 | `fe23c256` |
 | afapr: Rectangles with the same area or the same perimeter | `MATH.measurement.area-perimeter-relation` | 300 | 0 | 72/100/128 | `cb40a335` |
@@ -716,10 +716,10 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | afcube: Cube nets: opposite faces, and which shapes fold into a cube | `MATH.geometry.nets` | 400 | 0 | 72/116/212 | `bf4fbcb8` |
 | afnet: Matching solids with their nets and views | `MATH.geometry.nets` | 87 | 0 | 23/22/42 | `9507076c` |
 | afview: Top, front and side views of a building of cubes | `MATH.geometry.nets` | 180 | 0 | 60/68/52 | `e446fe97` |
-| affrule: Which rule makes the sequence? | `MATH.algebra.figurate-numbers` | 189 | 0 | 133/29/27 | `05a5fe55` |
+| affrule: Which rule makes the sequence? | `MATH.algebra.figurate-numbers` | 189 | 0 | 133/29/27 | `d84ffe4d` |
 | agspd: Distance covered in one hour or one minute | `MATH.measurement.time-speed-intro` | 400 | 0 | 13/256/131 | `7581d828` |
-| agspdc: Comparing two speeds from distance and time | `MATH.measurement.time-speed-intro` | 400 | 0 | 5/263/132 | `f93d14d8` |
-| agdec: Adding and subtracting decimals with different places | `MATH.number.decimal-operations` | 500 | 0 | 146/290/64 | `0952afe7` |
+| agspdc: Comparing two speeds from distance and time | `MATH.measurement.time-speed-intro` | 400 | 0 | 5/263/132 | `6b9ac3c7` |
+| agdec: Adding and subtracting decimals with different places | `MATH.number.decimal-operations` | 500 | 0 | 146/290/64 | `4ba6e454` |
 | agrupee: Adding and subtracting money in rupees and paise | `MATH.number.decimal-operations` | 500 | 0 | 83/343/74 | `20a32ec0` |
 | agfac: Listing all the factors of a number | `MATH.number.factors-multiples` | 97 | 0 | 27/30/40 | `d25808ff` |
 | agcomf: Common factors of two numbers | `MATH.number.factors-multiples` | 163 | 0 | 32/68/63 | `16912a97` |
@@ -728,22 +728,22 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aghcf3: The highest common factor of three numbers | `MATH.number.hcf-lcm` | 400 | 0 | 40/193/167 | `71221d81` |
 | agimp: Writing a mixed number as an improper fraction | `MATH.number.mixed-fractions` | 279 | 0 | 27/152/100 | `72d02d29` |
 | agmix: Writing an improper fraction as a mixed number | `MATH.number.mixed-fractions` | 279 | 0 | 18/81/180 | `aab15b2c` |
-| agbod: Order of operations with brackets | `MATH.number.order-of-operations` | 600 | 0 | 86/429/85 | `ce3b4bd3` |
+| agbod: Order of operations with brackets | `MATH.number.order-of-operations` | 600 | 0 | 86/429/85 | `6f5a09b1` |
 | agpct: Writing a fraction or decimal as a percentage | `MATH.number.percent-intro` | 198 | 0 | 5/90/103 | `ef4dbef5` |
-| agpctd: Writing a percentage as a decimal | `MATH.number.percent-intro` | 149 | 0 | 9/90/50 | `fa70be4c` |
+| agpctd: Writing a percentage as a decimal | `MATH.number.percent-intro` | 149 | 0 | 9/90/50 | `1545a5cc` |
 | agprime: Listing the prime numbers in a range | `MATH.number.primes` | 400 | 0 | 42/135/223 | `2d0fe555` |
 | agcex: Finding a counterexample to a claim | `MATH.reasoning.counterexamples-intro` | 200 | 0 | 100/50/50 | `b73d1d31` |
 | agnl: Fractions greater than 1 on a number line | `MATH.number.mixed-fractions` | 103 | 0 | 12/68/23 | `3dc4853a` |
 | agcop: Which pair of numbers is co-prime? | `MATH.number.hcf-lcm` | 160 | 0 | 0/102/58 | `e35e094a` |
 | agwrite: Writing an expression for a situation | `MATH.number.order-of-operations` | 360 | 0 | 120/120/120 | `b8e8fcec` |
 | agterm: The terms of an expression | `MATH.number.order-of-operations` | 219 | 0 | 37/107/75 | `ef6d0d8d` |
-| agmeas: Measurement problems with two units (m and cm, kg and g, km and m, L and mL) | `MATH.number.decimal-operations` | 400 | 0 | 52/142/206 | `0b9adefe` |
+| agmeas: Measurement problems with two units (m and cm, kg and g, km and m, L and mL) | `MATH.number.decimal-operations` | 400 | 0 | 52/142/206 | `140df670` |
 | aglcm3: The lowest common multiple of three numbers | `MATH.number.hcf-lcm` | 400 | 0 | 99/163/138 | `03bedc6c` |
 | aghlw: Sharing, grouping and timing problems: HCF or LCM? | `MATH.number.hcf-lcm` | 400 | 0 | 22/266/112 | `ab5a0d6c` |
 | aghlp: Using HCF × LCM = product of the two numbers | `MATH.number.hcf-lcm` | 400 | 0 | 134/133/133 | `8c7fcf7f` |
 | agpfrac: Writing a percentage or a decimal as a fraction in its simplest form | `MATH.number.percentage` | 238 | 0 | 58/82/98 | `b7912571` |
 | agfdec: Writing a fraction as a decimal or a percentage | `MATH.number.percentage` | 300 | 0 | 12/144/144 | `5f262d7d` |
-| agptest: Testing for primes by dividing up to the square root | `MATH.number.primes` | 393 | 0 | 63/187/143 | `1875528c` |
+| agptest: Testing for primes by dividing up to the square root | `MATH.number.primes` | 393 | 0 | 63/187/143 | `e5556825` |
 | agediv: The steps of Euclid's division algorithm | `MATH.number.euclid-algorithm` | 400 | 0 | 32/190/178 | `17eee59e` |
 | agfta: HCF and LCM from prime factorisations | `MATH.number.euclid-algorithm` | 400 | 0 | 53/0/347 | `bd9209ab` |
 | agclass: Proper fractions, improper fractions and mixed numbers | `MATH.number.mixed-fractions` | 191 | 0 | 45/135/11 | `ccc80e13` |
@@ -752,7 +752,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | ahlike: Collecting like terms | `MATH.algebra.algebra-simplify` | 400 | 0 | 76/163/161 | `51d4e52b` |
 | ahsub: Subtracting one expression from another | `MATH.algebra.algebra-simplify` | 400 | 0 | 54/147/199 | `abe40a21` |
 | ahcoef: Coefficients and the constant term | `MATH.algebra.algebra-simplify` | 300 | 0 | 171/102/27 | `0e629c2a` |
-| ahpyr: The top of a number pyramid | `MATH.algebra.algebra-simplify` | 300 | 0 | 49/101/150 | `e8cd8040` |
+| ahpyr: The top of a number pyramid | `MATH.algebra.algebra-simplify` | 300 | 0 | 49/101/150 | `b8937d1e` |
 | ahmatch: An expression for a growing pattern | `MATH.algebra.generalise-with-expressions` | 176 | 0 | 32/128/16 | `90179432` |
 | ahthink: Why a 'think of a number' trick works | `MATH.algebra.generalise-with-expressions` | 288 | 0 | 99/108/81 | `a2314e06` |
 | ahrec: Terms from a recursive rule | `MATH.sequences.explicit-recursive-rules` | 262 | 0 | 81/120/61 | `e1b79872` |
@@ -779,12 +779,12 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | ahname: Naming corresponding, alternate, co-interior and vertically opposite angles | `MATH.geometry.parallel-angles` | 108 | 0 | 48/24/36 | `443975f0` |
 | ahrhy: Counting rhythms, climbs and tilings: Virahanka numbers | `MATH.sequences.virahanka-numbers` | 192 | 0 | 16/48/128 | `7212a515` |
 | ahcfig: Which figure is congruent to the given one? | `MATH.geometry.congruence` | 113 | 0 | 52/24/37 | `997a2248` |
-| ahid: Expanding with (a + b)², (a − b)² and (a + b)(a − b) | `MATH.algebra.identities` | 333 | 0 | 45/144/144 | `79c813dd` |
+| ahid: Expanding with (a + b)², (a − b)² and (a + b)(a − b) | `MATH.algebra.identities` | 333 | 0 | 45/144/144 | `2527dd87` |
 | ahidn: Quick calculation with identities | `MATH.algebra.identities` | 120 | 0 | 40/40/40 | `4810eb8d` |
 | ahcube: Expanding (x ± a)³, (x + a)(x + b)(x + c) and (x + ay + b)² | `MATH.algebra.identities` | 400 | 0 | 18/229/153 | `709b2978` |
 | ahconv: Is the triangle right-angled? The converse of Pythagoras | `MATH.geometry.pythagoras` | 360 | 0 | 61/237/62 | `543e2b27` |
 | ahgen: Generating Pythagorean triples by a rule | `MATH.geometry.pythagoras` | 146 | 0 | 108/18/20 | `5dfbe9a6` |
-| ahvary: Direct proportion, inverse proportion or neither? | `MATH.algebra.inverse-proportion` | 120 | 0 | 60/30/30 | `32e3e486` |
+| ahvary: Direct proportion, inverse proportion or neither? | `MATH.algebra.inverse-proportion` | 120 | 0 | 60/30/30 | `ff9c7a52` |
 | ahman: Inverse proportion: workers and time, speed and time | `MATH.algebra.inverse-proportion` | 400 | 0 | 189/211/0 | `856a8549` |
 | ahcomp: Compound variation: workers, hours and days | `MATH.algebra.inverse-proportion` | 397 | 0 | 0/198/199 | `2f51fca9` |
 | ahcal: Patterns in calendar and number-grid squares | `MATH.algebra.generalise-with-expressions` | 366 | 0 | 104/79/183 | `3bf6c96e` |
@@ -836,15 +836,15 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aisplit: Areas of fields and polygons split into triangles, rectangles and trapeziums | `MATH.measurement.trapezium-area` | 400 | 0 | 8/123/269 | `c6b48c6a` |
 | aipi: Circumference ÷ diameter, and values of π through history | `MATH.measurement.circle-area` | 300 | 0 | 148/5/147 | `a82a8a42` |
 | aiconvex: Convex, non-convex, or not a quadrilateral? | `MATH.geometry.quadrilaterals` | 229 | 0 | 80/70/79 | `8bf112db` |
-| aiwiper: Areas of wipers, tile designs and lighthouse beams | `MATH.measurement.sectors` | 177 | 0 | 20/6/151 | `6480f618` |
-| aihollow: Surface area and volume of a hollow cylinder (a pipe) | `MATH.measurement.cylinder` | 400 | 0 | 134/133/133 | `4b33ca8d` |
+| aiwiper: Areas of wipers, tile designs and lighthouse beams | `MATH.measurement.sectors` | 177 | 0 | 20/6/151 | `78610c3a` |
+| aihollow: Surface area and volume of a hollow cylinder (a pipe) | `MATH.measurement.cylinder` | 400 | 0 | 134/133/133 | `204f19b3` |
 | airad: Finding the radius or diameter from the circumference | `MATH.measurement.circle-area` | 130 | 0 | 40/20/70 | `a2029733` |
-| aidword: Word problems with dividing decimals | `MATH.number.decimal-product` | 400 | 0 | 287/71/42 | `44b698e3` |
+| aidword: Word problems with dividing decimals | `MATH.number.decimal-product` | 400 | 0 | 287/71/42 | `1199f0c3` |
 | ajord: Ordering positive and negative integers | `MATH.number.integers` | 400 | 0 | 167/80/153 | `1c3da191` |
 | ajd99: Multiplying by a number near 100 using the distributive property | `MATH.number.operation-properties` | 352 | 0 | 76/100/176 | `e4dfb2a2` |
 | ajbrk: Removing brackets after a minus sign | `MATH.number.operation-properties` | 400 | 0 | 193/207/0 | `f03d9a4e` |
 | ajpf: Writing a number as a product of primes | `MATH.number.prime-factorisation` | 143 | 0 | 37/27/79 | `124b6f04` |
-| ajsqm: The smallest multiplier that makes a perfect square | `MATH.number.prime-factorisation` | 173 | 0 | 30/71/72 | `4cc4b25c` |
+| ajsqm: The smallest multiplier that makes a perfect square | `MATH.number.prime-factorisation` | 173 | 0 | 30/71/72 | `a3e54a91` |
 | ajrat: A ratio in its simplest form | `MATH.number.ratio` | 450 | 0 | 178/243/29 | `1a35ef14` |
 | ajeqr: The missing term of an equivalent ratio | `MATH.number.ratio` | 400 | 0 | 29/275/96 | `a5127128` |
 | ajrate: Finding a unit rate | `MATH.number.unit-rate` | 400 | 0 | 50/235/115 | `0e971fbc` |
@@ -859,13 +859,13 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | ajsi: Simple interest, amount, rate or time | `MATH.number.profit-loss` | 500 | 0 | 100/102/298 | `41a49415` |
 | ajdisc: Discount and GST | `MATH.number.profit-loss` | 400 | 0 | 151/181/68 | `3c9d38da` |
 | ajrdiv: Sharing an amount in a given ratio | `MATH.number.ratio-division` | 450 | 0 | 4/10/436 | `3488d3ba` |
-| ajrq: Adding, subtracting, multiplying and dividing rational numbers | `MATH.number.rational-numbers` | 500 | 0 | 134/158/208 | `5760b84d` |
-| ajci: Compound interest and depreciation | `MATH.number.compound-interest` | 400 | 0 | 143/254/3 | `81ace804` |
+| ajrq: Adding, subtracting, multiplying and dividing rational numbers | `MATH.number.rational-numbers` | 500 | 0 | 134/158/208 | `6fc1180c` |
+| ajci: Compound interest and depreciation | `MATH.number.compound-interest` | 400 | 0 | 143/254/3 | `6588782e` |
 | ajcube: Cubes and cube roots | `MATH.number.cubes` | 102 | 0 | 27/20/55 | `c71d78be` |
-| ajcmul: The smallest multiplier that makes a perfect cube | `MATH.number.cubes` | 101 | 0 | 57/15/29 | `e11ebfa0` |
+| ajcmul: The smallest multiplier that makes a perfect cube | `MATH.number.cubes` | 101 | 0 | 57/15/29 | `4c563452` |
 | ajgrow: When doubling overtakes adding | `MATH.number.exponential-growth` | 300 | 0 | 123/124/53 | `302f0094` |
 | ajb10: A numeral in another base, in base ten | `MATH.number.number-bases` | 400 | 0 | 18/185/197 | `7b6e47be` |
-| ajbase: A base-ten number in another base | `MATH.number.number-bases` | 400 | 0 | 26/168/206 | `a6607a25` |
+| ajbase: A base-ten number in another base | `MATH.number.number-bases` | 400 | 0 | 26/168/206 | `b4f67f84` |
 | ajpfdc: Divisibility and co-primeness from prime factorisations | `MATH.number.prime-factorisation` | 400 | 0 | 16/87/297 | `afaf7706` |
 | ajintl: Integers on the number line and in real situations | `MATH.number.integers` | 500 | 0 | 250/169/81 | `6b3ddc0c` |
 | ajcrore: Crores and lakhs in figures; millions and billions in lakhs and crores | `MATH.number.indian-international-numeration` | 450 | 0 | 99/99/252 | `afdf1dc0` |
@@ -900,28 +900,28 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | akloop: Tracing a step-by-step algorithm with a loop | `MATH.reasoning.algorithms-flowcharts` | 400 | 0 | 130/146/124 | `94424ec9` |
 | akeuclid: Where the repeated-subtraction game ends | `MATH.reasoning.algorithms-flowcharts` | 400 | 0 | 59/176/165 | `7710d549` |
 | akkap: One step of Kaprekar's routine | `MATH.reasoning.conjecture-testing` | 300 | 0 | 96/129/75 | `661305ce` |
-| akcollatz: Terms of a Collatz sequence | `MATH.reasoning.conjecture-testing` | 331 | 0 | 115/111/105 | `7270fd9f` |
+| akcollatz: Terms of a Collatz sequence | `MATH.reasoning.conjecture-testing` | 331 | 0 | 115/111/105 | `8c05f266` |
 | akodd: Using the odd-number pattern for squares | `MATH.reasoning.conjecture-testing` | 300 | 0 | 5/11/284 | `aeb8f88e` |
 | akdivd: The smallest missing digit that makes a number divisible | `MATH.reasoning.divisibility` | 400 | 0 | 100/100/200 | `31b8e3c0` |
 | akmagic: Finding a hidden number in a magic square | `MATH.reasoning.number-grid-puzzles` | 400 | 0 | 178/118/104 | `ad62d85d` |
 | akcrypt: Finding letters that stand for digits in an addition | `MATH.reasoning.digit-puzzles` | 400 | 0 | 216/91/93 | `083d507e` |
 | akpar: Deciding whether sums and products are even or odd | `MATH.reasoning.parity` | 300 | 0 | 36/223/41 | `c0de1964` |
 | akresize: Scaling in proportion, not by adding | `MATH.reasoning.proportional-check` | 400 | 0 | 121/138/141 | `978ce315` |
-| akshift: Finding the key of a shift cipher | `MATH.reasoning.coding-ciphers` | 400 | 0 | 74/38/288 | `ee89ba7a` |
-| akthink: The number a 'think of a number' trick always gives | `MATH.reasoning.proof-intro` | 300 | 0 | 10/96/194 | `b6c57ded` |
+| akshift: Finding the key of a shift cipher | `MATH.reasoning.coding-ciphers` | 400 | 0 | 74/38/288 | `351d2791` |
+| akthink: The number a 'think of a number' trick always gives | `MATH.reasoning.proof-intro` | 300 | 0 | 10/96/194 | `c63a0fd1` |
 | akfreq: Counting from raw data with a frequency table | `MATH.statistics.data-frequency` | 360 | 0 | 120/60/180 | `09f10233` |
 | akgroup: Counting a class interval in grouped data | `MATH.statistics.data-frequency` | 400 | 0 | 161/239/0 | `a6ca20b4` |
 | akbarpct: Reading a percentage from a bar chart | `MATH.statistics.evaluate-data-displays` | 400 | 0 | 119/185/96 | `d21a32df` |
 | akmed: Finding the median | `MATH.statistics.median-mode` | 400 | 0 | 133/66/201 | `3db97164` |
 | akmode: Finding the mode | `MATH.statistics.median-mode` | 200 | 0 | 104/96/0 | `999d8c8b` |
-| akfmean: The mean of data in a frequency table | `MATH.statistics.median-mode` | 203 | 0 | 84/119/0 | `d58a969d` |
+| akfmean: The mean of data in a frequency table | `MATH.statistics.median-mode` | 203 | 0 | 84/119/0 | `fbd5eeee` |
 | akhist: Reading a histogram of grouped data | `MATH.statistics.histograms` | 400 | 0 | 100/99/201 | `6da22a2c` |
 | akdsort: Which number is divisible: tests for 2, 4, 5, 8 and 10 | `MATH.reasoning.divisibility` | 600 | 0 | 300/100/200 | `80e613e5` |
-| akdig: Testing digit conjectures: Kaprekar's 6174, repeated digit sums, reverse-and-add palindromes | `MATH.reasoning.conjecture-testing` | 450 | 0 | 9/255/186 | `9fb421f7` |
+| akdig: Testing digit conjectures: Kaprekar's 6174, repeated digit sums, reverse-and-add palindromes | `MATH.reasoning.conjecture-testing` | 450 | 0 | 9/255/186 | `51f61a1d` |
 | akcolst: How a Collatz sequence behaves: steps to reach 1, and its highest number | `MATH.reasoning.conjecture-testing` | 97 | 0 | 24/34/39 | `a5d99c44` |
 | akscmp: The largest of four numbers in scientific notation | `MATH.number.scientific-notation` | 400 | 0 | 0/200/200 | `44cae2ec` |
-| aksmag: Orders of magnitude of real quantities, and judging a claim | `MATH.number.scientific-notation` | 450 | 0 | 0/45/405 | `2ca43f00` |
-| akscalc: Multiplying and dividing numbers in scientific notation | `MATH.number.scientific-notation` | 450 | 0 | 25/55/370 | `0aa8c847` |
+| aksmag: Orders of magnitude of real quantities, and judging a claim | `MATH.number.scientific-notation` | 450 | 0 | 0/45/405 | `463000b2` |
+| akscalc: Multiplying and dividing numbers in scientific notation | `MATH.number.scientific-notation` | 450 | 0 | 25/55/370 | `dd0d2a75` |
 | akcrypt2: Letter puzzles with several letters, in additions and multiplications | `MATH.reasoning.digit-puzzles` | 321 | 0 | 0/256/65 | `b90fde37` |
 | akscale: Placing an event on the probability scale | `MATH.probability.chance-language` | 386 | 0 | 214/152/20 | `c0b4106c` |
 | akssl: Listing a sample space, and an event as a subset of it | `MATH.probability.sample-space` | 86 | 0 | 14/6/66 | `d6bf980d` |
@@ -1044,17 +1044,17 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | anbag: Probability of a colour drawn from a bag | `MATH.probability.classical` | 400 | 0 | 36/174/190 | `84d2abea` |
 | ancardn: Probability with numbered cards | `MATH.probability.classical` | 400 | 0 | 44/334/22 | `249755b6` |
 | andice: Probability with two dice | `MATH.probability.classical` | 98 | 0 | 17/70/11 | `cebf993a` |
-| antree: Two counters drawn one after the other | `MATH.probability.tree-diagrams` | 400 | 0 | 53/143/204 | `ca9d0ef8` |
+| antree: Two counters drawn one after the other | `MATH.probability.tree-diagrams` | 400 | 0 | 53/143/204 | `58fbf3a0` |
 | ancomp: Complementary and exhaustive events | `MATH.probability.complements` | 300 | 0 | 30/197/73 | `9e38df40` |
 | anunion: The addition rule P(A or B) | `MATH.probability.complements` | 300 | 0 | 19/142/139 | `08643907` |
 | anvalid: Which number cannot be a probability | `MATH.probability.complements` | 200 | 0 | 61/69/70 | `72360263` |
 | angarr: The largest product from four digits | `MATH.reasoning.mathematical-argument` | 126 | 0 | 15/34/77 | `79e5e6ed` |
 | anpts: Deciding the shape of three points from their distances | `MATH.reasoning.mathematical-argument` | 300 | 0 | 0/225/75 | `289a1805` |
 | anpow0: Can aⁿ end in 0? Reasoning with prime factors | `MATH.reasoning.mathematical-argument` | 149 | 0 | 15/119/15 | `135a9522` |
-| anpair: Modelling with a pair of linear equations | `MATH.reasoning.model-selection` | 400 | 0 | 139/129/132 | `5faa1788` |
+| anpair: Modelling with a pair of linear equations | `MATH.reasoning.model-selection` | 400 | 0 | 139/129/132 | `4d1e6f11` |
 | anquad: Modelling with a quadratic and rejecting the impossible root | `MATH.reasoning.model-selection` | 300 | 0 | 103/92/105 | `97af0633` |
 | anfreq: Counting a class of a grouped frequency table from raw data | `MATH.statistics.grouped-data` | 300 | 0 | 60/64/176 | `f512d3b4` |
-| anumean: Mean of an ungrouped frequency distribution | `MATH.statistics.grouped-data` | 300 | 0 | 12/197/91 | `299cada2` |
+| anumean: Mean of an ungrouped frequency distribution | `MATH.statistics.grouped-data` | 300 | 0 | 12/197/91 | `bc37eecb` |
 | anstack: Absolute numbers versus proportions in bar charts | `MATH.statistics.stacked-bar-charts` | 300 | 0 | 85/213/2 | `b3e9f89a` |
 | anpct: The percentage of a part in a 100% stacked bar | `MATH.statistics.stacked-bar-charts` | 300 | 0 | 70/156/74 | `f8566934` |
 | anwmean: The combined mean of two groups | `MATH.statistics.weighted-mean` | 300 | 0 | 112/72/116 | `d4581f86` |
@@ -1063,15 +1063,15 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | angmedian: Median of grouped data | `MATH.statistics.grouped-mean` | 300 | 0 | 51/138/111 | `7bbea214` |
 | angmode: Mode of grouped data | `MATH.statistics.grouped-mean` | 300 | 0 | 100/114/86 | `b8caa2e3` |
 | anheight: Heights and distances with one right triangle | `MATH.trigonometry.heights-distances` | 180 | 0 | 60/40/80 | `da028b54` |
-| antwo: Heights and distances with two observation points | `MATH.trigonometry.heights-distances` | 234 | 0 | 39/39/156 | `0dcbb115` |
+| antwo: Heights and distances with two observation points | `MATH.trigonometry.heights-distances` | 234 | 0 | 39/39/156 | `1e793bab` |
 | ansecpt: Using sec²θ − tan²θ = 1 when sec θ + tan θ is known | `MATH.trigonometry.identities` | 216 | 0 | 54/108/54 | `1cc96220` |
-| anidsimp: Simplifying with the trigonometric identities | `MATH.trigonometry.identities` | 96 | 0 | 30/48/18 | `3b5aba72` |
-| anstd: Evaluating expressions with standard angles | `MATH.trigonometry.ratios` | 400 | 0 | 85/158/157 | `09e85f91` |
-| anratio: Finding the other trigonometric ratios from one | `MATH.trigonometry.ratios` | 400 | 0 | 24/232/144 | `fe4a0391` |
+| anidsimp: Simplifying with the trigonometric identities | `MATH.trigonometry.identities` | 96 | 0 | 30/48/18 | `cb379759` |
+| anstd: Evaluating expressions with standard angles | `MATH.trigonometry.ratios` | 400 | 0 | 85/158/157 | `0c3cac54` |
+| anratio: Finding the other trigonometric ratios from one | `MATH.trigonometry.ratios` | 400 | 0 | 24/232/144 | `e34c4363` |
 | ancompa: Complementary angles: sin(…) = cos(…) | `MATH.trigonometry.ratios` | 300 | 0 | 1/168/131 | `7bba1542` |
 | anavgav: When the average of two means is not the mean of everyone | `MATH.statistics.weighted-mean` | 300 | 0 | 146/67/87 | `538c6b57` |
 | angstep: The assumed-mean and step-deviation methods for a grouped mean | `MATH.statistics.grouped-mean` | 300 | 0 | 74/150/76 | `b05b5e7e` |
-| anfmed: The median of a frequency table | `MATH.statistics.grouped-mean` | 300 | 0 | 142/139/19 | `ad9a042b` |
+| anfmed: The median of a frequency table | `MATH.statistics.grouped-mean` | 300 | 0 | 142/139/19 | `d51a4747` |
 | anempir: The mode of a frequency table and the empirical relation | `MATH.statistics.grouped-mean` | 400 | 0 | 100/100/200 | `a1bb9d53` |
 | ansure: Sure, impossible or neither | `MATH.probability.complements` | 118 | 0 | 15/59/44 | `7ce08bc0` |
 | anaxiom: Which assignment of probabilities is valid | `MATH.probability.classical` | 300 | 0 | 0/111/189 | `d90e9c20` |
@@ -1139,9 +1139,9 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aochb: Change of base: products and sums of logarithms | `MATH.algebra.logarithms` | 192 | 0 | 0/156/36 | `2b74f1c9` |
 | aopfint: Integrating by partial fractions or by decomposition | `MATH.algebra.partial-fractions` | 400 | 0 | 80/80/240 | `49a60d7c` |
 | aonlread: Reading an interval from its number-line picture | `MATH.algebra.sets` | 480 | 0 | 48/144/288 | `165defca` |
-| apins: Inserting arithmetic means between two numbers | `MATH.sequences.am-gm-relation` | 400 | 0 | 40/202/158 | `29041bc9` |
-| apgms: Inserting geometric means between two numbers | `MATH.sequences.am-gm-relation` | 134 | 0 | 18/49/67 | `739a094d` |
-| apamgm: The least value of ax + b/x by AM ≥ GM | `MATH.sequences.am-gm-relation` | 360 | 0 | 35/25/300 | `50c5ceba` |
+| apins: Inserting arithmetic means between two numbers | `MATH.sequences.am-gm-relation` | 400 | 0 | 40/202/158 | `934dac03` |
+| apgms: Inserting geometric means between two numbers | `MATH.sequences.am-gm-relation` | 134 | 0 | 18/49/67 | `e284816f` |
+| apamgm: The least value of ax + b/x by AM ≥ GM | `MATH.sequences.am-gm-relation` | 360 | 0 | 35/25/300 | `67bcc164` |
 | apbin: A coefficient in the binomial series for a rational index | `MATH.sequences.infinite-series-expansions` | 132 | 0 | 12/30/90 | `fa55bf0b` |
 | apexlog: A coefficient in the exponential or logarithmic series | `MATH.sequences.infinite-series-expansions` | 120 | 0 | 16/12/92 | `78f10b7f` |
 | apgent: The general term of a sequence from its first terms | `MATH.sequences.sequence-notation` | 384 | 0 | 90/195/99 | `2069a31d` |
@@ -1151,26 +1151,26 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | apcartn: Counting the elements of Cartesian products | `MATH.sets-relations.cartesian-product` | 270 | 0 | 100/100/70 | `bbd30084` |
 | apcartset: Reading the sets from a Cartesian product | `MATH.sets-relations.cartesian-product` | 300 | 0 | 29/199/72 | `b9eb7118` |
 | apintop: Intersection, union and difference of intervals | `MATH.sets-relations.real-intervals` | 400 | 0 | 96/153/151 | `bb31a342` |
-| apineq: Solving a double linear inequality | `MATH.sets-relations.real-intervals` | 400 | 0 | 34/166/200 | `c7bc1b44` |
+| apineq: Solving a double linear inequality | `MATH.sets-relations.real-intervals` | 400 | 0 | 34/166/200 | `76ed27a6` |
 | apintch: Matching a set of real numbers with its interval notation | `MATH.sets-relations.real-intervals` | 300 | 0 | 17/128/155 | `3ff5e196` |
 | apinvf: The inverse of a linear or fractional linear function | `MATH.algebra.inverse-functions` | 400 | 0 | 5/5/390 | `9d99cbc1` |
-| apinvv: A value of an inverse function | `MATH.algebra.inverse-functions` | 300 | 0 | 34/31/235 | `115a8af4` |
+| apinvv: A value of an inverse function | `MATH.algebra.inverse-functions` | 300 | 0 | 34/31/235 | `a006732e` |
 | aplpmax: Maximising by the corner-point method | `MATH.algebra.linear-programming` | 400 | 0 | 0/165/235 | `6c59e58d` |
 | aplpmin: Minimising over an unbounded feasible region | `MATH.algebra.linear-programming` | 400 | 0 | 0/181/219 | `d12b29d4` |
 | aplpopt: The optimal corner point of a linear programme | `MATH.algebra.linear-programming` | 400 | 0 | 0/154/246 | `99b333c1` |
-| apmmul: Multiplying two 2 × 2 matrices | `MATH.algebra.matrices` | 400 | 0 | 13/170/217 | `772fca9e` |
+| apmmul: Multiplying two 2 × 2 matrices | `MATH.algebra.matrices` | 400 | 0 | 13/170/217 | `b3b2b0d0` |
 | apmlin: Solving a matrix equation kX ± A = B | `MATH.algebra.matrices` | 400 | 0 | 69/143/188 | `44a239d0` |
-| apmcost: A matrix product as a total bill | `MATH.algebra.matrices` | 300 | 0 | 3/297/0 | `0d7993e6` |
-| apsys3: Solving three equations by X = A⁻¹B | `MATH.algebra.matrix-systems` | 400 | 0 | 0/74/326 | `f6015875` |
-| apsys2: Solving two equations with an inverse matrix | `MATH.algebra.matrix-systems` | 400 | 0 | 27/135/238 | `a4bf92dc` |
-| approg: A cubic whose roots are in progression | `MATH.algebra.polynomial-equation-solving` | 192 | 0 | 72/72/48 | `c5f938f0` |
-| aprrt: Solving a cubic with the rational root theorem | `MATH.algebra.polynomial-equation-solving` | 300 | 0 | 19/212/69 | `0345b130` |
+| apmcost: A matrix product as a total bill | `MATH.algebra.matrices` | 300 | 0 | 3/297/0 | `5dcc462f` |
+| apsys3: Solving three equations by X = A⁻¹B | `MATH.algebra.matrix-systems` | 400 | 0 | 0/74/326 | `95f0ae29` |
+| apsys2: Solving two equations with an inverse matrix | `MATH.algebra.matrix-systems` | 400 | 0 | 27/135/238 | `7ac3f944` |
+| approg: A cubic whose roots are in progression | `MATH.algebra.polynomial-equation-solving` | 192 | 0 | 72/72/48 | `9d879474` |
+| aprrt: Solving a cubic with the rational root theorem | `MATH.algebra.polynomial-equation-solving` | 300 | 0 | 19/212/69 | `e2343e9f` |
 | apvolx: A cubic equation from a volume | `MATH.algebra.polynomial-equation-solving` | 360 | 0 | 46/127/187 | `28883776` |
-| apconj: Finding the other roots from a surd root | `MATH.algebra.polynomial-root-analysis` | 300 | 0 | 33/145/122 | `0aafa34f` |
+| apconj: Finding the other roots from a surd root | `MATH.algebra.polynomial-root-analysis` | 300 | 0 | 33/145/122 | `e464ffe1` |
 | apdesc: Descartes' rule of signs | `MATH.algebra.polynomial-root-analysis` | 486 | 0 | 32/130/324 | `4b4cffc3` |
 | apvsum: Symmetric functions of the roots of a cubic | `MATH.algebra.vieta-relations` | 400 | 0 | 44/90/266 | `11638169` |
 | apvform: Forming a quadratic with transformed roots | `MATH.algebra.vieta-relations` | 400 | 0 | 124/235/41 | `79b03c87` |
-| apinv2: The inverse of a 2 × 2 matrix | `MATH.matrices.adjoint-inverse` | 400 | 0 | 16/127/257 | `7831ec3c` |
+| apinv2: The inverse of a 2 × 2 matrix | `MATH.matrices.adjoint-inverse` | 400 | 0 | 16/127/257 | `fbdfcae3` |
 | apadj3: The adjoint of a 3 × 3 matrix | `MATH.matrices.adjoint-inverse` | 300 | 0 | 0/127/173 | `73a9abe5` |
 | aprank: The rank of a 3 × 4 matrix | `MATH.matrices.rank-row-reduction` | 300 | 0 | 100/100/100 | `5ef557b8` |
 | apcartl: Writing out the ordered pairs (or triples) of a Cartesian product | `MATH.sets-relations.cartesian-product` | 120 | 0 | 40/60/20 | `0a8b5d8e` |
@@ -1178,21 +1178,21 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | apmcon: Constructing a matrix from a rule aᵢⱼ (and its transpose) | `MATH.algebra.matrices` | 160 | 0 | 20/12/128 | `43f8a815` |
 | apmtype: The order and the type of a matrix | `MATH.algebra.matrices` | 279 | 0 | 213/0/66 | `5eab4334` |
 | apmeq: Equality of matrices | `MATH.algebra.matrices` | 2171 | 0 | 1859/156/156 | `cca66a31` |
-| apmmod: Modelling a situation with a matrix product | `MATH.algebra.matrices` | 300 | 0 | 0/5/295 | `887561d2` |
-| apsysw: Word problems with three unknowns, solved by the inverse, Cramer's rule or Gaussian elimination | `MATH.algebra.matrix-systems` | 400 | 0 | 0/180/220 | `e619a02b` |
+| apmmod: Modelling a situation with a matrix product | `MATH.algebra.matrices` | 300 | 0 | 0/5/295 | `a54a57ba` |
+| apsysw: Word problems with three unknowns, solved by the inverse, Cramer's rule or Gaussian elimination | `MATH.algebra.matrix-systems` | 400 | 0 | 0/180/220 | `3075df48` |
 | aplpfeas: Linear programming: bounded, unbounded or infeasible? | `MATH.algebra.linear-programming` | 400 | 0 | 100/100/200 | `89d636ed` |
 | apsapp: Approximate values from the binomial, exponential and logarithmic series | `MATH.sequences.infinite-series-expansions` | 102 | 0 | 18/26/58 | `bdcf8b77` |
-| aprot: Rotating and reflecting points with a 2 × 2 matrix | `MATH.algebra.matrices` | 400 | 0 | 266/134/0 | `a8498ec0` |
+| aprot: Rotating and reflecting points with a 2 × 2 matrix | `MATH.algebra.matrices` | 400 | 0 | 266/134/0 | `0ba98ad8` |
 | aporth: The inverse of an orthogonal matrix | `MATH.algebra.matrices` | 208 | 0 | 0/64/144 | `77e00d57` |
-| apcode: Encoding and decoding a message with a matrix | `MATH.algebra.matrices` | 300 | 0 | 150/150/0 | `4bd42c08` |
+| apcode: Encoding and decoding a message with a matrix | `MATH.algebra.matrices` | 300 | 0 | 150/150/0 | `caab5d17` |
 | apgj3: The inverse of a 3 × 3 matrix by the Gauss–Jordan method | `MATH.matrices.rank-row-reduction` | 200 | 0 | 0/108/92 | `f805c836` |
-| aprecip: Solving a reciprocal equation | `MATH.algebra.polynomial-equation-solving` | 132 | 0 | 0/6/126 | `b6195070` |
+| aprecip: Solving a reciprocal equation | `MATH.algebra.polynomial-equation-solving` | 132 | 0 | 0/6/126 | `4693476d` |
 | apredu: Equations reducible to quadratics: √x and exponential substitutions | `MATH.algebra.polynomial-equation-solving` | 129 | 0 | 36/21/72 | `faff99ef` |
 | apvolg: A volume condition giving a cubic equation | `MATH.algebra.polynomial-equation-solving` | 282 | 0 | 72/90/120 | `1b6baae1` |
 | apvbox: Roots and coefficients: the measurements of a box | `MATH.algebra.vieta-relations` | 660 | 0 | 330/165/165 | `82b62d05` |
 | aqrank: Deciding the number of solutions of a 3 × 3 system by ranks | `MATH.matrices.system-consistency` | 400 | 0 | 71/195/134 | `c2e9c6cf` |
 | aqcpar: Finding the parameter values that make a system singular or consistent | `MATH.matrices.system-consistency` | 400 | 0 | 97/199/104 | `4bef958a` |
-| aqsym: Writing a 3 × 3 matrix as a symmetric plus a skew-symmetric matrix | `MATH.matrices.transpose-symmetry` | 400 | 0 | 43/135/222 | `ccc96fc0` |
+| aqsym: Writing a 3 × 3 matrix as a symmetric plus a skew-symmetric matrix | `MATH.matrices.transpose-symmetry` | 400 | 0 | 43/135/222 | `b6b20c9a` |
 | aqtrab: The transpose of a product of 2 × 2 matrices | `MATH.matrices.transpose-symmetry` | 400 | 0 | 12/127/261 | `2e6054f3` |
 | aqbinid: The identity element and inverses for a binary operation | `MATH.sets-relations.binary-operations` | 300 | 0 | 12/152/136 | `569d7502` |
 | aqbinp: Is a binary operation commutative, associative, both or neither? | `MATH.sets-relations.binary-operations` | 147 | 0 | 62/46/39 | `248591d9` |
@@ -1269,46 +1269,46 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | archain: The chain rule for w = f(x, y) with x and y depending on t | `MATH.calculus.partial-derivatives` | 300 | 0 | 35/91/174 | `2b881fdc` |
 | arlindx: Linear equations of the form dx/dy + P₁x = Q₁ | `MATH.calculus.linear-first-order-de` | 468 | 0 | 305/96/67 | `b68ce668` |
 | armix: A mixing (tank) problem with a differential equation | `MATH.calculus.ode-modelling` | 300 | 0 | 39/261/0 | `2518a701` |
-| aslocus: The locus of a point whose distances from two points are in a fixed ratio | `MATH.coordinate.locus` | 400 | 0 | 8/201/191 | `46bfcb7a` |
-| aslocpar: The locus of a point equidistant from a point and a line | `MATH.coordinate.locus` | 400 | 0 | 4/74/322 | `74c979d6` |
+| aslocus: The locus of a point whose distances from two points are in a fixed ratio | `MATH.coordinate.locus` | 400 | 0 | 8/201/191 | `3f1224a6` |
+| aslocpar: The locus of a point equidistant from a point and a line | `MATH.coordinate.locus` | 400 | 0 | 4/74/322 | `56d13652` |
 | aspair: The slopes of a pair of lines through the origin | `MATH.coordinate.pair-of-lines` | 300 | 0 | 11/58/231 | `ba66ecf7` |
 | aspairang: The angle between a pair of lines through the origin | `MATH.coordinate.pair-of-lines` | 300 | 0 | 16/55/229 | `e9ee688a` |
 | asline: The equation of a line through two points | `MATH.coordinate.straight-lines` | 400 | 0 | 20/124/256 | `63a5b7c6` |
 | asperpd: The perpendicular distance from a point to a line | `MATH.coordinate.straight-lines` | 400 | 0 | 124/276/0 | `ad050566` |
 | asparld: The distance between two parallel lines | `MATH.coordinate.straight-lines` | 400 | 0 | 29/114/257 | `7e56c57d` |
-| aslang: The angle between two lines in general form | `MATH.coordinate.straight-lines` | 400 | 0 | 40/181/179 | `a74c46d2` |
+| aslang: The angle between two lines in general form | `MATH.coordinate.straight-lines` | 400 | 0 | 40/181/179 | `6027af9d` |
 | aspar: Parallel, perpendicular or neither | `MATH.coordinate.straight-lines` | 300 | 0 | 11/58/231 | `aa6fa972` |
 | astan: The tangent or normal to a circle or parabola at a point | `MATH.coordinate.conic-tangents-normals` | 372 | 0 | 144/156/72 | `c7d28d53` |
 | astanc: The condition for y = mx + c to be a tangent | `MATH.coordinate.conic-tangents-normals` | 584 | 0 | 102/270/212 | `837696f8` |
 | asdist3: The distance between two points in space | `MATH.coordinate.space-coordinates` | 400 | 0 | 15/185/200 | `aebba951` |
-| assect3: The point dividing a segment in space in a ratio | `MATH.coordinate.space-coordinates` | 400 | 0 | 38/142/220 | `af916e28` |
+| assect3: The point dividing a segment in space in a ratio | `MATH.coordinate.space-coordinates` | 400 | 0 | 38/142/220 | `50e8d007` |
 | asoct: Where a point lies in space: octant, plane or axis | `MATH.coordinate.space-coordinates` | 300 | 0 | 9/146/145 | `5468cd14` |
-| asdcos: Direction cosines of the line through two points | `MATH.coordinate.space-lines` | 400 | 0 | 37/363/0 | `eb45d1aa` |
+| asdcos: Direction cosines of the line through two points | `MATH.coordinate.space-lines` | 400 | 0 | 37/363/0 | `79de0bb9` |
 | aslrel: Parallel, intersecting or skew lines | `MATH.coordinate.space-lines` | 372 | 0 | 120/132/120 | `290e598b` |
 | asangl: The angle between two lines in space | `MATH.coordinate.space-lines` | 400 | 0 | 31/369/0 | `db9c5735` |
 | asfoot: The foot of the perpendicular from a point to a line in space | `MATH.coordinate.space-lines` | 400 | 0 | 70/175/155 | `3535e67d` |
-| asskew: The shortest distance between skew lines | `MATH.coordinate.skew-line-distance` | 400 | 0 | 81/115/204 | `81b6b35d` |
+| asskew: The shortest distance between skew lines | `MATH.coordinate.skew-line-distance` | 400 | 0 | 81/115/204 | `aeccf50f` |
 | asparl3: The distance between parallel lines in space | `MATH.coordinate.skew-line-distance` | 400 | 0 | 191/209/0 | `ca35211e` |
 | asplaned: The distance from a point to a plane | `MATH.coordinate.space-planes` | 400 | 0 | 49/351/0 | `410a1950` |
 | asmeet: The point where a line meets a plane | `MATH.coordinate.space-planes` | 400 | 0 | 131/269/0 | `2242a600` |
 | asimage: The image of a point in a plane | `MATH.coordinate.space-planes` | 400 | 0 | 48/184/168 | `46a53d23` |
-| ascop: Multiplying and dividing complex numbers | `MATH.number.complex` | 400 | 0 | 47/155/198 | `74c8c2f5` |
-| ascmod: The modulus of a product or quotient of complex numbers | `MATH.number.complex` | 400 | 0 | 105/295/0 | `1aec1593` |
+| ascop: Multiplying and dividing complex numbers | `MATH.number.complex` | 400 | 0 | 47/155/198 | `9c881733` |
+| ascmod: The modulus of a product or quotient of complex numbers | `MATH.number.complex` | 400 | 0 | 105/295/0 | `e7283c43` |
 | ascpow: Powers of i | `MATH.number.complex` | 256 | 0 | 36/160/60 | `3c1ab6b9` |
 | ascsqrt: The square root of a complex number | `MATH.number.complex` | 128 | 0 | 20/52/56 | `2c7d7677` |
 | asarg: The principal argument of a complex number | `MATH.number.complex-polar-form` | 135 | 0 | 36/18/81 | `ce59f27c` |
-| aspolm: Multiplying and dividing in polar form | `MATH.number.complex-polar-form` | 242 | 0 | 85/86/71 | `2b080d0c` |
-| ascloc: The circle described by a condition on |z| | `MATH.number.complex-locus` | 400 | 0 | 28/172/200 | `f1954e79` |
-| asdemo: Powers of a complex number by de Moivre's theorem | `MATH.number.de-moivre-roots` | 110 | 0 | 20/30/60 | `4c45591b` |
-| asroot: The nth roots of a complex number | `MATH.number.de-moivre-roots` | 120 | 0 | 9/42/69 | `098d5d45` |
+| aspolm: Multiplying and dividing in polar form | `MATH.number.complex-polar-form` | 242 | 0 | 85/86/71 | `6ad33ad3` |
+| ascloc: The circle described by a condition on |z| | `MATH.number.complex-locus` | 400 | 0 | 28/172/200 | `61a8fbf8` |
+| asdemo: Powers of a complex number by de Moivre's theorem | `MATH.number.de-moivre-roots` | 110 | 0 | 20/30/60 | `d4ced15b` |
+| asroot: The nth roots of a complex number | `MATH.number.de-moivre-roots` | 120 | 0 | 9/42/69 | `f1a871e3` |
 | asaddp: The addition rule for two events | `MATH.probability.events` | 400 | 0 | 17/195/188 | `215e9375` |
 | asmex: Mutually exclusive and exhaustive events | `MATH.probability.events` | 320 | 0 | 80/160/80 | `eeb9aa3d` |
 | asbayes: Bayes' theorem: which source produced it | `MATH.probability.bayes` | 400 | 0 | 17/54/329 | `ee2d77d5` |
-| astotp: Bayes' theorem: which bag the ball came from | `MATH.probability.bayes` | 400 | 0 | 80/27/293 | `f390a90a` |
-| asbinom: Binomial probabilities | `MATH.probability.binomial-distribution` | 400 | 0 | 128/176/96 | `2e212775` |
-| asbinmv: Mean and variance of a binomial distribution | `MATH.probability.binomial-distribution` | 400 | 0 | 13/81/306 | `2b7f80c1` |
-| ascinv: Adding and subtracting complex numbers, and the multiplicative inverse | `MATH.number.complex` | 400 | 0 | 165/168/67 | `5212c8af` |
-| asconj: Conjugates of complex numbers and their properties | `MATH.number.complex` | 300 | 0 | 17/162/121 | `e7594d79` |
+| astotp: Bayes' theorem: which bag the ball came from | `MATH.probability.bayes` | 400 | 0 | 80/27/293 | `c37a2562` |
+| asbinom: Binomial probabilities | `MATH.probability.binomial-distribution` | 400 | 0 | 128/176/96 | `de890451` |
+| asbinmv: Mean and variance of a binomial distribution | `MATH.probability.binomial-distribution` | 400 | 0 | 13/81/306 | `a1a9d7e1` |
+| ascinv: Adding and subtracting complex numbers, and the multiplicative inverse | `MATH.number.complex` | 400 | 0 | 165/168/67 | `b069f12e` |
+| asconj: Conjugates of complex numbers and their properties | `MATH.number.complex` | 300 | 0 | 17/162/121 | `a8d7715b` |
 | asslope: Slope from the inclination, and the inclination from the slope | `MATH.coordinate.straight-lines` | 350 | 0 | 4/10/336 | `92a8d8b0` |
 | ascoll: Collinear points by equal slopes | `MATH.coordinate.straight-lines` | 300 | 0 | 132/168/0 | `b1588d0d` |
 | aslineq: Equations of lines in point–slope, intercept and normal form, and lines parallel to the axes | `MATH.coordinate.straight-lines` | 400 | 0 | 182/182/36 | `033b445f` |
@@ -1329,9 +1329,9 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | atpdfk: The constant that makes a density function | `MATH.probability.continuous-random-variables` | 124 | 0 | 9/99/16 | `f67418a1` |
 | atindu: Probabilities of independent events | `MATH.probability.independent-events` | 324 | 0 | 81/81/162 | `f74148a2` |
 | atindt: Independent or mutually exclusive? | `MATH.probability.independent-events` | 400 | 0 | 87/108/205 | `b6877130` |
-| atrvmean: Mean of a discrete random variable | `MATH.probability.random-variables` | 400 | 0 | 266/67/67 | `e42057a1` |
+| atrvmean: Mean of a discrete random variable | `MATH.probability.random-variables` | 400 | 0 | 266/67/67 | `64dc044a` |
 | atrvvar: Variance of a discrete random variable | `MATH.probability.random-variables` | 400 | 0 | 0/266/134 | `f1bd5f35` |
-| attotal: The law of total probability (two bags) | `MATH.probability.total-probability` | 400 | 0 | 80/160/160 | `ee17675f` |
+| attotal: The law of total probability (two bags) | `MATH.probability.total-probability` | 400 | 0 | 80/160/160 | `ddc25c9a` |
 | atconv: A statement and its converse | `MATH.reasoning.logic` | 271 | 0 | 104/138/29 | `5caee77c` |
 | atcex: A counterexample to a 'prime for every n' claim | `MATH.reasoning.logic` | 126 | 0 | 65/36/25 | `af4b44fa` |
 | atrows: True rows of a truth table | `MATH.reasoning.propositional-logic` | 400 | 0 | 106/195/99 | `ecbc1cad` |
@@ -1339,88 +1339,88 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | atvar: Variance of a frequency distribution | `MATH.statistics.dispersion` | 400 | 0 | 18/220/162 | `868d199b` |
 | atsd: Standard deviation of raw data (exact) | `MATH.statistics.dispersion` | 400 | 0 | 63/0/337 | `763d3f64` |
 | atcv: Comparing consistency by the coefficient of variation | `MATH.statistics.dispersion` | 300 | 0 | 0/132/168 | `e0fd17b6` |
-| atmdmean: Mean deviation about the mean | `MATH.statistics.mean-deviation` | 400 | 0 | 52/348/0 | `13ec57cc` |
-| atmdmed: Mean deviation about the median | `MATH.statistics.mean-deviation` | 400 | 0 | 1/17/382 | `ffdeac57` |
+| atmdmean: Mean deviation about the mean | `MATH.statistics.mean-deviation` | 400 | 0 | 52/348/0 | `62d749b5` |
+| atmdmed: Mean deviation about the median | `MATH.statistics.mean-deviation` | 400 | 0 | 1/17/382 | `f1168e49` |
 | atcomp: Exact values by compound-angle formulas | `MATH.trigonometry.compound-angle-identities` | 192 | 0 | 32/96/64 | `320d0192` |
 | atdbl: Double-angle values from one ratio | `MATH.trigonometry.compound-angle-identities` | 120 | 0 | 6/36/78 | `4daa92bf` |
 | atp2s: Products of sines and cosines as sums | `MATH.trigonometry.compound-angle-identities` | 144 | 0 | 0/72/72 | `d1b9d13b` |
 | atprinc: Solutions of a trigonometric equation in 0 ≤ x < 2π | `MATH.trigonometry.equations` | 141 | 0 | 25/22/94 | `135cd622` |
 | atgen: General solution of a trigonometric equation | `MATH.trigonometry.equations` | 108 | 0 | 18/18/72 | `7189c514` |
 | atval: Trigonometric functions of any angle | `MATH.trigonometry.functions` | 400 | 0 | 24/177/199 | `50947471` |
-| atper: The period of a trigonometric function | `MATH.trigonometry.functions` | 300 | 0 | 7/143/150 | `4efd7a79` |
-| atrad: Degrees to radians | `MATH.trigonometry.radians` | 288 | 0 | 72/72/144 | `32bbb8ad` |
-| atdeg: Radians to degrees | `MATH.trigonometry.radians` | 236 | 0 | 52/160/24 | `1acf2649` |
+| atper: The period of a trigonometric function | `MATH.trigonometry.functions` | 300 | 0 | 7/143/150 | `5d5f03ad` |
+| atrad: Degrees to radians | `MATH.trigonometry.radians` | 288 | 0 | 72/72/144 | `e6da0e33` |
+| atdeg: Radians to degrees | `MATH.trigonometry.radians` | 236 | 0 | 52/160/24 | `d99a3691` |
 | atarc: Arc length and sector area | `MATH.trigonometry.radians` | 400 | 0 | 133/133/134 | `4101b7fa` |
 | atsiner: Finding a side with the sine rule | `MATH.trigonometry.triangle-laws` | 300 | 0 | 94/96/110 | `8bed4ceb` |
 | atcosr: The cosine of an angle from three sides | `MATH.trigonometry.triangle-laws` | 400 | 0 | 53/276/71 | `bc1f8e8f` |
 | atarea: Area of a triangle from two sides and the included angle | `MATH.trigonometry.triangle-laws` | 300 | 0 | 128/172/0 | `58039c28` |
-| atinv: Principal values of inverse trigonometric functions | `MATH.trigonometry.inverse` | 384 | 0 | 26/22/336 | `79ebc47a` |
+| atinv: Principal values of inverse trigonometric functions | `MATH.trigonometry.inverse` | 384 | 0 | 26/22/336 | `3d89f665` |
 | atinvc: sin⁻¹(sin θ), cos⁻¹(cos θ) and tan⁻¹(tan θ) | `MATH.trigonometry.inverse` | 300 | 0 | 58/125/117 | `093fad97` |
-| atlin: Linear combinations of vectors in components | `MATH.vectors.algebra` | 300 | 0 | 57/154/89 | `48866fef` |
+| atlin: Linear combinations of vectors in components | `MATH.vectors.algebra` | 300 | 0 | 57/154/89 | `2e5da259` |
 | atmag: Magnitude of the vector joining two points | `MATH.vectors.algebra` | 300 | 0 | 8/292/0 | `eb0e217b` |
 | atsec: The section formula with position vectors | `MATH.vectors.algebra` | 400 | 0 | 4/214/182 | `7c810917` |
-| atdc: Direction cosines of a vector joining two points | `MATH.vectors.direction-cosines` | 300 | 0 | 20/42/238 | `c058cf62` |
-| atang: The angle between two vectors (cos θ) | `MATH.vectors.products` | 400 | 0 | 19/22/359 | `0090d49a` |
-| atproj: Projection of one vector on another | `MATH.vectors.products` | 400 | 0 | 42/167/191 | `dce9520a` |
+| atdc: Direction cosines of a vector joining two points | `MATH.vectors.direction-cosines` | 300 | 0 | 20/42/238 | `d1986f58` |
+| atang: The angle between two vectors (cos θ) | `MATH.vectors.products` | 400 | 0 | 19/22/359 | `6834457d` |
+| atproj: Projection of one vector on another | `MATH.vectors.products` | 400 | 0 | 42/167/191 | `03a9f76c` |
 | atcross: The cross product in components | `MATH.vectors.products` | 400 | 0 | 46/240/114 | `413db4bd` |
-| atvarea: Area of a triangle by the cross product | `MATH.vectors.products` | 300 | 0 | 23/277/0 | `6172106f` |
+| atvarea: Area of a triangle by the cross product | `MATH.vectors.products` | 300 | 0 | 23/277/0 | `8ed39f21` |
 | atstp: The scalar triple product | `MATH.vectors.triple-products` | 400 | 0 | 59/172/169 | `b7a7393b` |
 | atcopl: Coplanar vectors: find λ | `MATH.vectors.triple-products` | 300 | 0 | 0/156/144 | `0591c43c` |
-| atvtp: The vector triple product a × (b × c) | `MATH.vectors.triple-products` | 300 | 0 | 59/142/99 | `7879b611` |
+| atvtp: The vector triple product a × (b × c) | `MATH.vectors.triple-products` | 300 | 0 | 59/142/99 | `040d70c3` |
 | atunit: The point on the unit circle for a real number t | `MATH.trigonometry.functions` | 104 | 0 | 4/48/52 | `676c914f` |
 | atsign: The signs of sin t and cos t for a real number t | `MATH.trigonometry.functions` | 108 | 0 | 25/30/53 | `5c6e59bb` |
 | atdom: Domain and range of the six trigonometric functions | `MATH.trigonometry.functions` | 140 | 0 | 28/80/32 | `3b6ab4cf` |
 | atcsimp: Simplifying with the compound-angle formulas | `MATH.trigonometry.compound-angle-identities` | 126 | 0 | 42/42/42 | `bc0f4b5d` |
 | athalf: Half-angle values from one ratio | `MATH.trigonometry.compound-angle-identities` | 120 | 0 | 10/30/80 | `4684ad8b` |
-| atmdf: Mean deviation of a frequency distribution | `MATH.statistics.mean-deviation` | 400 | 0 | 134/133/133 | `a41a377d` |
-| atgvar: Variance of grouped data by the step-deviation method | `MATH.statistics.dispersion` | 400 | 0 | 143/143/114 | `0a3455d0` |
+| atmdf: Mean deviation of a frequency distribution | `MATH.statistics.mean-deviation` | 400 | 0 | 134/133/133 | `b1be8bc9` |
+| atgvar: Variance of grouped data by the step-deviation method | `MATH.statistics.dispersion` | 400 | 0 | 143/143/114 | `2c02368e` |
 | atpara: Area of a parallelogram by the cross product | `MATH.vectors.products` | 300 | 0 | 13/137/150 | `0a6c1cb6` |
 | athalft: Half-angle formulae in a triangle | `MATH.trigonometry.triangle-laws` | 300 | 0 | 100/100/100 | `f1906abc` |
 | atapp: Distances and heights with the sine and cosine rules | `MATH.trigonometry.triangle-laws` | 400 | 0 | 0/282/118 | `e1264c01` |
 | atvtype: Scalars, vectors and kinds of vectors | `MATH.vectors.algebra` | 300 | 0 | 40/8/252 | `4f644fe3` |
 | atinvd: Domain and range of the inverse trigonometric functions | `MATH.trigonometry.inverse` | 180 | 0 | 90/30/60 | `575bf580` |
 | atinveq: Equations and sum formulae with inverse tangents | `MATH.trigonometry.inverse` | 127 | 0 | 44/80/3 | `bca6318a` |
-| attorq: The torque of a force about a point | `MATH.vectors.products` | 300 | 0 | 0/300/0 | `9f9affc9` |
+| attorq: The torque of a force about a point | `MATH.vectors.products` | 300 | 0 | 0/300/0 | `4870d753` |
 | atvol: Volume of a parallelepiped or tetrahedron | `MATH.vectors.triple-products` | 300 | 0 | 0/150/150 | `332999b7` |
-| atpmf: Probability mass function and distribution function from a sample space | `MATH.probability.random-variables` | 111 | 0 | 25/46/40 | `f256fc6d` |
+| atpmf: Probability mass function and distribution function from a sample space | `MATH.probability.random-variables` | 111 | 0 | 25/46/40 | `99712b51` |
 | atcdf: From a density to the distribution function, and back | `MATH.probability.continuous-random-variables` | 96 | 0 | 56/16/24 | `5cefaf91` |
-| atcexp: Mean and variance of a continuous random variable; properties of expectation | `MATH.probability.continuous-random-variables` | 400 | 0 | 185/185/30 | `153b39c3` |
+| atcexp: Mean and variance of a continuous random variable; properties of expectation | `MATH.probability.continuous-random-variables` | 400 | 0 | 185/185/30 | `c11dd911` |
 | atstmt: Statements, and the column of a truth table | `MATH.reasoning.propositional-logic` | 384 | 0 | 128/256/0 | `dc699f3d` |
 | auleq: Choosing the equation that models a situation | `MATH.algebra.linear-equations` | 300 | 0 | 40/160/100 | `474b820a` |
-| aulwp: Forming and solving a linear equation from a word problem | `MATH.algebra.linear-equations` | 400 | 0 | 28/124/248 | `d27fcebb` |
+| aulwp: Forming and solving a linear equation from a word problem | `MATH.algebra.linear-equations` | 400 | 0 | 28/124/248 | `b43559c4` |
 | auvexp: Writing an algebraic expression from a statement in words | `MATH.algebra.variables` | 400 | 0 | 160/160/80 | `db1a4b0f` |
-| aubin: Multiplying binomials and monomials with an area model | `MATH.algebra.identities-intro` | 400 | 0 | 168/99/133 | `8cb0db8d` |
+| aubin: Multiplying binomials and monomials with an area model | `MATH.algebra.identities-intro` | 400 | 0 | 168/99/133 | `2c9d335d` |
 | auapis: Deciding whether a list is an AP, with its first term and common difference | `MATH.algebra.arithmetic-sequences` | 300 | 0 | 63/206/31 | `c6d71b44` |
-| auapk: Which term, the nth term from the end, and the number of terms of an AP | `MATH.algebra.arithmetic-sequences` | 400 | 0 | 50/53/297 | `23742b62` |
+| auapk: Which term, the nth term from the end, and the number of terms of an AP | `MATH.algebra.arithmetic-sequences` | 400 | 0 | 50/53/297 | `4dc39c2c` |
 | auaps: The sum of the first n terms of an AP | `MATH.algebra.arithmetic-sequences` | 400 | 0 | 47/181/172 | `be30d1e4` |
-| auapc: The condition for three numbers to be in AP | `MATH.algebra.arithmetic-sequences` | 300 | 0 | 48/137/115 | `51e49d2a` |
+| auapc: The condition for three numbers to be in AP | `MATH.algebra.arithmetic-sequences` | 300 | 0 | 48/137/115 | `82cae6a8` |
 | auaprec: Terms of a sequence from a general or a recursive rule | `MATH.algebra.arithmetic-sequences` | 400 | 0 | 30/109/261 | `f74de50a` |
 | auapln: An AP as points on a straight line | `MATH.algebra.arithmetic-sequences` | 371 | 0 | 83/252/36 | `ea06392b` |
 | auqstd: Recognising a quadratic equation and writing it in standard form | `MATH.algebra.quadratics` | 400 | 0 | 134/133/133 | `edcb99af` |
-| auqsplit: Solving ax² + bx + c = 0 by splitting the middle term | `MATH.algebra.quadratics` | 400 | 0 | 60/128/212 | `d99c4773` |
+| auqsplit: Solving ax² + bx + c = 0 by splitting the middle term | `MATH.algebra.quadratics` | 400 | 0 | 60/128/212 | `824069df` |
 | auqf: Solving a quadratic equation with the quadratic formula (irrational roots) | `MATH.algebra.quadratics` | 400 | 0 | 36/44/320 | `a151e609` |
 | auqcs: Completing the square: x² + bx + c = (x + h)² + k | `MATH.algebra.quadratics` | 620 | 0 | 155/155/310 | `ccf71667` |
 | auqwp: Quadratic word problems: numbers, ages and speeds | `MATH.algebra.quadratics` | 400 | 0 | 13/288/99 | `b4bd5203` |
 | ausec: The section formula: internal division, midpoint and points of trisection | `MATH.coordinate.distance` | 400 | 0 | 46/92/262 | `3bbbeae0` |
 | aurat: The ratio in which a point or an axis divides a segment | `MATH.coordinate.distance` | 400 | 0 | 99/256/45 | `3ed92fb7` |
-| aucen: The centroid of a triangle, and a missing vertex from the centroid | `MATH.coordinate.distance` | 400 | 0 | 14/186/200 | `e7188693` |
+| aucen: The centroid of a triangle, and a missing vertex from the centroid | `MATH.coordinate.distance` | 400 | 0 | 14/186/200 | `a5fda193` |
 | au3cl: Collinear points and the kind of triangle in space, by the distance formula | `MATH.coordinate.space-coordinates` | 300 | 0 | 0/150/150 | `000e555a` |
-| au3ce: The centroid of a triangle in space | `MATH.coordinate.space-coordinates` | 400 | 0 | 2/398/0 | `404f7db1` |
+| au3ce: The centroid of a triangle in space | `MATH.coordinate.space-coordinates` | 400 | 0 | 2/398/0 | `fcc2e85d` |
 | au3ex: The point dividing a segment in space externally | `MATH.coordinate.space-coordinates` | 400 | 0 | 0/242/158 | `19e2292a` |
 | aultab: Estimating a limit from a table, and one-sided limits | `MATH.calculus.limits` | 400 | 0 | 340/60/0 | `ebaed472` |
 | aulpow: Limits of rational functions: (xⁿ − aⁿ)/(xᵐ − aᵐ) and factorising | `MATH.calculus.limits` | 298 | 0 | 110/16/172 | `37fabbeb` |
-| auspd: lim (t → a) of c(tⁿ − aⁿ)/(t − a): the limit of an average rate | `MATH.calculus.limits` | 95 | 0 | 36/36/23 | `e48c8d44` |
+| auspd: lim (t → a) of c(tⁿ − aⁿ)/(t − a): the limit of an average rate | `MATH.calculus.limits` | 95 | 0 | 36/36/23 | `e7c451a7` |
 | aulstd: Limits from the standard limits of sin x/x, (eˣ − 1)/x and log(1 + x)/x | `MATH.calculus.limits` | 360 | 0 | 72/216/72 | `b354ffd0` |
-| auliinf: Limits by rationalising, and limits at infinity of rational functions | `MATH.calculus.limits` | 400 | 0 | 173/173/54 | `0b20ba12` |
-| audsum: Differentiating a sum and difference of several terms | `MATH.calculus.derivative-rules` | 400 | 0 | 27/181/192 | `d2790a0a` |
+| auliinf: Limits by rationalising, and limits at infinity of rational functions | `MATH.calculus.limits` | 400 | 0 | 173/173/54 | `70bbf1d0` |
+| audsum: Differentiating a sum and difference of several terms | `MATH.calculus.derivative-rules` | 400 | 0 | 27/181/192 | `782a0563` |
 | audquo: The quotient rule | `MATH.calculus.derivative-rules` | 400 | 0 | 150/50/200 | `f68d3669` |
 | audch: The chain rule for composite functions | `MATH.calculus.derivative-rules` | 400 | 0 | 193/150/57 | `d5e68da1` |
 | audinv: Derivatives of inverse trigonometric functions, and one function with respect to another | `MATH.calculus.derivative-rules` | 198 | 0 | 90/84/24 | `abed073b` |
 | audel: Derivatives of exponential and logarithmic functions | `MATH.calculus.derivative-rules` | 240 | 0 | 156/30/54 | `55612b38` |
-| audt3: Determinants of order 3, and the determinant of a product | `MATH.algebra.determinants` | 400 | 0 | 0/102/298 | `5ca0fe66` |
+| audt3: Determinants of order 3, and the determinant of a product | `MATH.algebra.determinants` | 400 | 0 | 0/102/298 | `3ffcad6e` |
 | audk: An unknown vertex of a triangle of given area, by determinants | `MATH.algebra.determinants` | 400 | 0 | 0/237/163 | `5956b171` |
 | audsg: The value that makes a 3 × 3 matrix singular, or a homogeneous system have a non-trivial solution | `MATH.algebra.determinants` | 400 | 0 | 0/225/175 | `94323601` |
-| auinv: The inverse of a 3 × 3 matrix | `MATH.algebra.determinants` | 400 | 0 | 0/72/328 | `26e4f8ad` |
+| auinv: The inverse of a 3 × 3 matrix | `MATH.algebra.determinants` | 400 | 0 | 0/72/328 | `a5fbe849` |
 | austd: Antiderivatives of the standard functions | `MATH.calculus.indefinite-integrals` | 400 | 0 | 23/153/224 | `4f7aa255` |
 | aulax: Antiderivatives of f(ax + b) | `MATH.calculus.indefinite-integrals` | 300 | 0 | 150/150/0 | `04578b50` |
 | auinit: Finding a function from its derivative and one value | `MATH.calculus.indefinite-integrals` | 400 | 0 | 31/152/217 | `0b50ee3d` |
@@ -1440,11 +1440,11 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | avtab: Building the 13 to 19 times tables | `MATH.number.multiplication-tables` | 99 | 0 | 49/30/20 | `735892dd` |
 | avstrat: Products by doubling and halving or a nearest multiple | `MATH.number.multi-multiplication` | 320 | 0 | 105/138/77 | `68ff7bc1` |
 | avpp: Multiplying with partial products | `MATH.number.multi-multiplication` | 420 | 0 | 3/42/375 | `60d4ea63` |
-| avlat: Multiplying with the lattice method | `MATH.number.multi-multiplication` | 320 | 0 | 33/161/126 | `7a9ef05f` |
+| avlat: Multiplying with the lattice method | `MATH.number.multi-multiplication` | 320 | 0 | 33/161/126 | `11408e94` |
 | avdiv: Long division with a remainder, and dividend = divisor × quotient + remainder | `MATH.number.long-division` | 500 | 0 | 15/60/425 | `ac04f3b7` |
 | avmdiv: Dividing mentally by splitting or by halving | `MATH.number.long-division` | 360 | 0 | 93/161/106 | `80e34949` |
 | avfold: Equal fractions from folding paper | `MATH.number.equivalent-fractions` | 112 | 0 | 25/52/35 | `c46e9b0b` |
-| avlow: Reducing a fraction to its lowest terms | `MATH.number.equivalent-fractions` | 360 | 0 | 22/158/180 | `58fca38b` |
+| avlow: Reducing a fraction to its lowest terms | `MATH.number.equivalent-fractions` | 360 | 0 | 22/158/180 | `9553323d` |
 | avlike: Telling like fractions from unlike fractions | `MATH.number.equivalent-fractions` | 300 | 0 | 25/78/197 | `63f3decd` |
 | avfas: Adding and subtracting unlike and mixed fractions | `MATH.number.fraction-add` | 420 | 0 | 6/58/356 | `68e58f3b` |
 | avfwq: Fraction word problems with whole numbers | `MATH.number.fraction-multiply` | 400 | 0 | 52/88/260 | `654d629e` |
@@ -1452,7 +1452,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | avstatq: Statistical questions, other questions and statements | `MATH.statistics.statistical-questions` | 108 | 0 | 36/36/36 | `d49135dc` |
 | avexpn: Writing a repeated product in exponential form | `MATH.number.exponents` | 320 | 0 | 70/103/147 | `c6dcd3b5` |
 | avppf: Writing a number as a product of prime powers | `MATH.number.exponents` | 225 | 0 | 40/92/93 | `5bc0da9b` |
-| avzero: The zero exponent | `MATH.number.exponents` | 350 | 0 | 176/88/86 | `e4a8a954` |
+| avzero: The zero exponent | `MATH.number.exponents` | 350 | 0 | 176/88/86 | `888d0148` |
 | avfexp: Fractional exponents and radicals | `MATH.number.radicals` | 234 | 0 | 26/119/89 | `6a633830` |
 | avrem: Reasoning about remainders | `MATH.reasoning.divisibility` | 400 | 0 | 32/269/99 | `d6a3c195` |
 | avpest: Estimating a large product by rounding | `MATH.number.rounding` | 400 | 0 | 69/275/56 | `683ee108` |
@@ -1461,7 +1461,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | avmix: The price or concentration of a mixture | `MATH.statistics.weighted-mean` | 400 | 0 | 99/176/125 | `f7b933ae` |
 | avprop: Are four numbers in proportion? | `MATH.number.proportion` | 360 | 0 | 90/149/121 | `f33ad195` |
 | avpmiss: The missing term of a proportion | `MATH.number.proportion` | 400 | 0 | 34/166/200 | `68c56919` |
-| avdirv: Do two quantities vary directly? | `MATH.number.proportion` | 300 | 0 | 98/102/100 | `82a7d825` |
+| avdirv: Do two quantities vary directly? | `MATH.number.proportion` | 300 | 0 | 98/102/100 | `2817c3cd` |
 | avmiss: A missing value from the mean, and deviations from the mean | `MATH.statistics.averages-intro` | 420 | 0 | 65/139/216 | `7a850dc8` |
 | avfmed: The median of data in a frequency table | `MATH.statistics.median-mode` | 420 | 0 | 19/319/82 | `6f28187f` |
 | avcond: Conditional probability from P(A ∩ B) and P(B) | `MATH.probability.conditional` | 513 | 0 | 119/52/342 | `ecddd17a` |
@@ -1469,10 +1469,10 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | avvcmp: Comparing the volumes of two boxes | `MATH.measurement.volume-cubes` | 360 | 0 | 96/189/75 | `89ea083c` |
 | avfence: The cost of fencing a rectangle | `MATH.measurement.rectangle-perimeter` | 400 | 0 | 46/272/82 | `b3e0f1e2` |
 | awctr: The centres of a triangle and the lines that meet there | `MATH.geometry.triangle-concurrency` | 160 | 0 | 48/88/24 | `e84efeae` |
-| awcen: The centroid divides each median in the ratio 2 : 1 | `MATH.geometry.triangle-concurrency` | 172 | 0 | 47/87/38 | `8799fad5` |
+| awcen: The centroid divides each median in the ratio 2 : 1 | `MATH.geometry.triangle-concurrency` | 172 | 0 | 47/87/38 | `ed1f205c` |
 | awinc: The angle between two angle bisectors at the incentre | `MATH.geometry.triangle-concurrency` | 233 | 0 | 8/154/71 | `62ea3ddd` |
 | ajmilr: Millions and billions in lakhs and crores | `MATH.number.indian-international-numeration` | 218 | 0 | 19/179/20 | `4736d869` |
-| ajsize: How big is a large quantity? (time) | `MATH.number.multiply-divide-powers-of-ten` | 129 | 0 | 54/54/21 | `85983030` |
+| ajsize: How big is a large quantity? (time) | `MATH.number.multiply-divide-powers-of-ten` | 129 | 0 | 54/54/21 | `0a74dca4` |
 | agchange: Money word problems: the bill and the change | `MATH.number.decimal-operations` | 500 | 0 | 18/167/315 | `9286124b` |
 | ahfibp: Patterns in the Virahanka-Fibonacci numbers | `MATH.sequences.virahanka-numbers` | 99 | 0 | 4/10/85 | `7bc0d4d2` |
 | aerot: Rotating a point about the origin | `MATH.geometry.transformations` | 456 | 0 | 168/72/216 | `a7c12d59` |
@@ -1506,7 +1506,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aeidesc: Integers in descending order | `MATH.number.integers` | 250 | 0 | 137/113/0 | `51276c95` |
 | aefpct: Fractions and decimals as percentages | `MATH.number.percent-intro` | 208 | 0 | 116/92/0 | `1d55e537` |
 | afmkang: Making an angle on a protractor | `MATH.geometry.angle-measure` | 192 | 0 | 48/48/96 | `c53b0326` |
-| adbarmk: Drawing a bar graph from a table | `MATH.statistics.bar-charts` | 798 | 0 | 198/400/200 | `6793044d` |
+| adbarmk: Drawing a bar graph from a table | `MATH.statistics.bar-charts` | 798 | 0 | 198/400/200 | `f0172fe2` |
 | aind: The inductive step, in numbers | `MATH.reasoning.mathematical-induction` | 107 | 0 | 50/40/17 | `1c0266f2` |
 
 ## Whole competency graph
@@ -1515,7 +1515,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 - With a complete learning module (validate@1): **345/347 (99%)**; with an incomplete module: 0; with none: 2
 - Modules: 345 (hand-written 24, synthesised from blueprints 321)
 - Problem families (generated questions with independent checks): 1119
-- Review registry (repository copy): draft 1460, submitted 4, changes_requested 0, rejected 0, approved 0, released 0 (families and modules)
+- Review registry (repository copy): draft 1461, submitted 3, changes_requested 0, rejected 0, approved 0, released 0 (families and modules)
 
 | Category | Competencies |
 |---|---|

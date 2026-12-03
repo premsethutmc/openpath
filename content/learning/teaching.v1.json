@@ -632,7 +632,7 @@
    "kind": "card",
    "competency": "MATH.algebra.equality-inequality",
    "title": "Express equality and inequality between expressions using =, < and >",
-   "hash": "bf816acd",
+   "hash": "354e444b",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -656,7 +656,7 @@
    "kind": "card",
    "competency": "MATH.algebra.expressions-intro",
    "title": "Represent a number rule with a symbol",
-   "hash": "a1758872",
+   "hash": "9ac84efe",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -816,7 +816,7 @@
    "kind": "card",
    "competency": "MATH.algebra.identities",
    "title": "Use algebraic identities",
-   "hash": "9e06d554",
+   "hash": "39840da9",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -835,7 +835,7 @@
    "kind": "card",
    "competency": "MATH.algebra.identities-intro",
    "title": "Expand simple products",
-   "hash": "3bf64b8f",
+   "hash": "fcbad919",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1068,7 +1068,7 @@
    "kind": "card",
    "competency": "MATH.algebra.missing-number",
    "title": "Find missing operands",
-   "hash": "0fc6647f",
+   "hash": "4c25ef25",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1875,7 +1875,7 @@
    "kind": "card",
    "competency": "MATH.coordinate.locus",
    "title": "Derive the equation of a locus",
-   "hash": "05177eb6",
+   "hash": "f5487ff0",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1916,7 +1916,7 @@
    "kind": "card",
    "competency": "MATH.coordinate.skew-line-distance",
    "title": "Find the shortest distance between skew or parallel lines in space",
-   "hash": "95cababc",
+   "hash": "933e0671",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1944,7 +1944,7 @@
    "kind": "card",
    "competency": "MATH.coordinate.space-lines",
    "title": "Represent lines in space",
-   "hash": "1c564722",
+   "hash": "5785277b",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -2421,7 +2421,7 @@
    "kind": "card",
    "competency": "MATH.geometry.rotational-symmetry",
    "title": "Identify rotational symmetry and its order (and translational symmetry in patterns)",
-   "hash": "fcafca39",
+   "hash": "ac47b5fc",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -2887,7 +2887,7 @@
    "kind": "card",
    "competency": "MATH.measurement.compute-with-measures",
    "title": "Calculate with measured quantities in mixed units",
-   "hash": "d3161c35",
+   "hash": "35a885a2",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3200,7 +3200,7 @@
    "kind": "card",
    "competency": "MATH.measurement.sectors",
    "title": "Calculate sector and segment areas",
-   "hash": "d4fae3e1",
+   "hash": "3ef871db",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3230,7 +3230,7 @@
    "kind": "card",
    "competency": "MATH.measurement.standard-mass",
    "title": "Measure using standard mass units",
-   "hash": "8eb6d5da",
+   "hash": "77d244a5",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3341,7 +3341,7 @@
    "kind": "card",
    "competency": "MATH.measurement.unit-conversions",
    "title": "Convert common metric units",
-   "hash": "9fc2379d",
+   "hash": "8a139f44",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3432,7 +3432,7 @@
    "kind": "card",
    "competency": "MATH.number.complex",
    "title": "Represent and calculate with complex numbers",
-   "hash": "2c72268b",
+   "hash": "1ba39ab0",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3446,7 +3446,7 @@
    "kind": "card",
    "competency": "MATH.number.complex-locus",
    "title": "Describe loci and regions in the complex plane",
-   "hash": "8387f123",
+   "hash": "819ff1a6",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3472,7 +3472,7 @@
    "kind": "card",
    "competency": "MATH.number.compound-interest",
    "title": "Calculate compound growth",
-   "hash": "a4b434ab",
+   "hash": "941d2bd4",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3513,7 +3513,7 @@
    "kind": "card",
    "competency": "MATH.number.de-moivre-roots",
    "title": "Apply de Moivre's theorem and find nth roots",
-   "hash": "c86e8825",
+   "hash": "e8c7c1cc",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3525,7 +3525,7 @@
    "kind": "card",
    "competency": "MATH.number.decimal-operations",
    "title": "Add and subtract decimals",
-   "hash": "47c807c2",
+   "hash": "470816fd",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3609,7 +3609,7 @@
    "kind": "card",
    "competency": "MATH.number.equivalent-fractions",
    "title": "Generate equivalent fractions",
-   "hash": "c54938f4",
+   "hash": "6f5f8a9a",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3983,7 +3983,7 @@
    "kind": "card",
    "competency": "MATH.number.mental-arithmetic",
    "title": "Add, subtract and multiply mentally using place-value strategies",
-   "hash": "aab8977c",
+   "hash": "f7631982",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4141,7 +4141,7 @@
    "kind": "card",
    "competency": "MATH.number.order-of-operations",
    "title": "Evaluate arithmetic expressions using brackets and operation precedence",
-   "hash": "f9fe5a62",
+   "hash": "474312d9",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4553,7 +4553,7 @@
    "kind": "card",
    "competency": "MATH.number.zero",
    "title": "Use zero in operations",
-   "hash": "c1eeb816",
+   "hash": "89ed1c69",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4582,7 +4582,7 @@
    "kind": "card",
    "competency": "MATH.probability.binomial-distribution",
    "title": "Apply Bernoulli and binomial distributions",
-   "hash": "b48b4478",
+   "hash": "e2642945",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4713,7 +4713,7 @@
    "kind": "card",
    "competency": "MATH.probability.random-variables",
    "title": "Analyse discrete random variables",
-   "hash": "84874794",
+   "hash": "a5051ca8",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4746,7 +4746,7 @@
    "kind": "card",
    "competency": "MATH.probability.total-probability",
    "title": "Apply the law of total probability over a partition",
-   "hash": "da83d597",
+   "hash": "4aa5e880",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4786,7 +4786,7 @@
    "kind": "card",
    "competency": "MATH.reasoning.coding-ciphers",
    "title": "Encode and decode messages using rule-based ciphers",
-   "hash": "65e28706",
+   "hash": "c2e086f9",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4984,7 +4984,7 @@
    "kind": "card",
    "competency": "MATH.reasoning.operation-choice",
    "title": "Choose an operation for a story",
-   "hash": "e7603ca3",
+   "hash": "a96490e6",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5423,7 +5423,7 @@
    "kind": "card",
    "competency": "MATH.statistics.mean-deviation",
    "title": "Calculate mean deviation about the mean or median",
-   "hash": "2fabeca0",
+   "hash": "eb6aa554",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5683,7 +5683,7 @@
    "kind": "card",
    "competency": "MATH.trigonometry.radians",
    "title": "Measure angles in radians",
-   "hash": "f515ec52",
+   "hash": "c3ceb4d6",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5724,7 +5724,7 @@
    "kind": "card",
    "competency": "MATH.vectors.algebra",
    "title": "Operate on vectors",
-   "hash": "ecbd662b",
+   "hash": "4660b06f",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5738,7 +5738,7 @@
    "kind": "card",
    "competency": "MATH.vectors.direction-cosines",
    "title": "Find direction cosines and direction ratios of vectors and lines",
-   "hash": "a92e7995",
+   "hash": "8965c799",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5752,7 +5752,7 @@
    "kind": "card",
    "competency": "MATH.vectors.products",
    "title": "Use dot and cross products",
-   "hash": "b483d8e3",
+   "hash": "83162c94",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -6786,7 +6786,7 @@
    "kind": "help",
    "competency": "MATH.number.zero",
    "title": "Adding and taking away 0 (and taking away all)",
-   "hash": "0c8b339e",
+   "hash": "11a078cb",
    "source": "written",
    "from": null,
    "classes": [
@@ -6924,7 +6924,7 @@
    "kind": "help",
    "competency": "MATH.geometry.shape-properties",
    "title": "Faces, curved surfaces, edges and corners of cylinders, cones and spheres",
-   "hash": "b8ea6587",
+   "hash": "1a7efff0",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7078,7 +7078,7 @@
    "kind": "help",
    "competency": "MATH.measurement.standard-mass",
    "title": "Weighing on a balance in kilograms and grams",
-   "hash": "ed32d526",
+   "hash": "c89c82ac",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7209,7 +7209,7 @@
    "kind": "help",
    "competency": "MATH.measurement.money-change",
    "title": "How much more money is needed",
-   "hash": "5dfb6515",
+   "hash": "2d926f79",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7525,7 +7525,7 @@
    "kind": "help",
    "competency": "MATH.number.mental-arithmetic",
    "title": "Adding and taking away tens or hundreds in your head",
-   "hash": "af12fd54",
+   "hash": "bfb337d6",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7539,7 +7539,7 @@
    "kind": "help",
    "competency": "MATH.algebra.equality-inequality",
    "title": "Making both sides of a number sentence equal",
-   "hash": "e3f5ea9f",
+   "hash": "024cbf32",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7652,7 +7652,7 @@
    "kind": "help",
    "competency": "MATH.measurement.elapsed-time",
    "title": "Time intervals in hours and minutes",
-   "hash": "40b890bd",
+   "hash": "dc5e6693",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7797,7 +7797,7 @@
    "kind": "help",
    "competency": "MATH.algebra.missing-number",
    "title": "Finding the missing number in a number sentence",
-   "hash": "1570a4c5",
+   "hash": "c717b41d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7830,7 +7830,7 @@
    "kind": "help",
    "competency": "MATH.measurement.money-decimals",
    "title": "Adding and taking away rupees and paise",
-   "hash": "aee69c7a",
+   "hash": "4f8127e7",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -8114,7 +8114,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.operation-choice",
    "title": "Choosing whether to add, take away, multiply or share",
-   "hash": "8d00e27c",
+   "hash": "0d6d02f0",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -8137,7 +8137,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.operation-choice",
    "title": "One-step word problems with four-digit numbers",
-   "hash": "34e74e80",
+   "hash": "e7966eed",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -8160,7 +8160,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.operation-choice",
    "title": "Small number stories: adding or taking away within 9",
-   "hash": "656a4a1a",
+   "hash": "37ee6ce0",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -8254,7 +8254,7 @@
    "kind": "help",
    "competency": "MATH.measurement.elapsed-time",
    "title": "Journeys across midnight: railway and bus timetables",
-   "hash": "fd6d9fa6",
+   "hash": "61164dae",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -8307,7 +8307,7 @@
    "kind": "help",
    "competency": "MATH.statistics.bar-charts",
    "title": "Drawing a bar graph from a table",
-   "hash": "5aa89653",
+   "hash": "96a448dd",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -9333,7 +9333,7 @@
    "kind": "help",
    "competency": "MATH.measurement.unit-conversions",
    "title": "Changing a measure into the smaller unit",
-   "hash": "656762eb",
+   "hash": "208d048f",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -9373,7 +9373,7 @@
    "kind": "help",
    "competency": "MATH.measurement.unit-conversions",
    "title": "Changing a measure into the larger unit and what is left",
-   "hash": "6dab91f4",
+   "hash": "bcafbcca",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -9539,7 +9539,7 @@
    "kind": "help",
    "competency": "MATH.measurement.compute-with-measures",
    "title": "Dividing a measure in two units",
-   "hash": "5a0cc381",
+   "hash": "23c931af",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10046,7 +10046,7 @@
    "kind": "help",
    "competency": "MATH.measurement.compute-with-measures",
    "title": "Adding and subtracting measures in two units",
-   "hash": "8afebfb4",
+   "hash": "d3dbc831",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10064,7 +10064,7 @@
    "kind": "help",
    "competency": "MATH.measurement.compute-with-measures",
    "title": "Multiplying a measure in two units",
-   "hash": "347687c4",
+   "hash": "ed68149a",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10225,7 +10225,7 @@
    "kind": "help",
    "competency": "MATH.number.radicals",
    "title": "Rationalising the denominator",
-   "hash": "f8710a4f",
+   "hash": "670ef1cc",
    "source": "written",
    "from": null,
    "classes": [
@@ -10277,7 +10277,7 @@
    "kind": "help",
    "competency": "MATH.algebra.pattern-rules",
    "title": "Patterns in reverse-and-add sums and in the addition chart",
-   "hash": "81258b5a",
+   "hash": "e7213a73",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10773,7 +10773,7 @@
    "kind": "help",
    "competency": "MATH.algebra.figurate-numbers",
    "title": "Which rule makes the sequence?",
-   "hash": "65f2f215",
+   "hash": "a3b443ca",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10820,7 +10820,7 @@
    "kind": "help",
    "competency": "MATH.algebra.expressions-intro",
    "title": "Writing a number rule with a letter",
-   "hash": "a90e9e7e",
+   "hash": "52c530e1",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10912,7 +10912,7 @@
    "kind": "help",
    "competency": "MATH.geometry.nets",
    "title": "Painted faces in a block of small cubes",
-   "hash": "053b3716",
+   "hash": "397f6d22",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -11050,7 +11050,7 @@
    "kind": "help",
    "competency": "MATH.geometry.rotational-symmetry",
    "title": "Order and angle of rotational symmetry",
-   "hash": "634b70b8",
+   "hash": "0fe51680",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -11147,7 +11147,7 @@
    "kind": "help",
    "competency": "MATH.number.order-of-operations",
    "title": "Order of operations with brackets",
-   "hash": "3a42ac76",
+   "hash": "42ab56aa",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -11318,7 +11318,7 @@
    "kind": "help",
    "competency": "MATH.number.euclid-algorithm",
    "title": "HCF and LCM from prime factorisations",
-   "hash": "9bce7c1c",
+   "hash": "40fc08d6",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -11466,7 +11466,7 @@
    "kind": "help",
    "competency": "MATH.number.decimal-operations",
    "title": "Measurement problems with two units (m and cm, kg and g, km and m, L and mL)",
-   "hash": "ffbdc85c",
+   "hash": "b5f49d72",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -11531,7 +11531,7 @@
    "kind": "help",
    "competency": "MATH.number.percent-intro",
    "title": "Writing a percentage as a decimal",
-   "hash": "ee39fd7b",
+   "hash": "d2db5ce7",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -11600,7 +11600,7 @@
    "kind": "help",
    "competency": "MATH.number.primes",
    "title": "Testing for primes by dividing up to the square root",
-   "hash": "c75d4e46",
+   "hash": "4b3cb309",
    "source": "written",
    "from": null,
    "classes": [
@@ -11650,7 +11650,7 @@
    "kind": "help",
    "competency": "MATH.measurement.time-speed-intro",
    "title": "Comparing two speeds from distance and time",
-   "hash": "50fde069",
+   "hash": "492eafb6",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -11942,7 +11942,7 @@
    "kind": "help",
    "competency": "MATH.algebra.identities",
    "title": "Expanding with (a + b)², (a − b)² and (a + b)(a − b)",
-   "hash": "70b7f092",
+   "hash": "4ae12d63",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12124,7 +12124,7 @@
    "kind": "help",
    "competency": "MATH.sequences.explicit-recursive-rules",
    "title": "From a recursive rule to a formula for tₙ",
-   "hash": "11ba1d2d",
+   "hash": "9efb208a",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12167,7 +12167,7 @@
    "kind": "help",
    "competency": "MATH.geometry.parallel-angles",
    "title": "Finding x from angles at parallel lines",
-   "hash": "a3cf711c",
+   "hash": "4439ef16",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12198,7 +12198,7 @@
    "kind": "help",
    "competency": "MATH.algebra.algebra-simplify",
    "title": "The top of a number pyramid",
-   "hash": "8784a5c8",
+   "hash": "9640fb8c",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12361,7 +12361,7 @@
    "kind": "help",
    "competency": "MATH.algebra.inverse-proportion",
    "title": "Direct proportion, inverse proportion or neither?",
-   "hash": "4204ad53",
+   "hash": "116fdb48",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12585,7 +12585,7 @@
    "kind": "help",
    "competency": "MATH.number.decimal-product",
    "title": "Word problems with dividing decimals",
-   "hash": "32040f93",
+   "hash": "6b3342d8",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12677,7 +12677,7 @@
    "kind": "help",
    "competency": "MATH.measurement.cylinder",
    "title": "Surface area and volume of a hollow cylinder (a pipe)",
-   "hash": "d47c3f52",
+   "hash": "dfb67300",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13176,7 +13176,7 @@
    "kind": "help",
    "competency": "MATH.measurement.sectors",
    "title": "Areas of wipers, tile designs and lighthouse beams",
-   "hash": "29dab1cb",
+   "hash": "fc8068af",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13202,7 +13202,7 @@
    "kind": "help",
    "competency": "MATH.number.number-bases",
    "title": "A base-ten number in another base",
-   "hash": "0ed32dc3",
+   "hash": "3e2eaa09",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13249,7 +13249,7 @@
    "kind": "help",
    "competency": "MATH.number.compound-interest",
    "title": "Compound interest and depreciation",
-   "hash": "9377659b",
+   "hash": "05b87e14",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13294,7 +13294,7 @@
    "kind": "help",
    "competency": "MATH.number.cubes",
    "title": "The smallest multiplier that makes a perfect cube",
-   "hash": "9ebec3f9",
+   "hash": "4e44686d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13741,7 +13741,7 @@
    "kind": "help",
    "competency": "MATH.number.ratio",
    "title": "A ratio in its simplest form",
-   "hash": "8242c874",
+   "hash": "6e6d5568",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13835,7 +13835,7 @@
    "kind": "help",
    "competency": "MATH.number.rational-numbers",
    "title": "Adding, subtracting, multiplying and dividing rational numbers",
-   "hash": "84fc33ba",
+   "hash": "a4f15ef8",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13851,7 +13851,7 @@
    "kind": "help",
    "competency": "MATH.number.rational-numbers",
    "title": "A rational number in standard form",
-   "hash": "124090ad",
+   "hash": "d7c6b664",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13884,7 +13884,7 @@
    "kind": "help",
    "competency": "MATH.number.multiply-divide-powers-of-ten",
    "title": "How big is a large quantity? (time)",
-   "hash": "2eab01d9",
+   "hash": "d0ddd244",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13901,7 +13901,7 @@
    "kind": "help",
    "competency": "MATH.number.prime-factorisation",
    "title": "The smallest multiplier that makes a perfect square",
-   "hash": "839e1c30",
+   "hash": "2d009b7d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14038,7 +14038,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.conjecture-testing",
    "title": "Terms of a Collatz sequence",
-   "hash": "2da00d93",
+   "hash": "f253c4fc",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14112,7 +14112,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.conjecture-testing",
    "title": "Testing digit conjectures: Kaprekar's 6174, repeated digit sums, reverse-and-add palindromes",
-   "hash": "2b787879",
+   "hash": "cf79bbba",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14223,7 +14223,7 @@
    "kind": "help",
    "competency": "MATH.statistics.median-mode",
    "title": "The mean of data in a frequency table",
-   "hash": "4ad4298b",
+   "hash": "10c49846",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14511,7 +14511,7 @@
    "kind": "help",
    "competency": "MATH.number.scientific-notation",
    "title": "Multiplying and dividing numbers in scientific notation",
-   "hash": "e1c2a843",
+   "hash": "63391e9c",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14585,7 +14585,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.coding-ciphers",
    "title": "Finding the key of a shift cipher",
-   "hash": "7de17dc2",
+   "hash": "f19b5d48",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14597,7 +14597,7 @@
    "kind": "help",
    "competency": "MATH.number.scientific-notation",
    "title": "Orders of magnitude of real quantities, and judging a claim",
-   "hash": "2b6612de",
+   "hash": "05903e9c",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14694,7 +14694,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.proof-intro",
    "title": "The number a 'think of a number' trick always gives",
-   "hash": "f3583cb9",
+   "hash": "6ef64457",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19835,7 +19835,7 @@
    "kind": "help",
    "competency": "MATH.probability.binomial-distribution",
    "title": "Mean and variance of a binomial distribution",
-   "hash": "b5aa1e42",
+   "hash": "a049dd24",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19847,7 +19847,7 @@
    "kind": "help",
    "competency": "MATH.probability.binomial-distribution",
    "title": "Binomial probabilities",
-   "hash": "42e21e6b",
+   "hash": "519c260c",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19859,7 +19859,7 @@
    "kind": "help",
    "competency": "MATH.number.complex",
    "title": "Adding and subtracting complex numbers, and the multiplicative inverse",
-   "hash": "bee90a60",
+   "hash": "4d462216",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19873,7 +19873,7 @@
    "kind": "help",
    "competency": "MATH.number.complex-locus",
    "title": "The circle described by a condition on |z|",
-   "hash": "33fe996e",
+   "hash": "02243288",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19885,7 +19885,7 @@
    "kind": "help",
    "competency": "MATH.number.complex",
    "title": "The modulus of a product or quotient of complex numbers",
-   "hash": "1e7a2184",
+   "hash": "802591d5",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19915,7 +19915,7 @@
    "kind": "help",
    "competency": "MATH.number.complex",
    "title": "Conjugates of complex numbers and their properties",
-   "hash": "5944ed40",
+   "hash": "603df525",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19929,7 +19929,7 @@
    "kind": "help",
    "competency": "MATH.number.complex",
    "title": "Multiplying and dividing complex numbers",
-   "hash": "d3c1e6cc",
+   "hash": "a35721a6",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19971,7 +19971,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.space-lines",
    "title": "Direction cosines of the line through two points",
-   "hash": "cd054c48",
+   "hash": "b583de91",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19985,7 +19985,7 @@
    "kind": "help",
    "competency": "MATH.number.de-moivre-roots",
    "title": "Powers of a complex number by de Moivre's theorem",
-   "hash": "19d12940",
+   "hash": "fb95de76",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20100,7 +20100,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.straight-lines",
    "title": "The angle between two lines in general form",
-   "hash": "53f7b46e",
+   "hash": "145a8174",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20178,7 +20178,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.locus",
    "title": "The locus of a point equidistant from a point and a line",
-   "hash": "bb30b4a7",
+   "hash": "6ff48a64",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20192,7 +20192,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.locus",
    "title": "The locus of a point whose distances from two points are in a fixed ratio",
-   "hash": "1ef44730",
+   "hash": "1e892434",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20400,7 +20400,7 @@
    "kind": "help",
    "competency": "MATH.number.complex-polar-form",
    "title": "Multiplying and dividing in polar form",
-   "hash": "00f28c6f",
+   "hash": "5378f593",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20414,7 +20414,7 @@
    "kind": "help",
    "competency": "MATH.number.de-moivre-roots",
    "title": "The nth roots of a complex number",
-   "hash": "581f4009",
+   "hash": "e7c33deb",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20426,7 +20426,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.space-coordinates",
    "title": "The point dividing a segment in space in a ratio",
-   "hash": "de690c4d",
+   "hash": "fdcfc170",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20456,7 +20456,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.skew-line-distance",
    "title": "The shortest distance between skew lines",
-   "hash": "f28a1f74",
+   "hash": "fd4f950d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20522,7 +20522,7 @@
    "kind": "help",
    "competency": "MATH.probability.bayes",
    "title": "Bayes' theorem: which bag the ball came from",
-   "hash": "9e5c2be2",
+   "hash": "89e10f55",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20536,7 +20536,7 @@
    "kind": "help",
    "competency": "MATH.vectors.products",
    "title": "The angle between two vectors (cos θ)",
-   "hash": "1fa93524",
+   "hash": "3c62483b",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20614,7 +20614,7 @@
    "kind": "help",
    "competency": "MATH.probability.continuous-random-variables",
    "title": "Mean and variance of a continuous random variable; properties of expectation",
-   "hash": "1f58ac6e",
+   "hash": "2308d6dd",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20746,7 +20746,7 @@
    "kind": "help",
    "competency": "MATH.vectors.direction-cosines",
    "title": "Direction cosines of a vector joining two points",
-   "hash": "c51337df",
+   "hash": "8e156a2e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20760,7 +20760,7 @@
    "kind": "help",
    "competency": "MATH.trigonometry.radians",
    "title": "Radians to degrees",
-   "hash": "3ab466cd",
+   "hash": "59e8bc87",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20802,7 +20802,7 @@
    "kind": "help",
    "competency": "MATH.statistics.dispersion",
    "title": "Variance of grouped data by the step-deviation method",
-   "hash": "63b92206",
+   "hash": "3ce16d09",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20870,7 +20870,7 @@
    "kind": "help",
    "competency": "MATH.trigonometry.inverse",
    "title": "Principal values of inverse trigonometric functions",
-   "hash": "9d42eb2d",
+   "hash": "4d5a30d4",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20930,7 +20930,7 @@
    "kind": "help",
    "competency": "MATH.vectors.algebra",
    "title": "Linear combinations of vectors in components",
-   "hash": "20b7af71",
+   "hash": "73f424ac",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20958,7 +20958,7 @@
    "kind": "help",
    "competency": "MATH.statistics.mean-deviation",
    "title": "Mean deviation of a frequency distribution",
-   "hash": "efe29ca9",
+   "hash": "2a3c7c89",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20971,7 +20971,7 @@
    "kind": "help",
    "competency": "MATH.statistics.mean-deviation",
    "title": "Mean deviation about the mean",
-   "hash": "3097d3af",
+   "hash": "230060a8",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20984,7 +20984,7 @@
    "kind": "help",
    "competency": "MATH.statistics.mean-deviation",
    "title": "Mean deviation about the median",
-   "hash": "83bf7c0f",
+   "hash": "3e672b1e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21050,7 +21050,7 @@
    "kind": "help",
    "competency": "MATH.trigonometry.functions",
    "title": "The period of a trigonometric function",
-   "hash": "2e2b0a57",
+   "hash": "0dbed04d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21065,7 +21065,7 @@
    "kind": "help",
    "competency": "MATH.probability.random-variables",
    "title": "Probability mass function and distribution function from a sample space",
-   "hash": "2c3f236a",
+   "hash": "991eecb4",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21091,7 +21091,7 @@
    "kind": "help",
    "competency": "MATH.vectors.products",
    "title": "Projection of one vector on another",
-   "hash": "0b69be8d",
+   "hash": "94db62c5",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21106,7 +21106,7 @@
    "kind": "help",
    "competency": "MATH.trigonometry.radians",
    "title": "Degrees to radians",
-   "hash": "135f9022",
+   "hash": "2a497375",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21132,7 +21132,7 @@
    "kind": "help",
    "competency": "MATH.probability.random-variables",
    "title": "Mean of a discrete random variable",
-   "hash": "cf43aaf4",
+   "hash": "b3d27e00",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21237,7 +21237,7 @@
    "kind": "help",
    "competency": "MATH.vectors.products",
    "title": "The torque of a force about a point",
-   "hash": "972f5f37",
+   "hash": "13008eb5",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21252,7 +21252,7 @@
    "kind": "help",
    "competency": "MATH.probability.total-probability",
    "title": "The law of total probability (two bags)",
-   "hash": "e0d2f9fb",
+   "hash": "5fd3cf1b",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21309,7 +21309,7 @@
    "kind": "help",
    "competency": "MATH.vectors.products",
    "title": "Area of a triangle by the cross product",
-   "hash": "2b9715b3",
+   "hash": "3101886e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21336,7 +21336,7 @@
    "kind": "help",
    "competency": "MATH.vectors.triple-products",
    "title": "The vector triple product a × (b × c)",
-   "hash": "a16ec55e",
+   "hash": "da53d7d8",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21362,7 +21362,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.space-coordinates",
    "title": "The centroid of a triangle in space",
-   "hash": "76fc18fb",
+   "hash": "da7bcc52",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21404,7 +21404,7 @@
    "kind": "help",
    "competency": "MATH.algebra.arithmetic-sequences",
    "title": "The condition for three numbers to be in AP",
-   "hash": "0d6feb12",
+   "hash": "0902fd8c",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21422,7 +21422,7 @@
    "kind": "help",
    "competency": "MATH.algebra.arithmetic-sequences",
    "title": "Deciding whether a list is an AP, with its first term and common difference",
-   "hash": "b6da0458",
+   "hash": "5981732e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21440,7 +21440,7 @@
    "kind": "help",
    "competency": "MATH.algebra.arithmetic-sequences",
    "title": "Which term, the nth term from the end, and the number of terms of an AP",
-   "hash": "2b248d42",
+   "hash": "cedbbd5b",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21458,7 +21458,7 @@
    "kind": "help",
    "competency": "MATH.algebra.arithmetic-sequences",
    "title": "An AP as points on a straight line",
-   "hash": "0806f0e4",
+   "hash": "4843c241",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21512,7 +21512,7 @@
    "kind": "help",
    "competency": "MATH.algebra.identities-intro",
    "title": "Multiplying binomials and monomials with an area model",
-   "hash": "729836df",
+   "hash": "4e909216",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21526,7 +21526,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.distance",
    "title": "The centroid of a triangle, and a missing vertex from the centroid",
-   "hash": "5d502d34",
+   "hash": "4a4c6759",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21667,7 +21667,7 @@
    "kind": "help",
    "competency": "MATH.calculus.derivative-rules",
    "title": "Differentiating a sum and difference of several terms",
-   "hash": "4bb5a1f3",
+   "hash": "339898fe",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21683,7 +21683,7 @@
    "kind": "help",
    "competency": "MATH.algebra.determinants",
    "title": "Determinants of order 3, and the determinant of a product",
-   "hash": "e2478ead",
+   "hash": "fa390c22",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21727,7 +21727,7 @@
    "kind": "help",
    "competency": "MATH.algebra.determinants",
    "title": "The inverse of a 3 × 3 matrix",
-   "hash": "29ce9396",
+   "hash": "1bed7b6b",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21787,7 +21787,7 @@
    "kind": "help",
    "competency": "MATH.calculus.limits",
    "title": "Limits by rationalising, and limits at infinity of rational functions",
-   "hash": "6d81f3b9",
+   "hash": "27759655",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21847,7 +21847,7 @@
    "kind": "help",
    "competency": "MATH.algebra.linear-equations",
    "title": "Forming and solving a linear equation from a word problem",
-   "hash": "38f52c32",
+   "hash": "187a3cba",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21878,7 +21878,7 @@
    "kind": "help",
    "competency": "MATH.calculus.integration-methods",
    "title": "Integrating by partial fractions: repeated factors and improper fractions",
-   "hash": "e2399617",
+   "hash": "0cb950eb",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21923,7 +21923,7 @@
    "kind": "help",
    "competency": "MATH.algebra.quadratics",
    "title": "Completing the square: x² + bx + c = (x + h)² + k",
-   "hash": "4e504d54",
+   "hash": "930a50ae",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21955,7 +21955,7 @@
    "kind": "help",
    "competency": "MATH.algebra.quadratics",
    "title": "Solving ax² + bx + c = 0 by splitting the middle term",
-   "hash": "be9a780a",
+   "hash": "8b36dc48",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22070,7 +22070,7 @@
    "kind": "help",
    "competency": "MATH.calculus.limits",
    "title": "lim (t → a) of c(tⁿ − aⁿ)/(t − a): the limit of an average rate",
-   "hash": "6ad66044",
+   "hash": "a415eebb",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22180,7 +22180,7 @@
    "kind": "help",
    "competency": "MATH.number.proportion",
    "title": "Do two quantities vary directly?",
-   "hash": "f2d0983b",
+   "hash": "679092ab",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22350,7 +22350,7 @@
    "kind": "help",
    "competency": "MATH.number.multi-multiplication",
    "title": "Multiplying with the lattice method",
-   "hash": "7d4b3a18",
+   "hash": "a56c94af",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22388,7 +22388,7 @@
    "kind": "help",
    "competency": "MATH.number.equivalent-fractions",
    "title": "Reducing a fraction to its lowest terms",
-   "hash": "367cae2c",
+   "hash": "c51b0dd2",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22693,7 +22693,7 @@
    "kind": "help",
    "competency": "MATH.number.exponents",
    "title": "The zero exponent",
-   "hash": "35ef74bc",
+   "hash": "38dbd743",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22712,7 +22712,7 @@
    "kind": "help",
    "competency": "MATH.geometry.triangle-concurrency",
    "title": "The centroid divides each median in the ratio 2 : 1",
-   "hash": "18ddcddc",
+   "hash": "51a4fee6",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22845,7 +22845,7 @@
    "kind": "help",
    "competency": "MATH.algebra.identities-intro",
    "title": "Expanding a(x + b)",
-   "hash": "0f3abaa9",
+   "hash": "b04875eb",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22931,7 +22931,7 @@
    "kind": "help",
    "competency": "MATH.algebra.identities",
    "title": "Expanding (x + a)(x + b)",
-   "hash": "aaca5015",
+   "hash": "301653c7",
    "source": "rule",
    "from": "steps",
    "classes": [
