@@ -6,7 +6,9 @@
  */
 import { describe, expect, test } from "bun:test";
 import { problemOf, FAMILIES, type Step } from "./families.ts";
-import { auditFamily } from "./hidden-arithmetic.ts";
+import { checkFamily, SAMPLE } from "./step-model-audit.ts";
+// the step model (step-model.ts) is the one check of a family's steps: none wrong, opaque or of the wrong arity
+const stepsHold = (f: string) => expect([f, checkFamily(f, SAMPLE).counts]).toEqual([f, {}]);
 
 const IM = "MATH.number.integer-multiply";
 const IA = "MATH.number.integer-add";
@@ -316,5 +318,5 @@ describe("surds, discriminant, matrices", () => {
 
 test("every family of this sweep now exposes its arithmetic (hidden-arithmetic@1)", () => {
   const fams = "aladd alchord alcompx alcub aldist algcd3 alglp alkcase allcm alldiv almono alpdiv alpmul alpsq alratl alratx alrem alrop alsplit alsump alsysw aerat aodk aodkr apmcon apmeq".split(" ");
-  for (const f of fams) expect([f, auditFamily(f).verdict]).toEqual([f, "exposed"]);
+  for (const f of fams) stepsHold(f);
 });

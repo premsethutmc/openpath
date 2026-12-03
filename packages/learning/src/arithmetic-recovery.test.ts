@@ -1,5 +1,5 @@
 /**
- * hidden-arithmetic@2: end-to-end recovery, from one wrong problem to the gap, its lesson and back to the problem.
+ * End-to-end recovery, from one wrong problem to the gap, its lesson and back to the problem.
  *
  * Each scenario is one scripted learner (./lab/kid.ts) with ONE arithmetic slip, driven through the shipped engine by LabRun
  * exactly as the family site drives it. The learner's answers to the problem and to every question about the slip are
@@ -17,7 +17,7 @@
  * A run that only ends well proves nothing; every scenario checks the path.
  */
 import { describe, expect, test } from "bun:test";
-import { specOf } from "./arithmetic-audit.ts";
+import { specOf } from "./lab/arith-spec.ts";
 import { question } from "./content.ts";
 import { problemOf } from "./families.ts";
 import { graph } from "./graph.ts";

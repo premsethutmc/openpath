@@ -1,5 +1,5 @@
 /**
- * hidden-arithmetic@2: a scripted learner for end-to-end recovery tests, driven through the shipped engine by LabRun.
+ * A scripted learner for end-to-end recovery tests, driven through the shipped engine by LabRun.
  *
  * Unlike a lab child (./slips.ts) it does not work questions from their words. It has ONE arithmetic slip, written here as its
  * own arithmetic. It answers:
