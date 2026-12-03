@@ -309,8 +309,11 @@ describe("combined solids: each part and the final sum are steps (fam/b13)", () 
     const q = "gen:amrecast:1,4,2,1,1";
     // sphere r = 4 into a rod r = 2: π × 2² × L = 4/3 π × 4³, L = (4 × 64)/(3 × 4) = 256/12; ÷ 4 top and bottom: 64/3
     expect(norm(problemOf(q)!.answer)).toBe("64/3");
-    expect(ids(q)).toEqual(["equal", "x-a2", "x-a3", "x-top", "x-rod", "x-bot", "x-ltop", "x-lbot", "length"]);
+    expect(ids(q)).toEqual(["equal", "radius-square", "radius-cube", "sphere-numerator", "cylinder-square", "cylinder-denominator",
+      "x-a2", "x-a3", "x-top", "x-rod", "x-bot", "x-ltop", "x-lbot", "length"]);
     const s = ops(q);
+    expect(s["sphere-numerator"].slice(0, 3)).toEqual([4, 64, 256]);
+    expect(s["cylinder-denominator"].slice(0, 3)).toEqual([3, 4, 12]);
     expect(s["x-top"]).toEqual([4, 64, 256, MMUL]);
     expect(s["x-rod"]).toEqual([2, 2, 4, MT]);
     expect(s["x-bot"]).toEqual([3, 4, 12, MT]);
@@ -324,7 +327,8 @@ describe("combined solids: each part and the final sum are steps (fam/b13)", () 
     // sphere r = 6 into a rod r = 4: 4 × 216 = 864; 864 ÷ 3 = 288; 4 × 4 = 16; 288 ÷ 16 = 18, the method's own step
     const t = "gen:amrecast:1,6,4,1,1";
     expect(norm(problemOf(t)!.answer)).toBe("18");
-    expect(ids(t)).toEqual(["equal", "x-a2", "x-a3", "x-top", "x-third", "x-rod", "length"]);
+    expect(ids(t)).toEqual(["equal", "radius-square", "radius-cube", "sphere-numerator", "cylinder-square", "cylinder-denominator",
+      "x-a2", "x-a3", "x-top", "x-third", "x-rod", "length"]);
     expect(ops(t)["x-third"]).toEqual([864, 3, 288, LDIV]);
     expect(ops(t)["length"]).toEqual([288, 16, 18, LDIV]);
     expect(says(t, "length")).toBe("Length: 288 ÷ 16 = 18");
