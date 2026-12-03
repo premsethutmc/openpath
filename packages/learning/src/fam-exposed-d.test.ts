@@ -10,7 +10,9 @@ import { questionSupports } from "./intervention.ts";
 import { learnerState, make } from "./session.ts";
 import { boardFor } from "./curricula.ts";
 import type { LearningRecord } from "./records.ts";
-import { auditFamily } from "./hidden-arithmetic.ts";
+import { checkFamily, SAMPLE } from "./step-model-audit.ts";
+// the step model (step-model.ts) is the one check of a family's steps: none wrong, opaque or of the wrong arity
+const stepsHold = (f: string) => expect([f, checkFamily(f, SAMPLE).counts]).toEqual([f, {}]);
 
 const IM = "MATH.number.integer-multiply";
 const IA = "MATH.number.integer-add";
@@ -199,6 +201,6 @@ describe("multi-digit products, fraction products and divisions are their own st
 
   test("the families listed no longer hide arithmetic (aqogive keeps reading its picture's numbers)", () => {
     for (const f of ["aicylv", "aifdiv", "aifword", "aihollow", "airatio", "airhomb", "airing", "aisector", "aisplit", "aiwdiv", "aiwiper", "akfmean", "akodd", "aksqb", "aksqe", "akthink", "agediv", "agfta", "agpfrac", "agtree", "auapc", "auapk", "auqcs", "auqsplit", "ausec", "avfmed", "avpmiss", "aqgst", "aqrd"])
-      expect([f, auditFamily(f).verdict]).toEqual([f, "exposed"]);
+      stepsHold(f);
   }, 60_000);
 });

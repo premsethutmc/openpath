@@ -3,6 +3,15 @@
 This is the one plan for this work. It is updated alongside the code. The generated audit is
 `docs/audits/STEP_MODEL.md`.
 
+**The step model is the single check of a question's working (3 Dec 2026).** It covers all 1119 question families with
+no wrong, opaque or wrong-arity step. The old hidden-arithmetic checker is retired: its detector
+(`packages/learning/src/hidden-arithmetic.ts`, `arithmetic-audit.ts`, `scripts/hidden-arithmetic.ts`,
+`scripts/arithmetic-audit.ts` and its `--accept`), its baselines (`content/learning/hidden-arithmetic-baseline*.json`),
+its reports (`docs/audits/HIDDEN_ARITHMETIC*.md`) and its tests (including the arithmetic ratchet) are removed. A
+family's `needs` stays: recovery reads it (`intervention.ts`) for questions whose steps name no other skill. The
+curriculum operation table the recovery tests use as an independent oracle now lives in
+`packages/learning/src/lab/arith-spec.ts`, and the pipeline stages in `lab/recovery-stages.ts`.
+
 ## The problem
 
 Every question family produces a question, an answer and steps. The answer was always computed and independently
@@ -43,7 +52,7 @@ the steps should have stated. That is why each audit produced a long list, and e
 3. Families in `DERIVED_FAMILIES` (`step-model-derived.ts`) must also pass `derived@1` (step 2 below) on up to 400
    questions each, in every form.
 
-Note: the `packages/learning/src/*.test.ts` files, including the hidden-arithmetic ratchet, are not run by CI (the
+Note: the `packages/learning/src/*.test.ts` files are not run by CI (the
 shards only run `frontend/src/**`). This contract's test is placed in `frontend/src` for that reason.
 
 ## Rules for migrating a family
@@ -55,8 +64,8 @@ shards only run `frontend/src/**`). This contract's test is placed in `frontend/
   place regroups). A class mark is the ends added, then halved. A percentage of a whole is the part × 100, then ÷ the
   whole.
 - `explain` and `stepWhy` are updated for every new step id.
-- Hidden-arithmetic declarations and detector special cases for a migrated family are no longer needed. They are
-  removed when the detectors are retired (step 4 below).
+- Hidden-arithmetic detector special cases are gone with the detector (retired 3 Dec 2026). A family's `needs`
+  declaration is still read by recovery and stays.
 
 ## Order of work
 
@@ -87,8 +96,6 @@ shards only run `frontend/src/**`). This contract's test is placed in `frontend/
    `asadd3` work in counts of students and end with the count out of the class; `anmod`'s "80 posts backwards" takes off
    the full circles and counts back from the top post; `ahrec`'s "₹2 is taken out" is a subtraction; `avrem`'s shop finds
    the remainders of the boxes and the sweets first. Recovery's exact-operation keys still read the typed form's steps.
-   The old hidden-arithmetic detector reports some new steps as opaque or hidden (it does not read superscripts, table
-   figures or named steps); no exposure or diagnostic coverage is lost.
 3. **Done (1 Dec 2026).** The 80 `wrong` families. Two side changes: a lesson's worked example whose true working is
    not one chain (180 + 9 after 5% of 180 = 9) is shown with the family's own checked steps instead of being rejected
    (`teaching-presentation.ts`); and 11 exposures of non-exact divisions are gone because those steps are now `quotient`
@@ -101,16 +108,17 @@ shards only run `frontend/src/**`). This contract's test is placed in `frontend/
    `addur`, `adm2h`, `aepair`, `afriver`, `avrem`) or as `avrsub`'s own Class 2 skill, and two ÷ 1 facts (MT:1x12,
    MT:1x7) have no question to ask. Most are a single mislabelled step: a whole-number
    quotient written as `divide`, a percentage missing its × 100, a perimeter written as one addition.
-4. **Then.** The `opaque` families (178). Most use an arithmetic op as a label for a method step with text inputs
+4. **Done (3 Dec 2026, #451).** The `opaque` families (178). Most use an arithmetic op as a label for a method step with text inputs
    ("row 1 of A" × "columns of B", "Σfx"). Each becomes a named step plus the arithmetic shown underneath, as
    `matrixProductSteps` already does for entries.
 5. **Then.** With every family clean, `op` becomes a closed vocabulary, and recovery reads operations straight from the
-   steps. The hidden-arithmetic detector, its baselines and the `needs` declarations are retired.
+   steps. Done so far (3 Dec 2026): the hidden-arithmetic detector, its baselines, reports and tests are retired; the
+   step model is the single check. `needs` stays while recovery reads it.
 6. **Curriculum expansion stays frozen** until step 4 is done. Teaching and lesson work is unaffected.
 
 ## Paused
 
-The hidden-arithmetic patch line (PR #426 and further rounds) is paused. It adds declarations beside the steps, which
+The hidden-arithmetic patch line (PR #426 and further rounds) is closed: its checker is retired. It adds declarations beside the steps, which
 this contract replaces. PR #421's independent arithmetic check overlaps with `checkStep` and is kept for reference.
 
 ## Part 4: who rebuilds what (Claude and Codex), and how
@@ -186,13 +194,11 @@ All commands are run from `frontend/`.
    - `--compare /tmp/before.json <ids>`: 0 changed.
    - `npm run typecheck`.
    - `node --import tsx --test src/learning/step-model.test.ts src/learning/lesson-checks.test.ts src/learning/child-lab.test.ts`.
-   - Recovery must not lose coverage. From `packages/learning`, run `bun test src/arithmetic-ratchet.test.ts`. A
-     `lost-diagnostic-coverage` or `lost-exposure` line for your family must be fixed. A `new-hidden-operation` line is
-     acceptable.
+   - Recovery must not lose coverage. From `packages/learning`, run
+     `bun test src/recovery-pipeline.test.ts src/arithmetic-recovery.test.ts`, and from `frontend/`
+     `node --import tsx --test src/journey/whole-division-recovery.test.ts`.
 6. Add the ids to `CODEX_FAMILIES`. Then, from `frontend/`:
    - `node --import tsx ../packages/learning/scripts/step-model-audit.ts` (baseline and report)
-   - `bun packages/learning/scripts/arithmetic-audit.ts --accept "<why>"` (from the repo root), only when the old
-     detector reports new-hidden lines for your families
    - `node tools/regen.mjs` and `tools/recertify.sh` (from the repo root). The slow steps use every core
      (`--jobs N` to limit them; `--jobs 1` is one process). If recertification changed the review registry, run
      `node tools/regen.mjs --check --only coverage` once more: it rewrites `docs/learning-year/COVERAGE.md`.

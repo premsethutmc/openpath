@@ -1,13 +1,13 @@
 /**
- * hidden-arithmetic@2: the connected pipeline, checked on named questions with hand-worked expectations.
+ * The connected recovery pipeline, checked on named questions with hand-worked expectations.
  *
  * arithmeticTag → operationTagged (the step's competency or `uses`) → questionSupports → opKey → a candidate question that may be
  * asked → the step check's selection. A calculation is "recoverable" only when every link holds; each test names the link.
  * Expected skills and keys are worked in the comments from the numbers of the question, not read from step-check.ts.
  */
 import { describe, expect, test } from "bun:test";
-import { auditFamily, SKILL, specOf } from "./arithmetic-audit.ts";
-import { coverageOf, referenceLearner, stagesOf } from "./arithmetic-pipeline.ts";
+import { SKILL, specOf } from "./lab/arith-spec.ts";
+import { referenceLearner, stagesOf } from "./lab/recovery-stages.ts";
 import { question } from "./content.ts";
 import { explainStep, problemOf } from "./families.ts";
 import { graph } from "./graph.ts";
@@ -73,7 +73,7 @@ describe("exact-ops@1: what a step is filed under (production, against hand-work
     expect(key(IA, "subtract", 16, -80, 96)).toBe("IA:subtract:+-");
     expect(key(MT, "divide", 56, 7, 8)).toBe("MT:7x8");
   });
-  test("production keys and the audit's independent table agree on every case above", () => {
+  test("production keys and the independent table agree on every case above", () => {
     for (const [op, a, b] of [["multiply", 4, -20], ["subtract", 16, -80], ["multiply", 6, 16], ["multiply", 21, 21], ["divide", 126, 7], ["divide", 2400, 75], ["add", 29, 16], ["subtract", 144, 8], ["add", 30, 2.5], ["divide", 7, 2], ["divide", 25, 6]] as const) {
       const spec = specOf(op, a, b), v = op === "multiply" ? a * b : op === "divide" ? a / b : op === "add" ? a + b : a - b;
       expect([op, a, b, operationSkill({ op, inputs: [a, b], value: v }), opKey({ op, competency: spec.skill!, inputs: [a, b], value: v })]).toEqual([op, a, b, spec.skill, spec.key]);
@@ -130,7 +130,7 @@ describe("written-numbers@1: a decimal or fraction calculation in a prompt is a 
     expect(s.inputs[0] as number).toBeCloseTo(26 / 9, 12);
     expect(s.inputs[1] as number).toBeCloseTo(11 / 5, 12);
     expect(s.value as number).toBeCloseTo(31 / 45, 12);
-    // the audit's independent table says the same when told the numbers are written as fractions, and not otherwise
+    // the independent table says the same when told the numbers are written as fractions, and not otherwise
     expect(specOf("add", 1 / 5, 3 / 8, true)).toEqual({ cls: "fraction", skill: SKILL.FA, key: "FR:add" });
     expect(specOf("add", 1 / 5, 3 / 8)).toEqual({ cls: "decimal", skill: SKILL.DO, key: "DO:add" });
     expect(specOf("multiply", 6, 1 / 4, true)).toEqual({ cls: "fraction", skill: SKILL.FM, key: "FR:multiply" });
@@ -182,14 +182,9 @@ describe("the pipeline, link by link", () => {
     expect(n.op).toBe("×");
     expect([n.a < 0, n.b < 0].filter(Boolean).length).toBe(1);
   });
-  test("S13 1 × 4 is exposed only: a plain fact inside a matrix step is not escalated, and the audit says so", () => {
+  test("S13 1 × 4 is nothing to work out: a plain fact inside a matrix step is not escalated", () => {
     // row 2, column 1 of AB: 1 × 4 = 4. × 1 is nothing to work out.
     expect(specOf("multiply", 1, 4).cls).toBe("basic");
-    // apmmul's facts (4 × 5 in other questions) are filed under matrices, not under multiplication tables
-    const a = auditFamily("apmmul");
-    const fact = coverageOf(a).find((c) => c.sig === "r#c#-p#·multiply·MT")!;
-    expect(fact.level).toBe(0);
-    expect(fact.stops).toBe("filed under algebra.matrices, not number.multiplication-tables");
   });
   test("the discriminant: (−4) × (−4), 4 × (−20) and 16 − (−80) are recoverable (b × b is a step since exposed@3)", () => {
     const q = "gen:disc:-4,-20";
