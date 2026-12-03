@@ -241,12 +241,18 @@ export function lessonBlocks(module: Module, practiceIds: string[] = []): Lesson
     const violations: Violation[] = [];
     const verified: string[] = [];
     const review: string[] = [...screen.text];
-    // the first section of a lesson not yet taught instance by instance keeps the teaching-first page's example (the scope's
-    // own strategy example), as before; a teaching-contract@1 lesson uses each section's own question
     const contractLesson = !!(scope.family && FAMILIES.get(scope.family)?.teach?.instance);
-    // grade7-lessons@1: only the lesson's opening section borrows that example; a sub-skill section is about its own question
+    // Only the opening can borrow a different example. If the section's tip diagnoses a mistake that
+    // doesn't apply to the replacement question, keep the instance that the tip was written for.
     const opening = isChapter && screen === module.chapter[0];
-    const instanceId = opening && !contractLesson && primaryId ? primaryId.replace(/:mc$/, "") : screen.instance ?? (isChapter && primaryId ? primaryId.replace(/:mc$/, "") : null);
+    const primaryExample = primaryId?.replace(/:mc$/, "");
+    const ownExample = opening && !contractLesson && screen.tip && screen.instance && screen.instance !== primaryExample
+      ? problemOf(screen.instance) : null;
+    const ownTip = ownExample?.bugs.find((b) => b.says === screen.tip);
+    const replacement = ownTip && primaryExample ? problemOf(primaryExample) : null;
+    const useOwnExample = ownTip && replacement && !replacement.bugs.some((b) => b.id === ownTip.id);
+    const instanceId = opening && !contractLesson && primaryExample && !useOwnExample
+      ? primaryExample : screen.instance ?? (isChapter ? primaryExample ?? null : null);
     const p = instanceId ? problemOf(instanceId) : null;
     const family = p ? FAMILIES.get(p.family) : undefined;
     const own = p && family?.teach?.instance ? family.teach.instance(p.params) : null;
