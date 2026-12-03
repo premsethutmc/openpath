@@ -1,12 +1,14 @@
 /**
- * exposed@4 (1 Dec 2026): the next Class 10 families of the work list (docs/audits/HIDDEN_ARITHMETIC_V2.md) show their verified
+ * exposed@4 (1 Dec 2026): the next Class 10 families of the work list (the retired hidden-arithmetic audit) show their verified
  * hidden calculations as steps with two numbers in and one number out, so recovery can find the arithmetic slip under a wrong
  * answer. Independent acceptance tests: every expected value below is worked out by hand in the comments, never read from the
  * family's own solver.
  */
 import { describe, expect, test } from "bun:test";
-import { auditFamily } from "./arithmetic-audit.ts";
+import { checkFamily, SAMPLE } from "./step-model-audit.ts";
 import { FAMILIES, explainStep, problemOf, type Step } from "./families.ts";
+// the step model (step-model.ts) is the one check of a family's steps: none wrong, opaque or of the wrong arity
+const stepsHold = (f: string) => expect([f, checkFamily(f, SAMPLE).counts]).toEqual([f, {}]);
 
 const N = "MATH.number.";
 const IM = `${N}integer-multiply`, IA = `${N}integer-add`, LDIV = `${N}long-division`, DEC_PROD = `${N}decimal-product`, FR_MUL = `${N}fraction-multiply`;
@@ -42,7 +44,6 @@ function honest(qid: string) {
     if (F[s.op] && s.inputs.length === 2 && typeof a === "number" && typeof b === "number" && typeof s.value === "number") expect([s.id, Math.abs(F[s.op](a, b) - s.value) < 1e-9]).toEqual([s.id, true]);
   }
 }
-const noHidden = (fam: string) => expect(auditFamily(fam).operations.filter((o) => o.state === "hidden").map((o) => o.sig)).toEqual([]);
 
 describe("signed arithmetic: the last division and the sign rules are their own steps", () => {
   test("almeth: x = r ÷ k after the method's equation; both divisions of cross-multiplication", () => {
@@ -65,7 +66,7 @@ describe("signed arithmetic: the last division and the sign rules are their own 
     explained(c);
     // 4x + y = 23 (× 3) and 2x + 3y = 19: 12x + 3y = 69, take away: 10x = 50, x = 50 ÷ 10 = 5 (a times-table fact)
     expect(ops("gen:almeth:1,4,1,2,3,5,3")["x-value"]).toEqual([50, 10, 5, undefined]);
-    noHidden("almeth");
+    stepsHold("almeth");
   });
 
   test("aodk: the condition writes (−b)², b × b is the step after it; b² ÷ 4a is worked before it is cut down", () => {
@@ -96,7 +97,7 @@ describe("signed arithmetic: the last division and the sign rules are their own 
     // 4x² − kx + 16 = 0 (k is the x coefficient): k² − 4 × 4 × 16 = 0, no b × b to work, and no sign slip to predict
     expect(ids("gen:aodk:0,4,16")).toEqual(["rule", "disc", "four-a", "four-ac", "solve"]);
     expect(bug("gen:aodk:0,4,16", "b-squared-sign")).toBeUndefined();
-    noHidden("aodk");
+    stepsHold("aodk");
   });
 
   test("alsump: a and b read from the series, then a × a, b × b, 2 × a × b before the general term", () => {
@@ -118,7 +119,7 @@ describe("signed arithmetic: the last division and the sign rules are their own 
     honest(q);
     // Σ k(k + a) has no square to expand: no new steps
     expect(ids("gen:alsump:0,5,2,0")[0]).toBe("general");
-    noHidden("alsump");
+    stepsHold("alsump");
   });
 
   test("alquad: the shoelace sum one product, difference and running total at a time", () => {
@@ -141,7 +142,7 @@ describe("signed arithmetic: the last division and the sign rules are their own 
     expect(says(q, "up1")).toBe("x₂ × y₁: 3 × (−2) = −6");
     explained(q);
     honest(q);
-    noHidden("alquad");
+    stepsHold("alquad");
   });
 
   test("auqsplit: what each pair takes out, then each bracket set to 0", () => {
@@ -173,7 +174,7 @@ describe("signed arithmetic: the last division and the sign rules are their own 
     expect(ops(t)["second-factor"]).toEqual([-18, 2, -9, IM]);
     expect(ops(t)["move1"]).toEqual([-1, -9, 9, IM]);
     expect(ops(t)["zero2"]).toEqual([-3, 2, -1.5, IM]);
-    noHidden("auqsplit");
+    stepsHold("auqsplit");
   });
 });
 
@@ -193,11 +194,7 @@ describe("multi-digit and decimal work: sums, differences and divisions on numbe
     expect(says(q, "q3-h")).toBe("The class width (upper limit − lower limit): 100 − 80 = 20");
     explained(q);
     honest(q);
-    // every-sig@1: dividing by a one-digit class frequency (LD:1) and multiplying two-digit numbers (MM:2) are steps of a few
-    // questions only; adding the class-width step moved the sample away from them, and the census still sees them
-    const a = auditFamily("aqogive");
-    expect(a.operations.filter((o) => o.state === "hidden")).toEqual([]);
-    for (const sig of ["q#-share·divide·LD:1", "q#-width·multiply·MM:2"]) expect(a.operations.find((o) => o.sig === sig && o.state === "exposed")?.occurrences).toBe(0);
+    stepsHold("aqogive");
   });
 
   test("amsimang: 180° take away one known angle, then the other", () => {
@@ -210,7 +207,7 @@ describe("multi-digit and decimal work: sums, differences and divisions on numbe
     explained(q);
     // ∠P = 30°, ∠R = 180 − 30 − 55 = 95°: ∠Q = 180 − 30 − 95 = 55
     expect(ops("gen:amsimang:2,30,55")["x-third"]).toEqual([150, 95, 55, MDAS]);
-    noHidden("amsimang");
+    stepsHold("amsimang");
   });
 
   test("amtang: 360° − 90° − 90° − ∠APB one subtraction at a time; none when a right angle is the answer", () => {
@@ -224,7 +221,7 @@ describe("multi-digit and decimal work: sums, differences and divisions on numbe
     // steps stay: 360 − 90 = 270, 270 − 90 = 180, 180 − 90 = 90
     expect(ids("gen:amtang:45,0")).toEqual(["right", "x-q1", "x-q2", "x-q3", "quad"]);
     expect(ops("gen:amtang:45,0")["x-q3"]).toEqual([180, 90, 90, MDAS]);
-    noHidden("amtang");
+    stepsHold("amtang");
   });
 
   test("amtquad: the perimeter two sides at a time, half of it, then s − BC; AB + CD for a quadrilateral", () => {
@@ -243,7 +240,7 @@ describe("multi-digit and decimal work: sums, differences and divisions on numbe
     // AB = 12, BC = 15, CD = 17: 12 + 17 = 29, 29 − 15 = 14
     expect(ops("gen:amtquad:0,12,15,17")["x-opp"]).toEqual([12, 17, 29, undefined]);
     expect(ops("gen:amtquad:0,12,15,17")["da"]).toEqual([29, 15, 14, undefined]);
-    noHidden("amtquad");
+    stepsHold("amtquad");
   });
 
   test("ancomps: the two angles are checked to add up to 90°", () => {
@@ -253,7 +250,7 @@ describe("multi-digit and decimal work: sums, differences and divisions on numbe
     expect(ids(q)[0]).toBe("x-sum");
     expect(ops(q)["x-sum"]).toEqual([42, 48, 90, MDAS]);
     explained(q);
-    noHidden("ancomps");
+    stepsHold("ancomps");
   });
 
   test("antable: the extra minutes, the mean difference as a decimal, and the correction", () => {
@@ -272,7 +269,7 @@ describe("multi-digit and decimal work: sums, differences and divisions on numbe
     // cos 68°41′: 0.3649 at 36′; 41 − 36 = 5; 14 in the fourth place is 0.0014, taken away because a cosine falls: 0.3635
     const c = ops("gen:antable:1,68,6,5");
     expect([c["x-extra"], [op("gen:antable:1,68,6,5", "x-read"), ...c["x-read"].slice(0, 3)]]).toEqual([[41, 36, 5, MDAS], ["subtract", 0.3649, 0.0014, 0.3635]]);
-    noHidden("antable");
+    stepsHold("antable");
   });
 
   test("angmode: the class width from the modal class's limits, then the mode formula one operation at a time", () => {
@@ -297,7 +294,7 @@ describe("multi-digit and decimal work: sums, differences and divisions on numbe
     expect(says(q, "x-freqs")).toBe("Around the modal class 45–50: f₀ = 18, f₁ = 20, f₂ = 14");
     explained(q);
     honest(q);
-    noHidden("angmode");
+    stepsHold("angmode");
   });
 
   test("auqwp: the numbers of the quadratic are worked before it is written", () => {
@@ -312,7 +309,7 @@ describe("multi-digit and decimal work: sums, differences and divisions on numbe
     expect(ops(t)["t-times-s"].slice(0, 3)).toEqual([3, 20, 60]);
     expect(ops(t)["d-times-s"]).toEqual([120, 20, 2400, MMUL]);
     expect(says(t, "d-times-s")).toBe("Distance × extra speed: 120 × 20 = 2400");
-    noHidden("auqwp");
+    stepsHold("auqwp");
   });
 
   test("anidsimp: the factor in front multiplies the number the identities leave", () => {
@@ -320,7 +317,7 @@ describe("multi-digit and decimal work: sums, differences and divisions on numbe
     const q = "gen:anidsimp:13,2";
     expect([op(q, "factor"), ...ops(q)["factor"].slice(0, 3)]).toEqual(["multiply", 2, 2, 4]);
     explained(q);
-    noHidden("anidsimp");
+    stepsHold("anidsimp");
   });
 
   test("amctan: r1 + r2 and r1 − r2; for a length, the leg, both squares and their difference", () => {
@@ -339,7 +336,7 @@ describe("multi-digit and decimal work: sums, differences and divisions on numbe
     expect(norm(problemOf("gen:amctan:2,16,14,34")!.answer)).toBe("16");
     const t = ops("gen:amctan:2,16,14,34");
     expect([t["x-sum"], t["x-d2"][2], t["x-t2"][2], t["x-left"].slice(0, 3)]).toEqual([[16, 14, 30, MDAS], 1156, 900, [1156, 900, 256]]);
-    noHidden("amctan");
+    stepsHold("amctan");
   });
 
   test("aqgst: CGST is the division by 2", () => {
@@ -353,7 +350,7 @@ describe("multi-digit and decimal work: sums, differences and divisions on numbe
     honest(q);
     // ₹700 less 20% = ₹560; 5%: 2800, 28; 28 ÷ 2 = 14
     expect(ops("gen:aqgst:7,4,0,1")["half"].slice(0, 3)).toEqual([28, 2, 14]);
-    noHidden("aqgst");
+    stepsHold("aqgst");
   });
 
   test("angmean: the mean is the division Σfx ÷ Σf on numbers", () => {
@@ -363,7 +360,7 @@ describe("multi-digit and decimal work: sums, differences and divisions on numbe
     // Σfx = 2070, Σf = 50: 2070 ÷ 50 = 41.4
     expect(ops("gen:angmean:3,0,7")["mean"].slice(0, 3)).toEqual([2070, 50, 41.4]);
     expect(says(q, "mean")).toBe("Mean = 945 ÷ 35 = 27");
-    noHidden("angmean");
+    stepsHold("angmean");
   });
 });
 
@@ -381,7 +378,7 @@ describe("fractions and decimals written in the question: the calculation on the
     honest(q);
     // P(E) = 3/8: 1 − 3/8 = 5/8 (0.625 as a number, so it is filed under decimals: a step carries numbers)
     expect(ops("gen:ancomp:0,3,0,8")["complement"]).toEqual([1, 0.375, 0.625, DEC_OPS]);
-    noHidden("ancomp");
+    stepsHold("ancomp");
   });
 
   test("anunion: P(A) + P(B), then P(A and B) taken away", () => {
@@ -393,7 +390,7 @@ describe("fractions and decimals written in the question: the calculation on the
     expect(says(q, "add")).toBe("P(A) + P(B) = 6/11 + 6/11");
     explained(q);
     honest(q);
-    noHidden("anunion");
+    stepsHold("anunion");
   });
 
   test("amsim: the scale factor and the products by it, as the decimals the question writes", () => {
@@ -409,7 +406,7 @@ describe("fractions and decimals written in the question: the calculation on the
     expect(says(p, "perim-scaled")).toBe("Perimeters scale by the same factor: perimeter of ΔPQR: 12 × 0.6 = 7.2");
     explained(q);
     honest(p);
-    noHidden("amsim");
+    stepsHold("amsim");
   });
 
   test("amalt: the length times the second ratio number, then divided by the first", () => {
@@ -424,7 +421,7 @@ describe("fractions and decimals written in the question: the calculation on the
     expect([ops(t)["answer"][0], ops(t)["answer"][1], near(ops(t)["answer"][2], 132 / 7), ops(t)["answer"][3]]).toEqual([132, 7, true, FR_MUL]);
     expect(says(t, "answer")).toBe("Divide by the first number of the ratio: 132 ÷ 7 = 132/7");
     explained(q);
-    noHidden("amalt");
+    stepsHold("amalt");
   });
 
   test("ambpt: AB = AD + DB, the cross-multiplied product, then the division", () => {
@@ -437,7 +434,7 @@ describe("fractions and decimals written in the question: the calculation on the
     expect(ops("gen:ambpt:0,1,8,8")["x-times"].slice(0, 3)).toEqual([8, 8, 64]);
     expect(says(q, "x")).toBe("Divide by AB: 48 ÷ 10 = 4.8");
     explained(q);
-    noHidden("ambpt");
+    stepsHold("ambpt");
   });
 
   test("amsarea and amrecast: steps that take a short answer, or one the question prints, are kept (cue-guard@2)", () => {
@@ -447,7 +444,7 @@ describe("fractions and decimals written in the question: the calculation on the
     expect(norm(problemOf(q)!.answer)).toBe("8");
     expect(ids(q).slice(0, 2)).toEqual(["x-am", "x-an"]);
     expect([ops(q)["x-am"].slice(0, 3), ops(q)["x-an"].slice(0, 3)]).toEqual([[200, 8, 25], [512, 8, 64]]);
-    noHidden("amsarea");
+    stepsHold("amsarea");
     // cylinder r 4, h 16 into cones r 2, h 12: 4 × 4 = 16, 16 × 16 = 256, 3 × 256 = 768; 2 × 2 = 4, 4 × 12 = 48; 768 ÷ 48 = 16
     const c = "gen:amrecast:2,4,16,2,12";
     expect(norm(problemOf(c)!.answer)).toBe("16");
@@ -469,7 +466,7 @@ describe("fractions and decimals written in the question: the calculation on the
     expect(norm(problemOf("gen:amrecast:2,5,10,1,3")!.answer)).toBe("250");
     expect(ids("gen:amrecast:2,5,10,1,3")).not.toContain("x-top");
     for (const x of [q, c, h, r]) { explained(x); honest(x); }
-    noHidden("amrecast");
+    stepsHold("amrecast");
   });
 });
 
@@ -486,7 +483,7 @@ describe("the last Class 10 group of this round", () => {
     honest(q);
     // sum 1 and product −4: (−1) × 1 = −1: x² − x − 4
     expect(ops("gen:alform:1,1,-4")["b-coefficient"]).toEqual([-1, 1, -1, IM]);
-    noHidden("alform");
+    stepsHold("alform");
   });
 
   test("ansecpt: 1 ÷ the given fraction; the two equations added (or taken away) and halved", () => {
@@ -501,7 +498,7 @@ describe("the last Class 10 group of this round", () => {
     expect(says("gen:ansecpt:3,2,1,2", "x-halve")).toBe("Halve: 5/6 ÷ 2 = 5/12");
     explained(q);
     honest(q);
-    noHidden("ansecpt");
+    stepsHold("ansecpt");
   });
 
   test("ambptc: each ratio is the division the comparison quotes", () => {
@@ -512,6 +509,6 @@ describe("the last Class 10 group of this round", () => {
     // AD = 5, DB = 3, AE = 10, EC = 6: 5 ÷ 3 = 5/3 and 10 ÷ 6 = 5/3: equal
     expect(says("gen:ambptc:0,5,3,1,0", "x-r2")).toBe("The second ratio: 10 ÷ 6 = 5/3");
     explained(q);
-    noHidden("ambptc");
+    stepsHold("ambptc");
   });
 });

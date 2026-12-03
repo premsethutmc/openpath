@@ -1,10 +1,10 @@
 /**
- * hidden-arithmetic@2, the connected pipeline: how far recovery can follow one exposed calculation of one question.
+ * The connected recovery pipeline (a test helper): how far recovery can follow one calculation step of one question.
  *
  * Being a step with two numbers in and one out is only the first of four things recovery needs:
  *   0 exposed      the calculation is its own step;
- *   1 tagged       the step carries the skill the calculation really exercises (its competency, or `uses`), as the audit's own
- *                  table (specOf) says, not as step-check.ts says;
+ *   1 tagged       the step carries the skill the calculation really exercises (its competency, or `uses`), as the independent
+ *                  table (./arith-spec.ts, specOf) says, not as step-check.ts says;
  *   2 assessable   step-check gives the step an exact-operation key, and a question of that skill on that exact key exists
  *                  and may be asked of a learner of the question's class;
  *   3 recoverable  the skill is among the problem's supports as a skill it uses (questionSupports), and the key is one the
@@ -12,14 +12,14 @@
  * Each stage is read from the production function that performs it: operationTagged (through the built problem), questionSupports,
  * opKey, the step check's own candidate list and askable test, and stepCheck itself for the first key it would ask.
  */
-import { boardFor } from "./curricula";
-import { problemOf } from "./families";
-import { graph } from "./graph";
-import { questionSupports, stepDeps } from "./intervention";
-import type { LearningRecord } from "./records";
-import { learnerState, make } from "./session";
-import { keysOf, opKey, STEP_KEY_LIMIT, stepCheck } from "./step-check";
-import type { FamilyAudit, Spec } from "./arithmetic-audit";
+import { boardFor } from "../curricula";
+import { problemOf } from "../families";
+import { graph } from "../graph";
+import { questionSupports, stepDeps } from "../intervention";
+import type { LearningRecord } from "../records";
+import { learnerState, make } from "../session";
+import { keysOf, opKey, STEP_KEY_LIMIT, stepCheck } from "../step-check";
+import type { Spec } from "./arith-spec";
 
 export interface Stages {
   level: 0 | 1 | 2 | 3;
@@ -90,14 +90,4 @@ export function stagesOf(qid: string, stepId: string, spec: Spec, grade: number)
   const level = !tagged ? 0 : !assessable ? 1 : !(supported && reachable) ? 2 : 3;
   const stops = !tagged ? `filed under ${filedUnder.replace("MATH.", "")}, not ${want.replace("MATH.", "")}` : !keyed ? "no exact-operation key" : !assessable ? `no askable ${want.replace("MATH.number.", "")} question on ${productionKey}` : !supported ? "the skill is not among the problem's supports" : !reachable ? `key ${keys.indexOf(productionKey!) + 1} of ${keys.length}: beyond the ${STEP_KEY_LIMIT} the step check looks at` : "";
   return { level, filedUnder, tagged, keyed, keyAgrees: productionKey === spec.key, productionKey, assessable, supported, reachable, question, askedFirst, stops };
-}
-export interface OpCoverage { sig: string; level: number; stops: string; keyAgrees: boolean; askedFirst: boolean; question: string | null; productionKey: string | null }
-/** Every exposed operation of a family, followed through the pipeline (the lowest level over its sampled questions). */
-export function coverageOf(a: FamilyAudit): OpCoverage[] {
-  const grade = Math.min(12, Math.max(1, a.placement.effective?.[1] ?? a.placement.introduced ?? 10));
-  return a.operations.filter((o) => o.state === "exposed").map((o) => {
-    const st = o.at.map((x) => stagesOf(x.qid, x.step, { cls: o.cls, skill: o.skill, key: o.key }, grade));
-    const worst = st.reduce((m, x) => (x.level < m.level ? x : m), st[0]);
-    return { sig: o.sig, level: worst.level, stops: worst.stops, keyAgrees: st.every((x) => !x.keyed || x.keyAgrees || o.cls === "fact"), askedFirst: st.some((x) => x.askedFirst), question: worst.question, productionKey: worst.productionKey };
-  });
 }

@@ -1,5 +1,5 @@
 /**
- * exposed@3 (30 Nov 2026): the verified hidden calculations of Class 10 families (docs/audits/HIDDEN_ARITHMETIC_V2.md, work
+ * exposed@3 (30 Nov 2026): the verified hidden calculations of Class 10 families (the retired hidden-arithmetic audit, work
  * list) are steps with two numbers in and one number out, so recovery can find the arithmetic slip under a wrong answer:
  * b × b in the discriminant, the true differences and the squares of the distance formula, the sign reversal of −b/a, the
  * half class width, the parts (with a cone's slant height) and the final sum of combined solids, the differences and
@@ -7,12 +7,14 @@
  * out by hand in the comments, never read from the family's own solver.
  */
 import { describe, expect, test } from "bun:test";
-import { auditFamily } from "./arithmetic-audit.ts";
+import { checkFamily, SAMPLE } from "./step-model-audit.ts";
 import { FAMILIES, explainStep, problemOf, type Step } from "./families.ts";
 import { questionSupports } from "./intervention.ts";
 import { learnerState, make } from "./session.ts";
 import { boardFor } from "./curricula.ts";
 import type { LearningRecord } from "./records.ts";
+// the step model (step-model.ts) is the one check of a family's steps: none wrong, opaque or of the wrong arity
+const stepsHold = (f: string) => expect([f, checkFamily(f, SAMPLE).counts]).toEqual([f, {}]);
 
 const N = "MATH.number.";
 const IM = `${N}integer-multiply`, IA = `${N}integer-add`, MT = `${N}multiplication-tables`, MMUL = `${N}multi-multiplication`, LDIV = `${N}long-division`;
@@ -70,7 +72,7 @@ describe("quadratics and coordinates: the signed arithmetic is its own steps (fa
     // x² + 7x + 3: 7 × 7 = 49 is a times-table fact; 4 × 3 = 12; 49 − 12 = 37 > 0
     expect(ops("gen:disc:7,3")["b-times-b"]).toEqual([7, 7, 49, MT]);
     expect(norm(problemOf("gen:disc:7,3")!.answer)).toBe("2");
-    expect(auditFamily("disc").operations.filter((o) => o.state === "hidden")).toEqual([]);
+    stepsHold("disc");
   });
 
   test("cdist: the real differences, then each square as a product", () => {
@@ -106,7 +108,7 @@ describe("quadratics and coordinates: the signed arithmetic is its own steps (fa
     expect(norm(problemOf("gen:cdist:-3,6,3,-2")!.answer)).toBe("10");
     expect(ops("gen:cdist:-3,6,3,-2")["up"]).toEqual([-2, 6, -8, IA]);
     expect(ops("gen:cdist:-3,6,3,-2")["up-squared"]).toEqual([-8, -8, 64, IM]);
-    expect(auditFamily("cdist").operations.filter((o) => o.state === "hidden")).toEqual([]);
+    stepsHold("cdist");
   });
 });
 
@@ -150,7 +152,7 @@ describe("a coefficient from the zeros: the product and the sign reversal are st
     expect(s["zsum"]).toEqual([3, -4, -1, IA]);
     expect(s["k-sign"]).toEqual([-1, -1, 1, IM]);
     explained(q);
-    expect(auditFamily("ahzk").operations.filter((o) => o.state === "hidden")).toEqual([]);
+    stepsHold("ahzk");
   });
 });
 
@@ -173,7 +175,7 @@ describe("grouped statistics: the class width and its half are steps (fam/b14 an
     expect(ids(t).slice(0, 2)).toEqual(["x-half", "x-x1"]);
     expect(ops(t)["x-half"]).toEqual([10, 2, 5, MT]);
     expect(ops(t)["x-x1"].slice(0, 3)).toEqual([10, 5, 15]);
-    expect(auditFamily("angstep").operations.filter((o) => o.state === "hidden")).toEqual([]);
+    stepsHold("angstep");
   });
 });
 
@@ -224,7 +226,7 @@ describe("combined solids: each part and the final sum are steps (fam/b13)", () 
     expect(near(ops(c)["total"], [1386, 4312 / 3, 8470 / 3])).toBe(true);
     expect(says(c, "total")).toBe("Total volume: 1386 + 4312/3 = 8470/3");
     explained(c);
-    expect(auditFamily("amcombv").operations.filter((o) => o.state === "hidden")).toEqual([]);
+    stepsHold("amcombv");
   });
   test("amcombs: π = 3.14 is a decimal product; three parts are added two at a time", () => {
     const q = "gen:amcombs:0,0,1,0,3";
@@ -267,7 +269,7 @@ describe("combined solids: each part and the final sum are steps (fam/b13)", () 
     expect(ops(t)["x-sum"]).toEqual([154, 396, 550, MDAS]);
     expect(ops(t)["total"]).toEqual([550, 550, 1100, MDAS]);
     explained(t);
-    expect(auditFamily("amcombs").operations.filter((o) => o.state === "hidden")).toEqual([]);
+    stepsHold("amcombs");
   });
   test("amcube: the sum, and the difference for a hollow, with a fraction part", () => {
     // cube of edge 7 (343) with a hemisphere of radius 3.5 on top: 343 + 539/6 = 2058/6 + 539/6 = 2597/6
@@ -290,7 +292,7 @@ describe("combined solids: each part and the final sum are steps (fam/b13)", () 
     expect(ops(a)["x-part-e"]).toEqual([77, 2, 38.5, DEC_PROD]);
     expect(ops(a)["total"]).toEqual([294, 38.5, 332.5, DEC_OPS]);
     for (const x of [q, h, a]) { honest(x); explained(x); }
-    expect(auditFamily("amcube").operations.filter((o) => o.state === "hidden")).toEqual([]);
+    stepsHold("amcube");
   });
   test("ammodel: a tank, cylinder plus dome", () => {
     const q = "gen:ammodel:2,2,6,0";
@@ -301,7 +303,7 @@ describe("combined solids: each part and the final sum are steps (fam/b13)", () 
     expect(ops(q)["total"][3]).toBe(FR_ADD);
     expect(says(q, "total")).toBe("Total: 924 + 2156/3 = 4928/3");
     explained(q);
-    expect(auditFamily("ammodel").operations.filter((o) => o.state === "hidden")).toEqual([]);
+    stepsHold("ammodel");
   });
   test("amrecast: the rod's length is the division of the two numbers worked out, in lowest terms", () => {
     const q = "gen:amrecast:1,4,2,1,1";
@@ -347,7 +349,7 @@ describe("arithmetic progressions: differences, the last term and the sum are st
     expect(t["diff1"]).toEqual([-5, -6, 1, IA]);
     expect(t["diff2"]).toEqual([-3, -5, 2, IA]);
     expect(t["diff3"]).toEqual([0, -3, 3, IA]);
-    expect(auditFamily("auapis").operations.filter((o) => o.state === "hidden")).toEqual([]);
+    stepsHold("auapis");
   });
   test("auapln: the common difference and c = a − d (negative when the first term is smaller)", () => {
     const q = "gen:auapln:0,2,6";
@@ -363,7 +365,7 @@ describe("arithmetic progressions: differences, the last term and the sum are st
     expect(norm(problemOf(t)!.answer)).toBe("(2,6)");
     expect([op(t, "first-term"), ...ops(t)["first-term"]]).toEqual(["add", 6, -4, 2, IA]);
     explained(t);
-    expect(auditFamily("auapln").operations.filter((o) => o.state === "hidden")).toEqual([]);
+    stepsHold("auapln");
   });
   test("auaps: d, the last term and the sum, one operation at a time", () => {
     const q = "gen:auaps:7,-1,5";
@@ -390,7 +392,7 @@ describe("arithmetic progressions: differences, the last term and the sum are st
     const sup = questionSupports(q, records(10));
     expect(sup.find((x) => x.id === IM)?.type).toBe("uses");
     expect(sup.find((x) => x.id === IA)?.type).toBe("uses");
-    expect(auditFamily("auaps").operations.filter((o) => o.state === "hidden")).toEqual([]);
+    stepsHold("auaps");
   }, 60_000);
 });
 
@@ -411,6 +413,6 @@ describe("zeros by factorising: each bracket set to 0 is worked as steps (fam/b1
     // (x − 9)(x − 5): 9 and 5, each one change of sign; nothing to divide by
     expect(ids("gen:ajzero:1,-9,1,-5")).toEqual(["factor", "move1", "move2", "zeros"]);
     expect(ops("gen:ajzero:1,-9,1,-5")["move2"]).toEqual([-1, -5, 5, IM]);
-    expect(auditFamily("ajzero").operations.filter((o) => o.state === "hidden")).toEqual([]);
+    stepsHold("ajzero");
   });
 });
