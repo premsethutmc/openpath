@@ -8,5 +8,6 @@ export const CODEX_FAMILIES: readonly string[] = [
   "anfmed", "angstep", "anidsimp", "anpair", "anratio", "anstack", "anstd", "antree", "antwo", "anumean", "aoabseq", "aoagp", "aobinexp", "aocq",
   "aogpcv", "aogpuse", "aomulti", "aopfint", "aosub", "aoven3", "apamgm", "apcode", "apconj", "apgms", "apineq", "apins", "apinv2", "apinvv",
   "apmcost", "apmlin", "apmmod", "apmmul", "approg", "aprecip", "aprot", "aprrt", "apsys2", "apsys3", "apsysw", "aqsym", "aqtrab", "arcircle",
-  "arlogdiff", "armvlimx", "arodemod", "arparabola", "arparaeq", "arparam", "artaylor",
+  "arlogdiff", "armvlimx", "arodemod", "arparabola", "arparaeq", "arparam", "artaylor", "atang", "atcexp", "atdc", "atdeg", "atgvar", "atinv", "atlin",
+  "atmdf", "atmdmean", "atmdmed", "atper", "atpmf", "atproj", "atrad", "atrvmean", "attorq", "attotal", "atvarea", "atvtp",
 ];
