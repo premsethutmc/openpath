@@ -19,6 +19,7 @@ const op2 = (id: string, op: "multiply" | "divide" | "add" | "subtract", own: st
 };
 const primesOf = (n: number) => { const out: number[] = []; for (let p = 2; n > 1; p++) while (n % p === 0) { out.push(p); n /= p; } return out; };
 import { evaluate, parse } from "../answer-types";
+import { divisionFiled } from "../step-model";
 
 const SPD = "MATH.measurement.time-speed-intro";
 const DEC = "MATH.number.decimal-operations";
@@ -842,8 +843,8 @@ export const B07: Def[] = [
       return {
         steps: [
           // step-model@1: the whole ones are the quotient of n ÷ d and the pieces left over its remainder
-          { id: "divide", op: "quotient", competency: DIVR, inputs: [n, d], value: w },
-          { id: "left", op: "remainder", competency: MIX, inputs: [n, d], value: r },
+          { id: "divide", op: "quotient", competency: divisionFiled(DIVR, n, d, true), inputs: [n, d], value: w },
+          { id: "left", op: "remainder", competency: divisionFiled(MIX, n, d, true), inputs: [n, d], value: r },
         ],
         answer: `${w} ${r}/${d}`,
       };

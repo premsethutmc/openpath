@@ -57,17 +57,22 @@ export function checkFamily(id: string, n: number): FamilyCheck {
     let r: ReturnType<typeof d.solve>;
     try { r = d.solve(p); } catch (e) { out.error ??= `solve(${p}) threw: ${String(e)}`; continue; }
     out.checked++;
-    for (const s of r.steps) {
-      const v = checkStep(s);
-      if (v) {
-        out.counts[v] = (out.counts[v] ?? 0) + 1;
-        out.first ??= `[${p}] ${s.id}: ${s.op}(${s.inputs.join(", ")}) = ${String(s.value)}`;
+    // word-steps@1: a family's everyday-form working (family-kit `wordSteps`) is held to the same contract
+    let word: typeof r.steps | null = null;
+    try { word = d.wordSteps?.(p) ?? null; } catch (e) { out.error ??= `wordSteps(${p}) threw: ${String(e)}`; }
+    for (const [steps, f] of [[r.steps, ""], ...(word ? [[word, ":w"] as const] : [])] as const) {
+      for (const s of steps) {
+        const v = checkStep(s);
+        if (v) {
+          out.counts[v] = (out.counts[v] ?? 0) + 1;
+          out.first ??= `[${p}${f}] ${s.id}: ${s.op}(${s.inputs.join(", ")}) = ${String(s.value)}`;
+        }
       }
-    }
-    const a = numberOf(r.answer), last = r.steps.length ? numberOf(r.steps[r.steps.length - 1].value) : NaN;
-    if (d.type !== "choice" && Number.isFinite(a) && r.steps.some((s) => isArithmetic(s.op)) && !(Math.abs(a - last) <= 1e-9 * Math.max(1, Math.abs(a)))) {
-      out.answerMismatch++;
-      out.firstAnswer ??= `[${p}] answer ${String(r.answer)}, last step ${String(r.steps[r.steps.length - 1]?.value)}`;
+      const a = numberOf(r.answer), last = steps.length ? numberOf(steps[steps.length - 1].value) : NaN;
+      if (d.type !== "choice" && Number.isFinite(a) && steps.some((s) => isArithmetic(s.op)) && !(Math.abs(a - last) <= 1e-9 * Math.max(1, Math.abs(a)))) {
+        out.answerMismatch++;
+        out.firstAnswer ??= `[${p}${f}] answer ${String(r.answer)}, last step ${String(steps[steps.length - 1]?.value)}`;
+      }
     }
   }
   return out;

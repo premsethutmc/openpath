@@ -7566,7 +7566,7 @@
    "kind": "help",
    "competency": "MATH.measurement.elapsed-time",
    "title": "Patterns in calendars and on the clock",
-   "hash": "205b2258",
+   "hash": "9d59f02a",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7920,7 +7920,7 @@
    "kind": "help",
    "competency": "MATH.measurement.money-decimals",
    "title": "Changing paise into rupees",
-   "hash": "c93155fc",
+   "hash": "9467524a",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -8430,7 +8430,7 @@
    "kind": "help",
    "competency": "MATH.measurement.time-unit-conversion",
    "title": "Adding durations and changing seconds into minutes and seconds",
-   "hash": "08a7ebc7",
+   "hash": "f425dd3d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -8765,7 +8765,7 @@
    "kind": "help",
    "competency": "MATH.measurement.time-unit-conversion",
    "title": "Minutes into hours and minutes",
-   "hash": "38093faa",
+   "hash": "79a7c040",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -9739,7 +9739,7 @@
    "kind": "help",
    "competency": "MATH.number.euclid-algorithm",
    "title": "The HCF by repeated division, step by step",
-   "hash": "5dfeab2a",
+   "hash": "363be4ea",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10151,7 +10151,7 @@
    "kind": "help",
    "competency": "MATH.number.even-odd",
    "title": "Even or odd by putting things in pairs",
-   "hash": "239929e8",
+   "hash": "52f17f0e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10899,7 +10899,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.puzzle-strategy",
    "title": "Winning move in a take-away game",
-   "hash": "a6fc3b6d",
+   "hash": "a26175c2",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -11037,7 +11037,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.puzzle-strategy",
    "title": "River-crossing puzzles: the fewest crossings",
-   "hash": "ff42b965",
+   "hash": "9c59fa2d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -11263,7 +11263,7 @@
    "kind": "help",
    "competency": "MATH.number.euclid-algorithm",
    "title": "The steps of Euclid's division algorithm",
-   "hash": "18f3a8d1",
+   "hash": "cdab1347",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12783,7 +12783,7 @@
    "kind": "help",
    "competency": "MATH.measurement.cube-volume",
    "title": "Packing cubes into a box",
-   "hash": "3a7b1808",
+   "hash": "30686e75",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13935,7 +13935,7 @@
    "kind": "help",
    "competency": "MATH.number.exponents",
    "title": "The units digit of a large power",
-   "hash": "c7b0c3b2",
+   "hash": "3b4f5b9e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14405,7 +14405,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.conjecture-testing",
    "title": "Using the odd-number pattern for squares",
-   "hash": "2acc8af0",
+   "hash": "dc768619",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16680,7 +16680,7 @@
    "kind": "help",
    "competency": "MATH.number.modular-arithmetic",
    "title": "The least non-negative residue modulo n",
-   "hash": "322f9a39",
+   "hash": "d603ad77",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16955,7 +16955,7 @@
    "kind": "help",
    "competency": "MATH.number.modular-arithmetic",
    "title": "Day of the week after d days (modulo 7)",
-   "hash": "a2c58348",
+   "hash": "a3e6b037",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19749,7 +19749,7 @@
    "kind": "help",
    "competency": "MATH.probability.events",
    "title": "The addition theorem for three events",
-   "hash": "ad377fd0",
+   "hash": "98bcde9a",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19943,7 +19943,7 @@
    "kind": "help",
    "competency": "MATH.number.complex",
    "title": "Powers of i",
-   "hash": "c36f95b9",
+   "hash": "dfef63b1",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22200,7 +22200,7 @@
    "kind": "help",
    "competency": "MATH.number.long-division",
    "title": "Long division with a remainder, and dividend = divisor × quotient + remainder",
-   "hash": "b6576978",
+   "hash": "6c3853b8",
    "source": "written",
    "from": null,
    "classes": [
@@ -22591,7 +22591,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.divisibility",
    "title": "Reasoning about remainders",
-   "hash": "067ddb2f",
+   "hash": "79cb966b",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22611,7 +22611,7 @@
    "kind": "help",
    "competency": "MATH.number.division-remainders",
    "title": "Dividing by repeated subtraction",
-   "hash": "e36fafa7",
+   "hash": "14c599af",
    "source": "rule",
    "from": "steps",
    "classes": [

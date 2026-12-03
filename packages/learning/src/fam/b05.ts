@@ -4,7 +4,7 @@
  * tenths and hundredths, even and odd, large numbers in the Indian system, × and ÷ by 10, 100, 1000, rounding,
  * and multi-step money and capacity problems. Written by OpenPath; CC0.
  */
-import { runningSteps } from "../step-model";
+import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { numericValue } from "../answer-types";
 
@@ -3052,7 +3052,7 @@ const NUM_MORE: Def[] = [
     solve: (p) => {
       const q = shuffled(`aepair:${p}`, ["even", "odd"]);
       const left = p[1] % 2;
-      return { steps: [{ id: "pairs", op: "quotient", competency: EVEN, inputs: [p[1], 2], value: Math.floor(p[1] / 2) }, { id: "left", op: "classify", competency: EVEN, inputs: [left], value: q.at(left) }], answer: q.at(left) };
+      return { steps: [{ id: "pairs", op: "quotient", competency: divisionFiled(EVEN, p[1], 2), inputs: [p[1], 2], value: Math.floor(p[1] / 2) }, { id: "left", op: "classify", competency: EVEN, inputs: [left], value: q.at(left) }], answer: q.at(left) };
     },
     // independent: take pairs away one at a time and see whether one is left
     validate: (p, v) => {
@@ -4999,7 +4999,7 @@ const DEC_MORE: Def[] = [
     solve: ([kind, a, b]) => {
       const rs = euclid(a, b);
       const first = { id: "first", op: "remainder", competency: "MATH.number.long-division", inputs: [a, b], value: rs[0] };
-      return { steps: kind === 0 ? [first, { id: "steps", op: "count", competency: "MATH.number.euclid-algorithm", inputs: [a, b], value: rs.length }] : [first, { id: "second", op: "remainder", competency: "MATH.number.euclid-algorithm", inputs: [b, rs[0]], value: rs[1] }], answer: kind === 0 ? rs.length : rs[1] };
+      return { steps: kind === 0 ? [first, { id: "steps", op: "count", competency: "MATH.number.euclid-algorithm", inputs: [a, b], value: rs.length }] : [first, { id: "second", op: "remainder", competency: divisionFiled("MATH.number.euclid-algorithm", b, rs[0], true), inputs: [b, rs[0]], value: rs[1] }], answer: kind === 0 ? rs.length : rs[1] };
     },
     // independent: subtract the smaller number from the larger again and again (each run of subtractions is one division)
     validate: ([kind, a, b], v) => {

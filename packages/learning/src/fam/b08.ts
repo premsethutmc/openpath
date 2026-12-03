@@ -673,6 +673,17 @@ export const B08: Def[] = [
       ]);
       return { steps: [...steps, { id: "list", op: "write", competency: SEQ, inputs: t, value: tup(t) }], answer: tup(t) };
     },
+    // word-steps@1: the savings story says "₹2 is taken out", not "+ (−2)": each week's amount is the money times r, then the
+    // rupees taken out are subtracted
+    wordSteps: ([a, r, d]) => {
+      if (d > 0) return null;
+      const t = recTerms(a, r, d);
+      const steps: Step[] = t.slice(1).flatMap((v, i): Step[] => [
+        ...(r === 1 ? [] : [{ id: `m${i + 2}`, op: "multiply", competency: SEQ, inputs: [r, t[i]], value: r * t[i] }]),
+        { id: `t${i + 2}`, op: "subtract", competency: SEQ, inputs: [r * t[i], -d], value: v },
+      ]);
+      return [...steps, { id: "list", op: "write", competency: SEQ, inputs: t, value: tup(t) }];
+    },
     // independent: the closed form of each term, tₙ = rⁿ⁻¹a + d(rⁿ⁻¹ − 1)/(r − 1) (or a + (n − 1)d when r = 1)
     validate: ([a, r, d], v) => {
       const xs = nums(v);
@@ -695,7 +706,7 @@ export const B08: Def[] = [
       if (s.id === "list") return `The first five terms: ${s.value}`;
       const [x, y] = s.inputs.map(Number);
       if (s.id.startsWith("m")) return `Term ${s.id.slice(1)}: first multiply the term before, ${x} × ${y} = ${s.value}`;
-      return `Term ${s.id.slice(1)}: ${x} ${y < 0 ? "−" : "+"} ${Math.abs(y)} = ${s.value}`;
+      return `Term ${s.id.slice(1)}: ${x} ${y < 0 || s.op === "subtract" ? "−" : "+"} ${Math.abs(y)} = ${s.value}`;
     },
     domain: [[1, 9], [1, 3], [-5, 9]],
     // level@1 (grade7-teaching@1): a learner below Grade 11 is not asked this family's problems

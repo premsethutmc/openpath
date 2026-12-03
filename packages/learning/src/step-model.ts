@@ -17,6 +17,7 @@
  * The plan and the migration order are in docs/MATH_STEP_MODEL.md.
  */
 import type { Step, Value } from "./family-kit";
+import { arithmeticTag, LDIV, MT } from "./step-check";
 
 export const VERSION = "step-model@1";
 
@@ -173,4 +174,18 @@ export function runningSteps(id: string, op: "add" | "multiply", competency: str
     t = v;
   }
   return out;
+}
+
+/**
+ * division-filed@1: the skill a whole-number division step (quotient, remainder or an exact divide of a ÷ b) is filed under, so
+ * recovery follows the division it really works (whole-division@1 in step-check.ts). A times-table fact (divisor and quotient at
+ * most 12) is filed under the times tables: a fact filed under another skill is never escalated (step-check USES). A larger or a
+ * signed division is filed under long division only when `longDivision` says the family's class comes after the class that teaches
+ * it (operation-tags@1 then files it as long division or integer division by its numbers); otherwise, and for a division with
+ * nothing to work out (5 ÷ 7, ÷ 1), it stays under `own`. The class rule is not bent: a Class 3 family keeps 308 ÷ 60.
+ */
+export function divisionFiled(own: string, a: number, b: number, longDivision = false): string {
+  if (![a, b].every(Number.isInteger) || b <= 1) return own;
+  const t = arithmeticTag({ op: "quotient", inputs: [a, b], value: Math.floor(a / b) });
+  return t === MT ? MT : t && longDivision ? LDIV : own;
 }

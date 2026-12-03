@@ -4,7 +4,7 @@
  * and compound interest, dividing in a ratio, rational-number operations, cubes, linear and exponential growth, and
  * place-value systems in other bases. Written by OpenPath; CC0.
  */
-import { runningSteps } from "../step-model";
+import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { EXP, MT, factSlip, fmt, gcd, near, signed, sup } from "../family-kit";
 const primesOf = (n: number) => { const out: number[] = []; for (let p = 2; n > 1; p++) while (n % p === 0) { out.push(p); n /= p; } return out; };
@@ -801,7 +801,7 @@ export const B10: Def[] = [
           // step-model@1: the remainder of n ÷ the cycle length; a remainder of 0 is the last place of the cycle (a named step)
           // derived@1: the cycle's length is counted as a step before it is divided by
           { id: "cycle-length", op: "count", competency: EXP, inputs: [cyc.join(", ")], value: cyc.length },
-          { id: "position", op: "remainder", competency: "MATH.number.division-remainders", inputs: [n, cyc.length], value: r },
+          { id: "position", op: "remainder", competency: divisionFiled("MATH.number.division-remainders", n, cyc.length, true), inputs: [n, cyc.length], value: r },
           ...(r === 0 ? [{ id: "place", op: "end of cycle", competency: EXP, inputs: [r, cyc.length], value: pos }] : []),
           { id: "digit", op: "read", competency: EXP, inputs: [pos], value: cyc[pos - 1] },
         ],
