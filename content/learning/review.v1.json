@@ -19954,7 +19954,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "13ffafbd",
+   "contentHash": "2dd27923",
    "state": "draft",
    "history": [
     {
@@ -19987,6 +19987,14 @@
      "role": "engineer",
      "at": "2026-12-03T03:11:43.066Z",
      "contentHash": "13ffafbd",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-03T14:28:24.334Z",
+     "contentHash": "2dd27923",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -46762,7 +46770,7 @@
    "competency": "MATH.geometry.ceva-menelaus",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "16b4b691",
+   "contentHash": "9d3c4be3",
    "state": "draft",
    "history": [
     {
@@ -46827,6 +46835,14 @@
      "role": "engineer",
      "at": "2026-12-03T03:11:43.066Z",
      "contentHash": "16b4b691",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-03T14:28:24.334Z",
+     "contentHash": "9d3c4be3",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]

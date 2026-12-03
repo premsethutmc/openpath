@@ -157,6 +157,26 @@ describe("platform-wide", () => {
     expect(b.worked!.steps.map((s) => s.expression)).toEqual(["n(A × B) = n(A) × n(B)", "6 = 3 × n(B)", "6 ÷ 3 = 2"]);
   }, LONG);
 
+  test("the sectors opening keeps its lighthouse example rather than pairing its tip with a wiper", () => {
+    const m = modules.find((m) => m.competency === "MATH.measurement.sectors")!;
+    const wiper = "gen:aiwiper:0,7,28,6";
+    const b = lessonBlocks(m, [wiper]).find((b) => b.title === m.chapter[0].title)!;
+    expect(b.instance).toBe("gen:aiwiper:3,0,35,2");
+    expect(question(b.instance!).prompt).toContain("90°");
+    expect(b.tip).toContain("90/360");
+    expect(b.violations).toEqual([]);
+  });
+
+  test("the Menelaus worked example ends at the simplified ratio, not an intermediate product", () => {
+    const m = modules.find((m) => m.competency === "MATH.geometry.ceva-menelaus")!;
+    const b = lessonBlocks(m).find((b) => b.instance === "gen:amceva:1,3,2,4,3")!;
+    // (3/2) × (4/3) = 2, so AF : FB = 1 : 2.
+    expect(b.worked?.verified).toBe(true);
+    expect(b.label).toBe(ROLE_LABEL["worked-example"]);
+    expect(b.worked?.steps.at(-1)?.expression).toContain("1:2");
+    expect(b.violations).toEqual([]);
+  });
+
   test("ratchet: no rule and no module has more violations than the baseline", () => {
     const base = JSON.parse(readFileSync(join(import.meta.dirname, "../../../content/learning/teaching-contract-baseline.v1.json"), "utf8"));
     const now = contractReport(modules);

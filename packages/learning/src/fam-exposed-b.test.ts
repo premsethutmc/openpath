@@ -15,6 +15,7 @@ const IM = "MATH.number.integer-multiply";
 const IA = "MATH.number.integer-add";
 const MT = "MATH.number.multiplication-tables";
 const MMUL = "MATH.number.multi-multiplication";
+const FR_MUL = "MATH.number.fraction-multiply";
 const LDIV = "MATH.number.long-division";
 const norm = (v: unknown) => String(v).replace(/−/g, "-").replace(/\s+/g, "");
 /** the steps of a problem by id: [first input, second input, value, competency, uses] */
@@ -78,13 +79,18 @@ describe("b13: areas, volumes and surds, one calculation per step", () => {
 
   test("amshell: metal in a hollow ball, inner radius 3 cm, outer 5 cm", () => {
     const q = "gen:amshell:3,2,0";
-    // 5 × 5 = 25, 25 × 5 = 125; 3 × 3 = 9, 9 × 3 = 27; 125 − 27 = 98; 4 × 98 = 392 (392 ÷ 3 is not whole): 392/3
+    // 5 × 5 = 25, 25 × 5 = 125; 3 × 3 = 9, 9 × 3 = 27; 125 − 27 = 98; 4 × 98 = 392; exact final division 392 ÷ 3 = 392/3
     expect(norm(problemOf(q)!.answer)).toBe("392/3");
     const s = ops(q);
     expect(s["x-R3"].slice(0, 4)).toEqual([25, 5, 125, MMUL]);
     expect(s["x-r3"].slice(0, 4)).toEqual([9, 3, 27, MT]);
     expect(s["x-top"].slice(0, 4)).toEqual([4, 98, 392, MMUL]);
-    expect(s["x-third"]).toBeUndefined();
+    expect(s["x-third"].slice(0, 2)).toEqual([392, 3]);
+    expect(s["x-third"][2]).toBeCloseTo(392 / 3, 8);
+    expect(s["x-third"][4]).toBe(FR_MUL);
+    const last = problemOf(q)!.steps.at(-1)!;
+    expect([last.id, last.op]).toEqual(["x-third", "divide"]);
+    expect(FAMILIES.get("amshell")!.explain(last)).toContain("392 ÷ 3 = 392/3");
     explained(q);
   });
 
@@ -119,7 +125,9 @@ describe("b13: areas, volumes and surds, one calculation per step", () => {
     expect(s["x-sup"].slice(0, 3)).toEqual([180, 42, 138]);
     expect(s["x-half"].slice(0, 4)).toEqual([138, 2, 69, LDIV]);
     expect(s["x-right"][2]).toBe(90);
-    expect(ids(q)).toEqual(["x-sup", "x-half", "pab", "x-right", "oab"]);
+    expect(ids(q)).toEqual(["equal", "base-total", "x-sup", "x-half", "pab", "x-right", "oab"]);
+    expect(s["base-total"].slice(0, 3)).toEqual([180, 42, 138]);
+    expect(s["oab"].slice(0, 3)).toEqual([90, 69, 21]);
     explained(q);
   });
 
@@ -128,13 +136,17 @@ describe("b13: areas, volumes and surds, one calculation per step", () => {
     // itself, so it is not shown first
     const q = "gen:ampyrv:2,8,13,6";
     expect(norm(problemOf(q)!.answer)).toBe("104");
-    expect(ids(q)).toEqual(["base", "x-vh", "x-v3", "volume"]);
+    expect(ids(q)).toEqual(["half-side", "triangle-area", "x-vh", "x-v3"]);
+    expect(ops(q)["half-side"].slice(0, 3)).toEqual([8, 2, 4]);
+    expect(ops(q)["triangle-area"].slice(0, 3)).toEqual([4, 13, 52]);
+    expect(ops(q)["x-vh"].slice(0, 3)).toEqual([52, 6, 312]);
     expect(ops(q)["x-v3"].slice(0, 4)).toEqual([312, 3, 104, LDIV]);
     // square base 17, height 3: the base area 17 × 17 = 289 is the volume; the base step is now the number itself
     const sq = "gen:ampyrv:0,17,17,3";
     expect(norm(problemOf(sq)!.answer)).toBe("289");
     expect(ops(sq).base.slice(0, 4)).toEqual([17, 17, 289, MMUL]);
-    expect(ids(sq)).toEqual(["base", "volume"]);
+    expect(ids(sq)).toEqual(["cancel", "base"]);
+    expect(FAMILIES.get("ampyrv")!.explain(problemOf(sq)!.steps[0])).toContain("cancels the pyramid’s one-third factor");
   });
 
   test("amclock: the hour hand turns 10 × 30° = 300° in 10 hours", () => {

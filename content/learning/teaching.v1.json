@@ -2069,7 +2069,7 @@
    "kind": "card",
    "competency": "MATH.geometry.ceva-menelaus",
    "title": "Apply Ceva and Menelaus theorems",
-   "hash": "1bf1e0e5",
+   "hash": "b1e34cb1",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -15664,7 +15664,7 @@
    "kind": "help",
    "competency": "MATH.geometry.ceva-menelaus",
    "title": "Ceva's and Menelaus' theorems: the missing ratio",
-   "hash": "0a31fe34",
+   "hash": "ad406b80",
    "source": "rule",
    "from": "steps",
    "classes": [

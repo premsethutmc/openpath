@@ -1014,7 +1014,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | amtlen: Length of a tangent from an external point | `MATH.geometry.circle-tangents` | 300 | 0 | 18/87/195 | `72ab6354` |
 | amtang: Angles made by tangents | `MATH.geometry.circle-tangents` | 248 | 0 | 71/71/106 | `aae97484` |
 | amtquad: Tangent lengths in shapes drawn round a circle | `MATH.geometry.circle-tangents` | 300 | 0 | 150/150/0 | `de46a24f` |
-| amceva: Ceva's and Menelaus' theorems: the missing ratio | `MATH.geometry.ceva-menelaus` | 300 | 0 | 88/62/150 | `13ffafbd` |
+| amceva: Ceva's and Menelaus' theorems: the missing ratio | `MATH.geometry.ceva-menelaus` | 300 | 0 | 88/62/150 | `2dd27923` |
 | ammid: Using the midpoint theorem | `MATH.geometry.midpoint-theorem` | 257 | 0 | 38/38/181 | `ee117280` |
 | ampgx: Finding x and y so a quadrilateral is a parallelogram | `MATH.geometry.parallelogram-proofs` | 300 | 0 | 72/79/149 | `f101cadf` |
 | amreason: Choosing the reason for a step in an angle proof | `MATH.geometry.euclidean` | 300 | 0 | 129/45/126 | `9849405e` |
