@@ -540,7 +540,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | acsub3: Subtracting three-digit numbers with regrouping | `MATH.number.subtraction-regroup` | 400 | 0 | 44/204/152 | `67a75c92` |
 | achalf: Naming the shaded part: a half, a quarter or three quarters | `MATH.number.unit-fractions` | 103 | 0 | 9/41/53 | `66204712` |
 | achalfof: A half, a quarter or three quarters of a number of things | `MATH.number.unit-fractions` | 240 | 0 | 36/144/60 | `53c1ccdc` |
-| acstory: Choosing whether to add, take away, multiply or share | `MATH.reasoning.operation-choice` | 400 | 0 | 89/111/200 | `0d50c00e` |
+| acstory: Choosing whether to add, take away, multiply or share | `MATH.reasoning.operation-choice` | 400 | 0 | 89/111/200 | `71b759e4` |
 | acpict: Reading a pictograph with a key | `MATH.statistics.pictographs` | 300 | 0 | 75/150/75 | `5a4a3a53` |
 | acpictmore: Comparing two rows of a pictograph | `MATH.statistics.pictographs` | 300 | 0 | 75/150/75 | `63438f78` |
 | acbalance: Making both sides of a number sentence equal | `MATH.algebra.equality-inequality` | 400 | 0 | 70/197/133 | `c9856fea` |
@@ -553,7 +553,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | acmcm: Changing metres and centimetres | `MATH.measurement.length-conversion` | 300 | 0 | 10/259/31 | `9271f493` |
 | acpaise: Changing rupees and paise into paise | `MATH.measurement.money-decimals` | 300 | 0 | 29/246/25 | `5a655ad5` |
 | acmoneyadd: Adding and taking away rupees and paise | `MATH.measurement.money-decimals` | 400 | 0 | 16/261/123 | `5d5eeea9` |
-| acstory9: Small number stories: adding or taking away within 9 | `MATH.reasoning.operation-choice` | 288 | 0 | 60/168/60 | `fc83c99d` |
+| acstory9: Small number stories: adding or taking away within 9 | `MATH.reasoning.operation-choice` | 288 | 0 | 60/168/60 | `cd22a591` |
 | acsubn: Subtracting two-digit numbers without regrouping | `MATH.number.subtraction-regroup` | 300 | 0 | 50/225/25 | `99081036` |
 | acequal: Are the parts equal? Checking halves and quarters | `MATH.number.unit-fractions` | 144 | 0 | 48/66/30 | `7e1eece2` |
 | acnlcmp: Comparing four-digit numbers by where they lie on a number line | `MATH.number.number-line` | 400 | 0 | 200/100/100 | `7ff7d494` |
@@ -779,7 +779,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | ahname: Naming corresponding, alternate, co-interior and vertically opposite angles | `MATH.geometry.parallel-angles` | 108 | 0 | 48/24/36 | `443975f0` |
 | ahrhy: Counting rhythms, climbs and tilings: Virahanka numbers | `MATH.sequences.virahanka-numbers` | 192 | 0 | 16/48/128 | `7212a515` |
 | ahcfig: Which figure is congruent to the given one? | `MATH.geometry.congruence` | 113 | 0 | 52/24/37 | `997a2248` |
-| ahid: Expanding with (a + b)², (a − b)² and (a + b)(a − b) | `MATH.algebra.identities` | 333 | 0 | 45/144/144 | `2527dd87` |
+| ahid: Expanding with (a + b)², (a − b)² and (a + b)(a − b) | `MATH.algebra.identities` | 333 | 0 | 45/144/144 | `3e249b2b` |
 | ahidn: Quick calculation with identities | `MATH.algebra.identities` | 120 | 0 | 40/40/40 | `4810eb8d` |
 | ahcube: Expanding (x ± a)³, (x + a)(x + b)(x + c) and (x + ay + b)² | `MATH.algebra.identities` | 400 | 0 | 18/229/153 | `709b2978` |
 | ahconv: Is the triangle right-angled? The converse of Pythagoras | `MATH.geometry.pythagoras` | 360 | 0 | 61/237/62 | `543e2b27` |
@@ -1140,7 +1140,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aopfint: Integrating by partial fractions or by decomposition | `MATH.algebra.partial-fractions` | 400 | 0 | 80/80/240 | `49a60d7c` |
 | aonlread: Reading an interval from its number-line picture | `MATH.algebra.sets` | 480 | 0 | 48/144/288 | `165defca` |
 | apins: Inserting arithmetic means between two numbers | `MATH.sequences.am-gm-relation` | 400 | 0 | 40/202/158 | `934dac03` |
-| apgms: Inserting geometric means between two numbers | `MATH.sequences.am-gm-relation` | 134 | 0 | 18/49/67 | `e284816f` |
+| apgms: Inserting geometric means between two numbers | `MATH.sequences.am-gm-relation` | 134 | 0 | 18/49/67 | `0020405f` |
 | apamgm: The least value of ax + b/x by AM ≥ GM | `MATH.sequences.am-gm-relation` | 360 | 0 | 35/25/300 | `67bcc164` |
 | apbin: A coefficient in the binomial series for a rational index | `MATH.sequences.infinite-series-expansions` | 132 | 0 | 12/30/90 | `fa55bf0b` |
 | apexlog: A coefficient in the exponential or logarithmic series | `MATH.sequences.infinite-series-expansions` | 120 | 0 | 16/12/92 | `78f10b7f` |

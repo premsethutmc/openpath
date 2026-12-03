@@ -460,10 +460,10 @@
      ],
      "math": [
       "Use the identity",
-      "Work out 5 × 5 = 25.",
-      "Work out 2 × 2 = 4.",
-      "Work out 5 × 2 = 10.",
-      "Work out 2 × 10 = 20.",
+      "a² = 5 × 5 = 25, so the x² term is 25x².",
+      "b² = 2 × 2 = 4.",
+      "ab = 5 × 2 = 10.",
+      "2ab = 2 × 10 = 20, so the x term is 20x.",
       "The coefficient of x is 20."
      ],
      "role": "worked-example",
@@ -25498,7 +25498,7 @@
      "math": [
       "14 children are playing in the park. 9 more children come to play. How many children are in the park now?",
       "Put the groups together by adding.",
-      "Work out 14 + 9 = 23."
+      "14 + 9 = 23"
      ],
      "widget": {
       "type": "numberline",
@@ -25524,9 +25524,7 @@
      "math": [
       "Imran has 2 red marbles and 5 blue marbles. How many marbles does he have in all?",
       "More arrive, so add.",
-      "The working gives 2.",
-      "The working gives 5.",
-      "Work out 2 + 5 = 7."
+      "2 + 5 = 7"
      ],
      "widget": {
       "type": "numberline",
@@ -25593,7 +25591,7 @@
        "math": [
         "14 flowers are put equally into 2 vases. How many flowers are in each vase?",
         "Divide to share equally.",
-        "Work out 14 ÷ 2 = 7."
+        "14 ÷ 2 = 7"
        ],
        "widget": {
         "type": "array",
@@ -25622,7 +25620,7 @@
        "math": [
         "18 birds sit on a wire. 6 birds fly away. How many birds are still on the wire?",
         "Take away to find what remains.",
-        "Work out 18 − 6 = 12."
+        "18 − 6 = 12"
        ],
        "widget": {
         "type": "tenframe",
@@ -61049,9 +61047,9 @@
       "Insert 3 geometric means between 3 and 48, all of them positive. Write the means in order, in brackets, separated by commas.",
       "Find the ratio of endpoints: 48 ÷ 3 = 16",
       "Find the common ratio: root of degree 4 gives 2",
-      "Find the next mean: 3 × 2 = 6",
-      "Find the next mean: 6 × 2 = 12",
-      "Find the next mean: 12 × 2 = 24",
+      "Multiply by the common ratio: 3 × 2 = 6",
+      "Multiply by the common ratio: 6 × 2 = 12",
+      "Multiply by the common ratio: 12 × 2 = 24",
       "Collect the inserted means in order: (6, 12, 24)"
      ]
     },

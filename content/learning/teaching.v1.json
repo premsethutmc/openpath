@@ -4984,7 +4984,7 @@
    "kind": "card",
    "competency": "MATH.reasoning.operation-choice",
    "title": "Choose an operation for a story",
-   "hash": "a96490e6",
+   "hash": "7d7b28bf",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -8114,7 +8114,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.operation-choice",
    "title": "Choosing whether to add, take away, multiply or share",
-   "hash": "0d6d02f0",
+   "hash": "b662e387",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -8160,7 +8160,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.operation-choice",
    "title": "Small number stories: adding or taking away within 9",
-   "hash": "37ee6ce0",
+   "hash": "fd962133",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -11942,7 +11942,7 @@
    "kind": "help",
    "competency": "MATH.algebra.identities",
    "title": "Expanding with (a + b)², (a − b)² and (a + b)(a − b)",
-   "hash": "4ae12d63",
+   "hash": "788529ed",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18082,7 +18082,7 @@
    "kind": "help",
    "competency": "MATH.sequences.am-gm-relation",
    "title": "Inserting geometric means between two numbers",
-   "hash": "f8aa4baf",
+   "hash": "d5904057",
    "source": "rule",
    "from": "steps",
    "classes": [
