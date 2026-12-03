@@ -45,8 +45,10 @@ export const NUMBER_FAMILIES: FamilyExact[] = [
     expected: (p) => { const m = p.match(/^What is the highest common factor \(HCF\) of (\d+) and (\d+)\?$/); return m ? { kind: "int", q: q(bigintHcf(B(m[1]), B(m[2]))) } : null; },
     steps(p, steps, exp) {
       const m = p.match(/of (\d+) and (\d+)\?/)!; let x = B(m[2]), y = B(m[1]);
+      // step-model@1: each Euclid step is a remainder step; a last "read" step may restate the HCF it reached
       for (const s of steps) {
-        if (s.op !== "divide" || num(s.inputs[0]) !== x || num(s.inputs[1]) !== y || num(s.value) !== x % y) return `step ${s.id}: not the Euclid step ${x} mod ${y}`;
+        if (s.op === "read" && y === 0n) { if (num(s.value) !== x) return `step ${s.id}: reads ${s.value}, not the HCF ${x}`; continue; }
+        if (s.op !== "remainder" || num(s.inputs[0]) !== x || num(s.inputs[1]) !== y || num(s.value) !== x % y) return `step ${s.id}: not the Euclid step ${x} mod ${y}`;
         [x, y] = [y, x % y];
       }
       return y === 0n && exp.kind === "int" && x === exp.q.n ? null : "chain does not end at the HCF";
@@ -61,10 +63,13 @@ export const NUMBER_FAMILIES: FamilyExact[] = [
       // the common denominator is a common multiple of both, and the least one
       if (steps[0]?.id !== "common" || l === null || l % b || l % d) return "common denominator is not a common multiple";
       for (let k = 1n; k < l; k++) if (k % b === 0n && k % d === 0n) return "common denominator is not the least";
-      const ren = steps[1]?.value as unknown;
-      if (!Array.isArray(ren) || num(ren[0]) !== (a * l) / b || num(ren[1]) !== (c * l) / d) return "renamed numerators are wrong";
-      const last = steps[2]?.value;
-      return exp.kind === "frac" && typeof last === "number" && Math.abs(last - Number(exp.q.n) / Number(exp.q.d)) < 1e-12 ? null : "last step does not give the exact sum";
+      // step-model@1: each numerator is renamed in its own step (rename-1, rename-2); every arithmetic step is exact
+      const by = (id: string) => steps.find((s) => s.id === id);
+      if (num(by("rename-1")?.value) !== (a * l) / b || num(by("rename-2")?.value) !== (c * l) / d) return "renamed numerators are wrong";
+      for (const s of steps.slice(1, -1)) { const r = arithClaim(s); if (r) return r; }
+      const last = steps[steps.length - 1]?.value;
+      // the last step writes the sum as a decimal, rounded to 12 significant figures
+      return exp.kind === "frac" && typeof last === "number" && last === Number((Number(exp.q.n) / Number(exp.q.d)).toPrecision(12)) ? null : "last step does not give the exact sum";
     },
   },
   {
@@ -96,10 +101,15 @@ export const NUMBER_FAMILIES: FamilyExact[] = [
       const m = p.match(/(\d+) ÷ (\d+)/);
       if (m) {
         const n = B(m[1]), d = B(m[2]);
-        const [a, b, c] = steps; const Q_ = num(a?.value);
-        if (steps.length !== 3 || a.op !== "divide" || Q_ === null || Q_ !== n / d) return "quotient step is not floor(n/d)";
+        // step-model@1: a quotient step, the back-multiplication, the remainder, then perhaps a read of the asked number
+        const work = steps.filter((s) => s.op !== "read"), [a, b, c] = work; const Q_ = num(a?.value);
+        if (work.length !== 3 || (a.op !== "quotient" && !(a.op === "divide" && n % d === 0n)) || num(a.inputs[0]) !== n || num(a.inputs[1]) !== d || Q_ === null || Q_ !== n / d) return "quotient step is not floor(n/d)";
         if (num(b.value) !== d * Q_ || arithClaim(b)) return "back-multiplication is false";
-        const r = num(c.value); return r !== null && r === n - d * Q_ && r >= 0n && r < d ? null : "remainder step is not n − d·q in [0,d)";
+        const r = num(c.value); if (r === null || r !== n - d * Q_ || r < 0n || r >= d) return "remainder step is not n − d·q in [0,d)";
+        // a read step restates the number asked for, and nothing else
+        const asked = /remainder\?$/.test(p) ? r : Q_;
+        for (const s of steps) if (s.op === "read" && num(s.value) !== asked) return `step ${s.id}: reads ${s.value}, not ${asked}`;
+        return null;
       }
       return allArith(steps);
     },
@@ -132,7 +142,7 @@ export const NUMBER_FAMILIES: FamilyExact[] = [
       for (const s of steps) {
         const a = num(s.inputs[0]), b = num(s.inputs[1]), v = num(s.value);
         if (a === null || b === null || v === null) return `step ${s.id}: not integers`;
-        const ok = s.id === "year" ? a * b === v * 100n : s.op === "multiply" ? a * b === v : s.op === "add" ? a + b === v : s.op === "divide" ? b !== 0n && a === v * b : false;
+        const ok = s.id === "year" && s.op === "multiply" ? a * b === v * 100n : s.op === "multiply" ? a * b === v : s.op === "add" ? a + b === v : s.op === "divide" ? b !== 0n && a === v * b : false;
         if (!ok) return `step ${s.id}: ${s.op}(${a},${b}) ≠ ${v}`;
       }
       return null;
@@ -150,10 +160,14 @@ export const NUMBER_FAMILIES: FamilyExact[] = [
     // add/subtract are plain; a divide is "a as a per cent of b" (a×100/b) when it is the last step of a profit/loss, or a ÷ (b per cent) for a marked price
     steps: (p, steps) => {
       for (const s of steps) {
-        const a = num(s.inputs[0]), b = num(s.inputs[1]), v = num(s.value);
-        if (a === null || b === null || v === null) return `step ${s.id}: not integers`;
-        const ok = s.op === "add" ? a + b === v : s.op === "subtract" ? a - b === v : s.op === "divide" ? b !== 0n && (s.id === "percent" ? a * 100n === v * b : a * 100n === v * b) : false;
-        if (!ok) return `step ${s.id}: ${s.op}(${a},${b}) ≠ ${v}`;
+        // exact decimals: every number is scaled by the same power of ten (1.2 → 12 at scale 10)
+        const ds = [s.inputs[0], s.inputs[1], s.value].map((x) => (typeof x === "number" ? String(x) : ""));
+        if (ds.some((x) => !/^-?\d+(\.\d+)?$/.test(x)) || s.inputs.length !== 2) return `step ${s.id}: not exact decimals`;
+        const k = Math.max(...ds.map((x) => (x.split(".")[1] ?? "").length)), S = 10n ** BigInt(k);
+        const [a, b, v] = ds.map((x) => { const [w, f = ""] = x.replace("-", "").split("."); const n = BigInt(w + f.padEnd(k, "0")); return x.startsWith("-") ? -n : n; });
+        // step-model@1: the percentages are worked as plain exact steps (100 − 30 = 70, 70 ÷ 70 = 1, 1 × 100 = 100)
+        const ok = s.op === "add" ? a + b === v : s.op === "subtract" ? a - b === v : s.op === "multiply" ? a * b === v * S : s.op === "divide" ? b !== 0n && a * S === v * b : false;
+        if (!ok) return `step ${s.id}: ${s.op}(${ds[0]},${ds[1]}) ≠ ${ds[2]}`;
       }
       return null;
     },
