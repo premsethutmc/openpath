@@ -6,5 +6,6 @@ export const CODEX_FAMILIES: readonly string[] = [
   "al3cons", "al3sys", "aladd", "alchord", "alcub", "alglp", "allcm", "almono", "alpdeg", "alpmul", "alpsq", "alratl", "alrop", "alsump",
   "amceva", "amclock", "amfrust", "ampyrp", "ampyrs", "ampyrv", "amrecast", "amrop", "amsecinv", "amseg", "amshell", "amsph", "amtang", "amtlen",
   "anfmed", "angstep", "anidsimp", "anpair", "anratio", "anstack", "anstd", "antree", "antwo", "anumean", "aoabseq", "aoagp", "aobinexp", "aocq",
-  "aogpcv", "aogpuse", "aomulti", "aopfint", "aosub", "aoven3",
+  "aogpcv", "aogpuse", "aomulti", "aopfint", "aosub", "aoven3", "apamgm", "apcode", "apconj", "apgms", "apineq", "apins", "apinv2", "apinvv",
+  "apmcost", "apmlin", "apmmod", "apmmul", "approg", "aprecip", "aprot", "aprrt", "apsys2", "apsys3", "apsysw", "aqsym", "aqtrab",
 ];

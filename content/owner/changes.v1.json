@@ -5,6 +5,17 @@
   {
    "date": "2026-12-02",
    "status": "waiting for approval",
+   "pr": 437,
+   "title": "See the working in 21 more algebra and matrix question types",
+   "what": "Break it down works through matrix products one entry at a time, keeps the signs in interval problems, shows how AP and GP terms are found, and works through root and simultaneous-equation methods. The questions, choices and answers stay the same.",
+   "links": [
+    {
+     "label": "Matrix multiplication (child’s view)",
+     "href": "/year/#try-skill=MATH.algebra.matrices"
+    },
+    {
+     "label": "Rational roots (child’s view)",
+     "href": "/year/#try-skill=MATH.algebra.polynomial-equation-solving"
    "pr": 435,
    "title": "Actual working for ten more algebra and series question types",
    "what": "Break it down now works both absolute-value cases, shows how overlapping groups are counted, builds binomial coefficients and complex roots, and calculates geometric sums and partial-fraction coefficients. The questions, answer choices and answers are unchanged.",
