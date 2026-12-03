@@ -55,7 +55,7 @@ The first thing that went wrong, in order: the wrong answer marked wrong, the ga
 
 | Reason | Mistakes | Learner stuck | Example (problem, slip) | What happened |
 |---|---|---|---|---|
-| never checked “Multiply and divide decimals” on its own before teaching | 21 | 1 | `gen:alfop:3,4,1,1,3,3`, halfOdd | never checked number.decimal-product on its own before teaching; lessons: none; ended: escalate; asked: `gen:alfop:3,-3,-1,2,3,-2`, `gen:fmulw:4,7,5`, `gen:fmulw:7,8,5`, `gen:aodom:4,4,5`, `gen:aodom:0,-2,2` |
+| never checked “Multiply and divide decimals” on its own before teaching | 21 | 3 | `gen:alfop:3,4,1,1,3,3`, halfOdd | never checked number.decimal-product on its own before teaching; lessons: none; ended: escalate; asked: `gen:alfop:3,-3,-1,2,3,-2`, `gen:fmulw:4,7,5`, `gen:fmulw:7,8,5`, `gen:aodom:4,4,5`, `gen:aodom:0,-2,2` |
 | never checked “Add and subtract multi-digit numbers with regrouping” on its own before teaching | 13 | 3 | `gen:alfop:3,4,-4,3,-5,3`, dropBorrow | never checked number.multi-digit-add-subtract on its own before teaching; lessons: none; ended: escalate; asked: `gen:alfop:3,-3,-1,2,3,-2`, `gen:alfop:3,4,-4,3,-5,3`, `gen:alcomp:-3,4,-1,1,0`, `gen:alcomp:2,-5,3,-2,0`, `gen:alcomp:-3,4,-4,2,1:mc` |
 | never checked “Add unlike fractions” on its own before teaching | 5 | 0 | `gen:asaddp:26,15,9,6,1`, topsBottoms | never checked number.fraction-add on its own before teaching; lessons: probability.events; ended: escalate; asked: `gen:ancomp:1,5,4,12`, `gen:ancomp:1,3,13,18`, `gen:anbag:6,9,7,2`, `gen:anbag:9,2,4,1`, `gen:asaddp:26,15,9,6,1` |
 | never checked “Multiply integers using sign rules” on its own before teaching | 3 | 0 | `gen:alcomp:-3,-3,0,3,0`, signMul | never checked number.integer-multiply on its own before teaching; lessons: algebra.function-operations; ended: escalate; asked: `gen:alcomp:-3,-3,0,3,0`, `gen:alcomp:-3,4,-1,1,0`, `gen:alcomp:3,-5,-4,0,1`, `gen:alcomp:2,-5,3,-2,0`, `gen:alcomp:-3,4,-4,2,1:mc` |
@@ -127,17 +127,17 @@ The unfixed mistakes with the most questions asked.
 
 | Problem | Slip | Questions | Ended | Why |
 |---|---|---|---|---|
+| `gen:amfrust:2,4,1,1,6` | halfOdd | 42 | escalate | never checked number.decimal-product on its own before teaching |
+| `gen:amfrust:2,5,1,0,7` | halfOdd | 42 | escalate | never checked number.decimal-product on its own before teaching |
+| `gen:amfrust:2,0,2,0,9` | halfOdd | 42 | escalate | never checked number.decimal-product on its own before teaching |
+| `gen:amfrust:2,2,2,0,16` | halfOdd | 42 | escalate | never checked number.decimal-product on its own before teaching |
+| `gen:amfrust:2,1,3,0,19` | halfOdd | 42 | escalate | never checked number.decimal-product on its own before teaching |
+| `gen:aodk:2,8,1` | halfOdd | 40 | escalate | never checked number.decimal-product on its own before teaching |
+| `gen:aodk:1,6,4` | halfOdd | 40 | escalate | never checked number.decimal-product on its own before teaching |
 | `gen:amalt:0,7,6,20` | halfOdd | 36 | escalate | never checked number.decimal-product on its own before teaching |
-| `gen:aodk:2,8,1` | halfOdd | 32 | escalate | never checked number.decimal-product on its own before teaching |
-| `gen:aodk:1,6,4` | halfOdd | 32 | escalate | never checked number.decimal-product on its own before teaching |
-| `gen:ammodel:0,1,8,24` | halfOdd | 32 | escalate | never checked number.decimal-product on its own before teaching |
-| `gen:ammodel:0,1,8,24` | pointDropped | 32 | escalate | never checked number.decimal-product on its own before teaching |
-| `gen:ammodel:3,4,0,19` | halfOdd | 32 | escalate | never checked number.decimal-product on its own before teaching |
-| `gen:atvar:20,3,1,4,2,3,4` | halfOdd | 32 | escalate | never checked number.decimal-product on its own before teaching |
-| `gen:atvar:1,5,6,3,6,1,6` | halfOdd | 32 | escalate | never checked number.decimal-product on its own before teaching |
-| `gen:atvar:13,4,1,5,5,4,2` | halfOdd | 32 | escalate | never checked number.decimal-product on its own before teaching |
-| `gen:amfrust:2,4,1,1,6` | halfOdd | 31 | escalate | never checked number.decimal-product on its own before teaching |
+| `gen:ammodel:0,1,8,24` | halfOdd | 36 | escalate | never checked number.decimal-product on its own before teaching |
+| `gen:ammodel:0,1,8,24` | pointDropped | 36 | escalate | never checked number.decimal-product on its own before teaching |
 
 ## Run
 
-162 rehearsals on 2 processes in 369 s (per skill: 14 problems, seed 2026).
+162 rehearsals on 2 processes in 820 s (per skill: 14 problems, seed 2026).

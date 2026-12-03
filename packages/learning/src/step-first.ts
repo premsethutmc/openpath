@@ -43,7 +43,7 @@ export const CHECKS = 2;
 /** explanations of the gap before a person */
 export const LESSONS = 2;
 /** questions in one recovery (after the first try, before the problem is solved) before it stops for a person */
-export const QUESTION_CAP = 30;
+export const QUESTION_CAP = 40;
 
 /** the order gaps are probed in: results that are not whole numbers, regrouping, the sign rules, then the long methods */
 const RANK = [DEC_PROD, FR_MUL, FR_ADD, DEC_OPS, MDAS, IM, IA, LDIV, MMUL];
