@@ -4,6 +4,23 @@
  "entries": [
   {
    "date": "2026-12-03",
+   "status": "waiting for approval",
+   "title": "Class 10 rehearsal re-run after the working-steps rebuild",
+   "what": "The simulated Class 10 learners were run again on the rebuilt questions. The app now finds and fixes 91 of 162 slips (was 87; 75 before the earlier fixes). The gain is in Statistics (spread of data): 6 of 10 now fixed, up from 2. No chapter got worse. The biggest remaining gap: the app still does not check decimal multiplication on its own before teaching (25 cases).",
+   "links": [
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    },
+    {
+     "label": "Class 10 rehearsal",
+     "href": "/owner/#rehearsal"
+    }
+   ],
+   "pr": 453
+  },
+  {
+   "date": "2026-12-03",
    "status": "live",
    "commit": "6e67b26",
    "pr": 451,
