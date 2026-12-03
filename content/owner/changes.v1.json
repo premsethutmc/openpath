@@ -5,6 +5,17 @@
   {
    "date": "2026-12-02",
    "status": "waiting for approval",
+   "pr": 442,
+   "title": "Checked working for sixteen algebra, matrix and calculus question types",
+   "what": "Break it down now shows the component arithmetic for centroids, matrix cofactors and inverses, expanding brackets, and evaluating limits. Questions, choices and answers are unchanged.",
+   "links": [
+    {
+     "label": "Matrix determinants (learner view)",
+     "href": "/year/#try-skill=MATH.matrices.determinants"
+    },
+    {
+     "label": "Limits (learner view)",
+     "href": "/year/#try-skill=MATH.calculus.limits"
    "pr": 441,
    "title": "Checked working for nineteen vector, statistics and probability question types",
    "what": "Break it down now shows the component arithmetic behind vector calculations, the sums behind mean deviation and grouped variance, and the counts behind probability. Questions, choices and answers are unchanged.",

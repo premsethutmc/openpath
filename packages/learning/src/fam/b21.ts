@@ -16,6 +16,7 @@ import { laObject, m2Object } from "../typed-contract.ts";
 import { fmt, gcd, simpson, near, sup, signed } from "../family-kit";
 import { evaluate, parse, type Node } from "../answer-types";
 import { arithmeticTag, IA as INT_ADD, IM as INT_MUL } from "../step-check";
+import { stepModel, type Operand, type StepModel } from "../step-model";
 
 const LIN = "MATH.algebra.linear-equations";
 const VAR = "MATH.algebra.variables";
@@ -64,6 +65,24 @@ const tup = (xs: (number | string)[]) => `(${xs.map((x) => (typeof x === "number
 const P2 = (x: number, y: number) => `(${nf(x)}, ${nf(y)})`;
 const P3 = (q: number[]) => `(${q.map(nf).join(", ")})`;
 const st = (id: string, op: string, competency: string, text: string, value: Value): Step => ({ id, op, competency, inputs: [text], value });
+const nv21 = (x: Operand): number => typeof x === "number" ? x : x.value;
+const cue21=(w:StepModel,id:string,hint:string,value:number):Operand=>{
+  w.steps.push(st(id,"read",w.competency,hint,value));
+  return {id,value};
+};
+const calc21 = (s: Step, why: string): string =>
+  OPSYM[s.op] && s.inputs.every(x => typeof x === "number") ? opSay(why,s) : say(s);
+const minor21 = (w:StepModel,id:string,a:number,b:number,c:number,d:number) =>
+  w.subtract(id,w.multiply(`${id}-main`,a,d),w.multiply(`${id}-cross`,b,c));
+const cofactor21 = (w:StepModel,m:number[][],i:number,j:number) => {
+  const r=[0,1,2].filter(x=>x!==i), c=[0,1,2].filter(x=>x!==j), id=`minor-${i}-${j}`;
+  const v=minor21(w,id,m[r[0]][c[0]],m[r[0]][c[1]],m[r[1]][c[0]],m[r[1]][c[1]]);
+  return (i+j)%2 ? w.subtract(`cofactor-${i}-${j}`,0,v) : v;
+};
+const det21=(w:StepModel,m:number[][],row:Operand[])=>{
+  const ts=row.map((c,j)=>w.multiply(`first-row-term-${j}`,m[0][j],c));
+  return w.add("determinant",w.add("first-two-terms",ts[0],ts[1]),ts[2]);
+};
 const bug = (id: string, kind: Bug["kind"], competency: string, says: string, predict: Value | null): Bug => ({ id, kind, competency, says, predict });
 
 // ---------------------------------------------------------------- arith-ops@1
@@ -377,11 +396,14 @@ const aulwp = F({
   mc: true,
   // [k, a, b, x]: k = 0 consecutive numbers, 1 one number a times another (ages), 2 rectangle perimeter, 3 coins
   prompt: lwpPrompt,
-  solve: ([k, a, b, x]) => {
-    const T = lwpTotal(k, a, b, x);
-    const eq = k === 0 ? `x + (x + 1) + (x + 2) = ${T}, so 3x + 3 = ${T}` : k === 1 ? `(x + ${b}) + (${a}x + ${b}) = ${T}, so ${a + 1}x + ${2 * b} = ${T}` : k === 2 ? `2(x + x + ${b}) = ${T}, so 4x + ${2 * b} = ${T}` : `5x + 10(x + ${b}) = ${T}, so 15x + ${10 * b} = ${T}`;
-    const [m, c] = k === 0 ? [3, 3] : k === 1 ? [a + 1, 2 * b] : k === 2 ? [4, 2 * b] : [15, 10 * b];
-    return { steps: [st("form", "model", LIN, `Let x be the number asked for and write the equation: ${eq}`, eq), st("subtract", "subtract", LIN, `Take ${c} from both sides: ${m}x = ${T - c}`, T - c), st("divide", "divide", LIN, `Divide by ${m}: x = ${x}`, x)], answer: x };
+  solve: ([k,a,b,x])=>{
+    const T=lwpTotal(k,a,b,x),w=stepModel(LIN);
+    const m=k===0?3:k===1?w.add("coefficient",a,1):k===2?4:15;
+    const c=k===0?3:w.multiply("constant",k===3?10:2,b);
+    w.steps.push(st("form","model",LIN,`Let x be the unknown. Collect the terms as ${nv21(m)}x plus ${nv21(c)}, equal to ${T}.`,T));
+    const top=w.subtract("subtract",T,c);
+    const xval=w.divide("divide",top,m);
+    return {steps:w.steps,answer:xval.value};
   },
   // independent: try every whole number in the story until the total comes out right
   validate: ([k, a, b, x], v) => {
@@ -410,10 +432,8 @@ const aulwp = F({
       bug("dropped-extra", "conceptual", LIN, `The ${b} was left out, as if both numbers were the same.`, q(T, 15)),
     ];
   },
-  stepWhy: (s) => {
-    const w: Record<string, string[]> = { "form": ["Calling the unknown x and writing the other amounts with it turns the story into one equation."], "subtract": ["An equation is like a balance: doing the same thing to both sides keeps it true.", "Taking away the plain number leaves only the x term on one side."], "divide": ["Dividing both sides by the number in front of x leaves x on its own."] };
-    return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-  },
+  explain: (s) => calc21(s,"Isolate the unknown"),
+  stepWhy: (s) => s.id==="form" ? ["Express the quantities in the story in terms of the same unknown."] : s.id==="subtract" ? ["Remove the constant term from both sides."] : s.id==="divide" ? ["Divide by the coefficient to isolate the unknown."] : ["Combine like coefficients or the constant contributions in the story."],
   domain: [[0, 3], [2, 6], [1, 10], [3, 30]],
   // k = 1 is told as a mother's and a child's ages: the mother is 20 to 40 years older than the child and at most 60
   keep: ([k, a, b, x]) => (k !== 1 ? a === 2 : (a - 1) * x >= 20 && (a - 1) * x <= 40 && a * x <= 60) && (k === 0 ? b === 1 : true),
@@ -544,16 +564,22 @@ const aubin = F({
     k === 2
       ? ({ type: "table", head: ["×", `${c}${xq(d)}y`], rows: [[`${a}${xq(b)}`, "?"]] } as Visual)
       : ({ type: "table", head: ["×", `${a === 1 ? "" : a}x`, nf(b)], rows: [[`${c === 1 ? "" : c}x`, "?", "?"], [nf(d), "?", "?"]] } as Visual),
-  solve: (p) => {
-    const [k, a, b, c, d] = p;
-    if (k === 2) return { steps: [st("coef", "multiply", "MATH.number.multiplication-tables", `Multiply the numbers: ${a} × ${c} = ${a * c}`, a * c), st("powers", "add powers", "MATH.number.exponents", `Multiply the powers of x by adding: ${xq(b)} × ${xq(d)} = x${sup(b + d)}; y stays: ${binAns(p)}`, binAns(p))], answer: binAns(p) };
-    return {
-      steps: [
-        st("cells", "multiply", IDI, `Fill the four cells: ${a * c}x², ${nf(a * d)}x, ${nf(b * c)}x and ${nf(b * d)}`, `${a * c}x², ${nf(a * d)}x, ${nf(b * c)}x, ${nf(b * d)}`),
-        st("collect", "add like terms", INT, `Add the two x cells: ${nf(a * d)}x + ${pn(b * c)}x = ${nf(a * d + b * c)}x, giving ${binAns(p)}`, binAns(p)),
-      ],
-      answer: binAns(p),
-    };
+  solve: (p)=>{
+    const [k,a,b,c,d]=p,w=stepModel(IDI);
+    w.multiply("coef",a,c);
+    if(k===2) {
+      const first=cue21(w,"first-exponent",`Read the exponent of x in the first monomial: ${b}.`,b);
+      const second=cue21(w,"second-exponent",`Read the exponent of x in the second monomial: ${d}.`,d);
+      w.add("x-exponent",first,second);
+    }
+    else {
+      const ad=w.multiply("outer",a,d),bc=w.multiply("inner",b,c);
+      w.multiply("constant",b,d);
+      w.add("collect",ad,bc);
+    }
+    const ans=binAns(p);
+    w.steps.push(st("result","assemble polynomial",IDI,`Combine the coefficients with their corresponding powers: ${ans}`,ans));
+    return {steps:w.steps,answer:ans};
   },
   // independent: the product of the two factors, worked out with numbers, at several points
   validate: ([k, a, b, c, d], v) => {
@@ -580,10 +606,8 @@ const aubin = F({
     ];
   },
   distractors: ([k, a, b, c, d]) => (k === 2 ? [`${a * c}x${sup(b + d)}`, `${a * c}x${sup(b + d + 1)}y`] : [sum([[a * c, "x²"], [a * d + b * c + 1, "x"], [b * d, ""]]), sum([[a + c, "x"], [b * d, ""]])]),
-  stepWhy: (s) => {
-    const w: Record<string, string[]> = { "cells": ["In the area model each term of one bracket multiplies each term of the other, one cell for every pair."], "collect": ["The two middle cells are like terms, so they are added."], "coef": ["When multiplying terms, the numbers multiply together and the letters multiply together, separately."], "powers": ["Multiplying powers of the same letter adds the powers."] };
-    return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-  },
+  explain: (s) => calc21(s,"Work out the corresponding coefficient or exponent"),
+  stepWhy: (s) => s.id==="x-exponent" || s.id.endsWith("-exponent") ? ["Multiply powers of the same base by adding their exponents."] : s.id==="collect" ? ["Add the coefficients of the two like terms."] : ["Distribute each term over the other bracket, then keep its matching power of x."],
   domain: [[0, 2], [1, 6], [-9, 9], [1, 6], [-9, 9]],
   keep: ([k, a, b, c, d]) =>
     k === 0 ? a === 1 && c === 1 && b !== 0 && d !== 0 && b < d && b + d !== 0 : k === 1 ? a * c >= 2 && a <= 4 && c <= 4 && b !== 0 && d !== 0 && Math.abs(b) <= 6 && Math.abs(d) <= 6 && gcd(a, b) === 1 && gcd(c, d) === 1 && a * d + b * c !== 0 : a >= 2 && c >= 2 && b >= 1 && b <= 3 && d >= 1 && d <= 3,
@@ -633,7 +657,7 @@ const auapis = F({
     // exposed@3: each difference is its own subtraction (a term take away the one before it, with its sign)
     const w = ops(AP);
     diffs.forEach((_, i) => w.sub(`diff${i + 1}`, T[i + 1], T[i]));
-    return { steps: [...w.steps, st("diffs", "subtract", INT, `Each term minus the one before: ${diffs.map(nf).join(", ")}`, diffs.map(nf).join(", ")), st("decide", "compare", AP, diffs.every((x) => x === diffs[0]) ? `All the differences are ${nf(diffs[0])}, so it is an AP with a = ${nf(T[0])} and d = ${nf(diffs[0])}` : "The differences are not all the same, so it is not an AP", right)], answer: right };
+    return { steps: [...w.steps, st("diffs", "collect differences", INT, `Each term minus the one before: ${diffs.map(nf).join(", ")}`, diffs.map(nf).join(", ")), st("decide", "compare", AP, diffs.every((x) => x === diffs[0]) ? `All the differences are ${nf(diffs[0])}, so it is an AP with a = ${nf(T[0])} and d = ${nf(diffs[0])}` : "The differences are not all the same, so it is not an AP", right)], answer: right };
   },
   // independent: read the chosen statement and test it term by term (a + (n − 1)d for every term)
   validate: (p, v) => {
@@ -688,22 +712,17 @@ const auapk = F({
     return k === 0 ? `Which term of the AP ${head}, … is ${nf(a + (n - 1) * d)}?` : k === 1 ? `The AP ${head}, …, ${nf(apkL(p))} ends at ${nf(apkL(p))}. Find its ${n}th term from the end.` : `How many terms does the AP ${head}, …, ${nf(apkL(p))} have?`;
   },
   solve: (p) => {
-    const [k, a, d, N, n] = p;
-    const l = apkL(p);
-    // arith-ops@1: the common difference from the first two terms, then each operation of the term rule as its own step
-    const o = ops(AP);
-    o.sub("difference", a + d, a);
-    if (k === 0) {
-      const steps = o.sub("gap", a + (n - 1) * d, a);
-      o.add("term-number", o.div("steps", steps, d), 1);
-      return { steps: [o.steps[0], st("set", "model", AP, `Put aₙ = a + (n − 1)d = ${nf(a + (n - 1) * d)}: (n − 1) × ${pn(d)} = ${nf((n - 1) * d)}`, (n - 1) * d), ...o.steps.slice(1), st("n", "divide", AP, `n − 1 = ${n - 1}, so n = ${n}`, n)], answer: n };
+    const [k,a,d,N,n]=p,l=apkL(p),o=ops(AP);
+    const diff=o.sub("difference",a+d,a);
+    if(k===1){
+      const back=o.sub("steps-back",n,1), shift=o.mul("back-by",back,diff);
+      const out=o.sub("term-back",l,shift);
+      return {steps:[o.steps[0],st("reverse","model",AP,"Start at the last term, then move back by one fewer step than the position requested.","Count backwards"),...o.steps.slice(1)],answer:out};
     }
-    if (k === 1) {
-      o.sub("term-back", l, o.mul("back-by", o.sub("steps-back", n, 1), d));
-      return { steps: [o.steps[0], st("reverse", "model", AP, `From the end the AP starts at ${nf(l)} and goes down by ${pn(d)} each step: the nth term from the end is l − (n − 1)d`, l), ...o.steps.slice(1), st("term", "substitute", AP, `${nf(l)} − ${n - 1} × ${pn(d)} = ${nf(l - (n - 1) * d)}`, l - (n - 1) * d)], answer: l - (n - 1) * d };
-    }
-    o.add("term-count", o.div("steps", o.sub("gap", l, a), d), 1);
-    return { steps: [o.steps[0], st("set", "model", AP, `Put l = a + (n − 1)d: ${nf(l)} = ${nf(a)} + (n − 1) × ${pn(d)}, so n − 1 = ${N - 1}`, N - 1), ...o.steps.slice(1), st("n", "add", AP, `n = ${N}`, N)], answer: N };
+    const end=k===0?a+(n-1)*d:l;
+    const gap=o.sub("gap",end,a), steps=o.div("steps",gap,diff);
+    const out=o.add(k===0?"term-number":"term-count",steps,1);
+    return {steps:[o.steps[0],st("set","model",AP,"The distance from the first to the target term is the common difference times the number of steps.","Find how many steps fit"),...o.steps.slice(1)],answer:out};
   },
   // independent: write the terms out one by one and count
   validate: (p, v) => {
@@ -938,16 +957,10 @@ const auapc = F({
     return `For which value of k are ${linK0(pp, q)}, ${linK0(r, s)} and ${linK0(t, apcU(p))} (in this order) consecutive terms of an AP?`;
   },
   solve: (p) => {
-    const [k, pp, r, t, q, s] = p;
-    const u = apcU(p);
+    const o = apcOps(p);
     return {
-      steps: [
-        st("condition", "model", AP, `Three numbers a, b, c are in AP when b − a = c − b, that is 2b = a + c: 2(${linK0(r, s)}) = (${linK0(pp, q)}) + (${linK0(t, u)})`, "2b = a + c"),
-        ...apcOps(p).steps,
-        st("collect", "simplify", LIN, `${2 * r}k ${signed0(2 * s)} = ${pp + t}k ${signed0(q + u)}, so ${nf(2 * r - pp - t)}k = ${nf(q + u - 2 * s)}`, q + u - 2 * s),
-        st("solve", "divide", LIN, `k = ${k}`, k),
-      ],
-      answer: k,
+      steps: [st("condition","model",AP,"For three consecutive terms, double the middle term and equate it to the sum of the ends.","Twice the middle term matches the sum of the ends"), ...o.steps],
+      answer:p[0],
     };
   },
   // independent: substitute and compare the two gaps
@@ -1082,7 +1095,7 @@ const auapln = F({
     if (k === 0) {
       o.sub("common-difference", a + d, a);
       o.sub("c-value", a, d);
-      return { steps: [o.steps[0], st("slope", "subtract", AP, `Each step of 1 in n raises aₙ by d = ${d}: that is the slope, m = ${d}`, d), o.steps[1], st("intercept", "substitute", AP, `At n = 1, y = ${a}: c = ${a} − ${d} = ${a - d}`, a - d)], answer: tup([d, a - d]) };
+      return { steps: [o.steps[0], st("slope", "read slope", AP, `Each step of 1 in n raises aₙ by d = ${d}: that is the slope, m = ${d}`, d), o.steps[1], st("intercept", "substitute", AP, `At n = 1, y = ${a}: c = ${a} − ${d} = ${a - d}`, a - d)], answer: tup([d, a - d]) };
     }
     o.add("first-term", d, a - d);
     return { steps: [st("d", "read", AP, `The slope is the common difference: d = ${d}`, d), o.steps[0], st("a", "substitute", AP, `The first term is the value at x = 1: ${d} + ${pn(a - d)} = ${a}`, a)], answer: tup([a, d]) };
@@ -1228,12 +1241,12 @@ const auqsplit = F({
     return {
       steps: [
         ...splitOps(p).steps.slice(0, 1),
-        st("product", "multiply", FAC, `a × c = ${A} × ${pn(C)} = ${nf(A * C)}: find two numbers with this product and sum ${nf(B)}: ${nf(a * d)} and ${nf(b * c)}`, `${nf(a * d)}, ${nf(b * c)}`),
+        st("product", "find factor pair", FAC, `Choose a pair whose product matches the first calculation and whose sum is ${nf(B)}: ${nf(a*d)} and ${nf(b*c)}.`, `${nf(a * d)}, ${nf(b * c)}`),
         ...splitOps(p).steps.slice(1),
         ...groupOps(p),
-        st("factor", "factorise", FAC, `Group and factorise: (${linT(a, b)})(${linT(c, d)}) = 0`, `(${linT(a, b)})(${linT(c, d)})`),
+        st("factor", "factorise", FAC, `Grouping gives the factors (${linT(a,b)}) and (${linT(c,d)}). Their product is zero.`, `(${linT(a, b)})(${linT(c, d)})`),
         ...rootOps(p),
-        st("roots", "solve", LIN, `Each bracket is 0: x = ${rat(-b, a)} or x = ${rat(-d, c)}`, `${rat(-b, a)}, ${rat(-d, c)}`),
+        st("roots", "solve", LIN, `Set each bracket to zero in turn. The roots are ${rat(-b,a)} and ${rat(-d,c)}.`, `${rat(-b, a)}, ${rat(-d, c)}`),
       ],
       answer: [-b / a, -d / c],
     };
@@ -1367,7 +1380,7 @@ const auqcs = F({
   // [b, c]
   prompt: ([b, c]) => `Write ${sum([[1, "x²"], [b, "x"], [c, ""]])} in the form (x + h)² + k by completing the square. Give (h, k); h and k may be negative or fractions.`,
   solve: ([b, c]) => ({
-    steps: [...cqsOps(b, c).o.steps.slice(0, 1), st("half", "divide", QUAD, `Half the coefficient of x: h = ${rat(b, 2)}`, rat(b, 2)), ...cqsOps(b, c).o.steps.slice(1), st("adjust", "subtract", QUAD, `(x + h)² adds h² = ${rat(b * b, 4)}, so k = ${nf(c)} − ${rat(b * b, 4)} = ${rat(4 * c - b * b, 4)}`, rat(4 * c - b * b, 4))],
+    steps: [...cqsOps(b, c).o.steps.slice(0, 1), st("half", "read half coefficient", QUAD, `Half the coefficient of x: h = ${rat(b, 2)}`, rat(b, 2)), ...cqsOps(b, c).o.steps.slice(1), st("adjust", "write completed-square constant", QUAD, `(x + h)² adds h² = ${rat(b * b, 4)}, so k = ${nf(c)} − ${rat(b * b, 4)} = ${rat(4 * c - b * b, 4)}`, rat(4 * c - b * b, 4))],
     answer: tup([rat(b, 2), rat(4 * c - b * b, 4)]),
   }),
   // independent: expand (x + h)² + k at three values of x and compare with x² + bx + c
@@ -1690,11 +1703,16 @@ const aucen = F({
       ? `Find the centroid of the triangle with vertices A${P2(A[0], A[1])}, B${P2(B[0], B[1])} and C${P2(C[0], C[1])}. Give it as (x, y).`
       : `The centroid of triangle ABC is G${P2(G[0], G[1])}. A is ${P2(A[0], A[1])} and B is ${P2(B[0], B[1])}. Find the vertex C. Give it as (x, y).`;
   },
-  solve: (p) => {
-    const { G, A, B, C } = cenPts(p);
-    return p[0] === 0
-      ? { steps: [st("add", "add", INT, `Add the coordinates: (${A[0] + B[0] + C[0]}, ${A[1] + B[1] + C[1]})`, P2(A[0] + B[0] + C[0], A[1] + B[1] + C[1])), st("divide", "divide", DIST, `Divide by 3: G = ${P2(G[0], G[1])}`, P2(G[0], G[1]))], answer: P2(G[0], G[1]) }
-      : { steps: [st("times3", "multiply", DIST, `x₁ + x₂ + x₃ = 3 × ${pn(G[0])} = ${3 * G[0]} and y₁ + y₂ + y₃ = ${3 * G[1]}`, P2(3 * G[0], 3 * G[1])), st("subtract", "subtract", INT, `C = ${P2(3 * G[0] - A[0] - B[0], 3 * G[1] - A[1] - B[1])}`, P2(C[0], C[1]))], answer: P2(C[0], C[1]) };
+  solve: (p)=>{
+    const {G,A,B,C}=cenPts(p),w=stepModel(DIST);
+    const corners=cue21(w,"number-of-corners","There are three corners in the triangle.",3);
+    const out=A.map((a,i)=>{
+      if(p[0]===0) return w.divide(`average-${i}`,w.add(`sum-${i}`,w.add(`first-two-${i}`,a,B[i]),C[i]),3);
+      return w.subtract(`missing-${i}`,w.subtract(`after-first-${i}`,w.multiply(`sum-${i}`,corners,G[i]),a),B[i]);
+    });
+    const ans=P2(out[0].value,out[1].value);
+    w.steps.push(st("result","assemble coordinates",DIST,`Write the requested point: ${ans}`,ans));
+    return {steps:w.steps,answer:ans};
   },
   // independent: the centroid is two-thirds of the way from a vertex to the midpoint of the opposite side (medians)
   validate: (p, v) => {
@@ -1720,10 +1738,8 @@ const aucen = F({
     const T = p[0] === 0 ? G : C;
     return [P2(T[0] + 1, T[1]), P2(T[1], T[0]), P2(-T[0], T[1]), P2(T[0], T[1] - 1), P2(T[0] - 1, T[1] + 1)];
   },
-  stepWhy: (s) => {
-    const w: Record<string, string[]> = { "add": ["The centroid is the average of the three corners, so we add the coordinates first."], "divide": ["Dividing by 3 gives the average."], "times3": ["The centroid is the average of the corners, so the corners' coordinates add to 3 times the centroid's."], "subtract": ["Taking away the two known corners leaves the third."] };
-    return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-  },
+  explain: (s) => calc21(s,"Use the centroid coordinate equation"),
+  stepWhy: (s) => s.id.startsWith("average") ? ["The centroid coordinate is the mean of that coordinate at the three vertices."] : s.id.startsWith("after-first") || s.id.startsWith("missing") ? ["Subtract the known coordinates from the total to recover the missing vertex."] : ["The three vertex coordinates add to three times the centroid coordinate."],
   domain: [[0, 1], [-4, 4], [-4, 4], [-6, 6], [-6, 6], [-6, 6], [-6, 6]],
   keep: (p) => {
     const { A, B, C } = cenPts(p);
@@ -1880,10 +1896,12 @@ const au3ce = F({
     const { A, B, C } = ce3Pts(p);
     return `Find the centroid of the triangle with vertices A${P3(A)}, B${P3(B)} and C${P3(C)}. Give it as (x, y, z).`;
   },
-  solve: (p) => {
-    const { G, A, B, C } = ce3Pts(p);
-    const S = [0, 1, 2].map((i) => A[i] + B[i] + C[i]);
-    return { steps: [st("add", "add", INT, `Add the coordinates: ${P3(S)}`, P3(S)), st("divide", "divide", SPC, `Divide each by 3: ${P3(G)}`, P3(G))], answer: P3(G) };
+  solve: (p)=>{
+    const {A,B,C}=ce3Pts(p),w=stepModel(SPC);
+    const G=A.map((a,i)=>w.divide(`average-${i}`,w.add(`sum-${i}`,w.add(`first-two-${i}`,a,B[i]),C[i]),3));
+    const ans=P3(G.map(nv21));
+    w.steps.push(st("result","assemble coordinates",SPC,`Write the three coordinate averages: ${ans}`,ans));
+    return {steps:w.steps,answer:ans};
   },
   // independent: two-thirds of the way from A to the midpoint of BC
   validate: (p, v) => {
@@ -1901,10 +1919,8 @@ const au3ce = F({
     const { G, A, B } = ce3Pts(p);
     return [P3([0, 1, 2].map((i) => (A[i] + B[i]) / 2)), P3([G[1], G[0], G[2]]), P3([G[0] + 1, G[1], G[2]]), P3([G[0], G[1], G[2] - 1])];
   },
-  stepWhy: (s) => {
-    const w: Record<string, string[]> = { "add": ["The centroid is the average of the three corners, so we add each coordinate."], "divide": ["Dividing by 3 gives the average."] };
-    return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-  },
+  explain: (s) => calc21(s,"Average this coordinate"),
+  stepWhy: (s) => ["Add corresponding corner coordinates, then divide the total by the number of corners."],
   domain: [[-3, 3], [-3, 3], [-3, 3], [-5, 5], [-5, 5], [-5, 5], [-5, 5], [-5, 5], [-5, 5]],
   keep: (p) => {
     const { A, B, C } = ce3Pts(p);
@@ -2122,7 +2138,15 @@ const auspd = F({
   mc: true,
   // [c, n, a]
   prompt: ([c, n, a]) => `Evaluate lim (t → ${a}) of ${c === 1 ? "" : c}(t${sup(n)} − ${a ** n})/(t − ${a}).`,
-  solve: ([c, n, a]) => ({ steps: [st("standard", "recall", LIM, `lim (tⁿ − aⁿ)/(t − a) = naⁿ⁻¹ = ${n} × ${a}${sup(n - 1)} = ${n * a ** (n - 1)}`, n * a ** (n - 1)), st("times", "multiply", LIM, `Multiply by ${c}: ${c * n * a ** (n - 1)}`, c * n * a ** (n - 1))], answer: c * n * a ** (n - 1) }),
+  solve: ([c,n,a])=>{
+    const w=stepModel(LIM);
+    w.steps.push(st("standard","recall power-rule limit",LIM,"The standard limit is n multiplied by a to the power n minus one.",n));
+    const exp=w.subtract("exponent",n,1);
+    let pow:Operand=exp.value===0?1:a;
+    for(let j=2;j<=exp.value;j++) pow=w.multiply(`power-${j}`,pow,a);
+    const term=w.multiply("power-rule-factor",n,pow), out=w.multiply("times",c,term);
+    return {steps:w.steps,answer:out.value};
+  },
   // independent: the average rate over shrinking intervals [a, a + h]
   validate: ([c, n, a], v) => typeof v === "number" && Math.abs((c * ((a + 1e-6) ** n - a ** n)) / 1e-6 - v) < 1e-3,
   bugs: ([c, n, a]) => [
@@ -2130,10 +2154,8 @@ const auspd = F({
     bug("no-n", "recall", LIM, `The factor n = ${n} was left out: lim (tⁿ − aⁿ)/(t − a) = naⁿ⁻¹.`, c * a ** (n - 1)),
     bug("c-dropped", "procedural", LIM, `The constant ${c} in front was dropped; a constant factor stays in the limit.`, c !== 1 ? n * a ** (n - 1) : null),
   ],
-  stepWhy: (s) => {
-    const w: Record<string, string[]> = { "standard": ["The expression matches the standard limit (tⁿ − aⁿ)/(t − a) → naⁿ⁻¹."], "times": ["The factor outside the standard limit stays as it is."] };
-    return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-  },
+  explain: (s) => calc21(s,"Calculate the power-rule factor"),
+  stepWhy: (s) => s.id==="times" ? ["The constant outside the limit multiplies the resulting value."] : ["The standard limit is the derivative of a power at the given point."],
   domain: [[1, 6], [2, 4], [1, 6]],
   keep: ([c, n, a]) => c * n * a ** (n - 1) <= 900,
   why: "c from 1 to 6, powers 2 to 4 and a from 1 to 6.",
@@ -2213,10 +2235,18 @@ const auliinf = F({
       : k === 1
         ? `Evaluate lim (x → ∞) of (${sum([[p, "x²"], [q, "x"], [r, ""]])})/(${sum([[s, "x²"], [t, ""]])}).`
         : `Evaluate lim (x → ∞) of (${sum([[p, "x"], [q, ""]])})/(${sum([[s, "x²"], [t, ""]])}).`,
-  solve: ([k, p, q, , s]) => {
-    if (k === 0) return { steps: [st("conjugate", "rationalise", "MATH.number.radicals", `Multiply top and bottom by √(${p}x + ${q * q}) + ${q}: the top becomes ${p}x`, `${p}/(√(${p}x + ${q * q}) + ${q})`), st("value", "substitute", LIM, `Cancel x and put x = 0: ${p}/(${q} + ${q}) = ${rat(p, 2 * q)}`, p / (2 * q))], answer: p / (2 * q) };
-    if (k === 1) return { steps: [st("divide", "divide", LIM, "Divide top and bottom by x²: every term with 1/x or 1/x² tends to 0", "÷ x²"), st("value", "evaluate", LIM, `What is left is ${p}/${s} = ${rat(p, s)}`, p / s)], answer: p / s };
-    return { steps: [st("divide", "divide", LIM, "Divide top and bottom by x², the highest power: the top tends to 0 and the bottom to a non-zero number", "÷ x²"), st("value", "evaluate", LIM, "The limit is 0", 0)], answer: 0 };
+  solve: ([k,p,q,,s])=>{
+    const w=stepModel(LIM);
+    if(k===0) {
+      w.steps.push(st("conjugate","rationalise",LIM,"Multiply numerator and denominator by the conjugate, cancel the common x, and let x tend to zero.",q));
+      const den=w.add("denominator",q,q);
+      const v=w.divide("value",p,den);
+      return {steps:w.steps,answer:p/den.value};
+    }
+    w.steps.push(st("normalise","scale by highest power",LIM,"Divide the algebraic numerator and denominator by the highest power. The lower-order terms tend to zero.",0));
+    if(k===2) { w.steps.push(st("value","read limit",LIM,"The numerator tends to zero and the denominator stays nonzero, so the limit is 0.",0)); return {steps:w.steps,answer:0}; }
+    w.divide("value",p,s);
+    return {steps:w.steps,answer:p/s};
   },
   // independent: evaluate very close to 0, or at a very large x
   validate: (p, v) => {
@@ -2232,10 +2262,8 @@ const auliinf = F({
         ? [bug("constants", "conceptual", LIM, "The constant terms were divided; as x → ∞ the highest powers matter, and the constants become negligible.", r !== 0 ? r / t : null)]
         : [bug("leading-ratio", "conceptual", LIM, `The leading coefficients ${p} and ${s} were divided; the bottom has the higher power, so it grows much faster and the fraction tends to 0.`, p / s)],
   distractors: ([k, p, q, r, s, t]) => (k === 0 ? [p / (4 * q), (2 * p) / q] : k === 1 ? [q / s, (p + q) / s] : [q / t, 1]),
-  stepWhy: (s) => {
-    const w: Record<string, string[]> = { "conjugate": ["Multiplying by the conjugate removes the square root from the top, using (a − b)(a + b) = a² − b²."], "value|substitute": ["Once the troublesome factor is cancelled, the point can be put in."], "divide": ["Dividing by the highest power of x shows which terms vanish as x grows very large."], "value|evaluate": ["Terms with 1/x shrink to 0, so only the leading numbers remain."] };
-    return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-  },
+  explain: (s) => calc21(s,"Evaluate the remaining constants"),
+  stepWhy: (s) => s.id==="conjugate" ? ["The conjugate removes the square-root subtraction from the numerator."] : ["After cancellation or scaling, use the remaining terms to evaluate the limit."],
   domain: [[0, 2], [1, 9], [-7, 7], [-6, 6], [1, 9], [1, 6]],
   keep: ([k, p, q, r, s, t]) => (k === 0 ? q >= 1 && q <= 6 && r === 0 && s === 1 && t === 1 : k === 1 ? p !== s && q !== 0 && r !== 0 && (p + s + t) % 2 === 0 : r === 0 && q !== 0 && (p + q + s + t) % 4 === 0),
   why: "√(px + q²) − q over x at 0, and quotients of polynomials of degree up to 2 at infinity.",
@@ -2266,9 +2294,13 @@ const audsum = F({
   type: "exact",
   mc: true,
   prompt: (p) => `Differentiate f(x) = ${dsStr(p)} with respect to x.`,
-  solve: ([a, n, b, c]) => {
-    const ans = sum([[n * a, xpw(n - 1)], [2 * b, "x"], [c, ""]]);
-    return { steps: [st("terms", "differentiate", DR, `Differentiate term by term: d/dx(${a === 1 ? "" : a}${xpw(n)}) = ${n * a}${xpw(n - 1)}, d/dx(${b}x²) = ${2 * b}x, d/dx(${c}x) = ${c}, and a constant gives 0`, ans), st("sum", "add", DR, `f′(x) = ${ans}`, ans)], answer: ans };
+  solve: ([a,n,b,c])=>{
+    const w=stepModel(DR);
+    w.steps.push(st("rule","read power rule",DR,"Bring the exponent down as a multiplier and decrease the exponent by one.",n));
+    const first=w.multiply("first-coefficient",n,a), exponent=w.subtract("exponent",n,1), second=w.multiply("second-coefficient",2,b);
+    const ans=sum([[first.value,xpw(exponent.value)],[second.value,"x"],[c,""]]);
+    w.steps.push(st("result","assemble derivative",DR,`The derivative is ${ans}. The linear term differentiates to its coefficient, and the constant to zero.`,ans));
+    return {steps:w.steps,answer:ans};
   },
   // independent: central differences of f at several points
   validate: (p, v) => agrees(v, (x) => d1(dsF(p), x, 1e-4), XS, 1e-6),
@@ -2277,10 +2309,8 @@ const audsum = F({
     bug("power-not-lowered", "recall", DR, "Each term was multiplied by its power but the power was not lowered by 1: d/dx xⁿ = nxⁿ⁻¹.", sum([[n * a, xpw(n)], [2 * b, "x²"], [c, "x"]])),
     bug("power-not-multiplied", "recall", DR, "The powers were lowered but the coefficients were not multiplied by the old power.", sum([[a, xpw(n - 1)], [b, "x"], [c, ""]])),
   ],
-  stepWhy: (s) => {
-    const w: Record<string, string[]> = { "terms": ["The derivative of a sum is the sum of the derivatives, and d/dx(xⁿ) = nxⁿ⁻¹."], "sum": ["Adding the parts gives the derivative."] };
-    return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-  },
+  explain: (s) => calc21(s,"Apply the power rule to this term"),
+  stepWhy: (s) => s.id==="exponent" ? ["The power rule lowers the exponent by one."] : ["Differentiate each term separately with the power rule, then collect the resulting terms."],
   domain: [[1, 5], [3, 6], [-6, 6], [-9, 9], [1, 99]],
   keep: ([, , b, c, d]) => b !== 0 && c !== 0 && d % 3 === 0,
   why: "A polynomial axⁿ + bx² + cx + d with n from 3 to 6 and every term present.",
@@ -2588,16 +2618,19 @@ const audt3 = F({
   mc: true,
   prompt: ([k, ...e]) =>
     k === 0 ? `Evaluate the determinant of A = ${mat(rows3(e))}.` : `A = ${mat([e.slice(0, 2), e.slice(2, 4)])} and B = ${mat([e.slice(4, 6), e.slice(6, 8)])}. Find |AB|.`,
-  solve: ([k, ...e]) => {
-    if (k === 0) {
-      const m = rows3(e);
-      const v = cof3(m);
-      return { steps: [st("expand", "expand", DET, `Expand along the first row: ${pn(m[0][0])} × (${det2(m[1][1], m[1][2], m[2][1], m[2][2])}) − ${pn(m[0][1])} × (${det2(m[1][0], m[1][2], m[2][0], m[2][2])}) + ${pn(m[0][2])} × (${det2(m[1][0], m[1][1], m[2][0], m[2][1])})`, v), st("value", "add", INT, `|A| = ${v}`, v)], answer: v };
+  solve: ([k,...e])=>{
+    const w=stepModel(DET);
+    w.steps.push(st("method","choose determinant rule",DET,k===0?"Expand using the first row and the alternating cofactor signs.":"Calculate each determinant separately, then multiply them.","Choose the method"));
+    if(k===0) {
+      const M=rows3(e);
+      const cof=M[0].map((_,j)=>cofactor21(w,M,0,j));
+      const d=det21(w,M,cof);
+      return {steps:w.steps,answer:d.value};
     }
-    const [a, b, c, d, p, q, r, s] = e;
-    const dA = det2(a, b, c, d);
-    const dB = det2(p, q, r, s);
-    return { steps: [st("each", "evaluate", DET, `|A| = ${dA} and |B| = ${dB}`, `${dA}, ${dB}`), st("product", "multiply", DET, `|AB| = |A| × |B| = ${dA * dB}`, dA * dB)], answer: dA * dB };
+    const [a,b,c,d,p,q,r,s]=e;
+    const A=minor21(w,"first-det",a,b,c,d), B=minor21(w,"second-det",p,q,r,s);
+    const v=w.multiply("product",A,B);
+    return {steps:w.steps,answer:v.value};
   },
   // independent: Leibniz's sum over permutations; for |AB|, multiply the matrices first and then take the determinant
   validate: ([k, ...e], v) => {
@@ -2621,10 +2654,8 @@ const audt3 = F({
       bug("entrywise", "conceptual", "MATH.algebra.matrices", "The matrices were multiplied entry by entry; matrix multiplication combines rows with columns (or use |AB| = |A||B|).", det2(a * p, b * q, c * r, d * s)),
     ];
   },
-  stepWhy: (s) => {
-    const w: Record<string, string[]> = { "expand": ["A 3 × 3 determinant is found by expanding along a row: each entry times its cofactor, with signs + − +."], "value": ["Adding the three parts gives the determinant."], "each": ["We find each determinant on its own first."], "product": ["The determinant of a product is the product of the determinants."] };
-    return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-  },
+  explain: (s) => calc21(s,"Work out a minor, cofactor or determinant term"),
+  stepWhy: (s) => s.id==="product" ? ["The determinant of a product equals the product of the determinants."] : s.id.includes("-row-") || s.id==="determinant" ? ["Multiply each first-row entry by its signed cofactor and add the terms."] : ["Find the two diagonal products of the minor and take their difference with its cofactor sign."],
   domain: [[0, 1], [-3, 4], [-3, 4], [-3, 4], [-3, 4], [-3, 4], [-3, 4], [-3, 4], [-3, 4], [-3, 4]],
   keep: ([k, ...e]) => (k === 0 ? e.filter((x) => x === 0).length <= 2 && cof3(rows3(e)) !== 0 : e[8] === 0 && det2(e[0], e[1], e[2], e[3]) !== 0 && det2(e[4], e[5], e[6], e[7]) !== 0 && e.slice(0, 8).filter((x) => x === 0).length <= 1),
   why: "3 × 3 matrices with entries from −3 to 4 (at most two zeros), or two 2 × 2 matrices for |AB|.",
@@ -2823,11 +2854,16 @@ const auinv = F({
   type: "matrix",
   mc: true,
   prompt: (e) => `A = ${mat(rows3(e))}. Find A⁻¹, written as [[a, b, c], [d, e, f], [g, h, i]] (fractions are fine as entries).`,
-  solve: (e) => {
-    const m = rows3(e);
-    const D = cof3(m);
-    const adj = adj3(m);
-    return { steps: [st("det", "evaluate", DET, `|A| = ${D} (not 0, so A has an inverse)`, D), st("adj", "cofactors", "MATH.matrices.adjoint-inverse", `adj A (the transpose of the cofactor matrix) = ${mat(adj)}`, mat(adj)), st("inverse", "divide", DET, `A⁻¹ = adj A ÷ |A| = ${matR(adj, D)}`, matR(adj, D))], answer: matR(adj, D) };
+  solve: (e)=>{
+    const w=stepModel(DET),M=rows3(e);
+    const cof=[0,1,2].map(i=>[0,1,2].map(j=>cofactor21(w,M,i,j)));
+    const d=det21(w,M,cof[0]);
+    const adj=[0,1,2].map(i=>[0,1,2].map(j=>cof[j][i]));
+    w.steps.push(st("adj","transpose cofactors",DET,"Transpose the cofactor matrix to obtain the adjugate.",mat(adj.map(r=>r.map(nv21)))));
+    adj.forEach((r,i)=>r.forEach((x,j)=>w.divide(`inverse-${i}-${j}`,x,d)));
+    const ans=matR(adj.map(r=>r.map(nv21)),d.value);
+    w.steps.push(st("result","assemble inverse",DET,`Write the scaled adjugate as ${ans}.`,ans));
+    return {steps:w.steps,answer:ans};
   },
   // independent: multiply A by the answer and check that the product is the identity
   validate: (e, v) => {
@@ -2852,10 +2888,8 @@ const auinv = F({
     const D = cof3(m);
     return [matR(adj3(m), -D), mat(m.map((r) => r.map((x) => -x)))];
   },
-  stepWhy: (s) => {
-    const w: Record<string, string[]> = { "det": ["The inverse divides by the determinant, so it must not be 0."], "adj": ["The adjoint is the transpose of the matrix of cofactors; it is the main part of the inverse."], "inverse": ["A⁻¹ = adj A ÷ |A|, because A × adj A = |A| × I."] };
-    return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-  },
+  explain: (s) => calc21(s,"Calculate the corresponding matrix entry"),
+  stepWhy: (s) => s.id.startsWith("inverse") ? ["Divide the adjugate entry by the nonzero determinant."] : s.id==="adj" || s.id==="result" ? ["Transpose the cofactor matrix, then scale by the reciprocal of the determinant."] : ["Use signed two by two minors and expand along the first row for the determinant."],
   domain: [[-2, 3], [-2, 3], [-2, 3], [-2, 3], [-2, 3], [-2, 3], [-2, 3], [-2, 3], [-2, 3]],
   keep: (e) => {
     const m = rows3(e);
@@ -3348,7 +3382,7 @@ const aupfr = F({
     const [k, a, b, A, B] = P;
     const ans = pfAns(P);
     if (k === 0) return { steps: [st("split", "partial fractions", "MATH.algebra.partial-fractions", `Write the integrand as A/(x − a) + B/(x − a)²: ${A}/${br(xm(a))} + ${pn(B)}/${br(xm(a))}²`, `${A}, ${B}`), st("integrate", "integrate", IM, `∫ dx/(x − a)² = −1/(x − a): ${ans}`, ans)], answer: ans };
-    return { steps: [st("divide", "divide", "MATH.algebra.polynomials", "The top and bottom have the same degree: divide first, giving 1 + (a proper fraction)", "1 + …"), st("split", "partial fractions", "MATH.algebra.partial-fractions", `The proper part is ${A}/${br(xm(a))} + ${pn(B)}/${br(xm(b))}`, `${A}, ${B}`), st("integrate", "integrate", IM, ans, ans)], answer: ans };
+    return { steps: [st("divide", "polynomial division", "MATH.algebra.polynomials", "The top and bottom have the same degree: divide first, giving 1 + (a proper fraction)", "1 + …"), st("split", "partial fractions", "MATH.algebra.partial-fractions", `The proper part is ${A}/${br(xm(a))} + ${pn(B)}/${br(xm(b))}`, `${A}, ${B}`), st("integrate", "integrate", IM, ans, ans)], answer: ans };
   },
   // independent: central differences of the answer give back the integrand
   validate: (P, v) => derivAgrees(v, pfG(P), [-2.63, -1.37, -0.41, 0.43, 1.58, 2.27, 3.62].filter((x) => Math.abs(x - P[1]) > 0.2 && Math.abs(x - P[2]) > 0.2)),
