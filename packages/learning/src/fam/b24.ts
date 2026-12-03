@@ -9,7 +9,15 @@
  *           translations are aerefl and aetrans)
  *   aetfig  a figure and its image: which transformation, and which symmetry the pattern has   tn-g07-t3-c04-o01
  */
-import type { Bug, Def, Value, Visual } from "../family-kit";
+import type { Bug, Def, Step, Value, Visual } from "../family-kit";
+import { stepModel, type Operand } from "../step-model";
+const numberStep = (v:Operand):number => typeof v==="number" ? v : v.value;
+const showWorking = (s:Step):string => {
+  const op=({add:"+",subtract:"−",multiply:"×",divide:"÷",quotient:"÷",remainder:"÷"} as Record<string,string>)[s.op];
+  if(s.op==="quotient" || s.op==="remainder") return `For ${s.inputs[0]} divided by ${s.inputs[1]}, the ${s.op==="quotient"?"whole-number quotient":"remainder"} is ${s.value}.`;
+  return op ? `Work out ${s.inputs.join(" "+op+" ")} = ${s.value}.` : `The working gives ${s.value}.`;
+};
+
 
 const IIN = "MATH.number.indian-international-numeration";
 const P10 = "MATH.number.multiply-divide-powers-of-ten";
@@ -311,17 +319,15 @@ export const B24: Def[] = [
       const s = SIZE[kind];
       return `About how many ${s.to} are ${sizeName([m, e])} (${inr(sizeN([m, e]))}) ${s.from}? Give the answer to the nearest whole number of ${s.to}${kind >= 3 ? " (take a year as 365 days)" : ""}.`;
     },
-    solve: ([m, e, kind]) => {
-      const s = SIZE[kind];
-      const n = sizeN([m, e]);
-      return {
-        steps: [
-          { id: "per", op: "multiply", competency: P10, inputs: s.chain, value: s.per },
-          { id: "share", op: "divide", competency: P10, inputs: [n, s.per], value: n / s.per },
-          { id: "round", op: "round", competency: ROUND, inputs: [n / s.per], value: nearest(n, s.per) },
-        ],
-        answer: nearest(n, s.per),
-      };
+    solve: ([m,e,kind])=>{
+      const w=stepModel(P10),s=SIZE[kind],n=sizeN([m,e]);
+      const factors=s.chain.map((value,i)=>{const id=`conversion-factor-${i}`;w.named(id,"read conversion factor",[],value);return {id,value};});
+      let per:Operand=factors[0];
+      for(let i=1;i<factors.length;i++)per=w.multiply(i===factors.length-1?"per":`per-${i}`,per,factors[i]);
+      const exact=w.divide("share",n,per);
+      const rounded=nearest(n,numberStep(per));
+      w.named("round","round",[exact],rounded,{competency:ROUND});
+      return {steps:w.steps,answer:rounded};
     },
     // independent: the nearest whole number v puts v × (units in one) within half a unit of the quantity
     validate: ([m, e, kind], v) => typeof v === "number" && Number.isInteger(v) && Math.abs(2 * (v * SIZE[kind].per - sizeN([m, e]))) < SIZE[kind].per,
@@ -343,16 +349,8 @@ export const B24: Def[] = [
       return [a * 10, Math.max(1, Math.round(a / 10)), a + 1, a * 60];
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "per": ["To compare with the big number, we first find how many units there are in one bigger unit."], "share": ["Dividing the big number by that amount changes it into the bigger unit, which is easier to picture."], "round": ["A rounded answer is easier to picture and is close enough for judging size."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: (s) =>
-      s.id === "per"
-        ? `${(s.inputs as number[]).join(" × ")} = ${s.value}`
-        : s.id === "share"
-          ? `${inr(s.inputs[0] as number)} ÷ ${inr(s.inputs[1] as number)} = ${Number(s.value).toFixed(2)}`
-          : `${Number(s.inputs[0]).toFixed(2)} is nearest to ${s.value}`,
+    stepWhy: (s) => ["Multiply the conversion factors, divide the quantity by the total units in one larger unit, then round to the nearest whole unit."],
+    explain: showWorking,
     domain: [[1, 9], [5, 7], [0, 4]],
     difficulty: ([, e, kind]) => (kind === 0 || kind === 2 ? 1 : e === 7 ? 3 : 2),
     // level@1: lakhs of a unit are Grade 5 work; ten lakh and crores (the CBSE Grade 7 chapter) are Grade 7

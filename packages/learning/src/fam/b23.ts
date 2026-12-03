@@ -9,6 +9,14 @@
  */
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { near } from "../family-kit";
+import { stepModel, type Operand } from "../step-model";
+const numberStep = (v:Operand):number => typeof v==="number" ? v : v.value;
+const showWorking = (s:Step):string => {
+  const op=({add:"+",subtract:"−",multiply:"×",divide:"÷",quotient:"÷",remainder:"÷"} as Record<string,string>)[s.op];
+  if(s.op==="quotient" || s.op==="remainder") return `For ${s.inputs[0]} divided by ${s.inputs[1]}, the ${s.op==="quotient"?"whole-number quotient":"remainder"} is ${s.value}.`;
+  return op ? `Work out ${s.inputs.join(" "+op+" ")} = ${s.value}.` : `The working gives ${s.value}.`;
+};
+
 
 const CONC = "MATH.geometry.triangle-concurrency";
 const CONS = "MATH.geometry.basic-constructions";
@@ -444,10 +452,12 @@ export const B23: Def[] = [
     parse: none,
     reject: gate(D_CEN, K_CEN, "A median or one of its parts, in whole centimetres up to 60 cm."),
     prompt: ([f, x]) => `In △ABC, AD is a median (D is the midpoint of BC) and G is the centroid. If ${CEN_GIVEN[f]} = ${x} cm, find ${CEN_FIND[f]}, in cm.`,
-    solve: ([f, x]) => {
-      const part = f <= 1 ? x / 3 : f === 2 || f === 4 ? x / 2 : x;
-      const steps = [st("part", "divide", CONC, [`${CEN_GIVEN[f]} = ${x}`, f <= 1 ? 3 : f === 2 || f === 4 ? 2 : 1], part), st("scale", "multiply", CONC, [part, [2, 1, 3, 2, 1, 3][f]], cenAns([f, x]))];
-      return { steps, answer: cenAns([f, x]) };
+    solve: ([f,x])=>{
+      const w=stepModel(CONC);
+      const base=f<=1?3:f===2||f===4?2:1;
+      const part=w.divide("part",x,base);
+      w.multiply("scale",part,[2,1,3,2,1,3][f]);
+      return {steps:w.steps,answer:cenAns([f,x])};
     },
     // independent: a triangle in coordinates, G as the average of the corners, lengths measured along AD
     validate: ([f, x], v) => {
@@ -471,11 +481,8 @@ export const B23: Def[] = [
     },
     distractors: ([f, x]) => [x, cenAns([f, x]) + 1, 2 * cenAns([f, x])].filter((v) => v !== cenAns([f, x])),
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "part": ["The centroid cuts each median in the ratio 2 : 1, so the median is made of 3 equal parts."], "scale": ["The longer piece, from the corner to the centroid, is 2 of those parts."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: (s) => (s.id === "part" ? `One part: ${s.inputs[0]} cm makes ${s.inputs[1]} part${s.inputs[1] === 1 ? "" : "s"}, so one part is ${Number(s.value)} cm` : `${s.inputs[1]} part${s.inputs[1] === 1 ? "" : "s"} of ${Number(s.inputs[0])} cm: ${Number(s.value)} cm`),
+    stepWhy: (s) => ["The centroid divides each median in a two-to-one ratio. Divide by the given number of parts, then multiply by the requested number of parts."],
+    explain: showWorking,
     domain: D_CEN,
     keep: K_CEN,
     difficulty: ([f, x]) => (f <= 1 || f === 3 ? (x <= 30 ? 1 : 2) : (Number.isInteger(cenAns([f, x])) ? 2 : 3)),

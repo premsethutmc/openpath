@@ -5,6 +5,10 @@
   {
    "date": "2026-12-02",
    "status": "waiting for approval",
+   "pr": 443,
+   "title": "Checked working for six number and geometry question types",
+   "what": "Break it down now checks the ratios for direct variation, the digits and carries in lattice multiplication, fraction reduction, zero powers, centroid lengths, and unit conversions. Questions, choices and answers are unchanged.",
+   "links": []
    "pr": 442,
    "title": "Checked working for sixteen algebra, matrix and calculus question types",
    "what": "Break it down now shows the component arithmetic for centroids, matrix cofactors and inverses, expanding brackets, and evaluating limits. Questions, choices and answers are unchanged.",

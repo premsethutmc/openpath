@@ -19,6 +19,14 @@ import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { b1Object } from "../typed-contract.ts";
 import { arithmeticTag, IA, IM } from "../step-check";
 import { EXP, MT, factSlip, fmt, gcd, near, neg, show, sup } from "../family-kit";
+import { stepModel, type Operand } from "../step-model";
+const numberStep = (v:Operand):number => typeof v==="number" ? v : v.value;
+const showWorking = (s:Step):string => {
+  const op=({add:"+",subtract:"−",multiply:"×",divide:"÷",quotient:"÷",remainder:"÷"} as Record<string,string>)[s.op];
+  if(s.op==="quotient" || s.op==="remainder") return `For ${s.inputs[0]} divided by ${s.inputs[1]}, the ${s.op==="quotient"?"whole-number quotient":"remainder"} is ${s.value}.`;
+  return op ? `Work out ${s.inputs.join(" "+op+" ")} = ${s.value}.` : `The working gives ${s.value}.`;
+};
+
 
 const DR = "MATH.number.division-remainders";
 const SHARE = "MATH.number.sharing";
@@ -516,10 +524,36 @@ const P1: Def[] = [
         ? `The grid in the picture is the lattice for ${a} × ${b}: ${a} along the top, ${b} down the right side, and each box holds the product of its digits written tens/ones. (The diagonals are not drawn: each runs from the top right to the bottom left, through the ones half of one box and the tens half of the next box below or to the left.) Add along the diagonals from the bottom right, carrying when a diagonal adds up to 10 or more. What is ${a} × ${b}?`
         : `The grid in the picture is the lattice for ${a} × ${b}: ${a} along the top, ${b} down the right side, and each box holds the product of its digits written tens/ones. (The diagonals are not drawn: each runs from the top right to the bottom left, through the ones half of one box and the tens half of the next box below or to the left.) What is the total of the second diagonal from the bottom right (the tens place), before any carrying?`,
     figure: ([a, b]) => latticeFigure(a, b),
-    solve: ([a, b, k]) => {
-      const dg = latticeDiagonals(a, b);
-      if (k === 1) return { steps: [st("diag", "add", MM, [1], dg[1])], answer: dg[1] };
-      return { steps: [...dg.map((x, i) => st(`d${i}`, "add", MM, [i], x)), st("carry", "evaluate", MM, dg, a * b)], answer: a * b };
+    solve: ([a,b,k])=>{
+      const w=stepModel(MM),A=digits(a).reverse(),B=digits(b).reverse(), cells:Operand[][]=[[],[],[],[]];
+      const digitsA=A.map((x,i)=>{const id=`first-digit-${i}`;w.named(id,"read",[],x);return {id,value:x};});
+      const digitsB=B.map((x,i)=>{const id=`second-digit-${i}`;w.named(id,"read",[],x);return {id,value:x};});
+      A.forEach((_,i)=>B.forEach((_,j)=>{
+        if(k===1 && i+j>1) return;
+        const v=w.multiply(`cell-${i}-${j}`,digitsA[i],digitsB[j]);
+        const halves=String(v.value).padStart(2,"0");
+        if(k===0 || i+j===1) {
+          const id=`ones-${i}-${j}`, value=Number(halves[1]);
+          w.named(id,"read ones digit",[v],value);cells[i+j].push({id,value});
+        }
+        if(k===0 || i+j===0) {
+          const id=`tens-${i}-${j}`,value=Number(halves[0]);
+          w.named(id,"read tens digit",[v],value);cells[i+j+1].push({id,value});
+        }
+      }));
+      const sum=(i:number)=>cells[i].reduce<Operand>((t,x,j)=>j===0?x:w.add(`d${i}-${j}`,t,x),0);
+      if(k===1) { const out=sum(1);return {steps:w.steps,answer:numberStep(out)}; }
+      const totals=cells.map((_,i)=>sum(i));
+      let carry:Operand=0, out=0;
+      totals.forEach((t,i)=>{
+        const n=numberStep(carry)===0?t:w.add(`incoming-${i}`,t,carry);
+        const mustCarry=numberStep(n)>=10;
+        const digit=mustCarry?w.remainder(`keep-${i}`,n,10):n;
+        carry=mustCarry?w.quotient(`carry-${i}`,n,10):0;
+        out+=numberStep(digit)*10**i;
+      });
+      w.named("result","read place value",[out],out);
+      return {steps:w.steps,answer:out};
     },
     // independent: k 0 by repeated addition; k 1 by reading the boxes of the picture by their row and column
     validate: ([a, b, k], v) => {
@@ -558,11 +592,8 @@ const P1: Def[] = [
       ]);
     },
     variants: () => [],
-    stepWhy: (s) =>
-      s.id === "carry"
-        ? ["Each diagonal is one place value: ones, tens, hundreds and so on. When a diagonal total is 10 or more, carry the tens digit into the next diagonal on the left."]
-        : ["Each box holds a product split into tens and ones. Numbers on the same diagonal have the same place value, so they can be added."],
-    explain: (s) => (s.id === "carry" ? `Diagonal totals ${[...(s.inputs as number[])].reverse().join(", ")} (from the left), carried into place: ${s.value}` : `Diagonal ${Number(s.inputs[0]) + 1} from the right adds up to ${s.value}`),
+    stepWhy: (s) => ["Split each box into tens and ones. Add digits on the same diagonal and carry whole tens to the next diagonal."],
+    explain: (s)=>s.id==="result" ? `Read the retained digits by place value to get ${s.value}.` : s.id.startsWith("ones-") || s.id.startsWith("tens-") ? `Read the ${s.id.startsWith("ones-")?"ones":"tens"} half of the cell: ${s.value}.` : showWorking(s),
     // level@1: lattice multiplication is a Grade 4 method (not taught in CBSE or TN Grade 7): review only
     grade: () => 4,
     domain: D_LAT,
@@ -994,7 +1025,14 @@ const P2: Def[] = [
     parse: none,
     reject: gate(D_LOW, K_LOW, "Fractions (a × k)/(b × k) with a/b in lowest terms, b up to 12 and k from 2 to 9."),
     prompt: ([a, b, k]) => `Write ${a * k}/${b * k} in its lowest terms.`,
-    solve: ([a, b, k]) => ({ steps: [st("hcf", "evaluate", "MATH.number.factors-multiples", [a * k, b * k], k), st("divide", "divide", EQF, [a * k, b * k, k], `${a}/${b}`)], answer: `${a}/${b}` }),
+    solve: ([a,b,k])=>{
+      const w=stepModel(EQF),x=a*k,y=b*k;
+      w.named("hcf","find common factor",[x,y],k,{competency:"MATH.number.factors-multiples"});
+      const top=w.divide("top",x,{id:"hcf",value:k}), bottom=w.divide("bottom",y,{id:"hcf",value:k});
+      const ans=`${top.value}/${bottom.value}`;
+      w.named("result","assemble reduced fraction",[top,bottom],ans);
+      return {steps:w.steps,answer:ans};
+    },
     // independent: no common factor is left (trying every divisor) and the cross-products are equal
     validate: ([a, b, k], v) => {
       const m = readMixed(v);
@@ -1011,12 +1049,8 @@ const P2: Def[] = [
     },
     distractors: ([a, b, k]) => [`${a}/${b * k}`, `${a + 1}/${b + 1}`],
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "hcf": ["A fraction is in lowest terms when the top and bottom have no common factor except 1. Dividing both by their highest common factor gets there in one go."],
-        "divide": ["Dividing the top and the bottom by the same number gives an equal fraction with smaller numbers."],
-      }),
-    explain: (s) => (s.id === "hcf" ? `The highest common factor of ${s.inputs[0]} and ${s.inputs[1]} is ${s.value}` : `Divide the top and the bottom by ${s.inputs[2]}: ${s.value}`),
+    stepWhy: (s) => ["Find the greatest common factor, then divide both parts of the fraction by it so its value is unchanged."],
+    explain: (s)=>s.id==="hcf" ? `The greatest common factor is ${s.value}.` : s.id==="result" ? `Write the simplified fraction: ${s.value}.` : showWorking(s),
     domain: D_LOW,
     keep: K_LOW,
     difficulty: ([, b, k]) => (k <= 3 && b <= 6 ? 1 : [4, 6, 8, 9].includes(k) ? 3 : 2),
@@ -1491,9 +1525,20 @@ const P2: Def[] = [
     parse: none,
     reject: gate(D_ZERO, K_ZERO, "Expressions with a zero power, bases 2 to 12."),
     prompt: (p) => `Find the value of ${zeroExpr(p)}.`,
-    solve: (p) => {
-      const [a, m, , f] = p;
-      return { steps: [...(f === 0 ? [st("subtract-powers", "subtract", EXP, [a, m, m], `${a}⁰`)] : []), st("zero", "evaluate", EXP, [f === 4 ? `(${p[2]} × ${a})` : String(a), 0], 1), st("value", "evaluate", EXP, [zeroExpr(p)], zeroVal(p))], answer: zeroVal(p) };
+    solve: (p)=>{
+      const [a,m,k,f]=p,w=stepModel(EXP);
+      if(f===0) w.subtract("subtract-powers",m,m);
+      const base=f===4?w.multiply("base-product",k,a):a;
+      w.named("zero","recall zero power",[base],1);
+      let ans=1;
+      if(f===1) ans=w.multiply("scale",k,1).value;
+      if(f===2){ w.named("other-zero","recall zero power",[k],1); ans=w.add("sum",1,1).value; }
+      if(f===3){
+        let v:Operand=a;
+        for(let i=2;i<=m;i++)v=w.multiply(`power-${i}`,v,a);
+        ans=numberStep(v);w.named("value","multiply by one",[v],ans);
+      }
+      return {steps:w.steps,answer:ans};
     },
     // independent: evaluate the expression numerically
     validate: ([a, m, k, f], v) => v === (f === 0 ? a ** m / a ** m : f === 1 ? k * a ** 0 : f === 2 ? a ** 0 + k ** 0 : f === 3 ? a ** m * a ** 0 : (k * a) ** 0),
@@ -1503,13 +1548,8 @@ const P2: Def[] = [
         { id: "zero-power-base", kind: "conceptual", competency: EXP, says: "A zero power was taken as the number itself; a⁰ = 1, because a⁰ = aᵐ ÷ aᵐ.", predict: f === 0 ? a : f === 1 ? k * a : f === 2 ? a + k : f === 3 ? a ** (m + 1) : k * a },
       ]),
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "subtract-powers": ["When dividing powers of the same base, the powers are subtracted, because the factors on top and bottom cancel."],
-        "zero": ["Any non-zero number divided by itself is 1, so a power of 0 must mean 1."],
-        "value": ["So the whole expression is 1."],
-      }),
-    explain: (s) => (s.id === "subtract-powers" ? `Same base, so subtract the powers: ${s.inputs[1]} − ${s.inputs[2]} = 0` : s.id === "zero" ? `${s.inputs[0]}⁰ = 1` : `So ${s.inputs[0]} = ${s.value}`),
+    stepWhy: (s) => ["A nonzero base raised to zero equals one. Apply the remaining addition, multiplication or power after replacing the zero powers."],
+    explain: showWorking,
     domain: D_ZERO,
     keep: K_ZERO,
     difficulty: ([, , , f]) => (f === 1 || f === 4 ? 1 : f === 2 ? 2 : 3),
@@ -2283,11 +2323,18 @@ const P3: Def[] = [
     choices: (p) => dirvPerm(p).map((i) => DIRV_CHOICES[i]),
     figure: (p) => ({ type: "table", head: ["x", ...dirvXs(p).map(String)], rows: [["y", ...dirvYs(p).map(String)]] }),
     prompt: () => `The table in the picture shows four pairs of values of two quantities x and y. Do x and y vary directly?`,
-    solve: (p) => {
-      const ys = dirvYs(p);
-      const xs = dirvXs(p);
-      const direct = p[3] === 0;
-      return { steps: [st("ratios", "divide", PROP, ys.map((y, i) => `${y}/${xs[i]}`), direct ? p[2] : "not equal"), st("decide", "compare", PROP, [], DIRV_CHOICES[direct ? 0 : 1]), st("pick", "choose the option", PROP, [DIRV_CHOICES[direct ? 0 : 1], direct ? "y ÷ x is the same for every pair" : "y ÷ x is not the same for every pair"], dirvPerm(p).indexOf(direct ? 0 : 1))], answer: dirvPerm(p).indexOf(direct ? 0 : 1) };
+    solve: (p)=>{
+      const w=stepModel(PROP), xs=dirvXs(p), ys=dirvYs(p);
+      const ratios=ys.map((y,i)=>{
+        w.named(`input-${i}`,"read",[],xs[i]);
+        w.named(`output-${i}`,"read",[],y);
+        return w.divide(`ratio-${i}`,{id:`output-${i}`,value:y},{id:`input-${i}`,value:xs[i]});
+      });
+      const direct=ratios.every(x=>Math.abs(x.value-ratios[0].value)<1e-9);
+      const choice=direct?0:1, answer=dirvPerm(p).indexOf(choice);
+      w.named("decide","compare",ratios,DIRV_CHOICES[choice]);
+      w.named("pick","choose the option",[DIRV_CHOICES[choice]],answer);
+      return {steps:w.steps,answer};
     },
     // independent: cross-multiply every pair of columns (y₁ × x₂ = y₂ × x₁ for all pairs)
     validate: (p, v) => {
@@ -2304,13 +2351,8 @@ const P3: Def[] = [
         : [{ id: "both-increase", kind: "conceptual", competency: "MATH.reasoning.proportional-check", says: "Both quantities increase together, but that is not enough: in direct variation y ÷ x is the same for every pair (and y = 0 when x = 0).", predict: pr.indexOf(0) }];
     },
     variants: () => [],
-    stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-        "ratios": ["Two quantities vary directly when one is always the same multiple of the other, so y ÷ x is the same for every pair."],
-        "decide": ["If every ratio is equal, they vary directly; if not, they do not."],
-        "pick": ["Choose the option that matches."],
-      }),
-    explain: (s) => (s.id === "pick" ? `So the answer is option ${"ABCD"[Number(s.value)]}: ${s.inputs[0]}, because ${s.inputs[1]}` : s.id === "ratios" ? `y ÷ x for each pair: ${s.inputs.join(", ")} — ${typeof s.value === "number" ? `all equal to ${s.value}` : "not all equal"}` : String(s.value)),
+    stepWhy: (s) => ["Divide output by input for each pair and compare the ratios. Direct variation requires the same ratio each time."],
+    explain: (s) => s.id==="decide" ? `Compare all the ratios: ${s.value}.` : s.id==="pick" ? `Choose the statement that matches the ratios: ${s.inputs[0]}.` : showWorking(s),
     domain: D_DIRV,
     cap: 300,
     difficulty: ([, , , m]) => (m === 1 ? 1 : m === 0 ? 2 : 3),
