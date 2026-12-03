@@ -9,10 +9,34 @@
    "title": "Checked working for seven patterns and statistics question types",
    "what": "Break it down now uses checked numerical steps and names symbolic method steps. Questions, choices and correct answers are unchanged.",
    "links": []
+  },
+  {
+   "date": "2026-12-02",
+   "status": "waiting for approval",
    "pr": 447,
    "title": "Checked working for sixteen algebra, measurement and number question types",
    "what": "Break it down now uses checked numerical steps and names symbolic method steps. Questions, choices and correct answers are unchanged.",
    "links": []
+  },
+  {
+   "date": "2026-12-02",
+   "status": "waiting for approval",
+   "pr": 446,
+   "title": "Checked working for nineteen quantities, patterns and algebra question types",
+   "what": "Break it down now tracks each conversion and regrouping, checks signs and decimal alignment, and shows the computations behind rotation, prime tests and speeds. Questions, choices and answers are unchanged.",
+   "links": []
+  },
+  {
+   "date": "2026-12-02",
+   "status": "waiting for approval",
+   "pr": 445,
+   "title": "Checked working for thirteen early mathematics question types",
+   "what": "Break it down now shows the actual arithmetic for zero, counting solid features, weighing, coins, place value, missing numbers, elapsed time, and word problems. Questions, choices and answers are unchanged.",
+   "links": []
+  },
+  {
+   "date": "2026-12-02",
+   "status": "waiting for approval",
    "pr": 444,
    "title": "Checked working for drawing bars and expanding brackets",
    "what": "Break it down now divides each bar value by its scale, and distinguishes the symbolic and numerical products when expanding a bracket. Questions and correct answers are unchanged.",
@@ -20,10 +44,20 @@
     {
      "label": "Bar graphs (learner view)",
      "href": "/year/#try-skill=MATH.statistics.bar-charts"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "status": "waiting for approval",
    "pr": 443,
    "title": "Checked working for six number and geometry question types",
    "what": "Break it down now checks the ratios for direct variation, the digits and carries in lattice multiplication, fraction reduction, zero powers, centroid lengths, and unit conversions. Questions, choices and answers are unchanged.",
    "links": []
+  },
+  {
+   "date": "2026-12-02",
+   "status": "waiting for approval",
    "pr": 442,
    "title": "Checked working for sixteen algebra, matrix and calculus question types",
    "what": "Break it down now shows the component arithmetic for centroids, matrix cofactors and inverses, expanding brackets, and evaluating limits. Questions, choices and answers are unchanged.",
@@ -35,6 +69,12 @@
     {
      "label": "Limits (learner view)",
      "href": "/year/#try-skill=MATH.calculus.limits"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "status": "waiting for approval",
    "pr": 441,
    "title": "Checked working for nineteen vector, statistics and probability question types",
    "what": "Break it down now shows the component arithmetic behind vector calculations, the sums behind mean deviation and grouped variance, and the counts behind probability. Questions, choices and answers are unchanged.",
@@ -50,6 +90,33 @@
     {
      "label": "Random variables (learner view)",
      "href": "/year/#try-skill=MATH.probability.random-variables"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "status": "waiting for approval",
+   "pr": 440,
+   "title": "Checked working for seventeen geometry, complex-number and probability question types",
+   "what": "Break it down now shows how coordinate differences, complex products, locus equations and binomial or Bayes calculations produce their results. The questions, answer choices and correct answers are unchanged.",
+   "links": [
+    {
+     "label": "Complex numbers (learner view)",
+     "href": "/year/#try-skill=MATH.number.complex"
+    },
+    {
+     "label": "Binomial distribution (learner view)",
+     "href": "/year/#try-skill=MATH.probability.binomial-distribution"
+    },
+    {
+     "label": "Coordinates in space (learner view)",
+     "href": "/year/#try-skill=MATH.coordinate.space-coordinates"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "status": "waiting for approval",
    "pr": 439,
    "title": "Checked working for eight conics and calculus question types",
    "what": "Break it down now shows the numbers behind a circle's centre and radius, a parabola's focus, a parametric derivative, cooling and exponential change, and a Taylor coefficient. The questions, answer choices and correct answers are unchanged.",
@@ -65,6 +132,12 @@
     {
      "label": "Taylor series (learner view)",
      "href": "/year/#try-skill=MATH.calculus.taylor-series"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "status": "waiting for approval",
    "pr": 437,
    "title": "See the working in 21 more algebra and matrix question types",
    "what": "Break it down works through matrix products one entry at a time, keeps the signs in interval problems, shows how AP and GP terms are found, and works through root and simultaneous-equation methods. The questions, choices and answers stay the same.",
@@ -76,6 +149,12 @@
     {
      "label": "Rational roots (child’s view)",
      "href": "/year/#try-skill=MATH.algebra.polynomial-equation-solving"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "status": "waiting for approval",
    "pr": 435,
    "title": "Actual working for ten more algebra and series question types",
    "what": "Break it down now works both absolute-value cases, shows how overlapping groups are counted, builds binomial coefficients and complex roots, and calculates geometric sums and partial-fraction coefficients. The questions, answer choices and answers are unchanged.",
@@ -91,7 +170,11 @@
     {
      "label": "Partial fractions (child’s view)",
      "href": "/year/#try-skill=MATH.algebra.partial-fractions"
-   "date": "2026-12-03",
+    }
+   ]
+  },
+  {
+   "date": "2026-12-01",
    "status": "waiting for approval",
    "pr": 433,
    "title": "The working behind ten more probability, statistics and trigonometry question types",
@@ -108,6 +191,32 @@
     {
      "label": "Heights and distances (child's view)",
      "href": "/year/#try-skill=MATH.trigonometry.heights-distances"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "status": "built",
+   "title": "Show the real working for 14 algebra, geometry and series question families",
+   "what": "The steps now show the arithmetic behind eliminating variables, finding the degree of a term, solving chord problems and working with polynomials and sums. Algebraic actions are named separately from numerical calculations. A comparison of 9,267 typed, multiple-choice and story questions found no changes to the questions, choices, answers or predicted wrong answers.",
+   "links": [
+    {
+     "label": "Three-variable systems (child's view)",
+     "href": "/year/#try-skill=MATH.algebra.linear-systems-three-variables"
+    },
+    {
+     "label": "Polynomials (child's view)",
+     "href": "/year/#try-skill=MATH.algebra.polynomials"
+    },
+    {
+     "label": "Circle theorems (child's view)",
+     "href": "/year/#try-skill=MATH.geometry.circle-theorems"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "status": "waiting for approval",
    "title": "Story questions show their own working, and division steps lead recovery to the times tables or long division",
    "what": "Eight more kinds of question now build every step from numbers the child can see. A story question that gives different numbers from the plain question now shows working with the story's own numbers: counts of students instead of probabilities, \"80 posts backwards\" instead of −80, \"₹2 is taken out\" as a take-away, and the boxes and sweets before their remainders. Dividing by taking away now shows the first take-away and the count before the times-table fact. When a child gets a question wrong, a whole-number division step inside it (how many 4 cm cubes fit along 14 cm, 31 hours on a 12-hour clock, the remainder of 237 days in weeks) is now checked as the times-table fact or the long division it is, so a slip there is found and taught: 31 such division steps are followed to the end now, against 10 before. Long division is only checked in classes after it is taught, so a Class 3 or 4 question keeps its own skill. The questions themselves are unchanged: 16,296 compared before and after.",
    "links": [
@@ -211,7 +320,6 @@
   },
   {
    "date": "2026-12-01",
-   "status": "waiting for approval",
    "status": "live",
    "commit": "63bcc35",
    "pr": 434,
@@ -245,26 +353,6 @@
     {
      "label": "What changed (owner's view)",
      "href": "/owner/#changes"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-01",
-   "status": "built",
-   "title": "Show the real working for 14 algebra, geometry and series question families",
-   "what": "The steps now show the arithmetic behind eliminating variables, finding the degree of a term, solving chord problems and working with polynomials and sums. Algebraic actions are named separately from numerical calculations. A comparison of 9,267 typed, multiple-choice and story questions found no changes to the questions, choices, answers or predicted wrong answers.",
-   "links": [
-    {
-     "label": "Three-variable systems (child's view)",
-     "href": "/year/#try-skill=MATH.algebra.linear-systems-three-variables"
-    },
-    {
-     "label": "Polynomials (child's view)",
-     "href": "/year/#try-skill=MATH.algebra.polynomials"
-    },
-    {
-     "label": "Circle theorems (child's view)",
-     "href": "/year/#try-skill=MATH.geometry.circle-theorems"
     }
    ]
   },
