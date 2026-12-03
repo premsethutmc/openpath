@@ -2,7 +2,6 @@
  * step-model@1: families Codex has rebuilt to the step model (docs/MATH_STEP_MODEL.md, part 4). Kept in its own file so
  * Codex and Claude never edit the same list: Claude's are in step-model-audit.ts. Add an id here only when it is clean.
  */
-export const CODEX_FAMILIES: readonly string[] = [
   "al3cons", "al3sys", "aladd", "alchord", "alcub", "alglp", "allcm", "almono", "alpdeg", "alpmul", "alpsq", "alratl", "alrop", "alsump",
   "amceva", "amclock", "amfrust", "ampyrp", "ampyrs", "ampyrv", "amrecast", "amrop", "amsecinv", "amseg", "amshell", "amsph", "amtang", "amtlen",
   "anfmed", "angstep", "anidsimp", "anpair", "anratio", "anstack", "anstd", "antree", "antwo", "anumean", "aoabseq", "aoagp", "aobinexp", "aocq",
@@ -11,5 +10,4 @@ export const CODEX_FAMILIES: readonly string[] = [
   "arlogdiff", "armvlimx", "arodemod", "arparabola", "arparaeq", "arparam", "artaylor", "atang", "atcexp", "atdc", "atdeg", "atgvar", "atinv", "atlin",
   "atmdf", "atmdmean", "atmdmed", "atper", "atpmf", "atproj", "atrad", "atrvmean", "attorq", "attotal", "atvarea", "atvtp", "au3ce", "auapc",
   "auapis", "auapk", "auapln", "aubin", "aucen", "audsum", "audt3", "auinv", "auliinf", "aulwp", "aupfr", "auqcs", "auqsplit", "auspd",
-  "avdirv", "avlat", "avlow", "avzero", "awcen", "ajsize",
-];
+  "avdirv", "avlat", "avlow", "avzero", "awcen", "ajsize", "adbarmk", "dist",

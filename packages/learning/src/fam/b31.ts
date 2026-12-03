@@ -9,6 +9,7 @@
  * All wording, contexts and pictures are OpenPath's own.
  */
 import type { Def, Step } from "../family-kit";
+import { stepModel } from "../step-model";
 
 const AM = "MATH.geometry.angle-measure";
 const BAR = "MATH.statistics.bar-charts";
@@ -119,8 +120,10 @@ export const B31: Def[] = [
       return { type: "table", head: ["", d.what[0].toUpperCase() + d.what.slice(1)], rows: labels.map((l, i) => [l, String(vals[i])]) };
     },
     solve: (p) => {
-      const { vals, step } = barsOf(p);
-      return { steps: [st("lines", "divide", BAR, [...vals, step], vals.map((v) => v / step).join(", ")), st("heights", "draw", BAR, vals, tup(vals))], answer: tup(vals) };
+      const { vals, step } = barsOf(p), w = stepModel(BAR);
+      vals.forEach((v, i) => w.divide(`grid-lines-${i}`, v, step));
+      w.named("heights", "draw", vals, tup(vals));
+      return { steps: w.steps, answer: tup(vals) };
     },
     // independent: each height, counted in lines of the scale and multiplied back, is the table's value, in the table's order
     validate: (p, v) => {
@@ -136,10 +139,10 @@ export const B31: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "lines": ["Each grid line stands for the same amount, so dividing a value by it tells how many lines tall the bar is."], "heights": ["Listing the heights in order gives the bars to draw."] };
+      const w: Record<string, string[]> = { "grid-lines-#": ["Each grid line stands for the same amount, so dividing a value by it tells how many lines tall the bar is."], "heights": ["Listing the heights in order gives the bars to draw."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "lines" ? `How many lines tall each bar is: ${s.value}` : `So the bar heights, in order, are ${s.value}`),
+    explain: (s) => s.id === "heights" ? `Read the bar heights on the scale, in table order: ${s.value}.` : `For this bar, divide the table value by the scale per line: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value} lines.`,
     domain: [[0, BARDATA.length - 1], [0, STEPS.length - 1], [0, 39]],
     difficulty: ([, si]) => (si === 0 ? 1 : si <= 2 ? 2 : 3),
     teach: {
