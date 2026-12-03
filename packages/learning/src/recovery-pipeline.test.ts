@@ -157,8 +157,13 @@ describe("written-numbers@1: a decimal or fraction calculation in a prompt is a 
     expect(own("gen:fmulw:1,4,6")).toEqual(["FR:multiply"]);
     // 6 × 1/3 = 2: 6 ÷ 3 is a times-table fact
     expect(own("gen:fmulw:1,3,6")).toEqual(["FR:multiply"]);
-    // a story has no plain calculation in its prompt: no key of its own (unchanged)
-    expect(own("gen:agmeas:0,11,18,0")).toEqual([]);
+    // The rope story is not a plain prompt calculation. Its rebuilt working converts 90 cm to 0.9 m,
+    // then adds 1.1 + 0.9 = 2 m. The decimal-add key comes from that step, not from parsing the story.
+    const rope = "gen:agmeas:0,11,18,0";
+    expect(writtenStep(question(rope).prompt, DEC_OPS)).toBeNull();
+    expect(step(rope, "convert")).toMatchObject({ op: "divide", inputs: [90, 100], value: 0.9 });
+    expect(step(rope, "combine")).toMatchObject({ op: "add", inputs: [1.1, 0.9], value: 2, competency: DEC_OPS });
+    expect(own(rope)).toEqual(["DO:add"]);
   });
   test("fmulw's new step is the division its method ends on, with a child-facing sentence", () => {
     // 5 × 4/7: 5 × 4 = 20 pieces, each 1/7: 20 ÷ 7 = 20/7. Answer, prompt and the other three steps are as they were.

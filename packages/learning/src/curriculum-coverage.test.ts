@@ -7,32 +7,28 @@
  */
 import { describe, it } from "node:test";
 import * as assert from "node:assert/strict";
-import { FAMILIES } from "./families.js";
+import { candidates, FAMILIES, problemOf, type Problem } from "./families.js";
 import { adaptProblem, hasOpMappableSteps } from "./kernel-adapter.js";
 
 // ════════════════════════════════════════════════════════════════════════════════
 // Helpers
 // ════════════════════════════════════════════════════════════════════════════════
 
-function tryGetProblem(def: any): any {
-  if (!def.solve) return null;
-  const arity = def.arity || 2;
-  const paramSets: number[][] =
-    arity === 1 ? [[5], [3], [10]]
-    : arity === 2 ? [[5, 3], [3, 4], [7, 2]]
-    : arity === 3 ? [[5, 3, 1], [2, 3, 4], [3, 7, 4]]
-    : arity === 4 ? [[2, 3, 4, 5], [1, 4, 3, 4]]
-    : arity === 5 ? [[2, 3, 4, 5, 1], [1, 2, 3, 4, 1]]
-    : [[5, 3]];
-  for (const params of paramSets) {
-    try {
-      const result = def.solve(params);
-      if (result?.steps?.length > 0) {
-        return { family: def.id, params, steps: result.steps, answer: result.answer || result.value };
-      }
-    } catch {}
+const samples = new Map<string, Problem | null>();
+function tryGetProblem(family: string): Problem | null {
+  if (samples.has(family)) return samples.get(family)!;
+  // Use the family's declared domain and keep/reject rules, not invented tuples.
+  // problemOf also checks arity before solving and discards candidates that do not build.
+  // No domain or no buildable candidate means there is no generated problem to adapt;
+  // classify it as noProblem, not as verified coverage.
+  let sample: Problem | null = null;
+  for (const params of candidates(family)) {
+    sample = problemOf(`gen:${family}:${params.join(",")}`);
+    if (sample?.steps.length) break;
+    sample = null;
   }
-  return null;
+  samples.set(family, sample);
+  return sample;
 }
 
 // ════════════════════════════════════════════════════════════════════════════════
@@ -58,9 +54,9 @@ function classifyAll(): CoverageStats {
     kernelFamilyIds: new Set(),
   };
 
-  for (const [id, def] of FAMILIES) {
+  for (const id of FAMILIES.keys()) {
     stats.total++;
-    const problem = tryGetProblem(def);
+    const problem = tryGetProblem(id);
     if (!problem) {
       stats.noProblem++;
       continue;
@@ -91,12 +87,19 @@ const stats = classifyAll();
 // ════════════════════════════════════════════════════════════════════════════════
 
 describe("curriculum-wide coverage: honest numbers", () => {
-  // 1,082 since Workstream A3 added lboth and lbrk (linear equations: x on both sides; a bracket); 1,088 since
-  // grade7-coverage@1 added b24 (ajmilr, ajsize, agchange, ahfibp, aerot, aetfig); 1,090 since grade8-fix added b25
-  // (aipolyc, akhtab); 1,094 since icse-grade5 gaps added b26 (akromr, akromw, aesym3, adline)
-  it("total families count is 1,098", () => {
-    assert.equal(stats.total, 1098,
-      `Expected 1,098 families, got ${stats.total}`);
+  it("samples aefword with six valid arguments instead of calling its raw solver with two", () => {
+    const sample = tryGetProblem("aefword");
+    assert.ok(sample, "the fraction-story family must be included, not skipped");
+    const [a, b, c, d, , op] = sample.params;
+    assert.equal(sample.params.length, 6);
+    assert.equal(FAMILIES.get("aefword")!.reject(sample.params), null);
+    const [numerator, denominator = 1] = sample.answer.split("/").map(Number);
+    assert.equal(numerator * b * d, (op === 1 ? a * d - c * b : a * d + c * b) * denominator);
+    assert.ok(denominator > 0);
+  });
+
+  it("counts all 1,119 registered families, including families without a sample", () => {
+    assert.equal(stats.total, 1119, `Expected 1,119 families, got ${stats.total}`);
   });
 
   it("kernel-backed families (all steps verified) is at least 100", () => {
@@ -146,8 +149,7 @@ describe("curriculum-wide coverage: correctness of kernel-backed families", () =
     const failures: string[] = [];
 
     for (const id of stats.kernelFamilyIds) {
-      const def = FAMILIES.get(id)!;
-      const problem = tryGetProblem(def);
+      const problem = tryGetProblem(id);
       if (!problem) continue;
 
       try {
@@ -173,8 +175,8 @@ describe("curriculum-wide coverage: correctness of kernel-backed families", () =
   it("non-adapted steps do NOT claim kernel verification", () => {
     let checked = 0;
 
-    for (const [id, def] of FAMILIES) {
-      const problem = tryGetProblem(def);
+    for (const id of FAMILIES.keys()) {
+      const problem = tryGetProblem(id);
       if (!problem) continue;
 
       try {
@@ -206,8 +208,7 @@ describe("curriculum-wide coverage: op-mapping consistency", () => {
     const failures: string[] = [];
 
     for (const id of stats.kernelFamilyIds) {
-      const def = FAMILIES.get(id)!;
-      const problem = tryGetProblem(def);
+      const problem = tryGetProblem(id);
       if (!problem) continue;
 
       const hasJustifications = problem.steps.some((s: any) => s.justification);
@@ -227,8 +228,8 @@ describe("curriculum-wide coverage: op-mapping consistency", () => {
     // but adaptation fails (verify() rejects some steps).
     let mappableButNotAdapted = 0;
 
-    for (const [id, def] of FAMILIES) {
-      const problem = tryGetProblem(def);
+    for (const id of FAMILIES.keys()) {
+      const problem = tryGetProblem(id);
       if (!problem) continue;
 
       const hasMappable = hasOpMappableSteps(problem);

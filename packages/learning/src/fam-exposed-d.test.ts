@@ -45,8 +45,13 @@ describe("signed arithmetic in Class 10 algebra and coordinates is its own steps
     expect(s["k-coefficient"].slice(1, 4)).toEqual([2, 3, -1]);
     expect(s["k-value"].slice(1, 4)).toEqual([4, -1, -4]);
     expect(s["k-value"][5]).toBe(IM);
-    // the method's own steps stay, in order
-    expect(ids(q).filter((x) => ["condition", "collect", "solve"].includes(x))).toEqual(["condition", "collect", "solve"]);
+    // The AP condition is followed by the arithmetic that collects terms and solves for k.
+    expect(ids(q)).toEqual(["condition", "twice-k", "twice-number", "ends-k", "ends-number", "number-side", "k-coefficient", "k-value"]);
+    expect(s["twice-k"].slice(0, 4)).toEqual(["multiply", 2, 1, 2]);
+    expect(s["twice-number"].slice(0, 4)).toEqual(["multiply", 2, 0, 0]);
+    expect(s["ends-k"].slice(0, 4)).toEqual(["add", 1, 2, 3]);
+    expect(s["number-side"].slice(0, 4)).toEqual(["subtract", 4, 0, 4]);
+    expect(s["k-value"][0]).toBe("divide");
   });
 
   test("auapk: the 5th term from the end of 20, 16, 12, … (30 terms)", () => {
