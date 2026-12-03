@@ -114,7 +114,7 @@ describe("signed arithmetic: the last division and the sign rules are their own 
     expect(s["b-squared"]).toEqual([-1, -1, 1, IM]);
     expect(s["two-ab"]).toEqual([4, -1, -4, IM]);
     expect(problemOf(q)!.steps[6].value).toBe("4k² − 4k + 1");
-    expect(says(q, "b-squared")).toBe("b² = b × b: −1 × (−1) = 1");
+    expect(says(q, "b-squared")).toBe("Square the constant b: −1 × (−1) = 1");
     explained(q);
     honest(q);
     // Σ k(k + a) has no square to expand: no new steps
@@ -210,16 +210,21 @@ describe("multi-digit and decimal work: sums, differences and divisions on numbe
     stepsHold("amsimang");
   });
 
-  test("amtang: 360° − 90° − 90° − ∠APB one subtraction at a time; none when a right angle is the answer", () => {
+  test("amtang: subtract the two right angles and ∠APB, including when the answer is 90°", () => {
     // ∠APB = 34°: 360 − 90 = 270, 270 − 90 = 180, 180 − 34 = 146 (each borrows)
     const q = "gen:amtang:17,0";
     expect(norm(problemOf(q)!.answer)).toBe("146");
-    expect(ids(q)).toEqual(["right", "x-q1", "x-q2", "x-q3", "quad"]);
+    const expectedOrder = ["right", "right-total", "after-right", "x-q1", "x-q2", "x-q3", "quad"];
+    expect(ids(q)).toEqual(expectedOrder);
+    expect(op(q, "right-total")).toBe("add");
+    expect(op(q, "after-right")).toBe("subtract");
+    expect(op(q, "quad")).toBe("subtract");
+    expect([ops(q)["right-total"], ops(q)["after-right"], ops(q)["quad"]]).toEqual([[90, 90, 180, MDAS], [360, 180, 180, MDAS], [180, 34, 146, MDAS]]);
     expect([ops(q)["x-q1"], ops(q)["x-q2"], ops(q)["x-q3"]]).toEqual([[360, 90, 270, MDAS], [270, 90, 180, MDAS], [180, 34, 146, MDAS]]);
     explained(q);
     // ∠APB = 90°: ∠AOB = 90° too. "Take 90 from 360" names 90, but a two-figure answer gives nothing away (cue-guard@2), so the
     // steps stay: 360 − 90 = 270, 270 − 90 = 180, 180 − 90 = 90
-    expect(ids("gen:amtang:45,0")).toEqual(["right", "x-q1", "x-q2", "x-q3", "quad"]);
+    expect(ids("gen:amtang:45,0")).toEqual(expectedOrder);
     expect(ops("gen:amtang:45,0")["x-q3"]).toEqual([180, 90, 90, MDAS]);
     stepsHold("amtang");
   });
@@ -258,7 +263,8 @@ describe("multi-digit and decimal work: sums, differences and divisions on numbe
     // 6 ÷ 10 000 = 0.0006; 0.1908 + 0.0006 = 0.1914
     const q = "gen:antable:2,10,8,2";
     expect(norm(problemOf(q)!.answer)).toBe("0.1914");
-    expect(ids(q)).toEqual(["column", "x-extra", "x-md", "x-read", "mean-difference"]);
+    expect(ids(q)).toEqual(["column", "units", "x-extra", "x-md", "x-read", "mean-difference"]);
+    expect(says(q, "units")).toContain("fourth decimal place");
     const s = ops(q);
     expect(s["x-extra"]).toEqual([50, 48, 2, MDAS]);
     expect(s["x-md"].slice(0, 2)).toEqual([6, 10000]);
@@ -453,13 +459,17 @@ describe("fractions and decimals written in the question: the calculation on the
     // 10 × 8 = 80, 10 × 80 = 800; 3 × 800 = 2400; 2 × 2 = 4, 4 × 6 = 24; 2400 ÷ 24 = 100
     const h = "gen:amrecast:2,10,8,2,6";
     expect(norm(problemOf(h)!.answer)).toBe("100");
-    expect(ids(h)).toEqual(["equal", "x-ah", "x-rah", "x-top", "x-c2", "x-bot", "x-q", "count"]);
+    expect(ids(h)).toEqual(["equal", "cylinder-radius-times-height", "cylinder-volume-factor", "triple-cylinder", "cone-square", "cone-volume-factor",
+      "x-ah", "x-rah", "x-top", "x-c2", "x-bot", "x-q", "count"]);
+    expect(ops(h)["cylinder-volume-factor"].slice(0, 3)).toEqual([10, 80, 800]);
     expect([ops(h)["x-rah"].slice(0, 3), ops(h)["x-q"].slice(0, 3)]).toEqual([[10, 80, 800], [2400, 24, 100]]);
     // a sphere of radius 12 drawn into a rod of radius 4: 4 × 12³ ÷ (3 × 16) = 144 = 12²: 4 × 12 = 48, 48 × 12 = 576,
     // 576 × 12 = 6912; 6912 ÷ 3 = 2304; 4 × 4 = 16; 2304 ÷ 16 = 144
     const r = "gen:amrecast:1,12,4,1,1";
     expect(norm(problemOf(r)!.answer)).toBe("144");
-    expect(ids(r)).toEqual(["equal", "x-4a", "x-4a2", "x-top", "x-third", "x-rod", "length"]);
+    expect(ids(r)).toEqual(["equal", "sphere-numerator-first", "sphere-numerator-middle", "sphere-numerator-last", "cylinder-square", "cylinder-denominator",
+      "x-4a", "x-4a2", "x-top", "x-third", "x-rod", "length"]);
+    expect(ops(r)["sphere-numerator-last"].slice(0, 3)).toEqual([576, 12, 6912]);
     expect(ops(r)["length"].slice(0, 3)).toEqual([2304, 16, 144]);
     // the guard still works where the cue would give the answer away: r 5, h 10 into cones r 1, h 3 makes 3 × 25 × 10 ÷ 3 = 250
     // cones, and "multiply 3 by 250" would print 250, which the question does not: that step is left out
