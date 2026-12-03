@@ -2476,7 +2476,16 @@ B08.push(
     },
     variants: () => [],
     stepWhy: (s)=>["Square each coefficient. For the middle term of a squared bracket, multiply both coefficients and the signed factor of two."],
-    explain: (s)=>s.id==="box"?`The coefficient of ${s.inputs[0]} is ${s.value}.`:showEarly(s),
+    explain: (s)=>{
+      const n=(x:unknown)=>{const v=Number(x);return v<0?`−${-v}`:String(v);};
+      if(s.id==="box")return `The coefficient of ${s.inputs[0]} is ${s.value}.`;
+      if(s.id==="a2")return `a² = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}, so the x² term is ${s.value===1?"":s.value}x².`;
+      if(s.id==="ab")return `ab = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}.`;
+      if(s.id==="2ab")return `${n(s.inputs[0]).replace(/2$/,"")}2ab = ${n(s.inputs[0])} × ${s.inputs[1]} = ${n(s.value)}, so the x term is ${n(s.value)}x.`;
+      if(s.id==="b2")return `b² = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}.`;
+      if(s.id==="negated-constant")return `−b² = 0 − ${s.inputs[1]} = ${n(s.value)}: the last term of (a + b)(a − b) is negative.`;
+      return showEarly(s);
+    },
     domain: [[0, 2], [1, 5], [1, 9], [0, 2]],
     keep: idOk,
     // level@1 (grade7-teaching@1): a learner below Grade 7 is not asked this family's problems

@@ -1020,7 +1020,7 @@ export const B16: Def[] = [
     explain: (s) => s.id === "means" ? "Collect the inserted means in order: " + s.value :
       s.id === "read-divisor" ? "Read the divisor from the unit fraction: " + s.value :
       s.id === "ratio" ? "Find the common ratio: root of degree " + s.inputs[1] + " gives " + (Number(s.value)<1 ? "1/" + Math.round(1/Number(s.value)) : s.value) :
-      (s.id === "ratio-power" ? "Find the ratio of endpoints: " : "Find the next mean: ") +
+      (s.id === "ratio-power" ? "Find the ratio of endpoints: " : "Multiply by the common ratio: ") +
       s.inputs[0] + (s.op === "divide" ? " ÷ " : " × ") + s.inputs[1] + " = " + s.value,
     domain: [[1, 9], [2, 5], [2, 3], [0, 1]],
     difficulty: ([, r, k, s]) => (k === 2 && r <= 3 && !s ? 1 : s ? 3 : 2),

@@ -804,7 +804,7 @@ export const B03: Def[] = [
     },
     variants: () => [],
     stepWhy: (s)=>["Choose the operation from what happens in the story, then work it out."],
-    explain: (s)=>s.id==="choose"?["Put the groups together by adding.","Take away to find what remains.","Multiply the number of equal groups by the size of each.","Divide to share equally."][Number(s.value)]:showEarly(s),
+    explain: (s)=>s.id==="choose"?["Put the groups together by adding.","Take away to find what remains.","Multiply the number of equal groups by the size of each.","Divide to share equally."][Number(s.value)]:`${s.inputs[0]} ${({ add: "+", subtract: "−", multiply: "×", divide: "÷" } as Record<string, string>)[s.op]} ${s.inputs[1]} = ${s.value}`,
     domain: [[0, 3], [2, 9], [2, 9], [0, 2]],
     cap: 400,
     difficulty: ([op, i, j]) => (op < 2 && 10 + i + j <= 20 ? 1 : op < 2 ? 2 : 3),
@@ -1638,8 +1638,7 @@ export const B03: Def[] = [
     solve: ([op,a,b])=>{
       const w=stepModel(op?SUB:ADD);
       w.named("choose","choose operation",[op?"take away":"add"],op,{competency:OPC});
-      const first=readEarly(w,"first-amount",a), second=readEarly(w,"second-amount",b);
-      const r=op?w.subtract("work",first,second):w.add("work",first,second);
+      const r=op?w.subtract("work",a,b):w.add("work",a,b);
       return {steps:w.steps,answer:r.value};
     },
     // independent: act the story out with counters, one at a time
@@ -1668,7 +1667,7 @@ export const B03: Def[] = [
     },
     variants: () => [],
     stepWhy: (s)=>["The story tells whether to add more or take some away."],
-    explain: (s)=>s.id==="choose"?(s.value?"Some go away, so take away.":"More arrive, so add."):showEarly(s),
+    explain: (s)=>s.id==="choose"?(s.value?"Some go away, so take away.":"More arrive, so add."):`${s.inputs[0]} ${s.op==="subtract"?"−":"+"} ${s.inputs[1]} = ${s.value}`,
     domain: [[0, 1], [1, 9], [1, 8], [0, 3]],
     difficulty: ([op, a, b]) => (op === 0 && b <= 2 ? 1 : op === 1 && a - b <= 2 ? 3 : 2),
     figure: ([, a]) => ({ type: "dots", count: a, rows: 1 }),
