@@ -5,6 +5,10 @@
   {
    "date": "2026-12-02",
    "status": "waiting for approval",
+   "pr": 447,
+   "title": "Checked working for sixteen algebra, measurement and number question types",
+   "what": "Break it down now uses checked numerical steps and names symbolic method steps. Questions, choices and correct answers are unchanged.",
+   "links": []
    "pr": 444,
    "title": "Checked working for drawing bars and expanding brackets",
    "what": "Break it down now divides each bar value by its scale, and distinguishes the symbolic and numerical products when expanding a bracket. Questions and correct answers are unchanged.",

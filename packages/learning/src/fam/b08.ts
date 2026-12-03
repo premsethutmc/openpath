@@ -9,6 +9,19 @@ import type { Bug, Def, InstanceTeaching, Step, Value, Visual } from "../family-
 import { evaluate, parse } from "../answer-types";
 import { fmt, gcd, near, signed } from "../family-kit";
 import { bothSidesTeaching, bracket, bracketTeaching, lin as linTerm } from "./linear-teaching";
+import { stepModel, type Operand, type StepModel } from "../step-model";
+const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
+const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
+  if(!rs.length)return 0;
+  return rs.reduce<Operand>((t,x,i)=>i===0?x:w.add(i===rs.length-1?id:`${id}-${i}`,t,x),0);
+};
+const readEarly=(w:StepModel,id:string,v:number):Operand=>{w.named(id,"read",[],v);return {id,value:v};};
+const showEarly=(s:Step):string=>{
+ const op=({add:"+",subtract:"−",multiply:"×",divide:"÷"} as Record<string,string>)[s.op];
+ if(s.op==="quotient"||s.op==="remainder")return `Divide ${s.inputs[0]} by ${s.inputs[1]}. The ${s.op==="quotient"?"whole-number quotient":"remainder"} is ${s.value}.`;
+ return op&&s.inputs.length===2?`Work out ${s.inputs[0]} ${op} ${s.inputs[1]} = ${s.value}.`:`The working gives ${s.value}.`;
+};
+
 
 const LINI = "MATH.algebra.linear-intro";
 const SIMP = "MATH.algebra.algebra-simplify";
@@ -471,17 +484,19 @@ export const B08: Def[] = [
     parse: none,
     reject: ([pos, a, b, c]) => (pos < 0 || pos > 3 || [a, b, c].some((k) => k < 1 || k > 15) ? "A four-block bottom row with x and three whole numbers from 1 to 15." : null),
     prompt: (p) => `In a number pyramid each block is the sum of the two blocks just below it. The bottom row is ${pyrRow(p).join(", ")}. Write a simplified expression for the block at the top.`,
-    solve: (p) => {
-      const row = pyrRow(p);
-      const second = [0, 1, 2].map((i) => `(${row[i]} + ${row[i + 1]})`);
-      const ans = poly([[PYR_W[p[0]], "x"], [pyrConst(p, PYR_W), ""]]);
-      return {
-        steps: [
-          { id: "row2", op: "add", competency: SIMP, inputs: second, value: second.join(", ") },
-          { id: "top", op: "combine", competency: SIMP, inputs: [PYR_W[p[0]], pyrConst(p, PYR_W)], value: ans },
-        ],
-        answer: ans,
-      };
+    solve: (p)=>{
+      const w=stepModel(SIMP), row=pyrRow(p);
+      let nodes:{c:Operand,k:Operand}[]=row.map(v=>v==="x"?{c:0,k:1}:{c:Number(v),k:0}),level=0;
+      w.named("rule","read pyramid rule",[],"Every block is the sum of the two blocks directly below it");
+      while(nodes.length>1){
+        nodes=nodes.slice(1).map((b,i)=>{
+          const a=nodes[i], add=(id:string,l:Operand,r:Operand)=>valEarly(l)===0?r:valEarly(r)===0?l:w.add(id,l,r);
+          return {c:add(`numbers-${level}-${i}`,a.c,b.c),k:add(`letters-${level}-${i}`,a.k,b.k)};
+        });level++;
+      }
+      const ans=poly([[valEarly(nodes[0].k),"x"],[valEarly(nodes[0].c),""]]);
+      w.named("top","assemble expression",[nodes[0].c,nodes[0].k],ans);
+      return {steps:w.steps,answer:ans};
     },
     // independent: build the pyramid with numbers in place of x, block by block
     validate: (p, v) =>
@@ -497,11 +512,8 @@ export const B08: Def[] = [
     ],
     distractors: (p) => [poly([[PYR_W[p[0]] + 1, "x"], [pyrConst(p, PYR_W), ""]]), poly([[PYR_W[p[0]], "x"], [pyrConst(p, PYR_W) + 1, ""]])],
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "row2": ["Each block is the sum of the two blocks just below it, so the second row is made from pairs of the bottom row."], "top": ["Every block above is again a sum of two below, so we keep adding until one block is left.", "Collecting like terms at each stage keeps the expression short."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: (s) => (s.id === "row2" ? `Second row: ${s.value}` : `Keep adding pairs to the top and collect like terms: ${s.value}`),
+    stepWhy: (s)=>["Add the coefficients of the unknown separately from the ordinary numbers at every level."],
+    explain: (s)=>s.id==="rule"?`${s.value}.`:s.id==="top"?`Write the top block as ${s.value}.`:showEarly(s),
     figure: (p) => ({ type: "table", head: ["Row", "Blocks"], rows: [["Top", "?"], ["Third", "? ?"], ["Second", "? ? ?"], ["Bottom", pyrRow(p).join("   ")]] }),
     domain: [[0, 3], [1, 15], [1, 15], [1, 15]],
     cap: 300,
@@ -737,9 +749,9 @@ export const B08: Def[] = [
     prompt: ([a, d]) => `A sequence has t₁ = ${n_(a)} and ${recRule(1, d)}. Write a formula for tₙ in terms of n.`,
     solve: ([a, d]) => ({
       steps: [
-        { id: "jumps", op: "multiply", competency: AP, inputs: [d], value: poly([[d, "n"], [-d, ""]]) },
+        { id: "jumps", op: "form symbolic jumps", competency: AP, inputs: [d], value: poly([[d, "n"], [-d, ""]]) },
         opStep("op-constant", "subtract", SEQ, a, d),
-        { id: "formula", op: "add", competency: SEQ, inputs: [a], value: poly([[d, "n"], [a - d, ""]]) },
+        { id: "formula", op: "assemble sequence formula", competency: SEQ, inputs: [a], value: poly([[d, "n"], [a - d, ""]]) },
       ],
       answer: poly([[d, "n"], [a - d, ""]]),
     }),
@@ -1659,7 +1671,7 @@ export const B08: Def[] = [
       const s = rel === 0 ? p * x + q - r * x : 180 - p * x - q - r * x;
       return rel === 0
         ? { steps: [opStep("op-x-terms", "subtract", PAR, p, r), opStep("op-numbers", "subtract", PAR, s, q), { id: "equal", op: "equate", competency: PAR, inputs: [poly([[p, "x"], [q, ""]]), poly([[r, "x"], [s, ""]])], value: `${poly([[p - r, "x"]])} = ${n_(s - q)}` }, { id: "divide", op: "divide", competency: LIN, inputs: [s - q, p - r], value: x }], answer: x }
-        : { steps: [opStep("op-x-terms", "add", PAR, p, r), opStep("op-straight", "subtract", PAR, 180, q), opStep("op-numbers", "subtract", PAR, 180 - q, s), { id: "sum", op: "add", competency: PAR, inputs: [poly([[p, "x"], [q, ""]]), poly([[r, "x"], [s, ""]])], value: `${poly([[p + r, "x"]])} = ${180 - q - s}` }, { id: "divide", op: "divide", competency: LIN, inputs: [180 - q - s, p + r], value: x }], answer: x };
+        : { steps: [opStep("op-x-terms", "add", PAR, p, r), opStep("op-straight", "subtract", PAR, 180, q), opStep("op-numbers", "subtract", PAR, 180 - q, s), { id: "sum", op: "equate angle sum", competency: PAR, inputs: [poly([[p, "x"], [q, ""]]), poly([[r, "x"], [s, ""]])], value: `${poly([[p + r, "x"]])} = ${180 - q - s}` }, { id: "divide", op: "divide", competency: LIN, inputs: [180 - q - s, p + r], value: x }], answer: x };
     },
     // independent: substitute the answer into both angle expressions and test the angle fact
     validate: ([rel, p, r, x, qq], v) => {
@@ -2433,16 +2445,14 @@ B08.push(
       const [form] = p;
       return `Use the identity ${IDENT[form]} to expand ${idLeft(p)}. ${idLeft(p)} = ${idRight(idCoef(p), p[3])}. What number goes in the box? (It may be negative.)`;
     },
-    solve: (p) => {
-      const [form, pp, q, box] = p;
-      const c = idCoef(p);
-      const steps = [
-        { id: "a2", op: "square", competency: IDN, inputs: [ww(pp)], value: c[0] === 1 ? "x²" : `${c[0]}x²` },
-        ...(form === 2 ? [] : [{ id: "2ab", op: "multiply", competency: IDN, inputs: [form === 1 ? -2 : 2, ww(pp), q], value: `${c[1]}x` }]),
-        { id: "b2", op: form === 2 ? "negate-square" : "square", competency: IDN, inputs: [q], value: c[2] },
-        { id: "box", op: "read", competency: IDN, inputs: [["x²", "x", "the number on its own"][box]], value: c[box] },
-      ];
-      return { steps, answer: c[box] };
+    solve: (p)=>{
+      const [form,a,b,box]=p,w=stepModel(IDN);
+      const aa=w.multiply("a2",a,a), bb=w.multiply("b2",b,b);
+      const middle=form===2?0:w.multiply("2ab",form===1?-2:2,w.multiply("ab",a,b));
+      const constant=form===2?w.subtract("negated-constant",0,bb):bb;
+      const answer=valEarly([aa,middle,constant][box]);
+      w.named("box","read requested coefficient",[["x²","x","the constant"][box]],answer);
+      return {steps:w.steps,answer};
     },
     // independent: put the number in the box and compare both sides at two values of x
     validate: (p, v) => {
@@ -2465,20 +2475,8 @@ B08.push(
         : [Bq("minus-squared", "conceptual", IDN, `(−${q})² was written as −${q * q}. The square of a negative number is positive: the last term of (a − b)² is +b².`, form === 1 ? k(-(q * q)) : null), Bq("q-doubled", "procedural", IDN, `${q} was doubled instead of squared: b² = ${q} × ${q}.`, k(2 * q))];
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "a2": ["The identity starts with a², so we square the first term."], "2ab": ["The middle term is two times the first term times the second term, with the sign of the identity."], "b2|negate-square": ["For (a + b)(a − b) the middle products cancel, and the last term is minus b²."], "b2": ["The identity ends with b², so we square the second term. A square is never negative."], "box": ["Compare our expansion with the boxed one, term by term, to see which number belongs in the box."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: (s) => {
-      const value = String(s.value).replace(/^-/, "−");
-      if (s.id === "a2") return `a² = (${s.inputs[0]})² = ${value}`;
-      if (s.id === "box") return `The box is ${s.inputs[0] === "the number on its own" ? "the number on its own" : `the number in front of ${s.inputs[0]}`}, so it holds ${value}`;
-      if (s.id === "2ab") {
-        const factor = Number(s.inputs[0]) < 0 ? "−2" : "2";
-        return `${factor}ab = ${factor} × ${s.inputs[1]} × ${s.inputs[2]} = ${value}`;
-      }
-      return s.op === "negate-square" ? `−b² = −(${s.inputs[0]}²) = ${value}` : `b² = ${s.inputs[0]}² = ${value}`;
-    },
+    stepWhy: (s)=>["Square each coefficient. For the middle term of a squared bracket, multiply both coefficients and the signed factor of two."],
+    explain: (s)=>s.id==="box"?`The coefficient of ${s.inputs[0]} is ${s.value}.`:showEarly(s),
     domain: [[0, 2], [1, 5], [1, 9], [0, 2]],
     keep: idOk,
     // level@1 (grade7-teaching@1): a learner below Grade 7 is not asked this family's problems
@@ -2745,10 +2743,15 @@ B08.push(
     reject: (p) => (varyOk(p) ? null : "Tables of four pairs of whole numbers."),
     choices: (p) => shuffled(`ahvary:${p}`, VARY),
     prompt: () => "The table shows pairs of values of two quantities x and y. Are x and y in direct proportion, in inverse proportion, or neither?",
-    solve: ([kind, seed]) => {
-      const rows = varyRows(kind, seed);
-      const ans = VARY[kind === 0 ? 0 : kind === 1 ? 1 : 2];
-      return { steps: [{ id: "products", op: "multiply", competency: INV, inputs: rows.map((r) => r[0] * r[1]), value: rows.map((r) => r[0] * r[1]).join(", ") }, { id: "ratios", op: "divide", competency: PROP, inputs: rows.map((r) => r[1] / r[0]), value: rows.map((r) => fmt(r[1] / r[0])).join(", ") }, { id: "decide", op: "classify", competency: INV, inputs: [], value: ans }, { id: "pick", op: "choose the option", competency: INV, inputs: [ans, kind === 0 ? "x × y is the same in every row" : kind === 1 ? "y ÷ x is the same in every row" : "neither x × y nor y ÷ x stays the same"], value: shuffled(`ahvary:${[kind, seed]}`, VARY).indexOf(ans) }], answer: shuffled(`ahvary:${[kind, seed]}`, VARY).indexOf(ans) };
+    solve: ([kind,seed])=>{
+      const rows=varyRows(kind,seed),w=stepModel(INV),ans=VARY[kind===0?0:kind===1?1:2];
+      const values=rows.map(([a,b],i)=>[readEarly(w,`input-${i}`,a),readEarly(w,`output-${i}`,b)]);
+      values.forEach(([a,b],i)=>w.multiply(`product-${i}`,a,b));
+      values.forEach(([a,b],i)=>w.op(`ratio-${i}`,"divide",[b,a],{competency:PROP}));
+      w.named("decide","classify",[],ans);
+      const answer=shuffled(`ahvary:${[kind,seed]}`,VARY).indexOf(ans);
+      w.named("pick","choose the option",[ans],answer);
+      return {steps:w.steps,answer};
     },
     // independent: test the definitions on the table itself: all products equal (inverse), all ratios equal (direct)
     validate: ([kind, seed], v) => {
@@ -2768,11 +2771,8 @@ B08.push(
       ][kind];
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "products": ["In inverse proportion the product x × y stays the same, so we check the products."], "ratios": ["In direct proportion y ÷ x stays the same, so we check the ratios too."], "decide": ["Whichever of the two stays the same in every row tells the kind of proportion. If neither does, it is neither."], "pick": ["Each option is checked against what we worked out, and only one of them agrees with it."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: (s) => (s.id === "pick" ? `So the answer is option ${"ABCD"[Number(s.value)]}: ${s.inputs[0]}, because ${s.inputs[1]}` : s.id === "products" ? `x × y in each row: ${s.value}` : s.id === "ratios" ? `y ÷ x in each row: ${s.value}` : `So: ${s.value}`),
+    stepWhy: (s)=>["A constant product means inverse variation. A constant output-to-input ratio means direct variation."],
+    explain: (s)=>s.id==="pick"?`Select ${s.inputs[0]}.`:s.id==="decide"?`Compare the row results: ${s.value}.`:showEarly(s),
     domain: [[0, 3], [0, 29]],
     keep: varyOk,
     // level@1 (grade7-teaching@1): a learner below Grade 7 is not asked this family's problems

@@ -10,4 +10,5 @@
   "arlogdiff", "armvlimx", "arodemod", "arparabola", "arparaeq", "arparam", "artaylor", "atang", "atcexp", "atdc", "atdeg", "atgvar", "atinv", "atlin",
   "atmdf", "atmdmean", "atmdmed", "atper", "atpmf", "atproj", "atrad", "atrvmean", "attorq", "attotal", "atvarea", "atvtp", "au3ce", "auapc",
   "auapis", "auapk", "auapln", "aubin", "aucen", "audsum", "audt3", "auinv", "auliinf", "aulwp", "aupfr", "auqcs", "auqsplit", "auspd",
-  "avdirv", "avlat", "avlow", "avzero", "awcen", "ajsize", "adbarmk", "dist",
+  "avdirv", "avlat", "avlow", "avzero", "awcen", "ajsize", "adbarmk", "dist", "ahid", "ahnth", "ahparx", "ahpyr", "ahvary", "aidword",
+  "aihollow", "aiwiper", "ajbase", "ajci", "ajcmul", "ajrat", "ajrcmp", "ajrq", "ajrstd", "ajsqm",

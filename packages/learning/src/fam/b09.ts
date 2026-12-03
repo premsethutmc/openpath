@@ -9,6 +9,19 @@ import type { Bug, Def, Step, Value } from "../family-kit";
 import { gcd, near, par, fmt, simpson } from "../family-kit";
 import { evaluate, parse } from "../answer-types";
 import { arithmeticTag, IA, IM } from "../step-check";
+import { stepModel, type Operand, type StepModel } from "../step-model";
+const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
+const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
+  if(!rs.length)return 0;
+  return rs.reduce<Operand>((t,x,i)=>i===0?x:w.add(i===rs.length-1?id:`${id}-${i}`,t,x),0);
+};
+const readEarly=(w:StepModel,id:string,v:number):Operand=>{w.named(id,"read",[],v);return {id,value:v};};
+const showEarly=(s:Step):string=>{
+ const op=({add:"+",subtract:"−",multiply:"×",divide:"÷"} as Record<string,string>)[s.op];
+ if(s.op==="quotient"||s.op==="remainder")return `Divide ${s.inputs[0]} by ${s.inputs[1]}. The ${s.op==="quotient"?"whole-number quotient":"remainder"} is ${s.value}.`;
+ return op&&s.inputs.length===2?`Work out ${s.inputs[0]} ${op} ${s.inputs[1]} = ${s.value}.`:`The working gives ${s.value}.`;
+};
+
 
 const none = () => null;
 /** "a" or "an" before a number as it is read ("an 8 m", "an 11 cm", "an 18%", "a 7 m"). */
@@ -2800,13 +2813,28 @@ B09.push(
           : mode === 2
             ? `In a square of side ${a} cm, two quarter circles of radius ${a} cm are drawn with their centres at two opposite corners. They overlap in a leaf shape. Taking π = 22/7, find the area of the leaf, in cm².`
             : `A lighthouse lights up the sea in a sector of angle ${WANG[t]}° out to a distance of ${b} km. Taking π = 22/7, what area of sea does it light, in km²?`,
-    solve: (p) => {
-      const [mode, a, b, t] = p;
-      const ans = wipAns(p);
-      if (mode === 0) return { steps: [op2("outer-r2", "multiply", SECT, b, b, b * b), step("outer", "multiply", SECT, [`${WANG[t]}/360`, "22/7", b * b], dec(qm(qm(PI7, q(WANG[t], 360)), q(b * b, 1)))), op2("inner-r2", "multiply", SECT, a, a, a * a), step("inner", "multiply", SECT, [`${WANG[t]}/360`, "22/7", a * a], dec(qm(qm(PI7, q(WANG[t], 360)), q(a * a, 1)))), step("clean", "subtract", SECT, ["outer sector", "inner sector"], dec(ans))], answer: num(ans) };
-      if (mode === 1) return { steps: [step("square", "multiply", RAREA, [2 * a, 2 * a], 4 * a * a), op2("r2", "multiply", SECT, a, a, a * a), step("quarters", "multiply", SECT, [4, `¼ × 22/7 × ${a}²`], dec(qm(PI7, q(a * a, 1)))), step("left", "subtract", SECT, [4 * a * a, dec(qm(PI7, q(a * a, 1)))], dec(ans))], answer: num(ans) };
-      if (mode === 2) return { steps: [op2("r2", "multiply", SECT, a, a, a * a), step("quarter", "multiply", SECT, ["¼", "22/7", a * a], dec(qm(PI7, q(a * a, 4)))), step("segment", "subtract", SECT, [dec(qm(PI7, q(a * a, 4))), D(a * a, 2)], dec(q(ans[0], 2 * ans[1]))), step("leaf", "multiply", SECT, [2, dec(q(ans[0], 2 * ans[1]))], dec(ans))], answer: num(ans) };
-      return { steps: [op2("outer-r2", "multiply", SECT, b, b, b * b), step("sector", "multiply", SECT, [`${WANG[t]}/360`, "22/7", b * b], dec(ans))], answer: num(ans) };
+    solve: (p)=>{
+      const [mode,a,b,t]=p,w=stepModel(SECT);
+      const square=(id:string,r:number)=>{const t=op2(id,"multiply",SECT,r,r,r*r);w.steps.push(t);return {id:t.id,value:Number(t.value)};};
+      const scale=(prefix:string,sq:Operand,angle:number)=>{
+        const top=w.multiply(`${prefix}-pi-numerator`,sq,22);
+        const weighted=angle===360?top:w.multiply(`${prefix}-angle`,top,angle);
+        return w.divide(prefix,weighted,angle===360?7:2520);
+      };
+      if(mode===0){
+        const B=square("outer-r2",b),A=square("inner-r2",a);
+        scale("clean",w.subtract("difference-of-squares",B,A),WANG[t]);
+      }else if(mode===1){
+        const side=w.add("side",a,a),sq=w.multiply("square",side,side),r2=square("r2",a);
+        w.subtract("left",sq,scale("quarters",r2,360));
+      }else if(mode===2){
+        const r2=square("r2",a), quarter=scale("quarter",r2,90);
+        const seg=w.subtract("segment",quarter,w.divide("right-triangle",r2,2));
+        w.multiply("leaf",2,seg);
+      }else{
+        const B=square("outer-r2",b);scale("sector",B,WANG[t]);
+      }
+      return {steps:w.steps,answer:num(wipAns(p))};
     },
     // independent: work out the areas by numerical integration (Simpson's rule) with the true π, then rescale to π = 22/7
     validate: (p, v) => {
@@ -2830,11 +2858,8 @@ B09.push(
       return [B("full-circle", "conceptual", SECT, `The area of the whole circle was found. The light covers only ${WANG[t]}/360 of it.`, p2(qm(PI7, q(b * b, 1)))), B("arc-not-area", "procedural", SECT, "The arc length was found instead of the area. The area of a sector is (θ/360) × πr².", p2(qm(qm(PI7, f), q(2 * b, 1))))];
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "outer": ["The blade sweeps a sector, a slice of a circle, out to its tip."], "inner": ["The part near the centre that the blade does not reach is a smaller sector of the same angle."], "clean": ["The cleaned area is the big sector with the small sector taken away."], "square": ["The shaded part is what is left of the square tile, so we find the whole square first."], "quarters": ["Four quarter circles together make one whole circle, so we find one circle's area."], "left": ["The part left is the square with the circle parts taken away."], "quarter": ["A quarter circle is one quarter of a whole circle."], "segment": ["A segment is a sector with its triangle cut off, so we take the triangle away."], "leaf": ["The leaf shape is made of two equal segments back to back."], "sector": ["The angle at the centre out of 360° tells what fraction of the circle the sector is."], "outer-r2": ["A sector's area uses the radius squared, so multiply the longer radius by itself."], "inner-r2": ["Square the shorter radius too: multiply it by itself."], "r2": ["A circle's area uses the radius squared, so multiply the radius by itself."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: say({ "outer-r2": "The radius squared", "inner-r2": "The smaller radius squared", r2: "The radius squared", outer: "Sector out to the blade's tip", inner: "Sector the blade does not reach", clean: "Area cleaned", square: "The tile", quarters: "Four quarter circles = one circle", left: "Area left", quarter: "Quarter circle", segment: "One segment (quarter circle − triangle)", leaf: "The leaf (two segments)", sector: "The lit sector" }),
+    stepWhy: (s)=>["Square the radius, multiply by the given pi and the sector fraction, then combine or subtract the areas that make up the required region."],
+    explain: showEarly,
     domain: [[0, 3], [0, 42], [0, 56], [0, 7]],
     keep: wipOk,
     cap: 300,
@@ -2875,16 +2900,25 @@ B09.push(
     parse: none,
     reject: (p) => (holOk(p) ? null : "Pipes with radii 3.5 to 42 cm (inner smaller, the wall at most half the outer radius) and lengths from the outer diameter up to 140 cm, in steps of 5 cm."),
     prompt: ([ask, R, r, h]) => `A hollow metal pipe is ${h} cm long. Its outer radius is ${D(7 * R, 2)} cm and its inner radius is ${D(7 * r, 2)} cm. Taking π = 22/7, find ${["its curved surface area, outside and inside together, in cm²", "its total surface area (outside, inside and the two ring-shaped ends), in cm²", "the volume of metal in it, in cm³"][ask]}.`,
-    solve: (p) => {
-      const [ask, R, r, h] = p;
-      const [Ro, ri] = [q(7 * R, 2), q(7 * r, 2)];
-      const out = qm(qm(PI7, q(2 * h, 1)), Ro);
-      const inn = qm(qm(PI7, q(2 * h, 1)), ri);
-      const ring = qm(PI7, qs(qm(Ro, Ro), qm(ri, ri)));
-      const Rr = num(qs(qm(Ro, Ro), qm(ri, ri)));
-      const squares = [op2("outer-sq", "multiply", CYL, num(Ro), num(Ro), num(qm(Ro, Ro))), op2("inner-sq", "multiply", CYL, num(ri), num(ri), num(qm(ri, ri))), op2("sq-diff", "subtract", CYL, num(qm(Ro, Ro)), num(qm(ri, ri)), Rr)];
-      const steps = ask === 2 ? [...squares, step("ring", "subtract", CYL, ["πR²", "πr²"], dec(ring)), step("volume", "multiply", CYL, [num(ring), h], num(holAns(p)))] : [step("diam-out", "add", CYL, [num(Ro), num(Ro)], 7 * R), step("round-out", "multiply", CYL, ["22/7", 7 * R], 22 * R), op2("times-length-out", "multiply", CYL, 22 * R, h, 22 * R * h), step("outside", "multiply", CYL, ["π", 7 * R, h], dec(out)), step("diam-in", "add", CYL, [num(ri), num(ri)], 7 * r), step("round-in", "multiply", CYL, ["22/7", 7 * r], 22 * r), op2("times-length-in", "multiply", CYL, 22 * r, h, 22 * r * h), step("inside", "multiply", CYL, ["π", 7 * r, h], dec(inn)), ...(ask === 1 ? [...squares, step("ring-area", "multiply", CYL, ["22/7", Rr], num(ring)), step("ends", "add", CYL, [num(ring), num(ring)], num(qm(q(2, 1), ring)))] : []), step("total", "add", CYL, ask === 1 ? [dec(out), dec(inn), dec(qm(q(2, 1), ring))] : [dec(out), dec(inn)], dec(holAns(p)))];
-      return { steps, answer: num(holAns(p)) };
+    solve: (p)=>{
+      const [ask,R,r,h]=p,w=stepModel(CYL);
+      const ro=7*R/2,ri=7*r/2;
+      const ring=()=>{
+        const u=op2("outer-sq","multiply",CYL,ro,ro,ro*ro),v=op2("inner-sq","multiply",CYL,ri,ri,ri*ri);
+        w.steps.push(u,v);
+        const outer={id:u.id,value:Number(u.value)},inner={id:v.id,value:Number(v.value)};
+        const gap=w.subtract("sq-diff",outer,inner);
+        return w.multiply("ring-area",22,w.divide("cancel-seven",gap,7));
+      };
+      if(ask===2)w.multiply("volume",ring(),h);
+      else {
+        const dout=w.add("diam-out",ro,ro),din=w.add("diam-in",ri,ri);
+        const outside=w.multiply("times-length-out",w.multiply("round-out",22,w.divide("outer-sevenths",dout,7)),h);
+        const inside=w.multiply("times-length-in",w.multiply("round-in",22,w.divide("inner-sevenths",din,7)),h);
+        const curved=w.add(ask===1?"curved-total":"total",outside,inside);
+        if(ask===1){const end=ring();w.add("total",curved,w.add("ends",end,end));}
+      }
+      return {steps:w.steps,answer:num(holAns(p))};
     },
     // independent: the ring is found by Simpson's rule (thin circles of radius ρ from r to R), the curved parts by unrolling
     // (circumference by Simpson round the circle) with the true π, rescaled to π = 22/7
@@ -2909,11 +2943,8 @@ B09.push(
       return [B("difference-squared", "conceptual", CYL, "(R − r)² was used. The metal's cross-section is πR² − πr², not π(R − r)².", num(qm(qm(PI7, qm(qs(Ro, ri), qs(Ro, ri))), q(h, 1)))), B("outer-only", "procedural", CYL, "The whole cylinder's volume was found. Take away the hollow inside: πr²h.", num(qm(qm(PI7, qm(Ro, Ro)), q(h, 1))))];
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "outside": ["The outside curved surface unrolls into a rectangle: the distance round × the length."], "inside": ["The inside of a hollow pipe has its own curved surface, using the inner radius."], "total": ["All the surfaces that are painted or covered are added together."], "ends": ["Each end is a ring, and there are two of them."], "ring": ["A ring is the big circle with the small circle taken away."], "volume": ["The metal is a ring-shaped slice stacked through the length, so we multiply its area by the length."], "outer-sq": ["Each end is a ring: the big circle πR² with the hole πr² taken out. Square the outer radius first."], "inner-sq": ["Square the inner radius too, for the hole."], "sq-diff": ["Both circles have π, so take the squares away first: π(R² − r²)."], "ring-area": ["Now multiply by π to get the area of one ring-shaped end."], "diam-out": ["The distance round a circle is π × diameter, and the diameter is the radius twice over."], "diam-in": ["The inner diameter is the inner radius twice over."], "round-out": ["The outside unrolls into a rectangle whose width is the distance round the outside, 2πR."], "times-length-out": ["The rectangle is as long as the pipe, so multiply the distance round by the length."], "round-in": ["The inside unrolls too, into a rectangle as wide as the distance round the inside, 2πr."], "times-length-in": ["Multiply the distance round the inside by the pipe's length."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: say({ "outer-sq": "Outer radius squared, R²", "inner-sq": "Inner radius squared, r²", "sq-diff": "Take away the squares, R² − r²", "ring-area": "One ring-shaped end", "diam-out": "Outer diameter", "diam-in": "Inner diameter", "round-out": "Distance round the outside (π × diameter)", "round-in": "Distance round the inside (π × diameter)", "times-length-out": "Times the length", "times-length-in": "Times the length", outside: "Outside curved surface", inside: "Inside curved surface", ends: "Two ring-shaped ends", total: "Total", ring: "Area of the ring", volume: "Volume of metal" }),
+    stepWhy: (s)=>["For curved surfaces, multiply each circumference by the length. For an end or volume, subtract the inner circle area from the outer circle area, using the given value of pi."],
+    explain: showEarly,
     domain: [[0, 2], [2, 12], [1, 11], [15, 140]],
     keep: holOk,
     cap: 400,
@@ -2994,10 +3025,14 @@ B09.push(
       const { a, b } = dwData(p);
       return DW[p[0]].text(a, b);
     },
-    solve: (p) => {
-      const { a, b, ans } = dwData(p);
-      const k = p[0] === 1 ? 0 : p[0] === 2 ? 1 : 2;
-      return { steps: [step("shift", "multiply", DEC, [a, b, 10 ** k], k ? `${D(Math.round(num(val(a)!) * 10 ** k))} ÷ ${D(Math.round(num(val(b)!) * 10 ** k))}` : `${a} ÷ ${b}`), step("divide", "divide", DEC, [a, b], dec(ans))], answer: num(ans) };
+    solve: (p)=>{
+      const {a,b,ans}=dwData(p),w=stepModel(DEC), k=p[0]===1?0:p[0]===2?1:2;
+      const x=readEarly(w,"read-dividend",num(val(a)!)),y=readEarly(w,"read-divisor",num(val(b)!));
+      const factor=k?readEarly(w,"place-shift-factor",10**k):1;
+      const L=k?w.multiply("scale-dividend",x,factor):x;
+      const R=k?w.multiply("scale-divisor",y,factor):y;
+      w.divide("divide",L,R);
+      return {steps:w.steps,answer:num(ans)};
     },
     // independent: multiply back exactly: answer × divisor = dividend
     validate: (p, v) => {
@@ -3015,11 +3050,8 @@ B09.push(
       ];
     },
     variants: () => [],
-    stepWhy: (s) => {
-      const w: Record<string, string[]> = { "shift": ["Multiplying both numbers by the same power of 10 does not change the answer to a division, and it makes the divisor a whole number."], "divide": ["With a whole-number divisor, the division is done in the usual way."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
-    },
-    explain: (s) => (s.id === "shift" ? `Make the divisor a whole number: ${s.value}` : `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`),
+    stepWhy: (s)=>["Scale both numbers by the same power of ten to make the divisor whole, then divide."],
+    explain: showEarly,
     domain: [[0, 3], [4, 2500], [3, 95]],
     keep: dwOk,
     cap: 400,
