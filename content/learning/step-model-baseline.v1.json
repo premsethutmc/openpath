@@ -246,36 +246,6 @@
   "anumean": {
    "opaque": 60
   },
-  "aoabseq": {
-   "opaque": 30
-  },
-  "aoagp": {
-   "opaque": 30
-  },
-  "aobinexp": {
-   "opaque": 30
-  },
-  "aocq": {
-   "opaque": 30
-  },
-  "aogpcv": {
-   "arity": 30
-  },
-  "aogpuse": {
-   "arity": 16
-  },
-  "aomulti": {
-   "arity": 30
-  },
-  "aopfint": {
-   "opaque": 6
-  },
-  "aosub": {
-   "arity": 5
-  },
-  "aoven3": {
-   "arity": 5
-  },
   "apamgm": {
    "opaque": 56
   },

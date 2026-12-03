@@ -3,6 +3,23 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-02",
+   "status": "waiting for approval",
+   "pr": 435,
+   "title": "Actual working for ten more algebra and series question types",
+   "what": "Break it down now works both absolute-value cases, shows how overlapping groups are counted, builds binomial coefficients and complex roots, and calculates geometric sums and partial-fraction coefficients. The questions, answer choices and answers are unchanged.",
+   "links": [
+    {
+     "label": "Absolute-value equations (child’s view)",
+     "href": "/year/#try-skill=MATH.algebra.absolute-value"
+    },
+    {
+     "label": "Geometric series (child’s view)",
+     "href": "/year/#try-skill=MATH.algebra.geometric-sequences"
+    },
+    {
+     "label": "Partial fractions (child’s view)",
+     "href": "/year/#try-skill=MATH.algebra.partial-fractions"
    "date": "2026-12-03",
    "status": "waiting for approval",
    "pr": 433,

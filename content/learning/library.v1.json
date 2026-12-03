@@ -10997,9 +10997,11 @@
      ],
      "math": [
       "Write the recurring decimal 2.626262…",
-      "The recurring part is 31/50 + 31/50 × 1/100 + …: a GP with r = 1/100",
-      "S∞ = a/(1 − r): 31/50 ÷ 99/100 = 62/99",
-      "Add the whole-number part 2: 260/99"
+      "Find the place value: 10^2 = 100",
+      "Find the denominator after subtracting the ratio: 100 − 1 = 99",
+      "Find the geometric sum: 62 ÷ 99 = 62/99",
+      "Read the whole-number part: 2",
+      "Add the whole part: 2 + 62/99 = 260/99"
      ]
     },
     {
@@ -11010,8 +11012,12 @@
      ],
      "math": [
       "Consider the geometric series −9 + 6 − 4 + ⋯. Which statement is true?",
-      "r = −2/3: |r| < 1, so the series converges",
-      "So: The series converges, and its sum to infinity is −27/5"
+      "Find the common ratio: (−2) ÷ 3 = −2/3",
+      "Compare |r| with 1: 2/3 < 1, so it converges.",
+      "Find the numerator of 1 − r: 3 − (−2) = 5",
+      "Scale the first term: (−9) × 3 = −27",
+      "Find the sum to infinity: (−27) ÷ 5 = −27/5",
+      "Choose the matching statement: The series converges, and its sum to infinity is −27/5"
      ]
     }
    ],
@@ -58360,8 +58366,9 @@
      ],
      "math": [
       "A = {a, b, c, d, e, f, g, h, i, j, k}. How many non-empty proper subsets does A have?",
-      "Each of the 11 elements is either in a subset or not: 2¹¹ = 2048 subsets",
-      "So the number asked for is 2046"
+      "Count the independent decisions: 11 elements, each in or out.",
+      "Raise two to the number of elements: 2¹¹ = 2048",
+      "Remove the excluded subsets: 2048 − 2 = 2046"
      ]
     },
     {
@@ -58421,7 +58428,12 @@
      ],
      "math": [
       "In a survey of students of a class in a Coimbatore school, 13 play cricket, 4 play football and 13 play kabaddi; 1 plays both cricket and football, 1 plays both football and kabaddi, 5 play both kabaddi and cricket, and 1 plays all three. How many students play at least one of the three games?",
-      "n(A ∪ B ∪ C) = 13 + 4 + 13 − 1 − 1 − 5 + 1 = 24"
+      "Add the membership counts: 13 + 4 = 17",
+      "Add the membership counts: 17 + 13 = 30",
+      "Add the membership counts: 1 + 1 = 2",
+      "Add the membership counts: 2 + 5 = 7",
+      "Subtract an overlap: 30 − 7 = 23",
+      "Add back the triple overlap: 23 + 1 = 24"
      ]
     },
     {
@@ -59262,8 +59274,12 @@
      ],
      "math": [
       "Solve |x + 6| = 10. Give every solution, separated by commas.",
-      "|A| = 10 means A = 10 or A = −10: x + 6 = 10 or x + 6 = −10",
-      "Divide by 1: x = −16 or x = 4"
+      "Consider two equations: x + 6 = 10 or x + 6 = −10",
+      "Positive case: isolate the x term: 10 − 6 = 4",
+      "Positive case: solve for x: 4 ÷ 1 = 4",
+      "Negative case: isolate the x term: −10 − 6 = −16",
+      "Negative case: solve for x: −16 ÷ 1 = −16",
+      "Keep both solutions: x = −16 or x = 4"
      ],
      "role": "concept",
      "instance": "gen:aoabseq:1,6,10"
@@ -59300,8 +59316,12 @@
        ],
        "math": [
         "Solve |5x − 6| = 7. Give every solution, separated by commas.",
-        "|A| = 7 means A = 7 or A = −7: 5x − 6 = 7 or 5x − 6 = −7",
-        "Divide by 5: x = −1/5 or x = 13/5"
+        "Consider two equations: 5x − 6 = 7 or 5x − 6 = −7",
+        "Positive case: isolate the x term: 7 − (−6) = 13",
+        "Positive case: solve for x: 13 ÷ 5 = 13/5",
+        "Negative case: isolate the x term: −7 − (−6) = −1",
+        "Negative case: solve for x: −1 ÷ 5 = −1/5",
+        "Keep both solutions: x = −1/5 or x = 13/5"
        ],
        "role": "worked-example",
        "instance": "gen:aoabseq:5,-6,7"
@@ -59324,8 +59344,12 @@
        ],
        "math": [
         "Solve |2x − 5| = 6. Give every solution, separated by commas.",
-        "|A| = 6 means A = 6 or A = −6: 2x − 5 = 6 or 2x − 5 = −6",
-        "Divide by 2: x = −1/2 or x = 11/2"
+        "Consider two equations: 2x − 5 = 6 or 2x − 5 = −6",
+        "Positive case: isolate the x term: 6 − (−5) = 11",
+        "Positive case: solve for x: 11 ÷ 2 = 11/2",
+        "Negative case: isolate the x term: −6 − (−5) = −1",
+        "Negative case: solve for x: −1 ÷ 2 = −1/2",
+        "Keep both solutions: x = −1/2 or x = 11/2"
        ],
        "widget": {
         "type": "numberline",
@@ -59658,6 +59682,8 @@
      ],
      "math": [
       "Find ∫",
+      "Read the two constants: numerator x − 3; denominator x",
+      "Cancel the x terms to find the remainder: 0 + (−3) = −3",
       "Write the integrand as 1 + −3/x",
       "Integrate term by term (∫ 1/(x − a) dx = log|x − a|): x − 3 log|x| + C"
      ]
@@ -59885,8 +59911,11 @@
      ],
      "math": [
       "Find the number of distinct arrangements in a row of the 9 letters A, A, A, A, A, B, B, B, B, where equal letters are identical.",
-      "If all letters were different: 9! = 362880",
-      "Divide by the shuffles of equal letters: 362880 ÷ (120 × 24 × 1) = 126"
+      "First count all orders as distinct: 9! = 362880",
+      "Shuffles of the first group: 5! = 120",
+      "Shuffles of the second group: 4! = 24",
+      "Combine the group shuffles: 120 × 24 = 2880",
+      "Remove repeated counts: 362880 ÷ 2880 = 126"
      ],
      "role": "worked-example",
      "instance": "gen:aomulti:5,4,0"
@@ -60176,8 +60205,12 @@
      ],
      "math": [
       "Expand (2x − 4)² using the binomial theorem.",
-      "Row 2 of Pascal's triangle: 1, 2, 1",
-      "Multiply each by the powers of 2x and −4: 4x² − 16x + 16"
+      "Use the coefficients from Pascal’s triangle: row 2 gives 1, 2, 1",
+      "Work out the numeric power: 2² = 4",
+      "Multiply to build this term’s coefficient: 2 × 2 = 4",
+      "Multiply to build this term’s coefficient: 4 × (−4) = −16",
+      "Work out the numeric power: (−4)² = 16",
+      "Write the coefficients beside descending powers: 4x² − 16x + 16"
      ]
     },
     {
@@ -60408,9 +60441,14 @@
      ],
      "math": [
       "Find the sum to infinity of the arithmetico-geometric series 4 + 7(1/4) + 10(1/4)² + 13(1/4)³ + ⋯",
-      "Subtract r times the series from itself: S(1 − r) = 4 + 3r + 3r² + ⋯",
-      "The geometric part sums to 3/4/(1 − 1/4), so S(1 − r) = 5",
-      "Divide by 1 − r = 3/4: S = 20/3"
+      "Subtract the shifted series: S(1 − r) = 4 + 3r + 3r² + ⋯",
+      "Subtract the ratio numerator: 4 − 1 = 3",
+      "Find the geometric numerator: 3 × 1 = 3",
+      "Write the first term over the same denominator: 4 × 3 = 12",
+      "Add both numerators: 12 + 3 = 15",
+      "Multiply the numerator by q: 15 × 4 = 60",
+      "Multiply the denominator by q − p: 3 × 3 = 9",
+      "Find the sum S: 60 ÷ 9 = 20/3"
      ],
      "tip": "Only the geometric part was summed, as if every coefficient were the first one; the coefficients grow by d each time.",
      "role": "concept",
@@ -60450,9 +60488,14 @@
        ],
        "math": [
         "Find the sum to infinity of the arithmetico-geometric series 7 + 12(3/4) + 17(3/4)² + 22(3/4)³ + ⋯",
-        "Subtract r times the series from itself: S(1 − r) = 7 + 5r + 5r² + ⋯",
-        "The geometric part sums to 15/4/(1 − 3/4), so S(1 − r) = 22",
-        "Divide by 1 − r = 1/4: S = 88"
+        "Subtract the shifted series: S(1 − r) = 7 + 5r + 5r² + ⋯",
+        "Subtract the ratio numerator: 4 − 3 = 1",
+        "Find the geometric numerator: 5 × 3 = 15",
+        "Write the first term over the same denominator: 7 × 1 = 7",
+        "Add both numerators: 7 + 15 = 22",
+        "Multiply the numerator by q: 22 × 4 = 88",
+        "Multiply the denominator by q − p: 1 × 1 = 1",
+        "Find the sum S: 88 ÷ 1 = 88"
        ],
        "role": "worked-example",
        "instance": "gen:aoagp:7,5,3,4"
@@ -60475,9 +60518,14 @@
        ],
        "math": [
         "Find the sum to infinity of the arithmetico-geometric series 6 + 12(2/3) + 18(2/3)² + 24(2/3)³ + ⋯",
-        "Subtract r times the series from itself: S(1 − r) = 6 + 6r + 6r² + ⋯",
-        "The geometric part sums to 4/(1 − 2/3), so S(1 − r) = 18",
-        "Divide by 1 − r = 1/3: S = 54"
+        "Subtract the shifted series: S(1 − r) = 6 + 6r + 6r² + ⋯",
+        "Subtract the ratio numerator: 3 − 2 = 1",
+        "Find the geometric numerator: 6 × 2 = 12",
+        "Write the first term over the same denominator: 6 × 1 = 6",
+        "Add both numerators: 6 + 12 = 18",
+        "Multiply the numerator by q: 18 × 3 = 54",
+        "Multiply the denominator by q − p: 1 × 1 = 1",
+        "Find the sum S: 54 ÷ 1 = 54"
        ],
        "role": "strategy",
        "instance": "gen:aoagp:6,6,2,3"
@@ -60588,9 +60636,14 @@
      ],
      "math": [
       "Solve x² + 3x + 10 = 0 over the complex numbers. The roots are p + qi and p − qi with q > 0; write the pair (p, q).",
-      "b² − 4ac = −31 < 0: the roots are not real",
-      "√(−31) = √31i",
-      "x = (−3 ± √(b² − 4ac))/2, so (p, q) = (−3/2, √31/2)"
+      "Build the discriminant: 3 × 3 = 9",
+      "Build the discriminant: 4 × 1 = 4",
+      "Build the discriminant: 4 × 10 = 40",
+      "Find the discriminant: 9 − 40 = −31",
+      "Find the common denominator: 2 × 1 = 2",
+      "Find the real part: (−3) ÷ 2 = −3/2",
+      "Divide the magnitude of the imaginary numerator by 2a: √(31) ÷ 2 = √31/2",
+      "Read off the requested pair (real part, positive imaginary magnitude): (−3/2, √31/2)"
      ],
      "tip": "√(31) was not divided by 2a = 2; the whole of −b ± √(b² − 4ac) is divided by 2a.",
      "role": "concept",
@@ -60632,9 +60685,14 @@
        ],
        "math": [
         "Solve x² + 3x + 11 = 0 over the complex numbers. The roots are p + qi and p − qi with q > 0; write the pair (p, q).",
-        "b² − 4ac = −35 < 0: the roots are not real",
-        "√(−35) = √35i",
-        "x = (−3 ± √(b² − 4ac))/2, so (p, q) = (−3/2, √35/2)"
+        "Build the discriminant: 3 × 3 = 9",
+        "Build the discriminant: 4 × 1 = 4",
+        "Build the discriminant: 4 × 11 = 44",
+        "Find the discriminant: 9 − 44 = −35",
+        "Find the common denominator: 2 × 1 = 2",
+        "Find the real part: (−3) ÷ 2 = −3/2",
+        "Divide the magnitude of the imaginary numerator by 2a: √(35) ÷ 2 = √35/2",
+        "Read off the requested pair (real part, positive imaginary magnitude): (−3/2, √35/2)"
        ],
        "role": "worked-example",
        "instance": "gen:aocq:1,3,11"
@@ -60657,9 +60715,14 @@
        ],
        "math": [
         "Solve x² + 3x + 16 = 0 over the complex numbers. The roots are p + qi and p − qi with q > 0; write the pair (p, q).",
-        "b² − 4ac = −55 < 0: the roots are not real",
-        "√(−55) = √55i",
-        "x = (−3 ± √(b² − 4ac))/2, so (p, q) = (−3/2, √55/2)"
+        "Build the discriminant: 3 × 3 = 9",
+        "Build the discriminant: 4 × 1 = 4",
+        "Build the discriminant: 4 × 16 = 64",
+        "Find the discriminant: 9 − 64 = −55",
+        "Find the common denominator: 2 × 1 = 2",
+        "Find the real part: (−3) ÷ 2 = −3/2",
+        "Divide the magnitude of the imaginary numerator by 2a: √(55) ÷ 2 = √55/2",
+        "Read off the requested pair (real part, positive imaginary magnitude): (−3/2, √55/2)"
        ],
        "role": "strategy",
        "instance": "gen:aocq:1,3,16"

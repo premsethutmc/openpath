@@ -556,7 +556,7 @@
    "kind": "card",
    "competency": "MATH.algebra.absolute-value",
    "title": "Solve equations and inequalities involving absolute value",
-   "hash": "51f80d4a",
+   "hash": "f5fbaf3c",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1245,7 +1245,7 @@
    "kind": "card",
    "competency": "MATH.algebra.quadratic-complex",
    "title": "Solve quadratics over complex numbers",
-   "hash": "afe0e182",
+   "hash": "e7f0ab08",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5112,7 +5112,7 @@
    "kind": "card",
    "competency": "MATH.sequences.agp-hp",
    "title": "Work with arithmetico-geometric and harmonic progressions",
-   "hash": "6cb383e6",
+   "hash": "7c5c332e",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -16980,7 +16980,7 @@
    "kind": "help",
    "competency": "MATH.algebra.absolute-value",
    "title": "Solving |ax + b| = c",
-   "hash": "3257ccc5",
+   "hash": "f35dc414",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17004,7 +17004,7 @@
    "kind": "help",
    "competency": "MATH.sequences.agp-hp",
    "title": "The sum to infinity of an arithmetico-geometric series",
-   "hash": "3b8e7dea",
+   "hash": "59d4acad",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17059,7 +17059,7 @@
    "kind": "help",
    "competency": "MATH.algebra.binomial",
    "title": "Expanding (ax + b)ⁿ",
-   "hash": "703dc446",
+   "hash": "19893a0b",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17173,7 +17173,7 @@
    "kind": "help",
    "competency": "MATH.algebra.quadratic-complex",
    "title": "Solving a quadratic with negative discriminant over ℂ",
-   "hash": "dcee693f",
+   "hash": "fed5df10",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17343,7 +17343,7 @@
    "kind": "help",
    "competency": "MATH.algebra.geometric-sequences",
    "title": "Does a geometric series converge, and to what?",
-   "hash": "5885b7a0",
+   "hash": "c14d4eeb",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17433,7 +17433,7 @@
    "kind": "help",
    "competency": "MATH.algebra.geometric-sequences",
    "title": "Using the sum to infinity: recurring decimals, a bouncing ball, nested shapes",
-   "hash": "d1b7e6d0",
+   "hash": "9d758d53",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17565,7 +17565,7 @@
    "kind": "help",
    "competency": "MATH.algebra.permutations",
    "title": "Arrangements when some objects are identical",
-   "hash": "093ced43",
+   "hash": "dbc9b049",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17670,7 +17670,7 @@
    "kind": "help",
    "competency": "MATH.algebra.partial-fractions",
    "title": "Integrating by partial fractions or by decomposition",
-   "hash": "3f78e274",
+   "hash": "8dd8805c",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17860,7 +17860,7 @@
    "kind": "help",
    "competency": "MATH.algebra.sets",
    "title": "Counting subsets and proper subsets of a finite set",
-   "hash": "346bd9e8",
+   "hash": "26a82429",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17891,7 +17891,7 @@
    "kind": "help",
    "competency": "MATH.algebra.sets",
    "title": "Counting with three overlapping sets in a survey",
-   "hash": "bbb85172",
+   "hash": "c7cfe913",
    "source": "rule",
    "from": "steps",
    "classes": [
