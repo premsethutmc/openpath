@@ -452,7 +452,7 @@ const F: Def[] = [
     },
     reject: ([a, b]) => (a === 0 || b === 0 || Math.abs(a) > 12 || Math.abs(b) > 12 || a + b === 0 ? "Only (x + a)(x + b) with non-zero whole numbers up to 12 and a + b not 0 is supported." : null),
     prompt: ([a, b]) => `Expand (x ${signed(a)})(x ${signed(b)}) = x² + □x ${signed(a * b)}. What number goes in the box (it may be negative)?`,
-    solve: ([a, b]) => ({ steps: [{ id: "outer", op: "multiply", competency: "MATH.algebra.identities", inputs: ["x", b], value: b }, { id: "inner", op: "multiply", competency: "MATH.algebra.identities", inputs: [a, "x"], value: a }, { id: "collect", op: "add", competency: "MATH.number.integer-add", inputs: [a, b], value: a + b }], answer: a + b }),
+    solve: ([a, b]) => ({ steps: [{ id: "outer", op: "form outer term", competency: "MATH.algebra.identities", inputs: ["x", b], value: b }, { id: "inner", op: "form inner term", competency: "MATH.algebra.identities", inputs: [a, "x"], value: a }, { id: "collect", op: "add", competency: "MATH.number.integer-add", inputs: [a, b], value: a + b }], answer: a + b }),
     validate: ([a, b], v) => typeof v === "number" && [2, 5].every((x) => (x + a) * (x + b) === x * x + v * x + a * b),
     bugs: ([a, b]) => [
       { id: "product-for-sum", kind: "conceptual", competency: "MATH.algebra.identities", says: `The two numbers were multiplied for the x term; ${a} × ${b} is the number at the end, and the x term collects ${a}x and ${b}x.`, predict: a * b },
@@ -463,7 +463,7 @@ const F: Def[] = [
     stepWhy: (s) => (s.id === "collect"
         ? ["The two x terms are like terms, so they can be added into one."]
         : ["Each term in one bracket multiplies each term in the other. These are the two products that give x terms."]),
-    explain: (s) => (s.id === "collect" ? `${neg(s.inputs[0])}x + ${par(s.inputs[1])}x = ${neg(show(s.value))}x` : s.id === "outer" ? `x × ${par(s.inputs[1])} = ${neg(s.inputs[1])}x` : `${par(s.inputs[0])} × x = ${neg(s.inputs[0])}x`),
+    explain: (s) => s.id === "collect" ? `Add the two coefficients to get ${s.value} for the x term.` : `Distribute to get the corresponding term with coefficient ${s.value}.`,
   },
   {
     id: "dpow",

@@ -6,61 +6,6 @@
   "adbarmk": {
    "opaque": 30
   },
-  "aeconv": {
-   "opaque": 60
-  },
-  "aeconvu": {
-   "opaque": 60
-  },
-  "aedivm": {
-   "opaque": 60
-  },
-  "aemix": {
-   "opaque": 60
-  },
-  "aemulm": {
-   "opaque": 60
-  },
-  "aerat": {
-   "opaque": 30
-  },
-  "aerev": {
-   "arity": 18
-  },
-  "affrule": {
-   "opaque": 30
-  },
-  "afletter": {
-   "opaque": 30
-  },
-  "afpaint": {
-   "opaque": 30
-  },
-  "afrot": {
-   "arity": 25
-  },
-  "agbod": {
-   "opaque": 60
-  },
-  "agdec": {
-   "opaque": 30
-  },
-  "agfta": {
-   "opaque": 29,
-   "arity": 1
-  },
-  "agmeas": {
-   "opaque": 30
-  },
-  "agpctd": {
-   "arity": 30
-  },
-  "agptest": {
-   "opaque": 18
-  },
-  "agspdc": {
-   "opaque": 60
-  },
   "ahid": {
    "opaque": 23
   },
@@ -348,9 +293,6 @@
   },
   "dist": {
    "opaque": 30
-  },
-  "expand": {
-   "opaque": 60
   }
  }
 }

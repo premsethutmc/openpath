@@ -19,7 +19,19 @@ const op2 = (id: string, op: "multiply" | "divide" | "add" | "subtract", own: st
 };
 const primesOf = (n: number) => { const out: number[] = []; for (let p = 2; n > 1; p++) while (n % p === 0) { out.push(p); n /= p; } return out; };
 import { evaluate, parse } from "../answer-types";
-import { divisionFiled } from "../step-model";
+import { divisionFiled, stepModel, type Operand, type StepModel } from "../step-model";
+const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
+const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
+  if(!rs.length)return 0;
+  return rs.reduce<Operand>((t,x,i)=>i===0?x:w.add(i===rs.length-1?id:`${id}-${i}`,t,x),0);
+};
+const readEarly=(w:StepModel,id:string,v:number):Operand=>{w.named(id,"read",[],v);return {id,value:v};};
+const showEarly=(s:Step):string=>{
+ const op=({add:"+",subtract:"−",multiply:"×",divide:"÷"} as Record<string,string>)[s.op];
+ if(s.op==="quotient"||s.op==="remainder")return `Divide ${s.inputs[0]} by ${s.inputs[1]}. The ${s.op==="quotient"?"whole-number quotient":"remainder"} is ${s.value}.`;
+ return op&&s.inputs.length===2?`Work out ${s.inputs[0]} ${op} ${s.inputs[1]} = ${s.value}.`:`The working gives ${s.value}.`;
+};
+
 
 const SPD = "MATH.measurement.time-speed-intro";
 const DEC = "MATH.number.decimal-operations";
@@ -207,14 +219,13 @@ export const B07: Def[] = [
     // [a, t1, b, t2]: Anu-side child covers a m each minute for t1 minutes, the other b m each minute for t2 minutes
     reject: ([a, t1, b, t2]) => (a < 20 || a > 80 || b < 20 || b > 80 || t1 < 2 || t1 > 6 || t2 < 2 || t2 > 6 || a === b || t1 === t2 || a * t1 === b * t2 ? "Two different steady speeds (20 to 80 m a minute) over different times of 2 to 6 minutes, and different distances." : null),
     prompt: ([a, t1, b, t2]) => `The table shows how far ${name(a + t1)} and ${name(a + t1 + 6)} cycled and how long each took, each at a steady speed. How many metres in 1 minute does the faster child cycle?`,
-    solve: ([a, t1, b, t2]) => ({
-      steps: [
-        { id: "first", op: "divide", competency: SPD, inputs: [name(a + t1), a * t1, t1], value: a },
-        { id: "second", op: "divide", competency: SPD, inputs: [name(a + t1 + 6), b * t2, t2], value: b },
-        { id: "compare", op: "compare", competency: SPD, inputs: [a, b], value: Math.max(a, b) },
-      ],
-      answer: Math.max(a, b),
-    }),
+    solve: ([a,t1,b,t2])=>{
+      const w=stepModel(SPD);
+      const first=w.divide("first",a*t1,t1),second=w.divide("second",b*t2,t2);
+      const ans=Math.max(first.value,second.value);
+      w.named("compare","compare speeds",[first,second],ans);
+      return {steps:w.steps,answer:ans};
+    },
     // independent: for each child, search for the steady speed that fits (speed × time = distance), then take the larger
     validate: ([a, t1, b, t2], v) => {
       const fit = (d: number, t: number) => {
@@ -233,10 +244,8 @@ export const B07: Def[] = [
       ];
     },
     variants: () => [],
-    stepWhy: (st) => (st.id === "compare"
-        ? ["Both speeds now say how far is gone in one minute, so the bigger number is the faster one."]
-        : ["The two took different times, so we find how far each goes in one minute. Then they can be compared fairly."]),
-    explain: (st) => (st.id === "compare" ? `${st.inputs[0]} and ${st.inputs[1]} metres a minute: the faster speed is ${st.value} metres a minute` : `${st.inputs[0]}: ${st.inputs[1]} m ÷ ${st.inputs[2]} minutes = ${st.value} m in each minute`),
+    stepWhy: (s)=>["Divide each distance by its time, then compare the two speeds in the same units."],
+    explain: (s)=>s.id==="compare"?`Choose the larger speed: ${s.value}.`:showEarly(s),
     domain: [[20, 80], [2, 6], [20, 80], [2, 6]],
     keep: ([a, t1, b, t2]) => a < b && t1 !== t2 && a * t1 !== b * t2 && a * t1 <= 400 && b * t2 <= 400 && (a % 5 === 0 || b % 5 === 0),
     cap: 400,
@@ -266,15 +275,13 @@ export const B07: Def[] = [
     // [x, y, op]: x tenths (1.1 to 19.9), y hundredths (1.01 to 9.99); op 0: x + y, op 1: x − y
     reject: ([x, y, op]) => (x < 11 || x > 199 || y < 101 || y > 999 || x % 10 === 0 || y % 10 === 0 || (op !== 0 && op !== 1) || (op === 1 && 10 * x <= y) ? "A number with tenths and a number with hundredths (1.01 to 9.99), added, or subtracted when the answer is positive." : null),
     prompt: ([x, y, op]) => `Work out ${dec(x, 1)} ${op ? "−" : "+"} ${dec(y, 2)}.`,
-    solve: ([x, y, op]) => {
-      const r = op ? 10 * x - y : 10 * x + y;
-      return {
-        steps: [
-          { id: "line-up", op: "rewrite", competency: DTEN, inputs: [dec(x, 1), dec(10 * x, 2, true)], value: dec(10 * x, 2, true) },
-          { id: "combine", op: op ? "subtract" : "add", competency: DEC, inputs: [dec(10 * x, 2, true), dec(y, 2), op ? "−" : "+"], value: dec(r, 2) },
-        ],
-        answer: dec(r, 2),
-      };
+    solve: ([x,y,op])=>{
+      const w=stepModel(DEC);
+      const left=readEarly(w,"line-up",x/10),right=readEarly(w,"second-decimal",y/100);
+      const a=op?w.subtract("combine",left,right):w.add("combine",left,right);
+      const ans=dec(op?10*x-y:10*x+y,2);
+      w.named("result","write decimal",[a],ans);
+      return {steps:w.steps,answer:ans};
     },
     // independent: undo the operation with ordinary numbers (answer − y, or answer + y) and compare with x
     validate: ([x, y, op], v) => {
@@ -301,10 +308,8 @@ export const B07: Def[] = [
       return decDistract(r, 2, [], [r + 10, r - 10, r + 100, r - 100, r + 1]);
     },
     variants: () => [],
-    stepWhy: (st) => (st.id === "line-up"
-        ? ["Only the same places can be added or taken away, so we line up the decimal points. Zeros at the end of a decimal do not change it."]
-        : ["With the points lined up, we work column by column from the right, carrying or regrouping just as with whole numbers."]),
-    explain: (st) => (st.id === "line-up" ? `Line up the decimal points: ${st.inputs[0]} = ${st.inputs[1]}` : `${st.inputs[0]} ${st.inputs[2]} ${st.inputs[1]} = ${st.value}, column by column from the hundredths`),
+    stepWhy: (s)=>["Line up the decimal points so tenths and hundredths stay in the correct columns."],
+    explain: (s)=>s.id==="result"?`Write the result as ${s.value}.`:showEarly(s),
     domain: [[11, 199], [101, 999], [0, 1]],
     cap: 500,
     difficulty: ([x, y, op]) => (x < 100 && op === 0 ? 1 : op === 0 || x >= 100 ? 2 : 3),
@@ -911,23 +916,11 @@ export const B07: Def[] = [
       return null;
     },
     prompt: ([f, a, b, c]) => `Work out ${FORMS[f].show(a, b, c)}.`,
-    solve: ([f, a, b, c]) => {
-      const steps =
-        f === 0 || f === 1 || f === 4
-          ? [
-              { id: "first", op: f === 4 ? "divide" : "multiply", competency: OOO, inputs: [b, c, f === 4 ? "÷" : "×"], value: f === 4 ? b / c : b * c },
-              { id: "then", op: f === 1 ? "subtract" : "add", competency: OOO, inputs: [a, f === 4 ? b / c : b * c, f === 1 ? "−" : "+"], value: bodValue(f, a, b, c) },
-            ]
-          : f === 2 || f === 5
-            ? [
-                { id: "bracket", op: f === 2 ? "add" : "subtract", competency: OOO, inputs: f === 2 ? [a, b, "+"] : [b, c, "−"], value: f === 2 ? a + b : b - c },
-                { id: "then", op: "multiply", competency: OOO, inputs: f === 2 ? [a + b, c, "×"] : [a, b - c, "×"], value: bodValue(f, a, b, c) },
-              ]
-            : [
-                { id: "left", op: "subtract", competency: OOO, inputs: [a, b, "−"], value: a - b },
-                { id: "then", op: "add", competency: OOO, inputs: [a - b, c, "+"], value: a - b + c },
-              ];
-      return { steps, answer: bodValue(f, a, b, c) };
+    solve: ([f,a,b,c])=>{
+      const w=stepModel(OOO);
+      const first=f===0||f===1?w.multiply("first",b,c):f===4?w.divide("first",b,c):f===2?w.add("bracket",a,b):f===5?w.subtract("bracket",b,c):w.subtract("left",a,b);
+      const ans=f===1?w.subtract("then",a,first):f===2?w.multiply("then",first,c):f===5?w.multiply("then",a,first):f===3?w.add("then",first,c):w.add("then",a,first);
+      return {steps:w.steps,answer:ans.value};
     },
     // independent: read the written expression with the general expression parser and evaluate it
     validate: ([f, a, b, c], v) => {
@@ -953,21 +946,8 @@ export const B07: Def[] = [
       return out;
     },
     variants: () => [],
-    stepWhy: (st) => (st.id === "first"
-        ? ["The rule is to multiply and divide before adding and taking away, so everyone gets the same answer."]
-        : st.id === "bracket"
-          ? ["Brackets are worked out first, because they group what belongs together."]
-          : st.id === "left"
-            ? ["When adding and taking away are left, we work from left to right."]
-            : ["With the stronger operation done, we finish what is left."]),
-    explain: (st) =>
-      st.id === "first"
-        ? `${st.inputs[2] === "÷" ? "Divide" : "Multiply"} first: ${st.inputs[0]} ${st.inputs[2]} ${st.inputs[1]} = ${st.value}`
-        : st.id === "bracket"
-          ? `Brackets first: ${st.inputs[0]} ${st.inputs[2]} ${st.inputs[1]} = ${st.value}`
-          : st.id === "left"
-            ? `Left to right: ${st.inputs[0]} − ${st.inputs[1]} = ${st.value}`
-            : `Then ${st.inputs[0]} ${st.inputs[2]} ${st.inputs[1]} = ${st.value}`,
+    stepWhy: (s)=>["Do brackets first, then multiplication or division, then addition or subtraction. Operations of equal rank go left to right."],
+    explain: showEarly,
     domain: [[0, 5], [2, 40], [2, 12], [2, 12]],
     cap: 600,
     difficulty: ([f, a, b, c]) => (f === 2 || f === 3 ? (a + b * c < 60 ? 1 : 2) : bodValue(f, a, b, c) <= 60 ? 2 : 3),
@@ -1098,7 +1078,11 @@ export const B07: Def[] = [
     },
     reject: ([x]) => (x < 1 || x > 150 || x % 100 === 0 ? "A whole-number percentage from 1% to 150% (not 100%)." : null),
     prompt: ([x]) => `Write ${x}% as a decimal.`,
-    solve: ([x]) => ({ steps: [{ id: "hundredths", op: "divide", competency: PCT, inputs: [x], value: dec(x, 2) }], answer: dec(x, 2) }),
+    solve: ([x])=>{
+      const w=stepModel(PCT),r=w.divide("hundredths",x,100),ans=dec(x,2);
+      w.named("result","write decimal",[r],ans);
+      return {steps:w.steps,answer:ans};
+    },
     // independent: the decimal × 100 must give back the percentage
     validate: ([x], v) => {
       const n = Number(String(v));
@@ -1112,8 +1096,8 @@ export const B07: Def[] = [
       ]),
     distractors: ([x]) => decDistract(10 * x, 3, [x * 100, x, x * 1000], [10 * x + 100, 10 * x + 10, 10 * (100 - x), 10 * (100 + x)]),
     variants: () => [],
-    stepWhy: () => ["Percent means out of 100, so a percent is a number of hundredths. Dividing by 100 gives it as a decimal."],
-    explain: (st) => `${st.inputs[0]}% = ${st.inputs[0]}/100 = ${st.value}`,
+    stepWhy: (s)=>["Percent means per hundred, so divide by one hundred to write a decimal."],
+    explain: (s)=>s.id==="result"?`Write the equivalent decimal: ${s.value}.`:showEarly(s),
     domain: [[1, 150]],
     keep: ([x]) => x !== 100,
     difficulty: ([x]) => (x % 10 === 0 && x < 100 ? 1 : x < 100 ? 2 : 3),
@@ -1914,17 +1898,14 @@ B07.push(
     parse: none,
     reject: (p) => (measOk(p) ? null : "1.1 to 9.9 of the larger unit and up to 95 cm or 950 g, m or mL, added or taken away."),
     prompt: ([ctx, A, y, op]) => MEAS[ctx].thing(dec(A, 1), measY(ctx, y), op, name(A + y)),
-    solve: (p) => {
-      const [ctx, A, y, op] = p;
-      const { units: u, f, k } = measAns(p);
-      const sm = measY(ctx, y);
-      return {
-        steps: [
-          { id: "convert", op: "convert", competency: "MATH.measurement.unit-conversions", inputs: [sm, MEAS[ctx].small, f, MEAS[ctx].big], value: dec(sm, k) },
-          { id: "combine", op: op ? "subtract" : "add", competency: DEC, inputs: [dec(A, 1), dec(sm, k), op ? "−" : "+", MEAS[ctx].big], value: dec(u, k) },
-        ],
-        answer: dec(u, k),
-      };
+    solve: (p)=>{
+      const [ctx,A,y,op]=p,{units,f,k}=measAns(p),w=stepModel(DEC);
+      const sm=measY(ctx,y), start=readEarly(w,"larger-amount",A/10), factor=readEarly(w,"unit-factor",f);
+      const value=w.op("convert","divide",[sm,factor],{competency:"MATH.measurement.unit-conversions"});
+      const result=op?w.subtract("combine",start,value):w.add("combine",start,value);
+      const ans=dec(units,k);
+      w.named("result","write decimal measure",[result],ans);
+      return {steps:w.steps,answer:ans};
     },
     // independent: change the answer back into the smaller unit and undo the adding or taking away
     validate: ([ctx, A, y, op], v) => {
@@ -1953,10 +1934,8 @@ B07.push(
       return [u + f / 10, u - f / 10, u + f].filter((x) => x > 0).map((x) => String(Math.round((x / f) * 1e6) / 1e6));
     },
     variants: () => [],
-    stepWhy: (st) => (st.id === "convert"
-        ? ["Measures must be in the same unit before we add or take away, so we change the smaller unit into the bigger one."]
-        : ["Now both are in the same unit, so we line up the decimal points and work column by column."]),
-    explain: (st) => (st.id === "convert" ? `${st.inputs[0]} ${st.inputs[1]} = ${st.inputs[0]} ÷ ${st.inputs[2]} = ${st.value} ${st.inputs[3]}` : `${st.inputs[0]} ${st.inputs[3]} ${st.inputs[2]} ${st.inputs[1]} ${st.inputs[3]} = ${st.value} ${st.inputs[3]}, with the decimal points lined up`),
+    stepWhy: (s)=>["Change the smaller measurement into the bigger unit before adding or subtracting the amounts."],
+    explain: (s)=>s.id==="result"?`Write the measurement as ${s.value}.`:showEarly(s),
     domain: [[0, 3], [11, 99], [1, 19], [0, 1]],
     keep: measOk,
     cap: 400,
@@ -2284,11 +2263,22 @@ B07.push(
     parse: none,
     reject: (p) => (ptOk(p) ? null : "Primes from 50 to 999 (mode 0, so the test really ends with \"prime\"); odd numbers from 101 to 999 with no factor 3 or 5 (mode 1)."),
     prompt: ([mode, n]) => (mode === 0 ? `To decide whether ${n} is prime, ${name(n)} divides it by the primes 2, 3, 5, 7, … in order. If none of them divides ${n} exactly, what is the largest prime ${name(n)} needs to have tried before saying ${n} is prime?` : `What is the smallest prime factor of ${n}? (If ${n} is prime, write ${n}.)`),
-    solve: ([mode, n]) => {
-      const r = Math.floor(Math.sqrt(n));
-      if (mode === 0) return { steps: [{ id: "root", op: "square-root", competency: "MATH.number.square-roots", inputs: [n], value: r }, { id: "prime", op: "largest-prime", competency: PRI, inputs: [r], value: lastPrimeTest(n) }], answer: lastPrimeTest(n) };
-      const p = spf(n);
-      return { steps: [{ id: "root", op: "square-root", competency: "MATH.number.square-roots", inputs: [n], value: r }, { id: "try", op: "divide", competency: PRI, inputs: [n, r], value: p === n ? "no prime up to the square root divides it" : `${p} divides it: ${n} = ${p} × ${n / p}` }], answer: p };
+    solve: ([mode,n])=>{
+      const w=stepModel(PRI),r=Math.floor(Math.sqrt(n));
+      w.named("root","round square root down",[n],r);
+      if(mode===0){
+        const ans=lastPrimeTest(n);
+        w.named("prime","choose largest prime within bound",[r],ans);
+        return {steps:w.steps,answer:ans};
+      }
+      const p=spf(n);
+      for(let d=2;d<=r;d++){
+        if(spf(d)!==d)continue;
+        const rem=w.remainder(`test-${d}`,n,d);
+        if(rem.value===0){w.divide("exact-division",n,d);break;}
+      }
+      w.named("result","read first prime factor",[n,r],p);
+      return {steps:w.steps,answer:p};
     },
     // independent: mode 0, the answer must be prime, its square at most n, and no larger prime's square at most n;
     // mode 1, try EVERY number from 2 upwards (no square-root shortcut)
@@ -2319,12 +2309,8 @@ B07.push(
       return [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31].filter((q) => q !== a && (mode === 0 || n % q !== 0)).slice(0, 4);
     },
     variants: () => [],
-    stepWhy: (st) => (st.id === "root"
-        ? ["If a number has a factor bigger than its square root, it also has a partner factor smaller than the root. So we only need to test up to the square root."]
-        : st.id === "prime"
-          ? ["Every factor can be broken into prime factors, so testing the primes up to the square root is enough."]
-          : ["We try each prime up to the square root. The first that divides is the smallest prime factor; if none divides, the number is prime."]),
-    explain: (st) => (st.id === "root" ? `√${st.inputs[0]} is a little more than ${st.value} (${st.value}² = ${Number(st.value) ** 2})` : st.id === "prime" ? `The largest prime not more than ${st.inputs[0]} is ${st.value}` : `Try the primes up to ${st.inputs[1]}: ${st.value}`),
+    stepWhy: (s)=>["Check primes up to the square root. The first exact divisor is the smallest prime factor; if none divides, the number is prime."],
+    explain: (s)=>s.id==="root"?`Round the square root down to ${s.value}.`:s.id==="result"?`Read the smallest prime factor: ${s.value}.`:showEarly(s),
     domain: [[0, 1], [50, 999]],
     keep: ptOk,
     cap: 400,
@@ -2438,7 +2424,7 @@ B07.push(
     solve: ([ask, e]) => {
       const { a, b } = ftaExp(e);
       const ex = a.map((x, i) => (ask === 0 ? Math.min(x, b[i]) : Math.max(x, b[i])));
-      return { steps: [{ id: "powers", op: ask === 0 ? "lowest-powers" : "highest-powers", competency: EUC, inputs: [ftaText(a), ftaText(b)], value: ftaText(ex) }, ...ftaProducts(ex), { id: "multiply", op: "multiply", competency: EUC, inputs: [ftaText(ex)], value: fromExp(ex) }], answer: fromExp(ex) };
+      return { steps: [{ id: "powers", op: ask === 0 ? "lowest-powers" : "highest-powers", competency: EUC, inputs: [ftaText(a), ftaText(b)], value: ftaText(ex) }, ...ftaProducts(ex), { id: "multiply", op: "read prime product", competency: EUC, inputs: [ftaText(ex)], value: fromExp(ex) }], answer: fromExp(ex) };
     },
     // independent: from the numbers themselves, search downwards for the largest common factor or upwards through the multiples
     validate: ([ask, e], v) => {

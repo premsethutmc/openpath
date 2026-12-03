@@ -14,4 +14,5 @@
   "aihollow", "aiwiper", "ajbase", "ajci", "ajcmul", "ajrat", "ajrcmp", "ajrq", "ajrstd", "ajsqm", "akcollatz", "akdig", "akfmean", "akscalc",
   "akshift", "aksmag", "akthink", "asbinmv", "asbinom", "ascinv", "ascloc", "ascmod", "asconj", "ascop", "asdcos", "asdemo", "aslang", "aslocpar",
   "aslocus", "aspolm", "asroot", "assect3", "asskew", "astotp", "aazero", "abcurved", "abkg", "abneed", "acaddten", "acbalance", "acelhm", "acmissing",
-  "acmoneyadd", "acstory", "acstory4", "acstory9", "actrain",
+  "acmoneyadd", "acstory", "acstory4", "acstory9", "actrain", "aeconv", "aeconvu", "aedivm", "aemix", "aemulm", "aerat", "aerev", "expand", "affrule",
+  "afletter", "afpaint", "afrot", "agbod", "agdec", "agfta", "agmeas", "agpctd", "agptest", "agspdc",
