@@ -3,45 +3,6 @@
  "sample": 30,
  "note": "Per family: sampled steps that claim arithmetic which is wrong, opaque (an operand is not a number) or has the wrong number of operands. May only go down: see frontend/src/learning/step-model.test.ts.",
  "families": {
-  "aazero": {
-   "opaque": 7
-  },
-  "abcurved": {
-   "opaque": 30
-  },
-  "abkg": {
-   "opaque": 30
-  },
-  "abneed": {
-   "arity": 1
-  },
-  "acaddten": {
-   "opaque": 30
-  },
-  "acbalance": {
-   "opaque": 30
-  },
-  "acelhm": {
-   "opaque": 44
-  },
-  "acmissing": {
-   "opaque": 30
-  },
-  "acmoneyadd": {
-   "opaque": 60
-  },
-  "acstory": {
-   "opaque": 16
-  },
-  "acstory4": {
-   "opaque": 30
-  },
-  "acstory9": {
-   "opaque": 30
-  },
-  "actrain": {
-   "opaque": 44
-  },
   "adbarmk": {
    "opaque": 30
   },

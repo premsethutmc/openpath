@@ -6,7 +6,19 @@
  */
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { factSlip, near } from "../family-kit";
-import { divisionFiled } from "../step-model";
+import { divisionFiled, stepModel, type Operand, type StepModel } from "../step-model";
+const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
+const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
+  if(!rs.length)return 0;
+  return rs.reduce<Operand>((t,x,i)=>i===0?x:w.add(i===rs.length-1?id:`${id}-${i}`,t,x),0);
+};
+const readEarly=(w:StepModel,id:string,v:number):Operand=>{w.named(id,"read",[],v);return {id,value:v};};
+const showEarly=(s:Step):string=>{
+ const op=({add:"+",subtract:"−",multiply:"×",divide:"÷"} as Record<string,string>)[s.op];
+ if(s.op==="quotient"||s.op==="remainder")return `Divide ${s.inputs[0]} by ${s.inputs[1]}. The ${s.op==="quotient"?"whole-number quotient":"remainder"} is ${s.value}.`;
+ return op&&s.inputs.length===2?`Work out ${s.inputs[0]} ${op} ${s.inputs[1]} = ${s.value}.`:`The working gives ${s.value}.`;
+};
+
 
 const MENTAL = "MATH.number.mental-arithmetic";
 const NL = "MATH.number.number-line";
@@ -81,16 +93,12 @@ export const B03: Def[] = [
       return a < 11 || a > 899 || a % 10 === 0 || k < 1 || k > 9 || (u !== 0 && u !== 1) || (op !== 0 && op !== 1) || r < 1 || r > 999 ? "A 2- or 3-digit number plus or minus a few tens or hundreds, staying between 1 and 999." : null;
     },
     prompt: ([a, k, u, op]) => `Work it out in your head: ${a} ${op ? "−" : "+"} ${k * (u ? 100 : 10)} = ?`,
-    solve: ([a, k, u, op]) => {
-      const P = u ? 100 : 10;
-      const r = a + (op ? -1 : 1) * k * P;
-      return {
-        steps: [
-          { id: "place", op: "identify", competency: PV, inputs: [k * P, u ? "hundreds" : "tens"], value: k },
-          { id: "change", op: op ? "subtract" : "add", competency: MENTAL, inputs: [a, k, u ? "hundreds" : "tens", op ? "−" : "+"], value: r },
-        ],
-        answer: r,
-      };
+    solve: ([a,k,u,op])=>{
+      const w=stepModel(MENTAL), P=u?100:10;
+      w.named("place","identify place",[u?"hundreds":"tens"],k);
+      const change=w.multiply("place-value",k,P);
+      const r=op?w.subtract("change",a,change):w.add("change",a,change);
+      return {steps:w.steps,answer:r.value};
     },
     // independent: count on (or back) in tens or hundreds, one jump at a time
     validate: ([a, k, u, op], v) => {
@@ -115,10 +123,8 @@ export const B03: Def[] = [
       return out.filter((b) => b.predict !== r);
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "place"
-        ? ["Adding a round number like hundreds or tens only changes that one place, so we first see how many of which place we are adding."]
-        : ["Counting on or back in hundreds or tens changes only that digit, and the other digits stay as they are."]),
-    explain: (s) => (s.id === "place" ? `${s.inputs[0]} is ${s.value} ${s.inputs[1]}` : `Count ${s.inputs[3] === "−" ? "back" : "on"} ${s.inputs[1]} ${s.inputs[2]} from ${s.inputs[0]}: ${s.value}`),
+    stepWhy: (s)=>["Work out how many units the tens or hundreds make. Count on to add, or back to subtract."],
+    explain: (s)=>s.id==="place" ? `The change is ${s.value} ${s.inputs[0]}.` : showEarly(s),
     domain: [[11, 899], [1, 9], [0, 1], [0, 1]],
     cap: 400,
     difficulty: ([a, k, u, op]) => {
@@ -761,15 +767,13 @@ export const B03: Def[] = [
     // level@1: one-step stories with small whole numbers are Grade 2 (prerequisite review only)
     grade: () => 2,
     prompt: ([op, i, j, c]) => story(op, i, j, c),
-    solve: ([op, i, j]) => {
-      const [a, b, ans, what] = op === 0 ? [10 + i, j, 10 + i + j, "add"] : op === 1 ? [10 + i + j, j, 10 + i, "take away"] : op === 2 ? [i, j, i * j, "multiply"] : [i * j, i, j, "share"];
-      return {
-        steps: [
-          { id: "choose", op: "choose operation", competency: OPC, inputs: [what], value: op },
-          { id: "work", op: String(what), competency: op < 2 ? (op ? SUB : ADD) : op === 2 ? GROUPS : SHARE, inputs: [a as number, b as number, what], value: ans as number },
-        ],
-        answer: ans as number,
-      };
+    solve: ([op,i,j])=>{
+      const w=stepModel(OPC);
+      const a=op===0?10+i:op===1?10+i+j:op===2?i:i*j, b=op===3?i:j;
+      const what=["add","take away","multiply","share"][op];
+      w.named("choose","choose operation",[what],op);
+      const o=w.op("work",(["add","subtract","multiply","divide"] as const)[op],[a,b],{competency:[ADD,SUB,GROUPS,SHARE][op]});
+      return {steps:w.steps,answer:o.value};
     },
     // independent: act the story out with counters
     validate: ([op, i, j], v) => {
@@ -799,10 +803,8 @@ export const B03: Def[] = [
       ];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "choose"
-        ? ["The words of the story tell us what happens: joining is adding, taking away is subtracting, equal groups is multiplying, sharing equally is dividing."]
-        : ["Now we work out the sum we chose, using the numbers in the story."]),
-    explain: (s) => (s.id === "choose" ? (["The story puts things together: add", "Some are taken away: subtract", "There are equal groups: multiply", "It is shared equally: divide"][Number(s.value)]) : `${s.inputs[0]} ${({ add: "+", "take away": "−", multiply: "×", share: "÷" } as Record<string, string>)[String(s.inputs[2])]} ${s.inputs[1]} = ${s.value}`),
+    stepWhy: (s)=>["Choose the operation from what happens in the story, then work it out."],
+    explain: (s)=>s.id==="choose"?["Put the groups together by adding.","Take away to find what remains.","Multiply the number of equal groups by the size of each.","Divide to share equally."][Number(s.value)]:showEarly(s),
     domain: [[0, 3], [2, 9], [2, 9], [0, 2]],
     cap: 400,
     difficulty: ([op, i, j]) => (op < 2 && 10 + i + j <= 20 ? 1 : op < 2 ? 2 : 3),
@@ -966,16 +968,11 @@ export const B03: Def[] = [
       return a <= b || a - b + c > 40 || c === b ? "The box is a whole number up to 40, and the sides do not just repeat." : null;
     },
     prompt: ([f, a, b, c]) => `What number goes in the box to make both sides equal? ${sentence(f, a, b, c)}`,
-    solve: ([f, a, b, c]) => {
-      const left = f < 2 ? a + b : a - b;
-      const x = f < 2 ? left - c : left + c;
-      return {
-        steps: [
-          { id: "left", op: f < 2 ? "add" : "subtract", competency: f < 2 ? ADD : SUB, inputs: [a, b], value: left },
-          { id: "box", op: f < 2 ? "subtract" : "add", competency: EQ, inputs: [left, c, f < 2 ? "−" : "+"], value: x },
-        ],
-        answer: x,
-      };
+    solve: ([f,a,b,c])=>{
+      const w=stepModel(EQ);
+      const left=w.op("left",f<2?"add":"subtract",[a,b],{competency:f<2?ADD:SUB});
+      const out=f<2?w.subtract("box",left,c):w.add("box",left,c);
+      return {steps:w.steps,answer:out.value};
     },
     // independent: put the answer in the box and work out both sides
     validate: ([f, a, b, c], v) => {
@@ -993,10 +990,8 @@ export const B03: Def[] = [
             { id: "took-away", kind: "procedural", competency: EQ, says: `${c} was taken away again; the box must be ${c} MORE than ${a - b}, so that taking ${c} from it leaves ${a - b}.`, predict: a - b - c >= 0 ? a - b - c : null },
           ],
     variants: () => [],
-    stepWhy: (s) => (s.id === "left"
-        ? ["An equals sign means both sides are worth the same. We work out the side we fully know first."]
-        : ["The other side must come to the same number. The box is whatever is still needed to make it equal."]),
-    explain: (s) => (s.id === "left" ? `The left side is ${s.inputs[0]} ${s.op === "add" ? "+" : "−"} ${s.inputs[1]} = ${s.value}` : `The right side must also be ${s.inputs[0]}, so the box is ${s.inputs[0]} ${s.inputs[2]} ${s.inputs[1]} = ${s.value}`),
+    stepWhy: (s)=>["Work out the left side first. The other side must have the same value, so undo the operation to find the box."],
+    explain: showEarly,
     domain: [[0, 2], [2, 20], [2, 20], [1, 20]],
     cap: 400,
     difficulty: ([f, a, b]) => (f === 0 && a + b <= 20 ? 1 : f === 2 ? 3 : 2),
@@ -1034,15 +1029,12 @@ export const B03: Def[] = [
       return null;
     },
     prompt: ([f, u, k]) => `What number goes in the box? ${missingText(f, u, k)}`,
-    solve: ([f, u, k]) => {
-      const [op, x, y, comp] = f === 0 ? ["subtract", u + k, k, SUB] : f === 1 ? ["subtract", u + k, k, SUB] : f === 2 ? ["add", u - k, k, ADD] : ["divide", k * u, k, "MATH.number.multiplication-tables"];
-      return {
-        steps: [
-          { id: "undo", op: String(op), competency: MISS, inputs: [String(op)], value: f },
-          { id: "work", op: String(op), competency: String(comp), inputs: [x as number, y as number], value: u },
-        ],
-        answer: u,
-      };
+    solve: ([f,u,k])=>{
+      const w=stepModel(MISS);
+      const [op,x,y,comp]=f<2?["subtract",u+k,k,SUB] as const:f===2?["add",u-k,k,ADD] as const:["divide",k*u,k,"MATH.number.multiplication-tables"] as const;
+      w.named("undo","choose inverse operation",[op],f);
+      const a=w.op("work",op,[x,y],{competency:comp});
+      return {steps:w.steps,answer:a.value};
     },
     // independent: substitute the answer into the box and check the sentence is true
     validate: ([f, u, k], v) => {
@@ -1059,10 +1051,8 @@ export const B03: Def[] = [
       ];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "undo"
-        ? ["To find a missing number we undo what was done to it. Taking away undoes adding, and dividing undoes multiplying."]
-        : ["Working back from the number we know leads us to the missing number."]),
-    explain: (s) => (s.id === "undo" ? ["Undo the adding: take away", "Undo the taking away: take away from the first number", "Undo the taking away: add it back", "Undo the multiplying: divide"][Number(s.value)] : `${s.inputs[0]} ${s.op === "add" ? "+" : s.op === "divide" ? "÷" : "−"} ${s.inputs[1]} = ${s.value}`),
+    stepWhy: (s)=>["Undo the known operation to get the missing number."],
+    explain: (s)=>s.id==="undo"?["Take away to undo addition.","Take the known difference away from the first number.","Add back to undo subtraction.","Divide to undo multiplication."][Number(s.value)]:showEarly(s),
     domain: [[0, 3], [2, 20], [2, 20]],
     cap: 400,
     difficulty: ([f, u, k]) => (f === 0 && u + k <= 20 ? 1 : f === 3 || f === 1 ? 3 : 2),
@@ -1562,19 +1552,24 @@ export const B03: Def[] = [
     },
     keep: ([a, ap5, b, bp5, op]) => (op ? ap5 < bp5 : ap5 + bp5 >= 20) || (a + b + ap5 + bp5) % 6 === 0,
     prompt: ([a, ap5, b, bp5, op]) => `₹${a}.${pad2(5 * ap5)} ${op ? "−" : "+"} ₹${b}.${pad2(5 * bp5)} = ? Write the answer in rupees, like 4.50.`,
-    solve: ([a, ap5, b, bp5, op]) => {
-      const A = 100 * a + 5 * ap5;
-      const B = 100 * b + 5 * bp5;
-      const T = op ? A - B : A + B;
-      const pa = 5 * ap5;
-      const pb = 5 * bp5;
-      return {
-        steps: [
-          { id: "paise", op: op ? "subtract" : "add", competency: MONEY, inputs: [pa, pb, op ? "−" : "+", op ? (pa < pb ? 1 : 0) : pa + pb >= 100 ? 1 : 0], value: op ? (pa < pb ? pa + 100 - pb : pa - pb) : (pa + pb) % 100 },
-          { id: "rupees", op: op ? "subtract" : "add", competency: op ? SUBR : "MATH.number.addition-regroup", inputs: [a, b, op ? "−" : "+", op ? (pa < pb ? 1 : 0) : pa + pb >= 100 ? 1 : 0], value: Math.floor(T / 100) },
-        ],
-        answer: money(T),
-      };
+    solve: ([a,ap5,b,bp5,op])=>{
+      const w=stepModel(MONEY),pa=5*ap5,pb=5*bp5;
+      let v:Operand,r:Operand;
+      if(op){
+        const borrow=pa<pb;
+        const ready=borrow?w.add("borrow-paise",pa,100):pa;
+        v=w.subtract("paise",ready,pb);
+        const rupees=borrow?w.subtract("borrow-rupee",a,1):a;
+        r=w.op("rupees","subtract",[rupees,b],{competency:SUBR});
+      }else{
+        const q=w.add("paise-sum",pa,pb),carry=q.value>=100;
+        v=carry?w.subtract("paise",q,100):q;
+        const t=w.op("rupees","add",[a,b],{competency:"MATH.number.addition-regroup"});
+        r=carry?w.add("carry-rupee",t,1):t;
+      }
+      const ans=money(100*valEarly(r)+valEarly(v));
+      w.named("result","assemble money",[r,v],ans);
+      return {steps:w.steps,answer:ans};
     },
     // independent: count everything in paise (₹1 = 100 paise) with loops, and compare with the answer read as paise
     validate: ([a, ap5, b, bp5, op], v) => {
@@ -1606,14 +1601,8 @@ export const B03: Def[] = [
       return [money(T + 100), ...(T >= 100 ? [money(T - 100)] : []), money(T + 10), ...(T >= 10 ? [money(T - 10)] : [])];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "paise"
-        ? ["We work with the paise first, because 100 paise make ₹1. Extra paise can carry into the rupees, or a rupee can be broken into paise."]
-        : ["Then we work with the rupees, including any rupee carried from or broken for the paise."]),
-    explain: (s) => {
-      const carry = Number(s.inputs[3]);
-      if (s.id === "paise") return s.inputs[2] === "+" ? `Paise: ${s.inputs[0]} + ${s.inputs[1]} = ${Number(s.inputs[0]) + Number(s.inputs[1])}${carry ? `, which is ₹1 and ${s.value} paise` : ""}` : `Paise: ${carry ? `change ₹1 into 100 paise, ${Number(s.inputs[0]) + 100}` : s.inputs[0]} − ${s.inputs[1]} = ${s.value}`;
-      return s.inputs[2] === "+" ? `Rupees: ${s.inputs[0]} + ${s.inputs[1]}${carry ? " + 1 carried" : ""} = ₹${s.value}` : `Rupees: ${carry ? `${Number(s.inputs[0]) - 1}` : s.inputs[0]} − ${s.inputs[1]} = ₹${s.value}`;
-    },
+    stepWhy: (s)=>["Work in rupees and paise. Borrow or carry one rupee as 100 paise only when needed."],
+    explain: (s)=>s.id==="result"?`Put the rupees and paise together: ${s.value}.`:showEarly(s),
     domain: [[1, 30], [0, 19], [1, 20], [0, 19], [0, 1]],
     cap: 400,
     difficulty: ([a, ap5, b, bp5, op]) => {
@@ -1646,10 +1635,13 @@ export const B03: Def[] = [
     // level@1: adding and taking away within 9 is Grade 1 (prerequisite review only)
     grade: () => 1,
     prompt: ([op, a, b, c]) => story9(op, a, b, c),
-    solve: ([op, a, b]) => ({
-      steps: [st("choose", "choose operation", OPC, [op ? "take away" : "add"], op), st("work", op ? "subtract" : "add", op ? SUB : ADD, [a, b, op ? "−" : "+"], op ? a - b : a + b)],
-      answer: op ? a - b : a + b,
-    }),
+    solve: ([op,a,b])=>{
+      const w=stepModel(op?SUB:ADD);
+      w.named("choose","choose operation",[op?"take away":"add"],op,{competency:OPC});
+      const first=readEarly(w,"first-amount",a), second=readEarly(w,"second-amount",b);
+      const r=op?w.subtract("work",first,second):w.add("work",first,second);
+      return {steps:w.steps,answer:r.value};
+    },
     // independent: act the story out with counters, one at a time
     validate: ([op, a, b], v) => {
       let n = 0;
@@ -1675,10 +1667,8 @@ export const B03: Def[] = [
       return [r + 1, r + 2, ...(r > 1 ? [r - 1] : [])];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "choose"
-        ? ["The words of the story tell us what happens: if more come or groups join, we add; if some go away, we take away."]
-        : ["Now we work out the sum we chose, using the numbers in the story."]),
-    explain: (s) => (s.id === "choose" ? (s.value ? "Some go away: take away" : "More come, or two groups are put together: add") : `${s.inputs[0]} ${s.inputs[2]} ${s.inputs[1]} = ${s.value}`),
+    stepWhy: (s)=>["The story tells whether to add more or take some away."],
+    explain: (s)=>s.id==="choose"?(s.value?"Some go away, so take away.":"More arrive, so add."):showEarly(s),
     domain: [[0, 1], [1, 9], [1, 8], [0, 3]],
     difficulty: ([op, a, b]) => (op === 0 && b <= 2 ? 1 : op === 1 && a - b <= 2 ? 3 : 2),
     figure: ([, a]) => ({ type: "dots", count: a, rows: 1 }),
@@ -2004,13 +1994,17 @@ export const B03: Def[] = [
         ? `A function in the school hall starts at ${pm(S)} and ends at ${pm(E)} How long does it last? Write the answer as (hours, minutes), for example (2, 15).`
         : `A cricket practice starts at ${pm(S)} and lasts ${pl3(dh, "hour")} ${pl3(5 * dm5, "minute")}. At what time does it end? Write the time as (hours, minutes): for example, (5, 25) means 5:25 p.m.`;
     },
-    solve: ([sh, sm5, dh, dm5, mode]) => {
-      const S = 60 * sh + 5 * sm5;
-      const D = 60 * dh + 5 * dm5;
-      const E = S + D;
-      return mode === 0
-        ? { steps: [st("to-hour", "count on", TIME, [pm(S), pm(Math.ceil(S / 60) * 60)], Math.ceil(S / 60) * 60 - S), st("hours", "count on", TIME, [pm(Math.ceil(S / 60) * 60), pm(Math.floor(E / 60) * 60)], Math.floor(E / 60) - Math.ceil(S / 60)), st("rest", "count on", TIME, [pm(Math.floor(E / 60) * 60), pm(E)], E % 60), st("total", "add", TIME, [Math.ceil(S / 60) * 60 - S, E % 60], `(${dh}, ${5 * dm5})`)], answer: `(${dh}, ${5 * dm5})` }
-        : { steps: [st("hours", "add", TIME, [pm(S), dh], pm(S + 60 * dh)), st("minutes", "add", TIME, [pm(S + 60 * dh), 5 * dm5], pm(E))], answer: `(${Math.floor(E / 60)}, ${E % 60})` };
+    solve: ([sh,sm5,dh,dm5,mode])=>{
+      const w=stepModel(TIME),S=60*sh+5*sm5,D=60*dh+5*dm5,E=S+D;
+      w.named("clock","read clock",[],mode===0?`Read the start ${pm(S)} and end ${pm(E)}`:`Read the start at ${pm(S)}`);
+      const hour=readEarly(w,"minutes-per-hour",60);
+      const start=readEarly(w,"start-in-minutes",S);
+      const other=readEarly(w,mode===0?"finish-in-minutes":"duration-in-minutes",mode===0?E:D);
+      const use=mode===0?w.subtract("duration",other,start):w.add("end-minutes",start,other);
+      const min=w.remainder("minutes-left",use,hour), h=w.divide("whole-hours",w.subtract("minutes-in-full-hours",use,min),hour);
+      const out=`(${h.value}, ${min.value})`;
+      w.named("result","assemble hours and minutes",[h,min],out);
+      return {steps:w.steps,answer:out};
     },
     // independent: run a clock forward one minute at a time
     validate: ([sh, sm5, dh, dm5, mode], v) => {
@@ -2060,18 +2054,8 @@ export const B03: Def[] = [
       return [`(${h + 1}, ${m})`, `(${h}, ${(m + 10) % 60})`, `(${h - 1}, ${m})`, `(${h}, ${(m + 50) % 60})`];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "total"
-        ? ["The whole time is the minutes before and after the whole hours, plus the whole hours in between."]
-        : s.id === "minutes"
-          ? ["After the hours are added, we add the minutes to reach the end time."]
-          : s.id === "hours" && typeof s.inputs[1] === "number"
-            ? ["Adding the whole hours first keeps the minutes the same and is quick to do."]
-            : s.id === "to-hour"
-              ? ["Counting up to the next o'clock first breaks the time into easy parts."]
-              : s.id === "hours"
-                ? ["From one o'clock time to another, we count whole hours."]
-                : ["Last, we count the minutes from the o'clock time to the end time."]),
-    explain: (s) => (s.id === "total" ? `${s.inputs[0]} minutes and ${s.inputs[1]} minutes with the whole hours in between: ${s.value}` : s.id === "hours" && typeof s.inputs[1] === "number" ? `${s.inputs[0]} + ${pl3(Number(s.inputs[1]), "hour")} = ${s.value}` : s.id === "minutes" ? `${s.inputs[0]} + ${s.inputs[1]} minutes = ${s.value}` : `From ${s.inputs[0]} to ${s.inputs[1]}: ${s.value}`),
+    stepWhy: (s)=>["Work in minutes to add a duration or subtract the start time. Each whole hour is 60 minutes."],
+    explain: (s)=>s.id==="clock"?`${s.value}.`:s.id==="result"?`Write the hours and leftover minutes: ${s.value}.`:showEarly(s),
     domain: [[1, 8], [0, 11], [1, 3], [0, 11], [0, 1]],
     cap: 400,
     difficulty: ([, sm5, , dm5, mode]) => (dm5 === 0 || sm5 === 0 ? 1 : mode === 0 ? (5 * sm5 > (5 * sm5 + 5 * dm5) % 60 ? 3 : 2) : 5 * sm5 + 5 * dm5 >= 60 ? 3 : 2),
@@ -2634,9 +2618,12 @@ export const B03: Def[] = [
     parse: none,
     reject: ([op, x, c]) => (op < 0 || op > 1 || x < 0 || x > 39 || c < 0 || c > 3 ? "Four-digit numbers in one of four situations." : null),
     prompt: ([op, x, c]) => story4(op, x, c),
-    solve: ([op, x]) => {
-      const [a, b] = s4nums(op, x);
-      return { steps: [st("choose", "choose operation", OPC, [op ? "take away" : "add"], op), st("work", op ? "subtract" : "add", "MATH.number.multi-digit-add-subtract", [a, b, op ? "−" : "+"], op ? a - b : a + b)], answer: op ? a - b : a + b };
+    solve: ([op,x])=>{
+      const [a,b]=s4nums(op,x),w=stepModel("MATH.number.multi-digit-add-subtract");
+      w.named("choose","choose operation",[op?"take away":"add"],op,{competency:OPC});
+      const first=readEarly(w,"first-amount",a),second=readEarly(w,"second-amount",b);
+      const r=op?w.subtract("work",first,second):w.add("work",first,second);
+      return {steps:w.steps,answer:r.value};
     },
     // independent: the inverse — the answer added to (or taken from) the second number gives the first (or the total)
     validate: ([op, x], v) => {
@@ -2661,10 +2648,8 @@ export const B03: Def[] = [
       return [r + 100, r - 10, r + 1000];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "choose"
-        ? ["The story tells us what to do: putting amounts together is adding; taking some away, or finding one part when the whole is known, is subtracting."]
-        : ["Now we work out the sum we chose, lining up the places."]),
-    explain: (s) => (s.id === "choose" ? (s.value ? "Some are taken away, or one part is asked for: subtract" : "Two amounts are put together: add") : `${ind(Number(s.inputs[0]))} ${s.inputs[2]} ${ind(Number(s.inputs[1]))} = ${ind(Number(s.value))}`),
+    stepWhy: (s)=>["Choose addition when putting amounts together, or subtraction when taking away or finding a missing part."],
+    explain: (s)=>s.id==="choose"?(s.value?"One amount is taken away or one part is missing, so subtract.":"Put the amounts together, so add.") : s.id.endsWith("-amount") ? `Read this amount: ${ind(Number(s.value))}.` : `Work out ${ind(Number(s.inputs[0]))} ${s.op==="add"?"+":"−"} ${ind(Number(s.inputs[1]))} = ${ind(Number(s.value))}.`,
     domain: [[0, 1], [0, 39], [0, 3]],
     // level@1: four-digit numbers are Grade 4
     grade: () => 4,
@@ -2965,12 +2950,24 @@ export const B03: Def[] = [
         ? `The timetable in the picture is for the ${R[0]} from ${R[1]} to ${R[2]}. How long does the journey take? Write the answer as (hours, minutes).`
         : `The ${R[0]} leaves ${R[1]} at ${hhmm(60 * dh + 5 * dm5)} and the journey takes ${pl3(Dh, "hour")} ${pl3(5 * Dm5, "minute")}. At what time does it reach ${R[2]}? Write the 24-hour time as (hours, minutes): for example, (6, 20) means 06:20.`;
     },
-    solve: ([dh, dm5, Dh, Dm5, mode]) => {
-      const S = 60 * dh + 5 * dm5;
-      const D = 60 * Dh + 5 * Dm5;
-      const E = S + D;
-      if (mode === 0) return { steps: [st("to-midnight", "count on", TIME, [hhmm(S), "24:00"], 1440 - S), st("after", "count on", TIME, ["00:00", hhmm(E % 1440), Math.floor(E / 1440) - 1], E - 1440), st("total", "add", TIME, [1440 - S, E - 1440], `(${Dh}, ${5 * Dm5})`)], answer: `(${Dh}, ${5 * Dm5})` };
-      return { steps: [st("add", "add", TIME, [hhmm(S), `${Dh} h ${5 * Dm5} min`], `${Math.floor(E / 60)}:${pad2(E % 60)}`), st("days", "subtract", TIME, [Math.floor(E / 60), 24 * Math.floor(E / 1440)], hhmm(E % 1440))], answer: `(${Math.floor((E % 1440) / 60)}, ${E % 60})` };
+    solve: ([dh,dm5,Dh,Dm5,mode])=>{
+      const w=stepModel(TIME),S=60*dh+5*dm5,D=60*Dh+5*Dm5,E=S+D;
+      w.named("clock","read clock",[],`Read the departure at ${hhmm(S)}`);
+      const start=readEarly(w,"start-in-minutes",S), day=readEarly(w,"minutes-per-day",1440), hour=readEarly(w,"minutes-per-hour",60);
+      let t:Operand;
+      if(mode===0){
+        const end=readEarly(w,"finish-in-minutes",E);
+        const first=w.subtract("to-midnight",day,start), after=w.subtract("after",end,day);
+        t=w.add("elapsed",first,after);
+      }else{
+        const dur=readEarly(w,"duration-in-minutes",D);
+        const end=w.add("arrival-minutes",start,dur);
+        t=w.remainder("next-day",end,day);
+      }
+      const min=w.remainder("minutes-left",t,hour), h=w.divide("whole-hours",w.subtract("minutes-in-full-hours",t,min),hour);
+      const out=`(${h.value}, ${min.value})`;
+      w.named("result","assemble hours and minutes",[h,min],out);
+      return {steps:w.steps,answer:out};
     },
     // independent: run a 24-hour clock forward minute by minute, counting the midnights passed
     validate: ([dh, dm5, Dh, Dm5, mode], v) => {
@@ -3021,16 +3018,8 @@ export const B03: Def[] = [
       return [`(${h + 1}, ${m})`, `(${h}, ${(m + 10) % 60})`, `(${Math.max(0, h - 1)}, ${m})`];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "to-midnight"
-        ? ["The journey passes midnight, so we count the time up to midnight first."]
-        : s.id === "after"
-          ? ["After midnight the clock starts again from 00:00, so we count on from midnight to the arrival."]
-          : s.id === "total"
-            ? ["The journey time is the time before midnight and the time after it, added together."]
-            : s.id === "add"
-              ? ["The arrival time is the starting time with the journey time added on."]
-              : ["A clock day only has 24 hours, so after each midnight we take 24 hours away to get the clock time."]),
-    explain: (s) => (s.id === "to-midnight" ? `From ${s.inputs[0]} to midnight is ${Math.floor(Number(s.value) / 60)} h ${Number(s.value) % 60} min` : s.id === "after" ? `From midnight on to ${s.inputs[1]}${Number(s.inputs[2]) > 0 ? " the next day after" : ""} is ${Math.floor(Number(s.value) / 60)} h ${Number(s.value) % 60} min` : s.id === "total" ? `Together: ${s.value}` : s.id === "add" ? `${s.inputs[0]} + ${s.inputs[1]} gives ${s.value}` : `Take away 24 hours for each midnight: ${s.value}`),
+    stepWhy: (s)=>["Midnight is 1,440 minutes from the start of the day. Count across the midnight and turn the minutes back into hours and minutes."],
+    explain: (s)=>s.id==="clock"?`${s.value}.`:s.id==="result"?`Write the hours and leftover minutes: ${s.value}.`:showEarly(s),
     domain: [[0, 23], [0, 11], [1, 30], [0, 11], [0, 1]],
     cap: 400,
     difficulty: ([, , Dh]) => (Dh <= 10 ? 2 : Dh >= 24 ? 3 : 2),
