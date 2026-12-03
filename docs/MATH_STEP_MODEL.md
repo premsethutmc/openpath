@@ -40,6 +40,8 @@ the steps should have stated. That is why each audit produced a long list, and e
    `content/learning/step-model-baseline.v1.json`. Fewer also fails until the baseline is regenerated, so it always
    reflects the code. Regenerate it with
    `node --import tsx ../packages/learning/scripts/step-model-audit.ts` from `frontend/`.
+3. Families in `DERIVED_FAMILIES` (`step-model-derived.ts`) must also pass `derived@1` (step 2 below) on up to 400
+   questions each, in every form.
 
 Note: the `packages/learning/src/*.test.ts` files, including the hidden-arithmetic ratchet, are not run by CI (the
 shards only run `frontend/src/**`). This contract's test is placed in `frontend/src` for that reason.
@@ -63,14 +65,41 @@ shards only run `frontend/src/**`). This contract's test is placed in `frontend/
    the audit). Main had 304 families breaking the contract; 273 remain. Squares are written as `x × x` and powers as
    repeated multiplication, so recovery's existing checks (times tables, signed products) apply to them. An exact long
    division stays a `divide` step, so diagnostic questions for division keep their source.
-2. **Next: every operand derived, two numbers per step.** The pilot steps are true, but some operands are still
-   written in rather than derived. For example, the factor 7 in `rename: 3 × 7` is 42 ÷ 6 worked out in the code, and
-   sums of three or more numbers are one step. Recovery checks a step with two numbers in and one out, so the contract
-   tightens to: an arithmetic step takes two operands, and each operand is a number given in the question or the
-   result of an earlier step (`from`). The old hidden-arithmetic detector reports exactly these cases for the pilot
-   families. Its baselines were re-recorded with `--accept` and that reason, because the families' steps were wrong or
-   opaque before and could not be evaluated at all.
-3. **Then.** The remaining `wrong` families (80), largest first. Most are a single mislabelled step: a whole-number
+2. **In progress (2 Dec 2026): every operand derived, two numbers per step (`derived@1`).** The pilot steps were true,
+   but some operands were written in rather than derived (the factor 7 in `rename: 3 × 7` was 42 ÷ 6 worked out in the
+   code), and sums of three or more numbers were one step, while recovery checks two numbers in and one out.
+   `derived@1` (`packages/learning/src/step-model-derived.ts`) checks every arithmetic step of a question as the app
+   builds it (exposure layers included), in each form it has (typed, multiple choice, word):
+   - every operand is a number the question shows (prompt, options, picks or figure; by value with its sign, so
+     "3,260", "1,00,000", "−4", "2.5", "3/4", "x²", "∫₅", number words), or the value of an earlier step (a named step's
+     value counts: `hcf`, `recall`, a read list of digits), or a constant: 0 (an absent term), 1 and −1, 2 and ½
+     (halving, doubling), 10, 100, 1000 (place value, per cent, metric units), 60, 24, 7, 12 (time units);
+   - `add`, `subtract` and `multiply` take exactly two operands. `runningSteps` / `StepModel.running` (step-model.ts)
+     write a sum as running totals; `avoid` orders them so that no running total before the last is the answer.
+
+   Families in `DERIVED_FAMILIES` must pass on every checked question (`step-model.test.ts`); it applies only to
+   Claude's families. All 111 pass (3 Dec 2026: the last 8). `avrsub` shows the first take-away and the count (n ÷ d in
+   whole numbers) before d × q; `acp2r`'s paise are the remainder of the same division by 100 (its reviewed lesson's lines
+   are unchanged); `akodd` counts the odd numbers before the start (a named `count` step) before squaring that count;
+   `asadd3` adds two probabilities at a time. **word-steps@1**: a story form that shows other numbers than the prompt gets
+   its own working, `wordSteps(p)` on the family (`family-kit.ts`; null: the prompt's working), built from the story's
+   numbers with the same answer as its last step, and checked by step-model@1 and derived@1 like `solve`: `asaddp` and
+   `asadd3` work in counts of students and end with the count out of the class; `anmod`'s "80 posts backwards" takes off
+   the full circles and counts back from the top post; `ahrec`'s "₹2 is taken out" is a subtraction; `avrem`'s shop finds
+   the remainders of the boxes and the sweets first. Recovery's exact-operation keys still read the typed form's steps.
+   The old hidden-arithmetic detector reports some new steps as opaque or hidden (it does not read superscripts, table
+   figures or named steps); no exposure or diagnostic coverage is lost.
+3. **Done (1 Dec 2026).** The 80 `wrong` families. Two side changes: a lesson's worked example whose true working is
+   not one chain (180 + 9 after 5% of 180 = 9) is shown with the family's own checked steps instead of being rejected
+   (`teaching-presentation.ts`); and 11 exposures of non-exact divisions are gone because those steps are now `quotient`
+   (61 ÷ 60 was written as 1). Recovery now reads `quotient` and `remainder` steps (step 2, part one, 2 Dec 2026:
+   whole-division@1 in `step-check.ts`): tagged and keyed as an exact division of the same numbers, and the 11 exposures are back. **division-filed@1** (`divisionFiled` in `step-model.ts`, 3 Dec 2026): a quotient or remainder step of Claude's
+   families is filed under the times tables when it is a fact (divisor and quotient at most 12) and under long division
+   (or integer division, by its numbers) when the family's class comes after Class 4, where long division is taught;
+   otherwise it keeps its own skill. Recovery then follows it to the end: 31 quotient/remainder divisions are
+   recoverable, against 10 before; 12 stay at level 0 by the class rule (long division in Class 3–4 families: `acp2r`,
+   `addur`, `adm2h`, `aepair`, `afriver`, `avrem`) or as `avrsub`'s own Class 2 skill, and two ÷ 1 facts (MT:1x12,
+   MT:1x7) have no question to ask. Most are a single mislabelled step: a whole-number
    quotient written as `divide`, a percentage missing its × 100, a perimeter written as one addition.
 4. **Then.** The `opaque` families (178). Most use an arithmetic op as a label for a method step with text inputs
    ("row 1 of A" × "columns of B", "Σfx"). Each becomes a named step plus the arithmetic shown underneath, as
@@ -90,7 +119,7 @@ this contract replaces. PR #421's independent arithmetic check overlaps with `ch
 
 | | Claude | Codex |
 | --- | --- | --- |
-| Families | the 31 pilot families and the 80 `wrong` families (branches `feat/step-model-wrong-a`, `-b`) | the 192 families below (`opaque` or `arity`, not `wrong`) |
+| Families | the 31 pilot families and the 80 `wrong` families (done 1 Dec 2026) | the 192 families below (`opaque` or `arity`, not `wrong`) |
 | Family list | `CLAUDE_FAMILIES` in `step-model-audit.ts` | `CODEX_FAMILIES` in `step-model-codex.ts` |
 | The contract and its tools | `step-model.ts`, `step-model-audit.ts`, `scripts/step-model-*.ts`, this document's parts 1–3 | never edits these; asks in the PR if one needs to change |
 | Tightening the contract (step 2: two operands, every operand derived) | Claude, and only on families already in either list | — |
@@ -100,6 +129,9 @@ Ownership is per family, not per file. Both may edit the same `fam/*.ts` file in
 - Keep pull requests small, one or a few `fam/*.ts` files each.
 - Merge `main` into your branch before merging, then regenerate (`node tools/regen.mjs`) and let CI run again.
 - If a family you need is owned by the other, leave it and say so in the PR.
+- **Say what you are working on.** Before starting a batch, open a draft pull request titled
+  `Step model (<Codex|Claude>): <files> — in progress`. Before starting a file, check the open pull requests for it. The
+  list of open pull requests is the record of who is working on what right now.
 
 ### Codex's families (as of 1 Dec 2026)
 
@@ -161,7 +193,14 @@ All commands are run from `frontend/`.
    - `node --import tsx ../packages/learning/scripts/step-model-audit.ts` (baseline and report)
    - `bun packages/learning/scripts/arithmetic-audit.ts --accept "<why>"` (from the repo root), only when the old
      detector reports new-hidden lines for your families
-   - `node tools/regen.mjs` and `tools/recertify.sh` (from the repo root)
+   - `node tools/regen.mjs` and `tools/recertify.sh` (from the repo root). The slow steps use every core
+     (`--jobs N` to limit them; `--jobs 1` is one process). If recertification changed the review registry, run
+     `node tools/regen.mjs --check --only coverage` once more: it rewrites `docs/learning-year/COVERAGE.md`.
+   - **Or rebuild on GitHub: end a commit message with `[regen]`** and push your branch (never `main`). The
+     `Regenerate and re-certify ([regen])` workflow (`.github/workflows/regen-commit.yml`) runs all three commands above
+     and pushes a commit "Regenerate and re-certify (regen-commit)" to the same branch (none if nothing changed), which
+     starts CI. Pull it before you push again, e.g. `git commit --allow-empty -m "rebuild [regen]" && git push`, wait
+     for the workflow, then `git pull`.
    - if `child-lab.test.ts` says the scorecard is out of date, `node --import tsx ../packages/learning/scripts/child-lab.ts`
 7. Add an entry at the top of `content/owner/changes.v1.json` with child's-view links (`/year/#try-skill=<competency>`).
    Open the PR, and merge only when every check in `CLAUDE.md` is green.

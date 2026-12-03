@@ -975,7 +975,9 @@ export const B12: Def[] = [
     solve: ([a, b, s]) => ({
       steps: [
         st("step", "subtract", INTADD, [s * a + b + a, s * a + b], a),
-        st("start", "subtract", INTADD, [s * a + b, s, a], b),
+        // step-model@1: going back s steps to x = 0 takes away s × (the step)
+        st("back", "multiply", "MATH.number.integer-multiply", [s, a], s * a),
+        st("start", "subtract", INTADD, [s * a + b, s * a], b),
         st("rule", "write", L2, [a, b], pl([a, b])),
       ],
       answer: pl([a, b]),
@@ -995,10 +997,10 @@ export const B12: Def[] = [
     distractors: ([a, b]) => [pl([a, b + a]), pl([a + 1, b]), pl([b === 0 ? a + 2 : b, a]), pl([a, -b - 1])],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "step": ["For a straight-line rule, y changes by the same amount each time x goes up by 1; that amount is the number in front of x."], "start": ["Going back to x = 0 gives the number on its own in the rule."], "rule": ["The change per step and the starting value together make the rule y = mx + c."] };
+      const w: Record<string, string[]> = { "step": ["For a straight-line rule, y changes by the same amount each time x goes up by 1; that amount is the number in front of x."], "back": ["From the first x in the table back to x = 0 is that many steps, each changing y by the same amount."], "start": ["Going back to x = 0 gives the number on its own in the rule."], "rule": ["The change per step and the starting value together make the rule y = mx + c."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "step" ? `Each time x goes up by 1, y changes by ${N(Number(s.value))}` : s.id === "start" ? `Go back to x = 0: y = ${N(Number(s.value))}` : `So y = ${s.value}`),
+    explain: (s) => (s.id === "step" ? `Each time x goes up by 1, y changes by ${N(Number(s.value))}` : s.id === "back" ? `Going back ${s.inputs[0]} ${Number(s.inputs[0]) === 1 ? "step" : "steps"} to x = 0 changes y by ${N(Number(s.inputs[0]))} × ${N(Number(s.inputs[1]))} = ${N(Number(s.value))}` : s.id === "start" ? `Go back to x = 0: y = ${N(Number(s.inputs[0]))} − ${N(Number(s.inputs[1]))} = ${N(Number(s.value))}` : `So y = ${s.value}`),
     figure: ([a, b, s]) => ({ type: "table", head: ["x", ...[0, 1, 2, 3, 4].map((i) => N(s + i))], rows: [["y", ...[0, 1, 2, 3, 4].map((i) => N(a * (s + i) + b))]] }),
     domain: [[-6, 6], [-10, 10], [0, 2]],
     cap: 300,
@@ -2254,7 +2256,7 @@ export const B12: Def[] = [
       // arith-ops@1: the three differences, three products and two sums of the formula are their own steps
       const c = calc(PA);
       shoeWork(c, p);
-      return { steps: [...c.steps, st("sum", "evaluate", PA, p, s), st("half", "divide", TAREA, [s, 2], Math.abs(s) / 2)], answer: Math.abs(s) / 2 };
+      return { steps: [...c.steps, st("sum", "evaluate", PA, p, s), ...(s < 0 ? [st("size", "drop the sign", TAREA, [s], -s)] : []), st("half", "divide", TAREA, [Math.abs(s), 2], Math.abs(s) / 2)], answer: Math.abs(s) / 2 };
     },
     // independent: Pick's theorem: count lattice points inside and on the edges
     validate: ([x1, y1, x2, y2, x3, y3], v) => typeof v === "number" && close(v, pickArea([[x1, y1], [x2, y2], [x3, y3]])),
@@ -2275,10 +2277,10 @@ export const B12: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "sum": ["This formula gives twice the area of a triangle straight from the coordinates of its corners."], "half": ["The area is half of that number, without its sign."] };
+      const w: Record<string, string[]> = { "sum": ["This formula gives twice the area of a triangle straight from the coordinates of its corners."], "half": ["The area is half of that number, without its sign."], "size": ["An area cannot be negative; the sign only shows which way round the corners were taken, so we drop it."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "sum" ? `x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂) = ${N(Number(s.value))}` : `Area = ½ × |${N(Number(s.inputs[0]))}| = ${Q(Number(s.value))}`),
+    explain: (s) => (s.id === "sum" ? `x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂) = ${N(Number(s.value))}` : s.id === "size" ? `Without its sign, ${N(Number(s.inputs[0]))} becomes ${N(Number(s.value))}` : `Area = ½ × ${N(Number(s.inputs[0]))} = ${Q(Number(s.value))}`),
     figure: ([x1, y1, x2, y2, x3, y3]) => ({ type: "plane", points: [[x1, y1, "A"], [x2, y2, "B"], [x3, y3, "C"]], segments: [[[x1, y1], [x2, y2]], [[x2, y2], [x3, y3]], [[x3, y3], [x1, y1]]], range: 6 }),
     domain: [[-4, 0], [-4, 0], [1, 5], [-4, 2], [-3, 4], [1, 5]],
     cap: 400,
@@ -2908,13 +2910,14 @@ export const B12: Def[] = [
       const [k, A, Bv, p, q, s, R] = pp;
       const P = divDividend(pp);
       // arith-ops@2: each "multiply the divisor and take away" is a product step and a subtraction step; the divisions stay
-      // the method's own steps
+      // the method's own steps (step-model@1: the remainder of a quadratic divisor is read off the last two lines, left3
+      // and left4, which are its arithmetic)
       const c = calc(POLY);
       ldivWork(c, pp);
       const op = (ids: string[]) => c.steps.filter((x) => ids.includes(x.id));
       return k === 0
         ? { steps: [st("first", "divide", POLY, [P[0], A], p), ...op(["times2", "left2"]), st("second", "divide", POLY, [P[1] - Bv * p, A], q), ...op(["times3", "left3"]), st("third", "divide", POLY, [P[2] - Bv * q, A], s), ...op(["times4", "left4"]), st("remainder", "subtract", INTADD, [P[3], Bv * s], R)], answer: tup(p, q, s, R) }
-        : { steps: [st("first", "divide", POLY, [P[0], 1], p), ...op(["a-times-p", "left2"]), st("second", "divide", POLY, [P[1] - A * p, 1], q), ...op(["b-times-p", "left3a", "a-times-q", "left3", "b-times-q", "left4"]), st("remainder", "subtract", INTADD, [P[2] - Bv * p - A * q, P[3] - Bv * q], `${pl([s, R])}`), st("answer", "write", POLY, [pl([p, q]), pl([s, R])], tup(p, q, s, R))], answer: tup(p, q, s, R) };
+        : { steps: [st("first", "divide", POLY, [P[0], 1], p), ...op(["a-times-p", "left2"]), st("second", "divide", POLY, [P[1] - A * p, 1], q), ...op(["b-times-p", "left3a", "a-times-q", "left3", "b-times-q", "left4"]), st("remainder", "read", INTADD, [P[2] - Bv * p - A * q, P[3] - Bv * q], `${pl([s, R])}`), st("answer", "write", POLY, [pl([p, q]), pl([s, R])], tup(p, q, s, R))], answer: tup(p, q, s, R) };
     },
     // independent: d(x) q(x) + r(x) must equal p(x) at five points (the forms make deg r < deg d)
     validate: (pp, v) => {

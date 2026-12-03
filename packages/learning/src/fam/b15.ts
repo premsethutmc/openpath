@@ -6,6 +6,7 @@
  * geometric, arithmetico-geometric and harmonic progressions, logarithms, and quadratics over the complex numbers.
  * Written by OpenPath; CC0.
  */
+import { runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { b1Object, m2Object } from "../typed-contract.ts";
 import { fmt, gcd, near, sup, xp } from "../family-kit";
@@ -597,7 +598,8 @@ export const B15: Def[] = [
     reject: (p) => (inexOk(p) ? null : "n(A) and n(B) from 8 to 60 with a smaller, non-zero n(A ∩ B)."),
     prompt: ([a, b, c, k]) => (k === 0 ? `For finite sets A and B, n(A) = ${a}, n(B) = ${b} and n(A ∩ B) = ${c}. Find n(A ∪ B).` : `For finite sets A and B, n(A) = ${a}, n(B) = ${b} and n(A ∪ B) = ${a + b - c}. Find ${k === 1 ? "n(A ∩ B)" : "n(A − B)"}.`),
     solve: ([a, b, c, k]) => {
-      const steps: Step[] = [{ id: "formula", op: k === 0 ? "add" : "subtract", competency: SETS, inputs: [a, b, k === 0 ? c : a + b - c], value: k === 0 ? a + b - c : c }];
+      // step-model@1: n(A) + n(B) first, then the overlap (or the union) taken away
+      const steps: Step[] = [{ id: "sum", op: "add", competency: SETS, inputs: [a, b], value: a + b }, { id: k === 0 ? "union" : "formula", op: "subtract", competency: SETS, inputs: [a + b, k === 0 ? c : a + b - c], value: k === 0 ? a + b - c : c }];
       if (k === 2) steps.push({ id: "only", op: "subtract", competency: SETS, inputs: [a, c], value: a - c });
       return { steps, answer: k === 0 ? a + b - c : k === 1 ? c : a - c };
     },
@@ -632,10 +634,11 @@ export const B15: Def[] = [
     stepWhy: (s) =>
       ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
         "formula|subtract": ["Adding n(A) and n(B) counts the elements in both sets twice. So n(A) + n(B) is bigger than n(A ∪ B) by exactly n(A ∩ B), and taking n(A ∪ B) away leaves the overlap."],
-        "formula|add": ["Adding n(A) and n(B) counts the elements in both sets twice. Taking away n(A ∩ B) once leaves each element counted exactly once, which is n(A ∪ B)."],
+        "sum": ["Start by adding n(A) and n(B); the elements in both sets are counted twice in this total."],
+        "union": ["Adding n(A) and n(B) counts the elements in both sets twice. Taking away n(A ∩ B) once leaves each element counted exactly once, which is n(A ∪ B)."],
         "only": ["The elements of A split into those also in B and those not in B. Taking the overlap away from n(A) leaves only the ones in A and not in B."],
       }),
-    explain: (s) => (s.id === "only" ? `n(A − B) = n(A) − n(A ∩ B) = ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.op === "add" ? `n(A ∪ B) = ${s.inputs[0]} + ${s.inputs[1]} − ${s.inputs[2]} = ${s.value}` : `n(A ∩ B) = n(A) + n(B) − n(A ∪ B) = ${s.inputs[0]} + ${s.inputs[1]} − ${s.inputs[2]} = ${s.value}`),
+    explain: (s) => (s.id === "only" ? `n(A − B) = n(A) − n(A ∩ B) = ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "sum" ? `n(A) + n(B) = ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "union" ? `n(A ∪ B) = n(A) + n(B) − n(A ∩ B) = ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : `n(A ∩ B) = n(A) + n(B) − n(A ∪ B) = ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`),
     domain: D_INEX,
     keep: inexOk,
     cap: 300,
@@ -1512,7 +1515,13 @@ export const B15: Def[] = [
       return {
         steps: [
           ...(s !== r ? [{ id: "symmetry", op: "rewrite", competency: PERM, inputs: [n, r, n - r], value: s } as Step] : []),
-          { id: "arrange", op: "multiply", competency: PERM, inputs: [n, s], value: perm(n, s) },
+          // step-model@1: ⁿPₛ is n × (n − 1) × …, one number down at a time. derived@1: the numbers counted down are listed
+          // first, and s! is worked out from its own list
+          ...(s > 1 ? [{ id: "count-down", op: "list", competency: PERM, inputs: [n, s], value: Array.from({ length: s }, (_, i) => n - i).join(", ") } as Step] : []),
+          ...(s === 1
+            ? [{ id: "arrange", op: "arrange", competency: PERM, inputs: [n, s], value: n } as Step]
+            : Array.from({ length: s - 1 }, (_, i): Step => ({ id: i === s - 2 ? "arrange" : `down${i + 2}`, op: "multiply", competency: PERM, inputs: [perm(n, i + 1), n - i - 1], value: perm(n, i + 2) }))),
+          ...(s > 2 ? [{ id: "factorial-list", op: "list", competency: PERM, inputs: [s], value: Array.from({ length: s }, (_, i) => s - i).join(", ") } as Step, ...runningSteps("factorial", "multiply", PERM, Array.from({ length: s - 1 }, (_, i) => s - i), { part: "fact" })] : []),
           { id: "divide", op: "divide", competency: PERM, inputs: [perm(n, s), fact(s)], value: choose(n, r) },
         ],
         answer: choose(n, r),
@@ -1531,12 +1540,17 @@ export const B15: Def[] = [
     ],
     variants: ([n, r]) => [[n, n - r], [n + 1, r]].filter(ncrOk),
     stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? null)({
         "symmetry": ["Choosing which objects to take is the same as choosing which to leave behind. So the smaller choice gives the same count and is easier to work out."],
+        "down#": ["Count the choices as if order mattered: each next place has one fewer object to choose from, so multiply by the next number down."],
+        "count-down": ["Filling places in order, each next place has one fewer object left, so the choices count down one at a time."],
+        "factorial-list": ["The chosen objects can be put in order in r! ways: r × (r − 1) × … × 1."],
+        "fact#": ["Multiply the numbers of r! one at a time."],
+        "factorial": ["Multiply the numbers of r! one at a time."],
         "arrange": ["First count the choices as if order mattered, filling places one after another."],
         "divide": ["In a choice the order does not matter, but the ordered count lists each choice once for every way of arranging it. Dividing by that number removes the repeats."],
       }),
-    explain: (s) => (s.id === "symmetry" ? `${sup(Number(s.inputs[0]))}C${sub(Number(s.inputs[1]))} = ${sup(Number(s.inputs[0]))}C${sub(Number(s.inputs[2]))} (choosing ${s.inputs[1]} to take is choosing ${s.inputs[2]} to leave)` : s.id === "arrange" ? `In order: ${sup(Number(s.inputs[0]))}P${sub(Number(s.inputs[1]))} = ${s.value}` : `Each choice was counted ${s.inputs[1]} times (its arrangements): ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "symmetry" ? `${sup(Number(s.inputs[0]))}C${sub(Number(s.inputs[1]))} = ${sup(Number(s.inputs[0]))}C${sub(Number(s.inputs[2]))} (choosing ${s.inputs[1]} to take is choosing ${s.inputs[2]} to leave)` : s.id === "count-down" ? `Count down ${s.inputs[1]} numbers from ${s.inputs[0]}: ${s.value}` : s.id === "factorial-list" ? `${s.inputs[0]}! is the product of ${s.value}` : /^fact\d+$|^factorial$/.test(s.id) ? `Work out the factorial one step at a time: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.op === "multiply" ? `In order, the next place has ${s.inputs[1]} choices: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "arrange" ? `In order: ${sup(Number(s.inputs[0]))}P${sub(Number(s.inputs[1]))} = ${s.value}` : `Each choice was counted ${s.inputs[1]} times (its arrangements): ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`),
     domain: D_NCR,
     keep: ncrOk,
     difficulty: ([n, r]) => (Math.min(r, n - r) <= 2 ? 1 : n <= 12 ? 2 : 3),
@@ -2058,7 +2072,10 @@ export const B15: Def[] = [
     prompt: ([a, b]) => `Find the harmonic mean of ${a} and ${b}. (A fraction is fine.)`,
     solve: ([a, b]) => ({
       steps: [
-        { id: "reciprocals", op: "add", competency: AGP, inputs: [a, b], value: 1 / a + 1 / b },
+        // step-model@1: each reciprocal is 1 ÷ the number, then the two are added
+        { id: "recip-a", op: "divide", competency: AGP, inputs: [1, a], value: 1 / a },
+        { id: "recip-b", op: "divide", competency: AGP, inputs: [1, b], value: 1 / b },
+        { id: "reciprocals", op: "add", competency: AGP, inputs: [1 / a, 1 / b], value: 1 / a + 1 / b },
         { id: "hm", op: "divide", competency: AGP, inputs: [2, 1 / a + 1 / b], value: (2 * a * b) / (a + b) },
       ],
       answer: (2 * a * b) / (a + b),
@@ -2074,10 +2091,12 @@ export const B15: Def[] = [
     variants: ([a, b]) => [[a, b + 1], [a + 1, b]].filter(hmOk),
     stepWhy: (s) =>
       ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+        "recip-a": ["The reciprocal of a number is 1 divided by it."],
+        "recip-b": ["Find the reciprocal of the second number the same way."],
         "reciprocals": ["The harmonic mean is built from reciprocals: its reciprocal is the average of the reciprocals of the numbers. So add the reciprocals first."],
         "hm": ["The average of the two reciprocals is their sum over 2. The harmonic mean is the reciprocal of that, which is 2 divided by the sum."],
       }),
-    explain: (s) => (s.id === "reciprocals" ? `1/${s.inputs[0]} + 1/${s.inputs[1]} = ${fr(Number(s.value))}` : `H = 2 ÷ ${fr(Number(s.inputs[1]))} = ${fr(Number(s.value))}`),
+    explain: (s) => (s.id === "recip-a" || s.id === "recip-b" ? `The reciprocal of ${s.inputs[1]} is 1 ÷ ${s.inputs[1]} = ${fr(Number(s.value))}` : s.id === "reciprocals" ? `Add the reciprocals: ${fr(Number(s.inputs[0]))} + ${fr(Number(s.inputs[1]))} = ${fr(Number(s.value))}` : `H = 2 ÷ ${fr(Number(s.inputs[1]))} = ${fr(Number(s.value))}`),
     domain: D_HM,
     keep: hmOk,
     cap: 300,
@@ -4289,8 +4308,8 @@ const NEW15: Def[] = [
           : q === 1
             ? [{ id: "triples", op: "choose", competency: PERM, inputs: [n, 3], value: choose(n, 3) }]
             : q === 2
-              ? [{ id: "triples", op: "choose", competency: PERM, inputs: [n, 3], value: choose(n, 3) }, { id: "collinear", op: "subtract", competency: PERM, inputs: [m, 3], value: choose(n, 3) - choose(m, 3) }]
-              : [{ id: "pairs", op: "choose", competency: PERM, inputs: [n, 2], value: choose(n, 2) }, { id: "collinear", op: "subtract", competency: PERM, inputs: [m, 2], value: choose(n, 2) - choose(m, 2) }, { id: "one-line", op: "add", competency: PERM, inputs: [1], value: geocAns(p) }];
+              ? [{ id: "triples", op: "choose", competency: PERM, inputs: [n, 3], value: choose(n, 3) }, { id: "on-line", op: "choose", competency: PERM, inputs: [m, 3], value: choose(m, 3) }, { id: "collinear", op: "subtract", competency: PERM, inputs: [choose(n, 3), choose(m, 3)], value: choose(n, 3) - choose(m, 3) }]
+              : [{ id: "pairs", op: "choose", competency: PERM, inputs: [n, 2], value: choose(n, 2) }, { id: "on-line", op: "choose", competency: PERM, inputs: [m, 2], value: choose(m, 2) }, { id: "collinear", op: "subtract", competency: PERM, inputs: [choose(n, 2), choose(m, 2)], value: choose(n, 2) - choose(m, 2) }, { id: "one-line", op: "add", competency: PERM, inputs: [choose(n, 2) - choose(m, 2), 1], value: geocAns(p) }];
       return { steps, answer: geocAns(p) };
     },
     // independent: actual points; check every pair or triple (cross products for collinearity, adjacency on the polygon)
@@ -4347,10 +4366,11 @@ const NEW15: Def[] = [
         "pairs": ["Any two of the points fix a line segment, and order does not matter, so count pairs with a combination."],
         "sides": ["Pairs of neighbouring corners are the sides of the polygon, not diagonals, so take them away."],
         "triples": ["Any three points that are not on one line make a triangle. Start by counting all choices of three."],
+        "on-line": ["Count the choices taken only from the collinear points: these are the ones that do not give what we are counting."],
         "collinear": ["Three points on the same line make no triangle, so remove every choice of three taken from the collinear points."],
         "one-line": ["All the pairs from the collinear points give the same single line. Remove those pairs and add that one line back."],
       }),
-    explain: (s) => (s.id === "pairs" ? `Pairs of points: ${sup(Number(s.inputs[0]))}C₂ = ${s.value}` : s.id === "triples" ? `Triples of points: ${sup(Number(s.inputs[0]))}C₃ = ${s.value}` : s.id === "sides" ? `Remove the ${s.inputs[1]} sides: ${s.value}` : s.id === "collinear" ? `Remove the choices from the ${s.inputs[0]} collinear points: ${s.value}` : `Add back the one line through the collinear points: ${s.value}`),
+    explain: (s) => (s.id === "pairs" ? `Pairs of points: ${sup(Number(s.inputs[0]))}C₂ = ${s.value}` : s.id === "triples" ? `Triples of points: ${sup(Number(s.inputs[0]))}C₃ = ${s.value}` : s.id === "sides" ? `Remove the ${s.inputs[1]} sides: ${s.value}` : s.id === "on-line" ? `Choices from the ${s.inputs[0]} collinear points alone: ${sup(Number(s.inputs[0]))}C${sub(Number(s.inputs[1]))} = ${s.value}` : s.id === "collinear" ? `Remove the choices from the collinear points: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : `Add back the one line through the collinear points: ${s.inputs[0]} + 1 = ${s.value}`),
     domain: D_GEOC,
     keep: geocOk,
     difficulty: ([q]) => (q <= 1 ? 1 : q === 2 ? 2 : 3),
@@ -4477,15 +4497,24 @@ const NEW15: Def[] = [
       if (q === 5) {
         const L = WORDS[n].split("");
         const counts = L.map((ch, i) => L.slice(i + 1).filter((c) => c < ch).length * fact(L.length - i - 1));
-        return { steps: [{ id: "before", op: "count", competency: PERM, inputs: counts, value: counts.reduce((a, b) => a + b, 0) }, { id: "rank", op: "add", competency: PERM, inputs: [1], value: rankOf(WORDS[n]) }], answer: rankOf(WORDS[n]) };
+        // derived@1: at each place with earlier letters left, how many earlier letters and how many orders of the rest (named
+        // counts), their product, then the places' words added two at a time
+        const at = counts.map((c, i) => i).filter((i) => counts[i] > 0);
+        const places = at.flatMap((i): Step[] => {
+          const k = L.slice(i + 1).filter((c) => c < L[i]).length, f = fact(L.length - i - 1);
+          return [{ id: `earlier${i + 1}`, op: "count", competency: PERM, inputs: [L[i]], value: k }, ...(f > 2 ? [{ id: `orders${i + 1}`, op: "arrange", competency: PERM, inputs: [L.length - i - 1], value: f } as Step] : []), { id: `place${i + 1}`, op: "multiply", competency: PERM, inputs: [k, f], value: k * f }];
+        });
+        const sum = at.length > 1 ? runningSteps("before", "add", PERM, at.map((i) => counts[i]), { part: "before-sum" }) : [];
+        return { steps: [...places, ...sum, { id: "rank", op: "add", competency: PERM, inputs: [counts.reduce((a, b) => a + b, 0), 1], value: rankOf(WORDS[n]) }], answer: rankOf(WORDS[n]) };
       }
       const steps: Step[] =
         q === 0
-          ? [{ id: "power", op: "multiply", competency: PERM, inputs: [n, r], value: n ** r }]
+          ? // step-model@1: n^r as repeated multiplication, one more place (× n) at a time
+            Array.from({ length: r - 1 }, (_, i): Step => ({ id: i === r - 2 ? "power" : `times${i + 2}`, op: "multiply", competency: PERM, inputs: [n ** (i + 1), n], value: n ** (i + 2) }))
           : q === 1
-            ? [{ id: "block", op: "arrange", competency: PERM, inputs: [n - r - 1], value: fact(n - r - 1) }, { id: "inside", op: "multiply", competency: PERM, inputs: [fact(n - r - 1), fact(r + 2)], value: arrAns(p) }]
+            ? [{ id: "block", op: "arrange", competency: PERM, inputs: [n - r - 1], value: fact(n - r - 1) }, { id: "group", op: "arrange", competency: PERM, inputs: [r + 2], value: fact(r + 2) }, { id: "inside", op: "multiply", competency: PERM, inputs: [fact(n - r - 1), fact(r + 2)], value: arrAns(p) }]
             : q === 2
-              ? [{ id: "all", op: "arrange", competency: PERM, inputs: [n], value: fact(n) }, { id: "together", op: "multiply", competency: PERM, inputs: [fact(n - r - 1), fact(r + 2)], value: fact(r + 2) * fact(n - r - 1) }, { id: "apart", op: "subtract", competency: PERM, inputs: [fact(n), fact(r + 2) * fact(n - r - 1)], value: arrAns(p) }]
+              ? [{ id: "all", op: "arrange", competency: PERM, inputs: [n], value: fact(n) }, { id: "block", op: "arrange", competency: PERM, inputs: [n - r - 1], value: fact(n - r - 1) }, { id: "group", op: "arrange", competency: PERM, inputs: [r + 2], value: fact(r + 2) }, { id: "together", op: "multiply", competency: PERM, inputs: [fact(n - r - 1), fact(r + 2)], value: fact(r + 2) * fact(n - r - 1) }, { id: "apart", op: "subtract", competency: PERM, inputs: [fact(n), fact(r + 2) * fact(n - r - 1)], value: arrAns(p) }]
               : [{ id: "circle", op: "arrange", competency: PERM, inputs: [n - 1], value: fact(n - 1) }, ...(q === 4 ? [{ id: "flip", op: "divide", competency: PERM, inputs: [fact(n - 1), 2], value: arrAns(p) } as Step] : [])];
       return { steps, answer: arrAns(p) };
     },
@@ -4550,7 +4579,8 @@ const NEW15: Def[] = [
     },
     variants: ([q, n, r]) => [[q, n + 1, r]].filter(arrOk),
     stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? null)({
+        "times#": ["Each new place can hold any of the letters again, so the codes so far are multiplied by the number of letters."],
         "power": ["Repetition is allowed, so every place has the full set of choices. Places are filled one after another, so the choices multiply."],
         "block": ["Tie the people who must be together into one block. Then count the arrangements of the block with everyone else."],
         "inside": ["The people inside the block can still swap among themselves. Each order inside goes with each arrangement outside, so multiply."],
@@ -4561,8 +4591,13 @@ const NEW15: Def[] = [
         "flip": ["A necklace can also be turned over, which makes each arrangement match its mirror image. So every arrangement was counted twice."],
         "before": ["Words in dictionary order come before ours if they start with an earlier letter at the first place where they differ. For each place, count earlier unused letters times the arrangements of the remaining letters."],
         "rank": ["The word comes straight after all the words before it, so its rank is that count plus 1."],
+        "group": ["The people inside the block can stand in any order among themselves."],
+        "earlier#": ["A word comes before ours if, at the first place where they differ, it has an earlier letter. Count the unused letters earlier than ours here."],
+        "orders#": ["After that place, the letters left can be in any order."],
+        "place#": ["Each earlier letter here starts that many words, one for each order of the letters left."],
+        "before-sum#": ["Add the words counted at each place, two at a time."],
       }),
-    explain: (s) => (s.id === "power" ? `${s.inputs[1]} places with ${s.inputs[0]} choices each: ${s.inputs[0]}${sup(Number(s.inputs[1]))} = ${s.value}` : s.id === "block" ? `Treat the group as one block: ${s.inputs[0]} things in a row, ${s.inputs[0]}! = ${s.value}` : s.id === "inside" ? `The group can be arranged inside the block: × ${s.inputs[1]} = ${s.value}` : s.id === "all" ? `All arrangements: ${s.inputs[0]}! = ${s.value}` : s.id === "together" ? `Arrangements with them together: ${s.inputs[1]} × ${s.inputs[0]} = ${s.value}` : s.id === "apart" ? `Not together: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "circle" ? `Fix one and arrange the rest: (${Number(s.inputs[0]) + 1} − 1)! = ${s.value}` : s.id === "flip" ? `Turning over gives the same: ${s.inputs[0]} ÷ 2 = ${s.value}` : s.id === "before" ? `Words before it, letter by letter: ${(s.inputs as number[]).join(" + ")} = ${s.value}` : `Its rank is ${s.value}`),
+    explain: (s) => (s.id === "power" || /^times\d+$/.test(s.id) ? `One more place, with ${s.inputs[1]} choices for each of the ${s.inputs[0]} codes so far: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "block" ? `Treat the group as one block: ${s.inputs[0]} things in a row, ${s.inputs[0]}! = ${s.value}` : s.id === "inside" ? `The group can be arranged inside the block: × ${s.inputs[1]} = ${s.value}` : s.id === "all" ? `All arrangements: ${s.inputs[0]}! = ${s.value}` : s.id === "together" ? `Arrangements with them together: ${s.inputs[1]} × ${s.inputs[0]} = ${s.value}` : s.id === "apart" ? `Not together: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "circle" ? `Fix one and arrange the rest: (${Number(s.inputs[0]) + 1} − 1)! = ${s.value}` : s.id === "flip" ? `Turning over gives the same: ${s.inputs[0]} ÷ 2 = ${s.value}` : s.id === "group" ? `The ${s.inputs[0]} in the block can stand in ${s.inputs[0]}! = ${s.value} orders` : /^earlier\d+$/.test(s.id) ? `Letters left that come before ${s.inputs[0]}: ${s.value}` : /^orders\d+$/.test(s.id) ? `The ${s.inputs[0]} letters after it can be in ${s.inputs[0]}! = ${s.value} orders` : /^place\d+$/.test(s.id) ? `Words that differ first here: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : /^before-sum\d+$/.test(s.id) ? `Add them up: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "before" ? `Words before it, letter by letter: ${(s.inputs as number[]).join(" + ")} = ${s.value}` : `Its rank is one after those words: ${s.inputs[0]} + 1 = ${s.value}`),
     domain: D_ARR,
     keep: arrOk,
     difficulty: ([q]) => (q === 0 || q === 3 ? 1 : q === 5 ? 3 : 2),

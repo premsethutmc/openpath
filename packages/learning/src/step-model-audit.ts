@@ -13,7 +13,7 @@ import { checkStep, isArithmetic, numberOf, type Violation } from "./step-model"
 import { CODEX_FAMILIES } from "./step-model-codex";
 
 /** Families whose working is the calculation their answer comes from (step-model@1). Add a family here only when it is clean. */
-const CLAUDE_FAMILIES: readonly string[] = [
+export const CLAUDE_FAMILIES: readonly string[] = [
   // statistics
   "angmean", "atvar", "atrvvar", "avfmed", "avmiss",
   // fractions and percentages
@@ -24,6 +24,15 @@ const CLAUDE_FAMILIES: readonly string[] = [
   "alsys", "alsysw", "alform", "aoconj", "pow",
   // geometry, coordinates and vectors
   "asdist3", "atmag", "aeperar", "afapr",
+  // the 80 families whose steps stated wrong arithmetic (1 Dec 2026): Classes 1–8 topics, then senior topics
+  "abdiag", "abdisp", "abside", "absolid", "accal", "acp2r", "ad1000", "addur", "adm2h", "adwtcap", "aecons", "aedec",
+  "aehund", "aepair", "afmissd", "afnim", "afriver", "agmix", "ahrec", "ahrhy", "ahtile", "aifmul", "aipack", "aipi",
+  "ajb10", "ajcip", "ajdisc", "ajpl", "ajsi", "ajudig", "akcrypt", "akdivd", "akodd", "akscid", "alldiv", "alrule",
+  "altria", "amplaces", "amterm",
+  "ancong", "anheight", "anncr", "ansecpt", "antable", "aoarr", "aogeoc", "aohm", "aoinex", "aoncr", "apbin", "apexlog",
+  "apsumk", "aqking", "archain", "areccentric", "arerror", "arlinapp", "arlinapp2", "asadd3", "asaddp", "asangl", "asbayes", "ascpow",
+  "aspairang", "asparl3", "asparld", "asperpd", "asplaned", "asplang", "atarc", "atarea", "atcv", "avmarked", "avpmiss", "avrem",
+  "aqgst", "aqrd", "aqshare", "pint", "subst",
 ];
 /** Every migrated family: Claude's (above) and Codex's (step-model-codex.ts). */
 export const STEP_MODEL_FAMILIES: readonly string[] = [...CLAUDE_FAMILIES, ...CODEX_FAMILIES];
@@ -48,17 +57,22 @@ export function checkFamily(id: string, n: number): FamilyCheck {
     let r: ReturnType<typeof d.solve>;
     try { r = d.solve(p); } catch (e) { out.error ??= `solve(${p}) threw: ${String(e)}`; continue; }
     out.checked++;
-    for (const s of r.steps) {
-      const v = checkStep(s);
-      if (v) {
-        out.counts[v] = (out.counts[v] ?? 0) + 1;
-        out.first ??= `[${p}] ${s.id}: ${s.op}(${s.inputs.join(", ")}) = ${String(s.value)}`;
+    // word-steps@1: a family's everyday-form working (family-kit `wordSteps`) is held to the same contract
+    let word: typeof r.steps | null = null;
+    try { word = d.wordSteps?.(p) ?? null; } catch (e) { out.error ??= `wordSteps(${p}) threw: ${String(e)}`; }
+    for (const [steps, f] of [[r.steps, ""], ...(word ? [[word, ":w"] as const] : [])] as const) {
+      for (const s of steps) {
+        const v = checkStep(s);
+        if (v) {
+          out.counts[v] = (out.counts[v] ?? 0) + 1;
+          out.first ??= `[${p}${f}] ${s.id}: ${s.op}(${s.inputs.join(", ")}) = ${String(s.value)}`;
+        }
       }
-    }
-    const a = numberOf(r.answer), last = r.steps.length ? numberOf(r.steps[r.steps.length - 1].value) : NaN;
-    if (d.type !== "choice" && Number.isFinite(a) && r.steps.some((s) => isArithmetic(s.op)) && !(Math.abs(a - last) <= 1e-9 * Math.max(1, Math.abs(a)))) {
-      out.answerMismatch++;
-      out.firstAnswer ??= `[${p}] answer ${String(r.answer)}, last step ${String(r.steps[r.steps.length - 1]?.value)}`;
+      const a = numberOf(r.answer), last = steps.length ? numberOf(steps[steps.length - 1].value) : NaN;
+      if (d.type !== "choice" && Number.isFinite(a) && steps.some((s) => isArithmetic(s.op)) && !(Math.abs(a - last) <= 1e-9 * Math.max(1, Math.abs(a)))) {
+        out.answerMismatch++;
+        out.firstAnswer ??= `[${p}${f}] answer ${String(r.answer)}, last step ${String(steps[steps.length - 1]?.value)}`;
+      }
     }
   }
   return out;

@@ -5,6 +5,16 @@
 //   node tools/regen.mjs --check    regenerate, then fail (exit 1) if any generated file differs from git: CI runs this.
 //                                   It never commits; a diff means "run node tools/regen.mjs and commit the result".
 //   node tools/regen.mjs --list     print the steps and the generated paths
+//   … --jobs N                      worker threads for the slow steps (default: every core; 1 = one process, as before)
+//
+// regen-jobs@1: specs, coverage, compile-coverage and review sync compute their slow per-item work (a family's
+// specification or validation, a module's validation) on worker threads (packages/learning/scripts/parallel.ts), then
+// write their files in their own order as before, so the files are byte-for-byte those of one process. The other steps
+// stay single-threaded: library, problem-templates and teaching are not slow enough to repay starting the workers, and
+// the rest take seconds. CI's check (--check, in parallel jobs) proves the output is unchanged.
+//
+// regen-commit@1: to rebuild on GitHub instead of here, end a commit message with [regen] and push to a branch (not main):
+// .github/workflows/regen-commit.yml runs this, tools/recertify.sh and the COVERAGE.md refresh, and pushes the result.
 //
 // Node only. Bun computes a few float results differently in the last digit (e.g. 0.3456 vs 0.34559999999999996 for a
 // predicted wrong answer), which changes three families' fingerprints and fails the check; the grader runs under Node, so
@@ -58,6 +68,15 @@ export const GENERATED = [
   "backend/family/grader/grader.mjs", "backend/family/grader/grader.manifest.json",
 ];
 
+const ji = process.argv.indexOf("--jobs");
+if (ji > 0) {
+  const n = Number(process.argv[ji + 1]);
+  if (!Number.isInteger(n) || n < 1) {
+    console.error("regen@1: --jobs takes a whole number ≥ 1");
+    process.exit(2);
+  }
+  process.env.REGEN_JOBS = String(n); // read by packages/learning/scripts/parallel.ts in each step
+}
 const mode = process.argv.includes("--check") ? "check" : process.argv.includes("--list") ? "list" : "write";
 if (mode === "list") {
   STEPS.forEach(([name, s], i) => console.log(`${i + 1}. ${name}: ${[s.cmd === process.execPath ? "node" : s.cmd, ...s.args].join(" ")}`));

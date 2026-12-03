@@ -43,7 +43,7 @@
     {
       "competency": "MATH.number.fraction-add",
       "strategy": "worked_steps",
-      "contentHash": "3c702605119fa83437d217eb369959bdbe598396c49f32710e58ba414faa22f4",
+      "contentHash": "e5a4cc09482269ae7f80f33a33fcf7060aa100e1fabfe1d54db910fdfd51d4e9",
       "methods": [
         "common-denominator-add"
       ],
@@ -134,7 +134,7 @@
     {
       "competency": "MATH.calculus.integration-methods",
       "strategy": "limits_table",
-      "contentHash": "26772c7e750d34262f2fb67bd702753937d59a06f4a7a8873ea356a4633a2ec0",
+      "contentHash": "012c7b93858a1c0b987b794b99289cc3a75a307d2e9f735557a977434c83eff9",
       "methods": [
         "quadratic-substitution",
         "change-integral-limits",

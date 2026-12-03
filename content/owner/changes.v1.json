@@ -3,6 +3,148 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-03",
+   "status": "waiting for approval",
+   "title": "Story questions show their own working, and division steps lead recovery to the times tables or long division",
+   "what": "Eight more kinds of question now build every step from numbers the child can see. A story question that gives different numbers from the plain question now shows working with the story's own numbers: counts of students instead of probabilities, \"80 posts backwards\" instead of −80, \"₹2 is taken out\" as a take-away, and the boxes and sweets before their remainders. Dividing by taking away now shows the first take-away and the count before the times-table fact. When a child gets a question wrong, a whole-number division step inside it (how many 4 cm cubes fit along 14 cm, 31 hours on a 12-hour clock, the remainder of 237 days in weeks) is now checked as the times-table fact or the long division it is, so a slip there is found and taught: 31 such division steps are followed to the end now, against 10 before. Long division is only checked in classes after it is taught, so a Class 3 or 4 question keeps its own skill. The questions themselves are unchanged: 16,296 compared before and after.",
+   "links": [
+    {
+     "label": "Probability: the addition rule, in the class story (child's view)",
+     "href": "/year/#try-skill=MATH.probability.events"
+    },
+    {
+     "label": "Remainders modulo n, walking round posts (child's view)",
+     "href": "/year/#try-skill=MATH.number.modular-arithmetic"
+    },
+    {
+     "label": "Reasoning about remainders (child's view)",
+     "href": "/year/#try-skill=MATH.reasoning.divisibility"
+    },
+    {
+     "label": "Dividing by taking away (child's view)",
+     "href": "/year/#try-skill=MATH.number.division-remainders"
+    },
+    {
+     "label": "Packing cubes in a box (child's view)",
+     "href": "/year/#try-skill=MATH.measurement.cube-volume"
+    },
+    {
+     "label": "What changed (owner's view)",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "status": "built",
+   "title": "Show the measurements and calculations behind 14 more kinds of geometry question",
+   "what": "The working now shows the steps for tangent lengths and angles, sectors, pyramids, shells, recasting solids and related questions. Each numerical calculation uses its own inputs. All 10,658 typed, multiple-choice and story variants kept their prompts, answers, choices and wrong-answer predictions. The sphere and clock-hand methods keep fractions exact without doing long multiplication on a repeating decimal.",
+   "links": [
+    {
+     "label": "Tangents (child's view)",
+     "href": "/year/#try-skill=MATH.geometry.circle-tangents"
+    },
+    {
+     "label": "Combined solids (child's view)",
+     "href": "/year/#try-skill=MATH.measurement.combined-solids"
+    },
+    {
+     "label": "Pyramids (child's view)",
+     "href": "/year/#try-skill=MATH.measurement.pyramids"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "status": "waiting for approval",
+   "title": "Every number in the working now comes from the question or an earlier step, two numbers at a time",
+   "what": "In 103 kinds of question, each step now uses only numbers the child can see in the question or got in an earlier step, and adds or multiplies just two numbers at a time. Before, a step could use a number worked out out of sight (the 7 in \"3 × 7\" when renaming sixths as 42nds is 42 ÷ 6) or add five numbers at once. Now the hidden number is its own step (42 ÷ 6 = 7), and long sums are running totals, so the step-by-step help can ask the child each small calculation and find exactly which one went wrong. The help also never says the answer in a hint any more: hints that named the answer by coincidence fell from 37 to 2 in these question types, and help that was only one step fell from 1,080 to 550. The questions themselves are unchanged: 101,975 compared before and after.",
+   "links": [
+    {
+     "label": "Fractions: renaming then adding (child's view)",
+     "href": "/year/#try-skill=MATH.number.fraction-add"
+    },
+    {
+     "label": "Mean of grouped data (child's view)",
+     "href": "/year/#try-skill=MATH.statistics.grouped-mean"
+    },
+    {
+     "label": "Column adding and taking away (child's view)",
+     "href": "/year/#try-skill=MATH.number.multi-digit-add-subtract"
+    },
+    {
+     "label": "Compound interest (child's view)",
+     "href": "/year/#try-skill=MATH.number.compound-interest"
+    },
+    {
+     "label": "What changed (owner's view)",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "status": "waiting for approval",
+   "title": "Help now asks for the whole number and the remainder in a division, and recovery checks that step",
+   "what": "Steps like \"220 seconds hold 3 groups of 60\" or \"57 ÷ 21 leaves remainder 15\" were only shown in the step-by-step help; now the child types the number (How many whole 60s are in 220?) and the box says whether it is right. When a child gets a question wrong, the app now also looks at these division steps: in Euclid's algorithm (Class 6 up), a slip in the long division is checked with a long-division question and, after two wrong, long division is taught. In Class 3 questions (minutes and seconds, paise to rupees) the step is read but long division is not asked, because it is taught from Class 4.",
+   "links": [
+    {
+     "label": "Minutes and seconds (child's view, I'm stuck)",
+     "href": "/year/#try-skill=MATH.measurement.time-unit-conversion"
+    },
+    {
+     "label": "Euclid's algorithm (child's view)",
+     "href": "/year/#try-skill=MATH.number.euclid-algorithm"
+    },
+    {
+     "label": "Paise to rupees (child's view)",
+     "href": "/year/#try-skill=MATH.measurement.money-decimals"
+    },
+    {
+     "label": "Owner's view",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "status": "live",
+   "commit": "63bcc35",
+   "pr": 434,
+   "title": "80 more kinds of question now show true working: no step states wrong arithmetic any more",
+   "what": "The 80 question types whose steps said something false (61 ÷ 60 = 1, a percentage without its × 100, F(1) − F(0) written with the limits instead of the values) were rebuilt so every step is a true calculation a learner does. Examples: hours and minutes now use a whole-number quotient and a remainder; compound interest works the growth factor (100 + r) ÷ 100 year by year; a definite integral works F at each limit, then the difference; profit and loss shows the part × 100, then ÷ 100. The questions did not change: 67,127 questions compared before and after (typed, multiple-choice and story forms), none differ. Across all 1,119 question types none now has a step with wrong arithmetic (it was 110 on 30 Nov); 192 still have steps that hide their numbers, which are next (shared with Codex, see docs/MATH_STEP_MODEL.md part 4). Lessons whose working combines earlier results now show their worked example instead of hiding it.",
+   "links": [
+    {
+     "label": "Profit and loss (child's view)",
+     "href": "/year/#try-skill=MATH.number.profit-loss"
+    },
+    {
+     "label": "Long division (child's view)",
+     "href": "/year/#try-skill=MATH.number.long-division"
+    },
+    {
+     "label": "Euclid's algorithm (child's view)",
+     "href": "/year/#try-skill=MATH.number.euclid-algorithm"
+    },
+    {
+     "label": "Integrals (child's view)",
+     "href": "/year/#try-skill=MATH.calculus.indefinite-integrals"
+    },
+    {
+     "label": "Bayes' theorem (child's view)",
+     "href": "/year/#try-skill=MATH.probability.bayes"
+    },
+    {
+     "label": "Compound interest (child's view)",
+     "href": "/year/#try-skill=MATH.number.compound-interest"
+    },
+    {
+     "label": "What changed (owner's view)",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
    "date": "2026-12-01",
    "status": "built",
    "title": "Show the real working for 14 algebra, geometry and series question families",

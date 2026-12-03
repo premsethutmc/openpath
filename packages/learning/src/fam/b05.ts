@@ -4,6 +4,7 @@
  * tenths and hundredths, even and odd, large numbers in the Indian system, × and ÷ by 10, 100, 1000, rounding,
  * and multi-step money and capacity problems. Written by OpenPath; CC0.
  */
+import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { numericValue } from "../answer-types";
 
@@ -283,7 +284,9 @@ export const B05: Def[] = [
     prompt: ([s, r, c]) => `On a 1–100 number grid there are 10 numbers in each row (1 to 10 in the first row, 11 to 20 in the next, and so on). Start at ${s}. Move ${r} ${r === 1 ? "row" : "rows"} down${c ? ` and then ${c} ${c === 1 ? "square" : "squares"} to the right` : ""}. Which number do you land on?`,
     solve: ([s, r, c]) => ({
       steps: [
-        { id: "down", op: "add", competency: PATR, inputs: [s, r], value: s + 10 * r },
+        // step-model@1: each row down is 10 more, so r rows add r × 10
+        { id: "rows", op: "multiply", competency: PATR, inputs: [r, 10], value: 10 * r },
+        { id: "down", op: "add", competency: PATR, inputs: [s, 10 * r], value: s + 10 * r },
         { id: "right", op: "add", competency: PATR, inputs: [s + 10 * r, c], value: s + 10 * r + c },
       ],
       answer: s + 10 * r + c,
@@ -301,10 +304,10 @@ export const B05: Def[] = [
     ],
     distractors: ([s, r, c]) => [s + 10 * (r + 1) + c, s + 10 * r, s + r + c].filter((x) => x > 0 && x <= 100),
     variants: () => [],
-    stepWhy: (s) => (s.id === "down"
+    stepWhy: (s) => (s.id === "rows" || s.id === "down"
         ? ["On a hundred square each row holds 10 numbers, so moving one row down adds 10."]
         : ["Moving one square to the right adds 1, so we add one for each square moved."]),
-    explain: (s) => (s.id === "down" ? `${s.inputs[1]} ${s.inputs[1] === 1 ? "row" : "rows"} down adds ${10 * Number(s.inputs[1])}: ${s.inputs[0]} → ${s.value}` : `${s.inputs[1]} to the right adds ${s.inputs[1]}: ${s.value}`),
+    explain: (s) => (s.id === "rows" ? `${s.inputs[0]} ${s.inputs[0] === 1 ? "row" : "rows"} down, 10 for each row: ${s.inputs[0]} × 10 = ${s.value}` : s.id === "down" ? `Moving down adds ${s.inputs[1]}: ${s.inputs[0]} → ${s.value}` : `${s.inputs[1]} to the right adds ${s.inputs[1]}: ${s.value}`),
     domain: [[1, 70], [1, 3], [0, 4]],
     cap: 400,
     difficulty: ([, r, c]) => (r === 1 && c === 0 ? 1 : r === 1 || c === 0 ? 2 : 3),
@@ -911,7 +914,7 @@ export const B05: Def[] = [
       const unit = ctx === 1 ? "cm" : "m";
       return `A rectangular ${thing} is ${b} ${unit} long and ${a} ${unit} wide. ${need ? round : cover}?`;
     },
-    solve: ([need, a, b]) => (need ? { steps: [{ id: "perimeter", op: "add", competency: PERIM, inputs: [a, b, a, b], value: 2 * (a + b) }], answer: 2 * (a + b) } : { steps: [{ id: "area", op: "multiply", competency: AREA, inputs: [a, b], value: a * b }], answer: a * b }),
+    solve: ([need, a, b]) => (need ? { steps: runningSteps("perimeter", "add", PERIM, [a, b, a, b]), answer: 2 * (a + b) } : { steps: [{ id: "area", op: "multiply", competency: AREA, inputs: [a, b], value: a * b }], answer: a * b }),
     // independent: for covering, lay the unit squares row by row; for going round, walk the edge one unit at a time
     validate: ([need, a, b], v) => {
       let n = 0;
@@ -931,8 +934,8 @@ export const B05: Def[] = [
     variants: () => [],
     stepWhy: (s) => (s.id === "area"
         ? ["Covering a surface is about the space inside, which is the area, so we count the squares in rows."]
-        : ["Going round the edge is about the distance around, which is the perimeter, so we add all four sides."]),
-    explain: (s) => (s.id === "area" ? `Covering needs the area: ${s.inputs[0]} rows of ${s.inputs[1]} squares = ${s.value}` : `Going round needs the perimeter: ${s.inputs[1]} + ${s.inputs[0]} + ${s.inputs[1]} + ${s.inputs[0]} = ${s.value}`),
+        : ["Going round the edge is about the distance around, which is the perimeter, so we add all four sides, one at a time."]),
+    explain: (s) => (s.id === "area" ? `Covering needs the area: ${s.inputs[0]} rows of ${s.inputs[1]} squares = ${s.value}` : s.id === "perimeter1" ? `Going round needs the perimeter: start with two sides, ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "perimeter2" ? `Add the third side: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : `Add the fourth side: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value} all the way round`),
     figure: ([need, a, b, ctx]) => ({ type: "shape", kind: "rectangle", lengths: [`${b} ${ctx === 1 ? "cm" : "m"}`, `${a} ${ctx === 1 ? "cm" : "m"}`] }),
     domain: [[0, 1], [2, 15], [3, 16], [0, 2]],
     cap: 400,
@@ -1328,7 +1331,12 @@ export const B05: Def[] = [
       steps: [
         { id: "tenths", op: "place", competency: DEC, inputs: [t], value: t / 10 },
         { id: "hundredths", op: "place", competency: DEC, inputs: [h], value: h / 100 },
-        { id: "total", op: "add", competency: DEC, inputs: [w, t, h], value: ds(100 * w + 10 * t + h) },
+        // step-model@1: the wholes, the tenths and the hundredths, added as numbers. derived@1: two at a time, leaving out a
+        // place that has none (so no running total is already the answer)
+        ...((xs: number[]): Step[] => xs.slice(1).map((x, k) => {
+          const last = k === xs.length - 2, before = Number(xs.slice(0, k + 1).reduce((a, b) => a + b, 0).toFixed(2));
+          return { id: last ? "total" : "total-sum", op: "add", competency: DEC, inputs: [before, x], value: last ? ds(100 * w + 10 * t + h) : Number((before + x).toFixed(2)) };
+        }))([w, t / 10, h / 100].filter((x) => x !== 0)),
       ],
       answer: ds(100 * w + 10 * t + h),
     }),
@@ -1353,7 +1361,7 @@ export const B05: Def[] = [
         : s.id === "hundredths"
           ? ["The second digit after the point counts hundredths."]
           : ["The number is all its place values added together."]),
-    explain: (s) => (s.id === "tenths" ? `${s.inputs[0]} tenths = ${ds(10 * Number(s.inputs[0]))}` : s.id === "hundredths" ? `${s.inputs[0]} hundredths = ${ds(Number(s.inputs[0]))}` : `${s.inputs[0]} + ${ds(10 * Number(s.inputs[1]))} + ${ds(Number(s.inputs[2]))} = ${s.value}`),
+    explain: (s) => (s.id === "tenths" ? `${s.inputs[0]} tenths = ${ds(10 * Number(s.inputs[0]))}` : s.id === "hundredths" ? `${s.inputs[0]} hundredths = ${ds(Number(s.inputs[0]))}` : `Put the place values together: ${ds(Math.round(100 * Number(s.inputs[0])))} + ${ds(Math.round(100 * Number(s.inputs[1])))} = ${s.value}`),
     domain: [[0, 5], [0, 9], [0, 9]],
     cap: 400,
     difficulty: ([w, t, h]) => (t === 0 || h === 0 ? 3 : w === 0 ? 1 : 2),
@@ -3044,7 +3052,7 @@ const NUM_MORE: Def[] = [
     solve: (p) => {
       const q = shuffled(`aepair:${p}`, ["even", "odd"]);
       const left = p[1] % 2;
-      return { steps: [{ id: "pairs", op: "divide", competency: EVEN, inputs: [p[1], 2], value: Math.floor(p[1] / 2) }, { id: "left", op: "classify", competency: EVEN, inputs: [left], value: q.at(left) }], answer: q.at(left) };
+      return { steps: [{ id: "pairs", op: "quotient", competency: divisionFiled(EVEN, p[1], 2), inputs: [p[1], 2], value: Math.floor(p[1] / 2) }, { id: "left", op: "classify", competency: EVEN, inputs: [left], value: q.at(left) }], answer: q.at(left) };
     },
     // independent: take pairs away one at a time and see whether one is left
     validate: (p, v) => {
@@ -3189,7 +3197,15 @@ const NUM_MORE: Def[] = [
     solve: ([kind, a, k]) => {
       const S = k * a + (k * (k - 1)) / 2;
       return kind === 0
-        ? { steps: [{ id: "pairs", op: "multiply", competency: PATR, inputs: [k, 2 * a + k - 1], value: S }], answer: S }
+        // step-model@1: first + last, times how many numbers, then halved (each pair is counted twice that way)
+        ? { steps: [
+          // derived@1: the last number is k − 1 more than the first: a + k, then one back
+          { id: "past", op: "add", competency: PATR, inputs: [a, k], value: a + k },
+          { id: "last", op: "subtract", competency: PATR, inputs: [a + k, 1], value: a + k - 1 },
+          { id: "ends", op: "add", competency: PATR, inputs: [a, a + k - 1], value: 2 * a + k - 1 },
+          { id: "pairs", op: "multiply", competency: PATR, inputs: [k, 2 * a + k - 1], value: 2 * S },
+          { id: "half", op: "divide", competency: PATR, inputs: [2 * S, 2], value: S },
+        ], answer: S }
         : { steps: [{ id: "middle", op: "divide", competency: PATR, inputs: [S, k], value: S / k }, { id: "smallest", op: "subtract", competency: PATR, inputs: [S / k, (k - 1) / 2], value: a }], answer: a };
     },
     // independent: add the numbers one by one; for the smallest, try every starting number
@@ -3215,12 +3231,18 @@ const NUM_MORE: Def[] = [
           ],
     distractors: ([kind, a, k]) => (kind === 0 ? [k * a + (k * (k - 1)) / 2 + k, k * a + (k * (k + 1)) / 2] : [a + 1, a - 1].filter((x) => x > 0)),
     variants: () => [],
-    stepWhy: (s) => (s.id === "pairs"
-        ? ["The first and last numbers add to the same as the second and second-last, and so on. So we count pairs instead of adding one by one."]
-        : s.id === "middle"
+    stepWhy: (s) => (s.id === "past" || s.id === "last"
+        ? ["The numbers go up by 1, so the last of k numbers is k − 1 more than the first: count k on, then one back."]
+        : s.id === "ends"
+        ? ["The first and last numbers add to the same as the second and second-last, and so on. So one pair's sum is all we need."]
+        : s.id === "pairs"
+          ? ["Writing the numbers forwards and backwards under each other makes one pair sum for every number, so we multiply."]
+          : s.id === "half"
+            ? ["Forwards and backwards together counted every number twice, so the sum is half of that."]
+            : s.id === "middle"
           ? ["Consecutive numbers balance around the middle one, so their sum shared equally gives the middle number."]
           : ["The numbers go up by 1, so the smallest is that many steps below the middle."]),
-    explain: (s) => (s.id === "pairs" ? `Pair the first and last, the second and second-last …: the sum is ${s.inputs[0]} × (first + last) ÷ 2 = ${s.value}` : s.id === "middle" ? `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}, the middle number` : `The smallest is ${s.inputs[1]} less than the middle: ${s.value}`),
+    explain: (s) => (s.id === "past" ? `${s.inputs[1]} on from the first number: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "last" ? `One back gives the last number: ${s.inputs[0]} − 1 = ${s.value}` : s.id === "ends" ? `First + last: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "pairs" ? `${s.inputs[0]} numbers, each paired to make ${s.inputs[1]}: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "half" ? `Every number was counted twice, so halve it: ${s.inputs[0]} ÷ 2 = ${s.value}` : s.id === "middle" ? `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}, the middle number` : `The smallest is ${s.inputs[1]} less than the middle: ${s.value}`),
     domain: [[0, 1], [1, 40], [3, 6]],
     difficulty: ([kind, a, k]) => (kind === 1 ? 3 : k <= 4 && a <= 20 ? 1 : 2),
     word: ([kind, a, k]) => (kind === 0 ? `${name(a)} saves ₹${a} on the first day, ₹${a + 1} on the second, ₹${a + 2} on the third, and so on, one rupee more each day, for ${k} days. How many rupees is that altogether?` : `The house numbers of ${k === 3 ? "three" : "five"} houses in a row on a street go up by 1 (they are consecutive) and add up to ${k * a + (k * (k - 1)) / 2}. What is the smallest house number?`),
@@ -4977,7 +4999,7 @@ const DEC_MORE: Def[] = [
     solve: ([kind, a, b]) => {
       const rs = euclid(a, b);
       const first = { id: "first", op: "remainder", competency: "MATH.number.long-division", inputs: [a, b], value: rs[0] };
-      return { steps: kind === 0 ? [first, { id: "steps", op: "count", competency: "MATH.number.euclid-algorithm", inputs: [a, b], value: rs.length }] : [first, { id: "second", op: "remainder", competency: "MATH.number.euclid-algorithm", inputs: [b, rs[0]], value: rs[1] }], answer: kind === 0 ? rs.length : rs[1] };
+      return { steps: kind === 0 ? [first, { id: "steps", op: "count", competency: "MATH.number.euclid-algorithm", inputs: [a, b], value: rs.length }] : [first, { id: "second", op: "remainder", competency: divisionFiled("MATH.number.euclid-algorithm", b, rs[0], true), inputs: [b, rs[0]], value: rs[1] }], answer: kind === 0 ? rs.length : rs[1] };
     },
     // independent: subtract the smaller number from the larger again and again (each run of subtractions is one division)
     validate: ([kind, a, b], v) => {

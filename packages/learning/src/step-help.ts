@@ -104,7 +104,9 @@ const NEXT: Record<string, string> = { note: "notice what the question gives you
   regroup: "trade ten of one for one of the next", identify: "find it in the question", factorise: "break it into its factors",
   hcf: "find the biggest number that divides them all", lcm: "find the smallest number they all go into", continue: "carry the pattern on",
   difference: "find the size of the jump", sort: "sort them into groups", simplify: "make it simpler", reflect: "flip it over the line",
-  add: "add them together", subtract: "take one away from the other", multiply: "multiply them", divide: "divide them", half: "halve it", double: "double it",
+  add: "add them together", subtract: "take one away from the other", multiply: "multiply them", divide: "divide them",
+  // whole-division@1: a division in whole numbers asks for how many times, or what is left over
+  quotient: "find how many whole times it goes in", remainder: "find the remainder", half: "halve it", double: "double it",
   measure: "read the measurement", estimate: "make a sensible guess first", pattern: "look for what repeats", share: "share them out equally", group: "make equal groups",
   total: "find how many in all", list: "list them all", match: "match each one to its partner", name: "give it its name", tally: "count the tally marks", rewrite: "write it another way",
   substitute: "put the number in place of the letter", solve: "find the number that makes it true", expand: "open the brackets", combine: "put the like parts together",
@@ -122,9 +124,10 @@ const plainCue = (c: string) => (/^[a-z-]+$/.test(c) && NEXT[c] ? NEXT[c] : c);
  * it is done with ("multiply 50 by 6", "take 300 away from 348"), never its result. The numbers are the step's own
  * inputs, and the wording is used only when the calculation it describes gives the step's own value, both numbers are
  * there in the step as it is shown, both are given (in the question, or worked out in an earlier step), and the result
- * is not one of them (5 × 1 would say its own answer).
+ * is not one of them (5 × 1 would say its own answer). Like cue-label@1, it never names the question's answer when the
+ * question does not show it (a running total that happens to equal the answer is still a step's own number).
  */
-function cueWith(op: string, inputs: unknown, value: unknown, shown: string, given: Set<number>): string | null {
+function cueWith(op: string, inputs: unknown, value: unknown, shown: string, given: Set<number>, answer?: number): string | null {
   // cue-money@1: an amount written as text ("35.75", "₹143.00") is the number it says
   const num = (v: unknown): unknown => (typeof v === "string" && /^₹?\s*\d[\d,]*(\.\d+)?$/.test(v.trim()) ? Number(v.replace(/[₹,\s]/g, "")) : v);
   value = num(value);
@@ -133,6 +136,7 @@ function cueWith(op: string, inputs: unknown, value: unknown, shown: string, giv
   // a number that is neither in the question nor the result of an earlier step is this step's own choice (the 50 in
   // "50 × 6" of a long division): naming it would do the thinking for the learner
   if (!xs.every((x) => given.has(x))) return null;
+  if (answer !== undefined && xs.some((x) => x === answer)) return null;
   if (xs.length < 2 || xs.length > 3 || !xs.every((x) => typeof x === "number" && Number.isFinite(x) && x >= 0 && Math.abs(x * 1000 - Math.round(x * 1000)) < 1e-6)) return null;
   const near = (a: number, b: number) => Math.abs(a - b) < 1e-9;
   const said = (x: number) => String(Math.round(x * 1000) / 1000);
@@ -208,6 +212,20 @@ function youngStep(family: string, s: { op: string; inputs?: unknown; value?: un
   if (nums.length === 2 && typeof v === "number" && (s.op === "subtract" || s.op === "take away") && Math.abs(nums[0] - nums[1] - v) < 1e-9) return { cue: `take ${m(nums[1])} away from ${m(nums[0])}`, ask: typed() };
   return null;
 }
+/**
+ * whole-division@1: a quotient or remainder step ("457 seconds hold 7 groups of 60", "57 ÷ 21 leaves remainder 15") is shown as a
+ * sentence, so it had no box: the learner now enters the whole number of times the divisor fits, or what is left. Only a true step
+ * of whole numbers (not signed: "how many 11s in −80" is not how it is said) and never the last step (the answer goes in the
+ * answer box). The box is right only for the step's own value (judge: the entry is checked against it).
+ */
+function wholeAsk(s: { op: string; inputs?: unknown; value?: unknown }, last: boolean): StepHelp["ask"] | null {
+  if (last || (s.op !== "quotient" && s.op !== "remainder") || !Array.isArray(s.inputs) || s.inputs.length !== 2) return null;
+  const [a, b] = s.inputs as unknown[], v = s.value;
+  if (![a, b, v].every((x) => typeof x === "number" && Number.isInteger(x)) || (a as number) < 0 || (b as number) <= 0) return null;
+  const q = Math.floor((a as number) / (b as number)), r = (a as number) - q * (b as number);
+  if (v !== (s.op === "quotient" ? q : r)) return null;
+  return s.op === "quotient" ? { lead: `How many whole ${b}s are in ${a}?`, value: String(v) } : { lead: `${a} ÷ ${b} leaves remainder`, value: String(v) };
+}
 /** The steps of a question as help, in order; null when it is not a generated question or has no steps. */
 /**
  * methods@1: the ways a question's help can be worked, by name, the taught method first. Where the taught method is
@@ -253,13 +271,16 @@ export function stepsHelp(qid: string, method = 0): StepHelp[] | null {
     const given = new Set<number>([...inQuestion, ...p.steps.slice(0, i).flatMap((t) => { const v = (t as { value?: unknown }).value; return [...(typeof v === "number" ? [v] : []), ...numbersIn(explainStep(p, t))]; })]);
     const shownHere = explainStep(p, s), inputs = (s as { inputs?: unknown }).inputs, value = (s as { value?: unknown }).value;
     const young = STEP_SCENE_FAMILIES[p.family] ? youngStep(p.family, s as { op: string; inputs?: unknown; value?: unknown }, shownHere) : null;
-    const cue = young?.cue ?? plainCue(cueWith(s.op, inputs, value, shownHere, given) ?? cueOne(s.op, inputs, value, given) ?? cueLabel(shownHere, value, p.answer, given) ?? NEXT[s.op] ?? s.op);
+    // (as the robot judges it: an answer of three characters or more, with a digit, that the question does not show)
+    const flatAns = String(p.answer).replace(/,/g, "").trim(), ans = Number(flatAns.replace(/−/g, "-"));
+    const hidden = flatAns.length >= 3 && Number.isFinite(ans) && !inQuestion.includes(Math.abs(ans)) ? ans : undefined;
+    const cue = young?.cue ?? plainCue(cueWith(s.op, inputs, value, shownHere, given, hidden) ?? cueOne(s.op, inputs, value, given) ?? cueLabel(shownHere, value, p.answer, given) ?? NEXT[s.op] ?? s.op);
     const own: StepHelp = {
       next: `${i === 0 ? "First" : i === p.steps.length - 1 ? "Last" : "Next"}: ${cue}${young?.cue && /\?$/.test(cue) ? "" : "."}`,
       shown: explainStep(p, s),
       needs: s.competency !== p.competency && cardFor(s.competency) ? s.competency : null,
       ...(cardFor(s.competency) ? { rule: s.competency } : {}),
-      ...(young?.ask ? { ask: young.ask } : {}),
+      ...(young?.ask ? { ask: young.ask } : wholeAsk(s, i === p.steps.length - 1) ? { ask: wholeAsk(s, false)! } : {}),
     };
     // deepen@1: the working inside the step, line by line, comes before the step itself (which then sums it up)
     if (worked.length) return i === 0 ? [own, ...worked.map((w) => ({ ...w, ...(own.rule ? { rule: own.rule } : {}) }))] : [own];

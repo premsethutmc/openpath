@@ -202,6 +202,8 @@ export interface Operation {
   step: string; kind: string;
   op: Op; a: Operand; b: Operand; v: number;
   spec: Spec;
+  /** whole-division@1: a quotient or remainder step, the division a ÷ b in whole numbers (`v` is the step's value) */
+  whole?: "quotient" | "remainder";
   qid: string;
   /** the index of the step in the question, −1 for the answer */
   stepIndex: number;
@@ -223,7 +225,7 @@ const fold = (id: string) => id.replace(/\d+/g, "#");
 const STRENGTH: Record<Verified, number> = { step: 3, declared: 2, law: 1, law2: 0 };
 const w = (x: number) => (x < 0 ? `(−${r9(-x)})` : String(r9(x)));
 const wo = (o: Operand) => (o.frac && eq(o.frac[0] / o.frac[1], o.v) ? (o.v < 0 ? `(−${-o.frac[0]}/${o.frac[1]})` : `${o.frac[0]}/${o.frac[1]}`) : w(o.v));
-export const say = (o: Pick<Operation, "op" | "a" | "b" | "v">) => `${wo(o.a)} ${SYM[o.op]} ${wo(o.b)} = ${w(o.v)}`;
+export const say = (o: Pick<Operation, "op" | "a" | "b" | "v" | "whole">) => (o.whole ? `${wo(o.a)} ${SYM[o.op]} ${wo(o.b)} = ${w(Math.floor(o.a.v / o.b.v))} r ${w(o.a.v - Math.floor(o.a.v / o.b.v) * o.b.v)} (the ${o.whole})` : `${wo(o.a)} ${SYM[o.op]} ${wo(o.b)} = ${w(o.v)}`);
 const ADD = /^(?:add|sum|total|plus|cumulate|accumulate)$/i, SUB = /^(?:subtract|difference|minus|take away)$/i, MUL = /^(?:multiply|product|times|scale|multiply-add)$/i, DIV = /^(?:divide|quotient|share|ratio)$/i;
 const namedOp = (op: string): Op | null => (ADD.test(op) ? "add" : SUB.test(op) ? "subtract" : MUL.test(op) ? "multiply" : DIV.test(op) ? "divide" : null);
 const NAMES_ARITHMETIC = /^(?:add|sum|total|plus|cumulate|accumulate|subtract|difference|minus|multiply|product|times|scale|multiply-add|divide|quotient|share|square|cube|half|halve|double|negate|average|mean|percentage|dot|cross|evaluate|substitute|combine|expand|simplify|interpolate)$/i;
@@ -232,8 +234,38 @@ const NOT_ARITHMETIC = /^(?:read|count|tally|recall|note|classify|compare|choose
 const isNum = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x);
 const exposedOp = (s: StepLike): Op | null => {
   if (s.inputs.length !== 2 || !s.inputs.every(isNum) || !isNum(s.value)) return null;
+  if (wholeOf(s)) return "divide";
   const f = F[s.op as Op];
   return f && eq(f(s.inputs[0] as number, s.inputs[1] as number), s.value) ? (s.op as Op) : null;
+};
+/**
+ * whole-division@1: a step-model `quotient` or `remainder` step (61 ÷ 60 = 1 r 1) is the division a ÷ b, worked in whole numbers:
+ * exposed as that division, with the spec of the whole-number division (wholeSpecOf). Whole numbers, a divisor above 0, a true value.
+ */
+const WHOLE = { quotient: (a: number, b: number) => Math.floor(a / b), remainder: (a: number, b: number) => ((a % b) + b) % b } as const;
+function wholeOf(s: StepLike): "quotient" | "remainder" | null {
+  const f = WHOLE[s.op as keyof typeof WHOLE];
+  if (!f || s.inputs.length !== 2 || !s.inputs.every(isNum) || !isNum(s.value)) return null;
+  const [a, b] = s.inputs as number[];
+  return [a, b, s.value].every(Number.isInteger) && b > 0 && f(a, b) === s.value ? (s.op as "quotient" | "remainder") : null;
+}
+/**
+ * whole-division@1: what a whole-number division with a remainder exercises, by the same table as an exact one: integer division
+ * when signed; nothing to work out when the quotient is 0 (5 ÷ 7), or for ÷ 1 and n ÷ n; a fact when the divisor and the quotient
+ * are at most 12 (45 ÷ 7 = 6 r 3 needs 6 × 7), else long division (key: by a one-digit divisor, or by two digits or more).
+ */
+export function wholeSpecOf(a: number, b: number): Spec {
+  if (a < 0) return { cls: "signed", skill: SKILL.IM, key: "IM:divide:1" };
+  const q = Math.floor(a / b);
+  if (q === 0 || b === 1 || a === b) return { cls: "basic", skill: null, key: null };
+  return b <= 12 && q <= 12 ? { cls: "fact", skill: SKILL.MT, key: `MT:${Math.min(b, q)}x${Math.max(b, q)}` } : { cls: "multi-digit", skill: SKILL.LD, key: `LD:${digits(b) === 1 ? 1 : 2}` };
+}
+/** the operation and spec of a step that is one exposed operation */
+const stepSpec = (t: StepLike): { op: Op; spec: Spec } | null => {
+  const e = exposedOp(t);
+  if (!e) return null;
+  const [a, b] = t.inputs as number[];
+  return { op: e, spec: wholeOf(t) ? wholeSpecOf(a, b) : specOf(e, a, b) };
 };
 interface Slot { key: string; o: Operand; step: number; part: "given" | "input" | "value" | "answer" }
 interface Laid { q: QSample; slots: Slot[]; givens: Operand[]; exposed: Set<number>; declared: Map<number, Operation[]>; ops: Operation[] }
@@ -281,7 +313,7 @@ function lay(q: QSample): Laid {
     const vs = (!e && typeof s.value !== "number" && labels(vals)) || /^choose/i.test(s.op) ? vals.map((o) => ({ ...o, role: "identifier" as Role })) : /^(?:count|count on|tally)$/i.test(s.op) ? vals.map((o) => ({ ...o, role: "count" as Role })) : vals;
     ins.forEach((o, k) => slots.push({ key: `s${i}i${k}`, o, step: i, part: "input" }));
     vs.forEach((o, k) => slots.push({ key: `s${i}v${k}`, o, step: i, part: "value" }));
-    if (e) { exposed.add(i); ops.push(mk("exposed", "step", q, i, e, ins[0], ins[1])); }
+    if (e) { exposed.add(i); const wh = wholeOf(s), o = mk("exposed", "step", q, i, e, ins[0], ins[1]); ops.push(wh ? { ...o, whole: wh, v: s.value as number, spec: wholeSpecOf(ins[0].v, ins[1].v) } : o); }
     else { const d = declaredOf(q, i); if (d) declared.set(i, d); }
   });
   // provenance: a step's input is a copy of a given or of an earlier step's value, or it is a result no step shows
@@ -486,9 +518,9 @@ export function sampleFamily(def: Def, o: { candidates?: () => number[][]; build
       const s = def.solve(p);
       const count = (x: unknown) => readValue(x, "value", "").length;
       const shape = `${s.steps.map((t) => `${t.id}:${t.op}:${t.inputs.map((x) => (isNum(x) ? "n" : count(x))).join("")}>${isNum(t.value) ? "n" : count(t.value)}`).join("|")}|${count(s.answer)}`;
-      const ops = [...new Set(s.steps.map((t) => { const e = exposedOp(t); return e ? specOf(e, t.inputs[0] as number, t.inputs[1] as number).key ?? "" : ""; }).filter(Boolean))].sort().join(",");
+      const ops = [...new Set(s.steps.map((t) => stepSpec(t)?.spec.key ?? "").filter(Boolean))].sort().join(",");
       // every-sig@1: the exposed operations this question has, as the ratchet names them (kind of step · operator · key)
-      const sigs = [...new Set(s.steps.flatMap((t) => { const e = exposedOp(t); const k = e && specOf(e, t.inputs[0] as number, t.inputs[1] as number).key; return k ? [`${fold(t.id)}·${e}·${k}`] : []; }))];
+      const sigs = [...new Set(s.steps.flatMap((t) => { const x = stepSpec(t), k = x?.spec.key; return x && k ? [`${fold(t.id)}·${x.op}·${k}`] : []; }))];
       shapes.set(shape, [...(shapes.get(shape) ?? []), { p, ops, sigs }]);
     } catch (e) { if (errors.length < 5) errors.push({ stage: "solve", params: p.join(","), message: msg(e) }); }
   }

@@ -4,7 +4,8 @@
  * clocks, change, length with a ruler, mass on a balance, equal groups, hundreds, tens and ones.
  * Written by OpenPath; CC0.
  */
-import type { Bug, Def, Visual } from "../family-kit";
+import { runningSteps } from "../step-model";
+import type { Bug, Def, Step, Visual } from "../family-kit";
 
 const none = () => null;
 const SORT = "MATH.reasoning.sort-by-attribute";
@@ -667,14 +668,16 @@ export const B02: Def[] = [
     },
     solve: ([s1, k1, s2, k2, q]) => {
       const ans = s1 * k1 + s2 * k2;
-      return {
-        steps: [
-          { id: "each", op: "count", competency: SHAPE, inputs: [SHAPES[s1][0], q ? "corners" : "sides"], value: s1 },
-          ...(k2 ? [{ id: "each2", op: "count", competency: SHAPE, inputs: [SHAPES[s2][0], q ? "corners" : "sides"], value: s2 }] : []),
-          ...(k1 > 1 || k2 ? [{ id: "total", op: "add", competency: ADD, inputs: [s1, k1, s2, k2], value: ans }] : []),
-        ],
-        answer: ans,
-      };
+      // step-model@1: each kind is its count times how many shapes (when more than one), then the two kinds are added
+      const what = q ? "corners" : "sides";
+      const steps: Step[] = [{ id: "each", op: "count", competency: SHAPE, inputs: [SHAPES[s1][0], what], value: s1 }];
+      if (k1 > 1) steps.push({ id: "times", op: "multiply", competency: GROUPS, inputs: [s1, k1], value: s1 * k1 });
+      if (k2) {
+        steps.push({ id: "each2", op: "count", competency: SHAPE, inputs: [SHAPES[s2][0], what], value: s2 });
+        if (k2 > 1) steps.push({ id: "times2", op: "multiply", competency: GROUPS, inputs: [s2, k2], value: s2 * k2 });
+        steps.push({ id: "total", op: "add", competency: ADD, inputs: [s1 * k1, s2 * k2], value: ans });
+      }
+      return { steps, answer: ans };
     },
     // independent: look each shape's name up in a table of corners, and count one corner at a time for every shape
     validate: ([s1, k1, s2, k2], v) => {
@@ -692,10 +695,16 @@ export const B02: Def[] = [
       ];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "total"
-        ? ["Each shape of the same kind has the same number, so we multiply by how many shapes there are, then add the two kinds."]
-        : ["Every shape of one kind has the same number of sides and corners. We find it for one shape first."]),
-    explain: (s) => (s.id === "each" || s.id === "each2" ? `A ${s.inputs[0]} has ${s.value} ${s.inputs[1]}.` : `${s.inputs[1]} × ${s.inputs[0]}${Number(s.inputs[3]) ? ` and ${s.inputs[3]} × ${s.inputs[2]}` : ""}: ${s.value} in all.`),
+    stepWhy: (s) => (s.id === "times" || s.id === "times2"
+        ? ["Each shape of the same kind has the same number, so we multiply by how many shapes there are."]
+        : s.id === "total"
+          ? ["The question asks about both kinds together, so we add what each kind has."]
+          : ["Every shape of one kind has the same number of sides and corners. We find it for one shape first."]),
+    explain: (s) => (s.id === "each" || s.id === "each2"
+      ? `A ${s.inputs[0]} has ${s.value} ${s.inputs[1]}.`
+      : s.id === "total"
+        ? `Add the two kinds: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value} in all.`
+        : `${s.inputs[1]} shapes with ${s.inputs[0]} each: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}.`),
     figure: ([s1, k1, s2, k2]) => (k1 === 1 && k2 === 0 ? { type: "shape", sides: s1, name: SHAPES[s1][0] } : { type: "table", head: ["Shape", "How many"], rows: [[SHAPES[s1][1], k1], ...(k2 ? [[SHAPES[s2][1], k2]] : [])] }),
     domain: [[3, 6], [1, 3], [0, 6], [0, 3], [0, 1]],
     keep: ([s1, k1, s2, k2]) => (k2 === 0 ? s2 === 3 : s2 !== s1 && s2 !== 1 && s2 !== 2) && s1 * k1 + s2 * k2 <= 24,
@@ -801,13 +810,18 @@ export const B02: Def[] = [
     solve: ([a, b, c, q]) => {
       const ks = [a, b, c];
       const ans = sum(ks.map((n, i) => n * SOLID_FEC[i][q]));
-      return {
-        steps: [
-          ...ks.flatMap((n, i) => (n ? [{ id: `each${i}`, op: "count", competency: SHAPE, inputs: [SOLIDS[i], FEC_WORD[q]], value: SOLID_FEC[i][q] }] : [])),
-          ...(a + b + c > 1 ? [{ id: "total", op: "add", competency: ADD, inputs: ks, value: ans }] : []),
-        ],
-        answer: ans,
-      };
+      // step-model@1: each kind of solid is its count times how many (when more than one), then the kinds are added
+      const steps: Step[] = [];
+      const parts: number[] = [];
+      ks.forEach((n, i) => {
+        if (!n) return;
+        const f = SOLID_FEC[i][q];
+        steps.push({ id: `each${i}`, op: "count", competency: SHAPE, inputs: [SOLIDS[i], FEC_WORD[q]], value: f });
+        if (n > 1) steps.push({ id: `times${i}`, op: "multiply", competency: GROUPS, inputs: [f, n], value: f * n });
+        parts.push(f * n);
+      });
+      if (parts.length > 1) steps.push(...runningSteps("total", "add", ADD, parts, { part: "total-sum" }));
+      return { steps, answer: ans };
     },
     // independent: from corners (V) and how the edges join: a box has 3 edges at each corner (E = 3V/2), a pyramid
     // has its base edges plus one slant edge per base corner; faces from Euler's rule F = E − V + 2
@@ -829,10 +843,18 @@ export const B02: Def[] = [
       ];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "total"
-        ? ["The question asks about all the solids together, so we add what each one has."]
-        : ["Each kind of solid always has the same number of faces, edges and corners, so we find it for this solid."]),
-    explain: (s) => (s.id === "total" ? `Add for every solid: ${s.value} in all.` : `A ${s.inputs[0]} has ${s.value} ${s.inputs[1]}.`),
+    stepWhy: (s) => (s.id === "total" || s.id.startsWith("total-sum")
+        ? ["The question asks about all the solids together, so we add what each kind has."]
+        : s.id.startsWith("times")
+          ? ["Every solid of one kind has the same number, so we multiply by how many of them there are."]
+          : ["Each kind of solid always has the same number of faces, edges and corners, so we find it for this solid."]),
+    explain: (s) => (s.id.startsWith("total-sum")
+      ? `Add for the kinds of solid one at a time: ${s.inputs.join(" + ")} = ${s.value}.`
+      : s.id === "total"
+      ? `Add for every kind of solid: ${s.inputs.join(" + ")} = ${s.value} in all.`
+      : s.id.startsWith("times")
+        ? `${s.inputs[1]} solids with ${s.inputs[0]} each: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}.`
+        : `A ${s.inputs[0]} has ${s.value} ${s.inputs[1]}.`),
     figure: ([a, b, c]) => (a + b + c === 1 ? { type: "solid", name: a ? "cube" : b ? "cuboid" : "pyramid" } : { type: "table", head: ["Solid", "How many"], rows: [a, b, c].flatMap((n, i) => (n ? [[SOLIDS_PL[i], n]] : [])) }),
     domain: [[0, 3], [0, 3], [0, 3], [0, 2]],
     keep: ([a, b, c, q]) => sum([a, b, c].map((n, i) => n * SOLID_FEC[i][q])) <= 48,
@@ -2013,7 +2035,15 @@ const GAP02: Def[] = [
       const q = c % 4;
       const per = (i: number) => (q === 2 ? DIAG[i] : DSH[i][2]);
       const ans = b * per(a) + d * per(s2);
-      return { steps: [st("each", "count for one shape", SHAPE, [DSH[a][0], DQ[q]], per(a)), ...(d ? [st("each2", "count for one shape", SHAPE, [DSH[s2][0], DQ[q]], per(s2))] : []), st("total", "add", ADD, [b, d], ans)], answer: ans };
+      // step-model@1: each kind is its count times how many shapes (when more than one), then the two kinds are added
+      const steps = [st("each", "count for one shape", SHAPE, [DSH[a][0], DQ[q]], per(a))];
+      if (b > 1) steps.push(st("times", "multiply", GROUPS, [per(a), b], b * per(a)));
+      if (d) {
+        steps.push(st("each2", "count for one shape", SHAPE, [DSH[s2][0], DQ[q]], per(s2)));
+        if (d > 1) steps.push(st("times2", "multiply", GROUPS, [per(s2), d], d * per(s2)));
+        steps.push(st("total", "add", ADD, [b * per(a), d * per(s2)], ans));
+      }
+      return { steps, answer: ans };
     },
     // independent: a diagonal joins two corners that are not next to each other: from each of n corners n − 3 of them, each counted twice
     validate: ([kind, a, b, c, d], v) => {
@@ -2052,10 +2082,18 @@ const GAP02: Def[] = [
     variants: () => [],
     stepWhy: (s) => (s.id === "total"
         ? ["We add what all the shapes have to get the total the question asks for."]
-        : s.op === "check each shape"
-          ? ["We check each shape for the property asked about, one at a time, and count the ones that have it."]
-          : ["Every shape of one kind has the same number of sides and corners, so we find it for one shape first."]),
-    explain: (s) => (s.id === "each" || s.id === "each2" ? `A ${s.inputs[0]} has ${s.value} ${s.inputs[1]}.` : `That makes ${s.value}.`),
+        : s.id === "times" || s.id === "times2"
+          ? ["Every shape of one kind has the same number, so we multiply by how many shapes of that kind there are."]
+          : s.op === "check each shape"
+            ? ["We check each shape for the property asked about, one at a time, and count the ones that have it."]
+            : ["Every shape of one kind has the same number of sides and corners, so we find it for one shape first."]),
+    explain: (s) => (s.id === "each" || s.id === "each2"
+      ? `A ${s.inputs[0]} has ${s.value} ${s.inputs[1]}.`
+      : s.id === "times" || s.id === "times2"
+        ? `${s.inputs[1]} shapes with ${s.inputs[0]} each: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}.`
+        : s.id === "total"
+          ? `Add the two kinds: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value} in all.`
+          : `That makes ${s.value}.`),
     domain: [[0, 1], [0, 39], [0, 3], [0, 23], [0, 3]],
     // level@1: diagonals are later work: of squares and rectangles Grade 4, of pentagons and hexagons Grade 5
     grade: ([kind, a, b, c, d]) => {
@@ -2291,7 +2329,9 @@ const GAP02: Def[] = [
       const a = 50 * w;
       const b = a + 5 * s;
       const ans = [b - a, b, (b - a) / n][kind];
-      return { steps: [st("rise", kind === 1 ? "add" : "subtract", kind === 1 ? ADD : SUB, [b, a], 5 * s), ...(kind === 2 ? [st("share", "share", GROUPS, [5 * s, n], ans)] : []), st("answer", "volume", VOL, [], ans)], answer: ans };
+      // step-model@1: the new reading is the old level + the volume; the volume is the new reading − the old; the marbles share it exactly
+      const rise = kind === 1 ? st("level", "add", ADD, [a, 5 * s], b) : st("rise", "subtract", SUB, [b, a], 5 * s);
+      return { steps: [rise, ...(kind === 2 ? [st("share", "divide", GROUPS, [5 * s, n], ans)] : []), st("answer", "volume", VOL, [], ans)], answer: ans };
     },
     // independent: put the answer back: the water level and the object's volume must add up to the reading
     validate: ([kind, w, s, n], v) => {
@@ -2314,12 +2354,18 @@ const GAP02: Def[] = [
         ];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "rise"
+    stepWhy: (s) => (s.id === "rise" || s.id === "level"
         ? ["When a thing sinks in water it pushes the water up by exactly its own volume. The rise in level is that volume."]
         : s.id === "share"
           ? ["The marbles are all the same, so each one pushed the water up by the same amount. We share the rise equally."]
           : ["The volume of the thing is the space it takes up, which is the amount the water was pushed up."]),
-    explain: (s) => (s.id === "rise" ? `The water goes from ${s.inputs[1]} ml to ${s.inputs[0]} ml: a rise of ${s.value} ml.` : s.id === "share" ? `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}.` : `So the answer is ${s.value}.`),
+    explain: (s) => (s.id === "rise"
+      ? `The water goes from ${s.inputs[1]} ml to ${s.inputs[0]} ml: a rise of ${s.inputs[0]} − ${s.inputs[1]} = ${s.value} ml.`
+      : s.id === "level"
+        ? `The water rises by the block's ${s.inputs[1]} cm³: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value} ml.`
+        : s.id === "share"
+          ? `Share the rise among the ${s.inputs[1]} marbles: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}.`
+          : `So the answer is ${s.value}.`),
     domain: [[0, 2], [2, 8], [2, 30], [1, 5]],
     cap: 300,
     difficulty: ([kind]) => (kind === 0 ? 1 : kind === 1 ? 2 : 3),

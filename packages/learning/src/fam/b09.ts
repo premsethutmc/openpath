@@ -4,6 +4,7 @@
  * trapeziums, composite shapes and pathways, circles and sectors, surface areas of cuboids and cylinders, decimal and
  * fraction products and quotients, and integer addition and subtraction. Written by OpenPath; CC0.
  */
+import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { gcd, near, par, fmt, simpson } from "../family-kit";
 import { evaluate, parse } from "../answer-types";
@@ -819,7 +820,7 @@ export const B09: Def[] = [
     prompt: ([a, L, W, H]) => `How many cubes of edge ${a} cm can be packed into a box ${L} cm long, ${W} cm wide and ${H} cm high? (The cubes cannot be cut.)`,
     solve: ([a, L, W, H]) => {
       const [x, y, z] = [Math.floor(L / a), Math.floor(W / a), Math.floor(H / a)];
-      return { steps: [step("along", "divide", CVOL, [L, a], x), step("across", "divide", CVOL, [W, a], y), step("up", "divide", CVOL, [H, a], z), step("total", "multiply", CVOL, [x, y, z], x * y * z)], answer: x * y * z };
+      return { steps: [step("along", "quotient", divisionFiled(CVOL, L, a, true), [L, a], x), step("across", "quotient", divisionFiled(CVOL, W, a, true), [W, a], y), step("up", "quotient", divisionFiled(CVOL, H, a, true), [H, a], z), ...runningSteps("total", "multiply", CVOL, [x, y, z], { part: "layer" })], answer: x * y * z };
     },
     // independent: place cubes one at a time, row by row, while they still fit inside the box
     validate: ([a, L, W, H], v) => {
@@ -833,10 +834,10 @@ export const B09: Def[] = [
     ],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "along": ["Only whole cubes fit, so we see how many fit along, and ignore any space too small for a cube."], "across": ["Only whole cubes fit, so we see how many fit across, and ignore any space too small for a cube."], "up": ["Only whole cubes fit, so we see how many fit going up, and ignore any space too small for a cube."], "total": ["The cubes form rows, layers and stacks, so we multiply the three counts."] };
+      const w: Record<string, string[]> = { "along": ["Only whole cubes fit, so we see how many fit along, and ignore any space too small for a cube."], "across": ["Only whole cubes fit, so we see how many fit across, and ignore any space too small for a cube."], "up": ["Only whole cubes fit, so we see how many fit going up, and ignore any space too small for a cube."], "layer#": ["The cubes along and across make one layer, so we multiply those two counts first."], "total": ["The layers stack up, so we multiply one layer by the number of layers."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "total" ? `${s.inputs.join(" × ")} = ${s.value} cubes` : `${s.inputs[0]} cm ÷ ${s.inputs[1]} cm: ${s.value} whole cubes fit`),
+    explain: (s) => (s.id === "layer1" ? `One layer: ${s.inputs[0]} along × ${s.inputs[1]} across = ${s.value} cubes` : s.id === "total" ? `${s.inputs[1]} layers of ${s.inputs[0]}: ${s.inputs.join(" × ")} = ${s.value} cubes` : `${s.inputs[0]} cm ÷ ${s.inputs[1]} cm: ${s.value} whole cubes fit`),
     domain: [[2, 5], [4, 20], [4, 20], [4, 20]],
     keep: ([a, L, W, H]) => L >= W && Math.min(L, W, H) >= a && !(L % a === 0 && W % a === 0 && H % a === 0),
     cap: 300,
@@ -1819,7 +1820,15 @@ export const B09: Def[] = [
     solve: ([w, a, b, c, d]) => {
       const top = w * b + a;
       const ans = ((w * b + a) * c) / (b * d);
-      return { steps: [...(w ? [step("improper", "add", "MATH.number.mixed-fractions", [w * b, a], top)] : []), step("tops", "multiply", MT, [top, c], top * c), step("bottoms", "multiply", MT, [b, d], b * d), step("simplify", "divide", "MATH.number.equivalent-fractions", [`${top * c}/${b * d}`, gcd(top * c, b * d)], ans)], answer: ans };
+      // step-model@1: wholes into parts (w × b), add the parts; tops and bottoms multiplied; both divided by their HCF
+      const g = gcd(top * c, b * d);
+      return { steps: [
+        ...(w ? [step("wholes", "multiply", "MATH.number.mixed-fractions", [w, b], w * b), step("improper", "add", "MATH.number.mixed-fractions", [w * b, a], top)] : []),
+        step("tops", "multiply", MT, [top, c], top * c), step("bottoms", "multiply", MT, [b, d], b * d),
+        // derived@1: the common factor is found (a named step) before top and bottom are divided by it
+        ...(g > 1 ? [step("common-factor", "hcf", "MATH.number.equivalent-fractions", [top * c, b * d], g), step("simplify-top", "divide", "MATH.number.equivalent-fractions", [top * c, g], (top * c) / g), step("simplify-bottom", "divide", "MATH.number.equivalent-fractions", [b * d, g], (b * d) / g)] : []),
+        step("simplify", "write", "MATH.number.equivalent-fractions", [(top * c) / g, (b * d) / g], ans),
+      ], answer: ans };
     },
     // independent: divide the answer by the second fraction and check it gives the first (inverse operation)
     validate: ([w, a, b, c, d], v) => {
@@ -1834,10 +1843,10 @@ export const B09: Def[] = [
     ],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "tops": ["Taking a fraction of a fraction multiplies the numerators: it counts the parts taken."], "bottoms": ["Multiplying the denominators tells how many equal parts the whole is now cut into."], "simplify": ["Dividing top and bottom by the same number gives an equal fraction in its simplest form."], "improper": ["A mixed number must be made into an improper fraction before multiplying, so every part is counted."] };
+      const w: Record<string, string[]> = { "tops": ["Taking a fraction of a fraction multiplies the numerators: it counts the parts taken."], "bottoms": ["Multiplying the denominators tells how many equal parts the whole is now cut into."], "simplify": ["Top and bottom now share no factor, so the fraction is in its simplest form."], "simplify-top": ["Dividing top and bottom by the same number gives an equal fraction in its simplest form."], "common-factor": ["To simplify, find the biggest number that divides both the top and the bottom."], "simplify-bottom": ["Dividing top and bottom by the same number gives an equal fraction in its simplest form."], "wholes": ["Each whole is cut into as many parts as the denominator, so the wholes give whole × denominator parts."], "improper": ["A mixed number must be made into an improper fraction before multiplying, so every part is counted."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "improper" ? `Mixed number to improper fraction: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value} on top` : s.id === "tops" ? `Tops: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "bottoms" ? `Bottoms: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : `Simplify ${s.inputs[0]} (divide top and bottom by ${s.inputs[1]}): ${fmt(Number(s.value))}`),
+    explain: (s) => (s.id === "common-factor" ? `The biggest number that divides both ${s.inputs[0]} and ${s.inputs[1]} is ${s.value}` : s.id === "wholes" ? `The ${s.inputs[0]} wholes in ${s.inputs[1]}ths: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value} parts` : s.id === "improper" ? `Mixed number to improper fraction: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value} on top` : s.id === "tops" ? `Tops: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "bottoms" ? `Bottoms: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "simplify-top" ? `Divide the top by ${s.inputs[1]}: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}` : s.id === "simplify-bottom" ? `Divide the bottom by ${s.inputs[1]}: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}` : `In simplest form: ${s.inputs[0]}/${s.inputs[1]} = ${fmt(Number(s.value))}`),
     domain: [[0, 2], [1, 11], [2, 12], [1, 11], [2, 12]],
     keep: ([, a, b, c, d]) => a < b && c < d && gcd(a, b) === 1 && gcd(c, d) === 1,
     cap: 400,
@@ -2646,10 +2655,12 @@ B09.push(
           : `${APPROX[o].who} used ${APPROX[o].n}/${APPROX[o].d} for π. With this value, what is the circumference of a circle of diameter ${d} mm, in mm, correct to two decimal places?`,
     solve: ([mode, o, d]) =>
       mode === 0
-        ? { steps: [step("ratio", "divide", CIRC, [measuredC(d), d], r2(measuredC(d) / d)), step("same", "note", CIRC, ["every circle"], "about 3.14 = π"), step("answer", "state", CIRC, [measuredC(d), d], r2(measuredC(d) / d))], answer: r2(measuredC(d) / d) }
+        // step-model@1: the exact division, then rounded as the question asks (a named step)
+        ? { steps: [step("ratio", "divide", CIRC, [measuredC(d), d], measuredC(d) / d), step("round", "round", CIRC, [measuredC(d) / d, 2], r2(measuredC(d) / d)), step("same", "note", CIRC, ["every circle"], "about 3.14 = π"), step("answer", "state", CIRC, [measuredC(d), d], r2(measuredC(d) / d))], answer: r2(measuredC(d) / d) }
         : mode === 1
-          ? { steps: [step("ratio", "divide", CIRC, [APPROX[o].n, APPROX[o].d], r4(APPROX[o].n / APPROX[o].d))], answer: r4(APPROX[o].n / APPROX[o].d) }
-          : { steps: [step("circ", "multiply", CIRC, [`${APPROX[o].n}/${APPROX[o].d}`, d], r2((APPROX[o].n * d) / APPROX[o].d))], answer: r2((APPROX[o].n * d) / APPROX[o].d) },
+          ? { steps: [step("ratio", "divide", CIRC, [APPROX[o].n, APPROX[o].d], APPROX[o].n / APPROX[o].d), step("round", "round", CIRC, [APPROX[o].n / APPROX[o].d, 4], r4(APPROX[o].n / APPROX[o].d))], answer: r4(APPROX[o].n / APPROX[o].d) }
+          // π as the fraction n/m: C = n × d ÷ m, then rounded
+          : { steps: [step("circ", "multiply", CIRC, [APPROX[o].n, d], APPROX[o].n * d), step("circ-share", "divide", CIRC, [APPROX[o].n * d, APPROX[o].d], (APPROX[o].n * d) / APPROX[o].d), step("round", "round", CIRC, [(APPROX[o].n * d) / APPROX[o].d, 2], r2((APPROX[o].n * d) / APPROX[o].d))], answer: r2((APPROX[o].n * d) / APPROX[o].d) },
     // independent: multiply back: the answer × the bottom number must be within half a unit of the last place of the top number
     validate: ([mode, o, d], v) => {
       const x = typeof v === "number" ? null : val(v);
@@ -2677,10 +2688,10 @@ B09.push(
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "ratio": ["Dividing the distance round by the distance across shows how many diameters fit round the circle."], "same": ["Every circle is a scaled copy of every other, so this ratio is the same for all circles."], "answer": ["The question asks for the ratio, rounded as it says."], "circ": ["Since circumference ÷ diameter is π, the circumference is π × diameter."] };
+      const w: Record<string, string[]> = { "ratio": ["Dividing the distance round by the distance across shows how many diameters fit round the circle."], "same": ["Every circle is a scaled copy of every other, so this ratio is the same for all circles."], "answer": ["The question asks for the ratio, rounded as it says."], "round": ["The question asks for the answer to a set number of decimal places, so we round."], "circ": ["Since circumference ÷ diameter is π, the circumference is π × diameter. With π as a fraction, we multiply by its top first."], "circ-share": ["Then we divide by the fraction's bottom to finish multiplying by π."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "ratio" ? `${s.inputs[0]} ÷ ${s.inputs[1]} ≈ ${String(s.value)} (rounded)` : s.id === "circ" ? `C = π × d = ${s.inputs[0]} × ${s.inputs[1]} = ${String(s.value)} mm (to two decimal places)` : s.id === "answer" ? `So for this wheel, circumference ÷ diameter = ${String(s.value)}, correct to two decimal places` : "The same ratio comes out for every circle, whatever its size: this constant is π"),
+    explain: (s) => (s.id === "ratio" ? `Circumference ÷ diameter: ${s.inputs[0]} ÷ ${s.inputs[1]} ≈ ${+Number(s.value).toFixed(5)}` : s.id === "round" ? `Rounded to ${s.inputs[1]} decimal places: ${String(s.value)}` : s.id === "circ" ? `C = π × d: multiply by π's top, ${s.inputs[0]} × ${s.inputs[1]} = ${String(s.value)}` : s.id === "circ-share" ? `Then divide by π's bottom: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${String(s.value)} mm` : s.id === "answer" ? `So for this wheel, circumference ÷ diameter = ${String(s.value)}, correct to two decimal places` : "The same ratio comes out for every circle, whatever its size: this constant is π"),
     domain: [[0, 2], [0, 7], [0, 1500]],
     keep: piOk,
     cap: 300,

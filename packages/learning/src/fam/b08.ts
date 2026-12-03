@@ -666,7 +666,23 @@ export const B08: Def[] = [
     prompt: ([a, r, d]) => `A sequence has t₁ = ${a} and ${recRule(r, d)}. Write the first five terms as (t₁, t₂, t₃, t₄, t₅).`,
     solve: ([a, r, d]) => {
       const t = recTerms(a, r, d);
-      return { steps: [...t.slice(1).map((v, i) => ({ id: `t${i + 2}`, op: r === 1 ? "add" : "multiply-add", competency: SEQ, inputs: [t[i], r, d], value: v })), { id: "list", op: "write", competency: SEQ, inputs: t, value: tup(t) }], answer: tup(t) };
+      // step-model@1: each term is the previous term times r (when r is not 1), then d added
+      const steps: Step[] = t.slice(1).flatMap((v, i): Step[] => [
+        ...(r === 1 ? [] : [{ id: `m${i + 2}`, op: "multiply", competency: SEQ, inputs: [r, t[i]], value: r * t[i] }]),
+        { id: `t${i + 2}`, op: "add", competency: SEQ, inputs: [r * t[i], d], value: v },
+      ]);
+      return { steps: [...steps, { id: "list", op: "write", competency: SEQ, inputs: t, value: tup(t) }], answer: tup(t) };
+    },
+    // word-steps@1: the savings story says "₹2 is taken out", not "+ (−2)": each week's amount is the money times r, then the
+    // rupees taken out are subtracted
+    wordSteps: ([a, r, d]) => {
+      if (d > 0) return null;
+      const t = recTerms(a, r, d);
+      const steps: Step[] = t.slice(1).flatMap((v, i): Step[] => [
+        ...(r === 1 ? [] : [{ id: `m${i + 2}`, op: "multiply", competency: SEQ, inputs: [r, t[i]], value: r * t[i] }]),
+        { id: `t${i + 2}`, op: "subtract", competency: SEQ, inputs: [r * t[i], -d], value: v },
+      ]);
+      return [...steps, { id: "list", op: "write", competency: SEQ, inputs: t, value: tup(t) }];
     },
     // independent: the closed form of each term, tₙ = rⁿ⁻¹a + d(rⁿ⁻¹ − 1)/(r − 1) (or a + (n − 1)d when r = 1)
     validate: ([a, r, d], v) => {
@@ -683,13 +699,14 @@ export const B08: Def[] = [
     distractors: ([a, r, d]) => [tup(recTerms(a, r, d + 1)), tup(recTerms(a + 1, r, d))],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "t#": ["A recursive rule makes each term from the one just before it, so we put the previous term into the rule."], "list": ["The answer asks for the terms in order, starting with t₁."] };
+      const w: Record<string, string[]> = { "t#": ["A recursive rule makes each term from the one just before it, so we put the previous term into the rule."], "m#": ["The rule first multiplies the term just before, then adds, so we multiply first."], "list": ["The answer asks for the terms in order, starting with t₁."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
     explain: (s) => {
       if (s.id === "list") return `The first five terms: ${s.value}`;
-      const [t, r, d] = s.inputs.map(Number);
-      return `Term ${s.id.slice(1)}: ${r === 1 ? t : `${r} × ${t}`} ${d < 0 ? "−" : "+"} ${Math.abs(d)} = ${s.value}`;
+      const [x, y] = s.inputs.map(Number);
+      if (s.id.startsWith("m")) return `Term ${s.id.slice(1)}: first multiply the term before, ${x} × ${y} = ${s.value}`;
+      return `Term ${s.id.slice(1)}: ${x} ${y < 0 || s.op === "subtract" ? "−" : "+"} ${Math.abs(y)} = ${s.value}`;
     },
     domain: [[1, 9], [1, 3], [-5, 9]],
     // level@1 (grade7-teaching@1): a learner below Grade 11 is not asked this family's problems
@@ -1801,7 +1818,10 @@ export const B08: Def[] = [
           ...(k2 ? [{ id: "angle2", op: "interior-angle", competency: POLY, inputs: [n2], value: interior(n2) }] : []),
           ...(k1 > 1 ? [opStep("op-corners1", "multiply", TILE, k1, interior(n1))] : []),
           ...(k2 > 1 ? [opStep("op-corners2", "multiply", TILE, k2, interior(n2))] : []),
-          { id: "used", op: "add", competency: TILE, inputs: [k1, interior(n1), k2, interior(n2)], value: used },
+          // step-model@1: the corners already there are the two kinds' products added (one kind alone needs no addition)
+          ...(k2 ? [{ id: "used", op: "add", competency: TILE, inputs: [k1 * interior(n1), k2 * interior(n2)], value: used }] : []),
+          // derived@1: the 360° of a full turn is recalled as a step before it is used
+          { id: "full-turn", op: "recall", competency: TILE, inputs: ["angles round a point"], value: 360 },
           { id: "rest", op: "subtract", competency: TILE, inputs: [360, used], value: 360 - used },
           ...(t === 2 ? [{ id: "share", op: "divide", competency: TILE, inputs: [360 - used, 2], value: (360 - used) / 2 }] : []),
         ],
@@ -1830,10 +1850,10 @@ export const B08: Def[] = [
     distractors: ([n1, k1, n2, k2, t]) => [interior(n1), (360 - k1 * interior(n1) - k2 * interior(n2)) / t + 10, Math.abs(180 - (360 - k1 * interior(n1) - k2 * interior(n2)) / t)],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "angle#": ["The corners of a regular polygon are all equal. Its outside turns add to 360°, so each corner is 180° minus one outside turn."], "used": ["We first find how much of the full turn the known tiles already take up."], "rest": ["Around a point where tiles meet with no gaps or overlaps, the corners add up to 360°."], "share": ["The remaining tiles have equal corners, so they share the gap equally."] };
+      const w: Record<string, string[]> = { "angle#": ["The corners of a regular polygon are all equal. Its outside turns add to 360°, so each corner is 180° minus one outside turn."], "used": ["We first find how much of the full turn the known tiles already take up."], "rest": ["Around a point where tiles meet with no gaps or overlaps, the corners add up to 360°."], "full-turn": ["Tiles that meet at a point with no gaps or overlaps go once all the way round it: a full turn, 360°."], "share": ["The remaining tiles have equal corners, so they share the gap equally."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.op === "interior-angle" ? `Each corner of a regular ${s.inputs[0]}-sided polygon is 180° − 360° ÷ ${s.inputs[0]} = ${s.value}°` : s.id === "used" ? `Corners already there: ${s.inputs[0]} × ${s.inputs[1]}°${Number(s.inputs[2]) ? ` + ${s.inputs[2]} × ${s.inputs[3]}°` : ""} = ${s.value}°` : s.id === "rest" ? `The gap left: 360° − ${s.inputs[1]}° = ${s.value}°` : `Two equal corners share it: ${s.inputs[0]}° ÷ 2 = ${s.value}°`),
+    explain: (s) => (s.id === "full-turn" ? "The corners round a point make a full turn: 360°" : s.op === "interior-angle" ? `Each corner of a regular ${s.inputs[0]}-sided polygon is 180° − 360° ÷ ${s.inputs[0]} = ${s.value}°` : s.id === "used" ? `Corners already there: ${s.inputs[0]}° + ${s.inputs[1]}° = ${s.value}°` : s.id === "rest" ? `The gap left: 360° − ${s.inputs[1]}° = ${s.value}°` : `Two equal corners share it: ${s.inputs[0]}° ÷ 2 = ${s.value}°`),
     domain: [[3, 12], [1, 5], [3, 12], [0, 4], [1, 2]],
     difficulty: ([n1, , , k2, t]) => (k2 === 0 && t === 1 && (n1 === 3 || n1 === 4 || n1 === 6) ? 1 : k2 === 0 || t === 1 ? 2 : 3),
     word: ([n1, k1, n2, k2, t]) => `${name(n1 + k1)} is making a rangoli pattern from paper tiles. At one point, ${k1 === 1 && k2 === 0 ? `there is ${tileList([n1, k1, n2, k2])}` : `${tileList([n1, k1, n2, k2])} fit together`}, and ${t === 1 ? "one more tile must close the gap exactly. What angle must that tile's corner be" : "two more tiles with equal corners must close the gap exactly. What angle must each of their corners be"}, in degrees?`,
@@ -2309,9 +2329,13 @@ B08.push(
       const [, mode, n] = p;
       const steps = [];
       let [a, b] = [1, 1];
-      for (let i = 2; i <= n; i++) {
+      // the rhythms asked about are counted by the length the start leaves (n − 2 after a long first beat, n − 1 after a short
+      // one): the counts stop there, so no step works past the answer
+      const upTo = mode === 0 ? n : mode === 1 ? n - 2 : n - 1;
+      for (let i = 2; i <= upTo; i++) {
         [a, b] = [b, a + b];
-        steps.push({ id: `len${i}`, op: "add", competency: SEQ, inputs: [i, a, b - a], value: b });
+        // step-model@1: the count for length i is the two counts before it added (the length is in the step id)
+        steps.push({ id: `len${i}`, op: "add", competency: SEQ, inputs: [a, b - a], value: b });
       }
       const ans = rhyAns(p);
       return { steps: [...steps, ...(mode ? [{ id: "start", op: "rest", competency: SEQ, inputs: [mode === 1 ? n - 2 : n - 1], value: ans }] : [])], answer: ans };
@@ -2331,7 +2355,7 @@ B08.push(
       const w: Record<string, string[]> = { "len#": ["Every rhythm ends with a short part or a long part. Taking off a short part leaves a rhythm one beat shorter; taking off a long part leaves one two beats shorter.", "So the two counts before are added."], "start": ["Once the first part is fixed, the rest can be any rhythm that fills the beats left, so we count those."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "start" ? `After the first part, the rest has length ${s.inputs[0]}: ${s.value} ways` : `Length ${s.inputs[0]}: ${s.inputs[1]} (ending with a short part) + ${s.inputs[2]} (ending with a long part) = ${s.value}`),
+    explain: (s) => (s.id === "start" ? `After the first part, the rest has length ${s.inputs[0]}: ${s.value} ways` : `Length ${s.id.slice(3)}: ${s.inputs[0]} (ending with a short part) + ${s.inputs[1]} (ending with a long part) = ${s.value}`),
     domain: [[0, 3], [0, 2], [3, 18]],
     difficulty: ([, mode, n]) => (n <= 6 && mode === 0 ? 1 : mode === 0 ? 2 : 3),
     word: ([, mode, n]) => (mode === 0 ? `A drummer plays a pattern of ${n} beats using only short strokes (1 beat) and long strokes (2 beats). How many different patterns can he play?` : `A drummer plays a pattern of ${n} beats using only short strokes (1 beat) and long strokes (2 beats). How many different patterns begin with a ${mode === 1 ? "long" : "short"} stroke?`),
