@@ -3,6 +3,38 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-03",
+   "status": "waiting for approval",
+   "title": "Story questions show their own working, and division steps lead recovery to the times tables or long division",
+   "what": "Eight more kinds of question now build every step from numbers the child can see. A story question that gives different numbers from the plain question now shows working with the story's own numbers: counts of students instead of probabilities, \"80 posts backwards\" instead of −80, \"₹2 is taken out\" as a take-away, and the boxes and sweets before their remainders. Dividing by taking away now shows the first take-away and the count before the times-table fact. When a child gets a question wrong, a whole-number division step inside it (how many 4 cm cubes fit along 14 cm, 31 hours on a 12-hour clock, the remainder of 237 days in weeks) is now checked as the times-table fact or the long division it is, so a slip there is found and taught: 31 such division steps are followed to the end now, against 10 before. Long division is only checked in classes after it is taught, so a Class 3 or 4 question keeps its own skill. The questions themselves are unchanged: 16,296 compared before and after.",
+   "links": [
+    {
+     "label": "Probability: the addition rule, in the class story (child's view)",
+     "href": "/year/#try-skill=MATH.probability.events"
+    },
+    {
+     "label": "Remainders modulo n, walking round posts (child's view)",
+     "href": "/year/#try-skill=MATH.number.modular-arithmetic"
+    },
+    {
+     "label": "Reasoning about remainders (child's view)",
+     "href": "/year/#try-skill=MATH.reasoning.divisibility"
+    },
+    {
+     "label": "Dividing by taking away (child's view)",
+     "href": "/year/#try-skill=MATH.number.division-remainders"
+    },
+    {
+     "label": "Packing cubes in a box (child's view)",
+     "href": "/year/#try-skill=MATH.measurement.cube-volume"
+    },
+    {
+     "label": "What changed (owner's view)",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
    "date": "2026-12-02",
    "status": "built",
    "title": "Show the measurements and calculations behind 14 more kinds of geometry question",

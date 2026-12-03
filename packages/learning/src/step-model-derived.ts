@@ -131,6 +131,8 @@ export const DERIVED_FAMILIES: readonly string[] = [
   "aoarr", "aogeoc", "aohm", "aoinex", "aoncr", "apbin", "apexlog", "apsumk", "aqking", "archain", "areccentric",
   "arerror", "arlinapp", "arlinapp2", "asangl", "asbayes", "ascpow", "aspairang", "asparl3", "asparld", "asperpd",
   "asplaned", "asplang", "atarc", "atarea", "atcv", "avmarked", "avpmiss", "aqgst", "aqrd", "aqshare", "pint", "subst",
+  // 3 Dec 2026: form-aware steps (word-steps@1) and counts the working shows
+  "avrsub", "acp2r", "anmod", "ahrec", "akodd", "avrem", "asadd3", "asaddp",
 ];
 
 export interface DerivedCheck { id: string; checked: number; underived: number; nary: number; first: string | null; error?: string }

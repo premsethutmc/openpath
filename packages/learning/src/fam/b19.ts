@@ -5,7 +5,7 @@
  * and exhaustive events, total probability, Bayes' theorem, binomial probabilities, mean and variance).
  * Written by OpenPath; CC0.
  */
-import { runningSteps } from "../step-model";
+import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { b1Object, complexObject, laObject } from "../typed-contract.ts";
 import { gcd, sup } from "../family-kit";
@@ -2189,7 +2189,7 @@ const ascpow: Def = {
   solve: ([n]) => {
     const r = ((n % 4) + 4) % 4;
     // derived@1: the 4 is the length of the cycle of powers of i (i⁴ = 1), recalled as a step of its own
-    return { steps: [S("period", "recall", CX, ["i⁴ = 1"], 4), S("remainder", "remainder", CX, [n, 4], r), S("cycle", "recall", CX, [r], r)], answer: r };
+    return { steps: [S("period", "recall", CX, ["i⁴ = 1"], 4), S("remainder", "remainder", divisionFiled(CX, n, 4, true), [n, 4], r), S("cycle", "recall", CX, [r], r)], answer: r };
   },
   // independent: multiply by i (or by −i for negative powers) one step at a time
   validate: ([n], v) => {
@@ -2738,6 +2738,15 @@ const asaddp: Def = {
     ];
     return { steps: q === 2 ? [both, st[0], st[2]] : q === 3 ? [st[3]] : [both, st[q]], answer: ans };
   },
+  // word-steps@1: the class's story gives counts of students, not probabilities: the same rule on the counts, then the count
+  // wanted out of the class
+  wordSteps: ([N, a, b, c, q]) => {
+    const u = a + b - c;
+    const both = S("both-n", "add", EV, [a, b], a + b);
+    const want = [u, c, N - u, a - c][q];
+    const st = q === 0 ? [both, S("add-n", "subtract", EV, [a + b, c], u)] : q === 1 ? [both, S("rearrange-n", "subtract", EV, [a + b, u], c)] : q === 2 ? [both, S("add-n", "subtract", EV, [a + b, c], u), S("complement-n", "subtract", COMP, [N, u], N - u)] : [S("only-n", "subtract", EV, [a, c], a - c)];
+    return [...st, S("chance", "divide", EV, [want, N], pf(want, N))];
+  },
   // independent: build a sample space of N equally likely outcomes with the right counts and count outcomes
   validate: ([N, a, b, c, q], v) => {
     if (typeof v !== "number") return false;
@@ -2764,8 +2773,14 @@ const asaddp: Def = {
       "rearrange": ["The addition rule links all four probabilities, so rearrange it to find the one that is missing."],
       "complement": ["Neither happening is the opposite of at least one happening, so the probabilities add to 1."],
       "only": ["A splits into the part also in B and the part not in B, so take the overlap away from P(A)."],
+      "both-n": ["Counting the players of each game starts the addition rule, in counts of students instead of probabilities."],
+      "add-n": ["Adding the two games counts the students who play both twice, so take them away once."],
+      "rearrange-n": ["The students who play at least one game are the two games' players with those who play both counted once, so the difference is the number who play both."],
+      "complement-n": ["Every student either plays at least one game or plays neither, so the rest of the class plays neither."],
+      "only-n": ["The cricket players split into those who also play kabaddi and those who do not, so take away the ones who play both."],
+      "chance": ["Every student is equally likely to be chosen, so the probability is the number of students wanted out of the whole class."],
     }),
-  explain: (s) => (s.id === "both" ? `P(A) + P(B) = ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "add" ? `P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = ${s.inputs[0]} − ${s.inputs[1]}` : s.id === "rearrange" ? `P(A ∩ B) = P(A) + P(B) − P(A ∪ B) = ${s.inputs[0]} − ${s.inputs[1]}` : s.id === "complement" ? `Neither = 1 − P(A ∪ B) = 1 − ${s.inputs[1]}` : `P(A ∩ B′) = P(A) − P(A ∩ B) = ${s.inputs[0]} − ${s.inputs[1]}`),
+  explain: (s) => (s.id === "both-n" ? `Cricket players and kabaddi players together: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "add-n" ? `Those who play both were counted twice: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value} play at least one game` : s.id === "rearrange-n" ? `Counted twice, so they play both: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "complement-n" ? `The rest of the class plays neither: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "only-n" ? `Cricket but not kabaddi: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "chance" ? `The probability is ${s.inputs[0]} out of ${s.inputs[1]}: ${s.value}` : s.id === "both" ? `P(A) + P(B) = ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "add" ? `P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = ${s.inputs[0]} − ${s.inputs[1]}` : s.id === "rearrange" ? `P(A ∩ B) = P(A) + P(B) − P(A ∪ B) = ${s.inputs[0]} − ${s.inputs[1]}` : s.id === "complement" ? `Neither = 1 − P(A ∪ B) = 1 − ${s.inputs[1]}` : `P(A ∩ B′) = P(A) − P(A ∩ B) = ${s.inputs[0]} − ${s.inputs[1]}`),
   domain: [[10, 30], [1, 29], [1, 29], [0, 15], [0, 3]],
   cap: 400,
   difficulty: ([N, , , , q]) => (q === 0 && N % 10 === 0 ? 1 : q <= 1 ? 2 : 3),
@@ -3998,6 +4013,20 @@ const add3Counts = (p: number[]) => {
   // r4 = A∩B only, r5 = A∩C only, r6 = B∩C only, r7 = all three
   return { N, A: g.r1 + g.r4 + g.r5 + g.r7, B: g.r2 + g.r4 + g.r6 + g.r7, C: g.r3 + g.r5 + g.r6 + g.r7, AB: g.r4 + g.r7, AC: g.r5 + g.r7, BC: g.r6 + g.r7, ABC: g.r7, g };
 };
+/**
+ * asadd3's working, in probabilities (`v` writes a count as its fraction of the class) or in counts of students (`v` keeps the
+ * count). derived@1: every sum is two numbers at a time (singles1 = P(A) + P(B), then singles = that + P(C)); three times the
+ * triple is twice it, then once more.
+ */
+function add3Steps(p: number[], v: (x: number) => number | string): Step[] {
+  const c = add3Counts(p);
+  const s1 = c.A + c.B + c.C, P2 = c.AB + c.BC + c.AC, U = s1 - P2 + c.ABC;
+  const sums = [S("singles1", "add", EV, [v(c.A), v(c.B)], v(c.A + c.B)), S("singles", "add", EV, [v(c.A + c.B), v(c.C)], v(s1)), S("pair-sum1", "add", EV, [v(c.AB), v(c.BC)], v(c.AB + c.BC)), S("pair-sum", "add", EV, [v(c.AB + c.BC), v(c.AC)], v(P2))];
+  // exactly one: the singles count the pair regions twice and the triple three times
+  if (p[6] === 2) return [...sums, S("pairs2", "multiply", EV, [2, v(P2)], v(2 * P2)), S("less-pairs", "subtract", EV, [v(s1), v(2 * P2)], v(s1 - 2 * P2)), S("triple2", "multiply", EV, [2, v(c.ABC)], v(2 * c.ABC)), S("triple3", "add", EV, [v(2 * c.ABC), v(c.ABC)], v(3 * c.ABC)), S("exactly-one", "add", EV, [v(s1 - 2 * P2), v(3 * c.ABC)], v(s1 - 2 * P2 + 3 * c.ABC))];
+  const whole = typeof v(1) === "number" ? c.N : 1;
+  return [...sums, S("pairs", "subtract", EV, [v(s1), v(P2)], v(s1 - P2)), S("triple", "add", EV, [v(s1 - P2), v(c.ABC)], v(U)), ...(p[6] ? [S("complement", "subtract", COMP, [whole, v(U)], v(c.N - U))] : [])];
+}
 const asadd3: Def = {
   id: "asadd3",
   arity: 7,
@@ -4021,16 +4050,15 @@ const asadd3: Def = {
   solve: (p) => {
     const c = add3Counts(p);
     const U = c.A + c.B + c.C - c.AB - c.BC - c.AC + c.ABC;
-    if (p[6] === 2) {
-      // exactly one: the singles count the pair regions twice and the triple three times
-      const E1 = c.A + c.B + c.C - 2 * (c.AB + c.BC + c.AC) + 3 * c.ABC;
-      // step-model@1: each probability as a fraction of N; the pairs added, doubled and taken away, the triple tripled and added
-      const s1 = c.A + c.B + c.C, P2 = c.AB + c.BC + c.AC;
-      return { steps: [S("singles", "add", EV, [pf(c.A, c.N), pf(c.B, c.N), pf(c.C, c.N)], pf(s1, c.N)), S("pair-sum", "add", EV, [pf(c.AB, c.N), pf(c.BC, c.N), pf(c.AC, c.N)], pf(P2, c.N)), S("pairs2", "multiply", EV, [2, pf(P2, c.N)], pf(2 * P2, c.N)), S("less-pairs", "subtract", EV, [pf(s1, c.N), pf(2 * P2, c.N)], pf(s1 - 2 * P2, c.N)), S("triple3", "multiply", EV, [3, pf(c.ABC, c.N)], pf(3 * c.ABC, c.N)), S("exactly-one", "add", EV, [pf(s1 - 2 * P2, c.N), pf(3 * c.ABC, c.N)], pf(E1, c.N))], answer: E1 / c.N };
-    }
-    const ans = p[6] ? (c.N - U) / c.N : U / c.N;
-    const s1 = c.A + c.B + c.C, P2 = c.AB + c.BC + c.AC;
-    return { steps: [S("singles", "add", EV, [pf(c.A, c.N), pf(c.B, c.N), pf(c.C, c.N)], pf(s1, c.N)), S("pair-sum", "add", EV, [pf(c.AB, c.N), pf(c.BC, c.N), pf(c.AC, c.N)], pf(P2, c.N)), S("pairs", "subtract", EV, [pf(s1, c.N), pf(P2, c.N)], pf(s1 - P2, c.N)), S("triple", "add", EV, [pf(s1 - P2, c.N), pf(c.ABC, c.N)], pf(U, c.N)), ...(p[6] ? [S("complement", "subtract", COMP, [1, pf(U, c.N)], pf(c.N - U, c.N))] : [])], answer: ans };
+    return { steps: add3Steps(p, (x) => pf(x, c.N)), answer: p[6] === 2 ? (c.A + c.B + c.C - 2 * (c.AB + c.BC + c.AC) + 3 * c.ABC) / c.N : p[6] ? (c.N - U) / c.N : U / c.N };
+  },
+  // word-steps@1: the class's story gives counts of students: the same working on the counts, then the count wanted out of the
+  // class
+  wordSteps: (p) => {
+    const c = add3Counts(p);
+    const steps = add3Steps(p, (x) => x);
+    const want = steps[steps.length - 1].value as number;
+    return [...steps, S("chance", "divide", EV, [want, c.N], pf(want, c.N))];
   },
   // independent: count the outcomes region by region in the Venn diagram
   validate: (p, v) => {
@@ -4067,17 +4095,38 @@ const asadd3: Def = {
   variants: () => [],
   stepWhy: (s) =>
     ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
-      "singles": ["Start by adding the three single probabilities. This overcounts outcomes in more than one event."],
-      "pair-sum": ["Add the three pairwise probabilities, so they can be taken away together."],
+      "singles1": ["Start by adding the single probabilities, two at a time. This overcounts outcomes in more than one event."],
+      "singles": ["Add the third single probability, so all three events are counted."],
+      "pair-sum1": ["Add the pairwise probabilities, two at a time, so they can be taken away together."],
+      "pair-sum": ["Add the third pairwise probability, so all three overlaps are together."],
+      "triple2": ["Outcomes in all three were added three times and then taken away six times, so they are added back three times: twice first."],
+      "chance": ["Every student is equally likely to be chosen, so the probability is the number of students wanted out of the whole class."],
       "less-pairs": ["Take away twice the pairwise probabilities."],
       "exactly-one": ["Add back three times the triple probability."],
       "pairs": ["Outcomes in two events were counted twice, so subtract each pairwise overlap once."],
       "triple": ["Outcomes in all three were added three times and taken away three times, so add them back once."],
       "pairs2": ["For exactly one event, outcomes in two events must not count at all. They were counted twice, so subtract the pairwise overlaps twice."],
-      "triple3": ["Outcomes in all three were added three times and then taken away six times, so add them back three times to leave zero."],
+      "triple3": ["Twice and once more make three times, so the outcomes in all three events end up counted zero times."],
       "complement": ["None of the events is the opposite of at least one, so subtract the union from 1."],
     }),
-  explain: (s) => (s.id === "singles" ? `P(A) + P(B) + P(C) = ${s.inputs.join(" + ")} = ${s.value}` : s.id === "pair-sum" ? `P(A ∩ B) + P(B ∩ C) + P(A ∩ C) = ${s.inputs.join(" + ")} = ${s.value}` : s.id === "pairs" ? `Subtract the pairs: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "triple" ? `Add back P(A ∩ B ∩ C): P(A ∪ B ∪ C) = ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "pairs2" ? `Twice the pairs: 2 × ${s.inputs[1]} = ${s.value}` : s.id === "less-pairs" ? `Subtract twice the pairs: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "triple3" ? `Three times P(A ∩ B ∩ C): 3 × ${s.inputs[1]} = ${s.value}` : s.id === "exactly-one" ? `Add it back: P(exactly one) = ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : `None of them: 1 − P(A ∪ B ∪ C) = 1 − ${s.inputs[1]} = ${s.value}`),
+  explain: (s) => {
+    // word-steps@1: the everyday form works in counts of students (numbers), the prompt in probabilities (fractions)
+    const n = typeof s.inputs[1] === "number" && s.id !== "pairs2" && s.id !== "triple2";
+    const [a, b] = s.inputs;
+    if (s.id === "singles1") return n ? `Cricket and football players: ${a} + ${b} = ${s.value}` : `P(A) + P(B) = ${a} + ${b} = ${s.value}`;
+    if (s.id === "singles") return n ? `Add the kabaddi players: ${a} + ${b} = ${s.value}` : `Add P(C): ${a} + ${b} = ${s.value}`;
+    if (s.id === "pair-sum1") return n ? `Two games each, cricket and football, then football and kabaddi: ${a} + ${b} = ${s.value}` : `P(A ∩ B) + P(B ∩ C) = ${a} + ${b} = ${s.value}`;
+    if (s.id === "pair-sum") return n ? `Add cricket and kabaddi: ${a} + ${b} = ${s.value}` : `Add P(A ∩ C): ${a} + ${b} = ${s.value}`;
+    if (s.id === "pairs") return `Subtract the pairs: ${a} − ${b} = ${s.value}`;
+    if (s.id === "triple") return n ? `Add back those who play all three: ${a} + ${b} = ${s.value} play at least one game` : `Add back P(A ∩ B ∩ C): P(A ∪ B ∪ C) = ${a} + ${b} = ${s.value}`;
+    if (s.id === "pairs2") return `Twice the pairs: 2 × ${b} = ${s.value}`;
+    if (s.id === "less-pairs") return `Subtract twice the pairs: ${a} − ${b} = ${s.value}`;
+    if (s.id === "triple2") return n ? `Twice those who play all three: 2 × ${b} = ${s.value}` : `Twice P(A ∩ B ∩ C): 2 × ${b} = ${s.value}`;
+    if (s.id === "triple3") return `Once more makes three times: ${a} + ${b} = ${s.value}`;
+    if (s.id === "exactly-one") return n ? `Add them back: ${a} + ${b} = ${s.value} play exactly one game` : `Add it back: P(exactly one) = ${a} + ${b} = ${s.value}`;
+    if (s.id === "chance") return `The probability is ${a} out of ${b}: ${s.value}`;
+    return n ? `The rest of the class plays none: ${a} − ${b} = ${s.value}` : `None of them: 1 − P(A ∪ B ∪ C) = 1 − ${b} = ${s.value}`;
+  },
   range: [0, 1],
   domain: [[1, 6], [1, 6], [1, 6], [0, 4], [0, 4], [0, 4], [0, 2]],
   keep: (p) => thin(p, 8),

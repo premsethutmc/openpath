@@ -6,6 +6,7 @@
  */
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { factSlip, near } from "../family-kit";
+import { divisionFiled } from "../step-model";
 
 const MENTAL = "MATH.number.mental-arithmetic";
 const NL = "MATH.number.number-line";
@@ -2368,7 +2369,7 @@ export const B03: Def[] = [
       }
       if (mode === 1) return { steps: [st("share", "divide", TIME, [9 * x, 9], x)], answer: x };
       const r = ((x - 1 + y) % 12) + 1;
-      return { steps: [st("rounds", "remainder", TIME, [y, 12], y % 12), st("move", "count on", TIME, [x, y % 12], r)], answer: r };
+      return { steps: [st("rounds", "remainder", divisionFiled(TIME, y, 12), [y, 12], y % 12), st("move", "count on", TIME, [x, y % 12], r)], answer: r };
     },
     // independent: build the calendar block and add the dates, or move the hand one hour at a time
     validate: ([mode, x, y], v) => {
@@ -2703,7 +2704,9 @@ export const B03: Def[] = [
     reject: ([r, p5]) => (r < 1 || r > 50 || p5 < 0 || p5 > 19 ? "100 to 5095 paise in steps of 5." : null),
     prompt: ([r, p5]) => `Change ${ind(100 * r + 5 * p5)} paise into rupees. Write the answer in rupees, like 4.50.`,
     // step-model@1: the full rupees are the whole-number quotient by 100; the paise left over are written after the point
-    solve: ([r, p5]) => ({ steps: [st("rupees", "quotient", MONEY, [100 * r + 5 * p5, 100], r), st("paise", "subtract", SUB, [100 * r + 5 * p5, 100 * r], 5 * p5), st("write", "write", MONEY, [r, 5 * p5], money(100 * r + 5 * p5))], answer: money(100 * r + 5 * p5) }),
+    // derived@1: the paise left over are the remainder of the same division by 100 (not the paise less 100 × the rupees, a
+    // number the working did not show)
+    solve: ([r, p5]) => ({ steps: [st("rupees", "quotient", MONEY, [100 * r + 5 * p5, 100], r), st("paise", "remainder", MONEY, [100 * r + 5 * p5, 100], 5 * p5), st("write", "write", MONEY, [r, 5 * p5], money(100 * r + 5 * p5))], answer: money(100 * r + 5 * p5) }),
     // independent: count back ₹1 for every 100 paise, then check the paise left are the digits after the point
     validate: ([r, p5], v) => {
       const s = String(v);

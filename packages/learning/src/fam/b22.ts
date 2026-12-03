@@ -14,7 +14,7 @@
  * Every `validate` uses a different method from `solve`: repeated addition or subtraction, counting, brute-force
  * search, substitution back, enumeration of outcomes, or cross-multiplication.
  */
-import { runningSteps } from "../step-model";
+import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { b1Object } from "../typed-contract.ts";
 import { arithmeticTag, IA, IM } from "../step-check";
@@ -188,7 +188,9 @@ const P1: Def[] = [
     solve: ([d, q, r, ask]) => {
       const n = d * q + r;
       // step-model@1: d taken away q times is d × q; what is left is n − d × q
-      return { steps: [st("taken", "multiply", DR, [d, q], d * q), st("takes", "subtract", DR, [n, d * q], r), st("division", "division-statement", DR, [n, d, q, r], ask === 0 ? q : r)], answer: ask === 0 ? q : r };
+      // derived@1: the count q is worked out, not given: the first take-away, then how many times d can be taken away from n
+      // (n ÷ d in whole numbers), before d × q is what those take-aways remove
+      return { steps: [st("first", "subtract", DR, [n, d], n - d), st("count", "quotient", DR, [n, d], q), st("taken", "multiply", DR, [d, q], d * q), st("takes", "subtract", DR, [n, d * q], r), st("division", "division-statement", DR, [n, d, q, r], ask === 0 ? q : r)], answer: ask === 0 ? q : r };
     },
     // independent: count up in steps of d from what is left back to the start
     validate: ([d, q, r, ask], v) => {
@@ -217,10 +219,12 @@ const P1: Def[] = [
     variants: () => [],
     stepWhy: (s) =>
       ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+        "first": ["Dividing by taking away starts with one take-away; each take-away is one equal group."],
+        "count": ["Keep taking away while there is enough left, and count the take-aways: that count is how many times the number fits."],
         "takes": ["Dividing asks how many times one number fits into another. Taking it away again and again, and counting, answers exactly that."],
         "division": ["The count of take-aways is the answer to the division, and whatever is left over is the remainder."],
       }),
-    explain: (s) => (s.id === "taken" ? `${s.inputs[0]} taken away ${s.inputs[1]} times is ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "takes" ? `${s.inputs[0]} − ${s.inputs[1]} = ${s.value} is left` : `So ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.inputs[2]}${s.inputs[3] ? ` remainder ${s.inputs[3]}` : ""}`),
+    explain: (s) => (s.id === "first" ? `Take away ${s.inputs[1]} once: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value} is left` : s.id === "count" ? `Keep taking away ${s.inputs[1]} while ${s.inputs[1]} or more is left: from ${s.inputs[0]} that is ${s.value} times` : s.id === "taken" ? `${s.inputs[0]} taken away ${s.inputs[1]} times is ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "takes" ? `${s.inputs[0]} − ${s.inputs[1]} = ${s.value} is left` : `So ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.inputs[2]}${s.inputs[3] ? ` remainder ${s.inputs[3]}` : ""}`),
     domain: D_RSUB,
     keep: K_RSUB,
     cap: 400,
@@ -898,6 +902,21 @@ const remAns = ([d, x, y, f]: number[]) => {
 
 /** Denominators a real litre or cup measure is marked in; for other denominators a length is used instead. */
 const NICE_DEN = [2, 3, 4, 5, 8, 10];
+
+/** avrem's working (its solve, and its everyday form after the two remainders the shop's story needs) */
+const avremSolve = (p: number[]): { steps: Step[]; answer: number } => {
+  const [d, x, y, f] = p;
+  // step-model@1: a remainder is a remainder step; the multiple below N is N take away N's remainder; the count is the
+  // whole-number quotient plus 1
+  if (f === 0) return { steps: [st("add", "add", ADD, [x, y], x + y), st("reduce", "remainder", divisionFiled(DR, x + y, d), [x + y, d], remAns(p))], answer: remAns(p) };
+  if (f === 1) return { steps: [st("mult", "multiply", MT, [x, y], x * y), st("reduce", "remainder", divisionFiled(DR, x * y, d), [x * y, d], remAns(p))], answer: remAns(p) };
+  const N = 10 * y;
+  if (f === 2) {
+    const M = N - (N % d);
+    return { steps: [st("left", "remainder", divisionFiled(DR, N, d), [N, d], N % d), st("multiple", "subtract", DIVB, [N, N % d], M), st("next", "add", DIVB, [M, x], M + x), ...(M + x <= N ? [st("again", "add", DIVB, [M + x, d], M + x + d)] : [])], answer: remAns(p) };
+  }
+  return { steps: [st("first", "evaluate", DIVB, [x, d], x), st("gap", "subtract", DIVB, [N, x], N - x), st("steps", "quotient", divisionFiled(DIVB, N - x, d), [N - x, d], Math.floor((N - x) / d)), st("count", "add", DIVB, [Math.floor((N - x) / d), 1], remAns(p))], answer: remAns(p) };
+};
 
 const P2: Def[] = [
   {
@@ -1591,18 +1610,14 @@ const P2: Def[] = [
           : f === 2
             ? `What is the smallest number greater than ${10 * y} that leaves remainder ${x} when divided by ${d}?`
             : `How many numbers from 1 to ${10 * y} leave remainder ${x} when divided by ${d}?`,
-    solve: (p) => {
+    solve: avremSolve,
+    // word-steps@1: the shop's story shows the boxes (3d + x) and the sweets in each (2d + y), not their remainders: each
+    // remainder is found first, then the same working as the prompt's
+    wordSteps: (p) => {
       const [d, x, y, f] = p;
-      // step-model@1: a remainder is a remainder step; the multiple below N is N take away N's remainder; the count is the
-      // whole-number quotient plus 1
-      if (f === 0) return { steps: [st("add", "add", ADD, [x, y], x + y), st("reduce", "remainder", DR, [x + y, d], remAns(p))], answer: remAns(p) };
-      if (f === 1) return { steps: [st("mult", "multiply", MT, [x, y], x * y), st("reduce", "remainder", DR, [x * y, d], remAns(p))], answer: remAns(p) };
-      const N = 10 * y;
-      if (f === 2) {
-        const M = N - (N % d);
-        return { steps: [st("left", "remainder", DR, [N, d], N % d), st("multiple", "subtract", DIVB, [N, N % d], M), st("next", "add", DIVB, [M, x], M + x), ...(M + x <= N ? [st("again", "add", DIVB, [M + x, d], M + x + d)] : [])], answer: remAns(p) };
-      }
-      return { steps: [st("first", "evaluate", DIVB, [x, d], x), st("gap", "subtract", DIVB, [N, x], N - x), st("steps", "quotient", DIVB, [N - x, d], Math.floor((N - x) / d)), st("count", "add", DIVB, [Math.floor((N - x) / d), 1], remAns(p))], answer: remAns(p) };
+      if (f !== 1) return null;
+      const [A, B] = [d * 3 + x, d * 2 + y];
+      return [st("boxes", "remainder", divisionFiled(DR, A, d), [A, d], x), st("sweets", "remainder", divisionFiled(DR, B, d), [B, d], y), ...avremSolve(p).steps];
     },
     // independent: try actual numbers (several with the given remainders), or search and count one number at a time
     validate: ([d, x, y, f], v) => {
@@ -1660,6 +1675,8 @@ const P2: Def[] = [
         "add": ["Only the remainders affect the remainder of a sum, since the multiples of the divisor divide exactly. So add the remainders."],
         "mult": ["Only the remainders affect the remainder of a product, since every other part is a multiple of the divisor. So multiply the remainders."],
         "reduce": ["If that result is not smaller than the divisor, divide again to get a true remainder."],
+        "boxes": ["Only remainders matter, so first find what the number of boxes leaves over on division by the bag size."],
+        "sweets": ["In the same way, find what the sweets in one box leave over on division by the bag size."],
         "left": ["Find what the number leaves over on division by the divisor."],
         "multiple": ["Start from the nearest multiple of the divisor, because it leaves remainder 0."],
         "next": ["Adding the wanted remainder to a multiple gives a number with that remainder. If it is too small, add the divisor again."],
@@ -1672,6 +1689,8 @@ const P2: Def[] = [
     explain: (s) =>
       s.id === "add" || s.id === "mult"
         ? `The remainders ${s.id === "add" ? "added" : "multiplied"}: ${s.value}`
+        : s.id === "boxes" || s.id === "sweets"
+          ? `${s.id === "boxes" ? "The number of boxes" : "The sweets in one box"}: ${s.inputs[0]} ÷ ${s.inputs[1]} leaves ${s.value}`
         : s.id === "reduce"
           ? `${s.inputs[0]} ÷ ${s.inputs[1]} leaves ${s.value}`
           : s.id === "left"

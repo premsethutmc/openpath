@@ -6,6 +6,7 @@
 import type { Bug, Def, InstanceTeaching, Step, Visual } from "../family-kit";
 import { evaluate, parse } from "../answer-types";
 import { fmt } from "../family-kit";
+import { divisionFiled } from "../step-model";
 
 const PZ = "MATH.reasoning.puzzle-strategy";
 const EN = "MATH.reasoning.systematic-enumeration";
@@ -565,7 +566,7 @@ export const B06: Def[] = [
           st("safe", "find-pattern", PZ, [k, target], k + 1),
           // derived@1: when the last counter loses, the counters that matter are all but that last one
           ...(rule === 0 ? [] : [st("aim", "subtract", PZ, [n, 1], n - 1)]),
-          st("take", "remainder", PZ, [rule === 0 ? n : n - 1, k + 1], t),
+          st("take", "remainder", divisionFiled(PZ, rule === 0 ? n : n - 1, k + 1), [rule === 0 ? n : n - 1, k + 1], t),
         ],
         answer: t,
       };
@@ -2550,7 +2551,7 @@ B06.push(
       const q = Math.floor((n - k) / (k - 1));
       const r = (n - k) % (k - 1);
       const rounds = q + (r ? 1 : 0);
-      const steps = [st("net", "subtract", PZ, [k, 1], k - 1), st("left", "subtract", PZ, [n, k], n - k), st("full", "quotient", PZ, [n - k, k - 1], q), st("part", "remainder", PZ, [n - k, k - 1], r)];
+      const steps = [st("net", "subtract", PZ, [k, 1], k - 1), st("left", "subtract", PZ, [n, k], n - k), st("full", "quotient", divisionFiled(PZ, n - k, k - 1), [n - k, k - 1], q), st("part", "remainder", divisionFiled(PZ, n - k, k - 1), [n - k, k - 1], r)];
       if (r) steps.push(st("rounds", "add", PZ, [q, 1], rounds));
       steps.push(st("trips", "multiply", PZ, [rounds, 2], 2 * rounds), st("total", "add", PZ, [2 * rounds, 1], riverAns(p)));
       return { steps, answer: riverAns(p) };
