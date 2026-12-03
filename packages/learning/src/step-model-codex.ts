@@ -11,4 +11,5 @@
   "atmdf", "atmdmean", "atmdmed", "atper", "atpmf", "atproj", "atrad", "atrvmean", "attorq", "attotal", "atvarea", "atvtp", "au3ce", "auapc",
   "auapis", "auapk", "auapln", "aubin", "aucen", "audsum", "audt3", "auinv", "auliinf", "aulwp", "aupfr", "auqcs", "auqsplit", "auspd",
   "avdirv", "avlat", "avlow", "avzero", "awcen", "ajsize", "adbarmk", "dist", "ahid", "ahnth", "ahparx", "ahpyr", "ahvary", "aidword",
-  "aihollow", "aiwiper", "ajbase", "ajci", "ajcmul", "ajrat", "ajrcmp", "ajrq", "ajrstd", "ajsqm",
+  "aihollow", "aiwiper", "ajbase", "ajci", "ajcmul", "ajrat", "ajrcmp", "ajrq", "ajrstd", "ajsqm", "akcollatz", "akdig", "akfmean", "akscalc",
+  "akshift", "aksmag", "akthink",

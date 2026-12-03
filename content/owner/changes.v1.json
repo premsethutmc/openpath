@@ -5,6 +5,10 @@
   {
    "date": "2026-12-02",
    "status": "waiting for approval",
+   "pr": 448,
+   "title": "Checked working for seven patterns and statistics question types",
+   "what": "Break it down now uses checked numerical steps and names symbolic method steps. Questions, choices and correct answers are unchanged.",
+   "links": []
    "pr": 447,
    "title": "Checked working for sixteen algebra, measurement and number question types",
    "what": "Break it down now uses checked numerical steps and names symbolic method steps. Questions, choices and correct answers are unchanged.",
