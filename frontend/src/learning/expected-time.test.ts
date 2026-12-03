@@ -20,14 +20,16 @@ test("T-2 a younger class is given more time for the same question; no steps fal
   assert.ok(expectedSeconds({ prompt: "Explain why.", answer: "x", difficulty: 4 }) > expectedSeconds({ prompt: "Explain why.", answer: "x", difficulty: 1 }));
 });
 
-test("T-3 every problem kind gets a sensible time (10 s to 5 minutes)", () => {
+// step-model@1/derived@1: with every calculation a step, a senior question's full working can take longer than 5 minutes
+// (a variance from a frequency table: 26 two-number steps, about 6 minutes), so the ceiling is 10 minutes
+test("T-3 every problem kind gets a sensible time (10 s to 10 minutes)", () => {
   let n = 0;
   for (const [id, def] of FAMILIES as Map<string, { domain?: [number, number][] }>) {
     if (!def.domain) continue;
     const p = problemOf(`gen:${id}:${def.domain.map(([lo, hi]) => lo + Math.floor((hi - lo) / 3)).join(",")}`);
     if (!p) continue;
     const s = expectedSeconds(p, 5);
-    assert.ok(s >= 10 && s <= 300 && s % 5 === 0, `${id}: ${s}`);
+    assert.ok(s >= 10 && s <= 600 && s % 5 === 0, `${id}: ${s}`);
     n++;
   }
   assert.ok(n > 500);

@@ -4,6 +4,7 @@
  * clocks, change, length with a ruler, mass on a balance, equal groups, hundreds, tens and ones.
  * Written by OpenPath; CC0.
  */
+import { runningSteps } from "../step-model";
 import type { Bug, Def, Step, Visual } from "../family-kit";
 
 const none = () => null;
@@ -819,7 +820,7 @@ export const B02: Def[] = [
         if (n > 1) steps.push({ id: `times${i}`, op: "multiply", competency: GROUPS, inputs: [f, n], value: f * n });
         parts.push(f * n);
       });
-      if (parts.length > 1) steps.push({ id: "total", op: "add", competency: ADD, inputs: parts, value: ans });
+      if (parts.length > 1) steps.push(...runningSteps("total", "add", ADD, parts, { part: "total-sum" }));
       return { steps, answer: ans };
     },
     // independent: from corners (V) and how the edges join: a box has 3 edges at each corner (E = 3V/2), a pyramid
@@ -842,12 +843,14 @@ export const B02: Def[] = [
       ];
     },
     variants: () => [],
-    stepWhy: (s) => (s.id === "total"
+    stepWhy: (s) => (s.id === "total" || s.id.startsWith("total-sum")
         ? ["The question asks about all the solids together, so we add what each kind has."]
         : s.id.startsWith("times")
           ? ["Every solid of one kind has the same number, so we multiply by how many of them there are."]
           : ["Each kind of solid always has the same number of faces, edges and corners, so we find it for this solid."]),
-    explain: (s) => (s.id === "total"
+    explain: (s) => (s.id.startsWith("total-sum")
+      ? `Add for the kinds of solid one at a time: ${s.inputs.join(" + ")} = ${s.value}.`
+      : s.id === "total"
       ? `Add for every kind of solid: ${s.inputs.join(" + ")} = ${s.value} in all.`
       : s.id.startsWith("times")
         ? `${s.inputs[1]} solids with ${s.inputs[0]} each: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}.`

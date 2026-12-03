@@ -6,6 +6,7 @@
  * geometric, arithmetico-geometric and harmonic progressions, logarithms, and quadratics over the complex numbers.
  * Written by OpenPath; CC0.
  */
+import { runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { b1Object, m2Object } from "../typed-contract.ts";
 import { fmt, gcd, near, sup, xp } from "../family-kit";
@@ -1514,10 +1515,13 @@ export const B15: Def[] = [
       return {
         steps: [
           ...(s !== r ? [{ id: "symmetry", op: "rewrite", competency: PERM, inputs: [n, r, n - r], value: s } as Step] : []),
-          // step-model@1: ⁿPₛ is n × (n − 1) × …, one number down at a time
+          // step-model@1: ⁿPₛ is n × (n − 1) × …, one number down at a time. derived@1: the numbers counted down are listed
+          // first, and s! is worked out from its own list
+          ...(s > 1 ? [{ id: "count-down", op: "list", competency: PERM, inputs: [n, s], value: Array.from({ length: s }, (_, i) => n - i).join(", ") } as Step] : []),
           ...(s === 1
             ? [{ id: "arrange", op: "arrange", competency: PERM, inputs: [n, s], value: n } as Step]
             : Array.from({ length: s - 1 }, (_, i): Step => ({ id: i === s - 2 ? "arrange" : `down${i + 2}`, op: "multiply", competency: PERM, inputs: [perm(n, i + 1), n - i - 1], value: perm(n, i + 2) }))),
+          ...(s > 2 ? [{ id: "factorial-list", op: "list", competency: PERM, inputs: [s], value: Array.from({ length: s }, (_, i) => s - i).join(", ") } as Step, ...runningSteps("factorial", "multiply", PERM, Array.from({ length: s - 1 }, (_, i) => s - i), { part: "fact" })] : []),
           { id: "divide", op: "divide", competency: PERM, inputs: [perm(n, s), fact(s)], value: choose(n, r) },
         ],
         answer: choose(n, r),
@@ -1539,10 +1543,14 @@ export const B15: Def[] = [
       ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? null)({
         "symmetry": ["Choosing which objects to take is the same as choosing which to leave behind. So the smaller choice gives the same count and is easier to work out."],
         "down#": ["Count the choices as if order mattered: each next place has one fewer object to choose from, so multiply by the next number down."],
+        "count-down": ["Filling places in order, each next place has one fewer object left, so the choices count down one at a time."],
+        "factorial-list": ["The chosen objects can be put in order in r! ways: r × (r − 1) × … × 1."],
+        "fact#": ["Multiply the numbers of r! one at a time."],
+        "factorial": ["Multiply the numbers of r! one at a time."],
         "arrange": ["First count the choices as if order mattered, filling places one after another."],
         "divide": ["In a choice the order does not matter, but the ordered count lists each choice once for every way of arranging it. Dividing by that number removes the repeats."],
       }),
-    explain: (s) => (s.id === "symmetry" ? `${sup(Number(s.inputs[0]))}C${sub(Number(s.inputs[1]))} = ${sup(Number(s.inputs[0]))}C${sub(Number(s.inputs[2]))} (choosing ${s.inputs[1]} to take is choosing ${s.inputs[2]} to leave)` : s.op === "multiply" ? `In order, the next place has ${s.inputs[1]} choices: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "arrange" ? `In order: ${sup(Number(s.inputs[0]))}P${sub(Number(s.inputs[1]))} = ${s.value}` : `Each choice was counted ${s.inputs[1]} times (its arrangements): ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "symmetry" ? `${sup(Number(s.inputs[0]))}C${sub(Number(s.inputs[1]))} = ${sup(Number(s.inputs[0]))}C${sub(Number(s.inputs[2]))} (choosing ${s.inputs[1]} to take is choosing ${s.inputs[2]} to leave)` : s.id === "count-down" ? `Count down ${s.inputs[1]} numbers from ${s.inputs[0]}: ${s.value}` : s.id === "factorial-list" ? `${s.inputs[0]}! is the product of ${s.value}` : /^fact\d+$|^factorial$/.test(s.id) ? `Work out the factorial one step at a time: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.op === "multiply" ? `In order, the next place has ${s.inputs[1]} choices: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "arrange" ? `In order: ${sup(Number(s.inputs[0]))}P${sub(Number(s.inputs[1]))} = ${s.value}` : `Each choice was counted ${s.inputs[1]} times (its arrangements): ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`),
     domain: D_NCR,
     keep: ncrOk,
     difficulty: ([n, r]) => (Math.min(r, n - r) <= 2 ? 1 : n <= 12 ? 2 : 3),
@@ -4489,16 +4497,24 @@ const NEW15: Def[] = [
       if (q === 5) {
         const L = WORDS[n].split("");
         const counts = L.map((ch, i) => L.slice(i + 1).filter((c) => c < ch).length * fact(L.length - i - 1));
-        return { steps: [{ id: "before", op: "add", competency: PERM, inputs: counts, value: counts.reduce((a, b) => a + b, 0) }, { id: "rank", op: "add", competency: PERM, inputs: [counts.reduce((a, b) => a + b, 0), 1], value: rankOf(WORDS[n]) }], answer: rankOf(WORDS[n]) };
+        // derived@1: at each place with earlier letters left, how many earlier letters and how many orders of the rest (named
+        // counts), their product, then the places' words added two at a time
+        const at = counts.map((c, i) => i).filter((i) => counts[i] > 0);
+        const places = at.flatMap((i): Step[] => {
+          const k = L.slice(i + 1).filter((c) => c < L[i]).length, f = fact(L.length - i - 1);
+          return [{ id: `earlier${i + 1}`, op: "count", competency: PERM, inputs: [L[i]], value: k }, ...(f > 2 ? [{ id: `orders${i + 1}`, op: "arrange", competency: PERM, inputs: [L.length - i - 1], value: f } as Step] : []), { id: `place${i + 1}`, op: "multiply", competency: PERM, inputs: [k, f], value: k * f }];
+        });
+        const sum = at.length > 1 ? runningSteps("before", "add", PERM, at.map((i) => counts[i]), { part: "before-sum" }) : [];
+        return { steps: [...places, ...sum, { id: "rank", op: "add", competency: PERM, inputs: [counts.reduce((a, b) => a + b, 0), 1], value: rankOf(WORDS[n]) }], answer: rankOf(WORDS[n]) };
       }
       const steps: Step[] =
         q === 0
           ? // step-model@1: n^r as repeated multiplication, one more place (× n) at a time
             Array.from({ length: r - 1 }, (_, i): Step => ({ id: i === r - 2 ? "power" : `times${i + 2}`, op: "multiply", competency: PERM, inputs: [n ** (i + 1), n], value: n ** (i + 2) }))
           : q === 1
-            ? [{ id: "block", op: "arrange", competency: PERM, inputs: [n - r - 1], value: fact(n - r - 1) }, { id: "inside", op: "multiply", competency: PERM, inputs: [fact(n - r - 1), fact(r + 2)], value: arrAns(p) }]
+            ? [{ id: "block", op: "arrange", competency: PERM, inputs: [n - r - 1], value: fact(n - r - 1) }, { id: "group", op: "arrange", competency: PERM, inputs: [r + 2], value: fact(r + 2) }, { id: "inside", op: "multiply", competency: PERM, inputs: [fact(n - r - 1), fact(r + 2)], value: arrAns(p) }]
             : q === 2
-              ? [{ id: "all", op: "arrange", competency: PERM, inputs: [n], value: fact(n) }, { id: "together", op: "multiply", competency: PERM, inputs: [fact(n - r - 1), fact(r + 2)], value: fact(r + 2) * fact(n - r - 1) }, { id: "apart", op: "subtract", competency: PERM, inputs: [fact(n), fact(r + 2) * fact(n - r - 1)], value: arrAns(p) }]
+              ? [{ id: "all", op: "arrange", competency: PERM, inputs: [n], value: fact(n) }, { id: "block", op: "arrange", competency: PERM, inputs: [n - r - 1], value: fact(n - r - 1) }, { id: "group", op: "arrange", competency: PERM, inputs: [r + 2], value: fact(r + 2) }, { id: "together", op: "multiply", competency: PERM, inputs: [fact(n - r - 1), fact(r + 2)], value: fact(r + 2) * fact(n - r - 1) }, { id: "apart", op: "subtract", competency: PERM, inputs: [fact(n), fact(r + 2) * fact(n - r - 1)], value: arrAns(p) }]
               : [{ id: "circle", op: "arrange", competency: PERM, inputs: [n - 1], value: fact(n - 1) }, ...(q === 4 ? [{ id: "flip", op: "divide", competency: PERM, inputs: [fact(n - 1), 2], value: arrAns(p) } as Step] : [])];
       return { steps, answer: arrAns(p) };
     },
@@ -4575,8 +4591,13 @@ const NEW15: Def[] = [
         "flip": ["A necklace can also be turned over, which makes each arrangement match its mirror image. So every arrangement was counted twice."],
         "before": ["Words in dictionary order come before ours if they start with an earlier letter at the first place where they differ. For each place, count earlier unused letters times the arrangements of the remaining letters."],
         "rank": ["The word comes straight after all the words before it, so its rank is that count plus 1."],
+        "group": ["The people inside the block can stand in any order among themselves."],
+        "earlier#": ["A word comes before ours if, at the first place where they differ, it has an earlier letter. Count the unused letters earlier than ours here."],
+        "orders#": ["After that place, the letters left can be in any order."],
+        "place#": ["Each earlier letter here starts that many words, one for each order of the letters left."],
+        "before-sum#": ["Add the words counted at each place, two at a time."],
       }),
-    explain: (s) => (s.id === "power" || /^times\d+$/.test(s.id) ? `One more place, with ${s.inputs[1]} choices for each of the ${s.inputs[0]} codes so far: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "block" ? `Treat the group as one block: ${s.inputs[0]} things in a row, ${s.inputs[0]}! = ${s.value}` : s.id === "inside" ? `The group can be arranged inside the block: × ${s.inputs[1]} = ${s.value}` : s.id === "all" ? `All arrangements: ${s.inputs[0]}! = ${s.value}` : s.id === "together" ? `Arrangements with them together: ${s.inputs[1]} × ${s.inputs[0]} = ${s.value}` : s.id === "apart" ? `Not together: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "circle" ? `Fix one and arrange the rest: (${Number(s.inputs[0]) + 1} − 1)! = ${s.value}` : s.id === "flip" ? `Turning over gives the same: ${s.inputs[0]} ÷ 2 = ${s.value}` : s.id === "before" ? `Words before it, letter by letter: ${(s.inputs as number[]).join(" + ")} = ${s.value}` : `Its rank is one after those words: ${s.inputs[0]} + 1 = ${s.value}`),
+    explain: (s) => (s.id === "power" || /^times\d+$/.test(s.id) ? `One more place, with ${s.inputs[1]} choices for each of the ${s.inputs[0]} codes so far: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "block" ? `Treat the group as one block: ${s.inputs[0]} things in a row, ${s.inputs[0]}! = ${s.value}` : s.id === "inside" ? `The group can be arranged inside the block: × ${s.inputs[1]} = ${s.value}` : s.id === "all" ? `All arrangements: ${s.inputs[0]}! = ${s.value}` : s.id === "together" ? `Arrangements with them together: ${s.inputs[1]} × ${s.inputs[0]} = ${s.value}` : s.id === "apart" ? `Not together: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "circle" ? `Fix one and arrange the rest: (${Number(s.inputs[0]) + 1} − 1)! = ${s.value}` : s.id === "flip" ? `Turning over gives the same: ${s.inputs[0]} ÷ 2 = ${s.value}` : s.id === "group" ? `The ${s.inputs[0]} in the block can stand in ${s.inputs[0]}! = ${s.value} orders` : /^earlier\d+$/.test(s.id) ? `Letters left that come before ${s.inputs[0]}: ${s.value}` : /^orders\d+$/.test(s.id) ? `The ${s.inputs[0]} letters after it can be in ${s.inputs[0]}! = ${s.value} orders` : /^place\d+$/.test(s.id) ? `Words that differ first here: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : /^before-sum\d+$/.test(s.id) ? `Add them up: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "before" ? `Words before it, letter by letter: ${(s.inputs as number[]).join(" + ")} = ${s.value}` : `Its rank is one after those words: ${s.inputs[0]} + 1 = ${s.value}`),
     domain: D_ARR,
     keep: arrOk,
     difficulty: ([q]) => (q === 0 || q === 3 ? 1 : q === 5 ? 3 : 2),

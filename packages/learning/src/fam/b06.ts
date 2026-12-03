@@ -453,7 +453,9 @@ export const B06: Def[] = [
         // the hidden digit is a column total: A + B + carry (adding), or R + B + the 1 exchanged away (undoing a subtraction)
         const xs = tail(op === 0 ? [A, B] : [R, B]);
         const sum = xs.reduce((x, y) => x + y, 0);
-        steps.push(st("column", "add", PZ, xs, sum));
+        // derived@1: two numbers per step: the two digits first, then the carry
+        if (xs.length > 2) steps.push(st("column-part", "add", PZ, [xs[0], xs[1]], xs[0] + xs[1]), st("column", "add", PZ, [xs[0] + xs[1], xs[2]], sum));
+        else steps.push(st("column", "add", PZ, xs, sum));
         if (sum >= 10) steps.push(st("ones", "subtract", PZ, [sum, 10], sum - 10));
       } else {
         // the hidden digit is a column difference: R − B − carry (undoing an addition), or A − 1 exchanged away − B (subtracting)
@@ -461,7 +463,9 @@ export const B06: Def[] = [
         const takes = op === 0 ? tail([B]) : [inc, B].filter((x, i) => i === 1 || x);
         const short = top < takes.reduce((x, y) => x + y, 0);
         if (short) steps.push(st("regroup", "regroup", op === 0 ? PZ : SUBR, [top], top + 10));
-        steps.push(st("column", "subtract", PZ, [short ? top + 10 : top, ...takes], d));
+        const t0 = short ? top + 10 : top;
+        if (takes.length > 1) steps.push(st("column-part", "subtract", PZ, [t0, takes[0]], t0 - takes[0]), st("column", "subtract", PZ, [t0 - takes[0], takes[1]], d));
+        else steps.push(st("column", "subtract", PZ, [t0, ...takes], d));
       }
       return { steps, answer: d };
     },
@@ -509,8 +513,10 @@ export const B06: Def[] = [
           ? ["A column cannot take away more than it has, so it takes 1 from the column on its left, which is 10 in this column."]
           : s.id === "ones"
             ? ["A column total of 10 or more passes its ten to the next column, so only its ones digit is written in this column."]
+          : s.id === "column-part"
+            ? ["The hidden column is worked one number at a time: first the two digits, then what came from the column on the right."]
             : ["Each column of a sum must work by itself once we count what came from the column on its right. That leaves only one digit that fits."]),
-    explain: (s) => (s.id === "carry" ? (Number(s.value) ? (s.op === "carry" ? "The column to the right makes a carry of 1 into this column" : "The column to the right is regrouped: 1 from this column is exchanged for 10 there, so this column has 1 less") : "The column to the right needs no regrouping (nothing is carried or exchanged)") : s.id === "regroup" ? `This column is too small, so it regroups: ${s.inputs[0]} becomes ${s.value}` : s.id === "ones" ? `The column makes 10 or more, so only its ones are written: ${s.inputs[0]} − 10 = ${s.value}` : `Work the hidden column: ${s.inputs.join(s.op === "add" ? " + " : " − ")} = ${s.value}${Number(s.value) < 10 ? `, so the missing digit is ${s.value}` : ""}`),
+    explain: (s) => (s.id === "carry" ? (Number(s.value) ? (s.op === "carry" ? "The column to the right makes a carry of 1 into this column" : "The column to the right is regrouped: 1 from this column is exchanged for 10 there, so this column has 1 less") : "The column to the right needs no regrouping (nothing is carried or exchanged)") : s.id === "regroup" ? `This column is too small, so it regroups: ${s.inputs[0]} becomes ${s.value}` : s.id === "ones" ? `The column makes 10 or more, so only its ones are written: ${s.inputs[0]} − 10 = ${s.value}` : s.id === "column-part" ? `Start on the hidden column with its two digits: ${s.inputs.join(s.op === "add" ? " + " : " − ")} = ${s.value}` : `Work the hidden column: ${s.inputs.join(s.op === "add" ? " + " : " − ")} = ${s.value}${Number(s.value) < 10 ? `, so the missing digit is ${s.value}` : ""}`),
     domain: [[0, 59], [0, 2], [0, 1], [0, 1]],
     cap: 400,
     difficulty: ([s, pos, where, op]) => {
@@ -557,6 +563,8 @@ export const B06: Def[] = [
       return {
         steps: [
           st("safe", "find-pattern", PZ, [k, target], k + 1),
+          // derived@1: when the last counter loses, the counters that matter are all but that last one
+          ...(rule === 0 ? [] : [st("aim", "subtract", PZ, [n, 1], n - 1)]),
           st("take", "remainder", PZ, [rule === 0 ? n : n - 1, k + 1], t),
         ],
         answer: t,
@@ -581,8 +589,10 @@ export const B06: Def[] = [
     variants: () => [],
     stepWhy: (s) => (s.id === "safe"
         ? ["Whatever the other player takes, you can take enough to complete a fixed total for the pair of turns. So you can keep the counters at a safe number after each of your turns."]
-        : ["The remainder is what stops the counters being at a safe number, so taking exactly that many leaves the other player stuck."]),
-    explain: (s) => (s.id === "safe" ? `Whatever the other player takes, you can make the pair of turns add up to ${s.value}. So leave a number that is ${s.inputs[1] === 0 ? `a multiple of ${s.value}` : `1 more than a multiple of ${s.value}`}` : `${s.inputs[0]} ÷ ${s.inputs[1]} leaves remainder ${s.value}: take ${s.value}`),
+        : s.id === "aim"
+          ? ["The player who takes the last counter loses, so you want the other player left with exactly that one: set it aside and play for the rest."]
+          : ["The remainder is what stops the counters being at a safe number, so taking exactly that many leaves the other player stuck."]),
+    explain: (s) => (s.id === "safe" ? `Whatever the other player takes, you can make the pair of turns add up to ${s.value}. So leave a number that is ${s.inputs[1] === 0 ? `a multiple of ${s.value}` : `1 more than a multiple of ${s.value}`}` : s.id === "aim" ? `Set aside the last counter for the other player: ${s.inputs[0]} − 1 = ${s.value}` : `${s.inputs[0]} ÷ ${s.inputs[1]} leaves remainder ${s.value}: take ${s.value}`),
     domain: [[5, 30], [2, 5], [0, 1]],
     keep: ([n, k, rule]) => n >= k + 2 && (rule === 0 ? n % (k + 1) : (n - 1) % (k + 1)) !== 0,
     difficulty: ([n, , rule]) => (rule === 1 ? 3 : n <= 12 ? 1 : 2),

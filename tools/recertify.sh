@@ -46,5 +46,6 @@ if [ -n "$STALE" ]; then
   mv_ ledger-add "$EXP" "$EXP/recert" "recert:$(git -C "$ROOT" rev-parse --short HEAD)"
 fi
 mv_ build "$EXP"
-(cd "$ROOT" && node tools/mathematics/server-grader/build.mjs)
+# the grader bundle needs esbuild: frontend's copy (npm ci in frontend) unless ESBUILD names another, as tools/regen.mjs does
+(cd "$ROOT" && ESBUILD="${ESBUILD:-$ROOT/frontend/node_modules/.bin/esbuild}" node tools/mathematics/server-grader/build.mjs)
 git -C "$ROOT" status --short -- content/learning backend/family/grader

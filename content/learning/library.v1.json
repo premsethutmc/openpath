@@ -46,6 +46,7 @@
      "math": [
       "What is the units digit of 19⁵⁸?",
       "Units digits of the powers of 9 repeat: 9, 1, …",
+      "The cycle 9, 1 has 2 digits",
       "58 ÷ 2 leaves remainder 0",
       "A remainder of 0 means the last place of the cycle: place 2",
       "The digit in place 2 is 1"
@@ -1030,6 +1031,7 @@
      ],
      "math": [
       "∫ from 0 to 2 of 3x² dx = ?",
+      "Integrating a power raises it by one: the new power is 2 + 1 = 3",
       "Raise the power and divide: F(x) = 3x³ ⁄ 3",
       "2³ = 8",
       "0³ = 0",
@@ -1132,6 +1134,7 @@
        ],
        "math": [
         "∫ from 0 to 1 of 12x dx = ?",
+        "Integrating a power raises it by one: the new power is 1 + 1 = 2",
         "Raise the power and divide: F(x) = 12x² ⁄ 2",
         "1² = 1",
         "0² = 0",
@@ -1564,6 +1567,7 @@
        "math": [
         "∫ from 0 to 1 of 2x(x² + 2) dx = ?",
         "Let u = x² + 2: x = 0 gives u = 2, x = 1 gives u = 3",
+        "Integrating a power raises it by one: the new power is 1 + 1 = 2",
         "2x dx = du, so the integral is ∫ u¹ du = u² ⁄ 2",
         "3² = 9",
         "2² = 4",
@@ -5179,11 +5183,11 @@
      ],
      "math": [
       "The table in the picture shows the number of books each student in a class read during the summer holidays. What is the median?",
-      "There are 2 + 6 + 7 + 2 + 1 = 18 values in all",
       "Running total: 2 + 6 = 8",
       "Running total: 8 + 7 = 15",
       "Running total: 15 + 2 = 17",
       "Running total: 17 + 1 = 18",
+      "The last running total is how many values there are: 18",
       "Running totals: 2, 8, 15, 17, 18",
       "Half of 18 is 9",
       "The next position: 9 + 1 = 10",
@@ -5498,7 +5502,10 @@
      "math": [
       "A box has 2 good bulbs and 6 faulty bulbs. 2 bulbs are taken out together at random. What is the probability that exactly 1 of them is faulty?",
       "All selections: 8C2 = 28",
+      "Ways to choose 1 of these 6: 6C1 = 6",
+      "Ways to choose 1 of these 2: 2C1 = 2",
       "Favourable: 6 × 2 = 12",
+      "The biggest number that divides both 12 and 28 is 4",
       "Lowest terms: top ÷ their highest common factor: 12 ÷ 4 = 3",
       "Lowest terms: bottom ÷ the same factor: 28 ÷ 4 = 7",
       "P = 3/7"
@@ -13003,7 +13010,9 @@
      "math": [
       "5/6 + 7/8 = ?",
       "A common denominator of 6 and 8: 24",
+      "How many times bigger the new bottom is: 24 ÷ 6 = 4",
       "Rename the top: 5 × 4 = 20 of the new pieces",
+      "How many times bigger the new bottom is: 24 ÷ 8 = 3",
       "Rename the top: 7 × 3 = 21 of the new pieces",
       "20 + 21 = 41 pieces",
       "41 pieces of size 1/24: 41/24 = 41/24"
@@ -13034,9 +13043,11 @@
       "A common denominator of 10 and 6: 30",
       "The whole number in pieces: 2 × 10 = 20",
       "As an improper fraction, the top is 20 + 7 = 27",
+      "How many times bigger the common bottom is: 30 ÷ 10 = 3",
       "Over the common bottom: 27 × 3 = 81 pieces",
       "The whole number in pieces: 4 × 6 = 24",
       "As an improper fraction, the top is 24 + 1 = 25",
+      "How many times bigger the common bottom is: 30 ÷ 6 = 5",
       "Over the common bottom: 25 × 5 = 125 pieces",
       "81 + 125 = 206 pieces",
       "206 pieces of size 1/30",
@@ -13053,7 +13064,9 @@
       "Priya walks 2/5 km to the market and then 5/6 km to the temple. How many kilometres does Priya walk in all?",
       "The story puts two amounts together, so add",
       "A common denominator of 5 and 6: 30",
+      "How many times bigger the new bottom is: 30 ÷ 5 = 6",
       "Rename the top: 2 × 6 = 12 of the new pieces",
+      "How many times bigger the new bottom is: 30 ÷ 6 = 5",
       "Rename the top: 5 × 5 = 25 of the new pieces",
       "12 + 25 = 37 pieces",
       "37 pieces of size 1/30: 37/30"
@@ -13091,7 +13104,9 @@
        "math": [
         "3/6 + 1/7 = ?",
         "A common denominator of 6 and 7: 42",
+        "How many times bigger the new bottom is: 42 ÷ 6 = 7",
         "Rename the top: 3 × 7 = 21 of the new pieces",
+        "How many times bigger the new bottom is: 42 ÷ 7 = 6",
         "Rename the top: 1 × 6 = 6 of the new pieces",
         "21 + 6 = 27 pieces",
         "27 pieces of size 1/42: 27/42 = 9/14"
@@ -13222,6 +13237,7 @@
      "math": [
       "What is 60% of 100?",
       "10% of 100 is 100 ÷ 10 = 10",
+      "60% is 60 ÷ 10 = 6 lots of 10%",
       "60% is 6 lots of that: 6 × 10 = 60"
      ],
      "widget": {
@@ -13301,7 +13317,10 @@
        ],
        "math": [
         "What is 45% of 180?",
-        "5% of 180 is 180 ÷ 20 = 9",
+        "10% of 180 is 180 ÷ 10 = 18",
+        "5% is half of 10%: 18 ÷ 2 = 9",
+        "5% is half of 10%: 10 ÷ 2 = 5",
+        "45% is 45 ÷ 5 = 9 lots of 5%",
         "45% is 9 lots of that: 9 × 9 = 81"
        ],
        "widget": {
@@ -13426,7 +13445,9 @@
      "math": [
       "The mean of five numbers is 23. Four of them are 16, 17, 28, 30. What is the fifth number?",
       "The five numbers add up to 5 × 23 = 115",
-      "The four given numbers add up to 91",
+      "Running total of the given numbers: 16 + 17 = 33",
+      "Running total of the given numbers: 33 + 28 = 61",
+      "Add the last one: 61 + 30 = 91, so the four given numbers add up to 91",
       "115 − 91 = 24"
      ],
      "widget": {
@@ -26904,7 +26925,8 @@
      ],
      "math": [
       "The picture shows a 3 × 3 block of dates from a calendar. Use the pattern instead of adding the dates one by one: what is the sum of the four corner dates?",
-      "The middle date is 8 + 8 = 16",
+      "The date just below 8 is a week later: 8 + 7 = 15",
+      "The middle date is the next day: 15 + 1 = 16",
       "The dates balance around the middle: 4 × 16 = 64"
      ],
      "widget": {
@@ -27415,6 +27437,7 @@
      "math": [
       "Write 420 minutes in hours and minutes. Write the answer as (hours, minutes), for example (1, 20).",
       "420 minutes holds 7 groups of 60 minutes: 7 hours",
+      "7 hours are 7 × 60 = 420 minutes",
       "420 − 420 = 0 minutes left over"
      ],
      "widget": {
@@ -27957,9 +27980,12 @@
      ],
      "math": [
       "376 + 453 = ?",
+      "376 is 3 hundreds, 7 tens and 6 ones",
+      "453 is 4 hundreds, 5 tens and 3 ones",
       "Ones: 6 + 3 = 9",
       "Tens: 7 + 5 = 12: write 2, carry 1 hundred",
-      "Hundreds: 3 + 4 + 1 carried = 8",
+      "Hundreds: add the 1 carried first: 3 + 1 = 4",
+      "Hundreds: 4 + 4 = 8",
       "Put the place values together: 800 + 20 + 9 = 829."
      ],
      "widget": {
@@ -27980,6 +28006,8 @@
      ],
      "math": [
       "570 + 28 = ?",
+      "570 is 5 hundreds, 7 tens and 0 ones",
+      "28 is 0 hundreds, 2 tens and 8 ones",
       "Ones: 0 + 8 = 8",
       "Tens: 7 + 2 = 9",
       "Hundreds: 5 + 0 = 5",
@@ -28094,6 +28122,8 @@
        ],
        "math": [
         "502 − 303 = ?",
+        "502 is 5 hundreds, 0 tens and 2 ones",
+        "303 is 3 hundreds, 0 tens and 3 ones",
         "Ones: take 1 ten, so 2 ones become 12 ones",
         "Ones: 12 − 3 = 9",
         "Tens: take 1 hundred, so 0 tens become 10 tens",
@@ -28130,6 +28160,8 @@
        ],
        "math": [
         "706 − 640 = ?",
+        "706 is 7 hundreds, 0 tens and 6 ones",
+        "640 is 6 hundreds, 4 tens and 0 ones",
         "Ones: 6 − 0 = 6",
         "Tens: take 1 hundred, so 0 tens become 10 tens",
         "Tens: 10 − 4 = 6",
@@ -28195,7 +28227,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Combine quantities within 20; Add two-digit numbers with regrouping. If a step is slow, practise that skill first.",
+        "Each step builds on another skill: Compose tens and ones; Combine quantities within 20; Add two-digit numbers with regrouping. If a step is slow, practise that skill first.",
         "Then the method is: Write the numbers one under the other, ones under ones. Work from the ones to the hundreds, regrouping as you go. Carry a ten when adding. Exchange a ten for 10 ones when subtracting. Check with an estimate."
        ]
       }
@@ -28311,6 +28343,7 @@
      ],
      "math": [
       "990 + ? = 1000. What number goes in the box?",
+      "The next hundred after 990 is 1000",
       "990 to 1000 is a jump of 1000 − 990 = 10"
      ],
      "widget": {
@@ -28635,6 +28668,7 @@
      ],
      "math": [
       "A bucket holds 9 L of water. A mug holds 200 mL. Selvi guesses that about 43 mugs of water will fill the bucket. Check the guess: how many mugs are really needed?",
+      "9 L in millilitres: 9 × 1000 = 9000 mL",
       "9000 mL holds 200 mL this many times: 45"
      ],
      "widget": {
@@ -29623,6 +29657,8 @@
      ],
      "math": [
       "What is the sum of the 4 consecutive numbers starting at 19 (that is, 19, 20, 21, …)?",
+      "4 on from the first number: 19 + 4 = 23",
+      "One back gives the last number: 23 − 1 = 22",
       "First + last: 19 + 22 = 41",
       "4 numbers, each paired to make 41: 4 × 41 = 164",
       "Every number was counted twice, so halve it: 164 ÷ 2 = 82"
@@ -31282,7 +31318,9 @@
      ],
      "math": [
       "A rectangular card is 10 cm long and 9 cm wide. How many centimetres of lace are needed to go once round the edge of the card?",
-      "Going round needs the perimeter: 10 + 9 + 10 + 9 = 38"
+      "Going round needs the perimeter: start with two sides, 9 + 10 = 19",
+      "Add the third side: 19 + 9 = 28",
+      "Add the fourth side: 28 + 10 = 38 all the way round"
      ],
      "widget": {
       "type": "grid",
@@ -32005,7 +32043,8 @@
       "In the picture, a big square (flat) is 1 whole, a rod is one tenth and a small cube is one hundredth. The picture shows 3 flats, 8 rods and 7 small cubes. Write the number they show as a decimal.",
       "8 tenths = 0.8",
       "7 hundredths = 0.07",
-      "Put the wholes, tenths and hundredths together: 3 + 0.8 + 0.07 = 3.87"
+      "Put the place values together: 3 + 0.8 = 3.8",
+      "Put the place values together: 3.8 + 0.07 = 3.87"
      ],
      "widget": {
       "type": "grid",
@@ -32211,7 +32250,8 @@
         "In the picture, a big square (flat) is 1 whole, a rod is one tenth and a small cube is one hundredth. The picture shows 1 flat, 4 rods and 8 small cubes. Write the number they show as a decimal.",
         "4 tenths = 0.4",
         "8 hundredths = 0.08",
-        "Put the wholes, tenths and hundredths together: 1 + 0.4 + 0.08 = 1.48"
+        "Put the place values together: 1 + 0.4 = 1.4",
+        "Put the place values together: 1.4 + 0.08 = 1.48"
        ],
        "widget": {
         "type": "grid",
@@ -32243,7 +32283,8 @@
         "In the picture, a big square (flat) is 1 whole, a rod is one tenth and a small cube is one hundredth. The picture shows 1 flat, 4 rods and 9 small cubes. Write the number they show as a decimal.",
         "4 tenths = 0.4",
         "9 hundredths = 0.09",
-        "Put the wholes, tenths and hundredths together: 1 + 0.4 + 0.09 = 1.49"
+        "Put the place values together: 1 + 0.4 = 1.4",
+        "Put the place values together: 1.4 + 0.09 = 1.49"
        ],
        "role": "strategy",
        "instance": "gen:aedec:1,4,9",
@@ -40053,6 +40094,7 @@
       "Each corner of a regular 5-sided polygon is 180° − 360° ÷ 5 = 108°",
       "Each corner of a regular 9-sided polygon is 180° − 360° ÷ 9 = 140°",
       "Corners already there: 108° + 140° = 248°",
+      "The corners round a point make a full turn: 360°",
       "The gap left: 360° − 248° = 112°"
      ],
      "tip": "The angle of each polygon was taken as 360° ÷ (number of sides), which is its exterior angle. A tile's corner is the interior angle, 180° − 360° ÷ n.",
@@ -40083,6 +40125,7 @@
         "Each corner of a regular 12-sided polygon is 180° − 360° ÷ 12 = 150°",
         "The corners of these tiles together: 3 × 60 = 180",
         "Corners already there: 180° + 150° = 330°",
+        "The corners round a point make a full turn: 360°",
         "The gap left: 360° − 330° = 30°"
        ],
        "role": "worked-example",
@@ -40110,6 +40153,7 @@
         "Each corner of a regular 10-sided polygon is 180° − 360° ÷ 10 = 144°",
         "The corners of these tiles together: 3 × 60 = 180",
         "Corners already there: 180° + 144° = 324°",
+        "The corners round a point make a full turn: 360°",
         "The gap left: 360° − 324° = 36°"
        ],
        "role": "strategy",
@@ -40137,6 +40181,7 @@
         "Each corner of a regular 8-sided polygon is 180° − 360° ÷ 8 = 135°",
         "Each corner of a regular 10-sided polygon is 180° − 360° ÷ 10 = 144°",
         "Corners already there: 135° + 144° = 279°",
+        "The corners round a point make a full turn: 360°",
         "The gap left: 360° − 279° = 81°"
        ],
        "role": "strategy",
@@ -41281,7 +41326,8 @@
       "20 cm ÷ 4 cm: 5 whole cubes fit",
       "7 cm ÷ 4 cm: 1 whole cubes fit",
       "15 cm ÷ 4 cm: 3 whole cubes fit",
-      "5 × 1 × 3 = 15 cubes"
+      "One layer: 5 along × 1 across = 5 cubes",
+      "3 layers of 5: 5 × 3 = 15 cubes"
      ],
      "role": "worked-example",
      "instance": "gen:aipack:4,20,7,15"
@@ -42956,6 +43002,7 @@
       "2/11 × 3/4 = ?",
       "Tops: 2 × 3 = 6",
       "Bottoms: 11 × 4 = 44",
+      "The biggest number that divides both 6 and 44 is 2",
       "Divide the top by 2: 6 ÷ 2 = 3",
       "Divide the bottom by 2: 44 ÷ 2 = 22",
       "In simplest form: 3/22 = 3/22"
@@ -43058,6 +43105,7 @@
         "Mixed number to improper fraction: 7 + 3 = 10 on top",
         "Tops: 10 × 7 = 70",
         "Bottoms: 7 × 8 = 56",
+        "The biggest number that divides both 70 and 56 is 14",
         "Divide the top by 14: 70 ÷ 14 = 5",
         "Divide the bottom by 14: 56 ÷ 14 = 4",
         "In simplest form: 5/4 = 5/4"
@@ -46546,11 +46594,11 @@
      ],
      "math": [
       "The numeral 406 is written in base 8. What is its value in base ten?",
+      "The digits of 406, from the left: 4, 0, 6",
       "Place value 8²: 8 × 8 = 64",
       "The digit 4 in the 64s place is worth 4 × 64 = 256",
-      "The digit 0 in the 8s place is worth 0 × 8 = 0",
       "The digit 6 in the 1s place is worth 6 × 1 = 6",
-      "Add the place values: 256 + 0 + 6 = 262"
+      "Add the place values: 256 + 6 = 262"
      ],
      "tip": "The digits were read as a base-ten number. In base 8 the places are worth 1, 8, 64, …, not 1, 10, 100.",
      "role": "concept",
@@ -46592,13 +46640,16 @@
        ],
        "math": [
         "The numeral 2121 is written in base 3. What is its value in base ten?",
+        "The digits of 2121, from the left: 2, 1, 2, 1",
         "Place value 3²: 3 × 3 = 9",
         "Place value 3³: 9 × 3 = 27",
         "The digit 2 in the 27s place is worth 2 × 27 = 54",
         "The digit 1 in the 9s place is worth 1 × 9 = 9",
         "The digit 2 in the 3s place is worth 2 × 3 = 6",
         "The digit 1 in the 1s place is worth 1 × 1 = 1",
-        "Add the place values: 54 + 9 + 6 + 1 = 70"
+        "Add the place values two at a time: 54 + 9 = 63",
+        "Add the place values two at a time: 63 + 6 = 69",
+        "Add the place values: 69 + 1 = 70"
        ],
        "role": "worked-example",
        "instance": "gen:ajb10:3,70"
@@ -46621,15 +46672,17 @@
        ],
        "math": [
         "The numeral 20121 is written in base 3. What is its value in base ten?",
+        "The digits of 20121, from the left: 2, 0, 1, 2, 1",
         "Place value 3²: 3 × 3 = 9",
         "Place value 3³: 9 × 3 = 27",
         "Place value 3⁴: 27 × 3 = 81",
         "The digit 2 in the 81s place is worth 2 × 81 = 162",
-        "The digit 0 in the 27s place is worth 0 × 27 = 0",
         "The digit 1 in the 9s place is worth 1 × 9 = 9",
         "The digit 2 in the 3s place is worth 2 × 3 = 6",
         "The digit 1 in the 1s place is worth 1 × 1 = 1",
-        "Add the place values: 162 + 0 + 9 + 6 + 1 = 178"
+        "Add the place values two at a time: 162 + 9 = 171",
+        "Add the place values two at a time: 171 + 6 = 177",
+        "Add the place values: 177 + 1 = 178"
        ],
        "role": "strategy",
        "instance": "gen:ajb10:3,178",
@@ -46736,7 +46789,10 @@
      ],
      "math": [
       "Write 5.84 × 10⁵ as an ordinary number.",
-      "10 to the power 5 is 10 × 10 × 10 × 10 × 10 = 100000",
+      "Multiply by 10 once more: 10 × 10 = 100",
+      "Multiply by 10 once more: 100 × 10 = 1000",
+      "Multiply by 10 once more: 1000 × 10 = 10000",
+      "10000 × 10 = 100000, so 10 to the power 5 is 100000",
       "Multiply 5.84 by 100000: move the point 5 places to the right to get 584000"
      ],
      "role": "worked-example",
@@ -47649,7 +47705,11 @@
      ],
      "math": [
       "What is the smallest digit that can go in the box so that 28683□ is divisible by 3?",
-      "The known digits add to 2 + 8 + 6 + 8 + 3 = 27",
+      "The known digits of 28683□: 2, 8, 6, 8, 3",
+      "Add the digits two at a time: 2 + 8 = 10",
+      "Add the digits two at a time: 10 + 6 = 16",
+      "Add the digits two at a time: 16 + 8 = 24",
+      "The known digits add to 24 + 3 = 27",
       "Try 0, 1, 2, … in the box: with 0 the digit sum is 27 + 0 = 27, a multiple of 3. No smaller digit makes one, so the digit is 0"
      ],
      "tip": "A digit that works was chosen, but not the smallest one. Try 0, 1, 2 … in order.",
@@ -47706,7 +47766,10 @@
        ],
        "math": [
         "What is the smallest digit that can go in the box so that 82□16 is divisible by 6?",
-        "The known digits add to 8 + 2 + 1 + 6 = 17",
+        "The known digits of 82□16: 8, 2, 1, 6",
+        "Add the digits two at a time: 8 + 2 = 10",
+        "Add the digits two at a time: 10 + 1 = 11",
+        "The known digits add to 11 + 6 = 17",
         "Try 0, 1, 2, … in the box: with 1 the digit sum is 17 + 1 = 18, a multiple of 3, and the number is even (it ends in an even digit). No smaller digit does both, so the digit is 1"
        ],
        "role": "worked-example",
@@ -47730,7 +47793,11 @@
        ],
        "math": [
         "What is the smallest digit that can go in the box so that 12140□ is divisible by 6?",
-        "The known digits add to 1 + 2 + 1 + 4 + 0 = 8",
+        "The known digits of 12140□: 1, 2, 1, 4, 0",
+        "Add the digits two at a time: 1 + 2 = 3",
+        "Add the digits two at a time: 3 + 1 = 4",
+        "Add the digits two at a time: 4 + 4 = 8",
+        "The known digits add to 8 + 0 = 8",
         "Try 0, 1, 2, … in the box: with 4 the digit sum is 8 + 4 = 12, a multiple of 3, and the number is even (it ends in an even digit). No smaller digit does both, so the digit is 4"
        ],
        "role": "strategy",
@@ -47982,6 +48049,7 @@
      ],
      "math": [
       "In this addition, the letters P and Q stand for two different digits: 3P + Q2 = 116. What digit is P?",
+      "116 is 11 tens and 6 ones",
       "Ones column: P + 2 = 6, so P = 6 − 2 = 4"
      ],
      "tip": "The ones digit of the answer (6) was copied. P plus 2 must end in 6.",
@@ -48021,10 +48089,12 @@
        ],
        "math": [
         "In this addition, the letters P and Q stand for two different digits: 7P + Q6 = 140. What digit is Q?",
+        "140 is 14 tens and 0 ones",
         "P + something ends in 0, which is too small, so the ones made 10",
         "Ones column: P + 6 = 10, so P = 10 − 6 = 4",
         "4 + 6 = 10: carry 1 ten",
-        "Tens: 7 + Q + 1 = 14, so Q = 6"
+        "Tens: 7 + Q + 1 carried = 14; take away the 7 first: 14 − 7 = 7",
+        "Tens: 7 − 1 = 6, so Q = 6"
        ],
        "role": "worked-example",
        "instance": "gen:akcrypt:74,66,1"
@@ -48047,6 +48117,7 @@
        ],
        "math": [
         "In this addition, the letters P and Q stand for two different digits: 7P + Q0 = 104. What digit is P?",
+        "104 is 10 tens and 4 ones",
         "Ones column: P + 0 = 4, so P = 4 − 0 = 4"
        ],
        "role": "strategy",
@@ -53964,6 +54035,7 @@
      ],
      "math": [
       "Without dividing it out, decide what kind of decimal expansion 40/100 has.",
+      "The highest common factor of the top and the bottom: 40, 100 → 20",
       "Divide the top by their HCF: 40 ÷ 20 = 2",
       "Divide the bottom by their HCF: 100 ÷ 20 = 5",
       "Simplify first: 40/100 → 2/5",
@@ -55432,6 +55504,7 @@
      "math": [
       "Today is Thursday. Which day of the week will it be 152 days from today?",
       "152 = 7 × 21 + 5: the whole weeks change nothing",
+      "Number the days from Sunday (0) to Saturday (6): Thursday is day 4",
       "Count 5 days on from Thursday: day 9",
       "9 is past the end of the week: 9 − 7 = 2, which is Tuesday"
      ]
@@ -56673,7 +56746,8 @@
      ],
      "math": [
       "The bar chart shows how the 52 children of Class 9C come to school. In a 100% stacked bar chart of this data, what percentage of the bar is the part for children who cycle? Give the number without the % sign.",
-      "Whole class: 3 + 36 + 13 = 52",
+      "Add the groups, two at a time: 3 + 36 = 39",
+      "Add the last group: 39 + 13 = 52, the whole class",
       "13 out of the whole, as a number out of 100: 13 × 100 = 1300",
       "1300 ÷ 52 = 25%"
      ]
@@ -57089,6 +57163,7 @@
       "Find the mean of the grouped frequency distribution in the table.",
       "Ends of the first class: 0 + 10 = 10",
       "Class mark = 10 ÷ 2 = 5",
+      "Class width: 10 − 0 = 10",
       "Next class mark: 5 + 10 = 15",
       "Next class mark: 15 + 10 = 25",
       "Next class mark: 25 + 10 = 35",
@@ -57098,8 +57173,14 @@
       "f × x: 2 × 25 = 50",
       "f × x: 11 × 35 = 385",
       "f × x: 4 × 45 = 180",
-      "Σfx = 65 + 300 + 50 + 385 + 180 = 980",
-      "Σf = 13 + 20 + 2 + 11 + 4 = 50",
+      "Add the f × x column: 65 + 300 = 365",
+      "Add the f × x column: 365 + 50 = 415",
+      "Add the f × x column: 415 + 385 = 800",
+      "Add the last f × x: 800 + 180 = 980, so Σfx = 980",
+      "Add the frequencies: 13 + 20 = 33",
+      "Add the frequencies: 33 + 2 = 35",
+      "Add the frequencies: 35 + 11 = 46",
+      "Add the last frequency: 46 + 4 = 50, so Σf = 50",
       "Mean = 980 ÷ 50 = 19.6"
      ],
      "tip": "The class marks were averaged without their frequencies; each class mark counts as many times as its frequency.",
@@ -57223,6 +57304,7 @@
         "Find the mean of the grouped frequency distribution in the table.",
         "Ends of the first class: 0 + 5 = 5",
         "Class mark = 5 ÷ 2 = 2.5",
+        "Class width: 5 − 0 = 5",
         "Next class mark: 2.5 + 5 = 7.5",
         "Next class mark: 7.5 + 5 = 12.5",
         "Next class mark: 12.5 + 5 = 17.5",
@@ -57232,8 +57314,14 @@
         "f × x: 5 × 12.5 = 62.5",
         "f × x: 16 × 17.5 = 280",
         "f × x: 15 × 22.5 = 337.5",
-        "Σfx = 15 + 60 + 62.5 + 280 + 337.5 = 755",
-        "Σf = 6 + 8 + 5 + 16 + 15 = 50",
+        "Add the f × x column: 15 + 60 = 75",
+        "Add the f × x column: 75 + 62.5 = 137.5",
+        "Add the f × x column: 137.5 + 280 = 417.5",
+        "Add the last f × x: 417.5 + 337.5 = 755, so Σfx = 755",
+        "Add the frequencies: 6 + 8 = 14",
+        "Add the frequencies: 14 + 5 = 19",
+        "Add the frequencies: 19 + 16 = 35",
+        "Add the last frequency: 35 + 15 = 50, so Σf = 50",
         "Mean = 755 ÷ 50 = 15.1"
        ],
        "role": "worked-example",
@@ -57259,6 +57347,7 @@
         "Find the mean of the grouped frequency distribution in the table.",
         "Ends of the first class: 20 + 40 = 60",
         "Class mark = 60 ÷ 2 = 30",
+        "Class width: 40 − 20 = 20",
         "Next class mark: 30 + 20 = 50",
         "Next class mark: 50 + 20 = 70",
         "Next class mark: 70 + 20 = 90",
@@ -57268,8 +57357,14 @@
         "f × x: 19 × 70 = 1330",
         "f × x: 19 × 90 = 1710",
         "f × x: 8 × 110 = 880",
-        "Σfx = 420 + 350 + 1330 + 1710 + 880 = 4690",
-        "Σf = 14 + 7 + 19 + 19 + 8 = 67",
+        "Add the f × x column: 420 + 350 = 770",
+        "Add the f × x column: 770 + 1330 = 2100",
+        "Add the f × x column: 2100 + 1710 = 3810",
+        "Add the last f × x: 3810 + 880 = 4690, so Σfx = 4690",
+        "Add the frequencies: 14 + 7 = 21",
+        "Add the frequencies: 21 + 19 = 40",
+        "Add the frequencies: 40 + 19 = 59",
+        "Add the last frequency: 59 + 8 = 67, so Σf = 67",
         "Mean = 4690 ÷ 67 = 70"
        ],
        "role": "strategy",
@@ -57295,6 +57390,7 @@
         "Find the mean of the grouped frequency distribution in the table.",
         "Ends of the first class: 0 + 10 = 10",
         "Class mark = 10 ÷ 2 = 5",
+        "Class width: 10 − 0 = 10",
         "Next class mark: 5 + 10 = 15",
         "Next class mark: 15 + 10 = 25",
         "Next class mark: 25 + 10 = 35",
@@ -57304,8 +57400,14 @@
         "f × x: 6 × 25 = 150",
         "f × x: 15 × 35 = 525",
         "f × x: 3 × 45 = 135",
-        "Σfx = 75 + 135 + 150 + 525 + 135 = 1020",
-        "Σf = 15 + 9 + 6 + 15 + 3 = 48",
+        "Add the f × x column: 75 + 135 = 210",
+        "Add the f × x column: 210 + 150 = 360",
+        "Add the f × x column: 360 + 525 = 885",
+        "Add the last f × x: 885 + 135 = 1020, so Σfx = 1020",
+        "Add the frequencies: 15 + 9 = 24",
+        "Add the frequencies: 24 + 6 = 30",
+        "Add the frequencies: 30 + 15 = 45",
+        "Add the last frequency: 45 + 3 = 48, so Σf = 48",
         "Mean = 1020 ÷ 48 = 21.25"
        ],
        "role": "strategy",
@@ -57765,6 +57867,7 @@
      "math": [
       "Using the table of natural sines in the picture (with its mean differences), find sin 46°32′.",
       "In the 46° row, under 30′: 0.7254",
+      "The mean differences are in the fourth decimal place: ten-thousandths, 1 part in 10 000",
       "The extra minutes: 32 − 30 = 2",
       "The mean difference as a decimal: 4 ÷ 10 000 = 0.0004",
       "Correct the value read: 0.7254 + 0.0004 = 0.7258",
@@ -59513,8 +59616,11 @@
      "math": [
       "Find ⁹C₆, the number of ways of choosing 6 of 9 distinct objects.",
       "⁹C₆ = ⁹C₃ (choosing 6 to take is choosing 3 to leave)",
+      "Count down 3 numbers from 9: 9, 8, 7",
       "In order, the next place has 8 choices: 9 × 8 = 72",
       "In order, the next place has 7 choices: 72 × 7 = 504",
+      "3! is the product of 3, 2, 1",
+      "Work out the factorial one step at a time: 3 × 2 = 6",
       "Each choice was counted 6 times (its arrangements): 504 ÷ 6 = 84"
      ],
      "role": "worked-example",
@@ -60657,6 +60763,7 @@
       "Find the coefficient of x² in the expansion of log(1 + x) in ascending powers of x (log is the natural logarithm, |x| < 1).",
       "log(1 + y): the term in y^2 is (−1)^(2+1) yʳ/2",
       "Raise the number in front of x one more power: (1) × (1) = 1",
+      "With the sign: 2 × (−1) = −2",
       "Divide by −2 (with the sign): −1/2"
      ]
     },
@@ -60723,6 +60830,8 @@
         "Multiply the factors on top: (−2) × (−3) = 6",
         "The next factor on top: −2 − 2 = −4",
         "Multiply the factors on top: (6) × (−4) = −24",
+        "3! is the product of 3, 2, 1",
+        "Work out the factorial one step at a time: 3 × 2 = 6",
         "Divide by 6: −4",
         "The number in front of x, multiplied by itself: (−1) × (−1) = 1",
         "The number in front of x, multiplied by itself: (1) × (−1) = −1",
@@ -61037,7 +61146,8 @@
       "Σ −6 over 19 terms = −114",
       "Its coefficient times the standard sum: 3 × 2470 = 7410",
       "Its coefficient times the standard sum: −4 × 190 = −760",
-      "Add the parts: 7410 + −760 + −114 = 6536"
+      "Add the parts two at a time: 7410 + −760 = 6650",
+      "Add the parts: 6650 + −114 = 6536"
      ]
     }
    ],
@@ -65746,6 +65856,7 @@
       "Use the linear approximation of f(x) = √x at x = 16 to estimate √14. Give the value of the approximation as a fraction or a decimal.",
       "Start from a nearby value you know: f(16) = 4",
       "The slope there: f′(16) = 1/8",
+      "The small step: Δx = 14 − 16 = −2",
       "The change along the tangent: f′(x₀) × Δx = 1/8 × (−2) = −1/4",
       "f(x₀ + Δx) ≈ f(x₀) + f′(x₀)Δx = 4 + (−1/4) = 15/4"
      ],
@@ -65801,6 +65912,7 @@
         "Use the linear approximation of f(x) = √x at x = 9 to estimate √8. Give the value of the approximation as a fraction or a decimal.",
         "Start from a nearby value you know: f(9) = 3",
         "The slope there: f′(9) = 1/6",
+        "The small step: Δx = 8 − 9 = −1",
         "The change along the tangent: f′(x₀) × Δx = 1/6 × (−1) = −1/6",
         "f(x₀ + Δx) ≈ f(x₀) + f′(x₀)Δx = 3 + (−1/6) = 17/6"
        ],
@@ -65827,6 +65939,7 @@
         "Use the linear approximation of f(x) = √x at x = 9 to estimate √7. Give the value of the approximation as a fraction or a decimal.",
         "Start from a nearby value you know: f(9) = 3",
         "The slope there: f′(9) = 1/6",
+        "The small step: Δx = 7 − 9 = −2",
         "The change along the tangent: f′(x₀) × Δx = 1/6 × (−2) = −1/3",
         "f(x₀ + Δx) ≈ f(x₀) + f′(x₀)Δx = 3 + (−1/3) = 8/3"
        ],
@@ -69111,7 +69224,8 @@
       "(−3)² = 9",
       "(−3)² = 9",
       "(−3)² = 9",
-      "Sum of their squares: 9 + 9 + 9 = 27",
+      "Add the squares one at a time: 9 + 9 = 18",
+      "Add the last square: 18 + 9 = 27, the sum of the squares",
       "Distance = √27 = 3√3"
      ],
      "tip": "The differences were added; in space the straight distance is √(Δx² + Δy² + Δz²).",
@@ -69204,7 +69318,8 @@
         "2² = 4",
         "(−2)² = 4",
         "(−7)² = 49",
-        "Sum of their squares: 4 + 4 + 49 = 57",
+        "Add the squares one at a time: 4 + 4 = 8",
+        "Add the last square: 8 + 49 = 57, the sum of the squares",
         "Distance = √57 = √57"
        ],
        "role": "worked-example",
@@ -69234,7 +69349,8 @@
         "6² = 36",
         "7² = 49",
         "3² = 9",
-        "Sum of their squares: 36 + 49 + 9 = 94",
+        "Add the squares one at a time: 36 + 49 = 85",
+        "Add the last square: 85 + 9 = 94, the sum of the squares",
         "Distance = √94 = √94"
        ],
        "widget": {
@@ -69410,7 +69526,8 @@
       "Matching components multiplied: 0 × 1 = 0",
       "Matching components multiplied: −2 × 3 = −6",
       "Matching components multiplied: 1 × 2 = 2",
-      "Dot product of the direction vectors: u·v = 0 + −6 + 2 = −4",
+      "Add the products one at a time: 0 + −6 = −6",
+      "Add the last product: −6 + 2 = −4, so u·v = −4",
       "|u||v| = √5 · √14",
       "cos θ = |u·v|/(|u||v|) = 2√70/35"
      ]
@@ -69875,7 +69992,8 @@
       "Matching components multiplied: 2 × 1 = 2",
       "Matching components multiplied: −1 × 0 = 0",
       "Matching components multiplied: 1 × −1 = −1",
-      "The dot product: 2 + 0 + −1 = 1, its size is 1",
+      "Add the products one at a time: 2 + 0 = 2",
+      "The dot product: 2 + −1 = 1, its size is 1",
       "Divide by √6 × √2: √3/6"
      ]
     }
@@ -70083,6 +70201,7 @@
      ],
      "math": [
       "Simplify i⁸⁷.",
+      "i⁴ = 1, so the powers of i repeat every 4 steps",
       "87 = 4 × 21 + 3: the remainder is 3",
       "The powers repeat every 4, so i³ = −i"
      ]
@@ -70991,8 +71110,19 @@
      ],
      "math": [
       "A factory has 3 machines. Machine A makes 30%, Machine B makes 20% and Machine C makes 50% of the bolts. 8% of A's, 8% of B's and 2% of C's bolts are defective. A bolt is picked at random and is found to be defective. Find the probability that it was made by machine C.",
-      "P(machine and defective) = 50% × 2% = 0.5 × 0.02 = 0.01",
-      "Total probability of a defective bolt = 0.024 + 0.016 + 0.01 = 0.05",
+      "Source A's share as a decimal: 30% = 30 ÷ 100 = 0.3",
+      "Source A's faulty rate as a decimal: 8% = 8 ÷ 100 = 0.08",
+      "P(this source and faulty) = share × rate = 0.3 × 0.08 = 0.024",
+      "Source B's share as a decimal: 20% = 20 ÷ 100 = 0.2",
+      "Source B's faulty rate as a decimal: 8% = 8 ÷ 100 = 0.08",
+      "P(this source and faulty) = share × rate = 0.2 × 0.08 = 0.016",
+      "Source C's share as a decimal: 50% = 50 ÷ 100 = 0.5",
+      "Source C's faulty rate as a decimal: 2% = 2 ÷ 100 = 0.02",
+      "P(this source and faulty) = share × rate = 0.5 × 0.02 = 0.01",
+      "Add the joint chances, two at a time: 0.024 + 0.016 = 0.04",
+      "Total probability of a faulty item = 0.04 + 0.01 = 0.05",
+      "Times 1000 to make the top a whole number: 0.01 × 1000 = 10",
+      "Times 1000 to make the bottom a whole number: 0.05 × 1000 = 50",
       "Bayes: divide the machine's share of defectives by the total; times 1000 top and bottom, that is 10 ÷ 50"
      ],
      "tip": "The defect rates were compared without the machines' shares; a machine that makes more bolts also makes more of the defective ones. Multiply each rate by the share first.",
@@ -71033,8 +71163,19 @@
        ],
        "math": [
         "A factory has 3 machines. Machine A makes 20%, Machine B makes 10% and Machine C makes 70% of the bolts. 7% of A's, 2% of B's and 1% of C's bolts are defective. A bolt is picked at random and is found to be defective. Find the probability that it was made by machine B.",
-        "P(machine and defective) = 10% × 2% = 0.1 × 0.02 = 0.002",
-        "Total probability of a defective bolt = 0.014 + 0.002 + 0.007 = 0.023",
+        "Source A's share as a decimal: 20% = 20 ÷ 100 = 0.2",
+        "Source A's faulty rate as a decimal: 7% = 7 ÷ 100 = 0.07",
+        "P(this source and faulty) = share × rate = 0.2 × 0.07 = 0.014",
+        "Source B's share as a decimal: 10% = 10 ÷ 100 = 0.1",
+        "Source B's faulty rate as a decimal: 2% = 2 ÷ 100 = 0.02",
+        "P(this source and faulty) = share × rate = 0.1 × 0.02 = 0.002",
+        "Source C's share as a decimal: 70% = 70 ÷ 100 = 0.7",
+        "Source C's faulty rate as a decimal: 1% = 1 ÷ 100 = 0.01",
+        "P(this source and faulty) = share × rate = 0.7 × 0.01 = 0.007",
+        "Add the joint chances, two at a time: 0.014 + 0.002 = 0.016",
+        "Total probability of a faulty item = 0.016 + 0.007 = 0.023",
+        "Times 1000 to make the top a whole number: 0.002 × 1000 = 2",
+        "Times 1000 to make the bottom a whole number: 0.023 × 1000 = 23",
         "Bayes: divide the machine's share of defectives by the total; times 1000 top and bottom, that is 2 ÷ 23"
        ],
        "role": "worked-example",
@@ -71058,8 +71199,19 @@
        ],
        "math": [
         "A factory has 3 machines. Machine A makes 40%, Machine B makes 50% and Machine C makes 10% of the bolts. 5% of A's, 6% of B's and 4% of C's bolts are defective. A bolt is picked at random and is found to be defective. Find the probability that it was made by machine B.",
-        "P(machine and defective) = 50% × 6% = 0.5 × 0.06 = 0.03",
-        "Total probability of a defective bolt = 0.02 + 0.03 + 0.004 = 0.054",
+        "Source A's share as a decimal: 40% = 40 ÷ 100 = 0.4",
+        "Source A's faulty rate as a decimal: 5% = 5 ÷ 100 = 0.05",
+        "P(this source and faulty) = share × rate = 0.4 × 0.05 = 0.02",
+        "Source B's share as a decimal: 50% = 50 ÷ 100 = 0.5",
+        "Source B's faulty rate as a decimal: 6% = 6 ÷ 100 = 0.06",
+        "P(this source and faulty) = share × rate = 0.5 × 0.06 = 0.03",
+        "Source C's share as a decimal: 10% = 10 ÷ 100 = 0.1",
+        "Source C's faulty rate as a decimal: 4% = 4 ÷ 100 = 0.04",
+        "P(this source and faulty) = share × rate = 0.1 × 0.04 = 0.004",
+        "Add the joint chances, two at a time: 0.02 + 0.03 = 0.05",
+        "Total probability of a faulty item = 0.05 + 0.004 = 0.054",
+        "Times 1000 to make the top a whole number: 0.03 × 1000 = 30",
+        "Times 1000 to make the bottom a whole number: 0.054 × 1000 = 54",
         "Bayes: divide the machine's share of defectives by the total; times 1000 top and bottom, that is 30 ÷ 54"
        ],
        "role": "strategy",
@@ -71775,7 +71927,9 @@
       "2 × 4/9 = 8/9",
       "3 × 1/9 = 1/3",
       "4 × 1/9 = 4/9",
-      "E(X) = Σ x P(x) = 2",
+      "Running total: 1/3 + 8/9 = 11/9",
+      "Running total: 11/9 + 1/3 = 14/9",
+      "Add the last product: 14/9 + 4/9 = 2/1, so E(X) = Σ x P(x) = 2/1",
       "1 × 1 = 1",
       "1 × 1/3 = 1/3",
       "2 × 2 = 4",
@@ -71784,7 +71938,9 @@
       "9 × 1/9 = 1",
       "4 × 4 = 16",
       "16 × 1/9 = 16/9",
-      "E(X²) = Σ x² P(x) = 44/9",
+      "Running total: 1/3 + 16/9 = 19/9",
+      "Running total: 19/9 + 1 = 28/9",
+      "Add the last product: 28/9 + 16/9 = 44/9, so E(X²) = Σ x² P(x) = 44/9",
       "[E(X)]² = (2)² = 4",
       "Var(X) = E(X²) − [E(X)]² = 44/9 − 4 = 8/9"
      ]
@@ -72425,6 +72581,28 @@
      ],
      "math": [
       "Find the variance of the distribution in the table (x is the value, f its frequency).",
+      "Add the frequencies: 5 + 5 = 10",
+      "Add the frequencies: 10 + 1 = 11",
+      "Add the frequencies: 11 + 4 = 15",
+      "Add the last frequency: 15 + 2 = 17, so N = 17",
+      "f × x for the value 6: 5 × 6 = 30",
+      "f × x for the value 11: 5 × 11 = 55",
+      "f × x for the value 16: 1 × 16 = 16",
+      "f × x for the value 21: 4 × 21 = 84",
+      "f × x for the value 26: 2 × 26 = 52",
+      "Add the fx column: 30 + 55 = 85",
+      "Add the fx column: 85 + 16 = 101",
+      "Add the fx column: 101 + 84 = 185",
+      "Add the last fx: 185 + 52 = 237, so Σfx = 237",
+      "f × x² for the value 6: 30 × 6 = 180",
+      "f × x² for the value 11: 55 × 11 = 605",
+      "f × x² for the value 16: 16 × 16 = 256",
+      "f × x² for the value 21: 84 × 21 = 1764",
+      "f × x² for the value 26: 52 × 26 = 1352",
+      "Add the fx² column: 180 + 605 = 785",
+      "Add the fx² column: 785 + 256 = 1041",
+      "Add the fx² column: 1041 + 1764 = 2805",
+      "Add the last fx²: 2805 + 1352 = 4157, so Σfx² = 4157",
       "x̄ = Σfx/N = 237/17 = 237/17",
       "Σfx²/N = 4157/17 = 4157/17",
       "x̄² = (237/17)² = 56169/289",
@@ -72502,6 +72680,28 @@
        ],
        "math": [
         "Find the variance of the distribution in the table (x is the value, f its frequency).",
+        "Add the frequencies: 1 + 5 = 6",
+        "Add the frequencies: 6 + 2 = 8",
+        "Add the frequencies: 8 + 1 = 9",
+        "Add the last frequency: 9 + 5 = 14, so N = 14",
+        "f × x for the value 1: 1 × 1 = 1",
+        "f × x for the value 6: 5 × 6 = 30",
+        "f × x for the value 11: 2 × 11 = 22",
+        "f × x for the value 16: 1 × 16 = 16",
+        "f × x for the value 21: 5 × 21 = 105",
+        "Add the fx column: 1 + 30 = 31",
+        "Add the fx column: 31 + 22 = 53",
+        "Add the fx column: 53 + 16 = 69",
+        "Add the last fx: 69 + 105 = 174, so Σfx = 174",
+        "f × x² for the value 1: 1 × 1 = 1",
+        "f × x² for the value 6: 30 × 6 = 180",
+        "f × x² for the value 11: 22 × 11 = 242",
+        "f × x² for the value 16: 16 × 16 = 256",
+        "f × x² for the value 21: 105 × 21 = 2205",
+        "Add the fx² column: 1 + 180 = 181",
+        "Add the fx² column: 181 + 242 = 423",
+        "Add the fx² column: 423 + 256 = 679",
+        "Add the last fx²: 679 + 2205 = 2884, so Σfx² = 2884",
         "x̄ = Σfx/N = 174/14 = 87/7",
         "Σfx²/N = 2884/14 = 206",
         "x̄² = (87/7)² = 7569/49",
@@ -72528,6 +72728,28 @@
        ],
        "math": [
         "Find the variance of the distribution in the table (x is the value, f its frequency).",
+        "Add the frequencies: 1 + 4 = 5",
+        "Add the frequencies: 5 + 4 = 9",
+        "Add the frequencies: 9 + 4 = 13",
+        "Add the last frequency: 13 + 5 = 18, so N = 18",
+        "f × x for the value 10: 1 × 10 = 10",
+        "f × x for the value 13: 4 × 13 = 52",
+        "f × x for the value 16: 4 × 16 = 64",
+        "f × x for the value 19: 4 × 19 = 76",
+        "f × x for the value 22: 5 × 22 = 110",
+        "Add the fx column: 10 + 52 = 62",
+        "Add the fx column: 62 + 64 = 126",
+        "Add the fx column: 126 + 76 = 202",
+        "Add the last fx: 202 + 110 = 312, so Σfx = 312",
+        "f × x² for the value 10: 10 × 10 = 100",
+        "f × x² for the value 13: 52 × 13 = 676",
+        "f × x² for the value 16: 64 × 16 = 1024",
+        "f × x² for the value 19: 76 × 19 = 1444",
+        "f × x² for the value 22: 110 × 22 = 2420",
+        "Add the fx² column: 100 + 676 = 776",
+        "Add the fx² column: 776 + 1024 = 1800",
+        "Add the fx² column: 1800 + 1444 = 3244",
+        "Add the last fx²: 3244 + 2420 = 5664, so Σfx² = 5664",
         "x̄ = Σfx/N = 312/18 = 52/3",
         "Σfx²/N = 5664/18 = 944/3",
         "x̄² = (52/3)² = 2704/9",
@@ -72877,7 +73099,8 @@
       "9² = 81",
       "3² = 9",
       "5² = 25",
-      "x² + y² + z² = 81 + 9 + 25 = 115",
+      "Add the first two squares: 81 + 9 = 90",
+      "Add the last square: 90 + 25 = 115, so x² + y² + z² = 115",
       "|AB| = √115 = √115"
      ]
     },
@@ -74728,6 +74951,7 @@
       "Money is in the account for 24 + 23 + … + 1 = 24 × 25 ÷ 2 = 300 month-deposits",
       "The monthly amount times the month-deposits: ₹700 × 300 = ₹210000",
       "Times the rate: 210000 × 5 = 1050000",
+      "100 for the per cent and 12 for the months: 12 × 100 = 1200",
       "Interest: divide by 100 for the per cent and by 12 for months, 1050000 ÷ 1200 = ₹875"
      ],
      "widget": {
@@ -74787,6 +75011,7 @@
         "Money is in the account for 12 + 11 + … + 1 = 12 × 13 ÷ 2 = 78 month-deposits",
         "The monthly amount times the month-deposits: ₹2000 × 78 = ₹156000",
         "Times the rate: 156000 × 6 = 936000",
+        "100 for the per cent and 12 for the months: 12 × 100 = 1200",
         "Interest: divide by 100 for the per cent and by 12 for months, 936000 ÷ 1200 = ₹780",
         "Money deposited: ₹2000 × 12 months = ₹24000",
         "Maturity value = ₹24000 deposited + ₹780 interest = ₹24780"
@@ -74845,6 +75070,7 @@
         "Money is in the account for 6 + 5 + … + 1 = 6 × 7 ÷ 2 = 21 month-deposits",
         "The monthly amount times the month-deposits: ₹200 × 21 = ₹4200",
         "Times the rate: 4200 × 5 = 21000",
+        "100 for the per cent and 12 for the months: 12 × 100 = 1200",
         "Interest: divide by 100 for the per cent and by 12 for months, 21000 ÷ 1200 = ₹17.50"
        ],
        "role": "strategy",

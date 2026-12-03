@@ -9,6 +9,7 @@
  * bitmask truth tables, sieves, numerical evaluation with Math.sin / Math.asin, geometric constructions, or
  * coordinate checks (perpendicularity, Lagrange's identity, collinearity).
  */
+import { runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { b1Object, laObject, m2Object } from "../typed-contract.ts";
 import { fmt, gcd, near, neg, simpson, sup } from "../family-kit";
@@ -1005,7 +1006,7 @@ export const B20: Def[] = [
       const xp = xs.map((x, i) => st(`xp${i + 1}`, "multiply", RV, [x, P[i]], x * P[i]));
       const x2 = xs.map((x, i) => st(`x2-${i + 1}`, "multiply", RV, [x, x], x * x));
       const x2p = xs.map((x, i) => st(`x2p${i + 1}`, "multiply", RV, [x * x, P[i]], x * x * P[i]));
-      return { steps: [...xp, st("mean", "add", RV, xp.map((s) => s.value as number), mu), ...x2.flatMap((s, i) => [s, x2p[i]]), st("ex2", "add", RV, x2p.map((s) => s.value as number), ex2), st("mean-squared", "multiply", RV, [mu, mu], mu * mu), st("var", "subtract", RV, [ex2, mu * mu], ex2 - mu * mu)], answer: ex2 - mu * mu };
+      return { steps: [...xp, ...runningSteps("mean", "add", RV, xp.map((s) => s.value as number), { part: "mean-sum" }), ...x2.flatMap((s, i) => [s, x2p[i]]), ...runningSteps("ex2", "add", RV, x2p.map((s) => s.value as number), { part: "ex2-sum" }), st("mean-squared", "multiply", RV, [mu, mu], mu * mu), st("var", "subtract", RV, [ex2, mu * mu], ex2 - mu * mu)], answer: ex2 - mu * mu };
     },
     // independent: weighted squared deviations from the mean of the listed outcomes
     validate: (p, v) => {
@@ -1029,12 +1030,14 @@ export const B20: Def[] = [
     },
     variants: (p) => [[p[0] - 1, ...p.slice(1)]].filter((q) => inBox(q, D_RV)),
     stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? null)({
+        "mean-sum#": ["E(X) is the sum of the products x P(x): add them two at a time."],
+        "ex2-sum#": ["E(X²) is the sum of the products x² P(x): add them two at a time."],
         "mean": ["Variance measures spread about the mean, so the mean is needed first."],
         "ex2": ["The shortcut formula for variance uses the mean of the squares, E(X²)."],
         "var": ["Var(X) = E(X²) − [E(X)]². This comes from expanding the average of (X − mean)²."],
       }),
-    explain: (s) => (/^xp\d/.test(s.id) ? `${F(Number(s.inputs[0]))} × ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}` : /^x2-\d/.test(s.id) ? `${F(Number(s.inputs[0]))} × ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}` : /^x2p\d/.test(s.id) ? `${F(Number(s.inputs[0]))} × ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}` : s.id === "mean" ? `E(X) = Σ x P(x) = ${F(Number(s.value))}` : s.id === "ex2" ? `E(X²) = Σ x² P(x) = ${F(Number(s.value))}` : s.id === "mean-squared" ? `[E(X)]² = (${F(Number(s.inputs[0]))})² = ${F(Number(s.value))}` : `Var(X) = E(X²) − [E(X)]² = ${F(Number(s.inputs[0]))} − ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}`),
+    explain: (s) => (/^xp\d/.test(s.id) ? `${F(Number(s.inputs[0]))} × ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}` : /^x2-\d/.test(s.id) ? `${F(Number(s.inputs[0]))} × ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}` : /^x2p\d/.test(s.id) ? `${F(Number(s.inputs[0]))} × ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}` : /-sum\d+$/.test(s.id) ? `Running total: ${F(Number(s.inputs[0]))} + ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}` : s.id === "mean" ? `Add the last product: ${F(Number(s.inputs[0]))} + ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}, so E(X) = Σ x P(x) = ${F(Number(s.value))}` : s.id === "ex2" ? `Add the last product: ${F(Number(s.inputs[0]))} + ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}, so E(X²) = Σ x² P(x) = ${F(Number(s.value))}` : s.id === "mean-squared" ? `[E(X)]² = (${F(Number(s.inputs[0]))})² = ${F(Number(s.value))}` : `Var(X) = E(X²) − [E(X)]² = ${F(Number(s.inputs[0]))} − ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}`),
     domain: D_RV,
     keep: K_RV,
     cap: 400,
@@ -1344,8 +1347,17 @@ export const B20: Def[] = [
       const S = xs.reduce((a, x, i) => a + f[i] * x, 0);
       const Q = xs.reduce((a, x, i) => a + f[i] * x * x, 0);
       const v = (N * Q - S * S) / (N * N);
-      // step-model@1: x̄², worked out, is what is taken away from Σfx²/N
-      return { steps: [st("mean", "divide", MEAN, [S, N], S / N), st("ex2", "divide", DISP, [Q, N], Q / N), st("mean-squared", "multiply", DISP, [S / N, S / N], (S / N) ** 2), st("var", "subtract", DISP, [Q / N, (S / N) ** 2], v)], answer: v };
+      // step-model@1: x̄², worked out, is what is taken away from Σfx²/N. derived@1: the table's columns first: N, each fx
+      // and Σfx, each fx² (fx × x) and Σfx², every sum two numbers at a time
+      const fx = xs.map((x, i) => f[i] * x);
+      const cols = [
+        ...runningSteps("n", "add", MEAN, f, { part: "n-sum" }),
+        ...xs.map((x, i) => st(`fx${i + 1}`, "multiply", MEAN, [f[i], x], fx[i])),
+        ...runningSteps("sum-fx", "add", MEAN, fx, { part: "sum-fx-" }),
+        ...xs.map((x, i) => st(`fxx${i + 1}`, "multiply", DISP, [fx[i], x], fx[i] * x)),
+        ...runningSteps("sum-fxx", "add", DISP, fx.map((v, i) => v * xs[i]), { part: "sum-fxx-" }),
+      ];
+      return { steps: [...cols, st("mean", "divide", MEAN, [S, N], S / N), st("ex2", "divide", DISP, [Q, N], Q / N), st("mean-squared", "multiply", DISP, [S / N, S / N], (S / N) ** 2), st("var", "subtract", DISP, [Q / N, (S / N) ** 2], v)], answer: v };
     },
     // independent: the pairwise formula σ² = ΣΣ fᵢfⱼ(xᵢ − xⱼ)² / (2N²)
     validate: (p, v) => {
@@ -1370,12 +1382,20 @@ export const B20: Def[] = [
     },
     variants: (p) => [[p[0] + 1, ...p.slice(1)]].filter((q) => inBox(q, D_VAR)),
     stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "")] ?? null)({
+        "n": ["N, the number of values, is the sum of the frequencies."],
+        "n-sum": ["N, the number of values, is the sum of the frequencies: add them two at a time."],
+        "fx": ["A value that appears f times adds f × x to the total, so multiply each value by its frequency."],
+        "sum-fx": ["Σfx, the total of all the values, is the sum of the fx column."],
+        "sum-fx-": ["Σfx, the total of all the values, is the sum of the fx column: add it two at a time."],
+        "fxx": ["Each value's square counts f times: fx × x is f × x²."],
+        "sum-fxx": ["Σfx², the total of the squares, is the sum of the fx² column."],
+        "sum-fxx-": ["Σfx², the total of the squares, is the sum of the fx² column: add it two at a time."],
         "mean": ["Variance measures spread about the mean, so find the mean first, using the frequencies as weights."],
         "ex2": ["The shortcut formula needs the mean of the squares, again weighting each value by its frequency."],
         "var": ["Variance is the mean of the squares minus the square of the mean, which is the same as averaging the squared distances from the mean."],
       }),
-    explain: (s) => (s.id === "mean" ? `x̄ = Σfx/N = ${s.inputs[0]}/${s.inputs[1]} = ${F(Number(s.value))}` : s.id === "ex2" ? `Σfx²/N = ${s.inputs[0]}/${s.inputs[1]} = ${F(Number(s.value))}` : s.id === "mean-squared" ? `x̄² = (${F(Number(s.inputs[0]))})² = ${F(Number(s.value))}` : `σ² = Σfx²/N − x̄² = ${F(Number(s.inputs[0]))} − ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}`),
+    explain: (s) => (/^n-sum\d+$/.test(s.id) ? `Add the frequencies: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "n" ? `Add the last frequency: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}, so N = ${s.value}` : /^fx\d+$/.test(s.id) ? `f × x for the value ${s.inputs[1]}: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : /^sum-fx-\d+$/.test(s.id) ? `Add the fx column: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "sum-fx" ? `Add the last fx: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}, so Σfx = ${s.value}` : /^fxx\d+$/.test(s.id) ? `f × x² for the value ${s.inputs[1]}: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : /^sum-fxx-\d+$/.test(s.id) ? `Add the fx² column: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "sum-fxx" ? `Add the last fx²: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}, so Σfx² = ${s.value}` : s.id === "mean" ? `x̄ = Σfx/N = ${s.inputs[0]}/${s.inputs[1]} = ${F(Number(s.value))}` : s.id === "ex2" ? `Σfx²/N = ${s.inputs[0]}/${s.inputs[1]} = ${F(Number(s.value))}` : s.id === "mean-squared" ? `x̄² = (${F(Number(s.inputs[0]))})² = ${F(Number(s.value))}` : `σ² = Σfx²/N − x̄² = ${F(Number(s.inputs[0]))} − ${F(Number(s.inputs[1]))} = ${F(Number(s.value))}`),
     domain: D_VAR,
     cap: 400,
     difficulty: ([a, d]) => (a <= 5 && d === 1 ? 1 : a <= 12 ? 2 : 3),
@@ -2530,7 +2550,7 @@ export const B20: Def[] = [
       const ax = ["x", "y", "z"];
       const parts = d.map((c, i) => st(`d${ax[i]}`, "subtract", VA, [x[i + 3], x[i]], c));
       const sqs = d.map((c, i) => st(`d${ax[i]}2`, "multiply", VA, [c, c], c * c));
-      return { steps: [...parts, st("vector", "write", VA, d, tupS(d)), ...sqs, st("square", "add", VA, d.map((c) => c * c), len2(d)), st("root", "root", SURDS, [len2(d)], rootS(len2(d)))], answer: rootS(len2(d)) };
+      return { steps: [...parts, st("vector", "write", VA, d, tupS(d)), ...sqs, ...runningSteps("square", "add", VA, d.map((c) => c * c), { part: "square-sum" }), st("root", "root", SURDS, [len2(d)], rootS(len2(d)))], answer: rootS(len2(d)) };
     },
     // independent: Math.hypot of the coordinate differences
     validate: (x, v) => {
@@ -2552,9 +2572,10 @@ export const B20: Def[] = [
       ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
         "vector": ["The vector from A to B is the position of B minus the position of A."],
         "square": ["By Pythagoras in three dimensions, the squared length is the sum of the squared components."],
+        "square-sum1": ["By Pythagoras in three dimensions, the squared length is the sum of the squared components: add them two at a time."],
         "root": ["The length is the square root of that sum."],
       }),
-    explain: (s) => (/^d[xyz]$/.test(s.id) ? `${s.id.slice(1)}: ${F(Number(s.inputs[0]))} − ${Number(s.inputs[1]) < 0 ? `(${F(Number(s.inputs[1]))})` : s.inputs[1]} = ${F(Number(s.value))}` : /^d[xyz]2$/.test(s.id) ? `${Number(s.inputs[0]) < 0 ? `(${F(Number(s.inputs[0]))})` : s.inputs[0]}² = ${s.value}` : s.id === "vector" ? `AB = OB − OA = ${s.value}` : s.id === "square" ? `x² + y² + z² = ${s.inputs.join(" + ")} = ${s.value}` : `|AB| = √${s.inputs[0]} = ${s.value}`),
+    explain: (s) => (/^d[xyz]$/.test(s.id) ? `${s.id.slice(1)}: ${F(Number(s.inputs[0]))} − ${Number(s.inputs[1]) < 0 ? `(${F(Number(s.inputs[1]))})` : s.inputs[1]} = ${F(Number(s.value))}` : /^d[xyz]2$/.test(s.id) ? `${Number(s.inputs[0]) < 0 ? `(${F(Number(s.inputs[0]))})` : s.inputs[0]}² = ${s.value}` : s.id === "vector" ? `AB = OB − OA = ${s.value}` : s.id === "square-sum1" ? `Add the first two squares: ${s.inputs.join(" + ")} = ${s.value}` : s.id === "square" ? `Add the last square: ${s.inputs.join(" + ")} = ${s.value}, so x² + y² + z² = ${s.value}` : `|AB| = √${s.inputs[0]} = ${s.value}`),
     domain: D_MAG,
     keep: K_MAG,
     cap: 300,

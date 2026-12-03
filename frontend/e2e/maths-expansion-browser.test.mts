@@ -169,7 +169,8 @@ try {
     await open();
     const trail: { kind: string; qid?: string; right?: boolean; strategy?: string; review?: string | null }[] = [];
     let taught: string | null = null;
-    for (let i = 0; i < 12; i++) {
+    // step-model@1: with true working, recovery may check a support or two (powers, column subtraction) before the recheck
+    for (let i = 0; i < 20; i++) {
       if ((await screen()) === "lesson") {
         const l = await lesson(); learnt = true;
         // the explanation shown, from the app's own saved record of it (recovery teaching is not in the plain module state)

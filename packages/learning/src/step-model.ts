@@ -120,6 +120,13 @@ export class StepModel {
     this.steps.push(s);
     return { id, value };
   }
+  /** derived@1: a sum (or product) of several numbers as running totals, two per step: id1, id2, … (or part1, …), then id. */
+  running(id: string, op: "add" | "multiply", xs: Operand[], o: StepOptions & { part?: string } = {}): Ref {
+    if (xs.length < 2) throw new Error(`step-model: a running ${op} needs two or more numbers (${id})`);
+    let t = xs[0];
+    for (let i = 1; i < xs.length; i++) t = this.op(i === xs.length - 1 ? id : `${o.part ?? id}${i}`, op, [t, xs[i]], o);
+    return t as Ref;
+  }
   add(id: string, ...xs: Operand[]): Ref { return this.op(id, "add", xs); }
   subtract(id: string, a: Operand, ...bs: Operand[]): Ref { return this.op(id, "subtract", [a, ...bs]); }
   multiply(id: string, ...xs: Operand[]): Ref { return this.op(id, "multiply", xs); }
@@ -138,3 +145,32 @@ export class StepModel {
   }
 }
 export const stepModel = (competency: string) => new StepModel(competency);
+
+function orderAvoiding(xs: readonly number[], op: "add" | "multiply", avoid: number): readonly number[] {
+  const bad = (ys: readonly number[]) => { let t = ys[0]; for (let i = 1; i < ys.length - 1; i++) { t = clean(ARITHMETIC_OPS[op].run([t, ys[i]])); if (same(t, avoid)) return true; } return false; };
+  if (!bad(xs)) return xs;
+  const perms = (ys: readonly number[]): number[][] => (ys.length <= 1 ? [[...ys]] : ys.flatMap((y, i) => perms([...ys.slice(0, i), ...ys.slice(i + 1)]).map((r) => [y, ...r])));
+  return xs.length <= 6 ? perms(xs).find((ys) => !bad(ys)) ?? xs : xs;
+}
+
+/**
+ * derived@1: a sum (or product) of several numbers as running totals, two numbers per step, so recovery can check each one:
+ * 3 + 4 + 5 is `id1` = 3 + 4 = 7, then `id` = 7 + 5 = 12. The last step keeps the id the one-step sum had; the ones before it
+ * are id1, id2, … (or `${o.part}1`, … when id1 is taken), which a family's explain and stepWhy name. Two numbers give one step.
+ */
+export function runningSteps(id: string, op: "add" | "multiply", competency: string, xs: readonly number[], o: Omit<StepOptions, "competency"> & { part?: string; avoid?: number } = {}): Step[] {
+  if (xs.length < 2) throw new Error(`step-model: a running ${op} needs two or more numbers (${id})`);
+  // `avoid` (the answer): take the numbers in an order where no running total before the last one is already the answer, so
+  // the working does not say it early
+  if (o.avoid !== undefined && xs.length > 2) xs = orderAvoiding(xs, op, o.avoid);
+  const out: Step[] = [];
+  let t = xs[0];
+  for (let i = 1; i < xs.length; i++) {
+    const v = clean(ARITHMETIC_OPS[op].run([t, xs[i]]));
+    const s: Step = { id: i === xs.length - 1 ? id : `${o.part ?? id}${i}`, op, competency, inputs: [t, xs[i]], value: v };
+    if (o.uses) s.uses = o.uses;
+    out.push(s);
+    t = v;
+  }
+  return out;
+}

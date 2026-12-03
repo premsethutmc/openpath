@@ -136,11 +136,12 @@ const B = (id: string, kind: Bug["kind"], competency: string, says: string, pred
 const step = (id: string, op: string, competency: string, inputs: (number | string)[], value: Value): Step => ({ id, op, competency, inputs, value });
 /** step-model@1: a fraction simplified: top and bottom each divided by their HCF (when it is more than 1), then written. */
 const simpSteps = (a: number, q: number, g: number): Step[] => [
-  ...(g > 1 ? [step("simplify-top", "divide", RN, [a, g], a / g), step("simplify-bottom", "divide", RN, [q, g], q / g)] : []),
+  // derived@1: the HCF is found (a named step) before top and bottom are divided by it
+  ...(g > 1 ? [step("hcf", "hcf", RN, [a, q], g), step("simplify-top", "divide", RN, [a, g], a / g), step("simplify-bottom", "divide", RN, [q, g], q / g)] : []),
   step("simplify", "simplify", RN, [`${a}/${q}`], `${a / g}/${q / g}`),
 ];
-const SIMP_WHY: Record<string, string[]> = { "simplify-top": ["Dividing the top and the bottom by the same number (their HCF) gives an equal fraction in simplest form."], "simplify-bottom": ["Dividing the top and the bottom by the same number (their HCF) gives an equal fraction in simplest form."] };
-const SIMP_SAY = { "simplify-top": "Divide the top by their HCF", "simplify-bottom": "Divide the bottom by their HCF" };
+const SIMP_WHY: Record<string, string[]> = { "hcf": ["To simplify, find the highest common factor of the top and the bottom."], "simplify-top": ["Dividing the top and the bottom by the same number (their HCF) gives an equal fraction in simplest form."], "simplify-bottom": ["Dividing the top and the bottom by the same number (their HCF) gives an equal fraction in simplest form."] };
+const SIMP_SAY = { "hcf": "The highest common factor of the top and the bottom", "simplify-top": "Divide the top by their HCF", "simplify-bottom": "Divide the bottom by their HCF" };
 const vs = (v: Value) => (typeof v === "number" ? (Number.isInteger(v) ? String(v).replace(/^-/, "−") : fmt(v)) : String(v));
 /** A learner-facing sentence for an arithmetic step, with an optional label per step id. */
 const say = (labels: Record<string, string> = {}) => (s: Step) => {
