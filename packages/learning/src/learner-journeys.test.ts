@@ -17,7 +17,7 @@
  */
 import { describe, it } from "node:test";
 import * as assert from "node:assert/strict";
-import { FAMILIES } from "./families.js";
+import { FAMILIES, problemOf } from "./families.js";
 import {
   adaptProblem,
   kernelWorkedSteps,
@@ -53,6 +53,8 @@ function tryGetProblem(def: any, paramSets?: number[][]): any {
 interface JourneyStep {
   familyId: string;
   description: string;
+  /** Use this real generated question instead of a legacy probe tuple. */
+  params?: number[];
 }
 
 interface JourneyResult {
@@ -72,7 +74,7 @@ function runJourney(steps: JourneyStep[]): JourneyResult[] {
       return { ...step, success: false, kernelBacked: false, rules: [], principles: [], error: "Family not found" };
     }
 
-    const problem = tryGetProblem(def);
+    const problem = step.params ? problemOf(`gen:${step.familyId}:${step.params.join(",")}`) : tryGetProblem(def);
     if (!problem) {
       return { ...step, success: false, kernelBacked: false, rules: [], principles: [], error: "No problem generated" };
     }
@@ -148,8 +150,8 @@ describe("learner journey: Grade 5 — Arithmetic Mastery", () => {
   const journey: JourneyStep[] = [
     { familyId: "mul", description: "Multiplication facts" },
     { familyId: "divr", description: "Division with remainders" },
-    { familyId: "fmulw", description: "Fraction times whole number" },
-    { familyId: "pct", description: "Percentage of an amount" },
+    { familyId: "fmulw", description: "Fraction times whole number", params: [1, 3, 5] },
+    { familyId: "pct", description: "Percentage of an amount", params: [25, 60] },
     { familyId: "mean4", description: "Mean of four numbers" },
     { familyId: "prop", description: "Direct proportion" },
   ];
@@ -157,9 +159,9 @@ describe("learner journey: Grade 5 — Arithmetic Mastery", () => {
   // mul uses "multiply" — kernel. divr uses "multiply","subtract" — kernel.
   // mean4 uses "add","divide" — kernel. prop uses "divide","multiply" — kernel.
   // fmulw uses "multiply","evaluate" — "evaluate" not in map, so compatibility.
-  // pct uses "divide","multiply" but verification fails on first step — compatibility.
-  const expectedKernel = new Set(["mul", "divr", "mean4", "prop"]);
-  const expectedCompatibility = new Set(["fmulw", "pct"]);
+  // pct now derives 10% and 5% of 60 by division, then takes five lots of 5%; the kernel verifies the chain.
+  const expectedKernel = new Set(["mul", "divr", "mean4", "prop", "pct"]);
+  const expectedCompatibility = new Set(["fmulw"]);
 
   const results = runJourney(journey);
 
@@ -365,19 +367,19 @@ describe("learner journey: cross-grade multiplication progression", () => {
   const journey: JourneyStep[] = [
     { familyId: "mul", description: "Basic multiplication fact" },
     { familyId: "mmul", description: "Multi-digit multiplication" },
-    { familyId: "fmulw", description: "Fraction × whole number" },
-    { familyId: "pow", description: "Powers and exponents" },
+    { familyId: "fmulw", description: "Fraction × whole number", params: [1, 3, 5] },
+    { familyId: "pow", description: "Powers and exponents", params: [5, 3] },
   ];
 
   // mul uses "multiply" — kernel. mmul uses "multiply","multiply","add" — kernel.
   // fmulw uses "multiply","evaluate" — compatibility (evaluate not verifiable).
-  // pow uses "multiply" but verification fails (5*3 != 125) — compatibility.
-  const expectedKernel = new Set(["mul", "mmul"]);
-  const expectedCompatibility = new Set(["fmulw", "pow"]);
+  // pow now uses 5 × 5 = 25 followed by 25 × 5 = 125, not the old, false 5 × 3 = 125.
+  const expectedKernel = new Set(["mul", "mmul", "pow"]);
+  const expectedCompatibility = new Set(["fmulw"]);
 
   const results = runJourney(journey);
 
-  it("mul and mmul are kernel-backed (verified multiply ops)", () => {
+  it("mul, mmul and pow are kernel-backed (verified multiply ops)", () => {
     for (const r of results) {
       if (!r.success) continue;
       if (expectedKernel.has(r.familyId)) {
@@ -387,7 +389,7 @@ describe("learner journey: cross-grade multiplication progression", () => {
     }
   });
 
-  it("fmulw and pow are compatibility mode (unverifiable or failed verification)", () => {
+  it("fmulw stays in compatibility mode because it includes an unverified evaluate step", () => {
     for (const r of results) {
       if (!r.success) continue;
       if (expectedCompatibility.has(r.familyId)) {
@@ -395,6 +397,23 @@ describe("learner journey: cross-grade multiplication progression", () => {
           `${r.familyId} should be compatibility mode`);
       }
     }
+  });
+
+  it("the rebuilt percentage and power examples are mathematically valid and verified step by step", () => {
+    const pct = problemOf("gen:pct:25,60")!;
+    assert.equal(pct.answer, "15");
+    assert.deepEqual(pct.steps.map((s) => [s.op, ...s.inputs, s.value]), [
+      ["divide", 60, 10, 6], ["divide", 6, 2, 3], ["divide", 10, 2, 5], ["divide", 25, 5, 5], ["multiply", 5, 3, 15],
+    ]);
+    const pow = problemOf("gen:pow:5,3")!;
+    assert.equal(pow.answer, "125");
+    assert.deepEqual(pow.steps.map((s) => [s.op, ...s.inputs, s.value]), [["multiply", 5, 5, 25], ["multiply", 25, 5, 125]]);
+    for (const p of [pct, pow]) assert.ok(adaptProblem(p).fullyAdapted, p.id);
+    const fraction = problemOf("gen:fmulw:1,3,5")!;
+    const adapted = adaptProblem(fraction);
+    assert.equal(fraction.answer, "5/3");
+    assert.equal(adapted.fullyAdapted, false);
+    assert.ok(adapted.steps.some((step) => step.original.op === "evaluate" && !step.adapted), fraction.id);
   });
 
   it("all variants produce teaching content regardless of kernel status", () => {

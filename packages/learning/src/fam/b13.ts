@@ -4883,7 +4883,9 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
   amceva: [
     ([, a, b, c, d], st) => {
       const g = gcd(b * d, a * c);
-      return put(put(st, "solve", [xop(RAT, "x-bd", "multiply", b, d), xop(RAT, "x-ac", "multiply", a, c)]), "simplify", g > 1 ? [xop(RAT, "x-n", "divide", b * d, g), xop(RAT, "x-d", "divide", a * c, g)] : []);
+      // The rebuilt family has separate top/bottom steps, not a "solve" step.
+      // Anchor the legacy arithmetic before the reduction so the simplest ratio stays last.
+      return put(put(st, "top", [xop(RAT, "x-bd", "multiply", b, d), xop(RAT, "x-ac", "multiply", a, c)]), "simplify", g > 1 ? [xop(RAT, "x-n", "divide", b * d, g), xop(RAT, "x-d", "divide", a * c, g)] : []);
     },
     {
       "x-bd": ["Top of AF/FB", "Turning (a/b) × (c/d) upside down puts b × d on top; multiply them."],
