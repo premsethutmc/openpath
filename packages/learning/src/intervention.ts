@@ -37,6 +37,7 @@ import { classifyQuestionWith } from "./subskill-projection";
 import { keyboardOffered, writtenTask } from "./written";
 import { stepsHelp } from "./step-help";
 import { keysOf, opKey, STEP_CHECK, stepCheck, stepCheckContext, type StepCheckDeps, promptStep } from "./step-check";
+import { QUESTION_CAP, stepFirst, taughtBefore } from "./step-first";
 import { blocksTransfer, heldByTeaching, presentedProblems, unitOfQuestion, unitOfStrategy, unitStates, type SkillUnit, type UnitState } from "./skill-units";
 
 /** The shared planner's draft policy with this engine's block size (one guided question, one fresh check, no contrast). */
@@ -112,6 +113,10 @@ export const prerequisiteAfterOwn = () => PREREQ.__openpathPrereqAfterOwn ?? tru
 export function useProveRepair(on: boolean) { PREREQ.__openpathProveRepair = on; }
 export const proveRepair = () => (PREREQ as { __openpathProveRepair?: boolean }).__openpathProveRepair ?? true;
 export const proveContext = (original: string) => `prove:${original}`;
+/** step-first@1 (step-first.ts; ON by default): after a problem's first wrong try, the exact calculations its steps perform are
+ *  probed one question each before the prerequisite search; a wrong probe is that skill's gap, taught alone and checked. */
+export function useStepFirst(on: boolean) { (PREREQ as { __openpathStepFirst?: boolean }).__openpathStepFirst = on; }
+export const stepFirstOn = () => (PREREQ as { __openpathStepFirst?: boolean }).__openpathStepFirst ?? true;
 const PROVE_WRONG = 2;
 /** The same supports, most doubtful first by the learner vector; equal doubt keeps the graph's order. */
 /**
@@ -198,7 +203,8 @@ function gapBelow(competency: string, records: LearnerRecords, evidence: ((id: s
   for (const id of [...new Set(wrong)].slice(0, 3)) {
     const r = recovery(id, records, evidence, now, session);
     // return-after-repair@1: a skill below was taught and has come right since: the problem is owed its return, on the Recovery screen
-    if (r.phase === "support" || (r.phase === "return" && r.repaired) || (r.phase === "teach" && r.active && graph.evidenceTarget(r.active) !== own)) return { original: id, reason: r.reason };
+    // step-first@1: so is a probe of one of the problem's own calculations, the first thing the recovery does there
+    if (r.phase === "support" || (r.phase === "return" && r.repaired) || (r.phase === "teach" && r.active && graph.evidenceTarget(r.active) !== own) || (r.phase === "investigate" && r.context === stepCheckContext(id) && !!r.active && graph.evidenceTarget(r.active) !== own)) return { original: id, reason: r.reason };
   }
   return null;
 }
@@ -1352,6 +1358,9 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
     if (matched && !records.attempts.some((a) => a.at > tries[0].at && a.activity !== "retention" && independentAttempt(a) && rightAnswer(a) && matched.unit.accepts(a.questionId)))
       return { ...base, phase: "teach", active: q.competency, reason: "The delayed check on this skill did not come out. Back to this skill first: a fresh question on it on your own." };
   }
+  // step-first@1: a firm cap on one recovery: QUESTION_CAP questions since the first try (answered or unreadable), and a person
+  const askedSince = records.attempts.filter((a) => a.at > tries[0].at && a.questionId !== originalQid).length + records.unresolved.filter((u) => u.at > tries[0].at).length;
+  if (stepFirstOn() && askedSince >= QUESTION_CAP) return { ...base, phase: "escalate", active: null, reason: "Many questions have been tried on this problem without finding what is in the way. That is not a failure: go through it with a teacher or parent." };
   // own-skill teaching (Milestone 2 closure, decision C): when the skills this problem builds on show no gap and the problem is still wrong after a
   // return, the problem's OWN skill is taught once (its module chooses the explanation through the teaching-eligibility gate and ends with an
   // independent check), then the problem is tried once more. Taught already since the first try, or nothing eligible to teach: escalate.
@@ -1443,6 +1452,25 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
         // no module for it: the worked steps are the teaching, then back to the problem
         return { ...base, reasoning, plan, phase: "return", active: null, reason: `${plan.why} Look at the worked steps, then try again.` };
       }
+    }
+  }
+  // step-first@1: after the first wrong try, when the diagnosis named nothing to act on, the exact calculations this problem's
+  // steps perform, one probe each, before the search along the relations
+  if (stepFirstOn() && tries.length === 1 && tries[0].activity !== "retention") {
+    const sd = stepDeps(records);
+    const sf = stepFirst(originalQid, records, tries[0].at, { ...sd, taught: taughtBefore(records, graph.evidenceTarget(q.competency), (id) => graph.byId.has(id) && !!moduleFor(id)) });
+    if (sf) {
+      const skill = "ask" in sf ? sf.skill : "teach" in sf ? sf.teach : "back" in sf ? sf.back : sf.stop;
+      const name = graph.get(skill).name;
+      if ("ask" in sf) return { ...base, reasoning, plan, phase: "investigate", active: skill, question: sf.ask, context: stepCheckContext(originalQid), reason: sf.stage === "probe" ? `This problem uses a step from ${name.toLowerCase()}. One quick question on that step, on your own.` : `After the explanation: a fresh question on that step, on your own.` };
+      if ("back" in sf) return { ...base, reasoning, plan, phase: "return", active: null, repaired: skill, reason: `${name} came out on your own after the explanation. Back to the original problem.` };
+      const est: Established = { kind: "procedural", says: `A step this problem uses (${name.toLowerCase()}) came out wrong on its own.`, id: `${STEP_CHECK}${sf.key}`, ...("teach" in sf ? { since: sf.since } : {}) };
+      if ("teach" in sf) {
+        const ms = moduleState(skill, records, evidence(skill), now, session, est);
+        if (ms.phase === "chapter") return { ...base, reasoning, plan, established: est, phase: "support", active: skill, reason: `${est.says} We go over it first, then come back to the problem.` };
+        return { ...base, reasoning, plan, established: est, phase: "escalate", active: skill, ...(ms.handover ? { handover: ms.handover } : {}), reason: `${name}: different explanations have not clicked yet. Ask a teacher or parent; you can still try the problem again.` };
+      }
+      return { ...base, reasoning, plan, established: est, phase: "escalate", active: skill, reason: `${name}: different explanations have not clicked yet. Ask a teacher or parent; you can still try the problem again.` };
     }
   }
   // 2. not a supported problem, or the diagnosis is unsure: check supporting skills along the relations

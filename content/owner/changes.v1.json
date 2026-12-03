@@ -3,6 +3,26 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-04",
+   "status": "waiting for approval",
+   "title": "Recovery checks the exact sum that went wrong first (Class 10 rehearsal: 113 of 162 fixed, was 91)",
+   "what": "When a Class 10 problem goes wrong, the app now first asks one quick question on each calculation the problem itself does (for example 19 ÷ 2 inside a triangle's area), before searching through other topics. If that quick question is wrong, it teaches only that calculation (decimals, fractions, carrying and borrowing, or signs), checks it twice, and goes straight back to the problem. A child who wrote 19 ÷ 2 = 9 is now back at the triangle within 5 or 6 questions; before, all 32 such children were sent to a teacher, some after 47 questions. Every recovery now also stops for a teacher or parent after 30 questions. In the Class 10 rehearsal the app now finds and fixes 113 of 162 slips (was 91); 'dropping the half in a division' went from 0 to 12 of 32. Not fixed yet: divisions whose answer is a fraction that does not end as a decimal (13/6, 3/17), 20 cases.",
+   "links": [
+    {
+     "label": "Owner view: Class 10 rehearsal",
+     "href": "/owner/#rehearsal"
+    },
+    {
+     "label": "Area of a triangle from its corners (Class 10)",
+     "href": "/year/#try-skill=MATH.coordinate.polygon-area"
+    },
+    {
+     "label": "Multiply and divide decimals",
+     "href": "/year/#try-skill=MATH.number.decimal-product"
+    }
+   ]
+  },
+  {
    "date": "2026-12-03",
    "status": "waiting for approval",
    "pr": 456,

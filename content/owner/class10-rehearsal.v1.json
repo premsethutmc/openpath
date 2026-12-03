@@ -89,17 +89,17 @@
   "problemsWorkerDisagrees": 10,
   "problemsNoSlipChanges": 67,
   "pairs": 162,
-  "foundAndFixed": 91,
-  "rate": 56.2,
-  "gapFound": 114,
-  "rightTeaching": 91,
-  "returned": 106,
-  "solvedAfterHelp": 106,
-  "escalated": 56,
+  "foundAndFixed": 113,
+  "rate": 69.8,
+  "gapFound": 115,
+  "rightTeaching": 113,
+  "returned": 115,
+  "solvedAfterHelp": 115,
+  "escalated": 47,
   "otherEnd": 0,
-  "medianQuestions": 17,
-  "medianBetween": 3,
-  "learnerStuckPairs": 18
+  "medianQuestions": 9,
+  "medianBetween": 2,
+  "learnerStuckPairs": 7
  },
  "history": [
   {
@@ -155,6 +155,15 @@
    "foundAndFixed": 91,
    "rate": 56.2,
    "seconds": 730
+  },
+  {
+   "at": "2026-12-03",
+   "perSkill": 14,
+   "seed": 2026,
+   "pairs": 162,
+   "foundAndFixed": 113,
+   "rate": 69.8,
+   "seconds": 369
   }
  ],
  "byChapter": [
@@ -168,11 +177,11 @@
    "workerDisagrees": 0,
    "noSlipChanges": 1,
    "pairs": 13,
-   "foundAndFixed": 6,
-   "rate": 46.2,
+   "foundAndFixed": 7,
+   "rate": 53.8,
    "gapFound": 7,
-   "rightTeaching": 6,
-   "returned": 6
+   "rightTeaching": 7,
+   "returned": 7
   },
   {
    "chapter": 2,
@@ -200,11 +209,11 @@
    "workerDisagrees": 1,
    "noSlipChanges": 26,
    "pairs": 51,
-   "foundAndFixed": 27,
-   "rate": 52.9,
-   "gapFound": 44,
-   "rightTeaching": 27,
-   "returned": 42
+   "foundAndFixed": 39,
+   "rate": 76.5,
+   "gapFound": 41,
+   "rightTeaching": 39,
+   "returned": 41
   },
   {
    "chapter": 4,
@@ -216,11 +225,11 @@
    "workerDisagrees": 0,
    "noSlipChanges": 8,
    "pairs": 5,
-   "foundAndFixed": 2,
-   "rate": 40,
+   "foundAndFixed": 3,
+   "rate": 60,
    "gapFound": 3,
-   "rightTeaching": 2,
-   "returned": 2
+   "rightTeaching": 3,
+   "returned": 3
   },
   {
    "chapter": 5,
@@ -232,11 +241,11 @@
    "workerDisagrees": 0,
    "noSlipChanges": 5,
    "pairs": 22,
-   "foundAndFixed": 16,
-   "rate": 72.7,
-   "gapFound": 16,
-   "rightTeaching": 16,
-   "returned": 16
+   "foundAndFixed": 20,
+   "rate": 90.9,
+   "gapFound": 20,
+   "rightTeaching": 20,
+   "returned": 20
   },
   {
    "chapter": 6,
@@ -264,11 +273,11 @@
    "workerDisagrees": 0,
    "noSlipChanges": 8,
    "pairs": 33,
-   "foundAndFixed": 20,
-   "rate": 60.6,
+   "foundAndFixed": 22,
+   "rate": 66.7,
    "gapFound": 22,
-   "rightTeaching": 20,
-   "returned": 20
+   "rightTeaching": 22,
+   "returned": 22
   },
   {
    "chapter": 8,
@@ -280,11 +289,11 @@
    "workerDisagrees": 0,
    "noSlipChanges": 6,
    "pairs": 20,
-   "foundAndFixed": 6,
-   "rate": 30,
+   "foundAndFixed": 8,
+   "rate": 40,
    "gapFound": 8,
-   "rightTeaching": 6,
-   "returned": 6
+   "rightTeaching": 8,
+   "returned": 8
   }
  ],
  "bySlip": [
@@ -294,10 +303,10 @@
    "example": "4 × (−20) = 80",
    "skill": "MATH.number.integer-multiply",
    "pairs": 41,
-   "foundAndFixed": 28,
-   "rate": 68.3,
+   "foundAndFixed": 36,
+   "rate": 87.8,
    "gapFound": 38,
-   "rightTeaching": 28,
+   "rightTeaching": 36,
    "returned": 38
   },
   {
@@ -306,11 +315,11 @@
    "example": "16 − (−80) = −64",
    "skill": "MATH.number.integer-add",
    "pairs": 11,
-   "foundAndFixed": 11,
-   "rate": 100,
-   "gapFound": 11,
-   "rightTeaching": 11,
-   "returned": 11
+   "foundAndFixed": 10,
+   "rate": 90.9,
+   "gapFound": 10,
+   "rightTeaching": 10,
+   "returned": 10
   },
   {
    "slip": "negPlusPos",
@@ -318,11 +327,11 @@
    "example": "(−85) + 60 = −145",
    "skill": "MATH.number.integer-add",
    "pairs": 20,
-   "foundAndFixed": 14,
-   "rate": 70,
-   "gapFound": 19,
-   "rightTeaching": 14,
-   "returned": 19
+   "foundAndFixed": 17,
+   "rate": 85,
+   "gapFound": 17,
+   "rightTeaching": 17,
+   "returned": 17
   },
   {
    "slip": "dropCarry",
@@ -354,11 +363,11 @@
    "example": "7 ÷ 2 = 3",
    "skill": "MATH.number.decimal-product",
    "pairs": 32,
-   "foundAndFixed": 0,
-   "rate": 0,
-   "gapFound": 8,
-   "rightTeaching": 0,
-   "returned": 0
+   "foundAndFixed": 12,
+   "rate": 37.5,
+   "gapFound": 12,
+   "rightTeaching": 12,
+   "returned": 12
   },
   {
    "slip": "pointDropped",
@@ -388,8 +397,8 @@
  "failures": [
   {
    "reason": "never checked “Multiply and divide decimals” on its own before teaching",
-   "count": 25,
-   "learnerStuck": 12,
+   "count": 21,
+   "learnerStuck": 1,
    "example": {
     "qid": "gen:alfop:3,4,1,1,3,3",
     "slip": "halfOdd",
@@ -419,46 +428,6 @@
      "gen:alfop:2,1,2,3,2,2",
      "gen:alcomp:1,6,5,3,1:w",
      "gen:alcomp:1,6,5,3,1:w"
-    ]
-   }
-  },
-  {
-   "reason": "also taught another skill as well as the slip's own",
-   "count": 15,
-   "learnerStuck": 0,
-   "example": {
-    "qid": "gen:auqcs:-7,-11",
-    "slip": "signMul",
-    "failure": "also taught algebra.quadratics",
-    "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
-    "lessons": [
-     "MATH.algebra.quadratics",
-     "MATH.number.integer-multiply"
-    ],
-    "end": "solved_after_help",
-    "asked": [
-     "gen:auqcs:-7,-11",
-     "gen:auqcs:-10,0",
-     "gen:quad:-7,10",
-     "gen:quad:-8,12",
-     "gen:auqcs:10,-4",
-     "qd-p1",
-     "qd-p2",
-     "qd-t1",
-     "gen:auqcs:-7,-11",
-     "gen:aiint:-26,29,0",
-     "gen:aiint:-23,-22,1",
-     "gen:aiint:-4,35,1",
-     "gen:aiintx:1,-8,4,-60,-4",
-     "gen:aiintx:2,13,2,5,1",
-     "gen:aiintx:0,-5,3,5,-5",
-     "gen:ajimul:-13,7",
-     "gen:ajidiv:12,-11",
-     "gen:aiintx:1,9,9,-48,6",
-     "gen:ajimul:-13,-9",
-     "gen:auqcs:-7,-11",
-     "gen:auqcs:-9,12",
-     "gen:auqsplit:3,-1,6,7"
     ]
    }
   },
@@ -518,84 +487,6 @@
    }
   },
   {
-   "reason": "found the gap but showed no lesson",
-   "count": 4,
-   "learnerStuck": 2,
-   "example": {
-    "qid": "gen:alfop:3,2,0,3,2,1",
-    "slip": "halfOdd",
-    "failure": "found the gap but showed no lesson",
-    "gapQuestion": "gen:aiddiv:48,1,25,0",
-    "lessons": [],
-    "end": "escalate",
-    "asked": [
-     "gen:alfop:3,2,0,3,2,1",
-     "gen:alfop:3,-3,-1,2,3,-2",
-     "gen:aidmul:57,1,14,1",
-     "gen:aidmul:21,2,51,2",
-     "gen:aiddiv:48,1,25,0",
-     "gen:aiddiv:92,1,10,0:mc",
-     "gen:aodom:4,4,5",
-     "gen:aodom:0,-2,2",
-     "gen:aifmul:1,8,9,5,11",
-     "gen:aocart:3,1,1",
-     "gen:aifmul:2,1,5,11,12",
-     "gen:aocart:6,5,0",
-     "gen:alfop:3,2,0,3,2,1",
-     "gen:alcomp:-3,4,-1,1,0",
-     "gen:alcomp:2,-5,3,-2,0",
-     "gen:alcomp:-3,4,-4,2,1:mc",
-     "gen:alcomp:-1,2,0,1,0",
-     "gen:alcompx:-5,5,4,5",
-     "gen:alfop:2,1,2,3,2,2",
-     "gen:alcomp:1,6,5,3,1:w",
-     "gen:alcomp:1,6,5,3,1:w"
-    ]
-   }
-  },
-  {
-   "reason": "taught another skill instead of “Multiply and divide decimals”",
-   "count": 4,
-   "learnerStuck": 0,
-   "example": {
-    "qid": "gen:amsph:11,0,0,1",
-    "slip": "halfOdd",
-    "failure": "taught measurement.cones-spheres instead of number.decimal-product",
-    "gapQuestion": "gen:aiddiv:48,1,25,0",
-    "lessons": [
-     "MATH.measurement.cones-spheres"
-    ],
-    "end": "escalate",
-    "asked": [
-     "gen:amsph:11,0,0,1",
-     "gen:aicircum:35,1,1",
-     "gen:aidmul:57,1,14,1",
-     "gen:aicircum:50,0,1",
-     "gen:aidmul:21,2,51,2",
-     "gen:aiddiv:48,1,25,0",
-     "gen:aiddiv:92,1,10,0:mc",
-     "gen:aifmul:1,8,9,5,11",
-     "gen:aecirc:0,60",
-     "gen:aearea:3,10",
-     "gen:aecirc:1,16",
-     "gen:aifmul:2,1,5,11,12",
-     "gen:aearea:10,3",
-     "gen:amsph:11,0,0,1",
-     "gen:amcone:0,4,0,0",
-     "gen:amcone:0,1,0,1",
-     "gen:amcone:1,2,0,2",
-     "gen:amcone:5,1,0,1:mc",
-     "gen:amcone:4,2,1,2",
-     "gen:amconev:6,1,0,1",
-     "gen:amsph:7,0,1,1",
-     "gen:amcone:2,1,1,2",
-     "gen:amcone:6,1,1,1",
-     "gen:amcone:0,1,0,2",
-     "gen:amsph:11,0,0,1"
-    ]
-   }
-  },
-  {
    "reason": "never checked “Multiply integers using sign rules” on its own before teaching",
    "count": 3,
    "learnerStuck": 0,
@@ -620,6 +511,91 @@
      "gen:alcomp:3,-2,3,1,0",
      "gen:alcomp:1,-2,-3,0,0:mc",
      "gen:alcomp:-3,-3,0,3,0"
+    ]
+   }
+  },
+  {
+   "reason": "checked “Add and subtract integers”, but never the slip's own operation",
+   "count": 3,
+   "learnerStuck": 2,
+   "example": {
+    "qid": "gen:alsys:2,-2,2,3,4,-2",
+    "slip": "subNeg",
+    "failure": "checked number.integer-add, but never the slip's own operation",
+    "gapQuestion": null,
+    "lessons": [
+     "MATH.algebra.linear-systems",
+     "MATH.algebra.linear-systems"
+    ],
+    "end": "escalate",
+    "asked": [
+     "gen:alsys:2,-2,2,3,4,-2",
+     "gen:ajimul:3,-2",
+     "gen:ajidiv:-10,2",
+     "gen:ajimul:-3,-2",
+     "gen:aiint:-7,3,1",
+     "gen:lin:3,3,2",
+     "gen:lin:3,9,8",
+     "gen:aiint:-26,29,0",
+     "gen:alrule:-4,-6,2",
+     "gen:alrule:-6,-7,1",
+     "ca-d2",
+     "gen:ajrq:-7,8,3,5,3",
+     "gen:ahone:3,2,12",
+     "gen:ajord:8,-5,-8,-1",
+     "ca-d1",
+     "gen:ajrq:1,5,-1,4,1",
+     "gen:ahone:2,5,1",
+     "gen:ajord:7,-3,2,-7",
+     "gen:alsys:2,-2,2,3,4,-2",
+     "gen:alsys:2,2,4,1,5,-2",
+     "gen:alsys:1,3,3,-3,-1,0",
+     "gen:alsys:2,3,2,-2,-3,3",
+     "gen:alsys:4,2,5,1,-5,-5",
+     "gen:alsys:2,-1,3,-4,-3,-1",
+     "gen:alsys:1,-1,1,-3,-2,-3",
+     "gen:alsys:1,3,1,-1,1,0:mc",
+     "gen:alsys:2,-2,2,3,4,-2"
+    ]
+   }
+  },
+  {
+   "reason": "also taught another skill as well as the slip's own",
+   "count": 2,
+   "learnerStuck": 0,
+   "example": {
+    "qid": "gen:auqcs:-7,-11",
+    "slip": "signMul",
+    "failure": "also taught algebra.quadratics",
+    "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+    "lessons": [
+     "MATH.algebra.quadratics",
+     "MATH.number.integer-multiply"
+    ],
+    "end": "solved_after_help",
+    "asked": [
+     "gen:auqcs:-7,-11",
+     "gen:auqcs:-10,0",
+     "gen:quad:-7,10",
+     "gen:quad:-8,12",
+     "gen:auqcs:10,-4",
+     "qd-p1",
+     "qd-p2",
+     "qd-t1",
+     "gen:auqcs:-7,-11",
+     "gen:aiint:-26,29,0",
+     "gen:aiint:-23,-22,1",
+     "gen:aiint:-4,35,1",
+     "gen:aiintx:1,-8,4,-60,-4",
+     "gen:aiintx:2,13,2,5,1",
+     "gen:aiintx:0,-5,3,5,-5",
+     "gen:ajimul:-13,7",
+     "gen:ajidiv:12,-11",
+     "gen:aiintx:1,9,9,-48,6",
+     "gen:ajimul:-13,-9",
+     "gen:auqcs:-7,-11",
+     "gen:auqcs:-9,12",
+     "gen:auqsplit:3,-1,6,7"
     ]
    }
   },
@@ -688,535 +664,28 @@
  ],
  "worst": [
   {
-   "qid": "gen:aodk:2,9,15",
-   "slip": "halfOdd",
-   "failure": "found the gap but showed no lesson",
-   "questions": 47,
-   "end": "escalate",
-   "lessons": [],
-   "stuck": 2,
-   "asked": [
-    "gen:aodk:2,9,15",
-    "gen:lin:3,3,2",
-    "gen:aidmul:57,1,14,1",
-    "gen:ldiv:65,7",
-    "gen:aiintx:1,-8,4,-60,-4",
-    "gen:lin:3,9,8",
-    "gen:aidmul:21,2,51,2",
-    "gen:ldiv:90,5",
-    "gen:aiintx:2,13,2,5,1",
-    "gen:aiddiv:48,1,25,0",
-    "gen:aiddiv:92,1,10,0:mc",
-    "gen:ajimul:-13,-9",
-    "qd-d1",
-    "gen:pow:7,2",
-    "gen:aiint:-26,29,0",
-    "gen:pow:10,2",
-    "qd-d2",
-    "gen:aiint:-23,-22,1",
-    "gen:aifmul:1,8,9,5,11",
-    "gen:ajrq:-7,8,3,5,3",
-    "gen:mmul:94,7",
-    "gen:expand:-6,4",
-    "gen:factor:-6,-8",
-    "gen:root:16",
-    "gen:ahone:3,2,12",
-    "gen:ajord:8,-5,-8,-1",
-    "mt-d1",
-    "gen:ajrq:1,5,-1,4,1",
-    "gen:factor:-7,-3",
-    "gen:ahone:2,5,1",
-    "mt-d2",
-    "gen:aifmul:2,1,5,11,12",
-    "gen:mmul:73,8",
-    "gen:root:50",
-    "gen:expand:-1,3",
-    "gen:ajord:7,-3,2,-7",
-    "gen:aodk:2,9,15",
-    "gen:disc:5,14",
-    "gen:disc:-7,-18",
-    "gen:disc:-1,4",
-    "gen:disc:5,10:mc",
-    "gen:disc:-2,-7",
-    "gen:aodk:0,5,5",
-    "gen:aodkr:1,1,25",
-    "gen:disc:-1,5:mc",
-    "gen:aodk:2,3,19:w",
-    "gen:aodk:2,3,19:w"
-   ]
-  },
-  {
-   "qid": "gen:amfrust:2,4,1,1,6",
+   "qid": "gen:amalt:0,7,6,20",
    "slip": "halfOdd",
    "failure": "never checked number.decimal-product on its own before teaching",
-   "questions": 47,
-   "end": "escalate",
-   "lessons": [],
-   "stuck": 2,
-   "asked": [
-    "gen:amfrust:2,4,1,1,6",
-    "gen:ahpyth:36,77,2",
-    "gen:aicircum:35,1,1",
-    "gen:mmul:94,7",
-    "gen:fmulw:4,7,5",
-    "gen:adcol3:497,308,0",
-    "gen:faddu:1,5,3,8",
-    "gen:aicircum:50,0,1",
-    "gen:ahpyth:21,28,0",
-    "gen:mmul:73,8",
-    "gen:fmulw:7,8,5",
-    "gen:adcol3:725,260,1",
-    "gen:faddu:1,4,1,7",
-    "gen:avstrat:1,18,1",
-    "gen:amsim:7,2,3,2",
-    "gen:aftri:2,36",
-    "gen:addr:66,15",
-    "gen:acsub2:81,22",
-    "gen:ahtri:36,26",
-    "gen:aecirc:0,60",
-    "gen:adexp:6,0,6,5",
-    "eq-d2",
-    "gen:aearea:3,10",
-    "fa-d1",
-    "gen:aeind:5,7,6,19",
-    "mt-d1",
-    "gen:acsub2:97,58",
-    "gen:aftri:0,32",
-    "gen:aecirc:1,16",
-    "eq-d3",
-    "fa-d2",
-    "gen:aeind:3,6,4,14",
-    "mt-d2",
-    "gen:amsim:2,9,2,1",
-    "gen:ahtri:85,71",
-    "gen:adexp:0,4,6,7",
-    "gen:aearea:10,3",
-    "gen:addr:19,37",
-    "gen:amfrust:2,4,1,1,6",
-    "gen:amfrust:0,1,1,1,11",
-    "gen:amfrust:2,1,1,1,11",
-    "gen:amfrust:1,1,2,1,2",
-    "gen:amfrust:0,5,1,0,4",
-    "gen:amfrust:2,1,2,0,15:mc",
-    "gen:amfrust:0,3,1,1,12",
-    "gen:amfrust:0,3,1,1,15:w",
-    "gen:amfrust:0,3,1,1,15:w"
-   ]
-  },
-  {
-   "qid": "gen:amfrust:2,5,1,0,7",
-   "slip": "halfOdd",
-   "failure": "never checked number.decimal-product on its own before teaching",
-   "questions": 47,
-   "end": "escalate",
-   "lessons": [],
-   "stuck": 2,
-   "asked": [
-    "gen:amfrust:2,5,1,0,7",
-    "gen:ahpyth:36,77,2",
-    "gen:aicircum:35,1,1",
-    "gen:mmul:94,7",
-    "gen:fmulw:4,7,5",
-    "gen:adcol3:497,308,0",
-    "gen:faddu:1,5,3,8",
-    "gen:aicircum:50,0,1",
-    "gen:ahpyth:21,28,0",
-    "gen:mmul:73,8",
-    "gen:fmulw:7,8,5",
-    "gen:adcol3:725,260,1",
-    "gen:faddu:1,4,1,7",
-    "gen:avstrat:1,18,1",
-    "gen:amsim:7,2,3,2",
-    "gen:aftri:2,36",
-    "gen:addr:66,15",
-    "gen:acsub2:81,22",
-    "gen:ahtri:36,26",
-    "gen:aecirc:0,60",
-    "gen:adexp:6,0,6,5",
-    "eq-d2",
-    "gen:aearea:3,10",
-    "fa-d1",
-    "gen:aeind:5,7,6,19",
-    "mt-d1",
-    "gen:acsub2:97,58",
-    "gen:aftri:0,32",
-    "gen:aecirc:1,16",
-    "eq-d3",
-    "fa-d2",
-    "gen:aeind:3,6,4,14",
-    "mt-d2",
-    "gen:amsim:2,9,2,1",
-    "gen:ahtri:85,71",
-    "gen:adexp:0,4,6,7",
-    "gen:aearea:10,3",
-    "gen:addr:19,37",
-    "gen:amfrust:2,5,1,0,7",
-    "gen:amfrust:0,1,1,1,11",
-    "gen:amfrust:2,1,1,1,11",
-    "gen:amfrust:1,1,2,1,2",
-    "gen:amfrust:0,5,1,0,4",
-    "gen:amfrust:2,1,2,0,15:mc",
-    "gen:amfrust:0,3,1,1,12",
-    "gen:amfrust:0,3,1,1,15:w",
-    "gen:amfrust:0,3,1,1,15:w"
-   ]
-  },
-  {
-   "qid": "gen:amfrust:2,0,2,0,9",
-   "slip": "halfOdd",
-   "failure": "never checked number.decimal-product on its own before teaching",
-   "questions": 47,
-   "end": "escalate",
-   "lessons": [],
-   "stuck": 2,
-   "asked": [
-    "gen:amfrust:2,0,2,0,9",
-    "gen:ahpyth:36,77,2",
-    "gen:aicircum:35,1,1",
-    "gen:adcol3:497,308,0",
-    "gen:mmul:94,7",
-    "gen:fmulw:4,7,5",
-    "gen:faddu:1,5,3,8",
-    "gen:aicircum:50,0,1",
-    "gen:ahpyth:21,28,0",
-    "gen:adcol3:725,260,1",
-    "gen:mmul:73,8",
-    "gen:fmulw:7,8,5",
-    "gen:faddu:1,4,1,7",
-    "gen:avstrat:1,18,1",
-    "gen:amsim:7,2,3,2",
-    "gen:aftri:2,36",
-    "gen:addr:66,15",
-    "gen:acsub2:81,22",
-    "gen:ahtri:36,26",
-    "gen:aecirc:0,60",
-    "gen:adexp:6,0,6,5",
-    "eq-d2",
-    "gen:aearea:3,10",
-    "fa-d1",
-    "gen:aeind:5,7,6,19",
-    "mt-d1",
-    "gen:acsub2:97,58",
-    "gen:aftri:0,32",
-    "gen:aecirc:1,16",
-    "eq-d3",
-    "fa-d2",
-    "gen:aeind:3,6,4,14",
-    "mt-d2",
-    "gen:amsim:2,9,2,1",
-    "gen:ahtri:85,71",
-    "gen:adexp:0,4,6,7",
-    "gen:aearea:10,3",
-    "gen:addr:19,37",
-    "gen:amfrust:2,0,2,0,9",
-    "gen:amfrust:0,1,1,1,11",
-    "gen:amfrust:2,1,1,1,11",
-    "gen:amfrust:1,1,2,1,2",
-    "gen:amfrust:0,5,1,0,4",
-    "gen:amfrust:2,1,2,0,15:mc",
-    "gen:amfrust:0,3,1,1,12",
-    "gen:amfrust:0,3,1,1,15:w",
-    "gen:amfrust:0,3,1,1,15:w"
-   ]
-  },
-  {
-   "qid": "gen:amfrust:2,2,2,0,16",
-   "slip": "halfOdd",
-   "failure": "never checked number.decimal-product on its own before teaching",
-   "questions": 47,
-   "end": "escalate",
-   "lessons": [],
-   "stuck": 2,
-   "asked": [
-    "gen:amfrust:2,2,2,0,16",
-    "gen:ahpyth:36,77,2",
-    "gen:aicircum:35,1,1",
-    "gen:adcol3:497,308,0",
-    "gen:mmul:94,7",
-    "gen:fmulw:4,7,5",
-    "gen:faddu:1,5,3,8",
-    "gen:aicircum:50,0,1",
-    "gen:ahpyth:21,28,0",
-    "gen:adcol3:725,260,1",
-    "gen:mmul:73,8",
-    "gen:fmulw:7,8,5",
-    "gen:faddu:1,4,1,7",
-    "gen:avstrat:1,18,1",
-    "gen:amsim:7,2,3,2",
-    "gen:aftri:2,36",
-    "gen:addr:66,15",
-    "gen:acsub2:81,22",
-    "gen:ahtri:36,26",
-    "gen:aecirc:0,60",
-    "gen:adexp:6,0,6,5",
-    "eq-d2",
-    "gen:aearea:3,10",
-    "fa-d1",
-    "gen:aeind:5,7,6,19",
-    "mt-d1",
-    "gen:acsub2:97,58",
-    "gen:aftri:0,32",
-    "gen:aecirc:1,16",
-    "eq-d3",
-    "fa-d2",
-    "gen:aeind:3,6,4,14",
-    "mt-d2",
-    "gen:amsim:2,9,2,1",
-    "gen:ahtri:85,71",
-    "gen:adexp:0,4,6,7",
-    "gen:aearea:10,3",
-    "gen:addr:19,37",
-    "gen:amfrust:2,2,2,0,16",
-    "gen:amfrust:0,1,1,1,11",
-    "gen:amfrust:2,1,1,1,11",
-    "gen:amfrust:1,1,2,1,2",
-    "gen:amfrust:0,5,1,0,4",
-    "gen:amfrust:2,1,2,0,15:mc",
-    "gen:amfrust:0,3,1,1,12",
-    "gen:amfrust:0,3,1,1,15:w",
-    "gen:amfrust:0,3,1,1,15:w"
-   ]
-  },
-  {
-   "qid": "gen:amfrust:2,1,3,0,19",
-   "slip": "halfOdd",
-   "failure": "never checked number.decimal-product on its own before teaching",
-   "questions": 47,
-   "end": "escalate",
-   "lessons": [],
-   "stuck": 2,
-   "asked": [
-    "gen:amfrust:2,1,3,0,19",
-    "gen:ahpyth:36,77,2",
-    "gen:aicircum:35,1,1",
-    "gen:adcol3:497,308,0",
-    "gen:mmul:94,7",
-    "gen:fmulw:4,7,5",
-    "gen:faddu:1,5,3,8",
-    "gen:aicircum:50,0,1",
-    "gen:ahpyth:21,28,0",
-    "gen:adcol3:725,260,1",
-    "gen:mmul:73,8",
-    "gen:fmulw:7,8,5",
-    "gen:faddu:1,4,1,7",
-    "gen:avstrat:1,18,1",
-    "gen:amsim:7,2,3,2",
-    "gen:aftri:2,36",
-    "gen:addr:66,15",
-    "gen:acsub2:81,22",
-    "gen:ahtri:36,26",
-    "gen:aecirc:0,60",
-    "gen:adexp:6,0,6,5",
-    "eq-d2",
-    "gen:aearea:3,10",
-    "fa-d1",
-    "gen:aeind:5,7,6,19",
-    "mt-d1",
-    "gen:acsub2:97,58",
-    "gen:aftri:0,32",
-    "gen:aecirc:1,16",
-    "eq-d3",
-    "fa-d2",
-    "gen:aeind:3,6,4,14",
-    "mt-d2",
-    "gen:amsim:2,9,2,1",
-    "gen:ahtri:85,71",
-    "gen:adexp:0,4,6,7",
-    "gen:aearea:10,3",
-    "gen:addr:19,37",
-    "gen:amfrust:2,1,3,0,19",
-    "gen:amfrust:0,1,1,1,11",
-    "gen:amfrust:2,1,1,1,11",
-    "gen:amfrust:1,1,2,1,2",
-    "gen:amfrust:0,5,1,0,4",
-    "gen:amfrust:2,1,2,0,15:mc",
-    "gen:amfrust:0,3,1,1,12",
-    "gen:amfrust:0,3,1,1,15:w",
-    "gen:amfrust:0,3,1,1,15:w"
-   ]
-  },
-  {
-   "qid": "gen:aodk:2,8,1",
-   "slip": "halfOdd",
-   "failure": "never checked number.decimal-product on its own before teaching",
-   "questions": 41,
-   "end": "escalate",
-   "lessons": [],
-   "stuck": 2,
-   "asked": [
-    "gen:aodk:2,8,1",
-    "gen:lin:3,3,2",
-    "gen:fmulw:4,7,5",
-    "gen:aiintx:1,-8,4,-60,-4",
-    "gen:lin:3,9,8",
-    "gen:fmulw:7,8,5",
-    "gen:aiintx:2,13,2,5,1",
-    "gen:ajimul:-13,-9",
-    "qd-d1",
-    "gen:pow:7,2",
-    "gen:aiint:-26,29,0",
-    "gen:pow:10,2",
-    "qd-d2",
-    "gen:aiint:-23,-22,1",
-    "gen:ajrq:-7,8,3,5,3",
-    "gen:expand:-6,4",
-    "gen:factor:-6,-8",
-    "gen:root:16",
-    "fa-d1",
-    "gen:ahone:3,2,12",
-    "mt-d1",
-    "gen:ajord:8,-5,-8,-1",
-    "gen:ajrq:1,5,-1,4,1",
-    "gen:factor:-7,-3",
-    "fa-d2",
-    "gen:ahone:2,5,1",
-    "mt-d2",
-    "gen:root:50",
-    "gen:expand:-1,3",
-    "gen:ajord:7,-3,2,-7",
-    "gen:aodk:2,8,1",
-    "gen:disc:5,14",
-    "gen:disc:-7,-18",
-    "gen:disc:-1,4",
-    "gen:disc:5,10:mc",
-    "gen:disc:-2,-7",
-    "gen:aodk:0,5,5",
-    "gen:aodkr:1,1,25",
-    "gen:disc:-1,5:mc",
-    "gen:aodk:2,3,19:w",
-    "gen:aodk:2,3,19:w"
-   ]
-  },
-  {
-   "qid": "gen:aodk:1,6,4",
-   "slip": "halfOdd",
-   "failure": "never checked number.decimal-product on its own before teaching",
-   "questions": 41,
-   "end": "escalate",
-   "lessons": [],
-   "stuck": 2,
-   "asked": [
-    "gen:aodk:1,6,4",
-    "gen:lin:3,3,2",
-    "gen:fmulw:4,7,5",
-    "gen:aiintx:1,-8,4,-60,-4",
-    "gen:lin:3,9,8",
-    "gen:fmulw:7,8,5",
-    "gen:aiintx:2,13,2,5,1",
-    "gen:ajimul:-13,-9",
-    "qd-d1",
-    "gen:pow:7,2",
-    "gen:aiint:-26,29,0",
-    "gen:pow:10,2",
-    "qd-d2",
-    "gen:aiint:-23,-22,1",
-    "gen:ajrq:-7,8,3,5,3",
-    "gen:expand:-6,4",
-    "gen:factor:-6,-8",
-    "gen:root:16",
-    "fa-d1",
-    "gen:ahone:3,2,12",
-    "mt-d1",
-    "gen:ajord:8,-5,-8,-1",
-    "gen:ajrq:1,5,-1,4,1",
-    "gen:factor:-7,-3",
-    "fa-d2",
-    "gen:ahone:2,5,1",
-    "mt-d2",
-    "gen:root:50",
-    "gen:expand:-1,3",
-    "gen:ajord:7,-3,2,-7",
-    "gen:aodk:1,6,4",
-    "gen:disc:5,14",
-    "gen:disc:-7,-18",
-    "gen:disc:-1,4",
-    "gen:disc:5,10:mc",
-    "gen:disc:-2,-7",
-    "gen:aodk:0,5,5",
-    "gen:aodkr:1,1,25",
-    "gen:disc:-1,5:mc",
-    "gen:aodk:2,3,19:w",
-    "gen:aodk:2,3,19:w"
-   ]
-  },
-  {
-   "qid": "gen:atvar:20,1,3,5,4,2,2",
-   "slip": "halfOdd",
-   "failure": "taught statistics.dispersion instead of number.decimal-product",
-   "questions": 40,
-   "end": "escalate",
-   "lessons": [
-    "MATH.statistics.dispersion"
-   ],
-   "stuck": 0,
-   "asked": [
-    "gen:atvar:20,1,3,5,4,2,2",
-    "gen:angmean:2,1,32",
-    "gen:mmul:94,7",
-    "gen:adcol3:497,308,0",
-    "gen:aidmul:57,1,14,1",
-    "gen:faddu:1,5,3,8",
-    "gen:angmean:0,2,110",
-    "gen:aidmul:21,2,51,2",
-    "gen:mmul:73,8",
-    "gen:adcol3:725,260,1",
-    "gen:faddu:1,4,1,7",
-    "gen:aiddiv:48,1,25,0",
-    "gen:aiddiv:92,1,10,0:mc",
-    "gen:avstrat:1,18,1",
-    "gen:avfas:2,8,9,2,1,5,1",
-    "gen:aifmul:1,8,9,5,11",
-    "gen:addr:66,15",
-    "gen:acsub2:81,22",
-    "gen:anfreq:120,2,1",
-    "gen:adexp:6,0,6,5",
-    "eq-d2",
-    "fa-d1",
-    "gen:aeind:5,7,6,19",
-    "mt-d1",
-    "gen:acsub2:97,58",
-    "eq-d3",
-    "fa-d2",
-    "gen:aeind:3,6,4,14",
-    "mt-d2",
-    "gen:aifmul:2,1,5,11,12",
-    "gen:anfreq:146,2,1",
-    "gen:adexp:0,4,6,7",
-    "gen:addr:19,37",
-    "gen:atvar:20,1,3,5,4,2,2",
-    "gen:atvar:19,4,1,1,3,2,4",
-    "gen:atvar:10,1,6,1,1,5,6",
-    "gen:atvar:3,4,2,5,5,2,2",
-    "gen:atvar:10,1,4,1,5,4,1",
-    "gen:atvar:1,1,2,3,2,6,2",
-    "gen:atvar:20,1,3,5,4,2,2"
-   ]
-  },
-  {
-   "qid": "gen:amalt:2,8,3,28",
-   "slip": "halfOdd",
-   "failure": "found the gap but showed no lesson",
-   "questions": 38,
+   "questions": 36,
    "end": "escalate",
    "lessons": [],
    "stuck": 0,
    "asked": [
-    "gen:amalt:2,8,3,28",
+    "gen:amalt:0,7,6,20",
+    "gen:mmul:18,3",
+    "gen:fmulw:4,7,5",
     "gen:mmul:94,7",
-    "gen:aidmul:57,1,14,1",
-    "gen:aidmul:21,2,51,2",
-    "gen:mmul:73,8",
-    "gen:aiddiv:48,1,25,0",
-    "gen:aiddiv:92,1,10,0:mc",
+    "gen:fmulw:7,8,5",
     "gen:ajrat:7,6,50,1",
     "gen:ajrat:5,12,75,1",
-    "gen:aifmul:1,8,9,5,11",
     "gen:aeind:5,7,6,19",
+    "fa-d1",
     "mt-d1",
     "gen:aeind:3,6,4,14",
+    "fa-d2",
     "mt-d2",
-    "gen:aifmul:2,1,5,11,12",
-    "gen:amalt:2,8,3,28",
+    "gen:amalt:0,7,6,20",
     "gen:amsim:7,2,3,2",
     "gen:amsim:2,9,2,1",
     "gen:amsim:4,3,0,2",
@@ -1239,6 +708,394 @@
     "wr:sim:chord-products",
     "wr:sim:angle-bisector-thm",
     "wr:sim:converses"
+   ]
+  },
+  {
+   "qid": "gen:aodk:2,8,1",
+   "slip": "halfOdd",
+   "failure": "never checked number.decimal-product on its own before teaching",
+   "questions": 32,
+   "end": "escalate",
+   "lessons": [],
+   "stuck": 0,
+   "asked": [
+    "gen:aodk:2,8,1",
+    "gen:ajimul:-3,-2",
+    "gen:lin:3,3,2",
+    "gen:fmulw:4,7,5",
+    "gen:lin:3,9,8",
+    "gen:aiintx:1,-8,4,-60,-4",
+    "gen:fmulw:7,8,5",
+    "qd-d1",
+    "gen:pow:7,2",
+    "gen:aiint:-26,29,0",
+    "gen:pow:10,2",
+    "qd-d2",
+    "gen:aiint:-23,-22,1",
+    "gen:ajrq:-7,8,3,5,3",
+    "gen:expand:-6,4",
+    "gen:factor:-6,-8",
+    "gen:root:16",
+    "fa-d1",
+    "gen:ahone:3,2,12",
+    "mt-d1",
+    "gen:ajord:8,-5,-8,-1",
+    "gen:ajrq:1,5,-1,4,1",
+    "gen:factor:-7,-3",
+    "fa-d2",
+    "gen:ahone:2,5,1",
+    "mt-d2",
+    "gen:root:50",
+    "gen:expand:-1,3",
+    "gen:ajord:7,-3,2,-7",
+    "gen:aodk:2,8,1",
+    "gen:disc:5,14",
+    "gen:disc:-7,-18"
+   ]
+  },
+  {
+   "qid": "gen:aodk:1,6,4",
+   "slip": "halfOdd",
+   "failure": "never checked number.decimal-product on its own before teaching",
+   "questions": 32,
+   "end": "escalate",
+   "lessons": [],
+   "stuck": 0,
+   "asked": [
+    "gen:aodk:1,6,4",
+    "gen:ajimul:-3,-2",
+    "gen:lin:3,3,2",
+    "gen:fmulw:4,7,5",
+    "gen:lin:3,9,8",
+    "gen:aiintx:1,-8,4,-60,-4",
+    "gen:fmulw:7,8,5",
+    "qd-d1",
+    "gen:pow:7,2",
+    "gen:aiint:-26,29,0",
+    "gen:pow:10,2",
+    "qd-d2",
+    "gen:aiint:-23,-22,1",
+    "gen:ajrq:-7,8,3,5,3",
+    "gen:expand:-6,4",
+    "gen:factor:-6,-8",
+    "gen:root:16",
+    "fa-d1",
+    "gen:ahone:3,2,12",
+    "mt-d1",
+    "gen:ajord:8,-5,-8,-1",
+    "gen:ajrq:1,5,-1,4,1",
+    "gen:factor:-7,-3",
+    "fa-d2",
+    "gen:ahone:2,5,1",
+    "mt-d2",
+    "gen:root:50",
+    "gen:expand:-1,3",
+    "gen:ajord:7,-3,2,-7",
+    "gen:aodk:1,6,4",
+    "gen:disc:5,14",
+    "gen:disc:-7,-18"
+   ]
+  },
+  {
+   "qid": "gen:ammodel:0,1,8,24",
+   "slip": "halfOdd",
+   "failure": "never checked number.decimal-product on its own before teaching",
+   "questions": 32,
+   "end": "escalate",
+   "lessons": [],
+   "stuck": 0,
+   "asked": [
+    "gen:ammodel:0,1,8,24",
+    "gen:adcol3:252,277,0",
+    "gen:mmul:18,3",
+    "gen:avstrat:2,22,0",
+    "mt-d1",
+    "gen:adcol3:497,308,0",
+    "mt-d2",
+    "gen:mul:11,2",
+    "gen:amcone:0,4,0,0",
+    "gen:amcone:0,1,0,1",
+    "gen:addr:66,15",
+    "gen:acsub2:81,22",
+    "gen:adexp:6,0,6,5",
+    "gen:abgroup:7,6",
+    "gen:aeind:5,7,6,19",
+    "gen:aaadd:4,13",
+    "gen:acsub2:97,58",
+    "gen:abgroup:4,3",
+    "gen:aeind:3,6,4,14",
+    "gen:aaadd:5,1",
+    "gen:adexp:0,4,6,7",
+    "gen:addr:19,37",
+    "gen:ammodel:0,1,8,24",
+    "gen:amcombv:0,4,2,19",
+    "gen:amcombv:2,5,14,2",
+    "gen:amcombv:0,1,2,5",
+    "gen:amcombv:0,1,2,4:mc",
+    "gen:amcombv:1,4,8,4",
+    "gen:amcombs:1,3,1,0,12",
+    "gen:amrecast:2,2,20,1,10",
+    "gen:amcube:0,0,29,2,0",
+    "gen:ammodel:0,3,10,16"
+   ]
+  },
+  {
+   "qid": "gen:ammodel:0,1,8,24",
+   "slip": "pointDropped",
+   "failure": "never checked number.decimal-product on its own before teaching",
+   "questions": 32,
+   "end": "escalate",
+   "lessons": [],
+   "stuck": 0,
+   "asked": [
+    "gen:ammodel:0,1,8,24",
+    "gen:adcol3:252,277,0",
+    "gen:mmul:18,3",
+    "gen:avstrat:2,22,0",
+    "mt-d1",
+    "gen:adcol3:497,308,0",
+    "mt-d2",
+    "gen:mul:11,2",
+    "gen:amcone:0,4,0,0",
+    "gen:amcone:0,1,0,1",
+    "gen:addr:66,15",
+    "gen:acsub2:81,22",
+    "gen:adexp:6,0,6,5",
+    "gen:abgroup:7,6",
+    "gen:aeind:5,7,6,19",
+    "gen:aaadd:4,13",
+    "gen:acsub2:97,58",
+    "gen:abgroup:4,3",
+    "gen:aeind:3,6,4,14",
+    "gen:aaadd:5,1",
+    "gen:adexp:0,4,6,7",
+    "gen:addr:19,37",
+    "gen:ammodel:0,1,8,24",
+    "gen:amcombv:0,4,2,19",
+    "gen:amcombv:2,5,14,2",
+    "gen:amcombv:0,1,2,5",
+    "gen:amcombv:0,1,2,4:mc",
+    "gen:amcombv:1,4,8,4",
+    "gen:amcombs:1,3,1,0,12",
+    "gen:amrecast:2,2,20,1,10",
+    "gen:amcube:0,0,29,2,0",
+    "gen:ammodel:0,3,10,16"
+   ]
+  },
+  {
+   "qid": "gen:ammodel:3,4,0,19",
+   "slip": "halfOdd",
+   "failure": "never checked number.decimal-product on its own before teaching",
+   "questions": 32,
+   "end": "escalate",
+   "lessons": [
+    "MATH.measurement.combined-solids"
+   ],
+   "stuck": 0,
+   "asked": [
+    "gen:ammodel:3,4,0,19",
+    "gen:faddu:2,9,3,10",
+    "gen:mmul:18,3",
+    "gen:avstrat:2,22,0",
+    "mt-d1",
+    "mt-d2",
+    "gen:amf2510:0,7,0",
+    "gen:faddu:1,5,3,8",
+    "gen:amcone:0,4,0,0",
+    "gen:amcone:0,1,0,1",
+    "gen:aeind:5,7,6,19",
+    "eq-d2",
+    "fa-d1",
+    "gen:abgroup:7,6",
+    "gen:aaadd:4,13",
+    "gen:aeind:3,6,4,14",
+    "eq-d3",
+    "fa-d2",
+    "gen:abgroup:4,3",
+    "gen:aaadd:5,1",
+    "gen:ammodel:3,4,0,19",
+    "gen:amcombv:0,4,2,19",
+    "gen:amcombv:2,5,14,2",
+    "gen:amcombv:0,1,2,5",
+    "gen:amcombv:0,1,2,4:mc",
+    "gen:amcombv:1,4,8,4",
+    "gen:amcombs:1,3,1,0,12",
+    "gen:amrecast:2,2,20,1,10",
+    "gen:amcube:0,0,29,2,0",
+    "gen:ammodel:0,3,10,16",
+    "gen:amcombv:0,2,2,22",
+    "gen:amcombv:2,3,14,2"
+   ]
+  },
+  {
+   "qid": "gen:atvar:20,3,1,4,2,3,4",
+   "slip": "halfOdd",
+   "failure": "never checked number.decimal-product on its own before teaching",
+   "questions": 32,
+   "end": "escalate",
+   "lessons": [],
+   "stuck": 0,
+   "asked": [
+    "gen:atvar:20,3,1,4,2,3,4",
+    "gen:fmulw:5,10,6",
+    "gen:avfas:4,5,9,0,4,7,1",
+    "gen:adcol3:140,165,0",
+    "gen:mmul:18,3",
+    "gen:angmean:2,1,32",
+    "gen:angmean:0,2,110",
+    "gen:mmul:94,7",
+    "gen:adcol3:497,308,0",
+    "gen:fmulw:4,7,5",
+    "gen:faddu:1,5,3,8",
+    "gen:avstrat:1,18,1",
+    "gen:addr:66,15",
+    "gen:acsub2:81,22",
+    "gen:anfreq:120,2,1",
+    "gen:adexp:6,0,6,5",
+    "eq-d2",
+    "fa-d1",
+    "gen:aeind:5,7,6,19",
+    "mt-d1",
+    "gen:acsub2:97,58",
+    "eq-d3",
+    "fa-d2",
+    "gen:aeind:3,6,4,14",
+    "mt-d2",
+    "gen:anfreq:146,2,1",
+    "gen:adexp:0,4,6,7",
+    "gen:addr:19,37",
+    "gen:atvar:20,3,1,4,2,3,4",
+    "gen:atvar:19,4,1,1,3,2,4",
+    "gen:atvar:10,1,6,1,1,5,6",
+    "gen:atvar:3,4,2,5,5,2,2"
+   ]
+  },
+  {
+   "qid": "gen:atvar:1,5,6,3,6,1,6",
+   "slip": "halfOdd",
+   "failure": "never checked number.decimal-product on its own before teaching",
+   "questions": 32,
+   "end": "escalate",
+   "lessons": [],
+   "stuck": 0,
+   "asked": [
+    "gen:atvar:1,5,6,3,6,1,6",
+    "gen:fmulw:1,12,6",
+    "gen:avfas:4,3,8,3,1,10,1",
+    "gen:adcol3:140,165,0",
+    "gen:mmul:18,3",
+    "gen:angmean:2,1,32",
+    "gen:angmean:0,2,110",
+    "gen:fmulw:4,7,5",
+    "gen:mmul:94,7",
+    "gen:adcol3:497,308,0",
+    "gen:faddu:1,5,3,8",
+    "gen:avstrat:1,18,1",
+    "gen:addr:66,15",
+    "gen:acsub2:81,22",
+    "gen:anfreq:120,2,1",
+    "gen:adexp:6,0,6,5",
+    "eq-d2",
+    "fa-d1",
+    "gen:aeind:5,7,6,19",
+    "mt-d1",
+    "gen:acsub2:97,58",
+    "eq-d3",
+    "fa-d2",
+    "gen:aeind:3,6,4,14",
+    "mt-d2",
+    "gen:anfreq:146,2,1",
+    "gen:adexp:0,4,6,7",
+    "gen:addr:19,37",
+    "gen:atvar:1,5,6,3,6,1,6",
+    "gen:atvar:19,4,1,1,3,2,4",
+    "gen:atvar:10,1,6,1,1,5,6",
+    "gen:atvar:3,4,2,5,5,2,2"
+   ]
+  },
+  {
+   "qid": "gen:atvar:13,4,1,5,5,4,2",
+   "slip": "halfOdd",
+   "failure": "never checked number.decimal-product on its own before teaching",
+   "questions": 32,
+   "end": "escalate",
+   "lessons": [],
+   "stuck": 0,
+   "asked": [
+    "gen:atvar:13,4,1,5,5,4,2",
+    "gen:fmulw:4,10,5",
+    "gen:avfas:4,5,9,0,4,7,1",
+    "gen:adcol3:140,165,0",
+    "gen:mmul:18,3",
+    "gen:angmean:2,1,32",
+    "gen:angmean:0,2,110",
+    "gen:mmul:94,7",
+    "gen:adcol3:497,308,0",
+    "gen:fmulw:4,7,5",
+    "gen:faddu:1,5,3,8",
+    "gen:avstrat:1,18,1",
+    "gen:addr:66,15",
+    "gen:acsub2:81,22",
+    "gen:anfreq:120,2,1",
+    "gen:adexp:6,0,6,5",
+    "eq-d2",
+    "fa-d1",
+    "gen:aeind:5,7,6,19",
+    "mt-d1",
+    "gen:acsub2:97,58",
+    "eq-d3",
+    "fa-d2",
+    "gen:aeind:3,6,4,14",
+    "mt-d2",
+    "gen:anfreq:146,2,1",
+    "gen:adexp:0,4,6,7",
+    "gen:addr:19,37",
+    "gen:atvar:13,4,1,5,5,4,2",
+    "gen:atvar:19,4,1,1,3,2,4",
+    "gen:atvar:10,1,6,1,1,5,6",
+    "gen:atvar:3,4,2,5,5,2,2"
+   ]
+  },
+  {
+   "qid": "gen:amfrust:2,4,1,1,6",
+   "slip": "halfOdd",
+   "failure": "never checked number.decimal-product on its own before teaching",
+   "questions": 31,
+   "end": "escalate",
+   "lessons": [],
+   "stuck": 0,
+   "asked": [
+    "gen:amfrust:2,4,1,1,6",
+    "gen:fmulw:9,12,8",
+    "gen:faddu:2,9,3,10",
+    "gen:adcol3:180,721,0",
+    "gen:avstrat:2,22,0",
+    "gen:ahpyth:36,77,2",
+    "gen:aicircum:35,1,1",
+    "gen:aicircum:50,0,1",
+    "gen:mmul:94,7",
+    "gen:adcol3:497,308,0",
+    "gen:ahpyth:21,28,0",
+    "gen:fmulw:4,7,5",
+    "gen:faddu:1,5,3,8",
+    "gen:amsim:7,2,3,2",
+    "gen:aftri:2,36",
+    "gen:addr:66,15",
+    "gen:acsub2:81,22",
+    "gen:ahtri:36,26",
+    "gen:aecirc:0,60",
+    "gen:adexp:6,0,6,5",
+    "eq-d2",
+    "gen:aearea:3,10",
+    "gen:aeind:5,7,6,19",
+    "fa-d1",
+    "mt-d1",
+    "gen:acsub2:97,58",
+    "gen:aftri:0,32",
+    "gen:aecirc:1,16",
+    "eq-d3",
+    "gen:aeind:3,6,4,14",
+    "fa-d2"
    ]
   }
  ],
@@ -1342,11 +1199,11 @@
    "workerDisagrees": 0,
    "noSlipChanges": 1,
    "pairs": 13,
-   "foundAndFixed": 6,
-   "rate": 46.2,
+   "foundAndFixed": 7,
+   "rate": 53.8,
    "gapFound": 7,
-   "rightTeaching": 6,
-   "returned": 6
+   "rightTeaching": 7,
+   "returned": 7
   },
   {
    "skill": "MATH.number.modular-arithmetic",
@@ -1432,11 +1289,11 @@
    "workerDisagrees": 0,
    "noSlipChanges": 1,
    "pairs": 2,
-   "foundAndFixed": 2,
-   "rate": 100,
-   "gapFound": 2,
-   "rightTeaching": 2,
-   "returned": 2
+   "foundAndFixed": 1,
+   "rate": 50,
+   "gapFound": 1,
+   "rightTeaching": 1,
+   "returned": 1
   },
   {
    "skill": "MATH.algebra.linear-systems-three-variables",
@@ -1507,11 +1364,11 @@
    "workerDisagrees": 0,
    "noSlipChanges": 1,
    "pairs": 4,
-   "foundAndFixed": 1,
-   "rate": 25,
+   "foundAndFixed": 2,
+   "rate": 50,
    "gapFound": 3,
-   "rightTeaching": 1,
-   "returned": 2
+   "rightTeaching": 2,
+   "returned": 3
   },
   {
    "skill": "MATH.algebra.polynomial-zeros",
@@ -1537,11 +1394,11 @@
    "workerDisagrees": 0,
    "noSlipChanges": 6,
    "pairs": 5,
-   "foundAndFixed": 1,
-   "rate": 20,
+   "foundAndFixed": 2,
+   "rate": 40,
    "gapFound": 3,
-   "rightTeaching": 1,
-   "returned": 2
+   "rightTeaching": 2,
+   "returned": 3
   },
   {
    "skill": "MATH.algebra.inverse-proportion",
@@ -1612,11 +1469,11 @@
    "workerDisagrees": 0,
    "noSlipChanges": 2,
    "pairs": 22,
-   "foundAndFixed": 6,
-   "rate": 27.3,
-   "gapFound": 19,
-   "rightTeaching": 6,
-   "returned": 19
+   "foundAndFixed": 17,
+   "rate": 77.3,
+   "gapFound": 17,
+   "rightTeaching": 17,
+   "returned": 17
   },
   {
    "skill": "MATH.geometry.scaled-construction",
@@ -1642,11 +1499,11 @@
    "workerDisagrees": 0,
    "noSlipChanges": 0,
    "pairs": 4,
-   "foundAndFixed": 2,
-   "rate": 50,
+   "foundAndFixed": 3,
+   "rate": 75,
    "gapFound": 3,
-   "rightTeaching": 2,
-   "returned": 2
+   "rightTeaching": 3,
+   "returned": 3
   },
   {
    "skill": "MATH.geometry.triangle-proof",
@@ -1747,11 +1604,11 @@
    "workerDisagrees": 0,
    "noSlipChanges": 0,
    "pairs": 2,
-   "foundAndFixed": 1,
-   "rate": 50,
+   "foundAndFixed": 2,
+   "rate": 100,
    "gapFound": 2,
-   "rightTeaching": 1,
-   "returned": 1
+   "rightTeaching": 2,
+   "returned": 2
   },
   {
    "skill": "MATH.measurement.cylinder",
@@ -1792,11 +1649,11 @@
    "workerDisagrees": 0,
    "noSlipChanges": 0,
    "pairs": 10,
-   "foundAndFixed": 6,
-   "rate": 60,
+   "foundAndFixed": 7,
+   "rate": 70,
    "gapFound": 7,
-   "rightTeaching": 6,
-   "returned": 6
+   "rightTeaching": 7,
+   "returned": 7
   },
   {
    "skill": "MATH.statistics.dispersion",
@@ -1807,11 +1664,11 @@
    "workerDisagrees": 0,
    "noSlipChanges": 0,
    "pairs": 10,
-   "foundAndFixed": 6,
-   "rate": 60,
+   "foundAndFixed": 7,
+   "rate": 70,
    "gapFound": 7,
-   "rightTeaching": 6,
-   "returned": 6
+   "rightTeaching": 7,
+   "returned": 7
   },
   {
    "skill": "MATH.probability.classical",
@@ -1822,11 +1679,11 @@
    "workerDisagrees": 0,
    "noSlipChanges": 0,
    "pairs": 6,
-   "foundAndFixed": 0,
-   "rate": 0,
+   "foundAndFixed": 1,
+   "rate": 16.7,
    "gapFound": 1,
-   "rightTeaching": 0,
-   "returned": 0
+   "rightTeaching": 1,
+   "returned": 1
   },
   {
    "skill": "MATH.probability.sample-space",
@@ -1882,11 +1739,11 @@
    "workerDisagrees": 0,
    "noSlipChanges": 0,
    "pairs": 13,
-   "foundAndFixed": 8,
-   "rate": 61.5,
-   "gapFound": 8,
-   "rightTeaching": 8,
-   "returned": 8
+   "foundAndFixed": 12,
+   "rate": 92.3,
+   "gapFound": 12,
+   "rightTeaching": 12,
+   "returned": 12
   },
   {
    "skill": "MATH.coordinate.distance",
@@ -1981,7 +1838,7 @@
    "lessons": [
     "MATH.algebra.function-operations"
    ],
-   "s": 2.7
+   "s": 2.3
   },
   {
    "qid": "gen:alfop:3,4,-4,3,-5,3",
@@ -1997,7 +1854,7 @@
    "failure": "never checked number.multi-digit-add-subtract on its own before teaching",
    "gapQuestion": null,
    "lessons": [],
-   "s": 3.8
+   "s": 3.7
   },
   {
    "qid": "gen:alcomp:3,3,-1,0,0",
@@ -2015,7 +1872,7 @@
    "lessons": [
     "MATH.algebra.function-operations"
    ],
-   "s": 0.8
+   "s": 0.6
   },
   {
    "qid": "gen:alcomp:3,3,-1,0,0",
@@ -2031,7 +1888,7 @@
    "failure": "never checked number.integer-add on its own before teaching",
    "gapQuestion": null,
    "lessons": [],
-   "s": 1.9
+   "s": 2.1
   },
   {
    "qid": "gen:alfop:3,4,1,1,3,3",
@@ -2047,7 +1904,7 @@
    "failure": "never checked number.decimal-product on its own before teaching",
    "gapQuestion": null,
    "lessons": [],
-   "s": 6.3
+   "s": 5.8
   },
   {
    "qid": "gen:alfop:4,3,-6,1,5,0",
@@ -2065,7 +1922,7 @@
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 15.3
+   "s": 12.7
   },
   {
    "qid": "gen:alfop:1,-3,-6,2,6,-2",
@@ -2083,7 +1940,7 @@
    "lessons": [
     "MATH.algebra.function-operations"
    ],
-   "s": 6.6
+   "s": 6.7
   },
   {
    "qid": "gen:alfop:1,-3,-6,2,6,-2",
@@ -2101,7 +1958,7 @@
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 4
+   "s": 3.3
   },
   {
    "qid": "gen:alfop:2,3,5,2,-5,-3",
@@ -2112,14 +1969,14 @@
    "back": true,
    "end": "solved_after_help",
    "questions": 16,
-   "between": 4,
+   "between": 3,
    "stuck": 0,
    "failure": null,
    "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 5
+   "s": 3.7
   },
   {
    "qid": "gen:alfop:2,3,5,2,-5,-3",
@@ -2129,7 +1986,7 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 18,
+   "questions": 17,
    "between": 1,
    "stuck": 0,
    "failure": null,
@@ -2137,7 +1994,7 @@
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 7.3
+   "s": 5.6
   },
   {
    "qid": "gen:alfop:4,3,-1,2,5,0",
@@ -2155,23 +2012,25 @@
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 9.9
+   "s": 7.6
   },
   {
    "qid": "gen:alfop:3,2,0,3,2,1",
    "slip": "halfOdd",
    "skill": "MATH.algebra.function-operations",
    "gap": true,
-   "teach": false,
-   "back": false,
-   "end": "escalate",
-   "questions": 21,
-   "between": null,
-   "stuck": 2,
-   "failure": "found the gap but showed no lesson",
-   "gapQuestion": "gen:aiddiv:48,1,25,0",
-   "lessons": [],
-   "s": 8
+   "teach": true,
+   "back": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "between": 2,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:aiddiv:9,1,30,0",
+   "lessons": [
+    "MATH.number.decimal-product"
+   ],
+   "s": 3.5
   },
   {
    "qid": "gen:alfop:4,-4,5,2,1,0",
@@ -2189,7 +2048,7 @@
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 8.5
+   "s": 7.9
   },
   {
    "qid": "gen:anmod:213,8",
@@ -2199,15 +2058,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 19,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:725,260,1",
+   "gapQuestion": "gen:adcol3:286,239,1",
    "lessons": [
-    "MATH.number.subtraction-regroup"
+    "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 3.6
+   "s": 1.1
   },
   {
    "qid": "gen:anmod:-70,11",
@@ -2217,15 +2076,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 14,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajidiv:-9,-8",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 2.4
+   "s": 0.7
   },
   {
    "qid": "gen:anmod:-70,11",
@@ -2235,15 +2094,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 15,
+   "questions": 9,
    "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiint:-23,-22,1",
+   "gapQuestion": "gen:aiint:-14,-40,1",
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 3.1
+   "s": 0.6
   },
   {
    "qid": "gen:auaps:47,9,18",
@@ -2253,15 +2112,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 11,
-   "between": 1,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:497,308,0",
+   "gapQuestion": "gen:adcol3:140,165,0",
    "lessons": [
     "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 3.9
+   "s": 2.4
   },
   {
    "qid": "gen:auaps:47,9,18",
@@ -2271,15 +2130,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 18,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:725,260,1",
+   "gapQuestion": "gen:adcol3:286,239,1",
    "lessons": [
-    "MATH.number.subtraction-regroup"
+    "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 9.6
+   "s": 1.5
   },
   {
    "qid": "gen:auaps:54,8,21",
@@ -2289,15 +2148,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 18,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:725,260,1",
+   "gapQuestion": "gen:adcol3:286,239,1",
    "lessons": [
-    "MATH.number.subtraction-regroup"
+    "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 9.6
+   "s": 1.1
   },
   {
    "qid": "gen:apn:4,6,19",
@@ -2307,15 +2166,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 10,
-   "between": 1,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:497,308,0",
+   "gapQuestion": "gen:adcol3:140,165,0",
    "lessons": [
     "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 2.7
+   "s": 2.1
   },
   {
    "qid": "gen:apn:4,6,19",
@@ -2325,15 +2184,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 18,
+   "questions": 17,
    "between": 3,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:725,260,1",
+   "gapQuestion": "gen:acsub2:81,22",
    "lessons": [
     "MATH.number.subtraction-regroup"
    ],
-   "s": 4.3
+   "s": 3
   },
   {
    "qid": "gen:apn:9,8,6",
@@ -2351,7 +2210,7 @@
    "lessons": [
     "MATH.algebra.arithmetic-sequences"
    ],
-   "s": 1.4
+   "s": 1.1
   },
   {
    "qid": "gen:apn:17,6,7",
@@ -2361,15 +2220,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 10,
-   "between": 1,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:497,308,0",
+   "gapQuestion": "gen:adcol3:140,165,0",
    "lessons": [
     "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 2.3
+   "s": 1.2
   },
   {
    "qid": "gen:apn:17,6,7",
@@ -2379,15 +2238,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 19,
+   "questions": 18,
    "between": 3,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:725,260,1",
+   "gapQuestion": "gen:acsub2:81,22",
    "lessons": [
     "MATH.number.subtraction-regroup"
    ],
-   "s": 3.3
+   "s": 2.9
   },
   {
    "qid": "gen:auapk:1,-1,4,24,2",
@@ -2397,15 +2256,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 15,
+   "questions": 7,
    "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiint:-23,-22,1",
+   "gapQuestion": "gen:aiint:3,-10,1",
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 3.7
+   "s": 1.6
   },
   {
    "qid": "gen:auapk:1,-1,4,24,2",
@@ -2415,7 +2274,7 @@
    "teach": false,
    "back": false,
    "end": "escalate",
-   "questions": 20,
+   "questions": 19,
    "between": null,
    "stuck": 0,
    "failure": "never checked number.multi-digit-add-subtract on its own before teaching",
@@ -2423,7 +2282,7 @@
    "lessons": [
     "MATH.algebra.arithmetic-sequences"
    ],
-   "s": 4.9
+   "s": 2.5
   },
   {
    "qid": "gen:aogpsum:6,2,3",
@@ -2439,7 +2298,7 @@
    "failure": "never checked number.multi-digit-add-subtract on its own before teaching",
    "gapQuestion": null,
    "lessons": [],
-   "s": 3.7
+   "s": 2.9
   },
   {
    "qid": "gen:aogpsum:7,3,8",
@@ -2455,7 +2314,7 @@
    "failure": "never checked number.multi-digit-add-subtract on its own before teaching",
    "gapQuestion": null,
    "lessons": [],
-   "s": 2
+   "s": 3
   },
   {
    "qid": "gen:aogp:2,-3,8",
@@ -2465,15 +2324,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 15,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajidiv:-4,-2",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 3.4
+   "s": 1.7
   },
   {
    "qid": "gen:aogpsum:2,-2,5",
@@ -2483,15 +2342,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 15,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajidiv:-4,-2",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 3.4
+   "s": 0.9
   },
   {
    "qid": "gen:aogpsum:2,-2,5",
@@ -2501,7 +2360,7 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 17,
+   "questions": 16,
    "between": 1,
    "stuck": 0,
    "failure": null,
@@ -2509,7 +2368,7 @@
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 3.2
+   "s": 2.2
   },
   {
    "qid": "gen:alsys:2,-2,2,3,4,-2",
@@ -2519,49 +2378,52 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 16,
-   "between": 4,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajimul:3,-2",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 12
+   "s": 8.1
   },
   {
    "qid": "gen:alsys:2,-2,2,3,4,-2",
    "slip": "subNeg",
    "skill": "MATH.algebra.linear-systems",
-   "gap": true,
-   "teach": true,
-   "back": true,
-   "end": "solved_after_help",
-   "questions": 17,
-   "between": 2,
+   "gap": false,
+   "teach": false,
+   "back": false,
+   "end": "escalate",
+   "questions": 27,
+   "between": null,
    "stuck": 0,
-   "failure": null,
-   "gapQuestion": "gen:aiint:-23,-22,1",
+   "failure": "checked number.integer-add, but never the slip's own operation",
+   "gapQuestion": null,
    "lessons": [
-    "MATH.number.integer-add"
+    "MATH.algebra.linear-systems",
+    "MATH.algebra.linear-systems"
    ],
-   "s": 14.4
+   "s": 20.1
   },
   {
    "qid": "gen:auqcs:1,10",
    "slip": "halfOdd",
    "skill": "MATH.algebra.quadratics",
    "gap": true,
-   "teach": false,
-   "back": false,
-   "end": "escalate",
-   "questions": 34,
-   "between": null,
+   "teach": true,
+   "back": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
-   "failure": "found the gap but showed no lesson",
-   "gapQuestion": "gen:aiddiv:48,1,25,0",
-   "lessons": [],
-   "s": 10.9
+   "failure": null,
+   "gapQuestion": "gen:aiddiv:9,1,30,0",
+   "lessons": [
+    "MATH.number.decimal-product"
+   ],
+   "s": 4.8
   },
   {
    "qid": "gen:auqcs:1,10",
@@ -2572,14 +2434,14 @@
    "back": true,
    "end": "solved_after_help",
    "questions": 12,
-   "between": 4,
+   "between": 2,
    "stuck": 0,
    "failure": null,
    "gapQuestion": "gen:aidmul:57,1,14,1",
    "lessons": [
     "MATH.number.decimal-product"
    ],
-   "s": 7.8
+   "s": 4.2
   },
   {
    "qid": "gen:auqcs:-7,-11",
@@ -2598,7 +2460,7 @@
     "MATH.algebra.quadratics",
     "MATH.number.integer-multiply"
    ],
-   "s": 26
+   "s": 19.4
   },
   {
    "qid": "gen:auqcs:-7,-11",
@@ -2608,13 +2470,13 @@
    "teach": false,
    "back": false,
    "end": "escalate",
-   "questions": 28,
+   "questions": 26,
    "between": null,
    "stuck": 0,
    "failure": "never checked number.decimal-product on its own before teaching",
    "gapQuestion": null,
    "lessons": [],
-   "s": 10.3
+   "s": 8
   },
   {
    "qid": "gen:aodk:2,8,1",
@@ -2624,13 +2486,13 @@
    "teach": false,
    "back": false,
    "end": "escalate",
-   "questions": 41,
+   "questions": 32,
    "between": null,
-   "stuck": 2,
+   "stuck": 0,
    "failure": "never checked number.decimal-product on its own before teaching",
    "gapQuestion": null,
    "lessons": [],
-   "s": 12.9
+   "s": 5.6
   },
   {
    "qid": "gen:disc:-2,-11",
@@ -2649,7 +2511,7 @@
     "MATH.number.integer-add",
     "MATH.number.integer-multiply"
    ],
-   "s": 4.2
+   "s": 5.2
   },
   {
    "qid": "gen:disc:-2,-11",
@@ -2677,29 +2539,31 @@
    "teach": false,
    "back": false,
    "end": "escalate",
-   "questions": 41,
+   "questions": 32,
    "between": null,
-   "stuck": 2,
+   "stuck": 0,
    "failure": "never checked number.decimal-product on its own before teaching",
    "gapQuestion": null,
    "lessons": [],
-   "s": 9.9
+   "s": 6.4
   },
   {
    "qid": "gen:aodk:2,9,15",
    "slip": "halfOdd",
    "skill": "MATH.algebra.quadratic-discriminant",
    "gap": true,
-   "teach": false,
-   "back": false,
-   "end": "escalate",
-   "questions": 47,
-   "between": null,
-   "stuck": 2,
-   "failure": "found the gap but showed no lesson",
-   "gapQuestion": "gen:aiddiv:48,1,25,0",
-   "lessons": [],
-   "s": 17.9
+   "teach": true,
+   "back": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "between": 2,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:aiddiv:72,1,25,0",
+   "lessons": [
+    "MATH.number.decimal-product"
+   ],
+   "s": 2.5
   },
   {
    "qid": "gen:apmeq:2,-2,-4,5",
@@ -2709,15 +2573,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 14,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajidiv:-4,-2",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 14.6
+   "s": 9.2
   },
   {
    "qid": "gen:apmeq:2,0,1,3",
@@ -2727,51 +2591,51 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 12,
-   "between": 1,
-   "stuck": 0,
-   "failure": null,
-   "gapQuestion": "gen:aiint:-26,29,0",
-   "lessons": [
-    "MATH.number.integer-add"
-   ],
-   "s": 14
-  },
-  {
-   "qid": "gen:apmeq:2,-1,-5,-2",
-   "slip": "signMul",
-   "skill": "MATH.algebra.matrices",
-   "gap": true,
-   "teach": true,
-   "back": true,
-   "end": "solved_after_help",
-   "questions": 14,
-   "between": 3,
-   "stuck": 0,
-   "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
-   "lessons": [
-    "MATH.number.integer-multiply"
-   ],
-   "s": 10.1
-  },
-  {
-   "qid": "gen:apmeq:2,-1,-5,-2",
-   "slip": "negPlusPos",
-   "skill": "MATH.algebra.matrices",
-   "gap": true,
-   "teach": true,
-   "back": true,
-   "end": "solved_after_help",
-   "questions": 14,
+   "questions": 7,
    "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiint:-26,29,0",
+   "gapQuestion": "gen:aiint:-3,1,0",
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 9.9
+   "s": 9
+  },
+  {
+   "qid": "gen:apmeq:2,-1,-5,-2",
+   "slip": "signMul",
+   "skill": "MATH.algebra.matrices",
+   "gap": true,
+   "teach": true,
+   "back": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "between": 2,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:ajidiv:-2,-6",
+   "lessons": [
+    "MATH.number.integer-multiply"
+   ],
+   "s": 6.3
+  },
+  {
+   "qid": "gen:apmeq:2,-1,-5,-2",
+   "slip": "negPlusPos",
+   "skill": "MATH.algebra.matrices",
+   "gap": true,
+   "teach": true,
+   "back": true,
+   "end": "solved_after_help",
+   "questions": 9,
+   "between": 2,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:aiint:-8,4,0",
+   "lessons": [
+    "MATH.number.integer-add"
+   ],
+   "s": 6.5
   },
   {
    "qid": "gen:apmeq:2,0,-4,1",
@@ -2781,15 +2645,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 14,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajidiv:-4,-2",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 10.7
+   "s": 6.7
   },
   {
    "qid": "gen:apmeq:2,0,-4,1",
@@ -2799,15 +2663,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 13,
-   "between": 1,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiint:-26,29,0",
+   "gapQuestion": "gen:aiint:-3,1,0",
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 10.1
+   "s": 6
   },
   {
    "qid": "gen:apmmul:2,-1,-2,4,-3,0,4,2",
@@ -2825,7 +2689,7 @@
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 13.3
+   "s": 12.7
   },
   {
    "qid": "gen:apmmul:2,-1,-2,4,-3,0,4,2",
@@ -2835,7 +2699,7 @@
    "teach": false,
    "back": false,
    "end": "escalate",
-   "questions": 18,
+   "questions": 16,
    "between": null,
    "stuck": 0,
    "failure": "never checked number.multi-digit-add-subtract on its own before teaching",
@@ -2843,7 +2707,7 @@
    "lessons": [
     "MATH.algebra.matrices"
    ],
-   "s": 10.4
+   "s": 7.8
   },
   {
    "qid": "gen:apmmul:-1,-3,-3,1,4,4,-1,-2",
@@ -2861,7 +2725,7 @@
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 14.1
+   "s": 12.2
   },
   {
    "qid": "gen:apmmul:-1,-3,-3,1,4,4,-1,-2",
@@ -2871,15 +2735,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 12,
-   "between": 1,
+   "questions": 9,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiint:-26,29,0",
+   "gapQuestion": "gen:aiint:-3,1,0",
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 16.5
+   "s": 7.3
   },
   {
    "qid": "gen:apmeq:2,-5,3,-5",
@@ -2889,15 +2753,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 12,
-   "between": 1,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiint:-26,29,0",
+   "gapQuestion": "gen:aiint:-8,4,0",
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 8.9
+   "s": 5.6
   },
   {
    "qid": "gen:apmeq:2,-4,-6,-5",
@@ -2907,15 +2771,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 14,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajidiv:-2,-6",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 9.6
+   "s": 5.1
   },
   {
    "qid": "gen:apmeq:2,-4,-6,-5",
@@ -2925,15 +2789,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 13,
-   "between": 1,
+   "questions": 9,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiint:-26,29,0",
+   "gapQuestion": "gen:aiint:-8,4,0",
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 8.8
+   "s": 6.2
   },
   {
    "qid": "gen:apmlin:3,1,2,3,0,-1,-3,-6,-5,0",
@@ -2943,15 +2807,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 14,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajidiv:-4,-2",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 10.2
+   "s": 20.3
   },
   {
    "qid": "gen:apmeq:2,6,-6,4",
@@ -2961,15 +2825,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 14,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajidiv:-2,-6",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 8.5
+   "s": 5.9
   },
   {
    "qid": "gen:apmlin:3,0,0,-2,-4,-1,-2,-4,6,-3",
@@ -2979,15 +2843,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 14,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajidiv:-4,-2",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 16.2
+   "s": 20.9
   },
   {
    "qid": "gen:apmlin:3,0,0,-2,-4,-1,-2,-4,6,-3",
@@ -2997,15 +2861,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 15,
+   "questions": 8,
    "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiint:-23,-22,1",
+   "gapQuestion": "gen:aiint:-2,-1,1",
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 16.5
+   "s": 12.1
   },
   {
    "qid": "gen:apmeq:2,6,4,0",
@@ -3015,34 +2879,33 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 12,
-   "between": 1,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiint:-26,29,0",
+   "gapQuestion": "gen:aiint:-3,1,0",
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 9
+   "s": 5.1
   },
   {
    "qid": "gen:aqtrab:-1,1,-2,-3,4,-3,-2,0",
    "slip": "signMul",
    "skill": "MATH.matrices.transpose-symmetry",
    "gap": true,
-   "teach": false,
+   "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 22,
-   "between": 9,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
-   "failure": "also taught algebra.matrices",
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "failure": null,
+   "gapQuestion": "gen:ajimul:4,-4",
    "lessons": [
-    "MATH.number.integer-multiply",
-    "MATH.algebra.matrices"
+    "MATH.number.integer-multiply"
    ],
-   "s": 35.1
+   "s": 6.5
   },
   {
    "qid": "gen:aqtrab:-1,1,-2,-3,4,-3,-2,0",
@@ -3052,91 +2915,87 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 16,
-   "between": 1,
+   "questions": 10,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiint:-26,29,0",
+   "gapQuestion": "gen:aiint:-8,4,0",
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 14.8
+   "s": 4
   },
   {
    "qid": "gen:aqtrab:-3,1,2,3,3,-3,2,-1",
    "slip": "signMul",
    "skill": "MATH.matrices.transpose-symmetry",
    "gap": true,
-   "teach": false,
+   "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 22,
-   "between": 9,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
-   "failure": "also taught algebra.matrices",
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "failure": null,
+   "gapQuestion": "gen:ajimul:3,-2",
    "lessons": [
-    "MATH.number.integer-multiply",
-    "MATH.algebra.matrices"
+    "MATH.number.integer-multiply"
    ],
-   "s": 33.4
+   "s": 5.3
   },
   {
    "qid": "gen:aqtrab:-3,1,2,3,3,-3,2,-1",
    "slip": "negPlusPos",
    "skill": "MATH.matrices.transpose-symmetry",
    "gap": true,
-   "teach": false,
+   "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 21,
-   "between": 6,
+   "questions": 9,
+   "between": 2,
    "stuck": 0,
-   "failure": "also taught algebra.matrices",
-   "gapQuestion": "gen:aiint:-26,29,0",
+   "failure": null,
+   "gapQuestion": "gen:aiint:-8,4,0",
    "lessons": [
-    "MATH.number.integer-add",
-    "MATH.algebra.matrices"
+    "MATH.number.integer-add"
    ],
-   "s": 23.9
+   "s": 2.9
   },
   {
    "qid": "gen:aqtrab:-2,-1,-2,2,-2,-1,-3,0",
    "slip": "signMul",
    "skill": "MATH.matrices.transpose-symmetry",
    "gap": true,
-   "teach": false,
+   "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 22,
-   "between": 9,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
-   "failure": "also taught algebra.matrices",
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "failure": null,
+   "gapQuestion": "gen:ajimul:3,-2",
    "lessons": [
-    "MATH.number.integer-multiply",
-    "MATH.algebra.matrices"
+    "MATH.number.integer-multiply"
    ],
-   "s": 25.8
+   "s": 2.7
   },
   {
    "qid": "gen:aqtrab:1,-2,-2,-2,0,4,-2,3",
    "slip": "signMul",
    "skill": "MATH.matrices.transpose-symmetry",
    "gap": true,
-   "teach": false,
+   "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 22,
-   "between": 9,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
-   "failure": "also taught algebra.matrices",
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "failure": null,
+   "gapQuestion": "gen:ajimul:3,-2",
    "lessons": [
-    "MATH.number.integer-multiply",
-    "MATH.algebra.matrices"
+    "MATH.number.integer-multiply"
    ],
-   "s": 31.9
+   "s": 5.8
   },
   {
    "qid": "gen:aqtrab:-2,1,1,3,0,1,-3,2",
@@ -3146,53 +3005,51 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 16,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajimul:3,-2",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 13.5
+   "s": 6.1
   },
   {
    "qid": "gen:aqtrab:-2,1,1,3,0,1,-3,2",
    "slip": "negPlusPos",
    "skill": "MATH.matrices.transpose-symmetry",
    "gap": true,
-   "teach": false,
+   "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 21,
-   "between": 6,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
-   "failure": "also taught algebra.matrices",
-   "gapQuestion": "gen:aiint:-26,29,0",
+   "failure": null,
+   "gapQuestion": "gen:aiint:-3,1,0",
    "lessons": [
-    "MATH.number.integer-add",
-    "MATH.algebra.matrices"
+    "MATH.number.integer-add"
    ],
-   "s": 23.2
+   "s": 3.3
   },
   {
    "qid": "gen:aqtrab:-1,-1,0,-2,2,-1,2,-1",
    "slip": "signMul",
    "skill": "MATH.matrices.transpose-symmetry",
    "gap": true,
-   "teach": false,
+   "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 22,
-   "between": 9,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
-   "failure": "also taught algebra.matrices",
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "failure": null,
+   "gapQuestion": "gen:ajimul:3,-2",
    "lessons": [
-    "MATH.number.integer-multiply",
-    "MATH.algebra.matrices"
+    "MATH.number.integer-multiply"
    ],
-   "s": 32.2
+   "s": 6.3
   },
   {
    "qid": "gen:aqtrab:2,1,2,2,-2,-3,-1,-1",
@@ -3202,15 +3059,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 16,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajimul:3,-2",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 19.2
+   "s": 5.4
   },
   {
    "qid": "gen:aqtrab:1,4,3,-1,-1,0,1,1",
@@ -3220,124 +3077,121 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 16,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajimul:3,-2",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 16.6
+   "s": 5.7
   },
   {
    "qid": "gen:aqtrab:1,4,3,-1,-1,0,1,1",
    "slip": "negPlusPos",
    "skill": "MATH.matrices.transpose-symmetry",
    "gap": true,
-   "teach": false,
-   "back": true,
-   "end": "solved_after_help",
-   "questions": 21,
-   "between": 6,
-   "stuck": 0,
-   "failure": "also taught algebra.matrices",
-   "gapQuestion": "gen:aiint:-26,29,0",
-   "lessons": [
-    "MATH.number.integer-add",
-    "MATH.algebra.matrices"
-   ],
-   "s": 20.6
-  },
-  {
-   "qid": "gen:aqtrab:-3,4,-3,-3,-3,4,4,-1",
-   "slip": "signMul",
-   "skill": "MATH.matrices.transpose-symmetry",
-   "gap": true,
-   "teach": false,
-   "back": true,
-   "end": "solved_after_help",
-   "questions": 22,
-   "between": 9,
-   "stuck": 0,
-   "failure": "also taught algebra.matrices",
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
-   "lessons": [
-    "MATH.number.integer-multiply",
-    "MATH.algebra.matrices"
-   ],
-   "s": 33.5
-  },
-  {
-   "qid": "gen:aqtrab:-3,4,-3,-3,-3,4,4,-1",
-   "slip": "negPlusPos",
-   "skill": "MATH.matrices.transpose-symmetry",
-   "gap": true,
-   "teach": false,
-   "back": true,
-   "end": "solved_after_help",
-   "questions": 21,
-   "between": 6,
-   "stuck": 0,
-   "failure": "also taught algebra.matrices",
-   "gapQuestion": "gen:aiint:-26,29,0",
-   "lessons": [
-    "MATH.number.integer-add",
-    "MATH.algebra.matrices"
-   ],
-   "s": 23.7
-  },
-  {
-   "qid": "gen:aqtrab:-3,4,-3,-3,-3,4,4,-1",
-   "slip": "dropCarry",
-   "skill": "MATH.matrices.transpose-symmetry",
-   "gap": false,
-   "teach": false,
-   "back": false,
-   "end": "escalate",
-   "questions": 19,
-   "between": null,
-   "stuck": 0,
-   "failure": "never checked number.multi-digit-add-subtract on its own before teaching",
-   "gapQuestion": null,
-   "lessons": [],
-   "s": 9.8
-  },
-  {
-   "qid": "gen:aqtrab:-3,1,4,4,0,1,3,4",
-   "slip": "signMul",
-   "skill": "MATH.matrices.transpose-symmetry",
-   "gap": true,
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 16,
-   "between": 3,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
-   "lessons": [
-    "MATH.number.integer-multiply"
-   ],
-   "s": 12.6
-  },
-  {
-   "qid": "gen:aqtrab:-3,1,4,4,0,1,3,4",
-   "slip": "negPlusPos",
-   "skill": "MATH.matrices.transpose-symmetry",
-   "gap": true,
-   "teach": true,
-   "back": true,
-   "end": "solved_after_help",
-   "questions": 16,
-   "between": 1,
-   "stuck": 0,
-   "failure": null,
-   "gapQuestion": "gen:aiint:-26,29,0",
+   "gapQuestion": "gen:aiint:-3,1,0",
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 11.1
+   "s": 3.6
+  },
+  {
+   "qid": "gen:aqtrab:-3,4,-3,-3,-3,4,4,-1",
+   "slip": "signMul",
+   "skill": "MATH.matrices.transpose-symmetry",
+   "gap": true,
+   "teach": true,
+   "back": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "between": 2,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:ajimul:4,-4",
+   "lessons": [
+    "MATH.number.integer-multiply"
+   ],
+   "s": 4.5
+  },
+  {
+   "qid": "gen:aqtrab:-3,4,-3,-3,-3,4,4,-1",
+   "slip": "negPlusPos",
+   "skill": "MATH.matrices.transpose-symmetry",
+   "gap": false,
+   "teach": false,
+   "back": false,
+   "end": "escalate",
+   "questions": 12,
+   "between": null,
+   "stuck": 2,
+   "failure": "checked number.integer-add, but never the slip's own operation",
+   "gapQuestion": null,
+   "lessons": [
+    "MATH.algebra.matrices"
+   ],
+   "s": 6.3
+  },
+  {
+   "qid": "gen:aqtrab:-3,4,-3,-3,-3,4,4,-1",
+   "slip": "dropCarry",
+   "skill": "MATH.matrices.transpose-symmetry",
+   "gap": false,
+   "teach": false,
+   "back": false,
+   "end": "escalate",
+   "questions": 17,
+   "between": null,
+   "stuck": 0,
+   "failure": "never checked number.multi-digit-add-subtract on its own before teaching",
+   "gapQuestion": null,
+   "lessons": [],
+   "s": 6.8
+  },
+  {
+   "qid": "gen:aqtrab:-3,1,4,4,0,1,3,4",
+   "slip": "signMul",
+   "skill": "MATH.matrices.transpose-symmetry",
+   "gap": true,
+   "teach": true,
+   "back": true,
+   "end": "solved_after_help",
+   "questions": 16,
+   "between": 3,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "lessons": [
+    "MATH.number.integer-multiply"
+   ],
+   "s": 10.4
+  },
+  {
+   "qid": "gen:aqtrab:-3,1,4,4,0,1,3,4",
+   "slip": "negPlusPos",
+   "skill": "MATH.matrices.transpose-symmetry",
+   "gap": true,
+   "teach": true,
+   "back": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "between": 2,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:aiint:-3,1,0",
+   "lessons": [
+    "MATH.number.integer-add"
+   ],
+   "s": 3.5
   },
   {
    "qid": "gen:aqtrab:-3,1,4,4,0,1,3,4",
@@ -3353,26 +3207,25 @@
    "failure": "never checked number.multi-digit-add-subtract on its own before teaching",
    "gapQuestion": null,
    "lessons": [],
-   "s": 8.3
+   "s": 5.5
   },
   {
    "qid": "gen:aqtrab:-3,-3,3,3,3,0,4,-1",
    "slip": "signMul",
    "skill": "MATH.matrices.transpose-symmetry",
    "gap": true,
-   "teach": false,
+   "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 22,
-   "between": 9,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
-   "failure": "also taught algebra.matrices",
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "failure": null,
+   "gapQuestion": "gen:ajimul:3,-2",
    "lessons": [
-    "MATH.number.integer-multiply",
-    "MATH.algebra.matrices"
+    "MATH.number.integer-multiply"
    ],
-   "s": 33.8
+   "s": 5
   },
   {
    "qid": "gen:aqtrab:-3,-3,3,3,3,0,4,-1",
@@ -3382,51 +3235,49 @@
    "teach": false,
    "back": false,
    "end": "escalate",
-   "questions": 19,
+   "questions": 17,
    "between": null,
    "stuck": 0,
    "failure": "never checked number.multi-digit-add-subtract on its own before teaching",
    "gapQuestion": null,
    "lessons": [],
-   "s": 7.8
+   "s": 6.1
   },
   {
    "qid": "gen:aqtrab:-3,-3,-1,2,-2,4,4,3",
    "slip": "signMul",
    "skill": "MATH.matrices.transpose-symmetry",
    "gap": true,
-   "teach": false,
+   "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 22,
-   "between": 9,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
-   "failure": "also taught algebra.matrices",
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "failure": null,
+   "gapQuestion": "gen:ajimul:4,-4",
    "lessons": [
-    "MATH.number.integer-multiply",
-    "MATH.algebra.matrices"
+    "MATH.number.integer-multiply"
    ],
-   "s": 33.9
+   "s": 5.9
   },
   {
    "qid": "gen:aqtrab:-3,-3,-1,2,-2,4,4,3",
    "slip": "negPlusPos",
    "skill": "MATH.matrices.transpose-symmetry",
-   "gap": true,
+   "gap": false,
    "teach": false,
-   "back": true,
-   "end": "solved_after_help",
-   "questions": 21,
-   "between": 6,
-   "stuck": 0,
-   "failure": "also taught algebra.matrices",
-   "gapQuestion": "gen:aiint:-26,29,0",
+   "back": false,
+   "end": "escalate",
+   "questions": 12,
+   "between": null,
+   "stuck": 2,
+   "failure": "checked number.integer-add, but never the slip's own operation",
+   "gapQuestion": null,
    "lessons": [
-    "MATH.number.integer-add",
     "MATH.algebra.matrices"
    ],
-   "s": 23.7
+   "s": 6.1
   },
   {
    "qid": "gen:amsimang:1,35,25",
@@ -3436,15 +3287,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 18,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:725,260,1",
+   "gapQuestion": "gen:adcol3:286,239,1",
    "lessons": [
-    "MATH.number.subtraction-regroup"
+    "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 6.2
+   "s": 1.9
   },
   {
    "qid": "gen:amsimang:0,65,70",
@@ -3454,31 +3305,33 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 18,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:725,260,1",
+   "gapQuestion": "gen:adcol3:286,239,1",
    "lessons": [
-    "MATH.number.subtraction-regroup"
+    "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 4.6
+   "s": 1.3
   },
   {
    "qid": "gen:amalt:2,8,3,28",
    "slip": "halfOdd",
    "skill": "MATH.geometry.similarity",
    "gap": true,
-   "teach": false,
-   "back": false,
-   "end": "escalate",
-   "questions": 38,
-   "between": null,
+   "teach": true,
+   "back": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
-   "failure": "found the gap but showed no lesson",
-   "gapQuestion": "gen:aiddiv:48,1,25,0",
-   "lessons": [],
-   "s": 13.1
+   "failure": null,
+   "gapQuestion": "gen:aiddiv:74,1,10,0",
+   "lessons": [
+    "MATH.number.decimal-product"
+   ],
+   "s": 1.9
   },
   {
    "qid": "gen:amalt:0,7,6,20",
@@ -3494,7 +3347,7 @@
    "failure": "never checked number.decimal-product on its own before teaching",
    "gapQuestion": null,
    "lessons": [],
-   "s": 10.3
+   "s": 8.9
   },
   {
    "qid": "gen:amctan:0,18,3,17",
@@ -3512,25 +3365,25 @@
    "lessons": [
     "MATH.geometry.circle-tangents"
    ],
-   "s": 2.2
+   "s": 1.4
   },
   {
    "qid": "gen:amsph:11,0,0,1",
    "slip": "halfOdd",
    "skill": "MATH.measurement.cones-spheres",
    "gap": true,
-   "teach": false,
-   "back": false,
-   "end": "escalate",
-   "questions": 25,
-   "between": null,
+   "teach": true,
+   "back": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
-   "failure": "taught measurement.cones-spheres instead of number.decimal-product",
-   "gapQuestion": "gen:aiddiv:48,1,25,0",
+   "failure": null,
+   "gapQuestion": "gen:aiddiv:74,1,10,0",
    "lessons": [
-    "MATH.measurement.cones-spheres"
+    "MATH.number.decimal-product"
    ],
-   "s": 7
+   "s": 1.2
   },
   {
    "qid": "gen:amsph:11,0,0,1",
@@ -3540,15 +3393,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 13,
-   "between": 4,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aidmul:57,1,14,1",
+   "gapQuestion": "gen:aidp10:81,1,2,0",
    "lessons": [
     "MATH.number.decimal-product"
    ],
-   "s": 3.5
+   "s": 1.5
   },
   {
    "qid": "gen:aicylv:5,16,0",
@@ -3566,7 +3419,7 @@
    "lessons": [
     "MATH.number.decimal-product"
    ],
-   "s": 2.9
+   "s": 2.6
   },
   {
    "qid": "gen:aicylv:1,18,1",
@@ -3584,7 +3437,7 @@
    "lessons": [
     "MATH.measurement.cylinder"
    ],
-   "s": 3.5
+   "s": 2.7
   },
   {
    "qid": "gen:aicylv:1,18,1",
@@ -3602,7 +3455,7 @@
    "lessons": [
     "MATH.number.decimal-product"
    ],
-   "s": 2.3
+   "s": 3.4
   },
   {
    "qid": "gen:amfrust:2,4,1,1,6",
@@ -3612,15 +3465,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 14,
-   "between": 1,
+   "questions": 9,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:497,308,0",
+   "gapQuestion": "gen:adcol3:180,721,0",
    "lessons": [
     "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 2.3
+   "s": 2
   },
   {
    "qid": "gen:amfrust:2,4,1,1,6",
@@ -3630,13 +3483,13 @@
    "teach": false,
    "back": false,
    "end": "escalate",
-   "questions": 47,
+   "questions": 31,
    "between": null,
-   "stuck": 2,
+   "stuck": 0,
    "failure": "never checked number.decimal-product on its own before teaching",
    "gapQuestion": null,
    "lessons": [],
-   "s": 13.9
+   "s": 6.7
   },
   {
    "qid": "gen:amfrust:2,4,1,1,6",
@@ -3646,15 +3499,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 18,
-   "between": 3,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:faddu:1,5,3,8",
+   "gapQuestion": "gen:faddu:2,9,3,10",
    "lessons": [
     "MATH.number.fraction-add"
    ],
-   "s": 3.6
+   "s": 0.8
   },
   {
    "qid": "gen:amfrust:1,2,1,0,17",
@@ -3664,15 +3517,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 12,
-   "between": 1,
+   "questions": 9,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:497,308,0",
+   "gapQuestion": "gen:adcol3:140,165,0",
    "lessons": [
     "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 1.5
+   "s": 0.8
   },
   {
    "qid": "gen:amfrust:1,2,1,1,3",
@@ -3682,13 +3535,13 @@
    "teach": false,
    "back": false,
    "end": "escalate",
-   "questions": 7,
+   "questions": 8,
    "between": null,
    "stuck": 2,
    "failure": "never checked number.multi-digit-add-subtract on its own before teaching",
    "gapQuestion": null,
    "lessons": [],
-   "s": 0.6
+   "s": 0.8
   },
   {
    "qid": "gen:amfrust:2,5,1,0,7",
@@ -3698,15 +3551,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 14,
-   "between": 1,
+   "questions": 9,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:497,308,0",
+   "gapQuestion": "gen:adcol3:365,244,0",
    "lessons": [
     "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 2.3
+   "s": 1
   },
   {
    "qid": "gen:amfrust:2,5,1,0,7",
@@ -3716,13 +3569,13 @@
    "teach": false,
    "back": false,
    "end": "escalate",
-   "questions": 47,
+   "questions": 31,
    "between": null,
-   "stuck": 2,
+   "stuck": 0,
    "failure": "never checked number.decimal-product on its own before teaching",
    "gapQuestion": null,
    "lessons": [],
-   "s": 12.5
+   "s": 5.7
   },
   {
    "qid": "gen:amfrust:2,5,1,0,7",
@@ -3732,15 +3585,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 18,
-   "between": 3,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:faddu:1,5,3,8",
+   "gapQuestion": "gen:faddu:2,9,3,10",
    "lessons": [
     "MATH.number.fraction-add"
    ],
-   "s": 3.3
+   "s": 0.9
   },
   {
    "qid": "gen:amfrust:0,1,2,1,15",
@@ -3750,15 +3603,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 12,
-   "between": 1,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:497,308,0",
+   "gapQuestion": "gen:adcolx:0,48,0",
    "lessons": [
     "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 1.5
+   "s": 0.7
   },
   {
    "qid": "gen:amfrust:2,0,2,0,9",
@@ -3768,13 +3621,13 @@
    "teach": false,
    "back": false,
    "end": "escalate",
-   "questions": 47,
+   "questions": 31,
    "between": null,
-   "stuck": 2,
+   "stuck": 0,
    "failure": "never checked number.decimal-product on its own before teaching",
    "gapQuestion": null,
    "lessons": [],
-   "s": 13.7
+   "s": 5.3
   },
   {
    "qid": "gen:amfrust:2,0,2,0,9",
@@ -3784,15 +3637,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 18,
-   "between": 3,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:faddu:1,5,3,8",
+   "gapQuestion": "gen:faddu:2,9,3,10",
    "lessons": [
     "MATH.number.fraction-add"
    ],
-   "s": 3.1
+   "s": 1.1
   },
   {
    "qid": "gen:amfrust:0,0,1,0,1",
@@ -3810,7 +3663,7 @@
    "lessons": [
     "MATH.measurement.frustum"
    ],
-   "s": 9.1
+   "s": 8.4
   },
   {
    "qid": "gen:amfrust:0,5,1,0,7",
@@ -3820,15 +3673,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 12,
-   "between": 1,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:497,308,0",
+   "gapQuestion": "gen:adcol3:365,244,0",
    "lessons": [
     "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 1.2
+   "s": 1.1
   },
   {
    "qid": "gen:amfrust:0,1,1,0,18",
@@ -3838,15 +3691,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 12,
-   "between": 1,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:497,308,0",
+   "gapQuestion": "gen:adcol3:388,516,0",
    "lessons": [
     "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 1.4
+   "s": 0.8
   },
   {
    "qid": "gen:amfrust:2,2,2,0,16",
@@ -3856,13 +3709,13 @@
    "teach": false,
    "back": false,
    "end": "escalate",
-   "questions": 47,
+   "questions": 31,
    "between": null,
-   "stuck": 2,
+   "stuck": 0,
    "failure": "never checked number.decimal-product on its own before teaching",
    "gapQuestion": null,
    "lessons": [],
-   "s": 12.4
+   "s": 5.2
   },
   {
    "qid": "gen:amfrust:2,2,2,0,16",
@@ -3872,15 +3725,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 18,
-   "between": 3,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:faddu:1,5,3,8",
+   "gapQuestion": "gen:faddu:2,9,3,10",
    "lessons": [
     "MATH.number.fraction-add"
    ],
-   "s": 3.2
+   "s": 1
   },
   {
    "qid": "gen:amfrust:2,1,3,0,19",
@@ -3890,13 +3743,13 @@
    "teach": false,
    "back": false,
    "end": "escalate",
-   "questions": 47,
+   "questions": 31,
    "between": null,
-   "stuck": 2,
+   "stuck": 0,
    "failure": "never checked number.decimal-product on its own before teaching",
    "gapQuestion": null,
    "lessons": [],
-   "s": 10.8
+   "s": 5.4
   },
   {
    "qid": "gen:amfrust:2,1,3,0,19",
@@ -3906,15 +3759,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 18,
-   "between": 3,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:faddu:1,5,3,8",
+   "gapQuestion": "gen:faddu:2,9,3,10",
    "lessons": [
     "MATH.number.fraction-add"
    ],
-   "s": 3.8
+   "s": 0.8
   },
   {
    "qid": "gen:ammodel:0,1,8,24",
@@ -3924,15 +3777,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 11,
-   "between": 1,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:497,308,0",
+   "gapQuestion": "gen:adcol3:252,277,0",
    "lessons": [
     "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 3.1
+   "s": 2.2
   },
   {
    "qid": "gen:ammodel:0,1,8,24",
@@ -3942,15 +3795,13 @@
    "teach": false,
    "back": false,
    "end": "escalate",
-   "questions": 37,
+   "questions": 32,
    "between": null,
    "stuck": 0,
    "failure": "never checked number.decimal-product on its own before teaching",
    "gapQuestion": null,
-   "lessons": [
-    "MATH.measurement.combined-solids"
-   ],
-   "s": 12.6
+   "lessons": [],
+   "s": 7.7
   },
   {
    "qid": "gen:ammodel:0,1,8,24",
@@ -3960,15 +3811,13 @@
    "teach": false,
    "back": false,
    "end": "escalate",
-   "questions": 37,
+   "questions": 32,
    "between": null,
    "stuck": 0,
    "failure": "never checked number.decimal-product on its own before teaching",
    "gapQuestion": null,
-   "lessons": [
-    "MATH.measurement.combined-solids"
-   ],
-   "s": 11.1
+   "lessons": [],
+   "s": 7.6
   },
   {
    "qid": "gen:ammodel:0,2,10,17",
@@ -3978,15 +3827,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 10,
-   "between": 1,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:497,308,0",
+   "gapQuestion": "gen:adcol3:376,453,0",
    "lessons": [
     "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 2.3
+   "s": 1.4
   },
   {
    "qid": "gen:amcombv:2,6,3,2",
@@ -3996,15 +3845,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 13,
-   "between": 1,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:497,308,0",
+   "gapQuestion": "gen:adcolx:0,48,0",
    "lessons": [
     "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 2.8
+   "s": 1.7
   },
   {
    "qid": "gen:ammodel:3,4,0,19",
@@ -4014,7 +3863,7 @@
    "teach": false,
    "back": false,
    "end": "escalate",
-   "questions": 35,
+   "questions": 32,
    "between": null,
    "stuck": 0,
    "failure": "never checked number.decimal-product on its own before teaching",
@@ -4022,7 +3871,7 @@
    "lessons": [
     "MATH.measurement.combined-solids"
    ],
-   "s": 11.1
+   "s": 7.3
   },
   {
    "qid": "gen:ammodel:3,4,0,19",
@@ -4032,33 +3881,33 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 15,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:faddu:1,5,3,8",
+   "gapQuestion": "gen:faddu:2,9,3,10",
    "lessons": [
     "MATH.number.fraction-add"
    ],
-   "s": 3.4
+   "s": 1.9
   },
   {
    "qid": "gen:ammodel:3,3,0,5",
    "slip": "halfOdd",
    "skill": "MATH.measurement.combined-solids",
    "gap": true,
-   "teach": false,
-   "back": false,
-   "end": "escalate",
-   "questions": 38,
-   "between": null,
+   "teach": true,
+   "back": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
-   "failure": "taught measurement.combined-solids instead of number.decimal-product",
-   "gapQuestion": "gen:aiddiv:48,1,25,0",
+   "failure": null,
+   "gapQuestion": "gen:aiddiv:72,1,25,0",
    "lessons": [
-    "MATH.measurement.combined-solids"
+    "MATH.number.decimal-product"
    ],
-   "s": 13.2
+   "s": 1.8
   },
   {
    "qid": "gen:ammodel:3,3,0,5",
@@ -4068,15 +3917,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 12,
-   "between": 4,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aidmul:57,1,14,1",
+   "gapQuestion": "gen:aidp10:485,2,1,0",
    "lessons": [
     "MATH.number.decimal-product"
    ],
-   "s": 3.9
+   "s": 1.5
   },
   {
    "qid": "gen:amcombv:1,1,10,11",
@@ -4086,15 +3935,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 17,
-   "between": 3,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:faddu:1,5,3,8",
+   "gapQuestion": "gen:faddu:2,9,3,10",
    "lessons": [
     "MATH.number.fraction-add"
    ],
-   "s": 4.5
+   "s": 1.7
   },
   {
    "qid": "gen:atvar:20,3,1,4,2,3,4",
@@ -4104,15 +3953,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 13,
-   "between": 1,
+   "questions": 9,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:497,308,0",
+   "gapQuestion": "gen:adcol3:140,165,0",
    "lessons": [
     "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 3.8
+   "s": 2.7
   },
   {
    "qid": "gen:atvar:20,3,1,4,2,3,4",
@@ -4122,15 +3971,13 @@
    "teach": false,
    "back": false,
    "end": "escalate",
-   "questions": 36,
+   "questions": 32,
    "between": null,
    "stuck": 0,
    "failure": "never checked number.decimal-product on its own before teaching",
    "gapQuestion": null,
-   "lessons": [
-    "MATH.statistics.dispersion"
-   ],
-   "s": 8.8
+   "lessons": [],
+   "s": 6.1
   },
   {
    "qid": "gen:atvar:1,5,6,3,6,1,6",
@@ -4140,15 +3987,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 13,
-   "between": 1,
+   "questions": 9,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:497,308,0",
+   "gapQuestion": "gen:adcol3:140,165,0",
    "lessons": [
     "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 2.6
+   "s": 1.5
   },
   {
    "qid": "gen:atvar:1,5,6,3,6,1,6",
@@ -4158,15 +4005,13 @@
    "teach": false,
    "back": false,
    "end": "escalate",
-   "questions": 36,
+   "questions": 32,
    "between": null,
    "stuck": 0,
    "failure": "never checked number.decimal-product on its own before teaching",
    "gapQuestion": null,
-   "lessons": [
-    "MATH.statistics.dispersion"
-   ],
-   "s": 8.2
+   "lessons": [],
+   "s": 5.2
   },
   {
    "qid": "gen:atvar:20,1,3,5,4,2,2",
@@ -4176,33 +4021,33 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 13,
-   "between": 1,
+   "questions": 10,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:497,308,0",
+   "gapQuestion": "gen:adcol3:140,165,0",
    "lessons": [
     "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 2.4
+   "s": 1.6
   },
   {
    "qid": "gen:atvar:20,1,3,5,4,2,2",
    "slip": "halfOdd",
    "skill": "MATH.statistics.dispersion",
    "gap": true,
-   "teach": false,
-   "back": false,
-   "end": "escalate",
-   "questions": 40,
-   "between": null,
+   "teach": true,
+   "back": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
-   "failure": "taught statistics.dispersion instead of number.decimal-product",
-   "gapQuestion": "gen:aiddiv:48,1,25,0",
+   "failure": null,
+   "gapQuestion": "gen:aiddiv:72,1,25,0",
    "lessons": [
-    "MATH.statistics.dispersion"
+    "MATH.number.decimal-product"
    ],
-   "s": 11.6
+   "s": 1.2
   },
   {
    "qid": "gen:atvar:13,4,1,5,5,4,2",
@@ -4212,15 +4057,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 13,
-   "between": 1,
+   "questions": 9,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:497,308,0",
+   "gapQuestion": "gen:adcol3:140,165,0",
    "lessons": [
     "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 2.3
+   "s": 1.4
   },
   {
    "qid": "gen:atvar:13,4,1,5,5,4,2",
@@ -4230,15 +4075,13 @@
    "teach": false,
    "back": false,
    "end": "escalate",
-   "questions": 36,
+   "questions": 32,
    "between": null,
    "stuck": 0,
    "failure": "never checked number.decimal-product on its own before teaching",
    "gapQuestion": null,
-   "lessons": [
-    "MATH.statistics.dispersion"
-   ],
-   "s": 8
+   "lessons": [],
+   "s": 4.7
   },
   {
    "qid": "gen:atvar:14,4,2,2,3,4,5",
@@ -4248,15 +4091,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 12,
-   "between": 1,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:497,308,0",
+   "gapQuestion": "gen:adcol3:140,165,0",
    "lessons": [
     "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 2.1
+   "s": 1.6
   },
   {
    "qid": "gen:atvar:14,4,2,2,3,4,5",
@@ -4266,15 +4109,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 20,
-   "between": 3,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:725,260,1",
+   "gapQuestion": "gen:adcolx:0,100,1",
    "lessons": [
-    "MATH.number.subtraction-regroup"
+    "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 7.5
+   "s": 1.3
   },
   {
    "qid": "gen:anbag:5,9,3,2",
@@ -4292,7 +4135,7 @@
    "lessons": [
     "MATH.probability.classical"
    ],
-   "s": 2
+   "s": 2.2
   },
   {
    "qid": "gen:anbag:6,7,6,2",
@@ -4310,7 +4153,7 @@
    "lessons": [
     "MATH.probability.classical"
    ],
-   "s": 2.1
+   "s": 2
   },
   {
    "qid": "gen:anbag:1,1,9,0",
@@ -4328,7 +4171,7 @@
    "lessons": [
     "MATH.probability.classical"
    ],
-   "s": 2.3
+   "s": 2.2
   },
   {
    "qid": "gen:anbag:1,9,2,0",
@@ -4346,7 +4189,7 @@
    "lessons": [
     "MATH.probability.classical"
    ],
-   "s": 1.9
+   "s": 1.3
   },
   {
    "qid": "gen:anbag:7,1,7,2",
@@ -4371,18 +4214,18 @@
    "slip": "halfOdd",
    "skill": "MATH.probability.classical",
    "gap": true,
-   "teach": false,
-   "back": false,
-   "end": "escalate",
-   "questions": 22,
-   "between": null,
+   "teach": true,
+   "back": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
-   "failure": "taught probability.classical instead of number.decimal-product",
-   "gapQuestion": "gen:aiddiv:48,1,25,0",
+   "failure": null,
+   "gapQuestion": "gen:aiddiv:9,1,30,0",
    "lessons": [
-    "MATH.probability.classical"
+    "MATH.number.decimal-product"
    ],
-   "s": 3.1
+   "s": 1.1
   },
   {
    "qid": "gen:asaddp:26,15,9,6,1",
@@ -4400,7 +4243,7 @@
    "lessons": [
     "MATH.probability.events"
    ],
-   "s": 1
+   "s": 0.9
   },
   {
    "qid": "gen:asaddp:22,13,7,2,2",
@@ -4418,7 +4261,7 @@
    "lessons": [
     "MATH.probability.events"
    ],
-   "s": 0.7
+   "s": 0.8
   },
   {
    "qid": "gen:asaddp:30,19,14,6,0",
@@ -4454,7 +4297,7 @@
    "lessons": [
     "MATH.probability.events"
    ],
-   "s": 0.9
+   "s": 0.6
   },
   {
    "qid": "gen:altria:-4,-4,1,0,4,3",
@@ -4464,15 +4307,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 16,
-   "between": 4,
+   "questions": 9,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajimul:4,-4",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 4.1
+   "s": 1.3
   },
   {
    "qid": "gen:altria:-4,-4,1,0,4,3",
@@ -4482,31 +4325,33 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 17,
-   "between": 3,
+   "questions": 10,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiint:-23,-22,1",
+   "gapQuestion": "gen:aiint:3,-10,1",
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 4.9
+   "s": 1.7
   },
   {
    "qid": "gen:altria:-4,-4,1,0,4,3",
    "slip": "halfOdd",
    "skill": "MATH.coordinate.polygon-area",
-   "gap": false,
-   "teach": false,
-   "back": false,
-   "end": "escalate",
-   "questions": 31,
-   "between": null,
-   "stuck": 2,
-   "failure": "never checked number.decimal-product on its own before teaching",
-   "gapQuestion": null,
-   "lessons": [],
-   "s": 8.3
+   "gap": true,
+   "teach": true,
+   "back": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "between": 2,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:aiddiv:9,1,30,0",
+   "lessons": [
+    "MATH.number.decimal-product"
+   ],
+   "s": 0.8
   },
   {
    "qid": "gen:altria:-3,-1,3,-1,2,5",
@@ -4516,15 +4361,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 17,
+   "questions": 10,
    "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiint:-23,-22,1",
+   "gapQuestion": "gen:aiint:3,-10,1",
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 4
+   "s": 1.2
   },
   {
    "qid": "gen:altria:-3,-1,3,-1,2,5",
@@ -4534,15 +4379,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 12,
-   "between": 1,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:adcol3:497,308,0",
+   "gapQuestion": "gen:adcol3:140,165,0",
    "lessons": [
     "MATH.number.multi-digit-add-subtract"
    ],
-   "s": 1.4
+   "s": 0.8
   },
   {
    "qid": "gen:altria:-1,-3,2,1,4,4",
@@ -4552,15 +4397,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 16,
-   "between": 4,
+   "questions": 9,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajimul:4,-4",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 3.4
+   "s": 0.7
   },
   {
    "qid": "gen:altria:-1,-3,2,1,4,4",
@@ -4570,31 +4415,33 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 17,
-   "between": 3,
+   "questions": 13,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiint:-23,-22,1",
+   "gapQuestion": "gen:aiint:40,-11,1:mc",
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 3.6
+   "s": 2
   },
   {
    "qid": "gen:altria:-1,-3,2,1,4,4",
    "slip": "halfOdd",
    "skill": "MATH.coordinate.polygon-area",
-   "gap": false,
-   "teach": false,
-   "back": false,
-   "end": "escalate",
-   "questions": 33,
-   "between": null,
-   "stuck": 2,
-   "failure": "never checked number.decimal-product on its own before teaching",
-   "gapQuestion": null,
-   "lessons": [],
-   "s": 9
+   "gap": true,
+   "teach": true,
+   "back": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "between": 2,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:aiddiv:9,1,30,0",
+   "lessons": [
+    "MATH.number.decimal-product"
+   ],
+   "s": 0.7
   },
   {
    "qid": "gen:altria:-2,-3,1,-2,3,5",
@@ -4604,15 +4451,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 16,
-   "between": 4,
+   "questions": 9,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajimul:3,-2",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 3.4
+   "s": 1.5
   },
   {
    "qid": "gen:altria:-2,-3,1,-2,3,5",
@@ -4622,15 +4469,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 17,
-   "between": 3,
+   "questions": 13,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiint:-23,-22,1",
+   "gapQuestion": "gen:aiint:40,-11,1:mc",
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 3.1
+   "s": 1.6
   },
   {
    "qid": "gen:altria:-2,-3,1,-2,3,5",
@@ -4646,39 +4493,43 @@
    "failure": "never checked number.multi-digit-add-subtract on its own before teaching",
    "gapQuestion": null,
    "lessons": [],
-   "s": 1.9
+   "s": 2
   },
   {
    "qid": "gen:altria:-2,-3,1,-2,3,5",
    "slip": "halfOdd",
    "skill": "MATH.coordinate.polygon-area",
-   "gap": false,
-   "teach": false,
-   "back": false,
-   "end": "escalate",
-   "questions": 33,
-   "between": null,
-   "stuck": 2,
-   "failure": "never checked number.decimal-product on its own before teaching",
-   "gapQuestion": null,
-   "lessons": [],
-   "s": 6.2
+   "gap": true,
+   "teach": true,
+   "back": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "between": 2,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:aiddiv:9,1,30,0",
+   "lessons": [
+    "MATH.number.decimal-product"
+   ],
+   "s": 1.3
   },
   {
    "qid": "gen:altria:-2,0,5,0,-3,5",
    "slip": "halfOdd",
    "skill": "MATH.coordinate.polygon-area",
-   "gap": false,
-   "teach": false,
-   "back": false,
-   "end": "escalate",
-   "questions": 31,
-   "between": null,
-   "stuck": 2,
-   "failure": "never checked number.decimal-product on its own before teaching",
-   "gapQuestion": null,
-   "lessons": [],
-   "s": 5.6
+   "gap": true,
+   "teach": true,
+   "back": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "between": 2,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:aiddiv:9,1,30,0",
+   "lessons": [
+    "MATH.number.decimal-product"
+   ],
+   "s": 1.1
   },
   {
    "qid": "gen:ausec:-6,-5,-1,0,3,2",
@@ -4688,15 +4539,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 14,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajimul:12,-3",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 7.7
+   "s": 5.7
   },
   {
    "qid": "gen:ausec:-6,-1,3,2,1,2",
@@ -4706,15 +4557,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 15,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajimul:-6,4",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 5.8
+   "s": 3.5
   },
   {
    "qid": "gen:ausec:3,-2,-2,-1,1,3",
@@ -4724,15 +4575,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 14,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajimul:3,-2",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 6.3
+   "s": 3.1
   },
   {
    "qid": "gen:ausec:3,-2,-2,-1,1,3",
@@ -4742,15 +4593,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 13,
-   "between": 1,
+   "questions": 9,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiint:-26,29,0",
+   "gapQuestion": "gen:aiint:-8,4,0",
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 4.2
+   "s": 3.7
   },
   {
    "qid": "gen:ausec:3,-4,0,2,1,2",
@@ -4760,15 +4611,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 15,
-   "between": 3,
+   "questions": 7,
+   "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiintx:1,-8,4,-60,-4",
+   "gapQuestion": "gen:ajimul:4,-4",
    "lessons": [
     "MATH.number.integer-multiply"
    ],
-   "s": 4.2
+   "s": 2
   },
   {
    "qid": "gen:aucen:0,2,3,6,-1,4,2",
@@ -4778,15 +4629,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 12,
+   "questions": 8,
    "between": 2,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:aiint:-26,29,0",
+   "gapQuestion": "gen:aiint:-3,1,0",
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 3
+   "s": 1.5
   },
   {
    "qid": "gen:cdist:-2,0,2,3",
@@ -4804,7 +4655,7 @@
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 2.5
+   "s": 2.8
   },
   {
    "qid": "gen:ascoll:-5,4,3,1,0",
@@ -4814,15 +4665,15 @@
    "teach": true,
    "back": true,
    "end": "solved_after_help",
-   "questions": 13,
-   "between": 3,
+   "questions": 8,
+   "between": 2,
    "stuck": 0,
    "failure": null,
    "gapQuestion": "gen:aiint:3,-5,1",
    "lessons": [
     "MATH.number.integer-add"
    ],
-   "s": 10
+   "s": 6.9
   },
   {
    "qid": "gen:ascoll:-5,4,3,1,0",
@@ -4832,7 +4683,7 @@
    "teach": false,
    "back": false,
    "end": "escalate",
-   "questions": 31,
+   "questions": 29,
    "between": null,
    "stuck": 0,
    "failure": "never checked number.fraction-add on its own before teaching",
@@ -4840,7 +4691,7 @@
    "lessons": [
     "MATH.coordinate.straight-lines"
    ],
-   "s": 18.6
+   "s": 17.1
   }
  ]
 }
