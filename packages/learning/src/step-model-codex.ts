@@ -12,4 +12,5 @@
   "auapis", "auapk", "auapln", "aubin", "aucen", "audsum", "audt3", "auinv", "auliinf", "aulwp", "aupfr", "auqcs", "auqsplit", "auspd",
   "avdirv", "avlat", "avlow", "avzero", "awcen", "ajsize", "adbarmk", "dist", "ahid", "ahnth", "ahparx", "ahpyr", "ahvary", "aidword",
   "aihollow", "aiwiper", "ajbase", "ajci", "ajcmul", "ajrat", "ajrcmp", "ajrq", "ajrstd", "ajsqm", "akcollatz", "akdig", "akfmean", "akscalc",
-  "akshift", "aksmag", "akthink",
+  "akshift", "aksmag", "akthink", "asbinmv", "asbinom", "ascinv", "ascloc", "ascmod", "asconj", "ascop", "asdcos", "asdemo", "aslang", "aslocpar",
+  "aslocus", "aspolm", "asroot", "assect3", "asskew", "astotp",
