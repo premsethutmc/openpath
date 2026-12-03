@@ -5,6 +5,21 @@
   {
    "date": "2026-12-02",
    "status": "waiting for approval",
+   "pr": 439,
+   "title": "Checked working for eight conics and calculus question types",
+   "what": "Break it down now shows the numbers behind a circle's centre and radius, a parabola's focus, a parametric derivative, cooling and exponential change, and a Taylor coefficient. The questions, answer choices and correct answers are unchanged.",
+   "links": [
+    {
+     "label": "Conics (learner view)",
+     "href": "/year/#try-skill=MATH.coordinate.conics"
+    },
+    {
+     "label": "Differential-equation modelling (learner view)",
+     "href": "/year/#try-skill=MATH.calculus.ode-modelling"
+    },
+    {
+     "label": "Taylor series (learner view)",
+     "href": "/year/#try-skill=MATH.calculus.taylor-series"
    "pr": 437,
    "title": "See the working in 21 more algebra and matrix question types",
    "what": "Break it down works through matrix products one entry at a time, keeps the signs in interval problems, shows how AP and GP terms are found, and works through root and simultaneous-equation methods. The questions, choices and answers stay the same.",

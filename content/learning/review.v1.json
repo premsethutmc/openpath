@@ -27693,7 +27693,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "055fc23b",
+   "contentHash": "14030742",
    "state": "draft",
    "history": [
     {
@@ -27710,6 +27710,14 @@
      "role": "engineer",
      "at": "2026-10-20T12:07:21.717Z",
      "contentHash": "055fc23b",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-02T05:30:58.704Z",
+     "contentHash": "14030742",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -28268,7 +28276,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "baf8c27b",
+   "contentHash": "a1aee3e3",
    "state": "draft",
    "history": [
     {
@@ -28278,6 +28286,14 @@
      "at": "2026-10-19T20:28:43.280Z",
      "contentHash": "baf8c27b",
      "note": "added"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-02T05:30:58.704Z",
+     "contentHash": "a1aee3e3",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
   },
@@ -28418,7 +28434,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "6a339df3",
+   "contentHash": "c8417a73",
    "state": "draft",
    "history": [
     {
@@ -28435,6 +28451,14 @@
      "role": "engineer",
      "at": "2026-10-20T12:07:21.717Z",
      "contentHash": "6a339df3",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-02T05:30:58.704Z",
+     "contentHash": "c8417a73",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -28476,7 +28500,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "4559f1ac",
+   "contentHash": "36b6fbaf",
    "state": "draft",
    "history": [
     {
@@ -28494,6 +28518,14 @@
      "at": "2026-10-20T09:28:27.196Z",
      "contentHash": "4559f1ac",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-02T05:30:58.704Z",
+     "contentHash": "36b6fbaf",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
   },
@@ -28505,7 +28537,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "14035c72",
+   "contentHash": "d8d5fd12",
    "state": "draft",
    "history": [
     {
@@ -28531,6 +28563,14 @@
      "at": "2026-11-22T10:53:12.307Z",
      "contentHash": "14035c72",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-02T05:30:58.704Z",
+     "contentHash": "d8d5fd12",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
   },
@@ -28542,7 +28582,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "350c5ec0",
+   "contentHash": "f69ddeea",
    "state": "draft",
    "history": [
     {
@@ -28560,6 +28600,14 @@
      "at": "2026-11-22T10:53:12.307Z",
      "contentHash": "350c5ec0",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-02T05:30:58.704Z",
+     "contentHash": "f69ddeea",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
   },
@@ -28571,7 +28619,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "bd4d8d59",
+   "contentHash": "ff1b0738",
    "state": "draft",
    "history": [
     {
@@ -28588,6 +28636,14 @@
      "role": "engineer",
      "at": "2026-10-20T12:07:21.717Z",
      "contentHash": "bd4d8d59",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-02T05:30:58.704Z",
+     "contentHash": "ff1b0738",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -28695,7 +28751,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "04b85ba5",
+   "contentHash": "b90c1d5f",
    "state": "draft",
    "history": [
     {
@@ -28712,6 +28768,14 @@
      "role": "engineer",
      "at": "2026-10-20T12:07:21.717Z",
      "contentHash": "04b85ba5",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-02T05:30:58.704Z",
+     "contentHash": "b90c1d5f",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -42932,7 +42996,7 @@
    "competency": "MATH.calculus.implicit-parametric-differentiation",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "6163ac82",
+   "contentHash": "41ef8c9f",
    "state": "draft",
    "history": [
     {
@@ -42989,6 +43053,14 @@
      "role": "engineer",
      "at": "2026-11-30T19:42:57.249Z",
      "contentHash": "6163ac82",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-02T05:30:58.704Z",
+     "contentHash": "41ef8c9f",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -43688,7 +43760,7 @@
    "competency": "MATH.calculus.multivariable-limits",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "5dcf3b49",
+   "contentHash": "b62de406",
    "state": "draft",
    "history": [
     {
@@ -43746,6 +43818,14 @@
      "at": "2026-11-26T17:05:26.047Z",
      "contentHash": "5dcf3b49",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-02T05:30:58.704Z",
+     "contentHash": "b62de406",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
   },
@@ -43755,7 +43835,7 @@
    "competency": "MATH.calculus.ode-modelling",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "2d360874",
+   "contentHash": "8a6ff19f",
    "state": "draft",
    "history": [
     {
@@ -43796,6 +43876,14 @@
      "role": "engineer",
      "at": "2026-11-26T17:05:26.047Z",
      "contentHash": "2d360874",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-02T05:30:58.704Z",
+     "contentHash": "8a6ff19f",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -43991,7 +44079,7 @@
    "competency": "MATH.calculus.taylor-series",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "c90d9b4a",
+   "contentHash": "c97bfd7c",
    "state": "draft",
    "history": [
     {
@@ -44032,6 +44120,14 @@
      "role": "engineer",
      "at": "2026-11-26T17:05:26.047Z",
      "contentHash": "c90d9b4a",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-02T05:30:58.704Z",
+     "contentHash": "c97bfd7c",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -44258,7 +44354,7 @@
    "competency": "MATH.coordinate.conics",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "ec7d0d35",
+   "contentHash": "4e20f04a",
    "state": "draft",
    "history": [
     {
@@ -44323,6 +44419,14 @@
      "role": "engineer",
      "at": "2026-11-26T17:05:26.047Z",
      "contentHash": "ec7d0d35",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-02T05:30:58.704Z",
+     "contentHash": "4e20f04a",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]

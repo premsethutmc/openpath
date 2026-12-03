@@ -1726,7 +1726,7 @@
    "kind": "card",
    "competency": "MATH.calculus.ode-modelling",
    "title": "Model growth, decay and mixing with first-order differential equations",
-   "hash": "b8e0866f",
+   "hash": "63608680",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1826,7 +1826,7 @@
    "kind": "card",
    "competency": "MATH.coordinate.conics",
    "title": "Analyse circle parabola ellipse and hyperbola",
-   "hash": "212e51f7",
+   "hash": "2285cb88",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -19247,7 +19247,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.conics",
    "title": "Centre and radius of a circle from its general equation",
-   "hash": "ff641a22",
+   "hash": "63cb1cc9",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19506,7 +19506,7 @@
    "kind": "help",
    "competency": "MATH.calculus.implicit-parametric-differentiation",
    "title": "Logarithmic differentiation of (ax + b) to the power kx",
-   "hash": "bf175959",
+   "hash": "06ced490",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19581,7 +19581,7 @@
    "kind": "help",
    "competency": "MATH.calculus.multivariable-limits",
    "title": "Does a two-variable limit at the origin exist?",
-   "hash": "2eb6420a",
+   "hash": "7e165e2a",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19605,7 +19605,7 @@
    "kind": "help",
    "competency": "MATH.calculus.ode-modelling",
    "title": "Growth, decay and Newton's law of cooling",
-   "hash": "bfb91602",
+   "hash": "d6524531",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19617,7 +19617,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.conics",
    "title": "The focus of a parabola",
-   "hash": "4e4cd2b0",
+   "hash": "800a1b96",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19632,7 +19632,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.conics",
    "title": "The equation of a parabola from its focus, directrix, a point or its latus rectum",
-   "hash": "7388970d",
+   "hash": "f11f9a69",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19647,7 +19647,7 @@
    "kind": "help",
    "competency": "MATH.calculus.implicit-parametric-differentiation",
    "title": "dy/dx for a curve given in parametric form",
-   "hash": "32dd6970",
+   "hash": "caca02be",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19698,7 +19698,7 @@
    "kind": "help",
    "competency": "MATH.calculus.taylor-series",
    "title": "A coefficient in the Taylor series about a point a",
-   "hash": "688fa3a0",
+   "hash": "bcf598af",
    "source": "rule",
    "from": "steps",
    "classes": [
