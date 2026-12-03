@@ -5,4 +5,5 @@
 export const CODEX_FAMILIES: readonly string[] = [
   "al3cons", "al3sys", "aladd", "alchord", "alcub", "alglp", "allcm", "almono", "alpdeg", "alpmul", "alpsq", "alratl", "alrop", "alsump",
   "amceva", "amclock", "amfrust", "ampyrp", "ampyrs", "ampyrv", "amrecast", "amrop", "amsecinv", "amseg", "amshell", "amsph", "amtang", "amtlen",
+  "anfmed", "angstep", "anidsimp", "anpair", "anratio", "anstack", "anstd", "antree", "antwo", "anumean",
 ];

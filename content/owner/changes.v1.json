@@ -5,6 +5,21 @@
   {
    "date": "2026-12-03",
    "status": "waiting for approval",
+   "pr": 433,
+   "title": "The working behind ten more probability, statistics and trigonometry question types",
+   "what": "Break it down now shows the actual calculations behind cumulative frequencies, weighted observations, probability paths, walking shares and pairs of equations. In trigonometry it names the identity used, shows the exact working, and stops at the distance or height asked for. The prompts, answer choices and correct answers did not change.",
+   "links": [
+    {
+     "label": "Grouped mean (child's view)",
+     "href": "/year/#try-skill=MATH.statistics.grouped-mean"
+    },
+    {
+     "label": "Probability tree diagrams (child's view)",
+     "href": "/year/#try-skill=MATH.probability.tree-diagrams"
+    },
+    {
+     "label": "Heights and distances (child's view)",
+     "href": "/year/#try-skill=MATH.trigonometry.heights-distances"
    "title": "Story questions show their own working, and division steps lead recovery to the times tables or long division",
    "what": "Eight more kinds of question now build every step from numbers the child can see. A story question that gives different numbers from the plain question now shows working with the story's own numbers: counts of students instead of probabilities, \"80 posts backwards\" instead of −80, \"₹2 is taken out\" as a take-away, and the boxes and sweets before their remainders. Dividing by taking away now shows the first take-away and the count before the times-table fact. When a child gets a question wrong, a whole-number division step inside it (how many 4 cm cubes fit along 14 cm, 31 hours on a 12-hour clock, the remainder of 237 days in weeks) is now checked as the times-table fact or the long division it is, so a slip there is found and taught: 31 such division steps are followed to the end now, against 10 before. Long division is only checked in classes after it is taught, so a Class 3 or 4 question keeps its own skill. The questions themselves are unchanged: 16,296 compared before and after.",
    "links": [
@@ -108,6 +123,7 @@
   },
   {
    "date": "2026-12-01",
+   "status": "waiting for approval",
    "status": "live",
    "commit": "63bcc35",
    "pr": 434,

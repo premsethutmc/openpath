@@ -4759,7 +4759,7 @@
    "kind": "card",
    "competency": "MATH.probability.tree-diagrams",
    "title": "Use tree diagrams and two-way tables for compound experiments",
-   "hash": "575ed164",
+   "hash": "f12352c3",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4932,7 +4932,7 @@
    "kind": "card",
    "competency": "MATH.reasoning.model-selection",
    "title": "Choose and justify a mathematical model",
-   "hash": "c5ca4905",
+   "hash": "c45cc802",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5697,7 +5697,7 @@
    "kind": "card",
    "competency": "MATH.trigonometry.ratios",
    "title": "Use trigonometric ratios",
-   "hash": "c3f60eac",
+   "hash": "599964f7",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -16540,7 +16540,7 @@
    "kind": "help",
    "competency": "MATH.statistics.grouped-mean",
    "title": "The median of a frequency table",
-   "hash": "95a9ea76",
+   "hash": "0a389670",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16633,7 +16633,7 @@
    "kind": "help",
    "competency": "MATH.statistics.grouped-mean",
    "title": "The assumed-mean and step-deviation methods for a grouped mean",
-   "hash": "5205e401",
+   "hash": "d25e880c",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16663,7 +16663,7 @@
    "kind": "help",
    "competency": "MATH.trigonometry.identities",
    "title": "Simplifying with the trigonometric identities",
-   "hash": "8ce12519",
+   "hash": "be0f3b41",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16710,7 +16710,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.model-selection",
    "title": "Modelling with a pair of linear equations",
-   "hash": "8e36db17",
+   "hash": "fc778974",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16790,7 +16790,7 @@
    "kind": "help",
    "competency": "MATH.trigonometry.ratios",
    "title": "Finding the other trigonometric ratios from one",
-   "hash": "4bfbf09d",
+   "hash": "12192eeb",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16822,7 +16822,7 @@
    "kind": "help",
    "competency": "MATH.statistics.stacked-bar-charts",
    "title": "Absolute numbers versus proportions in bar charts",
-   "hash": "da901fe7",
+   "hash": "d37d303b",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16834,7 +16834,7 @@
    "kind": "help",
    "competency": "MATH.trigonometry.ratios",
    "title": "Evaluating expressions with standard angles",
-   "hash": "d05db81b",
+   "hash": "7b17927b",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16880,7 +16880,7 @@
    "kind": "help",
    "competency": "MATH.probability.tree-diagrams",
    "title": "Two counters drawn one after the other",
-   "hash": "24b9b1aa",
+   "hash": "10318d57",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16892,7 +16892,7 @@
    "kind": "help",
    "competency": "MATH.trigonometry.heights-distances",
    "title": "Heights and distances with two observation points",
-   "hash": "3791b063",
+   "hash": "88d2c157",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16907,7 +16907,7 @@
    "kind": "help",
    "competency": "MATH.statistics.grouped-data",
    "title": "Mean of an ungrouped frequency distribution",
-   "hash": "99c51ddd",
+   "hash": "d258a5ca",
    "source": "rule",
    "from": "steps",
    "classes": [
