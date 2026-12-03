@@ -990,20 +990,20 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | al3cons: How many solutions a system of three linear equations has | `MATH.algebra.linear-systems-three-variables` | 300 | 0 | 44/127/129 | `f2fc986c` |
 | amcone: Slant height and surface area of a cone | `MATH.measurement.cones-spheres` | 159 | 0 | 53/53/53 | `8fba764e` |
 | amconev: Volume of a cone | `MATH.measurement.cones-spheres` | 106 | 0 | 8/45/53 | `9f4bfad0` |
-| amsph: Surface area and volume of a sphere or hemisphere | `MATH.measurement.cones-spheres` | 112 | 0 | 28/56/28 | `9c8a4c51` |
-| amshell: Hollow spheres and hemispherical bowls | `MATH.measurement.cones-spheres` | 300 | 0 | 99/101/100 | `df3baa71` |
+| amsph: Surface area and volume of a sphere or hemisphere | `MATH.measurement.cones-spheres` | 112 | 0 | 28/56/28 | `2f114927` |
+| amshell: Hollow spheres and hemispherical bowls | `MATH.measurement.cones-spheres` | 300 | 0 | 99/101/100 | `5a4c0ebc` |
 | amheron: Area of a triangle by Heron's formula | `MATH.measurement.heron` | 400 | 0 | 19/110/271 | `6aee1dc0` |
 | amherq: Area of a quadrilateral split along a diagonal | `MATH.measurement.heron` | 112 | 0 | 33/54/25 | `57348d44` |
 | ambrahma: Area of a cyclic quadrilateral by Brahmagupta's formula | `MATH.measurement.brahmagupta-formula` | 300 | 0 | 23/69/208 | `fae89c12` |
-| ampyrs: Surface area of a square pyramid | `MATH.measurement.pyramids` | 92 | 0 | 23/46/23 | `6de4e73a` |
-| ampyrv: Volume of a pyramid | `MATH.measurement.pyramids` | 300 | 0 | 100/100/100 | `05920014` |
+| ampyrs: Surface area of a square pyramid | `MATH.measurement.pyramids` | 92 | 0 | 23/46/23 | `91a5e1d8` |
+| ampyrv: Volume of a pyramid | `MATH.measurement.pyramids` | 300 | 0 | 100/100/100 | `9d110981` |
 | amcombv: Volume of a solid made of two or three basic solids | `MATH.measurement.combined-solids` | 300 | 0 | 34/191/75 | `a47dd68c` |
 | amcombs: Surface area of a combined solid (only the outside faces) | `MATH.measurement.combined-solids` | 295 | 0 | 44/67/184 | `58c57317` |
-| amrecast: Melting and recasting solids | `MATH.measurement.combined-solids` | 300 | 0 | 53/209/38 | `b5ac4c07` |
-| amfrust: Volume and surface area of a frustum of a cone | `MATH.measurement.frustum` | 300 | 0 | 60/131/109 | `f43915f8` |
-| amseg: Area of a segment of a circle | `MATH.measurement.sectors` | 122 | 0 | 40/21/61 | `a871b69f` |
-| amclock: Area swept and distance travelled by a clock hand | `MATH.measurement.sectors` | 300 | 0 | 42/126/132 | `62f861ed` |
-| amsecinv: Finding the angle or radius of a sector | `MATH.measurement.sectors` | 212 | 0 | 68/72/72 | `13c0b5aa` |
+| amrecast: Melting and recasting solids | `MATH.measurement.combined-solids` | 300 | 0 | 53/209/38 | `3246045d` |
+| amfrust: Volume and surface area of a frustum of a cone | `MATH.measurement.frustum` | 300 | 0 | 60/131/109 | `958be0d7` |
+| amseg: Area of a segment of a circle | `MATH.measurement.sectors` | 122 | 0 | 40/21/61 | `8c042ecb` |
+| amclock: Area swept and distance travelled by a clock hand | `MATH.measurement.sectors` | 300 | 0 | 42/126/132 | `77f7b5c5` |
+| amsecinv: Finding the angle or radius of a sector | `MATH.measurement.sectors` | 212 | 0 | 68/72/72 | `7104d949` |
 | amrec: Writing a recurring decimal as a fraction | `MATH.number.real-numbers` | 400 | 0 | 8/328/64 | `9549dde1` |
 | amterm: Will the decimal terminate or recur? | `MATH.number.real-numbers` | 300 | 0 | 84/169/47 | `5544e6a0` |
 | amplaces: How many decimal places before a fraction terminates | `MATH.number.real-numbers` | 300 | 0 | 67/103/130 | `d3646556` |
@@ -1011,10 +1011,10 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | amsim: Unknown side of similar triangles | `MATH.geometry.similarity` | 300 | 0 | 60/140/100 | `35dc0dd3` |
 | ambpt: The basic proportionality theorem | `MATH.geometry.similarity` | 300 | 0 | 100/100/100 | `01c7d50b` |
 | amsarea: Areas of similar triangles | `MATH.geometry.similarity` | 300 | 0 | 47/103/150 | `0f755043` |
-| amtlen: Length of a tangent from an external point | `MATH.geometry.circle-tangents` | 300 | 0 | 18/87/195 | `6c276abb` |
-| amtang: Angles made by tangents | `MATH.geometry.circle-tangents` | 248 | 0 | 71/71/106 | `77ace2a0` |
+| amtlen: Length of a tangent from an external point | `MATH.geometry.circle-tangents` | 300 | 0 | 18/87/195 | `72ab6354` |
+| amtang: Angles made by tangents | `MATH.geometry.circle-tangents` | 248 | 0 | 71/71/106 | `aae97484` |
 | amtquad: Tangent lengths in shapes drawn round a circle | `MATH.geometry.circle-tangents` | 300 | 0 | 150/150/0 | `de46a24f` |
-| amceva: Ceva's and Menelaus' theorems: the missing ratio | `MATH.geometry.ceva-menelaus` | 300 | 0 | 88/62/150 | `d74855bd` |
+| amceva: Ceva's and Menelaus' theorems: the missing ratio | `MATH.geometry.ceva-menelaus` | 300 | 0 | 88/62/150 | `13ffafbd` |
 | ammid: Using the midpoint theorem | `MATH.geometry.midpoint-theorem` | 257 | 0 | 38/38/181 | `ee117280` |
 | ampgx: Finding x and y so a quadrilateral is a parallelogram | `MATH.geometry.parallelogram-proofs` | 300 | 0 | 72/79/149 | `f101cadf` |
 | amreason: Choosing the reason for a step in an angle proof | `MATH.geometry.euclidean` | 300 | 0 | 129/45/126 | `9849405e` |
@@ -1025,12 +1025,12 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | amnline: Absolute values and distances of rational numbers on the number line | `MATH.number.real-numbers` | 450 | 0 | 150/150/150 | `9f97be9b` |
 | amcyc: Cyclic patterns in recurring decimals (sevenths and thirteenths) | `MATH.number.real-numbers` | 400 | 0 | 0/167/233 | `c7552215` |
 | amdec: A fraction as a terminating or recurring decimal | `MATH.number.real-numbers` | 88 | 0 | 6/36/46 | `c9b5be98` |
-| amrop: Operations on real numbers: adding and multiplying surds | `MATH.number.real-numbers` | 400 | 0 | 175/50/175 | `4f77ab2c` |
+| amrop: Operations on real numbers: adding and multiplying surds | `MATH.number.real-numbers` | 400 | 0 | 175/50/175 | `7888bd7a` |
 | amcube: Surface area and volume of a cube combined with a hemisphere or cylinder | `MATH.measurement.combined-solids` | 400 | 0 | 122/54/224 | `94e8cbf4` |
 | ammodel: Modelling real objects (tents, bowls, tanks, cones) as combinations of solids | `MATH.measurement.combined-solids` | 818 | 0 | 4/132/682 | `243b6914` |
 | amcshape: Area and perimeter of composite shapes with semicircles, quadrants, triangles and trapeziums | `MATH.measurement.trapezium-area` | 450 | 0 | 90/180/180 | `715df9f8` |
 | ammidc: Using the converse of the midpoint theorem | `MATH.geometry.midpoint-theorem` | 400 | 0 | 134/266/0 | `b5d19f82` |
-| ampyrp: Surface area of pyramids with rectangular, triangular, hexagonal and other bases | `MATH.measurement.pyramids` | 400 | 0 | 100/100/200 | `67f7f86e` |
+| ampyrp: Surface area of pyramids with rectangular, triangular, hexagonal and other bases | `MATH.measurement.pyramids` | 400 | 0 | 100/100/200 | `6cf860ac` |
 | amsimc: Which similarity criterion applies: AA, SSS, SAS, or not similar? | `MATH.geometry.similarity` | 336 | 0 | 48/216/72 | `3c625c1b` |
 | amsimang: Unknown angles from AA similarity | `MATH.geometry.similarity` | 400 | 0 | 134/133/133 | `3b494697` |
 | amalt: Altitudes and perimeters of similar triangles | `MATH.geometry.similarity` | 400 | 0 | 267/0/133 | `2b6f0d21` |

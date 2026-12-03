@@ -216,48 +216,6 @@
   "alsump": {
    "opaque": 30
   },
-  "amceva": {
-   "opaque": 60
-  },
-  "amclock": {
-   "opaque": 30
-  },
-  "amfrust": {
-   "opaque": 40
-  },
-  "ampyrp": {
-   "opaque": 53
-  },
-  "ampyrs": {
-   "opaque": 30
-  },
-  "ampyrv": {
-   "opaque": 10
-  },
-  "amrecast": {
-   "opaque": 14
-  },
-  "amrop": {
-   "opaque": 14
-  },
-  "amsecinv": {
-   "opaque": 32
-  },
-  "amseg": {
-   "opaque": 75
-  },
-  "amshell": {
-   "opaque": 50
-  },
-  "amsph": {
-   "opaque": 14
-  },
-  "amtang": {
-   "opaque": 17
-  },
-  "amtlen": {
-   "opaque": 17
-  },
   "anfmed": {
    "opaque": 30
   },

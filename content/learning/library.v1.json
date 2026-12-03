@@ -43719,9 +43719,12 @@
      ],
      "math": [
       "In a circle of radius 36 cm, the chord AB makes an angle of 60° at the centre O. Taking π = 3.14 and √3 = 1.73, find the area of the minor segment cut off by AB, in cm².",
-      "Sector OAB: 60/360 × 3.14 × 36² = 678.24",
-      "Triangle OAB: 1.73/4 × 36² = 560.52",
-      "Minor segment: 678.24 − 560.52 = 117.72"
+      "Square the radius: 36 × 36 = 1296",
+      "Whole circle: 3.14 × 1296 = 101736/25",
+      "Find the sector’s fraction of the circle: 60 ÷ 360 = 1/6",
+      "Sector OAB: 0.166666666667 × 4069.44 = 16956/25",
+      "Triangle OAB: 0.4325 × 1296 = 14013/25",
+      "Minor segment: 678.240000001 − 560.52 = 117.720000001"
      ],
      "role": "worked-example",
      "instance": "gen:amseg:36,0,0"
@@ -43734,9 +43737,12 @@
      ],
      "math": [
       "The minute hand of a clock is 9 cm long. Taking π = 3.14, find the area it sweeps in 30 minutes, in cm².",
-      "Angle turned, in degrees: 30 × 6 = 180",
-      "Whole circle: 3.14 × 9² = 254.34",
-      "The part turned: 180/360 × 254.34 = 127.17"
+      "Recall the rotation rate: 6 → The minute hand moves 6 degrees per minute",
+      "Angle turned: 30 × 6 = 180",
+      "Square the radius for the circle area: 9 × 9 = 81",
+      "Whole circle: 3.14 × 81 = 12717/50",
+      "Multiply the whole-circle measure by the angle: 180 × 254.34 = 228906/5",
+      "Divide by 360 to find the part turned: 45781.2 ÷ 360 = 12717/100"
      ],
      "role": "worked-example",
      "instance": "gen:amclock:9,6,0,0"
@@ -43749,8 +43755,10 @@
      ],
      "math": [
       "A sector of a circle of radius 42 cm has an area of 462 cm². Taking π = 22/7, find the angle of the sector, in degrees.",
-      "Whole circle's area: 22/7 × 42² = 5544",
-      "Angle = fraction of the circle × 360°: 462 ÷ 5544 × 360 = 30"
+      "Square the radius: 42 × 42 = 1764",
+      "Whole circle's area: 3.142857142857143 × 1764 = 5544",
+      "Find the fraction of the full circle: 462 ÷ 5544 = 1/12",
+      "Angle = fraction of the circle × 360°: 0.0833333333333 × 360 = 30"
      ],
      "role": "worked-example",
      "instance": "gen:amsecinv:6,0,1"
@@ -52760,7 +52768,13 @@
      ],
      "math": [
       "A sphere has a radius of 24.5 cm. Taking π = 22/7, find its volume, in cm³.",
-      "Volume: 4/3 × 22/7 × 24.5³ = 184877/3"
+      "Square the radius: 24.5 × 24.5 = 2401/4",
+      "Multiply by the radius again: 600.25 × 24.5 = 117649/8",
+      "Divide by the 7 in 22/7: 14706.125 ÷ 7 = 16807/8",
+      "Multiply by the 22 in 22/7: 22 × 2100.875 = 184877/4",
+      "Recall the volume rule: 4 → A sphere uses four thirds",
+      "Apply the sphere or hemisphere factor: 4 × 46219.25 = 184877",
+      "Volume: 184877 ÷ 3 = 61625.6666667"
      ]
     },
     {
@@ -52771,14 +52785,14 @@
      ],
      "math": [
       "A hollow metal ball has an inner radius of 13 cm and an outer radius of 19 cm. Find the volume of metal in it, in cm³. Write the answer as a multiple of π and give only the number in front of π (for 52π, write 52; give the exact value, a fraction or mixed number is fine).",
-      "R²: 19 × 19 = 361",
-      "R³: 361 × 19 = 6859",
-      "r²: 13 × 13 = 169",
-      "r³: 169 × 13 = 2197",
-      "R³ − r³: 19³ − 13³ = 4662",
-      "Times the fraction's top number: 4 × 4662 = 18648",
-      "Divide by 3: 18648 ÷ 3 = 6216",
-      "Metal, as a multiple of π: 4/3 × 4662 = 6216"
+      "Square the outer radius: 19 × 19 = 361",
+      "Square the inner radius: 13 × 13 = 169",
+      "Cube the outer radius: 361 × 19 = 6859",
+      "Cube the inner radius: 169 × 13 = 2197",
+      "Subtract the inner cube from the outer cube: 6859 − 2197 = 4662",
+      "Recall the volume rule: 4 → A sphere has a volume factor of four thirds",
+      "Apply the volume factor: 4 × 4662 = 18648",
+      "Divide by three: 18648 ÷ 3 = 6216"
      ]
     }
    ],
@@ -53361,9 +53375,10 @@
      ],
      "math": [
       "A square pyramid has a base of side 24 cm and a slant height (the height of each triangular face) of 20 cm. Find its total surface area, in cm².",
+      "Halve the base edge: 24 ÷ 2 = 12",
       "Base × slant height: 24 × 20 = 480",
       "Half of it: 480 ÷ 2 = 240",
-      "One face: ½ × 24 × 20 = 240",
+      "One face: 12 × 20 = 240",
       "Four faces: 4 × 240 = 960",
       "Base: 24 × 24 = 576",
       "Total surface area: 960 + 576 = 1536"
@@ -53381,9 +53396,10 @@
      "math": [
       "A pyramid has a rectangular base 9 cm by 15 cm and a vertical height of 27 cm. Find its volume, in cm³.",
       "Base area: 9 × 15 = 135",
+      "Multiply base area by perpendicular height: 135 × 27 = 3645",
       "Base area × height: 135 × 27 = 3645",
       "Divide by 3: 3645 ÷ 3 = 1215",
-      "Volume: ⅓ × 135 × 27 = 1215"
+      "Volume: 3645 ÷ 3 = 1215"
      ]
     },
     {
@@ -53394,10 +53410,10 @@
      ],
      "math": [
       "A pyramid has a regular triangle as its base, with edges of 15 cm, and the slant height of each sloping face is 26 cm. Find its lateral surface area",
-      "3 × 15 = 45",
-      "Perimeter × slant height: 45 × 26 = 1170",
-      "Half of it: 1170 ÷ 2 = 585",
-      "½ × 45 × 26 = 585"
+      "Count the sides of the base:  → 3",
+      "Find the base perimeter: 3 × 15 = 45",
+      "Multiply perimeter by slant height: 45 × 26 = 1170",
+      "Halve the product for the side area: 1170 ÷ 2 = 585"
      ]
     }
    ],
@@ -53420,9 +53436,10 @@
        ],
        "math": [
         "A square pyramid has a base of side 24 cm and a slant height (the height of each triangular face) of 13 cm. Find its total surface area, in cm².",
+        "Halve the base edge: 24 ÷ 2 = 12",
         "Base × slant height: 24 × 13 = 312",
         "Half of it: 312 ÷ 2 = 156",
-        "One face: ½ × 24 × 13 = 156",
+        "One face: 12 × 13 = 156",
         "Four faces: 4 × 156 = 624",
         "Base: 24 × 24 = 576",
         "Total surface area: 624 + 576 = 1200"
@@ -53448,13 +53465,17 @@
        ],
        "math": [
         "A square pyramid has a base of side 24 cm and a vertical height of 35 cm. Find its lateral surface area (the four triangular faces), in cm².",
+        "Halve the base edge: 24 ÷ 2 = 12",
+        "Square the vertical height: 35 × 35 = 1225",
+        "Square half the base edge: 12 × 12 = 144",
+        "Add the two squares for the slant height squared: 1225 + 144 = 1369",
         "Half the base side: 24 ÷ 2 = 12",
         "Height squared: 35 × 35 = 1225",
         "Half the base, squared: 12 × 12 = 144",
-        "Slant height: √35² + 12² = 1369 = 37",
+        "Slant height: √1369 = 37",
         "Base × slant height: 24 × 37 = 888",
         "Half of it: 888 ÷ 2 = 444",
-        "One face: ½ × 24 × 37 = 444",
+        "One face: 12 × 37 = 444",
         "Four faces: 4 × 444 = 1776"
        ],
        "role": "strategy",
@@ -53630,7 +53651,12 @@
      ],
      "math": [
       "A solid metal cylinder of radius 12 cm and height 20 cm is melted and recast into solid cones, each of radius 6 cm and height 12 cm. How many cones are made?",
-      "Same volume of metal: n × (1/3)π × 6² × 12 = π × 12² × 20",
+      "Same volume of metal: The total amount of metal is unchanged; cancel π from both volumes",
+      "Square the cylinder radius: 12 × 12 = 144",
+      "Complete the radius-squared times height product: 144 × 20 = 2880",
+      "Multiply by three to undo the cone’s one third: 3 × 2880 = 8640",
+      "Square the cone radius: 6 × 6 = 36",
+      "Multiply the cone’s squared radius by height: 36 × 12 = 432",
       "Radius squared: 12 × 12 = 144",
       "r² × height: 144 × 20 = 2880",
       "Top of the fraction: 3 × 2880 = 8640",
@@ -53870,8 +53896,14 @@
      ],
      "math": [
       "A frustum of a cone (a cone with its top cut off parallel to the base) has end radii of 22 cm and 6 cm and a height of 30 cm. Taking π = 22/7, find its curved surface area, in cm².",
-      "Slant height l: √30² + 16² = 1156 = 34",
-      "Curved surface π l (R + r): 22/7 × 34 × (22 + 6) = 2992"
+      "Find the difference in radii: 22 − 6 = 16",
+      "Square the vertical height: 30 × 30 = 900",
+      "Square the difference in radii: 16 × 16 = 256",
+      "Add the squares to get the slant height squared: 900 + 256 = 1156",
+      "Slant height l: √1156 = 34",
+      "Add the two radii: 22 + 6 = 28",
+      "Multiply the slant height by the sum: 34 × 28 = 952",
+      "Curved surface π l (R + r): 3.142857142857143 × 952 = 2992"
      ],
      "tip": "The height was used instead of the slant height. The curved surface is measured along the sloping side: π l (R + r).",
      "role": "concept",
@@ -53897,8 +53929,14 @@
        ],
        "math": [
         "A frustum of a cone (a cone with its top cut off parallel to the base) has end radii of 27 cm and 15 cm and a height of 5 cm. Taking π = 22/7, find its curved surface area, in cm².",
-        "Slant height l: √5² + 12² = 169 = 13",
-        "Curved surface π l (R + r): 22/7 × 13 × (27 + 15) = 1716"
+        "Find the difference in radii: 27 − 15 = 12",
+        "Square the vertical height: 5 × 5 = 25",
+        "Square the difference in radii: 12 × 12 = 144",
+        "Add the squares to get the slant height squared: 25 + 144 = 169",
+        "Slant height l: √169 = 13",
+        "Add the two radii: 27 + 15 = 42",
+        "Multiply the slant height by the sum: 13 × 42 = 546",
+        "Curved surface π l (R + r): 3.142857142857143 × 546 = 1716"
        ],
        "role": "worked-example",
        "instance": "gen:amfrust:1,1,1,1,15"
@@ -53921,8 +53959,14 @@
        ],
        "math": [
         "A frustum of a cone",
-        "R² + r² + Rr: 17² + 5² + 17 × 5 = 399",
-        "Volume ⅓πh(R² + r² + Rr): ⅓ × 22/7 × 35 × 399 = 14630"
+        "Square the larger radius: 17 × 17 = 289",
+        "Square the smaller radius: 5 × 5 = 25",
+        "Add the two squared radii: 289 + 25 = 314",
+        "Multiply the radii: 17 × 5 = 85",
+        "R² + r² + Rr: 314 + 85 = 399",
+        "Multiply by the height: 399 × 35 = 13965",
+        "Multiply by π: 13965 × 3.142857142857143 = 43890",
+        "Volume ⅓πh(R² + r² + Rr): 43890 ÷ 3 = 14630"
        ],
        "role": "strategy",
        "instance": "gen:amfrust:0,5,1,0,5"
@@ -54125,8 +54169,8 @@
      "math": [
       "Simplify:",
       "Identity: (x + y)(x − y) = x² − y²",
-      "a²: 3 × 3 = 9",
-      "9 − 7 = 2"
+      "Square the whole number: 3 × 3 = 9",
+      "Write the result: 9 − 7 = 2"
      ]
     }
    ],
@@ -54574,8 +54618,10 @@
      ],
      "math": [
       "A point P is 24 cm from the centre O of a circle of radius 3 cm. The tangent from P touches the circle at T. Find the length PT, in cm. Give the exact value (a surd such as 2√6 is fine).",
-      "Right angle at T: OT ⟂ PT (a tangent is perpendicular to the radius at the point of contact)",
-      "OP² − OT²: 24² − 3² = 567",
+      "Right angle at T: OT ⟂ PT (the tangent is perpendicular to the radius at contact)",
+      "Square the first known side: 3 × 3 = 9",
+      "Square the second known side: 24 × 24 = 576",
+      "OP² − OT²: 576 − 9 = 567",
       "Length: √567 = 9√7"
      ],
      "tip": "The squares were added. OP is the hypotenuse of the right triangle OTP (the right angle is at T), so PT² = OP² − OT².",
@@ -54591,10 +54637,12 @@
      "math": [
       "PA and PB are tangents from a point P to a circle with centre O, touching it at A and B. ∠APB = 40°. Find ∠AOB, in degrees.",
       "Tangent ⟂ radius: ∠OAP = ∠OBP = 90°",
+      "Add the two right angles: 90 + 90 = 180",
+      "Subtract the right angles from the full turn: 360 − 180 = 180",
       "360° take away the first right angle: 360 − 90 = 270",
       "Take away the second right angle: 270 − 90 = 180",
       "Take away ∠APB: 180 − 40 = 140",
-      "Angles of OAPB add to 360°: 360 − 90 − 90 − 40 = 140"
+      "Angles of OAPB add to 360°: 180 − 40 = 140"
      ]
     },
     {
@@ -54666,8 +54714,10 @@
        ],
        "math": [
         "The tangent from a point P to a circle with centre O and radius 3 cm touches the circle at T, and PT = 24 cm. How far is P from O, in cm? Give the exact value (a surd such as 2√6 is fine).",
-        "Right angle at T: OT ⟂ PT (a tangent is perpendicular to the radius at the point of contact)",
-        "OT² + PT²: 3² + 24² = 585",
+        "Right angle at T: OT ⟂ PT (the tangent is perpendicular to the radius at contact)",
+        "Square the first known side: 3 × 3 = 9",
+        "Square the second known side: 24 × 24 = 576",
+        "OT² + PT²: 9 + 576 = 585",
         "Length: √585 = 3√65"
        ],
        "role": "worked-example",
@@ -54691,8 +54741,10 @@
        ],
        "math": [
         "The tangent from a point P touches a circle with centre O at T. PT = 5 cm and OP = 20 cm. Find the radius of the circle, in cm. Give the exact value (a surd such as 2√6 is fine).",
-        "Right angle at T: OT ⟂ PT (a tangent is perpendicular to the radius at the point of contact)",
-        "OP² − OT²: 20² − 5² = 375",
+        "Right angle at T: OT ⟂ PT (the tangent is perpendicular to the radius at contact)",
+        "Square the first known side: 5 × 5 = 25",
+        "Square the second known side: 20 × 20 = 400",
+        "OP² − OT²: 400 − 25 = 375",
         "Length: √375 = 5√15"
        ],
        "role": "strategy",
@@ -54825,12 +54877,16 @@
      "math": [
       "In ΔABC, the lines AD, BE and CF meet at one point, with D on BC, E on CA and F on AB. BD : DC = 1 : 3 and CE : EA = 3 : 2. Find AF : FB in its simplest form.",
       "The theorem: Ceva: (BD/DC) × (CE/EA) × (AF/FB) = 1",
-      "Top of AF/FB: 3 × 2 = 6",
-      "Bottom of AF/FB: 1 × 3 = 3",
-      "AF/FB: 1 ÷ (1/3) × (3/2) = 6/3",
+      "Multiply the bottoms of the given fractions: 3 × 2 = 6",
+      "Multiply their tops: 1 × 3 = 3",
+      "Find the greatest common factor: 6, 3 → 3",
+      "Divide the first part by the common factor: 6 ÷ 3 = 2",
+      "Divide the second part by the same factor: 3 ÷ 3 = 1",
       "First term ÷ their highest common factor: 6 ÷ 3 = 2",
       "Second term ÷ their highest common factor: 3 ÷ 3 = 1",
-      "Simplest form: 6 : 3 ÷ 3 = 2:1"
+      "Simplest form: 2, 1 → 2:1",
+      "Top of AF/FB: 3 × 2 = 6",
+      "Bottom of AF/FB: 1 × 3 = 3"
      ],
      "tip": "The two ratios were multiplied and the result used as AF : FB. The product of all three ratios is 1, so AF/FB is the reciprocal of that product.",
      "role": "concept",
@@ -54869,12 +54925,16 @@
        "math": [
         "A straight line cuts side AB of ΔABC at F, side CA at E, and side BC extended at D. BD : DC = 3 : 2 and CE : EA = 4 : 3. Find AF : FB in its simplest form.",
         "The theorem: Menelaus: (BD/DC) × (CE/EA) × (AF/FB) = 1",
-        "Top of AF/FB: 2 × 3 = 6",
-        "Bottom of AF/FB: 3 × 4 = 12",
-        "AF/FB: 1 ÷ (3/2) × (4/3) = 6/12",
+        "Multiply the bottoms of the given fractions: 2 × 3 = 6",
+        "Multiply their tops: 3 × 4 = 12",
+        "Find the greatest common factor: 6, 12 → 6",
+        "Divide the first part by the common factor: 6 ÷ 6 = 1",
+        "Divide the second part by the same factor: 12 ÷ 6 = 2",
         "First term ÷ their highest common factor: 6 ÷ 6 = 1",
         "Second term ÷ their highest common factor: 12 ÷ 6 = 2",
-        "Simplest form: 6 : 12 ÷ 6 = 1:2"
+        "Simplest form: 1, 2 → 1:2",
+        "Top of AF/FB: 2 × 3 = 6",
+        "Bottom of AF/FB: 3 × 4 = 12"
        ],
        "role": "worked-example",
        "instance": "gen:amceva:1,3,2,4,3"
@@ -54898,10 +54958,14 @@
        "math": [
         "A straight line cuts side AB of ΔABC at F, side CA at E, and side BC extended at D. BD : DC = 1 : 4 and CE : EA = 5 : 2. Find AF : FB in its simplest form.",
         "The theorem: Menelaus: (BD/DC) × (CE/EA) × (AF/FB) = 1",
+        "Multiply the bottoms of the given fractions: 4 × 2 = 8",
+        "Multiply their tops: 1 × 5 = 5",
+        "Find the greatest common factor: 8, 5 → 1",
+        "Divide the first part by the common factor: 8 ÷ 1 = 8",
+        "Divide the second part by the same factor: 5 ÷ 1 = 5",
+        "Simplest form: 8, 5 → 8:5",
         "Top of AF/FB: 4 × 2 = 8",
-        "Bottom of AF/FB: 1 × 5 = 5",
-        "AF/FB: 1 ÷ (1/4) × (5/2) = 8/5",
-        "Simplest form: 8 : 5 ÷ 1 = 8:5"
+        "Bottom of AF/FB: 1 × 5 = 5"
        ],
        "role": "strategy",
        "instance": "gen:amceva:1,1,4,5,2"
@@ -54942,7 +55006,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Use multiplication facts; Represent and simplify ratios. If a step is slow, practise that skill first.",
+        "Each step builds on another skill: Represent and simplify ratios; Use multiplication facts. If a step is slow, practise that skill first.",
         "Then the method is: Put the two known ratios into the product, solve for AF/FB (it is the reciprocal of their product), and simplify."
        ]
       }
