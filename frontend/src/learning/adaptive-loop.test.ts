@@ -8,6 +8,7 @@ import { PERSONAS, runLearner, T0 } from "./adaptive-loop";
 import { useTogether } from "../../../packages/learning/src/intervention";
 useTogether(false); // these journeys are about the stop itself; together@1 (walk-throughs before it) is tested in learning/together.test.ts
 import { useMachineValidation } from "../../../packages/learning/src/machine-validation";
+import { PROBE_LIMIT } from "../../../packages/learning/src/step-first";
 
 // These personas audit the loop on provisional content (stage A1/A2), so the automated route (machine-validation@1, tested in
 // machine-validation.test.ts) is switched off for this file: the first test checks that the provisional gate itself still holds.
@@ -27,8 +28,11 @@ test("A: one isolated slip leads to no remediation and no false help label; earl
   const slip = r.steps.find((s) => s.grading?.credit === false)!;
   assert.equal(slip.path, "practice");
   assert.deepEqual(taught(r), [], "no lesson for a slip");
-  // no written misunderstanding is in play after an unexplained wrong answer, so no follow-up questions are asked
-  assert.equal(r.steps.filter((s) => s.phase === "investigate").length, 0);
+  // no written misunderstanding is in play after an unexplained wrong answer, so no follow-up questions on it are asked; the only
+  // "investigate" questions are step-first@1's probes of the problem's own background calculations (here 18 × 3), at most
+  // PROBE_LIMIT, each answered right (so nothing is taught)
+  const probes = r.steps.filter((s) => s.phase === "investigate");
+  assert.ok(probes.length <= PROBE_LIMIT && probes.every((s) => s.grading?.credit === true), JSON.stringify(probes.map((s) => s.grading?.credit)));
   assert.ok(r.steps.some((s) => s.phase === "solved_on_retry"), "a plain second try is not called help");
   assert.ok(!r.steps.some((s) => s.phase === "solved_after_help"));
   // the retry is still not a first, unaided answer (assisted@1 unchanged)

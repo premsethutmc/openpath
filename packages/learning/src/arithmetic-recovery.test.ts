@@ -26,7 +26,7 @@ import { LabRun, type Row } from "./lab/drive.ts";
 import { Kid, workOut, type Arith, type KidSlip, type Worker } from "./lab/kid.ts";
 
 const N = "MATH.number.";
-const IM = `${N}integer-multiply`, IA = `${N}integer-add`, DP = `${N}decimal-product`, FA = `${N}fraction-add`;
+const IM = `${N}integer-multiply`, IA = `${N}integer-add`, DP = `${N}decimal-product`, FA = `${N}fraction-add`, FM = `${N}fraction-multiply`;
 const MAT = "MATH.algebra.matrices", QD = "MATH.algebra.quadratic-discriminant", GM = "MATH.statistics.grouped-mean";
 const SLIP: Record<string, KidSlip> = {
   // 4 × (−20) = 80: the minus is dropped when exactly one of the two numbers is negative
@@ -69,8 +69,10 @@ const WORK: Record<string, Worker> = {
   faddu: ([a, b, c, d], f) => written(f("add", a / b, c / d)),
   almid: (_p, f, q) => { const m = /A\(([−\d]+), ([−\d]+)\) and B\(([−\d]+), ([−\d]+)\)/.exec(q.prompt); if (!m) return "?"; const [x1, y1, x2, y2] = m.slice(1).map((t) => Number(t.replace("−", "-"))); return `(${f("divide", f("add", x1, x2), 2)}, ${f("divide", f("add", y1, y2), 2)})`; },
 };
-function drive(slip: KidSlip, original: string, o: { seed?: string[]; staged?: Record<string, string[]>; max?: number } = {}) {
+function drive(slip: KidSlip, original: string, o: { seed?: string[]; staged?: Record<string, string[]>; max?: number; repairs?: string[] } = {}) {
   const kid = new Kid(slip, { workers: WORK, staged: o.staged });
+  // `repairs`: other skills whose lesson repairs the slip too (19 ÷ 2 = 19/2 is taught by fractions as much as by decimals)
+  if (o.repairs) { const taught = kid.taught.bind(kid); kid.taught = (c: string) => { taught(c); if (o.repairs!.includes(graph.evidenceTarget(c))) kid.active.delete(slip.id); }; }
   const run = new LabRun("syn-arith", kid as never, { grade: 10, board: "tn" });
   for (const q of o.seed ?? []) run.answer(q, "practice", "year", "practice", null);
   const seeded = run.rows.length;
@@ -203,10 +205,11 @@ describe("grouped statistics: the third sign key of Σfd", () => {
   test("the step check asks each sign case in turn; the third (negative + positive) is the one that is wrong", () => {
     const lesson = rows.findIndex((r) => r.prompt.startsWith("LESSON"));
     const checks = rows.slice(0, lesson).filter((r) => r.phase === "investigate" && r.qid && target(r.qid) === IA);
-    // 19 + (−1) = 18, (−15) − 15 = −30, then (−26) + 29 = 3 (the slip gives −55) and (−3) + 1 = −2 (the slip gives −4)
-    expect(checks.map((r) => [r.qid, r.right])).toEqual([["gen:aiint:19,-1,0:mc", true], ["gen:aiint:-15,15,1", true], ["gen:aiint:-26,29,0", false], ["gen:aiint:-3,1,0", false]]);
-    expect(checks.map((r) => keyOf(r.qid!))).toEqual(["IA:add:+-", "IA:add:--", "IA:add:-+", "IA:add:-+"]);
-    expect(checks.slice(2).map((r) => r.response)).toEqual(["-55", "-4"]);
+    // 19 + (−1) = 18, (−15) − 15 = −30, then (−26) + 29 = 3 (the slip gives −55). step-first@1: one probe per sign case, so the
+    // one wrong probe on the third is the gap (before: a second wrong question on it, (−3) + 1, was asked first)
+    expect(checks.map((r) => [r.qid, r.right])).toEqual([["gen:aiint:19,-1,0:mc", true], ["gen:aiint:-15,15,1", true], ["gen:aiint:-26,29,0", false]]);
+    expect(checks.map((r) => keyOf(r.qid!))).toEqual(["IA:add:+-", "IA:add:--", "IA:add:-+"]);
+    expect(checks.slice(2).map((r) => r.response)).toEqual(["-55"]);
     expect(checks.every(independent)).toBe(true);
     // the problem's own steps, in order: 2.5 − 12.5, (−60) + (−25), (−85) + 60: the same three keys
     expect([specOf("subtract", 2.5, 12.5).key, specOf("add", -60, -25).key, specOf("add", -85, 60).key]).toEqual(["IA:add:+-", "IA:add:--", "IA:add:-+"]);
@@ -227,17 +230,17 @@ describe("grouped statistics: the third sign key of Σfd", () => {
   test("return-after-repair@1: after the lesson, only integer addition is asked, then the problem comes straight back", () => {
     const lesson = rows.findIndex((r) => r.prompt.startsWith("LESSON")), back = rows.findIndex((r) => r.phase === "return");
     const between = rows.slice(lesson + 1, back).filter((r) => r.qid);
-    // Reasoned from the rules, not read off a run. One lesson cycle is one helped practice question and one check alone
-    // (the module policy: guidedItems 1, reassessItems 1); the check is 40 − (−11), another sign case, so the problem's own
-    // step (negative + positive) is still last seen wrong and is asked once more alone (step-check@1). 1 + 1 + 1 = 3, all on
-    // integer addition; nothing on any other skill. (Before this rule: 11 questions, 8 of them on unrelated skills.)
-    expect(between.length).toBe(3);
+    // Reasoned from the rules, not read off a run. step-first@1: after the lesson, CHECKS (2) fresh questions on the problem's own
+    // step (negative + positive), alone, both right, then the problem. All on integer addition; nothing on any other skill.
+    // (Before step-first: the module's helped practice, its check, then the step once more: 3. Before step-check@1: 11, 8 of
+    // them on unrelated skills.)
+    expect(between.length).toBe(2);
     expect(between.filter((r) => r.active !== IA && target(r.qid!) !== IA)).toEqual([]);
-    expect(between.map((r) => r.phase)).toEqual(["guided", "check", "investigate"]);
-    // the last one before the return is the slip's own operation, alone and right: (−5) + 34 = 29, negative + positive
+    expect(between.map((r) => r.phase)).toEqual(["investigate", "investigate"]);
+    expect(between.every((r) => keyOf(r.qid!) === "IA:add:-+" && r.right === true && independent(r))).toBe(true);
+    // the last one before the return is the slip's own operation, alone and right: (−37) + 11 = −26, negative + positive
     const last = between.at(-1)!;
-    expect<unknown[]>([calc(last.qid!.replace(/:mc$/, "")), keyOf(last.qid!), last.right, independent(last)]).toEqual([{ op: "add", a: -5, b: 34 }, "IA:add:-+", true, true]);
-    expect(independent(between[0])).toBe(false); // the helped practice does not count as alone
+    expect<unknown[]>([calc(last.qid!.replace(/:mc$/, "")), keyOf(last.qid!), last.right, independent(last)]).toEqual([{ op: "add", a: -37, b: 11 }, "IA:add:-+", true, true]);
     // every row from the lesson to the return is the next one: nothing sits between them
     expect(rows[back - 1]).toBe(last);
   });
@@ -246,48 +249,46 @@ describe("grouped statistics: the third sign key of Σfd", () => {
 describe("fraction-dependent geometry", () => {
   // Midpoint of A(1, 3) and B(6, 1): ((1 + 6) ÷ 2, (3 + 1) ÷ 2) = (3.5, 2). With the slip 7 ÷ 2 = 3: (3, 2).
   const Q = "gen:almid:0,1,3,6,1";
-  const { rows, end, run } = drive(SLIP.halfOdd, Q);
+  // step-first@1 files a division that does not come out whole under the skill the TN syllabus teaches first: fractions (Class 5)
+  // before decimal division (Class 7); a lesson on either repairs this learner's slip
+  const { rows, end, run } = drive(SLIP.halfOdd, Q, { repairs: [FM] });
   test("the half is a step of the midpoint that uses decimal division", () => {
     const half = problemOf(Q)!.steps.find((s) => s.id === "x-half")! as { inputs: number[]; value: number; uses?: string };
     expect([half.inputs, half.value, half.uses]).toEqual([[7, 2], 3.5, DP]);
     expect(questionSupports(Q, run.state().records).find((s) => s.id === DP)?.type).toBe("uses");
   });
-  test("wrong on its own working; the exact operation (a division that does not come out whole) is wrong alone, twice", () => {
+  test("wrong on its own working; the exact operation (a division that does not come out whole) is probed once, wrong alone", () => {
     expect([rows[0].qid, rows[0].response, rows[0].right, rows[0].fired]).toEqual([Q, "(3, 2)", false, ["halfOdd"]]);
     const lesson = rows.findIndex((r) => r.prompt.startsWith("LESSON"));
     const checks = rows.slice(0, lesson).filter((r) => r.phase === "investigate" && r.qid && target(r.qid) === DP && r.right !== null);
-    // 120 ÷ 25 = 4.8 (the slip gives 4); 27 ÷ 30 = 0.9 (the slip gives 0)
-    expect(checks.map((r) => [r.qid, r.response, r.right])).toEqual([["gen:aiddiv:48,1,25,0", "4", false], ["gen:aiddiv:9,1,30,0", "0", false]]);
-    expect(checks.map((r) => keyOf(r.qid!))).toEqual(["DP:divide", "DP:divide"]);
+    // step-first@1: one probe, a whole-number division of about the same size: 27 ÷ 30 = 0.9 (the slip gives 0). (Before: two
+    // questions, 120 ÷ 25 then 27 ÷ 30, both wrong, were needed.)
+    expect(checks.map((r) => [r.qid, r.response, r.right])).toEqual([["gen:aiddiv:9,1,30,0", "0", false]]);
+    expect(checks.map((r) => keyOf(r.qid!))).toEqual(["DP:divide"]);
     expect(specOf("divide", 7, 2).key).toBe("DP:divide");
     expect(checks.every(independent)).toBe(true);
   });
-  test("teaching scope: decimal multiplication and division only; return right and alone; solved after help", () => {
-    expect(lessons(rows)).toEqual([DP]);
+  test("teaching scope: one lesson, on the fraction skill only (7 ÷ 2 = 7/2); return right and alone; solved after help", () => {
+    expect(lessons(rows)).toEqual([FM]);
     const back = rows.findIndex((r) => r.phase === "return");
     expect([rows[back].qid, rows[back].response, rows[back].right, rows[back].activity]).toEqual([Q, "(3.5, 2)", true, "original"]);
     expect(rows.slice(back + 1).filter((r) => r.qid).every((r) => r.right && r.qid !== Q)).toBe(true);
     expect(end.phase).toBe("solved_after_help");
   });
-  test("return-after-repair@1: between the decimal lesson and the return every question is on decimals, the last one the division itself", () => {
+  test("return-after-repair@1: between the lesson and the return every question is a division of the gap's kind, the last one alone and right", () => {
     const lesson = rows.findIndex((r) => r.prompt.startsWith("LESSON")), back = rows.findIndex((r) => r.phase === "return");
     const between = rows.slice(lesson + 1, back).filter((r) => r.qid);
     // nothing on any other skill (before this rule: 18 questions on Pythagoras, triangles, integers, area… came first)
-    expect(between.filter((r) => r.active !== DP && target(r.qid!) !== DP)).toEqual([]);
-    // The lesson cycle (1 helped practice, 1 check alone), then the skill's own questions alone until it counts as shown
-    // (it was not shown before, unlike integer addition above), then the problem's own step once more alone. How many
-    // questions "until shown" takes is the evidence rule's business, not this rule's, so it is bounded, not pinned:
-    // at least 1 + 1 + 1, and fewer than the 18 unrelated ones that used to follow.
-    expect(between.length).toBeGreaterThanOrEqual(3);
-    expect(between.length).toBeLessThan(18);
-    expect(between.slice(0, 2).map((r) => r.phase)).toEqual(["guided", "check"]);
+    expect(between.filter((r) => ![DP, FM].includes(target(r.qid!)))).toEqual([]);
+    // step-first@1: after the lesson, CHECKS (2) fresh divisions that do not come out whole, alone and right, then the problem.
+    // (Before: the module's lesson cycle, then its own questions until shown, then the step: 3 or more; before return-after-repair@1,
+    // 18 questions on Pythagoras, triangles, integers, area… came first.)
+    expect(between.length).toBe(2);
+    expect(between.map((r) => r.phase)).toEqual(["investigate", "investigate"]);
     // the last one before the return: a division that does not come out whole, alone and right (the slip would floor it)
     const last = rows[back - 1];
-    // (written-numbers@1: "32.8 ÷ 8 = ?" is now known to be a division of that kind, so when it comes up in the skill's own practice
-    // after the lesson and is right alone, that answer is the check on the step: no further question on it is asked. Before, only
-    // whole-number prompts carried the key and one more, "investigate", question followed.)
-    expect([last.phase, keyOf(last.qid!), last.right, independent(last)]).toEqual(["verify", "DP:divide", true, true]);
-    expect(question(last.qid!).prompt).toBe("32.8 ÷ 8 = ?"); // 32.8 ÷ 8 = 4.1
+    expect([last.phase, keyOf(last.qid!), last.right, independent(last)]).toEqual(["investigate", "DP:divide", true, true]);
+    expect(question(last.qid!).prompt).toBe("74 ÷ 10 = ?"); // 74 ÷ 10 = 7.4
     const c = calc(last.qid!);
     expect<unknown[]>([c.op, Number.isInteger(c.a / c.b), Number(last.response)]).toEqual(["divide", false, c.a / c.b]);
   });
@@ -304,12 +305,13 @@ describe("fraction-dependent geometry", () => {
       expect(total.inputs.map(written)).toEqual(["539/6", "385/6"]);
       expect(questionSupports(C, g.run.state().records).find((s) => s.id === FA)?.type).toBe("uses");
     });
-    test("wrong on its own working; fraction addition is asked alone and is wrong twice", () => {
+    test("wrong on its own working; fraction addition is probed alone, once, and is wrong", () => {
       expect([g.rows[0].qid, g.rows[0].response, g.rows[0].right, g.rows[0].fired]).toEqual([C, "77", false, ["topsBottoms"]]);
       const lesson = g.rows.findIndex((r) => r.prompt.startsWith("LESSON"));
       const checks = g.rows.slice(0, lesson).filter((r) => r.qid && target(r.qid) === FA);
-      // 1/5 + 3/8 = 8/40 + 15/40 = 23/40 (tops and bottoms: 4/13); 1/4 + 1/7 = 7/28 + 4/28 = 11/28 (tops and bottoms: 2/11)
-      expect(checks.map((r) => [r.qid, r.response, r.right, r.fired])).toEqual([["gen:faddu:1,5,3,8", "4/13", false, ["topsBottoms"]], ["gen:faddu:1,4,1,7", "2/11", false, ["topsBottoms"]]]);
+      // step-first@1: one probe on the problem's own operation (FR:add): 2/9 + 3/10 = 20/90 + 27/90 = 47/90 (tops and bottoms:
+      // 5/19). (Before: two questions, 1/5 + 3/8 and 1/4 + 1/7, both wrong.)
+      expect(checks.map((r) => [r.qid, r.response, r.right, r.fired])).toEqual([["gen:faddu:2,9,3,10", "5/19", false, ["topsBottoms"]]]);
       expect(checks.every(independent)).toBe(true);
     });
     test("the limit that remains: the questions asked are of the skill, not of the problem's own operation", () => {
@@ -321,8 +323,9 @@ describe("fraction-dependent geometry", () => {
     test("teaching scope: fraction addition only; return right and alone; solved after help", () => {
       expect(lessons(g.rows)).toEqual([FA]);
       const lesson = g.rows.findIndex((r) => r.prompt.startsWith("LESSON"));
-      // after the lesson: 2/3 + 3/4 = 8/12 + 9/12 = 17/12; 6/8 + 8/9 = 54/72 + 64/72 = 59/36; 2/3 + 3/6 = 4/6 + 3/6 = 7/6
-      expect(g.rows.slice(lesson + 1, lesson + 4).map((r) => [r.phase, r.qid, r.response, r.right])).toEqual([["guided", "gen:faddu:2,3,3,4", "17/12", true], ["check", "gen:faddu:6,8,8,9", "59/36", true], ["verify", "gen:faddu:2,3,3,6", "7/6", true]]);
+      // step-first@1, after the lesson: two checks alone on fraction addition, 6/7 + 3/9 = 54/63 + 21/63 = 75/63 = 25/21 and
+      // 2/7 + 5/10 = 20/70 + 35/70 = 55/70 = 11/14, then the problem itself
+      expect(g.rows.slice(lesson + 1, lesson + 4).map((r) => [r.phase, r.qid, r.response, r.right])).toEqual([["investigate", "gen:faddu:6,7,3,9", "25/21", true], ["investigate", "gen:faddu:2,7,5,10", "11/14", true], ["return", C, "154", true]]);
       const back = g.rows.findIndex((r) => r.phase === "return");
       expect([g.rows[back].qid, g.rows[back].response, g.rows[back].right, g.rows[back].activity, g.rows[back].hints]).toEqual([C, "154", true, "original", 0]);
       // then a capsule, r = 21, length 14: 22/7 × 441 × 14 = 19404 and 4/3 × 22/7 × 9261 = 38808; 19404 + 38808 = 58212

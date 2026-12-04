@@ -39,7 +39,7 @@ export const ARITHMETIC = new Set([IM, IA, MT, MMUL, LDIV]);
 export const STEP_CHECK = "step:";
 export const stepCheckContext = (original: string) => `step-check:${original}`;
 
-type Step = {
+export type Step = {
   op: string; competency: string; inputs: readonly unknown[]; value: unknown; uses?: string;
   /** written-fractions@1: the numbers are written as fractions ("1/2 + 1/4", "6 × 3/4"), so the step is fraction work even though,
    *  as numbers, they end (0.5, 0.25). Only a calculation read from a prompt sets it: a step carries numbers, and 0.5 alone cannot
@@ -87,7 +87,7 @@ export function arithmeticTag(s: Pick<Step, "op" | "inputs" | "value">): string 
 }
 const whole = (x: number) => Math.abs(x - Math.round(x)) <= 1e-9;
 /** a number that ends within four decimal places is a decimal (2.5); one that does not is a fraction (1/3) */
-const ends = (x: number) => whole(x * 1e4);
+export const ends = (x: number) => whole(x * 1e4);
 const places = (x: number) => String(Math.round(Math.abs(x))).length;
 /** a carry (a + b) or a borrow (a − b, a ≥ b) when the whole numbers are written in columns */
 function regroup(op: string, a: number, b: number): boolean {
@@ -95,7 +95,7 @@ function regroup(op: string, a: number, b: number): boolean {
   return false;
 }
 /** × 1, × 0, ÷ 1, 0 ÷ n, n ÷ n, + 0, − 0: nothing to work out, whatever the size of the other number (49 × 1 is not multi-digit work) */
-function identity(s: Pick<Step, "op" | "inputs">): boolean {
+export function identity(s: Pick<Step, "op" | "inputs">): boolean {
   const [a, b] = s.inputs as number[];
   return s.op === "multiply" ? a === 0 || b === 0 || a === 1 || b === 1 : s.op === "divide" || WHOLE[s.op] ? b === 1 || a === 0 || a === b : a === 0 || b === 0;
 }

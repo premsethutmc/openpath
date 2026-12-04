@@ -331,10 +331,10 @@
    "policy": "assumed: no lesson repairs anything",
    "expected": "pass",
    "pass": true,
-   "questions": 16,
+   "questions": 19,
    "provenance": {
     "staged": 7,
-    "computed": 25
+    "computed": 30
    },
    "termination": "terminal: escalate",
    "checks": [
@@ -832,9 +832,9 @@
    "pairedWith": "S13",
    "expected": "pass",
    "pass": true,
-   "questions": 19,
+   "questions": 13,
    "provenance": {
-    "computed": 19
+    "computed": 13
    },
    "termination": "terminal: escalate",
    "checks": [
@@ -1138,9 +1138,9 @@
    "policy": "assumed: the first lesson on the slip's skill repairs it",
    "expected": "pass",
    "pass": true,
-   "questions": 19,
+   "questions": 6,
    "provenance": {
-    "guessed": 19
+    "guessed": 6
    },
    "termination": "terminal: escalate",
    "checks": [
@@ -1302,9 +1302,9 @@
    "pairedWith": "S09",
    "expected": "pass",
    "pass": true,
-   "questions": 18,
+   "questions": 25,
    "provenance": {
-    "computed": 18
+    "computed": 25
    },
    "termination": "terminal: escalate",
    "checks": [
@@ -1882,7 +1882,6 @@
     "caught": true,
     "flipped": [
      "recovery ends solved",
-     "after the lesson, a never-asked long-division question is answered right alone, and the slip would have got it wrong",
      "harness: the run ended by the engine's own stop, not by running out of steps"
     ]
    },
