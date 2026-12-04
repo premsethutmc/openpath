@@ -19,12 +19,14 @@
  */
 import { assigned } from "../curriculum";
 import { boardFor } from "../curricula";
-import { isCorrect, moduleFor, question } from "../content";
+import { moduleFor, question } from "../content";
 import { FAMILIES, gradeOfQuestion, pool } from "../families";
 import { graph } from "../graph";
 import { familiesOf } from "../review";
 import { LabRun, type Row } from "./drive";
-import { Kid, workOut, type Arith, type KidOp, type KidSlip, type Worker } from "./kid";
+import { additionalWorkers, conceptualSlips } from "./rehearsal-workers";
+import { decide } from "../grade";
+import { Kid, displayedChoice, workOut, type Arith, type KidOp, type KidSlip, type Worker } from "./kid";
 
 export const VERSION = "class10-rehearsal@1";
 const N = "MATH.number.";
@@ -54,7 +56,7 @@ function noPayBack(a: number, b: number): number {
   return Number(out);
 }
 const changed = (op: KidOp, a: number, b: number, v: number | null) => (v === null || Math.abs(v - EXACT[op](a, b)) < 1e-9 ? null : v);
-export const SLIPS: RehearsalSlip[] = [
+const BASE_SLIPS: RehearsalSlip[] = [
   { id: "signMul", skill: SKILLS.IM, accepts: [SKILLS.IM], label: "sign of a product or quotient with one negative number", example: "4 × (−20) = 80",
     faulty: (op, a, b) => ((op === "multiply" || op === "divide") && (a < 0) !== (b < 0) && a !== 0 && b !== 0 ? Math.abs(op === "multiply" ? a * b : a / b) : null) },
   { id: "subNeg", skill: SKILLS.IA, accepts: [SKILLS.IA], label: "subtracting a negative number", example: "16 − (−80) = −64",
@@ -71,6 +73,17 @@ export const SLIPS: RehearsalSlip[] = [
     faulty: (op, a, b) => { if (op !== "multiply" || (whole(a) && whole(b)) || !shortDecimal(a) || !shortDecimal(b)) return null; const d = (x: number) => Number(String(x).replace(".", "")); return changed(op, a, b, d(a) * d(b)); } },
   { id: "topsBottoms", skill: SKILLS.FA, accepts: [SKILLS.FA], label: "adding fractions top and bottom", example: "1/4 + 1/7 = 2/11",
     faulty: (op, a, b) => { if (op !== "add" || (shortDecimal(a) && shortDecimal(b))) return null; const x = frac(a), y = frac(b); return x && y ? changed(op, a, b, (x[0] + y[0]) / (x[1] + y[1])) : null; } },
+];
+export const SLIPS: RehearsalSlip[] = [...BASE_SLIPS,
+  { id: "nextMultiple", skill: `${N}multiplication-tables`, accepts: [`${N}multiplication-tables`],
+    label: "recalling the next multiple in the same times table", example: "7 × 8 = 63 (the nine-times entry)",
+    faulty: (op, a, b) => op === "multiply" && [a,b].every(x => Number.isInteger(x) && x >= 3 && x <= 11)
+      ? Math.min(a,b) * (Math.max(a,b)+1) : null },
+  { id: "skipTensProduct", skill: `${N}multi-multiplication`, accepts: [`${N}multi-multiplication`],
+    label: "multiplying just the units digit of the larger number", example: "24 × 3 = 12 (only 4 × 3)",
+    faulty: (op, a, b) => { const lo = Math.min(a,b), hi = Math.max(a,b);
+      return op === "multiply" && [lo,hi].every(Number.isInteger) && lo >= 2 && hi >= 13 && hi % 10 !== 0 ? (hi % 10)*lo : null; } },
+  ...conceptualSlips.map(({ id, skill, label, example }) => ({ id, skill, label, example, accepts: [skill], faulty: () => null })),
 ];
 export const slipById = (id: string) => SLIPS.find((s) => s.id === id)!;
 
@@ -122,7 +135,7 @@ const pi7 = (p: number, f: Arith) => f("divide", f("multiply", 22, p), 7);
 const radiusOf = (prompt: string, f: Arith) => { const r = new RegExp(`radius (?:of )?(${NUM}) `).exec(prompt); if (r) return num(r[1]); const d = new RegExp(`diameter of (${NUM}) `).exec(prompt); return d ? f("divide", num(d[1]), 2) : NaN; };
 const piOf = (prompt: string) => (/π = 3\.14/.test(prompt) ? 3.14 : /π = 22\/7/.test(prompt) ? 22 / 7 : NaN);
 
-export const WORKERS: Record<string, Worker> = {
+const BASE_WORKERS: Record<string, Worker> = {
   // ── the slips' own skills: the questions the app asks to check one operation on its own ──
   // a written calculation, or a quiz score (right × points + wrong × (−1)), or a temperature falling by d every hour for n hours
   aiintx: (_p, f, q) => {
@@ -169,14 +182,14 @@ export const WORKERS: Record<string, Worker> = {
   },
   // ── Chapter 2: numbers and sequences ──
   // the HCF by Euclid's division: remainder = a − b × q (q found by trial), until the remainder is 0
-  hcf: (_p, f, q) => {
+  hcf: (_p, f, q, miss) => {
     const m = /HCF\) of (\d+) and (\d+)/.exec(q.prompt); if (!m) return "?";
     let a = Math.max(num(m[1]), num(m[2])), b = Math.min(num(m[1]), num(m[2]));
-    for (let i = 0; i < 30 && b !== 0; i++) { const r = f("subtract", a, f("multiply", b, Math.floor(a / b))); if (!(r >= 0 && r < b && whole(r))) return "?"; a = b; b = r; }
+    for (let i = 0; i < 30 && b !== 0; i++) { const r = f("subtract", a, f("multiply", b, Math.floor(a / b))); if (!(r >= 0 && r < b && whole(r))) return "?"; if (r > 0 && miss("keepDivisor")) return written(r); a = b; b = r; }
     return b === 0 ? String(a) : "?";
   },
   // a ≡ r (mod m): r = a − m × q, q the whole number of m's in a (found by trial, rounding down)
-  anmod: (_p, f, q) => { const m = /that (−?\d+) ≡ r \(mod (\d+)\)/.exec(q.prompt); if (!m) return "?"; const a = num(m[1]), n = num(m[2]); return written(f("subtract", a, f("multiply", n, Math.floor(a / n)))); },
+  anmod: (_p, f, q, miss) => { const m = /that (−?\d+) ≡ r \(mod (\d+)\)/.exec(q.prompt); if (!m) return "?"; const a = num(m[1]), n = num(m[2]); return written(miss("remainderAsQuotient") ? Math.floor(a/n) : f("subtract", a, f("multiply", n, Math.floor(a / n)))); },
   // term n of an AP: d = second − first; a + (n − 1) × d
   apn: (_p, f, q) => { const m = new RegExp(`starts (${NUM}), (${NUM}), .*term number (\\d+)`).exec(q.prompt); if (!m) return "?"; const a = num(m[1]), d = f("subtract", num(m[2]), a); return written(f("add", a, f("multiply", f("subtract", num(m[3]), 1), d))); },
   // S = n × (2a + (n − 1)d) ÷ 2
@@ -206,7 +219,8 @@ export const WORKERS: Record<string, Worker> = {
     return tuple(f("divide", f("subtract", f("multiply", c1, b2), f("multiply", c2, b1)), D), f("divide", f("subtract", f("multiply", a1, c2), f("multiply", a2, c1)), D));
   },
   // x² + bx + c: b × b − 4 × c; two solutions when positive, one when zero, none when negative
-  disc: (p, f) => { const D = f("subtract", f("multiply", p[0], p[0]), f("multiply", 4, p[1])); return D > 0 ? "2" : D === 0 ? "1" : "0"; },
+  disc: (p, f, _q, miss) => { const D = f("subtract", f("multiply", p[0], p[0]), f("multiply", 4, p[1]));
+    return D > 0 ? miss("positiveDiscOne") ? "1" : "2" : D === 0 ? miss("zeroDiscTwo") ? "2" : "1" : miss("negativeDiscTwo") ? "2" : "0"; },
   // equal roots: b² = 4ac, solved for the k in a, b or c
   aodk: (_p, f, q) => {
     const m = /equation (.+?) = 0 has/.exec(q.prompt); if (!m) return "?";
@@ -232,7 +246,8 @@ export const WORKERS: Record<string, Worker> = {
   // x² + bx + c = (x + b/2)² + (c − (b/2)²)
   auqcs: (_p, f, q) => { const m = /Write (.+?) in the form/.exec(q.prompt); if (!m) return "?"; const t = terms(m[1]); if (t["x²"] !== 1) return "?"; const h = f("divide", t.x ?? 0, 2); return tuple(h, f("subtract", t["1"] ?? 0, f("multiply", h, h))); },
   // n items cost C: one costs C ÷ n, then × the number asked
-  prop: (_p, f, q) => { const ns = (q.prompt.match(/\d+/g) ?? []).map(Number); if (!/cost ₹/.test(q.prompt) || ns.length < 3) return "?"; return written(f("multiply", f("divide", ns[1], ns[0]), ns[2])); },
+  prop: (_p, f, q, miss) => { const ns = (q.prompt.match(/\d+/g) ?? []).map(Number); if (!/cost ₹/.test(q.prompt) || ns.length < 3) return "?";
+    return written(miss("unitRateInverse") ? f("divide", f("multiply", ns[1], ns[0]), ns[2]) : f("multiply", f("divide", ns[1], ns[0]), ns[2])); },
   // a : b :: c : d — the product of the extremes equals the product of the means
   avpmiss: (_p, f, q) => {
     const m = /(□|\d+) : (□|\d+) :: (□|\d+) : (□|\d+)/.exec(q.prompt); if (!m) return "?";
@@ -272,18 +287,21 @@ export const WORKERS: Record<string, Worker> = {
     return written(f("subtract", f("subtract", 180, ang[0]), ang[1]));
   },
   // hypotenuse: √(a × a + b × b); a shorter side: √(h × h − s × s)
-  ahpyth: (_p, f, q) => {
-    const s = /shorter sides (\d+) cm and (\d+) cm/.exec(q.prompt); if (s) { const a = num(s[1]), b = num(s[2]); return written(root(f("add", f("multiply", a, a), f("multiply", b, b)))); }
-    const h = /hypotenuse (\d+) cm and one shorter side (\d+) cm/.exec(q.prompt); if (h) { const c = num(h[1]), a = num(h[2]); return written(root(f("subtract", f("multiply", c, c), f("multiply", a, a)))); }
+  ahpyth: (_p, f, q, miss) => {
+    const finish = miss("forgotSquareRoot") ? (x:number) => x : root;
+    const s = /shorter sides (\d+) cm and (\d+) cm/.exec(q.prompt); if (s) { const a = num(s[1]), b = num(s[2]); return written(finish(f("add", f("multiply", a, a), f("multiply", b, b)))); }
+    const h = /hypotenuse (\d+) cm and one shorter side (\d+) cm/.exec(q.prompt); if (h) { const c = num(h[1]), a = num(h[2]); return written(finish(f("subtract", f("multiply", c, c), f("multiply", a, a)))); }
     return "?";
   },
   // common tangents of two circles; direct: √(d² − (r1 − r2)²); transverse: √(d² − (r1 + r2)²)
-  amctan: (_p, f, q) => {
+  amctan: (_p, f, q, miss) => {
     const m = /radii (\d+) cm and (\d+) cm, and their centres are (\d+) cm apart/.exec(q.prompt); if (!m) return "?";
     const [r1, r2, d] = [num(m[1]), num(m[2]), num(m[3])]; const big = Math.max(r1, r2), small = Math.min(r1, r2);
-    if (/How many common tangents/.test(q.prompt)) { const s = f("add", r1, r2), g = f("subtract", big, small); return d > s ? "4" : d === s ? "3" : d > g ? "2" : d === g ? (d === 0 ? "?" : "1") : "0"; }
-    const k = /direct common tangent/.test(q.prompt) ? f("subtract", big, small) : /transverse common tangent/.test(q.prompt) ? f("add", r1, r2) : NaN;
-    return written(root(f("subtract", f("multiply", d, d), f("multiply", k, k))));
+    if (/How many common tangents/.test(q.prompt)) { const s = f("add", r1, r2), g = f("subtract", big, small); return d > s ? "4" : d === s ? "3" : d > g ? (miss("tangentNested") ? "4" : "2") : d === g ? (d === 0 ? "?" : "1") : "0"; }
+    const direct = /direct common tangent/.test(q.prompt), swapped = miss("tangentMixedRadii");
+    const k = direct !== swapped ? f("subtract", big, small) : f("add", r1, r2);
+    const square = f("subtract", f("multiply", d, d), f("multiply", k, k));
+    return written(miss("forgotSquareRoot") ? square : root(square));
   },
   // similar triangles: lengths scale by the ratio of sides; areas by its square (so sides by the square root of the area ratio)
   amalt: (_p, f, q) => {
@@ -295,7 +313,7 @@ export const WORKERS: Record<string, Worker> = {
   },
   // ── Chapter 5: coordinate geometry ──
   // √((x2 − x1) × (x2 − x1) + (y2 − y1) × (y2 − y1))
-  cdist: (_p, f, q) => { const m = /\((−?\d+), (−?\d+)\) and \((−?\d+), (−?\d+)\)/.exec(q.prompt); if (!m) return "?"; const [x1, y1, x2, y2] = m.slice(1).map(num); const dx = f("subtract", x2, x1), dy = f("subtract", y2, y1); return written(root(f("add", f("multiply", dx, dx), f("multiply", dy, dy)))); },
+  cdist: (_p, f, q, miss) => { const m = /\((−?\d+), (−?\d+)\) and \((−?\d+), (−?\d+)\)/.exec(q.prompt); if (!m) return "?"; const [x1, y1, x2, y2] = m.slice(1).map(num); const dx = f("subtract", x2, x1), dy = f("subtract", y2, y1); return written(miss("distanceAxes") ? f("add", Math.abs(dx), Math.abs(dy)) : root(f("add", f("multiply", dx, dx), f("multiply", dy, dy)))); },
   // the section formula ((m x2 + n x1) ÷ (m + n), …); the midpoint ((x1 + x2) ÷ 2, …)
   ausec: (_p, f, q) => {
     const m = /A is \((−?\d+), (−?\d+)\) and B is \((−?\d+), (−?\d+)\)\. Find the (.+?)\. Give/.exec(q.prompt); if (!m) return "?";
@@ -327,8 +345,8 @@ export const WORKERS: Record<string, Worker> = {
     return written(f("add", y2, f("multiply", s, f("subtract", x3, x2))));
   },
   // ── Chapter 7: mensuration (π = 22/7 or 3.14) ──
-  aicylv: (_p, f, q) => {
-    const r = radiusOf(q.prompt, f), h = new RegExp(`height of (${NUM}) cm`).exec(q.prompt); if (!h || !/volume/.test(q.prompt) || !/22\/7/.test(q.prompt)) return "?";
+  aicylv: (_p, f, q, miss) => {
+    const radius = radiusOf(q.prompt, f), r = miss("useDiameterInVolume") ? f("multiply", 2, radius) : radius, h = new RegExp(`height of (${NUM}) cm`).exec(q.prompt); if (!h || !/volume/.test(q.prompt) || !/22\/7/.test(q.prompt)) return "?";
     return written(pi7(f("multiply", f("multiply", r, r), num(h[1])), f));
   },
   // sphere: area 4πr², volume 4/3 πr³; hemisphere: total area 3πr², volume 2/3 πr³ (curved area 2πr²)
@@ -377,7 +395,7 @@ export const WORKERS: Record<string, Worker> = {
     return written(f("divide", m[4] ? f("subtract", total, n[m[5]]) : n[m[5]], total));
   },
   // choices one after another: multiply the counts
-  akss: (_p, f, q) => { const ns = (q.prompt.match(/\d+/g) ?? []).map(Number); if (ns.length < 2 || ns.length > 3) return "?"; return written(ns.slice(1).reduce((a, b) => f("multiply", a, b), ns[0])); },
+  akss: (_p, f, q, miss) => { const ns = (q.prompt.match(/\d+/g) ?? []).map(Number); if (ns.length < 2 || ns.length > 3) return "?"; return written(ns.slice(1).reduce((a, b) => f(miss("probabilityAddChoices") ? "add" : "multiply", a, b), ns[0])); },
   // P(A ∪ B) = P(A) + P(B) − P(A ∩ B); neither: 1 − that; A only: P(A) − P(A ∩ B); B only: P(B) − P(A ∩ B)
   asaddp: (_p, f, q) => {
     const m = /P\(A\) = (\d+(?:\/\d+)?), P\(B\) = (\d+(?:\/\d+)?) and P\(A ([∩∪]) B\) = (\d+(?:\/\d+)?)\. Find (P\(.+?\))/.exec(q.prompt); if (!m) return "?";
@@ -396,6 +414,9 @@ export const WORKERS: Record<string, Worker> = {
     return written(f("subtract", f("divide", fx2, n), f("multiply", mean, mean)));
   },
 };
+
+export const WORKERS: Record<string, Worker> = { ...additionalWorkers, ...BASE_WORKERS };
+export const COVERAGE_COHORT = "independent-workers@2";
 
 // ───────────────────────────── the Class 10 syllabus ─────────────────────────────
 export interface SyllabusSkill { skill: string; chapter: number; chapterTitle: string; families: string[] }
@@ -428,20 +449,35 @@ export interface Worked { text: string; fired: string[]; how: "worker" | "writte
 export function work(qid: string, slips: KidSlip[]): Worked {
   const q = question(qid); const fired = new Set<string>();
   const f: Arith = (op, a, b) => { for (const s of slips) { const v = s.faulty(op, a, b); if (v !== null) { fired.add(s.id); return v; } } return EXACT[op](a, b); };
-  const g = /^gen:([a-z0-9]+):(-?\d+(?:,-?\d+)*)$/.exec(qid);
-  if (g && WORKERS[g[1]]) { let text: string; try { text = WORKERS[g[1]](g[2].split(",").map(Number), f, { prompt: q.prompt, figure: (q as { figure?: unknown }).figure }); } catch { text = "?"; } return { text, fired: [...fired], how: "worker" }; }
+  const g = /^gen:([a-z0-9]+):(-?\d+(?:,-?\d+)*)(?::(?:mc|w))?$/.exec(qid);
+  if (g && WORKERS[g[1]]) { let text: string; try { text = WORKERS[g[1]](g[2].split(",").map(Number), f, { prompt: q.prompt, figure: q.figure, options: q.options }, (id) => {
+    if (!slips.some((slip) => slip.id === id)) return false;
+    fired.add(id);
+    return true;
+  }); } catch { text = "?"; } return { text, fired: [...fired], how: "worker" }; }
   const v = workOut(q.prompt, f);
   if (v !== null) return { text: String(Math.round(v * 1e6) / 1e6), fired: [...fired], how: "written calculation" };
   return { text: "?", fired: [], how: "none" };
 }
-export type Screen = { qid: string; status: "no-worker" | "worker-disagrees" | "ok"; exact?: string; slipped: { slip: string; text: string; changes: boolean; unfinished: boolean }[] };
-/** decide, without the app, whether each slip changes this learner's answer to the problem */
+/** Choices must actually be offered; an unavailable or unreadable response is not a scored mistake. */
+function checkResponse(q: ReturnType<typeof question>, text: string): boolean | null {
+  const response = q.type === "choice" ? displayedChoice(text, q.options) : text;
+  if (q.type === "choice" && (!/^[ABCD]$/.test(response) || q.options?.["ABCD".indexOf(response)] === undefined)) return null;
+  return decide(q.id, response).evidence.answerCorrect ?? null;
+}
+export type Screen = { qid: string; status: "no-worker" | "worker-disagrees" | "grader-held" | "ok"; exact?: string; slipped: { slip: string; text: string; changes: boolean; unfinished: boolean }[] };
+/** Screen using independent work and the ordinary answer grader, without invoking recovery. */
 export function screen(qid: string): Screen {
   const exact = work(qid, []);
   if (exact.how === "none") return { qid, status: "no-worker", slipped: [] };
   const q = question(qid);
-  if (exact.text === "?" || isCorrect(q as never, exact.text) !== true) return { qid, status: "worker-disagrees", exact: exact.text, slipped: [] };
-  return { qid, status: "ok", exact: exact.text, slipped: SLIPS.map((s) => { const w = work(qid, [s]); const unfinished = w.text === "?" || w.text === "NaN"; return { slip: s.id, text: w.text, changes: !unfinished && w.text !== exact.text && w.fired.length > 0, unfinished: unfinished && w.fired.length > 0 }; }) };
+  const grade = exact.text === "?" ? null : checkResponse(q, exact.text);
+  if (grade !== true) {
+    const held = grade === null && exact.text !== "?" && decide(qid,
+      q.type === "choice" ? displayedChoice(exact.text, q.options) : exact.text).evidence.source === "held";
+    return { qid, status: held ? "grader-held" : "worker-disagrees", exact: exact.text, slipped: [] };
+  }
+  return { qid, status: "ok", exact: exact.text, slipped: SLIPS.map((s) => { const w = work(qid, [s]); const unfinished = w.text === "?" || w.text === "NaN"; return { slip: s.id, text: w.text, changes: !unfinished && w.fired.length > 0 && w.text !== exact.text && checkResponse(q, w.text) === false, unfinished: unfinished && w.fired.length > 0 }; }) };
 }
 
 // ───────────────────────────── one rehearsal and its outcome ─────────────────────────────
@@ -495,8 +531,8 @@ export function classify(rows: Row[], original: string, slip: RehearsalSlip, end
 /** a plain number or fraction written as text ("−3", "13/5", "2.5"), else null */
 export function valueOf(t: string): number | null { const m = /^\s*(-?\d+(?:\.\d+)?)(?:\/(\d+))?\s*$/.exec(t.replace(/−/g, "-")); return m ? Number(m[1]) / (m[2] ? Number(m[2]) : 1) : null; }
 /** a learner with one slip meets the problem, gets it wrong on its own working, and the Recovery screen runs until it ends */
-export function rehearse(original: string, slip: RehearsalSlip, max = 60) {
-  const kid = new Kid(slip, { workers: WORKERS });
+export function rehearse(original: string, slip: RehearsalSlip, max = 60, options: { legacyWorkers?: boolean } = {}) {
+  const kid = new Kid(slip, { workers: options.legacyWorkers ? BASE_WORKERS : WORKERS });
   // a lesson on any skill that is right for the slip repairs it (the same assumption as ./kid.ts, over the slip's accepted skills)
   const taught = kid.taught.bind(kid);
   kid.taught = (c: string) => { taught(c); if (slip.accepts.includes(skillOf(c))) kid.active.delete(slip.id); };
@@ -507,7 +543,7 @@ export function rehearse(original: string, slip: RehearsalSlip, max = 60) {
     const r = own(qid), q = question(qid);
     if (q.type !== "choice" || r.provenance !== "computed" || /^[ABCD]$/.test(r.text)) return r;
     const v = valueOf(r.text), opts = (q.options ?? []).map(valueOf);
-    if (v === null || opts.some((o) => o === null)) return r;
+    if (v === null || !opts.length || opts.some((o) => o === null)) return r;
     const i = opts.reduce<number>((b, o, k) => (Math.abs(o! - v) < Math.abs(opts[b]! - v) ? k : b), 0);
     return { ...r, text: "ABCD"[i], note: `nearest choice to its own answer ${r.text}` };
   };

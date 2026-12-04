@@ -5,6 +5,7 @@
  *
  *   node --import tsx ../packages/learning/scripts/class10-rehearsal.ts                       (from frontend/)
  *   … --per-skill 14 --seed 2026 --jobs 2                                                      (the defaults)
+ *   … --coverage-only         check exact and slipped answers without running the recovery engine
  *   … --report-dir /tmp/rehearsal  write the two reports there instead of changing tracked files
  *   … --accept "<reason>"     write a result worse than the one recorded (the reason is kept in the file's history)
  *
@@ -17,7 +18,7 @@ import { fork } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { class10Syllabus, rehearse, sampleSkill, screen, slipById, SLIPS, VERSION, type Outcome } from "../src/lab/rehearsal";
+import { class10Syllabus, COVERAGE_COHORT, rehearse, sampleSkill, screen, slipById, SLIPS, VERSION, type Outcome } from "../src/lab/rehearsal";
 import { HALF_ODD, HALF_ODD_GROUP, QUESTION_BUDGET, regressions, SCORING, scoreRecovery, simulationSlip, type Measures } from "./class10-rehearsal-score";
 
 const arg = (k: string, d: string) => { const i = process.argv.indexOf(k); return i >= 0 ? process.argv[i + 1] : d; };
@@ -28,22 +29,58 @@ const DOC = new URL("../../../docs/audits/CLASS10_REHEARSAL.md", import.meta.url
 
 // ── the plan: every skill, its sampled problems, and the (problem, slip) pairs where the slip changes the learner's answer ──
 const t0 = Date.now();
-const syllabus = class10Syllabus();
+const syllabus = worker ? [] : class10Syllabus();
 const plan = syllabus.map((s) => ({ s, problems: sampleSkill(s, perSkill, seed).map(screen) }));
-const pairs = plan.flatMap(({ s, problems }) => problems.flatMap((p) => p.slipped.filter((x) => x.changes).map((x) => ({ skill: s.skill, qid: p.qid, slip: x.slip }))));
+const pairs = plan.flatMap(({ s, problems }) => problems.flatMap((p) => p.slipped.filter((x) => x.changes).map((x) => ({
+  skill: s.skill, qid: p.qid, slip: x.slip, exactAnswer: p.exact, slippedAnswer: x.text,
+}))));
+type Pair = typeof pairs[number];
+
+const coverage = (problems: ReturnType<typeof screen>[]) => ({
+  sampled: problems.length,
+  independentlyWorked: problems.filter((p) => p.status === "ok").length,
+  mistakeTestable: problems.filter((p) => p.slipped.some((s) => s.changes)).length,
+  noWorker: problems.filter((p) => p.status === "no-worker").length,
+  graderHeld: problems.filter((p) => p.status === "grader-held").length,
+  workerDisagrees: problems.filter((p) => p.status === "worker-disagrees").length,
+  noMarkableMistake: problems.filter((p) => p.status === "ok" && !p.slipped.some((s) => s.changes)).length,
+});
+const coverageProblems = plan.flatMap((p) => p.problems);
+const familyOf = (id: string) => id.split(":")[1] ?? id;
+const coverageReport = {
+  ...coverage(coverageProblems), questionSlipPairs: pairs.length,
+  exclusions: coverageProblems.flatMap(p => p.slipped.some(s => s.changes) ? [] : [{
+    qid: p.qid, family: familyOf(p.qid), reason: p.status === "ok" ? "no-markable-mistake" : p.status,
+  }]),
+  byChapter: [...new Set(plan.map((p) => p.s.chapter))].sort((a,b)=>a-b).map((chapter) => ({
+    chapter, title: plan.find((p) => p.s.chapter === chapter)!.s.chapterTitle,
+    ...coverage(plan.filter((p) => p.s.chapter === chapter).flatMap((p) => p.problems)),
+  })),
+  bySkill: plan.map(({ s, problems }) => ({ skill: s.skill, ...coverage(problems) })),
+  byFamily: [...new Set(coverageProblems.map((p) => familyOf(p.qid)))].sort().map((family) => ({
+    family, ...coverage(coverageProblems.filter((p) => familyOf(p.qid) === family)),
+  })),
+};
+if (process.argv.includes("--coverage-only")) {
+  console.log(JSON.stringify({ perSkill, seed, ...coverageReport }, null, 2));
+  process.exit(0);
+}
 
 type Rec = Omit<Outcome, keyof ReturnType<typeof scoreRecovery>> & ReturnType<typeof scoreRecovery>
-  & { problemSkill: string; s: number; asked?: string[] };
-function runPair(i: number): Rec {
-  const p = pairs[i], t = Date.now(), slip = slipById(p.slip);
+  & { problemSkill: string; s: number; exactAnswer?: string; slippedAnswer: string; asked?: string[] };
+function runPair(p: Pair): Rec {
+  const t = Date.now(), slip = slipById(p.slip);
   const { run, outcome } = rehearse(p.qid, simulationSlip(p.qid, slip));
+  if (run.rows[0]?.right !== false || run.rows[0]?.provenance !== "computed" || !run.rows[0]?.fired?.includes(slip.id)) {
+    throw new Error(`Screen and live first attempt disagree for ${p.qid} (${p.slip})`);
+  }
   const scored = scoreRecovery(run.rows, p.qid, slip);
-  return { ...outcome, ...scored, skill: slip.skill, problemSkill: p.skill, s: Math.round((Date.now() - t) / 100) / 10,
+  return { ...outcome, ...scored, skill: slip.skill, problemSkill: p.skill, exactAnswer: p.exactAnswer, slippedAnswer: p.slippedAnswer, s: Math.round((Date.now() - t) / 100) / 10,
     ...(scored.passed ? {} : { asked: run.asked() }) };
 }
 // a worker process: rehearses the pair it is sent, sends the outcome back, and waits for the next
 if (worker) {
-  process.on("message", (m: { i: number | null }) => { if (m.i === null) process.exit(0); process.send!({ i: m.i, rec: runPair(m.i) }); });
+  process.on("message", (p: Pair | { stop: true }) => { if ("stop" in p) process.exit(0); process.send!({ rec: runPair(p) }); });
   process.send!({ ready: true });
 }
 if (!worker) void (async () => {
@@ -53,7 +90,7 @@ const recs: Rec[] = [];
 let next = 0;
 await Promise.all(Array.from({ length: jobs }, () => new Promise<void>((ok, fail) => {
   const child = fork(fileURLToPath(import.meta.url), ["--per-skill", String(perSkill), "--seed", String(seed), "--worker"], { execArgv: process.execArgv, stdio: ["ignore", "ignore", "inherit", "ipc"] });
-  const give = () => { const i = next < pairs.length ? next++ : null; child.send({ i }); };
+  const give = () => { child.send(next < pairs.length ? pairs[next++] : { stop: true }); };
   child.on("message", (m: { ready?: boolean; rec?: Rec }) => { if (m.rec) { recs.push(m.rec); if (recs.length % 20 === 0) process.stdout.write(`${recs.length} `); } give(); });
   child.on("exit", (code) => (code === 0 ? ok() : fail(new Error(`a worker failed (${code})`))));
 })));
@@ -68,7 +105,7 @@ const median = (xs: number[]) => { if (!xs.length) return null; const s = [...xs
 const tally = (rs: Rec[]) => ({ pairs: rs.length, foundAndFixed: rs.filter(fixed).length, rate: pct(rs.filter(fixed).length, rs.length), gapFound: rs.filter((r) => r.gapFound).length, rightTeaching: rs.filter((r) => r.rightTeaching).length, checked: rs.filter((r) => r.checked).length, returned: rs.filter((r) => r.returned).length });
 const problemsOf = (ps: typeof plan) => { const all = ps.flatMap((p) => p.problems); return { sampled: all.length, rehearsable: all.filter((p) => p.status === "ok").length, noWorker: all.filter((p) => p.status === "no-worker").length, workerDisagrees: all.filter((p) => p.status === "worker-disagrees").length, noSlipChanges: all.filter((p) => p.status === "ok" && !p.slipped.some((x) => x.changes)).length }; };
 const summary = {
-  skills: syllabus.length, ...(({ sampled, rehearsable, noWorker, workerDisagrees, noSlipChanges }) => ({ problemsSampled: sampled, problemsRehearsable: rehearsable, problemsNoWorker: noWorker, problemsWorkerDisagrees: workerDisagrees, problemsNoSlipChanges: noSlipChanges }))(problemsOf(plan)),
+  skills: syllabus.length, ...(({ sampled, rehearsable, noWorker, workerDisagrees, noSlipChanges }) => ({ problemsSampled: sampled, problemsRehearsable: rehearsable, problemsMistakeTestable: coverageReport.mistakeTestable, problemsGraderHeld: coverageReport.graderHeld, problemsNoWorker: noWorker, problemsWorkerDisagrees: workerDisagrees, problemsNoSlipChanges: noSlipChanges }))(problemsOf(plan)),
   ...tally(recs),
   solvedAfterHelp: recs.filter((r) => r.endGroup === "solved after help").length, escalated: recs.filter((r) => r.endGroup === "escalated to a person").length, otherEnd: recs.filter((r) => r.endGroup === "other").length,
   medianQuestions: median(recs.map((r) => r.questions)), medianQuestionsToRecovery: median(recs.flatMap((r) => r.questionsToRecovery === null ? [] : [r.questionsToRecovery])),
@@ -88,18 +125,19 @@ const failures = [...groups.entries()].sort((a, b) => b[1].length - a[1].length)
 const worst = recs.filter((r) => !fixed(r)).sort((a, b) => b.questions - a.questions).slice(0, 10).map((r) => ({ qid: r.qid, slip: r.slip, failure: r.failure, questions: r.questions, end: r.end, lessons: r.lessons, stuck: r.stuck, asked: r.asked }));
 
 // ── the ratchet ──
-type Card = { scoring?: string; summary: Measures; history: { at: string; perSkill: number; seed: number; pairs: number; foundAndFixed: number; rate: number; seconds: number; scoring?: string; accepted?: string }[] };
+const cohort = COVERAGE_COHORT;
+type Card = { scoring?: string; cohort?: string; summary: Measures; history: { at: string; perSkill: number; seed: number; pairs: number; foundAndFixed: number; rate: number; seconds: number; scoring?: string; cohort?: string; accepted?: string }[] };
 let old: Card | null = null; try { old = JSON.parse(readFileSync(FILE, "utf8")) as Card; } catch { /* first run */ }
-const worse = old ? regressions(old.summary, summary, old.scoring === SCORING) : [];
+const worse = old ? regressions(old.summary, summary, old.scoring === SCORING && old.cohort === cohort) : [];
 if (worse.length && !accept) { console.error(`\n${VERSION}: worse than the recorded result, nothing written (${worse.join("; ")}). Give --accept "<reason>" to record it anyway.`); process.exit(1); }
-const history = [...(old?.history ?? []), { at: new Date().toISOString().slice(0, 10), perSkill, seed, scoring: SCORING, pairs: summary.pairs, foundAndFixed: summary.foundAndFixed, rate: summary.rate, seconds, ...(worse.length ? { accepted: `${accept} (${worse.join("; ")})` } : {}) }];
+const history = [...(old?.history ?? []), { at: new Date().toISOString().slice(0, 10), perSkill, seed, scoring: SCORING, cohort, pairs: summary.pairs, foundAndFixed: summary.foundAndFixed, rate: summary.rate, seconds, ...(worse.length ? { accepted: `${accept} (${worse.join("; ")})` } : {}) }];
 const pairRows = recs.map((r) => ({ qid: r.qid, slip: r.slip, skill: r.problemSkill, gap: r.gapFound, teach: r.rightTeaching, checked: r.checked, back: r.returned, passed: r.passed,
   end: r.end, questions: r.questions, questionsToReturn: r.questionsToReturn, questionsToRecovery: r.questionsToRecovery, stuck: r.stuck, failure: r.failure,
-  gapQuestion: r.gapQuestion, fittingLesson: r.fittingLesson, checkQuestion: r.checkQuestion, lessons: r.lessons, s: r.s }));
+  gapQuestion: r.gapQuestion, fittingLesson: r.fittingLesson, checkQuestion: r.checkQuestion, lessons: r.lessons, exactAnswer: r.exactAnswer, slippedAnswer: r.slippedAnswer, s: r.s }));
 const halfOdd = recs.filter((r) => r.slip === HALF_ODD);
 const droppingTheHalf = { slip: HALF_ODD, label: HALF_ODD_GROUP, ...tally(halfOdd), learners: pairRows.filter((r) => r.slip === HALF_ODD) };
 if (reportDir) mkdirSync(reportDir, { recursive: true });
-writeFileSync(reportDir ? join(reportDir, "class10-rehearsal.v1.json") : FILE, JSON.stringify({ schema: VERSION, scoring: SCORING, questionBudget: QUESTION_BUDGET,
+writeFileSync(reportDir ? join(reportDir, "class10-rehearsal.v1.json") : FILE, JSON.stringify({ schema: VERSION, scoring: SCORING, cohort, coverage: coverageReport, questionBudget: QUESTION_BUDGET,
   note: "GENERATED by packages/learning/scripts/class10-rehearsal.ts. Simulated learners only, not evidence of pupil outcomes. A pass requires finding the actual gap, a fitting lesson, a fresh unaided check, and returning to the original question within eight more questions (original mistake excluded, return included).",
   params: { perSkill, seed, slips: SLIPS.map((s) => ({ id: s.id, label: s.label, example: s.example, skill: s.id === HALF_ODD ? "non-whole division" : s.skill, ...(s.id === HALF_ODD ? {} : { accepts: s.accepts }) })) }, summary, history, byChapter, bySlip, droppingTheHalf, failures, worst, bySkill, pairs: pairRows }, null, 1) + "\n");
 
@@ -110,12 +148,12 @@ L.push(`# Class 10 rehearsal (${VERSION})`, "", `Generated by \`packages/learnin
 L.push(`## The headline`, "", `**Of ${summary.pairs} struggling-learner mistakes in Class 10 problems, ${summary.foundAndFixed} met all four recovery criteria (${summary.rate}%).**`, "");
 L.push(`Under ${SCORING}, "found and fixed" requires the real gap to be found on the learner's own work, a fitting lesson, a fresh check passed without help, and returning to the original problem within **${QUESTION_BUDGET} more questions**. Count every question after the first wrong answer, including the return; lesson screens don't count. Per-learner counts are in the JSON report; “–” means the milestone was not reached. Whether the learner later solved the original unaided is reported separately. This is not comparable to the earlier fixed-lesson score.`, "");
 L.push(`- Gap found: ${summary.gapFound} of ${summary.pairs}`, `- Fitting lesson: ${summary.rightTeaching}`, `- Fresh check passed: ${summary.checked}`, `- Back to the problem and solved alone after fitting teaching: ${summary.returned}`, `- How the runs ended: ${summary.solvedAfterHelp} solved after help, ${summary.escalated} sent to a teacher or parent, ${summary.otherEnd} other`, `- Questions per mistake (median): ${summary.medianQuestions}; questions to completed recovery where observed, including late ones (median): ${summary.medianQuestionsToRecovery ?? "–"}`, "");
-L.push(`### How it works`, "", `A simulated learner has one slip, written out as its own arithmetic. ${SLIPS.length} slips: ${SLIPS.map((s) => `${s.label} (${s.example})`).join("; ")}.`, "",
+L.push(`### How it works`, "", `A simulated learner has one independently modelled arithmetic or method slip. ${SLIPS.length} slips: ${SLIPS.map((s) => `${s.label} (${s.example})`).join("; ")}.`, "",
   `For every Class 10 skill of the Tamil Nadu syllabus (${summary.skills} skills), ${perSkill} problems are drawn with a fixed seed (${seed}). The learner works each problem from its own words with its own arithmetic. A pair (problem, slip) is rehearsed only when the slip really changes the learner's answer. The app then runs exactly as on the family site, with default settings. The gap comes from the rehearsal learner's own arithmetic, not the app's diagnosis label. For non-whole division, an exact fraction method or a terminating decimal method can count if taught in the learner's syllabus. A multiplication-only lesson does not count.`, "",
   `What the simulated learner assumes, so the number is read fairly: it starts fresh in Class 10 (the app knows nothing about it yet); it answers every question the app asks with its own arithmetic where it has a method (the slip included), from the answer key where it has none (that part is scripted and proves nothing), and "I can't tell" for a question on its slip's own skill it has no method for; on a multiple-choice question whose choices do not include its own answer it picks the nearest choice; and the simulator treats a lesson on an eligible skill as repairing the slip; the scorer still checks whether the actual lesson fits (the rehearsal measures whether the app finds and teaches the right thing, not whether a lesson works).`, "");
-L.push(`## By chapter`, "", `| Chapter | Problems sampled | Learner can work | Mistakes rehearsed | Found and fixed | Gap found | Fitting lesson | Checked | Back and solved |`, `|---|---|---|---|---|---|---|---|---|---|`);
-for (const c of byChapter) L.push(`| ${c.chapter}. ${c.title} | ${c.sampled} | ${c.rehearsable} | ${c.pairs} | ${c.foundAndFixed} (${c.pairs ? `${c.rate}%` : "–"}) | ${c.gapFound} | ${c.rightTeaching} | ${c.checked} | ${c.returned} |`);
-L.push(`| **All** | ${summary.problemsSampled} | ${summary.problemsRehearsable} | ${summary.pairs} | **${summary.foundAndFixed} (${summary.rate}%)** | ${summary.gapFound} | ${summary.rightTeaching} | ${summary.checked} | ${summary.returned} |`, "");
+L.push(`## By chapter`, "", `| Chapter | Problems sampled | Learner can work | Problems with a scored mistake | Mistakes rehearsed | Found and fixed | Gap found | Fitting lesson | Checked | Back and solved |`, `|---|---|---|---|---|---|---|---|---|---|---|`);
+for (const c of byChapter) L.push(`| ${c.chapter}. ${c.title} | ${c.sampled} | ${c.rehearsable} | ${c.rehearsable - c.noSlipChanges} | ${c.pairs} | ${c.foundAndFixed} (${c.pairs ? `${c.rate}%` : "–"}) | ${c.gapFound} | ${c.rightTeaching} | ${c.checked} | ${c.returned} |`);
+L.push(`| **All** | ${summary.problemsSampled} | ${summary.problemsRehearsable} | ${summary.problemsMistakeTestable} | ${summary.pairs} | **${summary.foundAndFixed} (${summary.rate}%)** | ${summary.gapFound} | ${summary.rightTeaching} | ${summary.checked} | ${summary.returned} |`, "");
 L.push(`## By slip`, "", `| Slip | Mistakes | Found and fixed | Gap found | Fitting lesson | Checked | Back and solved |`, `|---|---|---|---|---|---|`);
 for (const s of bySlip) L.push(`| ${s.label} (${s.example}) | ${s.pairs} | ${s.foundAndFixed} (${s.pairs ? `${s.rate}%` : "–"}) | ${s.gapFound} | ${s.rightTeaching} | ${s.checked} | ${s.returned} |`);
 L.push("", `## ${HALF_ODD_GROUP}`, "", `${droppingTheHalf.foundAndFixed} of ${droppingTheHalf.pairs} simulated learners passed within ${QUESTION_BUDGET} questions.`, "",
@@ -125,8 +163,9 @@ L.push("", `## Why mistakes were not fixed`, "", `The first thing that went wron
 for (const f of failures) L.push(`| ${f.reason} | ${f.count} | ${f.learnerStuck} | \`${f.example.qid}\`, ${f.example.slip} | ${f.example.failure}; lessons: ${f.example.lessons.map(short).join(", ") || "none"}; ended: ${f.example.end}; asked: ${(f.example.asked ?? []).slice(1, 6).map((q) => `\`${q}\``).join(", ")} |`);
 L.push("", `## What could not be rehearsed, and why`, "",
   `- ${summary.problemsNoWorker} of ${summary.problemsSampled} sampled problems are of question types the simulated learner has no worked method for (and no plain calculation in the question). They are counted, never guessed. The learner has a method for ${new Set(plan.flatMap((p) => p.problems.filter((x) => x.status !== "no-worker").map((x) => x.qid.split(":")[1]))).size} question families so far, written from the problem's own maths and checked against the answer key; each one was started with the Class 10 families that produce the most questions and use the most arithmetic.`,
-  `- ${summary.problemsWorkerDisagrees} problems were dropped because the learner's method, worked without a slip, did not give the key's answer.`,
-  `- ${summary.problemsNoSlipChanges} problems the learner can work are not changed by any of the slips (for example, all-positive whole-number work with no carrying): there is no mistake to rehearse.`, "",
+  `- ${summary.problemsWorkerDisagrees} problems were dropped because the independently computed response did not agree with the grader.`,
+  `- ${summary.problemsGraderHeld} problems were held by the grader. The rehearsal leaves grading and recovery rules unchanged.`,
+  `- ${summary.problemsNoSlipChanges} problems have no distinct, gradeable wrong answer from the modeled slips. The coverage section of the JSON lists every excluded question by family and reason.`, "",
   `| Skill | Problems sampled | Learner can work | No worked method | Mistakes rehearsed | Found and fixed |`, `|---|---|---|---|---|---|`);
 for (const s of bySkill) L.push(`| ${s.chapter}. ${short(s.skill)} | ${s.sampled} | ${s.rehearsable} | ${s.noWorker} | ${s.pairs} | ${s.foundAndFixed} |`);
 L.push("", `## Worst cases`, "", `The unfixed mistakes with the most questions asked.`, "", `| Problem | Slip | Questions | Ended | Why |`, `|---|---|---|---|---|`);
