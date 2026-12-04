@@ -4,8 +4,8 @@
  "entries": [
   {
    "date": "2026-12-04",
-   "status": "waiting for approval",
-   "title": "Recovery checks the exact sum that went wrong first (Class 10 rehearsal, new scoring: 96 of 162 recovered within 8 questions, was 9)",
+   "status": "live",
+   "title": "Recovery checks the exact sum that went wrong first (Class 10 rehearsal, 1045 mistakes: 383 recovered within 8 questions, was 133)",
    "what": "When a Class 10 problem goes wrong, the app now first asks one quick question on each calculation the problem itself does (for example 19 ÷ 2 inside a triangle's area), before searching through other topics. If that quick question is wrong, it teaches only that calculation, checks it twice, and goes straight back to the problem. A division that does not come out whole is taught the way the child's syllabus teaches it first: for Tamil Nadu, as a fraction (19 ÷ 2 = 19/2, Class 5) before decimals (Class 7). A child who wrote 19 ÷ 2 = 9 is now back at the triangle within 4 or 5 questions. Under the rehearsal's new, stricter scoring (gap found, fitting lesson, a fresh check passed alone, back within 8 questions) the app now recovers 96 of 162 slips (9 before this change); 'dropping the half in a division' 10 of 32 (0 before). The search for what is in the way also stops after 45 questions in one sitting: then the problem once more, its own lesson, and then a teacher or parent. Not fixed yet: 20 divisions whose answer is a fraction that does not end as a decimal (13/6, 3/17), because no question yet asks such a division on its own; 17 recoveries that come back after more than 8 questions.",
    "links": [
     {
@@ -20,7 +20,9 @@
      "label": "Multiply fractions by whole numbers",
      "href": "/year/#try-skill=MATH.number.fraction-multiply"
     }
-   ]
+   ],
+   "pr": 458,
+   "commit": "c6bd0ce"
   },
   {
    "date": "2026-12-03",
