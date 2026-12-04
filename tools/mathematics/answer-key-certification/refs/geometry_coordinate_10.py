@@ -244,26 +244,22 @@ def c_ammen(q):
     return 'AD,BE,CF concurrent' if prod == 1 else 'not concurrent'
 
 
-@cls('amsimc')
-def c_amsimc(q):
-    p = q['prompt'].split('): ')[1]
-    ang = [x for x in re.findall(r'∠([A-Z]) = ∠([A-Z]) = (\d+)°', p)]
-    pairs = re.findall(r'([A-Z]{2}) = (\d+) cm, ([A-Z]{2}) = (\d+) cm', p)
-    ratios = [Fraction(int(b), int(d)) for a, b, c, d in pairs]
-    if len(ang) == 2 and not pairs:
-        return 'similar (AA)'
-    if len(pairs) == 3:
-        return 'similar (SSS)' if len(set(ratios)) == 1 else 'not similar'
-    if len(pairs) == 2 and len(ang) == 1:
-        a_name = ang[0][0]
-        s1, s2 = pairs[0][0], pairs[1][0]
-        included = a_name in s1 and a_name in s2
-        if len(set(ratios)) == 1 and included:
-            return 'similar (SAS)'
-        if len(set(ratios)) == 1 and not included:
-            return 'cannot decide (SSA)'
-        return 'not similar' if included else 'cannot decide (SSA)'
-    return Unsupported('unknown amsimc template')
+# The release export includes the actual options for this family.
+from .choice_pass_geo_b import amsimc
+from . import choice_pass_util as choice
+from kit import Expect
+
+
+@ref('amsimc', choice.JUDGES['amsimc']['method'])
+def similarity_rule(q):
+    result = amsimc(q, q.get('choices', []))
+    if isinstance(result, choice.Ambiguous):
+        return Ambiguous(result.reason)
+    if isinstance(result, (choice.Unsupported, choice.Defect)):
+        return Unsupported(result.reason)
+    if sum(result) != 1:
+        return Unsupported('expected one applicable option')
+    return Expect('ABCD'[result.index(True)])
 
 
 @cls('afcube')
