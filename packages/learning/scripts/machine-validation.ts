@@ -14,7 +14,7 @@
  * The certification ledger (content/learning/certified-content.v1.json, certified-content@2) holds, per family, what was
  * certified and where: content hashes, whether every question was checked, the multiple-choice result and the ids not verified.
  *
- *   node --import tsx machine-validation.ts stale <exportDir>                             list families that need re-certification
+ *   node --import tsx machine-validation.ts stale <exportDir> [wordReferenceFamilies]     list families that need re-certification
  *   node --import tsx machine-validation.ts ledger-add <exportDir> <resultsDir> <source> [at]   record a re-certification (scripts/recertify.py)
  *   node --import tsx machine-validation.ts written-add <result.json> <source> [at]         record a blind review of hand-written questions
  *   node --import tsx machine-validation.ts build <exportDir> [validatedAt]                compare today's export with the ledger; write the registry
@@ -57,9 +57,11 @@ const [mode, dir, arg, arg2] = process.argv.slice(2);
 if (mode === "stale") {
   // families whose questions today are not the ones in the ledger (changed, or never certified): these need scripts/recertify.py
   const ledger = readLedger();
+  const wordReferences = new Set((arg ?? "").split(","));
   const stale = familiesIn(dir).filter((fam) => {
     const was = ledger.families[fam];
     if (!was) return true;
+    if (wordReferences.has(fam) && was.wordOk === undefined) return true;
     const now = hashOfRows(rowsOf(dir, fam));
     return now.typed !== was.typed || now.mc !== was.mc || (was.word !== undefined && now.word !== was.word);
   });

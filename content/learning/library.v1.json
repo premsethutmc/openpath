@@ -56843,7 +56843,8 @@
     "gen:anquad:12,9"
    ],
    "transfer": [
-    "gen:anpair:27,57,0:w"
+    "gen:anpair:27,57,0:w",
+    "gen:anquad:23,11:w"
    ],
    "retention": [
     "gen:anpair:14,31,3",
