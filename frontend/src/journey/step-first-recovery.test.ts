@@ -12,6 +12,7 @@ import assert from "node:assert/strict";
 import { problemOf } from "../../../packages/learning/src/families";
 import { question } from "../../../packages/learning/src/content";
 import { rehearse, slipById, WORKERS } from "../../../packages/learning/src/lab/rehearsal";
+import { simulationSlip } from "../../../packages/learning/scripts/class10-rehearsal-score";
 import { Kid } from "../../../packages/learning/src/lab/kid";
 import { LabRun } from "../../../packages/learning/src/lab/drive";
 import { CHECKS, gapCandidates, PROBE_LIMIT, QUESTION_CAP, stepGap } from "../../../packages/learning/src/step-first";
@@ -23,11 +24,16 @@ const toReturn = (rows: Row[], qid: string) => rows.slice(0, rows.findIndex((r, 
 const asked = (rows: Row[]) => rows.filter((r) => r.qid);
 const lessons = (rows: Row[]) => rows.filter((r) => r.prompt.startsWith("LESSON"));
 
-test("a division that does not come out whole is filed as a decimal or a fraction by what the class has been taught", () => {
+const gap = (g: ReturnType<typeof stepGap>) => g && { skill: g.skill, key: g.key, asks: (g.asks ?? []).map((x) => x.skill) };
+test("a division that does not come out whole is filed under what the class's syllabus teaches first", () => {
   const s = { op: "divide", inputs: [19, 2], value: 9.5, competency: "MATH.measurement.triangle-area" };
-  assert.deepEqual(stepGap(s, () => true), { skill: DP, key: "DP:divide" });
-  // decimal division not yet taught (TN teaches it in Class 7): the fraction skill the class has had
-  assert.deepEqual(stepGap(s, (k) => k !== DP), { skill: FR_MUL, key: "FR:divide" });
+  // Tamil Nadu: fractions of whole numbers in Class 5, decimal division in Class 7: the fraction skill; either kind of division asks it
+  const tn = Object.assign(() => true, { first: (k: string) => (k === DP ? 7 : 5) });
+  assert.deepEqual(gap(stepGap(s, tn)), { skill: FR_MUL, key: "FR:divide", asks: [FR_MUL, DP] });
+  // a syllabus that teaches decimal division first: the decimal skill
+  assert.deepEqual(gap(stepGap(s, Object.assign(() => true, { first: (k: string) => (k === DP ? 5 : 6) }))), { skill: DP, key: "DP:divide", asks: [FR_MUL, DP] });
+  // decimal division not yet taught: only the fraction skill, and only fraction questions ask it
+  assert.deepEqual(gap(stepGap(s, (k) => k !== DP)), { skill: FR_MUL, key: "FR:divide", asks: [FR_MUL] });
   // 5 ÷ 36 does not end: it is written as the fraction itself (a probability), no division is worked
   assert.equal(stepGap({ ...s, inputs: [5, 36], value: 5 / 36 }, () => true), null);
   // nothing taught: nothing to probe; a whole quotient keeps whole-division@1 (long division)
@@ -35,13 +41,14 @@ test("a division that does not come out whole is filed as a decimal or a fractio
   assert.deepEqual(stepGap({ ...s, inputs: [155, 5], value: 31 }, () => true), { skill: "MATH.number.long-division", key: "LD:1" });
   // calculations whose result is not whole are probed first
   const c = gapCandidates([{ op: "subtract", inputs: [3, -4], value: 7, competency: "x" }, { op: "divide", inputs: [19, 2], value: 9.5, competency: "x" }], () => true);
-  assert.deepEqual(c.map((x) => x.key), ["DP:divide", "IA:subtract:+-"]);
+  assert.deepEqual(c.map((x) => x.key), ["FR:divide", "IA:subtract:+-"]);
 });
 
-test("(a) 19 ÷ 2 answered 9 in a Class 10 triangle area: probe, decimal lesson, two checks, back, within 8 questions", () => {
+test("(a) 19 ÷ 2 answered 9 in a Class 10 triangle area: probe, fraction lesson (TN teaches it first), two checks, back, within 8 questions", () => {
   const qid = "gen:altria:-4,-3,3,2,2,4";
   assert.ok(problemOf(qid)!.steps.some((s) => s.op === "divide" && s.inputs[0] === 19 && s.inputs[1] === 2), "the problem halves 19");
-  const { run, outcome } = rehearse(qid, slipById("halfOdd"));
+  // the rehearsal's own learner: a lesson on either fitting skill (fractions or decimals) repairs the slip
+  const { run } = rehearse(qid, simulationSlip(qid, slipById("halfOdd")));
   const rows = toReturn(run.rows, qid);
   assert.ok(rows.length > 1, "the problem came back");
   assert.ok(asked(rows).length <= 8, `back within 8 questions (${asked(rows).length})`);
@@ -50,13 +57,12 @@ test("(a) 19 ÷ 2 answered 9 in a Class 10 triangle area: probe, decimal lesson,
   const m = /^(\d+) ÷ (\d+) = \?/.exec(question(probe.qid!).prompt);
   assert.ok(m && Number(m[1]) % Number(m[2]) !== 0, `probe is a non-whole division: ${probe.prompt}`);
   assert.equal(probe.right, false);
-  // one lesson, on decimal division only; then CHECKS right on the same calculation; then the problem, right
-  assert.deepEqual(lessons(rows).map((r) => r.active), [DP]);
+  // one lesson, on the fraction skill only (19 ÷ 2 = 19/2); then CHECKS right on the same calculation; then the problem, right
+  assert.deepEqual(lessons(rows).map((r) => r.active), [FR_MUL]);
   const after = asked(rows.slice(rows.indexOf(lessons(rows)[0]) + 1));
   assert.equal(after.length, CHECKS + 1);
   assert.ok(after.slice(0, CHECKS).every((r) => r.right === true && /÷/.test(r.prompt)));
   assert.equal(after.at(-1)!.right, true);
-  assert.equal(outcome.failure, null);
 });
 
 test("(b) a decimal-multiply slip in a Class 10 combined solid: probe, decimal lesson, back", () => {

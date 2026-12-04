@@ -26,7 +26,7 @@ import { LabRun, type Row } from "./lab/drive.ts";
 import { Kid, workOut, type Arith, type KidSlip, type Worker } from "./lab/kid.ts";
 
 const N = "MATH.number.";
-const IM = `${N}integer-multiply`, IA = `${N}integer-add`, DP = `${N}decimal-product`, FA = `${N}fraction-add`;
+const IM = `${N}integer-multiply`, IA = `${N}integer-add`, DP = `${N}decimal-product`, FA = `${N}fraction-add`, FM = `${N}fraction-multiply`;
 const MAT = "MATH.algebra.matrices", QD = "MATH.algebra.quadratic-discriminant", GM = "MATH.statistics.grouped-mean";
 const SLIP: Record<string, KidSlip> = {
   // 4 × (−20) = 80: the minus is dropped when exactly one of the two numbers is negative
@@ -69,8 +69,10 @@ const WORK: Record<string, Worker> = {
   faddu: ([a, b, c, d], f) => written(f("add", a / b, c / d)),
   almid: (_p, f, q) => { const m = /A\(([−\d]+), ([−\d]+)\) and B\(([−\d]+), ([−\d]+)\)/.exec(q.prompt); if (!m) return "?"; const [x1, y1, x2, y2] = m.slice(1).map((t) => Number(t.replace("−", "-"))); return `(${f("divide", f("add", x1, x2), 2)}, ${f("divide", f("add", y1, y2), 2)})`; },
 };
-function drive(slip: KidSlip, original: string, o: { seed?: string[]; staged?: Record<string, string[]>; max?: number } = {}) {
+function drive(slip: KidSlip, original: string, o: { seed?: string[]; staged?: Record<string, string[]>; max?: number; repairs?: string[] } = {}) {
   const kid = new Kid(slip, { workers: WORK, staged: o.staged });
+  // `repairs`: other skills whose lesson repairs the slip too (19 ÷ 2 = 19/2 is taught by fractions as much as by decimals)
+  if (o.repairs) { const taught = kid.taught.bind(kid); kid.taught = (c: string) => { taught(c); if (o.repairs!.includes(graph.evidenceTarget(c))) kid.active.delete(slip.id); }; }
   const run = new LabRun("syn-arith", kid as never, { grade: 10, board: "tn" });
   for (const q of o.seed ?? []) run.answer(q, "practice", "year", "practice", null);
   const seeded = run.rows.length;
@@ -247,7 +249,9 @@ describe("grouped statistics: the third sign key of Σfd", () => {
 describe("fraction-dependent geometry", () => {
   // Midpoint of A(1, 3) and B(6, 1): ((1 + 6) ÷ 2, (3 + 1) ÷ 2) = (3.5, 2). With the slip 7 ÷ 2 = 3: (3, 2).
   const Q = "gen:almid:0,1,3,6,1";
-  const { rows, end, run } = drive(SLIP.halfOdd, Q);
+  // step-first@1 files a division that does not come out whole under the skill the TN syllabus teaches first: fractions (Class 5)
+  // before decimal division (Class 7); a lesson on either repairs this learner's slip
+  const { rows, end, run } = drive(SLIP.halfOdd, Q, { repairs: [FM] });
   test("the half is a step of the midpoint that uses decimal division", () => {
     const half = problemOf(Q)!.steps.find((s) => s.id === "x-half")! as { inputs: number[]; value: number; uses?: string };
     expect([half.inputs, half.value, half.uses]).toEqual([[7, 2], 3.5, DP]);
@@ -264,18 +268,18 @@ describe("fraction-dependent geometry", () => {
     expect(specOf("divide", 7, 2).key).toBe("DP:divide");
     expect(checks.every(independent)).toBe(true);
   });
-  test("teaching scope: decimal multiplication and division only; return right and alone; solved after help", () => {
-    expect(lessons(rows)).toEqual([DP]);
+  test("teaching scope: one lesson, on the fraction skill only (7 ÷ 2 = 7/2); return right and alone; solved after help", () => {
+    expect(lessons(rows)).toEqual([FM]);
     const back = rows.findIndex((r) => r.phase === "return");
     expect([rows[back].qid, rows[back].response, rows[back].right, rows[back].activity]).toEqual([Q, "(3.5, 2)", true, "original"]);
     expect(rows.slice(back + 1).filter((r) => r.qid).every((r) => r.right && r.qid !== Q)).toBe(true);
     expect(end.phase).toBe("solved_after_help");
   });
-  test("return-after-repair@1: between the decimal lesson and the return every question is on decimals, the last one the division itself", () => {
+  test("return-after-repair@1: between the lesson and the return every question is a division of the gap's kind, the last one alone and right", () => {
     const lesson = rows.findIndex((r) => r.prompt.startsWith("LESSON")), back = rows.findIndex((r) => r.phase === "return");
     const between = rows.slice(lesson + 1, back).filter((r) => r.qid);
     // nothing on any other skill (before this rule: 18 questions on Pythagoras, triangles, integers, area… came first)
-    expect(between.filter((r) => r.active !== DP && target(r.qid!) !== DP)).toEqual([]);
+    expect(between.filter((r) => ![DP, FM].includes(target(r.qid!)))).toEqual([]);
     // step-first@1: after the lesson, CHECKS (2) fresh divisions that do not come out whole, alone and right, then the problem.
     // (Before: the module's lesson cycle, then its own questions until shown, then the step: 3 or more; before return-after-repair@1,
     // 18 questions on Pythagoras, triangles, integers, area… came first.)

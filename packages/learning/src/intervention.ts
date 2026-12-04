@@ -1483,7 +1483,7 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   // steps perform, one probe each, before the search along the relations
   if (stepFirstOn() && tries.length === 1 && tries[0].activity !== "retention") {
     const sd = stepDeps(records);
-    const sf = stepFirst(originalQid, records, tries[0].at, { ...sd, taught: taughtBefore(records, graph.evidenceTarget(q.competency), (id) => graph.byId.has(id) && !!moduleFor(id)) });
+    const sf = stepFirst(originalQid, records, tries[0].at, { ...sd, prompt: (id: string) => { try { return question(id).prompt; } catch { return ""; } }, taught: taughtBefore(records, graph.evidenceTarget(q.competency), (id) => graph.byId.has(id) && !!moduleFor(id)) });
     if (sf) {
       const skill = "ask" in sf ? sf.skill : "teach" in sf ? sf.teach : "back" in sf ? sf.back : sf.stop;
       const name = graph.get(skill).name;

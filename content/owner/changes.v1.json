@@ -5,8 +5,8 @@
   {
    "date": "2026-12-04",
    "status": "waiting for approval",
-   "title": "Recovery checks the exact sum that went wrong first (Class 10 rehearsal: 113 of 162 fixed, was 91)",
-   "what": "When a Class 10 problem goes wrong, the app now first asks one quick question on each calculation the problem itself does (for example 19 ÷ 2 inside a triangle's area), before searching through other topics. If that quick question is wrong, it teaches only that calculation (decimals, fractions, carrying and borrowing, or signs), checks it twice, and goes straight back to the problem. A child who wrote 19 ÷ 2 = 9 is now back at the triangle within 5 or 6 questions; before, all 32 such children were sent to a teacher, some after 47 questions. The search for what is in the way now also stops after 45 questions in one sitting: then the problem once more, its own lesson, and then a teacher or parent. In the Class 10 rehearsal the app now finds and fixes 113 of 162 slips (was 91); 'dropping the half in a division' went from 0 to 12 of 32. Not fixed yet: divisions whose answer is a fraction that does not end as a decimal (13/6, 3/17), 20 cases.",
+   "title": "Recovery checks the exact sum that went wrong first (Class 10 rehearsal, new scoring: 96 of 162 recovered within 8 questions, was 9)",
+   "what": "When a Class 10 problem goes wrong, the app now first asks one quick question on each calculation the problem itself does (for example 19 ÷ 2 inside a triangle's area), before searching through other topics. If that quick question is wrong, it teaches only that calculation, checks it twice, and goes straight back to the problem. A division that does not come out whole is taught the way the child's syllabus teaches it first: for Tamil Nadu, as a fraction (19 ÷ 2 = 19/2, Class 5) before decimals (Class 7). A child who wrote 19 ÷ 2 = 9 is now back at the triangle within 4 or 5 questions. Under the rehearsal's new, stricter scoring (gap found, fitting lesson, a fresh check passed alone, back within 8 questions) the app now recovers 96 of 162 slips (9 before this change); 'dropping the half in a division' 10 of 32 (0 before). The search for what is in the way also stops after 45 questions in one sitting: then the problem once more, its own lesson, and then a teacher or parent. Not fixed yet: 20 divisions whose answer is a fraction that does not end as a decimal (13/6, 3/17), because no question yet asks such a division on its own; 17 recoveries that come back after more than 8 questions.",
    "links": [
     {
      "label": "Owner view: Class 10 rehearsal",
@@ -17,8 +17,8 @@
      "href": "/year/#try-skill=MATH.coordinate.polygon-area"
     },
     {
-     "label": "Multiply and divide decimals",
-     "href": "/year/#try-skill=MATH.number.decimal-product"
+     "label": "Multiply fractions by whole numbers",
+     "href": "/year/#try-skill=MATH.number.fraction-multiply"
     }
    ]
   },
