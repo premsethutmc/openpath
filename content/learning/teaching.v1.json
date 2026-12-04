@@ -16268,7 +16268,7 @@
    "kind": "help",
    "competency": "MATH.geometry.similarity",
    "title": "Which similarity criterion applies: AA, SSS, SAS, or not similar?",
-   "hash": "b5288be9",
+   "hash": "e9fcc574",
    "source": "rule",
    "from": "steps",
    "classes": [
