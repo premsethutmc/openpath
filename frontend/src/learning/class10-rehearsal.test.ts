@@ -7,8 +7,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import card from "../../../content/owner/class10-rehearsal.v1.json";
-import { classify, rehearse, slipById, SLIPS, screen, terms, type RehearsalSlip } from "../../../packages/learning/src/lab/rehearsal";
+import { COVERAGE_COHORT, class10Syllabus, classify, rehearse, slipById, SLIPS, sampleSkill, screen, terms, work, WORKERS, type RehearsalSlip } from "../../../packages/learning/src/lab/rehearsal";
 import { fittingSkills, HALF_ODD_GROUP, QUESTION_BUDGET, regressions, SCORING, scoreRecovery, simulationSlip } from "../../../packages/learning/scripts/class10-rehearsal-score";
+import { Kid } from "../../../packages/learning/src/lab/kid";
+import { decide } from "../../../packages/learning/src/grade";
 import type { Row } from "../../../packages/learning/src/lab/drive";
 
 const f = (s: RehearsalSlip) => (op: "multiply" | "divide" | "add" | "subtract", a: number, b: number) => s.faulty(op, a, b) ?? { multiply: a * b, divide: a / b, add: a + b, subtract: a - b }[op];
@@ -194,12 +196,12 @@ test("scorecard: the summary counts what the pairs list", () => {
   }
 });
 test("scorecard ratchet: no recorded run is worse than an earlier one unless it was accepted with a reason", () => {
-  const h = card.history as { pairs: number; foundAndFixed: number; rate: number; scoring?: string; accepted?: string }[];
+  const h = card.history as { pairs: number; foundAndFixed: number; rate: number; scoring?: string; cohort?: string; accepted?: string }[];
   assert.ok(h.length >= 1);
   const last = h.at(-1)!;
   assert.deepEqual([last.pairs, last.foundAndFixed, last.rate], [card.summary.pairs, card.summary.foundAndFixed, card.summary.rate], "the summary is the last recorded run");
   for (let i = 1; i < h.length; i++) {
-    const worse = regressions(h[i - 1], h[i], h[i].scoring === h[i - 1].scoring).length > 0;
+    const worse = regressions(h[i - 1], h[i], h[i].scoring === h[i - 1].scoring && h[i].cohort === h[i - 1].cohort).length > 0;
     if (worse) assert.ok(h[i].accepted?.trim(), `run ${i + 1} is worse than run ${i} and was not accepted with a reason`);
   }
 });
@@ -210,7 +212,10 @@ test("scorecard: a few recorded rehearsals still come out as recorded (rerun the
   for (const p of [...ps].sort((a, b) => a.s - b.s)) if (!pick.some((x) => x.slip === p.slip) && pick.length < 3) pick.push(p);
   for (const p of pick) {
     const slip = slipById(p.slip);
-    const { run, outcome: o } = rehearse(p.qid, useOutcomeScore ? simulationSlip(p.qid, slip) : slip);
+    // The owner file is regenerated independently of source-only PRs. A recorded card is replayed
+    // with the worker cohort it actually used; new cards must reproduce on the expanded roster.
+    const legacyWorkers = (card as { cohort?: string }).cohort !== COVERAGE_COHORT;
+    const { run, outcome: o } = rehearse(p.qid, useOutcomeScore ? simulationSlip(p.qid, slip) : slip, 60, { legacyWorkers });
     if (useOutcomeScore) {
       const scored = scoreRecovery(run.rows, p.qid, slip);
       assert.deepEqual([scored.gapFound, scored.rightTeaching, scored.checked, scored.returned, scored.questionsToRecovery, scored.questionsToReturn, scored.passed],
@@ -219,4 +224,68 @@ test("scorecard: a few recorded rehearsals still come out as recorded (rerun the
     }
     assert.deepEqual({ gap: o.gapFound, teach: o.rightTeaching, back: o.returned, end: o.end, questions: o.questions }, { gap: p.gap, teach: p.teach, back: p.back, end: p.end, questions: p.questions }, `${p.qid} with ${p.slip}: the scorecard is out of date: rerun the rehearsal script`);
   }
+});
+
+test("coverage: relations and trigonometry are worked independently, with real rather than fabricated mistakes", () => {
+  const cart = "gen:aocart:4,7,0";
+  assert.equal(work(cart, []).text, "28");
+  assert.deepEqual(work(cart, [slipById("pairSum")]), { text: "11", fired: ["pairSum"], how: "worker" });
+  const relations = screen("gen:aorel:3,2,7");
+  assert.equal(relations.exact, "R is not reflexive, symmetric and not transitive");
+  assert.ok(relations.slipped.some(s => s.slip === "reflexiveSome" && s.changes));
+  const conjugate = screen("gen:ansecpt:9,8,1,0");
+  assert.equal(conjugate.exact, "8/9");
+  assert.ok(conjugate.slipped.some(s => s.slip === "trigSameConjugate" && s.text === "9/8" && s.changes));
+  const table = screen("gen:antable:3,18,8,3");
+  assert.equal(table.exact, "2.26");
+  assert.ok(table.slipped.some(s => s.slip === "trigTablePlace" && s.text === "2.31" && s.changes));
+  // Ignoring the correction in this problem changes the working but not the answer rounded to 2 dp.
+  assert.equal(table.slipped.find(s => s.slip === "trigNoCorrection")?.changes, false);
+  const held = screen("gen:amcrit:3,12,0");
+  assert.deepEqual([held.exact, held.status, held.slipped.length], ["AAS", "grader-held", 0]);
+});
+
+test("coverage: editing the prompt alters the independent result and an unseen shape isn't invented", () => {
+  const exact = f({ ...slipById("pairSum"), faulty: () => null });
+  const response = WORKERS.aocart([4, 7, 0], exact, {
+    prompt: "A = {1, 2, 3, 4, 5} and B = {p, q, r}. How many ordered pairs are in A × B?",
+  }, () => false);
+  assert.equal(response, "15"); // parameters intentionally contradict visible operands
+  assert.equal(WORKERS.antable([], exact, { prompt: "Using the picture, find cos 68°53′." }, () => false), "?");
+});
+
+test("coverage: sample is unchanged, every family has a method, and all sampled trig and relations problems admit a wrong answer", () => {
+  const plan = class10Syllabus().flatMap(skill => sampleSkill(skill, 14, 2026).map(id => ({ skill, ...screen(id) })));
+  const admits = (p: typeof plan[number]) => p.slipped.some(s => s.changes);
+  assert.equal(plan.length, 644);
+  assert.equal(plan.filter(p => p.status === "no-worker").length, 0);
+  assert.equal(plan.filter(p => p.status === "worker-disagrees").length, 0);
+  assert.ok(plan.filter(p => p.status === "ok").length >= 640);
+  assert.ok(plan.filter(admits).length >= 590);
+  // Compare every admitted response with what the simulator actually submits to the ordinary grader.
+  // A letter picked by guessing, a held answer or a changed spelling must not enter the experiment.
+  for (const p of plan) for (const s of p.slipped.filter(s => s.changes)) {
+    const kid = new Kid(simulationSlip(p.qid, slipById(s.slip)), { workers: WORKERS });
+    const r = kid.answer(p.qid);
+    assert.equal(r.provenance, "computed", p.qid);
+    assert.ok(r.fired?.includes(s.slip), `${p.qid}: ${s.slip} did not fire`);
+    assert.equal(decide(p.qid, r.text).evidence.answerCorrect, false, `${p.qid}: ${s.slip} did not score wrong`);
+  }
+  for (const [filter, size] of [
+    [(p: typeof plan[number]) => p.skill.chapter === 6, 42],
+    [(p: typeof plan[number]) => p.skill.skill === "MATH.algebra.relations", 14],
+  ] as const) {
+    const problems = plan.filter(filter);
+    assert.equal(problems.length, size);
+    assert.deepEqual(problems.filter(p => !admits(p)).map(p => p.qid), []);
+  }
+});
+
+test("coverage: a new domain slip reaches the live recovery entry point as computed and wrong", () => {
+  const id = "gen:aocart:4,7,0", slip = slipById("pairSum");
+  const { run } = rehearse(id, slip, 3);
+  assert.deepEqual([run.rows[0].qid, run.rows[0].response, run.rows[0].right, run.rows[0].provenance, run.rows[0].fired],
+    [id, "11", false, "computed", ["pairSum"]]);
+  assert.ok(run.rows.length > 1);
+  assert.equal(scoreRecovery(run.rows, id, slip).passed, false, "a wrong response alone is not recovery");
 });

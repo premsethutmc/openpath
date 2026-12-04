@@ -20,7 +20,8 @@ export interface KidSlip { id: string; skill: string; faulty: (op: KidOp, a: num
 /** the kid's own arithmetic: one operation, with its slip */
 export type Arith = (op: KidOp, a: number, b: number) => number;
 /** how the kid works one family of question: from the question's parameters and what it shows, with the kid's arithmetic */
-export type Worker = (params: number[], f: Arith, shown: { prompt: string; figure?: unknown }) => string;
+export type Mistake = (id: string) => boolean;
+export type Worker = (params: number[], f: Arith, shown: { prompt: string; figure?: unknown; options?: readonly string[] }, mistake: Mistake) => string;
 const EXACT: Record<KidOp, (a: number, b: number) => number> = { multiply: (a, b) => a * b, divide: (a, b) => a / b, add: (a, b) => a + b, subtract: (a, b) => a - b };
 const SYMBOL: Record<string, KidOp> = { "×": "multiply", "÷": "divide", "+": "add", "−": "subtract", "-": "subtract" };
 /**
@@ -45,6 +46,10 @@ export function workOut(prompt: string, f: Arith): number | null {
   return i === toks.length && Number.isFinite(v) ? v : null;
 }
 const norm = (t: string) => t.replace(/−/g, "-").replace(/\s+/g, "");
+export function displayedChoice(text: string, options?: readonly string[]) {
+  const i = options?.findIndex((o) => norm(o) === norm(text)) ?? -1;
+  return i >= 0 ? "ABCD"[i] : text;
+}
 export class Kid {
   active = new Map<string, KidSlip>();
   lessons: string[] = [];
@@ -67,10 +72,14 @@ export class Kid {
     const q = question(qid);
     const fired = new Set<string>();
     const f: Arith = (op, a, b) => { for (const s of this.active.values()) { const v = s.faulty(op, a, b); if (v !== null) { fired.add(s.id); return v; } } return EXACT[op](a, b); };
-    const letter = (text: string) => { const i = (q.options ?? []).findIndex((o) => norm(o) === norm(text)); return i >= 0 ? "ABCD"[i] : text; };
+    const letter = (text: string) => displayedChoice(text, q.options);
     const g = /^gen:([a-z0-9]+):(-?\d+(?:,-?\d+)*)/.exec(qid);
     if (g && this.workers[g[1]]) {
-      const text = this.workers[g[1]](g[2].split(",").map(Number), f, { prompt: q.prompt, figure: (q as { figure?: unknown }).figure });
+      const text = this.workers[g[1]](g[2].split(",").map(Number), f, { prompt: q.prompt, figure: q.figure, options: q.options }, (id) => {
+        if (!this.active.has(id)) return false;
+        fired.add(id);
+        return true;
+      });
       return { text: q.type === "choice" ? letter(text) : text, provenance: "computed", fired: [...fired], route: `worker ${g[1]}` };
     }
     const v = workOut(q.prompt, f);
