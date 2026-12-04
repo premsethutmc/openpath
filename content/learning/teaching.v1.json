@@ -15762,7 +15762,7 @@
    "kind": "help",
    "competency": "MATH.geometry.triangle-proof",
    "title": "Which congruence rule applies?",
-   "hash": "1359bbb0",
+   "hash": "1add2de0",
    "source": "rule",
    "from": "steps",
    "classes": [

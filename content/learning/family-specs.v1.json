@@ -48886,7 +48886,7 @@
     "rule-2 (conceptual): AAS was chosen, but the equal side lies between the two equal angles: that is ASA.",
     "rule-3 (conceptual): ASA was chosen, but the equal side is not between the two equal angles: that is AAS.",
     "rule-4 (conceptual): It was thought that two sides and an angle not between them are never enough. With a right angle, the hypotenuse and one side do fix the triangle (RHS).",
-    "rule-5 (conceptual): SAS was chosen, but the equal angle is not between the two equal sides. Two sides and a non-included angle (SSA) can fit two different triangles, so they are not enough."
+    "rule-5 (conceptual): SAS was chosen, but the equal angle is not between the two equal sides. These particular side lengths and this non-included angle fit two different triangles."
    ],
    "teach": {
     "idea": "Some sets of three facts fix a triangle completely, so two triangles sharing them are congruent: SSS, SAS (the angle between the sides), ASA or AAS, and RHS for right triangles. Two sides with an angle that is not between them (SSA) do not.",
@@ -48903,7 +48903,7 @@
      }
     ]
    },
-   "fingerprint": "78e2c3f3",
+   "fingerprint": "e2e094bd",
    "validation": {
     "family": "amcrit",
     "deterministic": {
