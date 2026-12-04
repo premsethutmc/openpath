@@ -19,7 +19,9 @@ trap 'rm -rf "$EXP"' EXIT
 mv_() { (cd "$ROOT/frontend" && node --import "$TS" ../packages/learning/scripts/machine-validation.ts "$@"); }
 
 (cd "$ROOT/frontend" && node --import "$TS" ../tools/mathematics/answer-key-certification/export.ts "$EXP" >/dev/null)
-STALE="$(mv_ stale "$EXP" | tail -1)"
+# A newly registered wording reference needs its first run even when the typed question is unchanged.
+WORD_REFS="$(cd "$ROOT/packages/learning/scripts" && python3 -c 'from wordrefs import WORDREFS; print(",".join(sorted(WORDREFS)))')"
+STALE="$(mv_ stale "$EXP" "$WORD_REFS" | tail -1)"
 # families with no reference at all stay held and are reported by the registry; they are not a reason to fail
 KNOWN_HELD="$(python3 -c "import json,sys;print(','.join(sorted(k for k,v in json.load(open(sys.argv[1]))['held'].items() if v.startswith('never certified'))))" "$ROOT/content/learning/machine-validation.v1.json")"
 

@@ -392,7 +392,18 @@ def anpts(q):
 
 @ref('anquad', 'solve w(w + d) = A with SymPy, keep the positive root (width), check it is the only positive root', 'exhaustive')
 def anquad(q):
-    d, A = [int(x) for x in re.search(r'is (\d+) m more than its width, and its area is (\d+) m', q['prompt']).groups()]
+    text = q['prompt']
+    plot = re.fullmatch(r'The length of a rectangular plot is (\d+) m more than its width, and its area is (\d+) m²\. Form a quadratic equation and find the width of the plot in metres\.', text)
+    glass = re.fullmatch(r'A rectangular pane of glass is (\d+) cm longer than it is wide, and its area is (\d+) cm²\. How wide is the (glass|frame), in cm\?', text)
+    old = re.fullmatch(r'A photo frame is \d+ cm taller than it is wide, and the area of the glass is \d+ cm²\. How wide is the frame, in cm\?', text)
+    if old or (glass and glass[3] != 'glass'):
+        return Ambiguous("the frame's width is not determined by the area of the glass")
+    match = plot or glass
+    if not match:
+        return Unsupported('unrecognized rectangular area question')
+    d, A = int(match[1]), int(match[2])
+    if min(d, A) <= 0:
+        return Unsupported('expected positive dimensions and area')
     w = sp.Symbol('w')
     roots = sp.solve(w * (w + d) - A, w)
     pos = [r for r in roots if r > 0]

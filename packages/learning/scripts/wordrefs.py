@@ -50,3 +50,12 @@ def aeineqz(text):
     if not hits or (m[2] is None and hits[-1] > 50000):
         return None
     return ','.join(str(x) for x in hits)
+
+
+
+@wordref('anquad', 'derive the unique positive width from the wording of the glass question')
+def anquad_width(text):
+    from kit import Expect
+    from refs.sets_reasoning_c import anquad
+    result = anquad({'prompt': text})
+    return result.text if isinstance(result, Expect) else None

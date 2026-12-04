@@ -21,6 +21,22 @@
   {
    "date": "2026-12-04",
    "status": "waiting for approval",
+   "title": "300 glass-width questions now ask about the glass they measure",
+   "what": "The area and both dimensions now refer to the same pane of glass. Children use its area to find its width.",
+   "links": [
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    },
+    {
+     "label": "Try the questions",
+     "href": "/year/#try-skill=MATH.reasoning.model-selection"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "status": "waiting for approval",
    "title": "100 congruence-rule questions are now clear about using only the given facts, and are back in use",
    "what": "Use the side and angle pairs named in each question to choose the matching rule.",
    "links": [

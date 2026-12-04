@@ -1403,7 +1403,7 @@ export const B14: Def[] = [
     domain: [[2, 30], [1, 15]],
     cap: 300,
     difficulty: ([w]) => (w <= 10 ? 1 : w <= 20 ? 2 : 3),
-    word: ([w, d]) => `A photo frame is ${d} cm taller than it is wide, and the area of the glass is ${w * (w + d)} cm². How wide is the frame, in cm?`,
+    word: ([w, d]) => `A rectangular pane of glass is ${d} cm longer than it is wide, and its area is ${w * (w + d)} cm². How wide is the glass, in cm?`,
     teach: {
       idea: "Call the width x; then the length is x + d and the area condition is x(x + d) = A, a quadratic. A quadratic has two roots, but only a positive width fits a real plot.",
       method: "Write x² + dx − A = 0, factorise (two numbers with product −A and sum d) or use the formula, then reject the root that cannot be a length.",
