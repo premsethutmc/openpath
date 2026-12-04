@@ -8,6 +8,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import card from "../../../content/owner/class10-rehearsal.v1.json";
 import { classify, rehearse, slipById, SLIPS, screen, terms, type RehearsalSlip } from "../../../packages/learning/src/lab/rehearsal";
+import { fittingSkills, HALF_ODD_GROUP, QUESTION_BUDGET, regressions, SCORING, scoreRecovery, simulationSlip } from "../../../packages/learning/scripts/class10-rehearsal-score";
 import type { Row } from "../../../packages/learning/src/lab/drive";
 
 const f = (s: RehearsalSlip) => (op: "multiply" | "divide" | "add" | "subtract", a: number, b: number) => s.faulty(op, a, b) ?? { multiply: a * b, divide: a / b, add: a + b, subtract: a - b }[op];
@@ -73,8 +74,105 @@ test("classifier: each of found, taught and returned must hold on its own", () =
   assert.equal(other.failure, "checked number.integer-add, but never the slip's own operation");
 });
 
-type Pair = (typeof card.pairs)[number];
-const fixedOf = (p: Pair) => p.gap && p.teach && p.back;
+// 19 ÷ 2 = 9.5, 15 ÷ 2 = 7.5, then 6.5 on a fresh check. The original function question
+// works out to 2 ÷ 5, which has the same non-whole-quotient gap.
+const ORIG = "gen:alfop:3,2,0,3,2,1", PROBE = "gen:aiddiv:95,1,2,0", CHECK = "gen:aiddiv:75,1,2,0";
+const DP = "MATH.number.decimal-product", FR = "MATH.number.fraction-multiply";
+const half = slipById("halfOdd");
+const attempt = row(1, { qid: ORIG, activity: "original", right: false, response: "0", fired: ["halfOdd"], provenance: "computed" });
+const probe = row(2, { qid: PROBE, activity: "diagnostic", right: false, response: "9", fired: ["halfOdd"], provenance: "computed" });
+const proof = row(5, { qid: CHECK, activity: "check", right: true, response: "7.5", provenance: "computed" });
+const retry = row(6, { qid: ORIG, activity: "original", phase: "return", right: true, response: "2/5", provenance: "computed" });
+const taught = (c: string, id: string) => row(3, { active: c, prompt: `LESSON ${id}` });
+const decimalLesson = taught(DP, "step:DP:divide"), fractionLesson = taught(FR, "worked_steps");
+const score = (...rows: Row[]) => scoreRecovery([attempt, ...rows], ORIG, half);
+
+test("outcome: the 19 ÷ 2 probe identifies the same gap for a decimal or a fraction lesson", () => {
+  for (const m of [decimalLesson, fractionLesson, taught(FR, "step:FR:divide")]) {
+    const o = score(probe, taught(IA, "worked_steps"), m, proof, retry);
+    assert.deepEqual([o.passed, o.gapQuestion, o.fittingLesson, o.checkQuestion, o.questionsToReturn, o.questionsToRecovery],
+      [true, PROBE, m.active, CHECK, 3, 3]);
+  }
+  for (const m of [taught(DP, "worked_steps"), taught(DP, "fractions"), taught(FR, "check_what_it_uses")]) {
+    const o = score(probe, m, proof, retry);
+    assert.equal(o.gapFound, true);
+    assert.equal(o.rightTeaching, false, "a module label alone doesn't prove division was taught");
+    assert.equal(o.passed, false);
+  }
+});
+
+test("outcome: a lesson must be in the board's syllabus and capable of expressing the exact quotient", () => {
+  assert.ok(fittingSkills(PROBE, half, "tn", 10).includes(DP));
+  assert.deepEqual(fittingSkills(PROBE, half, "tn", 5), [FR]);
+  const younger = scoreRecovery([attempt, probe, decimalLesson, proof, retry], ORIG, half, "tn", 5);
+  assert.equal(younger.rightTeaching, false);
+  const recurring = "gen:alfop:3,4,1,1,3,3"; // 13/6
+  assert.ok(fittingSkills(recurring, half).includes(FR));
+  assert.ok(!fittingSkills(recurring, half).includes(DP));
+  assert.equal(scoreRecovery([{ ...attempt, qid: recurring }, probe, decimalLesson, proof, { ...retry, qid: recurring }], recurring, half).passed, false);
+  const tooEasy = scoreRecovery([{ ...attempt, qid: recurring }, probe, fractionLesson, proof, { ...retry, qid: recurring }], recurring, half);
+  assert.deepEqual([tooEasy.rightTeaching, tooEasy.checked, tooEasy.passed], [true, false, false],
+    "a terminating example alone does not verify handling a recurring quotient exactly");
+});
+
+test("outcome: guessed, helped, repeated, off-skill or premature checks do not count", () => {
+  for (const bad of [
+    { ...proof, provenance: "memorized" as const }, { ...proof, hints: 1 }, { ...proof, solution: true },
+    { ...proof, note: "nearest choice to its own answer 7" }, { ...proof, activity: "guided" },
+    { ...proof, qid: PROBE }, { ...proof, qid: "gen:aidmul:57,1,14,1" },
+    { ...proof, qid: "gen:aiddiv:12,0,5,1" }, // 6 ÷ 0.5 = 12, a whole-number result
+  ]) {
+    const o = score(probe, fractionLesson, bad, retry);
+    assert.deepEqual([o.checked, o.returned, o.passed], [false, true, false]);
+  }
+  assert.equal(score(probe, proof, fractionLesson, retry).passed, false);
+  assert.equal(score({ ...probe, fired: [] }, fractionLesson, proof, retry).gapFound, false);
+  assert.equal(score(probe, fractionLesson, proof, { ...retry, hints: 1 }).returned, false);
+  assert.equal(score(probe, fractionLesson, proof, { ...retry, qid: Q }).questionsToReturn, null);
+  const wrongOnReturn = score(probe, fractionLesson, proof, { ...retry, right: false });
+  assert.deepEqual([wrongOnReturn.questionsToRecovery, wrongOnReturn.returned, wrongOnReturn.passed], [3, false, true],
+    "the benchmark scores the checked handoff and reports original-question success separately");
+  assert.equal(score(probe, fractionLesson, proof, { ...proof, qid: "gen:aiddiv:65,1,2,0", right: false, fired: ["halfOdd"] }, retry).passed, false);
+});
+
+test("outcome: all questions after the mistake count, including the return; eight passes and nine is late", () => {
+  const detours = Array.from({ length: QUESTION_BUDGET - 3 }, () => ({ ...proof, activity: "guided" }));
+  const atEight = score(probe, fractionLesson, ...detours, proof, retry, { ...proof, qid: "gen:aiddiv:65,1,2,0" });
+  // Guided attempts must neither earn a check nor make the subsequent exact same problem fresh.
+  assert.equal(atEight.checked, true, "a genuinely fresh check after the return is still visible");
+  assert.equal(atEight.questionsToRecovery, null, "the check must precede the successful return");
+  const other = detours.map((r) => ({ ...r, qid: "gen:aidmul:57,1,14,1" }));
+  for (const n of [8, 9]) {
+    const o = score(probe, fractionLesson, ...other, ...(n === 9 ? other.slice(0, 1) : []), proof, retry, proof);
+    assert.deepEqual([o.questionsToReturn, o.questionsToRecovery, o.passed], [n, n, n === 8]);
+  }
+});
+
+test("outcome: a real matrix recovery passes and post-return questions do not inflate its count", () => {
+  const qid = "gen:apmmul:-3,-3,1,-2,4,-1,5,0", slip = slipById("signMul");
+  const { run } = rehearse(qid, slip);
+  const o = scoreRecovery(run.rows, qid, slip);
+  assert.equal(o.passed, true);
+  assert.equal(o.questionsToRecovery, 6);
+  assert.ok(run.asked().length > o.questionsToRecovery! + 1);
+});
+
+test("outcome ratchet: the new rubric is not compared to the old, but coverage and new checks still ratchet", () => {
+  const before = { pairs: 162, foundAndFixed: 100, rate: 60, checked: 30 };
+  const after = { pairs: 161, foundAndFixed: 50, rate: 30, checked: 20 };
+  assert.deepEqual(regressions(before, after, false), ["pairs 162 → 161"]);
+  assert.deepEqual(regressions(before, after, true), ["rate 60 → 30", "foundAndFixed 100 → 50", "pairs 162 → 161", "checked 30 → 20"]);
+});
+
+type Pair = (typeof card.pairs)[number] & { checked?: boolean; passed?: boolean; questionsToRecovery?: number | null; questionsToReturn?: number | null };
+const currentCard = card as typeof card & {
+  scoring?: string; questionBudget?: number;
+  droppingTheHalf?: { label: string; learners: Pair[]; foundAndFixed: number };
+};
+const useOutcomeScore = currentCard.scoring === SCORING;
+const fixedOf = (p: Pair) => useOutcomeScore
+  ? p.gap && p.teach && p.checked && typeof p.questionsToRecovery === "number" && p.questionsToRecovery <= QUESTION_BUDGET
+  : p.gap && p.teach && p.back;
 test("scorecard: the summary counts what the pairs list", () => {
   const ps = card.pairs as Pair[];
   assert.equal(card.summary.pairs, ps.length);
@@ -86,14 +184,22 @@ test("scorecard: the summary counts what the pairs list", () => {
   assert.equal(card.byChapter.reduce((a, c) => a + c.pairs, 0), ps.length);
   assert.equal(card.failures.reduce((a, c) => a + c.count, 0), ps.length - card.summary.foundAndFixed);
   assert.ok(ps.every((p) => SLIPS.some((s) => s.id === p.slip)));
+  if (useOutcomeScore) {
+    const cohort = ps.filter(p => p.slip === "halfOdd");
+    assert.equal(currentCard.questionBudget, QUESTION_BUDGET);
+    assert.equal(currentCard.droppingTheHalf?.label, HALF_ODD_GROUP);
+    assert.deepEqual(currentCard.droppingTheHalf?.learners, cohort);
+    assert.equal(currentCard.droppingTheHalf?.foundAndFixed, cohort.filter(fixedOf).length);
+    assert.ok(ps.every(p => p.passed === !!fixedOf(p) && p.questionsToRecovery !== undefined && p.questionsToReturn !== undefined));
+  }
 });
 test("scorecard ratchet: no recorded run is worse than an earlier one unless it was accepted with a reason", () => {
-  const h = card.history as { pairs: number; foundAndFixed: number; rate: number; accepted?: string }[];
+  const h = card.history as { pairs: number; foundAndFixed: number; rate: number; scoring?: string; accepted?: string }[];
   assert.ok(h.length >= 1);
   const last = h.at(-1)!;
   assert.deepEqual([last.pairs, last.foundAndFixed, last.rate], [card.summary.pairs, card.summary.foundAndFixed, card.summary.rate], "the summary is the last recorded run");
   for (let i = 1; i < h.length; i++) {
-    const worse = h[i].rate < h[i - 1].rate || h[i].foundAndFixed < h[i - 1].foundAndFixed || h[i].pairs < h[i - 1].pairs;
+    const worse = regressions(h[i - 1], h[i], h[i].scoring === h[i - 1].scoring).length > 0;
     if (worse) assert.ok(h[i].accepted?.trim(), `run ${i + 1} is worse than run ${i} and was not accepted with a reason`);
   }
 });
@@ -103,7 +209,14 @@ test("scorecard: a few recorded rehearsals still come out as recorded (rerun the
   const pick: Pair[] = [];
   for (const p of [...ps].sort((a, b) => a.s - b.s)) if (!pick.some((x) => x.slip === p.slip) && pick.length < 3) pick.push(p);
   for (const p of pick) {
-    const { outcome: o } = rehearse(p.qid, slipById(p.slip));
+    const slip = slipById(p.slip);
+    const { run, outcome: o } = rehearse(p.qid, useOutcomeScore ? simulationSlip(p.qid, slip) : slip);
+    if (useOutcomeScore) {
+      const scored = scoreRecovery(run.rows, p.qid, slip);
+      assert.deepEqual([scored.gapFound, scored.rightTeaching, scored.checked, scored.returned, scored.questionsToRecovery, scored.questionsToReturn, scored.passed],
+        [p.gap, p.teach, p.checked, p.back, p.questionsToRecovery, p.questionsToReturn, p.passed], `${p.qid} with ${p.slip}`);
+      continue;
+    }
     assert.deepEqual({ gap: o.gapFound, teach: o.rightTeaching, back: o.returned, end: o.end, questions: o.questions }, { gap: p.gap, teach: p.teach, back: p.back, end: p.end, questions: p.questions }, `${p.qid} with ${p.slip}: the scorecard is out of date: rerun the rehearsal script`);
   }
 });
