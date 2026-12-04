@@ -2667,8 +2667,8 @@ export const B13: Def[] = [
     parse: none,
     reject: rj(CR_DOM, () => true, "Six kinds of given facts with lengths from 3 cm."),
     choices: ([c, , seed]) => fourOf(6, c, CRIT_MIS[c], Math.floor(seed / 3)).map((i) => CRIT[i]),
-    prompt: ([c, L, seed]) => `In ΔABC and ΔPQR (A matches P, B matches Q and C matches R): ${critFacts(c, L, seed % 3).map(factText).join("; ")}. Which rule shows that the two triangles are congruent?`,
-    solve: ([c, , seed]) => ({ steps: [step("rule", "note", CONG, [c === 5 ? "two sides and an angle that is not between them do not fix a triangle" : `${CRIT[c]} fits the given facts`], "")], answer: fourOf(6, c, CRIT_MIS[c], Math.floor(seed / 3)).indexOf(c) }),
+    prompt: ([c, L, seed]) => `In ΔABC and ΔPQR (A matches P, B matches Q and C matches R): ${critFacts(c, L, seed % 3).map(factText).join("; ")}. Which rule shows that the two triangles are congruent using only the stated facts, without deriving any additional facts?`,
+    solve: ([c, , seed]) => ({ steps: [step("rule", "note", CONG, [c === 5 ? "these particular side lengths and non-included angle fit two different triangles" : `${CRIT[c]} fits the given facts`], "")], answer: fourOf(6, c, CRIT_MIS[c], Math.floor(seed / 3)).indexOf(c) }),
     // independent: classify the facts themselves: count sides and angles and check whether the angle lies between the sides (or the side between the angles)
     validate: ([c, L, seed], v) => {
       if (typeof v !== "number") return false;
@@ -2696,7 +2696,7 @@ export const B13: Def[] = [
         "AAS was chosen, but the equal side lies between the two equal angles: that is ASA.",
         "ASA was chosen, but the equal side is not between the two equal angles: that is AAS.",
         "It was thought that two sides and an angle not between them are never enough. With a right angle, the hypotenuse and one side do fix the triangle (RHS).",
-        "SAS was chosen, but the equal angle is not between the two equal sides. Two sides and a non-included angle (SSA) can fit two different triangles, so they are not enough.",
+        "SAS was chosen, but the equal angle is not between the two equal sides. These particular side lengths and this non-included angle fit two different triangles.",
       ];
       return [B(`rule-${c}`, "conceptual", CONG, says[c], opts.indexOf(CRIT_MIS[c]))];
     },

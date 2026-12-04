@@ -157,7 +157,7 @@ def _tri_solutions_ssa(adj, opp, theta_deg):
     th = math.radians(theta_deg)
     c = math.cos(th)
     if theta_deg == 90:
-        return 1 if opp > adj else 0 if opp <= adj else 0
+        return int(opp > adj)
     # x^2 - 2 adj c x + (adj^2 - opp^2) = 0
     b = -2 * adj * c; cc = adj * adj - opp * opp
     disc = b * b - 4 * cc
@@ -169,82 +169,74 @@ def _tri_solutions_ssa(adj, opp, theta_deg):
     return sum(1 for r in (r1, r2) if r > 1e-9)
 
 
-SIDE_OPP = {'BC': 'A', 'CA': 'B', 'AC': 'B', 'AB': 'C'}
+_PREFIX = 'In ΔABC and ΔPQR (A matches P, B matches Q and C matches R): '
+_QUESTION = 'Which rule shows that the two triangles are congruent'
+_RESTRICTION = ' using only the stated facts, without deriving any additional facts?'
+_NONE = 'None of these: the facts are not enough'
 
 
-def _parse_facts(p):
-    """('AB',3), ('ang','B',75) ... from  'AB = PQ = 3 cm; ∠B = ∠Q = 75°; BC = QR = 4 cm'"""
-    body = p.split('R): ', 1)[1].rsplit('. Which rule', 1)[0] if 'R): ' in p else None
-    if body is None:
-        body = p.split('): ', 1)[1].rsplit('. Which rule', 1)[0]
-    facts = []
-    for part in body.split('; '):
-        ma = re.fullmatch(r'∠([ABC]) = ∠([PQR]) = (\d+)°', part.strip())
-        ms = re.fullmatch(r'([ABC][ABC]) = ([PQR][PQR]) = (\d+) cm', part.strip())
-        if ma:
-            facts.append(('ang', ma.group(1), int(ma.group(3))))
-        elif ms:
-            facts.append(('side', ''.join(sorted(ms.group(1))), int(ms.group(3))))
-        else:
-            raise ValueError(f'unparsed fact {part!r}')
-    return facts
-
-
-@judge('amcrit', 'facts -> rule by direct pattern match of the listed facts (SSS three sides; SAS two sides + included angle; ASA two angles + included side; AAS two angles + non-included side; RHS right angle + hypotenuse + one leg); "None of these" correct iff the facts leave more than one non-congruent triangle (explicit SSA root count by the law of cosines / angles-only); rules are applied to the listed facts only (a third angle derived by angle sum is not used)',
-       assumptions='ASA and AAS are interchangeable once the third angle is derived (angle sum); the rule is the one whose premise is literally listed. SSA with the opposite side not shorter than the adjacent side determines a unique triangle but is not a congruence rule in the syllabus: such an item would have no correct option and is flagged.')
+@judge('amcrit', 'Classify the stated corresponding sides and angles by incidence; check triangle existence and count positive SSA solutions.')
 def amcrit(q, opts):
-    p = nm(q['prompt'])
-    if not p.startswith('In ΔABC and ΔPQR (A matches P, B matches Q and C matches R): '):
-        return Unsupported('unparsed prompt')
-    facts = _parse_facts(p)
-    S = [f for f in facts if f[0] == 'side']; Ag = [f for f in facts if f[0] == 'ang']
-    sides = {f[1]: f[2] for f in S}; ang = {f[1]: f[2] for f in Ag}
-    verts = 'ABC'
-    # opposite side of each vertex
-    opp = {'A': 'BC', 'B': 'AC', 'C': 'AB'}
-    rule = set()
-    determined = None
-    if len(S) == 3:
-        rule.add('SSS'); a, b, c = sorted(sides.values()); determined = a + b > c
-    elif len(S) == 2 and len(Ag) == 1:
-        (v, th), = ang.items()
-        adj = [s for s in sides if v in s]
-        if len(adj) == 2:
-            rule.add('SAS'); determined = 0 < th < 180
+    facts, sep, ending = nm(q['prompt']).partition('. ' + _QUESTION)
+    if not facts.startswith(_PREFIX) or not sep or ending not in ('?', _RESTRICTION):
+        return Unsupported('unrecognized correspondence or question')
+    options = [nm(o) for o in opts]
+    if len(options) != 4 or len(set(options)) != 4:
+        return Defect('expected four distinct options')
+    if set(options) - {'SSS', 'SAS', 'ASA', 'AAS', 'RHS', _NONE}:
+        return Unsupported('unrecognized option')
+
+    mapping = str.maketrans('ABC', 'PQR')
+    sides, angles = {}, {}
+    for fact in facts[len(_PREFIX):].split('; '):
+        angle = re.fullmatch(r'∠([ABC]) = ∠([PQR]) = (-?\d+)°', fact)
+        side = re.fullmatch(r'([ABC]{2}) = ([PQR]{2}) = (-?\d+) cm', fact)
+        if not (angle or side):
+            return Unsupported(f'unrecognized fact {fact!r}')
+        left, right, raw = (angle or side).groups()
+        value = int(raw)
+        if sorted(left.translate(mapping)) != sorted(right) or len(set(left)) != len(left):
+            return Defect('vertices do not correspond')
+        if value <= 0 or (angle and value >= 180):
+            return Defect('invalid measurement')
+        key = ''.join(sorted(left))
+        measurements = angles if angle else sides
+        if key in measurements:
+            return Defect('repeated measurement')
+        measurements[key] = value
+
+    if len(sides) + len(angles) != 3:
+        return Unsupported('expected three facts')
+    if len(sides) == 3:
+        a, b, c = sorted(sides.values())
+        if a + b <= c:
+            return Defect('triangle inequality failed')
+        rule = 'SSS'
+    elif len(sides) == 2:
+        (vertex, theta), = angles.items()
+        if all(vertex in side for side in sides):
+            rule = 'SAS'
         else:
-            # one side adjacent to v is given? the given sides: one adjacent to v, one opposite v
-            ad = [s for s in sides if v in s]; op = [s for s in sides if v not in s]
-            if len(ad) != 1 or len(op) != 1:
-                return Unsupported('unexpected side/angle configuration')
-            n = _tri_solutions_ssa(sides[ad[0]], sides[op[0]], th)
-            determined = n == 1
-            if th == 90 and sides[op[0]] > sides[ad[0]]:
-                rule.add('RHS')
-            if n == 2:
-                determined = False
-            if n == 0:
-                return Defect('no triangle exists with these facts')
-    elif len(S) == 1 and len(Ag) == 2:
-        (s, sv), = sides.items()
-        v1, v2 = list(ang)
-        if sum(ang.values()) >= 180:
+            adjacent = next(length for side, length in sides.items() if vertex in side)
+            opposite = next(length for side, length in sides.items() if vertex not in side)
+            count = _tri_solutions_ssa(adjacent, opposite, theta)
+            if count == 0:
+                return Defect('no triangle exists')
+            if count == 1 and theta != 90:
+                return Defect('unique SSA triangle has no applicable listed congruence rule')
+            rule = 'RHS' if count == 1 else _NONE
+    elif len(sides) == 1:
+        if sum(angles.values()) >= 180:
             return Defect('two angles add up to 180 or more')
-        determined = True
-        rule.add('ASA' if (v1 in s and v2 in s) else 'AAS')
-    elif len(S) == 0:
-        determined = False
+        if ending == '?' and {'ASA', 'AAS'} <= set(options):
+            return Ambiguous('deriving the third angle makes both ASA and AAS applicable')
+        side, = sides
+        rule = 'ASA' if set(side) == angles.keys() else 'AAS'
     else:
-        return Unsupported('unexpected fact mix')
-    res = []
-    for o in opts:
-        t = nm(o)
-        if t in ('SSS', 'SAS', 'ASA', 'AAS', 'RHS'):
-            res.append(t in rule)
-        elif t == 'None of these: the facts are not enough':
-            res.append(not determined)
-        else:
-            raise ValueError(f'unreadable option {o!r}')
-    return res
+        return Unsupported('expected a given side')
+    if ending != _RESTRICTION:
+        return Unsupported('missing restriction to the stated facts')
+    return [option == rule for option in options]
 
 
 def _parse_sim(p):

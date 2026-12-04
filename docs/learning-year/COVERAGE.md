@@ -1018,7 +1018,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | ammid: Using the midpoint theorem | `MATH.geometry.midpoint-theorem` | 257 | 0 | 38/38/181 | `ee117280` |
 | ampgx: Finding x and y so a quadrilateral is a parallelogram | `MATH.geometry.parallelogram-proofs` | 300 | 0 | 72/79/149 | `f101cadf` |
 | amreason: Choosing the reason for a step in an angle proof | `MATH.geometry.euclidean` | 300 | 0 | 129/45/126 | `9849405e` |
-| amcrit: Which congruence rule applies? | `MATH.geometry.triangle-proof` | 300 | 0 | 100/100/100 | `78e2c3f3` |
+| amcrit: Which congruence rule applies? | `MATH.geometry.triangle-proof` | 300 | 0 | 100/100/100 | `e2e094bd` |
 | amabis: The angle bisector theorem | `MATH.geometry.triangle-proof` | 300 | 0 | 98/118/84 | `61704358` |
 | amtcount: How many tangents from a point | `MATH.geometry.circle-tangents` | 145 | 0 | 112/11/22 | `13ff025e` |
 | amclass: Natural, whole, integer, rational or irrational? | `MATH.number.real-numbers` | 298 | 0 | 119/119/60 | `7196604f` |
