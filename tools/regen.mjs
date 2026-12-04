@@ -42,6 +42,7 @@ const esbuild = process.env.ESBUILD || join(fe, "node_modules/.bin/esbuild");
  *  review registries (sync) → server grader bundle. Each reads what the previous ones wrote. */
 const node = (script, ...args) => ({ cmd: process.execPath, args: ["--import", ts, script, ...args], cwd: fe });
 export const STEPS = [
+  ["question-status", node("../packages/learning/scripts/question-status.ts")],
   ["specs", node("../packages/learning/scripts/specs.ts")],
   ["library", node("../packages/learning/scripts/library.ts")],
   // read-problem@1: the shapes of the problems each family prints, for reading a typed problem
@@ -60,6 +61,7 @@ export const STEPS = [
 ];
 /** Every file the steps write (the check compares these with git, including new untracked files under them). */
 export const GENERATED = [
+  "content/learning/question-status.v1.json",
   "content/learning/family-specs.v1.json", "content/learning/generated.v1.json", "content/learning/library.v1.json", "content/learning/problem-templates.v1.json",
   "content/learning/families-parity.v1.json", "docs/learning-year/COVERAGE.md", "content/learning/competency-expansion.v1.json",
   "content/learning/syllabus", "content/learning/curricula", "packages/learning/src/board-releases.ts",

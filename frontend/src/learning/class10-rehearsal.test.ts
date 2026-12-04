@@ -241,8 +241,9 @@ test("coverage: relations and trigonometry are worked independently, with real r
   assert.ok(table.slipped.some(s => s.slip === "trigTablePlace" && s.text === "2.31" && s.changes));
   // Ignoring the correction in this problem changes the working but not the answer rounded to 2 dp.
   assert.equal(table.slipped.find(s => s.slip === "trigNoCorrection")?.changes, false);
-  const held = screen("gen:amcrit:3,12,0");
-  assert.deepEqual([held.exact, held.status, held.slipped.length], ["AAS", "grader-held", 0]);
+  const congruence = screen("gen:amcrit:3,12,0");
+  assert.deepEqual([congruence.exact, congruence.status], ["AAS", "ok"]);
+  assert.ok(congruence.slipped.some(s => s.text === "ASA" && s.changes));
 });
 
 test("coverage: editing the prompt alters the independent result and an unseen shape isn't invented", () => {
