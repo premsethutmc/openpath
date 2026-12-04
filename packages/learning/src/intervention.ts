@@ -1358,9 +1358,13 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
     if (matched && !records.attempts.some((a) => a.at > tries[0].at && a.activity !== "retention" && independentAttempt(a) && rightAnswer(a) && matched.unit.accepts(a.questionId)))
       return { ...base, phase: "teach", active: q.competency, reason: "The delayed check on this skill did not come out. Back to this skill first: a fresh question on it on your own." };
   }
-  // step-first@1: a firm cap on one recovery: QUESTION_CAP questions since the first try (answered or unreadable), and a person
-  const askedSince = records.attempts.filter((a) => a.at > tries[0].at && a.questionId !== originalQid).length + records.unresolved.filter((u) => u.at > tries[0].at).length;
-  if (stepFirstOn() && askedSince >= QUESTION_CAP) return { ...base, phase: "escalate", active: null, reason: "Many questions have been tried on this problem without finding what is in the way. That is not a failure: go through it with a teacher or parent." };
+  // step-first@1: a firm cap on one recovery: QUESTION_CAP questions in this sitting since the first try (answered or unreadable;
+  // per sitting, as deep recovery's own sitting budget is)
+  const sitting = records.attempts.filter((a) => a.at > tries[0].at && a.session === session && a.questionId !== originalQid);
+  const askedSince = sitting.length + (sitting.length ? records.unresolved.filter((u) => u.at >= sitting[0].at).length : 0);
+  // past it the search for a gap stops (no more supports, probes or diagnosis); what is left is what follows "no gap found": the
+  // problem once more, then its own skill taught (own-skill teaching below), then a person (bounded-retry@1)
+  const capped = stepFirstOn() && askedSince >= QUESTION_CAP;
   // own-skill teaching (Milestone 2 closure, decision C): when the skills this problem builds on show no gap and the problem is still wrong after a
   // return, the problem's OWN skill is taught once (its module chooses the explanation through the teaching-eligibility gate and ends with an
   // independent check), then the problem is tried once more. Taught already since the first try, or nothing eligible to teach: escalate.
@@ -1374,6 +1378,27 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
     return { ms, done: shown(id) || ms.phase === "done" };
   };
 
+  // no gap found in the skills this builds on (or the search was capped, step-first@1)
+  const noGap = (reasoning: Reasoning | null, plan: RecoveryState["plan"]): RecoveryState => {
+    // no gap found in the skills this builds on
+    if (tries.length >= 2) {
+      if (ownTaught) {
+        // after the explanation: the module's own guided practice and independent check, then the problem once more (the RETRY_LIMIT rule above
+        // escalates if that try is wrong)
+        const r = resolved(ownTarget);
+        if (r.ms.phase === "chapter" || ((r.ms.phase === "guided" || r.ms.phase === "check") && r.ms.question)) return { ...base, reasoning, plan, phase: "teach", active: ownTarget, reason: r.ms.reason };
+        return { ...base, reasoning, plan, phase: "return", active: null, reason: "Back to the original problem, after the explanation and a question on your own." };
+      }
+      const m = moduleFor(ownTarget);
+      const eligible = !!m && m.strategies.some((st) => teachable(m, st, establishedIds(ownTarget, records)));
+      if (!eligible) return { ...base, reasoning, plan, phase: "escalate", active: null, reason: "No gap was found in the skills this problem builds on, and there is no checked explanation of this skill to offer here. Go through it with a teacher or parent." };
+      const r = resolved(ownTarget);
+      if (r.ms.phase === "chapter" || r.ms.question) return { ...base, reasoning, plan, phase: "teach", active: ownTarget, reason: "No gap was found in the skills this problem builds on. Here is this skill itself: an explanation, then a question on your own." };
+      return { ...base, reasoning, plan, phase: "escalate", active: null, reason: "No gap was found in the skills this problem builds on, and this skill's own module has nothing more to teach here. Go through it with a teacher or parent." };
+    }
+    return { ...base, reasoning, plan, phase: "return", active: null, reason: plan?.kind === "unsure" ? `${plan.why} Try the problem again, or ask a teacher to look at your working.` : "Back to the original problem." };
+  };
+  if (capped) return noGap(null, null);
   // return-after-support@1: the problem went back after a support's explanations were used up (worked on between the two tries
   // before, and nothing on it since), and it is still wrong: stop for a person on that support, as before the return
   if (tries.length >= 2) {
@@ -1531,23 +1556,7 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   // prereq-after-own@1: nothing below it is open either: stop for a person, as before
   if (ownPaused) return ownPaused;
   if (diagPaused) return diagPaused.stop;
-  // no gap found in the skills this builds on
-  if (tries.length >= 2) {
-    if (ownTaught) {
-      // after the explanation: the module's own guided practice and independent check, then the problem once more (the RETRY_LIMIT rule above
-      // escalates if that try is wrong)
-      const r = resolved(ownTarget);
-      if (r.ms.phase === "chapter" || ((r.ms.phase === "guided" || r.ms.phase === "check") && r.ms.question)) return { ...base, reasoning, plan, phase: "teach", active: ownTarget, reason: r.ms.reason };
-      return { ...base, reasoning, plan, phase: "return", active: null, reason: "Back to the original problem, after the explanation and a question on your own." };
-    }
-    const m = moduleFor(ownTarget);
-    const eligible = !!m && m.strategies.some((st) => teachable(m, st, establishedIds(ownTarget, records)));
-    if (!eligible) return { ...base, reasoning, plan, phase: "escalate", active: null, reason: "No gap was found in the skills this problem builds on, and there is no checked explanation of this skill to offer here. Go through it with a teacher or parent." };
-    const r = resolved(ownTarget);
-    if (r.ms.phase === "chapter" || r.ms.question) return { ...base, reasoning, plan, phase: "teach", active: ownTarget, reason: "No gap was found in the skills this problem builds on. Here is this skill itself: an explanation, then a question on your own." };
-    return { ...base, reasoning, plan, phase: "escalate", active: null, reason: "No gap was found in the skills this problem builds on, and this skill's own module has nothing more to teach here. Go through it with a teacher or parent." };
-  }
-  return { ...base, reasoning, plan, phase: "return", active: null, reason: plan?.kind === "unsure" ? `${plan.why} Try the problem again, or ask a teacher to look at your working.` : "Back to the original problem." };
+  return noGap(reasoning, plan);
 }
 
 export const daysUntil = (iso: string | null, now: number) => (iso ? Math.ceil((Date.parse(iso) - now) / DAY) : null);

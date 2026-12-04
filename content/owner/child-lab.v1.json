@@ -6,7 +6,7 @@
   "pass": 32,
   "mutationCaught": 30,
   "mutationRuns": 30,
-  "checksCovered": 53,
+  "checksCovered": 55,
   "checks": 151
  },
  "scenarios": [
@@ -1882,7 +1882,7 @@
     "caught": true,
     "flipped": [
      "recovery ends solved",
-     "after the lesson, a never-asked long-division question is answered right alone, and the slip would have got it wrong"
+     "harness: the run ended by the engine's own stop, not by running out of steps"
     ]
    },
    {
@@ -1898,7 +1898,10 @@
     "scenario": "S10",
     "caught": true,
     "flipped": [
-     "no question asked twice"
+     "without the break the run ends clearly",
+     "after the break the run ends clearly",
+     "no question asked twice",
+     "harness: the run ended by the engine's own stop, not by running out of steps"
     ]
    },
    {
@@ -2036,7 +2039,8 @@
     "caught": true,
     "flipped": [
      "recovery ends solved",
-     "after the lesson, a never-asked fraction sum is answered right alone, and the slip would have got it wrong"
+     "after the lesson, a never-asked fraction sum is answered right alone, and the slip would have got it wrong",
+     "harness: the run ended by the engine's own stop, not by running out of steps"
     ]
    },
    {
@@ -2126,7 +2130,7 @@
  },
  "coverage": {
   "note": "Of the scenarios' own checks, how many some declared mutant makes fail. A check no mutant reaches is not shown to protect anything yet.",
-  "covered": 53,
+  "covered": 55,
   "checks": 151,
   "harnessCovered": 2,
   "harnessChecks": 5,
@@ -2172,8 +2176,6 @@
    "S09|integer addition is assessed and subtracting a negative shows there",
    "S09|solved only after both skills are taught",
    "S10|the break comes in the middle of the recovery",
-   "S10|without the break the run ends clearly",
-   "S10|after the break the run ends clearly",
    "S10|same outcome as without the break",
    "S11|the first answer is wrong because of the slip",
    "S11|within 60 steps",

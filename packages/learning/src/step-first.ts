@@ -27,7 +27,8 @@
  *                       then CHECKS fresh questions on the key alone; both right: back to the problem. A check wrong: another
  *                       explanation (up to LESSONS), then a person.
  * Only for the problem's first wrong answer (after the return, recovery goes on as before). A single-gap learner is back at the
- * problem within PROBE_LIMIT + CHECKS + 1 questions after the first try. The whole recovery is also capped (QUESTION_CAP).
+ * problem within PROBE_LIMIT + CHECKS + 1 questions after the first try. The search of a whole recovery is also capped per sitting (QUESTION_CAP): past it, the problem once more, then its own skill,
+ * then a person.
  */
 import { assigned } from "./curriculum";
 import { latestReleases } from "./curricula";
@@ -42,8 +43,9 @@ export const PROBE_LIMIT = 4;
 export const CHECKS = 2;
 /** explanations of the gap before a person */
 export const LESSONS = 2;
-/** questions in one recovery (after the first try, before the problem is solved) before it stops for a person */
-export const QUESTION_CAP = 40;
+/** questions in one sitting of a recovery (after the first try, before the problem is solved) before the search for a gap stops:
+ *  then the problem once more, its own skill, a person. Above deep recovery's own sitting budget (40), so that one decides first. */
+export const QUESTION_CAP = 45;
 
 /** the order gaps are probed in: results that are not whole numbers, regrouping, the sign rules, then the long methods */
 const RANK = [DEC_PROD, FR_MUL, FR_ADD, DEC_OPS, MDAS, IM, IA, LDIV, MMUL];
