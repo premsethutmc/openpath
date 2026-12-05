@@ -373,18 +373,38 @@ def tape_val(s):
     return tot + (int(s) if s else 0)
 
 
-@ref('abmeas', 'end mark minus start mark on the tape (quarters read from ¼ ½ ¾ in the statement); figure marks compared', 'exhaustive')
+@ref('abmeas', 'read the scale and marked endpoints in the stated units, then convert the length exactly', 'exhaustive')
 def abmeas(q):
-    p = q['prompt']
-    if 'marked in millimetres' in p:
-        # ruler near its tip: labelled numbers are centimetres, ticks every 0.1 cm = 1 mm; the pencil starts at 0
-        tip = Fraction(str(q['figure']['marks'][0]))
+    p, f = q['prompt'], q['figure']
+    mc = q.get('mc')
+    if mc:
+        if len(set(mc['options'])) != len(mc['options']):
+            return Unsupported('duplicate measurement option')
+        if mc['prompt'] != p + ' Choose one.':
+            return Unsupported('choice prompt differs from the measured question')
+    if f.get('type') != 'numberline':
+        return Unsupported('missing ruler or tape')
+    if 'ruler' in p:
+        if ('The ruler numbers are in centimetres. Each small space is one millimetre.' not in p
+                or 'How long is the pencil, in millimetres?' not in p):
+            return Ambiguous('ruler labels, spacing and requested units must agree')
+        if not re.search(r'its end at (?:the )?0\b', p) or 'dot shows the tip' not in p:
+            return Unsupported('pencil endpoints are unspecified')
+        lo, hi, step = (Fraction(str(f[k])) for k in ('from', 'to', 'step'))
+        if len(f['marks']) != 1 or lo < 0 or hi <= lo:
+            return Unsupported('invalid ruler or pencil mark')
+        if step != Fraction(1, 10):
+            return Ambiguous('tick spacing disagrees with centimetre labels and millimetre intervals')
+        tip = Fraction(str(f['marks'][0]))
+        if not lo <= tip <= hi or (tip - lo) % step:
+            return Unsupported('tip is outside the scale or between marks')
         return Expect(str(tip * 10))
-    m = re.search(r'(?:starts at|It starts at the dot at) ?(?:the )?([\d¼½¾]+) m(?: mark)? and ends at (?:the )?(?:dot at )?([\d¼½¾]+) m', p)
-    a, b = tape_val(m.group(1)), tape_val(m.group(2))
-    fm = [Fraction(str(x)) for x in q['figure']['marks']]
-    if fm != [a, b]:
-        return Verdict(False, f'figure marks {fm} differ from statement {a}, {b}')
+    m = re.search(r'(?:starts at (?:the dot at |the )?|from (?:the )?)([\d¼½¾]+) m(?: mark)? (?:and ends at (?:the )?(?:dot at )?|to (?:the )?)([\d¼½¾]+) m', p)
+    if not m or 'in metres?' not in p:
+        return Unsupported('missing metre endpoints or answer unit')
+    a, b = map(tape_val, m.groups())
+    if not 0 <= f['from'] <= a < b <= f['to'] or [Fraction(str(x)) for x in f['marks']] != [a, b]:
+        return Verdict(False, 'invalid tape endpoints')
     return Expect(dec(b - a))
 
 

@@ -521,7 +521,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | abcost: The total cost of two things | `MATH.measurement.money-totals` | 300 | 0 | 48/252/0 | `5eb4fb72` |
 | abenough: Is the money enough for two things? | `MATH.measurement.money-change` | 300 | 0 | 133/135/32 | `9be6aeff` |
 | abrep: Writing equal groups as repeated addition and as multiplication | `MATH.number.equal-groups` | 108 | 0 | 27/27/54 | `825ea066` |
-| abmeas: Reading a metre tape (whole, half and quarter metres) and a ruler in millimetres | `MATH.measurement.standard-length` | 267 | 0 | 45/114/108 | `823fdfaf` |
+| abmeas: Reading a metre tape (whole, half and quarter metres) and a ruler in millimetres | `MATH.measurement.standard-length` | 267 | 0 | 45/114/108 | `e6fb7afb` |
 | abunit: Choosing a unit and a tool, and estimating lengths and distances | `MATH.measurement.standard-length` | 82 | 0 | 16/40/26 | `ccb2a795` |
 | abwunit: Choosing mg, g or kg, judging recorded weights, and estimating weights | `MATH.measurement.standard-mass` | 92 | 0 | 24/20/48 | `98d68aee` |
 | abkgg: Grams written as kilograms and grams | `MATH.measurement.standard-mass` | 300 | 0 | 9/268/23 | `c80b6f5b` |

@@ -69,7 +69,8 @@ for fam in a.family.split(','):
             w = r.get('word')
             if not w:
                 continue
-            derived = WORDREFS[fam]['fn'](w['prompt'])
+            ref = WORDREFS[fam]
+            derived = ref['fn'](w['prompt'], r.get('figure')) if ref['figure'] else ref['fn'](w['prompt'])
             good = r['id'] in ok_ids and derived is not None and w.get('type') == r['type'] and same_answer(w['type'], derived, w['answer'])
             (word_ok if good else word_bad).append(r['id'])
         res['wordMethod'] = WORDREFS[fam]['method']

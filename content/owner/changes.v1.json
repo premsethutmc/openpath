@@ -5,6 +5,22 @@
   {
    "date": "2026-12-05",
    "status": "waiting for approval",
+   "title": "324 ruler questions now explain the units",
+   "what": "Every number on the ruler is in centimetres. Each small space is one millimetre. Children give the pencil length in millimetres.",
+   "links": [
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    },
+    {
+     "label": "Try reading the ruler",
+     "href": "/year/#try-skill=MATH.measurement.standard-length"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "status": "waiting for approval",
    "title": "192 solid-shape questions now describe the objects children count",
    "what": "The oil tin has round ends, and the pencil box is long and rectangular. Children can tell which objects to count from the words in the question.",
    "links": [
