@@ -848,7 +848,6 @@ const F: Def[] = [
     // dropping the remainder (13 ÷ 6 = 2; 3 ÷ 17 = 0) is the slip. Not a module's pool (no domain): asked only for that gap, with the problem's own numbers
     // or numbers next to them.
     id: "wdivf",
-    contract: { kind: "value", statement: ([a, b]) => `${a}/${b}` },
     arity: 2,
     title: "A division written as a fraction",
     competency: "MATH.number.fraction-multiply",
