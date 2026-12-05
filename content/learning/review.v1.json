@@ -12641,7 +12641,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "8bf112db",
+   "contentHash": "1e1da014",
    "state": "draft",
    "history": [
     {
@@ -12666,6 +12666,14 @@
      "role": "engineer",
      "at": "2026-11-09T01:54:16.790Z",
      "contentHash": "8bf112db",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-05T02:52:50.201Z",
+     "contentHash": "1e1da014",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -48212,7 +48220,7 @@
    "competency": "MATH.geometry.quadrilaterals",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "166795e6",
+   "contentHash": "b78cc3eb",
    "state": "draft",
    "history": [
     {
@@ -48293,6 +48301,14 @@
      "role": "engineer",
      "at": "2026-11-26T17:05:26.047Z",
      "contentHash": "166795e6",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-05T02:52:50.201Z",
+     "contentHash": "b78cc3eb",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]

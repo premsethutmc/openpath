@@ -41269,7 +41269,7 @@
       "Check for a straight angle (180°) or three corners in a line: then it is not a quadrilateral. Otherwise look for an angle bigger than 180° (a corner pointing inwards): non-convex. If none, convex."
      ],
      "math": [
-      "A closed path goes through four points A, B, C and D in order and back to A. The angles inside the path at the four points are ∠A = 60°, ∠B = 105°, ∠C = 90°, ∠D = 105°. What shape does the path make?",
+      "A closed path goes through four points A, B, C and D in order and back to A. The angles inside the path at the four points are ∠A = 60°, ∠B = 105°, ∠C = 90°, ∠D = 105°. For this question, four points with three in a straight line do not count as a quadrilateral. What shape does the path make?",
       "No angle is 180°, so no three corners lie in a line",
       "Every angle is less than 180°, so no corner points inwards",
       "So the answer is: a convex quadrilateral"
