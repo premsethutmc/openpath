@@ -200,7 +200,7 @@ test("B: diagnosis generalises across families and unseen parameter combinations
 test("C: every family's answer passes an independent check, and decomposition gives grade-appropriate steps", () => {
   let n = 0;
   for (const [fam] of FAMILIES) {
-    const seed = { mul: [7, 8], rect: [7, 6], eqfrac: [2, 5, 15], fadd: [3, 2, 8, 1], cint: [2, 9, 6], quad: [-5, 6], linev: [2, 3, 4], meet: [1, 2], above: [1, 2, 0], alp: [1, 2], ...NEW_SEEDS }[fam] ?? familyPool(fam).items[Math.floor(familyPool(fam).items.length / 2)]!.params;
+    const seed = { wdivf: [13, 6], mul: [7, 8], rect: [7, 6], eqfrac: [2, 5, 15], fadd: [3, 2, 8, 1], cint: [2, 9, 6], quad: [-5, 6], linev: [2, 3, 4], meet: [1, 2], above: [1, 2, 0], alp: [1, 2], ...NEW_SEEDS }[fam] ?? familyPool(fam).items[Math.floor(familyPool(fam).items.length / 2)]!.params;
     const p = problemOf(`gen:${fam}:${seed.join(",")}`)!;
     for (const v of [p, ...variantsOf(p)]) {
       // the multiple-choice form: the right letter is the family's answer, and every option is a distinct value
