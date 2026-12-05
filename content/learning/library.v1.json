@@ -16944,7 +16944,7 @@
       "Solid shapes are known by their faces. A sphere has no flat face. A cylinder has two circle faces. A cone has one circle face and a point. A cube has six equal square faces."
      ],
      "math": [
-      "The picture shows a cone. Here are some things: a globe, a brick, a duster, an orange, an ice-cream cone, a matchbox. How many of these things are shaped like a cone?",
+      "The picture shows a cone. Here are some things: a globe, a long rectangular brick, a long rectangular duster, an orange round all over, an ice-cream cone, a matchbox. How many of these things are shaped like a cone?",
       "Shaped like this: an ice-cream cone.",
       "That is 1."
      ],
@@ -16993,8 +16993,8 @@
    ],
    "diagnostics": [
     "gen:aasolid:0,24",
-    "gen:aasolid:1,34",
-    "gen:aasolid:0,0"
+    "gen:aasolid:1,50",
+    "gen:aasolid:1,34"
    ],
    "strategies": [
     {
@@ -17009,7 +17009,7 @@
         "For each thing, picture it in your hand: does it have flat faces? What shape are they? Then match it to the solid."
        ],
        "math": [
-        "The picture shows a cube. Here are some things: a mehndi cone, a pipe, a matchbox, an ice cube, an ice-cream cone, a globe. How many of these things are shaped like a cube?",
+        "The picture shows a cube. Here are some things: a mehndi cone, a straight round pipe, a matchbox, an ice cube, an ice-cream cone, a globe. How many of these things are shaped like a cube?",
         "Shaped like this: an ice cube.",
         "That is 1."
        ],
@@ -17037,7 +17037,7 @@
         "A sphere prints only a dot, because it has no flat face."
        ],
        "math": [
-        "The picture shows a cube. Here are some things: a drum, a mehndi cone, a dice, a birthday cap, a globe, a candle. How many of these things are shaped like a cube?",
+        "The picture shows a cube. Here are some things: a straight-sided drum with two circle ends, a mehndi cone, a dice, a pointed birthday cap with a round base, a globe, a straight round candle with flat ends. How many of these things are shaped like a cube?",
         "Shaped like this: a dice.",
         "That is 1."
        ],
@@ -17065,15 +17065,15 @@
         "A cube only slides. A cone rolls round in a circle."
        ],
        "math": [
-        "The picture shows a cone. Here are some things: a pipe, a paneer cube, a marble, an ice cube, a mehndi cone, a ball. How many of these things are shaped like a cone?",
-        "Shaped like this: a mehndi cone.",
-        "That is 1."
+        "The picture shows a cuboid. Here are some things: a round tin of oil with two flat circle ends, a matchbox, an orange round all over, a long rectangular duster, a marble, a mehndi cone. How many of these things are shaped like a cuboid (a box shape whose faces are not all the same square, so not a cube)?",
+        "Shaped like this: a matchbox, a long rectangular duster.",
+        "That is 2."
        ],
        "role": "strategy",
-       "instance": "gen:aasolid:3,63"
+       "instance": "gen:aasolid:4,0"
       }
      ],
-     "guided": "gen:aasolid:3,13",
+     "guided": "gen:aasolid:3,63",
      "check": "gen:aasolid:3,70"
     },
     {
@@ -17087,7 +17087,7 @@
        "instance": "gen:aasolid:2,67",
        "title": "A common wrong answer",
        "text": [
-        "A question: “The picture shows a cube. Here are some things: an ice cube, a candle, a marble, a brick, a duster, a dice. How many of these things are shaped like a cube?” A common wrong answer is 4.",
+        "A question: “The picture shows a cube. Here are some things: an ice cube, a straight round candle with flat ends, a marble, a long rectangular brick, a long rectangular duster, a dice. How many of these things are shaped like a cube?” A common wrong answer is 4.",
         "Box shapes were all counted as cubes. A cube has six faces that are all the same square, like a dice. A brick is longer than it is wide."
        ],
        "math": [
@@ -17095,7 +17095,7 @@
        ]
       }
      ],
-     "guided": "gen:aasolid:3,10",
+     "guided": "gen:aasolid:3,13",
      "check": "gen:aasolid:3,71:mc"
     },
     {
@@ -17113,18 +17113,18 @@
        ]
       }
      ],
-     "guided": "gen:aasolid:3,75",
+     "guided": "gen:aasolid:4,1",
      "check": "gen:aasolid:4,2"
     }
    ],
    "practice": [
+    "gen:aasolid:3,10",
+    "gen:aasolid:3,75:mc",
     "gen:aasolid:3,59",
-    "gen:aasolid:3,11:mc",
-    "gen:aasolid:3,76",
     "gen:aaflat:0,9,0"
    ],
    "transfer": [
-    "gen:aasolid:3,16:w",
+    "gen:aasolid:3,11:w",
     "gen:aaflat:2,7,20:w"
    ],
    "retention": [
