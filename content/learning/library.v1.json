@@ -11776,6 +11776,7 @@
      "check": "gen:apcartn:1,3,2,1:mc"
     },
     {
+     "requiresEducatorApproval": true,
      "id": "read_ordered_pairs",
      "title": "Read each position in an ordered pair",
      "kind": "conceptual",

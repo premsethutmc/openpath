@@ -42746,7 +42746,7 @@
    "competency": "MATH.algebra.quadratics",
    "origin": "authored",
    "author": "OpenPath (written with AI assistance; not educator-reviewed)",
-   "contentHash": "360b75ef",
+   "contentHash": "bf21cbab",
    "state": "draft",
    "history": [
     {
@@ -42811,6 +42811,14 @@
      "role": "engineer",
      "at": "2026-12-05T15:08:47.133Z",
      "contentHash": "360b75ef",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-05T16:51:50.529Z",
+     "contentHash": "bf21cbab",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -62182,7 +62190,7 @@
    "competency": "MATH.sets-relations.cartesian-product",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "7cc3c535",
+   "contentHash": "5c1ae975",
    "state": "draft",
    "history": [
     {
@@ -62239,6 +62247,14 @@
      "role": "engineer",
      "at": "2026-12-05T15:08:47.133Z",
      "contentHash": "7cc3c535",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-05T16:51:50.529Z",
+     "contentHash": "5c1ae975",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
