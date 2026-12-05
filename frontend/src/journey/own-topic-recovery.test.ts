@@ -20,3 +20,22 @@ test("a repeated conjugate error leads to the identities lesson and two fresh un
   assert.equal(run.rows[back].qid, original);
   assert.equal(run.rows[back].right, true);
 });
+
+test("a next-multiple error can resemble counting n steps, but a correct topic check returns the child to arithmetic support", () => {
+  const original = "gen:apn:9,8,6";
+  const { run } = rehearse(original, slipById("nextMultiple"));
+  const attempts = run.events.filter(e => e.record === "attempt");
+  assert.equal(attempts[0].response, "54");
+  assert.equal(attempts[1].context, `topic-check:${original}`);
+  assert.equal(run.rows[1].right, true);
+  const back = run.rows.findIndex(row => row.phase === "return");
+  assert.ok(back > 0);
+  const before = run.rows.slice(0, back);
+  assert.deepEqual(before.filter(row => row.prompt.startsWith("LESSON")).map(row => row.active),
+    ["MATH.number.multiplication-tables"]);
+  const lesson = before.findIndex(row => row.prompt.startsWith("LESSON"));
+  assert.equal(before[lesson - 1].right, false);
+  assert.deepEqual(before.slice(lesson + 1).map(row => row.right), [true, true]);
+  assert.equal(run.rows[back].qid, original);
+  assert.equal(run.rows[back].right, true);
+});
