@@ -197,7 +197,19 @@ const SOLID_PROPS: Record<string, { flat: number; curved: boolean; squares: bool
   cone: { flat: 1, curved: true, squares: false },
 };
 const TARGETS = [0, 1, 2, 4, 3];
-const objectsOf = (seed: number) => [...OBJECTS].sort((x, y) => hs(`${seed}:${x[0]}`) - hs(`${seed}:${y[0]}`)).slice(0, 6);
+// The original object names seed the selection. Describe the selected objects only after sorting.
+const solidDescriptions: Record<string, string> = {
+  "a ball": "a ball round all over", "a laddu": "a laddu round all over",
+  "an orange": "an orange round all over", "a candle": "a straight round candle with flat ends",
+  "a tin of oil": "a round tin of oil with two flat circle ends", "a pipe": "a straight round pipe",
+  "a battery": "a tube-shaped battery", "a drum": "a straight-sided drum with two circle ends",
+  "a duster": "a long rectangular duster", "a pencil box": "a long rectangular pencil box",
+  "a book": "a flat rectangular book", "a brick": "a long rectangular brick",
+  "a birthday cap": "a pointed birthday cap with a round base",
+};
+const objectsOf = (seed: number): [string, number][] => [...OBJECTS]
+  .sort((x, y) => hs(`${seed}:${x[0]}`) - hs(`${seed}:${y[0]}`)).slice(0, 6)
+  .map(([name, shape]) => [solidDescriptions[name] ?? name, shape]);
 const FLAT: [string, number][] = [["▲", 0], ["▼", 0], ["◀", 0], ["▶", 0], ["■", 1], ["□", 1], ["●", 2], ["○", 2], ["▬", 3], ["▮", 3]];
 /** Sides and whether all sides are equal, for each drawn shape (used by the check). */
 const FLAT_PROPS: Record<string, { sides: number; equal: boolean }> = { "▲": { sides: 3, equal: false }, "▼": { sides: 3, equal: false }, "◀": { sides: 3, equal: false }, "▶": { sides: 3, equal: false }, "■": { sides: 4, equal: true }, "□": { sides: 4, equal: true }, "●": { sides: 0, equal: false }, "○": { sides: 0, equal: false }, "▬": { sides: 4, equal: false }, "▮": { sides: 4, equal: false } };
