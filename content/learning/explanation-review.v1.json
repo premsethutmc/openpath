@@ -5192,6 +5192,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:0b6a39b4e5733ee4ff0037445f9e04af1875938474ff217d1153242d667d323b",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.982Z",
+      "note": "content changed: the decision on sha256:59d4149d12e0 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:59d4149d12e09b864af1e286e3657b164d1a923d50a0b9894419ba156ecbdd2d"
     }
    ]
   },
@@ -5234,6 +5250,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:24f0b1f2b94727cdb4bfbeb6f7fac19b84c3dfc99313f2cc471fdf12eb621bf7"
+    },
+    {
+     "contentHash": "sha256:4f91aaf23524c65b421ee0901c9a3e0c05f8e43f614e317a29abe37716535949",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.983Z",
+      "note": "content changed: the decision on sha256:e207f31b4dc3 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:e207f31b4dc31a3c19edb776d0cfe47248fab41613642b9eca4b3dbb6fff5834"
     }
    ]
   },
@@ -12823,6 +12855,32 @@
    ]
   },
   {
+   "id": "MATH.algebra.quadratics#both_factors",
+   "subject": "mathematics",
+   "competency": "MATH.algebra.quadratics",
+   "strategy": "both_factors",
+   "intervention": "conceptual",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:2237f2422431965f776d0b71376415375a82192571af0cc6fbd7fa4739acb6a5",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.473Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    }
+   ]
+  },
+  {
    "id": "MATH.algebra.quadratics#chapter",
    "subject": "mathematics",
    "competency": "MATH.algebra.quadratics",
@@ -12838,6 +12896,32 @@
       "source": "registry",
       "by": "explanation-review sync",
       "at": "2026-10-31T05:23:17.141Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MATH.algebra.quadratics#requested_quantity",
+   "subject": "mathematics",
+   "competency": "MATH.algebra.quadratics",
+   "strategy": "requested_quantity",
+   "intervention": "conceptual",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:c107b5551a23e3b7385e2afc344de1d80aa9426315d20a37bf2b047c70717aed",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.475Z",
       "note": "registered: not yet screened or reviewed"
      },
      "reviewerRole": "none",
@@ -53804,6 +53888,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:eb127c3fec471a3976d4f9b434839d72b6989409bb9a1fd3bfad156b0a9a0464"
+    },
+    {
+     "contentHash": "sha256:36c88d6e27e1e90f391929b9085444d6527fb527f83b7a80965209ea37bf9650",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.630Z",
+      "note": "content changed: the decision on sha256:29b1ee0fc44b (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:29b1ee0fc44b401106d287e98a89b0639f50d43db296ab008b35f450c252d028"
     }
    ]
   },
@@ -66619,6 +66719,32 @@
    ]
   },
   {
+   "id": "MATH.sets-relations.cartesian-product#read_ordered_pairs",
+   "subject": "mathematics",
+   "competency": "MATH.sets-relations.cartesian-product",
+   "strategy": "read_ordered_pairs",
+   "intervention": "conceptual",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:43388ddaaf38acd2977f505232a347548abf0d3d70380f986af2d6be972e285d",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.616Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    }
+   ]
+  },
+  {
    "id": "MATH.sets-relations.cartesian-product#spot_the_mistake",
    "subject": "mathematics",
    "competency": "MATH.sets-relations.cartesian-product",
@@ -72772,6 +72898,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:81ac81283aa7f62ed8ca7092c683e23697183913c8d4a37958537c235818c681",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.519Z",
+      "note": "content changed: the decision on sha256:95672ceb13df (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:95672ceb13dfbc5a1fe6e7ae7a39f4ac5efef57940a4e90e420a004130b0ebbe"
     }
    ]
   },
@@ -72840,6 +72982,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:99e670b62050e67530657cdb8e2a4878975b867aa06ce150762db52d3445ce58"
+    },
+    {
+     "contentHash": "sha256:aab5765df51abe90cf1b3e9db4c08eaad4c3d575925e5645e61e2e093b5242fc",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.518Z",
+      "note": "content changed: the decision on sha256:d464d3271542 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:d464d327154289756e84335023fff0c9dc87d30cf5900dba8d4256b8bd540ba2"
     }
    ]
   },

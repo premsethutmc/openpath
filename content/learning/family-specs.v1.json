@@ -1799,13 +1799,14 @@
    ],
    "explanations": [
     "additive (conceptual): The change in the number of pencils (4) was added to the price; every pencil costs the same, so find the price of one pencil and multiply it by 12.",
-    "no-unit (procedural): The total for 8 was multiplied by 12; first find the price of one pencil."
+    "no-unit (procedural): The total for 8 was multiplied by 12; first find the price of one pencil.",
+    "inverse-price (conceptual): At a fixed price per pencil, buying more pencils increases the total in the same proportion."
    ],
    "teach": {
     "idea": "In a direct proportion, twice as many costs twice as much: the price of one stays the same.",
     "method": "Find the cost of one (divide), then multiply by how many you want."
    },
-   "fingerprint": "e2a7f27e",
+   "fingerprint": "ba830f75",
    "validation": {
     "family": "prop",
     "deterministic": {
@@ -52514,6 +52515,7 @@
    ],
    "explanations": [
     "sum-not-product (conceptual): cosec²θ − cot²θ = 1 was used as if (cosec θ + cot θ) + (cosec θ − cot θ) = 1; it factorises as a product: (cosec θ + cot θ)(cosec θ − cot θ) = 1.",
+    "same-conjugate (conceptual): The sum and the difference multiply to one. If the sum is 9/8, use its reciprocal for the difference.",
     "not-halved (procedural): The two equations were subtracted but the result was not halved: that gives 2cot θ.",
     "add-subtract-swapped (procedural): The equations were added; subtracting cancels cosec θ and leaves 2cot θ.",
     "upside-down (recall): The ratio was turned upside down: cos θ = cot θ ÷ cosec θ."
@@ -52533,7 +52535,7 @@
      }
     ]
    },
-   "fingerprint": "1cc96220",
+   "fingerprint": "8d6860b0",
    "validation": {
     "family": "ansecpt",
     "deterministic": {
@@ -59923,7 +59925,8 @@
     "reciprocal (conceptual): f⁻¹ was taken as 1/f(x); the inverse UNDOES f (f(f⁻¹(x)) = x), it is not the reciprocal.",
     "undo-wrong-order (procedural): The steps were undone in the wrong order: f multiplies by 5 first and then adds 5, so f⁻¹ first takes away 5 and then divides by 5.",
     "sign-of-b (procedural): 5 was moved across without changing its sign.",
-    "sign-slip (procedural): A sign was lost when the x terms were collected on one side; check by putting your answer into f."
+    "sign-slip (procedural): A sign was lost when the x terms were collected on one side; check by putting your answer into f.",
+    "cross-product-sign (conceptual): From y(cx + d) = ax + b, collect the x terms to get x(cy − a) = b − dy."
    ],
    "teach": {
     "idea": "f⁻¹ undoes f: y = f(x) exactly when x = f⁻¹(y). It exists because f is one-one and onto its codomain.",
@@ -59940,7 +59943,7 @@
      }
     ]
    },
-   "fingerprint": "9d99cbc1",
+   "fingerprint": "10f2800d",
    "validation": {
     "family": "apinvf",
     "deterministic": {
@@ -63571,7 +63574,8 @@
     "kind-5 (conceptual): Over ℤ the line 3x + 3 skips integers (it goes up in steps of 3), so it is not onto.",
     "kind-6 (conceptual): x³ was treated like x²; but x³ is strictly increasing, so different inputs give different outputs.",
     "kind-7 (conceptual): The square was assumed to reach every integer; most integers are not of this form.",
-    "kind-8 (conceptual): |x − 3| was thought one-one; f(2) = f(4), so it is not."
+    "kind-8 (conceptual): |x − 3| was thought one-one; f(2) = f(4), so it is not.",
+    "onto-needs-one-one (conceptual): Two inputs can share an output and still reach every value in the codomain. Check coverage separately from whether inputs share an output."
    ],
    "teach": {
     "idea": "One-one: different inputs give different outputs. Onto: every element of the codomain is an output. Both depend on the domain and codomain, not only on the formula.",
@@ -63588,7 +63592,7 @@
      }
     ]
    },
-   "fingerprint": "ecef21ba",
+   "fingerprint": "1396a3cc",
    "validation": {
     "family": "aqonto",
     "deterministic": {
@@ -80278,6 +80282,7 @@
     "gen:auqsplit:5,-6,5,2"
    ],
    "explanations": [
+    "only-larger-root (conceptual): A product of two factors equals zero when either factor is zero. Solve both equations and give both roots.",
     "signs-of-roots (procedural): The numbers in the brackets were taken as the roots with their signs; ax + b = 0 gives x = −b/a.",
     "not-divided (procedural): The coefficient of x in each bracket was not divided out: ax + b = 0 gives x = −b/a, not −b.",
     "inverted (procedural): The fraction was turned upside down: ax + b = 0 gives x = −b/a, not −a/b.",
@@ -80307,7 +80312,7 @@
      }
     ]
    },
-   "fingerprint": "824069df",
+   "fingerprint": "fb6175d2",
    "validation": {
     "family": "auqsplit",
     "deterministic": {

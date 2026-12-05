@@ -11644,6 +11644,221 @@
    }
   },
   {
+   "competency": "MATH.sets-relations.cartesian-product",
+   "title": "Counting the elements of Cartesian products",
+   "chapter": [
+    {
+     "title": "Counting the elements of Cartesian products",
+     "text": [
+      "A × B is the set of all ordered pairs (a, b) with a ∈ A and b ∈ B. Each of the n(A) first entries goes with each of the n(B) second entries, so n(A × B) = n(A)·n(B)."
+     ],
+     "math": [
+      "A = {1, 2}, B = {a, b, c} and C = {10, 20, 30, 40, 50}. How many elements does A × B × C have?",
+      "Multiply: 2 × 3 × 5 = 30"
+     ],
+     "tip": "The numbers of elements were added; each choice from A goes with each choice from B and from C, so they multiply.",
+     "role": "concept",
+     "instance": "gen:apcartn:1,2,3,3"
+    },
+    {
+     "title": "Reading the sets from a Cartesian product",
+     "text": [
+      "In A × B every pair has its first entry from A and its second entry from B, and every combination appears.",
+      "To find A, collect the first entries of the pairs, writing each value once. To find B, collect the second entries."
+     ],
+     "math": [
+      "A × B = {(−3, −3), (−3, 0), (−3, 3), (−1, −3), (−1, 0), (−1, 3)}. Find the set B. Write its elements separated by commas.",
+      "Read the second entries of the pairs, each value once: −3, 0, 3"
+     ]
+    },
+    {
+     "title": "Writing out the ordered pairs (or triples) of a Cartesian product",
+     "text": [
+      "A × B is the set of all ordered pairs (a, b) with a ∈ A and b ∈ B; A × B × C is the set of all ordered triples (a, b, c). Order matters: (1, p) is not (p, 1).",
+      "Take the first element of the first set and pair it with every element of the second set. Then the next element. And so on. Check the count: n(A) × n(B) (× n(C))."
+     ],
+     "math": [
+      "A = {−1, 0, 1} and B = {p, q}. Which set is A × B?",
+      "Go through the first set and pair each element with every element of the next: {(−1, p), (−1, q), (0, p), (0, q), (1, p), (1, q)}",
+      "So the answer is {(−1, p), (−1, q), (0, p), (0, q), (1, p), (1, q)}"
+     ]
+    },
+    {
+     "title": "Equal ordered pairs",
+     "text": [
+      "(a, b) = (c, d) exactly when a = c AND b = d: the order of the entries matters, so each position is compared on its own.",
+      "Write first entry = first entry and second entry = second entry, then solve the two equations (together, if both contain x and y)."
+     ],
+     "math": [
+      "If (x/3 + 1, y − 2/3) = (5/3, −20/3), find x and y. Write the answer as (x, y).",
+      "Equal ordered pairs: equate the first entries and the second entries: two equations, one in each unknown",
+      "Solving gives (x, y) = (2, −6)"
+     ]
+    }
+   ],
+   "diagnostics": [
+    "gen:apcartn:2,5,3,0",
+    "gen:apcartn:3,2,4,3",
+    "gen:apcartn:0,5,3,0"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "The method",
+       "text": [
+        "Count each set first (list it if it is in set-builder form), then multiply. A × B and B × A have the same number of pairs, but different pairs: (a, b) ≠ (b, a) unless a = b."
+       ],
+       "math": [
+        "A = {1, 2}, B = {a, b, c} and C = {10, 20, 30}. How many elements does A × B × C have?",
+        "Multiply: 2 × 3 × 3 = 18"
+       ],
+       "role": "worked-example",
+       "instance": "gen:apcartn:1,2,3,1"
+      }
+     ],
+     "guided": "gen:apcartn:2,5,5,0",
+     "check": "gen:apcartn:0,3,4,4"
+    },
+    {
+     "id": "grid",
+     "title": "A grid of pairs",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "A grid of pairs",
+       "text": [
+        "Draw a grid with a row for each element of A and a column for each element of B.",
+        "Each cell is one ordered pair, so the number of cells is rows × columns."
+       ],
+       "math": [
+        "A = {1, 2}, B = {a, b} and C = {b, c}. How many elements does (A × B) ∩ (A × C) have?",
+        "B ∩ C has 1 elements, and (A × B) ∩ (A × C) = A × (B ∩ C)",
+        "Multiply: 2 × 1 = 2"
+       ],
+       "widget": {
+        "type": "grid",
+        "rows": 2,
+        "cols": 2
+       },
+       "role": "strategy",
+       "instance": "gen:apcartn:3,2,2,1"
+      }
+     ],
+     "guided": "gen:apcartn:0,3,4,1",
+     "check": "gen:apcartn:1,3,2,0:mc"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "role": "misconception",
+       "instance": "gen:apcartn:1,2,3,0",
+       "title": "A common wrong answer",
+       "text": [
+        "A question: “A = {1, 2}, B = {a, b, c} and C = {10, 20}. How many elements does A × B × C have?” A common wrong answer is 7.",
+        "The numbers of elements were added. Each choice from A goes with each choice from B and from C, so they multiply."
+       ],
+       "math": [
+        "Not 7, but 12"
+       ]
+      }
+     ],
+     "guided": "gen:apcartn:0,3,4,0",
+     "check": "gen:apcartn:1,3,2,1:mc"
+    },
+    {
+     "id": "read_ordered_pairs",
+     "title": "Read each position in an ordered pair",
+     "kind": "conceptual",
+     "needs": [],
+     "scope": {
+      "family": "apcartset"
+     },
+     "screens": [
+      {
+       "role": "concept",
+       "instance": "gen:apcartset:2,2,2,0,1",
+       "title": "Read B from the second position",
+       "text": [
+        "In A × B, each ordered pair starts with an element of A and ends with an element of B.",
+        "The pairs are (2, 0), (2, 3), (4, 0) and (4, 3). Their second entries are 0, 3, 0 and 3. List each value once to get B = {0, 3}. The first entries give A = {2, 4}."
+       ]
+      }
+     ],
+     "guided": "gen:apcartset:2,3,2,0,0",
+     "check": "gen:apcartset:3,2,4,5,1"
+    }
+   ],
+   "practice": [
+    "gen:apcartn:0,3,4,3",
+    "gen:apcartn:0,3,4,2:mc",
+    "gen:apcartn:1,3,2,4",
+    "gen:apcartset:2,3,-3,-3,0",
+    "gen:apcartl:2,2,2,-3",
+    "gen:apcarteq:0,4,3,2"
+   ],
+   "transfer": [
+    "gen:apcartn:1,3,2,2:w",
+    "gen:apcartl:2,2,2,-2:w"
+   ],
+   "retention": [
+    "gen:apcartn:3,2,4,2",
+    "gen:apcartset:2,2,3,4,1"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "apcartn",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "apcartn",
+     "version": "1.0.0"
+    },
+    {
+     "family": "apcartset",
+     "version": "1.0.0"
+    },
+    {
+     "family": "apcartl",
+     "version": "1.0.0"
+    },
+    {
+     "family": "apcarteq",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "apcartn",
+    "seed": [
+     1,
+     2,
+     3,
+     3
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:apcartn:1,2,3,3",
+     "gen:apcartn:1,2,3,0",
+     "gen:apcartn:1,2,3,1"
+    ]
+   }
+  },
+  {
    "competency": "MATH.algebra.variables",
    "title": "The value of y = mx + c for a given x",
    "chapter": [
@@ -61811,199 +62026,6 @@
    }
   },
   {
-   "competency": "MATH.sets-relations.cartesian-product",
-   "title": "Counting the elements of Cartesian products",
-   "chapter": [
-    {
-     "title": "Counting the elements of Cartesian products",
-     "text": [
-      "A × B is the set of all ordered pairs (a, b) with a ∈ A and b ∈ B. Each of the n(A) first entries goes with each of the n(B) second entries, so n(A × B) = n(A)·n(B)."
-     ],
-     "math": [
-      "A = {1, 2}, B = {a, b, c} and C = {10, 20, 30, 40, 50}. How many elements does A × B × C have?",
-      "Multiply: 2 × 3 × 5 = 30"
-     ],
-     "tip": "The numbers of elements were added; each choice from A goes with each choice from B and from C, so they multiply.",
-     "role": "concept",
-     "instance": "gen:apcartn:1,2,3,3"
-    },
-    {
-     "title": "Reading the sets from a Cartesian product",
-     "text": [
-      "In A × B every pair has its first entry from A and its second entry from B, and every combination appears.",
-      "To find A, collect the first entries of the pairs, writing each value once. To find B, collect the second entries."
-     ],
-     "math": [
-      "A × B = {(−3, −3), (−3, 0), (−3, 3), (−1, −3), (−1, 0), (−1, 3)}. Find the set B. Write its elements separated by commas.",
-      "Read the second entries of the pairs, each value once: −3, 0, 3"
-     ]
-    },
-    {
-     "title": "Writing out the ordered pairs (or triples) of a Cartesian product",
-     "text": [
-      "A × B is the set of all ordered pairs (a, b) with a ∈ A and b ∈ B; A × B × C is the set of all ordered triples (a, b, c). Order matters: (1, p) is not (p, 1).",
-      "Take the first element of the first set and pair it with every element of the second set. Then the next element. And so on. Check the count: n(A) × n(B) (× n(C))."
-     ],
-     "math": [
-      "A = {−1, 0, 1} and B = {p, q}. Which set is A × B?",
-      "Go through the first set and pair each element with every element of the next: {(−1, p), (−1, q), (0, p), (0, q), (1, p), (1, q)}",
-      "So the answer is {(−1, p), (−1, q), (0, p), (0, q), (1, p), (1, q)}"
-     ]
-    },
-    {
-     "title": "Equal ordered pairs",
-     "text": [
-      "(a, b) = (c, d) exactly when a = c AND b = d: the order of the entries matters, so each position is compared on its own.",
-      "Write first entry = first entry and second entry = second entry, then solve the two equations (together, if both contain x and y)."
-     ],
-     "math": [
-      "If (x/3 + 1, y − 2/3) = (5/3, −20/3), find x and y. Write the answer as (x, y).",
-      "Equal ordered pairs: equate the first entries and the second entries: two equations, one in each unknown",
-      "Solving gives (x, y) = (2, −6)"
-     ]
-    }
-   ],
-   "diagnostics": [
-    "gen:apcartn:2,5,3,0",
-    "gen:apcartn:3,2,4,3",
-    "gen:apcartn:0,5,3,0"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Count each set first (list it if it is in set-builder form), then multiply. A × B and B × A have the same number of pairs, but different pairs: (a, b) ≠ (b, a) unless a = b."
-       ],
-       "math": [
-        "A = {1, 2}, B = {a, b, c} and C = {10, 20, 30}. How many elements does A × B × C have?",
-        "Multiply: 2 × 3 × 3 = 18"
-       ],
-       "role": "worked-example",
-       "instance": "gen:apcartn:1,2,3,1"
-      }
-     ],
-     "guided": "gen:apcartn:2,5,5,0",
-     "check": "gen:apcartn:0,3,4,4"
-    },
-    {
-     "id": "grid",
-     "title": "A grid of pairs",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "title": "A grid of pairs",
-       "text": [
-        "Draw a grid with a row for each element of A and a column for each element of B.",
-        "Each cell is one ordered pair, so the number of cells is rows × columns."
-       ],
-       "math": [
-        "A = {1, 2}, B = {a, b} and C = {b, c}. How many elements does (A × B) ∩ (A × C) have?",
-        "B ∩ C has 1 elements, and (A × B) ∩ (A × C) = A × (B ∩ C)",
-        "Multiply: 2 × 1 = 2"
-       ],
-       "widget": {
-        "type": "grid",
-        "rows": 2,
-        "cols": 2
-       },
-       "role": "strategy",
-       "instance": "gen:apcartn:3,2,2,1"
-      }
-     ],
-     "guided": "gen:apcartn:0,3,4,1",
-     "check": "gen:apcartn:1,3,2,0:mc"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:apcartn:1,2,3,0",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “A = {1, 2}, B = {a, b, c} and C = {10, 20}. How many elements does A × B × C have?” A common wrong answer is 7.",
-        "The numbers of elements were added. Each choice from A goes with each choice from B and from C, so they multiply."
-       ],
-       "math": [
-        "Not 7, but 12"
-       ]
-      }
-     ],
-     "guided": "gen:apcartn:0,3,4,0",
-     "check": "gen:apcartn:1,3,2,1:mc"
-    }
-   ],
-   "practice": [
-    "gen:apcartn:0,3,4,3",
-    "gen:apcartn:0,3,4,2:mc",
-    "gen:apcartn:1,3,2,4",
-    "gen:apcartset:2,3,-3,-3,0",
-    "gen:apcartl:2,2,2,-3",
-    "gen:apcarteq:0,4,3,2"
-   ],
-   "transfer": [
-    "gen:apcartn:1,3,2,2:w",
-    "gen:apcartl:2,2,2,-2:w"
-   ],
-   "retention": [
-    "gen:apcartn:3,2,4,2",
-    "gen:apcartset:2,2,3,4,1"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "apcartn",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "apcartn",
-     "version": "1.0.0"
-    },
-    {
-     "family": "apcartset",
-     "version": "1.0.0"
-    },
-    {
-     "family": "apcartl",
-     "version": "1.0.0"
-    },
-    {
-     "family": "apcarteq",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "apcartn",
-    "seed": [
-     1,
-     2,
-     3,
-     3
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:apcartn:1,2,3,3",
-     "gen:apcartn:1,2,3,0",
-     "gen:apcartn:1,2,3,1"
-    ]
-   }
-  },
-  {
    "competency": "MATH.sets-relations.real-intervals",
    "title": "Intersection, union and difference of intervals",
    "chapter": [
@@ -62231,8 +62253,8 @@
     }
    ],
    "diagnostics": [
-    "gen:apinvf:5,-2,0,1",
     "gen:apinvf:-3,-5,2,-6",
+    "gen:apinvf:5,-2,0,1",
     "gen:apinvf:-3,-1,1,-3"
    ],
    "strategies": [
