@@ -98,8 +98,8 @@ describe("curriculum-wide coverage: honest numbers", () => {
     assert.ok(denominator > 0);
   });
 
-  it("counts all 1,119 registered families, including families without a sample", () => {
-    assert.equal(stats.total, 1119, `Expected 1,119 families, got ${stats.total}`);
+  it("counts all 1,120 registered families, including families without a sample", () => {
+    assert.equal(stats.total, 1120, `Expected 1,120 families, got ${stats.total}`);
   });
 
   it("kernel-backed families (all steps verified) is at least 100", () => {

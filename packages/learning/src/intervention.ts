@@ -659,7 +659,7 @@ function moduleStep(competency: string, records: LearnerRecords, ev: SkillEviden
   const hold = !!held && (held.teachingDue || !!resProbe);
   const shown = (ev.status === "independent" || ev.status === "transfer" || ev.status === "verified") && !hold;
   // together@1: every stop "for a person" on wrong answers first tries the walk-through rung
-  const orTogether = (stop: ModuleState): ModuleState => { const w = workTogether(m, competency, records, session); return !w ? stop : w === "tomorrow" ? { ...stop, why: "together@1: stopped for today", reason: TOMORROW } : { ...stop, strategy: null, ...w }; };
+  const orTogether = (stop: ModuleState): ModuleState => { const w = workTogether(m, competency, records, session); return !w ? stop : w === "tomorrow" ? { ...stop, why: "together@1: stopped for today", reason: `${stop.reason} ${TOMORROW}` } : { ...stop, strategy: null, ...w }; };
   // grade8-fix-platform: a question the learner was taught (solved on a lesson they were shown) is served only as a last resort,
   // when no fresh question of the list is left
   const taught = taughtExposureKeys(records);

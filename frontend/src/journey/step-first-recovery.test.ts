@@ -15,8 +15,9 @@ import { rehearse, slipById, WORKERS } from "../../../packages/learning/src/lab/
 import { simulationSlip } from "../../../packages/learning/scripts/class10-rehearsal-score";
 import { Kid } from "../../../packages/learning/src/lab/kid";
 import { LabRun } from "../../../packages/learning/src/lab/drive";
-import { CHECKS, gapCandidates, PROBE_LIMIT, QUESTION_CAP, stepGap } from "../../../packages/learning/src/step-first";
+import { CHECKS, divisionProbes, FACT_KEYS, gapCandidates, PROBE_LIMIT, QUESTION_CAP, stepGap } from "../../../packages/learning/src/step-first";
 
+const MT = "MATH.number.multiplication-tables";
 const DP = "MATH.number.decimal-product", FR_MUL = "MATH.number.fraction-multiply", MDAS = "MATH.number.multi-digit-add-subtract";
 type Row = LabRun["rows"][number];
 /** the rows up to and including the problem's return */
@@ -34,8 +35,20 @@ test("a division that does not come out whole is filed under what the class's sy
   assert.deepEqual(gap(stepGap(s, Object.assign(() => true, { first: (k: string) => (k === DP ? 5 : 6) }))), { skill: DP, key: "DP:divide", asks: [FR_MUL, DP] });
   // decimal division not yet taught: only the fraction skill, and only fraction questions ask it
   assert.deepEqual(gap(stepGap(s, (k) => k !== DP)), { skill: FR_MUL, key: "FR:divide", asks: [FR_MUL] });
-  // 5 ÷ 36 does not end: it is written as the fraction itself (a probability), no division is worked
-  assert.equal(stepGap({ ...s, inputs: [5, 36], value: 5 / 36 }, () => true), null);
+  // division-as-fraction@1: 13 ÷ 6 and 5 ÷ 36 (a probability) do not end: fraction division only (no decimal ends), probed with
+  // the division itself written as a fraction (13/6, 5/36; not 2, not 0)
+  assert.deepEqual(gap(stepGap({ ...s, inputs: [13, 6], value: 13 / 6 }, tn)), { skill: FR_MUL, key: "FR:divide", asks: [] });
+  assert.deepEqual(gap(stepGap({ ...s, inputs: [5, 36], value: 5 / 36 }, tn)), { skill: FR_MUL, key: "FR:divide", asks: [] });
+  assert.ok(divisionProbes(5, 36).every((id) => { const [a, b] = id.split(":")[2].split(",").map(Number); return a < b; }), "a probability is probed below 1");
+  assert.equal(stepGap({ ...s, inputs: [13, 6], value: 13 / 6 }, (k) => k !== FR_MUL), null);
+  assert.deepEqual(divisionProbes(13, 6).slice(0, 3), ["gen:wdivf:13,6", "gen:wdivf:14,6", "gen:wdivf:11,6"]);
+  for (const id of divisionProbes(13, 6)) { const [a, b] = id.split(":")[2].split(",").map(Number); assert.ok(a % b !== 0 && !Number.isInteger((a * 1e4) / b), id); }
+  // a times-table fact is probed (MT:4x7), but not doubling or × 10, and only after every other calculation, at most FACT_KEYS
+  assert.deepEqual(stepGap({ op: "multiply", inputs: [4, 7], value: 28, competency: "x" }, () => true), { skill: MT, key: "MT:4x7" });
+  assert.equal(stepGap({ op: "multiply", inputs: [2, 7], value: 14, competency: "x" }, () => true), null);
+  assert.equal(stepGap({ op: "multiply", inputs: [10, 7], value: 70, competency: "x" }, () => true), null);
+  const f = gapCandidates([3, 4, 5, 6].map((k) => ({ op: "multiply", inputs: [k, 7], value: 7 * k, competency: "x" })).concat([{ op: "subtract", inputs: [3, -4], value: 7, competency: "x" }]), () => true);
+  assert.deepEqual(f.map((x) => x.key), ["IA:subtract:+-", ...["MT:3x7", "MT:4x7", "MT:5x7", "MT:6x7"].slice(0, FACT_KEYS)]);
   // nothing taught: nothing to probe; a whole quotient keeps whole-division@1 (long division)
   assert.equal(stepGap(s, () => false), null);
   assert.deepEqual(stepGap({ ...s, inputs: [155, 5], value: 31 }, () => true), { skill: "MATH.number.long-division", key: "LD:1" });
@@ -101,4 +114,42 @@ test("(d) a learner with no arithmetic gap: at most PROBE_LIMIT probes, then the
   assert.equal(new Set(leading.map((r) => r.qid)).size, leading.length);
   // the firm cap: the whole recovery (probes, search, return and the proof after it) stays bounded
   assert.ok(asked(run.rows).length <= QUESTION_CAP + 4, `${asked(run.rows).length} questions`);
+});
+
+test("(e) 13 ÷ 6 answered 2 in a Class 10 problem: probe 13 ÷ 6 alone, fraction lesson, two fraction checks, back within 8 questions", () => {
+  const qid = "gen:alfop:3,4,1,1,3,3"; // (f/g)(3) = 13/6
+  assert.ok(problemOf(qid)!.steps.some((s) => s.op === "divide" && s.inputs[0] === 13 && s.inputs[1] === 6), "the problem divides 13 by 6");
+  const { run, outcome } = rehearse(qid, simulationSlip(qid, slipById("halfOdd")));
+  const rows = toReturn(run.rows, qid);
+  assert.ok(rows.length > 1, "the problem came back");
+  assert.ok(asked(rows).length <= 8, `back within 8 questions (${asked(rows).length})`);
+  const probe = asked(rows).find((r) => r.qid!.startsWith("gen:wdivf:"))!;
+  assert.equal(probe.qid, "gen:wdivf:13,6");
+  assert.equal(probe.response, "2");
+  assert.equal(probe.right, false);
+  assert.deepEqual(lessons(rows).map((r) => r.active), [FR_MUL]);
+  const after = asked(rows.slice(rows.indexOf(lessons(rows)[0]) + 1));
+  assert.equal(after.length, CHECKS + 1);
+  // the checks are fresh divisions that do not end, answered as fractions on the learner's own
+  for (const r of after.slice(0, CHECKS)) {
+    const m = /^gen:wdivf:(\d+),(\d+)$/.exec(r.qid!);
+    assert.ok(m && !Number.isInteger((Number(m[1]) * 1e4) / Number(m[2])) && r.right === true && /\//.test(r.response ?? ""), `${r.qid} ${r.response}`);
+  }
+  assert.equal(after.at(-1)!.qid, qid);
+  assert.equal(after.at(-1)!.right, true);
+  assert.equal(outcome.failure ?? null, null);
+});
+
+test("(f) 4 × 7 recalled as 32 (the next multiple) in a Class 10 Cartesian product: the fact alone, a times-table lesson, a fresh fact, back", () => {
+  const qid = "gen:aocart:4,7,0"; // n(A × B) = 4 × 7
+  const { run } = rehearse(qid, slipById("nextMultiple"));
+  const rows = toReturn(run.rows, qid);
+  assert.ok(asked(rows).length <= 8, `back within 8 questions (${asked(rows).length})`);
+  const probe = asked(rows).find((r) => r.phase === "investigate" && /^\s*\d+ × \d+ = \?/.test(r.prompt))!;
+  assert.match(probe.prompt, /^(4 × 7|7 × 4) = \?/);
+  assert.equal(probe.right, false);
+  assert.deepEqual(lessons(rows).map((r) => r.active), [MT]);
+  const after = asked(rows.slice(rows.indexOf(lessons(rows)[0]) + 1));
+  assert.ok(after.length >= 2 && after.slice(0, -1).every((r) => r.right === true && /^(4 × 7|7 × 4) = \?/.test(r.prompt)), after.map((r) => r.prompt).join(" | "));
+  assert.equal(after.at(-1)!.right, true);
 });
