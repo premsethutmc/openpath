@@ -2585,7 +2585,7 @@ const GAP02: Def[] = [
         ? `A rope is laid along a measuring tape, as in the picture. It starts at the ${a} m mark and ends at the ${b} m mark. How long is the rope, in metres?`
         : kind === 1
           ? `A rope is laid along a measuring tape, as in the picture (the numbers are whole metres). It starts at the dot at ${fq(a)} m and ends at the dot at ${fq(b)} m. How long is the rope, in metres? (A decimal or a fraction is fine.)`
-          : `A pencil is laid along a ruler with its end at 0. The picture shows the part of the ruler near its tip, marked in millimetres; the dot is the tip. How long is the pencil, in millimetres?`,
+          : `A pencil is laid along a ruler with its end at 0. The ruler numbers are in centimetres. Each small space is one millimetre. The dot shows the tip. How long is the pencil, in millimetres?`,
     solve: ([kind, a, b]) => {
       const ans = kind === 0 ? b - a : kind === 1 ? (b - a) / 4 : 10 * a + b;
       return { steps: [st("length", kind === 2 ? "read cm and mm" : "subtract the marks", LEN, kind === 2 ? [a, b] : kind === 1 ? [b / 4, a / 4] : [b, a], ans)], answer: ans };
@@ -2632,7 +2632,7 @@ const GAP02: Def[] = [
         ? `For the tug of war on Sports Day, the PT teacher lays the rope along a tape measure, as in the picture: from the ${a} m mark to the ${b} m mark. How long is the rope, in metres?`
         : kind === 1
           ? `A tailor measures a piece of cloth on a tape, as in the picture (the numbers are whole metres): from ${fq(a)} m to ${fq(b)} m. How long is the cloth, in metres?`
-          : `${name(a + b)} measures a new pencil with its end at the 0 of a ruler; the picture shows the ruler near the tip. How long is the pencil, in millimetres?`,
+          : `${name(a + b)} measures a new pencil with its end at the 0 of a ruler; the dot shows the tip. The ruler numbers are in centimetres. Each small space is one millimetre. How long is the pencil, in millimetres?`,
     teach: {
       idea: "A length is the distance from one end to the other: on a tape, the end mark minus the start mark. 1 m = 100 cm, and 1 cm = 10 mm.",
       method: "Read the mark at each end and subtract. For quarter metres, each small step is ¼ m; for millimetres, count the whole centimetres (each 10 mm) and add the small marks.",

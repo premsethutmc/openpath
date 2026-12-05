@@ -10,9 +10,9 @@ import re
 WORDREFS = {}
 
 
-def wordref(family, method):
+def wordref(family, method, *, figure=False):
     def deco(fn):
-        WORDREFS[family] = {'fn': fn, 'method': method}
+        WORDREFS[family] = {'fn': fn, 'method': method, 'figure': figure}
         return fn
     return deco
 
@@ -67,4 +67,11 @@ def basket_count(text):
     from kit import Expect
     from refs.geometry_coordinate_9 import solid_count
     result = solid_count(text)
+    return result.text if isinstance(result, Expect) else None
+
+@wordref('abmeas', 'read the wording and the marks on its ruler or tape', figure=True)
+def measure_length(text, figure):
+    from kit import Expect
+    from refs.measurement_1 import abmeas
+    result = abmeas({'prompt': text, 'figure': figure})
     return result.text if isinstance(result, Expect) else None
