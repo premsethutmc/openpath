@@ -49920,7 +49920,7 @@
     "crit-1 (conceptual): Because the triangles have different sizes, they were called not similar. Similar triangles can be different sizes: here every side is multiplied by the same number (SSS).",
     "crit-2 (conceptual): SSS was chosen, but only two pairs of sides are given, with the angle between them equal: that is SAS.",
     "crit-3 (conceptual): The triangles were called similar because the sides grow, but the three ratios are not all equal, so they are not similar.",
-    "crit-4 (conceptual): SAS was chosen, but the equal angle is not between the two proportional sides; that is not enough to show similarity."
+    "crit-4 (conceptual): SAS was chosen, but the equal angle is not between the two proportional sides; the stated facts do not meet SAS."
    ],
    "teach": {
     "idea": "Two triangles are similar when their angles are equal and their sides are in the same ratio. It is enough to show AA (two pairs of equal angles), SSS (all three side ratios equal) or SAS (two side ratios equal and the angles between those sides equal).",
@@ -49937,7 +49937,7 @@
      }
     ]
    },
-   "fingerprint": "3c625c1b",
+   "fingerprint": "2cbf2c3d",
    "validation": {
     "family": "amsimc",
     "deterministic": {

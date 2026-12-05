@@ -239,59 +239,81 @@ def amcrit(q, opts):
     return [option == rule for option in options]
 
 
-def _parse_sim(p):
-    body = p.split('R): ', 1)[1] if 'R): ' in p else p.split('): ', 1)[1]
-    body = body.rsplit('. Which statement', 1)[0]
-    sides = {}; ang = {}
-    for part in body.split('; '):
-        part = part.strip()
-        ms = re.fullmatch(r'([ABC][ABC]) = (\d+) cm, ([PQR][PQR]) = (\d+) cm', part)
-        ma = re.fullmatch(r'∠([ABC]) = ∠([PQR]) = (\d+)°', part)
-        if ms:
-            sides[''.join(sorted(ms.group(1)))] = (int(ms.group(2)), int(ms.group(4)))
-        elif ma:
-            ang[ma.group(1)] = int(ma.group(3))
-        else:
-            raise ValueError(f'unparsed fact {part!r}')
-    return sides, ang
+_SIM_PREFIX = 'In ΔABC and ΔPQR (A matches P, B matches Q, C matches R): '
+_SIM_QUESTION = ('Using only the stated facts, which similarity criterion (AA, SSS or SAS) applies? '
+                 'Choose "Not shown to be similar" if none applies without deriving additional facts.')
 
 
-@judge('amsimc', 'similarity criteria on the listed facts: AA (two equal angle pairs), SSS (three equal side ratios), SAS (two equal side ratios with the included angle equal); otherwise "Not shown". Cross-check: whether the facts nevertheless determine the shape (SSA with the opposite side not shorter than the adjacent side) is recorded in the item note',
-       assumptions='"Not shown to be similar" is read as "the listed facts do not establish similarity by AA / SSS / SAS".')
+def _ssa_count(adjacent, opposite, angle):
+    # Compare the opposite side to the altitude, working with exact algebraic numbers.
+    if angle >= 90:
+        return int(opposite > adjacent)
+    if opposite >= adjacent:
+        return 1
+    from sympy import pi, sin, sign
+    comparison = sign(opposite - adjacent * sin(pi * angle / 180))
+    return {1: 2, 0: 1, -1: 0}[comparison]
+
+
+@judge('amsimc', 'Check correspondence, triangle existence, side ratios and incidence from the displayed facts; count SSA solutions using the altitude.')
 def amsimc(q, opts):
-    p = nm(q['prompt'])
-    if not p.startswith('In ΔABC and ΔPQR (A matches P, B matches Q, C matches R): '):
-        return Unsupported('unparsed prompt')
-    sides, ang = _parse_sim(p)
-    ratios = {s: Fraction(a, b) for s, (a, b) in sides.items()}
-    rule = set()
-    if len(ang) >= 2:
-        rule.add('AA')
-    if len(ratios) == 3 and len(set(ratios.values())) == 1:
-        rule.add('SSS')
-    if len(ratios) == 2 and len(ang) == 1 and len(set(ratios.values())) == 1:
-        (v, th), = ang.items()
-        if all(v in s for s in ratios):
-            rule.add('SAS')
-    if len(rule) > 1:
-        return Ambiguous(f'facts match several criteria: {sorted(rule)}')
-    if not rule and len(ratios) == 2 and len(ang) == 1 and len(set(ratios.values())) == 1:
-        (v, th), = ang.items()
-        s_adj = [s_ for s_ in ratios if v in s_]; s_opp = [s_ for s_ in ratios if v not in s_]
-        if len(s_adj) == 1 and len(s_opp) == 1:
-            adj, opp_ = sides[s_adj[0]][0], sides[s_opp[0]][0]
-            if _tri_solutions_ssa(adj, opp_, th) == 1:
-                return Ambiguous('two sides in proportion and an equal NON-included angle (SSA) with the opposite side not shorter than the adjacent side: the triangle is uniquely determined, so ABC and PQR are in fact similar (law of sines gives a second equal angle, then AA); "Not shown to be similar" is true only in the sense "not by AA/SSS/SAS", while the data do show similarity')
-    res = []
-    for o in opts:
-        t = nm(o)
-        if t.startswith('Similar by '):
-            res.append(t[len('Similar by '):] in rule)
-        elif t == 'Not shown to be similar':
-            res.append(not rule)
+    facts, sep, question = nm(q['prompt']).partition('. ')
+    if not facts.startswith(_SIM_PREFIX) or not sep:
+        return Unsupported('unrecognized triangle correspondence')
+    options = [nm(o) for o in opts]
+    none = 'Not shown to be similar'
+    if sorted(options) != sorted([none, 'Similar by AA', 'Similar by SSS', 'Similar by SAS']):
+        return Defect('expected four distinct similarity options')
+    sides, angles = {}, {}
+    mapping = str.maketrans('ABC', 'PQR')
+    for fact in facts[len(_SIM_PREFIX):].split('; '):
+        side = re.fullmatch(r'([ABC]{2}) = (\d+) cm, ([PQR]{2}) = (\d+) cm', fact)
+        angle = re.fullmatch(r'∠([ABC]) = ∠([PQR]) = (\d+)°', fact)
+        if side:
+            left, a, right, b = side.groups()
+            key = ''.join(sorted(left))
+            if (len(set(left)) != 2 or key in sides or sorted(left.translate(mapping)) != sorted(right)
+                    or min(int(a), int(b)) <= 0):
+                return Defect('invalid corresponding sides')
+            sides[key] = int(a), int(b)
+        elif angle:
+            left, right, size = angle.groups()
+            if left.translate(mapping) != right or left in angles or not 0 < int(size) < 180:
+                return Defect('invalid corresponding angles')
+            angles[left] = int(size)
         else:
-            raise ValueError(f'unreadable option {o!r}')
-    return res
+            return Unsupported('unrecognized measurement')
+    ratios = {Fraction(a, b) for a, b in sides.values()}
+    answer = none
+    if len(angles) == 2 and not sides:
+        if sum(angles.values()) >= 180:
+            return Defect('impossible angle sum')
+        answer = 'Similar by AA'
+    elif len(sides) == 3 and not angles:
+        for triangle in zip(*sides.values()):
+            a, b, c = sorted(triangle)
+            if a + b <= c:
+                return Defect('impossible triangle')
+        if len(ratios) == 1:
+            answer = 'Similar by SSS'
+    elif len(sides) == 2 and len(angles) == 1:
+        (v, theta), = angles.items()
+        if all(v in s for s in sides):
+            if len(ratios) == 1:
+                answer = 'Similar by SAS'
+        else:
+            adjacent = next(pair for s, pair in sides.items() if v in s)
+            opposite = next(pair for s, pair in sides.items() if v not in s)
+            counts = [_ssa_count(a, b, theta) for a, b in zip(adjacent, opposite)]
+            if 0 in counts:
+                return Defect('impossible SSA triangle')
+            if question != _SIM_QUESTION and len(ratios) == 1 and counts == [1, 1]:
+                return Ambiguous('SSA fixes the shape although no listed criterion applies directly')
+    else:
+        return Unsupported('unexpected facts')
+    if question != _SIM_QUESTION:
+        return Unsupported('missing restriction to the stated facts')
+    return [o == answer for o in options]
 
 
 # ------------------------------------------------------------------ amreason

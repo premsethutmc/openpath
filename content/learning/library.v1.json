@@ -54695,7 +54695,7 @@
       "Divide each side of ΔPQR by the matching side of ΔABC. Three equal ratios: SSS. Two equal ratios with the angle between them equal: SAS. Two equal angles: AA. Otherwise the facts do not show similarity."
      ],
      "math": [
-      "In ΔABC and ΔPQR (A matches P, B matches Q, C matches R): AB = 8 cm, PQ = 20 cm; AC = 12 cm, PR = 30 cm; ∠A = ∠P = 65°. Which statement is true?",
+      "In ΔABC and ΔPQR (A matches P, B matches Q, C matches R): AB = 8 cm, PQ = 20 cm; AC = 12 cm, PR = 30 cm; ∠A = ∠P = 65°. Using only the stated facts, which similarity criterion (AA, SSS or SAS) applies? Choose \"Not shown to be similar\" if none applies without deriving additional facts.",
       "Side ratio, top ÷ common factor: 20 ÷ 4 = 5",
       "Side ratio, bottom ÷ common factor: 8 ÷ 4 = 2",
       "Side ratio, top ÷ common factor: 30 ÷ 6 = 5",

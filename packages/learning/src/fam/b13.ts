@@ -3530,7 +3530,7 @@ export const B13: Def[] = [
     parse: none,
     reject: ([c, t, s]) => (c >= 0 && c <= 4 && t >= 0 && t < SIM_TRIS.length && s >= 0 && s <= 5 && !simcDup([c, t, s]) ? null : "Five cases, twelve triangles, six scales (each set of facts once)."),
     choices: (p) => order4(p).map((i) => SIMC[i]),
-    prompt: (p) => `In ΔABC and ΔPQR (A matches P, B matches Q, C matches R): ${simcFacts(p).join("; ")}. Which statement is true?`,
+    prompt: (p) => `In ΔABC and ΔPQR (A matches P, B matches Q, C matches R): ${simcFacts(p).join("; ")}. Using only the stated facts, which similarity criterion (AA, SSS or SAS) applies? Choose "Not shown to be similar" if none applies without deriving additional facts.`,
     solve: (p) => {
       const k = order4(p).indexOf(p[0] >= 3 ? 3 : p[0]);
       const names = [[], [["PQ", "AB"], ["QR", "BC"], ["RP", "CA"]], [["PQ", "AB"], ["PR", "AC"]], [["PQ", "AB"], ["QR", "BC"], ["RP", "CA"]], [["PQ", "AB"], ["QR", "BC"]]][p[0]];
@@ -3557,7 +3557,7 @@ export const B13: Def[] = [
         "Because the triangles have different sizes, they were called not similar. Similar triangles can be different sizes: here every side is multiplied by the same number (SSS).",
         "SSS was chosen, but only two pairs of sides are given, with the angle between them equal: that is SAS.",
         "The triangles were called similar because the sides grow, but the three ratios are not all equal, so they are not similar.",
-        "SAS was chosen, but the equal angle is not between the two proportional sides; that is not enough to show similarity.",
+        "SAS was chosen, but the equal angle is not between the two proportional sides; the stated facts do not meet SAS.",
       ];
       return [B(`crit-${c}`, "conceptual", SIM, says[c], o.indexOf([3, 3, 1, 1, 2][c]))];
     },
@@ -4346,7 +4346,7 @@ function pyrpAns([m, a, s]: number[]) {
 
 // amsimc
 const SIMC = ["Similar by AA", "Similar by SSS", "Similar by SAS", "Not shown to be similar"];
-const SIMC_WHY = ["Two pairs of equal angles: AA", "All three pairs of sides are in the same ratio: SSS", "Two pairs of sides in the same ratio and the angles between them equal: SAS", "The three side ratios are not all equal, so the triangles are not similar", "Two sides are in proportion but the equal angle is not between them, so the facts do not show similarity"];
+const SIMC_WHY = ["Two pairs of equal angles: AA", "All three pairs of sides are in the same ratio: SSS", "Two pairs of sides in the same ratio and the angles between them equal: SAS", "The three side ratios are not all equal, so the triangles are not similar", "Two sides are in proportion but the equal angle is not between them, so the given facts do not directly meet AA, SSS or SAS"];
 const SCALES = [[2, 1], [3, 1], [3, 2], [5, 2], [4, 3], [5, 3]];
 function simcData([c, t, s]: number[]): { angles: number[]; sides: [number, number][]; included: boolean; text: string[] } {
   const [x, y, z] = SIM_TRIS[t];

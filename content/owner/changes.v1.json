@@ -5,6 +5,22 @@
   {
    "date": "2026-12-04",
    "status": "waiting for approval",
+   "title": "72 triangle similarity questions now say which rules to check",
+   "what": "Children decide whether the given facts directly meet AA, SSS or SAS, without having to work out any extra facts.",
+   "links": [
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    },
+    {
+     "label": "Try the questions",
+     "href": "/year/#try-skill=MATH.geometry.similarity"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "status": "waiting for approval",
    "title": "300 glass-width questions now ask about the glass they measure",
    "what": "The area and both dimensions now refer to the same pane of glass. Children use its area to find its width.",
    "links": [
