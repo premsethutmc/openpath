@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { chromium } from "playwright";
-import { createElement } from "react";
+import React, { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { problemOf } from "../../packages/learning/src/families.ts";
 import { decide } from "../../packages/learning/src/grade.ts";
@@ -10,6 +10,7 @@ import { Figure } from "../src/year/Figure.tsx";
 
 test("the phone ruler labels the tip at 3.1 cm and asks for 31 mm", async () => {
   const q = problemOf("gen:abmeas:2,3,1")!;
+  Object.assign(globalThis, { React }); // Node renders the JSX outside the Vite pipeline.
   const figure = renderToStaticMarkup(createElement(Figure, { v: q.figure! }));
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
   try {
