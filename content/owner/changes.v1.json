@@ -36,7 +36,9 @@
   },
   {
    "date": "2026-12-05",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "63102791a48914a37799394ac26abf453f20e2fb",
+   "pr": 466,
    "title": "Recovery now checks a division answered as a fraction, and a single times-table fact",
    "what": "When a Class 10 problem goes wrong because a division like 13 ÷ 6 was written as 2 (the remainder dropped), the app now asks that division on its own (answer 13/6 or 2 1/6), teaches dividing as a fraction, checks it twice, and goes back to the problem. When a times-table fact slipped (4 × 7 = 32), it now asks that fact alone, teaches it, rechecks it and goes back. If work stops for the day, the child also sees why it stopped and where to get help. In the Class 10 rehearsal, 476 of 1049 simulated mistakes are now found and fixed within 8 questions (was 383 of 1045): dropped halves 55 of 109 (was 19), times-table slips 60 of 135 (was 0).",
    "links": [
