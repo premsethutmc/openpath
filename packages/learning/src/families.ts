@@ -843,9 +843,9 @@ const F: Def[] = [
   },
   {
     // division-as-fraction@1: a whole number divided by a whole number, the answer written as a fraction or a mixed number
-    // (13 ÷ 6 = 13/6 = 2 1/6). The one question that asks such a division on its own: step-first recovery (step-first.ts) asks it
-    // when a problem's own division does not come out whole and its result does not end as a decimal (13 ÷ 6), where dropping the
-    // remainder (13 ÷ 6 = 2) is the slip. Not a module's pool (no domain): asked only for that gap, with the problem's own numbers
+    // (13 ÷ 6 = 13/6 = 2 1/6; 3 ÷ 17 = 3/17). The one question that asks such a division on its own: step-first recovery
+    // (step-first.ts) asks it when a problem's own division does not come out whole and its result does not end as a decimal, where
+    // dropping the remainder (13 ÷ 6 = 2; 3 ÷ 17 = 0) is the slip. Not a module's pool (no domain): asked only for that gap, with the problem's own numbers
     // or numbers next to them.
     id: "wdivf",
     contract: { kind: "value", statement: ([a, b]) => `${a}/${b}` },
@@ -854,14 +854,14 @@ const F: Def[] = [
     competency: "MATH.number.fraction-multiply",
     type: "fraction",
     parse: () => null,
-    // [a, b]: a ÷ b, b from 2 to 30, a from 1 to 300, not a multiple of b (a whole quotient is long division's)
-    reject: ([a, b]) => (b < 2 || b > 30 || a < 1 || a > 300 || a % b === 0 ? "Only a ÷ b with b from 2 to 30 and a from 1 to 300, not a multiple of b, is supported." : null),
-    prompt: ([a, b]) => `${a} ÷ ${b} = ? (Write the answer as a fraction or a mixed number.)`,
+    // [a, b]: a ÷ b, b from 2 to 99, a from 1 to 9999, not a multiple of b (a whole quotient is long division's)
+    reject: ([a, b]) => (b < 2 || b > 99 || a < 1 || a > 9999 || a % b === 0 ? "Only a ÷ b with b from 2 to 99 and a from 1 to 9999, not a multiple of b, is supported." : null),
+    prompt: ([a, b]) => `${a} ÷ ${b} = ? (Write the answer as a fraction${a > b ? " or a mixed number" : ""}.)`,
     solve: ([a, b]) => ({ steps: [{ id: "over", op: "divide", competency: "MATH.number.fraction-multiply", inputs: [a, b], value: a / b }], answer: a / b }),
     // independent: the answer taken b times, added up, gives a
     validate: ([a, b], v) => typeof v === "number" && near([...Array(b)].reduce((s) => s + v, 0), a),
     bugs: ([a, b]) => [
-      ...(a > b ? [{ id: "dropped-remainder", kind: "procedural" as const, competency: "MATH.number.fraction-multiply", says: `Only the whole part was kept: ${a} ÷ ${b} is ${Math.floor(a / b)} with ${a % b} left over, and the ${a % b} left over is ${a % b}/${b} more.`, predict: Math.floor(a / b) }] : []),
+      { id: "dropped-remainder", kind: "procedural" as const, competency: "MATH.number.fraction-multiply", says: a > b ? `Only the whole part was kept: ${a} ÷ ${b} is ${Math.floor(a / b)} with ${a % b} left over, and the ${a % b} left over is ${a % b}/${b} more.` : `${b} does not go into ${a} even once, but that does not make it 0: ${a} shared into ${b} equal parts is ${a}/${b} of one.`, predict: Math.floor(a / b) },
       { id: "upside-down", kind: "conceptual" as const, competency: "MATH.number.fraction-multiply", says: `The fraction was turned upside down: ${a} ÷ ${b} is ${a} shared into ${b} equal parts, which is ${a}/${b}, not ${b}/${a}.`, predict: b / a },
     ],
     variants: () => [],

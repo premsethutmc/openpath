@@ -33,6 +33,7 @@
  */
 import { assigned } from "./curriculum";
 import { latestReleases } from "./curricula";
+import { problemKeyOf } from "./families";
 import { graph } from "./graph";
 import type { Attempt, LearnerRecords } from "./records";
 import { DEC_OPS, DEC_PROD, ends, FR_ADD, FR_MUL, IA, identity, IM, keysOf, LDIV, MDAS, MMUL, MT, opKey, operationSkill, USES, type Step, type StepCheckDeps } from "./step-check";
@@ -49,9 +50,9 @@ export const LESSONS = 2;
 export const QUESTION_CAP = 45;
 
 /** the order gaps are probed in: results that are not whole numbers, regrouping, the sign rules, then the long methods */
-const RANK = [DEC_PROD, FR_MUL, FR_ADD, DEC_OPS, MDAS, IM, IA, MT, LDIV, MMUL];
-/** times-table facts probed, at most, in one problem (the first in step order): one question each, before the long methods that
- *  use them (a fact slipped inside 42 × 13 shows on the fact alone) */
+const RANK = [DEC_PROD, FR_MUL, FR_ADD, DEC_OPS, MDAS, IM, IA, LDIV, MMUL, MT];
+/** times-table facts probed, at most, in one problem (the first in step order), after every other calculation: a single fact is
+ *  far more often right than the cause (step-check USES), so it is asked only when nothing else was found */
 export const FACT_KEYS = 2;
 
 const nums = (s: Pick<Step, "inputs" | "value">) => (s.inputs.length === 2 && s.inputs.every((x) => typeof x === "number" && Number.isFinite(x)) && typeof s.value === "number" ? [s.inputs[0] as number, s.inputs[1] as number, s.value] : null);
@@ -59,6 +60,8 @@ const isWhole = (x: number) => Math.abs(x - Math.round(x)) <= 1e-9;
 
 /** a times-table fact worth a probe: both numbers from 3 to 12 and neither 10 (doubling, × 10 and × 1 are not where a fact slips) */
 const hardFact = ([a, b]: number[]) => [a, b].every((x) => x >= 3 && x <= 12 && x !== 10);
+/** the two numbers of a fact: 7 × 8 = 56 and 56 ÷ 7 = 8 are both the fact 7 × 8 (asked as "7 × 8 = ?", family mul) */
+const factOf = ([a, b, v]: number[]): [number, number] => (v === a * b ? [a, b] : [b, v]);
 /** `skill`: the skill taught for the gap; `asks`: the skills and keys whose questions probe and check it (the gap's own, and for a
  *  division that does not come out whole, both fraction and decimal division of those taught: 27 ÷ 30 is the same slip) */
 export interface Gap { skill: string; key: string; asks?: { skill: string; key: string }[] }
@@ -75,9 +78,9 @@ export function stepGap(s: Pick<Step, "op" | "inputs" | "value" | "competency" |
   const [a, b, v] = n;
   // division that does not come out whole: a decimal or a fraction, by what the class has been taught
   if (s.op === "divide" && a > 0 && b > 1 && isWhole(a) && isWhole(b) && !isWhole(v) && Math.abs(a / b - v) <= 1e-9 * Math.max(1, v)) {
-    // a result that does not end (13 ÷ 6) is fraction work only: probed with the division itself written as a fraction (wdivf,
-    // "13 ÷ 6 = ?", 13/6 or 2 1/6). Below 1 (5 ÷ 36, a probability) the division is the fraction itself: nothing is worked.
-    if (!ends(v)) return v > 1 && taught(FR_MUL) ? { skill: FR_MUL, key: "FR:divide" } : null;
+    // division-as-fraction@1: a result that does not end (13 ÷ 6; 3 ÷ 17, a probability) is fraction work only: probed with the
+    // division itself written as a fraction (wdivf, "13 ÷ 6 = ?": 13/6 or 2 1/6; "3 ÷ 17 = ?": 3/17, not 0)
+    if (!ends(v)) return taught(FR_MUL) ? { skill: FR_MUL, key: "FR:divide" } : null;
     const first = (k: string) => taught.first?.(k) ?? 0;
     const skill = [FR_MUL, DEC_PROD].filter(taught).sort((x, y) => first(x) - first(y))[0];
     const key = (k: string) => (k === DEC_PROD ? "DP:divide" : "FR:divide");
@@ -90,7 +93,7 @@ export function stepGap(s: Pick<Step, "op" | "inputs" | "value" | "competency" |
 }
 
 /** `whole`: the step divides two whole numbers (19 ÷ 2); a probe of the same shape is asked first */
-export interface Candidate extends Gap { size: number; whole: boolean; ends?: boolean; at?: [number, number] }
+export interface Candidate extends Gap { size: number; whole: boolean; ends?: boolean; at?: [number, number]; fact?: [number, number] }
 const wholeDivision = (x: number[] | null) => !!x && isWhole(x[0]) && isWhole(x[1]) && !isWhole(x[2]);
 /** the distinct keys a problem's steps would be probed on, in probing order */
 export function gapCandidates(steps: readonly Pick<Step, "op" | "inputs" | "value" | "competency" | "fractions">[], taught: Taught): Candidate[] {
@@ -99,7 +102,7 @@ export function gapCandidates(steps: readonly Pick<Step, "op" | "inputs" | "valu
     const g = stepGap(s, taught);
     if (!g || out.some((c) => c.key === g.key) || (g.skill === MT && out.filter((c) => c.skill === MT).length >= FACT_KEYS)) continue;
     const n = nums(s)!;
-    out.push({ ...g, size: Math.max(Math.abs(n[0]), Math.abs(n[1])), whole: s.op === "divide" && wholeDivision(n), ends: ends(n[2]), ...(s.op === "divide" && wholeDivision(n) ? { at: [n[0], n[1]] as [number, number] } : {}) });
+    out.push({ ...g, size: Math.max(Math.abs(n[0]), Math.abs(n[1])), whole: s.op === "divide" && wholeDivision(n), ends: ends(n[2]), ...(s.op === "divide" && wholeDivision(n) ? { at: [n[0], n[1]] as [number, number] } : {}), ...(g.skill === MT ? { fact: factOf(n) } : {}) });
   }
   const rank = (c: Candidate) => { const i = RANK.indexOf(c.skill); return i < 0 ? RANK.length : i; };
   return out.map((c, i) => ({ c, i })).sort((x, y) => rank(x.c) - rank(y.c) || x.i - y.i).map((x) => x.c);
@@ -160,11 +163,14 @@ const plainDivision = (d: StepFirstDeps, id: string) => d.stepsOf(id.replace(/:(
 /**
  * division-as-fraction@1: the questions that ask a whole-number division whose result does not end (13 ÷ 6) on its own, written
  * as a fraction (family wdivf): the problem's own division first, then the same divisor with the dividends next to it, then the
- * divisors next to it, every one not ending either. No module's pool asks it (a fraction question writes 13/6, it does not divide).
+ * divisors next to it, every one not ending either and on the same side of 1. No module's pool asks it (a fraction question writes 13/6, it does not divide).
  */
+/** the numbers family wdivf asks (its reject) */
+const WDIVF = { a: 9999, b: 99 };
 export function divisionProbes(a: number, b: number): string[] {
   const out: string[] = [];
-  const add = (x: number, y: number) => { if (y >= 2 && y <= 30 && x > y && x <= 300 && x % y !== 0 && !ends(x / y) && !out.includes(`gen:wdivf:${x},${y}`)) out.push(`gen:wdivf:${x},${y}`); };
+  // the same side of 1 as the problem's own (above it, a whole part to keep; below it, a fraction of one)
+  const add = (x: number, y: number) => { if (y >= 2 && y <= WDIVF.b && x >= 1 && x <= WDIVF.a && x > y === a > b && x % y !== 0 && !ends(x / y) && !out.includes(`gen:wdivf:${x},${y}`)) out.push(`gen:wdivf:${x},${y}`); };
   add(a, b);
   for (let k = 1; k <= 12; k++) { add(a + k, b); add(a - k, b); }
   for (let k = 1; k <= 6; k++) for (const y of [b + k, b - k]) for (let x = a; x <= a + y; x++) add(x, y);
@@ -172,12 +178,13 @@ export function divisionProbes(a: number, b: number): string[] {
 }
 /** a plain times-table fact in the prompt ("4 × 7 = ?"), not a missing number or a fact built from others */
 const plainFact = (d: StepFirstDeps, id: string) => /^\s*\d+ [×÷] \d+ = \?\s*$/.test(d.prompt?.(id) ?? "");
-function pick(c: Candidate, d: StepFirstDeps, avoid: string): string | undefined {
+function pick(c: Candidate, d: StepFirstDeps, avoid: string, seen: ReadonlySet<string> = new Set()): string | undefined {
   const found: { id: string; score: number }[] = [];
-  const own = c.at && c.ends === false && c.key === "FR:divide" ? divisionProbes(c.at[0], c.at[1]) : [];
+  const own = c.at && c.ends === false && c.key === "FR:divide" ? divisionProbes(c.at[0], c.at[1]) : c.fact ? [`gen:mul:${c.fact[0]},${c.fact[1]}`, `gen:mul:${c.fact[1]},${c.fact[0]}`] : [];
   // at most 60 fresh questions of each skill that asks the gap are weighed
   for (const id of [...own, ...asks(c).flatMap((x) => d.candidates(x.skill).filter((q) => keysOf(q, d).has(x.key) && d.askable(q)).slice(0, 60))]) {
-    if (id.replace(/:(mc|w)$/, "") === avoid || !d.askable(id) || found.some((f) => f.id === id)) continue;
+    // freshness@2: never the same problem as one already answered since the first try (4 × 8 after 8 × 4 in the same family)
+    if (id.replace(/:(mc|w)$/, "") === avoid || !d.askable(id) || found.some((f) => f.id === id) || seen.has(problemKeyOf(id))) continue;
     const ks = keysOf(id, d).size;
     const steps = d.stepsOf(id.replace(/:(mc|w)$/, ""));
     const st = steps.map(nums).filter((x): x is number[] => !!x);
@@ -198,6 +205,7 @@ export function stepFirst(original: string, records: LearnerRecords, firstTryAt:
   if (!cands.length) return null;
   const onKey = (c: Candidate) => (a: Attempt) => a.at > firstTryAt && a.questionId.replace(/:(mc|w)$/, "") !== base && d.independent(a) && asksGap(c, d, a.questionId);
   const unreadOn = (c: Candidate, after: string) => (records.unresolved ?? []).filter((u) => u.at > after && asksGap(c, d, u.questionId)).length;
+  const seen = new Set(records.attempts.filter((a) => a.at > firstTryAt).map((a) => problemKeyOf(a.questionId)));
   let probed = 0;
   for (const c of cands) {
     const on = records.attempts.filter(onKey(c));
@@ -206,7 +214,7 @@ export function stepFirst(original: string, records: LearnerRecords, firstTryAt:
       if (on.length) { probed++; continue; }
       if (probed >= PROBE_LIMIT) return null;
       if (unreadOn(c, firstTryAt) >= 2) continue;
-      const q = pick(c, d, base);
+      const q = pick(c, d, base, seen);
       if (!q) continue;
       return { ask: q, skill: c.skill, key: c.key, stage: "probe" };
     }
@@ -218,7 +226,7 @@ export function stepFirst(original: string, records: LearnerRecords, firstTryAt:
     if (after.some((a) => !d.right(a))) return lessons.length < LESSONS ? { teach: c.skill, key: c.key, since: wrong.at } : { stop: c.skill, key: c.key };
     if (after.length >= CHECKS) return { back: c.skill, key: c.key };
     if (unreadOn(c, last) >= 2) return after.length ? { back: c.skill, key: c.key } : { stop: c.skill, key: c.key };
-    const q = pick(c, d, base);
+    const q = pick(c, d, base, seen);
     return q ? { ask: q, skill: c.skill, key: c.key, stage: "check" } : { back: c.skill, key: c.key };
   }
   return null;
