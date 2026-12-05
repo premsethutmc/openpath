@@ -5,6 +5,22 @@
   {
    "date": "2026-12-05",
    "status": "waiting for approval",
+   "title": "Recovery checks the topic of a repeated mistake first",
+   "what": "When answers to two different questions fit the same topic mistake, the child can get a matching lesson and two fresh checks before returning to the original question.",
+   "links": [
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    },
+    {
+     "label": "Try trigonometric identities",
+     "href": "/year/#try-skill=MATH.trigonometry.identities"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "status": "waiting for approval",
    "title": "324 ruler questions now explain the units",
    "what": "Every number on the ruler is in centimetres. Each small space is one millimetre. Children give the pencil length in millimetres.",
    "links": [
