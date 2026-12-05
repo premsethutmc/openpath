@@ -274,13 +274,13 @@ test("14 forged or altered review metadata cannot bypass eligibility", () => {
   }
 });
 
-test("Class 10 topic recovery requires an educator-approved revision in supervised evaluation", () => {
+for (const mode of ["demonstration", "supervised-evaluation"] as const) test(`Class 10 topic recovery requires the matching educator-approved revision in ${mode}`, () => {
   const simulate = () => rehearse("gen:ansecpt:4,1,0,0", slipById("trigSameConjugate")).run;
-  const paused = within("supervised-evaluation", null, simulate);
+  const paused = within(mode, null, simulate);
   assert.equal(paused.termination?.phase, "escalate");
   assert.match(paused.termination?.reason ?? "", /teacher or parent/);
   assert.ok(!paused.rows.some(row => row.prompt.startsWith("LESSON")));
-  const allowed = within("supervised-evaluation", approved(m => m.competency === "MATH.trigonometry.identities"), simulate);
+  const allowed = within(mode, approved((m, s) => m.competency === "MATH.trigonometry.identities" && s.id === "reciprocal_pair"), simulate);
   const lesson = allowed.rows.findIndex(row => row.prompt === "LESSON reciprocal_pair");
   assert.ok(lesson > 0);
   assert.deepEqual(allowed.rows.slice(lesson + 1, lesson + 4).map(row => [row.phase, row.right]),

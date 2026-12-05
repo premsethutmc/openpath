@@ -124,6 +124,14 @@ export function approvalDigest(id: string, r: Pick<ExplanationRevision, "content
 // one process) sees one state, as review.ts and evidence.ts do
 // the app's mode is fixed at build time (frontend scripts/build.mjs defines __OPENPATH_TEACHING_MODE__); never set from the page
 declare const __OPENPATH_TEACHING_MODE__: string | undefined;
+// The Year build fixes __OPENPATH_TEACHING_MODE__ at compile time. Its bundle
+// eliminates the Node-only rehearsal branch, including the environment lookup.
+export const internalTopicDemonstration = () =>
+  typeof __OPENPATH_TEACHING_MODE__ === "undefined" && typeof window === "undefined" &&
+  typeof process !== "undefined" && process.release?.name === "node" &&
+  process.env.OPENPATH_INTERNAL_TOPIC_DEMO === "1" && teachingMode() === "demonstration";
+
+export const topicReferral = "Go through this problem with a teacher or parent.";
 const buildMode = (): TeachingMode => (typeof __OPENPATH_TEACHING_MODE__ !== "undefined" && __OPENPATH_TEACHING_MODE__ === "supervised-evaluation" ? "supervised-evaluation" : "demonstration");
 const G = globalThis as { __openpathExplanationReview?: { registry: ExplanationRegistry; index: Map<string, ExplanationRecord>; mode: TeachingMode; blocked: Set<string> } };
 const state = (G.__openpathExplanationReview ??= (() => { const r = registryData as unknown as ExplanationRegistry; return { registry: r, index: new Map(r.entries.map((e) => [e.id, e])), mode: buildMode(), blocked: new Set((blocklistData as Blocklist).entries.map((b) => `${b.id}@${b.contentHash}`)) }; })());
@@ -232,7 +240,7 @@ export function contentEligibility(module: Module | null | undefined, strategy: 
   if (strategy!.addresses !== undefined && addressedMisconception(strategy!) === null) meta.push("explicit misconception target is not supported by its task instances");
   const integrity = [...meta, ...approvalIntegrity(rec!, rev!, reg)];
   add("integrity", !integrity.length, integrity.length ? integrity.join("; ") : "review metadata consistent");
-  const allowed = MODE_POLICY[m].statuses.includes(rev!.status) && (m === "demonstration" || rev!.scope.includes(m));
+  const allowed = (!strategy!.requiresEducatorApproval || rev!.status === "approved" || internalTopicDemonstration()) && MODE_POLICY[m].statuses.includes(rev!.status) && (m === "demonstration" || rev!.scope.includes(m));
   add("approved-for-usage", allowed, allowed ? `${rev!.status} may be shown in ${m}` : `${rev!.status} may not be shown in ${m}`);
   const sameSkill = req.competency === module!.competency && rec!.competency === req.competency;
   add("competency", sameSkill, sameSkill ? "explanation is for the skill being taught" : `explanation is for ${module!.competency}, not ${req.competency}`);

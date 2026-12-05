@@ -54,6 +54,7 @@ export interface BlueprintScreen extends Screen {
   worked?: boolean;
 }
 export interface BlueprintStrategy {
+  requiresEducatorApproval?: true;
   /** Replace one existing template strategy in place, keeping its record ID and question family. */
   replaceTemplateStrategy?: boolean;
   /** Explicit scoped strategies preserve candidate instances instead of redrawing them. */
@@ -200,7 +201,7 @@ export function synthesise(bp: Blueprint, blueprintVersion: string): Synthesised
       for (const sc of st.screens) {
         if (exposureKey(sc.instance!) === exposureKey(st.check!)) throw new Error(`${LIBRARY_POLICY}: ${st.id}: check repeats shown example`);
       }
-      const candidate: Strategy = { id: st.id, title: st.title, kind: st.kind, needs: [], scope: st.scope,
+      const candidate: Strategy = { ...(st.requiresEducatorApproval ? { requiresEducatorApproval: true } : {}), id: st.id, title: st.title, kind: st.kind, needs: [], scope: st.scope,
         ...(st.addresses !== undefined ? { addresses: st.addresses } : {}), screens: st.screens, guided: st.guided!, check: st.check! };
       const problems = strategyScopeProblems(base, candidate);
       if (problems.length) throw new Error(`${LIBRARY_POLICY}: ${st.id}: ${problems.join('; ')}`);

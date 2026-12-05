@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import test, { before, after } from "node:test";
 import { problemKeyOf, problemOf } from "../../../packages/learning/src/families";
 import { rehearse, slipById } from "../../../packages/learning/src/lab/rehearsal";
+
+// These journeys measure lesson effectiveness inside the Node rehearsal only.
+const previousDemo = process.env.OPENPATH_INTERNAL_TOPIC_DEMO;
+before(() => { process.env.OPENPATH_INTERNAL_TOPIC_DEMO = "1"; });
+after(() => { if (previousDemo === undefined) delete process.env.OPENPATH_INTERNAL_TOPIC_DEMO; else process.env.OPENPATH_INTERNAL_TOPIC_DEMO = previousDemo; });
 
 test("a repeated conjugate error leads to the identities lesson and two fresh unaided checks before return", () => {
   const original = "gen:ansecpt:4,1,0,0";

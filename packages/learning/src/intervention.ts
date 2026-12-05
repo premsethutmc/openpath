@@ -1,3 +1,4 @@
+import { internalTopicDemonstration, topicReferral } from "./explanation-review";
 import { alignmentActive, followupCompatible, qualifiedFollowup } from "./method-alignment";
 import { taughtExposureKeys } from "./teaching-exposure";
 /**
@@ -683,7 +684,7 @@ function moduleStep(competency: string, records: LearnerRecords, ev: SkillEviden
   if (established?.confirm && !answered(records, established.confirm)) return { ...base, phase: "verify", question: established.confirm, diagnosis: d, reason: "Your answers can come about in more than one way. First one question on this step on its own." };
   if (established?.topicQuestion && established.id) {
     const strategy = topicLesson(m, established.topicQuestion, established.id, records);
-    if (!strategy) return { ...base, phase: "pause", diagnosis: d, reason: NO_EXPLANATION() };
+    if (!strategy) return { ...base, phase: "pause", diagnosis: d, reason: topicReferral };
     const evidence = establishedIds(competency, records);
     return { ...base, phase: "chapter", diagnosis: d, strategy, teachingReview: teachingStatus(m, strategy),
       contentReview: contentReviewOf(m, strategy, evidence), reason: "Here is how to work this kind of question. Then try two new ones on your own." };
@@ -1314,7 +1315,8 @@ export const returnAfterSupport = (records: LearnerRecords, lastTryAt: string, t
 function topicLesson(m: Module, original: string, bug: string, records: LearnerRecords): Strategy | undefined {
   const evidence = establishedIds(m.competency, records);
   return m.strategies.find(s => teachingMatchesMisconception(s, original, bug, m.competency, m.competency)
-    && scopeAllows(m, s, records) && teachable(m, s, evidence));
+    && scopeAllows(m, s, records) && teachable(m, s, evidence)
+    && (internalTopicDemonstration() || contentEligibility(m, s, { competency: m.competency, mode: "supervised-evaluation", misconceptionEvidence: evidence }).educatorApproved));
 }
 
 /** The inverse family has a proven distinct wrong formula when its cross term is nonzero.
@@ -1349,9 +1351,10 @@ function ownTopicRecovery(original: string, first: Attempt, records: LearnerReco
   const evidence = observations[0];
   if (evidence && (!independentAttempt(evidence) || topicReading(evidence.questionId, bug.id, evidence.response).reading !== "predicted")) return null;
   const lesson = topicLesson(m, original, bug.id, records);
-  if (!lesson) return m.strategies.some(s => teachable(m, s, establishedIds(m.competency, records))) ? null
+  if (!lesson && evidence && !internalTopicDemonstration()) return { phase: "escalate", active: m.competency, reason: topicReferral };
+  if (!lesson && internalTopicDemonstration()) return m.strategies.some(s => teachable(m, s, establishedIds(m.competency, records))) ? null
     : { phase: "escalate", active: m.competency, reason: NO_EXPLANATION() };
-  if (evidence) {
+  if (evidence && lesson) {
     const taught = records.teaching.find(t => t.at > evidence.at && t.competency === m.competency && t.strategy === lesson.id);
     if (!taught) return { phase: "teach", active: m.competency, established: { topicQuestion: original, kind: bug.kind, id: bug.id, says: NEUTRAL_CLAIM }, reason: "Let’s work through this kind of problem." };
     const checked = observations.filter(a => a.at > taught.at);
@@ -1364,7 +1367,7 @@ function ownTopicRecovery(original: string, first: Attempt, records: LearnerReco
   const next = phasePool(pr.family, "check").find(id => !seen.has(problemKeyOf(id)) && deps.askable(id)
     && topicReading(id, bug.id).discriminates);
   return next ? { phase: "investigate", active: m.competency, question: next, context: ctx,
-    reason: evidence ? "Try a fresh question on the same idea on your own." : "Try one more question on this idea before we choose what to practise." } : null;
+    reason: evidence ? "Try a fresh question on the same idea on your own." : "Try one more question on this idea before we choose what to practise." } : !lesson && !internalTopicDemonstration() ? { phase: "escalate", active: m.competency, reason: topicReferral } : null;
 }
 
 export function recovery(originalQid: string, records: LearnerRecords, evidence: (id: string) => SkillEvidence, now: number, session: string): RecoveryState {

@@ -6347,6 +6347,7 @@
    "strategies": [
     {
      "id": "read_ordered_pairs",
+     "requiresEducatorApproval": true,
      "title": "Read each position in an ordered pair",
      "kind": "conceptual",
      "scope": {

@@ -1108,6 +1108,7 @@
     },
     {
      "id": "both_factors",
+     "requiresEducatorApproval": true,
      "title": "Set each factor equal to zero",
      "kind": "conceptual",
      "needs": [],
@@ -1127,6 +1128,7 @@
     },
     {
      "id": "requested_quantity",
+     "requiresEducatorApproval": true,
      "title": "Match the root to the quantity requested",
      "kind": "conceptual",
      "needs": [],
