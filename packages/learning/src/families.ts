@@ -1113,6 +1113,7 @@ const F: Def[] = [
     bugs: ([a, u, c]) => [
       { id: "additive", kind: "conceptual", competency: "MATH.number.proportion", says: `The change in the number of pencils (${Math.abs(c - a)}) was ${c > a ? "added to" : "taken from"} the price; every pencil costs the same, so find the price of one pencil and multiply it by ${c}.`, predict: a * u + (c - a) > 0 ? a * u + (c - a) : null },
       { id: "no-unit", kind: "procedural", competency: "MATH.number.proportion", says: `The total for ${a} was multiplied by ${c}; first find the price of one pencil.`, predict: a * u * c },
+      { id: "inverse-price", kind: "conceptual", competency: "MATH.number.proportion", says: "At a fixed price per pencil, buying more pencils increases the total in the same proportion.", predict: a * u * a / c },
     ].filter((b) => b.predict !== null) as Bug[],
     variants: (p) => pairs(p, [[2, 6], [2, 9], [2, 9]], ([a, , c]) => a !== c).slice(0, 80),
     stepWhy: (s) => (s.id === "unit"

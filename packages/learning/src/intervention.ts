@@ -1325,7 +1325,7 @@ function ownTopicRecovery(original: string, first: Attempt, records: LearnerReco
   const matches = pr.bugs.filter(b => probeReading(original, b.id, first.response).reading === "predicted");
   const bug = matches[0];
   // Families with contrast requirements keep their existing investigation.
-  if (matches.length !== 1 || bug.evidence || bug.competency !== pr.competency || bug.kind === "prerequisite") return null;
+  if (matches.length !== 1 || bug.evidence || bug.competency !== pr.competency || bug.kind !== "conceptual") return null;
   const m = moduleFor(pr.competency);
   if (!m) return null;
   const ctx = `topic-check:${original}`;

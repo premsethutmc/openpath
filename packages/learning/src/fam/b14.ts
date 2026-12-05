@@ -2223,13 +2223,13 @@ export const B14: Def[] = [
       const ans = secptAns(p, q, ask);
       const [A, B] = f === 0 ? ["sec θ", "tan θ"] : ["cosec θ", "cot θ"];
       const out: Bug[] = [];
-      out.push({ id: "same-conjugate", kind: "conceptual", competency: IDN,
-        says: `The sum and the difference multiply to one. If the sum is ${probText(p, q)}, use its reciprocal for the difference.`,
-        predict: ask < 2 ? k : 0 });
       if (ask === 0) out.push({ id: "sum-not-product", kind: "conceptual", competency: IDN, says: `${A.split(" ")[0]}²θ − ${B.split(" ")[0]}²θ = 1 was used as if (${A} + ${B}) + (${A} − ${B}) = 1; it factorises as a product: (${A} + ${B})(${A} − ${B}) = 1.`, predict: 1 - k });
       if (ask === 1 || ask === 2) out.push({ id: "not-halved", kind: "procedural", competency: IDN, says: `The two equations were ${ask === 1 ? "added" : "subtracted"} but the result was not halved: that gives 2${ask === 1 ? A : B}.`, predict: 2 * ans });
       if (ask === 1 || ask === 2) out.push({ id: "add-subtract-swapped", kind: "procedural", competency: IDN, says: `The equations were ${ask === 1 ? "subtracted" : "added"}; ${ask === 1 ? `adding cancels ${B} and leaves 2${A}` : `subtracting cancels ${A} and leaves 2${B}`}.`, predict: secptAns(p, q, ask === 1 ? 2 : 1) });
       if (ask === 3) out.push({ id: "upside-down", kind: "recall", competency: TR, says: `The ratio was turned upside down: ${SECPT[f].asks[3]} = ${B} ÷ ${A}.`, predict: 1 / ans });
+      out.push({ id: "same-conjugate", kind: "conceptual", competency: IDN,
+        says: `The sum and the difference multiply to one. If the sum is ${probText(p, q)}, use its reciprocal for the difference.`,
+        predict: ask < 2 ? k : 0 });
       return out.filter((b) => b.predict === null || !close(b.predict as number, ans));
     },
     distractors: ([p, q, f, ask]) => {
