@@ -1259,6 +1259,7 @@ const auqsplit = F({
     return v.every((x) => Math.abs(A * x * x + B * x + C) < 1e-9);
   },
   bugs: ([a, b, c, d]) => [
+    bug("only-larger-root", "conceptual", QUAD, "A product of two factors equals zero when either factor is zero. Solve both equations and give both roots.", [Math.max(-b / a, -d / c)]),
     bug("signs-of-roots", "procedural", LIN, "The numbers in the brackets were taken as the roots with their signs; ax + b = 0 gives x = −b/a.", [b / a, d / c]),
     bug("not-divided", "procedural", LIN, "The coefficient of x in each bracket was not divided out: ax + b = 0 gives x = −b/a, not −b.", b !== d ? [-b, -d] : null),
     bug("inverted", "procedural", LIN, "The fraction was turned upside down: ax + b = 0 gives x = −b/a, not −a/b.", b !== 0 && d !== 0 && !near(a / b, c / d) ? [-a / b, -c / d] : null),
@@ -1476,7 +1477,7 @@ const auqwp = F({
     const who = nm(x + s);
     return [
       bug("kept-impossible-root", "conceptual", "MATH.reasoning.model-selection", "The negative root of the equation was given; a number of years, a speed or a positive number cannot be negative, so that root is rejected.", other),
-      bug("other-quantity", "procedural", QUAD, k === 2 ? "The faster speed was given; the question asks for the usual speed." : k === 1 ? `${who}'s age was given; the question asks for the brother's.` : "The larger number was given; the question asks for the smaller one.", k === 0 ? x + 1 : x + s),
+      { ...bug("other-quantity", "procedural", QUAD, k === 2 ? "The faster speed was given; the question asks for the usual speed." : k === 1 ? `${who}'s age was given; the question asks for the brother's.` : "The larger number was given; the question asks for the smaller one.", k === 0 ? x + 1 : x + s), teachInFamily: true },
     ];
   },
   stepWhy: (s) => {

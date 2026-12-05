@@ -1317,6 +1317,18 @@ function topicLesson(m: Module, original: string, bug: string, records: LearnerR
     && scopeAllows(m, s, records) && teachable(m, s, evidence));
 }
 
+/** The inverse family has a proven distinct wrong formula when its cross term is nonzero.
+ * Match only that literal sequence of tokens. No numerical expression sampling is evidence. */
+function topicReading(qid: string, bug: string, response?: string) {
+  const ordinary = probeReading(qid, bug, response);
+  if (ordinary.discriminates || bug !== "cross-product-sign") return ordinary;
+  const p = problemOf(qid);
+  const prediction = p?.bugs.find(b => b.id === bug)?.predict;
+  if (p?.family !== "apinvf" || p.type !== "expression" || typeof prediction !== "string") return ordinary;
+  const tokens = (s: string) => s.replace(/−/g, "-").match(/\d+|[^\s]/gu)?.join(" ");
+  return { discriminates: true, reading: response === undefined ? null : tokens(response) === tokens(prediction) ? "predicted" : "other" };
+}
+
 /** Confirm the initial answer pattern on another problem before offering instruction. A match
  * chooses what to practise; the ordinary teaching gate still decides which lessons can be shown. */
 function ownTopicRecovery(original: string, first: Attempt, records: LearnerRecords): Partial<RecoveryState> | null {
@@ -1325,7 +1337,7 @@ function ownTopicRecovery(original: string, first: Attempt, records: LearnerReco
   if (gradeOf(records) !== 10) return null;
   const pr = problemOf(original);
   if (!pr || !independentAttempt(first) || first.activity === "retention") return null;
-  const matches = pr.bugs.filter(b => probeReading(original, b.id, first.response).reading === "predicted");
+  const matches = pr.bugs.filter(b => topicReading(original, b.id, first.response).reading === "predicted");
   const bug = matches[0];
   // Families with contrast requirements keep their existing investigation.
   if (matches.length !== 1 || bug.evidence || (!bug.teachInFamily && (bug.competency !== pr.competency || bug.kind !== "conceptual"))) return null;
@@ -1335,7 +1347,7 @@ function ownTopicRecovery(original: string, first: Attempt, records: LearnerReco
   const observations = records.attempts.filter(a => a.at > first.at && a.context === ctx);
   if (records.unresolved.some(u => u.context === ctx && u.at > first.at)) return null;
   const evidence = observations[0];
-  if (evidence && (!independentAttempt(evidence) || probeReading(evidence.questionId, bug.id, evidence.response).reading !== "predicted")) return null;
+  if (evidence && (!independentAttempt(evidence) || topicReading(evidence.questionId, bug.id, evidence.response).reading !== "predicted")) return null;
   const lesson = topicLesson(m, original, bug.id, records);
   if (!lesson) return m.strategies.some(s => teachable(m, s, establishedIds(m.competency, records))) ? null
     : { phase: "escalate", active: m.competency, reason: NO_EXPLANATION() };
@@ -1350,7 +1362,7 @@ function ownTopicRecovery(original: string, first: Attempt, records: LearnerReco
   const seen = presentedProblems(records, moduleFor);
   const deps = stepDeps(records);
   const next = phasePool(pr.family, "check").find(id => !seen.has(problemKeyOf(id)) && deps.askable(id)
-    && probeReading(id, bug.id).discriminates);
+    && topicReading(id, bug.id).discriminates);
   return next ? { phase: "investigate", active: m.competency, question: next, context: ctx,
     reason: evidence ? "Try a fresh question on the same idea on your own." : "Try one more question on this idea before we choose what to practise." } : null;
 }
