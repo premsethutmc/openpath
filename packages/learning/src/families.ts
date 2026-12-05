@@ -842,32 +842,6 @@ const F: Def[] = [
     teach: { idea: "k × a/b means k lots of a/b: the pieces stay the same size, there are just more of them.", method: "Multiply the top (the number of pieces) by the whole number and keep the bottom (the size of each piece) the same.", visual: ([a, b, k]) => (k <= 12 && b <= 12 ? { type: "grid", rows: k, cols: b, perRow: a } : null) },
   },
   {
-    // division-as-fraction@1: a whole number divided by a whole number, the answer written as a fraction or a mixed number
-    // (13 ÷ 6 = 13/6 = 2 1/6; 3 ÷ 17 = 3/17). The one question that asks such a division on its own: step-first recovery
-    // (step-first.ts) asks it when a problem's own division does not come out whole and its result does not end as a decimal, where
-    // dropping the remainder (13 ÷ 6 = 2; 3 ÷ 17 = 0) is the slip. Not a module's pool (no domain): asked only for that gap, with the problem's own numbers
-    // or numbers next to them.
-    id: "wdivf",
-    arity: 2,
-    title: "A division written as a fraction",
-    competency: "MATH.number.fraction-multiply",
-    type: "fraction",
-    parse: () => null,
-    // [a, b]: a ÷ b, b from 2 to 99, a from 1 to 9999, not a multiple of b (a whole quotient is long division's)
-    reject: ([a, b]) => (b < 2 || b > 99 || a < 1 || a > 9999 || a % b === 0 ? "Only a ÷ b with b from 2 to 99 and a from 1 to 9999, not a multiple of b, is supported." : null),
-    prompt: ([a, b]) => `${a} ÷ ${b} = ? (Write the answer as a fraction${a > b ? " or a mixed number" : ""}.)`,
-    solve: ([a, b]) => ({ steps: [{ id: "over", op: "divide", competency: "MATH.number.fraction-multiply", inputs: [a, b], value: a / b }], answer: a / b }),
-    // independent: the answer taken b times, added up, gives a
-    validate: ([a, b], v) => typeof v === "number" && near([...Array(b)].reduce((s) => s + v, 0), a),
-    bugs: ([a, b]) => [
-      { id: "dropped-remainder", kind: "procedural" as const, competency: "MATH.number.fraction-multiply", says: a > b ? `Only the whole part was kept: ${a} ÷ ${b} is ${Math.floor(a / b)} with ${a % b} left over, and the ${a % b} left over is ${a % b}/${b} more.` : `${b} does not go into ${a} even once, but that does not make it 0: ${a} shared into ${b} equal parts is ${a}/${b} of one.`, predict: Math.floor(a / b) },
-      { id: "upside-down", kind: "conceptual" as const, competency: "MATH.number.fraction-multiply", says: `The fraction was turned upside down: ${a} ÷ ${b} is ${a} shared into ${b} equal parts, which is ${a}/${b}, not ${b}/${a}.`, predict: b / a },
-    ],
-    variants: () => [],
-    stepWhy: () => ["A fraction is a division: the top number shared into as many equal parts as the bottom number says, so nothing is left over."],
-    explain: (s) => `${s.inputs[0]} shared into ${s.inputs[1]} equal parts: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.inputs[0]}/${s.inputs[1]}${Number(s.inputs[0]) > Number(s.inputs[1]) ? ` = ${Math.floor(Number(s.inputs[0]) / Number(s.inputs[1]))} ${Number(s.inputs[0]) % Number(s.inputs[1])}/${s.inputs[1]}` : ""}`,
-  },
-  {
     id: "faddu",
     contract: { kind: "value", statement: ([a, b, c, d]) => `${a}/${b}+${c}/${d}` },
     arity: 4,
@@ -1446,6 +1420,34 @@ for (const f of DOMAIN_FAMILIES) {
   F.push(f);
   V2.add(f.id);
 }
+// division-as-fraction@1: registered last, so the families before it keep their places (samples taken by position)
+const WDIVF: Def = {
+  // division-as-fraction@1: a whole number divided by a whole number, the answer written as a fraction or a mixed number
+  // (13 ÷ 6 = 13/6 = 2 1/6; 3 ÷ 17 = 3/17). The one question that asks such a division on its own: step-first recovery
+  // (step-first.ts) asks it when a problem's own division does not come out whole and its result does not end as a decimal, where
+  // dropping the remainder (13 ÷ 6 = 2; 3 ÷ 17 = 0) is the slip. Not a module's pool (no domain): asked only for that gap, with the problem's own numbers
+  // or numbers next to them.
+  id: "wdivf",
+  arity: 2,
+  title: "A division written as a fraction",
+  competency: "MATH.number.fraction-multiply",
+  type: "fraction",
+  parse: () => null,
+  // [a, b]: a ÷ b, b from 2 to 99, a from 1 to 9999, not a multiple of b (a whole quotient is long division's)
+  reject: ([a, b]) => (b < 2 || b > 99 || a < 1 || a > 9999 || a % b === 0 ? "Only a ÷ b with b from 2 to 99 and a from 1 to 9999, not a multiple of b, is supported." : null),
+  prompt: ([a, b]) => `${a} ÷ ${b} = ? (Write the answer as a fraction${a > b ? " or a mixed number" : ""}.)`,
+  solve: ([a, b]) => ({ steps: [{ id: "over", op: "divide", competency: "MATH.number.fraction-multiply", inputs: [a, b], value: a / b }], answer: a / b }),
+  // independent: the answer taken b times, added up, gives a
+  validate: ([a, b], v) => typeof v === "number" && near([...Array(b)].reduce((s) => s + v, 0), a),
+  bugs: ([a, b]) => [
+    { id: "dropped-remainder", kind: "procedural" as const, competency: "MATH.number.fraction-multiply", says: a > b ? `Only the whole part was kept: ${a} ÷ ${b} is ${Math.floor(a / b)} with ${a % b} left over, and the ${a % b} left over is ${a % b}/${b} more.` : `${b} does not go into ${a} even once, but that does not make it 0: ${a} shared into ${b} equal parts is ${a}/${b} of one.`, predict: Math.floor(a / b) },
+    { id: "upside-down", kind: "conceptual" as const, competency: "MATH.number.fraction-multiply", says: `The fraction was turned upside down: ${a} ÷ ${b} is ${a} shared into ${b} equal parts, which is ${a}/${b}, not ${b}/${a}.`, predict: b / a },
+  ],
+  variants: () => [],
+  stepWhy: () => ["A fraction is a division: the top number shared into as many equal parts as the bottom number says, so nothing is left over."],
+  explain: (s) => `${s.inputs[0]} shared into ${s.inputs[1]} equal parts: ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.inputs[0]}/${s.inputs[1]}${Number(s.inputs[0]) > Number(s.inputs[1]) ? ` = ${Math.floor(Number(s.inputs[0]) / Number(s.inputs[1]))} ${Number(s.inputs[0]) % Number(s.inputs[1])}/${s.inputs[1]}` : ""}`,
+};
+F.push(WDIVF);
 // one registry of families however the module is loaded (test runners may load it twice): shared on globalThis
 const GF = globalThis as { __openpathFamilies?: Map<string, Def>; __openpathPools?: Map<string, { items: Problem[]; excluded: { params: number[]; reason: string }[]; ids: Set<string>; same: Map<string, string> }> };
 export const FAMILIES: Map<string, Def> = (GF.__openpathFamilies ??= new Map(F.map((f) => [f.id, f])));
