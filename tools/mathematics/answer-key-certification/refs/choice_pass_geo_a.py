@@ -574,16 +574,28 @@ def _seg_cross(p1, p2, p3, p4):
     return d1 * d2 < 0 and d3 * d4 < 0
 
 
-@judge('aiconvex', 'angles: the interior angles of a simple quadrilateral add to 360; convex iff all < 180, concave iff exactly one > 180, any angle = 180 degenerates the figure; coordinates: turn directions (cross products) of consecutive edges, crossing test for AB/CD and BC/DA. Degenerate (collinear / 180 degree) cases are reported as Ambiguous (convention-dependent)')
+_CONVENTION = 'For this question, four points with three in a straight line do not count as a quadrilateral.'
+_QUAD_OPTIONS = {'not': 'not a quadrilateral', 'convex': 'a convex quadrilateral',
+                 'concave': 'a non-convex (concave) quadrilateral'}
+
+
+@judge('aiconvex', 'Classify the displayed angles or consecutive coordinate turns, checking the labelled diagram and the stated convention for a straight angle.')
 def aiconvex(q, opts):
     p = nm(q['prompt'])
+    stated = '. ' + _CONVENTION + ' What shape' in p
+    if stated:
+        p = p.replace('. ' + _CONVENTION + ' What shape', '. What shape', 1)
+    if sorted(map(nm, opts)) != sorted(_QUAD_OPTIONS.values()):
+        return Defect('expected three distinct quadrilateral classifications')
     m = re.fullmatch(r'A closed path goes through four points A, B, C and D in order and back to A\. The angles inside the path at the four points are ∠A = (\d+)°, ∠B = (\d+)°, ∠C = (\d+)°, ∠D = (\d+)°\. What shape does the path make\?', p)
     if m:
         a = [int(m.group(i)) for i in (1, 2, 3, 4)]
-        if sum(a) != 360:
+        if sum(a) != 360 or min(a) <= 0 or max(a) >= 360:
+            return Defect('invalid interior angles')
+        if 180 in a:
+            if not stated:
+                return Ambiguous('straight-angle convention unspecified')
             k = 'not'
-        elif 180 in a:
-            return Ambiguous('an interior angle of exactly 180 degrees: the four points are not in general position (a triangle with an extra point on a side); "not a quadrilateral" (strict definition) vs a degenerate/weakly convex quadrilateral')
         elif max(a) > 180:
             k = 'concave'
         else:
@@ -594,20 +606,23 @@ def aiconvex(q, opts):
             return Unsupported('unparsed prompt')
         v = [int(x) for x in m.groups()]
         P = [(v[0], v[1]), (v[2], v[3]), (v[4], v[5]), (v[6], v[7])]
-        fp = {(pt[0], pt[1]) for pt in q['figure']['points'] and [(f[0], f[1]) for f in q['figure']['points']]}
-        if fp != set(P):
-            return Defect('figure points differ from the statement')
+        figure = q.get('figure') or {}
+        if len(set(P)) != 4 or figure.get('points') != [[x, y, label] for (x, y), label in zip(P, 'ABCD')]:
+            return Defect('expected four distinct corresponding labelled points')
+        if figure.get('segments') != [[list(P[i]), list(P[(i + 1) % 4])] for i in range(4)]:
+            return Defect('diagram edges differ from the stated path')
         cr = [_cross(P[i], P[(i + 1) % 4], P[(i + 2) % 4]) for i in range(4)]
-        if any(c == 0 for c in cr):
-            return Ambiguous('three consecutive vertices are collinear: the path is a triangle with an extra point on a side; "not a quadrilateral" (strict definition) vs a degenerate/weakly convex quadrilateral')
-        if _seg_cross(P[0], P[1], P[2], P[3]) or _seg_cross(P[1], P[2], P[3], P[0]):
+        if 0 in cr:
+            if not stated:
+                return Ambiguous('collinear-point convention unspecified')
+            k = 'not'
+        elif _seg_cross(P[0], P[1], P[2], P[3]) or _seg_cross(P[1], P[2], P[3], P[0]):
             k = 'not'
         elif all(c > 0 for c in cr) or all(c < 0 for c in cr):
             k = 'convex'
         else:
             k = 'concave'
-    names = {'not': 'not a quadrilateral', 'convex': 'a convex quadrilateral', 'concave': 'a non-convex (concave) quadrilateral'}
-    return [nm(o) == names[k] for o in opts]
+    return [nm(o) == _QUAD_OPTIONS[k] for o in opts]
 
 
 # ------------------------------------------------------------------ alcvoc

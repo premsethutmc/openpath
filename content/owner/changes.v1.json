@@ -3,6 +3,22 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-05",
+   "status": "waiting for approval",
+   "title": "70 quadrilateral questions now explain how to count straight-line corners",
+   "what": "When three points lie on a straight line, these questions count the middle point as part of a side. Children can use that rule with the angles or the picture.",
+   "links": [
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    },
+    {
+     "label": "Try quadrilaterals",
+     "href": "/year/#try-skill=MATH.geometry.quadrilaterals"
+    }
+   ]
+  },
+  {
    "date": "2026-12-04",
    "status": "waiting for approval",
    "title": "72 triangle similarity questions now say which rules to check",
