@@ -59,3 +59,12 @@ def anquad_width(text):
     from refs.sets_reasoning_c import anquad
     result = anquad({'prompt': text})
     return result.text if isinstance(result, Expect) else None
+
+
+
+@wordref('aasolid', 'count the objects matching the solid named in the basket wording')
+def basket_count(text):
+    from kit import Expect
+    from refs.geometry_coordinate_9 import solid_count
+    result = solid_count(text)
+    return result.text if isinstance(result, Expect) else None

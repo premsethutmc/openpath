@@ -435,7 +435,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aapatu: How many shapes are in the part that repeats | `MATH.algebra.repeating-patterns` | 228 | 0 | 24/108/96 | `0c2c00b7` |
 | aarow: Places in a row: left and right | `MATH.geometry.positions` | 300 | 0 | 27/118/155 | `de0ebccb` |
 | aashelf: Above and below on shelves | `MATH.geometry.positions` | 120 | 0 | 24/24/72 | `54f5aaf9` |
-| aasolid: Things shaped like a sphere, cylinder, cube or cone | `MATH.geometry.shapes` | 300 | 0 | 63/120/117 | `7d49f3f9` |
+| aasolid: Things shaped like a sphere, cylinder, cube or cone | `MATH.geometry.shapes` | 300 | 0 | 63/120/117 | `124f9dda` |
 | aaflat: Finding triangles, squares and circles turned different ways | `MATH.geometry.shapes` | 300 | 0 | 29/109/162 | `15fa4bca` |
 | aacald: The date of the first, second … Monday on a calendar | `MATH.measurement.calendar` | 300 | 0 | 89/119/92 | `d64b1aa5` |
 | aacalc: How many Mondays (or other days) are in a month | `MATH.measurement.calendar` | 168 | 0 | 14/90/64 | `dbdbe993` |

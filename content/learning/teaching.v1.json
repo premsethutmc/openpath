@@ -2502,7 +2502,7 @@
    "kind": "card",
    "competency": "MATH.geometry.shapes",
    "title": "Recognise plane and solid shapes",
-   "hash": "64f72767",
+   "hash": "71122831",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -6601,7 +6601,7 @@
    "kind": "help",
    "competency": "MATH.geometry.shapes",
    "title": "Things shaped like a sphere, cylinder, cube or cone",
-   "hash": "c5e90f6d",
+   "hash": "49ae156a",
    "source": "rule",
    "from": "steps",
    "classes": [

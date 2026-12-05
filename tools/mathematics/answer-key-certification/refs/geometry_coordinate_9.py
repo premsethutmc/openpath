@@ -92,27 +92,60 @@ def aashelf(q):
     return Expect(str(items[j][0]))
 
 
-SOLID_CLS = {'a ball': 'sphere', 'a battery': 'cylinder', 'a birthday cap': 'cone', 'a book': 'cuboid', 'a brick': 'cuboid', 'a candle': 'cylinder', 'a dice': 'cube',
-             'a drum': 'cylinder', 'a duster': 'cuboid', 'a globe': 'sphere', 'a laddu': 'sphere', 'a marble': 'sphere', 'a matchbox': 'cuboid', 'a mehndi cone': 'cone',
-             'a paneer cube': 'cube', 'a pencil box': 'cuboid', 'a pipe': 'cylinder', 'a tin of oil': 'cylinder', 'a traffic cone': 'cone', 'an ice cube': 'cube',
-             'an ice-cream cone': 'cone', 'an orange': 'sphere'}
-SOLID_ALT = {'a tin of oil': ['cylinder', 'cuboid'], 'a pencil box': ['cuboid', 'cylinder']}
+# Recognize the descriptions in the child's list. An unqualified container has no unique shape.
+SOLID_WORDS = {
+    'sphere': {'a ball round all over', 'a laddu round all over', 'an orange round all over', 'a globe', 'a marble'},
+    'cylinder': {'a straight round candle with flat ends', 'a round tin of oil with two flat circle ends',
+                 'a straight round pipe', 'a tube-shaped battery', 'a straight-sided drum with two circle ends'},
+    'cube': {'a dice', 'an ice cube', 'a paneer cube'},
+    'cuboid': {'a long rectangular brick', 'a matchbox', 'a flat rectangular book',
+               'a long rectangular duster', 'a long rectangular pencil box'},
+    'cone': {'an ice-cream cone', 'a pointed birthday cap with a round base', 'a traffic cone', 'a mehndi cone'},
+}
 
 
-@ref('aasolid', method='independent object->solid dictionary (everyday shapes); count of the asked solid among the listed things; answers that change under a plausible alternative reading of an everyday object (oil tin, pencil box) are flagged ambiguous')
+def solid_count(prompt):
+    target = r'(sphere|cylinder|cube|cuboid|cone)'
+    typed = re.fullmatch(r'The picture shows a ' + target + r'\. Here are some things: (.+)\. How many of these things are shaped like a '
+                         + target + r'( \(a box shape whose faces are not all the same square, so not a cube\))?\?(?: Choose one\.)?', prompt)
+    word = re.fullmatch(r'\w+ is tidying the room and puts every thing shaped like a ' + target
+                        + r'( that is not a cube)? \(as in the picture\) into one basket\. The things are: (.+)\. How many things go into the basket\?', prompt)
+    if typed:
+        picture, names, want, qualifier = typed.groups()
+        if picture != want:
+            return Ambiguous('pictured solid and requested solid differ')
+    elif word:
+        want, qualifier, names = word.groups()
+    else:
+        return Unsupported('unrecognized solid-count question')
+    if bool(qualifier) != (want == 'cuboid'):
+        return Ambiguous('unclear whether cubes count as cuboids')
+    things = names.split(', ')
+    if len(things) != 6:
+        return Unsupported('expected six objects')
+    if {'a tin of oil', 'a pencil box', 'a candle', 'a battery', 'a duster', 'a birthday cap'}.intersection(things):
+        return Ambiguous('the unqualified object name permits more than one shape')
+    if not all(any(t in words for words in SOLID_WORDS.values()) for t in things):
+        return Unsupported('object lacks a recognized shape description')
+    return Expect(str(sum(t in SOLID_WORDS[want] for t in things)))
+
+
+@ref('aasolid', method='read the depicted and requested solid, classify the six rendered object descriptions, and count matches')
 def aasolid(q):
-    p = q['prompt']
-    things = re.split(r', (?:and )?', re.search(r'Here are some things: (.+?)\. How many', p).group(1))
-    want = re.search(r'shaped like an? (\w+)', p).group(1)
-    base = sum(SOLID_CLS[t] == want for t in things)
-    alts = {t: SOLID_ALT[t] for t in things if t in SOLID_ALT}
-    outs = set()
-    for combo in itertools.product(*[alts[t] for t in alts]) if alts else [()]:
-        d = dict(zip(alts, combo))
-        outs.add(sum((d.get(t) or SOLID_CLS[t]) == want for t in things))
-    if len(outs) > 1:
-        return Ambiguous(f'answer depends on how an everyday object is read: counts {sorted(outs)} (ambiguous objects: {sorted(alts)})')
-    return Expect(str(base))
+    result = solid_count(q['prompt'])
+    if not isinstance(result, Expect):
+        return result
+    figure = q.get('figure') or {}
+    if figure.get('type') != 'solid' or not q['prompt'].startswith(f"The picture shows a {figure.get('name')}."):
+        return Unsupported('picture does not match the prompt')
+    mc = q.get('mc')
+    if mc:
+        options = mc['options']
+        if len(options) != 4 or any(not re.fullmatch(r'\d+', o) for o in options) or len(set(map(int, options))) != 4:
+            return Unsupported('expected four distinct nonnegative counts')
+        if mc['prompt'] != q['prompt'] + ' Choose one.':
+            return Unsupported('choice presentation differs from the question')
+    return result
 
 
 SOL = {  # (flat faces, curved surfaces, edges, corners)
