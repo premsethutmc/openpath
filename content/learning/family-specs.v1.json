@@ -1806,7 +1806,7 @@
     "idea": "In a direct proportion, twice as many costs twice as much: the price of one stays the same.",
     "method": "Find the cost of one (divide), then multiply by how many you want."
    },
-   "fingerprint": "ba830f75",
+   "fingerprint": "327fdddf",
    "validation": {
     "family": "prop",
     "deterministic": {
@@ -52535,7 +52535,7 @@
      }
     ]
    },
-   "fingerprint": "8d6860b0",
+   "fingerprint": "8623c4e3",
    "validation": {
     "family": "ansecpt",
     "deterministic": {
@@ -59943,7 +59943,7 @@
      }
     ]
    },
-   "fingerprint": "10f2800d",
+   "fingerprint": "392c2ca8",
    "validation": {
     "family": "apinvf",
     "deterministic": {

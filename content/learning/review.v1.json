@@ -22795,7 +22795,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "8d6860b0",
+   "contentHash": "8623c4e3",
    "state": "draft",
    "history": [
     {
@@ -22852,6 +22852,14 @@
      "role": "engineer",
      "at": "2026-12-05T15:08:47.133Z",
      "contentHash": "8d6860b0",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-05T16:01:45.746Z",
+     "contentHash": "8623c4e3",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -25807,7 +25815,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "10f2800d",
+   "contentHash": "392c2ca8",
    "state": "draft",
    "history": [
     {
@@ -25840,6 +25848,14 @@
      "role": "engineer",
      "at": "2026-12-05T15:08:47.133Z",
      "contentHash": "10f2800d",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-05T16:01:45.746Z",
+     "contentHash": "392c2ca8",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -37981,7 +37997,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "ba830f75",
+   "contentHash": "327fdddf",
    "state": "draft",
    "history": [
     {
@@ -38038,6 +38054,14 @@
      "role": "engineer",
      "at": "2026-12-05T15:08:47.133Z",
      "contentHash": "ba830f75",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-05T16:01:45.746Z",
+     "contentHash": "327fdddf",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
