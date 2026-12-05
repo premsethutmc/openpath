@@ -1,3 +1,4 @@
+import { internalTopicDemonstration, topicReferral } from "./explanation-review";
 import { alignmentActive, followupCompatible, qualifiedFollowup } from "./method-alignment";
 import { taughtExposureKeys } from "./teaching-exposure";
 /**
@@ -586,6 +587,8 @@ export interface Established {
   since?: string;
   /** confirm-step@1: a fresh question of this skill on the problem's exact step, asked on its own before the finding is taught */
   confirm?: string;
+  /** Original problem for a matched own-topic lesson. Eligibility is rechecked in the module. */
+  topicQuestion?: string;
 }
 /** bounded-input@1 (Milestone 2): an answer that cannot be read is never marked and never an attempt (approved policy P1), so on its own it never
  *  moves the module on. After UNREADABLE_LIMIT unreadable answers to the question the module would ask next, the module does not ask it again:
@@ -679,6 +682,13 @@ function moduleStep(competency: string, records: LearnerRecords, ev: SkillEviden
   // confirm-step@1: a finding recovery could not pin on this skill (the answers fit more than one cause) is first checked here on
   // the problem's own step, on its own; whatever that answer shows, the finding is then taught as before
   if (established?.confirm && !answered(records, established.confirm)) return { ...base, phase: "verify", question: established.confirm, diagnosis: d, reason: "Your answers can come about in more than one way. First one question on this step on its own." };
+  if (established?.topicQuestion && established.id) {
+    const strategy = topicLesson(m, established.topicQuestion, established.id, records);
+    if (!strategy) return { ...base, phase: "pause", diagnosis: d, reason: topicReferral };
+    const evidence = establishedIds(competency, records);
+    return { ...base, phase: "chapter", diagnosis: d, strategy, teachingReview: teachingStatus(m, strategy),
+      contentReview: contentReviewOf(m, strategy, evidence), reason: "Here is how to work this kind of question. Then try two new ones on your own." };
+  }
   if (established?.id?.startsWith(STEP_CHECK)) {
     const since = established.since ?? "";
     const delivered = (x: Strategy) => records.teaching.some((t) => t.competency === competency && t.strategy === x.id && t.at >= since);
@@ -1302,6 +1312,64 @@ export function stepDeps(records: LearnerRecords): StepCheckDeps {
 export const returnAfterSupport = (records: LearnerRecords, lastTryAt: string, tries: number) =>
   tries < 1 + RETRY_LIMIT && (records.teaching.some((t) => t.at > lastTryAt) || records.attempts.some((a) => a.at > lastTryAt));
 
+function topicLesson(m: Module, original: string, bug: string, records: LearnerRecords): Strategy | undefined {
+  const evidence = establishedIds(m.competency, records);
+  return m.strategies.find(s => teachingMatchesMisconception(s, original, bug, m.competency, m.competency)
+    && scopeAllows(m, s, records) && teachable(m, s, evidence)
+    && (internalTopicDemonstration() || contentEligibility(m, s, { competency: m.competency, mode: "supervised-evaluation", misconceptionEvidence: evidence }).educatorApproved));
+}
+
+/** The inverse family has a proven distinct wrong formula when its cross term is nonzero.
+ * Match only that literal sequence of tokens. No numerical expression sampling is evidence. */
+function topicReading(qid: string, bug: string, response?: string) {
+  const ordinary = probeReading(qid, bug, response);
+  if (ordinary.discriminates || bug !== "cross-product-sign") return ordinary;
+  const p = problemOf(qid);
+  const prediction = p?.bugs.find(b => b.id === bug)?.predict;
+  if (p?.family !== "apinvf" || p.type !== "expression" || typeof prediction !== "string") return ordinary;
+  const tokens = (s: string) => s.replace(/−/g, "-").match(/\d+|[^\s]/gu)?.join(" ");
+  return { discriminates: true, reading: response === undefined ? null : tokens(response) === tokens(prediction) ? "predicted" : "other" };
+}
+
+/** Confirm the initial answer pattern on another problem before offering instruction. A match
+ * chooses what to practise; the ordinary teaching gate still decides which lessons can be shown. */
+function ownTopicRecovery(original: string, first: Attempt, records: LearnerRecords): Partial<RecoveryState> | null {
+  // This route is evaluated with Class 10 learners. Earlier classes keep their established
+  // diagnostic sequence until their own rehearsals have measured it.
+  if (gradeOf(records) !== 10) return null;
+  const pr = problemOf(original);
+  if (!pr || !independentAttempt(first) || first.activity === "retention") return null;
+  const matches = pr.bugs.filter(b => topicReading(original, b.id, first.response).reading === "predicted");
+  const bug = matches[0];
+  // Families with contrast requirements keep their existing investigation.
+  if (matches.length !== 1 || bug.evidence || (!bug.teachInFamily && (bug.competency !== pr.competency || bug.kind !== "conceptual"))) return null;
+  const m = moduleFor(pr.competency);
+  if (!m) return null;
+  const ctx = `topic-check:${original}`;
+  const observations = records.attempts.filter(a => a.at > first.at && a.context === ctx);
+  if (records.unresolved.some(u => u.context === ctx && u.at > first.at)) return null;
+  const evidence = observations[0];
+  if (evidence && (!independentAttempt(evidence) || topicReading(evidence.questionId, bug.id, evidence.response).reading !== "predicted")) return null;
+  const lesson = topicLesson(m, original, bug.id, records);
+  if (!lesson && evidence && !internalTopicDemonstration()) return { phase: "escalate", active: m.competency, reason: topicReferral };
+  if (!lesson && internalTopicDemonstration()) return m.strategies.some(s => teachable(m, s, establishedIds(m.competency, records))) ? null
+    : { phase: "escalate", active: m.competency, reason: NO_EXPLANATION() };
+  if (evidence && lesson) {
+    const taught = records.teaching.find(t => t.at > evidence.at && t.competency === m.competency && t.strategy === lesson.id);
+    if (!taught) return { phase: "teach", active: m.competency, established: { topicQuestion: original, kind: bug.kind, id: bug.id, says: NEUTRAL_CLAIM }, reason: "Let’s work through this kind of problem." };
+    const checked = observations.filter(a => a.at > taught.at);
+    if (checked.some(a => !independentAttempt(a) || !rightAnswer(a))) return null;
+    if (new Set(checked.map(a => problemKeyOf(a.questionId))).size >= 2)
+      return { phase: "return", active: null, repaired: m.competency, reason: "Both new questions came out on your own. Back to the original problem." };
+  }
+  const seen = presentedProblems(records, moduleFor);
+  const deps = stepDeps(records);
+  const next = phasePool(pr.family, "check").find(id => !seen.has(problemKeyOf(id)) && deps.askable(id)
+    && topicReading(id, bug.id).discriminates);
+  return next ? { phase: "investigate", active: m.competency, question: next, context: ctx,
+    reason: evidence ? "Try a fresh question on the same idea on your own." : "Try one more question on this idea before we choose what to practise." } : !lesson && !internalTopicDemonstration() ? { phase: "escalate", active: m.competency, reason: topicReferral } : null;
+}
+
 export function recovery(originalQid: string, records: LearnerRecords, evidence: (id: string) => SkillEvidence, now: number, session: string): RecoveryState {
   const q = question(originalQid);
   const tries = records.attempts.filter((a) => a.questionId === originalQid);
@@ -1437,6 +1505,10 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   let ownPaused: RecoveryState | null = null;
   let diagPaused: { stop: RecoveryState; competency: string } | null = null;
   if (fam) {
+    if (tries.length === 1) {
+      const topic = ownTopicRecovery(originalQid, tries[0], records);
+      if (topic) return { ...base, phase: "investigate", active: null, reason: "", ...topic };
+    }
     reasoning = investigation(originalQid, records).reasoning;
     // a follow-up the learner has already answered (anywhere) is not new evidence: a repeat is a second try (n > 1), which
     // the reading leaves out, so asking it again would never move the investigation on. Then the reading stays unsure.

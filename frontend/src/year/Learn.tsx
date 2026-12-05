@@ -1,6 +1,6 @@
 import { barGraphMarks } from "../../../packages/learning/src/lesson-marks";
 import { MarksSvg } from "./Scene";
-import { contentEligibility } from "../../../packages/learning/src/explanation-review";
+import { contentEligibility, topicReferral } from "../../../packages/learning/src/explanation-review";
 import { teachingEligibility } from "../../../packages/learning/src/teaching-contract";
 import { releaseOf } from "../../../packages/learning/src/review";
 import { geometryTask } from '../../../packages/learning/src/geometry-task';
@@ -770,6 +770,8 @@ export function Lesson({ s, onDone, saving, resumeKey, doneLabel = "Try it", com
   // own-numbers@1: the numbers of the example's question are tiles the child can change (replaces "What if the numbers change?")
   const ownEx = useOwnExample(KID ? screens[i]?.instance ?? null : null, competency);
   const m = competency ? moduleFor(competency) : null;
+  if ("id" in s && s.requiresEducatorApproval && (!m || !contentEligibility(m, s, { competency: m.competency, mode: "supervised-evaluation", usage: "lesson" }).educatorApproved))
+    return <p role="note">{topicReferral}</p>;
   if (DEEP_EVALUATION && (!m || !("id" in s) || !contentEligibility(m, s, { competency: competency!, mode: "supervised-evaluation", usage: "lesson" }).educatorApproved))
     return <p role="note" data-evaluation-stop="review-required">This explanation needs educator review before evaluation. Your place is saved.</p>;
   // with no worked example to follow, the recipe is the whole lesson (and is what a learner sees on coming back to it)
@@ -982,7 +984,7 @@ export function Module({ competency, ctx, onExit, onLearn, embedded = false, onF
       {head}
       <div className={`feedback ${ms.phase === "pause" ? "bad" : ms.phase === "waiting" ? "" : "good"}`} role="status">
         <strong>{ms.phase === "pause" ? (KID ? "Let's leave this one for now" : "Let's pause this one") : ms.phase === "waiting" ? "With an educator" : statusWord}</strong>
-        <p>{KID && ms.phase === "pause" ? ownIt(shownReason) : shownReason}</p>
+        <p>{KID && ms.phase === "pause" && shownReason !== topicReferral ? ownIt(shownReason) : shownReason}</p>
         {(() => { const n = scheduleNote(ms, Intl.DateTimeFormat().resolvedOptions().timeZone); return n ? <p className="small" data-handover={ms.handover?.route ?? "retention"}>{n}</p> : null; })()}
         {/* recovery-handoff@0 hook (worker D, research): a module paused by deep recovery hands the stopped episode over */}
         {DEEP_MODULE && ms.phase === "pause" && ms.why?.startsWith("deep-recovery-module@0: ") && <DeepModuleHandoff competency={competency} ctx={ctx} />}
@@ -1072,7 +1074,7 @@ export function Recovery({ original, ctx, onExit, exitLabel = "Back to the year"
       {finding}
       <div className={`feedback ${r.phase === "escalate" ? "bad" : "good"}`} role="status">
         <strong>{r.phase === "solved" ? "Solved on your own" : r.phase === "solved_on_retry" ? "Solved on a second try" : r.phase === "solved_after_help" ? "Solved after help" : KID ? "Let's leave this one for now" : "Ask for help with this one"}</strong>
-        <p>{KID && r.phase === "escalate" ? ownIt(r.reason) : r.reason}</p>
+        <p>{KID && r.phase === "escalate" && r.reason !== topicReferral ? ownIt(r.reason) : r.reason}</p>
         {r.handover && (() => { const n = scheduleNote(r, Intl.DateTimeFormat().resolvedOptions().timeZone); return n ? <p className="small" data-handover={r.handover.route}>{n}</p> : null; })()}
       </div>
       {trace}

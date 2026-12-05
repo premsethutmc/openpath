@@ -523,7 +523,7 @@ export const B14: Def[] = [
         out.push({ id: "negative-remainder", kind: "conceptual", competency: MOD, says: `The remainder of ${-N} was given a minus sign. A residue must be one of 0, 1, …, ${n - 1}: add ${n} to a negative remainder.`, predict: a === 0 || -a === r ? null : -a });
         out.push({ id: "sign-ignored", kind: "conceptual", competency: INT, says: `The minus sign of ${n_(N)} was ignored. ${n_(N)} is ${-N} steps below 0, so count back from a multiple of ${n} below it.`, predict: a === r ? null : a });
       } else {
-        out.push({ id: "quotient-given", kind: "procedural", competency: DIVR, says: `The quotient (${q}) was given; the congruence asks for the remainder.`, predict: q === r ? null : q });
+        out.push({ id: "quotient-given", kind: "procedural", teachInFamily: true, competency: DIVR, says: `The quotient (${q}) was given; the congruence asks for the remainder.`, predict: q === r ? null : q });
         out.push({ id: "count-up", kind: "procedural", competency: MOD, says: `The gap up to the next multiple of ${n} was given; the residue is the gap down from the multiple below.`, predict: r === 0 || n - r === r ? null : n - r });
       }
       return out;
@@ -2227,6 +2227,9 @@ export const B14: Def[] = [
       if (ask === 1 || ask === 2) out.push({ id: "not-halved", kind: "procedural", competency: IDN, says: `The two equations were ${ask === 1 ? "added" : "subtracted"} but the result was not halved: that gives 2${ask === 1 ? A : B}.`, predict: 2 * ans });
       if (ask === 1 || ask === 2) out.push({ id: "add-subtract-swapped", kind: "procedural", competency: IDN, says: `The equations were ${ask === 1 ? "subtracted" : "added"}; ${ask === 1 ? `adding cancels ${B} and leaves 2${A}` : `subtracting cancels ${A} and leaves 2${B}`}.`, predict: secptAns(p, q, ask === 1 ? 2 : 1) });
       if (ask === 3) out.push({ id: "upside-down", kind: "recall", competency: TR, says: `The ratio was turned upside down: ${SECPT[f].asks[3]} = ${B} ÷ ${A}.`, predict: 1 / ans });
+      out.push({ id: "same-conjugate", diagnosticOnly: true, kind: "conceptual", competency: IDN,
+        says: `The sum and the difference multiply to one. If the sum is ${probText(p, q)}, use its reciprocal for the difference.`,
+        predict: ask < 2 ? k : 0 });
       return out.filter((b) => b.predict === null || !close(b.predict as number, ans));
     },
     distractors: ([p, q, f, ask]) => {
