@@ -4,6 +4,22 @@
  "entries": [
   {
    "date": "2026-12-05",
+   "status": "waiting for approval",
+   "title": "192 solid-shape questions now describe the objects children count",
+   "what": "The oil tin has round ends, and the pencil box is long and rectangular. Children can tell which objects to count from the words in the question.",
+   "links": [
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    },
+    {
+     "label": "Try solid shapes",
+     "href": "/year/#try-skill=MATH.geometry.shapes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-05",
    "status": "live",
    "commit": "63102791a48914a37799394ac26abf453f20e2fb",
    "pr": 466,
