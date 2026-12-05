@@ -6330,6 +6330,43 @@
      ]
     }
    ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.sets-relations.cartesian-product",
+   "title": "Counting the elements of Cartesian products",
+   "family": "apcartn",
+   "seed": [
+    2,
+    3
+   ],
+   "author": "OpenPath (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "read_ordered_pairs",
+     "title": "Read each position in an ordered pair",
+     "kind": "conceptual",
+     "scope": {
+      "family": "apcartset"
+     },
+     "screens": [
+      {
+       "role": "conceptual",
+       "instance": "gen:apcartset:2,2,2,0,1",
+       "title": "Read B from the second position",
+       "text": [
+        "In A × B, each ordered pair starts with an element of A and ends with an element of B.",
+        "The pairs are (2, 0), (2, 3), (4, 0) and (4, 3). Their second entries are 0, 3, 0 and 3. List each value once to get B = {0, 3}. The first entries give A = {2, 4}."
+       ]
+      }
+     ],
+     "guided": "gen:apcartset:2,3,2,0,0",
+     "check": "gen:apcartset:3,2,4,5,1"
+    }
+   ]
   }
  ]
 }

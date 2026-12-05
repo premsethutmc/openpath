@@ -1320,12 +1320,15 @@ function topicLesson(m: Module, original: string, bug: string, records: LearnerR
 /** Confirm the initial answer pattern on another problem before offering instruction. A match
  * chooses what to practise; the ordinary teaching gate still decides which lessons can be shown. */
 function ownTopicRecovery(original: string, first: Attempt, records: LearnerRecords): Partial<RecoveryState> | null {
+  // This route is evaluated with Class 10 learners. Earlier classes keep their established
+  // diagnostic sequence until their own rehearsals have measured it.
+  if (gradeOf(records) !== 10) return null;
   const pr = problemOf(original);
   if (!pr || !independentAttempt(first) || first.activity === "retention") return null;
   const matches = pr.bugs.filter(b => probeReading(original, b.id, first.response).reading === "predicted");
   const bug = matches[0];
   // Families with contrast requirements keep their existing investigation.
-  if (matches.length !== 1 || bug.evidence || bug.competency !== pr.competency || bug.kind !== "conceptual") return null;
+  if (matches.length !== 1 || bug.evidence || (!bug.teachInFamily && (bug.competency !== pr.competency || bug.kind !== "conceptual"))) return null;
   const m = moduleFor(pr.competency);
   if (!m) return null;
   const ctx = `topic-check:${original}`;

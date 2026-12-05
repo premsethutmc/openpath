@@ -149,6 +149,8 @@ export interface Step {
   from?: (string | null)[];
 }
 export interface Bug {
+  /** The original problem family also teaches this error directly, before its prerequisite is tried. */
+  teachInFamily?: boolean;
   id: string;
   kind: "conceptual" | "procedural" | "recall" | "prerequisite";
   /** The competency whose teaching addresses this explanation. */
