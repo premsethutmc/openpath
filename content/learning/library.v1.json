@@ -23630,17 +23630,17 @@
     "gen:ablen:3,14",
     "gen:ablen:3,11:mc",
     "gen:ablen:3,10",
-    "gen:abmeas:1,6,10",
+    "gen:abmeas:2,12,6",
     "gen:abunit:0,29"
    ],
    "transfer": [
     "gen:ablen:5,8:w",
-    "gen:abmeas:1,6,11:w",
+    "gen:abmeas:2,12,1:w",
     "gen:abunit:0,39:w"
    ],
    "retention": [
     "gen:ablen:0,6",
-    "gen:abmeas:1,6,15:mc"
+    "gen:abmeas:2,12,4:mc"
    ],
    "probes": [],
    "pool": {
