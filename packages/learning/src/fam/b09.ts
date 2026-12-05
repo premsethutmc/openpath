@@ -2733,10 +2733,10 @@ B09.push(
     prompt: ([mode, kind, s]) => {
       if (mode === 0) {
         const [a, b, c, d] = cvxAngles(kind, s);
-        return `A closed path goes through four points A, B, C and D in order and back to A. The angles inside the path at the four points are ∠A = ${a}°, ∠B = ${b}°, ∠C = ${c}°, ∠D = ${d}°. What shape does the path make?`;
+        return `A closed path goes through four points A, B, C and D in order and back to A. The angles inside the path at the four points are ∠A = ${a}°, ∠B = ${b}°, ∠C = ${c}°, ∠D = ${d}°. For this question, four points with three in a straight line do not count as a quadrilateral. What shape does the path make?`;
       }
       const P = cvxPoints(kind, s);
-      return `The points ${P.map(([x, y], i) => `${"ABCD"[i]}(${x < 0 ? `−${-x}` : x}, ${y < 0 ? `−${-y}` : y})`).join(", ")} are joined in order A → B → C → D → A, as in the picture. What shape do they make?`;
+      return `The points ${P.map(([x, y], i) => `${"ABCD"[i]}(${x < 0 ? `−${-x}` : x}, ${y < 0 ? `−${-y}` : y})`).join(", ")} are joined in order A → B → C → D → A, as in the picture. For this question, four points with three in a straight line do not count as a quadrilateral. What shape do they make?`;
     },
     solve: (p) => {
       const [mode, kind, s] = p;

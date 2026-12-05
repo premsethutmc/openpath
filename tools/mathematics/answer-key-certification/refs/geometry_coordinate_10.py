@@ -142,28 +142,6 @@ def c_afkind(q):
     return qkind(q)
 
 
-@cls('aiconvex')
-def c_aiconvex(q):
-    p = U(q['prompt'])
-    if 'joined in order' in p:
-        P = [c for _, c in points(p)][:4]
-        def cr(o, a, b):
-            return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
-        def segx(p1, p2, p3, p4):
-            d1, d2, d3, d4 = cr(p3, p4, p1), cr(p3, p4, p2), cr(p1, p2, p3), cr(p1, p2, p4)
-            return d1 * d2 < 0 and d3 * d4 < 0
-        if segx(P[0], P[1], P[2], P[3]) or segx(P[1], P[2], P[3], P[0]):
-            return 'not-a-quadrilateral'
-        signs = [cr(P[i], P[(i + 1) % 4], P[(i + 2) % 4]) for i in range(4)]
-        if any(s == 0 for s in signs):
-            return Ambiguous('three collinear vertices')
-        return 'convex' if all(s > 0 for s in signs) or all(s < 0 for s in signs) else 'concave'
-    a = [int(v) for v in re.findall(r'∠[ABCD] = (\d+)°', p)]
-    if sum(a) != 360:
-        return 'not-a-quadrilateral'
-    return 'convex' if max(a) < 180 else 'concave'
-
-
 @cls('aeangk')
 def c_aeangk(q):
     p = q['prompt']
@@ -245,14 +223,14 @@ def c_ammen(q):
 
 
 # The release export includes the actual options for this family.
+from .choice_pass_geo_a import aiconvex
 from .choice_pass_geo_b import amsimc
 from . import choice_pass_util as choice
 from kit import Expect
 
 
-@ref('amsimc', choice.JUDGES['amsimc']['method'])
-def similarity_rule(q):
-    result = amsimc(q, q.get('choices', []))
+def _choice_letter(judge, q):
+    result = judge(q, q.get('choices', []))
     if isinstance(result, choice.Ambiguous):
         return Ambiguous(result.reason)
     if isinstance(result, (choice.Unsupported, choice.Defect)):
@@ -260,6 +238,16 @@ def similarity_rule(q):
     if sum(result) != 1:
         return Unsupported('expected one applicable option')
     return Expect('ABCD'[result.index(True)])
+
+
+@ref('amsimc', choice.JUDGES['amsimc']['method'])
+def similarity_rule(q):
+    return _choice_letter(amsimc, q)
+
+
+@ref('aiconvex', choice.JUDGES['aiconvex']['method'])
+def quadrilateral(q):
+    return _choice_letter(aiconvex, q)
 
 
 @cls('afcube')
