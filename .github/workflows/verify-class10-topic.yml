@@ -1,0 +1,41 @@
+name: Verify Class 10 topic recovery
+on:
+  push:
+    branches: [codex/verify-own-topic-470]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [rehearsal, learning, child-lab]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 035425b6a4d123416de9fcff06333fb1b9784888
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm ci
+        working-directory: frontend
+      - run: node tools/regen.mjs --only 'library,explanation-review sync,grader bundle' --jobs 2
+      - if: matrix.check == 'rehearsal'
+        working-directory: frontend
+        run: node --import tsx ../packages/learning/scripts/class10-rehearsal.ts --jobs 2 --report-dir ../evidence
+      - if: matrix.check == 'learning'
+        run: npm exec --yes --package=bun@1.4.5 -- bun test packages/learning/src
+      - if: matrix.check == 'child-lab'
+        working-directory: frontend
+        run: |
+          node --import tsx --test src/journey/own-topic-recovery.test.ts src/journey/content-safety.test.ts src/journey/step-first-recovery.test.ts
+          node --import tsx ../packages/learning/scripts/child-lab.ts
+      - if: matrix.check == 'rehearsal' && success()
+        uses: actions/upload-artifact@v7
+        with:
+          name: class10-rehearsal-035425b6
+          path: evidence/
+          if-no-files-found: error
