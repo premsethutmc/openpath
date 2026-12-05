@@ -1113,7 +1113,7 @@ const F: Def[] = [
     bugs: ([a, u, c]) => [
       { id: "additive", kind: "conceptual", competency: "MATH.number.proportion", says: `The change in the number of pencils (${Math.abs(c - a)}) was ${c > a ? "added to" : "taken from"} the price; every pencil costs the same, so find the price of one pencil and multiply it by ${c}.`, predict: a * u + (c - a) > 0 ? a * u + (c - a) : null },
       { id: "no-unit", kind: "procedural", competency: "MATH.number.proportion", says: `The total for ${a} was multiplied by ${c}; first find the price of one pencil.`, predict: a * u * c },
-      { id: "inverse-price", kind: "conceptual", competency: "MATH.number.proportion", says: "At a fixed price per pencil, buying more pencils increases the total in the same proportion.", predict: a * u * a / c },
+      { id: "inverse-price", diagnosticOnly: true, kind: "conceptual", competency: "MATH.number.proportion", says: "At a fixed price per pencil, buying more pencils increases the total in the same proportion.", predict: a * u * a / c },
     ].filter((b) => b.predict !== null) as Bug[],
     variants: (p) => pairs(p, [[2, 6], [2, 9], [2, 9]], ([a, , c]) => a !== c).slice(0, 80),
     stepWhy: (s) => (s.id === "unit"
@@ -1592,7 +1592,7 @@ function buildRaw(def: Def, p: number[], form: Problem["form"] = "typed"): Probl
   if (picks && (def.type === "choice" || picks.filter((x) => x.value === shown(def, answer)).length !== 1)) throw new Error(`families@1: ${def.id}(${p}) picks do not include the answer`);
   if (form === "mc") {
     if (!def.mc || (typeof answer !== "number" && typeof answer !== "string")) throw new Error(`families@1: ${def.id} has no multiple-choice form`);
-    const opts = mcOptions(def, p, answer, raw);
+    const opts = mcOptions(def, p, answer, raw.filter(b => !b.diagnosticOnly));
     const idx = (v: Value) => opts.findIndex((o) => (typeof o === "string" ? typeof v === "string" && (o === v || sameAnswer(def.type, v, o)) : typeof v === "number" && near(o as number, v)));
     const right = idx(answer);
     const mcBugs = bugs.flatMap((b) => {

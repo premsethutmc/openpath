@@ -149,6 +149,8 @@ export interface Step {
   from?: (string | null)[];
 }
 export interface Bug {
+  /** Detect this response without adding it to the options of an existing question. */
+  diagnosticOnly?: boolean;
   /** The original problem family also teaches this error directly, before its prerequisite is tried. */
   teachInFamily?: boolean;
   id: string;

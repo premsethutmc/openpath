@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { problemKeyOf } from "../../../packages/learning/src/families";
+import { problemKeyOf, problemOf } from "../../../packages/learning/src/families";
 import { rehearse, slipById } from "../../../packages/learning/src/lab/rehearsal";
 
 test("a repeated conjugate error leads to the identities lesson and two fresh unaided checks before return", () => {
@@ -64,3 +64,15 @@ for (const [slip, original, skill, strategy] of [
     assert.equal(run.rows[back].right, true);
   });
 }
+
+test("recognising a new written mistake preserves the options and keys already released", () => {
+  for (const [id, key, options] of [
+    ["gen:prop:2,2,3:mc", "B", ["5", "6", "7", "12"]],
+    ["gen:ansecpt:2,1,1,3:mc", "B", ["1/4", "3/5", "2", "5/3"]],
+    ["gen:apinvf:-5,-4,2,2:mc", "C", ["(2x + 4)/(2x + 5)", "(2x + 2)/(−5x − 4)", "(−2x − 4)/(2x + 5)", "(−5x − 4)/(2x + 2)"]],
+  ] as const) {
+    const problem = problemOf(id);
+    assert.equal(problem?.answer, key);
+    assert.deepEqual(problem?.options, options);
+  }
+});

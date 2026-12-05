@@ -1978,7 +1978,7 @@ export const B16: Def[] = [
             B("sign-slip", "procedural", LIN, "A sign was lost when the x terms were collected on one side; check by putting your answer into f.", `${wrapTop(polyS([d, -b]))}/${wrapBot(polyS([c, -a]))}`),
             // The inverse is (b − dx)/(cx − a). Changing −dx to +dx changes its value
             // wherever dx is nonzero; with d = 0 this response cannot distinguish the slip.
-            ...(d === 0 ? [] : [B("cross-product-sign", "conceptual", INV, "From y(cx + d) = ax + b, collect the x terms to get x(cy − a) = b − dy.", `(${polyS([d, b])})/(${polyS([c, -a])})`)]),
+            ...(d === 0 ? [] : [{ ...B("cross-product-sign", "conceptual", INV, "From y(cx + d) = ax + b, collect the x terms to get x(cy − a) = b − dy.", `(${polyS([d, b])})/(${polyS([c, -a])})`), diagnosticOnly: true }]),
           ],
     distractors: ([a, b, c, d]) => (c === 0 ? [polyS([a, -b])] : [fracS(a, b, c, d), `${wrapTop(polyS([d, b]))}/${wrapBot(polyS([c, a]))}`]),
     variants: () => [],
