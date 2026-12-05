@@ -15,17 +15,54 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: 035425b6a4d123416de9fcff06333fb1b9784888
+          ref: cc6671f33f577492d57108014bb557243e1d15c8
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
       - run: npm ci
         working-directory: frontend
-      - run: node tools/regen.mjs --jobs 2
+      - if: matrix.check == 'learning'
+        run: node tools/regen.mjs --jobs 2
+      - if: matrix.check != 'learning'
+        working-directory: frontend
+        run: |
+          node --import tsx ../packages/learning/scripts/library.ts
+          node --import tsx ../packages/learning/scripts/explanation-review.ts sync
       - if: matrix.check == 'rehearsal'
         working-directory: frontend
         run: node --import tsx ../packages/learning/scripts/class10-rehearsal.ts --jobs 2 --report-dir ../evidence
+      - if: matrix.check == 'rehearsal'
+        name: Compare every matched case
+        run: |
+          python - <<'PY'
+          import json, csv, statistics, collections, os
+          from pathlib import Path
+          def rows(file):
+              report = json.load(open(file))
+              pairs = {(r["qid"],r["slip"],r["skill"],report["params"]["seed"]):r for r in report["pairs"]}
+              assert len(pairs) == len(report["pairs"])
+              return report["summary"],pairs
+          before, a = rows("content/owner/class10-rehearsal.v1.json")
+          after, b = rows("evidence/class10-rehearsal.v1.json")
+          grouped=collections.defaultdict(list)
+          with open("evidence/matched.csv","w") as stream:
+              w=csv.writer(stream)
+              w.writerow(["qid","misconception","problem competency","seed","pass before","pass after","questions to recovery before","questions to recovery after","failure before","failure after"])
+              for k in sorted(a.keys() & b.keys()):
+                  x,y=a[k],b[k]; grouped[k[1]].append((x,y))
+                  w.writerow([*k,x["passed"],y["passed"],x["questionsToRecovery"],y["questionsToRecovery"],x["failure"],y["failure"]])
+          def stats(rows):
+              qs=[r["questionsToRecovery"] for r in rows if r["questionsToRecovery"] is not None]
+              return {"passed":sum(r["passed"] for r in rows),"cases":len(rows),"measured":len(qs),"medianQuestionsToRecovery":statistics.median(qs) if qs else None}
+          groups={group:{"before":stats([x for x,y in pairs]),"after":stats([y for x,y in pairs])} for group,pairs in grouped.items()}
+          result={"before":before,"after":after,"matched":len(a.keys() & b.keys()),"new":sorted(b.keys()-a.keys()),"missing":sorted(a.keys()-b.keys()),"groups":groups,"arithmeticChanges":[[k,a[k]["passed"],b[k]["passed"],a[k]["questionsToRecovery"],b[k]["questionsToRecovery"]] for k in sorted(a.keys()&b.keys()) if k[1] in ("halfOdd","nextMultiple") and (a[k]["passed"],a[k]["questionsToRecovery"])!=(b[k]["passed"],b[k]["questionsToRecovery"])]}
+          Path("evidence/comparison.json").write_text(json.dumps(result,indent=2))
+          print("MATCHED_RESULT",json.dumps(result))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              print("Matched cases",result["matched"],"New",len(result["new"]),"Missing",len(result["missing"]),file=f)
+              print("Recoveries within eight questions",before["foundAndFixed"],"→",after["foundAndFixed"],file=f)
+          PY
       - if: matrix.check == 'learning'
         run: npm exec --yes --package=bun@1.4.5 -- bun test packages/learning/src
       - if: matrix.check == 'child-lab'
@@ -36,6 +73,6 @@ jobs:
       - if: matrix.check == 'rehearsal' && success()
         uses: actions/upload-artifact@v7
         with:
-          name: class10-rehearsal-035425b6
+          name: class10-rehearsal-cc6671f3
           path: evidence/
           if-no-files-found: error
