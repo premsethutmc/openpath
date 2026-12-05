@@ -168,6 +168,8 @@ function trigExpression(s:string, f:Arith, miss:Mistake, a?:number):number {
 }
 // Relations and trigonometry: finite enumeration, ratio geometry, identities and table reads.
 export const additionalWorkers: Record<string, Worker> = {
+  // a division written as a fraction (13 ÷ 6 = ?): the learner divides with its own arithmetic and writes the result
+  wdivf: (_p,f,q) => { const m = /^(\d+) ÷ (\d+) = \?/.exec(q.prompt); return m ? numeric(f("divide", +m[1], +m[2])) : "?"; },
   aocart: (_p,f,q,miss) => {
     const a = /A = \{([^}]+)\}/.exec(q.prompt), b = /B = \{([^}]+)\}/.exec(q.prompt);
     if (!a) return "?";
