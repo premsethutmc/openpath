@@ -12,17 +12,20 @@
  *                       (19 ÷ 2 = 9.5) is "division that does not come out whole": filed under the one of fraction division
  *                       (FR:divide, fraction-multiply: 19 ÷ 2 = 19/2) and decimal division (DP:divide, decimal-product) that the
  *                       learner's syllabus teaches first, of those it has taught (Tamil Nadu: fractions, Class 5, before
- *                       decimal division, Class 7); the fraction one when both come in the same class. A result that does not end (5 ÷ 36, a probability) is written as the
- *                       fraction itself, so no division is worked and nothing is probed. Whole-number quotients and
- *                       remainders keep whole-division@1 (long division, LD:1 / LD:2; integer division, IM:divide:n). A single
- *                       times-table fact is not probed (step-check USES). Only background arithmetic is probed: a skill
+ *                       decimal division, Class 7); the fraction one when both come in the same class. A result that does not end (13 ÷ 6;
+ *                       3 ÷ 17, a probability) is fraction division only, probed with the division itself written as a fraction
+ *                       (division-as-fraction@1, family wdivf: "13 ÷ 6 = ?", 13/6 or 2 1/6). Whole-number quotients and
+ *                       remainders keep whole-division@1 (long division, LD:1 / LD:2; integer division, IM:divide:n). A
+ *                       times-table fact (both numbers 3 to 12, not 10) is probed last, at most FACT_KEYS of them, with the plain
+ *                       fact ("4 × 7 = ?", family mul). Only background arithmetic is probed: a skill
  *                       BACKGROUND classes or more below the problem's own (nearer arithmetic is already checked first by the
  *                       search, question-supports@1), and taught to the learner's class (the board's syllabus when the
  *                       enrolment names one).
  *   the order           calculations whose result is not a whole number (non-whole division, decimals, fractions) first, then
- *                       regrouping, then the sign rules, then long division and multi-digit multiplication; step order within.
- *   the probe           ONE fresh question on exactly that key (typed first, fewest other keys, numbers closest in size to the
- *                       problem's own). Right: the next key. At most PROBE_LIMIT keys are probed; all right (or nothing to
+ *                       regrouping, then the sign rules, then long division and multi-digit multiplication, then single
+ *                       facts; step order within.
+ *   the probe           ONE fresh question on exactly that key (typed first, the plain calculation first, fewest other keys,
+ *                       numbers closest in size to the problem's own; never the same problem as one already answered). Right: the next key. At most PROBE_LIMIT keys are probed; all right (or nothing to
  *                       probe): recovery widens to its existing search, unchanged.
  *   the gap             a probe answered wrong alone: that skill only is taught (step-check lesson: established step:<key>),
  *                       then CHECKS fresh questions on the key alone; both right: back to the problem. A check wrong: another
