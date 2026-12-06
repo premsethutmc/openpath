@@ -1,7 +1,22 @@
 {
  "schema": "explanation-review@1",
- "note": "The explanation-review registry (explanation-review@1, packages/learning/src/explanation-review.ts), maintained with packages/learning/scripts/explanation-review.ts. One record per explanation; each decision applies to one exact content revision (sha256). 'approved' can only be an educator's decision by an authorised reviewer listed in 'reviewers'. AI screening and machine checks are screening evidence, never approval. No explanation is approved here.",
- "reviewers": [],
+ "note": "The explanation-review registry (explanation-review@1, packages/learning/src/explanation-review.ts), maintained with packages/learning/scripts/explanation-review.ts. One record per explanation; each decision applies to one exact content revision (sha256). Independent AI decisions require the other authorised AI, verified authorship for the exact revision, and passing teaching checks. Automated screening alone is not approval.",
+ "reviewers": [
+  {
+   "id": "Claude",
+   "role": "ai-reviewer",
+   "addedAt": "2026-12-06T00:00:00.000Z",
+   "addedBy": "Prem",
+   "note": "Independent AI reviewer of exact revisions authored by the other AI."
+  },
+  {
+   "id": "Codex",
+   "role": "ai-reviewer",
+   "addedAt": "2026-12-06T00:00:00.000Z",
+   "addedBy": "Prem",
+   "note": "Independent AI reviewer of exact revisions authored by the other AI."
+  }
+ ],
  "entries": [
   {
    "id": "MATH.algebra.absolute-value#chapter",
@@ -12932,7 +12947,11 @@
      "knownIssues": [],
      "scope": [
       "demonstration"
-     ]
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "abd64dc3f8696e032fba85bbb1078793c904e845"
+     }
     },
     {
      "contentHash": "sha256:090d425e1adf5ba58257a15178f7de640a06fdfb209d08546793d6f6e27d1844",
@@ -30038,6 +30057,66 @@
    ]
   },
   {
+   "id": "MATH.geometry.similarity#recover_length_scale",
+   "subject": "mathematics",
+   "competency": "MATH.geometry.similarity",
+   "strategy": "recover_length_scale",
+   "intervention": "conceptual",
+   "misconceptionSpecific": true,
+   "addresses": "area-ratio-for-sides",
+   "revisions": [
+    {
+     "contentHash": "sha256:644712b67dc305f2dc8b8e04fdf34df5e834ddebb529c8e7b91f2dfb97a4f42a",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-06T05:34:04.700Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "903bf620645a744e0782afc974b08e3be83eb476"
+     }
+    }
+   ]
+  },
+  {
+   "id": "MATH.geometry.similarity#scale_base_and_height",
+   "subject": "mathematics",
+   "competency": "MATH.geometry.similarity",
+   "strategy": "scale_base_and_height",
+   "intervention": "conceptual",
+   "misconceptionSpecific": true,
+   "addresses": "linear",
+   "revisions": [
+    {
+     "contentHash": "sha256:3e04615868ad2198442e082cd3c2492a77ebf8df602dda760449d259d0e170ee",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-06T05:34:04.698Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "903bf620645a744e0782afc974b08e3be83eb476"
+     }
+    }
+   ]
+  },
+  {
    "id": "MATH.geometry.similarity#spot_the_mistake",
    "subject": "mathematics",
    "competency": "MATH.geometry.similarity",
@@ -35432,6 +35511,36 @@
      "scope": [
       "demonstration"
      ]
+    }
+   ]
+  },
+  {
+   "id": "MATH.measurement.cones-spheres#metal_outside_cavity",
+   "subject": "mathematics",
+   "competency": "MATH.measurement.cones-spheres",
+   "strategy": "metal_outside_cavity",
+   "intervention": "conceptual",
+   "misconceptionSpecific": true,
+   "addresses": "outer-only",
+   "revisions": [
+    {
+     "contentHash": "sha256:b099508b7384002205b76d14f740efd2a0f7ba5d557f92dacdaef7419043af11",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-06T05:34:04.691Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "903bf620645a744e0782afc974b08e3be83eb476"
+     }
     }
    ]
   },
@@ -73746,6 +73855,36 @@
       "demonstration"
      ],
      "supersedes": "sha256:3ce252b7e124e5c49caf00bc8e7c3a3cb649d0443504ea40b2fc58f4dbbe84f2"
+    }
+   ]
+  },
+  {
+   "id": "MATH.trigonometry.ratios#label_legs_from_theta",
+   "subject": "mathematics",
+   "competency": "MATH.trigonometry.ratios",
+   "strategy": "label_legs_from_theta",
+   "intervention": "conceptual",
+   "misconceptionSpecific": true,
+   "addresses": "opposite-adjacent-swapped",
+   "revisions": [
+    {
+     "contentHash": "sha256:f2058e9c8f743df29a8352d7241504644c2fe50086c6ddc86ac77a6db6c4f129",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-06T05:34:04.728Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "903bf620645a744e0782afc974b08e3be83eb476"
+     }
     }
    ]
   },

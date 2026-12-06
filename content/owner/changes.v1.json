@@ -3,6 +3,42 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-06",
+   "status": "waiting for approval",
+   "title": "Four explanations are ready for independent review",
+   "what": "The examples cover hollow metal, the link between side lengths and areas of similar triangles, and reading opposite and adjacent legs from a marked angle.",
+   "links": [
+    {
+     "label": "Hollow spheres",
+     "href": "/year/#try-skill=MATH.measurement.cones-spheres"
+    },
+    {
+     "label": "Similar triangles",
+     "href": "/year/#try-skill=MATH.geometry.similarity"
+    },
+    {
+     "label": "Trigonometric ratios",
+     "href": "/year/#try-skill=MATH.trigonometry.ratios"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "status": "waiting for approval",
+   "title": "Lesson reviews name the independent AI reviewer",
+   "what": "The lesson review records who checked the exact version, when they checked it and why. The owner can see that decision beside the lesson.",
+   "links": [
+    {
+     "label": "Lesson reviews",
+     "href": "/owner/"
+    },
+    {
+     "label": "Class 10 recovery",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
    "date": "2026-12-05",
    "status": "waiting for approval",
    "title": "Recovery checks the topic of a repeated mistake first",

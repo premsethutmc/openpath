@@ -1316,7 +1316,7 @@ function topicLesson(m: Module, original: string, bug: string, records: LearnerR
   const evidence = establishedIds(m.competency, records);
   return m.strategies.find(s => teachingMatchesMisconception(s, original, bug, m.competency, m.competency)
     && scopeAllows(m, s, records) && teachable(m, s, evidence)
-    && (internalTopicDemonstration() || contentEligibility(m, s, { competency: m.competency, mode: "supervised-evaluation", misconceptionEvidence: evidence }).educatorApproved));
+    && (internalTopicDemonstration() || contentEligibility(m, s, { competency: m.competency, mode: "supervised-evaluation", misconceptionEvidence: evidence }).independentlyApproved));
 }
 
 /** The inverse family has a proven distinct wrong formula when its cross term is nonzero.
