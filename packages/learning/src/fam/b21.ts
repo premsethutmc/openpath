@@ -842,12 +842,12 @@ const apcU = ([k, p, r, t, q, s]: number[]) => 2 * (r * k + s) - (p * k + q) - t
 const linK = (c: number, d: number) => `${c === 1 ? "" : c}k ${d < 0 ? "−" : "+"} ${Math.abs(d)}`;
 /** arith-ops@1 (auapc): 2b = a + c worked one operation at a time: the doubled middle term, the two ends added, the k terms
  * and the numbers collected, then k = numbers ÷ coefficient. */
-function apcOps(p: number[]): Ops {
+function apcOps(p: number[]): StepModel {
   const [, pp, r, t, q, s] = p;
-  const o = ops(AP);
-  const r2 = o.mul("twice-k", 2, r), s2 = o.mul("twice-number", 2, s);
+  const o = stepModel(AP);
+  const r2 = o.multiply("twice-k", 2, r), s2 = o.multiply("twice-number", 2, s);
   const kt = o.add("ends-k", pp, t), nt = o.add("ends-number", q, apcU(p));
-  o.div("k-value", o.sub("number-side", nt, s2), o.sub("k-coefficient", r2, kt));
+  o.divide("k-value", o.subtract("number-side", nt, s2), o.subtract("k-coefficient", r2, kt));
   return o;
 }
 /** arith-ops@1 (auqcs): h = b ÷ 2, then k = c − b²/4 over the denominator 4: b × b, 4 × c and 4c − b². */

@@ -5,6 +5,26 @@
   {
    "date": "2026-12-06",
    "status": "waiting for approval",
+   "title": "Checking a sign or a missed carry before a longer review",
+   "what": "When the numbers in a wrong answer point to a sign mistake or a missed carry, the child can try that calculation on its own. Recovery can return to the original question while leaving the arithmetic unverified until two different checks come out right without help.",
+   "links": [
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    },
+    {
+     "label": "Try signed multiplication",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    },
+    {
+     "label": "Try column addition and subtraction",
+     "href": "/year/#try-skill=MATH.number.multi-digit-add-subtract"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "status": "waiting for approval",
    "title": "Recovery checks the topic of a repeated mistake first",
    "what": "When a fresh answer confirms a mistake with a reviewed lesson, the child works through it and tries two fresh questions. If that lesson is missing or has already been tried, the usual recovery continues without an extra question. In the Class 10 rehearsal, 482 of 1,049 mistakes recovered within eight questions, up from 476, with no mistake group losing ground.",
    "links": [
