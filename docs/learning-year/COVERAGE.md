@@ -1393,7 +1393,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | auapis: Deciding whether a list is an AP, with its first term and common difference | `MATH.algebra.arithmetic-sequences` | 300 | 0 | 63/206/31 | `c6d71b44` |
 | auapk: Which term, the nth term from the end, and the number of terms of an AP | `MATH.algebra.arithmetic-sequences` | 400 | 0 | 50/53/297 | `4dc39c2c` |
 | auaps: The sum of the first n terms of an AP | `MATH.algebra.arithmetic-sequences` | 400 | 0 | 47/181/172 | `be30d1e4` |
-| auapc: The condition for three numbers to be in AP | `MATH.algebra.arithmetic-sequences` | 300 | 0 | 48/137/115 | `82cae6a8` |
+| auapc: The condition for three numbers to be in AP | `MATH.algebra.arithmetic-sequences` | 300 | 0 | 48/137/115 | `85ed682c` |
 | auaprec: Terms of a sequence from a general or a recursive rule | `MATH.algebra.arithmetic-sequences` | 400 | 0 | 30/109/261 | `f74de50a` |
 | auapln: An AP as points on a straight line | `MATH.algebra.arithmetic-sequences` | 371 | 0 | 83/252/36 | `ea06392b` |
 | auqstd: Recognising a quadratic equation and writing it in standard form | `MATH.algebra.quadratics` | 400 | 0 | 134/133/133 | `edcb99af` |

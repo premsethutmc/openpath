@@ -21404,7 +21404,7 @@
    "kind": "help",
    "competency": "MATH.algebra.arithmetic-sequences",
    "title": "The condition for three numbers to be in AP",
-   "hash": "0902fd8c",
+   "hash": "8e558128",
    "source": "rule",
    "from": "steps",
    "classes": [
