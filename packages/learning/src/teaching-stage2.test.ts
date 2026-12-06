@@ -6,7 +6,7 @@
 import { describe, expect, test } from "bun:test";
 import { modules, needsMarking, question, type Module } from "./content";
 import { exposureKey, FAMILIES, pool, problemOf } from "./families";
-import { checkRepresentation, teachingLesson, EXEMPTIONS, evalArithmetic, falseArithmetic, GRADE8_SCOPE, lessonBlocks, ROLE_LABEL, SHOWCASE } from "./teaching-contract";
+import { familySteps, checkRepresentation, teachingLesson, EXEMPTIONS, evalArithmetic, falseArithmetic, GRADE8_SCOPE, lessonBlocks, ROLE_LABEL, SHOWCASE } from "./teaching-contract";
 
 import { teachingScopeFor } from "./teaching-presentation";
 import { modulePhasePool } from "./library";
@@ -212,4 +212,18 @@ describe("grade8-fix-platform: lesson sections", () => {
       }
     }
   }, LONG);
+});
+
+
+test("split-middle-term worked examples verify exactly two distinct signed rational roots", () => {
+  const problem = problemOf("gen:auqsplit:1,-1,2,-3")!;
+  expect(problem.answer).toBe("1,3/2");
+  expect(familySteps(problem)?.worked.verified).toBe(true);
+  const negative = problemOf("gen:auqsplit:2,1,2,3")!;
+  expect(familySteps(negative)?.worked.verified).toBe(true);
+  // Give the worked step the same bad answer, so matching its text alone cannot pass.
+  for (const answer of ["1", "1,3,2", "1,3/0", "1,3/", "roots: 1,3/2", "1,3/2x", "1,,3/2", "1,1/1", "1,2", "1,15000000001/10000000000"]) {
+    const steps = problem.steps.map((step, i) => i === problem.steps.length - 1 ? { ...step, value: answer } : step);
+    expect(familySteps({ ...problem, answer, steps })?.worked.verified, answer).toBe(false);
+  }
 });

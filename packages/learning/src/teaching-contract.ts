@@ -418,6 +418,23 @@ export function withoutRepetition(blocks: LessonBlock[]): LessonBlock[] {
   return out;
 }
 
+/** Interpret the two roots in the split-middle-term family's written format. */
+function splitRootPair(text: string, params: number[]): number[] | null {
+  const terms = text.replace(/−/g, "-").split(",");
+  if (terms.length !== 2) return null;
+  const [a, b, c, d] = params.map(BigInt);
+  const roots: number[] = [];
+  for (const term of terms) {
+    const match = /^([+-]?\d+)(?:\/(\d+))?$/.exec(term.trim());
+    if (!match) return null;
+    const n = BigInt(match[1]), q = BigInt(match[2] ?? "1");
+    // Substitute n/q exactly into (ax+b)(cx+d)=0 before converting for the family validator.
+    if (q === 0n || (a * n + b * q) * (c * n + d * q) !== 0n) return null;
+    roots.push(Number(n) / Number(q));
+  }
+  return roots;
+}
+
 /** The question's own solution from the family's solver: steps, explanations, the arithmetic claims that hold, and whether the
  *  solution is complete (its last step's value is the checked answer, which the family's independent check accepts). */
 export function familySteps(p: Problem): { worked: NonNullable<LessonBlock["worked"]>; claims: string[] } | null {
@@ -427,9 +444,14 @@ export function familySteps(p: Problem): { worked: NonNullable<LessonBlock["work
   const last = p.steps.at(-1)!;
   const lastValue = typeof last.value === "number" ? last.value : Array.isArray(last.value) ? NaN : numericAnswer(String(last.value));
   // the last step's value is the answer (as a number, or exactly as the answer is written), and the family's independent check accepts it
-  const sameValue = (Number.isFinite(answer) && Math.abs(lastValue - answer) < 1e-9) || squash(show(last.value)) === squash(p.answer) || reachesComposite(p);
+  // The split family sorts its stored answer, but may solve the two brackets in the opposite order.
+  const splitRoots = p.family === "auqsplit" ? splitRootPair(p.answer, p.params) : null;
+  const finalRoots = p.family === "auqsplit" && typeof last.value === "string" ? splitRootPair(last.value, p.params) : null;
+  const sameValue = p.family === "auqsplit"
+    ? !!splitRoots && !!finalRoots && splitRoots.every(root => finalRoots.includes(root))
+    : (Number.isFinite(answer) && Math.abs(lastValue - answer) < 1e-9) || squash(show(last.value)) === squash(p.answer) || reachesComposite(p);
   // the family's independent check accepts the stored answer (families take a number, the written answer, a list, or an option index)
-  const forms: unknown[] = [p.answer, signedNumbers(p.answer), ...(Number.isFinite(answer) ? [answer] : []), ...(/^[A-D]$/.test(p.answer) ? ["ABCD".indexOf(p.answer)] : [])];
+  const forms: unknown[] = p.family === "auqsplit" ? [splitRoots] : [p.answer, signedNumbers(p.answer), ...(Number.isFinite(answer) ? [answer] : []), ...(/^[A-D]$/.test(p.answer) ? ["ABCD".indexOf(p.answer)] : [])];
   const checked = forms.some((v) => { try { return family.validate(p.params, v as never); } catch { return false; } });
   const complete = sameValue && checked;
   const OPS: Record<string, string> = { add: "+", subtract: "−", multiply: "×", divide: "÷" };
