@@ -12876,7 +12876,11 @@
      "knownIssues": [],
      "scope": [
       "demonstration"
-     ]
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "abd64dc3f8696e032fba85bbb1078793c904e845"
+     }
     }
    ]
   },
@@ -12944,7 +12948,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:c107b5551a23e3b7385e2afc344de1d80aa9426315d20a37bf2b047c70717aed"
+     "supersedes": "sha256:c107b5551a23e3b7385e2afc344de1d80aa9426315d20a37bf2b047c70717aed",
+     "authorship": {
+      "author": "Codex",
+      "commit": "20e7de7bf5b81d307a3500400ce9b91670ee88d6"
+     }
     }
    ]
   },
@@ -66756,7 +66764,11 @@
      "knownIssues": [],
      "scope": [
       "demonstration"
-     ]
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "abd64dc3f8696e032fba85bbb1078793c904e845"
+     }
     }
    ]
   },
