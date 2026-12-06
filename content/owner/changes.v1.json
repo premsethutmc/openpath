@@ -4,7 +4,7 @@
  "entries": [
   {
    "date": "2026-12-06",
-   "status": "waiting for approval",
+   "status": "live",
    "title": "Recovery checks the topic of a repeated mistake first",
    "what": "When a fresh answer confirms a mistake with a reviewed lesson, the child works through it and tries two fresh questions. If that lesson is missing or has already been tried, the usual recovery continues without an extra question. In the Class 10 rehearsal, 482 of 1,049 mistakes recovered within eight questions, up from 476, with no mistake group losing ground.",
    "links": [
@@ -16,7 +16,8 @@
      "label": "Try trigonometric identities",
      "href": "/year/#try-skill=MATH.trigonometry.identities"
     }
-   ]
+   ],
+   "commit": "5d7845ca40e1adf941257535d395d57a2d2b6324"
   },
   {
    "date": "2026-12-06",
