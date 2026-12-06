@@ -417,7 +417,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | root: The square root of a perfect square | `MATH.number.square-roots` | 99 | 0 | 9/5/85 | `fbbee837` |
 | vol: The volume of a cuboid in unit cubes | `MATH.measurement.volume-cubes` | 196 | 0 | 32/86/78 | `a4a7d050` |
 | lin: Solving ax + b = c | `MATH.algebra.linear-equations` | 1920 | 0 | 645/914/361 | `53af65fb` |
-| prop: A direct proportion | `MATH.number.proportion` | 980 | 0 | 400/402/178 | `327fdddf` |
+| prop: A direct proportion | `MATH.number.proportion` | 980 | 0 | 400/402/178 | `e2a7f27e` |
 | factor: Factorising x² + px + q | `MATH.algebra.factorisation` | 288 | 0 | 72/72/144 | `7a772ff8` |
 | apn: The nth term of an arithmetic progression | `MATH.algebra.arithmetic-sequences` | 2560 | 0 | 480/1280/800 | `700c9b53` |
 | cdist: The distance between two points | `MATH.coordinate.distance` | 548 | 0 | 48/312/188 | `3f388172` |
@@ -991,7 +991,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | amcone: Slant height and surface area of a cone | `MATH.measurement.cones-spheres` | 159 | 0 | 53/53/53 | `8fba764e` |
 | amconev: Volume of a cone | `MATH.measurement.cones-spheres` | 106 | 0 | 8/45/53 | `9f4bfad0` |
 | amsph: Surface area and volume of a sphere or hemisphere | `MATH.measurement.cones-spheres` | 112 | 0 | 28/56/28 | `2f114927` |
-| amshell: Hollow spheres and hemispherical bowls | `MATH.measurement.cones-spheres` | 300 | 0 | 99/101/100 | `5a4c0ebc` |
+| amshell: Hollow spheres and hemispherical bowls | `MATH.measurement.cones-spheres` | 300 | 0 | 99/101/100 | `3ad69530` |
 | amheron: Area of a triangle by Heron's formula | `MATH.measurement.heron` | 400 | 0 | 19/110/271 | `6aee1dc0` |
 | amherq: Area of a quadrilateral split along a diagonal | `MATH.measurement.heron` | 112 | 0 | 33/54/25 | `57348d44` |
 | ambrahma: Area of a cyclic quadrilateral by Brahmagupta's formula | `MATH.measurement.brahmagupta-formula` | 300 | 0 | 23/69/208 | `fae89c12` |
@@ -1010,7 +1010,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | amirr: Picking out the irrational number | `MATH.number.real-numbers` | 300 | 0 | 65/200/35 | `50c4d84f` |
 | amsim: Unknown side of similar triangles | `MATH.geometry.similarity` | 300 | 0 | 60/140/100 | `35dc0dd3` |
 | ambpt: The basic proportionality theorem | `MATH.geometry.similarity` | 300 | 0 | 100/100/100 | `01c7d50b` |
-| amsarea: Areas of similar triangles | `MATH.geometry.similarity` | 300 | 0 | 47/103/150 | `0f755043` |
+| amsarea: Areas of similar triangles | `MATH.geometry.similarity` | 300 | 0 | 47/103/150 | `004c7acf` |
 | amtlen: Length of a tangent from an external point | `MATH.geometry.circle-tangents` | 300 | 0 | 18/87/195 | `72ab6354` |
 | amtang: Angles made by tangents | `MATH.geometry.circle-tangents` | 248 | 0 | 71/71/106 | `aae97484` |
 | amtquad: Tangent lengths in shapes drawn round a circle | `MATH.geometry.circle-tangents` | 300 | 0 | 150/150/0 | `de46a24f` |
@@ -1064,10 +1064,10 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | angmode: Mode of grouped data | `MATH.statistics.grouped-mean` | 300 | 0 | 100/114/86 | `b8caa2e3` |
 | anheight: Heights and distances with one right triangle | `MATH.trigonometry.heights-distances` | 180 | 0 | 60/40/80 | `da028b54` |
 | antwo: Heights and distances with two observation points | `MATH.trigonometry.heights-distances` | 234 | 0 | 39/39/156 | `1e793bab` |
-| ansecpt: Using sec²θ − tan²θ = 1 when sec θ + tan θ is known | `MATH.trigonometry.identities` | 216 | 0 | 54/108/54 | `8623c4e3` |
+| ansecpt: Using sec²θ − tan²θ = 1 when sec θ + tan θ is known | `MATH.trigonometry.identities` | 216 | 0 | 54/108/54 | `1cc96220` |
 | anidsimp: Simplifying with the trigonometric identities | `MATH.trigonometry.identities` | 96 | 0 | 30/48/18 | `cb379759` |
 | anstd: Evaluating expressions with standard angles | `MATH.trigonometry.ratios` | 400 | 0 | 85/158/157 | `0c3cac54` |
-| anratio: Finding the other trigonometric ratios from one | `MATH.trigonometry.ratios` | 400 | 0 | 24/232/144 | `e34c4363` |
+| anratio: Finding the other trigonometric ratios from one | `MATH.trigonometry.ratios` | 400 | 0 | 24/232/144 | `9f434dc3` |
 | ancompa: Complementary angles: sin(…) = cos(…) | `MATH.trigonometry.ratios` | 300 | 0 | 1/168/131 | `7bba1542` |
 | anavgav: When the average of two means is not the mean of everyone | `MATH.statistics.weighted-mean` | 300 | 0 | 146/67/87 | `538c6b57` |
 | angstep: The assumed-mean and step-deviation methods for a grouped mean | `MATH.statistics.grouped-mean` | 300 | 0 | 74/150/76 | `b05b5e7e` |
@@ -1153,7 +1153,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | apintop: Intersection, union and difference of intervals | `MATH.sets-relations.real-intervals` | 400 | 0 | 96/153/151 | `bb31a342` |
 | apineq: Solving a double linear inequality | `MATH.sets-relations.real-intervals` | 400 | 0 | 34/166/200 | `76ed27a6` |
 | apintch: Matching a set of real numbers with its interval notation | `MATH.sets-relations.real-intervals` | 300 | 0 | 17/128/155 | `3ff5e196` |
-| apinvf: The inverse of a linear or fractional linear function | `MATH.algebra.inverse-functions` | 400 | 0 | 5/5/390 | `392c2ca8` |
+| apinvf: The inverse of a linear or fractional linear function | `MATH.algebra.inverse-functions` | 400 | 0 | 5/5/390 | `9d99cbc1` |
 | apinvv: A value of an inverse function | `MATH.algebra.inverse-functions` | 300 | 0 | 34/31/235 | `a006732e` |
 | aplpmax: Maximising by the corner-point method | `MATH.algebra.linear-programming` | 400 | 0 | 0/165/235 | `6c59e58d` |
 | aplpmin: Minimising over an unbounded feasible region | `MATH.algebra.linear-programming` | 400 | 0 | 0/181/219 | `d12b29d4` |
@@ -1196,7 +1196,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aqtrab: The transpose of a product of 2 × 2 matrices | `MATH.matrices.transpose-symmetry` | 400 | 0 | 12/127/261 | `2e6054f3` |
 | aqbinid: The identity element and inverses for a binary operation | `MATH.sets-relations.binary-operations` | 300 | 0 | 12/152/136 | `569d7502` |
 | aqbinp: Is a binary operation commutative, associative, both or neither? | `MATH.sets-relations.binary-operations` | 147 | 0 | 62/46/39 | `248591d9` |
-| aqonto: Classifying a function as one-one, onto or bijective | `MATH.sets-relations.function-types` | 277 | 0 | 84/102/91 | `1396a3cc` |
+| aqonto: Classifying a function as one-one, onto or bijective | `MATH.sets-relations.function-types` | 277 | 0 | 84/102/91 | `ecef21ba` |
 | aqrel: Testing a relation for reflexivity, symmetry and transitivity | `MATH.sets-relations.relation-properties` | 400 | 0 | 174/114/112 | `c2bf1c25` |
 | aqeqcl: The fewest pairs that make a relation an equivalence relation | `MATH.sets-relations.relation-properties` | 400 | 0 | 0/23/377 | `cf781495` |
 | aqfp: The derivative from first principles | `MATH.calculus.derivatives` | 300 | 0 | 164/92/44 | `51fa1518` |
