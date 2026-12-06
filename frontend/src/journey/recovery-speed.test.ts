@@ -41,6 +41,8 @@ test("an unreadable after arithmetic teaching does not replace a fresh correct c
   const arithmetic = "MATH.number.integer-multiply";
   let injected = false;
   const run = new LabRun("speed-unreadable-check", kid as never, { grade: 10, board: "tn", mutant: {
+    id: "unreadable-check",
+    says: "Inject one unmarkable answer after arithmetic teaching",
     respond(qid, response) {
       if (!injected && qid !== original && run.rows.some(r => r.active === arithmetic && r.prompt.startsWith("LESSON"))) {
         injected = true;
@@ -87,7 +89,7 @@ test("the Year child screen displays the teacher-or-parent referral after two un
   } finally {
     if (prior === undefined) delete flags.OPENPATH_KID;
     else flags.OPENPATH_KID = prior;
-    if (priorReact === undefined) delete flags.React;
+    if (priorReact === undefined) Reflect.deleteProperty(flags, "React");
     else flags.React = priorReact;
   }
 });
