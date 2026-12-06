@@ -302,6 +302,11 @@ test("an independent AI approval is revision-bound and labelled as AI review", (
   assert.equal(read().independentlyApproved,true);
   assert.equal(read().educatorApproved,false);
   assert.match(read().label,/Codex.*AI review/);
+  const run = within("demonstration", reg, () => rehearse("gen:ansecpt:4,1,0,0", slipById("trigSameConjugate")).run);
+  const lesson = run.rows.findIndex(row => row.prompt === "LESSON reciprocal_pair");
+  assert.ok(lesson > 0);
+  assert.deepEqual(run.rows.slice(lesson + 1, lesson + 4).map(row => [row.phase, row.right]),
+    [["investigate", true], ["investigate", true], ["return", true]]);
   v.authorship!.author = "Codex";
   v.approvalDigest = approvalDigest(e.id,v);
   assert.equal(read().eligible,false);
