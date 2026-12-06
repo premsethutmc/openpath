@@ -5,6 +5,22 @@
   {
    "date": "2026-12-06",
    "status": "waiting for approval",
+   "title": "A lesson on cancelling common factors is ready for review",
+   "what": "The lesson shows which bracket divides both parts of a fraction and why the original excluded values still matter. Claude’s independent review is pending.",
+   "links": [
+    {
+     "label": "Rational expressions",
+     "href": "/year/#try-skill=MATH.algebra.rational-expressions"
+    },
+    {
+     "label": "Lesson reviews",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "status": "waiting for approval",
    "title": "Claude reviewed six maths explanations",
    "what": "Six explanations passed the teaching checks and independent AI review. The lesson on finding both quadratic roots is still pending.",
    "links": [

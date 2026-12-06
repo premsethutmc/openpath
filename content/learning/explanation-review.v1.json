@@ -13065,6 +13065,36 @@
    ]
   },
   {
+   "id": "MATH.algebra.rational-expressions#cancel_common_factor",
+   "subject": "mathematics",
+   "competency": "MATH.algebra.rational-expressions",
+   "strategy": "cancel_common_factor",
+   "intervention": "conceptual",
+   "misconceptionSpecific": true,
+   "addresses": "cancel-wrong",
+   "revisions": [
+    {
+     "contentHash": "sha256:038d142fa8a9395bbfd709bcba4b435f1127eb1f82deb82ddc9b11219ac9f285",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-06T10:11:22.076Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "a4d52fa11ad6020b577946401cc7c3b409f1e0e1"
+     }
+    }
+   ]
+  },
+  {
    "id": "MATH.algebra.rational-expressions#chapter",
    "subject": "mathematics",
    "competency": "MATH.algebra.rational-expressions",
