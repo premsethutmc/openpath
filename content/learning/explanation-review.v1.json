@@ -12891,7 +12891,11 @@
      "knownIssues": [],
      "scope": [
       "demonstration"
-     ]
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "abd64dc3f8696e032fba85bbb1078793c904e845"
+     }
     }
    ]
   },
@@ -12943,7 +12947,11 @@
      "knownIssues": [],
      "scope": [
       "demonstration"
-     ]
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "abd64dc3f8696e032fba85bbb1078793c904e845"
+     }
     }
    ]
   },
@@ -66755,7 +66763,11 @@
      "knownIssues": [],
      "scope": [
       "demonstration"
-     ]
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "abd64dc3f8696e032fba85bbb1078793c904e845"
+     }
     }
    ]
   },

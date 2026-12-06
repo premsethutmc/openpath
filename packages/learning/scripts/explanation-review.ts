@@ -102,11 +102,12 @@ if (cmd === "sync") {
   if (who.role === "ai-reviewer") {
     const author = arg("author"), commit = arg("author-commit");
     if (!((author === "Codex" && reviewer === "Claude") || (author === "Claude" && reviewer === "Codex")) ||
-        !commit || !/^[0-9a-f]{40}$/.test(commit) || arg("hash") !== hash)
-      throw new Error("Independent review needs verified opposite authorship, author commit and exact --hash");
+        !commit || !/^[0-9a-f]{40}$/.test(commit) || arg("hash") !== hash ||
+        cur.authorship?.author !== author || cur.authorship.commit !== commit)
+      throw new Error("Independent review needs previously verified authorship on this exact registered revision, the matching --author-commit, and --hash");
     if (status === "approved" && !teachingEligibility(m, s).eligible) throw new Error("Automatic teaching checks failed");
     const at = now();
-    Object.assign(cur, { status, authorship: { author, commit }, reviewerRole: "ai-reviewer", reviewer, reviewedAt: at,
+    Object.assign(cur, { status, reviewerRole: "ai-reviewer", reviewer, reviewedAt: at,
       provenance: { source: "independent-ai", by: reviewer, at, note, ref: commit },
       knownIssues: status === "approved" ? [] : [note], scope: status === "approved" ? ["demonstration","supervised-evaluation"] : ["demonstration"] });
   } else
