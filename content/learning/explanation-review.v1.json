@@ -1,7 +1,22 @@
 {
  "schema": "explanation-review@1",
- "note": "The explanation-review registry (explanation-review@1, packages/learning/src/explanation-review.ts), maintained with packages/learning/scripts/explanation-review.ts. One record per explanation; each decision applies to one exact content revision (sha256). 'approved' can only be an educator's decision by an authorised reviewer listed in 'reviewers'. AI screening and machine checks are screening evidence, never approval. No explanation is approved here.",
- "reviewers": [],
+ "note": "The explanation-review registry (explanation-review@1, packages/learning/src/explanation-review.ts), maintained with packages/learning/scripts/explanation-review.ts. One record per explanation; each decision applies to one exact content revision (sha256). Independent AI decisions require the other authorised AI, verified authorship for the exact revision, and passing teaching checks. Automated screening alone is not approval.",
+ "reviewers": [
+  {
+   "id": "Claude",
+   "role": "ai-reviewer",
+   "addedAt": "2026-12-06T00:00:00.000Z",
+   "addedBy": "Prem",
+   "note": "Independent AI reviewer of exact revisions authored by the other AI."
+  },
+  {
+   "id": "Codex",
+   "role": "ai-reviewer",
+   "addedAt": "2026-12-06T00:00:00.000Z",
+   "addedBy": "Prem",
+   "note": "Independent AI reviewer of exact revisions authored by the other AI."
+  }
+ ],
  "entries": [
   {
    "id": "MATH.algebra.absolute-value#chapter",

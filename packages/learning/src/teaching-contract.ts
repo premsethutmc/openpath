@@ -528,7 +528,7 @@ export function teachingLesson(module: Module, candidates: string[], grade: numb
   const kept = module.strategies.map((s) => ({ s, e: contentEligibility(module, s, req) })).filter((x) => x.e.eligible);
   const shown = { ...module, chapter: chapter.eligible ? module.chapter : [], strategies: kept.map((x) => x.s) };
   const all = [...(chapter.eligible ? [chapter] : []), ...kept.map((x) => x.e)];
-  const contentLabel = all.length && all.every((e) => e.educatorApproved) ? "Approved by an educator for supervised evaluation." : "Demonstration: these explanations have not been approved by an educator.";
+  const contentLabel = all.length && all.every((e) => e.educatorApproved) ? "Approved by an educator for supervised evaluation." : all.length && all.every(e => e.independentlyApproved) ? "All explanations passed independent review." : "Demonstration: these explanations have not been approved by an educator.";
   // grade-order@1: a learner's lesson (grade given) holds no later-grade question, in its sections or its practice
   const inGrade = grade === null ? candidates : candidates.filter(withinGradeOf(grade));
   return { blocks: sectionsForGrade(lessonBlocks(shown, inGrade), grade), practice: alignedPractice(shown, inGrade, grade), candidates: inGrade, contentLabel };

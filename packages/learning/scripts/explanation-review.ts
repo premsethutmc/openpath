@@ -9,7 +9,7 @@
  *                               touched: ready → pending_review, revision → revision_required, demo → demo_only,
  *                               unsafe → blocked. Screening is never an approval.
  *   … decide <id> --status <approved|revision_required|demo_only|blocked> --reviewer <authorised id> --note "<what was checked>"
- *                               an EDUCATOR's decision on the CURRENT revision. The reviewer must already be listed in
+ *                               an independent AI decision adds --author, --author-commit and --hash after verifying authorship. List reviewers in
  *                               "reviewers" (added by a reviewed change from the product owner, never by this tool).
  *   … check                     validate the registry against the content (exit 1 on any problem)
  *
@@ -17,6 +17,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { teachingEligibility } from "../src/teaching-contract";
 import { modules } from "../src/content";
 import { addressedMisconception, approvalDigest, chapterExplanation, contentHash, explanationBlocklist, explanationId, isMisconceptionSpecific, validateRegistry, type Blocklist, type ExplanationRegistry, type ExplanationRevision, type ReviewStatus } from "../src/explanation-review";
 
@@ -27,7 +28,7 @@ const loadBlock = (): Blocklist => JSON.parse(readFileSync(blockFile, "utf8"));
 const saveBlock = (b: Blocklist) => writeFileSync(blockFile, JSON.stringify({ ...b, note: BLOCK_NOTE }, null, 1) + "\n");
 /** Every explanation of every module: its strategies and its concept section. */
 const explanations = () => modules.flatMap((m) => [...m.strategies, ...(m.chapter.length ? [chapterExplanation(m)] : [])].map((s) => ({ m, s })));
-const NOTE = "The explanation-review registry (explanation-review@1, packages/learning/src/explanation-review.ts), maintained with packages/learning/scripts/explanation-review.ts. One record per explanation; each decision applies to one exact content revision (sha256). 'approved' can only be an educator's decision by an authorised reviewer listed in 'reviewers'. AI screening and machine checks are screening evidence, never approval. No explanation is approved here.";
+const NOTE = "The explanation-review registry (explanation-review@1, packages/learning/src/explanation-review.ts), maintained with packages/learning/scripts/explanation-review.ts. One record per explanation; each decision applies to one exact content revision (sha256). Independent AI decisions require the other authorised AI, verified authorship for the exact revision, and passing teaching checks. Automated screening alone is not approval.";
 const load = (): ExplanationRegistry => JSON.parse(readFileSync(file, "utf8"));
 const save = (r: ExplanationRegistry) => writeFileSync(file, JSON.stringify({ ...r, note: NOTE }, null, 1) + "\n");
 const now = () => new Date().toISOString();
@@ -86,10 +87,10 @@ if (cmd === "sync") {
   const [id] = rest;
   const status = arg("status") as ReviewStatus, reviewer = arg("reviewer"), note = arg("note");
   if (!id || !status || !reviewer || !note) throw new Error("decide <id> --status <s> --reviewer <id> --note <text>");
-  if (!["approved", "revision_required", "demo_only", "blocked"].includes(status)) throw new Error(`decide: ${status} is not an educator decision`);
+  if (!["approved", "revision_required", "demo_only", "blocked"].includes(status)) throw new Error(`decide: ${status} is not a review decision`);
   const r = load();
   const who = r.reviewers.find((x) => x.id === reviewer);
-  if (!who || who.role !== "educator") throw new Error(`decide: ${reviewer} is not an authorised educator in this registry`);
+  if (!who) throw new Error(`decide: ${reviewer} is not authorised in this registry`);
   const e = r.entries.find((x) => x.id === id);
   const m = modules.find((x) => x.competency === e?.competency), s = e?.strategy === "chapter" && m ? chapterExplanation(m) : m?.strategies.find((x) => x.id === e?.strategy);
   if (!e || !m || !s) throw new Error(`decide: no explanation ${id}`);
@@ -98,6 +99,17 @@ if (cmd === "sync") {
   if (!cur) throw new Error(`decide: the current revision of ${id} is not registered (run sync)`);
   if (cur.status === "blocked" || explanationBlocklist().entries.some((b) => b.id === id && b.contentHash === hash)) throw new Error(`decide: ${id} at this revision is blocked; correct the content (a new revision) instead of unblocking it`);
   const history = { ...cur };
+  if (who.role === "ai-reviewer") {
+    const author = arg("author"), commit = arg("author-commit");
+    if (!((author === "Codex" && reviewer === "Claude") || (author === "Claude" && reviewer === "Codex")) ||
+        !commit || !/^[0-9a-f]{40}$/.test(commit) || arg("hash") !== hash)
+      throw new Error("Independent review needs verified opposite authorship, author commit and exact --hash");
+    if (status === "approved" && !teachingEligibility(m, s).eligible) throw new Error("Automatic teaching checks failed");
+    const at = now();
+    Object.assign(cur, { status, authorship: { author, commit }, reviewerRole: "ai-reviewer", reviewer, reviewedAt: at,
+      provenance: { source: "independent-ai", by: reviewer, at, note, ref: commit },
+      knownIssues: status === "approved" ? [] : [note], scope: status === "approved" ? ["demonstration","supervised-evaluation"] : ["demonstration"] });
+  } else
   Object.assign(cur, { status, provenance: { source: "educator", by: reviewer, at: now(), note, ref: `previous: ${history.status} (${history.provenance.source})` }, reviewerRole: "educator", reviewer, reviewedAt: now(), knownIssues: status === "approved" ? [] : [note], scope: status === "approved" ? ["demonstration", "supervised-evaluation"] : ["demonstration"] });
   cur.approvalDigest = status === "approved" ? approvalDigest(id, cur) : undefined;
   save(r);

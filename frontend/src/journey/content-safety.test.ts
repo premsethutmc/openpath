@@ -52,11 +52,11 @@ function within<T>(mode: TeachingMode, reg: ExplanationRegistry | null, fn: () =
 const lin = () => moduleFor(LINC)!;
 const allLin = (m: Module) => m.competency === LINC;
 
-test("0 the committed registry covers every explanation, validates, and approves nothing", () => {
+test("0 the committed registry covers every explanation and validates independent decisions", () => {
   const reg = explanationRegistry();
   assert.deepEqual(validateRegistry(reg, modules), []);
-  assert.equal(reg.reviewers.length, 0, "no authorised reviewer is invented");
-  assert.equal(reg.entries.flatMap((e) => e.revisions).filter((r) => r.status === "approved").length, 0, "nothing is approved");
+  assert.deepEqual(reg.reviewers.map(r => [r.id, r.role]), [["Claude","ai-reviewer"],["Codex","ai-reviewer"]]);
+  assert.ok(reg.entries.flatMap(e => e.revisions).filter(r => r.status === "approved").every(r => r.provenance.source === "independent-ai" && r.reviewer !== r.authorship?.author), "every committed approval is an independent revision decision");
   assert.equal(teachingMode(), "demonstration");
   const current = new Set(modules.flatMap((m) => [...m.strategies.map((s) => explanationId(m.competency, s.id)), ...(m.chapter.length ? [explanationId(m.competency, "chapter")] : [])]));
   assert.equal(reg.entries.filter((e) => current.has(e.id)).length, current.size, "every explanation and every concept section");
@@ -285,4 +285,24 @@ for (const mode of ["demonstration", "supervised-evaluation"] as const) test(`Cl
   assert.ok(lesson > 0);
   assert.deepEqual(allowed.rows.slice(lesson + 1, lesson + 4).map(row => [row.phase, row.right]),
     [["investigate", true], ["investigate", true], ["return", true]]);
+});
+
+test("an independent AI approval is revision-bound and labelled as AI review", () => {
+  const m = moduleFor("MATH.trigonometry.identities")!;
+  const s = strat(m, "reciprocal_pair");
+  const reg = clone();
+  const e = reg.entries.find(e => e.id === explanationId(m.competency,s.id))!;
+  const v = e.revisions.find(v => v.contentHash === contentHash(m.competency,s))!;
+  const date = "2026-12-07T00:00:00.000Z";
+  Object.assign(v, { status: "approved", reviewer: "Codex", reviewerRole: "ai-reviewer", reviewedAt: date,
+    authorship: { author: "Claude", commit: "a".repeat(40) }, provenance: { source: "independent-ai", by: "Codex", at: date, note: "Synthetic fixture only" },
+    scope: ["demonstration", "supervised-evaluation"] });
+  v.approvalDigest = approvalDigest(e.id,v);
+  const read = () => contentEligibility(m,s,{ competency:m.competency,mode:"supervised-evaluation",usage:"lesson" },reg);
+  assert.equal(read().independentlyApproved,true);
+  assert.equal(read().educatorApproved,false);
+  assert.match(read().label,/Codex.*AI review/);
+  v.authorship!.author = "Codex";
+  v.approvalDigest = approvalDigest(e.id,v);
+  assert.equal(read().eligible,false);
 });

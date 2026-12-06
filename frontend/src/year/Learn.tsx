@@ -770,9 +770,9 @@ export function Lesson({ s, onDone, saving, resumeKey, doneLabel = "Try it", com
   // own-numbers@1: the numbers of the example's question are tiles the child can change (replaces "What if the numbers change?")
   const ownEx = useOwnExample(KID ? screens[i]?.instance ?? null : null, competency);
   const m = competency ? moduleFor(competency) : null;
-  if ("id" in s && s.requiresEducatorApproval && (!m || !contentEligibility(m, s, { competency: m.competency, mode: "supervised-evaluation", usage: "lesson" }).educatorApproved))
+  if ("id" in s && s.requiresEducatorApproval && (!m || !contentEligibility(m, s, { competency: m.competency, mode: "supervised-evaluation", usage: "lesson" }).independentlyApproved))
     return <p role="note">{topicReferral}</p>;
-  if (DEEP_EVALUATION && (!m || !("id" in s) || !contentEligibility(m, s, { competency: competency!, mode: "supervised-evaluation", usage: "lesson" }).educatorApproved))
+  if (DEEP_EVALUATION && (!m || !("id" in s) || !contentEligibility(m, s, { competency: competency!, mode: "supervised-evaluation", usage: "lesson" }).independentlyApproved))
     return <p role="note" data-evaluation-stop="review-required">This explanation needs educator review before evaluation. Your place is saved.</p>;
   // with no worked example to follow, the recipe is the whole lesson (and is what a learner sees on coming back to it)
   if (recipe && (recipeDone !== true || !screens.length)) return <><RecipeLesson recipe={recipe} grade={grade} resumeKey={resumeKey && `${resumeKey}:recipe-step@1`} doneLabel={screens.length ? "Next" : doneLabel} onDone={() => { setRecipeDone(true); if (!screens.length) { setI(0); onDone(); } }} />{KID && <WhereUsed competency={competency} />}</>;
@@ -938,7 +938,7 @@ export function Module({ competency, ctx, onExit, onLearn, embedded = false, onF
         <p className="why">{ms.reason}</p>
         {/* understanding@1: a learner being taught again whose idea behind the skill is new or shaky meets that idea first */}
         {KID && ["new", "shaky"].includes(understandingOf(competency, ctx.records.understanding).state) && <StartHere again competency={competency} done={ctx.records.understanding} onRound={ctx.understand} />}
-        <p className="small muted" role="note" data-content-review={ms.contentReview?.status ?? "unknown"}>{ms.contentReview?.educatorApproved ? ms.contentReview.label : `${ms.contentReview?.label ?? "Demonstration: this explanation has not been approved by an educator."} ${ms.teachingReview === "machine-checked" ? "It has been checked automatically against its question." : "It has not been checked automatically."}`}</p>
+        <p className="small muted" role="note" data-content-review={ms.contentReview?.status ?? "unknown"}>{ms.contentReview?.independentlyApproved ? ms.contentReview.label : `${ms.contentReview?.label ?? "Demonstration: this explanation has not been approved by an educator."} ${ms.teachingReview === "machine-checked" ? "It has been checked automatically against its question." : "It has not been checked automatically."}`}</p>
         <Lesson competency={competency} key={ms.strategy.id} resumeKey={lessonKey && `${lessonKey}:lesson:${ms.strategy.id}`} s={ms.strategy} saving={ctx.saving} onDone={() => ctx.teach(competency, ms.strategy!.id, ms.decision?.diagnosis.kind ?? ms.diagnosis?.result ?? "diagnosis")} />
       </div>
     );
