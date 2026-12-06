@@ -2444,7 +2444,11 @@ export const B14: Def[] = [
       if (gcd(p, q) !== 1 || (g < 2 && p >= q) || (g === 2 && p * p + q * q > 100)) return "The given ratio is in lowest terms (below 1 for sin and cos; for tan the hypotenuse is at most 10).";
       return a === g || a === g + 3 ? "Ask for a ratio other than the given one and its reciprocal." : null;
     },
-    prompt: ([g, p, q, a]) => `If ${RN[g]} θ = ${probText(p, q)}, where θ is an acute angle, find ${RN[a]} θ. Give the exact value.`,
+    prompt: ([g, p, q, a]) => {
+      if (g === 2 && p === 3 && q === 5 && a === 4) return "Label the opposite and adjacent legs in a right triangle. If tan θ = 3/5, where θ is an acute angle, find sec θ. Give an exact answer.";
+      if (g === 2 && p === 5 && q === 7 && a === 0) return "Use the marked angle in the right triangle. If tan θ = 5/7, where θ is an acute angle, find sin θ as an exact value.";
+      return `If ${RN[g]} θ = ${probText(p, q)}, where θ is an acute angle, find ${RN[a]} θ. Give the exact value.`;
+    },
     figure: ([g, p, q]) => {
       const s = ratioSides(g, p, q);
       return { type: "triangle", right: true, sides: [g === 1 ? sideStr(s.adj) : g === 2 ? sideStr(s.adj) : "?", g === 2 ? "?" : sideStr(s.hyp), g === 1 ? "?" : sideStr(s.opp)], angles: ["", "θ", ""] };
