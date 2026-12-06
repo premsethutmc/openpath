@@ -685,9 +685,9 @@ function moduleStep(competency: string, records: LearnerRecords, ev: SkillEviden
   // the problem's own step, on its own; whatever that answer shows, the finding is then taught as before
   if (established?.confirm && !answered(records, established.confirm)) return { ...base, phase: "verify", question: established.confirm, diagnosis: d, reason: "Your answers can come about in more than one way. First one question on this step on its own." };
   if (established?.topicQuestion && established.id) {
-    const strategy = topicLesson(m, established.topicQuestion, established.id, records);
+    const evidence = confirmedTopicEvidence(m, established.topicQuestion, established.id, records);
+    const strategy = evidence && topicLesson(m, established.topicQuestion, established.id, records, evidence);
     if (!strategy) return { ...base, phase: "pause", diagnosis: d, reason: topicReferral };
-    const evidence = establishedIds(competency, records);
     return { ...base, phase: "chapter", diagnosis: d, strategy, teachingReview: teachingStatus(m, strategy),
       contentReview: contentReviewOf(m, strategy, evidence), reason: "Here is how to work this kind of question. Then try two new ones on your own." };
   }
@@ -1321,8 +1321,7 @@ function approvedStepLesson(m: Module, s: Strategy, records: LearnerRecords, key
     && contentEligibility(m, s, { competency: m.competency, mode: "supervised-evaluation", misconceptionEvidence: [] }).independentlyApproved;
 }
 
-function topicLesson(m: Module, original: string, bug: string, records: LearnerRecords): Strategy | undefined {
-  const evidence = establishedIds(m.competency, records);
+function topicLesson(m: Module, original: string, bug: string, records: LearnerRecords, evidence: readonly string[]): Strategy | undefined {
   return m.strategies.find(s => teachingMatchesMisconception(s, original, bug, m.competency, m.competency)
     && scopeAllows(m, s, records) && teachable(m, s, evidence)
     && (internalTopicDemonstration() || contentEligibility(m, s, { competency: m.competency, mode: "supervised-evaluation", misconceptionEvidence: evidence }).independentlyApproved));
@@ -1340,6 +1339,33 @@ function topicReading(qid: string, bug: string, response?: string) {
   return { discriminates: true, reading: response === undefined ? null : tokens(response) === tokens(prediction) ? "predicted" : "other" };
 }
 
+function uniqueTopicBug(attempt: Attempt) {
+  const matches = problemOf(attempt.questionId)?.bugs.filter(b => {
+    const reading = topicReading(attempt.questionId, b.id, attempt.response);
+    return reading.discriminates && reading.reading === "predicted";
+  });
+  return matches?.length === 1 ? matches[0] : undefined;
+}
+
+/** Reconstruct the same narrowly bound evidence at selection and at the learner's lesson screen. */
+function confirmedTopicEvidence(m: Module, original: string, bug: string, records: LearnerRecords): string[] | null {
+  const origin = problemOf(original);
+  const first = records.attempts.find(a => a.questionId === original);
+  const match = first && uniqueTopicBug(first);
+  if (gradeOf(records) !== 10 || !origin || origin.competency !== m.competency || !first || !independentAttempt(first)
+      || first.activity === "retention" || rightAnswer(first) || match?.id !== bug || match.evidence
+      || (!match.teachInFamily && (match.competency !== m.competency || match.kind !== "conceptual"))) return null;
+  const ctx = `topic-check:${original}`;
+  const probe = records.attempts.find(a => a.at > first.at && a.context === ctx);
+  if (!probe || probe.activity !== "diagnostic" || !independentAttempt(probe) || rightAnswer(probe)
+      || problemOf(probe.questionId)?.family !== origin.family || uniqueTopicBug(probe)?.id !== bug
+      || records.unresolved.some(u => u.context === ctx && u.at > first.at)) return null;
+  const before = { ...records, attempts: records.attempts.filter(a => a.at < probe.at),
+    unresolved: records.unresolved.filter(u => u.at < probe.at), pending: records.pending.filter(p => p.at < probe.at),
+    teaching: records.teaching.filter(t => t.at < probe.at) };
+  return presentedProblems(before, moduleFor).has(problemKeyOf(probe.questionId)) ? null : [bug];
+}
+
 /** Confirm the initial answer pattern on another problem before offering instruction. A match
  * chooses what to practise; the ordinary teaching gate still decides which lessons can be shown. */
 function ownTopicRecovery(original: string, first: Attempt, records: LearnerRecords): Partial<RecoveryState> | null {
@@ -1348,18 +1374,18 @@ function ownTopicRecovery(original: string, first: Attempt, records: LearnerReco
   if (gradeOf(records) !== 10) return null;
   const pr = problemOf(original);
   if (!pr || !independentAttempt(first) || first.activity === "retention") return null;
-  const matches = pr.bugs.filter(b => topicReading(original, b.id, first.response).reading === "predicted");
-  const bug = matches[0];
+  const bug = uniqueTopicBug(first);
   // Families with contrast requirements keep their existing investigation.
-  if (matches.length !== 1 || bug.evidence || (!bug.teachInFamily && (bug.competency !== pr.competency || bug.kind !== "conceptual"))) return null;
+  if (!bug || bug.evidence || (!bug.teachInFamily && (bug.competency !== pr.competency || bug.kind !== "conceptual"))) return null;
   const m = moduleFor(pr.competency);
   if (!m) return null;
   const ctx = `topic-check:${original}`;
   const observations = records.attempts.filter(a => a.at > first.at && a.context === ctx);
   if (records.unresolved.some(u => u.context === ctx && u.at > first.at)) return null;
   const evidence = observations[0];
-  if (evidence && (!independentAttempt(evidence) || topicReading(evidence.questionId, bug.id, evidence.response).reading !== "predicted")) return null;
-  const lesson = topicLesson(m, original, bug.id, records);
+  const confirmed = evidence && confirmedTopicEvidence(m, original, bug.id, records);
+  if (evidence && !confirmed) return null;
+  const lesson = topicLesson(m, original, bug.id, records, confirmed ?? []);
   if (!lesson && evidence && !internalTopicDemonstration()) return { phase: "escalate", active: m.competency, reason: topicReferral };
   if (!lesson && internalTopicDemonstration()) return m.strategies.some(s => teachable(m, s, establishedIds(m.competency, records))) ? null
     : { phase: "escalate", active: m.competency, reason: NO_EXPLANATION() };

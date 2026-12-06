@@ -14,7 +14,7 @@ import {
 } from "../../../packages/learning/src/explanation-review";
 import { modules } from "../../../packages/learning/src/content";
 import { teachingLesson } from "../../../packages/learning/src/teaching-contract";
-import { moduleState } from "../../../packages/learning/src/intervention";
+import { moduleState, recovery } from "../../../packages/learning/src/intervention";
 import { LabRun } from "../../../packages/learning/src/lab/drive";
 import { LabChild } from "../../../packages/learning/src/lab/slips";
 import { probeReading } from "../../../packages/learning/src/reasoning";
@@ -352,9 +352,44 @@ test("a confirmed hollow-shell mistake may use approved subtraction support only
   assert.equal(new Set(checks.map(r => problemKeyOf(r.qid!))).size, 2);
   assert.equal(run.rows[lesson + 3].phase, "return");
   assert.equal(run.termination?.phase, "solved_after_help");
-  for (const refused of [simulate(null, true), simulate(reg, false)]) {
+  const noApprovedRoute = clone();
+  for (const entry of noApprovedRoute.entries) {
+    if ([question(original).competency, skill].includes(entry.competency))
+      entry.revisions = entry.revisions.filter(revision => revision.status !== "approved");
+  }
+  for (const refused of [simulate(noApprovedRoute, true), simulate(reg, false)]) {
     assert.equal(refused.termination?.phase, "escalate");
     assert.match(refused.termination?.reason ?? "", /teacher or parent/);
     assert.ok(!refused.rows.some(r => r.prompt.startsWith("LESSON") || r.phase === "return"));
   }
+});
+
+test("topic lesson delivery reconstructs the confirmed finding for this original", () => {
+  const original = "gen:ansecpt:4,1,0,0";
+  const competency = question(original).competency;
+  within("supervised-evaluation", approved((m, s) => m.competency === competency && s.id === "reciprocal_pair"), () => {
+    const { run } = rehearse(original, slipById("trigSameConjugate"), 1);
+    const { records, evidence } = run.state();
+    const selection = recovery(original, records, evidence, run.now, run.session);
+    assert.equal(selection.phase, "teach");
+    const finding = selection.established!;
+    assert.equal(finding.topicQuestion, original);
+    const deliver = (source: typeof records, claim = finding) =>
+      moduleState(competency, source, evidence(competency), run.now, run.session, claim);
+    const delivered = deliver(records);
+    assert.equal(delivered.strategy?.id, "reciprocal_pair");
+    assert.equal(delivered.contentReview?.eligible, true);
+    const [first, probe] = records.attempts;
+    assert.equal(records.attempts.length, 2);
+    for (const invalid of [
+      { ...probe, response: "?" },
+      { ...probe, context: "topic-check:some-other-question" },
+      { ...probe, questionId: original, response: first.response },
+      { ...probe, hints: 1 },
+    ]) {
+      assert.equal(deliver({ ...records, attempts: [first, invalid] }).phase, "pause");
+    }
+    assert.equal(deliver({ ...records, attempts: [first, { ...probe, at: first.at, context: "practice" }, probe] }).phase, "pause");
+    assert.equal(deliver(records, { ...finding, id: "opposite-adjacent-swapped" }).phase, "pause");
+  });
 });
