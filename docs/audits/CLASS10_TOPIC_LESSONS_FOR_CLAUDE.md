@@ -30,7 +30,7 @@ check `gen:auqsplit:2,1,2,3`
 
 ## MATH.algebra.quadratics#requested_quantity
 
-Revision `sha256:c107b5551a23e3b7385e2afc344de1d80aa9426315d20a37bf2b047c70717aed`. The rehearsal contains 3 `pickLargerRoot` cases. Review the mathematical explanation, its diagnostic fit, its syllabus placement, and the independence of the guided and check questions.
+Revision `sha256:090d425e1adf5ba58257a15178f7de640a06fdfb209d08546793d6f6e27d1844`. The rehearsal contains 3 `pickLargerRoot` cases. Review the mathematical explanation, its diagnostic fit, its syllabus placement, and the independence of the guided and check questions.
 
 Let x be the brother’s age. Vikram is eight years older, so his age is x + 8. The product gives x(x + 8) = 768.
 
@@ -39,3 +39,7 @@ Factoring gives (x − 24)(x + 32) = 0. An age must be positive, so x = 24. Vikr
 instance `gen:auqwp:1,24,8,1`  
 guided `gen:auqwp:3,30,8,1:mc`  
 check `gen:auqwp:1,27,6,1`  
+
+## Automatic teaching checks
+
+Ordered pairs and the family-scoped requested-quantity revision pass the existing teaching contract. The both-factors screen is on hold. Its current revision has no machine-checked section. In a local test, declaring its actual family exposed `worked-unverified` for the pair of fractional roots. Keep it pending until a verifiable worked example passes the unchanged contract. Screen text, family membership and distinct check items also need independent review before any decision.
