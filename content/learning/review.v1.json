@@ -42861,7 +42861,7 @@
    "competency": "MATH.algebra.rational-expressions",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "894389db",
+   "contentHash": "5ef6caf0",
    "state": "draft",
    "history": [
     {
@@ -42934,6 +42934,14 @@
      "role": "engineer",
      "at": "2026-12-01T15:04:04.467Z",
      "contentHash": "894389db",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-06T10:39:11.352Z",
+     "contentHash": "5ef6caf0",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
