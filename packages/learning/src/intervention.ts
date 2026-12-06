@@ -1439,11 +1439,19 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   if (fam) {
     reasoning = investigation(originalQid, records).reasoning;
     // A marked follow-up cannot be fresh evidence a second time. Give an unreadable submission the same bounded retry
-    // as a module question, then move on without counting either submission as correct or incorrect.
+    // as a module question, then stop this investigation without counting either submission as correct or incorrect.
+    // Falling into unrelated lesson routing here would treat unreadable working as a reason to teach.
     const next = reasoning?.next;
-    const fresh = next && unreadableCount(records, next) < UNREADABLE_LIMIT &&
-      !records.attempts.some((a) => exposureKey(a.questionId) === exposureKey(next)) ? next : null;
-    if (reasoning?.status === "need_more" && fresh) return { ...base, reasoning, phase: "investigate", active: null, question: fresh, reason: "One more question to help work out what happened. Like every answer you give on your own, it is part of your record and helps OpenPath choose what comes next." };
+    if (reasoning?.status === "need_more" && next && !records.attempts.some((a) => exposureKey(a.questionId) === exposureKey(next))) {
+      // Keep the retry budget on this investigation across sessions, not on unrelated work that used the same question.
+      const ctx = investigateContext(originalQid);
+      const unread = records.unresolved.filter((u) => u.context === ctx && u.at > tries[0].at &&
+        exposureKey(u.questionId) === exposureKey(next)).length;
+      if (unread >= UNREADABLE_LIMIT)
+        return { ...base, reasoning: { ...reasoning, status: "uncertain", next: null }, phase: "escalate", active: null,
+          reason: "I couldn't read either answer to the follow-up. Neither answer was marked. Go through this problem with a teacher or parent." };
+      return { ...base, reasoning, phase: "investigate", active: null, question: next, reason: "One more question to help work out what happened. Like every answer you give on your own, it is part of your record and helps OpenPath choose what comes next." };
+    }
     if (reasoning) plan = nextFromReasoning(reasoning, q.competency);
     if (plan && plan.kind !== "unsure" && plan.competency) {
       const best = reasoning!.best!;
