@@ -3,10 +3,10 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
-   "date": "2026-12-05",
+   "date": "2026-12-06",
    "status": "waiting for approval",
    "title": "Recovery checks the topic of a repeated mistake first",
-   "what": "When a fresh answer confirms a mistake with a reviewed lesson, the child works through it and tries two fresh questions. If that lesson is missing or has already been tried, the usual recovery continues without an extra question.",
+   "what": "When a fresh answer confirms a mistake with a reviewed lesson, the child works through it and tries two fresh questions. If that lesson is missing or has already been tried, the usual recovery continues without an extra question. In the Class 10 rehearsal, 482 of 1,049 mistakes recovered within eight questions, up from 476, with no mistake group losing ground.",
    "links": [
     {
      "label": "Recovery rehearsal",
