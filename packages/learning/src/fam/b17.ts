@@ -853,7 +853,10 @@ export const B17: Def[] = [
         `|x${sg(-a)}| was thought one-one; f(${a - 1}) = f(${a + 1}), so it is not.`,
       ][kind];
       const predict = [1, 0, 2, 3, 2, 0, 2, 2, 0][kind];
-      return [{ id: `kind-${kind}`, kind: "conceptual", competency: FT, says, predict } as Bug];
+      const bugs: Bug[] = [{ id: `kind-${kind}`, kind: "conceptual", competency: FT, says, predict }];
+      if (kind === 8) bugs.push({ id: "onto-needs-one-one", diagnosticOnly: true, kind: "conceptual", competency: FT,
+        says: "Two inputs can share an output and still reach every value in the codomain. Check coverage separately from whether inputs share an output.", predict: 3 });
+      return bugs;
     },
     variants: () => [],
     stepWhy: (s) =>

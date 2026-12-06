@@ -1113,6 +1113,7 @@ const F: Def[] = [
     bugs: ([a, u, c]) => [
       { id: "additive", kind: "conceptual", competency: "MATH.number.proportion", says: `The change in the number of pencils (${Math.abs(c - a)}) was ${c > a ? "added to" : "taken from"} the price; every pencil costs the same, so find the price of one pencil and multiply it by ${c}.`, predict: a * u + (c - a) > 0 ? a * u + (c - a) : null },
       { id: "no-unit", kind: "procedural", competency: "MATH.number.proportion", says: `The total for ${a} was multiplied by ${c}; first find the price of one pencil.`, predict: a * u * c },
+      { id: "inverse-price", diagnosticOnly: true, kind: "conceptual", competency: "MATH.number.proportion", says: "At a fixed price per pencil, buying more pencils increases the total in the same proportion.", predict: a * u * a / c },
     ].filter((b) => b.predict !== null) as Bug[],
     variants: (p) => pairs(p, [[2, 6], [2, 9], [2, 9]], ([a, , c]) => a !== c).slice(0, 80),
     stepWhy: (s) => (s.id === "unit"
@@ -1556,9 +1557,9 @@ const signedNum = (x: number) => (x < 0 ? `−${-x}` : String(x));
  * letter, a root or a bracket, at the start or after a space, bracket, = or comma, is shown as the minus sign. Only
  * the wording changes (prompts, explanations and steps); answers and options are compared as written. */
 export const prose = (t: string) => t.replace(/(^|[\s(=,[|:;])-(?=[\d.a-zA-Zπ√(])/g, "$1−");
-function build(def: Def, p: number[], form: Problem["form"] = "typed"): Problem {
+function build(def: Def, p: number[], form: Problem["form"] = "typed", topicPredictions = false): Problem {
   const q = buildRaw(def, p, form);
-  return { ...q, prompt: prose(q.prompt), bugs: q.bugs.map((b) => ({ ...b, says: prose(b.says) })), ...(def.expanded && q.form !== "mc" ? { expanded: true as const } : {}) };
+  return { ...q, prompt: prose(q.prompt), bugs: q.bugs.filter(b => topicPredictions || !b.diagnosticOnly).map((b) => ({ ...b, says: prose(b.says) })), ...(def.expanded && q.form !== "mc" ? { expanded: true as const } : {}) };
 }
 /** exact-ops@1: the skill is first taught in an earlier class than the competency (so a step may be said to "use" it) */
 const earlierCache = new Map<string, boolean>();
@@ -1591,7 +1592,7 @@ function buildRaw(def: Def, p: number[], form: Problem["form"] = "typed"): Probl
   if (picks && (def.type === "choice" || picks.filter((x) => x.value === shown(def, answer)).length !== 1)) throw new Error(`families@1: ${def.id}(${p}) picks do not include the answer`);
   if (form === "mc") {
     if (!def.mc || (typeof answer !== "number" && typeof answer !== "string")) throw new Error(`families@1: ${def.id} has no multiple-choice form`);
-    const opts = mcOptions(def, p, answer, raw);
+    const opts = mcOptions(def, p, answer, raw.filter(b => !b.diagnosticOnly));
     const idx = (v: Value) => opts.findIndex((o) => (typeof o === "string" ? typeof v === "string" && (o === v || sameAnswer(def.type, v, o)) : typeof v === "number" && near(o as number, v)));
     const right = idx(answer);
     const mcBugs = bugs.flatMap((b) => {
@@ -1637,14 +1638,14 @@ export function parseProblem(text: string): Parsed {
 }
 
 /** A stored generated question id "gen:<family>:<params>" → the problem (null if unknown or unsupported). */
-export function problemOf(id: string): Problem | null {
+export function problemOf(id: string, topicPredictions = false): Problem | null {
   const m = id.match(/^gen:([a-z0-9]+):(-?\d+(?:,-?\d+)*)(?::(mc|w))?$/);
   const def = m && FAMILIES.get(m[1]);
   if (!def) return null;
   const p = m![2].split(",").map(Number);
   if (p.length !== def.arity || def.reject(p) || (m![3] === "mc" && !def.mc) || (m![3] === "w" && !def.word)) return null;
   try {
-    return build(def, p, m![3] === "mc" ? "mc" : m![3] === "w" ? "word" : "typed");
+    return build(def, p, m![3] === "mc" ? "mc" : m![3] === "w" ? "word" : "typed", topicPredictions);
   } catch {
     return null;
   }

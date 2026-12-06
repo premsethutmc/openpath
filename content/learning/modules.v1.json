@@ -1105,6 +1105,46 @@
      ],
      "guided": "gen:quad:0,-49",
      "check": "gen:quad:-6,0"
+    },
+    {
+     "id": "both_factors",
+     "requiresEducatorApproval": true,
+     "title": "Set each factor equal to zero",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "role": "worked-example",
+       "instance": "gen:auqsplit:1,-1,2,-3",
+       "title": "Both factors can give a root",
+       "text": [
+        "The equation 2x² − 5x + 3 = 0 factors as (x − 1)(2x − 3) = 0. A product is zero if either factor is zero.",
+        "From x − 1 = 0 we get x = 1. From 2x − 3 = 0 we get x = 3/2. Each value makes the original product zero, so give both."
+       ]
+      }
+     ],
+     "guided": "gen:auqsplit:3,-1,6,7",
+     "check": "gen:auqsplit:2,1,2,3"
+    },
+    {
+     "id": "requested_quantity",
+     "requiresEducatorApproval": true,
+     "title": "Match the root to the quantity requested",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "role": "worked-example",
+       "instance": "gen:auqwp:1,24,8,1",
+       "title": "Which age does the unknown represent?",
+       "text": [
+        "Let x be the brother’s age. Vikram is eight years older, so his age is x + 8. The product gives x(x + 8) = 768.",
+        "Factoring gives (x − 24)(x + 32) = 0. An age must be positive, so x = 24. Vikram is 32, but the question asks for his brother’s age, 24."
+       ]
+      }
+     ],
+     "guided": "gen:auqwp:3,30,8,1:mc",
+     "check": "gen:auqwp:1,27,6,1"
     }
    ],
    "practice": [

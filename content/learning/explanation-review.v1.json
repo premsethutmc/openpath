@@ -1,7 +1,22 @@
 {
  "schema": "explanation-review@1",
- "note": "The explanation-review registry (explanation-review@1, packages/learning/src/explanation-review.ts), maintained with packages/learning/scripts/explanation-review.ts. One record per explanation; each decision applies to one exact content revision (sha256). 'approved' can only be an educator's decision by an authorised reviewer listed in 'reviewers'. AI screening and machine checks are screening evidence, never approval. No explanation is approved here.",
- "reviewers": [],
+ "note": "The explanation-review registry (explanation-review@1, packages/learning/src/explanation-review.ts), maintained with packages/learning/scripts/explanation-review.ts. One record per explanation; each decision applies to one exact content revision (sha256). Independent AI decisions require the other authorised AI, verified authorship for the exact revision, and passing teaching checks. Automated screening alone is not approval.",
+ "reviewers": [
+  {
+   "id": "Claude",
+   "role": "ai-reviewer",
+   "addedAt": "2026-12-06T00:00:00.000Z",
+   "addedBy": "Prem",
+   "note": "Independent AI reviewer of exact revisions authored by the other AI."
+  },
+  {
+   "id": "Codex",
+   "role": "ai-reviewer",
+   "addedAt": "2026-12-06T00:00:00.000Z",
+   "addedBy": "Prem",
+   "note": "Independent AI reviewer of exact revisions authored by the other AI."
+  }
+ ],
  "entries": [
   {
    "id": "MATH.algebra.absolute-value#chapter",
@@ -5192,6 +5207,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:0b6a39b4e5733ee4ff0037445f9e04af1875938474ff217d1153242d667d323b",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.982Z",
+      "note": "content changed: the decision on sha256:59d4149d12e0 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:59d4149d12e09b864af1e286e3657b164d1a923d50a0b9894419ba156ecbdd2d"
     }
    ]
   },
@@ -5234,6 +5265,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:24f0b1f2b94727cdb4bfbeb6f7fac19b84c3dfc99313f2cc471fdf12eb621bf7"
+    },
+    {
+     "contentHash": "sha256:4f91aaf23524c65b421ee0901c9a3e0c05f8e43f614e317a29abe37716535949",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.983Z",
+      "note": "content changed: the decision on sha256:e207f31b4dc3 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:e207f31b4dc31a3c19edb776d0cfe47248fab41613642b9eca4b3dbb6fff5834"
     }
    ]
   },
@@ -12823,6 +12870,36 @@
    ]
   },
   {
+   "id": "MATH.algebra.quadratics#both_factors",
+   "subject": "mathematics",
+   "competency": "MATH.algebra.quadratics",
+   "strategy": "both_factors",
+   "intervention": "conceptual",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:2237f2422431965f776d0b71376415375a82192571af0cc6fbd7fa4739acb6a5",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.473Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "abd64dc3f8696e032fba85bbb1078793c904e845"
+     }
+    }
+   ]
+  },
+  {
    "id": "MATH.algebra.quadratics#chapter",
    "subject": "mathematics",
    "competency": "MATH.algebra.quadratics",
@@ -12845,6 +12922,61 @@
      "scope": [
       "demonstration"
      ]
+    }
+   ]
+  },
+  {
+   "id": "MATH.algebra.quadratics#requested_quantity",
+   "subject": "mathematics",
+   "competency": "MATH.algebra.quadratics",
+   "strategy": "requested_quantity",
+   "intervention": "conceptual",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:c107b5551a23e3b7385e2afc344de1d80aa9426315d20a37bf2b047c70717aed",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.475Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "abd64dc3f8696e032fba85bbb1078793c904e845"
+     }
+    },
+    {
+     "contentHash": "sha256:090d425e1adf5ba58257a15178f7de640a06fdfb209d08546793d6f6e27d1844",
+     "status": "approved",
+     "provenance": {
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-06T04:50:19Z",
+      "note": "The worked equation rejects the negative length and identifies the requested person; the independent check uses fresh values. https://github.com/premsethutmc/openpath/pull/471#issuecomment-7451806872",
+      "ref": "20e7de7bf5b81d307a3500400ce9b91670ee88d6"
+     },
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [],
+     "scope": [
+      "demonstration",
+      "supervised-evaluation"
+     ],
+     "supersedes": "sha256:c107b5551a23e3b7385e2afc344de1d80aa9426315d20a37bf2b047c70717aed",
+     "authorship": {
+      "author": "Codex",
+      "commit": "20e7de7bf5b81d307a3500400ce9b91670ee88d6"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-06T04:50:19Z",
+     "approvalDigest": "sha256:2c023bb9bd72a365b95c3243af0df1721527169f4c2bf5e3dbff7adbd155e06f"
     }
    ]
   },
@@ -29930,6 +30062,76 @@
    ]
   },
   {
+   "id": "MATH.geometry.similarity#recover_length_scale",
+   "subject": "mathematics",
+   "competency": "MATH.geometry.similarity",
+   "strategy": "recover_length_scale",
+   "intervention": "conceptual",
+   "misconceptionSpecific": true,
+   "addresses": "area-ratio-for-sides",
+   "revisions": [
+    {
+     "contentHash": "sha256:644712b67dc305f2dc8b8e04fdf34df5e834ddebb529c8e7b91f2dfb97a4f42a",
+     "status": "approved",
+     "provenance": {
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-06T06:52:50Z",
+      "note": "Taking the positive square root of the area ratio gives the correct side multiplier in the examples and fresh check. https://github.com/premsethutmc/openpath/pull/471#issuecomment-7453281199",
+      "ref": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [],
+     "scope": [
+      "demonstration",
+      "supervised-evaluation"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-06T06:52:50Z",
+     "approvalDigest": "sha256:0a051359683bea182fc2f8a73c9d8d29381d67c7790f3bb990a1a85f898e038e"
+    }
+   ]
+  },
+  {
+   "id": "MATH.geometry.similarity#scale_base_and_height",
+   "subject": "mathematics",
+   "competency": "MATH.geometry.similarity",
+   "strategy": "scale_base_and_height",
+   "intervention": "conceptual",
+   "misconceptionSpecific": true,
+   "addresses": "linear",
+   "revisions": [
+    {
+     "contentHash": "sha256:3e04615868ad2198442e082cd3c2492a77ebf8df602dda760449d259d0e170ee",
+     "status": "approved",
+     "provenance": {
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-06T06:52:50Z",
+      "note": "Scaling both dimensions gives the squared area multiplier, including in the independent check. https://github.com/premsethutmc/openpath/pull/471#issuecomment-7453281199",
+      "ref": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [],
+     "scope": [
+      "demonstration",
+      "supervised-evaluation"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-06T06:52:50Z",
+     "approvalDigest": "sha256:1360370d299dfce3bfe2f9a687b12c6296916bfd71276af60516ca244c1fe90a"
+    }
+   ]
+  },
+  {
    "id": "MATH.geometry.similarity#spot_the_mistake",
    "subject": "mathematics",
    "competency": "MATH.geometry.similarity",
@@ -35324,6 +35526,41 @@
      "scope": [
       "demonstration"
      ]
+    }
+   ]
+  },
+  {
+   "id": "MATH.measurement.cones-spheres#metal_outside_cavity",
+   "subject": "mathematics",
+   "competency": "MATH.measurement.cones-spheres",
+   "strategy": "metal_outside_cavity",
+   "intervention": "conceptual",
+   "misconceptionSpecific": true,
+   "addresses": "outer-only",
+   "revisions": [
+    {
+     "contentHash": "sha256:b099508b7384002205b76d14f740efd2a0f7ba5d557f92dacdaef7419043af11",
+     "status": "approved",
+     "provenance": {
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-06T06:52:50Z",
+      "note": "The worked volumes subtract the cavity correctly, with distinct bowl and shell checks. https://github.com/premsethutmc/openpath/pull/471#issuecomment-7453281199",
+      "ref": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [],
+     "scope": [
+      "demonstration",
+      "supervised-evaluation"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-06T06:52:50Z",
+     "approvalDigest": "sha256:b2f104fe0b389eff176791d9ef70e38e52a677282f9f654861e47987c521eb48"
     }
    ]
   },
@@ -53804,6 +54041,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:eb127c3fec471a3976d4f9b434839d72b6989409bb9a1fd3bfad156b0a9a0464"
+    },
+    {
+     "contentHash": "sha256:36c88d6e27e1e90f391929b9085444d6527fb527f83b7a80965209ea37bf9650",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.630Z",
+      "note": "content changed: the decision on sha256:29b1ee0fc44b (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:29b1ee0fc44b401106d287e98a89b0639f50d43db296ab008b35f450c252d028"
     }
    ]
   },
@@ -66619,6 +66872,41 @@
    ]
   },
   {
+   "id": "MATH.sets-relations.cartesian-product#read_ordered_pairs",
+   "subject": "mathematics",
+   "competency": "MATH.sets-relations.cartesian-product",
+   "strategy": "read_ordered_pairs",
+   "intervention": "conceptual",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:43388ddaaf38acd2977f505232a347548abf0d3d70380f986af2d6be972e285d",
+     "status": "approved",
+     "provenance": {
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-06T04:50:19Z",
+      "note": "The lesson reads the correct coordinate for each set, then checks the second coordinate on fresh pairs. https://github.com/premsethutmc/openpath/pull/471#issuecomment-7451806872",
+      "ref": "abd64dc3f8696e032fba85bbb1078793c904e845"
+     },
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [],
+     "scope": [
+      "demonstration",
+      "supervised-evaluation"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "abd64dc3f8696e032fba85bbb1078793c904e845"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-06T04:50:19Z",
+     "approvalDigest": "sha256:baf5062b939d8c58fa2e4b28b853c892e96e5624e3ec9ed7d00cd748099abf6c"
+    }
+   ]
+  },
+  {
    "id": "MATH.sets-relations.cartesian-product#spot_the_mistake",
    "subject": "mathematics",
    "competency": "MATH.sets-relations.cartesian-product",
@@ -72772,6 +73060,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:81ac81283aa7f62ed8ca7092c683e23697183913c8d4a37958537c235818c681",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.519Z",
+      "note": "content changed: the decision on sha256:95672ceb13df (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:95672ceb13dfbc5a1fe6e7ae7a39f4ac5efef57940a4e90e420a004130b0ebbe"
     }
    ]
   },
@@ -72840,6 +73144,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:99e670b62050e67530657cdb8e2a4878975b867aa06ce150762db52d3445ce58"
+    },
+    {
+     "contentHash": "sha256:aab5765df51abe90cf1b3e9db4c08eaad4c3d575925e5645e61e2e093b5242fc",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.518Z",
+      "note": "content changed: the decision on sha256:d464d3271542 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:d464d327154289756e84335023fff0c9dc87d30cf5900dba8d4256b8bd540ba2"
     }
    ]
   },
@@ -73560,6 +73880,41 @@
       "demonstration"
      ],
      "supersedes": "sha256:3ce252b7e124e5c49caf00bc8e7c3a3cb649d0443504ea40b2fc58f4dbbe84f2"
+    }
+   ]
+  },
+  {
+   "id": "MATH.trigonometry.ratios#label_legs_from_theta",
+   "subject": "mathematics",
+   "competency": "MATH.trigonometry.ratios",
+   "strategy": "label_legs_from_theta",
+   "intervention": "conceptual",
+   "misconceptionSpecific": true,
+   "addresses": "opposite-adjacent-swapped",
+   "revisions": [
+    {
+     "contentHash": "sha256:f2058e9c8f743df29a8352d7241504644c2fe50086c6ddc86ac77a6db6c4f129",
+     "status": "approved",
+     "provenance": {
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-06T06:52:50Z",
+      "note": "The explanation labels opposite and adjacent relative to the given angle and checks a fresh ratio. https://github.com/premsethutmc/openpath/pull/471#issuecomment-7453281199",
+      "ref": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [],
+     "scope": [
+      "demonstration",
+      "supervised-evaluation"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-06T06:52:50Z",
+     "approvalDigest": "sha256:3a41719f09d1a8b8534b2ee37b164e75f68b1c538bc0255001b486da22c89d8d"
     }
    ]
   },

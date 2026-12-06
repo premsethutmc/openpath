@@ -1826,7 +1826,7 @@ export const B12: Def[] = [
       return [-1.5, 0.5, 2].every((x) => close(a * x * x - (m * x + c), a * x * x + p * x + q));
     },
     bugs: (pp) => [
-      B("no-sign-change", "procedural", LIN, "The other terms were copied to the line without changing their signs; moving a term to the other side of = changes its sign.", perm(pp, 4).indexOf(1)),
+      { ...B("no-sign-change", "procedural", LIN, "The other terms were copied to the line without changing their signs; moving a term to the other side of = changes its sign.", perm(pp, 4).indexOf(1)), teachInFamily: true },
       B("one-sign-changed", "procedural", LIN, "Only one of the two terms changed sign when it moved; both px and q move to the other side, so both change sign.", [perm(pp, 4).indexOf(2), perm(pp, 4).indexOf(3)]),
     ],
     variants: () => [],

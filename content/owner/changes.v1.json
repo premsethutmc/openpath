@@ -5,6 +5,38 @@
   {
    "date": "2026-12-06",
    "status": "waiting for approval",
+   "title": "Recovery checks the topic of a repeated mistake first",
+   "what": "When a fresh answer confirms a mistake with a reviewed lesson, the child works through it and tries two fresh questions. If that lesson is missing or has already been tried, the usual recovery continues without an extra question. In the Class 10 rehearsal, 482 of 1,049 mistakes recovered within eight questions, up from 476, with no mistake group losing ground.",
+   "links": [
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    },
+    {
+     "label": "Try trigonometric identities",
+     "href": "/year/#try-skill=MATH.trigonometry.identities"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "status": "waiting for approval",
+   "title": "Lesson reviews name the independent AI reviewer",
+   "what": "The lesson review records who checked the exact version, when they checked it and why. The owner can see that decision beside the lesson.",
+   "links": [
+    {
+     "label": "Lesson reviews",
+     "href": "/owner/"
+    },
+    {
+     "label": "Class 10 recovery",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "status": "waiting for approval",
    "title": "Recovery stops repeating an unreadable follow-up",
    "what": "If a recovery answer cannot be read, a child can try once more. If neither answer can be read, the tutor pauses and says to go through the problem with a teacher or parent. Neither answer counts as right or wrong.",
    "links": [

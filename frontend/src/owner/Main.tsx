@@ -40,6 +40,7 @@ function SkillCard({ s }: { s: Skill }) {
         {s.screens.map((x, i) => (
           <section className="screen" key={i}>
             <p className="eyebrow">{x.section}{x.corrected ? " · fixed by review" : ""}</p>
+            {x.approval && <p>{x.approval}</p>}
             {x.title && <h4>{x.title}</h4>}
             {x.text.map((t, j) => <p key={j}>{mx(t)}</p>)}
             {x.picture && <Picture w={x.picture} competency={s.competency} />}
