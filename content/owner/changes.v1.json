@@ -4,7 +4,7 @@
  "entries": [
   {
    "date": "2026-12-06",
-   "status": "waiting for approval",
+   "status": "live",
    "title": "Recovery stops repeating an unreadable follow-up",
    "what": "If a recovery answer cannot be read, a child can try once more. If neither answer can be read, the tutor pauses and says to go through the problem with a teacher or parent. Neither answer counts as right or wrong.",
    "links": [
@@ -16,7 +16,8 @@
      "label": "Try rational expressions",
      "href": "/year/#try-skill=MATH.algebra.rational-expressions"
     }
-   ]
+   ],
+   "commit": "a167004d841fb2d1d2c069fc2e532005b6b52570"
   },
   {
    "date": "2026-12-05",
