@@ -42746,7 +42746,7 @@
    "competency": "MATH.algebra.quadratics",
    "origin": "authored",
    "author": "OpenPath (written with AI assistance; not educator-reviewed)",
-   "contentHash": "bf21cbab",
+   "contentHash": "4aad1815",
    "state": "draft",
    "history": [
     {
@@ -42819,6 +42819,14 @@
      "role": "engineer",
      "at": "2026-12-05T16:51:50.529Z",
      "contentHash": "bf21cbab",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-06T04:14:02.750Z",
+     "contentHash": "4aad1815",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]

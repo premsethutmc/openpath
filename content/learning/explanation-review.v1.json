@@ -12929,6 +12929,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:090d425e1adf5ba58257a15178f7de640a06fdfb209d08546793d6f6e27d1844",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-06T04:15:33.023Z",
+      "note": "content changed: the decision on sha256:c107b5551a23 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:c107b5551a23e3b7385e2afc344de1d80aa9426315d20a37bf2b047c70717aed"
     }
    ]
   },
