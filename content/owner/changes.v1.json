@@ -3,6 +3,22 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-06",
+   "status": "waiting for approval",
+   "title": "Recovery stops repeating an unreadable follow-up",
+   "what": "If a recovery answer cannot be read, a child can try once more. If neither answer can be read, the tutor pauses and says to go through the problem with a teacher or parent. Neither answer counts as right or wrong.",
+   "links": [
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    },
+    {
+     "label": "Try rational expressions",
+     "href": "/year/#try-skill=MATH.algebra.rational-expressions"
+    }
+   ]
+  },
+  {
    "date": "2026-12-05",
    "status": "waiting for approval",
    "title": "324 ruler questions now explain the units",
