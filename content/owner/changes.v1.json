@@ -22,7 +22,7 @@
    "date": "2026-12-05",
    "status": "waiting for approval",
    "title": "Recovery checks the topic of a repeated mistake first",
-   "what": "When answers to two different questions fit the same topic mistake, the child gets a matching educator-approved lesson and two fresh checks before returning to the original question. If that explanation has no matching approval, the child is asked to go through the problem with a teacher or parent.",
+   "what": "When two answers point to the same topic mistake, recovery looks for a matching approved explanation. If it cannot find one, it can check an arithmetic step used in the problem. If the child misses that step and an approved explanation fits, the child practises it and answers two fresh questions independently before trying the problem again. When that help is unavailable, recovery asks a teacher or parent to help.",
    "links": [
     {
      "label": "Recovery rehearsal",

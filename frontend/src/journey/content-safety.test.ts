@@ -15,6 +15,10 @@ import {
 import { modules } from "../../../packages/learning/src/content";
 import { teachingLesson } from "../../../packages/learning/src/teaching-contract";
 import { moduleState } from "../../../packages/learning/src/intervention";
+import { LabRun } from "../../../packages/learning/src/lab/drive";
+import { LabChild } from "../../../packages/learning/src/lab/slips";
+import { probeReading } from "../../../packages/learning/src/reasoning";
+import { problemKeyOf } from "../../../packages/learning/src/families";
 import { rehearse, slipById } from "../../../packages/learning/src/lab/rehearsal";
 import { learners, right, wrong } from "./learners";
 import { runScenario, SCENARIOS, type Scenario } from "./scenarios";
@@ -310,4 +314,47 @@ test("an independent AI approval is revision-bound and labelled as AI review", (
   v.authorship!.author = "Codex";
   v.approvalDigest = approvalDigest(e.id,v);
   assert.equal(read().eligible,false);
+});
+
+test("a confirmed hollow-shell mistake may use approved subtraction support only after failing the actual step", () => {
+  const original = "gen:amshell:18,3,1";
+  const skill = "MATH.number.multi-digit-add-subtract";
+  function simulate(reg: ExplanationRegistry | null, failStep: boolean) {
+    return within("demonstration", reg, () => {
+      const child = new LabChild([], { kind: "immediate" });
+      let probed = false;
+      let confirmed = false;
+      child.answer = id => {
+        let text = question(id).answer;
+        if (!confirmed && id !== original && id.startsWith("gen:amshell:")) {
+          text = probeReading(id, "outer-only").predicted[0];
+          confirmed = true;
+        }
+        if (question(id).competency === skill && !probed) {
+          probed = true;
+          if (failStep) text = "-999";
+        }
+        return { text, provenance: "staged" };
+      };
+      const run = new LabRun("fallback-fixture", child, { grade: 10, board: "tn" });
+      run.answer(original, "original", "year", "attempt", null, { response: "6174" });
+      run.recover(original);
+      return run;
+    });
+  }
+  const reg = approved((m, s) => m.competency === skill && s.id === "worked_steps");
+  const run = simulate(reg, true);
+  const lesson = run.rows.findIndex(r => r.prompt === "LESSON worked_steps" && r.active === skill);
+  assert.ok(lesson > 1, JSON.stringify(run.rows.map(r => [r.phase,r.active,r.prompt,r.right])));
+  assert.equal(run.rows[lesson - 1].right, false);
+  const checks = run.rows.slice(lesson + 1, lesson + 3);
+  assert.ok(checks.every(r => r.phase === "investigate" && r.right && !r.hints && r.qid && question(r.qid).type !== "choice"));
+  assert.equal(new Set(checks.map(r => problemKeyOf(r.qid!))).size, 2);
+  assert.equal(run.rows[lesson + 3].phase, "return");
+  assert.equal(run.termination?.phase, "solved_after_help");
+  for (const refused of [simulate(null, true), simulate(reg, false)]) {
+    assert.equal(refused.termination?.phase, "escalate");
+    assert.match(refused.termination?.reason ?? "", /teacher or parent/);
+    assert.ok(!refused.rows.some(r => r.prompt.startsWith("LESSON") || r.phase === "return"));
+  }
 });
