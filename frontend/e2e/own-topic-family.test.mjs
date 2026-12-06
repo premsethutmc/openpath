@@ -3,19 +3,20 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
+import { question } from '../../packages/learning/src/content.ts';
 import { boardFor } from '../../packages/learning/src/curricula.ts';
 import { make, learnerState } from '../../packages/learning/src/session.ts';
 import { rehearse, slipById } from '../../packages/learning/src/lab/rehearsal.ts';
 
-test('the family practice recovery refers a confirmed topic error without an approved revision', async () => {
+test('the family practice recovery uses the live diagnostic immediately when the topic revision lacks approval', async () => {
   const learner = '00000000-0000-4000-8000-000000000470';
   const skill = 'MATH.trigonometry.identities';
   const qid = 'gen:ansecpt:4,1,0,0';
   const year = '2026-27';
   const at = new Date().toISOString();
   const enrol = make.enrol({ learnerId: learner, sessionId: 'synthetic-setup', at }, 10, year, boardFor('tn', 10));
-  const attempts = rehearse(qid, slipById('trigSameConjugate')).run.events.filter(e => e.record === 'attempt').slice(0, 2);
-  assert.equal(attempts[1].context, 'topic-check:' + qid);
+  const attempts = rehearse(qid, slipById('trigSameConjugate')).run.events.filter(e => e.record === 'attempt').slice(0, 1);
+  assert.equal(attempts.length, 1);
   const events = [enrol, ...attempts.map(e => ({ ...e, learnerId: learner }))];
   const release = learnerState(learner, events, Date.now()).release;
   const bundle = new URL('../dist-english/year/', import.meta.url);
@@ -49,7 +50,8 @@ test('the family practice recovery refers a confirmed topic error without an app
     }, { cursor, qid, response: attempts[0].response });
     await page.goto('http://family.test/year/?practice=curriculum&stage=practice&skill=' + skill + '&learner=' + learner);
     await page.getByRole('button', { name: 'Find out what went wrong' }).click({ timeout: 25000 });
-    await page.getByText('Go through this problem with a teacher or parent.', { exact: true }).waitFor();
+    await page.getByText(question('gen:ansecpt:3,2,1,3').prompt, { exact: true }).waitFor();
+    assert.ok(!events.some(e => e.context === 'topic-check:' + qid));
     assert.ok(!events.some(e => e.record === 'teach' && e.strategy === 'reciprocal_pair'));
   } finally { await browser.close(); }
 });

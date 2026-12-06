@@ -3,6 +3,22 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-05",
+   "status": "waiting for approval",
+   "title": "Recovery checks the topic of a repeated mistake first",
+   "what": "When a fresh answer confirms a mistake with a reviewed lesson, the child works through it and tries two fresh questions. If that lesson is missing or has already been tried, the usual recovery continues without an extra question.",
+   "links": [
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    },
+    {
+     "label": "Try trigonometric identities",
+     "href": "/year/#try-skill=MATH.trigonometry.identities"
+    }
+   ]
+  },
+  {
    "date": "2026-12-06",
    "status": "waiting for approval",
    "title": "Lesson reviews name the independent AI reviewer",
@@ -19,18 +35,18 @@
    ]
   },
   {
-   "date": "2026-12-05",
+   "date": "2026-12-06",
    "status": "waiting for approval",
-   "title": "Recovery checks the topic of a repeated mistake first",
-   "what": "When two answers point to the same topic mistake, recovery looks for a matching approved explanation. If it cannot find one, it can check an arithmetic step used in the problem. If the child misses that step and an approved explanation fits, the child practises it and answers two fresh questions independently before trying the problem again. When that help is unavailable, recovery asks a teacher or parent to help.",
+   "title": "Recovery stops repeating an unreadable follow-up",
+   "what": "If a recovery answer cannot be read, a child can try once more. If neither answer can be read, the tutor pauses and says to go through the problem with a teacher or parent. Neither answer counts as right or wrong.",
    "links": [
     {
-     "label": "Recovery rehearsal",
-     "href": "/owner/#rehearsal"
+     "label": "Owner view",
+     "href": "/owner/"
     },
     {
-     "label": "Try trigonometric identities",
-     "href": "/year/#try-skill=MATH.trigonometry.identities"
+     "label": "Try rational expressions",
+     "href": "/year/#try-skill=MATH.algebra.rational-expressions"
     }
    ]
   },
@@ -68,7 +84,9 @@
   },
   {
    "date": "2026-12-05",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "63102791a48914a37799394ac26abf453f20e2fb",
+   "pr": 466,
    "title": "Recovery now checks a division answered as a fraction, and a single times-table fact",
    "what": "When a Class 10 problem goes wrong because a division like 13 ÷ 6 was written as 2 (the remainder dropped), the app now asks that division on its own (answer 13/6 or 2 1/6), teaches dividing as a fraction, checks it twice, and goes back to the problem. When a times-table fact slipped (4 × 7 = 32), it now asks that fact alone, teaches it, rechecks it and goes back. If work stops for the day, the child also sees why it stopped and where to get help. In the Class 10 rehearsal, 476 of 1049 simulated mistakes are now found and fixed within 8 questions (was 383 of 1045): dropped halves 55 of 109 (was 19), times-table slips 60 of 135 (was 0).",
    "links": [

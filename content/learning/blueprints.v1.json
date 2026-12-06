@@ -6368,6 +6368,218 @@
      "check": "gen:apcartset:3,2,4,5,1"
     }
    ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.measurement.cones-spheres",
+   "title": "Measure just the metal",
+   "family": "amcone",
+   "seed": [
+    3,
+    2,
+    0,
+    1
+   ],
+   "author": "Codex",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "metal_outside_cavity",
+     "title": "Measure just the metal",
+     "kind": "conceptual",
+     "requiresEducatorApproval": true,
+     "addresses": "outer-only",
+     "scope": {
+      "family": "amshell",
+      "parameters": [
+       {
+        "index": 2,
+        "values": [
+         0,
+         1
+        ]
+       }
+      ]
+     },
+     "screens": [
+      {
+       "role": "worked-example",
+       "instance": "gen:amshell:3,3,0",
+       "title": "Measure just the metal",
+       "text": [
+        "Imagine filling the cavity. The metal and the filling together make a solid ball of outer radius 6 cm. Removing the filling means subtracting a whole ball of inner radius 3 cm.",
+        "The outer volume is 288π cm³ and the cavity takes up 36π cm³. The metal occupies 252π cm³, so enter 252. For a hemispherical bowl, halve both volumes before subtracting."
+       ]
+      },
+      {
+       "role": "misconception",
+       "title": "What did the outside volume include?",
+       "instance": "gen:amshell:2,1,0",
+       "text": [
+        "An answer of 36 counts all the space inside the outer surface, including the empty middle. Subtract the volume of the cavity, a sphere with radius 2 cm. The metal occupies 76π/3 cm³, so enter 76/3."
+       ]
+      }
+     ],
+     "guided": "gen:amshell:2,1,1",
+     "check": "gen:amshell:3,1,0"
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.geometry.similarity",
+   "title": "Scale both the base and the height",
+   "family": "amsim",
+   "seed": [
+    8,
+    5,
+    1,
+    0
+   ],
+   "author": "Codex",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "scale_base_and_height",
+     "title": "Scale both the base and the height",
+     "kind": "conceptual",
+     "requiresEducatorApproval": true,
+     "addresses": "linear",
+     "scope": {
+      "family": "amsarea",
+      "parameters": [
+       {
+        "index": 0,
+        "values": [
+         0
+        ]
+       }
+      ]
+     },
+     "screens": [
+      {
+       "role": "worked-example",
+       "instance": "gen:amsarea:0,2,3,4",
+       "title": "Scale both the base and the height",
+       "text": [
+        "Similar triangles stretch by the same factor along the base and the perpendicular height. The area is half their product, so the length factor enters twice.",
+        "Here the corresponding sides are in the ratio 2 to 3. Multiply the smaller area of 16 cm² by 3/2 twice. The larger area is 36 cm². Multiplying once would stretch only the base."
+       ]
+      },
+      {
+       "role": "misconception",
+       "title": "Stretch the triangle in both directions",
+       "instance": "gen:amsarea:0,1,2,1",
+       "text": [
+        "Doubling only the base would change 1 cm² to 2 cm². In the similar triangle the height doubles too. The area is 4 cm²."
+       ]
+      }
+     ],
+     "guided": "gen:amsarea:0,2,3,10",
+     "check": "gen:amsarea:0,3,4,8"
+    },
+    {
+     "id": "recover_length_scale",
+     "title": "Recover the length scale from areas",
+     "kind": "conceptual",
+     "requiresEducatorApproval": true,
+     "addresses": "area-ratio-for-sides",
+     "scope": {
+      "family": "amsarea",
+      "parameters": [
+       {
+        "index": 0,
+        "values": [
+         1
+        ]
+       }
+      ]
+     },
+     "screens": [
+      {
+       "role": "worked-example",
+       "instance": "gen:amsarea:1,2,3,4",
+       "title": "Recover the length scale from areas",
+       "text": [
+        "The larger triangle has area 36 cm² and the smaller has area 16 cm². Both the base and the height grew, so their shared length factor multiplied by itself gives 36/16.",
+        "The positive square root is 3/2. The corresponding side grows from 2 cm to 3 cm. Using the whole area factor on a side would count the stretch twice."
+       ]
+      },
+      {
+       "role": "misconception",
+       "title": "Check the side against the area",
+       "instance": "gen:amsarea:1,1,2,10",
+       "text": [
+        "An answer of 12 cm would scale the 3 cm side by four. That would scale the area by sixteen. The area only grew from 10 cm² to 40 cm², so double the side to get 6 cm."
+       ]
+      }
+     ],
+     "guided": "gen:amsarea:1,3,8,5",
+     "check": "gen:amsarea:1,4,7,12"
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.trigonometry.ratios",
+   "title": "Label the legs from the marked angle",
+   "family": "anstd",
+   "seed": [
+    0,
+    2,
+    0,
+    1,
+    2
+   ],
+   "author": "Codex",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "label_legs_from_theta",
+     "title": "Label the legs from the marked angle",
+     "kind": "conceptual",
+     "requiresEducatorApproval": true,
+     "addresses": "opposite-adjacent-swapped",
+     "scope": {
+      "family": "anratio",
+      "parameters": [
+       {
+        "index": 0,
+        "values": [
+         2
+        ]
+       }
+      ]
+     },
+     "screens": [
+      {
+       "role": "worked-example",
+       "instance": "gen:anratio:2,3,4,0",
+       "title": "Label the legs from the marked angle",
+       "text": [
+        "Start at θ. The leg across from θ is opposite. The leg that touches θ and is not the hypotenuse is adjacent. Tangent is opposite divided by adjacent, so a tangent of 3/4 lets us draw those legs as 3 and 4 respectively.",
+        "The hypotenuse is 5 by Pythagoras. Sine uses opposite over hypotenuse, so sin θ is 3/5. For sec θ, use hypotenuse over adjacent. Keep the labels fixed when the requested ratio changes."
+       ]
+      },
+      {
+       "role": "misconception",
+       "title": "Which leg did the numerator measure?",
+       "instance": "gen:anratio:2,4,3,0",
+       "text": [
+        "With tangent 4/3, the opposite leg can be 4 and the adjacent leg 3. Using 3/5 for sine would put the adjacent leg over the hypotenuse. The opposite leg gives 4/5."
+       ]
+      }
+     ],
+     "guided": "gen:anratio:2,3,5,4",
+     "check": "gen:anratio:2,5,7,0"
+    }
+   ]
   }
  ]
 }

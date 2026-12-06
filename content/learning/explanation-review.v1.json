@@ -12952,6 +12952,31 @@
       "author": "Codex",
       "commit": "abd64dc3f8696e032fba85bbb1078793c904e845"
      }
+    },
+    {
+     "contentHash": "sha256:090d425e1adf5ba58257a15178f7de640a06fdfb209d08546793d6f6e27d1844",
+     "status": "approved",
+     "provenance": {
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-06T04:50:19Z",
+      "note": "The worked equation rejects the negative length and identifies the requested person; the independent check uses fresh values. https://github.com/premsethutmc/openpath/pull/471#issuecomment-7451806872",
+      "ref": "20e7de7bf5b81d307a3500400ce9b91670ee88d6"
+     },
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [],
+     "scope": [
+      "demonstration",
+      "supervised-evaluation"
+     ],
+     "supersedes": "sha256:c107b5551a23e3b7385e2afc344de1d80aa9426315d20a37bf2b047c70717aed",
+     "authorship": {
+      "author": "Codex",
+      "commit": "20e7de7bf5b81d307a3500400ce9b91670ee88d6"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-06T04:50:19Z",
+     "approvalDigest": "sha256:2c023bb9bd72a365b95c3243af0df1721527169f4c2bf5e3dbff7adbd155e06f"
     }
    ]
   },
@@ -66752,22 +66777,27 @@
    "revisions": [
     {
      "contentHash": "sha256:43388ddaaf38acd2977f505232a347548abf0d3d70380f986af2d6be972e285d",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-05T15:10:18.616Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-06T04:50:19Z",
+      "note": "The lesson reads the correct coordinate for each set, then checks the second coordinate on fresh pairs. https://github.com/premsethutmc/openpath/pull/471#issuecomment-7451806872",
+      "ref": "abd64dc3f8696e032fba85bbb1078793c904e845"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "authorship": {
       "author": "Codex",
       "commit": "abd64dc3f8696e032fba85bbb1078793c904e845"
-     }
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-06T04:50:19Z",
+     "approvalDigest": "sha256:baf5062b939d8c58fa2e4b28b853c892e96e5624e3ec9ed7d00cd748099abf6c"
     }
    ]
   },
@@ -74989,6 +75019,146 @@
      "scope": [
       "demonstration"
      ]
+    }
+   ]
+  },
+  {
+   "id": "MATH.geometry.similarity#recover_length_scale",
+   "subject": "mathematics",
+   "competency": "MATH.geometry.similarity",
+   "strategy": "recover_length_scale",
+   "intervention": "conceptual",
+   "misconceptionSpecific": true,
+   "addresses": "area-ratio-for-sides",
+   "revisions": [
+    {
+     "contentHash": "sha256:644712b67dc305f2dc8b8e04fdf34df5e834ddebb529c8e7b91f2dfb97a4f42a",
+     "status": "approved",
+     "provenance": {
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-06T06:52:50Z",
+      "note": "Taking the positive square root of the area ratio gives the correct side multiplier in the examples and fresh check. https://github.com/premsethutmc/openpath/pull/471#issuecomment-7453281199",
+      "ref": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [],
+     "scope": [
+      "demonstration",
+      "supervised-evaluation"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-06T06:52:50Z",
+     "approvalDigest": "sha256:0a051359683bea182fc2f8a73c9d8d29381d67c7790f3bb990a1a85f898e038e"
+    }
+   ]
+  },
+  {
+   "id": "MATH.geometry.similarity#scale_base_and_height",
+   "subject": "mathematics",
+   "competency": "MATH.geometry.similarity",
+   "strategy": "scale_base_and_height",
+   "intervention": "conceptual",
+   "misconceptionSpecific": true,
+   "addresses": "linear",
+   "revisions": [
+    {
+     "contentHash": "sha256:3e04615868ad2198442e082cd3c2492a77ebf8df602dda760449d259d0e170ee",
+     "status": "approved",
+     "provenance": {
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-06T06:52:50Z",
+      "note": "Scaling both dimensions gives the squared area multiplier, including in the independent check. https://github.com/premsethutmc/openpath/pull/471#issuecomment-7453281199",
+      "ref": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [],
+     "scope": [
+      "demonstration",
+      "supervised-evaluation"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-06T06:52:50Z",
+     "approvalDigest": "sha256:1360370d299dfce3bfe2f9a687b12c6296916bfd71276af60516ca244c1fe90a"
+    }
+   ]
+  },
+  {
+   "id": "MATH.measurement.cones-spheres#metal_outside_cavity",
+   "subject": "mathematics",
+   "competency": "MATH.measurement.cones-spheres",
+   "strategy": "metal_outside_cavity",
+   "intervention": "conceptual",
+   "misconceptionSpecific": true,
+   "addresses": "outer-only",
+   "revisions": [
+    {
+     "contentHash": "sha256:b099508b7384002205b76d14f740efd2a0f7ba5d557f92dacdaef7419043af11",
+     "status": "approved",
+     "provenance": {
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-06T06:52:50Z",
+      "note": "The worked volumes subtract the cavity correctly, with distinct bowl and shell checks. https://github.com/premsethutmc/openpath/pull/471#issuecomment-7453281199",
+      "ref": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [],
+     "scope": [
+      "demonstration",
+      "supervised-evaluation"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-06T06:52:50Z",
+     "approvalDigest": "sha256:b2f104fe0b389eff176791d9ef70e38e52a677282f9f654861e47987c521eb48"
+    }
+   ]
+  },
+  {
+   "id": "MATH.trigonometry.ratios#label_legs_from_theta",
+   "subject": "mathematics",
+   "competency": "MATH.trigonometry.ratios",
+   "strategy": "label_legs_from_theta",
+   "intervention": "conceptual",
+   "misconceptionSpecific": true,
+   "addresses": "opposite-adjacent-swapped",
+   "revisions": [
+    {
+     "contentHash": "sha256:f2058e9c8f743df29a8352d7241504644c2fe50086c6ddc86ac77a6db6c4f129",
+     "status": "approved",
+     "provenance": {
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-06T06:52:50Z",
+      "note": "The explanation labels opposite and adjacent relative to the given angle and checks a fresh ratio. https://github.com/premsethutmc/openpath/pull/471#issuecomment-7453281199",
+      "ref": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [],
+     "scope": [
+      "demonstration",
+      "supervised-evaluation"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-06T06:52:50Z",
+     "approvalDigest": "sha256:3a41719f09d1a8b8534b2ee37b164e75f68b1c538bc0255001b486da22c89d8d"
     }
    ]
   }

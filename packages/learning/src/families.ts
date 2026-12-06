@@ -1557,9 +1557,9 @@ const signedNum = (x: number) => (x < 0 ? `−${-x}` : String(x));
  * letter, a root or a bracket, at the start or after a space, bracket, = or comma, is shown as the minus sign. Only
  * the wording changes (prompts, explanations and steps); answers and options are compared as written. */
 export const prose = (t: string) => t.replace(/(^|[\s(=,[|:;])-(?=[\d.a-zA-Zπ√(])/g, "$1−");
-function build(def: Def, p: number[], form: Problem["form"] = "typed"): Problem {
+function build(def: Def, p: number[], form: Problem["form"] = "typed", topicPredictions = false): Problem {
   const q = buildRaw(def, p, form);
-  return { ...q, prompt: prose(q.prompt), bugs: q.bugs.map((b) => ({ ...b, says: prose(b.says) })), ...(def.expanded && q.form !== "mc" ? { expanded: true as const } : {}) };
+  return { ...q, prompt: prose(q.prompt), bugs: q.bugs.filter(b => topicPredictions || !b.diagnosticOnly).map((b) => ({ ...b, says: prose(b.says) })), ...(def.expanded && q.form !== "mc" ? { expanded: true as const } : {}) };
 }
 /** exact-ops@1: the skill is first taught in an earlier class than the competency (so a step may be said to "use" it) */
 const earlierCache = new Map<string, boolean>();
@@ -1638,14 +1638,14 @@ export function parseProblem(text: string): Parsed {
 }
 
 /** A stored generated question id "gen:<family>:<params>" → the problem (null if unknown or unsupported). */
-export function problemOf(id: string): Problem | null {
+export function problemOf(id: string, topicPredictions = false): Problem | null {
   const m = id.match(/^gen:([a-z0-9]+):(-?\d+(?:,-?\d+)*)(?::(mc|w))?$/);
   const def = m && FAMILIES.get(m[1]);
   if (!def) return null;
   const p = m![2].split(",").map(Number);
   if (p.length !== def.arity || def.reject(p) || (m![3] === "mc" && !def.mc) || (m![3] === "w" && !def.word)) return null;
   try {
-    return build(def, p, m![3] === "mc" ? "mc" : m![3] === "w" ? "word" : "typed");
+    return build(def, p, m![3] === "mc" ? "mc" : m![3] === "w" ? "word" : "typed", topicPredictions);
   } catch {
     return null;
   }

@@ -854,7 +854,7 @@ export const B17: Def[] = [
       ][kind];
       const predict = [1, 0, 2, 3, 2, 0, 2, 2, 0][kind];
       const bugs: Bug[] = [{ id: `kind-${kind}`, kind: "conceptual", competency: FT, says, predict }];
-      if (kind === 8) bugs.push({ id: "onto-needs-one-one", kind: "conceptual", competency: FT,
+      if (kind === 8) bugs.push({ id: "onto-needs-one-one", diagnosticOnly: true, kind: "conceptual", competency: FT,
         says: "Two inputs can share an output and still reach every value in the codomain. Check coverage separately from whether inputs share an output.", predict: 3 });
       return bugs;
     },

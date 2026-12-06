@@ -17,7 +17,6 @@ import { teachingLesson } from "../../../packages/learning/src/teaching-contract
 import { moduleState, recovery } from "../../../packages/learning/src/intervention";
 import { LabRun } from "../../../packages/learning/src/lab/drive";
 import { LabChild } from "../../../packages/learning/src/lab/slips";
-import { probeReading } from "../../../packages/learning/src/reasoning";
 import { problemKeyOf } from "../../../packages/learning/src/families";
 import { rehearse, slipById } from "../../../packages/learning/src/lab/rehearsal";
 import { learners, right, wrong } from "./learners";
@@ -281,9 +280,8 @@ test("14 forged or altered review metadata cannot bypass eligibility", () => {
 for (const mode of ["demonstration", "supervised-evaluation"] as const) test(`Class 10 topic recovery requires the matching educator-approved revision in ${mode}`, () => {
   const simulate = () => rehearse("gen:ansecpt:4,1,0,0", slipById("trigSameConjugate")).run;
   const paused = within(mode, null, simulate);
-  assert.equal(paused.termination?.phase, "escalate");
-  assert.match(paused.termination?.reason ?? "", /teacher or parent/);
-  assert.ok(!paused.rows.some(row => row.prompt.startsWith("LESSON")));
+  assert.equal(paused.rows[1].qid, "gen:ansecpt:3,2,1,3", "first diagnostic on released main");
+  assert.ok(!paused.events.some(e => e.record === "attempt" && e.context?.startsWith("topic-check:")));
   const allowed = within(mode, approved((m, s) => m.competency === "MATH.trigonometry.identities" && s.id === "reciprocal_pair"), simulate);
   const lesson = allowed.rows.findIndex(row => row.prompt === "LESSON reciprocal_pair");
   assert.ok(lesson > 0);
@@ -316,52 +314,32 @@ test("an independent AI approval is revision-bound and labelled as AI review", (
   assert.equal(read().eligible,false);
 });
 
-test("a confirmed hollow-shell mistake may use approved subtraction support only after failing the actual step", () => {
-  const original = "gen:amshell:18,3,1";
-  const skill = "MATH.number.multi-digit-add-subtract";
-  function simulate(reg: ExplanationRegistry | null, failStep: boolean) {
-    return within("demonstration", reg, () => {
-      const child = new LabChild([], { kind: "immediate" });
-      let probed = false;
-      let confirmed = false;
-      child.answer = id => {
-        let text = question(id).answer;
-        if (!confirmed && id !== original && id.startsWith("gen:amshell:")) {
-          text = probeReading(id, "outer-only").predicted[0];
-          confirmed = true;
-        }
-        if (question(id).competency === skill && !probed) {
-          probed = true;
-          if (failStep) text = "-999";
-        }
-        return { text, provenance: "staged" };
-      };
-      const run = new LabRun("fallback-fixture", child, { grade: 10, board: "tn" });
-      run.answer(original, "original", "year", "attempt", null, { response: "6174" });
-      run.recover(original);
-      return run;
-    });
-  }
-  const reg = approved((m, s) => m.competency === skill && s.id === "worked_steps");
-  const run = simulate(reg, true);
-  const lesson = run.rows.findIndex(r => r.prompt === "LESSON worked_steps" && r.active === skill);
-  assert.ok(lesson > 1, JSON.stringify(run.rows.map(r => [r.phase,r.active,r.prompt,r.right])));
-  assert.equal(run.rows[lesson - 1].right, false);
-  const checks = run.rows.slice(lesson + 1, lesson + 3);
-  assert.ok(checks.every(r => r.phase === "investigate" && r.right && !r.hints && r.qid && question(r.qid).type !== "choice"));
+test("an already-tried topic revision takes the same first live action as a missing revision", () => {
+  const original = "gen:ansecpt:4,1,0,0";
+  const skill = question(original).competency;
+  const simulate = () => {
+    const run = new LabRun("prior-topic", new LabChild([], { kind: "immediate" }), { grade: 10, board: "tn" });
+    run.teach(skill, "reciprocal_pair", "earlier visit");
+    run.answer(original, "original", "year", "attempt", null, { response: "4" });
+    run.recover(original);
+    return run.rows.map(r => [r.phase, r.qid ?? r.prompt, r.right]);
+  };
+  const plain = within("demonstration", null, simulate);
+  const tried = within("demonstration", approved((m, s) => m.competency === skill && s.id === "reciprocal_pair"), simulate);
+  assert.deepEqual(tried, plain);
+  assert.equal(tried[2][1], "gen:ansecpt:3,2,1,3");
+});
+
+test("the approved swapped-leg lesson verifies two fresh problems giving tangent", () => {
+  const original = "gen:anratio:2,6,7,0";
+  const { run } = rehearse(original, slipById("trigSwapLegs"));
+  const taught = run.rows.findIndex(r => r.prompt === "LESSON label_legs_from_theta");
+  assert.ok(taught > 0);
+  const checks = run.rows.slice(taught + 1, taught + 3);
+  assert.ok(checks.every(r => r.phase === "investigate" && r.right && !r.hints && r.qid?.startsWith("gen:anratio:2,")));
   assert.equal(new Set(checks.map(r => problemKeyOf(r.qid!))).size, 2);
-  assert.equal(run.rows[lesson + 3].phase, "return");
-  assert.equal(run.termination?.phase, "solved_after_help");
-  const noApprovedRoute = clone();
-  for (const entry of noApprovedRoute.entries) {
-    if ([question(original).competency, skill].includes(entry.competency))
-      entry.revisions = entry.revisions.filter(revision => revision.status !== "approved");
-  }
-  for (const refused of [simulate(noApprovedRoute, true), simulate(reg, false)]) {
-    assert.equal(refused.termination?.phase, "escalate");
-    assert.match(refused.termination?.reason ?? "", /teacher or parent/);
-    assert.ok(!refused.rows.some(r => r.prompt.startsWith("LESSON") || r.phase === "return"));
-  }
+  assert.equal(run.rows[taught + 3].qid, original);
+  assert.equal(run.rows[taught + 3].right, true);
 });
 
 test("topic lesson delivery reconstructs the confirmed finding for this original", () => {
