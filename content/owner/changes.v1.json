@@ -5,6 +5,22 @@
   {
    "date": "2026-12-06",
    "status": "waiting for approval",
+   "title": "Claude reviewed six maths explanations",
+   "what": "Six explanations passed the teaching checks and independent AI review. The lesson on finding both quadratic roots is still pending.",
+   "links": [
+    {
+     "label": "Lesson reviews",
+     "href": "/owner/"
+    },
+    {
+     "label": "Quadratics",
+     "href": "/year/#try-skill=MATH.algebra.quadratics"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "status": "waiting for approval",
    "title": "Four explanations are ready for independent review",
    "what": "The examples cover hollow metal, the link between side lengths and areas of similar triangles, and reading opposite and adjacent legs from a marked angle.",
    "links": [
