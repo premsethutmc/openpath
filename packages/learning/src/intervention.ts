@@ -1438,9 +1438,11 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   let diagPaused: { stop: RecoveryState; competency: string } | null = null;
   if (fam) {
     reasoning = investigation(originalQid, records).reasoning;
-    // a follow-up the learner has already answered (anywhere) is not new evidence: a repeat is a second try (n > 1), which
-    // the reading leaves out, so asking it again would never move the investigation on. Then the reading stays unsure.
-    const fresh = reasoning?.next && !records.attempts.some((a) => exposureKey(a.questionId) === exposureKey(reasoning!.next!)) ? reasoning.next : null;
+    // A marked follow-up cannot be fresh evidence a second time. Give an unreadable submission the same bounded retry
+    // as a module question, then move on without counting either submission as correct or incorrect.
+    const next = reasoning?.next;
+    const fresh = next && unreadableCount(records, next) < UNREADABLE_LIMIT &&
+      !records.attempts.some((a) => exposureKey(a.questionId) === exposureKey(next)) ? next : null;
     if (reasoning?.status === "need_more" && fresh) return { ...base, reasoning, phase: "investigate", active: null, question: fresh, reason: "One more question to help work out what happened. Like every answer you give on your own, it is part of your record and helps OpenPath choose what comes next." };
     if (reasoning) plan = nextFromReasoning(reasoning, q.competency);
     if (plan && plan.kind !== "unsure" && plan.competency) {
