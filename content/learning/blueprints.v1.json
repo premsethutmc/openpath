@@ -6580,6 +6580,56 @@
      "check": "gen:anratio:2,5,7,0"
     }
    ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.algebra.rational-expressions",
+   "title": "Which bracket divides both parts?",
+   "family": "alratl",
+   "seed": [
+    -5,
+    -1,
+    4
+   ],
+   "author": "Codex",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "cancel_common_factor",
+     "title": "Which bracket divides both parts?",
+     "kind": "conceptual",
+     "addresses": "cancel-wrong",
+     "requiresEducatorApproval": true,
+     "scope": {
+      "family": "alratl"
+     },
+     "screens": [
+      {
+       "role": "worked-example",
+       "instance": "gen:alratl:-5,-1,4",
+       "title": "Factor before you divide",
+       "text": [
+        "Factor the numerator: x² − 6x + 5 = (x − 5)(x − 1). Factor the denominator: x² − x − 20 = (x − 5)(x + 4). The original denominator is zero at 5 and −4, so exclude both values.",
+        "For every allowed x, divide the entire numerator and denominator by x − 5. This leaves (x − 1)/(x + 4), so the requested pair is (−1, 4). The reduced expression still excludes x = 5 even though its denominator no longer shows that restriction.",
+        "Keeping x − 5 on top would give (−5, 4). At x = 0 that fraction equals −5/4, while the original equals −1/4. The factor to remove must occur in both products."
+       ]
+      },
+      {
+       "role": "misconception",
+       "instance": "gen:alratl:2,3,-4",
+       "title": "Can you cross out the x terms?",
+       "text": [
+        "Here the quotient factors as (x + 2)(x + 3) divided by (x + 2)(x − 4). Exclude −2 and 4. Dividing by the common factor x + 2 gives (x + 3)/(x − 4).",
+        "The x inside each remaining bracket is a term. Crossing out those terms would give 3/(−4). Try x = 1: the reduced fraction is 4/(−3), which differs from −3/4. Only a common factor of the whole numerator and denominator divides out."
+       ]
+      }
+     ],
+     "guided": "gen:alratl:-2,4,5",
+     "check": "gen:alratl:-4,1,-2"
+    }
+   ]
   }
  ]
 }
