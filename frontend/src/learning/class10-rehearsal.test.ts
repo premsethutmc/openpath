@@ -7,10 +7,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import card from "../../../content/owner/class10-rehearsal.v1.json";
-import { COVERAGE_COHORT, class10Syllabus, classify, rehearse, slipById, SLIPS, sampleSkill, screen, terms, work, WORKERS, type RehearsalSlip } from "../../../packages/learning/src/lab/rehearsal";
+import { COVERAGE_COHORT, class10Syllabus, syllabusForClass, classify, rehearse, slipById, SLIPS, sampleSkill, screen, terms, work, WORKERS, type RehearsalSlip } from "../../../packages/learning/src/lab/rehearsal";
 import { fittingSkills, HALF_ODD_GROUP, QUESTION_BUDGET, regressions, SCORING, scoreRecovery, simulationSlip } from "../../../packages/learning/scripts/class10-rehearsal-score";
 import { Kid } from "../../../packages/learning/src/lab/kid";
 import { decide } from "../../../packages/learning/src/grade";
+import { gradeOfQuestion } from "../../../packages/learning/src/families";
 import type { Row } from "../../../packages/learning/src/lab/drive";
 
 const f = (s: RehearsalSlip) => (op: "multiply" | "divide" | "add" | "subtract", a: number, b: number) => s.faulty(op, a, b) ?? { multiply: a * b, divide: a / b, add: a + b, subtract: a - b }[op];
@@ -289,4 +290,16 @@ test("coverage: a new domain slip reaches the live recovery entry point as compu
     [id, "11", false, "computed", ["pairSum"]]);
   assert.ok(run.rows.length > 1);
   assert.equal(scoreRecovery(run.rows, id, slip).passed, false, "a wrong response alone is not recovery");
+});
+
+test("lower-class rehearsals sample the enrolled class and preserve the Class 10 cohort", () => {
+  assert.deepEqual(syllabusForClass(10), class10Syllabus());
+  for (let grade = 1; grade <= 9; grade++) {
+    const syllabus = syllabusForClass(grade);
+    assert.ok(syllabus.length > 0);
+    for (const skill of syllabus) {
+      const ids = sampleSkill(skill, 14, 2026, grade);
+      assert.ok(ids.every(id => (gradeOfQuestion(id) ?? grade) <= grade));
+    }
+  }
 });

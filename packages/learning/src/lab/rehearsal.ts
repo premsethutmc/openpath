@@ -418,11 +418,13 @@ const BASE_WORKERS: Record<string, Worker> = {
 export const WORKERS: Record<string, Worker> = { ...additionalWorkers, ...BASE_WORKERS };
 export const COVERAGE_COHORT = "independent-workers@2";
 
-// ───────────────────────────── the Class 10 syllabus ─────────────────────────────
+// ───────────────────────────── the enrolled class syllabus ─────────────────────────────
 export interface SyllabusSkill { skill: string; chapter: number; chapterTitle: string; families: string[] }
-/** every skill the TN Samacheer Class 10 release assigns (with a module), in book order, at the chapter it first appears in */
-export function class10Syllabus(): SyllabusSkill[] {
-  const release = boardFor("tn", 10); if (!release) throw new Error("no TN Class 10 release");
+export const class10Syllabus = () => syllabusForClass(10);
+
+/** Assigned skills with a module, in the book order of their first chapter. */
+export function syllabusForClass(grade: number): SyllabusSkill[] {
+  const release = boardFor("tn", grade); if (!release) throw new Error(`no TN Class ${grade} release`);
   const out: SyllabusSkill[] = [];
   for (const r of assigned(release)) {
     const m = moduleFor(r.competency); if (!m || out.some((s) => s.skill === r.competency)) continue;
@@ -435,9 +437,9 @@ export function class10Syllabus(): SyllabusSkill[] {
 /** a small deterministic random generator (mulberry32) */
 export function rng(seed: number) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const hash = (s: string) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
-/** `n` questions of a skill: every question of its families within Class 10, shuffled with a seed made from the skill's id */
-export function sampleSkill(s: SyllabusSkill, n: number, seed: number): string[] {
-  const all = s.families.flatMap((f) => pool(f).items.map((x) => x.id)).filter((id) => { const g = gradeOfQuestion(id); return g === null || g <= 10; });
+/** `n` questions of a skill: every question of its families through the enrolled class, shuffled with a seed made from the skill's id */
+export function sampleSkill(s: SyllabusSkill, n: number, seed: number, grade = 10): string[] {
+  const all = s.families.flatMap((f) => pool(f).items.map((x) => x.id)).filter((id) => { const g = gradeOfQuestion(id); return g === null || g <= grade; });
   const r = rng(seed ^ hash(s.skill));
   for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
   return all.slice(0, n);
@@ -531,7 +533,7 @@ export function classify(rows: Row[], original: string, slip: RehearsalSlip, end
 /** a plain number or fraction written as text ("−3", "13/5", "2.5"), else null */
 export function valueOf(t: string): number | null { const m = /^\s*(-?\d+(?:\.\d+)?)(?:\/(\d+))?\s*$/.exec(t.replace(/−/g, "-")); return m ? Number(m[1]) / (m[2] ? Number(m[2]) : 1) : null; }
 /** a learner with one slip meets the problem, gets it wrong on its own working, and the Recovery screen runs until it ends */
-export function rehearse(original: string, slip: RehearsalSlip, max = 60, options: { legacyWorkers?: boolean } = {}) {
+export function rehearse(original: string, slip: RehearsalSlip, max = 60, options: { legacyWorkers?: boolean; grade?: number } = {}) {
   const kid = new Kid(slip, { workers: options.legacyWorkers ? BASE_WORKERS : WORKERS });
   // a lesson on any skill that is right for the slip repairs it (the same assumption as ./kid.ts, over the slip's accepted skills)
   const taught = kid.taught.bind(kid);
@@ -547,7 +549,8 @@ export function rehearse(original: string, slip: RehearsalSlip, max = 60, option
     const i = opts.reduce<number>((b, o, k) => (Math.abs(o! - v) < Math.abs(opts[b]! - v) ? k : b), 0);
     return { ...r, text: "ABCD"[i], note: `nearest choice to its own answer ${r.text}` };
   };
-  const run = new LabRun("class10-rehearsal", kid as never, { grade: 10, board: "tn" });
+  const grade = options.grade ?? 10;
+  const run = new LabRun(`class${grade}-rehearsal`, kid as never, { grade, board: "tn" });
   run.answer(original, "original", "year", "attempt", null);
   const end = run.recover(original, max);
   const phase = run.termination?.how === "terminal" ? end.phase : `${run.termination?.how ?? "?"}:${end.phase}`;
