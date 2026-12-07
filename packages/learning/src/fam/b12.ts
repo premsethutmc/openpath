@@ -3704,10 +3704,15 @@ export const B12: Def[] = [
     solve: ([k, a, b, p, c, t]) => {
       const f = a * t + b;
       const g = p * t + c;
-      if (k === 4) return { steps: [st("zero", "divide", LIN, [-c, p], -c / p)], answer: -c / p };
+      if (k === 4) return { steps: [-c / p < 0 ? st("zero", "divide", LIN, [-c, p], -c / p) : st("zero", "solve", LIN, [p, c], -c / p)], answer: -c / p };
       const v = [f + g, f - g, f * g, f / g][k];
-      return { steps: [{ ...st("f-product", "multiply", FOP, [a, t], a * t),
-        ...(k === 2 ? { ifSignLost: Q((Math.abs(a * t) + b) * (Math.abs(p * t) + c)) } : {}) }, st("f", "add", FOP, [a * t, b], f), st("g-product", "multiply", FOP, [p, t], p * t), st("g", "add", FOP, [p * t, c], g), st("combine", ["add", "subtract", "multiply", "divide"][k], FOP, [f, g], v)], answer: v };
+      const product = (label: string, coefficient: number) => coefficient * t < 0 ? [{
+        ...st(label, "multiply", FOP, [coefficient, t], coefficient * t),
+        ...(k === 2 ? { ifSignLost: Q((Math.abs(a * t) + b) * (Math.abs(p * t) + c)) } : {}),
+      }] : [];
+      return { steps: [...product("f-product", a), st("f", "evaluate", FOP, ["f", t], f),
+        ...product("g-product", p), st("g", "evaluate", FOP, ["g", t], g),
+        st("combine", ["add", "subtract", "multiply", "divide"][k], FOP, [f, g], v)], answer: v };
     },
     // independent: form the combined function's formula first (coefficients), then evaluate it at t; kind 4 substitutes
     // the answer into g
@@ -3737,7 +3742,7 @@ export const B12: Def[] = [
       const w: Record<string, string[]> = { "f-product": ["Multiply the input by the coefficient in f."], "g-product": ["Multiply the input by the coefficient in g."], "f": ["To combine the functions at a point, we first find each one's value there."], "g": ["To combine the functions at a point, we first find each one's value there."], "combine": ["Combining functions at a point combines their values in the same way."], "zero": ["We cannot divide by zero, so any x that makes the bottom function 0 is left out."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "zero" ? `g(x) = 0 when x = ${Q(Number(s.value))}, so that number is excluded` : s.id === "combine" ? `Combine: ${Q(Number(s.value))}` : `${N(Number(s.inputs[0]))} ${s.op === "multiply" ? "×" : "+"} ${N(Number(s.inputs[1]))} = ${N(Number(s.value))}`),
+    explain: (s) => (s.id === "zero" ? `g(x) = 0 when x = ${Q(Number(s.value))}, so that number is excluded` : s.id === "combine" ? `Combine: ${Q(Number(s.value))}` : s.op === "multiply" ? `${N(Number(s.inputs[0]))} × ${N(Number(s.inputs[1]))} = ${N(Number(s.value))}` : `${s.inputs[0]}(${N(Number(s.inputs[1]))}) = ${N(Number(s.value))}`),
     domain: [[0, 4], [-4, 4], [-6, 6], [1, 3], [-6, 6], [-3, 3]],
     cap: 400,
     difficulty: ([k]) => (k <= 1 ? 1 : k === 2 ? 2 : 3),
