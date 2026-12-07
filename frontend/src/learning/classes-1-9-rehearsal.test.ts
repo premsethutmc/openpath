@@ -1,6 +1,7 @@
 /**
- * Classes 1–9 rehearsal workers (packages/learning/src/lab/rehearsal-workers-foundations.ts): number foundations,
- * whole-number arithmetic, factors and multiples, proportional reasoning and elementary algebra.
+ * Classes 1–9 rehearsal workers: number foundations, whole-number arithmetic, factors and multiples, proportional
+ * reasoning and elementary algebra (packages/learning/src/lab/rehearsal-workers-foundations.ts); fractions, decimals,
+ * measurement, geometry and data handling (rehearsal-workers-measures.ts).
  *
  * Every fixture below is written and worked by hand, apart from the app: a prompt in the wording a learner sees, the right
  * answer, and the answer a learner with one named slip writes. No question id, parameter, answer key or worked step is
@@ -8,10 +9,13 @@
  */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { foundationSlips, foundationWorkers } from "../../../packages/learning/src/lab/rehearsal-workers-foundations";
+import { foundationSlips as numberSlips, foundationWorkers as numberWorkers } from "../../../packages/learning/src/lab/rehearsal-workers-foundations";
+import { measureSlips, measureWorkers } from "../../../packages/learning/src/lab/rehearsal-workers-measures";
 import { FOUNDATION_SLIPS, FOUNDATION_WORKERS, SLIPS, WORKERS, sampleSkill, screen, slipById, slipsFor, syllabusForClass, work, workersFor } from "../../../packages/learning/src/lab/rehearsal";
 import type { Arith, KidOp } from "../../../packages/learning/src/lab/kid";
 
+/** every Classes 1–9 worker and slip: number and algebra (rehearsal-workers-foundations) and fractions, measures, geometry and data (rehearsal-workers-measures) */
+const foundationWorkers = { ...numberWorkers, ...measureWorkers }, foundationSlips = [...numberSlips, ...measureSlips];
 const EXACT: Record<KidOp, (a: number, b: number) => number> = { multiply: (a, b) => a * b, divide: (a, b) => a / b, add: (a, b) => a + b, subtract: (a, b) => a - b };
 /** one learner's answer: exact arithmetic, or one slip (its own arithmetic, or its own method where the worker asks) */
 function answer(family: string, prompt: string, options: readonly string[] | undefined, slipId?: string) {
@@ -155,9 +159,150 @@ const FIXTURES: Fixture[] = [
   fx("aofund", "A canteen menu has 3 South Indian dishes, 4 North Indian dishes and 2 Chinese dishes. In how many ways can a student choose exactly one dish?", "9"),
   fx("ahfib", "A sequence begins 2, 5, and every term after that is the sum of the two terms just before it. What is term number 6?", "31", "countOnStart", "25"),
   fx("affrule", "Look at the sequence 7, 12, 17, 22, 27, … Which rule makes it?", "Add 5 each time", "countBackStart", "Add 6 each time", ["Add 5 each time", "Add 6 each time", "Add 4 each time", "Each number is double the one before (powers of 2)"]),
+  // ── fractions ──
+  fx("eqfrac", "3/4 = □/20", "15", "equivAddSame", "19"),
+  fx("adfcol", "The picture shows 24 beads. What is 3/8 of 24?", "9", "fractionOfDivideOnly", "3"),
+  fx("adshade", "The grid in the picture has 40 equal squares. How many squares must be shaded to show 3/5 of the grid?", "24", "fractionOfDivideOnly", "8"),
+  fx("adfmeas", "How many hours are there in 5/6 of a day?", "20", "fractionOfDivideOnly", "4"),
+  fx("adfmeas", "What is 3/10 of ₹200? Give the answer in rupees.", "60"),
+  fx("achalfof", "There are 36 marbles in the picture. How many is three quarters of them?", "27", "fractionOfDivideOnly", "9"),
+  fx("fadd", "3/11 + 5/11 = ?", "8/11", "topsBottoms", "4/11"),
+  fx("avfas", "1/3 + 1 1/6 = ? Write the answer in its simplest form, as a mixed number if it is more than 1.", "1 1/2", "topsBottoms", "8/9"),
+  fx("fmulw", "6 × 2/9 = ? (A fraction is fine.)", "4/3", "wholeTimesBoth", "12/54"),
+  fx("avfwq", "There are 40 students in a class and 3/8 of them come to school by bus. How many students come by bus?", "15", "fractionOfDivideOnly", "5"),
+  fx("avfwq", "Each piece of ribbon is 2/5 m long. How many metres do 4 such pieces make together? (A fraction or mixed number is fine.)", "8/5", "wholeTimesBoth", "8/20"),
+  fx("avlike", "Which pair are like fractions?", "3/8 and 5/8", "likeSameNumerator", "2/5 and 2/7", ["2/5 and 2/7", "3/8 and 5/8", "1/2 and 2/4", "4/9 and 5/6"]),
+  fx("adfcmp", "Which fraction is smaller: 3/5 or 3/8? Write that fraction.", "3/8", "biggerDenominatorBigger", "3/5"),
+  fx("adfcmpu", "Which fraction is greater: 2/3 or 5/9? Write that fraction.", "2/3", "biggerDenominatorBigger", "5/9"),
+  fx("adford", "Write these fractions in order from the smallest to the largest: 2/9, 2/5, 2/7. Write them in brackets, separated by commas.", "(2/9, 2/7, 2/5)", "biggerDenominatorBigger", "(2/5, 2/7, 2/9)"),
+  fx("adfordu", "Write these fractions in order from the smallest to the largest: 1/2, 3/8, 3/4. Write them in brackets, separated by commas.", "(3/8, 1/2, 3/4)", "biggerDenominatorBigger", "(1/2, 3/4, 3/8)"),
+  fx("agmix", "Write 17/5 as a mixed number (for example 2 1/3).", "3 2/5", "mixedParts", "2 3/5"),
+  fx("agimp", "Write the mixed number 4 2/7 as an improper fraction (for example 7/3).", "30/7", "mixedParts", "6/7"),
+  fx("agclass", "What kind of number is 9/4?", "an improper fraction", undefined, undefined, ["a mixed number", "an improper fraction", "a proper fraction"]),
+  fx("avlow", "Write 12/18 in its lowest terms.", "2/3", "lowestOnce", "6/9"),
+  fx("ajrstd", "Write −18/−30 in standard form (a positive denominator, and no common factor of the numerator and denominator other than 1).", "3/5", "standardFormSignOnly", "18/30"),
+  fx("ajrq", "Work out −1/2 ÷ (−3/4). (A fraction is fine.)", "2/3", "fracDivNoFlip", "3/8"),
+  fx("aifdiv", "3/4 ÷ 2/5 = ? (Write the answer as a fraction in its simplest form, e.g. 7/4.)", "15/8", "fracDivNoFlip", "3/10"),
+  fx("aiwdiv", "6 ÷ 3/4 = ? (Write the answer as a whole number or a fraction in its simplest form.)", "8", "fracDivNoFlip", "9/2"),
+  fx("aifmul", "1 1/2 × 2/5 = ? (Write the answer as a fraction in its simplest form, e.g. 7/4.)", "3/5"),
+  fx("aifword", "A packet holds 12 kg of rice. Anu uses 2/3 of the packet. How many kg of rice is used? (A fraction or mixed number is fine.)", "8", "wholeTimesBoth", "24/36"),
+  fx("aifword", "Arjun has 6 litres of buttermilk and pours it into glasses that each hold 3/4 litre. How many glasses can be filled?", "8", "fracDivNoFlip", "9/2"),
+  fx("adfbuild", "How many pieces of 1/5 make 4/5?", "4"),
+  fx("adfunit", "A paper strip is 1/4 of a metre long. A table is exactly 3 strips long. How long is the table, in metres? (A fraction or mixed number is fine.)", "3/4", "wholeTimesBoth", "3/12"),
+  fx("agnl", "Meena starts at 0 and makes 11 equal jumps of 1/4 along the number line in the picture. At which number does she land? Write it as a mixed number in its simplest form (for example 2 1/3).", "2 3/4"),
+  fx("ajrline", "On a number line, the gap between 2 and 3 is divided into 4 equal parts. The point P is the third division mark to the right of 2. Which rational number is at P? (Write it as a fraction, for example −7/4.)", "11/4"),
+  fx("ajrline", "Find the rational number exactly halfway between 1/2 and 1/3. (A fraction is fine.)", "5/12", "topsBottoms", "1/5"),
+  fx("ajrcq", "Compare −1/2 and −3/4. Which statement is true?", "−1/2 is greater than −3/4", "negativeBySize", "−3/4 is greater than −1/2", ["−1/2 and −3/4 are equal", "−3/4 is greater than −1/2", "−1/2 is greater than −3/4"]),
+  fx("amnline", "Find |1/2 − 2|. (A fraction is fine.)", "3/2"),
+  fx("amnline", "How far apart are −1/2 and 3/4 on the number line? (A fraction is fine.)", "5/4", "negMinusPos", "1/4"),
+  fx("ajinv", "What is the additive inverse of 5/8?", "-5/8", "signMul", "5/8"),
+  // ── decimals and percentages ──
+  fx("agfdec", "Which decimal is equal to 7/20?", "0.35", "fractionDigitsAsDecimal", "7.20", ["0.35", "7.20", "0.72", "3.5"]),
+  fx("aedfrl", "A bottle holds 1 3/4 litres of water. Write this amount in litres as a decimal.", "1.75", "fractionDigitsAsDecimal", "1.3"),
+  fx("aedlike", "Like decimals have the same number of decimal places. Which pair are like decimals?", "2.15 and 7.08", undefined, undefined, ["3.4 and 3.45", "2.15 and 7.08", "6.2 and 6.205", "1.5 and 1.55"]),
+  fx("aedecc", "Which number is greater: 4.5 or 4.35? Write the greater number.", "4.5", "decimalAsWhole", "4.35"),
+  fx("aedpv", "What is the place value of the digit 7 in 53.172?", "0.07", undefined, undefined, ["7", "0.7", "0.07", "0.007"]),
+  fx("aedfr", "Write 0.45 as a fraction in its simplest form.", "9/20", "decimalFractionUnsimplified", "45/100", ["45/100", "9/20", "20/9", "9/25"]),
+  fx("agpfrac", "Write 0.375 as a fraction in its simplest form. (If it is more than 1, write it as a mixed number, for example 1 1/4.)", "3/8"),
+  fx("agdec", "Work out 4.7 + 2.85.", "7.55", "decimalAlignRight", "3.32"),
+  fx("agrupee", "₹24.75 + ₹18.50 = ? Give the answer in rupees (for example, write 12.50 for ₹12.50).", "43.25", "dropCarry", "32.25"),
+  fx("acmoneyadd", "₹30.00 − ₹4.25 = ? Write the answer in rupees, like 4.50.", "25.75", "dropBorrow", "36.85"),
+  fx("acmoneymul", "One notebook costs ₹12.25. What do 4 notebooks cost? Write the answer in rupees, like 4.50.", "49.00", "skipTensProduct", "0.20"),
+  fx("acmoneymul", "5 pens cost ₹62.50 altogether. What does one pen cost? Write the answer in rupees, like 4.50.", "12.50"),
+  fx("agchange", "Meena buys a pen for ₹37.80 and a wall clock for ₹205.80, and pays with a ₹500 note. How much change should Meena get, in rupees?", "256.40", "dropCarry", "267.40"),
+  fx("agmeas", "Lakshmi pours 2.5 L of water into a bucket and then adds 750 mL more. How much water is in the bucket, in litres?", "3.25", "unitsIgnored", "752.5"),
+  fx("agmeas", "The way from Divya's house to the school is 2.4 km. Divya has already walked 900 m. How far is there still to go, in km?", "1.5"),
+  fx("aefpct", "Write 3/20 as a percentage. (Give the number of per cent: for 50% write 50.)", "15", "percentPointOnce", "1.5"),
+  fx("agpct", "Write 37/100 as a percentage. (Give the number of per cent: for 50% write 50.)", "37", "percentPointOnce", "3.7"),
+  fx("agpctd", "Write 65% as a decimal.", "0.65", "percentPointOnce", "6.5"),
+  fx("aerdec", "Round 12.68 to the nearest whole number.", "13", "roundDown", "12"),
+  fx("amterm", "Without dividing it out, decide what kind of decimal expansion 7/12 has.", "It goes on for ever, with a block of digits that repeats.", undefined, undefined,
+    ["It terminates (it stops after some digits).", "It goes on for ever, with a block of digits that repeats.", "It goes on for ever and never repeats."]),
+  fx("amplaces", "7/40 has a terminating decimal expansion. After how many decimal places does it terminate?", "3"),
+  // ── measurement ──
+  fx("rect", "A rectangle is 6 cm by 8 cm. What is its area in square centimetres?", "48", "areaPerimeterSwap", "28"),
+  fx("rperim", "A rectangle is 9 cm long and 4 cm wide. What is its perimeter in centimetres?", "26", "perimeterHalf", "13"),
+  fx("avfence", "A rectangular garden is 12 m long and 8 m wide. Fencing costs ₹15 per metre. What does it cost to fence the garden all the way round, in rupees?", "600", "perimeterHalf", "300"),
+  fx("aeperar", "A rectangular card is 10 cm long and 7 cm wide. How many centimetres of lace are needed to go once round the edge of the card?", "34", "areaPerimeterSwap", "70"),
+  fx("aeperar", "A rectangular stage is 10 m long and 7 m wide. How many square mats of side 1 m are needed to cover the stage?", "70"),
+  fx("adpreg", "The perimeter of a regular hexagon is 624 cm. All its sides are equal. How long is one side, in cm?", "104", "quotientZero", "14"),
+  fx("aemix", "Add: 2 m 75 cm + 1 m 60 cm. Write the answer as (m, cm); for example, 3 m 45 cm is (3, 45).", "(4, 35)", "mixedUnitNoCarry", "(3, 135)"),
+  fx("aedivm", "Divide 7 kg 500 g into 3 equal parts. How much is each part? Write the answer as (kg, g); for example, 3 kg 45 g is (3, 45).", "(2, 500)", "mixedUnitNoCarry", "(2, 166)"),
+  fx("aeconvd", "Write 350 cm in metres (as a decimal).", "3.5", "convertWrongWay", "35000"),
+  fx("acdecu", "Write 48 mm in centimetres, as a decimal.", "4.8", "convertWrongWay", "480"),
+  fx("aeconv", "3 g 250 mg = how many mg?", "3250", "convertNoScale", "253"),
+  fx("acmcm", "6 m 40 cm = how many centimetres?", "640", "convertNoScale", "46"),
+  fx("acmcm", "148 cm = 1 m and how many cm?", "48"),
+  fx("acmmkm", "12 cm 6 mm = how many millimetres?", "126", "convertNoScale", "18"),
+  fx("aeconvu", "47 mm = how many cm and mm? Write the answer as (cm, mm); for example, 3 cm 5 mm is (3, 5).", "(4, 7)"),
+  fx("abkgg", "Write 4250 g in kilograms and grams. Answer as (kg, g): for example 3200 g is (3, 200).", "(4, 250)"),
+  fx("aecf", "1 inch = 2.54 cm. A screen is 10 inches across. How many centimetres is that?", "25.4", "pointDropped", "2540"),
+  fx("aeparts", "How many bottles of 200 mL together make 3 L?", "15"),
+  fx("aewcmp", "Which sign goes in the box: 3 g 50 mg ☐ 350 mg? Choose <, = or >.", ">", undefined, undefined, SIGNS),
+  fx("acmcmp", "Which is longer: 2 m 5 cm or 250 cm?", "250 cm is longer", undefined, undefined, ["2 m 5 cm is longer", "They are the same length", "250 cm is longer"]),
+  fx("acpaise", "How many paise are there in ₹9 and 40 paise?", "940", "convertNoScale", "49"),
+  fx("acp2r", "Change 2,350 paise into rupees. Write the answer in rupees, like 4.50.", "23.50", "convertWrongWay", "235000.00"),
+  fx("aicvol", "A cuboid is 5 cm long, 4 cm wide and 3 cm high. What is its volume, in cm³?", "60", "volumeAdd", "12"),
+  fx("vol", "A box is built from 1 cm cubes: 6 long, 5 wide and 2 high. How many cubes is that?", "60", "volumeAdd", "13"),
+  fx("aicap", "A tank is 50 cm long, 40 cm wide and 30 cm deep. How many litres of water can it hold? (1 litre = 1000 cm³)", "60", "volumeAdd", "3/25"),
+  fx("aitsa", "A cuboid is 4 cm long, 3 cm wide and 2 cm high. Find its total surface area, in cm².", "52", "nextMultiple", "58"),
+  fx("ailsa", "A room is 6 m long, 4 m wide and 3 m high. Find the total area of its four walls, in m².", "60", "countOnStart", "54"),
+  fx("aipack", "How many cubes of edge 2 cm can be packed into a box 8 cm long, 5 cm wide and 6 cm high? (The cubes cannot be cut.)", "24", "nextMultiple", "27"),
+  fx("aitri", "A triangle has a base of 12 cm and a height of 5 cm. Find its area, in cm².", "30", "halfForgotten", "60"),
+  fx("aitrih", "A triangle has an area of 40 cm² and a base of 10 cm. What is its height, in cm?", "8", "halfForgotten", "4"),
+  fx("aipara", "A parallelogram has a base of 10 cm, slanting sides of 7 cm and a height of 6 cm. Find its area, in cm².", "60", "slantForHeight", "70"),
+  fx("airhomb", "The diagonals of a rhombus are 12 cm and 9 cm long. Find its area, in cm².", "54", "halfForgotten", "108"),
+  fx("aitrap", "A trapezium has parallel sides of 10 cm and 6 cm, and the distance between them is 5 cm. Find its area, in cm².", "40", "halfForgotten", "80"),
+  fx("aisplit", "A field ABCD is split by the diagonal AC into two triangles. AC = 20 m, and the perpendicular distances from B and from D to AC are 5 m and 7 m (so AC is the base of both triangles ABC and ACD, and these distances are their heights). Find the area of the field, in m².", "120", "halfForgotten", "240"),
+  fx("aipath", "A rectangular garden is 20 m long and 10 m wide. A path 2 m wide runs all round it, just inside its edge. Find the area of the path, in m².", "104", "pathOneSide", "56"),
+  fx("aiwheel", "A wheel has a diameter of 70 cm. How far does it roll in 10 full turns, in metres? (Take π = 22/7.)", "22", "diameterAsRadius", "44"),
+  fx("airing", "A circular garden has a radius of 10 m. A path 5 m wide runs all the way round its outside. Taking π = 3.14, find the area of the path, in m².", "392.5", "nextMultiple", "361.1"),
+  fx("adday", "How many hours are there in 3 days?", "72", "skipTensProduct", "12"),
+  fx("addur", "Write 200 seconds in minutes and seconds. Write the answer as (minutes, seconds).", "(3, 20)", "hourIsHundred", "(2, 0)"),
+  fx("adrace", "In a running race, Anu took 1 min 10 s, Bala took 58 s, Devi took 1 min 2 s. Who was the fastest?", "Bala", undefined, undefined, ["Anu", "Bala", "Devi"]),
+  fx("aeel24", "How much time passes from 09:45 to 11:15 on the same day? Write it as (hours, minutes); for example, 2 hours 5 minutes is (2, 5).", "(1, 30)", "hourIsHundred", "(1, 70)"),
+  fx("acelhm", "A music class starts at 4:40 p.m. and lasts 1 hour 30 minutes. At what time does it end? Write the time as (hours, minutes): for example, (5, 25) means 5:25 p.m.", "(6, 10)", "dropCarry", "(4, 30)"),
+  fx("aet24", "Write 7:20 p.m. in 24-hour time. Give the hours and the minutes as (hours, minutes); for example, 13:05 is written (13, 5).", "(19, 20)", "pmNoTwelve", "(7, 20)"),
+  fx("ab24h", "What is 9:30 p.m. in the 24-hour clock?", "21:30", "pmNoTwelve", "09:30", ["09:30", "21:30", "19:30", "22:30"]),
+  fx("aeampm", "A railway clock shows 15:10 (24-hour time). How is this time written on a 12-hour clock with a.m. or p.m.?", "3:10 p.m.", undefined, undefined, ["3:10 a.m.", "5:10 p.m.", "3:10 p.m.", "1:10 p.m."]),
+  fx("agspd", "A van travels 618 km in 6 hours, going the same distance every hour. How many km does it travel in 1 hour?", "103", "quotientZero", "13"),
+  fx("aacalmo", "Today is 25 March. Ravi's birthday is on 6 April. How many days from today until the birthday?", "12", "countOnStart", "11"),
+  fx("abchange", "A notebook costs ₹32. You pay with the ₹50 note in the picture. How much change do you get, in rupees?", "18", "dropBorrow", "28"),
+  fx("abenough", "Arjun has ₹15 and wants to buy a ribbon for ₹9 and a hair clip for ₹6. Is the money enough?", "It is exactly enough", "countOnStart", "It is more than enough", ["It is not enough", "It is more than enough", "It is exactly enough"]),
+  // ── geometry ──
+  fx("aetrans", "The point P is at (6, 5). Slide it 2 units to the left and 3 units up. Where is it now? Write (x, y).", "(4, 8)", "slideSwapAxes", "(9, 3)"),
+  fx("ahmove", "Start at the point (−2, 3). Move 5 units to the right, then 4 units down. Which point do you reach? Write it as (x, y).", "(3, -1)", "slideSwapAxes", "(-6, 8)"),
+  fx("aerefl", "In the picture, the point P is at (7, 2) and the mirror line is y = 4. Reflect P in the mirror line. What are the coordinates of its image? Write them as (x, y).", "(7, 6)", "reflectSwap", "(1, 2)"),
+  fx("aisolid", "How many edges does a hexagonal prism have?", "18", "oneBaseOnly", "12"),
+  fx("aisolid", "A net is made of 1 pentagon and 5 triangles. When it is folded up into a solid, how many faces does the solid have?", "6"),
+  fx("aipolyc", "A pyramid has 7 vertices. How many sides does its base have?", "6", "oneBaseOnly", "7"),
+  fx("aieuler", "A polyhedron has 8 faces and 12 edges. Using Euler's formula, how many vertices does it have?", "6", "eulerNoTwo", "4"),
+  fx("afcross", "Two straight lines cross each other, making four angles. One of the angles is 70°. What is an angle next to it (they form a straight line together), in degrees?", "110", "verticalSupplement", "70"),
+  fx("afpair", "Two angles are complementary. One of them is 35°. What is the other angle, in degrees?", "55", "suppCompSwap", "145"),
+  fx("ahcong", "In triangle ABC, AB = 5 cm, BC = 6 cm and CA = 8 cm. Triangle ABC ≅ triangle QRP. What is the length of PQ, in cm?", "8", "congruenceByName", "5"),
+  fx("ahparx", "Two parallel lines are cut by a transversal. A pair of alternate interior angles measure (3x + 10)° and (x + 50)°. What is x?", "20", "coInteriorEqual", "30"),
+  fx("ahpar", "Two parallel lines are cut by a transversal. One of the angles between the parallel lines is 110°. What is the size of its co-interior angle, in degrees?", "70", "coInteriorEqual", "110"),
+  fx("awinc", "In △ABC, ∠B = 40° and ∠C = 60°. The bisectors of ∠B and ∠C meet at the incentre I. Find ∠BIC, in degrees.", "130", "incentreNoHalf", "80"),
+  fx("ahtri", "Two angles of a triangle are 50° and 60°, as in the picture (not to scale). What is the third angle, in degrees?", "70", "triangleSum360", "250"),
+  fx("ahext", "One side of a triangle is extended. The two interior angles opposite the exterior angle are 50° and 60°. What is the exterior angle, in degrees?", "110", "exteriorSupplement", "70"),
+  fx("aecirc", "A circle has a radius of 9 cm. How long is its diameter, in cm?", "18", "radiusDiameterSwap", "4.5"),
+  fx("aiquad", "In quadrilateral PQRS, ∠P = 80°, ∠Q = 95° and ∠R = 75°. Find ∠S, in degrees.", "110", "dropCarry", "220"),
+  fx("afrot", "A wheel with 6 identical spokes is turned about its centre. It looks exactly the same several times during a full turn. At what angle, in degrees, does it look the same for the 2nd time?", "120"),
+  // ── data handling ──
+  fx("mean4", "What is the mean of 3, 5, 6 and 10?", "6", "meanNoDivide", "24"),
+  fx("avmiss", "The mean of five numbers is 12. Four of them are 8, 10, 13, 14. What is the fifth number?", "15", "meanMissingIsMean", "12"),
+  fx("akmed", "Find the median of these numbers: 9, 3, 7, 1, 5.", "5", "medianUnsorted", "7"),
+  fx("akmode", "Here are the shoe sizes of some students: 4, 2, 4, 6, 9, 4, 2. What is the mode?", "4", "modeIsLargest", "9"),
+  fx("anfreq", "The marks (out of 50) scored by 8 students in a test are: 5, 10, 12, 20, 20, 25, 30, 41. They are grouped into the classes 0–10, 10–20, 20–30, 30–40, 40–50, where a class such as 10–20 includes 10 but not 20. What is the frequency of the class 10–20?", "2", "classUpperIncluded", "3"),
+  fx("akhtab", "The runs scored by 6 players in a match are: 3, 10, 15, 20, 20, 31. They are grouped in classes 0–10, 10–20, … where each class includes its lower limit but not its upper limit. What is the frequency of the class 10–20?", "2", "classUpperIncluded", "3"),
+  fx("ahquad", "In which quadrant does the point (−2, 5) lie? Write 1, 2, 3 or 4 for quadrant I, II, III or IV.", "2", "quadrantClockwise", "4"),
+  fx("afpieang", "A pie chart shows the favourite games of 40 students. The cricket sector makes an angle of 90° at the centre. How many students chose cricket?", "10", "piePercent", "36"),
+  fx("almid", "Find the midpoint of the segment joining A(2, 4) and B(6, 10). Give it as (x, y).", "(4, 7)", "midpointDifference", "(2, 3)"),
+  fx("anempir", "For a moderately skewed distribution the mean is 30 and the mode is 24. Use the empirical relation to estimate the median.", "28"),
 ];
 /** workers with a right-answer fixture and no slip of their own yet: a learner works these correctly, so they make no testable mistake */
-const NO_SLIP_YET = ["aacmp", "aasign", "aaword", "ajcrore", "ajmill", "ajmilr", "ajpf", "avppf", "ajpfdc", "ajsqm", "ajcmul", "ajcube", "root", "aksqe"];
+const NO_SLIP_YET = ["aacmp", "aasign", "aaword", "ajcrore", "ajmill", "ajmilr", "ajpf", "avppf", "ajpfdc", "ajsqm", "ajcmul", "ajcube", "root", "aksqe",
+  "aifmul", "adfbuild", "agnl", "agclass", "aedlike", "aedpv", "agpfrac", "amterm", "amplaces", "aeconvu", "abkgg", "aeparts", "aewcmp", "acmcmp", "adrace", "aeampm", "afrot", "anempir"];
 
 test("every Classes 1–9 worker gives the hand-worked right answer from the prompt alone", () => {
   for (const x of FIXTURES) { const a = answer(x.family, x.prompt, x.options); assert.equal(a.text, x.right, `${x.family}: ${x.prompt}`); assert.equal(a.fired, false); }
