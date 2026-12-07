@@ -1156,6 +1156,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:d9b2f808a23a182873890cf6f282527e4bc38eff84bf4e7a64127435274a06fc",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-07T18:48:59.133Z",
+      "note": "content changed: the decision on sha256:1d3eb96ab836 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:1d3eb96ab8367c2f5210d07c9193196453b1652afd2cb8d23826ad29219bbe46"
     }
    ]
   },
@@ -27773,6 +27789,32 @@
       "source": "registry",
       "by": "explanation-review sync",
       "at": "2026-10-31T05:23:17.471Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MATH.geometry.polyhedra-euler#check_what_it_uses",
+   "subject": "mathematics",
+   "competency": "MATH.geometry.polyhedra-euler",
+   "strategy": "check_what_it_uses",
+   "intervention": "prerequisite",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:2907c89500672de9c4eb3fb2d8604ce437fb52b7ad35bf0a85f190c8df7b7541",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-07T18:48:59.215Z",
       "note": "registered: not yet screened or reviewed"
      },
      "reviewerRole": "none",
@@ -66688,6 +66730,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:8bf7f20c345ff0d207aeca27a467f5ebde4f5fa9822871c0379ac538eb47a05b",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-07T18:48:59.206Z",
+      "note": "content changed: the decision on sha256:a4d2f9a598fa (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:a4d2f9a598fa64afc7c8f1deceab3d992d935a3b94f513c6bb5acabf4d4e8c46"
     }
    ]
   },

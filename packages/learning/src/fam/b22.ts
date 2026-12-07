@@ -17,7 +17,7 @@
 import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { b1Object } from "../typed-contract.ts";
-import { arithmeticTag, IA, IM } from "../step-check";
+import { arithmeticTag, IA, IM, plainStepSkill } from "../step-check";
 import { EXP, MT, factSlip, fmt, gcd, near, neg, show, sup } from "../family-kit";
 import { stepModel, type Operand } from "../step-model";
 const numberStep = (v:Operand):number => typeof v==="number" ? v : v.value;
@@ -1974,7 +1974,7 @@ const P3: Def[] = [
       const part = (p * n) / 100;
       if (m === 0) return { steps: [st("fraction", "divide", PCT, [part, n], part / n), st("percent", "multiply", PCT, [part / n, 100], p)], answer: p };
       if (m <= 2) return { steps: [st("change", "subtract", SUB, m === 1 ? [n + part, n] : [n, n - part], part), st("fraction", "divide", PCT, [part, n], part / n), st("percent", "multiply", PCT, [part / n, 100], p)], answer: p };
-      return { steps: [st("times", "multiply", PCT, [p, n], p * n), st("part", "divide", PCT, [p * n, 100], part), st("new", m === 3 ? "add" : "subtract", ADD, [n, part], m === 3 ? n + part : n - part)], answer: m === 3 ? n + part : n - part };
+      return { steps: [st("times", "multiply", PCT, [p, n], p * n), st("part", "divide", PCT, [p * n, 100], part), st("new", m === 3 ? "add" : "subtract", m === 3 ? ADD : SUB, [n, part], m === 3 ? n + part : n - part)], answer: m === 3 ? n + part : n - part };
     },
     // independent: the answer checked by repeated addition (answer × n against 100 × part, or 100 × answer against n × (100 ± p))
     validate: ([p, n, m], v) => {
@@ -2752,7 +2752,9 @@ const P3: Def[] = [
     reject: gate(D_FENCE, K_FENCE, "Rectangles up to 40 m by 30 m, fencing at ₹5 to ₹50 per metre."),
     prompt: ([l, w, k]) => `A rectangular garden is ${l} m long and ${w} m wide. Fencing costs ₹${5 * k} per metre. What does it cost to fence the garden all the way round, in rupees?`,
     figure: ([l, w]) => ({ type: "shape", kind: "rectangle", lengths: [`${l} m`, `${w} m`, `${l} m`, `${w} m`] }),
-    solve: ([l, w, k]) => ({ steps: [st("pair", "add", ADD, [l, w], l + w), st("perimeter", "multiply", RP, [2, l + w], 2 * (l + w)), st("cost", "multiply", MM, [2 * (l + w), 5 * k], 10 * k * (l + w))], answer: 10 * k * (l + w) }),
+    // step-skill@1: one length plus one width is plain addition (ADD), and multi-digit addition when it carries (39 + 8, by
+    // plainStepSkill), so recovery can check the carry on its own
+    solve: ([l, w, k]) => ({ steps: [st("pair", "add", plainStepSkill("add", ADD, l, w), [l, w], l + w), st("perimeter", "multiply", RP, [2, l + w], 2 * (l + w)), st("cost", "multiply", MM, [2 * (l + w), 5 * k], 10 * k * (l + w))], answer: 10 * k * (l + w) }),
     // independent: walk round the edge one metre at a time, paying for each metre
     validate: ([l, w, k], v) => {
       let cost = 0;

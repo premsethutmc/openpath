@@ -491,8 +491,8 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | absort: Sorting buttons by colour and size | `MATH.reasoning.sort-by-attribute` | 400 | 0 | 76/205/119 | `401521ba` |
 | abpic: Reading a picture record of toys | `MATH.statistics.picture-data` | 400 | 0 | 215/126/59 | `891b13b4` |
 | abpicmore: How many more in a picture record | `MATH.statistics.picture-data` | 400 | 0 | 154/71/175 | `c57ab305` |
-| abseq: What comes next when skip counting | `MATH.algebra.number-patterns` | 400 | 0 | 151/201/48 | `65f75907` |
-| abmiss: The missing number in a counting pattern | `MATH.algebra.number-patterns` | 400 | 0 | 171/73/156 | `ac5c5756` |
+| abseq: What comes next when skip counting | `MATH.algebra.number-patterns` | 400 | 0 | 151/201/48 | `527c7861` |
+| abmiss: The missing number in a counting pattern | `MATH.algebra.number-patterns` | 400 | 0 | 171/73/156 | `af13eb6e` |
 | abline: Letters made of straight or curved lines | `MATH.geometry.line-types` | 93 | 0 | 32/28/33 | `9838eb84` |
 | abgrid: The shortest path along a grid | `MATH.geometry.maps-directions` | 300 | 0 | 78/167/55 | `7de81bed` |
 | abmove: Where you end after moves on a grid | `MATH.geometry.maps-directions` | 300 | 0 | 78/153/69 | `cb290fd0` |
@@ -543,7 +543,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | acstory: Choosing whether to add, take away, multiply or share | `MATH.reasoning.operation-choice` | 400 | 0 | 89/111/200 | `71b759e4` |
 | acpict: Reading a pictograph with a key | `MATH.statistics.pictographs` | 300 | 0 | 75/150/75 | `5a4a3a53` |
 | acpictmore: Comparing two rows of a pictograph | `MATH.statistics.pictographs` | 300 | 0 | 75/150/75 | `63438f78` |
-| acbalance: Making both sides of a number sentence equal | `MATH.algebra.equality-inequality` | 400 | 0 | 70/197/133 | `c9856fea` |
+| acbalance: Making both sides of a number sentence equal | `MATH.algebra.equality-inequality` | 400 | 0 | 70/197/133 | `470b5cf6` |
 | acmissing: Finding the missing number in a number sentence | `MATH.algebra.missing-number` | 400 | 0 | 41/172/187 | `c82a16f8` |
 | acgrow: Continuing a growing pattern | `MATH.algebra.growing-patterns` | 300 | 0 | 30/150/120 | `6a23acd9` |
 | acsticks: Matchstick shapes in a row | `MATH.algebra.growing-patterns` | 84 | 0 | 16/14/54 | `3c4bcbf4` |
@@ -618,13 +618,13 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aeturn: Angles as turns on a clock face | `MATH.geometry.angles-intro` | 132 | 0 | 36/48/48 | `19ebba6b` |
 | aecirc: Radius and diameter of a circle | `MATH.geometry.circles` | 120 | 0 | 15/65/40 | `b590a157` |
 | aesym: Letters with a vertical or horizontal line of symmetry | `MATH.geometry.symmetry-lines` | 551 | 0 | 143/135/273 | `0b188708` |
-| aerefl: Reflecting a point in a mirror line on a grid | `MATH.geometry.transformations` | 400 | 0 | 249/77/74 | `f3ffb755` |
-| aetrans: Translating a point on a grid | `MATH.geometry.transformations` | 400 | 0 | 77/207/116 | `2e0274a5` |
+| aerefl: Reflecting a point in a mirror line on a grid | `MATH.geometry.transformations` | 400 | 0 | 249/77/74 | `9c23cb76` |
+| aetrans: Translating a point on a grid | `MATH.geometry.transformations` | 400 | 0 | 77/207/116 | `f2a288ad` |
 | aet24: Writing a 12-hour time in 24-hour form | `MATH.measurement.24-hour-clock` | 288 | 0 | 132/132/24 | `6653252b` |
 | aet12: Reading a 24-hour time on a 12-hour clock | `MATH.measurement.24-hour-clock` | 156 | 0 | 84/48/24 | `6eb44d78` |
 | aeel24: Time between two 24-hour times | `MATH.measurement.24-hour-clock` | 400 | 0 | 103/119/178 | `b226db6c` |
 | aearea: Area of a rectangle by counting unit squares | `MATH.measurement.area-squares` | 99 | 0 | 27/6/66 | `82661b3a` |
-| aeperar: Choosing area or perimeter in a problem | `MATH.measurement.area-squares` | 400 | 0 | 91/234/75 | `0089ad44` |
+| aeperar: Choosing area or perimeter in a problem | `MATH.measurement.area-squares` | 400 | 0 | 91/234/75 | `02885c44` |
 | aemix: Adding and subtracting measures in two units | `MATH.measurement.compute-with-measures` | 450 | 0 | 50/245/155 | `5def7303` |
 | aemulm: Multiplying a measure in two units | `MATH.measurement.compute-with-measures` | 400 | 0 | 47/152/201 | `b83d7d71` |
 | aeconv: Changing a measure into the smaller unit | `MATH.measurement.unit-conversions` | 450 | 0 | 65/356/29 | `fd534d99` |
@@ -748,7 +748,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | agfta: HCF and LCM from prime factorisations | `MATH.number.euclid-algorithm` | 400 | 0 | 53/0/347 | `bd9209ab` |
 | agclass: Proper fractions, improper fractions and mixed numbers | `MATH.number.mixed-fractions` | 191 | 0 | 45/135/11 | `ccc80e13` |
 | agtree: The value of an expression given as a tree diagram | `MATH.algebra.expression-trees` | 85 | 0 | 0/47/38 | `74c72d3c` |
-| ahone: Solving a one-step equation | `MATH.algebra.linear-intro` | 400 | 0 | 89/222/89 | `d33d4e06` |
+| ahone: Solving a one-step equation | `MATH.algebra.linear-intro` | 400 | 0 | 89/222/89 | `86682612` |
 | ahlike: Collecting like terms | `MATH.algebra.algebra-simplify` | 400 | 0 | 76/163/161 | `51d4e52b` |
 | ahsub: Subtracting one expression from another | `MATH.algebra.algebra-simplify` | 400 | 0 | 54/147/199 | `abe40a21` |
 | ahcoef: Coefficients and the constant term | `MATH.algebra.algebra-simplify` | 300 | 0 | 171/102/27 | `0e629c2a` |
@@ -757,7 +757,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | ahthink: Why a 'think of a number' trick works | `MATH.algebra.generalise-with-expressions` | 288 | 0 | 99/108/81 | `a2314e06` |
 | ahrec: Terms from a recursive rule | `MATH.sequences.explicit-recursive-rules` | 262 | 0 | 81/120/61 | `e1b79872` |
 | ahnth: From a recursive rule to a formula for tₙ | `MATH.sequences.explicit-recursive-rules` | 300 | 0 | 101/66/133 | `aebc0268` |
-| ahfib: A Virahanka-Fibonacci style sequence | `MATH.sequences.virahanka-numbers` | 300 | 0 | 105/100/95 | `5316c24e` |
+| ahfib: A Virahanka-Fibonacci style sequence | `MATH.sequences.virahanka-numbers` | 300 | 0 | 105/100/95 | `007bf0a2` |
 | ahinv: An inverse proportion | `MATH.algebra.inverse-proportion` | 400 | 0 | 87/108/205 | `d623d1d0` |
 | ahwork: Time taken working together | `MATH.algebra.inverse-proportion` | 171 | 0 | 27/1/143 | `ad49ea00` |
 | ahfrac: An equation with fractions of x | `MATH.algebra.linear-rational` | 208 | 0 | 18/86/104 | `34daeffe` |
@@ -795,7 +795,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | ahsqd: The square root of a non-square, to one decimal place | `MATH.number.square-roots` | 186 | 0 | 42/67/77 | `492170f5` |
 | aipolymiss: The missing angle of a polygon | `MATH.geometry.polygon-angles` | 203 | 0 | 56/51/96 | `259ddc42` |
 | aipolyreg: Angle sums and regular polygons | `MATH.geometry.polygon-angles` | 96 | 0 | 6/62/28 | `28b175b3` |
-| aieuler: Euler's formula F + V − E = 2 | `MATH.geometry.polyhedra-euler` | 90 | 0 | 27/24/39 | `126d36ec` |
+| aieuler: Euler's formula F + V − E = 2 | `MATH.geometry.polyhedra-euler` | 90 | 0 | 27/24/39 | `48439bce` |
 | aisolid: Faces, edges and vertices of prisms and pyramids, from a name or a net | `MATH.geometry.solid-views` | 96 | 0 | 12/52/32 | `4f32fc58` |
 | aiquad: The fourth angle of a quadrilateral | `MATH.geometry.quadrilaterals` | 400 | 0 | 18/263/119 | `d748f70f` |
 | aipgram: Angles of a parallelogram or rhombus | `MATH.geometry.quadrilaterals` | 162 | 0 | 54/52/56 | `88e87c4c` |
@@ -1456,7 +1456,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | avfexp: Fractional exponents and radicals | `MATH.number.radicals` | 234 | 0 | 26/119/89 | `6a633830` |
 | avrem: Reasoning about remainders | `MATH.reasoning.divisibility` | 400 | 0 | 32/269/99 | `d6a3c195` |
 | avpest: Estimating a large product by rounding | `MATH.number.rounding` | 400 | 0 | 69/275/56 | `683ee108` |
-| avpctof: Percentage of one quantity in another, and percentage change | `MATH.number.percentage` | 450 | 0 | 17/175/258 | `7ce7fd36` |
+| avpctof: Percentage of one quantity in another, and percentage change | `MATH.number.percentage` | 450 | 0 | 17/175/258 | `50625134` |
 | avmarked: Overhead expenses and the marked price | `MATH.number.profit-loss` | 420 | 0 | 116/285/19 | `8a5d4647` |
 | avmix: The price or concentration of a mixture | `MATH.statistics.weighted-mean` | 400 | 0 | 99/176/125 | `f7b933ae` |
 | avprop: Are four numbers in proportion? | `MATH.number.proportion` | 360 | 0 | 90/149/121 | `f33ad195` |
@@ -1467,7 +1467,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | avcond: Conditional probability from P(A ∩ B) and P(B) | `MATH.probability.conditional` | 513 | 0 | 119/52/342 | `ecddd17a` |
 | avdraw: The multiplication theorem: drawing two without replacement | `MATH.probability.conditional` | 324 | 0 | 81/162/81 | `c8de3573` |
 | avvcmp: Comparing the volumes of two boxes | `MATH.measurement.volume-cubes` | 360 | 0 | 96/189/75 | `89ea083c` |
-| avfence: The cost of fencing a rectangle | `MATH.measurement.rectangle-perimeter` | 400 | 0 | 46/272/82 | `b3e0f1e2` |
+| avfence: The cost of fencing a rectangle | `MATH.measurement.rectangle-perimeter` | 400 | 0 | 46/272/82 | `4d62ba06` |
 | awctr: The centres of a triangle and the lines that meet there | `MATH.geometry.triangle-concurrency` | 160 | 0 | 48/88/24 | `e84efeae` |
 | awcen: The centroid divides each median in the ratio 2 : 1 | `MATH.geometry.triangle-concurrency` | 172 | 0 | 47/87/38 | `ed1f205c` |
 | awinc: The angle between two angle bisectors at the incentre | `MATH.geometry.triangle-concurrency` | 233 | 0 | 8/154/71 | `62ea3ddd` |
