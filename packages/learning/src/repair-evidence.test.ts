@@ -1,0 +1,58 @@
+import { expect, test } from "bun:test";
+import { independentAttempt } from "./evidence";
+import { moduleFor, question } from "./content";
+import { verifiedArithmeticSupport, type StepFirstDeps } from "./step-first";
+import { recovery } from "./intervention";
+import { rehearse, slipById } from "./lab/rehearsal";
+import type { Attempt, LearnerRecords } from "./records";
+
+function verify(diagnostic: string, response: string, prompts: string[], altered?: Partial<Attempt>) {
+  const items = [diagnostic, ...prompts];
+  const skill = "MATH.number.decimal-product";
+  const deps: StepFirstDeps = { taught: () => true, stepsOf: () => [], candidates: () => [], askable: () => true,
+    target: s => s, targetOf: () => skill, prompt: id => items[Number(id)], independent: independentAttempt,
+    right: a => a.credit === true, choice: id => id === "2" && altered?.response === "A" };
+  const attempts: Attempt[] = items.map((_, i) => ({ id: String(i), at: String(i ? i+2 : 1), session: "s",
+    questionId: String(i), competency: skill, activity: "check", n: 1, credit: i > 0, hints: 0, solution: false,
+    response: i ? "1" : response, ...(i === 2 ? altered : {}) }));
+  return verifiedArithmeticSupport("original", skill, { attempts, teaching: [], pending: [], unresolved: [] } as unknown as LearnerRecords, "0", "2", deps);
+}
+
+test("a whole-number result cannot verify writing the decimal point in a product", () => {
+  expect(verify("2 × 10.5 = ?", "210", ["3 × 1.5 = ?", "0.945 × 1000 = ?"])).toBe(false);
+  expect(verify("2 × 10.5 = ?", "210", ["3 × 1.5 = ?", "2 × 2.3 = ?"])).toBe(true);
+});
+
+test("a negative divided by a negative cannot check losing the sign of a mixed-sign product", () => {
+  expect(verify("−3 × 4 = ?", "12", ["−4 × 5 = ?", "−8 ÷ (−2) = ?"])).toBe(false);
+  const checks = ["−4 × 5 = ?", "7 × (−3) = ?"];
+  expect(verify("−3 × 4 = ?", "12", checks)).toBe(true);
+  for (const altered of [{ response: "A" }, { hints: 1 }, { solution: true }, { n: 2 }, { credit: false }])
+    expect(verify("−3 × 4 = ?", "12", checks, altered)).toBe(false);
+  expect(verify("−3 × 4 = ?", "12", [checks[0], "5 × (−4) = ?"])).toBe(false);
+});
+
+test("the module's check, practice, transfer and retention questions do not reuse diagnostic facts", () => {
+  const m = moduleFor("MATH.number.multiplication-tables")!;
+  for (const id of [...m.strategies.map(s => s.check), ...m.practice, ...m.transfer, ...m.retention]) {
+    const p = question(id).prompt;
+    expect(p).not.toMatch(/(?:6 × 7|7 × 6|7 × 8|8 × 7|8 rows of 7|7 rows of 8)/);
+  }
+  expect(question("mt-p2").answer).toBe("42");
+});
+
+test("the same two unaided sign checks precede both a correct return and a wrong return", () => {
+  const original = "gen:apinvv:-2,-4,2,-3,-2";
+  for (const correct of [true, false]) {
+    const {run} = rehearse(original, slipById("signMul"), 4);
+    const view = () => { const s = run.state(); return recovery(original,s.records,s.evidence,run.now,run.session); };
+    expect(run.rows.slice(-2).map(r => [r.qid,r.right,r.hints])).toEqual([["gen:ajimul:4,-4",true,0],["gen:ajimul:-6,4",true,0]]);
+    expect(view()).toMatchObject({ phase: "return", returningFrom: "MATH.number.integer-multiply" });
+    expect(view().repaired).toBeUndefined();
+    run.answer(original,"original","recovery","return",null,{context:`recovery:${original}`,...(correct ? {} : {response:run.rows[0].response})});
+    const markers = [view().repaired];
+    run.mutant = {id:"observe",says:"record the engine's decision",recovery: state => { markers.push(state.repaired); return state; }};
+    run.recover(original, correct ? 8 : 1);
+    expect(markers.includes("MATH.number.integer-multiply")).toBe(correct);
+  }
+}, 60_000);

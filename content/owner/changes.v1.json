@@ -3,6 +3,22 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-07",
+   "status": "waiting for approval",
+   "title": "Checking whether an arithmetic mistake is resolved",
+   "what": "Recovery looks for two different questions where the same mistake would change the answer. The child must answer both without help and get the original problem right before the skill is marked repaired. Multiplication practice uses different facts from the diagnostic questions.",
+   "links": [
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    },
+    {
+     "label": "Try multiplication facts",
+     "href": "/year/#try-skill=MATH.number.multiplication-tables"
+    }
+   ]
+  },
+  {
    "date": "2026-12-06",
    "status": "live",
    "commit": "f2fa27860b2a61df2c62920d600ca0ba0d788183",

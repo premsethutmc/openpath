@@ -676,7 +676,7 @@
       }
      ],
      "guided": "mt-near-g",
-     "check": "mt-near-c"
+     "check": "mt-near-c-fresh"
     },
     {
      "id": "decomposition",
@@ -773,13 +773,13 @@
    ],
    "practice": [
     "mt-p1",
-    "mt-p2"
+    "mt-p2-fresh"
    ],
    "transfer": [
-    "mt-t1"
+    "mt-t1-fresh"
    ],
    "retention": [
-    "mt-r1",
+    "mt-r1-fresh",
     "mt-r2"
    ],
    "probes": [
@@ -2770,6 +2770,20 @@
    "review": "provisional"
   },
   {
+   "id": "mt-near-c-fresh",
+   "competency": "MATH.number.multiplication-tables",
+   "skill": "MLY.mult.derive",
+   "role": "check",
+   "type": "integer",
+   "prompt": "9 × 7 = ?",
+   "answer": "63",
+   "solution": "One less 7 than 10 × 7 is 70 − 7 = 63.",
+   "difficulty": 1,
+   "source": "Original, written for OpenPath",
+   "licence": "CC0",
+   "review": "provisional"
+  },
+  {
    "id": "mt-dec-g",
    "competency": "MATH.number.multiplication-tables",
    "skill": "MLY.mult.derive",
@@ -2906,6 +2920,20 @@
    "prompt": "8 × 7 = ?",
    "answer": "56",
    "solution": "8 × 7 = 56.",
+   "difficulty": 1,
+   "source": "Original, written for OpenPath",
+   "licence": "CC0",
+   "review": "provisional"
+  },
+  {
+   "id": "mt-r1-fresh",
+   "competency": "MATH.number.multiplication-tables",
+   "skill": "MLY.mult.facts-6-9",
+   "role": "retention",
+   "type": "integer",
+   "prompt": "9 × 8 = ?",
+   "answer": "72",
+   "solution": "Ten eights minus one eight is 80 − 8 = 72.",
    "difficulty": 1,
    "source": "Original, written for OpenPath",
    "licence": "CC0",
@@ -3960,6 +3988,20 @@
    ]
   },
   {
+   "id": "mt-p2-fresh",
+   "competency": "MATH.number.multiplication-tables",
+   "skill": "MLY.mult.facts-6-9",
+   "role": "practice",
+   "type": "integer",
+   "prompt": "8 × 8 = ?",
+   "answer": "64",
+   "solution": "Double 4 × 8 to get 64.",
+   "difficulty": 1,
+   "source": "Original, written for OpenPath",
+   "licence": "CC0",
+   "review": "provisional"
+  },
+  {
    "id": "mt-t1",
    "competency": "MATH.number.multiplication-tables",
    "skill": "MLY.mult.facts-6-9",
@@ -3968,6 +4010,21 @@
    "prompt": "Chairs are set out in 8 rows of 7. How many chairs are there?",
    "answer": "56",
    "solution": "8 rows of 7: 8 × 7 = 56.",
+   "difficulty": 1,
+   "source": "Original, written for OpenPath",
+   "licence": "CC0",
+   "review": "provisional",
+   "probe": "transfer"
+  },
+  {
+   "id": "mt-t1-fresh",
+   "competency": "MATH.number.multiplication-tables",
+   "skill": "MLY.mult.facts-6-9",
+   "role": "transfer",
+   "type": "integer",
+   "prompt": "Chairs are set out in 9 rows of 9. How many chairs are there?",
+   "answer": "81",
+   "solution": "9 rows of 9 gives 9 × 9 = 81.",
    "difficulty": 1,
    "source": "Original, written for OpenPath",
    "licence": "CC0",
