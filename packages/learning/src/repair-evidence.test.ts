@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { phaseOf } from "./families";
 import { machineReleaseOf } from "./machine-validation";
 import { independentAttempt } from "./evidence";
 import { moduleFor, question } from "./content";
@@ -44,7 +45,14 @@ test("the module's check, practice, transfer and retention questions do not reus
   // Applying the fact within a larger problem can reveal it again without asking for the diagnostic answer.
   expect(question(m.transfer[0]).prompt).toContain("What is 17 × 8?");
   expect(question(m.transfer[0]).answer).toBe("136");
-  for (const id of ["gen:mul:9,7", "gen:mul:8,12", "gen:mul:8,11", "gen:mul:9,6", ...m.transfer]) expect(machineReleaseOf(id)).toBeDefined();
+  const assignments = [
+    [m.strategies[0].check, "check"], [m.practice[1], "practice"],
+    ...m.transfer.map(id => [id, "practice"]), ...m.retention.map(id => [id, "retention"]),
+  ];
+  for (const [id, phase] of assignments) {
+    expect(phaseOf(id)).toBe(phase);
+    expect(machineReleaseOf(id)).toBeDefined();
+  }
   expect(question("mt-p2").answer).toBe("42");
 });
 
@@ -113,7 +121,7 @@ test("a multiplication fact shown inside the guide loses to a new check in the s
   expect(question(choice!).prompt).toMatch(/^8 × \d+ = \?$/);
   expect(question(choice!).answer).not.toBe("64");
   expect(question(choice!).answer).not.toBe("72");
-  expect(m.practice).toContain("gen:mul:8,12");
+  expect(m.practice).toContain("gen:mul:12,8");
   run.answer("gen:mul:8,8","check","module","check",m.competency,{response:"64"});
   const multiply = (id: string) => {
     const [, left, right] = /^(\d+) × (\d+) = \?$/.exec(question(id).prompt)!;

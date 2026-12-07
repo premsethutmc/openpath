@@ -38,7 +38,7 @@ const KEY: Record<string, string> = {
   "fc-d1": "B", "fc-d2": "C", "fc-g1": "A", "fc-c1": "A", "fc-r1": "B", "fc-p1": "5", "fc-r2": "A",
   "fa-d1": "5/8", "fa-d2": "3/10", "fa-g1": "5/6", "fa-c1": "7/9", "fa-r1": "3/7", "fa-p1": "A", "fa-r2": "5/6",
   "mt-d1": String(7 * 8), "mt-d2": String(6 * 7), "mt-k-77": String(7 * 7), "mt-k-75": String(7 * 5), "mt-k-73": String(7 * 3), "mt-k-72": String(7 * 2), "mt-k-add": String(7 + 7 + 7),
-  "gen:mul:9,7": String(9 * 7), "gen:mul:8,11": String(8 * 11), "gen:mul:9,6": String(9 * 6), "gen:mul:8,12": String(8 * 12), "gen:avtab:17,8,0": String(17 * 8),
+  "gen:mul:7,11": String(7 * 11), "gen:mul:7,12": String(7 * 12), "gen:mul:6,6": String(6 * 6), "gen:mul:12,8": String(12 * 8), "gen:avtab:17,8,0": String(17 * 8),
   "mt-near-g": String(8 * 9), "mt-near-c": String(6 * 7), "mt-dec-g": String(7 * 6), "mt-dec-c": String(6 * 8), "mt-dbl-g": String(6 * 4), "mt-dbl-c": String(9 * 8), "mt-add-g": String(6 * 4), "mt-add-c": String(4 * 7),
   "mt-arr-g": String(3 * 6), "mt-arr-c": String(4 * 6), "mt-r1": String(8 * 7), "mt-r2": String(9 * 6), "mt-p1": "C",
   "ra-d1": String(6 * 4), "ra-d2": String(5 * 5), "ra-g1": String(9 * 3), "ra-c1": String(8 * 5), "ra-r1": String(7 * 4), "ra-p1": "B", "ra-r2": String(9 * 3),
