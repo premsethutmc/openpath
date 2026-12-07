@@ -155,6 +155,18 @@ const P3 = (p: number[]) => `(${p.map(mi).join(", ")})`;
 type ArOp = "add" | "subtract" | "multiply" | "divide";
 const AR: Record<ArOp, (a: number, b: number) => number> = { add: (a, b) => a + b, subtract: (a, b) => a - b, multiply: (a, b) => a * b, divide: (a, b) => a / b };
 const ar = (id: string, op: ArOp, a: number, b: number): Step => S(`op-${id}`, op, LINE, [a, b], AR[op](a, b));
+/** Keep numeric operation evidence, and carry the original exact quantities into the worked line. */
+type ExactLineStep = Step & { exactLine?: readonly [string, string, string] };
+function exactProduct(id: string, a: E, b: E): ExactLineStep {
+  return { ...ar(id, "multiply", ev(a), ev(b)), exactLine: [es(a), es(b), es(emul(a, b))] };
+}
+function slopeInterceptSteps(m: R, x: number, y: number): [ExactLineStep, ExactLineStep] {
+  const mx = rmul(m, R_(x));
+  return [exactProduct("m-x1", E_(m), E_(R_(x))), {
+    ...ar("c", "subtract", y, rv(m) * x),
+    exactLine: [mi(y), rs(mx), rs(rsub(R_(y), mx))],
+  }];
+}
 /** A product with a factor 0 says nothing about the sign rule: it is left out (the sum after it stays). */
 const nz = (steps: Step[]) => steps.filter((s) => !(s.op === "multiply" && s.inputs.includes(0)));
 /** A second number as printed after an operation sign: (−6) in brackets. */
@@ -210,7 +222,11 @@ const OP_LABEL: Record<string, [string, string[]]> = {
   "y-int": ["y-intercept = −C ÷ B", ["The line crosses the y-axis where x = 0, so By = −C.", DIV_WHY]],
   "x-int": ["x-intercept = −C ÷ A", ["The line crosses the x-axis where y = 0, so Ax = −C.", DIV_WHY]],
 };
-const opText = (s: Step) => {
+const opText = (s: ExactLineStep) => {
+  if (s.exactLine) {
+    const [a, b, value] = s.exactLine;
+    return `${OP_LABEL[s.id.slice(3)][0]} = ${a} ${OP_SYM[s.op]} ${b.startsWith("−") ? `(${b})` : b} = ${value}`;
+  }
   const [a, b] = s.inputs as number[];
   const v = s.op === "divide" ? rs(R_(a, b)) : mi(Number(s.value));
   return `${OP_LABEL[s.id.slice(3)]?.[0] ?? "Work out"} = ${mi(a)} ${OP_SYM[s.op]} ${pn(b)} = ${v}`;
@@ -612,10 +628,9 @@ const asline: Def = {
     const m = R_(y2 - y1, x2 - x1);
     const c = rsub(R_(y1), rmul(m, R_(x1)));
     const ans = poly([[m, "x"], [c, ""]]);
-    // line-ops@1: rise and run, and (for a whole-number slope) m·x₁ and y₁ − m·x₁, as their own steps
-    const slope = m[0] / m[1];
-    const mx = x1 !== 0 && slope !== 0 ? [{ ...ar("m-x1", "multiply", slope, x1),
-      ifSignLost: poly([[m, "x"], [rsub(R_(y1), R_(Math.abs(m[0] * x1), m[1])), ""]]) }, ar("c", "subtract", y1, slope * x1)] : [];
+    const [product, intercept] = slopeInterceptSteps(m, x1, y1);
+    const mx = x1 !== 0 && m[0] !== 0 ? [{ ...product,
+      ifSignLost: poly([[m, "x"], [rsub(R_(y1), R_(Math.abs(m[0] * x1), m[1])), ""]]) }, intercept] : [];
     return { steps: [ar("rise", "subtract", y2, y1), ar("run", "subtract", x2, x1), S("slope", "divide", LINE, [y2 - y1, x2 - x1], rs(m)), ...mx, S("intercept", "substitute", LINE, [x1, y1, rs(m)], rs(c)), S("equation", "write", LINE, [rs(m), rs(c)], ans)], answer: ans };
   },
   // independent: the answer must pass through both points and be a straight line (collinear sample points)
@@ -3814,7 +3829,7 @@ const aslinpar: Def = {
       return `(${component(x1, c)}, ${component(y1, s)})`;
     };
     const ans = point(false);
-    return { steps: [S("param", "write", LINE, [x1, y1], `x = ${mi(x1)} + r(${es(c)}), y = ${mi(y1)} + r(${es(s)})`), { ...ar("x-change", "multiply", r, ev(c)), ifSignLost: point(true) }, { ...ar("y-change", "multiply", r, ev(s)), ifSignLost: point(true) }, S("point", "substitute", LINE, [r], ans)], answer: ans };
+    return { steps: [S("param", "write", LINE, [x1, y1], `x = ${mi(x1)} + r(${es(c)}), y = ${mi(y1)} + r(${es(s)})`), { ...exactProduct("x-change", E_(R_(r)), c), ifSignLost: point(true) }, { ...exactProduct("y-change", E_(R_(r)), s), ifSignLost: point(true) }, S("point", "substitute", LINE, [r], ans)], answer: ans };
   },
   // independent: the point is at distance |r| from A, on the line through A with slope tan θ, on the side given by the sign of r
   validate: ([x1, y1, j, ri], v) => {
@@ -4955,8 +4970,7 @@ const asfam: Def = {
     const [ix, iy] = p;
     const ans = famAns(p);
     const [rise, run] = familyDirection(p);
-    const slope = rise / run;
-    return { steps: [S("family", "write", LINE, [], "L₁ + λL₂ = 0 passes through the intersection for every λ"), S("lambda", "solve", LINE, [p[4]], `the condition fixes λ; the line passes through (${mi(ix)}, ${mi(iy)})`), ar("family-slope", "divide", rise, run), ar("m-x1", "multiply", slope, ix), ar("c", "subtract", iy, slope * ix), S("line", "write", LINE, [], ans)], answer: ans };
+    return { steps: [S("family", "write", LINE, [], "L₁ + λL₂ = 0 passes through the intersection for every λ"), S("lambda", "solve", LINE, [p[4]], `the condition fixes λ; the line passes through (${mi(ix)}, ${mi(iy)})`), ar("family-slope", "divide", rise, run), ...slopeInterceptSteps(R_(rise, run), ix, iy), S("line", "write", LINE, [], ans)], answer: ans };
   },
   // independent: the intersection found by Cramer's rule from the two printed equations, and the condition checked on the answer line
   validate: (p, v) => {

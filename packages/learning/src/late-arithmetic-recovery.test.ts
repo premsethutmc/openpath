@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import { signProbeKey, carryProbe, stepFirst, type StepFirstDeps } from "./step-first";
 import { IM, MDAS, promptStep, type Step } from "./step-check";
 import { independentAttempt } from "./evidence";
-import { problemOf } from "./families";
+import { explainStep, problemOf } from "./families";
 import { type Attempt, type LearnerRecords } from "./records";
 
 const arithmetic = (text: string): Step => promptStep(text, IM)!;
@@ -181,3 +181,22 @@ test("the real approved swapped-leg revision delivers both fresh checks before r
   expect(run.state().records.attempts.slice(1,4).every(a => a.context === "topic-check:" + original)).toBe(true);
   expect(run.rows.slice(3,6).every(r => r.right && !r.hints && !r.solution)).toBe(true);
 }, 60_000);
+
+
+test("signed arithmetic in the worked examples retains the exact fractions and radicals", () => {
+  const examples = [
+    { id: "gen:asline:-1,-2,2,6", key: "(8/3)x + 2/3", lines: [
+      "m × x₁ = 8/3 × (−1) = −8/3", "c = y₁ − m·x₁ = −2 − (−8/3) = 2/3",
+    ] },
+    { id: "gen:apcarteq:0,2,-6,3", key: "(2, −6)", lines: ["x = 3 × (2/3) = 2"] },
+    { id: "gen:aslinpar:1,2,5,2", key: "(1 − √3, 1)", lines: [
+      "Horizontal change = −2 × √3/2 = −√3", "Vertical change = −2 × 1/2 = −1",
+    ] },
+  ];
+  for (const { id, key, lines } of examples) {
+    const problem = problemOf(id)!;
+    expect(problem.answer).toBe(key);
+    const working = problem.steps.map(step => explainStep(problem, step));
+    for (const line of lines) expect(working).toContain(line);
+  }
+});

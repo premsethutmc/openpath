@@ -3497,7 +3497,7 @@ const NEW16: Def[] = [
         "equate": ["Two ordered pairs are equal only when their first entries are equal and their second entries are equal."],
         "solve": ["Each equation has one unknown, so solve each on its own."],
       }),
-    explain: (s) => (s.id === "equate" ? `Equal ordered pairs: equate the ${s.inputs[0]} and the ${s.inputs[1]}: ${s.value}` : s.id === "scale-x" ? `x = ${s.inputs[0]} × (${s.inputs[1]}) = ${s.value}` : `Solving gives (x, y) = ${s.value}`),
+    explain: (s) => (s.id === "equate" ? `Equal ordered pairs: equate the ${s.inputs[0]} and the ${s.inputs[1]}: ${s.value}` : s.id === "scale-x" ? `x = ${s.inputs[0]} × (${rs(rr(Number(s.value), Number(s.inputs[0])))}) = ${n_(Number(s.value))}` : `Solving gives (x, y) = ${s.value}`),
     domain: D_CEQ,
     keep: ceqOk,
     difficulty: ([f]) => (f === 0 ? 2 : f === 1 ? 1 : 3),
