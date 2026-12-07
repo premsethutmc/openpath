@@ -43,7 +43,7 @@ permissions:
   contents: read
 # cancel-superseded@1: a new push to the same branch stops this workflow's older run, so it does not hold runners
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 jobs:
   # regen@1: every generated learning file is regenerated with Node, in order (tools/regen.mjs), and must equal the commit.
