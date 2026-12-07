@@ -43,7 +43,7 @@
     "idea": "a × b counts a groups of b: the same as b groups of a.",
     "method": "Rebuild a fact from one you know: double, add or take away one group, or split a factor."
    },
-   "fingerprint": "dc107826",
+   "fingerprint": "f247368e",
    "validation": {
     "family": "mul",
     "deterministic": {

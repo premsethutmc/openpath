@@ -389,7 +389,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 
 | Family | Competency | Pool | Excluded | Difficulty 1/2/3 | Fingerprint |
 |---|---|---|---|---|---|
-| mul: A multiplication fact | `MATH.number.multiplication-tables` | 121 | 0 | 16/48/57 | `dc107826` |
+| mul: A multiplication fact | `MATH.number.multiplication-tables` | 121 | 0 | 16/48/57 | `f247368e` |
 | rect: Area of a rectangle | `MATH.measurement.rectangle-area` | 121 | 0 | 46/45/30 | `685c1810` |
 | eqfrac: A missing part of an equivalent fraction | `MATH.number.equivalent-fractions` | 405 | 0 | 90/135/180 | `29ddcacc` |
 | fadd: Adding or subtracting like fractions | `MATH.number.fraction-add-like` | 825 | 0 | 295/229/301 | `d62303a1` |
