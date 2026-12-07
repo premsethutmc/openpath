@@ -10,7 +10,7 @@ import { evaluate, parse } from "../answer-types";
 import { fmt, gcd, near, signed } from "../family-kit";
 import { bothSidesTeaching, bracket, bracketTeaching, lin as linTerm } from "./linear-teaching";
 import { stepModel, type Operand, type StepModel } from "../step-model";
-import { MDAS, operationSkill } from "../step-check";
+import { plainStepSkill } from "../step-check";
 const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
 const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
   if(!rs.length)return 0;
@@ -137,17 +137,6 @@ type Arith = "multiply" | "divide" | "add" | "subtract";
 const IMUL = "MATH.number.integer-multiply";
 const ARITH: Record<Arith, [sym: string, f: (a: number, b: number) => number]> = { multiply: ["×", (a, b) => a * b], divide: ["÷", (a, b) => a / b], add: ["+", (a, b) => a + b], subtract: ["−", (a, b) => a - b] };
 /** One operation as its own step (−0 is written 0). */
-/**
- * step-skill@1: the skill of a plain whole-number sum or difference, by its numbers. A sum is plain addition (7 + 6, 40 + 30),
- * and multi-digit addition when it carries (operationSkill: 39 + 8); a difference that does not borrow is plain subtraction.
- * Anything else (a decimal, a negative number or result, a difference that borrows) stays a step of `own`. Only the label: the
- * step itself is unchanged.
- */
-const plain = (op: "add" | "subtract", own: string, a: number, b: number): string => {
-  if (![a, b].every((x) => Number.isInteger(x) && x >= 0) || (op === "subtract" && a < b)) return own;
-  const multi = operationSkill({ op, inputs: [a, b], value: op === "add" ? a + b : a - b }) === MDAS;
-  return op === "add" ? (multi ? MDAS : "MATH.number.addition") : multi ? own : "MATH.number.subtraction";
-};
 const opStep = (id: string, op: Arith, competency: string, a: number, b: number): Step => {
   const v = ARITH[op][1](a, b);
   return { id, op, competency, inputs: [a, b], value: v === 0 ? 0 : v };
@@ -252,7 +241,7 @@ export const B08: Def[] = [
       const undoing = ["add", "subtract", "multiply", "divide"][f];
       // step-skill@1: undoing + or − is a plain subtraction or addition (multi-digit addition when it carries), so recovery can
       // check that arithmetic on its own; a subtraction that borrows, and undoing × or ÷, stay steps of this skill
-      return { steps: [{ id: `undo-${op}`, op, competency: f < 2 ? plain(f === 0 ? "subtract" : "add", LINI, e.b, a) : LINI, inputs: [e.b, a], value: e.x,
+      return { steps: [{ id: `undo-${op}`, op, competency: f < 2 ? plainStepSkill(f === 0 ? "subtract" : "add", LINI, e.b, a) : LINI, inputs: [e.b, a], value: e.x,
         justification: { rule: "equality-preservation" as const, operation: op, operand: a, lhsBefore: e.lhs, rhsBefore: String(e.b), lhsAfter: "x", rhsAfter: String(e.x) },
       }], answer: e.x };
     },
@@ -830,7 +819,7 @@ export const B08: Def[] = [
       const t = [a, b];
       while (t.length < k) t.push(t[t.length - 1] + t[t.length - 2]);
       // step-skill@1: each new term is a plain addition (multi-digit when it carries), so recovery can check addition on its own
-      return { steps: t.slice(2).map((v, i) => ({ id: `t${i + 3}`, op: "add", competency: plain("add", SEQ, t[i], t[i + 1]), inputs: [t[i], t[i + 1]], value: v })), answer: t[k - 1] };
+      return { steps: t.slice(2).map((v, i) => ({ id: `t${i + 3}`, op: "add", competency: plainStepSkill("add", SEQ, t[i], t[i + 1]), inputs: [t[i], t[i + 1]], value: v })), answer: t[k - 1] };
     },
     // independent: term k = F(k−2)·a + F(k−1)·b, from the Fibonacci numbers F(0) = 0, F(1) = 1 counted separately
     validate: ([a, b, k], v) => {

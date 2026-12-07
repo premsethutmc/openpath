@@ -380,3 +380,12 @@ test("a counting-back slip inside repeated subtraction is traced to plain subtra
   assert.deepEqual(outcome.lessons, ["MATH.number.subtraction"]);
   assert.equal(outcome.returned, true);
 });
+
+test("a counting slip inside a slide or a perimeter sum is traced to plain subtraction or addition, taught there and brought back", () => {
+  // "The point P is at (10, 8). Slide it 4 units to the left and 3 units down": each move left or down is a take-away
+  const slide = rehearse("gen:aetrans:10,8,-4,-3", slipById("countBackStart"), 60, { grade: 4 }).outcome;
+  assert.equal(slide.gapFound, true, slide.failure ?? ""); assert.deepEqual(slide.lessons, ["MATH.number.subtraction"]); assert.equal(slide.returned, true);
+  // the four sides of a rectangle added one after another
+  const round = rehearse("gen:aeperar:1,8,12,1", slipById("countOnStart"), 60, { grade: 5 }).outcome;
+  assert.equal(round.gapFound, true, round.failure ?? ""); assert.deepEqual(round.lessons, ["MATH.number.addition"]); assert.equal(round.returned, true);
+});

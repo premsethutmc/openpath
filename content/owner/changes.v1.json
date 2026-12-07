@@ -3,6 +3,34 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-08",
+   "status": "waiting for approval",
+   "title": "Recovery can check plain adding and taking away inside nine more kinds of question",
+   "what": "In sliding a point on a grid, reflecting a point, adding the sides of a rectangle, number patterns, balancing both sides, Euler's formula, sum-of-the-two-before sequences, one-step equations and fencing a garden, the plain additions and take-aways now count as ordinary addition and subtraction. When a child slips there, recovery can check that small sum on its own and teach it, where before it could only reteach the bigger topic. In the Classes 4 to 9 rehearsals, 141 of 309 simulated mistakes on these questions now recover, up from 68, and none that recovered before was lost. Two steps that named the wrong operation (a take-away labelled as adding) are corrected.",
+   "links": [
+    {
+     "label": "Try sliding and reflecting a point",
+     "href": "/year/#try-skill=MATH.geometry.transformations"
+    },
+    {
+     "label": "Try area and perimeter on squares",
+     "href": "/year/#try-skill=MATH.measurement.area-squares"
+    },
+    {
+     "label": "Try Euler's formula",
+     "href": "/year/#try-skill=MATH.geometry.polyhedra-euler"
+    },
+    {
+     "label": "Try one-step equations",
+     "href": "/year/#try-skill=MATH.algebra.linear-intro"
+    },
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
    "date": "2026-12-07",
    "status": "waiting for approval",
    "title": "A wrong repeated-subtraction answer can be traced to plain subtraction",

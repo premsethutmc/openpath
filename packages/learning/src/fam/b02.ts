@@ -446,7 +446,7 @@ export const B02: Def[] = [
       return {
         steps: [
           { id: "rule", op: "difference", competency: PAT, inputs: [t[p === 1 ? 2 : 0], t[p === 1 ? 3 : 1]], value: t[1] - t[0] },
-          { id: "fill", op: d ? "subtract" : "add", competency: ADD, inputs: [t[p - 1], MSTEPS[k]], value: t[p] },
+          { id: "fill", op: d ? "subtract" : "add", competency: d ? SUB : ADD, inputs: [t[p - 1], MSTEPS[k]], value: t[p] },
         ],
         answer: t[p],
       };

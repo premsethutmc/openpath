@@ -8,6 +8,7 @@ import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { numericValue } from "../answer-types";
 import { stepModel, type Operand, type StepModel } from "../step-model";
+import { plainStepSkill } from "../step-check";
 const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
 const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
   if(!rs.length)return 0;
@@ -586,8 +587,8 @@ export const B05: Def[] = [
       const img = axis ? tup(x, 2 * m - y) : tup(2 * m - x, y);
       return {
         steps: [
-          // step-skill@1: finding how far the point is from the line is a plain take-away, so recovery can check subtraction on its own
-          { id: "distance", op: "subtract", competency: "MATH.number.subtraction", inputs: [c, m], value: c - m },
+          // step-skill@1: finding how far the point is beyond the line is a plain take-away when it does not go below zero, so recovery can check subtraction on its own
+          { id: "distance", op: "subtract", competency: plainStepSkill("subtract", TRANS, c, m), inputs: [c, m], value: c - m },
           { id: "image", op: "reflect", competency: TRANS, inputs: [axis, m, c - m], value: img },
         ],
         answer: img,
@@ -646,8 +647,8 @@ export const B05: Def[] = [
     solve: ([x, y, a, b]) => ({
       steps: [
         // step-skill@1: a move right or up is a plain addition and a move left or down a plain take-away, so recovery can check each on its own
-        { id: "across", op: "add", competency: a > 0 ? "MATH.number.addition" : "MATH.number.subtraction", inputs: [x, a], value: x + a },
-        { id: "updown", op: "add", competency: b > 0 ? "MATH.number.addition" : "MATH.number.subtraction", inputs: [y, b], value: y + b },
+        { id: "across", op: "add", competency: a > 0 ? "MATH.number.addition" : a < 0 ? "MATH.number.subtraction" : CART, inputs: [x, a], value: x + a },
+        { id: "updown", op: "add", competency: b > 0 ? "MATH.number.addition" : b < 0 ? "MATH.number.subtraction" : CART, inputs: [y, b], value: y + b },
       ],
       answer: tup(x + a, y + b),
     }),
