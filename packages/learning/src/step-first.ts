@@ -277,7 +277,7 @@ function freshChecks(attempts: Attempt[], exposures: Exposures, d: StepFirstDeps
 /** The prerequisite walk can return after support without establishing repair.
  * For a sign or a regrouping error, check the same operation on two new examples. */
 function sensitive(wrong: Attempt, id: string, d: StepFirstDeps): boolean {
-  if (id.endsWith(":mc") || d.choice?.(id)) return false;
+  if (id.endsWith(":mc") || d.choice?.(id) || wrong.questionId.endsWith(":mc") || d.choice?.(wrong.questionId)) return false;
   const before = isolatedCalculation(wrong.questionId, d)?.step;
   const check = isolatedCalculation(id, d)?.step;
   if (before && check && typeof before.value === "number" && typeof check.value === "number") {
@@ -309,12 +309,19 @@ export function verifiedArithmeticSupport(original: string, skill: string, recor
   if (after.some(a => !a.hints && !a.solution && a.activity !== "guided" && !d.right(a))) return false;
   const exposures = arithmeticExposures(records, d);
   const identity = (id: string) => isolatedCalculation(id, d)?.identity ?? problemKeyOf(id);
+  // A guided decomposition may show several multiplication facts in the same prompt.
+  // Each one is already familiar, including the commuted form on another card.
+  const shownFacts = (id: string): string[] => {
+    const prompt = d.prompt?.(id) ?? "";
+    return [...prompt.matchAll(/(?<![.\d−-])(\d+) (?:×|rows of) (\d+)(?![.\d])/g)].map(m =>
+      ["multiply", ...[Number(m[1]), Number(m[2])].sort((x, y) => x - y)].join("|"));
+  };
   return wrong.some(w => {
     const checks = new Set<string>();
     for (const a of after) {
       if (a.questionId === original || !d.independent(a) || !d.right(a) || !sensitive(w, a.questionId, d)) continue;
       const key = identity(a.questionId);
-      if (exposures.some(e => e.at < a.at && (identity(e.questionId) === key || problemKeyOf(e.questionId) === problemKeyOf(a.questionId)))) continue;
+      if (exposures.some(e => e.at < a.at && (identity(e.questionId) === key || problemKeyOf(e.questionId) === problemKeyOf(a.questionId) || shownFacts(e.questionId).includes(key)))) continue;
       checks.add(key);
     }
     return checks.size >= CHECKS;

@@ -1390,7 +1390,10 @@ function ownTopicRecovery(original: string, first: Attempt, records: LearnerReco
     const checked = observations.filter(a => a.at > taught.at);
     if (checked.some(a => !independentAttempt(a) || !rightAnswer(a))) return null;
     if (new Set(checked.map(a => problemKeyOf(a.questionId))).size >= 2)
-      return { phase: "return", active: null, returningFrom: m.competency, reason: "Both new questions came out on your own. Back to the original problem." };
+      return { phase: "return", active: null, returningFrom: m.competency,
+        reason: checked.filter(a => question(a.questionId).type !== "choice" && topicReading(a.questionId, bug.id).discriminates).length >= 2
+          ? "Both new questions came out on your own. Back to the original problem."
+          : "Back to the problem. This step still needs two fresh checks." };
   }
   const seen = presentedProblems(records, moduleFor);
   const deps = stepDeps(records);
@@ -1419,7 +1422,10 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   if (solvedAt) {
     const previous = tries[tries.indexOf(solvedAt) - 1];
     const lastLesson = records.teaching.filter(t => t.at > previous.at && t.at < solvedAt.at).sort((a,b) => a.at.localeCompare(b.at)).at(-1);
-    const verified = lastLesson && solvedAt.activity === "original" && (!solvedAt.context || solvedAt.context === `recovery:${originalQid}`) && !solvedAt.hints && !solvedAt.solution && solvedAt === tries.at(-1)
+    const laterSupportWork = lastLesson && (records.teaching.some(t => t.at >= solvedAt.at && graph.evidenceTarget(t.competency) === graph.evidenceTarget(lastLesson.competency))
+      || records.attempts.some(a => a.at > solvedAt.at && graph.evidenceTarget(a.competency) === graph.evidenceTarget(lastLesson.competency)
+        && !a.hints && !a.solution && a.activity !== "guided" && !rightAnswer(a)));
+    const verified = lastLesson && !laterSupportWork && solvedAt.activity === "original" && (!solvedAt.context || solvedAt.context === `recovery:${originalQid}`) && !solvedAt.hints && !solvedAt.solution && solvedAt === tries.at(-1)
       && verifiedArithmeticSupport(originalQid, lastLesson.competency, records, previous.at, lastLesson.at, arithmeticDeps(), solvedAt.at)
       ? (() => {
           const earlier = <T extends { at: string }>(xs: T[]) => xs.filter(x => x.at < solvedAt.at);
