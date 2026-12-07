@@ -523,7 +523,7 @@ export const B14: Def[] = [
         out.push({ id: "negative-remainder", kind: "conceptual", competency: MOD, says: `The remainder of ${-N} was given a minus sign. A residue must be one of 0, 1, …, ${n - 1}: add ${n} to a negative remainder.`, predict: a === 0 || -a === r ? null : -a });
         out.push({ id: "sign-ignored", kind: "conceptual", competency: INT, says: `The minus sign of ${n_(N)} was ignored. ${n_(N)} is ${-N} steps below 0, so count back from a multiple of ${n} below it.`, predict: a === r ? null : a });
       } else {
-        out.push({ id: "quotient-given", kind: "procedural", competency: DIVR, says: `The quotient (${q}) was given; the congruence asks for the remainder.`, predict: q === r ? null : q });
+        out.push({ id: "quotient-given", kind: "procedural", teachInFamily: true, competency: DIVR, says: `The quotient (${q}) was given; the congruence asks for the remainder.`, predict: q === r ? null : q });
         out.push({ id: "count-up", kind: "procedural", competency: MOD, says: `The gap up to the next multiple of ${n} was given; the residue is the gap down from the multiple below.`, predict: r === 0 || n - r === r ? null : n - r });
       }
       return out;
@@ -2227,6 +2227,9 @@ export const B14: Def[] = [
       if (ask === 1 || ask === 2) out.push({ id: "not-halved", kind: "procedural", competency: IDN, says: `The two equations were ${ask === 1 ? "added" : "subtracted"} but the result was not halved: that gives 2${ask === 1 ? A : B}.`, predict: 2 * ans });
       if (ask === 1 || ask === 2) out.push({ id: "add-subtract-swapped", kind: "procedural", competency: IDN, says: `The equations were ${ask === 1 ? "subtracted" : "added"}; ${ask === 1 ? `adding cancels ${B} and leaves 2${A}` : `subtracting cancels ${A} and leaves 2${B}`}.`, predict: secptAns(p, q, ask === 1 ? 2 : 1) });
       if (ask === 3) out.push({ id: "upside-down", kind: "recall", competency: TR, says: `The ratio was turned upside down: ${SECPT[f].asks[3]} = ${B} ÷ ${A}.`, predict: 1 / ans });
+      out.push({ id: "same-conjugate", diagnosticOnly: true, kind: "conceptual", competency: IDN,
+        says: `The sum and the difference multiply to one. If the sum is ${probText(p, q)}, use its reciprocal for the difference.`,
+        predict: ask < 2 ? k : 0 });
       return out.filter((b) => b.predict === null || !close(b.predict as number, ans));
     },
     distractors: ([p, q, f, ask]) => {
@@ -2441,7 +2444,11 @@ export const B14: Def[] = [
       if (gcd(p, q) !== 1 || (g < 2 && p >= q) || (g === 2 && p * p + q * q > 100)) return "The given ratio is in lowest terms (below 1 for sin and cos; for tan the hypotenuse is at most 10).";
       return a === g || a === g + 3 ? "Ask for a ratio other than the given one and its reciprocal." : null;
     },
-    prompt: ([g, p, q, a]) => `If ${RN[g]} θ = ${probText(p, q)}, where θ is an acute angle, find ${RN[a]} θ. Give the exact value.`,
+    prompt: ([g, p, q, a]) => {
+      if (g === 2 && p === 3 && q === 5 && a === 4) return "Label the opposite and adjacent legs in a right triangle. If tan θ = 3/5, where θ is an acute angle, find sec θ. Give an exact answer.";
+      if (g === 2 && p === 5 && q === 7 && a === 0) return "Use the marked angle in the right triangle. If tan θ = 5/7, where θ is an acute angle, find sin θ as an exact value.";
+      return `If ${RN[g]} θ = ${probText(p, q)}, where θ is an acute angle, find ${RN[a]} θ. Give the exact value.`;
+    },
     figure: ([g, p, q]) => {
       const s = ratioSides(g, p, q);
       return { type: "triangle", right: true, sides: [g === 1 ? sideStr(s.adj) : g === 2 ? sideStr(s.adj) : "?", g === 2 ? "?" : sideStr(s.hyp), g === 1 ? "?" : sideStr(s.opp)], angles: ["", "θ", ""] };

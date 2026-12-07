@@ -275,6 +275,7 @@ function collWork(c: Calc, [x1, y1, x2, y2, x3]: number[]): number {
   return c.div("k-value", c.sub("right-side", r1, m3), dx);
 }
 const COLL_OPS: Record<string, [string, string]> = {
+  "rise-across": ["Check using equal slopes: (y₂ − y₁)(x₃ − x₁)", "Dividing this product by x₂ − x₁ gives the change in height from the first point to the third."],
   "x2-x1": ["The number in front of k: x₂ − x₁", "The k terms of the area formula collect to (x₂ − x₁)k. Taking away a negative number adds it."],
   "x2y1": ["x₂y₁", "The other terms move to the right side; work out each product with its sign."],
   "x1y2": ["x₁y₂", "Different signs give a negative product, the same signs a positive one."],
@@ -1679,7 +1680,7 @@ export const B12: Def[] = [
           const sv = k.div("sum-value", -b, a), pv = k.div("product-value", c, a);
           const sq = () => k.sub("squares-sum", k.mul("sum-squared", sv, sv), k.mul("twice-product", 2, pv));
           if (kind === 0) sq(); else if (kind === 1) k.div("ratio", sv, pv); else k.div("ratio", sq(), pv);
-          return [k.steps[0], st("sum", "evaluate", ZER, [b, a], S), k.steps[1], st("product", "evaluate", ZER, [c, a], P), ...k.steps.slice(2), st("combine", "evaluate", ZER, [kind, S, P], v)];
+          return [k.steps[0], st("sum", "evaluate", ZER, [b, a], S), k.steps[1], st("product", "evaluate", ZER, [c, a], P), ...k.steps.slice(2).map(step => kind === 0 && step.id === "twice-product" ? { ...step, ifSignLost: Q(S * S - Math.abs(2 * P)) } : step), st("combine", "evaluate", ZER, [kind, S, P], v)];
         })(calc(ZER)),
         answer: v,
       };
@@ -1826,7 +1827,7 @@ export const B12: Def[] = [
       return [-1.5, 0.5, 2].every((x) => close(a * x * x - (m * x + c), a * x * x + p * x + q));
     },
     bugs: (pp) => [
-      B("no-sign-change", "procedural", LIN, "The other terms were copied to the line without changing their signs; moving a term to the other side of = changes its sign.", perm(pp, 4).indexOf(1)),
+      { ...B("no-sign-change", "procedural", LIN, "The other terms were copied to the line without changing their signs; moving a term to the other side of = changes its sign.", perm(pp, 4).indexOf(1)), teachInFamily: true },
       B("one-sign-changed", "procedural", LIN, "Only one of the two terms changed sign when it moved; both px and q move to the other side, so both change sign.", [perm(pp, 4).indexOf(2), perm(pp, 4).indexOf(3)]),
     ],
     variants: () => [],
@@ -2313,7 +2314,11 @@ export const B12: Def[] = [
       const c = calc(PA);
       collWork(c, [x1, y1, x2, y2, x3]);
       const div = c.steps.pop()!;
-      return { steps: [...c.steps, st("area-zero", "write", PA, [x1, y1, x2, y2, x3], `${N(x2 - x1)}k = ${N(x2 * y1 - x1 * y2 - x3 * (y1 - y2))}`), div, st("solve", "solve", LIN, [x2 * y1 - x1 * y2 - x3 * (y1 - y2), x2 - x1], k)], answer: k };
+      const run = x2 - x1, rise = y2 - y1, across = x3 - x1;
+      const riseProduct = rise * across;
+      const slopeCheck = { ...st("rise-across", "multiply", PA, [rise, across], riseProduct),
+        ifSignLost: Q(y1 + Math.abs(riseProduct) / run) };
+      return { steps: [...c.steps, slopeCheck, st("area-zero", "write", PA, [x1, y1, x2, y2, x3], `${N(x2 - x1)}k = ${N(x2 * y1 - x1 * y2 - x3 * (y1 - y2))}`), div, st("solve", "solve", LIN, [x2 * y1 - x1 * y2 - x3 * (y1 - y2), x2 - x1], k)], answer: k };
     },
     // independent: the steps from the first point to the other two must be in the same direction (equal slopes)
     validate: ([x1, y1, x2, y2, x3], v) => typeof v === "number" && close((v - y1) * (x2 - x1), (y2 - y1) * (x3 - x1)),
@@ -3699,9 +3704,15 @@ export const B12: Def[] = [
     solve: ([k, a, b, p, c, t]) => {
       const f = a * t + b;
       const g = p * t + c;
-      if (k === 4) return { steps: [st("zero", "solve", LIN, [p, c], -c / p)], answer: -c / p };
+      if (k === 4) return { steps: [-c / p < 0 ? st("zero", "divide", LIN, [-c, p], -c / p) : st("zero", "solve", LIN, [p, c], -c / p)], answer: -c / p };
       const v = [f + g, f - g, f * g, f / g][k];
-      return { steps: [st("f", "evaluate", FOP, ["f", t], f), st("g", "evaluate", FOP, ["g", t], g), st("combine", ["add", "subtract", "multiply", "divide"][k], FOP, [f, g], v)], answer: v };
+      const product = (label: string, coefficient: number) => coefficient * t < 0 ? [{
+        ...st(label, "multiply", FOP, [coefficient, t], coefficient * t),
+        ...(k === 2 ? { ifSignLost: Q((Math.abs(a * t) + b) * (Math.abs(p * t) + c)) } : {}),
+      }] : [];
+      return { steps: [...product("f-product", a), st("f", "evaluate", FOP, ["f", t], f),
+        ...product("g-product", p), st("g", "evaluate", FOP, ["g", t], g),
+        st("combine", ["add", "subtract", "multiply", "divide"][k], FOP, [f, g], v)], answer: v };
     },
     // independent: form the combined function's formula first (coefficients), then evaluate it at t; kind 4 substitutes
     // the answer into g
@@ -3728,10 +3739,10 @@ export const B12: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "f": ["To combine the functions at a point, we first find each one's value there."], "g": ["To combine the functions at a point, we first find each one's value there."], "combine": ["Combining functions at a point combines their values in the same way."], "zero": ["We cannot divide by zero, so any x that makes the bottom function 0 is left out."] };
+      const w: Record<string, string[]> = { "f-product": ["Multiply the input by the coefficient in f."], "g-product": ["Multiply the input by the coefficient in g."], "f": ["To combine the functions at a point, we first find each one's value there."], "g": ["To combine the functions at a point, we first find each one's value there."], "combine": ["Combining functions at a point combines their values in the same way."], "zero": ["We cannot divide by zero, so any x that makes the bottom function 0 is left out."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "zero" ? `g(x) = 0 when x = ${Q(Number(s.value))}, so that number is excluded` : s.id === "combine" ? `Combine: ${Q(Number(s.value))}` : `${s.inputs[0]}(${N(Number(s.inputs[1]))}) = ${N(Number(s.value))}`),
+    explain: (s) => (s.id === "zero" ? `g(x) = 0 when x = ${Q(Number(s.value))}, so that number is excluded` : s.id === "combine" ? `Combine: ${Q(Number(s.value))}` : s.op === "multiply" ? `${N(Number(s.inputs[0]))} × ${N(Number(s.inputs[1]))} = ${N(Number(s.value))}` : `${s.inputs[0]}(${N(Number(s.inputs[1]))}) = ${N(Number(s.value))}`),
     domain: [[0, 4], [-4, 4], [-6, 6], [1, 3], [-6, 6], [-3, 3]],
     cap: 400,
     difficulty: ([k]) => (k <= 1 ? 1 : k === 2 ? 2 : 3),

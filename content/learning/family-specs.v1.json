@@ -44184,7 +44184,7 @@
      }
     ]
    },
-   "fingerprint": "22ecb1fa",
+   "fingerprint": "1365eb6c",
    "validation": {
     "family": "alcoll",
     "deterministic": {
@@ -45920,7 +45920,7 @@
      }
     ]
    },
-   "fingerprint": "67c04d23",
+   "fingerprint": "c7382631",
    "validation": {
     "family": "alfop",
     "deterministic": {
@@ -46737,7 +46737,7 @@
      }
     ]
    },
-   "fingerprint": "5a4c0ebc",
+   "fingerprint": "3ad69530",
    "validation": {
     "family": "amshell",
     "deterministic": {
@@ -48265,7 +48265,7 @@
      }
     ]
    },
-   "fingerprint": "0f755043",
+   "fingerprint": "004c7acf",
    "validation": {
     "family": "amsarea",
     "deterministic": {
@@ -52778,7 +52778,7 @@
      }
     ]
    },
-   "fingerprint": "e34c4363",
+   "fingerprint": "9f434dc3",
    "validation": {
     "family": "anratio",
     "deterministic": {
@@ -61776,7 +61776,7 @@
      }
     ]
    },
-   "fingerprint": "d89157a3",
+   "fingerprint": "ced55fff",
    "validation": {
     "family": "apcarteq",
     "deterministic": {
@@ -69870,7 +69870,7 @@
      }
     ]
    },
-   "fingerprint": "63a5b7c6",
+   "fingerprint": "ad08508c",
    "validation": {
     "family": "asline",
     "deterministic": {
@@ -73142,7 +73142,7 @@
      }
     ]
    },
-   "fingerprint": "c4506005",
+   "fingerprint": "daedc7ed",
    "validation": {
     "family": "aslinpar",
     "deterministic": {
@@ -74171,7 +74171,7 @@
      }
     ]
    },
-   "fingerprint": "d0c66682",
+   "fingerprint": "9667754e",
    "validation": {
     "family": "asfam",
     "deterministic": {
@@ -79949,7 +79949,7 @@
      }
     ]
    },
-   "fingerprint": "82cae6a8",
+   "fingerprint": "85ed682c",
    "validation": {
     "family": "auapc",
     "deterministic": {
@@ -80278,6 +80278,7 @@
     "gen:auqsplit:5,-6,5,2"
    ],
    "explanations": [
+    "only-larger-root (conceptual): A product of two factors equals zero when either factor is zero. Solve both equations and give both roots.",
     "signs-of-roots (procedural): The numbers in the brackets were taken as the roots with their signs; ax + b = 0 gives x = −b/a.",
     "not-divided (procedural): The coefficient of x in each bracket was not divided out: ax + b = 0 gives x = −b/a, not −b.",
     "inverted (procedural): The fraction was turned upside down: ax + b = 0 gives x = −b/a, not −a/b.",
@@ -80307,7 +80308,7 @@
      }
     ]
    },
-   "fingerprint": "824069df",
+   "fingerprint": "fb6175d2",
    "validation": {
     "family": "auqsplit",
     "deterministic": {

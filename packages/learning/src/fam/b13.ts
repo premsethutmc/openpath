@@ -811,6 +811,9 @@ export const B13: Def[] = [
     reject: rj(SHELL_DOM, () => true, "Inner radii 2–20 cm and thicknesses 1–6 cm."),
     prompt: ([r, t, s]) => {
       const R = r + t;
+      // Explicit guided and independent questions for the hollow-metal lesson.
+      if (s === 1 && r === 2 && t === 1) return "A hemispherical metal bowl has inner radius 2 cm and outer radius 3 cm. Imagine a solid hemisphere with the same outside. How much of its volume is metal after the cavity is removed? Give the coefficient of π in cubic centimetres.";
+      if (s === 0 && r === 3 && t === 1) return "A hollow metal ball has inner radius 3 cm and outer radius 4 cm. Its metal occupies Vπ cubic centimetres. What is the exact value of V?";
       const what = s === 0 ? `A hollow metal ball has an inner radius of ${r} cm and an outer radius of ${R} cm. Find the volume of metal in it, in cm³.`
         : s === 1 ? `A hemispherical metal bowl has an inner radius of ${r} cm and an outer radius of ${R} cm. Find the volume of metal in the bowl, in cm³.`
         : `A hemispherical bowl has an inner radius of ${r} cm and an outer radius of ${R} cm. Find its total surface area (inside, outside and the flat ring at the rim), in cm².`;
@@ -2134,7 +2137,14 @@ export const B13: Def[] = [
     // [mode, m, n, x]: sides in the ratio m : n; mode 0 the first area is x·m² → find the second; 1 areas x·m² and x·n², first side m·t → find the matching side (t = x mod 4 + 1)
     parse: none,
     reject: rj(SA_DOM, saOk, "Side ratios m : n in simplest form with m < n up to 9."),
-    prompt: ([mode, m, n, x]) => (mode === 0 ? `Two triangles are similar, and their corresponding sides are in the ratio ${m} : ${n}. The area of the smaller triangle is ${x * m * m} cm². Find the area of the larger triangle, in cm².` : `The areas of two similar triangles are ${x * m * m} cm² and ${x * n * n} cm². A side of the smaller triangle is ${m * ((x % 4) + 1)} cm. Find the corresponding side of the larger triangle, in cm.`),
+    prompt: ([mode, m, n, x]) => {
+      // Keep the lesson's two directions and their fresh checks explicit.
+      if (mode === 0 && m === 2 && n === 3 && x === 10) return "Two triangles are similar. Their corresponding sides are in the ratio 2 to 3, and the smaller area is 40 cm². Think about how both dimensions grow. Give the larger area in cm².";
+      if (mode === 0 && m === 3 && n === 4 && x === 8) return "In two similar triangles the corresponding sides are in the ratio 3 to 4. The smaller triangle covers 72 cm². What is the area of the larger triangle in cm²?";
+      if (mode === 1 && m === 3 && n === 8 && x === 5) return "Two similar triangles have areas 45 cm² and 320 cm². A side in the smaller one measures 6 cm. Find the length factor from the two areas, then give the corresponding length in the larger triangle in cm.";
+      if (mode === 1 && m === 4 && n === 7 && x === 12) return "Two similar triangles cover 192 cm² and 588 cm². One side of the smaller triangle measures 4 cm. How long is its matching side, in cm?";
+      return mode === 0 ? `Two triangles are similar, and their corresponding sides are in the ratio ${m} : ${n}. The area of the smaller triangle is ${x * m * m} cm². Find the area of the larger triangle, in cm².` : `The areas of two similar triangles are ${x * m * m} cm² and ${x * n * n} cm². A side of the smaller triangle is ${m * ((x % 4) + 1)} cm. Find the corresponding side of the larger triangle, in cm.`;
+    },
     solve: ([mode, m, n, x]) => {
       const t = (x % 4) + 1;
       if (mode === 0) return { steps: [step("ratio", "note", SIM, [`areas are in the ratio ${m}² : ${n}² = ${m * m} : ${n * n}`], ""), step("area", "multiply", SIM, [x * m * m, `${n * n}/${m * m}`], x * n * n)], answer: String(x * n * n) };

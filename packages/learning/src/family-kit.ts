@@ -133,6 +133,9 @@ export type Justification =
     };
 
 export interface Step {
+  /** Predicted final response if this signed operation lost its minus. Used only to
+   * nominate an independent diagnostic, never to mark the step or assign a lesson. */
+  ifSignLost?: string;
   id: string;
   /** What the step does (multiply, simplify, factorise, differentiate, substitute, convert, count, measure …). */
   op: string;
@@ -149,6 +152,10 @@ export interface Step {
   from?: (string | null)[];
 }
 export interface Bug {
+  /** Detect this response without adding it to the options of an existing question. */
+  diagnosticOnly?: boolean;
+  /** The original problem family also teaches this error directly, before its prerequisite is tried. */
+  teachInFamily?: boolean;
   id: string;
   kind: "conceptual" | "procedural" | "recall" | "prerequisite";
   /** The competency whose teaching addresses this explanation. */
