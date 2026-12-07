@@ -179,6 +179,9 @@ const ADD_WHY = "Adding a negative number is the same as taking away its size: 4
 const DIV_WHY = "Divide the sizes, then the sign: different signs give a negative answer, the same signs a positive one.";
 /** What each exposed operation is called in the working, and why it is done. */
 const OP_LABEL: Record<string, [string, string[]]> = {
+  "x-change": ["Horizontal change", ["Multiply the signed distance by the horizontal component of the direction."]],
+  "y-change": ["Vertical change", ["Multiply the signed distance by the vertical component of the direction."]],
+  "family-slope": ["Slope of the line", ["Divide the change in height by the change across, using the specified direction."]],
   "rise": ["Rise: y₂ − y₁", ["Up is the difference of the y numbers, B's minus A's.", SUB_WHY]],
   "run": ["Run: x₂ − x₁", ["Across is the difference of the x numbers, in the same order, B's minus A's.", SUB_WHY]],
   "run-c": ["Run from A to C: x₃ − x₁", ["C is on the same line, so the rise from A to C is the slope times this run.", SUB_WHY]],
@@ -610,7 +613,9 @@ const asline: Def = {
     const c = rsub(R_(y1), rmul(m, R_(x1)));
     const ans = poly([[m, "x"], [c, ""]]);
     // line-ops@1: rise and run, and (for a whole-number slope) m·x₁ and y₁ − m·x₁, as their own steps
-    const mx = m[1] === 1 && x1 !== 0 && m[0] !== 0 ? [ar("m-x1", "multiply", m[0], x1), ar("c", "subtract", y1, m[0] * x1)] : [];
+    const slope = m[0] / m[1];
+    const mx = x1 !== 0 && slope !== 0 ? [{ ...ar("m-x1", "multiply", slope, x1),
+      ifSignLost: poly([[m, "x"], [rsub(R_(y1), R_(Math.abs(m[0] * x1), m[1])), ""]]) }, ar("c", "subtract", y1, slope * x1)] : [];
     return { steps: [ar("rise", "subtract", y2, y1), ar("run", "subtract", x2, x1), S("slope", "divide", LINE, [y2 - y1, x2 - x1], rs(m)), ...mx, S("intercept", "substitute", LINE, [x1, y1, rs(m)], rs(c)), S("equation", "write", LINE, [rs(m), rs(c)], ans)], answer: ans };
   },
   // independent: the answer must pass through both points and be a straight line (collinear sample points)
@@ -3801,8 +3806,15 @@ const aslinpar: Def = {
   solve: ([x1, y1, j, ri]) => {
     const r = LP_R[j][ri];
     const [c, s] = LP_DIR[j];
-    const ans = `(${eadd(E_(R_(x1)), emul(c, E_(R_(r))))}, ${eadd(E_(R_(y1)), emul(s, E_(R_(r))))})`;
-    return { steps: [S("param", "write", LINE, [x1, y1], `x = ${mi(x1)} + r(${es(c)}), y = ${mi(y1)} + r(${es(s)})`), S("point", "substitute", LINE, [r], ans)], answer: ans };
+    const point = (unsigned: boolean) => {
+      const component = (origin: number, direction: E) => {
+        const distance = unsigned && r * ev(direction) < 0 ? -r : r;
+        return eadd(E_(R_(origin)), emul(direction, E_(R_(distance))));
+      };
+      return `(${component(x1, c)}, ${component(y1, s)})`;
+    };
+    const ans = point(false);
+    return { steps: [S("param", "write", LINE, [x1, y1], `x = ${mi(x1)} + r(${es(c)}), y = ${mi(y1)} + r(${es(s)})`), { ...ar("x-change", "multiply", r, ev(c)), ifSignLost: point(true) }, { ...ar("y-change", "multiply", r, ev(s)), ifSignLost: point(true) }, S("point", "substitute", LINE, [r], ans)], answer: ans };
   },
   // independent: the point is at distance |r| from A, on the line through A with slope tan θ, on the side given by the sign of r
   validate: ([x1, y1, j, ri], v) => {
@@ -4912,16 +4924,14 @@ const famLines = ([ix, iy, i1, i2]: number[]) => {
   const [a2, b2] = LCO[i2];
   return { L1: lin2(a1, b1, -(a1 * ix + b1 * iy)), L2: lin2(a2, b2, -(a2 * ix + b2 * iy)), c1: a1 * ix + b1 * iy, c2: a2 * ix + b2 * iy };
 };
+function familyDirection([ix, iy, , , kind, q]: number[]): [number, number] {
+  if (kind === 0) return [GF_PT[q][1] - iy, GF_PT[q][0] - ix];
+  const [a, b] = LCO[q];
+  return kind === 1 ? [-a, b] : [b, a];
+}
 function famAns(p: number[]): string {
-  const [ix, iy, , , kind, q] = p;
-  let m: R;
-  if (kind === 0) {
-    const P = GF_PT[q];
-    m = R_(P[1] - iy, P[0] - ix);
-  } else {
-    const [a3, b3] = LCO[q];
-    m = kind === 1 ? R_(-a3, b3) : R_(b3, a3);
-  }
+  const [ix, iy] = p;
+  const m = R_(...familyDirection(p));
   return rhsR(m, rsub(R_(iy), rmul(m, R_(ix))));
 }
 const asfam: Def = {
@@ -4944,7 +4954,9 @@ const asfam: Def = {
   solve: (p) => {
     const [ix, iy] = p;
     const ans = famAns(p);
-    return { steps: [S("family", "write", LINE, [], "L₁ + λL₂ = 0 passes through the intersection for every λ"), S("lambda", "solve", LINE, [p[4]], `the condition fixes λ; the line passes through (${mi(ix)}, ${mi(iy)})`), S("line", "write", LINE, [], ans)], answer: ans };
+    const [rise, run] = familyDirection(p);
+    const slope = rise / run;
+    return { steps: [S("family", "write", LINE, [], "L₁ + λL₂ = 0 passes through the intersection for every λ"), S("lambda", "solve", LINE, [p[4]], `the condition fixes λ; the line passes through (${mi(ix)}, ${mi(iy)})`), ar("family-slope", "divide", rise, run), ar("m-x1", "multiply", slope, ix), ar("c", "subtract", iy, slope * ix), S("line", "write", LINE, [], ans)], answer: ans };
   },
   // independent: the intersection found by Cramer's rule from the two printed equations, and the condition checked on the answer line
   validate: (p, v) => {
@@ -5016,6 +5028,6 @@ export const B19: Def[] = [
   asaddp, asmex,
   asbayes, astotp,
   asbinom, asbinmv,
-  ascinv, asconj, asslope, lineOps(ascoll), lineOps(aslineq), aslinpar, lineOps(asgenf), asevset, asadd3, asbern, asleq, asint3, asplaneq, asplang, astaneh, aspairbis, asside, asfam,
+  ascinv, asconj, asslope, lineOps(ascoll), lineOps(aslineq), lineOps(aslinpar), lineOps(asgenf), asevset, asadd3, asbern, asleq, asint3, asplaneq, asplang, astaneh, aspairbis, asside, lineOps(asfam),
 ];
 void RV;

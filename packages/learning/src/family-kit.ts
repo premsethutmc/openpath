@@ -133,6 +133,9 @@ export type Justification =
     };
 
 export interface Step {
+  /** Predicted final response if this signed operation lost its minus. Used only to
+   * nominate an independent diagnostic, never to mark the step or assign a lesson. */
+  ifSignLost?: string;
   id: string;
   /** What the step does (multiply, simplify, factorise, differentiate, substitute, convert, count, measure …). */
   op: string;

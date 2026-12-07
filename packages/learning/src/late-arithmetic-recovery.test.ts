@@ -17,6 +17,36 @@ test("a changed term must match the sign of a declared operation", () => {
   expect(signProbeKey("2x² − 4", "2x² + 4", [...steps, arithmetic("−2 × 2 = ?")], available)).toBeNull();
 });
 
+test("one operation must account for all changed coefficients or tuple components", () => {
+  for (const [id, wrong] of [["gen:alpsq:2,-3,-6", "2x² + 3x + 6"], ["gen:auqcs:-7,-11", "(7/2, -93/4)"]]) {
+    const original = problemOf(id)!;
+    expect(signProbeKey(original.answer, wrong, original.steps, available)).toBe("IM:divide:1");
+  }
+});
+
+test("losing the sign of a unit quotient nominates only a sign probe", () => {
+  const steps = [arithmetic("−3 ÷ 1 = ?")];
+  expect(signProbeKey("-3", "3", steps, available)).toBe("IM:divide:1");
+  expect(signProbeKey("-3", "4", steps, available)).toBeNull();
+  expect(signProbeKey("-3", "3", steps, () => false)).toBeNull();
+});
+
+test("indirect sign predictions match the response and retain syllabus eligibility", () => {
+  for (const [id, response] of [
+    ["gen:ajzchk:5,4,6,5,3", "B"], ["gen:ajzchk:6,1,6,5,3", "D"],
+    ["gen:alsym:4,7,-4,0", "17/16"], ["gen:disc:-2,-11", "0"],
+    ["gen:aqtrab:-3,1,4,4,0,1,3,4", "[[3,12],[7,20]]"],
+    ["gen:alcoll:-2,4,5,-3,0", "6"],
+  ]) {
+    const p = problemOf(id)!;
+    const read = (answer: string, eligible = true) => signProbeKey(p.answer, answer, p.steps, () => eligible, p.type);
+    expect(read(response)).toBe("IM:multiply:1");
+    expect(read(response, false)).toBeNull();
+    expect(read(p.answer)).toBeNull();
+    expect(read("unreadable")).toBeNull();
+  }
+});
+
 test("a missed carry must reach the submitted result through actual operand links", () => {
   for (const [id, wrong] of [["gen:aoven3:5,1,4,1,0,3,1,6,2", "16"], ["gen:auapc:4,1,3,3,8,7", "-1"]]) {
     const p = problemOf(id)!;
@@ -51,8 +81,16 @@ test("only two fresh unaided checks of the operation mark repair", () => {
     [first, attempt("signCompound", "4", true)], [first, attempt("signSecond", "4", true, 1)]])
     expect(evaluate(insufficient)).toMatchObject({ back: IM, verified: false });
   expect(evaluate([first, attempt("signSecond", "4", true)])).toMatchObject({ back: IM, verified: true });
+});
+
+test("a mistake persisting after teaching retries the lesson once and then stops without repair", () => {
   expect(evaluate([attempt("signSecond", "4", false)])).toMatchObject({ teach: IM });
   expect(evaluate([attempt("signSecond", "4", false)], 2)).toMatchObject({ stop: IM });
+});
+
+test("an exhausted check pool returns with repair unverified", () => {
+  expect(evaluate([])).toEqual({ back: IM, key: "IM:divide:1", verified: false });
+  expect(evaluate([attempt("signFirst", "3", true)])).toEqual({ back: IM, key: "IM:divide:1", verified: false });
 });
 
 test("the legacy counter charges a right compound answer to each matching key and skips two unreadables", () => {
@@ -80,3 +118,66 @@ test("the prerequisite walk cannot mark a sign repaired on one check or on a com
   records.attempts.push(attempt("signSecond", "5", true));
   expect(verifiedArithmeticSupport("signOriginal", IM, records, "0", "2", deps)).toBe(true);
 });
+
+test("a matching sign response preserves the live family question, single retry and referral", async () => {
+  const { LabRun } = await import("./lab/drive");
+  const { LabChild } = await import("./lab/slips");
+  const { recovery, investigateContext } = await import("./intervention");
+  const original = "gen:apinvv:3,-3,1,0,4";
+  const followup = "gen:apinvv:-1,-1,3,-1,-3";
+  const p = problemOf(original)!;
+  const run = new LabRun("overlap-retry", new LabChild([], { kind: "immediate" }), { grade: 10, board: "tn" });
+  run.answer(original, "original", "year", "attempt", null, { response: "3" });
+  const { taughtBefore } = await import("./step-first");
+  const { moduleFor } = await import("./content");
+  const taught = taughtBefore(run.state().records, p.competency, c => !!moduleFor(c));
+  expect(signProbeKey(p.answer, "3", p.steps, taught, p.type)).toBe("IM:divide:1");
+  const action = () => {
+    const { records, evidence } = run.state();
+    return recovery(original, records, evidence, run.now, run.session);
+  };
+  for (let i = 0; i < 2; i++) {
+    const next = action();
+    expect(next.phase).toBe("investigate");
+    expect(next.question).toBe(followup);
+    const context = next.context ?? investigateContext(original);
+    expect(context).toBe(investigateContext(original));
+    run.answer(followup, "diagnostic", "recovery", next.phase, null, { response: "?", context });
+  }
+  expect(action()).toMatchObject({ phase: "escalate", question: null });
+  expect(action().repaired).toBeUndefined();
+  expect(run.state().records.unresolved).toHaveLength(2);
+  expect(run.state().records.attempts).toHaveLength(1);
+  expect(run.state().records.teaching).toHaveLength(0);
+});
+
+test("a previously verified signed recovery keeps its lesson, checks and timely solved return", async () => {
+  const { rehearse, slipById } = await import("./lab/rehearsal");
+  const { scoreRecovery } = await import("../scripts/class10-rehearsal-score");
+  const original = "gen:apinvv:-2,-4,2,-3,-2", slip = slipById("signMul");
+  const { run } = rehearse(original, slip);
+  expect(run.rows.slice(0,6).map(r => r.qid ?? r.prompt)).toEqual([
+    original, "gen:ajimul:3,-2", "LESSON worked_steps", "gen:ajimul:4,-4", "gen:ajimul:-6,4", original,
+  ]);
+  expect(run.rows.slice(3,6).every(r => r.right && !r.hints && !r.solution && r.provenance === "computed")).toBe(true);
+  expect(scoreRecovery(run.rows, original, slip).passed).toBe(true);
+}, 60_000);
+
+test("the real approved swapped-leg revision delivers both fresh checks before returning", async () => {
+  const { rehearse, slipById } = await import("./lab/rehearsal");
+  const { contentHash, explanationRegistry } = await import("./explanation-review");
+  const { moduleFor } = await import("./content");
+  const original = "gen:anratio:2,6,7,0", skill = "MATH.trigonometry.ratios";
+  const strategy = moduleFor(skill)!.strategies.find(s => s.id === "label_legs_from_theta")!;
+  const revision = contentHash(skill,strategy);
+  expect(revision).toBe("sha256:f2058e9c8f743df29a8352d7241504644c2fe50086c6ddc86ac77a6db6c4f129");
+  expect(explanationRegistry().entries.find(e => e.id === skill + "#" + strategy.id)?.revisions
+    .find(r => r.contentHash === revision)?.status).toBe("approved");
+  const { run } = rehearse(original, slipById("trigSwapLegs"));
+  expect(run.rows.slice(0,6).map(r=>r.qid ?? r.prompt)).toEqual([
+    original, "gen:anratio:2,1,9,3", "LESSON label_legs_from_theta",
+    "gen:anratio:2,5,7,0", "gen:anratio:2,5,7,1:mc", original,
+  ]);
+  expect(run.state().records.attempts.slice(1,4).every(a => a.context === "topic-check:" + original)).toBe(true);
+  expect(run.rows.slice(3,6).every(r => r.right && !r.hints && !r.solution)).toBe(true);
+}, 60_000);

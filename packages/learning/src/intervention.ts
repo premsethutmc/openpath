@@ -38,7 +38,7 @@ import { connectedSkill, connectionConfig } from "./skill-connections";
 import { classifyQuestionWith } from "./subskill-projection";
 import { keyboardOffered, writtenTask } from "./written";
 import { stepsHelp } from "./step-help";
-import { keysOf, opKey, STEP_CHECK, stepCheck, stepCheckContext, type StepCheckDeps, promptStep } from "./step-check";
+import { IA, IM, keysOf, opKey, STEP_CHECK, stepCheck, stepCheckContext, type StepCheckDeps, promptStep } from "./step-check";
 import { verifiedArithmeticSupport, carryProbe, gapCandidates, QUESTION_CAP, signProbeKey, stepFirst, taughtBefore } from "./step-first";
 import { blocksTransfer, heldByTeaching, presentedProblems, unitOfQuestion, unitOfStrategy, unitStates, type SkillUnit, type UnitState } from "./skill-units";
 
@@ -1554,13 +1554,31 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
     const deps = arithmeticDeps();
     const original = problemOf(originalQid);
     const steps = original?.steps ?? [];
-    const sign = original && signProbeKey(original.answer, tries[0].response, steps, deps.taught);
-    const preferred = original && (sign ? gapCandidates(steps, deps.taught).find(c => c.key === sign) : carryProbe(original.answer, tries[0].response, steps, deps.taught));
+    const sign = original && signProbeKey(original.answer, tries[0].response, steps, deps.taught, original.type);
+    // A count of zero roots, for example, can follow from either a dropped product
+    // sign or subtracting a negative incorrectly. Let the existing subtraction
+    // diagnostic distinguish them before nominating the product.
+    const competingSubtraction = !!sign && original?.bugs.some(b => b.competency === IA && String(b.predict) === tries[0].response);
+    if (competingSubtraction) {
+      const subtractionKeys = new Set(steps.filter(s => s.op === "subtract" && Number(s.inputs[1]) < 0)
+        .map(s => opKey({ ...s, competency: IA })));
+      const cleared = records.attempts.some(a => {
+        if (a.at <= tries[0].at || deps.targetOf(a.questionId) !== IA || !deps.independent(a) || !deps.right(a)) return false;
+        const step = promptStep(deps.prompt(a.questionId), IA);
+        return step !== null && subtractionKeys.has(opKey(step));
+      });
+      if (!cleared) return null;
+    }
+    const preferred = original && (sign ? (gapCandidates(steps, deps.taught).find(c => c.key === sign) ?? { skill: IM, key: sign, size: 1, whole: false }) : carryProbe(original.answer, tries[0].response, steps, deps.taught));
     if (matchedOnly && !preferred) return null;
     const sf = stepFirst(originalQid, records, tries[0].at, deps, preferred ?? undefined, matchedOnly);
     if (sf) {
       const skill = "ask" in sf ? sf.skill : "teach" in sf ? sf.teach : "back" in sf ? sf.back : sf.stop;
       const name = graph.get(skill).name;
+      if ("ask" in sf && sf.stage === "probe" && competingSubtraction)
+        return { ...base, reasoning, plan, phase: "support", active: skill,
+          established: { kind: "procedural", id: `${STEP_CHECK}${sf.key}`, says: NEUTRAL_CLAIM, confirm: sf.ask },
+          reason: "The subtraction came out right. Check the sign of the product on its own." };
       if ("ask" in sf) return { ...base, reasoning, plan, phase: "investigate", active: skill, question: sf.ask, context: stepCheckContext(originalQid), reason: sf.stage === "probe" ? `This problem uses a step from ${name.toLowerCase()}. One quick question on that step, on your own.` : `After the explanation: a fresh question on that step, on your own.` };
       if ("back" in sf && !sf.verified) return { ...base, reasoning, plan, phase: "return", active: null, reason: "Back to the problem. This step still needs two fresh checks." };
       if ("back" in sf) return { ...base, reasoning, plan, phase: "return", active: null, repaired: skill, reason: `${name} came out on your own after the explanation. Back to the original problem.` };
@@ -1574,8 +1592,6 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
     }
     return null;
   }
-  const matched = arithmeticRecovery(true);
-  if (matched) return matched;
   if (fam) {
     reasoning = investigation(originalQid, records).reasoning;
     // A marked follow-up cannot be fresh evidence a second time. Give an unreadable submission the same bounded retry
@@ -1592,6 +1608,8 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
           reason: "I couldn't read either answer to the follow-up. Neither answer was marked. Go through this problem with a teacher or parent." };
       return { ...base, reasoning, phase: "investigate", active: null, question: next, reason: "One more question to help work out what happened. Like every answer you give on your own, it is part of your record and helps OpenPath choose what comes next." };
     }
+    const matched = arithmeticRecovery(true);
+    if (matched) return matched;
     if (reasoning) plan = nextFromReasoning(reasoning, q.competency);
     if (plan && plan.kind !== "unsure" && plan.competency) {
       const best = reasoning!.best!;

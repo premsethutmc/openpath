@@ -35,6 +35,7 @@
  * then a person.
  */
 import { ARITHMETIC_OPS, isArithmetic } from "./step-model";
+import { sameAnswer, type AnswerType } from "./answer-types";
 import { assigned } from "./curriculum";
 import { latestReleases } from "./curricula";
 import { problemKeyOf } from "./families";
@@ -112,29 +113,53 @@ export function gapCandidates(steps: readonly Pick<Step, "op" | "inputs" | "valu
   return out.map((c, i) => ({ c, i })).sort((x, y) => rank(x.c) - rank(y.c) || x.i - y.i).map((x) => x.c);
 }
 
+/** A unit factor normally needs no diagnostic. When the submitted value specifically
+ * loses its sign, a non-unit isolated exercise can check that sign independently. */
+function signedGap(step: Step, taught: Taught): Gap | null {
+  const n = nums(step);
+  if (n && taught(IM) && (step.op === "multiply" || step.op === "divide") &&
+      identity(step) && n[2] < 0 && n.every(Number.isSafeInteger) &&
+      n[2] === (step.op === "multiply" ? n[0] * n[1] : n[0] / n[1]))
+    return { skill: IM, key: `IM:${step.op}:1` };
+  return stepGap(step, taught);
+}
+
 /** The submitted expression differs only in the signs of numeric terms. Each change
  * must match a negative result from a declared product or quotient. This nominates
  * an isolated probe; the original answer alone is never evidence for teaching. */
-export function signProbeKey(expected: string, submitted: string, steps: readonly Step[], taught: Taught): string | null {
+export function signProbeKey(expected: string, submitted: string, steps: readonly Step[], taught: Taught, type?: AnswerType): string | null {
+  if (type) {
+    const equal = (a: string, b: string) => a === b || sameAnswer(type, a, b);
+    if (equal(expected, submitted)) return null;
+    const predictions = steps.filter(s => s.ifSignLost !== undefined && equal(s.ifSignLost, submitted)
+      && (s.op === "multiply" || s.op === "divide") && typeof s.value === "number" && s.value < 0);
+    const keys = new Set(predictions.map(s => signedGap(s, taught)).filter(g => g?.skill === IM).map(g => g!.key));
+    if (keys.size) return keys.size === 1 ? [...keys][0] : null;
+  }
   const terms = (s: string) => {
     const text = s.replace(/\s+/g, "").replace(/−/g, "-");
+    if (/^\([^()]+,[^()]+\)$/.test(text)) {
+      const pair = text.slice(1, -1).split(",");
+      if (pair.length === 2 && pair.every(v => /^[+-]?\d+(?:\/\d+)?$/.test(v))) return pair;
+    }
     const parts = text.match(/[+-]?(?:\d+(?:\.\d+)?(?:\/\d+)?(?:x[²³⁴]?)?|x[²³⁴]?)/g);
     return parts?.join("") === text ? parts : null;
   };
   const before = terms(expected), after = terms(submitted);
   if (!before || !after || before.length !== after.length) return null;
-  const keys = new Set<string>();
+  let keys: string[] | undefined;
   for (let i = 0; i < before.length; i++) {
     if (before[i] === after[i]) continue;
     if (!before[i].startsWith("-") || before[i].slice(1) !== after[i].replace(/^\+/, "")) return null;
     const coefficient = before[i].replace(/x[²³⁴]?$/, "");
     const [n, d = 1] = (coefficient === "-" ? "-1" : coefficient).split("/").map(Number);
     const matches = steps.filter(s => s.value === n / d && (s.op === "multiply" || s.op === "divide"))
-      .map(s => stepGap(s, taught)).filter(g => g?.skill === IM);
+      .map(s => signedGap(s, taught)).filter(g => g?.skill === IM);
     if (!matches.length) return null;
-    for (const g of matches) if (g) keys.add(g.key);
+    const matchingKeys = new Set(matches.flatMap(g => g ? [g.key] : []));
+    keys = keys ? keys.filter(key => matchingKeys.has(key)) : [...matchingKeys];
   }
-  return keys.size === 1 ? [...keys][0] : null;
+  return keys?.length === 1 ? keys[0] : null;
 }
 
 /** Follow only declared operand links. A coincidentally equal number elsewhere in
@@ -318,6 +343,14 @@ export function stepFirst(original: string, records: LearnerRecords, firstTryAt:
   for (const c of cands) {
     const on = records.attempts.filter(onKey(c));
     const wrong = on.find((a) => !d.right(a));
+    if (wrong && preferred?.key === c.key && c.skill === IM) {
+      // An isolated wrong answer can refute the proposed sign error: e.g. 0 on
+      // (−4) × 3 is different from losing the minus and answering 12.
+      const calculation = promptStep(d.prompt?.(wrong.questionId) ?? "", IM);
+      if (!calculation || typeof calculation.value !== "number" ||
+          !/^\+?\d+(?:\.\d+)?$/.test(wrong.response.trim()) ||
+          Number(wrong.response) !== -calculation.value) return null;
+    }
     if (!wrong) {
       if (on.length) { probed++; continue; }
       if (probed >= PROBE_LIMIT) return null;
