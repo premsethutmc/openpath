@@ -132,7 +132,7 @@ test("in-module: without the adapter the shipped module keeps its own recovery w
   const { s, steps } = run(learner([PV]));
   const orig = steps.find((x) => x.original)!.original!;
   const attempts = s.events.filter((e) => (e as { record?: string }).record === "attempt");
-  let disagree = 0, checked = 0;
+  let disagree = 0, checked = 0, unverifiedReturns = 0;
   for (let k = 0; k < steps.length; k++) {
     if (steps[k].where !== "deep" || !steps[k].qid) continue;
     const n = steps.slice(0, k).filter((x) => x.qid).length;
@@ -143,10 +143,16 @@ test("in-module: without the adapter the shipped module keeps its own recovery w
     // phase 7 (with #115): the shipped module stands on its own teaching's stop (a person) throughout the episode
     assert.ok(shipped.phase === "pause" || (shipped.phase === "recover" && shipped.original === orig), shipped.phase);
     const r = recovery(orig, r0.records, r0.evidence, Date.parse(cutAt) + 1, s.session);
+    if (r.phase === "return" && r.reason.includes("still needs two fresh checks")) {
+      assert.equal(r.returningFrom, PV, "keep the place-value support bound to this original");
+      assert.equal(r.repaired, undefined, "returning to the question supplies no repair evidence");
+      unverifiedReturns++;
+    }
     checked++;
     // the shipped recovery would show the original problem again or a support module, never the deep episode's question
     if (!(r.phase === "investigate" && r.question === steps[k].qid)) disagree++;
   }
+  assert.ok(unverifiedReturns > 0, "the learner reached an unverified return");
   assert.ok(checked > 5 && disagree === checked, `${disagree}/${checked}`);
 });
 

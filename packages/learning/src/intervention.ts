@@ -1718,7 +1718,7 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
       if (!records.attempts.some((a) => a.at > lessonAt && graph.evidenceTarget(a.competency) === id && independentAttempt(a) && rightAnswer(a))) continue;
       const open = shown(s0.id) ? stepCheck(originalQid, s0.id, records, tries[0].at, stepDeps(records)) !== null : !resolved(s0.id).done;
       if (!open && !verifiedArithmeticSupport(originalQid, s0.id, records, tries[0].at, lessonAt, arithmeticDeps()))
-        return { ...base, reasoning, plan, phase: "return", active: null, reason: "Back to the problem. This step still needs two fresh checks." };
+        return { ...base, reasoning, plan, phase: "return", active: null, returningFrom: s0.id, reason: "Back to the problem. This step still needs two fresh checks." };
       if (!open) return { ...base, reasoning, plan, phase: "return", active: null, returningFrom: s0.id, reason: `${graph.get(s0.id).name} came out on your own after the explanation. Back to the original problem.` };
     }
   }
