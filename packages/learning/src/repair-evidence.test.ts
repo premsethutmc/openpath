@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { phaseOf } from "./families";
+import { phaseOf, type Phase } from "./families";
 import { machineReleaseOf } from "./machine-validation";
 import { independentAttempt } from "./evidence";
 import { moduleFor, question } from "./content";
@@ -45,9 +45,9 @@ test("the module's check, practice, transfer and retention questions do not reus
   // Applying the fact within a larger problem can reveal it again without asking for the diagnostic answer.
   expect(question(m.transfer[0]).prompt).toContain("What is 17 × 8?");
   expect(question(m.transfer[0]).answer).toBe("136");
-  const assignments = [
+  const assignments: [string, Phase][] = [
     [m.strategies[0].check, "check"], [m.practice[1], "practice"],
-    ...m.transfer.map(id => [id, "practice"]), ...m.retention.map(id => [id, "retention"]),
+    ...m.transfer.map((id): [string, Phase] => [id, "practice"]), ...m.retention.map((id): [string, Phase] => [id, "retention"]),
   ];
   for (const [id, phase] of assignments) {
     expect(phaseOf(id)).toBe(phase);
