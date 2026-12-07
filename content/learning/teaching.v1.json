@@ -7172,7 +7172,7 @@
    "kind": "help",
    "competency": "MATH.algebra.number-patterns",
    "title": "The missing number in a counting pattern",
-   "hash": "56acbda9",
+   "hash": "73302693",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7406,7 +7406,7 @@
    "kind": "help",
    "competency": "MATH.algebra.number-patterns",
    "title": "What comes next when skip counting",
-   "hash": "7335e811",
+   "hash": "e7964415",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7539,7 +7539,7 @@
    "kind": "help",
    "competency": "MATH.algebra.equality-inequality",
    "title": "Making both sides of a number sentence equal",
-   "hash": "024cbf32",
+   "hash": "d3ae4a1b",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10208,7 +10208,7 @@
    "kind": "help",
    "competency": "MATH.measurement.area-squares",
    "title": "Choosing area or perimeter in a problem",
-   "hash": "c9af69e3",
+   "hash": "0f630d5b",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10261,7 +10261,7 @@
    "kind": "help",
    "competency": "MATH.geometry.transformations",
    "title": "Reflecting a point in a mirror line on a grid",
-   "hash": "7cd8047a",
+   "hash": "9fd0d89d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10530,7 +10530,7 @@
    "kind": "help",
    "competency": "MATH.geometry.transformations",
    "title": "Translating a point on a grid",
-   "hash": "cd77f987",
+   "hash": "d3017985",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -11887,7 +11887,7 @@
    "kind": "help",
    "competency": "MATH.sequences.virahanka-numbers",
    "title": "A Virahanka-Fibonacci style sequence",
-   "hash": "ff171780",
+   "hash": "fae3ba9a",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12137,7 +12137,7 @@
    "kind": "help",
    "competency": "MATH.algebra.linear-intro",
    "title": "Solving a one-step equation",
-   "hash": "5686e6ee",
+   "hash": "d1d6fca5",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12615,7 +12615,7 @@
    "kind": "help",
    "competency": "MATH.geometry.polyhedra-euler",
    "title": "Euler's formula F + V − E = 2",
-   "hash": "b3d1eacc",
+   "hash": "f08a4966",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22472,7 +22472,7 @@
    "kind": "help",
    "competency": "MATH.number.percentage",
    "title": "Percentage of one quantity in another, and percentage change",
-   "hash": "10e1b7df",
+   "hash": "6e83a345",
    "source": "rule",
    "from": "steps",
    "classes": [
