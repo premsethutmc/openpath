@@ -16,7 +16,9 @@ defaults:
     shell: bash
 
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  # one-run-per-branch@1: keyed by branch name, so the run regen-commit starts (workflow_dispatch) and the pull request's
+  # run of the same branch are one group: the newer one stops the older one, and a branch never runs CI twice at once
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:

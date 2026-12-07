@@ -41,6 +41,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# cancel-superseded@1: a new push to the same branch stops this workflow's older run, so it does not hold runners
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 jobs:
   # regen@1: every generated learning file is regenerated with Node, in order (tools/regen.mjs), and must equal the commit.
   # CI never commits the result: a diff fails here and says to run `node tools/regen.mjs` and commit.
@@ -54,10 +58,9 @@ jobs:
       matrix:
         part:
           - { name: specs, steps: "specs" }
-          - { name: coverage, steps: "coverage" }
           - { name: compiled coverage, steps: "compile-coverage" }
-          - { name: review, steps: "review sync" }
-          - { name: the rest, steps: "library,problem-templates,families-parity,expansion,board-releases,explanation-review sync,grader bundle" }
+          # the three short parts (about 6 minutes together) share one runner
+          - { name: "coverage, review, the rest", steps: "coverage,review sync,library,problem-templates,families-parity,expansion,board-releases,explanation-review sync,grader bundle" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
