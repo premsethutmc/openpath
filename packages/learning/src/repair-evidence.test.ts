@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { phaseOf, problemOf, type Phase } from "./families";
+import { inPool, phaseOf, problemOf, type Phase } from "./families";
 import { machineReleaseOf } from "./machine-validation";
 import { independentAttempt } from "./evidence";
 import { moduleFor, question } from "./content";
@@ -42,8 +42,10 @@ test("the module's check, practice, transfer and retention questions do not reus
     const p = question(id).prompt;
     expect(p).not.toMatch(/(?:6 × 7|7 × 6|7 × 8|8 × 7|8 rows of 7|7 rows of 8)/);
   }
-  // The picture asks for one distinct fact. Its solution uses only nine groups of three.
-  expect(question(m.transfer[0]).prompt).toContain("9 plates, one in each row, with 3 laddoos on each plate");
+  // The contextual transfer stays in the multiplication-table family and its certified practice pool.
+  expect(inPool(m.transfer[0])).toBe(true);
+  expect(question(m.transfer[0]).competency).toBe(m.competency);
+  expect(question(m.transfer[0]).prompt).toBe("There are 9 rows of seats with 3 seats in every row. How many seats are there altogether?");
   expect(question(m.transfer[0]).answer).toBe("27");
   expect(problemOf(m.transfer[0])!.steps.filter(s => s.op === "multiply").map(s => s.inputs)).toEqual([[9, 3]]);
   const assignments: [string, Phase][] = [

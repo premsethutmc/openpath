@@ -776,7 +776,7 @@
     "gen:mul:12,8"
    ],
    "transfer": [
-    "gen:abgroup:9,3"
+    "gen:mul:9,3"
    ],
    "retention": [
     "gen:mul:7,12",
