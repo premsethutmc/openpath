@@ -19,13 +19,15 @@ import { fork } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { syllabusForClass, COVERAGE_COHORT, rehearse, sampleSkill, screen, slipById, SLIPS, type Outcome } from "../src/lab/rehearsal";
+import { syllabusForClass, COVERAGE_COHORT, rehearse, sampleSkill, rehearsingClass, screen, slipById, slipsFor, type Outcome } from "../src/lab/rehearsal";
 import { HALF_ODD, HALF_ODD_GROUP, fittingSkills, QUESTION_BUDGET, regressions, SCORING, scoreRecovery, type Measures } from "./class10-rehearsal-score";
 
 const arg = (k: string, d: string) => { const i = process.argv.indexOf(k); return i >= 0 ? process.argv[i + 1] : d; };
 const perSkill = Number(arg("--per-skill", "14")), seed = Number(arg("--seed", "2026")), jobs = Number(arg("--jobs", "2"));
 const worker = process.argv.includes("--worker"), accept = arg("--accept", ""), reportDir = arg("--report-dir", "");
 const grade = Number(arg("--class", "10"));
+const SLIPS = slipsFor(grade);
+rehearsingClass(grade);
 if (!Number.isInteger(grade) || grade < 1 || grade > 10) throw new Error("--class must be 1 through 10");
 const VERSION = `class${grade}-rehearsal@1`;
 const jsonName = `class${grade}-rehearsal.v1.json`, docName = `CLASS${grade}_REHEARSAL.md`;
@@ -35,7 +37,7 @@ const DOC = new URL(`../../../docs/audits/${docName}`, import.meta.url);
 // ── the plan: every skill, its sampled problems, and the (problem, slip) pairs where the slip changes the learner's answer ──
 const t0 = Date.now();
 const syllabus = worker ? [] : syllabusForClass(grade);
-const plan = syllabus.map((s) => ({ s, problems: sampleSkill(s, perSkill, seed, grade).map(screen) }));
+const plan = syllabus.map((s) => ({ s, problems: sampleSkill(s, perSkill, seed, grade).map((id) => screen(id, grade)) }));
 const pairs = plan.flatMap(({ s, problems }) => problems.flatMap((p) => p.slipped.filter((x) => x.changes).map((x) => ({
   skill: s.skill, qid: p.qid, slip: x.slip, exactAnswer: p.exact, slippedAnswer: x.text,
 }))));
