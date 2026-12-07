@@ -22611,7 +22611,7 @@
    "kind": "help",
    "competency": "MATH.number.division-remainders",
    "title": "Dividing by repeated subtraction",
-   "hash": "14c599af",
+   "hash": "d8cee119",
    "source": "rule",
    "from": "steps",
    "classes": [
