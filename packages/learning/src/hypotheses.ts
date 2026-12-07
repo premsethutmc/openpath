@@ -148,10 +148,10 @@ const obs = (a: Attempt, matches: string[]): HypothesisObservation => ({
 });
 
 /** Reuse content's declared misconception target or its worked-question family, never its title. */
-export function teachingMatchesMisconception(s: Strategy, original: string, explanation: string, competency: string, about: string | null): boolean {
+export function teachingMatchesMisconception(s: Strategy, original: string, explanation: string, competency: string, about: string | null, topicPredictions = false): boolean {
   const m = moduleFor(competency), originalProblem = problemOf(familyOf(original) ?? original.replace(/:(mc|w)$/, ""));
   if (s.scope && (!m || !originalProblem || !teachingScopeFor(m, s).accepts(originalProblem))) return false;
-  if (!diagnosticScopeAccepts(familyOf(original) ?? original, familyOf(s.guided) ?? s.guided, explanation) || !diagnosticScopeAccepts(familyOf(original) ?? original, familyOf(s.check) ?? s.check, explanation)) return false;
+  if (!diagnosticScopeAccepts(familyOf(original) ?? original, familyOf(s.guided) ?? s.guided, explanation, topicPredictions) || !diagnosticScopeAccepts(familyOf(original) ?? original, familyOf(s.check) ?? s.check, explanation, topicPredictions)) return false;
   if (isMisconceptionSpecific(s)) return addressedMisconception(s) === explanation;
   if (about === competency && question(original).competency !== competency) return true;
   const family = problemOf(familyOf(original) ?? "")?.family;

@@ -11644,6 +11644,1249 @@
    }
   },
   {
+   "competency": "MATH.sets-relations.cartesian-product",
+   "title": "Counting the elements of Cartesian products",
+   "chapter": [
+    {
+     "title": "Counting the elements of Cartesian products",
+     "text": [
+      "A × B is the set of all ordered pairs (a, b) with a ∈ A and b ∈ B. Each of the n(A) first entries goes with each of the n(B) second entries, so n(A × B) = n(A)·n(B)."
+     ],
+     "math": [
+      "A = {1, 2}, B = {a, b, c} and C = {10, 20, 30, 40, 50}. How many elements does A × B × C have?",
+      "Multiply: 2 × 3 × 5 = 30"
+     ],
+     "tip": "The numbers of elements were added; each choice from A goes with each choice from B and from C, so they multiply.",
+     "role": "concept",
+     "instance": "gen:apcartn:1,2,3,3"
+    },
+    {
+     "title": "Reading the sets from a Cartesian product",
+     "text": [
+      "In A × B every pair has its first entry from A and its second entry from B, and every combination appears.",
+      "To find A, collect the first entries of the pairs, writing each value once. To find B, collect the second entries."
+     ],
+     "math": [
+      "A × B = {(−3, −3), (−3, 0), (−3, 3), (−1, −3), (−1, 0), (−1, 3)}. Find the set B. Write its elements separated by commas.",
+      "Read the second entries of the pairs, each value once: −3, 0, 3"
+     ]
+    },
+    {
+     "title": "Writing out the ordered pairs (or triples) of a Cartesian product",
+     "text": [
+      "A × B is the set of all ordered pairs (a, b) with a ∈ A and b ∈ B; A × B × C is the set of all ordered triples (a, b, c). Order matters: (1, p) is not (p, 1).",
+      "Take the first element of the first set and pair it with every element of the second set. Then the next element. And so on. Check the count: n(A) × n(B) (× n(C))."
+     ],
+     "math": [
+      "A = {−1, 0, 1} and B = {p, q}. Which set is A × B?",
+      "Go through the first set and pair each element with every element of the next: {(−1, p), (−1, q), (0, p), (0, q), (1, p), (1, q)}",
+      "So the answer is {(−1, p), (−1, q), (0, p), (0, q), (1, p), (1, q)}"
+     ]
+    },
+    {
+     "title": "Equal ordered pairs",
+     "text": [
+      "(a, b) = (c, d) exactly when a = c AND b = d: the order of the entries matters, so each position is compared on its own.",
+      "Write first entry = first entry and second entry = second entry, then solve the two equations (together, if both contain x and y)."
+     ],
+     "math": [
+      "If (x/3 + 1, y − 2/3) = (5/3, −20/3), find x and y. Write the answer as (x, y).",
+      "Equal ordered pairs: equate the first entries and the second entries: two equations, one in each unknown",
+      "x = 3 × (2/3) = 2",
+      "Solving gives (x, y) = (2, −6)"
+     ]
+    }
+   ],
+   "diagnostics": [
+    "gen:apcartn:2,5,3,0",
+    "gen:apcartn:3,2,4,3",
+    "gen:apcartn:0,5,3,0"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "The method",
+       "text": [
+        "Count each set first (list it if it is in set-builder form), then multiply. A × B and B × A have the same number of pairs, but different pairs: (a, b) ≠ (b, a) unless a = b."
+       ],
+       "math": [
+        "A = {1, 2}, B = {a, b, c} and C = {10, 20, 30}. How many elements does A × B × C have?",
+        "Multiply: 2 × 3 × 3 = 18"
+       ],
+       "role": "worked-example",
+       "instance": "gen:apcartn:1,2,3,1"
+      }
+     ],
+     "guided": "gen:apcartn:2,5,5,0",
+     "check": "gen:apcartn:0,3,4,4"
+    },
+    {
+     "id": "grid",
+     "title": "A grid of pairs",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "A grid of pairs",
+       "text": [
+        "Draw a grid with a row for each element of A and a column for each element of B.",
+        "Each cell is one ordered pair, so the number of cells is rows × columns."
+       ],
+       "math": [
+        "A = {1, 2}, B = {a, b} and C = {b, c}. How many elements does (A × B) ∩ (A × C) have?",
+        "B ∩ C has 1 elements, and (A × B) ∩ (A × C) = A × (B ∩ C)",
+        "Multiply: 2 × 1 = 2"
+       ],
+       "widget": {
+        "type": "grid",
+        "rows": 2,
+        "cols": 2
+       },
+       "role": "strategy",
+       "instance": "gen:apcartn:3,2,2,1"
+      }
+     ],
+     "guided": "gen:apcartn:0,3,4,1",
+     "check": "gen:apcartn:1,3,2,0:mc"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "role": "misconception",
+       "instance": "gen:apcartn:1,2,3,0",
+       "title": "A common wrong answer",
+       "text": [
+        "A question: “A = {1, 2}, B = {a, b, c} and C = {10, 20}. How many elements does A × B × C have?” A common wrong answer is 7.",
+        "The numbers of elements were added. Each choice from A goes with each choice from B and from C, so they multiply."
+       ],
+       "math": [
+        "Not 7, but 12"
+       ]
+      }
+     ],
+     "guided": "gen:apcartn:0,3,4,0",
+     "check": "gen:apcartn:1,3,2,1:mc"
+    },
+    {
+     "requiresEducatorApproval": true,
+     "id": "read_ordered_pairs",
+     "title": "Read each position in an ordered pair",
+     "kind": "conceptual",
+     "needs": [],
+     "scope": {
+      "family": "apcartset"
+     },
+     "screens": [
+      {
+       "role": "concept",
+       "instance": "gen:apcartset:2,2,2,0,1",
+       "title": "Read B from the second position",
+       "text": [
+        "In A × B, each ordered pair starts with an element of A and ends with an element of B.",
+        "The pairs are (2, 0), (2, 3), (4, 0) and (4, 3). Their second entries are 0, 3, 0 and 3. List each value once to get B = {0, 3}. The first entries give A = {2, 4}."
+       ]
+      }
+     ],
+     "guided": "gen:apcartset:2,3,2,0,0",
+     "check": "gen:apcartset:3,2,4,5,1"
+    }
+   ],
+   "practice": [
+    "gen:apcartn:0,3,4,3",
+    "gen:apcartn:0,3,4,2:mc",
+    "gen:apcartn:1,3,2,4",
+    "gen:apcartset:2,3,-3,-3,0",
+    "gen:apcartl:2,2,2,-3",
+    "gen:apcarteq:0,4,3,2"
+   ],
+   "transfer": [
+    "gen:apcartn:1,3,2,2:w",
+    "gen:apcartl:2,2,2,-2:w"
+   ],
+   "retention": [
+    "gen:apcartn:3,2,4,2",
+    "gen:apcartset:2,2,3,4,1"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "apcartn",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "apcartn",
+     "version": "1.0.0"
+    },
+    {
+     "family": "apcartset",
+     "version": "1.0.0"
+    },
+    {
+     "family": "apcartl",
+     "version": "1.0.0"
+    },
+    {
+     "family": "apcarteq",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "apcartn",
+    "seed": [
+     1,
+     2,
+     3,
+     3
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:apcartn:1,2,3,3",
+     "gen:apcartn:1,2,3,0",
+     "gen:apcartn:1,2,3,1"
+    ]
+   }
+  },
+  {
+   "competency": "MATH.measurement.cones-spheres",
+   "title": "Slant height and surface area of a cone",
+   "chapter": [
+    {
+     "title": "Slant height and surface area of a cone",
+     "text": [
+      "Cut a cone's curved surface along a slant line and flatten it: it becomes a sector of a circle of radius l whose arc is the base circumference 2πr, so its area is ½ × 2πr × l = πrl."
+     ],
+     "math": [
+      "A right circular cone has a base radius of 14 cm and a height of 48 cm. Taking π = 22/7, find its curved surface area, in cm².",
+      "r² + h²: 14² + 48² = 2500",
+      "Slant height l: √2500 = 50",
+      "Curved surface πrl: 22/7 × 14 × 50 = 2200"
+     ],
+     "tip": "The height was used in πrl. The curved surface needs the slant height l, measured along the sloping side.",
+     "role": "concept",
+     "instance": "gen:amcone:3,2,0,1"
+    },
+    {
+     "title": "Volume of a cone",
+     "text": [
+      "A cone fits exactly three times into a cylinder with the same base and height, so its volume is one third of the cylinder's: ⅓πr²h.",
+      "If the slant height is given, find the height first with h = √(l² − r²). Then V = ⅓ × π × r² × h."
+     ],
+     "math": [
+      "A right circular cone has a base radius of 9 cm and a height of 40 cm. Taking π = 3.14, find its volume, in cm³.",
+      "Volume ⅓πr²h: ⅓ × 3.14 × 9² × 40 = 3391.2"
+     ]
+    },
+    {
+     "title": "Surface area and volume of a sphere or hemisphere",
+     "text": [
+      "A sphere's surface is exactly four circles of the same radius (4πr²), and its volume is 4/3 πr³. A hemisphere is half a sphere: curved surface 2πr², volume 2/3 πr³.",
+      "Halve a diameter to get the radius. For a solid hemisphere's total surface add the flat circle: 2πr² + πr² = 3πr²."
+     ],
+     "math": [
+      "A sphere has a radius of 24.5 cm. Taking π = 22/7, find its volume, in cm³.",
+      "Square the radius: 24.5 × 24.5 = 2401/4",
+      "Multiply by the radius again: 600.25 × 24.5 = 117649/8",
+      "Divide by the 7 in 22/7: 14706.125 ÷ 7 = 16807/8",
+      "Multiply by the 22 in 22/7: 22 × 2100.875 = 184877/4",
+      "Recall the volume rule: 4 → A sphere uses four thirds",
+      "Apply the sphere or hemisphere factor: 4 × 46219.25 = 184877",
+      "Volume: 184877 ÷ 3 = 61625.6666667"
+     ]
+    },
+    {
+     "title": "Hollow spheres and hemispherical bowls",
+     "text": [
+      "A hollow solid is the big solid with the small one taken out, so its volume is the difference of the two volumes.",
+      "Outer radius R = inner radius + thickness. Metal in a hollow sphere = 4/3 π(R³ − r³). In a hemispherical bowl = 2/3 π(R³ − r³). The bowl's total surface = 2πR² + 2πr² + π(R² − r²)."
+     ],
+     "math": [
+      "A hollow metal ball has an inner radius of 13 cm and an outer radius of 19 cm. Find the volume of metal in it, in cm³. Write the answer as a multiple of π and give only the number in front of π (for 52π, write 52; give the exact value, a fraction or mixed number is fine).",
+      "Square the outer radius: 19 × 19 = 361",
+      "Square the inner radius: 13 × 13 = 169",
+      "Cube the outer radius: 361 × 19 = 6859",
+      "Cube the inner radius: 169 × 13 = 2197",
+      "Subtract the inner cube from the outer cube: 6859 − 2197 = 4662",
+      "Recall the volume rule: 4 → A sphere has a volume factor of four thirds",
+      "Apply the volume factor: 4 × 4662 = 18648",
+      "Divide by three: 18648 ÷ 3 = 6216"
+     ]
+    }
+   ],
+   "diagnostics": [
+    "gen:amcone:0,4,0,0",
+    "gen:amcone:0,1,0,1",
+    "gen:amcone:2,1,1,2"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "The method",
+       "text": [
+        "Find the slant height first: l = √(r² + h²). Curved surface area = πrl. Total surface area = πrl + πr² = πr(l + r)."
+       ],
+       "math": [
+        "A right circular cone has a base radius of 14 cm and a height of 48 cm. Find its slant height, in cm.",
+        "r² + h²: 14² + 48² = 2500",
+        "Slant height l: √2500 = 50"
+       ],
+       "role": "worked-example",
+       "instance": "gen:amcone:3,2,0,0"
+      }
+     ],
+     "guided": "gen:amcone:6,1,1,1",
+     "check": "gen:amcone:0,1,0,2"
+    },
+    {
+     "id": "hidden_triangle",
+     "title": "The hidden right triangle",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "The hidden right triangle",
+       "text": [
+        "Slice the cone straight down through its tip: the radius, the height and the slant height form a right triangle.",
+        "The slant height is the hypotenuse, so l² = r² + h²."
+       ],
+       "math": [
+        "A right circular cone has a base radius of 40 cm and a height of 9 cm. Taking π = 3.14, find its total surface area, in cm².",
+        "r² + h²: 40² + 9² = 1681",
+        "Slant height l: √1681 = 41",
+        "Curved surface πrl: 3.14 × 40 × 41 = 5149.6",
+        "Base πr²: 3.14 × 40 × 40 = 5024",
+        "Total surface area: 5149.6 + 5024 = 10173.6"
+       ],
+       "widget": {
+        "type": "triangle",
+        "sides": [
+         "r = 40",
+         "l = ?",
+         "h = 9"
+        ],
+        "right": true
+       },
+       "role": "strategy",
+       "instance": "gen:amcone:6,1,1,2"
+      }
+     ],
+     "guided": "gen:amcone:5,1,1,2",
+     "check": "gen:amcone:2,1,1,0:mc"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "role": "misconception",
+       "instance": "gen:amcone:3,2,0,2",
+       "title": "A common wrong answer",
+       "text": [
+        "A question: “A right circular cone has a base radius of 14 cm and a height of 48 cm. Taking π = 22/7, find its total surface area, in cm².” A common wrong answer is 2728.",
+        "The height was used instead of the slant height in πrl."
+       ],
+       "math": [
+        "Not 2728, but 2816"
+       ]
+      }
+     ],
+     "guided": "gen:amcone:3,2,1,2",
+     "check": "gen:amcone:2,1,1,1:mc"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "role": "prerequisite",
+       "title": "What it uses",
+       "text": [
+        "Each step builds on another skill: Apply the Baudhayana-Pythagoras theorem and its converse. If a step is slow, practise that skill first.",
+        "Then the method is: Find the slant height first: l = √(r² + h²). Curved surface area = πrl. Total surface area = πrl + πr² = πr(l + r)."
+       ]
+      }
+     ],
+     "guided": "gen:amcone:1,2,0,0",
+     "check": "gen:amcone:5,1,1,1"
+    },
+    {
+     "requiresEducatorApproval": true,
+     "id": "metal_outside_cavity",
+     "title": "Measure just the metal",
+     "kind": "conceptual",
+     "needs": [],
+     "scope": {
+      "family": "amshell",
+      "parameters": [
+       {
+        "index": 2,
+        "values": [
+         0,
+         1
+        ]
+       }
+      ]
+     },
+     "addresses": "outer-only",
+     "screens": [
+      {
+       "role": "worked-example",
+       "instance": "gen:amshell:3,3,0",
+       "title": "Measure just the metal",
+       "text": [
+        "Imagine filling the cavity. The metal and the filling together make a solid ball of outer radius 6 cm. Removing the filling means subtracting a whole ball of inner radius 3 cm.",
+        "The outer volume is 288π cm³ and the cavity takes up 36π cm³. The metal occupies 252π cm³, so enter 252. For a hemispherical bowl, halve both volumes before subtracting."
+       ]
+      },
+      {
+       "role": "misconception",
+       "title": "What did the outside volume include?",
+       "instance": "gen:amshell:2,1,0",
+       "text": [
+        "An answer of 36 counts all the space inside the outer surface, including the empty middle. Subtract the volume of the cavity, a sphere with radius 2 cm. The metal occupies 76π/3 cm³, so enter 76/3."
+       ]
+      }
+     ],
+     "guided": "gen:amshell:2,1,1",
+     "check": "gen:amshell:3,1,0"
+    }
+   ],
+   "practice": [
+    "gen:amcone:1,2,0,2",
+    "gen:amcone:5,1,0,1:mc",
+    "gen:amcone:4,2,1,2",
+    "gen:amconev:6,1,0,1",
+    "gen:amsph:7,0,1,1",
+    "gen:amshell:20,3,0"
+   ],
+   "transfer": [
+    "gen:amcone:0,3,0,1:w",
+    "gen:amconev:1,5,0,1:w",
+    "gen:amsph:4,0,1,1:w"
+   ],
+   "retention": [
+    "gen:amcone:0,4,0,1",
+    "gen:amconev:1,5,0,0:mc"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "amcone",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "amcone",
+     "version": "1.0.0"
+    },
+    {
+     "family": "amconev",
+     "version": "1.0.0"
+    },
+    {
+     "family": "amsph",
+     "version": "1.0.0"
+    },
+    {
+     "family": "amshell",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "amcone",
+    "seed": [
+     3,
+     2,
+     0,
+     1
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:amcone:3,2,0,1",
+     "gen:amcone:3,2,0,2",
+     "gen:amcone:3,2,0,0"
+    ]
+   }
+  },
+  {
+   "competency": "MATH.geometry.similarity",
+   "title": "Unknown side of similar triangles",
+   "chapter": [
+    {
+     "title": "Unknown side of similar triangles",
+     "text": [
+      "Similar triangles have the same shape: matching angles are equal and every side is multiplied by the same scale factor."
+     ],
+     "math": [
+      "ΔABC ~ ΔPQR (A matches P, B matches Q and C matches R). AB = 3 cm, BC = 6 cm, CA = 7 cm and PQ = 7.5 cm. Find QR, in cm.",
+      "Scale factor PQ ÷ AB: 7.5 ÷ 3 = 2.5",
+      "Multiply the matching side: 6 × 2.5 = 15"
+     ],
+     "tip": "The same amount (4.5 cm) was added to every side. Similar triangles are scaled by multiplying: every side is × 2.5.",
+     "role": "concept",
+     "instance": "gen:amsim:8,5,1,0"
+    },
+    {
+     "title": "The basic proportionality theorem",
+     "text": [
+      "A line parallel to one side of a triangle cuts off a smaller triangle of the same shape, so it divides the other two sides in the same ratio.",
+      "Use AD/DB = AE/EC for the parts of the sides, or AD/AB = AE/AC = DE/BC when a whole side is involved. Cross-multiply to find the unknown."
+     ],
+     "math": [
+      "In ΔABC, D is on AB and E is on AC with DE ∥ BC. AD = 1 cm, DB = 9 cm and AE = 4 cm. Find EC, in cm.",
+      "Equal ratios: AD/DB = AE/EC, so 1/9 = 4/EC",
+      "Cross-multiply: the product: 4 × 9 = 36",
+      "EC = that product ÷ AD: 36 ÷ 1 = 36"
+     ],
+     "role": "worked-example",
+     "instance": "gen:ambpt:0,1,9,4"
+    },
+    {
+     "title": "Areas of similar triangles",
+     "text": [
+      "If every side is multiplied by k, every height is multiplied by k too, so the area (½ × base × height) is multiplied by k².",
+      "Area ratio = (side ratio)². To go from areas to sides, take the square root of the area ratio."
+     ],
+     "math": [
+      "Two triangles are similar, and their corresponding sides are in the ratio 3 : 5. The area of the smaller triangle is 63 cm². Find the area of the larger triangle, in cm².",
+      "Square of the smaller ratio number: 3 × 3 = 9",
+      "Square of the larger ratio number: 5 × 5 = 25",
+      "Ratio: areas are in the ratio 3² : 5² = 9 : 25",
+      "Divide by the smaller ratio number: 63 ÷ 9 = 7",
+      "Times the larger ratio number: 7 × 25 = 175",
+      "Area of the larger triangle: 63 × 25/9 = 175"
+     ],
+     "role": "worked-example",
+     "instance": "gen:amsarea:0,3,5,7"
+    },
+    {
+     "title": "Which similarity criterion applies: AA, SSS, SAS, or not similar?",
+     "text": [
+      "Two triangles are similar when their angles are equal and their sides are in the same ratio. It is enough to show AA (two pairs of equal angles), SSS (all three side ratios equal) or SAS (two side ratios equal and the angles between those sides equal).",
+      "Divide each side of ΔPQR by the matching side of ΔABC. Three equal ratios: SSS. Two equal ratios with the angle between them equal: SAS. Two equal angles: AA. Otherwise the facts do not show similarity."
+     ],
+     "math": [
+      "In ΔABC and ΔPQR (A matches P, B matches Q, C matches R): AB = 8 cm, PQ = 20 cm; AC = 12 cm, PR = 30 cm; ∠A = ∠P = 65°. Using only the stated facts, which similarity criterion (AA, SSS or SAS) applies? Choose \"Not shown to be similar\" if none applies without deriving additional facts.",
+      "Side ratio, top ÷ common factor: 20 ÷ 4 = 5",
+      "Side ratio, bottom ÷ common factor: 8 ÷ 4 = 2",
+      "Side ratio, top ÷ common factor: 30 ÷ 6 = 5",
+      "Side ratio, bottom ÷ common factor: 12 ÷ 6 = 2",
+      "PQ/AB = 20/8 = 5/2; PR/AC = 30/12 = 5/2",
+      "Two pairs of sides in the same ratio and the angles between them equal: SAS",
+      "So the answer is: Similar by SAS"
+     ],
+     "role": "worked-example",
+     "instance": "gen:amsimc:2,2,3"
+    },
+    {
+     "title": "Unknown angles from AA similarity",
+     "text": [
+      "If two angles of one triangle equal two angles of another, the third angles are equal too (each triangle's angles add to 180°): the triangles are similar (AA), and matching vertices have equal angles.",
+      "Match the vertices (A with P, B with Q, C with R). The angle you want equals its partner in the other triangle. Find a missing one as 180° minus the other two."
+     ],
+     "math": [
+      "In ΔABC and ΔPQR, ∠A = ∠P = 45° and ∠B = ∠Q = 80°. The triangles are similar by AA. What is ∠R, in degrees?",
+      "Two pairs of equal angles: similar by AA, so ∠R = ∠C",
+      "180° take away the first angle: 180 − 45 = 135",
+      "Take away the other known angle: 135 − 80 = 55",
+      "Angle sum: 180 − 45 − 80 = 55"
+     ],
+     "role": "worked-example",
+     "instance": "gen:amsimang:0,45,80"
+    },
+    {
+     "title": "Altitudes and perimeters of similar triangles",
+     "text": [
+      "In similar triangles every length (side, altitude, median, perimeter) is multiplied by the same scale factor k. Areas are multiplied by k².",
+      "Find the scale factor from the sides (or as the square root of the area ratio) and multiply the given length by it."
+     ],
+     "math": [
+      "Two similar triangles have corresponding sides in the ratio 8 : 7. The altitude of the first triangle is 51 cm. What is the corresponding altitude of the second, in cm?",
+      "Altitudes are in the same ratio as the sides: 8 : 7",
+      "Times the second number of the ratio: 51 × 7 = 357",
+      "Divide by the first number of the ratio: 357 ÷ 8 = 44.625"
+     ],
+     "role": "worked-example",
+     "instance": "gen:amalt:0,8,7,51"
+    },
+    {
+     "title": "Using the converses of the BPT and the angle bisector theorem",
+     "text": [
+      "Converse of the BPT: if a line divides two sides of a triangle in the same ratio, it is parallel to the third side. Converse of the angle bisector theorem: if D on BC divides it so that BD/DC = AB/AC, then AD bisects ∠A.",
+      "Work out the two ratios as fractions (or decimals) and compare. Equal: the conclusion of the converse holds. Not equal: it fails."
+     ],
+     "math": [
+      "In ΔABC, D is on AB and E is on AC, with AD = 8 cm, DB = 7 cm, AE = 20 cm and EC = 17.5 cm. Which statement is true?",
+      "The first ratio: 8 ÷ 7 = 8/7",
+      "The second ratio: 20 ÷ 17.5 = 8/7",
+      "8/7 = 8/7 and 20/17.5 = 8/7: equal",
+      "So the answer is: DE ∥ BC (by the converse of the basic proportionality theorem)"
+     ],
+     "role": "worked-example",
+     "instance": "gen:ambptc:0,8,7,2,0"
+    }
+   ],
+   "diagnostics": [
+    "gen:amsim:7,2,3,2",
+    "gen:amsim:2,9,2,1",
+    "gen:amsim:9,9,0,2"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "The method",
+       "text": [
+        "Match the sides from the order of the letters (AB ↔ PQ, BC ↔ QR, CA ↔ RP). Scale factor = PQ ÷ AB. Multiply the matching side by it."
+       ],
+       "math": [
+        "ΔABC ~ ΔPQR (A matches P, B matches Q and C matches R). AB = 3 cm, BC = 5 cm, CA = 7 cm and PQ = 10.5 cm. Find the perimeter of ΔPQR, in cm.",
+        "Scale factor PQ ÷ AB: 10.5 ÷ 3 = 3.5",
+        "Perimeter of ΔABC: 3 + 5 + 7 = 15",
+        "Perimeters scale by the same factor: perimeter of ΔPQR: 15 × 3.5 = 52.5"
+       ],
+       "role": "worked-example",
+       "instance": "gen:amsim:4,7,1,2"
+      }
+     ],
+     "guided": "gen:amsim:8,5,1,1",
+     "check": "gen:amsim:8,5,1,2"
+    },
+    {
+     "id": "proportion",
+     "title": "Write a proportion",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Write a proportion",
+       "text": [
+        "Write PQ/AB = QR/BC, put in the numbers you know and cross-multiply.",
+        "Check: the larger triangle should have the larger sides."
+       ],
+       "math": [
+        "ΔABC ~ ΔPQR (A matches P, B matches Q and C matches R). AB = 7 cm, BC = 8 cm, CA = 10 cm and PQ = 8.75 cm. Find QR, in cm.",
+        "Scale factor PQ ÷ AB: 8.75 ÷ 7 = 1.25",
+        "Multiply the matching side: 8 × 1.25 = 10"
+       ],
+       "role": "strategy",
+       "instance": "gen:amsim:11,5,2,0"
+      }
+     ],
+     "guided": "gen:amsim:6,7,2,0",
+     "check": "gen:amsim:4,7,1,0:mc"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "role": "misconception",
+       "instance": "gen:amsim:11,5,2,1",
+       "title": "A common wrong answer",
+       "text": [
+        "A question: “ΔABC ~ ΔPQR (A matches P, B matches Q and C matches R). AB = 7 cm, BC = 8 cm, CA = 10 cm and PQ = 8.75 cm. Find RP, in cm.” A common wrong answer is 11.75.",
+        "The same amount (1.75 cm) was added to every side. Similar triangles are scaled by multiplying: every side is × 1.25."
+       ],
+       "math": [
+        "Not 11.75, but 12.5"
+       ]
+      }
+     ],
+     "guided": "gen:amsim:0,3,1,0",
+     "check": "gen:amsim:9,9,0,0:mc"
+    },
+    {
+     "requiresEducatorApproval": true,
+     "id": "scale_base_and_height",
+     "title": "Scale both the base and the height",
+     "kind": "conceptual",
+     "needs": [],
+     "scope": {
+      "family": "amsarea",
+      "parameters": [
+       {
+        "index": 0,
+        "values": [
+         0
+        ]
+       }
+      ]
+     },
+     "addresses": "linear",
+     "screens": [
+      {
+       "role": "worked-example",
+       "instance": "gen:amsarea:0,2,3,4",
+       "title": "Scale both the base and the height",
+       "text": [
+        "Similar triangles stretch by the same factor along the base and the perpendicular height. The area is half their product, so the length factor enters twice.",
+        "Here the corresponding sides are in the ratio 2 to 3. Multiply the smaller area of 16 cm² by 3/2 twice. The larger area is 36 cm². Multiplying once would stretch only the base."
+       ]
+      },
+      {
+       "role": "misconception",
+       "title": "Stretch the triangle in both directions",
+       "instance": "gen:amsarea:0,1,2,1",
+       "text": [
+        "Doubling only the base would change 1 cm² to 2 cm². In the similar triangle the height doubles too. The area is 4 cm²."
+       ]
+      }
+     ],
+     "guided": "gen:amsarea:0,2,3,10",
+     "check": "gen:amsarea:0,3,4,8"
+    },
+    {
+     "requiresEducatorApproval": true,
+     "id": "recover_length_scale",
+     "title": "Recover the length scale from areas",
+     "kind": "conceptual",
+     "needs": [],
+     "scope": {
+      "family": "amsarea",
+      "parameters": [
+       {
+        "index": 0,
+        "values": [
+         1
+        ]
+       }
+      ]
+     },
+     "addresses": "area-ratio-for-sides",
+     "screens": [
+      {
+       "role": "worked-example",
+       "instance": "gen:amsarea:1,2,3,4",
+       "title": "Recover the length scale from areas",
+       "text": [
+        "The larger triangle has area 36 cm² and the smaller has area 16 cm². Both the base and the height grew, so their shared length factor multiplied by itself gives 36/16.",
+        "The positive square root is 3/2. The corresponding side grows from 2 cm to 3 cm. Using the whole area factor on a side would count the stretch twice."
+       ]
+      },
+      {
+       "role": "misconception",
+       "title": "Check the side against the area",
+       "instance": "gen:amsarea:1,1,2,10",
+       "text": [
+        "An answer of 12 cm would scale the 3 cm side by four. That would scale the area by sixteen. The area only grew from 10 cm² to 40 cm², so double the side to get 6 cm."
+       ]
+      }
+     ],
+     "guided": "gen:amsarea:1,3,8,5",
+     "check": "gen:amsarea:1,4,7,12"
+    }
+   ],
+   "practice": [
+    "gen:amsim:4,3,0,2",
+    "gen:amsim:9,5,2,0:mc",
+    "gen:amsim:0,3,1,1",
+    "gen:ambpt:1,11,9,2",
+    "gen:amsarea:1,1,6,11",
+    "gen:amsimc:2,2,2",
+    "gen:amsimang:1,35,50",
+    "gen:amalt:1,1,5,58",
+    "gen:ambptc:1,9,8,3,0"
+   ],
+   "transfer": [
+    "gen:amsim:4,3,0,1:w",
+    "gen:ambpt:1,8,6,14:w",
+    "gen:amsarea:1,3,8,6:w"
+   ],
+   "retention": [
+    "gen:amsim:6,7,2,2",
+    "gen:ambpt:1,9,6,21:mc"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "amsim",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "amsim",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ambpt",
+     "version": "1.0.0"
+    },
+    {
+     "family": "amsarea",
+     "version": "1.0.0"
+    },
+    {
+     "family": "amsimc",
+     "version": "1.0.0"
+    },
+    {
+     "family": "amsimang",
+     "version": "1.0.0"
+    },
+    {
+     "family": "amalt",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ambptc",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "amsim",
+    "seed": [
+     8,
+     5,
+     1,
+     0
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:amsim:8,5,1,0",
+     "gen:amsim:11,5,2,1",
+     "gen:amsim:4,7,1,2"
+    ]
+   }
+  },
+  {
+   "competency": "MATH.trigonometry.ratios",
+   "title": "Evaluating expressions with standard angles",
+   "chapter": [
+    {
+     "title": "Evaluating expressions with standard angles",
+     "text": [
+      "The ratios of 30°, 45° and 60° come from two triangles: half an equilateral triangle of side 2 (sides 1, √3, 2) and half a square of side 1 (sides 1, 1, √2)."
+     ],
+     "math": [
+      "Find the exact value of sin 45° sin 30°.",
+      "Recall the standard angle value: sin 45° = √2/2",
+      "Recall the standard angle value: sin 30° = 1/2",
+      "Write the exact result: (√2/2) × (1/2) = √2/4"
+     ],
+     "widget": {
+      "type": "table",
+      "head": [
+       "θ",
+       "0°",
+       "30°",
+       "45°",
+       "60°",
+       "90°"
+      ],
+      "rows": [
+       [
+        "sin θ",
+        "0",
+        "1/2",
+        "√2/2",
+        "√3/2",
+        "1"
+       ],
+       [
+        "cos θ",
+        "1",
+        "√3/2",
+        "√2/2",
+        "1/2",
+        "0"
+       ],
+       [
+        "tan θ",
+        "0",
+        "√3/3",
+        "1",
+        "√3",
+        "not defined"
+       ]
+      ]
+     },
+     "tip": "The values of sin and cos were swapped (and tan taken as cot): for example sin 30° = 1/2 and cos 30° = √3/2.",
+     "role": "concept",
+     "instance": "gen:anstd:0,2,0,1,2"
+    },
+    {
+     "title": "Finding the other trigonometric ratios from one",
+     "text": [
+      "A ratio fixes the shape of the right triangle: sin θ = 3/5 means opposite : hypotenuse = 3 : 5, whatever the size (similar triangles). Pythagoras gives the third side, and then every ratio can be read off.",
+      "Draw a right triangle with the two given sides, find the third by Pythagoras, then write the asked ratio (opposite, adjacent, hypotenuse) and rationalise any surd in the denominator."
+     ],
+     "math": [
+      "If cos θ = 4/9, where θ is an acute angle, find cot θ. Give the exact value.",
+      "Read the given sides: cos θ = 4/9",
+      "Square the first given side: 4 × 4 = 16",
+      "Square the second given side: 9 × 9 = 81",
+      "Find the square of the missing side: 81 − 16 = 65",
+      "Take the positive square root: √65 = √65",
+      "Form the requested ratio: cot θ is 4 divided by √65, which simplifies to 4√65/65"
+     ]
+    },
+    {
+     "title": "Complementary angles: sin(…) = cos(…)",
+     "text": [
+      "In a right triangle the two acute angles add to 90°, and the side opposite one is adjacent to the other. So sin x = cos(90° − x): the sine of an angle is the cosine of its complement.",
+      "If sin(first angle) = cos(second angle) with both acute, the angles add to 90°. Write that equation in A and solve it."
+     ],
+     "math": [
+      "If sin(2A − 18°) = cos(A + 24°), where both angles are acute, find A in degrees.",
+      "cos y = sin(90° − y), so the angles are complementary: 2A − 18° + A + 24° = 90°",
+      "Numbers to the other side: 90 − (−18) = 108",
+      "… and the second number: 108 − 24 = 84",
+      "The A's together: 2 + 1 = 3",
+      "A: 84 ÷ 3 = 28",
+      "3A = 84°, so A = 28°"
+     ],
+     "widget": {
+      "type": "triangle",
+      "right": true,
+      "sides": [
+       "",
+       "",
+       ""
+      ],
+      "angles": [
+       "",
+       "x",
+       "90° − x"
+      ]
+     }
+    },
+    {
+     "title": "Simplifying with complementary angles",
+     "text": [
+      "For complementary angles θ and 90° − θ: sin(90° − θ) = cos θ, cos(90° − θ) = sin θ, tan(90° − θ) = cot θ, cot(90° − θ) = tan θ, sec(90° − θ) = cosec θ, cosec(90° − θ) = sec θ.",
+      "Spot the pairs of angles that add up to 90°, rewrite one function of each pair as the co-function of the other angle, and simplify (a ratio of equal values is 1. Tan θ × cot θ = 1. Sin²θ + cos²θ = 1)."
+     ],
+     "math": [
+      "Without using tables, find the value of 2 sin 50° ÷ cos 40° + tan 65° ÷ cot 25°.",
+      "The two angles together: 50 + 40 = 90",
+      "Use cos(90° − θ) = sin θ and cot(90° − θ) = tan θ",
+      "So the value is 3"
+     ]
+    },
+    {
+     "title": "Reading trigonometric tables (degrees, minutes, mean differences)",
+     "text": [
+      "A table gives each ratio to four decimal places for every 6′. For the minutes in between, the mean-difference columns give the small change to add (for sine and tangent, which increase) or to subtract (for cosine, which decreases).",
+      "Find the row of the degrees and the column of the largest multiple of 6′ not above the minutes. Read the value. Then read the mean difference for the extra minutes in the same row and add it (subtract for cosines) in the last decimal place."
+     ],
+     "math": [
+      "Using the table of natural sines in the picture (with its mean differences), find sin 46°32′.",
+      "In the 46° row, under 30′: 0.7254",
+      "The mean differences are in the fourth decimal place: ten-thousandths, 1 part in 10 000",
+      "The extra minutes: 32 − 30 = 2",
+      "The mean difference as a decimal: 4 ÷ 10 000 = 0.0004",
+      "Correct the value read: 0.7254 + 0.0004 = 0.7258",
+      "Add the mean difference for 2′ (4 in the last place): 0.7258"
+     ]
+    }
+   ],
+   "diagnostics": [
+    "gen:anstd:1,3,0,3,4",
+    "gen:anstd:0,3,0,1,1",
+    "gen:anstd:1,2,1,0,3"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "The method",
+       "text": [
+        "Write down each value (sin 30° = 1/2, sin 45° = √2/2, sin 60° = √3/2, cos the reverse order, tan = sin ÷ cos), then do the arithmetic with surds exactly."
+       ],
+       "math": [
+        "Find the exact value of sin²45° + sin²30°.",
+        "Recall the standard angle value: sin 45° = √2/2",
+        "Recall the standard angle value: sin 30° = 1/2",
+        "Square this value: (√2/2)² = 1/2",
+        "Square this value: (1/2)² = 1/4",
+        "Combine the two rational values: 0.5 + 0.25 = 0.75",
+        "Write the exact result: (1/2) + (1/4) = 3/4"
+       ],
+       "widget": {
+        "type": "table",
+        "head": [
+         "θ",
+         "0°",
+         "30°",
+         "45°",
+         "60°",
+         "90°"
+        ],
+        "rows": [
+         [
+          "sin θ",
+          "0",
+          "1/2",
+          "√2/2",
+          "√3/2",
+          "1"
+         ],
+         [
+          "cos θ",
+          "1",
+          "√3/2",
+          "√2/2",
+          "1/2",
+          "0"
+         ],
+         [
+          "tan θ",
+          "0",
+          "√3/3",
+          "1",
+          "√3",
+          "not defined"
+         ]
+        ]
+       },
+       "role": "worked-example",
+       "instance": "gen:anstd:0,2,0,1,3"
+      }
+     ],
+     "guided": "gen:anstd:1,2,2,3,0",
+     "check": "gen:anstd:1,2,2,3,3"
+    },
+    {
+     "id": "hand",
+     "title": "The square-root pattern",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "The square-root pattern",
+       "text": [
+        "For 0°, 30°, 45°, 60°, 90°, sin θ = √0/2, √1/2, √2/2, √3/2, √4/2.",
+        "cos θ is the same list backwards, and tan θ = sin θ ÷ cos θ."
+       ],
+       "math": [
+        "Find the exact value of tan 45° − sin 60°.",
+        "Recall the standard angle value: tan 45° = 1",
+        "Recall the standard angle value: sin 60° = √3/2",
+        "Write the exact result: (1) − (√3/2) = (2 − √3)/2"
+       ],
+       "role": "strategy",
+       "instance": "gen:anstd:2,2,0,3,1"
+      }
+     ],
+     "guided": "gen:anstd:2,2,0,3,2",
+     "check": "gen:anstd:1,2,2,3,2:mc"
+    },
+    {
+     "id": "triangles",
+     "title": "Draw the two triangles",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Draw the two triangles",
+       "text": [
+        "Cut an equilateral triangle of side 2 in half: the half has sides 1, √3 and 2 and angles 30°, 60°, 90°.",
+        "Cut a unit square along its diagonal: sides 1, 1, √2 and angles 45°, 45°, 90°. Read any ratio off these."
+       ],
+       "math": [
+        "Find the exact value of tan²45° + sin²60°.",
+        "Recall the standard angle value: tan 45° = 1",
+        "Recall the standard angle value: sin 60° = √3/2",
+        "Square this value: (1)² = 1",
+        "Square this value: (√3/2)² = 3/4",
+        "Combine the two rational values: 1 + 0.75 = 1.75",
+        "Write the exact result: (1) + (3/4) = 7/4"
+       ],
+       "role": "strategy",
+       "instance": "gen:anstd:2,2,0,3,3"
+      }
+     ],
+     "guided": "gen:anstd:0,1,0,3,2",
+     "check": "gen:anstd:0,3,0,2,4"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "role": "misconception",
+       "instance": "gen:anstd:1,2,2,3,1",
+       "title": "A common wrong answer",
+       "text": [
+        "A question: “Find the exact value of cos 45° − tan 60°.” A common wrong answer is (3√2 − 2√3)/6.",
+        "The values of sin and cos were swapped (and tan taken as cot): for example sin 30° = 1/2 and cos 30° = √3/2."
+       ],
+       "math": [
+        "Not (3√2 − 2√3)/6, but (√2 − 2√3)/2"
+       ]
+      }
+     ],
+     "guided": "gen:anstd:0,2,0,4,2",
+     "check": "gen:anstd:0,2,2,3,2:mc"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "role": "prerequisite",
+       "title": "What it uses",
+       "text": [
+        "Each step builds on another skill: Simplify radicals. If a step is slow, practise that skill first.",
+        "Then the method is: Write down each value (sin 30° = 1/2, sin 45° = √2/2, sin 60° = √3/2, cos the reverse order, tan = sin ÷ cos), then do the arithmetic with surds exactly."
+       ]
+      }
+     ],
+     "guided": "gen:anstd:1,0,0,2,4",
+     "check": "gen:anstd:0,2,2,3,3"
+    },
+    {
+     "requiresEducatorApproval": true,
+     "id": "label_legs_from_theta",
+     "title": "Label the legs from the marked angle",
+     "kind": "conceptual",
+     "needs": [],
+     "scope": {
+      "family": "anratio",
+      "parameters": [
+       {
+        "index": 0,
+        "values": [
+         2
+        ]
+       }
+      ]
+     },
+     "addresses": "opposite-adjacent-swapped",
+     "screens": [
+      {
+       "role": "worked-example",
+       "instance": "gen:anratio:2,3,4,0",
+       "title": "Label the legs from the marked angle",
+       "text": [
+        "Start at θ. The leg across from θ is opposite. The leg that touches θ and is not the hypotenuse is adjacent. Tangent is opposite divided by adjacent, so a tangent of 3/4 lets us draw those legs as 3 and 4 respectively.",
+        "The hypotenuse is 5 by Pythagoras. Sine uses opposite over hypotenuse, so sin θ is 3/5. For sec θ, use hypotenuse over adjacent. Keep the labels fixed when the requested ratio changes."
+       ]
+      },
+      {
+       "role": "misconception",
+       "title": "Which leg did the numerator measure?",
+       "instance": "gen:anratio:2,4,3,0",
+       "text": [
+        "With tangent 4/3, the opposite leg can be 4 and the adjacent leg 3. Using 3/5 for sine would put the adjacent leg over the hypotenuse. The opposite leg gives 4/5."
+       ]
+      }
+     ],
+     "guided": "gen:anratio:2,3,5,4",
+     "check": "gen:anratio:2,5,7,0"
+    }
+   ],
+   "practice": [
+    "gen:anstd:0,2,0,4,4",
+    "gen:anstd:0,3,0,2,1:mc",
+    "gen:anstd:2,1,2,2,4",
+    "gen:anratio:2,2,7,3",
+    "gen:ancompa:2,4,1,8",
+    "gen:ancomps:1,64,2,5",
+    "gen:antable:0,58,7,5"
+   ],
+   "transfer": [
+    "gen:anstd:0,2,2,3,0:w"
+   ],
+   "retention": [
+    "gen:anstd:2,2,0,3,0",
+    "gen:anratio:2,2,7,4:mc"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "anstd",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "anstd",
+     "version": "1.0.0"
+    },
+    {
+     "family": "anratio",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ancompa",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ancomps",
+     "version": "1.0.0"
+    },
+    {
+     "family": "antable",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "anstd",
+    "seed": [
+     0,
+     2,
+     0,
+     1,
+     2
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:anstd:0,2,0,1,2",
+     "gen:anstd:1,2,2,3,1",
+     "gen:anstd:0,2,0,1,3"
+    ]
+   }
+  },
+  {
    "competency": "MATH.algebra.variables",
    "title": "The value of y = mx + c for a given x",
    "chapter": [
@@ -50918,6 +52161,7 @@
      "math": [
       "Let f(x) = −3x − 4 and g(x) = 2x + 2. Find (f + g)(−3).",
       "f(−3) = 5",
+      "2 × −3 = −6",
       "g(−3) = −4",
       "Combine: 1"
      ]
@@ -52535,6 +53779,7 @@
       "y₁ − y₂: 0 − 2 = −2",
       "x₃(y₁ − y₂): 0 × (−2) = 0",
       "The right side: 4 − 0 = 4",
+      "Check using equal slopes: (y₂ − y₁)(x₃ − x₁): 2 × 2 = 4",
       "The area of the triangle must be 0: 4k = 4",
       "Divide to find k: 4 ÷ 4 = 1",
       "k = 4 ÷ 4 = 1"
@@ -53028,239 +54273,6 @@
      "gen:alangle:3,74",
      "gen:alangle:3,18",
      "gen:alangle:2,133"
-    ]
-   }
-  },
-  {
-   "competency": "MATH.measurement.cones-spheres",
-   "title": "Slant height and surface area of a cone",
-   "chapter": [
-    {
-     "title": "Slant height and surface area of a cone",
-     "text": [
-      "Cut a cone's curved surface along a slant line and flatten it: it becomes a sector of a circle of radius l whose arc is the base circumference 2πr, so its area is ½ × 2πr × l = πrl."
-     ],
-     "math": [
-      "A right circular cone has a base radius of 14 cm and a height of 48 cm. Taking π = 22/7, find its curved surface area, in cm².",
-      "r² + h²: 14² + 48² = 2500",
-      "Slant height l: √2500 = 50",
-      "Curved surface πrl: 22/7 × 14 × 50 = 2200"
-     ],
-     "tip": "The height was used in πrl. The curved surface needs the slant height l, measured along the sloping side.",
-     "role": "concept",
-     "instance": "gen:amcone:3,2,0,1"
-    },
-    {
-     "title": "Volume of a cone",
-     "text": [
-      "A cone fits exactly three times into a cylinder with the same base and height, so its volume is one third of the cylinder's: ⅓πr²h.",
-      "If the slant height is given, find the height first with h = √(l² − r²). Then V = ⅓ × π × r² × h."
-     ],
-     "math": [
-      "A right circular cone has a base radius of 9 cm and a height of 40 cm. Taking π = 3.14, find its volume, in cm³.",
-      "Volume ⅓πr²h: ⅓ × 3.14 × 9² × 40 = 3391.2"
-     ]
-    },
-    {
-     "title": "Surface area and volume of a sphere or hemisphere",
-     "text": [
-      "A sphere's surface is exactly four circles of the same radius (4πr²), and its volume is 4/3 πr³. A hemisphere is half a sphere: curved surface 2πr², volume 2/3 πr³.",
-      "Halve a diameter to get the radius. For a solid hemisphere's total surface add the flat circle: 2πr² + πr² = 3πr²."
-     ],
-     "math": [
-      "A sphere has a radius of 24.5 cm. Taking π = 22/7, find its volume, in cm³.",
-      "Square the radius: 24.5 × 24.5 = 2401/4",
-      "Multiply by the radius again: 600.25 × 24.5 = 117649/8",
-      "Divide by the 7 in 22/7: 14706.125 ÷ 7 = 16807/8",
-      "Multiply by the 22 in 22/7: 22 × 2100.875 = 184877/4",
-      "Recall the volume rule: 4 → A sphere uses four thirds",
-      "Apply the sphere or hemisphere factor: 4 × 46219.25 = 184877",
-      "Volume: 184877 ÷ 3 = 61625.6666667"
-     ]
-    },
-    {
-     "title": "Hollow spheres and hemispherical bowls",
-     "text": [
-      "A hollow solid is the big solid with the small one taken out, so its volume is the difference of the two volumes.",
-      "Outer radius R = inner radius + thickness. Metal in a hollow sphere = 4/3 π(R³ − r³). In a hemispherical bowl = 2/3 π(R³ − r³). The bowl's total surface = 2πR² + 2πr² + π(R² − r²)."
-     ],
-     "math": [
-      "A hollow metal ball has an inner radius of 13 cm and an outer radius of 19 cm. Find the volume of metal in it, in cm³. Write the answer as a multiple of π and give only the number in front of π (for 52π, write 52; give the exact value, a fraction or mixed number is fine).",
-      "Square the outer radius: 19 × 19 = 361",
-      "Square the inner radius: 13 × 13 = 169",
-      "Cube the outer radius: 361 × 19 = 6859",
-      "Cube the inner radius: 169 × 13 = 2197",
-      "Subtract the inner cube from the outer cube: 6859 − 2197 = 4662",
-      "Recall the volume rule: 4 → A sphere has a volume factor of four thirds",
-      "Apply the volume factor: 4 × 4662 = 18648",
-      "Divide by three: 18648 ÷ 3 = 6216"
-     ]
-    }
-   ],
-   "diagnostics": [
-    "gen:amcone:0,4,0,0",
-    "gen:amcone:0,1,0,1",
-    "gen:amcone:2,1,1,2"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Find the slant height first: l = √(r² + h²). Curved surface area = πrl. Total surface area = πrl + πr² = πr(l + r)."
-       ],
-       "math": [
-        "A right circular cone has a base radius of 14 cm and a height of 48 cm. Find its slant height, in cm.",
-        "r² + h²: 14² + 48² = 2500",
-        "Slant height l: √2500 = 50"
-       ],
-       "role": "worked-example",
-       "instance": "gen:amcone:3,2,0,0"
-      }
-     ],
-     "guided": "gen:amcone:6,1,1,1",
-     "check": "gen:amcone:0,1,0,2"
-    },
-    {
-     "id": "hidden_triangle",
-     "title": "The hidden right triangle",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The hidden right triangle",
-       "text": [
-        "Slice the cone straight down through its tip: the radius, the height and the slant height form a right triangle.",
-        "The slant height is the hypotenuse, so l² = r² + h²."
-       ],
-       "math": [
-        "A right circular cone has a base radius of 40 cm and a height of 9 cm. Taking π = 3.14, find its total surface area, in cm².",
-        "r² + h²: 40² + 9² = 1681",
-        "Slant height l: √1681 = 41",
-        "Curved surface πrl: 3.14 × 40 × 41 = 5149.6",
-        "Base πr²: 3.14 × 40 × 40 = 5024",
-        "Total surface area: 5149.6 + 5024 = 10173.6"
-       ],
-       "widget": {
-        "type": "triangle",
-        "sides": [
-         "r = 40",
-         "l = ?",
-         "h = 9"
-        ],
-        "right": true
-       },
-       "role": "strategy",
-       "instance": "gen:amcone:6,1,1,2"
-      }
-     ],
-     "guided": "gen:amcone:5,1,1,2",
-     "check": "gen:amcone:2,1,1,0:mc"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:amcone:3,2,0,2",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “A right circular cone has a base radius of 14 cm and a height of 48 cm. Taking π = 22/7, find its total surface area, in cm².” A common wrong answer is 2728.",
-        "The height was used instead of the slant height in πrl."
-       ],
-       "math": [
-        "Not 2728, but 2816"
-       ]
-      }
-     ],
-     "guided": "gen:amcone:3,2,1,2",
-     "check": "gen:amcone:2,1,1,1:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Apply the Baudhayana-Pythagoras theorem and its converse. If a step is slow, practise that skill first.",
-        "Then the method is: Find the slant height first: l = √(r² + h²). Curved surface area = πrl. Total surface area = πrl + πr² = πr(l + r)."
-       ]
-      }
-     ],
-     "guided": "gen:amcone:1,2,0,0",
-     "check": "gen:amcone:5,1,1,1"
-    }
-   ],
-   "practice": [
-    "gen:amcone:1,2,0,2",
-    "gen:amcone:5,1,0,1:mc",
-    "gen:amcone:4,2,1,2",
-    "gen:amconev:6,1,0,1",
-    "gen:amsph:7,0,1,1",
-    "gen:amshell:20,3,0"
-   ],
-   "transfer": [
-    "gen:amcone:0,3,0,1:w",
-    "gen:amconev:1,5,0,1:w",
-    "gen:amsph:4,0,1,1:w"
-   ],
-   "retention": [
-    "gen:amcone:0,4,0,1",
-    "gen:amconev:1,5,0,0:mc"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "amcone",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "amcone",
-     "version": "1.0.0"
-    },
-    {
-     "family": "amconev",
-     "version": "1.0.0"
-    },
-    {
-     "family": "amsph",
-     "version": "1.0.0"
-    },
-    {
-     "family": "amshell",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "amcone",
-    "seed": [
-     3,
-     2,
-     0,
-     1
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:amcone:3,2,0,1",
-     "gen:amcone:3,2,0,2",
-     "gen:amcone:3,2,0,0"
     ]
    }
   },
@@ -54634,277 +55646,6 @@
      "gen:amrec:1,2,45",
      "gen:amrec:1,2,46",
      "gen:amrec:1,2,47"
-    ]
-   }
-  },
-  {
-   "competency": "MATH.geometry.similarity",
-   "title": "Unknown side of similar triangles",
-   "chapter": [
-    {
-     "title": "Unknown side of similar triangles",
-     "text": [
-      "Similar triangles have the same shape: matching angles are equal and every side is multiplied by the same scale factor."
-     ],
-     "math": [
-      "ΔABC ~ ΔPQR (A matches P, B matches Q and C matches R). AB = 3 cm, BC = 6 cm, CA = 7 cm and PQ = 7.5 cm. Find QR, in cm.",
-      "Scale factor PQ ÷ AB: 7.5 ÷ 3 = 2.5",
-      "Multiply the matching side: 6 × 2.5 = 15"
-     ],
-     "tip": "The same amount (4.5 cm) was added to every side. Similar triangles are scaled by multiplying: every side is × 2.5.",
-     "role": "concept",
-     "instance": "gen:amsim:8,5,1,0"
-    },
-    {
-     "title": "The basic proportionality theorem",
-     "text": [
-      "A line parallel to one side of a triangle cuts off a smaller triangle of the same shape, so it divides the other two sides in the same ratio.",
-      "Use AD/DB = AE/EC for the parts of the sides, or AD/AB = AE/AC = DE/BC when a whole side is involved. Cross-multiply to find the unknown."
-     ],
-     "math": [
-      "In ΔABC, D is on AB and E is on AC with DE ∥ BC. AD = 1 cm, DB = 9 cm and AE = 4 cm. Find EC, in cm.",
-      "Equal ratios: AD/DB = AE/EC, so 1/9 = 4/EC",
-      "Cross-multiply: the product: 4 × 9 = 36",
-      "EC = that product ÷ AD: 36 ÷ 1 = 36"
-     ],
-     "role": "worked-example",
-     "instance": "gen:ambpt:0,1,9,4"
-    },
-    {
-     "title": "Areas of similar triangles",
-     "text": [
-      "If every side is multiplied by k, every height is multiplied by k too, so the area (½ × base × height) is multiplied by k².",
-      "Area ratio = (side ratio)². To go from areas to sides, take the square root of the area ratio."
-     ],
-     "math": [
-      "Two triangles are similar, and their corresponding sides are in the ratio 3 : 5. The area of the smaller triangle is 63 cm². Find the area of the larger triangle, in cm².",
-      "Square of the smaller ratio number: 3 × 3 = 9",
-      "Square of the larger ratio number: 5 × 5 = 25",
-      "Ratio: areas are in the ratio 3² : 5² = 9 : 25",
-      "Divide by the smaller ratio number: 63 ÷ 9 = 7",
-      "Times the larger ratio number: 7 × 25 = 175",
-      "Area of the larger triangle: 63 × 25/9 = 175"
-     ],
-     "role": "worked-example",
-     "instance": "gen:amsarea:0,3,5,7"
-    },
-    {
-     "title": "Which similarity criterion applies: AA, SSS, SAS, or not similar?",
-     "text": [
-      "Two triangles are similar when their angles are equal and their sides are in the same ratio. It is enough to show AA (two pairs of equal angles), SSS (all three side ratios equal) or SAS (two side ratios equal and the angles between those sides equal).",
-      "Divide each side of ΔPQR by the matching side of ΔABC. Three equal ratios: SSS. Two equal ratios with the angle between them equal: SAS. Two equal angles: AA. Otherwise the facts do not show similarity."
-     ],
-     "math": [
-      "In ΔABC and ΔPQR (A matches P, B matches Q, C matches R): AB = 8 cm, PQ = 20 cm; AC = 12 cm, PR = 30 cm; ∠A = ∠P = 65°. Using only the stated facts, which similarity criterion (AA, SSS or SAS) applies? Choose \"Not shown to be similar\" if none applies without deriving additional facts.",
-      "Side ratio, top ÷ common factor: 20 ÷ 4 = 5",
-      "Side ratio, bottom ÷ common factor: 8 ÷ 4 = 2",
-      "Side ratio, top ÷ common factor: 30 ÷ 6 = 5",
-      "Side ratio, bottom ÷ common factor: 12 ÷ 6 = 2",
-      "PQ/AB = 20/8 = 5/2; PR/AC = 30/12 = 5/2",
-      "Two pairs of sides in the same ratio and the angles between them equal: SAS",
-      "So the answer is: Similar by SAS"
-     ],
-     "role": "worked-example",
-     "instance": "gen:amsimc:2,2,3"
-    },
-    {
-     "title": "Unknown angles from AA similarity",
-     "text": [
-      "If two angles of one triangle equal two angles of another, the third angles are equal too (each triangle's angles add to 180°): the triangles are similar (AA), and matching vertices have equal angles.",
-      "Match the vertices (A with P, B with Q, C with R). The angle you want equals its partner in the other triangle. Find a missing one as 180° minus the other two."
-     ],
-     "math": [
-      "In ΔABC and ΔPQR, ∠A = ∠P = 45° and ∠B = ∠Q = 80°. The triangles are similar by AA. What is ∠R, in degrees?",
-      "Two pairs of equal angles: similar by AA, so ∠R = ∠C",
-      "180° take away the first angle: 180 − 45 = 135",
-      "Take away the other known angle: 135 − 80 = 55",
-      "Angle sum: 180 − 45 − 80 = 55"
-     ],
-     "role": "worked-example",
-     "instance": "gen:amsimang:0,45,80"
-    },
-    {
-     "title": "Altitudes and perimeters of similar triangles",
-     "text": [
-      "In similar triangles every length (side, altitude, median, perimeter) is multiplied by the same scale factor k. Areas are multiplied by k².",
-      "Find the scale factor from the sides (or as the square root of the area ratio) and multiply the given length by it."
-     ],
-     "math": [
-      "Two similar triangles have corresponding sides in the ratio 8 : 7. The altitude of the first triangle is 51 cm. What is the corresponding altitude of the second, in cm?",
-      "Altitudes are in the same ratio as the sides: 8 : 7",
-      "Times the second number of the ratio: 51 × 7 = 357",
-      "Divide by the first number of the ratio: 357 ÷ 8 = 44.625"
-     ],
-     "role": "worked-example",
-     "instance": "gen:amalt:0,8,7,51"
-    },
-    {
-     "title": "Using the converses of the BPT and the angle bisector theorem",
-     "text": [
-      "Converse of the BPT: if a line divides two sides of a triangle in the same ratio, it is parallel to the third side. Converse of the angle bisector theorem: if D on BC divides it so that BD/DC = AB/AC, then AD bisects ∠A.",
-      "Work out the two ratios as fractions (or decimals) and compare. Equal: the conclusion of the converse holds. Not equal: it fails."
-     ],
-     "math": [
-      "In ΔABC, D is on AB and E is on AC, with AD = 8 cm, DB = 7 cm, AE = 20 cm and EC = 17.5 cm. Which statement is true?",
-      "The first ratio: 8 ÷ 7 = 8/7",
-      "The second ratio: 20 ÷ 17.5 = 8/7",
-      "8/7 = 8/7 and 20/17.5 = 8/7: equal",
-      "So the answer is: DE ∥ BC (by the converse of the basic proportionality theorem)"
-     ],
-     "role": "worked-example",
-     "instance": "gen:ambptc:0,8,7,2,0"
-    }
-   ],
-   "diagnostics": [
-    "gen:amsim:7,2,3,2",
-    "gen:amsim:2,9,2,1",
-    "gen:amsim:9,9,0,2"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Match the sides from the order of the letters (AB ↔ PQ, BC ↔ QR, CA ↔ RP). Scale factor = PQ ÷ AB. Multiply the matching side by it."
-       ],
-       "math": [
-        "ΔABC ~ ΔPQR (A matches P, B matches Q and C matches R). AB = 3 cm, BC = 5 cm, CA = 7 cm and PQ = 10.5 cm. Find the perimeter of ΔPQR, in cm.",
-        "Scale factor PQ ÷ AB: 10.5 ÷ 3 = 3.5",
-        "Perimeter of ΔABC: 3 + 5 + 7 = 15",
-        "Perimeters scale by the same factor: perimeter of ΔPQR: 15 × 3.5 = 52.5"
-       ],
-       "role": "worked-example",
-       "instance": "gen:amsim:4,7,1,2"
-      }
-     ],
-     "guided": "gen:amsim:8,5,1,1",
-     "check": "gen:amsim:8,5,1,2"
-    },
-    {
-     "id": "proportion",
-     "title": "Write a proportion",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Write a proportion",
-       "text": [
-        "Write PQ/AB = QR/BC, put in the numbers you know and cross-multiply.",
-        "Check: the larger triangle should have the larger sides."
-       ],
-       "math": [
-        "ΔABC ~ ΔPQR (A matches P, B matches Q and C matches R). AB = 7 cm, BC = 8 cm, CA = 10 cm and PQ = 8.75 cm. Find QR, in cm.",
-        "Scale factor PQ ÷ AB: 8.75 ÷ 7 = 1.25",
-        "Multiply the matching side: 8 × 1.25 = 10"
-       ],
-       "role": "strategy",
-       "instance": "gen:amsim:11,5,2,0"
-      }
-     ],
-     "guided": "gen:amsim:6,7,2,0",
-     "check": "gen:amsim:4,7,1,0:mc"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:amsim:11,5,2,1",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “ΔABC ~ ΔPQR (A matches P, B matches Q and C matches R). AB = 7 cm, BC = 8 cm, CA = 10 cm and PQ = 8.75 cm. Find RP, in cm.” A common wrong answer is 11.75.",
-        "The same amount (1.75 cm) was added to every side. Similar triangles are scaled by multiplying: every side is × 1.25."
-       ],
-       "math": [
-        "Not 11.75, but 12.5"
-       ]
-      }
-     ],
-     "guided": "gen:amsim:0,3,1,0",
-     "check": "gen:amsim:9,9,0,0:mc"
-    }
-   ],
-   "practice": [
-    "gen:amsim:4,3,0,2",
-    "gen:amsim:9,5,2,0:mc",
-    "gen:amsim:0,3,1,1",
-    "gen:ambpt:1,11,9,2",
-    "gen:amsarea:1,1,6,11",
-    "gen:amsimc:2,2,2",
-    "gen:amsimang:1,35,50",
-    "gen:amalt:1,1,5,58",
-    "gen:ambptc:1,9,8,3,0"
-   ],
-   "transfer": [
-    "gen:amsim:4,3,0,1:w",
-    "gen:ambpt:1,8,6,14:w",
-    "gen:amsarea:1,3,8,6:w"
-   ],
-   "retention": [
-    "gen:amsim:6,7,2,2",
-    "gen:ambpt:1,9,6,21:mc"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "amsim",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "amsim",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ambpt",
-     "version": "1.0.0"
-    },
-    {
-     "family": "amsarea",
-     "version": "1.0.0"
-    },
-    {
-     "family": "amsimc",
-     "version": "1.0.0"
-    },
-    {
-     "family": "amsimang",
-     "version": "1.0.0"
-    },
-    {
-     "family": "amalt",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ambptc",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "amsim",
-    "seed": [
-     8,
-     5,
-     1,
-     0
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:amsim:8,5,1,0",
-     "gen:amsim:11,5,2,1",
-     "gen:amsim:4,7,1,2"
     ]
    }
   },
@@ -58169,367 +58910,6 @@
      "gen:anheight:1,10,2",
      "gen:anheight:2,15,1",
      "gen:anheight:2,15,0"
-    ]
-   }
-  },
-  {
-   "competency": "MATH.trigonometry.ratios",
-   "title": "Evaluating expressions with standard angles",
-   "chapter": [
-    {
-     "title": "Evaluating expressions with standard angles",
-     "text": [
-      "The ratios of 30°, 45° and 60° come from two triangles: half an equilateral triangle of side 2 (sides 1, √3, 2) and half a square of side 1 (sides 1, 1, √2)."
-     ],
-     "math": [
-      "Find the exact value of sin 45° sin 30°.",
-      "Recall the standard angle value: sin 45° = √2/2",
-      "Recall the standard angle value: sin 30° = 1/2",
-      "Write the exact result: (√2/2) × (1/2) = √2/4"
-     ],
-     "widget": {
-      "type": "table",
-      "head": [
-       "θ",
-       "0°",
-       "30°",
-       "45°",
-       "60°",
-       "90°"
-      ],
-      "rows": [
-       [
-        "sin θ",
-        "0",
-        "1/2",
-        "√2/2",
-        "√3/2",
-        "1"
-       ],
-       [
-        "cos θ",
-        "1",
-        "√3/2",
-        "√2/2",
-        "1/2",
-        "0"
-       ],
-       [
-        "tan θ",
-        "0",
-        "√3/3",
-        "1",
-        "√3",
-        "not defined"
-       ]
-      ]
-     },
-     "tip": "The values of sin and cos were swapped (and tan taken as cot): for example sin 30° = 1/2 and cos 30° = √3/2.",
-     "role": "concept",
-     "instance": "gen:anstd:0,2,0,1,2"
-    },
-    {
-     "title": "Finding the other trigonometric ratios from one",
-     "text": [
-      "A ratio fixes the shape of the right triangle: sin θ = 3/5 means opposite : hypotenuse = 3 : 5, whatever the size (similar triangles). Pythagoras gives the third side, and then every ratio can be read off.",
-      "Draw a right triangle with the two given sides, find the third by Pythagoras, then write the asked ratio (opposite, adjacent, hypotenuse) and rationalise any surd in the denominator."
-     ],
-     "math": [
-      "If cos θ = 4/9, where θ is an acute angle, find cot θ. Give the exact value.",
-      "Read the given sides: cos θ = 4/9",
-      "Square the first given side: 4 × 4 = 16",
-      "Square the second given side: 9 × 9 = 81",
-      "Find the square of the missing side: 81 − 16 = 65",
-      "Take the positive square root: √65 = √65",
-      "Form the requested ratio: cot θ is 4 divided by √65, which simplifies to 4√65/65"
-     ]
-    },
-    {
-     "title": "Complementary angles: sin(…) = cos(…)",
-     "text": [
-      "In a right triangle the two acute angles add to 90°, and the side opposite one is adjacent to the other. So sin x = cos(90° − x): the sine of an angle is the cosine of its complement.",
-      "If sin(first angle) = cos(second angle) with both acute, the angles add to 90°. Write that equation in A and solve it."
-     ],
-     "math": [
-      "If sin(2A − 18°) = cos(A + 24°), where both angles are acute, find A in degrees.",
-      "cos y = sin(90° − y), so the angles are complementary: 2A − 18° + A + 24° = 90°",
-      "Numbers to the other side: 90 − (−18) = 108",
-      "… and the second number: 108 − 24 = 84",
-      "The A's together: 2 + 1 = 3",
-      "A: 84 ÷ 3 = 28",
-      "3A = 84°, so A = 28°"
-     ],
-     "widget": {
-      "type": "triangle",
-      "right": true,
-      "sides": [
-       "",
-       "",
-       ""
-      ],
-      "angles": [
-       "",
-       "x",
-       "90° − x"
-      ]
-     }
-    },
-    {
-     "title": "Simplifying with complementary angles",
-     "text": [
-      "For complementary angles θ and 90° − θ: sin(90° − θ) = cos θ, cos(90° − θ) = sin θ, tan(90° − θ) = cot θ, cot(90° − θ) = tan θ, sec(90° − θ) = cosec θ, cosec(90° − θ) = sec θ.",
-      "Spot the pairs of angles that add up to 90°, rewrite one function of each pair as the co-function of the other angle, and simplify (a ratio of equal values is 1. Tan θ × cot θ = 1. Sin²θ + cos²θ = 1)."
-     ],
-     "math": [
-      "Without using tables, find the value of 2 sin 50° ÷ cos 40° + tan 65° ÷ cot 25°.",
-      "The two angles together: 50 + 40 = 90",
-      "Use cos(90° − θ) = sin θ and cot(90° − θ) = tan θ",
-      "So the value is 3"
-     ]
-    },
-    {
-     "title": "Reading trigonometric tables (degrees, minutes, mean differences)",
-     "text": [
-      "A table gives each ratio to four decimal places for every 6′. For the minutes in between, the mean-difference columns give the small change to add (for sine and tangent, which increase) or to subtract (for cosine, which decreases).",
-      "Find the row of the degrees and the column of the largest multiple of 6′ not above the minutes. Read the value. Then read the mean difference for the extra minutes in the same row and add it (subtract for cosines) in the last decimal place."
-     ],
-     "math": [
-      "Using the table of natural sines in the picture (with its mean differences), find sin 46°32′.",
-      "In the 46° row, under 30′: 0.7254",
-      "The mean differences are in the fourth decimal place: ten-thousandths, 1 part in 10 000",
-      "The extra minutes: 32 − 30 = 2",
-      "The mean difference as a decimal: 4 ÷ 10 000 = 0.0004",
-      "Correct the value read: 0.7254 + 0.0004 = 0.7258",
-      "Add the mean difference for 2′ (4 in the last place): 0.7258"
-     ]
-    }
-   ],
-   "diagnostics": [
-    "gen:anstd:1,3,0,3,4",
-    "gen:anstd:0,3,0,1,1",
-    "gen:anstd:1,2,1,0,3"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Write down each value (sin 30° = 1/2, sin 45° = √2/2, sin 60° = √3/2, cos the reverse order, tan = sin ÷ cos), then do the arithmetic with surds exactly."
-       ],
-       "math": [
-        "Find the exact value of sin²45° + sin²30°.",
-        "Recall the standard angle value: sin 45° = √2/2",
-        "Recall the standard angle value: sin 30° = 1/2",
-        "Square this value: (√2/2)² = 1/2",
-        "Square this value: (1/2)² = 1/4",
-        "Combine the two rational values: 0.5 + 0.25 = 0.75",
-        "Write the exact result: (1/2) + (1/4) = 3/4"
-       ],
-       "widget": {
-        "type": "table",
-        "head": [
-         "θ",
-         "0°",
-         "30°",
-         "45°",
-         "60°",
-         "90°"
-        ],
-        "rows": [
-         [
-          "sin θ",
-          "0",
-          "1/2",
-          "√2/2",
-          "√3/2",
-          "1"
-         ],
-         [
-          "cos θ",
-          "1",
-          "√3/2",
-          "√2/2",
-          "1/2",
-          "0"
-         ],
-         [
-          "tan θ",
-          "0",
-          "√3/3",
-          "1",
-          "√3",
-          "not defined"
-         ]
-        ]
-       },
-       "role": "worked-example",
-       "instance": "gen:anstd:0,2,0,1,3"
-      }
-     ],
-     "guided": "gen:anstd:1,2,2,3,0",
-     "check": "gen:anstd:1,2,2,3,3"
-    },
-    {
-     "id": "hand",
-     "title": "The square-root pattern",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The square-root pattern",
-       "text": [
-        "For 0°, 30°, 45°, 60°, 90°, sin θ = √0/2, √1/2, √2/2, √3/2, √4/2.",
-        "cos θ is the same list backwards, and tan θ = sin θ ÷ cos θ."
-       ],
-       "math": [
-        "Find the exact value of tan 45° − sin 60°.",
-        "Recall the standard angle value: tan 45° = 1",
-        "Recall the standard angle value: sin 60° = √3/2",
-        "Write the exact result: (1) − (√3/2) = (2 − √3)/2"
-       ],
-       "role": "strategy",
-       "instance": "gen:anstd:2,2,0,3,1"
-      }
-     ],
-     "guided": "gen:anstd:2,2,0,3,2",
-     "check": "gen:anstd:1,2,2,3,2:mc"
-    },
-    {
-     "id": "triangles",
-     "title": "Draw the two triangles",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Draw the two triangles",
-       "text": [
-        "Cut an equilateral triangle of side 2 in half: the half has sides 1, √3 and 2 and angles 30°, 60°, 90°.",
-        "Cut a unit square along its diagonal: sides 1, 1, √2 and angles 45°, 45°, 90°. Read any ratio off these."
-       ],
-       "math": [
-        "Find the exact value of tan²45° + sin²60°.",
-        "Recall the standard angle value: tan 45° = 1",
-        "Recall the standard angle value: sin 60° = √3/2",
-        "Square this value: (1)² = 1",
-        "Square this value: (√3/2)² = 3/4",
-        "Combine the two rational values: 1 + 0.75 = 1.75",
-        "Write the exact result: (1) + (3/4) = 7/4"
-       ],
-       "role": "strategy",
-       "instance": "gen:anstd:2,2,0,3,3"
-      }
-     ],
-     "guided": "gen:anstd:0,1,0,3,2",
-     "check": "gen:anstd:0,3,0,2,4"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:anstd:1,2,2,3,1",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “Find the exact value of cos 45° − tan 60°.” A common wrong answer is (3√2 − 2√3)/6.",
-        "The values of sin and cos were swapped (and tan taken as cot): for example sin 30° = 1/2 and cos 30° = √3/2."
-       ],
-       "math": [
-        "Not (3√2 − 2√3)/6, but (√2 − 2√3)/2"
-       ]
-      }
-     ],
-     "guided": "gen:anstd:0,2,0,4,2",
-     "check": "gen:anstd:0,2,2,3,2:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Simplify radicals. If a step is slow, practise that skill first.",
-        "Then the method is: Write down each value (sin 30° = 1/2, sin 45° = √2/2, sin 60° = √3/2, cos the reverse order, tan = sin ÷ cos), then do the arithmetic with surds exactly."
-       ]
-      }
-     ],
-     "guided": "gen:anstd:1,0,0,2,4",
-     "check": "gen:anstd:0,2,2,3,3"
-    }
-   ],
-   "practice": [
-    "gen:anstd:0,2,0,4,4",
-    "gen:anstd:0,3,0,2,1:mc",
-    "gen:anstd:2,1,2,2,4",
-    "gen:anratio:2,2,7,3",
-    "gen:ancompa:2,4,1,8",
-    "gen:ancomps:1,64,2,5",
-    "gen:antable:0,58,7,5"
-   ],
-   "transfer": [
-    "gen:anstd:0,2,2,3,0:w"
-   ],
-   "retention": [
-    "gen:anstd:2,2,0,3,0",
-    "gen:anratio:2,2,7,4:mc"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "anstd",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "anstd",
-     "version": "1.0.0"
-    },
-    {
-     "family": "anratio",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ancompa",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ancomps",
-     "version": "1.0.0"
-    },
-    {
-     "family": "antable",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "anstd",
-    "seed": [
-     0,
-     2,
-     0,
-     1,
-     2
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:anstd:0,2,0,1,2",
-     "gen:anstd:1,2,2,3,1",
-     "gen:anstd:0,2,0,1,3"
     ]
    }
   },
@@ -61807,199 +62187,6 @@
      "gen:aptel:1,4,4",
      "gen:aptel:1,4,5",
      "gen:aptel:1,4,6"
-    ]
-   }
-  },
-  {
-   "competency": "MATH.sets-relations.cartesian-product",
-   "title": "Counting the elements of Cartesian products",
-   "chapter": [
-    {
-     "title": "Counting the elements of Cartesian products",
-     "text": [
-      "A × B is the set of all ordered pairs (a, b) with a ∈ A and b ∈ B. Each of the n(A) first entries goes with each of the n(B) second entries, so n(A × B) = n(A)·n(B)."
-     ],
-     "math": [
-      "A = {1, 2}, B = {a, b, c} and C = {10, 20, 30, 40, 50}. How many elements does A × B × C have?",
-      "Multiply: 2 × 3 × 5 = 30"
-     ],
-     "tip": "The numbers of elements were added; each choice from A goes with each choice from B and from C, so they multiply.",
-     "role": "concept",
-     "instance": "gen:apcartn:1,2,3,3"
-    },
-    {
-     "title": "Reading the sets from a Cartesian product",
-     "text": [
-      "In A × B every pair has its first entry from A and its second entry from B, and every combination appears.",
-      "To find A, collect the first entries of the pairs, writing each value once. To find B, collect the second entries."
-     ],
-     "math": [
-      "A × B = {(−3, −3), (−3, 0), (−3, 3), (−1, −3), (−1, 0), (−1, 3)}. Find the set B. Write its elements separated by commas.",
-      "Read the second entries of the pairs, each value once: −3, 0, 3"
-     ]
-    },
-    {
-     "title": "Writing out the ordered pairs (or triples) of a Cartesian product",
-     "text": [
-      "A × B is the set of all ordered pairs (a, b) with a ∈ A and b ∈ B; A × B × C is the set of all ordered triples (a, b, c). Order matters: (1, p) is not (p, 1).",
-      "Take the first element of the first set and pair it with every element of the second set. Then the next element. And so on. Check the count: n(A) × n(B) (× n(C))."
-     ],
-     "math": [
-      "A = {−1, 0, 1} and B = {p, q}. Which set is A × B?",
-      "Go through the first set and pair each element with every element of the next: {(−1, p), (−1, q), (0, p), (0, q), (1, p), (1, q)}",
-      "So the answer is {(−1, p), (−1, q), (0, p), (0, q), (1, p), (1, q)}"
-     ]
-    },
-    {
-     "title": "Equal ordered pairs",
-     "text": [
-      "(a, b) = (c, d) exactly when a = c AND b = d: the order of the entries matters, so each position is compared on its own.",
-      "Write first entry = first entry and second entry = second entry, then solve the two equations (together, if both contain x and y)."
-     ],
-     "math": [
-      "If (x/3 + 1, y − 2/3) = (5/3, −20/3), find x and y. Write the answer as (x, y).",
-      "Equal ordered pairs: equate the first entries and the second entries: two equations, one in each unknown",
-      "Solving gives (x, y) = (2, −6)"
-     ]
-    }
-   ],
-   "diagnostics": [
-    "gen:apcartn:2,5,3,0",
-    "gen:apcartn:3,2,4,3",
-    "gen:apcartn:0,5,3,0"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Count each set first (list it if it is in set-builder form), then multiply. A × B and B × A have the same number of pairs, but different pairs: (a, b) ≠ (b, a) unless a = b."
-       ],
-       "math": [
-        "A = {1, 2}, B = {a, b, c} and C = {10, 20, 30}. How many elements does A × B × C have?",
-        "Multiply: 2 × 3 × 3 = 18"
-       ],
-       "role": "worked-example",
-       "instance": "gen:apcartn:1,2,3,1"
-      }
-     ],
-     "guided": "gen:apcartn:2,5,5,0",
-     "check": "gen:apcartn:0,3,4,4"
-    },
-    {
-     "id": "grid",
-     "title": "A grid of pairs",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "title": "A grid of pairs",
-       "text": [
-        "Draw a grid with a row for each element of A and a column for each element of B.",
-        "Each cell is one ordered pair, so the number of cells is rows × columns."
-       ],
-       "math": [
-        "A = {1, 2}, B = {a, b} and C = {b, c}. How many elements does (A × B) ∩ (A × C) have?",
-        "B ∩ C has 1 elements, and (A × B) ∩ (A × C) = A × (B ∩ C)",
-        "Multiply: 2 × 1 = 2"
-       ],
-       "widget": {
-        "type": "grid",
-        "rows": 2,
-        "cols": 2
-       },
-       "role": "strategy",
-       "instance": "gen:apcartn:3,2,2,1"
-      }
-     ],
-     "guided": "gen:apcartn:0,3,4,1",
-     "check": "gen:apcartn:1,3,2,0:mc"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:apcartn:1,2,3,0",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “A = {1, 2}, B = {a, b, c} and C = {10, 20}. How many elements does A × B × C have?” A common wrong answer is 7.",
-        "The numbers of elements were added. Each choice from A goes with each choice from B and from C, so they multiply."
-       ],
-       "math": [
-        "Not 7, but 12"
-       ]
-      }
-     ],
-     "guided": "gen:apcartn:0,3,4,0",
-     "check": "gen:apcartn:1,3,2,1:mc"
-    }
-   ],
-   "practice": [
-    "gen:apcartn:0,3,4,3",
-    "gen:apcartn:0,3,4,2:mc",
-    "gen:apcartn:1,3,2,4",
-    "gen:apcartset:2,3,-3,-3,0",
-    "gen:apcartl:2,2,2,-3",
-    "gen:apcarteq:0,4,3,2"
-   ],
-   "transfer": [
-    "gen:apcartn:1,3,2,2:w",
-    "gen:apcartl:2,2,2,-2:w"
-   ],
-   "retention": [
-    "gen:apcartn:3,2,4,2",
-    "gen:apcartset:2,2,3,4,1"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "apcartn",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "apcartn",
-     "version": "1.0.0"
-    },
-    {
-     "family": "apcartset",
-     "version": "1.0.0"
-    },
-    {
-     "family": "apcartl",
-     "version": "1.0.0"
-    },
-    {
-     "family": "apcarteq",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "apcartn",
-    "seed": [
-     1,
-     2,
-     3,
-     3
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:apcartn:1,2,3,3",
-     "gen:apcartn:1,2,3,0",
-     "gen:apcartn:1,2,3,1"
     ]
    }
   },
@@ -69573,6 +69760,8 @@
      "math": [
       "A line passes through A(−4, −2) and makes an angle θ with the positive x-axis, where cos θ = −3/5 and sin θ = 4/5. Write its parametric equations x = x₁ + r cos θ, y = y₁ + r sin θ (r is the signed distance from A) and find the point with r = −5. Type it as (x, y).",
       "Parametric form: x = −4 + r(−3/5), y = −2 + r(4/5)",
+      "Horizontal change = −5 × (−3/5) = 3",
+      "Vertical change = −5 × 4/5 = −4",
       "Put r = −5: (−1, −6)"
      ]
     },
@@ -69611,6 +69800,9 @@
       "Find the equation of the line through the point of intersection of x + y + 4 = 0 and 3x − 2y − 3 = 0 that passes through (3, −1). (You may use the family L₁ + λL₂ = 0.) Write it as y = mx + c and type the right-hand side.",
       "L₁ + λL₂ = 0 passes through the intersection for every λ",
       "Use the condition: the condition fixes λ; the line passes through (−1, −3)",
+      "Slope of the line = 2 ÷ 4 = 1/2",
+      "m × x₁ = 1/2 × (−1) = −1/2",
+      "c = y₁ − m·x₁ = −3 − (−1/2) = −5/2",
       "y = (1/2)x − 5/2"
      ]
     }
@@ -69639,6 +69831,8 @@
         "Rise: y₂ − y₁ = 4 − 5 = −1",
         "Run: x₂ − x₁ = 3 − 1 = 2",
         "Slope m = (y₂ − y₁)/(x₂ − x₁) = −1/2 = −1/2",
+        "m × x₁ = −1/2 × 1 = −1/2",
+        "c = y₁ − m·x₁ = 5 − (−1/2) = 11/2",
         "Put A into y = mx + c: c = y₁ − m·x₁ = 11/2",
         "So y = −(1/2)x + 11/2"
        ],
@@ -69666,6 +69860,8 @@
         "Rise: y₂ − y₁ = 6 − (−2) = 8",
         "Run: x₂ − x₁ = 2 − (−1) = 3",
         "Slope m = (y₂ − y₁)/(x₂ − x₁) = 8/3 = 8/3",
+        "m × x₁ = 8/3 × (−1) = −8/3",
+        "c = y₁ − m·x₁ = −2 − (−8/3) = 2/3",
         "Put A into y = mx + c: c = y₁ − m·x₁ = 2/3",
         "So y = (8/3)x + 2/3"
        ],

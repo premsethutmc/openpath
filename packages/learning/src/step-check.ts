@@ -40,6 +40,7 @@ export const STEP_CHECK = "step:";
 export const stepCheckContext = (original: string) => `step-check:${original}`;
 
 export type Step = {
+  ifSignLost?: string;
   op: string; competency: string; inputs: readonly unknown[]; value: unknown; uses?: string;
   /** written-fractions@1: the numbers are written as fractions ("1/2 + 1/4", "6 × 3/4"), so the step is fraction work even though,
    *  as numbers, they end (0.5, 0.25). Only a calculation read from a prompt sets it: a step carries numbers, and 0.5 alone cannot

@@ -4,6 +4,68 @@
  "entries": [
   {
    "date": "2026-12-06",
+   "status": "live",
+   "commit": "f2fa27860b2a61df2c62920d600ca0ba0d788183",
+   "pr": 477,
+   "title": "Checking a sign or a missed carry before a longer review",
+   "what": "When the numbers in a wrong answer point to a sign mistake or a missed carry, the child can try that calculation on its own. Recovery can return to the original question while leaving the arithmetic unverified until two different checks come out right without help. The worked examples for equal ordered pairs and straight lines now keep fractions exact. They show 3 × (2/3) = 2, the slope 8/3 and intercept 2/3, and exact direction components such as −3/5 and √3/2.",
+   "links": [
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    },
+    {
+     "label": "Try signed multiplication",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    },
+    {
+     "label": "Try column addition and subtraction",
+     "href": "/year/#try-skill=MATH.number.multi-digit-add-subtract"
+    },
+    {
+     "label": "Try equal ordered pairs",
+     "href": "/year/#try-skill=MATH.sets-relations.cartesian-product"
+    },
+    {
+     "label": "Try straight lines",
+     "href": "/year/#try-skill=MATH.coordinate.straight-lines"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "status": "waiting for approval",
+   "title": "Recovery checks the topic of a repeated mistake first",
+   "what": "When a fresh answer confirms a mistake with a reviewed lesson, the child works through it and tries two fresh questions. If that lesson is missing or has already been tried, the usual recovery continues without an extra question. In the Class 10 rehearsal, 482 of 1,049 mistakes recovered within eight questions, up from 476, with no mistake group losing ground.",
+   "links": [
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    },
+    {
+     "label": "Try trigonometric identities",
+     "href": "/year/#try-skill=MATH.trigonometry.identities"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "status": "waiting for approval",
+   "title": "Lesson reviews name the independent AI reviewer",
+   "what": "The lesson review records who checked the exact version, when they checked it and why. The owner can see that decision beside the lesson.",
+   "links": [
+    {
+     "label": "Lesson reviews",
+     "href": "/owner/"
+    },
+    {
+     "label": "Class 10 recovery",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
    "status": "waiting for approval",
    "title": "Recovery measured for Classes 1 to 9",
    "what": "In the first rehearsal, 409 of 4,326 sampled questions produced a mistake the simulated child could work out. The tutor found the gap, taught and checked it, and returned to the question within eight questions for 206 of 527 mistakes. Classes 1 and 2 each had only one testable mistake.",

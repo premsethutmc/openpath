@@ -1976,6 +1976,9 @@ export const B16: Def[] = [
         : [
             B("reciprocal", "conceptual", INV, "f⁻¹ was taken as 1/f(x); the inverse UNDOES f (f(f⁻¹(x)) = x), it is not the reciprocal.", fracS(c, d, a, b, "x")),
             B("sign-slip", "procedural", LIN, "A sign was lost when the x terms were collected on one side; check by putting your answer into f.", `${wrapTop(polyS([d, -b]))}/${wrapBot(polyS([c, -a]))}`),
+            // The inverse is (b − dx)/(cx − a). Changing −dx to +dx changes its value
+            // wherever dx is nonzero; with d = 0 this response cannot distinguish the slip.
+            ...(d === 0 ? [] : [{ ...B("cross-product-sign", "conceptual", INV, "From y(cx + d) = ax + b, collect the x terms to get x(cy − a) = b − dy.", `(${polyS([d, b])})/(${polyS([c, -a])})`), diagnosticOnly: true }]),
           ],
     distractors: ([a, b, c, d]) => (c === 0 ? [polyS([a, -b])] : [fracS(a, b, c, d), `${wrapTop(polyS([d, b]))}/${wrapBot(polyS([c, a]))}`]),
     variants: () => [],
@@ -3458,7 +3461,7 @@ const NEW16: Def[] = [
     reject: (p) => (ceqOk(p) ? null : "Pairs with whole-number solutions x, y from −6 to 6."),
     prompt: ceqText,
     solve: ([f, x, y, s]) => ({
-      steps: [st("equate", "compare", CART, ["first entries", "second entries"], f === 0 ? "two equations, one in each unknown" : "two simultaneous equations"), st("solve", "solve", f === 0 ? LIN : "MATH.algebra.linear-systems", [f, s], `(${n_(x)}, ${n_(y)})`)],
+      steps: [st("equate", "compare", CART, ["first entries", "second entries"], f === 0 ? "two equations, one in each unknown" : "two simultaneous equations"), ...(f === 0 ? [st("scale-x", "multiply", LIN, [ceqK(s), x / ceqK(s)], x)] : []), st("solve", "solve", f === 0 ? LIN : "MATH.algebra.linear-systems", [f, s], `(${n_(x)}, ${n_(y)})`)],
       answer: `(${n_(x)}, ${n_(y)})`,
     }),
     // independent: substitute the answer into both entries
@@ -3490,10 +3493,11 @@ const NEW16: Def[] = [
     variants: () => [],
     stepWhy: (s) =>
       ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+        "scale-x": ["Multiply both sides by the denominator to isolate x."],
         "equate": ["Two ordered pairs are equal only when their first entries are equal and their second entries are equal."],
         "solve": ["Each equation has one unknown, so solve each on its own."],
       }),
-    explain: (s) => (s.id === "equate" ? `Equal ordered pairs: equate the ${s.inputs[0]} and the ${s.inputs[1]}: ${s.value}` : `Solving gives (x, y) = ${s.value}`),
+    explain: (s) => (s.id === "equate" ? `Equal ordered pairs: equate the ${s.inputs[0]} and the ${s.inputs[1]}: ${s.value}` : s.id === "scale-x" ? `x = ${s.inputs[0]} × (${rs(rr(Number(s.value), Number(s.inputs[0])))}) = ${n_(Number(s.value))}` : `Solving gives (x, y) = ${s.value}`),
     domain: D_CEQ,
     keep: ceqOk,
     difficulty: ([f]) => (f === 0 ? 2 : f === 1 ? 1 : 3),

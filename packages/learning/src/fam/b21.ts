@@ -842,12 +842,12 @@ const apcU = ([k, p, r, t, q, s]: number[]) => 2 * (r * k + s) - (p * k + q) - t
 const linK = (c: number, d: number) => `${c === 1 ? "" : c}k ${d < 0 ? "−" : "+"} ${Math.abs(d)}`;
 /** arith-ops@1 (auapc): 2b = a + c worked one operation at a time: the doubled middle term, the two ends added, the k terms
  * and the numbers collected, then k = numbers ÷ coefficient. */
-function apcOps(p: number[]): Ops {
+function apcOps(p: number[]): StepModel {
   const [, pp, r, t, q, s] = p;
-  const o = ops(AP);
-  const r2 = o.mul("twice-k", 2, r), s2 = o.mul("twice-number", 2, s);
+  const o = stepModel(AP);
+  const r2 = o.multiply("twice-k", 2, r), s2 = o.multiply("twice-number", 2, s);
   const kt = o.add("ends-k", pp, t), nt = o.add("ends-number", q, apcU(p));
-  o.div("k-value", o.sub("number-side", nt, s2), o.sub("k-coefficient", r2, kt));
+  o.divide("k-value", o.subtract("number-side", nt, s2), o.subtract("k-coefficient", r2, kt));
   return o;
 }
 /** arith-ops@1 (auqcs): h = b ÷ 2, then k = c − b²/4 over the denominator 4: b × b, 4 × c and 4c − b². */
@@ -1259,6 +1259,7 @@ const auqsplit = F({
     return v.every((x) => Math.abs(A * x * x + B * x + C) < 1e-9);
   },
   bugs: ([a, b, c, d]) => [
+    bug("only-larger-root", "conceptual", QUAD, "A product of two factors equals zero when either factor is zero. Solve both equations and give both roots.", [Math.max(-b / a, -d / c)]),
     bug("signs-of-roots", "procedural", LIN, "The numbers in the brackets were taken as the roots with their signs; ax + b = 0 gives x = −b/a.", [b / a, d / c]),
     bug("not-divided", "procedural", LIN, "The coefficient of x in each bracket was not divided out: ax + b = 0 gives x = −b/a, not −b.", b !== d ? [-b, -d] : null),
     bug("inverted", "procedural", LIN, "The fraction was turned upside down: ax + b = 0 gives x = −b/a, not −a/b.", b !== 0 && d !== 0 && !near(a / b, c / d) ? [-a / b, -c / d] : null),
@@ -1476,7 +1477,7 @@ const auqwp = F({
     const who = nm(x + s);
     return [
       bug("kept-impossible-root", "conceptual", "MATH.reasoning.model-selection", "The negative root of the equation was given; a number of years, a speed or a positive number cannot be negative, so that root is rejected.", other),
-      bug("other-quantity", "procedural", QUAD, k === 2 ? "The faster speed was given; the question asks for the usual speed." : k === 1 ? `${who}'s age was given; the question asks for the brother's.` : "The larger number was given; the question asks for the smaller one.", k === 0 ? x + 1 : x + s),
+      { ...bug("other-quantity", "procedural", QUAD, k === 2 ? "The faster speed was given; the question asks for the usual speed." : k === 1 ? `${who}'s age was given; the question asks for the brother's.` : "The larger number was given; the question asks for the smaller one.", k === 0 ? x + 1 : x + s), teachInFamily: true },
     ];
   },
   stepWhy: (s) => {

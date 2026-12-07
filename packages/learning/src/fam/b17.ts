@@ -638,7 +638,13 @@ export const B17: Def[] = [
       const At = [[a, c], [b, d]];
       const Bt = [[e, g], [f, h]];
       const R = [0, 1].map((i) => [0, 1].map((j) => Bt[i][0] * At[0][j] + Bt[i][1] * At[1][j]));
-      return { steps: [step("transposes", "transpose", MAT, [mat(At), mat(Bt)], mat(Bt)), ...matrixProductSteps(Bt, At, TS), step("product", "assemble-matrix", TS, ["B′A′"], mat(R))], answer: mat(R) };
+      return { steps: [step("transposes", "transpose", MAT, [mat(At), mat(Bt)], mat(Bt)), ...matrixProductSteps(Bt, At, TS).map(s => {
+        const m = /^r([12])c([12])-p[12]$/.exec(s.id);
+        if (!m || typeof s.value !== "number" || s.value >= 0) return s;
+        const changed = R.map(row => [...row]);
+        changed[Number(m[1]) - 1][Number(m[2]) - 1] -= 2 * s.value;
+        return { ...s, ifSignLost: mat(changed) };
+      }), step("product", "assemble-matrix", TS, ["B′A′"], mat(R))], answer: mat(R) };
     },
     // independent: multiply A by B entry by entry, then swap rows and columns
     validate: ([a, b, c, d, e, f, g, h], v) => {
@@ -853,7 +859,10 @@ export const B17: Def[] = [
         `|x${sg(-a)}| was thought one-one; f(${a - 1}) = f(${a + 1}), so it is not.`,
       ][kind];
       const predict = [1, 0, 2, 3, 2, 0, 2, 2, 0][kind];
-      return [{ id: `kind-${kind}`, kind: "conceptual", competency: FT, says, predict } as Bug];
+      const bugs: Bug[] = [{ id: `kind-${kind}`, kind: "conceptual", competency: FT, says, predict }];
+      if (kind === 8) bugs.push({ id: "onto-needs-one-one", diagnosticOnly: true, kind: "conceptual", competency: FT,
+        says: "Two inputs can share an output and still reach every value in the codomain. Check coverage separately from whether inputs share an output.", predict: 3 });
+      return bugs;
     },
     variants: () => [],
     stepWhy: (s) =>
