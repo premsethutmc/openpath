@@ -1435,7 +1435,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | audbe: Definite integrals by parts and Bernoulli's formula | `MATH.calculus.definite-integrals` | 90 | 0 | 45/27/18 | `a9076bec` |
 | auinvf: Integrals with inverse trigonometric answers: 1/(x² + a²), 1/√(a² − x²), √(a² − x²) and forms reducible to them | `MATH.calculus.integration-methods` | 400 | 0 | 72/173/155 | `b5adae80` |
 | auprq: Integrating by partial fractions with an irreducible quadratic factor | `MATH.calculus.integration-methods` | 400 | 0 | 0/7/393 | `6fcf5007` |
-| avrsub: Dividing by repeated subtraction | `MATH.number.division-remainders` | 400 | 0 | 170/149/81 | `eda0d13c` |
+| avrsub: Dividing by repeated subtraction | `MATH.number.division-remainders` | 400 | 0 | 170/149/81 | `ada5ee84` |
 | avdfact: The multiplication fact behind a division | `MATH.number.division-remainders` | 90 | 0 | 12/58/20 | `0b82f0fc` |
 | avtab: Building the 13 to 19 times tables | `MATH.number.multiplication-tables` | 99 | 0 | 49/30/20 | `735892dd` |
 | avstrat: Products by doubling and halving or a nearest multiple | `MATH.number.multi-multiplication` | 320 | 0 | 105/138/77 | `68ff7bc1` |

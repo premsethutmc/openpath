@@ -198,7 +198,9 @@ const P1: Def[] = [
       // step-model@1: d taken away q times is d × q; what is left is n − d × q
       // derived@1: the count q is worked out, not given: the first take-away, then how many times d can be taken away from n
       // (n ÷ d in whole numbers), before d × q is what those take-aways remove
-      return { steps: [st("first", "subtract", DR, [n, d], n - d), st("count", "quotient", DR, [n, d], q), st("taken", "multiply", DR, [d, q], d * q), st("takes", "subtract", DR, [n, d * q], r), st("division", "division-statement", DR, [n, d, q, r], ask === 0 ? q : r)], answer: ask === 0 ? q : r };
+      // step-skill@1: the two take-aways are plain subtraction (SUB), so recovery can check subtraction on its own when a
+      // repeated-subtraction answer is wrong, before it reteaches division with remainders
+      return { steps: [st("first", "subtract", SUB, [n, d], n - d), st("count", "quotient", DR, [n, d], q), st("taken", "multiply", DR, [d, q], d * q), st("takes", "subtract", SUB, [n, d * q], r), st("division", "division-statement", DR, [n, d, q, r], ask === 0 ? q : r)], answer: ask === 0 ? q : r };
     },
     // independent: count up in steps of d from what is left back to the start
     validate: ([d, q, r, ask], v) => {

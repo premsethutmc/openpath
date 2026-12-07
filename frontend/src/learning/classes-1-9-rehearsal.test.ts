@@ -11,7 +11,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { foundationSlips as numberSlips, foundationWorkers as numberWorkers } from "../../../packages/learning/src/lab/rehearsal-workers-foundations";
 import { measureSlips, measureWorkers } from "../../../packages/learning/src/lab/rehearsal-workers-measures";
-import { FOUNDATION_SLIPS, FOUNDATION_WORKERS, SLIPS, WORKERS, sampleSkill, screen, slipById, slipsFor, syllabusForClass, work, workersFor } from "../../../packages/learning/src/lab/rehearsal";
+import { FOUNDATION_SLIPS, FOUNDATION_WORKERS, SLIPS, WORKERS, rehearse, sampleSkill, screen, slipById, slipsFor, syllabusForClass, work, workersFor } from "../../../packages/learning/src/lab/rehearsal";
 import type { Arith, KidOp } from "../../../packages/learning/src/lab/kid";
 
 /** every Classes 1–9 worker and slip: number and algebra (rehearsal-workers-foundations) and fractions, measures, geometry and data (rehearsal-workers-measures) */
@@ -370,4 +370,13 @@ test("on the sampled Class 4 and Class 7 problems no new worker finishes with an
     if (r.status === "worker-disagrees") assert.equal(r.exact, "?", `${id}: the worker finished with ${r.exact}`);
     for (const x of r.slipped.filter((y) => y.changes)) assert.notEqual(x.text, r.exact);
   }
+});
+
+test("a counting-back slip inside repeated subtraction is traced to plain subtraction, taught there and brought back", () => {
+  // "Start at 18 and keep taking away 4 …": the learner counts back from the starting number itself in each take-away
+  const { outcome } = rehearse("gen:avrsub:4,4,2,1", slipById("countBackStart"), 60, { grade: 4 });
+  assert.equal(outcome.firstWrong, true);
+  assert.equal(outcome.gapFound, true, outcome.failure ?? "");
+  assert.deepEqual(outcome.lessons, ["MATH.number.subtraction"]);
+  assert.equal(outcome.returned, true);
 });
