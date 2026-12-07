@@ -6,7 +6,7 @@
    "date": "2026-12-07",
    "status": "waiting for approval",
    "title": "Checking whether an arithmetic mistake is resolved",
-   "what": "Recovery looks for two different questions where the same mistake would change the answer. The child must answer both without help and get the original problem right before the skill is marked repaired. Multiplication practice uses different facts from the diagnostic questions.",
+   "what": "Recovery looks for two different questions where the same mistake would change the answer. The child must answer both without help and get the original problem right before the skill is marked repaired. Multiplication practice uses different facts from the diagnostic questions. A missed table fact is used for diagnosis once. Reversing it, or answering a different fact, does not verify that it was relearned.",
    "links": [
     {
      "label": "Recovery rehearsal",
@@ -15,6 +15,26 @@
     {
      "label": "Try multiplication facts",
      "href": "/year/#try-skill=MATH.number.multiplication-tables"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "status": "waiting for approval",
+   "title": "A wrong repeated-subtraction answer can be traced to plain subtraction",
+   "what": "In \u201ctake away 4 again and again\u201d questions, each take-away now counts as ordinary subtraction. When a child gets one wrong, recovery can check a small subtraction on its own, teach subtraction if that is the gap, and return to the question, instead of only reteaching division with remainders. In the Class 4 and Class 5 rehearsals, 12 of 16 simulated learners who count back from the starting number itself now recover; before, none of the 16 did. No other rehearsed case changed.",
+   "links": [
+    {
+     "label": "Try dividing by repeated subtraction",
+     "href": "/year/#try-skill=MATH.number.division-remainders"
+    },
+    {
+     "label": "Try subtraction",
+     "href": "/year/#try-skill=MATH.number.subtraction"
+    },
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
     }
    ]
   },

@@ -281,8 +281,21 @@ function freshChecks(attempts: Attempt[], exposures: Exposures, d: StepFirstDeps
 
 /** The prerequisite walk can return after support without establishing repair.
  * For a sign or a regrouping error, check the same operation on two new examples. */
+/** A numerical miss on one small product does not establish an operation-wide error. */
+export function isolatedRecallKey(attempt: Attempt, prompt: string): string | null {
+  if (!/^\s*\d+ × \d+ = \?\s*$/.test(prompt) || !/^\d+$/.test(attempt.response.trim())) return null;
+  const step = promptStep(prompt, MT);
+  if (!step) return null;
+  const [a, b] = step.inputs.map(Number);
+  const answer = Number(attempt.response);
+  if ([a,b].some(n => n < 2 || n > 12) || [a*b, a+b, a*b+a, a*b+b].includes(answer)) return null;
+  return opKey(step);
+}
+
 function sensitive(wrong: Attempt, id: string, d: StepFirstDeps): boolean {
   if (id.endsWith(":mc") || d.choice?.(id) || wrong.questionId.endsWith(":mc") || d.choice?.(wrong.questionId)) return false;
+  const recall = d.targetOf(wrong.questionId) === MT && isolatedRecallKey(wrong, d.prompt?.(wrong.questionId) ?? "");
+  if (recall) return isolatedCalculation(id, d)?.key === recall && isolatedCalculation(id, d)?.step.op === "multiply";
   const before = isolatedCalculation(wrong.questionId, d)?.step;
   const check = isolatedCalculation(id, d)?.step;
   if (before && check && typeof before.value === "number" && typeof check.value === "number") {
@@ -413,6 +426,10 @@ export function stepFirst(original: string, records: LearnerRecords, firstTryAt:
     const lessons = records.teaching.filter((t) => t.at > wrong.at && d.target(t.competency) === c.skill);
     if (!lessons.length) return { teach: c.skill, key: c.key, since: wrong.at };
     const last = lessons.at(-1)!.at;
+    // An isolated recall miss identifies only this commuted fact. Another product is
+    // insensitive; the same product is already exposed. Leave verification open.
+    if (c.skill === MT && isolatedRecallKey(wrong, d.prompt?.(wrong.questionId) ?? ""))
+      return { back: c.skill, key: c.key, verified: false };
     const after = on.filter((a) => a.at > last);
     if (after.some((a) => !d.right(a))) return lessons.length < LESSONS ? { teach: c.skill, key: c.key, since: wrong.at } : { stop: c.skill, key: c.key };
     if (freshChecks(after, exposures, d, (id, key) => asks(c).some(g => g.skill === d.targetOf(id) && g.key === key)))

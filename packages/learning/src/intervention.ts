@@ -39,7 +39,7 @@ import { classifyQuestionWith } from "./subskill-projection";
 import { keyboardOffered, writtenTask } from "./written";
 import { stepsHelp } from "./step-help";
 import { IA, IM, MT, keysOf, opKey, STEP_CHECK, stepCheck, stepCheckContext, type StepCheckDeps, promptStep } from "./step-check";
-import { shownMultiplicationFacts, verifiedArithmeticSupport, carryProbe, gapCandidates, QUESTION_CAP, signProbeKey, stepFirst, taughtBefore } from "./step-first";
+import { isolatedRecallKey, shownMultiplicationFacts, verifiedArithmeticSupport, carryProbe, gapCandidates, QUESTION_CAP, signProbeKey, stepFirst, taughtBefore } from "./step-first";
 import { blocksTransfer, heldByTeaching, presentedProblems, unitOfQuestion, unitOfStrategy, unitStates, type SkillUnit, type UnitState } from "./skill-units";
 
 /** The shared planner's draft policy with this engine's block size (one guided question, one fresh check, no contrast). */
@@ -1431,6 +1431,32 @@ function ownTopicRecovery(original: string, first: Attempt, records: LearnerReco
     reason: evidence ? "Try a fresh question on the same idea on your own." : "Try one more question on this idea before we choose what to practise." } : null;
 }
 
+export function observedTableDiagnostic(first: Attempt, records: LearnerRecords, session: string) {
+  if (first.activity !== "original" || first.session !== session || !independentAttempt(first) || rightAnswer(first)) return null;
+  const diagnostics = moduleFor(MT)?.diagnostics ?? [];
+  const latestOriginal = records.attempts.filter(a => a.activity === "original").at(-1);
+  if (latestOriginal?.questionId !== first.questionId) return null;
+  const a = records.attempts.filter(a => a.session === session && a.at > first.at && diagnostics.includes(a.questionId)
+    && a.activity === "diagnostic" && independentAttempt(a) && !rightAnswer(a)).at(-1);
+  if (!a || records.attempts.some(b => b.activity === "original" && b.at > first.at && b.at < a.at)
+    || (a.context && a.context !== stepCheckContext(first.questionId))) return null;
+  // A second table diagnostic sharing a factor must come out right. Otherwise
+  // there is still evidence for a broader table difficulty; keep the usual walk.
+  const inputs = promptStep(question(a.questionId).prompt, MT)?.inputs ?? [];
+  const contrast = records.attempts.some(b => b.session === session && b.at > first.at && b.at !== a.at &&
+    b.activity === "diagnostic" && diagnostics.includes(b.questionId) && independentAttempt(b) && rightAnswer(b) &&
+    (!b.context || b.context === stepCheckContext(first.questionId)) &&
+    promptStep(question(b.questionId).prompt, MT)?.inputs.some(n => inputs.includes(n)));
+  if (!contrast) return null;
+  const key = isolatedRecallKey(a, question(a.questionId).prompt);
+  if (records.attempts.some(b => b.at < a.at && b.session === session && b.questionId === a.questionId)) return null;
+  const deps = stepDeps(records);
+  if (!key || !keysOf(first.questionId, deps).has(key) || records.teaching.some(t => t.at > first.at && t.at < a.at && t.competency === MT)) return null;
+  if (records.attempts.some(b => b.at > a.at && b.activity !== "original" && independentAttempt(b) && rightAnswer(b)
+    && keysOf(b.questionId, deps).has(key))) return null;
+  return { at: a.at, key };
+}
+
 export function recovery(originalQid: string, records: LearnerRecords, evidence: (id: string) => SkillEvidence, now: number, session: string): RecoveryState {
   const q = question(originalQid);
   const tries = records.attempts.filter((a) => a.questionId === originalQid);
@@ -1482,6 +1508,19 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   const lateChecks = tries.length === RETRY_LIMIT && prerequisiteAfterOwn()
     ? questionSupports(originalQid, records).filter((s) => s.type === "uses" && !!moduleFor(s.id) && !records.attempts.some((a) => a.at > tries[0].at && a.at < lastTry.at && independentAttempt(a) && graph.evidenceTarget(a.competency) === s.id))
     : [];
+  // A wrong table fact already answered on its own in this episode is a diagnostic.
+  // Return to the application after its lesson; repeating that fact cannot verify repair.
+  const observed = observedTableDiagnostic(tries[0], records, session);
+  if (observed) {
+    const lesson = records.teaching.filter(t => t.competency === MT && t.at > observed.at && t.session === session).at(-1);
+    if (lesson && lesson.at > lastTry.at)
+      return { ...base, phase: "return", active: null, returningFrom: MT, reason: "Back to the problem. This step still needs two fresh checks." };
+    if (!lesson || lastTry.response === tries[0].response) {
+      const est: Established = { kind: "recall", id: STEP_CHECK + observed.key, since: observed.at, says: "A multiplication fact used in this problem came out wrong on its own." };
+      const ms = moduleState(MT, records, evidence(MT), now, session, est);
+      if (ms.phase === "chapter") return { ...base, phase: "support", active: MT, established: est, reason: est.says };
+    }
+  }
   // skill-units@1: a wrong delayed-check answer on a skill taught here goes back to that skill, not to what it builds on: its module
   // asks a fresh question on it alone (moduleStep, failed delayed check) until one is right
   // recovery-scope@1: when the initial teaching used an unscoped (prerequisite) strategy, the unit's own taughtAt is null even though

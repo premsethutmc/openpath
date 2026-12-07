@@ -1,10 +1,10 @@
 import { expect, test } from "bun:test";
-import { phaseOf, type Phase } from "./families";
+import { phaseOf, problemOf, type Phase } from "./families";
 import { machineReleaseOf } from "./machine-validation";
 import { independentAttempt } from "./evidence";
 import { moduleFor, question } from "./content";
 import { verifiedArithmeticSupport, type StepFirstDeps } from "./step-first";
-import { recovery } from "./intervention";
+import { observedTableDiagnostic, recovery } from "./intervention";
 import { rehearse, slipById } from "./lab/rehearsal";
 import type { Attempt, LearnerRecords } from "./records";
 
@@ -42,9 +42,10 @@ test("the module's check, practice, transfer and retention questions do not reus
     const p = question(id).prompt;
     expect(p).not.toMatch(/(?:6 × 7|7 × 6|7 × 8|8 × 7|8 rows of 7|7 rows of 8)/);
   }
-  // Applying the fact within a larger problem can reveal it again without asking for the diagnostic answer.
-  expect(question(m.transfer[0]).prompt).toContain("What is 17 × 8?");
-  expect(question(m.transfer[0]).answer).toBe("136");
+  // The picture asks for one distinct fact. Its solution uses only nine groups of three.
+  expect(question(m.transfer[0]).prompt).toContain("9 plates, one in each row, with 3 laddoos on each plate");
+  expect(question(m.transfer[0]).answer).toBe("27");
+  expect(problemOf(m.transfer[0])!.steps.filter(s => s.op === "multiply").map(s => s.inputs)).toEqual([[9, 3]]);
   const assignments: [string, Phase][] = [
     [m.strategies[0].check, "check"], [m.practice[1], "practice"],
     ...m.transfer.map((id): [string, Phase] => [id, "practice"]), ...m.retention.map((id): [string, Phase] => [id, "retention"]),
@@ -159,4 +160,62 @@ test("late or repeated submissions cannot supply missing checks before the corre
   expect(marker({...rec, attempts:rec.attempts.map(a => a===second ? {...a,at:later(back.at)} : a)})).toBeUndefined();
   expect(marker({...rec, attempts:rec.attempts.map(a => a===second ? {...first,at:a.at,n:2} : a)})).toBeUndefined();
   expect(marker({...rec, teaching:[...rec.teaching,{...rec.teaching[0],at:later(first.at)}]})).toBeUndefined();
+}, 60_000);
+
+
+test("an unaided table diagnosis belongs to the original and current sitting only", async () => {
+  const { LabRun } = await import("./lab/drive");
+  const { LabChild } = await import("./lab/slips");
+  const run = new LabRun("fact-scope", new LabChild([], {kind:"immediate"}), {grade:5,board:"tn"});
+  const skill = "MATH.number.multiplication-tables", original = "gen:ldiv:18,7";
+  run.answer(original, "original", "recovery", "attempt", null, {response:"19"});
+  run.answer("mt-d1", "diagnostic", "module", "explore", skill, {response:"54"});
+  expect(observedTableDiagnostic(run.state().records.attempts[0], run.state().records, run.session)).toBeNull();
+  run.answer("mt-d2","diagnostic","module","explore",skill,{response:"42"});
+  const records = run.state().records, [first, fact, contrast] = records.attempts;
+  expect(observedTableDiagnostic(first, records, run.session)?.key).toBe("MT:7x8");
+  for (const altered of [{session:"another"}, {hints:1}, {solution:true}, {activity:"guided" as const}, {context:"step-check:another"}]) {
+    expect(observedTableDiagnostic(first, {...records, attempts:[first,{...fact,...altered},contrast]}, run.session)).toBeNull();
+  }
+  expect(observedTableDiagnostic({...first,questionId:"gen:ldiv:12,2"}, records, run.session)).toBeNull();
+  run.answer("gen:mul:8,7", "check", "module", "check", skill, {response:"56"});
+  expect(observedTableDiagnostic(first, run.state().records, run.session)).toBeNull();
+});
+
+test("a reversed diagnostic or unrelated fact supplies no post-lesson repair evidence", async () => {
+  const { LabRun } = await import("./lab/drive");
+  const { LabChild } = await import("./lab/slips");
+  const { stepDeps } = await import("./intervention");
+  const skill = "MATH.number.multiplication-tables", original = "gen:ldiv:18,7";
+  const run = new LabRun("fact-checks", new LabChild([], {kind:"immediate"}), {grade:5,board:"tn"});
+  run.answer(original,"original","recovery","attempt",null,{response:"19"});
+  run.answer("mt-d1","diagnostic","module","explore",skill,{response:"54"});
+  run.teach(skill,"near_fact","module");
+  const verified = () => {
+    const r = run.state().records;
+    return verifiedArithmeticSupport(original,skill,r,r.attempts[0].at,r.teaching[0].at,
+      {...stepDeps(r),taught:()=>true,prompt:id=>question(id).prompt,detects:()=>true});
+  };
+  expect(verified()).toBe(false);
+  run.answer("gen:amf69:1,8,1","check","module","check",skill,{response:"56"});
+  run.answer("gen:amf2510:2,8,1","check","module","check",skill,{response:"80"});
+  run.answer("gen:mul:9,10","check","module","check",skill,{response:"90"});
+  expect(verified()).toBe(false);
+});
+
+test("both table-slip learners return without a repair marker or a repeated diagnostic", async () => {
+  const { SCENARIOS, runScenario } = await import("./lab/scenarios");
+  for (const id of ["S02", "S02c"]) {
+    const markers: string[] = [];
+    const result = runScenario(SCENARIOS.find(s => s.id === id)!, {
+      id:"observe",says:"observe markers",recovery:s=>{if(s.repaired)markers.push(s.repaired);return s;},
+    });
+    expect(result.pass).toBe(true);
+    expect(result.questions).toBeLessThanOrEqual(19);
+    expect(result.termination).toContain(id === "S02" ? "solved_after_help" : "escalate");
+    expect(result.trace).toContain("return");
+    expect(result.trace).toContain("mt-d1 → 54");
+    for(const q of ["gen:mul:7,8", "gen:amf69:1,8,1", "gen:amf2510:2,8,1"]) expect(result.trace).not.toContain(q+" →");
+    expect(markers).toEqual([]);
+  }
 }, 60_000);
