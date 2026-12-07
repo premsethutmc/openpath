@@ -56775,7 +56775,7 @@
    "competency": "MATH.number.multiplication-tables",
    "origin": "authored",
    "author": "OpenPath (written with AI assistance; not educator-reviewed)",
-   "contentHash": "ce227efa",
+   "contentHash": "ddd309fe",
    "state": "draft",
    "history": [
     {
@@ -56856,6 +56856,14 @@
      "role": "engineer",
      "at": "2026-12-07T14:32:42.553Z",
      "contentHash": "ce227efa",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-07T15:32:58.196Z",
+     "contentHash": "ddd309fe",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
