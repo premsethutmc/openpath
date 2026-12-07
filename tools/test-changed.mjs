@@ -22,7 +22,7 @@ const opt = (k) => argv.includes(k);
 const baseIdx = argv.indexOf("--base");
 const base = baseIdx >= 0 ? argv[baseIdx + 1] : null;
 /** Long suites (CI minutes) skipped unless --slow. */
-const SLOW = new Set([...SPLIT.map((f) => `frontend/${f}`), "frontend/src/learning/platform.test.ts", "frontend/src/learning/evidence-contracts.test.ts", "frontend/src/learning/generalisation.test.ts"]);
+const SLOW = new Set([...SPLIT.map((f) => `frontend/${f}`), "frontend/src/learning/mathematics-completion.test.ts", "frontend/src/learning/platform.test.ts", "frontend/src/learning/evidence-contracts.test.ts", "frontend/src/learning/generalisation.test.ts"]);
 
 const git = (...a) => execFileSync("git", a, { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
 const changed = new Set([...git("diff", "--name-only", "HEAD"), ...git("ls-files", "--others", "--exclude-standard"), ...(base ? git("diff", "--name-only", `${base}...HEAD`) : [])]);

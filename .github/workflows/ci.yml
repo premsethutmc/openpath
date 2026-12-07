@@ -26,7 +26,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.10", "3.12", "3.13"]
+        # pr-matrix@1: a pull request tests the Python the checks require (3.12); the oldest and newest run on main
+        python: ${{ fromJSON(github.event_name == 'pull_request' && '["3.12"]' || '["3.10", "3.12", "3.13"]') }}
     services:
       postgres:
         image: postgres:16
