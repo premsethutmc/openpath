@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { machineReleaseOf } from "./machine-validation";
 import { independentAttempt } from "./evidence";
 import { moduleFor, question } from "./content";
 import { verifiedArithmeticSupport, type StepFirstDeps } from "./step-first";
@@ -38,6 +39,7 @@ test("the module's check, practice, transfer and retention questions do not reus
     const p = question(id).prompt;
     expect(p).not.toMatch(/(?:6 × 7|7 × 6|7 × 8|8 × 7|8 rows of 7|7 rows of 8)/);
   }
+  for (const id of ["gen:mul:9,7", "gen:mul:8,8", "gen:mul:9,8", "gen:mul:9,9"]) expect(machineReleaseOf(id)).toBeDefined();
   expect(question("mt-p2").answer).toBe("42");
 });
 
