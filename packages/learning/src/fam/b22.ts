@@ -17,7 +17,7 @@
 import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { b1Object } from "../typed-contract.ts";
-import { arithmeticTag, IA, IM } from "../step-check";
+import { arithmeticTag, IA, IM, MDAS, operationSkill } from "../step-check";
 import { EXP, MT, factSlip, fmt, gcd, near, neg, show, sup } from "../family-kit";
 import { stepModel, type Operand } from "../step-model";
 const numberStep = (v:Operand):number => typeof v==="number" ? v : v.value;
@@ -2752,7 +2752,9 @@ const P3: Def[] = [
     reject: gate(D_FENCE, K_FENCE, "Rectangles up to 40 m by 30 m, fencing at ₹5 to ₹50 per metre."),
     prompt: ([l, w, k]) => `A rectangular garden is ${l} m long and ${w} m wide. Fencing costs ₹${5 * k} per metre. What does it cost to fence the garden all the way round, in rupees?`,
     figure: ([l, w]) => ({ type: "shape", kind: "rectangle", lengths: [`${l} m`, `${w} m`, `${l} m`, `${w} m`] }),
-    solve: ([l, w, k]) => ({ steps: [st("pair", "add", ADD, [l, w], l + w), st("perimeter", "multiply", RP, [2, l + w], 2 * (l + w)), st("cost", "multiply", MM, [2 * (l + w), 5 * k], 10 * k * (l + w))], answer: 10 * k * (l + w) }),
+    // step-skill@1: one length plus one width is plain addition (ADD), and multi-digit addition when it carries (39 + 8, by
+    // operationSkill), so recovery can check the carry on its own
+    solve: ([l, w, k]) => ({ steps: [st("pair", "add", operationSkill({ op: "add", inputs: [l, w], value: l + w }) === MDAS ? MDAS : ADD, [l, w], l + w), st("perimeter", "multiply", RP, [2, l + w], 2 * (l + w)), st("cost", "multiply", MM, [2 * (l + w), 5 * k], 10 * k * (l + w))], answer: 10 * k * (l + w) }),
     // independent: walk round the edge one metre at a time, paying for each metre
     validate: ([l, w, k], v) => {
       let cost = 0;

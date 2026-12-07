@@ -8,7 +8,7 @@ import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { gcd, near, par, fmt, simpson } from "../family-kit";
 import { evaluate, parse } from "../answer-types";
-import { arithmeticTag, IA, IM } from "../step-check";
+import { arithmeticTag, IA, IM, MDAS, operationSkill } from "../step-check";
 import { stepModel, type Operand, type StepModel } from "../step-model";
 const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
 const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
@@ -135,6 +135,17 @@ const op2 = (id: string, op: "multiply" | "divide" | "add" | "subtract", own: st
   const s = step(id, op, own, [a, b], v);
   const t = arithmeticTag(s);
   return t && t !== IM && t !== IA ? { ...s, competency: t } : s;
+};
+/**
+ * step-skill@1: the skill of a plain whole-number sum or difference, by its numbers. A sum is plain addition (7 + 6, 40 + 30),
+ * and multi-digit addition when it carries (operationSkill: 39 + 8); a difference that does not borrow is plain subtraction.
+ * Anything else (a decimal, a negative number or result, a difference that borrows) stays a step of `own`. Only the label: the
+ * step itself is unchanged.
+ */
+const plain = (op: "add" | "subtract", own: string, a: number, b: number): string => {
+  if (![a, b].every((x) => Number.isInteger(x) && x >= 0) || (op === "subtract" && a < b)) return own;
+  const multi = operationSkill({ op, inputs: [a, b], value: op === "add" ? a + b : a - b }) === MDAS;
+  return op === "add" ? (multi ? MDAS : "MATH.number.addition") : multi ? own : "MATH.number.subtraction";
 };
 const vs = (v: Value) => (typeof v === "number" ? (Number.isInteger(v) ? String(v).replace(/^-/, "−") : fmt(v)) : String(v));
 /** A learner-facing sentence for an arithmetic step, with an optional label per step id. */
@@ -386,9 +397,10 @@ export const B09: Def[] = [
     },
     solve: ([k, n, a]) => {
       const { F, V, E } = counts(k, n);
-      if (a === 0) return { steps: [step("fv", "add", EULER, [F, V], F + V), step("edges", "subtract", EULER, [F + V, 2], E)], answer: E };
-      if (a === 1) return { steps: [step("ev", "subtract", EULER, [E, V], E - V), step("faces", "add", EULER, [E - V, 2], F)], answer: F };
-      return { steps: [step("ef", "subtract", EULER, [E, F], E - F), step("vertices", "add", EULER, [E - F, 2], V)], answer: V };
+      // step-skill@1: the sums and differences are plain addition and subtraction, so recovery can check them on their own
+      if (a === 0) return { steps: [step("fv", "add", plain("add", EULER, F, V), [F, V], F + V), step("edges", "subtract", plain("subtract", EULER, F + V, 2), [F + V, 2], E)], answer: E };
+      if (a === 1) return { steps: [step("ev", "subtract", plain("subtract", EULER, E, V), [E, V], E - V), step("faces", "add", plain("add", EULER, E - V, 2), [E - V, 2], F)], answer: F };
+      return { steps: [step("ef", "subtract", plain("subtract", EULER, E, F), [E, F], E - F), step("vertices", "add", plain("add", EULER, E - F, 2), [E - F, 2], V)], answer: V };
     },
     // independent: list every vertex, edge and face of the solid and count them (no use of Euler's formula)
     validate: ([k, n, a], v) => {
