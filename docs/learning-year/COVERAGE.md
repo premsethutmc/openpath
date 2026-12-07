@@ -1174,7 +1174,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | apadj3: The adjoint of a 3 × 3 matrix | `MATH.matrices.adjoint-inverse` | 300 | 0 | 0/127/173 | `73a9abe5` |
 | aprank: The rank of a 3 × 4 matrix | `MATH.matrices.rank-row-reduction` | 300 | 0 | 100/100/100 | `5ef557b8` |
 | apcartl: Writing out the ordered pairs (or triples) of a Cartesian product | `MATH.sets-relations.cartesian-product` | 120 | 0 | 40/60/20 | `0a8b5d8e` |
-| apcarteq: Equal ordered pairs | `MATH.sets-relations.cartesian-product` | 1008 | 0 | 168/672/168 | `a7636667` |
+| apcarteq: Equal ordered pairs | `MATH.sets-relations.cartesian-product` | 1008 | 0 | 168/672/168 | `ced55fff` |
 | apmcon: Constructing a matrix from a rule aᵢⱼ (and its transpose) | `MATH.algebra.matrices` | 160 | 0 | 20/12/128 | `43f8a815` |
 | apmtype: The order and the type of a matrix | `MATH.algebra.matrices` | 279 | 0 | 213/0/66 | `5eab4334` |
 | apmeq: Equality of matrices | `MATH.algebra.matrices` | 2171 | 0 | 1859/156/156 | `cca66a31` |
@@ -1273,7 +1273,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aslocpar: The locus of a point equidistant from a point and a line | `MATH.coordinate.locus` | 400 | 0 | 4/74/322 | `56d13652` |
 | aspair: The slopes of a pair of lines through the origin | `MATH.coordinate.pair-of-lines` | 300 | 0 | 11/58/231 | `ba66ecf7` |
 | aspairang: The angle between a pair of lines through the origin | `MATH.coordinate.pair-of-lines` | 300 | 0 | 16/55/229 | `e9ee688a` |
-| asline: The equation of a line through two points | `MATH.coordinate.straight-lines` | 400 | 0 | 20/124/256 | `da1cead6` |
+| asline: The equation of a line through two points | `MATH.coordinate.straight-lines` | 400 | 0 | 20/124/256 | `ad08508c` |
 | asperpd: The perpendicular distance from a point to a line | `MATH.coordinate.straight-lines` | 400 | 0 | 124/276/0 | `ad050566` |
 | asparld: The distance between two parallel lines | `MATH.coordinate.straight-lines` | 400 | 0 | 29/114/257 | `7e56c57d` |
 | aslang: The angle between two lines in general form | `MATH.coordinate.straight-lines` | 400 | 0 | 40/181/179 | `6027af9d` |
@@ -1312,7 +1312,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | asslope: Slope from the inclination, and the inclination from the slope | `MATH.coordinate.straight-lines` | 350 | 0 | 4/10/336 | `92a8d8b0` |
 | ascoll: Collinear points by equal slopes | `MATH.coordinate.straight-lines` | 300 | 0 | 132/168/0 | `b1588d0d` |
 | aslineq: Equations of lines in point–slope, intercept and normal form, and lines parallel to the axes | `MATH.coordinate.straight-lines` | 400 | 0 | 182/182/36 | `033b445f` |
-| aslinpar: The parametric form of a line: the point at a given distance | `MATH.coordinate.straight-lines` | 300 | 0 | 60/106/134 | `9a1b3249` |
+| aslinpar: The parametric form of a line: the point at a given distance | `MATH.coordinate.straight-lines` | 300 | 0 | 60/106/134 | `daedc7ed` |
 | asgenf: From the general form Ax + By + C = 0: slope, intercepts, normal form, parallel and perpendicular lines | `MATH.coordinate.straight-lines` | 500 | 0 | 144/214/142 | `5d7baa7c` |
 | asevset: Events as sets of outcomes: not A, A and B, A or B | `MATH.probability.events` | 300 | 0 | 143/157/0 | `7cf6d428` |
 | asadd3: The addition theorem for three events | `MATH.probability.events` | 300 | 0 | 0/97/203 | `95f13dc1` |
@@ -1324,7 +1324,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | astaneh: Tangents and normals to an ellipse or a hyperbola, with points in parametric form | `MATH.coordinate.conic-tangents-normals` | 400 | 0 | 46/52/302 | `07058c55` |
 | aspairbis: The angle bisectors of a pair of lines through the origin | `MATH.coordinate.pair-of-lines` | 169 | 0 | 0/36/133 | `0bdbad63` |
 | asside: Are two points on the same side of a line? | `MATH.coordinate.straight-lines` | 300 | 0 | 35/265/0 | `9fb1ef8d` |
-| asfam: A line through the point of intersection of two given lines | `MATH.coordinate.straight-lines` | 300 | 0 | 0/112/188 | `c2e457d6` |
+| asfam: A line through the point of intersection of two given lines | `MATH.coordinate.straight-lines` | 300 | 0 | 0/112/188 | `9667754e` |
 | atpdfp: Probability from a density function | `MATH.probability.continuous-random-variables` | 130 | 0 | 50/50/30 | `9b59b8fb` |
 | atpdfk: The constant that makes a density function | `MATH.probability.continuous-random-variables` | 124 | 0 | 9/99/16 | `f67418a1` |
 | atindu: Probabilities of independent events | `MATH.probability.independent-events` | 324 | 0 | 81/81/162 | `f74148a2` |

@@ -1971,7 +1971,7 @@
    "kind": "card",
    "competency": "MATH.coordinate.straight-lines",
    "title": "Use straight-line equations",
-   "hash": "78e968c9",
+   "hash": "4fbd4a3b",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -17949,7 +17949,7 @@
    "kind": "help",
    "competency": "MATH.sets-relations.cartesian-product",
    "title": "Equal ordered pairs",
-   "hash": "3a4f318e",
+   "hash": "792b8a54",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20027,7 +20027,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.straight-lines",
    "title": "A line through the point of intersection of two given lines",
-   "hash": "f12f68f9",
+   "hash": "4266377b",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20130,7 +20130,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.straight-lines",
    "title": "The equation of a line through two points",
-   "hash": "a827422a",
+   "hash": "263288b0",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20162,7 +20162,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.straight-lines",
    "title": "The parametric form of a line: the point at a given distance",
-   "hash": "5f6b9439",
+   "hash": "f8817f45",
    "source": "rule",
    "from": "steps",
    "classes": [
