@@ -26,6 +26,7 @@ import { familiesOf } from "../review";
 import { LabRun, type Row } from "./drive";
 import { additionalWorkers, conceptualSlips } from "./rehearsal-workers";
 import { foundationSlips, foundationWorkers } from "./rehearsal-workers-foundations";
+import { measureSlips, measureWorkers } from "./rehearsal-workers-measures";
 import { decide } from "../grade";
 import { Kid, displayedChoice, workOut, type Arith, type KidOp, type KidSlip, type Worker } from "./kid";
 
@@ -87,7 +88,7 @@ export const SLIPS: RehearsalSlip[] = [...BASE_SLIPS,
   ...conceptualSlips.map(({ id, skill, label, example }) => ({ id, skill, label, example, accepts: [skill], faulty: () => null })),
 ];
 /** Classes 1–9 add slips of their own (./rehearsal-workers-foundations.ts); Class 10 keeps its historical list */
-export const FOUNDATION_SLIPS: RehearsalSlip[] = [...SLIPS, ...foundationSlips];
+export const FOUNDATION_SLIPS: RehearsalSlip[] = [...SLIPS, ...foundationSlips, ...measureSlips];
 export const slipsFor = (grade: number): RehearsalSlip[] => (grade === 10 ? SLIPS : FOUNDATION_SLIPS);
 export const slipById = (id: string) => FOUNDATION_SLIPS.find((s) => s.id === id)!;
 
@@ -421,7 +422,7 @@ const BASE_WORKERS: Record<string, Worker> = {
 
 export const WORKERS: Record<string, Worker> = { ...additionalWorkers, ...BASE_WORKERS };
 /** Classes 1–9 add workers for families the historical registry lacks; a family already in it keeps its historical worker */
-export const FOUNDATION_WORKERS: Record<string, Worker> = { ...foundationWorkers, ...WORKERS };
+export const FOUNDATION_WORKERS: Record<string, Worker> = { ...measureWorkers, ...foundationWorkers, ...WORKERS };
 export const workersFor = (grade: number): Record<string, Worker> => (grade === 10 ? WORKERS : FOUNDATION_WORKERS);
 /** the class being rehearsed in this process (10 unless the script says otherwise): the scorer's own working of a check
  *  question (scripts/class10-rehearsal-score.ts) then uses the same learner as the run it is scoring */
