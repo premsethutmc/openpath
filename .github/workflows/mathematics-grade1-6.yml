@@ -6,6 +6,10 @@ on:
     paths: ['content/mathematics/foundation/**', 'packages/mathematics/**', 'frontend/src/mathematics/**', 'frontend/e2e/mathematics-foundation.test.mjs', 'frontend/scripts/build-mathematics-foundation.mjs', 'backend/family/**', '.github/workflows/mathematics-grade1-6.yml']
 permissions:
   contents: read
+# cancel-superseded@1: a new push to the same branch stops this workflow's older run, so it does not hold runners
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   synthetic-review:
     runs-on: ubuntu-24.04

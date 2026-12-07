@@ -6,6 +6,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# cancel-superseded@1: a new push to the same branch stops this workflow's older run, so it does not hold runners
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   more:
     name: More browser tests (maths previews, slice, Tamil)
