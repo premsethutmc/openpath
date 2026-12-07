@@ -38,8 +38,8 @@ import { connectedSkill, connectionConfig } from "./skill-connections";
 import { classifyQuestionWith } from "./subskill-projection";
 import { keyboardOffered, writtenTask } from "./written";
 import { stepsHelp } from "./step-help";
-import { IA, IM, keysOf, opKey, STEP_CHECK, stepCheck, stepCheckContext, type StepCheckDeps, promptStep } from "./step-check";
-import { verifiedArithmeticSupport, carryProbe, gapCandidates, QUESTION_CAP, signProbeKey, stepFirst, taughtBefore } from "./step-first";
+import { IA, IM, MT, keysOf, opKey, STEP_CHECK, stepCheck, stepCheckContext, type StepCheckDeps, promptStep } from "./step-check";
+import { shownMultiplicationFacts, verifiedArithmeticSupport, carryProbe, gapCandidates, QUESTION_CAP, signProbeKey, stepFirst, taughtBefore } from "./step-first";
 import { blocksTransfer, heldByTeaching, presentedProblems, unitOfQuestion, unitOfStrategy, unitStates, type SkillUnit, type UnitState } from "./skill-units";
 
 /** The shared planner's draft policy with this engine's block size (one guided question, one fresh check, no contrast). */
@@ -1093,12 +1093,35 @@ export function guidedItem(m: Module, st: Strategy, records: LearnerRecords): st
   return ordered.find((id) => !met.has(problemKeyOf(id)) && !avoid.has(problemKeyOf(id)) && !answered(records, id) && keyboardOffered(id)
     && withinGrade(records, id) && !quarantined(id) && question(id).competency === m.competency && inScope(id) && followupCompatible(m, st, id, records)) ?? null;
 }
+/** The guide may have printed a fact that was never a question ID. Look for another
+ * typed fact in the same table before asking it as an independent check. */
+function freshTableCheck(m: Module, st: Strategy, records: LearnerRecords, id: string | null): string | null {
+  if (m.competency !== MT || !id) return id;
+  const direct = (qid: string) => /^(\d+) × (\d+) = \?$/.exec(question(qid).prompt);
+  const fact = direct(id);
+  if (!fact) return id;
+  const seen = new Set([...records.attempts, ...records.unresolved, ...records.pending].flatMap(a =>
+    shownMultiplicationFacts(question(a.questionId).prompt)));
+  for (const t of records.teaching.filter(t => t.competency === MT)) {
+    const strategy = m.strategies.find(s => s.id === t.strategy);
+    for (const example of [strategy?.guided, ...[...m.chapter, ...(strategy?.screens ?? [])].map(s => s.instance)])
+      if (example) for (const k of shownMultiplicationFacts(question(example).prompt)) seen.add(k);
+  }
+  if (!seen.has(shownMultiplicationFacts(question(id).prompt)[0])) return id;
+  const unit = unitOfStrategy(m, st);
+  return questionForRequirement(m, "check", records, qid => {
+    const next = direct(qid);
+    return !!next && next[1] === fact[1] && question(qid).type !== "choice" && (!unit || unit.accepts(qid))
+      && followupCompatible(m, st, qid, records) && !seen.has(shownMultiplicationFacts(question(qid).prompt)[0]);
+  });
+}
 /** The question for a block's check alone: the strategy's own check if the learner has never seen it, else a fresh one. */
 export const blockCheck = (m: Module, st: Strategy, records: LearnerRecords): string | null => {
   const unit = unitOfStrategy(m, st);
   if (alignmentActive(m, st, records) && !unit) return questionForRequirement(m, "check", records, id => followupCompatible(m, st, id, records));
-  if (unit) return unitCheck(m, unit, records, st);
-  return keyboardOffered(st.check) && !answered(records, st.check) && withinGrade(records, st.check) ? st.check : fromPool(m, "check", records);
+  if (unit) return freshTableCheck(m, st, records, unitCheck(m, unit, records, st));
+  const check = keyboardOffered(st.check) && !answered(records, st.check) && withinGrade(records, st.check) ? st.check : fromPool(m, "check", records);
+  return freshTableCheck(m, st, records, check);
 };
 /**
  * same-skill@1 + freshness@2: the check alone after a scoped explanation is a question inside the taught scope that is not the same

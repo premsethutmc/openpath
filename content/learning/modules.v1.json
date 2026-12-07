@@ -773,7 +773,7 @@
    ],
    "practice": [
     "mt-p1",
-    "gen:mul:8,8"
+    "gen:mul:8,12"
    ],
    "transfer": [
     "gen:avtab:17,8,0"

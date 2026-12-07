@@ -254,6 +254,11 @@ function isolatedCalculation(id: string, d: StepFirstDeps) {
   if (step.op === "multiply" || step.op === "add") operands.sort((a, b) => a - b);
   return { step, key: opKey({ ...step, competency: skill }), identity: [step.op, ...operands].join("|") };
 }
+/** Includes facts given as intermediate results in a guided prompt, in either operand order. */
+export function shownMultiplicationFacts(prompt: string): string[] {
+  return [...prompt.matchAll(/(?<![.\d−-])(\d+) (?:×|rows of) (\d+)(?![.\d])/g)].map(m =>
+    ["multiply", ...[Number(m[1]), Number(m[2])].sort((x, y) => x - y)].join("|"));
+}
 type Exposures = { at: string; questionId: string }[];
 
 function arithmeticExposures(records: LearnerRecords, d: StepFirstDeps): Exposures {
@@ -268,7 +273,7 @@ function freshChecks(attempts: Attempt[], exposures: Exposures, d: StepFirstDeps
     if (!calc?.key || !d.independent(a) || !accepts(a.questionId, calc.key)) continue;
     if (!d.right(a)) return false;
     if (exposures.some(old => old.at < a.at && (problemKeyOf(old.questionId) === problemKeyOf(a.questionId) ||
-      isolatedCalculation(old.questionId, d)?.identity === calc.identity))) continue;
+      isolatedCalculation(old.questionId, d)?.identity === calc.identity || shownMultiplicationFacts(d.prompt?.(old.questionId) ?? "").includes(calc.identity)))) continue;
     identities.add(calc.identity);
   }
   return identities.size >= CHECKS;
@@ -309,19 +314,12 @@ export function verifiedArithmeticSupport(original: string, skill: string, recor
   if (after.some(a => !a.hints && !a.solution && a.activity !== "guided" && !d.right(a))) return false;
   const exposures = arithmeticExposures(records, d);
   const identity = (id: string) => isolatedCalculation(id, d)?.identity ?? problemKeyOf(id);
-  // A guided decomposition may show several multiplication facts in the same prompt.
-  // Each one is already familiar, including the commuted form on another card.
-  const shownFacts = (id: string): string[] => {
-    const prompt = d.prompt?.(id) ?? "";
-    return [...prompt.matchAll(/(?<![.\d−-])(\d+) (?:×|rows of) (\d+)(?![.\d])/g)].map(m =>
-      ["multiply", ...[Number(m[1]), Number(m[2])].sort((x, y) => x - y)].join("|"));
-  };
   return wrong.some(w => {
     const checks = new Set<string>();
     for (const a of after) {
       if (a.questionId === original || !d.independent(a) || !d.right(a) || !sensitive(w, a.questionId, d)) continue;
       const key = identity(a.questionId);
-      if (exposures.some(e => e.at < a.at && (identity(e.questionId) === key || problemKeyOf(e.questionId) === problemKeyOf(a.questionId) || shownFacts(e.questionId).includes(key)))) continue;
+      if (exposures.some(e => e.at < a.at && (identity(e.questionId) === key || problemKeyOf(e.questionId) === problemKeyOf(a.questionId) || shownMultiplicationFacts(d.prompt?.(e.questionId) ?? "").includes(key)))) continue;
       checks.add(key);
     }
     return checks.size >= CHECKS;
@@ -378,7 +376,7 @@ export function stepFirst(original: string, records: LearnerRecords, firstTryAt:
   const onKey = (c: Candidate) => (a: Attempt) => a.at > firstTryAt && a.questionId.replace(/:(mc|w)$/, "") !== base && d.independent(a) && asksGap(c, d, a.questionId) && (!onlyKey || isolatedCalculation(a.questionId, d)?.key === onlyKey);
   const unreadOn = (c: Candidate, after: string) => (records.unresolved ?? []).filter((u) => u.at > after && asksGap(c, d, u.questionId)).length;
   const exposures = arithmeticExposures(records, d);
-  const seen = new Set(exposures.flatMap(a => [problemKeyOf(a.questionId), isolatedCalculation(a.questionId, d)?.identity ?? ""]));
+  const seen = new Set(exposures.flatMap(a => [problemKeyOf(a.questionId), isolatedCalculation(a.questionId, d)?.identity ?? "", ...shownMultiplicationFacts(d.prompt?.(a.questionId) ?? "")]));
   let probed = 0;
   for (const c of cands) {
     const on = records.attempts.filter(onKey(c));

@@ -42,7 +42,7 @@ test("the module's check, practice, transfer and retention questions do not reus
   // Applying the fact within a larger problem can reveal it again without asking for the diagnostic answer.
   expect(question(m.transfer[0]).prompt).toContain("What is 17 × 8?");
   expect(question(m.transfer[0]).answer).toBe("136");
-  for (const id of ["gen:mul:9,7", "gen:mul:8,8", "gen:mul:8,11", "gen:mul:9,6", ...m.transfer]) expect(machineReleaseOf(id)).toBeDefined();
+  for (const id of ["gen:mul:9,7", "gen:mul:8,12", "gen:mul:8,11", "gen:mul:9,6", ...m.transfer]) expect(machineReleaseOf(id)).toBeDefined();
   expect(question("mt-p2").answer).toBe("42");
 });
 
@@ -85,3 +85,26 @@ test("the five reported Class 10 recovery paths expose the evidence actually col
     }
   }
 }, 120_000);
+
+test("a multiplication fact shown inside the guide loses to a new check in the same table", async () => {
+  const { blockCheck, stepDeps } = await import("./intervention");
+  const { LabRun } = await import("./lab/drive");
+  const { LabChild } = await import("./lab/slips");
+  const m = moduleFor("MATH.number.multiplication-tables")!;
+  const run = new LabRun("guided-fact", new LabChild([], {kind:"immediate"}), {grade:5,board:"tn"});
+  run.answer("gen:mul:8,7", "diagnostic", "module", "explore", m.competency, {response:"64"});
+  run.teach(m.competency, "near_fact", "module");
+  run.answer("mt-near-g","guided","module","guided",m.competency,{response:"72",hints:1});
+  const records = run.state().records;
+  const choice = blockCheck(m, { ...m.strategies[0], check:"gen:mul:8,8" }, records);
+  expect(choice).toBeTruthy();
+  expect(question(choice!).prompt).toMatch(/^8 × \d+ = \?$/);
+  expect(question(choice!).answer).not.toBe("64");
+  expect(question(choice!).answer).not.toBe("72");
+  expect(m.practice).toContain("gen:mul:8,12");
+  run.answer("gen:mul:8,8","check","module","check",m.competency,{response:"64"});
+  run.answer(choice!,"check","module","check",m.competency,{response:question(choice!).answer});
+  const end = run.state().records;
+  const deps = { ...stepDeps(end), taught: () => true, prompt: (id: string) => question(id).prompt };
+  expect(verifiedArithmeticSupport("original",m.competency,end,end.attempts[0].at,end.teaching[0].at,deps)).toBe(false);
+});
