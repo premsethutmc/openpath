@@ -14,7 +14,7 @@
   "research/geometry-reasoner/geometry_reasoner/worker.py": "88580574b3f3ee656c51918f822cc8c27d2454ce71ef965e5074420607c26b51"
  },
  "entry": "packages/learning/src/server-grader.ts",
- "sha256": "193c3c7067bd8474c535e2005ca84cbc142eb59c44791352ccc0980a558d73a0",
+ "sha256": "4ba2f4b8fb5b426e69e6ae51909911b3cbd73742f63feac626922112aa90a963",
  "inputs": {
   "content/english/framework/en-0.2.0.json": "29d5e2f911093de7d2eb78e2e8f2259512f5559f8b1d999f5545c084094f5031",
   "content/learning/competency-additions.v1.json": "2f85fc98f562c664f5accc0760f82614cab897c1917126ef3fdb6752c2b3d0be",
@@ -286,7 +286,7 @@
   "packages/learning/src/graph.ts": "0760d0e3bd216470fc7c5ca8033b2211d9f479a9735e143756da96d77ae12565",
   "packages/learning/src/hypotheses.ts": "fab5ffaa5b3fa0683887722b69279b4c28eb010086d0a29b2fe2595ba217389c",
   "packages/learning/src/independent-checker.ts": "493b7e4c8670357021d4ccb929bf7b3b1ae9f20941651ca3d809cdfdb73266d3",
-  "packages/learning/src/intervention.ts": "b4da67d7ef018ee7412c65eebe89417d20b58d8ee00765142b5a9ff7518b3632",
+  "packages/learning/src/intervention.ts": "0ad030abcc23105c408f87331733e03b878ea48fe146a4c9edcd1649bfb8d1d8",
   "packages/learning/src/kernel-adapter.ts": "bfaf8e026ac0ed6038ebe4f53d7ebe827a80e8b474a57f2938d71bf0f8392b57",
   "packages/learning/src/learner-vector.ts": "dc40a1983f1ec75a4c8ce72827e5ab53d43da967bb51a67289fbe7c74bfc9523",
   "packages/learning/src/library.ts": "e16743f08fd75cc9e979b6f73804c088091e51fc4720c26a98b9f0090750860c",
