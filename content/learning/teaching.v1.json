@@ -1971,7 +1971,7 @@
    "kind": "card",
    "competency": "MATH.coordinate.straight-lines",
    "title": "Use straight-line equations",
-   "hash": "b29d0546",
+   "hash": "78e968c9",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -14781,7 +14781,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.polygon-area",
    "title": "The unknown coordinate that makes three points collinear",
-   "hash": "6bde2daf",
+   "hash": "47475a34",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14953,7 +14953,7 @@
    "kind": "help",
    "competency": "MATH.algebra.function-operations",
    "title": "Sum, difference, product and quotient of functions",
-   "hash": "74eec57f",
+   "hash": "12ff0970",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17949,7 +17949,7 @@
    "kind": "help",
    "competency": "MATH.sets-relations.cartesian-product",
    "title": "Equal ordered pairs",
-   "hash": "7aa18340",
+   "hash": "3a4f318e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20027,7 +20027,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.straight-lines",
    "title": "A line through the point of intersection of two given lines",
-   "hash": "82ae9189",
+   "hash": "f12f68f9",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20130,7 +20130,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.straight-lines",
    "title": "The equation of a line through two points",
-   "hash": "b6d50b0f",
+   "hash": "a827422a",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20162,7 +20162,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.straight-lines",
    "title": "The parametric form of a line: the point at a given distance",
-   "hash": "8310b3db",
+   "hash": "5f6b9439",
    "source": "rule",
    "from": "steps",
    "classes": [
