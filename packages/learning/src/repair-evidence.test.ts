@@ -22,6 +22,8 @@ function verify(diagnostic: string, response: string, prompts: string[], altered
 test("a whole-number result cannot verify writing the decimal point in a product", () => {
   expect(verify("2 × 10.5 = ?", "210", ["3 × 1.5 = ?", "0.945 × 1000 = ?"])).toBe(false);
   expect(verify("2 × 10.5 = ?", "210", ["3 × 1.5 = ?", "2 × 2.3 = ?"])).toBe(true);
+  expect(verify("2 × 10.5 = ?", "210", ["3 × 1.5 = ?", "0.113 × 100 = ?"])).toBe(false);
+  expect(verify("0.25 × 2 = ?", "50", ["3 × 1.5 = ?", "0.29 × 100 = ?"])).toBe(false);
 });
 
 test("a negative divided by a negative cannot check losing the sign of a mixed-sign product", () => {
@@ -62,7 +64,7 @@ test("the same two unaided sign checks precede both a correct return and a wrong
   }
 }, 60_000);
 
-test("the five reported Class 10 recovery paths expose the evidence actually collected", () => {
+test("the five reported Class 10 recovery paths expose the evidence actually collected", async () => {
   const cases = [
     ["gen:aicylv:2,19,0", "nextMultiple"],
     ["gen:algcd3:1,-3,-5,-2,-1", "signMul"],
@@ -76,9 +78,19 @@ test("the five reported Class 10 recovery paths expose the evidence actually col
     const end = recovery(original, state.records, state.evidence, run.now, run.session);
     expect(run.rows[0].fired).toContain(misconception);
     if (misconception === "pointDropped") {
-      expect(run.rows.slice(3, 6).map(r => [r.qid, r.response, r.right])).toEqual([
-        ["gen:aidp10:113,3,2,0", "11.3", true], ["gen:aidp10:744,3,2,0", "74.4", true], [original, "18634", true],
-      ]);
+      const checks = run.rows.slice(3, 5);
+      expect(new Set(checks.map(row => row.qid)).size).toBe(2);
+      for (const row of checks) {
+        const terms = /^(\d+(?:\.\d)?) × (\d+(?:\.\d)?) = \?$/.exec(question(row.qid!).prompt);
+        expect(terms).not.toBeNull();
+        const values = terms!.slice(1).map(Number);
+        expect(values.filter(n => !Number.isInteger(n))).toHaveLength(1);
+        expect(Number.isInteger(Number(row.response))).toBe(false);
+        expect(row.right && !row.hints && !row.solution && row.provenance === "computed").toBe(true);
+      }
+      expect(run.rows[5]).toMatchObject({qid:original,response:"18634",right:true});
+      const { scoreRecovery } = await import("../scripts/class10-rehearsal-score");
+      expect(scoreRecovery(run.rows,original,slipById(misconception)).passed).toBe(true);
       expect(end.repaired).toBe("MATH.number.decimal-product");
     } else {
       expect(end.repaired).toBeUndefined();
@@ -103,8 +115,40 @@ test("a multiplication fact shown inside the guide loses to a new check in the s
   expect(question(choice!).answer).not.toBe("72");
   expect(m.practice).toContain("gen:mul:8,12");
   run.answer("gen:mul:8,8","check","module","check",m.competency,{response:"64"});
-  run.answer(choice!,"check","module","check",m.competency,{response:question(choice!).answer});
+  const multiply = (id: string) => {
+    const [, left, right] = /^(\d+) × (\d+) = \?$/.exec(question(id).prompt)!;
+    return String(Number(left) * Number(right));
+  };
+  run.answer(choice!,"check","module","check",m.competency,{response:multiply(choice!)});
   const end = run.state().records;
   const deps = { ...stepDeps(end), taught: () => true, prompt: (id: string) => question(id).prompt };
   expect(verifiedArithmeticSupport("original",m.competency,end,end.attempts[0].at,end.teaching[0].at,deps)).toBe(false);
+  const second = multiply(choice!) === "88" ? "gen:mul:8,12" : "gen:mul:8,11";
+  run.answer(second,"check","module","check",m.competency,{response:multiply(second)});
+  expect(verifiedArithmeticSupport("original",m.competency,run.state().records,end.attempts[0].at,end.teaching[0].at,deps)).toBe(true);
 });
+
+test("an unreadable return cannot mark the step repaired", () => {
+  const original = "gen:apinvv:-2,-4,2,-3,-2";
+  const { run } = rehearse(original, slipById("signMul"), 4);
+  run.answer(original, "original", "recovery", "return", null, {response:"?", context:`recovery:${original}`});
+  const s = run.state();
+  expect(s.records.unresolved.some(u => u.questionId === original)).toBe(true);
+  expect(recovery(original,s.records,s.evidence,run.now,run.session).repaired).toBeUndefined();
+}, 60_000);
+
+test("late or repeated submissions cannot supply missing checks before the correct return or the latest lesson", () => {
+  const original = "gen:apinvv:-2,-4,2,-3,-2";
+  const { run } = rehearse(original, slipById("signMul"));
+  const s = run.state(), rec = s.records;
+  const marker = (r: LearnerRecords) => recovery(original,r,s.evidence,run.now,run.session).repaired;
+  expect(marker(rec)).toBe("MATH.number.integer-multiply");
+  const first = rec.attempts.find(a => a.questionId === "gen:ajimul:4,-4")!;
+  const second = rec.attempts.find(a => a.questionId === "gen:ajimul:-6,4")!;
+  const back = rec.attempts.filter(a => a.questionId === original)[1];
+  expect(first.at < second.at && second.at < back.at).toBe(true);
+  const later = (at: string) => new Date(Date.parse(at) + 1).toISOString();
+  expect(marker({...rec, attempts:rec.attempts.map(a => a===second ? {...a,at:later(back.at)} : a)})).toBeUndefined();
+  expect(marker({...rec, attempts:rec.attempts.map(a => a===second ? {...first,at:a.at,n:2} : a)})).toBeUndefined();
+  expect(marker({...rec, teaching:[...rec.teaching,{...rec.teaching[0],at:later(first.at)}]})).toBeUndefined();
+}, 60_000);

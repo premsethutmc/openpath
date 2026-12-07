@@ -292,11 +292,23 @@ function sensitive(wrong: Attempt, id: string, d: StepFirstDeps): boolean {
     if (before.op !== check.op) return false;
     if (before.value < 0 && observed === -before.value)
       return check.value < 0 && before.inputs.filter(x => Number(x) < 0).length === check.inputs.filter(x => Number(x) < 0).length;
-    const digits = (x: unknown) => Number(String(x).replace(".", ""));
-    if (before.op === "multiply" && !before.fractions && before.inputs.some(x => !Number.isInteger(x))
-        && observed !== before.value && observed === digits(before.inputs[0]) * digits(before.inputs[1]))
-      return !check.fractions && !Number.isInteger(check.value)
-        && digits(check.inputs[0]) * digits(check.inputs[1]) !== check.value;
+    if (before.op === "multiply" && !before.fractions && !check.fractions) {
+      const decimalProduct = (s: Step) => {
+        const operands = s.inputs.map(String);
+        if (operands.length !== 2 || !operands.every(x => /^\d+(?:\.\d+)?$/.test(x))) return null;
+        const places = operands.map(x => x.split(".")[1]?.length ?? 0).sort((a,b) => b-a);
+        const product = operands.map(x => BigInt(x.replace(".", ""))).reduce((a,b) => a*b);
+        return { places, product, whole: product % (10n ** BigInt(places[0] + places[1])) === 0n };
+      };
+      const diagnosed = decimalProduct(before);
+      if (diagnosed && diagnosed.places[0] && observed !== before.value && observed === Number(diagnosed.product)) {
+        const next = decimalProduct(check);
+        // A check within the observed place values can distinguish this error without
+        // introducing finer decimals or a second decimal operand. Use exact divisibility
+        // so a whole product such as 0.29 × 100 never becomes a check through roundoff.
+        return !!next && !next.whole && next.places.every((n,i) => n <= diagnosed.places[i]);
+      }
+    }
     if (before.op === "multiply" && before.inputs.every(x => Number.isInteger(x) && Number(x) > 1)
         && observed === before.value + Number(before.inputs[0]))
       return check.inputs.every(x => Number.isInteger(x) && Number(x) > 1);
