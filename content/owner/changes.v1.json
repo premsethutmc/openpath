@@ -3,6 +3,26 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-07",
+   "status": "waiting for approval",
+   "title": "A wrong repeated-subtraction answer can be traced to plain subtraction",
+   "what": "In \u201ctake away 4 again and again\u201d questions, each take-away now counts as ordinary subtraction. When a child gets one wrong, recovery can check a small subtraction on its own, teach subtraction if that is the gap, and return to the question, instead of only reteaching division with remainders. In the Class 4 and Class 5 rehearsals, 12 of 16 simulated learners who count back from the starting number itself now recover; before, none of the 16 did. No other rehearsed case changed.",
+   "links": [
+    {
+     "label": "Try dividing by repeated subtraction",
+     "href": "/year/#try-skill=MATH.number.division-remainders"
+    },
+    {
+     "label": "Try subtraction",
+     "href": "/year/#try-skill=MATH.number.subtraction"
+    },
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
    "date": "2026-12-06",
    "status": "live",
    "commit": "f2fa27860b2a61df2c62920d600ca0ba0d788183",
