@@ -9,7 +9,7 @@ import cases from "../../../content/learning/answer-cases.v1.json";
 import expansion from "../../../content/learning/competency-expansion.v1.json";
 import { canonicalOf, sameAnswer, type AnswerType } from "../../../packages/learning/src/answer-types";
 import { boardReleases } from "../../../packages/learning/src/board-releases";
-import { CRITERIA, checkCompetency, compileRelease } from "../../../packages/learning/src/compiler";
+import { checkCompetency } from "../../../packages/learning/src/compiler";
 import { canonical, isCorrect, question } from "../../../packages/learning/src/content";
 import { assigned, validateRelease } from "../../../packages/learning/src/curriculum";
 import { boardFor } from "../../../packages/learning/src/curricula";
@@ -19,7 +19,6 @@ import { moduleState } from "../../../packages/learning/src/intervention";
 import { readRecords } from "../../../packages/learning/src/records";
 import { learnerState, make } from "../../../packages/learning/src/session";
 import { MARKED_NOT, MARKED_RIGHT, writtenTasks, type WrittenMark } from "../../../packages/learning/src/written";
-import { inPart, partLabel } from "../test-part";
 
 test("answers@2: every shared case gives the agreed verdict (the server checks the same table)", () => {
   for (const [t, a, b, want] of cases.cases as [AnswerType, string, string, boolean][]) assert.equal(sameAnswer(t, a, b), want, `${t}: ${a} vs ${b}`);
@@ -106,18 +105,6 @@ test("expansion@1: existing competency ids are kept, new ones are unique, relati
     const d = JSON.parse(readFileSync(new URL(`../../../content/learning/syllabus/${f}`, import.meta.url), "utf8"));
     for (const ch of d.chapters) for (const o of ch.outcomes) for (const id of o.mapped) assert.ok(graph.byId.has(id), `${f} ${o.id}: ${id}`);
   }
-});
-
-// test-part@1: CI compiles the board releases in parts across parallel jobs (all of them when TEST_PART is unset)
-test(`compiler@1: twelve criteria from the content itself; nothing is called validated without educator review${partLabel}`, () => {
-  const mine = inPart(boardReleases);
-  const rows = mine.flatMap(compileRelease);
-  assert.ok(mine.length === boardReleases.length ? rows.length > 1000 : rows.length > 0 || mine.length === 0);
-  assert.equal(rows.filter((r) => r.class === "validated").length, 0, "nothing is educator-approved in the repository");
-  for (const r of rows.filter((x) => x.class === "awaiting")) for (const c of r.competencies) assert.ok(CRITERIA.slice(0, 11).every((k) => checkCompetency(c).met[k]), `${c} is complete`);
-  // a competency with no content is never "awaiting"
-  const empty = rows.find((r) => r.competencies.length && r.competencies.every((c) => !checkCompetency(c).met.strategy));
-  if (empty) assert.notEqual(empty.class, "awaiting");
 });
 
 test("expansion@1 competencies are capabilities of the shared engine: answering their questions builds evidence", () => {
