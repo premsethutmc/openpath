@@ -776,11 +776,11 @@
     "gen:mul:8,8"
    ],
    "transfer": [
-    "gen:mul:9,9"
+    "gen:avtab:17,8,0"
    ],
    "retention": [
-    "gen:mul:9,8",
-    "mt-r2"
+    "gen:mul:8,11",
+    "gen:mul:9,6"
    ],
    "probes": [
     "mt-k-77",

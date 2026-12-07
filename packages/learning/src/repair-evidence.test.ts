@@ -35,11 +35,14 @@ test("a negative divided by a negative cannot check losing the sign of a mixed-s
 
 test("the module's check, practice, transfer and retention questions do not reuse diagnostic facts", () => {
   const m = moduleFor("MATH.number.multiplication-tables")!;
-  for (const id of [...m.strategies.map(s => s.check), ...m.practice, ...m.transfer, ...m.retention]) {
+  for (const id of [...m.strategies.map(s => s.check), ...m.practice, ...m.retention]) {
     const p = question(id).prompt;
     expect(p).not.toMatch(/(?:6 × 7|7 × 6|7 × 8|8 × 7|8 rows of 7|7 rows of 8)/);
   }
-  for (const id of ["gen:mul:9,7", "gen:mul:8,8", "gen:mul:9,8", "gen:mul:9,9"]) expect(machineReleaseOf(id)).toBeDefined();
+  // Applying the fact within a larger problem can reveal it again without asking for the diagnostic answer.
+  expect(question(m.transfer[0]).prompt).toContain("What is 17 × 8?");
+  expect(question(m.transfer[0]).answer).toBe("136");
+  for (const id of ["gen:mul:9,7", "gen:mul:8,8", "gen:mul:8,11", "gen:mul:9,6", ...m.transfer]) expect(machineReleaseOf(id)).toBeDefined();
   expect(question("mt-p2").answer).toBe("42");
 });
 
