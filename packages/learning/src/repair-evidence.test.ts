@@ -56,3 +56,27 @@ test("the same two unaided sign checks precede both a correct return and a wrong
     expect(markers.includes("MATH.number.integer-multiply")).toBe(correct);
   }
 }, 60_000);
+
+test("the five reported Class 10 recovery paths expose the evidence actually collected", () => {
+  const cases = [
+    ["gen:aicylv:2,19,0", "nextMultiple"],
+    ["gen:algcd3:1,-3,-5,-2,-1", "signMul"],
+    ["gen:alsum:1,17", "dropCarry"],
+    ["gen:al3sys:3,-3,3,0", "signMul"],
+    ["gen:amsph:11,0,0,1", "pointDropped"],
+  ];
+  for (const [original, misconception] of cases) {
+    const { run } = rehearse(original, slipById(misconception));
+    const state = run.state();
+    const end = recovery(original, state.records, state.evidence, run.now, run.session);
+    expect(run.rows[0].fired).toContain(misconception);
+    if (misconception === "pointDropped") {
+      expect(run.rows.slice(3, 6).map(r => [r.qid, r.response, r.right])).toEqual([
+        ["gen:aidp10:113,3,2,0", "11.3", true], ["gen:aidp10:744,3,2,0", "74.4", true], [original, "18634", true],
+      ]);
+      expect(end.repaired).toBe("MATH.number.decimal-product");
+    } else {
+      expect(end.repaired).toBeUndefined();
+    }
+  }
+}, 120_000);
