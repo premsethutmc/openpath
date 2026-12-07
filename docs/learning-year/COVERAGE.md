@@ -960,7 +960,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | alpar: The fourth vertex of a parallelogram | `MATH.coordinate.distance-intro` | 400 | 0 | 176/103/121 | `0a26766e` |
 | altri: Is the triangle right-angled or isosceles? | `MATH.coordinate.distance-intro` | 400 | 0 | 23/129/248 | `6b7bb8d5` |
 | altria: The area of a triangle from its vertices | `MATH.coordinate.polygon-area` | 400 | 0 | 6/137/257 | `d82b4ba8` |
-| alcoll: The unknown coordinate that makes three points collinear | `MATH.coordinate.polygon-area` | 300 | 0 | 35/32/233 | `22ecb1fa` |
+| alcoll: The unknown coordinate that makes three points collinear | `MATH.coordinate.polygon-area` | 300 | 0 | 35/32/233 | `1365eb6c` |
 | alangle: Angles in a circle | `MATH.geometry.circle-theorems` | 628 | 0 | 263/233/132 | `a5a9abc1` |
 | alchord: Chords and their distance from the centre | `MATH.geometry.circle-theorems` | 208 | 0 | 16/72/120 | `178063ae` |
 | altheo: Which circle fact justifies a step | `MATH.geometry.circle-theorems` | 400 | 0 | 153/100/147 | `8c91ba18` |
@@ -981,7 +981,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | almeth: Substitution, elimination and cross-multiplication: the key step | `MATH.algebra.linear-systems` | 450 | 0 | 85/183/182 | `ca04b7ec` |
 | alkcase: The value of k for no solution or infinitely many | `MATH.algebra.linear-systems` | 300 | 0 | 100/104/96 | `4da413fe` |
 | alsysx: Pairs of linear equations from ages, digits, speeds and rectangles | `MATH.algebra.linear-systems` | 400 | 0 | 109/72/219 | `1a4e75be` |
-| alfop: Sum, difference, product and quotient of functions | `MATH.algebra.function-operations` | 400 | 0 | 160/80/160 | `67c04d23` |
+| alfop: Sum, difference, product and quotient of functions | `MATH.algebra.function-operations` | 400 | 0 | 160/80/160 | `c7382631` |
 | alsump: Sums of series whose general term is a polynomial in k | `MATH.sequences.power-sums` | 300 | 0 | 80/156/64 | `67b48357` |
 | alcvoc: Parts of a circle and its symmetry | `MATH.geometry.circle-theorems` | 400 | 0 | 165/160/75 | `6f4da6c0` |
 | alnear: Chords and their distances from the centre: which is longer, which is nearer | `MATH.geometry.circle-theorems` | 300 | 0 | 145/119/36 | `38f81621` |
@@ -1174,7 +1174,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | apadj3: The adjoint of a 3 × 3 matrix | `MATH.matrices.adjoint-inverse` | 300 | 0 | 0/127/173 | `73a9abe5` |
 | aprank: The rank of a 3 × 4 matrix | `MATH.matrices.rank-row-reduction` | 300 | 0 | 100/100/100 | `5ef557b8` |
 | apcartl: Writing out the ordered pairs (or triples) of a Cartesian product | `MATH.sets-relations.cartesian-product` | 120 | 0 | 40/60/20 | `0a8b5d8e` |
-| apcarteq: Equal ordered pairs | `MATH.sets-relations.cartesian-product` | 1008 | 0 | 168/672/168 | `d89157a3` |
+| apcarteq: Equal ordered pairs | `MATH.sets-relations.cartesian-product` | 1008 | 0 | 168/672/168 | `ced55fff` |
 | apmcon: Constructing a matrix from a rule aᵢⱼ (and its transpose) | `MATH.algebra.matrices` | 160 | 0 | 20/12/128 | `43f8a815` |
 | apmtype: The order and the type of a matrix | `MATH.algebra.matrices` | 279 | 0 | 213/0/66 | `5eab4334` |
 | apmeq: Equality of matrices | `MATH.algebra.matrices` | 2171 | 0 | 1859/156/156 | `cca66a31` |
@@ -1273,7 +1273,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | aslocpar: The locus of a point equidistant from a point and a line | `MATH.coordinate.locus` | 400 | 0 | 4/74/322 | `56d13652` |
 | aspair: The slopes of a pair of lines through the origin | `MATH.coordinate.pair-of-lines` | 300 | 0 | 11/58/231 | `ba66ecf7` |
 | aspairang: The angle between a pair of lines through the origin | `MATH.coordinate.pair-of-lines` | 300 | 0 | 16/55/229 | `e9ee688a` |
-| asline: The equation of a line through two points | `MATH.coordinate.straight-lines` | 400 | 0 | 20/124/256 | `63a5b7c6` |
+| asline: The equation of a line through two points | `MATH.coordinate.straight-lines` | 400 | 0 | 20/124/256 | `ad08508c` |
 | asperpd: The perpendicular distance from a point to a line | `MATH.coordinate.straight-lines` | 400 | 0 | 124/276/0 | `ad050566` |
 | asparld: The distance between two parallel lines | `MATH.coordinate.straight-lines` | 400 | 0 | 29/114/257 | `7e56c57d` |
 | aslang: The angle between two lines in general form | `MATH.coordinate.straight-lines` | 400 | 0 | 40/181/179 | `6027af9d` |
@@ -1312,7 +1312,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | asslope: Slope from the inclination, and the inclination from the slope | `MATH.coordinate.straight-lines` | 350 | 0 | 4/10/336 | `92a8d8b0` |
 | ascoll: Collinear points by equal slopes | `MATH.coordinate.straight-lines` | 300 | 0 | 132/168/0 | `b1588d0d` |
 | aslineq: Equations of lines in point–slope, intercept and normal form, and lines parallel to the axes | `MATH.coordinate.straight-lines` | 400 | 0 | 182/182/36 | `033b445f` |
-| aslinpar: The parametric form of a line: the point at a given distance | `MATH.coordinate.straight-lines` | 300 | 0 | 60/106/134 | `c4506005` |
+| aslinpar: The parametric form of a line: the point at a given distance | `MATH.coordinate.straight-lines` | 300 | 0 | 60/106/134 | `daedc7ed` |
 | asgenf: From the general form Ax + By + C = 0: slope, intercepts, normal form, parallel and perpendicular lines | `MATH.coordinate.straight-lines` | 500 | 0 | 144/214/142 | `5d7baa7c` |
 | asevset: Events as sets of outcomes: not A, A and B, A or B | `MATH.probability.events` | 300 | 0 | 143/157/0 | `7cf6d428` |
 | asadd3: The addition theorem for three events | `MATH.probability.events` | 300 | 0 | 0/97/203 | `95f13dc1` |
@@ -1324,7 +1324,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | astaneh: Tangents and normals to an ellipse or a hyperbola, with points in parametric form | `MATH.coordinate.conic-tangents-normals` | 400 | 0 | 46/52/302 | `07058c55` |
 | aspairbis: The angle bisectors of a pair of lines through the origin | `MATH.coordinate.pair-of-lines` | 169 | 0 | 0/36/133 | `0bdbad63` |
 | asside: Are two points on the same side of a line? | `MATH.coordinate.straight-lines` | 300 | 0 | 35/265/0 | `9fb1ef8d` |
-| asfam: A line through the point of intersection of two given lines | `MATH.coordinate.straight-lines` | 300 | 0 | 0/112/188 | `d0c66682` |
+| asfam: A line through the point of intersection of two given lines | `MATH.coordinate.straight-lines` | 300 | 0 | 0/112/188 | `9667754e` |
 | atpdfp: Probability from a density function | `MATH.probability.continuous-random-variables` | 130 | 0 | 50/50/30 | `9b59b8fb` |
 | atpdfk: The constant that makes a density function | `MATH.probability.continuous-random-variables` | 124 | 0 | 9/99/16 | `f67418a1` |
 | atindu: Probabilities of independent events | `MATH.probability.independent-events` | 324 | 0 | 81/81/162 | `f74148a2` |
@@ -1393,7 +1393,7 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | auapis: Deciding whether a list is an AP, with its first term and common difference | `MATH.algebra.arithmetic-sequences` | 300 | 0 | 63/206/31 | `c6d71b44` |
 | auapk: Which term, the nth term from the end, and the number of terms of an AP | `MATH.algebra.arithmetic-sequences` | 400 | 0 | 50/53/297 | `4dc39c2c` |
 | auaps: The sum of the first n terms of an AP | `MATH.algebra.arithmetic-sequences` | 400 | 0 | 47/181/172 | `be30d1e4` |
-| auapc: The condition for three numbers to be in AP | `MATH.algebra.arithmetic-sequences` | 300 | 0 | 48/137/115 | `82cae6a8` |
+| auapc: The condition for three numbers to be in AP | `MATH.algebra.arithmetic-sequences` | 300 | 0 | 48/137/115 | `85ed682c` |
 | auaprec: Terms of a sequence from a general or a recursive rule | `MATH.algebra.arithmetic-sequences` | 400 | 0 | 30/109/261 | `f74de50a` |
 | auapln: An AP as points on a straight line | `MATH.algebra.arithmetic-sequences` | 371 | 0 | 83/252/36 | `ea06392b` |
 | auqstd: Recognising a quadratic equation and writing it in standard form | `MATH.algebra.quadratics` | 400 | 0 | 134/133/133 | `edcb99af` |

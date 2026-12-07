@@ -38,8 +38,8 @@ import { connectedSkill, connectionConfig } from "./skill-connections";
 import { classifyQuestionWith } from "./subskill-projection";
 import { keyboardOffered, writtenTask } from "./written";
 import { stepsHelp } from "./step-help";
-import { keysOf, opKey, STEP_CHECK, stepCheck, stepCheckContext, type StepCheckDeps, promptStep } from "./step-check";
-import { QUESTION_CAP, stepFirst, taughtBefore } from "./step-first";
+import { IA, IM, keysOf, opKey, STEP_CHECK, stepCheck, stepCheckContext, type StepCheckDeps, promptStep } from "./step-check";
+import { verifiedArithmeticSupport, carryProbe, gapCandidates, QUESTION_CAP, signProbeKey, stepFirst, taughtBefore } from "./step-first";
 import { blocksTransfer, heldByTeaching, presentedProblems, unitOfQuestion, unitOfStrategy, unitStates, type SkillUnit, type UnitState } from "./skill-units";
 
 /** The shared planner's draft policy with this engine's block size (one guided question, one fresh check, no contrast). */
@@ -1539,6 +1539,59 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   let diagPaused: { stop: RecoveryState; competency: string } | null = null;
   const topic = fam && tries.length === 1 ? ownTopicRecovery(originalQid, tries[0], records) : null;
   if (topic) return { ...base, phase: "investigate", active: null, reason: "", ...topic };
+  function arithmeticDeps() {
+    const sd = stepDeps(records);
+    return { ...sd,
+      lessonExamples: (lesson: LearnerRecords["teaching"][number]) => {
+        const module = moduleFor(lesson.competency);
+        const strategy = module?.strategies.find(s => s.id === lesson.strategy);
+        return [strategy?.guided, ...[...(module?.chapter ?? []), ...(strategy?.screens ?? [])].map(s => s.instance)].filter((id): id is string => !!id);
+      },
+      prompt: (id: string) => { try { return question(id).prompt; } catch { return ""; } }, taught: taughtBefore(records, graph.evidenceTarget(q.competency), (id) => graph.byId.has(id) && !!moduleFor(id)) };
+  }
+  function arithmeticRecovery(matchedOnly: boolean): RecoveryState | null {
+    if (!stepFirstOn() || tries.length !== 1 || tries[0].activity === "retention") return null;
+    const deps = arithmeticDeps();
+    const original = problemOf(originalQid);
+    const steps = original?.steps ?? [];
+    const sign = original && signProbeKey(original.answer, tries[0].response, steps, deps.taught, original.type);
+    // A count of zero roots, for example, can follow from either a dropped product
+    // sign or subtracting a negative incorrectly. Let the existing subtraction
+    // diagnostic distinguish them before nominating the product.
+    const competingSubtraction = !!sign && original?.bugs.some(b => b.competency === IA && String(b.predict) === tries[0].response);
+    if (competingSubtraction) {
+      const subtractionKeys = new Set(steps.filter(s => s.op === "subtract" && Number(s.inputs[1]) < 0)
+        .map(s => opKey({ ...s, competency: IA })));
+      const cleared = records.attempts.some(a => {
+        if (a.at <= tries[0].at || deps.targetOf(a.questionId) !== IA || !deps.independent(a) || !deps.right(a)) return false;
+        const step = promptStep(deps.prompt(a.questionId), IA);
+        return step !== null && subtractionKeys.has(opKey(step));
+      });
+      if (!cleared) return null;
+    }
+    const preferred = original && (sign ? (gapCandidates(steps, deps.taught).find(c => c.key === sign) ?? { skill: IM, key: sign, size: 1, whole: false }) : carryProbe(original.answer, tries[0].response, steps, deps.taught));
+    if (matchedOnly && !preferred) return null;
+    const sf = stepFirst(originalQid, records, tries[0].at, deps, preferred ?? undefined, matchedOnly);
+    if (sf) {
+      const skill = "ask" in sf ? sf.skill : "teach" in sf ? sf.teach : "back" in sf ? sf.back : sf.stop;
+      const name = graph.get(skill).name;
+      if ("ask" in sf && sf.stage === "probe" && competingSubtraction)
+        return { ...base, reasoning, plan, phase: "support", active: skill,
+          established: { kind: "procedural", id: `${STEP_CHECK}${sf.key}`, says: NEUTRAL_CLAIM, confirm: sf.ask },
+          reason: "The subtraction came out right. Check the sign of the product on its own." };
+      if ("ask" in sf) return { ...base, reasoning, plan, phase: "investigate", active: skill, question: sf.ask, context: stepCheckContext(originalQid), reason: sf.stage === "probe" ? `This problem uses a step from ${name.toLowerCase()}. One quick question on that step, on your own.` : `After the explanation: a fresh question on that step, on your own.` };
+      if ("back" in sf && !sf.verified) return { ...base, reasoning, plan, phase: "return", active: null, reason: "Back to the problem. This step still needs two fresh checks." };
+      if ("back" in sf) return { ...base, reasoning, plan, phase: "return", active: null, repaired: skill, reason: `${name} came out on your own after the explanation. Back to the original problem.` };
+      const est: Established = { kind: "procedural", says: `A step this problem uses (${name.toLowerCase()}) came out wrong on its own.`, id: `${STEP_CHECK}${sf.key}`, ...("teach" in sf ? { since: sf.since } : {}) };
+      if ("teach" in sf) {
+        const ms = moduleState(skill, records, evidence(skill), now, session, est);
+        if (ms.phase === "chapter") return { ...base, reasoning, plan, established: est, phase: "support", active: skill, reason: `${est.says} We go over it first, then come back to the problem.` };
+        return { ...base, reasoning, plan, established: est, phase: "escalate", active: skill, ...(ms.handover ? { handover: ms.handover } : {}), reason: `${name}: different explanations have not clicked yet. Ask a teacher or parent; you can still try the problem again.` };
+      }
+      return { ...base, reasoning, plan, established: est, phase: "escalate", active: skill, reason: `${name}: different explanations have not clicked yet. Ask a teacher or parent; you can still try the problem again.` };
+    }
+    return null;
+  }
   if (fam) {
     reasoning = investigation(originalQid, records).reasoning;
     // A marked follow-up cannot be fresh evidence a second time. Give an unreadable submission the same bounded retry
@@ -1555,6 +1608,8 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
           reason: "I couldn't read either answer to the follow-up. Neither answer was marked. Go through this problem with a teacher or parent." };
       return { ...base, reasoning, phase: "investigate", active: null, question: next, reason: "One more question to help work out what happened. Like every answer you give on your own, it is part of your record and helps OpenPath choose what comes next." };
     }
+    const matched = arithmeticRecovery(true);
+    if (matched) return matched;
     if (reasoning) plan = nextFromReasoning(reasoning, q.competency);
     if (plan && plan.kind !== "unsure" && plan.competency) {
       const best = reasoning!.best!;
@@ -1594,23 +1649,8 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   }
   // step-first@1: after the first wrong try, when the diagnosis named nothing to act on, the exact calculations this problem's
   // steps perform, one probe each, before the search along the relations
-  if (stepFirstOn() && tries.length === 1 && tries[0].activity !== "retention") {
-    const sd = stepDeps(records);
-    const sf = stepFirst(originalQid, records, tries[0].at, { ...sd, prompt: (id: string) => { try { return question(id).prompt; } catch { return ""; } }, taught: taughtBefore(records, graph.evidenceTarget(q.competency), (id) => graph.byId.has(id) && !!moduleFor(id)) });
-    if (sf) {
-      const skill = "ask" in sf ? sf.skill : "teach" in sf ? sf.teach : "back" in sf ? sf.back : sf.stop;
-      const name = graph.get(skill).name;
-      if ("ask" in sf) return { ...base, reasoning, plan, phase: "investigate", active: skill, question: sf.ask, context: stepCheckContext(originalQid), reason: sf.stage === "probe" ? `This problem uses a step from ${name.toLowerCase()}. One quick question on that step, on your own.` : `After the explanation: a fresh question on that step, on your own.` };
-      if ("back" in sf) return { ...base, reasoning, plan, phase: "return", active: null, repaired: skill, reason: `${name} came out on your own after the explanation. Back to the original problem.` };
-      const est: Established = { kind: "procedural", says: `A step this problem uses (${name.toLowerCase()}) came out wrong on its own.`, id: `${STEP_CHECK}${sf.key}`, ...("teach" in sf ? { since: sf.since } : {}) };
-      if ("teach" in sf) {
-        const ms = moduleState(skill, records, evidence(skill), now, session, est);
-        if (ms.phase === "chapter") return { ...base, reasoning, plan, established: est, phase: "support", active: skill, reason: `${est.says} We go over it first, then come back to the problem.` };
-        return { ...base, reasoning, plan, established: est, phase: "escalate", active: skill, ...(ms.handover ? { handover: ms.handover } : {}), reason: `${name}: different explanations have not clicked yet. Ask a teacher or parent; you can still try the problem again.` };
-      }
-      return { ...base, reasoning, plan, established: est, phase: "escalate", active: skill, reason: `${name}: different explanations have not clicked yet. Ask a teacher or parent; you can still try the problem again.` };
-    }
-  }
+  const arithmetic = arithmeticRecovery(false);
+  if (arithmetic) return arithmetic;
   // 2. not a supported problem, or the diagnosis is unsure: check supporting skills along the relations
   const walkList: RecoveryState["supports"] = diagPaused ? [{ id: diagPaused.competency, type: "uses", depth: 1, via: null, assessable: true }, ...supports.filter((x) => x.id !== diagPaused!.competency)] : supports;
   // return-after-repair@1 (extends return-after-support@1; the walk's counterpart of step 1's "Back to the original problem" once the
@@ -1628,6 +1668,8 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
       if (!lessonAt) continue;
       if (!records.attempts.some((a) => a.at > lessonAt && graph.evidenceTarget(a.competency) === id && independentAttempt(a) && rightAnswer(a))) continue;
       const open = shown(s0.id) ? stepCheck(originalQid, s0.id, records, tries[0].at, stepDeps(records)) !== null : !resolved(s0.id).done;
+      if (!open && !verifiedArithmeticSupport(originalQid, s0.id, records, tries[0].at, lessonAt, arithmeticDeps()))
+        return { ...base, reasoning, plan, phase: "return", active: null, reason: "Back to the problem. This step still needs two fresh checks." };
       if (!open) return { ...base, reasoning, plan, phase: "return", active: null, repaired: s0.id, reason: `${graph.get(s0.id).name} came out on your own after the explanation. Back to the original problem.` };
     }
   }

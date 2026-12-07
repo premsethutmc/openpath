@@ -607,7 +607,7 @@ const F: Def[] = [
       const d = p * p - 4 * q;
       const count = d > 0 ? 2 : d === 0 ? 1 : 0;
       // exposed@3: b² is b × b, worked as its own step (two negatives make a positive) before the method's own b² step
-      return { steps: [mul(p, p, MT, "b-times-b"), { id: "square", op: "evaluate", competency: EXP, inputs: [p, 2], value: p * p }, mul(4, q, MT, "four-q"), { id: "discriminant", op: "subtract", competency: "MATH.number.integer-add", inputs: [p * p, 4 * q], value: d }, { id: "count", op: "compare", competency: "MATH.algebra.quadratic-discriminant", inputs: [d], value: count }], answer: count };
+      return { steps: [mul(p, p, MT, "b-times-b"), { id: "square", op: "evaluate", competency: EXP, inputs: [p, 2], value: p * p }, { ...mul(4, q, MT, "four-q"), ifSignLost: String(p * p - Math.abs(4 * q) > 0 ? 2 : p * p === Math.abs(4 * q) ? 1 : 0) }, { id: "discriminant", op: "subtract", competency: "MATH.number.integer-add", inputs: [p * p, 4 * q], value: d }, { id: "count", op: "compare", competency: "MATH.algebra.quadratic-discriminant", inputs: [d], value: count }], answer: count };
     },
     // independent: the lowest point of y = x² + px + q, by evaluating the function at its axis of symmetry
     validate: ([p, q], v) => {

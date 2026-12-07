@@ -3351,7 +3351,9 @@ export const B10: Def[] = [
       const top = n1 * d2 + n2 * d1;
       const ops = [
         ...(d1 === 1 && d2 === 1 ? [opStep("op-sum", "add", ZERO, n1, n2)] : [opStep("op-sum-top-1", "multiply", ZERO, n1, d2), opStep("op-sum-top-2", "multiply", ZERO, n2, d1), opStep("op-sum-top", "add", ZERO, n1 * d2, n2 * d1), opStep("op-sum-bottom", "multiply", ZERO, d1, d2), ...reduceOps("op-sum-simplify", ZERO, top, d1 * d2)]),
-        opStep("op-product-top", "multiply", ZERO, n1, n2),
+        { ...opStep("op-product-top", "multiply", ZERO, n1, n2),
+          ifSignLost: "ABCD"[order(p, 4, "zchk").indexOf(
+            (top * a === -b * d1 * d2 ? 0 : 1) + (Math.abs(n1 * n2) * a === c * d1 * d2 ? 0 : 2))] },
         ...(d1 * d2 > 1 ? [opStep("op-product-bottom", "multiply", ZERO, d1, d2), ...reduceOps("op-product-simplify", ZERO, n1 * n2, d1 * d2)] : []),
         ...reduceOps("op-minus-b-over-a", ZERO, -b, a),
         ...reduceOps("op-c-over-a", ZERO, c, a),

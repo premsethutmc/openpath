@@ -6,7 +6,7 @@
  * geometric, arithmetico-geometric and harmonic progressions, logarithms, and quadratics over the complex numbers.
  * Written by OpenPath; CC0.
  */
-import { runningSteps } from "../step-model";
+import { runningSteps, stepModel, type Operand } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { b1Object, m2Object } from "../typed-contract.ts";
 import { fmt, gcd, near, sup, xp } from "../family-kit";
@@ -3708,12 +3708,8 @@ const NEW15: Def[] = [
     reject: (p) => (v3Ok(p) ? null : "Venn regions of small sizes, with a total only when 'none' is asked."),
     prompt: (p) => v3Text(p, 0),
     solve: (p) => {
-      const g = v3Given(p), q = p[8], steps: Step[] = [];
-      const calc = (id: string, op: "add" | "subtract", x: number, y: number) => {
-        const value = op === "add" ? x + y : x - y;
-        steps.push({ id, op, competency: SETS, inputs: [x, y], value });
-        return value;
-      };
+      const g = v3Given(p), q = p[8], work = stepModel(SETS);
+      const calc = (id: string, op: "add" | "subtract", x: Operand, y: Operand) => work.op(id, op, [x, y]);
       if (q === 0 || q === 2) {
         const members = calc("all-sets", "add", calc("first-two", "add", g.nA, g.nB), g.nC);
         const pairs = calc("all-pairs", "add", calc("first-pairs", "add", g.nAB, g.nBC), g.nCA);
@@ -3728,7 +3724,7 @@ const NEW15: Def[] = [
           calc("only", "add", calc("only-ab", "add", A, B), C);
         }
       }
-      return { steps, answer: v3Ans(p) };
+      return { steps: work.steps, answer: v3Ans(p) };
     },
     // independent: build the list of people region by region and count those who fit the question
     validate: (p, v) => {

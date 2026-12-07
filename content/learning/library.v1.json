@@ -11692,6 +11692,7 @@
      "math": [
       "If (x/3 + 1, y − 2/3) = (5/3, −20/3), find x and y. Write the answer as (x, y).",
       "Equal ordered pairs: equate the first entries and the second entries: two equations, one in each unknown",
+      "x = 3 × (2/3) = 2",
       "Solving gives (x, y) = (2, −6)"
      ]
     }
@@ -52160,6 +52161,7 @@
      "math": [
       "Let f(x) = −3x − 4 and g(x) = 2x + 2. Find (f + g)(−3).",
       "f(−3) = 5",
+      "2 × −3 = −6",
       "g(−3) = −4",
       "Combine: 1"
      ]
@@ -53777,6 +53779,7 @@
       "y₁ − y₂: 0 − 2 = −2",
       "x₃(y₁ − y₂): 0 × (−2) = 0",
       "The right side: 4 − 0 = 4",
+      "Check using equal slopes: (y₂ − y₁)(x₃ − x₁): 2 × 2 = 4",
       "The area of the triangle must be 0: 4k = 4",
       "Divide to find k: 4 ÷ 4 = 1",
       "k = 4 ÷ 4 = 1"
@@ -69757,6 +69760,8 @@
      "math": [
       "A line passes through A(−4, −2) and makes an angle θ with the positive x-axis, where cos θ = −3/5 and sin θ = 4/5. Write its parametric equations x = x₁ + r cos θ, y = y₁ + r sin θ (r is the signed distance from A) and find the point with r = −5. Type it as (x, y).",
       "Parametric form: x = −4 + r(−3/5), y = −2 + r(4/5)",
+      "Horizontal change = −5 × (−3/5) = 3",
+      "Vertical change = −5 × 4/5 = −4",
       "Put r = −5: (−1, −6)"
      ]
     },
@@ -69795,6 +69800,9 @@
       "Find the equation of the line through the point of intersection of x + y + 4 = 0 and 3x − 2y − 3 = 0 that passes through (3, −1). (You may use the family L₁ + λL₂ = 0.) Write it as y = mx + c and type the right-hand side.",
       "L₁ + λL₂ = 0 passes through the intersection for every λ",
       "Use the condition: the condition fixes λ; the line passes through (−1, −3)",
+      "Slope of the line = 2 ÷ 4 = 1/2",
+      "m × x₁ = 1/2 × (−1) = −1/2",
+      "c = y₁ − m·x₁ = −3 − (−1/2) = −5/2",
       "y = (1/2)x − 5/2"
      ]
     }
@@ -69823,6 +69831,8 @@
         "Rise: y₂ − y₁ = 4 − 5 = −1",
         "Run: x₂ − x₁ = 3 − 1 = 2",
         "Slope m = (y₂ − y₁)/(x₂ − x₁) = −1/2 = −1/2",
+        "m × x₁ = −1/2 × 1 = −1/2",
+        "c = y₁ − m·x₁ = 5 − (−1/2) = 11/2",
         "Put A into y = mx + c: c = y₁ − m·x₁ = 11/2",
         "So y = −(1/2)x + 11/2"
        ],
@@ -69850,6 +69860,8 @@
         "Rise: y₂ − y₁ = 6 − (−2) = 8",
         "Run: x₂ − x₁ = 2 − (−1) = 3",
         "Slope m = (y₂ − y₁)/(x₂ − x₁) = 8/3 = 8/3",
+        "m × x₁ = 8/3 × (−1) = −8/3",
+        "c = y₁ − m·x₁ = −2 − (−8/3) = 2/3",
         "Put A into y = mx + c: c = y₁ − m·x₁ = 2/3",
         "So y = (8/3)x + 2/3"
        ],
