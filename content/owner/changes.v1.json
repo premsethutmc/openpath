@@ -4,7 +4,9 @@
  "entries": [
   {
    "date": "2026-12-08",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "df7458a0b3342bca8c80bd68ebd32d5d11fe7f0b",
+   "pr": 491,
    "title": "Checking a missed carry in a right-triangle question",
    "what": "When a triangle answer could come from missing a carry, the learner can try a separate addition before recovery chooses a lesson. A correct addition leaves other explanations open.",
    "links": [
