@@ -338,9 +338,19 @@ export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords
     "MATH.number.decimal-product": "DP:", "MATH.number.multi-multiplication": "MM:", "MATH.number.integer-multiply": "IM:",
   };
   const prefix = operationPrefix[m.competency];
-  if (!stepKey && prefix && lastWrong && independentAttempt(lastWrong)) {
-    const keys = [...keysOf(lastWrong.questionId, stepDeps(records))].filter(key => key.startsWith(prefix));
-    if (keys.length === 1) stepKey = keys[0];
+  if (!stepKey && prefix) {
+    // operation-key@2: the step comes from this sitting's unaided wrong answers in the module, latest first. An answer that names no
+    // step of this kind (a doubling-and-halving check) or several of them (a compound check: which one went wrong is not known) is
+    // passed over; the latest answer with exactly one decides. So the step confirmed before the first explanation survives a failed
+    // check after it: a prerequisite reminder or another operation's card is not offered for it.
+    const deps = stepDeps(records);
+    const wrongs = records.attempts.filter((a) => of(m)(a) && !rightAnswer(a) && independentAttempt(a)).reverse();
+    const sitting = wrongs[0]?.session;
+    for (const a of wrongs) {
+      if (a.session !== sitting) break;
+      const keys = [...keysOf(a.questionId, deps)].filter(key => key.startsWith(prefix));
+      if (keys.length === 1) { stepKey = keys[0]; break; }
+    }
   }
   const allowed = m.strategies.filter(x => scopeAllows(m, x, records, skill) && (!stepKey || fitsArithmeticStep(m, x, stepKey)));
   // grade-order@1: an explanation whose own check is above the learner's grade (a later grade's kind of question) is not offered
@@ -720,7 +730,10 @@ function moduleStep(competency: string, records: LearnerRecords, ev: SkillEviden
   }
   if (established?.id?.startsWith(STEP_CHECK)) {
     const since = established.since ?? "";
-    const delivered = (x: Strategy) => records.teaching.some((t) => t.competency === competency && t.strategy === x.id && t.at >= since);
+    // step-check-delivered@2: an explanation already given in the sitting the step went wrong in counts as given, even when it came
+    // before the step was pinned down (the same lesson is not offered again as "a different explanation")
+    const sitting = records.attempts.find((a) => a.at === since)?.session;
+    const delivered = (x: Strategy) => records.teaching.some((t) => t.competency === competency && t.strategy === x.id && (t.at >= since || (!!sitting && t.session === sitting)));
     const key = established.id.slice(STEP_CHECK.length);
     const s = orderStrategies(m, d, records, [], key).find(x => !delivered(x));
     if (s) return { ...base, phase: "chapter", strategy: s, teachingReview: teachingStatus(m, s), contentReview: contentReviewOf(m, s, []), basis: evidenceBasis(competency, records, { evidence: ev, diagnosis: d }), diagnosis: d, reason: withTail(established.says, "Here is a way to rebuild it, then one on your own.") };
