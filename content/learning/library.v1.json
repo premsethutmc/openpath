@@ -27104,7 +27104,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Combine quantities within 20. If a step is slow, practise that skill first.",
+        "Each step builds on another skill: Combine quantities within 20; Find differences within 20. If a step is slow, practise that skill first.",
         "Then the method is: Work out the side you can finish. Then find the number in the box that makes the other side worth the same."
        ]
       }
@@ -40431,7 +40431,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Describe sequences with explicit and recursive rules. If a step is slow, practise that skill first."
+        "Each step builds on another skill: Combine quantities within 20; Add and subtract multi-digit numbers with regrouping. If a step is slow, practise that skill first."
        ]
       }
      ],
@@ -42265,16 +42265,33 @@
      ],
      "guided": "gen:aieuler:2,7,2",
      "check": "gen:aieuler:2,9,1:mc"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "role": "prerequisite",
+       "title": "What it uses",
+       "text": [
+        "Each step builds on another skill: Find differences within 20; Combine quantities within 20. If a step is slow, practise that skill first."
+       ]
+      }
+     ],
+     "guided": "gen:aieuler:2,7,1",
+     "check": "gen:aieuler:2,9,0"
     }
    ],
    "practice": [
-    "gen:aieuler:2,7,1",
-    "gen:aieuler:2,7,0:mc",
-    "gen:aieuler:2,10,2",
+    "gen:aieuler:2,7,0",
+    "gen:aieuler:2,10,2:mc",
+    "gen:aieuler:1,11,0",
     "gen:aipolyc:0,6,5"
    ],
    "transfer": [
-    "gen:aieuler:1,11,0:w",
+    "gen:aieuler:1,6,0:w",
     "gen:aipolyc:0,6,2:w"
    ],
    "retention": [

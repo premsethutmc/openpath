@@ -373,7 +373,8 @@ export const B02: Def[] = [
       return {
         steps: [
           { id: "rule", op: "difference", competency: PAT, inputs: [t[0], t[1]], value: t[1] - t[0] },
-          { id: "next", op: d ? "subtract" : "add", competency: ADD, inputs: [t[3], STEPS[k]], value: t[4] },
+          // step-skill@1: a pattern going down takes the step away (SUB); one going up adds it (ADD), so recovery checks the operation used
+          { id: "next", op: d ? "subtract" : "add", competency: d ? SUB : ADD, inputs: [t[3], STEPS[k]], value: t[4] },
         ],
         answer: t[4],
       };
@@ -445,7 +446,7 @@ export const B02: Def[] = [
       return {
         steps: [
           { id: "rule", op: "difference", competency: PAT, inputs: [t[p === 1 ? 2 : 0], t[p === 1 ? 3 : 1]], value: t[1] - t[0] },
-          { id: "fill", op: d ? "subtract" : "add", competency: ADD, inputs: [t[p - 1], MSTEPS[k]], value: t[p] },
+          { id: "fill", op: d ? "subtract" : "add", competency: d ? SUB : ADD, inputs: [t[p - 1], MSTEPS[k]], value: t[p] },
         ],
         answer: t[p],
       };

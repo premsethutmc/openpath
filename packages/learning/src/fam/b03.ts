@@ -971,7 +971,8 @@ export const B03: Def[] = [
     solve: ([f,a,b,c])=>{
       const w=stepModel(EQ);
       const left=w.op("left",f<2?"add":"subtract",[a,b],{competency:f<2?ADD:SUB});
-      const out=f<2?w.subtract("box",left,c):w.add("box",left,c);
+      // step-skill@1: finding the box is a plain take-away (SUB) or addition (ADD), so recovery can check it on its own
+      const out=w.op("box",f<2?"subtract":"add",[left,c],{competency:f<2?SUB:ADD});
       return {steps:w.steps,answer:out.value};
     },
     // independent: put the answer in the box and work out both sides

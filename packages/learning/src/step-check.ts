@@ -265,3 +265,15 @@ export function stepCheck(original: string, support: string, records: LearnerRec
   }
   return null;
 }
+
+/**
+ * step-skill@1: the skill of a plain whole-number sum or difference inside another skill's working, by its numbers. A sum
+ * is plain addition (7 + 6, 40 + 30), and multi-digit addition when it carries (operationSkill: 39 + 8); a difference that
+ * does not borrow is plain subtraction. Anything else (a decimal, a negative number or result, a difference that borrows)
+ * stays a step of `own`. Recovery can then check that arithmetic on its own. Only the label: the step is unchanged.
+ */
+export function plainStepSkill(op: "add" | "subtract", own: string, a: number, b: number): string {
+  if (![a, b].every((x) => Number.isInteger(x) && x >= 0) || (op === "subtract" && a < b)) return own;
+  const multi = operationSkill({ op, inputs: [a, b], value: op === "add" ? a + b : a - b }) === MDAS;
+  return op === "add" ? (multi ? MDAS : "MATH.number.addition") : multi ? own : "MATH.number.subtraction";
+}

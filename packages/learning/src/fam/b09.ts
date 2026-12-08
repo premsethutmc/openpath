@@ -8,7 +8,7 @@ import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { gcd, near, par, fmt, simpson } from "../family-kit";
 import { evaluate, parse } from "../answer-types";
-import { arithmeticTag, IA, IM } from "../step-check";
+import { arithmeticTag, IA, IM, plainStepSkill } from "../step-check";
 import { stepModel, type Operand, type StepModel } from "../step-model";
 const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
 const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
@@ -386,9 +386,10 @@ export const B09: Def[] = [
     },
     solve: ([k, n, a]) => {
       const { F, V, E } = counts(k, n);
-      if (a === 0) return { steps: [step("fv", "add", EULER, [F, V], F + V), step("edges", "subtract", EULER, [F + V, 2], E)], answer: E };
-      if (a === 1) return { steps: [step("ev", "subtract", EULER, [E, V], E - V), step("faces", "add", EULER, [E - V, 2], F)], answer: F };
-      return { steps: [step("ef", "subtract", EULER, [E, F], E - F), step("vertices", "add", EULER, [E - F, 2], V)], answer: V };
+      // step-skill@1: the sums and differences are plain addition and subtraction, so recovery can check them on their own
+      if (a === 0) return { steps: [step("fv", "add", plainStepSkill("add", EULER, F, V), [F, V], F + V), step("edges", "subtract", plainStepSkill("subtract", EULER, F + V, 2), [F + V, 2], E)], answer: E };
+      if (a === 1) return { steps: [step("ev", "subtract", plainStepSkill("subtract", EULER, E, V), [E, V], E - V), step("faces", "add", plainStepSkill("add", EULER, E - V, 2), [E - V, 2], F)], answer: F };
+      return { steps: [step("ef", "subtract", plainStepSkill("subtract", EULER, E, F), [E, F], E - F), step("vertices", "add", plainStepSkill("add", EULER, E - F, 2), [E - F, 2], V)], answer: V };
     },
     // independent: list every vertex, edge and face of the solid and count them (no use of Euler's formula)
     validate: ([k, n, a], v) => {

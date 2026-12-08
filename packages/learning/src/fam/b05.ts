@@ -8,6 +8,7 @@ import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { numericValue } from "../answer-types";
 import { stepModel, type Operand, type StepModel } from "../step-model";
+import { plainStepSkill } from "../step-check";
 const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
 const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
   if(!rs.length)return 0;
@@ -586,7 +587,8 @@ export const B05: Def[] = [
       const img = axis ? tup(x, 2 * m - y) : tup(2 * m - x, y);
       return {
         steps: [
-          { id: "distance", op: "subtract", competency: TRANS, inputs: [c, m], value: c - m },
+          // step-skill@1: finding how far the point is beyond the line is a plain take-away when it does not go below zero, so recovery can check subtraction on its own
+          { id: "distance", op: "subtract", competency: plainStepSkill("subtract", TRANS, c, m), inputs: [c, m], value: c - m },
           { id: "image", op: "reflect", competency: TRANS, inputs: [axis, m, c - m], value: img },
         ],
         answer: img,
@@ -644,8 +646,9 @@ export const B05: Def[] = [
     prompt: ([x, y, a, b]) => `The point P is at ${tup(x, y)}. Slide it ${Math.abs(a)} ${Math.abs(a) === 1 ? "unit" : "units"} to the ${a > 0 ? "right" : "left"} and ${Math.abs(b)} ${Math.abs(b) === 1 ? "unit" : "units"} ${b > 0 ? "up" : "down"}. Where is it now? Write (x, y).`,
     solve: ([x, y, a, b]) => ({
       steps: [
-        { id: "across", op: "add", competency: CART, inputs: [x, a], value: x + a },
-        { id: "updown", op: "add", competency: CART, inputs: [y, b], value: y + b },
+        // step-skill@1: a move right or up is a plain addition and a move left or down a plain take-away, so recovery can check each on its own
+        { id: "across", op: "add", competency: a > 0 ? "MATH.number.addition" : a < 0 ? "MATH.number.subtraction" : CART, inputs: [x, a], value: x + a },
+        { id: "updown", op: "add", competency: b > 0 ? "MATH.number.addition" : b < 0 ? "MATH.number.subtraction" : CART, inputs: [y, b], value: y + b },
       ],
       answer: tup(x + a, y + b),
     }),
@@ -927,7 +930,8 @@ export const B05: Def[] = [
       const unit = ctx === 1 ? "cm" : "m";
       return `A rectangular ${thing} is ${b} ${unit} long and ${a} ${unit} wide. ${need ? round : cover}?`;
     },
-    solve: ([need, a, b]) => (need ? { steps: runningSteps("perimeter", "add", PERIM, [a, b, a, b]), answer: 2 * (a + b) } : { steps: [{ id: "area", op: "multiply", competency: AREA, inputs: [a, b], value: a * b }], answer: a * b }),
+    // step-skill@1: adding the four sides is plain addition, so recovery can check addition on its own
+    solve: ([need, a, b]) => (need ? { steps: runningSteps("perimeter", "add", "MATH.number.addition", [a, b, a, b]), answer: 2 * (a + b) } : { steps: [{ id: "area", op: "multiply", competency: AREA, inputs: [a, b], value: a * b }], answer: a * b }),
     // independent: for covering, lay the unit squares row by row; for going round, walk the edge one unit at a time
     validate: ([need, a, b], v) => {
       let n = 0;
