@@ -8,7 +8,7 @@ import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { numericValue } from "../answer-types";
 import { stepModel, type Operand, type StepModel } from "../step-model";
-import { plainStepSkill } from "../step-check";
+import { plainStepSkill, workedStepSkill } from "../step-check";
 const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
 const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
   if(!rs.length)return 0;
@@ -238,7 +238,7 @@ export const B05: Def[] = [
       steps: [
         { id: "jumps", op: "count", competency: PATR, inputs: [n], value: n - 1 },
         { id: "total", op: "multiply", competency: MT, inputs: [n - 1, d], value: (n - 1) * d },
-        { id: "add", op: "add", competency: PATR, inputs: [a, (n - 1) * d], value: a + (n - 1) * d },
+        { id: "add", op: "add", competency: workedStepSkill("add", PATR, a, (n - 1) * d), inputs: [a, (n - 1) * d], value: a + (n - 1) * d },
       ],
       answer: a + (n - 1) * d,
     }),
@@ -300,8 +300,8 @@ export const B05: Def[] = [
       steps: [
         // step-model@1: each row down is 10 more, so r rows add r × 10
         { id: "rows", op: "multiply", competency: PATR, inputs: [r, 10], value: 10 * r },
-        { id: "down", op: "add", competency: PATR, inputs: [s, 10 * r], value: s + 10 * r },
-        { id: "right", op: "add", competency: PATR, inputs: [s + 10 * r, c], value: s + 10 * r + c },
+        { id: "down", op: "add", competency: workedStepSkill("add", PATR, s, 10 * r), inputs: [s, 10 * r], value: s + 10 * r },
+        { id: "right", op: "add", competency: workedStepSkill("add", PATR, s + 10 * r, c), inputs: [s + 10 * r, c], value: s + 10 * r + c },
       ],
       answer: s + 10 * r + c,
     }),

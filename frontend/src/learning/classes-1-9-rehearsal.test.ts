@@ -13,6 +13,7 @@ import { foundationSlips as numberSlips, foundationWorkers as numberWorkers } fr
 import { measureSlips, measureWorkers } from "../../../packages/learning/src/lab/rehearsal-workers-measures";
 import { FOUNDATION_SLIPS, FOUNDATION_WORKERS, SLIPS, WORKERS, rehearse, sampleSkill, screen, slipById, slipsFor, syllabusForClass, work, workersFor } from "../../../packages/learning/src/lab/rehearsal";
 import type { Arith, KidOp } from "../../../packages/learning/src/lab/kid";
+import { FAMILIES } from "../../../packages/learning/src/families";
 
 /** every Classes 1–9 worker and slip: number and algebra (rehearsal-workers-foundations) and fractions, measures, geometry and data (rehearsal-workers-measures) */
 const foundationWorkers = { ...numberWorkers, ...measureWorkers }, foundationSlips = [...numberSlips, ...measureSlips];
@@ -389,3 +390,119 @@ test("a counting slip inside a slide or a perimeter sum is traced to plain subtr
   const round = rehearse("gen:aeperar:1,8,12,1", slipById("countOnStart"), 60, { grade: 5 }).outcome;
   assert.equal(round.gapFound, true, round.failure ?? ""); assert.deepEqual(round.lessons, ["MATH.number.addition"]); assert.equal(round.returned, true);
 });
+
+// ── working split into its real steps, each labelled with the arithmetic it uses ──
+/** the worked steps of a generated question as "id:skill" (the skill without its MATH. prefix), and whether the last step is the answer */
+function labels(qid: string) {
+  const [, family, params] = qid.split(":"), solved = FAMILIES.get(family)!.solve(params.split(",").map(Number));
+  const last = solved.steps.at(-1)!.value;
+  assert.equal(Number(last), Number(solved.answer), `${qid}: the last step is the answer`);
+  for (const s of solved.steps) {
+    const [a, b] = s.inputs as number[], v = s.value;
+    const exact = s.op === "add" ? a + b : s.op === "subtract" ? a - b : s.op === "multiply" ? a * b : s.op === "divide" ? a / b : null;
+    if (exact !== null && typeof a === "number" && typeof b === "number") assert.ok(Math.abs(exact - Number(v)) < 1e-9, `${qid} ${s.id}: ${a} ${s.op} ${b} is ${exact}, not ${v}`);
+  }
+  return solved.steps.map((s) => `${s.id}:${s.competency.replace("MATH.", "")}`);
+}
+/** one learner with one slip on one question: the gap is found on the skill named, only that is taught, and the problem comes back */
+function reaches(qid: string, slip: string, grade: number, lesson: string) {
+  const { outcome } = rehearse(qid, slipById(slip), 60, { grade });
+  assert.equal(outcome.firstWrong, true, `${qid} ${slip}: the slip changes the answer`);
+  assert.equal(outcome.gapFound, true, `${qid} ${slip}: ${outcome.failure ?? ""}`);
+  assert.deepEqual(outcome.lessons, [`MATH.${lesson}`], `${qid} ${slip}`);
+  assert.equal(outcome.returned, true, `${qid} ${slip}`);
+}
+
+test("a rule used to predict is a product and then a sum or a difference, and a carry, a borrow or a times-table slip in it is found", () => {
+  // "… ₹127 to start, plus ₹11 for every kilometre … after 5 kilometres": 11 × 5 = 55, then 127 + 55
+  assert.deepEqual(labels("gen:alpred:2,127,11,5"), ["model:algebra.linear-two-variables", "change:number.multiplication-tables", "predict:number.multi-digit-add-subtract"]);
+  // a tank of 73 litres losing 11 litres an hour, after 4 hours: 11 × 4 = 44, then 73 − 44
+  assert.deepEqual(labels("gen:alpred:4,73,11,4"), ["model:algebra.linear-two-variables", "change:number.multiplication-tables", "predict:number.multi-digit-add-subtract"]);
+  reaches("gen:alpred:2,127,11,5", "dropCarry", 7, "number.multi-digit-add-subtract");
+  reaches("gen:alpred:4,73,11,4", "dropBorrow", 7, "number.multi-digit-add-subtract");
+});
+
+test("counting arrangements is one multiplication at a time, and a multi-digit product slip in it is found", () => {
+  // five friends in a row, one not at either end: 4 × 3, × 2, then 3 × 24
+  assert.deepEqual(labels("gen:aksarr:2,5,0"), ["plan:probability.sample-space", "ways1:number.multiplication-tables", "ways2:number.multiplication-tables", "count:number.multi-multiplication"]);
+  reaches("gen:aksarr:2,5,0", "skipTensProduct", 6, "number.multi-multiplication");
+});
+
+test("counting choices adds or multiplies two numbers at a time, and a counting-on slip in the sum is found", () => {
+  // 4 South Indian dishes, 5 North Indian dishes and 1 Chinese dish, one dish chosen: 4 + 5, then 9 + 1
+  assert.deepEqual(labels("gen:aofund:3,4,5,1"), ["either1:number.addition", "either:number.addition"]);
+  assert.deepEqual(labels("gen:aofund:0,4,3,2"), ["mult1:number.multiplication-tables", "mult:number.multiplication-tables"]);
+  reaches("gen:aofund:3,4,5,1", "countOnStart", 8, "number.addition");
+});
+
+test("the angle bisector share is a sum, a product and a division, and a dropped half or a product slip in it is found", () => {
+  // AB = 9, AC = 13, BC = 11: 9 + 13, 11 × 9, then 99 ÷ 22 = 4.5
+  assert.deepEqual(labels("gen:amabis:0,9,13,11"), ["rule:geometry.triangle-proof", "sides:number.addition-regroup", "bc-ab:number.multiplication-tables", "bd:geometry.triangle-proof"]);
+  // BD = 5, DC = 15, AB = 9: 9 × 15, then 135 ÷ 5
+  assert.deepEqual(labels("gen:amabis:1,5,15,9"), ["rule:geometry.triangle-proof", "ab-dc:number.multi-multiplication", "ac:number.long-division"]);
+  reaches("gen:amabis:1,5,15,9", "skipTensProduct", 9, "number.multi-multiplication");
+});
+
+test("a missing part is also a take-away, and a counting-back slip in it is found", () => {
+  // "The ten frames show 8. How many more counters are needed to make 11?": count up, or 11 − 8
+  assert.deepEqual(labels("gen:aabond:8,11"), ["count-up:number.addition", "take-away:number.subtraction"]);
+  reaches("gen:aabond:8,11", "countBackStart", 1, "number.subtraction");
+});
+
+test("a sum that carries inside a pattern, a number grid or a surface area is labelled as regrouping, and a dropped carry is found", () => {
+  // start at 27, one row down (27 + 10), then 3 to the right: 37 + 3 carries
+  assert.deepEqual(labels("gen:aehund:27,1,3"), ["rows:algebra.pattern-rules", "down:number.addition", "right:number.addition-regroup"]);
+  // 64, 69, 74, 79, ?: 79 + 5 carries
+  assert.deepEqual(labels("gen:abseq:64,2,0"), ["rule:algebra.number-patterns", "next:number.addition-regroup"]);
+  // a cuboid 14 by 10 by 5: 140 + 50, then 190 + 70 (a carry), then doubled
+  assert.deepEqual(labels("gen:aitsa:14,10,5"), ["lw:measurement.rectangle-area", "wh:measurement.rectangle-area", "hl:measurement.rectangle-area", "two:number.addition", "three:number.multi-digit-add-subtract", "total:number.multi-multiplication"]);
+  reaches("gen:aehund:27,1,3", "dropCarry", 4, "number.addition-regroup");
+  reaches("gen:abseq:64,2,0", "dropCarry", 4, "number.addition-regroup");
+  reaches("gen:aitsa:14,10,5", "dropCarry", 9, "number.multi-digit-add-subtract");
+});
+
+test("the empirical relation and a polynomial's value are worked one calculation at a time, and the slip in one of them is found", () => {
+  // mean 78, mode 69: 2 × 78, 69 + 156, then 225 ÷ 3
+  assert.deepEqual(labels("gen:anempir:2,78,-3,0"), ["relation:statistics.grouped-mean", "two-means:number.multi-multiplication", "top:number.multi-digit-add-subtract", "evaluate:number.long-division"]);
+  reaches("gen:anempir:2,78,-3,0", "skipTensProduct", 9, "number.multi-multiplication");
+  // p(x) = x² − 5x + 5 at x = 1: 1 × 1, −5 × 1, 1 + (−5), −4 + 5; signed steps stay steps of the polynomial skill
+  assert.deepEqual(labels("gen:aleval:0,68"), ["power2:algebra.polynomials", "term1:algebra.polynomials", "sum1:algebra.polynomials", "sum2:algebra.polynomials", "substitute:algebra.polynomials"]);
+  reaches("gen:aleval:0,68", "negPlusPos", 9, "number.integer-add");
+});
+
+test("a missing value from the mean is a product, running sums and a take-away, each with its own arithmetic label", () => {
+  // mean 24, four of the numbers 16, 20, 24, 27: 5 × 24, 16 + 20, 36 + 24 (a carry), 60 + 27, then 120 − 87 (a borrow)
+  assert.deepEqual(labels("gen:avmiss:24,-8,-4,0,3,0"), ["total:number.multi-multiplication", "given1:number.addition", "given2:number.multi-digit-add-subtract", "given:number.addition", "fifth:number.multi-digit-add-subtract"]);
+  reaches("gen:avmiss:24,-8,-4,0,3,0", "dropCarry", 7, "number.multi-digit-add-subtract");
+});
+
+test("a sum or a difference that regroups inside other working carries the regrouping skill, and recovery finds the gap there", () => {
+  const found = (qid: string, slip: string, grade: number, lesson: string) => {
+    const { outcome } = rehearse(qid, slipById(slip), 60, { grade });
+    assert.equal(outcome.gapFound, true, `${qid} ${slip}: ${outcome.failure ?? ""}`);
+    assert.equal(outcome.lessons[0], `MATH.${lesson}`, `${qid} ${slip}`);
+  };
+  // a pattern from 9 in nines, the 6th number: 9 + 45 carries
+  assert.deepEqual(labels("gen:aepat:9,9,6"), ["jumps:algebra.pattern-rules", "total:number.multiplication-tables", "add:number.addition-regroup"]);
+  found("gen:aepat:9,9,6", "dropCarry", 4, "number.addition-regroup");
+  // a room 15 m by 7 m and 6 m high: 15 + 7 (a carry), twice that, times the height
+  assert.deepEqual(labels("gen:ailsa:15,7,6"), ["pair:number.addition-regroup", "around:measurement.rectangle-perimeter", "walls:number.multi-multiplication"]);
+  found("gen:ailsa:15,7,6", "dropCarry", 9, "number.addition-regroup");
+  // a garden 26 m by 13 m with a 2 m path outside: 2 × 2, 26 + 4 (a carry), 13 + 4, the two areas, then 510 − 338 (a borrow)
+  assert.deepEqual(labels("gen:aipath:26,13,2,0"), ["both:number.multiplication-tables", "length:number.addition-regroup", "width:number.addition", "outer:measurement.rectangle-area", "garden:measurement.rectangle-area", "path:number.multi-digit-add-subtract"]);
+  found("gen:aipath:26,13,2,0", "countOnStart", 7, "number.addition");
+  // change from ₹50 for ₹19; 21 ÷ 6 leaves 21 − 18; □ + 9 = 28; 75, 80, 85, ?, 95 (a borrow between two-digit numbers is
+  // multi-digit subtraction, and its lesson is the regrouping one)
+  assert.deepEqual(labels("gen:abchange:19,2"), ["change:number.multi-digit-add-subtract"]);
+  found("gen:abchange:19,2", "dropBorrow", 4, "number.subtraction-regroup");
+  assert.deepEqual(labels("gen:divr:21,6"), ["groups:number.multiplication-tables", "left:number.multi-digit-add-subtract"]);
+  found("gen:divr:21,6", "dropBorrow", 4, "number.subtraction-regroup");
+  assert.deepEqual(labels("gen:acmissing:0,19,9"), ["undo:algebra.missing-number", "work:number.subtraction-regroup"]);
+  found("gen:acmissing:0,19,9", "dropBorrow", 5, "number.subtraction-regroup");
+  assert.deepEqual(labels("gen:abmiss:75,2,0,3"), ["rule:algebra.number-patterns", "fill:number.addition-regroup"]);
+  found("gen:abmiss:75,2,0,3", "dropCarry", 4, "number.addition-regroup");
+  // labels only: y = 5x + 7 at x = 9. (The perimeter sums keep plain addition: naming the last sum multi-digit addition
+  // lost the counting-on recovery of the 12 by 8 rectangle, checked above.)
+  assert.deepEqual(labels("gen:linev:5,7,9").slice(1), ["y:number.addition-regroup"]);
+});
+

@@ -7,6 +7,7 @@
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { factSlip, near } from "../family-kit";
 import { divisionFiled, stepModel, type Operand, type StepModel } from "../step-model";
+import { wholeStepSkill } from "../step-check";
 const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
 const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
   if(!rs.length)return 0;
@@ -1034,7 +1035,8 @@ export const B03: Def[] = [
       const w=stepModel(MISS);
       const [op,x,y,comp]=f<2?["subtract",u+k,k,SUB] as const:f===2?["add",u-k,k,ADD] as const:["divide",k*u,k,"MATH.number.multiplication-tables"] as const;
       w.named("undo","choose inverse operation",[op],f);
-      const a=w.op("work",op,[x,y],{competency:comp});
+      // step-skill@2: a sum that carries or a difference that borrows past 20 (28 − 9) is named as regrouping
+      const a=w.op("work",op,[x,y],{competency:op==="divide"?comp:wholeStepSkill(op,comp,x,y)});
       return {steps:w.steps,answer:a.value};
     },
     // independent: substitute the answer into the box and check the sentence is true

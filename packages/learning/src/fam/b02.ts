@@ -5,6 +5,7 @@
  * Written by OpenPath; CC0.
  */
 import { runningSteps } from "../step-model";
+import { wholeStepSkill } from "../step-check";
 import type { Bug, Def, Step, Visual } from "../family-kit";
 import { stepModel, type Operand, type StepModel } from "../step-model";
 const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
@@ -374,7 +375,8 @@ export const B02: Def[] = [
         steps: [
           { id: "rule", op: "difference", competency: PAT, inputs: [t[0], t[1]], value: t[1] - t[0] },
           // step-skill@1: a pattern going down takes the step away (SUB); one going up adds it (ADD), so recovery checks the operation used
-          { id: "next", op: d ? "subtract" : "add", competency: d ? SUB : ADD, inputs: [t[3], STEPS[k]], value: t[4] },
+          // step-skill@2: a step that carries or borrows past 20 (79 + 5, 44 − 5) is addition or subtraction with regrouping
+          { id: "next", op: d ? "subtract" : "add", competency: wholeStepSkill(d ? "subtract" : "add", d ? SUB : ADD, t[3], STEPS[k]), inputs: [t[3], STEPS[k]], value: t[4] },
         ],
         answer: t[4],
       };
@@ -446,7 +448,8 @@ export const B02: Def[] = [
       return {
         steps: [
           { id: "rule", op: "difference", competency: PAT, inputs: [t[p === 1 ? 2 : 0], t[p === 1 ? 3 : 1]], value: t[1] - t[0] },
-          { id: "fill", op: d ? "subtract" : "add", competency: d ? SUB : ADD, inputs: [t[p - 1], MSTEPS[k]], value: t[p] },
+          // step-skill@2: a step that carries or borrows past 20 (85 + 5, 42 − 5) is addition or subtraction with regrouping
+          { id: "fill", op: d ? "subtract" : "add", competency: wholeStepSkill(d ? "subtract" : "add", d ? SUB : ADD, t[p - 1], MSTEPS[k]), inputs: [t[p - 1], MSTEPS[k]], value: t[p] },
         ],
         answer: t[p],
       };
@@ -1155,7 +1158,8 @@ export const B02: Def[] = [
     parse: none,
     reject: ([c, k]) => (k < 0 || k > 3 || c < 1 || c >= NOTES[k] || c < NOTES[k] / 10 ? "A price below the note or coin paid (₹10, ₹20, ₹50 or ₹100)." : null),
     prompt: ([c, k]) => `${cap1(priced(c))} costs ₹${c}. You pay with the ₹${NOTES[k]} ${NOTES[k] <= 20 ? "coin" : "note"} in the picture. How much change do you get, in rupees?`,
-    solve: ([c, k]) => ({ steps: [{ id: "change", op: "subtract", competency: SUB, inputs: [NOTES[k], c], value: NOTES[k] - c }], answer: NOTES[k] - c }),
+    // step-skill@2: change that borrows (50 − 19) is subtraction with regrouping, so recovery checks the borrow itself
+    solve: ([c, k]) => ({ steps: [{ id: "change", op: "subtract", competency: wholeStepSkill("subtract", SUB, NOTES[k], c), inputs: [NOTES[k], c], value: NOTES[k] - c }], answer: NOTES[k] - c }),
     // independent: count up from the price, one rupee at a time, to the amount paid
     validate: ([c, k], v) => {
       let n = 0;
