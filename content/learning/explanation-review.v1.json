@@ -44165,6 +44165,32 @@
    ]
   },
   {
+   "id": "MATH.number.decimal-product#decimal_division",
+   "subject": "mathematics",
+   "competency": "MATH.number.decimal-product",
+   "strategy": "decimal_division",
+   "intervention": "procedural",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:0ef23154ef432f9dae7c431dbb192eb61e4fb88dd1214ec05d231f2af29ea0ea",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T11:47:00.857Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    }
+   ]
+  },
+  {
    "id": "MATH.number.decimal-product#fractions",
    "subject": "mathematics",
    "competency": "MATH.number.decimal-product",
@@ -51010,6 +51036,32 @@
       "demonstration"
      ],
      "supersedes": "sha256:25c66b44dbda7814322142c38a3b669ffd537235055e6b4b7f55464163eec62d"
+    }
+   ]
+  },
+  {
+   "id": "MATH.number.multi-multiplication#partial_products",
+   "subject": "mathematics",
+   "competency": "MATH.number.multi-multiplication",
+   "strategy": "partial_products",
+   "intervention": "procedural",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:9ba5b3662c393f7a86c74d3a852d845a6a5073e8f429d635d68a170f5ae4bee1",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T11:47:00.702Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
     }
    ]
   },
