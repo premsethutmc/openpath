@@ -11,7 +11,7 @@ import { runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { b1Object, m2Object } from "../typed-contract.ts";
 import { gcd, near, neg, sup } from "../family-kit";
-import { arithmeticTag, IA, IM } from "../step-check";
+import { arithmeticTag, IA, IM, workedStepSkill } from "../step-check";
 import { stepModel, type Operand, type StepModel } from "../step-model";
 const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
 const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
@@ -2729,7 +2729,7 @@ export const B11: Def[] = [
     parse: none,
     reject: ([t, n, s]) => (t >= 0 && t <= 4 && n >= (t >= 3 ? 4 : 3) && n <= (t >= 3 ? 6 : 5) && s >= 0 && s <= 19 && arrCount([t, n, s]) > 0 && !arrDup([t, n, s]) ? null : "Three to five friends, or four to six digits, with one condition (each list of names or digits once)."),
     prompt: (p) => arrText(p),
-    solve: (p) => ({ steps: [{ id: "count", op: "count", competency: SS, inputs: [arrWhy(p)], value: arrCount(p) }], answer: arrCount(p) }),
+    solve: (p) => ({ steps: arrSteps(p), answer: arrCount(p) }),
     // independent: list every arrangement and count those that meet the condition
     validate: (p, v) => v === arrBrute(p),
     bugs: (p) => {
@@ -2745,10 +2745,10 @@ export const B11: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "count": ["Fixing one place and arranging the rest counts each order exactly once; n things can be arranged in n! ways."] };
+      const w: Record<string, string[]> = { "plan": ["Fixing one place and arranging the rest counts each order exactly once; n things can be arranged in n! ways."], "ways#": ["Each choice for one place goes with every choice for the next, so the numbers of choices are multiplied."], "count": ["Each choice for one place goes with every choice for the next, so the numbers of choices are multiplied."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => `${s.inputs[0]}: ${s.value}`,
+    explain: (s) => (s.id === "plan" ? `${s.inputs[0]}` : `${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`),
     domain: [[0, 4], [3, 6], [0, 19]],
     keep: ([t, n, s]) => n >= (t >= 3 ? 4 : 3) && n <= (t >= 3 ? 6 : 5) && !arrDup([t, n, s]),
     difficulty: ([t, n]) => (t === 0 && n <= 4 ? 1 : t <= 2 ? 2 : 3),
@@ -3411,13 +3411,35 @@ function arrText([t, n, s]: number[]) {
   const D = arrDigits([n, s]);
   return `How many three-digit numbers can be made from the digits ${D.slice(0, -1).join(", ")} and ${D[D.length - 1]}, using each digit at most once, if the number must be ${t === 3 ? "even" : "greater than 500"}?`;
 }
+/**
+ * step-skill@3: the count as its real working: the plan in words, then one multiplication at a time (4 × 3, × 2, …), each
+ * labelled with the arithmetic it uses, so recovery can check the product that slipped. The last step is the count.
+ */
+function arrSteps(p: number[]): Step[] {
+  const [t, n, s] = p;
+  const out: Step[] = [{ id: "plan", op: "note", competency: SS, inputs: [arrWhy(p)], value: "" }];
+  const mul = (a: number, b: number) => { out.push({ id: `ways${out.length}`, op: "multiply", competency: workedStepSkill("multiply", SS, a, b), inputs: [a, b], value: a * b }); return a * b; };
+  if (t <= 2) {
+    // (n − 1)! for the others, one factor at a time (2! is 2 × 1)
+    let v = n - 1;
+    for (let k = n - 2; k >= (n === 3 ? 1 : 2); k--) v = mul(v, k);
+    if (t === 1) mul(v, 2);
+    if (t === 2) mul(n - 2, v);
+  } else {
+    const D = arrDigits([n, s]);
+    const c = t === 3 ? D.filter((d) => d % 2 === 0).length : D.filter((d) => d >= 5).length;
+    mul(mul(c, n - 1), n - 2);
+  }
+  out[out.length - 1] = { ...out[out.length - 1], id: "count" };
+  return out;
+}
 function arrWhy([t, n, s]: number[]) {
   if (t === 0) return `Fix the first place; the other ${n - 1} can be arranged in ${n - 1}! ways`;
   if (t === 1) return `Glue the two together: ${n - 1} blocks in ${n - 1}! ways, times 2 orders of the pair`;
   if (t === 2) return `${n - 2} middle places for the friend, then ${n - 1}! ways for the rest`;
   const D = arrDigits([n, s]);
   const c = t === 3 ? D.filter((d) => d % 2 === 0).length : D.filter((d) => d >= 5).length;
-  return `${c} choices for the ${t === 3 ? "last" : "first"} digit, then ${n - 1} and ${n - 2} for the other two`;
+  return `${c} ${c === 1 ? "choice" : "choices"} for the ${t === 3 ? "last" : "first"} digit, then ${n - 1} and ${n - 2} for the other two`;
 }
 /** Every arrangement listed and checked one by one. */
 function arrBrute([t, n, s]: number[]) {

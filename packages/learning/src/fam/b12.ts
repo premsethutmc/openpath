@@ -9,6 +9,7 @@
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { laObject } from "../typed-contract.ts";
 import { fmt, gcd, near, sup } from "../family-kit";
+import { workedStepSkill } from "../step-check";
 import { evaluate, parse, sameAnswer, type AnswerType } from "../answer-types";
 
 const POLY = "MATH.algebra.polynomials";
@@ -2784,7 +2785,7 @@ export const B12: Def[] = [
     },
     solve: ([k, s]) => {
       const g = evalGen(k, s);
-      return k === 0 ? { steps: [st("substitute", "evaluate", POLY, [pl(g.P), g.t], horner(g.P, g.t))], answer: horner(g.P, g.t) } : { steps: [st("equate", "solve", LIN, [g.P[0], g.P[1]], -g.P[1] / g.P[0])], answer: -g.P[1] / g.P[0] };
+      return k === 0 ? { steps: [...evalWork(g.P, g.t), st("substitute", "evaluate", POLY, [pl(g.P), g.t], horner(g.P, g.t))], answer: horner(g.P, g.t) } : { steps: [st("equate", "solve", LIN, [g.P[0], g.P[1]], -g.P[1] / g.P[0])], answer: -g.P[1] / g.P[0] };
     },
     // independent: kind 0 adds the terms one by one with powers found by repeated multiplication; kind 1 substitutes back
     validate: ([k, s], v) => {
@@ -2821,10 +2822,12 @@ export const B12: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "substitute": ["Putting the number in place of x gives the polynomial's value there."], "equate": ["A zero of a polynomial is where its value is 0, so we set it equal to 0 and solve."] };
+      const w: Record<string, string[]> = { "power#": ["A power of x is x multiplied by itself, so the number is multiplied by itself."], "term#": ["Each term is its coefficient times the power of the number."], "sum#": ["The value of the polynomial is its terms added together, signs included."], "substitute": ["Putting the number in place of x gives the polynomial's value there."], "equate": ["A zero of a polynomial is where its value is 0, so we set it equal to 0 and solve."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "substitute" ? `Put x = ${N(Number(s.inputs[1]))} into ${s.inputs[0]}: ${Q(Number(s.value))}` : `${N(Number(s.inputs[0]))}x + ${N(Number(s.inputs[1]))} = 0 gives x = ${Q(Number(s.value))}`),
+    explain: (s) => (s.id === "substitute" ? `Put x = ${N(Number(s.inputs[1]))} into ${s.inputs[0]}: ${Q(Number(s.value))}`
+      : s.op === "multiply" || s.op === "add" ? `${/^power/.test(s.id) ? "The power" : /^term/.test(s.id) ? "The term" : "Add the terms"}: ${N(Number(s.inputs[0]))} ${s.op === "multiply" ? "×" : "+"} ${Number(s.inputs[1]) < 0 ? `(${N(Number(s.inputs[1]))})` : s.inputs[1]} = ${N(Number(s.value))}`
+      : `${N(Number(s.inputs[0]))}x + ${N(Number(s.inputs[1]))} = 0 gives x = ${Q(Number(s.value))}`),
     domain: [[0, 1], [0, 119]],
     keep: (p) => firstOnly("aleval", [[0, 1], [0, 119]], (p) => B12.find((d) => d.id === "aleval")!.prompt(p))(p),
     // level@1 (grade7-teaching@1): a learner below Grade 8 is not asked this family's problems
@@ -3399,7 +3402,9 @@ export const B12: Def[] = [
     prompt: ([c, S, r, T]) => `${PRED[c].say(S, r, nm(S + r))} Write a rule (an expression in t) for the ${PRED[c].what} after t ${PRED[c].unit}, and use it to find the ${PRED[c].what} after ${T} ${PRED[c].unit}${PRED[c].ask}.`,
     solve: ([c, S, r, T]) => {
       const sg = c >= 4 ? -1 : 1;
-      return { steps: [st("model", "write", L2, [S, sg * r], pl([sg * r, S], "t")), st("predict", "evaluate", L2, [T], S + sg * r * T)], answer: S + sg * r * T };
+      // step-skill@3: using the rule is two calculations, the change after T steps (r × T) and then the start plus or minus
+      // it, each labelled with the arithmetic it uses, so recovery can check the one that slipped
+      return { steps: [st("model", "write", L2, [S, sg * r], pl([sg * r, S], "t")), st("change", "multiply", workedStepSkill("multiply", L2, r, T), [r, T], r * T), st("predict", sg < 0 ? "subtract" : "add", workedStepSkill(sg < 0 ? "subtract" : "add", L2, S, r * T), [S, r * T], S + sg * r * T)], answer: S + sg * r * T };
     },
     // independent: step through the T steps one at a time
     validate: ([c, S, r, T], v) => {
@@ -3417,10 +3422,12 @@ export const B12: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "model": ["A rule that fits the data lets us work out values we have not measured."], "predict": ["Putting the new time into the rule gives the prediction."] };
+      const w: Record<string, string[]> = { "model": ["A rule that fits the data lets us work out values we have not measured."], "change": ["The same change happens every step, so after t steps the total change is the change for one step times t."], "predict": ["Putting the new time into the rule gives the prediction."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "model" ? `The ${Number(s.inputs[1]) < 0 ? "decrease" : "increase"} is the same each step, so p(t) = ${s.value}` : `p(${s.inputs[0]}) = ${N(Number(s.value))}`),
+    explain: (s) => (s.id === "model" ? `The ${Number(s.inputs[1]) < 0 ? "decrease" : "increase"} is the same each step, so p(t) = ${s.value}`
+      : s.id === "change" ? `The change after ${s.inputs[1]} steps: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`
+      : `${s.op === "subtract" ? "Take the change away from" : "Add the change to"} the start: ${s.inputs[0]} ${s.op === "subtract" ? "−" : "+"} ${s.inputs[1]} = ${N(Number(s.value))}`),
     domain: [[0, 7], [20, 200], [2, 15], [2, 12]],
     cap: 400,
     // money, heights, fares, books, water, candle length, debt and battery charge are never negative
@@ -4336,6 +4343,23 @@ function addGen(op: number, s: number) {
   return { P, Qp };
 }
 /** aleval: a quadratic or cubic and a point (kind 0), or ax + b (kind 1). */
+/**
+ * step-skill@3: the value of a polynomial as its real working, before the result is stated: each power of the number
+ * (x × x), each term (coefficient × power), then the terms added one at a time. A calculation with whole numbers at 0 or
+ * above carries its arithmetic skill; a signed one stays a step of the polynomial skill (operationTagged records the
+ * integer arithmetic it uses), so recovery can check the sign rule or the sum that slipped.
+ */
+function evalWork(P: number[], t: number): Step[] {
+  const out: Step[] = [];
+  const calc = (id: string, op: "multiply" | "add", a: number, b: number) => { const v = op === "multiply" ? a * b : a + b; out.push(st(id, op, workedStepSkill(op, POLY, a, b), [a, b], v)); return v; };
+  const n = P.length - 1;
+  const pow = [1, t];
+  for (let e = 2; e <= n; e++) pow.push(calc(`power${e}`, "multiply", pow[e - 1], t));
+  const terms: number[] = [];
+  P.forEach((c, i) => { if (c !== 0) terms.push(i === n ? c : c === 1 ? pow[n - i] : calc(`term${n - i}`, "multiply", c, pow[n - i])); });
+  terms.slice(1).reduce((acc, term, i) => calc(`sum${i + 1}`, "add", acc, term), terms[0]);
+  return out;
+}
 function evalGen(k: number, s: number) {
   const R = rng(hsh(`ev${k},${s}`));
   if (k === 1) {

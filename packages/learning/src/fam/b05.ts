@@ -8,7 +8,7 @@ import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { numericValue } from "../answer-types";
 import { stepModel, type Operand, type StepModel } from "../step-model";
-import { plainStepSkill } from "../step-check";
+import { plainStepSkill, wholeStepSkill, workedStepSkill } from "../step-check";
 const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
 const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
   if(!rs.length)return 0;
@@ -238,7 +238,7 @@ export const B05: Def[] = [
       steps: [
         { id: "jumps", op: "count", competency: PATR, inputs: [n], value: n - 1 },
         { id: "total", op: "multiply", competency: MT, inputs: [n - 1, d], value: (n - 1) * d },
-        { id: "add", op: "add", competency: PATR, inputs: [a, (n - 1) * d], value: a + (n - 1) * d },
+        { id: "add", op: "add", competency: workedStepSkill("add", PATR, a, (n - 1) * d), inputs: [a, (n - 1) * d], value: a + (n - 1) * d },
       ],
       answer: a + (n - 1) * d,
     }),
@@ -300,8 +300,8 @@ export const B05: Def[] = [
       steps: [
         // step-model@1: each row down is 10 more, so r rows add r × 10
         { id: "rows", op: "multiply", competency: PATR, inputs: [r, 10], value: 10 * r },
-        { id: "down", op: "add", competency: PATR, inputs: [s, 10 * r], value: s + 10 * r },
-        { id: "right", op: "add", competency: PATR, inputs: [s + 10 * r, c], value: s + 10 * r + c },
+        { id: "down", op: "add", competency: workedStepSkill("add", PATR, s, 10 * r), inputs: [s, 10 * r], value: s + 10 * r },
+        { id: "right", op: "add", competency: workedStepSkill("add", PATR, s + 10 * r, c), inputs: [s + 10 * r, c], value: s + 10 * r + c },
       ],
       answer: s + 10 * r + c,
     }),
@@ -931,7 +931,7 @@ export const B05: Def[] = [
       return `A rectangular ${thing} is ${b} ${unit} long and ${a} ${unit} wide. ${need ? round : cover}?`;
     },
     // step-skill@1: adding the four sides is plain addition, so recovery can check addition on its own
-    solve: ([need, a, b]) => (need ? { steps: runningSteps("perimeter", "add", "MATH.number.addition", [a, b, a, b]), answer: 2 * (a + b) } : { steps: [{ id: "area", op: "multiply", competency: AREA, inputs: [a, b], value: a * b }], answer: a * b }),
+    solve: ([need, a, b]) => (need ? { steps: runningSteps("perimeter", "add", "MATH.number.addition", [a, b, a, b]).map((x) => ({ ...x, competency: wholeStepSkill("add", "MATH.number.addition", x.inputs[0] as number, x.inputs[1] as number) })), answer: 2 * (a + b) } : { steps: [{ id: "area", op: "multiply", competency: AREA, inputs: [a, b], value: a * b }], answer: a * b }),
     // independent: for covering, lay the unit squares row by row; for going round, walk the edge one unit at a time
     validate: ([need, a, b], v) => {
       let n = 0;
@@ -5390,7 +5390,10 @@ const CORE_MORE: Def[] = [
       const sol = ineqSol(p);
       // inequation-ops@1: undoing + b as its own step, c − b (a negative b is taken away: 1 − (−7) = 8), in the family's own
       // skill so recovery sees the integer addition it uses; then the division by a, as before
-      return { steps: [{ id: "move", op: "subtract", competency: "MATH.algebra.inequations-intro", inputs: [c, b], value: c - b }, { id: "bound", op: "divide", competency: INEQ, inputs: [c - b, a], value: (c - b) / a }, { id: "list", op: "list", competency: INEQ, inputs: [DOMN[p[0]]], value: sol }], answer: sol };
+      // step-skill@3: with whole numbers that stay at 0 or above, the take-away and an exact division are plain arithmetic
+      // and carry that label, so recovery can check them; signed work stays in the family's own skill as before
+      const plain = b >= 0 && c >= b;
+      return { steps: [{ id: "move", op: "subtract", competency: plain ? workedStepSkill("subtract", "MATH.algebra.inequations-intro", c, b) : "MATH.algebra.inequations-intro", inputs: [c, b], value: c - b }, { id: "bound", op: "divide", competency: a > 0 && c - b >= 0 && (c - b) % a === 0 ? workedStepSkill("divide", INEQ, c - b, a) : INEQ, inputs: [c - b, a], value: (c - b) / a }, { id: "list", op: "list", competency: INEQ, inputs: [DOMN[p[0]]], value: sol }], answer: sol };
     },
     // independent: test every number of the set in the inequation itself
     validate: (p, v) => {

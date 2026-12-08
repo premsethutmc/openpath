@@ -10,6 +10,7 @@ import { runningSteps, stepModel, type Operand } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { b1Object, m2Object } from "../typed-contract.ts";
 import { fmt, gcd, near, sup, xp } from "../family-kit";
+import { workedStepSkill } from "../step-check";
 import { evaluate, parse } from "../answer-types";
 
 const SETS = "MATH.algebra.sets";
@@ -4098,14 +4099,26 @@ const NEW15: Def[] = [
     prompt: (p) => fundText(p),
     solve: (p) => {
       const [q, a, b, c] = p;
+      // step-skill@3: one calculation at a time (4 × 3, then × 2; 4 + 5, then + 1), each labelled with the arithmetic it
+      // uses, so recovery can check the product or the sum that slipped. The last step keeps the old id and is the answer.
+      const chain = (id: string, op: "multiply" | "add", xs: number[]): Step[] => {
+        const out: Step[] = [];
+        let v = xs[0];
+        for (let i = 1; i < xs.length; i++) {
+          const r = op === "multiply" ? v * xs[i] : v + xs[i];
+          out.push({ id: i === xs.length - 1 ? id : `${id}${i}`, op, competency: workedStepSkill(op, PERM, v, xs[i]), inputs: [v, xs[i]], value: r });
+          v = r;
+        }
+        return out;
+      };
       const steps: Step[] =
         q === 0
-          ? [{ id: "mult", op: "multiply", competency: PERM, inputs: [a, b, c], value: a * b * c }]
+          ? chain("mult", "multiply", [a, b, c])
           : q === 1
-            ? [{ id: "slots", op: "multiply", competency: PERM, inputs: Array.from({ length: c }, (_, i) => (b === 0 ? a : a - i)), value: fundAns(p) }]
+            ? chain("slots", "multiply", Array.from({ length: c }, (_, i) => (b === 0 ? a : a - i)))
             : q === 2
-              ? [{ id: "via", op: "multiply", competency: PERM, inputs: [a, b], value: a * b }, { id: "either", op: "add", competency: PERM, inputs: [a * b, c], value: a * b + c }]
-              : [{ id: "either", op: "add", competency: PERM, inputs: [a, b, c], value: a + b + c }];
+              ? [...chain("via", "multiply", [a, b]), ...chain("either", "add", [a * b, c])]
+              : chain("either", "add", c === 0 ? [a, b] : [a, b, c]);
       return { steps, answer: fundAns(p) };
     },
     // independent: list every possibility (tuples of choices) and count them
@@ -4147,13 +4160,13 @@ const NEW15: Def[] = [
     },
     variants: ([q, a, b, c]) => [[q, a + 1, b, c], [q, a, b, c + 1]].filter(fundOk),
     stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "")] ?? null)({
         "mult": ["When one choice is made and then another, every first choice can go with every second choice. So the numbers of choices multiply."],
         "slots": ["Fill the places one after another. Each place is a new choice that goes with all the earlier ones, so the counts multiply."],
         "via": ["Going through the middle point means one route for the first part and then one for the second. Every first route can go with every second route, so multiply."],
         "either": ["When the cases cannot happen together, one or the other, the counts are added."],
       }),
-    explain: (s) => (s.id === "mult" || s.id === "slots" || s.id === "via" ? `One choice after another, so multiply: ${s.inputs.join(" × ")} = ${s.value}` : `Separate cases (one or the other), so add: ${s.inputs.join(" + ")} = ${s.value}`),
+    explain: (s) => (s.op === "multiply" ? `One choice after another, so multiply: ${s.inputs.join(" × ")} = ${s.value}` : `Separate cases (one or the other), so add: ${s.inputs.join(" + ")} = ${s.value}`),
     domain: D_FUND,
     keep: fundOk,
     difficulty: ([q]) => (q === 0 || q === 3 ? 1 : q === 1 ? 2 : 3),
