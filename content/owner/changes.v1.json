@@ -24,6 +24,22 @@
   },
   {
    "date": "2026-12-08",
+   "status": "waiting for approval",
+   "title": "Checking a missed carry in a right-triangle question",
+   "what": "When a triangle answer could come from missing a carry, the learner can try a separate addition before recovery chooses a lesson. A correct addition leaves other explanations open.",
+   "links": [
+    {
+     "label": "Try the right-triangle question",
+     "href": "/year/#try-skill=MATH.geometry.pythagoras"
+    },
+    {
+     "label": "Class 10 recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
    "status": "live",
    "commit": "b4063b960cea8e2a7491dd37358a9166453c328a",
    "pr": 488,
@@ -94,7 +110,7 @@
    "commit": "ab71ab1fb49e8a20853e2d975b3e9ea667bd4c7e",
    "pr": 483,
    "title": "A wrong repeated-subtraction answer can be traced to plain subtraction",
-   "what": "In \u201ctake away 4 again and again\u201d questions, each take-away now counts as ordinary subtraction. When a child gets one wrong, recovery can check a small subtraction on its own, teach subtraction if that is the gap, and return to the question, instead of only reteaching division with remainders. In the Class 4 and Class 5 rehearsals, 12 of 16 simulated learners who count back from the starting number itself now recover; before, none of the 16 did. No other rehearsed case changed.",
+   "what": "In “take away 4 again and again” questions, each take-away now counts as ordinary subtraction. When a child gets one wrong, recovery can check a small subtraction on its own, teach subtraction if that is the gap, and return to the question, instead of only reteaching division with remainders. In the Class 4 and Class 5 rehearsals, 12 of 16 simulated learners who count back from the starting number itself now recover; before, none of the 16 did. No other rehearsed case changed.",
    "links": [
     {
      "label": "Try dividing by repeated subtraction",

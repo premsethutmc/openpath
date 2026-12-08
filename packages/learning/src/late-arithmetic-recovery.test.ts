@@ -235,3 +235,57 @@ test("a mixed-sign product in the GCD problem exposes a lost minus before a posi
     ["gen:ajimul:-12,9", true, 0], ["gen:ajimul:8,-12", true, 0],
   ]);
 }, 60_000);
+
+test("a choice carry prediction follows the linked sum and the served option order", () => {
+  const p = problemOf("gen:ahconv:24,0,2,0")!;
+  const options = p.options!;
+  for (const served of [options, [...options].reverse()]) {
+    const yes = "AB"[served.indexOf("Yes, it is right-angled")];
+    const no = "AB"[served.indexOf("No, it is not right-angled")];
+    expect(carryProbe(yes, no, p.steps, available, served)?.key).toBe("MA:add:carry");
+    expect(carryProbe(yes, no, p.steps, () => false, served)).toBeNull();
+    expect(carryProbe(yes, no, p.steps.map(step => ({ ...step, from: undefined })), available, served)).toBeNull();
+    expect(carryProbe(yes, yes, p.steps, available, served)).toBeNull();
+    expect(carryProbe(yes, "C", p.steps, available, served)).toBeNull();
+  }
+});
+
+test("a wrong option unreachable by missing a carry does not nominate addition", () => {
+  // The longest side is longer than the hypotenuse of the original triple.
+  // Losing a carry makes the sum smaller still and cannot imply equality.
+  const p = problemOf("gen:ahconv:24,1,2,0")!;
+  const yes = "AB"[p.options!.indexOf("Yes, it is right-angled")];
+  expect(p.answer).not.toBe(yes);
+  expect(carryProbe(p.answer, yes, p.steps, available, p.options)).toBeNull();
+});
+
+test("the same triangle choice preserves timely recovery for each competing mistake", async () => {
+  const { rehearse, slipById } = await import("./lab/rehearsal");
+  const { scoreRecovery } = await import("../scripts/class10-rehearsal-score");
+  for (const id of ["gen:ahconv:24,0,2,0", "gen:ahconv:22,0,2,0"]) {
+    const original = problemOf(id)!;
+    for (const name of ["dropCarry", "skipTensProduct", "squareBothSidesAddLengths"]) {
+      const slip = slipById(name);
+      const { run } = rehearse(id, slip, 60, { grade: 10 });
+      const rows = run.rows;
+      expect(original.options!["AB".indexOf(rows[0].response!)]).toBe("No, it is not right-angled");
+      const probe = rows.findIndex(row => row.activity === "diagnostic" && row.prompt === "882 + 94 = ?");
+      expect(probe).toBeGreaterThan(0);
+      expect(rows[probe].right).toBe(name !== "dropCarry");
+      const lesson = rows.findIndex(row => row.active === MDAS && row.phase === "chapter");
+      if (name === "dropCarry") {
+        expect(lesson).toBeGreaterThan(probe);
+        const checks = rows.slice(lesson + 1, lesson + 3);
+        expect(checks.map(row => row.prompt)).toEqual(["785 + 26 = ?", "180 + 721 = ?"]);
+        expect(checks.every(row => row.right && !row.hints && !row.solution && row.provenance === "computed")).toBe(true);
+        expect(rows[lesson + 3]).toMatchObject({ qid: id, right: true });
+        const { recovery } = await import("./intervention");
+        const state = run.state();
+        expect(recovery(id, state.records, state.evidence, run.now, run.session).repaired).toBe(MDAS);
+      } else {
+        expect(lesson).toBe(-1);
+      }
+      expect(scoreRecovery(rows, id, slip).passed).toBe(true);
+    }
+  }
+}, 120_000);

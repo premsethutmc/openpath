@@ -136,6 +136,8 @@ export interface Step {
   /** Predicted final response if this signed operation lost its minus. Used only to
    * nominate an independent diagnostic, never to mark the step or assign a lesson. */
   ifSignLost?: string;
+  /** Served option texts for the two outcomes of this final equality comparison. */
+  equalityOptions?: { equal: string; unequal: string };
   id: string;
   /** What the step does (multiply, simplify, factorise, differentiate, substitute, convert, count, measure …). */
   op: string;
