@@ -35,7 +35,8 @@ function learner(gap: string[], never: string[] = []): Answerer {
   const sl = structuredLearner(DEPS, gap);
   return (q, c) => {
     if (never.includes(question(q).competency)) return "-1";
-    const r = sl(q, c);
+    // a skill whose teaching never takes is not known after its lesson, so nothing resting on it comes out either
+    const r = sl(q, { ...c, taughtSkills: c.taughtSkills.filter((t) => !never.includes(t)) });
     return r === question(q).answer ? r : misconception(q, new Set(["no-regroup"])) ?? r;
   };
 }
