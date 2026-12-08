@@ -501,8 +501,8 @@ test("a sum or a difference that regroups inside other working carries the regro
   found("gen:acmissing:0,19,9", "dropBorrow", 5, "number.subtraction-regroup");
   assert.deepEqual(labels("gen:abmiss:75,2,0,3"), ["rule:algebra.number-patterns", "fill:number.addition-regroup"]);
   found("gen:abmiss:75,2,0,3", "dropCarry", 4, "number.addition-regroup");
-  // labels only: the four sides of a 12 by 8 rectangle; y = 5x + 7 at x = 9
-  assert.deepEqual(labels("gen:aeperar:1,8,12,1"), ["perimeter1:number.addition", "perimeter2:number.addition", "perimeter:number.multi-digit-add-subtract"]);
+  // labels only: y = 5x + 7 at x = 9. (The perimeter sums keep plain addition: naming the last sum multi-digit addition
+  // lost the counting-on recovery of the 12 by 8 rectangle, checked above.)
   assert.deepEqual(labels("gen:linev:5,7,9").slice(1), ["y:number.addition-regroup"]);
 });
 

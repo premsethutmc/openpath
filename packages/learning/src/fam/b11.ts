@@ -2748,7 +2748,7 @@ export const B11: Def[] = [
       const w: Record<string, string[]> = { "plan": ["Fixing one place and arranging the rest counts each order exactly once; n things can be arranged in n! ways."], "ways#": ["Each choice for one place goes with every choice for the next, so the numbers of choices are multiplied."], "count": ["Each choice for one place goes with every choice for the next, so the numbers of choices are multiplied."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "plan" ? `${s.inputs[0]}` : `${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "plan" ? `${s.inputs[0]}` : `Multiply the numbers of ways: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`),
     domain: [[0, 4], [3, 6], [0, 19]],
     keep: ([t, n, s]) => n >= (t >= 3 ? 4 : 3) && n <= (t >= 3 ? 6 : 5) && !arrDup([t, n, s]),
     difficulty: ([t, n]) => (t === 0 && n <= 4 ? 1 : t <= 2 ? 2 : 3),

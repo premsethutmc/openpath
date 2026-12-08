@@ -8,7 +8,7 @@ import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { numericValue } from "../answer-types";
 import { stepModel, type Operand, type StepModel } from "../step-model";
-import { plainStepSkill, wholeStepSkill, workedStepSkill } from "../step-check";
+import { plainStepSkill, workedStepSkill } from "../step-check";
 const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
 const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
   if(!rs.length)return 0;
@@ -931,7 +931,7 @@ export const B05: Def[] = [
       return `A rectangular ${thing} is ${b} ${unit} long and ${a} ${unit} wide. ${need ? round : cover}?`;
     },
     // step-skill@1: adding the four sides is plain addition, so recovery can check addition on its own
-    solve: ([need, a, b]) => (need ? { steps: runningSteps("perimeter", "add", "MATH.number.addition", [a, b, a, b]).map((x) => ({ ...x, competency: wholeStepSkill("add", "MATH.number.addition", x.inputs[0] as number, x.inputs[1] as number) })), answer: 2 * (a + b) } : { steps: [{ id: "area", op: "multiply", competency: AREA, inputs: [a, b], value: a * b }], answer: a * b }),
+    solve: ([need, a, b]) => (need ? { steps: runningSteps("perimeter", "add", "MATH.number.addition", [a, b, a, b]), answer: 2 * (a + b) } : { steps: [{ id: "area", op: "multiply", competency: AREA, inputs: [a, b], value: a * b }], answer: a * b }),
     // independent: for covering, lay the unit squares row by row; for going round, walk the edge one unit at a time
     validate: ([need, a, b], v) => {
       let n = 0;
