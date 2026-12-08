@@ -3376,14 +3376,14 @@
   "problemsWorkerDisagrees": 0,
   "problemsNoSlipChanges": 49,
   "pairs": 1049,
-  "foundAndFixed": 541,
-  "rate": 51.6,
-  "gapFound": 763,
-  "rightTeaching": 735,
-  "checked": 690,
-  "returned": 710,
-  "solvedAfterHelp": 717,
-  "escalated": 332,
+  "foundAndFixed": 551,
+  "rate": 52.5,
+  "gapFound": 775,
+  "rightTeaching": 747,
+  "checked": 702,
+  "returned": 722,
+  "solvedAfterHelp": 719,
+  "escalated": 330,
   "otherEnd": 0,
   "medianQuestions": 9,
   "medianQuestionsToRecovery": 5,
@@ -3556,6 +3556,17 @@
    "foundAndFixed": 541,
    "rate": 51.6,
    "seconds": 2587
+  },
+  {
+   "at": "2026-12-08",
+   "perSkill": 14,
+   "seed": 2026,
+   "scoring": "recovery-outcome@2",
+   "cohort": "independent-workers@2",
+   "pairs": 1049,
+   "foundAndFixed": 551,
+   "rate": 52.5,
+   "seconds": 1376
   }
  ],
  "byChapter": [
@@ -3620,12 +3631,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 10,
    "pairs": 111,
-   "foundAndFixed": 47,
-   "rate": 42.3,
-   "gapFound": 66,
-   "rightTeaching": 66,
-   "checked": 51,
-   "returned": 57
+   "foundAndFixed": 56,
+   "rate": 50.5,
+   "gapFound": 76,
+   "rightTeaching": 76,
+   "checked": 61,
+   "returned": 67
   },
   {
    "chapter": 5,
@@ -3688,12 +3699,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 4,
    "pairs": 108,
-   "foundAndFixed": 68,
-   "rate": 63,
-   "gapFound": 85,
-   "rightTeaching": 84,
-   "checked": 79,
-   "returned": 81
+   "foundAndFixed": 69,
+   "rate": 63.9,
+   "gapFound": 87,
+   "rightTeaching": 86,
+   "checked": 81,
+   "returned": 83
   }
  ],
  "bySlip": [
@@ -3744,10 +3755,10 @@
    "pairs": 71,
    "foundAndFixed": 39,
    "rate": 54.9,
-   "gapFound": 42,
-   "rightTeaching": 41,
-   "checked": 41,
-   "returned": 39
+   "gapFound": 43,
+   "rightTeaching": 42,
+   "checked": 42,
+   "returned": 40
   },
   {
    "slip": "dropBorrow",
@@ -3768,12 +3779,12 @@
    "example": "7 ÷ 2 = 3",
    "skill": "MATH.number.decimal-product",
    "pairs": 109,
-   "foundAndFixed": 60,
-   "rate": 55,
-   "gapFound": 76,
-   "rightTeaching": 62,
-   "checked": 60,
-   "returned": 62
+   "foundAndFixed": 65,
+   "rate": 59.6,
+   "gapFound": 81,
+   "rightTeaching": 67,
+   "checked": 65,
+   "returned": 67
   },
   {
    "slip": "pointDropped",
@@ -3807,12 +3818,12 @@
    "example": "7 × 8 = 63 (the nine-times entry)",
    "skill": "MATH.number.multiplication-tables",
    "pairs": 135,
-   "foundAndFixed": 60,
-   "rate": 44.4,
-   "gapFound": 92,
-   "rightTeaching": 92,
-   "checked": 87,
-   "returned": 90
+   "foundAndFixed": 63,
+   "rate": 46.7,
+   "gapFound": 96,
+   "rightTeaching": 96,
+   "checked": 91,
+   "returned": 94
   },
   {
    "slip": "skipTensProduct",
@@ -3820,12 +3831,12 @@
    "example": "24 × 3 = 12 (only 4 × 3)",
    "skill": "MATH.number.multi-multiplication",
    "pairs": 118,
-   "foundAndFixed": 67,
-   "rate": 56.8,
-   "gapFound": 82,
-   "rightTeaching": 82,
-   "checked": 80,
-   "returned": 80
+   "foundAndFixed": 69,
+   "rate": 58.5,
+   "gapFound": 84,
+   "rightTeaching": 84,
+   "checked": 82,
+   "returned": 82
   },
   {
    "slip": "pairSum",
@@ -4872,12 +4883,12 @@
   "slip": "halfOdd",
   "label": "Dropping the half: division that doesn't come out whole",
   "pairs": 109,
-  "foundAndFixed": 60,
-  "rate": 55,
-  "gapFound": 76,
-  "rightTeaching": 62,
-  "checked": 60,
-  "returned": 62,
+  "foundAndFixed": 65,
+  "rate": 59.6,
+  "gapFound": 81,
+  "rightTeaching": 67,
+  "checked": 65,
+  "returned": 67,
   "learners": [
    {
     "qid": "gen:apcarteq:2,-4,4,0",
@@ -4923,7 +4934,7 @@
     "lessons": [],
     "exactAnswer": "(1, 6)",
     "slippedAnswer": "(4, 7)",
-    "s": 1.1
+    "s": 1.3
    },
    {
     "qid": "gen:aodom:0,6,-3",
@@ -4969,7 +4980,7 @@
     "lessons": [],
     "exactAnswer": "[5/2, ∞)",
     "slippedAnswer": "[2, ∞)",
-    "s": 0.8
+    "s": 0.9
    },
    {
     "qid": "gen:apinvv:2,5,3,-5,5",
@@ -4994,7 +5005,7 @@
     ],
     "exactAnswer": "30/13",
     "slippedAnswer": "2",
-    "s": 0.8
+    "s": 0.5
    },
    {
     "qid": "gen:alfop:3,4,1,1,3,3",
@@ -5019,7 +5030,7 @@
     ],
     "exactAnswer": "13/6",
     "slippedAnswer": "2",
-    "s": 1.4
+    "s": 1.3
    },
    {
     "qid": "gen:alfop:3,2,0,3,2,1",
@@ -5044,7 +5055,7 @@
     ],
     "exactAnswer": "2/5",
     "slippedAnswer": "0",
-    "s": 1.9
+    "s": 2
    },
    {
     "qid": "gen:aogpuse:0,2,26,1",
@@ -5069,7 +5080,7 @@
     ],
     "exactAnswer": "125/99",
     "slippedAnswer": "1",
-    "s": 1.1
+    "s": 1.2
    },
    {
     "qid": "gen:aogpinf:13,1,3",
@@ -5092,7 +5103,7 @@
     "lessons": [],
     "exactAnswer": "39/2",
     "slippedAnswer": "13",
-    "s": 1
+    "s": 1.1
    },
    {
     "qid": "gen:aogpuse:0,2,27,3",
@@ -5142,7 +5153,7 @@
     ],
     "exactAnswer": "41/11",
     "slippedAnswer": "3",
-    "s": 0.7
+    "s": 0.6
    },
    {
     "qid": "gen:aogpuse:0,2,94,3",
@@ -5192,7 +5203,7 @@
     ],
     "exactAnswer": "-4, 8/3",
     "slippedAnswer": "-4, 2",
-    "s": 17.5
+    "s": 8.5
    },
    {
     "qid": "gen:auqsplit:5,-2,6,1",
@@ -5217,7 +5228,7 @@
     ],
     "exactAnswer": "-1/6, 2/5",
     "slippedAnswer": "-1/6, 0",
-    "s": 12.9
+    "s": 5.6
    },
    {
     "qid": "gen:auqcs:1,10",
@@ -5242,7 +5253,7 @@
     ],
     "exactAnswer": "(1/2, 39/4)",
     "slippedAnswer": "(0, 10)",
-    "s": 5.3
+    "s": 2.2
    },
    {
     "qid": "gen:auqsplit:4,-5,4,3",
@@ -5267,7 +5278,7 @@
     ],
     "exactAnswer": "-3/4, 5/4",
     "slippedAnswer": "-3/4, 1",
-    "s": 11.5
+    "s": 4.9
    },
    {
     "qid": "gen:ajzero:3,-5,5,-9",
@@ -5292,7 +5303,7 @@
     ],
     "exactAnswer": "5/3, 9/5",
     "slippedAnswer": "1, 1",
-    "s": 6.4
+    "s": 2.2
    },
    {
     "qid": "gen:aldisk:2,3,-5",
@@ -5317,7 +5328,7 @@
     ],
     "exactAnswer": "25/12",
     "slippedAnswer": "2",
-    "s": 5.9
+    "s": 3.1
    },
    {
     "qid": "gen:aodk:2,8,1",
@@ -5342,7 +5353,7 @@
     ],
     "exactAnswer": "1/32",
     "slippedAnswer": "0",
-    "s": 4.4
+    "s": 2
    },
    {
     "qid": "gen:aodkr:0,4,-6",
@@ -5367,7 +5378,7 @@
     ],
     "exactAnswer": "k ≤ 9/4",
     "slippedAnswer": "k ≤ 2",
-    "s": 12.3
+    "s": 5.1
    },
    {
     "qid": "gen:aodkr:2,2,5",
@@ -5392,7 +5403,7 @@
     ],
     "exactAnswer": "k > 25/8",
     "slippedAnswer": "k > 3",
-    "s": 4.5
+    "s": 2.3
    },
    {
     "qid": "gen:aodk:1,6,4",
@@ -5417,7 +5428,7 @@
     ],
     "exactAnswer": "2/3",
     "slippedAnswer": "0",
-    "s": 3.7
+    "s": 1.9
    },
    {
     "qid": "gen:aodk:2,9,15",
@@ -5442,7 +5453,7 @@
     ],
     "exactAnswer": "25/4",
     "slippedAnswer": "6",
-    "s": 5.1
+    "s": 2.4
    },
    {
     "qid": "gen:avdirv:2,3,7,2",
@@ -5468,7 +5479,7 @@
     ],
     "exactAnswer": "No, x and y do not vary directly",
     "slippedAnswer": "Yes, x and y vary directly",
-    "s": 11.3
+    "s": 4.4
    },
    {
     "qid": "gen:amsarea:1,8,9,7",
@@ -5491,7 +5502,7 @@
     "lessons": [],
     "exactAnswer": "36",
     "slippedAnswer": "32",
-    "s": 2.9
+    "s": 2.1
    },
    {
     "qid": "gen:amalt:2,8,3,28",
@@ -5516,7 +5527,7 @@
     ],
     "exactAnswer": "21/2",
     "slippedAnswer": "10",
-    "s": 2.6
+    "s": 1.2
    },
    {
     "qid": "gen:amsarea:1,3,8,2",
@@ -5539,7 +5550,7 @@
     "lessons": [],
     "exactAnswer": "24",
     "slippedAnswer": "23.8117617996",
-    "s": 3.8
+    "s": 1.7
    },
    {
     "qid": "gen:amalt:0,7,6,20",
@@ -5564,124 +5575,132 @@
     ],
     "exactAnswer": "120/7",
     "slippedAnswer": "17",
-    "s": 2.1
+    "s": 0.9
    },
    {
     "qid": "gen:amabis:0,9,13,11",
     "slip": "halfOdd",
     "skill": "MATH.geometry.triangle-proof",
-    "gap": false,
-    "teach": false,
-    "checked": false,
-    "back": false,
-    "passed": false,
-    "end": "escalate",
-    "questions": 17,
-    "questionsToReturn": 7,
-    "questionsToRecovery": null,
+    "gap": true,
+    "teach": true,
+    "checked": true,
+    "back": true,
+    "passed": true,
+    "end": "solved_after_help",
+    "questions": 7,
+    "questionsToReturn": 4,
+    "questionsToRecovery": 4,
     "stuck": 0,
-    "failure": "did not find the gap: division that doesn't come out whole",
-    "gapQuestion": null,
-    "fittingLesson": null,
-    "checkQuestion": null,
-    "lessons": [],
+    "failure": null,
+    "gapQuestion": "gen:aiddiv:48,1,25,0",
+    "fittingLesson": "MATH.number.fraction-multiply",
+    "checkQuestion": "gen:aiddiv:74,1,10,0",
+    "lessons": [
+     "MATH.number.fraction-multiply"
+    ],
     "exactAnswer": "9/2",
     "slippedAnswer": "4",
-    "s": 1.2
+    "s": 0.6
    },
    {
     "qid": "gen:amabis:0,7,3,5",
     "slip": "halfOdd",
     "skill": "MATH.geometry.triangle-proof",
-    "gap": false,
-    "teach": false,
-    "checked": false,
-    "back": false,
-    "passed": false,
-    "end": "escalate",
-    "questions": 17,
-    "questionsToReturn": 7,
-    "questionsToRecovery": null,
+    "gap": true,
+    "teach": true,
+    "checked": true,
+    "back": true,
+    "passed": true,
+    "end": "solved_after_help",
+    "questions": 7,
+    "questionsToReturn": 4,
+    "questionsToRecovery": 4,
     "stuck": 0,
-    "failure": "did not find the gap: division that doesn't come out whole",
-    "gapQuestion": null,
-    "fittingLesson": null,
-    "checkQuestion": null,
-    "lessons": [],
+    "failure": null,
+    "gapQuestion": "gen:aiddiv:9,1,30,0",
+    "fittingLesson": "MATH.number.fraction-multiply",
+    "checkQuestion": "gen:aiddiv:68,1,10,0",
+    "lessons": [
+     "MATH.number.fraction-multiply"
+    ],
     "exactAnswer": "7/2",
     "slippedAnswer": "3",
-    "s": 1
+    "s": 0.6
    },
    {
     "qid": "gen:amabis:1,8,2,10",
     "slip": "halfOdd",
     "skill": "MATH.geometry.triangle-proof",
-    "gap": false,
-    "teach": false,
-    "checked": false,
-    "back": false,
-    "passed": false,
-    "end": "escalate",
-    "questions": 17,
-    "questionsToReturn": 7,
-    "questionsToRecovery": null,
+    "gap": true,
+    "teach": true,
+    "checked": true,
+    "back": true,
+    "passed": true,
+    "end": "solved_after_help",
+    "questions": 7,
+    "questionsToReturn": 4,
+    "questionsToRecovery": 4,
     "stuck": 0,
-    "failure": "did not find the gap: division that doesn't come out whole",
-    "gapQuestion": null,
-    "fittingLesson": null,
-    "checkQuestion": null,
-    "lessons": [],
+    "failure": null,
+    "gapQuestion": "gen:aiddiv:9,1,30,0",
+    "fittingLesson": "MATH.number.fraction-multiply",
+    "checkQuestion": "gen:aiddiv:68,1,10,0",
+    "lessons": [
+     "MATH.number.fraction-multiply"
+    ],
     "exactAnswer": "5/2",
     "slippedAnswer": "2",
-    "s": 1.6
+    "s": 0.5
    },
    {
     "qid": "gen:amabis:0,13,12,8",
     "slip": "halfOdd",
     "skill": "MATH.geometry.triangle-proof",
-    "gap": false,
-    "teach": false,
-    "checked": false,
-    "back": false,
-    "passed": false,
-    "end": "escalate",
-    "questions": 16,
-    "questionsToReturn": 10,
-    "questionsToRecovery": null,
+    "gap": true,
+    "teach": true,
+    "checked": true,
+    "back": true,
+    "passed": true,
+    "end": "solved_after_help",
+    "questions": 10,
+    "questionsToReturn": 7,
+    "questionsToRecovery": 7,
     "stuck": 0,
-    "failure": "did not find the gap: division that doesn't come out whole",
-    "gapQuestion": null,
-    "fittingLesson": null,
-    "checkQuestion": null,
+    "failure": null,
+    "gapQuestion": "gen:aiddiv:48,1,25,0",
+    "fittingLesson": "MATH.number.fraction-multiply",
+    "checkQuestion": "gen:aiddiv:74,1,10,0",
     "lessons": [
-     "MATH.geometry.triangle-proof"
+     "MATH.number.fraction-multiply"
     ],
     "exactAnswer": "104/25",
     "slippedAnswer": "4",
-    "s": 3.4
+    "s": 1.8
    },
    {
     "qid": "gen:amabis:1,10,6,12",
     "slip": "halfOdd",
     "skill": "MATH.geometry.triangle-proof",
-    "gap": false,
-    "teach": false,
-    "checked": false,
-    "back": false,
-    "passed": false,
-    "end": "escalate",
-    "questions": 17,
-    "questionsToReturn": 7,
-    "questionsToRecovery": null,
+    "gap": true,
+    "teach": true,
+    "checked": true,
+    "back": true,
+    "passed": true,
+    "end": "solved_after_help",
+    "questions": 7,
+    "questionsToReturn": 4,
+    "questionsToRecovery": 4,
     "stuck": 0,
-    "failure": "did not find the gap: division that doesn't come out whole",
-    "gapQuestion": null,
-    "fittingLesson": null,
-    "checkQuestion": null,
-    "lessons": [],
+    "failure": null,
+    "gapQuestion": "gen:aiddiv:74,1,10,0",
+    "fittingLesson": "MATH.number.fraction-multiply",
+    "checkQuestion": "gen:aiddiv:68,1,10,0",
+    "lessons": [
+     "MATH.number.fraction-multiply"
+    ],
     "exactAnswer": "36/5",
     "slippedAnswer": "7",
-    "s": 1.3
+    "s": 0.5
    },
    {
     "qid": "gen:amshell:5,4,0",
@@ -5706,7 +5725,7 @@
     ],
     "exactAnswer": "2416/3",
     "slippedAnswer": "805",
-    "s": 2.6
+    "s": 1.1
    },
    {
     "qid": "gen:amshell:5,2,0",
@@ -5731,7 +5750,7 @@
     ],
     "exactAnswer": "872/3",
     "slippedAnswer": "290",
-    "s": 1.7
+    "s": 0.7
    },
    {
     "qid": "gen:amshell:6,2,0",
@@ -5756,7 +5775,7 @@
     ],
     "exactAnswer": "1184/3",
     "slippedAnswer": "394",
-    "s": 2.1
+    "s": 0.7
    },
    {
     "qid": "gen:amshell:4,4,1",
@@ -5781,7 +5800,7 @@
     ],
     "exactAnswer": "896/3",
     "slippedAnswer": "298",
-    "s": 1.9
+    "s": 0.8
    },
    {
     "qid": "gen:amshell:6,4,0",
@@ -5806,7 +5825,7 @@
     ],
     "exactAnswer": "3136/3",
     "slippedAnswer": "1045",
-    "s": 2.3
+    "s": 0.8
    },
    {
     "qid": "gen:amsph:11,0,0,1",
@@ -5831,7 +5850,7 @@
     ],
     "exactAnswer": "18634",
     "slippedAnswer": "18153",
-    "s": 3.1
+    "s": 1.3
    },
    {
     "qid": "gen:amshell:4,1,1",
@@ -5856,7 +5875,7 @@
     ],
     "exactAnswer": "122/3",
     "slippedAnswer": "40",
-    "s": 1.6
+    "s": 0.6
    },
    {
     "qid": "gen:amconev:0,1,0,1",
@@ -5881,7 +5900,7 @@
     ],
     "exactAnswer": "942/25",
     "slippedAnswer": "37",
-    "s": 6.3
+    "s": 3.2
    },
    {
     "qid": "gen:aihollow:2,3,2,95",
@@ -5906,7 +5925,7 @@
     ],
     "exactAnswer": "36575/2",
     "slippedAnswer": "18287",
-    "s": 2.5
+    "s": 1.2
    },
    {
     "qid": "gen:aicylv:1,18,1",
@@ -5931,7 +5950,7 @@
     ],
     "exactAnswer": "693",
     "slippedAnswer": "509",
-    "s": 3.4
+    "s": 1.5
    },
    {
     "qid": "gen:amfrust:2,4,1,1,6",
@@ -5954,7 +5973,7 @@
     "lessons": [],
     "exactAnswer": "5412",
     "slippedAnswer": "5411",
-    "s": 20.9
+    "s": 9.4
    },
    {
     "qid": "gen:amfrust:2,5,1,0,7",
@@ -5977,7 +5996,7 @@
     "lessons": [],
     "exactAnswer": "4312",
     "slippedAnswer": "4311",
-    "s": 19.2
+    "s": 8.9
    },
    {
     "qid": "gen:amfrust:2,0,2,0,9",
@@ -6000,7 +6019,7 @@
     "lessons": [],
     "exactAnswer": "1716",
     "slippedAnswer": "1715",
-    "s": 19
+    "s": 8.4
    },
    {
     "qid": "gen:amfrust:2,2,2,0,16",
@@ -6023,7 +6042,7 @@
     "lessons": [],
     "exactAnswer": "9152",
     "slippedAnswer": "9151",
-    "s": 20.4
+    "s": 8.6
    },
    {
     "qid": "gen:amfrust:2,1,3,0,19",
@@ -6046,7 +6065,7 @@
     "lessons": [],
     "exactAnswer": "11264",
     "slippedAnswer": "11263",
-    "s": 20.5
+    "s": 9
    },
    {
     "qid": "gen:ammodel:0,1,8,24",
@@ -6071,7 +6090,7 @@
     ],
     "exactAnswer": "440",
     "slippedAnswer": "376",
-    "s": 15.5
+    "s": 6.8
    },
    {
     "qid": "gen:amcube:1,1,25,1,13",
@@ -6096,7 +6115,7 @@
     ],
     "exactAnswer": "32251/2",
     "slippedAnswer": "16125",
-    "s": 3.5
+    "s": 1.8
    },
    {
     "qid": "gen:amcube:2,1,26,1,0",
@@ -6121,7 +6140,7 @@
     ],
     "exactAnswer": "104917/6",
     "slippedAnswer": "17488",
-    "s": 16.2
+    "s": 5.9
    },
    {
     "qid": "gen:amcube:0,1,24,1,0",
@@ -6146,7 +6165,7 @@
     ],
     "exactAnswer": "83483/6",
     "slippedAnswer": "13912",
-    "s": 14
+    "s": 6.2
    },
    {
     "qid": "gen:ammodel:3,4,0,19",
@@ -6171,7 +6190,7 @@
     ],
     "exactAnswer": "28952/3",
     "slippedAnswer": "9650",
-    "s": 13.9
+    "s": 6.1
    },
    {
     "qid": "gen:ammodel:3,3,0,5",
@@ -6196,7 +6215,7 @@
     ],
     "exactAnswer": "3003",
     "slippedAnswer": "3002",
-    "s": 3
+    "s": 1.5
    },
    {
     "qid": "gen:atvar:20,3,1,4,2,3,4",
@@ -6221,7 +6240,7 @@
     ],
     "exactAnswer": "3177/196",
     "slippedAnswer": "20",
-    "s": 3.8
+    "s": 2
    },
    {
     "qid": "gen:atsd:29,18,6,29,29,16",
@@ -6246,7 +6265,7 @@
     ],
     "exactAnswer": "1√2705/6",
     "slippedAnswer": "8",
-    "s": 1.8
+    "s": 0.8
    },
    {
     "qid": "gen:atvar:1,5,6,3,6,1,6",
@@ -6271,7 +6290,7 @@
     ],
     "exactAnswer": "7125/121",
     "slippedAnswer": "70",
-    "s": 2
+    "s": 1.1
    },
    {
     "qid": "gen:atcv:31,6,30,12",
@@ -6296,7 +6315,7 @@
     ],
     "exactAnswer": "Ravi is more consistent",
     "slippedAnswer": "Both are equally consistent",
-    "s": 1.3
+    "s": 0.8
    },
    {
     "qid": "gen:atsd:8,10,14,28,7,28",
@@ -6321,7 +6340,7 @@
     ],
     "exactAnswer": "1√2837/6",
     "slippedAnswer": "8",
-    "s": 1.6
+    "s": 0.7
    },
    {
     "qid": "gen:atvar:20,1,3,5,4,2,2",
@@ -6346,7 +6365,7 @@
     ],
     "exactAnswer": "407/256",
     "slippedAnswer": "30",
-    "s": 2.7
+    "s": 1
    },
    {
     "qid": "gen:atvar:13,4,1,5,5,4,2",
@@ -6371,7 +6390,7 @@
     ],
     "exactAnswer": "5696/289",
     "slippedAnswer": "29",
-    "s": 1.6
+    "s": 0.9
    },
    {
     "qid": "gen:anbag:5,9,3,2",
@@ -6396,7 +6415,7 @@
     ],
     "exactAnswer": "3/17",
     "slippedAnswer": "0",
-    "s": 1.8
+    "s": 0.7
    },
    {
     "qid": "gen:ancardn:20,3,2",
@@ -6421,7 +6440,7 @@
     ],
     "exactAnswer": "1/2",
     "slippedAnswer": "0",
-    "s": 2.1
+    "s": 0.8
    },
    {
     "qid": "gen:andice:1,2",
@@ -6446,7 +6465,7 @@
     ],
     "exactAnswer": "35/36",
     "slippedAnswer": "0",
-    "s": 1.6
+    "s": 0.8
    },
    {
     "qid": "gen:andice:8,16",
@@ -6471,7 +6490,7 @@
     ],
     "exactAnswer": "5/18",
     "slippedAnswer": "0",
-    "s": 1.8
+    "s": 0.6
    },
    {
     "qid": "gen:andice:8,24",
@@ -6496,7 +6515,7 @@
     ],
     "exactAnswer": "1/9",
     "slippedAnswer": "0",
-    "s": 1.2
+    "s": 0.5
    },
    {
     "qid": "gen:ancardn:48,0,4",
@@ -6521,7 +6540,7 @@
     ],
     "exactAnswer": "1/4",
     "slippedAnswer": "0",
-    "s": 1.5
+    "s": 0.9
    },
    {
     "qid": "gen:andice:4,3",
@@ -6546,7 +6565,7 @@
     ],
     "exactAnswer": "1/6",
     "slippedAnswer": "0",
-    "s": 1.1
+    "s": 0.7
    },
    {
     "qid": "gen:anbag:6,7,6,2",
@@ -6571,7 +6590,7 @@
     ],
     "exactAnswer": "6/19",
     "slippedAnswer": "0",
-    "s": 1.1
+    "s": 0.5
    },
    {
     "qid": "gen:ancardn:38,3,9",
@@ -6596,7 +6615,7 @@
     ],
     "exactAnswer": "17/19",
     "slippedAnswer": "0",
-    "s": 1.5
+    "s": 0.5
    },
    {
     "qid": "gen:anbag:1,1,9,0",
@@ -6621,7 +6640,7 @@
     ],
     "exactAnswer": "1/11",
     "slippedAnswer": "0",
-    "s": 1.5
+    "s": 0.5
    },
    {
     "qid": "gen:anbag:1,9,2,0",
@@ -6646,7 +6665,7 @@
     ],
     "exactAnswer": "1/12",
     "slippedAnswer": "0",
-    "s": 1.1
+    "s": 0.5
    },
    {
     "qid": "gen:anbag:7,1,7,2",
@@ -6671,7 +6690,7 @@
     ],
     "exactAnswer": "7/15",
     "slippedAnswer": "0",
-    "s": 1
+    "s": 0.5
    },
    {
     "qid": "gen:ancardn:49,3,4",
@@ -6696,7 +6715,7 @@
     ],
     "exactAnswer": "37/49",
     "slippedAnswer": "0",
-    "s": 1.3
+    "s": 0.5
    },
    {
     "qid": "gen:anbag:4,9,2,1",
@@ -6721,7 +6740,7 @@
     ],
     "exactAnswer": "3/5",
     "slippedAnswer": "0",
-    "s": 1.5
+    "s": 0.7
    },
    {
     "qid": "gen:akdice:4,4,1,6",
@@ -6746,7 +6765,7 @@
     ],
     "exactAnswer": "3/8",
     "slippedAnswer": "0",
-    "s": 1.3
+    "s": 0.6
    },
    {
     "qid": "gen:akdice:5,6,1,7",
@@ -6771,7 +6790,7 @@
     ],
     "exactAnswer": "1/2",
     "slippedAnswer": "0",
-    "s": 1.1
+    "s": 0.5
    },
    {
     "qid": "gen:akdice:5,6,1,10",
@@ -6796,7 +6815,7 @@
     ],
     "exactAnswer": "1/10",
     "slippedAnswer": "0",
-    "s": 1
+    "s": 0.4
    },
    {
     "qid": "gen:akdice:5,6,0,11",
@@ -6821,7 +6840,7 @@
     ],
     "exactAnswer": "1/30",
     "slippedAnswer": "0",
-    "s": 0.7
+    "s": 0.3
    },
    {
     "qid": "gen:altria:-4,-4,1,0,4,3",
@@ -6846,7 +6865,7 @@
     ],
     "exactAnswer": "3/2",
     "slippedAnswer": "1",
-    "s": 2.1
+    "s": 1.5
    },
    {
     "qid": "gen:altria:-1,-3,2,1,4,4",
@@ -6871,7 +6890,7 @@
     ],
     "exactAnswer": "1/2",
     "slippedAnswer": "0",
-    "s": 2.3
+    "s": 0.8
    },
    {
     "qid": "gen:alquad:3,2,3,1,3,3,4,1",
@@ -6896,7 +6915,7 @@
     ],
     "exactAnswer": "47/2",
     "slippedAnswer": "23",
-    "s": 2
+    "s": 0.7
    },
    {
     "qid": "gen:altria:-2,-3,1,-2,3,5",
@@ -6921,7 +6940,7 @@
     ],
     "exactAnswer": "19/2",
     "slippedAnswer": "9",
-    "s": 3.2
+    "s": 0.8
    },
    {
     "qid": "gen:altria:-2,0,5,0,-3,5",
@@ -6946,7 +6965,7 @@
     ],
     "exactAnswer": "35/2",
     "slippedAnswer": "17",
-    "s": 2.4
+    "s": 0.8
    },
    {
     "qid": "gen:asfam:1,-3,2,7,2,4",
@@ -6969,7 +6988,7 @@
     "lessons": [],
     "exactAnswer": "−(1/2)x − 5/2",
     "slippedAnswer": "−(1/2)x − 11/4",
-    "s": 16
+    "s": 5.4
    },
    {
     "qid": "gen:asline:-6,-5,-2,6",
@@ -6992,7 +7011,7 @@
     "lessons": [],
     "exactAnswer": "(11/4)x + 23/2",
     "slippedAnswer": "2x + 7",
-    "s": 15.1
+    "s": 6
    },
    {
     "qid": "gen:aslang:-3,4,-4,1",
@@ -7017,7 +7036,7 @@
     ],
     "exactAnswer": "13/16",
     "slippedAnswer": "0",
-    "s": 19.5
+    "s": 5.4
    },
    {
     "qid": "gen:anratio:2,6,7,0",
@@ -7040,7 +7059,7 @@
     "lessons": [],
     "exactAnswer": "6√85/85",
     "slippedAnswer": "0",
-    "s": 6.9
+    "s": 2.9
    },
    {
     "qid": "gen:anratio:2,3,1,4",
@@ -7063,7 +7082,7 @@
     "lessons": [],
     "exactAnswer": "1√10",
     "slippedAnswer": "3",
-    "s": 5
+    "s": 2.4
    },
    {
     "qid": "gen:anratio:0,3,4,5",
@@ -7086,7 +7105,7 @@
     "lessons": [],
     "exactAnswer": "1√7/3",
     "slippedAnswer": "0",
-    "s": 5.7
+    "s": 2.1
    },
    {
     "qid": "gen:antable:1,68,8,5",
@@ -7112,7 +7131,7 @@
     ],
     "exactAnswer": "0.3602",
     "slippedAnswer": "0.3616",
-    "s": 16.7
+    "s": 7.6
    },
    {
     "qid": "gen:anratio:2,6,1,4",
@@ -7135,7 +7154,7 @@
     "lessons": [],
     "exactAnswer": "1√37",
     "slippedAnswer": "6",
-    "s": 5.2
+    "s": 2
    },
    {
     "qid": "gen:anratio:1,7,9,2",
@@ -7158,7 +7177,7 @@
     "lessons": [],
     "exactAnswer": "1√32/7",
     "slippedAnswer": "0",
-    "s": 2.6
+    "s": 2.4
    },
    {
     "qid": "gen:ansecpt:4,1,0,0",
@@ -7206,7 +7225,7 @@
     ],
     "exactAnswer": "85/36",
     "slippedAnswer": "2",
-    "s": 0.8
+    "s": 0.9
    },
    {
     "qid": "gen:ansecpt:9,8,1,2",
@@ -7231,7 +7250,7 @@
     ],
     "exactAnswer": "17/144",
     "slippedAnswer": "0",
-    "s": 0.8
+    "s": 0.7
    },
    {
     "qid": "gen:ansecpt:5,4,1,1",
@@ -7256,7 +7275,7 @@
     ],
     "exactAnswer": "41/40",
     "slippedAnswer": "0",
-    "s": 0.8
+    "s": 0.7
    },
    {
     "qid": "gen:ansecpt:7,2,1,3",
@@ -7327,7 +7346,7 @@
     ],
     "exactAnswer": "(29+29√3)/1",
     "slippedAnswer": "79",
-    "s": 5
+    "s": 4.9
    },
    {
     "qid": "gen:antwo:2,56,0",
@@ -7352,7 +7371,7 @@
     ],
     "exactAnswer": "(84+28√3)/1",
     "slippedAnswer": "76√3",
-    "s": 5.1
+    "s": 4.5
    },
    {
     "qid": "gen:antwo:1,72,1",
@@ -7377,7 +7396,7 @@
     ],
     "exactAnswer": "(36+36√3)/1",
     "slippedAnswer": "98",
-    "s": 4.8
+    "s": 3.8
    },
    {
     "qid": "gen:antwo:1,62,0",
@@ -7427,7 +7446,7 @@
     ],
     "exactAnswer": "30√3",
     "slippedAnswer": "51",
-    "s": 2
+    "s": 2.3
    },
    {
     "qid": "gen:anheight:2,45,1",
@@ -7452,7 +7471,7 @@
     ],
     "exactAnswer": "15√3",
     "slippedAnswer": "25",
-    "s": 2.8
+    "s": 2.5
    },
    {
     "qid": "gen:anheight:2,95,2",
@@ -7477,7 +7496,7 @@
     ],
     "exactAnswer": "190√3/3",
     "slippedAnswer": "109",
-    "s": 2.8
+    "s": 3
    },
    {
     "qid": "gen:anheight:1,55,2",
@@ -7502,7 +7521,7 @@
     ],
     "exactAnswer": "55√2",
     "slippedAnswer": "77",
-    "s": 1.8
+    "s": 2.1
    },
    {
     "qid": "gen:anheight:2,100,1",
@@ -7527,7 +7546,7 @@
     ],
     "exactAnswer": "100√3/3",
     "slippedAnswer": "57",
-    "s": 2.2
+    "s": 2
    },
    {
     "qid": "gen:anheight:0,35,1",
@@ -7559,7 +7578,7 @@
  "failures": [
   {
    "reason": "returned after more than 8 questions",
-   "count": 143,
+   "count": 145,
    "learnerStuck": 8,
    "example": {
     "qid": "gen:aocart:4,3,1",
@@ -7596,7 +7615,7 @@
   },
   {
    "reason": "did not find the gap: recalling the next multiple in the same times table",
-   "count": 43,
+   "count": 39,
    "learnerStuck": 19,
    "example": {
     "qid": "gen:apcartn:0,3,3,1",
@@ -7629,7 +7648,7 @@
   },
   {
    "reason": "did not find the gap: multiplying just the units digit of the larger number",
-   "count": 36,
+   "count": 34,
    "learnerStuck": 6,
    "example": {
     "qid": "gen:aorange:-2,4,2",
@@ -7658,7 +7677,7 @@
   },
   {
    "reason": "did not find the gap: division that doesn't come out whole",
-   "count": 33,
+   "count": 28,
    "learnerStuck": 22,
    "example": {
     "qid": "gen:apcarteq:2,-4,4,0",
@@ -7681,7 +7700,7 @@
   },
   {
    "reason": "did not find the gap: dropping a carry in column addition",
-   "count": 29,
+   "count": 28,
    "learnerStuck": 10,
    "example": {
     "qid": "gen:aogpsum:6,2,3",
@@ -10515,12 +10534,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 1,
    "pairs": 17,
-   "foundAndFixed": 0,
-   "rate": 0,
-   "gapFound": 4,
-   "rightTeaching": 4,
-   "checked": 0,
-   "returned": 4
+   "foundAndFixed": 9,
+   "rate": 52.9,
+   "gapFound": 14,
+   "rightTeaching": 14,
+   "checked": 10,
+   "returned": 14
   },
   {
    "skill": "MATH.geometry.circle-theorems",
@@ -10707,12 +10726,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 0,
    "pairs": 29,
-   "foundAndFixed": 21,
-   "rate": 72.4,
-   "gapFound": 26,
-   "rightTeaching": 26,
-   "checked": 23,
-   "returned": 23
+   "foundAndFixed": 22,
+   "rate": 75.9,
+   "gapFound": 28,
+   "rightTeaching": 28,
+   "checked": 25,
+   "returned": 25
   },
   {
    "skill": "MATH.probability.complements",
@@ -10917,7 +10936,7 @@
    ],
    "exactAnswer": "4",
    "slippedAnswer": "5",
-   "s": 0.5
+   "s": 0.6
   },
   {
    "qid": "gen:aocart:9,3,0",
@@ -10942,7 +10961,7 @@
    ],
    "exactAnswer": "27",
    "slippedAnswer": "30",
-   "s": 0.5
+   "s": 0.4
   },
   {
    "qid": "gen:aocart:9,3,0",
@@ -10967,7 +10986,7 @@
    ],
    "exactAnswer": "27",
    "slippedAnswer": "12",
-   "s": 0.6
+   "s": 0.5
   },
   {
    "qid": "gen:aocart:3,1,0",
@@ -11017,7 +11036,7 @@
    ],
    "exactAnswer": "R is not reflexive, symmetric and not transitive",
    "slippedAnswer": "R is reflexive, symmetric and not transitive",
-   "s": 1.1
+   "s": 1
   },
   {
    "qid": "gen:aorel:3,2,7",
@@ -11115,7 +11134,7 @@
    ],
    "exactAnswer": "R is reflexive, symmetric and transitive",
    "slippedAnswer": "R is reflexive, not symmetric and transitive",
-   "s": 1.9
+   "s": 1.8
   },
   {
    "qid": "gen:aorel:0,1,7",
@@ -11188,7 +11207,7 @@
    ],
    "exactAnswer": "4096",
    "slippedAnswer": "128",
-   "s": 1.7
+   "s": 1.5
   },
   {
    "qid": "gen:aocart:5,7,2",
@@ -11211,7 +11230,7 @@
    "lessons": [],
    "exactAnswer": "7",
    "slippedAnswer": "30",
-   "s": 0.4
+   "s": 0.5
   },
   {
    "qid": "gen:aocart:8,7,2",
@@ -11284,7 +11303,7 @@
    ],
    "exactAnswer": "R is not reflexive, not symmetric and not transitive",
    "slippedAnswer": "R is not reflexive, not symmetric and transitive",
-   "s": 1.5
+   "s": 1.3
   },
   {
    "qid": "gen:aocart:1,10,0",
@@ -11334,7 +11353,7 @@
    ],
    "exactAnswer": "9",
    "slippedAnswer": "1, 3, 6, 9, 10, 2, 4, 8",
-   "s": 1.4
+   "s": 1.3
   },
   {
    "qid": "gen:aosetop:18,5,2,4",
@@ -11384,7 +11403,7 @@
    ],
    "exactAnswer": "32",
    "slippedAnswer": "42",
-   "s": 2.1
+   "s": 1.9
   },
   {
    "qid": "gen:aonlread:2,1,1,1",
@@ -11409,7 +11428,7 @@
    ],
    "exactAnswer": "(−∞, 1]",
    "slippedAnswer": "(−∞, 1)",
-   "s": 5
+   "s": 5.3
   },
   {
    "qid": "gen:aoven3:5,1,4,1,0,3,1,6,2",
@@ -11434,7 +11453,7 @@
    ],
    "exactAnswer": "6",
    "slippedAnswer": "16",
-   "s": 1.5
+   "s": 1.3
   },
   {
    "qid": "gen:aoven3:5,1,4,1,0,3,1,6,2",
@@ -11459,7 +11478,7 @@
    ],
    "exactAnswer": "6",
    "slippedAnswer": "-4",
-   "s": 1.5
+   "s": 1.6
   },
   {
    "qid": "gen:aosetform:2,1,5,0",
@@ -11507,7 +11526,7 @@
    ],
    "exactAnswer": "1, 3, 5, 7, 9, 11",
    "slippedAnswer": "1, 2, 3, 4, 5, 7, 8, 9, 10, 11",
-   "s": 2.1
+   "s": 2.3
   },
   {
    "qid": "gen:aosetcl:1,12,21",
@@ -11578,7 +11597,7 @@
    ],
    "exactAnswer": "{∅, {1}, {7}, {1, 7}}",
    "slippedAnswer": "{∅, {1}, {7}}",
-   "s": 4.1
+   "s": 4
   },
   {
    "qid": "gen:aosetop:20,5,2,1",
@@ -11603,7 +11622,7 @@
    ],
    "exactAnswer": "10, 20",
    "slippedAnswer": "2, 4, 5, 6, 8, 10, 12, 14, 15, 16, 18, 20",
-   "s": 1.6
+   "s": 1.8
   },
   {
    "qid": "gen:apcarteq:2,-4,4,0",
@@ -11629,7 +11648,7 @@
    ],
    "exactAnswer": "(-4, 4)",
    "slippedAnswer": "(-4/7, 36/7)",
-   "s": 9.3
+   "s": 9.1
   },
   {
    "qid": "gen:apcarteq:2,-4,4,0",
@@ -11655,7 +11674,7 @@
    ],
    "exactAnswer": "(-4, 4)",
    "slippedAnswer": "(-32/7, 36/7)",
-   "s": 9.6
+   "s": 8.8
   },
   {
    "qid": "gen:apcarteq:2,-4,4,0",
@@ -11776,7 +11795,7 @@
    ],
    "exactAnswer": "(-3, -4)",
    "slippedAnswer": "(3, -4)",
-   "s": 1.1
+   "s": 1.2
   },
   {
    "qid": "gen:apcarteq:0,-3,-4,4",
@@ -11822,7 +11841,7 @@
    "lessons": [],
    "exactAnswer": "(1, 6)",
    "slippedAnswer": "(4, 7)",
-   "s": 1.1
+   "s": 1.3
   },
   {
    "qid": "gen:apcarteq:2,1,6,0",
@@ -11870,7 +11889,7 @@
    ],
    "exactAnswer": "3, 6, 9",
    "slippedAnswer": "3, 5",
-   "s": 1.1
+   "s": 1
   },
   {
    "qid": "gen:apcartset:2,3,4,4,0",
@@ -11895,7 +11914,7 @@
    ],
    "exactAnswer": "4, 6",
    "slippedAnswer": "4, 7, 10",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:apcartn:0,3,3,1",
@@ -11918,7 +11937,7 @@
    "lessons": [],
    "exactAnswer": "9",
    "slippedAnswer": "3",
-   "s": 0.2
+   "s": 0.1
   },
   {
    "qid": "gen:apcartn:0,3,3,1",
@@ -11945,7 +11964,7 @@
    ],
    "exactAnswer": "9",
    "slippedAnswer": "12",
-   "s": 1.3
+   "s": 1.2
   },
   {
    "qid": "gen:apcartset:2,2,0,0,0",
@@ -11970,7 +11989,7 @@
    ],
    "exactAnswer": "0, 2",
    "slippedAnswer": "0, 3",
-   "s": 1.1
+   "s": 1.2
   },
   {
    "qid": "gen:apcarteq:0,5,4,5",
@@ -11995,7 +12014,7 @@
    ],
    "exactAnswer": "(5, 4)",
    "slippedAnswer": "(5, 10/3)",
-   "s": 5.1
+   "s": 4.9
   },
   {
    "qid": "gen:apcartl:3,2,2,-2",
@@ -12070,7 +12089,7 @@
    ],
    "exactAnswer": "1, 3",
    "slippedAnswer": "2, 5, 8",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:aoisfn:0,2,4",
@@ -12093,7 +12112,7 @@
    "lessons": [],
    "exactAnswer": "No: an element of A has no image in B",
    "slippedAnswer": "No: two elements of A have the same image",
-   "s": 1.7
+   "s": 1.5
   },
   {
    "qid": "gen:aorange:-2,-2,-6",
@@ -12116,7 +12135,7 @@
    "lessons": [],
    "exactAnswer": "(−∞, -6]",
    "slippedAnswer": "(−∞, 10]",
-   "s": 1.9
+   "s": 3
   },
   {
    "qid": "gen:aorange:-2,-2,-6",
@@ -12142,7 +12161,7 @@
    ],
    "exactAnswer": "(−∞, -6]",
    "slippedAnswer": "(−∞, -38]",
-   "s": 8.3
+   "s": 7.2
   },
   {
    "qid": "gen:aodom:0,6,-3",
@@ -12190,7 +12209,7 @@
    ],
    "exactAnswer": "f is onto but not one-one",
    "slippedAnswer": "f is neither one-one nor onto",
-   "s": 5.6
+   "s": 5.7
   },
   {
    "qid": "gen:aodom:0,4,-10",
@@ -12213,7 +12232,7 @@
    "lessons": [],
    "exactAnswer": "[5/2, ∞)",
    "slippedAnswer": "[2, ∞)",
-   "s": 0.8
+   "s": 0.9
   },
   {
    "qid": "gen:aorange:2,3,-4",
@@ -12236,7 +12255,7 @@
    "lessons": [],
    "exactAnswer": "[-4, ∞)",
    "slippedAnswer": "[68, ∞)",
-   "s": 3.2
+   "s": 3
   },
   {
    "qid": "gen:aorange:2,3,-4",
@@ -12305,7 +12324,7 @@
    "lessons": [],
    "exactAnswer": "f is one-one and onto (a bijection)",
    "slippedAnswer": "f is neither one-one nor onto",
-   "s": 1.1
+   "s": 1.2
   },
   {
    "qid": "gen:aofclass:-3,-7,-2,2",
@@ -12328,7 +12347,7 @@
    "lessons": [],
    "exactAnswer": "f is one-one and onto (a bijection)",
    "slippedAnswer": "f is one-one but not onto",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:aorange:-2,4,2",
@@ -12351,7 +12370,7 @@
    "lessons": [],
    "exactAnswer": "(−∞, 2]",
    "slippedAnswer": "(−∞, 66]",
-   "s": 1
+   "s": 1.2
   },
   {
    "qid": "gen:aorange:-2,4,2",
@@ -12377,7 +12396,7 @@
    ],
    "exactAnswer": "(−∞, 2]",
    "slippedAnswer": "(−∞, -126]",
-   "s": 5.6
+   "s": 5.4
   },
   {
    "qid": "gen:aorange:-2,4,2",
@@ -12423,7 +12442,7 @@
    "lessons": [],
    "exactAnswer": "(−∞, 2]",
    "slippedAnswer": "(−∞, -38]",
-   "s": 1
+   "s": 1.2
   },
   {
    "qid": "gen:aorange:-3,-3,4",
@@ -12446,7 +12465,7 @@
    "lessons": [],
    "exactAnswer": "(−∞, 4]",
    "slippedAnswer": "(−∞, 58]",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:aorange:-3,-3,4",
@@ -12472,7 +12491,7 @@
    ],
    "exactAnswer": "(−∞, 4]",
    "slippedAnswer": "(−∞, -104]",
-   "s": 6.4
+   "s": 6.2
   },
   {
    "qid": "gen:aofclass:-2,0,-3,1",
@@ -12495,7 +12514,7 @@
    "lessons": [],
    "exactAnswer": "f is onto but not one-one",
    "slippedAnswer": "f is neither one-one nor onto",
-   "s": 1.3
+   "s": 1.2
   },
   {
    "qid": "gen:aofclass:-2,0,-3,1",
@@ -12518,7 +12537,7 @@
    "lessons": [],
    "exactAnswer": "f is onto but not one-one",
    "slippedAnswer": "f is neither one-one nor onto",
-   "s": 0.7
+   "s": 0.6
   },
   {
    "qid": "gen:aofclass:-2,0,-3,1",
@@ -12564,7 +12583,7 @@
    "lessons": [],
    "exactAnswer": "(3x − 3)/(2x + 4)",
    "slippedAnswer": "(−3x − 3)/(2x + 4)",
-   "s": 4
+   "s": 4.2
   },
   {
    "qid": "gen:apinvf:-4,5,2,2",
@@ -12587,7 +12606,7 @@
    "lessons": [],
    "exactAnswer": "(−2x + 5)/(2x + 4)",
    "slippedAnswer": "(2x + 5)/(2x + 4)",
-   "s": 4.6
+   "s": 3.5
   },
   {
    "qid": "gen:apinvv:-2,-4,2,-3,-2",
@@ -12612,7 +12631,7 @@
    ],
    "exactAnswer": "5",
    "slippedAnswer": "5/3",
-   "s": 0.8
+   "s": 0.7
   },
   {
    "qid": "gen:apinvv:-2,-4,2,-3,-2",
@@ -12660,7 +12679,7 @@
    "lessons": [],
    "exactAnswer": "(−4x − 4)/(2x)",
    "slippedAnswer": "(4x − 4)/(2x)",
-   "s": 3.3
+   "s": 2.9
   },
   {
    "qid": "gen:apinvv:2,-5,3,0,-2",
@@ -12685,7 +12704,7 @@
    ],
    "exactAnswer": "5/8",
    "slippedAnswer": "5/4",
-   "s": 1
+   "s": 0.8
   },
   {
    "qid": "gen:apinvf:-1,5,2,-6",
@@ -12708,7 +12727,7 @@
    "lessons": [],
    "exactAnswer": "(6x + 5)/(2x + 1)",
    "slippedAnswer": "(−6x + 5)/(2x + 1)",
-   "s": 3.3
+   "s": 2.8
   },
   {
    "qid": "gen:apinvf:5,3,2,-1",
@@ -12731,7 +12750,7 @@
    "lessons": [],
    "exactAnswer": "(x + 3)/(2x − 5)",
    "slippedAnswer": "(−x + 3)/(2x − 5)",
-   "s": 3
+   "s": 2.9
   },
   {
    "qid": "gen:apinvv:-4,-5,1,-3,-1",
@@ -12756,7 +12775,7 @@
    ],
    "exactAnswer": "-8/3",
    "slippedAnswer": "8/5",
-   "s": 0.8
+   "s": 0.6
   },
   {
    "qid": "gen:apinvv:-4,-5,1,-3,-1",
@@ -12781,7 +12800,7 @@
    ],
    "exactAnswer": "-8/3",
    "slippedAnswer": "8/5",
-   "s": 0.8
+   "s": 0.6
   },
   {
    "qid": "gen:apinvf:-4,5,2,5",
@@ -12804,7 +12823,7 @@
    "lessons": [],
    "exactAnswer": "(−5x + 5)/(2x + 4)",
    "slippedAnswer": "(5x + 5)/(2x + 4)",
-   "s": 3.4
+   "s": 2.8
   },
   {
    "qid": "gen:apinvf:-5,1,1,6",
@@ -12827,7 +12846,7 @@
    "lessons": [],
    "exactAnswer": "(−6x + 1)/(x + 5)",
    "slippedAnswer": "(6x + 1)/(x + 5)",
-   "s": 2.9
+   "s": 3
   },
   {
    "qid": "gen:apinvv:3,-3,1,0,4",
@@ -12852,7 +12871,7 @@
    ],
    "exactAnswer": "-3",
    "slippedAnswer": "3",
-   "s": 1
+   "s": 0.8
   },
   {
    "qid": "gen:apinvv:2,5,3,-5,5",
@@ -12877,7 +12896,7 @@
    ],
    "exactAnswer": "30/13",
    "slippedAnswer": "20/13",
-   "s": 0.7
+   "s": 0.5
   },
   {
    "qid": "gen:apinvv:2,5,3,-5,5",
@@ -12902,7 +12921,7 @@
    ],
    "exactAnswer": "30/13",
    "slippedAnswer": "-20/13",
-   "s": 0.9
+   "s": 0.7
   },
   {
    "qid": "gen:apinvv:2,5,3,-5,5",
@@ -12927,7 +12946,7 @@
    ],
    "exactAnswer": "30/13",
    "slippedAnswer": "2",
-   "s": 0.8
+   "s": 0.5
   },
   {
    "qid": "gen:apinvv:2,5,3,-5,5",
@@ -12952,7 +12971,7 @@
    ],
    "exactAnswer": "30/13",
    "slippedAnswer": "15/8",
-   "s": 0.8
+   "s": 0.6
   },
   {
    "qid": "gen:apinvv:2,4,3,-5,-1",
@@ -12977,7 +12996,7 @@
    ],
    "exactAnswer": "1/5",
    "slippedAnswer": "1",
-   "s": 0.7
+   "s": 0.6
   },
   {
    "qid": "gen:aqonto:7,2,-1",
@@ -13000,7 +13019,7 @@
    "lessons": [],
    "exactAnswer": "neither one-one nor onto",
    "slippedAnswer": "onto but not one-one",
-   "s": 4.9
+   "s": 5
   },
   {
    "qid": "gen:aqonto:8,-1,0",
@@ -13050,7 +13069,7 @@
    ],
    "exactAnswer": "onto but not one-one",
    "slippedAnswer": "neither one-one nor onto",
-   "s": 6.5
+   "s": 6.8
   },
   {
    "qid": "gen:aqonto:1,3,2",
@@ -13098,7 +13117,7 @@
    ],
    "exactAnswer": "one-one and onto (bijective)",
    "slippedAnswer": "one-one but not onto",
-   "s": 9.5
+   "s": 9.6
   },
   {
    "qid": "gen:aqonto:7,2,-3",
@@ -13171,7 +13190,7 @@
    ],
    "exactAnswer": "onto but not one-one",
    "slippedAnswer": "neither one-one nor onto",
-   "s": 6.4
+   "s": 6.6
   },
   {
    "qid": "gen:aqonto:6,-2,-3",
@@ -13196,7 +13215,7 @@
    ],
    "exactAnswer": "one-one and onto (bijective)",
    "slippedAnswer": "one-one but not onto",
-   "s": 9.4
+   "s": 9.6
   },
   {
    "qid": "gen:aqonto:2,-1,1",
@@ -13219,7 +13238,7 @@
    "lessons": [],
    "exactAnswer": "neither one-one nor onto",
    "slippedAnswer": "onto but not one-one",
-   "s": 3.9
+   "s": 4.2
   },
   {
    "qid": "gen:aqonto:3,2,3",
@@ -13244,7 +13263,7 @@
    ],
    "exactAnswer": "onto but not one-one",
    "slippedAnswer": "neither one-one nor onto",
-   "s": 6.4
+   "s": 6.3
   },
   {
    "qid": "gen:aqonto:3,1,1",
@@ -13269,7 +13288,7 @@
    ],
    "exactAnswer": "onto but not one-one",
    "slippedAnswer": "neither one-one nor onto",
-   "s": 6.3
+   "s": 6.4
   },
   {
    "qid": "gen:aqonto:3,1,3",
@@ -13294,7 +13313,7 @@
    ],
    "exactAnswer": "onto but not one-one",
    "slippedAnswer": "neither one-one nor onto",
-   "s": 6.5
+   "s": 6.4
   },
   {
    "qid": "gen:alcomp:-3,-3,0,3,0",
@@ -13319,7 +13338,7 @@
    ],
    "exactAnswer": "-30",
    "slippedAnswer": "24",
-   "s": 0.8
+   "s": 0.7
   },
   {
    "qid": "gen:alcomp:-3,-3,0,3,0",
@@ -13367,7 +13386,7 @@
    ],
    "exactAnswer": "−16x − 28",
    "slippedAnswer": "16x + 20",
-   "s": 7.8
+   "s": 7.5
   },
   {
    "qid": "gen:alfop:3,4,-4,3,-5,3",
@@ -13415,7 +13434,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "11/7",
-   "s": 1.3
+   "s": 1.4
   },
   {
    "qid": "gen:alcomp:3,3,-1,0,0",
@@ -13440,7 +13459,7 @@
    ],
    "exactAnswer": "0",
    "slippedAnswer": "6",
-   "s": 0.3
+   "s": 0.4
   },
   {
    "qid": "gen:alcomp:3,3,-1,0,0",
@@ -13490,7 +13509,7 @@
    ],
    "exactAnswer": "4x − 11",
    "slippedAnswer": "4x − 1",
-   "s": 6.8
+   "s": 7.5
   },
   {
    "qid": "gen:alfop:3,4,1,1,3,3",
@@ -13515,7 +13534,7 @@
    ],
    "exactAnswer": "13/6",
    "slippedAnswer": "2",
-   "s": 1.4
+   "s": 1.3
   },
   {
    "qid": "gen:alfop:3,4,1,1,3,3",
@@ -13538,7 +13557,7 @@
    "lessons": [],
    "exactAnswer": "13/6",
    "slippedAnswer": "8/3",
-   "s": 0.3
+   "s": 0.2
   },
   {
    "qid": "gen:alfop:4,3,-6,1,5,0",
@@ -13563,7 +13582,7 @@
    ],
    "exactAnswer": "-5",
    "slippedAnswer": "5",
-   "s": 1.2
+   "s": 1.1
   },
   {
    "qid": "gen:alfop:1,-3,-6,2,6,-2",
@@ -13588,7 +13607,7 @@
    ],
    "exactAnswer": "-2",
    "slippedAnswer": "-10",
-   "s": 1.2
+   "s": 1.1
   },
   {
    "qid": "gen:alfop:1,-3,-6,2,6,-2",
@@ -13613,7 +13632,7 @@
    ],
    "exactAnswer": "-2",
    "slippedAnswer": "10",
-   "s": 2.9
+   "s": 2.3
   },
   {
    "qid": "gen:alfop:2,3,5,2,-5,-3",
@@ -13638,7 +13657,7 @@
    ],
    "exactAnswer": "44",
    "slippedAnswer": "14",
-   "s": 2.6
+   "s": 3
   },
   {
    "qid": "gen:alfop:2,3,5,2,-5,-3",
@@ -13686,7 +13705,7 @@
    ],
    "exactAnswer": "−15x + 28",
    "slippedAnswer": "15x + 28",
-   "s": 6.7
+   "s": 6.4
   },
   {
    "qid": "gen:alcompx:5,3,-3,5",
@@ -13711,7 +13730,7 @@
    ],
    "exactAnswer": "−15x + 28",
    "slippedAnswer": "−15x + 33",
-   "s": 1.4
+   "s": 1.5
   },
   {
    "qid": "gen:alfop:4,3,-1,2,5,0",
@@ -13736,7 +13755,7 @@
    ],
    "exactAnswer": "-5/2",
    "slippedAnswer": "5/2",
-   "s": 1.4
+   "s": 1.2
   },
   {
    "qid": "gen:alfop:3,2,0,3,2,1",
@@ -13761,7 +13780,7 @@
    ],
    "exactAnswer": "2/5",
    "slippedAnswer": "0",
-   "s": 1.9
+   "s": 2
   },
   {
    "qid": "gen:alfop:4,-4,5,2,1,0",
@@ -13786,7 +13805,7 @@
    ],
    "exactAnswer": "-1/2",
    "slippedAnswer": "1/2",
-   "s": 1.3
+   "s": 1.6
   },
   {
    "qid": "gen:anweek:6,78",
@@ -13862,7 +13881,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "23",
-   "s": 5.1
+   "s": 6
   },
   {
    "qid": "gen:anweek:2,166",
@@ -13912,7 +13931,7 @@
    ],
    "exactAnswer": "5",
    "slippedAnswer": "15",
-   "s": 0.3
+   "s": 0.7
   },
   {
    "qid": "gen:anmod:213,8",
@@ -13963,7 +13982,7 @@
    ],
    "exactAnswer": "5",
    "slippedAnswer": "26",
-   "s": 9.3
+   "s": 9
   },
   {
    "qid": "gen:ancong:11,7,12",
@@ -14012,7 +14031,7 @@
    ],
    "exactAnswer": "3",
    "slippedAnswer": "12",
-   "s": 3.8
+   "s": 3.9
   },
   {
    "qid": "gen:anmod:225,10",
@@ -14064,7 +14083,7 @@
    ],
    "exactAnswer": "5",
    "slippedAnswer": "22",
-   "s": 2.9
+   "s": 3.1
   },
   {
    "qid": "gen:anweek:3,227",
@@ -14089,7 +14108,7 @@
    ],
    "exactAnswer": "Saturday",
    "slippedAnswer": "Friday",
-   "s": 0.4
+   "s": 0.5
   },
   {
    "qid": "gen:anmod:162,7",
@@ -14114,7 +14133,7 @@
    ],
    "exactAnswer": "1",
    "slippedAnswer": "141",
-   "s": 0.3
+   "s": 0.5
   },
   {
    "qid": "gen:anmod:162,7",
@@ -14140,7 +14159,7 @@
    ],
    "exactAnswer": "1",
    "slippedAnswer": "23",
-   "s": 3.9
+   "s": 4
   },
   {
    "qid": "gen:anmod:91,9",
@@ -14165,7 +14184,7 @@
    ],
    "exactAnswer": "1",
    "slippedAnswer": "-8",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:anmod:91,9",
@@ -14191,7 +14210,7 @@
    ],
    "exactAnswer": "1",
    "slippedAnswer": "10",
-   "s": 3.7
+   "s": 3.4
   },
   {
    "qid": "gen:anmod:-70,11",
@@ -14266,7 +14285,7 @@
    ],
    "exactAnswer": "7",
    "slippedAnswer": "-7",
-   "s": 2.9
+   "s": 2.7
   },
   {
    "qid": "gen:anmod:91,3",
@@ -14292,7 +14311,7 @@
    ],
    "exactAnswer": "1",
    "slippedAnswer": "30",
-   "s": 4.1
+   "s": 4
   },
   {
    "qid": "gen:anweek:6,11",
@@ -14342,7 +14361,7 @@
    ],
    "exactAnswer": "9450",
    "slippedAnswer": "11025",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:agfta:1,11349",
@@ -14465,7 +14484,7 @@
    ],
    "exactAnswer": "168",
    "slippedAnswer": "18",
-   "s": 0.7
+   "s": 0.4
   },
   {
    "qid": "gen:aeeuc:1,146,103",
@@ -14491,7 +14510,7 @@
    ],
    "exactAnswer": "17",
    "slippedAnswer": "127",
-   "s": 0.8
+   "s": 0.7
   },
   {
    "qid": "gen:aeeuc:1,146,103",
@@ -14567,7 +14586,7 @@
    ],
    "exactAnswer": "13",
    "slippedAnswer": "3",
-   "s": 1
+   "s": 0.5
   },
   {
    "qid": "gen:agediv:1,761,258",
@@ -14592,7 +14611,7 @@
    ],
    "exactAnswer": "13",
    "slippedAnswer": "245",
-   "s": 0.8
+   "s": 0.6
   },
   {
    "qid": "gen:agediv:1,777,626",
@@ -14618,7 +14637,7 @@
    ],
    "exactAnswer": "22",
    "slippedAnswer": "622",
-   "s": 0.5
+   "s": 0.4
   },
   {
    "qid": "gen:agediv:1,777,626",
@@ -14643,7 +14662,7 @@
    ],
    "exactAnswer": "22",
    "slippedAnswer": "151",
-   "s": 0.7
+   "s": 0.6
   },
   {
    "qid": "gen:agediv:1,545,192",
@@ -14668,7 +14687,7 @@
    ],
    "exactAnswer": "31",
    "slippedAnswer": "161",
-   "s": 0.7
+   "s": 0.6
   },
   {
    "qid": "gen:hcf:30,76",
@@ -14694,7 +14713,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "16",
-   "s": 0.5
+   "s": 0.4
   },
   {
    "qid": "gen:agediv:1,503,347",
@@ -14795,7 +14814,7 @@
    ],
    "exactAnswer": "90",
    "slippedAnswer": "105",
-   "s": 0.4
+   "s": 0.5
   },
   {
    "qid": "gen:agfta:0,11609",
@@ -14871,7 +14890,7 @@
    ],
    "exactAnswer": "33",
    "slippedAnswer": "66",
-   "s": 0.5
+   "s": 0.6
   },
   {
    "qid": "gen:hcf:44,74",
@@ -14896,7 +14915,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "30",
-   "s": 0.6
+   "s": 0.5
   },
   {
    "qid": "gen:aeeuc:1,155,38",
@@ -14946,7 +14965,7 @@
    ],
    "exactAnswer": "(14, 2)",
    "slippedAnswer": "(12, 2)",
-   "s": 2.9
+   "s": 3.2
   },
   {
    "qid": "gen:auapln:1,25,3",
@@ -14971,7 +14990,7 @@
    ],
    "exactAnswer": "(25, 3)",
    "slippedAnswer": "(22, 3)",
-   "s": 2.9
+   "s": 3.3
   },
   {
    "qid": "gen:apn:13,5,19",
@@ -14996,7 +15015,7 @@
    ],
    "exactAnswer": "103",
    "slippedAnswer": "53",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:apn:3,6,8",
@@ -15046,7 +15065,7 @@
    ],
    "exactAnswer": "4",
    "slippedAnswer": "-1",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:auaps:47,9,18",
@@ -15071,7 +15090,7 @@
    ],
    "exactAnswer": "2223",
    "slippedAnswer": "1323",
-   "s": 1.1
+   "s": 1.2
   },
   {
    "qid": "gen:auaps:47,9,18",
@@ -15096,7 +15115,7 @@
    ],
    "exactAnswer": "2223",
    "slippedAnswer": "3753",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:auaps:47,9,18",
@@ -15146,7 +15165,7 @@
    ],
    "exactAnswer": "65",
    "slippedAnswer": "70",
-   "s": 1.3
+   "s": 1.4
   },
   {
    "qid": "gen:auaps:50,3,24",
@@ -15221,7 +15240,7 @@
    ],
    "exactAnswer": "2814",
    "slippedAnswer": "84",
-   "s": 1.1
+   "s": 1.2
   },
   {
    "qid": "gen:apn:4,6,19",
@@ -15271,7 +15290,7 @@
    ],
    "exactAnswer": "112",
    "slippedAnswer": "292",
-   "s": 1.8
+   "s": 2
   },
   {
    "qid": "gen:apn:4,6,19",
@@ -15296,7 +15315,7 @@
    ],
    "exactAnswer": "112",
    "slippedAnswer": "52",
-   "s": 1
+   "s": 1.2
   },
   {
    "qid": "gen:apn:9,8,6",
@@ -15321,7 +15340,7 @@
    ],
    "exactAnswer": "49",
    "slippedAnswer": "99",
-   "s": 0.6
+   "s": 0.5
   },
   {
    "qid": "gen:apn:9,8,6",
@@ -15346,7 +15365,7 @@
    ],
    "exactAnswer": "49",
    "slippedAnswer": "54",
-   "s": 1.2
+   "s": 1.3
   },
   {
    "qid": "gen:apn:17,6,7",
@@ -15371,7 +15390,7 @@
    ],
    "exactAnswer": "53",
    "slippedAnswer": "43",
-   "s": 0.9
+   "s": 1.1
   },
   {
    "qid": "gen:apn:17,6,7",
@@ -15396,7 +15415,7 @@
    ],
    "exactAnswer": "53",
    "slippedAnswer": "113",
-   "s": 1.5
+   "s": 1.8
   },
   {
    "qid": "gen:apn:17,6,7",
@@ -15421,7 +15440,7 @@
    ],
    "exactAnswer": "53",
    "slippedAnswer": "59",
-   "s": 1.3
+   "s": 1.5
   },
   {
    "qid": "gen:auapis:17,-4,0,2",
@@ -15444,7 +15463,7 @@
    "lessons": [],
    "exactAnswer": "An AP with first term 17 and common difference −4",
    "slippedAnswer": "An AP with first term 17 and common difference 4",
-   "s": 2
+   "s": 1.8
   },
   {
    "qid": "gen:auapk:1,-1,4,24,2",
@@ -15469,7 +15488,7 @@
    ],
    "exactAnswer": "87",
    "slippedAnswer": "89",
-   "s": 0.9
+   "s": 1
   },
   {
    "qid": "gen:auapk:1,-1,4,24,2",
@@ -15517,7 +15536,7 @@
    "lessons": [],
    "exactAnswer": "42",
    "slippedAnswer": "32",
-   "s": 2
+   "s": 1.9
   },
   {
    "qid": "gen:aogpuse:0,2,26,1",
@@ -15542,7 +15561,7 @@
    ],
    "exactAnswer": "125/99",
    "slippedAnswer": "1",
-   "s": 1.1
+   "s": 1.2
   },
   {
    "qid": "gen:aogpuse:0,2,26,1",
@@ -15567,7 +15586,7 @@
    ],
    "exactAnswer": "125/99",
    "slippedAnswer": "27/100",
-   "s": 1
+   "s": 0.9
   },
   {
    "qid": "gen:aogpinf:13,1,3",
@@ -15590,7 +15609,7 @@
    "lessons": [],
    "exactAnswer": "39/2",
    "slippedAnswer": "13",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:aogpsum:7,3,8",
@@ -15613,7 +15632,7 @@
    "lessons": [],
    "exactAnswer": "22960",
    "slippedAnswer": "11720",
-   "s": 1.3
+   "s": 1.1
   },
   {
    "qid": "gen:aogpsum:7,3,8",
@@ -15661,7 +15680,7 @@
    "lessons": [],
    "exactAnswer": "22960",
    "slippedAnswer": "100",
-   "s": 1.6
+   "s": 1.4
   },
   {
    "qid": "gen:aogpcv:-2,-1,3",
@@ -15687,7 +15706,7 @@
    ],
    "exactAnswer": "The series converges, and its sum to infinity is −3/2",
    "slippedAnswer": "The series converges, and its sum to infinity is −3",
-   "s": 4.9
+   "s": 4.7
   },
   {
    "qid": "gen:aogpuse:0,2,27,3",
@@ -15762,7 +15781,7 @@
    ],
    "exactAnswer": "41/11",
    "slippedAnswer": "3",
-   "s": 0.7
+   "s": 0.6
   },
   {
    "qid": "gen:aogpuse:0,2,72,3",
@@ -15812,7 +15831,7 @@
    ],
    "exactAnswer": "-51/2",
    "slippedAnswer": "51/2",
-   "s": 1.4
+   "s": 1.3
   },
   {
    "qid": "gen:aogp:2,-3,8",
@@ -15837,7 +15856,7 @@
    ],
    "exactAnswer": "-4374",
    "slippedAnswer": "4374",
-   "s": 1.1
+   "s": 0.9
   },
   {
    "qid": "gen:aogpinf:-13,2,3",
@@ -15862,7 +15881,7 @@
    ],
    "exactAnswer": "-39",
    "slippedAnswer": "39",
-   "s": 1.5
+   "s": 1.3
   },
   {
    "qid": "gen:aogpcv:-3,-1,5",
@@ -15987,7 +16006,7 @@
    ],
    "exactAnswer": "22",
    "slippedAnswer": "-58",
-   "s": 1.6
+   "s": 1.5
   },
   {
    "qid": "gen:aogpuse:0,2,94,3",
@@ -16037,7 +16056,7 @@
    ],
    "exactAnswer": "391/99",
    "slippedAnswer": "97/100",
-   "s": 0.6
+   "s": 1
   },
   {
    "qid": "gen:alsumr:0,12,21",
@@ -16064,7 +16083,7 @@
    ],
    "exactAnswer": "165",
    "slippedAnswer": "105",
-   "s": 12.5
+   "s": 12
   },
   {
    "qid": "gen:alsump:2,6,4,0",
@@ -16114,7 +16133,7 @@
    ],
    "exactAnswer": "805",
    "slippedAnswer": "967",
-   "s": 3.7
+   "s": 3.4
   },
   {
    "qid": "gen:alsump:2,6,4,0",
@@ -16189,7 +16208,7 @@
    ],
    "exactAnswer": "130",
    "slippedAnswer": "142",
-   "s": 4.1
+   "s": 4.4
   },
   {
    "qid": "gen:alsump:2,5,3,0",
@@ -16214,7 +16233,7 @@
    ],
    "exactAnswer": "390",
    "slippedAnswer": "380",
-   "s": 0.3
+   "s": 0.4
   },
   {
    "qid": "gen:alsump:2,5,3,0",
@@ -16239,7 +16258,7 @@
    ],
    "exactAnswer": "390",
    "slippedAnswer": "480",
-   "s": 3.9
+   "s": 4.1
   },
   {
    "qid": "gen:alsump:2,5,3,0",
@@ -16316,7 +16335,7 @@
    ],
    "exactAnswer": "289",
    "slippedAnswer": "209",
-   "s": 1.1
+   "s": 1.4
   },
   {
    "qid": "gen:alsump:1,20,3,2",
@@ -16341,7 +16360,7 @@
    ],
    "exactAnswer": "28430",
    "slippedAnswer": "16840",
-   "s": 0.4
+   "s": 0.6
   },
   {
    "qid": "gen:alsump:1,20,3,2",
@@ -16366,7 +16385,7 @@
    ],
    "exactAnswer": "28430",
    "slippedAnswer": "29939",
-   "s": 4.2
+   "s": 4.4
   },
   {
    "qid": "gen:alsump:1,20,3,2",
@@ -16418,7 +16437,7 @@
    ],
    "exactAnswer": "2856",
    "slippedAnswer": "1986",
-   "s": 10.5
+   "s": 10.7
   },
   {
    "qid": "gen:alsumr:1,4,20",
@@ -16443,7 +16462,7 @@
    ],
    "exactAnswer": "2856",
    "slippedAnswer": "2916",
-   "s": 2.8
+   "s": 2.5
   },
   {
    "qid": "gen:alsumr:1,4,20",
@@ -16468,7 +16487,7 @@
    ],
    "exactAnswer": "2856",
    "slippedAnswer": "1736",
-   "s": 2.5
+   "s": 2.6
   },
   {
    "qid": "gen:alsump:0,11,4,0",
@@ -16493,7 +16512,7 @@
    ],
    "exactAnswer": "770",
    "slippedAnswer": "430",
-   "s": 0.3
+   "s": 0.4
   },
   {
    "qid": "gen:alsump:0,11,4,0",
@@ -16518,7 +16537,7 @@
    ],
    "exactAnswer": "770",
    "slippedAnswer": "795",
-   "s": 3.6
+   "s": 4.1
   },
   {
    "qid": "gen:alsump:0,11,4,0",
@@ -16593,7 +16612,7 @@
    ],
    "exactAnswer": "45980",
    "slippedAnswer": "46737",
-   "s": 4.5
+   "s": 4
   },
   {
    "qid": "gen:alsump:2,19,4,0",
@@ -16645,7 +16664,7 @@
    ],
    "exactAnswer": "10660",
    "slippedAnswer": "5970",
-   "s": 4.7
+   "s": 4.3
   },
   {
    "qid": "gen:alsump:1,20,2,-1",
@@ -16670,7 +16689,7 @@
    ],
    "exactAnswer": "10660",
    "slippedAnswer": "10695",
-   "s": 5.6
+   "s": 5.1
   },
   {
    "qid": "gen:alsump:1,20,2,-1",
@@ -16695,7 +16714,7 @@
    ],
    "exactAnswer": "10660",
    "slippedAnswer": "1560",
-   "s": 1.4
+   "s": 1.3
   },
   {
    "qid": "gen:alsump:1,13,1,3",
@@ -16745,7 +16764,7 @@
    ],
    "exactAnswer": "1482",
    "slippedAnswer": "1542",
-   "s": 4.2
+   "s": 4.5
   },
   {
    "qid": "gen:alsump:1,13,1,3",
@@ -16795,7 +16814,7 @@
    ],
    "exactAnswer": "1720",
    "slippedAnswer": "1170",
-   "s": 0.6
+   "s": 0.4
   },
   {
    "qid": "gen:alsump:0,15,4,0",
@@ -16820,7 +16839,7 @@
    ],
    "exactAnswer": "1720",
    "slippedAnswer": "1745",
-   "s": 4
+   "s": 4.5
   },
   {
    "qid": "gen:alsump:0,15,4,0",
@@ -16872,7 +16891,7 @@
    ],
    "exactAnswer": "1780",
    "slippedAnswer": "1200",
-   "s": 1.6
+   "s": 1.7
   },
   {
    "qid": "gen:alsumr:1,3,17",
@@ -16897,7 +16916,7 @@
    ],
    "exactAnswer": "1780",
    "slippedAnswer": "1843",
-   "s": 1.1
+   "s": 1.2
   },
   {
    "qid": "gen:alsumr:1,3,17",
@@ -16922,7 +16941,7 @@
    ],
    "exactAnswer": "1780",
    "slippedAnswer": "1030",
-   "s": 1.3
+   "s": 1.2
   },
   {
    "qid": "gen:alsum:1,27",
@@ -16974,7 +16993,7 @@
    ],
    "exactAnswer": "729",
    "slippedAnswer": "349",
-   "s": 1.1
+   "s": 1.2
   },
   {
    "qid": "gen:alkcase:1,2,1,9,2,1",
@@ -17047,7 +17066,7 @@
    ],
    "exactAnswer": "(1, 4)",
    "slippedAnswer": "(21, -26)",
-   "s": 3
+   "s": 3.4
   },
   {
    "qid": "gen:alsysx:2,11,4,1",
@@ -17070,7 +17089,7 @@
    "lessons": [],
    "exactAnswer": "(11, 4)",
    "slippedAnswer": "(6, 4)",
-   "s": 3.7
+   "s": 4
   },
   {
    "qid": "gen:alsysx:2,11,4,1",
@@ -17093,7 +17112,7 @@
    "lessons": [],
    "exactAnswer": "(11, 4)",
    "slippedAnswer": "(11, 9)",
-   "s": 3.5
+   "s": 4
   },
   {
    "qid": "gen:alkcase:1,3,-2,1,4,1",
@@ -17116,7 +17135,7 @@
    "lessons": [],
    "exactAnswer": "4",
    "slippedAnswer": "1",
-   "s": 0.1
+   "s": 0.2
   },
   {
    "qid": "gen:alkcase:1,4,-4,12,3,1",
@@ -17165,7 +17184,7 @@
    ],
    "exactAnswer": "No solution",
    "slippedAnswer": "Exactly one solution",
-   "s": 5.3
+   "s": 5.6
   },
   {
    "qid": "gen:alcons:1,-2,3,2,1,-1",
@@ -17190,7 +17209,7 @@
    ],
    "exactAnswer": "No solution",
    "slippedAnswer": "Infinitely many solutions",
-   "s": 2.6
+   "s": 2.9
   },
   {
    "qid": "gen:alsysw:1,3,3,3,15,6",
@@ -17215,7 +17234,7 @@
    ],
    "exactAnswer": "(15, 30)",
    "slippedAnswer": "(115, 30)",
-   "s": 1.7
+   "s": 2.2
   },
   {
    "qid": "gen:alsysw:1,3,3,3,15,6",
@@ -17240,7 +17259,7 @@
    ],
    "exactAnswer": "(15, 30)",
    "slippedAnswer": "(45, 20)",
-   "s": 2
+   "s": 2.4
   },
   {
    "qid": "gen:alsysw:1,3,3,3,15,6",
@@ -17265,7 +17284,7 @@
    ],
    "exactAnswer": "(15, 30)",
    "slippedAnswer": "(165, -20)",
-   "s": 2.4
+   "s": 2.1
   },
   {
    "qid": "gen:alsysx:2,8,3,3",
@@ -17288,7 +17307,7 @@
    "lessons": [],
    "exactAnswer": "(8, 3)",
    "slippedAnswer": "(8, 8)",
-   "s": 3.2
+   "s": 3.7
   },
   {
    "qid": "gen:alcons:2,1,5,2,1,-1",
@@ -17313,7 +17332,7 @@
    ],
    "exactAnswer": "No solution",
    "slippedAnswer": "Infinitely many solutions",
-   "s": 2.9
+   "s": 2.7
   },
   {
    "qid": "gen:alsys:2,-2,2,3,4,-2",
@@ -17338,7 +17357,7 @@
    ],
    "exactAnswer": "(4, -2)",
    "slippedAnswer": "(16, 10)",
-   "s": 8.4
+   "s": 8
   },
   {
    "qid": "gen:alsys:2,-2,2,3,4,-2",
@@ -17364,7 +17383,7 @@
    ],
    "exactAnswer": "(4, -2)",
    "slippedAnswer": "(16, -10)",
-   "s": 12.2
+   "s": 11.8
   },
   {
    "qid": "gen:alsysx:2,19,3,1",
@@ -17387,7 +17406,7 @@
    "lessons": [],
    "exactAnswer": "(19, 3)",
    "slippedAnswer": "(19, 8)",
-   "s": 3.6
+   "s": 3.7
   },
   {
    "qid": "gen:al3sys:3,1,1,3",
@@ -17437,7 +17456,7 @@
    ],
    "exactAnswer": "(1, 1, 3)",
    "slippedAnswer": "(5/9, 5/9, 31/9)",
-   "s": 2.1
+   "s": 2.5
   },
   {
    "qid": "gen:al3sys:3,1,1,3",
@@ -17463,7 +17482,7 @@
    ],
    "exactAnswer": "(1, 1, 3)",
    "slippedAnswer": "(2/5, 2/5, 18/5)",
-   "s": 2.9
+   "s": 3
   },
   {
    "qid": "gen:al3cons:2,0,0,3,2,0",
@@ -17488,7 +17507,7 @@
    ],
    "exactAnswer": "Infinitely many solutions",
    "slippedAnswer": "Exactly one solution",
-   "s": 0.9
+   "s": 1
   },
   {
    "qid": "gen:al3cons:2,0,0,3,2,0",
@@ -17563,7 +17582,7 @@
    ],
    "exactAnswer": "(4, 1, 4)",
    "slippedAnswer": "(32/9, 5/9, 40/9)",
-   "s": 1.5
+   "s": 1.6
   },
   {
    "qid": "gen:al3sys:3,4,1,4",
@@ -17589,7 +17608,7 @@
    ],
    "exactAnswer": "(4, 1, 4)",
    "slippedAnswer": "(14, 1, 4)",
-   "s": 2.3
+   "s": 2.2
   },
   {
    "qid": "gen:al3sys:3,4,1,4",
@@ -17614,7 +17633,7 @@
    ],
    "exactAnswer": "(4, 1, 4)",
    "slippedAnswer": "(14, -7/3, 2/3)",
-   "s": 2.5
+   "s": 2.3
   },
   {
    "qid": "gen:al3sys:3,-3,3,0",
@@ -17665,7 +17684,7 @@
    ],
    "exactAnswer": "(-3, 3, 0)",
    "slippedAnswer": "(-13/3, 5/3, 4/3)",
-   "s": 15.3
+   "s": 14.6
   },
   {
    "qid": "gen:al3cons:2,-3,-2,-1,2,1",
@@ -17690,7 +17709,7 @@
    ],
    "exactAnswer": "Infinitely many solutions",
    "slippedAnswer": "Exactly one solution",
-   "s": 0.9
+   "s": 0.8
   },
   {
    "qid": "gen:al3cons:2,-3,-2,-1,2,1",
@@ -17715,7 +17734,7 @@
    ],
    "exactAnswer": "Infinitely many solutions",
    "slippedAnswer": "Exactly one solution",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:al3cons:2,-3,-2,-1,2,1",
@@ -17740,7 +17759,7 @@
    ],
    "exactAnswer": "Infinitely many solutions",
    "slippedAnswer": "Exactly one solution",
-   "s": 3
+   "s": 2.6
   },
   {
    "qid": "gen:al3sys:3,0,-4,-1",
@@ -17790,7 +17809,7 @@
    ],
    "exactAnswer": "(0, -4, -1)",
    "slippedAnswer": "(-12, 0, 3)",
-   "s": 1.6
+   "s": 1.5
   },
   {
    "qid": "gen:al3sys:4,3,-4,-3",
@@ -17815,7 +17834,7 @@
    ],
    "exactAnswer": "(3, -4, -3)",
    "slippedAnswer": "(-15, -12, 47/3)",
-   "s": 1.1
+   "s": 1.2
   },
   {
    "qid": "gen:al3sys:4,3,-4,-3",
@@ -17866,7 +17885,7 @@
    ],
    "exactAnswer": "(3, -4, -3)",
    "slippedAnswer": "(-3, 79/5, 3)",
-   "s": 12.7
+   "s": 13.6
   },
   {
    "qid": "gen:al3sys:4,1,3,0",
@@ -17942,7 +17961,7 @@
    ],
    "exactAnswer": "(1, 3, 0)",
    "slippedAnswer": "(2/3, 2, -5/3)",
-   "s": 27.1
+   "s": 24.2
   },
   {
    "qid": "gen:al3cons:6,0,3,1,1,2",
@@ -17967,7 +17986,7 @@
    ],
    "exactAnswer": "No solution",
    "slippedAnswer": "Infinitely many solutions",
-   "s": 1.4
+   "s": 1.3
   },
   {
    "qid": "gen:al3cons:7,2,3,-1,2,2",
@@ -17992,7 +18011,7 @@
    ],
    "exactAnswer": "Infinitely many solutions",
    "slippedAnswer": "Exactly one solution",
-   "s": 1.1
+   "s": 0.9
   },
   {
    "qid": "gen:al3cons:7,2,3,-1,2,2",
@@ -18093,7 +18112,7 @@
    ],
    "exactAnswer": "(2, 3, -1)",
    "slippedAnswer": "(-5, -6, 8)",
-   "s": 3.5
+   "s": 3.6
   },
   {
    "qid": "gen:algcd3:1,-3,-5,-2,-1",
@@ -18118,7 +18137,7 @@
    ],
    "exactAnswer": "(x − 3)",
    "slippedAnswer": "1",
-   "s": 10.5
+   "s": 9.4
   },
   {
    "qid": "gen:algcd3:1,-3,-5,-2,-1",
@@ -18143,7 +18162,7 @@
    ],
    "exactAnswer": "(x − 3)",
    "slippedAnswer": "1",
-   "s": 12.5
+   "s": 10.1
   },
   {
    "qid": "gen:algcd3:1,4,-2,2,-5",
@@ -18168,7 +18187,7 @@
    ],
    "exactAnswer": "(x + 4)",
    "slippedAnswer": "1",
-   "s": 10.7
+   "s": 9.6
   },
   {
    "qid": "gen:alglp:0,-1,-6,2",
@@ -18193,7 +18212,7 @@
    ],
    "exactAnswer": "x² + x − 2",
    "slippedAnswer": "x² + x",
-   "s": 6.7
+   "s": 4.9
   },
   {
    "qid": "gen:alglp:0,-1,-6,2",
@@ -18216,7 +18235,7 @@
    "lessons": [],
    "exactAnswer": "x² + x − 2",
    "slippedAnswer": "x² − 13x − 100",
-   "s": 9
+   "s": 6.8
   },
   {
    "qid": "gen:alglp:1,4,-5,6",
@@ -18241,7 +18260,7 @@
    ],
    "exactAnswer": "x³ + 5x² − 26x − 120",
    "slippedAnswer": "x³ + 5x² + 26x + 328",
-   "s": 4.4
+   "s": 5.6
   },
   {
    "qid": "gen:alglp:1,4,-5,6",
@@ -18264,7 +18283,7 @@
    "lessons": [],
    "exactAnswer": "x³ + 5x² − 26x − 120",
    "slippedAnswer": "x³ + 5x² − 26x − 328",
-   "s": 6.3
+   "s": 7.8
   },
   {
    "qid": "gen:alglp:1,4,-5,6",
@@ -18287,7 +18306,7 @@
    "lessons": [],
    "exactAnswer": "x³ + 5x² − 26x − 120",
    "slippedAnswer": "x³ + 5x² − 30x − 104",
-   "s": 7.6
+   "s": 5.1
   },
   {
    "qid": "gen:algcd3:1,-5,5,1,-1",
@@ -18312,7 +18331,7 @@
    ],
    "exactAnswer": "(x − 5)",
    "slippedAnswer": "1",
-   "s": 8.7
+   "s": 8.1
   },
   {
    "qid": "gen:algcd3:1,-5,5,1,-1",
@@ -18335,7 +18354,7 @@
    "lessons": [],
    "exactAnswer": "(x − 5)",
    "slippedAnswer": "1",
-   "s": 1.8
+   "s": 1.5
   },
   {
    "qid": "gen:alglp:1,2,-6,-5",
@@ -18360,7 +18379,7 @@
    ],
    "exactAnswer": "x³ − 9x² + 8x + 60",
    "slippedAnswer": "x³ + 9x² + 28x + 20",
-   "s": 4.8
+   "s": 4.1
   },
   {
    "qid": "gen:alglp:1,2,-6,-5",
@@ -18383,7 +18402,7 @@
    "lessons": [],
    "exactAnswer": "x³ − 9x² + 8x + 60",
    "slippedAnswer": "x³ − 9x² − 28x + 20",
-   "s": 8
+   "s": 5.5
   },
   {
    "qid": "gen:allcm:-1,3,6",
@@ -18408,7 +18427,7 @@
    ],
    "exactAnswer": "(x + 3)(x − 1)(x + 6)",
    "slippedAnswer": "(x + 3)(x + 3)(x + 6)(x + 6)",
-   "s": 4
+   "s": 3.8
   },
   {
    "qid": "gen:algcd:-2,-4,4",
@@ -18433,7 +18452,7 @@
    ],
    "exactAnswer": "(x − 2)",
    "slippedAnswer": "1",
-   "s": 3.9
+   "s": 2
   },
   {
    "qid": "gen:algcd:-2,-4,4",
@@ -18456,7 +18475,7 @@
    "lessons": [],
    "exactAnswer": "(x − 2)",
    "slippedAnswer": "1",
-   "s": 1.1
+   "s": 0.4
   },
   {
    "qid": "gen:algcd:1,-4,5",
@@ -18481,7 +18500,7 @@
    ],
    "exactAnswer": "(x + 1)",
    "slippedAnswer": "1",
-   "s": 5.2
+   "s": 1.9
   },
   {
    "qid": "gen:alglp:1,-5,-2,1",
@@ -18506,7 +18525,7 @@
    ],
    "exactAnswer": "x³ − 6x² + 3x + 10",
    "slippedAnswer": "x³ + 16x² + 47x + 240",
-   "s": 11.3
+   "s": 4.1
   },
   {
    "qid": "gen:alglp:1,-5,-2,1",
@@ -18529,7 +18548,7 @@
    "lessons": [],
    "exactAnswer": "x³ − 6x² + 3x + 10",
    "slippedAnswer": "x³ − 16x² − 47x − 240",
-   "s": 12.3
+   "s": 4.6
   },
   {
    "qid": "gen:alglp:0,-6,-1,6",
@@ -18554,7 +18573,7 @@
    ],
    "exactAnswer": "x² − 36",
    "slippedAnswer": "x² + 36",
-   "s": 9.6
+   "s": 4.3
   },
   {
    "qid": "gen:alglp:0,-6,-1,6",
@@ -18577,7 +18596,7 @@
    "lessons": [],
    "exactAnswer": "x² − 36",
    "slippedAnswer": "x² − 14x − 134",
-   "s": 22.7
+   "s": 9.5
   },
   {
    "qid": "gen:algcd:3,-1,1",
@@ -18602,7 +18621,7 @@
    ],
    "exactAnswer": "(x + 3)",
    "slippedAnswer": "(x + 3)(x + 3)",
-   "s": 4.9
+   "s": 2
   },
   {
    "qid": "gen:alratl:-5,-1,5",
@@ -18627,7 +18646,7 @@
    ],
    "exactAnswer": "(-1, 5)",
    "slippedAnswer": "(-5, 5)",
-   "s": 6.3
+   "s": 2.6
   },
   {
    "qid": "gen:alratl:1,4,6",
@@ -18650,7 +18669,7 @@
    "lessons": [],
    "exactAnswer": "(4, 6)",
    "slippedAnswer": "(-4, -6)",
-   "s": 0.4
+   "s": 0.1
   },
   {
    "qid": "gen:alratl:1,4,6",
@@ -18675,7 +18694,7 @@
    ],
    "exactAnswer": "(4, 6)",
    "slippedAnswer": "(1, 6)",
-   "s": 5.1
+   "s": 2.3
   },
   {
    "qid": "gen:alrop:1,-2,-5,2,6",
@@ -18698,7 +18717,7 @@
    "lessons": [],
    "exactAnswer": "(-2, 6)",
    "slippedAnswer": "(2, -6)",
-   "s": 1.4
+   "s": 0.7
   },
   {
    "qid": "gen:alrop:1,-2,-5,2,6",
@@ -18723,7 +18742,7 @@
    ],
    "exactAnswer": "(-2, 6)",
    "slippedAnswer": "(-5, 6)",
-   "s": 8.9
+   "s": 5.1
   },
   {
    "qid": "gen:alratx:5,-3,2",
@@ -18746,7 +18765,7 @@
    "lessons": [],
    "exactAnswer": "-5, -2",
    "slippedAnswer": "5, 2",
-   "s": 0.7
+   "s": 0.3
   },
   {
    "qid": "gen:alratx:5,-3,2",
@@ -18769,7 +18788,7 @@
    "lessons": [],
    "exactAnswer": "-5, -2",
    "slippedAnswer": "-5, -5",
-   "s": 0.6
+   "s": 0.3
   },
   {
    "qid": "gen:alrop:0,2,5,-4,-1",
@@ -18794,7 +18813,7 @@
    ],
    "exactAnswer": "(2, -1)",
    "slippedAnswer": "(5, -1)",
-   "s": 14.4
+   "s": 6.7
   },
   {
    "qid": "gen:alratl:1,4,-5",
@@ -18819,7 +18838,7 @@
    ],
    "exactAnswer": "(4, -5)",
    "slippedAnswer": "(1, -5)",
-   "s": 5.3
+   "s": 2.5
   },
   {
    "qid": "gen:alratl:6,-4,1",
@@ -18844,7 +18863,7 @@
    ],
    "exactAnswer": "(-4, 1)",
    "slippedAnswer": "(6, 1)",
-   "s": 5.6
+   "s": 2.2
   },
   {
    "qid": "gen:alratl:-6,-5,2",
@@ -18869,7 +18888,7 @@
    ],
    "exactAnswer": "(-5, 2)",
    "slippedAnswer": "(-6, 2)",
-   "s": 5.5
+   "s": 2.4
   },
   {
    "qid": "gen:alratl:2,3,-6",
@@ -18894,7 +18913,7 @@
    ],
    "exactAnswer": "(3, -6)",
    "slippedAnswer": "(2, -6)",
-   "s": 5.5
+   "s": 2.4
   },
   {
    "qid": "gen:alratl:-5,4,3",
@@ -18919,7 +18938,7 @@
    ],
    "exactAnswer": "(4, 3)",
    "slippedAnswer": "(-5, 3)",
-   "s": 5.6
+   "s": 2.6
   },
   {
    "qid": "gen:alratl:6,-1,-2",
@@ -18944,7 +18963,7 @@
    ],
    "exactAnswer": "(-1, -2)",
    "slippedAnswer": "(6, -2)",
-   "s": 5.5
+   "s": 2.5
   },
   {
    "qid": "gen:alrop:3,-4,-1,5,6",
@@ -18969,7 +18988,7 @@
    ],
    "exactAnswer": "(-1, 19)",
    "slippedAnswer": "(-1, -19)",
-   "s": 5.1
+   "s": 2.5
   },
   {
    "qid": "gen:alrop:3,-4,-1,5,6",
@@ -18994,7 +19013,7 @@
    ],
    "exactAnswer": "(-1, 19)",
    "slippedAnswer": "(-1, -29)",
-   "s": 19.1
+   "s": 8.5
   },
   {
    "qid": "gen:alratx:3,2,5",
@@ -19017,7 +19036,7 @@
    "lessons": [],
    "exactAnswer": "-5, -3",
    "slippedAnswer": "5, 3",
-   "s": 0.6
+   "s": 0.3
   },
   {
    "qid": "gen:alratx:3,2,5",
@@ -19040,7 +19059,7 @@
    "lessons": [],
    "exactAnswer": "-5, -3",
    "slippedAnswer": "-5, -5",
-   "s": 0.7
+   "s": 0.3
   },
   {
    "qid": "gen:alpsq:4,2,-2",
@@ -19065,7 +19084,7 @@
    ],
    "exactAnswer": "4x² + 2x − 2",
    "slippedAnswer": "4x² + 2x + 2",
-   "s": 10.4
+   "s": 4.7
   },
   {
    "qid": "gen:alpsq:1,-4,-4",
@@ -19090,7 +19109,7 @@
    ],
    "exactAnswer": "x² − 4x − 4",
    "slippedAnswer": "x² + 4x + 4",
-   "s": 9.5
+   "s": 4
   },
   {
    "qid": "gen:alpsq:3,4,-2",
@@ -19115,7 +19134,7 @@
    ],
    "exactAnswer": "3x² + 4x − 2",
    "slippedAnswer": "3x² + 4x + 2",
-   "s": 11
+   "s": 4
   },
   {
    "qid": "gen:alpsq:3,4,-2",
@@ -19138,7 +19157,7 @@
    "lessons": [],
    "exactAnswer": "3x² + 4x − 2",
    "slippedAnswer": "3x² + 4x − 8/3",
-   "s": 15.5
+   "s": 6.6
   },
   {
    "qid": "gen:alpsq:1,-5,2",
@@ -19163,7 +19182,7 @@
    ],
    "exactAnswer": "x² − 5x + 2",
    "slippedAnswer": "x² + 5x + 2",
-   "s": 7.9
+   "s": 3
   },
   {
    "qid": "gen:alpsq:4,-5,-1",
@@ -19188,7 +19207,7 @@
    ],
    "exactAnswer": "4x² − 5x − 1",
    "slippedAnswer": "4x² + 5x + 1",
-   "s": 6.6
+   "s": 3.2
   },
   {
    "qid": "gen:alpsq:3,2,-1",
@@ -19213,7 +19232,7 @@
    ],
    "exactAnswer": "3x² + 2x − 1",
    "slippedAnswer": "3x² + 2x + 1",
-   "s": 6.8
+   "s": 3.2
   },
   {
    "qid": "gen:alpsq:2,4,-2",
@@ -19238,7 +19257,7 @@
    ],
    "exactAnswer": "2x² + 4x − 2",
    "slippedAnswer": "2x² + 4x + 2",
-   "s": 7.4
+   "s": 3.1
   },
   {
    "qid": "gen:alpsq:2,4,-2",
@@ -19261,7 +19280,7 @@
    "lessons": [],
    "exactAnswer": "2x² + 4x − 2",
    "slippedAnswer": "2x² + 4x − 3",
-   "s": 13.8
+   "s": 6.1
   },
   {
    "qid": "gen:alpsq:3,3,3",
@@ -19284,7 +19303,7 @@
    "lessons": [],
    "exactAnswer": "3x² + 3x + 3",
    "slippedAnswer": "3x² + 3x + 14/3",
-   "s": 8.3
+   "s": 3.3
   },
   {
    "qid": "gen:alpsq:3,3,3",
@@ -19307,7 +19326,7 @@
    "lessons": [],
    "exactAnswer": "3x² + 3x + 3",
    "slippedAnswer": "3x² + 3x + 5/2",
-   "s": 9.3
+   "s": 3.5
   },
   {
    "qid": "gen:alpsq:4,-3,5",
@@ -19332,7 +19351,7 @@
    ],
    "exactAnswer": "4x² − 3x + 5",
    "slippedAnswer": "4x² + 3x + 5",
-   "s": 7.3
+   "s": 3.2
   },
   {
    "qid": "gen:alpsq:1,-4,2",
@@ -19357,7 +19376,7 @@
    ],
    "exactAnswer": "x² − 4x + 2",
    "slippedAnswer": "x² + 4x + 2",
-   "s": 7.4
+   "s": 3.4
   },
   {
    "qid": "gen:alpsq:1,-4,2",
@@ -19380,7 +19399,7 @@
    "lessons": [],
    "exactAnswer": "x² − 4x + 2",
    "slippedAnswer": "x² − 4x + 7",
-   "s": 13.5
+   "s": 5.6
   },
   {
    "qid": "gen:alpsq:4,5,-2",
@@ -19405,7 +19424,7 @@
    ],
    "exactAnswer": "4x² + 5x − 2",
    "slippedAnswer": "4x² + 5x + 2",
-   "s": 8.1
+   "s": 3.2
   },
   {
    "qid": "gen:alpsq:4,5,-2",
@@ -19428,7 +19447,7 @@
    "lessons": [],
    "exactAnswer": "4x² + 5x − 2",
    "slippedAnswer": "4x² + 5x − 21/8",
-   "s": 14.8
+   "s": 6
   },
   {
    "qid": "gen:alpsq:4,-3,2",
@@ -19453,7 +19472,7 @@
    ],
    "exactAnswer": "4x² − 3x + 2",
    "slippedAnswer": "4x² + 3x + 2",
-   "s": 7.8
+   "s": 3.2
   },
   {
    "qid": "gen:alpsq:4,-3,2",
@@ -19476,7 +19495,7 @@
    "lessons": [],
    "exactAnswer": "4x² − 3x + 2",
    "slippedAnswer": "4x² − 3x + 13/4",
-   "s": 13.3
+   "s": 5.4
   },
   {
    "qid": "gen:alpsq:2,2,-4",
@@ -19501,7 +19520,7 @@
    ],
    "exactAnswer": "2x² + 2x − 4",
    "slippedAnswer": "2x² + 2x + 4",
-   "s": 7.4
+   "s": 3.1
   },
   {
    "qid": "gen:alpsq:2,-3,-6",
@@ -19526,7 +19545,7 @@
    ],
    "exactAnswer": "2x² − 3x − 6",
    "slippedAnswer": "2x² + 3x + 6",
-   "s": 7.4
+   "s": 2.9
   },
   {
    "qid": "gen:auqsplit:1,4,3,-8",
@@ -19551,7 +19570,7 @@
    ],
    "exactAnswer": "-4, 8/3",
    "slippedAnswer": "-4, -4",
-   "s": 6.2
+   "s": 3
   },
   {
    "qid": "gen:auqsplit:1,4,3,-8",
@@ -19576,7 +19595,7 @@
    ],
    "exactAnswer": "-4, 8/3",
    "slippedAnswer": "-4, 2",
-   "s": 17.5
+   "s": 8.5
   },
   {
    "qid": "gen:auqsplit:1,4,3,-8",
@@ -19601,7 +19620,7 @@
    ],
    "exactAnswer": "-4, 8/3",
    "slippedAnswer": "(-4−√500)/6, (-4+√500)/6",
-   "s": 10.2
+   "s": 3.7
   },
   {
    "qid": "gen:auqsplit:1,4,3,-8",
@@ -19624,7 +19643,7 @@
    "lessons": [],
    "exactAnswer": "-4, 8/3",
    "slippedAnswer": "8/3",
-   "s": 18.9
+   "s": 8.5
   },
   {
    "qid": "gen:auqsplit:5,-2,6,1",
@@ -19647,7 +19666,7 @@
    "lessons": [],
    "exactAnswer": "-1/6, 2/5",
    "slippedAnswer": "-1/6, 7/30",
-   "s": 16.5
+   "s": 7.5
   },
   {
    "qid": "gen:auqsplit:5,-2,6,1",
@@ -19672,7 +19691,7 @@
    ],
    "exactAnswer": "-1/6, 2/5",
    "slippedAnswer": "-1/6, 0",
-   "s": 12.9
+   "s": 5.6
   },
   {
    "qid": "gen:auqsplit:5,-2,6,1",
@@ -19695,7 +19714,7 @@
    "lessons": [],
    "exactAnswer": "-1/6, 2/5",
    "slippedAnswer": "2/5",
-   "s": 26.1
+   "s": 10.5
   },
   {
    "qid": "gen:auqstd:2,-6,5,-6,-2",
@@ -19720,7 +19739,7 @@
    ],
    "exactAnswer": "x² + 10x − 28 = 0",
    "slippedAnswer": "x² − 2x − 32 = 0",
-   "s": 2
+   "s": 0.8
   },
   {
    "qid": "gen:auqwp:2,60,15,3",
@@ -19743,7 +19762,7 @@
    "lessons": [],
    "exactAnswer": "60",
    "slippedAnswer": "75",
-   "s": 0.6
+   "s": 0.3
   },
   {
    "qid": "gen:auqcs:1,10",
@@ -19768,7 +19787,7 @@
    ],
    "exactAnswer": "(1/2, 39/4)",
    "slippedAnswer": "(0, 10)",
-   "s": 5.3
+   "s": 2.2
   },
   {
    "qid": "gen:auqcs:1,10",
@@ -19793,7 +19812,7 @@
    ],
    "exactAnswer": "(1/2, 39/4)",
    "slippedAnswer": "(1/2, -15)",
-   "s": 8
+   "s": 3.3
   },
   {
    "qid": "gen:auqwp:1,20,5,1",
@@ -19816,7 +19835,7 @@
    "lessons": [],
    "exactAnswer": "20",
    "slippedAnswer": "25",
-   "s": 0.6
+   "s": 0.1
   },
   {
    "qid": "gen:auqcs:-7,-11",
@@ -19841,7 +19860,7 @@
    ],
    "exactAnswer": "(-7/2, -93/4)",
    "slippedAnswer": "(7/2, -93/4)",
-   "s": 13.4
+   "s": 5.4
   },
   {
    "qid": "gen:auqcs:-7,-11",
@@ -19864,7 +19883,7 @@
    "lessons": [],
    "exactAnswer": "(-7/2, -93/4)",
    "slippedAnswer": "(-7/2, -1236)",
-   "s": 11.3
+   "s": 4.1
   },
   {
    "qid": "gen:auqf:2,1,-2",
@@ -19887,7 +19906,7 @@
    "lessons": [],
    "exactAnswer": "(-1−√17)/4, (-1+√17)/4",
    "slippedAnswer": "(-1+√17)/4",
-   "s": 3.6
+   "s": 1.7
   },
   {
    "qid": "gen:auqwp:3,23,8,1",
@@ -19910,7 +19929,7 @@
    "lessons": [],
    "exactAnswer": "23",
    "slippedAnswer": "31",
-   "s": 0.3
+   "s": 0.1
   },
   {
    "qid": "gen:quad:-8,12",
@@ -19933,7 +19952,7 @@
    "lessons": [],
    "exactAnswer": "2, 6",
    "slippedAnswer": "6",
-   "s": 0.7
+   "s": 0.2
   },
   {
    "qid": "gen:auqsplit:4,-5,4,3",
@@ -19956,7 +19975,7 @@
    "lessons": [],
    "exactAnswer": "-3/4, 5/4",
    "slippedAnswer": "-3/4, 15/16",
-   "s": 16
+   "s": 6.1
   },
   {
    "qid": "gen:auqsplit:4,-5,4,3",
@@ -19981,7 +20000,7 @@
    ],
    "exactAnswer": "-3/4, 5/4",
    "slippedAnswer": "-3/4, 1",
-   "s": 11.5
+   "s": 4.9
   },
   {
    "qid": "gen:auqsplit:4,-5,4,3",
@@ -20006,7 +20025,7 @@
    ],
    "exactAnswer": "-3/4, 5/4",
    "slippedAnswer": "(8−√424)/12, (8+√424)/12",
-   "s": 26.1
+   "s": 10.8
   },
   {
    "qid": "gen:auqsplit:4,-5,4,3",
@@ -20029,7 +20048,7 @@
    "lessons": [],
    "exactAnswer": "-3/4, 5/4",
    "slippedAnswer": "5/4",
-   "s": 26.9
+   "s": 10.4
   },
   {
    "qid": "gen:aldisk:2,-6,-9",
@@ -20054,7 +20073,7 @@
    ],
    "exactAnswer": "-27/8",
    "slippedAnswer": "27/8",
-   "s": 3.9
+   "s": 1.7
   },
   {
    "qid": "gen:alsym:1,-7,4,0",
@@ -20080,7 +20099,7 @@
    ],
    "exactAnswer": "41",
    "slippedAnswer": "48",
-   "s": 4.5
+   "s": 2.2
   },
   {
    "qid": "gen:ajzero:3,-5,5,-9",
@@ -20105,7 +20124,7 @@
    ],
    "exactAnswer": "5/3, 9/5",
    "slippedAnswer": "1, 1",
-   "s": 6.4
+   "s": 2.2
   },
   {
    "qid": "gen:ajzero:3,-5,5,-9",
@@ -20130,7 +20149,7 @@
    ],
    "exactAnswer": "5/3, 9/5",
    "slippedAnswer": "(52−√2604)/10, (52+√2604)/10",
-   "s": 11.1
+   "s": 4.9
   },
   {
    "qid": "gen:ajzero:3,-5,5,-9",
@@ -20155,7 +20174,7 @@
    ],
    "exactAnswer": "5/3, 9/5",
    "slippedAnswer": "9/5",
-   "s": 11.1
+   "s": 4.4
   },
   {
    "qid": "gen:alsym:4,7,-4,0",
@@ -20180,7 +20199,7 @@
    ],
    "exactAnswer": "81/16",
    "slippedAnswer": "17/16",
-   "s": 3.1
+   "s": 1.5
   },
   {
    "qid": "gen:alsym:4,7,-4,0",
@@ -20206,7 +20225,7 @@
    ],
    "exactAnswer": "81/16",
    "slippedAnswer": "17/16",
-   "s": 5.6
+   "s": 2.4
   },
   {
    "qid": "gen:alsym:4,7,-4,0",
@@ -20231,7 +20250,7 @@
    ],
    "exactAnswer": "81/16",
    "slippedAnswer": "30627",
-   "s": 27.8
+   "s": 12.7
   },
   {
    "qid": "gen:ajzchk:5,4,6,5,3",
@@ -20256,7 +20275,7 @@
    ],
    "exactAnswer": "Both checks fail, so these are not the zeros",
    "slippedAnswer": "Only the sum check fails, so these are not the zeros",
-   "s": 7
+   "s": 3.4
   },
   {
    "qid": "gen:alform:0,3,6",
@@ -20281,7 +20300,7 @@
    ],
    "exactAnswer": "x² − 6x + 3",
    "slippedAnswer": "x² + 6x + 3",
-   "s": 12.5
+   "s": 5.4
   },
   {
    "qid": "gen:alform:0,3,6",
@@ -20306,7 +20325,7 @@
    ],
    "exactAnswer": "x² − 6x + 3",
    "slippedAnswer": "x² − 6x + 6",
-   "s": 3.1
+   "s": 1.5
   },
   {
    "qid": "gen:aldisk:1,12,-5",
@@ -20331,7 +20350,7 @@
    ],
    "exactAnswer": "-36/5",
    "slippedAnswer": "36/5",
-   "s": 3.1
+   "s": 1.3
   },
   {
    "qid": "gen:alsym:3,6,-4,0",
@@ -20356,7 +20375,7 @@
    ],
    "exactAnswer": "20/3",
    "slippedAnswer": "4/3",
-   "s": 3.1
+   "s": 1.4
   },
   {
    "qid": "gen:alsym:3,6,-4,0",
@@ -20382,7 +20401,7 @@
    ],
    "exactAnswer": "20/3",
    "slippedAnswer": "4/3",
-   "s": 6.3
+   "s": 2.4
   },
   {
    "qid": "gen:ajzchk:6,1,6,5,3",
@@ -20407,7 +20426,7 @@
    ],
    "exactAnswer": "Both checks fail, so these are not the zeros",
    "slippedAnswer": "Only the sum check fails, so these are not the zeros",
-   "s": 8
+   "s": 3.4
   },
   {
    "qid": "gen:aldisk:2,3,-5",
@@ -20432,7 +20451,7 @@
    ],
    "exactAnswer": "25/12",
    "slippedAnswer": "2",
-   "s": 5.9
+   "s": 3.1
   },
   {
    "qid": "gen:aldisk:2,3,-5",
@@ -20457,7 +20476,7 @@
    ],
    "exactAnswer": "25/12",
    "slippedAnswer": "5/3",
-   "s": 2.5
+   "s": 1.3
   },
   {
    "qid": "gen:disc:-1,1",
@@ -20482,7 +20501,7 @@
    ],
    "exactAnswer": "0",
    "slippedAnswer": "2",
-   "s": 4.8
+   "s": 2.4
   },
   {
    "qid": "gen:aodk:2,8,1",
@@ -20507,7 +20526,7 @@
    ],
    "exactAnswer": "1/32",
    "slippedAnswer": "0",
-   "s": 4.4
+   "s": 2
   },
   {
    "qid": "gen:aodk:2,8,1",
@@ -20532,7 +20551,7 @@
    ],
    "exactAnswer": "1/32",
    "slippedAnswer": "1/36",
-   "s": 2.3
+   "s": 1
   },
   {
    "qid": "gen:aodkr:0,4,-6",
@@ -20557,7 +20576,7 @@
    ],
    "exactAnswer": "k ≤ 9/4",
    "slippedAnswer": "k ≤ 2",
-   "s": 12.3
+   "s": 5.1
   },
   {
    "qid": "gen:aodkr:0,4,-6",
@@ -20582,7 +20601,7 @@
    ],
    "exactAnswer": "k ≤ 9/4",
    "slippedAnswer": "k ≤ 9/5",
-   "s": 6.7
+   "s": 4.1
   },
   {
    "qid": "gen:disc:-2,-11",
@@ -20607,7 +20626,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "0",
-   "s": 4.4
+   "s": 1.8
   },
   {
    "qid": "gen:disc:-2,-11",
@@ -20632,7 +20651,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "0",
-   "s": 4.6
+   "s": 2
   },
   {
    "qid": "gen:disc:-2,-11",
@@ -20657,7 +20676,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "1",
-   "s": 9.6
+   "s": 4.4
   },
   {
    "qid": "gen:disc:9,-5",
@@ -20682,7 +20701,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "1",
-   "s": 10.9
+   "s": 4.6
   },
   {
    "qid": "gen:aodkr:2,2,5",
@@ -20707,7 +20726,7 @@
    ],
    "exactAnswer": "k > 25/8",
    "slippedAnswer": "k > 3",
-   "s": 4.5
+   "s": 2.3
   },
   {
    "qid": "gen:aodkr:2,2,5",
@@ -20732,7 +20751,7 @@
    ],
    "exactAnswer": "k > 25/8",
    "slippedAnswer": "k > 15/4",
-   "s": 4.4
+   "s": 2.3
   },
   {
    "qid": "gen:aodkr:1,2,32",
@@ -20757,7 +20776,7 @@
    ],
    "exactAnswer": "k ≤ −16 or k ≥ 16",
    "slippedAnswer": "k ≤ −4 or k ≥ 4",
-   "s": 4.7
+   "s": 2.2
   },
   {
    "qid": "gen:aodk:1,6,4",
@@ -20782,7 +20801,7 @@
    ],
    "exactAnswer": "2/3",
    "slippedAnswer": "0",
-   "s": 3.7
+   "s": 1.9
   },
   {
    "qid": "gen:aodk:1,6,4",
@@ -20807,7 +20826,7 @@
    ],
    "exactAnswer": "2/3",
    "slippedAnswer": "5/7",
-   "s": 2.6
+   "s": 1.1
   },
   {
    "qid": "gen:disc:4,14",
@@ -20832,7 +20851,7 @@
    ],
    "exactAnswer": "0",
    "slippedAnswer": "1",
-   "s": 2.7
+   "s": 1.4
   },
   {
    "qid": "gen:disc:4,14",
@@ -20857,7 +20876,7 @@
    ],
    "exactAnswer": "0",
    "slippedAnswer": "2",
-   "s": 4.3
+   "s": 1.7
   },
   {
    "qid": "gen:disc:10,-1",
@@ -20882,7 +20901,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "1",
-   "s": 10.2
+   "s": 4.4
   },
   {
    "qid": "gen:disc:-9,-12",
@@ -20907,7 +20926,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "1",
-   "s": 11
+   "s": 4.9
   },
   {
    "qid": "gen:disc:-7,7",
@@ -20932,7 +20951,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "1",
-   "s": 14.6
+   "s": 7
   },
   {
    "qid": "gen:aodk:2,9,15",
@@ -20957,7 +20976,7 @@
    ],
    "exactAnswer": "25/4",
    "slippedAnswer": "6",
-   "s": 5.1
+   "s": 2.4
   },
   {
    "qid": "gen:aodk:2,9,15",
@@ -20982,7 +21001,7 @@
    ],
    "exactAnswer": "25/4",
    "slippedAnswer": "45/8",
-   "s": 2.9
+   "s": 1.2
   },
   {
    "qid": "gen:aodk:2,9,15",
@@ -21007,7 +21026,7 @@
    ],
    "exactAnswer": "25/4",
    "slippedAnswer": "25/12",
-   "s": 7.5
+   "s": 3.6
   },
   {
    "qid": "gen:ahvary:0,18",
@@ -21036,7 +21055,7 @@
    ],
    "exactAnswer": "inverse proportion",
    "slippedAnswer": "neither direct nor inverse proportion",
-   "s": 27.8
+   "s": 12.4
   },
   {
    "qid": "gen:ahvary:0,18",
@@ -21061,7 +21080,7 @@
    ],
    "exactAnswer": "inverse proportion",
    "slippedAnswer": "neither direct nor inverse proportion",
-   "s": 3.8
+   "s": 1.6
   },
   {
    "qid": "gen:ahvary:0,18",
@@ -21086,7 +21105,7 @@
    ],
    "exactAnswer": "inverse proportion",
    "slippedAnswer": "direct proportion",
-   "s": 5.5
+   "s": 2.6
   },
   {
    "qid": "gen:ahwork:14,19",
@@ -21112,7 +21131,7 @@
    ],
    "exactAnswer": "266/33",
    "slippedAnswer": "33/2",
-   "s": 6
+   "s": 2.2
   },
   {
    "qid": "gen:ahman:2,18,16,3",
@@ -21137,7 +21156,7 @@
    ],
    "exactAnswer": "96",
    "slippedAnswer": "128/3",
-   "s": 1
+   "s": 0.4
   },
   {
    "qid": "gen:ahwork:16,18",
@@ -21163,7 +21182,7 @@
    ],
    "exactAnswer": "144/17",
    "slippedAnswer": "17",
-   "s": 4.7
+   "s": 1.9
   },
   {
    "qid": "gen:ahcomp:1,71",
@@ -21189,7 +21208,7 @@
    ],
    "exactAnswer": "55",
    "slippedAnswer": "55/3",
-   "s": 1.5
+   "s": 0.6
   },
   {
    "qid": "gen:ahinv:10,24,5",
@@ -21214,7 +21233,7 @@
    ],
    "exactAnswer": "48",
    "slippedAnswer": "8",
-   "s": 1
+   "s": 0.4
   },
   {
    "qid": "gen:ahman:0,21,22,11",
@@ -21240,7 +21259,7 @@
    ],
    "exactAnswer": "42",
    "slippedAnswer": "42/11",
-   "s": 1
+   "s": 0.4
   },
   {
    "qid": "gen:ahcomp:0,26",
@@ -21266,7 +21285,7 @@
    ],
    "exactAnswer": "9",
    "slippedAnswer": "10",
-   "s": 2.1
+   "s": 0.5
   },
   {
    "qid": "gen:ahcomp:0,26",
@@ -21292,7 +21311,7 @@
    ],
    "exactAnswer": "9",
    "slippedAnswer": "1",
-   "s": 1.3
+   "s": 0.9
   },
   {
    "qid": "gen:ahcomp:1,196",
@@ -21318,7 +21337,7 @@
    ],
    "exactAnswer": "16",
    "slippedAnswer": "4/9",
-   "s": 1.9
+   "s": 0.5
   },
   {
    "qid": "gen:ahcomp:1,168",
@@ -21344,7 +21363,7 @@
    ],
    "exactAnswer": "12",
    "slippedAnswer": "40/3",
-   "s": 1.6
+   "s": 0.4
   },
   {
    "qid": "gen:ahcomp:1,168",
@@ -21370,7 +21389,7 @@
    ],
    "exactAnswer": "12",
    "slippedAnswer": "1/3",
-   "s": 1.2
+   "s": 0.5
   },
   {
    "qid": "gen:ahinv:12,27,6",
@@ -21395,7 +21414,7 @@
    ],
    "exactAnswer": "54",
    "slippedAnswer": "14",
-   "s": 1.1
+   "s": 0.4
   },
   {
    "qid": "gen:ahcomp:1,104",
@@ -21421,7 +21440,7 @@
    ],
    "exactAnswer": "27",
    "slippedAnswer": "3/14",
-   "s": 1.3
+   "s": 0.5
   },
   {
    "qid": "gen:ahman:2,21,25,5",
@@ -21446,7 +21465,7 @@
    ],
    "exactAnswer": "105",
    "slippedAnswer": "21",
-   "s": 1
+   "s": 0.4
   },
   {
    "qid": "gen:ahman:0,15,17,5",
@@ -21471,7 +21490,7 @@
    ],
    "exactAnswer": "51",
    "slippedAnswer": "21",
-   "s": 1.1
+   "s": 0.4
   },
   {
    "qid": "gen:alqtab:-2,0,6",
@@ -21496,7 +21515,7 @@
    ],
    "exactAnswer": "−2, 0",
    "slippedAnswer": "−2",
-   "s": 12.3
+   "s": 5
   },
   {
    "qid": "gen:alqline:1,-3,-3",
@@ -21522,7 +21541,7 @@
    ],
    "exactAnswer": "y = 3x + 3",
    "slippedAnswer": "y = −3x − 3",
-   "s": 46.6
+   "s": 17.8
   },
   {
    "qid": "gen:alqtab:-4,-1,-1",
@@ -21547,7 +21566,7 @@
    ],
    "exactAnswer": "−4, −1",
    "slippedAnswer": "−4",
-   "s": 11.5
+   "s": 4.2
   },
   {
    "qid": "gen:alqline:2,4,2",
@@ -21575,7 +21594,7 @@
    ],
    "exactAnswer": "y = −4x − 2",
    "slippedAnswer": "y = 4x + 2",
-   "s": 48
+   "s": 19.9
   },
   {
    "qid": "gen:alqline:2,4,2",
@@ -21601,7 +21620,7 @@
    ],
    "exactAnswer": "y = −4x − 2",
    "slippedAnswer": "y = 4x + 2",
-   "s": 43.4
+   "s": 20
   },
   {
    "qid": "gen:alqline:2,-3,-9",
@@ -21627,7 +21646,7 @@
    ],
    "exactAnswer": "y = 3x + 9",
    "slippedAnswer": "y = −3x − 9",
-   "s": 42.7
+   "s": 19.5
   },
   {
    "qid": "gen:alqline:1,5,2",
@@ -21655,7 +21674,7 @@
    ],
    "exactAnswer": "y = −5x − 2",
    "slippedAnswer": "y = 5x + 2",
-   "s": 55
+   "s": 22.6
   },
   {
    "qid": "gen:alqline:1,5,2",
@@ -21681,7 +21700,7 @@
    ],
    "exactAnswer": "y = −5x − 2",
    "slippedAnswer": "y = 5x + 2",
-   "s": 58.8
+   "s": 20
   },
   {
    "qid": "gen:alqtab:3,4,-3",
@@ -21706,7 +21725,7 @@
    ],
    "exactAnswer": "3, 4",
    "slippedAnswer": "3",
-   "s": 14.5
+   "s": 5.1
   },
   {
    "qid": "gen:alqline:2,2,2",
@@ -21734,7 +21753,7 @@
    ],
    "exactAnswer": "y = −2x − 2",
    "slippedAnswer": "y = 2x + 2",
-   "s": 52.4
+   "s": 21.4
   },
   {
    "qid": "gen:alqline:2,2,2",
@@ -21760,7 +21779,7 @@
    ],
    "exactAnswer": "y = −2x − 2",
    "slippedAnswer": "y = 2x + 2",
-   "s": 47.2
+   "s": 17.1
   },
   {
    "qid": "gen:alqline:1,-3,-9",
@@ -21786,7 +21805,7 @@
    ],
    "exactAnswer": "y = 3x + 9",
    "slippedAnswer": "y = −3x − 9",
-   "s": 43.2
+   "s": 19.4
   },
   {
    "qid": "gen:alqtab:-4,-3,4",
@@ -21811,7 +21830,7 @@
    ],
    "exactAnswer": "−4, −3",
    "slippedAnswer": "−4",
-   "s": 10.6
+   "s": 4.9
   },
   {
    "qid": "gen:alqline:2,-4,9",
@@ -21839,7 +21858,7 @@
    ],
    "exactAnswer": "y = 4x − 9",
    "slippedAnswer": "y = 4x + 9",
-   "s": 42.6
+   "s": 18.9
   },
   {
    "qid": "gen:alqline:2,-4,9",
@@ -21865,7 +21884,7 @@
    ],
    "exactAnswer": "y = 4x − 9",
    "slippedAnswer": "y = −4x + 9",
-   "s": 39.7
+   "s": 19.3
   },
   {
    "qid": "gen:alqline:2,-1,-7",
@@ -21891,7 +21910,7 @@
    ],
    "exactAnswer": "y = x + 7",
    "slippedAnswer": "y = −x − 7",
-   "s": 42.2
+   "s": 19.5
   },
   {
    "qid": "gen:alqtab:0,4,-5",
@@ -21916,7 +21935,7 @@
    ],
    "exactAnswer": "0, 4",
    "slippedAnswer": "0",
-   "s": 11.1
+   "s": 5.1
   },
   {
    "qid": "gen:alqtab:1,3,4",
@@ -21941,7 +21960,7 @@
    ],
    "exactAnswer": "1, 3",
    "slippedAnswer": "1",
-   "s": 11.4
+   "s": 4.6
   },
   {
    "qid": "gen:avpmiss:7,13,7,1",
@@ -21967,7 +21986,7 @@
    ],
    "exactAnswer": "13",
    "slippedAnswer": "1/7",
-   "s": 1.5
+   "s": 0.6
   },
   {
    "qid": "gen:avdirv:2,4,2,1",
@@ -21993,7 +22012,7 @@
    ],
    "exactAnswer": "No, x and y do not vary directly",
    "slippedAnswer": "Yes, x and y vary directly",
-   "s": 8.7
+   "s": 3.3
   },
   {
    "qid": "gen:prop:6,14,8",
@@ -22018,7 +22037,7 @@
    ],
    "exactAnswer": "112",
    "slippedAnswer": "32",
-   "s": 1.4
+   "s": 0.5
   },
   {
    "qid": "gen:prop:6,14,8",
@@ -22043,7 +22062,7 @@
    ],
    "exactAnswer": "112",
    "slippedAnswer": "63",
-   "s": 1.9
+   "s": 0.8
   },
   {
    "qid": "gen:avpmiss:5,14,7,1",
@@ -22069,7 +22088,7 @@
    ],
    "exactAnswer": "14",
    "slippedAnswer": "8/7",
-   "s": 1.5
+   "s": 0.6
   },
   {
    "qid": "gen:avdirv:2,3,7,2",
@@ -22095,7 +22114,7 @@
    ],
    "exactAnswer": "No, x and y do not vary directly",
    "slippedAnswer": "Yes, x and y vary directly",
-   "s": 11.3
+   "s": 4.4
   },
   {
    "qid": "gen:avdirv:2,3,7,2",
@@ -22121,7 +22140,7 @@
    ],
    "exactAnswer": "No, x and y do not vary directly",
    "slippedAnswer": "Yes, x and y vary directly",
-   "s": 8.3
+   "s": 3.4
   },
   {
    "qid": "gen:prop:7,4,6",
@@ -22146,7 +22165,7 @@
    ],
    "exactAnswer": "24",
    "slippedAnswer": "28",
-   "s": 0.7
+   "s": 0.3
   },
   {
    "qid": "gen:prop:7,4,6",
@@ -22171,7 +22190,7 @@
    ],
    "exactAnswer": "24",
    "slippedAnswer": "98/3",
-   "s": 1.5
+   "s": 0.6
   },
   {
    "qid": "gen:prop:5,12,3",
@@ -22196,7 +22215,7 @@
    ],
    "exactAnswer": "36",
    "slippedAnswer": "100",
-   "s": 1.5
+   "s": 0.6
   },
   {
    "qid": "gen:avprop:11,3,6,0",
@@ -22222,7 +22241,7 @@
    ],
    "exactAnswer": "Yes, they are in proportion",
    "slippedAnswer": "No, they are not in proportion",
-   "s": 3
+   "s": 1.3
   },
   {
    "qid": "gen:prop:2,8,4",
@@ -22247,7 +22266,7 @@
    ],
    "exactAnswer": "32",
    "slippedAnswer": "36",
-   "s": 0.9
+   "s": 0.3
   },
   {
    "qid": "gen:prop:2,8,4",
@@ -22272,7 +22291,7 @@
    ],
    "exactAnswer": "32",
    "slippedAnswer": "8",
-   "s": 1.4
+   "s": 0.6
   },
   {
    "qid": "gen:prop:6,15,8",
@@ -22297,7 +22316,7 @@
    ],
    "exactAnswer": "120",
    "slippedAnswer": "40",
-   "s": 0.8
+   "s": 0.4
   },
   {
    "qid": "gen:prop:6,15,8",
@@ -22322,7 +22341,7 @@
    ],
    "exactAnswer": "120",
    "slippedAnswer": "135/2",
-   "s": 1.6
+   "s": 0.7
   },
   {
    "qid": "gen:prop:5,14,2",
@@ -22347,7 +22366,7 @@
    ],
    "exactAnswer": "28",
    "slippedAnswer": "8",
-   "s": 0.8
+   "s": 0.4
   },
   {
    "qid": "gen:prop:5,14,2",
@@ -22372,7 +22391,7 @@
    ],
    "exactAnswer": "28",
    "slippedAnswer": "175",
-   "s": 1.8
+   "s": 0.8
   },
   {
    "qid": "gen:avprop:11,6,6,0",
@@ -22398,7 +22417,7 @@
    ],
    "exactAnswer": "Yes, they are in proportion",
    "slippedAnswer": "No, they are not in proportion",
-   "s": 3.2
+   "s": 1.2
   },
   {
    "qid": "gen:avpmiss:4,5,4,3",
@@ -22423,7 +22442,7 @@
    ],
    "exactAnswer": "20",
    "slippedAnswer": "15/2",
-   "s": 1
+   "s": 0.5
   },
   {
    "qid": "gen:prop:3,15,7",
@@ -22448,7 +22467,7 @@
    ],
    "exactAnswer": "105",
    "slippedAnswer": "35",
-   "s": 1.2
+   "s": 0.3
   },
   {
    "qid": "gen:prop:3,15,7",
@@ -22473,7 +22492,7 @@
    ],
    "exactAnswer": "105",
    "slippedAnswer": "135/7",
-   "s": 1.8
+   "s": 0.8
   },
   {
    "qid": "gen:apmmod:1,5,5,2,6,1,1,2",
@@ -22498,7 +22517,7 @@
    ],
    "exactAnswer": "[[79, 41], [53, 25]]",
    "slippedAnswer": "[[79, 31], [33, 15]]",
-   "s": 14.5
+   "s": 6.2
   },
   {
    "qid": "gen:apmmod:1,5,5,2,6,1,1,2",
@@ -22523,7 +22542,7 @@
    ],
    "exactAnswer": "[[79, 41], [53, 25]]",
    "slippedAnswer": "[[89, 49], [59, 28]]",
-   "s": 14.5
+   "s": 7.2
   },
   {
    "qid": "gen:apmeq:2,-2,-4,5",
@@ -22548,7 +22567,7 @@
    ],
    "exactAnswer": "(-2, -4, 5)",
    "slippedAnswer": "(-2, 4, 5)",
-   "s": 14.8
+   "s": 6.6
   },
   {
    "qid": "gen:apmeq:2,0,1,3",
@@ -22573,7 +22592,7 @@
    ],
    "exactAnswer": "(0, 1, 3)",
    "slippedAnswer": "(0, 1, -5)",
-   "s": 14.9
+   "s": 7
   },
   {
    "qid": "gen:apmeq:2,-1,-5,-2",
@@ -22598,7 +22617,7 @@
    ],
    "exactAnswer": "(-1, -5, -2)",
    "slippedAnswer": "(-1, 5, -2)",
-   "s": 9.8
+   "s": 4.5
   },
   {
    "qid": "gen:apmeq:2,-1,-5,-2",
@@ -22623,7 +22642,7 @@
    ],
    "exactAnswer": "(-1, -5, -2)",
    "slippedAnswer": "(-1, -5, -10)",
-   "s": 10.1
+   "s": 4.8
   },
   {
    "qid": "gen:apmeq:2,0,-4,1",
@@ -22648,7 +22667,7 @@
    ],
    "exactAnswer": "(0, -4, 1)",
    "slippedAnswer": "(0, 4, 1)",
-   "s": 10.2
+   "s": 5
   },
   {
    "qid": "gen:apmeq:2,0,-4,1",
@@ -22673,7 +22692,7 @@
    ],
    "exactAnswer": "(0, -4, 1)",
    "slippedAnswer": "(0, -4, -7)",
-   "s": 10
+   "s": 4.8
   },
   {
    "qid": "gen:apmmul:2,-1,-2,4,-3,0,4,2",
@@ -22698,7 +22717,7 @@
    ],
    "exactAnswer": "[[-10, -2], [22, 8]]",
    "slippedAnswer": "[[10, 2], [22, 8]]",
-   "s": 19.8
+   "s": 9.4
   },
   {
    "qid": "gen:apmmul:2,-1,-2,4,-3,0,4,2",
@@ -22723,7 +22742,7 @@
    ],
    "exactAnswer": "[[-10, -2], [22, 8]]",
    "slippedAnswer": "[[-10, -2], [12, 8]]",
-   "s": 12
+   "s": 5.3
   },
   {
    "qid": "gen:apmmul:2,-1,-2,4,-3,0,4,2",
@@ -22748,7 +22767,7 @@
    ],
    "exactAnswer": "[[-10, -2], [22, 8]]",
    "slippedAnswer": "[[-10, -2], [26, 8]]",
-   "s": 12.5
+   "s": 5.1
   },
   {
    "qid": "gen:apmmul:-1,-3,-3,1,4,4,-1,-2",
@@ -22773,7 +22792,7 @@
    ],
    "exactAnswer": "[[-1, 2], [-13, -14]]",
    "slippedAnswer": "[[7, 10], [13, 14]]",
-   "s": 20.6
+   "s": 9.5
   },
   {
    "qid": "gen:apmmul:-1,-3,-3,1,4,4,-1,-2",
@@ -22798,7 +22817,7 @@
    ],
    "exactAnswer": "[[-1, 2], [-13, -14]]",
    "slippedAnswer": "[[-7, -10], [-13, -14]]",
-   "s": 13
+   "s": 5.1
   },
   {
    "qid": "gen:apmeq:2,-5,3,-5",
@@ -22823,7 +22842,7 @@
    ],
    "exactAnswer": "(-5, 3, -5)",
    "slippedAnswer": "(-5, 3, -13)",
-   "s": 10.4
+   "s": 4.5
   },
   {
    "qid": "gen:apmeq:2,-4,-6,-5",
@@ -22848,7 +22867,7 @@
    ],
    "exactAnswer": "(-4, -6, -5)",
    "slippedAnswer": "(-4, 6, -5)",
-   "s": 10.6
+   "s": 4.7
   },
   {
    "qid": "gen:apmeq:2,-4,-6,-5",
@@ -22873,7 +22892,7 @@
    ],
    "exactAnswer": "(-4, -6, -5)",
    "slippedAnswer": "(-4, -6, -13)",
-   "s": 11
+   "s": 4.4
   },
   {
    "qid": "gen:apmlin:3,1,2,3,0,-1,-3,-6,-5,0",
@@ -22898,7 +22917,7 @@
    ],
    "exactAnswer": "[[2, 3], [0, -1]]",
    "slippedAnswer": "[[2, 3], [0, 1]]",
-   "s": 35.9
+   "s": 15.3
   },
   {
    "qid": "gen:apmcost:3,3,7,9,3,8,6,7,5",
@@ -22923,7 +22942,7 @@
    ],
    "exactAnswer": "[[770], [1180]]",
    "slippedAnswer": "[[670], [1180]]",
-   "s": 11.6
+   "s": 4.9
   },
   {
    "qid": "gen:apmeq:2,6,-6,4",
@@ -22948,7 +22967,7 @@
    ],
    "exactAnswer": "(6, -6, 4)",
    "slippedAnswer": "(6, 6, 4)",
-   "s": 9.9
+   "s": 4.2
   },
   {
    "qid": "gen:apmlin:3,0,0,-2,-4,-1,-2,-4,6,-3",
@@ -22973,7 +22992,7 @@
    ],
    "exactAnswer": "[[0, -2], [-4, -1]]",
    "slippedAnswer": "[[0, 2], [4, 1]]",
-   "s": 36.6
+   "s": 14
   },
   {
    "qid": "gen:apmlin:3,0,0,-2,-4,-1,-2,-4,6,-3",
@@ -22998,7 +23017,7 @@
    ],
    "exactAnswer": "[[0, -2], [-4, -1]]",
    "slippedAnswer": "[[-4/3, -14/3], [-4, -3]]",
-   "s": 22.1
+   "s": 9.8
   },
   {
    "qid": "gen:apmeq:2,6,4,0",
@@ -23023,7 +23042,7 @@
    ],
    "exactAnswer": "(6, 4, 0)",
    "slippedAnswer": "(6, 4, -8)",
-   "s": 10.9
+   "s": 4.6
   },
   {
    "qid": "gen:aqtrab:4,3,1,2,1,0,2,4",
@@ -23048,7 +23067,7 @@
    ],
    "exactAnswer": "[[10, 5], [12, 8]]",
    "slippedAnswer": "[[10, 5], [15, 8]]",
-   "s": 6.7
+   "s": 2.7
   },
   {
    "qid": "gen:aqtrab:-1,1,-2,-3,4,-3,-2,0",
@@ -23073,7 +23092,7 @@
    ],
    "exactAnswer": "[[-6, -2], [3, 6]]",
    "slippedAnswer": "[[6, 14], [3, 6]]",
-   "s": 13.9
+   "s": 4.7
   },
   {
    "qid": "gen:aqtrab:-1,1,-2,-3,4,-3,-2,0",
@@ -23098,7 +23117,7 @@
    ],
    "exactAnswer": "[[-6, -2], [3, 6]]",
    "slippedAnswer": "[[-6, -14], [3, 6]]",
-   "s": 5.4
+   "s": 3.3
   },
   {
    "qid": "gen:aqtrab:0,4,1,2,4,4,1,4",
@@ -23123,7 +23142,7 @@
    ],
    "exactAnswer": "[[4, 6], [16, 12]]",
    "slippedAnswer": "[[4, 6], [20, 12]]",
-   "s": 4
+   "s": 1.9
   },
   {
    "qid": "gen:aqtrab:-3,1,2,3,3,-3,2,-1",
@@ -23148,7 +23167,7 @@
    ],
    "exactAnswer": "[[-7, 12], [8, -9]]",
    "slippedAnswer": "[[11, 12], [10, 9]]",
-   "s": 9.8
+   "s": 4.1
   },
   {
    "qid": "gen:aqtrab:-3,1,2,3,3,-3,2,-1",
@@ -23173,7 +23192,7 @@
    ],
    "exactAnswer": "[[-7, 12], [8, -9]]",
    "slippedAnswer": "[[-11, 12], [8, -9]]",
-   "s": 5.1
+   "s": 2.2
   },
   {
    "qid": "gen:aqtrab:-2,-1,-2,2,-2,-1,-3,0",
@@ -23198,7 +23217,7 @@
    ],
    "exactAnswer": "[[7, -2], [2, 2]]",
    "slippedAnswer": "[[7, 10], [2, 2]]",
-   "s": 7.2
+   "s": 3.2
   },
   {
    "qid": "gen:aqtrab:1,-2,-2,-2,0,4,-2,3",
@@ -23223,7 +23242,7 @@
    ],
    "exactAnswer": "[[4, 4], [-2, -14]]",
    "slippedAnswer": "[[4, 4], [10, 14]]",
-   "s": 10
+   "s": 4.3
   },
   {
    "qid": "gen:aqtrab:-2,1,1,3,0,1,-3,2",
@@ -23248,7 +23267,7 @@
    ],
    "exactAnswer": "[[-3, -9], [0, 7]]",
    "slippedAnswer": "[[3, 9], [4, 7]]",
-   "s": 10.8
+   "s": 5
   },
   {
    "qid": "gen:aqtrab:-2,1,1,3,0,1,-3,2",
@@ -23273,7 +23292,7 @@
    ],
    "exactAnswer": "[[-3, -9], [0, 7]]",
    "slippedAnswer": "[[-3, -9], [-4, 7]]",
-   "s": 4.4
+   "s": 1.9
   },
   {
    "qid": "gen:aqtrab:-1,-1,0,-2,2,-1,2,-1",
@@ -23298,7 +23317,7 @@
    ],
    "exactAnswer": "[[-4, -4], [2, 2]]",
    "slippedAnswer": "[[4, 4], [2, 2]]",
-   "s": 8.9
+   "s": 4.5
   },
   {
    "qid": "gen:aqtrab:2,1,2,2,-2,-3,-1,-1",
@@ -23323,7 +23342,7 @@
    ],
    "exactAnswer": "[[-5, -6], [-7, -8]]",
    "slippedAnswer": "[[5, 6], [7, 8]]",
-   "s": 9.1
+   "s": 4.9
   },
   {
    "qid": "gen:aqtrab:1,4,3,-1,-1,0,1,1",
@@ -23348,7 +23367,7 @@
    ],
    "exactAnswer": "[[3, -4], [4, -1]]",
    "slippedAnswer": "[[5, 4], [4, 1]]",
-   "s": 9.4
+   "s": 4.3
   },
   {
    "qid": "gen:aqtrab:1,4,3,-1,-1,0,1,1",
@@ -23373,7 +23392,7 @@
    ],
    "exactAnswer": "[[3, -4], [4, -1]]",
    "slippedAnswer": "[[-5, -4], [4, -1]]",
-   "s": 4.2
+   "s": 2
   },
   {
    "qid": "gen:aqtrab:-3,4,-3,-3,-3,4,4,-1",
@@ -23398,7 +23417,7 @@
    ],
    "exactAnswer": "[[25, -3], [-16, -9]]",
    "slippedAnswer": "[[25, 21], [16, 15]]",
-   "s": 10.8
+   "s": 4.7
   },
   {
    "qid": "gen:aqtrab:-3,4,-3,-3,-3,4,4,-1",
@@ -23423,7 +23442,7 @@
    ],
    "exactAnswer": "[[25, -3], [-16, -9]]",
    "slippedAnswer": "[[25, -3], [-16, -15]]",
-   "s": 11.3
+   "s": 4.8
   },
   {
    "qid": "gen:aqtrab:-3,4,-3,-3,-3,4,4,-1",
@@ -23446,7 +23465,7 @@
    "lessons": [],
    "exactAnswer": "[[25, -3], [-16, -9]]",
    "slippedAnswer": "[[15, -3], [-16, -9]]",
-   "s": 11.4
+   "s": 5.1
   },
   {
    "qid": "gen:aqtrab:-3,4,-3,-3,-3,4,4,-1",
@@ -23471,7 +23490,7 @@
    ],
    "exactAnswer": "[[25, -3], [-16, -9]]",
    "slippedAnswer": "[[29, -3], [-16, -9]]",
-   "s": 7
+   "s": 3
   },
   {
    "qid": "gen:aqtrab:-3,1,4,4,0,1,3,4",
@@ -23496,7 +23515,7 @@
    ],
    "exactAnswer": "[[3, 12], [1, 20]]",
    "slippedAnswer": "[[3, 12], [7, 20]]",
-   "s": 9.7
+   "s": 3.8
   },
   {
    "qid": "gen:aqtrab:-3,1,4,4,0,1,3,4",
@@ -23521,7 +23540,7 @@
    ],
    "exactAnswer": "[[3, 12], [1, 20]]",
    "slippedAnswer": "[[3, 12], [-7, 20]]",
-   "s": 6.7
+   "s": 2.9
   },
   {
    "qid": "gen:aqtrab:-3,1,4,4,0,1,3,4",
@@ -23544,7 +23563,7 @@
    "lessons": [],
    "exactAnswer": "[[3, 12], [1, 20]]",
    "slippedAnswer": "[[3, 12], [1, 10]]",
-   "s": 11.3
+   "s": 5
   },
   {
    "qid": "gen:aqtrab:-3,1,4,4,0,1,3,4",
@@ -23569,7 +23588,7 @@
    ],
    "exactAnswer": "[[3, 12], [1, 20]]",
    "slippedAnswer": "[[3, 15], [1, 24]]",
-   "s": 6.2
+   "s": 2.6
   },
   {
    "qid": "gen:aqtrab:-3,-3,3,3,3,0,4,-1",
@@ -23594,7 +23613,7 @@
    ],
    "exactAnswer": "[[-21, 21], [3, -3]]",
    "slippedAnswer": "[[21, 21], [3, 3]]",
-   "s": 9.3
+   "s": 3.8
   },
   {
    "qid": "gen:aqtrab:-3,-3,3,3,3,0,4,-1",
@@ -23617,7 +23636,7 @@
    "lessons": [],
    "exactAnswer": "[[-21, 21], [3, -3]]",
    "slippedAnswer": "[[-21, 11], [3, -3]]",
-   "s": 9
+   "s": 3.9
   },
   {
    "qid": "gen:aqtrab:-3,-3,3,3,3,0,4,-1",
@@ -23642,7 +23661,7 @@
    ],
    "exactAnswer": "[[-21, 21], [3, -3]]",
    "slippedAnswer": "[[-21, 27], [3, -3]]",
-   "s": 4.8
+   "s": 1.9
   },
   {
    "qid": "gen:aqtrab:-3,-3,-1,2,-2,4,4,3",
@@ -23667,7 +23686,7 @@
    ],
    "exactAnswer": "[[-6, 10], [-21, 2]]",
    "slippedAnswer": "[[18, 10], [21, 10]]",
-   "s": 12.6
+   "s": 4.2
   },
   {
    "qid": "gen:aqtrab:-3,-3,-1,2,-2,4,4,3",
@@ -23692,7 +23711,7 @@
    ],
    "exactAnswer": "[[-6, 10], [-21, 2]]",
    "slippedAnswer": "[[-6, 10], [-21, -10]]",
-   "s": 13.1
+   "s": 4
   },
   {
    "qid": "gen:ambptc:1,6,7,0,2",
@@ -23715,7 +23734,7 @@
    "lessons": [],
    "exactAnswer": "AD does not bisect ∠BAC",
    "slippedAnswer": "It cannot be decided without measuring an angle",
-   "s": 2.8
+   "s": 1.2
   },
   {
    "qid": "gen:ambpt:0,12,9,20",
@@ -23740,7 +23759,7 @@
    ],
    "exactAnswer": "15",
    "slippedAnswer": "35",
-   "s": 6.1
+   "s": 2.9
   },
   {
    "qid": "gen:amsimang:1,35,25",
@@ -23765,7 +23784,7 @@
    ],
    "exactAnswer": "120",
    "slippedAnswer": "130",
-   "s": 3.1
+   "s": 1.7
   },
   {
    "qid": "gen:ambptc:0,3,5,2,2",
@@ -23788,7 +23807,7 @@
    "lessons": [],
    "exactAnswer": "DE is not parallel to BC",
    "slippedAnswer": "It cannot be decided without measuring an angle",
-   "s": 1.6
+   "s": 0.6
   },
   {
    "qid": "gen:amsarea:0,2,5,15",
@@ -23813,7 +23832,7 @@
    ],
    "exactAnswer": "375",
    "slippedAnswer": "450",
-   "s": 2.9
+   "s": 1
   },
   {
    "qid": "gen:amsarea:0,2,5,15",
@@ -23838,7 +23857,7 @@
    ],
    "exactAnswer": "375",
    "slippedAnswer": "150",
-   "s": 2.8
+   "s": 1.4
   },
   {
    "qid": "gen:ambptc:0,4,9,1,0",
@@ -23863,7 +23882,7 @@
    ],
    "exactAnswer": "DE ∥ BC (by the converse of the basic proportionality theorem)",
    "slippedAnswer": "DE is not parallel to BC",
-   "s": 2.4
+   "s": 1.1
   },
   {
    "qid": "gen:ambptc:0,4,9,1,0",
@@ -23886,7 +23905,7 @@
    "lessons": [],
    "exactAnswer": "DE ∥ BC (by the converse of the basic proportionality theorem)",
    "slippedAnswer": "DE is not parallel to BC",
-   "s": 4.6
+   "s": 1.9
   },
   {
    "qid": "gen:ambptc:0,4,9,1,0",
@@ -23911,7 +23930,7 @@
    ],
    "exactAnswer": "DE ∥ BC (by the converse of the basic proportionality theorem)",
    "slippedAnswer": "DE is not parallel to BC",
-   "s": 4.3
+   "s": 1.5
   },
   {
    "qid": "gen:ambptc:0,4,9,1,0",
@@ -23936,7 +23955,7 @@
    ],
    "exactAnswer": "DE ∥ BC (by the converse of the basic proportionality theorem)",
    "slippedAnswer": "DE is not parallel to BC",
-   "s": 3.7
+   "s": 1.4
   },
   {
    "qid": "gen:ambptc:0,4,9,1,0",
@@ -23959,7 +23978,7 @@
    "lessons": [],
    "exactAnswer": "DE ∥ BC (by the converse of the basic proportionality theorem)",
    "slippedAnswer": "It cannot be decided without measuring an angle",
-   "s": 1
+   "s": 0.5
   },
   {
    "qid": "gen:amsimang:0,65,70",
@@ -23984,7 +24003,7 @@
    ],
    "exactAnswer": "45",
    "slippedAnswer": "155",
-   "s": 1.9
+   "s": 0.9
   },
   {
    "qid": "gen:ambpt:0,1,8,5",
@@ -24007,7 +24026,7 @@
    "lessons": [],
    "exactAnswer": "40",
    "slippedAnswer": "45",
-   "s": 0.6
+   "s": 0.3
   },
   {
    "qid": "gen:ambpt:0,1,8,5",
@@ -24032,7 +24051,7 @@
    ],
    "exactAnswer": "40",
    "slippedAnswer": "45",
-   "s": 3.3
+   "s": 2
   },
   {
    "qid": "gen:amsarea:1,8,9,7",
@@ -24055,7 +24074,7 @@
    "lessons": [],
    "exactAnswer": "36",
    "slippedAnswer": "32",
-   "s": 2.9
+   "s": 2.1
   },
   {
    "qid": "gen:amsarea:1,8,9,7",
@@ -24080,7 +24099,7 @@
    ],
    "exactAnswer": "36",
    "slippedAnswer": "81/2",
-   "s": 2
+   "s": 1.1
   },
   {
    "qid": "gen:ambptc:1,7,8,2,1",
@@ -24103,7 +24122,7 @@
    "lessons": [],
    "exactAnswer": "AD does not bisect ∠BAC",
    "slippedAnswer": "It cannot be decided without measuring an angle",
-   "s": 1
+   "s": 0.5
   },
   {
    "qid": "gen:ambptc:0,8,9,0,1",
@@ -24126,7 +24145,7 @@
    "lessons": [],
    "exactAnswer": "DE is not parallel to BC",
    "slippedAnswer": "It cannot be decided without measuring an angle",
-   "s": 1.9
+   "s": 0.9
   },
   {
    "qid": "gen:amalt:2,8,3,28",
@@ -24151,7 +24170,7 @@
    ],
    "exactAnswer": "21/2",
    "slippedAnswer": "10",
-   "s": 2.6
+   "s": 1.2
   },
   {
    "qid": "gen:amalt:2,8,3,28",
@@ -24176,7 +24195,7 @@
    ],
    "exactAnswer": "21/2",
    "slippedAnswer": "3",
-   "s": 2.9
+   "s": 1.1
   },
   {
    "qid": "gen:amsarea:1,3,8,2",
@@ -24199,7 +24218,7 @@
    "lessons": [],
    "exactAnswer": "24",
    "slippedAnswer": "23.8117617996",
-   "s": 3.8
+   "s": 1.7
   },
   {
    "qid": "gen:amsarea:1,3,8,2",
@@ -24224,7 +24243,7 @@
    ],
    "exactAnswer": "24",
    "slippedAnswer": "64",
-   "s": 2.1
+   "s": 1
   },
   {
    "qid": "gen:amalt:0,7,6,20",
@@ -24249,7 +24268,7 @@
    ],
    "exactAnswer": "120/7",
    "slippedAnswer": "17",
-   "s": 2.1
+   "s": 0.9
   },
   {
    "qid": "gen:amcrit:3,12,0",
@@ -24275,122 +24294,132 @@
    ],
    "exactAnswer": "AAS",
    "slippedAnswer": "ASA",
-   "s": 2.9
+   "s": 1.7
   },
   {
    "qid": "gen:amabis:0,9,13,11",
    "slip": "dropCarry",
    "skill": "MATH.geometry.triangle-proof",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
    "passed": false,
-   "end": "escalate",
-   "questions": 17,
-   "questionsToReturn": 7,
-   "questionsToRecovery": null,
+   "end": "solved_after_help",
+   "questions": 16,
+   "questionsToReturn": 13,
+   "questionsToRecovery": 13,
    "stuck": 0,
-   "failure": "did not find the gap: dropping a carry in column addition",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "failure": "returned after more than 8 questions",
+   "gapQuestion": "gen:addr:66,15",
+   "fittingLesson": "MATH.number.addition-regroup",
+   "checkQuestion": "gen:addr:19,29",
+   "lessons": [
+    "MATH.number.addition-regroup"
+   ],
    "exactAnswer": "9/2",
    "slippedAnswer": "33/4",
-   "s": 1.5
+   "s": 1.7
   },
   {
    "qid": "gen:amabis:0,9,13,11",
    "slip": "halfOdd",
    "skill": "MATH.geometry.triangle-proof",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 17,
-   "questionsToReturn": 7,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
    "stuck": 0,
-   "failure": "did not find the gap: division that doesn't come out whole",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "failure": null,
+   "gapQuestion": "gen:aiddiv:48,1,25,0",
+   "fittingLesson": "MATH.number.fraction-multiply",
+   "checkQuestion": "gen:aiddiv:74,1,10,0",
+   "lessons": [
+    "MATH.number.fraction-multiply"
+   ],
    "exactAnswer": "9/2",
    "slippedAnswer": "4",
-   "s": 1.2
+   "s": 0.6
   },
   {
    "qid": "gen:amabis:0,9,13,11",
    "slip": "nextMultiple",
    "skill": "MATH.geometry.triangle-proof",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 17,
-   "questionsToReturn": 7,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "questionsToReturn": 5,
+   "questionsToRecovery": 5,
    "stuck": 0,
-   "failure": "did not find the gap: recalling the next multiple in the same times table",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "failure": null,
+   "gapQuestion": "gen:mul:11,9",
+   "fittingLesson": "MATH.number.multiplication-tables",
+   "checkQuestion": "gen:mul:9,11",
+   "lessons": [
+    "MATH.number.multiplication-tables"
+   ],
    "exactAnswer": "9/2",
    "slippedAnswer": "54/11",
-   "s": 1.1
+   "s": 0.5
   },
   {
    "qid": "gen:amabis:0,7,3,5",
    "slip": "halfOdd",
    "skill": "MATH.geometry.triangle-proof",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 17,
-   "questionsToReturn": 7,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
    "stuck": 0,
-   "failure": "did not find the gap: division that doesn't come out whole",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "failure": null,
+   "gapQuestion": "gen:aiddiv:9,1,30,0",
+   "fittingLesson": "MATH.number.fraction-multiply",
+   "checkQuestion": "gen:aiddiv:68,1,10,0",
+   "lessons": [
+    "MATH.number.fraction-multiply"
+   ],
    "exactAnswer": "7/2",
    "slippedAnswer": "3",
-   "s": 1
+   "s": 0.6
   },
   {
    "qid": "gen:amabis:0,7,3,5",
    "slip": "nextMultiple",
    "skill": "MATH.geometry.triangle-proof",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 17,
-   "questionsToReturn": 7,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "questionsToReturn": 5,
+   "questionsToRecovery": 5,
    "stuck": 0,
-   "failure": "did not find the gap: recalling the next multiple in the same times table",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "failure": null,
+   "gapQuestion": "gen:mul:5,7",
+   "fittingLesson": "MATH.number.multiplication-tables",
+   "checkQuestion": "gen:mul:7,5",
+   "lessons": [
+    "MATH.number.multiplication-tables"
+   ],
    "exactAnswer": "7/2",
    "slippedAnswer": "4",
-   "s": 0.8
+   "s": 0.5
   },
   {
    "qid": "gen:amcrit:4,12,11",
@@ -24439,53 +24468,57 @@
    ],
    "exactAnswer": "ASA",
    "slippedAnswer": "AAS",
-   "s": 2.7
+   "s": 1.2
   },
   {
    "qid": "gen:amabis:1,5,15,9",
    "slip": "skipTensProduct",
    "skill": "MATH.geometry.triangle-proof",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 17,
-   "questionsToReturn": 7,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "questionsToReturn": 5,
+   "questionsToRecovery": 5,
    "stuck": 0,
-   "failure": "did not find the gap: multiplying just the units digit of the larger number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "failure": null,
+   "gapQuestion": "gen:mmul:18,3",
+   "fittingLesson": "MATH.number.multi-multiplication",
+   "checkQuestion": "gen:mmul:16,3",
+   "lessons": [
+    "MATH.number.multi-multiplication"
+   ],
    "exactAnswer": "27",
    "slippedAnswer": "9",
-   "s": 1.6
+   "s": 0.5
   },
   {
    "qid": "gen:amabis:1,8,2,10",
    "slip": "halfOdd",
    "skill": "MATH.geometry.triangle-proof",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 17,
-   "questionsToReturn": 7,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
    "stuck": 0,
-   "failure": "did not find the gap: division that doesn't come out whole",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "failure": null,
+   "gapQuestion": "gen:aiddiv:9,1,30,0",
+   "fittingLesson": "MATH.number.fraction-multiply",
+   "checkQuestion": "gen:aiddiv:68,1,10,0",
+   "lessons": [
+    "MATH.number.fraction-multiply"
+   ],
    "exactAnswer": "5/2",
    "slippedAnswer": "2",
-   "s": 1.6
+   "s": 0.5
   },
   {
    "qid": "gen:amcrit:3,12,5",
@@ -24511,55 +24544,57 @@
    ],
    "exactAnswer": "AAS",
    "slippedAnswer": "ASA",
-   "s": 2.4
+   "s": 1.3
   },
   {
    "qid": "gen:amabis:0,13,12,8",
    "slip": "halfOdd",
    "skill": "MATH.geometry.triangle-proof",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 16,
-   "questionsToReturn": 10,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 10,
+   "questionsToReturn": 7,
+   "questionsToRecovery": 7,
    "stuck": 0,
-   "failure": "did not find the gap: division that doesn't come out whole",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:aiddiv:48,1,25,0",
+   "fittingLesson": "MATH.number.fraction-multiply",
+   "checkQuestion": "gen:aiddiv:74,1,10,0",
    "lessons": [
-    "MATH.geometry.triangle-proof"
+    "MATH.number.fraction-multiply"
    ],
    "exactAnswer": "104/25",
    "slippedAnswer": "4",
-   "s": 3.4
+   "s": 1.8
   },
   {
    "qid": "gen:amabis:0,13,12,8",
    "slip": "skipTensProduct",
    "skill": "MATH.geometry.triangle-proof",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 17,
-   "questionsToReturn": 7,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "questionsToReturn": 5,
+   "questionsToRecovery": 5,
    "stuck": 0,
-   "failure": "did not find the gap: multiplying just the units digit of the larger number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "failure": null,
+   "gapQuestion": "gen:mmul:18,3",
+   "fittingLesson": "MATH.number.multi-multiplication",
+   "checkQuestion": "gen:mmul:16,3",
+   "lessons": [
+    "MATH.number.multi-multiplication"
+   ],
    "exactAnswer": "104/25",
    "slippedAnswer": "24/25",
-   "s": 1.3
+   "s": 0.5
   },
   {
    "qid": "gen:amcrit:5,10,4",
@@ -24582,7 +24617,7 @@
    "lessons": [],
    "exactAnswer": "None of these: the facts are not enough",
    "slippedAnswer": "SAS",
-   "s": 0.9
+   "s": 0.4
   },
   {
    "qid": "gen:amcrit:4,3,4",
@@ -24631,30 +24666,32 @@
    ],
    "exactAnswer": "AAS",
    "slippedAnswer": "ASA",
-   "s": 2.3
+   "s": 1.6
   },
   {
    "qid": "gen:amabis:1,10,6,12",
    "slip": "halfOdd",
    "skill": "MATH.geometry.triangle-proof",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 17,
-   "questionsToReturn": 7,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
    "stuck": 0,
-   "failure": "did not find the gap: division that doesn't come out whole",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "failure": null,
+   "gapQuestion": "gen:aiddiv:74,1,10,0",
+   "fittingLesson": "MATH.number.fraction-multiply",
+   "checkQuestion": "gen:aiddiv:68,1,10,0",
+   "lessons": [
+    "MATH.number.fraction-multiply"
+   ],
    "exactAnswer": "36/5",
    "slippedAnswer": "7",
-   "s": 1.3
+   "s": 0.5
   },
   {
    "qid": "gen:alcvoc:3,0,3",
@@ -24679,7 +24716,7 @@
    ],
    "exactAnswer": "a diameter",
    "slippedAnswer": "a radius",
-   "s": 3.8
+   "s": 2
   },
   {
    "qid": "gen:alcvoc:0,5,1",
@@ -24704,7 +24741,7 @@
    ],
    "exactAnswer": "a chord",
    "slippedAnswer": "a diameter",
-   "s": 3.6
+   "s": 1.7
   },
   {
    "qid": "gen:alcvoc:12,3,2",
@@ -24729,7 +24766,7 @@
    ],
    "exactAnswer": "the centre",
    "slippedAnswer": "a radius",
-   "s": 3.3
+   "s": 1.3
   },
   {
    "qid": "gen:alangle:7,17",
@@ -24752,7 +24789,7 @@
    "lessons": [],
    "exactAnswer": "73",
    "slippedAnswer": "83",
-   "s": 0.7
+   "s": 0.3
   },
   {
    "qid": "gen:altheo:6,49",
@@ -24775,7 +24812,7 @@
    "lessons": [],
    "exactAnswer": "Angles in the same segment of a circle are equal.",
    "slippedAnswer": "Angles in the same segment of a circle add up to 180°.",
-   "s": 0.2
+   "s": 0.1
   },
   {
    "qid": "gen:alangle:6,28",
@@ -24798,7 +24835,7 @@
    "lessons": [],
    "exactAnswer": "76",
    "slippedAnswer": "81",
-   "s": 0.8
+   "s": 0.3
   },
   {
    "qid": "gen:altheo:2,25",
@@ -24821,7 +24858,7 @@
    "lessons": [],
    "exactAnswer": "The angle an arc makes at the centre is twice the angle it makes at any point on the rest of the circle.",
    "slippedAnswer": "Angles in the same segment of a circle are equal.",
-   "s": 0.5
+   "s": 0.1
   },
   {
    "qid": "gen:altheo:15,46",
@@ -24844,7 +24881,7 @@
    "lessons": [],
    "exactAnswer": "The angle in a semicircle is a right angle.",
    "slippedAnswer": "Angles in the same segment of a circle are equal.",
-   "s": 0.2
+   "s": 0.1
   },
   {
    "qid": "gen:alangle:4,68",
@@ -24867,7 +24904,7 @@
    "lessons": [],
    "exactAnswer": "56",
    "slippedAnswer": "61",
-   "s": 1.1
+   "s": 0.3
   },
   {
    "qid": "gen:altheo:9,39",
@@ -24890,7 +24927,7 @@
    "lessons": [],
    "exactAnswer": "Angles in the same segment of a circle are equal.",
    "slippedAnswer": "Angles in the same segment of a circle add up to 180°.",
-   "s": 0.5
+   "s": 0.1
   },
   {
    "qid": "gen:alchord:0,6,4",
@@ -24915,7 +24952,7 @@
    ],
    "exactAnswer": "2√20",
    "slippedAnswer": "2√22",
-   "s": 2.8
+   "s": 1.2
   },
   {
    "qid": "gen:altheo:2,35",
@@ -24938,7 +24975,7 @@
    "lessons": [],
    "exactAnswer": "The angle an arc makes at the centre is twice the angle it makes at any point on the rest of the circle.",
    "slippedAnswer": "Angles in the same segment of a circle are equal.",
-   "s": 0.2
+   "s": 0.1
   },
   {
    "qid": "gen:altheo:25,80",
@@ -24961,7 +24998,7 @@
    "lessons": [],
    "exactAnswer": "The perpendicular from the centre of a circle to a chord bisects the chord.",
    "slippedAnswer": "Equal chords of a circle are equidistant from the centre.",
-   "s": 0.2
+   "s": 0.1
   },
   {
    "qid": "gen:ahconv:24,0,2,0",
@@ -24986,7 +25023,7 @@
    ],
    "exactAnswer": "Yes, it is right-angled",
    "slippedAnswer": "No, it is not right-angled",
-   "s": 1.6
+   "s": 0.7
   },
   {
    "qid": "gen:ahconv:24,0,2,0",
@@ -25011,7 +25048,7 @@
    ],
    "exactAnswer": "Yes, it is right-angled",
    "slippedAnswer": "No, it is not right-angled",
-   "s": 1.6
+   "s": 0.6
   },
   {
    "qid": "gen:ahconv:24,0,2,0",
@@ -25036,7 +25073,7 @@
    ],
    "exactAnswer": "Yes, it is right-angled",
    "slippedAnswer": "No, it is not right-angled",
-   "s": 1.8
+   "s": 0.9
   },
   {
    "qid": "gen:ahgen:3,4,2",
@@ -25061,7 +25098,7 @@
    ],
    "exactAnswer": "16",
    "slippedAnswer": "20",
-   "s": 1.4
+   "s": 0.9
   },
   {
    "qid": "gen:ahpyth:18,80,1",
@@ -25087,7 +25124,7 @@
    ],
    "exactAnswer": "18",
    "slippedAnswer": "324",
-   "s": 3.4
+   "s": 1.8
   },
   {
    "qid": "gen:ahpyth:15,20,2",
@@ -25113,7 +25150,7 @@
    ],
    "exactAnswer": "20",
    "slippedAnswer": "400",
-   "s": 3.4
+   "s": 1.7
   },
   {
    "qid": "gen:ahgen:0,6,0",
@@ -25138,7 +25175,7 @@
    ],
    "exactAnswer": "37",
    "slippedAnswer": "43",
-   "s": 5.7
+   "s": 2.3
   },
   {
    "qid": "gen:ahgen:0,6,0",
@@ -25163,7 +25200,7 @@
    ],
    "exactAnswer": "37",
    "slippedAnswer": "35",
-   "s": 6.2
+   "s": 2.3
   },
   {
    "qid": "gen:ahgen:3,7,1",
@@ -25188,7 +25225,7 @@
    ],
    "exactAnswer": "14",
    "slippedAnswer": "50",
-   "s": 1
+   "s": 0.6
   },
   {
    "qid": "gen:ahgen:3,5,2",
@@ -25213,7 +25250,7 @@
    ],
    "exactAnswer": "20",
    "slippedAnswer": "29",
-   "s": 1
+   "s": 0.5
   },
   {
    "qid": "gen:ahgen:1,6,0",
@@ -25238,7 +25275,7 @@
    ],
    "exactAnswer": "35",
    "slippedAnswer": "41",
-   "s": 3.5
+   "s": 2
   },
   {
    "qid": "gen:ahgen:1,6,0",
@@ -25263,7 +25300,7 @@
    ],
    "exactAnswer": "35",
    "slippedAnswer": "37",
-   "s": 4.2
+   "s": 2.6
   },
   {
    "qid": "gen:ahconv:22,0,2,0",
@@ -25288,7 +25325,7 @@
    ],
    "exactAnswer": "Yes, it is right-angled",
    "slippedAnswer": "No, it is not right-angled",
-   "s": 1.1
+   "s": 0.7
   },
   {
    "qid": "gen:ahconv:22,0,2,0",
@@ -25313,7 +25350,7 @@
    ],
    "exactAnswer": "Yes, it is right-angled",
    "slippedAnswer": "No, it is not right-angled",
-   "s": 1.3
+   "s": 0.6
   },
   {
    "qid": "gen:ahconv:22,0,2,0",
@@ -25338,7 +25375,7 @@
    ],
    "exactAnswer": "Yes, it is right-angled",
    "slippedAnswer": "No, it is not right-angled",
-   "s": 1.6
+   "s": 0.7
   },
   {
    "qid": "gen:ahgen:3,9,3",
@@ -25361,7 +25398,7 @@
    "lessons": [],
    "exactAnswer": "54",
    "slippedAnswer": "24",
-   "s": 2.3
+   "s": 0.8
   },
   {
    "qid": "gen:ahgen:3,9,3",
@@ -25386,7 +25423,7 @@
    ],
    "exactAnswer": "54",
    "slippedAnswer": "90",
-   "s": 1.5
+   "s": 0.5
   },
   {
    "qid": "gen:ahpyth:15,36,0",
@@ -25412,7 +25449,7 @@
    ],
    "exactAnswer": "39",
    "slippedAnswer": "1521",
-   "s": 5.5
+   "s": 2.9
   },
   {
    "qid": "gen:amtquad:1,13,12,13",
@@ -25437,7 +25474,7 @@
    ],
    "exactAnswer": "7",
    "slippedAnswer": "19",
-   "s": 13.1
+   "s": 6.3
   },
   {
    "qid": "gen:amctan:0,18,16,3",
@@ -25462,7 +25499,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "4",
-   "s": 13.6
+   "s": 6.5
   },
   {
    "qid": "gen:amctan:0,6,6,5",
@@ -25487,7 +25524,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "4",
-   "s": 7.8
+   "s": 3.7
   },
   {
    "qid": "gen:amtlen:4,27,0",
@@ -25512,7 +25549,7 @@
    ],
    "exactAnswer": "1√713",
    "slippedAnswer": "1√709",
-   "s": 2.2
+   "s": 0.9
   },
   {
    "qid": "gen:amtlen:4,27,0",
@@ -25537,7 +25574,7 @@
    ],
    "exactAnswer": "1√713",
    "slippedAnswer": "1√173",
-   "s": 1.8
+   "s": 0.9
   },
   {
    "qid": "gen:amtang:64,2",
@@ -25562,7 +25599,7 @@
    ],
    "exactAnswer": "64",
    "slippedAnswer": "69",
-   "s": 1.6
+   "s": 0.8
   },
   {
    "qid": "gen:amctan:2,7,5,20",
@@ -25587,7 +25624,7 @@
    ],
    "exactAnswer": "16",
    "slippedAnswer": "256",
-   "s": 2.4
+   "s": 1
   },
   {
    "qid": "gen:amctan:1,11,2,15",
@@ -25612,7 +25649,7 @@
    ],
    "exactAnswer": "12",
    "slippedAnswer": "144",
-   "s": 2.1
+   "s": 0.9
   },
   {
    "qid": "gen:amctan:0,18,3,17",
@@ -25637,7 +25674,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "4",
-   "s": 5
+   "s": 2.1
   },
   {
    "qid": "gen:amctan:0,18,3,17",
@@ -25662,7 +25699,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "4",
-   "s": 7
+   "s": 3
   },
   {
    "qid": "gen:amtcount:5,10",
@@ -25687,7 +25724,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "1",
-   "s": 11.9
+   "s": 6.1
   },
   {
    "qid": "gen:amtquad:1,3,5,6",
@@ -25712,7 +25749,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "7",
-   "s": 12.2
+   "s": 5.9
   },
   {
    "qid": "gen:amctan:2,13,11,40",
@@ -25737,7 +25774,7 @@
    ],
    "exactAnswer": "32",
    "slippedAnswer": "1024",
-   "s": 2.2
+   "s": 1
   },
   {
    "qid": "gen:ammen:0,3,2,2,3,1",
@@ -25760,7 +25797,7 @@
    "lessons": [],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 5.8
+   "s": 2.7
   },
   {
    "qid": "gen:amceva:1,2,3,1,5",
@@ -25785,7 +25822,7 @@
    ],
    "exactAnswer": "15:2",
    "slippedAnswer": "9:1",
-   "s": 1.4
+   "s": 0.7
   },
   {
    "qid": "gen:amceva:1,2,3,1,5",
@@ -25810,7 +25847,7 @@
    ],
    "exactAnswer": "15:2",
    "slippedAnswer": "2:15",
-   "s": 1.5
+   "s": 0.8
   },
   {
    "qid": "gen:ammen:0,4,5,5,2,1",
@@ -25836,7 +25873,7 @@
    ],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 3.2
+   "s": 1.4
   },
   {
    "qid": "gen:ammen:0,4,5,5,2,1",
@@ -25861,7 +25898,7 @@
    ],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 1.9
+   "s": 1
   },
   {
    "qid": "gen:ammen:0,4,5,5,2,1",
@@ -25886,7 +25923,7 @@
    ],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 1.7
+   "s": 1
   },
   {
    "qid": "gen:ammen:0,1,5,5,1,0",
@@ -25911,7 +25948,7 @@
    ],
    "exactAnswer": "AD, BE and CF do not all pass through one point",
    "slippedAnswer": "AD, BE and CF meet at one point (they are concurrent)",
-   "s": 4.4
+   "s": 2.5
   },
   {
    "qid": "gen:ammen:0,1,6,1,2,1",
@@ -25936,7 +25973,7 @@
    ],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 1.6
+   "s": 1
   },
   {
    "qid": "gen:ammen:0,1,6,1,2,1",
@@ -25961,7 +25998,7 @@
    ],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 2.1
+   "s": 0.9
   },
   {
    "qid": "gen:ammen:1,5,4,5,1,1",
@@ -25987,7 +26024,7 @@
    ],
    "exactAnswer": "D, E and F lie on one straight line",
    "slippedAnswer": "D, E and F do not lie on one straight line",
-   "s": 3
+   "s": 1.4
   },
   {
    "qid": "gen:ammen:1,5,4,5,1,1",
@@ -26012,7 +26049,7 @@
    ],
    "exactAnswer": "D, E and F lie on one straight line",
    "slippedAnswer": "D, E and F do not lie on one straight line",
-   "s": 1.8
+   "s": 0.8
   },
   {
    "qid": "gen:ammen:1,5,4,5,1,1",
@@ -26037,7 +26074,7 @@
    ],
    "exactAnswer": "D, E and F lie on one straight line",
    "slippedAnswer": "D, E and F do not lie on one straight line",
-   "s": 1.8
+   "s": 0.8
   },
   {
    "qid": "gen:amceva:1,1,5,1,3",
@@ -26062,7 +26099,7 @@
    ],
    "exactAnswer": "15:1",
    "slippedAnswer": "18:1",
-   "s": 0.9
+   "s": 0.4
   },
   {
    "qid": "gen:amceva:1,1,5,1,3",
@@ -26087,7 +26124,7 @@
    ],
    "exactAnswer": "15:1",
    "slippedAnswer": "1:15",
-   "s": 1.6
+   "s": 0.7
   },
   {
    "qid": "gen:ammen:1,3,1,5,1,1",
@@ -26113,7 +26150,7 @@
    ],
    "exactAnswer": "D, E and F lie on one straight line",
    "slippedAnswer": "D, E and F do not lie on one straight line",
-   "s": 3.2
+   "s": 1.4
   },
   {
    "qid": "gen:ammen:1,3,1,5,1,1",
@@ -26138,7 +26175,7 @@
    ],
    "exactAnswer": "D, E and F lie on one straight line",
    "slippedAnswer": "D, E and F do not lie on one straight line",
-   "s": 2.2
+   "s": 0.8
   },
   {
    "qid": "gen:ammen:1,3,1,5,1,1",
@@ -26163,7 +26200,7 @@
    ],
    "exactAnswer": "D, E and F lie on one straight line",
    "slippedAnswer": "D, E and F do not lie on one straight line",
-   "s": 2.3
+   "s": 1
   },
   {
    "qid": "gen:amceva:1,5,6,5,4",
@@ -26188,7 +26225,7 @@
    ],
    "exactAnswer": "24:25",
    "slippedAnswer": "14:15",
-   "s": 0.9
+   "s": 0.4
   },
   {
    "qid": "gen:amceva:1,5,6,5,4",
@@ -26213,7 +26250,7 @@
    ],
    "exactAnswer": "24:25",
    "slippedAnswer": "25:24",
-   "s": 1.6
+   "s": 1
   },
   {
    "qid": "gen:ammen:0,4,1,1,1,1",
@@ -26238,7 +26275,7 @@
    ],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 1.9
+   "s": 0.8
   },
   {
    "qid": "gen:ammen:0,4,1,1,1,1",
@@ -26263,7 +26300,7 @@
    ],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 2
+   "s": 1
   },
   {
    "qid": "gen:ammen:0,1,4,3,4,1",
@@ -26289,7 +26326,7 @@
    ],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 3.9
+   "s": 1.7
   },
   {
    "qid": "gen:ammen:0,1,4,3,4,1",
@@ -26314,7 +26351,7 @@
    ],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 2.5
+   "s": 0.8
   },
   {
    "qid": "gen:ammen:0,1,4,3,4,1",
@@ -26339,7 +26376,7 @@
    ],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 2
+   "s": 0.8
   },
   {
    "qid": "gen:ammen:0,3,2,3,2,1",
@@ -26365,7 +26402,7 @@
    ],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 3.2
+   "s": 1.4
   },
   {
    "qid": "gen:ammen:0,3,2,3,2,1",
@@ -26390,7 +26427,7 @@
    ],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 1.9
+   "s": 0.8
   },
   {
    "qid": "gen:ammen:0,3,2,3,2,1",
@@ -26415,7 +26452,7 @@
    ],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 2.1
+   "s": 0.8
   },
   {
    "qid": "gen:amshell:5,4,0",
@@ -26440,7 +26477,7 @@
    ],
    "exactAnswer": "2416/3",
    "slippedAnswer": "805",
-   "s": 2.6
+   "s": 1.1
   },
   {
    "qid": "gen:amshell:5,4,0",
@@ -26465,7 +26502,7 @@
    ],
    "exactAnswer": "2416/3",
    "slippedAnswer": "880",
-   "s": 2.8
+   "s": 1.5
   },
   {
    "qid": "gen:amshell:5,4,0",
@@ -26490,7 +26527,7 @@
    ],
    "exactAnswer": "2416/3",
    "slippedAnswer": "-64/3",
-   "s": 1.7
+   "s": 0.7
   },
   {
    "qid": "gen:amshell:5,4,0",
@@ -26515,7 +26552,7 @@
    ],
    "exactAnswer": "2416/3",
    "slippedAnswer": "972",
-   "s": 2.9
+   "s": 1.4
   },
   {
    "qid": "gen:amshell:18,3,1",
@@ -26540,7 +26577,7 @@
    ],
    "exactAnswer": "2286",
    "slippedAnswer": "8878/3",
-   "s": 1.9
+   "s": 0.6
   },
   {
    "qid": "gen:amshell:18,3,1",
@@ -26565,7 +26602,7 @@
    ],
    "exactAnswer": "2286",
    "slippedAnswer": "-34",
-   "s": 1.7
+   "s": 0.7
   },
   {
    "qid": "gen:amshell:18,3,1",
@@ -26590,7 +26627,7 @@
    ],
    "exactAnswer": "2286",
    "slippedAnswer": "6174",
-   "s": 2.8
+   "s": 1.3
   },
   {
    "qid": "gen:amshell:5,2,0",
@@ -26615,7 +26652,7 @@
    ],
    "exactAnswer": "872/3",
    "slippedAnswer": "304",
-   "s": 1.9
+   "s": 1.1
   },
   {
    "qid": "gen:amshell:5,2,0",
@@ -26640,7 +26677,7 @@
    ],
    "exactAnswer": "872/3",
    "slippedAnswer": "290",
-   "s": 1.7
+   "s": 0.7
   },
   {
    "qid": "gen:amshell:5,2,0",
@@ -26666,7 +26703,7 @@
    ],
    "exactAnswer": "872/3",
    "slippedAnswer": "968/3",
-   "s": 2.6
+   "s": 1.2
   },
   {
    "qid": "gen:amshell:5,2,0",
@@ -26691,7 +26728,7 @@
    ],
    "exactAnswer": "872/3",
    "slippedAnswer": "32/3",
-   "s": 3.8
+   "s": 1.7
   },
   {
    "qid": "gen:amshell:5,2,0",
@@ -26716,7 +26753,7 @@
    ],
    "exactAnswer": "872/3",
    "slippedAnswer": "1372/3",
-   "s": 2.6
+   "s": 1.1
   },
   {
    "qid": "gen:amcone:0,8,0,2",
@@ -26739,7 +26776,7 @@
    "lessons": [],
    "exactAnswer": "120576/25",
    "slippedAnswer": "4813.6052350734",
-   "s": 1.1
+   "s": 0.4
   },
   {
    "qid": "gen:amcone:0,8,0,2",
@@ -26764,7 +26801,7 @@
    ],
    "exactAnswer": "120576/25",
    "slippedAnswer": "482304",
-   "s": 5.8
+   "s": 2.3
   },
   {
    "qid": "gen:amcone:0,8,0,2",
@@ -26833,7 +26870,7 @@
    "lessons": [],
    "exactAnswer": "2816",
    "slippedAnswer": "1538.9517863897",
-   "s": 0.3
+   "s": 0.2
   },
   {
    "qid": "gen:amshell:6,2,0",
@@ -26858,7 +26895,7 @@
    ],
    "exactAnswer": "1184/3",
    "slippedAnswer": "408",
-   "s": 1.3
+   "s": 0.7
   },
   {
    "qid": "gen:amshell:6,2,0",
@@ -26883,7 +26920,7 @@
    ],
    "exactAnswer": "1184/3",
    "slippedAnswer": "394",
-   "s": 2.1
+   "s": 0.7
   },
   {
    "qid": "gen:amshell:6,2,0",
@@ -26908,7 +26945,7 @@
    ],
    "exactAnswer": "1184/3",
    "slippedAnswer": "432",
-   "s": 1.4
+   "s": 0.8
   },
   {
    "qid": "gen:amshell:6,2,0",
@@ -26933,7 +26970,7 @@
    ],
    "exactAnswer": "1184/3",
    "slippedAnswer": "-16/3",
-   "s": 1.4
+   "s": 0.8
   },
   {
    "qid": "gen:amshell:6,2,0",
@@ -26958,7 +26995,7 @@
    ],
    "exactAnswer": "1184/3",
    "slippedAnswer": "2048/3",
-   "s": 2.1
+   "s": 1.3
   },
   {
    "qid": "gen:amshell:4,4,1",
@@ -26983,7 +27020,7 @@
    ],
    "exactAnswer": "896/3",
    "slippedAnswer": "372",
-   "s": 1.7
+   "s": 1
   },
   {
    "qid": "gen:amshell:4,4,1",
@@ -27008,7 +27045,7 @@
    ],
    "exactAnswer": "896/3",
    "slippedAnswer": "298",
-   "s": 1.9
+   "s": 0.8
   },
   {
    "qid": "gen:amshell:4,4,1",
@@ -27033,7 +27070,7 @@
    ],
    "exactAnswer": "896/3",
    "slippedAnswer": "992/3",
-   "s": 2.1
+   "s": 0.9
   },
   {
    "qid": "gen:amshell:4,4,1",
@@ -27058,7 +27095,7 @@
    ],
    "exactAnswer": "896/3",
    "slippedAnswer": "16/3",
-   "s": 1.9
+   "s": 0.8
   },
   {
    "qid": "gen:amshell:4,4,1",
@@ -27083,7 +27120,7 @@
    ],
    "exactAnswer": "896/3",
    "slippedAnswer": "1024/3",
-   "s": 2.6
+   "s": 1.4
   },
   {
    "qid": "gen:amshell:5,6,2",
@@ -27108,7 +27145,7 @@
    ],
    "exactAnswer": "388",
    "slippedAnswer": "288",
-   "s": 1.3
+   "s": 0.8
   },
   {
    "qid": "gen:amshell:5,6,2",
@@ -27133,7 +27170,7 @@
    ],
    "exactAnswer": "388",
    "slippedAnswer": "398",
-   "s": 1.3
+   "s": 0.6
   },
   {
    "qid": "gen:amshell:5,6,2",
@@ -27158,7 +27195,7 @@
    ],
    "exactAnswer": "388",
    "slippedAnswer": "426",
-   "s": 2.8
+   "s": 1.3
   },
   {
    "qid": "gen:amshell:5,6,2",
@@ -27183,7 +27220,7 @@
    ],
    "exactAnswer": "388",
    "slippedAnswer": "108",
-   "s": 1.6
+   "s": 0.7
   },
   {
    "qid": "gen:amshell:6,4,0",
@@ -27208,7 +27245,7 @@
    ],
    "exactAnswer": "3136/3",
    "slippedAnswer": "7576/3",
-   "s": 2.2
+   "s": 0.7
   },
   {
    "qid": "gen:amshell:6,4,0",
@@ -27233,7 +27270,7 @@
    ],
    "exactAnswer": "3136/3",
    "slippedAnswer": "1045",
-   "s": 2.3
+   "s": 0.8
   },
   {
    "qid": "gen:amshell:6,4,0",
@@ -27258,7 +27295,7 @@
    ],
    "exactAnswer": "3136/3",
    "slippedAnswer": "3392/3",
-   "s": 5.5
+   "s": 2.2
   },
   {
    "qid": "gen:amshell:6,4,0",
@@ -27283,7 +27320,7 @@
    ],
    "exactAnswer": "3136/3",
    "slippedAnswer": "16/3",
-   "s": 1.9
+   "s": 0.8
   },
   {
    "qid": "gen:amshell:6,4,0",
@@ -27308,7 +27345,7 @@
    ],
    "exactAnswer": "3136/3",
    "slippedAnswer": "4000/3",
-   "s": 2.6
+   "s": 1.1
   },
   {
    "qid": "gen:amsph:11,0,0,1",
@@ -27333,7 +27370,7 @@
    ],
    "exactAnswer": "18634",
    "slippedAnswer": "18153",
-   "s": 3.1
+   "s": 1.3
   },
   {
    "qid": "gen:amsph:11,0,0,1",
@@ -27358,7 +27395,7 @@
    ],
    "exactAnswer": "18634",
    "slippedAnswer": "1863400",
-   "s": 2.8
+   "s": 1.3
   },
   {
    "qid": "gen:amsph:11,0,0,1",
@@ -27383,7 +27420,7 @@
    ],
    "exactAnswer": "18634",
    "slippedAnswer": "198/7",
-   "s": 4.2
+   "s": 1.7
   },
   {
    "qid": "gen:amshell:4,1,1",
@@ -27408,7 +27445,7 @@
    ],
    "exactAnswer": "122/3",
    "slippedAnswer": "322/3",
-   "s": 1.7
+   "s": 0.7
   },
   {
    "qid": "gen:amshell:4,1,1",
@@ -27433,7 +27470,7 @@
    ],
    "exactAnswer": "122/3",
    "slippedAnswer": "40",
-   "s": 1.6
+   "s": 0.6
   },
   {
    "qid": "gen:amshell:4,1,1",
@@ -27458,7 +27495,7 @@
    ],
    "exactAnswer": "122/3",
    "slippedAnswer": "140/3",
-   "s": 1.9
+   "s": 0.8
   },
   {
    "qid": "gen:amshell:4,1,1",
@@ -27483,7 +27520,7 @@
    ],
    "exactAnswer": "122/3",
    "slippedAnswer": "2/3",
-   "s": 4.2
+   "s": 1.7
   },
   {
    "qid": "gen:amshell:4,1,1",
@@ -27508,7 +27545,7 @@
    ],
    "exactAnswer": "122/3",
    "slippedAnswer": "250/3",
-   "s": 2.6
+   "s": 1.1
   },
   {
    "qid": "gen:amcone:2,3,1,0",
@@ -27531,7 +27568,7 @@
    "lessons": [],
    "exactAnswer": "51",
    "slippedAnswer": "50.9018663705",
-   "s": 0.3
+   "s": 0.1
   },
   {
    "qid": "gen:amcone:2,3,1,0",
@@ -27554,7 +27591,7 @@
    "lessons": [],
    "exactAnswer": "51",
    "slippedAnswer": "17.9164728672",
-   "s": 0.2
+   "s": 0.1
   },
   {
    "qid": "gen:amshell:13,3,2",
@@ -27579,7 +27616,7 @@
    ],
    "exactAnswer": "937",
    "slippedAnswer": "617",
-   "s": 2
+   "s": 0.7
   },
   {
    "qid": "gen:amshell:13,3,2",
@@ -27604,7 +27641,7 @@
    ],
    "exactAnswer": "937",
    "slippedAnswer": "1047",
-   "s": 1.7
+   "s": 0.6
   },
   {
    "qid": "gen:amshell:13,3,2",
@@ -27629,7 +27666,7 @@
    ],
    "exactAnswer": "937",
    "slippedAnswer": "67",
-   "s": 1.7
+   "s": 0.9
   },
   {
    "qid": "gen:amconev:0,1,0,1",
@@ -27652,7 +27689,7 @@
    "lessons": [],
    "exactAnswer": "942/25",
    "slippedAnswer": "48.032763818",
-   "s": 0.3
+   "s": 0.1
   },
   {
    "qid": "gen:amconev:0,1,0,1",
@@ -27677,7 +27714,7 @@
    ],
    "exactAnswer": "942/25",
    "slippedAnswer": "37",
-   "s": 6.3
+   "s": 3.2
   },
   {
    "qid": "gen:amconev:0,1,0,1",
@@ -27702,7 +27739,7 @@
    ],
    "exactAnswer": "942/25",
    "slippedAnswer": "3768",
-   "s": 3.9
+   "s": 1.7
   },
   {
    "qid": "gen:amconev:0,1,0,1",
@@ -27727,7 +27764,7 @@
    ],
    "exactAnswer": "942/25",
    "slippedAnswer": "53.2875670302",
-   "s": 4.1
+   "s": 2
   },
   {
    "qid": "gen:aicylv:2,28,0",
@@ -27752,7 +27789,7 @@
    ],
    "exactAnswer": "4312",
    "slippedAnswer": "4928",
-   "s": 5.9
+   "s": 2.3
   },
   {
    "qid": "gen:aicylv:2,28,0",
@@ -27777,7 +27814,7 @@
    ],
    "exactAnswer": "4312",
    "slippedAnswer": "44/7",
-   "s": 1.9
+   "s": 0.8
   },
   {
    "qid": "gen:aicylv:2,28,0",
@@ -27802,7 +27839,7 @@
    ],
    "exactAnswer": "4312",
    "slippedAnswer": "17248",
-   "s": 4.6
+   "s": 2
   },
   {
    "qid": "gen:aicylv:5,16,0",
@@ -27827,7 +27864,7 @@
    ],
    "exactAnswer": "15400",
    "slippedAnswer": "1540000",
-   "s": 1.6
+   "s": 0.7
   },
   {
    "qid": "gen:aicylv:5,16,0",
@@ -27852,7 +27889,7 @@
    ],
    "exactAnswer": "15400",
    "slippedAnswer": "61600",
-   "s": 5
+   "s": 2
   },
   {
    "qid": "gen:aihollow:0,12,8,125",
@@ -27877,7 +27914,7 @@
    ],
    "exactAnswer": "55000",
    "slippedAnswer": "330000/7",
-   "s": 1.2
+   "s": 0.5
   },
   {
    "qid": "gen:aihollow:0,12,8,125",
@@ -27902,7 +27939,7 @@
    ],
    "exactAnswer": "55000",
    "slippedAnswer": "2200",
-   "s": 1.3
+   "s": 0.6
   },
   {
    "qid": "gen:aicyls:5,14,0",
@@ -27927,7 +27964,7 @@
    ],
    "exactAnswer": "1540",
    "slippedAnswer": "15400",
-   "s": 3.5
+   "s": 1.2
   },
   {
    "qid": "gen:aicyls:5,14,0",
@@ -27952,7 +27989,7 @@
    ],
    "exactAnswer": "1540",
    "slippedAnswer": "220",
-   "s": 3.8
+   "s": 1.9
   },
   {
    "qid": "gen:aicylv:4,13,0",
@@ -28002,7 +28039,7 @@
    ],
    "exactAnswer": "8008",
    "slippedAnswer": "32032",
-   "s": 4.6
+   "s": 2
   },
   {
    "qid": "gen:aihollow:0,3,2,45",
@@ -28027,7 +28064,7 @@
    ],
    "exactAnswer": "4950",
    "slippedAnswer": "49500",
-   "s": 7.6
+   "s": 3.4
   },
   {
    "qid": "gen:aihollow:0,3,2,45",
@@ -28052,7 +28089,7 @@
    ],
    "exactAnswer": "4950",
    "slippedAnswer": "110/7",
-   "s": 2
+   "s": 0.9
   },
   {
    "qid": "gen:aihollow:2,3,2,95",
@@ -28077,7 +28114,7 @@
    ],
    "exactAnswer": "36575/2",
    "slippedAnswer": "18287",
-   "s": 2.5
+   "s": 1.2
   },
   {
    "qid": "gen:aihollow:2,3,2,95",
@@ -28102,7 +28139,7 @@
    ],
    "exactAnswer": "36575/2",
    "slippedAnswer": "3277120",
-   "s": 1.6
+   "s": 0.7
   },
   {
    "qid": "gen:aihollow:2,3,2,95",
@@ -28128,7 +28165,7 @@
    ],
    "exactAnswer": "36575/2",
    "slippedAnswer": "32395/2",
-   "s": 2.2
+   "s": 0.9
   },
   {
    "qid": "gen:aicylv:6,14,1",
@@ -28153,7 +28190,7 @@
    ],
    "exactAnswer": "19404",
    "slippedAnswer": "4",
-   "s": 1
+   "s": 0.3
   },
   {
    "qid": "gen:aicylv:6,14,1",
@@ -28178,7 +28215,7 @@
    ],
    "exactAnswer": "19404",
    "slippedAnswer": "77616",
-   "s": 2.5
+   "s": 1.1
   },
   {
    "qid": "gen:aicylv:2,19,0",
@@ -28203,7 +28240,7 @@
    ],
    "exactAnswer": "2926",
    "slippedAnswer": "3344",
-   "s": 5.5
+   "s": 2.3
   },
   {
    "qid": "gen:aicylv:2,19,0",
@@ -28228,7 +28265,7 @@
    ],
    "exactAnswer": "2926",
    "slippedAnswer": "22/7",
-   "s": 1.6
+   "s": 0.8
   },
   {
    "qid": "gen:aicylv:2,19,0",
@@ -28253,7 +28290,7 @@
    ],
    "exactAnswer": "2926",
    "slippedAnswer": "11704",
-   "s": 4.5
+   "s": 2.2
   },
   {
    "qid": "gen:aicyls:4,30,0",
@@ -28278,7 +28315,7 @@
    ],
    "exactAnswer": "2640",
    "slippedAnswer": "5280/7",
-   "s": 2.7
+   "s": 1.4
   },
   {
    "qid": "gen:aicyls:4,11,0",
@@ -28303,7 +28340,7 @@
    ],
    "exactAnswer": "968",
    "slippedAnswer": "176/7",
-   "s": 2.6
+   "s": 1.2
   },
   {
    "qid": "gen:aicyls:4,7,0",
@@ -28328,7 +28365,7 @@
    ],
    "exactAnswer": "616",
    "slippedAnswer": "132/7",
-   "s": 2.6
+   "s": 1.1
   },
   {
    "qid": "gen:aicylv:1,18,1",
@@ -28353,7 +28390,7 @@
    ],
    "exactAnswer": "693",
    "slippedAnswer": "509",
-   "s": 3.4
+   "s": 1.5
   },
   {
    "qid": "gen:aicylv:1,18,1",
@@ -28378,7 +28415,7 @@
    ],
    "exactAnswer": "693",
    "slippedAnswer": "69300",
-   "s": 1.6
+   "s": 0.8
   },
   {
    "qid": "gen:aicylv:1,18,1",
@@ -28403,7 +28440,7 @@
    ],
    "exactAnswer": "693",
    "slippedAnswer": "2772",
-   "s": 2.3
+   "s": 1
   },
   {
    "qid": "gen:aicylv:2,19,1",
@@ -28428,7 +28465,7 @@
    ],
    "exactAnswer": "2926",
    "slippedAnswer": "3344",
-   "s": 5.2
+   "s": 2.1
   },
   {
    "qid": "gen:aicylv:2,19,1",
@@ -28453,7 +28490,7 @@
    ],
    "exactAnswer": "2926",
    "slippedAnswer": "22/7",
-   "s": 1.2
+   "s": 0.5
   },
   {
    "qid": "gen:aicylv:2,19,1",
@@ -28478,7 +28515,7 @@
    ],
    "exactAnswer": "2926",
    "slippedAnswer": "11704",
-   "s": 2.4
+   "s": 1.1
   },
   {
    "qid": "gen:amfrust:2,4,1,1,6",
@@ -28503,7 +28540,7 @@
    ],
    "exactAnswer": "5412",
    "slippedAnswer": "31504/7",
-   "s": 3
+   "s": 1.1
   },
   {
    "qid": "gen:amfrust:2,4,1,1,6",
@@ -28526,7 +28563,7 @@
    "lessons": [],
    "exactAnswer": "5412",
    "slippedAnswer": "5411",
-   "s": 20.9
+   "s": 9.4
   },
   {
    "qid": "gen:amfrust:2,4,1,1,6",
@@ -28551,7 +28588,7 @@
    ],
    "exactAnswer": "5412",
    "slippedAnswer": "9669/7",
-   "s": 2.1
+   "s": 0.9
   },
   {
    "qid": "gen:amfrust:2,4,1,1,6",
@@ -28576,7 +28613,7 @@
    ],
    "exactAnswer": "5412",
    "slippedAnswer": "38016/7",
-   "s": 15.7
+   "s": 6.9
   },
   {
    "qid": "gen:amfrust:1,0,2,0,18",
@@ -28601,7 +28638,7 @@
    ],
    "exactAnswer": "1320",
    "slippedAnswer": "40/7",
-   "s": 1.5
+   "s": 0.7
   },
   {
    "qid": "gen:amfrust:1,2,1,0,17",
@@ -28626,7 +28663,7 @@
    ],
    "exactAnswer": "2244",
    "slippedAnswer": "11968/7",
-   "s": 1.3
+   "s": 0.9
   },
   {
    "qid": "gen:amfrust:1,2,1,1,3",
@@ -28649,7 +28686,7 @@
    "lessons": [],
    "exactAnswer": "1122",
    "slippedAnswer": "4114/7",
-   "s": 0.7
+   "s": 0.4
   },
   {
    "qid": "gen:amfrust:2,5,1,0,7",
@@ -28674,7 +28711,7 @@
    ],
    "exactAnswer": "4312",
    "slippedAnswer": "22044/7",
-   "s": 2.1
+   "s": 1
   },
   {
    "qid": "gen:amfrust:2,5,1,0,7",
@@ -28697,7 +28734,7 @@
    "lessons": [],
    "exactAnswer": "4312",
    "slippedAnswer": "4311",
-   "s": 19.2
+   "s": 8.9
   },
   {
    "qid": "gen:amfrust:2,5,1,0,7",
@@ -28722,7 +28759,7 @@
    ],
    "exactAnswer": "4312",
    "slippedAnswer": "2233",
-   "s": 1.5
+   "s": 1
   },
   {
    "qid": "gen:amfrust:2,5,1,0,7",
@@ -28747,7 +28784,7 @@
    ],
    "exactAnswer": "4312",
    "slippedAnswer": "4334",
-   "s": 14.9
+   "s": 6.7
   },
   {
    "qid": "gen:amfrust:0,1,2,1,15",
@@ -28772,7 +28809,7 @@
    ],
    "exactAnswer": "24420",
    "slippedAnswer": "89540/7",
-   "s": 1.7
+   "s": 0.6
   },
   {
    "qid": "gen:amfrust:0,1,2,1,15",
@@ -28797,7 +28834,7 @@
    ],
    "exactAnswer": "24420",
    "slippedAnswer": "20/21",
-   "s": 2.1
+   "s": 1.2
   },
   {
    "qid": "gen:amfrust:2,0,2,0,9",
@@ -28820,7 +28857,7 @@
    "lessons": [],
    "exactAnswer": "1716",
    "slippedAnswer": "1715",
-   "s": 19
+   "s": 8.4
   },
   {
    "qid": "gen:amfrust:2,0,2,0,9",
@@ -28845,7 +28882,7 @@
    ],
    "exactAnswer": "1716",
    "slippedAnswer": "6897/14",
-   "s": 1.5
+   "s": 0.7
   },
   {
    "qid": "gen:amfrust:2,0,2,0,9",
@@ -28870,7 +28907,7 @@
    ],
    "exactAnswer": "1716",
    "slippedAnswer": "1012/7",
-   "s": 1.8
+   "s": 0.8
   },
   {
    "qid": "gen:amfrust:0,0,1,0,1",
@@ -28896,7 +28933,7 @@
    ],
    "exactAnswer": "88",
    "slippedAnswer": "968/21",
-   "s": 18.9
+   "s": 8.4
   },
   {
    "qid": "gen:amfrust:0,0,1,0,1",
@@ -28921,7 +28958,7 @@
    ],
    "exactAnswer": "88",
    "slippedAnswer": "2200/21",
-   "s": 1.5
+   "s": 0.9
   },
   {
    "qid": "gen:amfrust:0,0,1,0,1",
@@ -28946,7 +28983,7 @@
    ],
    "exactAnswer": "88",
    "slippedAnswer": "8/21",
-   "s": 1.5
+   "s": 0.6
   },
   {
    "qid": "gen:amfrust:1,0,3,0,20",
@@ -28971,7 +29008,7 @@
    ],
    "exactAnswer": "2310",
    "slippedAnswer": "110/7",
-   "s": 1.4
+   "s": 0.6
   },
   {
    "qid": "gen:amfrust:0,5,1,0,7",
@@ -28996,7 +29033,7 @@
    ],
    "exactAnswer": "19910",
    "slippedAnswer": "47630/3",
-   "s": 1.6
+   "s": 0.5
   },
   {
    "qid": "gen:amfrust:0,5,1,0,7",
@@ -29022,7 +29059,7 @@
    ],
    "exactAnswer": "19910",
    "slippedAnswer": "60500/3",
-   "s": 29.3
+   "s": 13.6
   },
   {
    "qid": "gen:amfrust:0,5,1,0,7",
@@ -29047,7 +29084,7 @@
    ],
    "exactAnswer": "19910",
    "slippedAnswer": "110/21",
-   "s": 2.1
+   "s": 0.8
   },
   {
    "qid": "gen:amfrust:0,1,1,0,18",
@@ -29072,7 +29109,7 @@
    ],
    "exactAnswer": "15928",
    "slippedAnswer": "110616/7",
-   "s": 1.4
+   "s": 0.8
   },
   {
    "qid": "gen:amfrust:0,1,1,0,18",
@@ -29097,7 +29134,7 @@
    ],
    "exactAnswer": "15928",
    "slippedAnswer": "88/21",
-   "s": 1.6
+   "s": 0.7
   },
   {
    "qid": "gen:amfrust:2,2,2,0,16",
@@ -29120,7 +29157,7 @@
    "lessons": [],
    "exactAnswer": "9152",
    "slippedAnswer": "9151",
-   "s": 20.4
+   "s": 8.6
   },
   {
    "qid": "gen:amfrust:2,2,2,0,16",
@@ -29145,7 +29182,7 @@
    ],
    "exactAnswer": "9152",
    "slippedAnswer": "17424/7",
-   "s": 1.5
+   "s": 0.8
   },
   {
    "qid": "gen:amfrust:2,1,3,0,19",
@@ -29168,7 +29205,7 @@
    "lessons": [],
    "exactAnswer": "11264",
    "slippedAnswer": "11263",
-   "s": 20.5
+   "s": 9
   },
   {
    "qid": "gen:amfrust:2,1,3,0,19",
@@ -29193,7 +29230,7 @@
    ],
    "exactAnswer": "11264",
    "slippedAnswer": "43395/14",
-   "s": 1.9
+   "s": 0.7
   },
   {
    "qid": "gen:amrecast:0,4,6,1,1",
@@ -29218,7 +29255,7 @@
    ],
    "exactAnswer": "216",
    "slippedAnswer": "864/5",
-   "s": 2.9
+   "s": 1.3
   },
   {
    "qid": "gen:amrecast:0,4,6,1,1",
@@ -29244,7 +29281,7 @@
    ],
    "exactAnswer": "216",
    "slippedAnswer": "6",
-   "s": 24
+   "s": 10.7
   },
   {
    "qid": "gen:amrecast:0,4,6,1,1",
@@ -29269,7 +29306,7 @@
    ],
    "exactAnswer": "216",
    "slippedAnswer": "6",
-   "s": 7.7
+   "s": 3.1
   },
   {
    "qid": "gen:amcube:1,1,30,2,8",
@@ -29294,7 +29331,7 @@
    ],
    "exactAnswer": "28232",
    "slippedAnswer": "28408",
-   "s": 12.9
+   "s": 5.8
   },
   {
    "qid": "gen:amcube:1,1,30,2,8",
@@ -29319,7 +29356,7 @@
    ],
    "exactAnswer": "28232",
    "slippedAnswer": "189044/7",
-   "s": 3
+   "s": 1.4
   },
   {
    "qid": "gen:ammodel:0,1,8,24",
@@ -29344,7 +29381,7 @@
    ],
    "exactAnswer": "440",
    "slippedAnswer": "330",
-   "s": 3.4
+   "s": 1.5
   },
   {
    "qid": "gen:ammodel:0,1,8,24",
@@ -29369,7 +29406,7 @@
    ],
    "exactAnswer": "440",
    "slippedAnswer": "376",
-   "s": 15.5
+   "s": 6.8
   },
   {
    "qid": "gen:ammodel:0,1,8,24",
@@ -29395,7 +29432,7 @@
    ],
    "exactAnswer": "440",
    "slippedAnswer": "4400",
-   "s": 22.5
+   "s": 9.1
   },
   {
    "qid": "gen:ammodel:0,1,8,24",
@@ -29420,7 +29457,7 @@
    ],
    "exactAnswer": "440",
    "slippedAnswer": "462",
-   "s": 6.6
+   "s": 2.5
   },
   {
    "qid": "gen:ammodel:0,1,8,24",
@@ -29445,7 +29482,7 @@
    ],
    "exactAnswer": "440",
    "slippedAnswer": "220/7",
-   "s": 2.7
+   "s": 1.4
   },
   {
    "qid": "gen:amcube:1,1,25,1,13",
@@ -29470,7 +29507,7 @@
    ],
    "exactAnswer": "32251/2",
    "slippedAnswer": "16125",
-   "s": 3.5
+   "s": 1.8
   },
   {
    "qid": "gen:amcube:1,1,25,1,13",
@@ -29495,7 +29532,7 @@
    ],
    "exactAnswer": "32251/2",
    "slippedAnswer": "65675",
-   "s": 19.5
+   "s": 8.2
   },
   {
    "qid": "gen:amcube:1,1,25,1,13",
@@ -29520,7 +29557,7 @@
    ],
    "exactAnswer": "32251/2",
    "slippedAnswer": "1251/2",
-   "s": 4
+   "s": 1.6
   },
   {
    "qid": "gen:amcube:2,1,26,1,0",
@@ -29545,7 +29582,7 @@
    ],
    "exactAnswer": "104917/6",
    "slippedAnswer": "17488",
-   "s": 16.2
+   "s": 5.9
   },
   {
    "qid": "gen:amcube:2,1,26,1,0",
@@ -29571,7 +29608,7 @@
    ],
    "exactAnswer": "104917/6",
    "slippedAnswer": "-216772/3",
-   "s": 20.6
+   "s": 9.3
   },
   {
    "qid": "gen:amcube:2,1,26,1,0",
@@ -29596,7 +29633,7 @@
    ],
    "exactAnswer": "104917/6",
    "slippedAnswer": "397/6",
-   "s": 3.6
+   "s": 2.1
   },
   {
    "qid": "gen:amrecast:2,12,20,6,12",
@@ -29622,7 +29659,7 @@
    ],
    "exactAnswer": "20",
    "slippedAnswer": "120/7",
-   "s": 3.5
+   "s": 1.6
   },
   {
    "qid": "gen:amrecast:2,12,20,6,12",
@@ -29648,7 +29685,7 @@
    ],
    "exactAnswer": "20",
    "slippedAnswer": "5/9",
-   "s": 2.7
+   "s": 1.1
   },
   {
    "qid": "gen:amrecast:2,12,20,6,12",
@@ -29674,7 +29711,7 @@
    ],
    "exactAnswer": "20",
    "slippedAnswer": "2",
-   "s": 2.7
+   "s": 1.1
   },
   {
    "qid": "gen:amrecast:0,7,4,1,1",
@@ -29699,7 +29736,7 @@
    ],
    "exactAnswer": "64",
    "slippedAnswer": "56",
-   "s": 2.5
+   "s": 1
   },
   {
    "qid": "gen:amrecast:0,7,4,1,1",
@@ -29724,7 +29761,7 @@
    ],
    "exactAnswer": "64",
    "slippedAnswer": "16/9",
-   "s": 2.4
+   "s": 1.1
   },
   {
    "qid": "gen:amrecast:0,7,4,1,1",
@@ -29749,7 +29786,7 @@
    ],
    "exactAnswer": "64",
    "slippedAnswer": "4",
-   "s": 6.5
+   "s": 2.6
   },
   {
    "qid": "gen:ammodel:0,2,10,17",
@@ -29774,7 +29811,7 @@
    ],
    "exactAnswer": "814",
    "slippedAnswer": "714",
-   "s": 2.9
+   "s": 1.1
   },
   {
    "qid": "gen:ammodel:0,2,10,17",
@@ -29799,7 +29836,7 @@
    ],
    "exactAnswer": "814",
    "slippedAnswer": "154",
-   "s": 2.5
+   "s": 1.1
   },
   {
    "qid": "gen:amcube:0,1,24,1,0",
@@ -29824,7 +29861,7 @@
    ],
    "exactAnswer": "83483/6",
    "slippedAnswer": "13912",
-   "s": 14
+   "s": 6.2
   },
   {
    "qid": "gen:amcube:0,1,24,1,0",
@@ -29850,7 +29887,7 @@
    ],
    "exactAnswer": "83483/6",
    "slippedAnswer": "310972/3",
-   "s": 19.4
+   "s": 8.8
   },
   {
    "qid": "gen:amcube:0,1,24,1,0",
@@ -29875,7 +29912,7 @@
    ],
    "exactAnswer": "83483/6",
    "slippedAnswer": "14363/7",
-   "s": 4.1
+   "s": 1.8
   },
   {
    "qid": "gen:amcube:0,1,24,1,0",
@@ -29900,7 +29937,7 @@
    ],
    "exactAnswer": "83483/6",
    "slippedAnswer": "1403/6",
-   "s": 3.4
+   "s": 1.5
   },
   {
    "qid": "gen:amcombv:2,6,3,2",
@@ -29925,7 +29962,7 @@
    ],
    "exactAnswer": "42966",
    "slippedAnswer": "32956",
-   "s": 3
+   "s": 1.1
   },
   {
    "qid": "gen:amrecast:2,12,10,2,10",
@@ -29951,7 +29988,7 @@
    ],
    "exactAnswer": "108",
    "slippedAnswer": "1080/11",
-   "s": 3.1
+   "s": 1.9
   },
   {
    "qid": "gen:amrecast:2,12,10,2,10",
@@ -29977,7 +30014,7 @@
    ],
    "exactAnswer": "108",
    "slippedAnswer": "1/2",
-   "s": 3.8
+   "s": 1.2
   },
   {
    "qid": "gen:amrecast:2,12,10,2,10",
@@ -30003,7 +30040,7 @@
    ],
    "exactAnswer": "108",
    "slippedAnswer": "6",
-   "s": 2.6
+   "s": 1.2
   },
   {
    "qid": "gen:ammodel:3,4,0,19",
@@ -30028,7 +30065,7 @@
    ],
    "exactAnswer": "28952/3",
    "slippedAnswer": "9650",
-   "s": 13.9
+   "s": 6.1
   },
   {
    "qid": "gen:ammodel:3,4,0,19",
@@ -30053,7 +30090,7 @@
    ],
    "exactAnswer": "28952/3",
    "slippedAnswer": "14476/3",
-   "s": 2.4
+   "s": 1.1
   },
   {
    "qid": "gen:ammodel:3,4,0,19",
@@ -30078,7 +30115,7 @@
    ],
    "exactAnswer": "28952/3",
    "slippedAnswer": "104/21",
-   "s": 2.6
+   "s": 1.1
   },
   {
    "qid": "gen:ammodel:3,3,0,5",
@@ -30103,7 +30140,7 @@
    ],
    "exactAnswer": "3003",
    "slippedAnswer": "3002",
-   "s": 3
+   "s": 1.5
   },
   {
    "qid": "gen:ammodel:3,3,0,5",
@@ -30128,7 +30165,7 @@
    ],
    "exactAnswer": "3003",
    "slippedAnswer": "2483250",
-   "s": 3.4
+   "s": 1.3
   },
   {
    "qid": "gen:amcombv:1,1,10,11",
@@ -30153,7 +30190,7 @@
    ],
    "exactAnswer": "3157/6",
    "slippedAnswer": "176",
-   "s": 2.9
+   "s": 1.3
   },
   {
    "qid": "gen:atvar:20,3,1,4,2,3,4",
@@ -30178,7 +30215,7 @@
    ],
    "exactAnswer": "3177/196",
    "slippedAnswer": "58917/196",
-   "s": 4.3
+   "s": 2.1
   },
   {
    "qid": "gen:atvar:20,3,1,4,2,3,4",
@@ -30203,7 +30240,7 @@
    ],
    "exactAnswer": "3177/196",
    "slippedAnswer": "20",
-   "s": 3.8
+   "s": 2
   },
   {
    "qid": "gen:atvar:20,3,1,4,2,3,4",
@@ -30228,7 +30265,7 @@
    ],
    "exactAnswer": "3177/196",
    "slippedAnswer": "297/196",
-   "s": 4.2
+   "s": 1.5
   },
   {
    "qid": "gen:atsd:29,18,6,29,29,16",
@@ -30254,7 +30291,7 @@
    ],
    "exactAnswer": "1√2705/6",
    "slippedAnswer": "1√4005/6",
-   "s": 12.2
+   "s": 5.4
   },
   {
    "qid": "gen:atsd:29,18,6,29,29,16",
@@ -30279,7 +30316,7 @@
    ],
    "exactAnswer": "1√2705/6",
    "slippedAnswer": "1√2715/6",
-   "s": 11.6
+   "s": 5.5
   },
   {
    "qid": "gen:atsd:29,18,6,29,29,16",
@@ -30304,7 +30341,7 @@
    ],
    "exactAnswer": "1√2705/6",
    "slippedAnswer": "8",
-   "s": 1.8
+   "s": 0.8
   },
   {
    "qid": "gen:atsd:29,18,6,29,29,16",
@@ -30329,7 +30366,7 @@
    ],
    "exactAnswer": "1√2705/6",
    "slippedAnswer": "1√2741/6",
-   "s": 7.2
+   "s": 3.6
   },
   {
    "qid": "gen:atvar:1,5,6,3,6,1,6",
@@ -30354,7 +30391,7 @@
    ],
    "exactAnswer": "7125/121",
    "slippedAnswer": "915/4",
-   "s": 2.5
+   "s": 1
   },
   {
    "qid": "gen:atvar:1,5,6,3,6,1,6",
@@ -30379,7 +30416,7 @@
    ],
    "exactAnswer": "7125/121",
    "slippedAnswer": "70",
-   "s": 2
+   "s": 1.1
   },
   {
    "qid": "gen:atvar:1,5,6,3,6,1,6",
@@ -30404,7 +30441,7 @@
    ],
    "exactAnswer": "7125/121",
    "slippedAnswer": "26091/484",
-   "s": 11.3
+   "s": 4.7
   },
   {
    "qid": "gen:atvar:1,5,6,3,6,1,6",
@@ -30429,7 +30466,7 @@
    ],
    "exactAnswer": "7125/121",
    "slippedAnswer": "-2410/121",
-   "s": 2.5
+   "s": 1.3
   },
   {
    "qid": "gen:atcv:31,6,30,12",
@@ -30454,7 +30491,7 @@
    ],
    "exactAnswer": "Ravi is more consistent",
    "slippedAnswer": "Both are equally consistent",
-   "s": 1.3
+   "s": 0.8
   },
   {
    "qid": "gen:atgvar:1,0,1,52",
@@ -30479,7 +30516,7 @@
    ],
    "exactAnswer": "94",
    "slippedAnswer": "64",
-   "s": 2.6
+   "s": 1.6
   },
   {
    "qid": "gen:atgvar:1,0,1,52",
@@ -30505,7 +30542,7 @@
    ],
    "exactAnswer": "94",
    "slippedAnswer": "98",
-   "s": 10.8
+   "s": 5.6
   },
   {
    "qid": "gen:atsd:8,10,14,28,7,28",
@@ -30531,7 +30568,7 @@
    ],
    "exactAnswer": "1√2837/6",
    "slippedAnswer": "1√5717/6",
-   "s": 7.9
+   "s": 3.9
   },
   {
    "qid": "gen:atsd:8,10,14,28,7,28",
@@ -30556,7 +30593,7 @@
    ],
    "exactAnswer": "1√2837/6",
    "slippedAnswer": "8",
-   "s": 1.6
+   "s": 0.7
   },
   {
    "qid": "gen:atsd:8,10,14,28,7,28",
@@ -30581,7 +30618,7 @@
    ],
    "exactAnswer": "1√2837/6",
    "slippedAnswer": "1√2987/6",
-   "s": 8
+   "s": 3.3
   },
   {
    "qid": "gen:atvar:20,1,3,5,4,2,2",
@@ -30606,7 +30643,7 @@
    ],
    "exactAnswer": "407/256",
    "slippedAnswer": "86767/256",
-   "s": 2.9
+   "s": 1.2
   },
   {
    "qid": "gen:atvar:20,1,3,5,4,2,2",
@@ -30631,7 +30668,7 @@
    ],
    "exactAnswer": "407/256",
    "slippedAnswer": "30",
-   "s": 2.7
+   "s": 1
   },
   {
    "qid": "gen:atvar:20,1,3,5,4,2,2",
@@ -30656,7 +30693,7 @@
    ],
    "exactAnswer": "407/256",
    "slippedAnswer": "12447/256",
-   "s": 3.1
+   "s": 1.3
   },
   {
    "qid": "gen:atgvar:2,3,2,70",
@@ -30682,7 +30719,7 @@
    ],
    "exactAnswer": "25600",
    "slippedAnswer": "15100",
-   "s": 5.3
+   "s": 2.9
   },
   {
    "qid": "gen:atgvar:2,3,2,70",
@@ -30707,7 +30744,7 @@
    ],
    "exactAnswer": "25600",
    "slippedAnswer": "121600",
-   "s": 2.7
+   "s": 1.7
   },
   {
    "qid": "gen:atvar:13,4,1,5,5,4,2",
@@ -30732,7 +30769,7 @@
    ],
    "exactAnswer": "5696/289",
    "slippedAnswer": "58896/289",
-   "s": 2.1
+   "s": 1
   },
   {
    "qid": "gen:atvar:13,4,1,5,5,4,2",
@@ -30757,7 +30794,7 @@
    ],
    "exactAnswer": "5696/289",
    "slippedAnswer": "29",
-   "s": 1.6
+   "s": 0.9
   },
   {
    "qid": "gen:atvar:13,4,1,5,5,4,2",
@@ -30782,7 +30819,7 @@
    ],
    "exactAnswer": "5696/289",
    "slippedAnswer": "-6394/289",
-   "s": 2.6
+   "s": 1.2
   },
   {
    "qid": "gen:atgvar:1,0,1,58",
@@ -30808,7 +30845,7 @@
    ],
    "exactAnswer": "43",
    "slippedAnswer": "33",
-   "s": 7.3
+   "s": 3.1
   },
   {
    "qid": "gen:atgvar:1,0,1,58",
@@ -30833,7 +30870,7 @@
    ],
    "exactAnswer": "43",
    "slippedAnswer": "50",
-   "s": 2.1
+   "s": 1
   },
   {
    "qid": "gen:atvar:14,4,2,2,3,4,5",
@@ -30858,7 +30895,7 @@
    ],
    "exactAnswer": "30",
    "slippedAnswer": "-695/16",
-   "s": 2.1
+   "s": 0.8
   },
   {
    "qid": "gen:atvar:14,4,2,2,3,4,5",
@@ -30883,7 +30920,7 @@
    ],
    "exactAnswer": "30",
    "slippedAnswer": "130",
-   "s": 1.8
+   "s": 0.8
   },
   {
    "qid": "gen:atvar:14,4,2,2,3,4,5",
@@ -30909,7 +30946,7 @@
    ],
    "exactAnswer": "30",
    "slippedAnswer": "1955/16",
-   "s": 2.7
+   "s": 1.2
   },
   {
    "qid": "gen:atgvar:1,0,0,22",
@@ -30935,7 +30972,7 @@
    ],
    "exactAnswer": "48",
    "slippedAnswer": "38",
-   "s": 7.4
+   "s": 3.8
   },
   {
    "qid": "gen:atgvar:1,0,0,22",
@@ -30961,7 +30998,7 @@
    ],
    "exactAnswer": "48",
    "slippedAnswer": "52",
-   "s": 7.3
+   "s": 3.5
   },
   {
    "qid": "gen:atgvar:2,1,0,41",
@@ -30986,7 +31023,7 @@
    ],
    "exactAnswer": "1850",
    "slippedAnswer": "1740",
-   "s": 2.8
+   "s": 1.4
   },
   {
    "qid": "gen:atgvar:2,1,0,41",
@@ -31011,7 +31048,7 @@
    ],
    "exactAnswer": "1850",
    "slippedAnswer": "1955",
-   "s": 14.9
+   "s": 5.2
   },
   {
    "qid": "gen:atgvar:2,1,0,41",
@@ -31036,7 +31073,7 @@
    ],
    "exactAnswer": "1850",
    "slippedAnswer": "1570",
-   "s": 4.7
+   "s": 1.5
   },
   {
    "qid": "gen:anbag:5,9,3,2",
@@ -31061,7 +31098,7 @@
    ],
    "exactAnswer": "3/17",
    "slippedAnswer": "0",
-   "s": 1.8
+   "s": 0.7
   },
   {
    "qid": "gen:ancardn:20,3,2",
@@ -31086,7 +31123,7 @@
    ],
    "exactAnswer": "1/2",
    "slippedAnswer": "0",
-   "s": 2.1
+   "s": 0.8
   },
   {
    "qid": "gen:andice:1,2",
@@ -31111,7 +31148,7 @@
    ],
    "exactAnswer": "35/36",
    "slippedAnswer": "5/12",
-   "s": 3.7
+   "s": 1.5
   },
   {
    "qid": "gen:andice:1,2",
@@ -31136,7 +31173,7 @@
    ],
    "exactAnswer": "35/36",
    "slippedAnswer": "0",
-   "s": 1.6
+   "s": 0.8
   },
   {
    "qid": "gen:andice:1,2",
@@ -31161,7 +31198,7 @@
    ],
    "exactAnswer": "35/36",
    "slippedAnswer": "5/6",
-   "s": 1.5
+   "s": 0.6
   },
   {
    "qid": "gen:andice:8,16",
@@ -31186,7 +31223,7 @@
    ],
    "exactAnswer": "5/18",
    "slippedAnswer": "0",
-   "s": 1.8
+   "s": 0.6
   },
   {
    "qid": "gen:andice:8,16",
@@ -31211,7 +31248,7 @@
    ],
    "exactAnswer": "5/18",
    "slippedAnswer": "13/42",
-   "s": 1.1
+   "s": 0.5
   },
   {
    "qid": "gen:andice:8,24",
@@ -31236,7 +31273,7 @@
    ],
    "exactAnswer": "1/9",
    "slippedAnswer": "0",
-   "s": 1.2
+   "s": 0.5
   },
   {
    "qid": "gen:andice:8,24",
@@ -31261,7 +31298,7 @@
    ],
    "exactAnswer": "1/9",
    "slippedAnswer": "1/7",
-   "s": 1
+   "s": 0.5
   },
   {
    "qid": "gen:ancardn:48,0,4",
@@ -31286,7 +31323,7 @@
    ],
    "exactAnswer": "1/4",
    "slippedAnswer": "0",
-   "s": 1.5
+   "s": 0.9
   },
   {
    "qid": "gen:andice:4,3",
@@ -31311,7 +31348,7 @@
    ],
    "exactAnswer": "1/6",
    "slippedAnswer": "0",
-   "s": 1.1
+   "s": 0.7
   },
   {
    "qid": "gen:andice:4,3",
@@ -31336,7 +31373,7 @@
    ],
    "exactAnswer": "1/6",
    "slippedAnswer": "1/7",
-   "s": 1
+   "s": 0.5
   },
   {
    "qid": "gen:anbag:6,7,6,2",
@@ -31361,7 +31398,7 @@
    ],
    "exactAnswer": "6/19",
    "slippedAnswer": "0",
-   "s": 1.1
+   "s": 0.5
   },
   {
    "qid": "gen:ancardn:38,3,9",
@@ -31386,7 +31423,7 @@
    ],
    "exactAnswer": "17/19",
    "slippedAnswer": "0",
-   "s": 1.5
+   "s": 0.5
   },
   {
    "qid": "gen:anbag:1,1,9,0",
@@ -31411,7 +31448,7 @@
    ],
    "exactAnswer": "1/11",
    "slippedAnswer": "0",
-   "s": 1.5
+   "s": 0.5
   },
   {
    "qid": "gen:anbag:1,9,2,0",
@@ -31436,7 +31473,7 @@
    ],
    "exactAnswer": "1/12",
    "slippedAnswer": "0",
-   "s": 1.1
+   "s": 0.5
   },
   {
    "qid": "gen:anbag:7,1,7,2",
@@ -31461,7 +31498,7 @@
    ],
    "exactAnswer": "7/15",
    "slippedAnswer": "0",
-   "s": 1
+   "s": 0.5
   },
   {
    "qid": "gen:ancardn:49,3,4",
@@ -31486,7 +31523,7 @@
    ],
    "exactAnswer": "37/49",
    "slippedAnswer": "0",
-   "s": 1.3
+   "s": 0.5
   },
   {
    "qid": "gen:anbag:4,9,2,1",
@@ -31511,7 +31548,7 @@
    ],
    "exactAnswer": "3/5",
    "slippedAnswer": "0",
-   "s": 1.5
+   "s": 0.7
   },
   {
    "qid": "gen:akdice:4,4,1,6",
@@ -31536,7 +31573,7 @@
    ],
    "exactAnswer": "3/8",
    "slippedAnswer": "0",
-   "s": 1.3
+   "s": 0.6
   },
   {
    "qid": "gen:akdice:4,4,1,6",
@@ -31561,7 +31598,7 @@
    ],
    "exactAnswer": "3/8",
    "slippedAnswer": "3/10",
-   "s": 1
+   "s": 0.7
   },
   {
    "qid": "gen:akdice:4,4,1,6",
@@ -31586,7 +31623,7 @@
    ],
    "exactAnswer": "3/8",
    "slippedAnswer": "3/16",
-   "s": 3
+   "s": 1.4
   },
   {
    "qid": "gen:aksarr:0,3,16",
@@ -31611,7 +31648,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "6",
-   "s": 3.1
+   "s": 1.6
   },
   {
    "qid": "gen:akss:1,2,2,4",
@@ -31636,7 +31673,7 @@
    ],
    "exactAnswer": "16",
    "slippedAnswer": "20",
-   "s": 0.8
+   "s": 0.6
   },
   {
    "qid": "gen:akss:1,2,2,4",
@@ -31661,7 +31698,7 @@
    ],
    "exactAnswer": "16",
    "slippedAnswer": "8",
-   "s": 1.4
+   "s": 0.6
   },
   {
    "qid": "gen:akdice:5,6,1,7",
@@ -31686,7 +31723,7 @@
    ],
    "exactAnswer": "1/2",
    "slippedAnswer": "0",
-   "s": 1.1
+   "s": 0.5
   },
   {
    "qid": "gen:akdice:5,6,1,7",
@@ -31711,7 +31748,7 @@
    ],
    "exactAnswer": "1/2",
    "slippedAnswer": "3/7",
-   "s": 1.3
+   "s": 0.4
   },
   {
    "qid": "gen:akdice:5,6,1,7",
@@ -31736,7 +31773,7 @@
    ],
    "exactAnswer": "1/2",
    "slippedAnswer": "1/3",
-   "s": 2.8
+   "s": 1.5
   },
   {
    "qid": "gen:akss:0,6,2,2",
@@ -31761,7 +31798,7 @@
    ],
    "exactAnswer": "24",
    "slippedAnswer": "10",
-   "s": 1.3
+   "s": 0.5
   },
   {
    "qid": "gen:akss:1,4,4,4",
@@ -31772,8 +31809,8 @@
    "checked": true,
    "back": true,
    "passed": true,
-   "end": "solved_after_help",
-   "questions": 8,
+   "end": "escalate",
+   "questions": 10,
    "questionsToReturn": 5,
    "questionsToRecovery": 5,
    "stuck": 0,
@@ -31786,7 +31823,7 @@
    ],
    "exactAnswer": "64",
    "slippedAnswer": "80",
-   "s": 0.6
+   "s": 0.8
   },
   {
    "qid": "gen:akss:1,4,4,4",
@@ -31797,8 +31834,8 @@
    "checked": true,
    "back": true,
    "passed": true,
-   "end": "solved_after_help",
-   "questions": 7,
+   "end": "escalate",
+   "questions": 9,
    "questionsToReturn": 4,
    "questionsToRecovery": 4,
    "stuck": 0,
@@ -31822,8 +31859,8 @@
    "checked": true,
    "back": true,
    "passed": true,
-   "end": "solved_after_help",
-   "questions": 8,
+   "end": "escalate",
+   "questions": 10,
    "questionsToReturn": 5,
    "questionsToRecovery": 5,
    "stuck": 0,
@@ -31836,7 +31873,7 @@
    ],
    "exactAnswer": "64",
    "slippedAnswer": "12",
-   "s": 0.9
+   "s": 0.8
   },
   {
    "qid": "gen:aksarr:4,6,8",
@@ -31848,8 +31885,8 @@
    "back": false,
    "passed": false,
    "end": "escalate",
-   "questions": 18,
-   "questionsToReturn": 6,
+   "questions": 28,
+   "questionsToReturn": 16,
    "questionsToRecovery": null,
    "stuck": 2,
    "failure": "did not find the gap: dropping a carry in column addition",
@@ -31859,32 +31896,32 @@
    "lessons": [],
    "exactAnswer": "80",
    "slippedAnswer": "40",
-   "s": 4.7
+   "s": 4.3
   },
   {
    "qid": "gen:aksarr:4,6,8",
    "slip": "nextMultiple",
    "skill": "MATH.probability.sample-space",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
    "end": "escalate",
-   "questions": 13,
+   "questions": 9,
    "questionsToReturn": 6,
-   "questionsToRecovery": null,
+   "questionsToRecovery": 6,
    "stuck": 0,
-   "failure": "did not find the gap: recalling the next multiple in the same times table",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:mul:4,5",
+   "fittingLesson": "MATH.number.multiplication-tables",
+   "checkQuestion": "gen:mul:5,4",
    "lessons": [
-    "MATH.probability.sample-space"
+    "MATH.number.multiplication-tables"
    ],
    "exactAnswer": "80",
    "slippedAnswer": "84",
-   "s": 4.5
+   "s": 0.9
   },
   {
    "qid": "gen:aksarr:4,6,8",
@@ -31895,7 +31932,7 @@
    "checked": true,
    "back": true,
    "passed": false,
-   "end": "solved_after_help",
+   "end": "escalate",
    "questions": 12,
    "questionsToReturn": 9,
    "questionsToRecovery": 9,
@@ -31909,32 +31946,32 @@
    ],
    "exactAnswer": "80",
    "slippedAnswer": "144",
-   "s": 3.4
+   "s": 1.6
   },
   {
    "qid": "gen:aksarr:3,4,15",
    "slip": "nextMultiple",
    "skill": "MATH.probability.sample-space",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
    "passed": false,
    "end": "escalate",
-   "questions": 13,
-   "questionsToReturn": 6,
-   "questionsToRecovery": null,
+   "questions": 18,
+   "questionsToReturn": 15,
+   "questionsToRecovery": 15,
    "stuck": 0,
-   "failure": "did not find the gap: recalling the next multiple in the same times table",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": "returned after more than 8 questions",
+   "gapQuestion": "mt-d1",
+   "fittingLesson": "MATH.number.multiplication-tables",
+   "checkQuestion": "gen:amf69:1,8,1",
    "lessons": [
-    "MATH.probability.sample-space"
+    "MATH.number.multiplication-tables"
    ],
    "exactAnswer": "12",
    "slippedAnswer": "8",
-   "s": 3.3
+   "s": 2.5
   },
   {
    "qid": "gen:aksarr:3,4,15",
@@ -31945,7 +31982,7 @@
    "checked": true,
    "back": true,
    "passed": false,
-   "end": "solved_after_help",
+   "end": "escalate",
    "questions": 12,
    "questionsToReturn": 9,
    "questionsToRecovery": 9,
@@ -31959,7 +31996,7 @@
    ],
    "exactAnswer": "12",
    "slippedAnswer": "32",
-   "s": 3.2
+   "s": 1.5
   },
   {
    "qid": "gen:akdice:5,6,1,10",
@@ -31984,7 +32021,7 @@
    ],
    "exactAnswer": "1/10",
    "slippedAnswer": "0",
-   "s": 1
+   "s": 0.4
   },
   {
    "qid": "gen:akdice:5,6,1,10",
@@ -32009,7 +32046,7 @@
    ],
    "exactAnswer": "1/10",
    "slippedAnswer": "3/35",
-   "s": 0.9
+   "s": 0.4
   },
   {
    "qid": "gen:akdice:5,6,1,10",
@@ -32034,7 +32071,7 @@
    ],
    "exactAnswer": "1/10",
    "slippedAnswer": "1/30",
-   "s": 2.3
+   "s": 1.3
   },
   {
    "qid": "gen:aksarr:2,4,6",
@@ -32045,7 +32082,7 @@
    "checked": true,
    "back": true,
    "passed": true,
-   "end": "solved_after_help",
+   "end": "escalate",
    "questions": 11,
    "questionsToReturn": 8,
    "questionsToRecovery": 8,
@@ -32059,7 +32096,7 @@
    ],
    "exactAnswer": "12",
    "slippedAnswer": "24",
-   "s": 3.6
+   "s": 1.7
   },
   {
    "qid": "gen:akss:0,6,5,3",
@@ -32070,8 +32107,8 @@
    "checked": true,
    "back": true,
    "passed": true,
-   "end": "solved_after_help",
-   "questions": 8,
+   "end": "escalate",
+   "questions": 10,
    "questionsToReturn": 5,
    "questionsToRecovery": 5,
    "stuck": 0,
@@ -32084,7 +32121,7 @@
    ],
    "exactAnswer": "90",
    "slippedAnswer": "105",
-   "s": 0.7
+   "s": 0.6
   },
   {
    "qid": "gen:akss:0,6,5,3",
@@ -32095,8 +32132,8 @@
    "checked": true,
    "back": true,
    "passed": true,
-   "end": "solved_after_help",
-   "questions": 8,
+   "end": "escalate",
+   "questions": 10,
    "questionsToReturn": 5,
    "questionsToRecovery": 5,
    "stuck": 0,
@@ -32109,7 +32146,7 @@
    ],
    "exactAnswer": "90",
    "slippedAnswer": "14",
-   "s": 1.4
+   "s": 0.8
   },
   {
    "qid": "gen:akss:2,2,4,0",
@@ -32134,7 +32171,7 @@
    ],
    "exactAnswer": "8",
    "slippedAnswer": "6",
-   "s": 1.5
+   "s": 0.5
   },
   {
    "qid": "gen:akdice:5,6,0,11",
@@ -32159,7 +32196,7 @@
    ],
    "exactAnswer": "1/30",
    "slippedAnswer": "0",
-   "s": 0.7
+   "s": 0.3
   },
   {
    "qid": "gen:akdice:5,6,0,11",
@@ -32184,7 +32221,7 @@
    ],
    "exactAnswer": "1/30",
    "slippedAnswer": "1/35",
-   "s": 0.7
+   "s": 0.3
   },
   {
    "qid": "gen:akss:1,2,4,4",
@@ -32209,7 +32246,7 @@
    ],
    "exactAnswer": "32",
    "slippedAnswer": "36",
-   "s": 0.6
+   "s": 0.3
   },
   {
    "qid": "gen:akss:1,2,4,4",
@@ -32234,7 +32271,7 @@
    ],
    "exactAnswer": "32",
    "slippedAnswer": "10",
-   "s": 1.3
+   "s": 0.5
   },
   {
    "qid": "gen:ancomp:1,9,5,17",
@@ -32259,7 +32296,7 @@
    ],
    "exactAnswer": "3/17",
    "slippedAnswer": "13/19",
-   "s": 0.9
+   "s": 0.4
   },
   {
    "qid": "gen:anvalid:3,6,34,2",
@@ -32284,7 +32321,7 @@
    ],
    "exactAnswer": "−0.34",
    "slippedAnswer": "0",
-   "s": 1
+   "s": 0.4
   },
   {
    "qid": "gen:anunion:11,11,5,17",
@@ -32309,7 +32346,7 @@
    ],
    "exactAnswer": "1",
    "slippedAnswer": "6/17",
-   "s": 0.9
+   "s": 0.4
   },
   {
    "qid": "gen:ansure:6,2,1",
@@ -32334,7 +32371,7 @@
    ],
    "exactAnswer": "an impossible event, with probability 0",
    "slippedAnswer": "a sure event, with probability 1",
-   "s": 1.4
+   "s": 0.8
   },
   {
    "qid": "gen:ancomp:1,10,7,18",
@@ -32359,7 +32396,7 @@
    ],
    "exactAnswer": "1/18",
    "slippedAnswer": "3/5",
-   "s": 0.6
+   "s": 0.3
   },
   {
    "qid": "gen:ancomp:1,1,1,16",
@@ -32384,7 +32421,7 @@
    ],
    "exactAnswer": "7/8",
    "slippedAnswer": "31/33",
-   "s": 1.8
+   "s": 1
   },
   {
    "qid": "gen:ansure:5,4,1",
@@ -32407,7 +32444,7 @@
    "lessons": [],
    "exactAnswer": "a sure event, with probability 1",
    "slippedAnswer": "an impossible event, with probability 0",
-   "s": 0.1
+   "s": 0.2
   },
   {
    "qid": "gen:ancomp:1,4,5,18",
@@ -32432,7 +32469,7 @@
    ],
    "exactAnswer": "1/2",
    "slippedAnswer": "17/23",
-   "s": 0.6
+   "s": 0.3
   },
   {
    "qid": "gen:ancomp:1,6,2,11",
@@ -32457,7 +32494,7 @@
    ],
    "exactAnswer": "3/11",
    "slippedAnswer": "10/13",
-   "s": 0.6
+   "s": 0.5
   },
   {
    "qid": "gen:anunion:9,9,7,11",
@@ -32507,7 +32544,7 @@
    ],
    "exactAnswer": "1.42",
    "slippedAnswer": "0",
-   "s": 0.9
+   "s": 0.4
   },
   {
    "qid": "gen:anunion:10,2,1,15",
@@ -32532,7 +32569,7 @@
    ],
    "exactAnswer": "11/15",
    "slippedAnswer": "7/45",
-   "s": 0.6
+   "s": 0.3
   },
   {
    "qid": "gen:ansure:5,1,4",
@@ -32578,7 +32615,7 @@
    "lessons": [],
    "exactAnswer": "neither: its probability is between 0 and 1",
    "slippedAnswer": "a sure event, with probability 1",
-   "s": 1.8
+   "s": 0.7
   },
   {
    "qid": "gen:asevset:0,4,2,4",
@@ -32603,7 +32640,7 @@
    ],
    "exactAnswer": "1",
    "slippedAnswer": "1, 2, 3, 4, 6",
-   "s": 2.1
+   "s": 1
   },
   {
    "qid": "gen:asadd3:6,3,6,1,3,3,2",
@@ -32629,7 +32666,7 @@
    ],
    "exactAnswer": "5/9",
    "slippedAnswer": "0.2366491312",
-   "s": 9.4
+   "s": 4.3
   },
   {
    "qid": "gen:asmex:3,24",
@@ -32654,7 +32691,7 @@
    ],
    "exactAnswer": "neither mutually exclusive nor exhaustive",
    "slippedAnswer": "mutually exclusive, but not exhaustive",
-   "s": 1.2
+   "s": 0.5
   },
   {
    "qid": "gen:asmex:2,41",
@@ -32679,7 +32716,7 @@
    ],
    "exactAnswer": "both mutually exclusive and exhaustive",
    "slippedAnswer": "exhaustive, but not mutually exclusive",
-   "s": 2.1
+   "s": 0.7
   },
   {
    "qid": "gen:asadd3:2,5,2,3,4,0,2",
@@ -32702,7 +32739,7 @@
    "lessons": [],
    "exactAnswer": "9/20",
    "slippedAnswer": "-12999999999999992",
-   "s": 1.4
+   "s": 0.7
   },
   {
    "qid": "gen:asaddp:26,15,9,6,1",
@@ -32728,7 +32765,7 @@
    ],
    "exactAnswer": "3/13",
    "slippedAnswer": "-3/13",
-   "s": 8.8
+   "s": 4.5
   },
   {
    "qid": "gen:asadd3:5,6,2,2,2,1,0",
@@ -32754,7 +32791,7 @@
    ],
    "exactAnswer": "7/9",
    "slippedAnswer": "0.2639088156",
-   "s": 9.1
+   "s": 4.3
   },
   {
    "qid": "gen:asevset:3,0,5,4",
@@ -32779,7 +32816,7 @@
    ],
    "exactAnswer": "1, 3, 5, 7, 9, 11, 13, 15, 17, 19",
    "slippedAnswer": "1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 19",
-   "s": 1.7
+   "s": 1
   },
   {
    "qid": "gen:asaddp:22,13,7,2,2",
@@ -32805,7 +32842,7 @@
    ],
    "exactAnswer": "2/11",
    "slippedAnswer": "7/11",
-   "s": 8.6
+   "s": 3.9
   },
   {
    "qid": "gen:asaddp:30,19,14,6,0",
@@ -32831,7 +32868,7 @@
    ],
    "exactAnswer": "9/10",
    "slippedAnswer": "17/45",
-   "s": 9.3
+   "s": 3.7
   },
   {
    "qid": "gen:asaddp:29,15,22,9,2",
@@ -32857,7 +32894,7 @@
    ],
    "exactAnswer": "1/29",
    "slippedAnswer": "39/58",
-   "s": 8.7
+   "s": 4.4
   },
   {
    "qid": "gen:alcoll:-3,1,5,-1,-1",
@@ -32882,7 +32919,7 @@
    ],
    "exactAnswer": "1/2",
    "slippedAnswer": "3/2",
-   "s": 2.1
+   "s": 0.9
   },
   {
    "qid": "gen:alcoll:-3,1,5,-1,-1",
@@ -32907,7 +32944,7 @@
    ],
    "exactAnswer": "1/2",
    "slippedAnswer": "5",
-   "s": 1.6
+   "s": 0.6
   },
   {
    "qid": "gen:alcoll:-1,3,3,5,5",
@@ -32932,7 +32969,7 @@
    ],
    "exactAnswer": "6",
    "slippedAnswer": "7",
-   "s": 1
+   "s": 0.7
   },
   {
    "qid": "gen:altria:-4,-4,1,0,4,3",
@@ -32957,7 +32994,7 @@
    ],
    "exactAnswer": "3/2",
    "slippedAnswer": "35/2",
-   "s": 2.6
+   "s": 1
   },
   {
    "qid": "gen:altria:-4,-4,1,0,4,3",
@@ -32982,7 +33019,7 @@
    ],
    "exactAnswer": "3/2",
    "slippedAnswer": "5/2",
-   "s": 2.5
+   "s": 0.9
   },
   {
    "qid": "gen:altria:-4,-4,1,0,4,3",
@@ -33007,7 +33044,7 @@
    ],
    "exactAnswer": "3/2",
    "slippedAnswer": "1",
-   "s": 2.1
+   "s": 1.5
   },
   {
    "qid": "gen:alcoll:-5,5,4,2,-4",
@@ -33032,7 +33069,7 @@
    ],
    "exactAnswer": "14/3",
    "slippedAnswer": "16/3",
-   "s": 1.2
+   "s": 0.6
   },
   {
    "qid": "gen:alcoll:-5,5,4,2,-4",
@@ -33057,7 +33094,7 @@
    ],
    "exactAnswer": "14/3",
    "slippedAnswer": "-22",
-   "s": 1.1
+   "s": 0.8
   },
   {
    "qid": "gen:alcoll:-5,5,4,2,-4",
@@ -33080,7 +33117,7 @@
    "lessons": [],
    "exactAnswer": "14/3",
    "slippedAnswer": "1",
-   "s": 18.9
+   "s": 8.1
   },
   {
    "qid": "gen:alcoll:-4,3,1,1,-2",
@@ -33105,7 +33142,7 @@
    ],
    "exactAnswer": "11/5",
    "slippedAnswer": "19/5",
-   "s": 1.8
+   "s": 0.6
   },
   {
    "qid": "gen:alcoll:-4,3,1,1,-2",
@@ -33130,7 +33167,7 @@
    ],
    "exactAnswer": "11/5",
    "slippedAnswer": "-1",
-   "s": 1.4
+   "s": 0.6
   },
   {
    "qid": "gen:alcoll:-1,-4,5,2,-2",
@@ -33155,7 +33192,7 @@
    ],
    "exactAnswer": "-5",
    "slippedAnswer": "-3",
-   "s": 1.9
+   "s": 0.8
   },
   {
    "qid": "gen:alcoll:-1,-4,5,2,-2",
@@ -33180,7 +33217,7 @@
    ],
    "exactAnswer": "-5",
    "slippedAnswer": "-5/2",
-   "s": 1.5
+   "s": 1
   },
   {
    "qid": "gen:altria:-3,-1,3,-1,2,5",
@@ -33205,7 +33242,7 @@
    ],
    "exactAnswer": "18",
    "slippedAnswer": "13",
-   "s": 1.9
+   "s": 0.7
   },
   {
    "qid": "gen:altria:-3,-1,3,-1,2,5",
@@ -33230,7 +33267,7 @@
    ],
    "exactAnswer": "18",
    "slippedAnswer": "13",
-   "s": 1.4
+   "s": 0.5
   },
   {
    "qid": "gen:altria:-3,-1,3,-1,2,5",
@@ -33253,7 +33290,7 @@
    "lessons": [],
    "exactAnswer": "18",
    "slippedAnswer": "39/2",
-   "s": 1.5
+   "s": 0.8
   },
   {
    "qid": "gen:alcoll:-4,1,5,-2,-2",
@@ -33278,7 +33315,7 @@
    ],
    "exactAnswer": "1/3",
    "slippedAnswer": "5/3",
-   "s": 1.2
+   "s": 0.7
   },
   {
    "qid": "gen:alcoll:-4,1,5,-2,-2",
@@ -33303,7 +33340,7 @@
    ],
    "exactAnswer": "1/3",
    "slippedAnswer": "19",
-   "s": 1.8
+   "s": 0.7
   },
   {
    "qid": "gen:alcoll:-4,1,5,-2,-2",
@@ -33328,7 +33365,7 @@
    ],
    "exactAnswer": "1/3",
    "slippedAnswer": "-1/4",
-   "s": 20.5
+   "s": 9.4
   },
   {
    "qid": "gen:altria:-1,-3,2,1,4,4",
@@ -33353,7 +33390,7 @@
    ],
    "exactAnswer": "1/2",
    "slippedAnswer": "33/2",
-   "s": 2.2
+   "s": 0.8
   },
   {
    "qid": "gen:altria:-1,-3,2,1,4,4",
@@ -33378,7 +33415,7 @@
    ],
    "exactAnswer": "1/2",
    "slippedAnswer": "11/2",
-   "s": 2.9
+   "s": 1
   },
   {
    "qid": "gen:altria:-1,-3,2,1,4,4",
@@ -33403,7 +33440,7 @@
    ],
    "exactAnswer": "1/2",
    "slippedAnswer": "0",
-   "s": 2.3
+   "s": 0.8
   },
   {
    "qid": "gen:alquad:3,2,3,1,3,3,4,1",
@@ -33428,7 +33465,7 @@
    ],
    "exactAnswer": "47/2",
    "slippedAnswer": "1/2",
-   "s": 2.3
+   "s": 0.8
   },
   {
    "qid": "gen:alquad:3,2,3,1,3,3,4,1",
@@ -33453,7 +33490,7 @@
    ],
    "exactAnswer": "47/2",
    "slippedAnswer": "1/2",
-   "s": 2
+   "s": 0.7
   },
   {
    "qid": "gen:alquad:3,2,3,1,3,3,4,1",
@@ -33476,7 +33513,7 @@
    "lessons": [],
    "exactAnswer": "47/2",
    "slippedAnswer": "37/2",
-   "s": 1.8
+   "s": 0.6
   },
   {
    "qid": "gen:alquad:3,2,3,1,3,3,4,1",
@@ -33501,7 +33538,7 @@
    ],
    "exactAnswer": "47/2",
    "slippedAnswer": "23",
-   "s": 2
+   "s": 0.7
   },
   {
    "qid": "gen:alquad:3,2,3,1,3,3,4,1",
@@ -33524,7 +33561,7 @@
    "lessons": [],
    "exactAnswer": "47/2",
    "slippedAnswer": "25",
-   "s": 1.7
+   "s": 0.6
   },
   {
    "qid": "gen:altria:-2,-3,1,-2,3,5",
@@ -33549,7 +33586,7 @@
    ],
    "exactAnswer": "19/2",
    "slippedAnswer": "25/2",
-   "s": 2.2
+   "s": 1.2
   },
   {
    "qid": "gen:altria:-2,-3,1,-2,3,5",
@@ -33574,7 +33611,7 @@
    ],
    "exactAnswer": "19/2",
    "slippedAnswer": "1/2",
-   "s": 2.9
+   "s": 1.3
   },
   {
    "qid": "gen:altria:-2,-3,1,-2,3,5",
@@ -33597,7 +33634,7 @@
    "lessons": [],
    "exactAnswer": "19/2",
    "slippedAnswer": "9/2",
-   "s": 3.8
+   "s": 1.6
   },
   {
    "qid": "gen:altria:-2,-3,1,-2,3,5",
@@ -33622,7 +33659,7 @@
    ],
    "exactAnswer": "19/2",
    "slippedAnswer": "9",
-   "s": 3.2
+   "s": 0.8
   },
   {
    "qid": "gen:altria:-2,0,5,0,-3,5",
@@ -33647,7 +33684,7 @@
    ],
    "exactAnswer": "35/2",
    "slippedAnswer": "17",
-   "s": 2.4
+   "s": 0.8
   },
   {
    "qid": "gen:altria:-2,0,5,0,-3,5",
@@ -33672,7 +33709,7 @@
    ],
    "exactAnswer": "35/2",
    "slippedAnswer": "20",
-   "s": 1.8
+   "s": 0.6
   },
   {
    "qid": "gen:alcoll:-2,4,5,-3,0",
@@ -33697,7 +33734,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "6",
-   "s": 1.8
+   "s": 0.5
   },
   {
    "qid": "gen:alcoll:-2,4,5,-3,0",
@@ -33722,7 +33759,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "26/3",
-   "s": 1.8
+   "s": 0.5
   },
   {
    "qid": "gen:alquad:3,1,4,2,4,1,4,4",
@@ -33747,7 +33784,7 @@
    ],
    "exactAnswer": "29",
    "slippedAnswer": "1",
-   "s": 1.7
+   "s": 0.7
   },
   {
    "qid": "gen:alquad:3,1,4,2,4,1,4,4",
@@ -33772,7 +33809,7 @@
    ],
    "exactAnswer": "29",
    "slippedAnswer": "1",
-   "s": 1.8
+   "s": 0.6
   },
   {
    "qid": "gen:alquad:3,1,4,2,4,1,4,4",
@@ -33795,7 +33832,7 @@
    "lessons": [],
    "exactAnswer": "29",
    "slippedAnswer": "31",
-   "s": 1.3
+   "s": 0.5
   },
   {
    "qid": "gen:cdist:-6,3,-2,0",
@@ -33820,7 +33857,7 @@
    ],
    "exactAnswer": "5",
    "slippedAnswer": "7",
-   "s": 4.9
+   "s": 1.9
   },
   {
    "qid": "gen:ausec:-6,-5,-1,0,3,2",
@@ -33845,7 +33882,7 @@
    ],
    "exactAnswer": "(-9, -5)",
    "slippedAnswer": "(9, 5)",
-   "s": 7.5
+   "s": 3
   },
   {
    "qid": "gen:ausec:-6,-1,3,2,1,2",
@@ -33870,7 +33907,7 @@
    ],
    "exactAnswer": "(-3, 1)",
    "slippedAnswer": "(5, 7/3)",
-   "s": 5.6
+   "s": 2.1
   },
   {
    "qid": "gen:ausec:3,-2,-2,-1,1,3",
@@ -33895,7 +33932,7 @@
    ],
    "exactAnswer": "(1, -3)",
    "slippedAnswer": "(7/2, 3)",
-   "s": 5.3
+   "s": 2.3
   },
   {
    "qid": "gen:ausec:3,-2,-2,-1,1,3",
@@ -33920,7 +33957,7 @@
    ],
    "exactAnswer": "(1, -3)",
    "slippedAnswer": "(-7/2, -3)",
-   "s": 5.8
+   "s": 2.7
   },
   {
    "qid": "gen:ausec:3,-2,-2,-1,1,3",
@@ -33945,7 +33982,7 @@
    ],
    "exactAnswer": "(1, -3)",
    "slippedAnswer": "(7/4, -3)",
-   "s": 6
+   "s": 2.7
   },
   {
    "qid": "gen:aurat:0,-7,-3,3,0,3,4",
@@ -33970,7 +34007,7 @@
    ],
    "exactAnswer": "3:4",
    "slippedAnswer": "5:12",
-   "s": 7.2
+   "s": 3
   },
   {
    "qid": "gen:ausec:3,-4,0,2,1,2",
@@ -33995,7 +34032,7 @@
    ],
    "exactAnswer": "(3, -2)",
    "slippedAnswer": "(3, 10/3)",
-   "s": 3.7
+   "s": 1.8
   },
   {
    "qid": "gen:aucen:0,2,3,6,-1,4,2",
@@ -34020,7 +34057,7 @@
    ],
    "exactAnswer": "(2, 3)",
    "slippedAnswer": "(2, -11/3)",
-   "s": 2.7
+   "s": 1
   },
   {
    "qid": "gen:cdist:-6,-2,-2,1",
@@ -34045,7 +34082,7 @@
    ],
    "exactAnswer": "5",
    "slippedAnswer": "7",
-   "s": 3.6
+   "s": 1.6
   },
   {
    "qid": "gen:cdist:0,-5,4,-2",
@@ -34070,7 +34107,7 @@
    ],
    "exactAnswer": "5",
    "slippedAnswer": "7",
-   "s": 4
+   "s": 1.4
   },
   {
    "qid": "gen:cdist:-2,0,2,3",
@@ -34095,7 +34132,7 @@
    ],
    "exactAnswer": "5",
    "slippedAnswer": "3",
-   "s": 4.6
+   "s": 1.9
   },
   {
    "qid": "gen:cdist:-2,0,2,3",
@@ -34120,7 +34157,7 @@
    ],
    "exactAnswer": "5",
    "slippedAnswer": "7",
-   "s": 3.4
+   "s": 1.2
   },
   {
    "qid": "gen:cdist:0,1,4,4",
@@ -34145,7 +34182,7 @@
    ],
    "exactAnswer": "5",
    "slippedAnswer": "7",
-   "s": 3
+   "s": 1.1
   },
   {
    "qid": "gen:cdist:-6,-5,0,3",
@@ -34170,7 +34207,7 @@
    ],
    "exactAnswer": "10",
    "slippedAnswer": "14",
-   "s": 3.5
+   "s": 1.3
   },
   {
    "qid": "gen:asparld:2,-5,-8,3,-7",
@@ -34193,7 +34230,7 @@
    "lessons": [],
    "exactAnswer": "17√29/87",
    "slippedAnswer": "31√29/87",
-   "s": 5.4
+   "s": 2.1
   },
   {
    "qid": "gen:asparld:2,-5,-8,3,-7",
@@ -34216,7 +34253,7 @@
    "lessons": [],
    "exactAnswer": "17√29/87",
    "slippedAnswer": "31√29/87",
-   "s": 5.5
+   "s": 2.2
   },
   {
    "qid": "gen:aslinpar:3,-3,6,2",
@@ -34241,7 +34278,7 @@
    ],
    "exactAnswer": "(2, (-3-1√3)/1)",
    "slippedAnswer": "(4, (-3+1√3)/1)",
-   "s": 11.4
+   "s": 5.3
   },
   {
    "qid": "gen:aslinpar:3,-3,6,2",
@@ -34266,7 +34303,7 @@
    ],
    "exactAnswer": "(2, (-3-1√3)/1)",
    "slippedAnswer": "(-7, (-3-1√3)/1)",
-   "s": 18.2
+   "s": 7
   },
   {
    "qid": "gen:asparld:5,4,3,2,12",
@@ -34289,7 +34326,7 @@
    "lessons": [],
    "exactAnswer": "3√41/41",
    "slippedAnswer": "3√31/31",
-   "s": 0.3
+   "s": 0.1
   },
   {
    "qid": "gen:asparld:5,4,3,2,12",
@@ -34312,7 +34349,7 @@
    "lessons": [],
    "exactAnswer": "3√41/41",
    "slippedAnswer": "3√50/50",
-   "s": 0.3
+   "s": 0.1
   },
   {
    "qid": "gen:asslope:1,4,-2,-3",
@@ -34338,7 +34375,7 @@
    ],
    "exactAnswer": "(-1√3)x + ((-3-2√3)/1)",
    "slippedAnswer": "(-1√3/3)x + ((-9-2√3)/3)",
-   "s": 56.9
+   "s": 20.6
   },
   {
    "qid": "gen:ascoll:-5,4,3,1,0",
@@ -34363,7 +34400,7 @@
    ],
    "exactAnswer": "17/8",
    "slippedAnswer": "-7/2",
-   "s": 9
+   "s": 3.5
   },
   {
    "qid": "gen:ascoll:-5,4,3,1,0",
@@ -34386,7 +34423,7 @@
    "lessons": [],
    "exactAnswer": "17/8",
    "slippedAnswer": "10/9",
-   "s": 13.8
+   "s": 5.8
   },
   {
    "qid": "gen:asgenf:1,2,2,5,0",
@@ -34411,7 +34448,7 @@
    ],
    "exactAnswer": "-5/2",
    "slippedAnswer": "5/2",
-   "s": 8.8
+   "s": 3.8
   },
   {
    "qid": "gen:aslang:-5,1,2,1",
@@ -34436,7 +34473,7 @@
    ],
    "exactAnswer": "7/9",
    "slippedAnswer": "3/11",
-   "s": 13.4
+   "s": 5.6
   },
   {
    "qid": "gen:aslang:-5,1,2,1",
@@ -34459,7 +34496,7 @@
    "lessons": [],
    "exactAnswer": "7/9",
    "slippedAnswer": "7/11",
-   "s": 18.4
+   "s": 7.7
   },
   {
    "qid": "gen:asfam:1,-3,2,7,2,4",
@@ -34484,7 +34521,7 @@
    ],
    "exactAnswer": "−(1/2)x − 5/2",
    "slippedAnswer": "(1/2)x + 14/5",
-   "s": 19.9
+   "s": 8.2
   },
   {
    "qid": "gen:asfam:1,-3,2,7,2,4",
@@ -34509,7 +34546,7 @@
    ],
    "exactAnswer": "−(1/2)x − 5/2",
    "slippedAnswer": "−(1/2)x − 9/2",
-   "s": 13.5
+   "s": 6.1
   },
   {
    "qid": "gen:asfam:1,-3,2,7,2,4",
@@ -34532,7 +34569,7 @@
    "lessons": [],
    "exactAnswer": "−(1/2)x − 5/2",
    "slippedAnswer": "−(1/2)x − 11/4",
-   "s": 16
+   "s": 5.4
   },
   {
    "qid": "gen:asfam:1,-3,2,7,2,4",
@@ -34557,7 +34594,7 @@
    ],
    "exactAnswer": "−(1/2)x − 5/2",
    "slippedAnswer": "−(1/2)x − 7547/2",
-   "s": 14.6
+   "s": 5.6
   },
   {
    "qid": "gen:asline:-6,-5,-2,6",
@@ -34582,7 +34619,7 @@
    ],
    "exactAnswer": "(11/4)x + 23/2",
    "slippedAnswer": "(11/4)x − 43/2",
-   "s": 12.1
+   "s": 5.3
   },
   {
    "qid": "gen:asline:-6,-5,-2,6",
@@ -34605,7 +34642,7 @@
    "lessons": [],
    "exactAnswer": "(11/4)x + 23/2",
    "slippedAnswer": "−(1/8)x − 23/4",
-   "s": 3.7
+   "s": 1.6
   },
   {
    "qid": "gen:asline:-6,-5,-2,6",
@@ -34628,7 +34665,7 @@
    "lessons": [],
    "exactAnswer": "(11/4)x + 23/2",
    "slippedAnswer": "2x + 7",
-   "s": 15.1
+   "s": 6
   },
   {
    "qid": "gen:asline:-6,-5,-2,6",
@@ -34653,7 +34690,7 @@
    ],
    "exactAnswer": "(11/4)x + 23/2",
    "slippedAnswer": "(11/4)x + 1645",
-   "s": 15.1
+   "s": 6.8
   },
   {
    "qid": "gen:asline:-6,-5,-2,6",
@@ -34678,7 +34715,7 @@
    ],
    "exactAnswer": "(11/4)x + 23/2",
    "slippedAnswer": "(4/11)x − 31/11",
-   "s": 13.8
+   "s": 5.4
   },
   {
    "qid": "gen:aslang:5,1,-4,3",
@@ -34703,7 +34740,7 @@
    ],
    "exactAnswer": "19/17",
    "slippedAnswer": "11/23",
-   "s": 13.1
+   "s": 5.7
   },
   {
    "qid": "gen:aslang:5,1,-4,3",
@@ -34728,7 +34765,7 @@
    ],
    "exactAnswer": "19/17",
    "slippedAnswer": "11/17",
-   "s": 17.2
+   "s": 6.5
   },
   {
    "qid": "gen:aslang:5,1,-4,3",
@@ -34753,7 +34790,7 @@
    ],
    "exactAnswer": "19/17",
    "slippedAnswer": "19/23",
-   "s": 17.7
+   "s": 7.9
   },
   {
    "qid": "gen:aslang:5,1,-4,3",
@@ -34776,7 +34813,7 @@
    "lessons": [],
    "exactAnswer": "19/17",
    "slippedAnswer": "22/17",
-   "s": 5.2
+   "s": 2.6
   },
   {
    "qid": "gen:aslinpar:0,-4,3,2",
@@ -34801,7 +34838,7 @@
    ],
    "exactAnswer": "(-5, -16)",
    "slippedAnswer": "(5, 8)",
-   "s": 9.3
+   "s": 3.8
   },
   {
    "qid": "gen:aslang:-3,4,-4,1",
@@ -34826,7 +34863,7 @@
    ],
    "exactAnswer": "13/16",
    "slippedAnswer": "19/16",
-   "s": 24.2
+   "s": 7.5
   },
   {
    "qid": "gen:aslang:-3,4,-4,1",
@@ -34851,7 +34888,7 @@
    ],
    "exactAnswer": "13/16",
    "slippedAnswer": "0",
-   "s": 19.5
+   "s": 5.4
   },
   {
    "qid": "gen:ancomps:4,76,3,6",
@@ -34876,7 +34913,7 @@
    ],
    "exactAnswer": "9",
    "slippedAnswer": "7",
-   "s": 6.4
+   "s": 3
   },
   {
    "qid": "gen:anstd:0,3,1,0,2",
@@ -34901,7 +34938,7 @@
    ],
    "exactAnswer": "1√3/2",
    "slippedAnswer": "0",
-   "s": 5.3
+   "s": 2.4
   },
   {
    "qid": "gen:anratio:2,6,7,0",
@@ -34926,7 +34963,7 @@
    ],
    "exactAnswer": "6√85/85",
    "slippedAnswer": "2√75/25",
-   "s": 3.7
+   "s": 1.8
   },
   {
    "qid": "gen:anratio:2,6,7,0",
@@ -34949,7 +34986,7 @@
    "lessons": [],
    "exactAnswer": "6√85/85",
    "slippedAnswer": "0",
-   "s": 6.9
+   "s": 2.9
   },
   {
    "qid": "gen:anratio:2,6,7,0",
@@ -34974,7 +35011,7 @@
    ],
    "exactAnswer": "6√85/85",
    "slippedAnswer": "3√98/49",
-   "s": 3.1
+   "s": 1.2
   },
   {
    "qid": "gen:anratio:2,6,7,0",
@@ -34999,7 +35036,7 @@
    ],
    "exactAnswer": "6√85/85",
    "slippedAnswer": "7√85/85",
-   "s": 4.2
+   "s": 2.1
   },
   {
    "qid": "gen:anratio:2,3,1,4",
@@ -35022,7 +35059,7 @@
    "lessons": [],
    "exactAnswer": "1√10",
    "slippedAnswer": "3",
-   "s": 5
+   "s": 2.4
   },
   {
    "qid": "gen:anratio:2,3,1,4",
@@ -35047,7 +35084,7 @@
    ],
    "exactAnswer": "1√10",
    "slippedAnswer": "1√13",
-   "s": 3.3
+   "s": 1.3
   },
   {
    "qid": "gen:anratio:2,3,1,4",
@@ -35072,7 +35109,7 @@
    ],
    "exactAnswer": "1√10",
    "slippedAnswer": "1√10/3",
-   "s": 5.9
+   "s": 2.3
   },
   {
    "qid": "gen:anratio:0,3,4,5",
@@ -35095,7 +35132,7 @@
    "lessons": [],
    "exactAnswer": "1√7/3",
    "slippedAnswer": "1√17/3",
-   "s": 0.5
+   "s": 0.2
   },
   {
    "qid": "gen:anratio:0,3,4,5",
@@ -35118,7 +35155,7 @@
    "lessons": [],
    "exactAnswer": "1√7/3",
    "slippedAnswer": "0",
-   "s": 5.7
+   "s": 2.1
   },
   {
    "qid": "gen:anratio:0,3,4,5",
@@ -35143,7 +35180,7 @@
    ],
    "exactAnswer": "1√7/3",
    "slippedAnswer": "1√8/3",
-   "s": 2.1
+   "s": 0.9
   },
   {
    "qid": "gen:anratio:0,3,4,5",
@@ -35168,7 +35205,7 @@
    ],
    "exactAnswer": "1√7/3",
    "slippedAnswer": "3√7/7",
-   "s": 6.6
+   "s": 3
   },
   {
    "qid": "gen:anstd:1,3,0,4,0",
@@ -35193,7 +35230,7 @@
    ],
    "exactAnswer": "3/2",
    "slippedAnswer": "1√3/2",
-   "s": 5
+   "s": 2.2
   },
   {
    "qid": "gen:ancompa:4,-24,3,30",
@@ -35218,7 +35255,7 @@
    ],
    "exactAnswer": "12",
    "slippedAnswer": "36/7",
-   "s": 3
+   "s": 1.5
   },
   {
    "qid": "gen:ancompa:4,-24,3,30",
@@ -35243,7 +35280,7 @@
    ],
    "exactAnswer": "12",
    "slippedAnswer": "184/7",
-   "s": 5.9
+   "s": 2.8
   },
   {
    "qid": "gen:ancompa:4,-24,3,30",
@@ -35266,7 +35303,7 @@
    "lessons": [],
    "exactAnswer": "12",
    "slippedAnswer": "54",
-   "s": 0.7
+   "s": 0.4
   },
   {
    "qid": "gen:antable:1,68,8,5",
@@ -35292,7 +35329,7 @@
    ],
    "exactAnswer": "0.3602",
    "slippedAnswer": "0.3616",
-   "s": 16.7
+   "s": 7.6
   },
   {
    "qid": "gen:antable:1,68,8,5",
@@ -35317,7 +35354,7 @@
    ],
    "exactAnswer": "0.3602",
    "slippedAnswer": "0.3616",
-   "s": 7.1
+   "s": 2.8
   },
   {
    "qid": "gen:antable:1,68,8,5",
@@ -35340,7 +35377,7 @@
    "lessons": [],
    "exactAnswer": "0.3602",
    "slippedAnswer": "0.3476",
-   "s": 12.2
+   "s": 5.5
   },
   {
    "qid": "gen:anratio:2,6,1,4",
@@ -35363,7 +35400,7 @@
    "lessons": [],
    "exactAnswer": "1√37",
    "slippedAnswer": "6",
-   "s": 5.2
+   "s": 2
   },
   {
    "qid": "gen:anratio:2,6,1,4",
@@ -35388,7 +35425,7 @@
    ],
    "exactAnswer": "1√37",
    "slippedAnswer": "1√43",
-   "s": 3.4
+   "s": 1.3
   },
   {
    "qid": "gen:anratio:2,6,1,4",
@@ -35413,7 +35450,7 @@
    ],
    "exactAnswer": "1√37",
    "slippedAnswer": "1√37/6",
-   "s": 5.5
+   "s": 2.6
   },
   {
    "qid": "gen:ancomps:1,20,3,4",
@@ -35438,7 +35475,7 @@
    ],
    "exactAnswer": "-1",
    "slippedAnswer": "0",
-   "s": 9.2
+   "s": 4.2
   },
   {
    "qid": "gen:ancomps:1,20,3,4",
@@ -35463,7 +35500,7 @@
    ],
    "exactAnswer": "-1",
    "slippedAnswer": "7",
-   "s": 5.7
+   "s": 2.1
   },
   {
    "qid": "gen:anstd:1,3,0,4,3",
@@ -35488,7 +35525,7 @@
    ],
    "exactAnswer": "5/4",
    "slippedAnswer": "3/4",
-   "s": 4.5
+   "s": 4.6
   },
   {
    "qid": "gen:antable:3,18,8,3",
@@ -35511,7 +35548,7 @@
    "lessons": [],
    "exactAnswer": "2.26",
    "slippedAnswer": "2.31",
-   "s": 3.1
+   "s": 2.8
   },
   {
    "qid": "gen:ancomps:2,28,3,1",
@@ -35536,7 +35573,7 @@
    ],
    "exactAnswer": "3",
    "slippedAnswer": "1",
-   "s": 6.3
+   "s": 6.4
   },
   {
    "qid": "gen:anratio:1,7,9,2",
@@ -35561,7 +35598,7 @@
    ],
    "exactAnswer": "1√32/7",
    "slippedAnswer": "1√42/7",
-   "s": 0.9
+   "s": 1.1
   },
   {
    "qid": "gen:anratio:1,7,9,2",
@@ -35584,7 +35621,7 @@
    "lessons": [],
    "exactAnswer": "1√32/7",
    "slippedAnswer": "0",
-   "s": 2.6
+   "s": 2.4
   },
   {
    "qid": "gen:anratio:1,7,9,2",
@@ -35610,7 +35647,7 @@
    ],
    "exactAnswer": "1√32/7",
    "slippedAnswer": "1√34/7",
-   "s": 1.2
+   "s": 1.6
   },
   {
    "qid": "gen:anratio:1,7,9,2",
@@ -35635,7 +35672,7 @@
    ],
    "exactAnswer": "1√32/7",
    "slippedAnswer": "7√32/32",
-   "s": 3.2
+   "s": 2.9
   },
   {
    "qid": "gen:anidsimp:13,6",
@@ -35660,7 +35697,7 @@
    ],
    "exactAnswer": "12",
    "slippedAnswer": "6(2 + 4 sin θ cos θ)",
-   "s": 4.1
+   "s": 3.7
   },
   {
    "qid": "gen:anidsimp:5,4",
@@ -35685,7 +35722,7 @@
    ],
    "exactAnswer": "4 sin θ",
    "slippedAnswer": "4 sin θ tan θ",
-   "s": 3.8
+   "s": 3.4
   },
   {
    "qid": "gen:anidsimp:8,5",
@@ -35710,7 +35747,7 @@
    ],
    "exactAnswer": "5",
    "slippedAnswer": "5 tan²θ",
-   "s": 3.1
+   "s": 3.2
   },
   {
    "qid": "gen:ansecpt:4,1,0,0",
@@ -35758,7 +35795,7 @@
    ],
    "exactAnswer": "1/4",
    "slippedAnswer": "4",
-   "s": 3.3
+   "s": 3
   },
   {
    "qid": "gen:ansecpt:4,3,0,3",
@@ -35808,7 +35845,7 @@
    ],
    "exactAnswer": "7/25",
    "slippedAnswer": "0",
-   "s": 3.7
+   "s": 4.3
   },
   {
    "qid": "gen:ansecpt:9,2,1,1",
@@ -35833,7 +35870,7 @@
    ],
    "exactAnswer": "85/36",
    "slippedAnswer": "2",
-   "s": 0.8
+   "s": 0.9
   },
   {
    "qid": "gen:ansecpt:9,2,1,1",
@@ -35858,7 +35895,7 @@
    ],
    "exactAnswer": "85/36",
    "slippedAnswer": "1/2",
-   "s": 0.7
+   "s": 0.6
   },
   {
    "qid": "gen:ansecpt:9,2,1,1",
@@ -35883,7 +35920,7 @@
    ],
    "exactAnswer": "85/36",
    "slippedAnswer": "9/2",
-   "s": 4.6
+   "s": 4.5
   },
   {
    "qid": "gen:anidsimp:14,1",
@@ -35933,7 +35970,7 @@
    ],
    "exactAnswer": "5/13",
    "slippedAnswer": "5/6",
-   "s": 0.8
+   "s": 0.9
   },
   {
    "qid": "gen:ansecpt:3,2,0,3",
@@ -35958,7 +35995,7 @@
    ],
    "exactAnswer": "5/13",
    "slippedAnswer": "0",
-   "s": 5.7
+   "s": 5.1
   },
   {
    "qid": "gen:ansecpt:8,7,0,3",
@@ -36008,7 +36045,7 @@
    ],
    "exactAnswer": "15/113",
    "slippedAnswer": "0",
-   "s": 4.4
+   "s": 4.1
   },
   {
    "qid": "gen:ansecpt:9,8,1,2",
@@ -36033,7 +36070,7 @@
    ],
    "exactAnswer": "17/144",
    "slippedAnswer": "0",
-   "s": 0.8
+   "s": 0.7
   },
   {
    "qid": "gen:ansecpt:9,8,1,2",
@@ -36058,7 +36095,7 @@
    ],
    "exactAnswer": "17/144",
    "slippedAnswer": "0",
-   "s": 5.7
+   "s": 5.4
   },
   {
    "qid": "gen:ansecpt:5,4,1,1",
@@ -36083,7 +36120,7 @@
    ],
    "exactAnswer": "41/40",
    "slippedAnswer": "0",
-   "s": 0.8
+   "s": 0.7
   },
   {
    "qid": "gen:ansecpt:5,4,1,1",
@@ -36156,7 +36193,7 @@
    ],
    "exactAnswer": "45/53",
    "slippedAnswer": "45/14",
-   "s": 1.2
+   "s": 0.9
   },
   {
    "qid": "gen:ansecpt:7,2,1,3",
@@ -36181,7 +36218,7 @@
    ],
    "exactAnswer": "45/53",
    "slippedAnswer": "0",
-   "s": 6.5
+   "s": 5.8
   },
   {
    "qid": "gen:anidsimp:9,6",
@@ -36206,7 +36243,7 @@
    ],
    "exactAnswer": "6 sin θ tan θ",
    "slippedAnswer": "6 tan θ",
-   "s": 4.5
+   "s": 3.8
   },
   {
    "qid": "gen:ansecpt:9,8,1,0",
@@ -36254,7 +36291,7 @@
    ],
    "exactAnswer": "8/9",
    "slippedAnswer": "9/8",
-   "s": 3.3
+   "s": 2.8
   },
   {
    "qid": "gen:antwo:1,58,0",
@@ -36279,7 +36316,7 @@
    ],
    "exactAnswer": "(29+29√3)/1",
    "slippedAnswer": "79",
-   "s": 5
+   "s": 4.9
   },
   {
    "qid": "gen:antwo:1,58,0",
@@ -36304,7 +36341,7 @@
    ],
    "exactAnswer": "(29+29√3)/1",
    "slippedAnswer": "(87+29√3)/3",
-   "s": 6.1
+   "s": 5.1
   },
   {
    "qid": "gen:antwo:2,56,0",
@@ -36329,7 +36366,7 @@
    ],
    "exactAnswer": "(84+28√3)/1",
    "slippedAnswer": "76√3",
-   "s": 5.1
+   "s": 4.5
   },
   {
    "qid": "gen:antwo:2,56,0",
@@ -36379,7 +36416,7 @@
    ],
    "exactAnswer": "(36+36√3)/1",
    "slippedAnswer": "98",
-   "s": 4.8
+   "s": 3.8
   },
   {
    "qid": "gen:antwo:1,72,1",
@@ -36404,7 +36441,7 @@
    ],
    "exactAnswer": "(36+36√3)/1",
    "slippedAnswer": "(108+36√3)/1",
-   "s": 2
+   "s": 1.6
   },
   {
    "qid": "gen:antwo:0,12,0",
@@ -36429,7 +36466,7 @@
    ],
    "exactAnswer": "6√3",
    "slippedAnswer": "2√3",
-   "s": 6.7
+   "s": 5.9
   },
   {
    "qid": "gen:antwo:0,56,0",
@@ -36454,7 +36491,7 @@
    ],
    "exactAnswer": "28√3",
    "slippedAnswer": "28√3/3",
-   "s": 6.8
+   "s": 6.4
   },
   {
    "qid": "gen:antwo:1,62,0",
@@ -36504,7 +36541,7 @@
    ],
    "exactAnswer": "(31+31√3)/1",
    "slippedAnswer": "(93+31√3)/3",
-   "s": 5.2
+   "s": 5
   },
   {
    "qid": "gen:anheight:0,30,1",
@@ -36529,7 +36566,7 @@
    ],
    "exactAnswer": "30√3",
    "slippedAnswer": "51",
-   "s": 2
+   "s": 2.3
   },
   {
    "qid": "gen:anheight:0,30,1",
@@ -36555,7 +36592,7 @@
    ],
    "exactAnswer": "30√3",
    "slippedAnswer": "10√3",
-   "s": 3.7
+   "s": 3.5
   },
   {
    "qid": "gen:anheight:0,80,0",
@@ -36581,7 +36618,7 @@
    ],
    "exactAnswer": "80√3/3",
    "slippedAnswer": "80√3",
-   "s": 4.5
+   "s": 4.2
   },
   {
    "qid": "gen:anheight:2,45,1",
@@ -36606,7 +36643,7 @@
    ],
    "exactAnswer": "15√3",
    "slippedAnswer": "25",
-   "s": 2.8
+   "s": 2.5
   },
   {
    "qid": "gen:anheight:2,45,1",
@@ -36632,7 +36669,7 @@
    ],
    "exactAnswer": "15√3",
    "slippedAnswer": "45√3",
-   "s": 7.1
+   "s": 6.1
   },
   {
    "qid": "gen:anheight:2,95,2",
@@ -36657,7 +36694,7 @@
    ],
    "exactAnswer": "190√3/3",
    "slippedAnswer": "109",
-   "s": 2.8
+   "s": 3
   },
   {
    "qid": "gen:anheight:2,95,2",
@@ -36683,7 +36720,7 @@
    ],
    "exactAnswer": "190√3/3",
    "slippedAnswer": "95√3/2",
-   "s": 6.9
+   "s": 6.7
   },
   {
    "qid": "gen:anheight:0,15,0",
@@ -36709,7 +36746,7 @@
    ],
    "exactAnswer": "5√3",
    "slippedAnswer": "15√3",
-   "s": 7
+   "s": 6.7
   },
   {
    "qid": "gen:anheight:1,55,2",
@@ -36734,7 +36771,7 @@
    ],
    "exactAnswer": "55√2",
    "slippedAnswer": "77",
-   "s": 1.8
+   "s": 2.1
   },
   {
    "qid": "gen:anheight:1,55,2",
@@ -36760,7 +36797,7 @@
    ],
    "exactAnswer": "55√2",
    "slippedAnswer": "55√2/2",
-   "s": 4.3
+   "s": 3.7
   },
   {
    "qid": "gen:anheight:2,100,1",
@@ -36785,7 +36822,7 @@
    ],
    "exactAnswer": "100√3/3",
    "slippedAnswer": "57",
-   "s": 2.2
+   "s": 2
   },
   {
    "qid": "gen:anheight:2,100,1",
@@ -36811,7 +36848,7 @@
    ],
    "exactAnswer": "100√3/3",
    "slippedAnswer": "100√3",
-   "s": 4.4
+   "s": 4
   },
   {
    "qid": "gen:anheight:0,35,1",
@@ -36862,7 +36899,7 @@
    ],
    "exactAnswer": "35√3",
    "slippedAnswer": "35√3/3",
-   "s": 3.9
+   "s": 3.7
   }
  ]
 }
