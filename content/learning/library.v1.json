@@ -13463,7 +13463,43 @@
     {
      "title": "Multiplying with partial products",
      "text": [
-      "Split a factor into tens and ones. Multiply by the tens part and by the ones part separately. Two easy products are easier than one hard one.",
+      "Keep 18 whole and split 67 into 60 + 7. The tens row gives 18 × 60 = 1080. To find the whole product, use the ones row too: 18 × 7 = 126. Add the rows: 1080 + 126 = 1206.",
+      "Multiply by the tens (the answer ends in 0), multiply by the ones, then add the partial products."
+     ],
+     "math": [
+      "Multiply 18 × 67 with partial products: split 67 into 60 + 7, work out 18 × 60 and 18 × 7, and add them. What is 18 × 67?",
+      "18 × 60 = 1080",
+      "18 × 7 = 126",
+      "Add the partial products: 1080 + 126 = 1206"
+     ],
+     "widget": {
+      "type": "table",
+      "head": [
+       "×",
+       "18"
+      ],
+      "rows": [
+       [
+        "60",
+        "1080"
+       ],
+       [
+        "7",
+        "126"
+       ],
+       [
+        "Total",
+        "1206"
+       ]
+      ]
+     },
+     "role": "worked-example",
+     "instance": "gen:avpp:18,67,0"
+    },
+    {
+     "title": "Multiplying with partial products",
+     "text": [
+      "Keep 35 whole and split 67 into 60 + 7. The tens row gives 35 × 60 = 2100. This is the partial product asked for. To find the whole product, use the ones row too: 35 × 7 = 245. Add the rows: 2100 + 245 = 2345.",
       "Multiply by the tens (the answer ends in 0), multiply by the ones, then add the partial products."
      ],
      "math": [
@@ -13474,19 +13510,20 @@
       "type": "table",
       "head": [
        "×",
-       "30",
-       "5"
+       "35"
       ],
       "rows": [
        [
         "60",
-        "1800",
-        "300"
+        "2100"
        ],
        [
         "7",
-        "210",
-        "35"
+        "245"
+       ],
+       [
+        "Total",
+        "2345"
        ]
       ]
      },
@@ -13633,7 +13670,43 @@
       {
        "title": "Multiplying with partial products",
        "text": [
-        "Split a factor into tens and ones. Multiply by the tens part and by the ones part separately. Two easy products are easier than one hard one.",
+        "Keep 18 whole and split 67 into 60 + 7. The tens row gives 18 × 60 = 1080. To find the whole product, use the ones row too: 18 × 7 = 126. Add the rows: 1080 + 126 = 1206.",
+        "Multiply by the tens (the answer ends in 0), multiply by the ones, then add the partial products."
+       ],
+       "math": [
+        "Multiply 18 × 67 with partial products: split 67 into 60 + 7, work out 18 × 60 and 18 × 7, and add them. What is 18 × 67?",
+        "18 × 60 = 1080",
+        "18 × 7 = 126",
+        "Add the partial products: 1080 + 126 = 1206"
+       ],
+       "widget": {
+        "type": "table",
+        "head": [
+         "×",
+         "18"
+        ],
+        "rows": [
+         [
+          "60",
+          "1080"
+         ],
+         [
+          "7",
+          "126"
+         ],
+         [
+          "Total",
+          "1206"
+         ]
+        ]
+       },
+       "role": "worked-example",
+       "instance": "gen:avpp:18,67,0"
+      },
+      {
+       "title": "Multiplying with partial products",
+       "text": [
+        "Keep 35 whole and split 67 into 60 + 7. The tens row gives 35 × 60 = 2100. This is the partial product asked for. To find the whole product, use the ones row too: 35 × 7 = 245. Add the rows: 2100 + 245 = 2345.",
         "Multiply by the tens (the answer ends in 0), multiply by the ones, then add the partial products."
        ],
        "math": [
@@ -13644,19 +13717,20 @@
         "type": "table",
         "head": [
          "×",
-         "30",
-         "5"
+         "35"
         ],
         "rows": [
          [
           "60",
-          "1800",
-          "300"
+          "2100"
          ],
          [
           "7",
-          "210",
-          "35"
+          "245"
+         ],
+         [
+          "Total",
+          "2345"
          ]
         ]
        },
@@ -44231,16 +44305,16 @@
     {
      "title": "Dividing decimals",
      "text": [
-      "Multiplying both numbers in a division by the same amount does not change the answer (sharing ten times as many sweets among ten times as many children gives each child the same), so you can make the divisor a whole number first.",
+      "Multiply both numbers by 100 to keep the same quotient. 0.66 × 100 = 66 and 0.12 × 100 = 12. Now 0.66 ÷ 0.12 is 66 ÷ 12. 66 ÷ 12 gives 5 whole. Subtract 5 × 12 = 60 from 66, leaving 6. Write 66 as 66.0 to continue. Put the decimal point after the whole part of the quotient. Bring down 0 beside the remainder 6 to make 60. Write 5 in the tenths place: 60 ÷ 12 gives 5 with remainder 0. The quotient is 5.5.",
       "Move the decimal point in the divisor to make it whole, move the dividend's point the same number of places, then divide as usual, keeping the point in line."
      ],
      "math": [
-      "16.8 ÷ 28 = ?",
-      "The divisor is already a whole number, so divide as it stands",
-      "16.8 ÷ 28 = 0.6"
+      "0.66 ÷ 0.12 = ?",
+      "Multiply both numbers by 100 so the divisor is whole: the dividend becomes 66",
+      "66 ÷ 12 gives 5 whole. Subtract 5 × 12 = 60 from 66, leaving 6. Write 66 as 66.0 to continue. Put the decimal point after the whole part of the quotient. Bring down 0 beside the remainder 6 to make 60. Write 5 in the tenths place: 60 ÷ 12 gives 5 with remainder 0. So 66 ÷ 12 = 5.5."
      ],
      "role": "worked-example",
-     "instance": "gen:aiddiv:6,1,28,0"
+     "instance": "gen:aiddiv:55,1,12,2"
     },
     {
      "title": "Multiplying and dividing decimals by 10, 100 and 1000",
@@ -44399,16 +44473,16 @@
       {
        "title": "Dividing decimals",
        "text": [
-        "Multiplying both numbers in a division by the same amount does not change the answer (sharing ten times as many sweets among ten times as many children gives each child the same), so you can make the divisor a whole number first.",
+        "Multiply both numbers by 100 to keep the same quotient. 0.66 × 100 = 66 and 0.12 × 100 = 12. Now 0.66 ÷ 0.12 is 66 ÷ 12. 66 ÷ 12 gives 5 whole. Subtract 5 × 12 = 60 from 66, leaving 6. Write 66 as 66.0 to continue. Put the decimal point after the whole part of the quotient. Bring down 0 beside the remainder 6 to make 60. Write 5 in the tenths place: 60 ÷ 12 gives 5 with remainder 0. The quotient is 5.5.",
         "Move the decimal point in the divisor to make it whole, move the dividend's point the same number of places, then divide as usual, keeping the point in line."
        ],
        "math": [
-        "16.8 ÷ 28 = ?",
-        "The divisor is already a whole number, so divide as it stands",
-        "16.8 ÷ 28 = 0.6"
+        "0.66 ÷ 0.12 = ?",
+        "Multiply both numbers by 100 so the divisor is whole: the dividend becomes 66",
+        "66 ÷ 12 gives 5 whole. Subtract 5 × 12 = 60 from 66, leaving 6. Write 66 as 66.0 to continue. Put the decimal point after the whole part of the quotient. Bring down 0 beside the remainder 6 to make 60. Write 5 in the tenths place: 60 ÷ 12 gives 5 with remainder 0. So 66 ÷ 12 = 5.5."
        ],
        "role": "worked-example",
-       "instance": "gen:aiddiv:6,1,28,0"
+       "instance": "gen:aiddiv:55,1,12,2"
       }
      ],
      "guided": "gen:aiddiv:61,2,27,1",

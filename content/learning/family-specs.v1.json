@@ -33299,6 +33299,14 @@
     "one-place-off (procedural): The decimal point in the answer is one place out; line up the point in the quotient with the dividend's point."
    ],
    "teach": {
+    "chapterExamples": [
+     [
+      55,
+      1,
+      12,
+      2
+     ]
+    ],
     "idea": "Multiplying both numbers in a division by the same amount does not change the answer (sharing ten times as many sweets among ten times as many children gives each child the same), so you can make the divisor a whole number first.",
     "method": "Move the decimal point in the divisor to make it whole, move the dividend's point the same number of places, then divide as usual, keeping the point in line.",
     "alternatives": [
@@ -33313,7 +33321,7 @@
      }
     ]
    },
-   "fingerprint": "469293fc",
+   "fingerprint": "bfffe564",
    "validation": {
     "family": "aiddiv",
     "deterministic": {
@@ -84135,6 +84143,18 @@
     "used-ones (procedural): 999 × 6 was given; that is the other partial product."
    ],
    "teach": {
+    "chapterExamples": [
+     [
+      18,
+      67,
+      0
+     ],
+     [
+      35,
+      67,
+      1
+     ]
+    ],
     "idea": "Split a factor into tens and ones. Multiply by the tens part and by the ones part separately. Two easy products are easier than one hard one.",
     "method": "Multiply by the tens (the answer ends in 0), multiply by the ones, then add the partial products.",
     "alternatives": [
@@ -84149,7 +84169,7 @@
      }
     ]
    },
-   "fingerprint": "60d4ea63",
+   "fingerprint": "1b176715",
    "validation": {
     "family": "avpp",
     "deterministic": {
