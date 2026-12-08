@@ -1598,7 +1598,11 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
         // after the explanation: the module's own guided practice and independent check, then the problem once more (the RETRY_LIMIT rule above
         // escalates if that try is wrong)
         const r = resolved(ownTarget);
-        if (r.ms.phase === "chapter" || ((r.ms.phase === "guided" || r.ms.phase === "check") && r.ms.question)) return { ...base, reasoning, plan, phase: "teach", active: ownTarget, reason: r.ms.reason };
+        // the module's question alone after the explanation can also come as `verify` (a fact or step retried alone): it is asked
+        // once, like the check, so "after the explanation and a question on your own" is true before the problem comes back
+        const lessonAt = records.teaching.filter((t) => graph.evidenceTarget(t.competency) === ownTarget).at(-1)!.at;
+        const aloneSince = records.attempts.some((a) => a.at > lessonAt && a.questionId !== originalQid && independentAttempt(a) && graph.evidenceTarget(a.competency) === ownTarget);
+        if (r.ms.phase === "chapter" || ((r.ms.phase === "guided" || r.ms.phase === "check" || (r.ms.phase === "verify" && !aloneSince)) && r.ms.question)) return { ...base, reasoning, plan, phase: "teach", active: ownTarget, reason: r.ms.reason };
         return { ...base, reasoning, plan, phase: "return", active: null, reason: "Back to the original problem, after the explanation and a question on your own." };
       }
       const m = moduleFor(ownTarget);
@@ -1816,7 +1820,12 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
     for (let level = 0; level < DEEPER_LEVELS + RECOVERY_DEPTH; level++) {
       const wrong = records.attempts.filter((a) => graph.evidenceTarget(a.competency) === graph.evidenceTarget(s.id) && a.at > tries[0].at && independentAttempt(a) && !rightAnswer(a)).length;
       if (wrong < 2) break;
-      const child = walkSupports(s.id, 1).find((c) => !visited.has(c.id) && !!moduleFor(c.id) && !shown(c.id) && !resolved(c.id).done);
+      // one-look-below@1: below a failing support, one question answered right on her own (and none wrong) since this problem's
+      // first try is enough to pass over a skill it builds on. The two wrong answers on the support are the gap showing; a
+      // second question on each skill below it, all answered right, only delays its lesson. A wrong answer there is followed up
+      // exactly as before, so a learner whose gap is further down is still taken down to it.
+      const fineBelow = (id: string) => { const since = records.attempts.filter((a) => graph.evidenceTarget(a.competency) === graph.evidenceTarget(id) && a.at > tries[0].at && independentAttempt(a)); return since.length > 0 && since.every(rightAnswer); };
+      const child = walkSupports(s.id, 1).find((c) => !visited.has(c.id) && !!moduleFor(c.id) && !shown(c.id) && !resolved(c.id).done && !fineBelow(c.id));
       if (!child || s.depth + 1 > RECOVERY_DEPTH + DEEPER_LEVELS) break;
       visited.add(child.id);
       s = { ...child, depth: s.depth + 1, via: s.id, assessable: true }; r = resolved(child.id);

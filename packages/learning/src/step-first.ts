@@ -22,7 +22,7 @@
  *                       search, question-supports@1), and taught to the learner's class (the board's syllabus when the
  *                       enrolment names one).
  *   the order           calculations whose result is not a whole number (non-whole division, decimals, fractions) first, then
- *                       regrouping, then the sign rules, then long division and multi-digit multiplication, then single
+ *                       regrouping, then the sign rules, then multi-digit multiplication and long division, then single
  *                       facts; step order within.
  *   the probe           ONE fresh question on exactly that key (typed first, the plain calculation first, fewest other keys,
  *                       numbers closest in size to the problem's own; never the same problem as one already answered). Right: the next key. At most PROBE_LIMIT keys are probed; all right (or nothing to
@@ -54,8 +54,10 @@ export const LESSONS = 2;
  *  then the problem once more, its own skill, a person. Above deep recovery's own sitting budget (40), so that one decides first. */
 export const QUESTION_CAP = 45;
 
-/** the order gaps are probed in: results that are not whole numbers, regrouping, the sign rules, then the long methods */
-const RANK = [DEC_PROD, FR_MUL, FR_ADD, DEC_OPS, MDAS, IM, IA, LDIV, MMUL, MT];
+/** the order gaps are probed in: results that are not whole numbers, regrouping, the sign rules, then the long methods.
+ *  Multi-digit multiplication before long division: a long division multiplies and subtracts in its own working, so a wrong
+ *  long-division probe cannot tell a multiplication slip from a division one; a multiplication probe has no division in it. */
+const RANK = [DEC_PROD, FR_MUL, FR_ADD, DEC_OPS, MDAS, IM, IA, MMUL, LDIV, MT];
 /** times-table facts probed, at most, in one problem (the first in step order), after every other calculation: a single fact is
  *  far more often right than the cause (step-check USES), so it is asked only when nothing else was found */
 export const FACT_KEYS = 2;
