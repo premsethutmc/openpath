@@ -1569,7 +1569,11 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
         // after the explanation: the module's own guided practice and independent check, then the problem once more (the RETRY_LIMIT rule above
         // escalates if that try is wrong)
         const r = resolved(ownTarget);
-        if (r.ms.phase === "chapter" || ((r.ms.phase === "guided" || r.ms.phase === "check") && r.ms.question)) return { ...base, reasoning, plan, phase: "teach", active: ownTarget, reason: r.ms.reason };
+        // the module's question alone after the explanation can also come as `verify` (a fact or step retried alone): it is asked
+        // once, like the check, so "after the explanation and a question on your own" is true before the problem comes back
+        const lessonAt = records.teaching.filter((t) => graph.evidenceTarget(t.competency) === ownTarget).at(-1)!.at;
+        const aloneSince = records.attempts.some((a) => a.at > lessonAt && a.questionId !== originalQid && independentAttempt(a) && graph.evidenceTarget(a.competency) === ownTarget);
+        if (r.ms.phase === "chapter" || ((r.ms.phase === "guided" || r.ms.phase === "check" || (r.ms.phase === "verify" && !aloneSince)) && r.ms.question)) return { ...base, reasoning, plan, phase: "teach", active: ownTarget, reason: r.ms.reason };
         return { ...base, reasoning, plan, phase: "return", active: null, reason: "Back to the original problem, after the explanation and a question on your own." };
       }
       const m = moduleFor(ownTarget);
