@@ -19,12 +19,12 @@ function recover(grade: number, qid: string, slipId: string) {
 }
 
 test("two wrong answers on a skill start its lesson; each skill below it gets one look, not two", () => {
-  // 84 × 99 by a learner who drops the tens product: multi-digit multiplication is the gap
-  const r = recover(8, "gen:ajd99:84,-1", "skipTensProduct");
+  // 961 − 565 by a learner who drops the borrow: subtraction with regrouping is the gap
+  const r = recover(5, "gen:adcol3:961,565,1", "dropBorrow");
   const on = (skill: string) => r.before.filter((x) => x.skill === skill);
-  assert.deepEqual(on("MATH.number.multi-multiplication").map((x) => x.right), [false, false], "two diagnostic questions, both wrong, and no third");
-  assert.equal(on("MATH.number.large-numbers").length, 1); assert.equal(on("MATH.number.multiplication-tables").length, 1);
-  assert.deepEqual(r.lessons, ["MATH.number.multi-multiplication"]);
+  assert.deepEqual(on("MATH.number.subtraction-regroup").map((x) => x.right), [false, false], "two diagnostic questions, both wrong, and no third");
+  assert.deepEqual(on("MATH.number.place-value-tens").map((x) => x.right), [true]); assert.deepEqual(on("MATH.number.addition-regroup").map((x) => x.right), [true]);
+  assert.deepEqual(r.lessons, ["MATH.number.subtraction-regroup"]);
   assert.equal(r.score.passed, true, r.score.failure ?? ""); assert.ok(r.score.questionsToRecovery! <= QUESTION_BUDGET);
 });
 
