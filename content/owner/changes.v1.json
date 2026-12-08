@@ -34,7 +34,9 @@
   },
   {
    "date": "2026-12-07",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "4e60f3c97c2cabf9c7064ddd58eaa40e8f947b94",
+   "pr": 482,
    "title": "Checking whether an arithmetic mistake is resolved",
    "what": "Recovery looks for two different questions where the same mistake would change the answer. The child must answer both without help and get the original problem right before the skill is marked repaired. Multiplication practice uses different facts from the diagnostic questions. A missed table fact is used for diagnosis once. Reversing it, or answering a different fact, does not verify that it was relearned.",
    "links": [
