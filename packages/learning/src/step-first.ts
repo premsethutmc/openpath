@@ -266,6 +266,8 @@ export interface StepFirstDeps extends StepCheckDeps {
   /** a question's prompt (to prefer the plain calculation) */
   prompt?: (qid: string) => string;
   choice?: (qid: string) => boolean;
+  /** A missed carry could produce the chosen option in this episode. */
+  choiceCarry?: boolean;
   detects?: (wrong: Attempt, check: string) => boolean;
   lessonExamples?: (lesson: LearnerRecords["teaching"][number]) => string[];
 }
@@ -336,6 +338,11 @@ function sensitive(wrong: Attempt, id: string, d: StepFirstDeps): boolean {
     if (!/^[+-]?\d+(?:\.\d+)?$/.test(response)) return false;
     const observed = Number(response);
     if (before.op !== check.op) return false;
+    if (d.choiceCarry && before.op === "add" && missedCarries(before).includes(observed)) {
+      // Verify the same outgoing column as the independent miss. For 882 + 94
+      // answered as 876, dropping a carry worth 100 must change the check.
+      return missedCarries(check).includes(check.value - (before.value - observed));
+    }
     if (before.value < 0 && observed === -before.value)
       return check.value < 0 && before.inputs.filter(x => Number(x) < 0).length === check.inputs.filter(x => Number(x) < 0).length;
     if (before.op === "multiply" && !before.fractions && !check.fractions) {
@@ -453,6 +460,10 @@ export function stepFirst(original: string, records: LearnerRecords, firstTryAt:
   for (const c of cands) {
     const on = records.attempts.filter(onKey(c));
     const wrong = on.find((a) => !d.right(a));
+    if (wrong && d.choiceCarry && preferred?.key === c.key && c.skill === MDAS) {
+      const step = isolatedCalculation(wrong.questionId, d)?.step;
+      if (!step || !/^\d+$/.test(wrong.response.trim()) || !missedCarries(step).includes(Number(wrong.response))) return null;
+    }
     if (wrong && preferred?.key === c.key && c.skill === IM) {
       // An isolated wrong answer can refute the proposed sign error: e.g. 0 on
       // (−4) × 3 is different from losing the minus and answering 12.

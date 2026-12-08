@@ -276,9 +276,12 @@ test("the same triangle choice preserves timely recovery for each competing mist
       if (name === "dropCarry") {
         expect(lesson).toBeGreaterThan(probe);
         const checks = rows.slice(lesson + 1, lesson + 3);
-        expect(checks.map(row => row.prompt)).toEqual(["867 + 103 = ?", "785 + 26 = ?"]);
+        expect(checks.map(row => row.prompt)).toEqual(["785 + 26 = ?", "180 + 721 = ?"]);
         expect(checks.every(row => row.right && !row.hints && !row.solution && row.provenance === "computed")).toBe(true);
         expect(rows[lesson + 3]).toMatchObject({ qid: id, right: true });
+        const { recovery } = await import("./intervention");
+        const state = run.state();
+        expect(recovery(id, state.records, state.evidence, run.now, run.session).repaired).toBe(MDAS);
       } else {
         expect(lesson).toBe(-1);
       }
