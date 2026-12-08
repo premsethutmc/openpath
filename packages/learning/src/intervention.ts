@@ -315,7 +315,7 @@ export function reviewStrategy(m: Module, records: LearnerRecords, qid?: string 
 }
 
 /** Strategies in the order to try: the diagnosis's kind first, then by what the probes show the learner can build on. */
-export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords, misconceptionEvidence: Evidence = establishedIds(m.competency, records)): Strategy[] {
+export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords, misconceptionEvidence: Evidence = establishedIds(m.competency, records), stepKey?: string): Strategy[] {
   const kind = d.result === "conceptual" || d.result === "insufficient_evidence" ? "conceptual" : d.result === "procedural" || d.result === "transfer" ? "procedural" : d.result === "recall" ? "recall" : d.result === "prerequisite" ? "prerequisite" : null;
   const needState = (s: Strategy) => {
     const res = s.needs.map((id) => answered(records, id));
@@ -334,13 +334,35 @@ export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords
   // a general explanation of another kind is not offered while there is one of the kind the learner got wrong (all tried: a person)
   // (only among explanations this learner's current skill allows: one scoped to another skill does not hide a general one)
   const skill = currentSkill(m, records);
-  const allowed = m.strategies.filter((x) => scopeAllows(m, x, records, skill));
+  if (!stepKey && lastWrong && independentAttempt(lastWrong) &&
+      (m.competency === "MATH.number.decimal-product" || m.competency === "MATH.number.multi-multiplication")) {
+    const prefix = m.competency === "MATH.number.decimal-product" ? "DP:" : "MM:";
+    const keys = [...keysOf(lastWrong.questionId, stepDeps(records))].filter(key => key.startsWith(prefix));
+    if (keys.length === 1) stepKey = keys[0];
+  }
+  const allowed = m.strategies.filter(x => scopeAllows(m, x, records, skill) && (!stepKey || fitsArithmeticStep(m, x, stepKey)));
   // grade-order@1: an explanation whose own check is above the learner's grade (a later grade's kind of question) is not offered
   // while one within the grade is; with none within the grade, nothing is removed
-  const onTopic = (s: Strategy) => !wrongFamily || isMisconceptionSpecific(s) || !relevant(s) || !allowed.some((x) => !isMisconceptionSpecific(x) && !relevant(x));
+  const onTopic = (s: Strategy) => (!!stepKey && s.id === "partial_products" && stepKey.startsWith("MM:")) || !wrongFamily || isMisconceptionSpecific(s) || !relevant(s) || !allowed.some((x) => !isMisconceptionSpecific(x) && !relevant(x));
   const usable = allowed.filter((s) => teachable(m, s, misconceptionEvidence) && onTopic(s));
   const inGrade = usable.filter((s) => withinGrade(records, s.check));
   return (inGrade.length ? inGrade : usable).sort((a, b) => specific(a) - specific(b) || relevant(a) - relevant(b) || Number(a.kind !== kind) - Number(b.kind !== kind) || needState(a) - needState(b) || m.strategies.indexOf(a) - m.strategies.indexOf(b));
+}
+/** The operations explicitly explained in the worked method. An inverse
+ * representation can fit: the fraction lesson writes eight thirds as 8 ÷ 3.
+ * A module title, a practice question, or a prerequisite reminder alone
+ * does not tell a learner how to carry out an operation. */
+export function fitsArithmeticStep(m: Module, s: Strategy, key: string): boolean {
+  if (m.competency === "MATH.number.decimal-product") {
+    const family = s.screens.find(screen => screen.instance)?.instance?.split(":")[1];
+    if (key === "DP:divide") return family === "aiddiv";
+    if (key === "DP:multiply") return family === "aidmul";
+  }
+  if (m.competency === "MATH.number.multi-multiplication" && key.startsWith("MM:"))
+    return s.screens.some(screen => !!screen.instance);
+  if (m.competency === "MATH.number.fraction-add" && key === "FR:subtract")
+    return s.screens.some(screen => screen.instance && problemOf(screen.instance)?.steps.some(step => step.op === "subtract"));
+  return true;
 }
 /** teaching gate (adaptive-loop repair): an explanation whose sections fail the teaching contract is never chosen as an
  *  intervention. One that was not machine-checked (hand-written modules) may be used, and says so; none is "verified". */
@@ -693,7 +715,8 @@ function moduleStep(competency: string, records: LearnerRecords, ev: SkillEviden
   if (established?.id?.startsWith(STEP_CHECK)) {
     const since = established.since ?? "";
     const delivered = (x: Strategy) => records.teaching.some((t) => t.competency === competency && t.strategy === x.id && t.at >= since);
-    const s = orderStrategies(m, d, records, []).find((x) => !delivered(x) && teachable(m, x, []) && scopeAllows(m, x, records));
+    const key = established.id.slice(STEP_CHECK.length);
+    const s = orderStrategies(m, d, records, [], key).find(x => !delivered(x));
     if (s) return { ...base, phase: "chapter", strategy: s, teachingReview: teachingStatus(m, s), contentReview: contentReviewOf(m, s, []), basis: evidenceBasis(competency, records, { evidence: ev, diagnosis: d }), diagnosis: d, reason: withTail(established.says, "Here is a way to rebuild it, then one on your own.") };
     return { ...base, phase: "pause", diagnosis: d, reason: "Every explanation of this step has been tried, and it still does not come out on your own. Go through it with a teacher or parent; it will come back." };
   }

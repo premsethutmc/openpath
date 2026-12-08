@@ -4,6 +4,22 @@
  "entries": [
   {
    "date": "2026-12-08",
+   "status": "waiting for approval",
+   "title": "Teach the operation the learner missed",
+   "what": "A missed decimal division can now lead to a worked division example. An addition, multiplication or fraction lesson is used only when its method fits the step being checked.",
+   "links": [
+    {
+     "label": "Try multiplying and dividing decimals",
+     "href": "/year/#try-skill=MATH.number.decimal-product"
+    },
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
    "status": "live",
    "commit": "df7458a0b3342bca8c80bd68ebd32d5d11fe7f0b",
    "pr": 491,
