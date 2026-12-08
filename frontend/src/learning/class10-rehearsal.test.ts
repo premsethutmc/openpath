@@ -8,7 +8,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import card from "../../../content/owner/class10-rehearsal.v1.json";
 import { COVERAGE_COHORT, class10Syllabus, syllabusForClass, classify, rehearse, slipById, SLIPS, sampleSkill, screen, terms, work, WORKERS, type RehearsalSlip } from "../../../packages/learning/src/lab/rehearsal";
-import { fittingSkills, HALF_ODD_GROUP, QUESTION_BUDGET, regressions, SCORING, scoreRecovery, simulationSlip } from "../../../packages/learning/scripts/class10-rehearsal-score";
+import { FIRST_SCORING, fittingSkills, HALF_ODD_GROUP, QUESTION_BUDGET, regressions, SCORING, SCORING_RULES, scoreRecovery, simulationSlip } from "../../../packages/learning/scripts/class10-rehearsal-score";
 import { Kid } from "../../../packages/learning/src/lab/kid";
 import { decide } from "../../../packages/learning/src/grade";
 import { gradeOfQuestion } from "../../../packages/learning/src/families";
@@ -252,6 +252,15 @@ test("scorecard ratchet: no recorded run is worse than an earlier one unless it 
   for (let i = 1; i < h.length; i++) {
     const worse = regressions(h[i - 1], h[i], h[i].scoring === h[i - 1].scoring && h[i].cohort === h[i - 1].cohort).length > 0;
     if (worse) assert.ok(h[i].accepted?.trim(), `run ${i + 1} is worse than run ${i} and was not accepted with a reason`);
+  }
+});
+test("scorecard: every scoring rule in the history is named in plain words, so the owner sees where the rule changed", () => {
+  const c = card as typeof card & { rules?: Record<string, string> };
+  assert.equal(c.rules?.[SCORING], SCORING_RULES[SCORING], "the card describes the rule it was scored by");
+  for (const h of card.history as { scoring?: string }[]) {
+    const rule = h.scoring ?? FIRST_SCORING;
+    assert.ok(SCORING_RULES[rule], `no plain-words description of ${rule} in SCORING_RULES`);
+    assert.equal(c.rules?.[rule], SCORING_RULES[rule], `the card describes ${rule}`);
   }
 });
 test("scorecard: a few recorded rehearsals still come out as recorded (rerun the script when the app changes them)", () => {

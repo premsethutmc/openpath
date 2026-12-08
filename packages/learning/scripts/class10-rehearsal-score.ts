@@ -8,6 +8,17 @@ import type { Row } from "../src/lab/drive";
 import { frac, SKILLS, target, work, type RehearsalSlip } from "../src/lab/rehearsal";
 
 export const SCORING = "recovery-outcome@2";
+/** The scoring of history runs recorded before scoring versions were named. */
+export const FIRST_SCORING = "fixed-lesson@0";
+/**
+ * Every scoring rule a recorded run has used, in plain words for the owner. The card carries these, so the owner page
+ * can say where the rule changed and a jump that comes from the rule is not read as the app getting better or worse.
+ */
+export const SCORING_RULES: Record<string, string> = {
+  [FIRST_SCORING]: "Found and fixed: the app found the slip, taught that skill, and the learner then solved the original problem alone. No fresh check and no question limit.",
+  "recovery-outcome@1": "Found and fixed: the app found the slip, taught that skill, the learner passed a fresh check without help, and only then came back to the original problem, within 8 questions.",
+  "recovery-outcome@2": "Found and fixed: the app found the slip, taught that skill, and then, within 8 questions, the learner passed a fresh check without help and came back to the original problem, in either order. If the original comes back first, the learner must solve it alone before the check.",
+};
 export const QUESTION_BUDGET = 8;
 export const HALF_ODD = "halfOdd";
 export const HALF_ODD_GROUP = "Dropping the half: division that doesn't come out whole";
