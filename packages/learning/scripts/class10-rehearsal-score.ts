@@ -7,7 +7,7 @@ import { graph } from "../src/graph";
 import type { Row } from "../src/lab/drive";
 import { frac, SKILLS, target, work, type RehearsalSlip } from "../src/lab/rehearsal";
 
-export const SCORING = "recovery-outcome@1";
+export const SCORING = "recovery-outcome@2";
 export const QUESTION_BUDGET = 8;
 export const HALF_ODD = "halfOdd";
 export const HALF_ODD_GROUP = "Dropping the half: division that doesn't come out whole";
