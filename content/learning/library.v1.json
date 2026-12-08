@@ -45248,7 +45248,7 @@
      "math": [
       "A sector of a circle of radius 42 cm has an area of 462 cm². Taking π = 22/7, find the angle of the sector, in degrees.",
       "Square the radius: 42 × 42 = 1764",
-      "Whole circle's area: 3.142857142857143 × 1764 = 5544",
+      "Whole circle's area: 22/7 × 1764 = 5544",
       "Find the fraction of the full circle: 462 ÷ 5544 = 1/12",
       "Angle = fraction of the circle × 360°: 0.0833333333333 × 360 = 30"
      ],
@@ -55306,7 +55306,7 @@
       "Slant height l: √1156 = 34",
       "Add the two radii: 22 + 6 = 28",
       "Multiply the slant height by the sum: 34 × 28 = 952",
-      "Curved surface π l (R + r): 3.142857142857143 × 952 = 2992"
+      "Curved surface π l (R + r): 22/7 × 952 = 2992"
      ],
      "tip": "The height was used instead of the slant height. The curved surface is measured along the sloping side: π l (R + r).",
      "role": "concept",
@@ -55339,7 +55339,7 @@
         "Slant height l: √169 = 13",
         "Add the two radii: 27 + 15 = 42",
         "Multiply the slant height by the sum: 13 × 42 = 546",
-        "Curved surface π l (R + r): 3.142857142857143 × 546 = 1716"
+        "Curved surface π l (R + r): 22/7 × 546 = 1716"
        ],
        "role": "worked-example",
        "instance": "gen:amfrust:1,1,1,1,15"
@@ -55368,7 +55368,7 @@
         "Multiply the radii: 17 × 5 = 85",
         "R² + r² + Rr: 314 + 85 = 399",
         "Multiply by the height: 399 × 35 = 13965",
-        "Multiply by π: 13965 × 3.142857142857143 = 43890",
+        "Multiply by π: 13965 × 22/7 = 43890",
         "Volume ⅓πh(R² + r² + Rr): 43890 ÷ 3 = 14630"
        ],
        "role": "strategy",
