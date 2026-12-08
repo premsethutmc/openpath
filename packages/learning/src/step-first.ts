@@ -41,7 +41,7 @@ import { latestReleases } from "./curricula";
 import { problemKeyOf } from "./families";
 import { graph } from "./graph";
 import type { Attempt, LearnerRecords } from "./records";
-import { DEC_OPS, DEC_PROD, ends, FR_ADD, FR_MUL, IA, identity, IM, keysOf, LDIV, MDAS, MMUL, MT, opKey, operationSkill, promptStep, writtenStep, USES, type Step, type StepCheckDeps } from "./step-check";
+import { DEC_OPS, DEC_PROD, ends, FR_ADD, FR_MUL, IA, identity, IM, keysOf, LDIV, MDAS, MMUL, MT, opKey, operationSkill, promptStep, stepCheckContext, writtenStep, USES, type Step, type StepCheckDeps } from "./step-check";
 
 export const VERSION = "step-first@1";
 /** keys probed, at most, before recovery widens to its search */
@@ -200,9 +200,9 @@ export function firstClass(skill: string, curriculumId: string | null): number |
   }
   return firstCache.get(k)!;
 }
-/** BACKGROUND_GRADES in intervention.ts (question-supports@1): arithmetic learned this many classes before the problem's skill is
- *  background. Nearer arithmetic is already checked first by the search (a used skill near the problem's level, step-check@1). */
-export const BACKGROUND = 3;
+/** Isolated arithmetic probes can check a step taught two grades earlier. The prerequisite
+ * search uses its own three-grade boundary to order the broader walk. */
+export const BACKGROUND = 2;
 /** a support skill that is background arithmetic for the problem's own skill (by the skill graph: the problem's skill starts
  *  BACKGROUND or more classes after the support's last class) and that this learner's class has been taught (by the board's
  *  syllabus when the enrolment names one) */
@@ -416,6 +416,12 @@ export function stepFirst(original: string, records: LearnerRecords, firstTryAt:
     }
     if (!wrong) {
       if (on.length) { probed++; continue; }
+      // A right diagnostic already sampled this recently taught skill in this episode.
+      // Move on without claiming repair or asking about another operation on that skill.
+      const own = graph.byId.get(d.targetOf(original)), support = graph.byId.get(c.skill);
+      if (own && support && own.gradeRange[0] - support.gradeRange[1] === BACKGROUND &&
+          records.attempts.some(a => a.at > firstTryAt && a.context === stepCheckContext(original) &&
+            a.activity === "diagnostic" && d.independent(a) && d.right(a) && d.targetOf(a.questionId) === c.skill)) continue;
       if (probed >= PROBE_LIMIT) return null;
       if (unreadOn(c, firstTryAt) >= 2) continue;
       const q = pick(c, d, base, seen, !!onlyKey);
