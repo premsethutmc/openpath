@@ -145,7 +145,8 @@ const SIMP_SAY = { "hcf": "The highest common factor of the top and the bottom",
 const vs = (v: Value) => (typeof v === "number" ? (Number.isInteger(v) ? String(v).replace(/^-/, "−") : fmt(v)) : String(v));
 /** A learner-facing sentence for an arithmetic step, with an optional label per step id. */
 const say = (labels: Record<string, string> = {}) => (s: Step) => {
-  const i = s.inputs.map((x) => (typeof x === "number" ? par(x) : x));
+  // π is carried as the number 22/7; it is shown as the question states it, never as 3.142857142857143
+  const i = s.inputs.map((x) => (typeof x === "number" ? (x === qn(PI7) ? "22/7" : par(x)) : x));
   const v = vs(s.value);
   const body =
     s.op === "multiply" ? `${i.join(" × ")} = ${v}`

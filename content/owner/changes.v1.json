@@ -3,6 +3,26 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-09",
+   "status": "waiting for approval",
+   "title": "A sign slip is checked on a question that can show it; π shown as 22/7",
+   "what": "After a lesson on multiplying signed numbers, OpenPath no longer checks with a product of two negatives such as −13 × (−9), which comes out right even with the sign slip. The lesson's own check, which needs the sign rule, decides instead. Frustum working steps now show π as 22/7, as the question states it, instead of 3.142857142857143.",
+   "links": [
+    {
+     "label": "Multiplying signed numbers",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    },
+    {
+     "label": "Frustum",
+     "href": "/year/#try-skill=MATH.measurement.frustum"
+    },
+    {
+     "label": "Owner review",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
    "date": "2026-12-08",
    "status": "waiting for approval",
    "title": "Recovery reaches the right lesson in fewer questions",

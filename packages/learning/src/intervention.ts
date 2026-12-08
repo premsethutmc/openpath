@@ -1757,7 +1757,11 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
       const sd = est0 && plan.kind === "support" && est0.says === NEUTRAL_CLAIM ? stepDeps(records) : null;
       const chk = sd ? stepCheck(originalQid, plan.competency, records, tries[0].at, sd) : null;
       const key = chk && "question" in chk ? chk.key : null;
-      const unseen = !!key && !records.attempts.some((a) => a.at > tries[0].at && sd!.targetOf(a.questionId) === plan!.competency && independentAttempt(a) && keysOf(a.questionId, sd!).has(key));
+      // confirm-step@2: the confirm comes only before the finding is taught. Once this skill's lesson has been given since the
+      // first try, a step not yet seen is a different step (−13 × (−9) after a failed −13 × 7) and cannot show the slip that
+      // was found, so the lesson's own check decides, as for every finding
+      const taughtSince = sd ? records.teaching.some((t) => t.competency === plan!.competency && t.at > tries[0].at) : false;
+      const unseen = !!key && !taughtSince && !records.attempts.some((a) => a.at > tries[0].at && sd!.targetOf(a.questionId) === plan!.competency && independentAttempt(a) && keysOf(a.questionId, sd!).has(key));
       // typed, like every step check on its own (a choice could be picked without doing the step)
       const confirm = unseen ? sd!.candidates(plan.competency).find((id) => keysOf(id, sd!).has(key!) && sd!.askable(id) && !id.endsWith(":mc") && question(id).type !== "choice") : undefined;
       const est: Established | null = est0 && confirm ? { ...est0, confirm } : est0;
