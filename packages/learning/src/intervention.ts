@@ -1623,7 +1623,10 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   if (topic) return { ...base, phase: "investigate", active: null, reason: "", ...topic };
   function arithmeticDeps() {
     const sd = stepDeps(records);
-    return { ...sd,
+    const taught = taughtBefore(records, graph.evidenceTarget(q.competency), (id) => graph.byId.has(id) && !!moduleFor(id));
+    const original = q.type === "choice" ? problemOf(originalQid) : null;
+    const choiceCarry = !!original?.options && !!carryProbe(original.answer, tries[0].response, original.steps, taught, original.options);
+    return { ...sd, choiceCarry,
       choice: (id: string) => question(id).type === "choice",
       detects: (a: Attempt, id: string) => {
         const bug = uniqueTopicBug(a);
@@ -1634,7 +1637,7 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
         const strategy = module?.strategies.find(s => s.id === lesson.strategy);
         return [strategy?.guided, ...[...(module?.chapter ?? []), ...(strategy?.screens ?? [])].map(s => s.instance)].filter((id): id is string => !!id);
       },
-      prompt: (id: string) => { try { return question(id).prompt; } catch { return ""; } }, taught: taughtBefore(records, graph.evidenceTarget(q.competency), (id) => graph.byId.has(id) && !!moduleFor(id)) };
+      prompt: (id: string) => { try { return question(id).prompt; } catch { return ""; } }, taught };
   }
   function arithmeticRecovery(matchedOnly: boolean): RecoveryState | null {
     if (!stepFirstOn() || tries.length !== 1 || tries[0].activity === "retention") return null;
@@ -1656,7 +1659,7 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
       });
       if (!cleared) return null;
     }
-    const preferred = original && (sign ? (gapCandidates(steps, deps.taught).find(c => c.key === sign) ?? { skill: IM, key: sign, size: 1, whole: false }) : carryProbe(original.answer, tries[0].response, steps, deps.taught));
+    const preferred = original && (sign ? (gapCandidates(steps, deps.taught).find(c => c.key === sign) ?? { skill: IM, key: sign, size: 1, whole: false }) : carryProbe(original.answer, tries[0].response, steps, deps.taught, original.options));
     if (matchedOnly && !preferred) return null;
     const sf = stepFirst(originalQid, records, tries[0].at, deps, preferred ?? undefined, matchedOnly);
     if (sf) {

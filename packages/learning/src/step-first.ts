@@ -162,28 +162,61 @@ export function signProbeKey(expected: string, submitted: string, steps: readonl
   return keys?.length === 1 ? keys[0] : null;
 }
 
-/** Follow only declared operand links. A coincidentally equal number elsewhere in
- * the working is never substituted. Model one missing carry from one column. */
-export function carryProbe(expected: string, submitted: string, steps: readonly (Step & { id?: string; from?: (string | null)[] })[], taught: Taught): Candidate | null {
-  if (!taught(MDAS) || !/^-?\d+$/.test(expected) || !/^-?\d+$/.test(submitted.replace(/−/g, "-"))) return null;
+/** Each result omits one outgoing carry in the declared column addition. */
+function missedCarries(step: Step): number[] {
+  const n = nums(step);
+  if (step.op !== "add" || !n || !n.every(Number.isSafeInteger) || n[0] < 0 || n[1] < 0 || n[0] + n[1] !== n[2]) return [];
+  const results: number[] = [];
+  let carry = 0;
+  for (let place = 1; place <= Math.max(n[0], n[1]); place *= 10) {
+    carry = Math.floor((Math.floor(n[0] / place) % 10 + Math.floor(n[1] / place) % 10 + carry) / 10);
+    if (carry) results.push(n[2] - 10 * place);
+  }
+  return results;
+}
+type LinkedStep = Step & { id?: string; from?: (string | null)[] };
+
+/** Resolve a letter in the served options. Only an explicitly linked final equality
+ * comparison can turn an altered intermediate sum into a choice prediction. */
+function carryTarget(expected: string, submitted: string, steps: readonly LinkedStep[], options?: readonly string[]) {
   const last = steps.at(-1);
-  if (!last?.id || last.value !== Number(expected)) return null;
-  const answer = Number(submitted.replace(/−/g, "-"));
+  if (!last?.id || expected === submitted) return null;
+  if (!options) {
+    const numeric = submitted.replace(/−/g, "-");
+    if (!/^-?\d+$/.test(expected) || !/^-?\d+$/.test(numeric) || last.value !== Number(expected) || Number(numeric) === last.value) return null;
+    const id = last.id;
+    return (values: Map<string, number>) => values.get(id) === Number(numeric);
+  }
+  const comparison = steps.at(-2);
+  const labels = comparison?.equalityOptions;
+  if (!labels || !comparison.id || comparison.op !== "compare" || comparison.inputs.length !== 2 ||
+      !comparison.inputs.every(v => typeof v === "number" && Number.isFinite(v)) ||
+      last.op !== "choose the option" || last.from?.[0] !== comparison.id || labels.equal === labels.unequal ||
+      ![labels.equal, labels.unequal].every(label => options.filter(text => text === label).length === 1)) return null;
+  const option = (letter: string) => /^[A-D]$/.test(letter) ? options[letter.charCodeAt(0) - 65] : undefined;
+  const correct = comparison.inputs[0] === comparison.inputs[1] ? labels.equal : labels.unequal;
+  const selected = option(submitted);
+  if (option(expected) !== correct || !selected || selected === correct) return null;
+  return (values: Map<string, number>) => {
+    const [left, right] = comparison.inputs.map((value, k) => values.get(comparison.from?.[k] ?? "") ?? value);
+    return (left === right ? labels.equal : labels.unequal) === selected;
+  };
+}
+
+export function carryProbe(expected: string, submitted: string, steps: readonly LinkedStep[], taught: Taught, options?: readonly string[]): Candidate | null {
+  if (!taught(MDAS)) return null;
+  const matches = carryTarget(expected, submitted, steps, options);
+  if (!matches) return null;
   for (const [i, s] of steps.entries()) {
-    const n = nums(s);
-    if (s.op !== "add" || !s.id || !n || !n.every(Number.isSafeInteger) || Math.min(n[0], n[1]) < 0) continue;
-    let carry = 0;
-    for (let place = 1; place <= Math.max(n[0], n[1]); place *= 10) {
-      carry = Math.floor((Math.floor(n[0] / place) % 10 + Math.floor(n[1] / place) % 10 + carry) / 10);
-      if (!carry) continue;
-      const values = new Map([[s.id, n[2] - 10 * place]]);
+    if (!s.id) continue;
+    for (const changed of missedCarries(s)) {
+      const values = new Map([[s.id, changed]]);
       for (const next of steps.slice(i + 1)) {
         if (!next.id || !isArithmetic(next.op) || !next.from?.some(id => id && values.has(id))) continue;
         const inputs = next.inputs.map((v, k) => values.get(next.from?.[k] ?? "") ?? v);
         if (inputs.every((v): v is number => typeof v === "number")) values.set(next.id, ARITHMETIC_OPS[next.op].run(inputs));
       }
-      if (values.get(last.id) === answer && answer !== Number(expected))
-        return { skill: MDAS, key: "MA:add:carry", size: Math.max(n[0], n[1]), whole: false };
+      if (matches(values)) return { skill: MDAS, key: "MA:add:carry", size: Math.max(Number(s.inputs[0]), Number(s.inputs[1])), whole: false };
     }
   }
   return null;
@@ -233,6 +266,8 @@ export interface StepFirstDeps extends StepCheckDeps {
   /** a question's prompt (to prefer the plain calculation) */
   prompt?: (qid: string) => string;
   choice?: (qid: string) => boolean;
+  /** A missed carry could produce the chosen option in this episode. */
+  choiceCarry?: boolean;
   detects?: (wrong: Attempt, check: string) => boolean;
   lessonExamples?: (lesson: LearnerRecords["teaching"][number]) => string[];
 }
@@ -303,6 +338,11 @@ function sensitive(wrong: Attempt, id: string, d: StepFirstDeps): boolean {
     if (!/^[+-]?\d+(?:\.\d+)?$/.test(response)) return false;
     const observed = Number(response);
     if (before.op !== check.op) return false;
+    if (d.choiceCarry && before.op === "add" && missedCarries(before).includes(observed)) {
+      // Verify the same outgoing column as the independent miss. For 882 + 94
+      // answered as 876, dropping a carry worth 100 must change the check.
+      return missedCarries(check).includes(check.value - (before.value - observed));
+    }
     if (before.value < 0 && observed === -before.value)
       return check.value < 0 && before.inputs.filter(x => Number(x) < 0).length === check.inputs.filter(x => Number(x) < 0).length;
     if (before.op === "multiply" && !before.fractions && !check.fractions) {
@@ -420,6 +460,10 @@ export function stepFirst(original: string, records: LearnerRecords, firstTryAt:
   for (const c of cands) {
     const on = records.attempts.filter(onKey(c));
     const wrong = on.find((a) => !d.right(a));
+    if (wrong && d.choiceCarry && preferred?.key === c.key && c.skill === MDAS) {
+      const step = isolatedCalculation(wrong.questionId, d)?.step;
+      if (!step || !/^\d+$/.test(wrong.response.trim()) || !missedCarries(step).includes(Number(wrong.response))) return null;
+    }
     if (wrong && preferred?.key === c.key && c.skill === IM) {
       // An isolated wrong answer can refute the proposed sign error: e.g. 0 on
       // (−4) × 3 is different from losing the minus and answering 12.
