@@ -89,6 +89,19 @@ const alone = (row: Row) => row.provenance === "computed" && !row.solution && (r
   && ["diagnostic", "practice", "check", "original"].includes(row.activity ?? "");
 const isOriginal = (row: Row, qid: string) => row.qid === qid && row.activity === "original";
 
+/**
+ * A recovery passes when the gap was found on the learner's own work, a fitting lesson was shown, and after that
+ * lesson BOTH of these happened, in either order, within QUESTION_BUDGET questions:
+ *   - a fresh question on the taught skill was answered right, alone (the check);
+ *   - the original question came back.
+ * Check first, then the return: the checked handoff back to the original completes it (whether the learner then
+ * solves the original is reported separately as `returned`).
+ * Return first, then the check ("return, then prove"): the original must have been answered right, alone, and that
+ * still has to be the learner's latest word on it when the check is passed. It is cancelled by a later wrong or
+ * helped attempt at the original, by the slip firing again on the skill, or by another fitting lesson.
+ * `questionsToRecovery` counts every question after the first wrong answer up to and including the one that
+ * completes the pair (the return in the first order, the check in the second); lesson screens are not questions.
+ */
 export function scoreRecovery(rows: readonly Row[], qid: string, slip: RehearsalSlip, board: BoardId = "tn", grade = 10) {
   const halfOdd = slip.id === HALF_ODD, skills = fittingSkills(qid, slip, board, grade);
   const gapLabel = halfOdd ? "division that doesn't come out whole" : slip.label;
@@ -98,6 +111,8 @@ export function scoreRecovery(rows: readonly Row[], qid: string, slip: Rehearsal
   let questions = 0, gapQuestion: string | null = null, lesson: string | null = null, checkQuestion: string | null = null;
   let questionsToReturn: number | null = null, questionsToRecovery: number | null = null;
   let returned = false;
+  // The question count at which the original was last answered right, alone, after the current fitting lesson.
+  let solvedAt: number | null = null;
   const seen = new Set([original]);
   for (const [i, row] of rows.slice(1).entries()) {
     if (usefulLesson(row, skills, halfOdd)) {
@@ -105,6 +120,7 @@ export function scoreRecovery(rows: readonly Row[], qid: string, slip: Rehearsal
       if (gapQuestion) {
         lesson = row.active;
         checkQuestion = null;
+        solvedAt = null;
         const strategy = moduleFor(row.active!)?.strategies.find((s) => s.id === row.prompt.slice("LESSON ".length));
         for (const screen of strategy?.screens ?? []) if (screen.instance) seen.add(problemKeyOf(screen.instance));
       }
@@ -117,13 +133,15 @@ export function scoreRecovery(rows: readonly Row[], qid: string, slip: Rehearsal
     seen.add(key);
     if (isOriginal(row, qid)) {
       questionsToReturn ??= questions;
-      if (lesson && alone(row) && row.right === true) returned = true;
+      const solved = !!lesson && alone(row) && row.right === true;
+      if (solved) returned = true;
       if (lesson && checkQuestion) {
         questionsToRecovery = questions;
         // A checked handoff and the child's later independent answer are separate outcomes.
         returned ||= rows.slice(i + 1).some((r) => isOriginal(r, qid) && alone(r) && r.right === true);
         break;
       }
+      solvedAt = solved ? questions : null;
       continue;
     }
     if (key === original || !alone(row)) continue;
@@ -138,11 +156,13 @@ export function scoreRecovery(rows: readonly Row[], qid: string, slip: Rehearsal
       if (w.changed.text === without.text || without.text === "?" || w.changed.text === "?") continue;
     } else if (!skills.includes(target(row.qid))) continue;
     if (!gapQuestion && row.right === false && row.fired?.includes(slip.id)) gapQuestion = row.qid;
-    else if (lesson && row.right === false && row.fired?.includes(slip.id)) checkQuestion = null;
+    else if (lesson && row.right === false && row.fired?.includes(slip.id)) checkQuestion = solvedAt = null;
     else if (lesson && fresh && row.right === true && !row.fired?.includes(slip.id) && (!needsFraction || exactFractionCheck)) {
       const withSlip = affectedWork(row.qid, slip).changed, without = work(row.qid, []);
       if (withSlip.fired.includes(slip.id) && withSlip.text !== "?" && without.text !== "?"
         && withSlip.text !== without.text) checkQuestion ??= row.qid;
+      // Return, then prove: the learner already solved the original alone, and this check completes the recovery.
+      if (checkQuestion && solvedAt !== null) { questionsToRecovery = questions; break; }
     }
   }
   const failure = !firstWrong ? "original mistake was not marked wrong"

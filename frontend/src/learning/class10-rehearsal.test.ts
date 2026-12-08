@@ -143,12 +143,60 @@ test("outcome: all questions after the mistake count, including the return; eigh
   const atEight = score(probe, fractionLesson, ...detours, proof, retry, { ...proof, qid: "gen:aiddiv:65,1,2,0" });
   // Guided attempts must neither earn a check nor make the subsequent exact same problem fresh.
   assert.equal(atEight.checked, true, "a genuinely fresh check after the return is still visible");
-  assert.equal(atEight.questionsToRecovery, null, "the check must precede the successful return");
+  assert.deepEqual([atEight.questionsToReturn, atEight.questionsToRecovery, atEight.passed, atEight.failure],
+    [QUESTION_BUDGET, QUESTION_BUDGET + 1, false, `returned after more than ${QUESTION_BUDGET} questions`],
+    "a return at question eight still needs its check, and the check is question nine");
   const other = detours.map((r) => ({ ...r, qid: "gen:aidmul:57,1,14,1" }));
   for (const n of [8, 9]) {
     const o = score(probe, fractionLesson, ...other, ...(n === 9 ? other.slice(0, 1) : []), proof, retry, proof);
     assert.deepEqual([o.questionsToReturn, o.questionsToRecovery, o.passed], [n, n, n === 8]);
   }
+});
+
+test("outcome: the return and the check may come in either order, and both are still required", () => {
+  const CHECK2 = "gen:aiddiv:65,1,2,0", late = `returned after more than ${QUESTION_BUDGET} questions`;
+  const noReturn = "did not get back to the original question after the check";
+  const facts = (o: ReturnType<typeof score>) => [o.passed, o.checked, o.returned, o.questionsToReturn, o.questionsToRecovery];
+  // check, then return: as before
+  assert.deepEqual(facts(score(probe, fractionLesson, proof, retry)), [true, true, true, 3, 3]);
+  // return and solve alone, then prove it on a fresh question: the check is the question that completes it
+  const proved = score(probe, fractionLesson, retry, proof, { ...proof, qid: CHECK2 });
+  assert.deepEqual(facts(proved), [true, true, true, 2, 3]);
+  assert.equal(proved.checkQuestion, CHECK);
+
+  // back at the original but wrong, or right only with help, then a passed check: not fixed
+  for (const bad of [{ ...retry, right: false, fired: ["halfOdd"] }, { ...retry, hints: 1 }, { ...retry, solution: true }, { ...retry, provenance: "memorized" as const }]) {
+    const o = score(probe, fractionLesson, bad, proof);
+    assert.deepEqual([o.passed, o.checked, o.returned, o.failure], [false, true, false, noReturn]);
+  }
+  // back and right, but no fresh unaided check is ever passed
+  for (const after of [[], [{ ...proof, hints: 1 }], [{ ...proof, activity: "guided" }], [{ ...proof, qid: PROBE }], [{ ...proof, qid: "gen:aidmul:57,1,14,1" }],
+    [{ ...proof, right: false, fired: ["halfOdd"] }]]) {
+    const o = score(probe, fractionLesson, retry, ...after);
+    assert.deepEqual([o.passed, o.checked, o.returned, o.questionsToRecovery], [false, false, true, null]);
+    assert.match(o.failure!, /^no fresh, unaided check/);
+  }
+  // a passed check, but the original never comes back
+  const never = score(probe, fractionLesson, proof, { ...proof, qid: CHECK2 });
+  assert.deepEqual([never.passed, never.checked, never.returned, never.questionsToReturn, never.failure], [false, true, false, null, noReturn]);
+  // neither a return nor a check from before the lesson counts
+  assert.equal(score(probe, retry, fractionLesson, proof).failure, noReturn);
+  assert.equal(score(probe, proof, fractionLesson, retry).passed, false);
+
+  // the budget counts every question up to the one that completes the pair: eight passes, nine is late
+  const other = Array.from({ length: QUESTION_BUDGET - 3 }, () => ({ ...proof, activity: "guided", qid: "gen:aidmul:57,1,14,1" }));
+  for (const n of [QUESTION_BUDGET, QUESTION_BUDGET + 1]) {
+    const o = score(probe, fractionLesson, retry, ...other, ...(n > QUESTION_BUDGET ? other.slice(0, 1) : []), proof);
+    assert.deepEqual([o.questionsToReturn, o.questionsToRecovery, o.passed, o.failure], [2, n, n === QUESTION_BUDGET, n === QUESTION_BUDGET ? null : late]);
+  }
+
+  // the solved original must still be the learner's latest word when the check is passed
+  const relapse = { ...proof, qid: CHECK2, right: false, fired: ["halfOdd"] };
+  assert.equal(score(probe, fractionLesson, retry, relapse, proof).failure, noReturn, "the slip came back after the return");
+  assert.deepEqual(facts(score(probe, fractionLesson, retry, relapse, proof, retry)), [true, true, true, 2, 5]);
+  assert.equal(score(probe, fractionLesson, retry, { ...retry, right: false }, proof).failure, noReturn, "the original went wrong again");
+  assert.equal(score(probe, fractionLesson, retry, { ...retry, hints: 1 }, proof).failure, noReturn, "the original needed help again");
+  assert.equal(score(probe, fractionLesson, retry, fractionLesson, proof).failure, noReturn, "a new lesson earns its own return and check");
 });
 
 test("outcome: a real matrix recovery passes and post-return questions do not inflate its count", () => {
