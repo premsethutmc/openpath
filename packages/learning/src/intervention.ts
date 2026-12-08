@@ -336,6 +336,7 @@ export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords
   const skill = currentSkill(m, records);
   const operationPrefix: Record<string, string> = {
     "MATH.number.decimal-product": "DP:", "MATH.number.multi-multiplication": "MM:", "MATH.number.integer-multiply": "IM:",
+    "MATH.number.integer-add": "IA:", "MATH.number.multi-digit-add-subtract": "MA:",
   };
   const prefix = operationPrefix[m.competency];
   if (!stepKey && prefix) {
@@ -352,7 +353,12 @@ export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords
       if (keys.length === 1) { stepKey = keys[0]; break; }
     }
   }
-  const allowed = m.strategies.filter(x => scopeAllows(m, x, records, skill) && (!stepKey || fitsArithmeticStep(m, x, stepKey)));
+  const inScope = m.strategies.filter(x => scopeAllows(m, x, records, skill));
+  // add-sign-ops@1: in the addition and signed-addition skills a key only narrows the choice when some explanation fits it;
+  // with none it may use (no worked column addition; the worked subtraction of a negative is only for an established
+  // misconception) the module's choice stands rather than the learner being referred with no explanation at all
+  if (stepKey && /^(IA|MA):/.test(stepKey) && !inScope.some(x => fitsArithmeticStep(m, x, stepKey!) && teachable(m, x, misconceptionEvidence))) stepKey = undefined;
+  const allowed = inScope.filter(x => !stepKey || fitsArithmeticStep(m, x, stepKey));
   // grade-order@1: an explanation whose own check is above the learner's grade (a later grade's kind of question) is not offered
   // while one within the grade is; with none within the grade, nothing is removed
   const onTopic = (s: Strategy) => (!!stepKey && s.id === "partial_products" && stepKey.startsWith("MM:")) || !wrongFamily || isMisconceptionSpecific(s) || !relevant(s) || !allowed.some((x) => !isMisconceptionSpecific(x) && !relevant(x));
@@ -376,6 +382,22 @@ export function fitsArithmeticStep(m: Module, s: Strategy, key: string): boolean
     return false;
   if (m.competency === "MATH.number.multi-multiplication" && key.startsWith("MM:"))
     return s.screens.some(screen => !!screen.instance);
+  // A failed column addition is not taught by a worked subtraction (502 − 303), nor the reverse: the worked
+  // method must carry out the operation the learner got wrong.
+  if (m.competency === "MATH.number.multi-digit-add-subtract" && key.startsWith("MA:")) {
+    const op = key.split(":")[1];
+    return s.screens.some(screen => screen.instance && problemOf(screen.instance)?.steps.some(step => step.op === op));
+  }
+  // Signed addition has three different steps: subtracting a negative (16 − (−80)), adding numbers of different
+  // signs ((−85) + 60) and adding numbers of the same sign ((−17) + (−7)). The worked example must be the same kind.
+  if (m.competency === IA && key.startsWith("IA:")) {
+    const kind = (k: string | null) => !k ? null : k.startsWith("IA:subtract:") ? "subtract-negative" : k[7] === k[8] ? "same-signs" : "different-signs";
+    return s.screens.some(screen => {
+      if (!screen.instance) return false;
+      const step = promptStep(question(screen.instance).prompt, IA);
+      return !!step && kind(opKey(step)) === kind(key);
+    });
+  }
   if (m.competency === "MATH.number.fraction-add" && key === "FR:subtract")
     return s.screens.some(screen => screen.instance && problemOf(screen.instance)?.steps.some(step => step.op === "subtract"));
   return true;
