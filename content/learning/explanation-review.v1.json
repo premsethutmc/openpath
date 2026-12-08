@@ -44206,19 +44206,28 @@
     },
     {
      "contentHash": "sha256:0181a15b6a5fd28817f9db0c7c97ae0dbab99fceb09268fdd5895a10217ad7de",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-08T16:04:50.470Z",
-      "note": "content changed: the decision on sha256:0ef23154ef43 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-08T16:26:33.259Z",
+      "note": "Claude, 2026-12-08: both operands scale correctly, the remainder produces the tenths digit in 5.5, and the guided exercise and check both use decimal divisors. https://github.com/premsethutmc/openpath/pull/496#issuecomment-7523147884",
+      "ref": "30101774d98b8ba919d7a182146ed79242be3ec9"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
-     "supersedes": "sha256:0ef23154ef432f9dae7c431dbb192eb61e4fb88dd1214ec05d231f2af29ea0ea"
+     "supersedes": "sha256:0ef23154ef432f9dae7c431dbb192eb61e4fb88dd1214ec05d231f2af29ea0ea",
+     "authorship": {
+      "author": "Codex",
+      "commit": "30101774d98b8ba919d7a182146ed79242be3ec9"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-08T16:26:33.259Z",
+     "approvalDigest": "sha256:6a3951a66f31fe51c0abb3015d0fbf1d3f9c6c33055366a0d64a426c5a7f17f1"
     }
    ]
   },
@@ -51113,19 +51122,28 @@
     },
     {
      "contentHash": "sha256:169b8d3d8153e92f6be6d67dae50e3122d7a4b6331dbcc9f6b2eb5f6c6ba670c",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-08T16:04:50.292Z",
-      "note": "content changed: the decision on sha256:9ba5b3662c39 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-08T16:26:34.502Z",
+      "note": "Claude, 2026-12-08: the text and grid both split 67 into 60 and 7, and the partial products add correctly to 1206 and 2345. https://github.com/premsethutmc/openpath/pull/496#issuecomment-7523147884",
+      "ref": "30101774d98b8ba919d7a182146ed79242be3ec9"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
-     "supersedes": "sha256:9ba5b3662c393f7a86c74d3a852d845a6a5073e8f429d635d68a170f5ae4bee1"
+     "supersedes": "sha256:9ba5b3662c393f7a86c74d3a852d845a6a5073e8f429d635d68a170f5ae4bee1",
+     "authorship": {
+      "author": "Codex",
+      "commit": "30101774d98b8ba919d7a182146ed79242be3ec9"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-08T16:26:34.502Z",
+     "approvalDigest": "sha256:45540b86af02077b67fa6179bd64437aa31cdd3910dc8db66f3e8d7692f8041b"
     }
    ]
   },
