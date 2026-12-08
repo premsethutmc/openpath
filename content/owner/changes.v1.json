@@ -4,7 +4,9 @@
  "entries": [
   {
    "date": "2026-12-08",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "b4063b960cea8e2a7491dd37358a9166453c328a",
+   "pr": 488,
    "title": "Checking arithmetic taught two grades earlier",
    "what": "When an answer goes wrong, recovery can check an arithmetic step taught two grades earlier. A child who answers that skill’s probe correctly can move on without another probe on the same skill.",
    "links": [
