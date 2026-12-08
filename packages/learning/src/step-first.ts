@@ -396,6 +396,20 @@ export function stepFirst(original: string, records: LearnerRecords, firstTryAt:
   const base = original.replace(/:(mc|w)$/, "");
   const onlyKey = onlyPreferred ? preferred?.key : undefined;
   const normal = onlyKey ? [] : gapCandidates(d.stepsOf(base), d.taught);
+  const own = graph.byId.get(d.targetOf(original));
+  const atBoundary = (skill: string) => {
+    const support = graph.byId.get(skill);
+    return !!own && !!support && own.gradeRange[0] - support.gradeRange[1] === BACKGROUND;
+  };
+  // If only one integer-product probe will be asked, a mixed-sign product can
+  // expose a lost minus. Two negative factors give a positive answer even if
+  // both signs are ignored. Keep other skills and explicitly nominated keys in order.
+  if (atBoundary(IM)) {
+    const mixed = normal.findIndex(c => c.key === "IM:multiply:1");
+    const twoNegatives = normal.findIndex(c => c.key === "IM:multiply:2");
+    if (twoNegatives >= 0 && mixed > twoNegatives)
+      [normal[twoNegatives], normal[mixed]] = [normal[mixed], normal[twoNegatives]];
+  }
   const cands = preferred ? [preferred, ...normal.filter(c => c.key !== preferred.key)] : normal;
   if (!cands.length) return null;
   const onKey = (c: Candidate) => (a: Attempt) => a.at > firstTryAt && a.questionId.replace(/:(mc|w)$/, "") !== base && d.independent(a) && asksGap(c, d, a.questionId) && (!onlyKey || isolatedCalculation(a.questionId, d)?.key === onlyKey);
@@ -418,8 +432,7 @@ export function stepFirst(original: string, records: LearnerRecords, firstTryAt:
       if (on.length) { probed++; continue; }
       // A right diagnostic already sampled this recently taught skill in this episode.
       // Move on without claiming repair or asking about another operation on that skill.
-      const own = graph.byId.get(d.targetOf(original)), support = graph.byId.get(c.skill);
-      if (own && support && own.gradeRange[0] - support.gradeRange[1] === BACKGROUND &&
+      if (atBoundary(c.skill) &&
           records.attempts.some(a => a.at > firstTryAt && a.context === stepCheckContext(original) &&
             a.activity === "diagnostic" && d.independent(a) && d.right(a) && d.targetOf(a.questionId) === c.skill)) continue;
       if (probed >= PROBE_LIMIT) return null;
