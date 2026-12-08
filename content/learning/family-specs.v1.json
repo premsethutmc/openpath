@@ -429,7 +429,7 @@
     "idea": "y = mx + c gives y for any x: m × x, then add c.",
     "method": "Multiply m by the value of x first, then add (or subtract) c."
    },
-   "fingerprint": "6725de50",
+   "fingerprint": "e5deb386",
    "validation": {
     "family": "linev",
     "deterministic": {
@@ -1229,7 +1229,7 @@
     "idea": "Dividing makes equal groups; the remainder is what is left when no more full groups fit.",
     "method": "Find the biggest multiple of the divisor that fits, then subtract it from the number."
    },
-   "fingerprint": "f343608a",
+   "fingerprint": "3e472ee4",
    "validation": {
     "family": "divr",
     "deterministic": {
@@ -4479,7 +4479,7 @@
      }
     ]
    },
-   "fingerprint": "d34c6f5b",
+   "fingerprint": "6219f17e",
    "validation": {
     "family": "aabond",
     "deterministic": {
@@ -7374,7 +7374,7 @@
      }
     ]
    },
-   "fingerprint": "527c7861",
+   "fingerprint": "f9a882f7",
    "validation": {
     "family": "abseq",
     "deterministic": {
@@ -7453,7 +7453,7 @@
      }
     ]
    },
-   "fingerprint": "af13eb6e",
+   "fingerprint": "119a20f5",
    "validation": {
     "family": "abmiss",
     "deterministic": {
@@ -8307,7 +8307,7 @@
      }
     ]
    },
-   "fingerprint": "0f72b397",
+   "fingerprint": "f5ed4928",
    "validation": {
     "family": "abchange",
     "deterministic": {
@@ -11459,7 +11459,7 @@
      }
     ]
    },
-   "fingerprint": "c82a16f8",
+   "fingerprint": "d5e6f587",
    "validation": {
     "family": "acmissing",
     "deterministic": {
@@ -16717,7 +16717,7 @@
      }
     ]
    },
-   "fingerprint": "81799ecb",
+   "fingerprint": "5a1ba195",
    "validation": {
     "family": "aepat",
     "deterministic": {
@@ -16793,7 +16793,7 @@
      }
     ]
    },
-   "fingerprint": "38847588",
+   "fingerprint": "50439c53",
    "validation": {
     "family": "aehund",
     "deterministic": {
@@ -32680,7 +32680,7 @@
      }
     ]
    },
-   "fingerprint": "3aa5850d",
+   "fingerprint": "a0e12b60",
    "validation": {
     "family": "aitsa",
     "deterministic": {
@@ -32756,7 +32756,7 @@
      }
     ]
    },
-   "fingerprint": "f28e06cf",
+   "fingerprint": "84055a0a",
    "validation": {
     "family": "ailsa",
     "deterministic": {
@@ -33153,7 +33153,7 @@
      }
     ]
    },
-   "fingerprint": "bc776194",
+   "fingerprint": "a248c5e0",
    "validation": {
     "family": "aipath",
     "deterministic": {
@@ -41389,7 +41389,7 @@
      }
     ]
    },
-   "fingerprint": "6899b61b",
+   "fingerprint": "dda14b25",
    "validation": {
     "family": "aksarr",
     "deterministic": {
@@ -44713,7 +44713,7 @@
      }
     ]
    },
-   "fingerprint": "91ff88bf",
+   "fingerprint": "b5797e31",
    "validation": {
     "family": "aleval",
     "deterministic": {
@@ -45481,7 +45481,7 @@
      }
     ]
    },
-   "fingerprint": "de1f39c4",
+   "fingerprint": "85a47e36",
    "validation": {
     "family": "alpred",
     "deterministic": {
@@ -48983,7 +48983,7 @@
      }
     ]
    },
-   "fingerprint": "61704358",
+   "fingerprint": "4410f3e4",
    "validation": {
     "family": "amabis",
     "deterministic": {
@@ -53176,7 +53176,7 @@
      }
     ]
    },
-   "fingerprint": "a1bb9d53",
+   "fingerprint": "c07069e9",
    "validation": {
     "family": "anempir",
     "deterministic": {
@@ -55059,7 +55059,7 @@
      }
     ]
    },
-   "fingerprint": "bb868fc3",
+   "fingerprint": "5d17aa74",
    "validation": {
     "family": "aofund",
     "deterministic": {
@@ -86017,7 +86017,7 @@
      }
     ]
    },
-   "fingerprint": "7a850dc8",
+   "fingerprint": "a28e3c0b",
    "validation": {
     "family": "avmiss",
     "deterministic": {

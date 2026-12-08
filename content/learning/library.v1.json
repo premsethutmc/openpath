@@ -6949,7 +6949,8 @@
      ],
      "math": [
       "In how many different ways can Ravi, Meena and Imran stand in a row if Ravi must stand at the left end?",
-      "Fix the first place; the other 2 can be arranged in 2! ways: 2"
+      "Fix the first place; the other 2 can be arranged in 2! ways",
+      "Multiply the numbers of ways: 2 × 1 = 2"
      ],
      "role": "worked-example",
      "instance": "gen:aksarr:0,3,3"
@@ -12980,7 +12981,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Use multiplication facts. If a step is slow, practise that skill first."
+        "Each step builds on another skill: Use multiplication facts; Add two-digit numbers with regrouping. If a step is slow, practise that skill first."
        ]
       }
      ],
@@ -13871,7 +13872,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Use multiplication facts. If a step is slow, practise that skill first."
+        "Each step builds on another skill: Use multiplication facts; Find differences within 20. If a step is slow, practise that skill first."
        ]
       }
      ],
@@ -20837,7 +20838,8 @@
      ],
      "math": [
       "The ten frame shows 6. How many more counters are needed to make 8?",
-      "From 6, count up to 8: 2 more."
+      "From 6, count up to 8: 2 more.",
+      "Check by taking away: 8 − 6 = 2"
      ],
      "widget": {
       "type": "tenframe",
@@ -31208,7 +31210,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Use multiplication facts. If a step is slow, practise that skill first."
+        "Each step builds on another skill: Use multiplication facts; Combine quantities within 20. If a step is slow, practise that skill first."
        ]
       }
      ],
@@ -43581,7 +43583,8 @@
       "Top (and bottom): 7 × 6 = 42",
       "One end (and the other): 6 × 4 = 24",
       "Front (and back): 4 × 7 = 28",
-      "Three different faces: 42 + 24 + 28 = 94",
+      "Top and one end: 42 + 24 = 66",
+      "Three different faces: 66 + 28 = 94",
       "Total surface area: 2 × 94 = 188"
      ],
      "widget": {
@@ -43605,6 +43608,7 @@
      ],
      "math": [
       "A room is 12 m long, 3 m wide and 6 m high. Find the total area of its four walls, in m².",
+      "Length + width: 12 + 3 = 15",
       "Distance round the floor: 2 × 15 = 30",
       "Four walls: 30 × 6 = 180"
      ]
@@ -43632,7 +43636,8 @@
         "Top (and bottom): 10 × 10 = 100",
         "One end (and the other): 10 × 4 = 40",
         "Front (and back): 4 × 10 = 40",
-        "Three different faces: 100 + 40 + 40 = 180",
+        "Top and one end: 100 + 40 = 140",
+        "Three different faces: 140 + 40 = 180",
         "Total surface area: 2 × 180 = 360"
        ],
        "widget": {
@@ -43668,7 +43673,8 @@
         "Top (and bottom): 10 × 10 = 100",
         "One end (and the other): 10 × 2 = 20",
         "Front (and back): 2 × 10 = 20",
-        "Three different faces: 100 + 20 + 20 = 140",
+        "Top and one end: 100 + 20 = 120",
+        "Three different faces: 120 + 20 = 140",
         "Total surface area: 2 × 140 = 280"
        ],
        "role": "strategy",
@@ -43710,7 +43716,7 @@
        "role": "prerequisite",
        "title": "What it uses",
        "text": [
-        "Each step builds on another skill: Calculate rectangle area. If a step is slow, practise that skill first.",
+        "Each step builds on another skill: Calculate rectangle area; Combine quantities within 20; Add and subtract multi-digit numbers with regrouping; Multiply multi-digit numbers. If a step is slow, practise that skill first.",
         "Then the method is: Total surface area = 2(lw + wh + hl). For a cube with edge a, it is 6a²."
        ]
       }
@@ -44021,6 +44027,9 @@
      ],
      "math": [
       "A rectangular garden is 9 m long and 8 m wide. A path 2 m wide runs all round its outside. Find the area of the path, in m².",
+      "Path on both sides: 2 × 2 = 4",
+      "Length: 9 + 4 = 13",
+      "Width: 8 + 4 = 12",
       "Garden with path: 13 × 12 = 156",
       "Garden: 9 × 8 = 72",
       "Path: 156 − 72 = 84"
@@ -51021,6 +51030,11 @@
      ],
      "math": [
       "Find the value of p(x) = 4x² + 5x − 3 at x = 2, that is, p(2).",
+      "The power: 2 × 2 = 4",
+      "The term: 4 × 4 = 16",
+      "The term: 5 × 2 = 10",
+      "Add the terms: 16 + 10 = 26",
+      "Add the terms: 26 + (−3) = 23",
       "Put x = 2 into 4x² + 5x − 3: 23"
      ],
      "role": "worked-example",
@@ -51566,7 +51580,8 @@
      "math": [
       "An auto-rickshaw fare is ₹123 to start, plus ₹5 for every kilometre travelled. Write a rule (an expression in t) for the fare (in rupees) after t kilometres, and use it to find the fare (in rupees) after 8 kilometres.",
       "The increase is the same each step, so p(t) = 5t + 123",
-      "p(8) = 163"
+      "The change after 8 steps: 5 × 8 = 40",
+      "Add the change to the start: 123 + 40 = 163"
      ],
      "role": "worked-example",
      "instance": "gen:alpred:2,123,5,8"
@@ -58534,7 +58549,9 @@
      "math": [
       "For a moderately skewed distribution the mean is 20 and the median is 16. Use the empirical relation between the mean, median and mode to estimate the mode.",
       "Empirical relation: mode = 3 median − 2 mean",
-      "So the answer is 8"
+      "3 × median: 3 × 16 = 48",
+      "2 × mean: 2 × 20 = 40",
+      "So the answer is: 48 − 40 = 8"
      ]
     }
    ],
@@ -60513,7 +60530,8 @@
      ],
      "math": [
       "A canteen menu has 2 South Indian dishes, 4 North Indian dishes and 2 Chinese dishes. In how many ways can a student choose exactly one dish?",
-      "Separate cases (one or the other), so add: 2 + 4 + 2 = 8"
+      "Separate cases (one or the other), so add: 2 + 4 = 6",
+      "Separate cases (one or the other), so add: 6 + 2 = 8"
      ],
      "tip": "The numbers were multiplied; only ONE dish is chosen, from one group OR another, so by the addition principle they are added.",
      "role": "concept",
@@ -60671,7 +60689,8 @@
        ],
        "math": [
         "A canteen menu has 2 South Indian dishes, 4 North Indian dishes and 5 Chinese dishes. In how many ways can a student choose exactly one dish?",
-        "Separate cases (one or the other), so add: 2 + 4 + 5 = 11"
+        "Separate cases (one or the other), so add: 2 + 4 = 6",
+        "Separate cases (one or the other), so add: 6 + 5 = 11"
        ],
        "role": "worked-example",
        "instance": "gen:aofund:3,2,4,5"
@@ -60694,7 +60713,8 @@
        ],
        "math": [
         "A canteen menu has 2 South Indian dishes, 4 North Indian dishes and 4 Chinese dishes. In how many ways can a student choose exactly one dish?",
-        "Separate cases (one or the other), so add: 2 + 4 + 4 = 10"
+        "Separate cases (one or the other), so add: 2 + 4 = 6",
+        "Separate cases (one or the other), so add: 6 + 4 = 10"
        ],
        "role": "strategy",
        "instance": "gen:aofund:3,2,4,4"
@@ -60717,7 +60737,8 @@
        ],
        "math": [
         "A canteen menu has 8 South Indian dishes, 2 North Indian dishes and 3 Chinese dishes. In how many ways can a student choose exactly one dish?",
-        "Separate cases (one or the other), so add: 8 + 2 + 3 = 13"
+        "Separate cases (one or the other), so add: 8 + 2 = 10",
+        "Separate cases (one or the other), so add: 10 + 3 = 13"
        ],
        "role": "strategy",
        "instance": "gen:aofund:3,8,2,3"
@@ -60747,12 +60768,29 @@
      ],
      "guided": "gen:aofund:3,8,2,2",
      "check": "gen:aofund:3,8,4,3:mc"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "role": "prerequisite",
+       "title": "What it uses",
+       "text": [
+        "Each step builds on another skill: Combine quantities within 20. If a step is slow, practise that skill first."
+       ]
+      }
+     ],
+     "guided": "gen:aofund:3,8,8,0",
+     "check": "gen:aofund:3,8,4,2"
     }
    ],
    "practice": [
-    "gen:aofund:3,8,8,0",
-    "gen:aofund:0,6,3,3:mc",
-    "gen:aofund:0,6,3,2",
+    "gen:aofund:0,6,3,3",
+    "gen:aofund:0,6,3,2:mc",
+    "gen:aofund:0,6,3,4",
     "gen:aonpr:16,3",
     "gen:aoncr:9,5",
     "gen:aocomm:3,3,4,1",
@@ -60764,7 +60802,7 @@
     "gen:aoarr:0,6,3"
    ],
    "transfer": [
-    "gen:aofund:0,6,3,4:w",
+    "gen:aofund:3,8,4,5:w",
     "gen:aonpr:16,4:w",
     "gen:aoncr:9,4:w"
    ],
