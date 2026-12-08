@@ -4,7 +4,9 @@
  "entries": [
   {
    "date": "2026-12-08",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "844278275c0e2c45cbc6ed0a6e9cf7aac0b4cf2a",
+   "pr": 485,
    "title": "Recovery can check plain adding and taking away inside nine more kinds of question",
    "what": "In sliding a point on a grid, reflecting a point, adding the sides of a rectangle, number patterns, balancing both sides, Euler's formula, sum-of-the-two-before sequences, one-step equations and fencing a garden, the plain additions and take-aways now count as ordinary addition and subtraction. When a child slips there, recovery can check that small sum on its own and teach it, where before it could only reteach the bigger topic. In the Classes 4 to 9 rehearsals, 141 of 309 simulated mistakes on these questions now recover, up from 68, and none that recovered before was lost. Two steps that named the wrong operation (a take-away labelled as adding) are corrected.",
    "links": [
@@ -48,7 +50,9 @@
   },
   {
    "date": "2026-12-07",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "ab71ab1fb49e8a20853e2d975b3e9ea667bd4c7e",
+   "pr": 483,
    "title": "A wrong repeated-subtraction answer can be traced to plain subtraction",
    "what": "In \u201ctake away 4 again and again\u201d questions, each take-away now counts as ordinary subtraction. When a child gets one wrong, recovery can check a small subtraction on its own, teach subtraction if that is the gap, and return to the question, instead of only reteaching division with remainders. In the Class 4 and Class 5 rehearsals, 12 of 16 simulated learners who count back from the starting number itself now recover; before, none of the 16 did. No other rehearsed case changed.",
    "links": [
