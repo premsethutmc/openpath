@@ -5390,10 +5390,7 @@ const CORE_MORE: Def[] = [
       const sol = ineqSol(p);
       // inequation-ops@1: undoing + b as its own step, c − b (a negative b is taken away: 1 − (−7) = 8), in the family's own
       // skill so recovery sees the integer addition it uses; then the division by a, as before
-      // step-skill@3: with whole numbers that stay at 0 or above, the take-away and an exact division are plain arithmetic
-      // and carry that label, so recovery can check them; signed work stays in the family's own skill as before
-      const plain = b >= 0 && c >= b;
-      return { steps: [{ id: "move", op: "subtract", competency: plain ? workedStepSkill("subtract", "MATH.algebra.inequations-intro", c, b) : "MATH.algebra.inequations-intro", inputs: [c, b], value: c - b }, { id: "bound", op: "divide", competency: a > 0 && c - b >= 0 && (c - b) % a === 0 ? workedStepSkill("divide", INEQ, c - b, a) : INEQ, inputs: [c - b, a], value: (c - b) / a }, { id: "list", op: "list", competency: INEQ, inputs: [DOMN[p[0]]], value: sol }], answer: sol };
+      return { steps: [{ id: "move", op: "subtract", competency: "MATH.algebra.inequations-intro", inputs: [c, b], value: c - b }, { id: "bound", op: "divide", competency: INEQ, inputs: [c - b, a], value: (c - b) / a }, { id: "list", op: "list", competency: INEQ, inputs: [DOMN[p[0]]], value: sol }], answer: sol };
     },
     // independent: test every number of the set in the inequation itself
     validate: (p, v) => {
