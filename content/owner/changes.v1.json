@@ -4,7 +4,9 @@
  "entries": [
   {
    "date": "2026-12-08",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "603e253fac64a4eae3d3a901670dc12060c2948f",
+   "pr": 494,
    "title": "Teach the operation the learner missed",
    "what": "A missed decimal division can now lead to a worked division example. An addition, multiplication or fraction lesson is used only when its method fits the step being checked.",
    "links": [
