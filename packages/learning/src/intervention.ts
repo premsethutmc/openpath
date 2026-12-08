@@ -1748,29 +1748,6 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
       // typed, like every step check on its own (a choice could be picked without doing the step)
       const confirm = unseen ? sd!.candidates(plan.competency).find((id) => keysOf(id, sd!).has(key!) && sd!.askable(id) && !id.endsWith(":mc") && question(id).type !== "choice") : undefined;
       const est: Established | null = est0 && confirm ? { ...est0, confirm } : est0;
-      // own-first@1: a finding that names no cause (NEUTRAL_CLAIM: the answers fit more than one cause) and points at ANOTHER skill is
-      // backed only by wrong answers on this problem's own skill. Before the problem's first return, with no step of that other skill
-      // left to confirm on its own, no answer of the learner's on it wrong since the first try and no lesson on it yet, the problem's
-      // own skill is taught first, exactly as own-skill teaching does it (one explanation, a guided question, a check alone), then the
-      // problem again. Still wrong there: the finding's skill is taught as before, and the supports walk follows.
-      if (est0 && plan.kind === "support" && est0.says === NEUTRAL_CLAIM && !confirm && tries.length === 1 && graph.evidenceTarget(plan.competency) !== ownTarget && moduleFor(ownTarget)) {
-        const other = graph.evidenceTarget(plan.competency);
-        const since = (x: { at: string }) => x.at > tries[0].at;
-        const wrongThere = records.attempts.some((a) => since(a) && graph.evidenceTarget(a.competency) === other && independentAttempt(a) && !rightAnswer(a));
-        const taughtThere = records.teaching.some((t) => since(t) && graph.evidenceTarget(t.competency) === other);
-        if (!wrongThere && !taughtThere) {
-          const r = resolved(ownTarget, ownTaught ? null : est0);
-          const teaching = r.ms.phase === "chapter" || ((r.ms.phase === "guided" || r.ms.phase === "check") && !!r.ms.question);
-          // only when that explanation is practised on this very kind of question (its guided question is of the problem's own
-          // family): an own skill whose lesson is about something else (a zero of a polynomial under a lesson on multiplying
-          // polynomials) is no better founded than the finding
-          const kind = (id: string | null | undefined) => (id ? problemOf(id.replace(/:(mc|w)$/, ""))?.family ?? null : null);
-          const om = moduleFor(ownTarget)!;
-          const fits = ownTaught || (r.ms.phase === "chapter" && !!r.ms.strategy && !!kind(originalQid) && kind(guidedItem(om, r.ms.strategy, records)) === kind(originalQid));
-          if (teaching && fits) return { ...base, reasoning, plan, ...(ownTaught ? {} : { established: est0 }), phase: "teach", active: ownTarget, reason: ownTaught ? r.ms.reason : plan.why };
-          if (ownTaught) return { ...base, reasoning, plan, phase: "return", active: null, reason: "Back to the original problem, after the explanation and a question on your own." };
-        }
-      }
       if (plan.kind === "practise") return { ...base, reasoning, plan, phase: "return", active: null, reason: `${plan.why} Try the problem again.` };
       if (moduleFor(plan.competency)) {
         const r = resolved(plan.competency, est);

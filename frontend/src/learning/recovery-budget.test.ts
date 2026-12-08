@@ -1,6 +1,6 @@
 /**
- * Recovery gets to the fitting lesson sooner (two-wrong-stops@1, one-look-below@1, own-first@1, multiplication before long
- * division in step-first, and a question alone before the return after an own-skill lesson). Each case is a simulated learner
+ * Recovery gets to the fitting lesson sooner (two-wrong-stops@1, one-look-below@1, multiplication before long division in
+ * step-first, and a question alone before the return after an own-skill lesson). Each case is a simulated learner
  * with one slip, replayed through the real engine and scored by the rehearsal scorer.
  */
 import test from "node:test";
@@ -31,13 +31,6 @@ test("two wrong answers on a skill start its lesson; each skill below it gets on
 test("a multiplication slip inside a division is taught as multiplication, without a long-division lesson first", () => {
   const r = recover(6, "gen:avpmiss:7,13,7,1", "skipTensProduct");
   assert.deepEqual(r.lessons, ["MATH.number.multi-multiplication"]);
-  assert.equal(r.score.passed, true, r.score.failure ?? "");
-});
-
-test("when the diagnosis does not say what caused the mistake, the problem's own skill is taught before a neighbouring one", () => {
-  // 41 + 39 with a dropped carry: addition with regrouping, not place value
-  const r = recover(3, "gen:addr:41,39", "dropCarry");
-  assert.deepEqual(r.lessons, ["MATH.number.addition-regroup"]);
   assert.equal(r.score.passed, true, r.score.failure ?? "");
 });
 

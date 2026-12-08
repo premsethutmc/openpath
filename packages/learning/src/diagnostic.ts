@@ -64,9 +64,10 @@ export function diagnose(m: Module, attempts: readonly Attempt[], rank: (id: str
     asked.push({ questionId: a.questionId, right, says: right ? null : misconceptionOf(question(a.questionId), a.response)?.says ?? null });
   }
   const best = HYPOTHESES.reduce((b, h) => (p[h] > p[b] ? h : b), "secure" as Hypothesis);
-  // two-wrong-stops@1: two unaided wrong answers and none right is enough to start teaching; a third question before any help
-  // only makes her fail again (it cannot make "secure" the result)
-  const twoWrong = asked.length >= DIAGNOSTIC_POLICY.wrongStops && asked.every((x) => !x.right);
+  // two-wrong-stops@1: two unaided wrong answers, none right, and already a confident reading of what is missing are enough to
+  // start teaching; a third question before any help only makes her fail again. Without a confident reading the third question
+  // is still asked: it is what tells apart which part of the skill to teach (centimetres into metres, or the other way round)
+  const twoWrong = asked.length >= DIAGNOSTIC_POLICY.wrongStops && asked.every((x) => !x.right) && p[best] >= DIAGNOSTIC_POLICY.confident;
   const done = p[best] >= DIAGNOSTIC_POLICY.stopAt || twoWrong || asked.length >= DIAGNOSTIC_POLICY.maxQuestions || asked.length === m.diagnostics.length;
   const remaining = m.diagnostics.filter((id) => !asked.some((x) => x.questionId === id));
   const next = done ? null : remaining.sort((a, b) => rank(a) - rank(b) || expectedEntropy(p, a) - expectedEntropy(p, b) || m.diagnostics.indexOf(a) - m.diagnostics.indexOf(b))[0] ?? null;
