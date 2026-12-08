@@ -17,7 +17,7 @@
 import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { b1Object } from "../typed-contract.ts";
-import { arithmeticTag, IA, IM, plainStepSkill } from "../step-check";
+import { arithmeticTag, IA, IM, plainStepSkill, wholeStepSkill } from "../step-check";
 import { EXP, MT, factSlip, fmt, gcd, near, neg, show, sup } from "../family-kit";
 import { stepModel, type Operand } from "../step-model";
 const numberStep = (v:Operand):number => typeof v==="number" ? v : v.value;
@@ -2388,7 +2388,9 @@ const P3: Def[] = [
       const xs = [d1, d2, d3, d4].map((d) => m + d);
       const s = xs.reduce((a, b) => a + b, 0);
       const d5 = -(d1 + d2 + d3 + d4);
-      if (mode === 0) return { steps: [st("total", "multiply", AVG, [5, m], 5 * m), ...runningSum("given", ADD, xs), st("fifth", "subtract", SUB, [5 * m, s], 5 * m - s)], answer: 5 * m - s };
+      // step-skill@1: the total is a product and each running sum an addition of its own numbers (a carry is multi-digit
+      // addition, a borrow multi-digit subtraction), so recovery can check the one that slipped
+      if (mode === 0) return { steps: [op2("total", "multiply", AVG, 5, m, 5 * m), ...runningSum("given", ADD, xs).map((x) => ({ ...x, competency: wholeStepSkill("add", ADD, x.inputs[0] as number, x.inputs[1] as number) })), st("fifth", "subtract", wholeStepSkill("subtract", SUB, 5 * m, s), [5 * m, s], 5 * m - s)], answer: 5 * m - s };
       // step-model@1: each deviation is its own subtraction from the mean, then they are added
       return { steps: [...xs.map((x, i) => st(`dev${i + 1}`, "subtract", AVG, [x, m], x - m)), ...runningSum("devs", AVG, xs.map((x) => x - m)), st("balance", "subtract", AVG, [0, d1 + d2 + d3 + d4], d5)], answer: d5 };
     },

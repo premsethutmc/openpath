@@ -8,7 +8,7 @@ import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { gcd, near, par, fmt, simpson } from "../family-kit";
 import { evaluate, parse } from "../answer-types";
-import { arithmeticTag, IA, IM, plainStepSkill } from "../step-check";
+import { arithmeticTag, IA, IM, plainStepSkill, workedStepSkill } from "../step-check";
 import { stepModel, type Operand, type StepModel } from "../step-model";
 const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
 const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
@@ -1340,7 +1340,10 @@ export const B09: Def[] = [
     parse: none,
     reject: ([l, w, h]) => (Math.min(l, w, h) < 1 || Math.max(l, w, h) > 15 || l < w || w < h ? "Edges 1–15 cm, listed from longest to shortest." : null),
     prompt: ([l, w, h]) => (l === w && w === h ? `A cube has edges ${l} cm long. Find its total surface area, in cm².` : `A cuboid is ${l} cm long, ${w} cm wide and ${h} cm high. Find its total surface area, in cm².`),
-    solve: ([l, w, h]) => ({ steps: [step("lw", "multiply", RAREA, [l, w], l * w), step("wh", "multiply", RAREA, [w, h], w * h), step("hl", "multiply", RAREA, [h, l], h * l), step("three", "add", SURF, [l * w, w * h, h * l], l * w + w * h + h * l), step("total", "multiply", SURF, [2, l * w + w * h + h * l], 2 * (l * w + w * h + h * l))], answer: 2 * (l * w + w * h + h * l) }),
+    solve: ([l, w, h]) => ({ steps: [step("lw", "multiply", RAREA, [l, w], l * w), step("wh", "multiply", RAREA, [w, h], w * h), step("hl", "multiply", RAREA, [h, l], h * l), 
+      // step-skill@3: the three faces are added one at a time, and each sum and the doubling carry the arithmetic they
+      // use (a carry is multi-digit addition), so recovery can check the one that slipped
+      step("two", "add", workedStepSkill("add", SURF, l * w, w * h), [l * w, w * h], l * w + w * h), step("three", "add", workedStepSkill("add", SURF, l * w + w * h, h * l), [l * w + w * h, h * l], l * w + w * h + h * l), step("total", "multiply", workedStepSkill("multiply", SURF, 2, l * w + w * h + h * l), [2, l * w + w * h + h * l], 2 * (l * w + w * h + h * l))], answer: 2 * (l * w + w * h + h * l) }),
     // independent: build the cuboid from 1 cm cubes and count every cube face that is on the outside
     validate: ([l, w, h], v) => {
       let n = 0;
@@ -1355,10 +1358,10 @@ export const B09: Def[] = [
     ],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "lw": ["A cuboid has three different pairs of faces; the top and bottom are length × width."], "wh": ["The two ends are width × height."], "hl": ["The front and back are height × length."], "three": ["We add one face from each pair first."], "total": ["Each face has an equal partner opposite it, so the total is twice the three faces."] };
+      const w: Record<string, string[]> = { "lw": ["A cuboid has three different pairs of faces; the top and bottom are length × width."], "wh": ["The two ends are width × height."], "hl": ["The front and back are height × length."], "two": ["We add one face from each pair first."], "three": ["We add one face from each pair first."], "total": ["Each face has an equal partner opposite it, so the total is twice the three faces."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ lw: "Top (and bottom)", wh: "One end (and the other)", hl: "Front (and back)", three: "Three different faces", total: "Total surface area" }),
+    explain: say({ lw: "Top (and bottom)", wh: "One end (and the other)", hl: "Front (and back)", two: "Top and one end", three: "Three different faces", total: "Total surface area" }),
     domain: [[1, 15], [1, 15], [1, 15]],
     keep: ([l, w, h]) => l >= w && w >= h,
     cap: 300,
@@ -1383,7 +1386,9 @@ export const B09: Def[] = [
     parse: none,
     reject: ([l, w, h]) => (l < 3 || l > 15 || w < 3 || w > 15 || h < 2 || h > 6 || l < w ? "Rooms 3–15 m long and wide, 2–6 m high." : null),
     prompt: ([l, w, h]) => `A room is ${l} m long, ${w} m wide and ${h} m high. Find the total area of its four walls, in m².`,
-    solve: ([l, w, h]) => ({ steps: [step("around", "multiply", RPER, [2, l + w], 2 * (l + w)), step("walls", "multiply", SURF, [2 * (l + w), h], 2 * h * (l + w))], answer: 2 * h * (l + w) }),
+    // step-skill@3: length + width is its own step, and each calculation carries the arithmetic it uses, so recovery can
+    // check the sum or the product that slipped
+    solve: ([l, w, h]) => ({ steps: [step("pair", "add", workedStepSkill("add", RPER, l, w), [l, w], l + w), step("around", "multiply", RPER, [2, l + w], 2 * (l + w)), step("walls", "multiply", workedStepSkill("multiply", SURF, 2 * (l + w), h), [2 * (l + w), h], 2 * h * (l + w))], answer: 2 * h * (l + w) }),
     // independent: count the 1 m squares on the four walls, going round the room one wall at a time
     validate: ([l, w, h], v) => {
       let n = 0;
@@ -1397,10 +1402,10 @@ export const B09: Def[] = [
     ],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "around": ["Opened out, the four walls make one long rectangle as long as the distance round the floor."], "walls": ["That long strip is as tall as the room, so its area is the distance round × the height."] };
+      const w: Record<string, string[]> = { "pair": ["The floor is a rectangle, so the distance round it is twice the length and the width together."], "around": ["Opened out, the four walls make one long rectangle as long as the distance round the floor."], "walls": ["That long strip is as tall as the room, so its area is the distance round × the height."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ around: "Distance round the floor", walls: "Four walls" }),
+    explain: say({ pair: "Length + width", around: "Distance round the floor", walls: "Four walls" }),
     domain: [[3, 15], [3, 15], [2, 6]],
     keep: ([l, w]) => l >= w,
     cap: 300,
@@ -1633,12 +1638,16 @@ export const B09: Def[] = [
     reject: ([L, W, x, s]) => (L < 5 || L > 30 || W < 3 || W > 20 || L <= W || x < 1 || x > 3 || s < 0 || s > 1 || (s === 1 && W - 2 * x < 1) ? "Gardens up to 30 m by 20 m, paths 1–3 m wide." : null),
     prompt: ([L, W, x, s]) => (s === 0 ? `A rectangular garden is ${L} m long and ${W} m wide. A path ${x} m wide runs all round its outside. Find the area of the path, in m².` : `A rectangular garden is ${L} m long and ${W} m wide. A path ${x} m wide runs all round it, just inside its edge. Find the area of the path, in m².`),
     solve: ([L, W, x, s]) => {
+      // step-skill@3: the path is on both sides, so twice its width is worked out, then added to (or taken from) each
+      // side, each as its own step labelled with the arithmetic it uses, so recovery can check the one that slipped
+      const sides = (op: "add" | "subtract"): Step[] => [step("both", "multiply", workedStepSkill("multiply", TRAP, 2, x), [2, x], 2 * x),
+        ...[["length", L], ["width", W]].map(([id, v]) => step(id as string, op, workedStepSkill(op, TRAP, v as number, 2 * x), [v as number, 2 * x], op === "add" ? (v as number) + 2 * x : (v as number) - 2 * x))];
       if (s === 0) {
         const o = (L + 2 * x) * (W + 2 * x);
-        return { steps: [step("outer", "multiply", RAREA, [L + 2 * x, W + 2 * x], o), step("garden", "multiply", RAREA, [L, W], L * W), step("path", "subtract", TRAP, [o, L * W], o - L * W)], answer: o - L * W };
+        return { steps: [...sides("add"), step("outer", "multiply", RAREA, [L + 2 * x, W + 2 * x], o), step("garden", "multiply", RAREA, [L, W], L * W), step("path", "subtract", workedStepSkill("subtract", TRAP, o, L * W), [o, L * W], o - L * W)], answer: o - L * W };
       }
       const i = (L - 2 * x) * (W - 2 * x);
-      return { steps: [step("garden", "multiply", RAREA, [L, W], L * W), step("inner", "multiply", RAREA, [L - 2 * x, W - 2 * x], i), step("path", "subtract", TRAP, [L * W, i], L * W - i)], answer: L * W - i };
+      return { steps: [step("garden", "multiply", RAREA, [L, W], L * W), ...sides("subtract"), step("inner", "multiply", RAREA, [L - 2 * x, W - 2 * x], i), step("path", "subtract", workedStepSkill("subtract", TRAP, L * W, i), [L * W, i], L * W - i)], answer: L * W - i };
     },
     // independent: count the 1 m squares of the path one by one
     validate: ([L, W, x, s], v) => {
@@ -1654,10 +1663,10 @@ export const B09: Def[] = [
         : [B("width-once", "procedural", TRAP, `The path width was taken off only once; the path is on both sides, so the inner rectangle is ${L - 2 * x} m by ${W - 2 * x} m.`, L * W - (L - x) * (W - x)), B("corners-twice", "conceptual", TRAP, "The four strips along the sides were added, so the corner squares were counted twice.", 2 * x * (L + W)), B("inner-only", "procedural", TRAP, "The inner rectangle (the part without the path) was given.", (L - 2 * x) * (W - 2 * x))],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "outer": ["The path and the garden together make a bigger rectangle, so we find its area first."], "garden": ["The garden alone is the inner rectangle."], "inner": ["The part not covered by the path is the inner rectangle."], "path": ["The path is the big rectangle with the inner one taken away."] };
+      const w: Record<string, string[]> = { "both": ["The path runs along both sides, so each measurement changes by twice the width of the path."], "length": ["The path is at both ends, so the length changes by twice the path's width."], "width": ["The path is on both sides, so the width changes by twice the path's width."], "outer": ["The path and the garden together make a bigger rectangle, so we find its area first."], "garden": ["The garden alone is the inner rectangle."], "inner": ["The part not covered by the path is the inner rectangle."], "path": ["The path is the big rectangle with the inner one taken away."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ outer: "Garden with path", garden: "Garden", inner: "Garden without the path", path: "Path" }),
+    explain: say({ both: "Path on both sides", length: "Length", width: "Width", outer: "Garden with path", garden: "Garden", inner: "Garden without the path", path: "Path" }),
     domain: [[5, 30], [3, 20], [1, 3], [0, 1]],
     keep: ([L, W, x, s]) => L > W && (s === 0 || W - 2 * x >= 1),
     cap: 400,

@@ -7775,6 +7775,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:eae7fe393b5904791079f0e90c21226552b28720bb6dcc91a4cafe1b4be5b54e"
+    },
+    {
+     "contentHash": "sha256:60ecdd04fec998ad25a296f286c9279da29a268081abc76f78033bf9b36593a8",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.831Z",
+      "note": "content changed: the decision on sha256:765b7ddfbf6e (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:765b7ddfbf6e96e73f6ceccb24f5e564331edf1b9a26fb483cd295b46d812e46"
     }
    ]
   },
@@ -10234,6 +10250,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:6dd91d26f8d2b924661c6c568180ecf54c43c07f61a1daa71abdeeb5abfb7e30"
+    },
+    {
+     "contentHash": "sha256:e6e3814a47e712caeede635161d922cbfcba4bc9bff5e45dffb32e10f1bf3668",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.680Z",
+      "note": "content changed: the decision on sha256:a78fdf8d290b (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:a78fdf8d290b348931f7e43c1b5b3fb41148058215eb46c7daa30d7ca5e4914f"
     }
    ]
   },
@@ -10370,6 +10402,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:8d36cccb7ac2a6038b8c6afba0dbb91dc95dc2300af183e907310a4e4b302ef4"
+    },
+    {
+     "contentHash": "sha256:35a4101e50024ac199879f2fab0e8ba7490746636a7d920825c044a66f13313d",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.942Z",
+      "note": "content changed: the decision on sha256:354a34e5e8c5 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:354a34e5e8c5b400f765184b3591aa928c58a4227a97f3b8257b82ccaaba19f3"
     }
    ]
   },
@@ -10518,6 +10566,48 @@
       "demonstration"
      ],
      "supersedes": "sha256:a9ec97ca3cc24de04ee93ce6760527ca8c211f580ed3d6dec48d3e3c25c5e9e9"
+    },
+    {
+     "contentHash": "sha256:1031a87983af4dad1b717abd8421294c472bc5d2eea66564793c964022781575",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.943Z",
+      "note": "content changed: the decision on sha256:b70f9dea644b (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:b70f9dea644b238c50cba554f74a0d52b03b5a496d02122bc07c082c46862066"
+    }
+   ]
+  },
+  {
+   "id": "MATH.algebra.permutations#check_what_it_uses",
+   "subject": "mathematics",
+   "competency": "MATH.algebra.permutations",
+   "strategy": "check_what_it_uses",
+   "intervention": "prerequisite",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:bf84428fb552ee01ef8560aa88421cf930cca2f0337a6c4806b7e711723c5b2a",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.942Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
     }
    ]
   },
@@ -10602,6 +10692,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:158b3983a7f452027711986ca675398c7dc08d643fdad13a0f154afbf6a23239",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.942Z",
+      "note": "content changed: the decision on sha256:98c6bd78f6f0 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:98c6bd78f6f046c3408fae502f89305b07217d9702478cdbccfe3b54ea0a86ee"
     }
    ]
   },
@@ -10660,6 +10766,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:f79ad4bb21ab8086fe1970a28ca363abeed2d80a0ea710a0ada83dc3ce638c9c"
+    },
+    {
+     "contentHash": "sha256:7c62f4c6e818695aec764ea5768a54d8c1926973316ea4643e404c822c0929aa",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.941Z",
+      "note": "content changed: the decision on sha256:c94b21310913 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:c94b21310913d9121ddbe5671ba9a1880b3d38005ca49a9d1b5f809d494df06a"
     }
    ]
   },
@@ -12094,6 +12216,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:98bc552ed7f0cbe06b2a652cdf97bf4cbf909883c6f7139d4347a6a27f28d0be"
+    },
+    {
+     "contentHash": "sha256:3495fd6bdff704127d7a493f793af6b8cfbdbcb490cbbb7c505481e67baf98a9",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.826Z",
+      "note": "content changed: the decision on sha256:73849ae19ac8 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:73849ae19ac89c40a2e8382c69a628302e34851f7c5b5a31a04e6e1f8b53a9a6"
     }
    ]
   },
@@ -14242,6 +14380,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:71488269d62a3d72d953888c697b4e96d058fa513d87e08d06c3be3b55961614"
+    },
+    {
+     "contentHash": "sha256:64acbe0be3b8bdda0d38cff91db4c69cfa72fd0fc00775c42da1da22df7af637",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.590Z",
+      "note": "content changed: the decision on sha256:9d5fa5e7fa96 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:9d5fa5e7fa96ad0dddb8d7309c24a573c337fc70893a25ae2b06be62d3e509b2"
     }
    ]
   },
@@ -40241,6 +40395,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:849934d721b3b4dbb4988fbafa23d548fd2bcd1c992d499a90e549cefa9f6537",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.763Z",
+      "note": "content changed: the decision on sha256:076cf3d4a983 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:076cf3d4a9835aff4d5626fc09ae2ebd24a8355f32f3a5816e497ec97ca523cb"
     }
    ]
   },
@@ -40267,6 +40437,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:0a17e89b78bdeab7a23b90c1791a64c5e0f1a5b5bfd3a5d4b6bad71e0a7b7af6",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.763Z",
+      "note": "content changed: the decision on sha256:e38e788322ce (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:e38e788322ce793d0ef0dadf8783593906d4307ffb595d6173d64e779c92e990"
     }
    ]
   },
@@ -40293,6 +40479,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:0228d0892bf7558cda9d8e63df291626e8acb9e7bdb1e92edcab4cbde64dba93",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.762Z",
+      "note": "content changed: the decision on sha256:012af78d5742 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:012af78d5742b2165464f1d0a7808895f637eeaf6c3f6b724a291276ff11d757"
     }
    ]
   },
@@ -40361,6 +40563,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:38336851483451f65a63b2afb1384c6983c1ee959dc8f6fc60e6592b4a7884b0",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.761Z",
+      "note": "content changed: the decision on sha256:bff72704c0af (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:bff72704c0af956cc49e460b6f957d580a35e8a2c5306e21fef1c1a8f13ad037"
     }
    ]
   },
@@ -40927,6 +41145,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:3f57e27dcab02555269c9e49692e25dbdaccd016d08e716f1dc6b10e9b088c37"
+    },
+    {
+     "contentHash": "sha256:1a4894f7afd42116e2b0612f929f99920d65dde5e4509836ba1288317342f40f",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.767Z",
+      "note": "content changed: the decision on sha256:fd8d8e93fa59 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:fd8d8e93fa59c076b99f3f88a4503f039cb4b2e4a938b17cdc98ef37f7d90494"
     }
    ]
   },
@@ -41877,6 +42111,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:413b55f3be82d03c11d646e2e68c9ec76a6573e8029b9ca922289647eb1c93db"
+    },
+    {
+     "contentHash": "sha256:89cef3f273f21bf3cc1717917237b0f1bb5fbfb66a0efa03ce167e87d489f46c",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.631Z",
+      "note": "content changed: the decision on sha256:69e220ff50fa (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:69e220ff50fa27674229b8e2bff7c8b62dc2804fb601399290ebadaafc6512c4"
     }
    ]
   },
@@ -44776,6 +45026,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:8d6b8332bdd066b49f6693fcc131b57061ad1905ddc9ef77e9082cbfcd662eda"
+    },
+    {
+     "contentHash": "sha256:0854066dd09fe50d15f15dbb9b4e5466c1753cedebe830d84b83e0451c4ddbdc",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.598Z",
+      "note": "content changed: the decision on sha256:c1c7ef2fc19d (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:c1c7ef2fc19d9200c9b476a3c676c7cbf6c73efc23908ebacb2d4a0af7696ac8"
     }
    ]
   },
@@ -60344,6 +60610,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:288168e4ffe96f593c01b613421d385885c129db0ef78ab451e6ae7457da02bb"
+    },
+    {
+     "contentHash": "sha256:836f9dc2ae5e42ba4913036839d41d04090ce475dbd7531f8d283334d0a5b0ec",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.530Z",
+      "note": "content changed: the decision on sha256:043b29bf2d0f (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:043b29bf2d0f745d97cae77fd08e855c96f9a7b528c6363177acfff91b55c60f"
     }
    ]
   },
@@ -69013,6 +69295,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:cbbf53a80c2872b6536cb8f6012b08693cab4ff9c610111c095a6c167f402bee"
+    },
+    {
+     "contentHash": "sha256:feeb4488c3f5b71935e2f7823f08a99545d3e38af1d4f06667faae327b316c01",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.914Z",
+      "note": "content changed: the decision on sha256:3152ebee0e8c (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:3152ebee0e8ca7ba5ee4bebad194c17a42e4f8bfc2ed3740ba44acf5659f36b4"
     }
    ]
   },

@@ -6,6 +6,7 @@
  */
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { stepModel, type Operand, type StepModel } from "../step-model";
+import { plainStepSkill } from "../step-check";
 const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
 const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
   if(!rs.length)return 0;
@@ -1547,7 +1548,9 @@ export const B01: Def[] = [
     parse: none,
     reject: guard([[1, 19], [5, 20]], ([a, t]) => a < t && t - a >= 1, "A missing part, with a total from 5 to 20."),
     prompt: ([a, t]) => `The ten frame${t > 10 ? "s show" : " shows"} ${a}. How many more counters are needed to make ${t}? (${a} + ? = ${t})`,
-    solve: ([a, t]) => ({ steps: [st("count-up", "count up", ADD, [a, t], t - a)], answer: t - a }),
+    // step-skill@1: the same missing number as a take-away (11 − 8), labelled as plain subtraction when it does not
+    // borrow, so recovery can check a learner who finds it by counting back
+    solve: ([a, t]) => ({ steps: [st("count-up", "count up", ADD, [a, t], t - a), st("take-away", "subtract", plainStepSkill("subtract", ADD, t, a), [t, a], t - a)], answer: t - a }),
     // independent: add one counter at a time until there are t
     validate: ([a, t], v) => {
       let s = a;
@@ -1564,8 +1567,8 @@ export const B01: Def[] = [
       bug("count-start", "procedural", ADD, `${a} was counted as one of the steps. Start counting at the next number after ${a}.`, t - a + 1),
     ],
     variants: () => [],
-    stepWhy: () => ["The missing number is how many more we need. Counting up from what we have to what we want tells us that."],
-    explain: (s) => `From ${s.inputs[0]}, count up to ${s.inputs[1]}: ${s.value} more.`,
+    stepWhy: (s) => (s.id === "take-away" ? ["Taking away what we have from what we want leaves how many more we need, so it gives the same number."] : ["The missing number is how many more we need. Counting up from what we have to what we want tells us that."]),
+    explain: (s) => (s.id === "take-away" ? `Check by taking away: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : `From ${s.inputs[0]}, count up to ${s.inputs[1]}: ${s.value} more.`),
     domain: [[1, 19], [5, 20]],
     difficulty: ([, t]) => (t === 10 ? 1 : t < 10 ? 2 : 3),
     figure: ([a, t]) => ({ type: "tenframe", filled: a, frames: t > 10 ? 2 : 1 }),
