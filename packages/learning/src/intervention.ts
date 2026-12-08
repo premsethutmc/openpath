@@ -334,9 +334,11 @@ export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords
   // a general explanation of another kind is not offered while there is one of the kind the learner got wrong (all tried: a person)
   // (only among explanations this learner's current skill allows: one scoped to another skill does not hide a general one)
   const skill = currentSkill(m, records);
-  if (!stepKey && lastWrong && independentAttempt(lastWrong) &&
-      (m.competency === "MATH.number.decimal-product" || m.competency === "MATH.number.multi-multiplication")) {
-    const prefix = m.competency === "MATH.number.decimal-product" ? "DP:" : "MM:";
+  const operationPrefix: Record<string, string> = {
+    "MATH.number.decimal-product": "DP:", "MATH.number.multi-multiplication": "MM:", "MATH.number.integer-multiply": "IM:",
+  };
+  const prefix = operationPrefix[m.competency];
+  if (!stepKey && prefix && lastWrong && independentAttempt(lastWrong)) {
     const keys = [...keysOf(lastWrong.questionId, stepDeps(records))].filter(key => key.startsWith(prefix));
     if (keys.length === 1) stepKey = keys[0];
   }
@@ -358,6 +360,10 @@ export function fitsArithmeticStep(m: Module, s: Strategy, key: string): boolean
     if (key === "DP:divide") return family === "aiddiv";
     if (key === "DP:multiply") return family === "aidmul";
   }
+  // The common-mistake card mentions a product in the question but its
+  // explanation corrects only the sign of the quotient.
+  if (m.competency === "MATH.number.integer-multiply" && key.startsWith("IM:multiply:") && s.id === "spot_the_mistake")
+    return false;
   if (m.competency === "MATH.number.multi-multiplication" && key.startsWith("MM:"))
     return s.screens.some(screen => !!screen.instance);
   if (m.competency === "MATH.number.fraction-add" && key === "FR:subtract")

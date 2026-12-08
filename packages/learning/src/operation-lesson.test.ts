@@ -62,3 +62,10 @@ test("the fraction explanation explicitly represents a non-whole division and al
     expect(scoreRecovery(run.rows, id, slipById("halfOdd")).passed).toBe(true);
   }
 }, 60_000);
+
+test("a failed signed product cannot select the card that only explains the sign of a quotient", () => {
+  const { run } = replay("gen:alcompx:-4,-4,4,6", "signMul");
+  expect(run.rows.some(r => r.prompt === "−13 × 7 = ?" && r.response === "91" && !r.right)).toBe(true);
+  const lesson = run.rows.find(r => r.phase === "chapter" && r.active === "MATH.number.integer-multiply");
+  expect(lesson?.prompt).toBe("LESSON worked_steps");
+}, 60_000);
