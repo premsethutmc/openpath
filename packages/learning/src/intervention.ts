@@ -1656,7 +1656,7 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
       });
       if (!cleared) return null;
     }
-    const preferred = original && (sign ? (gapCandidates(steps, deps.taught).find(c => c.key === sign) ?? { skill: IM, key: sign, size: 1, whole: false }) : carryProbe(original.answer, tries[0].response, steps, deps.taught));
+    const preferred = original && (sign ? (gapCandidates(steps, deps.taught).find(c => c.key === sign) ?? { skill: IM, key: sign, size: 1, whole: false }) : carryProbe(original.answer, tries[0].response, steps, deps.taught, original.options));
     if (matchedOnly && !preferred) return null;
     const sf = stepFirst(originalQid, records, tries[0].at, deps, preferred ?? undefined, matchedOnly);
     if (sf) {

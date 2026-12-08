@@ -4,6 +4,22 @@
  "entries": [
   {
    "date": "2026-12-08",
+   "status": "waiting for approval",
+   "title": "Checking a missed carry in a right-triangle question",
+   "what": "When a triangle answer could come from missing a carry, the learner can try a separate addition before recovery chooses a lesson. A correct addition leaves other explanations open.",
+   "links": [
+    {
+     "label": "Try the right-triangle question",
+     "href": "/year/#try-skill=MATH.geometry.pythagoras"
+    },
+    {
+     "label": "Class 10 recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
    "status": "live",
    "commit": "b4063b960cea8e2a7491dd37358a9166453c328a",
    "pr": 488,
