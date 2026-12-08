@@ -1,0 +1,50 @@
+/**
+ * Recovery gets to the fitting lesson sooner (two-wrong-stops@1, one-look-below@1, own-first@1, multiplication before long
+ * division in step-first, and a question alone before the return after an own-skill lesson). Each case is a simulated learner
+ * with one slip, replayed through the real engine and scored by the rehearsal scorer.
+ */
+import test from "node:test";
+import assert from "node:assert/strict";
+import { rehearse, rehearsingClass, slipById, target } from "../../../packages/learning/src/lab/rehearsal";
+import { QUESTION_BUDGET, scoreRecovery } from "../../../packages/learning/scripts/class10-rehearsal-score";
+
+function recover(grade: number, qid: string, slipId: string) {
+  rehearsingClass(grade);
+  const slip = slipById(slipId), { run } = rehearse(qid, slip, 60, { grade });
+  rehearsingClass(10);
+  const lessons = run.rows.filter((r) => !r.qid && r.prompt.startsWith("LESSON ")).map((r) => r.active);
+  const firstLesson = run.rows.findIndex((r) => !r.qid && r.prompt.startsWith("LESSON "));
+  const before = run.rows.slice(1, firstLesson).filter((r) => r.qid).map((r) => ({ skill: target(r.qid!), right: r.right }));
+  return { score: scoreRecovery(run.rows, qid, slip, "tn", grade), lessons, before, rows: run.rows };
+}
+
+test("two wrong answers on a skill start its lesson; each skill below it gets one look, not two", () => {
+  // 84 × 99 by a learner who drops the tens product: multi-digit multiplication is the gap
+  const r = recover(8, "gen:ajd99:84,-1", "skipTensProduct");
+  const on = (skill: string) => r.before.filter((x) => x.skill === skill);
+  assert.deepEqual(on("MATH.number.multi-multiplication").map((x) => x.right), [false, false], "two diagnostic questions, both wrong, and no third");
+  assert.equal(on("MATH.number.large-numbers").length, 1); assert.equal(on("MATH.number.multiplication-tables").length, 1);
+  assert.deepEqual(r.lessons, ["MATH.number.multi-multiplication"]);
+  assert.equal(r.score.passed, true, r.score.failure ?? ""); assert.ok(r.score.questionsToRecovery! <= QUESTION_BUDGET);
+});
+
+test("a multiplication slip inside a division is taught as multiplication, without a long-division lesson first", () => {
+  const r = recover(6, "gen:avpmiss:7,13,7,1", "skipTensProduct");
+  assert.deepEqual(r.lessons, ["MATH.number.multi-multiplication"]);
+  assert.equal(r.score.passed, true, r.score.failure ?? "");
+});
+
+test("when the diagnosis does not say what caused the mistake, the problem's own skill is taught before a neighbouring one", () => {
+  // 41 + 39 with a dropped carry: addition with regrouping, not place value
+  const r = recover(3, "gen:addr:41,39", "dropCarry");
+  assert.deepEqual(r.lessons, ["MATH.number.addition-regroup"]);
+  assert.equal(r.score.passed, true, r.score.failure ?? "");
+});
+
+test("after a lesson on the problem's own skill, a question alone comes before the problem is given back", () => {
+  const r = recover(7, "gen:aimulti:2,-32,21,11,11", "negPlusPos");
+  const lesson = r.rows.findIndex((x) => !x.qid && x.prompt.startsWith("LESSON ")), back = r.rows.findIndex((x, i) => i > lesson && x.qid === "gen:aimulti:2,-32,21,11,11");
+  assert.ok(lesson > 0 && back > lesson);
+  assert.ok(r.rows.slice(lesson + 1, back).some((x) => x.qid && x.activity !== "guided" && x.right === true), "a question answered alone between the lesson and the return");
+  assert.equal(r.score.passed, true, r.score.failure ?? "");
+});

@@ -4,6 +4,26 @@
  "entries": [
   {
    "date": "2026-12-08",
+   "status": "waiting for approval",
+   "title": "Recovery reaches the right lesson in fewer questions",
+   "what": "Four changes to how recovery looks for a gap. After two wrong answers on a skill it starts that skill's lesson, where it used to ask a third question first. Each simpler skill underneath gets one quick question, not two; a wrong answer there is still followed all the way down, so a child whose gap is deeper is treated exactly as before. A multiplication slip inside a division is no longer taught as long division first. When the app cannot tell what caused a mistake, it teaches the question's own skill before a neighbouring one. And after a lesson on the question's own skill there is always one question alone before the original comes back. In the Classes 1 to 9 rehearsal, 1,450 of 3,061 simulated mistakes now recover within 8 questions, up from 1,241, and none that recovered before was lost. A recovery that returns now takes 7.7 questions on average, down from 8.6.",
+   "links": [
+    {
+     "label": "Try multi-digit multiplication",
+     "href": "/year/#try-skill=MATH.number.multi-multiplication"
+    },
+    {
+     "label": "Try addition with regrouping",
+     "href": "/year/#try-skill=MATH.number.addition-regroup"
+    },
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
    "status": "live",
    "commit": "844278275c0e2c45cbc6ed0a6e9cf7aac0b4cf2a",
    "pr": 485,

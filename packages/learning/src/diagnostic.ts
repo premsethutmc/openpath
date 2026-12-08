@@ -13,7 +13,7 @@ import { independentAttempt, rightAnswer } from "./evidence";
 import type { Attempt } from "./records";
 
 export const HYPOTHESES: Hypothesis[] = ["secure", "conceptual", "procedural", "recall", "prerequisite", "transfer"];
-export const DIAGNOSTIC_POLICY = { version: "diagnostic@1-draft", prior: { secure: 0.35, conceptual: 0.15, procedural: 0.15, recall: 0.15, prerequisite: 0.1, transfer: 0.1 }, confident: 0.6, stopAt: 0.75, maxQuestions: 3, misconceptionWeight: 3 } as const;
+export const DIAGNOSTIC_POLICY = { version: "diagnostic@1-draft", prior: { secure: 0.35, conceptual: 0.15, procedural: 0.15, recall: 0.15, prerequisite: 0.1, transfer: 0.1 }, confident: 0.6, stopAt: 0.75, maxQuestions: 3, wrongStops: 2, misconceptionWeight: 3 } as const;
 /** P(right | hypothesis), by what the question probes. */
 const RIGHT: Record<string, Record<Hypothesis, number>> = {
   concept: { secure: 0.9, conceptual: 0.15, procedural: 0.6, recall: 0.6, prerequisite: 0.3, transfer: 0.8 },
@@ -64,7 +64,10 @@ export function diagnose(m: Module, attempts: readonly Attempt[], rank: (id: str
     asked.push({ questionId: a.questionId, right, says: right ? null : misconceptionOf(question(a.questionId), a.response)?.says ?? null });
   }
   const best = HYPOTHESES.reduce((b, h) => (p[h] > p[b] ? h : b), "secure" as Hypothesis);
-  const done = p[best] >= DIAGNOSTIC_POLICY.stopAt || asked.length >= DIAGNOSTIC_POLICY.maxQuestions || asked.length === m.diagnostics.length;
+  // two-wrong-stops@1: two unaided wrong answers and none right is enough to start teaching; a third question before any help
+  // only makes her fail again (it cannot make "secure" the result)
+  const twoWrong = asked.length >= DIAGNOSTIC_POLICY.wrongStops && asked.every((x) => !x.right);
+  const done = p[best] >= DIAGNOSTIC_POLICY.stopAt || twoWrong || asked.length >= DIAGNOSTIC_POLICY.maxQuestions || asked.length === m.diagnostics.length;
   const remaining = m.diagnostics.filter((id) => !asked.some((x) => x.questionId === id));
   const next = done ? null : remaining.sort((a, b) => rank(a) - rank(b) || expectedEntropy(p, a) - expectedEntropy(p, b) || m.diagnostics.indexOf(a) - m.diagnostics.indexOf(b))[0] ?? null;
   const result = !done ? null : p[best] >= DIAGNOSTIC_POLICY.confident ? best : "insufficient_evidence";
