@@ -13620,6 +13620,52 @@
      ],
      "guided": "gen:mmul:78,9",
      "check": "gen:mmul:51,4"
+    },
+    {
+     "id": "partial_products",
+     "title": "Multiplying with partial products",
+     "kind": "procedural",
+     "needs": [],
+     "scope": {
+      "family": "avpp"
+     },
+     "screens": [
+      {
+       "title": "Multiplying with partial products",
+       "text": [
+        "Split a factor into tens and ones. Multiply by the tens part and by the ones part separately. Two easy products are easier than one hard one.",
+        "Multiply by the tens (the answer ends in 0), multiply by the ones, then add the partial products."
+       ],
+       "math": [
+        "In 35 × 67, 67 is split into 60 + 7. What is the partial product 35 × 60?",
+        "35 × 60 = 2100"
+       ],
+       "widget": {
+        "type": "table",
+        "head": [
+         "×",
+         "30",
+         "5"
+        ],
+        "rows": [
+         [
+          "60",
+          "1800",
+          "300"
+         ],
+         [
+          "7",
+          "210",
+          "35"
+         ]
+        ]
+       },
+       "role": "worked-example",
+       "instance": "gen:avpp:35,67,1"
+      }
+     ],
+     "guided": "gen:avpp:342,66,0",
+     "check": "gen:avpp:303,41,0"
     }
    ],
    "practice": [
@@ -44340,6 +44386,33 @@
      ],
      "guided": "gen:aidmul:43,1,70,0",
      "check": "gen:aidmul:54,0,87,1"
+    },
+    {
+     "id": "decimal_division",
+     "title": "Dividing decimals",
+     "kind": "procedural",
+     "needs": [],
+     "scope": {
+      "family": "aiddiv"
+     },
+     "screens": [
+      {
+       "title": "Dividing decimals",
+       "text": [
+        "Multiplying both numbers in a division by the same amount does not change the answer (sharing ten times as many sweets among ten times as many children gives each child the same), so you can make the divisor a whole number first.",
+        "Move the decimal point in the divisor to make it whole, move the dividend's point the same number of places, then divide as usual, keeping the point in line."
+       ],
+       "math": [
+        "16.8 ÷ 28 = ?",
+        "The divisor is already a whole number, so divide as it stands",
+        "16.8 ÷ 28 = 0.6"
+       ],
+       "role": "worked-example",
+       "instance": "gen:aiddiv:6,1,28,0"
+      }
+     ],
+     "guided": "gen:aiddiv:61,2,27,1",
+     "check": "gen:aiddiv:75,0,28,1"
     }
    ],
    "practice": [

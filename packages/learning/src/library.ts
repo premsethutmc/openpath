@@ -349,6 +349,20 @@ export function fromTemplate(family: string, competency: string, version: string
   const sub = subSkills(competency, family, used);
   if (METHOD_SECTIONS.has(competency))
     for (const st of strategies) if (st.kind !== "prerequisite" && st.id !== "spot_the_mistake") st.screens.push(...sub.chapter.map((sc) => ({ ...sc, role: "worked-example" as const })));
+  // These worked chapter sections already explain a different operation or method
+  // from the main example. Give each a selectable strategy with its own practice
+  // and check, keeping the original screens and their review identity intact.
+  const stepFamily = competency === "MATH.number.decimal-product" ? "aiddiv"
+    : competency === "MATH.number.multi-multiplication" ? "avpp" : null;
+  if (stepFamily) {
+    const screen = sub.chapter.find(sc => sc.instance && problemOf(sc.instance)?.family === stepFamily);
+    if (screen) {
+      const draw = drawer(stepFamily, used);
+      strategies.push({ id: stepFamily === "aiddiv" ? "decimal_division" : "partial_products",
+        title: screen.title, kind: "procedural", needs: [], scope: { family: stepFamily },
+        screens: [screen], guided: draw("practice", "typed"), check: draw("check", "typed") });
+    }
+  }
   const own = [take("practice", "typed"), take("practice", "mc"), take("practice", "typed")];
   return {
     competency,
