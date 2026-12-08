@@ -461,7 +461,7 @@ const P1: Def[] = [
         ? `Multiply ${a} × ${b} with partial products: split ${b} into ${T} + ${o}, work out ${a} × ${T} and ${a} × ${o}, and add them. What is ${a} × ${b}?`
         : `In ${a} × ${b}, ${b} is split into ${T} + ${o}. What is the partial product ${a} × ${T}?`;
     },
-    figure: ([a, b]) => ({ type: "table", head: ["×", ...parts(a).map(String)], rows: parts(b).map((y) => [String(y), ...parts(a).map(() => "?")]) }),
+    figure: ([a, b]) => ({ type: "table", head: ["×", String(a)], rows: parts(b).map(y => [String(y), "?"]) }),
     solve: ([a, b, k]) => {
       const T = b - (b % 10);
       const o = b % 10;
@@ -502,9 +502,14 @@ const P1: Def[] = [
       return k === 0 ? `A school orders ${b} boxes of chalk with ${a} sticks in each box. How many sticks of chalk is that?` : `A school orders ${b} boxes of chalk with ${a} sticks in each box. The first ${T} boxes go to the primary classes. How many sticks are in those ${T} boxes?`;
     },
     teach: {
+      chapterExamples: [[18, 67, 0], [35, 67, 1]],
+      ideaFor: ([a, b, k]) => {
+        const tens = b - b % 10, ones = b % 10;
+        return `Keep ${a} whole and split ${b} into ${tens} + ${ones}. The tens row gives ${a} × ${tens} = ${a * tens}.${k ? " This is the partial product asked for." : ""} To find the whole product, use the ones row too: ${a} × ${ones} = ${a * ones}. Add the rows: ${a * tens} + ${a * ones} = ${a * b}.`;
+      },
       idea: "Split a factor into tens and ones. Multiply by the tens part and by the ones part separately. Two easy products are easier than one hard one.",
       method: "Multiply by the tens (the answer ends in 0), multiply by the ones, then add the partial products.",
-      visual: ([a, b]) => ({ type: "table", head: ["×", ...parts(a).map(String)], rows: parts(b).map((y) => [String(y), ...parts(a).map((x) => String(x * y))]) }),
+      visual: ([a, b]) => ({ type: "table", head: ["×", String(a)], rows: [...parts(b).map(y => [String(y), String(a * y)]), ["Total", String(a * b)]] }),
       alternatives: [
         { id: "area", title: "An area model", kind: "conceptual", text: ["Draw a rectangle with sides split by place value, e.g. 40 + 7 and 30 + 6.", "Find the area of each small rectangle (40 × 30, 7 × 30, 40 × 6, 7 × 6) and add them all."], visual: ([a, b]) => ({ type: "table", head: ["×", ...parts(a).map(String)], rows: parts(b).map((y) => [String(y), ...parts(a).map((x) => String(x * y))]) }) },
       ],
