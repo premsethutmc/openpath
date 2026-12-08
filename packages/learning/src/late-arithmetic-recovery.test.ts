@@ -200,3 +200,38 @@ test("signed arithmetic in the worked examples retains the exact fractions and r
     for (const line of lines) expect(working).toContain(line);
   }
 });
+
+test("one unaided right probe is enough to move on from a two-grades-earlier skill in this episode", () => {
+  const original = "gen:alglp:0,-1,-6,2";
+  const skill = problemOf(original)!.competency;
+  const previous = "gen:ajimul:4,-4";
+  const followup = "gen:ajidiv:-16,4";
+  const text = (id: string) => id === previous ? "4 × (−4) = ?" : "−16 ÷ 4 = ?";
+  const choices: StepFirstDeps = {
+    ...deps, targetOf: id => id === original ? skill : IM, prompt: text,
+    stepsOf: id => [arithmetic(text(id))], candidates: () => [followup], askable: () => true,
+  };
+  const probe = (answered: Attempt[]) => stepFirst(original, {
+    attempts: answered, teaching: [], unresolved: [], pending: [],
+  } as unknown as LearnerRecords, "0", choices, { skill: IM, key: "IM:divide:1", size: 16, whole: false });
+  const right = { ...attempt(previous, "1", true), context: `step-check:${original}` };
+  expect(probe([])).toMatchObject({ ask: followup, stage: "probe" });
+  expect(probe([right])).toBeNull();
+  expect(probe([{ ...right, context: "step-check:another-problem" }])).toMatchObject({ ask: followup });
+  expect(probe([{ ...right, hints: 1 }])).toMatchObject({ ask: followup });
+  expect(probe([{ ...right, credit: false }])).toMatchObject({ ask: followup });
+});
+
+test("a mixed-sign product in the GCD problem exposes a lost minus before a positive product can clear the skill", async () => {
+  const { rehearse, slipById } = await import("./lab/rehearsal");
+  const { run } = rehearse("gen:alglp:0,-1,-6,2", slipById("signMul"));
+  const firstProbe = run.rows[1];
+  expect(firstProbe.activity).toBe("diagnostic");
+  expect(firstProbe.right).toBe(false);
+  expect(firstProbe.fired).toContain("signMul");
+  const beforeReturn = run.rows.slice(2, run.rows.findIndex((r, i) => i > 0 && r.activity === "original"));
+  expect(beforeReturn.filter(r => r.prompt.startsWith("LESSON")).map(r => r.active)).toEqual([IM]);
+  expect(beforeReturn.filter(r => r.qid).map(r => [r.qid, r.right, r.hints])).toEqual([
+    ["gen:ajimul:-12,9", true, 0], ["gen:ajimul:8,-12", true, 0],
+  ]);
+}, 60_000);

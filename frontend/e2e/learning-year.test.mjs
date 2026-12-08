@@ -470,6 +470,12 @@ test("journeys G and M: an unseen mistake on a typed problem is investigated; an
     await answer(page, () => "999");
     await next(page);
   }
+  // The rectangle uses a multiplication fact taught two grades earlier. Answer
+  // that isolated step correctly: it cannot explain the wrong rectangle area.
+  await page.getByText("A quick check on one step", { exact: true }).waitFor();
+  await page.getByText("7 × 6 = ?", { exact: true }).waitFor();
+  await answer(page, () => "42");
+  await next(page);
   await page.getByRole("note", { name: "What we think happened" }).getByText("Not sure yet").waitFor();
   await shot(page, "g4-not-sure-no-guess-phone");
   await home(page);
