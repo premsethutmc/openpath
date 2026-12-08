@@ -37985,7 +37985,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "dc107826",
+   "contentHash": "f247368e",
    "state": "draft",
    "history": [
     {
@@ -38026,6 +38026,14 @@
      "role": "engineer",
      "at": "2026-11-08T05:20:18.115Z",
      "contentHash": "dc107826",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-07T19:09:16.092Z",
+     "contentHash": "f247368e",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -56887,7 +56895,7 @@
    "competency": "MATH.number.multiplication-tables",
    "origin": "authored",
    "author": "OpenPath (written with AI assistance; not educator-reviewed)",
-   "contentHash": "194b25c2",
+   "contentHash": "9c71c384",
    "state": "draft",
    "history": [
     {
@@ -56960,6 +56968,14 @@
      "role": "engineer",
      "at": "2026-11-22T04:41:09.979Z",
      "contentHash": "194b25c2",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-07T19:09:16.092Z",
+     "contentHash": "9c71c384",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]

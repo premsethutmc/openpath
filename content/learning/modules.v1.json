@@ -676,7 +676,7 @@
       }
      ],
      "guided": "mt-near-g",
-     "check": "mt-near-c"
+     "check": "gen:mul:7,11"
     },
     {
      "id": "decomposition",
@@ -773,14 +773,14 @@
    ],
    "practice": [
     "mt-p1",
-    "mt-p2"
+    "gen:mul:12,8"
    ],
    "transfer": [
-    "mt-t1"
+    "gen:mul:9,3"
    ],
    "retention": [
-    "mt-r1",
-    "mt-r2"
+    "gen:mul:7,12",
+    "gen:mul:6,6"
    ],
    "probes": [
     "mt-k-77",

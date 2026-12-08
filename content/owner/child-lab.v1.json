@@ -130,9 +130,9 @@
    "pairedWith": "S02c",
    "expected": "pass",
    "pass": true,
-   "questions": 18,
+   "questions": 9,
    "provenance": {
-    "computed": 18
+    "computed": 9
    },
    "termination": "terminal: solved_after_help",
    "checks": [
@@ -186,9 +186,9 @@
    "pairedWith": "S02",
    "expected": "pass",
    "pass": true,
-   "questions": 19,
+   "questions": 8,
    "provenance": {
-    "computed": 19
+    "computed": 8
    },
    "termination": "terminal: escalate",
    "checks": [

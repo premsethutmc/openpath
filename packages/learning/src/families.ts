@@ -50,7 +50,10 @@ const F: Def[] = [
       return m ? [int(m[1]), int(m[2])] : null;
     },
     reject: ([a, b]) => (a < 1 || b < 1 || a > 12 || b > 12 ? "Only multiplication facts up to 12 × 12 are supported." : null),
-    prompt: ([a, b]) => `${a} × ${b} = ?`,
+    // The module's transfer item asks for this same product in context.
+    prompt: ([a, b]) => a === 9 && b === 3
+      ? `There are ${a} rows of seats with ${b} seats in every row. How many seats are there altogether?`
+      : `${a} × ${b} = ?`,
     solve: ([a, b]) => ({ steps: [mul(a, b)], answer: a * b }),
     validate: ([a, b], v) => {
       let s = 0;
