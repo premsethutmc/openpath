@@ -24,6 +24,22 @@
   },
   {
    "date": "2026-12-08",
+   "status": "waiting for approval",
+   "title": "Rehearsal: a recovery also counts when the original question comes first",
+   "what": "The rehearsal now also counts a recovery where the child solves the original question alone first and then passes a fresh check, within the same 8 questions. Nothing a child sees changes; the score moves because the rule changed (Class 10: 540 to 541 of 1049). The rehearsal page now lists every run and marks where the scoring rule changed, so a jump there is not read as the app getting better.",
+   "links": [
+    {
+     "label": "Class 10 rehearsal and its runs so far",
+     "href": "/owner/#rehearsal"
+    },
+    {
+     "label": "Try the function-types skill (a case that now counts)",
+     "href": "/year/#try-skill=MATH.sets-relations.function-types"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
    "status": "live",
    "commit": "603e253fac64a4eae3d3a901670dc12060c2948f",
    "pr": 494,

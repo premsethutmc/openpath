@@ -51,6 +51,20 @@ test("class10-rehearsal@1: the owner sees the rehearsal's headline and its table
   assert.ok(html.includes('id="rehearsal"'));
   assert.ok(html.includes(`Of ${s.pairs} struggling-learner mistakes in Class 10 problems, the app found and fixed ${s.foundAndFixed} (${s.rate}%).`));
   for (const c of card.byChapter) assert.ok(html.includes(`<td>${c.chapter}. ${c.title}</td><td>${c.pairs}</td>`), `chapter ${c.chapter}`);
+  // every recorded run is listed, and where the scoring rule changed the owner is told in plain words
+  const runs = card.history as { at: string; pairs: number; foundAndFixed: number; rate: number; scoring?: string }[];
+  for (const r of runs) assert.ok(html.includes(`<td>${r.at}</td><td>${r.foundAndFixed} of ${r.pairs} (${r.rate}%)</td>`), `run ${r.at}`);
+  const rules = (card as { rules: Record<string, string> }).rules;
+  const changes = runs.filter((r, i) => i > 0 && (r.scoring ?? "fixed-lesson@0") !== (runs[i - 1].scoring ?? "fixed-lesson@0"));
+  assert.ok(changes.length >= 1);
+  assert.equal(html.split('data-rule-changed="true"').length - 1, changes.length);
+  for (const r of changes) assert.ok(html.includes(`Scoring rule changed (${r.scoring}): ${rules[r.scoring!]}`.replace(/'/g, "&#x27;")), `rule change at ${r.at}`);
+  assert.ok(html.includes(rules[card.scoring].replace(/'/g, "&#x27;")), "found and fixed is explained by the rule the card was scored with");
+  const lastChanged = runs.length > 1 && (runs.at(-1)!.scoring ?? "") !== (runs.at(-2)!.scoring ?? "");
+  assert.equal(html.includes("data-rehearsal-rule-changed"), lastChanged, "a headline scored by a new rule says so");
+  const { runsSoFar } = await import("./Rehearsal");
+  assert.deepEqual(runsSoFar([{ at: "a", pairs: 1, foundAndFixed: 0, rate: 0 }, { at: "b", pairs: 1, foundAndFixed: 1, rate: 100, scoring: "x@1" }, { at: "c", pairs: 1, foundAndFixed: 1, rate: 100, scoring: "x@1", cohort: "y" }])
+    .map((r) => [r.rule, r.ruleChanged, r.learnersChanged]), [["fixed-lesson@0", false, false], ["x@1", true, false], ["x@1", false, true]]);
   const { readFileSync } = await import("node:fs");
   const main = readFileSync(new URL("./Main.tsx", import.meta.url), "utf8");
   assert.match(main, /location\.hash === "#rehearsal"/);
