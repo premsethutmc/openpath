@@ -14,7 +14,7 @@
   "research/geometry-reasoner/geometry_reasoner/worker.py": "88580574b3f3ee656c51918f822cc8c27d2454ce71ef965e5074420607c26b51"
  },
  "entry": "packages/learning/src/server-grader.ts",
- "sha256": "1bb8de669db84929d88e97a3873271fccae9d57424ea9c71309317a58bf2e1e5",
+ "sha256": "9d857fcc8dfb622d6121986c8001746e6e1a043f2290588af0d683a93a1982de",
  "inputs": {
   "content/english/framework/en-0.2.0.json": "29d5e2f911093de7d2eb78e2e8f2259512f5559f8b1d999f5545c084094f5031",
   "content/learning/competency-additions.v1.json": "2f85fc98f562c664f5accc0760f82614cab897c1917126ef3fdb6752c2b3d0be",
@@ -286,7 +286,7 @@
   "packages/learning/src/graph.ts": "0760d0e3bd216470fc7c5ca8033b2211d9f479a9735e143756da96d77ae12565",
   "packages/learning/src/hypotheses.ts": "fab5ffaa5b3fa0683887722b69279b4c28eb010086d0a29b2fe2595ba217389c",
   "packages/learning/src/independent-checker.ts": "493b7e4c8670357021d4ccb929bf7b3b1ae9f20941651ca3d809cdfdb73266d3",
-  "packages/learning/src/intervention.ts": "75d0e8250eaa5d4d6647b180fd53288175a5d2b6b6d61f4df91eed8a7d8fcff3",
+  "packages/learning/src/intervention.ts": "e31da058820201fad198ff350c1de3fff76152f686b5d24bdd653f82a4111262",
   "packages/learning/src/kernel-adapter.ts": "bfaf8e026ac0ed6038ebe4f53d7ebe827a80e8b474a57f2938d71bf0f8392b57",
   "packages/learning/src/learner-vector.ts": "dc40a1983f1ec75a4c8ce72827e5ab53d43da967bb51a67289fbe7c74bfc9523",
   "packages/learning/src/library.ts": "84973cb58deb604f6b5a28279d70fa3e57ffbb94ae10f8ed94bc4d0306664211",
@@ -354,7 +354,7 @@
   "packages/learning/src/symbolic-domain.ts": "6f6284a39e637a907160ad5a17219a91970c0ec9dc637e9405ffe9bfac5880c6",
   "packages/learning/src/symbolic-equivalence.ts": "909857c3d33d52535b0b91057c74896a20a9304bfd9f0f38a804b8d51248fb12",
   "packages/learning/src/tally.ts": "9b827fdf3ea658fa0e174678ce91a32cc04263a3efe1d336126e3bfe9e905791",
-  "packages/learning/src/teaching-contract.ts": "1058732327847f48fb1dcf446081b05e2f708ae0321b247900026b427c18750b",
+  "packages/learning/src/teaching-contract.ts": "6fa9637dadee86bc31f54e42163aaab9eabbae5f6ad54a3cd70739e97d0b3298",
   "packages/learning/src/teaching-exposure.ts": "0de322e1501780c367654f3f298c237aeecbad2feeb86ce2feaf73d826c087c9",
   "packages/learning/src/teaching-presentation.ts": "71208a14330ea40aff1da396e0dad09735fbe28c3c13e25c6a282e9872e4706f",
   "packages/learning/src/tiles.ts": "c4b2e603cc6c95bc5febacb447a1490f31cd0ee7862fcef3cfd7b7a1380a56a9",
