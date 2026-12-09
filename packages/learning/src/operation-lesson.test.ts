@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import { scoreRecovery, simulationSlip } from "../scripts/class10-rehearsal-score";
-import { moduleFor } from "./content";
+import { moduleFor, question } from "./content";
+import { exposureKey, pool, problemKeyOf } from "./families";
 import { contentEligibility } from "./explanation-review";
 import { rehearse, slipById } from "./lab/rehearsal";
 import { teachingEligibility } from "./teaching-contract";
@@ -18,7 +19,8 @@ test("decimal division serves the division method and confirms it on fresh divis
   expect(row.active).toBe(decimals);
   const m = moduleFor(decimals)!;
   const s = m.strategies.find(s => row.prompt === "LESSON " + s.id)!;
-  expect(s.screens.map(sc => sc.math).flat()).toContain("16.8 ÷ 28 = 0.6");
+  expect(s.screens[0].text.join(" ")).toContain("0.66 ÷ 0.12 is 66 ÷ 12");
+  expect(s.screens[0].text.join(" ")).toContain("Write 66 as 66.0");
   expect(s.screens[0].text.join(" ")).toContain("divide as usual");
   expect(teachingEligibility(m, s).eligible).toBe(true);
   expect(contentEligibility(m, s, { competency: decimals, usage: "lesson" }).eligible).toBe(true);
@@ -69,3 +71,27 @@ test("a failed signed product cannot select the card that only explains the sign
   const lesson = run.rows.find(r => r.phase === "chapter" && r.active === "MATH.number.integer-multiply");
   expect(lesson?.prompt).toBe("LESSON worked_steps");
 }, 60_000);
+
+test("the division and partial-product chapters reserve released examples apart from independent work", () => {
+  const decimal = moduleFor(decimals)!;
+  const multi = moduleFor("MATH.number.multi-multiplication")!;
+  for (const [m, id] of [[decimal, "decimal_division"], [multi, "partial_products"]] as const) {
+    const s = m.strategies.find(strategy => strategy.id === id)!;
+    const assigned = [...m.diagnostics, ...m.practice, ...m.transfer, ...m.retention,
+      ...m.strategies.flatMap(strategy => [strategy.guided, strategy.check])];
+    for (const sc of s.screens) {
+      const shown = sc.instance!;
+      expect(pool(shown.split(":")[1]).items.some(p => exposureKey(p.id) === shown)).toBe(true);
+      expect(m.chapter).toContainEqual(sc);
+      expect(assigned.map(problemKeyOf)).not.toContain(problemKeyOf(shown));
+    }
+    expect(teachingEligibility(m, s).eligible).toBe(true);
+  }
+  const screens = multi.strategies.find(s => s.id === "partial_products")!.screens;
+  expect(screens[0].instance).toBe("gen:avpp:18,67,0");
+  expect(screens[0].math?.at(-1)).toContain("1080 + 126 = 1206");
+  const original = screens[1];
+  expect(question(original.instance!).answer).toBe("2100");
+  expect(original.text.join(" ")).toContain("2100 + 245 = 2345");
+  expect(original.widget).toMatchObject({ head: ["×", "35"], rows: [["60", "2100"], ["7", "245"], ["Total", "2345"]] });
+});

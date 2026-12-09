@@ -151,12 +151,19 @@ function subSkills(competency: string, family: string, used: Set<string>) {
   for (const f of others) {
     const d = FAMILIES.get(f)!;
     const list = onClassFirst(phasePool(f, "practice").map((x) => x.replace(/:mc$/, "")).filter(selectable).filter((x) => !used.has(x)), competency);
-    const id = list.find((x) => difficultyOf(typedOf(x)) <= 2 && !laterClass(x, competency)) ?? list[0];
-    if (!id) continue;
-    used.add(id);
-    const e = typedOf(id);
-    const w = d.teach!.visual?.(e.params);
-    chapter.push({ title: d.title, text: [d.teach!.ideaFor?.(e.params) ?? d.teach!.idea, d.teach!.method], math: worked(e), ...(w ? { widget: w as Screen["widget"] } : {}), ...(WHOLE_LESSON.has(competency) ? { role: "worked-example" as const, instance: id } : {}) });
+    const first = list.find((x) => difficultyOf(typedOf(x)) <= 2 && !laterClass(x, competency)) ?? list[0];
+    if (!first) continue;
+    // Keep the chapter's original pool slot separate from the later draws.
+    used.add(first);
+    const examples = d.teach!.chapterExamples?.map(params => `gen:${f}:${params.join(",")}`) ?? [first];
+    for (const id of examples) {
+      if (!selectable(id) || (d.teach!.chapterExamples && !pool(f).items.some(p => exposureKey(p.id) === id)))
+        throw new Error(`Unavailable chapter example: ${id}`);
+      used.add(exposureKey(id));
+      const e = typedOf(id);
+      const w = d.teach!.visual?.(e.params);
+      chapter.push({ title: d.title, text: [d.teach!.ideaFor?.(e.params) ?? d.teach!.idea, d.teach!.method], math: worked(e), ...(w ? { widget: w as Screen["widget"] } : {}), ...(WHOLE_LESSON.has(competency) ? { role: "worked-example" as const, instance: id } : {}) });
+    }
   }
   const practice = others.flatMap((f) => [tryTake(f, "practice", "typed")].filter((x): x is string => !!x));
   const transfer = others.filter((f) => FAMILIES.get(f)!.word).slice(0, 2).flatMap((f) => [tryTake(f, "practice", "word")].filter((x): x is string => !!x));
@@ -355,12 +362,12 @@ export function fromTemplate(family: string, competency: string, version: string
   const stepFamily = competency === "MATH.number.decimal-product" ? "aiddiv"
     : competency === "MATH.number.multi-multiplication" ? "avpp" : null;
   if (stepFamily) {
-    const screen = sub.chapter.find(sc => sc.instance && problemOf(sc.instance)?.family === stepFamily);
-    if (screen) {
+    const screens = sub.chapter.filter(sc => sc.instance && problemOf(sc.instance)?.family === stepFamily);
+    if (screens.length) {
       const draw = drawer(stepFamily, used);
       strategies.push({ id: stepFamily === "aiddiv" ? "decimal_division" : "partial_products",
-        title: screen.title, kind: "procedural", needs: [], scope: { family: stepFamily },
-        screens: [screen], guided: draw("practice", "typed"), check: draw("check", "typed") });
+        title: screens[0].title, kind: "procedural", needs: [], scope: { family: stepFamily },
+        screens, guided: draw("practice", "typed"), check: draw("check", "typed") });
     }
   }
   const own = [take("practice", "typed"), take("practice", "mc"), take("practice", "typed")];

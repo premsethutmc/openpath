@@ -82,6 +82,24 @@ function dec(r: R): string {
   return `${n < 0 ? "-" : ""}${s.slice(0, s.length - p)}.${s.slice(s.length - p)}`.replace(/\.?0+$/, "");
 }
 const D = (n: number, d = 1) => dec(q(n, d));
+/** Read the quotient digits from the whole-number divisor, bringing down
+ * written decimal digits first and appending zeros only while a remainder remains. */
+function decimalDivisionWorking(dividend: string, divisor: number): string {
+  const [whole, digits = ""] = dividend.split(".");
+  const quotient = Math.floor(Number(whole) / divisor);
+  let remainder = Number(whole) % divisor;
+  const lines = [`${whole} ÷ ${divisor} gives ${quotient} whole. Subtract ${quotient} × ${divisor} = ${quotient * divisor} from ${whole}, leaving ${remainder}.`];
+  for (let i = 0; i < digits.length || remainder !== 0; i++) {
+    const digit = digits[i] ?? "0";
+    const next = remainder * 10 + Number(digit);
+    if (i === digits.length) lines.push(`Write ${dividend} as ${dividend}${digits.length ? "" : "."}0 to continue.`);
+    if (i === 0) lines.push("Put the decimal point after the whole part of the quotient.");
+    lines.push(`Bring down ${digit} beside the remainder ${remainder} to make ${next}. Write ${Math.floor(next / divisor)} in the ${i === 0 ? "tenths" : "hundredths"} place: ${next} ÷ ${divisor} gives ${Math.floor(next / divisor)} with remainder ${next % divisor}.`);
+    remainder = next % divisor;
+  }
+  return lines.join(" ");
+}
+
 /** Read an answer written as a whole number, a decimal or a fraction (null when it is none of these). */
 function val(v: Value): R | null {
   if (typeof v === "number") {
@@ -1765,7 +1783,7 @@ export const B09: Def[] = [
       const w: Record<string, string[]> = { "shift": ["Multiplying both numbers by the same power of 10 does not change the answer to a division, and it makes the divisor a whole number."], "divide": ["With a whole-number divisor, the division is done in the usual way."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "shift" ? (Number(s.inputs[1]) === 1 ? `The divisor is already a whole number, so divide as it stands` : `Multiply both numbers by ${s.inputs[1]} so the divisor is whole: the dividend becomes ${s.value}`) : `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "shift" ? (Number(s.inputs[1]) === 1 ? `The divisor is already a whole number, so divide as it stands` : `Multiply both numbers by ${s.inputs[1]} so the divisor is whole: the dividend becomes ${s.value}`) : `${decimalDivisionWorking(String(s.inputs[0]), Number(s.inputs[1]))} So ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}.`),
     domain: [[2, 99], [0, 2], [2, 30], [0, 2]],
     keep: ([m, a, n, b]) => a + b >= 1 && !(a > 0 && m % 10 === 0) && !(b > 0 && n % 10 === 0),
     cap: 400,
@@ -1773,6 +1791,11 @@ export const B09: Def[] = [
     // a tiny area in cm² is hard to picture: below 1, the same numbers are a sheet measured in m² and m
     word: ([m, a, n, b]) => (m * n < 10 ** (a + b) ? `A rectangular sheet of glass has an area of ${D(m * n, 10 ** (a + b))} m². One side is ${D(n, 10 ** b)} m long. How long is the other side, in m?` : `A rectangle has an area of ${D(m * n, 10 ** (a + b))} cm². One side is ${D(n, 10 ** b)} cm long. How long is the other side, in cm?`),
     teach: {
+      chapterExamples: [[55, 1, 12, 2]],
+      ideaFor: ([m, a, n, b]) => {
+        const top = D(m * n, 10 ** (a + b)), bottom = D(n, 10 ** b), shifted = D(m * n, 10 ** a);
+        return b ? `Multiply both numbers by ${10 ** b} to keep the same quotient. ${top} × ${10 ** b} = ${shifted} and ${bottom} × ${10 ** b} = ${n}. Now ${top} ÷ ${bottom} is ${shifted} ÷ ${n}. ${decimalDivisionWorking(shifted, n)} The quotient is ${D(m, 10 ** a)}.` : `The divisor ${n} is already whole. ${decimalDivisionWorking(top, n)} The quotient is ${D(m, 10 ** a)}.`;
+      },
       idea: "Multiplying both numbers in a division by the same amount does not change the answer (sharing ten times as many sweets among ten times as many children gives each child the same), so you can make the divisor a whole number first.",
       method: "Move the decimal point in the divisor to make it whole, move the dividend's point the same number of places, then divide as usual, keeping the point in line.",
       alternatives: [{ id: "check_multiply", title: "Check by multiplying", kind: "procedural", text: ["Estimate first: 7.2 ÷ 0.8 is like 72 ÷ 8.", "Check: the answer × the divisor must give the dividend."] }],

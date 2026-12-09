@@ -4,6 +4,26 @@
  "entries": [
   {
    "date": "2026-12-08",
+   "status": "waiting for approval",
+   "title": "See every step in two worked examples",
+   "what": "The decimal division lesson shows how to keep dividing after a remainder. The multiplication lesson shows how its two grid entries add up to the whole product.",
+   "links": [
+    {
+     "label": "Dividing decimals",
+     "href": "/year/#try-skill=MATH.number.decimal-product"
+    },
+    {
+     "label": "Multiplying with partial products",
+     "href": "/year/#try-skill=MATH.number.multi-multiplication"
+    },
+    {
+     "label": "Owner review",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
    "status": "live",
    "commit": "9d47bb6adbd687be44c33410a72f1d33666721d8",
    "pr": 498,
