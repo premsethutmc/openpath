@@ -4,6 +4,26 @@
  "entries": [
   {
    "date": "2026-12-09",
+   "status": "waiting for approval",
+   "title": "Worked examples for carrying and for subtracting a negative",
+   "what": "Two new worked lessons, each shown only to a child who got that very step wrong. A child who forgets to carry in column addition now sees 388 + 516 worked column by column with both carries, instead of a subtraction example. A child who subtracts a negative number wrongly now sees 15 − (−19) worked as 15 + 19 = 34, instead of an example adding two negatives. Each lesson's practice and check are the same kind of step.",
+   "links": [
+    {
+     "label": "Column addition with a carry",
+     "href": "/year/#try-skill=MATH.number.multi-digit-add-subtract"
+    },
+    {
+     "label": "Subtracting a negative number",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Owner review",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
    "status": "live",
    "commit": "1288f94a8805c1603b123a52f2141fcf83057ac0",
    "pr": 500,

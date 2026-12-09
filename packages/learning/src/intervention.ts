@@ -315,6 +315,7 @@ export function reviewStrategy(m: Module, records: LearnerRecords, qid?: string 
 }
 
 /** Strategies in the order to try: the diagnosis's kind first, then by what the probes show the learner can build on. */
+const OPERATION_ONLY = new Set(["column_addition", "subtract_negative"]);
 export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords, misconceptionEvidence: Evidence = establishedIds(m.competency, records), stepKey?: string): Strategy[] {
   const kind = d.result === "conceptual" || d.result === "insufficient_evidence" ? "conceptual" : d.result === "procedural" || d.result === "transfer" ? "procedural" : d.result === "recall" ? "recall" : d.result === "prerequisite" ? "prerequisite" : null;
   const needState = (s: Strategy) => {
@@ -358,7 +359,9 @@ export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords
   // with none it may use (no worked column addition; the worked subtraction of a negative is only for an established
   // misconception) the module's choice stands rather than the learner being referred with no explanation at all
   if (stepKey && /^(IA|MA):/.test(stepKey) && !inScope.some(x => fitsArithmeticStep(m, x, stepKey!) && teachable(m, x, misconceptionEvidence))) stepKey = undefined;
-  const allowed = inScope.filter(x => !stepKey || fitsArithmeticStep(m, x, stepKey));
+  // operation-worked@1: a lesson written for one step (column_addition, subtract_negative) is offered only when that step went wrong
+  const operationOnly = (x: Strategy) => OPERATION_ONLY.has(x.id) && !(stepKey && fitsArithmeticStep(m, x, stepKey));
+  const allowed = inScope.filter(x => (!stepKey || fitsArithmeticStep(m, x, stepKey)) && !operationOnly(x));
   // grade-order@1: an explanation whose own check is above the learner's grade (a later grade's kind of question) is not offered
   // while one within the grade is; with none within the grade, nothing is removed
   const onTopic = (s: Strategy) => (!!stepKey && s.id === "partial_products" && stepKey.startsWith("MM:")) || !wrongFamily || isMisconceptionSpecific(s) || !relevant(s) || !allowed.some((x) => !isMisconceptionSpecific(x) && !relevant(x));
