@@ -659,20 +659,20 @@ learning: assumed: no lesson repairs anything
   3 d0 recovery→number.subtraction-regroup chapter        «LESSON spot_the_mistake» {subtraction-regroup=exposure}
   4 d0 recovery→number.subtraction-regroup guided       gen:acsub2:41,32 → 11 ✗ [computed: smallerFromLarger] «41 − 32 = ?» {subtraction-regroup=exposure}
   5 d0 recovery→number.subtraction-regroup check        gen:acsub2:94,69:mc → D ✗ [computed: smallerFromLarger] «94 − 69 = ? Choose one.» {subtraction-regroup=exposure}
-  6 d0 recovery→number.subtraction-regroup chapter        «LESSON count_up» {subtraction-regroup=exposure}
-  7 d0 recovery→number.subtraction-regroup guided       gen:acsub2:82,43 → 41 ✗ [computed: smallerFromLarger] «82 − 43 = ?» {subtraction-regroup=exposure}
-  8 d0 recovery→number.subtraction-regroup check        gen:acsub2:94,68:mc → D ✗ [computed: smallerFromLarger] «94 − 68 = ? Choose one.» {subtraction-regroup=exposure}
-  9 d0 recovery→number.subtraction-regroup chapter        «LESSON check_what_it_uses» {subtraction-regroup=exposure}
- 10 d0 recovery→number.subtraction-regroup guided       gen:acsub2:55,48 → 13 ✗ [computed: smallerFromLarger] «55 − 48 = ?» {subtraction-regroup=exposure}
- 11 d0 recovery→number.subtraction-regroup check        gen:acsub2:94,86 → 12 ✗ [computed: smallerFromLarger] «94 − 86 = ?» {subtraction-regroup=exposure}
- 12 d0 recovery→number.subtraction-regroup guided/together gen:acsubn:95,23 → 72 ✓ [computed] «95 − 23 = ?» {subtraction-regroup=guided}
- 13 d0 recovery→number.subtraction-regroup check        gen:acsubn:86,54 → 32 ✓ [computed] «86 − 54 = ?» {subtraction-regroup=guided}
- 14 d0 recovery→number.subtraction-regroup check        gen:acsub2:52,18 → 46 ✗ [computed: smallerFromLarger] «52 − 18 = ?» {subtraction-regroup=guided}
- 15 d0 recovery→number.subtraction-regroup guided/together gen:acsubn:67,22:mc → B ✓ [computed] «67 − 22 = ? Choose one.» {subtraction-regroup=guided}
- 16 d0 recovery→number.subtraction-regroup check        gen:acsubn:39,35:mc → B ✓ [computed] «39 − 35 = ? Choose one.» {subtraction-regroup=guided}
- 17 d0 recovery→number.subtraction-regroup check        gen:acsub3:881,223 → 662 ✗ [computed: smallerFromLarger] «881 − 223 = ?» {subtraction-regroup=guided}
- 18 d0 recovery→number.place-value-tens   explore      gen:aatens:4,5 → 45 ✓ [computed] «What number do the blocks in the picture show? (Each long block is a t» {subtraction-regroup=guided}
- 19 d0 recovery→number.subtraction        explore      gen:aasub:17,12 → 5 ✓ [computed] «17 − 12 = ? (The ten frames show 17. Take away 12.)» {subtraction-regroup=guided}
+  6 d0 recovery→number.place-value-tens   explore      gen:aatens:4,5 → 45 ✓ [computed] «What number do the blocks in the picture show? (Each long block is a t» {subtraction-regroup=exposure}
+  7 d0 recovery→number.subtraction        explore      gen:aasub:17,12 → 5 ✓ [computed] «17 − 12 = ? (The ten frames show 17. Take away 12.)» {subtraction-regroup=exposure}
+  8 d0 recovery→number.subtraction-regroup chapter        «LESSON count_up» {subtraction-regroup=exposure}
+  9 d0 recovery→number.subtraction-regroup guided       gen:acsub2:82,43 → 41 ✗ [computed: smallerFromLarger] «82 − 43 = ?» {subtraction-regroup=exposure}
+ 10 d0 recovery→number.subtraction-regroup check        gen:acsub2:94,68:mc → D ✗ [computed: smallerFromLarger] «94 − 68 = ? Choose one.» {subtraction-regroup=exposure}
+ 11 d0 recovery→number.subtraction-regroup chapter        «LESSON check_what_it_uses» {subtraction-regroup=exposure}
+ 12 d0 recovery→number.subtraction-regroup guided       gen:acsub2:55,48 → 13 ✗ [computed: smallerFromLarger] «55 − 48 = ?» {subtraction-regroup=exposure}
+ 13 d0 recovery→number.subtraction-regroup check        gen:acsub2:94,86 → 12 ✗ [computed: smallerFromLarger] «94 − 86 = ?» {subtraction-regroup=exposure}
+ 14 d0 recovery→number.subtraction-regroup guided/together gen:acsubn:95,23 → 72 ✓ [computed] «95 − 23 = ?» {subtraction-regroup=guided}
+ 15 d0 recovery→number.subtraction-regroup check        gen:acsubn:86,54 → 32 ✓ [computed] «86 − 54 = ?» {subtraction-regroup=guided}
+ 16 d0 recovery→number.subtraction-regroup check        gen:acsub2:52,18 → 46 ✗ [computed: smallerFromLarger] «52 − 18 = ?» {subtraction-regroup=guided}
+ 17 d0 recovery→number.subtraction-regroup guided/together gen:acsubn:67,22:mc → B ✓ [computed] «67 − 22 = ? Choose one.» {subtraction-regroup=guided}
+ 18 d0 recovery→number.subtraction-regroup check        gen:acsubn:39,35:mc → B ✓ [computed] «39 − 35 = ? Choose one.» {subtraction-regroup=guided}
+ 19 d0 recovery→number.subtraction-regroup check        gen:acsub3:881,223 → 662 ✗ [computed: smallerFromLarger] «881 − 223 = ?» {subtraction-regroup=guided}
  20 d0 recovery→number.place-value-tens   explore      gen:aatens:6,14 → 74 ✓ [computed] «What number do the blocks in the picture show? (Each long block is a t» {subtraction-regroup=guided}
  21 d0 recovery→number.subtraction        explore      gen:aasub:15,3 → 12 ✓ [computed] «15 − 3 = ? (The ten frames show 15. Take away 3.)» {subtraction-regroup=guided}
  22 d0 recovery→number.compare-numbers    explore      gen:aacmp:52,90,1 → 52 ✓ [computed] «Which number is less: 52 or 90?» {subtraction-regroup=guided}
@@ -904,18 +904,18 @@ learning: assumed: no lesson repairs anything
   3 d0 recovery→number.fraction-add       chapter        «LESSON spot_the_mistake» {fraction-add=exposure equivalent-fractions=not_started}
   4 d0 recovery→number.fraction-add       guided       gen:faddu:1,2,2,3 → 3/5 ✗ [computed: addTopsBottoms] «1/2 + 2/3 = ? (A fraction is fine.)» {fraction-add=exposure equivalent-fractions=not_started}
   5 d0 recovery→number.fraction-add       check        gen:faddu:4,5,3,10:mc → A ✗ [computed: addTopsBottoms] «4/5 + 3/10 = ? Choose one.» {fraction-add=exposure equivalent-fractions=not_started}
-  6 d0 recovery→number.fraction-add       chapter        «LESSON worked_steps» {fraction-add=exposure equivalent-fractions=not_started}
-  7 d0 recovery→number.fraction-add       guided       gen:faddu:2,3,3,4 → 5/7 ✗ [computed: addTopsBottoms] «2/3 + 3/4 = ? (A fraction is fine.)» {fraction-add=exposure equivalent-fractions=not_started}
-  8 d0 recovery→number.fraction-add       check        gen:faddu:6,8,8,9 → 14/17 ✗ [computed: addTopsBottoms] «6/8 + 8/9 = ? (A fraction is fine.)» {fraction-add=exposure equivalent-fractions=not_started}
-  9 d0 recovery→number.fraction-add       chapter        «LESSON check_what_it_uses» {fraction-add=exposure equivalent-fractions=not_started}
- 10 d0 recovery→number.fraction-add       guided       gen:faddu:2,3,3,7 → 1/2 ✗ [computed: addTopsBottoms] «2/3 + 3/7 = ? (A fraction is fine.)» {fraction-add=exposure equivalent-fractions=not_started}
- 11 d0 recovery→number.fraction-add       check        gen:faddu:6,7,3,9 → 9/16 ✗ [computed: addTopsBottoms] «6/7 + 3/9 = ? (A fraction is fine.)» {fraction-add=exposure equivalent-fractions=not_started}
- 12 d0 recovery→number.fraction-add       guided/together gen:faddu:2,3,3,6 → 5/9 ✗ [computed: addTopsBottoms] «2/3 + 3/6 = ? (A fraction is fine.)» {fraction-add=exposure equivalent-fractions=not_started}
- 13 d0 recovery→number.fraction-add       check        gen:faddu:1,4,1,8:mc → A ✗ [computed: addTopsBottoms] «1/4 + 1/8 = ? Choose one.» {fraction-add=exposure equivalent-fractions=not_started}
- 14 d0 recovery→number.fraction-add       guided/together gen:faddu:1,2,2,6 → 3/8 ✗ [computed: addTopsBottoms] «1/2 + 2/6 = ? (A fraction is fine.)» {fraction-add=exposure equivalent-fractions=not_started}
- 15 d0 recovery→number.fraction-add       check        gen:faddu:1,3,4,9:mc → A ✗ [computed: addTopsBottoms] «1/3 + 4/9 = ? Choose one.» {fraction-add=exposure equivalent-fractions=not_started}
- 16 d0 recovery                           investigate  gen:mul:3,2 → 6 ✓ [computed] «3 × 2 = ?» {fraction-add=exposure equivalent-fractions=not_started}
- 17 d0 recovery→number.equivalent-fractions explore      eq-d2 → 2 ✓ [computed] «Fill in the box: 1/3 = □/6» {fraction-add=exposure equivalent-fractions=guided}
+  6 d0 recovery                           investigate  gen:mul:3,2 → 6 ✓ [computed] «3 × 2 = ?» {fraction-add=exposure equivalent-fractions=not_started}
+  7 d0 recovery→number.equivalent-fractions explore      eq-d2 → 2 ✓ [computed] «Fill in the box: 1/3 = □/6» {fraction-add=exposure equivalent-fractions=guided}
+  8 d0 recovery→number.fraction-add       chapter        «LESSON worked_steps» {fraction-add=exposure equivalent-fractions=guided}
+  9 d0 recovery→number.fraction-add       guided       gen:faddu:2,3,3,4 → 5/7 ✗ [computed: addTopsBottoms] «2/3 + 3/4 = ? (A fraction is fine.)» {fraction-add=exposure equivalent-fractions=guided}
+ 10 d0 recovery→number.fraction-add       check        gen:faddu:6,8,8,9 → 14/17 ✗ [computed: addTopsBottoms] «6/8 + 8/9 = ? (A fraction is fine.)» {fraction-add=exposure equivalent-fractions=guided}
+ 11 d0 recovery→number.fraction-add       chapter        «LESSON check_what_it_uses» {fraction-add=exposure equivalent-fractions=guided}
+ 12 d0 recovery→number.fraction-add       guided       gen:faddu:2,3,3,7 → 1/2 ✗ [computed: addTopsBottoms] «2/3 + 3/7 = ? (A fraction is fine.)» {fraction-add=exposure equivalent-fractions=guided}
+ 13 d0 recovery→number.fraction-add       check        gen:faddu:6,7,3,9 → 9/16 ✗ [computed: addTopsBottoms] «6/7 + 3/9 = ? (A fraction is fine.)» {fraction-add=exposure equivalent-fractions=guided}
+ 14 d0 recovery→number.fraction-add       guided/together gen:faddu:2,3,3,6 → 5/9 ✗ [computed: addTopsBottoms] «2/3 + 3/6 = ? (A fraction is fine.)» {fraction-add=exposure equivalent-fractions=guided}
+ 15 d0 recovery→number.fraction-add       check        gen:faddu:1,4,1,8:mc → A ✗ [computed: addTopsBottoms] «1/4 + 1/8 = ? Choose one.» {fraction-add=exposure equivalent-fractions=guided}
+ 16 d0 recovery→number.fraction-add       guided/together gen:faddu:1,2,2,6 → 3/8 ✗ [computed: addTopsBottoms] «1/2 + 2/6 = ? (A fraction is fine.)» {fraction-add=exposure equivalent-fractions=guided}
+ 17 d0 recovery→number.fraction-add       check        gen:faddu:1,3,4,9:mc → A ✗ [computed: addTopsBottoms] «1/3 + 4/9 = ? Choose one.» {fraction-add=exposure equivalent-fractions=guided}
  18 d0 recovery→number.equivalent-fractions explore      eq-d3 → 15 ✓ [computed] «Fill in the box: 2/5 = 6/□» {fraction-add=exposure equivalent-fractions=independent}
  19 d0 recovery→number.fraction-models    explore      fm-d2 → 4 ✓ [computed] «A chocolate bar has 6 equal pieces. Ravi eats 2. How many sixths are l» {fraction-add=exposure equivalent-fractions=independent}
  20 d0 recovery→number.multiplication-tables explore      mt-d1 → 56 ✓ [computed] «7 × 8 = ?» {fraction-add=exposure equivalent-fractions=independent}
@@ -966,38 +966,37 @@ learning: assumed: no lesson repairs anything
   3 d0 recovery→algebra.linear-equations  chapter        «LESSON fix_inverse» {linear-equations=exposure}
   4 d0 recovery→algebra.linear-equations  guided       gen:lin:2,13,7 → 20 ✗ [computed: keepSign] «Solve 2x + 13 = 27. What is x?» {linear-equations=exposure}
   5 d0 recovery→algebra.linear-equations  check        gen:lin:3,9,1 → 7 ✗ [computed: keepSign] «Solve 3x + 9 = 12. What is x?» {linear-equations=exposure}
-  6 d0 recovery→algebra.linear-equations  chapter        «LESSON balance» {linear-equations=exposure}
-  7 d0 recovery→algebra.linear-equations  guided       gen:lin:7,5,10 → 11 ✗ [computed: keepSign] «Solve 7x + 5 = 75. What is x?» {linear-equations=exposure}
-  8 d0 recovery→algebra.linear-equations  check        gen:lin:2,15,1 → 16 ✗ [computed: keepSign] «Solve 2x + 15 = 17. What is x?» {linear-equations=exposure}
-  9 d0 recovery→algebra.linear-equations  chapter        «LESSON two_steps» {linear-equations=exposure}
- 10 d0 recovery→algebra.linear-equations  guided       gen:lin:6,17,3 → 26/3 ✗ [computed: keepSign] «Solve 6x + 17 = 35. What is x?» {linear-equations=exposure}
- 11 d0 recovery→algebra.linear-equations  check        gen:lin:5,6,5 → 37/5 ✗ [computed: keepSign] «Solve 5x + 6 = 31. What is x?» {linear-equations=exposure}
- 12 d0 recovery→algebra.linear-equations  guided/together gen:lin:3,3,1:mc → D ✗ [computed: keepSign] «Solve 3x + 3 = 6. What is x? Choose one.» {linear-equations=exposure}
- 13 d0 recovery→algebra.linear-equations  check        gen:auleq:2,4,7,2 → C ✓ [computed] «Ravi had 4 boxes with x sweets in each. After giving away 7 sweets, Ra» {linear-equations=guided}
- 14 d0 recovery→algebra.linear-equations  check        gen:lboth:8,3,4,3 → 3/2 ✗ [computed: keepSign] «Solve 8x + 3 = 4x + 15. What is x?» {linear-equations=guided}
- 15 d0 recovery→algebra.linear-equations  guided/together gen:auleq:2,5,8,2 → A ✓ [computed] «Arjun had 5 boxes with x sweets in each. After giving away 8 sweets, A» {linear-equations=guided}
- 16 d0 recovery→algebra.linear-equations  check        gen:auleq:2,4,7,3 → D ✓ [computed] «Ravi had 4 boxes with x sweets in each. After giving away 7 sweets, Ra» {linear-equations=guided}
- 17 d0 recovery→algebra.linear-equations  check        gen:lbrk:3,-3,2,11 → -7/5 ✗ [computed: keepSign] «Solve 3(x − 3) = 2x + 2. What is x?» {linear-equations=guided}
- 18 d0 recovery→number.multiplication-tables explore      mt-d1 → 56 ✓ [computed] «7 × 8 = ?» {linear-equations=guided}
- 19 d0 recovery→number.multiplication-tables explore      mt-d2 → 42 ✓ [computed] «6 × 7 = ?» {linear-equations=guided}
- 20 d0 recovery                           investigate  gen:mul:3,2:mc → B ✓ [computed] «3 × 2 = ? Choose one.» {linear-equations=guided}
- 21 d0 recovery→algebra.linear-intro      explore      gen:ahone:3,2,12 → 24 ✓ [computed] «Find x: x ÷ 2 = 12.» {linear-equations=guided}
- 22 d0 recovery→number.integer-multiply   explore      gen:aiintx:1,-8,4,-60,-4 → -47 ✓ [computed] «Work out (−8) × 4 − (−60) ÷ (−4).» {linear-equations=guided}
- 23 d0 recovery→number.rational-numbers   explore      gen:ajrq:-7,8,3,5,3 → -35/24 ✓ [computed] «Work out −7/8 ÷ 3/5. (A fraction is fine.)» {linear-equations=guided}
- 24 d0 recovery→number.integer-add        explore      gen:aiint:-26,29,0 → 3 ✓ [computed] «(−26) + 29 = ?» {linear-equations=guided}
- 25 d0 recovery→algebra.linear-intro      explore      gen:ahone:2,5,1 → 1 ✓ [computed] «Find x: 5x = 5.» {linear-equations=guided}
- 26 d0 recovery→number.rational-numbers   explore      gen:ajrq:1,5,-1,4,1 → 9/20 ✓ [computed] «Work out 1/5 − (−1/4). (A fraction is fine.)» {linear-equations=guided}
- 27 d0 recovery→number.integer-add        explore      gen:aiint:-23,-22,1 → -1 ✓ [computed] «(−23) − (−22) = ?» {linear-equations=guided}
- 28 d0 recovery→number.integer-multiply   explore      gen:aiintx:2,13,2,5,1 → 21 ✓ [computed] «In a quiz, every right answer scores +2 and every wrong answer scores » {linear-equations=guided}
- 29 d0 recovery→algebra.variables         explore      gen:linev:8,2,7 → 58 ✓ [computed] «If y = 8x + 2, what is y when x = 7?» {linear-equations=guided}
- 30 d0 recovery→number.integers           explore      gen:ajord:8,-5,-8,-1 → -8, -5, -1, 8 ✓ [computed] «Arrange these integers in increasing order (smallest first): 8, −5, −8» {linear-equations=guided}
- 31 d0 recovery→number.equal-groups       explore      gen:abgroup:7,6 → 42 ✓ [computed] «In the picture there are 7 plates, one in each row, with 6 laddoos on » {linear-equations=guided}
- 32 d0 recovery→number.addition           explore      gen:aaadd:4,13 → 17 ✓ [computed] «4 + 13 = ? (You can count on from 4 on the number line.)» {linear-equations=guided}
- 33 d0 recovery→algebra.variables         explore      gen:linev:6,6,3 → 24 ✓ [computed] «If y = 6x + 6, what is y when x = 3?» {linear-equations=guided}
- 34 d0 recovery→number.equal-groups       explore      gen:abgroup:4,3 → 12 ✓ [computed] «In the picture there are 4 plates, one in each row, with 3 laddoos on » {linear-equations=guided}
- 35 d0 recovery→number.addition           explore      gen:aaadd:5,1 → 6 ✓ [computed] «5 + 1 = ? (You can count on from 5 on the number line.)» {linear-equations=guided}
- 36 d0 recovery→number.integers           explore      gen:ajord:7,-3,2,-7 → -7, -3, 2, 7 ✓ [computed] «Arrange these integers in increasing order (smallest first): 7, −3, 2,» {linear-equations=guided}
- 37 d0 recovery                           escalate       «Solve linear equations: different explanations have not clicked yet. Ask a teacher or parent.» {linear-equations=guided}
+  6 d0 recovery                           investigate  gen:mul:3,2:mc → B ✓ [computed] «3 × 2 = ? Choose one.» {linear-equations=exposure}
+  7 d0 recovery→algebra.linear-intro      explore      gen:ahone:3,2,12 → 24 ✓ [computed] «Find x: x ÷ 2 = 12.» {linear-equations=exposure}
+  8 d0 recovery→number.integer-multiply   explore      gen:aiintx:1,-8,4,-60,-4 → -47 ✓ [computed] «Work out (−8) × 4 − (−60) ÷ (−4).» {linear-equations=exposure}
+  9 d0 recovery→number.rational-numbers   explore      gen:ajrq:-7,8,3,5,3 → -35/24 ✓ [computed] «Work out −7/8 ÷ 3/5. (A fraction is fine.)» {linear-equations=exposure}
+ 10 d0 recovery→number.integer-add        explore      gen:aiint:-26,29,0 → 3 ✓ [computed] «(−26) + 29 = ?» {linear-equations=exposure}
+ 11 d0 recovery→algebra.linear-equations  chapter        «LESSON balance» {linear-equations=exposure}
+ 12 d0 recovery→algebra.linear-equations  guided       gen:lin:7,5,10 → 11 ✗ [computed: keepSign] «Solve 7x + 5 = 75. What is x?» {linear-equations=exposure}
+ 13 d0 recovery→algebra.linear-equations  check        gen:lin:2,15,1 → 16 ✗ [computed: keepSign] «Solve 2x + 15 = 17. What is x?» {linear-equations=exposure}
+ 14 d0 recovery→algebra.linear-equations  chapter        «LESSON two_steps» {linear-equations=exposure}
+ 15 d0 recovery→algebra.linear-equations  guided       gen:lin:6,17,3 → 26/3 ✗ [computed: keepSign] «Solve 6x + 17 = 35. What is x?» {linear-equations=exposure}
+ 16 d0 recovery→algebra.linear-equations  check        gen:lin:5,6,5 → 37/5 ✗ [computed: keepSign] «Solve 5x + 6 = 31. What is x?» {linear-equations=exposure}
+ 17 d0 recovery→algebra.linear-equations  guided/together gen:lin:3,3,1:mc → D ✗ [computed: keepSign] «Solve 3x + 3 = 6. What is x? Choose one.» {linear-equations=exposure}
+ 18 d0 recovery→algebra.linear-equations  check        gen:auleq:2,4,7,2 → C ✓ [computed] «Ravi had 4 boxes with x sweets in each. After giving away 7 sweets, Ra» {linear-equations=guided}
+ 19 d0 recovery→algebra.linear-equations  check        gen:lboth:8,3,4,3 → 3/2 ✗ [computed: keepSign] «Solve 8x + 3 = 4x + 15. What is x?» {linear-equations=guided}
+ 20 d0 recovery→algebra.linear-equations  guided/together gen:auleq:2,5,8,2 → A ✓ [computed] «Arjun had 5 boxes with x sweets in each. After giving away 8 sweets, A» {linear-equations=guided}
+ 21 d0 recovery→algebra.linear-equations  check        gen:auleq:2,4,7,3 → D ✓ [computed] «Ravi had 4 boxes with x sweets in each. After giving away 7 sweets, Ra» {linear-equations=guided}
+ 22 d0 recovery→algebra.linear-equations  check        gen:lbrk:3,-3,2,11 → -7/5 ✗ [computed: keepSign] «Solve 3(x − 3) = 2x + 2. What is x?» {linear-equations=guided}
+ 23 d0 recovery→number.multiplication-tables explore      mt-d1 → 56 ✓ [computed] «7 × 8 = ?» {linear-equations=guided}
+ 24 d0 recovery→algebra.linear-intro      explore      gen:ahone:2,5,1 → 1 ✓ [computed] «Find x: 5x = 5.» {linear-equations=guided}
+ 25 d0 recovery→number.rational-numbers   explore      gen:ajrq:1,5,-1,4,1 → 9/20 ✓ [computed] «Work out 1/5 − (−1/4). (A fraction is fine.)» {linear-equations=guided}
+ 26 d0 recovery→number.integer-add        explore      gen:aiint:-23,-22,1 → -1 ✓ [computed] «(−23) − (−22) = ?» {linear-equations=guided}
+ 27 d0 recovery→number.integer-multiply   explore      gen:aiintx:2,13,2,5,1 → 21 ✓ [computed] «In a quiz, every right answer scores +2 and every wrong answer scores » {linear-equations=guided}
+ 28 d0 recovery→algebra.variables         explore      gen:linev:8,2,7 → 58 ✓ [computed] «If y = 8x + 2, what is y when x = 7?» {linear-equations=guided}
+ 29 d0 recovery→number.integers           explore      gen:ajord:8,-5,-8,-1 → -8, -5, -1, 8 ✓ [computed] «Arrange these integers in increasing order (smallest first): 8, −5, −8» {linear-equations=guided}
+ 30 d0 recovery→number.equal-groups       explore      gen:abgroup:7,6 → 42 ✓ [computed] «In the picture there are 7 plates, one in each row, with 6 laddoos on » {linear-equations=guided}
+ 31 d0 recovery→number.addition           explore      gen:aaadd:4,13 → 17 ✓ [computed] «4 + 13 = ? (You can count on from 4 on the number line.)» {linear-equations=guided}
+ 32 d0 recovery→algebra.variables         explore      gen:linev:6,6,3 → 24 ✓ [computed] «If y = 6x + 6, what is y when x = 3?» {linear-equations=guided}
+ 33 d0 recovery→number.equal-groups       explore      gen:abgroup:4,3 → 12 ✓ [computed] «In the picture there are 4 plates, one in each row, with 3 laddoos on » {linear-equations=guided}
+ 34 d0 recovery→number.addition           explore      gen:aaadd:5,1 → 6 ✓ [computed] «5 + 1 = ? (You can count on from 5 on the number line.)» {linear-equations=guided}
+ 35 d0 recovery→number.integers           explore      gen:ajord:7,-3,2,-7 → -7, -3, 2, 7 ✓ [computed] «Arrange these integers in increasing order (smallest first): 7, −3, 2,» {linear-equations=guided}
+ 36 d0 recovery                           escalate       «Solve linear equations: different explanations have not clicked yet. Ask a teacher or parent.» {linear-equations=guided}
     end: terminal (escalate)
 
 ### S24 Class 5: working left to right (2 + 3 × 4 = 20) is found and order of operations is taught
