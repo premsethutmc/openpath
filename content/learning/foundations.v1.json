@@ -46728,7 +46728,7 @@
      "title": "Count on",
      "text": [
       "{@a} mangoes are in the bag. Do not count them again.",
-      "Stand on {@a}. Jump 1 for each mango outside the bag."
+      "Stand on {a}. Jump 1 for each mango outside the bag."
      ],
      "vary": {
       "a": {
@@ -46739,7 +46739,7 @@
       "b": {
        "value": 3,
        "min": 1,
-       "max": 3
+       "max": 4
       },
       "s": "a + b"
      },
@@ -47036,38 +47036,8 @@
      "title": "Why it always works",
      "text": [
       "One game that you won proves nothing: your friend may have played badly.",
-      "A reason must work for every move your friend can make. List them all, and the answer to each.",
-      "Every line of the list finishes the round, so the pile stays a multiple of 4 after each of your turns. That is the whole proof."
-     ],
-     "figures": [
-      {
-       "v": {
-        "type": "table",
-        "head": [
-         "Friend takes",
-         "You take",
-         "Round"
-        ],
-        "rows": [
-         [
-          "1",
-          "3",
-          "4"
-         ],
-         [
-          "2",
-          "2",
-          "4"
-         ],
-         [
-          "3",
-          "1",
-          "4"
-         ]
-        ]
-       },
-       "caption": "Every move of your friend has an answer that makes 4."
-      }
+      "A reason must work for every move your friend can make. List them all: friend takes 1, you take 3. Friend takes 2, you take 2. Friend takes 3, you take 1.",
+      "Every line of the list finishes the round of 4, so the pile stays a multiple of 4 after each of your turns. That is the whole proof."
      ],
      "check": {
       "question": "The pile starts at 16 (moves 1 to 3). Would you rather go first or second?",

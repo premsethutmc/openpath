@@ -226,7 +226,7 @@ export const B33: Def[] = [
         f === 0 ? [2, 5, 10].includes(a) && b >= 2 && a * b <= (a === 10 ? 50 : 20) && b <= 10
         : f === 1 ? a >= 4 && a <= 15 && b >= 1 && b <= 4 && a + b <= 20
         : f === 2 ? a >= 1 && b >= 1 && a <= 9 && b <= 9 && Math.abs(a - b) >= 3 && a + b <= 18
-        : f === 3 ? a >= 0 && a <= 1 && b >= 5 && b <= 20
+        : f === 3 ? a === 0 && b >= 5 && b <= 20
         : false;
       return ok ? null : "Count in 2s or 5s up to 20 and in 10s up to 50; count on up to 20; start from the bigger of two numbers up to 9; count again (5 to 20).";
     },
@@ -302,7 +302,7 @@ export const B33: Def[] = [
     difficulty: ([f, a, b]) => (f === 3 ? 1 : f === 2 ? 1 : f === 0 ? (a === 2 ? 1 : 2) : b >= 3 ? 2 : 1),
     teach: {
       idea: "There are quick ways to count. When things come in equal groups, count in 2s, 5s or 10s. When you already know how many are in one part, say that number and count on. However you count, the same things give the same number.",
-      method: "For groups, touch one group at a time and say the next number: 2, 4, 6, 8. To count on, say the number you know, then count one more for each new thing: 7 … 8, 9, 10.",
+      method: "Choose the quick way that fits, then do it one step at a time. For groups, touch one group at a time and say the next number: 2, 4, 6, 8. To count on, say the number you know, then one more for each new thing: 7 … 8, 9, 10. To check a count, count again from the other end: the number stays the same.",
       visual: ([f, a, b]) => (f === 0 ? { type: "dots", count: a * b, perRow: a } : f === 1 ? { type: "numberline", from: Math.max(0, a - 2), to: a + b + 1, jumps: Array.from({ length: b }, (_, i) => [a + i, a + i + 1]) } : f === 2 ? { type: "numberline", from: Math.max(a, b) - 1, to: a + b + 1, jumps: Array.from({ length: Math.min(a, b) }, (_, i) => [Math.max(a, b) + i, Math.max(a, b) + i + 1]) } : { type: "dots", count: b, perRow: b > 10 ? 10 : b }),
       alternatives: [
         { id: "hop_on", title: "Hop along the number line", kind: "procedural", text: ["Put your finger on the number you know.", "Hop one step for each new thing, and say each number you land on.", "The last number you land on is how many there are."], visual: ([f, a, b]) => (f === 1 ? { type: "numberline", from: Math.max(0, a - 2), to: a + b + 1, jumps: Array.from({ length: b }, (_, i) => [a + i, a + i + 1]) } : null), applies: ([f]) => f === 1 },
@@ -671,23 +671,23 @@ export const B33: Def[] = [
       if (f === 0) {
         const x0 = b === 0 ? a : -a;
         const ans = arrange(STATIONARY, a + b + c).findIndex((w) => w.tag === (x0 > 0 ? "min-second" : "max-second"));
-        return { steps: [YS("second", "differentiate", [`3x² − ${3 * a * a}`], "6x"), YS("six", "multiply", [3, 2], 6), YS("at", "multiply", [6, x0], 6 * x0), YS("sign", "compare", [6 * x0, 0], x0 > 0 ? "positive" : "negative"), YS("decide", "decide", [6 * x0], ans)], answer: ans };
+        return { steps: [YS("second", "differentiate", [`3x² − ${3 * a * a}`], "6x"), YS("six", "multiply", [3, 2], 6), YS("at", "multiply", [6, x0], 6 * x0), YS("sign", "compare", [6 * x0, 0], x0 > 0 ? "positive" : "negative"), YS("decide", "decide", [6 * x0], x0 > 0 ? "a local minimum, because f″ is positive there" : "a local maximum, because f″ is negative there")], answer: ans };
       }
       if (f === 1) {
         const ans = arrange(areaPlans(a, b), a + b).findIndex((w) => w.tag === (b > a ? "split" : "below"));
-        return { steps: [YS("roots", "solve", [`x(x − ${a}) = 0`], `x = 0 or x = ${a}`), YS("sign", "compare", [b, a], b > a ? `the curve crosses the axis at x = ${a}` : `the curve stays below the axis up to x = ${b}`), YS("decide", "decide", [b, a], ans)], answer: ans };
+        return { steps: [YS("roots", "solve", [`x(x − ${a}) = 0`], `x = 0 or x = ${a}`), YS("sign", "compare", [b, a], b > a ? `the curve crosses the axis at x = ${a}` : `the curve stays below the axis up to x = ${b}`), YS("decide", "decide", [b, a], b > a ? `split at x = ${a} and count the part below the axis as positive` : `the area is −∫₀^${b} y dx, as the curve is below the axis all the way`)], answer: ans };
       }
       if (f === 2) {
         const s = systemOf(p);
         const det = s.q - s.p * s.k;
         const tag = det !== 0 ? "one" : s.g === s.k * s.e ? "many" : "none";
         const ans = arrange(SYSTEM, a + b + c).findIndex((w) => w.tag === tag);
-        return { steps: [YS("pq", "multiply", [s.p, s.k], s.p * s.k), YS("det", "subtract", [s.q, s.p * s.k], det), ...(det === 0 ? [YS("scale", "multiply", [s.e, s.k], s.e * s.k), YS("compare", "compare", [s.e * s.k, s.g], s.e * s.k === s.g ? "the same" : "different")] : []), YS("decide", "decide", [det], ans)], answer: ans };
+        return { steps: [YS("pq", "multiply", [s.p, s.k], s.p * s.k), YS("det", "subtract", [s.q, s.p * s.k], det), ...(det === 0 ? [YS("scale", "multiply", [s.e, s.k], s.e * s.k), YS("compare", "compare", [s.e * s.k, s.g], s.e * s.k === s.g ? "the same" : "different")] : []), YS("decide", "decide", [det], tag === "one" ? "exactly one solution, because the determinant is not 0" : tag === "many" ? "infinitely many solutions: one equation is a multiple of the other" : "no solution: the equations contradict each other")], answer: ans };
       }
       const { c: cc, n0, opts } = counterOf(p);
       const ans = opts.findIndex((o) => o.v === n0);
       const sq = n0 * n0;
-      return { steps: [YS("square", "multiply", [n0, n0], sq), YS("plus-n", "add", [sq, n0], sq + n0), YS("plus-c", "add", [sq + n0, cc], sq + n0 + cc), YS("factor", "factorise", [sq + n0 + cc], factorText(sq + n0 + cc)), YS("decide", "decide", [n0], ans)], answer: ans };
+      return { steps: [YS("square", "multiply", [n0, n0], sq), YS("plus-n", "add", [sq, n0], sq + n0), YS("plus-c", "add", [sq + n0, cc], sq + n0 + cc), YS("factor", "factorise", [sq + n0 + cc], factorText(sq + n0 + cc)), YS("decide", "decide", [n0], `n = ${n0} breaks the claim`)], answer: ans };
     },
     // independent, by a different method for each kind: compare f near x₀ and take a second difference; integrate |y|
     // numerically and compare with each plan; solve the system by elimination; test each n for a factor
@@ -801,15 +801,15 @@ export const B33: Def[] = [
       : s.id === "sign" && s.op === "compare" && typeof s.value === "string" && (s.value === "positive" || s.value === "negative") ? `So f″ is ${s.value} there`
       : s.id === "sign" ? `Compare: ${s.value}`
       : s.id === "roots" ? `The curve meets the axis where ${s.value}`
-      : s.id === "pq" ? `${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`
-      : s.id === "det" ? `Determinant: ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`
+      : s.id === "pq" ? `The y-coefficient of the first equation times the x-coefficient of the second: ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`
+      : s.id === "det" ? `Determinant = 1 × ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`
       : s.id === "scale" ? `The first equation times ${s.inputs[1]} has right side ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`
       : s.id === "compare" ? `The right sides are ${s.value}`
       : s.id === "square" ? `n × n = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`
       : s.id === "plus-n" ? `Add n: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}`
       : s.id === "plus-c" ? `Add ${s.inputs[1]}: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}`
       : s.id === "factor" ? `${s.inputs[0]} = ${s.value}, so it is not prime`
-      : "So the option that matches is the answer",
+      : `So: ${s.value}`,
     domain: [[0, 3], [0, 6], [0, 10], [-5, 8]],
     difficulty: ([f]) => (f === 3 ? 1 : f === 0 ? 2 : 3),
     teach: {
