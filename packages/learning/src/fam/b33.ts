@@ -928,3 +928,7 @@ const cnscl: Def = {
 };
 
 export const B33: Def[] = [cnbas, cntri, cnquad, cnbis, cnroot, cnscl];
+
+/** The construction drawing helpers, for the construction lessons' pictures (content/learning/written-modules.v1.json is
+ * written from them by hand-run scripts; the pictures are checked by the diagram engine like any other). */
+export const CONSTRUCTION_KIT = { drawing, arcThrough, circles, ray, bisectPoint, meet };
