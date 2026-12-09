@@ -1220,7 +1220,8 @@ export function slippedSteps(m: Module, records: LearnerRecords): Set<string> {
   if (!last) return new Set();
   const from = taught.at(-2)?.at ?? "";
   // only for the first check after the lesson: a later recheck (after-pass@1) keeps its own choice
-  if (records.attempts.some((a) => a.at > last.at && of(m)(a) && independentAttempt(a))) return new Set();
+  // (and not after an answer that could not be read: the usual check then, so an unreadable kind is not asked again and again)
+  if (records.attempts.some((a) => a.at > last.at && of(m)(a) && independentAttempt(a)) || records.unresolved.some((u) => u.at > last.at)) return new Set();
   return new Set(slippedAnswers(records, last.at, from).flatMap((a) => stepSignatures(a.questionId, skill)));
 }
 const slippedAnswers = (records: LearnerRecords, before: string, after: string) =>
