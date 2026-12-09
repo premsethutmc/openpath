@@ -1590,9 +1590,9 @@
    "pairedWith": "S23",
    "expected": "pass",
    "pass": true,
-   "questions": 33,
+   "questions": 32,
    "provenance": {
-    "computed": 33
+    "computed": 32
    },
    "termination": "terminal: escalate",
    "checks": [

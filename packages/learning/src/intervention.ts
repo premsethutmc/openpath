@@ -1762,6 +1762,19 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   let plan: RecoveryState["plan"] = null;
   let ownPaused: RecoveryState | null = null;
   let diagPaused: { stop: RecoveryState; competency: string } | null = null;
+  // below-before-repeat@1: once the problem's own skill has had one explanation since the first try and an answer alone on it
+  // (the check, or the problem itself) is still wrong, its next explanation waits while the skills this problem builds on directly
+  // get one look each: the problem's own calculations (step-first@1, before the first return), then one question alone on each
+  // direct support not looked at since the first try (as one-look-below@1: one right and none wrong passes it over). A wrong
+  // answer there is followed up by the supports walk exactly as it is after the last explanation (taught, deeper-support@1, a
+  // person when its explanations are used up); all fine: the own skill's next explanation, as before. Why: a second and third
+  // explanation of the own skill cannot help a learner whose slip is in a skill underneath, and cost six questions or more.
+  let ownRepeat: RecoveryState | null = null;
+  const ownLessonAt = ownTaught ? records.teaching.filter((t) => graph.evidenceTarget(t.competency) === ownTarget).at(-1)!.at : null;
+  const stillWrong = !!ownLessonAt && prerequisiteAfterOwn() && records.attempts.some((a) => a.at > ownLessonAt && independentAttempt(a) && !rightAnswer(a) && graph.evidenceTarget(a.competency) === ownTarget);
+  // while it waits, a direct support whose exact calculation this problem performs is looked at on that calculation (step-check@1)
+  const byStep = (s0: { id: string; type?: string }) => shown(s0.id) || (!!ownRepeat && s0.type === "uses" && (() => { const sd = stepDeps(records); return sd.stepsOf(originalQid.replace(/:(mc|w)$/, "")).some((x) => (x.uses ?? sd.target(x.competency)) === s0.id && !!opKey({ ...x, competency: s0.id })); })());
+  const lookedFine = (id: string) => { const since = records.attempts.filter((a) => graph.evidenceTarget(a.competency) === graph.evidenceTarget(id) && a.at > tries[0].at && independentAttempt(a)); return since.length > 0 && since.every(rightAnswer); };
   const topic = fam && tries.length === 1 ? ownTopicRecovery(originalQid, tries[0], records) : null;
   if (topic) return { ...base, phase: "investigate", active: null, reason: "", ...topic };
   function arithmeticDeps() {
@@ -1873,11 +1886,16 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
           // (deeper-support@1 below it), exactly as when the supports walk reaches it; nothing open there: stop, as before
           else if (r.ms.phase === "pause" && prerequisiteAfterOwn()) diagPaused = { stop, competency: plan.competency };
           else if (r.ms.phase === "pause") return stop;
-          else return { ...base, reasoning, plan, established: est, phase: plan.kind === "teach" ? "teach" : "support", active: plan.competency, reason: plan.why };
+          else {
+            const next: RecoveryState = { ...base, reasoning, plan, established: est, phase: plan.kind === "teach" ? "teach" : "support", active: plan.competency, reason: plan.why };
+            // below-before-repeat@1: the own skill's next explanation is kept back until the skills below have had their look
+            if (stillWrong && r.ms.phase === "chapter" && graph.evidenceTarget(plan.competency) === ownTarget) ownRepeat = next;
+            else return next;
+          }
         }
         // Once prerequisite support is resolved, a failed return still owes the original skill's
         // teaching cycle below. A newly readable answer format must not bypass that recovery.
-        if (!ownPaused && !diagPaused && (tries.length < 2 || graph.evidenceTarget(plan.competency) === ownTarget))
+        if (!ownRepeat && !ownPaused && !diagPaused && (tries.length < 2 || graph.evidenceTarget(plan.competency) === ownTarget))
           return { ...base, reasoning, plan, phase: "return", active: null, reason: "Back to the original problem." };
       } else {
         // no module for it: the worked steps are the teaching, then back to the problem
@@ -1905,7 +1923,7 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
       const lessonAt = records.teaching.filter((t) => graph.evidenceTarget(t.competency) === id && t.at > lastTry.at).map((t) => t.at).sort().at(-1);
       if (!lessonAt) continue;
       if (!records.attempts.some((a) => a.at > lessonAt && graph.evidenceTarget(a.competency) === id && independentAttempt(a) && rightAnswer(a))) continue;
-      const open = shown(s0.id) ? stepCheck(originalQid, s0.id, records, tries[0].at, stepDeps(records)) !== null : !resolved(s0.id).done;
+      const open = byStep(s0) ? stepCheck(originalQid, s0.id, records, tries[0].at, stepDeps(records)) !== null : !resolved(s0.id).done;
       if (!open && !verifiedArithmeticSupport(originalQid, s0.id, records, tries[0].at, lessonAt, arithmeticDeps()))
         return { ...base, reasoning, plan, phase: "return", active: null, returningFrom: s0.id, reason: "Back to the problem. This step still needs two fresh checks." };
       if (!open) return { ...base, reasoning, plan, phase: "return", active: null, returningFrom: s0.id, reason: `${graph.get(s0.id).name} came out on your own after the explanation. Back to the original problem.` };
@@ -1913,13 +1931,20 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   }
   for (const s0 of walkList) {
     if (!s0.assessable) continue;
-    if (shown(s0.id)) {
+    // below-before-repeat@1: before the own skill's next explanation only direct supports are looked at, one right answer each
+    if (ownRepeat && (lookedFine(s0.id) || !(s0.type === "uses" || s0.depth <= 1))) continue;
+    if (byStep(s0)) {
       // step-check@1: shown on the whole is not enough when this problem's own step on that skill has not been seen right alone
       const chk = stepCheck(originalQid, s0.id, records, tries[0].at, stepDeps(records));
       if (!chk) continue;
       const name = graph.get(s0.id).name;
-      if ("question" in chk) return { ...base, reasoning, plan, phase: "investigate", active: s0.id, question: chk.question, context: stepCheckContext(originalQid), reason: `This problem uses a step from ${name.toLowerCase()}. One quick question on that step, on your own.` };
-      const est: Established = { kind: s0.id === "MATH.number.multiplication-tables" ? "recall" : "procedural", says: `A step this problem uses (${name.toLowerCase()}) came out wrong on its own.`, id: `${STEP_CHECK}${chk.key}`, since: chk.since };
+      // below-before-repeat@1: with the own skill's explanation already failed, one wrong answer alone on the step (none taught
+      // since) is the gap, as a wrong probe is in step-first@1; the fresh question it would have spent is kept for the check
+      const sd = ownRepeat && !shown(s0.id) && "question" in chk ? stepDeps(records) : null;
+      const missed = sd ? records.attempts.filter((a) => a.at > tries[0].at && a.questionId !== originalQid && independentAttempt(a) && !rightAnswer(a) && sd.targetOf(a.questionId) === s0.id && keysOf(a.questionId, sd).has(chk.key)) : [];
+      const oneWrong = missed.length > 0 && !records.teaching.some((t) => graph.evidenceTarget(t.competency) === s0.id && t.at > missed.at(-1)!.at);
+      if ("question" in chk && !oneWrong) return { ...base, reasoning, plan, phase: "investigate", active: s0.id, question: chk.question, context: stepCheckContext(originalQid), reason: `This problem uses a step from ${name.toLowerCase()}. One quick question on that step, on your own.` };
+      const est: Established = { kind: s0.id === "MATH.number.multiplication-tables" ? "recall" : "procedural", says: `A step this problem uses (${name.toLowerCase()}) came out wrong on its own.`, id: `${STEP_CHECK}${chk.key}`, since: "since" in chk ? chk.since : missed[0].at };
       const ms = moduleState(s0.id, records, evidence(s0.id), now, session, est);
       if (ms.phase === "chapter") return { ...base, reasoning, plan, established: est, phase: "support", active: s0.id, reason: `${est.says} We go over it first, then come back to the problem.` };
       return { ...base, reasoning, plan, established: est, phase: "escalate", active: s0.id, ...(ms.handover ? { handover: ms.handover } : {}), reason: `${name}: different explanations have not clicked yet. Ask a teacher or parent; you can still try the problem again.` };
@@ -1954,6 +1979,8 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   // prereq-after-own@1: nothing below it is open either: stop for a person, as before
   if (ownPaused) return ownPaused;
   if (diagPaused) return diagPaused.stop;
+  // below-before-repeat@1: nothing wrong was found directly below: the own skill's next explanation
+  if (ownRepeat) return ownRepeat;
   return noGap(reasoning, plan);
 }
 
