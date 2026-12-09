@@ -33,6 +33,22 @@
   },
   {
    "date": "2026-12-09",
+   "status": "waiting for approval",
+   "title": "A second look underneath before the same lesson again",
+   "what": "When a child has had one explanation of a skill and still gets the question wrong, OpenPath no longer explains that same skill again straight away. It first asks one quick question on each skill the question is built on (for example the times table a number pattern uses). If one of those is wrong, that skill is taught. If they are all right, the second explanation comes as before.",
+   "links": [
+    {
+     "label": "Number patterns (try it as a child)",
+     "href": "/year/#try-skill=MATH.algebra.pattern-rules"
+    },
+    {
+     "label": "Rehearsal results",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
    "status": "live",
    "commit": "05a323c096a417028b59eb014647024aabe5d0b8",
    "pr": 506,
