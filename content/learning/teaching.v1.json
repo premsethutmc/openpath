@@ -23094,7 +23094,7 @@
    "kind": "help",
    "competency": "MATH.algebra.linear-equations",
    "title": "Solving ax + b = c",
-   "hash": "f15ea289",
+   "hash": "39b72287",
    "source": "rule",
    "from": "steps",
    "classes": [

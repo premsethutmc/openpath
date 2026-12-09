@@ -1741,7 +1741,7 @@
     "idea": "An equation is a balance: do the same to both sides and it stays true.",
     "method": "Undo the operations in reverse order: first take away the number added, then divide by the number multiplying x."
    },
-   "fingerprint": "53af65fb",
+   "fingerprint": "3d2dd08b",
    "validation": {
     "family": "lin",
     "deterministic": {
