@@ -336,13 +336,29 @@ export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords
   const skill = currentSkill(m, records);
   const operationPrefix: Record<string, string> = {
     "MATH.number.decimal-product": "DP:", "MATH.number.multi-multiplication": "MM:", "MATH.number.integer-multiply": "IM:",
+    "MATH.number.integer-add": "IA:", "MATH.number.multi-digit-add-subtract": "MA:",
   };
   const prefix = operationPrefix[m.competency];
-  if (!stepKey && prefix && lastWrong && independentAttempt(lastWrong)) {
-    const keys = [...keysOf(lastWrong.questionId, stepDeps(records))].filter(key => key.startsWith(prefix));
-    if (keys.length === 1) stepKey = keys[0];
+  if (!stepKey && prefix) {
+    // operation-key@2: the step comes from this sitting's unaided wrong answers in the module, latest first. An answer that names no
+    // step of this kind (a doubling-and-halving check) or several of them (a compound check: which one went wrong is not known) is
+    // passed over; the latest answer with exactly one decides. So the step confirmed before the first explanation survives a failed
+    // check after it: a prerequisite reminder or another operation's card is not offered for it.
+    const deps = stepDeps(records);
+    const wrongs = records.attempts.filter((a) => of(m)(a) && !rightAnswer(a) && independentAttempt(a)).reverse();
+    const sitting = wrongs[0]?.session;
+    for (const a of wrongs) {
+      if (a.session !== sitting) break;
+      const keys = [...keysOf(a.questionId, deps)].filter(key => key.startsWith(prefix));
+      if (keys.length === 1) { stepKey = keys[0]; break; }
+    }
   }
-  const allowed = m.strategies.filter(x => scopeAllows(m, x, records, skill) && (!stepKey || fitsArithmeticStep(m, x, stepKey)));
+  const inScope = m.strategies.filter(x => scopeAllows(m, x, records, skill));
+  // add-sign-ops@1: in the addition and signed-addition skills a key only narrows the choice when some explanation fits it;
+  // with none it may use (no worked column addition; the worked subtraction of a negative is only for an established
+  // misconception) the module's choice stands rather than the learner being referred with no explanation at all
+  if (stepKey && /^(IA|MA):/.test(stepKey) && !inScope.some(x => fitsArithmeticStep(m, x, stepKey!) && teachable(m, x, misconceptionEvidence))) stepKey = undefined;
+  const allowed = inScope.filter(x => !stepKey || fitsArithmeticStep(m, x, stepKey));
   // grade-order@1: an explanation whose own check is above the learner's grade (a later grade's kind of question) is not offered
   // while one within the grade is; with none within the grade, nothing is removed
   const onTopic = (s: Strategy) => (!!stepKey && s.id === "partial_products" && stepKey.startsWith("MM:")) || !wrongFamily || isMisconceptionSpecific(s) || !relevant(s) || !allowed.some((x) => !isMisconceptionSpecific(x) && !relevant(x));
@@ -366,6 +382,22 @@ export function fitsArithmeticStep(m: Module, s: Strategy, key: string): boolean
     return false;
   if (m.competency === "MATH.number.multi-multiplication" && key.startsWith("MM:"))
     return s.screens.some(screen => !!screen.instance);
+  // A failed column addition is not taught by a worked subtraction (502 − 303), nor the reverse: the worked
+  // method must carry out the operation the learner got wrong.
+  if (m.competency === "MATH.number.multi-digit-add-subtract" && key.startsWith("MA:")) {
+    const op = key.split(":")[1];
+    return s.screens.some(screen => screen.instance && problemOf(screen.instance)?.steps.some(step => step.op === op));
+  }
+  // Signed addition has three different steps: subtracting a negative (16 − (−80)), adding numbers of different
+  // signs ((−85) + 60) and adding numbers of the same sign ((−17) + (−7)). The worked example must be the same kind.
+  if (m.competency === IA && key.startsWith("IA:")) {
+    const kind = (k: string | null) => !k ? null : k.startsWith("IA:subtract:") ? "subtract-negative" : k[7] === k[8] ? "same-signs" : "different-signs";
+    return s.screens.some(screen => {
+      if (!screen.instance) return false;
+      const step = promptStep(question(screen.instance).prompt, IA);
+      return !!step && kind(opKey(step)) === kind(key);
+    });
+  }
   if (m.competency === "MATH.number.fraction-add" && key === "FR:subtract")
     return s.screens.some(screen => screen.instance && problemOf(screen.instance)?.steps.some(step => step.op === "subtract"));
   return true;
@@ -720,7 +752,10 @@ function moduleStep(competency: string, records: LearnerRecords, ev: SkillEviden
   }
   if (established?.id?.startsWith(STEP_CHECK)) {
     const since = established.since ?? "";
-    const delivered = (x: Strategy) => records.teaching.some((t) => t.competency === competency && t.strategy === x.id && t.at >= since);
+    // step-check-delivered@2: an explanation already given in the sitting the step went wrong in counts as given, even when it came
+    // before the step was pinned down (the same lesson is not offered again as "a different explanation")
+    const sitting = records.attempts.find((a) => a.at === since)?.session;
+    const delivered = (x: Strategy) => records.teaching.some((t) => t.competency === competency && t.strategy === x.id && (t.at >= since || (!!sitting && t.session === sitting)));
     const key = established.id.slice(STEP_CHECK.length);
     const s = orderStrategies(m, d, records, [], key).find(x => !delivered(x));
     if (s) return { ...base, phase: "chapter", strategy: s, teachingReview: teachingStatus(m, s), contentReview: contentReviewOf(m, s, []), basis: evidenceBasis(competency, records, { evidence: ev, diagnosis: d }), diagnosis: d, reason: withTail(established.says, "Here is a way to rebuild it, then one on your own.") };
@@ -1744,7 +1779,11 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
       const sd = est0 && plan.kind === "support" && est0.says === NEUTRAL_CLAIM ? stepDeps(records) : null;
       const chk = sd ? stepCheck(originalQid, plan.competency, records, tries[0].at, sd) : null;
       const key = chk && "question" in chk ? chk.key : null;
-      const unseen = !!key && !records.attempts.some((a) => a.at > tries[0].at && sd!.targetOf(a.questionId) === plan!.competency && independentAttempt(a) && keysOf(a.questionId, sd!).has(key));
+      // confirm-step@2: the confirm comes only before the finding is taught. Once this skill's lesson has been given since the
+      // first try, a step not yet seen is a different step (−13 × (−9) after a failed −13 × 7) and cannot show the slip that
+      // was found, so the lesson's own check decides, as for every finding
+      const taughtSince = sd ? records.teaching.some((t) => t.competency === plan!.competency && t.at > tries[0].at) : false;
+      const unseen = !!key && !taughtSince && !records.attempts.some((a) => a.at > tries[0].at && sd!.targetOf(a.questionId) === plan!.competency && independentAttempt(a) && keysOf(a.questionId, sd!).has(key));
       // typed, like every step check on its own (a choice could be picked without doing the step)
       const confirm = unseen ? sd!.candidates(plan.competency).find((id) => keysOf(id, sd!).has(key!) && sd!.askable(id) && !id.endsWith(":mc") && question(id).type !== "choice") : undefined;
       const est: Established | null = est0 && confirm ? { ...est0, confirm } : est0;
