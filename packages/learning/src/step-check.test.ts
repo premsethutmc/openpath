@@ -34,13 +34,14 @@ describe("arithmetic inside another problem", () => {
     expect(product.steps.some(s => s.competency === "MATH.number.fraction-add")).toBe(false);
   });
 
-  test("a two-step equation uses a subtraction and then a one-step equation with a table fact", () => {
+  test("a two-step equation declares a regrouping only when needed and retains its division fact", () => {
     const id = "gen:lin:3,4,9";
     const steps = problemOf(id)!.steps;
     expect(steps[0]).toMatchObject({ competency: "MATH.algebra.linear-equations", uses: "MATH.number.subtraction-regroup", inputs: [31, 4] });
-    expect(steps[1]).toMatchObject({ competency: "MATH.algebra.linear-intro", uses: "MATH.number.multiplication-tables", inputs: [27, 3] });
+    expect(steps[1]).toMatchObject({ competency: "MATH.number.multiplication-tables", inputs: [27, 3] });
     const supports = questionSupports("gen:lin:2,5,3", learner(7).state().records).map(s => s.id);
-    expect(supports).toContain("MATH.algebra.linear-intro");
+    expect(problemOf("gen:lin:2,17,11")!.steps[0]).not.toHaveProperty("uses");
+    expect(supports).toContain("MATH.number.multiplication-tables");
     expect(supports).not.toContain("MATH.number.fraction-add");
   });
 

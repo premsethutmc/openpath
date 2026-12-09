@@ -1068,9 +1068,11 @@ const F: Def[] = [
     prompt: ([a, b, x]) => `Solve ${a}x + ${b} = ${a * x + b}. What is x?`,
     solve: ([a, b, x]) => {
       const rhs = a * x + b;
+      const subtraction = wholeStepSkill("subtract", "MATH.algebra.linear-equations", rhs, b);
+      const regrouping = subtraction === "MATH.number.subtraction-regroup" || subtraction === "MATH.number.multi-digit-add-subtract";
       return { steps: [
-        { id: "undo-add", op: "subtract", competency: "MATH.algebra.linear-equations", uses: wholeStepSkill("subtract", "MATH.algebra.linear-equations", rhs, b), inputs: [rhs, b], value: a * x, justification: { rule: "equality-preservation" as const, operation: "subtract", operand: b, lhsBefore: `${a}x + ${b}`, rhsBefore: String(rhs), lhsAfter: `${a}x`, rhsAfter: String(a * x) } },
-        { id: "undo-multiply", op: "divide", competency: "MATH.algebra.linear-intro", uses: MT, inputs: [a * x, a], value: x, justification: { rule: "inverse-operation" as const, undoing: "multiply", applying: "divide", operand: a } },
+        { id: "undo-add", op: "subtract", competency: "MATH.algebra.linear-equations", ...(regrouping ? { uses: subtraction } : {}), inputs: [rhs, b], value: a * x, justification: { rule: "equality-preservation" as const, operation: "subtract", operand: b, lhsBefore: `${a}x + ${b}`, rhsBefore: String(rhs), lhsAfter: `${a}x`, rhsAfter: String(a * x) } },
+        { id: "undo-multiply", op: "divide", competency: MT, inputs: [a * x, a], value: x, justification: { rule: "inverse-operation" as const, undoing: "multiply", applying: "divide", operand: a } },
       ], answer: x };
     },
     // substitution: the answer makes the two sides of the equation equal (computed by repeated addition)

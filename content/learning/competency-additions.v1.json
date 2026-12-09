@@ -327,13 +327,6 @@
    "note": "Each digit's product is a multiplication fact."
   },
   {
-   "competency": "MATH.number.rational-numbers",
-   "supports": [
-    "MATH.number.fraction-add"
-   ],
-   "note": "Finding a midpoint between two rationals or moving by a fractional interval on a number line adds fractions in a common denominator."
-  },
-  {
    "competency": "MATH.number.division-remainders",
    "supports": [
     "MATH.number.multiplication-tables"
