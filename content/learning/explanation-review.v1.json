@@ -24746,6 +24746,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:2a9683b27e5044a2b86110fbdbf4fa8739583a864f16dc3385d212ff86e8244b",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-09T12:22:38.571Z",
+      "note": "content changed: the decision on sha256:6800bca03908 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:6800bca0390810b5fc1255f90b839f31aac0b5d6f39b3e04ab8077af69930f32"
     }
    ]
   },
@@ -25896,6 +25912,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:6eaf98213cb02452222f551e162edfb6df3652161e916cc2872b6851bcc60c3b"
+    },
+    {
+     "contentHash": "sha256:0aeb14f2e44aaa9f2b4ae8e809fc10893a2e58e41044943d3eb310703d70e480",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-09T12:22:38.577Z",
+      "note": "content changed: the decision on sha256:603412bfd501 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:603412bfd5018bf3ed60be6ac37475ce6dbb86f74208ef5a3a34f458435a5589"
     }
    ]
   },
@@ -25990,6 +26022,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:ca9ea742de36c4f3c882011fb910faa3178b43df424375fc37d2ec5f762f72b2"
+    },
+    {
+     "contentHash": "sha256:f9765abc985758dd35d107e5147c0fbcce51bb63fcc042fc9f2517a78f38950e",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-09T12:22:38.572Z",
+      "note": "content changed: the decision on sha256:b277148f7ef9 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:b277148f7ef9f653ea8bf15130f9f517750417ef81bdb37648dc5e9c49277b1a"
     }
    ]
   },
@@ -26084,6 +26132,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:2518d21626453b6669e1a2af0b1e7ecaa829d5e0011fc87a37b9b6875470c0bc",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-09T12:22:38.575Z",
+      "note": "content changed: the decision on sha256:76934db07d1a (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:76934db07d1a220b8ce8ca79f83924110b63316c15b0de60d8953171dd069c92"
     }
    ]
   },
@@ -29478,6 +29542,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:315aad0663e684310e95c4706ad0d979fe3450bce919c85bbb1b2c51f69f0ae2"
+    },
+    {
+     "contentHash": "sha256:eef8ed95e7b3862cd27917d81b3166b80e9b1be889fcbf9d14b4ad4e6962698d",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-09T12:22:38.576Z",
+      "note": "content changed: the decision on sha256:73936bcb04bb (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:73936bcb04bbc598844e88039e516b2e29b07a93d849bd0638e8a08ca323cc6e"
     }
    ]
   },
@@ -56462,6 +56542,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:106aea138c7372400914527aec5004c557d3b7ba067134bcd3377282c9f5c84d"
+    },
+    {
+     "contentHash": "sha256:1abcdadbcbb807567b74c54116e3e26c98b8a4470aa966ef760f008818fbabce",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-09T12:22:38.578Z",
+      "note": "content changed: the decision on sha256:306ef02844dc (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:306ef02844dc82af2352dc95a520cc74ad19ff161d51ed41c8149bdc928140b4"
     }
    ]
   },

@@ -89626,6 +89626,529 @@
     "excluded": 0,
     "ok": true
    }
+  },
+  {
+   "id": "cnbas",
+   "version": "1.0.0",
+   "title": "What a ruler-and-compasses construction gives (Class 6)",
+   "competency": "MATH.geometry.basic-constructions",
+   "skill": "MATH.geometry.basic-constructions",
+   "type": "fraction",
+   "multipleChoice": true,
+   "domain": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     14
+    ],
+    [
+     0,
+     11
+    ]
+   ],
+   "poolSize": 135,
+   "excluded": [],
+   "difficulty": {
+    "1": 64,
+    "2": 61,
+    "3": 10
+   },
+   "examples": [
+    "gen:cnbas:1,9,2",
+    "gen:cnbas:1,11,8:mc",
+    "gen:cnbas:2,7,6",
+    "gen:cnbas:2,10,8:mc",
+    "gen:cnbas:0,9,0",
+    "gen:cnbas:3,0,0:mc"
+   ],
+   "explanations": [
+    "whole-not-half (conceptual): AM is only half of AB: the line through the crossing arcs cuts AB into two equal parts.",
+    "doubled (procedural): The length was doubled; M is the middle, so AM is half of AB.",
+    "went-back (conceptual): R was marked back towards P; going on away from P adds the two lengths.",
+    "only-second (procedural): Only QR was measured; PR is what is left of PQ after going back.",
+    "added-instead (conceptual): Going back towards P takes QR away from PQ; it does not add it.",
+    "whole-angle (conceptual): Bisecting cuts the angle into two equal parts; each part is half of it.",
+    "third (procedural): A bisector makes two equal angles, not three.",
+    "radius-only (conceptual): The compasses were opened to the radius; AB goes right across through O, so it is two radii.",
+    "radius-squared (procedural): The diameter is the radius twice (r + r), not r × r."
+   ],
+   "teach": {
+    "idea": "Compasses keep one distance fixed: every point of an arc is the radius away from its centre. So compasses copy lengths exactly, and a point on two equal arcs is the same distance from both centres.",
+    "method": "Read the construction step by step. Copying lengths along a line adds them (going on) or takes one away (going back). Two pairs of equal arcs from the ends of a segment, or from the arms of an angle, give a line that cuts it into two equal halves.",
+    "alternatives": [
+     {
+      "id": "fold",
+      "title": "Fold the paper",
+      "kind": "conceptual",
+      "text": [
+       "Fold a paper strip so that A lands exactly on B. The crease crosses the strip at its middle, at a right angle.",
+       "The crossing arcs find the same crease without folding: both crossing points are equally far from A and B."
+      ]
+     },
+     {
+      "id": "string",
+      "title": "Compasses are a string",
+      "kind": "conceptual",
+      "text": [
+       "Tie a pencil to a string and hold the other end still: the pencil draws a circle, always one string-length away.",
+       "That is why opening the compasses to 5 cm and drawing from a point marks every place exactly 5 cm away."
+      ]
+     }
+    ]
+   },
+   "fingerprint": "d197e9d9",
+   "validation": {
+    "family": "cnbas",
+    "deterministic": {
+     "checked": 135,
+     "failures": []
+    },
+    "property": {
+     "cases": 400,
+     "failures": []
+    },
+    "boundary": {
+     "cases": 12,
+     "failures": []
+    },
+    "excluded": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "cntri",
+   "version": "1.0.0",
+   "title": "Constructing triangles: the next step and what it gives (Class 7)",
+   "competency": "MATH.geometry.construction-triangles",
+   "skill": "MATH.geometry.construction-triangles",
+   "type": "integer",
+   "multipleChoice": true,
+   "domain": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     0,
+     12
+    ],
+    [
+     0,
+     12
+    ]
+   ],
+   "poolSize": 400,
+   "excluded": [],
+   "difficulty": {
+    "1": 213,
+    "2": 106,
+    "3": 81
+   },
+   "examples": [
+    "gen:cntri:0,8,4,6",
+    "gen:cntri:1,6,7,8:mc",
+    "gen:cntri:3,6,5,3",
+    "gen:cntri:3,8,6,7:mc",
+    "gen:cntri:2,9,2,0",
+    "gen:cntri:2,12,2,0:mc"
+   ],
+   "explanations": [
+    "base-again (conceptual): AB is already drawn; the arc from a corner uses the side that starts at that corner.",
+    "other-corner (procedural): That length belongs to the arc from B (BC); from A the radius is CA.",
+    "equal-sum (conceptual): With the third side equal to the two others added, the arcs only touch on the line: the triangle goes flat. It must be shorter.",
+    "difference (conceptual): The difference is the shortest the third side can nearly be, not the longest.",
+    "added (procedural): The two given angles were added; ∠C is what is left of 180° after them.",
+    "one-angle (procedural): Only one angle was taken from 180°; both must be.",
+    "from-90 (conceptual): The angles of a triangle add up to 180°, not 90°.",
+    "added-sides (conceptual): The hypotenuse and a side were added; in a right triangle hypotenuse² = side² + side², so the other side² = hyp² − side².",
+    "subtracted-sides (procedural): The lengths were taken away without squaring them first.",
+    "no-root (procedural): That is QR², not QR: take its square root."
+   ],
+   "teach": {
+    "idea": "A triangle is fixed by three sides (SSS), two sides and the angle between them (SAS), two angles and the side between them (ASA), or, in a right triangle, the hypotenuse and one side (RHS). With that data the construction has only one answer.",
+    "method": "Draw one side first. Then find the third corner from the two ends of it: with compasses (an arc of the right radius from each end) or with angles (a ray from each end). Where the two arcs or rays cross is the corner.",
+    "alternatives": [
+     {
+      "id": "sticks",
+      "title": "Three sticks",
+      "kind": "conceptual",
+      "text": [
+       "Lay a stick for AB. Hold a stick of length BC at B and swing it: its end draws an arc. Do the same with CA at A.",
+       "The two ends can meet in only one place above AB: that is C. If the two short sticks together are not longer than AB, they cannot meet at all."
+      ]
+     }
+    ]
+   },
+   "fingerprint": "7a16a5b6",
+   "validation": {
+    "family": "cntri",
+    "deterministic": {
+     "checked": 400,
+     "failures": []
+    },
+    "property": {
+     "cases": 400,
+     "failures": []
+    },
+    "boundary": {
+     "cases": 16,
+     "failures": []
+    },
+    "excluded": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "cnquad",
+   "version": "1.0.0",
+   "title": "Constructing quadrilaterals: what the finished figure gives (Class 8)",
+   "competency": "MATH.geometry.construction-quadrilaterals",
+   "skill": "MATH.geometry.construction-quadrilaterals",
+   "type": "integer",
+   "multipleChoice": true,
+   "domain": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     28
+    ],
+    [
+     0,
+     28
+    ],
+    [
+     0,
+     28
+    ]
+   ],
+   "poolSize": 400,
+   "excluded": [],
+   "difficulty": {
+    "1": 42,
+    "2": 326,
+    "3": 32
+   },
+   "examples": [
+    "gen:cnquad:1,5,6,0",
+    "gen:cnquad:1,7,8,0:mc",
+    "gen:cnquad:0,8,3,8",
+    "gen:cnquad:4,15,15,17:mc",
+    "gen:cnquad:2,5,0,0",
+    "gen:cnquad:3,2,1,0:mc"
+   ],
+   "explanations": [
+    "opposite-not-next (conceptual): ∠C is next to ∠B, not opposite it. Angles next to each other in a parallelogram add up to 180°; only opposite angles are equal.",
+    "from-360 (procedural): Two angles next to each other add up to 180°, not 360°.",
+    "two-sides (conceptual): Only two sides were added; a parallelogram has four, two of each length.",
+    "multiplied (procedural): The sides were multiplied; the perimeter is the distance round, so the sides are added.",
+    "whole-diagonals (conceptual): The diagonals of a rhombus cut each other in half; the side joins two half-diagonals, not two whole ones.",
+    "added-halves (procedural): The half-diagonals meet at a right angle, so the side comes from side² = half² + half², not from adding them.",
+    "added-sides (procedural): BC² = AC² − AB²: the diagonal and the side were added instead.",
+    "subtracted-sides (procedural): The lengths were taken away without squaring them first.",
+    "no-root (procedural): That is BC², not BC.",
+    "two-angles (procedural): All three angles must be taken from 360°."
+   ],
+   "teach": {
+    "idea": "A quadrilateral needs five measurements to be fixed (a diagonal splits it into two triangles). Special quadrilaterals need fewer, because their properties supply the rest: opposite sides of a parallelogram are equal, the diagonals of a rhombus cut each other in half at right angles, every angle of a rectangle is 90°.",
+    "method": "Build it as triangles: draw one triangle from the data, then fix the last corner with two arcs or a ray. To find a length or angle of the finished figure, use the property the construction relied on.",
+    "alternatives": [
+     {
+      "id": "two-triangles",
+      "title": "Two triangles",
+      "kind": "conceptual",
+      "text": [
+       "Draw a diagonal: the quadrilateral is two triangles sharing it.",
+       "That is why the angles add up to 2 × 180° = 360°, and why a quadrilateral is constructed one triangle at a time."
+      ]
+     }
+    ]
+   },
+   "fingerprint": "3f2d6f6d",
+   "validation": {
+    "family": "cnquad",
+    "deterministic": {
+     "checked": 400,
+     "failures": []
+    },
+    "property": {
+     "cases": 400,
+     "failures": []
+    },
+    "boundary": {
+     "cases": 16,
+     "failures": []
+    },
+    "excluded": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "cnbis",
+   "version": "1.0.0",
+   "title": "Perpendicular and angle bisectors: what they give (Class 9)",
+   "competency": "MATH.geometry.constructions-bisectors",
+   "skill": "MATH.geometry.constructions-bisectors",
+   "type": "fraction",
+   "multipleChoice": true,
+   "domain": [
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     170
+    ],
+    [
+     0,
+     8
+    ]
+   ],
+   "poolSize": 96,
+   "excluded": [],
+   "difficulty": {
+    "1": 28,
+    "2": 52,
+    "3": 16
+   },
+   "examples": [
+    "gen:cnbis:1,1,1",
+    "gen:cnbis:3,80,0:mc",
+    "gen:cnbis:0,3,8",
+    "gen:cnbis:1,3,2:mc",
+    "gen:cnbis:4,2,1",
+    "gen:cnbis:4,5,0:mc"
+   ],
+   "explanations": [
+    "half-sum-wrong (procedural): The two angles were added without halving.",
+    "half-gap-only (conceptual): Half the gap between the rays was found, but the bisector is measured from OA: add the lower ray's angle.",
+    "half-top (procedural): The larger angle was halved; the bisector halves the angle between the two rays, not the angle from OA.",
+    "subtracted (conceptual): Bisecting halves an angle; it does not take a fixed amount away.",
+    "bisected-once (procedural): Each bisection halves the angle again; count every halving.",
+    "added (procedural): AM and MP meet at a right angle, so PA² = AM² + MP²; they are not simply added.",
+    "pm-only (conceptual): PM is how far P is from AB, not from A.",
+    "no-root (procedural): That is PA², not PA.",
+    "half-only (conceptual): ∠COD is on the other side of OC; it is 180° take away ∠AOC.",
+    "no-half (procedural): OC halves ∠AOB, so ∠AOC is half of it before taking it from 180°.",
+    "diameter (conceptual): AC is a diameter of the circle (the right angle stands on it); the radius is half of it.",
+    "half-leg (procedural): The centre is the middle of the hypotenuse, not of a shorter side."
+   ],
+   "teach": {
+    "idea": "Every point on the perpendicular bisector of AB is equally far from A and B, and every point on the bisector of an angle is equally far from its two arms. Compasses find these lines by making equal distances.",
+    "method": "To bisect an angle, cut both arms with one arc from the corner, then draw equal arcs from those two points; the line from the corner through their crossing halves the angle. Angles such as 75° or 105° are halfway between two angles you can already construct (60° and 90°, 90° and 120°).",
+    "alternatives": [
+     {
+      "id": "halfway",
+      "title": "Halfway between two rays",
+      "kind": "procedural",
+      "text": [
+       "Find the angle between the two rays: the larger take away the smaller.",
+       "Halve it, and add the smaller ray's angle: that is where the bisector points, measured from the first arm."
+      ]
+     }
+    ]
+   },
+   "fingerprint": "0f470521",
+   "validation": {
+    "family": "cnbis",
+    "deterministic": {
+     "checked": 96,
+     "failures": []
+    },
+    "property": {
+     "cases": 400,
+     "failures": []
+    },
+    "boundary": {
+     "cases": 12,
+     "failures": []
+    },
+    "excluded": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "cnroot",
+   "version": "1.0.0",
+   "title": "√n on the number line: the right triangle, the spiral and the semicircle (Class 9)",
+   "competency": "MATH.number.root-length-construction",
+   "skill": "MATH.number.root-length-construction",
+   "type": "fraction",
+   "multipleChoice": true,
+   "domain": [
+    [
+     0,
+     4
+    ],
+    [
+     1,
+     20
+    ],
+    [
+     0,
+     7
+    ]
+   ],
+   "poolSize": 135,
+   "excluded": [],
+   "difficulty": {
+    "1": 60,
+    "2": 61,
+    "3": 14
+   },
+   "examples": [
+    "gen:cnroot:0,4,1",
+    "gen:cnroot:0,7,1:mc",
+    "gen:cnroot:1,4,1",
+    "gen:cnroot:1,7,1:mc",
+    "gen:cnroot:3,6,0",
+    "gen:cnroot:3,11,0:mc"
+   ],
+   "explanations": [
+    "added-then-squared (procedural): Each side is squared first, then the squares are added; (a + b)² is too big.",
+    "added-lengths (conceptual): OB is the hypotenuse of a right triangle, so OB² = OA² + AB²; the lengths are not simply added.",
+    "subtracted-lengths (conceptual): AB² = n − OA²: the square of OA is taken away, not OA itself.",
+    "no-root (procedural): That is AB², not AB.",
+    "diameter (conceptual): AC is the diameter; the radius is half of it.",
+    "forgot-bc (procedural): AC is AB and BC together: the 1 cm must be added before halving.",
+    "radius (conceptual): That is OA, the radius; B is 1 cm in from C, so OB is the radius take away 1.",
+    "doubled (procedural): One unit side adds 1 to the square, not doubles it.",
+    "plus-two (procedural): The side is 1 unit, and 1² = 1: the square grows by 1."
+   ],
+   "teach": {
+    "idea": "In a right triangle, hypotenuse² = side² + side². So a right triangle with sides 2 and 1 has a hypotenuse of √5. Swing that hypotenuse down onto the number line with compasses and you have marked √5 exactly.",
+    "method": "To mark √n: write n as a² + b² (or a² + 1 for the spiral). Take OA = a on the line, construct a perpendicular AB = b at A, and with centre O and radius OB draw an arc to the line. The point it reaches is √n.",
+    "alternatives": [
+     {
+      "id": "swing",
+      "title": "Swing the slanting side down",
+      "kind": "conceptual",
+      "text": [
+       "The slanting side OB cannot be measured with a ruler marked in whole units, but compasses can carry it.",
+       "Open them from O to B and turn the arc down to the number line: the length stays the same, so the point is √n from 0."
+      ]
+     },
+     {
+      "id": "semicircle",
+      "title": "The semicircle way",
+      "kind": "conceptual",
+      "text": [
+       "For √x: AB = x and BC = 1 on a line, a semicircle on AC, and a perpendicular at B up to the semicircle at D.",
+       "With centre O, OD is the radius (x + 1)/2 and OB = (x − 1)/2, so BD² = OD² − OB² = x."
+      ]
+     }
+    ]
+   },
+   "fingerprint": "374652f7",
+   "validation": {
+    "family": "cnroot",
+    "deterministic": {
+     "checked": 135,
+     "failures": []
+    },
+    "property": {
+     "cases": 400,
+     "failures": []
+    },
+    "boundary": {
+     "cases": 12,
+     "failures": []
+    },
+    "excluded": 0,
+    "ok": true
+   }
+  },
+  {
+   "id": "cnscl",
+   "version": "1.0.0",
+   "title": "A triangle similar to a given one at a scale factor (Class 10)",
+   "competency": "MATH.geometry.scaled-construction",
+   "skill": "MATH.geometry.scaled-construction",
+   "type": "fraction",
+   "multipleChoice": true,
+   "domain": [
+    [
+     0,
+     3
+    ],
+    [
+     0,
+     14
+    ],
+    [
+     1,
+     9
+    ],
+    [
+     2,
+     9
+    ]
+   ],
+   "poolSize": 188,
+   "excluded": [],
+   "difficulty": {
+    "1": 36,
+    "2": 112,
+    "3": 40
+   },
+   "examples": [
+    "gen:cnscl:1,0,4,9",
+    "gen:cnscl:1,0,7,5:mc",
+    "gen:cnscl:0,14,4,7",
+    "gen:cnscl:2,0,9,7:mc",
+    "gen:cnscl:0,6,3,2",
+    "gen:cnscl:0,8,9,8:mc"
+   ],
+   "explanations": [
+    "upside-down (conceptual): The scale factor was used upside down; the new side is 9/7 of the old one, so divide by 7 and multiply by 9.",
+    "added (procedural): The difference between the numbers of the scale factor was added; scaling multiplies.",
+    "smaller (procedural): You need both B_m and B_n on the ray, so mark as many points as the larger of the two numbers.",
+    "both (procedural): The steps are counted along one ray; B_m and B_n are on it together, not one after the other.",
+    "swapped (conceptual): The parallel goes through the point for the top number (the new triangle's share); the bottom number is the one joined to C."
+   ],
+   "teach": {
+    "idea": "Equal steps along a ray, joined to C, and a line parallel to that join cut BC in the same ratio (the basic proportionality theorem). So the parallel through step m, when step n is joined to C, makes BC′ exactly m/n of BC.",
+    "method": "For a scale factor m/n: draw a ray BX at an acute angle below BC, mark the larger of m and n equal steps on it, join B_n to C, and draw the line through B_m parallel to B_nC to meet BC (extended if m > n) at C′. Then draw the line through C′ parallel to CA to meet BA at A′.",
+    "alternatives": [
+     {
+      "id": "shares",
+      "title": "Shares of a side",
+      "kind": "procedural",
+      "text": [
+       "The scale factor m/n means: cut each side into n equal shares and take m of them.",
+       "Divide the side by n to find one share, then multiply by m."
+      ]
+     }
+    ]
+   },
+   "fingerprint": "5da590a2",
+   "validation": {
+    "family": "cnscl",
+    "deterministic": {
+     "checked": 188,
+     "failures": []
+    },
+    "property": {
+     "cases": 400,
+     "failures": []
+    },
+    "boundary": {
+     "cases": 16,
+     "failures": []
+    },
+    "excluded": 0,
+    "ok": true
+   }
   }
  ]
 }

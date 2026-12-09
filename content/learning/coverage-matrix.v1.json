@@ -43,11 +43,11 @@
    "disputed": 6
   },
   "families": {
-   "count": 1119,
-   "problems": 353560,
+   "count": 1125,
+   "problems": 354914,
    "answerTypes": {
-    "integer": 433,
-    "fraction": 158,
+    "integer": 435,
+    "fraction": 162,
     "set": 27,
     "choice": 177,
     "exact": 128,
@@ -60,9 +60,9 @@
     "matrix": 12,
     "roots": 5
    },
-   "withPictures": 316,
+   "withPictures": 322,
    "withEverydayForm": 775,
-   "withAlternatives": 1081
+   "withAlternatives": 1087
   },
   "modules": 345,
   "writtenTasks": 379,
@@ -80,8 +80,8 @@
    "ambiguous": 0
   },
   "poolSufficiency": {
-   "modulesWithPools": 337,
-   "sufficient": 337,
+   "modulesWithPools": 343,
+   "sufficient": 343,
    "insufficient": 0
   },
   "educatorPart": {
@@ -4121,7 +4121,7 @@
     6,
     6
    ],
-   "mode": "educator-marked",
+   "mode": "automatic",
    "met": {
     "graph": true,
     "relations": true,
@@ -4139,7 +4139,9 @@
    "missing": [
     "review"
    ],
-   "families": [],
+   "families": [
+    "cnbas"
+   ],
    "writtenTasks": 8,
    "complete": true
   },
@@ -4318,7 +4320,7 @@
     8,
     8
    ],
-   "mode": "educator-marked",
+   "mode": "automatic",
    "met": {
     "graph": true,
     "relations": true,
@@ -4336,7 +4338,9 @@
    "missing": [
     "review"
    ],
-   "families": [],
+   "families": [
+    "cnquad"
+   ],
    "writtenTasks": 6,
    "complete": true
   },
@@ -4347,7 +4351,7 @@
     7,
     7
    ],
-   "mode": "educator-marked",
+   "mode": "automatic",
    "met": {
     "graph": true,
     "relations": true,
@@ -4365,7 +4369,9 @@
    "missing": [
     "review"
    ],
-   "families": [],
+   "families": [
+    "cntri"
+   ],
    "writtenTasks": 7,
    "complete": true
   },
@@ -4376,7 +4382,7 @@
     9,
     9
    ],
-   "mode": "educator-marked",
+   "mode": "automatic",
    "met": {
     "graph": true,
     "relations": true,
@@ -4394,7 +4400,9 @@
    "missing": [
     "review"
    ],
-   "families": [],
+   "families": [
+    "cnbis"
+   ],
    "writtenTasks": 6,
    "complete": true
   },
@@ -4960,7 +4968,7 @@
     10,
     10
    ],
-   "mode": "educator-marked",
+   "mode": "automatic",
    "met": {
     "graph": true,
     "relations": true,
@@ -4978,7 +4986,9 @@
    "missing": [
     "review"
    ],
-   "families": [],
+   "families": [
+    "cnscl"
+   ],
    "writtenTasks": 4,
    "complete": true
   },
@@ -9034,7 +9044,7 @@
     9,
     9
    ],
-   "mode": "educator-marked",
+   "mode": "automatic",
    "met": {
     "graph": true,
     "relations": true,
@@ -9052,7 +9062,9 @@
    "missing": [
     "review"
    ],
-   "families": [],
+   "families": [
+    "cnroot"
+   ],
    "writtenTasks": 4,
    "complete": true
   },

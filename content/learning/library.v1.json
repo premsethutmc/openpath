@@ -77477,6 +77477,14 @@
     }
    ]
   },
+  "MATH.geometry.basic-constructions": {
+   "family": "cnbas",
+   "version": "1.0.0"
+  },
+  "MATH.geometry.construction-triangles": {
+   "family": "cntri",
+   "version": "1.0.0"
+  },
   "MATH.reasoning.proof-intro": {
    "family": "akthink",
    "version": "1.0.0"
@@ -77494,6 +77502,22 @@
      "version": "1.0.0"
     }
    ]
+  },
+  "MATH.geometry.constructions-bisectors": {
+   "family": "cnbis",
+   "version": "1.0.0"
+  },
+  "MATH.geometry.scaled-construction": {
+   "family": "cnscl",
+   "version": "1.0.0"
+  },
+  "MATH.geometry.construction-quadrilaterals": {
+   "family": "cnquad",
+   "version": "1.0.0"
+  },
+  "MATH.number.root-length-construction": {
+   "family": "cnroot",
+   "version": "1.0.0"
   },
   "MATH.reasoning.mathematical-induction": {
    "family": "aind",
