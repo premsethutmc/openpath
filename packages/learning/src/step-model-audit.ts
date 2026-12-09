@@ -35,6 +35,8 @@ export const CLAUDE_FAMILIES: readonly string[] = [
   "aqgst", "aqrd", "aqshare", "pint", "subst",
   // constructions (9 Dec 2026): written to the contract from the start
   "cnbas", "cntri", "cnquad", "cnbis", "cnroot", "cnscl",
+  // 9 Dec 2026: reasoning families written to the contract (counting strategies, winning strategies, irrationality proofs, justification)
+  "aacstr", "afwin", "afwhy", "airrn", "airrs", "asjust",
 ];
 /** Every migrated family: Claude's (above) and Codex's (step-model-codex.ts). */
 export const STEP_MODEL_FAMILIES: readonly string[] = [...CLAUDE_FAMILIES, ...CODEX_FAMILIES];

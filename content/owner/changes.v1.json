@@ -41,6 +41,35 @@
   },
   {
    "date": "2026-12-09",
+   "status": "built",
+   "pr": 513,
+   "title": "Proofs, number games, justifying answers and counting strategies now have their own questions and lessons",
+   "what": "Four skills that had few or no questions now have questions OpenPath makes and marks itself, and a lesson to learn them step by step. Class 1 counting strategies (count on, count in 2s, count again), which had no content at all: the child jumps along a number line and adds pairs of socks before answering. Class 6 winning strategies in take-away games: who wins, the winning move, and why the rule works for every move. Class 9–10 proofs that √2 and similar numbers are irrational: the next line of the proof, the prime that clashes, a number that shows a step is false. Class 12 justifying a solution that joins several ideas: the right reason for a maximum, an area, a system of equations, and why a few examples prove nothing.",
+   "links": [
+    {
+     "label": "Class 1: quick ways to count",
+     "href": "/year/#try-skill=MATH.reasoning.explain-counting"
+    },
+    {
+     "label": "Class 6: winning strategies",
+     "href": "/year/#try-skill=MATH.reasoning.winning-strategies"
+    },
+    {
+     "label": "Class 9–10: irrationality proofs",
+     "href": "/year/#try-skill=MATH.number.irrationality-proofs"
+    },
+    {
+     "label": "Class 12: justifying a solution",
+     "href": "/year/#try-skill=MATH.reasoning.synthesis"
+    },
+    {
+     "label": "Owner review",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
    "status": "waiting for approval",
    "title": "The question after a lesson now tests the step that went wrong",
    "what": "When a child slips on one step of a problem and gets a lesson for it, the question they answer on their own afterwards now uses that same step (for example, a word problem where they must choose between HCF and LCM, not just an LCM sum). Before, that question could come out right even if the lesson had not worked, so it proved nothing. When no such question is left, the app asks the same question as before.",

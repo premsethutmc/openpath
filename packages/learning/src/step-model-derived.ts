@@ -135,6 +135,8 @@ export const DERIVED_FAMILIES: readonly string[] = [
   "avrsub", "acp2r", "anmod", "ahrec", "akodd", "avrem", "asadd3", "asaddp",
   // 9 Dec 2026: the construction families, derived from the start
   "cnbas", "cntri", "cnquad", "cnbis", "cnroot", "cnscl",
+  // 9 Dec 2026: new reasoning families, written to derived@1 from the start
+  "aacstr", "afwin", "afwhy", "airrn", "airrs", "asjust",
 ];
 
 export interface DerivedCheck { id: string; checked: number; underived: number; nary: number; first: string | null; error?: string }
