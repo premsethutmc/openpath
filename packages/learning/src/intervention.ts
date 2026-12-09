@@ -1149,9 +1149,62 @@ export const blockCheck = (m: Module, st: Strategy, records: LearnerRecords): st
   const unit = unitOfStrategy(m, st);
   if (alignmentActive(m, st, records) && !unit) return questionForRequirement(m, "check", records, id => followupCompatible(m, st, id, records));
   if (unit) return freshTableCheck(m, st, records, unitCheck(m, unit, records, st));
-  const check = keyboardOffered(st.check) && !answered(records, st.check) && withinGrade(records, st.check) ? st.check : fromPool(m, "check", records);
+  const own = keyboardOffered(st.check) && !answered(records, st.check) && withinGrade(records, st.check) ? st.check : null;
+  const usual = own ?? fromPool(m, "check", records);
+  const check = slippedStepCheck(m, records, usual) ?? usual;
   return freshTableCheck(m, st, records, check);
 };
+/**
+ * check-on-slipped-step@1: the check alone after a lesson is a question whose worked steps include the step the learner got wrong
+ * (the same operation on the taught skill, or the same exact calculation), when one is left; else the usual check. Why: a check
+ * that never uses the slipped step (an LCM sum after "HCF where the LCM was asked") comes out right whether or not the lesson
+ * worked, so it cannot prove the repair. The slipped steps are read from the learner's own wrong answers alone before the lesson
+ * (their questions' steps on the taught skill). The usual check is kept when it uses one of them; otherwise the first fresh check
+ * question that uses the most of them; none: the usual check.
+ */
+const stepSigCache = new Map<string, string[]>();
+function stepSignatures(qid: string, skill: string): string[] {
+  const id = qid.replace(/:(mc|w)$/, ""), key = `${id}|${skill}`;
+  let sigs = stepSigCache.get(key);
+  if (!sigs) {
+    const target = (c: string) => (graph.byId.has(c) ? graph.evidenceTarget(c) : c);
+    let steps: ReturnType<typeof questionSteps> = [];
+    try { steps = questionSteps(id); } catch { steps = []; }
+    sigs = [...new Set(steps.filter((s) => target(s.uses ?? s.competency) === skill).map((s) => opKey({ ...s, competency: skill }) ?? `${skill}|${s.op}`))];
+    stepSigCache.set(key, sigs);
+  }
+  return sigs;
+}
+/** check-on-slipped-step@1: the taught skill's steps in the learner's wrong answers alone just before its latest lesson */
+export function slippedSteps(m: Module, records: LearnerRecords): Set<string> {
+  const skill = graph.byId.has(m.competency) ? graph.evidenceTarget(m.competency) : m.competency;
+  const taught = records.teaching.filter((t) => t.competency === m.competency);
+  const last = taught.at(-1);
+  if (!last) return new Set();
+  const from = taught.at(-2)?.at ?? "";
+  const wrong = records.attempts.filter((a) => a.at < last.at && a.at > from && independentAttempt(a) && !rightAnswer(a)).slice(-3);
+  return new Set(wrong.flatMap((a) => stepSignatures(a.questionId, skill)));
+}
+/** a question that uses the slipped steps (the most of them first) when `usual` uses none (null: keep `usual`). Not for times-table facts: freshTableCheck
+ *  already keeps a fact check off the facts the guide showed, and a fact the guide worked through proves nothing. */
+function slippedStepCheck(m: Module, records: LearnerRecords, usual: string | null, ok: (id: string) => boolean = () => true): string | null {
+  if (m.competency === MT) return null;
+  const slipped = slippedSteps(m, records);
+  if (!slipped.size) return null;
+  const skill = graph.byId.has(m.competency) ? graph.evidenceTarget(m.competency) : m.competency;
+  const covers = (id: string) => stepSignatures(id, skill).filter((s) => slipped.has(s)).length;
+  const seen = new Set([...records.attempts, ...records.unresolved, ...(records.pending ?? [])].map((a) => exposureKey(a.questionId)));
+  for (const key of taughtExposureKeys(records)) seen.add(key);
+  // the usual check already uses a slipped step: keep it
+  if (usual && covers(usual) > 0) return null;
+  let best: string | null = null, bestScore = 0;
+  if (m.pool) for (const id of gradeFirst(records, modulePhasePool(m, "check"))) {
+    if (seen.has(exposureKey(id)) || quarantined(id) || !withinGrade(records, id) || !keyboardOffered(id) || question(id).competency !== m.competency || !ok(id)) continue;
+    const score = covers(id);
+    if (score > bestScore) { best = id; bestScore = score; if (score === slipped.size) break; }
+  }
+  return best;
+}
 /**
  * same-skill@1 + freshness@2: the check alone after a scoped explanation is a question inside the taught scope that is not the same
  * problem (relabelled or in another format) as anything shown or answered: the explanation's own check first, else a fresh one of the
@@ -1167,8 +1220,10 @@ export function unitCheck(m: Module, unit: SkillUnit, records: LearnerRecords, s
   const target = st?.addresses ?? hypothesesFor(m.competency, records).filter((h) => h.status === "established" && h.claim).at(-1)?.claim?.explanation ?? null;
   const suspects = target ? [target] : suspectedErrors(records, unit.accepts);
   const shows = (id: string) => !suspects.length || suspects.some((b) => probeReading(id.replace(/:(mc|w)$/, ""), b).discriminates);
-  if (st && fresh(st.check) && shows(st.check) && !answered(records, st.check) && withinGrade(records, st.check) && !quarantined(st.check)) return st.check;
-  return questionForRequirement(m, "check", records, (id) => fresh(id) && shows(id)) ?? questionForRequirement(m, "check", records, fresh);
+  const own = st && fresh(st.check) && shows(st.check) && !answered(records, st.check) && withinGrade(records, st.check) && !quarantined(st.check) ? st.check : null;
+  const usual = own ?? questionForRequirement(m, "check", records, (id) => fresh(id) && shows(id)) ?? questionForRequirement(m, "check", records, fresh);
+  // check-on-slipped-step@1, inside the taught scope
+  return slippedStepCheck(m, records, usual, (id) => fresh(id) && shows(id)) ?? usual;
 }
 /** the modelled errors the learner's latest wrong answer alone (within `accepts`) matches (#110 recheck@2) */
 export function suspectedErrors(records: LearnerRecords, accepts: (id: string) => boolean): string[] {

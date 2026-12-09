@@ -41,3 +41,14 @@ test("after a lesson on the problem's own skill, a question alone comes before t
   assert.ok(r.rows.slice(lesson + 1, back).some((x) => x.qid && x.activity !== "guided" && x.right === true), "a question answered alone between the lesson and the return");
   assert.equal(r.score.passed, true, r.score.failure ?? "");
 });
+
+test("check-on-slipped-step@1: after the lesson, the check alone uses the step the learner slipped on", () => {
+  // HCF given where the word problem needs the LCM: the old check (an LCM sum) never asks which one is needed, so it could not
+  // prove the lesson worked. The check is now a word problem that makes the learner choose, and it comes out right.
+  const r = recover(6, "gen:aghlw:3,20,28", "hcfLcmSwap");
+  assert.deepEqual(r.lessons, ["MATH.number.hcf-lcm"]);
+  const lesson = r.rows.findIndex((x) => !x.qid && x.prompt.startsWith("LESSON "));
+  const check = r.rows.find((x, i) => i > lesson && x.qid && x.activity === "check");
+  assert.ok(check && check.qid!.startsWith("gen:aghlw:") && check.right === true, `check: ${check?.qid}`);
+  assert.equal(r.score.passed, true, r.score.failure ?? ""); assert.ok(r.score.questionsToRecovery! <= QUESTION_BUDGET);
+});
