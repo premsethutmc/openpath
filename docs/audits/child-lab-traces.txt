@@ -480,7 +480,7 @@ learning: assumed: the first lesson on the slip's skill repairs it
   4 d0 recovery→number.integer-multiply   chapter        «LESSON worked_steps» {integer-multiply=exposure matrices=exposure}
   5 d0 recovery→number.integer-multiply   guided       gen:aiintx:1,-9,9,45,-3 → -66 ✓ [computed] «Work out (−9) × 9 − 45 ÷ (−3).» {integer-multiply=guided matrices=exposure}
   6 d0 recovery→number.integer-multiply   check        gen:aiintx:0,2,-2,-8,9 → -76 ✓ [computed] «Work out 2 × (−2) + (−8) × 9.» {integer-multiply=guided matrices=exposure}
-  7 d0 recovery→number.integer-multiply   verify       gen:ajimul:-13,-9 → 117 ✓ [computed] «−13 × (−9) = ?» {integer-multiply=independent matrices=exposure}
+  7 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,9,9,-48,6 → 89 ✓ [computed] «Work out 9 × 9 − (−48) ÷ 6.» {integer-multiply=independent matrices=exposure}
   8 d0 recovery                           return       gen:apmmul:-3,-3,1,-2,4,-1,5,0 → [[-27, 3], [-6, -1]] ✓ [computed] «A = [[−3, −3], [1, −2]] and B = [[4, −1], [5, 0]]. Find AB, written as» {integer-multiply=independent matrices=guided}
   9 d0 recovery                           investigate  gen:apmmul:-3,0,-1,-1,-1,-2,4,-2 → [[3, 6], [-3, 4]] ✓ [computed] «A = [[−3, 0], [−1, −1]] and B = [[−1, −2], [4, −2]]. Find AB, written » {integer-multiply=independent matrices=guided}
  10 d0 recovery                           investigate  gen:apmlin:3,0,-2,1,3,-3,5,-3,4,2 → ? · [unsupported] «A = [[5, −3], [4, 2]] and B = [[−1, 0], [13, −7]]. Find the matrix X s» {integer-multiply=independent matrices=guided}
@@ -509,10 +509,10 @@ learning: assumed: no lesson repairs anything
   6 d0 recovery→number.integer-multiply   check        gen:aiintx:0,2,-2,-8,9 → 76 ✗ [computed: signMul] «Work out 2 × (−2) + (−8) × 9.» {integer-multiply=exposure matrices=exposure}
   7 d0 recovery→number.integer-multiply   chapter        «LESSON number_line» {integer-multiply=exposure matrices=exposure}
   8 d0 recovery→number.integer-multiply   guided       gen:aiintx:0,-4,4,-7,9 → 79 ✗ [computed: signMul] «Work out (−4) × 4 + (−7) × 9.» {integer-multiply=exposure matrices=exposure}
-  9 d0 recovery→number.integer-multiply   check        gen:aiintx:1,-8,-8,-54,9:mc → A ✗ [computed: signMul] «Work out (−8) × (−8) − (−54) ÷ 9. Choose one.» {integer-multiply=exposure matrices=exposure}
+  9 d0 recovery→number.integer-multiply   check        gen:aiintx:1,3,-6,-52,-4 → 5 ✗ [computed: signMul] «Work out 3 × (−6) − (−52) ÷ (−4).» {integer-multiply=exposure matrices=exposure}
  10 d0 recovery→number.integer-multiply   chapter        «LESSON sign_table» {integer-multiply=exposure matrices=exposure}
  11 d0 recovery→number.integer-multiply   guided       gen:aiintx:1,3,-7,-54,6 → 12 ✗ [computed: signMul] «Work out 3 × (−7) − (−54) ÷ 6.» {integer-multiply=exposure matrices=exposure}
- 12 d0 recovery→number.integer-multiply   check        gen:aiintx:1,3,-6,-52,-4 → 5 ✗ [computed: signMul] «Work out 3 × (−6) − (−52) ÷ (−4).» {integer-multiply=exposure matrices=exposure}
+ 12 d0 recovery→number.integer-multiply   check        gen:ajimul:-13,2 → 26 ✗ [computed: signMul] «−13 × 2 = ?» {integer-multiply=exposure matrices=exposure}
  13 d0 recovery→number.integer-multiply   guided/together gen:ajimul:3,-3:mc → A ✗ [computed: signMul] «3 × (−3) = ? Choose one.» {integer-multiply=exposure matrices=exposure}
  14 d0 recovery→number.integer-multiply   check        gen:ajimul:4,-8 → 32 ✗ [computed: signMul] «4 × (−8) = ?» {integer-multiply=exposure matrices=exposure}
  15 d0 recovery→number.integer-multiply   guided/together gen:ajimul:3,-2 → 6 ✗ [computed: signMul] «3 × (−2) = ?» {integer-multiply=exposure matrices=exposure}
@@ -1016,8 +1016,8 @@ learning: assumed: the first lesson on the slip's skill repairs it
   2 d0 recovery                           investigate  gen:agbod:0,15,5,3 → 60 ✗ [computed: leftToRight] «Work out 15 + 5 × 3.» {order-of-operations=exposure}
   3 d0 recovery→number.order-of-operations chapter        «LESSON tree» {order-of-operations=exposure}
   4 d0 recovery→number.order-of-operations guided       gen:agbod:3,9,4,3 → 8 ✓ [computed] «Work out 9 − 4 + 3.» {order-of-operations=guided}
-  5 d0 recovery→number.order-of-operations check        gen:agbod:5,14,9,4:mc → B ✓ [computed] «Work out 14 × (9 − 4). Choose one.» {order-of-operations=guided}
-  6 d0 recovery→number.order-of-operations verify       gen:agbod:0,30,12,3 → 66 ✓ [computed] «Work out 30 + 12 × 3.» {order-of-operations=independent}
+  5 d0 recovery→number.order-of-operations check        gen:agbod:0,30,12,3 → 66 ✓ [computed] «Work out 30 + 12 × 3.» {order-of-operations=guided}
+  6 d0 recovery→number.order-of-operations verify       gen:agbod:5,11,10,5 → 55 ✓ [computed] «Work out 11 × (10 − 5).» {order-of-operations=independent}
   7 d0 recovery                           return       gen:agbod:0,2,3,4 → 14 ✓ [computed] «Work out 2 + 3 × 4.» {order-of-operations=independent}
   8 d0 recovery                           investigate  gen:agbod:0,12,6,5 → 42 ✓ [computed] «Work out 12 + 6 × 5.» {order-of-operations=independent}
   9 d0 recovery                           investigate  gen:agwrite:1,33,4,4 → B ✓ [computed] «Farhan has ₹33 and buys 4 pens costing ₹4 each. How many rupees are le» {order-of-operations=independent}
@@ -1041,18 +1041,21 @@ learning: assumed: no lesson repairs anything
   2 d0 recovery                           investigate  gen:agbod:0,15,5,3 → 60 ✗ [computed: leftToRight] «Work out 15 + 5 × 3.» {order-of-operations=exposure}
   3 d0 recovery→number.order-of-operations chapter        «LESSON tree» {order-of-operations=exposure}
   4 d0 recovery→number.order-of-operations guided       gen:agbod:3,9,4,3 → 8 ✓ [computed] «Work out 9 − 4 + 3.» {order-of-operations=guided}
-  5 d0 recovery→number.order-of-operations check        gen:agbod:5,14,9,4:mc → B ✓ [computed] «Work out 14 × (9 − 4). Choose one.» {order-of-operations=guided}
-  6 d0 recovery→number.order-of-operations verify       gen:agbod:0,30,12,3 → 126 ✗ [computed: leftToRight] «Work out 30 + 12 × 3.» {order-of-operations=guided}
-  7 d0 recovery→number.order-of-operations check        gen:agbod:2,17,2,7 → 133 ✓ [computed] «Work out (17 + 2) × 7.» {order-of-operations=guided}
-  8 d0 recovery→number.order-of-operations verify       gen:agbod:5,11,10,5 → 55 ✓ [computed] «Work out 11 × (10 − 5).» {order-of-operations=guided}
-  9 d0 recovery→number.order-of-operations verify       gen:agbod:3,20,10,7:mc → D ✓ [computed] «Work out 20 − 10 + 7. Choose one.» {order-of-operations=guided}
- 10 d0 recovery→number.order-of-operations verify       gen:agbod:5,20,9,3 → 120 ✓ [computed] «Work out 20 × (9 − 3).» {order-of-operations=guided}
- 11 d0 recovery→number.order-of-operations verify       gen:agwrite:2,17,11,3 → A ✓ [computed: leftToRight] «A hall has 3 rows of chairs. Each row has 17 red chairs and 11 blue ch» {order-of-operations=guided}
- 12 d0 recovery→number.order-of-operations verify       gen:agterm:59,0 → 6 ✗ [computed: leftToRight] «How many terms does the expression (7 + 5) × 9 + (4 + 2) × 3 + 40 ÷ 4 » {order-of-operations=guided}
- 13 d0 recovery→number.order-of-operations check        gen:agwrite:4,10,12,4 → B ✗ [computed: leftToRight] «Anu has 10 stickers. A packet of 12 stickers is shared equally among 4» {order-of-operations=guided}
- 14 d0 recovery→number.order-of-operations guided/together gen:agbod:0,6,7,3:mc → D ✗ [computed: leftToRight] «Work out 6 + 7 × 3. Choose one.» {order-of-operations=guided}
- 15 d0 recovery→number.order-of-operations check        gen:agbod:2,8,7,5 → 75 ✓ [computed] «Work out (8 + 7) × 5.» {order-of-operations=guided}
- 16 d0 recovery                           return       gen:agbod:0,2,3,4 → 20 ✗ [computed: leftToRight] «Work out 2 + 3 × 4.» {order-of-operations=guided}
- 17 d0 recovery                           return       gen:agbod:0,2,3,4 → 20 ✗ [computed: leftToRight] «Work out 2 + 3 × 4.» {order-of-operations=guided}
- 18 d0 recovery                           escalate       «This problem has been tried several times after the extra work, and it is still not coming out. That is not a » {order-of-operations=guided}
+  5 d0 recovery→number.order-of-operations check        gen:agbod:0,30,12,3 → 126 ✗ [computed: leftToRight] «Work out 30 + 12 × 3.» {order-of-operations=guided}
+  6 d0 recovery→number.order-of-operations chapter        «LESSON terms» {order-of-operations=guided}
+  7 d0 recovery→number.order-of-operations guided       gen:agbod:3,14,3,4 → 15 ✓ [computed] «Work out 14 − 3 + 4.» {order-of-operations=guided}
+  8 d0 recovery→number.order-of-operations check        gen:agbod:2,8,7,5 → 75 ✓ [computed] «Work out (8 + 7) × 5.» {order-of-operations=guided}
+  9 d0 recovery→number.order-of-operations verify       gen:agbod:0,28,6,2:mc → D ✗ [computed: leftToRight] «Work out 28 + 6 × 2. Choose one.» {order-of-operations=guided}
+ 10 d0 recovery→number.order-of-operations check        gen:agbod:2,17,2,7 → 133 ✓ [computed] «Work out (17 + 2) × 7.» {order-of-operations=guided}
+ 11 d0 recovery→number.order-of-operations verify       gen:agbod:5,11,10,5 → 55 ✓ [computed] «Work out 11 × (10 − 5).» {order-of-operations=guided}
+ 12 d0 recovery→number.order-of-operations verify       gen:agbod:3,20,10,7:mc → D ✓ [computed] «Work out 20 − 10 + 7. Choose one.» {order-of-operations=guided}
+ 13 d0 recovery→number.order-of-operations verify       gen:agbod:5,20,9,3 → 120 ✓ [computed] «Work out 20 × (9 − 3).» {order-of-operations=guided}
+ 14 d0 recovery→number.order-of-operations verify       gen:agwrite:2,17,11,3 → A ✓ [computed: leftToRight] «A hall has 3 rows of chairs. Each row has 17 red chairs and 11 blue ch» {order-of-operations=guided}
+ 15 d0 recovery→number.order-of-operations verify       gen:agterm:59,0 → 6 ✗ [computed: leftToRight] «How many terms does the expression (7 + 5) × 9 + (4 + 2) × 3 + 40 ÷ 4 » {order-of-operations=guided}
+ 16 d0 recovery→number.order-of-operations check        gen:agwrite:4,10,12,4 → B ✗ [computed: leftToRight] «Anu has 10 stickers. A packet of 12 stickers is shared equally among 4» {order-of-operations=guided}
+ 17 d0 recovery→number.order-of-operations guided/together gen:agbod:0,6,7,3:mc → D ✗ [computed: leftToRight] «Work out 6 + 7 × 3. Choose one.» {order-of-operations=guided}
+ 18 d0 recovery→number.order-of-operations check        gen:agbod:5,2,9,8:mc → B ✓ [computed] «Work out 2 × (9 − 8). Choose one.» {order-of-operations=guided}
+ 19 d0 recovery                           return       gen:agbod:0,2,3,4 → 20 ✗ [computed: leftToRight] «Work out 2 + 3 × 4.» {order-of-operations=guided}
+ 20 d0 recovery                           return       gen:agbod:0,2,3,4 → 20 ✗ [computed: leftToRight] «Work out 2 + 3 × 4.» {order-of-operations=guided}
+ 21 d0 recovery                           escalate       «This problem has been tried several times after the extra work, and it is still not coming out. That is not a » {order-of-operations=guided}
     end: terminal (escalate)
