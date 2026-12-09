@@ -12523,7 +12523,7 @@
    "kind": "help",
    "competency": "MATH.number.decimal-product",
    "title": "Dividing decimals",
-   "hash": "33d02289",
+   "hash": "d5e0be73",
    "source": "rule",
    "from": "steps",
    "classes": [

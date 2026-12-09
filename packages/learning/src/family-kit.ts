@@ -351,6 +351,8 @@ export type Def = {
      *  difference of cubes, alternate or co-interior angles): the fact that example uses, so every number it quotes is on
      *  screen. Still checked against the example (teaching-contract@1). Default: `idea`. */
     ideaFor?: (p: number[]) => string;
+    /** Dedicated worked example whose parameters demonstrate the chapter's whole method. */
+    chapterExamples?: number[][];
     alternatives?: TeachAlternative[];
     visual?: (p: number[]) => Visual | null;
     /** teaching-contract@1: the teaching for one concrete question. A family that gives it is taught instance by instance
