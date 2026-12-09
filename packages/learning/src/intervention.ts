@@ -259,6 +259,8 @@ function situationFirst(m: Module, id: string, records: LearnerRecords): string 
 export function questionForRequirement(m: Module, phase: "check" | "retention", records: LearnerRecords, accepts: (id: string) => boolean, placement: "enrolment" | "readiness" = "enrolment"): string | null {
   const seen = new Set([...records.attempts, ...records.unresolved, ...records.pending].map((a) => exposureKey(a.questionId)));
   for (const key of taughtExposureKeys(records)) seen.add(key);
+  // operation-worked@1: a one-step lesson's example, practice and check are kept for after that lesson, never used to find the step
+  for (const s of m.strategies) if (OPERATION_ONLY.has(s.id)) for (const id of [s.guided, s.check, ...s.screens.map((x) => x.instance ?? "")]) if (id) seen.add(exposureKey(id));
   const candidates = [...modulePhasePool(m, phase), ...(phase === "retention" ? m.retention : [...m.diagnostics, ...m.practice, ...m.strategies.map((s) => s.check)])];
   return (placement === "readiness" ? candidates : gradeFirst(records, candidates)).find((id) => !quarantined(id) && !seen.has(exposureKey(id)) && (placement === "readiness" || withinGrade(records, id))
     && question(id).competency === m.competency && accepts(id)) ?? null;
@@ -1184,6 +1186,8 @@ function freshTableCheck(m: Module, st: Strategy, records: LearnerRecords, id: s
 }
 /** The question for a block's check alone: the strategy's own check if the learner has never seen it, else a fresh one. */
 export const blockCheck = (m: Module, st: Strategy, records: LearnerRecords): string | null => {
+  // operation-worked@1: a one-step lesson is checked on its own check, the same step (a different step cannot show the slip)
+  if (OPERATION_ONLY.has(st.id) && keyboardOffered(st.check) && !answered(records, st.check) && withinGrade(records, st.check) && !quarantined(st.check)) return st.check;
   const unit = unitOfStrategy(m, st);
   if (alignmentActive(m, st, records) && !unit) return questionForRequirement(m, "check", records, id => followupCompatible(m, st, id, records));
   if (unit) return freshTableCheck(m, st, records, unitCheck(m, unit, records, st));
@@ -1389,6 +1393,9 @@ export function stepDeps(records: LearnerRecords): StepCheckDeps {
     if (!c) {
       const m = moduleFor(support);
       c = m ? [...new Set([...m.diagnostics, ...m.practice, ...m.strategies.map((x) => x.check), ...(["diagnostic", "practice", "check"] as const).flatMap((ph) => modulePhasePool(m, ph))])] : [];
+      // operation-worked@1: a one-step lesson's own example, practice and check are kept for after that lesson
+      const kept = new Set((m?.strategies ?? []).filter((x) => OPERATION_ONLY.has(x.id)).flatMap((x) => [x.guided, x.check, ...x.screens.map((sc) => sc.instance ?? "")]).filter(Boolean).map(exposureKey));
+      if (kept.size) c = c.filter((id) => !kept.has(exposureKey(id)));
       // a quick check on one step is the step as the problem does it: the plain calculation ("7 × 8 = ?") first, then other short
       // prompts, then word problems, and last a missing number (the step turned round) (stable: otherwise in the order they would be asked)
       const long = (id: string) => { try { const p = question(id).prompt; return promptStep(p, support) ? 0 : /\?\s*[×÷+−]|[×÷+−]\s*\?/.test(p) ? 3 : p.length > 60 ? 2 : 1; } catch { return 3; } };
