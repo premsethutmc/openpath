@@ -5,6 +5,8 @@ name: Rehearsal
 # Reports only: each class's JSON and Markdown report is uploaded as an artifact; nothing is committed or deployed and
 # no language model is called. Read the results with:
 #   gh run download <run id> -n rehearsal-ref-c<N> (or rehearsal-base-c<N>)
+# Each job also prints its JSON report, gzipped and base64-encoded, between REHEARSAL-JSON-BEGIN and
+# REHEARSAL-JSON-END in its log, for machines that can read job logs but not artifact storage.
 on:
   workflow_dispatch:
     inputs:
@@ -58,6 +60,13 @@ jobs:
       - if: steps.pick.outputs.sha != ''
         run: node --import tsx ../packages/learning/scripts/class10-rehearsal.ts --class ${{ matrix.class }} --seed ${{ inputs.seed }} --per-skill ${{ inputs.perSkill }} --jobs 2 --report-dir ../rehearsal-out
         working-directory: frontend
+      - if: steps.pick.outputs.sha != ''
+        name: Print the report into the log
+        run: |
+          echo REHEARSAL-JSON-BEGIN
+          gzip -c rehearsal-out/*.v1.json | base64 -w 0
+          echo
+          echo REHEARSAL-JSON-END
       - if: steps.pick.outputs.sha != ''
         uses: actions/upload-artifact@v7
         with:
