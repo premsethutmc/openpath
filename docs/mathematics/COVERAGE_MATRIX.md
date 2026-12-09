@@ -77,7 +77,7 @@ Competencies the curricula require: **345**; complete (criteria 1–11): **334**
 
 ## Question families
 
-1125 families, 354606 problems in release pools. Answer types: integer 436, fraction 158, set 27, choice 180, exact 128, interval 16, expression 31, tuple 112, mixed 7, ratio 3, antiderivative 10, matrix 12, roots 5. With a picture: 319; with an everyday (transfer) form: 780; with alternative explanations: 1087. Written (educator-marked) tasks: 379.
+1125 families, 354590 problems in release pools. Answer types: integer 436, fraction 158, set 27, choice 180, exact 128, interval 16, expression 31, tuple 112, mixed 7, ratio 3, antiderivative 10, matrix 12, roots 5. With a picture: 319; with an everyday (transfer) form: 780; with alternative explanations: 1087. Written (educator-marked) tasks: 379.
 
 ## Assessment diversity and pool sufficiency (distinct@1, depth@1)
 

@@ -4890,7 +4890,7 @@
    "kind": "card",
    "competency": "MATH.reasoning.explain-counting",
    "title": "Explain a counting strategy",
-   "hash": "7c59b3d4",
+   "hash": "263d1c21",
    "source": "rule",
    "from": "lesson",
    "classes": []
@@ -5095,7 +5095,7 @@
    "kind": "card",
    "competency": "MATH.reasoning.synthesis",
    "title": "Justify multi-concept problem solutions",
-   "hash": "cc1fba89",
+   "hash": "2f7310a2",
    "source": "rule",
    "from": "lesson",
    "classes": []
@@ -6035,7 +6035,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.explain-counting",
    "title": "Quick ways to count",
-   "hash": "f6cabebc",
+   "hash": "7fa3b940",
    "source": "rule",
    "from": "steps",
    "classes": []
@@ -20182,7 +20182,7 @@
    "kind": "help",
    "competency": "MATH.reasoning.synthesis",
    "title": "Justify a step in a multi-concept solution",
-   "hash": "df8f266d",
+   "hash": "6036a509",
    "source": "rule",
    "from": "steps",
    "classes": []

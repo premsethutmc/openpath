@@ -411,7 +411,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "03473064",
+   "contentHash": "b46f004d",
    "state": "draft",
    "history": [
     {
@@ -421,6 +421,14 @@
      "at": "2026-12-09T11:35:47.307Z",
      "contentHash": "03473064",
      "note": "added"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T12:44:30.561Z",
+     "contentHash": "b46f004d",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
   },
@@ -30841,7 +30849,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "3f65b71a",
+   "contentHash": "f0aa3926",
    "state": "draft",
    "history": [
     {
@@ -30851,6 +30859,14 @@
      "at": "2026-12-09T11:35:47.307Z",
      "contentHash": "3f65b71a",
      "note": "added"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T12:44:30.561Z",
+     "contentHash": "f0aa3926",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
   },
@@ -61476,7 +61492,7 @@
    "competency": "MATH.reasoning.explain-counting",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "0b6240cd",
+   "contentHash": "d4773230",
    "state": "draft",
    "history": [
     {
@@ -61486,6 +61502,14 @@
      "at": "2026-12-09T11:35:47.307Z",
      "contentHash": "0b6240cd",
      "note": "added"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T12:44:30.561Z",
+     "contentHash": "d4773230",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
   },
@@ -62278,7 +62302,7 @@
    "competency": "MATH.reasoning.synthesis",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "6dbd4037",
+   "contentHash": "ec6b5c21",
    "state": "draft",
    "history": [
     {
@@ -62288,6 +62312,14 @@
      "at": "2026-12-09T11:35:47.307Z",
      "contentHash": "6dbd4037",
      "note": "added"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T12:44:30.561Z",
+     "contentHash": "ec6b5c21",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
   },

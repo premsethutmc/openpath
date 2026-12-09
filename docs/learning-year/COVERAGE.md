@@ -1510,12 +1510,12 @@ Unsupported question type (0): .
 | afmkang: Making an angle on a protractor | `MATH.geometry.angle-measure` | 192 | 0 | 48/48/96 | `c53b0326` |
 | adbarmk: Drawing a bar graph from a table | `MATH.statistics.bar-charts` | 798 | 0 | 198/400/200 | `f0172fe2` |
 | aind: The inductive step, in numbers | `MATH.reasoning.mathematical-induction` | 107 | 0 | 50/40/17 | `1c0266f2` |
-| aacstr: Quick ways to count | `MATH.reasoning.explain-counting` | 138 | 0 | 107/31/0 | `03473064` |
+| aacstr: Quick ways to count | `MATH.reasoning.explain-counting` | 122 | 0 | 91/31/0 | `b46f004d` |
 | afwin: The winning move: answer your friend, or race to a number | `MATH.reasoning.winning-strategies` | 136 | 0 | 41/65/30 | `d94da8cc` |
 | afwhy: Who wins, and why the strategy always works | `MATH.reasoning.winning-strategies` | 126 | 0 | 17/109/0 | `cd80e8bb` |
 | airrn: Irrationality proofs in numbers: the prime that clashes, and a false step | `MATH.number.irrationality-proofs` | 129 | 0 | 25/60/44 | `36456053` |
 | airrs: Irrationality proofs: the next line, and isolating the surd | `MATH.number.irrationality-proofs` | 240 | 0 | 16/112/112 | `44973ccb` |
-| asjust: Justify a step in a multi-concept solution | `MATH.reasoning.synthesis` | 277 | 0 | 12/88/177 | `3f65b71a` |
+| asjust: Justify a step in a multi-concept solution | `MATH.reasoning.synthesis` | 277 | 0 | 12/88/177 | `f0aa3926` |
 
 ## Whole competency graph
 

@@ -77288,7 +77288,7 @@
       {
        "title": "The method",
        "text": [
-        "For groups, touch one group at a time and say the next number: 2, 4, 6, 8. To count on, say the number you know, then count one more for each new thing: 7 … 8, 9, 10."
+        "Choose the quick way that fits, then do it one step at a time. For groups, touch one group at a time and say the next number: 2, 4, 6, 8. To count on, say the number you know, then one more for each new thing: 7 … 8, 9, 10. To check a count, count again from the other end: the number stays the same."
        ],
        "math": [
         "Anu counts the dots in the picture from left to right and gets 9. Ravi counts the same dots from right to left. What number does Ravi get?",
@@ -77344,7 +77344,7 @@
       }
      ],
      "guided": "gen:aacstr:2,4,8",
-     "check": "gen:aacstr:3,1,14:mc"
+     "check": "gen:aacstr:0,2,10:mc"
     },
     {
      "id": "groups",
@@ -77377,7 +77377,7 @@
       }
      ],
      "guided": "gen:aacstr:2,8,2",
-     "check": "gen:aacstr:3,1,15"
+     "check": "gen:aacstr:3,0,19"
     },
     {
      "id": "spot_the_mistake",
@@ -77399,16 +77399,16 @@
       }
      ],
      "guided": "gen:aacstr:2,8,5",
-     "check": "gen:aacstr:0,2,10:mc"
+     "check": "gen:aacstr:3,0,18:mc"
     }
    ],
    "practice": [
     "gen:aacstr:2,8,4",
-    "gen:aacstr:3,1,10:mc",
-    "gen:aacstr:3,1,11"
+    "gen:aacstr:1,12,1:mc",
+    "gen:aacstr:3,0,13"
    ],
    "transfer": [
-    "gen:aacstr:3,1,12:w"
+    "gen:aacstr:3,0,12:w"
    ],
    "retention": [
     "gen:aacstr:0,10,5",
@@ -77454,7 +77454,7 @@
       "Add n: 25 + 5 = 30",
       "Add 5: 30 + 5 = 35",
       "35 = 5 × 7, so it is not prime",
-      "So the option that matches is the answer"
+      "So: n = 5 breaks the claim"
      ],
      "tip": "That n gives a prime, so it agrees with the claim. Look for an n where n² + n + 5 has a factor.",
      "role": "concept",
@@ -77480,11 +77480,11 @@
        ],
        "math": [
         "A solution looks at the equations x + 2y = 3 and 4x + 8y = 13. Which conclusion is correct, with the right reason?",
-        "2 × 4 = 8",
-        "Determinant: 8 − 8 = 0",
+        "The y-coefficient of the first equation times the x-coefficient of the second: 2 × 4 = 8",
+        "Determinant = 1 × 8 − 8 = 0",
         "The first equation times 4 has right side 3 × 4 = 12",
         "The right sides are different",
-        "So the option that matches is the answer"
+        "So: no solution: the equations contradict each other"
        ],
        "role": "worked-example",
        "instance": "gen:asjust:2,2,4,7"
@@ -77508,9 +77508,9 @@
        ],
        "math": [
         "A solution looks at the equations x + 2y = 3 and 4x + 9y = 13. Which conclusion is correct, with the right reason?",
-        "2 × 4 = 8",
-        "Determinant: 9 − 8 = 1",
-        "So the option that matches is the answer"
+        "The y-coefficient of the first equation times the x-coefficient of the second: 2 × 4 = 8",
+        "Determinant = 1 × 9 − 8 = 1",
+        "So: exactly one solution, because the determinant is not 0"
        ],
        "role": "strategy",
        "instance": "gen:asjust:2,2,4,6"

@@ -89649,16 +89649,16 @@
      20
     ]
    ],
-   "poolSize": 138,
+   "poolSize": 122,
    "excluded": [],
    "difficulty": {
-    "1": 107,
+    "1": 91,
     "2": 31,
     "3": 0
    },
    "examples": [
-    "gen:aacstr:2,1,6",
-    "gen:aacstr:2,9,3:mc",
+    "gen:aacstr:1,14,2",
+    "gen:aacstr:2,7,1:mc",
     "gen:aacstr:1,5,4",
     "gen:aacstr:1,10,4:mc"
    ],
@@ -89676,7 +89676,7 @@
    ],
    "teach": {
     "idea": "There are quick ways to count. When things come in equal groups, count in 2s, 5s or 10s. When you already know how many are in one part, say that number and count on. However you count, the same things give the same number.",
-    "method": "For groups, touch one group at a time and say the next number: 2, 4, 6, 8. To count on, say the number you know, then count one more for each new thing: 7 … 8, 9, 10.",
+    "method": "Choose the quick way that fits, then do it one step at a time. For groups, touch one group at a time and say the next number: 2, 4, 6, 8. To count on, say the number you know, then one more for each new thing: 7 … 8, 9, 10. To check a count, count again from the other end: the number stays the same.",
     "alternatives": [
      {
       "id": "hop_on",
@@ -89700,11 +89700,11 @@
      }
     ]
    },
-   "fingerprint": "03473064",
+   "fingerprint": "b46f004d",
    "validation": {
     "family": "aacstr",
     "deterministic": {
-     "checked": 138,
+     "checked": 122,
      "failures": []
     },
     "property": {
@@ -90106,7 +90106,7 @@
      }
     ]
    },
-   "fingerprint": "3f65b71a",
+   "fingerprint": "f0aa3926",
    "validation": {
     "family": "asjust",
     "deterministic": {
