@@ -6633,7 +6633,7 @@
    "kind": "help",
    "competency": "MATH.number.addition",
    "title": "How many altogether: addition story problems",
-   "hash": "f370326b",
+   "hash": "021238dd",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -6650,7 +6650,7 @@
    "kind": "help",
    "competency": "MATH.number.subtraction",
    "title": "How many are left: subtraction story problems",
-   "hash": "df1172a2",
+   "hash": "69548118",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7539,7 +7539,7 @@
    "kind": "help",
    "competency": "MATH.algebra.equality-inequality",
    "title": "Making both sides of a number sentence equal",
-   "hash": "2372b691",
+   "hash": "d3ae4a1b",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -8274,7 +8274,7 @@
    "kind": "help",
    "competency": "MATH.number.thousands",
    "title": "How much more makes 1000",
-   "hash": "5b119521",
+   "hash": "cb97dd71",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -8343,7 +8343,7 @@
    "kind": "help",
    "competency": "MATH.number.thousands",
    "title": "How many whole numbers lie between two numbers",
-   "hash": "25281fc0",
+   "hash": "e8ae6d4f",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -8924,7 +8924,7 @@
    "kind": "help",
    "competency": "MATH.number.thousands",
    "title": "Continuing number patterns up to 10,000",
-   "hash": "58af4aa5",
+   "hash": "d82cf9a6",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13819,7 +13819,7 @@
    "kind": "help",
    "competency": "MATH.number.rational-numbers",
    "title": "Rational numbers on the number line, and one halfway between two",
-   "hash": "f3e73ae4",
+   "hash": "fdb0fbab",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13835,7 +13835,7 @@
    "kind": "help",
    "competency": "MATH.number.rational-numbers",
    "title": "Adding, subtracting, multiplying and dividing rational numbers",
-   "hash": "06379209",
+   "hash": "a4f15ef8",
    "source": "rule",
    "from": "steps",
    "classes": [
