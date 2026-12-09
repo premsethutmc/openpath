@@ -418,7 +418,8 @@ Each recorded run, oldest first. A run marked **rule changed** was scored by a d
 | 2026-12-08 | 556 of 1049 | 53% | recovery-outcome@2 |  |
 | 2026-12-08 | 566 of 1049 | 54% | recovery-outcome@2 |  |
 | 2026-12-09 | 567 of 1049 | 54.1% | recovery-outcome@2 |  |
+| 2026-12-09 | 567 of 1049 | 54.1% | recovery-outcome@2 |  |
 
 ## Run
 
-1049 rehearsals on 2 processes in 1735 s (per skill: 14 problems, seed 2026).
+1049 rehearsals on 2 processes in 1128 s (per skill: 14 problems, seed 2026).
