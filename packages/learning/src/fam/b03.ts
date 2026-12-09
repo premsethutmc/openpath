@@ -971,9 +971,10 @@ export const B03: Def[] = [
     prompt: ([f, a, b, c]) => `What number goes in the box to make both sides equal? ${sentence(f, a, b, c)}`,
     solve: ([f,a,b,c])=>{
       const w=stepModel(EQ);
-      const left=w.op("left",f<2?"add":"subtract",[a,b],{competency:f<2?ADD:SUB});
-      // step-skill@1: finding the box is a plain take-away (SUB) or addition (ADD), so recovery can check it on its own
-      const out=w.op("box",f<2?"subtract":"add",[left,c],{competency:f<2?SUB:ADD});
+      const first = f < 2 ? "add" : "subtract";
+      const inverse = f < 2 ? "subtract" : "add";
+      const left = w.op("left", first, [a, b], { competency: wholeStepSkill(first, EQ, a, b) });
+      const out = w.op("box", inverse, [left, c], { competency: wholeStepSkill(inverse, EQ, left.value, c) });
       return {steps:w.steps,answer:out.value};
     },
     // independent: put the answer in the box and work out both sides

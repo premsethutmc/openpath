@@ -1080,7 +1080,7 @@ export const B09: Def[] = [
     solve: ([k, n, m]) => {
       const C = 44 * k;
       if (m === 0) return { steps: [step("circumference", "multiply", CIRC, ["22/7", 14 * k], C), step("distance", "multiply", CIRC, [C, n], C * n), step("metres", "divide", UNIT, [C * n, 100], D(C * n, 100))], answer: D(C * n, 100) };
-      return { steps: [step("circumference", "multiply", CIRC, ["22/7", 14 * k], C), step("cm", "multiply", UNIT, [D(C * n, 100), 100], C * n), step("turns", "divide", CIRC, [C * n, C], n)], answer: String(n) };
+      return { steps: [step("circumference", "multiply", CIRC, ["22/7", 14 * k], C), { ...step("cm", "multiply", UNIT, [D(C * n, 100), 100], C * n), ...(C * n % 100 ? { uses: DEC } : {}) }, step("turns", "divide", CIRC, [C * n, C], n)], answer: String(n) };
     },
     // independent: roll the wheel one turn at a time (adding π × d each turn) until the distance is reached
     validate: ([k, n, m], v) => {
@@ -1215,7 +1215,7 @@ export const B09: Def[] = [
     solve: ([r, w]) => {
       const R = r + w;
       const ans = qm(PI314, [R * R - r * r, 1]);
-      return { steps: [step("outer", "add", CIRC, [r, w], R), op2("outer-square", "multiply", CIRC, R, R, R * R), op2("inner-square", "multiply", CIRC, r, r, r * r), step("squares", "subtract", "MATH.number.exponents", [R * R, r * r], R * R - r * r), step("area", "multiply", CIRC, ["3.14", R * R - r * r], dec(ans))], answer: dec(ans) };
+      return { steps: [step("outer", "add", CIRC, [r, w], R), op2("outer-square", "multiply", CIRC, R, R, R * R), op2("inner-square", "multiply", CIRC, r, r, r * r), step("squares", "subtract", "MATH.number.exponents", [R * R, r * r], R * R - r * r), { ...step("area", "multiply", CIRC, ["3.14", R * R - r * r], dec(ans)), uses: DEC }], answer: dec(ans) };
     },
     // independent: the ring's area as π × width × (outer radius + inner radius) (difference of two squares)
     validate: ([r, w], v) => is(v, qm(PI314, [w * (2 * r + w), 1])),
