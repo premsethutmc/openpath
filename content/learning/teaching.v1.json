@@ -2970,7 +2970,7 @@
    "kind": "card",
    "competency": "MATH.measurement.frustum",
    "title": "Calculate frustum surface area and volume",
-   "hash": "99e33127",
+   "hash": "d56e3bf8",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -15920,7 +15920,7 @@
    "kind": "help",
    "competency": "MATH.measurement.frustum",
    "title": "Volume and surface area of a frustum of a cone",
-   "hash": "53025d7b",
+   "hash": "df5aeb49",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16196,7 +16196,7 @@
    "kind": "help",
    "competency": "MATH.measurement.sectors",
    "title": "Finding the angle or radius of a sector",
-   "hash": "debddee9",
+   "hash": "661a75b2",
    "source": "rule",
    "from": "steps",
    "classes": [
