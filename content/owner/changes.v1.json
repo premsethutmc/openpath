@@ -3,6 +3,26 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-09",
+   "status": "waiting for approval",
+   "title": "The question after a lesson now tests the step that went wrong",
+   "what": "When a child slips on one step of a problem and gets a lesson for it, the question they answer on their own afterwards now uses that same step (for example, a word problem where they must choose between HCF and LCM, not just an LCM sum). Before, that question could come out right even if the lesson had not worked, so it proved nothing. When no such question is left, the app asks the same question as before.",
+   "links": [
+    {
+     "label": "HCF and LCM",
+     "href": "/year/#try-skill=MATH.number.hcf-lcm"
+    },
+    {
+     "label": "Parallel lines and angles",
+     "href": "/year/#try-skill=MATH.geometry.parallel-angles"
+    },
+    {
+     "label": "Rehearsal results",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
    "date": "2026-12-08",
    "status": "live",
    "commit": "a28f35a22ee16c9518562cb439150bcd743c1b3d",
