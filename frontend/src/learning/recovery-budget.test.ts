@@ -62,3 +62,18 @@ test("a learner whose gap is the own skill is taught it once and is back in the 
   rehearsingClass(4); const score = scoreRecovery(r.rows, "gen:aepat:24,7,9", slipById("nthTimesStep"), "tn", 4); rehearsingClass(10);
   assert.equal(score.passed, true, score.failure ?? ""); assert.equal(score.questionsToRecovery, 5);
 });
+
+test("check-on-slipped-step@1: after the lesson, the check alone uses the step the learner slipped on", () => {
+  // HCF given where the word problem needs the LCM: the old check (an LCM sum) never asks which one is needed, so it could not
+  // prove the lesson worked. The check is now a word problem that makes the learner choose, and it comes out right.
+  const r = recover(6, "gen:aghlw:3,20,28", "hcfLcmSwap");
+  assert.deepEqual(r.lessons, ["MATH.number.hcf-lcm"]);
+  const lesson = r.rows.findIndex((x) => !x.qid && x.prompt.startsWith("LESSON "));
+  const check = r.rows.find((x, i) => i > lesson && x.qid && x.activity === "check");
+  assert.ok(check && check.qid!.startsWith("gen:aghlw:") && check.right === true, `check: ${check?.qid}`);
+  // scored with the Class 6 learner's own working (recover() scores with Class 10's, which has no worker for this family)
+  rehearsingClass(6);
+  const score = scoreRecovery(r.rows, "gen:aghlw:3,20,28", slipById("hcfLcmSwap"), "tn", 6);
+  rehearsingClass(10);
+  assert.equal(score.passed, true, score.failure ?? ""); assert.ok(score.questionsToRecovery! <= QUESTION_BUDGET);
+});

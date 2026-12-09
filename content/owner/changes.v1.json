@@ -42,6 +42,26 @@
   {
    "date": "2026-12-09",
    "status": "waiting for approval",
+   "title": "The question after a lesson now tests the step that went wrong",
+   "what": "When a child slips on one step of a problem and gets a lesson for it, the question they answer on their own afterwards now uses that same step (for example, a word problem where they must choose between HCF and LCM, not just an LCM sum). Before, that question could come out right even if the lesson had not worked, so it proved nothing. When no such question is left, the app asks the same question as before.",
+   "links": [
+    {
+     "label": "HCF and LCM",
+     "href": "/year/#try-skill=MATH.number.hcf-lcm"
+    },
+    {
+     "label": "Parallel lines and angles",
+     "href": "/year/#try-skill=MATH.geometry.parallel-angles"
+    },
+    {
+     "label": "Rehearsal results",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "status": "waiting for approval",
    "title": "Finding the subtraction inside a larger problem",
    "what": "Recovery can check the carry or borrow in a three-digit story problem or a missing-number equation and the subtraction used to find a remainder or a gap between numbers. A rational-number sum or midpoint can lead back to adding fractions with a common denominator. Ring areas and wheel distances can lead back to the decimal multiplication used in the calculation.",
    "links": [
