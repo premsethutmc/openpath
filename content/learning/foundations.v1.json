@@ -46717,6 +46717,1263 @@
      }
     ]
    ]
+  },
+  {
+   "competency": "MATH.reasoning.explain-counting",
+   "class": 1,
+   "concept": "quick ways to count: count on, count in 2s, count again",
+   "evidence": "The skill's questions ask a child to count on from a number, count in 2s and trust a count from either end, but its lesson only says these ways in words. A Class 1 child needs to do each way once before being asked.",
+   "screens": [
+    {
+     "title": "Count on",
+     "text": [
+      "{@a} mangoes are in the bag. Do not count them again.",
+      "Stand on {a}. Jump 1 for each mango outside the bag."
+     ],
+     "vary": {
+      "a": {
+       "value": 5,
+       "min": 2,
+       "max": 7
+      },
+      "b": {
+       "value": 3,
+       "min": 1,
+       "max": 4
+      },
+      "s": "a + b"
+     },
+     "require": [
+      "a + b <= 10"
+     ],
+     "note": "The line stops at 10. Try smaller numbers.",
+     "scene": {
+      "type": "scene",
+      "kind": "numberline",
+      "from": 0,
+      "to": 10,
+      "step": 1,
+      "start": "{a}",
+      "jump": true,
+      "prompt": "Start on {a}. Jump {b}.",
+      "success": "{a}, then {b} more. You land on {s}.",
+      "goal": {
+       "measure": "x",
+       "equals": "{s}"
+      }
+     }
+    },
+    {
+     "title": "Count in 2s",
+     "text": [
+      "Socks come in pairs. Each column is one pair: 2 socks.",
+      "Add pairs until there are 10 socks. Say 2, 4, 6, 8, 10."
+     ],
+     "scene": {
+      "type": "scene",
+      "kind": "array",
+      "total": 10,
+      "rows": 2,
+      "prompt": "Add pairs of socks until there are 10.",
+      "success": "5 pairs: 2, 4, 6, 8, 10. There are 10 socks.",
+      "goal": {
+       "measure": "count",
+       "equals": 10
+      }
+     }
+    },
+    {
+     "title": "Count again, get the same",
+     "text": [
+      "Count these dots from the left. Then count them from the right.",
+      "You get 7 both times. Touch each dot once, and the number is the same."
+     ],
+     "figures": [
+      {
+       "v": {
+        "type": "dots",
+        "count": 7
+       },
+       "caption": "7 dots. From the left or from the right, there are 7."
+      }
+     ]
+    }
+   ],
+   "practice": [
+    {
+     "question": "Start on 4. Count on 3.",
+     "options": [],
+     "answer": 0,
+     "why": "4, then 5, 6, 7. You land on 7.",
+     "wrong": [],
+     "scene": {
+      "type": "scene",
+      "kind": "numberline",
+      "from": 0,
+      "to": 10,
+      "step": 1,
+      "start": 4,
+      "jump": true,
+      "prompt": "Start on 4. Jump 3.",
+      "success": "4, then 5, 6, 7.",
+      "goal": {
+       "measure": "x",
+       "equals": 7
+      }
+     }
+    },
+    {
+     "question": "Make 6 socks in pairs.",
+     "options": [],
+     "answer": 0,
+     "why": "3 pairs: 2, 4, 6.",
+     "wrong": [],
+     "scene": {
+      "type": "scene",
+      "kind": "array",
+      "total": 6,
+      "rows": 2,
+      "prompt": "Add pairs until there are 6 socks.",
+      "success": "2, 4, 6. That is 6 socks.",
+      "goal": {
+       "measure": "count",
+       "equals": 6
+      }
+     }
+    }
+   ],
+   "rounds": [
+    [
+     {
+      "question": "Start on 6. Count on 2.",
+      "options": [],
+      "answer": 0,
+      "why": "6, then 7, 8. You land on 8.",
+      "wrong": [],
+      "scene": {
+       "type": "scene",
+       "kind": "numberline",
+       "from": 0,
+       "to": 10,
+       "step": 1,
+       "start": 6,
+       "jump": true,
+       "prompt": "Start on 6. Jump 2.",
+       "success": "6, then 7, 8.",
+       "goal": {
+        "measure": "x",
+        "equals": 8
+       }
+      }
+     },
+     {
+      "question": "Make 8 socks in pairs.",
+      "options": [],
+      "answer": 0,
+      "why": "4 pairs: 2, 4, 6, 8.",
+      "wrong": [],
+      "scene": {
+       "type": "scene",
+       "kind": "array",
+       "total": 8,
+       "rows": 2,
+       "prompt": "Add pairs until there are 8 socks.",
+       "success": "2, 4, 6, 8. That is 8 socks.",
+       "goal": {
+        "measure": "count",
+        "equals": 8
+       }
+      }
+     }
+    ],
+    [
+     {
+      "question": "Start on 5. Count on 4.",
+      "options": [],
+      "answer": 0,
+      "why": "5, then 6, 7, 8, 9. You land on 9.",
+      "wrong": [],
+      "scene": {
+       "type": "scene",
+       "kind": "numberline",
+       "from": 0,
+       "to": 10,
+       "step": 1,
+       "start": 5,
+       "jump": true,
+       "prompt": "Start on 5. Jump 4.",
+       "success": "5, then 6, 7, 8, 9.",
+       "goal": {
+        "measure": "x",
+        "equals": 9
+       }
+      }
+     },
+     {
+      "question": "Make 4 socks in pairs.",
+      "options": [],
+      "answer": 0,
+      "why": "2 pairs: 2, 4.",
+      "wrong": [],
+      "scene": {
+       "type": "scene",
+       "kind": "array",
+       "total": 4,
+       "rows": 2,
+       "prompt": "Add pairs until there are 4 socks.",
+       "success": "2, 4. That is 4 socks.",
+       "goal": {
+        "measure": "count",
+        "equals": 4
+       }
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "competency": "MATH.reasoning.winning-strategies",
+   "class": 6,
+   "lesson": true,
+   "concept": "winning a take-away game: rounds, safe numbers and why the rule always works",
+   "evidence": "The lesson states the safe numbers and the 'round total' rule and works one game, but never lets the learner see why the rule answers every move of the other player, which is the justification the skill asks for.",
+   "screens": [
+    {
+     "title": "Rounds of 4",
+     "text": [
+      "A pile of 15 counters. Two players take turns to take 1, 2 or 3. Whoever takes the last counter wins.",
+      "Put the counters in 4 rows. Then each column has 4 counters: that is one round. Whatever your friend takes (1, 2 or 3), you take the rest of the 4.",
+      "The counters left over, outside the columns, are your first move."
+     ],
+     "scene": {
+      "type": "scene",
+      "kind": "array",
+      "total": 15,
+      "rows": 4,
+      "share": true,
+      "prompt": "Put the 15 counters in 4 rows, the same in each row, as many as you can.",
+      "success": "3 columns of 4 make 12, and 3 are left over. Take those 3 first.",
+      "goal": {
+       "measure": "left",
+       "below": 4
+      }
+     },
+     "check": {
+      "question": "With 15 counters and moves of 1 to 3, how many should you take first?",
+      "answer": "3. Then 12 are left: 3 full rounds of 4."
+     }
+    },
+    {
+     "title": "Safe numbers, counted backwards",
+     "text": [
+      "Think from the end. If your friend is left with 4, whatever they take (1, 2 or 3), you take the rest and win.",
+      "So 4 is a safe number to leave your friend. So are 8, 12 and 16: each is one more round.",
+      "A round is the smallest move plus the largest move. Moves of 1 to 3: 1 + 3 = 4. Moves of 1 to 5: 1 + 5 = 6."
+     ],
+     "check": {
+      "question": "Moves are 1 to 4. Which numbers are safe to leave your friend?",
+      "answer": "5, 10, 15, 20 and so on, the multiples of 5, because 1 + 4 = 5."
+     }
+    },
+    {
+     "title": "One game, every step",
+     "text": [
+      "Here is the whole plan for one game. Tap Why? on any step."
+     ],
+     "ask": "15 counters, take 1, 2 or 3, the last counter wins. You go first. Play to win.",
+     "steps": [
+      {
+       "do": "Find one round.",
+       "lines": [
+        "1 + 3 = 4"
+       ],
+       "why": [
+        "Your friend takes 1, 2 or 3. You can always make your two turns together add up to 4."
+       ]
+      },
+      {
+       "do": "Split the pile into whole rounds.",
+       "lines": [
+        "15 = 3 × 4 + 3"
+       ],
+       "why": [
+        "3 full rounds of 4 use 12 counters. The 3 left over do not fit in a round."
+       ]
+      },
+      {
+       "do": "Take the left-over counters first.",
+       "lines": [
+        "Take 3. 12 are left."
+       ],
+       "why": [
+        "12 is 3 whole rounds: a safe number to leave your friend."
+       ]
+      },
+      {
+       "do": "Answer each move to finish the round.",
+       "lines": [
+        "Friend 1 → you 3",
+        "Friend 2 → you 2",
+        "Friend 3 → you 1"
+       ],
+       "why": [
+        "Each pair of turns takes exactly 4, so after your turn the pile is 8, then 4, then 0."
+       ]
+      },
+      {
+       "do": "Take the last counter.",
+       "lines": [
+        "4 left → friend takes 1 to 3",
+        "you take the rest: 0 left"
+       ],
+       "why": [
+        "From 4 your friend cannot take them all, so you are the one who takes the last counter."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Why it always works",
+     "text": [
+      "One game that you won proves nothing: your friend may have played badly.",
+      "A reason must work for every move your friend can make. List them all: friend takes 1, you take 3. Friend takes 2, you take 2. Friend takes 3, you take 1.",
+      "Every line of the list finishes the round of 4, so the pile stays a multiple of 4 after each of your turns. That is the whole proof."
+     ],
+     "check": {
+      "question": "The pile starts at 16 (moves 1 to 3). Would you rather go first or second?",
+      "answer": "Second. 16 is a multiple of 4, so whatever the first player takes, you finish the round."
+     }
+    }
+   ],
+   "practice": [
+    {
+     "question": "Moves are 1 to 3, the last counter wins. How many counters make one round?",
+     "options": [
+      "4",
+      "3",
+      "2",
+      "6"
+     ],
+     "answer": 0,
+     "why": "One round is the smallest move plus the largest: 1 + 3 = 4.",
+     "wrong": [
+      "",
+      "3 is only the largest move. Add the smallest move too: 1 + 3.",
+      "2 is a middle move. A round is 1 + 3 = 4.",
+      "6 is 3 + 3. Your friend may take only 1, so the round you can always make is 1 + 3 = 4."
+     ]
+    },
+    {
+     "question": "There are 10 counters, moves 1 to 3. How many should you take first?",
+     "options": [
+      "2",
+      "3",
+      "1",
+      "4"
+     ],
+     "answer": 0,
+     "why": "10 = 2 × 4 + 2. Take the 2 left over, and leave 8, a safe number.",
+     "wrong": [
+      "",
+      "Taking 3 leaves 7, which is not a multiple of 4.",
+      "Taking 1 leaves 9, which is not a multiple of 4.",
+      "You may take at most 3."
+     ]
+    },
+    {
+     "question": "Moves are 1 to 4. Your friend takes 3. How many do you take?",
+     "options": [
+      "2",
+      "3",
+      "1",
+      "4"
+     ],
+     "answer": 0,
+     "why": "A round is 1 + 4 = 5. Finish it: 5 − 3 = 2.",
+     "wrong": [
+      "",
+      "Copying your friend makes 6, not a round of 5.",
+      "1 makes 4, one short of the round of 5.",
+      "4 makes 7, more than the round of 5."
+     ]
+    },
+    {
+     "question": "Ravi says: 'I won from 12 counters once, so 12 is always safe.' What is wrong?",
+     "options": [
+      "One game does not cover every move of the friend",
+      "12 is too big to be safe",
+      "He should always take 3",
+      "Nothing: one win proves it"
+     ],
+     "answer": 0,
+     "why": "A reason must work for every move the friend could make. One game shows only one set of moves.",
+     "wrong": [
+      "",
+      "Size does not matter. What matters is whether every move can be answered.",
+      "Taking 3 every time does not finish the rounds.",
+      "One win can be luck: the friend may have played badly."
+     ]
+    }
+   ],
+   "rounds": [
+    [
+     {
+      "question": "Moves are 1 to 5. How many counters make one round?",
+      "options": [
+       "6",
+       "5",
+       "4",
+       "10"
+      ],
+      "answer": 0,
+      "why": "The smallest move plus the largest: 1 + 5 = 6.",
+      "wrong": [
+       "",
+       "5 is only the largest move. Add the smallest: 1 + 5.",
+       "4 is not a round here. 1 + 5 = 6.",
+       "10 is 5 + 5. The friend may take only 1, so the round is 1 + 5 = 6."
+      ]
+     },
+     {
+      "question": "There are 14 counters, moves 1 to 3. How many should you take first?",
+      "options": [
+       "2",
+       "3",
+       "1",
+       "4"
+      ],
+      "answer": 0,
+      "why": "14 = 3 × 4 + 2. Take the 2 left over and leave 12.",
+      "wrong": [
+       "",
+       "Taking 3 leaves 11, not a multiple of 4.",
+       "Taking 1 leaves 13, not a multiple of 4.",
+       "You may take at most 3."
+      ]
+     },
+     {
+      "question": "Moves are 1 to 3. Your friend takes 1. How many do you take?",
+      "options": [
+       "3",
+       "1",
+       "2",
+       "4"
+      ],
+      "answer": 0,
+      "why": "A round is 4. Finish it: 4 − 1 = 3.",
+      "wrong": [
+       "",
+       "Copying makes 2, not a round of 4.",
+       "2 makes 3, one short of the round.",
+       "You may take at most 3."
+      ]
+     },
+     {
+      "question": "The pile has 20 counters, moves 1 to 4. Who wins if both play their best?",
+      "options": [
+       "The second player",
+       "The first player",
+       "Whoever takes 4 first",
+       "Nobody can tell"
+      ],
+      "answer": 0,
+      "why": "20 is a multiple of 5 (1 + 4). Whatever the first player takes, the second finishes the round.",
+      "wrong": [
+       "",
+       "The first player can never leave a multiple of 5, because 20 already is one.",
+       "Taking 4 is not a plan. Finishing the round of 5 is.",
+       "With best play the result is fixed: the second player wins."
+      ]
+     }
+    ],
+    [
+     {
+      "question": "Moves are 1 or 2. Which of these is a safe number to leave your friend?",
+      "options": [
+       "9",
+       "8",
+       "10",
+       "7"
+      ],
+      "answer": 0,
+      "why": "A round is 1 + 2 = 3. Safe numbers are multiples of 3, and 9 = 3 × 3.",
+      "wrong": [
+       "",
+       "8 is not a multiple of 3: your friend takes 2 and leaves you 6.",
+       "10 is not a multiple of 3: your friend takes 1 and leaves you 9.",
+       "7 is not a multiple of 3: your friend takes 1 and leaves you 6."
+      ]
+     },
+     {
+      "question": "There are 17 counters, moves 1 to 4. How many should you take first?",
+      "options": [
+       "2",
+       "3",
+       "1",
+       "4"
+      ],
+      "answer": 0,
+      "why": "A round is 5. 17 = 3 × 5 + 2, so take 2 and leave 15.",
+      "wrong": [
+       "",
+       "Taking 3 leaves 14, not a multiple of 5.",
+       "Taking 1 leaves 16, not a multiple of 5.",
+       "Taking 4 leaves 13, not a multiple of 5."
+      ]
+     },
+     {
+      "question": "Moves are 1 to 4. Your friend takes 1. How many do you take?",
+      "options": [
+       "4",
+       "1",
+       "3",
+       "5"
+      ],
+      "answer": 0,
+      "why": "A round is 1 + 4 = 5. Finish it: 5 − 1 = 4.",
+      "wrong": [
+       "",
+       "Copying makes 2, not a round of 5.",
+       "3 makes 4, one short of the round.",
+       "You may take at most 4."
+      ]
+     },
+     {
+      "question": "Why does 'finish the round' always win?",
+      "options": [
+       "It answers every move the friend can make",
+       "It takes the most counters each time",
+       "It won the game we played",
+       "It copies the friend's move"
+      ],
+      "answer": 0,
+      "why": "Whatever the friend takes, the rule has an answer that makes a full round, so the pile stays safe.",
+      "wrong": [
+       "",
+       "Taking the most each time lets the friend set the rounds.",
+       "One game is not a reason. The rule must answer every move.",
+       "Copying makes rounds of 2, 4 or 6, not the round the game needs."
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "competency": "MATH.number.irrationality-proofs",
+   "class": 9,
+   "lesson": true,
+   "concept": "proving √2 irrational: why no fraction squares to 2, and the proof line by line",
+   "evidence": "The lesson gives the √2 proof as a numbered list with reasons and a template, but never shows why one would suspect √2 is not a fraction, why 'lowest terms' is needed, or why the proof needs a prime.",
+   "screens": [
+    {
+     "title": "Hunting for √2",
+     "text": [
+      "√2 is the number that gives 2 when it is multiplied by itself.",
+      "1 × 1 = 1 is too small and 2 × 2 = 4 is too big, so √2 is between 1 and 2. Try the tenths in between.",
+      "Closer still: 1.41 × 1.41 = 1.9881 and 1.42 × 1.42 = 2.0164. The decimals never stop and never repeat. A proof shows why no fraction lands exactly on √2."
+     ],
+     "scene": {
+      "type": "scene",
+      "kind": "numberline",
+      "from": 1,
+      "to": 2,
+      "step": 0.1,
+      "start": 1,
+      "prompt": "Slide the point to the biggest tenth whose square is less than 2.",
+      "success": "1.4 × 1.4 = 1.96, just under 2, and 1.5 × 1.5 = 2.25 is over. √2 is between 1.4 and 1.5.",
+      "goal": {
+       "measure": "x",
+       "equals": 1.4
+      }
+     },
+     "check": {
+      "question": "Is 1.5 more or less than √2?",
+      "answer": "More: 1.5 × 1.5 = 2.25, which is more than 2."
+     }
+    },
+    {
+     "title": "Proof by contradiction",
+     "text": [
+      "To prove that something cannot happen, suppose that it does. Follow correct steps until you reach something impossible.",
+      "Then the supposing was wrong. This is proof by contradiction.",
+      "Here we suppose √2 = a/b, a fraction in lowest terms: a and b have no common factor. Any fraction can be cancelled down like this, and it is exactly what the proof will contradict."
+     ],
+     "check": {
+      "question": "Why may we take a and b with no common factor?",
+      "answer": "Any fraction can be cancelled to lowest terms, for example 6/4 = 3/2."
+     }
+    },
+    {
+     "title": "The proof, every step",
+     "text": [
+      "Here is the whole proof. Tap Why? on any step."
+     ],
+     "ask": "Prove that √2 is irrational.",
+     "steps": [
+      {
+       "do": "Suppose it is a fraction in lowest terms.",
+       "lines": [
+        "√2 = a/b",
+        "a, b: no common factor"
+       ],
+       "why": [
+        "This is the opposite of what we want to prove. We follow it until something breaks."
+       ]
+      },
+      {
+       "do": "Square both sides and clear the fraction.",
+       "lines": [
+        "2 = a²/b²",
+        "a² = 2b²"
+       ],
+       "why": [
+        "Squaring removes the square root. Multiplying both sides by b² removes the fraction."
+       ]
+      },
+      {
+       "do": "So a is even.",
+       "lines": [
+        "a² = 2b² is even",
+        "so a is even"
+       ],
+       "why": [
+        "If a were odd, a × a would be odd too. So a must be even."
+       ]
+      },
+      {
+       "do": "Write a = 2c and put it back.",
+       "lines": [
+        "(2c)² = 2b²",
+        "4c² = 2b², so b² = 2c²"
+       ],
+       "why": [
+        "Even means 2 times a whole number. Then divide both sides by 2."
+       ]
+      },
+      {
+       "do": "So b is even too.",
+       "lines": [
+        "b² = 2c² is even",
+        "so b is even"
+       ],
+       "why": [
+        "The same reason as for a: an odd number times itself is odd."
+       ]
+      },
+      {
+       "do": "Reach the clash.",
+       "lines": [
+        "2 divides a and b",
+        "but no common factor!"
+       ],
+       "why": [
+        "Both a and b are even, yet we chose them with no common factor. That is impossible, so √2 is not a fraction: it is irrational."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Why the proof needs a prime",
+     "text": [
+      "The key step was: if 2 divides a², then 2 divides a. It is true because 2 is prime: the primes of a² are the primes of a, each twice.",
+      "It fails for a number that is not prime. 4 divides 2² = 4, but 4 does not divide 2.",
+      "So for √3, √5 or √7 use the same proof with that prime. For √12, use the prime 3, which appears an odd number of times in 12 = 2 × 2 × 3."
+     ],
+     "check": {
+      "question": "Find a number a with 9 dividing a² but 9 not dividing a.",
+      "answer": "a = 3: 9 divides 9, but 9 does not divide 3."
+     }
+    },
+    {
+     "title": "Numbers like 5 − 3√2",
+     "text": [
+      "Once √2 is known to be irrational, other numbers follow quickly.",
+      "Suppose 5 − 3√2 = r, a rational number. Then 3√2 = 5 − r, so √2 = (5 − r)/3.",
+      "(5 − r)/3 is rational, because subtracting rationals and dividing by a non-zero rational give rationals. That would make √2 rational, which is impossible. So 5 − 3√2 is irrational."
+     ],
+     "check": {
+      "question": "Suppose 4 + 2√3 = r. What is √3 in terms of r?",
+      "answer": "√3 = (r − 4)/2."
+     }
+    }
+   ],
+   "practice": [
+    {
+     "question": "In the proof that √2 is irrational, what is supposed at the start?",
+     "options": [
+      "√2 = a/b with a and b having no common factor",
+      "√2 is irrational",
+      "a and b are both even",
+      "√2 = 1.414"
+     ],
+     "answer": 0,
+     "why": "A proof by contradiction supposes the opposite: √2 is a fraction in lowest terms.",
+     "wrong": [
+      "",
+      "That is what we want to prove, so it cannot be the starting supposition.",
+      "That a and b are even is found later; it is what clashes with the start.",
+      "1.414 is only close to √2: 1.414 × 1.414 is not exactly 2."
+     ]
+    },
+    {
+     "question": "Which line comes straight after a² = 2b²?",
+     "options": [
+      "So 2 divides a², and so 2 divides a",
+      "So b is even",
+      "So √2 is rational",
+      "So a = b"
+     ],
+     "answer": 0,
+     "why": "a² = 2b² shows a² is 2 times a whole number, so 2 divides a², and since 2 is prime, 2 divides a.",
+     "wrong": [
+      "",
+      "b being even needs b² = 2c², which comes later.",
+      "The proof is heading for a contradiction, not for √2 being rational.",
+      "Nothing says a = b; then a² = b², not 2b²."
+     ]
+    },
+    {
+     "question": "Which number shows that '4 divides a², so 4 divides a' is false?",
+     "options": [
+      "a = 2",
+      "a = 4",
+      "a = 8",
+      "a = 1"
+     ],
+     "answer": 0,
+     "why": "4 divides 2² = 4, but 4 does not divide 2.",
+     "wrong": [
+      "",
+      "4 divides 4, so a = 4 agrees with the step.",
+      "4 divides 8, so a = 8 agrees with the step.",
+      "4 does not divide 1² = 1, so a = 1 says nothing about the step."
+     ]
+    },
+    {
+     "question": "Suppose 3 + 2√5 = r. Which is √5?",
+     "options": [
+      "(r − 3)/2",
+      "(r + 3)/2",
+      "(3 − r)/2",
+      "2(r − 3)"
+     ],
+     "answer": 0,
+     "why": "Take 3 from both sides: 2√5 = r − 3. Then divide by 2.",
+     "wrong": [
+      "",
+      "Moving 3 to the other side subtracts it.",
+      "It is r − 3, not 3 − r.",
+      "√5 is multiplied by 2, so divide by 2."
+     ]
+    }
+   ],
+   "rounds": [
+    [
+     {
+      "question": "What does the proof for √2 contradict at the end?",
+      "options": [
+       "That a and b have no common factor",
+       "That 2 is prime",
+       "That b is not 0",
+       "That a² = 2b²"
+      ],
+      "answer": 0,
+      "why": "The proof finds that 2 divides both a and b, which clashes with 'no common factor'.",
+      "wrong": [
+       "",
+       "2 is prime all along; the proof uses it.",
+       "b ≠ 0 is never in doubt.",
+       "a² = 2b² is a correct step of the proof."
+      ]
+     },
+     {
+      "question": "In the proof for √3, after a = 3c, what do we get?",
+      "options": [
+       "b² = 3c²",
+       "b² = c²",
+       "b = 3c",
+       "a² = c²"
+      ],
+      "answer": 0,
+      "why": "(3c)² = 3b² gives 9c² = 3b², so b² = 3c².",
+      "wrong": [
+       "",
+       "(3c)² is 9c², not 3c²: square the 3 too.",
+       "b² = 3c² says 3 divides b², not that b = 3c.",
+       "a = 3c gives a² = 9c²."
+      ]
+     },
+     {
+      "question": "Which prime does the proof for √18 use? (18 = 2 × 3 × 3)",
+      "options": [
+       "2",
+       "3",
+       "9",
+       "18"
+      ],
+      "answer": 0,
+      "why": "2 appears once in 18, an odd number of times, so the proof uses 2.",
+      "wrong": [
+       "",
+       "3 appears twice, so it can be shared between a and b. The odd one out is 2.",
+       "9 is not prime.",
+       "18 is not prime."
+      ]
+     },
+     {
+      "question": "Why is (r − 7)/4 rational when r is rational?",
+      "options": [
+       "Subtracting rationals and dividing by a non-zero rational give rationals",
+       "Because 7 and 4 are whole numbers only",
+       "Because √7 is irrational",
+       "Because r is a whole number"
+      ],
+      "answer": 0,
+      "why": "Rationals stay rational under subtraction and division by a non-zero rational.",
+      "wrong": [
+       "",
+       "Whole numbers alone do not say what happens to r.",
+       "√7 does not appear in (r − 7)/4.",
+       "r is rational, not necessarily whole."
+      ]
+     }
+    ],
+    [
+     {
+      "question": "Is 1.42 more or less than √2? (1.42 × 1.42 = 2.0164)",
+      "options": [
+       "More",
+       "Less",
+       "Equal",
+       "Cannot tell"
+      ],
+      "answer": 0,
+      "why": "1.42 squared is more than 2, so 1.42 is more than √2.",
+      "wrong": [
+       "",
+       "A square more than 2 means the number is more than √2.",
+       "Its square is not exactly 2.",
+       "Squaring tells us: 2.0164 is more than 2."
+      ]
+     },
+     {
+      "question": "In the proof for √5, why does 5 dividing a² mean 5 divides a?",
+      "options": [
+       "Because 5 is prime",
+       "Because 5 is odd",
+       "Because a is even",
+       "Because a² = 5"
+      ],
+      "answer": 0,
+      "why": "A prime that divides a² must divide a: the primes of a² are the primes of a.",
+      "wrong": [
+       "",
+       "9 is odd but 9 divides 3² without dividing 3. Being prime is what matters.",
+       "Nothing says a is even here.",
+       "a² = 5b², not 5."
+      ]
+     },
+     {
+      "question": "Which number shows that '8 divides a², so 8 divides a' is false?",
+      "options": [
+       "a = 4",
+       "a = 2",
+       "a = 8",
+       "a = 16"
+      ],
+      "answer": 0,
+      "why": "8 divides 4² = 16, but 8 does not divide 4.",
+      "wrong": [
+       "",
+       "8 does not divide 2² = 4, so a = 2 says nothing.",
+       "8 divides 8, so a = 8 agrees with the step.",
+       "8 divides 16, so a = 16 agrees with the step."
+      ]
+     },
+     {
+      "question": "Suppose 6 − 5√2 = r. Which is √2?",
+      "options": [
+       "(6 − r)/5",
+       "(r − 6)/5",
+       "(6 + r)/5",
+       "5(6 − r)"
+      ],
+      "answer": 0,
+      "why": "5√2 = 6 − r, so √2 = (6 − r)/5.",
+      "wrong": [
+       "",
+       "Here 5√2 is taken away from 6, so it is 6 − r, not r − 6.",
+       "r is taken from 6, not added.",
+       "√2 is multiplied by 5, so divide by 5."
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "competency": "MATH.reasoning.synthesis",
+   "class": 12,
+   "lesson": true,
+   "concept": "justifying each step of a solution that joins several ideas",
+   "evidence": "The generated lesson for this skill is two sentences of rules. Nothing shows how a step's reason is checked, why a few examples prove nothing, or what a fully justified solution looks like.",
+   "screens": [
+    {
+     "title": "A flat tangent is not yet a maximum",
+     "text": [
+      "Many Class 12 solutions join several ideas: a derivative, an equation, a test. Each step needs a reason, and each reason has a condition you must check.",
+      "Here f(x) = x³ − 12x. f′(x) = 3x² − 12 is 0 at x = 2 and at x = −2: the tangent is flat at both.",
+      "f′ = 0 alone cannot say maximum or minimum. At one point the curve is at the top of a hill, at the other at the bottom of a valley. The sign of f″ tells which."
+     ],
+     "scene": {
+      "type": "scene",
+      "kind": "slope",
+      "poly": [
+       0,
+       -12,
+       0,
+       1
+      ],
+      "from": -4,
+      "to": 4,
+      "step": 0.5,
+      "prompt": "Slide the point along y = x³ − 12x until the tangent is flat.",
+      "success": "The tangent is flat at x = 2 and at x = −2: a valley at 2, a hill at −2.",
+      "goal": {
+       "measure": "slope",
+       "equals": 0,
+       "tol": 0.001
+      }
+     },
+     "check": {
+      "question": "At x = 2, f″(x) = 6x = 12. Maximum or minimum?",
+      "answer": "A local minimum: f″ > 0 means the curve bends up like a cup."
+     }
+    },
+    {
+     "title": "When is an integral the area?",
+     "text": [
+      "∫ y dx adds up y × width. Where y is negative, it adds negative amounts.",
+      "Area is never negative. So before using ∫ for an area, find where the curve is below the x-axis, and take those parts with a minus sign."
+     ],
+     "scene": {
+      "type": "scene",
+      "kind": "accumulate",
+      "poly": [
+       0,
+       -3,
+       1
+      ],
+      "from": 0,
+      "to": 5,
+      "step": 0.5,
+      "prompt": "Drag the edge to x = 3 and watch the total.",
+      "success": "From 0 to 3 the total is −4.5: the curve is below the x-axis there, so the integral counts that area as negative.",
+      "goal": {
+       "measure": "x",
+       "equals": 3
+      }
+     },
+     "check": {
+      "question": "y = x(x − 3) from 0 to 5: where must the area be split?",
+      "answer": "At x = 3, where the curve crosses the x-axis."
+     }
+    },
+    {
+     "title": "One solution, every reason",
+     "text": [
+      "Here is one full solution. Each step says why it is allowed. Tap Why? on any step."
+     ],
+     "ask": "Find the area between y = x(x − 3) and the x-axis from x = 0 to x = 5. Justify each step.",
+     "steps": [
+      {
+       "do": "Find where the curve meets the axis.",
+       "lines": [
+        "x(x − 3) = 0",
+        "x = 0 or x = 3"
+       ],
+       "why": [
+        "The area must be split where y changes sign, so first find where y = 0."
+       ]
+      },
+      {
+       "do": "Find the sign of y on each part.",
+       "lines": [
+        "x = 1: y = −2 < 0",
+        "x = 4: y = 4 > 0"
+       ],
+       "why": [
+        "Between two roots the sign cannot change, so one test point gives the sign of the whole part."
+       ]
+      },
+      {
+       "do": "Integrate each part.",
+       "lines": [
+        "∫₀³ (x² − 3x) dx = −4.5",
+        "∫₃⁵ (x² − 3x) dx = 26/3"
+       ],
+       "why": [
+        "x(x − 3) = x² − 3x. Integrate term by term to x³/3 − 3x²/2, then put in the limits."
+       ]
+      },
+      {
+       "do": "Count the part below the axis as positive.",
+       "lines": [
+        "4.5 + 26/3",
+        "= 27/6 + 52/6 = 79/6"
+       ],
+       "why": [
+        "Area counts every part as positive, so the −4.5 becomes 4.5 before adding."
+       ]
+      },
+      {
+       "do": "Check that the answer makes sense.",
+       "lines": [
+        "∫₀⁵ y dx = 25/6",
+        "79/6 > 25/6 ✓"
+       ],
+       "why": [
+        "The plain integral subtracts the part below the axis, so the true area must be bigger. It is."
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Systems: the determinant and the right-hand sides",
+     "text": [
+      "For ax + by = e and cx + dy = f, the determinant ad − bc decides whether the two lines cross once.",
+      "If it is not 0, there is exactly one solution. If it is 0, the lines are parallel or the same line: compare the right-hand sides to tell which.",
+      "x + 2y = 3 and 2x + 4y = 7: the determinant is 1 × 4 − 2 × 2 = 0, and 2 × 3 = 6 is not 7, so the lines are parallel: no solution."
+     ],
+     "check": {
+      "question": "x + 2y = 3 and 2x + 4y = 6. How many solutions?",
+      "answer": "Infinitely many: the determinant is 0 and the second equation is 2 times the first."
+     }
+    },
+    {
+     "title": "A few examples prove nothing",
+     "text": [
+      "n² + n + 41 is prime for n = 0, 1, 2 and every n up to 39. It looks like a rule.",
+      "At n = 40 it is 1600 + 40 + 41 = 1681 = 41 × 41, which is not prime. One counterexample is enough to show a claim is false.",
+      "To justify a claim for every n you need a reason that works for every n, not a list of cases."
+     ],
+     "check": {
+      "question": "n² + n + 5: n = 0, 1, 2, 3 give 5, 7, 11, 17. Is it always prime?",
+      "answer": "No: n = 4 gives 16 + 4 + 5 = 25 = 5 × 5."
+     }
+    }
+   ],
+   "practice": [
+    {
+     "question": "f′(c) = 0 and f″(c) = −6. What does f have at x = c?",
+     "options": [
+      "A local maximum",
+      "A local minimum",
+      "No turning point",
+      "A root"
+     ],
+     "answer": 0,
+     "why": "f″(c) < 0: the curve bends down like a hill, so a local maximum.",
+     "wrong": [
+      "",
+      "A minimum needs f″(c) > 0.",
+      "f′(c) = 0 and f″(c) ≠ 0 always give a turning point.",
+      "f′(c) = 0 is about the slope, not about f(c) = 0."
+     ]
+    },
+    {
+     "question": "y = x(x − 4) from 0 to 6. Which plan gives the area?",
+     "options": [
+      "Split at x = 4 and count the part from 0 to 4 as positive",
+      "Use ∫₀⁶ y dx as it is",
+      "Use ∫₄⁶ y dx only",
+      "Use −∫₀⁶ y dx"
+     ],
+     "answer": 0,
+     "why": "The curve is below the axis from 0 to 4 and above it from 4 to 6, so split at 4.",
+     "wrong": [
+      "",
+      "The part below the axis would be subtracted.",
+      "The part below the axis has area too.",
+      "After x = 4 the curve is above the axis, so a minus sign on all of it is wrong."
+     ]
+    },
+    {
+     "question": "x + 3y = 2 and 2x + 6y = 5. Which is right?",
+     "options": [
+      "No solution: the determinant is 0 and the right-hand sides disagree",
+      "Exactly one solution",
+      "Infinitely many solutions",
+      "No solution, because 5 is odd"
+     ],
+     "answer": 0,
+     "why": "1 × 6 − 3 × 2 = 0, and 2 × 2 = 4 is not 5: parallel lines.",
+     "wrong": [
+      "",
+      "The determinant is 0, so not exactly one.",
+      "For infinitely many, 5 would have to be 2 × 2 = 4.",
+      "Odd or even is not the reason; the determinant and the right sides are."
+     ]
+    },
+    {
+     "question": "A student checks a claim for n = 1, 2 and 3 and says it holds for all n. What is wrong?",
+     "options": [
+      "Three cases do not cover every n",
+      "n = 0 must be checked too, and then it is proved",
+      "Nothing: three cases are enough",
+      "The claim needs n to be prime"
+     ],
+     "answer": 0,
+     "why": "A claim about every n needs a reason for every n. A few cases can all work and the claim still fail later.",
+     "wrong": [
+      "",
+      "Adding one more case still leaves infinitely many unchecked.",
+      "n² + n + 41 works up to n = 39 and still fails at 40.",
+      "Nothing in the claim is about primes."
+     ]
+    }
+   ],
+   "rounds": [
+    [
+     {
+      "question": "f′(c) = 0 and f″(c) = 8. What does f have at x = c?",
+      "options": [
+       "A local minimum",
+       "A local maximum",
+       "No turning point",
+       "A root"
+      ],
+      "answer": 0,
+      "why": "f″(c) > 0: the curve bends up like a cup, so a local minimum.",
+      "wrong": [
+       "",
+       "A maximum needs f″(c) < 0.",
+       "f′(c) = 0 and f″(c) ≠ 0 always give a turning point.",
+       "f′(c) = 0 is about the slope, not about f(c) = 0."
+      ]
+     },
+     {
+      "question": "y = x(x − 5) from 0 to 2. Which plan gives the area?",
+      "options": [
+       "Use −∫₀² y dx: the curve is below the axis all the way",
+       "Split at x = 5",
+       "Use ∫₀² y dx as it is",
+       "The area is 0"
+      ],
+      "answer": 0,
+      "why": "x(x − 5) < 0 for 0 < x < 5, so on 0 to 2 the whole part is below the axis.",
+      "wrong": [
+       "",
+       "5 is outside 0 to 2, so there is nothing to split.",
+       "The integral would be negative; area is not.",
+       "There is a region between the curve and the axis, so the area is not 0."
+      ]
+     },
+     {
+      "question": "x + y = 4 and 3x + 3y = 12. Which is right?",
+      "options": [
+       "Infinitely many solutions: the determinant is 0 and one equation is 3 times the other",
+       "No solution, because the determinant is 0",
+       "Exactly one solution",
+       "Only x = 4, y = 0"
+      ],
+      "answer": 0,
+      "why": "1 × 3 − 1 × 3 = 0 and 3 × 4 = 12: the same line twice.",
+      "wrong": [
+       "",
+       "A zero determinant can also mean the same line. Compare the right sides.",
+       "The determinant is 0, so not exactly one.",
+       "x = 3, y = 1 works too: there are many."
+      ]
+     },
+     {
+      "question": "n² − n + 11 is prime for n = 1 to 10. Which n shows it is not always prime?",
+      "options": [
+       "n = 11",
+       "n = 10",
+       "n = 5",
+       "n = 1"
+      ],
+      "answer": 0,
+      "why": "n = 11 gives 121 − 11 + 11 = 121 = 11 × 11.",
+      "wrong": [
+       "",
+       "n = 10 gives 101, which is prime.",
+       "n = 5 gives 31, which is prime.",
+       "n = 1 gives 11, which is prime."
+      ]
+     }
+    ],
+    [
+     {
+      "question": "f(x) = x³ − 3x has f′(1) = 0. Which reason shows x = 1 is a local minimum?",
+      "options": [
+       "f″(1) = 6 > 0",
+       "f′(1) = 0",
+       "f(1) = −2 < 0",
+       "f(0) = 0 is more than f(1)"
+      ],
+      "answer": 0,
+      "why": "f″(x) = 6x, so f″(1) = 6 > 0: the curve bends up, a local minimum.",
+      "wrong": [
+       "",
+       "f′ = 0 only says the tangent is flat.",
+       "The value of f at 1 does not decide the kind of point.",
+       "Comparing with one other point does not show a minimum."
+      ]
+     },
+     {
+      "question": "Why is ∫₀³ x(x − 3) dx negative?",
+      "options": [
+       "The curve is below the x-axis from 0 to 3",
+       "Integrals are always negative",
+       "Because 3 is odd",
+       "The curve is above the x-axis"
+      ],
+      "answer": 0,
+      "why": "x(x − 3) < 0 between 0 and 3, so the integral adds negative amounts.",
+      "wrong": [
+       "",
+       "Integrals of curves above the axis are positive.",
+       "Odd or even has nothing to do with it.",
+       "Above the axis would give a positive integral."
+      ]
+     },
+     {
+      "question": "2x + y = 1 and 4x + 3y = 5. Which is right?",
+      "options": [
+       "Exactly one solution: the determinant is 2, not 0",
+       "No solution",
+       "Infinitely many solutions",
+       "No solution, because 5 is not 2 × 1"
+      ],
+      "answer": 0,
+      "why": "2 × 3 − 1 × 4 = 2, not 0, so the lines cross once.",
+      "wrong": [
+       "",
+       "With a determinant that is not 0 there is always a solution.",
+       "Infinitely many needs a determinant of 0.",
+       "Comparing right sides matters only when the determinant is 0."
+      ]
+     },
+     {
+      "question": "Which number shows that 'every odd number is prime' is false?",
+      "options": [
+       "9",
+       "7",
+       "3",
+       "5"
+      ],
+      "answer": 0,
+      "why": "9 is odd and 9 = 3 × 3, so it is not prime.",
+      "wrong": [
+       "",
+       "7 is odd and prime: it agrees with the claim.",
+       "3 is odd and prime: it agrees with the claim.",
+       "5 is odd and prime: it agrees with the claim."
+      ]
+     }
+    ]
+   ]
   }
  ]
 }

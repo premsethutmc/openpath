@@ -10,7 +10,7 @@ import expansion from "../../../content/learning/competency-expansion.v1.json";
 import { canonicalOf, sameAnswer, type AnswerType } from "../../../packages/learning/src/answer-types";
 import { boardReleases } from "../../../packages/learning/src/board-releases";
 import { checkCompetency } from "../../../packages/learning/src/compiler";
-import { canonical, isCorrect, question } from "../../../packages/learning/src/content";
+import { canonical, isCorrect, moduleFor, question } from "../../../packages/learning/src/content";
 import { assigned, validateRelease } from "../../../packages/learning/src/curriculum";
 import { boardFor } from "../../../packages/learning/src/curricula";
 import { graph } from "../../../packages/learning/src/graph";
@@ -62,10 +62,12 @@ test("written@1: an unmarked written answer is pending and never evidence; only 
   assert.equal(marked.attempts[0].written?.text, "written:marked-correct", "the learner's text is kept for display");
   const not = readRecords("L", [a], [{ ...mark, verdict: "incorrect", score: 0 }]);
   assert.equal(not.attempts[0].response, MARKED_NOT);
-  // while a written answer waits, its module waits too (it never re-asks or moves on)
+  // while a written answer waits, a module with only its own questions waits too (it never re-asks or moves on); a module
+  // with generated questions (irrationality proofs: airrn, airrs) carries on with them while the proof waits for its mark
   const st = learnerState("L", [a], Date.parse("2026-10-19T11:00:00Z"));
   const ms = moduleState(t.competency, st.records, st.evidence(t.competency), Date.parse("2026-10-19T11:00:00Z"), c.sessionId);
-  assert.ok(ms.phase === "waiting" || ms.phase === "unavailable", ms.phase);
+  if (moduleFor(t.competency)?.pool) assert.notEqual(ms.phase, "waiting");
+  else assert.ok(ms.phase === "waiting" || ms.phase === "unavailable", ms.phase);
 });
 
 test("boards@1: CBSE and Tamil Nadu releases for Grades 1–12, valid, through one builder and the same hierarchy", () => {
