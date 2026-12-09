@@ -7,8 +7,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { contentHash, explanationRegistry } from "../../../packages/learning/src/explanation-review";
 import { modules } from "../../../packages/learning/src/content";
 
+const REVIEWED_TOPIC_LESSONS = ["metal_outside_cavity", "scale_base_and_height", "recover_length_scale", "label_legs_from_theta"];
 const SIXTEEN = ["fix_shaded_to_unshaded", "fix_count_only", "fix_middle_not_doubled", "fix_middle_sign", "fix_mean_for_median", "fix_one_middle", "fix_colours_equally_likely",
   "fix_assume_tens_read", "fix_assume_tens", "fix_added_both", "fix_added_both_taken", "fix_took_away_again", "fix_same_operation_add", "fix_same_operation_take", "fix_subtract_coefficient", "fix_add_for_multiply"];
 /** the claim sentences these screens used to open with (what the learner was said to have done) */
@@ -20,9 +22,16 @@ const NO_CLAIM = new Set(["fix_middle_sign", "fix_one_middle"]);
 
 test("the 16 targeted explanations: correct teaching kept, no claim about the learner, pending educator review", () => {
   const found = modules.flatMap((m) => m.strategies.filter((s) => s.addresses).map((s) => ({ m, s })));
-  assert.deepEqual(found.map((x) => x.s.id).sort(), [...SIXTEEN].sort(), "exactly the 16 reported");
+  assert.deepEqual(found.map(x => x.s.id).sort(), [...SIXTEEN, ...REVIEWED_TOPIC_LESSONS].sort(), "every targeted explanation is accounted for");
+  for (const { m, s } of found.filter(x => REVIEWED_TOPIC_LESSONS.includes(x.s.id))) {
+    const entry = explanationRegistry().entries.find(e => e.competency === m.competency && e.strategy === s.id);
+    const revision = entry?.revisions.find(r => r.contentHash === contentHash(m.competency, s));
+    assert.equal(revision?.status, "approved", s.id);
+    assert.equal(revision.provenance.source, "independent-ai");
+    assert.notEqual(revision.reviewer, revision.authorship?.author);
+  }
   const reg = JSON.parse(readFileSync(new URL("../../../content/learning/explanation-review.v1.json", import.meta.url), "utf8")).entries as { competency: string; strategy: string; revisions: { status: string }[] }[];
-  for (const { m, s } of found) {
+  for (const { m, s } of found.filter(x => SIXTEEN.includes(x.s.id))) {
     for (const sc of s.screens.filter((x) => x.role === "misconception")) {
       assert.doesNotMatch(sc.title, /what went wrong/i, `${s.id}: ${sc.title}`);
       for (const line of sc.text) assert.ok(!OLD_CLAIMS.some((c) => line.includes(c)), `${s.id}: ${line}`);

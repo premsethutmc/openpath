@@ -105,8 +105,8 @@ const inEvidenceScope = (root: Problem, pr: Problem, id: string) => {
   return evidence === undefined || (validEvidence(root, evidence) && pr.family === root.family && matchesParameters(pr, evidence.scope));
 };
 /** Apply an established claim's declared task scope to later teaching/probes without changing legacy scopes. */
-export function diagnosticScopeAccepts(original: string, candidate: string, explanation: string): boolean {
-  const root = problemOf(original), pr = problemOf(candidate);
+export function diagnosticScopeAccepts(original: string, candidate: string, explanation: string, topicPredictions = false): boolean {
+  const root = problemOf(original, topicPredictions), pr = problemOf(candidate);
   return !!root && !!pr && root.bugs.some(b => b.id === explanation) && inEvidenceScope(root, pr, explanation);
 }
 
@@ -261,8 +261,8 @@ export function reason(original: string, observations: Observation[], prefer?: (
  * then read as the target understanding ("correct"), the misunderstanding ("predicted"), something else ("other"), or
  * not read at all ("unreadable"). Family-independent: it uses only the problem's own explanations and values.
  */
-export function probeReading(qid: string, explanation: string, response?: string): { discriminates: boolean; predicted: string[]; correct: string | null; reading: "correct" | "predicted" | "other" | "unreadable" | null } {
-  const pr = problemOf(qid);
+export function probeReading(qid: string, explanation: string, response?: string, topicPredictions = false): { discriminates: boolean; predicted: string[]; correct: string | null; reading: "correct" | "predicted" | "other" | "unreadable" | null } {
+  const pr = problemOf(qid, topicPredictions);
   const b = pr?.bugs.find((x) => x.id === explanation);
   if (!pr || !b) return { discriminates: false, predicted: [], correct: null, reading: null };
   const right = correctValue(pr);

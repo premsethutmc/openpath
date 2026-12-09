@@ -40,6 +40,8 @@ export const STEP_CHECK = "step:";
 export const stepCheckContext = (original: string) => `step-check:${original}`;
 
 export type Step = {
+  ifSignLost?: string;
+  equalityOptions?: { equal: string; unequal: string };
   op: string; competency: string; inputs: readonly unknown[]; value: unknown; uses?: string;
   /** written-fractions@1: the numbers are written as fractions ("1/2 + 1/4", "6 × 3/4"), so the step is fraction work even though,
    *  as numbers, they end (0.5, 0.25). Only a calculation read from a prompt sets it: a step carries numbers, and 0.5 alone cannot
@@ -263,4 +265,41 @@ export function stepCheck(original: string, support: string, records: LearnerRec
     if (wrong.length) return { key, gap: true, since: on.find((a) => !d.right(a))!.at };
   }
   return null;
+}
+
+/**
+ * step-skill@1: the skill of a plain whole-number sum or difference inside another skill's working, by its numbers. A sum
+ * is plain addition (7 + 6, 40 + 30), and multi-digit addition when it carries (operationSkill: 39 + 8); a difference that
+ * does not borrow is plain subtraction. Anything else (a decimal, a negative number or result, a difference that borrows)
+ * stays a step of `own`. Recovery can then check that arithmetic on its own. Only the label: the step is unchanged.
+ */
+export function plainStepSkill(op: "add" | "subtract", own: string, a: number, b: number): string {
+  if (![a, b].every((x) => Number.isInteger(x) && x >= 0) || (op === "subtract" && a < b)) return own;
+  const multi = operationSkill({ op, inputs: [a, b], value: op === "add" ? a + b : a - b }) === MDAS;
+  return op === "add" ? (multi ? MDAS : "MATH.number.addition") : multi ? own : "MATH.number.subtraction";
+}
+/**
+ * step-skill@2: as plainStepSkill, and where the working regroups it names that skill: a whole-number difference that
+ * borrows with both numbers of two digits or one of three (120 − 87) is multi-digit subtraction; a smaller sum that
+ * carries or difference that borrows, past 20 (45 + 9, 15 + 7, 54 − 9), is Class 2 addition or subtraction with regrouping.
+ * Within 20 (8 + 5, 14 − 9) it is a plain fact, and plainStepSkill's label stays.
+ */
+export function wholeStepSkill(op: "add" | "subtract", own: string, a: number, b: number): string {
+  const plain = plainStepSkill(op, own, a, b);
+  if (![a, b].every((x) => Number.isInteger(x) && x >= 0) || (op === "subtract" && a < b) || plain === MDAS) return plain;
+  if (operationSkill({ op, inputs: [a, b], value: op === "add" ? a + b : a - b }) === MDAS) return MDAS;
+  if ((op === "add" ? a + b : a) > 20 && regroup(op, a, b)) return op === "add" ? "MATH.number.addition-regroup" : "MATH.number.subtraction-regroup";
+  return plain;
+}
+/**
+ * step-skill@3: the skill of one plain calculation inside another skill's working, for all four operations. A sum or a
+ * difference is wholeStepSkill's; a whole-number product or exact quotient is a times-table fact, multi-digit
+ * multiplication or long division by its numbers (arithmeticTag). × 1, ÷ 1 and the like, signed numbers, decimals and a
+ * quotient that is not whole stay a step of `own`. Only the label: the step is unchanged.
+ */
+export function workedStepSkill(op: "add" | "subtract" | "multiply" | "divide", own: string, a: number, b: number): string {
+  if (op === "add" || op === "subtract") return wholeStepSkill(op, own, a, b);
+  if (![a, b].every((x) => Number.isInteger(x) && x >= 0) || identity({ op, inputs: [a, b] })) return own;
+  const t = arithmeticTag({ op, inputs: [a, b], value: op === "multiply" ? a * b : a / b });
+  return t === MT || t === MMUL || t === LDIV ? t : own;
 }

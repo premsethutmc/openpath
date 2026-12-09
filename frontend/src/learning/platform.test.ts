@@ -180,7 +180,7 @@ test("B: Grade 10 board textbook → Algebra → Quadratic equations → a gap i
   let learner: Answerer = () => "";
   learner = withBug(d, "product-for-sum", "MATH.algebra.identities");
   const phases = d.recover(original, learner);
-  assert.ok(phases.includes("investigate"), "the wrong answer is investigated first");
+  assert.ok(phases.some(phase => phase.split(":")[0] === "investigate"), "the wrong answer is investigated first");
   assert.ok(phases.some((p) => p === "teach:MATH.algebra.identities"), `the misunderstanding is taught: ${phases.join(" → ")}`);
   assert.equal(phases.at(-1), "solved_after_help");
   // and quadratics continues from where it was

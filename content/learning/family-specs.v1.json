@@ -43,7 +43,7 @@
     "idea": "a × b counts a groups of b: the same as b groups of a.",
     "method": "Rebuild a fact from one you know: double, add or take away one group, or split a factor."
    },
-   "fingerprint": "dc107826",
+   "fingerprint": "f247368e",
    "validation": {
     "family": "mul",
     "deterministic": {
@@ -429,7 +429,7 @@
     "idea": "y = mx + c gives y for any x: m × x, then add c.",
     "method": "Multiply m by the value of x first, then add (or subtract) c."
    },
-   "fingerprint": "6725de50",
+   "fingerprint": "e5deb386",
    "validation": {
     "family": "linev",
     "deterministic": {
@@ -1229,7 +1229,7 @@
     "idea": "Dividing makes equal groups; the remainder is what is left when no more full groups fit.",
     "method": "Find the biggest multiple of the divisor that fits, then subtract it from the number."
    },
-   "fingerprint": "f343608a",
+   "fingerprint": "3e472ee4",
    "validation": {
     "family": "divr",
     "deterministic": {
@@ -4479,7 +4479,7 @@
      }
     ]
    },
-   "fingerprint": "d34c6f5b",
+   "fingerprint": "6219f17e",
    "validation": {
     "family": "aabond",
     "deterministic": {
@@ -7374,7 +7374,7 @@
      }
     ]
    },
-   "fingerprint": "65f75907",
+   "fingerprint": "f9a882f7",
    "validation": {
     "family": "abseq",
     "deterministic": {
@@ -7453,7 +7453,7 @@
      }
     ]
    },
-   "fingerprint": "ac5c5756",
+   "fingerprint": "119a20f5",
    "validation": {
     "family": "abmiss",
     "deterministic": {
@@ -8307,7 +8307,7 @@
      }
     ]
    },
-   "fingerprint": "0f72b397",
+   "fingerprint": "f5ed4928",
    "validation": {
     "family": "abchange",
     "deterministic": {
@@ -11382,7 +11382,7 @@
      }
     ]
    },
-   "fingerprint": "c9856fea",
+   "fingerprint": "470b5cf6",
    "validation": {
     "family": "acbalance",
     "deterministic": {
@@ -11459,7 +11459,7 @@
      }
     ]
    },
-   "fingerprint": "c82a16f8",
+   "fingerprint": "d5e6f587",
    "validation": {
     "family": "acmissing",
     "deterministic": {
@@ -16717,7 +16717,7 @@
      }
     ]
    },
-   "fingerprint": "81799ecb",
+   "fingerprint": "5a1ba195",
    "validation": {
     "family": "aepat",
     "deterministic": {
@@ -16793,7 +16793,7 @@
      }
     ]
    },
-   "fingerprint": "38847588",
+   "fingerprint": "50439c53",
    "validation": {
     "family": "aehund",
     "deterministic": {
@@ -17171,7 +17171,7 @@
      }
     ]
    },
-   "fingerprint": "f3ffb755",
+   "fingerprint": "9c23cb76",
    "validation": {
     "family": "aerefl",
     "deterministic": {
@@ -17251,7 +17251,7 @@
      }
     ]
    },
-   "fingerprint": "2e0274a5",
+   "fingerprint": "f2a288ad",
    "validation": {
     "family": "aetrans",
     "deterministic": {
@@ -17634,7 +17634,7 @@
      }
     ]
    },
-   "fingerprint": "0089ad44",
+   "fingerprint": "02885c44",
    "validation": {
     "family": "aeperar",
     "deterministic": {
@@ -27295,7 +27295,7 @@
      }
     ]
    },
-   "fingerprint": "d33d4e06",
+   "fingerprint": "86682612",
    "validation": {
     "family": "ahone",
     "deterministic": {
@@ -28059,7 +28059,7 @@
      }
     ]
    },
-   "fingerprint": "5316c24e",
+   "fingerprint": "007bf0a2",
    "validation": {
     "family": "ahfib",
     "deterministic": {
@@ -31219,7 +31219,7 @@
      }
     ]
    },
-   "fingerprint": "126d36ec",
+   "fingerprint": "48439bce",
    "validation": {
     "family": "aieuler",
     "deterministic": {
@@ -32680,7 +32680,7 @@
      }
     ]
    },
-   "fingerprint": "3aa5850d",
+   "fingerprint": "a0e12b60",
    "validation": {
     "family": "aitsa",
     "deterministic": {
@@ -32756,7 +32756,7 @@
      }
     ]
    },
-   "fingerprint": "f28e06cf",
+   "fingerprint": "84055a0a",
    "validation": {
     "family": "ailsa",
     "deterministic": {
@@ -33153,7 +33153,7 @@
      }
     ]
    },
-   "fingerprint": "bc776194",
+   "fingerprint": "a248c5e0",
    "validation": {
     "family": "aipath",
     "deterministic": {
@@ -33299,6 +33299,14 @@
     "one-place-off (procedural): The decimal point in the answer is one place out; line up the point in the quotient with the dividend's point."
    ],
    "teach": {
+    "chapterExamples": [
+     [
+      55,
+      1,
+      12,
+      2
+     ]
+    ],
     "idea": "Multiplying both numbers in a division by the same amount does not change the answer (sharing ten times as many sweets among ten times as many children gives each child the same), so you can make the divisor a whole number first.",
     "method": "Move the decimal point in the divisor to make it whole, move the dividend's point the same number of places, then divide as usual, keeping the point in line.",
     "alternatives": [
@@ -33313,7 +33321,7 @@
      }
     ]
    },
-   "fingerprint": "469293fc",
+   "fingerprint": "bfffe564",
    "validation": {
     "family": "aiddiv",
     "deterministic": {
@@ -41389,7 +41397,7 @@
      }
     ]
    },
-   "fingerprint": "6899b61b",
+   "fingerprint": "dda14b25",
    "validation": {
     "family": "aksarr",
     "deterministic": {
@@ -44184,7 +44192,7 @@
      }
     ]
    },
-   "fingerprint": "22ecb1fa",
+   "fingerprint": "1365eb6c",
    "validation": {
     "family": "alcoll",
     "deterministic": {
@@ -44713,7 +44721,7 @@
      }
     ]
    },
-   "fingerprint": "91ff88bf",
+   "fingerprint": "b5797e31",
    "validation": {
     "family": "aleval",
     "deterministic": {
@@ -45481,7 +45489,7 @@
      }
     ]
    },
-   "fingerprint": "de1f39c4",
+   "fingerprint": "85a47e36",
    "validation": {
     "family": "alpred",
     "deterministic": {
@@ -45920,7 +45928,7 @@
      }
     ]
    },
-   "fingerprint": "67c04d23",
+   "fingerprint": "c7382631",
    "validation": {
     "family": "alfop",
     "deterministic": {
@@ -46737,7 +46745,7 @@
      }
     ]
    },
-   "fingerprint": "5a4c0ebc",
+   "fingerprint": "3ad69530",
    "validation": {
     "family": "amshell",
     "deterministic": {
@@ -47465,7 +47473,7 @@
      }
     ]
    },
-   "fingerprint": "958be0d7",
+   "fingerprint": "5b56712c",
    "validation": {
     "family": "amfrust",
     "deterministic": {
@@ -47703,7 +47711,7 @@
      }
     ]
    },
-   "fingerprint": "7104d949",
+   "fingerprint": "459ff061",
    "validation": {
     "family": "amsecinv",
     "deterministic": {
@@ -48265,7 +48273,7 @@
      }
     ]
    },
-   "fingerprint": "0f755043",
+   "fingerprint": "004c7acf",
    "validation": {
     "family": "amsarea",
     "deterministic": {
@@ -48983,7 +48991,7 @@
      }
     ]
    },
-   "fingerprint": "61704358",
+   "fingerprint": "4410f3e4",
    "validation": {
     "family": "amabis",
     "deterministic": {
@@ -52778,7 +52786,7 @@
      }
     ]
    },
-   "fingerprint": "e34c4363",
+   "fingerprint": "9f434dc3",
    "validation": {
     "family": "anratio",
     "deterministic": {
@@ -53176,7 +53184,7 @@
      }
     ]
    },
-   "fingerprint": "a1bb9d53",
+   "fingerprint": "c07069e9",
    "validation": {
     "family": "anempir",
     "deterministic": {
@@ -55059,7 +55067,7 @@
      }
     ]
    },
-   "fingerprint": "bb868fc3",
+   "fingerprint": "5d17aa74",
    "validation": {
     "family": "aofund",
     "deterministic": {
@@ -61776,7 +61784,7 @@
      }
     ]
    },
-   "fingerprint": "d89157a3",
+   "fingerprint": "ced55fff",
    "validation": {
     "family": "apcarteq",
     "deterministic": {
@@ -69870,7 +69878,7 @@
      }
     ]
    },
-   "fingerprint": "63a5b7c6",
+   "fingerprint": "ad08508c",
    "validation": {
     "family": "asline",
     "deterministic": {
@@ -73142,7 +73150,7 @@
      }
     ]
    },
-   "fingerprint": "c4506005",
+   "fingerprint": "daedc7ed",
    "validation": {
     "family": "aslinpar",
     "deterministic": {
@@ -74171,7 +74179,7 @@
      }
     ]
    },
-   "fingerprint": "d0c66682",
+   "fingerprint": "9667754e",
    "validation": {
     "family": "asfam",
     "deterministic": {
@@ -79949,7 +79957,7 @@
      }
     ]
    },
-   "fingerprint": "82cae6a8",
+   "fingerprint": "85ed682c",
    "validation": {
     "family": "auapc",
     "deterministic": {
@@ -80278,6 +80286,7 @@
     "gen:auqsplit:5,-6,5,2"
    ],
    "explanations": [
+    "only-larger-root (conceptual): A product of two factors equals zero when either factor is zero. Solve both equations and give both roots.",
     "signs-of-roots (procedural): The numbers in the brackets were taken as the roots with their signs; ax + b = 0 gives x = −b/a.",
     "not-divided (procedural): The coefficient of x in each bracket was not divided out: ax + b = 0 gives x = −b/a, not −b.",
     "inverted (procedural): The fraction was turned upside down: ax + b = 0 gives x = −b/a, not −a/b.",
@@ -80307,7 +80316,7 @@
      }
     ]
    },
-   "fingerprint": "824069df",
+   "fingerprint": "fb6175d2",
    "validation": {
     "family": "auqsplit",
     "deterministic": {
@@ -83841,7 +83850,7 @@
      }
     ]
    },
-   "fingerprint": "eda0d13c",
+   "fingerprint": "ada5ee84",
    "validation": {
     "family": "avrsub",
     "deterministic": {
@@ -84134,6 +84143,18 @@
     "used-ones (procedural): 999 × 6 was given; that is the other partial product."
    ],
    "teach": {
+    "chapterExamples": [
+     [
+      18,
+      67,
+      0
+     ],
+     [
+      35,
+      67,
+      1
+     ]
+    ],
     "idea": "Split a factor into tens and ones. Multiply by the tens part and by the ones part separately. Two easy products are easier than one hard one.",
     "method": "Multiply by the tens (the answer ends in 0), multiply by the ones, then add the partial products.",
     "alternatives": [
@@ -84148,7 +84169,7 @@
      }
     ]
    },
-   "fingerprint": "60d4ea63",
+   "fingerprint": "1b176715",
    "validation": {
     "family": "avpp",
     "deterministic": {
@@ -85521,7 +85542,7 @@
      }
     ]
    },
-   "fingerprint": "7ce7fd36",
+   "fingerprint": "50625134",
    "validation": {
     "family": "avpctof",
     "deterministic": {
@@ -86016,7 +86037,7 @@
      }
     ]
    },
-   "fingerprint": "7a850dc8",
+   "fingerprint": "a28e3c0b",
    "validation": {
     "family": "avmiss",
     "deterministic": {
@@ -86426,7 +86447,7 @@
      }
     ]
    },
-   "fingerprint": "b3e0f1e2",
+   "fingerprint": "4d62ba06",
    "validation": {
     "family": "avfence",
     "deterministic": {

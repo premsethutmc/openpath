@@ -374,6 +374,10 @@ def mmul(q):
 
 @ref('mul', 'exact product')
 def mul(q):
+    seats = re.fullmatch(r'There are (\d+) rows of seats with (\d+) seats in every row\. How many seats are there altogether\?', q['prompt'])
+    if seats:
+        rows, seats_per_row = map(int, seats.groups())
+        return Expect(str(sum(seats_per_row for _ in range(rows))))
     return Expect(txt(ev(q['prompt'].split('=')[0])))
 
 

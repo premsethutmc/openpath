@@ -17,7 +17,7 @@
 import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { b1Object } from "../typed-contract.ts";
-import { arithmeticTag, IA, IM } from "../step-check";
+import { arithmeticTag, IA, IM, plainStepSkill, wholeStepSkill } from "../step-check";
 import { EXP, MT, factSlip, fmt, gcd, near, neg, show, sup } from "../family-kit";
 import { stepModel, type Operand } from "../step-model";
 const numberStep = (v:Operand):number => typeof v==="number" ? v : v.value;
@@ -198,7 +198,9 @@ const P1: Def[] = [
       // step-model@1: d taken away q times is d × q; what is left is n − d × q
       // derived@1: the count q is worked out, not given: the first take-away, then how many times d can be taken away from n
       // (n ÷ d in whole numbers), before d × q is what those take-aways remove
-      return { steps: [st("first", "subtract", DR, [n, d], n - d), st("count", "quotient", DR, [n, d], q), st("taken", "multiply", DR, [d, q], d * q), st("takes", "subtract", DR, [n, d * q], r), st("division", "division-statement", DR, [n, d, q, r], ask === 0 ? q : r)], answer: ask === 0 ? q : r };
+      // step-skill@1: the two take-aways are plain subtraction (SUB), so recovery can check subtraction on its own when a
+      // repeated-subtraction answer is wrong, before it reteaches division with remainders
+      return { steps: [st("first", "subtract", SUB, [n, d], n - d), st("count", "quotient", DR, [n, d], q), st("taken", "multiply", DR, [d, q], d * q), st("takes", "subtract", SUB, [n, d * q], r), st("division", "division-statement", DR, [n, d, q, r], ask === 0 ? q : r)], answer: ask === 0 ? q : r };
     },
     // independent: count up in steps of d from what is left back to the start
     validate: ([d, q, r, ask], v) => {
@@ -459,7 +461,7 @@ const P1: Def[] = [
         ? `Multiply ${a} × ${b} with partial products: split ${b} into ${T} + ${o}, work out ${a} × ${T} and ${a} × ${o}, and add them. What is ${a} × ${b}?`
         : `In ${a} × ${b}, ${b} is split into ${T} + ${o}. What is the partial product ${a} × ${T}?`;
     },
-    figure: ([a, b]) => ({ type: "table", head: ["×", ...parts(a).map(String)], rows: parts(b).map((y) => [String(y), ...parts(a).map(() => "?")]) }),
+    figure: ([a, b]) => ({ type: "table", head: ["×", String(a)], rows: parts(b).map(y => [String(y), "?"]) }),
     solve: ([a, b, k]) => {
       const T = b - (b % 10);
       const o = b % 10;
@@ -500,9 +502,14 @@ const P1: Def[] = [
       return k === 0 ? `A school orders ${b} boxes of chalk with ${a} sticks in each box. How many sticks of chalk is that?` : `A school orders ${b} boxes of chalk with ${a} sticks in each box. The first ${T} boxes go to the primary classes. How many sticks are in those ${T} boxes?`;
     },
     teach: {
+      chapterExamples: [[18, 67, 0], [35, 67, 1]],
+      ideaFor: ([a, b, k]) => {
+        const tens = b - b % 10, ones = b % 10;
+        return `Keep ${a} whole and split ${b} into ${tens} + ${ones}. The tens row gives ${a} × ${tens} = ${a * tens}.${k ? " This is the partial product asked for." : ""} To find the whole product, use the ones row too: ${a} × ${ones} = ${a * ones}. Add the rows: ${a * tens} + ${a * ones} = ${a * b}.`;
+      },
       idea: "Split a factor into tens and ones. Multiply by the tens part and by the ones part separately. Two easy products are easier than one hard one.",
       method: "Multiply by the tens (the answer ends in 0), multiply by the ones, then add the partial products.",
-      visual: ([a, b]) => ({ type: "table", head: ["×", ...parts(a).map(String)], rows: parts(b).map((y) => [String(y), ...parts(a).map((x) => String(x * y))]) }),
+      visual: ([a, b]) => ({ type: "table", head: ["×", String(a)], rows: [...parts(b).map(y => [String(y), String(a * y)]), ["Total", String(a * b)]] }),
       alternatives: [
         { id: "area", title: "An area model", kind: "conceptual", text: ["Draw a rectangle with sides split by place value, e.g. 40 + 7 and 30 + 6.", "Find the area of each small rectangle (40 × 30, 7 × 30, 40 × 6, 7 × 6) and add them all."], visual: ([a, b]) => ({ type: "table", head: ["×", ...parts(a).map(String)], rows: parts(b).map((y) => [String(y), ...parts(a).map((x) => String(x * y))]) }) },
       ],
@@ -1972,7 +1979,7 @@ const P3: Def[] = [
       const part = (p * n) / 100;
       if (m === 0) return { steps: [st("fraction", "divide", PCT, [part, n], part / n), st("percent", "multiply", PCT, [part / n, 100], p)], answer: p };
       if (m <= 2) return { steps: [st("change", "subtract", SUB, m === 1 ? [n + part, n] : [n, n - part], part), st("fraction", "divide", PCT, [part, n], part / n), st("percent", "multiply", PCT, [part / n, 100], p)], answer: p };
-      return { steps: [st("times", "multiply", PCT, [p, n], p * n), st("part", "divide", PCT, [p * n, 100], part), st("new", m === 3 ? "add" : "subtract", ADD, [n, part], m === 3 ? n + part : n - part)], answer: m === 3 ? n + part : n - part };
+      return { steps: [st("times", "multiply", PCT, [p, n], p * n), st("part", "divide", PCT, [p * n, 100], part), st("new", m === 3 ? "add" : "subtract", m === 3 ? ADD : SUB, [n, part], m === 3 ? n + part : n - part)], answer: m === 3 ? n + part : n - part };
     },
     // independent: the answer checked by repeated addition (answer × n against 100 × part, or 100 × answer against n × (100 ± p))
     validate: ([p, n, m], v) => {
@@ -2386,7 +2393,9 @@ const P3: Def[] = [
       const xs = [d1, d2, d3, d4].map((d) => m + d);
       const s = xs.reduce((a, b) => a + b, 0);
       const d5 = -(d1 + d2 + d3 + d4);
-      if (mode === 0) return { steps: [st("total", "multiply", AVG, [5, m], 5 * m), ...runningSum("given", ADD, xs), st("fifth", "subtract", SUB, [5 * m, s], 5 * m - s)], answer: 5 * m - s };
+      // step-skill@1: the total is a product and each running sum an addition of its own numbers (a carry is multi-digit
+      // addition, a borrow multi-digit subtraction), so recovery can check the one that slipped
+      if (mode === 0) return { steps: [op2("total", "multiply", AVG, 5, m, 5 * m), ...runningSum("given", ADD, xs).map((x) => ({ ...x, competency: wholeStepSkill("add", ADD, x.inputs[0] as number, x.inputs[1] as number) })), st("fifth", "subtract", wholeStepSkill("subtract", SUB, 5 * m, s), [5 * m, s], 5 * m - s)], answer: 5 * m - s };
       // step-model@1: each deviation is its own subtraction from the mean, then they are added
       return { steps: [...xs.map((x, i) => st(`dev${i + 1}`, "subtract", AVG, [x, m], x - m)), ...runningSum("devs", AVG, xs.map((x) => x - m)), st("balance", "subtract", AVG, [0, d1 + d2 + d3 + d4], d5)], answer: d5 };
     },
@@ -2750,7 +2759,9 @@ const P3: Def[] = [
     reject: gate(D_FENCE, K_FENCE, "Rectangles up to 40 m by 30 m, fencing at ₹5 to ₹50 per metre."),
     prompt: ([l, w, k]) => `A rectangular garden is ${l} m long and ${w} m wide. Fencing costs ₹${5 * k} per metre. What does it cost to fence the garden all the way round, in rupees?`,
     figure: ([l, w]) => ({ type: "shape", kind: "rectangle", lengths: [`${l} m`, `${w} m`, `${l} m`, `${w} m`] }),
-    solve: ([l, w, k]) => ({ steps: [st("pair", "add", ADD, [l, w], l + w), st("perimeter", "multiply", RP, [2, l + w], 2 * (l + w)), st("cost", "multiply", MM, [2 * (l + w), 5 * k], 10 * k * (l + w))], answer: 10 * k * (l + w) }),
+    // step-skill@1: one length plus one width is plain addition (ADD), and multi-digit addition when it carries (39 + 8, by
+    // plainStepSkill), so recovery can check the carry on its own
+    solve: ([l, w, k]) => ({ steps: [st("pair", "add", plainStepSkill("add", ADD, l, w), [l, w], l + w), st("perimeter", "multiply", RP, [2, l + w], 2 * (l + w)), st("cost", "multiply", MM, [2 * (l + w), 5 * k], 10 * k * (l + w))], answer: 10 * k * (l + w) }),
     // independent: walk round the edge one metre at a time, paying for each metre
     validate: ([l, w, k], v) => {
       let cost = 0;

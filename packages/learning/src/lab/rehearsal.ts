@@ -25,6 +25,8 @@ import { graph } from "../graph";
 import { familiesOf } from "../review";
 import { LabRun, type Row } from "./drive";
 import { additionalWorkers, conceptualSlips } from "./rehearsal-workers";
+import { foundationSlips, foundationWorkers } from "./rehearsal-workers-foundations";
+import { measureSlips, measureWorkers } from "./rehearsal-workers-measures";
 import { decide } from "../grade";
 import { Kid, displayedChoice, workOut, type Arith, type KidOp, type KidSlip, type Worker } from "./kid";
 
@@ -85,7 +87,10 @@ export const SLIPS: RehearsalSlip[] = [...BASE_SLIPS,
       return op === "multiply" && [lo,hi].every(Number.isInteger) && lo >= 2 && hi >= 13 && hi % 10 !== 0 ? (hi % 10)*lo : null; } },
   ...conceptualSlips.map(({ id, skill, label, example }) => ({ id, skill, label, example, accepts: [skill], faulty: () => null })),
 ];
-export const slipById = (id: string) => SLIPS.find((s) => s.id === id)!;
+/** Classes 1–9 add slips of their own (./rehearsal-workers-foundations.ts); Class 10 keeps its historical list */
+export const FOUNDATION_SLIPS: RehearsalSlip[] = [...SLIPS, ...foundationSlips, ...measureSlips];
+export const slipsFor = (grade: number): RehearsalSlip[] => (grade === 10 ? SLIPS : FOUNDATION_SLIPS);
+export const slipById = (id: string) => FOUNDATION_SLIPS.find((s) => s.id === id)!;
 
 // ───────────────────────────── how the learner works each family ─────────────────────────────
 const num = (t: string) => Number(t.replace(/−/g, "-"));
@@ -416,13 +421,22 @@ const BASE_WORKERS: Record<string, Worker> = {
 };
 
 export const WORKERS: Record<string, Worker> = { ...additionalWorkers, ...BASE_WORKERS };
+/** Classes 1–9 add workers for families the historical registry lacks; a family already in it keeps its historical worker */
+export const FOUNDATION_WORKERS: Record<string, Worker> = { ...measureWorkers, ...foundationWorkers, ...WORKERS };
+export const workersFor = (grade: number): Record<string, Worker> => (grade === 10 ? WORKERS : FOUNDATION_WORKERS);
+/** the class being rehearsed in this process (10 unless the script says otherwise): the scorer's own working of a check
+ *  question (scripts/class10-rehearsal-score.ts) then uses the same learner as the run it is scoring */
+let rehearsedClass = 10;
+export function rehearsingClass(grade: number) { rehearsedClass = grade; }
 export const COVERAGE_COHORT = "independent-workers@2";
 
-// ───────────────────────────── the Class 10 syllabus ─────────────────────────────
+// ───────────────────────────── the enrolled class syllabus ─────────────────────────────
 export interface SyllabusSkill { skill: string; chapter: number; chapterTitle: string; families: string[] }
-/** every skill the TN Samacheer Class 10 release assigns (with a module), in book order, at the chapter it first appears in */
-export function class10Syllabus(): SyllabusSkill[] {
-  const release = boardFor("tn", 10); if (!release) throw new Error("no TN Class 10 release");
+export const class10Syllabus = () => syllabusForClass(10);
+
+/** Assigned skills with a module, in the book order of their first chapter. */
+export function syllabusForClass(grade: number): SyllabusSkill[] {
+  const release = boardFor("tn", grade); if (!release) throw new Error(`no TN Class ${grade} release`);
   const out: SyllabusSkill[] = [];
   for (const r of assigned(release)) {
     const m = moduleFor(r.competency); if (!m || out.some((s) => s.skill === r.competency)) continue;
@@ -435,9 +449,9 @@ export function class10Syllabus(): SyllabusSkill[] {
 /** a small deterministic random generator (mulberry32) */
 export function rng(seed: number) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 const hash = (s: string) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
-/** `n` questions of a skill: every question of its families within Class 10, shuffled with a seed made from the skill's id */
-export function sampleSkill(s: SyllabusSkill, n: number, seed: number): string[] {
-  const all = s.families.flatMap((f) => pool(f).items.map((x) => x.id)).filter((id) => { const g = gradeOfQuestion(id); return g === null || g <= 10; });
+/** `n` questions of a skill: every question of its families through the enrolled class, shuffled with a seed made from the skill's id */
+export function sampleSkill(s: SyllabusSkill, n: number, seed: number, grade = 10): string[] {
+  const all = s.families.flatMap((f) => pool(f).items.map((x) => x.id)).filter((id) => { const g = gradeOfQuestion(id); return g === null || g <= grade; });
   const r = rng(seed ^ hash(s.skill));
   for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
   return all.slice(0, n);
@@ -446,11 +460,11 @@ export function sampleSkill(s: SyllabusSkill, n: number, seed: number): string[]
 // ───────────────────────────── the learner's own answer ─────────────────────────────
 export interface Worked { text: string; fired: string[]; how: "worker" | "written calculation" | "none" }
 /** the learner's answer to a question with the given slips (none: exact arithmetic), from a worker or a written calculation */
-export function work(qid: string, slips: KidSlip[]): Worked {
+export function work(qid: string, slips: KidSlip[], workers: Record<string, Worker> = workersFor(rehearsedClass)): Worked {
   const q = question(qid); const fired = new Set<string>();
   const f: Arith = (op, a, b) => { for (const s of slips) { const v = s.faulty(op, a, b); if (v !== null) { fired.add(s.id); return v; } } return EXACT[op](a, b); };
   const g = /^gen:([a-z0-9]+):(-?\d+(?:,-?\d+)*)(?::(?:mc|w))?$/.exec(qid);
-  if (g && WORKERS[g[1]]) { let text: string; try { text = WORKERS[g[1]](g[2].split(",").map(Number), f, { prompt: q.prompt, figure: q.figure, options: q.options }, (id) => {
+  if (g && workers[g[1]]) { let text: string; try { text = workers[g[1]](g[2].split(",").map(Number), f, { prompt: q.prompt, figure: q.figure, options: q.options }, (id) => {
     if (!slips.some((slip) => slip.id === id)) return false;
     fired.add(id);
     return true;
@@ -467,8 +481,8 @@ function checkResponse(q: ReturnType<typeof question>, text: string): boolean | 
 }
 export type Screen = { qid: string; status: "no-worker" | "worker-disagrees" | "grader-held" | "ok"; exact?: string; slipped: { slip: string; text: string; changes: boolean; unfinished: boolean }[] };
 /** Screen using independent work and the ordinary answer grader, without invoking recovery. */
-export function screen(qid: string): Screen {
-  const exact = work(qid, []);
+export function screen(qid: string, forGrade = 10): Screen {
+  const workers = workersFor(forGrade), exact = work(qid, [], workers);
   if (exact.how === "none") return { qid, status: "no-worker", slipped: [] };
   const q = question(qid);
   const grade = exact.text === "?" ? null : checkResponse(q, exact.text);
@@ -477,7 +491,7 @@ export function screen(qid: string): Screen {
       q.type === "choice" ? displayedChoice(exact.text, q.options) : exact.text).evidence.source === "held";
     return { qid, status: held ? "grader-held" : "worker-disagrees", exact: exact.text, slipped: [] };
   }
-  return { qid, status: "ok", exact: exact.text, slipped: SLIPS.map((s) => { const w = work(qid, [s]); const unfinished = w.text === "?" || w.text === "NaN"; return { slip: s.id, text: w.text, changes: !unfinished && w.fired.length > 0 && w.text !== exact.text && checkResponse(q, w.text) === false, unfinished: unfinished && w.fired.length > 0 }; }) };
+  return { qid, status: "ok", exact: exact.text, slipped: slipsFor(forGrade).map((s) => { const w = work(qid, [s], workers); const unfinished = w.text === "?" || w.text === "NaN"; return { slip: s.id, text: w.text, changes: !unfinished && w.fired.length > 0 && w.text !== exact.text && checkResponse(q, w.text) === false, unfinished: unfinished && w.fired.length > 0 }; }) };
 }
 
 // ───────────────────────────── one rehearsal and its outcome ─────────────────────────────
@@ -531,8 +545,8 @@ export function classify(rows: Row[], original: string, slip: RehearsalSlip, end
 /** a plain number or fraction written as text ("−3", "13/5", "2.5"), else null */
 export function valueOf(t: string): number | null { const m = /^\s*(-?\d+(?:\.\d+)?)(?:\/(\d+))?\s*$/.exec(t.replace(/−/g, "-")); return m ? Number(m[1]) / (m[2] ? Number(m[2]) : 1) : null; }
 /** a learner with one slip meets the problem, gets it wrong on its own working, and the Recovery screen runs until it ends */
-export function rehearse(original: string, slip: RehearsalSlip, max = 60, options: { legacyWorkers?: boolean } = {}) {
-  const kid = new Kid(slip, { workers: options.legacyWorkers ? BASE_WORKERS : WORKERS });
+export function rehearse(original: string, slip: RehearsalSlip, max = 60, options: { legacyWorkers?: boolean; grade?: number } = {}) {
+  const kid = new Kid(slip, { workers: options.legacyWorkers ? BASE_WORKERS : workersFor(options.grade ?? 10) });
   // a lesson on any skill that is right for the slip repairs it (the same assumption as ./kid.ts, over the slip's accepted skills)
   const taught = kid.taught.bind(kid);
   kid.taught = (c: string) => { taught(c); if (slip.accepts.includes(skillOf(c))) kid.active.delete(slip.id); };
@@ -547,7 +561,8 @@ export function rehearse(original: string, slip: RehearsalSlip, max = 60, option
     const i = opts.reduce<number>((b, o, k) => (Math.abs(o! - v) < Math.abs(opts[b]! - v) ? k : b), 0);
     return { ...r, text: "ABCD"[i], note: `nearest choice to its own answer ${r.text}` };
   };
-  const run = new LabRun("class10-rehearsal", kid as never, { grade: 10, board: "tn" });
+  const grade = options.grade ?? 10;
+  const run = new LabRun(`class${grade}-rehearsal`, kid as never, { grade, board: "tn" });
   run.answer(original, "original", "year", "attempt", null);
   const end = run.recover(original, max);
   const phase = run.termination?.how === "terminal" ? end.phase : `${run.termination?.how ?? "?"}:${end.phase}`;

@@ -132,9 +132,10 @@ describe("matrix multiplication: a sign slip in one product", () => {
     expect(rows.findIndex((r) => r.prompt.startsWith("LESSON"))).toBe(3);
   });
   test("after the lesson: helped practice, then the same kind of product alone and right", () => {
-    // (−9) × 9 − 45 ÷ (−3) = −81 + 15 = −66; 2 × (−2) + (−8) × 9 = −4 − 72 = −76; −13 × (−9) = 117
+    // (−9) × 9 − 45 ÷ (−3) = −81 + 15 = −66; 2 × (−2) + (−8) × 9 = −4 − 72 = −76; 9 × 9 − (−48) ÷ 6 = 81 + 8 = 89
+    // (#500: no longer −13 × (−9), a product of two negatives that comes out right even with the sign slip)
     expect(rows.slice(4, 7).map((r) => [r.phase, r.qid, r.response, r.right, r.active])).toEqual([
-      ["guided", "gen:aiintx:1,-9,9,45,-3", "-66", true, IM], ["check", "gen:aiintx:0,2,-2,-8,9", "-76", true, IM], ["verify", "gen:ajimul:-13,-9", "117", true, IM]]);
+      ["guided", "gen:aiintx:1,-9,9,45,-3", "-66", true, IM], ["check", "gen:aiintx:0,2,-2,-8,9", "-76", true, IM], ["verify", "gen:aiintx:1,9,9,-48,6", "89", true, IM]]);
     expect(independent(rows[4])).toBe(false); // helped: it does not count as shown alone
     expect(independent(rows[6])).toBe(true);
     expect(rows.slice(4, 7).every((r) => r.fired?.length === 0)).toBe(true);
@@ -169,13 +170,16 @@ describe("quadratic discriminant: subtracting a negative", () => {
   test("teaching scope: integer addition only (not the discriminant, not integer multiplication)", () => {
     expect(lessons(rows)).toEqual([IA]);
     expect(rows[3].prompt.startsWith("LESSON")).toBe(true);
-    // the first question after the lesson is the same operation: (−28) − (−31) = 3
-    expect([rows[4].phase, rows[4].qid, rows[4].response, rows[4].right]).toEqual(["guided", "gen:aiint:-28,-31,1", "3", true]);
+    // operation-worked@1: the lesson is the worked subtraction of a negative; its practice and check are the same operation:
+    // 16 − (−13) = 29 with help, then 20 − (−7) = 27 alone
+    expect(rows[3].prompt).toBe("LESSON subtract_negative");
+    expect([rows[4].phase, rows[4].qid, rows[4].response, rows[4].right]).toEqual(["guided", "gen:aiint:16,-13,1", "29", true]);
+    expect([rows[5].phase, rows[5].qid, rows[5].response, rows[5].right]).toEqual(["check", "gen:aiint:20,-7,1", "27", true]);
     expect(rows.slice(4).filter((r) => r.active === IA && r.qid).every((r) => r.right)).toBe(true);
   });
   test("return to the original, right and alone; new discriminant questions; solved after help", () => {
     const back = rows.findIndex((r) => r.phase === "return");
-    expect(back).toBe(9);
+    expect(back).toBe(8);
     expect([rows[back].qid, rows[back].response, rows[back].right, rows[back].activity, rows[back].hints]).toEqual([Q, "2", true, "original", 0]);
     const proof = rows.slice(back + 1).filter((r) => r.qid);
     // (the second question was gen:aodk:0,4,16 until exposed@3 made b × b a step of the discriminant; which new question

@@ -8,7 +8,7 @@ import { divisionFiled, runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { gcd, near, par, fmt, simpson } from "../family-kit";
 import { evaluate, parse } from "../answer-types";
-import { arithmeticTag, IA, IM } from "../step-check";
+import { arithmeticTag, IA, IM, plainStepSkill, workedStepSkill } from "../step-check";
 import { stepModel, type Operand, type StepModel } from "../step-model";
 const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
 const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
@@ -82,6 +82,24 @@ function dec(r: R): string {
   return `${n < 0 ? "-" : ""}${s.slice(0, s.length - p)}.${s.slice(s.length - p)}`.replace(/\.?0+$/, "");
 }
 const D = (n: number, d = 1) => dec(q(n, d));
+/** Read the quotient digits from the whole-number divisor, bringing down
+ * written decimal digits first and appending zeros only while a remainder remains. */
+function decimalDivisionWorking(dividend: string, divisor: number): string {
+  const [whole, digits = ""] = dividend.split(".");
+  const quotient = Math.floor(Number(whole) / divisor);
+  let remainder = Number(whole) % divisor;
+  const lines = [`${whole} ÷ ${divisor} gives ${quotient} whole. Subtract ${quotient} × ${divisor} = ${quotient * divisor} from ${whole}, leaving ${remainder}.`];
+  for (let i = 0; i < digits.length || remainder !== 0; i++) {
+    const digit = digits[i] ?? "0";
+    const next = remainder * 10 + Number(digit);
+    if (i === digits.length) lines.push(`Write ${dividend} as ${dividend}${digits.length ? "" : "."}0 to continue.`);
+    if (i === 0) lines.push("Put the decimal point after the whole part of the quotient.");
+    lines.push(`Bring down ${digit} beside the remainder ${remainder} to make ${next}. Write ${Math.floor(next / divisor)} in the ${i === 0 ? "tenths" : "hundredths"} place: ${next} ÷ ${divisor} gives ${Math.floor(next / divisor)} with remainder ${next % divisor}.`);
+    remainder = next % divisor;
+  }
+  return lines.join(" ");
+}
+
 /** Read an answer written as a whole number, a decimal or a fraction (null when it is none of these). */
 function val(v: Value): R | null {
   if (typeof v === "number") {
@@ -386,9 +404,10 @@ export const B09: Def[] = [
     },
     solve: ([k, n, a]) => {
       const { F, V, E } = counts(k, n);
-      if (a === 0) return { steps: [step("fv", "add", EULER, [F, V], F + V), step("edges", "subtract", EULER, [F + V, 2], E)], answer: E };
-      if (a === 1) return { steps: [step("ev", "subtract", EULER, [E, V], E - V), step("faces", "add", EULER, [E - V, 2], F)], answer: F };
-      return { steps: [step("ef", "subtract", EULER, [E, F], E - F), step("vertices", "add", EULER, [E - F, 2], V)], answer: V };
+      // step-skill@1: the sums and differences are plain addition and subtraction, so recovery can check them on their own
+      if (a === 0) return { steps: [step("fv", "add", plainStepSkill("add", EULER, F, V), [F, V], F + V), step("edges", "subtract", plainStepSkill("subtract", EULER, F + V, 2), [F + V, 2], E)], answer: E };
+      if (a === 1) return { steps: [step("ev", "subtract", plainStepSkill("subtract", EULER, E, V), [E, V], E - V), step("faces", "add", plainStepSkill("add", EULER, E - V, 2), [E - V, 2], F)], answer: F };
+      return { steps: [step("ef", "subtract", plainStepSkill("subtract", EULER, E, F), [E, F], E - F), step("vertices", "add", plainStepSkill("add", EULER, E - F, 2), [E - F, 2], V)], answer: V };
     },
     // independent: list every vertex, edge and face of the solid and count them (no use of Euler's formula)
     validate: ([k, n, a], v) => {
@@ -1339,7 +1358,10 @@ export const B09: Def[] = [
     parse: none,
     reject: ([l, w, h]) => (Math.min(l, w, h) < 1 || Math.max(l, w, h) > 15 || l < w || w < h ? "Edges 1–15 cm, listed from longest to shortest." : null),
     prompt: ([l, w, h]) => (l === w && w === h ? `A cube has edges ${l} cm long. Find its total surface area, in cm².` : `A cuboid is ${l} cm long, ${w} cm wide and ${h} cm high. Find its total surface area, in cm².`),
-    solve: ([l, w, h]) => ({ steps: [step("lw", "multiply", RAREA, [l, w], l * w), step("wh", "multiply", RAREA, [w, h], w * h), step("hl", "multiply", RAREA, [h, l], h * l), step("three", "add", SURF, [l * w, w * h, h * l], l * w + w * h + h * l), step("total", "multiply", SURF, [2, l * w + w * h + h * l], 2 * (l * w + w * h + h * l))], answer: 2 * (l * w + w * h + h * l) }),
+    solve: ([l, w, h]) => ({ steps: [step("lw", "multiply", RAREA, [l, w], l * w), step("wh", "multiply", RAREA, [w, h], w * h), step("hl", "multiply", RAREA, [h, l], h * l), 
+      // step-skill@3: the three faces are added one at a time, and each sum and the doubling carry the arithmetic they
+      // use (a carry is multi-digit addition), so recovery can check the one that slipped
+      step("two", "add", workedStepSkill("add", SURF, l * w, w * h), [l * w, w * h], l * w + w * h), step("three", "add", workedStepSkill("add", SURF, l * w + w * h, h * l), [l * w + w * h, h * l], l * w + w * h + h * l), step("total", "multiply", workedStepSkill("multiply", SURF, 2, l * w + w * h + h * l), [2, l * w + w * h + h * l], 2 * (l * w + w * h + h * l))], answer: 2 * (l * w + w * h + h * l) }),
     // independent: build the cuboid from 1 cm cubes and count every cube face that is on the outside
     validate: ([l, w, h], v) => {
       let n = 0;
@@ -1354,10 +1376,10 @@ export const B09: Def[] = [
     ],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "lw": ["A cuboid has three different pairs of faces; the top and bottom are length × width."], "wh": ["The two ends are width × height."], "hl": ["The front and back are height × length."], "three": ["We add one face from each pair first."], "total": ["Each face has an equal partner opposite it, so the total is twice the three faces."] };
+      const w: Record<string, string[]> = { "lw": ["A cuboid has three different pairs of faces; the top and bottom are length × width."], "wh": ["The two ends are width × height."], "hl": ["The front and back are height × length."], "two": ["We add one face from each pair first."], "three": ["We add one face from each pair first."], "total": ["Each face has an equal partner opposite it, so the total is twice the three faces."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ lw: "Top (and bottom)", wh: "One end (and the other)", hl: "Front (and back)", three: "Three different faces", total: "Total surface area" }),
+    explain: say({ lw: "Top (and bottom)", wh: "One end (and the other)", hl: "Front (and back)", two: "Top and one end", three: "Three different faces", total: "Total surface area" }),
     domain: [[1, 15], [1, 15], [1, 15]],
     keep: ([l, w, h]) => l >= w && w >= h,
     cap: 300,
@@ -1382,7 +1404,9 @@ export const B09: Def[] = [
     parse: none,
     reject: ([l, w, h]) => (l < 3 || l > 15 || w < 3 || w > 15 || h < 2 || h > 6 || l < w ? "Rooms 3–15 m long and wide, 2–6 m high." : null),
     prompt: ([l, w, h]) => `A room is ${l} m long, ${w} m wide and ${h} m high. Find the total area of its four walls, in m².`,
-    solve: ([l, w, h]) => ({ steps: [step("around", "multiply", RPER, [2, l + w], 2 * (l + w)), step("walls", "multiply", SURF, [2 * (l + w), h], 2 * h * (l + w))], answer: 2 * h * (l + w) }),
+    // step-skill@3: length + width is its own step, and each calculation carries the arithmetic it uses, so recovery can
+    // check the sum or the product that slipped
+    solve: ([l, w, h]) => ({ steps: [step("pair", "add", workedStepSkill("add", RPER, l, w), [l, w], l + w), step("around", "multiply", RPER, [2, l + w], 2 * (l + w)), step("walls", "multiply", workedStepSkill("multiply", SURF, 2 * (l + w), h), [2 * (l + w), h], 2 * h * (l + w))], answer: 2 * h * (l + w) }),
     // independent: count the 1 m squares on the four walls, going round the room one wall at a time
     validate: ([l, w, h], v) => {
       let n = 0;
@@ -1396,10 +1420,10 @@ export const B09: Def[] = [
     ],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "around": ["Opened out, the four walls make one long rectangle as long as the distance round the floor."], "walls": ["That long strip is as tall as the room, so its area is the distance round × the height."] };
+      const w: Record<string, string[]> = { "pair": ["The floor is a rectangle, so the distance round it is twice the length and the width together."], "around": ["Opened out, the four walls make one long rectangle as long as the distance round the floor."], "walls": ["That long strip is as tall as the room, so its area is the distance round × the height."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ around: "Distance round the floor", walls: "Four walls" }),
+    explain: say({ pair: "Length + width", around: "Distance round the floor", walls: "Four walls" }),
     domain: [[3, 15], [3, 15], [2, 6]],
     keep: ([l, w]) => l >= w,
     cap: 300,
@@ -1632,12 +1656,16 @@ export const B09: Def[] = [
     reject: ([L, W, x, s]) => (L < 5 || L > 30 || W < 3 || W > 20 || L <= W || x < 1 || x > 3 || s < 0 || s > 1 || (s === 1 && W - 2 * x < 1) ? "Gardens up to 30 m by 20 m, paths 1–3 m wide." : null),
     prompt: ([L, W, x, s]) => (s === 0 ? `A rectangular garden is ${L} m long and ${W} m wide. A path ${x} m wide runs all round its outside. Find the area of the path, in m².` : `A rectangular garden is ${L} m long and ${W} m wide. A path ${x} m wide runs all round it, just inside its edge. Find the area of the path, in m².`),
     solve: ([L, W, x, s]) => {
+      // step-skill@3: the path is on both sides, so twice its width is worked out, then added to (or taken from) each
+      // side, each as its own step labelled with the arithmetic it uses, so recovery can check the one that slipped
+      const sides = (op: "add" | "subtract"): Step[] => [step("both", "multiply", workedStepSkill("multiply", TRAP, 2, x), [2, x], 2 * x),
+        ...[["length", L], ["width", W]].map(([id, v]) => step(id as string, op, workedStepSkill(op, TRAP, v as number, 2 * x), [v as number, 2 * x], op === "add" ? (v as number) + 2 * x : (v as number) - 2 * x))];
       if (s === 0) {
         const o = (L + 2 * x) * (W + 2 * x);
-        return { steps: [step("outer", "multiply", RAREA, [L + 2 * x, W + 2 * x], o), step("garden", "multiply", RAREA, [L, W], L * W), step("path", "subtract", TRAP, [o, L * W], o - L * W)], answer: o - L * W };
+        return { steps: [...sides("add"), step("outer", "multiply", RAREA, [L + 2 * x, W + 2 * x], o), step("garden", "multiply", RAREA, [L, W], L * W), step("path", "subtract", workedStepSkill("subtract", TRAP, o, L * W), [o, L * W], o - L * W)], answer: o - L * W };
       }
       const i = (L - 2 * x) * (W - 2 * x);
-      return { steps: [step("garden", "multiply", RAREA, [L, W], L * W), step("inner", "multiply", RAREA, [L - 2 * x, W - 2 * x], i), step("path", "subtract", TRAP, [L * W, i], L * W - i)], answer: L * W - i };
+      return { steps: [step("garden", "multiply", RAREA, [L, W], L * W), ...sides("subtract"), step("inner", "multiply", RAREA, [L - 2 * x, W - 2 * x], i), step("path", "subtract", workedStepSkill("subtract", TRAP, L * W, i), [L * W, i], L * W - i)], answer: L * W - i };
     },
     // independent: count the 1 m squares of the path one by one
     validate: ([L, W, x, s], v) => {
@@ -1653,10 +1681,10 @@ export const B09: Def[] = [
         : [B("width-once", "procedural", TRAP, `The path width was taken off only once; the path is on both sides, so the inner rectangle is ${L - 2 * x} m by ${W - 2 * x} m.`, L * W - (L - x) * (W - x)), B("corners-twice", "conceptual", TRAP, "The four strips along the sides were added, so the corner squares were counted twice.", 2 * x * (L + W)), B("inner-only", "procedural", TRAP, "The inner rectangle (the part without the path) was given.", (L - 2 * x) * (W - 2 * x))],
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "outer": ["The path and the garden together make a bigger rectangle, so we find its area first."], "garden": ["The garden alone is the inner rectangle."], "inner": ["The part not covered by the path is the inner rectangle."], "path": ["The path is the big rectangle with the inner one taken away."] };
+      const w: Record<string, string[]> = { "both": ["The path runs along both sides, so each measurement changes by twice the width of the path."], "length": ["The path is at both ends, so the length changes by twice the path's width."], "width": ["The path is on both sides, so the width changes by twice the path's width."], "outer": ["The path and the garden together make a bigger rectangle, so we find its area first."], "garden": ["The garden alone is the inner rectangle."], "inner": ["The part not covered by the path is the inner rectangle."], "path": ["The path is the big rectangle with the inner one taken away."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ outer: "Garden with path", garden: "Garden", inner: "Garden without the path", path: "Path" }),
+    explain: say({ both: "Path on both sides", length: "Length", width: "Width", outer: "Garden with path", garden: "Garden", inner: "Garden without the path", path: "Path" }),
     domain: [[5, 30], [3, 20], [1, 3], [0, 1]],
     keep: ([L, W, x, s]) => L > W && (s === 0 || W - 2 * x >= 1),
     cap: 400,
@@ -1755,7 +1783,7 @@ export const B09: Def[] = [
       const w: Record<string, string[]> = { "shift": ["Multiplying both numbers by the same power of 10 does not change the answer to a division, and it makes the divisor a whole number."], "divide": ["With a whole-number divisor, the division is done in the usual way."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "shift" ? (Number(s.inputs[1]) === 1 ? `The divisor is already a whole number, so divide as it stands` : `Multiply both numbers by ${s.inputs[1]} so the divisor is whole: the dividend becomes ${s.value}`) : `${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "shift" ? (Number(s.inputs[1]) === 1 ? `The divisor is already a whole number, so divide as it stands` : `Multiply both numbers by ${s.inputs[1]} so the divisor is whole: the dividend becomes ${s.value}`) : `${decimalDivisionWorking(String(s.inputs[0]), Number(s.inputs[1]))} So ${s.inputs[0]} ÷ ${s.inputs[1]} = ${s.value}.`),
     domain: [[2, 99], [0, 2], [2, 30], [0, 2]],
     keep: ([m, a, n, b]) => a + b >= 1 && !(a > 0 && m % 10 === 0) && !(b > 0 && n % 10 === 0),
     cap: 400,
@@ -1763,6 +1791,11 @@ export const B09: Def[] = [
     // a tiny area in cm² is hard to picture: below 1, the same numbers are a sheet measured in m² and m
     word: ([m, a, n, b]) => (m * n < 10 ** (a + b) ? `A rectangular sheet of glass has an area of ${D(m * n, 10 ** (a + b))} m². One side is ${D(n, 10 ** b)} m long. How long is the other side, in m?` : `A rectangle has an area of ${D(m * n, 10 ** (a + b))} cm². One side is ${D(n, 10 ** b)} cm long. How long is the other side, in cm?`),
     teach: {
+      chapterExamples: [[55, 1, 12, 2]],
+      ideaFor: ([m, a, n, b]) => {
+        const top = D(m * n, 10 ** (a + b)), bottom = D(n, 10 ** b), shifted = D(m * n, 10 ** a);
+        return b ? `Multiply both numbers by ${10 ** b} to keep the same quotient. ${top} × ${10 ** b} = ${shifted} and ${bottom} × ${10 ** b} = ${n}. Now ${top} ÷ ${bottom} is ${shifted} ÷ ${n}. ${decimalDivisionWorking(shifted, n)} The quotient is ${D(m, 10 ** a)}.` : `The divisor ${n} is already whole. ${decimalDivisionWorking(top, n)} The quotient is ${D(m, 10 ** a)}.`;
+      },
       idea: "Multiplying both numbers in a division by the same amount does not change the answer (sharing ten times as many sweets among ten times as many children gives each child the same), so you can make the divisor a whole number first.",
       method: "Move the decimal point in the divisor to make it whole, move the dividend's point the same number of places, then divide as usual, keeping the point in line.",
       alternatives: [{ id: "check_multiply", title: "Check by multiplying", kind: "procedural", text: ["Estimate first: 7.2 ÷ 0.8 is like 72 ÷ 8.", "Check: the answer × the divisor must give the dividend."] }],

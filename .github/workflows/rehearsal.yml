@@ -1,0 +1,75 @@
+name: Rehearsal
+# rehearsal-run@1: the simulated-learner recovery rehearsal (packages/learning/scripts/class10-rehearsal.ts), run on
+# GitHub so a long matched comparison survives restarts of the machine that asked for it. Runs every class (1-10) of
+# one commit, and optionally of a second commit as the matched baseline, with the same seed and sample, in parallel.
+# Reports only: each class's JSON and Markdown report is uploaded as an artifact; nothing is committed or deployed and
+# no language model is called. Read the results with:
+#   gh run download <run id> -n rehearsal-ref-c<N> (or rehearsal-base-c<N>)
+# Each job also prints its JSON report, gzipped and base64-encoded, between REHEARSAL-JSON-BEGIN and
+# REHEARSAL-JSON-END in its log, for machines that can read job logs but not artifact storage.
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch or commit to rehearse"
+        required: true
+        default: main
+      base:
+        description: "Optional baseline branch or commit (rehearsed the same way, artifacts named base-cN)"
+        required: false
+        default: ""
+      classes:
+        description: "Classes as a JSON list"
+        required: false
+        default: "[1,2,3,4,5,6,7,8,9,10]"
+      seed:
+        required: false
+        default: "2026"
+      perSkill:
+        required: false
+        default: "14"
+permissions:
+  contents: read
+jobs:
+  rehearse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        class: ${{ fromJSON(inputs.classes) }}
+        side: [ref, base]
+    steps:
+      - name: Skip the baseline side when no baseline was given
+        id: pick
+        run: |
+          if [ "${{ matrix.side }}" = base ]; then echo "sha=${{ inputs.base }}" >> "$GITHUB_OUTPUT"; else echo "sha=${{ inputs.ref }}" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.pick.outputs.sha != ''
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.pick.outputs.sha }}
+      - if: steps.pick.outputs.sha != ''
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - if: steps.pick.outputs.sha != ''
+        run: npm ci
+        working-directory: frontend
+      - if: steps.pick.outputs.sha != ''
+        run: node --import tsx ../packages/learning/scripts/class10-rehearsal.ts --class ${{ matrix.class }} --seed ${{ inputs.seed }} --per-skill ${{ inputs.perSkill }} --jobs 2 --report-dir ../rehearsal-out
+        working-directory: frontend
+      - if: steps.pick.outputs.sha != ''
+        name: Print the report into the log
+        run: |
+          echo REHEARSAL-JSON-BEGIN
+          gzip -c rehearsal-out/*.v1.json | base64 -w 0
+          echo
+          echo REHEARSAL-JSON-END
+      - if: steps.pick.outputs.sha != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: rehearsal-${{ matrix.side }}-c${{ matrix.class }}
+          path: rehearsal-out
+          retention-days: 14

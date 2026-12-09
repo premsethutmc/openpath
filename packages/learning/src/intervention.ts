@@ -1,3 +1,5 @@
+import { teachingScopeFor } from "./teaching-presentation";
+import { internalTopicDemonstration, topicReferral } from "./explanation-review";
 import { alignmentActive, followupCompatible, qualifiedFollowup } from "./method-alignment";
 import { taughtExposureKeys } from "./teaching-exposure";
 /**
@@ -36,8 +38,8 @@ import { connectedSkill, connectionConfig } from "./skill-connections";
 import { classifyQuestionWith } from "./subskill-projection";
 import { keyboardOffered, writtenTask } from "./written";
 import { stepsHelp } from "./step-help";
-import { keysOf, opKey, STEP_CHECK, stepCheck, stepCheckContext, type StepCheckDeps, promptStep } from "./step-check";
-import { QUESTION_CAP, stepFirst, taughtBefore } from "./step-first";
+import { IA, IM, MT, keysOf, opKey, STEP_CHECK, stepCheck, stepCheckContext, type StepCheckDeps, promptStep } from "./step-check";
+import { isolatedRecallKey, shownMultiplicationFacts, verifiedArithmeticSupport, carryProbe, gapCandidates, QUESTION_CAP, signProbeKey, stepFirst, taughtBefore } from "./step-first";
 import { blocksTransfer, heldByTeaching, presentedProblems, unitOfQuestion, unitOfStrategy, unitStates, type SkillUnit, type UnitState } from "./skill-units";
 
 /** The shared planner's draft policy with this engine's block size (one guided question, one fresh check, no contrast). */
@@ -204,7 +206,7 @@ function gapBelow(competency: string, records: LearnerRecords, evidence: ((id: s
     const r = recovery(id, records, evidence, now, session);
     // return-after-repair@1: a skill below was taught and has come right since: the problem is owed its return, on the Recovery screen
     // step-first@1: so is a probe of one of the problem's own calculations, the first thing the recovery does there
-    if (r.phase === "support" || (r.phase === "return" && r.repaired) || (r.phase === "teach" && r.active && graph.evidenceTarget(r.active) !== own) || (r.phase === "investigate" && r.context === stepCheckContext(id) && !!r.active && graph.evidenceTarget(r.active) !== own)) return { original: id, reason: r.reason };
+    if (r.phase === "support" || (r.phase === "return" && r.returningFrom) || (r.phase === "teach" && r.active && graph.evidenceTarget(r.active) !== own) || (r.phase === "investigate" && r.context === stepCheckContext(id) && !!r.active && graph.evidenceTarget(r.active) !== own)) return { original: id, reason: r.reason };
   }
   return null;
 }
@@ -257,6 +259,8 @@ function situationFirst(m: Module, id: string, records: LearnerRecords): string 
 export function questionForRequirement(m: Module, phase: "check" | "retention", records: LearnerRecords, accepts: (id: string) => boolean, placement: "enrolment" | "readiness" = "enrolment"): string | null {
   const seen = new Set([...records.attempts, ...records.unresolved, ...records.pending].map((a) => exposureKey(a.questionId)));
   for (const key of taughtExposureKeys(records)) seen.add(key);
+  // operation-worked@1: a one-step lesson's example, practice and check are kept for after that lesson, never used to find the step
+  for (const s of m.strategies) if (OPERATION_ONLY.has(s.id)) for (const id of [s.guided, s.check, ...s.screens.map((x) => x.instance ?? "")]) if (id) seen.add(exposureKey(id));
   const candidates = [...modulePhasePool(m, phase), ...(phase === "retention" ? m.retention : [...m.diagnostics, ...m.practice, ...m.strategies.map((s) => s.check)])];
   return (placement === "readiness" ? candidates : gradeFirst(records, candidates)).find((id) => !quarantined(id) && !seen.has(exposureKey(id)) && (placement === "readiness" || withinGrade(records, id))
     && question(id).competency === m.competency && accepts(id)) ?? null;
@@ -313,7 +317,8 @@ export function reviewStrategy(m: Module, records: LearnerRecords, qid?: string 
 }
 
 /** Strategies in the order to try: the diagnosis's kind first, then by what the probes show the learner can build on. */
-export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords, misconceptionEvidence: Evidence = establishedIds(m.competency, records)): Strategy[] {
+const OPERATION_ONLY = new Set(["column_addition", "subtract_negative"]);
+export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords, misconceptionEvidence: Evidence = establishedIds(m.competency, records), stepKey?: string): Strategy[] {
   const kind = d.result === "conceptual" || d.result === "insufficient_evidence" ? "conceptual" : d.result === "procedural" || d.result === "transfer" ? "procedural" : d.result === "recall" ? "recall" : d.result === "prerequisite" ? "prerequisite" : null;
   const needState = (s: Strategy) => {
     const res = s.needs.map((id) => answered(records, id));
@@ -332,13 +337,75 @@ export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords
   // a general explanation of another kind is not offered while there is one of the kind the learner got wrong (all tried: a person)
   // (only among explanations this learner's current skill allows: one scoped to another skill does not hide a general one)
   const skill = currentSkill(m, records);
-  const allowed = m.strategies.filter((x) => scopeAllows(m, x, records, skill));
+  const operationPrefix: Record<string, string> = {
+    "MATH.number.decimal-product": "DP:", "MATH.number.multi-multiplication": "MM:", "MATH.number.integer-multiply": "IM:",
+    "MATH.number.integer-add": "IA:", "MATH.number.multi-digit-add-subtract": "MA:",
+  };
+  const prefix = operationPrefix[m.competency];
+  if (!stepKey && prefix) {
+    // operation-key@2: the step comes from this sitting's unaided wrong answers in the module, latest first. An answer that names no
+    // step of this kind (a doubling-and-halving check) or several of them (a compound check: which one went wrong is not known) is
+    // passed over; the latest answer with exactly one decides. So the step confirmed before the first explanation survives a failed
+    // check after it: a prerequisite reminder or another operation's card is not offered for it.
+    const deps = stepDeps(records);
+    const wrongs = records.attempts.filter((a) => of(m)(a) && !rightAnswer(a) && independentAttempt(a)).reverse();
+    const sitting = wrongs[0]?.session;
+    for (const a of wrongs) {
+      if (a.session !== sitting) break;
+      const keys = [...keysOf(a.questionId, deps)].filter(key => key.startsWith(prefix));
+      if (keys.length === 1) { stepKey = keys[0]; break; }
+    }
+  }
+  const inScope = m.strategies.filter(x => scopeAllows(m, x, records, skill));
+  // add-sign-ops@1: in the addition and signed-addition skills a key only narrows the choice when some explanation fits it;
+  // with none it may use (no worked column addition; the worked subtraction of a negative is only for an established
+  // misconception) the module's choice stands rather than the learner being referred with no explanation at all
+  if (stepKey && /^(IA|MA):/.test(stepKey) && !inScope.some(x => fitsArithmeticStep(m, x, stepKey!) && teachable(m, x, misconceptionEvidence))) stepKey = undefined;
+  // operation-worked@1: a lesson written for one step (column_addition, subtract_negative) is offered only when that step went wrong
+  const operationOnly = (x: Strategy) => OPERATION_ONLY.has(x.id) && !(stepKey && fitsArithmeticStep(m, x, stepKey));
+  const allowed = inScope.filter(x => (!stepKey || fitsArithmeticStep(m, x, stepKey)) && !operationOnly(x));
   // grade-order@1: an explanation whose own check is above the learner's grade (a later grade's kind of question) is not offered
   // while one within the grade is; with none within the grade, nothing is removed
-  const onTopic = (s: Strategy) => !wrongFamily || isMisconceptionSpecific(s) || !relevant(s) || !allowed.some((x) => !isMisconceptionSpecific(x) && !relevant(x));
+  const onTopic = (s: Strategy) => (!!stepKey && s.id === "partial_products" && stepKey.startsWith("MM:")) || !wrongFamily || isMisconceptionSpecific(s) || !relevant(s) || !allowed.some((x) => !isMisconceptionSpecific(x) && !relevant(x));
   const usable = allowed.filter((s) => teachable(m, s, misconceptionEvidence) && onTopic(s));
   const inGrade = usable.filter((s) => withinGrade(records, s.check));
   return (inGrade.length ? inGrade : usable).sort((a, b) => specific(a) - specific(b) || relevant(a) - relevant(b) || Number(a.kind !== kind) - Number(b.kind !== kind) || needState(a) - needState(b) || m.strategies.indexOf(a) - m.strategies.indexOf(b));
+}
+/** The operations explicitly explained in the worked method. An inverse
+ * representation can fit: the fraction lesson writes eight thirds as 8 ÷ 3.
+ * A module title, a practice question, or a prerequisite reminder alone
+ * does not tell a learner how to carry out an operation. */
+export function fitsArithmeticStep(m: Module, s: Strategy, key: string): boolean {
+  if (m.competency === "MATH.number.decimal-product") {
+    const family = s.screens.find(screen => screen.instance)?.instance?.split(":")[1];
+    if (key === "DP:divide") return family === "aiddiv";
+    if (key === "DP:multiply") return family === "aidmul";
+  }
+  // The common-mistake card mentions a product in the question but its
+  // explanation corrects only the sign of the quotient.
+  if (m.competency === "MATH.number.integer-multiply" && key.startsWith("IM:multiply:") && s.id === "spot_the_mistake")
+    return false;
+  if (m.competency === "MATH.number.multi-multiplication" && key.startsWith("MM:"))
+    return s.screens.some(screen => !!screen.instance);
+  // A failed column addition is not taught by a worked subtraction (502 − 303), nor the reverse: the worked
+  // method must carry out the operation the learner got wrong.
+  if (m.competency === "MATH.number.multi-digit-add-subtract" && key.startsWith("MA:")) {
+    const op = key.split(":")[1];
+    return s.screens.some(screen => screen.instance && problemOf(screen.instance)?.steps.some(step => step.op === op));
+  }
+  // Signed addition has three different steps: subtracting a negative (16 − (−80)), adding numbers of different
+  // signs ((−85) + 60) and adding numbers of the same sign ((−17) + (−7)). The worked example must be the same kind.
+  if (m.competency === IA && key.startsWith("IA:")) {
+    const kind = (k: string | null) => !k ? null : k.startsWith("IA:subtract:") ? "subtract-negative" : k[7] === k[8] ? "same-signs" : "different-signs";
+    return s.screens.some(screen => {
+      if (!screen.instance) return false;
+      const step = promptStep(question(screen.instance).prompt, IA);
+      return !!step && kind(opKey(step)) === kind(key);
+    });
+  }
+  if (m.competency === "MATH.number.fraction-add" && key === "FR:subtract")
+    return s.screens.some(screen => screen.instance && problemOf(screen.instance)?.steps.some(step => step.op === "subtract"));
+  return true;
 }
 /** teaching gate (adaptive-loop repair): an explanation whose sections fail the teaching contract is never chosen as an
  *  intervention. One that was not machine-checked (hand-written modules) may be used, and says so; none is "verified". */
@@ -586,6 +653,8 @@ export interface Established {
   since?: string;
   /** confirm-step@1: a fresh question of this skill on the problem's exact step, asked on its own before the finding is taught */
   confirm?: string;
+  /** Original problem for a matched own-topic lesson. Eligibility is rechecked in the module. */
+  topicQuestion?: string;
 }
 /** bounded-input@1 (Milestone 2): an answer that cannot be read is never marked and never an attempt (approved policy P1), so on its own it never
  *  moves the module on. After UNREADABLE_LIMIT unreadable answers to the question the module would ask next, the module does not ask it again:
@@ -679,10 +748,21 @@ function moduleStep(competency: string, records: LearnerRecords, ev: SkillEviden
   // confirm-step@1: a finding recovery could not pin on this skill (the answers fit more than one cause) is first checked here on
   // the problem's own step, on its own; whatever that answer shows, the finding is then taught as before
   if (established?.confirm && !answered(records, established.confirm)) return { ...base, phase: "verify", question: established.confirm, diagnosis: d, reason: "Your answers can come about in more than one way. First one question on this step on its own." };
+  if (established?.topicQuestion && established.id) {
+    const evidence = confirmedTopicEvidence(m, established.topicQuestion, established.id, records);
+    const strategy = evidence && topicLesson(m, established.topicQuestion, established.id, records, evidence);
+    if (!strategy) return { ...base, phase: "pause", diagnosis: d, reason: topicReferral };
+    return { ...base, phase: "chapter", diagnosis: d, strategy, teachingReview: teachingStatus(m, strategy),
+      contentReview: contentReviewOf(m, strategy, evidence), reason: "Here is how to work this kind of question. Then try two new ones on your own." };
+  }
   if (established?.id?.startsWith(STEP_CHECK)) {
     const since = established.since ?? "";
-    const delivered = (x: Strategy) => records.teaching.some((t) => t.competency === competency && t.strategy === x.id && t.at >= since);
-    const s = orderStrategies(m, d, records, []).find((x) => !delivered(x) && teachable(m, x, []) && scopeAllows(m, x, records));
+    // step-check-delivered@2: an explanation already given in the sitting the step went wrong in counts as given, even when it came
+    // before the step was pinned down (the same lesson is not offered again as "a different explanation")
+    const sitting = records.attempts.find((a) => a.at === since)?.session;
+    const delivered = (x: Strategy) => records.teaching.some((t) => t.competency === competency && t.strategy === x.id && (t.at >= since || (!!sitting && t.session === sitting)));
+    const key = established.id.slice(STEP_CHECK.length);
+    const s = orderStrategies(m, d, records, [], key).find(x => !delivered(x));
     if (s) return { ...base, phase: "chapter", strategy: s, teachingReview: teachingStatus(m, s), contentReview: contentReviewOf(m, s, []), basis: evidenceBasis(competency, records, { evidence: ev, diagnosis: d }), diagnosis: d, reason: withTail(established.says, "Here is a way to rebuild it, then one on your own.") };
     return { ...base, phase: "pause", diagnosis: d, reason: "Every explanation of this step has been tried, and it still does not come out on your own. Go through it with a teacher or parent; it will come back." };
   }
@@ -820,7 +900,7 @@ function moduleStep(competency: string, records: LearnerRecords, ev: SkillEviden
       // module's own teaching path. The prerequisite bugs are correct (a carrying error rests on place value), but the
       // module's carrying-specific explanations should be tried before routing away. §16.5
       // (return-after-repair@1: the same when recovery would only come back from a prerequisite that was repaired meanwhile)
-      const ownUnit = (r.phase === "support" || (r.phase === "return" && r.repaired) || (r.phase === "teach" && r.active !== competency)) ? unitOfQuestion(m, wrong) : null;
+      const ownUnit = (r.phase === "support" || (r.phase === "return" && r.returningFrom) || (r.phase === "teach" && r.active !== competency)) ? unitOfQuestion(m, wrong) : null;
       if (r.phase === "investigate" || ((r.phase === "support" || r.phase === "teach" || (r.phase === "return" && again < 2)) && !ownUnit))
         return { ...base, phase: "recover", original: wrong, diagnosis: d, reason: r.reason };
       if (r.phase === "escalate") return { ...base, phase: "pause", diagnosis: d, reason: r.reason };
@@ -1082,12 +1162,37 @@ export function guidedItem(m: Module, st: Strategy, records: LearnerRecords): st
   return ordered.find((id) => !met.has(problemKeyOf(id)) && !avoid.has(problemKeyOf(id)) && !answered(records, id) && keyboardOffered(id)
     && withinGrade(records, id) && !quarantined(id) && question(id).competency === m.competency && inScope(id) && followupCompatible(m, st, id, records)) ?? null;
 }
+/** The guide may have printed a fact that was never a question ID. Look for another
+ * typed fact in the same table before asking it as an independent check. */
+function freshTableCheck(m: Module, st: Strategy, records: LearnerRecords, id: string | null): string | null {
+  if (m.competency !== MT || !id) return id;
+  const direct = (qid: string) => /^(\d+) × (\d+) = \?$/.exec(question(qid).prompt);
+  const fact = direct(id);
+  if (!fact) return id;
+  const seen = new Set([...records.attempts, ...records.unresolved, ...records.pending].flatMap(a =>
+    shownMultiplicationFacts(question(a.questionId).prompt)));
+  for (const t of records.teaching.filter(t => t.competency === MT)) {
+    const strategy = m.strategies.find(s => s.id === t.strategy);
+    for (const example of [strategy?.guided, ...[...m.chapter, ...(strategy?.screens ?? [])].map(s => s.instance)])
+      if (example) for (const k of shownMultiplicationFacts(question(example).prompt)) seen.add(k);
+  }
+  if (!seen.has(shownMultiplicationFacts(question(id).prompt)[0])) return id;
+  const unit = unitOfStrategy(m, st);
+  return questionForRequirement(m, "check", records, qid => {
+    const next = direct(qid);
+    return !!next && next[1] === fact[1] && question(qid).type !== "choice" && (!unit || unit.accepts(qid))
+      && followupCompatible(m, st, qid, records) && !seen.has(shownMultiplicationFacts(question(qid).prompt)[0]);
+  });
+}
 /** The question for a block's check alone: the strategy's own check if the learner has never seen it, else a fresh one. */
 export const blockCheck = (m: Module, st: Strategy, records: LearnerRecords): string | null => {
+  // operation-worked@1: a one-step lesson is checked on its own check, the same step (a different step cannot show the slip)
+  if (OPERATION_ONLY.has(st.id) && keyboardOffered(st.check) && !answered(records, st.check) && withinGrade(records, st.check) && !quarantined(st.check)) return st.check;
   const unit = unitOfStrategy(m, st);
   if (alignmentActive(m, st, records) && !unit) return questionForRequirement(m, "check", records, id => followupCompatible(m, st, id, records));
-  if (unit) return unitCheck(m, unit, records, st);
-  return keyboardOffered(st.check) && !answered(records, st.check) && withinGrade(records, st.check) ? st.check : fromPool(m, "check", records);
+  if (unit) return freshTableCheck(m, st, records, unitCheck(m, unit, records, st));
+  const check = keyboardOffered(st.check) && !answered(records, st.check) && withinGrade(records, st.check) ? st.check : fromPool(m, "check", records);
+  return freshTableCheck(m, st, records, check);
 };
 /**
  * same-skill@1 + freshness@2: the check alone after a scoped explanation is a question inside the taught scope that is not the same
@@ -1182,6 +1287,8 @@ export interface RecoveryState {
   /** What was established, to pass to the module that teaches it. */
   established: Established | null;
   /** return-after-repair@1: phase "return" because this support was taught and has come out right alone since */
+  returningFrom?: string;
+  /** Support verified after the learner answered the returned problem correctly. */
   repaired?: string;
   reason: string;
 }
@@ -1286,6 +1393,9 @@ export function stepDeps(records: LearnerRecords): StepCheckDeps {
     if (!c) {
       const m = moduleFor(support);
       c = m ? [...new Set([...m.diagnostics, ...m.practice, ...m.strategies.map((x) => x.check), ...(["diagnostic", "practice", "check"] as const).flatMap((ph) => modulePhasePool(m, ph))])] : [];
+      // operation-worked@1: a one-step lesson's own example, practice and check are kept for after that lesson
+      const kept = new Set((m?.strategies ?? []).filter((x) => OPERATION_ONLY.has(x.id)).flatMap((x) => [x.guided, x.check, ...x.screens.map((sc) => sc.instance ?? "")]).filter(Boolean).map(exposureKey));
+      if (kept.size) c = c.filter((id) => !kept.has(exposureKey(id)));
       // a quick check on one step is the step as the problem does it: the plain calculation ("7 × 8 = ?") first, then other short
       // prompts, then word problems, and last a missing number (the step turned round) (stable: otherwise in the order they would be asked)
       const long = (id: string) => { try { const p = question(id).prompt; return promptStep(p, support) ? 0 : /\?\s*[×÷+−]|[×÷+−]\s*\?/.test(p) ? 3 : p.length > 60 ? 2 : 1; } catch { return 3; } };
@@ -1302,6 +1412,125 @@ export function stepDeps(records: LearnerRecords): StepCheckDeps {
 export const returnAfterSupport = (records: LearnerRecords, lastTryAt: string, tries: number) =>
   tries < 1 + RETRY_LIMIT && (records.teaching.some((t) => t.at > lastTryAt) || records.attempts.some((a) => a.at > lastTryAt));
 
+function topicLesson(m: Module, original: string, bug: string, records: LearnerRecords, evidence: readonly string[]): Strategy | undefined {
+  return m.strategies.find(s => teachingMatchesMisconception(s, original, bug, m.competency, m.competency, true)
+    && scopeAllows(m, s, records) && teachable(m, s, evidence)
+    && (internalTopicDemonstration() || contentEligibility(m, s, { competency: m.competency, mode: "supervised-evaluation", misconceptionEvidence: evidence }).independentlyApproved));
+}
+
+/** The inverse family has a proven distinct wrong formula when its cross term is nonzero.
+ * Match only that literal sequence of tokens. No numerical expression sampling is evidence. */
+function topicReading(qid: string, bug: string, response?: string) {
+  const ordinary = probeReading(qid, bug, response, true);
+  if (ordinary.discriminates || bug !== "cross-product-sign") return ordinary;
+  const p = problemOf(qid, true);
+  const prediction = p?.bugs.find(b => b.id === bug)?.predict;
+  if (p?.family !== "apinvf" || p.type !== "expression" || typeof prediction !== "string") return ordinary;
+  const tokens = (s: string) => s.replace(/−/g, "-").match(/\d+|[^\s]/gu)?.join(" ");
+  return { discriminates: true, reading: response === undefined ? null : tokens(response) === tokens(prediction) ? "predicted" : "other" };
+}
+
+function uniqueTopicBug(attempt: Attempt) {
+  const matches = problemOf(attempt.questionId, true)?.bugs.filter(b => {
+    const reading = topicReading(attempt.questionId, b.id, attempt.response);
+    return reading.discriminates && reading.reading === "predicted";
+  });
+  return matches?.length === 1 ? matches[0] : undefined;
+}
+
+/** Reconstruct the same narrowly bound evidence at selection and at the learner's lesson screen. */
+function confirmedTopicEvidence(m: Module, original: string, bug: string, records: LearnerRecords): string[] | null {
+  const origin = problemOf(original);
+  const first = records.attempts.find(a => a.questionId === original);
+  const match = first && uniqueTopicBug(first);
+  if (gradeOf(records) !== 10 || !origin || origin.competency !== m.competency || !first || !independentAttempt(first)
+      || first.activity === "retention" || rightAnswer(first) || match?.id !== bug || match.evidence
+      || (!match.teachInFamily && (match.competency !== m.competency || match.kind !== "conceptual"))) return null;
+  const ctx = `topic-check:${original}`;
+  const probe = records.attempts.find(a => a.at > first.at && a.context === ctx);
+  if (!probe || probe.activity !== "diagnostic" || !independentAttempt(probe) || rightAnswer(probe)
+      || problemOf(probe.questionId)?.family !== origin.family || uniqueTopicBug(probe)?.id !== bug
+      || records.unresolved.some(u => u.context === ctx && u.at > first.at)) return null;
+  const before = { ...records, attempts: records.attempts.filter(a => a.at < probe.at),
+    unresolved: records.unresolved.filter(u => u.at < probe.at), pending: records.pending.filter(p => p.at < probe.at),
+    teaching: records.teaching.filter(t => t.at < probe.at) };
+  return presentedProblems(before, moduleFor).has(problemKeyOf(probe.questionId)) ? null : [bug];
+}
+
+/** Confirm the initial answer pattern on another problem before offering instruction. A match
+ * chooses what to practise; the ordinary teaching gate still decides which lessons can be shown. */
+function ownTopicRecovery(original: string, first: Attempt, records: LearnerRecords): Partial<RecoveryState> | null {
+  // This route is evaluated with Class 10 learners. Earlier classes keep their established
+  // diagnostic sequence until their own rehearsals have measured it.
+  if (gradeOf(records) !== 10) return null;
+  const pr = problemOf(original);
+  if (!pr || !independentAttempt(first) || first.activity === "retention") return null;
+  const bug = uniqueTopicBug(first);
+  // Families with contrast requirements keep their existing investigation.
+  if (!bug || bug.evidence || (!bug.teachInFamily && (bug.competency !== pr.competency || bug.kind !== "conceptual"))) return null;
+  const m = moduleFor(pr.competency);
+  if (!m) return null;
+  const ctx = `topic-check:${original}`;
+  const observations = records.attempts.filter(a => a.at > first.at && a.context === ctx);
+  if (records.unresolved.some(u => u.context === ctx && u.at > first.at)) return null;
+  const evidence = observations[0];
+  const confirmed = evidence && confirmedTopicEvidence(m, original, bug.id, records);
+  if (evidence && !confirmed) return null;
+  // Check availability before spending a learner question. This predicted ID only
+  // screens candidates. Showing one still requires independent confirmation.
+  const lesson = topicLesson(m, original, bug.id, records, confirmed ?? [bug.id]);
+  if (!lesson || records.teaching.some(t => t.competency === m.competency && t.strategy === lesson.id
+      && (!evidence || t.at <= evidence.at))) return null;
+  if (evidence && lesson) {
+    const taught = records.teaching.find(t => t.at > evidence.at && t.competency === m.competency && t.strategy === lesson.id);
+    if (!taught) return { phase: "teach", active: m.competency, established: { topicQuestion: original, kind: bug.kind, id: bug.id, says: NEUTRAL_CLAIM }, reason: "Let’s work through this kind of problem." };
+    const checked = observations.filter(a => a.at > taught.at);
+    if (checked.some(a => !independentAttempt(a) || !rightAnswer(a))) return null;
+    if (new Set(checked.map(a => problemKeyOf(a.questionId))).size >= 2)
+      return { phase: "return", active: null, returningFrom: m.competency,
+        reason: checked.filter(a => question(a.questionId).type !== "choice" && topicReading(a.questionId, bug.id).discriminates).length >= 2
+          ? "Both new questions came out on your own. Back to the original problem."
+          : "Back to the problem. This step still needs two fresh checks." };
+  }
+  const seen = presentedProblems(records, moduleFor);
+  const deps = stepDeps(records);
+  const scope = lesson.scope && teachingScopeFor(m, lesson);
+  const candidates = evidence ? [lesson.check, ...phasePool(pr.family, "check")] : phasePool(pr.family, "check");
+  const next = candidates.find(id => {
+    if (seen.has(problemKeyOf(id)) || !deps.askable(id)) return false;
+    const problem = problemOf(familyOf(id) ?? id);
+    return (!scope || (!!problem && scope.accepts(problem))) && topicReading(id, bug.id).discriminates;
+  });
+  return next ? { phase: "investigate", active: m.competency, question: next, context: ctx,
+    reason: evidence ? "Try a fresh question on the same idea on your own." : "Try one more question on this idea before we choose what to practise." } : null;
+}
+
+export function observedTableDiagnostic(first: Attempt, records: LearnerRecords, session: string) {
+  if (first.activity !== "original" || first.session !== session || !independentAttempt(first) || rightAnswer(first)) return null;
+  const diagnostics = moduleFor(MT)?.diagnostics ?? [];
+  const latestOriginal = records.attempts.filter(a => a.activity === "original").at(-1);
+  if (latestOriginal?.questionId !== first.questionId) return null;
+  const a = records.attempts.filter(a => a.session === session && a.at > first.at && diagnostics.includes(a.questionId)
+    && a.activity === "diagnostic" && independentAttempt(a) && !rightAnswer(a)).at(-1);
+  if (!a || records.attempts.some(b => b.activity === "original" && b.at > first.at && b.at < a.at)
+    || (a.context && a.context !== stepCheckContext(first.questionId))) return null;
+  // A second table diagnostic sharing a factor must come out right. Otherwise
+  // there is still evidence for a broader table difficulty; keep the usual walk.
+  const inputs = promptStep(question(a.questionId).prompt, MT)?.inputs ?? [];
+  const contrast = records.attempts.some(b => b.session === session && b.at > first.at && b.at !== a.at &&
+    b.activity === "diagnostic" && diagnostics.includes(b.questionId) && independentAttempt(b) && rightAnswer(b) &&
+    (!b.context || b.context === stepCheckContext(first.questionId)) &&
+    promptStep(question(b.questionId).prompt, MT)?.inputs.some(n => inputs.includes(n)));
+  if (!contrast) return null;
+  const key = isolatedRecallKey(a, question(a.questionId).prompt);
+  if (records.attempts.some(b => b.at < a.at && b.session === session && b.questionId === a.questionId)) return null;
+  const deps = stepDeps(records);
+  if (!key || !keysOf(first.questionId, deps).has(key) || records.teaching.some(t => t.at > first.at && t.at < a.at && t.competency === MT)) return null;
+  if (records.attempts.some(b => b.at > a.at && b.activity !== "original" && independentAttempt(b) && rightAnswer(b)
+    && keysOf(b.questionId, deps).has(key))) return null;
+  return { at: a.at, key };
+}
+
 export function recovery(originalQid: string, records: LearnerRecords, evidence: (id: string) => SkillEvidence, now: number, session: string): RecoveryState {
   const q = question(originalQid);
   const tries = records.attempts.filter((a) => a.questionId === originalQid);
@@ -1314,6 +1543,21 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   if (rightAnswer(tries[0])) return independentAttempt(tries[0]) ? { ...base, phase: "solved", active: null, reason: "Solved on your own." } : { ...base, phase: "solved_after_help", active: null, reason: "Solved with help (a hint or the worked solution). That counts as help, not as work on your own." };
   const solvedAt = tries.slice(1).find(rightAnswer);
   if (solvedAt) {
+    const previous = tries[tries.indexOf(solvedAt) - 1];
+    const lastLesson = records.teaching.filter(t => t.at > previous.at && t.at < solvedAt.at).sort((a,b) => a.at.localeCompare(b.at)).at(-1);
+    const laterSupportWork = lastLesson && (records.teaching.some(t => t.at >= solvedAt.at && graph.evidenceTarget(t.competency) === graph.evidenceTarget(lastLesson.competency))
+      || records.attempts.some(a => a.at > solvedAt.at && graph.evidenceTarget(a.competency) === graph.evidenceTarget(lastLesson.competency)
+        && !a.hints && !a.solution && a.activity !== "guided" && !rightAnswer(a)));
+    const verified = lastLesson && !laterSupportWork && solvedAt.activity === "original" && (!solvedAt.context || solvedAt.context === `recovery:${originalQid}`) && !solvedAt.hints && !solvedAt.solution && solvedAt === tries.at(-1)
+      && verifiedArithmeticSupport(originalQid, lastLesson.competency, records, previous.at, lastLesson.at, arithmeticDeps(), solvedAt.at)
+      ? (() => {
+          const earlier = <T extends { at: string }>(xs: T[]) => xs.filter(x => x.at < solvedAt.at);
+          const prior = { ...records, attempts: earlier(records.attempts), teaching: earlier(records.teaching),
+            pending: earlier(records.pending), unresolved: earlier(records.unresolved), skips: earlier(records.skips) };
+          const at = Date.parse(solvedAt.at);
+          const route = recovery(originalQid, prior, evidenceFor("repair-replay", prior, at).get, at, solvedAt.session);
+          return route.phase === "return" && route.returningFrom === lastLesson.competency ? { repaired: lastLesson.competency } : {};
+        })() : {};
     // help = a hint or a shown solution on the retry, or teaching (any skill) between the first try and the retry; a plain second
     // try is not help. Either way a second try is not a first, unaided answer (evidence.ts: assisted), so neither shows the skill.
     const helped = solvedAt.hints > 0 || solvedAt.solution || records.teaching.some((t) => t.at > tries[0].at && t.at <= solvedAt.at) || records.attempts.some((a) => a.activity === "guided" && a.at > tries[0].at && a.at <= solvedAt.at);
@@ -1322,11 +1566,11 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
       const p = provingStep(originalQid, records, solvedAt.at);
       if (p.ask) return { ...base, phase: "investigate", active: null, question: p.ask, context: proveContext(originalQid), reason: p.reason };
       if (p.failed) return { ...base, phase: "escalate", active: null, reason: "The problem came out after help, but new questions like it did not come out on your own yet. That is not a failure: go through it with a teacher or parent." };
-      if (p.proven) return { ...base, phase: "solved_after_help", active: null, reason: "Solved after help, and new questions like it came out on your own. The problem itself still counts as help." };
+      if (p.proven) return { ...base, ...verified, phase: "solved_after_help", active: null, reason: "Solved after help, and new questions like it came out on your own. The problem itself still counts as help." };
       if (p.unread) return { ...base, phase: "solved_after_help", active: null, reason: "Solved after help. The new questions to show it on your own could not be read, so nothing more is claimed: it counts as help." };
     }
     return helped
-      ? { ...base, phase: "solved_after_help", active: null, reason: "Solved after help. That counts as help, not as work on your own." }
+      ? { ...base, ...verified, phase: "solved_after_help", active: null, reason: "Solved after help. That counts as help, not as work on your own." }
       : { ...base, phase: "solved_on_retry", active: null, reason: "Solved on a second try, without help. A second try is practice: it does not count as solving it on your own the first time." };
   }
   // bounded-retry@1 (Milestone 2): the original problem is not sent back again and again. After the first try and RETRY_LIMIT returns, all wrong,
@@ -1338,6 +1582,19 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   const lateChecks = tries.length === RETRY_LIMIT && prerequisiteAfterOwn()
     ? questionSupports(originalQid, records).filter((s) => s.type === "uses" && !!moduleFor(s.id) && !records.attempts.some((a) => a.at > tries[0].at && a.at < lastTry.at && independentAttempt(a) && graph.evidenceTarget(a.competency) === s.id))
     : [];
+  // A wrong table fact already answered on its own in this episode is a diagnostic.
+  // Return to the application after its lesson; repeating that fact cannot verify repair.
+  const observed = observedTableDiagnostic(tries[0], records, session);
+  if (observed) {
+    const lesson = records.teaching.filter(t => t.competency === MT && t.at > observed.at && t.session === session).at(-1);
+    if (lesson && lesson.at > lastTry.at)
+      return { ...base, phase: "return", active: null, returningFrom: MT, reason: "Back to the problem. This step still needs two fresh checks." };
+    if (!lesson || lastTry.response === tries[0].response) {
+      const est: Established = { kind: "recall", id: STEP_CHECK + observed.key, since: observed.at, says: "A multiplication fact used in this problem came out wrong on its own." };
+      const ms = moduleState(MT, records, evidence(MT), now, session, est);
+      if (ms.phase === "chapter") return { ...base, phase: "support", active: MT, established: est, reason: est.says };
+    }
+  }
   // skill-units@1: a wrong delayed-check answer on a skill taught here goes back to that skill, not to what it builds on: its module
   // asks a fresh question on it alone (moduleStep, failed delayed check) until one is right
   // recovery-scope@1: when the initial teaching used an unscoped (prerequisite) strategy, the unit's own taughtAt is null even though
@@ -1386,7 +1643,11 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
         // after the explanation: the module's own guided practice and independent check, then the problem once more (the RETRY_LIMIT rule above
         // escalates if that try is wrong)
         const r = resolved(ownTarget);
-        if (r.ms.phase === "chapter" || ((r.ms.phase === "guided" || r.ms.phase === "check") && r.ms.question)) return { ...base, reasoning, plan, phase: "teach", active: ownTarget, reason: r.ms.reason };
+        // the module's question alone after the explanation can also come as `verify` (a fact or step retried alone): it is asked
+        // once, like the check, so "after the explanation and a question on your own" is true before the problem comes back
+        const lessonAt = records.teaching.filter((t) => graph.evidenceTarget(t.competency) === ownTarget).at(-1)!.at;
+        const aloneSince = records.attempts.some((a) => a.at > lessonAt && a.questionId !== originalQid && independentAttempt(a) && graph.evidenceTarget(a.competency) === ownTarget);
+        if (r.ms.phase === "chapter" || ((r.ms.phase === "guided" || r.ms.phase === "check" || (r.ms.phase === "verify" && !aloneSince)) && r.ms.question)) return { ...base, reasoning, plan, phase: "teach", active: ownTarget, reason: r.ms.reason };
         return { ...base, reasoning, plan, phase: "return", active: null, reason: "Back to the original problem, after the explanation and a question on your own." };
       }
       const m = moduleFor(ownTarget);
@@ -1436,12 +1697,88 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   let plan: RecoveryState["plan"] = null;
   let ownPaused: RecoveryState | null = null;
   let diagPaused: { stop: RecoveryState; competency: string } | null = null;
+  const topic = fam && tries.length === 1 ? ownTopicRecovery(originalQid, tries[0], records) : null;
+  if (topic) return { ...base, phase: "investigate", active: null, reason: "", ...topic };
+  function arithmeticDeps() {
+    const sd = stepDeps(records);
+    const taught = taughtBefore(records, graph.evidenceTarget(q.competency), (id) => graph.byId.has(id) && !!moduleFor(id));
+    const original = q.type === "choice" ? problemOf(originalQid) : null;
+    const choiceCarry = !!original?.options && !!carryProbe(original.answer, tries[0].response, original.steps, taught, original.options);
+    return { ...sd, choiceCarry,
+      choice: (id: string) => question(id).type === "choice",
+      detects: (a: Attempt, id: string) => {
+        const bug = uniqueTopicBug(a);
+        return !!bug && familyOf(a.questionId) === familyOf(id) && topicReading(id, bug.id).discriminates;
+      },
+      lessonExamples: (lesson: LearnerRecords["teaching"][number]) => {
+        const module = moduleFor(lesson.competency);
+        const strategy = module?.strategies.find(s => s.id === lesson.strategy);
+        return [strategy?.guided, ...[...(module?.chapter ?? []), ...(strategy?.screens ?? [])].map(s => s.instance)].filter((id): id is string => !!id);
+      },
+      prompt: (id: string) => { try { return question(id).prompt; } catch { return ""; } }, taught };
+  }
+  function arithmeticRecovery(matchedOnly: boolean): RecoveryState | null {
+    if (!stepFirstOn() || tries.length !== 1 || tries[0].activity === "retention") return null;
+    const deps = arithmeticDeps();
+    const original = problemOf(originalQid);
+    const steps = original?.steps ?? [];
+    const sign = original && signProbeKey(original.answer, tries[0].response, steps, deps.taught, original.type);
+    // A count of zero roots, for example, can follow from either a dropped product
+    // sign or subtracting a negative incorrectly. Let the existing subtraction
+    // diagnostic distinguish them before nominating the product.
+    const competingSubtraction = !!sign && original?.bugs.some(b => b.competency === IA && String(b.predict) === tries[0].response);
+    if (competingSubtraction) {
+      const subtractionKeys = new Set(steps.filter(s => s.op === "subtract" && Number(s.inputs[1]) < 0)
+        .map(s => opKey({ ...s, competency: IA })));
+      const cleared = records.attempts.some(a => {
+        if (a.at <= tries[0].at || deps.targetOf(a.questionId) !== IA || !deps.independent(a) || !deps.right(a)) return false;
+        const step = promptStep(deps.prompt(a.questionId), IA);
+        return step !== null && subtractionKeys.has(opKey(step));
+      });
+      if (!cleared) return null;
+    }
+    const preferred = original && (sign ? (gapCandidates(steps, deps.taught).find(c => c.key === sign) ?? { skill: IM, key: sign, size: 1, whole: false }) : carryProbe(original.answer, tries[0].response, steps, deps.taught, original.options));
+    if (matchedOnly && !preferred) return null;
+    const sf = stepFirst(originalQid, records, tries[0].at, deps, preferred ?? undefined, matchedOnly);
+    if (sf) {
+      const skill = "ask" in sf ? sf.skill : "teach" in sf ? sf.teach : "back" in sf ? sf.back : sf.stop;
+      const name = graph.get(skill).name;
+      if ("ask" in sf && sf.stage === "probe" && competingSubtraction)
+        return { ...base, reasoning, plan, phase: "support", active: skill,
+          established: { kind: "procedural", id: `${STEP_CHECK}${sf.key}`, says: NEUTRAL_CLAIM, confirm: sf.ask },
+          reason: "The subtraction came out right. Check the sign of the product on its own." };
+      if ("ask" in sf) return { ...base, reasoning, plan, phase: "investigate", active: skill, question: sf.ask, context: stepCheckContext(originalQid), reason: sf.stage === "probe" ? `This problem uses a step from ${name.toLowerCase()}. One quick question on that step, on your own.` : `After the explanation: a fresh question on that step, on your own.` };
+      if ("back" in sf && (!sf.verified || !verifiedArithmeticSupport(originalQid, skill, records, tries[0].at,
+          records.teaching.filter(t => graph.evidenceTarget(t.competency) === skill).at(-1)!.at, deps))) return { ...base, reasoning, plan, phase: "return", active: null, ...(sf.verified ? { returningFrom: skill } : {}), reason: "Back to the problem. This step still needs two fresh checks." };
+      if ("back" in sf) return { ...base, reasoning, plan, phase: "return", active: null, returningFrom: skill, reason: `${name} came out on your own after the explanation. Back to the original problem.` };
+      const est: Established = { kind: "procedural", says: `A step this problem uses (${name.toLowerCase()}) came out wrong on its own.`, id: `${STEP_CHECK}${sf.key}`, ...("teach" in sf ? { since: sf.since } : {}) };
+      if ("teach" in sf) {
+        const ms = moduleState(skill, records, evidence(skill), now, session, est);
+        if (ms.phase === "chapter") return { ...base, reasoning, plan, established: est, phase: "support", active: skill, reason: `${est.says} We go over it first, then come back to the problem.` };
+        return { ...base, reasoning, plan, established: est, phase: "escalate", active: skill, ...(ms.handover ? { handover: ms.handover } : {}), reason: `${name}: different explanations have not clicked yet. Ask a teacher or parent; you can still try the problem again.` };
+      }
+      return { ...base, reasoning, plan, established: est, phase: "escalate", active: skill, reason: `${name}: different explanations have not clicked yet. Ask a teacher or parent; you can still try the problem again.` };
+    }
+    return null;
+  }
   if (fam) {
     reasoning = investigation(originalQid, records).reasoning;
-    // a follow-up the learner has already answered (anywhere) is not new evidence: a repeat is a second try (n > 1), which
-    // the reading leaves out, so asking it again would never move the investigation on. Then the reading stays unsure.
-    const fresh = reasoning?.next && !records.attempts.some((a) => exposureKey(a.questionId) === exposureKey(reasoning!.next!)) ? reasoning.next : null;
-    if (reasoning?.status === "need_more" && fresh) return { ...base, reasoning, phase: "investigate", active: null, question: fresh, reason: "One more question to help work out what happened. Like every answer you give on your own, it is part of your record and helps OpenPath choose what comes next." };
+    // A marked follow-up cannot be fresh evidence a second time. Give an unreadable submission the same bounded retry
+    // as a module question, then stop this investigation without counting either submission as correct or incorrect.
+    // Falling into unrelated lesson routing here would treat unreadable working as a reason to teach.
+    const next = reasoning?.next;
+    if (reasoning?.status === "need_more" && next && !records.attempts.some((a) => exposureKey(a.questionId) === exposureKey(next))) {
+      // Keep the retry budget on this investigation across sessions, not on unrelated work that used the same question.
+      const ctx = investigateContext(originalQid);
+      const unread = records.unresolved.filter((u) => u.context === ctx && u.at > tries[0].at &&
+        exposureKey(u.questionId) === exposureKey(next)).length;
+      if (unread >= UNREADABLE_LIMIT)
+        return { ...base, reasoning: { ...reasoning, status: "uncertain", next: null }, phase: "escalate", active: null,
+          reason: "I couldn't read either answer to the follow-up. Neither answer was marked. Go through this problem with a teacher or parent." };
+      return { ...base, reasoning, phase: "investigate", active: null, question: next, reason: "One more question to help work out what happened. Like every answer you give on your own, it is part of your record and helps OpenPath choose what comes next." };
+    }
+    const matched = arithmeticRecovery(true);
+    if (matched) return matched;
     if (reasoning) plan = nextFromReasoning(reasoning, q.competency);
     if (plan && plan.kind !== "unsure" && plan.competency) {
       const best = reasoning!.best!;
@@ -1452,7 +1789,11 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
       const sd = est0 && plan.kind === "support" && est0.says === NEUTRAL_CLAIM ? stepDeps(records) : null;
       const chk = sd ? stepCheck(originalQid, plan.competency, records, tries[0].at, sd) : null;
       const key = chk && "question" in chk ? chk.key : null;
-      const unseen = !!key && !records.attempts.some((a) => a.at > tries[0].at && sd!.targetOf(a.questionId) === plan!.competency && independentAttempt(a) && keysOf(a.questionId, sd!).has(key));
+      // confirm-step@2: the confirm comes only before the finding is taught. Once this skill's lesson has been given since the
+      // first try, a step not yet seen is a different step (−13 × (−9) after a failed −13 × 7) and cannot show the slip that
+      // was found, so the lesson's own check decides, as for every finding
+      const taughtSince = sd ? records.teaching.some((t) => t.competency === plan!.competency && t.at > tries[0].at) : false;
+      const unseen = !!key && !taughtSince && !records.attempts.some((a) => a.at > tries[0].at && sd!.targetOf(a.questionId) === plan!.competency && independentAttempt(a) && keysOf(a.questionId, sd!).has(key));
       // typed, like every step check on its own (a choice could be picked without doing the step)
       const confirm = unseen ? sd!.candidates(plan.competency).find((id) => keysOf(id, sd!).has(key!) && sd!.askable(id) && !id.endsWith(":mc") && question(id).type !== "choice") : undefined;
       const est: Established | null = est0 && confirm ? { ...est0, confirm } : est0;
@@ -1481,23 +1822,8 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   }
   // step-first@1: after the first wrong try, when the diagnosis named nothing to act on, the exact calculations this problem's
   // steps perform, one probe each, before the search along the relations
-  if (stepFirstOn() && tries.length === 1 && tries[0].activity !== "retention") {
-    const sd = stepDeps(records);
-    const sf = stepFirst(originalQid, records, tries[0].at, { ...sd, prompt: (id: string) => { try { return question(id).prompt; } catch { return ""; } }, taught: taughtBefore(records, graph.evidenceTarget(q.competency), (id) => graph.byId.has(id) && !!moduleFor(id)) });
-    if (sf) {
-      const skill = "ask" in sf ? sf.skill : "teach" in sf ? sf.teach : "back" in sf ? sf.back : sf.stop;
-      const name = graph.get(skill).name;
-      if ("ask" in sf) return { ...base, reasoning, plan, phase: "investigate", active: skill, question: sf.ask, context: stepCheckContext(originalQid), reason: sf.stage === "probe" ? `This problem uses a step from ${name.toLowerCase()}. One quick question on that step, on your own.` : `After the explanation: a fresh question on that step, on your own.` };
-      if ("back" in sf) return { ...base, reasoning, plan, phase: "return", active: null, repaired: skill, reason: `${name} came out on your own after the explanation. Back to the original problem.` };
-      const est: Established = { kind: "procedural", says: `A step this problem uses (${name.toLowerCase()}) came out wrong on its own.`, id: `${STEP_CHECK}${sf.key}`, ...("teach" in sf ? { since: sf.since } : {}) };
-      if ("teach" in sf) {
-        const ms = moduleState(skill, records, evidence(skill), now, session, est);
-        if (ms.phase === "chapter") return { ...base, reasoning, plan, established: est, phase: "support", active: skill, reason: `${est.says} We go over it first, then come back to the problem.` };
-        return { ...base, reasoning, plan, established: est, phase: "escalate", active: skill, ...(ms.handover ? { handover: ms.handover } : {}), reason: `${name}: different explanations have not clicked yet. Ask a teacher or parent; you can still try the problem again.` };
-      }
-      return { ...base, reasoning, plan, established: est, phase: "escalate", active: skill, reason: `${name}: different explanations have not clicked yet. Ask a teacher or parent; you can still try the problem again.` };
-    }
-  }
+  const arithmetic = arithmeticRecovery(false);
+  if (arithmetic) return arithmetic;
   // 2. not a supported problem, or the diagnosis is unsure: check supporting skills along the relations
   const walkList: RecoveryState["supports"] = diagPaused ? [{ id: diagPaused.competency, type: "uses", depth: 1, via: null, assessable: true }, ...supports.filter((x) => x.id !== diagPaused!.competency)] : supports;
   // return-after-repair@1 (extends return-after-support@1; the walk's counterpart of step 1's "Back to the original problem" once the
@@ -1515,7 +1841,9 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
       if (!lessonAt) continue;
       if (!records.attempts.some((a) => a.at > lessonAt && graph.evidenceTarget(a.competency) === id && independentAttempt(a) && rightAnswer(a))) continue;
       const open = shown(s0.id) ? stepCheck(originalQid, s0.id, records, tries[0].at, stepDeps(records)) !== null : !resolved(s0.id).done;
-      if (!open) return { ...base, reasoning, plan, phase: "return", active: null, repaired: s0.id, reason: `${graph.get(s0.id).name} came out on your own after the explanation. Back to the original problem.` };
+      if (!open && !verifiedArithmeticSupport(originalQid, s0.id, records, tries[0].at, lessonAt, arithmeticDeps()))
+        return { ...base, reasoning, plan, phase: "return", active: null, returningFrom: s0.id, reason: "Back to the problem. This step still needs two fresh checks." };
+      if (!open) return { ...base, reasoning, plan, phase: "return", active: null, returningFrom: s0.id, reason: `${graph.get(s0.id).name} came out on your own after the explanation. Back to the original problem.` };
     }
   }
   for (const s0 of walkList) {
@@ -1541,7 +1869,12 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
     for (let level = 0; level < DEEPER_LEVELS + RECOVERY_DEPTH; level++) {
       const wrong = records.attempts.filter((a) => graph.evidenceTarget(a.competency) === graph.evidenceTarget(s.id) && a.at > tries[0].at && independentAttempt(a) && !rightAnswer(a)).length;
       if (wrong < 2) break;
-      const child = walkSupports(s.id, 1).find((c) => !visited.has(c.id) && !!moduleFor(c.id) && !shown(c.id) && !resolved(c.id).done);
+      // one-look-below@1: below a failing support, one question answered right on her own (and none wrong) since this problem's
+      // first try is enough to pass over a skill it builds on. The two wrong answers on the support are the gap showing; a
+      // second question on each skill below it, all answered right, only delays its lesson. A wrong answer there is followed up
+      // exactly as before, so a learner whose gap is further down is still taken down to it.
+      const fineBelow = (id: string) => { const since = records.attempts.filter((a) => graph.evidenceTarget(a.competency) === graph.evidenceTarget(id) && a.at > tries[0].at && independentAttempt(a)); return since.length > 0 && since.every(rightAnswer); };
+      const child = walkSupports(s.id, 1).find((c) => !visited.has(c.id) && !!moduleFor(c.id) && !shown(c.id) && !resolved(c.id).done && !fineBelow(c.id));
       if (!child || s.depth + 1 > RECOVERY_DEPTH + DEEPER_LEVELS) break;
       visited.add(child.id);
       s = { ...child, depth: s.depth + 1, via: s.id, assessable: true }; r = resolved(child.id);

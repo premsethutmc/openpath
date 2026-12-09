@@ -3,6 +3,364 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-09",
+   "status": "live",
+   "commit": "05a323c096a417028b59eb014647024aabe5d0b8",
+   "pr": 506,
+   "title": "Worked examples for carrying and for subtracting a negative",
+   "what": "Two new worked lessons, each shown only to a child who got that very step wrong. A child who forgets to carry in column addition now sees 388 + 516 worked column by column with both carries, instead of a subtraction example. A child who subtracts a negative number wrongly now sees 15 − (−19) worked as 15 + 19 = 34, instead of an example adding two negatives. Each lesson's practice and check are the same kind of step.",
+   "links": [
+    {
+     "label": "Column addition with a carry",
+     "href": "/year/#try-skill=MATH.number.multi-digit-add-subtract"
+    },
+    {
+     "label": "Subtracting a negative number",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Owner review",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "status": "live",
+   "commit": "1288f94a8805c1603b123a52f2141fcf83057ac0",
+   "pr": 500,
+   "title": "Recovery keeps teaching the step the child got wrong",
+   "what": "When the first lessons on a failed multiplication or sign step do not help, the next one is still about that step: no more times-table reminder after a failed long multiplication, and no quotient-sign card after a failed signed product; a lesson already shown is not shown again as a different explanation. A child who adds numbers of different signs, such as (−85) + 60, now sees an example with different signs instead of two negatives. After a lesson on multiplying signed numbers, OpenPath no longer checks with a product of two negatives such as −13 × (−9), which comes out right even with the sign slip. Frustum working steps show π as 22/7 instead of 3.142857142857143.",
+   "links": [
+    {
+     "label": "Multi-digit multiplication",
+     "href": "/year/#try-skill=MATH.number.multi-multiplication"
+    },
+    {
+     "label": "Adding signed numbers",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Multiplying signed numbers",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    },
+    {
+     "label": "Frustum",
+     "href": "/year/#try-skill=MATH.measurement.frustum"
+    },
+    {
+     "label": "Owner review",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "status": "live",
+   "commit": "a28f35a22ee16c9518562cb439150bcd743c1b3d",
+   "pr": 496,
+   "title": "See every step in two worked examples",
+   "what": "The decimal division lesson shows how to keep dividing after a remainder. The multiplication lesson shows how its two grid entries add up to the whole product.",
+   "links": [
+    {
+     "label": "Dividing decimals",
+     "href": "/year/#try-skill=MATH.number.decimal-product"
+    },
+    {
+     "label": "Multiplying with partial products",
+     "href": "/year/#try-skill=MATH.number.multi-multiplication"
+    },
+    {
+     "label": "Owner review",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "status": "live",
+   "commit": "9d47bb6adbd687be44c33410a72f1d33666721d8",
+   "pr": 498,
+   "title": "Each part of the working shown as its own step",
+   "what": "In 10 kinds of question (surface area, the area of a room's four walls, a path round a garden, counting arrangements and outfits, the angle bisector, predicting with a rule, mean, median and mode, the value of a polynomial, and the missing number on a ten frame), the worked answer now shows each part of the working as its own step, for example 3 × 56 = 168 and then 168 − 102 = 66. In 10 more (number patterns, missing numbers, change from a note, remainders, the mean), each step now records the kind of sum it really uses. When a child slips, the app can see which part went wrong and check that part on its own.",
+   "links": [
+    {
+     "label": "Try surface area (each face, then the sums, then doubling)",
+     "href": "/year/#try-skill=MATH.measurement.surface-area-intro"
+    },
+    {
+     "label": "Try counting outfits and codes",
+     "href": "/year/#try-skill=MATH.algebra.permutations"
+    },
+    {
+     "label": "Try one question: predicting money saved with a rule",
+     "href": "/year/#try=gen:alpred:0,21,14,9"
+    },
+    {
+     "label": "Try one question: the angle bisector",
+     "href": "/year/#try=gen:amabis:0,3,12,11"
+    },
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "status": "live",
+   "commit": "5f23bd75d705435b81544531d64a4a5c941a8518",
+   "pr": 493,
+   "title": "Recovery reaches the right lesson in fewer questions",
+   "what": "Four changes to how recovery looks for a gap. After two wrong answers on a skill that already show clearly what is missing, it starts that skill's lesson, where it used to ask a third question first. Each simpler skill underneath gets one quick question, not two; a wrong answer there is still followed all the way down, so a child whose gap is deeper is treated exactly as before. A multiplication slip inside a division is no longer taught as long division first. And after a lesson on the question's own skill there is always one question alone before the original comes back. In the Classes 1 to 9 rehearsal, 1,501 of 3,061 simulated mistakes are now found and fixed, up from 1,447, and in Class 10, 556 of 1,049, up from 541; none that was fixed before was lost. Where both versions fix a mistake, it takes 5.32 questions on average in Classes 1 to 9, down from 5.38, and 5.04 in Class 10, down from 5.09.",
+   "links": [
+    {
+     "label": "Try multi-digit multiplication",
+     "href": "/year/#try-skill=MATH.number.multi-multiplication"
+    },
+    {
+     "label": "Try addition with regrouping",
+     "href": "/year/#try-skill=MATH.number.addition-regroup"
+    },
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "status": "live",
+   "commit": "9fa12466edd0abfbe892ab0b0629ec9077709e29",
+   "pr": 497,
+   "title": "Rehearsal: a recovery also counts when the original question comes first",
+   "what": "The rehearsal now also counts a recovery where the child solves the original question alone first and then passes a fresh check, within the same 8 questions. Nothing a child sees changes; the score moves because the rule changed (Class 10: 540 to 541 of 1049). The rehearsal page now lists every run and marks where the scoring rule changed, so a jump there is not read as the app getting better.",
+   "links": [
+    {
+     "label": "Class 10 rehearsal and its runs so far",
+     "href": "/owner/#rehearsal"
+    },
+    {
+     "label": "Try the function-types skill (a case that now counts)",
+     "href": "/year/#try-skill=MATH.sets-relations.function-types"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "status": "live",
+   "commit": "603e253fac64a4eae3d3a901670dc12060c2948f",
+   "pr": 494,
+   "title": "Teach the operation the learner missed",
+   "what": "A missed decimal division can now lead to a worked division example. An addition, multiplication or fraction lesson is used only when its method fits the step being checked.",
+   "links": [
+    {
+     "label": "Try multiplying and dividing decimals",
+     "href": "/year/#try-skill=MATH.number.decimal-product"
+    },
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "status": "live",
+   "commit": "df7458a0b3342bca8c80bd68ebd32d5d11fe7f0b",
+   "pr": 491,
+   "title": "Checking a missed carry in a right-triangle question",
+   "what": "When a triangle answer could come from missing a carry, the learner can try a separate addition before recovery chooses a lesson. A correct addition leaves other explanations open.",
+   "links": [
+    {
+     "label": "Try the right-triangle question",
+     "href": "/year/#try-skill=MATH.geometry.pythagoras"
+    },
+    {
+     "label": "Class 10 recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "status": "live",
+   "commit": "b4063b960cea8e2a7491dd37358a9166453c328a",
+   "pr": 488,
+   "title": "Checking arithmetic taught two grades earlier",
+   "what": "When an answer goes wrong, recovery can check an arithmetic step taught two grades earlier. A child who answers that skill’s probe correctly can move on without another probe on the same skill.",
+   "links": [
+    {
+     "label": "Class 10 recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    },
+    {
+     "label": "Try integer multiplication",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "status": "live",
+   "commit": "844278275c0e2c45cbc6ed0a6e9cf7aac0b4cf2a",
+   "pr": 485,
+   "title": "Recovery can check plain adding and taking away inside nine more kinds of question",
+   "what": "In sliding a point on a grid, reflecting a point, adding the sides of a rectangle, number patterns, balancing both sides, Euler's formula, sum-of-the-two-before sequences, one-step equations and fencing a garden, the plain additions and take-aways now count as ordinary addition and subtraction. When a child slips there, recovery can check that small sum on its own and teach it, where before it could only reteach the bigger topic. In the Classes 4 to 9 rehearsals, 141 of 309 simulated mistakes on these questions now recover, up from 68, and none that recovered before was lost. Two steps that named the wrong operation (a take-away labelled as adding) are corrected.",
+   "links": [
+    {
+     "label": "Try sliding and reflecting a point",
+     "href": "/year/#try-skill=MATH.geometry.transformations"
+    },
+    {
+     "label": "Try area and perimeter on squares",
+     "href": "/year/#try-skill=MATH.measurement.area-squares"
+    },
+    {
+     "label": "Try Euler's formula",
+     "href": "/year/#try-skill=MATH.geometry.polyhedra-euler"
+    },
+    {
+     "label": "Try one-step equations",
+     "href": "/year/#try-skill=MATH.algebra.linear-intro"
+    },
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "status": "live",
+   "commit": "4e60f3c97c2cabf9c7064ddd58eaa40e8f947b94",
+   "pr": 482,
+   "title": "Checking whether an arithmetic mistake is resolved",
+   "what": "Recovery looks for two different questions where the same mistake would change the answer. The child must answer both without help and get the original problem right before the skill is marked repaired. Multiplication practice uses different facts from the diagnostic questions. A missed table fact is used for diagnosis once. Reversing it, or answering a different fact, does not verify that it was relearned.",
+   "links": [
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    },
+    {
+     "label": "Try multiplication facts",
+     "href": "/year/#try-skill=MATH.number.multiplication-tables"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "status": "live",
+   "commit": "ab71ab1fb49e8a20853e2d975b3e9ea667bd4c7e",
+   "pr": 483,
+   "title": "A wrong repeated-subtraction answer can be traced to plain subtraction",
+   "what": "In “take away 4 again and again” questions, each take-away now counts as ordinary subtraction. When a child gets one wrong, recovery can check a small subtraction on its own, teach subtraction if that is the gap, and return to the question, instead of only reteaching division with remainders. In the Class 4 and Class 5 rehearsals, 12 of 16 simulated learners who count back from the starting number itself now recover; before, none of the 16 did. No other rehearsed case changed.",
+   "links": [
+    {
+     "label": "Try dividing by repeated subtraction",
+     "href": "/year/#try-skill=MATH.number.division-remainders"
+    },
+    {
+     "label": "Try subtraction",
+     "href": "/year/#try-skill=MATH.number.subtraction"
+    },
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "status": "live",
+   "commit": "f2fa27860b2a61df2c62920d600ca0ba0d788183",
+   "pr": 477,
+   "title": "Checking a sign or a missed carry before a longer review",
+   "what": "When the numbers in a wrong answer point to a sign mistake or a missed carry, the child can try that calculation on its own. Recovery can return to the original question while leaving the arithmetic unverified until two different checks come out right without help. The worked examples for equal ordered pairs and straight lines now keep fractions exact. They show 3 × (2/3) = 2, the slope 8/3 and intercept 2/3, and exact direction components such as −3/5 and √3/2.",
+   "links": [
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    },
+    {
+     "label": "Try signed multiplication",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    },
+    {
+     "label": "Try column addition and subtraction",
+     "href": "/year/#try-skill=MATH.number.multi-digit-add-subtract"
+    },
+    {
+     "label": "Try equal ordered pairs",
+     "href": "/year/#try-skill=MATH.sets-relations.cartesian-product"
+    },
+    {
+     "label": "Try straight lines",
+     "href": "/year/#try-skill=MATH.coordinate.straight-lines"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "status": "waiting for approval",
+   "title": "Recovery checks the topic of a repeated mistake first",
+   "what": "When a fresh answer confirms a mistake with a reviewed lesson, the child works through it and tries two fresh questions. If that lesson is missing or has already been tried, the usual recovery continues without an extra question. In the Class 10 rehearsal, 482 of 1,049 mistakes recovered within eight questions, up from 476, with no mistake group losing ground.",
+   "links": [
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    },
+    {
+     "label": "Try trigonometric identities",
+     "href": "/year/#try-skill=MATH.trigonometry.identities"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "status": "waiting for approval",
+   "title": "Lesson reviews name the independent AI reviewer",
+   "what": "The lesson review records who checked the exact version, when they checked it and why. The owner can see that decision beside the lesson.",
+   "links": [
+    {
+     "label": "Lesson reviews",
+     "href": "/owner/"
+    },
+    {
+     "label": "Class 10 recovery",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "status": "waiting for approval",
+   "title": "Recovery measured for Classes 1 to 9",
+   "what": "In the first rehearsal, 409 of 4,326 sampled questions produced a mistake the simulated child could work out. The tutor found the gap, taught and checked it, and returned to the question within eight questions for 206 of 527 mistakes. Classes 1 and 2 each had only one testable mistake.",
+   "links": [
+    {
+     "label": "Owner change log",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "status": "waiting for approval",
+   "title": "Recovery stops repeating an unreadable follow-up",
+   "what": "If a recovery answer cannot be read, a child can try once more. If neither answer can be read, the tutor pauses and says to go through the problem with a teacher or parent. Neither answer counts as right or wrong.",
+   "links": [
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    },
+    {
+     "label": "Try rational expressions",
+     "href": "/year/#try-skill=MATH.algebra.rational-expressions"
+    }
+   ]
+  },
+  {
    "date": "2026-12-05",
    "status": "waiting for approval",
    "title": "324 ruler questions now explain the units",

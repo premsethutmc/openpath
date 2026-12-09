@@ -18,9 +18,9 @@
    "pairedWith": "S01c",
    "expected": "pass",
    "pass": true,
-   "questions": 18,
+   "questions": 9,
    "provenance": {
-    "computed": 18
+    "computed": 9
    },
    "termination": "terminal: solved_after_help",
    "checks": [
@@ -74,9 +74,9 @@
    "pairedWith": "S01",
    "expected": "pass",
    "pass": true,
-   "questions": 20,
+   "questions": 6,
    "provenance": {
-    "computed": 20
+    "computed": 6
    },
    "termination": "terminal: escalate",
    "checks": [
@@ -130,9 +130,9 @@
    "pairedWith": "S02c",
    "expected": "pass",
    "pass": true,
-   "questions": 18,
+   "questions": 9,
    "provenance": {
-    "computed": 18
+    "computed": 9
    },
    "termination": "terminal: solved_after_help",
    "checks": [
@@ -186,9 +186,9 @@
    "pairedWith": "S02",
    "expected": "pass",
    "pass": true,
-   "questions": 19,
+   "questions": 8,
    "provenance": {
-    "computed": 19
+    "computed": 8
    },
    "termination": "terminal: escalate",
    "checks": [
@@ -284,9 +284,9 @@
    "policy": "assumed: the first lesson on the slip's skill repairs it",
    "expected": "pass",
    "pass": true,
-   "questions": 21,
+   "questions": 19,
    "provenance": {
-    "computed": 21
+    "computed": 19
    },
    "termination": "terminal: solved_after_help",
    "checks": [
@@ -331,10 +331,10 @@
    "policy": "assumed: no lesson repairs anything",
    "expected": "pass",
    "pass": true,
-   "questions": 19,
+   "questions": 18,
    "provenance": {
     "staged": 7,
-    "computed": 30
+    "computed": 28
    },
    "termination": "terminal: escalate",
    "checks": [
@@ -502,9 +502,9 @@
    "pairedWith": "S11",
    "expected": "pass",
    "pass": true,
-   "questions": 17,
+   "questions": 16,
    "provenance": {
-    "computed": 17
+    "computed": 16
    },
    "termination": "terminal: solved_after_help",
    "checks": [
@@ -549,9 +549,9 @@
    "policy": "assumed: the first lesson on the slip's skill repairs it",
    "expected": "pass",
    "pass": true,
-   "questions": 21,
+   "questions": 11,
    "provenance": {
-    "computed": 21
+    "computed": 11
    },
    "termination": "terminal: solved_after_help",
    "checks": [
@@ -608,9 +608,9 @@
    "policy": "assumed: the first lesson on the slip's skill repairs it",
    "expected": "pass",
    "pass": true,
-   "questions": 17,
+   "questions": 16,
    "provenance": {
-    "computed": 34
+    "computed": 32
    },
    "termination": "terminal: solved_after_help",
    "checks": [
@@ -664,9 +664,9 @@
    "pairedWith": "S08",
    "expected": "pass",
    "pass": true,
-   "questions": 17,
+   "questions": 16,
    "provenance": {
-    "computed": 17
+    "computed": 16
    },
    "termination": "terminal: escalate",
    "checks": [
@@ -719,9 +719,9 @@
    "policy": "assumed: the first lesson repairs the slip, and it comes back 5 days later",
    "expected": "pass",
    "pass": true,
-   "questions": 18,
+   "questions": 17,
    "provenance": {
-    "computed": 18
+    "computed": 17
    },
    "termination": "terminal: solved_after_help",
    "checks": [
@@ -887,9 +887,9 @@
    "policy": "assumed: the first lesson on the slip's skill repairs it",
    "expected": "pass",
    "pass": true,
-   "questions": 29,
+   "questions": 25,
    "provenance": {
-    "computed": 29
+    "computed": 25
    },
    "termination": "terminal: done",
    "checks": [
@@ -1189,9 +1189,9 @@
    "policy": "assumed: no lesson repairs anything",
    "expected": "pass",
    "pass": true,
-   "questions": 19,
+   "questions": 18,
    "provenance": {
-    "computed": 18,
+    "computed": 17,
     "memorized": 1
    },
    "termination": "terminal: escalate",
@@ -1246,9 +1246,9 @@
    "pairedWith": "S08",
    "expected": "pass",
    "pass": true,
-   "questions": 18,
+   "questions": 17,
    "provenance": {
-    "computed": 18
+    "computed": 17
    },
    "termination": "terminal: solved_after_help",
    "checks": [
@@ -1302,9 +1302,9 @@
    "pairedWith": "S09",
    "expected": "pass",
    "pass": true,
-   "questions": 25,
+   "questions": 11,
    "provenance": {
-    "computed": 25
+    "computed": 11
    },
    "termination": "terminal: escalate",
    "checks": [

@@ -22,7 +22,7 @@
  *                       search, question-supports@1), and taught to the learner's class (the board's syllabus when the
  *                       enrolment names one).
  *   the order           calculations whose result is not a whole number (non-whole division, decimals, fractions) first, then
- *                       regrouping, then the sign rules, then long division and multi-digit multiplication, then single
+ *                       regrouping, then the sign rules, then multi-digit multiplication and long division, then single
  *                       facts; step order within.
  *   the probe           ONE fresh question on exactly that key (typed first, the plain calculation first, fewest other keys,
  *                       numbers closest in size to the problem's own; never the same problem as one already answered). Right: the next key. At most PROBE_LIMIT keys are probed; all right (or nothing to
@@ -34,12 +34,14 @@
  * problem within PROBE_LIMIT + CHECKS + 1 questions after the first try. The search of a whole recovery is also capped per sitting (QUESTION_CAP): past it, the problem once more, then its own skill,
  * then a person.
  */
+import { ARITHMETIC_OPS, isArithmetic } from "./step-model";
+import { sameAnswer, type AnswerType } from "./answer-types";
 import { assigned } from "./curriculum";
 import { latestReleases } from "./curricula";
 import { problemKeyOf } from "./families";
 import { graph } from "./graph";
 import type { Attempt, LearnerRecords } from "./records";
-import { DEC_OPS, DEC_PROD, ends, FR_ADD, FR_MUL, IA, identity, IM, keysOf, LDIV, MDAS, MMUL, MT, opKey, operationSkill, USES, type Step, type StepCheckDeps } from "./step-check";
+import { DEC_OPS, DEC_PROD, ends, FR_ADD, FR_MUL, IA, identity, IM, keysOf, LDIV, MDAS, MMUL, MT, opKey, operationSkill, promptStep, stepCheckContext, writtenStep, USES, type Step, type StepCheckDeps } from "./step-check";
 
 export const VERSION = "step-first@1";
 /** keys probed, at most, before recovery widens to its search */
@@ -52,8 +54,10 @@ export const LESSONS = 2;
  *  then the problem once more, its own skill, a person. Above deep recovery's own sitting budget (40), so that one decides first. */
 export const QUESTION_CAP = 45;
 
-/** the order gaps are probed in: results that are not whole numbers, regrouping, the sign rules, then the long methods */
-const RANK = [DEC_PROD, FR_MUL, FR_ADD, DEC_OPS, MDAS, IM, IA, LDIV, MMUL, MT];
+/** the order gaps are probed in: results that are not whole numbers, regrouping, the sign rules, then the long methods.
+ *  Multi-digit multiplication before long division: a long division multiplies and subtracts in its own working, so a wrong
+ *  long-division probe cannot tell a multiplication slip from a division one; a multiplication probe has no division in it. */
+const RANK = [DEC_PROD, FR_MUL, FR_ADD, DEC_OPS, MDAS, IM, IA, MMUL, LDIV, MT];
 /** times-table facts probed, at most, in one problem (the first in step order), after every other calculation: a single fact is
  *  far more often right than the cause (step-check USES), so it is asked only when nothing else was found */
 export const FACT_KEYS = 2;
@@ -111,6 +115,114 @@ export function gapCandidates(steps: readonly Pick<Step, "op" | "inputs" | "valu
   return out.map((c, i) => ({ c, i })).sort((x, y) => rank(x.c) - rank(y.c) || x.i - y.i).map((x) => x.c);
 }
 
+/** A unit factor normally needs no diagnostic. When the submitted value specifically
+ * loses its sign, a non-unit isolated exercise can check that sign independently. */
+function signedGap(step: Step, taught: Taught): Gap | null {
+  const n = nums(step);
+  if (n && taught(IM) && (step.op === "multiply" || step.op === "divide") &&
+      identity(step) && n[2] < 0 && n.every(Number.isSafeInteger) &&
+      n[2] === (step.op === "multiply" ? n[0] * n[1] : n[0] / n[1]))
+    return { skill: IM, key: `IM:${step.op}:1` };
+  return stepGap(step, taught);
+}
+
+/** The submitted expression differs only in the signs of numeric terms. Each change
+ * must match a negative result from a declared product or quotient. This nominates
+ * an isolated probe; the original answer alone is never evidence for teaching. */
+export function signProbeKey(expected: string, submitted: string, steps: readonly Step[], taught: Taught, type?: AnswerType): string | null {
+  if (type) {
+    const equal = (a: string, b: string) => a === b || sameAnswer(type, a, b);
+    if (equal(expected, submitted)) return null;
+    const predictions = steps.filter(s => s.ifSignLost !== undefined && equal(s.ifSignLost, submitted)
+      && (s.op === "multiply" || s.op === "divide") && typeof s.value === "number" && s.value < 0);
+    const keys = new Set(predictions.map(s => signedGap(s, taught)).filter(g => g?.skill === IM).map(g => g!.key));
+    if (keys.size) return keys.size === 1 ? [...keys][0] : null;
+  }
+  const terms = (s: string) => {
+    const text = s.replace(/\s+/g, "").replace(/−/g, "-");
+    if (/^\([^()]+,[^()]+\)$/.test(text)) {
+      const pair = text.slice(1, -1).split(",");
+      if (pair.length === 2 && pair.every(v => /^[+-]?\d+(?:\/\d+)?$/.test(v))) return pair;
+    }
+    const parts = text.match(/[+-]?(?:\d+(?:\.\d+)?(?:\/\d+)?(?:x[²³⁴]?)?|x[²³⁴]?)/g);
+    return parts?.join("") === text ? parts : null;
+  };
+  const before = terms(expected), after = terms(submitted);
+  if (!before || !after || before.length !== after.length) return null;
+  let keys: string[] | undefined;
+  for (let i = 0; i < before.length; i++) {
+    if (before[i] === after[i]) continue;
+    if (!before[i].startsWith("-") || before[i].slice(1) !== after[i].replace(/^\+/, "")) return null;
+    const coefficient = before[i].replace(/x[²³⁴]?$/, "");
+    const [n, d = 1] = (coefficient === "-" ? "-1" : coefficient).split("/").map(Number);
+    const matches = steps.filter(s => s.value === n / d && (s.op === "multiply" || s.op === "divide"))
+      .map(s => signedGap(s, taught)).filter(g => g?.skill === IM);
+    if (!matches.length) return null;
+    const matchingKeys = new Set(matches.flatMap(g => g ? [g.key] : []));
+    keys = keys ? keys.filter(key => matchingKeys.has(key)) : [...matchingKeys];
+  }
+  return keys?.length === 1 ? keys[0] : null;
+}
+
+/** Each result omits one outgoing carry in the declared column addition. */
+function missedCarries(step: Step): number[] {
+  const n = nums(step);
+  if (step.op !== "add" || !n || !n.every(Number.isSafeInteger) || n[0] < 0 || n[1] < 0 || n[0] + n[1] !== n[2]) return [];
+  const results: number[] = [];
+  let carry = 0;
+  for (let place = 1; place <= Math.max(n[0], n[1]); place *= 10) {
+    carry = Math.floor((Math.floor(n[0] / place) % 10 + Math.floor(n[1] / place) % 10 + carry) / 10);
+    if (carry) results.push(n[2] - 10 * place);
+  }
+  return results;
+}
+type LinkedStep = Step & { id?: string; from?: (string | null)[] };
+
+/** Resolve a letter in the served options. Only an explicitly linked final equality
+ * comparison can turn an altered intermediate sum into a choice prediction. */
+function carryTarget(expected: string, submitted: string, steps: readonly LinkedStep[], options?: readonly string[]) {
+  const last = steps.at(-1);
+  if (!last?.id || expected === submitted) return null;
+  if (!options) {
+    const numeric = submitted.replace(/−/g, "-");
+    if (!/^-?\d+$/.test(expected) || !/^-?\d+$/.test(numeric) || last.value !== Number(expected) || Number(numeric) === last.value) return null;
+    const id = last.id;
+    return (values: Map<string, number>) => values.get(id) === Number(numeric);
+  }
+  const comparison = steps.at(-2);
+  const labels = comparison?.equalityOptions;
+  if (!labels || !comparison.id || comparison.op !== "compare" || comparison.inputs.length !== 2 ||
+      !comparison.inputs.every(v => typeof v === "number" && Number.isFinite(v)) ||
+      last.op !== "choose the option" || last.from?.[0] !== comparison.id || labels.equal === labels.unequal ||
+      ![labels.equal, labels.unequal].every(label => options.filter(text => text === label).length === 1)) return null;
+  const option = (letter: string) => /^[A-D]$/.test(letter) ? options[letter.charCodeAt(0) - 65] : undefined;
+  const correct = comparison.inputs[0] === comparison.inputs[1] ? labels.equal : labels.unequal;
+  const selected = option(submitted);
+  if (option(expected) !== correct || !selected || selected === correct) return null;
+  return (values: Map<string, number>) => {
+    const [left, right] = comparison.inputs.map((value, k) => values.get(comparison.from?.[k] ?? "") ?? value);
+    return (left === right ? labels.equal : labels.unequal) === selected;
+  };
+}
+
+export function carryProbe(expected: string, submitted: string, steps: readonly LinkedStep[], taught: Taught, options?: readonly string[]): Candidate | null {
+  if (!taught(MDAS)) return null;
+  const matches = carryTarget(expected, submitted, steps, options);
+  if (!matches) return null;
+  for (const [i, s] of steps.entries()) {
+    if (!s.id) continue;
+    for (const changed of missedCarries(s)) {
+      const values = new Map([[s.id, changed]]);
+      for (const next of steps.slice(i + 1)) {
+        if (!next.id || !isArithmetic(next.op) || !next.from?.some(id => id && values.has(id))) continue;
+        const inputs = next.inputs.map((v, k) => values.get(next.from?.[k] ?? "") ?? v);
+        if (inputs.every((v): v is number => typeof v === "number")) values.set(next.id, ARITHMETIC_OPS[next.op].run(inputs));
+      }
+      if (matches(values)) return { skill: MDAS, key: "MA:add:carry", size: Math.max(Number(s.inputs[0]), Number(s.inputs[1])), whole: false };
+    }
+  }
+  return null;
+}
 /** the first class a skill is taught in: the learner's board syllabus (by the enrolment's curriculum) when it lists the skill,
  *  else the skill graph's own grade range */
 const firstCache = new Map<string, number | null>();
@@ -123,9 +235,9 @@ export function firstClass(skill: string, curriculumId: string | null): number |
   }
   return firstCache.get(k)!;
 }
-/** BACKGROUND_GRADES in intervention.ts (question-supports@1): arithmetic learned this many classes before the problem's skill is
- *  background. Nearer arithmetic is already checked first by the search (a used skill near the problem's level, step-check@1). */
-export const BACKGROUND = 3;
+/** Isolated arithmetic probes can check a step taught two grades earlier. The prerequisite
+ * search uses its own three-grade boundary to order the broader walk. */
+export const BACKGROUND = 2;
 /** a support skill that is background arithmetic for the problem's own skill (by the skill graph: the problem's skill starts
  *  BACKGROUND or more classes after the support's last class) and that this learner's class has been taught (by the board's
  *  syllabus when the enrolment names one) */
@@ -146,7 +258,7 @@ export function taughtBefore(records: LearnerRecords, own: string, hasModule: (s
 export type StepFirst =
   | { ask: string; skill: string; key: string; stage: "probe" | "check" }
   | { teach: string; key: string; since: string }
-  | { back: string; key: string }
+  | { back: string; key: string; verified: boolean }
   | { stop: string; key: string }
   | null;
 
@@ -155,12 +267,131 @@ export interface StepFirstDeps extends StepCheckDeps {
   taught: Taught;
   /** a question's prompt (to prefer the plain calculation) */
   prompt?: (qid: string) => string;
+  choice?: (qid: string) => boolean;
+  /** A missed carry could produce the chosen option in this episode. */
+  choiceCarry?: boolean;
+  detects?: (wrong: Attempt, check: string) => boolean;
+  lessonExamples?: (lesson: LearnerRecords["teaching"][number]) => string[];
 }
 
 /** the fresh question to ask on a key: typed before a choice, fewest other keys, then numbers closest in size to the problem's */
 const asks = (c: Gap) => c.asks ?? [{ skill: c.skill, key: c.key }];
 /** a question asks this gap: of one of its skills, with that skill's key */
 const asksGap = (c: Gap, d: StepFirstDeps, qid: string) => asks(c).some((x) => d.targetOf(qid) === x.skill && keysOf(qid, d).has(x.key));
+/** An isolated calculation can be printed by several question families. Use its operands
+ * as well as its question identity when deciding whether the child has seen it. */
+function isolatedCalculation(id: string, d: StepFirstDeps) {
+  const prompt = (d.prompt?.(id)?.trim() ?? "").replace(/ \(Write the answer as a fraction(?: or a mixed number)?\.\)$/, "");
+  if (!/^(?:Work out )?[()−\d][()−×÷+\d./\s]*(?:=\s*\?|\.)$/.test(prompt)) return null;
+  const target = d.targetOf(id);
+  const skill = target === "MATH.number.addition-regroup" || target === "MATH.number.subtraction-regroup" ? MDAS : target;
+  const step = promptStep(prompt, skill) ?? writtenStep(prompt, skill);
+  if (!step) return null;
+  const operands = [...step.inputs] as number[];
+  if (step.op === "multiply" || step.op === "add") operands.sort((a, b) => a - b);
+  return { step, key: opKey({ ...step, competency: skill }), identity: [step.op, ...operands].join("|") };
+}
+/** Includes facts given as intermediate results in a guided prompt, in either operand order. */
+export function shownMultiplicationFacts(prompt: string): string[] {
+  return [...prompt.matchAll(/(?<![.\d−-])(\d+) (?:×|rows of) (\d+)(?![.\d])/g)].map(m =>
+    ["multiply", ...[Number(m[1]), Number(m[2])].sort((x, y) => x - y)].join("|"));
+}
+type Exposures = { at: string; questionId: string }[];
+
+function arithmeticExposures(records: LearnerRecords, d: StepFirstDeps): Exposures {
+  return [...records.attempts, ...records.unresolved, ...(records.pending ?? []),
+    ...records.teaching.flatMap(t => (d.lessonExamples?.(t) ?? []).map(questionId => ({ at: t.at, questionId })))];
+}
+
+function freshChecks(attempts: Attempt[], exposures: Exposures, d: StepFirstDeps, accepts: (id: string, key: string) => boolean) {
+  const identities = new Set<string>();
+  for (const a of attempts) {
+    const calc = isolatedCalculation(a.questionId, d);
+    if (!calc?.key || !d.independent(a) || !accepts(a.questionId, calc.key)) continue;
+    if (!d.right(a)) return false;
+    if (exposures.some(old => old.at < a.at && (problemKeyOf(old.questionId) === problemKeyOf(a.questionId) ||
+      isolatedCalculation(old.questionId, d)?.identity === calc.identity || shownMultiplicationFacts(d.prompt?.(old.questionId) ?? "").includes(calc.identity)))) continue;
+    identities.add(calc.identity);
+  }
+  return identities.size >= CHECKS;
+}
+
+/** The prerequisite walk can return after support without establishing repair.
+ * For a sign or a regrouping error, check the same operation on two new examples. */
+/** A numerical miss on one small product does not establish an operation-wide error. */
+export function isolatedRecallKey(attempt: Attempt, prompt: string): string | null {
+  if (!/^\s*\d+ × \d+ = \?\s*$/.test(prompt) || !/^\d+$/.test(attempt.response.trim())) return null;
+  const step = promptStep(prompt, MT);
+  if (!step) return null;
+  const [a, b] = step.inputs.map(Number);
+  const answer = Number(attempt.response);
+  if ([a,b].some(n => n < 2 || n > 12) || [a*b, a+b, a*b+a, a*b+b].includes(answer)) return null;
+  return opKey(step);
+}
+
+function sensitive(wrong: Attempt, id: string, d: StepFirstDeps): boolean {
+  if (id.endsWith(":mc") || d.choice?.(id) || wrong.questionId.endsWith(":mc") || d.choice?.(wrong.questionId)) return false;
+  const recall = d.targetOf(wrong.questionId) === MT && isolatedRecallKey(wrong, d.prompt?.(wrong.questionId) ?? "");
+  if (recall) return isolatedCalculation(id, d)?.key === recall && isolatedCalculation(id, d)?.step.op === "multiply";
+  const before = isolatedCalculation(wrong.questionId, d)?.step;
+  const check = isolatedCalculation(id, d)?.step;
+  if (before && check && typeof before.value === "number" && typeof check.value === "number") {
+    const response = wrong.response.trim().replace(/−/g, "-");
+    if (!/^[+-]?\d+(?:\.\d+)?$/.test(response)) return false;
+    const observed = Number(response);
+    if (before.op !== check.op) return false;
+    if (d.choiceCarry && before.op === "add" && missedCarries(before).includes(observed)) {
+      // Verify the same outgoing column as the independent miss. For 882 + 94
+      // answered as 876, dropping a carry worth 100 must change the check.
+      return missedCarries(check).includes(check.value - (before.value - observed));
+    }
+    if (before.value < 0 && observed === -before.value)
+      return check.value < 0 && before.inputs.filter(x => Number(x) < 0).length === check.inputs.filter(x => Number(x) < 0).length;
+    if (before.op === "multiply" && !before.fractions && !check.fractions) {
+      const decimalProduct = (s: Step) => {
+        const operands = s.inputs.map(String);
+        if (operands.length !== 2 || !operands.every(x => /^\d+(?:\.\d+)?$/.test(x))) return null;
+        const places = operands.map(x => x.split(".")[1]?.length ?? 0).sort((a,b) => b-a);
+        const product = operands.map(x => BigInt(x.replace(".", ""))).reduce((a,b) => a*b);
+        return { places, product, whole: product % (10n ** BigInt(places[0] + places[1])) === 0n };
+      };
+      const diagnosed = decimalProduct(before);
+      if (diagnosed && diagnosed.places[0] && observed !== before.value && observed === Number(diagnosed.product)) {
+        const next = decimalProduct(check);
+        // A check within the observed place values can distinguish this error without
+        // introducing finer decimals or a second decimal operand. Use exact divisibility
+        // so a whole product such as 0.29 × 100 never becomes a check through roundoff.
+        return !!next && !next.whole && next.places.every((n,i) => n <= diagnosed.places[i]);
+      }
+    }
+    if (before.op === "multiply" && before.inputs.every(x => Number.isInteger(x) && Number(x) > 1)
+        && observed === before.value + Number(before.inputs[0]))
+      return check.inputs.every(x => Number.isInteger(x) && Number(x) > 1);
+    if (before.op === "divide" && !Number.isInteger(before.value) && observed === Math.trunc(before.value))
+      return !Number.isInteger(check.value);
+  }
+  return !!d.detects?.(wrong, id);
+}
+
+export function verifiedArithmeticSupport(original: string, skill: string, records: LearnerRecords, first: string, lesson: string, d: StepFirstDeps, before?: string): boolean {
+  const target = d.target(skill);
+  const wrong = records.attempts.filter(a => a.at >= first && a.at < lesson && d.independent(a) && !d.right(a)
+    && d.targetOf(a.questionId) === target);
+  const after = records.attempts.filter(a => a.at > lesson && (!before || a.at < before) && d.targetOf(a.questionId) === target);
+  if (after.some(a => !a.hints && !a.solution && a.activity !== "guided" && !d.right(a))) return false;
+  const exposures = arithmeticExposures(records, d);
+  const identity = (id: string) => isolatedCalculation(id, d)?.identity ?? problemKeyOf(id);
+  return wrong.some(w => {
+    const checks = new Set<string>();
+    for (const a of after) {
+      if (a.questionId === original || !d.independent(a) || !d.right(a) || !sensitive(w, a.questionId, d)) continue;
+      const key = identity(a.questionId);
+      if (exposures.some(e => e.at < a.at && (identity(e.questionId) === key || problemKeyOf(e.questionId) === problemKeyOf(a.questionId) || shownMultiplicationFacts(d.prompt?.(e.questionId) ?? "").includes(key)))) continue;
+      checks.add(key);
+    }
+    return checks.size >= CHECKS;
+  });
+}
 /** a plain whole-number division in the prompt ("27 ÷ 30 = ?"): the slip itself, nothing around it */
 const plainDivision = (d: StepFirstDeps, id: string) => d.stepsOf(id.replace(/:(mc|w)$/, "")).some((x) => x.op === "divide" && wholeDivision(nums(x))) && /^\s*\d+ ÷ \d+ = \?/.test(d.prompt?.(id) ?? "");
 /**
@@ -181,13 +412,14 @@ export function divisionProbes(a: number, b: number): string[] {
 }
 /** a plain times-table fact in the prompt ("4 × 7 = ?"), not a missing number or a fact built from others */
 const plainFact = (d: StepFirstDeps, id: string) => /^\s*\d+ [×÷] \d+ = \?\s*$/.test(d.prompt?.(id) ?? "");
-function pick(c: Candidate, d: StepFirstDeps, avoid: string, seen: ReadonlySet<string> = new Set()): string | undefined {
+function pick(c: Candidate, d: StepFirstDeps, avoid: string, seen: ReadonlySet<string> = new Set(), check = false, wrong?: Attempt): string | undefined {
   const found: { id: string; score: number }[] = [];
   const own = c.at && c.ends === false && c.key === "FR:divide" ? divisionProbes(c.at[0], c.at[1]) : c.fact ? [`gen:mul:${c.fact[0]},${c.fact[1]}`, `gen:mul:${c.fact[1]},${c.fact[0]}`] : [];
   // at most 60 fresh questions of each skill that asks the gap are weighed
   for (const id of [...own, ...asks(c).flatMap((x) => d.candidates(x.skill).filter((q) => keysOf(q, d).has(x.key) && d.askable(q)).slice(0, 60))]) {
     // freshness@2: never the same problem as one already answered since the first try (4 × 8 after 8 × 4 in the same family)
-    if (id.replace(/:(mc|w)$/, "") === avoid || !d.askable(id) || found.some((f) => f.id === id) || seen.has(problemKeyOf(id))) continue;
+    if (id.replace(/:(mc|w)$/, "") === avoid || !d.askable(id) || found.some((f) => f.id === id) || seen.has(problemKeyOf(id)) || (check && seen.has(isolatedCalculation(id, d)?.identity ?? ""))) continue;
+    if (check && !asks(c).some(g => g.key === isolatedCalculation(id, d)?.key)) continue;
     const ks = keysOf(id, d).size;
     const steps = d.stepsOf(id.replace(/:(mc|w)$/, ""));
     const st = steps.map(nums).filter((x): x is number[] => !!x);
@@ -196,28 +428,62 @@ function pick(c: Candidate, d: StepFirstDeps, avoid: string, seen: ReadonlySet<s
     const size = st.length ? Math.max(...st.map((x) => Math.max(Math.abs(x[0]), Math.abs(x[1])))) : c.size;
     const typed = id.endsWith(":mc") ? 1 : 0;
     const plain = (c.whole && plainDivision(d, id)) || (c.skill === MT && plainFact(d, id)) ? -50 : 0;
-    found.push({ id, score: shape * 1000 + plain + typed * 100 + (ks - 1) * 10 + Math.abs(Math.log10(Math.max(1, size)) - Math.log10(Math.max(1, c.size))) });
+    found.push({ id, score: (wrong && !sensitive(wrong, id, d) ? 10000 : 0) + shape * 1000 + plain + typed * 100 + (ks - 1) * 10 + Math.abs(Math.log10(Math.max(1, size)) - Math.log10(Math.max(1, c.size))) });
   }
   return found.sort((x, y) => x.score - y.score)[0]?.id;
 }
 
 /** step-first@1 for one problem after its first wrong try (see the header) */
-export function stepFirst(original: string, records: LearnerRecords, firstTryAt: string, d: StepFirstDeps): StepFirst {
+export function stepFirst(original: string, records: LearnerRecords, firstTryAt: string, d: StepFirstDeps, preferred?: Candidate, onlyPreferred = true): StepFirst {
   const base = original.replace(/:(mc|w)$/, "");
-  const cands = gapCandidates(d.stepsOf(base), d.taught);
+  const onlyKey = onlyPreferred ? preferred?.key : undefined;
+  const normal = onlyKey ? [] : gapCandidates(d.stepsOf(base), d.taught);
+  const own = graph.byId.get(d.targetOf(original));
+  const atBoundary = (skill: string) => {
+    const support = graph.byId.get(skill);
+    return !!own && !!support && own.gradeRange[0] - support.gradeRange[1] === BACKGROUND;
+  };
+  // If only one integer-product probe will be asked, a mixed-sign product can
+  // expose a lost minus. Two negative factors give a positive answer even if
+  // both signs are ignored. Keep other skills and explicitly nominated keys in order.
+  if (atBoundary(IM)) {
+    const mixed = normal.findIndex(c => c.key === "IM:multiply:1");
+    const twoNegatives = normal.findIndex(c => c.key === "IM:multiply:2");
+    if (twoNegatives >= 0 && mixed > twoNegatives)
+      [normal[twoNegatives], normal[mixed]] = [normal[mixed], normal[twoNegatives]];
+  }
+  const cands = preferred ? [preferred, ...normal.filter(c => c.key !== preferred.key)] : normal;
   if (!cands.length) return null;
-  const onKey = (c: Candidate) => (a: Attempt) => a.at > firstTryAt && a.questionId.replace(/:(mc|w)$/, "") !== base && d.independent(a) && asksGap(c, d, a.questionId);
+  const onKey = (c: Candidate) => (a: Attempt) => a.at > firstTryAt && a.questionId.replace(/:(mc|w)$/, "") !== base && d.independent(a) && asksGap(c, d, a.questionId) && (!onlyKey || isolatedCalculation(a.questionId, d)?.key === onlyKey);
   const unreadOn = (c: Candidate, after: string) => (records.unresolved ?? []).filter((u) => u.at > after && asksGap(c, d, u.questionId)).length;
-  const seen = new Set(records.attempts.filter((a) => a.at > firstTryAt).map((a) => problemKeyOf(a.questionId)));
+  const exposures = arithmeticExposures(records, d);
+  const seen = new Set(exposures.flatMap(a => [problemKeyOf(a.questionId), isolatedCalculation(a.questionId, d)?.identity ?? "", ...shownMultiplicationFacts(d.prompt?.(a.questionId) ?? "")]));
   let probed = 0;
   for (const c of cands) {
     const on = records.attempts.filter(onKey(c));
     const wrong = on.find((a) => !d.right(a));
+    if (wrong && d.choiceCarry && preferred?.key === c.key && c.skill === MDAS) {
+      const step = isolatedCalculation(wrong.questionId, d)?.step;
+      if (!step || !/^\d+$/.test(wrong.response.trim()) || !missedCarries(step).includes(Number(wrong.response))) return null;
+    }
+    if (wrong && preferred?.key === c.key && c.skill === IM) {
+      // An isolated wrong answer can refute the proposed sign error: e.g. 0 on
+      // (−4) × 3 is different from losing the minus and answering 12.
+      const calculation = promptStep(d.prompt?.(wrong.questionId) ?? "", IM);
+      if (!calculation || typeof calculation.value !== "number" ||
+          !/^\+?\d+(?:\.\d+)?$/.test(wrong.response.trim()) ||
+          Number(wrong.response) !== -calculation.value) return null;
+    }
     if (!wrong) {
       if (on.length) { probed++; continue; }
+      // A right diagnostic already sampled this recently taught skill in this episode.
+      // Move on without claiming repair or asking about another operation on that skill.
+      if (atBoundary(c.skill) &&
+          records.attempts.some(a => a.at > firstTryAt && a.context === stepCheckContext(original) &&
+            a.activity === "diagnostic" && d.independent(a) && d.right(a) && d.targetOf(a.questionId) === c.skill)) continue;
       if (probed >= PROBE_LIMIT) return null;
       if (unreadOn(c, firstTryAt) >= 2) continue;
-      const q = pick(c, d, base, seen);
+      const q = pick(c, d, base, seen, !!onlyKey);
       if (!q) continue;
       return { ask: q, skill: c.skill, key: c.key, stage: "probe" };
     }
@@ -225,12 +491,19 @@ export function stepFirst(original: string, records: LearnerRecords, firstTryAt:
     const lessons = records.teaching.filter((t) => t.at > wrong.at && d.target(t.competency) === c.skill);
     if (!lessons.length) return { teach: c.skill, key: c.key, since: wrong.at };
     const last = lessons.at(-1)!.at;
+    // An isolated recall miss identifies only this commuted fact. Another product is
+    // insensitive; the same product is already exposed. Leave verification open.
+    if (c.skill === MT && isolatedRecallKey(wrong, d.prompt?.(wrong.questionId) ?? ""))
+      return { back: c.skill, key: c.key, verified: false };
     const after = on.filter((a) => a.at > last);
     if (after.some((a) => !d.right(a))) return lessons.length < LESSONS ? { teach: c.skill, key: c.key, since: wrong.at } : { stop: c.skill, key: c.key };
-    if (after.length >= CHECKS) return { back: c.skill, key: c.key };
-    if (unreadOn(c, last) >= 2) return after.length ? { back: c.skill, key: c.key } : { stop: c.skill, key: c.key };
-    const q = pick(c, d, base, seen);
-    return q ? { ask: q, skill: c.skill, key: c.key, stage: "check" } : { back: c.skill, key: c.key };
+    if (freshChecks(after, exposures, d, (id, key) => asks(c).some(g => g.skill === d.targetOf(id) && g.key === key)))
+      return { back: c.skill, key: c.key, verified: true };
+    if (unreadOn(c, last) >= 2) return after.length ? { back: c.skill, key: c.key, verified: false } : { stop: c.skill, key: c.key };
+    // A previously seen mathematical fact in another presentation can still be
+    // practised. Exhausting that practice can route back, but cannot mark repair.
+    const q = pick(c, d, base, seen, true, wrong) ?? (after.length < CHECKS ? pick(c, d, base, seen) : undefined);
+    return q ? { ask: q, skill: c.skill, key: c.key, stage: "check" } : { back: c.skill, key: c.key, verified: false };
   }
   return null;
 }

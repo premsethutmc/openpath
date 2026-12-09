@@ -133,6 +133,11 @@ export type Justification =
     };
 
 export interface Step {
+  /** Predicted final response if this signed operation lost its minus. Used only to
+   * nominate an independent diagnostic, never to mark the step or assign a lesson. */
+  ifSignLost?: string;
+  /** Served option texts for the two outcomes of this final equality comparison. */
+  equalityOptions?: { equal: string; unequal: string };
   id: string;
   /** What the step does (multiply, simplify, factorise, differentiate, substitute, convert, count, measure …). */
   op: string;
@@ -149,6 +154,10 @@ export interface Step {
   from?: (string | null)[];
 }
 export interface Bug {
+  /** Detect this response without adding it to the options of an existing question. */
+  diagnosticOnly?: boolean;
+  /** The original problem family also teaches this error directly, before its prerequisite is tried. */
+  teachInFamily?: boolean;
   id: string;
   kind: "conceptual" | "procedural" | "recall" | "prerequisite";
   /** The competency whose teaching addresses this explanation. */
@@ -342,6 +351,8 @@ export type Def = {
      *  difference of cubes, alternate or co-interior angles): the fact that example uses, so every number it quotes is on
      *  screen. Still checked against the example (teaching-contract@1). Default: `idea`. */
     ideaFor?: (p: number[]) => string;
+    /** Dedicated worked example whose parameters demonstrate the chapter's whole method. */
+    chapterExamples?: number[][];
     alternatives?: TeachAlternative[];
     visual?: (p: number[]) => Visual | null;
     /** teaching-contract@1: the teaching for one concrete question. A family that gives it is taught instance by instance

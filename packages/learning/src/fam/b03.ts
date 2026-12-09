@@ -7,6 +7,7 @@
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { factSlip, near } from "../family-kit";
 import { divisionFiled, stepModel, type Operand, type StepModel } from "../step-model";
+import { wholeStepSkill } from "../step-check";
 const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
 const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
   if(!rs.length)return 0;
@@ -971,7 +972,8 @@ export const B03: Def[] = [
     solve: ([f,a,b,c])=>{
       const w=stepModel(EQ);
       const left=w.op("left",f<2?"add":"subtract",[a,b],{competency:f<2?ADD:SUB});
-      const out=f<2?w.subtract("box",left,c):w.add("box",left,c);
+      // step-skill@1: finding the box is a plain take-away (SUB) or addition (ADD), so recovery can check it on its own
+      const out=w.op("box",f<2?"subtract":"add",[left,c],{competency:f<2?SUB:ADD});
       return {steps:w.steps,answer:out.value};
     },
     // independent: put the answer in the box and work out both sides
@@ -1033,7 +1035,8 @@ export const B03: Def[] = [
       const w=stepModel(MISS);
       const [op,x,y,comp]=f<2?["subtract",u+k,k,SUB] as const:f===2?["add",u-k,k,ADD] as const:["divide",k*u,k,"MATH.number.multiplication-tables"] as const;
       w.named("undo","choose inverse operation",[op],f);
-      const a=w.op("work",op,[x,y],{competency:comp});
+      // step-skill@2: a sum that carries or a difference that borrows past 20 (28 − 9) is named as regrouping
+      const a=w.op("work",op,[x,y],{competency:op==="divide"?comp:wholeStepSkill(op,comp,x,y)});
       return {steps:w.steps,answer:a.value};
     },
     // independent: substitute the answer into the box and check the sentence is true

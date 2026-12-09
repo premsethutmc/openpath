@@ -9,9 +9,8 @@
  *               reviewer and review date (educator decisions), known safety issues, allowed usage scope
  *
  * Statuses: approved | pending_review | revision_required | demo_only | blocked.
- *   - Only an EDUCATOR decision can approve: provenance "educator", reviewer role "educator", a reviewer listed in the
- *     registry's authorised reviewers, a review date, and an approval digest binding all of these to the content hash.
- *     AI screening, machine checks and engineering can set every other status, never "approved".
+ *   - Independent AI decisions require verified, opposite authorship and the current revision's teaching checks.
+ *     Historic educator decisions retain their original provenance. Screening alone grants no approval.
  *   - A decision applies to one content hash. Any edit of the content changes the hash, so the earlier decision no
  *     longer applies: the new revision must be registered (scripts/explanation-review.ts sync: pending_review) and
  *     reviewed again. A blocked revision stays blocked; restoring its content restores the block.
@@ -24,6 +23,7 @@
  * Nothing here decides WHAT to teach (intervention.ts does); it decides whether a chosen explanation may be shown.
  */
 import { plainSentences } from "./plain";
+import { teachingEligibility } from "./teaching-contract";
 import registryData from "../../../content/learning/explanation-review.v1.json";
 import blocklistData from "../../../content/learning/explanation-blocklist.v1.json";
 import { question, type Module, type Strategy } from "./content";
@@ -33,7 +33,8 @@ import { problemOf } from "./families";
 export const EXPLANATION_REVIEW = "explanation-review@1" as const;
 export type ReviewStatus = "approved" | "pending_review" | "revision_required" | "demo_only" | "blocked";
 export type TeachingMode = "demonstration" | "supervised-evaluation";
-export type ProvenanceSource = "registry" | "ai-screening" | "machine-check" | "engineering" | "educator";
+export type LessonAI = "Claude" | "Codex";
+export type ProvenanceSource = "independent-ai" | "registry" | "ai-screening" | "machine-check" | "engineering" | "educator";
 export interface ReviewProvenance { source: ProvenanceSource; by: string; at: string; note: string; ref?: string }
 export interface ExplanationRevision {
   contentHash: string;
@@ -42,6 +43,7 @@ export interface ExplanationRevision {
   reviewerRole: "none" | "ai-reviewer" | "engineer" | "educator";
   /** An authorised reviewer's identifier (educator decisions only). */
   reviewer?: string;
+  authorship?: { author: LessonAI; commit: string };
   reviewedAt?: string;
   knownIssues: string[];
   scope: TeachingMode[];
@@ -64,7 +66,7 @@ export interface ExplanationRecord {
 /** Blocked revisions, kept apart from the registry: a revision listed here is refused in every mode whatever the registry says, and
  *  leaving it takes a deliberate, separate edit of this file (reviewed in a pull request). */
 export interface Blocklist { schema: "explanation-blocklist@1"; note: string; entries: { id: string; contentHash: string; reason: string; blockedAt: string; by: string }[] }
-export interface AuthorisedReviewer { id: string; role: "educator"; addedAt: string; addedBy: string; note: string }
+export interface AuthorisedReviewer { id: string; role: "educator" | "ai-reviewer"; addedAt: string; addedBy: string; note: string }
 export interface ExplanationRegistry { schema: typeof EXPLANATION_REVIEW; note: string; reviewers: AuthorisedReviewer[]; entries: ExplanationRecord[] }
 
 /** What each mode may show. Intervention types are the strategy kinds. */
@@ -114,8 +116,8 @@ export function addressedMisconception(s: Strategy): string | null {
   }
   return null;
 }
-export function approvalDigest(id: string, r: Pick<ExplanationRevision, "contentHash" | "status" | "reviewer" | "reviewedAt" | "scope" | "provenance">): string {
-  return `sha256:${sha256Hex(canonicalJson({ id, contentHash: r.contentHash, status: r.status, reviewer: r.reviewer ?? null, reviewedAt: r.reviewedAt ?? null, scope: [...r.scope].sort(), source: r.provenance.source }))}`;
+export function approvalDigest(id: string, r: Pick<ExplanationRevision, "contentHash" | "status" | "reviewer" | "reviewedAt" | "scope" | "provenance" | "authorship">): string {
+  return `sha256:${sha256Hex(canonicalJson({ id, contentHash: r.contentHash, status: r.status, reviewer: r.reviewer ?? null, reviewedAt: r.reviewedAt ?? null, scope: [...r.scope].sort(), source: r.provenance.source, ...(r.provenance.source === "independent-ai" ? { authorship: r.authorship, note: r.provenance.note } : {}) }))}`;
 }
 
 // ---------------------------------------------------------------- registry and mode
@@ -124,6 +126,14 @@ export function approvalDigest(id: string, r: Pick<ExplanationRevision, "content
 // one process) sees one state, as review.ts and evidence.ts do
 // the app's mode is fixed at build time (frontend scripts/build.mjs defines __OPENPATH_TEACHING_MODE__); never set from the page
 declare const __OPENPATH_TEACHING_MODE__: string | undefined;
+// The Year build fixes __OPENPATH_TEACHING_MODE__ at compile time. Its bundle
+// eliminates the Node-only rehearsal branch, including the environment lookup.
+export const internalTopicDemonstration = () =>
+  typeof __OPENPATH_TEACHING_MODE__ === "undefined" && typeof window === "undefined" &&
+  typeof process !== "undefined" && process.release?.name === "node" &&
+  process.env.OPENPATH_INTERNAL_TOPIC_DEMO === "1" && teachingMode() === "demonstration";
+
+export const topicReferral = "Go through this problem with a teacher or parent.";
 const buildMode = (): TeachingMode => (typeof __OPENPATH_TEACHING_MODE__ !== "undefined" && __OPENPATH_TEACHING_MODE__ === "supervised-evaluation" ? "supervised-evaluation" : "demonstration");
 const G = globalThis as { __openpathExplanationReview?: { registry: ExplanationRegistry; index: Map<string, ExplanationRecord>; mode: TeachingMode; blocked: Set<string> } };
 const state = (G.__openpathExplanationReview ??= (() => { const r = registryData as unknown as ExplanationRegistry; return { registry: r, index: new Map(r.entries.map((e) => [e.id, e])), mode: buildMode(), blocked: new Set((blocklistData as Blocklist).entries.map((b) => `${b.id}@${b.contentHash}`)) }; })());
@@ -154,10 +164,19 @@ export function approvalIntegrity(rec: ExplanationRecord, rev: ExplanationRevisi
     if (rev.reviewerRole === "educator" && rev.provenance.source !== "educator") problems.push("educator role without educator provenance");
     return problems;
   }
-  if (rev.provenance.source !== "educator") problems.push(`approved by ${rev.provenance.source}, not by an educator`);
-  if (rev.reviewerRole !== "educator") problems.push(`reviewer role ${rev.reviewerRole}, not educator`);
-  const who = reg.reviewers.find((r) => r.id === rev.reviewer);
-  if (!rev.reviewer || !who || who.role !== "educator") problems.push(`reviewer ${rev.reviewer ?? "(none)"} is not an authorised educator`);
+  const who = reg.reviewers.find(r => r.id === rev.reviewer);
+  if (rev.provenance.source === "independent-ai") {
+    const author = rev.authorship?.author;
+    if (!who || who.role !== "ai-reviewer" || rev.reviewerRole !== "ai-reviewer" ||
+        !((author === "Claude" && who.id === "Codex") || (author === "Codex" && who.id === "Claude")))
+      problems.push("independent review needs the other authorised AI");
+    if (!/^[0-9a-f]{40}$/.test(rev.authorship?.commit ?? "") || rev.provenance.by !== who?.id ||
+        !rev.provenance.note.trim() || rev.provenance.at !== rev.reviewedAt)
+      problems.push("missing revision authorship, reviewer, date or reason");
+  } else {
+    if (rev.provenance.source !== "educator" || rev.reviewerRole !== "educator" || who?.role !== "educator")
+      problems.push("missing authorised educator approval");
+  }
   if (!rev.reviewedAt || Number.isNaN(Date.parse(rev.reviewedAt))) problems.push("no review date");
   else if (who && Date.parse(rev.reviewedAt) < Date.parse(who.addedAt)) problems.push("reviewed before the reviewer was authorised");
   if (rev.approvalDigest !== approvalDigest(rec.id, rev)) problems.push("approval digest does not match the revision");
@@ -176,6 +195,7 @@ export interface ContentEligibility {
   /** The status of the current revision; "unreviewed" when there is no record of it. */
   status: ReviewStatus | "unreviewed";
   /** An educator approval of this exact revision, verified. */
+  independentlyApproved: boolean;
   educatorApproved: boolean;
   contentHash: string | null;
   checks: EligibilityCheck[];
@@ -204,13 +224,14 @@ export function contentEligibility(module: Module | null | undefined, strategy: 
   const checks: EligibilityCheck[] = [];
   const add = (check: EligibilityCheck["check"], ok: boolean, detail: string) => { checks.push({ check, ok, detail }); return ok; };
   const id = module && strategy ? explanationId(module.competency, strategy.id) : `${req.competency}#${strategy?.id ?? "?"}`;
-  const out = (status: ContentEligibility["status"], hash: string | null, approved: boolean): ContentEligibility => {
+  const out = (status: ContentEligibility["status"], hash: string | null, approved: boolean, aiReviewer?: string): ContentEligibility => {
     const failed = checks.filter((c) => !c.ok).map((c) => c.check);
     const eligible = !failed.length;
     const label = !eligible ? "Not shown: this explanation is not cleared for use here."
+      : aiReviewer && approved ? `Approved by ${aiReviewer} after independent AI review.`
       : approved ? "Approved by an educator for supervised evaluation."
       : "Demonstration: this explanation has not been approved by an educator.";
-    return { contract: EXPLANATION_REVIEW, id, mode: m, usage, eligible, status, educatorApproved: approved && eligible, contentHash: hash, checks, failed, label };
+    return { contract: EXPLANATION_REVIEW, id, mode: m, usage, eligible, status, independentlyApproved: approved && eligible, educatorApproved: !aiReviewer && approved && eligible, contentHash: hash, checks, failed, label };
   };
   const inModule = !!module && !!strategy && (strategy.id === CHAPTER ? canonicalJson(strategy.screens) === canonicalJson(module.chapter) : module.strategies.some((x) => x === strategy || x.id === strategy.id));
   const exists = inModule && strategy!.screens.length > 0 && strategy!.screens.every((sc) => sc.text.join("").trim().length > 0);
@@ -231,8 +252,9 @@ export function contentEligibility(module: Module | null | undefined, strategy: 
   ].filter((x): x is string => !!x);
   if (strategy!.addresses !== undefined && addressedMisconception(strategy!) === null) meta.push("explicit misconception target is not supported by its task instances");
   const integrity = [...meta, ...approvalIntegrity(rec!, rev!, reg)];
+  if (rev!.provenance.source === "independent-ai" && !teachingEligibility(module!, strategy!).eligible) integrity.push("automatic teaching checks failed");
   add("integrity", !integrity.length, integrity.length ? integrity.join("; ") : "review metadata consistent");
-  const allowed = MODE_POLICY[m].statuses.includes(rev!.status) && (m === "demonstration" || rev!.scope.includes(m));
+  const allowed = (!strategy!.requiresEducatorApproval || rev!.status === "approved" || internalTopicDemonstration()) && MODE_POLICY[m].statuses.includes(rev!.status) && (m === "demonstration" || rev!.scope.includes(m));
   add("approved-for-usage", allowed, allowed ? `${rev!.status} may be shown in ${m}` : `${rev!.status} may not be shown in ${m}`);
   const sameSkill = req.competency === module!.competency && rec!.competency === req.competency;
   add("competency", sameSkill, sameSkill ? "explanation is for the skill being taught" : `explanation is for ${module!.competency}, not ${req.competency}`);
@@ -243,7 +265,7 @@ export function contentEligibility(module: Module | null | undefined, strategy: 
   add("misconception-evidence", evidenced, !needsEvidence ? "no misconception claimed"
     : evidenced ? `established for this learner: ${about ?? "a misconception (the one addressed is not recorded)"}`
     : `about ${about ?? "a misconception"}, which is not established for this learner${Array.isArray(ev) && ev.length ? ` (established: ${ev.join(", ")})` : ""}`);
-  return out(rev!.status, hash, rev!.status === "approved" && !integrity.length);
+  return out(rev!.status, hash, rev!.status === "approved" && !integrity.length, rev!.provenance.source === "independent-ai" ? rev!.reviewer : undefined);
 }
 
 /** Registry validation (scripts/explanation-review.ts check; tests): structural rules every committed registry meets. */

@@ -1,7 +1,22 @@
 {
  "schema": "explanation-review@1",
- "note": "The explanation-review registry (explanation-review@1, packages/learning/src/explanation-review.ts), maintained with packages/learning/scripts/explanation-review.ts. One record per explanation; each decision applies to one exact content revision (sha256). 'approved' can only be an educator's decision by an authorised reviewer listed in 'reviewers'. AI screening and machine checks are screening evidence, never approval. No explanation is approved here.",
- "reviewers": [],
+ "note": "The explanation-review registry (explanation-review@1, packages/learning/src/explanation-review.ts), maintained with packages/learning/scripts/explanation-review.ts. One record per explanation; each decision applies to one exact content revision (sha256). Independent AI decisions require the other authorised AI, verified authorship for the exact revision, and passing teaching checks. Automated screening alone is not approval.",
+ "reviewers": [
+  {
+   "id": "Claude",
+   "role": "ai-reviewer",
+   "addedAt": "2026-12-06T00:00:00.000Z",
+   "addedBy": "Prem",
+   "note": "Independent AI reviewer of exact revisions authored by the other AI."
+  },
+  {
+   "id": "Codex",
+   "role": "ai-reviewer",
+   "addedAt": "2026-12-06T00:00:00.000Z",
+   "addedBy": "Prem",
+   "note": "Independent AI reviewer of exact revisions authored by the other AI."
+  }
+ ],
  "entries": [
   {
    "id": "MATH.algebra.absolute-value#chapter",
@@ -1141,6 +1156,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:d9b2f808a23a182873890cf6f282527e4bc38eff84bf4e7a64127435274a06fc",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-07T18:48:59.133Z",
+      "note": "content changed: the decision on sha256:1d3eb96ab836 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:1d3eb96ab8367c2f5210d07c9193196453b1652afd2cb8d23826ad29219bbe46"
     }
    ]
   },
@@ -2398,6 +2429,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:236a59561267d0a56a7345607aac1f7d3fd75d3a352f347b07fcadfebd5f1fa2"
+    },
+    {
+     "contentHash": "sha256:3a887b27760425111b2b2530cfa2554f02e9cac20e087313d2d065899f3ba1c8",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-07T03:36:17.124Z",
+      "note": "content changed: the decision on sha256:63f051cbec9d (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:63f051cbec9dc56c062da9aa4e9b3b37463582f66f1f2f72307a4d0f7bd357af"
     }
    ]
   },
@@ -5192,6 +5239,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:0b6a39b4e5733ee4ff0037445f9e04af1875938474ff217d1153242d667d323b",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.982Z",
+      "note": "content changed: the decision on sha256:59d4149d12e0 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:59d4149d12e09b864af1e286e3657b164d1a923d50a0b9894419ba156ecbdd2d"
     }
    ]
   },
@@ -5234,6 +5297,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:24f0b1f2b94727cdb4bfbeb6f7fac19b84c3dfc99313f2cc471fdf12eb621bf7"
+    },
+    {
+     "contentHash": "sha256:4f91aaf23524c65b421ee0901c9a3e0c05f8e43f614e317a29abe37716535949",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.983Z",
+      "note": "content changed: the decision on sha256:e207f31b4dc3 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:e207f31b4dc31a3c19edb776d0cfe47248fab41613642b9eca4b3dbb6fff5834"
     }
    ]
   },
@@ -7696,6 +7775,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:eae7fe393b5904791079f0e90c21226552b28720bb6dcc91a4cafe1b4be5b54e"
+    },
+    {
+     "contentHash": "sha256:60ecdd04fec998ad25a296f286c9279da29a268081abc76f78033bf9b36593a8",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.831Z",
+      "note": "content changed: the decision on sha256:765b7ddfbf6e (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:765b7ddfbf6e96e73f6ceccb24f5e564331edf1b9a26fb483cd295b46d812e46"
     }
    ]
   },
@@ -10155,6 +10250,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:6dd91d26f8d2b924661c6c568180ecf54c43c07f61a1daa71abdeeb5abfb7e30"
+    },
+    {
+     "contentHash": "sha256:e6e3814a47e712caeede635161d922cbfcba4bc9bff5e45dffb32e10f1bf3668",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.680Z",
+      "note": "content changed: the decision on sha256:a78fdf8d290b (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:a78fdf8d290b348931f7e43c1b5b3fb41148058215eb46c7daa30d7ca5e4914f"
     }
    ]
   },
@@ -10291,6 +10402,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:8d36cccb7ac2a6038b8c6afba0dbb91dc95dc2300af183e907310a4e4b302ef4"
+    },
+    {
+     "contentHash": "sha256:35a4101e50024ac199879f2fab0e8ba7490746636a7d920825c044a66f13313d",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.942Z",
+      "note": "content changed: the decision on sha256:354a34e5e8c5 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:354a34e5e8c5b400f765184b3591aa928c58a4227a97f3b8257b82ccaaba19f3"
     }
    ]
   },
@@ -10439,6 +10566,48 @@
       "demonstration"
      ],
      "supersedes": "sha256:a9ec97ca3cc24de04ee93ce6760527ca8c211f580ed3d6dec48d3e3c25c5e9e9"
+    },
+    {
+     "contentHash": "sha256:1031a87983af4dad1b717abd8421294c472bc5d2eea66564793c964022781575",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.943Z",
+      "note": "content changed: the decision on sha256:b70f9dea644b (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:b70f9dea644b238c50cba554f74a0d52b03b5a496d02122bc07c082c46862066"
+    }
+   ]
+  },
+  {
+   "id": "MATH.algebra.permutations#check_what_it_uses",
+   "subject": "mathematics",
+   "competency": "MATH.algebra.permutations",
+   "strategy": "check_what_it_uses",
+   "intervention": "prerequisite",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:bf84428fb552ee01ef8560aa88421cf930cca2f0337a6c4806b7e711723c5b2a",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.942Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
     }
    ]
   },
@@ -10523,6 +10692,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:158b3983a7f452027711986ca675398c7dc08d643fdad13a0f154afbf6a23239",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.942Z",
+      "note": "content changed: the decision on sha256:98c6bd78f6f0 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:98c6bd78f6f046c3408fae502f89305b07217d9702478cdbccfe3b54ea0a86ee"
     }
    ]
   },
@@ -10581,6 +10766,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:f79ad4bb21ab8086fe1970a28ca363abeed2d80a0ea710a0ada83dc3ce638c9c"
+    },
+    {
+     "contentHash": "sha256:7c62f4c6e818695aec764ea5768a54d8c1926973316ea4643e404c822c0929aa",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.941Z",
+      "note": "content changed: the decision on sha256:c94b21310913 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:c94b21310913d9121ddbe5671ba9a1880b3d38005ca49a9d1b5f809d494df06a"
     }
    ]
   },
@@ -12015,6 +12216,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:98bc552ed7f0cbe06b2a652cdf97bf4cbf909883c6f7139d4347a6a27f28d0be"
+    },
+    {
+     "contentHash": "sha256:3495fd6bdff704127d7a493f793af6b8cfbdbcb490cbbb7c505481e67baf98a9",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.826Z",
+      "note": "content changed: the decision on sha256:73849ae19ac8 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:73849ae19ac89c40a2e8382c69a628302e34851f7c5b5a31a04e6e1f8b53a9a6"
     }
    ]
   },
@@ -12823,6 +13040,36 @@
    ]
   },
   {
+   "id": "MATH.algebra.quadratics#both_factors",
+   "subject": "mathematics",
+   "competency": "MATH.algebra.quadratics",
+   "strategy": "both_factors",
+   "intervention": "conceptual",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:2237f2422431965f776d0b71376415375a82192571af0cc6fbd7fa4739acb6a5",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.473Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "abd64dc3f8696e032fba85bbb1078793c904e845"
+     }
+    }
+   ]
+  },
+  {
    "id": "MATH.algebra.quadratics#chapter",
    "subject": "mathematics",
    "competency": "MATH.algebra.quadratics",
@@ -12845,6 +13092,61 @@
      "scope": [
       "demonstration"
      ]
+    }
+   ]
+  },
+  {
+   "id": "MATH.algebra.quadratics#requested_quantity",
+   "subject": "mathematics",
+   "competency": "MATH.algebra.quadratics",
+   "strategy": "requested_quantity",
+   "intervention": "conceptual",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:c107b5551a23e3b7385e2afc344de1d80aa9426315d20a37bf2b047c70717aed",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.475Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "abd64dc3f8696e032fba85bbb1078793c904e845"
+     }
+    },
+    {
+     "contentHash": "sha256:090d425e1adf5ba58257a15178f7de640a06fdfb209d08546793d6f6e27d1844",
+     "status": "approved",
+     "provenance": {
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-06T04:50:19Z",
+      "note": "The worked equation rejects the negative length and identifies the requested person; the independent check uses fresh values. https://github.com/premsethutmc/openpath/pull/471#issuecomment-7451806872",
+      "ref": "20e7de7bf5b81d307a3500400ce9b91670ee88d6"
+     },
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [],
+     "scope": [
+      "demonstration",
+      "supervised-evaluation"
+     ],
+     "supersedes": "sha256:c107b5551a23e3b7385e2afc344de1d80aa9426315d20a37bf2b047c70717aed",
+     "authorship": {
+      "author": "Codex",
+      "commit": "20e7de7bf5b81d307a3500400ce9b91670ee88d6"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-06T04:50:19Z",
+     "approvalDigest": "sha256:2c023bb9bd72a365b95c3243af0df1721527169f4c2bf5e3dbff7adbd155e06f"
     }
    ]
   },
@@ -14078,6 +14380,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:71488269d62a3d72d953888c697b4e96d058fa513d87e08d06c3be3b55961614"
+    },
+    {
+     "contentHash": "sha256:64acbe0be3b8bdda0d38cff91db4c69cfa72fd0fc00775c42da1da22df7af637",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.590Z",
+      "note": "content changed: the decision on sha256:9d5fa5e7fa96 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:9d5fa5e7fa96ad0dddb8d7309c24a573c337fc70893a25ae2b06be62d3e509b2"
     }
    ]
   },
@@ -21998,6 +22316,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:e6cb82c9b2d2470718b5bdf8e7a104b0274ff592a223824302da1c8735f3b752"
+    },
+    {
+     "contentHash": "sha256:e07d8394a7bdcc545671c0f563c3334e787283bd9d448960769d5e016120ffca",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-07T03:36:17.151Z",
+      "note": "content changed: the decision on sha256:5d20664902d3 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:5d20664902d3e8b34bd3ede88034491d1bd6e0a459ff75386def23441daa3fbb"
     }
    ]
   },
@@ -23086,6 +23420,38 @@
       "demonstration"
      ],
      "supersedes": "sha256:3e30d7eb7c554892e463b7de34b9ef933c06fff0de7a55deb9970f625a8e5b11"
+    },
+    {
+     "contentHash": "sha256:d4687c48cc89b367dc3e3b348b5ea92e28ba33f152f4d92621a866898d61e501",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-07T03:36:17.416Z",
+      "note": "content changed: the decision on sha256:c183a3e1340a (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:c183a3e1340af22a0d4b9bd1803c6b2fa31f6f2dbe5f91e66a58de4cf3884667"
+    },
+    {
+     "contentHash": "sha256:f54a1c486331c7d49e6faed4887e3f56ba2f2b28021c5e3007ee7f07395910c8",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-07T04:49:37.045Z",
+      "note": "content changed: the decision on sha256:d4687c48cc89 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:d4687c48cc89b367dc3e3b348b5ea92e28ba33f152f4d92621a866898d61e501"
     }
    ]
   },
@@ -23170,6 +23536,38 @@
       "demonstration"
      ],
      "supersedes": "sha256:9d243ee34e95d4069b744eb64480820718ca173e8707173689b09ba622819d49"
+    },
+    {
+     "contentHash": "sha256:ffa1326fbd0cd7297a0038551824e1cfa29caaf5d9515fff1738275febf7f936",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-07T03:36:17.414Z",
+      "note": "content changed: the decision on sha256:8b9eed4fd089 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:8b9eed4fd08982621a1712bfa989e8f017faa567b7e55f0ba9aaae3b753df20c"
+    },
+    {
+     "contentHash": "sha256:4afc3914d719363fcf66dfbb9775014b797497f00905147efa59de5873e5c01c",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-07T04:49:37.043Z",
+      "note": "content changed: the decision on sha256:ffa1326fbd0c (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:ffa1326fbd0cd7297a0038551824e1cfa29caaf5d9515fff1738275febf7f936"
     }
    ]
   },
@@ -23212,6 +23610,38 @@
       "demonstration"
      ],
      "supersedes": "sha256:37306749dacd508dab07bfc6d1e91b7081986eb94b638304f13957614236f52f"
+    },
+    {
+     "contentHash": "sha256:419102bccd1458c69cf45bc13295c1ad390ffcd9580b392e51ebe369fb092175",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-07T03:36:17.413Z",
+      "note": "content changed: the decision on sha256:355ac7578d37 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:355ac7578d37ad2c62873648f5733a6f3431f1ec0b0ef41e165ec14de1479f13"
+    },
+    {
+     "contentHash": "sha256:7d3d7a07d77a44439d7e40da70a2448e982a4123e6d57a46ed4edb6c345503b9",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-07T04:49:37.042Z",
+      "note": "content changed: the decision on sha256:419102bccd14 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:419102bccd1458c69cf45bc13295c1ad390ffcd9580b392e51ebe369fb092175"
     }
    ]
   },
@@ -27524,6 +27954,32 @@
    ]
   },
   {
+   "id": "MATH.geometry.polyhedra-euler#check_what_it_uses",
+   "subject": "mathematics",
+   "competency": "MATH.geometry.polyhedra-euler",
+   "strategy": "check_what_it_uses",
+   "intervention": "prerequisite",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:2907c89500672de9c4eb3fb2d8604ce437fb52b7ad35bf0a85f190c8df7b7541",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-07T18:48:59.215Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    }
+   ]
+  },
+  {
    "id": "MATH.geometry.polyhedra-euler#spot_the_mistake",
    "subject": "mathematics",
    "competency": "MATH.geometry.polyhedra-euler",
@@ -29926,6 +30382,76 @@
      "scope": [
       "demonstration"
      ]
+    }
+   ]
+  },
+  {
+   "id": "MATH.geometry.similarity#recover_length_scale",
+   "subject": "mathematics",
+   "competency": "MATH.geometry.similarity",
+   "strategy": "recover_length_scale",
+   "intervention": "conceptual",
+   "misconceptionSpecific": true,
+   "addresses": "area-ratio-for-sides",
+   "revisions": [
+    {
+     "contentHash": "sha256:644712b67dc305f2dc8b8e04fdf34df5e834ddebb529c8e7b91f2dfb97a4f42a",
+     "status": "approved",
+     "provenance": {
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-06T06:52:50Z",
+      "note": "Taking the positive square root of the area ratio gives the correct side multiplier in the examples and fresh check. https://github.com/premsethutmc/openpath/pull/471#issuecomment-7453281199",
+      "ref": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [],
+     "scope": [
+      "demonstration",
+      "supervised-evaluation"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-06T06:52:50Z",
+     "approvalDigest": "sha256:0a051359683bea182fc2f8a73c9d8d29381d67c7790f3bb990a1a85f898e038e"
+    }
+   ]
+  },
+  {
+   "id": "MATH.geometry.similarity#scale_base_and_height",
+   "subject": "mathematics",
+   "competency": "MATH.geometry.similarity",
+   "strategy": "scale_base_and_height",
+   "intervention": "conceptual",
+   "misconceptionSpecific": true,
+   "addresses": "linear",
+   "revisions": [
+    {
+     "contentHash": "sha256:3e04615868ad2198442e082cd3c2492a77ebf8df602dda760449d259d0e170ee",
+     "status": "approved",
+     "provenance": {
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-06T06:52:50Z",
+      "note": "Scaling both dimensions gives the squared area multiplier, including in the independent check. https://github.com/premsethutmc/openpath/pull/471#issuecomment-7453281199",
+      "ref": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [],
+     "scope": [
+      "demonstration",
+      "supervised-evaluation"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-06T06:52:50Z",
+     "approvalDigest": "sha256:1360370d299dfce3bfe2f9a687b12c6296916bfd71276af60516ca244c1fe90a"
     }
    ]
   },
@@ -35328,6 +35854,41 @@
    ]
   },
   {
+   "id": "MATH.measurement.cones-spheres#metal_outside_cavity",
+   "subject": "mathematics",
+   "competency": "MATH.measurement.cones-spheres",
+   "strategy": "metal_outside_cavity",
+   "intervention": "conceptual",
+   "misconceptionSpecific": true,
+   "addresses": "outer-only",
+   "revisions": [
+    {
+     "contentHash": "sha256:b099508b7384002205b76d14f740efd2a0f7ba5d557f92dacdaef7419043af11",
+     "status": "approved",
+     "provenance": {
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-06T06:52:50Z",
+      "note": "The worked volumes subtract the cavity correctly, with distinct bowl and shell checks. https://github.com/premsethutmc/openpath/pull/471#issuecomment-7453281199",
+      "ref": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [],
+     "scope": [
+      "demonstration",
+      "supervised-evaluation"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-06T06:52:50Z",
+     "approvalDigest": "sha256:b2f104fe0b389eff176791d9ef70e38e52a677282f9f654861e47987c521eb48"
+    }
+   ]
+  },
+  {
    "id": "MATH.measurement.cones-spheres#spot_the_mistake",
    "subject": "mathematics",
    "competency": "MATH.measurement.cones-spheres",
@@ -36064,6 +36625,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:0b5513fc7844efd37af1cf63979e1faaac9f24802eac755177ae663e5ed964b6"
+    },
+    {
+     "contentHash": "sha256:7106f66fc9c367b8bd7639b4a4989793849e8f7cbad2c5dda3f08903dc6db066",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T23:09:20.794Z",
+      "note": "content changed: the decision on sha256:58096bed84c5 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:58096bed84c56be12e8231fbe9c28054caa7b3f4f2a69052efc07dc22166795f"
     }
    ]
   },
@@ -36190,6 +36767,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:7bb0fd8e8ca9310832eebeaa15e249b1e36fe0655fc27af4b812923a5b658a03"
+    },
+    {
+     "contentHash": "sha256:eb8418e5e2860f1db94cf4606af5e99d723a5ad71bac0f56267b911c04e409c7",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T23:09:20.792Z",
+      "note": "content changed: the decision on sha256:0a7f17ad348e (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:0a7f17ad348e05d847f0c0ead73dc2bb7d31efe2bb40644fc4e58c9271bfacd8"
     }
    ]
   },
@@ -36248,6 +36841,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:8196a063e126c99e4f71b2869837d1b33a7c1587f5a635745ebeafa80de8afad"
+    },
+    {
+     "contentHash": "sha256:be391a3560aca058ed2c29691062de25e7d21458b2413beecd22e04575547991",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T23:09:20.791Z",
+      "note": "content changed: the decision on sha256:4f06092b4c20 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:4f06092b4c202276f4529741f13f038b2f7e7359def050d8585092392c414fad"
     }
    ]
   },
@@ -39226,6 +39835,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:5c64afb7076ba99d87559d71e739f1b7c9394dd6196a984add3006e070e34755"
+    },
+    {
+     "contentHash": "sha256:5c8f17b904abdbb1cd7ba0cc263d206c868b0a6bf2e5a58249c76cd45822c1d6",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T23:09:20.691Z",
+      "note": "content changed: the decision on sha256:56599a8b591e (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:56599a8b591efbd884fc70a8120af5c131cba0c71ff250370a3c2b6629b0af60"
     }
    ]
   },
@@ -39834,6 +40459,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:849934d721b3b4dbb4988fbafa23d548fd2bcd1c992d499a90e549cefa9f6537",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.763Z",
+      "note": "content changed: the decision on sha256:076cf3d4a983 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:076cf3d4a9835aff4d5626fc09ae2ebd24a8355f32f3a5816e497ec97ca523cb"
     }
    ]
   },
@@ -39860,6 +40501,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:0a17e89b78bdeab7a23b90c1791a64c5e0f1a5b5bfd3a5d4b6bad71e0a7b7af6",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.763Z",
+      "note": "content changed: the decision on sha256:e38e788322ce (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:e38e788322ce793d0ef0dadf8783593906d4307ffb595d6173d64e779c92e990"
     }
    ]
   },
@@ -39886,6 +40543,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:0228d0892bf7558cda9d8e63df291626e8acb9e7bdb1e92edcab4cbde64dba93",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.762Z",
+      "note": "content changed: the decision on sha256:012af78d5742 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:012af78d5742b2165464f1d0a7808895f637eeaf6c3f6b724a291276ff11d757"
     }
    ]
   },
@@ -39954,6 +40627,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:38336851483451f65a63b2afb1384c6983c1ee959dc8f6fc60e6592b4a7884b0",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.761Z",
+      "note": "content changed: the decision on sha256:bff72704c0af (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:bff72704c0af956cc49e460b6f957d580a35e8a2c5306e21fef1c1a8f13ad037"
     }
    ]
   },
@@ -40520,6 +41209,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:3f57e27dcab02555269c9e49692e25dbdaccd016d08e716f1dc6b10e9b088c37"
+    },
+    {
+     "contentHash": "sha256:1a4894f7afd42116e2b0612f929f99920d65dde5e4509836ba1288317342f40f",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.767Z",
+      "note": "content changed: the decision on sha256:fd8d8e93fa59 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:fd8d8e93fa59c076b99f3f88a4503f039cb4b2e4a938b17cdc98ef37f7d90494"
     }
    ]
   },
@@ -41470,6 +42175,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:413b55f3be82d03c11d646e2e68c9ec76a6573e8029b9ca922289647eb1c93db"
+    },
+    {
+     "contentHash": "sha256:89cef3f273f21bf3cc1717917237b0f1bb5fbfb66a0efa03ce167e87d489f46c",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.631Z",
+      "note": "content changed: the decision on sha256:69e220ff50fa (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:69e220ff50fa27674229b8e2bff7c8b62dc2804fb601399290ebadaafc6512c4"
     }
    ]
   },
@@ -43696,6 +44417,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:266342aa64f0bc16465cbaad8ebc1aece84e25e6a4ad4a436141317959d6deaa"
+    },
+    {
+     "contentHash": "sha256:e0293e62cff9ad0f9237eca5313abdbf790cbac9305eb25c97ed1a0c8772b65c",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T16:04:50.470Z",
+      "note": "content changed: the decision on sha256:d8108e7f6416 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:d8108e7f64160cd69fae24e6a88aaf8adc83e087b12e376ee524fcb7a5473cfa"
     }
    ]
   },
@@ -43754,6 +44491,57 @@
       "demonstration"
      ],
      "supersedes": "sha256:ffacfd3765ac9ee01ffe536d3278876ce00d41f9df5b0c4d92074e49dc61f774"
+    }
+   ]
+  },
+  {
+   "id": "MATH.number.decimal-product#decimal_division",
+   "subject": "mathematics",
+   "competency": "MATH.number.decimal-product",
+   "strategy": "decimal_division",
+   "intervention": "procedural",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:0ef23154ef432f9dae7c431dbb192eb61e4fb88dd1214ec05d231f2af29ea0ea",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T11:47:00.857Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    },
+    {
+     "contentHash": "sha256:0181a15b6a5fd28817f9db0c7c97ae0dbab99fceb09268fdd5895a10217ad7de",
+     "status": "approved",
+     "provenance": {
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-08T16:26:33.259Z",
+      "note": "Claude, 2026-12-08: both operands scale correctly, the remainder produces the tenths digit in 5.5, and the guided exercise and check both use decimal divisors. https://github.com/premsethutmc/openpath/pull/496#issuecomment-7523147884",
+      "ref": "30101774d98b8ba919d7a182146ed79242be3ec9"
+     },
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [],
+     "scope": [
+      "demonstration",
+      "supervised-evaluation"
+     ],
+     "supersedes": "sha256:0ef23154ef432f9dae7c431dbb192eb61e4fb88dd1214ec05d231f2af29ea0ea",
+     "authorship": {
+      "author": "Codex",
+      "commit": "30101774d98b8ba919d7a182146ed79242be3ec9"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-08T16:26:33.259Z",
+     "approvalDigest": "sha256:6a3951a66f31fe51c0abb3015d0fbf1d3f9c6c33055366a0d64a426c5a7f17f1"
     }
    ]
   },
@@ -44343,6 +45131,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:8d6b8332bdd066b49f6693fcc131b57061ad1905ddc9ef77e9082cbfcd662eda"
+    },
+    {
+     "contentHash": "sha256:0854066dd09fe50d15f15dbb9b4e5466c1753cedebe830d84b83e0451c4ddbdc",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.598Z",
+      "note": "content changed: the decision on sha256:c1c7ef2fc19d (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:c1c7ef2fc19d9200c9b476a3c676c7cbf6c73efc23908ebacb2d4a0af7696ac8"
     }
    ]
   },
@@ -48110,6 +48914,32 @@
    ]
   },
   {
+   "id": "MATH.number.integer-add#subtract_negative",
+   "subject": "mathematics",
+   "competency": "MATH.number.integer-add",
+   "strategy": "subtract_negative",
+   "intervention": "procedural",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:caadad0c3c62c72355329d9fbebba5adb60f2aeae89bf80f9aa4bff708e732f7",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-09T04:12:28.452Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    }
+   ]
+  },
+  {
    "id": "MATH.number.integer-add#tokens",
    "subject": "mathematics",
    "competency": "MATH.number.integer-add",
@@ -50266,6 +51096,32 @@
    ]
   },
   {
+   "id": "MATH.number.multi-digit-add-subtract#column_addition",
+   "subject": "mathematics",
+   "competency": "MATH.number.multi-digit-add-subtract",
+   "strategy": "column_addition",
+   "intervention": "procedural",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:9ee220a530f82587351bf319bff08aa95cbbf5614b0607e6f22f358efda49074",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-09T04:12:28.321Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    }
+   ]
+  },
+  {
    "id": "MATH.number.multi-digit-add-subtract#jumps",
    "subject": "mathematics",
    "competency": "MATH.number.multi-digit-add-subtract",
@@ -50558,6 +51414,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:a9122e6a4e4722fd47b94dda11e1cd04a38b1b9686821d68f1ccb07c2e6f88f2"
+    },
+    {
+     "contentHash": "sha256:5ef28890f8ad8d985f5de6427b4e505b8dd32884ba8cc53c17fdeb3b78612e61",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T16:04:50.292Z",
+      "note": "content changed: the decision on sha256:45fde307cff8 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:45fde307cff8e29719fdcb7e408b7b7aed60f42c4c29f43c804a780220fad412"
     }
    ]
   },
@@ -50603,6 +51475,57 @@
       "demonstration"
      ],
      "supersedes": "sha256:25c66b44dbda7814322142c38a3b669ffd537235055e6b4b7f55464163eec62d"
+    }
+   ]
+  },
+  {
+   "id": "MATH.number.multi-multiplication#partial_products",
+   "subject": "mathematics",
+   "competency": "MATH.number.multi-multiplication",
+   "strategy": "partial_products",
+   "intervention": "procedural",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:9ba5b3662c393f7a86c74d3a852d845a6a5073e8f429d635d68a170f5ae4bee1",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T11:47:00.702Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    },
+    {
+     "contentHash": "sha256:169b8d3d8153e92f6be6d67dae50e3122d7a4b6331dbcc9f6b2eb5f6c6ba670c",
+     "status": "approved",
+     "provenance": {
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-08T16:26:34.502Z",
+      "note": "Claude, 2026-12-08: the text and grid both split 67 into 60 and 7, and the partial products add correctly to 1206 and 2345. https://github.com/premsethutmc/openpath/pull/496#issuecomment-7523147884",
+      "ref": "30101774d98b8ba919d7a182146ed79242be3ec9"
+     },
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [],
+     "scope": [
+      "demonstration",
+      "supervised-evaluation"
+     ],
+     "supersedes": "sha256:9ba5b3662c393f7a86c74d3a852d845a6a5073e8f429d635d68a170f5ae4bee1",
+     "authorship": {
+      "author": "Codex",
+      "commit": "30101774d98b8ba919d7a182146ed79242be3ec9"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-08T16:26:34.502Z",
+     "approvalDigest": "sha256:45540b86af02077b67fa6179bd64437aa31cdd3910dc8db66f3e8d7692f8041b"
     }
    ]
   },
@@ -50801,6 +51724,38 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:d47a399f8c87597e9263f2aec4e16d597ba18711a4eaa5b73bc7f0d8dc219a8b",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-07T14:34:34.109Z",
+      "note": "content changed: the decision on sha256:9b80ad73bb61 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:9b80ad73bb61c95e81cce9b96834e4bd9d960dc0dae5c707fa3259f5c808bbf0"
+    },
+    {
+     "contentHash": "sha256:d766eb4f7d8a1dc7328bfc6a9bf7fa98f43f08a328dfba4bf971f9284280f5e0",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-07T15:34:31.558Z",
+      "note": "content changed: the decision on sha256:d47a399f8c87 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:d47a399f8c87597e9263f2aec4e16d597ba18711a4eaa5b73bc7f0d8dc219a8b"
     }
    ]
   },
@@ -53804,6 +54759,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:eb127c3fec471a3976d4f9b434839d72b6989409bb9a1fd3bfad156b0a9a0464"
+    },
+    {
+     "contentHash": "sha256:36c88d6e27e1e90f391929b9085444d6527fb527f83b7a80965209ea37bf9650",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.630Z",
+      "note": "content changed: the decision on sha256:29b1ee0fc44b (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:29b1ee0fc44b401106d287e98a89b0639f50d43db296ab008b35f450c252d028"
     }
    ]
   },
@@ -59837,6 +60808,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:288168e4ffe96f593c01b613421d385885c129db0ef78ab451e6ae7457da02bb"
+    },
+    {
+     "contentHash": "sha256:836f9dc2ae5e42ba4913036839d41d04090ce475dbd7531f8d283334d0a5b0ec",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.530Z",
+      "note": "content changed: the decision on sha256:043b29bf2d0f (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:043b29bf2d0f745d97cae77fd08e855c96f9a7b528c6363177acfff91b55c60f"
     }
    ]
   },
@@ -66307,6 +67294,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:8bf7f20c345ff0d207aeca27a467f5ebde4f5fa9822871c0379ac538eb47a05b",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-07T18:48:59.206Z",
+      "note": "content changed: the decision on sha256:a4d2f9a598fa (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:a4d2f9a598fa64afc7c8f1deceab3d992d935a3b94f513c6bb5acabf4d4e8c46"
     }
    ]
   },
@@ -66589,6 +67592,38 @@
       "demonstration"
      ],
      "supersedes": "sha256:3ed94690eab26989d2d4e90cd670c2c70e9106a75a5e451a5881693d0790f6f4"
+    },
+    {
+     "contentHash": "sha256:40ce9d80acb477ae39fdf3b3e54a5822c3ad4dd4a6608ef4fdddd7b5cd792dcd",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-07T03:36:16.852Z",
+      "note": "content changed: the decision on sha256:af665064f952 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:af665064f952ba5adbf197f12cde4c703fe48f1af2f544b9b12a270b39d22b76"
+    },
+    {
+     "contentHash": "sha256:395d804205e749d2496cff8ba47228c401888a1a2f432dd20650d697b0d22676",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-07T04:49:36.505Z",
+      "note": "content changed: the decision on sha256:40ce9d80acb4 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:40ce9d80acb477ae39fdf3b3e54a5822c3ad4dd4a6608ef4fdddd7b5cd792dcd"
     }
    ]
   },
@@ -66615,6 +67650,41 @@
      "scope": [
       "demonstration"
      ]
+    }
+   ]
+  },
+  {
+   "id": "MATH.sets-relations.cartesian-product#read_ordered_pairs",
+   "subject": "mathematics",
+   "competency": "MATH.sets-relations.cartesian-product",
+   "strategy": "read_ordered_pairs",
+   "intervention": "conceptual",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:43388ddaaf38acd2977f505232a347548abf0d3d70380f986af2d6be972e285d",
+     "status": "approved",
+     "provenance": {
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-06T04:50:19Z",
+      "note": "The lesson reads the correct coordinate for each set, then checks the second coordinate on fresh pairs. https://github.com/premsethutmc/openpath/pull/471#issuecomment-7451806872",
+      "ref": "abd64dc3f8696e032fba85bbb1078793c904e845"
+     },
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [],
+     "scope": [
+      "demonstration",
+      "supervised-evaluation"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "abd64dc3f8696e032fba85bbb1078793c904e845"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-06T04:50:19Z",
+     "approvalDigest": "sha256:baf5062b939d8c58fa2e4b28b853c892e96e5624e3ec9ed7d00cd748099abf6c"
     }
    ]
   },
@@ -68423,6 +69493,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:cbbf53a80c2872b6536cb8f6012b08693cab4ff9c610111c095a6c167f402bee"
+    },
+    {
+     "contentHash": "sha256:feeb4488c3f5b71935e2f7823f08a99545d3e38af1d4f06667faae327b316c01",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-08T20:47:55.914Z",
+      "note": "content changed: the decision on sha256:3152ebee0e8c (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:3152ebee0e8ca7ba5ee4bebad194c17a42e4f8bfc2ed3740ba44acf5659f36b4"
     }
    ]
   },
@@ -72772,6 +73858,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:81ac81283aa7f62ed8ca7092c683e23697183913c8d4a37958537c235818c681",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.519Z",
+      "note": "content changed: the decision on sha256:95672ceb13df (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:95672ceb13dfbc5a1fe6e7ae7a39f4ac5efef57940a4e90e420a004130b0ebbe"
     }
    ]
   },
@@ -72840,6 +73942,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:99e670b62050e67530657cdb8e2a4878975b867aa06ce150762db52d3445ce58"
+    },
+    {
+     "contentHash": "sha256:aab5765df51abe90cf1b3e9db4c08eaad4c3d575925e5645e61e2e093b5242fc",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-05T15:10:18.518Z",
+      "note": "content changed: the decision on sha256:d464d3271542 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:d464d327154289756e84335023fff0c9dc87d30cf5900dba8d4256b8bd540ba2"
     }
    ]
   },
@@ -73560,6 +74678,41 @@
       "demonstration"
      ],
      "supersedes": "sha256:3ce252b7e124e5c49caf00bc8e7c3a3cb649d0443504ea40b2fc58f4dbbe84f2"
+    }
+   ]
+  },
+  {
+   "id": "MATH.trigonometry.ratios#label_legs_from_theta",
+   "subject": "mathematics",
+   "competency": "MATH.trigonometry.ratios",
+   "strategy": "label_legs_from_theta",
+   "intervention": "conceptual",
+   "misconceptionSpecific": true,
+   "addresses": "opposite-adjacent-swapped",
+   "revisions": [
+    {
+     "contentHash": "sha256:f2058e9c8f743df29a8352d7241504644c2fe50086c6ddc86ac77a6db6c4f129",
+     "status": "approved",
+     "provenance": {
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-06T06:52:50Z",
+      "note": "The explanation labels opposite and adjacent relative to the given angle and checks a fresh ratio. https://github.com/premsethutmc/openpath/pull/471#issuecomment-7453281199",
+      "ref": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [],
+     "scope": [
+      "demonstration",
+      "supervised-evaluation"
+     ],
+     "authorship": {
+      "author": "Codex",
+      "commit": "903bf620645a744e0782afc974b08e3be83eb476"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-06T06:52:50Z",
+     "approvalDigest": "sha256:3a41719f09d1a8b8534b2ee37b164e75f68b1c538bc0255001b486da22c89d8d"
     }
    ]
   },

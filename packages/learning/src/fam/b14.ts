@@ -8,6 +8,7 @@
 import type { Bug, Def, InstanceTeaching, Step, Value, Visual } from "../family-kit";
 import { b1Object } from "../typed-contract.ts";
 import { fmt, gcd } from "../family-kit";
+import { workedStepSkill } from "../step-check";
 import { divisionFiled, runningSteps, stepModel } from "../step-model";
 import { evaluate, parse } from "../answer-types";
 
@@ -523,7 +524,7 @@ export const B14: Def[] = [
         out.push({ id: "negative-remainder", kind: "conceptual", competency: MOD, says: `The remainder of ${-N} was given a minus sign. A residue must be one of 0, 1, …, ${n - 1}: add ${n} to a negative remainder.`, predict: a === 0 || -a === r ? null : -a });
         out.push({ id: "sign-ignored", kind: "conceptual", competency: INT, says: `The minus sign of ${n_(N)} was ignored. ${n_(N)} is ${-N} steps below 0, so count back from a multiple of ${n} below it.`, predict: a === r ? null : a });
       } else {
-        out.push({ id: "quotient-given", kind: "procedural", competency: DIVR, says: `The quotient (${q}) was given; the congruence asks for the remainder.`, predict: q === r ? null : q });
+        out.push({ id: "quotient-given", kind: "procedural", teachInFamily: true, competency: DIVR, says: `The quotient (${q}) was given; the congruence asks for the remainder.`, predict: q === r ? null : q });
         out.push({ id: "count-up", kind: "procedural", competency: MOD, says: `The gap up to the next multiple of ${n} was given; the residue is the gap down from the multiple below.`, predict: r === 0 || n - r === r ? null : n - r });
       }
       return out;
@@ -2227,6 +2228,9 @@ export const B14: Def[] = [
       if (ask === 1 || ask === 2) out.push({ id: "not-halved", kind: "procedural", competency: IDN, says: `The two equations were ${ask === 1 ? "added" : "subtracted"} but the result was not halved: that gives 2${ask === 1 ? A : B}.`, predict: 2 * ans });
       if (ask === 1 || ask === 2) out.push({ id: "add-subtract-swapped", kind: "procedural", competency: IDN, says: `The equations were ${ask === 1 ? "subtracted" : "added"}; ${ask === 1 ? `adding cancels ${B} and leaves 2${A}` : `subtracting cancels ${A} and leaves 2${B}`}.`, predict: secptAns(p, q, ask === 1 ? 2 : 1) });
       if (ask === 3) out.push({ id: "upside-down", kind: "recall", competency: TR, says: `The ratio was turned upside down: ${SECPT[f].asks[3]} = ${B} ÷ ${A}.`, predict: 1 / ans });
+      out.push({ id: "same-conjugate", diagnosticOnly: true, kind: "conceptual", competency: IDN,
+        says: `The sum and the difference multiply to one. If the sum is ${probText(p, q)}, use its reciprocal for the difference.`,
+        predict: ask < 2 ? k : 0 });
       return out.filter((b) => b.predict === null || !close(b.predict as number, ans));
     },
     distractors: ([p, q, f, ask]) => {
@@ -2441,7 +2445,11 @@ export const B14: Def[] = [
       if (gcd(p, q) !== 1 || (g < 2 && p >= q) || (g === 2 && p * p + q * q > 100)) return "The given ratio is in lowest terms (below 1 for sin and cos; for tan the hypotenuse is at most 10).";
       return a === g || a === g + 3 ? "Ask for a ratio other than the given one and its reciprocal." : null;
     },
-    prompt: ([g, p, q, a]) => `If ${RN[g]} θ = ${probText(p, q)}, where θ is an acute angle, find ${RN[a]} θ. Give the exact value.`,
+    prompt: ([g, p, q, a]) => {
+      if (g === 2 && p === 3 && q === 5 && a === 4) return "Label the opposite and adjacent legs in a right triangle. If tan θ = 3/5, where θ is an acute angle, find sec θ. Give an exact answer.";
+      if (g === 2 && p === 5 && q === 7 && a === 0) return "Use the marked angle in the right triangle. If tan θ = 5/7, where θ is an acute angle, find sin θ as an exact value.";
+      return `If ${RN[g]} θ = ${probText(p, q)}, where θ is an acute angle, find ${RN[a]} θ. Give the exact value.`;
+    },
     figure: ([g, p, q]) => {
       const s = ratioSides(g, p, q);
       return { type: "triangle", right: true, sides: [g === 1 ? sideStr(s.adj) : g === 2 ? sideStr(s.adj) : "?", g === 2 ? "?" : sideStr(s.hyp), g === 1 ? "?" : sideStr(s.opp)], angles: ["", "θ", ""] };
@@ -2831,7 +2839,14 @@ export const B14: Def[] = [
         return { steps: [step("largest", "compare", GM, [Math.max(...t.fs)], t.mode)], answer: t.mode };
       }
       const v = k === 1 ? 3 * (M + d) - 2 * M : k === 2 ? (M + 3 * d + 2 * M) / 3 : (3 * (M + d) - (M + 3 * d)) / 2;
-      return { steps: [step("relation", "rewrite", GM, [k], ["", "mode = 3 median − 2 mean", "median = (mode + 2 mean)/3", "mean = (3 median − mode)/2"][k]), step("evaluate", "evaluate", GM, [], dv(v))], answer: dv(v) };
+      // step-skill@3: the relation is worked one calculation at a time (3 × median, 2 × mean, then the sum or difference
+      // and the division), each labelled with the arithmetic it uses, so recovery can check the one that slipped
+      const calc = (id: string, op: "add" | "subtract" | "multiply" | "divide", a: number, b: number, r: number) => step(id, op, workedStepSkill(op, GM, a, b), [a, b], r);
+      const med = M + d, mode = M + 3 * d;
+      const work = k === 1 ? [calc("three-medians", "multiply", 3, med, 3 * med), calc("two-means", "multiply", 2, M, 2 * M), calc("evaluate", "subtract", 3 * med, 2 * M, v)]
+        : k === 2 ? [calc("two-means", "multiply", 2, M, 2 * M), calc("top", "add", mode, 2 * M, mode + 2 * M), calc("evaluate", "divide", mode + 2 * M, 3, v)]
+        : [calc("three-medians", "multiply", 3, med, 3 * med), calc("top", "subtract", 3 * med, mode, 3 * med - mode), calc("evaluate", "divide", 3 * med - mode, 2, v)];
+      return { steps: [step("relation", "rewrite", GM, [k], ["", "mode = 3 median − 2 mean", "median = (mode + 2 mean)/3", "mean = (3 median − mode)/2"][k]), ...work], answer: dv(v) };
     },
     // independent: kind 0 lists every observation and counts each value; kinds 1–3 check mode − mean = 3(median − mean)
     validate: (p, v) => {
@@ -2876,10 +2891,10 @@ export const B14: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "largest": ["The value with the largest frequency is the mode."], "relation": ["For moderately uneven data, mode ≈ 3 median − 2 mean links the three averages."], "evaluate": ["Putting in the known values gives the missing one."] };
+      const w: Record<string, string[]> = { "largest": ["The value with the largest frequency is the mode."], "relation": ["For moderately uneven data, mode ≈ 3 median − 2 mean links the three averages."], "three-medians": ["The relation uses three times the median, so that is worked out first."], "two-means": ["The relation uses twice the mean, so that is worked out first."], "top": ["The top of the fraction is worked out before dividing."], "evaluate": ["Putting in the known values gives the missing one."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "largest" ? `The largest frequency is ${s.inputs[0]}, for the value ${s.value}` : s.id === "relation" ? `Empirical relation: ${s.value}` : `So the answer is ${s.value}`),
+    explain: (s) => (s.id === "largest" ? `The largest frequency is ${s.inputs[0]}, for the value ${s.value}` : s.id === "relation" ? `Empirical relation: ${s.value}` : `${s.id === "three-medians" ? "3 × median" : s.id === "two-means" ? "2 × mean" : s.id === "top" ? "The top of the fraction" : "So the answer is"}: ${s.inputs[0]} ${({ add: "+", subtract: "−", multiply: "×", divide: "÷" } as Record<string, string>)[s.op]} ${s.inputs[1]} = ${s.value}`),
     domain: [[0, 3], [20, 80], [-6, 6], [0, 69]],
     keep: (p) => (p[0] === 0 ? p[2] === 0 && p[1] % 5 === 0 && empTable(p).unique : p[2] !== 0 && p[3] === 0),
     cap: 400,

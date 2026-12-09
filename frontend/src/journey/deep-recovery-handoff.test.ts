@@ -165,7 +165,9 @@ function runModule(answer: Answerer, comp = MC, start?: SliceSession) {
 const stopOf = (s: SliceSession, comp = MC) => { const st = s.state(); return moduleStop(comp, st.records, st.evidence(comp), s.now, s.session, st.evidence); };
 
 test("in a module: teaching that did not work pauses the module and is handed over as teaching-not-worked", () => {
-  const r = runModule(noRegroup((q, c) => (question(q).competency === PV ? "-1" : structuredLearner(MDEPS, [PV])(q, c))));
+  // place value never takes, whatever is taught: so carrying, which rests on it, never comes out either (one-look-below@1 can
+  // give the problem one more try before the stop, return-after-support@1; a learner who could then carry would be no stop at all)
+  const r = runModule(noRegroup((q, c) => (question(q).competency === PV ? "-1" : structuredLearner(MDEPS, [PV])(q, { ...c, taughtSkills: c.taughtSkills.filter((t) => t !== PV) }))));
   assert.equal(r.ms.phase, "pause");
   assert.ok(r.ms.why?.startsWith(`${DEEP_MODULE_POLICY}: `), r.ms.why);
   const stop = stopOf(r.s)!;
@@ -188,8 +190,10 @@ test("in a module: a missing piece OpenPath cannot teach is handed over as missi
 });
 
 test("in a module: a routine sitting-limit pause creates nothing and says nothing was sent; a later genuine stop does create one", () => {
-  // slips every third answer: the episode reaches the sitting limit (40) before it settles
-  const slipping = noRegroup((q, c) => ((c.answered + 1) % 3 === 0 ? wrong(q) : structuredLearner(MDEPS, [PV, CMP])(q, c)));
+  // slips every third answer: the episode reaches the sitting limit (40) before it settles. (Which answers slip is set so that
+  // it does with or without two-wrong-stops@1: that rule asks one diagnostic question fewer, which moved the old slip schedule
+  // onto right answers and let the episode settle within the sitting; the test is about the routine pause, not the count.)
+  const slipping = noRegroup((q, c) => ((c.answered + 2) % 3 === 0 ? wrong(q) : structuredLearner(MDEPS, [PV, CMP])(q, c)));
   const r1 = runModule(slipping);
   assert.ok(r1.deep && r1.deep.kind === "end" && r1.deep.phase === "pause", "a routine pause inside the module");
   assert.equal(r1.ms.phase, "recover", "the module stays on its recovery (place saved)");

@@ -8,6 +8,10 @@ on:
     paths: [".github/workflows/grade-gap.yml", "frontend/scripts/grade-gap.mts"]
 permissions:
   contents: read
+# cancel-superseded@1: a new push to the same branch stops this workflow's older run, so it does not hold runners
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 jobs:
   grade:
     runs-on: ubuntu-24.04

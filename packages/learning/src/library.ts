@@ -54,6 +54,7 @@ export interface BlueprintScreen extends Screen {
   worked?: boolean;
 }
 export interface BlueprintStrategy {
+  requiresEducatorApproval?: true;
   /** Replace one existing template strategy in place, keeping its record ID and question family. */
   replaceTemplateStrategy?: boolean;
   /** Explicit scoped strategies preserve candidate instances instead of redrawing them. */
@@ -150,12 +151,19 @@ function subSkills(competency: string, family: string, used: Set<string>) {
   for (const f of others) {
     const d = FAMILIES.get(f)!;
     const list = onClassFirst(phasePool(f, "practice").map((x) => x.replace(/:mc$/, "")).filter(selectable).filter((x) => !used.has(x)), competency);
-    const id = list.find((x) => difficultyOf(typedOf(x)) <= 2 && !laterClass(x, competency)) ?? list[0];
-    if (!id) continue;
-    used.add(id);
-    const e = typedOf(id);
-    const w = d.teach!.visual?.(e.params);
-    chapter.push({ title: d.title, text: [d.teach!.ideaFor?.(e.params) ?? d.teach!.idea, d.teach!.method], math: worked(e), ...(w ? { widget: w as Screen["widget"] } : {}), ...(WHOLE_LESSON.has(competency) ? { role: "worked-example" as const, instance: id } : {}) });
+    const first = list.find((x) => difficultyOf(typedOf(x)) <= 2 && !laterClass(x, competency)) ?? list[0];
+    if (!first) continue;
+    // Keep the chapter's original pool slot separate from the later draws.
+    used.add(first);
+    const examples = d.teach!.chapterExamples?.map(params => `gen:${f}:${params.join(",")}`) ?? [first];
+    for (const id of examples) {
+      if (!selectable(id) || (d.teach!.chapterExamples && !pool(f).items.some(p => exposureKey(p.id) === id)))
+        throw new Error(`Unavailable chapter example: ${id}`);
+      used.add(exposureKey(id));
+      const e = typedOf(id);
+      const w = d.teach!.visual?.(e.params);
+      chapter.push({ title: d.title, text: [d.teach!.ideaFor?.(e.params) ?? d.teach!.idea, d.teach!.method], math: worked(e), ...(w ? { widget: w as Screen["widget"] } : {}), ...(WHOLE_LESSON.has(competency) ? { role: "worked-example" as const, instance: id } : {}) });
+    }
   }
   const practice = others.flatMap((f) => [tryTake(f, "practice", "typed")].filter((x): x is string => !!x));
   const transfer = others.filter((f) => FAMILIES.get(f)!.word).slice(0, 2).flatMap((f) => [tryTake(f, "practice", "word")].filter((x): x is string => !!x));
@@ -200,7 +208,7 @@ export function synthesise(bp: Blueprint, blueprintVersion: string): Synthesised
       for (const sc of st.screens) {
         if (exposureKey(sc.instance!) === exposureKey(st.check!)) throw new Error(`${LIBRARY_POLICY}: ${st.id}: check repeats shown example`);
       }
-      const candidate: Strategy = { id: st.id, title: st.title, kind: st.kind, needs: [], scope: st.scope,
+      const candidate: Strategy = { ...(st.requiresEducatorApproval ? { requiresEducatorApproval: true } : {}), id: st.id, title: st.title, kind: st.kind, needs: [], scope: st.scope,
         ...(st.addresses !== undefined ? { addresses: st.addresses } : {}), screens: st.screens, guided: st.guided!, check: st.check! };
       const problems = strategyScopeProblems(base, candidate);
       if (problems.length) throw new Error(`${LIBRARY_POLICY}: ${st.id}: ${problems.join('; ')}`);
@@ -348,8 +356,22 @@ export function fromTemplate(family: string, competency: string, version: string
   const sub = subSkills(competency, family, used);
   if (METHOD_SECTIONS.has(competency))
     for (const st of strategies) if (st.kind !== "prerequisite" && st.id !== "spot_the_mistake") st.screens.push(...sub.chapter.map((sc) => ({ ...sc, role: "worked-example" as const })));
+  // These worked chapter sections already explain a different operation or method
+  // from the main example. Give each a selectable strategy with its own practice
+  // and check, keeping the original screens and their review identity intact.
+  const stepFamily = competency === "MATH.number.decimal-product" ? "aiddiv"
+    : competency === "MATH.number.multi-multiplication" ? "avpp" : null;
+  if (stepFamily) {
+    const screens = sub.chapter.filter(sc => sc.instance && problemOf(sc.instance)?.family === stepFamily);
+    if (screens.length) {
+      const draw = drawer(stepFamily, used);
+      strategies.push({ id: stepFamily === "aiddiv" ? "decimal_division" : "partial_products",
+        title: screens[0].title, kind: "procedural", needs: [], scope: { family: stepFamily },
+        screens, guided: draw("practice", "typed"), check: draw("check", "typed") });
+    }
+  }
   const own = [take("practice", "typed"), take("practice", "mc"), take("practice", "typed")];
-  return {
+  const built: SynthesisedModule = {
     competency,
     title: def.title,
     chapter: [{ title: inst ? inst(first.params).concept.title : def.title, text: inst ? inst(first.params).concept.text : [def.teach.ideaFor?.(first.params) ?? def.teach.idea], math: worked(first), ...(inst ? {} : vis(def.teach.visual, first)), ...(conceptual(first) ? { tip: conceptual(first)!.says } : {}), role: "concept", instance: first.id, ...(inst ? { textFrom: "instance" as const } : {}) }, ...sub.chapter],
@@ -365,6 +387,33 @@ export function fromTemplate(family: string, competency: string, version: string
     ...(sub.pools.length > 1 ? { pools: sub.pools } : {}),
     provenance: { origin: "synthesised", policy: `${LIBRARY_POLICY}+${def.teach.alternatives?.length || def.teach.visual ? "template@2" : "template@1"}${inst ? "+teaching-contract@1" : ""}`, family, seed: first.params, blueprintVersion: version, author: "OpenPath template (generated from the family's teaching hints; not educator-reviewed)", aiAssisted: true, licence: "CC0", examples: [first.id, ...(mistakeEx ? [mistakeEx.id] : []), stepsEx.id] },
   };
+  // operation-worked@1 (drawn after every other question of the module, so none of them moves): a worked method for the one step these skills had no worked example of. Column addition taught only a
+  // subtraction (502 − 303) and signed addition only adding two negatives, so a dropped carry or a slip subtracting a negative
+  // was taught another operation. Each lesson shows that very step, with practice and a check of the same step, and is offered
+  // only for it (operationOnly in intervention.ts).
+  const carries = (a: number, b: number) => { for (let x = a, y = b; x || y; x = Math.floor(x / 10), y = Math.floor(y / 10)) if ((x % 10) + (y % 10) >= 10) return true; return false; };
+  const opLesson = competency === "MATH.number.multi-digit-add-subtract"
+    ? { id: "column_addition", family: "adcol3", title: "Adding in columns with a carry", fits: (p: readonly number[]) => p[2] === 0 && carries(p[0], p[1]) }
+    : competency === "MATH.number.integer-add"
+      ? { id: "subtract_negative", family: "aiint", title: "Subtracting a negative number", fits: (p: readonly number[]) => p[2] === 1 && p[1] < 0 && p[0] > 0 }
+      : null;
+  if (opLesson && FAMILIES.get(opLesson.family)?.teach) {
+    const d = FAMILIES.get(opLesson.family)!;
+    const pickWhere = (phase: Phase): string | undefined => {
+      const id = phasePool(opLesson.family, phase).map((x) => x.replace(/:mc$/, ""))
+        .find((x) => !used.has(exposureKey(x)) && selectable(x) && opLesson.fits(typedOf(x).params));
+      if (id) used.add(exposureKey(id));
+      return id;
+    };
+    const example = pickWhere("practice"), guided = pickWhere("practice"), check = pickWhere("check") ?? pickWhere("practice");
+    if (example && guided && check) {
+      const e = typedOf(example);
+      strategies.push({ id: opLesson.id, title: opLesson.title, kind: "procedural", needs: [], scope: { family: opLesson.family },
+        screens: [{ title: opLesson.title, text: [d.teach!.ideaFor?.(e.params) ?? d.teach!.idea, d.teach!.method], math: worked(e), role: "worked-example", instance: example }],
+        guided, check });
+    }
+  }
+  return built;
 }
 
 /** What a module's pool can still provide, phase by phase (depth@1): enough for diagnosis, practice, reassessment and

@@ -10,6 +10,7 @@ import { evaluate, parse } from "../answer-types";
 import { fmt, gcd, near, signed } from "../family-kit";
 import { bothSidesTeaching, bracket, bracketTeaching, lin as linTerm } from "./linear-teaching";
 import { stepModel, type Operand, type StepModel } from "../step-model";
+import { plainStepSkill } from "../step-check";
 const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
 const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
   if(!rs.length)return 0;
@@ -238,7 +239,9 @@ export const B08: Def[] = [
       const e = oneStep(p);
       const op = ["subtract", "add", "divide", "multiply"][f];
       const undoing = ["add", "subtract", "multiply", "divide"][f];
-      return { steps: [{ id: `undo-${op}`, op, competency: LINI, inputs: [e.b, a], value: e.x,
+      // step-skill@1: undoing + or − is a plain subtraction or addition (multi-digit addition when it carries), so recovery can
+      // check that arithmetic on its own; a subtraction that borrows, and undoing × or ÷, stay steps of this skill
+      return { steps: [{ id: `undo-${op}`, op, competency: f < 2 ? plainStepSkill(f === 0 ? "subtract" : "add", LINI, e.b, a) : LINI, inputs: [e.b, a], value: e.x,
         justification: { rule: "equality-preservation" as const, operation: op, operand: a, lhsBefore: e.lhs, rhsBefore: String(e.b), lhsAfter: "x", rhsAfter: String(e.x) },
       }], answer: e.x };
     },
@@ -815,7 +818,8 @@ export const B08: Def[] = [
     solve: ([a, b, k]) => {
       const t = [a, b];
       while (t.length < k) t.push(t[t.length - 1] + t[t.length - 2]);
-      return { steps: t.slice(2).map((v, i) => ({ id: `t${i + 3}`, op: "add", competency: SEQ, inputs: [t[i], t[i + 1]], value: v })), answer: t[k - 1] };
+      // step-skill@1: each new term is a plain addition (multi-digit when it carries), so recovery can check addition on its own
+      return { steps: t.slice(2).map((v, i) => ({ id: `t${i + 3}`, op: "add", competency: plainStepSkill("add", SEQ, t[i], t[i + 1]), inputs: [t[i], t[i + 1]], value: v })), answer: t[k - 1] };
     },
     // independent: term k = F(k−2)·a + F(k−1)·b, from the Fibonacci numbers F(0) = 0, F(1) = 1 counted separately
     validate: ([a, b, k], v) => {
@@ -2645,7 +2649,7 @@ B08.push(
     solve: (p) => {
       const s = [...convSides(p)].sort((a, b) => a - b);
       const right = s[0] ** 2 + s[1] ** 2 === s[2] ** 2;
-      return { steps: [{ id: "longest", op: "compare", competency: PYTH, inputs: convSides(p), value: s[2] }, opStep("op-square1", "multiply", PYTH, s[0], s[0]), opStep("op-square2", "multiply", PYTH, s[1], s[1]), opStep("op-square-longest", "multiply", PYTH, s[2], s[2]), { id: "squares", op: "add", competency: PYTH, inputs: [s[0] ** 2, s[1] ** 2], value: s[0] ** 2 + s[1] ** 2 }, { id: "test", op: "compare", competency: PYTH, inputs: [s[0] ** 2 + s[1] ** 2, s[2] ** 2], value: right ? "equal" : "not equal" }, { id: "pick", op: "choose the option", competency: PYTH, inputs: [CONV_CH[right ? 0 : 1]], value: convOpts(p).indexOf(CONV_CH[right ? 0 : 1]) }], answer: convOpts(p).indexOf(CONV_CH[right ? 0 : 1]) };
+      return { steps: [{ id: "longest", op: "compare", competency: PYTH, inputs: convSides(p), value: s[2] }, opStep("op-square1", "multiply", PYTH, s[0], s[0]), opStep("op-square2", "multiply", PYTH, s[1], s[1]), opStep("op-square-longest", "multiply", PYTH, s[2], s[2]), { id: "squares", from: ["op-square1", "op-square2"], op: "add", competency: PYTH, inputs: [s[0] ** 2, s[1] ** 2], value: s[0] ** 2 + s[1] ** 2 }, { id: "test", from: ["squares", "op-square-longest"], equalityOptions: { equal: CONV_CH[0], unequal: CONV_CH[1] }, op: "compare", competency: PYTH, inputs: [s[0] ** 2 + s[1] ** 2, s[2] ** 2], value: right ? "equal" : "not equal" }, { id: "pick", from: ["test"], op: "choose the option", competency: PYTH, inputs: [CONV_CH[right ? 0 : 1]], value: convOpts(p).indexOf(CONV_CH[right ? 0 : 1]) }], answer: convOpts(p).indexOf(CONV_CH[right ? 0 : 1]) };
     },
     // independent: work out the largest angle with the cosine rule and see whether it is 90°
     validate: (p, v) => {

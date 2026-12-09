@@ -51,7 +51,12 @@ export interface UnitState {
   notShown: boolean;
 }
 export function unitStates(m: Module, records: LearnerRecords, judge: Judge): UnitState[] {
-  return skillUnits(m).map((unit) => {
+  // A review-gated misconception lesson narrows its own instruction. Until a
+  // learner receives it, that scope must not partition their existing family
+  // evidence (e.g. a tangent answer after support for a reciprocal error).
+  const taught = new Set(records.teaching.filter(t => t.competency === m.competency).map(t => t.strategy));
+  return skillUnits(m).filter(unit => unit.strategies.some(s =>
+    !s.requiresEducatorApproval || !s.addresses || taught.has(s.id))).map((unit) => {
     const ids = new Set(unit.strategies.map((s) => s.id));
     const taughtAt = records.teaching.filter((t) => t.competency === m.competency && ids.has(t.strategy)).at(-1)?.at ?? null;
     const mine = records.attempts.filter((a) => judge.independent(a) && unit.accepts(a.questionId));

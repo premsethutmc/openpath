@@ -1149,7 +1149,7 @@
    "kind": "card",
    "competency": "MATH.algebra.permutations",
    "title": "Count permutations and combinations",
-   "hash": "4a427cde",
+   "hash": "8af99e0b",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1971,7 +1971,7 @@
    "kind": "card",
    "competency": "MATH.coordinate.straight-lines",
    "title": "Use straight-line equations",
-   "hash": "b29d0546",
+   "hash": "4fbd4a3b",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -2970,7 +2970,7 @@
    "kind": "card",
    "competency": "MATH.measurement.frustum",
    "title": "Calculate frustum surface area and volume",
-   "hash": "99e33127",
+   "hash": "d56e3bf8",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3246,7 +3246,7 @@
    "kind": "card",
    "competency": "MATH.measurement.surface-area-intro",
    "title": "Calculate cuboid surface area",
-   "hash": "3f932e99",
+   "hash": "448cac8f",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5838,7 +5838,7 @@
    "kind": "help",
    "competency": "MATH.number.addition",
    "title": "How many more to make 10 (or another number up to 20)",
-   "hash": "e9ce1bc7",
+   "hash": "ee3ff065",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -6818,7 +6818,7 @@
    "kind": "help",
    "competency": "MATH.measurement.money-change",
    "title": "Finding the change",
-   "hash": "bef35b73",
+   "hash": "1d54276f",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7172,7 +7172,7 @@
    "kind": "help",
    "competency": "MATH.algebra.number-patterns",
    "title": "The missing number in a counting pattern",
-   "hash": "56acbda9",
+   "hash": "73302693",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7406,7 +7406,7 @@
    "kind": "help",
    "competency": "MATH.algebra.number-patterns",
    "title": "What comes next when skip counting",
-   "hash": "7335e811",
+   "hash": "e7964415",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7539,7 +7539,7 @@
    "kind": "help",
    "competency": "MATH.algebra.equality-inequality",
    "title": "Making both sides of a number sentence equal",
-   "hash": "024cbf32",
+   "hash": "d3ae4a1b",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -7797,7 +7797,7 @@
    "kind": "help",
    "competency": "MATH.algebra.missing-number",
    "title": "Finding the missing number in a number sentence",
-   "hash": "c717b41d",
+   "hash": "58d813cf",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -9841,7 +9841,7 @@
    "kind": "help",
    "competency": "MATH.algebra.pattern-rules",
    "title": "Moving on a 1–100 number grid",
-   "hash": "f36ed3d3",
+   "hash": "987fd44d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10186,7 +10186,7 @@
    "kind": "help",
    "competency": "MATH.algebra.pattern-rules",
    "title": "Using a pattern rule to find a later number",
-   "hash": "d329e618",
+   "hash": "3229e477",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10208,7 +10208,7 @@
    "kind": "help",
    "competency": "MATH.measurement.area-squares",
    "title": "Choosing area or perimeter in a problem",
-   "hash": "c9af69e3",
+   "hash": "0f630d5b",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10261,7 +10261,7 @@
    "kind": "help",
    "competency": "MATH.geometry.transformations",
    "title": "Reflecting a point in a mirror line on a grid",
-   "hash": "7cd8047a",
+   "hash": "9fd0d89d",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -10530,7 +10530,7 @@
    "kind": "help",
    "competency": "MATH.geometry.transformations",
    "title": "Translating a point on a grid",
-   "hash": "cd77f987",
+   "hash": "d3017985",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -11887,7 +11887,7 @@
    "kind": "help",
    "competency": "MATH.sequences.virahanka-numbers",
    "title": "A Virahanka-Fibonacci style sequence",
-   "hash": "ff171780",
+   "hash": "fae3ba9a",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12137,7 +12137,7 @@
    "kind": "help",
    "competency": "MATH.algebra.linear-intro",
    "title": "Solving a one-step equation",
-   "hash": "5686e6ee",
+   "hash": "d1d6fca5",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12523,7 +12523,7 @@
    "kind": "help",
    "competency": "MATH.number.decimal-product",
    "title": "Dividing decimals",
-   "hash": "33d02289",
+   "hash": "d5e0be73",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12615,7 +12615,7 @@
    "kind": "help",
    "competency": "MATH.geometry.polyhedra-euler",
    "title": "Euler's formula F + V − E = 2",
-   "hash": "b3d1eacc",
+   "hash": "f08a4966",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12722,7 +12722,7 @@
    "kind": "help",
    "competency": "MATH.measurement.surface-area-intro",
    "title": "Area of the four walls of a room (lateral surface area)",
-   "hash": "47518488",
+   "hash": "64652759",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12816,7 +12816,7 @@
    "kind": "help",
    "competency": "MATH.measurement.trapezium-area",
    "title": "Area of a rectangular path",
-   "hash": "94905694",
+   "hash": "de5c62a2",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -13127,7 +13127,7 @@
    "kind": "help",
    "competency": "MATH.measurement.surface-area-intro",
    "title": "Total surface area of a cuboid or cube",
-   "hash": "03ac3c56",
+   "hash": "54befe96",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14491,7 +14491,7 @@
    "kind": "help",
    "competency": "MATH.probability.sample-space",
    "title": "Counting arrangements that meet a condition",
-   "hash": "f7df638c",
+   "hash": "e0515959",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14781,7 +14781,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.polygon-area",
    "title": "The unknown coordinate that makes three points collinear",
-   "hash": "6bde2daf",
+   "hash": "47475a34",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14919,7 +14919,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomials",
    "title": "The value of a polynomial and the zero of a linear polynomial",
-   "hash": "27883956",
+   "hash": "8322a8ae",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14953,7 +14953,7 @@
    "kind": "help",
    "competency": "MATH.algebra.function-operations",
    "title": "Sum, difference, product and quotient of functions",
-   "hash": "74eec57f",
+   "hash": "12ff0970",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15256,7 +15256,7 @@
    "kind": "help",
    "competency": "MATH.algebra.linear-two-variables",
    "title": "Steady increase or decrease: a rule to predict",
-   "hash": "d22715f2",
+   "hash": "4754eaa5",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15591,7 +15591,7 @@
    "kind": "help",
    "competency": "MATH.geometry.triangle-proof",
    "title": "The angle bisector theorem",
-   "hash": "979eecb2",
+   "hash": "211fc321",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15920,7 +15920,7 @@
    "kind": "help",
    "competency": "MATH.measurement.frustum",
    "title": "Volume and surface area of a frustum of a cone",
-   "hash": "53025d7b",
+   "hash": "df5aeb49",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16196,7 +16196,7 @@
    "kind": "help",
    "competency": "MATH.measurement.sectors",
    "title": "Finding the angle or radius of a sector",
-   "hash": "debddee9",
+   "hash": "661a75b2",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16525,7 +16525,7 @@
    "kind": "help",
    "competency": "MATH.statistics.grouped-mean",
    "title": "The mode of a frequency table and the empirical relation",
-   "hash": "5e437923",
+   "hash": "5ab2b28f",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17295,7 +17295,7 @@
    "kind": "help",
    "competency": "MATH.algebra.permutations",
    "title": "The multiplication and addition principles of counting",
-   "hash": "0713baca",
+   "hash": "dcc85b08",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17949,7 +17949,7 @@
    "kind": "help",
    "competency": "MATH.sets-relations.cartesian-product",
    "title": "Equal ordered pairs",
-   "hash": "7aa18340",
+   "hash": "792b8a54",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20027,7 +20027,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.straight-lines",
    "title": "A line through the point of intersection of two given lines",
-   "hash": "82ae9189",
+   "hash": "4266377b",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20130,7 +20130,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.straight-lines",
    "title": "The equation of a line through two points",
-   "hash": "b6d50b0f",
+   "hash": "263288b0",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20162,7 +20162,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.straight-lines",
    "title": "The parametric form of a line: the point at a given distance",
-   "hash": "8310b3db",
+   "hash": "f8817f45",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21404,7 +21404,7 @@
    "kind": "help",
    "competency": "MATH.algebra.arithmetic-sequences",
    "title": "The condition for three numbers to be in AP",
-   "hash": "0902fd8c",
+   "hash": "8e558128",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22440,7 +22440,7 @@
    "kind": "help",
    "competency": "MATH.statistics.averages-intro",
    "title": "A missing value from the mean, and deviations from the mean",
-   "hash": "71fb9eaf",
+   "hash": "44b1ce7a",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22472,7 +22472,7 @@
    "kind": "help",
    "competency": "MATH.number.percentage",
    "title": "Percentage of one quantity in another, and percentage change",
-   "hash": "10e1b7df",
+   "hash": "6e83a345",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22611,7 +22611,7 @@
    "kind": "help",
    "competency": "MATH.number.division-remainders",
    "title": "Dividing by repeated subtraction",
-   "hash": "14c599af",
+   "hash": "d8cee119",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22859,7 +22859,7 @@
    "kind": "help",
    "competency": "MATH.number.division-remainders",
    "title": "The remainder of a division",
-   "hash": "dffe3268",
+   "hash": "12713dee",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -23125,7 +23125,7 @@
    "kind": "help",
    "competency": "MATH.algebra.variables",
    "title": "The value of y = mx + c for a given x",
-   "hash": "dd6b95e9",
+   "hash": "d000fd89",
    "source": "rule",
    "from": "steps",
    "classes": [
