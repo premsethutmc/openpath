@@ -5,6 +5,26 @@
   {
    "date": "2026-12-09",
    "status": "waiting for approval",
+   "title": "Finding the subtraction inside a larger problem",
+   "what": "Recovery can check the carry or borrow in a three-digit story problem and the subtraction used to find a remainder or a gap between numbers.",
+   "links": [
+    {
+     "label": "Subtraction stories",
+     "href": "/year/#try-skill=MATH.number.subtraction"
+    },
+    {
+     "label": "Division with remainders",
+     "href": "/year/#try-skill=MATH.number.division-remainders"
+    },
+    {
+     "label": "Owner rehearsal",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "status": "waiting for approval",
    "title": "Recovery keeps teaching the step the child got wrong",
    "what": "When the first lessons on a failed multiplication or sign step do not help, the next one is still about that step: no more times-table reminder after a failed long multiplication, and no quotient-sign card after a failed signed product; a lesson already shown is not shown again as a different explanation. A child who adds numbers of different signs, such as (−85) + 60, now sees an example with different signs instead of two negatives. After a lesson on multiplying signed numbers, OpenPath no longer checks with a product of two negatives such as −13 × (−9), which comes out right even with the sign slip. Frustum working steps show π as 22/7 instead of 3.142857142857143.",
    "links": [

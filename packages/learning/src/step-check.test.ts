@@ -20,6 +20,20 @@ function learner(grade: number) {
   return { answer, rec, module, teach, state };
 }
 
+describe("arithmetic inside another problem", () => {
+  test("the three-digit story keeps its meaning and names the regrouping step", () => {
+    const q = problemOf("gen:aastsub:2,86")!;
+    expect(q.steps.map(s => s.competency)).toEqual(["MATH.number.subtraction", "MATH.number.subtraction-regroup"]);
+    expect(questionSupports("gen:aastsub:2,86", learner(3).state().records).map(s => s.id)).toContain("MATH.number.subtraction-regroup");
+  });
+
+  test("a borrow between four-digit endpoints is a column subtraction", () => {
+    const q = problemOf("gen:adbetw:8896,4")!;
+    expect(q.steps[0]).toMatchObject({ inputs: [8900, 8896], value: 4, competency: "MATH.number.multi-digit-add-subtract" });
+    expect(questionSupports("gen:adbetw:8896,4", learner(4).state().records).map(s => s.id)).toContain("MATH.number.multi-digit-add-subtract");
+  });
+});
+
 describe("operation-tags@1", () => {
   test("a step is tagged by the operation it performs", () => {
     expect(arithmeticTag({ op: "multiply", inputs: [4, -20], value: -80 })).toBe(IM);

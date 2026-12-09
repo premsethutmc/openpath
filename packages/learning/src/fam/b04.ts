@@ -4,6 +4,7 @@
  * addition and subtraction with regrouping; numbers to thousands (expanded form, making 1000, counting between);
  * estimating by rounding; reading bar charts; reading tally tables and two-way tables. Written by OpenPath; CC0.
  */
+import { wholeStepSkill } from "../step-check";
 import { runningSteps } from "../step-model";
 import type { Bug, Def, Step, Value, Visual } from "../family-kit";
 import { MT, gcd, near } from "../family-kit";
@@ -1054,7 +1055,7 @@ export const B04: Def[] = [
       // derived@1: the next ten and the next hundred are found (named round-up steps) before the jumps to them; the jumps are
       // added two at a time
       const ups: Record<string, Step> = { "to-ten": { id: "next-ten", op: "round-up", competency: PV, inputs: [n], value: up10 }, "to-hundred": { id: "next-hundred", op: "round-up", competency: "MATH.number.hundreds", inputs: [up10], value: up100 } };
-      const steps: Step[] = jumps.filter(([, , b, a]) => b > a).flatMap(([id, competency, b, a]): Step[] => [...(ups[id] ? [ups[id]] : []), { id, op: "subtract", competency, inputs: [b, a], value: b - a }]);
+      const steps: Step[] = jumps.filter(([, , b, a]) => b > a).flatMap(([id, competency, b, a]): Step[] => [...(ups[id] ? [ups[id]] : []), { id, op: "subtract", competency: wholeStepSkill("subtract", competency, b, a), inputs: [b, a], value: b - a }]);
       const sizes = steps.filter((x) => x.op === "subtract").map((x) => Number(x.value));
       if (sizes.length > 1) steps.push(...runningSteps("jumps", "add", TH, sizes, { part: "jumps-", avoid: 1000 - n }));
       return { steps, answer: 1000 - n };
@@ -1113,7 +1114,7 @@ export const B04: Def[] = [
     prompt: ([a, d]) => `How many whole numbers are there between ${inr(a)} and ${inr(a + d)}? (Do not count ${inr(a)} and ${inr(a + d)} themselves.)`,
     solve: ([a, d]) => ({
       steps: [
-        { id: "gap", op: "subtract", competency: TH, inputs: [a + d, a], value: d },
+        { id: "gap", op: "subtract", competency: wholeStepSkill("subtract", TH, a + d, a), inputs: [a + d, a], value: d },
         { id: "inside", op: "subtract", competency: TH, inputs: [d, 1], value: d - 1 },
       ],
       answer: d - 1,
@@ -1802,7 +1803,12 @@ export const B04: Def[] = [
     prompt: (p) => `Continue the number pattern: ${seqTerms(p).slice(0, 4).map(inr).join("; ")}; ? What is the next number?`,
     solve: (p) => {
       const t = seqTerms(p);
-      return { steps: [sp("step", "subtract", TH, [t[1], t[0]], t[1] - t[0]), sp("next", t[1] > t[0] ? "add" : "subtract", TH, [t[3], Math.abs(t[1] - t[0])], t[4])], answer: t[4] };
+      const op = t[1] > t[0] ? "add" : "subtract";
+      const size = Math.abs(t[1] - t[0]);
+      return { steps: [
+        sp("step", "subtract", wholeStepSkill("subtract", TH, t[1], t[0]), [t[1], t[0]], t[1] - t[0]),
+        sp("next", op, wholeStepSkill(op, TH, t[3], size), [t[3], size], t[4]),
+      ], answer: t[4] };
     },
     // independent: the gaps between shown terms are all the same, and the answer keeps that gap
     validate: (p, v) => {
