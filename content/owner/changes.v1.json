@@ -32,7 +32,9 @@
   },
   {
    "date": "2026-12-08",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "a28f35a22ee16c9518562cb439150bcd743c1b3d",
+   "pr": 496,
    "title": "See every step in two worked examples",
    "what": "The decimal division lesson shows how to keep dividing after a remainder. The multiplication lesson shows how its two grid entries add up to the whole product.",
    "links": [
