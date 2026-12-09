@@ -1706,9 +1706,9 @@
    "pairedWith": "S24",
    "expected": "pass",
    "pass": true,
-   "questions": 22,
+   "questions": 16,
    "provenance": {
-    "computed": 22
+    "computed": 16
    },
    "termination": "terminal: escalate",
    "checks": [
