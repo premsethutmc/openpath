@@ -1195,7 +1195,8 @@ export const blockCheck = (m: Module, st: Strategy, records: LearnerRecords): st
  * that never uses the slipped step (an LCM sum after "HCF where the LCM was asked") comes out right whether or not the lesson
  * worked, so it cannot prove the repair. The slipped steps are read from the learner's own wrong answers alone before the lesson
  * (their questions' steps on the taught skill). The usual check is kept when it uses one of them; otherwise the first fresh check
- * question that uses the most of them; none: the usual check.
+ * question, of the same kind as the usual check or as a question the learner slipped on, that uses the most of them; none: the
+ * usual check. Only the first check after the lesson: a later recheck keeps its own choice.
  */
 const stepSigCache = new Map<string, string[]>();
 function stepSignatures(qid: string, skill: string): string[] {
@@ -1205,7 +1206,8 @@ function stepSignatures(qid: string, skill: string): string[] {
     const target = (c: string) => (graph.byId.has(c) ? graph.evidenceTarget(c) : c);
     let steps: ReturnType<typeof questionSteps> = [];
     try { steps = questionSteps(id); } catch { steps = []; }
-    sigs = [...new Set(steps.filter((s) => target(s.uses ?? s.competency) === skill).map((s) => opKey({ ...s, competency: skill }) ?? `${skill}|${s.op}`))];
+    // a step is on the skill by its own competency or by the arithmetic it uses (a matrix entry's product uses integer multiplication)
+    sigs = [...new Set(steps.filter((s) => target(s.competency) === skill || (!!s.uses && target(s.uses) === skill)).map((s) => opKey({ ...s, competency: skill }) ?? `${skill}|${s.op}`))];
     stepSigCache.set(key, sigs);
   }
   return sigs;
@@ -1217,9 +1219,12 @@ export function slippedSteps(m: Module, records: LearnerRecords): Set<string> {
   const last = taught.at(-1);
   if (!last) return new Set();
   const from = taught.at(-2)?.at ?? "";
-  const wrong = records.attempts.filter((a) => a.at < last.at && a.at > from && independentAttempt(a) && !rightAnswer(a)).slice(-3);
-  return new Set(wrong.flatMap((a) => stepSignatures(a.questionId, skill)));
+  // only for the first check after the lesson: a later recheck (after-pass@1) keeps its own choice
+  if (records.attempts.some((a) => a.at > last.at && of(m)(a) && independentAttempt(a))) return new Set();
+  return new Set(slippedAnswers(records, last.at, from).flatMap((a) => stepSignatures(a.questionId, skill)));
 }
+const slippedAnswers = (records: LearnerRecords, before: string, after: string) =>
+  records.attempts.filter((a) => a.at < before && a.at > after && independentAttempt(a) && !rightAnswer(a)).slice(-3);
 /** a question that uses the slipped steps (the most of them first) when `usual` uses none (null: keep `usual`). Not for times-table facts: freshTableCheck
  *  already keeps a fact check off the facts the guide showed, and a fact the guide worked through proves nothing. */
 function slippedStepCheck(m: Module, records: LearnerRecords, usual: string | null, ok: (id: string) => boolean = () => true): string | null {
@@ -1232,9 +1237,13 @@ function slippedStepCheck(m: Module, records: LearnerRecords, usual: string | nu
   for (const key of taughtExposureKeys(records)) seen.add(key);
   // the usual check already uses a slipped step: keep it
   if (usual && covers(usual) > 0) return null;
+  // a kind of question the learner was just working on, or the usual check's kind: never a third kind of question
+  const taught = records.teaching.filter((t) => t.competency === m.competency);
+  const kindOfQ = (id: string) => problemOf(id.replace(/:(mc|w)$/, ""))?.family;
+  const kinds = new Set([usual, ...slippedAnswers(records, taught.at(-1)!.at, taught.at(-2)?.at ?? "").filter((a) => stepSignatures(a.questionId, skill).some((x) => slipped.has(x))).map((a) => a.questionId)].filter((x): x is string => !!x).map(kindOfQ));
   let best: string | null = null, bestScore = 0;
   if (m.pool) for (const id of gradeFirst(records, modulePhasePool(m, "check"))) {
-    if (seen.has(exposureKey(id)) || quarantined(id) || !withinGrade(records, id) || !keyboardOffered(id) || question(id).competency !== m.competency || !ok(id)) continue;
+    if (!kinds.has(kindOfQ(id)) || seen.has(exposureKey(id)) || quarantined(id) || !withinGrade(records, id) || !keyboardOffered(id) || question(id).competency !== m.competency || !ok(id)) continue;
     const score = covers(id);
     if (score > bestScore) { best = id; bestScore = score; if (score === slipped.size) break; }
   }
