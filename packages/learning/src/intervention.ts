@@ -259,6 +259,8 @@ function situationFirst(m: Module, id: string, records: LearnerRecords): string 
 export function questionForRequirement(m: Module, phase: "check" | "retention", records: LearnerRecords, accepts: (id: string) => boolean, placement: "enrolment" | "readiness" = "enrolment"): string | null {
   const seen = new Set([...records.attempts, ...records.unresolved, ...records.pending].map((a) => exposureKey(a.questionId)));
   for (const key of taughtExposureKeys(records)) seen.add(key);
+  // operation-worked@1: a one-step lesson's example, practice and check are kept for after that lesson, never used to find the step
+  for (const s of m.strategies) if (OPERATION_ONLY.has(s.id)) for (const id of [s.guided, s.check, ...s.screens.map((x) => x.instance ?? "")]) if (id) seen.add(exposureKey(id));
   const candidates = [...modulePhasePool(m, phase), ...(phase === "retention" ? m.retention : [...m.diagnostics, ...m.practice, ...m.strategies.map((s) => s.check)])];
   return (placement === "readiness" ? candidates : gradeFirst(records, candidates)).find((id) => !quarantined(id) && !seen.has(exposureKey(id)) && (placement === "readiness" || withinGrade(records, id))
     && question(id).competency === m.competency && accepts(id)) ?? null;
@@ -315,6 +317,7 @@ export function reviewStrategy(m: Module, records: LearnerRecords, qid?: string 
 }
 
 /** Strategies in the order to try: the diagnosis's kind first, then by what the probes show the learner can build on. */
+const OPERATION_ONLY = new Set(["column_addition", "subtract_negative"]);
 export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords, misconceptionEvidence: Evidence = establishedIds(m.competency, records), stepKey?: string): Strategy[] {
   const kind = d.result === "conceptual" || d.result === "insufficient_evidence" ? "conceptual" : d.result === "procedural" || d.result === "transfer" ? "procedural" : d.result === "recall" ? "recall" : d.result === "prerequisite" ? "prerequisite" : null;
   const needState = (s: Strategy) => {
@@ -358,7 +361,9 @@ export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords
   // with none it may use (no worked column addition; the worked subtraction of a negative is only for an established
   // misconception) the module's choice stands rather than the learner being referred with no explanation at all
   if (stepKey && /^(IA|MA):/.test(stepKey) && !inScope.some(x => fitsArithmeticStep(m, x, stepKey!) && teachable(m, x, misconceptionEvidence))) stepKey = undefined;
-  const allowed = inScope.filter(x => !stepKey || fitsArithmeticStep(m, x, stepKey));
+  // operation-worked@1: a lesson written for one step (column_addition, subtract_negative) is offered only when that step went wrong
+  const operationOnly = (x: Strategy) => OPERATION_ONLY.has(x.id) && !(stepKey && fitsArithmeticStep(m, x, stepKey));
+  const allowed = inScope.filter(x => (!stepKey || fitsArithmeticStep(m, x, stepKey)) && !operationOnly(x));
   // grade-order@1: an explanation whose own check is above the learner's grade (a later grade's kind of question) is not offered
   // while one within the grade is; with none within the grade, nothing is removed
   const onTopic = (s: Strategy) => (!!stepKey && s.id === "partial_products" && stepKey.startsWith("MM:")) || !wrongFamily || isMisconceptionSpecific(s) || !relevant(s) || !allowed.some((x) => !isMisconceptionSpecific(x) && !relevant(x));
@@ -1181,6 +1186,8 @@ function freshTableCheck(m: Module, st: Strategy, records: LearnerRecords, id: s
 }
 /** The question for a block's check alone: the strategy's own check if the learner has never seen it, else a fresh one. */
 export const blockCheck = (m: Module, st: Strategy, records: LearnerRecords): string | null => {
+  // operation-worked@1: a one-step lesson is checked on its own check, the same step (a different step cannot show the slip)
+  if (OPERATION_ONLY.has(st.id) && keyboardOffered(st.check) && !answered(records, st.check) && withinGrade(records, st.check) && !quarantined(st.check)) return st.check;
   const unit = unitOfStrategy(m, st);
   if (alignmentActive(m, st, records) && !unit) return questionForRequirement(m, "check", records, id => followupCompatible(m, st, id, records));
   if (unit) return freshTableCheck(m, st, records, unitCheck(m, unit, records, st));
@@ -1386,6 +1393,9 @@ export function stepDeps(records: LearnerRecords): StepCheckDeps {
     if (!c) {
       const m = moduleFor(support);
       c = m ? [...new Set([...m.diagnostics, ...m.practice, ...m.strategies.map((x) => x.check), ...(["diagnostic", "practice", "check"] as const).flatMap((ph) => modulePhasePool(m, ph))])] : [];
+      // operation-worked@1: a one-step lesson's own example, practice and check are kept for after that lesson
+      const kept = new Set((m?.strategies ?? []).filter((x) => OPERATION_ONLY.has(x.id)).flatMap((x) => [x.guided, x.check, ...x.screens.map((sc) => sc.instance ?? "")]).filter(Boolean).map(exposureKey));
+      if (kept.size) c = c.filter((id) => !kept.has(exposureKey(id)));
       // a quick check on one step is the step as the problem does it: the plain calculation ("7 × 8 = ?") first, then other short
       // prompts, then word problems, and last a missing number (the step turned round) (stable: otherwise in the order they would be asked)
       const long = (id: string) => { try { const p = question(id).prompt; return promptStep(p, support) ? 0 : /\?\s*[×÷+−]|[×÷+−]\s*\?/.test(p) ? 3 : p.length > 60 ? 2 : 1; } catch { return 3; } };

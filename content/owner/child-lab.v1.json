@@ -549,9 +549,9 @@
    "policy": "assumed: the first lesson on the slip's skill repairs it",
    "expected": "pass",
    "pass": true,
-   "questions": 21,
+   "questions": 11,
    "provenance": {
-    "computed": 21
+    "computed": 11
    },
    "termination": "terminal: solved_after_help",
    "checks": [
@@ -1302,9 +1302,9 @@
    "pairedWith": "S09",
    "expected": "pass",
    "pass": true,
-   "questions": 17,
+   "questions": 11,
    "provenance": {
-    "computed": 17
+    "computed": 11
    },
    "termination": "terminal: escalate",
    "checks": [
@@ -1590,9 +1590,9 @@
    "pairedWith": "S23",
    "expected": "pass",
    "pass": true,
-   "questions": 27,
+   "questions": 33,
    "provenance": {
-    "computed": 27
+    "computed": 33
    },
    "termination": "terminal: escalate",
    "checks": [

@@ -1172,22 +1172,6 @@
       "demonstration"
      ],
      "supersedes": "sha256:1d3eb96ab8367c2f5210d07c9193196453b1652afd2cb8d23826ad29219bbe46"
-    },
-    {
-     "contentHash": "sha256:e3dfa6620aa7babfdff18e8f618f69f82efbec1151d23e40a24ea0e51589bf45",
-     "status": "pending_review",
-     "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-09T04:05:01.846Z",
-      "note": "content changed: the decision on sha256:d9b2f808a23a (pending_review) no longer applies; review again"
-     },
-     "reviewerRole": "none",
-     "knownIssues": [],
-     "scope": [
-      "demonstration"
-     ],
-     "supersedes": "sha256:d9b2f808a23a182873890cf6f282527e4bc38eff84bf4e7a64127435274a06fc"
     }
    ]
   },
@@ -48930,6 +48914,32 @@
    ]
   },
   {
+   "id": "MATH.number.integer-add#subtract_negative",
+   "subject": "mathematics",
+   "competency": "MATH.number.integer-add",
+   "strategy": "subtract_negative",
+   "intervention": "procedural",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:caadad0c3c62c72355329d9fbebba5adb60f2aeae89bf80f9aa4bff708e732f7",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-09T04:12:28.452Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    }
+   ]
+  },
+  {
    "id": "MATH.number.integer-add#tokens",
    "subject": "mathematics",
    "competency": "MATH.number.integer-add",
@@ -51082,6 +51092,32 @@
       "demonstration"
      ],
      "supersedes": "sha256:30314942bfad026baab94f967b65fbce45f95f3dee5a71b02a997be64f4826bf"
+    }
+   ]
+  },
+  {
+   "id": "MATH.number.multi-digit-add-subtract#column_addition",
+   "subject": "mathematics",
+   "competency": "MATH.number.multi-digit-add-subtract",
+   "strategy": "column_addition",
+   "intervention": "procedural",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:9ee220a530f82587351bf319bff08aa95cbbf5614b0607e6f22f358efda49074",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-09T04:12:28.321Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
     }
    ]
   },
