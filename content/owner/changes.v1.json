@@ -318,7 +318,9 @@
   },
   {
    "date": "2026-12-06",
-   "status": "waiting for approval",
+   "status": "live",
+   "pr": 470,
+   "commit": "5d7845ca40e1adf941257535d395d57a2d2b6324",
    "title": "Recovery checks the topic of a repeated mistake first",
    "what": "When a fresh answer confirms a mistake with a reviewed lesson, the child works through it and tries two fresh questions. If that lesson is missing or has already been tried, the usual recovery continues without an extra question. In the Class 10 rehearsal, 482 of 1,049 mistakes recovered within eight questions, up from 476, with no mistake group losing ground.",
    "links": [
@@ -334,7 +336,9 @@
   },
   {
    "date": "2026-12-06",
-   "status": "waiting for approval",
+   "status": "live",
+   "pr": 470,
+   "commit": "5d7845ca40e1adf941257535d395d57a2d2b6324",
    "title": "Lesson reviews name the independent AI reviewer",
    "what": "The lesson review records who checked the exact version, when they checked it and why. The owner can see that decision beside the lesson.",
    "links": [
@@ -350,7 +354,9 @@
   },
   {
    "date": "2026-12-06",
-   "status": "waiting for approval",
+   "status": "live",
+   "pr": 475,
+   "commit": "9fe23ae331a1177f124db06fec01c55cb248c699",
    "title": "Recovery measured for Classes 1 to 9",
    "what": "In the first rehearsal, 409 of 4,326 sampled questions produced a mistake the simulated child could work out. The tutor found the gap, taught and checked it, and returned to the question within eight questions for 206 of 527 mistakes. Classes 1 and 2 each had only one testable mistake.",
    "links": [
@@ -362,7 +368,9 @@
   },
   {
    "date": "2026-12-06",
-   "status": "waiting for approval",
+   "status": "live",
+   "pr": 472,
+   "commit": "a167004d841fb2d1d2c069fc2e532005b6b52570",
    "title": "Recovery stops repeating an unreadable follow-up",
    "what": "If a recovery answer cannot be read, a child can try once more. If neither answer can be read, the tutor pauses and says to go through the problem with a teacher or parent. Neither answer counts as right or wrong.",
    "links": [
@@ -378,7 +386,9 @@
   },
   {
    "date": "2026-12-05",
-   "status": "waiting for approval",
+   "status": "live",
+   "pr": 469,
+   "commit": "7ab9e421fa9f40183f5a54843384189ba5801b10",
    "title": "324 ruler questions now explain the units",
    "what": "Every number on the ruler is in centimetres. Each small space is one millimetre. Children give the pencil length in millimetres.",
    "links": [
@@ -394,7 +404,9 @@
   },
   {
    "date": "2026-12-05",
-   "status": "waiting for approval",
+   "status": "live",
+   "pr": 467,
+   "commit": "6e46f7d576f45aa8f290ed318d8e660265ae5216",
    "title": "192 solid-shape questions now describe the objects children count",
    "what": "The oil tin has round ends, and the pencil box is long and rectangular. Children can tell which objects to count from the words in the question.",
    "links": [
@@ -432,7 +444,9 @@
   },
   {
    "date": "2026-12-05",
-   "status": "waiting for approval",
+   "status": "live",
+   "pr": 465,
+   "commit": "21fe6a976ad5926b87790a041501ca41937c1ffe",
    "title": "70 quadrilateral questions now explain how to count straight-line corners",
    "what": "When three points lie on a straight line, these questions count the middle point as part of a side. Children can use that rule with the angles or the picture.",
    "links": [
@@ -448,7 +462,9 @@
   },
   {
    "date": "2026-12-04",
-   "status": "waiting for approval",
+   "status": "live",
+   "pr": 464,
+   "commit": "3520aacd7a1680b96b55668ad6a1e6c60973d3ba",
    "title": "72 triangle similarity questions now say which rules to check",
    "what": "Children decide whether the given facts directly meet AA, SSS or SAS, without having to work out any extra facts.",
    "links": [
@@ -464,7 +480,9 @@
   },
   {
    "date": "2026-12-04",
-   "status": "waiting for approval",
+   "status": "live",
+   "pr": 463,
+   "commit": "434489fb2a6e7a1e866cca520e007856d3894c7b",
    "title": "300 glass-width questions now ask about the glass they measure",
    "what": "The area and both dimensions now refer to the same pane of glass. Children use its area to find its width.",
    "links": [
@@ -480,7 +498,9 @@
   },
   {
    "date": "2026-12-04",
-   "status": "waiting for approval",
+   "status": "live",
+   "pr": 462,
+   "commit": "a5f89260b1371902381eef74c5e86afa8ebff46f",
    "title": "100 congruence-rule questions are now clear about using only the given facts, and are back in use",
    "what": "Use the side and angle pairs named in each question to choose the matching rule.",
    "links": [
@@ -518,8 +538,9 @@
   },
   {
    "date": "2026-12-03",
-   "status": "waiting for approval",
+   "status": "live",
    "pr": 456,
+   "commit": "ac13eef24c1fad0a8ad748b2822c875fa5e4d9b8",
    "title": "Two lesson fixes: a Menelaus question ends on its final ratio, and a lighthouse tip no longer shows on a wiper question",
    "what": "In a Menelaus ratio question, the working now ends on the final, simplest ratio instead of a middle calculation. In a lesson about a car wiper, the tip about a different (lighthouse) mistake no longer appears; the lesson keeps the example its tip was written for.",
    "links": [
@@ -635,7 +656,9 @@
   },
   {
    "date": "2026-12-02",
-   "status": "waiting for approval",
+   "status": "live",
+   "pr": 449,
+   "commit": "b8e349e20c4ad4afe22e06604f26160cc62db0f0",
    "title": "Every number in the working now comes from the question or an earlier step, two numbers at a time",
    "what": "In 103 kinds of question, each step now uses only numbers the child can see in the question or got in an earlier step, and adds or multiplies just two numbers at a time. Before, a step could use a number worked out out of sight (the 7 in \"3 × 7\" when renaming sixths as 42nds is 42 ÷ 6) or add five numbers at once. Now the hidden number is its own step (42 ÷ 6 = 7), and long sums are running totals, so the step-by-step help can ask the child each small calculation and find exactly which one went wrong. The help also never says the answer in a hint any more: hints that named the answer by coincidence fell from 37 to 2 in these question types, and help that was only one step fell from 1,080 to 550. The questions themselves are unchanged: 101,975 compared before and after.",
    "links": [
@@ -663,7 +686,9 @@
   },
   {
    "date": "2026-12-02",
-   "status": "waiting for approval",
+   "status": "live",
+   "pr": 449,
+   "commit": "b8e349e20c4ad4afe22e06604f26160cc62db0f0",
    "title": "Help now asks for the whole number and the remainder in a division, and recovery checks that step",
    "what": "Steps like \"220 seconds hold 3 groups of 60\" or \"57 ÷ 21 leaves remainder 15\" were only shown in the step-by-step help; now the child types the number (How many whole 60s are in 220?) and the box says whether it is right. When a child gets a question wrong, the app now also looks at these division steps: in Euclid's algorithm (Class 6 up), a slip in the long division is checked with a long-division question and, after two wrong, long division is taught. In Class 3 questions (minutes and seconds, paise to rupees) the step is read but long division is not asked, because it is taught from Class 4.",
    "links": [
@@ -763,7 +788,9 @@
   },
   {
    "date": "2026-12-01",
-   "status": "waiting for approval",
+   "status": "live",
+   "pr": 427,
+   "commit": "95f10a707a4a7fa1f04e9892496f177cc8444ad4",
    "title": "Class 10 rehearsal: a number for how often the app finds and fixes a struggling learner's real mistake",
    "what": "Until now we judged the app one fix at a time. Now simulated struggling Class 10 learners, each with one everyday arithmetic slip (a minus sign lost in a product, a negative subtracted wrongly, a carry or borrow dropped, the half dropped in a division, the decimal point left out, fractions added top and bottom), work sampled problems of every Class 10 skill. For each mistake we count whether the app found the real gap, taught that one skill and nothing else, and brought the learner back to solve the original problem alone. The headline number and a table by chapter are on the owner page beside the child lab; the full report, with the main reasons mistakes are not fixed, is in docs/audits/CLASS10_REHEARSAL.md. This only measures: nothing about how the app teaches has changed.",
    "links": [
@@ -1417,7 +1444,9 @@
   },
   {
    "date": "2026-11-27",
-   "status": "built",
+   "status": "live",
+   "pr": 384,
+   "commit": "ecb855b44d3b156a8e401b55530c5d5870ef355c",
    "title": "Class 1–3: numbers counted by what they mean, not by how the question reads",
    "what": "Proposed, not live. A question's class now comes from the numbers its generator says it uses: quantities count, calendar years do not, and only real sequence questions are held to a growth limit. Digit cards (1, 5, 9), ₹10 for ₹6 and ₹2, a two-way table and a repeating 2, 5, 8 pattern go back to Class 1 (they were wrongly moved to Class 2 or 3 because their numbers happened to go up evenly). A ₹100 note in a coin picture, the ends of a number line the child reads, and estimates of 10,000 or more now count. 219 problems change class in all (657 screens).",
    "links": [
@@ -1517,7 +1546,9 @@
   },
   {
    "date": "2026-11-26",
-   "status": "built",
+   "status": "live",
+   "pr": 374,
+   "commit": "0bd5aeac908649d1fb2bffff1e0301692b434cf2",
    "title": "Tap-the-picture cards: a wrong tap says what is off and which way to go",
    "what": "On the 'On the picture' cards, a wrong tap used to repeat itself ('You chose row 1, column 2. That is the entry in row 1, column 2.'). Now it says what is off and which way to move: 'That is column 2. The row is right: you need column 3, 1 column to the right.' Points on a grid say the same: 'That is (2, 3). Go 1 step to the right, then 5 steps down.' Other pictures (circles, angles, Venn diagrams) keep naming the part tapped, without giving the answer away.",
    "links": [
@@ -1529,9 +1560,7 @@
      "label": "Matrix inverse (Class 12): On the picture",
      "href": "/year/#try-skill=MATH.matrices.adjoint-inverse"
     }
-   ],
-   "pr": null,
-   "commit": null
+   ]
   },
   {
    "date": "2026-11-26",
@@ -1601,7 +1630,9 @@
   },
   {
    "date": "2026-11-25",
-   "status": "built",
+   "status": "live",
+   "pr": 367,
+   "commit": "b2bd7fb04b4e56943b557ba80600dcfb876f754f",
    "title": "Sorting buttons: tap them into glass jars",
    "what": "Class 1 sorting is now the approved button design instead of sentences. Red and blue, big and small sewing buttons lie on a wooden table. The child taps Start; a finger shows one big button going into the jar ('one'), then 'Now you'. Each right tap flies a button into the jar and says the count; a wrong one shakes ('No. That one is small.'). Then 'red AND big' is sorted twice: all the red ones into jar 1, then the big ones out of those into jar 2 ('two buttons are red and big.'), with Again (under the jars, never over a button). Everything is spoken, lines never cut each other off, quick taps all count, and what to do is said again after 7 seconds of nothing. A sorting question's 'Break it down' in the lesson now shows the same sort with that question's own buttons, and 'there are 1' now reads 'there is 1'. Questions read aloud no longer end in a stray 'what' (\"which are big what\"). The 'Now you try' after it is now two more sorts with other buttons (one thing, then two), spoken, with no words to read; a sort with nothing refused counts as right the first time. 'Break it down' (the sort, and the lift) now scrolls the picture into view and starts it at once, so it is heard straight away; a reminder is cut short when the child taps.",
    "links": [
@@ -1609,13 +1640,13 @@
      "label": "Sorting by colour and size: Start here, Sort the buttons",
      "href": "/year/#try-skill=MATH.reasoning.sort-by-attribute"
     }
-   ],
-   "pr": null,
-   "commit": null
+   ]
   },
   {
    "date": "2026-11-25",
-   "status": "built",
+   "status": "live",
+   "pr": 365,
+   "commit": "5ff69a38b7153fb48efff65b933117053e8ad85a",
    "title": "Absolute value: a live number line instead of a still picture",
    "what": "In the polygon-area skill (Class 10–11), the Start here idea on the | | bars now has a number line the learner slides. A bar from 0 to the point shows its distance from 0 and reads |−4| = 4. The lift story and the 'removes a minus sign' shortcut are gone; the text now says plainly why the area formula needs the bars.",
    "links": [
@@ -1623,9 +1654,7 @@
      "label": "Polygon areas: Start here, The bars mean distance from 0",
      "href": "/year/#try-skill=MATH.coordinate.polygon-area"
     }
-   ],
-   "pr": null,
-   "commit": null
+   ]
   },
   {
    "date": "2026-11-25",
