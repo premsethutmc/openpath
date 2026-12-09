@@ -1400,7 +1400,7 @@ export const B10: Def[] = [
       const top = o === 2 ? a * c : a * d, bottom = o === 2 ? b * d : b * c;
       const steps: Step[] =
         o < 2
-          ? [...(L !== b && L !== d ? [op("op-lcm", "multiply", b, d / gcd(b, d), L)] : []), { id: "common", op: "rewrite", competency: "MATH.number.equivalent-fractions", inputs: [b, d], value: L }, op("top-1", "multiply", a, L / b, n1), op("top-2", "multiply", c, L / d, n2), op("tops", o ? "subtract" : "add", n1, n2, o ? n1 - n2 : n1 + n2), op("over", "divide", o ? n1 - n2 : n1 + n2, L, v), { id: "combine", op: "read fraction result", competency: RQ, inputs: [`${a}/${b}`, `${c}/${d}`], value: v }]
+          ? [...(L !== b && L !== d ? [op("op-lcm", "multiply", b, d / gcd(b, d), L)] : []), { id: "common", op: "rewrite", competency: "MATH.number.equivalent-fractions", inputs: [b, d], value: L }, op("top-1", "multiply", a, L / b, n1), op("top-2", "multiply", c, L / d, n2), op("tops", o ? "subtract" : "add", n1, n2, o ? n1 - n2 : n1 + n2), op("over", "divide", o ? n1 - n2 : n1 + n2, L, v), { id: "combine", op: "read fraction result", competency: "MATH.number.fraction-add", inputs: [`${a}/${b}`, `${c}/${d}`], value: v }]
           : o === 2
             ? [op("tops", "multiply", a, c, top), op("bottoms", "multiply", b, d, bottom), op("over", "divide", top, bottom, v), { id: "multiply", op: "read fraction product", competency: RQ, inputs: [`${a}/${b}`, `${c}/${d}`], value: v }]
             : [{ id: "flip", op: "reciprocal", competency: RQ, inputs: [`${c}/${d}`], value: d / c }, op("tops", "multiply", a, d, top), op("bottoms", "multiply", b, c, bottom), op("over", "divide", top, bottom, v), { id: "multiply", op: "read fraction product", competency: RQ, inputs: [`${a}/${b}`, `${d}/${c}`], value: v }];
@@ -2806,7 +2806,7 @@ export const B10: Def[] = [
         // arith-ops@1: the whole number as parts of size 1/q, then the s parts added or taken away, then simplified
         const from = t === 2 ? p : p + 1, top = t === 2 ? from * q + s : from * q - s;
         const ops = [...(from !== 0 ? [opStep("op-whole", "multiply", RQ, from, q), opStep(t === 2 ? "op-move-right" : "op-move-left", t === 2 ? "add" : "subtract", RQ, from * q, s)] : []), ...reduceOps("op-simplify", RQ, top, q)];
-        return { steps: [...ops, { id: "mark", op: t === 2 ? "add" : "subtract", competency: RQ, inputs: [t === 2 ? p : p + 1, `${s}/${q}`], value: v }], answer: v };
+        return { steps: [...ops, { id: "mark", op: t === 2 ? "add" : "subtract", competency: "MATH.number.fraction-add", inputs: [t === 2 ? p : p + 1, `${s}/${q}`], value: v }], answer: v };
       }
       const v = (p / q + s / t) / 2;
       // arith-ops@1: over a common denominator, the tops added, the bottom doubled (halving), then simplified
@@ -2815,7 +2815,7 @@ export const B10: Def[] = [
       return {
         steps: [
           ...ops,
-          { id: "sum", op: "add", competency: RQ, inputs: [`${p}/${q}`, `${s}/${t}`], value: p / q + s / t },
+          { id: "sum", op: "add", competency: "MATH.number.fraction-add", inputs: [`${p}/${q}`, `${s}/${t}`], value: p / q + s / t },
           { id: "half", op: "divide", competency: RQ, inputs: [p / q + s / t, 2], value: v },
         ],
         answer: v,

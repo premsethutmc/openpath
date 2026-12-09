@@ -27,6 +27,13 @@ describe("arithmetic inside another problem", () => {
     expect(questionSupports("gen:aastsub:2,86", learner(3).state().records).map(s => s.id)).toContain("MATH.number.subtraction-regroup");
   });
 
+  test("a rational midpoint uses fraction addition and a rational product keeps its own method", () => {
+    const id = "gen:ajrline:1,-3,2,1,9";
+    expect(questionSupports(id, learner(9).state().records).map(s => s.id)).toContain("MATH.number.fraction-add");
+    const product = problemOf("gen:ajrq:8,9,-1,8,2")!;
+    expect(product.steps.some(s => s.competency === "MATH.number.fraction-add")).toBe(false);
+  });
+
   test("a borrow between four-digit endpoints is a column subtraction", () => {
     const q = problemOf("gen:adbetw:8896,4")!;
     expect(q.steps[0]).toMatchObject({ inputs: [8900, 8896], value: 4, competency: "MATH.number.multi-digit-add-subtract" });
