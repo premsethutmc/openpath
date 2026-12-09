@@ -19,6 +19,56 @@
    ]
   },
   {
+   "date": "2026-12-09",
+   "status": "waiting for approval",
+   "title": "Worked examples for carrying and for subtracting a negative",
+   "what": "Two new worked lessons, each shown only to a child who got that very step wrong. A child who forgets to carry in column addition now sees 388 + 516 worked column by column with both carries, instead of a subtraction example. A child who subtracts a negative number wrongly now sees 15 − (−19) worked as 15 + 19 = 34, instead of an example adding two negatives. Each lesson's practice and check are the same kind of step.",
+   "links": [
+    {
+     "label": "Column addition with a carry",
+     "href": "/year/#try-skill=MATH.number.multi-digit-add-subtract"
+    },
+    {
+     "label": "Subtracting a negative number",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Owner review",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "status": "live",
+   "commit": "1288f94a8805c1603b123a52f2141fcf83057ac0",
+   "pr": 500,
+   "title": "Recovery keeps teaching the step the child got wrong",
+   "what": "When the first lessons on a failed multiplication or sign step do not help, the next one is still about that step: no more times-table reminder after a failed long multiplication, and no quotient-sign card after a failed signed product; a lesson already shown is not shown again as a different explanation. A child who adds numbers of different signs, such as (−85) + 60, now sees an example with different signs instead of two negatives. After a lesson on multiplying signed numbers, OpenPath no longer checks with a product of two negatives such as −13 × (−9), which comes out right even with the sign slip. Frustum working steps show π as 22/7 instead of 3.142857142857143.",
+   "links": [
+    {
+     "label": "Multi-digit multiplication",
+     "href": "/year/#try-skill=MATH.number.multi-multiplication"
+    },
+    {
+     "label": "Adding signed numbers",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Multiplying signed numbers",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    },
+    {
+     "label": "Frustum",
+     "href": "/year/#try-skill=MATH.measurement.frustum"
+    },
+    {
+     "label": "Owner review",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
    "date": "2026-12-08",
    "status": "live",
    "commit": "a28f35a22ee16c9518562cb439150bcd743c1b3d",
@@ -218,7 +268,7 @@
    "commit": "ab71ab1fb49e8a20853e2d975b3e9ea667bd4c7e",
    "pr": 483,
    "title": "A wrong repeated-subtraction answer can be traced to plain subtraction",
-   "what": "In \u201ctake away 4 again and again\u201d questions, each take-away now counts as ordinary subtraction. When a child gets one wrong, recovery can check a small subtraction on its own, teach subtraction if that is the gap, and return to the question, instead of only reteaching division with remainders. In the Class 4 and Class 5 rehearsals, 12 of 16 simulated learners who count back from the starting number itself now recover; before, none of the 16 did. No other rehearsed case changed.",
+   "what": "In “take away 4 again and again” questions, each take-away now counts as ordinary subtraction. When a child gets one wrong, recovery can check a small subtraction on its own, teach subtraction if that is the gap, and return to the question, instead of only reteaching division with remainders. In the Class 4 and Class 5 rehearsals, 12 of 16 simulated learners who count back from the starting number itself now recover; before, none of the 16 did. No other rehearsed case changed.",
    "links": [
     {
      "label": "Try dividing by repeated subtraction",

@@ -1000,10 +1000,10 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | amcombv: Volume of a solid made of two or three basic solids | `MATH.measurement.combined-solids` | 300 | 0 | 34/191/75 | `a47dd68c` |
 | amcombs: Surface area of a combined solid (only the outside faces) | `MATH.measurement.combined-solids` | 295 | 0 | 44/67/184 | `58c57317` |
 | amrecast: Melting and recasting solids | `MATH.measurement.combined-solids` | 300 | 0 | 53/209/38 | `3246045d` |
-| amfrust: Volume and surface area of a frustum of a cone | `MATH.measurement.frustum` | 300 | 0 | 60/131/109 | `958be0d7` |
+| amfrust: Volume and surface area of a frustum of a cone | `MATH.measurement.frustum` | 300 | 0 | 60/131/109 | `5b56712c` |
 | amseg: Area of a segment of a circle | `MATH.measurement.sectors` | 122 | 0 | 40/21/61 | `8c042ecb` |
 | amclock: Area swept and distance travelled by a clock hand | `MATH.measurement.sectors` | 300 | 0 | 42/126/132 | `77f7b5c5` |
-| amsecinv: Finding the angle or radius of a sector | `MATH.measurement.sectors` | 212 | 0 | 68/72/72 | `7104d949` |
+| amsecinv: Finding the angle or radius of a sector | `MATH.measurement.sectors` | 212 | 0 | 68/72/72 | `459ff061` |
 | amrec: Writing a recurring decimal as a fraction | `MATH.number.real-numbers` | 400 | 0 | 8/328/64 | `9549dde1` |
 | amterm: Will the decimal terminate or recur? | `MATH.number.real-numbers` | 300 | 0 | 84/169/47 | `5544e6a0` |
 | amplaces: How many decimal places before a fraction terminates | `MATH.number.real-numbers` | 300 | 0 | 67/103/130 | `d3646556` |
