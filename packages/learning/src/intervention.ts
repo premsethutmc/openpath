@@ -1213,8 +1213,9 @@ function stepSignatures(qid: string, skill: string): string[] {
     const target = (c: string) => (graph.byId.has(c) ? graph.evidenceTarget(c) : c);
     let steps: ReturnType<typeof questionSteps> = [];
     try { steps = questionSteps(id); } catch { steps = []; }
-    // a step is on the skill by its own competency or by the arithmetic it uses (a matrix entry's product uses integer multiplication)
-    sigs = [...new Set(steps.filter((s) => target(s.competency) === skill || (!!s.uses && target(s.uses) === skill)).map((s) => opKey({ ...s, competency: skill }) ?? `${skill}|${s.op}`))];
+    // a step is on the skill by its own competency or by the arithmetic it uses (a matrix entry's product uses integer multiplication);
+    // a step that is not a calculation is told apart by what it works on ("A′ ∩ B′ (neither A nor B)" is not "A ∪ B")
+    sigs = [...new Set(steps.filter((s) => target(s.competency) === skill || (!!s.uses && target(s.uses) === skill)).map((s) => opKey({ ...s, competency: skill }) ?? `${skill}|${s.op}|${s.inputs.filter((x): x is string => typeof x === "string").map((x) => x.replace(/\d+/g, "#")).join(";")}`))];
     stepSigCache.set(key, sigs);
   }
   return sigs;
