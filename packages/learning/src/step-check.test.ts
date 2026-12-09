@@ -20,6 +20,45 @@ function learner(grade: number) {
   return { answer, rec, module, teach, state };
 }
 
+describe("arithmetic inside another problem", () => {
+  test("the three-digit story keeps its meaning and names the regrouping step", () => {
+    const q = problemOf("gen:aastsub:2,86")!;
+    expect(q.steps.map(s => s.competency)).toEqual(["MATH.number.subtraction", "MATH.number.subtraction-regroup"]);
+    expect(questionSupports("gen:aastsub:2,86", learner(3).state().records).map(s => s.id)).toContain("MATH.number.subtraction-regroup");
+  });
+
+  test("a rational midpoint uses fraction addition and a rational product keeps its own method", () => {
+    const id = "gen:ajrline:1,-3,2,1,9";
+    expect(questionSupports(id, learner(9).state().records).map(s => s.id)).toContain("MATH.number.fraction-add");
+    const product = problemOf("gen:ajrq:8,9,-1,8,2")!;
+    expect(product.steps.some(s => s.competency === "MATH.number.fraction-add")).toBe(false);
+  });
+
+  test("a two-step equation declares a regrouping only when needed and retains its division fact", () => {
+    const id = "gen:lin:3,4,9";
+    const steps = problemOf(id)!.steps;
+    expect(steps[0]).toMatchObject({ competency: "MATH.algebra.linear-equations", uses: "MATH.number.subtraction-regroup", inputs: [31, 4] });
+    expect(steps[1]).toMatchObject({ competency: "MATH.number.multiplication-tables", inputs: [27, 3] });
+    const supports = questionSupports("gen:lin:2,5,3", learner(7).state().records).map(s => s.id);
+    expect(problemOf("gen:lin:2,17,11")!.steps[0]).not.toHaveProperty("uses");
+    expect(supports).toContain("MATH.number.multiplication-tables");
+    expect(supports).not.toContain("MATH.number.fraction-add");
+  });
+
+  test("the circle work names a decimal product only where one is used", () => {
+    const step = (id: string, name: string) => problemOf(id)!.steps.find(s => s.id === name);
+    expect(step("gen:airing:16,4", "area")).toMatchObject({ inputs: ["3.14", 144], uses: "MATH.number.decimal-product" });
+    expect(step("gen:aiwheel:3,57,1", "cm")).toMatchObject({ inputs: ["75.24", 100], uses: "MATH.number.decimal-product" });
+    expect(step("gen:aiwheel:1,25,1", "cm")).not.toMatchObject({ uses: "MATH.number.decimal-product" });
+  });
+
+  test("a borrow between four-digit endpoints is a column subtraction", () => {
+    const q = problemOf("gen:adbetw:8896,4")!;
+    expect(q.steps[0]).toMatchObject({ inputs: [8900, 8896], value: 4, competency: "MATH.number.multi-digit-add-subtract" });
+    expect(questionSupports("gen:adbetw:8896,4", learner(4).state().records).map(s => s.id)).toContain("MATH.number.multi-digit-add-subtract");
+  });
+});
+
 describe("operation-tags@1", () => {
   test("a step is tagged by the operation it performs", () => {
     expect(arithmeticTag({ op: "multiply", inputs: [4, -20], value: -80 })).toBe(IM);
