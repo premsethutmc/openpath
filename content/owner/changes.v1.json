@@ -6,7 +6,7 @@
    "date": "2026-12-09",
    "status": "waiting for approval",
    "title": "Finding the subtraction inside a larger problem",
-   "what": "Recovery can check the carry or borrow in a three-digit story problem or a missing-number equation and the subtraction used to find a remainder or a gap between numbers. A rational-number sum or midpoint can lead back to adding fractions with a common denominator.",
+   "what": "Recovery can check the carry or borrow in a three-digit story problem or a missing-number equation and the subtraction used to find a remainder or a gap between numbers. A rational-number sum or midpoint can lead back to adding fractions with a common denominator. Ring areas and wheel distances can lead back to the decimal multiplication used in the calculation.",
    "links": [
     {
      "label": "Subtraction stories",
@@ -19,6 +19,10 @@
     {
      "label": "Rational numbers",
      "href": "/year/#try-skill=MATH.number.rational-numbers"
+    },
+    {
+     "label": "Circles and rings",
+     "href": "/year/#try-skill=MATH.measurement.circle-area"
     },
     {
      "label": "Owner rehearsal",

@@ -44,6 +44,13 @@ describe("arithmetic inside another problem", () => {
     expect(supports).not.toContain("MATH.number.fraction-add");
   });
 
+  test("the circle work names a decimal product only where one is used", () => {
+    const step = (id: string, name: string) => problemOf(id)!.steps.find(s => s.id === name);
+    expect(step("gen:airing:16,4", "area")).toMatchObject({ inputs: ["3.14", 144], uses: "MATH.number.decimal-product" });
+    expect(step("gen:aiwheel:3,57,1", "cm")).toMatchObject({ inputs: ["75.24", 100], uses: "MATH.number.decimal-product" });
+    expect(step("gen:aiwheel:1,25,1", "cm")).not.toMatchObject({ uses: "MATH.number.decimal-product" });
+  });
+
   test("a borrow between four-digit endpoints is a column subtraction", () => {
     const q = problemOf("gen:adbetw:8896,4")!;
     expect(q.steps[0]).toMatchObject({ inputs: [8900, 8896], value: 4, competency: "MATH.number.multi-digit-add-subtract" });
