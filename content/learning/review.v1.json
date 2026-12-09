@@ -404,6 +404,27 @@
    ]
   },
   {
+   "item": "family:aacstr",
+   "kind": "family",
+   "competency": "MATH.reasoning.explain-counting",
+   "family": "aacstr",
+   "version": "1.0.0",
+   "origin": "family",
+   "author": "OpenPath engineering (generator code, written with AI assistance)",
+   "contentHash": "03473064",
+   "state": "draft",
+   "history": [
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T11:35:47.307Z",
+     "contentHash": "03473064",
+     "note": "added"
+    }
+   ]
+  },
+  {
    "item": "family:aacups",
    "kind": "family",
    "competency": "MATH.measurement.non-standard-units",
@@ -9965,6 +9986,48 @@
    ]
   },
   {
+   "item": "family:afwhy",
+   "kind": "family",
+   "competency": "MATH.reasoning.winning-strategies",
+   "family": "afwhy",
+   "version": "1.0.0",
+   "origin": "family",
+   "author": "OpenPath engineering (generator code, written with AI assistance)",
+   "contentHash": "cd80e8bb",
+   "state": "draft",
+   "history": [
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T11:35:47.307Z",
+     "contentHash": "cd80e8bb",
+     "note": "added"
+    }
+   ]
+  },
+  {
+   "item": "family:afwin",
+   "kind": "family",
+   "competency": "MATH.reasoning.winning-strategies",
+   "family": "afwin",
+   "version": "1.0.0",
+   "origin": "family",
+   "author": "OpenPath engineering (generator code, written with AI assistance)",
+   "contentHash": "d94da8cc",
+   "state": "draft",
+   "history": [
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T11:35:47.307Z",
+     "contentHash": "d94da8cc",
+     "note": "added"
+    }
+   ]
+  },
+  {
    "item": "family:agbod",
    "kind": "family",
    "competency": "MATH.number.order-of-operations",
@@ -13952,6 +14015,48 @@
      "at": "2026-11-29T21:45:08.548Z",
      "contentHash": "6ef3f0f7",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    }
+   ]
+  },
+  {
+   "item": "family:airrn",
+   "kind": "family",
+   "competency": "MATH.number.irrationality-proofs",
+   "family": "airrn",
+   "version": "1.0.0",
+   "origin": "family",
+   "author": "OpenPath engineering (generator code, written with AI assistance)",
+   "contentHash": "36456053",
+   "state": "draft",
+   "history": [
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T11:35:47.307Z",
+     "contentHash": "36456053",
+     "note": "added"
+    }
+   ]
+  },
+  {
+   "item": "family:airrs",
+   "kind": "family",
+   "competency": "MATH.number.irrationality-proofs",
+   "family": "airrs",
+   "version": "1.0.0",
+   "origin": "family",
+   "author": "OpenPath engineering (generator code, written with AI assistance)",
+   "contentHash": "44973ccb",
+   "state": "draft",
+   "history": [
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T11:35:47.307Z",
+     "contentHash": "44973ccb",
+     "note": "added"
     }
    ]
   },
@@ -30725,6 +30830,27 @@
      "at": "2026-10-20T12:07:21.717Z",
      "contentHash": "6db9052a",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    }
+   ]
+  },
+  {
+   "item": "family:asjust",
+   "kind": "family",
+   "competency": "MATH.reasoning.synthesis",
+   "family": "asjust",
+   "version": "1.0.0",
+   "origin": "family",
+   "author": "OpenPath engineering (generator code, written with AI assistance)",
+   "contentHash": "3f65b71a",
+   "state": "draft",
+   "history": [
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T11:35:47.307Z",
+     "contentHash": "3f65b71a",
+     "note": "added"
     }
    ]
   },
@@ -56464,7 +56590,7 @@
    "competency": "MATH.number.irrationality-proofs",
    "origin": "authored",
    "author": "OpenPath (written with AI assistance; not educator-reviewed)",
-   "contentHash": "f193d978",
+   "contentHash": "91966230",
    "state": "draft",
    "history": [
     {
@@ -56481,6 +56607,14 @@
      "role": "engineer",
      "at": "2026-11-22T04:41:09.979Z",
      "contentHash": "f193d978",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T11:35:47.307Z",
+     "contentHash": "91966230",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -61337,6 +61471,25 @@
    ]
   },
   {
+   "item": "module:MATH.reasoning.explain-counting",
+   "kind": "module",
+   "competency": "MATH.reasoning.explain-counting",
+   "origin": "synthesised",
+   "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+   "contentHash": "0b6240cd",
+   "state": "draft",
+   "history": [
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T11:35:47.307Z",
+     "contentHash": "0b6240cd",
+     "note": "added"
+    }
+   ]
+  },
+  {
    "item": "module:MATH.reasoning.logic",
    "kind": "module",
    "competency": "MATH.reasoning.logic",
@@ -62120,6 +62273,25 @@
    ]
   },
   {
+   "item": "module:MATH.reasoning.synthesis",
+   "kind": "module",
+   "competency": "MATH.reasoning.synthesis",
+   "origin": "synthesised",
+   "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+   "contentHash": "6dbd4037",
+   "state": "draft",
+   "history": [
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T11:35:47.307Z",
+     "contentHash": "6dbd4037",
+     "note": "added"
+    }
+   ]
+  },
+  {
    "item": "module:MATH.reasoning.systematic-enumeration",
    "kind": "module",
    "competency": "MATH.reasoning.systematic-enumeration",
@@ -62192,7 +62364,7 @@
    "competency": "MATH.reasoning.winning-strategies",
    "origin": "authored",
    "author": "OpenPath (written with AI assistance; not educator-reviewed)",
-   "contentHash": "07a16d8d",
+   "contentHash": "51c3b95a",
    "state": "draft",
    "history": [
     {
@@ -62217,6 +62389,14 @@
      "role": "engineer",
      "at": "2026-11-26T17:05:26.047Z",
      "contentHash": "07a16d8d",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T11:35:47.307Z",
+     "contentHash": "51c3b95a",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]

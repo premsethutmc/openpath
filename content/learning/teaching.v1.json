@@ -4886,6 +4886,16 @@
    ]
   },
   {
+   "item": "card:MATH.reasoning.explain-counting",
+   "kind": "card",
+   "competency": "MATH.reasoning.explain-counting",
+   "title": "Explain a counting strategy",
+   "hash": "7c59b3d4",
+   "source": "rule",
+   "from": "lesson",
+   "classes": []
+  },
+  {
    "item": "card:MATH.reasoning.logic",
    "kind": "card",
    "competency": "MATH.reasoning.logic",
@@ -5079,6 +5089,16 @@
     "ICSE 1",
     "CBSE 2"
    ]
+  },
+  {
+   "item": "card:MATH.reasoning.synthesis",
+   "kind": "card",
+   "competency": "MATH.reasoning.synthesis",
+   "title": "Justify multi-concept problem solutions",
+   "hash": "cc1fba89",
+   "source": "rule",
+   "from": "lesson",
+   "classes": []
   },
   {
    "item": "card:MATH.reasoning.systematic-enumeration",
@@ -6009,6 +6029,16 @@
     "CBSE 1",
     "CBSE 2"
    ]
+  },
+  {
+   "item": "help:aacstr",
+   "kind": "help",
+   "competency": "MATH.reasoning.explain-counting",
+   "title": "Quick ways to count",
+   "hash": "f6cabebc",
+   "source": "rule",
+   "from": "steps",
+   "classes": []
   },
   {
    "item": "help:aacups",
@@ -11143,6 +11173,30 @@
    ]
   },
   {
+   "item": "help:afwhy",
+   "kind": "help",
+   "competency": "MATH.reasoning.winning-strategies",
+   "title": "Who wins, and why the strategy always works",
+   "hash": "df691824",
+   "source": "rule",
+   "from": "steps",
+   "classes": [
+    "CBSE 6"
+   ]
+  },
+  {
+   "item": "help:afwin",
+   "kind": "help",
+   "competency": "MATH.reasoning.winning-strategies",
+   "title": "The winning move: answer your friend, or race to a number",
+   "hash": "6dbd79b0",
+   "source": "rule",
+   "from": "steps",
+   "classes": [
+    "CBSE 6"
+   ]
+  },
+  {
    "item": "help:agbod",
    "kind": "help",
    "competency": "MATH.number.order-of-operations",
@@ -12983,6 +13037,34 @@
     "TN 7",
     "ICSE 8",
     "TN 8",
+    "CBSE 9",
+    "ICSE 9",
+    "CBSE 10"
+   ]
+  },
+  {
+   "item": "help:airrn",
+   "kind": "help",
+   "competency": "MATH.number.irrationality-proofs",
+   "title": "Irrationality proofs in numbers: the prime that clashes, and a false step",
+   "hash": "cb47e0ac",
+   "source": "rule",
+   "from": "steps",
+   "classes": [
+    "CBSE 9",
+    "ICSE 9",
+    "CBSE 10"
+   ]
+  },
+  {
+   "item": "help:airrs",
+   "kind": "help",
+   "competency": "MATH.number.irrationality-proofs",
+   "title": "Irrationality proofs: the next line, and isolating the surd",
+   "hash": "83559d91",
+   "source": "rule",
+   "from": "steps",
+   "classes": [
     "CBSE 9",
     "ICSE 9",
     "CBSE 10"
@@ -20094,6 +20176,16 @@
     "ICSE 12",
     "TN 12"
    ]
+  },
+  {
+   "item": "help:asjust",
+   "kind": "help",
+   "competency": "MATH.reasoning.synthesis",
+   "title": "Justify a step in a multi-concept solution",
+   "hash": "df8f266d",
+   "source": "rule",
+   "from": "steps",
+   "classes": []
   },
   {
    "item": "help:aslang",

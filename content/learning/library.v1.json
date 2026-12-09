@@ -77248,6 +77248,337 @@
      "gen:aqogive:1,4,7,3"
     ]
    }
+  },
+  {
+   "competency": "MATH.reasoning.explain-counting",
+   "title": "Quick ways to count",
+   "chapter": [
+    {
+     "title": "Quick ways to count",
+     "text": [
+      "There are quick ways to count. When things come in equal groups, count in 2s, 5s or 10s. When you already know how many are in one part, say that number and count on. However you count, the same things give the same number."
+     ],
+     "math": [
+      "The dots in the picture are in rows of 10. Count them in 10s. How many dots are there?",
+      "One more row: 10 + 10 = 20",
+      "One more row: 20 + 10 = 30"
+     ],
+     "widget": {
+      "type": "dots",
+      "count": 30,
+      "perRow": 10
+     },
+     "tip": "The rows were counted, not the dots. Each row has 10 dots, so say 10, 20, 30 … one row at a time.",
+     "role": "concept",
+     "instance": "gen:aacstr:0,10,3"
+    }
+   ],
+   "diagnostics": [
+    "gen:aacstr:0,10,4",
+    "gen:aacstr:1,8,4",
+    "gen:aacstr:3,0,6"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "The method",
+       "text": [
+        "For groups, touch one group at a time and say the next number: 2, 4, 6, 8. To count on, say the number you know, then count one more for each new thing: 7 … 8, 9, 10."
+       ],
+       "math": [
+        "Anu counts the dots in the picture from left to right and gets 9. Ravi counts the same dots from right to left. What number does Ravi get?",
+        "The same dots, so the same number: 9"
+       ],
+       "widget": {
+        "type": "dots",
+        "count": 9,
+        "perRow": 9
+       },
+       "role": "worked-example",
+       "instance": "gen:aacstr:3,0,9"
+      }
+     ],
+     "guided": "gen:aacstr:2,4,9",
+     "check": "gen:aacstr:3,0,5"
+    },
+    {
+     "id": "hop_on",
+     "title": "Hop along the number line",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Hop along the number line",
+       "text": [
+        "Put your finger on the number you know.",
+        "Hop one step for each new thing, and say each number you land on.",
+        "The last number you land on is how many there are."
+       ],
+       "math": [
+        "There are 12 mangoes in the bag. The dots in the picture are the mangoes next to the bag. Start at 12 and count on. How many mangoes are there in all?",
+        "Count on one: 12 + 1 = 13",
+        "Count on one: 13 + 1 = 14"
+       ],
+       "widget": {
+        "type": "numberline",
+        "from": 10,
+        "to": 15,
+        "jumps": [
+         [
+          12,
+          13
+         ],
+         [
+          13,
+          14
+         ]
+        ]
+       },
+       "role": "strategy",
+       "instance": "gen:aacstr:1,12,2"
+      }
+     ],
+     "guided": "gen:aacstr:2,4,8",
+     "check": "gen:aacstr:3,1,14:mc"
+    },
+    {
+     "id": "groups",
+     "title": "Count the groups, not the dots",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Count the groups, not the dots",
+       "text": [
+        "Look at one row. How many dots are in it?",
+        "Say that number for the first row, then add the same again for every next row.",
+        "Say the numbers out loud: they make a pattern."
+       ],
+       "math": [
+        "The dots in the picture are in rows of 2. Count them in 2s. How many dots are there?",
+        "One more row: 2 + 2 = 4",
+        "One more row: 4 + 2 = 6",
+        "One more row: 6 + 2 = 8",
+        "One more row: 8 + 2 = 10",
+        "One more row: 10 + 2 = 12"
+       ],
+       "widget": {
+        "type": "dots",
+        "count": 12,
+        "perRow": 2
+       },
+       "role": "strategy",
+       "instance": "gen:aacstr:0,2,6"
+      }
+     ],
+     "guided": "gen:aacstr:2,8,2",
+     "check": "gen:aacstr:3,1,15"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "role": "misconception",
+       "instance": "gen:aacstr:3,0,8",
+       "title": "A common wrong answer",
+       "text": [
+        "A question: “Anu counts the dots in the picture from left to right and gets 8. Ravi counts the same dots from right to left. What number does Ravi get?” A common wrong answer is 9.",
+        "One dot was counted twice. The same dots give the same number from either end."
+       ],
+       "math": [
+        "Not 9, but 8"
+       ]
+      }
+     ],
+     "guided": "gen:aacstr:2,8,5",
+     "check": "gen:aacstr:0,2,10:mc"
+    }
+   ],
+   "practice": [
+    "gen:aacstr:2,8,4",
+    "gen:aacstr:3,1,10:mc",
+    "gen:aacstr:3,1,11"
+   ],
+   "transfer": [
+    "gen:aacstr:3,1,12:w"
+   ],
+   "retention": [
+    "gen:aacstr:0,10,5",
+    "gen:aacstr:0,10,2:mc"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "aacstr",
+    "version": "1.0.0"
+   },
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "aacstr",
+    "seed": [
+     0,
+     10,
+     3
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:aacstr:0,10,3",
+     "gen:aacstr:3,0,8",
+     "gen:aacstr:3,0,9"
+    ]
+   }
+  },
+  {
+   "competency": "MATH.reasoning.synthesis",
+   "title": "Justify a step in a multi-concept solution",
+   "chapter": [
+    {
+     "title": "Justify a step in a multi-concept solution",
+     "text": [
+      "A solution that joins several ideas is only as good as the reason for each step. Name the rule that makes the step true: the sign of f″ for a maximum or minimum, the sign of y for an area, the determinant and the right-hand sides for a system. A few examples that work never prove a claim for all cases. One that fails disproves it."
+     ],
+     "math": [
+      "A student checks n = 0, 1 and 2 and claims: \"n² + n + 5 is prime for every whole number n.\" Which value of n shows the claim is false?",
+      "n × n = 5 × 5 = 25",
+      "Add n: 25 + 5 = 30",
+      "Add 5: 30 + 5 = 35",
+      "35 = 5 × 7, so it is not prime",
+      "So the option that matches is the answer"
+     ],
+     "tip": "That n gives a prime, so it agrees with the claim. Look for an n where n² + n + 5 has a factor.",
+     "role": "concept",
+     "instance": "gen:asjust:3,0,1,0"
+    }
+   ],
+   "diagnostics": [
+    "gen:asjust:0,1,1,3",
+    "gen:asjust:1,6,8,0",
+    "gen:asjust:2,5,4,2"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "The method",
+       "text": [
+        "For each step ask: which rule allows it, and is that rule's condition true here? Work the condition out (f″ at the point, where y changes sign, the determinant, a factor) and keep the option whose conclusion and reason both fit."
+       ],
+       "math": [
+        "A solution looks at the equations x + 2y = 3 and 4x + 8y = 13. Which conclusion is correct, with the right reason?",
+        "2 × 4 = 8",
+        "Determinant: 8 − 8 = 0",
+        "The first equation times 4 has right side 3 × 4 = 12",
+        "The right sides are different",
+        "So the option that matches is the answer"
+       ],
+       "role": "worked-example",
+       "instance": "gen:asjust:2,2,4,7"
+      }
+     ],
+     "guided": "gen:asjust:2,5,4,6",
+     "check": "gen:asjust:2,5,4,1"
+    },
+    {
+     "id": "check_the_condition",
+     "title": "Check the rule's condition",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Check the rule's condition",
+       "text": [
+        "Every rule has a condition: f″(x₀) > 0 for a minimum, y ≥ 0 for ∫ to be the area, det ≠ 0 for one solution.",
+        "Work the condition out with the numbers of the question.",
+        "A reason whose condition you have not checked is not a reason."
+       ],
+       "math": [
+        "A solution looks at the equations x + 2y = 3 and 4x + 9y = 13. Which conclusion is correct, with the right reason?",
+        "2 × 4 = 8",
+        "Determinant: 9 − 8 = 1",
+        "So the option that matches is the answer"
+       ],
+       "role": "strategy",
+       "instance": "gen:asjust:2,2,4,6"
+      }
+     ],
+     "guided": "gen:asjust:2,5,4,7",
+     "check": "gen:asjust:1,2,7,0"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "role": "misconception",
+       "instance": "gen:asjust:2,5,4,5",
+       "title": "A common wrong answer",
+       "text": [
+        "A question: “A solution looks at the equations x + 5y = 2 and 4x + 20y = 8. Which conclusion is correct, with the right reason?” A common wrong answer is “No solution: the determinant is 0 and the two equations contradict each other”.",
+        "A determinant of 0 alone does not decide between no solution and infinitely many. Compare the right-hand sides too."
+       ],
+       "math": [
+        "Not “No solution: the determinant is 0 and the two equations contradict each other”, but “Infinitely many solutions: the determinant is 0 and one equation is a multiple of the other”"
+       ]
+      }
+     ],
+     "guided": "gen:asjust:2,5,4,8",
+     "check": "gen:asjust:3,3,2,0"
+    }
+   ],
+   "practice": [
+    "gen:asjust:2,2,4,0",
+    "gen:asjust:1,4,7,0",
+    "gen:asjust:0,2,1,0"
+   ],
+   "transfer": [
+    "gen:asjust:0,2,1,1:w"
+   ],
+   "retention": [
+    "gen:asjust:2,5,4,3",
+    "gen:asjust:2,5,4,4"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "asjust",
+    "version": "1.0.0"
+   },
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "asjust",
+    "seed": [
+     3,
+     0,
+     1,
+     0
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:asjust:3,0,1,0",
+     "gen:asjust:2,5,4,5",
+     "gen:asjust:2,2,4,7"
+    ]
+   }
   }
  ],
  "authoredPools": {
@@ -77495,9 +77826,37 @@
     }
    ]
   },
+  "MATH.number.irrationality-proofs": {
+   "family": "airrn",
+   "version": "1.0.0",
+   "pools": [
+    {
+     "family": "airrn",
+     "version": "1.0.0"
+    },
+    {
+     "family": "airrs",
+     "version": "1.0.0"
+    }
+   ]
+  },
   "MATH.reasoning.mathematical-induction": {
    "family": "aind",
    "version": "1.0.0"
+  },
+  "MATH.reasoning.winning-strategies": {
+   "family": "afwin",
+   "version": "1.0.0",
+   "pools": [
+    {
+     "family": "afwin",
+     "version": "1.0.0"
+    },
+    {
+     "family": "afwhy",
+     "version": "1.0.0"
+    }
+   ]
   },
   "MATH.statistics.evaluate-data-displays": {
    "family": "akbarpct",

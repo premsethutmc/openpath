@@ -62906,6 +62906,136 @@
    ]
   },
   {
+   "id": "MATH.reasoning.explain-counting#chapter",
+   "subject": "mathematics",
+   "competency": "MATH.reasoning.explain-counting",
+   "strategy": "chapter",
+   "intervention": "conceptual",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:80fa8d94813a376a4fa95d7def9120b1d64d09a9b10213010cc120c4e2ebb2f0",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-09T11:37:16.438Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MATH.reasoning.explain-counting#groups",
+   "subject": "mathematics",
+   "competency": "MATH.reasoning.explain-counting",
+   "strategy": "groups",
+   "intervention": "conceptual",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:29440a8efc851a6186e30c401a7ccb765cbaa6e5c339955cf78a303803f90035",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-09T11:37:16.438Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MATH.reasoning.explain-counting#hop_on",
+   "subject": "mathematics",
+   "competency": "MATH.reasoning.explain-counting",
+   "strategy": "hop_on",
+   "intervention": "procedural",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:c4546d64d2ea584a0155ae03a599a8d8fd0c3810cd4361adbacc8befd9132859",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-09T11:37:16.438Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MATH.reasoning.explain-counting#spot_the_mistake",
+   "subject": "mathematics",
+   "competency": "MATH.reasoning.explain-counting",
+   "strategy": "spot_the_mistake",
+   "intervention": "procedural",
+   "misconceptionSpecific": true,
+   "addresses": "counted-twice",
+   "revisions": [
+    {
+     "contentHash": "sha256:d1a0bc75ef4ddcbe99c26f160252e33cb8c96a107cd5daf2340ea2a2c796dcfb",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-09T11:37:16.438Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MATH.reasoning.explain-counting#worked_steps",
+   "subject": "mathematics",
+   "competency": "MATH.reasoning.explain-counting",
+   "strategy": "worked_steps",
+   "intervention": "procedural",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:9ddd5ca6b2aa1d39ebcff62e670fe9598466c58737fc513b7b70d9b7912a6fd2",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-09T11:37:16.437Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    }
+   ]
+  },
+  {
    "id": "MATH.reasoning.logic#chapter",
    "subject": "mathematics",
    "competency": "MATH.reasoning.logic",
@@ -65455,6 +65585,110 @@
       "source": "registry",
       "by": "explanation-review sync",
       "at": "2026-10-31T05:23:17.250Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MATH.reasoning.synthesis#chapter",
+   "subject": "mathematics",
+   "competency": "MATH.reasoning.synthesis",
+   "strategy": "chapter",
+   "intervention": "conceptual",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:5468df3b84f0138dc1d93e4ba63671b985248aea7817bb9dab864ef6fdf010e2",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-09T11:37:16.440Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MATH.reasoning.synthesis#check_the_condition",
+   "subject": "mathematics",
+   "competency": "MATH.reasoning.synthesis",
+   "strategy": "check_the_condition",
+   "intervention": "conceptual",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:b6cce22ef378e8837491762b294808d65814cf47150baada62bd2b91c6e7ed4c",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-09T11:37:16.439Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MATH.reasoning.synthesis#spot_the_mistake",
+   "subject": "mathematics",
+   "competency": "MATH.reasoning.synthesis",
+   "strategy": "spot_the_mistake",
+   "intervention": "conceptual",
+   "misconceptionSpecific": true,
+   "addresses": "det-zero-is-none",
+   "revisions": [
+    {
+     "contentHash": "sha256:8478eeb5ce9b497e7ed214822698d6f1b1de6f515e7d6014ed33b35090750cf6",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-09T11:37:16.440Z",
+      "note": "registered: not yet screened or reviewed"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MATH.reasoning.synthesis#worked_steps",
+   "subject": "mathematics",
+   "competency": "MATH.reasoning.synthesis",
+   "strategy": "worked_steps",
+   "intervention": "procedural",
+   "misconceptionSpecific": false,
+   "addresses": null,
+   "revisions": [
+    {
+     "contentHash": "sha256:e5c5254c12d229b39a3bddb41635fc5511be1145cbc61bf7d1d3f70dc5e26661",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-09T11:37:16.439Z",
       "note": "registered: not yet screened or reviewed"
      },
      "reviewerRole": "none",

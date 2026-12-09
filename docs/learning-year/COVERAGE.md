@@ -11,27 +11,27 @@ One status per competency of the 200-competency graph (which is itself only a st
 | Status | Competencies |
 |---|---|
 | Complete and educator-approved | 0/347 (0%) |
-| Complete, awaiting review | 337/347 (97%) |
-| Partially supported | 8/347 (2%) |
-| Unsupported question type | 1/347 (0%) |
-| No content | 1/347 (0%) |
+| Complete, awaiting review | 341/347 (98%) |
+| Partially supported | 6/347 (2%) |
+| Unsupported question type | 0/347 (0%) |
+| No content | 0/347 (0%) |
 
 By grade:
 
 | Grade | Complete and educator-approved | Complete, awaiting review | Partially supported | Unsupported question type | No content |
 |---|---|---|---|---|---|
-| 1 | 0 | 18 | 0 | 0 | 1 |
+| 1 | 0 | 19 | 0 | 0 | 0 |
 | 2 | 0 | 24 | 0 | 0 | 0 |
 | 3 | 0 | 27 | 0 | 0 | 0 |
 | 4 | 0 | 34 | 0 | 0 | 0 |
 | 5 | 0 | 45 | 0 | 0 | 0 |
-| 6 | 0 | 37 | 2 | 0 | 0 |
+| 6 | 0 | 38 | 1 | 0 | 0 |
 | 7 | 0 | 47 | 1 | 0 | 0 |
 | 8 | 0 | 43 | 1 | 0 | 0 |
-| 9 | 0 | 27 | 3 | 0 | 0 |
-| 10 | 0 | 44 | 2 | 0 | 0 |
+| 9 | 0 | 28 | 2 | 0 | 0 |
+| 10 | 0 | 45 | 1 | 0 | 0 |
 | 11 | 0 | 55 | 0 | 0 | 0 |
-| 12 | 0 | 70 | 0 | 1 | 0 |
+| 12 | 0 | 71 | 0 | 0 | 0 |
 
 Every competency that has some content:
 
@@ -53,6 +53,7 @@ Every competency that has some content:
 | Compose tens and ones (`MATH.number.place-value-tens`) | 1–1 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aatens draft, aadigit draft, aagreat draft, aaword draft, aabund draft, aaname draft). |
 | Find differences within 20 (`MATH.number.subtraction`) | 1–1 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aasub draft, aamore draft, aastsub draft, aasensub draft). |
 | Use zero in operations (`MATH.number.zero`) | 1–1 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aazero draft, aamul01 draft). |
+| Explain a counting strategy (`MATH.reasoning.explain-counting`) | 1–1 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aacstr draft). |
 | Sort and match objects by attributes (`MATH.reasoning.sort-by-attribute`) | 1–2 | Complete, awaiting review | Complete; awaiting educator review (module draft; families absort draft). |
 | Read simple picture counts (`MATH.statistics.picture-data`) | 1–1 | Complete, awaiting review | Complete; awaiting educator review (module draft; families abpic draft, abpicmore draft). |
 | Extend additive number patterns (`MATH.algebra.number-patterns`) | 2–2 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aacalpat draft, abseq draft, abmiss draft, abnine draft, abpascal draft). |
@@ -167,7 +168,7 @@ Every competency that has some content:
 | Formulate and test conjectures from number explorations (`MATH.reasoning.conjecture-testing`) | 6–8 | Complete, awaiting review | Complete; awaiting educator review (module draft; families akkap draft, akcollatz draft, akodd draft, akdig draft, akcolst draft). |
 | Justify divisibility tests (`MATH.reasoning.divisibility`) | 6–6 | Complete, awaiting review | Complete; awaiting educator review (module draft; families akdivd draft, akdsort draft, avrem draft). |
 | Solve number grid puzzles such as supercells and magic squares (`MATH.reasoning.number-grid-puzzles`) | 6–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families akmagic draft). |
-| Find and justify winning strategies in simple number games (`MATH.reasoning.winning-strategies`) | 6–6 | Partially supported | No question family: only the module's own questions, so a learner can run out. |
+| Find and justify winning strategies in simple number games (`MATH.reasoning.winning-strategies`) | 6–6 | Complete, awaiting review | Complete; awaiting educator review (module draft; families afwin draft, afwhy draft). |
 | Build frequency tables (`MATH.statistics.data-frequency`) | 6–6 | Complete, awaiting review | Complete; awaiting educator review (module draft; families akfreq draft, akgroup draft, akprim draft). |
 | Choose, design and critique data displays and infographics (`MATH.statistics.evaluate-data-displays`) | 6–8 | Complete, awaiting review | Complete; awaiting educator review (module draft; families akbarpct draft). |
 | Simplify linear expressions (`MATH.algebra.algebra-simplify`) | 7–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ahlike draft, ahsub draft, ahcoef draft, ahpyr draft). |
@@ -238,7 +239,7 @@ Every competency that has some content:
 | Calculate cone and sphere measures (`MATH.measurement.cones-spheres`) | 9–9 | Complete, awaiting review | Complete; awaiting educator review (module draft; families amcone draft, amconev draft, amsph draft, amshell draft). |
 | Calculate triangle area using Heron formula (`MATH.measurement.heron`) | 9–9 | Complete, awaiting review | Complete; awaiting educator review (module draft; families amheron draft, amherq draft). |
 | Calculate surface area and volume of pyramids (`MATH.measurement.pyramids`) | 9–11 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ampyrs draft, ampyrv draft, ampyrp draft). |
-| Prove that a number is irrational (`MATH.number.irrationality-proofs`) | 9–10 | Partially supported | No question family: only the module's own questions, so a learner can run out. |
+| Prove that a number is irrational (`MATH.number.irrationality-proofs`) | 9–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families airrn draft, airrs draft). |
 | Simplify radicals (`MATH.number.radicals`) | 9–9 | Complete, awaiting review | Complete; awaiting educator review (module draft; families surd draft, aesurop draft, aesurc draft, aerat draft, avfexp draft). |
 | Represent rational and irrational numbers (`MATH.number.real-numbers`) | 9–9 | Complete, awaiting review | Complete; awaiting educator review (module draft; families amrec draft, amterm draft, amplaces draft, amirr draft, amclass draft, amnline draft, amcyc draft, amdec draft, amrop draft). |
 | Construct irrational lengths such as sqrt n on the number line (`MATH.number.root-length-construction`) | 9–9 | Partially supported | No question family: only the module's own questions, so a learner can run out. |
@@ -374,6 +375,7 @@ Every competency that has some content:
 | Analyse discrete random variables (`MATH.probability.random-variables`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families atrvmean draft, atrvvar draft, atpmf draft). |
 | Apply the law of total probability over a partition (`MATH.probability.total-probability`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families attotal draft). |
 | Analyse compound statements with truth tables (`MATH.reasoning.propositional-logic`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families atrows draft, atclass draft, atstmt draft). |
+| Justify multi-concept problem solutions (`MATH.reasoning.synthesis`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families asjust draft). |
 | Test properties of binary operations (`MATH.sets-relations.binary-operations`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aqbinid draft, aqbinp draft, aqbinmod draft). |
 | Classify functions as one-one, onto or bijective (`MATH.sets-relations.function-types`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aqonto draft). |
 | Test relations for reflexivity, symmetry, transitivity and equivalence (`MATH.sets-relations.relation-properties`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aqrel draft, aqeqcl draft). |
@@ -383,7 +385,7 @@ Every competency that has some content:
 | Use dot and cross products (`MATH.vectors.products`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families atang draft, atproj draft, atcross draft, atvarea draft, atpara draft, attorq draft). |
 | Use scalar and vector triple products (`MATH.vectors.triple-products`) | 12–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families atstp draft, atcopl draft, atvtp draft, atvol draft). |
 
-Unsupported question type (1): Justify multi-concept problem solutions.
+Unsupported question type (0): .
 
 ## Question families (spec@1)
 
@@ -1508,29 +1510,35 @@ Unsupported question type (1): Justify multi-concept problem solutions.
 | afmkang: Making an angle on a protractor | `MATH.geometry.angle-measure` | 192 | 0 | 48/48/96 | `c53b0326` |
 | adbarmk: Drawing a bar graph from a table | `MATH.statistics.bar-charts` | 798 | 0 | 198/400/200 | `f0172fe2` |
 | aind: The inductive step, in numbers | `MATH.reasoning.mathematical-induction` | 107 | 0 | 50/40/17 | `1c0266f2` |
+| aacstr: Quick ways to count | `MATH.reasoning.explain-counting` | 138 | 0 | 107/31/0 | `03473064` |
+| afwin: The winning move: answer your friend, or race to a number | `MATH.reasoning.winning-strategies` | 136 | 0 | 41/65/30 | `d94da8cc` |
+| afwhy: Who wins, and why the strategy always works | `MATH.reasoning.winning-strategies` | 126 | 0 | 17/109/0 | `cd80e8bb` |
+| airrn: Irrationality proofs in numbers: the prime that clashes, and a false step | `MATH.number.irrationality-proofs` | 129 | 0 | 25/60/44 | `36456053` |
+| airrs: Irrationality proofs: the next line, and isolating the surd | `MATH.number.irrationality-proofs` | 240 | 0 | 16/112/112 | `44973ccb` |
+| asjust: Justify a step in a multi-concept solution | `MATH.reasoning.synthesis` | 277 | 0 | 12/88/177 | `3f65b71a` |
 
 ## Whole competency graph
 
 - Competencies (not counting micro-skills): **347**
-- With a complete learning module (validate@1): **345/347 (99%)**; with an incomplete module: 0; with none: 2
-- Modules: 345 (hand-written 24, synthesised from blueprints 321)
-- Problem families (generated questions with independent checks): 1120
-- Review registry (repository copy): draft 1461, submitted 3, changes_requested 0, rejected 0, approved 0, released 0 (families and modules)
+- With a complete learning module (validate@1): **347/347 (100%)**; with an incomplete module: 0; with none: 0
+- Modules: 347 (hand-written 24, synthesised from blueprints 323)
+- Problem families (generated questions with independent checks): 1126
+- Review registry (repository copy): draft 1469, submitted 3, changes_requested 0, rejected 0, approved 0, released 0 (families and modules)
 
 | Category | Competencies |
 |---|---|
-| Diagnostic questions | 345/347 (99%) |
-| Teaching strategies | 345/347 (99%) |
-| Practice (≥ 2) | 345/347 (99%) |
-| Independent assessment | 342/347 (99%) |
-| Retention check | 345/347 (99%) |
+| Diagnostic questions | 347/347 (100%) |
+| Teaching strategies | 347/347 (100%) |
+| Practice (≥ 2) | 347/347 (100%) |
+| Independent assessment | 343/347 (99%) |
+| Retention check | 347/347 (100%) |
 | Educator-approved | 0/347 (0%) |
 
 By grade (a competency spanning grades counts in each):
 
 | Grade | Competencies | Complete module | Incomplete module |
 |---|---|---|---|
-| 1 | 19 | 18 | 0 |
+| 1 | 19 | 19 | 0 |
 | 2 | 24 | 24 | 0 |
 | 3 | 27 | 27 | 0 |
 | 4 | 34 | 34 | 0 |
@@ -1541,7 +1549,7 @@ By grade (a competency spanning grades counts in each):
 | 9 | 30 | 30 | 0 |
 | 10 | 46 | 46 | 0 |
 | 11 | 55 | 55 | 0 |
-| 12 | 71 | 70 | 0 |
+| 12 | 71 | 71 | 0 |
 
 ## Sample releases
 
