@@ -1249,6 +1249,11 @@ function slippedStepCheck(m: Module, records: LearnerRecords, usual: string | nu
   const taught = records.teaching.filter((t) => t.competency === m.competency);
   const kindOfQ = (id: string) => problemOf(id.replace(/:(mc|w)$/, ""))?.family;
   const kinds = new Set([usual, ...slippedAnswers(records, taught.at(-1)!.at, taught.at(-2)?.at ?? "").filter((a) => stepSignatures(a.questionId, skill).some((x) => slipped.has(x))).map((a) => a.questionId)].filter((x): x is string => !!x).map(kindOfQ));
+  // the usual check is already the kind of question the learner slipped on: keep it. The rule is for a check of another kind that
+  // lacks the step (an LCM sum after an HCF-or-LCM word problem). Within the same kind, a harder check after every lesson only
+  // lengthens the way to a person for a learner the teaching does not help (child lab S24c: 16 questions became 22).
+  const slippedKinds = new Set(slippedAnswers(records, taught.at(-1)!.at, taught.at(-2)?.at ?? "").map((a) => kindOfQ(a.questionId)));
+  if (usual && slippedKinds.has(kindOfQ(usual))) return null;
   let best: string | null = null, bestScore = 0;
   if (m.pool) for (const id of gradeFirst(records, modulePhasePool(m, "check"))) {
     if (!kinds.has(kindOfQ(id)) || seen.has(exposureKey(id)) || quarantined(id) || !withinGrade(records, id) || !keyboardOffered(id) || question(id).competency !== m.competency || !ok(id)) continue;
