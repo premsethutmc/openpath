@@ -184,6 +184,11 @@ test("idea-figures@1: every still picture of an idea is drawn by the engine, pas
   assert.match(diagramProblems({ ...base, parts: [{ p: "segment", from: [10, 10], to: [110, 10], ticks: 1 }, { p: "segment", from: [10, 30], to: [150, 30], ticks: 1 }] }).join(), /not equal in length/);
   assert.match(diagramProblems({ ...base, parts: [{ p: "point", at: [500, 10] }] }).join(), /outside the box/);
   assert.equal(figureDraw({ ...base, parts: [{ p: "right", at: [50, 50], a: [100, 50], b: [90, 100] }] })?.as, "na");
+  // construction-arcs@1: a compass arc must stay in the box and turn forwards; a full circle is drawn as two halves
+  assert.match(diagramProblems({ ...base, parts: [{ p: "arc", at: [20, 100], r: 60, from: 90, to: 270 }] }).join(), /does not fit/);
+  assert.match(diagramProblems({ ...base, parts: [{ p: "arc", at: [150, 100], r: 40, from: 60, to: 30 }] }).join(), /turns from/);
+  const arc = figureDraw({ ...base, parts: [{ p: "arc", at: [150, 100], r: 40, from: 0, to: 360 }] });
+  assert.ok(arc?.as === "marks" && String(arc.marks[0].at.d).match(/ A /g)?.length === 2);
 });
 
 test("taught-lesson@1 and conic-tangent@1: a taught lesson moves a real ellipse, and every scene on a screen can reach its goal", () => {

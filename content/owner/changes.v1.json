@@ -4,6 +4,43 @@
  "entries": [
   {
    "date": "2026-12-09",
+   "status": "waiting for approval",
+   "pr": 512,
+   "title": "Compass constructions: questions a child cannot run out of",
+   "what": "The six ruler-and-compasses topics (Class 6 basic constructions, Class 7 triangles, Class 8 quadrilaterals, Class 9 bisectors and √n on the number line, Class 10 similar triangles to a scale) each get a large set of new questions, from about 100 to 400 per topic, instead of only the lesson's own handful. Each question shows the construction as a picture, with the compass arcs drawn, and asks what it gives or what comes next: how long AM is after bisecting AB, which radius to open the compasses to, the angle a bisector makes, which number √n the arc reaches, which point on the ray is joined to C. Every answer is checked by building the construction in coordinates and measuring it.",
+   "links": [
+    {
+     "label": "Class 6: basic constructions",
+     "href": "/year/#try-skill=MATH.geometry.basic-constructions"
+    },
+    {
+     "label": "Class 7: constructing triangles",
+     "href": "/year/#try-skill=MATH.geometry.construction-triangles"
+    },
+    {
+     "label": "Class 8: constructing quadrilaterals",
+     "href": "/year/#try-skill=MATH.geometry.construction-quadrilaterals"
+    },
+    {
+     "label": "Class 9: bisectors",
+     "href": "/year/#try-skill=MATH.geometry.constructions-bisectors"
+    },
+    {
+     "label": "Class 9: √n on the number line",
+     "href": "/year/#try-skill=MATH.number.root-length-construction"
+    },
+    {
+     "label": "Class 10: similar triangles to a scale",
+     "href": "/year/#try-skill=MATH.geometry.scaled-construction"
+    },
+    {
+     "label": "Owner review",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
    "status": "live",
    "commit": "05a323c096a417028b59eb014647024aabe5d0b8",
    "pr": 506,
