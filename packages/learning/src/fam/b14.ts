@@ -8,6 +8,7 @@
 import type { Bug, Def, InstanceTeaching, Step, Value, Visual } from "../family-kit";
 import { b1Object } from "../typed-contract.ts";
 import { fmt, gcd } from "../family-kit";
+import { workedStepSkill } from "../step-check";
 import { divisionFiled, runningSteps, stepModel } from "../step-model";
 import { evaluate, parse } from "../answer-types";
 
@@ -2838,7 +2839,14 @@ export const B14: Def[] = [
         return { steps: [step("largest", "compare", GM, [Math.max(...t.fs)], t.mode)], answer: t.mode };
       }
       const v = k === 1 ? 3 * (M + d) - 2 * M : k === 2 ? (M + 3 * d + 2 * M) / 3 : (3 * (M + d) - (M + 3 * d)) / 2;
-      return { steps: [step("relation", "rewrite", GM, [k], ["", "mode = 3 median − 2 mean", "median = (mode + 2 mean)/3", "mean = (3 median − mode)/2"][k]), step("evaluate", "evaluate", GM, [], dv(v))], answer: dv(v) };
+      // step-skill@3: the relation is worked one calculation at a time (3 × median, 2 × mean, then the sum or difference
+      // and the division), each labelled with the arithmetic it uses, so recovery can check the one that slipped
+      const calc = (id: string, op: "add" | "subtract" | "multiply" | "divide", a: number, b: number, r: number) => step(id, op, workedStepSkill(op, GM, a, b), [a, b], r);
+      const med = M + d, mode = M + 3 * d;
+      const work = k === 1 ? [calc("three-medians", "multiply", 3, med, 3 * med), calc("two-means", "multiply", 2, M, 2 * M), calc("evaluate", "subtract", 3 * med, 2 * M, v)]
+        : k === 2 ? [calc("two-means", "multiply", 2, M, 2 * M), calc("top", "add", mode, 2 * M, mode + 2 * M), calc("evaluate", "divide", mode + 2 * M, 3, v)]
+        : [calc("three-medians", "multiply", 3, med, 3 * med), calc("top", "subtract", 3 * med, mode, 3 * med - mode), calc("evaluate", "divide", 3 * med - mode, 2, v)];
+      return { steps: [step("relation", "rewrite", GM, [k], ["", "mode = 3 median − 2 mean", "median = (mode + 2 mean)/3", "mean = (3 median − mode)/2"][k]), ...work], answer: dv(v) };
     },
     // independent: kind 0 lists every observation and counts each value; kinds 1–3 check mode − mean = 3(median − mean)
     validate: (p, v) => {
@@ -2883,10 +2891,10 @@ export const B14: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "largest": ["The value with the largest frequency is the mode."], "relation": ["For moderately uneven data, mode ≈ 3 median − 2 mean links the three averages."], "evaluate": ["Putting in the known values gives the missing one."] };
+      const w: Record<string, string[]> = { "largest": ["The value with the largest frequency is the mode."], "relation": ["For moderately uneven data, mode ≈ 3 median − 2 mean links the three averages."], "three-medians": ["The relation uses three times the median, so that is worked out first."], "two-means": ["The relation uses twice the mean, so that is worked out first."], "top": ["The top of the fraction is worked out before dividing."], "evaluate": ["Putting in the known values gives the missing one."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "largest" ? `The largest frequency is ${s.inputs[0]}, for the value ${s.value}` : s.id === "relation" ? `Empirical relation: ${s.value}` : `So the answer is ${s.value}`),
+    explain: (s) => (s.id === "largest" ? `The largest frequency is ${s.inputs[0]}, for the value ${s.value}` : s.id === "relation" ? `Empirical relation: ${s.value}` : `${s.id === "three-medians" ? "3 × median" : s.id === "two-means" ? "2 × mean" : s.id === "top" ? "The top of the fraction" : "So the answer is"}: ${s.inputs[0]} ${({ add: "+", subtract: "−", multiply: "×", divide: "÷" } as Record<string, string>)[s.op]} ${s.inputs[1]} = ${s.value}`),
     domain: [[0, 3], [20, 80], [-6, 6], [0, 69]],
     keep: (p) => (p[0] === 0 ? p[2] === 0 && p[1] % 5 === 0 && empTable(p).unique : p[2] !== 0 && p[3] === 0),
     cap: 400,

@@ -32,6 +32,34 @@
   },
   {
    "date": "2026-12-08",
+   "status": "waiting for approval",
+   "title": "Each part of the working shown as its own step",
+   "what": "In 10 kinds of question (surface area, the area of a room's four walls, a path round a garden, counting arrangements and outfits, the angle bisector, predicting with a rule, mean, median and mode, the value of a polynomial, and the missing number on a ten frame), the worked answer now shows each part of the working as its own step, for example 3 × 56 = 168 and then 168 − 102 = 66. In 10 more (number patterns, missing numbers, change from a note, remainders, the mean), each step now records the kind of sum it really uses. When a child slips, the app can see which part went wrong and check that part on its own.",
+   "links": [
+    {
+     "label": "Try surface area (each face, then the sums, then doubling)",
+     "href": "/year/#try-skill=MATH.measurement.surface-area-intro"
+    },
+    {
+     "label": "Try counting outfits and codes",
+     "href": "/year/#try-skill=MATH.algebra.permutations"
+    },
+    {
+     "label": "Try one question: predicting money saved with a rule",
+     "href": "/year/#try=gen:alpred:0,21,14,9"
+    },
+    {
+     "label": "Try one question: the angle bisector",
+     "href": "/year/#try=gen:amabis:0,3,12,11"
+    },
+    {
+     "label": "Recovery rehearsal",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
    "status": "live",
    "commit": "5f23bd75d705435b81544531d64a4a5c941a8518",
    "pr": 493,

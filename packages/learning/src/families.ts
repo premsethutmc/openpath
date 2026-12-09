@@ -14,7 +14,7 @@
  * Anything else is UNSUPPORTED: `parseProblem` says so, with a reason, and nothing downstream guesses.
  */
 import { graph } from "./graph";
-import { operationTagged } from "./step-check";
+import { operationTagged, wholeStepSkill } from "./step-check";
 import { firstClassOf } from "./first-class";
 import { bandClass, numericAnswer } from "./number-band";
 import { selectable } from "./question-status";
@@ -262,7 +262,7 @@ const F: Def[] = [
     },
     reject: ([m, c, t]) => (Math.abs(m) > 12 || Math.abs(c) > 50 || Math.abs(t) > 12 ? "Only small whole-number lines are supported." : null),
     prompt: ([m, c, t]) => `If y = ${m === 1 ? "" : m}x ${c < 0 ? "−" : "+"} ${Math.abs(c)}, what is y when x = ${t}?`,
-    solve: ([m, c, t]) => ({ steps: [mul(m, t, MT, "mx"), { id: "y", op: "add", competency: "MATH.algebra.variables", inputs: [m * t, c], value: m * t + c }], answer: m * t + c }),
+    solve: ([m, c, t]) => ({ steps: [mul(m, t, MT, "mx"), { id: "y", op: "add", competency: m * t >= 0 && c >= 0 ? wholeStepSkill("add", "MATH.algebra.variables", m * t, c) : m * t >= -c && c < 0 ? wholeStepSkill("subtract", "MATH.algebra.variables", m * t, -c) : "MATH.algebra.variables", inputs: [m * t, c], value: m * t + c }], answer: m * t + c }),
     validate: ([m, c, t], v) => v === [...Array(Math.abs(t))].reduce((s) => s + Math.sign(t) * m, 0) + c,
     bugs: ([m, c, t]) => [{ id: "concatenate", kind: "conceptual", competency: "MATH.algebra.variables", says: `${m}x with x = ${t} was read as the digits ${m}${t}; ${m}x means ${m} × x.`, predict: m > 0 && t > 0 && m < 10 && t < 10 ? 10 * m + t + c : null }, { id: "add-for-multiply", kind: "conceptual", competency: MT, says: `${m}x was worked out as ${m} + x; it means ${m} × x.`, predict: m + t + c }].filter((x) => x.predict !== null) as Bug[],
     variants: (p) => pairs(p, [[2, 5], [-3, 5], [2, 5]], () => true),
@@ -733,7 +733,7 @@ const F: Def[] = [
     prompt: ([n, d]) => `${n} ÷ ${d} = ${Math.floor(n / d)} remainder □. What is the remainder?`,
     solve: ([n, d]) => {
       const q = Math.floor(n / d);
-      return { steps: [mul(q, d, MT, "groups"), { id: "left", op: "subtract", competency: "MATH.number.division-remainders", inputs: [n, q * d], value: n - q * d }], answer: n - q * d };
+      return { steps: [mul(q, d, MT, "groups"), { id: "left", op: "subtract", competency: wholeStepSkill("subtract", "MATH.number.division-remainders", n, q * d), inputs: [n, q * d], value: n - q * d }], answer: n - q * d };
     },
     validate: ([n, d], v) => {
       let r = n;
