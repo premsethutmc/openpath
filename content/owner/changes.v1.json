@@ -5,6 +5,34 @@
   {
    "date": "2026-12-09",
    "status": "waiting for approval",
+   "title": "Finding the subtraction inside a larger problem",
+   "what": "Recovery can check the carry or borrow in a three-digit story problem or a missing-number equation and the subtraction used to find a remainder or a gap between numbers. A rational-number sum or midpoint can lead back to adding fractions with a common denominator. Ring areas and wheel distances can lead back to the decimal multiplication used in the calculation.",
+   "links": [
+    {
+     "label": "Subtraction stories",
+     "href": "/year/#try-skill=MATH.number.subtraction"
+    },
+    {
+     "label": "Division with remainders",
+     "href": "/year/#try-skill=MATH.number.division-remainders"
+    },
+    {
+     "label": "Rational numbers",
+     "href": "/year/#try-skill=MATH.number.rational-numbers"
+    },
+    {
+     "label": "Circles and rings",
+     "href": "/year/#try-skill=MATH.measurement.circle-area"
+    },
+    {
+     "label": "Owner rehearsal",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "status": "waiting for approval",
    "title": "A second look underneath before the same lesson again",
    "what": "When a child has had one explanation of a skill and still gets the question wrong, OpenPath no longer explains that same skill again straight away. It first asks one quick question on each skill the question is built on (for example the times table a number pattern uses). If one of those is wrong, that skill is taught. If they are all right, the second explanation comes as before.",
    "links": [
