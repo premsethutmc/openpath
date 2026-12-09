@@ -3024,7 +3024,7 @@ const GAP01: Def[] = [
     },
     solve: ([lvl, seed]) => {
       const [a, b] = storyNums(0, lvl, seed);
-      return { steps: [st("sentence", "write the addition", ADD, [a, b], `${a} + ${b}`), st("add", "add", ADD, [a, b], a + b)], answer: a + b };
+      return { steps: [st("sentence", "write the addition", ADD, [a, b], `${a} + ${b}`), st("add", "add", lvl === 2 ? "MATH.number.addition-regroup" : ADD, [a, b], a + b)], answer: a + b };
     },
     // independent: the inverse operation, taking the second number back off the answer
     validate: ([lvl, seed], v) => {
@@ -3085,7 +3085,7 @@ const GAP01: Def[] = [
     },
     solve: ([lvl, seed]) => {
       const [a, b] = storyNums(1, lvl, seed);
-      return { steps: [st("sentence", "write the subtraction", SUB, [a, b], `${a} − ${b}`), st("subtract", "subtract", SUB, [a, b], a - b)], answer: a - b };
+      return { steps: [st("sentence", "write the subtraction", SUB, [a, b], `${a} − ${b}`), st("subtract", "subtract", lvl === 2 ? "MATH.number.subtraction-regroup" : SUB, [a, b], a - b)], answer: a - b };
     },
     // independent: the inverse operation, adding what was taken away back to the answer
     validate: ([lvl, seed], v) => {
