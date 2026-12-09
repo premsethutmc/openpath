@@ -5,7 +5,7 @@
  */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { moduleFor, question } from "../../../packages/learning/src/content";
+import { moduleFor, modules, question } from "../../../packages/learning/src/content";
 import { sampleFor } from "../../../packages/learning/src/curricula";
 import { allOutcomesOf, type CurriculumRelease } from "../../../packages/learning/src/curriculum";
 import { moduleState } from "../../../packages/learning/src/intervention";
@@ -80,17 +80,33 @@ test("a drawing handed in earlier is still read: pending, then marked and counte
 });
 
 test("plan: while an educator-only skill waits for its mark, other skills of the year carry on", () => {
+  // educator-only: a module with written tasks and no generated questions (a pool). Proofs, games and justification now
+  // have question families (b33), so the remaining ones are constructions; once every skill has a family there is none.
+  const only = modules.find((m) => !m.pool && [...m.practice, ...m.transfer].some((q) => writtenTask(q)));
+  if (!only) return;
+  const id = only.competency;
   const d = new Driver("learner-offer-4", T0);
-  const r = withFirst("MATH.number.irrationality-proofs");
+  const r = withFirst(id);
   d.enrol(7, "2026-27", sampleFor(7)!);
-  // a text written answer of an educator-only module, not yet marked
-  const text = moduleFor("MATH.number.irrationality-proofs");
-  assert.ok(text && !text.pool);
-  const w = [...text.practice, ...text.transfer].find((q) => writtenTask(q) && !isDrawn(q))!;
+  // a written answer handed in, not yet marked
+  const w = [...only.practice, ...only.transfer].find((q) => writtenTask(q))!;
   d.events.push(make.attempt(d.ctx(), w, TEXT, "practice"));
   const st = d.state();
-  assert.equal(moduleState("MATH.number.irrationality-proofs", st.records, st.evidence("MATH.number.irrationality-proofs"), d.now, d.session).phase, "waiting");
+  assert.equal(moduleState(id, st.records, st.evidence(id), d.now, d.session).phase, "waiting");
   const next = nextActivity(r, st.evidence, st.records, { now: d.now, session: d.session });
-  assert.notEqual(next.competency, "MATH.number.irrationality-proofs");
+  assert.notEqual(next.competency, id);
   assert.ok(next.kind !== "none" || next.reason.includes("educator") || next.reason.includes(KEYBOARD_UNAVAILABLE), next.reason);
+});
+
+test("a proof waiting for its mark does not stop a skill that has generated questions: it carries on with them", () => {
+  const id = "MATH.number.irrationality-proofs";
+  const m = moduleFor(id)!;
+  assert.ok(m.pool, "irrationality proofs have generated questions (airrn, airrs)");
+  const d = new Driver("learner-offer-5", T0);
+  d.enrol(7, "2026-27", sampleFor(7)!);
+  const w = [...m.practice, ...m.transfer].find((q) => writtenTask(q) && !isDrawn(q))!;
+  d.events.push(make.attempt(d.ctx(), w, TEXT, "practice"));
+  const st = d.state();
+  assert.equal(st.records.pending.length, 1, "the proof is with an educator");
+  assert.notEqual(moduleState(id, st.records, st.evidence(id), d.now, d.session).phase, "waiting");
 });
