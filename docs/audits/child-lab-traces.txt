@@ -318,27 +318,17 @@ learning: assumed: the first lesson on the slip's skill repairs it
   1 d0 recovery                           attempt      gen:disc:-4,-20 → 0 ✗ [computed: signMul] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=not_started integer-add=not_started quadratic-discriminant=exposure}
   2 d0 recovery                           investigate  gen:disc:-1,-1 → 0 ✗ [computed: signMul] «How many different real solutions does x² − x − 1 = 0 have? (0, 1 or 2» {integer-multiply=not_started integer-add=not_started quadratic-discriminant=exposure}
   3 d0 recovery→number.integer-add        verify       gen:aiint:35,-11,1 → 24 ✗ [computed: subNeg] «35 − (−11) = ?» {integer-multiply=not_started integer-add=exposure quadratic-discriminant=exposure}
-  4 d0 recovery→number.integer-add        chapter        «LESSON worked_steps» {integer-multiply=not_started integer-add=exposure quadratic-discriminant=exposure}
-  5 d0 recovery→number.integer-add        guided       gen:aiint:-28,-31,1 → 3 ✓ [computed] «(−28) − (−31) = ?» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
-  6 d0 recovery→number.integer-add        check        gen:aiint:-38,35,1 → -73 ✓ [computed] «(−38) − 35 = ?» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
-  7 d0 recovery→number.integer-add        verify       gen:aiint:-3,1,0 → -2 ✓ [computed] «(−3) + 1 = ?» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
-  8 d0 recovery→number.integer-add        verify       gen:aiint:-15,15,1 → -30 ✓ [computed] «(−15) − 15 = ?» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
-  9 d0 recovery→number.integer-add        verify       gen:aitemp:-6,5,0 → 11 ✓ [computed] «At 5 a.m. the temperature in a hill town was −6 °C. By noon it was 5 °» {integer-multiply=not_started integer-add=independent quadratic-discriminant=exposure}
- 10 d0 recovery                           return       gen:disc:-4,-20 → 0 ✗ [computed: signMul] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=not_started integer-add=independent quadratic-discriminant=exposure}
- 11 d0 recovery→number.exponents          explore      gen:pow:7,2 → 49 ✓ [computed] «7² = ?» {integer-multiply=not_started integer-add=independent quadratic-discriminant=exposure}
- 12 d0 recovery→number.exponents          explore      gen:pow:10,2 → 100 ✓ [computed] «10² = ?» {integer-multiply=not_started integer-add=independent quadratic-discriminant=exposure}
- 13 d0 recovery→number.integer-multiply   explore      gen:aiintx:1,-8,4,-60,-4 → 17 ✗ [computed: signMul] «Work out (−8) × 4 − (−60) ÷ (−4).» {integer-multiply=exposure integer-add=independent quadratic-discriminant=exposure}
- 14 d0 recovery→number.integer-multiply   explore      gen:aiintx:2,13,2,5,1 → 31 ✗ [computed: signMul] «In a quiz, every right answer scores +2 and every wrong answer scores » {integer-multiply=exposure integer-add=independent quadratic-discriminant=exposure}
- 15 d0 recovery→number.integer-multiply   explore      gen:aiintx:0,-5,3,5,-5 → 40 ✗ [computed: signMul] «Work out (−5) × 3 + 5 × (−5).» {integer-multiply=exposure integer-add=independent quadratic-discriminant=exposure}
- 16 d0 recovery→number.integer-multiply   chapter        «LESSON number_line» {integer-multiply=exposure integer-add=independent quadratic-discriminant=exposure}
- 17 d0 recovery→number.integer-multiply   verify       gen:ajimul:-13,7 → -91 ✓ [computed] «−13 × 7 = ?» {integer-multiply=guided integer-add=independent quadratic-discriminant=exposure}
- 18 d0 recovery→number.integer-multiply   verify       gen:ajidiv:12,-11 → 12 ✓ [computed] «−132 ÷ (−11) = ?» {integer-multiply=guided integer-add=independent quadratic-discriminant=exposure}
- 19 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,9,9,-48,6 → 89 ✓ [computed] «Work out 9 × 9 − (−48) ÷ 6.» {integer-multiply=independent integer-add=independent quadratic-discriminant=exposure}
- 20 d0 recovery                           investigate  gen:ajimul:-13,-9 → 117 ✓ [computed] «−13 × (−9) = ?» {integer-multiply=independent integer-add=independent quadratic-discriminant=exposure}
- 21 d0 recovery                           return       gen:disc:-4,-20 → 2 ✓ [computed] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=independent integer-add=independent quadratic-discriminant=guided}
- 22 d0 recovery                           investigate  gen:disc:10,-19 → 2 ✓ [computed] «How many different real solutions does x² + 10x − 19 = 0 have? (0, 1 o» {integer-multiply=independent integer-add=independent quadratic-discriminant=guided}
- 23 d0 recovery                           investigate  gen:aodkr:2,1,-1:mc → A ✓ [computed] «Find all the real values of k for which the equation x² − x + k = 0 ha» {integer-multiply=independent integer-add=independent quadratic-discriminant=independent}
- 24 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {integer-multiply=independent integer-add=independent quadratic-discriminant=independent}
+  4 d0 recovery→number.integer-add        chapter        «LESSON subtract_negative» {integer-multiply=not_started integer-add=exposure quadratic-discriminant=exposure}
+  5 d0 recovery→number.integer-add        guided       gen:aiint:16,-13,1 → 29 ✓ [computed] «16 − (−13) = ?» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
+  6 d0 recovery→number.integer-add        check        gen:aiint:20,-7,1 → 27 ✓ [computed] «20 − (−7) = ?» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
+  7 d0 recovery→number.integer-multiply   verify       gen:ajimul:-2,15 → 30 ✗ [computed: signMul] «−2 × 15 = ?» {integer-multiply=exposure integer-add=guided quadratic-discriminant=exposure}
+  8 d0 recovery→number.integer-multiply   chapter        «LESSON worked_steps» {integer-multiply=exposure integer-add=guided quadratic-discriminant=exposure}
+  9 d0 recovery                           investigate  gen:ajimul:-13,15 → -195 ✓ [computed] «−13 × 15 = ?» {integer-multiply=guided integer-add=guided quadratic-discriminant=exposure}
+ 10 d0 recovery                           investigate  gen:ajimul:-15,9 → -135 ✓ [computed] «−15 × 9 = ?» {integer-multiply=independent integer-add=guided quadratic-discriminant=exposure}
+ 11 d0 recovery                           return       gen:disc:-4,-20 → 2 ✓ [computed] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=independent integer-add=guided quadratic-discriminant=guided}
+ 12 d0 recovery                           investigate  gen:disc:10,-19 → 2 ✓ [computed] «How many different real solutions does x² + 10x − 19 = 0 have? (0, 1 o» {integer-multiply=independent integer-add=guided quadratic-discriminant=guided}
+ 13 d0 recovery                           investigate  gen:aodkr:2,1,-1:mc → A ✓ [computed] «Find all the real values of k for which the equation x² − x + k = 0 ha» {integer-multiply=independent integer-add=guided quadratic-discriminant=guided}
+ 14 d0 recovery                           solved_after_help   «Solved after help, and new questions like it came out on your own. The problem itself still counts as help.» {integer-multiply=independent integer-add=guided quadratic-discriminant=guided}
     end: terminal (solved_after_help)
 
 ### S10 Stopping halfway and coming back the next day from the saved records: nothing repeated, same outcome
@@ -790,23 +780,16 @@ learning: assumed: lessons repair only signMul; the other slips stay
   1 d0 recovery                           attempt      gen:disc:-4,-20 → 0 ✗ [computed: signMul] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=not_started integer-add=not_started quadratic-discriminant=exposure}
   2 d0 recovery                           investigate  gen:disc:-1,-1 → 0 ✗ [computed: signMul] «How many different real solutions does x² − x − 1 = 0 have? (0, 1 or 2» {integer-multiply=not_started integer-add=not_started quadratic-discriminant=exposure}
   3 d0 recovery→number.integer-add        verify       gen:aiint:35,-11,1 → 24 ✗ [computed: subNeg] «35 − (−11) = ?» {integer-multiply=not_started integer-add=exposure quadratic-discriminant=exposure}
-  4 d0 recovery→number.integer-add        chapter        «LESSON worked_steps» {integer-multiply=not_started integer-add=exposure quadratic-discriminant=exposure}
-  5 d0 recovery→number.integer-add        guided       gen:aiint:-28,-31,1 → -59 ✗ [computed: subNeg] «(−28) − (−31) = ?» {integer-multiply=not_started integer-add=exposure quadratic-discriminant=exposure}
-  6 d0 recovery→number.integer-add        check        gen:aiint:-38,35,1 → -73 ✓ [computed] «(−38) − 35 = ?» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
-  7 d0 recovery→number.integer-add        verify       gen:aiint:-3,1,0 → -2 ✓ [computed] «(−3) + 1 = ?» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
-  8 d0 recovery→number.integer-add        verify       gen:aiint:-15,15,1 → -30 ✓ [computed] «(−15) − 15 = ?» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
-  9 d0 recovery→number.integer-add        verify       gen:aitemp:-6,5,0 → -1 ✗ [computed: subNeg] «At 5 a.m. the temperature in a hill town was −6 °C. By noon it was 5 °» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
- 10 d0 recovery→number.integer-add        check        gen:aitemp:-21,-4,0 → -25 ✗ [computed: subNeg] «At 5 a.m. the temperature in a hill town was −21 °C. By noon it was −4» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
- 11 d0 recovery→number.integer-add        guided/together gen:aiint:-7,3,1 → -10 ✓ [computed] «(−7) − 3 = ?» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
- 12 d0 recovery→number.integer-add        check        gen:aitemp:-8,5,1:mc → B ✗ [computed: subNeg] «A diver is at −8 m (below sea level). A seagull is at 5 m (above sea l» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
- 13 d0 recovery→number.integer-add        guided/together gen:aiint:-5,4,1 → -9 ✓ [computed] «(−5) − 4 = ?» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
- 14 d0 recovery→number.integer-add        check        gen:aitemp:-3,2,1 → -1 ✗ [computed: subNeg] «A diver is at −3 m (below sea level). A seagull is at 2 m (above sea l» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
- 15 d0 recovery→number.integers           explore      gen:ajord:8,-5,-8,-1 → -8, -5, -1, 8 ✓ [computed] «Arrange these integers in increasing order (smallest first): 8, −5, −8» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
- 16 d0 recovery→number.integer-add        chapter        «LESSON tokens» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
- 17 d0 recovery→number.integer-add        guided       gen:aiint:-9,7,0 → -2 ✓ [computed] «(−9) + 7 = ?» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
- 18 d0 recovery→number.integer-add        check        gen:aiint:40,-11,1:mc → A ✗ [computed: subNeg] «40 − (−11) = ? Choose one.» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
- 19 d0 recovery                           return       gen:disc:-4,-20 → 0 ✗ [computed: signMul] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
- 20 d0 recovery                           escalate       «Add and subtract integers: different explanations have not clicked yet, and the problem is still not coming ou» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
+  4 d0 recovery→number.integer-add        chapter        «LESSON subtract_negative» {integer-multiply=not_started integer-add=exposure quadratic-discriminant=exposure}
+  5 d0 recovery→number.integer-add        guided       gen:aiint:16,-13,1 → 3 ✗ [computed: subNeg] «16 − (−13) = ?» {integer-multiply=not_started integer-add=exposure quadratic-discriminant=exposure}
+  6 d0 recovery→number.integer-add        check        gen:aiint:20,-7,1 → 13 ✗ [computed: subNeg] «20 − (−7) = ?» {integer-multiply=not_started integer-add=exposure quadratic-discriminant=exposure}
+  7 d0 recovery→number.integer-add        guided/together gen:aiint:-7,3,1 → -10 ✓ [computed] «(−7) − 3 = ?» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
+  8 d0 recovery→number.integer-add        check        gen:aitemp:-8,5,1:mc → B ✗ [computed: subNeg] «A diver is at −8 m (below sea level). A seagull is at 5 m (above sea l» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
+  9 d0 recovery→number.integer-add        guided/together gen:aiint:-5,4,1 → -9 ✓ [computed] «(−5) − 4 = ?» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
+ 10 d0 recovery→number.integer-add        check        gen:aitemp:-3,2,1 → -1 ✗ [computed: subNeg] «A diver is at −3 m (below sea level). A seagull is at 2 m (above sea l» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
+ 11 d0 recovery→number.integers           explore      gen:ajord:8,-5,-8,-1 → -8, -5, -1, 8 ✓ [computed] «Arrange these integers in increasing order (smallest first): 8, −5, −8» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
+ 12 d0 recovery                           return       gen:disc:-4,-20 → 0 ✗ [computed: signMul] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
+ 13 d0 recovery                           escalate       «Add and subtract integers: different explanations have not clicked yet, and the problem is still not coming ou» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
     end: terminal (escalate)
 
 ### S21 Class 10: a sign slip while factorising x² − x − 72 is checked as integer multiplication and taught
