@@ -907,7 +907,15 @@ const cnscl: Def = {
   }),
   difficulty: ([f, , m, n]) => (f === 0 ? (m < n ? 2 : 3) : f === 1 ? 1 : 2),
   figure: ([f, s, m, n]) => {
-    const len = f === 0 ? s : 6, k = Math.max(m, n), X = (i: number): P => ray(-35, (0.9 * len * i) / k), Cn = meet(X(m), sub([len, 0], X(n)), [0, 0], [1, 0]);
+    if (f > 0) {
+      // the question is the next step, so the picture stops before it: the triangle and the empty ray
+      const A: P = [2.1, 3.6], end = ray(-35, 5.6);
+      return drawing(`Triangle ABC with a ray BX drawn from B at an acute angle below BC, not yet marked.`, [
+        { p: "segment", from: [0, 0], to: [6, 0] }, { p: "segment", from: [0, 0], to: A }, { p: "segment", from: A, to: [6, 0] }, { p: "segment", from: [0, 0], to: end },
+        { p: "point", at: [0, 0], label: "B", side: "w" }, { p: "point", at: A, label: "A", side: "n" }, { p: "point", at: [6, 0], label: "C", side: "e" }, { p: "text", at: ray(-35, 5.9), s: "X" },
+      ]);
+    }
+    const len = s, k = Math.max(m, n), X = (i: number): P => ray(-35, (0.9 * len * i) / k), Cn = meet(X(m), sub([len, 0], X(n)), [0, 0], [1, 0]);
     const A: P = [0.35 * len, 0.6 * len], An = meet([0, 0], A, Cn, sub(A, [len, 0]));
     const parts: Part[] = [
       { p: "segment", from: [0, 0], to: [Math.max(len, Cn[0]) * 1.05, 0] }, { p: "segment", from: [0, 0], to: A }, { p: "segment", from: A, to: [len, 0] }, { p: "segment", from: [0, 0], to: X(k + 0.6) },
