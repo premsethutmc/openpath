@@ -1069,8 +1069,8 @@ const F: Def[] = [
     solve: ([a, b, x]) => {
       const rhs = a * x + b;
       return { steps: [
-        { id: "undo-add", op: "subtract", competency: "MATH.algebra.linear-equations", inputs: [rhs, b], value: a * x, justification: { rule: "equality-preservation" as const, operation: "subtract", operand: b, lhsBefore: `${a}x + ${b}`, rhsBefore: String(rhs), lhsAfter: `${a}x`, rhsAfter: String(a * x) } },
-        { id: "undo-multiply", op: "divide", competency: MT, inputs: [a * x, a], value: x, justification: { rule: "inverse-operation" as const, undoing: "multiply", applying: "divide", operand: a } },
+        { id: "undo-add", op: "subtract", competency: "MATH.algebra.linear-equations", uses: wholeStepSkill("subtract", "MATH.algebra.linear-equations", rhs, b), inputs: [rhs, b], value: a * x, justification: { rule: "equality-preservation" as const, operation: "subtract", operand: b, lhsBefore: `${a}x + ${b}`, rhsBefore: String(rhs), lhsAfter: `${a}x`, rhsAfter: String(a * x) } },
+        { id: "undo-multiply", op: "divide", competency: "MATH.algebra.linear-intro", uses: MT, inputs: [a * x, a], value: x, justification: { rule: "inverse-operation" as const, undoing: "multiply", applying: "divide", operand: a } },
       ], answer: x };
     },
     // substitution: the answer makes the two sides of the equation equal (computed by repeated addition)

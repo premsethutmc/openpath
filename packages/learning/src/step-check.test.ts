@@ -34,6 +34,16 @@ describe("arithmetic inside another problem", () => {
     expect(product.steps.some(s => s.competency === "MATH.number.fraction-add")).toBe(false);
   });
 
+  test("a two-step equation uses a subtraction and then a one-step equation with a table fact", () => {
+    const id = "gen:lin:3,4,9";
+    const steps = problemOf(id)!.steps;
+    expect(steps[0]).toMatchObject({ competency: "MATH.algebra.linear-equations", uses: "MATH.number.subtraction-regroup", inputs: [31, 4] });
+    expect(steps[1]).toMatchObject({ competency: "MATH.algebra.linear-intro", uses: "MATH.number.multiplication-tables", inputs: [27, 3] });
+    const supports = questionSupports("gen:lin:2,5,3", learner(7).state().records).map(s => s.id);
+    expect(supports).toContain("MATH.algebra.linear-intro");
+    expect(supports).not.toContain("MATH.number.fraction-add");
+  });
+
   test("a borrow between four-digit endpoints is a column subtraction", () => {
     const q = problemOf("gen:adbetw:8896,4")!;
     expect(q.steps[0]).toMatchObject({ inputs: [8900, 8896], value: 4, competency: "MATH.number.multi-digit-add-subtract" });
