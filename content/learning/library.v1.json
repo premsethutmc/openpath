@@ -29708,6 +29708,39 @@
      ],
      "guided": "gen:adcol3:702,396,1",
      "check": "gen:adcol3:370,599,0"
+    },
+    {
+     "id": "column_addition",
+     "title": "Adding in columns with a carry",
+     "kind": "procedural",
+     "needs": [],
+     "scope": {
+      "family": "adcol3"
+     },
+     "screens": [
+      {
+       "title": "Adding in columns with a carry",
+       "text": [
+        "Ten ones make a ten and ten tens make a hundred. So a column that gets too big passes a ten (or a hundred) on. A column that is too small breaks one from the next column.",
+        "Write the numbers one under the other, ones under ones. Work from the ones to the hundreds, regrouping as you go. Carry a ten when adding. Exchange a ten for 10 ones when subtracting. Check with an estimate."
+       ],
+       "math": [
+        "388 + 516 = ?",
+        "388 is 3 hundreds, 8 tens and 8 ones",
+        "516 is 5 hundreds, 1 ten and 6 ones",
+        "Ones: 8 + 6 = 14: write 4, carry 1 ten",
+        "Tens: add the 1 carried first: 8 + 1 = 9",
+        "Tens: 9 + 1 = 10: write 0, carry 1 hundred",
+        "Hundreds: add the 1 carried first: 3 + 1 = 4",
+        "Hundreds: 4 + 5 = 9",
+        "Put the place values together: 900 + 0 + 4 = 904."
+       ],
+       "role": "worked-example",
+       "instance": "gen:adcol3:388,516,0"
+      }
+     ],
+     "guided": "gen:adcol3:776,159,0",
+     "check": "gen:adcol3:247,591,0"
     }
    ],
    "practice": [
@@ -44978,6 +45011,33 @@
      ],
      "guided": "gen:aiint:29,-17,0",
      "check": "gen:aiint:-12,11,0:mc"
+    },
+    {
+     "id": "subtract_negative",
+     "title": "Subtracting a negative number",
+     "kind": "procedural",
+     "needs": [],
+     "scope": {
+      "family": "aiint"
+     },
+     "screens": [
+      {
+       "title": "Subtracting a negative number",
+       "text": [
+        "On a number line, adding a positive number moves right and adding a negative number moves left. Subtracting a number is the same as adding its opposite.",
+        "Change any subtraction into adding the opposite. Same signs: add the sizes and keep the sign. Different signs: subtract the sizes and take the sign of the larger size."
+       ],
+       "math": [
+        "15 − (−19) = ?",
+        "To subtract (−19), add 19",
+        "15 + 19 = 34"
+       ],
+       "role": "worked-example",
+       "instance": "gen:aiint:15,-19,1"
+      }
+     ],
+     "guided": "gen:aiint:16,-13,1",
+     "check": "gen:aiint:20,-7,1"
     }
    ],
    "practice": [

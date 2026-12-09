@@ -371,7 +371,7 @@ export function fromTemplate(family: string, competency: string, version: string
     }
   }
   const own = [take("practice", "typed"), take("practice", "mc"), take("practice", "typed")];
-  return {
+  const built: SynthesisedModule = {
     competency,
     title: def.title,
     chapter: [{ title: inst ? inst(first.params).concept.title : def.title, text: inst ? inst(first.params).concept.text : [def.teach.ideaFor?.(first.params) ?? def.teach.idea], math: worked(first), ...(inst ? {} : vis(def.teach.visual, first)), ...(conceptual(first) ? { tip: conceptual(first)!.says } : {}), role: "concept", instance: first.id, ...(inst ? { textFrom: "instance" as const } : {}) }, ...sub.chapter],
@@ -387,6 +387,33 @@ export function fromTemplate(family: string, competency: string, version: string
     ...(sub.pools.length > 1 ? { pools: sub.pools } : {}),
     provenance: { origin: "synthesised", policy: `${LIBRARY_POLICY}+${def.teach.alternatives?.length || def.teach.visual ? "template@2" : "template@1"}${inst ? "+teaching-contract@1" : ""}`, family, seed: first.params, blueprintVersion: version, author: "OpenPath template (generated from the family's teaching hints; not educator-reviewed)", aiAssisted: true, licence: "CC0", examples: [first.id, ...(mistakeEx ? [mistakeEx.id] : []), stepsEx.id] },
   };
+  // operation-worked@1 (drawn after every other question of the module, so none of them moves): a worked method for the one step these skills had no worked example of. Column addition taught only a
+  // subtraction (502 − 303) and signed addition only adding two negatives, so a dropped carry or a slip subtracting a negative
+  // was taught another operation. Each lesson shows that very step, with practice and a check of the same step, and is offered
+  // only for it (operationOnly in intervention.ts).
+  const carries = (a: number, b: number) => { for (let x = a, y = b; x || y; x = Math.floor(x / 10), y = Math.floor(y / 10)) if ((x % 10) + (y % 10) >= 10) return true; return false; };
+  const opLesson = competency === "MATH.number.multi-digit-add-subtract"
+    ? { id: "column_addition", family: "adcol3", title: "Adding in columns with a carry", fits: (p: readonly number[]) => p[2] === 0 && carries(p[0], p[1]) }
+    : competency === "MATH.number.integer-add"
+      ? { id: "subtract_negative", family: "aiint", title: "Subtracting a negative number", fits: (p: readonly number[]) => p[2] === 1 && p[1] < 0 && p[0] > 0 }
+      : null;
+  if (opLesson && FAMILIES.get(opLesson.family)?.teach) {
+    const d = FAMILIES.get(opLesson.family)!;
+    const pickWhere = (phase: Phase): string | undefined => {
+      const id = phasePool(opLesson.family, phase).map((x) => x.replace(/:mc$/, ""))
+        .find((x) => !used.has(exposureKey(x)) && selectable(x) && opLesson.fits(typedOf(x).params));
+      if (id) used.add(exposureKey(id));
+      return id;
+    };
+    const example = pickWhere("practice"), guided = pickWhere("practice"), check = pickWhere("check") ?? pickWhere("practice");
+    if (example && guided && check) {
+      const e = typedOf(example);
+      strategies.push({ id: opLesson.id, title: opLesson.title, kind: "procedural", needs: [], scope: { family: opLesson.family },
+        screens: [{ title: opLesson.title, text: [d.teach!.ideaFor?.(e.params) ?? d.teach!.idea, d.teach!.method], math: worked(e), role: "worked-example", instance: example }],
+        guided, check });
+    }
+  }
+  return built;
 }
 
 /** What a module's pool can still provide, phase by phase (depth@1): enough for diagnosis, practice, reassessment and
