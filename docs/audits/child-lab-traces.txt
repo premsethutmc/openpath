@@ -1024,20 +1024,24 @@ learning: assumed: no lesson repairs anything
   3 d0 recovery→number.order-of-operations chapter        «LESSON tree» {order-of-operations=exposure}
   4 d0 recovery→number.order-of-operations guided       gen:agbod:3,9,4,3 → 8 ✓ [computed] «Work out 9 − 4 + 3.» {order-of-operations=guided}
   5 d0 recovery→number.order-of-operations check        gen:agbod:0,30,12,3 → 126 ✗ [computed: leftToRight] «Work out 30 + 12 × 3.» {order-of-operations=guided}
-  6 d0 recovery→number.order-of-operations chapter        «LESSON terms» {order-of-operations=guided}
-  7 d0 recovery→number.order-of-operations guided       gen:agbod:3,14,3,4 → 15 ✓ [computed] «Work out 14 − 3 + 4.» {order-of-operations=guided}
-  8 d0 recovery→number.order-of-operations check        gen:agbod:2,8,7,5 → 75 ✓ [computed] «Work out (8 + 7) × 5.» {order-of-operations=guided}
-  9 d0 recovery→number.order-of-operations verify       gen:agbod:0,28,6,2:mc → D ✗ [computed: leftToRight] «Work out 28 + 6 × 2. Choose one.» {order-of-operations=guided}
- 10 d0 recovery→number.order-of-operations check        gen:agbod:2,17,2,7 → 133 ✓ [computed] «Work out (17 + 2) × 7.» {order-of-operations=guided}
- 11 d0 recovery→number.order-of-operations verify       gen:agbod:5,11,10,5 → 55 ✓ [computed] «Work out 11 × (10 − 5).» {order-of-operations=guided}
- 12 d0 recovery→number.order-of-operations verify       gen:agbod:3,20,10,7:mc → D ✓ [computed] «Work out 20 − 10 + 7. Choose one.» {order-of-operations=guided}
- 13 d0 recovery→number.order-of-operations verify       gen:agbod:5,20,9,3 → 120 ✓ [computed] «Work out 20 × (9 − 3).» {order-of-operations=guided}
- 14 d0 recovery→number.order-of-operations verify       gen:agwrite:2,17,11,3 → A ✓ [computed: leftToRight] «A hall has 3 rows of chairs. Each row has 17 red chairs and 11 blue ch» {order-of-operations=guided}
- 15 d0 recovery→number.order-of-operations verify       gen:agterm:59,0 → 6 ✗ [computed: leftToRight] «How many terms does the expression (7 + 5) × 9 + (4 + 2) × 3 + 40 ÷ 4 » {order-of-operations=guided}
- 16 d0 recovery→number.order-of-operations check        gen:agwrite:4,10,12,4 → B ✗ [computed: leftToRight] «Anu has 10 stickers. A packet of 12 stickers is shared equally among 4» {order-of-operations=guided}
- 17 d0 recovery→number.order-of-operations guided/together gen:agbod:0,6,7,3:mc → D ✗ [computed: leftToRight] «Work out 6 + 7 × 3. Choose one.» {order-of-operations=guided}
- 18 d0 recovery→number.order-of-operations check        gen:agbod:5,2,9,8:mc → B ✓ [computed] «Work out 2 × (9 − 8). Choose one.» {order-of-operations=guided}
- 19 d0 recovery                           return       gen:agbod:0,2,3,4 → 20 ✗ [computed: leftToRight] «Work out 2 + 3 × 4.» {order-of-operations=guided}
- 20 d0 recovery                           return       gen:agbod:0,2,3,4 → 20 ✗ [computed: leftToRight] «Work out 2 + 3 × 4.» {order-of-operations=guided}
- 21 d0 recovery                           escalate       «This problem has been tried several times after the extra work, and it is still not coming out. That is not a » {order-of-operations=guided}
+  6 d0 recovery                           investigate  gen:mul:3,4 → 12 ✓ [computed] «3 × 4 = ?» {order-of-operations=guided}
+  7 d0 recovery→number.addition-regroup   explore      gen:addr:66,15 → 81 ✓ [computed] «66 + 15 = ?» {order-of-operations=guided}
+  8 d0 recovery→number.long-division      explore      gen:ldiv:65,7 → 65 ✓ [computed] «455 ÷ 7 = ?» {order-of-operations=guided}
+  9 d0 recovery→number.multi-multiplication explore      gen:mmul:94,7 → 658 ✓ [computed] «94 × 7 = ?» {order-of-operations=guided}
+ 10 d0 recovery→number.order-of-operations chapter        «LESSON terms» {order-of-operations=guided}
+ 11 d0 recovery→number.order-of-operations guided       gen:agbod:3,14,3,4 → 15 ✓ [computed] «Work out 14 − 3 + 4.» {order-of-operations=guided}
+ 12 d0 recovery→number.order-of-operations check        gen:agbod:2,8,7,5 → 75 ✓ [computed] «Work out (8 + 7) × 5.» {order-of-operations=guided}
+ 13 d0 recovery→number.order-of-operations verify       gen:agbod:0,28,6,2:mc → D ✗ [computed: leftToRight] «Work out 28 + 6 × 2. Choose one.» {order-of-operations=guided}
+ 14 d0 recovery→number.order-of-operations check        gen:agbod:2,17,2,7 → 133 ✓ [computed] «Work out (17 + 2) × 7.» {order-of-operations=guided}
+ 15 d0 recovery→number.order-of-operations verify       gen:agbod:5,11,10,5 → 55 ✓ [computed] «Work out 11 × (10 − 5).» {order-of-operations=guided}
+ 16 d0 recovery→number.order-of-operations verify       gen:agbod:3,20,10,7:mc → D ✓ [computed] «Work out 20 − 10 + 7. Choose one.» {order-of-operations=guided}
+ 17 d0 recovery→number.order-of-operations verify       gen:agbod:5,20,9,3 → 120 ✓ [computed] «Work out 20 × (9 − 3).» {order-of-operations=guided}
+ 18 d0 recovery→number.order-of-operations verify       gen:agwrite:2,17,11,3 → A ✓ [computed: leftToRight] «A hall has 3 rows of chairs. Each row has 17 red chairs and 11 blue ch» {order-of-operations=guided}
+ 19 d0 recovery→number.order-of-operations verify       gen:agterm:59,0 → 6 ✗ [computed: leftToRight] «How many terms does the expression (7 + 5) × 9 + (4 + 2) × 3 + 40 ÷ 4 » {order-of-operations=guided}
+ 20 d0 recovery→number.order-of-operations check        gen:agwrite:4,10,12,4 → B ✗ [computed: leftToRight] «Anu has 10 stickers. A packet of 12 stickers is shared equally among 4» {order-of-operations=guided}
+ 21 d0 recovery→number.order-of-operations guided/together gen:agbod:0,6,7,3:mc → D ✗ [computed: leftToRight] «Work out 6 + 7 × 3. Choose one.» {order-of-operations=guided}
+ 22 d0 recovery→number.order-of-operations check        gen:agbod:5,2,9,8:mc → B ✓ [computed] «Work out 2 × (9 − 8). Choose one.» {order-of-operations=guided}
+ 23 d0 recovery                           return       gen:agbod:0,2,3,4 → 20 ✗ [computed: leftToRight] «Work out 2 + 3 × 4.» {order-of-operations=guided}
+ 24 d0 recovery                           return       gen:agbod:0,2,3,4 → 20 ✗ [computed: leftToRight] «Work out 2 + 3 × 4.» {order-of-operations=guided}
+ 25 d0 recovery                           escalate       «This problem has been tried several times after the extra work, and it is still not coming out. That is not a » {order-of-operations=guided}
     end: terminal (escalate)
