@@ -62927,7 +62927,11 @@
      "knownIssues": [],
      "scope": [
       "demonstration"
-     ]
+     ],
+     "authorship": {
+      "author": "Claude",
+      "commit": "faeb2251f17ae58473b06aa0c819f2784e0d765f"
+     }
     }
    ]
   },
@@ -62969,7 +62973,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:29440a8efc851a6186e30c401a7ccb765cbaa6e5c339955cf78a303803f90035"
+     "supersedes": "sha256:29440a8efc851a6186e30c401a7ccb765cbaa6e5c339955cf78a303803f90035",
+     "authorship": {
+      "author": "Claude",
+      "commit": "faeb2251f17ae58473b06aa0c819f2784e0d765f"
+     }
     }
    ]
   },
@@ -63011,7 +63019,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:c4546d64d2ea584a0155ae03a599a8d8fd0c3810cd4361adbacc8befd9132859"
+     "supersedes": "sha256:c4546d64d2ea584a0155ae03a599a8d8fd0c3810cd4361adbacc8befd9132859",
+     "authorship": {
+      "author": "Claude",
+      "commit": "faeb2251f17ae58473b06aa0c819f2784e0d765f"
+     }
     }
    ]
   },
@@ -63053,7 +63065,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:d1a0bc75ef4ddcbe99c26f160252e33cb8c96a107cd5daf2340ea2a2c796dcfb"
+     "supersedes": "sha256:d1a0bc75ef4ddcbe99c26f160252e33cb8c96a107cd5daf2340ea2a2c796dcfb",
+     "authorship": {
+      "author": "Claude",
+      "commit": "faeb2251f17ae58473b06aa0c819f2784e0d765f"
+     }
     }
    ]
   },
@@ -63095,7 +63111,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:9ddd5ca6b2aa1d39ebcff62e670fe9598466c58737fc513b7b70d9b7912a6fd2"
+     "supersedes": "sha256:9ddd5ca6b2aa1d39ebcff62e670fe9598466c58737fc513b7b70d9b7912a6fd2",
+     "authorship": {
+      "author": "Claude",
+      "commit": "faeb2251f17ae58473b06aa0c819f2784e0d765f"
+     }
     }
    ]
   },
@@ -65697,7 +65717,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:5468df3b84f0138dc1d93e4ba63671b985248aea7817bb9dab864ef6fdf010e2"
+     "supersedes": "sha256:5468df3b84f0138dc1d93e4ba63671b985248aea7817bb9dab864ef6fdf010e2",
+     "authorship": {
+      "author": "Claude",
+      "commit": "faeb2251f17ae58473b06aa0c819f2784e0d765f"
+     }
     }
    ]
   },
@@ -65739,7 +65763,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:b6cce22ef378e8837491762b294808d65814cf47150baada62bd2b91c6e7ed4c"
+     "supersedes": "sha256:b6cce22ef378e8837491762b294808d65814cf47150baada62bd2b91c6e7ed4c",
+     "authorship": {
+      "author": "Claude",
+      "commit": "faeb2251f17ae58473b06aa0c819f2784e0d765f"
+     }
     }
    ]
   },
@@ -65765,7 +65793,11 @@
      "knownIssues": [],
      "scope": [
       "demonstration"
-     ]
+     ],
+     "authorship": {
+      "author": "Claude",
+      "commit": "faeb2251f17ae58473b06aa0c819f2784e0d765f"
+     }
     }
    ]
   },
@@ -65807,7 +65839,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:e5c5254c12d229b39a3bddb41635fc5511be1145cbc61bf7d1d3f70dc5e26661"
+     "supersedes": "sha256:e5c5254c12d229b39a3bddb41635fc5511be1145cbc61bf7d1d3f70dc5e26661",
+     "authorship": {
+      "author": "Claude",
+      "commit": "faeb2251f17ae58473b06aa0c819f2784e0d765f"
+     }
     }
    ]
   },
