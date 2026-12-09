@@ -50,5 +50,9 @@ test("check-on-slipped-step@1: after the lesson, the check alone uses the step t
   const lesson = r.rows.findIndex((x) => !x.qid && x.prompt.startsWith("LESSON "));
   const check = r.rows.find((x, i) => i > lesson && x.qid && x.activity === "check");
   assert.ok(check && check.qid!.startsWith("gen:aghlw:") && check.right === true, `check: ${check?.qid}`);
-  assert.equal(r.score.passed, true, r.score.failure ?? ""); assert.ok(r.score.questionsToRecovery! <= QUESTION_BUDGET);
+  // scored with the Class 6 learner's own working (recover() scores with Class 10's, which has no worker for this family)
+  rehearsingClass(6);
+  const score = scoreRecovery(r.rows, "gen:aghlw:3,20,28", slipById("hcfLcmSwap"), "tn", 6);
+  rehearsingClass(10);
+  assert.equal(score.passed, true, score.failure ?? ""); assert.ok(score.questionsToRecovery! <= QUESTION_BUDGET);
 });
