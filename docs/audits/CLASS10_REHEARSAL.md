@@ -254,7 +254,7 @@ The first thing that went wrong, in order: the wrong answer marked wrong, the ga
 
 | Reason | Mistakes | Learner stuck | Example (problem, slip) | What happened |
 |---|---|---|---|---|
-| returned after more than 8 questions | 142 | 7 | `gen:aocart:4,3,1`, pairSum | returned after more than 8 questions; lessons: algebra.relations; ended: solved_after_help; asked: `gen:aocart:4,3,2`, `gen:mul:4,3`, `gen:pow:7,2`, `gen:pow:10,2`, `gen:aosetop:17,4,3,3` |
+| returned after more than 8 questions | 142 | 6 | `gen:aocart:4,3,1`, pairSum | returned after more than 8 questions; lessons: algebra.relations; ended: solved_after_help; asked: `gen:aocart:4,3,2`, `gen:mul:4,3`, `gen:pow:7,2`, `gen:pow:10,2`, `gen:aosetop:17,4,3,3` |
 | did not find the gap: recalling the next multiple in the same times table | 39 | 19 | `gen:apcartn:0,3,3,1`, nextMultiple | did not find the gap: recalling the next multiple in the same times table; lessons: algebra.sets, sets-relations.cartesian-product, sets-relations.cartesian-product; ended: escalate; asked: `gen:apcartn:0,5,3,0`, `gen:aosetop:17,3,2,3`, `gen:aosetop:16,6,5,0`, `gen:aosetop:16,3,4,1`, `gen:apcartn:0,3,3,1` |
 | did not find the gap: division that doesn't come out whole | 28 | 22 | `gen:apcarteq:2,-4,4,0`, halfOdd | did not find the gap: division that doesn't come out whole; lessons: none; ended: escalate; asked: `gen:alsys:2,2,4,1,5,-2`, `gen:alsys:1,3,3,-3,-1,0`, `gen:alrule:-4,-6,2`, `gen:alrule:-6,-7,1`, `gen:apcarteq:2,-4,4,0` |
 | did not find the gap: dropping a carry in column addition | 28 | 10 | `gen:aogpsum:6,2,3`, dropCarry | did not find the gap: dropping a carry in column addition; lessons: none; ended: escalate; asked: `gen:mul:6,2`, `gen:pow:7,2`, `gen:pow:10,2`, `mt-d1`, `gen:aogpsum:6,2,3` |
@@ -420,5 +420,5 @@ Each recorded run, oldest first. A run marked **rule changed** was scored by a d
 | 2026-12-09 | 567 of 1049 | 54.1% | recovery-outcome@2 |  |
 
 ## Run
-1049 rehearsals on 2 processes in 2008 s (per skill: 14 problems, seed 2026).
-1049 rehearsals on 2 processes in 1455 s (per skill: 14 problems, seed 2026).
+
+1049 rehearsals on 2 processes in 1735 s (per skill: 14 problems, seed 2026).
