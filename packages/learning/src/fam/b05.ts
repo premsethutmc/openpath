@@ -4969,9 +4969,11 @@ const DEC_MORE: Def[] = [
       const EUC = "MATH.number.euclid-algorithm";
       const division = (id: string, x: number, y: number, filed: string): Step[] => {
         const qt = Math.floor(x / y);
-        return [{ id: `${id}-quotient`, op: "quotient", competency: filed, inputs: [x, y], value: qt },
+        return [{ id: `${id}-quotient`, op: "quotient", competency: EUC, inputs: [x, y], value: qt },
           { id: `${id}-product`, op: "multiply", competency: workedStepSkill("multiply", EUC, y, qt), inputs: [y, qt], value: y * qt },
-          { id, op: "subtract", competency: workedStepSkill("subtract", EUC, x, y * qt), inputs: [x, y * qt], value: x - y * qt }];
+          { id: `${id}-rest`, op: "subtract", competency: workedStepSkill("subtract", EUC, x, y * qt), inputs: [x, y * qt], value: x - y * qt },
+          // the division with its remainder stays the step recovery and the step-help box read (whole-division@1)
+          { id, op: "remainder", competency: filed, inputs: [x, y], value: x - y * qt }];
       };
       const first = division("first", a, b, "MATH.number.long-division");
       return { steps: kind === 0 ? [...first, { id: "steps", op: "count", competency: EUC, inputs: [a, b], value: rs.length }] : [...first, ...division("second", b, rs[0], divisionFiled(EUC, b, rs[0], true))], answer: kind === 0 ? rs.length : rs[1] };
@@ -5006,13 +5008,14 @@ const DEC_MORE: Def[] = [
     variants: () => [],
     stepWhy: (s) => (/-quotient$/.test(s.id) ? ["A division with a remainder starts with how many whole times the divisor goes into the number."]
       : /-product$/.test(s.id) ? ["That many times the divisor is the part of the number the division uses up."]
-      : s.id === "second" ? ["What is left over is the remainder. The next division, if there is one, divides the last divisor by it."]
+      : /-rest$/.test(s.id) ? ["Taking that part away from the number leaves what the division could not use: the remainder."]
       : s.id === "first"
-        ? ["What is left over is the remainder. Any number that divides both numbers also divides the remainder. So the HCF of the two numbers is the HCF of the smaller one and the remainder."]
+        ? ["Any number that divides both numbers also divides the remainder. So the HCF of the two numbers is the HCF of the smaller one and the remainder."]
         : ["We keep dividing the last divisor by the last remainder, and the numbers shrink each time, until the remainder is 0."]),
     explain: (s) => (/-quotient$/.test(s.id) ? `${s.inputs[0]} ÷ ${s.inputs[1]}: ${s.inputs[1]} goes in ${s.value} ${s.value === 1 ? "time" : "times"}`
       : /-product$/.test(s.id) ? `${s.inputs[0]} × ${s.inputs[1]} = ${s.value}`
-      : s.id === "first" || s.id === "second" ? `${s.inputs[0]} − ${s.inputs[1]} = ${s.value}, the remainder` : `Repeated division of ${s.inputs[0]} and ${s.inputs[1]} takes ${s.value} divisions`),
+      : /-rest$/.test(s.id) ? `${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`
+      : s.id === "first" || s.id === "second" ? `${s.inputs[0]} ÷ ${s.inputs[1]} leaves remainder ${s.value}` : `Repeated division of ${s.inputs[0]} and ${s.inputs[1]} takes ${s.value} divisions`),
     domain: [[0, 1], [20, 240], [8, 239]],
     cap: 300,
     // level@1 (grade7-teaching@1): a learner below Grade 7 is not asked this family's problems

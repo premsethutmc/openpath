@@ -703,7 +703,7 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "volume": ["A cone holds exactly one third of the cylinder with the same base and height."], "height": ["The radius, height and slant height make a right triangle, so Pythagoras gives the height."], "lsq": ["Pythagoras needs the square of the slant height."], "rsq": ["The square of the radius is needed next."], "hsq": ["The slant height is the longest side, so the height squared is l² − r²."], "r2h": ["πr²h is the cylinder with the same base and height. Multiply r² by the height first."], "vol": ["Then multiply by π."], ...PI_WHY };
+      const w: Record<string, string[]> = { "volume": ["A cone holds exactly one third of the cylinder with the same base and height."], "height": ["The radius, height and slant height make a right triangle, so Pythagoras gives the height."], "lsq": ["Pythagoras needs the square of the slant height."], "rsq": ["The square of the radius is needed next."], "hsq": ["The slant height is the longest side, so the height squared is l² − r²."], "r2h": ["πr²h is the cylinder with the same base and height. Multiply r² by the height first."], "vol": ["Then multiply by π, to get the volume of the whole cylinder."], ...PI_WHY };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
     explain: say({ lsq: "l²", rsq: "r²", hsq: "h² = l² − r²", height: "Height h", r2h: "r² × h", "vol÷7": "π = 22/7: divide r² × h by 7 first", vol: "πr²h", volume: "Volume ⅓πr²h: divide by 3" }, { decimals: true }),
