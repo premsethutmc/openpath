@@ -14,7 +14,7 @@
   "research/geometry-reasoner/geometry_reasoner/worker.py": "88580574b3f3ee656c51918f822cc8c27d2454ce71ef965e5074420607c26b51"
  },
  "entry": "packages/learning/src/server-grader.ts",
- "sha256": "079e98b8de4f3e97212dbcc2fe5f12c8b1d616b6821ff8877fc899b72785976c",
+ "sha256": "31657d41dcc9407f69ee17b1a8bd0d97cf447c6ae31c6e4d3f8c1584fe5e58e2",
  "inputs": {
   "content/english/framework/en-0.2.0.json": "29d5e2f911093de7d2eb78e2e8f2259512f5559f8b1d999f5545c084094f5031",
   "content/learning/competency-additions.v1.json": "2f85fc98f562c664f5accc0760f82614cab897c1917126ef3fdb6752c2b3d0be",
@@ -110,7 +110,7 @@
   "content/learning/curricula/tn-samacheer-mathematics-grade-9.v1.0.0.json": "71c740381b83949c3311f315609646f37adc4ce3cd8f8a0116d443412a684779",
   "content/learning/curricula/tn-samacheer-mathematics-grade-9.v1.1.0.json": "ad5a8fd8d2b87f71f29c9e96d958efb86412ada62b66d70f4a2b5b6d194e9963",
   "content/learning/explanation-blocklist.v1.json": "117b86561dcfa1f7225cdc83f3a1c868a2d8141f62029d0bc5f5b50dd5b21fa0",
-  "content/learning/explanation-review.v1.json": "10efa83d4cc803350405dda79b801d7fd92bd1e3c50470f5bb686647b250600d",
+  "content/learning/explanation-review.v1.json": "a143a392a11ad843e61e788b2335b2ecebecb986ed93d8d96a4b7ad01e98929b",
   "content/learning/form-rules.v1.json": "080134b795b0f174443e6a716f87e24c9184bc1f481db7a89fe1454c1a1b5083",
   "content/learning/goals.v1.json": "ce68e02e772b6944ee20ab45186ec070da33f64af6b7aa81ab32b87af9f55dcf",
   "content/learning/grading-certifications.v1.json": "79e4144eb331173f070c9fa09826a7414856523dbd8ffdb09e78c6b629cd08a7",
@@ -122,8 +122,8 @@
   "content/learning/modules.v1.json": "c436eefdaa0a7d9481c42c8c9c8eae8b65a160f7bbc8c368463f862f17b0de4e",
   "content/learning/problems.v1.json": "2d0cca6da92e398d4077e07be65162787e59652cda5319b8928ab0ab52c4e727",
   "content/learning/question-status.v1.json": "561c104136ba8b36ed5d3ec54ba5d16291ad3e4e800658dfba23b54058fc0424",
-  "content/learning/review.v1.json": "747f2cf1f9dbd29cfc33c25d182d91f5207301157ba10237fd9c11804850f090",
-  "content/learning/screen-corrections.v1.json": "5ec620b47e2acdcbfe20699067792736bf09b0f93954470ba741d67c30dcc6d3",
+  "content/learning/review.v1.json": "2ca552e0a3ccf46b9d6494d43c49fe47a69f817cb5c4f5c625679f281e4a4c19",
+  "content/learning/screen-corrections.v1.json": "6c730b6a642e75d6e41836061757123323e9fe1d466f7905a6c5924e8354cf83",
   "content/learning/showcase-grade10.v1.json": "68f993d4546bd2be88eb63d4c3a6edc8ab46c59fc2bfefd0deff3e8a0a32dbd5",
   "content/learning/teaching-contract-exemptions.v1.json": "894f4ca70a631fe2f9b2c33187630b6ce5443fb90b4d6ddc0914875ca0d1dce8",
   "content/learning/teaching-scope-grade5.v1.json": "946199ee73d9b3d81252de631c2be090f703d8a63ea10dd48001e0c6fef11b12",

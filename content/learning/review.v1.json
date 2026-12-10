@@ -49553,7 +49553,7 @@
    "competency": "MATH.geometry.scaled-construction",
    "origin": "authored",
    "author": "OpenPath (written with AI assistance; not educator-reviewed)",
-   "contentHash": "d4856c01",
+   "contentHash": "dcfe5935",
    "state": "draft",
    "history": [
     {
@@ -49594,6 +49594,14 @@
      "role": "engineer",
      "at": "2026-12-10T10:04:59.812Z",
      "contentHash": "d4856c01",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-10T11:53:58.618Z",
+     "contentHash": "dcfe5935",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
