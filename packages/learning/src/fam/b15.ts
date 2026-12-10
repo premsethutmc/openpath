@@ -889,6 +889,14 @@ export const B15: Def[] = [
     solve: ([a, h, k]) => ({
       steps: [
         { id: "vertex", op: "complete-square", competency: QUAD, inputs: [a, h, k], value: `${a === 1 ? "" : a === -1 ? "−" : n_(a)}${bx(h)}² ${k < 0 ? "−" : "+"} ${Math.abs(k)}` },
+        // shown-arithmetic@1: f(h) worked term by term, two numbers per step, so recovery can see each signed product and sum
+        ...(h === 0 ? [] : [
+          { id: "h-squared", op: "multiply", competency: FUN, inputs: [h, h], value: h * h },
+          ...(a === 1 ? [] : [{ id: "a-term", op: "multiply", competency: FUN, inputs: [a, h * h], value: a * h * h }]),
+          { id: "b-term", op: "multiply", competency: FUN, inputs: [-2 * a * h, h], value: -2 * a * h * h },
+          { id: "terms", op: "add", competency: FUN, inputs: [a * h * h, -2 * a * h * h], value: -a * h * h },
+          { id: "value", op: "add", competency: FUN, inputs: [-a * h * h, a * h * h + k], value: k },
+        ]),
         { id: "extreme", op: "evaluate", competency: FUN, inputs: [h, a > 0 ? "least" : "greatest"], value: k },
       ],
       answer: ray(k, a > 0),
@@ -923,8 +931,22 @@ export const B15: Def[] = [
       ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
         "vertex": ["Completing the square writes f as a number times a square, plus a constant. A square is never negative, so this form shows the lowest or highest value straight away."],
         "extreme": ["The square is 0 at the vertex and grows away from it. With a positive front number f is smallest there, with a negative one it is largest, and every value beyond that is reached, which gives the range."],
+        "h-squared": ["The value at the vertex is found by putting the vertex's x into the formula. Its x² term needs x × x first."],
+        "a-term": ["The x² term is the front number times the square."],
+        "b-term": ["The x term is its coefficient times x. Watch the signs."],
+        "terms": ["Add the x² term and the x term."],
+        "value": ["Adding the constant gives the value of f at the vertex."],
       }),
-    explain: (s) => (s.id === "vertex" ? `Complete the square: f(x) = ${s.value}` : `The square is never negative, so the ${s.inputs[1]} value is f(${n_(Number(s.inputs[0]))}) = ${n_(Number(s.value))}`),
+    explain: (s) => {
+      const pn = (v: unknown) => (Number(v) < 0 ? `(${n_(Number(v))})` : n_(Number(v)));
+      return s.id === "vertex" ? `Complete the square: f(x) = ${s.value}`
+        : s.id === "h-squared" ? `Put x = ${n_(Number(s.inputs[0]))} into f. First x²: ${pn(s.inputs[0])} × ${pn(s.inputs[1])} = ${n_(Number(s.value))}`
+        : s.id === "a-term" ? `The x² term: ${pn(s.inputs[0])} × ${pn(s.inputs[1])} = ${n_(Number(s.value))}`
+        : s.id === "b-term" ? `The x term: ${pn(s.inputs[0])} × ${pn(s.inputs[1])} = ${n_(Number(s.value))}`
+        : s.id === "terms" ? `Add the two terms: ${pn(s.inputs[0])} + ${pn(s.inputs[1])} = ${n_(Number(s.value))}`
+        : s.id === "value" ? `Add the constant: ${pn(s.inputs[0])} + ${pn(s.inputs[1])} = ${n_(Number(s.value))}`
+        : `The square is never negative, so the ${s.inputs[1]} value is f(${n_(Number(s.inputs[0]))}) = ${n_(Number(s.value))}`;
+    },
     domain: D_RANGE,
     keep: rangeOk,
     cap: 300,
@@ -1948,7 +1970,11 @@ export const B15: Def[] = [
       steps: [
         { id: "ratio", op: "divide", competency: GP, inputs: [a * r, a], value: r },
         { id: "power", op: "evaluate", competency: EXPN, inputs: [r, n], value: r ** n },
-        { id: "sum", op: "evaluate", competency: GP, inputs: [a, r ** n, r], value: gpSum(a, r, n) },
+        // shown-arithmetic@1: a(rⁿ − 1)/(r − 1) worked two numbers at a time, so recovery can see the product and the division
+        { id: "top-bracket", op: "subtract", competency: GP, inputs: [r ** n, 1], value: r ** n - 1 },
+        { id: "top", op: "multiply", competency: GP, inputs: [a, r ** n - 1], value: a * (r ** n - 1) },
+        { id: "bottom", op: "subtract", competency: GP, inputs: [r, 1], value: r - 1 },
+        { id: "sum", op: "divide", competency: GP, inputs: [a * (r ** n - 1), r - 1], value: gpSum(a, r, n) },
       ],
       answer: gpSum(a, r, n),
     }),
@@ -1972,9 +1998,16 @@ export const B15: Def[] = [
       ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
         "ratio": ["The sum formula needs the common ratio r, found by dividing a term by the one before."],
         "power": ["The sum formula uses r to the power of the number of terms."],
-        "sum": ["Multiplying the sum by r shifts every term along one place. Subtracting cancels all but the first and last pieces, which gives the formula a(rⁿ − 1)/(r − 1)."],
+        "top-bracket": ["Multiplying the sum by r shifts every term along one place. Subtracting cancels all but the first and last pieces, which gives the formula a(rⁿ − 1)/(r − 1). Start with the bracket on top."],
+        "top": ["The top of the formula is the first term times that bracket."],
+        "bottom": ["The bottom of the formula is r − 1."],
+        "sum": ["Dividing the top by the bottom gives the sum."],
       }),
-    explain: (s) => (s.id === "ratio" ? `r = ${n_(Number(s.inputs[0]))} ÷ ${par2(Number(s.inputs[1]))} = ${n_(Number(s.value))}` : s.id === "power" ? `r^${s.inputs[1]} = ${n_(Number(s.value))}` : `Sₙ = a(rⁿ − 1)/(r − 1) = ${n_(Number(s.inputs[0]))} × (${n_(Number(s.inputs[1]))} − 1) ÷ (${n_(Number(s.inputs[2]))} − 1) = ${n_(Number(s.value))}`),
+    explain: (s) => (s.id === "ratio" ? `r = ${n_(Number(s.inputs[0]))} ÷ ${par2(Number(s.inputs[1]))} = ${n_(Number(s.value))}` : s.id === "power" ? `r^${s.inputs[1]} = ${n_(Number(s.value))}`
+      : s.id === "top-bracket" ? `Sₙ = a(rⁿ − 1)/(r − 1). The bracket: rⁿ − 1 = ${par2(Number(s.inputs[0]))} − 1 = ${n_(Number(s.value))}`
+      : s.id === "top" ? `The top: a × (rⁿ − 1) = ${par2(Number(s.inputs[0]))} × ${par2(Number(s.inputs[1]))} = ${n_(Number(s.value))}`
+      : s.id === "bottom" ? `The bottom: r − 1 = ${par2(Number(s.inputs[0]))} − 1 = ${n_(Number(s.value))}`
+      : `Sₙ = ${par2(Number(s.inputs[0]))} ÷ ${par2(Number(s.inputs[1]))} = ${n_(Number(s.value))}`),
     domain: D_GPS,
     keep: gpsOk,
     cap: 300,

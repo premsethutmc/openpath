@@ -1285,7 +1285,17 @@ export const B12: Def[] = [
     solve: ([a, b, c, t, o]) => {
       const inner = o ? a * t + b : t * t + c;
       const outer = o ? inner * inner + c : a * inner + b;
-      return { steps: [st("inner", "evaluate", FOP, [o ? "f" : "g", t], inner), st("outer", "evaluate", FOP, [o ? "g" : "f", inner], outer)], answer: outer };
+      // shown-arithmetic@1: each function value is worked as its product and its sum, two numbers per step, so recovery can see
+      // a signed product (3 × (−1)) or sum ((−3) + 3) inside it
+      const pn = (v: number) => (v < 0 ? `(${N(v)})` : N(v));
+      const value = (id: string, fn: "f" | "g", x: number): Step[] => {
+        const m = fn === "f" ? a : x, k = fn === "f" ? b : c, prod = m * x;
+        const put = st(`${id}-put`, "substitute", FOP, [fn, x], fn === "f" ? `${a === 1 ? "" : `${pn(a)} × `}${pn(x)}${b === 0 ? "" : ` + ${pn(b)}`}` : `${pn(x)} × ${pn(x)}${c === 0 ? "" : ` + ${pn(c)}`}`);
+        const times = fn === "f" && a === 1 ? [] : [st(k === 0 ? id : `${id}-times`, "multiply", FOP, [m, x], prod)];
+        const plus = k === 0 ? [] : [st(id, "add", FOP, [prod, k], prod + k)];
+        return times.length + plus.length ? [put, ...times, ...plus] : [st(id, "evaluate", FOP, [fn, x], x)];
+      };
+      return { steps: [...value("inner", o ? "f" : "g", t), ...value("outer", o ? "g" : "f", inner)], answer: outer };
     },
     // independent: write the composite as one polynomial first, then substitute
     validate: ([a, b, c, t, o], v) => v === (o ? horner([a * a, 2 * a * b, b * b + c], t) : horner([a, 0, a * c + b], t)),
@@ -1299,10 +1309,17 @@ export const B12: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "inner": ["In f(g(x)) the inner function is worked out first; its answer goes into the outer function."], "outer": ["The answer from the inner function is now the input of the outer one."] };
+      const w: Record<string, string[]> = { "inner": ["In f(g(x)) the inner function is worked out first; its answer goes into the outer function."], "outer": ["The answer from the inner function is now the input of the outer one."], "inner-put": ["In f(g(x)) the inner function is worked out first. Put the number in place of x."], "outer-put": ["The answer from the inner function is now the input of the outer one. Put it in place of x."], "inner-times": ["Multiply before adding."], "outer-times": ["Multiply before adding."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "inner" ? `First ${s.inputs[0]}(${N(Number(s.inputs[1]))}) = ${N(Number(s.value))}` : `Then ${s.inputs[0]}(${N(Number(s.inputs[1]))}) = ${N(Number(s.value))}`),
+    explain: (s) => {
+      const pn = (v: unknown) => (Number(v) < 0 ? `(${N(Number(v))})` : N(Number(v)));
+      const lead = s.id.startsWith("inner") ? "First" : "Then";
+      return s.op === "substitute" ? `${lead} ${s.inputs[0]}(${N(Number(s.inputs[1]))}) = ${s.value}`
+        : s.op === "multiply" ? `${pn(s.inputs[0])} × ${pn(s.inputs[1])} = ${N(Number(s.value))}`
+        : s.op === "add" ? `${pn(s.inputs[0])} + ${pn(s.inputs[1])} = ${N(Number(s.value))}`
+        : `${lead} ${s.inputs[0]}(${N(Number(s.inputs[1]))}) = ${N(Number(s.value))}`;
+    },
     domain: [[-4, 4], [-6, 6], [-6, 6], [-3, 3], [0, 1]],
     cap: 400,
     difficulty: ([a, , , t, o]) => (o === 0 && a > 0 && t >= 0 ? 1 : o === 0 || t >= 0 ? 2 : 3),
@@ -1905,7 +1922,7 @@ export const B12: Def[] = [
     prompt: ([kind, n]) => `Find the sum ${series(kind, 1, n)}.`,
     solve: ([kind, n]) => {
       const v = [(n * (n + 1)) / 2, n * n, (n * (n + 1) * (2 * n + 1)) / 6, ((n * (n + 1)) / 2) ** 2][kind];
-      return { steps: [st("terms", "count", PS, [kind, n], n), st("formula", "evaluate", PS, [kind, n], v)], answer: v };
+      return { steps: [st("terms", "count", PS, [kind, n], n), ...sumFormulaSteps("formula", kind, n)], answer: v };
     },
     // independent: add the terms one by one
     validate: ([kind, n], v) => {
@@ -1925,9 +1942,9 @@ export const B12: Def[] = [
     variants: () => [],
     stepWhy: (s) => {
       const w: Record<string, string[]> = { "terms": ["The formula needs to know how many numbers are added."], "formula": ["Pairing the first and last numbers, the second and second-last, and so on, gives equal pairs; that is why n(n + 1)/2 works."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+      return sumFormulaWhy(s) ?? w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "terms" ? `There are ${s.value} terms` : `${["n(n + 1)/2", "n²", "n(n + 1)(2n + 1)/6", "(n(n + 1)/2)²"][Number(s.inputs[0])]} with n = ${s.inputs[1]} gives ${s.value}`),
+    explain: (s) => (s.id === "terms" ? `There are ${s.value} terms` : sumFormulaSay(s, "The sum")),
     domain: [[0, 3], [5, 30]],
     difficulty: ([kind, n]) => (kind <= 1 && n <= 20 ? 1 : kind <= 1 || n <= 12 ? 2 : 3),
     word: ([kind, n]) =>
@@ -1959,7 +1976,8 @@ export const B12: Def[] = [
     prompt: ([kind, m, n]) => `Find ${series(kind === 0 ? 0 : kind + 1, m, n)}.`,
     solve: ([kind, m, n]) => {
       const S = (t: number) => [(t * (t + 1)) / 2, (t * (t + 1) * (2 * t + 1)) / 6, ((t * (t + 1)) / 2) ** 2][kind];
-      return { steps: [st("to-n", "evaluate", PS, [kind, n], S(n)), st("to-m", "evaluate", PS, [kind, m - 1], S(m - 1)), st("subtract", "subtract", PS, [S(n), S(m - 1)], S(n) - S(m - 1))], answer: S(n) - S(m - 1) };
+      const rule = [0, 2, 3][kind];
+      return { steps: [...sumFormulaSteps("to-n", rule, n), st("before", "subtract", PS, [m, 1], m - 1), ...sumFormulaSteps("to-m", rule, m - 1), st("subtract", "subtract", PS, [S(n), S(m - 1)], S(n) - S(m - 1))], answer: S(n) - S(m - 1) };
     },
     // independent: add the terms one by one
     validate: ([kind, m, n], v) => {
@@ -1976,10 +1994,10 @@ export const B12: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "to-n": ["A sum that starts in the middle is the sum from 1 to the end, minus the sum of the part before."], "to-m": ["This is the part before the start, which must be taken away."], "subtract": ["Taking away the part before leaves just the numbers wanted."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+      const w: Record<string, string[]> = { "to-n": ["A sum that starts in the middle is the sum from 1 to the end, minus the sum of the part before."], "to-m": ["This is the part before the start, which must be taken away."], "subtract": ["Taking away the part before leaves just the numbers wanted."], "before": ["The part before the start stops one number before it."] };
+      return (s.id === "to-n" || s.id === "to-m" ? null : sumFormulaWhy(s)) ?? w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "to-n" ? `Sum from 1 to ${s.inputs[1]}: ${s.value}` : s.id === "to-m" ? `Sum from 1 to ${s.inputs[1]}: ${s.value}` : `${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "before" ? `The part before the start ends at ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "subtract" ? `${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : sumFormulaSay(s, s.id === "to-n" ? "Sum from 1 to the end" : "Sum of the part before")),
     domain: [[0, 2], [3, 15], [10, 30]],
     cap: 300,
     difficulty: ([kind, m, n]) => (kind === 0 ? 1 : kind === 1 && n <= 20 ? 2 : 3),
@@ -2386,7 +2404,15 @@ export const B12: Def[] = [
     solve: ([k, x]) => {
       const v = [2 * x, x, 180 - x, 90 - x, (180 - x) / 2, x, (180 - x) / 2, 90 - x][k];
       const fact = ["angle at the centre is twice the angle at the circumference", "angle at the centre is twice the angle at the circumference", "opposite angles of a cyclic quadrilateral add up to 180°", "the angle in a semicircle is 90°", "OA = OB (radii), so the base angles are equal", "equal chords subtend equal angles at the centre", "equal chords subtend equal angles at the centre, and OC = OD (radii), so the base angles of triangle OCD are equal", "the line from the centre to the midpoint of a chord is perpendicular to the chord, so ∠OMA = 90°"][k];
-      return { steps: [st("fact", "recall", CT, [k], fact), st("compute", "evaluate", (k >= 3 && k !== 5) ? TRI : CT, [k, x], v)], answer: v };
+      // shown-arithmetic@1: the relation is worked as the subtraction, doubling or halving it is, so recovery can see a borrow in 180 − 68
+      const own = (k >= 3 && k !== 5) ? TRI : CT;
+      const work: Step[] = k === 0 ? [st("compute", "multiply", own, [2, x], v)]
+        : k === 1 ? [st("compute", "divide", own, [2 * x, 2], v)]
+        : k === 2 ? [st("compute", "subtract", own, [180, x], v)]
+        : k === 3 || k === 7 ? [st("compute", "subtract", own, [90, x], v)]
+        : k === 5 ? [st("compute", "evaluate", own, [k, x], v)]
+        : [st("rest", "subtract", own, [180, x], 180 - x), st("compute", "divide", own, [180 - x, 2], v)];
+      return { steps: [st("fact", "recall", CT, [k], fact), ...work], answer: v };
     },
     // independent: place the points on a unit circle and measure the angle numerically
     validate: ([k, x], v) => {
@@ -2430,10 +2456,15 @@ export const B12: Def[] = [
       ][k].filter((b) => b.predict !== null),
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "fact": ["A circle theorem links the angle we want to angles we know."], "compute": ["Using that fact with the given angle gives the answer."] };
+      const w: Record<string, string[]> = { "fact": ["A circle theorem links the angle we want to angles we know."], "compute": ["Using that fact with the given angle gives the answer."], "rest": ["The three angles of a triangle add up to 180°, so taking the angle at the centre away leaves the two equal base angles together."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "fact" ? `Use: ${s.value}` : `So the angle is ${s.value}°`),
+    explain: (s) => (s.id === "fact" ? `Use: ${s.value}`
+      : s.id === "rest" ? `The two base angles together: ${s.inputs[0]}° − ${s.inputs[1]}° = ${s.value}°`
+      : s.op === "multiply" ? `So the angle is ${s.inputs[0]} × ${s.inputs[1]}° = ${s.value}°`
+      : s.op === "divide" ? `So the angle is ${s.inputs[0]}° ÷ ${s.inputs[1]} = ${s.value}°`
+      : s.op === "subtract" ? `So the angle is ${s.inputs[0]}° − ${s.inputs[1]}° = ${s.value}°`
+      : `So the angle is ${s.value}°`),
     // right triangle: the right angle (C) is the bottom-left corner, side 1 the hypotenuse (the diameter AB); in the
     // isosceles triangle OAB the two radii (sides 1 and 2) meet at the top corner O
     figure: ([k, x]) => (k === 3 ? { type: "triangle", angles: ["90°", deg(x), "?"], sides: ["", "AB (diameter)", ""], right: true } : k === 4 ? { type: "triangle", angles: ["?", "", deg(x)], sides: ["", "r", "r"] } : null),
@@ -4126,6 +4157,33 @@ function cubicFrom([r1, r2, r3]: number[]): number[] {
 /** The second equation of alcons. */
 function second([a1, b1, c1, k, kind, d]: number[]): [number, number, number] {
   return kind === 0 ? [k * a1, k * b1 + d, k * c1] : kind === 1 ? [k * a1, k * b1, k * c1 + d] : [k * a1, k * b1, k * c1];
+}
+/**
+ * shown-arithmetic@1: a standard sum formula worked two numbers at a time, so recovery can see each product and division.
+ * kind 0 Σk, 1 Σ(2k − 1), 2 Σk², 3 Σk³ for k = 1 … n. A named `id-rule` step states the formula; the last step has id `id`.
+ */
+const SUM_RULES = ["n(n + 1)/2", "n²", "n(n + 1)(2n + 1)/6", "(n(n + 1)/2)²"];
+function sumFormulaSteps(id: string, kind: number, n: number): Step[] {
+  const s = (suffix: string, op: string, a: number, b: number, v: number) => st(suffix ? `${id}-${suffix}` : id, op, PS, [a, b], v);
+  const p = n * (n + 1), rule = st(`${id}-rule`, "recall", PS, [kind, n], SUM_RULES[kind]);
+  if (kind === 1) return [rule, s("", "multiply", n, n, n * n)];
+  const head = [rule, s("next", "add", n, 1, n + 1), s("product", "multiply", n, n + 1, p)];
+  if (kind === 0) return [...head, s("", "divide", p, 2, p / 2)];
+  if (kind === 2) return [...head, s("double", "multiply", 2, n, 2 * n), s("odd", "add", 2 * n, 1, 2 * n + 1), s("triple", "multiply", p, 2 * n + 1, p * (2 * n + 1)), s("", "divide", p * (2 * n + 1), 6, (p * (2 * n + 1)) / 6)];
+  return [...head, s("half", "divide", p, 2, p / 2), s("", "multiply", p / 2, p / 2, (p / 2) ** 2)];
+}
+const SUM_PART: Record<string, string> = { next: "n + 1", product: "n(n + 1)", double: "2n", odd: "2n + 1", triple: "n(n + 1)(2n + 1)", half: "n(n + 1)/2" };
+const SUM_SIGN: Record<string, string> = { add: "+", multiply: "×", divide: "÷", subtract: "−" };
+/** the sentence for one step of sumFormulaSteps (`what`: what the last step's result is) */
+function sumFormulaSay(s: Step, what: string): string {
+  const part = /-(rule|next|product|double|odd|triple|half)$/.exec(s.id)?.[1];
+  if (part === "rule") return `Use the formula ${s.value}, with n = ${s.inputs[1]}`;
+  return `${part ? SUM_PART[part] : what}: ${s.inputs[0]} ${SUM_SIGN[s.op]} ${s.inputs[1]} = ${s.value}`;
+}
+function sumFormulaWhy(s: Step): string[] | null {
+  const part = /-(rule|next|product|double|odd|triple|half)$/.exec(s.id)?.[1];
+  return part === "rule" ? ["A standard formula gives the sum without adding term by term."]
+    : part ? ["The formula is worked one small calculation at a time, so each number can be checked."] : null;
 }
 function series(kind: number, m: number, n: number): string {
   if (kind === 1) return `1 + 3 + 5 + … + ${2 * n - 1}`;

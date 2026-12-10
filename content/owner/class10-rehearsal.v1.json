@@ -3526,18 +3526,18 @@
   "problemsWorkerDisagrees": 0,
   "problemsNoSlipChanges": 75,
   "pairs": 1051,
-  "foundAndFixed": 602,
-  "rate": 57.3,
-  "gapFound": 797,
-  "rightTeaching": 771,
-  "checked": 737,
-  "returned": 751,
-  "solvedAfterHelp": 746,
-  "escalated": 305,
+  "foundAndFixed": 645,
+  "rate": 61.4,
+  "gapFound": 843,
+  "rightTeaching": 817,
+  "checked": 783,
+  "returned": 797,
+  "solvedAfterHelp": 792,
+  "escalated": 259,
   "otherEnd": 0,
   "medianQuestions": 9,
   "medianQuestionsToRecovery": 5,
-  "learnerStuckPairs": 228
+  "learnerStuckPairs": 209
  },
  "history": [
   {
@@ -3772,6 +3772,17 @@
    "foundAndFixed": 602,
    "rate": 57.3,
    "seconds": 1246
+  },
+  {
+   "at": "2026-12-10",
+   "perSkill": 14,
+   "seed": 2026,
+   "scoring": "recovery-outcome@2",
+   "cohort": "independent-workers@2",
+   "pairs": 1051,
+   "foundAndFixed": 645,
+   "rate": 61.4,
+   "seconds": 1275
   }
  ],
  "byChapter": [
@@ -3785,12 +3796,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 11,
    "pairs": 121,
-   "foundAndFixed": 50,
-   "rate": 41.3,
-   "gapFound": 71,
-   "rightTeaching": 67,
-   "checked": 62,
-   "returned": 66
+   "foundAndFixed": 62,
+   "rate": 51.2,
+   "gapFound": 86,
+   "rightTeaching": 82,
+   "checked": 77,
+   "returned": 81
   },
   {
    "chapter": 2,
@@ -3802,12 +3813,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 2,
    "pairs": 127,
-   "foundAndFixed": 83,
-   "rate": 65.4,
-   "gapFound": 103,
-   "rightTeaching": 102,
-   "checked": 102,
-   "returned": 100
+   "foundAndFixed": 93,
+   "rate": 73.2,
+   "gapFound": 113,
+   "rightTeaching": 112,
+   "checked": 112,
+   "returned": 110
   },
   {
    "chapter": 3,
@@ -3819,12 +3830,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 17,
    "pairs": 270,
-   "foundAndFixed": 155,
-   "rate": 57.4,
-   "gapFound": 209,
-   "rightTeaching": 201,
-   "checked": 200,
-   "returned": 201
+   "foundAndFixed": 156,
+   "rate": 57.8,
+   "gapFound": 210,
+   "rightTeaching": 202,
+   "checked": 201,
+   "returned": 202
   },
   {
    "chapter": 4,
@@ -3836,12 +3847,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 36,
    "pairs": 113,
-   "foundAndFixed": 57,
-   "rate": 50.4,
-   "gapFound": 78,
-   "rightTeaching": 78,
-   "checked": 63,
-   "returned": 69
+   "foundAndFixed": 60,
+   "rate": 53.1,
+   "gapFound": 81,
+   "rightTeaching": 81,
+   "checked": 66,
+   "returned": 72
   },
   {
    "chapter": 5,
@@ -3887,12 +3898,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 1,
    "pairs": 150,
-   "foundAndFixed": 98,
-   "rate": 65.3,
-   "gapFound": 113,
-   "rightTeaching": 111,
-   "checked": 108,
-   "returned": 109
+   "foundAndFixed": 113,
+   "rate": 75.3,
+   "gapFound": 128,
+   "rightTeaching": 126,
+   "checked": 123,
+   "returned": 124
   },
   {
    "chapter": 8,
@@ -3904,12 +3915,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 4,
    "pairs": 108,
-   "foundAndFixed": 73,
-   "rate": 67.6,
-   "gapFound": 90,
-   "rightTeaching": 89,
-   "checked": 85,
-   "returned": 86
+   "foundAndFixed": 75,
+   "rate": 69.4,
+   "gapFound": 92,
+   "rightTeaching": 91,
+   "checked": 87,
+   "returned": 88
   }
  ],
  "bySlip": [
@@ -3919,12 +3930,12 @@
    "example": "4 × (−20) = 80",
    "skill": "MATH.number.integer-multiply",
    "pairs": 121,
-   "foundAndFixed": 102,
-   "rate": 84.3,
-   "gapFound": 107,
-   "rightTeaching": 103,
-   "checked": 102,
-   "returned": 103
+   "foundAndFixed": 108,
+   "rate": 89.3,
+   "gapFound": 113,
+   "rightTeaching": 109,
+   "checked": 108,
+   "returned": 109
   },
   {
    "slip": "subNeg",
@@ -3945,12 +3956,12 @@
    "example": "(−85) + 60 = −145",
    "skill": "MATH.number.integer-add",
    "pairs": 38,
-   "foundAndFixed": 17,
-   "rate": 44.7,
-   "gapFound": 22,
-   "rightTeaching": 22,
-   "checked": 22,
-   "returned": 22
+   "foundAndFixed": 19,
+   "rate": 50,
+   "gapFound": 27,
+   "rightTeaching": 27,
+   "checked": 27,
+   "returned": 27
   },
   {
    "slip": "dropCarry",
@@ -3958,12 +3969,12 @@
    "example": "58 + 67 = 115",
    "skill": "MATH.number.multi-digit-add-subtract",
    "pairs": 71,
-   "foundAndFixed": 39,
-   "rate": 54.9,
-   "gapFound": 43,
-   "rightTeaching": 42,
-   "checked": 42,
-   "returned": 40
+   "foundAndFixed": 44,
+   "rate": 62,
+   "gapFound": 48,
+   "rightTeaching": 47,
+   "checked": 47,
+   "returned": 45
   },
   {
    "slip": "dropBorrow",
@@ -3971,12 +3982,12 @@
    "example": "52 − 17 = 45",
    "skill": "MATH.number.multi-digit-add-subtract",
    "pairs": 45,
-   "foundAndFixed": 23,
-   "rate": 51.1,
-   "gapFound": 26,
-   "rightTeaching": 26,
-   "checked": 26,
-   "returned": 26
+   "foundAndFixed": 27,
+   "rate": 60,
+   "gapFound": 30,
+   "rightTeaching": 30,
+   "checked": 30,
+   "returned": 30
   },
   {
    "slip": "halfOdd",
@@ -3984,12 +3995,12 @@
    "example": "7 ÷ 2 = 3",
    "skill": "MATH.number.decimal-product",
    "pairs": 109,
-   "foundAndFixed": 67,
-   "rate": 61.5,
-   "gapFound": 81,
-   "rightTeaching": 69,
-   "checked": 67,
-   "returned": 69
+   "foundAndFixed": 68,
+   "rate": 62.4,
+   "gapFound": 82,
+   "rightTeaching": 70,
+   "checked": 68,
+   "returned": 70
   },
   {
    "slip": "pointDropped",
@@ -3997,12 +4008,12 @@
    "example": "2 × 10.5 = 210",
    "skill": "MATH.number.decimal-product",
    "pairs": 25,
-   "foundAndFixed": 6,
-   "rate": 24,
-   "gapFound": 7,
-   "rightTeaching": 6,
-   "checked": 6,
-   "returned": 6
+   "foundAndFixed": 9,
+   "rate": 36,
+   "gapFound": 10,
+   "rightTeaching": 9,
+   "checked": 9,
+   "returned": 9
   },
   {
    "slip": "topsBottoms",
@@ -4023,12 +4034,12 @@
    "example": "7 × 8 = 63 (the nine-times entry)",
    "skill": "MATH.number.multiplication-tables",
    "pairs": 135,
-   "foundAndFixed": 87,
-   "rate": 64.4,
-   "gapFound": 103,
-   "rightTeaching": 103,
-   "checked": 103,
-   "returned": 103
+   "foundAndFixed": 93,
+   "rate": 68.9,
+   "gapFound": 109,
+   "rightTeaching": 109,
+   "checked": 109,
+   "returned": 109
   },
   {
    "slip": "skipTensProduct",
@@ -4036,12 +4047,12 @@
    "example": "24 × 3 = 12 (only 4 × 3)",
    "skill": "MATH.number.multi-multiplication",
    "pairs": 118,
-   "foundAndFixed": 86,
-   "rate": 72.9,
-   "gapFound": 97,
-   "rightTeaching": 97,
-   "checked": 95,
-   "returned": 95
+   "foundAndFixed": 102,
+   "rate": 86.4,
+   "gapFound": 113,
+   "rightTeaching": 113,
+   "checked": 111,
+   "returned": 111
   },
   {
    "slip": "pairSum",
@@ -5088,12 +5099,12 @@
   "slip": "halfOdd",
   "label": "Dropping the half: division that doesn't come out whole",
   "pairs": 109,
-  "foundAndFixed": 67,
-  "rate": 61.5,
-  "gapFound": 81,
-  "rightTeaching": 69,
-  "checked": 67,
-  "returned": 69,
+  "foundAndFixed": 68,
+  "rate": 62.4,
+  "gapFound": 82,
+  "rightTeaching": 70,
+  "checked": 68,
+  "returned": 70,
   "learners": [
    {
     "qid": "gen:apcarteq:2,-4,4,0",
@@ -5235,7 +5246,7 @@
     ],
     "exactAnswer": "13/6",
     "slippedAnswer": "2",
-    "s": 1.4
+    "s": 1.6
    },
    {
     "qid": "gen:alfop:3,2,0,3,2,1",
@@ -5260,7 +5271,7 @@
     ],
     "exactAnswer": "2/5",
     "slippedAnswer": "0",
-    "s": 1.9
+    "s": 2
    },
    {
     "qid": "gen:aogpuse:0,2,26,1",
@@ -5308,7 +5319,7 @@
     "lessons": [],
     "exactAnswer": "39/2",
     "slippedAnswer": "13",
-    "s": 1
+    "s": 1.1
    },
    {
     "qid": "gen:aogpuse:0,2,27,3",
@@ -5383,7 +5394,7 @@
     ],
     "exactAnswer": "391/99",
     "slippedAnswer": "3",
-    "s": 0.5
+    "s": 0.6
    },
    {
     "qid": "gen:auqsplit:1,4,3,-8",
@@ -5408,7 +5419,7 @@
     ],
     "exactAnswer": "-4, 8/3",
     "slippedAnswer": "-4, 2",
-    "s": 7.6
+    "s": 8
    },
    {
     "qid": "gen:auqsplit:5,-2,6,1",
@@ -5433,7 +5444,7 @@
     ],
     "exactAnswer": "-1/6, 2/5",
     "slippedAnswer": "-1/6, 0",
-    "s": 5
+    "s": 5.2
    },
    {
     "qid": "gen:auqcs:1,10",
@@ -5458,7 +5469,7 @@
     ],
     "exactAnswer": "(1/2, 39/4)",
     "slippedAnswer": "(0, 10)",
-    "s": 2.3
+    "s": 2.4
    },
    {
     "qid": "gen:auqsplit:4,-5,4,3",
@@ -5483,7 +5494,7 @@
     ],
     "exactAnswer": "-3/4, 5/4",
     "slippedAnswer": "-3/4, 1",
-    "s": 5
+    "s": 5.3
    },
    {
     "qid": "gen:ajzero:3,-5,5,-9",
@@ -5508,7 +5519,7 @@
     ],
     "exactAnswer": "5/3, 9/5",
     "slippedAnswer": "1, 1",
-    "s": 2
+    "s": 2.1
    },
    {
     "qid": "gen:aldisk:2,3,-5",
@@ -5558,7 +5569,7 @@
     ],
     "exactAnswer": "1/32",
     "slippedAnswer": "0",
-    "s": 1.7
+    "s": 1.6
    },
    {
     "qid": "gen:aodkr:0,4,-6",
@@ -5583,7 +5594,7 @@
     ],
     "exactAnswer": "k ≤ 9/4",
     "slippedAnswer": "k ≤ 2",
-    "s": 4.3
+    "s": 4.7
    },
    {
     "qid": "gen:aodkr:2,2,5",
@@ -5608,7 +5619,7 @@
     ],
     "exactAnswer": "k > 25/8",
     "slippedAnswer": "k > 3",
-    "s": 1.8
+    "s": 2
    },
    {
     "qid": "gen:aodk:1,6,4",
@@ -5658,7 +5669,7 @@
     ],
     "exactAnswer": "25/4",
     "slippedAnswer": "6",
-    "s": 1.8
+    "s": 1.9
    },
    {
     "qid": "gen:avdirv:2,3,7,2",
@@ -5684,7 +5695,7 @@
     ],
     "exactAnswer": "No, x and y do not vary directly",
     "slippedAnswer": "Yes, x and y vary directly",
-    "s": 4.6
+    "s": 4.4
    },
    {
     "qid": "gen:amsarea:1,8,9,7",
@@ -5955,7 +5966,7 @@
     ],
     "exactAnswer": "872/3",
     "slippedAnswer": "290",
-    "s": 0.7
+    "s": 0.8
    },
    {
     "qid": "gen:amshell:6,2,0",
@@ -5980,7 +5991,7 @@
     ],
     "exactAnswer": "1184/3",
     "slippedAnswer": "394",
-    "s": 0.8
+    "s": 0.7
    },
    {
     "qid": "gen:amshell:4,4,1",
@@ -6055,7 +6066,7 @@
     ],
     "exactAnswer": "18634",
     "slippedAnswer": "18153",
-    "s": 1.2
+    "s": 1
    },
    {
     "qid": "gen:amshell:4,1,1",
@@ -6086,27 +6097,26 @@
     "qid": "gen:amconev:0,1,0,1",
     "slip": "halfOdd",
     "skill": "MATH.measurement.cones-spheres",
-    "gap": false,
-    "teach": false,
-    "checked": false,
-    "back": false,
-    "passed": false,
-    "end": "escalate",
-    "questions": 24,
-    "questionsToReturn": 11,
-    "questionsToRecovery": null,
+    "gap": true,
+    "teach": true,
+    "checked": true,
+    "back": true,
+    "passed": true,
+    "end": "solved_after_help",
+    "questions": 8,
+    "questionsToReturn": 5,
+    "questionsToRecovery": 5,
     "stuck": 0,
-    "failure": "did not find the gap: division that doesn't come out whole",
-    "gapQuestion": null,
-    "fittingLesson": null,
-    "checkQuestion": null,
+    "failure": null,
+    "gapQuestion": "gen:aiddiv:48,1,25,0",
+    "fittingLesson": "MATH.number.decimal-product",
+    "checkQuestion": "gen:aiddiv:56,1,19,0",
     "lessons": [
-     "MATH.measurement.cones-spheres",
-     "MATH.measurement.cones-spheres"
+     "MATH.number.decimal-product"
     ],
     "exactAnswer": "942/25",
     "slippedAnswer": "37",
-    "s": 3.8
+    "s": 1
    },
    {
     "qid": "gen:aihollow:2,3,2,95",
@@ -6131,7 +6141,7 @@
     ],
     "exactAnswer": "36575/2",
     "slippedAnswer": "18287",
-    "s": 1.1
+    "s": 1.2
    },
    {
     "qid": "gen:aicylv:1,18,1",
@@ -6202,7 +6212,7 @@
     "lessons": [],
     "exactAnswer": "4312",
     "slippedAnswer": "4311",
-    "s": 7.8
+    "s": 7.7
    },
    {
     "qid": "gen:amfrust:2,0,2,0,9",
@@ -6225,7 +6235,7 @@
     "lessons": [],
     "exactAnswer": "1716",
     "slippedAnswer": "1715",
-    "s": 7.1
+    "s": 7.2
    },
    {
     "qid": "gen:amfrust:2,2,2,0,16",
@@ -6248,7 +6258,7 @@
     "lessons": [],
     "exactAnswer": "9152",
     "slippedAnswer": "9151",
-    "s": 8.1
+    "s": 8.5
    },
    {
     "qid": "gen:amfrust:2,1,3,0,19",
@@ -6271,7 +6281,7 @@
     "lessons": [],
     "exactAnswer": "11264",
     "slippedAnswer": "11263",
-    "s": 8.1
+    "s": 8.4
    },
    {
     "qid": "gen:ammodel:0,1,8,24",
@@ -6296,7 +6306,7 @@
     ],
     "exactAnswer": "440",
     "slippedAnswer": "376",
-    "s": 6.1
+    "s": 6.3
    },
    {
     "qid": "gen:amcube:1,1,25,1,13",
@@ -6321,7 +6331,7 @@
     ],
     "exactAnswer": "32251/2",
     "slippedAnswer": "16125",
-    "s": 1.6
+    "s": 1.5
    },
    {
     "qid": "gen:amcube:2,1,26,1,0",
@@ -6371,7 +6381,7 @@
     ],
     "exactAnswer": "83483/6",
     "slippedAnswer": "13912",
-    "s": 5.3
+    "s": 5.5
    },
    {
     "qid": "gen:ammodel:3,4,0,19",
@@ -6396,7 +6406,7 @@
     ],
     "exactAnswer": "28952/3",
     "slippedAnswer": "9650",
-    "s": 5.3
+    "s": 5.5
    },
    {
     "qid": "gen:ammodel:3,3,0,5",
@@ -6421,7 +6431,7 @@
     ],
     "exactAnswer": "3003",
     "slippedAnswer": "3002",
-    "s": 1.3
+    "s": 1.6
    },
    {
     "qid": "gen:atvar:20,3,1,4,2,3,4",
@@ -6471,7 +6481,7 @@
     ],
     "exactAnswer": "1√2705/6",
     "slippedAnswer": "8",
-    "s": 0.9
+    "s": 0.8
    },
    {
     "qid": "gen:atvar:1,5,6,3,6,1,6",
@@ -6496,7 +6506,7 @@
     ],
     "exactAnswer": "7125/121",
     "slippedAnswer": "70",
-    "s": 0.8
+    "s": 0.9
    },
    {
     "qid": "gen:atcv:31,6,30,12",
@@ -6621,7 +6631,7 @@
     ],
     "exactAnswer": "3/17",
     "slippedAnswer": "0",
-    "s": 0.6
+    "s": 0.7
    },
    {
     "qid": "gen:ancardn:20,3,2",
@@ -6646,7 +6656,7 @@
     ],
     "exactAnswer": "1/2",
     "slippedAnswer": "0",
-    "s": 0.7
+    "s": 0.8
    },
    {
     "qid": "gen:andice:1,2",
@@ -6696,7 +6706,7 @@
     ],
     "exactAnswer": "5/18",
     "slippedAnswer": "0",
-    "s": 0.5
+    "s": 0.6
    },
    {
     "qid": "gen:andice:8,24",
@@ -6721,7 +6731,7 @@
     ],
     "exactAnswer": "1/9",
     "slippedAnswer": "0",
-    "s": 0.5
+    "s": 0.6
    },
    {
     "qid": "gen:ancardn:48,0,4",
@@ -6746,7 +6756,7 @@
     ],
     "exactAnswer": "1/4",
     "slippedAnswer": "0",
-    "s": 0.7
+    "s": 0.8
    },
    {
     "qid": "gen:andice:4,3",
@@ -6771,7 +6781,7 @@
     ],
     "exactAnswer": "1/6",
     "slippedAnswer": "0",
-    "s": 0.5
+    "s": 0.6
    },
    {
     "qid": "gen:anbag:6,7,6,2",
@@ -6821,7 +6831,7 @@
     ],
     "exactAnswer": "17/19",
     "slippedAnswer": "0",
-    "s": 0.5
+    "s": 0.6
    },
    {
     "qid": "gen:anbag:1,1,9,0",
@@ -6921,7 +6931,7 @@
     ],
     "exactAnswer": "37/49",
     "slippedAnswer": "0",
-    "s": 0.5
+    "s": 0.8
    },
    {
     "qid": "gen:anbag:4,9,2,1",
@@ -6946,7 +6956,7 @@
     ],
     "exactAnswer": "3/5",
     "slippedAnswer": "0",
-    "s": 0.7
+    "s": 0.8
    },
    {
     "qid": "gen:akdice:4,4,1,6",
@@ -6971,7 +6981,7 @@
     ],
     "exactAnswer": "3/8",
     "slippedAnswer": "0",
-    "s": 0.6
+    "s": 0.7
    },
    {
     "qid": "gen:akdice:5,6,1,7",
@@ -7046,7 +7056,7 @@
     ],
     "exactAnswer": "1/30",
     "slippedAnswer": "0",
-    "s": 0.3
+    "s": 0.4
    },
    {
     "qid": "gen:altria:-4,-4,1,0,4,3",
@@ -7071,7 +7081,7 @@
     ],
     "exactAnswer": "3/2",
     "slippedAnswer": "1",
-    "s": 1
+    "s": 1.3
    },
    {
     "qid": "gen:altria:-1,-3,2,1,4,4",
@@ -7194,7 +7204,7 @@
     "lessons": [],
     "exactAnswer": "−(1/2)x − 5/2",
     "slippedAnswer": "−(1/2)x − 11/4",
-    "s": 5.6
+    "s": 5.9
    },
    {
     "qid": "gen:asline:-6,-5,-2,6",
@@ -7217,7 +7227,7 @@
     "lessons": [],
     "exactAnswer": "(11/4)x + 23/2",
     "slippedAnswer": "2x + 7",
-    "s": 6.2
+    "s": 6.5
    },
    {
     "qid": "gen:aslang:-3,4,-4,1",
@@ -7242,7 +7252,7 @@
     ],
     "exactAnswer": "13/16",
     "slippedAnswer": "0",
-    "s": 5.9
+    "s": 5.7
    },
    {
     "qid": "gen:anratio:2,6,7,0",
@@ -7265,7 +7275,7 @@
     "lessons": [],
     "exactAnswer": "6√85/85",
     "slippedAnswer": "0",
-    "s": 2.9
+    "s": 3.2
    },
    {
     "qid": "gen:anratio:2,3,1,4",
@@ -7337,7 +7347,7 @@
     ],
     "exactAnswer": "0.3602",
     "slippedAnswer": "0.3616",
-    "s": 6.4
+    "s": 6.5
    },
    {
     "qid": "gen:anratio:2,6,1,4",
@@ -7360,7 +7370,7 @@
     "lessons": [],
     "exactAnswer": "1√37",
     "slippedAnswer": "6",
-    "s": 2
+    "s": 2.1
    },
    {
     "qid": "gen:anratio:1,7,9,2",
@@ -7383,7 +7393,7 @@
     "lessons": [],
     "exactAnswer": "1√32/7",
     "slippedAnswer": "0",
-    "s": 2.2
+    "s": 2.3
    },
    {
     "qid": "gen:ansecpt:4,1,0,0",
@@ -7456,7 +7466,7 @@
     ],
     "exactAnswer": "17/144",
     "slippedAnswer": "0",
-    "s": 0.5
+    "s": 0.6
    },
    {
     "qid": "gen:ansecpt:5,4,1,1",
@@ -7481,7 +7491,7 @@
     ],
     "exactAnswer": "41/40",
     "slippedAnswer": "0",
-    "s": 1
+    "s": 0.8
    },
    {
     "qid": "gen:ansecpt:7,2,1,3",
@@ -7552,7 +7562,7 @@
     ],
     "exactAnswer": "(29+29√3)/1",
     "slippedAnswer": "79",
-    "s": 4.4
+    "s": 4.7
    },
    {
     "qid": "gen:antwo:2,56,0",
@@ -7577,7 +7587,7 @@
     ],
     "exactAnswer": "(84+28√3)/1",
     "slippedAnswer": "76√3",
-    "s": 4.5
+    "s": 4.1
    },
    {
     "qid": "gen:antwo:1,72,1",
@@ -7602,7 +7612,7 @@
     ],
     "exactAnswer": "(36+36√3)/1",
     "slippedAnswer": "98",
-    "s": 3.9
+    "s": 4.2
    },
    {
     "qid": "gen:antwo:1,62,0",
@@ -7627,7 +7637,7 @@
     ],
     "exactAnswer": "(31+31√3)/1",
     "slippedAnswer": "84",
-    "s": 4.3
+    "s": 4.2
    },
    {
     "qid": "gen:anheight:0,30,1",
@@ -7652,7 +7662,7 @@
     ],
     "exactAnswer": "30√3",
     "slippedAnswer": "51",
-    "s": 2.2
+    "s": 1.9
    },
    {
     "qid": "gen:anheight:2,45,1",
@@ -7677,7 +7687,7 @@
     ],
     "exactAnswer": "15√3",
     "slippedAnswer": "25",
-    "s": 2.7
+    "s": 2.5
    },
    {
     "qid": "gen:anheight:2,95,2",
@@ -7702,7 +7712,7 @@
     ],
     "exactAnswer": "190√3/3",
     "slippedAnswer": "109",
-    "s": 2.9
+    "s": 3
    },
    {
     "qid": "gen:anheight:1,55,2",
@@ -7727,7 +7737,7 @@
     ],
     "exactAnswer": "55√2",
     "slippedAnswer": "77",
-    "s": 2.2
+    "s": 1.9
    },
    {
     "qid": "gen:anheight:2,100,1",
@@ -7784,7 +7794,7 @@
  "failures": [
   {
    "reason": "returned after more than 8 questions",
-   "count": 132,
+   "count": 135,
    "learnerStuck": 6,
    "example": {
     "qid": "gen:aocart:4,3,1",
@@ -7820,9 +7830,32 @@
    }
   },
   {
+   "reason": "did not find the gap: division that doesn't come out whole",
+   "count": 27,
+   "learnerStuck": 22,
+   "example": {
+    "qid": "gen:apcarteq:2,-4,4,0",
+    "slip": "halfOdd",
+    "failure": "did not find the gap: division that doesn't come out whole",
+    "gapQuestion": null,
+    "lessons": [],
+    "end": "escalate",
+    "asked": [
+     "gen:apcarteq:2,-4,4,0",
+     "gen:alsys:2,2,4,1,5,-2",
+     "gen:alsys:1,3,3,-3,-1,0",
+     "gen:alrule:-4,-6,2",
+     "gen:alrule:-6,-7,1",
+     "gen:apcarteq:2,-4,4,0",
+     "gen:apcartn:2,5,3,0",
+     "gen:apcartn:2,5,3,0"
+    ]
+   }
+  },
+  {
    "reason": "did not find the gap: recalling the next multiple in the same times table",
-   "count": 32,
-   "learnerStuck": 15,
+   "count": 26,
+   "learnerStuck": 12,
    "example": {
     "qid": "gen:apcartn:0,3,3,1",
     "slip": "nextMultiple",
@@ -7853,32 +7886,9 @@
    }
   },
   {
-   "reason": "did not find the gap: division that doesn't come out whole",
-   "count": 28,
-   "learnerStuck": 22,
-   "example": {
-    "qid": "gen:apcarteq:2,-4,4,0",
-    "slip": "halfOdd",
-    "failure": "did not find the gap: division that doesn't come out whole",
-    "gapQuestion": null,
-    "lessons": [],
-    "end": "escalate",
-    "asked": [
-     "gen:apcarteq:2,-4,4,0",
-     "gen:alsys:2,2,4,1,5,-2",
-     "gen:alsys:1,3,3,-3,-1,0",
-     "gen:alrule:-4,-6,2",
-     "gen:alrule:-6,-7,1",
-     "gen:apcarteq:2,-4,4,0",
-     "gen:apcartn:2,5,3,0",
-     "gen:apcartn:2,5,3,0"
-    ]
-   }
-  },
-  {
    "reason": "did not find the gap: dropping a carry in column addition",
-   "count": 28,
-   "learnerStuck": 10,
+   "count": 23,
+   "learnerStuck": 7,
    "example": {
     "qid": "gen:aogpsum:6,2,3",
     "slip": "dropCarry",
@@ -7889,9 +7899,9 @@
     "asked": [
      "gen:aogpsum:6,2,3",
      "gen:mul:6,2",
+     "gen:mul:6,7",
      "gen:pow:7,2",
      "gen:pow:10,2",
-     "mt-d1",
      "gen:aogpsum:6,2,3",
      "gen:aogp:2,-3,8",
      "gen:aogp:-5,3,7",
@@ -7916,64 +7926,8 @@
    }
   },
   {
-   "reason": "did not find the gap: multiplying just the units digit of the larger number",
-   "count": 21,
-   "learnerStuck": 6,
-   "example": {
-    "qid": "gen:aorange:-2,4,2",
-    "slip": "skipTensProduct",
-    "failure": "did not find the gap: multiplying just the units digit of the larger number",
-    "gapQuestion": null,
-    "lessons": [],
-    "end": "escalate",
-    "asked": [
-     "gen:aorange:-2,4,2",
-     "qd-d1",
-     "qd-d2",
-     "gen:expand:-6,4",
-     "gen:factor:-6,-8",
-     "gen:root:16",
-     "gen:factor:-7,-3",
-     "gen:root:50",
-     "gen:expand:-1,3",
-     "gen:aorange:-2,4,2",
-     "gen:aodom:4,4,5",
-     "gen:aodom:0,-2,2",
-     "gen:aodom:1,3,4",
-     "gen:aodom:1,3,4"
-    ]
-   }
-  },
-  {
-   "reason": "did not find the gap: dropping a borrow in column subtraction",
-   "count": 19,
-   "learnerStuck": 14,
-   "example": {
-    "qid": "gen:alfop:3,4,-4,3,-5,3",
-    "slip": "dropBorrow",
-    "failure": "did not find the gap: dropping a borrow in column subtraction",
-    "gapQuestion": null,
-    "lessons": [],
-    "end": "escalate",
-    "asked": [
-     "gen:alfop:3,4,-4,3,-5,3",
-     "gen:alfop:3,-3,-1,2,3,-2",
-     "gen:mul:4,2",
-     "gen:alfop:3,4,-4,3,-5,3",
-     "gen:alcomp:-3,4,-1,1,0",
-     "gen:alcomp:2,-5,3,-2,0",
-     "gen:alcomp:-3,4,-4,2,1:mc",
-     "gen:alcomp:-1,2,0,1,0",
-     "gen:alcompx:-5,5,4,5",
-     "gen:alfop:2,1,2,3,2,2",
-     "gen:alcomp:1,6,5,3,1:w",
-     "gen:alcomp:1,6,5,3,1:w"
-    ]
-   }
-  },
-  {
    "reason": "did not find the gap: leaving the decimal point out of a product",
-   "count": 18,
+   "count": 15,
    "learnerStuck": 4,
    "example": {
     "qid": "gen:apcarteq:2,-4,4,0",
@@ -7995,70 +7949,29 @@
    }
   },
   {
-   "reason": "did not find the gap: adding a negative and a positive number",
-   "count": 16,
-   "learnerStuck": 15,
-   "example": {
-    "qid": "gen:aorange:-2,-2,-6",
-    "slip": "negPlusPos",
-    "failure": "did not find the gap: adding a negative and a positive number",
-    "gapQuestion": null,
-    "lessons": [
-     "MATH.algebra.quadratics",
-     "MATH.algebra.functions",
-     "MATH.algebra.functions"
-    ],
-    "end": "escalate",
-    "asked": [
-     "gen:aorange:-2,-2,-6",
-     "gen:aorange:-2,-1,-6",
-     "gen:quad:-7,10",
-     "gen:quad:-8,12",
-     "qd-p1",
-     "gen:aorange:-2,-2,-6",
-     "gen:expand:-6,4",
-     "gen:factor:-6,-8",
-     "gen:root:16",
-     "gen:factor:-7,-3",
-     "gen:root:50",
-     "gen:expand:-1,3",
-     "gen:aodom:0,3,-1",
-     "gen:aorange:-3,-5,-5",
-     "gen:aodom:1,3,5",
-     "gen:aodom:0,3,-3",
-     "gen:aodom:0,3,-6",
-     "gen:aorange:-2,-2,-6"
-    ]
-   }
-  },
-  {
-   "reason": "did not find the gap: sign of a product or quotient with one negative number",
-   "count": 14,
+   "reason": "did not find the gap: dropping a borrow in column subtraction",
+   "count": 15,
    "learnerStuck": 11,
    "example": {
-    "qid": "gen:apcarteq:2,-4,4,0",
-    "slip": "signMul",
-    "failure": "did not find the gap: sign of a product or quotient with one negative number",
+    "qid": "gen:alfop:3,4,-4,3,-5,3",
+    "slip": "dropBorrow",
+    "failure": "did not find the gap: dropping a borrow in column subtraction",
     "gapQuestion": null,
-    "lessons": [
-     "MATH.algebra.linear-systems",
-     "MATH.algebra.linear-systems"
-    ],
+    "lessons": [],
     "end": "escalate",
     "asked": [
-     "gen:apcarteq:2,-4,4,0",
-     "gen:alsys:2,2,4,1,5,-2",
-     "gen:alsys:1,3,3,-3,-1,0",
-     "gen:alrule:-4,-6,2",
-     "gen:alsys:2,3,2,-2,-3,3",
-     "gen:alsys:4,2,5,1,-5,-5",
-     "gen:alsys:2,-1,3,-4,-3,-1",
-     "gen:alsys:1,-1,1,-3,-2,-3",
-     "gen:alsys:1,3,1,-1,1,0:mc",
-     "gen:alsys:4,2,3,3,0,4",
-     "gen:alsys:2,-3,4,2,4,3:mc",
-     "gen:alsys:2,-3,4,2,4,3:mc",
-     "gen:apcarteq:2,-4,4,0"
+     "gen:alfop:3,4,-4,3,-5,3",
+     "gen:alfop:3,-3,-1,2,3,-2",
+     "gen:mul:4,2",
+     "gen:alfop:3,4,-4,3,-5,3",
+     "gen:alcomp:-3,4,-1,1,0",
+     "gen:alcomp:2,-5,3,-2,0",
+     "gen:alcomp:-3,4,-4,2,1:mc",
+     "gen:alcomp:-1,2,0,1,0",
+     "gen:alcompx:-5,5,4,5",
+     "gen:alfop:2,1,2,3,2,2",
+     "gen:alcomp:1,6,5,3,1:w",
+     "gen:alcomp:1,6,5,3,1:w"
     ]
    }
   },
@@ -8134,6 +8047,34 @@
    }
   },
   {
+   "reason": "did not find the gap: adding a negative and a positive number",
+   "count": 11,
+   "learnerStuck": 11,
+   "example": {
+    "qid": "gen:aofclass:-3,-7,-2,2",
+    "slip": "negPlusPos",
+    "failure": "did not find the gap: adding a negative and a positive number",
+    "gapQuestion": null,
+    "lessons": [],
+    "end": "escalate",
+    "asked": [
+     "gen:aofclass:-3,-7,-2,2",
+     "gen:aofclass:-3,-7,-1,2",
+     "qd-d1",
+     "qd-d2",
+     "gen:expand:-6,4",
+     "gen:factor:-6,-8",
+     "gen:root:16",
+     "gen:factor:-7,-3",
+     "gen:root:50",
+     "gen:expand:-1,3",
+     "gen:aofclass:-3,-7,-2,2",
+     "gen:aodom:4,4,5",
+     "gen:aodom:4,4,5"
+    ]
+   }
+  },
+  {
    "reason": "did not find the gap: adding fractions top and bottom",
    "count": 10,
    "learnerStuck": 8,
@@ -8165,6 +8106,37 @@
      "gen:ancomp:1,5,4,15",
      "gen:ancomp:1,1,4,10:mc",
      "gen:ancomp:1,1,1,16"
+    ]
+   }
+  },
+  {
+   "reason": "did not find the gap: sign of a product or quotient with one negative number",
+   "count": 8,
+   "learnerStuck": 7,
+   "example": {
+    "qid": "gen:apcarteq:2,-4,4,0",
+    "slip": "signMul",
+    "failure": "did not find the gap: sign of a product or quotient with one negative number",
+    "gapQuestion": null,
+    "lessons": [
+     "MATH.algebra.linear-systems",
+     "MATH.algebra.linear-systems"
+    ],
+    "end": "escalate",
+    "asked": [
+     "gen:apcarteq:2,-4,4,0",
+     "gen:alsys:2,2,4,1,5,-2",
+     "gen:alsys:1,3,3,-3,-1,0",
+     "gen:alrule:-4,-6,2",
+     "gen:alsys:2,3,2,-2,-3,3",
+     "gen:alsys:4,2,5,1,-5,-5",
+     "gen:alsys:2,-1,3,-4,-3,-1",
+     "gen:alsys:1,-1,1,-3,-2,-3",
+     "gen:alsys:1,3,1,-1,1,0:mc",
+     "gen:alsys:4,2,3,3,0,4",
+     "gen:alsys:2,-3,4,2,4,3:mc",
+     "gen:alsys:2,-3,4,2,4,3:mc",
+     "gen:apcarteq:2,-4,4,0"
     ]
    }
   },
@@ -8216,6 +8188,70 @@
      "gen:altheo:6,49",
      "gen:altheo:10,29",
      "gen:altheo:10,29"
+    ]
+   }
+  },
+  {
+   "reason": "did not find the gap: multiplying just the units digit of the larger number",
+   "count": 5,
+   "learnerStuck": 2,
+   "example": {
+    "qid": "gen:auqsplit:4,-5,4,3",
+    "slip": "skipTensProduct",
+    "failure": "did not find the gap: multiplying just the units digit of the larger number",
+    "gapQuestion": null,
+    "lessons": [
+     "MATH.algebra.quadratics"
+    ],
+    "end": "escalate",
+    "asked": [
+     "gen:auqsplit:4,-5,4,3",
+     "gen:aiddiv:9,1,30,0",
+     "gen:ajimul:-2,15",
+     "gen:ajidiv:-10,2",
+     "gen:ajimul:-6,-3",
+     "gen:mul:4,3",
+     "gen:factor:-6,-8",
+     "gen:lin:3,3,2",
+     "gen:aiint:-26,29,0",
+     "gen:lin:3,9,8",
+     "mt-d1",
+     "gen:mul:4,4:mc",
+     "gen:factor:-7,-3",
+     "gen:aidmul:57,1,14,1",
+     "gen:aiint:-23,-22,1",
+     "gen:aiint:19,-1,0:mc",
+     "gen:expand:-6,4",
+     "gen:ajrq:-7,8,3,5,3",
+     "gen:aifmul:1,8,9,5,11",
+     "gen:ahone:3,2,12",
+     "gen:abgroup:7,6",
+     "gen:aaadd:4,13",
+     "gen:ajord:8,-5,-8,-1",
+     "gen:ajrq:1,5,-1,4,1",
+     "gen:ahone:2,5,1",
+     "gen:abgroup:4,3",
+     "gen:aaadd:5,1",
+     "gen:expand:-1,3",
+     "gen:aifmul:2,1,5,11,12",
+     "gen:ajord:7,-3,2,-7",
+     "gen:auqsplit:4,-5,4,3",
+     "qd-d1",
+     "qd-d2",
+     "qd-p1",
+     "qd-p2",
+     "qd-t1",
+     "gen:quad:-8,12",
+     "gen:quad:-6,0",
+     "gen:auqsplit:2,1,2,3",
+     "qd-d3",
+     "gen:auqwp:1,27,6,1",
+     "gen:quad:10,-11",
+     "gen:auqstd:2,-2,3,3,2",
+     "gen:auqf:3,-8,-2",
+     "gen:quad:-7,10",
+     "gen:auqcs:10,-4",
+     "gen:auqsplit:4,-5,4,3"
     ]
    }
   },
@@ -9445,7 +9481,7 @@
   {
    "reason": "no fitting lesson for leaving the decimal point out of a product",
    "count": 1,
-   "learnerStuck": 1,
+   "learnerStuck": 0,
    "example": {
     "qid": "gen:amcube:1,1,25,1,13",
     "slip": "pointDropped",
@@ -9477,12 +9513,9 @@
      "gen:aicylv:1,24,0:mc",
      "gen:aicylv:1,24,1",
      "gen:aicylv:1,2,1",
-     "gen:aicyls:2,3,0:mc",
-     "gen:aicyls:6,28,1",
-     "gen:aihollow:2,8,5,60",
-     "gen:aicylv:2,15,1",
-     "gen:aicylv:6,5,0:w",
-     "gen:aicylv:6,5,0:w",
+     "gen:aicylv:1,6,1:mc",
+     "gen:aicylv:2,8,0:mc",
+     "gen:aicylv:1,5,1",
      "gen:amcube:1,1,25,1,13"
     ]
    }
@@ -9614,7 +9647,7 @@
    "qid": "gen:alsumr:0,12,21",
    "slip": "dropCarry",
    "failure": "did not get back to the original question after the check",
-   "questions": 50,
+   "questions": 56,
    "end": "escalate",
    "lessons": [
     "MATH.algebra.arithmetic-sequences",
@@ -9625,8 +9658,13 @@
    "asked": [
     "gen:alsumr:0,12,21",
     "gen:adcol3:286,239,1",
+    "gen:avstrat:2,22,0",
+    "gen:ldiv:90,5",
+    "gen:mul:11,12",
     "gen:adcol3:497,308,0",
     "gen:adcol3:725,260,1",
+    "gen:mmul:94,7",
+    "gen:ldiv:65,7",
     "gen:ahlike:2,8,5,-9",
     "gen:apn:18,2,12",
     "gen:apn:9,3,19",
@@ -9649,7 +9687,6 @@
     "gen:auaps:15,11,5",
     "gen:alsumr:0,12,21",
     "gen:ahlike:8,-4,-1,2",
-    "gen:aeind:5,7,6,19",
     "gen:adexp:6,0,6,5",
     "gen:addr:66,15",
     "gen:addr:19,37",
@@ -9660,10 +9697,12 @@
     "gen:addr:76,16",
     "gen:acsub2:81,22",
     "gen:linev:8,2,7",
+    "gen:aeind:5,7,6,19",
     "gen:acsub2:97,58",
-    "gen:aeind:3,6,4,14",
     "gen:linev:6,6,3",
+    "gen:aeind:3,6,4,14",
     "gen:adexp:0,4,6,7",
+    "mt-d1",
     "gen:alsum:1,24",
     "gen:alsum:2,14",
     "gen:alsum:0,9",
@@ -9679,7 +9718,7 @@
    "qid": "gen:alsumr:1,4,20",
    "slip": "dropCarry",
    "failure": "did not get back to the original question after the check",
-   "questions": 50,
+   "questions": 56,
    "end": "escalate",
    "lessons": [
     "MATH.algebra.arithmetic-sequences",
@@ -9690,8 +9729,14 @@
    "asked": [
     "gen:alsumr:1,4,20",
     "gen:adcol3:967,697,1",
+    "gen:avstrat:2,22,0",
+    "gen:mmul:18,3",
+    "gen:ldiv:90,5",
+    "gen:mul:3,4",
+    "gen:mul:12,7",
     "gen:adcol3:497,308,0",
     "gen:adcol3:725,260,1",
+    "gen:ldiv:65,7",
     "gen:ahlike:2,8,5,-9",
     "gen:apn:18,2,12",
     "gen:apn:9,3,19",
@@ -9714,7 +9759,6 @@
     "gen:auaps:15,11,5",
     "gen:alsumr:1,4,20",
     "gen:ahlike:8,-4,-1,2",
-    "gen:aeind:5,7,6,19",
     "gen:adexp:6,0,6,5",
     "gen:addr:66,15",
     "gen:addr:19,37",
@@ -9725,9 +9769,10 @@
     "gen:addr:76,16",
     "gen:acsub2:81,22",
     "gen:linev:8,2,7",
+    "gen:aeind:5,7,6,19",
     "gen:acsub2:97,58",
-    "gen:aeind:3,6,4,14",
     "gen:linev:6,6,3",
+    "gen:aeind:3,6,4,14",
     "gen:adexp:0,4,6,7",
     "gen:alsum:1,24",
     "gen:alsum:2,14",
@@ -10264,12 +10309,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 4,
    "pairs": 20,
-   "foundAndFixed": 0,
-   "rate": 0,
-   "gapFound": 1,
-   "rightTeaching": 1,
-   "checked": 0,
-   "returned": 1
+   "foundAndFixed": 8,
+   "rate": 40,
+   "gapFound": 12,
+   "rightTeaching": 12,
+   "checked": 11,
+   "returned": 12
   },
   {
    "skill": "MATH.algebra.inverse-functions",
@@ -10312,12 +10357,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 1,
    "pairs": 20,
-   "foundAndFixed": 11,
-   "rate": 55,
-   "gapFound": 12,
-   "rightTeaching": 12,
-   "checked": 12,
-   "returned": 12
+   "foundAndFixed": 15,
+   "rate": 75,
+   "gapFound": 16,
+   "rightTeaching": 16,
+   "checked": 16,
+   "returned": 16
   },
   {
    "skill": "MATH.number.modular-arithmetic",
@@ -10344,12 +10389,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 1,
    "pairs": 24,
-   "foundAndFixed": 19,
-   "rate": 79.2,
-   "gapFound": 19,
-   "rightTeaching": 19,
-   "checked": 19,
-   "returned": 19
+   "foundAndFixed": 22,
+   "rate": 91.7,
+   "gapFound": 22,
+   "rightTeaching": 22,
+   "checked": 22,
+   "returned": 22
   },
   {
    "skill": "MATH.algebra.arithmetic-sequences",
@@ -10376,12 +10421,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 0,
    "pairs": 22,
-   "foundAndFixed": 14,
-   "rate": 63.6,
-   "gapFound": 17,
-   "rightTeaching": 17,
-   "checked": 17,
-   "returned": 17
+   "foundAndFixed": 15,
+   "rate": 68.2,
+   "gapFound": 18,
+   "rightTeaching": 18,
+   "checked": 18,
+   "returned": 18
   },
   {
    "skill": "MATH.sequences.power-sums",
@@ -10392,12 +10437,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 0,
    "pairs": 37,
-   "foundAndFixed": 21,
-   "rate": 56.8,
-   "gapFound": 27,
-   "rightTeaching": 27,
-   "checked": 27,
-   "returned": 25
+   "foundAndFixed": 27,
+   "rate": 73,
+   "gapFound": 33,
+   "rightTeaching": 33,
+   "checked": 33,
+   "returned": 31
   },
   {
    "skill": "MATH.algebra.linear-systems",
@@ -10536,12 +10581,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 0,
    "pairs": 18,
-   "foundAndFixed": 12,
-   "rate": 66.7,
-   "gapFound": 14,
-   "rightTeaching": 14,
-   "checked": 14,
-   "returned": 14
+   "foundAndFixed": 13,
+   "rate": 72.2,
+   "gapFound": 15,
+   "rightTeaching": 15,
+   "checked": 15,
+   "returned": 15
   },
   {
    "skill": "MATH.algebra.quadratic-graphs",
@@ -10664,12 +10709,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 1,
    "pairs": 13,
-   "foundAndFixed": 1,
-   "rate": 7.7,
-   "gapFound": 4,
-   "rightTeaching": 4,
-   "checked": 1,
-   "returned": 1
+   "foundAndFixed": 4,
+   "rate": 30.8,
+   "gapFound": 7,
+   "rightTeaching": 7,
+   "checked": 4,
+   "returned": 4
   },
   {
    "skill": "MATH.geometry.construction-triangles",
@@ -10744,12 +10789,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 0,
    "pairs": 53,
-   "foundAndFixed": 40,
-   "rate": 75.5,
-   "gapFound": 41,
-   "rightTeaching": 40,
-   "checked": 40,
-   "returned": 40
+   "foundAndFixed": 50,
+   "rate": 94.3,
+   "gapFound": 51,
+   "rightTeaching": 50,
+   "checked": 50,
+   "returned": 50
   },
   {
    "skill": "MATH.measurement.cylinder",
@@ -10760,12 +10805,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 0,
    "pairs": 30,
-   "foundAndFixed": 14,
-   "rate": 46.7,
-   "gapFound": 23,
-   "rightTeaching": 23,
-   "checked": 21,
-   "returned": 21
+   "foundAndFixed": 19,
+   "rate": 63.3,
+   "gapFound": 28,
+   "rightTeaching": 28,
+   "checked": 26,
+   "returned": 26
   },
   {
    "skill": "MATH.measurement.frustum",
@@ -10808,12 +10853,12 @@
    "workerDisagrees": 0,
    "noSlipChanges": 1,
    "pairs": 35,
-   "foundAndFixed": 21,
-   "rate": 60,
-   "gapFound": 30,
-   "rightTeaching": 29,
-   "checked": 29,
-   "returned": 29
+   "foundAndFixed": 23,
+   "rate": 65.7,
+   "gapFound": 32,
+   "rightTeaching": 31,
+   "checked": 31,
+   "returned": 31
   },
   {
    "skill": "MATH.probability.classical",
@@ -11000,7 +11045,7 @@
    ],
    "exactAnswer": "28",
    "slippedAnswer": "32",
-   "s": 2.2
+   "s": 2.3
   },
   {
    "qid": "gen:aocart:4,7,0",
@@ -11025,7 +11070,7 @@
    ],
    "exactAnswer": "28",
    "slippedAnswer": "11",
-   "s": 2.2
+   "s": 2.3
   },
   {
    "qid": "gen:aocart:1,4,0",
@@ -11050,7 +11095,7 @@
    ],
    "exactAnswer": "4",
    "slippedAnswer": "5",
-   "s": 0.5
+   "s": 0.6
   },
   {
    "qid": "gen:aocart:9,3,0",
@@ -11125,7 +11170,7 @@
    ],
    "exactAnswer": "3",
    "slippedAnswer": "4",
-   "s": 0.4
+   "s": 0.5
   },
   {
    "qid": "gen:aorel:3,2,7",
@@ -11150,7 +11195,7 @@
    ],
    "exactAnswer": "R is not reflexive, symmetric and not transitive",
    "slippedAnswer": "R is reflexive, symmetric and not transitive",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:aorel:3,2,7",
@@ -11175,7 +11220,7 @@
    ],
    "exactAnswer": "R is not reflexive, symmetric and not transitive",
    "slippedAnswer": "R is not reflexive, not symmetric and not transitive",
-   "s": 1.3
+   "s": 1.4
   },
   {
    "qid": "gen:aocart:8,2,2",
@@ -11223,7 +11268,7 @@
    ],
    "exactAnswer": "R is reflexive, not symmetric and transitive",
    "slippedAnswer": "R is reflexive, symmetric and transitive",
-   "s": 1.5
+   "s": 1.6
   },
   {
    "qid": "gen:aorel:0,1,7",
@@ -11417,7 +11462,7 @@
    ],
    "exactAnswer": "R is not reflexive, not symmetric and not transitive",
    "slippedAnswer": "R is not reflexive, not symmetric and transitive",
-   "s": 1.6
+   "s": 1.7
   },
   {
    "qid": "gen:aocart:1,10,0",
@@ -11442,7 +11487,7 @@
    ],
    "exactAnswer": "10",
    "slippedAnswer": "11",
-   "s": 0.4
+   "s": 0.5
   },
   {
    "qid": "gen:aosetlaw:97,2",
@@ -11762,7 +11807,7 @@
    ],
    "exactAnswer": "(-4, 4)",
    "slippedAnswer": "(-4/7, 36/7)",
-   "s": 8.4
+   "s": 8.6
   },
   {
    "qid": "gen:apcarteq:2,-4,4,0",
@@ -11788,7 +11833,7 @@
    ],
    "exactAnswer": "(-4, 4)",
    "slippedAnswer": "(-32/7, 36/7)",
-   "s": 8.5
+   "s": 8.6
   },
   {
    "qid": "gen:apcarteq:2,-4,4,0",
@@ -11859,7 +11904,7 @@
    ],
    "exactAnswer": "−2, 0, 2",
    "slippedAnswer": "0, 3",
-   "s": 1.4
+   "s": 1.5
   },
   {
    "qid": "gen:apcartl:0,2,2,5",
@@ -11884,7 +11929,7 @@
    ],
    "exactAnswer": "{(5, p), (5, q), (6, p), (6, q)}",
    "slippedAnswer": "{(p, 5), (p, 6), (q, 5), (q, 6)}",
-   "s": 2.1
+   "s": 2
   },
   {
    "qid": "gen:apcarteq:0,-3,-4,4",
@@ -11932,7 +11977,7 @@
    "lessons": [],
    "exactAnswer": "(-3, -4)",
    "slippedAnswer": "(-30, -4)",
-   "s": 1.9
+   "s": 1.8
   },
   {
    "qid": "gen:apcarteq:2,1,6,0",
@@ -11978,7 +12023,7 @@
    "lessons": [],
    "exactAnswer": "(1, 6)",
    "slippedAnswer": "(43/16, 21/8)",
-   "s": 1.1
+   "s": 1.3
   },
   {
    "qid": "gen:apcartset:2,3,3,3,1",
@@ -12003,7 +12048,7 @@
    ],
    "exactAnswer": "3, 6, 9",
    "slippedAnswer": "3, 5",
-   "s": 1.1
+   "s": 1.2
   },
   {
    "qid": "gen:apcartset:2,3,4,4,0",
@@ -12028,7 +12073,7 @@
    ],
    "exactAnswer": "4, 6",
    "slippedAnswer": "4, 7, 10",
-   "s": 1.1
+   "s": 1.2
   },
   {
    "qid": "gen:apcartn:0,3,3,1",
@@ -12051,7 +12096,7 @@
    "lessons": [],
    "exactAnswer": "9",
    "slippedAnswer": "3",
-   "s": 0.2
+   "s": 0.1
   },
   {
    "qid": "gen:apcartn:0,3,3,1",
@@ -12232,51 +12277,52 @@
    "qid": "gen:aorange:-2,-2,-6",
    "slip": "signMul",
    "skill": "MATH.algebra.functions",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 14,
-   "questionsToReturn": 9,
-   "questionsToRecovery": null,
-   "stuck": 2,
-   "failure": "did not find the gap: sign of a product or quotient with one negative number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "questionsToReturn": 5,
+   "questionsToRecovery": 5,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:ajimul:4,-4",
+   "fittingLesson": "MATH.number.integer-multiply",
+   "checkQuestion": "gen:ajimul:3,-2",
+   "lessons": [
+    "MATH.number.integer-multiply"
+   ],
    "exactAnswer": "(−∞, -6]",
    "slippedAnswer": "(−∞, 10]",
-   "s": 2.4
+   "s": 4.7
   },
   {
    "qid": "gen:aorange:-2,-2,-6",
    "slip": "negPlusPos",
    "skill": "MATH.algebra.functions",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
    "passed": false,
-   "end": "escalate",
+   "end": "solved_after_help",
    "questions": 18,
    "questionsToReturn": 5,
-   "questionsToRecovery": null,
-   "stuck": 1,
-   "failure": "did not find the gap: adding a negative and a positive number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "questionsToRecovery": 15,
+   "stuck": 0,
+   "failure": "returned after more than 8 questions",
+   "gapQuestion": "gen:aiint:-26,29,0",
+   "fittingLesson": "MATH.number.integer-add",
+   "checkQuestion": "gen:aiint:-11,9,0",
    "lessons": [
     "MATH.algebra.quadratics",
-    "MATH.algebra.functions",
-    "MATH.algebra.functions"
+    "MATH.number.integer-add"
    ],
    "exactAnswer": "(−∞, -6]",
    "slippedAnswer": "(−∞, -38]",
-   "s": 8.8
+   "s": 7
   },
   {
    "qid": "gen:aodom:0,6,-3",
@@ -12324,7 +12370,7 @@
    ],
    "exactAnswer": "f is onto but not one-one",
    "slippedAnswer": "f is neither one-one nor onto",
-   "s": 4.7
+   "s": 4.8
   },
   {
    "qid": "gen:aodom:0,4,-10",
@@ -12353,70 +12399,76 @@
    "qid": "gen:aorange:2,3,-4",
    "slip": "signMul",
    "skill": "MATH.algebra.functions",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 16,
-   "questionsToReturn": 11,
-   "questionsToRecovery": null,
-   "stuck": 2,
-   "failure": "did not find the gap: sign of a product or quotient with one negative number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 9,
+   "questionsToReturn": 6,
+   "questionsToRecovery": 6,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:ajimul:12,-3",
+   "fittingLesson": "MATH.number.integer-multiply",
+   "checkQuestion": "gen:ajimul:-12,9",
+   "lessons": [
+    "MATH.number.integer-multiply"
+   ],
    "exactAnswer": "[-4, ∞)",
    "slippedAnswer": "[68, ∞)",
-   "s": 3
+   "s": 2.6
   },
   {
    "qid": "gen:aorange:2,3,-4",
    "slip": "negPlusPos",
    "skill": "MATH.algebra.functions",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 12,
-   "questionsToReturn": 9,
-   "questionsToRecovery": null,
-   "stuck": 2,
-   "failure": "did not find the gap: adding a negative and a positive number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 9,
+   "questionsToReturn": 6,
+   "questionsToRecovery": 6,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:aiint:-5,18,0",
+   "fittingLesson": "MATH.number.integer-add",
+   "checkQuestion": "gen:aiint:-10,20,0",
+   "lessons": [
+    "MATH.number.integer-add"
+   ],
    "exactAnswer": "[-4, ∞)",
    "slippedAnswer": "[-32, ∞)",
-   "s": 0.6
+   "s": 1.9
   },
   {
    "qid": "gen:aorange:2,3,-4",
    "slip": "nextMultiple",
    "skill": "MATH.algebra.functions",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 12,
-   "questionsToReturn": 9,
-   "questionsToRecovery": null,
-   "stuck": 2,
-   "failure": "did not find the gap: recalling the next multiple in the same times table",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 10,
+   "questionsToReturn": 7,
+   "questionsToRecovery": 7,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:mul:3,3",
+   "fittingLesson": "MATH.number.multiplication-tables",
+   "checkQuestion": "gen:amf34:0,3,0",
+   "lessons": [
+    "MATH.number.multiplication-tables"
+   ],
    "exactAnswer": "[-4, ∞)",
    "slippedAnswer": "[2, ∞)",
-   "s": 0.6
+   "s": 1.6
   },
   {
    "qid": "gen:aofclass:-3,-7,-2,2",
@@ -12439,7 +12491,7 @@
    "lessons": [],
    "exactAnswer": "f is one-one and onto (a bijection)",
    "slippedAnswer": "f is neither one-one nor onto",
-   "s": 1.1
+   "s": 1
   },
   {
    "qid": "gen:aofclass:-3,-7,-2,2",
@@ -12462,153 +12514,159 @@
    "lessons": [],
    "exactAnswer": "f is one-one and onto (a bijection)",
    "slippedAnswer": "f is one-one but not onto",
-   "s": 0.5
+   "s": 0.9
   },
   {
    "qid": "gen:aorange:-2,4,2",
    "slip": "signMul",
    "skill": "MATH.algebra.functions",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 14,
-   "questionsToReturn": 9,
-   "questionsToRecovery": null,
-   "stuck": 2,
-   "failure": "did not find the gap: sign of a product or quotient with one negative number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:ajimul:-2,15",
+   "fittingLesson": "MATH.number.integer-multiply",
+   "checkQuestion": "gen:ajimul:-13,15",
+   "lessons": [
+    "MATH.number.integer-multiply"
+   ],
    "exactAnswer": "(−∞, 2]",
    "slippedAnswer": "(−∞, 66]",
-   "s": 1
+   "s": 2.9
   },
   {
    "qid": "gen:aorange:-2,4,2",
    "slip": "negPlusPos",
    "skill": "MATH.algebra.functions",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
    "passed": false,
-   "end": "escalate",
-   "questions": 18,
+   "end": "solved_after_help",
+   "questions": 19,
    "questionsToReturn": 5,
-   "questionsToRecovery": null,
-   "stuck": 1,
-   "failure": "did not find the gap: adding a negative and a positive number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "questionsToRecovery": 16,
+   "stuck": 0,
+   "failure": "returned after more than 8 questions",
+   "gapQuestion": "gen:aiint:-26,29,0",
+   "fittingLesson": "MATH.number.integer-add",
+   "checkQuestion": "gen:aiint:-11,9,0",
    "lessons": [
     "MATH.algebra.quadratics",
-    "MATH.algebra.functions",
-    "MATH.algebra.functions"
+    "MATH.number.integer-add"
    ],
    "exactAnswer": "(−∞, 2]",
    "slippedAnswer": "(−∞, -126]",
-   "s": 7.3
+   "s": 6.3
   },
   {
    "qid": "gen:aorange:-2,4,2",
    "slip": "nextMultiple",
    "skill": "MATH.algebra.functions",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 12,
-   "questionsToReturn": 9,
-   "questionsToRecovery": null,
-   "stuck": 2,
-   "failure": "did not find the gap: recalling the next multiple in the same times table",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 11,
+   "questionsToReturn": 8,
+   "questionsToRecovery": 8,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:mul:4,4",
+   "fittingLesson": "MATH.number.multiplication-tables",
+   "checkQuestion": "gen:mul:4,5",
+   "lessons": [
+    "MATH.number.multiplication-tables"
+   ],
    "exactAnswer": "(−∞, 2]",
    "slippedAnswer": "(−∞, -6]",
-   "s": 0.6
+   "s": 2
   },
   {
    "qid": "gen:aorange:-2,4,2",
    "slip": "skipTensProduct",
    "skill": "MATH.algebra.functions",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 14,
-   "questionsToReturn": 9,
-   "questionsToRecovery": null,
-   "stuck": 2,
-   "failure": "did not find the gap: multiplying just the units digit of the larger number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 10,
+   "questionsToReturn": 7,
+   "questionsToRecovery": 7,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:mmul:18,3",
+   "fittingLesson": "MATH.number.multi-multiplication",
+   "checkQuestion": "gen:mmul:16,3",
+   "lessons": [
+    "MATH.number.multi-multiplication"
+   ],
    "exactAnswer": "(−∞, 2]",
    "slippedAnswer": "(−∞, -38]",
-   "s": 1
+   "s": 1.8
   },
   {
    "qid": "gen:aorange:-3,-3,4",
    "slip": "signMul",
    "skill": "MATH.algebra.functions",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 14,
-   "questionsToReturn": 9,
-   "questionsToRecovery": null,
-   "stuck": 2,
-   "failure": "did not find the gap: sign of a product or quotient with one negative number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "questionsToReturn": 5,
+   "questionsToRecovery": 5,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:ajimul:9,-7",
+   "fittingLesson": "MATH.number.integer-multiply",
+   "checkQuestion": "gen:ajimul:-5,9",
+   "lessons": [
+    "MATH.number.integer-multiply"
+   ],
    "exactAnswer": "(−∞, 4]",
    "slippedAnswer": "(−∞, 58]",
-   "s": 1
+   "s": 3.1
   },
   {
    "qid": "gen:aorange:-3,-3,4",
    "slip": "negPlusPos",
    "skill": "MATH.algebra.functions",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
    "passed": false,
-   "end": "escalate",
+   "end": "solved_after_help",
    "questions": 18,
    "questionsToReturn": 5,
-   "questionsToRecovery": null,
-   "stuck": 1,
-   "failure": "did not find the gap: adding a negative and a positive number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "questionsToRecovery": 15,
+   "stuck": 0,
+   "failure": "returned after more than 8 questions",
+   "gapQuestion": "gen:aiint:-26,29,0",
+   "fittingLesson": "MATH.number.integer-add",
+   "checkQuestion": "gen:aiint:-11,9,0",
    "lessons": [
     "MATH.algebra.quadratics",
-    "MATH.algebra.functions",
-    "MATH.algebra.functions"
+    "MATH.number.integer-add"
    ],
    "exactAnswer": "(−∞, 4]",
    "slippedAnswer": "(−∞, -104]",
-   "s": 7.7
+   "s": 5.7
   },
   {
    "qid": "gen:aofclass:-2,0,-3,1",
@@ -12700,7 +12758,7 @@
    "lessons": [],
    "exactAnswer": "(3x − 3)/(2x + 4)",
    "slippedAnswer": "(−3x − 3)/(2x + 4)",
-   "s": 3
+   "s": 3.6
   },
   {
    "qid": "gen:apinvf:-4,5,2,2",
@@ -12723,7 +12781,7 @@
    "lessons": [],
    "exactAnswer": "(−2x + 5)/(2x + 4)",
    "slippedAnswer": "(2x + 5)/(2x + 4)",
-   "s": 3.6
+   "s": 3.2
   },
   {
    "qid": "gen:apinvv:-2,-4,2,-3,-2",
@@ -12773,7 +12831,7 @@
    ],
    "exactAnswer": "5",
    "slippedAnswer": "5/3",
-   "s": 0.7
+   "s": 1
   },
   {
    "qid": "gen:apinvf:0,-4,2,4",
@@ -12796,7 +12854,7 @@
    "lessons": [],
    "exactAnswer": "(−4x − 4)/(2x)",
    "slippedAnswer": "(4x − 4)/(2x)",
-   "s": 2.6
+   "s": 2.8
   },
   {
    "qid": "gen:apinvv:2,-5,3,0,-2",
@@ -12821,7 +12879,7 @@
    ],
    "exactAnswer": "5/8",
    "slippedAnswer": "5/4",
-   "s": 0.7
+   "s": 0.5
   },
   {
    "qid": "gen:apinvf:-1,5,2,-6",
@@ -12963,7 +13021,7 @@
    "lessons": [],
    "exactAnswer": "(−6x + 1)/(x + 5)",
    "slippedAnswer": "(6x + 1)/(x + 5)",
-   "s": 2.6
+   "s": 2.7
   },
   {
    "qid": "gen:apinvv:3,-3,1,0,4",
@@ -13038,7 +13096,7 @@
    ],
    "exactAnswer": "30/13",
    "slippedAnswer": "-20/13",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:apinvv:2,5,3,-5,5",
@@ -13136,7 +13194,7 @@
    "lessons": [],
    "exactAnswer": "neither one-one nor onto",
    "slippedAnswer": "onto but not one-one",
-   "s": 5.3
+   "s": 5.4
   },
   {
    "qid": "gen:aqonto:8,-1,0",
@@ -13161,7 +13219,7 @@
    ],
    "exactAnswer": "onto but not one-one",
    "slippedAnswer": "neither one-one nor onto",
-   "s": 7.3
+   "s": 7.6
   },
   {
    "qid": "gen:aqonto:3,1,-1",
@@ -13186,7 +13244,7 @@
    ],
    "exactAnswer": "onto but not one-one",
    "slippedAnswer": "neither one-one nor onto",
-   "s": 7
+   "s": 7.2
   },
   {
    "qid": "gen:aqonto:1,3,2",
@@ -13234,7 +13292,7 @@
    ],
    "exactAnswer": "one-one and onto (bijective)",
    "slippedAnswer": "one-one but not onto",
-   "s": 7.8
+   "s": 8.1
   },
   {
    "qid": "gen:aqonto:7,2,-3",
@@ -13257,7 +13315,7 @@
    "lessons": [],
    "exactAnswer": "neither one-one nor onto",
    "slippedAnswer": "onto but not one-one",
-   "s": 3.1
+   "s": 3.2
   },
   {
    "qid": "gen:aqonto:5,2,-3",
@@ -13282,7 +13340,7 @@
    ],
    "exactAnswer": "one-one but not onto",
    "slippedAnswer": "one-one and onto (bijective)",
-   "s": 2.8
+   "s": 2.9
   },
   {
    "qid": "gen:aqonto:3,1,-2",
@@ -13307,7 +13365,7 @@
    ],
    "exactAnswer": "onto but not one-one",
    "slippedAnswer": "neither one-one nor onto",
-   "s": 6.1
+   "s": 6.5
   },
   {
    "qid": "gen:aqonto:6,-2,-3",
@@ -13332,7 +13390,7 @@
    ],
    "exactAnswer": "one-one and onto (bijective)",
    "slippedAnswer": "one-one but not onto",
-   "s": 7.9
+   "s": 8.4
   },
   {
    "qid": "gen:aqonto:2,-1,1",
@@ -13355,7 +13413,7 @@
    "lessons": [],
    "exactAnswer": "neither one-one nor onto",
    "slippedAnswer": "onto but not one-one",
-   "s": 3.9
+   "s": 4
   },
   {
    "qid": "gen:aqonto:3,2,3",
@@ -13380,7 +13438,7 @@
    ],
    "exactAnswer": "onto but not one-one",
    "slippedAnswer": "neither one-one nor onto",
-   "s": 6.1
+   "s": 6.3
   },
   {
    "qid": "gen:aqonto:3,1,1",
@@ -13405,7 +13463,7 @@
    ],
    "exactAnswer": "onto but not one-one",
    "slippedAnswer": "neither one-one nor onto",
-   "s": 6
+   "s": 6.5
   },
   {
    "qid": "gen:aqonto:3,1,3",
@@ -13430,52 +13488,54 @@
    ],
    "exactAnswer": "onto but not one-one",
    "slippedAnswer": "neither one-one nor onto",
-   "s": 6.1
+   "s": 6.5
   },
   {
    "qid": "gen:alcomp:-3,-3,0,3,0",
    "slip": "signMul",
    "skill": "MATH.algebra.function-operations",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 11,
-   "questionsToReturn": 1,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
    "stuck": 0,
-   "failure": "did not find the gap: sign of a product or quotient with one negative number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:ajimul:9,-7",
+   "fittingLesson": "MATH.number.integer-multiply",
+   "checkQuestion": "gen:ajimul:-5,9",
    "lessons": [
-    "MATH.algebra.function-operations"
+    "MATH.number.integer-multiply"
    ],
    "exactAnswer": "-30",
    "slippedAnswer": "24",
-   "s": 0.7
+   "s": 4.2
   },
   {
    "qid": "gen:alcomp:-3,-3,0,3,0",
    "slip": "nextMultiple",
    "skill": "MATH.algebra.function-operations",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 11,
-   "questionsToReturn": 1,
-   "questionsToRecovery": null,
-   "stuck": 2,
-   "failure": "did not find the gap: recalling the next multiple in the same times table",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 9,
+   "questionsToReturn": 6,
+   "questionsToRecovery": 6,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:mul:3,3",
+   "fittingLesson": "MATH.number.multiplication-tables",
+   "checkQuestion": "gen:amf34:0,3,0",
+   "lessons": [
+    "MATH.number.multiplication-tables"
+   ],
    "exactAnswer": "-30",
    "slippedAnswer": "-39",
    "s": 1.2
@@ -13503,7 +13563,7 @@
    ],
    "exactAnswer": "−16x − 28",
    "slippedAnswer": "16x + 20",
-   "s": 7.8
+   "s": 9
   },
   {
    "qid": "gen:alfop:3,4,-4,3,-5,3",
@@ -13526,7 +13586,7 @@
    "lessons": [],
    "exactAnswer": "2",
    "slippedAnswer": "9/2",
-   "s": 1.7
+   "s": 0.9
   },
   {
    "qid": "gen:alfop:3,4,-4,3,-5,3",
@@ -13551,57 +13611,57 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "11/7",
-   "s": 1.3
+   "s": 1.4
   },
   {
    "qid": "gen:alcomp:3,3,-1,0,0",
    "slip": "signMul",
    "skill": "MATH.algebra.function-operations",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 11,
-   "questionsToReturn": 1,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
    "stuck": 0,
-   "failure": "did not find the gap: sign of a product or quotient with one negative number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:ajimul:3,-2",
+   "fittingLesson": "MATH.number.integer-multiply",
+   "checkQuestion": "gen:ajimul:4,-4",
    "lessons": [
-    "MATH.algebra.function-operations"
+    "MATH.number.integer-multiply"
    ],
    "exactAnswer": "0",
    "slippedAnswer": "6",
-   "s": 0.3
+   "s": 2
   },
   {
    "qid": "gen:alcomp:3,3,-1,0,0",
    "slip": "negPlusPos",
    "skill": "MATH.algebra.function-operations",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 12,
-   "questionsToReturn": 1,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "questionsToReturn": 5,
+   "questionsToRecovery": 5,
    "stuck": 0,
-   "failure": "did not find the gap: adding a negative and a positive number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:aiint:-3,1,0",
+   "fittingLesson": "MATH.number.integer-add",
+   "checkQuestion": "gen:aiint:-8,4,0",
    "lessons": [
-    "MATH.algebra.function-operations"
+    "MATH.number.integer-add"
    ],
    "exactAnswer": "0",
    "slippedAnswer": "-6",
-   "s": 1
+   "s": 1.2
   },
   {
    "qid": "gen:alcompx:-1,-6,-4,5",
@@ -13626,7 +13686,7 @@
    ],
    "exactAnswer": "4x − 11",
    "slippedAnswer": "4x − 1",
-   "s": 7.1
+   "s": 7.3
   },
   {
    "qid": "gen:alfop:3,4,1,1,3,3",
@@ -13651,7 +13711,7 @@
    ],
    "exactAnswer": "13/6",
    "slippedAnswer": "2",
-   "s": 1.4
+   "s": 1.6
   },
   {
    "qid": "gen:alfop:3,4,1,1,3,3",
@@ -13774,7 +13834,7 @@
    ],
    "exactAnswer": "44",
    "slippedAnswer": "14",
-   "s": 3.1
+   "s": 2.9
   },
   {
    "qid": "gen:alfop:2,3,5,2,-5,-3",
@@ -13797,7 +13857,7 @@
    "lessons": [],
    "exactAnswer": "44",
    "slippedAnswer": "154",
-   "s": 0.2
+   "s": 0.3
   },
   {
    "qid": "gen:alcompx:5,3,-3,5",
@@ -13822,7 +13882,7 @@
    ],
    "exactAnswer": "−15x + 28",
    "slippedAnswer": "15x + 28",
-   "s": 6.7
+   "s": 7.1
   },
   {
    "qid": "gen:alcompx:5,3,-3,5",
@@ -13847,7 +13907,7 @@
    ],
    "exactAnswer": "−15x + 28",
    "slippedAnswer": "−15x + 33",
-   "s": 1.5
+   "s": 1.6
   },
   {
    "qid": "gen:alfop:4,3,-1,2,5,0",
@@ -13872,7 +13932,7 @@
    ],
    "exactAnswer": "-5/2",
    "slippedAnswer": "5/2",
-   "s": 1.2
+   "s": 1.6
   },
   {
    "qid": "gen:alfop:3,2,0,3,2,1",
@@ -13897,7 +13957,7 @@
    ],
    "exactAnswer": "2/5",
    "slippedAnswer": "0",
-   "s": 1.9
+   "s": 2
   },
   {
    "qid": "gen:alfop:4,-4,5,2,1,0",
@@ -13947,7 +14007,7 @@
    ],
    "exactAnswer": "Sunday",
    "slippedAnswer": "Saturday",
-   "s": 0.4
+   "s": 0.5
   },
   {
    "qid": "gen:anmod:209,9",
@@ -13972,7 +14032,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "182",
-   "s": 0.5
+   "s": 0.4
   },
   {
    "qid": "gen:anmod:209,9",
@@ -13998,7 +14058,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "23",
-   "s": 5.6
+   "s": 4.8
   },
   {
    "qid": "gen:anweek:2,166",
@@ -14048,7 +14108,7 @@
    ],
    "exactAnswer": "5",
    "slippedAnswer": "15",
-   "s": 0.6
+   "s": 0.4
   },
   {
    "qid": "gen:anmod:213,8",
@@ -14073,7 +14133,7 @@
    ],
    "exactAnswer": "5",
    "slippedAnswer": "165",
-   "s": 0.6
+   "s": 0.4
   },
   {
    "qid": "gen:anmod:213,8",
@@ -14099,7 +14159,7 @@
    ],
    "exactAnswer": "5",
    "slippedAnswer": "26",
-   "s": 8.5
+   "s": 9.7
   },
   {
    "qid": "gen:ancong:11,7,12",
@@ -14148,7 +14208,7 @@
    ],
    "exactAnswer": "3",
    "slippedAnswer": "12",
-   "s": 3.5
+   "s": 3.7
   },
   {
    "qid": "gen:anmod:225,10",
@@ -14173,7 +14233,7 @@
    ],
    "exactAnswer": "5",
    "slippedAnswer": "205",
-   "s": 0.4
+   "s": 0.5
   },
   {
    "qid": "gen:anmod:225,10",
@@ -14199,7 +14259,7 @@
    ],
    "exactAnswer": "5",
    "slippedAnswer": "22",
-   "s": 2.6
+   "s": 2.7
   },
   {
    "qid": "gen:anweek:3,227",
@@ -14275,7 +14335,7 @@
    ],
    "exactAnswer": "1",
    "slippedAnswer": "23",
-   "s": 3.7
+   "s": 3.8
   },
   {
    "qid": "gen:anmod:91,9",
@@ -14326,7 +14386,7 @@
    ],
    "exactAnswer": "1",
    "slippedAnswer": "10",
-   "s": 3.3
+   "s": 3.4
   },
   {
    "qid": "gen:anmod:-70,11",
@@ -14376,7 +14436,7 @@
    ],
    "exactAnswer": "7",
    "slippedAnswer": "-147",
-   "s": 0.4
+   "s": 0.5
   },
   {
    "qid": "gen:anmod:-70,11",
@@ -14401,7 +14461,7 @@
    ],
    "exactAnswer": "7",
    "slippedAnswer": "-7",
-   "s": 2.5
+   "s": 2.7
   },
   {
    "qid": "gen:anmod:91,3",
@@ -14427,7 +14487,7 @@
    ],
    "exactAnswer": "1",
    "slippedAnswer": "30",
-   "s": 3.7
+   "s": 3.8
   },
   {
    "qid": "gen:anweek:6,11",
@@ -14452,7 +14512,7 @@
    ],
    "exactAnswer": "Wednesday",
    "slippedAnswer": "Tuesday",
-   "s": 0.3
+   "s": 0.4
   },
   {
    "qid": "gen:agfta:1,11349",
@@ -14550,7 +14610,7 @@
    ],
    "exactAnswer": "6",
    "slippedAnswer": "5",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:agfta:1,1857",
@@ -14575,7 +14635,7 @@
    ],
    "exactAnswer": "168",
    "slippedAnswer": "189",
-   "s": 0.4
+   "s": 0.6
   },
   {
    "qid": "gen:agfta:1,1857",
@@ -14606,53 +14666,51 @@
    "qid": "gen:aeeuc:1,146,103",
    "slip": "dropBorrow",
    "skill": "MATH.number.euclid-algorithm",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 4,
-   "questionsToReturn": null,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
    "stuck": 0,
-   "failure": "did not find the gap: dropping a borrow in column subtraction",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:adcol3:286,239,1",
+   "fittingLesson": "MATH.number.multi-digit-add-subtract",
+   "checkQuestion": "gen:adcolx:0,12,1",
    "lessons": [
-    "MATH.number.long-division",
-    "MATH.number.long-division"
+    "MATH.number.multi-digit-add-subtract"
    ],
    "exactAnswer": "17",
    "slippedAnswer": "127",
-   "s": 0.7
+   "s": 0.8
   },
   {
    "qid": "gen:aeeuc:1,146,103",
    "slip": "skipTensProduct",
    "skill": "MATH.number.euclid-algorithm",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 4,
-   "questionsToReturn": null,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "questionsToReturn": 5,
+   "questionsToRecovery": 5,
    "stuck": 0,
-   "failure": "did not find the gap: multiplying just the units digit of the larger number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:mmul:13,4",
+   "fittingLesson": "MATH.number.multi-multiplication",
+   "checkQuestion": "gen:mmul:28,2",
    "lessons": [
-    "MATH.number.long-division",
-    "MATH.number.long-division"
+    "MATH.number.multi-multiplication"
    ],
    "exactAnswer": "17",
    "slippedAnswer": "97",
-   "s": 0.7
+   "s": 0.6
   },
   {
    "qid": "gen:aeeuc:1,146,103",
@@ -14677,7 +14735,7 @@
    ],
    "exactAnswer": "17",
    "slippedAnswer": "43",
-   "s": 0.5
+   "s": 0.7
   },
   {
    "qid": "gen:agediv:1,761,258",
@@ -14727,7 +14785,7 @@
    ],
    "exactAnswer": "13",
    "slippedAnswer": "245",
-   "s": 0.7
+   "s": 0.6
   },
   {
    "qid": "gen:agediv:1,777,626",
@@ -14777,7 +14835,7 @@
    ],
    "exactAnswer": "22",
    "slippedAnswer": "151",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:agediv:1,545,192",
@@ -14802,7 +14860,7 @@
    ],
    "exactAnswer": "31",
    "slippedAnswer": "161",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:hcf:30,76",
@@ -14828,7 +14886,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "16",
-   "s": 0.4
+   "s": 0.7
   },
   {
    "qid": "gen:agediv:1,503,347",
@@ -14853,7 +14911,7 @@
    ],
    "exactAnswer": "35",
    "slippedAnswer": "181",
-   "s": 0.5
+   "s": 0.4
   },
   {
    "qid": "gen:agediv:1,503,347",
@@ -14878,7 +14936,7 @@
    ],
    "exactAnswer": "35",
    "slippedAnswer": "335",
-   "s": 0.4
+   "s": 0.5
   },
   {
    "qid": "gen:agediv:1,503,347",
@@ -14903,7 +14961,7 @@
    ],
    "exactAnswer": "35",
    "slippedAnswer": "156",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:agfta:0,11609",
@@ -14959,27 +15017,26 @@
    "qid": "gen:aeeuc:1,231,165",
    "slip": "skipTensProduct",
    "skill": "MATH.number.euclid-algorithm",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 4,
-   "questionsToReturn": null,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "questionsToReturn": 5,
+   "questionsToRecovery": 5,
    "stuck": 0,
-   "failure": "did not find the gap: multiplying just the units digit of the larger number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:mmul:35,2",
+   "fittingLesson": "MATH.number.multi-multiplication",
+   "checkQuestion": "gen:mmul:42,2",
    "lessons": [
-    "MATH.number.long-division",
-    "MATH.number.long-division"
+    "MATH.number.multi-multiplication"
    ],
    "exactAnswer": "33",
    "slippedAnswer": "153",
-   "s": 0.4
+   "s": 0.5
   },
   {
    "qid": "gen:aeeuc:1,231,165",
@@ -15004,7 +15061,7 @@
    ],
    "exactAnswer": "33",
    "slippedAnswer": "66",
-   "s": 0.4
+   "s": 0.7
   },
   {
    "qid": "gen:hcf:44,74",
@@ -15054,7 +15111,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "3",
-   "s": 0.4
+   "s": 0.6
   },
   {
    "qid": "gen:auapln:1,14,2",
@@ -15079,7 +15136,7 @@
    ],
    "exactAnswer": "(14, 2)",
    "slippedAnswer": "(12, 2)",
-   "s": 2.9
+   "s": 3
   },
   {
    "qid": "gen:auapln:1,25,3",
@@ -15104,7 +15161,7 @@
    ],
    "exactAnswer": "(25, 3)",
    "slippedAnswer": "(22, 3)",
-   "s": 2.9
+   "s": 3
   },
   {
    "qid": "gen:apn:13,5,19",
@@ -15254,7 +15311,7 @@
    ],
    "exactAnswer": "2223",
    "slippedAnswer": "63",
-   "s": 1.1
+   "s": 1.2
   },
   {
    "qid": "gen:apn:10,5,12",
@@ -15354,7 +15411,7 @@
    ],
    "exactAnswer": "2814",
    "slippedAnswer": "84",
-   "s": 1.1
+   "s": 1.2
   },
   {
    "qid": "gen:apn:4,6,19",
@@ -15379,7 +15436,7 @@
    ],
    "exactAnswer": "112",
    "slippedAnswer": "102",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:apn:4,6,19",
@@ -15404,7 +15461,7 @@
    ],
    "exactAnswer": "112",
    "slippedAnswer": "292",
-   "s": 1.5
+   "s": 1.7
   },
   {
    "qid": "gen:apn:4,6,19",
@@ -15429,7 +15486,7 @@
    ],
    "exactAnswer": "112",
    "slippedAnswer": "52",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:apn:9,8,6",
@@ -15454,7 +15511,7 @@
    ],
    "exactAnswer": "49",
    "slippedAnswer": "99",
-   "s": 0.5
+   "s": 0.6
   },
   {
    "qid": "gen:apn:9,8,6",
@@ -15479,7 +15536,7 @@
    ],
    "exactAnswer": "49",
    "slippedAnswer": "54",
-   "s": 1.3
+   "s": 1.4
   },
   {
    "qid": "gen:apn:17,6,7",
@@ -15504,7 +15561,7 @@
    ],
    "exactAnswer": "53",
    "slippedAnswer": "43",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:apn:17,6,7",
@@ -15529,7 +15586,7 @@
    ],
    "exactAnswer": "53",
    "slippedAnswer": "113",
-   "s": 1.4
+   "s": 1.5
   },
   {
    "qid": "gen:apn:17,6,7",
@@ -15554,7 +15611,7 @@
    ],
    "exactAnswer": "53",
    "slippedAnswer": "59",
-   "s": 1.4
+   "s": 1.5
   },
   {
    "qid": "gen:auapis:17,-4,0,2",
@@ -15602,7 +15659,7 @@
    ],
    "exactAnswer": "87",
    "slippedAnswer": "89",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:auapk:1,-1,4,24,2",
@@ -15650,7 +15707,7 @@
    "lessons": [],
    "exactAnswer": "42",
    "slippedAnswer": "32",
-   "s": 1.6
+   "s": 1.7
   },
   {
    "qid": "gen:aogpuse:0,2,26,1",
@@ -15723,7 +15780,7 @@
    "lessons": [],
    "exactAnswer": "39/2",
    "slippedAnswer": "13",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:aogpsum:7,3,8",
@@ -15735,8 +15792,8 @@
    "back": false,
    "passed": false,
    "end": "escalate",
-   "questions": 25,
-   "questionsToReturn": 5,
+   "questions": 31,
+   "questionsToReturn": 11,
    "questionsToRecovery": null,
    "stuck": 0,
    "failure": "did not find the gap: dropping a carry in column addition",
@@ -15746,7 +15803,7 @@
    "lessons": [],
    "exactAnswer": "22960",
    "slippedAnswer": "11720",
-   "s": 1
+   "s": 1.8
   },
   {
    "qid": "gen:aogpsum:7,3,8",
@@ -15758,9 +15815,9 @@
    "back": true,
    "passed": false,
    "end": "solved_after_help",
-   "questions": 15,
-   "questionsToReturn": 12,
-   "questionsToRecovery": 12,
+   "questions": 20,
+   "questionsToReturn": 17,
+   "questionsToRecovery": 17,
    "stuck": 0,
    "failure": "returned after more than 8 questions",
    "gapQuestion": "mt-d1",
@@ -15771,30 +15828,32 @@
    ],
    "exactAnswer": "22960",
    "slippedAnswer": "26239",
-   "s": 1.3
+   "s": 1.6
   },
   {
    "qid": "gen:aogpsum:7,3,8",
    "slip": "skipTensProduct",
    "skill": "MATH.algebra.geometric-sequences",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 28,
-   "questionsToReturn": 5,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
    "stuck": 0,
-   "failure": "did not find the gap: multiplying just the units digit of the larger number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "failure": null,
+   "gapQuestion": "gen:mmul:94,7",
+   "fittingLesson": "MATH.number.multi-multiplication",
+   "checkQuestion": "gen:mmul:73,8",
+   "lessons": [
+    "MATH.number.multi-multiplication"
+   ],
    "exactAnswer": "22960",
    "slippedAnswer": "100",
-   "s": 1.3
+   "s": 0.6
   },
   {
    "qid": "gen:aogpcv:-2,-1,3",
@@ -15820,7 +15879,7 @@
    ],
    "exactAnswer": "The series converges, and its sum to infinity is −3/2",
    "slippedAnswer": "The series converges, and its sum to infinity is −3",
-   "s": 4.5
+   "s": 4.8
   },
   {
    "qid": "gen:aogpuse:0,2,27,3",
@@ -15995,7 +16054,7 @@
    ],
    "exactAnswer": "-39",
    "slippedAnswer": "39",
-   "s": 1.2
+   "s": 1.3
   },
   {
    "qid": "gen:aogpcv:-3,-1,5",
@@ -16095,7 +16154,7 @@
    ],
    "exactAnswer": "22",
    "slippedAnswer": "62",
-   "s": 0.5
+   "s": 0.9
   },
   {
    "qid": "gen:aogpsum:2,-2,5",
@@ -16107,9 +16166,9 @@
    "back": true,
    "passed": false,
    "end": "solved_after_help",
-   "questions": 15,
-   "questionsToReturn": 12,
-   "questionsToRecovery": 12,
+   "questions": 16,
+   "questionsToReturn": 13,
+   "questionsToRecovery": 13,
    "stuck": 0,
    "failure": "returned after more than 8 questions",
    "gapQuestion": "gen:aiint:-26,29,0",
@@ -16145,7 +16204,7 @@
    ],
    "exactAnswer": "391/99",
    "slippedAnswer": "3",
-   "s": 0.5
+   "s": 0.6
   },
   {
    "qid": "gen:aogpuse:0,2,94,3",
@@ -16170,7 +16229,7 @@
    ],
    "exactAnswer": "391/99",
    "slippedAnswer": "97/100",
-   "s": 0.6
+   "s": 0.9
   },
   {
    "qid": "gen:alsumr:0,12,21",
@@ -16182,8 +16241,8 @@
    "back": false,
    "passed": false,
    "end": "escalate",
-   "questions": 50,
-   "questionsToReturn": 24,
+   "questions": 56,
+   "questionsToReturn": 29,
    "questionsToRecovery": null,
    "stuck": 2,
    "failure": "did not get back to the original question after the check",
@@ -16197,7 +16256,7 @@
    ],
    "exactAnswer": "165",
    "slippedAnswer": "105",
-   "s": 10.6
+   "s": 13.4
   },
   {
    "qid": "gen:alsump:2,6,4,0",
@@ -16222,7 +16281,7 @@
    ],
    "exactAnswer": "805",
    "slippedAnswer": "685",
-   "s": 0.4
+   "s": 0.5
   },
   {
    "qid": "gen:alsump:2,6,4,0",
@@ -16272,7 +16331,7 @@
    ],
    "exactAnswer": "805",
    "slippedAnswer": "245",
-   "s": 0.3
+   "s": 0.4
   },
   {
    "qid": "gen:alsump:0,5,5,0",
@@ -16297,7 +16356,7 @@
    ],
    "exactAnswer": "130",
    "slippedAnswer": "110",
-   "s": 0.3
+   "s": 0.4
   },
   {
    "qid": "gen:alsump:0,5,5,0",
@@ -16347,7 +16406,7 @@
    ],
    "exactAnswer": "390",
    "slippedAnswer": "380",
-   "s": 0.3
+   "s": 0.4
   },
   {
    "qid": "gen:alsump:2,5,3,0",
@@ -16372,7 +16431,7 @@
    ],
    "exactAnswer": "390",
    "slippedAnswer": "480",
-   "s": 0.5
+   "s": 0.6
   },
   {
    "qid": "gen:alsump:2,5,3,0",
@@ -16397,7 +16456,7 @@
    ],
    "exactAnswer": "390",
    "slippedAnswer": "160",
-   "s": 0.3
+   "s": 0.4
   },
   {
    "qid": "gen:alsum:1,17",
@@ -16409,8 +16468,8 @@
    "back": false,
    "passed": false,
    "end": "escalate",
-   "questions": 19,
-   "questionsToReturn": 9,
+   "questions": 25,
+   "questionsToReturn": 11,
    "questionsToRecovery": null,
    "stuck": 0,
    "failure": "did not find the gap: dropping a carry in column addition",
@@ -16424,32 +16483,32 @@
    ],
    "exactAnswer": "289",
    "slippedAnswer": "129",
-   "s": 2.5
+   "s": 3.3
   },
   {
    "qid": "gen:alsum:1,17",
    "slip": "skipTensProduct",
    "skill": "MATH.sequences.power-sums",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 15,
-   "questionsToReturn": 8,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
    "stuck": 0,
-   "failure": "did not find the gap: multiplying just the units digit of the larger number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:avstrat:2,22,0",
+   "fittingLesson": "MATH.number.multi-multiplication",
+   "checkQuestion": "gen:avstrat:2,48,0",
    "lessons": [
-    "MATH.sequences.power-sums"
+    "MATH.number.multi-multiplication"
    ],
    "exactAnswer": "289",
    "slippedAnswer": "209",
-   "s": 1.2
+   "s": 0.5
   },
   {
    "qid": "gen:alsump:1,20,3,2",
@@ -16536,8 +16595,8 @@
    "back": false,
    "passed": false,
    "end": "escalate",
-   "questions": 50,
-   "questionsToReturn": 24,
+   "questions": 56,
+   "questionsToReturn": 30,
    "questionsToRecovery": null,
    "stuck": 2,
    "failure": "did not get back to the original question after the check",
@@ -16551,57 +16610,57 @@
    ],
    "exactAnswer": "2856",
    "slippedAnswer": "1986",
-   "s": 8.9
+   "s": 11.8
   },
   {
    "qid": "gen:alsumr:1,4,20",
    "slip": "nextMultiple",
    "skill": "MATH.sequences.power-sums",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 24,
-   "questionsToReturn": 17,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 11,
+   "questionsToReturn": 8,
+   "questionsToRecovery": 8,
    "stuck": 0,
-   "failure": "did not find the gap: recalling the next multiple in the same times table",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:mul:3,4",
+   "fittingLesson": "MATH.number.multiplication-tables",
+   "checkQuestion": "gen:mul:4,3",
    "lessons": [
-    "MATH.sequences.power-sums"
+    "MATH.number.multiplication-tables"
    ],
    "exactAnswer": "2856",
    "slippedAnswer": "2916",
-   "s": 2.2
+   "s": 0.5
   },
   {
    "qid": "gen:alsumr:1,4,20",
    "slip": "skipTensProduct",
    "skill": "MATH.sequences.power-sums",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 25,
-   "questionsToReturn": 18,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "questionsToReturn": 5,
+   "questionsToRecovery": 5,
    "stuck": 0,
-   "failure": "did not find the gap: multiplying just the units digit of the larger number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:avstrat:2,22,0",
+   "fittingLesson": "MATH.number.multi-multiplication",
+   "checkQuestion": "gen:avstrat:2,48,0",
    "lessons": [
-    "MATH.sequences.power-sums"
+    "MATH.number.multi-multiplication"
    ],
    "exactAnswer": "2856",
    "slippedAnswer": "1736",
-   "s": 2.3
+   "s": 0.4
   },
   {
    "qid": "gen:alsump:0,11,4,0",
@@ -16626,7 +16685,7 @@
    ],
    "exactAnswer": "770",
    "slippedAnswer": "430",
-   "s": 0.3
+   "s": 0.4
   },
   {
    "qid": "gen:alsump:0,11,4,0",
@@ -16651,7 +16710,7 @@
    ],
    "exactAnswer": "770",
    "slippedAnswer": "795",
-   "s": 4.4
+   "s": 4.3
   },
   {
    "qid": "gen:alsump:0,11,4,0",
@@ -16676,7 +16735,7 @@
    ],
    "exactAnswer": "770",
    "slippedAnswer": "470",
-   "s": 0.4
+   "s": 0.5
   },
   {
    "qid": "gen:alsump:2,19,4,0",
@@ -16701,7 +16760,7 @@
    ],
    "exactAnswer": "45980",
    "slippedAnswer": "17890",
-   "s": 0.3
+   "s": 0.4
   },
   {
    "qid": "gen:alsump:2,19,4,0",
@@ -16726,7 +16785,7 @@
    ],
    "exactAnswer": "45980",
    "slippedAnswer": "46737",
-   "s": 3.3
+   "s": 3.4
   },
   {
    "qid": "gen:alsump:2,19,4,0",
@@ -16778,7 +16837,7 @@
    ],
    "exactAnswer": "10660",
    "slippedAnswer": "5970",
-   "s": 4.3
+   "s": 4.4
   },
   {
    "qid": "gen:alsump:1,20,2,-1",
@@ -16803,7 +16862,7 @@
    ],
    "exactAnswer": "10660",
    "slippedAnswer": "10695",
-   "s": 3.2
+   "s": 3.1
   },
   {
    "qid": "gen:alsump:1,20,2,-1",
@@ -16903,7 +16962,7 @@
    ],
    "exactAnswer": "1482",
    "slippedAnswer": "902",
-   "s": 0.3
+   "s": 0.4
   },
   {
    "qid": "gen:alsump:0,15,4,0",
@@ -16928,7 +16987,7 @@
    ],
    "exactAnswer": "1720",
    "slippedAnswer": "1170",
-   "s": 0.3
+   "s": 0.4
   },
   {
    "qid": "gen:alsump:0,15,4,0",
@@ -16953,7 +17012,7 @@
    ],
    "exactAnswer": "1720",
    "slippedAnswer": "1745",
-   "s": 3.2
+   "s": 3.5
   },
   {
    "qid": "gen:alsump:0,15,4,0",
@@ -16978,7 +17037,7 @@
    ],
    "exactAnswer": "1720",
    "slippedAnswer": "880",
-   "s": 0.3
+   "s": 0.4
   },
   {
    "qid": "gen:alsumr:1,3,17",
@@ -16990,8 +17049,8 @@
    "back": false,
    "passed": false,
    "end": "escalate",
-   "questions": 19,
-   "questionsToReturn": 9,
+   "questions": 27,
+   "questionsToReturn": 14,
    "questionsToRecovery": null,
    "stuck": 0,
    "failure": "did not find the gap: dropping a carry in column addition",
@@ -17005,57 +17064,57 @@
    ],
    "exactAnswer": "1780",
    "slippedAnswer": "1200",
-   "s": 1.4
+   "s": 2.8
   },
   {
    "qid": "gen:alsumr:1,3,17",
    "slip": "nextMultiple",
    "skill": "MATH.sequences.power-sums",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 14,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 10,
    "questionsToReturn": 7,
-   "questionsToRecovery": null,
+   "questionsToRecovery": 7,
    "stuck": 0,
-   "failure": "did not find the gap: recalling the next multiple in the same times table",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:mul:6,5",
+   "fittingLesson": "MATH.number.multiplication-tables",
+   "checkQuestion": "gen:mul:5,6",
    "lessons": [
-    "MATH.sequences.power-sums"
+    "MATH.number.multiplication-tables"
    ],
    "exactAnswer": "1780",
    "slippedAnswer": "1843",
-   "s": 0.9
+   "s": 0.4
   },
   {
    "qid": "gen:alsumr:1,3,17",
    "slip": "skipTensProduct",
    "skill": "MATH.sequences.power-sums",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 15,
-   "questionsToReturn": 8,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
    "stuck": 0,
-   "failure": "did not find the gap: multiplying just the units digit of the larger number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:avstrat:2,22,0",
+   "fittingLesson": "MATH.number.multi-multiplication",
+   "checkQuestion": "gen:avstrat:2,48,0",
    "lessons": [
-    "MATH.sequences.power-sums"
+    "MATH.number.multi-multiplication"
    ],
    "exactAnswer": "1780",
    "slippedAnswer": "1030",
-   "s": 1
+   "s": 0.3
   },
   {
    "qid": "gen:alsum:1,27",
@@ -17067,8 +17126,8 @@
    "back": false,
    "passed": false,
    "end": "escalate",
-   "questions": 19,
-   "questionsToReturn": 9,
+   "questions": 25,
+   "questionsToReturn": 11,
    "questionsToRecovery": null,
    "stuck": 0,
    "failure": "did not find the gap: dropping a carry in column addition",
@@ -17082,32 +17141,32 @@
    ],
    "exactAnswer": "729",
    "slippedAnswer": "119",
-   "s": 1.5
+   "s": 2.2
   },
   {
    "qid": "gen:alsum:1,27",
    "slip": "skipTensProduct",
    "skill": "MATH.sequences.power-sums",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 15,
-   "questionsToReturn": 8,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
    "stuck": 0,
-   "failure": "did not find the gap: multiplying just the units digit of the larger number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:avstrat:2,22,0",
+   "fittingLesson": "MATH.number.multi-multiplication",
+   "checkQuestion": "gen:avstrat:2,48,0",
    "lessons": [
-    "MATH.sequences.power-sums"
+    "MATH.number.multi-multiplication"
    ],
    "exactAnswer": "729",
    "slippedAnswer": "349",
-   "s": 1.1
+   "s": 0.3
   },
   {
    "qid": "gen:alkcase:1,2,1,9,2,1",
@@ -17155,7 +17214,7 @@
    ],
    "exactAnswer": "(1, 4)",
    "slippedAnswer": "(6/5, 3/5)",
-   "s": 3.5
+   "s": 3.6
   },
   {
    "qid": "gen:alsys:5,4,3,2,1,4",
@@ -17180,7 +17239,7 @@
    ],
    "exactAnswer": "(1, 4)",
    "slippedAnswer": "(21, -26)",
-   "s": 3.1
+   "s": 3.2
   },
   {
    "qid": "gen:alsysx:2,11,4,1",
@@ -17203,7 +17262,7 @@
    "lessons": [],
    "exactAnswer": "(11, 4)",
    "slippedAnswer": "(6, 4)",
-   "s": 3.6
+   "s": 3.8
   },
   {
    "qid": "gen:alsysx:2,11,4,1",
@@ -17226,7 +17285,7 @@
    "lessons": [],
    "exactAnswer": "(11, 4)",
    "slippedAnswer": "(11, 9)",
-   "s": 3.7
+   "s": 3.8
   },
   {
    "qid": "gen:alkcase:1,3,-2,1,4,1",
@@ -17298,7 +17357,7 @@
    ],
    "exactAnswer": "No solution",
    "slippedAnswer": "Exactly one solution",
-   "s": 5.2
+   "s": 5.4
   },
   {
    "qid": "gen:alcons:1,-2,3,2,1,-1",
@@ -17323,7 +17382,7 @@
    ],
    "exactAnswer": "No solution",
    "slippedAnswer": "Infinitely many solutions",
-   "s": 2.5
+   "s": 2.6
   },
   {
    "qid": "gen:alsysw:1,3,3,3,15,6",
@@ -17348,7 +17407,7 @@
    ],
    "exactAnswer": "(15, 30)",
    "slippedAnswer": "(115, 30)",
-   "s": 2
+   "s": 1.9
   },
   {
    "qid": "gen:alsysw:1,3,3,3,15,6",
@@ -17373,7 +17432,7 @@
    ],
    "exactAnswer": "(15, 30)",
    "slippedAnswer": "(45, 20)",
-   "s": 2.2
+   "s": 2.3
   },
   {
    "qid": "gen:alsysw:1,3,3,3,15,6",
@@ -17421,7 +17480,7 @@
    "lessons": [],
    "exactAnswer": "(8, 3)",
    "slippedAnswer": "(8, 8)",
-   "s": 3.4
+   "s": 3.6
   },
   {
    "qid": "gen:alcons:2,1,5,2,1,-1",
@@ -17446,7 +17505,7 @@
    ],
    "exactAnswer": "No solution",
    "slippedAnswer": "Infinitely many solutions",
-   "s": 2.9
+   "s": 2.6
   },
   {
    "qid": "gen:alsys:2,-2,2,3,4,-2",
@@ -17471,7 +17530,7 @@
    ],
    "exactAnswer": "(4, -2)",
    "slippedAnswer": "(16, 10)",
-   "s": 8.3
+   "s": 8.6
   },
   {
    "qid": "gen:alsys:2,-2,2,3,4,-2",
@@ -17497,7 +17556,7 @@
    ],
    "exactAnswer": "(4, -2)",
    "slippedAnswer": "(16, -10)",
-   "s": 11.3
+   "s": 11.8
   },
   {
    "qid": "gen:alsysx:2,19,3,1",
@@ -17520,7 +17579,7 @@
    "lessons": [],
    "exactAnswer": "(19, 3)",
    "slippedAnswer": "(19, 8)",
-   "s": 3.4
+   "s": 3.5
   },
   {
    "qid": "gen:al3sys:3,1,1,3",
@@ -17545,7 +17604,7 @@
    ],
    "exactAnswer": "(1, 1, 3)",
    "slippedAnswer": "(5/9, 5/9, 31/9)",
-   "s": 1.8
+   "s": 1.7
   },
   {
    "qid": "gen:al3sys:3,1,1,3",
@@ -17570,7 +17629,7 @@
    ],
    "exactAnswer": "(1, 1, 3)",
    "slippedAnswer": "(5/9, 5/9, 31/9)",
-   "s": 2
+   "s": 2.2
   },
   {
    "qid": "gen:al3sys:3,1,1,3",
@@ -17595,7 +17654,7 @@
    ],
    "exactAnswer": "(1, 1, 3)",
    "slippedAnswer": "(2/5, 2/5, 18/5)",
-   "s": 1.3
+   "s": 1.4
   },
   {
    "qid": "gen:al3cons:2,0,0,3,2,0",
@@ -17620,7 +17679,7 @@
    ],
    "exactAnswer": "Infinitely many solutions",
    "slippedAnswer": "Exactly one solution",
-   "s": 0.9
+   "s": 0.8
   },
   {
    "qid": "gen:al3cons:2,0,0,3,2,0",
@@ -17645,7 +17704,7 @@
    ],
    "exactAnswer": "Infinitely many solutions",
    "slippedAnswer": "Exactly one solution",
-   "s": 1.1
+   "s": 1
   },
   {
    "qid": "gen:al3sys:3,4,1,4",
@@ -17670,7 +17729,7 @@
    ],
    "exactAnswer": "(4, 1, 4)",
    "slippedAnswer": "(32/9, 5/9, 40/9)",
-   "s": 1.1
+   "s": 1.2
   },
   {
    "qid": "gen:al3sys:3,4,1,4",
@@ -17695,7 +17754,7 @@
    ],
    "exactAnswer": "(4, 1, 4)",
    "slippedAnswer": "(32/9, 5/9, 40/9)",
-   "s": 1.4
+   "s": 1.5
   },
   {
    "qid": "gen:al3sys:3,4,1,4",
@@ -17721,7 +17780,7 @@
    ],
    "exactAnswer": "(4, 1, 4)",
    "slippedAnswer": "(14, 1, 4)",
-   "s": 2.3
+   "s": 2.4
   },
   {
    "qid": "gen:al3sys:3,4,1,4",
@@ -17746,7 +17805,7 @@
    ],
    "exactAnswer": "(4, 1, 4)",
    "slippedAnswer": "(14, -7/3, 2/3)",
-   "s": 1.3
+   "s": 1.4
   },
   {
    "qid": "gen:al3sys:3,-3,3,0",
@@ -17771,7 +17830,7 @@
    ],
    "exactAnswer": "(-3, 3, 0)",
    "slippedAnswer": "(-13/3, 5/3, 4/3)",
-   "s": 2
+   "s": 2.1
   },
   {
    "qid": "gen:al3sys:3,-3,3,0",
@@ -17797,7 +17856,7 @@
    ],
    "exactAnswer": "(-3, 3, 0)",
    "slippedAnswer": "(-13/3, 5/3, 4/3)",
-   "s": 14.2
+   "s": 15.1
   },
   {
    "qid": "gen:al3cons:2,-3,-2,-1,2,1",
@@ -17822,7 +17881,7 @@
    ],
    "exactAnswer": "Infinitely many solutions",
    "slippedAnswer": "Exactly one solution",
-   "s": 0.8
+   "s": 0.9
   },
   {
    "qid": "gen:al3cons:2,-3,-2,-1,2,1",
@@ -17847,7 +17906,7 @@
    ],
    "exactAnswer": "Infinitely many solutions",
    "slippedAnswer": "Exactly one solution",
-   "s": 0.9
+   "s": 1
   },
   {
    "qid": "gen:al3cons:2,-3,-2,-1,2,1",
@@ -17922,7 +17981,7 @@
    ],
    "exactAnswer": "(0, -4, -1)",
    "slippedAnswer": "(-12, 0, 3)",
-   "s": 1.5
+   "s": 1.7
   },
   {
    "qid": "gen:al3sys:4,3,-4,-3",
@@ -17947,7 +18006,7 @@
    ],
    "exactAnswer": "(3, -4, -3)",
    "slippedAnswer": "(-15, -12, 47/3)",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:al3sys:4,3,-4,-3",
@@ -17972,7 +18031,7 @@
    ],
    "exactAnswer": "(3, -4, -3)",
    "slippedAnswer": "(-15, -12, 47/3)",
-   "s": 1.2
+   "s": 1.3
   },
   {
    "qid": "gen:al3sys:4,3,-4,-3",
@@ -17998,7 +18057,7 @@
    ],
    "exactAnswer": "(3, -4, -3)",
    "slippedAnswer": "(-3, 79/5, 3)",
-   "s": 13
+   "s": 13.5
   },
   {
    "qid": "gen:al3sys:4,1,3,0",
@@ -18073,7 +18132,7 @@
    ],
    "exactAnswer": "(1, 3, 0)",
    "slippedAnswer": "(2/3, 2, -5/3)",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:al3cons:6,0,3,1,1,2",
@@ -18148,7 +18207,7 @@
    ],
    "exactAnswer": "Infinitely many solutions",
    "slippedAnswer": "Exactly one solution",
-   "s": 0.8
+   "s": 0.9
   },
   {
    "qid": "gen:al3cons:7,2,3,-1,2,2",
@@ -18174,7 +18233,7 @@
    ],
    "exactAnswer": "Infinitely many solutions",
    "slippedAnswer": "No solution",
-   "s": 5.1
+   "s": 5.2
   },
   {
    "qid": "gen:al3sys:1,2,3,-1",
@@ -18224,7 +18283,7 @@
    ],
    "exactAnswer": "(2, 3, -1)",
    "slippedAnswer": "(-5, -6, 8)",
-   "s": 2.2
+   "s": 2.3
   },
   {
    "qid": "gen:algcd3:1,-3,-5,-2,-1",
@@ -18249,7 +18308,7 @@
    ],
    "exactAnswer": "(x − 3)",
    "slippedAnswer": "1",
-   "s": 8.9
+   "s": 9.6
   },
   {
    "qid": "gen:algcd3:1,-3,-5,-2,-1",
@@ -18274,7 +18333,7 @@
    ],
    "exactAnswer": "(x − 3)",
    "slippedAnswer": "1",
-   "s": 9.6
+   "s": 10.1
   },
   {
    "qid": "gen:algcd3:1,4,-2,2,-5",
@@ -18299,7 +18358,7 @@
    ],
    "exactAnswer": "(x + 4)",
    "slippedAnswer": "1",
-   "s": 8.8
+   "s": 9.1
   },
   {
    "qid": "gen:alglp:0,-1,-6,2",
@@ -18324,7 +18383,7 @@
    ],
    "exactAnswer": "x² + x − 2",
    "slippedAnswer": "x² + x",
-   "s": 5
+   "s": 5.2
   },
   {
    "qid": "gen:alglp:0,-1,-6,2",
@@ -18347,7 +18406,7 @@
    "lessons": [],
    "exactAnswer": "x² + x − 2",
    "slippedAnswer": "x² − 13x − 100",
-   "s": 7.6
+   "s": 7.8
   },
   {
    "qid": "gen:alglp:1,4,-5,6",
@@ -18372,7 +18431,7 @@
    ],
    "exactAnswer": "x³ + 5x² − 26x − 120",
    "slippedAnswer": "x³ + 5x² + 26x + 328",
-   "s": 5.2
+   "s": 5.6
   },
   {
    "qid": "gen:alglp:1,4,-5,6",
@@ -18395,7 +18454,7 @@
    "lessons": [],
    "exactAnswer": "x³ + 5x² − 26x − 120",
    "slippedAnswer": "x³ + 5x² − 26x − 328",
-   "s": 8
+   "s": 8.4
   },
   {
    "qid": "gen:alglp:1,4,-5,6",
@@ -18418,7 +18477,7 @@
    "lessons": [],
    "exactAnswer": "x³ + 5x² − 26x − 120",
    "slippedAnswer": "x³ + 5x² − 30x − 104",
-   "s": 5.2
+   "s": 5.6
   },
   {
    "qid": "gen:algcd3:1,-5,5,1,-1",
@@ -18443,7 +18502,7 @@
    ],
    "exactAnswer": "(x − 5)",
    "slippedAnswer": "1",
-   "s": 7.9
+   "s": 7.8
   },
   {
    "qid": "gen:algcd3:1,-5,5,1,-1",
@@ -18466,7 +18525,7 @@
    "lessons": [],
    "exactAnswer": "(x − 5)",
    "slippedAnswer": "1",
-   "s": 1.7
+   "s": 1.6
   },
   {
    "qid": "gen:alglp:1,2,-6,-5",
@@ -18491,7 +18550,7 @@
    ],
    "exactAnswer": "x³ − 9x² + 8x + 60",
    "slippedAnswer": "x³ + 9x² + 28x + 20",
-   "s": 4.1
+   "s": 4.3
   },
   {
    "qid": "gen:alglp:1,2,-6,-5",
@@ -18514,7 +18573,7 @@
    "lessons": [],
    "exactAnswer": "x³ − 9x² + 8x + 60",
    "slippedAnswer": "x³ − 9x² − 28x + 20",
-   "s": 5.8
+   "s": 5.9
   },
   {
    "qid": "gen:allcm:-1,3,6",
@@ -18539,7 +18598,7 @@
    ],
    "exactAnswer": "(x + 3)(x − 1)(x + 6)",
    "slippedAnswer": "(x + 3)(x + 3)(x + 6)(x + 6)",
-   "s": 3.4
+   "s": 3.6
   },
   {
    "qid": "gen:algcd:-2,-4,4",
@@ -18612,7 +18671,7 @@
    ],
    "exactAnswer": "(x + 1)",
    "slippedAnswer": "1",
-   "s": 1.9
+   "s": 2
   },
   {
    "qid": "gen:alglp:1,-5,-2,1",
@@ -18660,7 +18719,7 @@
    "lessons": [],
    "exactAnswer": "x³ − 6x² + 3x + 10",
    "slippedAnswer": "x³ − 16x² − 47x − 240",
-   "s": 5
+   "s": 5.2
   },
   {
    "qid": "gen:alglp:0,-6,-1,6",
@@ -18685,7 +18744,7 @@
    ],
    "exactAnswer": "x² − 36",
    "slippedAnswer": "x² + 36",
-   "s": 3.9
+   "s": 4.1
   },
   {
    "qid": "gen:alglp:0,-6,-1,6",
@@ -18708,7 +18767,7 @@
    "lessons": [],
    "exactAnswer": "x² − 36",
    "slippedAnswer": "x² − 14x − 134",
-   "s": 9.9
+   "s": 10
   },
   {
    "qid": "gen:algcd:3,-1,1",
@@ -18733,7 +18792,7 @@
    ],
    "exactAnswer": "(x + 3)",
    "slippedAnswer": "(x + 3)(x + 3)",
-   "s": 1.9
+   "s": 2
   },
   {
    "qid": "gen:alratl:-5,-1,5",
@@ -18806,7 +18865,7 @@
    ],
    "exactAnswer": "(4, 6)",
    "slippedAnswer": "(1, 6)",
-   "s": 2.4
+   "s": 2.5
   },
   {
    "qid": "gen:alrop:1,-2,-5,2,6",
@@ -18829,7 +18888,7 @@
    "lessons": [],
    "exactAnswer": "(-2, 6)",
    "slippedAnswer": "(2, -6)",
-   "s": 0.9
+   "s": 0.7
   },
   {
    "qid": "gen:alrop:1,-2,-5,2,6",
@@ -18854,7 +18913,7 @@
    ],
    "exactAnswer": "(-2, 6)",
    "slippedAnswer": "(-5, 6)",
-   "s": 4.1
+   "s": 4.2
   },
   {
    "qid": "gen:alratx:5,-3,2",
@@ -18925,7 +18984,7 @@
    ],
    "exactAnswer": "(2, -1)",
    "slippedAnswer": "(5, -1)",
-   "s": 6.5
+   "s": 6.7
   },
   {
    "qid": "gen:alratl:1,4,-5",
@@ -19000,7 +19059,7 @@
    ],
    "exactAnswer": "(-5, 2)",
    "slippedAnswer": "(-6, 2)",
-   "s": 2.5
+   "s": 2.4
   },
   {
    "qid": "gen:alratl:2,3,-6",
@@ -19025,7 +19084,7 @@
    ],
    "exactAnswer": "(3, -6)",
    "slippedAnswer": "(2, -6)",
-   "s": 2.6
+   "s": 2.5
   },
   {
    "qid": "gen:alratl:-5,4,3",
@@ -19075,7 +19134,7 @@
    ],
    "exactAnswer": "(-1, -2)",
    "slippedAnswer": "(6, -2)",
-   "s": 2.5
+   "s": 2.6
   },
   {
    "qid": "gen:alrop:3,-4,-1,5,6",
@@ -19100,7 +19159,7 @@
    ],
    "exactAnswer": "(-1, 19)",
    "slippedAnswer": "(-1, -19)",
-   "s": 2.2
+   "s": 2.5
   },
   {
    "qid": "gen:alrop:3,-4,-1,5,6",
@@ -19196,7 +19255,7 @@
    ],
    "exactAnswer": "4x² + 2x − 2",
    "slippedAnswer": "4x² + 2x + 2",
-   "s": 4
+   "s": 3.8
   },
   {
    "qid": "gen:alpsq:1,-4,-4",
@@ -19221,7 +19280,7 @@
    ],
    "exactAnswer": "x² − 4x − 4",
    "slippedAnswer": "x² + 4x + 4",
-   "s": 3.9
+   "s": 3.8
   },
   {
    "qid": "gen:alpsq:3,4,-2",
@@ -19269,7 +19328,7 @@
    "lessons": [],
    "exactAnswer": "3x² + 4x − 2",
    "slippedAnswer": "3x² + 4x − 8/3",
-   "s": 5.7
+   "s": 5.9
   },
   {
    "qid": "gen:alpsq:1,-5,2",
@@ -19319,7 +19378,7 @@
    ],
    "exactAnswer": "4x² − 5x − 1",
    "slippedAnswer": "4x² + 5x + 1",
-   "s": 3.2
+   "s": 3.3
   },
   {
    "qid": "gen:alpsq:3,2,-1",
@@ -19369,7 +19428,7 @@
    ],
    "exactAnswer": "2x² + 4x − 2",
    "slippedAnswer": "2x² + 4x + 2",
-   "s": 3
+   "s": 3.1
   },
   {
    "qid": "gen:alpsq:2,4,-2",
@@ -19392,7 +19451,7 @@
    "lessons": [],
    "exactAnswer": "2x² + 4x − 2",
    "slippedAnswer": "2x² + 4x − 3",
-   "s": 5.6
+   "s": 5.8
   },
   {
    "qid": "gen:alpsq:3,3,3",
@@ -19415,7 +19474,7 @@
    "lessons": [],
    "exactAnswer": "3x² + 3x + 3",
    "slippedAnswer": "3x² + 3x + 14/3",
-   "s": 3.3
+   "s": 3.4
   },
   {
    "qid": "gen:alpsq:3,3,3",
@@ -19438,7 +19497,7 @@
    "lessons": [],
    "exactAnswer": "3x² + 3x + 3",
    "slippedAnswer": "3x² + 3x + 5/2",
-   "s": 3.7
+   "s": 3.8
   },
   {
    "qid": "gen:alpsq:4,-3,5",
@@ -19463,7 +19522,7 @@
    ],
    "exactAnswer": "4x² − 3x + 5",
    "slippedAnswer": "4x² + 3x + 5",
-   "s": 3.1
+   "s": 3.2
   },
   {
    "qid": "gen:alpsq:1,-4,2",
@@ -19488,7 +19547,7 @@
    ],
    "exactAnswer": "x² − 4x + 2",
    "slippedAnswer": "x² + 4x + 2",
-   "s": 3
+   "s": 3.2
   },
   {
    "qid": "gen:alpsq:1,-4,2",
@@ -19536,7 +19595,7 @@
    ],
    "exactAnswer": "4x² + 5x − 2",
    "slippedAnswer": "4x² + 5x + 2",
-   "s": 3
+   "s": 3.1
   },
   {
    "qid": "gen:alpsq:4,5,-2",
@@ -19559,7 +19618,7 @@
    "lessons": [],
    "exactAnswer": "4x² + 5x − 2",
    "slippedAnswer": "4x² + 5x − 21/8",
-   "s": 5.6
+   "s": 5.7
   },
   {
    "qid": "gen:alpsq:4,-3,2",
@@ -19607,7 +19666,7 @@
    "lessons": [],
    "exactAnswer": "4x² − 3x + 2",
    "slippedAnswer": "4x² − 3x + 13/4",
-   "s": 5.3
+   "s": 5.7
   },
   {
    "qid": "gen:alpsq:2,2,-4",
@@ -19632,7 +19691,7 @@
    ],
    "exactAnswer": "2x² + 2x − 4",
    "slippedAnswer": "2x² + 2x + 4",
-   "s": 3
+   "s": 3.3
   },
   {
    "qid": "gen:alpsq:2,-3,-6",
@@ -19657,7 +19716,7 @@
    ],
    "exactAnswer": "2x² − 3x − 6",
    "slippedAnswer": "2x² + 3x + 6",
-   "s": 3.3
+   "s": 3.2
   },
   {
    "qid": "gen:auqsplit:1,4,3,-8",
@@ -19707,7 +19766,7 @@
    ],
    "exactAnswer": "-4, 8/3",
    "slippedAnswer": "-4, 2",
-   "s": 7.6
+   "s": 8
   },
   {
    "qid": "gen:auqsplit:1,4,3,-8",
@@ -19732,7 +19791,7 @@
    ],
    "exactAnswer": "-4, 8/3",
    "slippedAnswer": "(-4−√500)/6, (-4+√500)/6",
-   "s": 2.9
+   "s": 3.3
   },
   {
    "qid": "gen:auqsplit:1,4,3,-8",
@@ -19755,7 +19814,7 @@
    "lessons": [],
    "exactAnswer": "-4, 8/3",
    "slippedAnswer": "8/3",
-   "s": 7.3
+   "s": 7.7
   },
   {
    "qid": "gen:auqsplit:5,-2,6,1",
@@ -19778,7 +19837,7 @@
    "lessons": [],
    "exactAnswer": "-1/6, 2/5",
    "slippedAnswer": "-1/6, 7/30",
-   "s": 7.3
+   "s": 7.8
   },
   {
    "qid": "gen:auqsplit:5,-2,6,1",
@@ -19803,7 +19862,7 @@
    ],
    "exactAnswer": "-1/6, 2/5",
    "slippedAnswer": "-1/6, 0",
-   "s": 5
+   "s": 5.2
   },
   {
    "qid": "gen:auqsplit:5,-2,6,1",
@@ -19826,7 +19885,7 @@
    "lessons": [],
    "exactAnswer": "-1/6, 2/5",
    "slippedAnswer": "2/5",
-   "s": 10.2
+   "s": 10.6
   },
   {
    "qid": "gen:auqstd:2,-6,5,-6,-2",
@@ -19874,7 +19933,7 @@
    "lessons": [],
    "exactAnswer": "60",
    "slippedAnswer": "75",
-   "s": 0.2
+   "s": 0.3
   },
   {
    "qid": "gen:auqcs:1,10",
@@ -19899,7 +19958,7 @@
    ],
    "exactAnswer": "(1/2, 39/4)",
    "slippedAnswer": "(0, 10)",
-   "s": 2.3
+   "s": 2.4
   },
   {
    "qid": "gen:auqcs:1,10",
@@ -19924,7 +19983,7 @@
    ],
    "exactAnswer": "(1/2, 39/4)",
    "slippedAnswer": "(1/2, -15)",
-   "s": 3
+   "s": 3.1
   },
   {
    "qid": "gen:auqwp:1,20,5,1",
@@ -19972,7 +20031,7 @@
    ],
    "exactAnswer": "(-7/2, -93/4)",
    "slippedAnswer": "(7/2, -93/4)",
-   "s": 5.4
+   "s": 5.5
   },
   {
    "qid": "gen:auqcs:-7,-11",
@@ -19995,7 +20054,7 @@
    "lessons": [],
    "exactAnswer": "(-7/2, -93/4)",
    "slippedAnswer": "(-7/2, -1236)",
-   "s": 4.5
+   "s": 4.7
   },
   {
    "qid": "gen:auqf:2,1,-2",
@@ -20064,7 +20123,7 @@
    "lessons": [],
    "exactAnswer": "2, 6",
    "slippedAnswer": "6",
-   "s": 0.2
+   "s": 0.3
   },
   {
    "qid": "gen:auqsplit:4,-5,4,3",
@@ -20087,7 +20146,7 @@
    "lessons": [],
    "exactAnswer": "-3/4, 5/4",
    "slippedAnswer": "-3/4, 15/16",
-   "s": 6.3
+   "s": 6.7
   },
   {
    "qid": "gen:auqsplit:4,-5,4,3",
@@ -20112,7 +20171,7 @@
    ],
    "exactAnswer": "-3/4, 5/4",
    "slippedAnswer": "-3/4, 1",
-   "s": 5
+   "s": 5.3
   },
   {
    "qid": "gen:auqsplit:4,-5,4,3",
@@ -20137,7 +20196,7 @@
    ],
    "exactAnswer": "-3/4, 5/4",
    "slippedAnswer": "(8−√424)/12, (8+√424)/12",
-   "s": 10.9
+   "s": 11
   },
   {
    "qid": "gen:auqsplit:4,-5,4,3",
@@ -20160,7 +20219,7 @@
    "lessons": [],
    "exactAnswer": "-3/4, 5/4",
    "slippedAnswer": "5/4",
-   "s": 10
+   "s": 10.3
   },
   {
    "qid": "gen:aldisk:2,-6,-9",
@@ -20185,7 +20244,7 @@
    ],
    "exactAnswer": "-27/8",
    "slippedAnswer": "27/8",
-   "s": 1.7
+   "s": 1.5
   },
   {
    "qid": "gen:alsym:1,-7,4,0",
@@ -20235,7 +20294,7 @@
    ],
    "exactAnswer": "5/3, 9/5",
    "slippedAnswer": "1, 1",
-   "s": 2
+   "s": 2.1
   },
   {
    "qid": "gen:ajzero:3,-5,5,-9",
@@ -20260,7 +20319,7 @@
    ],
    "exactAnswer": "5/3, 9/5",
    "slippedAnswer": "(52−√2604)/10, (52+√2604)/10",
-   "s": 4.5
+   "s": 4.6
   },
   {
    "qid": "gen:ajzero:3,-5,5,-9",
@@ -20285,7 +20344,7 @@
    ],
    "exactAnswer": "5/3, 9/5",
    "slippedAnswer": "9/5",
-   "s": 4.4
+   "s": 4.6
   },
   {
    "qid": "gen:alsym:4,7,-4,0",
@@ -20310,7 +20369,7 @@
    ],
    "exactAnswer": "81/16",
    "slippedAnswer": "17/16",
-   "s": 1.4
+   "s": 1.2
   },
   {
    "qid": "gen:alsym:4,7,-4,0",
@@ -20336,7 +20395,7 @@
    ],
    "exactAnswer": "81/16",
    "slippedAnswer": "17/16",
-   "s": 2.2
+   "s": 2.3
   },
   {
    "qid": "gen:alsym:4,7,-4,0",
@@ -20361,7 +20420,7 @@
    ],
    "exactAnswer": "81/16",
    "slippedAnswer": "30627",
-   "s": 12.5
+   "s": 12.6
   },
   {
    "qid": "gen:ajzchk:5,4,6,5,3",
@@ -20386,7 +20445,7 @@
    ],
    "exactAnswer": "Both checks fail, so these are not the zeros",
    "slippedAnswer": "Only the sum check fails, so these are not the zeros",
-   "s": 3
+   "s": 3.1
   },
   {
    "qid": "gen:alform:0,3,6",
@@ -20411,7 +20470,7 @@
    ],
    "exactAnswer": "x² − 6x + 3",
    "slippedAnswer": "x² + 6x + 3",
-   "s": 5
+   "s": 5.1
   },
   {
    "qid": "gen:alform:0,3,6",
@@ -20436,7 +20495,7 @@
    ],
    "exactAnswer": "x² − 6x + 3",
    "slippedAnswer": "x² − 6x + 6",
-   "s": 1.2
+   "s": 1.3
   },
   {
    "qid": "gen:aldisk:1,12,-5",
@@ -20461,7 +20520,7 @@
    ],
    "exactAnswer": "-36/5",
    "slippedAnswer": "36/5",
-   "s": 1.1
+   "s": 1.2
   },
   {
    "qid": "gen:alsym:3,6,-4,0",
@@ -20512,7 +20571,7 @@
    ],
    "exactAnswer": "20/3",
    "slippedAnswer": "4/3",
-   "s": 2.3
+   "s": 2.2
   },
   {
    "qid": "gen:ajzchk:6,1,6,5,3",
@@ -20537,7 +20596,7 @@
    ],
    "exactAnswer": "Both checks fail, so these are not the zeros",
    "slippedAnswer": "Only the sum check fails, so these are not the zeros",
-   "s": 3
+   "s": 3.2
   },
   {
    "qid": "gen:aldisk:2,3,-5",
@@ -20612,7 +20671,7 @@
    ],
    "exactAnswer": "0",
    "slippedAnswer": "2",
-   "s": 2
+   "s": 2.1
   },
   {
    "qid": "gen:aodk:2,8,1",
@@ -20637,7 +20696,7 @@
    ],
    "exactAnswer": "1/32",
    "slippedAnswer": "0",
-   "s": 1.7
+   "s": 1.6
   },
   {
    "qid": "gen:aodk:2,8,1",
@@ -20687,7 +20746,7 @@
    ],
    "exactAnswer": "k ≤ 9/4",
    "slippedAnswer": "k ≤ 2",
-   "s": 4.3
+   "s": 4.7
   },
   {
    "qid": "gen:aodkr:0,4,-6",
@@ -20712,7 +20771,7 @@
    ],
    "exactAnswer": "k ≤ 9/4",
    "slippedAnswer": "k ≤ 9/5",
-   "s": 3.3
+   "s": 2.8
   },
   {
    "qid": "gen:disc:-2,-11",
@@ -20787,7 +20846,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "1",
-   "s": 3.7
+   "s": 3.8
   },
   {
    "qid": "gen:disc:9,-5",
@@ -20812,7 +20871,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "1",
-   "s": 3.8
+   "s": 4
   },
   {
    "qid": "gen:aodkr:2,2,5",
@@ -20837,7 +20896,7 @@
    ],
    "exactAnswer": "k > 25/8",
    "slippedAnswer": "k > 3",
-   "s": 1.8
+   "s": 2
   },
   {
    "qid": "gen:aodkr:2,2,5",
@@ -20887,7 +20946,7 @@
    ],
    "exactAnswer": "k ≤ −16 or k ≥ 16",
    "slippedAnswer": "k ≤ −4 or k ≥ 4",
-   "s": 1.6
+   "s": 1.7
   },
   {
    "qid": "gen:aodk:1,6,4",
@@ -20937,7 +20996,7 @@
    ],
    "exactAnswer": "2/3",
    "slippedAnswer": "5/7",
-   "s": 0.8
+   "s": 0.9
   },
   {
    "qid": "gen:disc:4,14",
@@ -20987,7 +21046,7 @@
    ],
    "exactAnswer": "0",
    "slippedAnswer": "2",
-   "s": 1.3
+   "s": 1.4
   },
   {
    "qid": "gen:disc:10,-1",
@@ -21012,7 +21071,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "1",
-   "s": 3.7
+   "s": 4.1
   },
   {
    "qid": "gen:disc:-9,-12",
@@ -21037,7 +21096,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "1",
-   "s": 3.9
+   "s": 4.2
   },
   {
    "qid": "gen:disc:-7,7",
@@ -21062,7 +21121,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "1",
-   "s": 6
+   "s": 6.2
   },
   {
    "qid": "gen:aodk:2,9,15",
@@ -21087,7 +21146,7 @@
    ],
    "exactAnswer": "25/4",
    "slippedAnswer": "6",
-   "s": 1.8
+   "s": 1.9
   },
   {
    "qid": "gen:aodk:2,9,15",
@@ -21188,7 +21247,7 @@
    ],
    "exactAnswer": "inverse proportion",
    "slippedAnswer": "neither direct nor inverse proportion",
-   "s": 1.6
+   "s": 1.7
   },
   {
    "qid": "gen:ahvary:0,18",
@@ -21213,7 +21272,7 @@
    ],
    "exactAnswer": "inverse proportion",
    "slippedAnswer": "direct proportion",
-   "s": 2.5
+   "s": 2.6
   },
   {
    "qid": "gen:ahwork:14,19",
@@ -21239,7 +21298,7 @@
    ],
    "exactAnswer": "266/33",
    "slippedAnswer": "33/2",
-   "s": 1.7
+   "s": 1.8
   },
   {
    "qid": "gen:ahman:2,18,16,3",
@@ -21264,7 +21323,7 @@
    ],
    "exactAnswer": "96",
    "slippedAnswer": "128/3",
-   "s": 0.4
+   "s": 0.5
   },
   {
    "qid": "gen:ahwork:16,18",
@@ -21290,7 +21349,7 @@
    ],
    "exactAnswer": "144/17",
    "slippedAnswer": "17",
-   "s": 1.6
+   "s": 1.7
   },
   {
    "qid": "gen:ahcomp:1,71",
@@ -21377,7 +21436,7 @@
    "back": false,
    "passed": false,
    "end": "escalate",
-   "questions": 4,
+   "questions": 5,
    "questionsToReturn": null,
    "questionsToRecovery": null,
    "stuck": 0,
@@ -21391,36 +21450,10 @@
    ],
    "exactAnswer": "9",
    "slippedAnswer": "10",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:ahcomp:0,26",
-   "slip": "skipTensProduct",
-   "skill": "MATH.algebra.inverse-proportion",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 4,
-   "questionsToReturn": null,
-   "questionsToRecovery": null,
-   "stuck": 0,
-   "failure": "did not find the gap: multiplying just the units digit of the larger number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [
-    "MATH.number.long-division",
-    "MATH.number.long-division"
-   ],
-   "exactAnswer": "9",
-   "slippedAnswer": "1",
-   "s": 0.8
-  },
-  {
-   "qid": "gen:ahcomp:1,196",
    "slip": "skipTensProduct",
    "skill": "MATH.algebra.inverse-proportion",
    "gap": true,
@@ -21440,9 +21473,34 @@
    "lessons": [
     "MATH.number.multi-multiplication"
    ],
+   "exactAnswer": "9",
+   "slippedAnswer": "1",
+   "s": 0.6
+  },
+  {
+   "qid": "gen:ahcomp:1,196",
+   "slip": "skipTensProduct",
+   "skill": "MATH.algebra.inverse-proportion",
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:mmul:18,3",
+   "fittingLesson": "MATH.number.multi-multiplication",
+   "checkQuestion": "gen:mmul:16,3",
+   "lessons": [
+    "MATH.number.multi-multiplication"
+   ],
    "exactAnswer": "16",
    "slippedAnswer": "4/9",
-   "s": 0.5
+   "s": 0.4
   },
   {
    "qid": "gen:ahcomp:1,168",
@@ -21454,7 +21512,7 @@
    "back": false,
    "passed": false,
    "end": "escalate",
-   "questions": 5,
+   "questions": 6,
    "questionsToReturn": null,
    "questionsToRecovery": null,
    "stuck": 0,
@@ -21468,7 +21526,7 @@
    ],
    "exactAnswer": "12",
    "slippedAnswer": "40/3",
-   "s": 0.5
+   "s": 0.7
   },
   {
    "qid": "gen:ahcomp:1,168",
@@ -21485,9 +21543,9 @@
    "questionsToRecovery": 4,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:mmul:35,2",
+   "gapQuestion": "gen:avstrat:4,28,0",
    "fittingLesson": "MATH.number.multi-multiplication",
-   "checkQuestion": "gen:mmul:42,2",
+   "checkQuestion": "gen:avstrat:2,22,0",
    "lessons": [
     "MATH.number.multi-multiplication"
    ],
@@ -21518,7 +21576,7 @@
    ],
    "exactAnswer": "54",
    "slippedAnswer": "14",
-   "s": 0.3
+   "s": 0.4
   },
   {
    "qid": "gen:ahcomp:1,104",
@@ -21535,9 +21593,9 @@
    "questionsToRecovery": 4,
    "stuck": 0,
    "failure": null,
-   "gapQuestion": "gen:mmul:42,2",
+   "gapQuestion": "gen:mmul:18,3",
    "fittingLesson": "MATH.number.multi-multiplication",
-   "checkQuestion": "gen:mmul:35,2",
+   "checkQuestion": "gen:mmul:16,3",
    "lessons": [
     "MATH.number.multi-multiplication"
    ],
@@ -21618,7 +21676,7 @@
    ],
    "exactAnswer": "−2, 0",
    "slippedAnswer": "−2",
-   "s": 4.6
+   "s": 4.9
   },
   {
    "qid": "gen:alqline:1,-3,-3",
@@ -21644,7 +21702,7 @@
    ],
    "exactAnswer": "y = 3x + 3",
    "slippedAnswer": "y = −3x − 3",
-   "s": 16.9
+   "s": 17.4
   },
   {
    "qid": "gen:alqtab:-4,-1,-1",
@@ -21669,7 +21727,7 @@
    ],
    "exactAnswer": "−4, −1",
    "slippedAnswer": "−4",
-   "s": 4.3
+   "s": 4.5
   },
   {
    "qid": "gen:alqline:2,4,2",
@@ -21697,7 +21755,7 @@
    ],
    "exactAnswer": "y = −4x − 2",
    "slippedAnswer": "y = 4x + 2",
-   "s": 16.6
+   "s": 17
   },
   {
    "qid": "gen:alqline:2,4,2",
@@ -21723,7 +21781,7 @@
    ],
    "exactAnswer": "y = −4x − 2",
    "slippedAnswer": "y = 4x + 2",
-   "s": 16.4
+   "s": 16.8
   },
   {
    "qid": "gen:alqline:2,-3,-9",
@@ -21749,7 +21807,7 @@
    ],
    "exactAnswer": "y = 3x + 9",
    "slippedAnswer": "y = −3x − 9",
-   "s": 16.5
+   "s": 17.1
   },
   {
    "qid": "gen:alqline:1,5,2",
@@ -21777,7 +21835,7 @@
    ],
    "exactAnswer": "y = −5x − 2",
    "slippedAnswer": "y = 5x + 2",
-   "s": 16.6
+   "s": 16.8
   },
   {
    "qid": "gen:alqline:1,5,2",
@@ -21803,7 +21861,7 @@
    ],
    "exactAnswer": "y = −5x − 2",
    "slippedAnswer": "y = 5x + 2",
-   "s": 16.7
+   "s": 17
   },
   {
    "qid": "gen:alqtab:3,4,-3",
@@ -21828,7 +21886,7 @@
    ],
    "exactAnswer": "3, 4",
    "slippedAnswer": "3",
-   "s": 4.3
+   "s": 4.4
   },
   {
    "qid": "gen:alqline:2,2,2",
@@ -21856,7 +21914,7 @@
    ],
    "exactAnswer": "y = −2x − 2",
    "slippedAnswer": "y = 2x + 2",
-   "s": 16.6
+   "s": 16.9
   },
   {
    "qid": "gen:alqline:2,2,2",
@@ -21882,7 +21940,7 @@
    ],
    "exactAnswer": "y = −2x − 2",
    "slippedAnswer": "y = 2x + 2",
-   "s": 16.6
+   "s": 17
   },
   {
    "qid": "gen:alqline:1,-3,-9",
@@ -21908,7 +21966,7 @@
    ],
    "exactAnswer": "y = 3x + 9",
    "slippedAnswer": "y = −3x − 9",
-   "s": 16.4
+   "s": 16.8
   },
   {
    "qid": "gen:alqtab:-4,-3,4",
@@ -21933,7 +21991,7 @@
    ],
    "exactAnswer": "−4, −3",
    "slippedAnswer": "−4",
-   "s": 4.3
+   "s": 4.6
   },
   {
    "qid": "gen:alqline:2,-4,9",
@@ -21961,7 +22019,7 @@
    ],
    "exactAnswer": "y = 4x − 9",
    "slippedAnswer": "y = 4x + 9",
-   "s": 15.8
+   "s": 16.1
   },
   {
    "qid": "gen:alqline:2,-4,9",
@@ -21987,7 +22045,7 @@
    ],
    "exactAnswer": "y = 4x − 9",
    "slippedAnswer": "y = −4x + 9",
-   "s": 16.5
+   "s": 16.9
   },
   {
    "qid": "gen:alqline:2,-1,-7",
@@ -22013,7 +22071,7 @@
    ],
    "exactAnswer": "y = x + 7",
    "slippedAnswer": "y = −x − 7",
-   "s": 16.4
+   "s": 16.8
   },
   {
    "qid": "gen:alqtab:0,4,-5",
@@ -22088,7 +22146,7 @@
    ],
    "exactAnswer": "13",
    "slippedAnswer": "1/7",
-   "s": 0.4
+   "s": 0.5
   },
   {
    "qid": "gen:avdirv:2,4,2,1",
@@ -22215,7 +22273,7 @@
    ],
    "exactAnswer": "No, x and y do not vary directly",
    "slippedAnswer": "Yes, x and y vary directly",
-   "s": 4.6
+   "s": 4.4
   },
   {
    "qid": "gen:avdirv:2,3,7,2",
@@ -22241,7 +22299,7 @@
    ],
    "exactAnswer": "No, x and y do not vary directly",
    "slippedAnswer": "Yes, x and y vary directly",
-   "s": 3.1
+   "s": 3.2
   },
   {
    "qid": "gen:prop:7,4,6",
@@ -22266,7 +22324,7 @@
    ],
    "exactAnswer": "24",
    "slippedAnswer": "28",
-   "s": 0.3
+   "s": 0.4
   },
   {
    "qid": "gen:prop:7,4,6",
@@ -22291,7 +22349,7 @@
    ],
    "exactAnswer": "24",
    "slippedAnswer": "98/3",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:prop:5,12,3",
@@ -22316,7 +22374,7 @@
    ],
    "exactAnswer": "36",
    "slippedAnswer": "100",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:avprop:11,3,6,0",
@@ -22342,7 +22400,7 @@
    ],
    "exactAnswer": "Yes, they are in proportion",
    "slippedAnswer": "No, they are not in proportion",
-   "s": 1.2
+   "s": 1.5
   },
   {
    "qid": "gen:prop:2,8,4",
@@ -22492,7 +22550,7 @@
    ],
    "exactAnswer": "28",
    "slippedAnswer": "175",
-   "s": 0.8
+   "s": 0.7
   },
   {
    "qid": "gen:avprop:11,6,6,0",
@@ -22518,7 +22576,7 @@
    ],
    "exactAnswer": "Yes, they are in proportion",
    "slippedAnswer": "No, they are not in proportion",
-   "s": 1.4
+   "s": 1.2
   },
   {
    "qid": "gen:avpmiss:4,5,4,3",
@@ -22593,7 +22651,7 @@
    ],
    "exactAnswer": "105",
    "slippedAnswer": "135/7",
-   "s": 0.7
+   "s": 0.8
   },
   {
    "qid": "gen:apmmod:1,5,5,2,6,1,1,2",
@@ -22618,7 +22676,7 @@
    ],
    "exactAnswer": "[[79, 41], [53, 25]]",
    "slippedAnswer": "[[79, 31], [33, 15]]",
-   "s": 6.9
+   "s": 7
   },
   {
    "qid": "gen:apmmod:1,5,5,2,6,1,1,2",
@@ -22643,7 +22701,7 @@
    ],
    "exactAnswer": "[[79, 41], [53, 25]]",
    "slippedAnswer": "[[89, 49], [59, 28]]",
-   "s": 6.8
+   "s": 6.9
   },
   {
    "qid": "gen:apmeq:2,-2,-4,5",
@@ -22668,7 +22726,7 @@
    ],
    "exactAnswer": "(-2, -4, 5)",
    "slippedAnswer": "(-2, 4, 5)",
-   "s": 6.5
+   "s": 6.6
   },
   {
    "qid": "gen:apmeq:2,0,1,3",
@@ -22693,7 +22751,7 @@
    ],
    "exactAnswer": "(0, 1, 3)",
    "slippedAnswer": "(0, 1, -5)",
-   "s": 6.6
+   "s": 6.7
   },
   {
    "qid": "gen:apmeq:2,-1,-5,-2",
@@ -22718,7 +22776,7 @@
    ],
    "exactAnswer": "(-1, -5, -2)",
    "slippedAnswer": "(-1, 5, -2)",
-   "s": 4.4
+   "s": 4.5
   },
   {
    "qid": "gen:apmeq:2,-1,-5,-2",
@@ -22818,7 +22876,7 @@
    ],
    "exactAnswer": "[[-10, -2], [22, 8]]",
    "slippedAnswer": "[[10, 2], [22, 8]]",
-   "s": 9.3
+   "s": 9.4
   },
   {
    "qid": "gen:apmmul:2,-1,-2,4,-3,0,4,2",
@@ -22968,7 +23026,7 @@
    ],
    "exactAnswer": "(-4, -6, -5)",
    "slippedAnswer": "(-4, 6, -5)",
-   "s": 4.4
+   "s": 4.5
   },
   {
    "qid": "gen:apmeq:2,-4,-6,-5",
@@ -23018,7 +23076,7 @@
    ],
    "exactAnswer": "[[2, 3], [0, -1]]",
    "slippedAnswer": "[[2, 3], [0, 1]]",
-   "s": 15.6
+   "s": 15.7
   },
   {
    "qid": "gen:apmcost:3,3,7,9,3,8,6,7,5",
@@ -23093,7 +23151,7 @@
    ],
    "exactAnswer": "[[0, -2], [-4, -1]]",
    "slippedAnswer": "[[0, 2], [4, 1]]",
-   "s": 15.9
+   "s": 15.6
   },
   {
    "qid": "gen:apmlin:3,0,0,-2,-4,-1,-2,-4,6,-3",
@@ -23118,7 +23176,7 @@
    ],
    "exactAnswer": "[[0, -2], [-4, -1]]",
    "slippedAnswer": "[[-4/3, -14/3], [-4, -3]]",
-   "s": 9.7
+   "s": 9.6
   },
   {
    "qid": "gen:apmeq:2,6,4,0",
@@ -23168,7 +23226,7 @@
    ],
    "exactAnswer": "[[10, 5], [12, 8]]",
    "slippedAnswer": "[[10, 5], [15, 8]]",
-   "s": 2.9
+   "s": 2.8
   },
   {
    "qid": "gen:aqtrab:-1,1,-2,-3,4,-3,-2,0",
@@ -23193,7 +23251,7 @@
    ],
    "exactAnswer": "[[-6, -2], [3, 6]]",
    "slippedAnswer": "[[6, 14], [3, 6]]",
-   "s": 5.9
+   "s": 6.1
   },
   {
    "qid": "gen:aqtrab:-1,1,-2,-3,4,-3,-2,0",
@@ -23218,7 +23276,7 @@
    ],
    "exactAnswer": "[[-6, -2], [3, 6]]",
    "slippedAnswer": "[[-6, -14], [3, 6]]",
-   "s": 2.3
+   "s": 2.5
   },
   {
    "qid": "gen:aqtrab:0,4,1,2,4,4,1,4",
@@ -23268,7 +23326,7 @@
    ],
    "exactAnswer": "[[-7, 12], [8, -9]]",
    "slippedAnswer": "[[11, 12], [10, 9]]",
-   "s": 5
+   "s": 5.1
   },
   {
    "qid": "gen:aqtrab:-3,1,2,3,3,-3,2,-1",
@@ -23293,7 +23351,7 @@
    ],
    "exactAnswer": "[[-7, 12], [8, -9]]",
    "slippedAnswer": "[[-11, 12], [8, -9]]",
-   "s": 2.2
+   "s": 2.1
   },
   {
    "qid": "gen:aqtrab:-2,-1,-2,2,-2,-1,-3,0",
@@ -23343,7 +23401,7 @@
    ],
    "exactAnswer": "[[4, 4], [-2, -14]]",
    "slippedAnswer": "[[4, 4], [10, 14]]",
-   "s": 4.6
+   "s": 4.5
   },
   {
    "qid": "gen:aqtrab:-2,1,1,3,0,1,-3,2",
@@ -23443,7 +23501,7 @@
    ],
    "exactAnswer": "[[-5, -6], [-7, -8]]",
    "slippedAnswer": "[[5, 6], [7, 8]]",
-   "s": 4.5
+   "s": 4.4
   },
   {
    "qid": "gen:aqtrab:1,4,3,-1,-1,0,1,1",
@@ -23468,7 +23526,7 @@
    ],
    "exactAnswer": "[[3, -4], [4, -1]]",
    "slippedAnswer": "[[5, 4], [4, 1]]",
-   "s": 4.5
+   "s": 4.4
   },
   {
    "qid": "gen:aqtrab:1,4,3,-1,-1,0,1,1",
@@ -23493,7 +23551,7 @@
    ],
    "exactAnswer": "[[3, -4], [4, -1]]",
    "slippedAnswer": "[[-5, -4], [4, -1]]",
-   "s": 2.4
+   "s": 2
   },
   {
    "qid": "gen:aqtrab:-3,4,-3,-3,-3,4,4,-1",
@@ -23518,7 +23576,7 @@
    ],
    "exactAnswer": "[[25, -3], [-16, -9]]",
    "slippedAnswer": "[[25, 21], [16, 15]]",
-   "s": 5
+   "s": 4.7
   },
   {
    "qid": "gen:aqtrab:-3,4,-3,-3,-3,4,4,-1",
@@ -23543,7 +23601,7 @@
    ],
    "exactAnswer": "[[25, -3], [-16, -9]]",
    "slippedAnswer": "[[25, -3], [-16, -15]]",
-   "s": 5.5
+   "s": 5.4
   },
   {
    "qid": "gen:aqtrab:-3,4,-3,-3,-3,4,4,-1",
@@ -23566,7 +23624,7 @@
    "lessons": [],
    "exactAnswer": "[[25, -3], [-16, -9]]",
    "slippedAnswer": "[[15, -3], [-16, -9]]",
-   "s": 5.8
+   "s": 5.4
   },
   {
    "qid": "gen:aqtrab:-3,4,-3,-3,-3,4,4,-1",
@@ -23664,7 +23722,7 @@
    "lessons": [],
    "exactAnswer": "[[3, 12], [1, 20]]",
    "slippedAnswer": "[[3, 12], [1, 10]]",
-   "s": 5.4
+   "s": 5.3
   },
   {
    "qid": "gen:aqtrab:-3,1,4,4,0,1,3,4",
@@ -23737,7 +23795,7 @@
    "lessons": [],
    "exactAnswer": "[[-21, 21], [3, -3]]",
    "slippedAnswer": "[[-21, 11], [3, -3]]",
-   "s": 4.7
+   "s": 4.6
   },
   {
    "qid": "gen:aqtrab:-3,-3,3,3,3,0,4,-1",
@@ -23812,7 +23870,7 @@
    ],
    "exactAnswer": "[[-6, 10], [-21, 2]]",
    "slippedAnswer": "[[-6, 10], [-21, -10]]",
-   "s": 4.7
+   "s": 4.4
   },
   {
    "qid": "gen:ambptc:1,6,7,0,2",
@@ -23835,7 +23893,7 @@
    "lessons": [],
    "exactAnswer": "AD does not bisect ∠BAC",
    "slippedAnswer": "It cannot be decided without measuring an angle",
-   "s": 1.4
+   "s": 1.2
   },
   {
    "qid": "gen:ambpt:0,12,9,20",
@@ -23860,7 +23918,7 @@
    ],
    "exactAnswer": "15",
    "slippedAnswer": "35",
-   "s": 2.9
+   "s": 2.5
   },
   {
    "qid": "gen:amsimang:1,35,25",
@@ -23885,7 +23943,7 @@
    ],
    "exactAnswer": "120",
    "slippedAnswer": "130",
-   "s": 1.7
+   "s": 1.5
   },
   {
    "qid": "gen:ambptc:0,3,5,2,2",
@@ -23908,7 +23966,7 @@
    "lessons": [],
    "exactAnswer": "DE is not parallel to BC",
    "slippedAnswer": "It cannot be decided without measuring an angle",
-   "s": 0.5
+   "s": 0.9
   },
   {
    "qid": "gen:amsarea:0,2,5,15",
@@ -23958,7 +24016,7 @@
    ],
    "exactAnswer": "375",
    "slippedAnswer": "150",
-   "s": 1.2
+   "s": 1.4
   },
   {
    "qid": "gen:ambptc:0,4,9,1,0",
@@ -23983,7 +24041,7 @@
    ],
    "exactAnswer": "DE ∥ BC (by the converse of the basic proportionality theorem)",
    "slippedAnswer": "DE is not parallel to BC",
-   "s": 1.1
+   "s": 1.2
   },
   {
    "qid": "gen:ambptc:0,4,9,1,0",
@@ -24006,7 +24064,7 @@
    "lessons": [],
    "exactAnswer": "DE ∥ BC (by the converse of the basic proportionality theorem)",
    "slippedAnswer": "DE is not parallel to BC",
-   "s": 1.9
+   "s": 1.8
   },
   {
    "qid": "gen:ambptc:0,4,9,1,0",
@@ -24031,7 +24089,7 @@
    ],
    "exactAnswer": "DE ∥ BC (by the converse of the basic proportionality theorem)",
    "slippedAnswer": "DE is not parallel to BC",
-   "s": 1.7
+   "s": 1.6
   },
   {
    "qid": "gen:ambptc:0,4,9,1,0",
@@ -24056,7 +24114,7 @@
    ],
    "exactAnswer": "DE ∥ BC (by the converse of the basic proportionality theorem)",
    "slippedAnswer": "DE is not parallel to BC",
-   "s": 1.8
+   "s": 1.7
   },
   {
    "qid": "gen:ambptc:0,4,9,1,0",
@@ -24152,7 +24210,7 @@
    ],
    "exactAnswer": "40",
    "slippedAnswer": "45",
-   "s": 1.6
+   "s": 1.7
   },
   {
    "qid": "gen:amsarea:1,8,9,7",
@@ -24420,7 +24478,7 @@
    ],
    "exactAnswer": "9/2",
    "slippedAnswer": "33/4",
-   "s": 1.1
+   "s": 1
   },
   {
    "qid": "gen:amabis:0,9,13,11",
@@ -24569,7 +24627,7 @@
    ],
    "exactAnswer": "ASA",
    "slippedAnswer": "AAS",
-   "s": 0.9
+   "s": 1.1
   },
   {
    "qid": "gen:amabis:1,5,15,9",
@@ -24718,7 +24776,7 @@
    "lessons": [],
    "exactAnswer": "None of these: the facts are not enough",
    "slippedAnswer": "SAS",
-   "s": 0.5
+   "s": 0.4
   },
   {
    "qid": "gen:amcrit:4,3,4",
@@ -24842,7 +24900,7 @@
    ],
    "exactAnswer": "a chord",
    "slippedAnswer": "a diameter",
-   "s": 1.4
+   "s": 1.5
   },
   {
    "qid": "gen:alcvoc:12,3,2",
@@ -24867,30 +24925,32 @@
    ],
    "exactAnswer": "the centre",
    "slippedAnswer": "a radius",
-   "s": 1.2
+   "s": 1.5
   },
   {
    "qid": "gen:alangle:7,17",
    "slip": "dropBorrow",
    "skill": "MATH.geometry.circle-theorems",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 12,
-   "questionsToReturn": 9,
-   "questionsToRecovery": null,
-   "stuck": 2,
-   "failure": "did not find the gap: dropping a borrow in column subtraction",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
+   "stuck": 3,
+   "failure": null,
+   "gapQuestion": "gen:adcol3:286,239,1",
+   "fittingLesson": "MATH.number.multi-digit-add-subtract",
+   "checkQuestion": "gen:adcolx:0,12,1",
+   "lessons": [
+    "MATH.number.multi-digit-add-subtract"
+   ],
    "exactAnswer": "73",
    "slippedAnswer": "83",
-   "s": 0.3
+   "s": 0.6
   },
   {
    "qid": "gen:altheo:6,49",
@@ -24913,30 +24973,32 @@
    "lessons": [],
    "exactAnswer": "Angles in the same segment of a circle are equal.",
    "slippedAnswer": "Angles in the same segment of a circle add up to 180°.",
-   "s": 0.1
+   "s": 0.2
   },
   {
    "qid": "gen:alangle:6,28",
    "slip": "dropBorrow",
    "skill": "MATH.geometry.circle-theorems",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 12,
-   "questionsToReturn": 9,
-   "questionsToRecovery": null,
-   "stuck": 2,
-   "failure": "did not find the gap: dropping a borrow in column subtraction",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
+   "stuck": 3,
+   "failure": null,
+   "gapQuestion": "gen:adcol3:286,239,1",
+   "fittingLesson": "MATH.number.multi-digit-add-subtract",
+   "checkQuestion": "gen:adcolx:0,12,1",
+   "lessons": [
+    "MATH.number.multi-digit-add-subtract"
+   ],
    "exactAnswer": "76",
    "slippedAnswer": "81",
-   "s": 0.3
+   "s": 0.6
   },
   {
    "qid": "gen:altheo:2,25",
@@ -24988,24 +25050,26 @@
    "qid": "gen:alangle:4,68",
    "slip": "dropBorrow",
    "skill": "MATH.geometry.circle-theorems",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 12,
-   "questionsToReturn": 9,
-   "questionsToRecovery": null,
-   "stuck": 2,
-   "failure": "did not find the gap: dropping a borrow in column subtraction",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
+   "stuck": 3,
+   "failure": null,
+   "gapQuestion": "gen:adcol3:286,239,1",
+   "fittingLesson": "MATH.number.multi-digit-add-subtract",
+   "checkQuestion": "gen:adcolx:0,12,1",
+   "lessons": [
+    "MATH.number.multi-digit-add-subtract"
+   ],
    "exactAnswer": "56",
    "slippedAnswer": "61",
-   "s": 0.3
+   "s": 0.6
   },
   {
    "qid": "gen:altheo:9,39",
@@ -25150,7 +25214,7 @@
    ],
    "exactAnswer": "40",
    "slippedAnswer": "140",
-   "s": 1.4
+   "s": 1.3
   },
   {
    "qid": "gen:ahconv:24,0,2,0",
@@ -25200,7 +25264,7 @@
    ],
    "exactAnswer": "Yes, it is right-angled",
    "slippedAnswer": "No, it is not right-angled",
-   "s": 0.8
+   "s": 0.6
   },
   {
    "qid": "gen:ahconv:24,0,2,0",
@@ -25225,7 +25289,7 @@
    ],
    "exactAnswer": "Yes, it is right-angled",
    "slippedAnswer": "No, it is not right-angled",
-   "s": 0.9
+   "s": 0.6
   },
   {
    "qid": "gen:ahgen:3,4,2",
@@ -25250,7 +25314,7 @@
    ],
    "exactAnswer": "16",
    "slippedAnswer": "20",
-   "s": 0.6
+   "s": 0.5
   },
   {
    "qid": "gen:ahpyth:18,80,1",
@@ -25276,7 +25340,7 @@
    ],
    "exactAnswer": "18",
    "slippedAnswer": "324",
-   "s": 1.2
+   "s": 1.3
   },
   {
    "qid": "gen:ahpyth:15,20,2",
@@ -25651,7 +25715,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "4",
-   "s": 5.5
+   "s": 5.6
   },
   {
    "qid": "gen:amctan:0,6,6,5",
@@ -25701,7 +25765,7 @@
    ],
    "exactAnswer": "1√713",
    "slippedAnswer": "1√709",
-   "s": 0.8
+   "s": 0.9
   },
   {
    "qid": "gen:amtlen:4,27,0",
@@ -25801,7 +25865,7 @@
    ],
    "exactAnswer": "12",
    "slippedAnswer": "144",
-   "s": 0.8
+   "s": 0.9
   },
   {
    "qid": "gen:amctan:0,18,3,17",
@@ -25826,7 +25890,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "4",
-   "s": 1.9
+   "s": 2.2
   },
   {
    "qid": "gen:amctan:0,18,3,17",
@@ -25851,7 +25915,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "4",
-   "s": 2.9
+   "s": 3
   },
   {
    "qid": "gen:amtcount:5,10",
@@ -25949,7 +26013,7 @@
    "lessons": [],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 2.4
+   "s": 2.5
   },
   {
    "qid": "gen:amceva:1,2,3,1,5",
@@ -25974,7 +26038,7 @@
    ],
    "exactAnswer": "15:2",
    "slippedAnswer": "9:1",
-   "s": 0.5
+   "s": 0.7
   },
   {
    "qid": "gen:amceva:1,2,3,1,5",
@@ -26025,7 +26089,7 @@
    ],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 2.4
+   "s": 2.3
   },
   {
    "qid": "gen:ammen:0,4,5,5,2,1",
@@ -26125,7 +26189,7 @@
    ],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 0.9
+   "s": 1
   },
   {
    "qid": "gen:ammen:0,1,6,1,2,1",
@@ -26150,7 +26214,7 @@
    ],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 0.9
+   "s": 1
   },
   {
    "qid": "gen:ammen:1,5,4,5,1,1",
@@ -26201,7 +26265,7 @@
    ],
    "exactAnswer": "D, E and F lie on one straight line",
    "slippedAnswer": "D, E and F do not lie on one straight line",
-   "s": 0.9
+   "s": 1
   },
   {
    "qid": "gen:ammen:1,5,4,5,1,1",
@@ -26251,7 +26315,7 @@
    ],
    "exactAnswer": "15:1",
    "slippedAnswer": "18:1",
-   "s": 0.3
+   "s": 0.5
   },
   {
    "qid": "gen:amceva:1,1,5,1,3",
@@ -26402,7 +26466,7 @@
    ],
    "exactAnswer": "24:25",
    "slippedAnswer": "25:24",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:ammen:0,4,1,1,1,1",
@@ -26427,7 +26491,7 @@
    ],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 0.9
+   "s": 0.8
   },
   {
    "qid": "gen:ammen:0,4,1,1,1,1",
@@ -26579,7 +26643,7 @@
    ],
    "exactAnswer": "AD, BE and CF meet at one point (they are concurrent)",
    "slippedAnswer": "AD, BE and CF do not all pass through one point",
-   "s": 0.9
+   "s": 0.8
   },
   {
    "qid": "gen:ammen:0,3,2,3,2,1",
@@ -26729,7 +26793,7 @@
    ],
    "exactAnswer": "2286",
    "slippedAnswer": "8878/3",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:amshell:18,3,1",
@@ -26754,7 +26818,7 @@
    ],
    "exactAnswer": "2286",
    "slippedAnswer": "-34",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:amshell:18,3,1",
@@ -26829,7 +26893,7 @@
    ],
    "exactAnswer": "872/3",
    "slippedAnswer": "290",
-   "s": 0.7
+   "s": 0.8
   },
   {
    "qid": "gen:amshell:5,2,0",
@@ -26854,7 +26918,7 @@
    ],
    "exactAnswer": "872/3",
    "slippedAnswer": "968/3",
-   "s": 1.4
+   "s": 1.5
   },
   {
    "qid": "gen:amshell:5,2,0",
@@ -26910,118 +26974,126 @@
    "qid": "gen:amcone:0,8,0,2",
    "slip": "dropCarry",
    "skill": "MATH.measurement.cones-spheres",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 7,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 9,
    "questionsToReturn": 6,
-   "questionsToRecovery": null,
-   "stuck": 2,
-   "failure": "did not find the gap: dropping a carry in column addition",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "questionsToRecovery": 6,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:adcolx:0,48,0",
+   "fittingLesson": "MATH.number.multi-digit-add-subtract",
+   "checkQuestion": "gen:adcol3:867,103,0",
+   "lessons": [
+    "MATH.number.multi-digit-add-subtract"
+   ],
    "exactAnswer": "120576/25",
    "slippedAnswer": "4813.6052350734",
-   "s": 0.4
+   "s": 1.2
   },
   {
    "qid": "gen:amcone:0,8,0,2",
    "slip": "pointDropped",
    "skill": "MATH.measurement.cones-spheres",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 22,
-   "questionsToReturn": 15,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
    "stuck": 0,
-   "failure": "did not find the gap: leaving the decimal point out of a product",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:aidp10:366,2,3,0",
+   "fittingLesson": "MATH.number.decimal-product",
+   "checkQuestion": "gen:aidp10:485,2,1,0",
    "lessons": [
-    "MATH.measurement.cones-spheres"
+    "MATH.number.decimal-product"
    ],
    "exactAnswer": "120576/25",
    "slippedAnswer": "482304",
-   "s": 2.1
+   "s": 1.1
   },
   {
    "qid": "gen:amcone:0,8,0,2",
    "slip": "skipTensProduct",
    "skill": "MATH.measurement.cones-spheres",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 5,
-   "questionsToReturn": 4,
-   "questionsToRecovery": null,
-   "stuck": 2,
-   "failure": "did not find the gap: multiplying just the units digit of the larger number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 10,
+   "questionsToReturn": 7,
+   "questionsToRecovery": 7,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:avstrat:2,22,0",
+   "fittingLesson": "MATH.number.multi-multiplication",
+   "checkQuestion": "gen:avstrat:2,48,0",
+   "lessons": [
+    "MATH.number.multi-multiplication"
+   ],
    "exactAnswer": "120576/25",
    "slippedAnswer": "2761.8769778812",
-   "s": 0.3
+   "s": 0.9
   },
   {
    "qid": "gen:amcone:3,2,0,2",
    "slip": "dropCarry",
    "skill": "MATH.measurement.cones-spheres",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
    "questions": 7,
-   "questionsToReturn": 6,
-   "questionsToRecovery": null,
-   "stuck": 2,
-   "failure": "did not find the gap: dropping a carry in column addition",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:adcolx:0,48,0",
+   "fittingLesson": "MATH.number.multi-digit-add-subtract",
+   "checkQuestion": "gen:adcol3:867,103,0",
+   "lessons": [
+    "MATH.number.multi-digit-add-subtract"
+   ],
    "exactAnswer": "2816",
    "slippedAnswer": "2811.5955911779",
-   "s": 0.3
+   "s": 0.6
   },
   {
    "qid": "gen:amcone:3,2,0,2",
    "slip": "skipTensProduct",
    "skill": "MATH.measurement.cones-spheres",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 5,
-   "questionsToReturn": 4,
-   "questionsToRecovery": null,
-   "stuck": 2,
-   "failure": "did not find the gap: multiplying just the units digit of the larger number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "questionsToReturn": 5,
+   "questionsToRecovery": 5,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:avstrat:2,22,0",
+   "fittingLesson": "MATH.number.multi-multiplication",
+   "checkQuestion": "gen:avstrat:2,48,0",
+   "lessons": [
+    "MATH.number.multi-multiplication"
+   ],
    "exactAnswer": "2816",
    "slippedAnswer": "1538.9517863897",
-   "s": 0.2
+   "s": 0.7
   },
   {
    "qid": "gen:amshell:6,2,0",
@@ -27071,7 +27143,7 @@
    ],
    "exactAnswer": "1184/3",
    "slippedAnswer": "394",
-   "s": 0.8
+   "s": 0.7
   },
   {
    "qid": "gen:amshell:6,2,0",
@@ -27121,7 +27193,7 @@
    ],
    "exactAnswer": "1184/3",
    "slippedAnswer": "-16/3",
-   "s": 0.8
+   "s": 0.7
   },
   {
    "qid": "gen:amshell:6,2,0",
@@ -27396,7 +27468,7 @@
    ],
    "exactAnswer": "3136/3",
    "slippedAnswer": "7576/3",
-   "s": 0.8
+   "s": 0.7
   },
   {
    "qid": "gen:amshell:6,4,0",
@@ -27446,7 +27518,7 @@
    ],
    "exactAnswer": "3136/3",
    "slippedAnswer": "3392/3",
-   "s": 0.9
+   "s": 1
   },
   {
    "qid": "gen:amshell:6,4,0",
@@ -27471,7 +27543,7 @@
    ],
    "exactAnswer": "3136/3",
    "slippedAnswer": "16/3",
-   "s": 0.8
+   "s": 0.9
   },
   {
    "qid": "gen:amshell:6,4,0",
@@ -27521,7 +27593,7 @@
    ],
    "exactAnswer": "18634",
    "slippedAnswer": "18153",
-   "s": 1.2
+   "s": 1
   },
   {
    "qid": "gen:amsph:11,0,0,1",
@@ -27546,7 +27618,7 @@
    ],
    "exactAnswer": "18634",
    "slippedAnswer": "1863400",
-   "s": 1.1
+   "s": 0.9
   },
   {
    "qid": "gen:amsph:11,0,0,1",
@@ -27571,7 +27643,7 @@
    ],
    "exactAnswer": "18634",
    "slippedAnswer": "198/7",
-   "s": 1.7
+   "s": 1.9
   },
   {
    "qid": "gen:amshell:4,1,1",
@@ -27696,53 +27768,57 @@
    ],
    "exactAnswer": "122/3",
    "slippedAnswer": "250/3",
-   "s": 1.2
+   "s": 1.3
   },
   {
    "qid": "gen:amcone:2,3,1,0",
    "slip": "dropCarry",
    "skill": "MATH.measurement.cones-spheres",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 5,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
    "questionsToReturn": 4,
-   "questionsToRecovery": null,
-   "stuck": 2,
-   "failure": "did not find the gap: dropping a carry in column addition",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "questionsToRecovery": 4,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:adcolx:0,48,0",
+   "fittingLesson": "MATH.number.multi-digit-add-subtract",
+   "checkQuestion": "gen:adcol3:867,103,0",
+   "lessons": [
+    "MATH.number.multi-digit-add-subtract"
+   ],
    "exactAnswer": "51",
    "slippedAnswer": "50.9018663705",
-   "s": 0.1
+   "s": 0.6
   },
   {
    "qid": "gen:amcone:2,3,1,0",
    "slip": "skipTensProduct",
    "skill": "MATH.measurement.cones-spheres",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 3,
-   "questionsToReturn": null,
-   "questionsToRecovery": null,
-   "stuck": 2,
-   "failure": "did not find the gap: multiplying just the units digit of the larger number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
-   "lessons": [],
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "questionsToReturn": 5,
+   "questionsToRecovery": 5,
+   "stuck": 0,
+   "failure": null,
+   "gapQuestion": "gen:avstrat:2,22,0",
+   "fittingLesson": "MATH.number.multi-multiplication",
+   "checkQuestion": "gen:avstrat:2,48,0",
+   "lessons": [
+    "MATH.number.multi-multiplication"
+   ],
    "exactAnswer": "51",
    "slippedAnswer": "17.9164728672",
-   "s": 0.1
+   "s": 0.7
   },
   {
    "qid": "gen:amshell:13,3,2",
@@ -27829,8 +27905,8 @@
    "back": false,
    "passed": false,
    "end": "escalate",
-   "questions": 3,
-   "questionsToReturn": null,
+   "questions": 8,
+   "questionsToReturn": 7,
    "questionsToRecovery": null,
    "stuck": 2,
    "failure": "did not find the gap: dropping a borrow in column subtraction",
@@ -27840,83 +27916,82 @@
    "lessons": [],
    "exactAnswer": "942/25",
    "slippedAnswer": "48.032763818",
-   "s": 0.1
+   "s": 0.4
   },
   {
    "qid": "gen:amconev:0,1,0,1",
    "slip": "halfOdd",
    "skill": "MATH.measurement.cones-spheres",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 24,
-   "questionsToReturn": 11,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "questionsToReturn": 5,
+   "questionsToRecovery": 5,
    "stuck": 0,
-   "failure": "did not find the gap: division that doesn't come out whole",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:aiddiv:48,1,25,0",
+   "fittingLesson": "MATH.number.decimal-product",
+   "checkQuestion": "gen:aiddiv:56,1,19,0",
    "lessons": [
-    "MATH.measurement.cones-spheres",
-    "MATH.measurement.cones-spheres"
+    "MATH.number.decimal-product"
    ],
    "exactAnswer": "942/25",
    "slippedAnswer": "37",
-   "s": 3.8
+   "s": 1
   },
   {
    "qid": "gen:amconev:0,1,0,1",
    "slip": "pointDropped",
    "skill": "MATH.measurement.cones-spheres",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 18,
-   "questionsToReturn": 11,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
    "stuck": 0,
-   "failure": "did not find the gap: leaving the decimal point out of a product",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:aidp10:81,1,2,0",
+   "fittingLesson": "MATH.number.decimal-product",
+   "checkQuestion": "gen:aidmul:35,1,39,0",
    "lessons": [
-    "MATH.measurement.cones-spheres"
+    "MATH.number.decimal-product"
    ],
    "exactAnswer": "942/25",
    "slippedAnswer": "3768",
-   "s": 1.7
+   "s": 0.9
   },
   {
    "qid": "gen:amconev:0,1,0,1",
    "slip": "nextMultiple",
    "skill": "MATH.measurement.cones-spheres",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 18,
-   "questionsToReturn": 11,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 9,
+   "questionsToReturn": 6,
+   "questionsToRecovery": 6,
    "stuck": 0,
-   "failure": "did not find the gap: recalling the next multiple in the same times table",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:mul:5,5",
+   "fittingLesson": "MATH.number.multiplication-tables",
+   "checkQuestion": "gen:amf2510:1,5,0",
    "lessons": [
-    "MATH.measurement.cones-spheres"
+    "MATH.number.multiplication-tables"
    ],
    "exactAnswer": "942/25",
    "slippedAnswer": "53.2875670302",
-   "s": 1.6
+   "s": 0.8
   },
   {
    "qid": "gen:aicylv:2,28,0",
@@ -27966,7 +28041,7 @@
    ],
    "exactAnswer": "4312",
    "slippedAnswer": "44/7",
-   "s": 0.9
+   "s": 0.8
   },
   {
    "qid": "gen:aicylv:2,28,0",
@@ -27991,7 +28066,7 @@
    ],
    "exactAnswer": "4312",
    "slippedAnswer": "17248",
-   "s": 2
+   "s": 2.1
   },
   {
    "qid": "gen:aicylv:5,16,0",
@@ -28016,7 +28091,7 @@
    ],
    "exactAnswer": "15400",
    "slippedAnswer": "1540000",
-   "s": 0.7
+   "s": 0.8
   },
   {
    "qid": "gen:aicylv:5,16,0",
@@ -28041,7 +28116,7 @@
    ],
    "exactAnswer": "15400",
    "slippedAnswer": "61600",
-   "s": 2.2
+   "s": 2.1
   },
   {
    "qid": "gen:aihollow:0,12,8,125",
@@ -28091,57 +28166,57 @@
    ],
    "exactAnswer": "55000",
    "slippedAnswer": "2200",
-   "s": 0.7
+   "s": 0.5
   },
   {
    "qid": "gen:aicyls:5,14,0",
    "slip": "pointDropped",
    "skill": "MATH.measurement.cylinder",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 12,
-   "questionsToReturn": 5,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
    "stuck": 0,
-   "failure": "did not find the gap: leaving the decimal point out of a product",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:aidp10:485,2,1,0",
+   "fittingLesson": "MATH.number.decimal-product",
+   "checkQuestion": "gen:aidmul:12,1,18,0",
    "lessons": [
-    "MATH.measurement.cylinder"
+    "MATH.number.decimal-product"
    ],
    "exactAnswer": "1540",
    "slippedAnswer": "15400",
-   "s": 1.2
+   "s": 0.9
   },
   {
    "qid": "gen:aicyls:5,14,0",
    "slip": "skipTensProduct",
    "skill": "MATH.measurement.cylinder",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 13,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 8,
    "questionsToReturn": 5,
-   "questionsToRecovery": null,
+   "questionsToRecovery": 5,
    "stuck": 0,
-   "failure": "did not find the gap: multiplying just the units digit of the larger number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:avstrat:2,22,0",
+   "fittingLesson": "MATH.number.multi-multiplication",
+   "checkQuestion": "gen:avstrat:2,48,0",
    "lessons": [
-    "MATH.measurement.cylinder"
+    "MATH.number.multi-multiplication"
    ],
    "exactAnswer": "1540",
    "slippedAnswer": "220",
-   "s": 1.5
+   "s": 0.7
   },
   {
    "qid": "gen:aicylv:4,13,0",
@@ -28191,7 +28266,7 @@
    ],
    "exactAnswer": "8008",
    "slippedAnswer": "32032",
-   "s": 2
+   "s": 1.9
   },
   {
    "qid": "gen:aihollow:0,3,2,45",
@@ -28216,7 +28291,7 @@
    ],
    "exactAnswer": "4950",
    "slippedAnswer": "49500",
-   "s": 3.1
+   "s": 3
   },
   {
    "qid": "gen:aihollow:0,3,2,45",
@@ -28266,7 +28341,7 @@
    ],
    "exactAnswer": "36575/2",
    "slippedAnswer": "18287",
-   "s": 1.1
+   "s": 1.2
   },
   {
    "qid": "gen:aihollow:2,3,2,95",
@@ -28291,7 +28366,7 @@
    ],
    "exactAnswer": "36575/2",
    "slippedAnswer": "3277120",
-   "s": 0.8
+   "s": 0.9
   },
   {
    "qid": "gen:aihollow:2,3,2,95",
@@ -28341,7 +28416,7 @@
    ],
    "exactAnswer": "19404",
    "slippedAnswer": "4",
-   "s": 0.3
+   "s": 0.2
   },
   {
    "qid": "gen:aicylv:6,14,1",
@@ -28366,7 +28441,7 @@
    ],
    "exactAnswer": "19404",
    "slippedAnswer": "77616",
-   "s": 1.3
+   "s": 1.2
   },
   {
    "qid": "gen:aicylv:2,19,0",
@@ -28391,7 +28466,7 @@
    ],
    "exactAnswer": "2926",
    "slippedAnswer": "3344",
-   "s": 1.7
+   "s": 1.6
   },
   {
    "qid": "gen:aicylv:2,19,0",
@@ -28441,82 +28516,82 @@
    ],
    "exactAnswer": "2926",
    "slippedAnswer": "11704",
-   "s": 1.9
+   "s": 2
   },
   {
    "qid": "gen:aicyls:4,30,0",
    "slip": "skipTensProduct",
    "skill": "MATH.measurement.cylinder",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 13,
-   "questionsToReturn": 5,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
    "stuck": 0,
-   "failure": "did not find the gap: multiplying just the units digit of the larger number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:mmul:18,3",
+   "fittingLesson": "MATH.number.multi-multiplication",
+   "checkQuestion": "gen:mmul:16,3",
    "lessons": [
-    "MATH.measurement.cylinder"
+    "MATH.number.multi-multiplication"
    ],
    "exactAnswer": "2640",
    "slippedAnswer": "5280/7",
-   "s": 1.2
+   "s": 0.5
   },
   {
    "qid": "gen:aicyls:4,11,0",
    "slip": "skipTensProduct",
    "skill": "MATH.measurement.cylinder",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 13,
-   "questionsToReturn": 5,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
    "stuck": 0,
-   "failure": "did not find the gap: multiplying just the units digit of the larger number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:mmul:18,3",
+   "fittingLesson": "MATH.number.multi-multiplication",
+   "checkQuestion": "gen:mmul:16,3",
    "lessons": [
-    "MATH.measurement.cylinder"
+    "MATH.number.multi-multiplication"
    ],
    "exactAnswer": "968",
    "slippedAnswer": "176/7",
-   "s": 1.1
+   "s": 0.5
   },
   {
    "qid": "gen:aicyls:4,7,0",
    "slip": "skipTensProduct",
    "skill": "MATH.measurement.cylinder",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 13,
-   "questionsToReturn": 5,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 7,
+   "questionsToReturn": 4,
+   "questionsToRecovery": 4,
    "stuck": 0,
-   "failure": "did not find the gap: multiplying just the units digit of the larger number",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:mmul:18,3",
+   "fittingLesson": "MATH.number.multi-multiplication",
+   "checkQuestion": "gen:mmul:16,3",
    "lessons": [
-    "MATH.measurement.cylinder"
+    "MATH.number.multi-multiplication"
    ],
    "exactAnswer": "616",
    "slippedAnswer": "132/7",
-   "s": 1.1
+   "s": 0.5
   },
   {
    "qid": "gen:aicylv:1,18,1",
@@ -28691,7 +28766,7 @@
    ],
    "exactAnswer": "5412",
    "slippedAnswer": "31504/7",
-   "s": 1.1
+   "s": 1
   },
   {
    "qid": "gen:amfrust:2,4,1,1,6",
@@ -28789,7 +28864,7 @@
    ],
    "exactAnswer": "1320",
    "slippedAnswer": "40/7",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:amfrust:1,2,1,0,17",
@@ -28885,7 +28960,7 @@
    "lessons": [],
    "exactAnswer": "4312",
    "slippedAnswer": "4311",
-   "s": 7.8
+   "s": 7.7
   },
   {
    "qid": "gen:amfrust:2,5,1,0,7",
@@ -28935,7 +29010,7 @@
    ],
    "exactAnswer": "4312",
    "slippedAnswer": "4334",
-   "s": 0.9
+   "s": 1
   },
   {
    "qid": "gen:amfrust:0,1,2,1,15",
@@ -29008,7 +29083,7 @@
    "lessons": [],
    "exactAnswer": "1716",
    "slippedAnswer": "1715",
-   "s": 7.1
+   "s": 7.2
   },
   {
    "qid": "gen:amfrust:2,0,2,0,9",
@@ -29084,7 +29159,7 @@
    ],
    "exactAnswer": "88",
    "slippedAnswer": "968/21",
-   "s": 7.7
+   "s": 8
   },
   {
    "qid": "gen:amfrust:0,0,1,0,1",
@@ -29159,7 +29234,7 @@
    ],
    "exactAnswer": "2310",
    "slippedAnswer": "110/7",
-   "s": 0.5
+   "s": 0.6
   },
   {
    "qid": "gen:amfrust:0,5,1,0,7",
@@ -29209,7 +29284,7 @@
    ],
    "exactAnswer": "19910",
    "slippedAnswer": "60500/3",
-   "s": 0.7
+   "s": 0.8
   },
   {
    "qid": "gen:amfrust:0,5,1,0,7",
@@ -29307,7 +29382,7 @@
    "lessons": [],
    "exactAnswer": "9152",
    "slippedAnswer": "9151",
-   "s": 8.1
+   "s": 8.5
   },
   {
    "qid": "gen:amfrust:2,2,2,0,16",
@@ -29332,7 +29407,7 @@
    ],
    "exactAnswer": "9152",
    "slippedAnswer": "17424/7",
-   "s": 0.8
+   "s": 0.7
   },
   {
    "qid": "gen:amfrust:2,1,3,0,19",
@@ -29355,7 +29430,7 @@
    "lessons": [],
    "exactAnswer": "11264",
    "slippedAnswer": "11263",
-   "s": 8.1
+   "s": 8.4
   },
   {
    "qid": "gen:amfrust:2,1,3,0,19",
@@ -29380,7 +29455,7 @@
    ],
    "exactAnswer": "11264",
    "slippedAnswer": "43395/14",
-   "s": 0.8
+   "s": 0.9
   },
   {
    "qid": "gen:amrecast:0,4,6,1,1",
@@ -29405,7 +29480,7 @@
    ],
    "exactAnswer": "216",
    "slippedAnswer": "864/5",
-   "s": 1.6
+   "s": 1.3
   },
   {
    "qid": "gen:amrecast:0,4,6,1,1",
@@ -29431,7 +29506,7 @@
    ],
    "exactAnswer": "216",
    "slippedAnswer": "6",
-   "s": 5
+   "s": 5.3
   },
   {
    "qid": "gen:amrecast:0,4,6,1,1",
@@ -29481,7 +29556,7 @@
    ],
    "exactAnswer": "28232",
    "slippedAnswer": "28408",
-   "s": 4.5
+   "s": 4.8
   },
   {
    "qid": "gen:amcube:1,1,30,2,8",
@@ -29506,7 +29581,7 @@
    ],
    "exactAnswer": "28232",
    "slippedAnswer": "189044/7",
-   "s": 1.4
+   "s": 1.5
   },
   {
    "qid": "gen:ammodel:0,1,8,24",
@@ -29531,7 +29606,7 @@
    ],
    "exactAnswer": "440",
    "slippedAnswer": "330",
-   "s": 1.3
+   "s": 1.5
   },
   {
    "qid": "gen:ammodel:0,1,8,24",
@@ -29556,7 +29631,7 @@
    ],
    "exactAnswer": "440",
    "slippedAnswer": "376",
-   "s": 6.1
+   "s": 6.3
   },
   {
    "qid": "gen:ammodel:0,1,8,24",
@@ -29582,7 +29657,7 @@
    ],
    "exactAnswer": "440",
    "slippedAnswer": "4400",
-   "s": 8.5
+   "s": 8.9
   },
   {
    "qid": "gen:ammodel:0,1,8,24",
@@ -29607,7 +29682,7 @@
    ],
    "exactAnswer": "440",
    "slippedAnswer": "462",
-   "s": 1.8
+   "s": 1.9
   },
   {
    "qid": "gen:ammodel:0,1,8,24",
@@ -29632,7 +29707,7 @@
    ],
    "exactAnswer": "440",
    "slippedAnswer": "220/7",
-   "s": 1.1
+   "s": 1
   },
   {
    "qid": "gen:amcube:1,1,25,1,13",
@@ -29657,7 +29732,7 @@
    ],
    "exactAnswer": "32251/2",
    "slippedAnswer": "16125",
-   "s": 1.6
+   "s": 1.5
   },
   {
    "qid": "gen:amcube:1,1,25,1,13",
@@ -29669,10 +29744,10 @@
    "back": false,
    "passed": false,
    "end": "escalate",
-   "questions": 28,
+   "questions": 25,
    "questionsToReturn": 13,
    "questionsToRecovery": null,
-   "stuck": 2,
+   "stuck": 0,
    "failure": "no fitting lesson for leaving the decimal point out of a product",
    "gapQuestion": "gen:aidmul:57,1,14,1",
    "fittingLesson": null,
@@ -29682,7 +29757,7 @@
    ],
    "exactAnswer": "32251/2",
    "slippedAnswer": "65675",
-   "s": 7.6
+   "s": 6.7
   },
   {
    "qid": "gen:amcube:1,1,25,1,13",
@@ -29758,7 +29833,7 @@
    ],
    "exactAnswer": "104917/6",
    "slippedAnswer": "-216772/3",
-   "s": 8.2
+   "s": 8.6
   },
   {
    "qid": "gen:amcube:2,1,26,1,0",
@@ -29783,7 +29858,7 @@
    ],
    "exactAnswer": "104917/6",
    "slippedAnswer": "397/6",
-   "s": 1.6
+   "s": 1.4
   },
   {
    "qid": "gen:amrecast:2,12,20,6,12",
@@ -29885,7 +29960,7 @@
    ],
    "exactAnswer": "64",
    "slippedAnswer": "56",
-   "s": 2.6
+   "s": 2.9
   },
   {
    "qid": "gen:amrecast:0,7,4,1,1",
@@ -29910,7 +29985,7 @@
    ],
    "exactAnswer": "64",
    "slippedAnswer": "16/9",
-   "s": 1.1
+   "s": 1.3
   },
   {
    "qid": "gen:amrecast:0,7,4,1,1",
@@ -29935,7 +30010,7 @@
    ],
    "exactAnswer": "64",
    "slippedAnswer": "4",
-   "s": 2.6
+   "s": 2.7
   },
   {
    "qid": "gen:ammodel:0,2,10,17",
@@ -30010,7 +30085,7 @@
    ],
    "exactAnswer": "83483/6",
    "slippedAnswer": "13912",
-   "s": 5.3
+   "s": 5.5
   },
   {
    "qid": "gen:amcube:0,1,24,1,0",
@@ -30036,7 +30111,7 @@
    ],
    "exactAnswer": "83483/6",
    "slippedAnswer": "310972/3",
-   "s": 7.9
+   "s": 8
   },
   {
    "qid": "gen:amcube:0,1,24,1,0",
@@ -30061,7 +30136,7 @@
    ],
    "exactAnswer": "83483/6",
    "slippedAnswer": "14363/7",
-   "s": 1.9
+   "s": 1.7
   },
   {
    "qid": "gen:amcube:0,1,24,1,0",
@@ -30137,7 +30212,7 @@
    ],
    "exactAnswer": "108",
    "slippedAnswer": "1080/11",
-   "s": 1.5
+   "s": 1.6
   },
   {
    "qid": "gen:amrecast:2,12,10,2,10",
@@ -30213,7 +30288,7 @@
    ],
    "exactAnswer": "28952/3",
    "slippedAnswer": "9650",
-   "s": 5.3
+   "s": 5.5
   },
   {
    "qid": "gen:ammodel:3,4,0,19",
@@ -30263,7 +30338,7 @@
    ],
    "exactAnswer": "28952/3",
    "slippedAnswer": "104/21",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:ammodel:3,3,0,5",
@@ -30288,7 +30363,7 @@
    ],
    "exactAnswer": "3003",
    "slippedAnswer": "3002",
-   "s": 1.3
+   "s": 1.6
   },
   {
    "qid": "gen:ammodel:3,3,0,5",
@@ -30313,7 +30388,7 @@
    ],
    "exactAnswer": "3003",
    "slippedAnswer": "2483250",
-   "s": 1.2
+   "s": 1.4
   },
   {
    "qid": "gen:amcombv:1,1,10,11",
@@ -30338,7 +30413,7 @@
    ],
    "exactAnswer": "3157/6",
    "slippedAnswer": "176",
-   "s": 1.3
+   "s": 1.5
   },
   {
    "qid": "gen:atvar:20,3,1,4,2,3,4",
@@ -30363,7 +30438,7 @@
    ],
    "exactAnswer": "3177/196",
    "slippedAnswer": "58917/196",
-   "s": 1.9
+   "s": 1.8
   },
   {
    "qid": "gen:atvar:20,3,1,4,2,3,4",
@@ -30419,27 +30494,26 @@
    "qid": "gen:atsd:29,18,6,29,29,16",
    "slip": "dropCarry",
    "skill": "MATH.statistics.dispersion",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 24,
-   "questionsToReturn": 15,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "questionsToReturn": 5,
+   "questionsToRecovery": 5,
    "stuck": 0,
-   "failure": "did not find the gap: dropping a carry in column addition",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:adcol3:140,165,0",
+   "fittingLesson": "MATH.number.multi-digit-add-subtract",
+   "checkQuestion": "gen:adcol3:181,236,0",
    "lessons": [
-    "MATH.statistics.dispersion",
-    "MATH.statistics.dispersion"
+    "MATH.number.multi-digit-add-subtract"
    ],
    "exactAnswer": "1√2705/6",
    "slippedAnswer": "1√4005/6",
-   "s": 4.6
+   "s": 0.8
   },
   {
    "qid": "gen:atsd:29,18,6,29,29,16",
@@ -30451,8 +30525,8 @@
    "back": false,
    "passed": false,
    "end": "escalate",
-   "questions": 26,
-   "questionsToReturn": 15,
+   "questions": 27,
+   "questionsToReturn": 16,
    "questionsToRecovery": null,
    "stuck": 0,
    "failure": "did not find the gap: dropping a borrow in column subtraction",
@@ -30464,7 +30538,7 @@
    ],
    "exactAnswer": "1√2705/6",
    "slippedAnswer": "1√2715/6",
-   "s": 5
+   "s": 5.1
   },
   {
    "qid": "gen:atsd:29,18,6,29,29,16",
@@ -30489,7 +30563,7 @@
    ],
    "exactAnswer": "1√2705/6",
    "slippedAnswer": "8",
-   "s": 0.9
+   "s": 0.8
   },
   {
    "qid": "gen:atsd:29,18,6,29,29,16",
@@ -30501,9 +30575,9 @@
    "back": true,
    "passed": false,
    "end": "solved_after_help",
-   "questions": 21,
-   "questionsToReturn": 18,
-   "questionsToRecovery": 18,
+   "questions": 22,
+   "questionsToReturn": 19,
+   "questionsToRecovery": 19,
    "stuck": 0,
    "failure": "returned after more than 8 questions",
    "gapQuestion": "mt-d1",
@@ -30514,7 +30588,7 @@
    ],
    "exactAnswer": "1√2705/6",
    "slippedAnswer": "1√2741/6",
-   "s": 2.7
+   "s": 3.8
   },
   {
    "qid": "gen:atvar:1,5,6,3,6,1,6",
@@ -30564,7 +30638,7 @@
    ],
    "exactAnswer": "7125/121",
    "slippedAnswer": "70",
-   "s": 0.8
+   "s": 0.9
   },
   {
    "qid": "gen:atvar:1,5,6,3,6,1,6",
@@ -30689,33 +30763,32 @@
    ],
    "exactAnswer": "94",
    "slippedAnswer": "98",
-   "s": 1
+   "s": 1.2
   },
   {
    "qid": "gen:atsd:8,10,14,28,7,28",
    "slip": "dropCarry",
    "skill": "MATH.statistics.dispersion",
-   "gap": false,
-   "teach": false,
-   "checked": false,
-   "back": false,
-   "passed": false,
-   "end": "escalate",
-   "questions": 24,
-   "questionsToReturn": 15,
-   "questionsToRecovery": null,
+   "gap": true,
+   "teach": true,
+   "checked": true,
+   "back": true,
+   "passed": true,
+   "end": "solved_after_help",
+   "questions": 8,
+   "questionsToReturn": 5,
+   "questionsToRecovery": 5,
    "stuck": 0,
-   "failure": "did not find the gap: dropping a carry in column addition",
-   "gapQuestion": null,
-   "fittingLesson": null,
-   "checkQuestion": null,
+   "failure": null,
+   "gapQuestion": "gen:adcol3:140,165,0",
+   "fittingLesson": "MATH.number.multi-digit-add-subtract",
+   "checkQuestion": "gen:adcol3:181,236,0",
    "lessons": [
-    "MATH.statistics.dispersion",
-    "MATH.statistics.dispersion"
+    "MATH.number.multi-digit-add-subtract"
    ],
    "exactAnswer": "1√2837/6",
    "slippedAnswer": "1√5717/6",
-   "s": 3.5
+   "s": 1
   },
   {
    "qid": "gen:atsd:8,10,14,28,7,28",
@@ -30752,9 +30825,9 @@
    "back": true,
    "passed": false,
    "end": "solved_after_help",
-   "questions": 21,
-   "questionsToReturn": 18,
-   "questionsToRecovery": 18,
+   "questions": 22,
+   "questionsToReturn": 19,
+   "questionsToRecovery": 19,
    "stuck": 0,
    "failure": "returned after more than 8 questions",
    "gapQuestion": "mt-d1",
@@ -30765,7 +30838,7 @@
    ],
    "exactAnswer": "1√2837/6",
    "slippedAnswer": "1√2987/6",
-   "s": 2.7
+   "s": 3
   },
   {
    "qid": "gen:atvar:20,1,3,5,4,2,2",
@@ -30790,7 +30863,7 @@
    ],
    "exactAnswer": "407/256",
    "slippedAnswer": "86767/256",
-   "s": 1.1
+   "s": 1.2
   },
   {
    "qid": "gen:atvar:20,1,3,5,4,2,2",
@@ -30840,7 +30913,7 @@
    ],
    "exactAnswer": "407/256",
    "slippedAnswer": "12447/256",
-   "s": 1.3
+   "s": 1.4
   },
   {
    "qid": "gen:atgvar:2,3,2,70",
@@ -30891,7 +30964,7 @@
    ],
    "exactAnswer": "25600",
    "slippedAnswer": "121600",
-   "s": 1.4
+   "s": 1.3
   },
   {
    "qid": "gen:atvar:13,4,1,5,5,4,2",
@@ -30916,7 +30989,7 @@
    ],
    "exactAnswer": "5696/289",
    "slippedAnswer": "58896/289",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:atvar:13,4,1,5,5,4,2",
@@ -30992,7 +31065,7 @@
    ],
    "exactAnswer": "43",
    "slippedAnswer": "33",
-   "s": 3.1
+   "s": 3.2
   },
   {
    "qid": "gen:atgvar:1,0,1,58",
@@ -31017,7 +31090,7 @@
    ],
    "exactAnswer": "43",
    "slippedAnswer": "50",
-   "s": 0.9
+   "s": 1
   },
   {
    "qid": "gen:atvar:14,4,2,2,3,4,5",
@@ -31118,7 +31191,7 @@
    ],
    "exactAnswer": "48",
    "slippedAnswer": "38",
-   "s": 3.4
+   "s": 3.5
   },
   {
    "qid": "gen:atgvar:1,0,0,22",
@@ -31168,7 +31241,7 @@
    ],
    "exactAnswer": "1850",
    "slippedAnswer": "1740",
-   "s": 1.2
+   "s": 1.3
   },
   {
    "qid": "gen:atgvar:2,1,0,41",
@@ -31193,7 +31266,7 @@
    ],
    "exactAnswer": "1850",
    "slippedAnswer": "1955",
-   "s": 0.9
+   "s": 1
   },
   {
    "qid": "gen:atgvar:2,1,0,41",
@@ -31243,7 +31316,7 @@
    ],
    "exactAnswer": "3/17",
    "slippedAnswer": "0",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:ancardn:20,3,2",
@@ -31268,7 +31341,7 @@
    ],
    "exactAnswer": "1/2",
    "slippedAnswer": "0",
-   "s": 0.7
+   "s": 0.8
   },
   {
    "qid": "gen:andice:1,2",
@@ -31293,7 +31366,7 @@
    ],
    "exactAnswer": "35/36",
    "slippedAnswer": "5/12",
-   "s": 1
+   "s": 1.1
   },
   {
    "qid": "gen:andice:1,2",
@@ -31343,7 +31416,7 @@
    ],
    "exactAnswer": "35/36",
    "slippedAnswer": "5/6",
-   "s": 0.6
+   "s": 0.5
   },
   {
    "qid": "gen:andice:8,16",
@@ -31368,7 +31441,7 @@
    ],
    "exactAnswer": "5/18",
    "slippedAnswer": "0",
-   "s": 0.5
+   "s": 0.6
   },
   {
    "qid": "gen:andice:8,16",
@@ -31418,7 +31491,7 @@
    ],
    "exactAnswer": "1/9",
    "slippedAnswer": "0",
-   "s": 0.5
+   "s": 0.6
   },
   {
    "qid": "gen:andice:8,24",
@@ -31468,7 +31541,7 @@
    ],
    "exactAnswer": "1/4",
    "slippedAnswer": "0",
-   "s": 0.7
+   "s": 0.8
   },
   {
    "qid": "gen:andice:4,3",
@@ -31493,7 +31566,7 @@
    ],
    "exactAnswer": "1/6",
    "slippedAnswer": "0",
-   "s": 0.5
+   "s": 0.6
   },
   {
    "qid": "gen:andice:4,3",
@@ -31568,7 +31641,7 @@
    ],
    "exactAnswer": "17/19",
    "slippedAnswer": "0",
-   "s": 0.5
+   "s": 0.6
   },
   {
    "qid": "gen:anbag:1,1,9,0",
@@ -31668,7 +31741,7 @@
    ],
    "exactAnswer": "37/49",
    "slippedAnswer": "0",
-   "s": 0.5
+   "s": 0.8
   },
   {
    "qid": "gen:anbag:4,9,2,1",
@@ -31693,7 +31766,7 @@
    ],
    "exactAnswer": "3/5",
    "slippedAnswer": "0",
-   "s": 0.7
+   "s": 0.8
   },
   {
    "qid": "gen:akdice:4,4,1,6",
@@ -31718,7 +31791,7 @@
    ],
    "exactAnswer": "3/8",
    "slippedAnswer": "0",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:akdice:4,4,1,6",
@@ -31743,7 +31816,7 @@
    ],
    "exactAnswer": "3/8",
    "slippedAnswer": "3/10",
-   "s": 0.5
+   "s": 0.8
   },
   {
    "qid": "gen:akdice:4,4,1,6",
@@ -31768,7 +31841,7 @@
    ],
    "exactAnswer": "3/8",
    "slippedAnswer": "3/16",
-   "s": 1.2
+   "s": 1.3
   },
   {
    "qid": "gen:aksarr:0,3,16",
@@ -31793,7 +31866,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "6",
-   "s": 1.3
+   "s": 1.4
   },
   {
    "qid": "gen:akss:1,2,2,4",
@@ -31818,7 +31891,7 @@
    ],
    "exactAnswer": "16",
    "slippedAnswer": "20",
-   "s": 0.3
+   "s": 0.4
   },
   {
    "qid": "gen:akss:1,2,2,4",
@@ -31843,7 +31916,7 @@
    ],
    "exactAnswer": "16",
    "slippedAnswer": "8",
-   "s": 0.5
+   "s": 0.6
   },
   {
    "qid": "gen:akdice:5,6,1,7",
@@ -31918,7 +31991,7 @@
    ],
    "exactAnswer": "1/2",
    "slippedAnswer": "1/3",
-   "s": 0.9
+   "s": 1
   },
   {
    "qid": "gen:akss:0,6,2,2",
@@ -31943,7 +32016,7 @@
    ],
    "exactAnswer": "24",
    "slippedAnswer": "10",
-   "s": 0.5
+   "s": 0.6
   },
   {
    "qid": "gen:akss:1,4,4,4",
@@ -31968,7 +32041,7 @@
    ],
    "exactAnswer": "64",
    "slippedAnswer": "80",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:akss:1,4,4,4",
@@ -31993,7 +32066,7 @@
    ],
    "exactAnswer": "64",
    "slippedAnswer": "24",
-   "s": 0.5
+   "s": 0.6
   },
   {
    "qid": "gen:akss:1,4,4,4",
@@ -32018,7 +32091,7 @@
    ],
    "exactAnswer": "64",
    "slippedAnswer": "12",
-   "s": 0.7
+   "s": 0.8
   },
   {
    "qid": "gen:aksarr:4,6,8",
@@ -32041,7 +32114,7 @@
    "lessons": [],
    "exactAnswer": "80",
    "slippedAnswer": "40",
-   "s": 3.8
+   "s": 4.2
   },
   {
    "qid": "gen:aksarr:4,6,8",
@@ -32066,7 +32139,7 @@
    ],
    "exactAnswer": "80",
    "slippedAnswer": "84",
-   "s": 0.9
+   "s": 1
   },
   {
    "qid": "gen:aksarr:4,6,8",
@@ -32091,7 +32164,7 @@
    ],
    "exactAnswer": "80",
    "slippedAnswer": "144",
-   "s": 1.6
+   "s": 2
   },
   {
    "qid": "gen:aksarr:3,4,15",
@@ -32116,7 +32189,7 @@
    ],
    "exactAnswer": "12",
    "slippedAnswer": "8",
-   "s": 1.9
+   "s": 2
   },
   {
    "qid": "gen:aksarr:3,4,15",
@@ -32141,7 +32214,7 @@
    ],
    "exactAnswer": "12",
    "slippedAnswer": "32",
-   "s": 1.5
+   "s": 1.6
   },
   {
    "qid": "gen:akdice:5,6,1,10",
@@ -32241,7 +32314,7 @@
    ],
    "exactAnswer": "12",
    "slippedAnswer": "24",
-   "s": 1.6
+   "s": 1.7
   },
   {
    "qid": "gen:akss:0,6,5,3",
@@ -32291,7 +32364,7 @@
    ],
    "exactAnswer": "90",
    "slippedAnswer": "14",
-   "s": 0.7
+   "s": 0.8
   },
   {
    "qid": "gen:akss:2,2,4,0",
@@ -32341,7 +32414,7 @@
    ],
    "exactAnswer": "1/30",
    "slippedAnswer": "0",
-   "s": 0.3
+   "s": 0.4
   },
   {
    "qid": "gen:akdice:5,6,0,11",
@@ -32416,7 +32489,7 @@
    ],
    "exactAnswer": "32",
    "slippedAnswer": "10",
-   "s": 0.5
+   "s": 0.6
   },
   {
    "qid": "gen:ancomp:1,9,5,17",
@@ -32466,7 +32539,7 @@
    ],
    "exactAnswer": "−0.34",
    "slippedAnswer": "0",
-   "s": 0.4
+   "s": 0.5
   },
   {
    "qid": "gen:anunion:11,11,5,17",
@@ -32689,7 +32762,7 @@
    ],
    "exactAnswer": "1.42",
    "slippedAnswer": "0",
-   "s": 0.4
+   "s": 0.5
   },
   {
    "qid": "gen:anunion:10,2,1,15",
@@ -32737,7 +32810,7 @@
    "lessons": [],
    "exactAnswer": "a sure event, with probability 1",
    "slippedAnswer": "an impossible event, with probability 0",
-   "s": 0.1
+   "s": 0.2
   },
   {
    "qid": "gen:ansure:5,5,5",
@@ -32760,7 +32833,7 @@
    "lessons": [],
    "exactAnswer": "neither: its probability is between 0 and 1",
    "slippedAnswer": "a sure event, with probability 1",
-   "s": 0.7
+   "s": 0.9
   },
   {
    "qid": "gen:asevset:0,4,2,4",
@@ -32785,7 +32858,7 @@
    ],
    "exactAnswer": "1",
    "slippedAnswer": "1, 2, 3, 4, 6",
-   "s": 0.9
+   "s": 1
   },
   {
    "qid": "gen:asadd3:6,3,6,1,3,3,2",
@@ -32811,7 +32884,7 @@
    ],
    "exactAnswer": "5/9",
    "slippedAnswer": "0.2366491312",
-   "s": 3.8
+   "s": 3.9
   },
   {
    "qid": "gen:asmex:3,24",
@@ -32836,7 +32909,7 @@
    ],
    "exactAnswer": "neither mutually exclusive nor exhaustive",
    "slippedAnswer": "mutually exclusive, but not exhaustive",
-   "s": 0.4
+   "s": 0.5
   },
   {
    "qid": "gen:asmex:2,41",
@@ -32861,7 +32934,7 @@
    ],
    "exactAnswer": "both mutually exclusive and exhaustive",
    "slippedAnswer": "exhaustive, but not mutually exclusive",
-   "s": 0.7
+   "s": 0.8
   },
   {
    "qid": "gen:asadd3:2,5,2,3,4,0,2",
@@ -32884,7 +32957,7 @@
    "lessons": [],
    "exactAnswer": "9/20",
    "slippedAnswer": "-12999999999999992",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:asaddp:26,15,9,6,1",
@@ -32910,7 +32983,7 @@
    ],
    "exactAnswer": "3/13",
    "slippedAnswer": "-3/13",
-   "s": 3.5
+   "s": 3.8
   },
   {
    "qid": "gen:asadd3:5,6,2,2,2,1,0",
@@ -32936,7 +33009,7 @@
    ],
    "exactAnswer": "7/9",
    "slippedAnswer": "0.2639088156",
-   "s": 3.4
+   "s": 3.5
   },
   {
    "qid": "gen:asevset:3,0,5,4",
@@ -32961,7 +33034,7 @@
    ],
    "exactAnswer": "1, 3, 5, 7, 9, 11, 13, 15, 17, 19",
    "slippedAnswer": "1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 19",
-   "s": 0.7
+   "s": 0.8
   },
   {
    "qid": "gen:asaddp:22,13,7,2,2",
@@ -32987,7 +33060,7 @@
    ],
    "exactAnswer": "2/11",
    "slippedAnswer": "7/11",
-   "s": 3.2
+   "s": 3.7
   },
   {
    "qid": "gen:asaddp:30,19,14,6,0",
@@ -33013,7 +33086,7 @@
    ],
    "exactAnswer": "9/10",
    "slippedAnswer": "17/45",
-   "s": 3.3
+   "s": 3.5
   },
   {
    "qid": "gen:asaddp:29,15,22,9,2",
@@ -33039,7 +33112,7 @@
    ],
    "exactAnswer": "1/29",
    "slippedAnswer": "39/58",
-   "s": 3.3
+   "s": 3.5
   },
   {
    "qid": "gen:alcoll:-3,1,5,-1,-1",
@@ -33139,7 +33212,7 @@
    ],
    "exactAnswer": "3/2",
    "slippedAnswer": "35/2",
-   "s": 1
+   "s": 0.9
   },
   {
    "qid": "gen:altria:-4,-4,1,0,4,3",
@@ -33164,7 +33237,7 @@
    ],
    "exactAnswer": "3/2",
    "slippedAnswer": "5/2",
-   "s": 1.1
+   "s": 0.9
   },
   {
    "qid": "gen:altria:-4,-4,1,0,4,3",
@@ -33189,7 +33262,7 @@
    ],
    "exactAnswer": "3/2",
    "slippedAnswer": "1",
-   "s": 1
+   "s": 1.3
   },
   {
    "qid": "gen:alcoll:-5,5,4,2,-4",
@@ -33214,7 +33287,7 @@
    ],
    "exactAnswer": "14/3",
    "slippedAnswer": "16/3",
-   "s": 0.5
+   "s": 0.6
   },
   {
    "qid": "gen:alcoll:-5,5,4,2,-4",
@@ -33262,7 +33335,7 @@
    "lessons": [],
    "exactAnswer": "14/3",
    "slippedAnswer": "1",
-   "s": 6.7
+   "s": 6.9
   },
   {
    "qid": "gen:alcoll:-4,3,1,1,-2",
@@ -33362,7 +33435,7 @@
    ],
    "exactAnswer": "-5",
    "slippedAnswer": "-5/2",
-   "s": 0.8
+   "s": 0.6
   },
   {
    "qid": "gen:altria:-3,-1,3,-1,2,5",
@@ -33612,7 +33685,7 @@
    ],
    "exactAnswer": "47/2",
    "slippedAnswer": "1/2",
-   "s": 1
+   "s": 0.8
   },
   {
    "qid": "gen:alquad:3,2,3,1,3,3,4,1",
@@ -33883,7 +33956,7 @@
    ],
    "exactAnswer": "2",
    "slippedAnswer": "6",
-   "s": 0.4
+   "s": 0.5
   },
   {
    "qid": "gen:alcoll:-2,4,5,-3,0",
@@ -33933,7 +34006,7 @@
    ],
    "exactAnswer": "29",
    "slippedAnswer": "1",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:alquad:3,1,4,2,4,1,4,4",
@@ -33958,7 +34031,7 @@
    ],
    "exactAnswer": "29",
    "slippedAnswer": "1",
-   "s": 0.6
+   "s": 0.5
   },
   {
    "qid": "gen:alquad:3,1,4,2,4,1,4,4",
@@ -33983,7 +34056,7 @@
    ],
    "exactAnswer": "29",
    "slippedAnswer": "31",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:cdist:-6,3,-2,0",
@@ -34033,7 +34106,7 @@
    ],
    "exactAnswer": "(-9, -5)",
    "slippedAnswer": "(9, 5)",
-   "s": 3.3
+   "s": 3.2
   },
   {
    "qid": "gen:ausec:-6,-1,3,2,1,2",
@@ -34058,7 +34131,7 @@
    ],
    "exactAnswer": "(-3, 1)",
    "slippedAnswer": "(5, 7/3)",
-   "s": 2.4
+   "s": 2.2
   },
   {
    "qid": "gen:ausec:3,-2,-2,-1,1,3",
@@ -34083,7 +34156,7 @@
    ],
    "exactAnswer": "(1, -3)",
    "slippedAnswer": "(7/2, 3)",
-   "s": 2.4
+   "s": 2.5
   },
   {
    "qid": "gen:ausec:3,-2,-2,-1,1,3",
@@ -34108,7 +34181,7 @@
    ],
    "exactAnswer": "(1, -3)",
    "slippedAnswer": "(-7/2, -3)",
-   "s": 2.6
+   "s": 2.5
   },
   {
    "qid": "gen:ausec:3,-2,-2,-1,1,3",
@@ -34133,7 +34206,7 @@
    ],
    "exactAnswer": "(1, -3)",
    "slippedAnswer": "(7/4, -3)",
-   "s": 1.6
+   "s": 1.4
   },
   {
    "qid": "gen:aurat:0,-7,-3,3,0,3,4",
@@ -34158,7 +34231,7 @@
    ],
    "exactAnswer": "3:4",
    "slippedAnswer": "5:12",
-   "s": 2.5
+   "s": 2.6
   },
   {
    "qid": "gen:ausec:3,-4,0,2,1,2",
@@ -34183,7 +34256,7 @@
    ],
    "exactAnswer": "(3, -2)",
    "slippedAnswer": "(3, 10/3)",
-   "s": 1.7
+   "s": 1.8
   },
   {
    "qid": "gen:aucen:0,2,3,6,-1,4,2",
@@ -34283,7 +34356,7 @@
    ],
    "exactAnswer": "5",
    "slippedAnswer": "3",
-   "s": 1.4
+   "s": 1.6
   },
   {
    "qid": "gen:cdist:-2,0,2,3",
@@ -34308,7 +34381,7 @@
    ],
    "exactAnswer": "5",
    "slippedAnswer": "7",
-   "s": 1.2
+   "s": 1.5
   },
   {
    "qid": "gen:cdist:0,1,4,4",
@@ -34358,7 +34431,7 @@
    ],
    "exactAnswer": "10",
    "slippedAnswer": "14",
-   "s": 1.2
+   "s": 1.3
   },
   {
    "qid": "gen:asparld:2,-5,-8,3,-7",
@@ -34454,7 +34527,7 @@
    ],
    "exactAnswer": "(2, (-3-1√3)/1)",
    "slippedAnswer": "(-7, (-3-1√3)/1)",
-   "s": 6.9
+   "s": 7
   },
   {
    "qid": "gen:asparld:5,4,3,2,12",
@@ -34526,7 +34599,7 @@
    ],
    "exactAnswer": "(-1√3)x + ((-3-2√3)/1)",
    "slippedAnswer": "(-1√3/3)x + ((-9-2√3)/3)",
-   "s": 19.6
+   "s": 20.3
   },
   {
    "qid": "gen:ascoll:-5,4,3,1,0",
@@ -34574,7 +34647,7 @@
    "lessons": [],
    "exactAnswer": "17/8",
    "slippedAnswer": "10/9",
-   "s": 5.4
+   "s": 5.3
   },
   {
    "qid": "gen:asgenf:1,2,2,5,0",
@@ -34599,7 +34672,7 @@
    ],
    "exactAnswer": "-5/2",
    "slippedAnswer": "5/2",
-   "s": 3.5
+   "s": 3.8
   },
   {
    "qid": "gen:aslang:-5,1,2,1",
@@ -34624,7 +34697,7 @@
    ],
    "exactAnswer": "7/9",
    "slippedAnswer": "3/11",
-   "s": 5.5
+   "s": 5.6
   },
   {
    "qid": "gen:aslang:-5,1,2,1",
@@ -34647,7 +34720,7 @@
    "lessons": [],
    "exactAnswer": "7/9",
    "slippedAnswer": "7/11",
-   "s": 8.6
+   "s": 8.7
   },
   {
    "qid": "gen:asfam:1,-3,2,7,2,4",
@@ -34672,7 +34745,7 @@
    ],
    "exactAnswer": "−(1/2)x − 5/2",
    "slippedAnswer": "(1/2)x + 14/5",
-   "s": 7.9
+   "s": 8
   },
   {
    "qid": "gen:asfam:1,-3,2,7,2,4",
@@ -34697,7 +34770,7 @@
    ],
    "exactAnswer": "−(1/2)x − 5/2",
    "slippedAnswer": "−(1/2)x − 9/2",
-   "s": 5.5
+   "s": 5.4
   },
   {
    "qid": "gen:asfam:1,-3,2,7,2,4",
@@ -34720,7 +34793,7 @@
    "lessons": [],
    "exactAnswer": "−(1/2)x − 5/2",
    "slippedAnswer": "−(1/2)x − 11/4",
-   "s": 5.6
+   "s": 5.9
   },
   {
    "qid": "gen:asfam:1,-3,2,7,2,4",
@@ -34745,7 +34818,7 @@
    ],
    "exactAnswer": "−(1/2)x − 5/2",
    "slippedAnswer": "−(1/2)x − 7547/2",
-   "s": 6
+   "s": 6.3
   },
   {
    "qid": "gen:asline:-6,-5,-2,6",
@@ -34770,7 +34843,7 @@
    ],
    "exactAnswer": "(11/4)x + 23/2",
    "slippedAnswer": "(11/4)x − 43/2",
-   "s": 4.9
+   "s": 5.4
   },
   {
    "qid": "gen:asline:-6,-5,-2,6",
@@ -34816,7 +34889,7 @@
    "lessons": [],
    "exactAnswer": "(11/4)x + 23/2",
    "slippedAnswer": "2x + 7",
-   "s": 6.2
+   "s": 6.5
   },
   {
    "qid": "gen:asline:-6,-5,-2,6",
@@ -34841,7 +34914,7 @@
    ],
    "exactAnswer": "(11/4)x + 23/2",
    "slippedAnswer": "(11/4)x + 1645",
-   "s": 6.3
+   "s": 6.5
   },
   {
    "qid": "gen:asline:-6,-5,-2,6",
@@ -34866,7 +34939,7 @@
    ],
    "exactAnswer": "(11/4)x + 23/2",
    "slippedAnswer": "(4/11)x − 31/11",
-   "s": 5.6
+   "s": 6
   },
   {
    "qid": "gen:aslang:5,1,-4,3",
@@ -34891,7 +34964,7 @@
    ],
    "exactAnswer": "19/17",
    "slippedAnswer": "11/23",
-   "s": 5.4
+   "s": 5.8
   },
   {
    "qid": "gen:aslang:5,1,-4,3",
@@ -34916,7 +34989,7 @@
    ],
    "exactAnswer": "19/17",
    "slippedAnswer": "11/17",
-   "s": 6.5
+   "s": 6.7
   },
   {
    "qid": "gen:aslang:5,1,-4,3",
@@ -34941,7 +35014,7 @@
    ],
    "exactAnswer": "19/17",
    "slippedAnswer": "19/23",
-   "s": 6.7
+   "s": 6.8
   },
   {
    "qid": "gen:aslang:5,1,-4,3",
@@ -34964,7 +35037,7 @@
    "lessons": [],
    "exactAnswer": "19/17",
    "slippedAnswer": "22/17",
-   "s": 2.6
+   "s": 2.7
   },
   {
    "qid": "gen:aslinpar:0,-4,3,2",
@@ -35014,7 +35087,7 @@
    ],
    "exactAnswer": "13/16",
    "slippedAnswer": "19/16",
-   "s": 7.2
+   "s": 7.4
   },
   {
    "qid": "gen:aslang:-3,4,-4,1",
@@ -35039,7 +35112,7 @@
    ],
    "exactAnswer": "13/16",
    "slippedAnswer": "0",
-   "s": 5.9
+   "s": 5.7
   },
   {
    "qid": "gen:ancomps:4,76,3,6",
@@ -35064,7 +35137,7 @@
    ],
    "exactAnswer": "9",
    "slippedAnswer": "7",
-   "s": 2.5
+   "s": 2.6
   },
   {
    "qid": "gen:anstd:0,3,1,0,2",
@@ -35089,7 +35162,7 @@
    ],
    "exactAnswer": "1√3/2",
    "slippedAnswer": "0",
-   "s": 2.2
+   "s": 2.5
   },
   {
    "qid": "gen:anratio:2,6,7,0",
@@ -35114,7 +35187,7 @@
    ],
    "exactAnswer": "6√85/85",
    "slippedAnswer": "2√75/25",
-   "s": 1.5
+   "s": 1.7
   },
   {
    "qid": "gen:anratio:2,6,7,0",
@@ -35137,7 +35210,7 @@
    "lessons": [],
    "exactAnswer": "6√85/85",
    "slippedAnswer": "0",
-   "s": 2.9
+   "s": 3.2
   },
   {
    "qid": "gen:anratio:2,6,7,0",
@@ -35162,7 +35235,7 @@
    ],
    "exactAnswer": "6√85/85",
    "slippedAnswer": "3√98/49",
-   "s": 1.2
+   "s": 1.3
   },
   {
    "qid": "gen:anratio:2,6,7,0",
@@ -35187,7 +35260,7 @@
    ],
    "exactAnswer": "6√85/85",
    "slippedAnswer": "7√85/85",
-   "s": 2.2
+   "s": 2
   },
   {
    "qid": "gen:anratio:2,3,1,4",
@@ -35235,7 +35308,7 @@
    ],
    "exactAnswer": "1√10",
    "slippedAnswer": "1√13",
-   "s": 1.5
+   "s": 1.4
   },
   {
    "qid": "gen:anratio:2,3,1,4",
@@ -35260,7 +35333,7 @@
    ],
    "exactAnswer": "1√10",
    "slippedAnswer": "1√10/3",
-   "s": 2.6
+   "s": 2.4
   },
   {
    "qid": "gen:anratio:0,3,4,5",
@@ -35283,7 +35356,7 @@
    "lessons": [],
    "exactAnswer": "1√7/3",
    "slippedAnswer": "1√17/3",
-   "s": 0.2
+   "s": 0.3
   },
   {
    "qid": "gen:anratio:0,3,4,5",
@@ -35431,7 +35504,7 @@
    ],
    "exactAnswer": "12",
    "slippedAnswer": "184/7",
-   "s": 2.7
+   "s": 2.9
   },
   {
    "qid": "gen:ancompa:4,-24,3,30",
@@ -35454,7 +35527,7 @@
    "lessons": [],
    "exactAnswer": "12",
    "slippedAnswer": "54",
-   "s": 0.3
+   "s": 0.6
   },
   {
    "qid": "gen:antable:1,68,8,5",
@@ -35480,7 +35553,7 @@
    ],
    "exactAnswer": "0.3602",
    "slippedAnswer": "0.3616",
-   "s": 6.4
+   "s": 6.5
   },
   {
    "qid": "gen:antable:1,68,8,5",
@@ -35505,7 +35578,7 @@
    ],
    "exactAnswer": "0.3602",
    "slippedAnswer": "0.3616",
-   "s": 2.8
+   "s": 2.9
   },
   {
    "qid": "gen:antable:1,68,8,5",
@@ -35551,7 +35624,7 @@
    "lessons": [],
    "exactAnswer": "1√37",
    "slippedAnswer": "6",
-   "s": 2
+   "s": 2.1
   },
   {
    "qid": "gen:anratio:2,6,1,4",
@@ -35576,7 +35649,7 @@
    ],
    "exactAnswer": "1√37",
    "slippedAnswer": "1√43",
-   "s": 1.8
+   "s": 1.4
   },
   {
    "qid": "gen:anratio:2,6,1,4",
@@ -35601,7 +35674,7 @@
    ],
    "exactAnswer": "1√37",
    "slippedAnswer": "1√37/6",
-   "s": 2.5
+   "s": 2.3
   },
   {
    "qid": "gen:ancomps:1,20,3,4",
@@ -35676,7 +35749,7 @@
    ],
    "exactAnswer": "5/4",
    "slippedAnswer": "3/4",
-   "s": 4.1
+   "s": 4.2
   },
   {
    "qid": "gen:antable:3,18,8,3",
@@ -35699,7 +35772,7 @@
    "lessons": [],
    "exactAnswer": "2.26",
    "slippedAnswer": "2.31",
-   "s": 2.7
+   "s": 2.8
   },
   {
    "qid": "gen:ancomps:2,28,3,1",
@@ -35724,7 +35797,7 @@
    ],
    "exactAnswer": "3",
    "slippedAnswer": "1",
-   "s": 5.3
+   "s": 5.4
   },
   {
    "qid": "gen:anratio:1,7,9,2",
@@ -35772,7 +35845,7 @@
    "lessons": [],
    "exactAnswer": "1√32/7",
    "slippedAnswer": "0",
-   "s": 2.2
+   "s": 2.3
   },
   {
    "qid": "gen:anratio:1,7,9,2",
@@ -35847,7 +35920,7 @@
    ],
    "exactAnswer": "12",
    "slippedAnswer": "6(2 + 4 sin θ cos θ)",
-   "s": 4.3
+   "s": 4.2
   },
   {
    "qid": "gen:anidsimp:5,4",
@@ -35872,7 +35945,7 @@
    ],
    "exactAnswer": "4 sin θ",
    "slippedAnswer": "4 sin θ tan θ",
-   "s": 4.4
+   "s": 4.1
   },
   {
    "qid": "gen:anidsimp:8,5",
@@ -35995,7 +36068,7 @@
    ],
    "exactAnswer": "7/25",
    "slippedAnswer": "0",
-   "s": 3.6
+   "s": 3.7
   },
   {
    "qid": "gen:ansecpt:9,2,1,1",
@@ -36045,7 +36118,7 @@
    ],
    "exactAnswer": "85/36",
    "slippedAnswer": "1/2",
-   "s": 0.8
+   "s": 0.5
   },
   {
    "qid": "gen:ansecpt:9,2,1,1",
@@ -36070,7 +36143,7 @@
    ],
    "exactAnswer": "85/36",
    "slippedAnswer": "9/2",
-   "s": 4.3
+   "s": 4.2
   },
   {
    "qid": "gen:anidsimp:14,1",
@@ -36145,7 +36218,7 @@
    ],
    "exactAnswer": "5/13",
    "slippedAnswer": "0",
-   "s": 5.2
+   "s": 5.5
   },
   {
    "qid": "gen:ansecpt:8,7,0,3",
@@ -36195,7 +36268,7 @@
    ],
    "exactAnswer": "15/113",
    "slippedAnswer": "0",
-   "s": 3.7
+   "s": 4
   },
   {
    "qid": "gen:ansecpt:9,8,1,2",
@@ -36220,7 +36293,7 @@
    ],
    "exactAnswer": "17/144",
    "slippedAnswer": "0",
-   "s": 0.5
+   "s": 0.6
   },
   {
    "qid": "gen:ansecpt:9,8,1,2",
@@ -36270,7 +36343,7 @@
    ],
    "exactAnswer": "41/40",
    "slippedAnswer": "0",
-   "s": 1
+   "s": 0.8
   },
   {
    "qid": "gen:ansecpt:5,4,1,1",
@@ -36295,7 +36368,7 @@
    ],
    "exactAnswer": "41/40",
    "slippedAnswer": "5/4",
-   "s": 2.8
+   "s": 3.2
   },
   {
    "qid": "gen:ansecpt:7,2,1,3",
@@ -36343,7 +36416,7 @@
    ],
    "exactAnswer": "45/53",
    "slippedAnswer": "45/14",
-   "s": 0.6
+   "s": 0.7
   },
   {
    "qid": "gen:ansecpt:7,2,1,3",
@@ -36368,7 +36441,7 @@
    ],
    "exactAnswer": "45/53",
    "slippedAnswer": "0",
-   "s": 5.3
+   "s": 5.2
   },
   {
    "qid": "gen:anidsimp:9,6",
@@ -36441,7 +36514,7 @@
    ],
    "exactAnswer": "8/9",
    "slippedAnswer": "9/8",
-   "s": 3.2
+   "s": 3.4
   },
   {
    "qid": "gen:antwo:1,58,0",
@@ -36466,7 +36539,7 @@
    ],
    "exactAnswer": "(29+29√3)/1",
    "slippedAnswer": "79",
-   "s": 4.4
+   "s": 4.7
   },
   {
    "qid": "gen:antwo:1,58,0",
@@ -36516,7 +36589,7 @@
    ],
    "exactAnswer": "(84+28√3)/1",
    "slippedAnswer": "76√3",
-   "s": 4.5
+   "s": 4.1
   },
   {
    "qid": "gen:antwo:2,56,0",
@@ -36541,7 +36614,7 @@
    ],
    "exactAnswer": "(84+28√3)/1",
    "slippedAnswer": "(28+28√3)/1",
-   "s": 4.6
+   "s": 4.8
   },
   {
    "qid": "gen:antwo:1,72,1",
@@ -36566,7 +36639,7 @@
    ],
    "exactAnswer": "(36+36√3)/1",
    "slippedAnswer": "98",
-   "s": 3.9
+   "s": 4.2
   },
   {
    "qid": "gen:antwo:1,72,1",
@@ -36591,7 +36664,7 @@
    ],
    "exactAnswer": "(36+36√3)/1",
    "slippedAnswer": "(108+36√3)/1",
-   "s": 1.4
+   "s": 1.6
   },
   {
    "qid": "gen:antwo:0,12,0",
@@ -36616,7 +36689,7 @@
    ],
    "exactAnswer": "6√3",
    "slippedAnswer": "2√3",
-   "s": 6
+   "s": 6.4
   },
   {
    "qid": "gen:antwo:0,56,0",
@@ -36641,7 +36714,7 @@
    ],
    "exactAnswer": "28√3",
    "slippedAnswer": "28√3/3",
-   "s": 6.2
+   "s": 6.1
   },
   {
    "qid": "gen:antwo:1,62,0",
@@ -36666,7 +36739,7 @@
    ],
    "exactAnswer": "(31+31√3)/1",
    "slippedAnswer": "84",
-   "s": 4.3
+   "s": 4.2
   },
   {
    "qid": "gen:antwo:1,62,0",
@@ -36691,7 +36764,7 @@
    ],
    "exactAnswer": "(31+31√3)/1",
    "slippedAnswer": "(93+31√3)/3",
-   "s": 5.4
+   "s": 4.6
   },
   {
    "qid": "gen:anheight:0,30,1",
@@ -36716,7 +36789,7 @@
    ],
    "exactAnswer": "30√3",
    "slippedAnswer": "51",
-   "s": 2.2
+   "s": 1.9
   },
   {
    "qid": "gen:anheight:0,30,1",
@@ -36742,7 +36815,7 @@
    ],
    "exactAnswer": "30√3",
    "slippedAnswer": "10√3",
-   "s": 4
+   "s": 3.9
   },
   {
    "qid": "gen:anheight:0,80,0",
@@ -36768,7 +36841,7 @@
    ],
    "exactAnswer": "80√3/3",
    "slippedAnswer": "80√3",
-   "s": 4.3
+   "s": 4.2
   },
   {
    "qid": "gen:anheight:2,45,1",
@@ -36793,7 +36866,7 @@
    ],
    "exactAnswer": "15√3",
    "slippedAnswer": "25",
-   "s": 2.7
+   "s": 2.5
   },
   {
    "qid": "gen:anheight:2,45,1",
@@ -36819,7 +36892,7 @@
    ],
    "exactAnswer": "15√3",
    "slippedAnswer": "45√3",
-   "s": 6.5
+   "s": 6.6
   },
   {
    "qid": "gen:anheight:2,95,2",
@@ -36844,7 +36917,7 @@
    ],
    "exactAnswer": "190√3/3",
    "slippedAnswer": "109",
-   "s": 2.9
+   "s": 3
   },
   {
    "qid": "gen:anheight:2,95,2",
@@ -36870,7 +36943,7 @@
    ],
    "exactAnswer": "190√3/3",
    "slippedAnswer": "95√3/2",
-   "s": 7.5
+   "s": 7.3
   },
   {
    "qid": "gen:anheight:0,15,0",
@@ -36896,7 +36969,7 @@
    ],
    "exactAnswer": "5√3",
    "slippedAnswer": "15√3",
-   "s": 6.6
+   "s": 6.4
   },
   {
    "qid": "gen:anheight:1,55,2",
@@ -36921,7 +36994,7 @@
    ],
    "exactAnswer": "55√2",
    "slippedAnswer": "77",
-   "s": 2.2
+   "s": 1.9
   },
   {
    "qid": "gen:anheight:1,55,2",
@@ -37049,7 +37122,7 @@
    ],
    "exactAnswer": "35√3",
    "slippedAnswer": "35√3/3",
-   "s": 3.9
+   "s": 4
   }
  ]
 }

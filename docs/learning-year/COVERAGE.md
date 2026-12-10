@@ -673,7 +673,7 @@ Unsupported question type (0): .
 | aedord: Ordering decimals | `MATH.number.decimal-tenths` | 300 | 0 | 0/30/270 | `05a0deca` |
 | aedfr: Decimals as fractions and fractions as decimals | `MATH.number.decimal-tenths` | 119 | 0 | 59/30/30 | `830ab233` |
 | aeampm: Writing a 24-hour time with a.m. or p.m. | `MATH.measurement.24-hour-clock` | 288 | 0 | 132/132/24 | `4ed85c01` |
-| aeeuc: The HCF by repeated division, step by step | `MATH.number.euclid-algorithm` | 300 | 0 | 96/110/94 | `ece045da` |
+| aeeuc: The HCF by repeated division, step by step | `MATH.number.euclid-algorithm` | 300 | 0 | 96/110/94 | `54d23451` |
 | aeaddn: Adding two-digit numbers without regrouping, and totals up to 200 | `MATH.number.addition-regroup` | 450 | 0 | 225/119/106 | `d8f505a6` |
 | aeadd3: Adding three-digit numbers without regrouping | `MATH.number.multi-digit-add-subtract` | 400 | 0 | 68/264/68 | `dbf5ebc4` |
 | aecol4: Adding and subtracting four- and five-digit numbers with regrouping | `MATH.number.multi-digit-add-subtract` | 450 | 0 | 50/177/223 | `3a76dd5d` |
@@ -819,7 +819,7 @@ Unsupported question type (0): .
 | aitsa: Total surface area of a cuboid or cube | `MATH.measurement.surface-area-intro` | 300 | 0 | 8/47/245 | `a0e12b60` |
 | ailsa: Area of the four walls of a room (lateral surface area) | `MATH.measurement.surface-area-intro` | 300 | 0 | 59/144/97 | `84055a0a` |
 | aicylv: Volume of a cylinder | `MATH.measurement.cylinder` | 300 | 0 | 75/75/150 | `b32c5e10` |
-| aicyls: Curved and total surface area of a cylinder | `MATH.measurement.cylinder` | 300 | 0 | 75/75/150 | `619a2c20` |
+| aicyls: Curved and total surface area of a cylinder | `MATH.measurement.cylinder` | 300 | 0 | 75/75/150 | `30021d9b` |
 | aitrap: Area of a trapezium | `MATH.measurement.trapezium-area` | 400 | 0 | 106/194/100 | `003c2b49` |
 | ailshape: Area and perimeter of an L-shape | `MATH.measurement.trapezium-area` | 400 | 0 | 85/109/206 | `f7da4e8b` |
 | aipath: Area of a rectangular path | `MATH.measurement.trapezium-area` | 400 | 0 | 36/248/116 | `a248c5e0` |
@@ -944,7 +944,7 @@ Unsupported question type (0): .
 | allcm: LCM of two quadratics | `MATH.algebra.polynomial-gcd-lcm` | 300 | 0 | 35/109/156 | `2cad3954` |
 | alratl: A rational expression in lowest terms | `MATH.algebra.rational-expressions` | 300 | 0 | 18/116/166 | `3aad9fb2` |
 | alratx: Excluded values of a rational expression | `MATH.algebra.rational-expressions` | 300 | 0 | 57/137/106 | `4ae10148` |
-| alcomp: Evaluating a composite function | `MATH.algebra.function-operations` | 400 | 0 | 58/257/85 | `4776f8b2` |
+| alcomp: Evaluating a composite function | `MATH.algebra.function-operations` | 400 | 0 | 58/257/85 | `6c018d32` |
 | alcompx: The composite of two linear functions | `MATH.algebra.function-operations` | 400 | 0 | 17/74/309 | `a7003eae` |
 | alsys: Solving a pair of linear equations | `MATH.algebra.linear-systems` | 500 | 0 | 91/292/117 | `28c440b8` |
 | alsysw: A pair of linear equations from a shopping problem | `MATH.algebra.linear-systems` | 300 | 0 | 124/81/95 | `09aa89d4` |
@@ -955,15 +955,15 @@ Unsupported question type (0): .
 | alform: A quadratic polynomial from its zeros | `MATH.algebra.polynomial-zeros` | 456 | 0 | 150/162/144 | `f0363aa6` |
 | alqline: Which line to draw with y = ax² to solve a quadratic | `MATH.algebra.quadratic-graphs` | 300 | 0 | 36/114/150 | `afb4425a` |
 | alqtab: Solving a quadratic equation from a table of values | `MATH.algebra.quadratic-graphs` | 300 | 0 | 25/142/133 | `3b778733` |
-| alsum: Sums of natural numbers, odd numbers, squares and cubes | `MATH.sequences.power-sums` | 104 | 0 | 32/36/36 | `a38f4e8e` |
-| alsumr: Sums of powers that start partway | `MATH.sequences.power-sums` | 300 | 0 | 100/35/165 | `ebf3a1cc` |
+| alsum: Sums of natural numbers, odd numbers, squares and cubes | `MATH.sequences.power-sums` | 104 | 0 | 32/36/36 | `3e0e24a0` |
+| alsumr: Sums of powers that start partway | `MATH.sequences.power-sums` | 300 | 0 | 100/35/165 | `19d2a524` |
 | aldist: The distance between two points as a surd | `MATH.coordinate.distance-intro` | 400 | 0 | 15/256/129 | `dcda901f` |
 | almid: Midpoints, and the other end of a segment | `MATH.coordinate.distance-intro` | 400 | 0 | 59/141/200 | `cdc65775` |
 | alpar: The fourth vertex of a parallelogram | `MATH.coordinate.distance-intro` | 400 | 0 | 176/103/121 | `0a26766e` |
 | altri: Is the triangle right-angled or isosceles? | `MATH.coordinate.distance-intro` | 400 | 0 | 23/129/248 | `6b7bb8d5` |
 | altria: The area of a triangle from its vertices | `MATH.coordinate.polygon-area` | 400 | 0 | 6/137/257 | `d82b4ba8` |
 | alcoll: The unknown coordinate that makes three points collinear | `MATH.coordinate.polygon-area` | 300 | 0 | 35/32/233 | `1365eb6c` |
-| alangle: Angles in a circle | `MATH.geometry.circle-theorems` | 628 | 0 | 263/233/132 | `a5a9abc1` |
+| alangle: Angles in a circle | `MATH.geometry.circle-theorems` | 628 | 0 | 263/233/132 | `3a587d49` |
 | alchord: Chords and their distance from the centre | `MATH.geometry.circle-theorems` | 208 | 0 | 16/72/120 | `178063ae` |
 | altheo: Which circle fact justifies a step | `MATH.geometry.circle-theorems` | 400 | 0 | 153/100/147 | `8c91ba18` |
 | alpoly: Recognising and classifying polynomials | `MATH.algebra.polynomials` | 236 | 0 | 60/117/59 | `22f95f6d` |
@@ -990,8 +990,8 @@ Unsupported question type (0): .
 | alcyc: Deciding whether four points lie on a circle | `MATH.geometry.circle-theorems` | 300 | 0 | 133/79/88 | `e47ab2c2` |
 | alzgr: The number of zeros of a polynomial from its graph | `MATH.algebra.polynomial-zeros` | 244 | 0 | 50/42/152 | `57a17183` |
 | al3cons: How many solutions a system of three linear equations has | `MATH.algebra.linear-systems-three-variables` | 300 | 0 | 44/127/129 | `25f18a78` |
-| amcone: Slant height and surface area of a cone | `MATH.measurement.cones-spheres` | 159 | 0 | 53/53/53 | `8fba764e` |
-| amconev: Volume of a cone | `MATH.measurement.cones-spheres` | 106 | 0 | 8/45/53 | `9f4bfad0` |
+| amcone: Slant height and surface area of a cone | `MATH.measurement.cones-spheres` | 159 | 0 | 53/53/53 | `e1c5e3e1` |
+| amconev: Volume of a cone | `MATH.measurement.cones-spheres` | 106 | 0 | 8/45/53 | `18710257` |
 | amsph: Surface area and volume of a sphere or hemisphere | `MATH.measurement.cones-spheres` | 112 | 0 | 28/56/28 | `2f114927` |
 | amshell: Hollow spheres and hemispherical bowls | `MATH.measurement.cones-spheres` | 300 | 0 | 99/101/100 | `3ad69530` |
 | amheron: Area of a triangle by Heron's formula | `MATH.measurement.heron` | 400 | 0 | 19/110/271 | `6aee1dc0` |
@@ -1086,7 +1086,7 @@ Unsupported question type (0): .
 | aocart: Counting elements of A × B and relations from A to B | `MATH.algebra.relations` | 228 | 0 | 99/99/30 | `a9b169d3` |
 | aorel: Is a relation given by a rule reflexive, symmetric, transitive? | `MATH.algebra.relations` | 102 | 0 | 24/36/42 | `2456e45f` |
 | aodom: The domain of a real function | `MATH.algebra.functions` | 450 | 0 | 90/126/234 | `c4dcd20a` |
-| aorange: The range of a quadratic function | `MATH.algebra.functions` | 300 | 0 | 50/113/137 | `32a5d7d3` |
+| aorange: The range of a quadratic function | `MATH.algebra.functions` | 300 | 0 | 50/113/137 | `d5ec8a59` |
 | aofclass: Is a quadratic on a restricted domain one-one, onto, both or neither? | `MATH.algebra.functions` | 300 | 0 | 19/170/111 | `636a5013` |
 | aotrans: A point on a transformed graph | `MATH.algebra.function-transformations` | 300 | 0 | 19/134/147 | `a0b1c2ab` |
 | aostd: Evaluating the greatest integer function | `MATH.algebra.standard-function-graphs` | 300 | 0 | 0/206/94 | `94c6e375` |
@@ -1106,7 +1106,7 @@ Unsupported question type (0): .
 | aobinexp: Expanding (ax + b)ⁿ | `MATH.algebra.binomial` | 116 | 0 | 10/70/36 | `d60f3982` |
 | aobinind: The term independent of x in (xᵖ ± k/x^q)ⁿ | `MATH.algebra.binomial` | 216 | 0 | 18/114/84 | `fef5edfa` |
 | aogp: The nth term of a geometric progression | `MATH.algebra.geometric-sequences` | 300 | 0 | 32/124/144 | `c3ee73a6` |
-| aogpsum: The sum of the first n terms of a GP | `MATH.algebra.geometric-sequences` | 300 | 0 | 33/129/138 | `08891241` |
+| aogpsum: The sum of the first n terms of a GP | `MATH.algebra.geometric-sequences` | 300 | 0 | 33/129/138 | `00c57ac3` |
 | aogpinf: The sum to infinity of a geometric series | `MATH.algebra.geometric-sequences` | 300 | 0 | 18/125/157 | `806a52a6` |
 | aoagp: The sum to infinity of an arithmetico-geometric series | `MATH.sequences.agp-hp` | 300 | 0 | 39/117/144 | `b6318d9d` |
 | aohm: The harmonic mean of two numbers | `MATH.sequences.agp-hp` | 300 | 0 | 57/62/181 | `6ab5be63` |
@@ -1339,7 +1339,7 @@ Unsupported question type (0): .
 | atrows: True rows of a truth table | `MATH.reasoning.propositional-logic` | 400 | 0 | 106/195/99 | `ecbc1cad` |
 | atclass: Tautology, contradiction or contingency | `MATH.reasoning.propositional-logic` | 300 | 0 | 54/103/143 | `0c31a6fa` |
 | atvar: Variance of a frequency distribution | `MATH.statistics.dispersion` | 400 | 0 | 18/220/162 | `868d199b` |
-| atsd: Standard deviation of raw data (exact) | `MATH.statistics.dispersion` | 400 | 0 | 63/0/337 | `763d3f64` |
+| atsd: Standard deviation of raw data (exact) | `MATH.statistics.dispersion` | 400 | 0 | 63/0/337 | `fd0e779f` |
 | atcv: Comparing consistency by the coefficient of variation | `MATH.statistics.dispersion` | 300 | 0 | 0/132/168 | `e0fd17b6` |
 | atmdmean: Mean deviation about the mean | `MATH.statistics.mean-deviation` | 400 | 0 | 52/348/0 | `62d749b5` |
 | atmdmed: Mean deviation about the median | `MATH.statistics.mean-deviation` | 400 | 0 | 1/17/382 | `f1168e49` |
