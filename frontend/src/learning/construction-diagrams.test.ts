@@ -54,6 +54,27 @@ for (const family of B34) test(family.id + ": measure the published drawing for 
     assert.deepEqual(diagramProblems(fig), [], String(p));
     const parts = fig.parts as DiagramPart[];
     if (family.id === "cnscl") verifyScale(parts, p);
+    if (family.id === "cnbis" && p[0] === 1) {
+      const O = labelled(parts, "O");
+      const rays = parts.filter(x => x.p === "segment" && x.dashed);
+      assert.equal(rays.length, p[2]);
+      rays.forEach((r, i) => {
+        assert.ok(r.p === "segment");
+        close(distance(O, r.from), 0);
+        close(bearing(O, r.to), [60, 90, 120, 180][p[1]] / 2 ** (i + 1));
+      });
+    }
+    if (family.id === "cnbis" && p[0] === 4) {
+      const O = labelled(parts, "O"), B = labelled(parts, "B");
+      for (const name of ["A", "C"]) {
+        const V = labelled(parts, name);
+        const mid: Pt = [(V[0] + B[0]) / 2, (V[1] + B[1]) / 2];
+        assert.ok(parts.some(r => r.p === "segment" && r.dashed &&
+          distance(r.from, mid) < 0.03 && Math.abs(bearing(mid, O) - bearing(mid, r.to)) < 0.05 &&
+          distance(mid, O) < distance(mid, r.to)));
+        close(distance(O, V), distance(O, B));
+      }
+    }
     if (family.id === "cnquad" && p[0] === 4) {
       const vertices = [..."PQRS"].map(name => labelled(parts, name));
       const angles = p.slice(1).map(x => x * 5);

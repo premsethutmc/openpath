@@ -362,15 +362,15 @@ const cntri: Def = stepped({
   figure: ([f, a, b, c]) => {
     if (f <= 1) {
       const C = circles([0, 0], c, [a, 0], b)![0];
-      return drawing(`Triangle ABC being constructed: the base AB of ${a} cm is drawn, and arcs from A and from B cross at C.`, [
+      return drawing(`Completed construction for reference: the base AB of ${a} cm is drawn, and arcs from A and from B cross at C.`, [
         { p: "segment", from: [0, 0], to: [a, 0] }, arcThrough([0, 0], C, 14, f === 1), arcThrough([a, 0], C, 14, f === 0), { p: "segment", from: [0, 0], to: C, dashed: true }, { p: "segment", from: [a, 0], to: C, dashed: true },
         { p: "point", at: [0, 0], label: "A", side: "w" }, { p: "point", at: [a, 0], label: "B", side: "e" }, { p: "point", at: C, label: "C", side: "n" }, lbl([0, 0], [a, 0], `${a} cm`, -0.5),
       ]);
     }
     if (f === 2) {
-      const C = circles([0, 0], b, [a, 0], Math.max(a, b))![0];
+      const C = circles([0, 0], b, [a, 0], a + b - 1)![0];
       return drawing(`A side of ${a} cm with an arc of radius ${b} cm from one end; the third side is the radius of the arc from the other end.`, [
-        { p: "segment", from: [0, 0], to: [a, 0] }, { p: "arc", at: [0, 0], r: b, from: 10, to: 150 }, arcThrough([a, 0], C, 20, true), { p: "point", at: [0, 0], side: "w" }, { p: "point", at: [a, 0], side: "e" }, lbl([0, 0], [a, 0], `${a} cm`, -0.5),
+        { p: "segment", from: [0, 0], to: [a, 0] }, arcThrough([0, 0], C, 20), arcThrough([a, 0], C, 20, true), { p: "point", at: [0, 0], side: "w" }, { p: "point", at: [a, 0], side: "e" }, lbl([0, 0], [a, 0], `${a} cm`, -0.5),
       ]);
     }
     if (f === 3) {
@@ -678,9 +678,9 @@ const cnbis: Def = {
     }
     if (f === 1) {
       const t = DOUBLE[a];
-      return drawing(`An angle of ${t}° at O, to be bisected ${b === 1 ? "once" : b === 2 ? "twice" : "three times"}.`, [
+      return drawing(`An angle of ${t}° at O, with ${b} successive bisection${b === 1 ? "" : "s"} toward the horizontal arm; dashed rays show the results.`, [
         { p: "segment", from: t === 180 ? ray(180, 4) : [0, 0], to: ray(0, 4) }, ...(t < 180 ? [{ p: "segment", from: [0, 0], to: ray(t, 4) } as Part] : []), { p: "arc", at: [0, 0], r: 1.2, from: 0, to: t },
-        { p: "segment", from: [0, 0], to: ray(t / 2, 4), dashed: true, accent: true }, { p: "point", at: [0, 0], label: "O", side: "s" }, { p: "text", at: ray(t / 2 + 20, 1.9), s: `${t}°` },
+        ...Array.from({ length: b }, (_, i): Part => ({ p: "segment", from: [0, 0], to: ray(t / 2 ** (i + 1), 4), dashed: true, accent: i + 1 === b })), { p: "point", at: [0, 0], label: "O", side: "s" }, { p: "text", at: ray(t / 2 + 20, 1.9), s: `${t}°` },
       ]);
     }
     if (f === 2 || f === 4) {
@@ -691,8 +691,9 @@ const cnbis: Def = {
         { p: "point", at: [0, 0], label: "A", side: "w" }, { p: "point", at: [2 * p, 0], label: "B", side: "e" }, { p: "point", at: [p, 0], label: "M", side: "se" }, { p: "point", at: [p, q], label: "P", side: "e" },
       ]);
       const h = legsOf(a, b)[2];
-      return drawing(`A right triangle with the right angle at B, AB = ${p} cm and BC = ${q} cm, and the circle through A, B and C.`, [
+      return drawing(`A right triangle with the right angle at B, AB = ${p} cm and BC = ${q} cm, with two perpendicular bisectors meeting at O and the circle through A, B and C.`, [
         { p: "segment", from: [0, 0], to: [0, p] }, { p: "segment", from: [0, 0], to: [q, 0] }, { p: "segment", from: [0, p], to: [q, 0] }, { p: "right", at: [0, 0], a: [0, p], b: [q, 0] }, { p: "circle", at: [q / 2, p / 2], r: h / 2, dashed: true },
+        { p: "segment", from: [0, p / 2], to: [0.7 * q, p / 2], dashed: true }, { p: "segment", from: [q / 2, 0], to: [q / 2, 0.7 * p], dashed: true },
         { p: "point", at: [0, p], label: "A", side: "nw" }, { p: "point", at: [0, 0], label: "B", side: "sw" }, { p: "point", at: [q, 0], label: "C", side: "se" }, { p: "point", at: [q / 2, p / 2], label: "O", side: "ne" },
       ]);
     }
@@ -833,10 +834,10 @@ const cnroot: Def = {
   },
   teach: {
     idea: "In a right triangle, hypotenuse² = side² + side². So a right triangle with sides 2 and 1 has a hypotenuse of √5. Swing that hypotenuse down onto the number line with compasses and you have marked √5 exactly.",
-    method: "To mark √n: write n as a² + b² (or a² + 1 for the spiral). Take OA = a on the line, construct a perpendicular AB = b at A, and with centre O and radius OB draw an arc to the line. The point it reaches is √n.",
+    method: "For any positive whole n, mark AB = n and BC = 1 on the same ray. Draw a semicircle on diameter AC. The perpendicular at B meets it at D, and BD² = AB × BC = n. Transfer BD from zero onto the positive number line with compasses. A shortcut when two known lengths have squares adding to n is to construct them as perpendicular legs and transfer their hypotenuse.",
     alternatives: [
-      { id: "swing", title: "Swing the slanting side down", kind: "conceptual", text: ["The slanting side OB cannot be measured with a ruler marked in whole units, but compasses can carry it.", "Open them from O to B and turn the arc down to the number line: the length stays the same, so the point is √n from 0."] },
-      { id: "semicircle", title: "The semicircle way", kind: "conceptual", text: ["For √x: AB = x and BC = 1 on a line, a semicircle on AC, and a perpendicular at B up to the semicircle at D.", "With centre O, OD is the radius (x + 1)/2 and OB = (x − 1)/2, so BD² = OD² − OB² = x."] },
+      { id: "swing", title: "Swing the slanting side down", kind: "conceptual", text: ["The slanting side OB may fall between whole-unit ruler marks, but compasses can carry it.", "Open them from O to B and turn the arc down to the number line: the length stays the same, so the point is √n from 0."] },
+      { id: "semicircle", title: "The semicircle way", kind: "conceptual", text: ["For √x: AB = x and BC = 1 on a line, a semicircle on AC, and a perpendicular at B up to the semicircle at D.", "With centre O, OD is the radius (x + 1)/2 and OB = |x − 1|/2, so BD² = OD² − OB² = x."] },
     ],
   },
   limits: "Right triangles with whole sides 1–7, the semicircle method for whole numbers 2–15, the spiral to √21; drawing on the number line itself is a written task.",

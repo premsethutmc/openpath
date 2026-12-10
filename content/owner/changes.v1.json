@@ -5,6 +5,42 @@
   {
    "date": "2026-12-10",
    "status": "waiting for approval",
+   "title": "Ruler and compass construction diagrams",
+   "what": "The diagrams show where enlargement lines extend, where bisectors meet and which step comes next. The lessons explain how to construct a square-root length and how to check a drawing on paper.",
+   "links": [
+    {
+     "label": "Owner",
+     "href": "/owner/"
+    },
+    {
+     "label": "Construct simple figures with ruler and compasses",
+     "href": "/year/#try-skill=MATH.geometry.basic-constructions"
+    },
+    {
+     "label": "Construct triangles from sufficient data",
+     "href": "/year/#try-skill=MATH.geometry.construction-triangles"
+    },
+    {
+     "label": "Construct perpendicular bisectors and angle bisectors",
+     "href": "/year/#try-skill=MATH.geometry.constructions-bisectors"
+    },
+    {
+     "label": "Construct similar figures and divide a segment in a ratio",
+     "href": "/year/#try-skill=MATH.geometry.scaled-construction"
+    },
+    {
+     "label": "Construct quadrilaterals from sufficient data",
+     "href": "/year/#try-skill=MATH.geometry.construction-quadrilaterals"
+    },
+    {
+     "label": "Construct irrational lengths such as √n",
+     "href": "/year/#try-skill=MATH.number.root-length-construction"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "status": "waiting for approval",
    "title": "Which divisors of a square also divide its root?",
    "what": "The irrationality lesson shows why the rule works for primes and for 6, and why 4 can fail. Proof questions ask for the smallest prime with an odd count. Expressions that can be negative are described as numbers.",
    "links": [
