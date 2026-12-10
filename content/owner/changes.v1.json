@@ -5,6 +5,47 @@
   {
    "date": "2026-12-10",
    "status": "waiting for approval",
+   "pr": 525,
+   "title": "Class 10: eight more kinds of problem now show every calculation, so a hidden slip can be found",
+   "what": "Following yesterday's change: in eight more kinds of Class 10 problem the worked solution folded a calculation into one line (\"evaluate\", \"complete the square\", a product of three ratios, π as a single 22/7), so when a learner slipped on that calculation (a times-table fact such as 4 × 5, a sign in −6 ÷ 2 or −8 + 2, a carry in 25 + 16, a division that does not come out whole such as 3 ÷ 6) the app had nothing to ask about. Now each of those calculations is its own line with two numbers: Ceva and Menelaus ratios (tops and bottoms multiplied two at a time), the square root of a polynomial (the x² check: 4 × 4, then 20 − 16), one-one and onto for a quadratic (the vertex −b ÷ 2 and the least value term by term), adding and dividing functions at a point (4 × 3, then − 4), Pythagorean triples from m and n, the domain of √(ax + b) (−b ÷ a), the distance between parallel lines (a², b², their sum) and the frustum (× 22, then ÷ 7). The questions, answers and options are the same. Open a link, get the problem wrong, and use \"Show me how\" to see the new lines.",
+   "links": [
+    {
+     "label": "Ceva and Menelaus: product of three ratios",
+     "href": "/year/#try-skill=MATH.geometry.ceva-menelaus"
+    },
+    {
+     "label": "Square root of a polynomial",
+     "href": "/year/#try-skill=MATH.algebra.polynomial-square-root"
+    },
+    {
+     "label": "One-one and onto; domain of a function",
+     "href": "/year/#try-skill=MATH.algebra.functions"
+    },
+    {
+     "label": "Adding, multiplying and dividing functions",
+     "href": "/year/#try-skill=MATH.algebra.function-operations"
+    },
+    {
+     "label": "Pythagorean triples",
+     "href": "/year/#try-skill=MATH.geometry.pythagoras"
+    },
+    {
+     "label": "Distance between parallel lines",
+     "href": "/year/#try-skill=MATH.coordinate.straight-lines"
+    },
+    {
+     "label": "Frustum of a cone",
+     "href": "/year/#try-skill=MATH.measurement.frustum"
+    },
+    {
+     "label": "The record of changes",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "status": "waiting for approval",
    "pr": 519,
    "title": "Class 10: the app now finds a carry, borrow, tens or decimal slip hidden inside a longer problem",
    "what": "When a Class 10 learner got a long problem wrong because of a small arithmetic slip (a dropped carry in 576 + 1024, only the units multiplied in 35 × 14, a lost decimal point in 3.14 × 960, a missed borrow in 180 − 68), the app often could not find it. The worked solution folded that arithmetic into one line, so the app had no step to ask about and sent the learner to a teacher. Now the worked solution of ten kinds of problem (circle angles, cone surface and volume, cylinder surface, the range of a quadratic, sums of series, the sum of a GP, Euclid's division, standard deviation) shows each calculation as its own line with two numbers, and the app asks one quick question on exactly that calculation, teaches it, and comes back to the problem. Open any link, get the problem wrong, and use \"Show me how\" to see the new lines.",
