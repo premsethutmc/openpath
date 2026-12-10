@@ -1970,7 +1970,11 @@ export const B15: Def[] = [
       steps: [
         { id: "ratio", op: "divide", competency: GP, inputs: [a * r, a], value: r },
         { id: "power", op: "evaluate", competency: EXPN, inputs: [r, n], value: r ** n },
-        { id: "sum", op: "evaluate", competency: GP, inputs: [a, r ** n, r], value: gpSum(a, r, n) },
+        // shown-arithmetic@1: a(rⁿ − 1)/(r − 1) worked two numbers at a time, so recovery can see the product and the division
+        { id: "top-bracket", op: "subtract", competency: GP, inputs: [r ** n, 1], value: r ** n - 1 },
+        { id: "top", op: "multiply", competency: GP, inputs: [a, r ** n - 1], value: a * (r ** n - 1) },
+        { id: "bottom", op: "subtract", competency: GP, inputs: [r, 1], value: r - 1 },
+        { id: "sum", op: "divide", competency: GP, inputs: [a * (r ** n - 1), r - 1], value: gpSum(a, r, n) },
       ],
       answer: gpSum(a, r, n),
     }),
@@ -1994,9 +1998,16 @@ export const B15: Def[] = [
       ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
         "ratio": ["The sum formula needs the common ratio r, found by dividing a term by the one before."],
         "power": ["The sum formula uses r to the power of the number of terms."],
-        "sum": ["Multiplying the sum by r shifts every term along one place. Subtracting cancels all but the first and last pieces, which gives the formula a(rⁿ − 1)/(r − 1)."],
+        "top-bracket": ["Multiplying the sum by r shifts every term along one place. Subtracting cancels all but the first and last pieces, which gives the formula a(rⁿ − 1)/(r − 1). Start with the bracket on top."],
+        "top": ["The top of the formula is the first term times that bracket."],
+        "bottom": ["The bottom of the formula is r − 1."],
+        "sum": ["Dividing the top by the bottom gives the sum."],
       }),
-    explain: (s) => (s.id === "ratio" ? `r = ${n_(Number(s.inputs[0]))} ÷ ${par2(Number(s.inputs[1]))} = ${n_(Number(s.value))}` : s.id === "power" ? `r^${s.inputs[1]} = ${n_(Number(s.value))}` : `Sₙ = a(rⁿ − 1)/(r − 1) = ${n_(Number(s.inputs[0]))} × (${n_(Number(s.inputs[1]))} − 1) ÷ (${n_(Number(s.inputs[2]))} − 1) = ${n_(Number(s.value))}`),
+    explain: (s) => (s.id === "ratio" ? `r = ${n_(Number(s.inputs[0]))} ÷ ${par2(Number(s.inputs[1]))} = ${n_(Number(s.value))}` : s.id === "power" ? `r^${s.inputs[1]} = ${n_(Number(s.value))}`
+      : s.id === "top-bracket" ? `Sₙ = a(rⁿ − 1)/(r − 1). The bracket: rⁿ − 1 = ${par2(Number(s.inputs[0]))} − 1 = ${n_(Number(s.value))}`
+      : s.id === "top" ? `The top: a × (rⁿ − 1) = ${par2(Number(s.inputs[0]))} × ${par2(Number(s.inputs[1]))} = ${n_(Number(s.value))}`
+      : s.id === "bottom" ? `The bottom: r − 1 = ${par2(Number(s.inputs[0]))} − 1 = ${n_(Number(s.value))}`
+      : `Sₙ = ${par2(Number(s.inputs[0]))} ÷ ${par2(Number(s.inputs[1]))} = ${n_(Number(s.value))}`),
     domain: D_GPS,
     keep: gpsOk,
     cap: 300,

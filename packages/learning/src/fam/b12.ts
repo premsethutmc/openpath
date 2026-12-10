@@ -1905,7 +1905,7 @@ export const B12: Def[] = [
     prompt: ([kind, n]) => `Find the sum ${series(kind, 1, n)}.`,
     solve: ([kind, n]) => {
       const v = [(n * (n + 1)) / 2, n * n, (n * (n + 1) * (2 * n + 1)) / 6, ((n * (n + 1)) / 2) ** 2][kind];
-      return { steps: [st("terms", "count", PS, [kind, n], n), st("formula", "evaluate", PS, [kind, n], v)], answer: v };
+      return { steps: [st("terms", "count", PS, [kind, n], n), ...sumFormulaSteps("formula", kind, n)], answer: v };
     },
     // independent: add the terms one by one
     validate: ([kind, n], v) => {
@@ -1925,9 +1925,9 @@ export const B12: Def[] = [
     variants: () => [],
     stepWhy: (s) => {
       const w: Record<string, string[]> = { "terms": ["The formula needs to know how many numbers are added."], "formula": ["Pairing the first and last numbers, the second and second-last, and so on, gives equal pairs; that is why n(n + 1)/2 works."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+      return sumFormulaWhy(s) ?? w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "terms" ? `There are ${s.value} terms` : `${["n(n + 1)/2", "n²", "n(n + 1)(2n + 1)/6", "(n(n + 1)/2)²"][Number(s.inputs[0])]} with n = ${s.inputs[1]} gives ${s.value}`),
+    explain: (s) => (s.id === "terms" ? `There are ${s.value} terms` : sumFormulaSay(s, "The sum")),
     domain: [[0, 3], [5, 30]],
     difficulty: ([kind, n]) => (kind <= 1 && n <= 20 ? 1 : kind <= 1 || n <= 12 ? 2 : 3),
     word: ([kind, n]) =>
@@ -1959,7 +1959,8 @@ export const B12: Def[] = [
     prompt: ([kind, m, n]) => `Find ${series(kind === 0 ? 0 : kind + 1, m, n)}.`,
     solve: ([kind, m, n]) => {
       const S = (t: number) => [(t * (t + 1)) / 2, (t * (t + 1) * (2 * t + 1)) / 6, ((t * (t + 1)) / 2) ** 2][kind];
-      return { steps: [st("to-n", "evaluate", PS, [kind, n], S(n)), st("to-m", "evaluate", PS, [kind, m - 1], S(m - 1)), st("subtract", "subtract", PS, [S(n), S(m - 1)], S(n) - S(m - 1))], answer: S(n) - S(m - 1) };
+      const rule = [0, 2, 3][kind];
+      return { steps: [...sumFormulaSteps("to-n", rule, n), st("before", "subtract", PS, [m, 1], m - 1), ...sumFormulaSteps("to-m", rule, m - 1), st("subtract", "subtract", PS, [S(n), S(m - 1)], S(n) - S(m - 1))], answer: S(n) - S(m - 1) };
     },
     // independent: add the terms one by one
     validate: ([kind, m, n], v) => {
@@ -1976,10 +1977,10 @@ export const B12: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "to-n": ["A sum that starts in the middle is the sum from 1 to the end, minus the sum of the part before."], "to-m": ["This is the part before the start, which must be taken away."], "subtract": ["Taking away the part before leaves just the numbers wanted."] };
-      return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
+      const w: Record<string, string[]> = { "to-n": ["A sum that starts in the middle is the sum from 1 to the end, minus the sum of the part before."], "to-m": ["This is the part before the start, which must be taken away."], "subtract": ["Taking away the part before leaves just the numbers wanted."], "before": ["The part before the start stops one number before it."] };
+      return (s.id === "to-n" || s.id === "to-m" ? null : sumFormulaWhy(s)) ?? w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "to-n" ? `Sum from 1 to ${s.inputs[1]}: ${s.value}` : s.id === "to-m" ? `Sum from 1 to ${s.inputs[1]}: ${s.value}` : `${s.inputs[0]} − ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "before" ? `The part before the start ends at ${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : s.id === "subtract" ? `${s.inputs[0]} − ${s.inputs[1]} = ${s.value}` : sumFormulaSay(s, s.id === "to-n" ? "Sum from 1 to the end" : "Sum of the part before")),
     domain: [[0, 2], [3, 15], [10, 30]],
     cap: 300,
     difficulty: ([kind, m, n]) => (kind === 0 ? 1 : kind === 1 && n <= 20 ? 2 : 3),
@@ -4139,6 +4140,33 @@ function cubicFrom([r1, r2, r3]: number[]): number[] {
 /** The second equation of alcons. */
 function second([a1, b1, c1, k, kind, d]: number[]): [number, number, number] {
   return kind === 0 ? [k * a1, k * b1 + d, k * c1] : kind === 1 ? [k * a1, k * b1, k * c1 + d] : [k * a1, k * b1, k * c1];
+}
+/**
+ * shown-arithmetic@1: a standard sum formula worked two numbers at a time, so recovery can see each product and division.
+ * kind 0 Σk, 1 Σ(2k − 1), 2 Σk², 3 Σk³ for k = 1 … n. A named `id-rule` step states the formula; the last step has id `id`.
+ */
+const SUM_RULES = ["n(n + 1)/2", "n²", "n(n + 1)(2n + 1)/6", "(n(n + 1)/2)²"];
+function sumFormulaSteps(id: string, kind: number, n: number): Step[] {
+  const s = (suffix: string, op: string, a: number, b: number, v: number) => st(suffix ? `${id}-${suffix}` : id, op, PS, [a, b], v);
+  const p = n * (n + 1), rule = st(`${id}-rule`, "recall", PS, [kind, n], SUM_RULES[kind]);
+  if (kind === 1) return [rule, s("", "multiply", n, n, n * n)];
+  const head = [rule, s("next", "add", n, 1, n + 1), s("product", "multiply", n, n + 1, p)];
+  if (kind === 0) return [...head, s("", "divide", p, 2, p / 2)];
+  if (kind === 2) return [...head, s("double", "multiply", 2, n, 2 * n), s("odd", "add", 2 * n, 1, 2 * n + 1), s("triple", "multiply", p, 2 * n + 1, p * (2 * n + 1)), s("", "divide", p * (2 * n + 1), 6, (p * (2 * n + 1)) / 6)];
+  return [...head, s("half", "divide", p, 2, p / 2), s("", "multiply", p / 2, p / 2, (p / 2) ** 2)];
+}
+const SUM_PART: Record<string, string> = { next: "n + 1", product: "n(n + 1)", double: "2n", odd: "2n + 1", triple: "n(n + 1)(2n + 1)", half: "n(n + 1)/2" };
+const SUM_SIGN: Record<string, string> = { add: "+", multiply: "×", divide: "÷", subtract: "−" };
+/** the sentence for one step of sumFormulaSteps (`what`: what the last step's result is) */
+function sumFormulaSay(s: Step, what: string): string {
+  const part = /-(rule|next|product|double|odd|triple|half)$/.exec(s.id)?.[1];
+  if (part === "rule") return `Use the formula ${s.value}, with n = ${s.inputs[1]}`;
+  return `${part ? SUM_PART[part] : what}: ${s.inputs[0]} ${SUM_SIGN[s.op]} ${s.inputs[1]} = ${s.value}`;
+}
+function sumFormulaWhy(s: Step): string[] | null {
+  const part = /-(rule|next|product|double|odd|triple|half)$/.exec(s.id)?.[1];
+  return part === "rule" ? ["A standard formula gives the sum without adding term by term."]
+    : part ? ["The formula is worked one small calculation at a time, so each number can be checked."] : null;
 }
 function series(kind: number, m: number, n: number): string {
   if (kind === 1) return `1 + 3 + 5 + … + ${2 * n - 1}`;
