@@ -3575,7 +3575,12 @@
      "math": [
       "Let f : [3, ∞) → [6, ∞) be given by f(x) = x² − 6x + 15. Which statement is true?",
       "Complete the square: f(x) = (x − 3)² + 6, so the vertex is at x = 3",
+      "The vertex is at x = −b ÷ 2: 6 ÷ 2 = 3",
       "One-one (the domain starts at 3, not left of the vertex): yes",
+      "The square: 3 × 3 = 9",
+      "The x term: (−6) × 3 = −18",
+      "Add the terms: 9 + (−18) = −9",
+      "Add the number term: the least value: (−9) + 15 = 6",
       "Onto (the range is [6, ∞); is every element of the codomain reached?): yes"
      ]
     },
@@ -3649,6 +3654,7 @@
        "math": [
         "Find the domain of the real function f(x) = √(3x − 3). Write it in interval notation.",
         "The quantity under the root must be non-negative: 3x − 3 ≥ 0",
+        "The end of the interval: 3 ÷ 3 = 1",
         "Solve the condition: x ∈ [1, ∞)"
        ],
        "role": "worked-example",
@@ -41362,7 +41368,8 @@
      "math": [
       "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. Find the triple that contains 18 as its even member 2m. What is its largest number?",
       "2m = 18, so m = 9",
-      "m² + 1 with 9: 82"
+      "m²: 9 × 9 = 81",
+      "The member asked for: 81 + 1 = 82"
      ],
      "role": "worked-example",
      "instance": "gen:ahgen:0,9,0"
@@ -41424,7 +41431,8 @@
        "math": [
         "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. Find the triple that contains 18 as its even member 2m. What is its largest number?",
         "2m = 18, so m = 9",
-        "m² + 1 with 9: 82"
+        "m²: 9 × 9 = 81",
+        "The member asked for: 81 + 1 = 82"
        ],
        "role": "worked-example",
        "instance": "gen:ahgen:0,9,0"
@@ -41497,7 +41505,8 @@
        "math": [
         "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. Find the triple that contains 18 as its even member 2m. What is its largest number?",
         "2m = 18, so m = 9",
-        "m² + 1 with 9: 82"
+        "m²: 9 × 9 = 81",
+        "The member asked for: 81 + 1 = 82"
        ],
        "role": "worked-example",
        "instance": "gen:ahgen:0,9,0"
@@ -41557,7 +41566,8 @@
        "math": [
         "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. Find the triple that contains 18 as its even member 2m. What is its largest number?",
         "2m = 18, so m = 9",
-        "m² + 1 with 9: 82"
+        "m²: 9 × 9 = 81",
+        "The member asked for: 81 + 1 = 82"
        ],
        "role": "worked-example",
        "instance": "gen:ahgen:0,9,0"
@@ -52432,8 +52442,11 @@
      ],
      "math": [
       "Let f(x) = −3x − 4 and g(x) = 2x + 2. Find (f + g)(−3).",
+      "−3 × −3 = 9",
+      "9 + (−4) = 5",
       "f(−3) = 5",
       "2 × −3 = −6",
+      "−6 + 2 = −4",
       "g(−3) = −4",
       "Combine: 1"
      ]
@@ -53161,6 +53174,9 @@
       "Twice the x coefficient: 2 × 4 = 8",
       "The number term: 8 ÷ 8 = 1",
       "8 ÷ 8 gives the next term 1",
+      "The x term's coefficient, squared: 4 × 4 = 16",
+      "Take it from the x² coefficient: 20 − 16 = 4",
+      "Twice the first coefficient × the number term: 4 × 1 = 4",
       "Check: (2x² + 4x + 1)² = 4x⁴ + 16x³ + 20x² + 8x + 1"
      ],
      "tip": "The x³ term was divided by 2 only; it is 2 × (2x²) × (the next term), so divide by 4.",
@@ -53194,6 +53210,9 @@
         "Twice the x coefficient: 2 × (−5) = −10",
         "The number term: 60 ÷ (−10) = −6",
         "60 ÷ −10 gives the next term −6",
+        "The x term's coefficient, squared: −5 × (−5) = 25",
+        "Take it from the x² coefficient: −23 − 25 = −48",
+        "Twice the first coefficient × the number term: 8 × (−6) = −48",
         "Check: (4x² − 5x − 6)² = 16x⁴ − 40x³ − 23x² + 60x + 36"
        ],
        "role": "worked-example",
@@ -53224,6 +53243,9 @@
         "Twice the x coefficient: 2 × (−5) = −10",
         "The number term: 40 ÷ (−10) = −4",
         "40 ÷ −10 gives the next term −4",
+        "The x term's coefficient, squared: −5 × (−5) = 25",
+        "Take it from the x² coefficient: −7 − 25 = −32",
+        "Twice the first coefficient × the number term: 8 × (−4) = −32",
         "Check: (4x² − 5x − 4)² = 16x⁴ − 40x³ − 7x² + 40x + 16"
        ],
        "role": "strategy",
@@ -55512,7 +55534,8 @@
       "Slant height l: √1156 = 34",
       "Add the two radii: 22 + 6 = 28",
       "Multiply the slant height by the sum: 34 × 28 = 952",
-      "Curved surface π l (R + r): 22/7 × 952 = 2992"
+      "Multiply by 22 (π = 22/7): 952 × 22 = 20944",
+      "Divide by 7: curved surface π l (R + r): 20944 ÷ 7 = 2992"
      ],
      "tip": "The height was used instead of the slant height. The curved surface is measured along the sloping side: π l (R + r).",
      "role": "concept",
@@ -55545,7 +55568,8 @@
         "Slant height l: √169 = 13",
         "Add the two radii: 27 + 15 = 42",
         "Multiply the slant height by the sum: 13 × 42 = 546",
-        "Curved surface π l (R + r): 22/7 × 546 = 1716"
+        "Multiply by 22 (π = 22/7): 546 × 22 = 12012",
+        "Divide by 7: curved surface π l (R + r): 12012 ÷ 7 = 1716"
        ],
        "role": "worked-example",
        "instance": "gen:amfrust:1,1,1,1,15"
@@ -55574,7 +55598,8 @@
         "Multiply the radii: 17 × 5 = 85",
         "R² + r² + Rr: 314 + 85 = 399",
         "Multiply by the height: 399 × 35 = 13965",
-        "Multiply by π: 13965 × 22/7 = 43890",
+        "Multiply by 22 (π = 22/7): 13965 × 22 = 307230",
+        "Divide by 7: that is × π: 307230 ÷ 7 = 43890",
         "Volume ⅓πh(R² + r² + Rr): 43890 ÷ 3 = 14630"
        ],
        "role": "strategy",
@@ -56238,7 +56263,11 @@
      ],
      "math": [
       "In ΔABC, D, E and F lie on BC, CA and AB with BD : DC = 5 : 1, CE : EA = 4 : 5 and AF : FB = 1 : 4. Which statement is true?",
-      "Product of the three ratios: 5/1 × 4/5 × 1/4 = 1",
+      "Multiply the first numbers of two ratios: 5 × 4 = 20",
+      "Multiply by the third ratio's first number: 20 × 1 = 20",
+      "Multiply the second numbers of two ratios: 1 × 5 = 5",
+      "Multiply by the third ratio's second number: 5 × 4 = 20",
+      "Product of the three ratios (tops over bottoms): 20 ÷ 20 = 1",
       "Ceva: the cevians meet at one point exactly when the product is 1"
      ]
     }
