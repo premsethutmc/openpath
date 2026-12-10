@@ -47373,10 +47373,10 @@
      ]
     },
     {
-     "title": "Why the proof needs a prime",
+     "title": "When a divisor of a square must divide its root",
      "text": [
       "The key step was: if 2 divides a², then 2 divides a. It is true because 2 is prime: the primes of a² are the primes of a, each twice.",
-      "It fails for a number that is not prime. 4 divides 2² = 4, but 4 does not divide 2.",
+      "It works for 6 too. If 6 divides a², both 2 and 3 divide a². Each is prime, so each divides a. Their product, 6, therefore divides a. A repeated prime factor can change this: 4 divides 2² = 4, but 4 does not divide 2.",
       "So for √3, √5 or √7 use the same proof with that prime. For √12, use the prime 3, which appears an odd number of times in 12 = 2 × 2 × 3."
      ],
      "check": {
@@ -47568,7 +47568,7 @@
       "why": "A prime that divides a² must divide a: the primes of a² are the primes of a.",
       "wrong": [
        "",
-       "9 is odd but 9 divides 3² without dividing 3. Being prime is what matters.",
+       "9 is odd but 9 divides 3² without dividing 3. For 5, being prime guarantees that if it occurs in a², it already occurs in a.",
        "Nothing says a is even here.",
        "a² = 5b², not 5."
       ]
