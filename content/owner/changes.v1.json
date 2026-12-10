@@ -5,7 +5,6 @@
   {
    "date": "2026-12-10",
    "status": "waiting for approval",
-<<<<<<< HEAD
    "pr": 520,
    "title": "Times tables and divisions that do not come out whole are found sooner inside Class 10 problems",
    "what": "When a Class 10 problem goes wrong, the app asks the problem's own small calculations one at a time to find the slip. Three things change. A times-table fact inside the problem (3 × 3, 6 × 7) is now always asked, even when the problem has four other calculations before it; before, the app went on a long search and often handed the child to a person. A child who gives the next multiple (7 × 7 = 56) is checked after the explanation on the facts beside it in the same table (7 × 8, 7 × 6) instead of being asked the same fact in a roundabout way. A division of decimals that never ends (1 ÷ 4.5) is taught as a fraction (2/9), not as decimal division. Tested with simulated learners only.",
@@ -24,7 +23,13 @@
     },
     {
      "label": "Class 10 rehearsal results",
-=======
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "status": "waiting for approval",
    "title": "Which divisors of a square also divide its root?",
    "what": "The irrationality lesson shows why the rule works for primes and for 6, and why 4 can fail. Proof questions ask for the smallest prime with an odd count. Expressions that can be negative are described as numbers.",
    "links": [
@@ -34,7 +39,6 @@
     },
     {
      "label": "Owner",
->>>>>>> origin/main
      "href": "/owner/"
     }
    ]
