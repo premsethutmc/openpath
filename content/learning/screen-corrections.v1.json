@@ -759,7 +759,7 @@
    "index": 2,
    "original": "For 7/5: mark 7 steps, join B₅C, and draw the parallel through B₇. It meets BC extended beyond C at C′. Then a parallel to CA through C′ meets BA extended beyond A at A′.",
    "text": [
-    "For 7/5: draw a ray BX at an acute angle to BC and mark 7 equal steps B₁ to B₇ on it. Join B₅C. Draw a line through B₇ parallel to B₅C; it meets BC extended beyond C at C′. Draw a line through C′ parallel to CA; it meets BA extended beyond A at A′."
+    "For 7/5: draw a ray BX at an acute angle to BC and mark 7 equal steps B₁ to B₇ on it. Join B₅C. Draw a line through B₇ parallel to B₅C. It meets BC extended beyond C at C′. Draw a line through C′ parallel to CA. It meets BA extended beyond A at A′."
    ],
    "problem": "Uses marks B₅, B₇ on a ray from B that has not been introduced (chapter 0 uses A₁, A₂ on AX).",
    "severity": "low"
