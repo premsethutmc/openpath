@@ -4,6 +4,32 @@
  "entries": [
   {
    "date": "2026-12-10",
+   "status": "live",
+   "commit": "06c60bed6d5dbb641d1cc3a60be8a7b967685e08",
+   "pr": 520,
+   "title": "Times tables and divisions that do not come out whole are found sooner inside Class 10 problems",
+   "what": "When a Class 10 problem goes wrong, the app asks the problem's own small calculations one at a time to find the slip. Three things change. A times-table fact inside the problem (3 × 3, 6 × 7) is now always asked, even when the problem has four other calculations before it; before, the app went on a long search and often handed the child to a person. A child who gives the next multiple (7 × 7 = 56) is checked after the explanation on the facts beside it in the same table (7 × 8, 7 × 6) instead of being asked the same fact in a roundabout way. A division of decimals that never ends (1 ÷ 4.5) is taught as a fraction (2/9), not as decimal division. Tested with simulated learners only.",
+   "links": [
+    {
+     "label": "Times tables (the skill that is checked and taught)",
+     "href": "/year/#try-skill=MATH.number.multiplication-tables"
+    },
+    {
+     "label": "Division written as a fraction",
+     "href": "/year/#try-skill=MATH.number.fraction-multiply"
+    },
+    {
+     "label": "A Class 10 skill where it shows: area of a quadrilateral from its corners",
+     "href": "/year/#try-skill=MATH.coordinate.polygon-area"
+    },
+    {
+     "label": "Class 10 rehearsal results",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
    "status": "waiting for approval",
    "title": "Ruler and compass construction diagrams",
    "what": "The diagrams show where enlargement lines extend, where bisectors meet and which step comes next. The lessons explain how to construct a square-root length and how to check a drawing on paper.",

@@ -99,7 +99,7 @@ test("(c) a regrouping slip: the right-signed probes pass, the regrouping probe 
   }
 });
 
-test("(d) a learner with no arithmetic gap: at most PROBE_LIMIT probes, then the search goes on and ends", () => {
+test("(d) a learner with no arithmetic gap: at most PROBE_LIMIT probes and FACT_KEYS facts, then the search goes on and ends", () => {
   const qid = "gen:altria:-4,-3,3,2,2,4";
   const kid = new Kid({ id: "none", skill: DP, faulty: () => null }, { workers: WORKERS });
   const run = new LabRun("step-first-none", kid as never, { grade: 10, board: "tn" });
@@ -108,7 +108,9 @@ test("(d) a learner with no arithmetic gap: at most PROBE_LIMIT probes, then the
   assert.notEqual(run.termination?.how, "max-steps");
   const leading: Row[] = [];
   for (const r of run.rows.slice(1)) { if (!r.qid || r.phase !== "investigate") break; leading.push(r); }
-  assert.ok(leading.length >= 1 && leading.length <= PROBE_LIMIT, `probes first, at most ${PROBE_LIMIT} (${leading.length})`);
+  // facts-after-limit@1: at most PROBE_LIMIT other calculations, then at most FACT_KEYS of the problem's times-table facts
+  const facts = leading.filter((r) => question(r.qid!).competency === MT).length;
+  assert.ok(leading.length - facts >= 1 && leading.length - facts <= PROBE_LIMIT && facts <= FACT_KEYS, `probes first, at most ${PROBE_LIMIT} and ${FACT_KEYS} facts (${leading.length - facts}, ${facts})`);
   assert.ok(leading.every((r) => r.right === true), "every probe right");
   // no lesson was given on a probed skill (nothing was wrong there), and step-first never asks the same calculation twice
   assert.equal(new Set(leading.map((r) => r.qid)).size, leading.length);
