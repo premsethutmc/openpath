@@ -39,7 +39,7 @@ import { classifyQuestionWith } from "./subskill-projection";
 import { keyboardOffered, writtenTask } from "./written";
 import { stepsHelp } from "./step-help";
 import { IA, IM, MT, keysOf, opKey, STEP_CHECK, stepCheck, stepCheckContext, type StepCheckDeps, promptStep } from "./step-check";
-import { isolatedRecallKey, shownMultiplicationFacts, verifiedArithmeticSupport, carryProbe, gapCandidates, QUESTION_CAP, signProbeKey, stepFirst, taughtBefore } from "./step-first";
+import { slipFit, isolatedRecallKey, shownMultiplicationFacts, verifiedArithmeticSupport, carryProbe, gapCandidates, QUESTION_CAP, signProbeKey, stepFirst, taughtBefore } from "./step-first";
 import { blocksTransfer, heldByTeaching, presentedProblems, unitOfQuestion, unitOfStrategy, unitStates, type SkillUnit, type UnitState } from "./skill-units";
 
 /** The shared planner's draft policy with this engine's block size (one guided question, one fresh check, no contrast). */
@@ -118,6 +118,9 @@ export const proveContext = (original: string) => `prove:${original}`;
 /** step-first@1 (step-first.ts; ON by default): after a problem's first wrong try, the exact calculations its steps perform are
  *  probed one question each before the prerequisite search; a wrong probe is that skill's gap, taught alone and checked. */
 export function useStepFirst(on: boolean) { (PREREQ as { __openpathStepFirst?: boolean }).__openpathStepFirst = on; }
+/** right-run@1: questions on the skills below a problem, all right alone since its first try, after which the search below stops */
+export const RIGHT_RUN = 4;
+export const rightRunOn = () => (PREREQ as { __openpathRightRun?: boolean }).__openpathRightRun ?? true;
 export const stepFirstOn = () => (PREREQ as { __openpathStepFirst?: boolean }).__openpathStepFirst ?? true;
 const PROVE_WRONG = 2;
 /** The same supports, most doubtful first by the learner vector; equal doubt keeps the graph's order. */
@@ -1707,23 +1710,51 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   };
 
   // no gap found in the skills this builds on (or the search was capped, step-first@1)
+  // right-run@1: the problem's own skill explained without its module's starting-point questions (an established finding ends the
+  // module's diagnosis): the skills below came out right and the problem itself is the evidence
+  const OWN_NOW: Established = { kind: "procedural", says: "The skills this problem builds on came out right on your own, so here is this skill itself." };
+  const OWN_TWICE: Established = { kind: "procedural", says: "This problem came out wrong twice, and nothing was found in the skills it builds on, so here is this skill itself." };
+  // like-first@1: the own skill is explained at once only after an answer alone on ANOTHER question of that skill has also come
+  // out wrong since the first try (one wrong answer on the problem can be a slip). None yet: one fresh question like the problem
+  // (same family, same steps on this skill, same way of answering) is asked alone first; right: the explanation is not forced.
+  const ownAlone = records.attempts.filter((a) => a.at > tries[0].at && a.questionId !== originalQid && independentAttempt(a) && graph.evidenceTarget(a.competency) === ownTarget);
+  const likeOriginal = (id: string) => {
+    const b0 = originalQid.replace(/:(mc|w)$/, ""), b = id.replace(/:(mc|w)$/, "");
+    return b !== b0 && !!problemOf(b0) && problemOf(b)?.family === problemOf(b0)?.family && stepSignatures(b, ownTarget).join("|") === stepSignatures(b0, ownTarget).join("|");
+  };
+  const ownNow = (est: Established, reasoning: Reasoning | null, plan: RecoveryState["plan"], reason: string): RecoveryState | null => {
+    if (!ownEligible()) return null;
+    if (!ownAlone.some((a) => !rightAnswer(a))) {
+      if (ownAlone.some((a) => likeOriginal(a.questionId))) return null;
+      const sd = stepDeps(records);
+      const like = sd.candidates(ownTarget).find((id) => likeOriginal(id) && sd.askable(id) && !id.endsWith(":mc") && question(id).type === q.type && question(id).competency === q.competency);
+      if (like) return { ...base, reasoning, plan, established: { ...est, confirm: like }, phase: "teach", active: ownTarget, reason: "First one more question like this problem, on your own." };
+    }
+    return resolved(ownTarget, est).ms.phase === "chapter" ? { ...base, reasoning, plan, established: est, phase: "teach", active: ownTarget, reason } : null;
+  };
+  const ownEligible = () => { const m = moduleFor(ownTarget); return !!m && m.strategies.some((st) => teachable(m, st, establishedIds(ownTarget, records))); };
+  // after the own skill's explanation: the module's own guided practice and independent check, then the problem once more
+  const afterOwn = (reasoning: Reasoning | null, plan: RecoveryState["plan"], est: Established | null = null): RecoveryState => {
+    const r = resolved(ownTarget, est);
+    // the module's question alone after the explanation can also come as `verify` (a fact or step retried alone): it is asked
+    // once, like the check, so "after the explanation and a question on your own" is true before the problem comes back
+    const lessonAt = records.teaching.filter((t) => graph.evidenceTarget(t.competency) === ownTarget).at(-1)!.at;
+    const aloneSince = records.attempts.some((a) => a.at > lessonAt && a.questionId !== originalQid && independentAttempt(a) && graph.evidenceTarget(a.competency) === ownTarget);
+    if (r.ms.phase === "chapter" || ((r.ms.phase === "guided" || r.ms.phase === "check" || (r.ms.phase === "verify" && !aloneSince)) && r.ms.question)) return { ...base, reasoning, plan, established: est, phase: "teach", active: ownTarget, reason: r.ms.reason };
+    return { ...base, reasoning, plan, phase: "return", active: null, reason: "Back to the original problem, after the explanation and a question on your own." };
+  };
   const noGap = (reasoning: Reasoning | null, plan: RecoveryState["plan"]): RecoveryState => {
     // no gap found in the skills this builds on
     if (tries.length >= 2) {
-      if (ownTaught) {
-        // after the explanation: the module's own guided practice and independent check, then the problem once more (the RETRY_LIMIT rule above
-        // escalates if that try is wrong)
-        const r = resolved(ownTarget);
-        // the module's question alone after the explanation can also come as `verify` (a fact or step retried alone): it is asked
-        // once, like the check, so "after the explanation and a question on your own" is true before the problem comes back
-        const lessonAt = records.teaching.filter((t) => graph.evidenceTarget(t.competency) === ownTarget).at(-1)!.at;
-        const aloneSince = records.attempts.some((a) => a.at > lessonAt && a.questionId !== originalQid && independentAttempt(a) && graph.evidenceTarget(a.competency) === ownTarget);
-        if (r.ms.phase === "chapter" || ((r.ms.phase === "guided" || r.ms.phase === "check" || (r.ms.phase === "verify" && !aloneSince)) && r.ms.question)) return { ...base, reasoning, plan, phase: "teach", active: ownTarget, reason: r.ms.reason };
-        return { ...base, reasoning, plan, phase: "return", active: null, reason: "Back to the original problem, after the explanation and a question on your own." };
-      }
-      const m = moduleFor(ownTarget);
-      const eligible = !!m && m.strategies.some((st) => teachable(m, st, establishedIds(ownTarget, records)));
-      if (!eligible) return { ...base, reasoning, plan, phase: "escalate", active: null, reason: "No gap was found in the skills this problem builds on, and there is no checked explanation of this skill to offer here. Go through it with a teacher or parent." };
+      // (the RETRY_LIMIT rule above escalates if the try after the explanation is wrong)
+      // twice-wrong-teach@1: the problem has come out wrong twice on the learner's own and nothing was found below it: the two
+      // tries are the evidence, so the own skill's module explains at once instead of asking its starting-point questions first
+      // (up to six more questions that a mistake in one kind of problem often does not show in)
+      const twice = rightRunOn() ? OWN_TWICE : null;
+      if (ownTaught) return afterOwn(reasoning, plan, twice);
+      if (!ownEligible()) return { ...base, reasoning, plan, phase: "escalate", active: null, reason: "No gap was found in the skills this problem builds on, and there is no checked explanation of this skill to offer here. Go through it with a teacher or parent." };
+      const now = twice && ownNow(twice, reasoning, plan, "No gap was found in the skills this problem builds on. Here is this skill itself: an explanation, then a question on your own.");
+      if (now) return now;
       const r = resolved(ownTarget);
       if (r.ms.phase === "chapter" || r.ms.question) return { ...base, reasoning, plan, phase: "teach", active: ownTarget, reason: "No gap was found in the skills this problem builds on. Here is this skill itself: an explanation, then a question on your own." };
       return { ...base, reasoning, plan, phase: "escalate", active: null, reason: "No gap was found in the skills this problem builds on, and this skill's own module has nothing more to teach here. Go through it with a teacher or parent." };
@@ -1788,7 +1819,10 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
     const taught = taughtBefore(records, graph.evidenceTarget(q.competency), (id) => graph.byId.has(id) && !!moduleFor(id));
     const original = q.type === "choice" ? problemOf(originalQid) : null;
     const choiceCarry = !!original?.options && !!carryProbe(original.answer, tries[0].response, original.steps, taught, original.options);
-    return { ...sd, choiceCarry,
+    // slip-fit@1: the calculations whose slip would give the first wrong answer are probed first
+    const whole = problemOf(originalQid.replace(/:(mc|w)$/, ""));
+    const fits = whole && q.type !== "choice" ? slipFit(whole.answer, tries[0].response, whole.steps, taught)?.keys ?? [] : [];
+    return { ...sd, choiceCarry, fits,
       choice: (id: string) => question(id).type === "choice",
       detects: (a: Attempt, id: string) => {
         const bug = uniqueTopicBug(a);
@@ -1913,6 +1947,24 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   // steps perform, one probe each, before the search along the relations
   const arithmetic = arithmeticRecovery(false);
   if (arithmetic) return arithmetic;
+  // right-run@1: the search below the problem stops once RIGHT_RUN questions on the skills it builds on have been answered right
+  // alone since the first try and none wrong (the problem's own calculations, step-first@1, are all asked first). The problem's
+  // own skill is then explained at once (no second try first: bounded-retry@1 keeps both returns for after an explanation), with
+  // its guided practice and its check alone, and the problem comes back. Still wrong there: the walk below goes on through every
+  // remaining support exactly as before. Why: a learner whose mistake is in the problem's own skill answered ten to thirty
+  // questions on other skills, all right, before that skill was explained.
+  if (rightRunOn() && !ownPaused && !diagPaused && !ownRepeat && (!plan || plan.kind === "unsure") && tries[0].activity !== "retention") {
+    const below = records.attempts.filter((a) => a.at > tries[0].at && a.questionId !== originalQid && independentAttempt(a) && graph.evidenceTarget(a.competency) !== ownTarget);
+    const ownLesson = records.teaching.filter((t) => graph.evidenceTarget(t.competency) === ownTarget && t.at > lastTry.at).at(-1);
+    if (below.length >= RIGHT_RUN && below.every(rightAnswer)) {
+      if (!ownTaught) {
+        const now = ownNow(OWN_NOW, reasoning, plan, "The skills this problem builds on came out right. Here is this skill itself: an explanation, then a question on your own.");
+        if (now) return now;
+        // the question like the problem came out right: the problem once more, then the search as before
+        if (tries.length === 1 && ownAlone.length && ownAlone.every(rightAnswer) && ownAlone.some((a) => likeOriginal(a.questionId))) return noGap(reasoning, plan);
+      } else if (ownLesson && !records.attempts.some((a) => a.at > ownLesson.at && independentAttempt(a) && !rightAnswer(a))) return afterOwn(reasoning, plan, OWN_NOW);
+    }
+  }
   // 2. not a supported problem, or the diagnosis is unsure: check supporting skills along the relations
   const walkList: RecoveryState["supports"] = diagPaused ? [{ id: diagPaused.competency, type: "uses", depth: 1, via: null, assessable: true }, ...supports.filter((x) => x.id !== diagPaused!.competency)] : supports;
   // return-after-repair@1 (extends return-after-support@1; the walk's counterpart of step 1's "Back to the original problem" once the

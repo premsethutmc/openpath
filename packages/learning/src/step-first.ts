@@ -36,6 +36,8 @@
  *   neighbour-fact@1    a fact answered with the multiple next to it (7 × 7 = 56) is a slip in the table, not in one fact. When the
  *                       fact is not left to ask again as a plain fact (a square has no turned-round form), the check after the
  *                       explanation is a fact next to it in the same table (7 × 8, 7 × 6), which that slip would also get wrong.
+ *   slip-fit@1          the calculations whose slip, in a well-known way, would give the learner's actual wrong answer are probed
+ *                       first (slipFit below); nothing fits: the usual order.
  *   decimal-quotient@1  a division of decimals whose result does not end (1 ÷ 4.5 = 2/9) is fraction division, like 13 ÷ 6: probed
  *                       and checked with the whole-number division that has the same result (2 ÷ 9), not taught as decimal division.
  * Only for the problem's first wrong answer (after the return, recovery goes on as before). A single-gap learner is back at the
@@ -137,18 +139,21 @@ function runningPairs<T extends Pick<Step, "op" | "inputs" | "value" | "competen
   return Math.abs(t - s.value) <= 1e-9 * Math.max(1, Math.abs(s.value)) ? out : [s];
 }
 /** the distinct keys a problem's steps would be probed on, in probing order */
-export function gapCandidates(steps: readonly Pick<Step, "op" | "inputs" | "value" | "competency" | "fractions">[], taught: Taught): Candidate[] {
+export function gapCandidates(steps: readonly Pick<Step, "op" | "inputs" | "value" | "competency" | "fractions">[], taught: Taught, first: readonly string[] = []): Candidate[] {
   const out: Candidate[] = [];
   for (const s of steps.flatMap(runningPairs)) {
     const g = stepGap(s, taught);
-    if (!g || out.some((c) => c.key === g.key) || (g.skill === MT && out.filter((c) => c.skill === MT).length >= FACT_KEYS)) continue;
+    // slip-fit@1: a fact that fits the learner's wrong answer is kept beyond FACT_KEYS
+    if (!g || out.some((c) => c.key === g.key) || (g.skill === MT && !first.includes(g.key) && out.filter((c) => c.skill === MT && !first.includes(c.key)).length >= FACT_KEYS)) continue;
     const n = nums(s)!;
     // decimal-quotient@1: probed with the whole-number division that has the same result (2 ÷ 9 for 1 ÷ 4.5)
     const same = unendingDecimalDivision(s) ? sameDivision(n[2]) : null;
     out.push({ ...g, size: Math.max(Math.abs(n[0]), Math.abs(n[1])), whole: s.op === "divide" && wholeDivision(n), ends: ends(n[2]), ...(s.op === "divide" && wholeDivision(n) ? { at: [n[0], n[1]] as [number, number] } : same ? { at: same } : {}), ...(g.skill === MT ? { fact: factOf(n) } : {}) });
   }
   const rank = (c: Candidate) => { const i = RANK.indexOf(c.skill); return i < 0 ? RANK.length : i; };
-  return out.map((c, i) => ({ c, i })).sort((x, y) => rank(x.c) - rank(y.c) || x.i - y.i).map((x) => x.c);
+  // slip-fit@1: the calculations whose slip would give the learner's wrong answer first, then the usual order
+  const fit = (c: Candidate) => { const i = first.indexOf(c.key); return i < 0 ? first.length : i; };
+  return out.map((c, i) => ({ c, i })).sort((x, y) => fit(x.c) - fit(y.c) || rank(x.c) - rank(y.c) || x.i - y.i).map((x) => x.c);
 }
 
 /** A unit factor normally needs no diagnostic. When the submitted value specifically
@@ -259,6 +264,108 @@ export function carryProbe(expected: string, submitted: string, steps: readonly 
   }
   return null;
 }
+/**
+ * slip-fit@1: which of the problem's own calculations, slipped on in a well-known way, would give the learner's actual wrong
+ * answer. Each two-number calculation of the working (running-pairs@1) is redone with one known slip (a carry or a borrow left
+ * out, a negative number subtracted or added as if it were positive, a lost minus in a product or quotient, the next multiple in
+ * the table, only the units digit multiplied, the decimal point left out, the part after a whole quotient dropped); the rest of
+ * the working is then redone from that result (by the step's declared links, otherwise by its value), and the final value is
+ * compared with what the learner wrote. The same slip made at every calculation it applies to is tried too. The keys of the
+ * calculations that fit are probed first (step order); nothing fits, or the answer is not a number the working ends in: the
+ * usual order. This only orders the probes: the original answer alone is never evidence for teaching.
+ */
+const cleanNumber = (x: number) => (Number.isFinite(x) ? Number(x.toPrecision(12)) : x);
+const nearly = (x: number, y: number) => Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(x), Math.abs(y));
+const scalar = (text: string): number | null => {
+  const t = text.trim().replace(/−/g, "-").replace(/\s+/g, "");
+  if (/^[+-]?\d+(?:\.\d+)?$/.test(t)) return Number(t);
+  const m = /^([+-]?\d+)\/(\d+)$/.exec(t);
+  return m && Number(m[2]) !== 0 ? Number(m[1]) / Number(m[2]) : null;
+};
+const places = (x: number) => { const t = String(cleanNumber(Math.abs(x))); const i = t.indexOf("."); return i < 0 || t.includes("e") ? 0 : t.length - i - 1; };
+const columns = (x: number) => String(x).split("").reverse().map(Number);
+type Slipped = (op: string, a: number, b: number, v: number) => number[];
+/** the known slips: each gives the wrong results it predicts for one calculation (none: it does not apply) */
+const KNOWN_SLIPS: Slipped[] = [
+  // a carry left out: every carry, or one
+  (op, a, b, v) => { if (op !== "add" || ![a, b].every((x) => Number.isSafeInteger(x) && x >= 0)) return []; const x = columns(a), y = columns(b); let all = ""; for (let i = 0; i < Math.max(x.length, y.length); i++) all = String(((x[i] ?? 0) + (y[i] ?? 0)) % 10) + all; return [Number(all), ...missedCarries({ op: "add", inputs: [a, b], value: v } as Step)].filter((r) => r !== v); },
+  // a borrow left out: the smaller digit taken from the larger in every column, or one borrow not paid back
+  (op, a, b, v) => { if (op !== "subtract" || ![a, b].every(Number.isSafeInteger) || b <= 0 || a <= b) return []; const x = columns(a), y = columns(b); let all = ""; const one: number[] = []; let borrow = 0; for (let i = 0; i < x.length; i++) { all = String(Math.abs(x[i] - (y[i] ?? 0))) + all; borrow = x[i] - borrow < (y[i] ?? 0) ? 1 : 0; if (borrow) one.push(v + 10 ** (i + 1)); } return [Number(all), ...one].filter((r) => r !== v); },
+  // a negative number subtracted as if it were positive; a positive number taken from a negative one by sizes
+  (op, a, b) => (op === "subtract" && b < 0 ? [a + b] : op === "subtract" && a < 0 && b > 0 ? [-(Math.abs(a) - b), Math.abs(a) - b] : []),
+  // a negative and a positive number added by adding their sizes
+  (op, a, b) => (op === "add" && a !== 0 && b !== 0 && a < 0 !== b < 0 ? [-(Math.abs(a) + Math.abs(b)), Math.abs(a) + Math.abs(b)] : []),
+  // the minus lost (or gained) in a product or quotient
+  (op, a, b, v) => ((op === "multiply" || op === "divide") && v !== 0 && (a < 0 || b < 0) ? [-v] : []),
+  // the next multiple in the same table
+  (op, a, b, v) => { const whole = [a, b, v].every(Number.isSafeInteger); if (op === "multiply" && whole && [a, b].every((x) => Math.abs(x) >= 2 && Math.abs(x) <= 12)) { const s = Math.sign(v); return [Math.abs(a) * (Math.abs(b) + 1), (Math.abs(a) + 1) * Math.abs(b), Math.abs(a) * (Math.abs(b) - 1), (Math.abs(a) - 1) * Math.abs(b)].map((r) => s * r); } return op === "divide" && whole && Math.abs(b) >= 2 && Math.abs(b) <= 12 && Math.abs(v) <= 12 ? [v + Math.sign(v), v - Math.sign(v)] : []; },
+  // only the units digit of the larger number multiplied
+  (op, a, b, v) => { if (op !== "multiply" || ![a, b].every(Number.isSafeInteger)) return []; const [lo, hi] = [Math.abs(a), Math.abs(b)].sort((x, y) => x - y); return hi >= 10 && lo >= 1 && hi % 10 !== 0 ? [Math.sign(v) * lo * (hi % 10)] : []; },
+  // the decimal point left out of a product
+  (op, a, b, v) => (op === "multiply" && places(a) + places(b) > 0 ? [cleanNumber(v * 10 ** (places(a) + places(b)))] : []),
+  // the part after the whole number of a quotient dropped
+  (op, _a, _b, v) => (op === "divide" && !isWhole(v) ? [Math.trunc(v)] : []),
+];
+export interface SlipFit { keys: string[]; fits: boolean }
+/** null: the answers are not numbers, or the working does not end in the answer (nothing can be said) */
+export function slipFit(expected: string, submitted: string, steps: readonly LinkedStep[], taught: Taught): SlipFit | null {
+  const want = scalar(expected), got = scalar(submitted);
+  if (want === null || got === null || nearly(want, got)) return null;
+  const end = steps.findLastIndex((s) => typeof s.value === "number" && nearly(s.value, want));
+  if (end < 0) return null;
+  const numeric = (s: LinkedStep) => isArithmetic(s.op) && typeof s.value === "number" && s.inputs.length >= 2 && s.inputs.every((x) => typeof x === "number" && Number.isFinite(x));
+  if (!steps.slice(0, end + 1).some(numeric)) return null;
+  const keys: string[] = [];
+  let fits = false;
+  // redo the working with `slip` applied at calculation (step `at`, running pair `pair`), or at every calculation (`at` < 0)
+  const redo = (slip: Slipped, variant: number, at: number, pair: number): { value: number | undefined; first: Pick<Step, "op" | "inputs" | "value" | "competency" | "fractions"> | null } => {
+    const changed = new Map<number, number>();
+    let first: Pick<Step, "op" | "inputs" | "value" | "competency" | "fractions"> | null = null;
+    for (let i = 0; i <= end; i++) {
+      const s = steps[i];
+      if (!numeric(s)) continue;
+      const inputs = (s.inputs as number[]).map((x, k) => {
+        const from = s.from?.[k];
+        if (s.from) { const j = from ? steps.findIndex((t) => t.id === from) : -1; return j >= 0 && changed.has(j) ? changed.get(j)! : x; }
+        for (const [j, y] of changed) if (nearly(steps[j].value as number, x)) return y;
+        return x;
+      });
+      const run = ARITHMETIC_OPS[s.op as keyof typeof ARITHMETIC_OPS].run;
+      const running = (s.op === "add" || s.op === "multiply") && inputs.length >= 3;
+      let t = running ? inputs[0] : NaN, value: number;
+      const one = (a: number, b: number, k: number) => {
+        const v = cleanNumber(run([a, b]));
+        if (at >= 0 ? at !== i || pair !== k : false) return v;
+        const r = slip(s.op, a, b, v);
+        const w = r[at >= 0 ? variant : 0];
+        if (w === undefined || nearly(w, v)) return v;
+        first ??= { op: s.op, inputs: [(s.inputs as number[]).length === 2 || !running ? (s.inputs[0] as number) : a, (s.inputs as number[]).length === 2 || !running ? (s.inputs[1] as number) : b], value: v, competency: s.competency, fractions: s.fractions };
+        return w;
+      };
+      if (running) { for (let k = 1; k < inputs.length; k++) t = one(t, inputs[k], k - 1); value = t; }
+      else if (inputs.length === 2) value = one(inputs[0], inputs[1], 0);
+      else value = cleanNumber(run(inputs));
+      if (!nearly(value, s.value as number)) changed.set(i, value);
+    }
+    return { value: changed.get(end), first };
+  };
+  const note = (r: ReturnType<typeof redo>) => {
+    if (r.value === undefined || !r.first || !nearly(r.value, got)) return;
+    fits = true;
+    const key = stepGap(r.first, taught)?.key;
+    if (key && !keys.includes(key)) keys.push(key);
+  };
+  for (const slip of KNOWN_SLIPS) {
+    for (let i = 0; i <= end; i++) {
+      const s = steps[i];
+      if (!numeric(s)) continue;
+      const pairs = (s.op === "add" || s.op === "multiply") && s.inputs.length >= 3 ? s.inputs.length - 1 : 1;
+      for (let k = 0; k < pairs; k++) for (let variant = 0; variant < 5; variant++) note(redo(slip, variant, i, k));
+    }
+    note(redo(slip, 0, -1, 0));
+  }
+  return { keys, fits };
+}
 /** the first class a skill is taught in: the learner's board syllabus (by the enrolment's curriculum) when it lists the skill,
  *  else the skill graph's own grade range */
 const firstCache = new Map<string, number | null>();
@@ -306,6 +413,8 @@ export interface StepFirstDeps extends StepCheckDeps {
   choice?: (qid: string) => boolean;
   /** A missed carry could produce the chosen option in this episode. */
   choiceCarry?: boolean;
+  /** slip-fit@1: the keys of the calculations whose known slip gives the learner's wrong answer, probed first */
+  fits?: readonly string[];
   detects?: (wrong: Attempt, check: string) => boolean;
   lessonExamples?: (lesson: LearnerRecords["teaching"][number]) => string[];
 }
@@ -495,7 +604,7 @@ export function neighbourFacts([a, b]: [number, number]): string[] {
 export function stepFirst(original: string, records: LearnerRecords, firstTryAt: string, d: StepFirstDeps, preferred?: Candidate, onlyPreferred = true): StepFirst {
   const base = original.replace(/:(mc|w)$/, "");
   const onlyKey = onlyPreferred ? preferred?.key : undefined;
-  const normal = onlyKey ? [] : gapCandidates(d.stepsOf(base), d.taught);
+  const normal = onlyKey ? [] : gapCandidates(d.stepsOf(base), d.taught, d.fits ?? []);
   const own = graph.byId.get(d.targetOf(original));
   const atBoundary = (skill: string) => {
     const support = graph.byId.get(skill);
