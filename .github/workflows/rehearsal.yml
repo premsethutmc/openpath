@@ -6,7 +6,8 @@ name: Rehearsal
 # no language model is called. Read the results with:
 #   gh run download <run id> -n rehearsal-ref-c<N> (or rehearsal-base-c<N>)
 # Each job also prints its JSON report, gzipped and base64-encoded, between REHEARSAL-JSON-BEGIN and
-# REHEARSAL-JSON-END in its log, for machines that can read job logs but not artifact storage.
+# REHEARSAL-JSON-END in its log (and its Markdown report between REHEARSAL-MD-BEGIN and REHEARSAL-MD-END), for machines
+# that can read job logs but not artifact storage.
 on:
   workflow_dispatch:
     inputs:
@@ -67,6 +68,10 @@ jobs:
           gzip -c rehearsal-out/*.v1.json | base64 -w 0
           echo
           echo REHEARSAL-JSON-END
+          echo REHEARSAL-MD-BEGIN
+          gzip -c rehearsal-out/*.md | base64 -w 0
+          echo
+          echo REHEARSAL-MD-END
       - if: steps.pick.outputs.sha != ''
         uses: actions/upload-artifact@v7
         with:
