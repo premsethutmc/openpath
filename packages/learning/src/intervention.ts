@@ -1947,24 +1947,28 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   // steps perform, one probe each, before the search along the relations
   const arithmetic = arithmeticRecovery(false);
   if (arithmetic) return arithmetic;
-  // right-run@1: the search below the problem stops once RIGHT_RUN questions on the skills it builds on have been answered right
-  // alone since the first try and none wrong (the problem's own calculations, step-first@1, are all asked first). The problem's
-  // own skill is then explained at once (no second try first: bounded-retry@1 keeps both returns for after an explanation), with
-  // its guided practice and its check alone, and the problem comes back. Still wrong there: the walk below goes on through every
-  // remaining support exactly as before. Why: a learner whose mistake is in the problem's own skill answered ten to thirty
-  // questions on other skills, all right, before that skill was explained.
-  if (rightRunOn() && !ownPaused && !diagPaused && !ownRepeat && (!plan || plan.kind === "unsure") && tries[0].activity !== "retention") {
-    const below = records.attempts.filter((a) => a.at > tries[0].at && a.questionId !== originalQid && independentAttempt(a) && graph.evidenceTarget(a.competency) !== ownTarget);
-    const ownLesson = records.teaching.filter((t) => graph.evidenceTarget(t.competency) === ownTarget && t.at > lastTry.at).at(-1);
-    if (below.length >= RIGHT_RUN && below.every(rightAnswer)) {
-      if (!ownTaught) {
-        const now = ownNow(OWN_NOW, reasoning, plan, "The skills this problem builds on came out right. Here is this skill itself: an explanation, then a question on your own.");
-        if (now) return now;
-        // the question like the problem came out right: the problem once more, then the search as before
-        if (tries.length === 1 && ownAlone.length && ownAlone.every(rightAnswer) && ownAlone.some((a) => likeOriginal(a.questionId))) return noGap(reasoning, plan);
-      } else if (ownLesson && !records.attempts.some((a) => a.at > ownLesson.at && independentAttempt(a) && !rightAnswer(a))) return afterOwn(reasoning, plan, OWN_NOW);
-    }
-  }
+  // right-run@1: the search below the problem narrows once RIGHT_RUN questions on the skills it builds on have been answered right
+  // alone since the first try and none wrong (the problem's own calculations, step-first@1, are all asked first): only the skills
+  // the problem's own working uses are still looked at; the wider relations (what those skills rest on, related skills) wait.
+  // Nothing wrong there either: the problem's own skill is explained at once (no second try first: bounded-retry@1 keeps both
+  // returns for after an explanation), with its guided practice and its check alone, and the problem comes back. Still wrong
+  // there: the walk below goes on through every remaining support exactly as before. Why: a learner whose mistake is in the
+  // problem's own skill answered ten to thirty questions on other skills, all right, before that skill was explained.
+  const below = records.attempts.filter((a) => a.at > tries[0].at && a.questionId !== originalQid && independentAttempt(a) && graph.evidenceTarget(a.competency) !== ownTarget);
+  const ownLessonSince = records.teaching.filter((t) => graph.evidenceTarget(t.competency) === ownTarget && t.at > lastTry.at).at(-1);
+  const rightRun = rightRunOn() && !ownPaused && !diagPaused && !ownRepeat && (!plan || plan.kind === "unsure") && tries[0].activity !== "retention"
+    && below.length >= RIGHT_RUN && below.every(rightAnswer);
+  // the own skill explained on this rule, its check alone not failed: its practice and check, then the problem (no wider search first)
+  const ownCycle = rightRun && !!ownLessonSince && !records.attempts.some((a) => a.at > ownLessonSince.at && independentAttempt(a) && !rightAnswer(a));
+  const narrowed = rightRun && (!ownTaught || ownCycle);
+  const ownFirst = (): RecoveryState | null => {
+    if (!narrowed) return null;
+    if (ownCycle) return afterOwn(reasoning, plan, OWN_NOW);
+    const now = ownNow(OWN_NOW, reasoning, plan, "The skills this problem builds on came out right. Here is this skill itself: an explanation, then a question on your own.");
+    if (now) return now;
+    // the question like the problem came out right: the problem once more, then the search as before
+    return tries.length === 1 && ownAlone.length && ownAlone.every(rightAnswer) && ownAlone.some((a) => likeOriginal(a.questionId)) ? noGap(reasoning, plan) : null;
+  };
   // 2. not a supported problem, or the diagnosis is unsure: check supporting skills along the relations
   const walkList: RecoveryState["supports"] = diagPaused ? [{ id: diagPaused.competency, type: "uses", depth: 1, via: null, assessable: true }, ...supports.filter((x) => x.id !== diagPaused!.competency)] : supports;
   // return-after-repair@1 (extends return-after-support@1; the walk's counterpart of step 1's "Back to the original problem" once the
@@ -1987,8 +1991,11 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
       if (!open) return { ...base, reasoning, plan, phase: "return", active: null, returningFrom: s0.id, reason: `${graph.get(s0.id).name} came out on your own after the explanation. Back to the original problem.` };
     }
   }
+  let widened = false;
   for (const s0 of walkList) {
     if (!s0.assessable) continue;
+    // right-run@1: past the skills the problem's own working uses, the own skill comes before the wider relations
+    if (narrowed && !widened && s0.type !== "uses") { const own = ownFirst(); if (own) return own; widened = true; }
     // below-before-repeat@1: before the own skill's next explanation only direct supports are looked at, one right answer each
     if (ownRepeat && (lookedFine(s0.id) || !(s0.type === "uses" || s0.depth <= 1))) continue;
     if (byStep(s0)) {
@@ -2034,6 +2041,7 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
     if (r.ms.phase === "pause") return { ...base, reasoning, plan, phase: "escalate", active: s.id, ...(r.ms.handover ? { handover: r.ms.handover } : {}), reason: `${graph.get(s.id).name}: different explanations have not clicked yet. Ask a teacher or parent; you can still try the problem again.` };
     return { ...base, reasoning, plan, phase: "support", active: s.id, reason: `${plan?.kind === "unsure" ? `${plan.why} ` : ""}${s.type === "uses" ? `This problem uses a skill that is not shown yet: ${graph.get(s.id).name}.` : s.type === "mandatory" ? `This problem rests on a skill that is not shown yet: ${graph.get(s.id).name}.` : `A related skill that is not shown yet may help: ${graph.get(s.id).name}.`} We check it first, then come back to the problem.` };
   }
+  if (narrowed && !widened) { const own = ownFirst(); if (own) return own; }
   // prereq-after-own@1: nothing below it is open either: stop for a person, as before
   if (ownPaused) return ownPaused;
   if (diagPaused) return diagPaused.stop;
