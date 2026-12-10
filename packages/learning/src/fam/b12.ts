@@ -2386,7 +2386,15 @@ export const B12: Def[] = [
     solve: ([k, x]) => {
       const v = [2 * x, x, 180 - x, 90 - x, (180 - x) / 2, x, (180 - x) / 2, 90 - x][k];
       const fact = ["angle at the centre is twice the angle at the circumference", "angle at the centre is twice the angle at the circumference", "opposite angles of a cyclic quadrilateral add up to 180°", "the angle in a semicircle is 90°", "OA = OB (radii), so the base angles are equal", "equal chords subtend equal angles at the centre", "equal chords subtend equal angles at the centre, and OC = OD (radii), so the base angles of triangle OCD are equal", "the line from the centre to the midpoint of a chord is perpendicular to the chord, so ∠OMA = 90°"][k];
-      return { steps: [st("fact", "recall", CT, [k], fact), st("compute", "evaluate", (k >= 3 && k !== 5) ? TRI : CT, [k, x], v)], answer: v };
+      // shown-arithmetic@1: the relation is worked as the subtraction, doubling or halving it is, so recovery can see a borrow in 180 − 68
+      const own = (k >= 3 && k !== 5) ? TRI : CT;
+      const work: Step[] = k === 0 ? [st("compute", "multiply", own, [2, x], v)]
+        : k === 1 ? [st("compute", "divide", own, [2 * x, 2], v)]
+        : k === 2 ? [st("compute", "subtract", own, [180, x], v)]
+        : k === 3 || k === 7 ? [st("compute", "subtract", own, [90, x], v)]
+        : k === 5 ? [st("compute", "evaluate", own, [k, x], v)]
+        : [st("rest", "subtract", own, [180, x], 180 - x), st("compute", "divide", own, [180 - x, 2], v)];
+      return { steps: [st("fact", "recall", CT, [k], fact), ...work], answer: v };
     },
     // independent: place the points on a unit circle and measure the angle numerically
     validate: ([k, x], v) => {
@@ -2430,10 +2438,15 @@ export const B12: Def[] = [
       ][k].filter((b) => b.predict !== null),
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "fact": ["A circle theorem links the angle we want to angles we know."], "compute": ["Using that fact with the given angle gives the answer."] };
+      const w: Record<string, string[]> = { "fact": ["A circle theorem links the angle we want to angles we know."], "compute": ["Using that fact with the given angle gives the answer."], "rest": ["The three angles of a triangle add up to 180°, so taking the angle at the centre away leaves the two equal base angles together."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "fact" ? `Use: ${s.value}` : `So the angle is ${s.value}°`),
+    explain: (s) => (s.id === "fact" ? `Use: ${s.value}`
+      : s.id === "rest" ? `The two base angles together: ${s.inputs[0]}° − ${s.inputs[1]}° = ${s.value}°`
+      : s.op === "multiply" ? `So the angle is ${s.inputs[0]} × ${s.inputs[1]}° = ${s.value}°`
+      : s.op === "divide" ? `So the angle is ${s.inputs[0]}° ÷ ${s.inputs[1]} = ${s.value}°`
+      : s.op === "subtract" ? `So the angle is ${s.inputs[0]}° − ${s.inputs[1]}° = ${s.value}°`
+      : `So the angle is ${s.value}°`),
     // right triangle: the right angle (C) is the bottom-left corner, side 1 the hypotenuse (the diameter AB); in the
     // isosceles triangle OAB the two radii (sides 1 and 2) meet at the top corner O
     figure: ([k, x]) => (k === 3 ? { type: "triangle", angles: ["90°", deg(x), "?"], sides: ["", "AB (diameter)", ""], right: true } : k === 4 ? { type: "triangle", angles: ["?", "", deg(x)], sides: ["", "r", "r"] } : null),

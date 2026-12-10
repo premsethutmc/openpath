@@ -145,10 +145,11 @@ const SIMP_WHY: Record<string, string[]> = { "hcf": ["To simplify, find the high
 const SIMP_SAY = { "hcf": "The highest common factor of the top and the bottom", "simplify-top": "Divide the top by their HCF", "simplify-bottom": "Divide the bottom by their HCF" };
 const vs = (v: Value) => (typeof v === "number" ? (Number.isInteger(v) ? String(v).replace(/^-/, "−") : fmt(v)) : String(v));
 /** A learner-facing sentence for an arithmetic step, with an optional label per step id. */
-const say = (labels: Record<string, string> = {}) => (s: Step) => {
+const say = (labels: Record<string, string> = {}, o: { decimals?: boolean } = {}) => (s: Step) => {
   // π is carried as the number 22/7; it is shown as the question states it, never as 3.142857142857143
   const i = s.inputs.map((x) => (typeof x === "number" ? (x === qn(PI7) ? "22/7" : par(x)) : x));
-  const v = vs(s.value);
+  // decimals: a result that ends (3014.4) is written as the decimal the question asks for, not as a fraction (15072/5)
+  const v = o.decimals && typeof s.value === "number" && !Number.isInteger(s.value) && Number.isInteger(Math.round(s.value * 1e4)) && Math.abs(s.value * 1e4 - Math.round(s.value * 1e4)) < 1e-6 ? String(s.value) : vs(s.value);
   const body =
     s.op === "multiply" ? `${i.join(" × ")} = ${v}`
     : s.op === "add" ? `${i.join(" + ")} = ${v}`
@@ -167,6 +168,15 @@ const rj = (dom: [number, number][], keep: (p: number[]) => boolean, why: string
 
 const PI7: R = [22, 7];
 const PI314: R = [157, 50];
+/**
+ * shown-arithmetic@1: π times a whole number as the learner works it, two numbers per step. With π = 3.14 it is one decimal
+ * product; with π = 22/7 the number is divided by 7 first (`id÷7`) and the quotient multiplied by 22. `n` must be a multiple of
+ * 7 when π is 22/7 (the radius is, by piFor).
+ */
+const piTimes = (id: string, competency: string, pi: R, n: number): Step[] =>
+  pi[0] === 22 && n % 7 === 0 ? [step(`${id}÷7`, "divide", competency, [n, 7], n / 7), step(id, "multiply", competency, [22, n / 7], (22 * n) / 7)]
+  : [step(id, "multiply", competency, [qn(pi), n], Number(dec(qm(pi, Q(n)))))];
+const PI_WHY: Record<string, string[]> = { "csa÷7": ["With π = 22/7, dividing by 7 first keeps the numbers small."], "base÷7": ["With π = 22/7, dividing by 7 first keeps the numbers small."], "vol÷7": ["With π = 22/7, dividing by 7 first keeps the numbers small."] };
 /** π = 22/7 when the radius is a multiple of 7 (the boards' convention), otherwise 3.14. */
 const piFor = (r: number): R => (r % 7 === 0 ? PI7 : PI314);
 const piName = (pi: R) => (pi[0] === 22 ? "22/7" : "3.14");
@@ -566,13 +576,14 @@ export const B13: Def[] = [
     solve: ([t, k, o, a]) => {
       const [r, h, l] = leg(t, k, o);
       const pi = piFor(r);
-      const steps: Step[] = [step("squares", "squares", PYTH, [r, h], r * r + h * h), step("slant", "root", PYTH, [r * r + h * h], l)];
+      // shown-arithmetic@1: each square, the sum, r × l and the product with π are steps of two numbers, so recovery can see them
+      const steps: Step[] = [step("rsq", "multiply", PYTH, [r, r], r * r), step("hsq", "multiply", PYTH, [h, h], h * h), step("squares", "add", PYTH, [r * r, h * h], r * r + h * h), step("slant", "root", PYTH, [r * r + h * h], l)];
       if (a === 0) return { steps, answer: String(l) };
       const csa = qm(pi, Q(r * l));
-      steps.push(step("csa", "multiply", CS, [piName(pi), r, l], dec(csa)));
+      steps.push(step("rl", "multiply", CS, [r, l], r * l), ...piTimes("csa", CS, pi, r * l));
       if (a === 1) return { steps, answer: dec(csa) };
       const base = qm(pi, Q(r * r));
-      steps.push(step("base", "multiply", CIRC, [piName(pi), r, r], dec(base)), step("tsa", "add", CS, [dec(csa), dec(base)], dec(qa(csa, base))));
+      steps.push(...piTimes("base", CIRC, pi, r * r), step("tsa", "add", CS, [qn(csa), qn(base)], Number(dec(qa(csa, base)))));
       return { steps, answer: dec(qa(csa, base)) };
     },
     // independent: the slant height by searching for the whole number whose square is r² + h²; the curved surface
@@ -614,10 +625,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "squares": ["The radius, the height and the slant height make a right triangle, so Pythagoras links them."], "slant": ["The square root of that sum is the slant height."], "csa": ["The curved surface of a cone opens out into a sector, whose area is π × radius × slant height."], "base": ["A closed cone also has a circle at the bottom."], "tsa": ["The total surface is the curved part plus the base."] };
+      const w: Record<string, string[]> = { "squares": ["The radius, the height and the slant height make a right triangle, so Pythagoras links them."], "slant": ["The square root of that sum is the slant height."], "csa": ["The curved surface of a cone opens out into a sector, whose area is π × radius × slant height."], "base": ["A closed cone also has a circle at the bottom."], "tsa": ["The total surface is the curved part plus the base."], "rsq": ["Pythagoras needs the square of the radius."], "hsq": ["Pythagoras needs the square of the height."], "rl": ["The curved surface is π × r × l, so multiply the radius by the slant height first."], ...PI_WHY };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ squares: "r² + h²", slant: "Slant height l", csa: "Curved surface πrl", base: "Base πr²", tsa: "Total surface area" }),
+    explain: say({ rsq: "r²", hsq: "h²", squares: "r² + h²", slant: "Slant height l", rl: "r × l", "csa÷7": "π = 22/7: divide r × l by 7 first", csa: "Curved surface πrl", "base÷7": "π = 22/7: divide r² by 7 first", base: "Base πr²", tsa: "Total surface area" }, { decimals: true }),
     domain: CONE_DOM,
     cap: 300,
     difficulty: ([, , , a]) => (a === 0 ? 1 : a === 1 ? 2 : 3),
