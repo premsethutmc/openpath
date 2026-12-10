@@ -2476,7 +2476,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:3a887b27760425111b2b2530cfa2554f02e9cac20e087313d2d065899f3ba1c8"
+     "supersedes": "sha256:3a887b27760425111b2b2530cfa2554f02e9cac20e087313d2d065899f3ba1c8",
+     "authorship": {
+      "author": "Claude",
+      "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
+     }
     }
    ]
   },
@@ -2518,7 +2522,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:a1bb8e911edb83a50b38165318d8ed32bae8915837e892aa646bcef8ec79dfd3"
+     "supersedes": "sha256:a1bb8e911edb83a50b38165318d8ed32bae8915837e892aa646bcef8ec79dfd3",
+     "authorship": {
+      "author": "Claude",
+      "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
+     }
     }
    ]
   },
@@ -2586,7 +2594,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:681bd974092b812dd2a297e4a1de5e5cb625d1ab4b054c05f484418d7730cd75"
+     "supersedes": "sha256:681bd974092b812dd2a297e4a1de5e5cb625d1ab4b054c05f484418d7730cd75",
+     "authorship": {
+      "author": "Claude",
+      "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
+     }
     }
    ]
   },
@@ -2828,7 +2840,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:0934c26d7e01b7d41afd713291bc30801a50ea5c67d6fdf3571293ec973dcaf1"
+     "supersedes": "sha256:0934c26d7e01b7d41afd713291bc30801a50ea5c67d6fdf3571293ec973dcaf1",
+     "authorship": {
+      "author": "Claude",
+      "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
+     }
     }
    ]
   },
@@ -3458,7 +3474,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:ddd504708d3f24e5460dcaa4cf413292cda56a862afd6ed95e036f08ac4faa3d"
+     "supersedes": "sha256:ddd504708d3f24e5460dcaa4cf413292cda56a862afd6ed95e036f08ac4faa3d",
+     "authorship": {
+      "author": "Claude",
+      "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
+     }
     }
    ]
   },
@@ -25547,7 +25567,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:0aa3517528d9b688a0503aeb997b1702c19d36d967c3aa7ec771b51972e50734"
+     "supersedes": "sha256:0aa3517528d9b688a0503aeb997b1702c19d36d967c3aa7ec771b51972e50734",
+     "authorship": {
+      "author": "Claude",
+      "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
+     }
     }
    ]
   },
@@ -25615,7 +25639,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:ee76ba845787e338def03587d77c005b48d06eae3f7f40e6080fb9667f9ea479"
+     "supersedes": "sha256:ee76ba845787e338def03587d77c005b48d06eae3f7f40e6080fb9667f9ea479",
+     "authorship": {
+      "author": "Claude",
+      "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
+     }
     }
    ]
   },
@@ -25699,7 +25727,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:864e4c0cc56ca45a2f4a16d536ce7a171553a4d507861218dae416b6ffaf0165"
+     "supersedes": "sha256:864e4c0cc56ca45a2f4a16d536ce7a171553a4d507861218dae416b6ffaf0165",
+     "authorship": {
+      "author": "Claude",
+      "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
+     }
     }
    ]
   },
@@ -36021,7 +36053,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:d94a62d4008f9be5b4e67619e3882b6fe1e05f7b1889de0b7c62c8db25ec3bc5"
+     "supersedes": "sha256:d94a62d4008f9be5b4e67619e3882b6fe1e05f7b1889de0b7c62c8db25ec3bc5",
+     "authorship": {
+      "author": "Claude",
+      "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
+     }
     }
    ]
   },
@@ -36105,7 +36141,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:e80ceb839df44005d96b5b579dd7ed84e3453ba3e24f2a9b0fac76f70e30fb86"
+     "supersedes": "sha256:e80ceb839df44005d96b5b579dd7ed84e3453ba3e24f2a9b0fac76f70e30fb86",
+     "authorship": {
+      "author": "Claude",
+      "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
+     }
     }
    ]
   },
@@ -36224,7 +36264,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:cabfacef0c1adb692c014830d642283589fd4a380af8f73ba6aa983003631dc3"
+     "supersedes": "sha256:cabfacef0c1adb692c014830d642283589fd4a380af8f73ba6aa983003631dc3",
+     "authorship": {
+      "author": "Claude",
+      "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
+     }
     }
    ]
   },
@@ -36540,7 +36584,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:ec36dd74a4a6a421743cc43bc1d3a29d252c0b150805eddb30344524b98012a9"
+     "supersedes": "sha256:ec36dd74a4a6a421743cc43bc1d3a29d252c0b150805eddb30344524b98012a9",
+     "authorship": {
+      "author": "Claude",
+      "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
+     }
     }
    ]
   },
@@ -45956,7 +46004,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:06e8592115b89777563048c6dfe6effe3d605ed11e28f9d5a418b15e6204e558"
+     "supersedes": "sha256:06e8592115b89777563048c6dfe6effe3d605ed11e28f9d5a418b15e6204e558",
+     "authorship": {
+      "author": "Claude",
+      "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
+     }
     }
    ]
   },
@@ -67509,7 +67561,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:1ed5e56e3e0df362dc345133b86e0d15f3556d87baa34574ed601427affa05b0"
+     "supersedes": "sha256:1ed5e56e3e0df362dc345133b86e0d15f3556d87baa34574ed601427affa05b0",
+     "authorship": {
+      "author": "Claude",
+      "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
+     }
     }
    ]
   },
@@ -67551,7 +67607,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:1b3f4c2dc41e8a243bfe2aa4aa355f59722020f2bc9c42fa29b5b7e1f50cf098"
+     "supersedes": "sha256:1b3f4c2dc41e8a243bfe2aa4aa355f59722020f2bc9c42fa29b5b7e1f50cf098",
+     "authorship": {
+      "author": "Claude",
+      "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
+     }
     }
    ]
   },
@@ -67619,7 +67679,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:f40f02da0f76575632f55e57108b9e9b4abe5fdad033ae9afedc78625aab2d50"
+     "supersedes": "sha256:f40f02da0f76575632f55e57108b9e9b4abe5fdad033ae9afedc78625aab2d50",
+     "authorship": {
+      "author": "Claude",
+      "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
+     }
     }
    ]
   },
@@ -69632,7 +69696,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:511483706044dfd4f3def07f8073f291ffb9bbadb4cb163045982560289f6874"
+     "supersedes": "sha256:511483706044dfd4f3def07f8073f291ffb9bbadb4cb163045982560289f6874",
+     "authorship": {
+      "author": "Claude",
+      "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
+     }
     }
    ]
   },
