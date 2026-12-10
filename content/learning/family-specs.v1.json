@@ -21101,7 +21101,7 @@
      }
     ]
    },
-   "fingerprint": "ece045da",
+   "fingerprint": "54d23451",
    "validation": {
     "family": "aeeuc",
     "deterministic": {
@@ -32909,7 +32909,7 @@
      }
     ]
    },
-   "fingerprint": "619a2c20",
+   "fingerprint": "30021d9b",
    "validation": {
     "family": "aicyls",
     "deterministic": {
@@ -42722,7 +42722,7 @@
      }
     ]
    },
-   "fingerprint": "4776f8b2",
+   "fingerprint": "6c018d32",
    "validation": {
     "family": "alcomp",
     "deterministic": {
@@ -43605,7 +43605,7 @@
      }
     ]
    },
-   "fingerprint": "a38f4e8e",
+   "fingerprint": "3e0e24a0",
    "validation": {
     "family": "alsum",
     "deterministic": {
@@ -43680,7 +43680,7 @@
      }
     ]
    },
-   "fingerprint": "ebf3a1cc",
+   "fingerprint": "19d2a524",
    "validation": {
     "family": "alsumr",
     "deterministic": {
@@ -44273,7 +44273,7 @@
      }
     ]
    },
-   "fingerprint": "a5a9abc1",
+   "fingerprint": "3a587d49",
    "validation": {
     "family": "alangle",
     "deterministic": {
@@ -46501,7 +46501,7 @@
      }
     ]
    },
-   "fingerprint": "8fba764e",
+   "fingerprint": "e1c5e3e1",
    "validation": {
     "family": "amcone",
     "deterministic": {
@@ -46582,7 +46582,7 @@
      }
     ]
    },
-   "fingerprint": "9f4bfad0",
+   "fingerprint": "18710257",
    "validation": {
     "family": "amconev",
     "deterministic": {
@@ -54162,7 +54162,7 @@
      }
     ]
    },
-   "fingerprint": "32a5d7d3",
+   "fingerprint": "d5ec8a59",
    "validation": {
     "family": "aorange",
     "deterministic": {
@@ -55758,7 +55758,7 @@
      }
     ]
    },
-   "fingerprint": "08891241",
+   "fingerprint": "00c57ac3",
    "validation": {
     "family": "aogpsum",
     "deterministic": {
@@ -75249,7 +75249,7 @@
      }
     ]
    },
-   "fingerprint": "763d3f64",
+   "fingerprint": "fd0e779f",
    "validation": {
     "family": "atsd",
     "deterministic": {
@@ -90198,7 +90198,7 @@
      }
     ]
    },
-   "fingerprint": "5e1a85b7",
+   "fingerprint": "d197e9d9",
    "validation": {
     "family": "cnbas",
     "deterministic": {
@@ -90285,7 +90285,7 @@
      }
     ]
    },
-   "fingerprint": "cd517a92",
+   "fingerprint": "7a16a5b6",
    "validation": {
     "family": "cntri",
     "deterministic": {
@@ -90372,7 +90372,7 @@
      }
     ]
    },
-   "fingerprint": "76ab0a47",
+   "fingerprint": "3f2d6f6d",
    "validation": {
     "family": "cnquad",
     "deterministic": {
@@ -90457,7 +90457,7 @@
      }
     ]
    },
-   "fingerprint": "7fb6d395",
+   "fingerprint": "0f470521",
    "validation": {
     "family": "cnbis",
     "deterministic": {
@@ -90526,14 +90526,14 @@
    ],
    "teach": {
     "idea": "In a right triangle, hypotenuse² = side² + side². So a right triangle with sides 2 and 1 has a hypotenuse of √5. Swing that hypotenuse down onto the number line with compasses and you have marked √5 exactly.",
-    "method": "For any positive whole n, mark AB = n and BC = 1 on the same ray. Draw a semicircle on diameter AC. The perpendicular at B meets it at D, and BD² = AB × BC = n. Transfer BD from zero onto the positive number line with compasses. A shortcut when two known lengths have squares adding to n is to construct them as perpendicular legs and transfer their hypotenuse.",
+    "method": "To mark √n: write n as a² + b² (or a² + 1 for the spiral). Take OA = a on the line, construct a perpendicular AB = b at A, and with centre O and radius OB draw an arc to the line. The point it reaches is √n.",
     "alternatives": [
      {
       "id": "swing",
       "title": "Swing the slanting side down",
       "kind": "conceptual",
       "text": [
-       "The slanting side OB may fall between whole-unit ruler marks, but compasses can carry it.",
+       "The slanting side OB cannot be measured with a ruler marked in whole units, but compasses can carry it.",
        "Open them from O to B and turn the arc down to the number line: the length stays the same, so the point is √n from 0."
       ]
      },
@@ -90543,12 +90543,12 @@
       "kind": "conceptual",
       "text": [
        "For √x: AB = x and BC = 1 on a line, a semicircle on AC, and a perpendicular at B up to the semicircle at D.",
-       "With centre O, OD is the radius (x + 1)/2 and OB = |x − 1|/2, so BD² = OD² − OB² = x."
+       "With centre O, OD is the radius (x + 1)/2 and OB = (x − 1)/2, so BD² = OD² − OB² = x."
       ]
      }
     ]
    },
-   "fingerprint": "349be805",
+   "fingerprint": "374652f7",
    "validation": {
     "family": "cnroot",
     "deterministic": {
@@ -90617,7 +90617,7 @@
    ],
    "teach": {
     "idea": "Equal steps along a ray, joined to C, and a line parallel to that join cut BC in the same ratio (the basic proportionality theorem). So the parallel through step m, when step n is joined to C, makes BC′ exactly m/n of BC.",
-    "method": "For a scale factor m/n: draw a ray BX at an acute angle below BC, mark the larger of m and n equal steps on it, join B_n to C, and draw the line through B_m parallel to B_nC to meet BC (extended if m > n) at C′. Then draw the line through C′ parallel to CA to meet BA (extended beyond A if m > n) at A′.",
+    "method": "For a scale factor m/n: draw a ray BX at an acute angle below BC, mark the larger of m and n equal steps on it, join B_n to C, and draw the line through B_m parallel to B_nC to meet BC (extended if m > n) at C′. Then draw the line through C′ parallel to CA to meet BA at A′.",
     "alternatives": [
      {
       "id": "shares",
@@ -90630,7 +90630,7 @@
      }
     ]
    },
-   "fingerprint": "1b0ef78c",
+   "fingerprint": "5da590a2",
    "validation": {
     "family": "cnscl",
     "deterministic": {

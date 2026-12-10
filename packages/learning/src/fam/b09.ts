@@ -1505,9 +1505,12 @@ export const B09: Def[] = [
     solve: ([k, h, a]) => {
       const r = q(7 * k, 2);
       const csa = qm(qm(PI7, [2 * h, 1]), r);
-      if (!a) return { steps: [step("csa", "multiply", CYL, [2, "22/7", dec(r), h], dec(csa))], answer: dec(csa) };
+      // shown-arithmetic@1: 2πrh worked two numbers at a time (2 × r, × h, ÷ 7, × 22), so recovery can see each product
+      const rn = (7 * k) / 2, d = 7 * k;
+      const curved = [step("double", "multiply", CYL, [2, rn], d), step("dh", "multiply", CYL, [d, h], d * h), step("csa÷7", "divide", CYL, [d * h, 7], k * h), step("csa", "multiply", CYL, [22, k * h], 22 * k * h)];
+      if (!a) return { steps: curved, answer: dec(csa) };
       const ends = qm(qm(PI7, [2, 1]), qm(r, r));
-      return { steps: [step("csa", "multiply", CYL, [2, "22/7", dec(r), h], dec(csa)), step("ends", "multiply", CIRC, [2, "22/7", dec(r), dec(r)], dec(ends)), step("tsa", "add", CYL, [dec(csa), dec(ends)], dec(qa(csa, ends)))], answer: dec(qa(csa, ends)) };
+      return { steps: [...curved, step("dr", "multiply", CIRC, [d, rn], d * rn), step("ends÷7", "divide", CIRC, [d * rn, 7], k * rn), step("ends", "multiply", CIRC, [22, k * rn], 22 * k * rn), step("tsa", "add", CYL, [22 * k * h, 22 * k * rn], 22 * k * h + 22 * k * rn)], answer: dec(qa(csa, ends)) };
     },
     // independent: unroll the curved surface into a rectangle (circumference π × d by height) and add the two circles as ½ × C × r each
     validate: ([k, h, a], v) => {
@@ -1531,10 +1534,14 @@ export const B09: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "csa": ["The curved surface unrolls into a rectangle: one side is the distance round the circle, the other is the height."], "ends": ["A closed cylinder also has two circles, top and bottom."], "tsa": ["The total surface is the curved part plus the two ends."] };
+      const w: Record<string, string[]> = { "csa": ["The curved surface unrolls into a rectangle: one side is the distance round the circle, the other is the height."], "ends": ["A closed cylinder also has two circles, top and bottom."], "tsa": ["The total surface is the curved part plus the two ends."], "double": ["2πrh has four numbers to multiply. Start with 2 × r, the diameter."], "dh": ["Then multiply by the height."], "csa÷7": ["π is 22/7, so divide by 7 before multiplying by 22: the numbers stay small."], "dr": ["2πr² is 2 × r × r × π. 2 × r is the diameter again; multiply it by r."], "ends÷7": ["π is 22/7, so divide by 7 before multiplying by 22."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "csa" ? `Curved surface 2πrh = ${s.inputs.join(" × ")} = ${s.value} cm²` : s.id === "ends" ? `Two circles 2πr² = ${s.inputs.join(" × ")} = ${s.value} cm²` : `Total = ${s.inputs.join(" + ")} = ${s.value} cm²`),
+    explain: (s) => (s.id === "double" ? `2 × r: ${s.inputs.join(" × ")} = ${s.value}`
+      : s.id === "dh" ? `2r × h: ${s.inputs.join(" × ")} = ${s.value}`
+      : s.id === "dr" ? `2r × r: ${s.inputs.join(" × ")} = ${s.value}`
+      : s.op === "divide" ? `π = 22/7, so divide by 7 first: ${s.inputs.join(" ÷ ")} = ${s.value}`
+      : s.id === "csa" ? `Curved surface 2πrh = ${s.inputs.join(" × ")} = ${s.value} cm²` : s.id === "ends" ? `Two circles 2πr² = ${s.inputs.join(" × ")} = ${s.value} cm²` : `Total = ${s.inputs.join(" + ")} = ${s.value} cm²`),
     domain: [[1, 6], [2, 30], [0, 1]],
     cap: 300,
     difficulty: ([k, , a]) => (!a && k % 2 === 0 ? 1 : !a ? 2 : 3),

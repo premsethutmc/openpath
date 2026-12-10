@@ -4,6 +4,51 @@
  "entries": [
   {
    "date": "2026-12-10",
+   "status": "waiting for approval",
+   "pr": 519,
+   "title": "Class 10: the app now finds a carry, borrow, tens or decimal slip hidden inside a longer problem",
+   "what": "When a Class 10 learner got a long problem wrong because of a small arithmetic slip (a dropped carry in 576 + 1024, only the units multiplied in 35 × 14, a lost decimal point in 3.14 × 960, a missed borrow in 180 − 68), the app often could not find it. The worked solution folded that arithmetic into one line, so the app had no step to ask about and sent the learner to a teacher. Now the worked solution of ten kinds of problem (circle angles, cone surface and volume, cylinder surface, the range of a quadratic, sums of series, the sum of a GP, Euclid's division, standard deviation) shows each calculation as its own line with two numbers, and the app asks one quick question on exactly that calculation, teaches it, and comes back to the problem. Open any link, get the problem wrong, and use \"Show me how\" to see the new lines.",
+   "links": [
+    {
+     "label": "Circle angles (180° − 68°)",
+     "href": "/year/#try-skill=MATH.geometry.circle-theorems"
+    },
+    {
+     "label": "Cone: slant height, surface, volume",
+     "href": "/year/#try-skill=MATH.measurement.cones-spheres"
+    },
+    {
+     "label": "Cylinder surface area",
+     "href": "/year/#try-skill=MATH.measurement.cylinder"
+    },
+    {
+     "label": "Range of a quadratic function",
+     "href": "/year/#try-skill=MATH.algebra.functions"
+    },
+    {
+     "label": "Sums of series (Σk, Σk², Σk³)",
+     "href": "/year/#try-skill=MATH.sequences.power-sums"
+    },
+    {
+     "label": "Sum of a geometric progression",
+     "href": "/year/#try-skill=MATH.algebra.geometric-sequences"
+    },
+    {
+     "label": "Euclid's division",
+     "href": "/year/#try-skill=MATH.number.euclid-algorithm"
+    },
+    {
+     "label": "Standard deviation",
+     "href": "/year/#try-skill=MATH.statistics.dispersion"
+    },
+    {
+     "label": "Class 10 rehearsal (owner)",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
    "status": "live",
    "commit": "06c60bed6d5dbb641d1cc3a60be8a7b967685e08",
    "pr": 520,

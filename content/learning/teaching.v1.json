@@ -721,7 +721,7 @@
    "kind": "card",
    "competency": "MATH.algebra.function-operations",
    "title": "Combine functions by sum, difference, product, quotient and composition",
-   "hash": "ce19ecf4",
+   "hash": "a763fcc7",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -2095,7 +2095,7 @@
    "kind": "card",
    "competency": "MATH.geometry.circle-theorems",
    "title": "Apply circle chord and angle theorems",
-   "hash": "3ed04386",
+   "hash": "965f9cd7",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -2905,7 +2905,7 @@
    "kind": "card",
    "competency": "MATH.measurement.cones-spheres",
    "title": "Calculate cone and sphere measures",
-   "hash": "fb798045",
+   "hash": "2acee462",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5182,7 +5182,7 @@
    "kind": "card",
    "competency": "MATH.sequences.power-sums",
    "title": "Sum special series of natural numbers",
-   "hash": "7c1bbdff",
+   "hash": "232fe3bb",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -9769,7 +9769,7 @@
    "kind": "help",
    "competency": "MATH.number.euclid-algorithm",
    "title": "The HCF by repeated division, step by step",
-   "hash": "363be4ea",
+   "hash": "e38a1237",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -12547,7 +12547,7 @@
    "kind": "help",
    "competency": "MATH.measurement.cylinder",
    "title": "Curved and total surface area of a cylinder",
-   "hash": "69b2d6fb",
+   "hash": "db2404b3",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14831,7 +14831,7 @@
    "kind": "help",
    "competency": "MATH.geometry.circle-theorems",
    "title": "Angles in a circle",
-   "hash": "88f1c7cc",
+   "hash": "68de9e6a",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -14878,7 +14878,7 @@
    "kind": "help",
    "competency": "MATH.algebra.function-operations",
    "title": "Evaluating a composite function",
-   "hash": "4cfe5639",
+   "hash": "db384ca3",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15511,7 +15511,7 @@
    "kind": "help",
    "competency": "MATH.sequences.power-sums",
    "title": "Sums of natural numbers, odd numbers, squares and cubes",
-   "hash": "c829bea0",
+   "hash": "5d3a0eb5",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15539,7 +15539,7 @@
    "kind": "help",
    "competency": "MATH.sequences.power-sums",
    "title": "Sums of powers that start partway",
-   "hash": "198c1b96",
+   "hash": "4835ed1e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15816,7 +15816,7 @@
    "kind": "help",
    "competency": "MATH.measurement.cones-spheres",
    "title": "Slant height and surface area of a cone",
-   "hash": "69e2025a",
+   "hash": "fa4a47e5",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15830,7 +15830,7 @@
    "kind": "help",
    "competency": "MATH.measurement.cones-spheres",
    "title": "Volume of a cone",
-   "hash": "47a20868",
+   "hash": "11a17487",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17497,7 +17497,7 @@
    "kind": "help",
    "competency": "MATH.algebra.geometric-sequences",
    "title": "The sum of the first n terms of a GP",
-   "hash": "8c6dbcea",
+   "hash": "5d8f1254",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17789,7 +17789,7 @@
    "kind": "help",
    "competency": "MATH.algebra.functions",
    "title": "The range of a quadratic function",
-   "hash": "05890099",
+   "hash": "94621b06",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -21250,7 +21250,7 @@
    "kind": "help",
    "competency": "MATH.statistics.dispersion",
    "title": "Standard deviation of raw data (exact)",
-   "hash": "ba0d9624",
+   "hash": "7c0902e5",
    "source": "rule",
    "from": "steps",
    "classes": [
