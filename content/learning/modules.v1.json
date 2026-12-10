@@ -1124,7 +1124,10 @@
       }
      ],
      "guided": "gen:auqsplit:3,-1,6,7",
-     "check": "gen:auqsplit:2,1,2,3"
+     "check": "gen:auqsplit:2,1,2,3",
+     "scope": {
+      "family": "auqsplit"
+     }
     },
     {
      "id": "requested_quantity",
