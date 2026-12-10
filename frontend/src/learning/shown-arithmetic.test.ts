@@ -50,3 +50,36 @@ test("running-pairs@1: a product or sum of three numbers is probed as its runnin
   assert.deepEqual(gapCandidates([{ op: "multiply", inputs: [9, 5, 24], value: 1000, competency: "MATH.number.inverse-proportion" }], taught), []);
   assert.ok(gapCandidates([{ op: "add", inputs: [29, 18, 6], value: 53, competency: "MATH.statistics.dispersion" }], taught).some((c) => c.key === "MA:add:carry"));
 });
+
+// shown-arithmetic@2 (Class 10 recovery, Dec 2026): eight more families whose working hid a calculation in a named step, a
+// product of three ratios, or π written as one factor 22/7.
+test("shown-arithmetic@2: the calculation the learner does is a step recovery can ask about", () => {
+  const has = (qid: string, ...want: string[]) => { const k = keys(qid); for (const w of want) assert.ok(k.includes(w), `${qid}: ${w} not among ${k.join(", ")}`); };
+  has("gen:ammen:0,4,5,5,2,1", "MT:4x5");
+  has("gen:alpsq:3,4,-2", "MT:4x4");
+  has("gen:alpsq:1,-4,2", "MA:subtract:borrow"); // 20 − 16
+  has("gen:aofclass:-3,-7,-2,2", "IM:divide:1", "IA:add:-+");
+  has("gen:alfop:3,4,-4,3,-5,3", "MT:3x4");
+  has("gen:ahgen:0,6,0", "MT:6x6");
+  has("gen:ahgen:3,9,3", "MM:1");
+  has("gen:aodom:0,6,-3", "FR:divide");
+  has("gen:asparld:5,4,3,2,12", "MA:add:carry", "MT:5x5");
+  has("gen:amfrust:2,4,1,1,6", "FR:divide"); // 21054 ÷ 7: π = 22/7 worked as × 22, then ÷ 7
+});
+
+test("shown-arithmetic@2: every arithmetic step is true, has two numbers and an explanation; the answer is the same", () => {
+  for (const fam of ["ammen", "alpsq", "aofclass", "alfop", "ahgen", "aodom", "asparld", "amfrust"]) {
+    const all = candidates(fam), every = Math.max(1, Math.floor(all.length / 60));
+    let seen = 0;
+    for (let i = 0; i < all.length; i += every) {
+      const p = problemOf(`gen:${fam}:${all[i].join(",")}`);
+      if (!p) continue;
+      seen++;
+      for (const s of p.steps) {
+        assert.equal(checkStep(s), null, `${p.id} ${s.id}: ${s.op}(${s.inputs.join(", ")}) = ${String(s.value)}`);
+        if (isArithmetic(s.op)) assert.equal(s.inputs.length, 2, `${p.id} ${s.id}: two numbers per step`);
+      }
+    }
+    assert.ok(seen >= 20, `${fam}: ${seen} questions checked`);
+  }
+});
