@@ -11980,7 +11980,7 @@
    "kind": "help",
    "competency": "MATH.geometry.pythagoras",
    "title": "Generating Pythagorean triples by a rule",
-   "hash": "7535c2e1",
+   "hash": "b8886581",
    "source": "rule",
    "from": "steps",
    "classes": [

@@ -41368,8 +41368,7 @@
      "math": [
       "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. Find the triple that contains 18 as its even member 2m. What is its largest number?",
       "2m = 18, so m = 9",
-      "m²: 9 × 9 = 81",
-      "The member asked for: 81 + 1 = 82"
+      "m² + 1 with 9: 82"
      ],
      "role": "worked-example",
      "instance": "gen:ahgen:0,9,0"
@@ -41431,8 +41430,7 @@
        "math": [
         "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. Find the triple that contains 18 as its even member 2m. What is its largest number?",
         "2m = 18, so m = 9",
-        "m²: 9 × 9 = 81",
-        "The member asked for: 81 + 1 = 82"
+        "m² + 1 with 9: 82"
        ],
        "role": "worked-example",
        "instance": "gen:ahgen:0,9,0"
@@ -41505,8 +41503,7 @@
        "math": [
         "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. Find the triple that contains 18 as its even member 2m. What is its largest number?",
         "2m = 18, so m = 9",
-        "m²: 9 × 9 = 81",
-        "The member asked for: 81 + 1 = 82"
+        "m² + 1 with 9: 82"
        ],
        "role": "worked-example",
        "instance": "gen:ahgen:0,9,0"
@@ -41566,8 +41563,7 @@
        "math": [
         "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. Find the triple that contains 18 as its even member 2m. What is its largest number?",
         "2m = 18, so m = 9",
-        "m²: 9 × 9 = 81",
-        "The member asked for: 81 + 1 = 82"
+        "m² + 1 with 9: 82"
        ],
        "role": "worked-example",
        "instance": "gen:ahgen:0,9,0"
