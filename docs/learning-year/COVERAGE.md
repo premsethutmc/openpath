@@ -11,8 +11,8 @@ One status per competency of the 200-competency graph (which is itself only a st
 | Status | Competencies |
 |---|---|
 | Complete and educator-approved | 0/347 (0%) |
-| Complete, awaiting review | 341/347 (98%) |
-| Partially supported | 6/347 (2%) |
+| Complete, awaiting review | 347/347 (100%) |
+| Partially supported | 0/347 (0%) |
 | Unsupported question type | 0/347 (0%) |
 | No content | 0/347 (0%) |
 
@@ -25,11 +25,11 @@ By grade:
 | 3 | 0 | 27 | 0 | 0 | 0 |
 | 4 | 0 | 34 | 0 | 0 | 0 |
 | 5 | 0 | 45 | 0 | 0 | 0 |
-| 6 | 0 | 38 | 1 | 0 | 0 |
-| 7 | 0 | 47 | 1 | 0 | 0 |
-| 8 | 0 | 43 | 1 | 0 | 0 |
-| 9 | 0 | 28 | 2 | 0 | 0 |
-| 10 | 0 | 45 | 1 | 0 | 0 |
+| 6 | 0 | 39 | 0 | 0 | 0 |
+| 7 | 0 | 48 | 0 | 0 | 0 |
+| 8 | 0 | 44 | 0 | 0 | 0 |
+| 9 | 0 | 30 | 0 | 0 | 0 |
+| 10 | 0 | 46 | 0 | 0 | 0 |
 | 11 | 0 | 55 | 0 | 0 | 0 |
 | 12 | 0 | 71 | 0 | 0 | 0 |
 
@@ -151,7 +151,7 @@ Every competency that has some content:
 | Convert between numerical/algebraic expressions and tree diagrams (`MATH.algebra.expression-trees`) | 6–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families agtree draft). |
 | Solve one-step equations (`MATH.algebra.linear-intro`) | 6–6 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ahone draft). |
 | Evaluate variable expressions (`MATH.algebra.variables`) | 6–6 | Complete, awaiting review | Complete; awaiting educator review (module draft; families linev draft, auvexp draft). |
-| Construct simple figures with ruler and compass (`MATH.geometry.basic-constructions`) | 6–6 | Partially supported | No question family: only the module's own questions, so a learner can run out. |
+| Construct simple figures with ruler and compass (`MATH.geometry.basic-constructions`) | 6–6 | Complete, awaiting review | Complete; awaiting educator review (module draft; families cnbas draft). |
 | Use elementary triangle properties (`MATH.geometry.triangle-properties`) | 6–6 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ahtri draft, ahext draft, ahiso draft, ahineq draft). |
 | Calculate cube and cuboid volume (`MATH.measurement.cube-volume`) | 6–6 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aicvol draft, aicap draft, aipack draft, vol draft). |
 | Calculate triangle area (`MATH.measurement.triangle-area`) | 6–6 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aitri draft, aitrih draft). |
@@ -177,7 +177,7 @@ Every competency that has some content:
 | Solve simple inequations over whole numbers or integers (`MATH.algebra.inequations-intro`) | 7–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aeineqz draft, aiint draft). |
 | Solve linear equations (`MATH.algebra.linear-equations`) | 7–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families lin draft, lboth draft, lbrk draft, auleq draft, aulwp draft). |
 | Apply triangle congruence (`MATH.geometry.congruence`) | 7–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ahcong draft, ahcfig draft). |
-| Construct triangles from sufficient data (`MATH.geometry.construction-triangles`) | 7–7 | Partially supported | No question family: only the module's own questions, so a learner can run out. |
+| Construct triangles from sufficient data (`MATH.geometry.construction-triangles`) | 7–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families cntri draft). |
 | Use angles with parallel lines (`MATH.geometry.parallel-angles`) | 7–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ahpar draft, ahparx draft, ahname draft). |
 | Apply the Baudhayana-Pythagoras theorem and its converse (`MATH.geometry.pythagoras`) | 7–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ahpyth draft, ahconv draft, ahgen draft). |
 | Decide which polygons tile the plane and create tilings (`MATH.geometry.tessellations`) | 7–7 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ahtile draft). |
@@ -205,7 +205,7 @@ Every competency that has some content:
 | Solve inverse proportion problems (`MATH.algebra.inverse-proportion`) | 8–8 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ahinv draft, ahwork draft, ahvary draft, ahman draft, ahcomp draft). |
 | Solve equations with rational coefficients (`MATH.algebra.linear-rational`) | 8–8 | Complete, awaiting review | Complete; awaiting educator review (module draft; families lneg draft, aelinw draft, ahfrac draft, ahboth draft, aiint draft). |
 | Plot points in four quadrants (`MATH.coordinate.cartesian`) | 8–8 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ahread draft, ahquad draft, ahmove draft, ahmap draft). |
-| Construct quadrilaterals, trapeziums and special quadrilaterals from sufficient data (`MATH.geometry.construction-quadrilaterals`) | 8–8 | Partially supported | No question family: only the module's own questions, so a learner can run out. |
+| Construct quadrilaterals, trapeziums and special quadrilaterals from sufficient data (`MATH.geometry.construction-quadrilaterals`) | 8–8 | Complete, awaiting review | Complete; awaiting educator review (module draft; families cnquad draft). |
 | Calculate polygon angle sums (`MATH.geometry.polygon-angles`) | 8–8 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aipolymiss draft, aipolyreg draft). |
 | Count faces, vertices and edges of polyhedra and verify Euler's formula (`MATH.geometry.polyhedra-euler`) | 8–8 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aieuler draft, aipolyc draft). |
 | Use quadrilateral angle properties (`MATH.geometry.quadrilaterals`) | 8–8 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aiquad draft, aipgram draft, aidiag draft, aiconvex draft). |
@@ -230,7 +230,7 @@ Every competency that has some content:
 | Simplify rational algebraic expressions (`MATH.algebra.rational-expressions`) | 9–11 | Complete, awaiting review | Complete; awaiting educator review (module draft; families alratl draft, alratx draft, alrop draft). |
 | Relate coordinates and geometric distances (`MATH.coordinate.distance-intro`) | 9–9 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aldist draft, almid draft, alpar draft, altri draft). |
 | Apply circle chord and angle theorems (`MATH.geometry.circle-theorems`) | 9–9 | Complete, awaiting review | Complete; awaiting educator review (module draft; families alangle draft, alchord draft, altheo draft, alcvoc draft, alnear draft, alcyc draft). |
-| Construct perpendicular and angle bisectors (`MATH.geometry.constructions-bisectors`) | 9–9 | Partially supported | No question family: only the module's own questions, so a learner can run out. |
+| Construct perpendicular and angle bisectors (`MATH.geometry.constructions-bisectors`) | 9–9 | Complete, awaiting review | Complete; awaiting educator review (module draft; families cnbis draft). |
 | Use axioms and deductive arguments (`MATH.geometry.euclidean`) | 9–9 | Complete, awaiting review | Complete; awaiting educator review (module draft; families amreason draft). |
 | Prove and apply the midpoint theorem and its converse (`MATH.geometry.midpoint-theorem`) | 9–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ammid draft, ammidc draft). |
 | Prove properties and tests of parallelograms (`MATH.geometry.parallelogram-proofs`) | 9–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families ampgx draft). |
@@ -242,7 +242,7 @@ Every competency that has some content:
 | Prove that a number is irrational (`MATH.number.irrationality-proofs`) | 9–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families airrn draft, airrs draft). |
 | Simplify radicals (`MATH.number.radicals`) | 9–9 | Complete, awaiting review | Complete; awaiting educator review (module draft; families surd draft, aesurop draft, aesurc draft, aerat draft, avfexp draft). |
 | Represent rational and irrational numbers (`MATH.number.real-numbers`) | 9–9 | Complete, awaiting review | Complete; awaiting educator review (module draft; families amrec draft, amterm draft, amplaces draft, amirr draft, amclass draft, amnline draft, amcyc draft, amdec draft, amrop draft). |
-| Construct irrational lengths such as sqrt n on the number line (`MATH.number.root-length-construction`) | 9–9 | Partially supported | No question family: only the module's own questions, so a learner can run out. |
+| Construct irrational lengths such as sqrt n on the number line (`MATH.number.root-length-construction`) | 9–9 | Complete, awaiting review | Complete; awaiting educator review (module draft; families cnroot draft). |
 | Calculate equally likely event probabilities (`MATH.probability.classical`) | 9–9 | Complete, awaiting review | Complete; awaiting educator review (module draft; families anbag draft, ancardn draft, andice draft, anaxiom draft, anncr draft). |
 | Use tree diagrams and two-way tables for compound experiments (`MATH.probability.tree-diagrams`) | 9–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families antree draft). |
 | Construct a mathematical argument (`MATH.reasoning.mathematical-argument`) | 9–9 | Complete, awaiting review | Complete; awaiting educator review (module draft; families angarr draft, anpts draft, anpow0 draft). |
@@ -264,7 +264,7 @@ Every competency that has some content:
 | Find polygon areas from coordinates (`MATH.coordinate.polygon-area`) | 10–11 | Complete, awaiting review | Complete; awaiting educator review (module draft; families altria draft, alcoll draft, alquad draft). |
 | Apply Ceva and Menelaus theorems (`MATH.geometry.ceva-menelaus`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families amceva draft, ammen draft). |
 | Use tangent properties (`MATH.geometry.circle-tangents`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families amtlen draft, amtang draft, amtquad draft, amtcount draft, amline draft, amctan draft). |
-| Construct similar figures (`MATH.geometry.scaled-construction`) | 10–10 | Partially supported | No question family: only the module's own questions, so a learner can run out. |
+| Construct similar figures (`MATH.geometry.scaled-construction`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families cnscl draft). |
 | Apply triangle similarity (`MATH.geometry.similarity`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families amsim draft, ambpt draft, amsarea draft, amsimc draft, amsimang draft, amalt draft, ambptc draft). |
 | Use transposes and symmetric/skew-symmetric decomposition (`MATH.matrices.transpose-symmetry`) | 10–12 | Complete, awaiting review | Complete; awaiting educator review (module draft; families aqsym draft, aqtrab draft). |
 | Calculate measures of combined solids (`MATH.measurement.combined-solids`) | 10–10 | Complete, awaiting review | Complete; awaiting educator review (module draft; families amcombv draft, amcombs draft, amrecast draft, amcube draft, ammodel draft). |
@@ -1516,14 +1516,20 @@ Unsupported question type (0): .
 | airrn: Irrationality proofs in numbers: the prime that clashes, and a false step | `MATH.number.irrationality-proofs` | 129 | 0 | 25/60/44 | `36456053` |
 | airrs: Irrationality proofs: the next line, and isolating the surd | `MATH.number.irrationality-proofs` | 240 | 0 | 16/112/112 | `44973ccb` |
 | asjust: Justify a step in a multi-concept solution | `MATH.reasoning.synthesis` | 277 | 0 | 12/88/177 | `f0aa3926` |
+| cnbas: What a ruler-and-compasses construction gives (Class 6) | `MATH.geometry.basic-constructions` | 135 | 0 | 64/61/10 | `d197e9d9` |
+| cntri: Constructing triangles: the next step and what it gives (Class 7) | `MATH.geometry.construction-triangles` | 400 | 0 | 213/106/81 | `7a16a5b6` |
+| cnquad: Constructing quadrilaterals: what the finished figure gives (Class 8) | `MATH.geometry.construction-quadrilaterals` | 400 | 0 | 42/326/32 | `3f2d6f6d` |
+| cnbis: Perpendicular and angle bisectors: what they give (Class 9) | `MATH.geometry.constructions-bisectors` | 96 | 0 | 28/52/16 | `0f470521` |
+| cnroot: √n on the number line: the right triangle, the spiral and the semicircle (Class 9) | `MATH.number.root-length-construction` | 135 | 0 | 60/61/14 | `374652f7` |
+| cnscl: A triangle similar to a given one at a scale factor (Class 10) | `MATH.geometry.scaled-construction` | 188 | 0 | 36/112/40 | `5da590a2` |
 
 ## Whole competency graph
 
 - Competencies (not counting micro-skills): **347**
 - With a complete learning module (validate@1): **347/347 (100%)**; with an incomplete module: 0; with none: 0
 - Modules: 347 (hand-written 24, synthesised from blueprints 323)
-- Problem families (generated questions with independent checks): 1126
-- Review registry (repository copy): draft 1469, submitted 3, changes_requested 0, rejected 0, approved 0, released 0 (families and modules)
+- Problem families (generated questions with independent checks): 1132
+- Review registry (repository copy): draft 1475, submitted 3, changes_requested 0, rejected 0, approved 0, released 0 (families and modules)
 
 | Category | Competencies |
 |---|---|

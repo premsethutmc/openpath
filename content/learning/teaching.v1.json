@@ -22875,6 +22875,82 @@
    ]
   },
   {
+   "item": "help:cnbas",
+   "kind": "help",
+   "competency": "MATH.geometry.basic-constructions",
+   "title": "What a ruler-and-compasses construction gives (Class 6)",
+   "hash": "3dee4f90",
+   "source": "rule",
+   "from": "steps",
+   "classes": [
+    "CBSE 6",
+    "ICSE 6",
+    "TN 6",
+    "CBSE 7",
+    "ICSE 7",
+    "TN 7",
+    "ICSE 8",
+    "CBSE 9",
+    "ICSE 9"
+   ]
+  },
+  {
+   "item": "help:cnbis",
+   "kind": "help",
+   "competency": "MATH.geometry.constructions-bisectors",
+   "title": "Perpendicular and angle bisectors: what they give (Class 9)",
+   "hash": "5766cd0e",
+   "source": "rule",
+   "from": "steps",
+   "classes": [
+    "CBSE 6",
+    "CBSE 7",
+    "TN 7",
+    "ICSE 8",
+    "CBSE 9",
+    "TN 9",
+    "ICSE 10"
+   ]
+  },
+  {
+   "item": "help:cnquad",
+   "kind": "help",
+   "competency": "MATH.geometry.construction-quadrilaterals",
+   "title": "Constructing quadrilaterals: what the finished figure gives (Class 8)",
+   "hash": "96d7e332",
+   "source": "rule",
+   "from": "steps",
+   "classes": [
+    "ICSE 8",
+    "TN 8",
+    "ICSE 9"
+   ]
+  },
+  {
+   "item": "help:cnroot",
+   "kind": "help",
+   "competency": "MATH.number.root-length-construction",
+   "title": "√n on the number line: the right triangle, the spiral and the semicircle (Class 9)",
+   "hash": "cfef3e5c",
+   "source": "rule",
+   "from": "steps",
+   "classes": [
+    "CBSE 9"
+   ]
+  },
+  {
+   "item": "help:cnscl",
+   "kind": "help",
+   "competency": "MATH.geometry.scaled-construction",
+   "title": "A triangle similar to a given one at a scale factor (Class 10)",
+   "hash": "ab8d6f1a",
+   "source": "rule",
+   "from": "steps",
+   "classes": [
+    "TN 10"
+   ]
+  },
+  {
    "item": "help:cnt",
    "kind": "help",
    "competency": "MATH.number.count-objects",
@@ -22885,6 +22961,20 @@
    "classes": [
     "CBSE 1",
     "ICSE 1"
+   ]
+  },
+  {
+   "item": "help:cntri",
+   "kind": "help",
+   "competency": "MATH.geometry.construction-triangles",
+   "title": "Constructing triangles: the next step and what it gives (Class 7)",
+   "hash": "dfea34e3",
+   "source": "rule",
+   "from": "steps",
+   "classes": [
+    "CBSE 7",
+    "ICSE 7",
+    "TN 10"
    ]
   },
   {

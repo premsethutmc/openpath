@@ -1282,3 +1282,31 @@ Object.assign(additionalWorkers,{
     return `[${rows.map(r=>`[${r.join(", ")}]`).join(", ")}]`;
   },
 } satisfies Record<string,Worker>);
+
+// Compass constructions (cntri, cnscl): what the construction gives, read from the prompt and worked with the learner's own
+// arithmetic; the next-step questions are read off the scale factor.
+Object.assign(additionalWorkers, {
+  cntri: ((_p, f, q) => {
+    const t = q.prompt;
+    const sss = /AB = (\d+) cm, BC = (\d+) cm and CA = (\d+) cm.*centre (A|B)\./.exec(t);
+    if (sss) return sss[4] === "B" ? sss[2] : sss[3];
+    const two = /sides of (\d+) cm and (\d+) cm/.exec(t);
+    if (two) return numeric(f("subtract", f("add", +two[1], +two[2]), 1));
+    const asa = /∠A = (\d+)° and ∠B = (\d+)°/.exec(t);
+    if (asa) return numeric(f("subtract", f("subtract", 180, +asa[1]), +asa[2]));
+    const rhs = /hypotenuse PR = (\d+) cm and side PQ = (\d+) cm/.exec(t);
+    if (rhs) { const sq = f("subtract", f("multiply", +rhs[1], +rhs[1]), f("multiply", +rhs[2], +rhs[2])); return sq > 0 ? numeric(Math.sqrt(sq)) : "?"; }
+    return "?";
+  }) as Worker,
+  cnscl: ((_p, f, q) => {
+    const k = /sides are (\d+)\/(\d+) of|sides (\d+)\/(\d+) of/.exec(q.prompt);
+    if (!k) return "?";
+    const m = +(k[1] ?? k[3]), n = +(k[2] ?? k[4]);
+    const side = /BC = (\d+) cm/.exec(q.prompt);
+    if (side) return numeric(f("multiply", f("divide", +side[1], n), m));
+    if (/How many points/.test(q.prompt)) return String(Math.max(m, n));
+    if (/join to C\?/.test(q.prompt)) return String(n);
+    if (/Through which point/.test(q.prompt)) return String(m);
+    return "?";
+  }) as Worker,
+});

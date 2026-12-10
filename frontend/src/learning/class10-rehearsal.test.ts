@@ -316,7 +316,7 @@ test("coverage: editing the prompt alters the independent result and an unseen s
 test("coverage: sample is unchanged, every family has a method, and all sampled trig and relations problems admit a wrong answer", () => {
   const plan = class10Syllabus().flatMap(skill => sampleSkill(skill, 14, 2026).map(id => ({ skill, ...screen(id) })));
   const admits = (p: typeof plan[number]) => p.slipped.some(s => s.changes);
-  assert.equal(plan.length, 644);
+  assert.equal(plan.length, 672); // 644, then 672 with the construction families (cntri, cnscl: 9 Dec 2026)
   assert.equal(plan.filter(p => p.status === "no-worker").length, 0);
   assert.equal(plan.filter(p => p.status === "worker-disagrees").length, 0);
   assert.ok(plan.filter(p => p.status === "ok").length >= 640);
