@@ -30,6 +30,14 @@
  *   the gap             a probe answered wrong alone: that skill only is taught (step-check lesson: established step:<key>),
  *                       then CHECKS fresh questions on the key alone; both right: back to the problem. A check wrong: another
  *                       explanation (up to LESSONS), then a person.
+ *   facts-after-limit@1  PROBE_LIMIT bounds the other calculations; the problem's times-table facts (at most FACT_KEYS) are still
+ *                       asked after it. Before, a problem with four other calculations never had its facts asked, and the search
+ *                       that followed took ten to thirty questions to reach the times tables, if it reached them.
+ *   neighbour-fact@1    a fact answered with the multiple next to it (7 × 7 = 56) is a slip in the table, not in one fact. When the
+ *                       fact is not left to ask again as a plain fact (a square has no turned-round form), the check after the
+ *                       explanation is a fact next to it in the same table (7 × 8, 7 × 6), which that slip would also get wrong.
+ *   decimal-quotient@1  a division of decimals whose result does not end (1 ÷ 4.5 = 2/9) is fraction division, like 13 ÷ 6: probed
+ *                       and checked with the whole-number division that has the same result (2 ÷ 9), not taught as decimal division.
  * Only for the problem's first wrong answer (after the return, recovery goes on as before). A single-gap learner is back at the
  * problem within PROBE_LIMIT + CHECKS + 1 questions after the first try. The search of a whole recovery is also capped per sitting (QUESTION_CAP): past it, the problem once more, then its own skill,
  * then a person.
@@ -465,9 +473,9 @@ function neighbouringMultiple(wrong: Attempt, d: StepFirstDeps): boolean {
  *  facts, never × 10 or below × 3 (hardFact) */
 export function neighbourFacts([a, b]: [number, number]): string[] {
   const out: { id: string; rank: number }[] = [];
-  for (const k of [1, -1, 2, -2]) for (const [x, y] of [[a, b + k], [a + k, b]]) {
+  for (const k of [1, -1, 2, -2]) for (const [x, y, moved] of [[a, b + k, b + k], [a + k, b, a + k]]) {
     if (!hardFact([x, y]) || out.some((o) => o.id === `gen:mul:${x},${y}` || o.id === `gen:mul:${y},${x}`)) continue;
-    out.push({ id: `gen:mul:${x},${y}`, rank: (Math.max(x, y) > 9 ? 10 : 0) + Math.abs(k) });
+    out.push({ id: `gen:mul:${x},${y}`, rank: (moved > 9 ? 10 : 0) + Math.abs(k) });
   }
   return out.map((o, i) => ({ ...o, i })).sort((p, q) => p.rank - q.rank || p.i - q.i).map((o) => o.id);
 }

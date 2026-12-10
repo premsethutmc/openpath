@@ -1856,15 +1856,9 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
       const ctx = investigateContext(originalQid);
       const unread = records.unresolved.filter((u) => u.context === ctx && u.at > tries[0].at &&
         exposureKey(u.questionId) === exposureKey(next)).length;
-      if (unread >= UNREADABLE_LIMIT) {
-        // unread-then-steps@1: the follow-up could not be read, so the diagnosis by follow-up stops. The exact calculations the
-        // problem's own steps perform can still be asked on their own (step-first@1): a wrong one is taught and checked, then the
-        // problem comes back. Nothing to ask there, or every one right: a person, as before. No lesson follows from the unread answers.
-        const steps = arithmeticRecovery(false);
-        if (steps) return steps;
+      if (unread >= UNREADABLE_LIMIT)
         return { ...base, reasoning: { ...reasoning, status: "uncertain", next: null }, phase: "escalate", active: null,
           reason: "I couldn't read either answer to the follow-up. Neither answer was marked. Go through this problem with a teacher or parent." };
-      }
       return { ...base, reasoning, phase: "investigate", active: null, question: next, reason: "One more question to help work out what happened. Like every answer you give on your own, it is part of your record and helps OpenPath choose what comes next." };
     }
     const matched = arithmeticRecovery(true);
