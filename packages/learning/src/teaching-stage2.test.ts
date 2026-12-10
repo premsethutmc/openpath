@@ -6,7 +6,7 @@
 import { describe, expect, test } from "bun:test";
 import { modules, needsMarking, question, type Module } from "./content";
 import { exposureKey, FAMILIES, pool, problemOf } from "./families";
-import { checkRepresentation, teachingLesson, EXEMPTIONS, evalArithmetic, falseArithmetic, GRADE8_SCOPE, lessonBlocks, ROLE_LABEL, SHOWCASE } from "./teaching-contract";
+import { familySteps, checkRepresentation, teachingLesson, EXEMPTIONS, evalArithmetic, falseArithmetic, GRADE8_SCOPE, lessonBlocks, ROLE_LABEL, SHOWCASE } from "./teaching-contract";
 
 import { teachingScopeFor } from "./teaching-presentation";
 import { modulePhasePool } from "./library";
@@ -212,4 +212,76 @@ describe("grade8-fix-platform: lesson sections", () => {
       }
     }
   }, LONG);
+});
+
+/** The worked example with its stored answer and/or its final step's value replaced. */
+const splitVerified = (id: string, change: { answer?: unknown; final?: unknown }) => {
+  const problem = problemOf(id)!;
+  const steps = "final" in change ? problem.steps.map((step, i) => (i === problem.steps.length - 1 ? { ...step, value: change.final } : step)) : problem.steps;
+  return familySteps({ ...problem, ...("answer" in change ? { answer: change.answer } : {}), steps } as never)?.worked.verified;
+};
+const SPLIT = "gen:auqsplit:1,-1,2,-3"; // (x − 1)(2x − 3) = 0: roots 1 and 3/2
+
+test("split-middle-term worked examples verify exactly two distinct signed rational roots", () => {
+  const problem = problemOf(SPLIT)!;
+  expect(problem.answer).toBe("1,3/2");
+  expect(familySteps(problem)?.worked.verified).toBe(true);
+  expect(familySteps(problemOf("gen:auqsplit:2,1,2,3")!)?.worked.verified).toBe(true);
+  // Give the worked step the same bad answer, so matching its text alone cannot pass.
+  for (const answer of ["1", "1,3,2", "1,3/0", "1,3/", "roots: 1,3/2", "1,3/2x", "1,,3/2", "1,1/1", "1,2", "1,15000000001/10000000000"]) {
+    expect(splitVerified(SPLIT, { answer, final: answer }), answer).toBe(false);
+  }
+});
+
+test("split roots: the same pair in either order and in any equal fraction is accepted", () => {
+  for (const final of ["1, 3/2", "3/2, 1", "3/2,1", "2/2, 6/4", "6/4,2/2", "+1,+3/2", "01,3/2", " 1 ,\t3/2 "]) {
+    expect(splitVerified(SPLIT, { final }), `final ${final}`).toBe(true);
+    expect(splitVerified(SPLIT, { answer: final }), `stored ${final}`).toBe(true);
+    expect(splitVerified(SPLIT, { answer: final, final }), `both ${final}`).toBe(true);
+  }
+  // negative roots, with either minus sign: (2x + 1)(2x + 3) = 0
+  for (const final of ["−3/2, −1/2", "-1/2,-3/2", "-2/4, −6/4"]) expect(splitVerified("gen:auqsplit:2,1,2,3", { final }), final).toBe(true);
+});
+
+test("split roots: a stored answer and a final step that differ fail whichever side is wrong", () => {
+  // each bad value on one side only, the other side left correct: the comparison must not pass in either direction
+  const bad = ["1", "3/2", "1,1", "3/2,3/2", "1,2/2", "3/2,6/4", "2/2,1", "1,2", "1,-3/2", "-1,3/2", "1,2/3", "1,3/2,1", "1,3/2,3/2", "", ","];
+  for (const value of bad) {
+    expect(splitVerified(SPLIT, { answer: value }), `stored ${JSON.stringify(value)}`).toBe(false);
+    expect(splitVerified(SPLIT, { final: value }), `final ${JSON.stringify(value)}`).toBe(false);
+  }
+  // two different repeated roots, one on each side: every root of each is a root of the equation, but neither is the pair
+  expect(splitVerified(SPLIT, { answer: "1,1", final: "3/2,3/2" })).toBe(false);
+  expect(splitVerified(SPLIT, { answer: "3/2,3/2", final: "1,1" })).toBe(false);
+});
+
+test("split roots: malformed input is refused on either side", () => {
+  const malformed: unknown[] = [
+    "1;3/2", "1 3/2", "1,3/2,", ",1,3/2", "1,3/-2", "1,3//2", "1,3/2/1", "1,1.5", "1.0,3/2", "1,1 1/2", "x=1,x=3/2", "1,3⁄2", "1,３/2",
+    "1e0,3/2", "0x1,3/2", "1,--3/2", "1,+-3/2", "1,3/+2", "1,3/2\n,", "(1,3/2)", "1,3/2;drop", "NaN,3/2", "Infinity,1", "1,3/0", "1/0,3/2",
+    1.5, [1, 1.5], ["1", "3/2"], null, undefined, {}, true,
+  ];
+  for (const value of malformed) {
+    expect(splitVerified(SPLIT, { final: value }), `final ${JSON.stringify(value)}`).toBe(false);
+    expect(splitVerified(SPLIT, { answer: value }), `stored ${JSON.stringify(value)}`).toBe(false);
+  }
+});
+
+test("split roots: values that only equal a root as floating-point numbers are refused", () => {
+  const collisions = [
+    "1,13510798882111489/9007199254740992", // 3/2 + 2⁻⁵³: the double nearest to it is exactly 1.5
+    "9007199254740993/9007199254740992,3/2", // 1 + 2⁻⁵³: rounds to exactly 1
+    "1,3000000000000000000001/2000000000000000000000",
+    "1,15000000001/10000000000",
+    "1,1500000000000000001/1000000000000000000",
+    "10000000000000000000000000000001/10000000000000000000000000000000,3/2",
+    "1,9007199254740993/9007199254740992", // a repeated root to a float: 1 and 1 + 2⁻⁵³
+  ];
+  for (const value of collisions) {
+    expect(splitVerified(SPLIT, { answer: value, final: value }), `both ${value}`).toBe(false);
+    expect(splitVerified(SPLIT, { answer: value }), `stored ${value}`).toBe(false);
+    expect(splitVerified(SPLIT, { final: value }), `final ${value}`).toBe(false);
+  }
+  // exact equals of enormous size are still the same numbers
+  expect(splitVerified(SPLIT, { final: "9007199254740993/9007199254740993,27021597764222979/18014398509481986" })).toBe(true);
 });
