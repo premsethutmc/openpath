@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { foundationsOf } from "../../../packages/learning/src/foundations";
 import { problemOf, whyStep } from "../../../packages/learning/src/families";
 
 test("the contradiction uses odd prime multiplicity; a repeated factor permits a counterexample", () => {
-  for (const [n, expected] of [[6, "2"], [12, "3"]] as const) {
+  for (const [n, expected] of [[6, "2"], [12, "3"], [18, "2"]] as const) {
     const problem = problemOf(`gen:airrn:0,${n}`)!;
     assert.match(problem.prompt, /smallest prime.*odd number of times/);
     assert.equal(problem.answer, expected);
@@ -35,4 +36,14 @@ test("all signed surds in the word form are expressions, including the 82 negati
   }
   assert.equal(total, 192);
   assert.equal(negative, 82);
+});
+
+test("choosing 3 for √18 explains why only 2 gives a parity contradiction", () => {
+  const lesson = foundationsOf("MATH.number.irrationality-proofs").find(f => f.lesson)!;
+  const question = lesson.rounds!.flat().find(q => q.question.includes("√18"))!;
+  assert.deepEqual(question.options, ["2", "3", "9", "18"]);
+  assert.equal(question.options[question.answer], "2");
+  const feedback = question.wrong[question.options.indexOf("3")];
+  assert.match(feedback, /exponent of 3 on the right is 2 plus an even exponent.*stays even/);
+  assert.match(feedback, /exponent of 2 is 1 plus an even exponent.*odd.*impossible in a²/);
 });

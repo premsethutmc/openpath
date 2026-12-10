@@ -47515,7 +47515,7 @@
       "why": "2 appears once in 18, an odd number of times, so the proof uses 2.",
       "wrong": [
        "",
-       "3 appears twice, so it can be shared between a and b. The odd one out is 2.",
+       "In a² = 18b², the exponent of 3 on the right is 2 plus an even exponent from b², so it stays even. That agrees with a square. The exponent of 2 is 1 plus an even exponent, so it is odd. That is impossible in a², where every prime exponent is even.",
        "9 is not prime.",
        "18 is not prime."
       ]
