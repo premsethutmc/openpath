@@ -4,7 +4,7 @@
  *   afwin   Class 6   winning strategies, the move: answer your friend's move; the first number to say in a race to a target
  *   afwhy   Class 6   winning strategies, the reason: who wins with best play; why the "make a full round" rule always works
  *   airrn   Class 9–10 irrationality proofs, in numbers: the prime that ends up dividing both a and b; a number that shows
- *                      "m divides a², so m divides a" is false when m is not prime
+ *                      "m divides a², so m divides a" can fail when m has a repeated prime factor
  *   airrs   Class 9–10 irrationality proofs, the steps: the next line of the proof that √p is irrational; isolating √p
  *   asjust  Class 12  justify a multi-concept solution: the second-derivative test, area when a curve dips below the axis,
  *                      a system by its determinant, and why checking a few cases proves nothing
@@ -542,7 +542,7 @@ export const B33: Def[] = [
       idea: "If a prime divides a², it divides a: squaring doubles each prime’s count and introduces no new primes. This also works for 6. If 6 divides a², both 2 and 3 divide a, so 6 divides a. It can fail with a repeated prime factor: 4 divides 2² but does not divide 2.",
       method: "Write n as a product of primes. Choose the smallest prime with an odd count in n. Its count in n × b² is odd, whereas its count in a² is even. For a number m with a repeated prime, a = the primes of m each taken half as often (rounded up) shows 'm divides a², so m divides a' is false.",
       alternatives: [
-        { id: "count_primes", title: "Count each prime twice", kind: "conceptual", text: ["Write a as primes, then a² has every one of them twice.", "So if a prime divides a², it was already in a.", "If 6 divides a², its distinct primes 2 and 3 both divide a, so their product divides a too.", "But 4 = 2 × 2 can divide a² = 2 × 2 when a = 2: 4 does not divide 2. A number that is not prime can fail."] },
+        { id: "count_primes", title: "Count each prime twice", kind: "conceptual", text: ["Write a as a product of primes. In a² the number of copies of each prime is doubled.", "So if a prime divides a², it was already in a.", "If 6 divides a², its distinct primes 2 and 3 both divide a, so their product divides a too.", "But 4 = 2 × 2 can divide a² = 2 × 2 when a = 2: 4 does not divide 2. A number that is not prime can fail."] },
       ],
     },
     limits: "The prime the contradiction uses, and a counterexample to the step for a non-prime; a whole proof is written and marked by an educator.",
