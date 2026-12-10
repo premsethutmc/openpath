@@ -293,7 +293,8 @@ test("E: an unseen textbook goes through the same pipeline with no new code; its
   // content expansion: constructions now have an educator-marked module (written-modules.v1.json); the tile says what
   // the content is and that no educator has reviewed it, never more
   assert.equal(bisector.content!.level, "module", "a construction skill with an educator-marked module: shown as such");
-  assert.equal(moduleFor("MATH.geometry.constructions-bisectors")!.pool, undefined, "educator-marked: no generated pool");
+  // constructions@1 (9 Dec 2026): the written module draws its practice from the cnbis family, so a learner cannot run out
+  assert.equal(moduleFor("MATH.geometry.constructions-bisectors")!.pool?.family, "cnbis", "the construction module has its generated pool");
   assert.ok(!/approved|released/i.test(bisector.content!.review), `not shown as reviewed: ${bisector.content!.review}`);
   const cov = releaseCoverage(r);
   assert.equal(cov.extracted.sections, 2);

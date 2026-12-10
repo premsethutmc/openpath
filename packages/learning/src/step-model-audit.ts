@@ -33,6 +33,8 @@ export const CLAUDE_FAMILIES: readonly string[] = [
   "apsumk", "aqking", "archain", "areccentric", "arerror", "arlinapp", "arlinapp2", "asadd3", "asaddp", "asangl", "asbayes", "ascpow",
   "aspairang", "asparl3", "asparld", "asperpd", "asplaned", "asplang", "atarc", "atarea", "atcv", "avmarked", "avpmiss", "avrem",
   "aqgst", "aqrd", "aqshare", "pint", "subst",
+  // constructions (9 Dec 2026): written to the contract from the start
+  "cnbas", "cntri", "cnquad", "cnbis", "cnroot", "cnscl",
   // 9 Dec 2026: reasoning families written to the contract (counting strategies, winning strategies, irrationality proofs, justification)
   "aacstr", "afwin", "afwhy", "airrn", "airrs", "asjust",
 ];

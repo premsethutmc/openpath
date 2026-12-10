@@ -3622,7 +3622,139 @@
       "2. With centres A and B and one radius larger than PA, draw arcs crossing at Q. — Same radius, so QA = QB.",
       "3. Join PQ. — P and Q are both the same distance from A and B, so PQ crosses AB at its middle and at a right angle: PQ ⊥ l."
      ],
-     "tip": "Use a radius bigger than PA in step 2. If it is too small, the arcs do not meet."
+     "tip": "Use a radius bigger than PA in step 2. If it is too small, the arcs do not meet.",
+     "widget": {
+      "type": "diagram",
+      "w": 320,
+      "h": 200,
+      "says": "A line l with P on it. An arc from P cuts l at A and B; equal arcs from A and from B cross at Q above P; PQ is drawn at right angles to l.",
+      "parts": [
+       {
+        "p": "segment",
+        "from": [
+         26,
+         158.36
+        ],
+        "to": [
+         294,
+         158.36
+        ]
+       },
+       {
+        "p": "arc",
+        "at": [
+         160,
+         158.36
+        ],
+        "r": 67,
+        "from": -12,
+        "to": 12
+       },
+       {
+        "p": "arc",
+        "at": [
+         160,
+         158.36
+        ],
+        "r": 67,
+        "from": 168,
+        "to": 192
+       },
+       {
+        "p": "arc",
+        "at": [
+         93,
+         158.36
+        ],
+        "r": 126.42,
+        "from": 47.9946167919165,
+        "to": 67.9946167919165,
+        "accent": false
+       },
+       {
+        "p": "arc",
+        "at": [
+         227,
+         158.36
+        ],
+        "r": 126.42,
+        "from": 112.00538320808353,
+        "to": 132.00538320808352,
+        "accent": false
+       },
+       {
+        "p": "segment",
+        "from": [
+         160,
+         158.36
+        ],
+        "to": [
+         160,
+         27.71
+        ],
+        "accent": true
+       },
+       {
+        "p": "right",
+        "at": [
+         160,
+         158.36
+        ],
+        "a": [
+         227,
+         158.36
+        ],
+        "b": [
+         160,
+         51.16
+        ]
+       },
+       {
+        "p": "point",
+        "at": [
+         160,
+         158.36
+        ],
+        "label": "P",
+        "side": "sw"
+       },
+       {
+        "p": "point",
+        "at": [
+         93,
+         158.36
+        ],
+        "label": "A",
+        "side": "s"
+       },
+       {
+        "p": "point",
+        "at": [
+         227,
+         158.36
+        ],
+        "label": "B",
+        "side": "s"
+       },
+       {
+        "p": "point",
+        "at": [
+         160,
+         51.16
+        ],
+        "label": "Q",
+        "side": "e"
+       },
+       {
+        "p": "text",
+        "at": [
+         283.95,
+         146.63
+        ],
+        "s": "l"
+       }
+      ]
+     }
     },
     {
      "title": "Worked: a square of side 5 cm",
@@ -3731,7 +3863,121 @@
       "3. Arc with centre Q, radius 5 cm. — R is also on this arc, because QR = 5 cm.",
       "4. The arcs cross at R; join PR and QR. — R is the only point (on this side) 4 cm from P and 5 cm from Q."
      ],
-     "tip": "Match each radius to the right end: the 4 cm arc goes round P because PR = 4 cm."
+     "tip": "Match each radius to the right end: the 4 cm arc goes round P because PR = 4 cm.",
+     "widget": {
+      "type": "diagram",
+      "w": 320,
+      "h": 200,
+      "says": "The base PQ of 6 cm, an arc of radius 4 cm from P and an arc of radius 5 cm from Q crossing at R, and R joined to P and Q.",
+      "parts": [
+       {
+        "p": "segment",
+        "from": [
+         65.79,
+         158.3
+        ],
+        "to": [
+         254.21,
+         158.3
+        ]
+       },
+       {
+        "p": "arc",
+        "at": [
+         65.79,
+         158.3
+        ],
+        "r": 125.62,
+        "from": 39.771133672187425,
+        "to": 71.77113367218743,
+        "accent": true
+       },
+       {
+        "p": "arc",
+        "at": [
+         254.21,
+         158.3
+        ],
+        "r": 157.02,
+        "from": 122.59037789072914,
+        "to": 154.59037789072914,
+        "accent": true
+       },
+       {
+        "p": "segment",
+        "from": [
+         65.79,
+         158.3
+        ],
+        "to": [
+         136.45,
+         54.44
+        ]
+       },
+       {
+        "p": "segment",
+        "from": [
+         254.21,
+         158.3
+        ],
+        "to": [
+         136.45,
+         54.44
+        ]
+       },
+       {
+        "p": "point",
+        "at": [
+         65.79,
+         158.3
+        ],
+        "label": "P",
+        "side": "w"
+       },
+       {
+        "p": "point",
+        "at": [
+         254.21,
+         158.3
+        ],
+        "label": "Q",
+        "side": "e"
+       },
+       {
+        "p": "point",
+        "at": [
+         136.45,
+         54.44
+        ],
+        "label": "R",
+        "side": "n"
+       },
+       {
+        "p": "text",
+        "at": [
+         160,
+         174
+        ],
+        "s": "6 cm"
+       },
+       {
+        "p": "text",
+        "at": [
+         83.84,
+         100.09
+        ],
+        "s": "4 cm"
+       },
+       {
+        "p": "text",
+        "at": [
+         214.17,
+         100.09
+        ],
+        "s": "5 cm"
+       }
+      ]
+     }
     },
     {
      "title": "When there is no triangle",
@@ -4047,7 +4293,190 @@
       "5. △APM ≅ △BPM (SAS: PA = PB, ∠APM = ∠BPM, PM common), so AM = BM and ∠AMP = ∠BMP. — CPCT",
       "6. ∠AMP + ∠BMP = 180° and they are equal, so each is 90°. — Linear pair"
      ],
-     "tip": "If the radius is half of AB or less, the arcs do not cross and there is nothing to join."
+     "tip": "If the radius is half of AB or less, the arcs do not cross and there is nothing to join.",
+     "widget": {
+      "type": "diagram",
+      "w": 320,
+      "h": 220,
+      "says": "AB of 6 cm. Arcs of the same radius from A and from B cross at P above and Q below; PQ cuts AB at its middle M at a right angle.",
+      "parts": [
+       {
+        "p": "segment",
+        "from": [
+         83.47,
+         110
+        ],
+        "to": [
+         236.53,
+         110
+        ]
+       },
+       {
+        "p": "arc",
+        "at": [
+         83.47,
+         110
+        ],
+        "r": 102.04,
+        "from": 27.409622109270856,
+        "to": 55.409622109270856,
+        "accent": false
+       },
+       {
+        "p": "arc",
+        "at": [
+         83.47,
+         110
+        ],
+        "r": 102.04,
+        "from": -55.409622109270856,
+        "to": -27.409622109270856,
+        "accent": false
+       },
+       {
+        "p": "arc",
+        "at": [
+         236.53,
+         110
+        ],
+        "r": 102.04,
+        "from": 124.59037789072914,
+        "to": 152.59037789072914,
+        "accent": false
+       },
+       {
+        "p": "arc",
+        "at": [
+         236.53,
+         110
+        ],
+        "r": 102.04,
+        "from": -152.59037789072914,
+        "to": -124.59037789072914,
+        "accent": false
+       },
+       {
+        "p": "segment",
+        "from": [
+         160,
+         42.51
+        ],
+        "to": [
+         160,
+         177.49
+        ],
+        "accent": true
+       },
+       {
+        "p": "segment",
+        "from": [
+         83.47,
+         110
+        ],
+        "to": [
+         160,
+         42.51
+        ],
+        "dashed": true
+       },
+       {
+        "p": "segment",
+        "from": [
+         236.53,
+         110
+        ],
+        "to": [
+         160,
+         42.51
+        ],
+        "dashed": true
+       },
+       {
+        "p": "right",
+        "at": [
+         160,
+         110
+        ],
+        "a": [
+         236.53,
+         110
+        ],
+        "b": [
+         160,
+         42.51
+        ]
+       },
+       {
+        "p": "segment",
+        "from": [
+         83.47,
+         110
+        ],
+        "to": [
+         160,
+         110
+        ],
+        "ticks": 1
+       },
+       {
+        "p": "segment",
+        "from": [
+         160,
+         110
+        ],
+        "to": [
+         236.53,
+         110
+        ],
+        "ticks": 1
+       },
+       {
+        "p": "point",
+        "at": [
+         83.47,
+         110
+        ],
+        "label": "A",
+        "side": "w"
+       },
+       {
+        "p": "point",
+        "at": [
+         236.53,
+         110
+        ],
+        "label": "B",
+        "side": "e"
+       },
+       {
+        "p": "point",
+        "at": [
+         160,
+         42.51
+        ],
+        "label": "P",
+        "side": "e"
+       },
+       {
+        "p": "point",
+        "at": [
+         160,
+         177.49
+        ],
+        "label": "Q",
+        "side": "e"
+       },
+       {
+        "p": "point",
+        "at": [
+         160,
+         110
+        ],
+        "label": "M",
+        "side": "se"
+       }
+      ]
+     }
     },
     {
      "title": "Worked: bisecting an angle at O",
@@ -4151,7 +4580,235 @@
       "4. Through B₃ draw a line ∥ B₅C, meeting BC at C′. — BC′/BC = BB₃/BB₅ = 3/5 (BPT)",
       "5. Through C′ draw a line ∥ CA, meeting BA at A′. — ∠BC′A′ = ∠BCA (corresponding angles), ∠B common",
       "6. △A′BC′ ~ △ABC (AA), and BC′/BC = 3/5, so every side of A′BC′ is 3/5 of the matching side."
-     ]
+     ],
+     "widget": {
+      "type": "diagram",
+      "w": 320,
+      "h": 220,
+      "says": "Triangle ABC with a ray from B below BC marked in five equal steps B₁ to B₅. B₅ is joined to C; the line through B₃ parallel to it meets BC at C′, and the line through C′ parallel to CA meets BA at A′.",
+      "parts": [
+       {
+        "p": "segment",
+        "from": [
+         82.1,
+         119.48
+        ],
+        "to": [
+         237.9,
+         119.48
+        ]
+       },
+       {
+        "p": "segment",
+        "from": [
+         82.1,
+         119.48
+        ],
+        "to": [
+         134.03,
+         26
+        ]
+       },
+       {
+        "p": "segment",
+        "from": [
+         134.03,
+         26
+        ],
+        "to": [
+         237.9,
+         119.48
+        ]
+       },
+       {
+        "p": "segment",
+        "from": [
+         82.1,
+         119.48
+        ],
+        "to": [
+         201.35,
+         194
+        ]
+       },
+       {
+        "p": "segment",
+        "from": [
+         186.7,
+         184.85
+        ],
+        "to": [
+         237.9,
+         119.48
+        ],
+        "dashed": true
+       },
+       {
+        "p": "segment",
+        "from": [
+         144.86,
+         158.7
+        ],
+        "to": [
+         175.58,
+         119.48
+        ],
+        "dashed": true,
+        "accent": true
+       },
+       {
+        "p": "segment",
+        "from": [
+         175.58,
+         119.48
+        ],
+        "to": [
+         113.26,
+         63.39
+        ],
+        "accent": true
+       },
+       {
+        "p": "point",
+        "at": [
+         82.1,
+         119.48
+        ],
+        "label": "B",
+        "side": "w"
+       },
+       {
+        "p": "point",
+        "at": [
+         134.03,
+         26
+        ],
+        "label": "A",
+        "side": "n"
+       },
+       {
+        "p": "point",
+        "at": [
+         237.9,
+         119.48
+        ],
+        "label": "C",
+        "side": "e"
+       },
+       {
+        "p": "point",
+        "at": [
+         175.58,
+         119.48
+        ],
+        "label": "C′",
+        "side": "n"
+       },
+       {
+        "p": "point",
+        "at": [
+         113.26,
+         63.39
+        ],
+        "label": "A′",
+        "side": "w"
+       },
+       {
+        "p": "point",
+        "at": [
+         103.02,
+         132.56
+        ]
+       },
+       {
+        "p": "arc",
+        "at": [
+         82.1,
+         119.48
+        ],
+        "r": 24.67,
+        "from": -42,
+        "to": -22,
+        "accent": false
+       },
+       {
+        "p": "point",
+        "at": [
+         123.94,
+         145.63
+        ]
+       },
+       {
+        "p": "arc",
+        "at": [
+         103.02,
+         132.56
+        ],
+        "r": 24.67,
+        "from": -42,
+        "to": -22,
+        "accent": false
+       },
+       {
+        "p": "point",
+        "at": [
+         144.86,
+         158.7
+        ],
+        "label": "B₃",
+        "side": "sw"
+       },
+       {
+        "p": "arc",
+        "at": [
+         123.94,
+         145.63
+        ],
+        "r": 24.67,
+        "from": -42,
+        "to": -21.999999999999996,
+        "accent": false
+       },
+       {
+        "p": "point",
+        "at": [
+         165.78,
+         171.78
+        ]
+       },
+       {
+        "p": "arc",
+        "at": [
+         144.86,
+         158.7
+        ],
+        "r": 24.67,
+        "from": -42,
+        "to": -22,
+        "accent": false
+       },
+       {
+        "p": "point",
+        "at": [
+         186.7,
+         184.85
+        ],
+        "label": "B₅",
+        "side": "sw"
+       },
+       {
+        "p": "arc",
+        "at": [
+         165.78,
+         171.78
+        ],
+        "r": 24.67,
+        "from": -42,
+        "to": -22,
+        "accent": false
+       }
+      ]
+     }
     },
     {
      "title": "Scale factor more than 1",
@@ -4253,7 +4910,159 @@
       "3. On the other side of AC, arcs of 4.5 cm from A and 6 cm from C meet at D. — △ADC by SSS",
       "4. Join AB, BC, CD, DA. — Two fixed triangles make one fixed quadrilateral"
      ],
-     "tip": "Put D on the opposite side of AC from B. On the same side, the shape folds over itself."
+     "tip": "Put D on the opposite side of AC from B. On the same side, the shape folds over itself.",
+     "widget": {
+      "type": "diagram",
+      "w": 320,
+      "h": 220,
+      "says": "The diagonal AC of 7 cm. Arcs from A and C cross at B above it, and two more arcs cross at D below it; the four sides are joined.",
+      "parts": [
+       {
+        "p": "segment",
+        "from": [
+         89.16,
+         98.86
+        ],
+        "to": [
+         230.84,
+         98.86
+        ],
+        "dashed": true
+       },
+       {
+        "p": "arc",
+        "at": [
+         89.16,
+         98.86
+        ],
+        "r": 80.97,
+        "from": 32.415308597192976,
+        "to": 56.415308597192976,
+        "accent": false
+       },
+       {
+        "p": "arc",
+        "at": [
+         230.84,
+         98.86
+        ],
+        "r": 101.21,
+        "from": 133.95226763000846,
+        "to": 157.95226763000846,
+        "accent": false
+       },
+       {
+        "p": "arc",
+        "at": [
+         89.16,
+         98.86
+        ],
+        "r": 91.09,
+        "from": -70.14456917597411,
+        "to": -46.14456917597411,
+        "accent": true
+       },
+       {
+        "p": "arc",
+        "at": [
+         230.84,
+         98.86
+        ],
+        "r": 121.45,
+        "from": -152.42878054276912,
+        "to": -128.42878054276912,
+        "accent": true
+       },
+       {
+        "p": "segment",
+        "from": [
+         89.16,
+         98.86
+        ],
+        "to": [
+         146.99,
+         42.2
+        ]
+       },
+       {
+        "p": "segment",
+        "from": [
+         146.99,
+         42.2
+        ],
+        "to": [
+         230.84,
+         98.86
+        ]
+       },
+       {
+        "p": "segment",
+        "from": [
+         230.84,
+         98.86
+        ],
+        "to": [
+         137.23,
+         176.23
+        ]
+       },
+       {
+        "p": "segment",
+        "from": [
+         137.23,
+         176.23
+        ],
+        "to": [
+         89.16,
+         98.86
+        ]
+       },
+       {
+        "p": "point",
+        "at": [
+         89.16,
+         98.86
+        ],
+        "label": "A",
+        "side": "w"
+       },
+       {
+        "p": "point",
+        "at": [
+         230.84,
+         98.86
+        ],
+        "label": "C",
+        "side": "e"
+       },
+       {
+        "p": "point",
+        "at": [
+         146.99,
+         42.2
+        ],
+        "label": "B",
+        "side": "n"
+       },
+       {
+        "p": "point",
+        "at": [
+         137.23,
+         176.23
+        ],
+        "label": "D",
+        "side": "s"
+       },
+       {
+        "p": "text",
+        "at": [
+         160,
+         92.79
+        ],
+        "s": "7 cm"
+       }
+      ]
+     }
     },
     {
      "title": "Worked: a trapezium",
@@ -4466,7 +5275,151 @@
       "4. With centre O and radius OB, draw an arc to meet the number line at P. — OP = OB (radii)",
       "5. P is the point √10."
      ],
-     "tip": "Centre the arc at O (0), not at A; centring at A gives the point 4."
+     "tip": "Centre the arc at O (0), not at A; centring at A gives the point 4.",
+     "widget": {
+      "type": "diagram",
+      "w": 320,
+      "h": 160,
+      "says": "A number line from 0 to 4 with O at 0 and A at 3. AB of 1 unit stands at right angles at A; OB is joined, and an arc from O through B comes down to the line at P, a little past 3.",
+      "parts": [
+       {
+        "p": "segment",
+        "from": [
+         26,
+         95.54
+        ],
+        "to": [
+         294,
+         95.54
+        ]
+       },
+       {
+        "p": "text",
+        "at": [
+         47.44,
+         118.06
+        ],
+        "s": "0"
+       },
+       {
+        "p": "text",
+        "at": [
+         101.04,
+         118.06
+        ],
+        "s": "1"
+       },
+       {
+        "p": "text",
+        "at": [
+         154.64,
+         118.06
+        ],
+        "s": "2"
+       },
+       {
+        "p": "text",
+        "at": [
+         208.24,
+         118.06
+        ],
+        "s": "3"
+       },
+       {
+        "p": "text",
+        "at": [
+         261.84,
+         118.06
+        ],
+        "s": "4"
+       },
+       {
+        "p": "segment",
+        "from": [
+         208.24,
+         95.54
+        ],
+        "to": [
+         208.24,
+         41.94
+        ]
+       },
+       {
+        "p": "right",
+        "at": [
+         208.24,
+         95.54
+        ],
+        "a": [
+         47.44,
+         95.54
+        ],
+        "b": [
+         208.24,
+         41.94
+        ]
+       },
+       {
+        "p": "segment",
+        "from": [
+         47.44,
+         95.54
+        ],
+        "to": [
+         208.24,
+         41.94
+        ],
+        "dashed": true
+       },
+       {
+        "p": "arc",
+        "at": [
+         47.44,
+         95.54
+        ],
+        "r": 169.5,
+        "from": 0,
+        "to": 18.43494882292201,
+        "accent": true
+       },
+       {
+        "p": "point",
+        "at": [
+         47.44,
+         95.54
+        ],
+        "label": "O",
+        "side": "nw"
+       },
+       {
+        "p": "point",
+        "at": [
+         208.24,
+         95.54
+        ],
+        "label": "A",
+        "side": "nw"
+       },
+       {
+        "p": "point",
+        "at": [
+         208.24,
+         41.94
+        ],
+        "label": "B",
+        "side": "n"
+       },
+       {
+        "p": "point",
+        "at": [
+         216.94,
+         95.54
+        ],
+        "label": "P",
+        "side": "ne"
+       }
+      ]
+     }
     },
     {
      "title": "The square-root spiral",

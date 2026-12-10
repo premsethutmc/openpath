@@ -186,16 +186,18 @@ function anglesOf(v: V): { label: string; deg: number }[] | null {
   if (A.length < 2 || A.length > 4 || !A.every((x) => x && typeof x.label === "string" && x.label.trim() && Number.isFinite(x.deg) && x.deg > 0 && x.deg <= 360)) return null;
   return new Set(A.map((x) => x.label)).size === A.length ? A : null;
 }
-/** diagram@1: a labelled drawing made of points, segments, circles and curves, placed in a box of w by h (300 by 200 unless
+/** diagram@1: a labelled drawing made of points, segments, circles, compass arcs and curves, placed in a box of w by h (300 by 200 unless
  * given). It is checked before it is drawn, so a diagram cannot show what is not true: a right-angle mark is refused unless
  * its two arms really are at 90°, and segments carrying the same equal-length marks (ticks) must really be equal in length.
- * `says` is the same picture in words. */
+ * `says` is the same picture in words. An arc is part of a circle, as compasses draw it: centre `at`, radius `r`, from angle
+ * `from` to angle `to` in degrees, turning anticlockwise as seen on the screen (0° points right, 90° up). */
 type Pt = [number, number];
 export type DiagramPart =
   | { p: "point"; at: Pt; label?: string; side?: "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw"; hollow?: boolean }
   | { p: "segment"; from: Pt; to: Pt; dashed?: boolean; accent?: boolean; arrow?: boolean | "both"; ticks?: 1 | 2 | 3 }
   | { p: "circle"; at: Pt; r: number; dashed?: boolean }
   | { p: "ellipse"; at: Pt; rx: number; ry: number }
+  | { p: "arc"; at: Pt; r: number; from: number; to: number; accent?: boolean }
   | { p: "right"; at: Pt; a: Pt; b: Pt }
   | { p: "polygon"; points: Pt[]; fill?: boolean }
   | { p: "curve"; points: Pt[]; accent?: boolean }
@@ -221,7 +223,12 @@ export function diagramProblems(v: V): string[] {
       if (q.ticks !== undefined) { if (![1, 2, 3].includes(q.ticks)) bad("ticks are 1, 2 or 3"); else ticked.set(q.ticks, [...(ticked.get(q.ticks) ?? []), len]); }
     } else if (q.p === "circle") { if (!pt(q.at) || !pos(q.r) || q.at[0] - q.r < 0 || q.at[0] + q.r > w || q.at[1] - q.r < 0 || q.at[1] + q.r > h) bad("does not fit in the box"); }
     else if (q.p === "ellipse") { if (!pt(q.at) || !pos(q.rx) || !pos(q.ry) || q.at[0] - q.rx < 0 || q.at[0] + q.rx > w || q.at[1] - q.ry < 0 || q.at[1] + q.ry > h) bad("does not fit in the box"); }
-    else if (q.p === "right") {
+    else if (q.p === "arc") {
+      if (!pt(q.at) || !pos(q.r) || !Number.isFinite(q.from) || !Number.isFinite(q.to)) return bad("needs a centre in the box, a radius and two angles");
+      if (q.r < 3) bad("is too small to see");
+      if (!(q.to > q.from && q.to - q.from <= 360)) bad("turns from its first angle to a larger one, at most 360° further");
+      else if (!arcPoints(q).every(pt)) bad("does not fit in the box");
+    } else if (q.p === "right") {
       if (!pt(q.at) || !pt(q.a) || !pt(q.b)) return bad("is outside the box");
       const [ax, ay, bx, by] = [q.a[0] - q.at[0], q.a[1] - q.at[1], q.b[0] - q.at[0], q.b[1] - q.at[1]];
       const la = Math.hypot(ax, ay), lb = Math.hypot(bx, by);
@@ -234,6 +241,12 @@ export function diagramProblems(v: V): string[] {
   return out;
 }
 const diagramOk = (v: V) => diagramProblems(v).length === 0;
+/** Points along an arc (every 5° and both ends), as drawn on the screen: y grows downwards, so up is −sin. */
+const arcAt = (q: { at: Pt; r: number }, deg: number): Pt => [q.at[0] + q.r * Math.cos((deg * Math.PI) / 180), q.at[1] - q.r * Math.sin((deg * Math.PI) / 180)];
+const arcPoints = (q: { at: Pt; r: number; from: number; to: number }): Pt[] => {
+  const n = Math.max(2, Math.ceil((q.to - q.from) / 5));
+  return Array.from({ length: n + 1 }, (_, i) => arcAt(q, q.from + ((q.to - q.from) * i) / n));
+};
 function diagramMarks(v: V): Mark[] {
   const out: Mark[] = [];
   const r2 = (n: number) => Math.round(n * 100) / 100;
@@ -242,7 +255,13 @@ function diagramMarks(v: V): Mark[] {
     if (q.p === "polygon") out.push(mk("polygon", { points: q.points.map((a) => a.join(",")).join(" "), fill: q.fill ? SOFT : "none", stroke: INK, strokeWidth: 2 }));
     else if (q.p === "circle") out.push(mk("circle", { cx: q.at[0], cy: q.at[1], r: q.r, fill: "none", stroke: INK, strokeWidth: 2, ...(q.dashed ? { strokeDasharray: "5 4" } : {}) }));
     else if (q.p === "ellipse") out.push(mk("ellipse", { cx: q.at[0], cy: q.at[1], rx: q.rx, ry: q.ry, fill: "none", stroke: INK, strokeWidth: 2 }));
-    else if (q.p === "curve") out.push(mk("polyline", { points: q.points.map((a) => a.join(",")).join(" "), fill: "none", stroke: q.accent ? ACC : INK, strokeWidth: 2.5 }));
+    else if (q.p === "arc") {
+      // a full turn is two half arcs (one SVG arc cannot start and end at the same point)
+      const half = q.to - q.from > 180 ? [[q.from, (q.from + q.to) / 2], [(q.from + q.to) / 2, q.to]] : [[q.from, q.to]];
+      const [x0, y0] = arcAt(q, q.from);
+      const d = `M ${r2(x0)} ${r2(y0)}` + half.map(([, b]) => { const [x, y] = arcAt(q, b); return ` A ${q.r} ${q.r} 0 0 0 ${r2(x)} ${r2(y)}`; }).join("");
+      out.push(mk("path", { d, fill: "none", stroke: q.accent ? ACC : INK, strokeWidth: 1.5 }));
+    } else if (q.p === "curve") out.push(mk("polyline", { points: q.points.map((a) => a.join(",")).join(" "), fill: "none", stroke: q.accent ? ACC : INK, strokeWidth: 2.5 }));
     else if (q.p === "segment") {
       const c = q.accent ? ACC : INK;
       out.push(mk("line", { x1: q.from[0], y1: q.from[1], x2: q.to[0], y2: q.to[1], stroke: c, strokeWidth: 2, ...(q.dashed ? { strokeDasharray: "5 4" } : {}) }));

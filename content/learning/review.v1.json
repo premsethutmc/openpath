@@ -37038,6 +37038,111 @@
    ]
   },
   {
+   "item": "family:cnbas",
+   "kind": "family",
+   "competency": "MATH.geometry.basic-constructions",
+   "family": "cnbas",
+   "version": "1.0.0",
+   "origin": "family",
+   "author": "OpenPath engineering (generator code, written with AI assistance)",
+   "contentHash": "d197e9d9",
+   "state": "draft",
+   "history": [
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T12:21:14.475Z",
+     "contentHash": "d197e9d9",
+     "note": "added"
+    }
+   ]
+  },
+  {
+   "item": "family:cnbis",
+   "kind": "family",
+   "competency": "MATH.geometry.constructions-bisectors",
+   "family": "cnbis",
+   "version": "1.0.0",
+   "origin": "family",
+   "author": "OpenPath engineering (generator code, written with AI assistance)",
+   "contentHash": "0f470521",
+   "state": "draft",
+   "history": [
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T12:21:14.475Z",
+     "contentHash": "0f470521",
+     "note": "added"
+    }
+   ]
+  },
+  {
+   "item": "family:cnquad",
+   "kind": "family",
+   "competency": "MATH.geometry.construction-quadrilaterals",
+   "family": "cnquad",
+   "version": "1.0.0",
+   "origin": "family",
+   "author": "OpenPath engineering (generator code, written with AI assistance)",
+   "contentHash": "3f2d6f6d",
+   "state": "draft",
+   "history": [
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T12:21:14.475Z",
+     "contentHash": "3f2d6f6d",
+     "note": "added"
+    }
+   ]
+  },
+  {
+   "item": "family:cnroot",
+   "kind": "family",
+   "competency": "MATH.number.root-length-construction",
+   "family": "cnroot",
+   "version": "1.0.0",
+   "origin": "family",
+   "author": "OpenPath engineering (generator code, written with AI assistance)",
+   "contentHash": "374652f7",
+   "state": "draft",
+   "history": [
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T12:21:14.475Z",
+     "contentHash": "374652f7",
+     "note": "added"
+    }
+   ]
+  },
+  {
+   "item": "family:cnscl",
+   "kind": "family",
+   "competency": "MATH.geometry.scaled-construction",
+   "family": "cnscl",
+   "version": "1.0.0",
+   "origin": "family",
+   "author": "OpenPath engineering (generator code, written with AI assistance)",
+   "contentHash": "5da590a2",
+   "state": "draft",
+   "history": [
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T12:21:14.475Z",
+     "contentHash": "5da590a2",
+     "note": "added"
+    }
+   ]
+  },
+  {
    "item": "family:cnt",
    "kind": "family",
    "competency": "MATH.number.count-objects",
@@ -37063,6 +37168,27 @@
      "at": "2026-10-19T20:28:43.280Z",
      "contentHash": "d737e7c0",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    }
+   ]
+  },
+  {
+   "item": "family:cntri",
+   "kind": "family",
+   "competency": "MATH.geometry.construction-triangles",
+   "family": "cntri",
+   "version": "1.0.0",
+   "origin": "family",
+   "author": "OpenPath engineering (generator code, written with AI assistance)",
+   "contentHash": "7a16a5b6",
+   "state": "draft",
+   "history": [
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T12:21:14.475Z",
+     "contentHash": "7a16a5b6",
+     "note": "added"
     }
    ]
   },
@@ -47629,7 +47755,7 @@
    "competency": "MATH.geometry.basic-constructions",
    "origin": "authored",
    "author": "OpenPath (written with AI assistance; not educator-reviewed)",
-   "contentHash": "43122d34",
+   "contentHash": "3b99beae",
    "state": "draft",
    "history": [
     {
@@ -47639,6 +47765,14 @@
      "at": "2026-10-19T20:28:43.280Z",
      "contentHash": "43122d34",
      "note": "added"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T12:21:14.475Z",
+     "contentHash": "3b99beae",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
   },
@@ -47999,7 +48133,7 @@
    "competency": "MATH.geometry.construction-quadrilaterals",
    "origin": "authored",
    "author": "OpenPath (written with AI assistance; not educator-reviewed)",
-   "contentHash": "e01f992e",
+   "contentHash": "fee02ce4",
    "state": "draft",
    "history": [
     {
@@ -48017,6 +48151,14 @@
      "at": "2026-11-26T17:05:26.047Z",
      "contentHash": "e01f992e",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T12:21:14.475Z",
+     "contentHash": "fee02ce4",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
   },
@@ -48026,7 +48168,7 @@
    "competency": "MATH.geometry.construction-triangles",
    "origin": "authored",
    "author": "OpenPath (written with AI assistance; not educator-reviewed)",
-   "contentHash": "f88cbb30",
+   "contentHash": "cb47d88a",
    "state": "draft",
    "history": [
     {
@@ -48044,6 +48186,14 @@
      "at": "2026-11-26T17:05:26.047Z",
      "contentHash": "f88cbb30",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T12:21:14.475Z",
+     "contentHash": "cb47d88a",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
   },
@@ -48053,7 +48203,7 @@
    "competency": "MATH.geometry.constructions-bisectors",
    "origin": "authored",
    "author": "OpenPath (written with AI assistance; not educator-reviewed)",
-   "contentHash": "2ac9088e",
+   "contentHash": "6f69fc84",
    "state": "draft",
    "history": [
     {
@@ -48063,6 +48213,14 @@
      "at": "2026-10-19T20:28:43.280Z",
      "contentHash": "2ac9088e",
      "note": "added"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T12:21:14.475Z",
+     "contentHash": "6f69fc84",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
   },
@@ -49299,7 +49457,7 @@
    "competency": "MATH.geometry.scaled-construction",
    "origin": "authored",
    "author": "OpenPath (written with AI assistance; not educator-reviewed)",
-   "contentHash": "50057d73",
+   "contentHash": "1c2c3c1d",
    "state": "draft",
    "history": [
     {
@@ -49324,6 +49482,14 @@
      "role": "engineer",
      "at": "2026-11-26T17:05:26.047Z",
      "contentHash": "50057d73",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T12:21:14.475Z",
+     "contentHash": "1c2c3c1d",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -59145,7 +59311,7 @@
    "competency": "MATH.number.root-length-construction",
    "origin": "authored",
    "author": "OpenPath (written with AI assistance; not educator-reviewed)",
-   "contentHash": "2d428eba",
+   "contentHash": "9c6f54dc",
    "state": "draft",
    "history": [
     {
@@ -59162,6 +59328,14 @@
      "role": "engineer",
      "at": "2026-11-26T17:05:26.047Z",
      "contentHash": "2d428eba",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-09T12:21:14.475Z",
+     "contentHash": "9c6f54dc",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
