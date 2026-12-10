@@ -1435,7 +1435,8 @@ export const B20: Def[] = [
       const M = sdM(p);
       const [k, m] = sqf(M);
       const ans = surdQ(k, 6, m);
-      return { steps: [st("mean", "divide", MEAN, [p.reduce((a, b) => a + b, 0), 6], meanOf(p)), st("var", "divide", DISP, [M, 36], M / 36), st("sd", "root", SURDS, [F(M / 36)], ans)], answer: ans };
+      // shown-arithmetic@1: the six numbers are added two at a time (a running total), so recovery can see each sum and its carry
+      return { steps: [...runningSteps("total", "add", MEAN, p, { part: "total-sum" }), st("mean", "divide", MEAN, [p.reduce((a, b) => a + b, 0), 6], meanOf(p)), st("var", "divide", DISP, [M, 36], M / 36), st("sd", "root", SURDS, [F(M / 36)], ans)], answer: ans };
     },
     // independent: squared deviations from the decimal mean, then a numerical square root
     validate: (p, v) => {
@@ -1456,12 +1457,12 @@ export const B20: Def[] = [
     distractors: (p) => [rootS(sdM(p)), fracRoot(sdM(p), 6)],
     variants: (p) => [p.map((x) => x + 1)].filter((q) => inBox(q, D_SD)),
     stepWhy: (s) =>
-      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
+      ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? (/^total/.test(s.id) ? ["The mean needs the total of the data. Adding two numbers at a time keeps a running total."] : null))({
         "mean": ["Standard deviation measures spread about the mean, so find the mean first."],
         "var": ["Square each distance from the mean, so that distances above and below do not cancel, and average them. That is the variance."],
         "sd": ["The variance is in squared units, so take the square root to get back to the units of the data."],
       }),
-    explain: (s) => (s.id === "mean" ? `x̄ = ${s.inputs[0]}/6 = ${F(Number(s.value))}` : s.id === "var" ? `σ² = Σ(x − x̄)²/6 = ${F(Number(s.value))}` : `σ = √(${s.inputs[0]}) = ${s.value}`),
+    explain: (s) => (/^total/.test(s.id) ? `${s.id === "total" ? "The total" : "Running total"}: ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "mean" ? `x̄ = ${s.inputs[0]}/6 = ${F(Number(s.value))}` : s.id === "var" ? `σ² = Σ(x − x̄)²/6 = ${F(Number(s.value))}` : `σ = √(${s.inputs[0]}) = ${s.value}`),
     domain: D_SD,
     keep: K_SD,
     cap: 400,

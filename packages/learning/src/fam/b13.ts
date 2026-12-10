@@ -672,9 +672,10 @@ export const B13: Def[] = [
     solve: ([t, k, o, g]) => {
       const [r, h, l] = leg(t, k, o);
       const pi = piFor(r);
-      const steps: Step[] = g ? [step("height", "root", PYTH, [`${l}² − ${r}² = ${l * l - r * r}`], h)] : [];
+      // shown-arithmetic@1: ⅓πr²h worked two numbers at a time (r², × h, × π, ÷ 3), so recovery can see each product
+      const steps: Step[] = g ? [step("lsq", "multiply", PYTH, [l, l], l * l), step("rsq", "multiply", PYTH, [r, r], r * r), step("hsq", "subtract", PYTH, [l * l, r * r], l * l - r * r), step("height", "root", PYTH, [l * l - r * r], h)] : [step("rsq", "multiply", CS, [r, r], r * r)];
       const V = qm(qm(pi, Q(r * r * h)), q(1, 3));
-      steps.push(step("volume", "third", CS, [piName(pi), `${r}²`, h], dec(V)));
+      steps.push(step("r2h", "multiply", CS, [r * r, h], r * r * h), ...piTimes("vol", CS, pi, r * r * h), step("volume", "divide", CS, [qn(qm(pi, Q(r * r * h))), 3], /^-?[\d.]+$/.test(dec(V)) ? Number(dec(V)) : dec(V)));
       return { steps, answer: dec(V) };
     },
     // independent: add up thin circular slices from the base to the tip (Simpson's rule)
@@ -702,10 +703,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "volume": ["A cone holds exactly one third of the cylinder with the same base and height."], "height": ["The radius, height and slant height make a right triangle, so Pythagoras gives the height."] };
+      const w: Record<string, string[]> = { "volume": ["A cone holds exactly one third of the cylinder with the same base and height."], "height": ["The radius, height and slant height make a right triangle, so Pythagoras gives the height."], "lsq": ["Pythagoras needs the square of the slant height."], "rsq": ["The square of the radius is needed next."], "hsq": ["The slant height is the longest side, so the height squared is l² − r²."], "r2h": ["πr²h is the cylinder with the same base and height. Multiply r² by the height first."], "vol": ["Then multiply by π."], ...PI_WHY };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ height: "Height h", volume: "Volume ⅓πr²h" }),
+    explain: say({ lsq: "l²", rsq: "r²", hsq: "h² = l² − r²", height: "Height h", r2h: "r² × h", "vol÷7": "π = 22/7: divide r² × h by 7 first", vol: "πr²h", volume: "Volume ⅓πr²h: divide by 3" }, { decimals: true }),
     domain: CONEV_DOM,
     cap: 300,
     difficulty: ([t, k, o, g]) => (g ? 3 : leg(t, k, o)[0] % 7 === 0 ? 1 : 2),
