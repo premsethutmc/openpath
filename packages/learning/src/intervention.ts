@@ -39,7 +39,7 @@ import { classifyQuestionWith } from "./subskill-projection";
 import { keyboardOffered, writtenTask } from "./written";
 import { stepsHelp } from "./step-help";
 import { IA, IM, MT, keysOf, opKey, STEP_CHECK, stepCheck, stepCheckContext, type StepCheckDeps, promptStep } from "./step-check";
-import { slipFit, isolatedRecallKey, shownMultiplicationFacts, verifiedArithmeticSupport, carryProbe, gapCandidates, QUESTION_CAP, signProbeKey, stepFirst, taughtBefore } from "./step-first";
+import { isolatedRecallKey, shownMultiplicationFacts, verifiedArithmeticSupport, carryProbe, gapCandidates, QUESTION_CAP, signProbeKey, stepFirst, taughtBefore } from "./step-first";
 import { blocksTransfer, heldByTeaching, presentedProblems, unitOfQuestion, unitOfStrategy, unitStates, type SkillUnit, type UnitState } from "./skill-units";
 
 /** The shared planner's draft policy with this engine's block size (one guided question, one fresh check, no contrast). */
@@ -1746,6 +1746,11 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
     const aloneSince = records.attempts.some((a) => a.at > lessonAt && a.questionId !== originalQid && independentAttempt(a) && graph.evidenceTarget(a.competency) === ownTarget);
     // the finding that brought the explanation holds until its first answer alone; after that the module decides as before
     const r = resolved(ownTarget, aloneSince ? null : est);
+    // first-step-only@1: an explanation given at once (right-run@1, twice-wrong-teach@1) is an earlier first step, never a
+    // shorter way to a person. When an answer alone after it is wrong, the module goes on with everything it would have done
+    // without the shortcut (its starting-point questions, practice together, further explanations) before the last return.
+    const direct = !!est && records.attempts.some((a) => a.at > lessonAt && a.questionId !== originalQid && independentAttempt(a) && !rightAnswer(a) && graph.evidenceTarget(a.competency) === ownTarget);
+    if (direct && !r.done && r.ms.phase !== "pause" && (r.ms.phase === "chapter" || r.ms.question)) return { ...base, reasoning, plan, phase: "teach", active: ownTarget, reason: r.ms.reason };
     if (r.ms.phase === "chapter" || ((r.ms.phase === "guided" || r.ms.phase === "check" || (r.ms.phase === "verify" && !aloneSince)) && r.ms.question)) return { ...base, reasoning, plan, established: aloneSince ? null : est, phase: "teach", active: ownTarget, reason: r.ms.reason };
     return { ...base, reasoning, plan, phase: "return", active: null, reason: "Back to the original problem, after the explanation and a question on your own." };
   };
@@ -1825,10 +1830,7 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
     const taught = taughtBefore(records, graph.evidenceTarget(q.competency), (id) => graph.byId.has(id) && !!moduleFor(id));
     const original = q.type === "choice" ? problemOf(originalQid) : null;
     const choiceCarry = !!original?.options && !!carryProbe(original.answer, tries[0].response, original.steps, taught, original.options);
-    // slip-fit@1: the calculations whose slip would give the first wrong answer are probed first
-    const whole = problemOf(originalQid.replace(/:(mc|w)$/, ""));
-    const fits = whole && q.type !== "choice" ? slipFit(whole.answer, tries[0].response, whole.steps, taught)?.keys ?? [] : [];
-    return { ...sd, choiceCarry, fits,
+    return { ...sd, choiceCarry,
       choice: (id: string) => question(id).type === "choice",
       detects: (a: Attempt, id: string) => {
         const bug = uniqueTopicBug(a);
