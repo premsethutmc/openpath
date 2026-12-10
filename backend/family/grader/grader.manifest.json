@@ -14,7 +14,7 @@
   "research/geometry-reasoner/geometry_reasoner/worker.py": "88580574b3f3ee656c51918f822cc8c27d2454ce71ef965e5074420607c26b51"
  },
  "entry": "packages/learning/src/server-grader.ts",
- "sha256": "f6b7f8a5f8367fa2a0b2ce074afbf7493a2e230e847ef6ed02ac782e7027d9de",
+ "sha256": "8b1ee88d7925e323a4471257a643fb2102cb27d478d4bc343dcadb3832c8a32c",
  "inputs": {
   "content/english/framework/en-0.2.0.json": "29d5e2f911093de7d2eb78e2e8f2259512f5559f8b1d999f5545c084094f5031",
   "content/learning/competency-additions.v1.json": "2f85fc98f562c664f5accc0760f82614cab897c1917126ef3fdb6752c2b3d0be",
@@ -122,7 +122,7 @@
   "content/learning/modules.v1.json": "c436eefdaa0a7d9481c42c8c9c8eae8b65a160f7bbc8c368463f862f17b0de4e",
   "content/learning/problems.v1.json": "2d0cca6da92e398d4077e07be65162787e59652cda5319b8928ab0ab52c4e727",
   "content/learning/question-status.v1.json": "561c104136ba8b36ed5d3ec54ba5d16291ad3e4e800658dfba23b54058fc0424",
-  "content/learning/review.v1.json": "fad37a28e5fd36b9fc831c942bd0df0fe7ec662225a8766459958ab2e7e2561f",
+  "content/learning/review.v1.json": "4d9319b42c50087f969a0676891f6f2ba89876520b4bc5a7645e43c975eb3727",
   "content/learning/screen-corrections.v1.json": "5ec620b47e2acdcbfe20699067792736bf09b0f93954470ba741d67c30dcc6d3",
   "content/learning/showcase-grade10.v1.json": "68f993d4546bd2be88eb63d4c3a6edc8ab46c59fc2bfefd0deff3e8a0a32dbd5",
   "content/learning/teaching-contract-exemptions.v1.json": "894f4ca70a631fe2f9b2c33187630b6ce5443fb90b4d6ddc0914875ca0d1dce8",
@@ -253,7 +253,7 @@
   "packages/learning/src/fam/b30.ts": "98dc7fd5fd611a2e7fae4dc1c93760226cafd9d761396610c45c07d86c5cf6cb",
   "packages/learning/src/fam/b31.ts": "0ceda4a70e9d015eea96cd4140daa5f16d602bd03eda62bbfcb79ecc8478a9bc",
   "packages/learning/src/fam/b32.ts": "d07334dd6f82820ecf06dc77fbff48dd181a0d3e51c597aab1e737e8367774cb",
-  "packages/learning/src/fam/b33.ts": "9e6d610c6cc70c61ff9203c8d56765867f7c6fc019f37525accecd1c002a7fe2",
+  "packages/learning/src/fam/b33.ts": "5d13125d315547c9d2e05d56402e311d9efb056d4f83bf6d77df5d229084a5e0",
   "packages/learning/src/fam/b34.ts": "f729006bd357b7c08a7e559e181e93339feefee9d14e082140a0ceb37009b7b3",
   "packages/learning/src/fam/core.ts": "479b4ea16efaed037ae35e38214eb3fc1e175dafaa5e6a57f75478582d8b9ae2",
   "packages/learning/src/fam/index.ts": "0db9fc233a1a16fa60f0aab698065e30d0b3da1417c566ae88ea1dd177def62a",
