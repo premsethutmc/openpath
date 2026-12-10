@@ -123,27 +123,12 @@ learning: assumed: the first lesson on the slip's skill repairs it
  16 d40 recovery→number.addition           explore      gen:aaadd:4,13 → 17 ✓ [computed] «4 + 13 = ? (You can count on from 4 on the number line.)» {multiplication-tables=independent long-division=exposure}
  17 d40 recovery→number.addition           explore      gen:aaadd:5,1 → 6 ✓ [computed] «5 + 1 = ? (You can count on from 5 on the number line.)» {multiplication-tables=independent long-division=exposure}
  18 d40 recovery                           return       gen:ldiv:18,7 → 21 ✗ [computed: tables78] «126 ÷ 7 = ?» {multiplication-tables=independent long-division=exposure}
- 19 d40 recovery→number.long-division      explore      gen:ldiv:65,7 → 68 ✗ [computed: tables78] «455 ÷ 7 = ?» {multiplication-tables=independent long-division=exposure}
- 20 d40 recovery→number.long-division      explore      gen:ldiv:90,5 → 90 ✓ [computed] «450 ÷ 5 = ?» {multiplication-tables=independent long-division=guided}
- 21 d40 recovery→number.long-division      explore      gen:ldiv:56,5 → 56 ✓ [computed] «280 ÷ 5 = ?» {multiplication-tables=independent long-division=independent}
- 22 d40 recovery→number.long-division      verify       gen:ldiv:58,6 → 58 ✓ [computed: tables78] «348 ÷ 6 = ?» {multiplication-tables=independent long-division=independent}
- 23 d40 recovery→number.long-division      verify       gen:ldiv:65,4:mc → D ✗ [computed: tables78] «260 ÷ 4 = ? Choose one.» {multiplication-tables=independent long-division=independent}
- 24 d40 recovery→number.long-division      explore/investigate:gen:ldiv:65,4:mc gen:ldiv:12,2 → 12 ✓ [computed] «24 ÷ 2 = ?» {multiplication-tables=independent long-division=independent}
- 25 d40 recovery→number.long-division      explore/investigate:gen:ldiv:65,4:mc gen:ldiv:12,3 → 12 ✓ [computed] «36 ÷ 3 = ?» {multiplication-tables=independent long-division=independent}
- 26 d40 recovery→number.long-division      explore/investigate:gen:ldiv:65,4:mc gen:ldiv:12,4 → 12 ✓ [computed] «48 ÷ 4 = ?» {multiplication-tables=independent long-division=independent}
- 27 d40 recovery→number.long-division      verify       gen:ldiv:99,2 → 99 ✓ [computed] «198 ÷ 2 = ?» {multiplication-tables=independent long-division=independent}
- 28 d40 recovery→number.long-division      verify       gen:avdiv:19,300,7,2 → 5707 ✓ [computed] «A division has divisor 19, quotient 300 and remainder 7. Use dividend » {multiplication-tables=independent long-division=independent}
- 29 d40 recovery→number.long-division      verify       gen:avmdiv:5,88,0 → 90 ✗ [computed: tables78] «Work out 440 ÷ 5 in your head by splitting 440 into 400 + 40. What is » {multiplication-tables=independent long-division=independent}
- 30 d40 recovery→number.long-division      verify       gen:ldiv:57,4:mc → B ✓ [computed: tables78] «228 ÷ 4 = ? Choose one.» {multiplication-tables=independent long-division=transfer}
- 31 d40 recovery→number.long-division      verify       gen:avmdiv:5,19,0:w → 19 ✓ [computed] «A coconut farmer packs 95 coconuts equally into 5 sacks. How many coco» {multiplication-tables=independent long-division=transfer}
- 32 d40 recovery→number.long-division      verify       gen:ldiv:74,9 → 74 ✓ [computed: tables78] «666 ÷ 9 = ?» {multiplication-tables=independent long-division=transfer}
- 33 d40 recovery→number.long-division      verify       gen:ldiv:80,8:mc → D ✗ [computed: tables78] «640 ÷ 8 = ? Choose one.» {multiplication-tables=independent long-division=transfer}
- 34 d40 recovery→number.long-division      explore/investigate:gen:ldiv:80,8:mc gen:ldiv:20,2 → 20 ✓ [computed] «40 ÷ 2 = ?» {multiplication-tables=independent long-division=transfer}
- 35 d40 recovery→number.long-division      explore/investigate:gen:ldiv:80,8:mc gen:ldiv:20,3 → 20 ✓ [computed] «60 ÷ 3 = ?» {multiplication-tables=independent long-division=transfer}
- 36 d40 recovery→number.long-division      explore/investigate:gen:ldiv:80,8:mc gen:ldiv:20,4 → 20 ✓ [computed] «80 ÷ 4 = ?» {multiplication-tables=independent long-division=transfer}
- 37 d40 recovery→number.long-division      verify       gen:ldiv:65,9 → 65 ✓ [computed] «585 ÷ 9 = ?» {multiplication-tables=independent long-division=transfer}
- 38 d40 recovery→number.long-division      verify       gen:avdiv:9,775,2,0:w → 775 ✓ [computed: tables78] «A farmer plants 6977 saplings in rows of 9. How many full rows are the» {multiplication-tables=independent long-division=transfer}
- 39 d40 recovery                           escalate       «No gap was found in the skills this problem builds on, and this skill's own module has nothing more to teach h» {multiplication-tables=independent long-division=transfer}
+ 19 d40 recovery→number.long-division      verify       gen:ldiv:65,7 → 68 ✗ [computed: tables78] «455 ÷ 7 = ?» {multiplication-tables=independent long-division=exposure}
+ 20 d40 recovery→number.long-division      chapter        «LESSON worked_steps» {multiplication-tables=independent long-division=exposure}
+ 21 d40 recovery→number.long-division      guided       gen:ldiv:57,2 → 57 ✓ [computed: tables78] «114 ÷ 2 = ?» {multiplication-tables=independent long-division=guided}
+ 22 d40 recovery→number.long-division      check        gen:ldiv:74,9 → 74 ✓ [computed: tables78] «666 ÷ 9 = ?» {multiplication-tables=independent long-division=guided}
+ 23 d40 recovery                           return       gen:ldiv:18,7 → 21 ✗ [computed: tables78] «126 ÷ 7 = ?» {multiplication-tables=independent long-division=guided}
+ 24 d40 recovery                           escalate       «This problem has been tried several times after the extra work, and it is still not coming out. That is not a » {multiplication-tables=independent long-division=guided}
     end: terminal (escalate)
 
 ### S04 Times tables known on other facts: the exact fact 126 ÷ 7 needs is still asked
