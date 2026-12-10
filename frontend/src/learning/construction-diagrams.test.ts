@@ -41,11 +41,13 @@ function verifyScale(parts: DiagramPart[], [f, side, m, n]: number[]) {
 }
 
 for (const family of B34) test(family.id + ": measure the published drawing for every legal tuple", () => {
+  const domain = family.domain;
+  assert.ok(domain, `Missing exhaustive domain for ${family.id}`);
   let count = 0;
-  function walk(p: number[]) {
-    if (p.length < family.domain.length) {
-      const [lo, hi] = family.domain[p.length];
-      for (let i = lo; i <= hi; i++) walk([...p, i]);
+  function walk(p: number[], ranges: NonNullable<typeof family.domain>) {
+    if (p.length < ranges.length) {
+      const [lo, hi] = ranges[p.length];
+      for (let i = lo; i <= hi; i++) walk([...p, i], ranges);
       return;
     }
     if (family.reject(p)) return;
@@ -99,6 +101,6 @@ for (const family of B34) test(family.id + ": measure the published drawing for 
       }
     }
   }
-  walk([]);
+  walk([], domain);
   assert.ok(count > 0);
 });
