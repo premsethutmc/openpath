@@ -13082,6 +13082,22 @@
       "author": "Codex",
       "commit": "abd64dc3f8696e032fba85bbb1078793c904e845"
      }
+    },
+    {
+     "contentHash": "sha256:1308f142e5e3c3fc6e827ae13eafc1664584309e7a496d8fddf557bf044df7d8",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-10T03:38:52.530Z",
+      "note": "content changed: the decision on sha256:2237f2422431 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:2237f2422431965f776d0b71376415375a82192571af0cc6fbd7fa4739acb6a5"
     }
    ]
   },

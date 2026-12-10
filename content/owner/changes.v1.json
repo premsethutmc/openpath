@@ -3,6 +3,22 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-10",
+   "status": "waiting for approval",
+   "title": "The lesson on finding both quadratic roots can now be checked automatically",
+   "what": "The lesson on setting each bracket to zero now says which kind of question it is for (solving by splitting the middle term), so its worked example is checked step by step. The words and questions are unchanged. It is still waiting for independent review and no child sees it yet.",
+   "links": [
+    {
+     "label": "Quadratics",
+     "href": "/year/#try-skill=MATH.algebra.quadratics"
+    },
+    {
+     "label": "Lesson reviews",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
    "date": "2026-12-09",
    "status": "live",
    "commit": "f7c37aaf72ba914600212fddf239fc08a7e9a8bb",
