@@ -3,6 +3,22 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-10",
+   "status": "waiting for approval",
+   "title": "Which divisors of a square also divide its root?",
+   "what": "The irrationality lesson shows why the rule works for primes and for 6, and why 4 can fail. Proof questions ask for the smallest prime with an odd count. Expressions that can be negative are described as numbers.",
+   "links": [
+    {
+     "label": "Irrationality proofs",
+     "href": "/year/#try-skill=MATH.number.irrationality-proofs"
+    },
+    {
+     "label": "Owner",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
    "date": "2026-12-09",
    "status": "live",
    "commit": "f7c37aaf72ba914600212fddf239fc08a7e9a8bb",

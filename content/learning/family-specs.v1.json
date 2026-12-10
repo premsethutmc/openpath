@@ -89918,22 +89918,23 @@
     "rad (procedural): Taking each prime once is not always enough: a² must contain all of 2 × 2 × 2 × 2 × 2 × 3."
    ],
    "teach": {
-    "idea": "A proof by contradiction assumes √n = a/b in lowest terms and reaches a prime that divides both a and b. The step 'p divides a², so p divides a' is true only for a prime p, because in a² every prime of a appears twice.",
-    "method": "Write n as a product of primes. A prime that appears an odd number of times is the one the proof uses. For a number m with a repeated prime, a = the primes of m each taken half as often (rounded up) shows 'm divides a², so m divides a' is false.",
+    "idea": "If a prime divides a², it divides a: squaring doubles each prime’s count and introduces no new primes. This also works for 6. If 6 divides a², both 2 and 3 divide a, so 6 divides a. It can fail with a repeated prime factor: 4 divides 2² but does not divide 2.",
+    "method": "Write n as a product of primes. Choose the smallest prime with an odd count in n. Its count in n × b² is odd, whereas its count in a² is even. For a number m with a repeated prime, a = the primes of m each taken half as often (rounded up) shows 'm divides a², so m divides a' is false.",
     "alternatives": [
      {
       "id": "count_primes",
       "title": "Count each prime twice",
       "kind": "conceptual",
       "text": [
-       "Write a as primes, then a² has every one of them twice.",
+       "Write a as a product of primes. In a² the number of copies of each prime is doubled.",
        "So if a prime divides a², it was already in a.",
+       "If 6 divides a², its distinct primes 2 and 3 both divide a, so their product divides a too.",
        "But 4 = 2 × 2 can divide a² = 2 × 2 when a = 2: 4 does not divide 2. A number that is not prime can fail."
       ]
      }
     ]
    },
-   "fingerprint": "36456053",
+   "fingerprint": "2358baf4",
    "validation": {
     "family": "airrn",
     "deterministic": {
@@ -90017,7 +90018,7 @@
      }
     ]
    },
-   "fingerprint": "44973ccb",
+   "fingerprint": "83193993",
    "validation": {
     "family": "airrs",
     "deterministic": {

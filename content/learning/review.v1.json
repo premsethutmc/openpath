@@ -14082,7 +14082,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "36456053",
+   "contentHash": "2358baf4",
    "state": "draft",
    "history": [
     {
@@ -14092,6 +14092,14 @@
      "at": "2026-12-09T11:35:47.307Z",
      "contentHash": "36456053",
      "note": "added"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-10T04:01:23.919Z",
+     "contentHash": "2358baf4",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
   },
@@ -14103,7 +14111,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "44973ccb",
+   "contentHash": "83193993",
    "state": "draft",
    "history": [
     {
@@ -14113,6 +14121,14 @@
      "at": "2026-12-09T11:35:47.307Z",
      "contentHash": "44973ccb",
      "note": "added"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-10T04:01:23.919Z",
+     "contentHash": "83193993",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
   },
