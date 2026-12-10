@@ -9769,7 +9769,7 @@
    "kind": "help",
    "competency": "MATH.number.euclid-algorithm",
    "title": "The HCF by repeated division, step by step",
-   "hash": "86cc1ceb",
+   "hash": "e38a1237",
    "source": "rule",
    "from": "steps",
    "classes": [

@@ -16403,10 +16403,12 @@
       "Find the HCF of 28 and 19 by repeated division: divide 28 by 19, then divide 19 by the remainder, and keep dividing the last divisor by the last remainder until the remainder is 0. What is the remainder in the second division?",
       "28 ÷ 19: 19 goes in 1 time",
       "19 × 1 = 19",
-      "28 − 19 = 9, the remainder",
+      "28 − 19 = 9",
+      "28 ÷ 19 leaves remainder 9",
       "19 ÷ 9: 9 goes in 2 times",
       "9 × 2 = 18",
-      "19 − 18 = 1, the remainder"
+      "19 − 18 = 1",
+      "19 ÷ 9 leaves remainder 1"
      ],
      "role": "worked-example",
      "instance": "gen:aeeuc:1,28,19"
