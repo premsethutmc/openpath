@@ -4,6 +4,31 @@
  "entries": [
   {
    "date": "2026-12-10",
+   "status": "waiting for approval",
+   "pr": 526,
+   "title": "Class 10: when the mistake is in the problem's own topic, the explanation now comes after a few questions, not after twenty",
+   "what": "When a learner got a problem wrong because of a mix-up in the topic itself (dividing the wrong way round in a unit-rate problem, deciding 'onto' from the wrong test), the app first asked about every skill the topic rests on. The learner answered ten to thirty questions on other topics, all right, before the topic was explained. Now, once four of those questions have come out right and none wrong, the app asks one more question like the problem; if that is wrong too, it explains the topic at once, checks it with a question of the same kind, and goes back to the problem. If a problem comes back and is wrong a second time, the explanation also comes straight away instead of after up to six more questions. The skills the problem's own working uses are still checked first, so a hidden arithmetic slip is still found. When the wrong answer is exactly what a known arithmetic slip in one line of the working would give, that line is asked about first. Open a link, get the problem wrong the same way twice, and count the questions before the explanation.",
+   "links": [
+    {
+     "label": "Unit rate (proportion)",
+     "href": "/year/#try-skill=MATH.number.proportion"
+    },
+    {
+     "label": "One-to-one and onto functions",
+     "href": "/year/#try-skill=MATH.sets-relations.function-types"
+    },
+    {
+     "label": "Relations (ordered pairs)",
+     "href": "/year/#try-skill=MATH.algebra.relations"
+    },
+    {
+     "label": "Class 10 rehearsal",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
    "status": "live",
    "commit": "890a8df1aa98d085ced9a0d765bb05b5d8f741c9",
    "pr": 519,

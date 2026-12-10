@@ -1257,7 +1257,12 @@ function slippedStepCheck(m: Module, records: LearnerRecords, usual: string | nu
   // lacks the step (an LCM sum after an HCF-or-LCM word problem). Within the same kind, a harder check after every lesson only
   // lengthens the way to a person for a learner the teaching does not help (child lab S24c: 16 questions became 22).
   const slippedKinds = new Set(slippedAnswers(records, taught.at(-1)!.at, taught.at(-2)?.at ?? "").map((a) => kindOfQ(a.questionId)));
-  if (usual && slippedKinds.has(kindOfQ(usual))) return null;
+  // twice-wrong-teach@1: unless the lesson followed a problem that came out wrong twice (the same question among the slipped
+  // answers) and the usual check works none of the steps slipped on: a check of another kind of question in the same family
+  // (how many elements, after "how many ordered pairs") cannot show that lesson worked. Only after the skill's first explanation.
+  const before = records.attempts.filter((a) => a.at < taught.at(-1)!.at && of(m)(a) && !rightAnswer(a) && !a.hints && !a.solution).slice(-3).map((a) => a.questionId);
+  const onProblem = !!usual && taught.length === 1 && covers(usual) === 0 && new Set(before).size < before.length;
+  if (usual && slippedKinds.has(kindOfQ(usual)) && !onProblem) return null;
   let best: string | null = null, bestScore = 0;
   if (m.pool) for (const id of gradeFirst(records, modulePhasePool(m, "check"))) {
     if (!kinds.has(kindOfQ(id)) || seen.has(exposureKey(id)) || quarantined(id) || !withinGrade(records, id) || !keyboardOffered(id) || question(id).competency !== m.competency || !ok(id)) continue;
@@ -1735,12 +1740,13 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
   const ownEligible = () => { const m = moduleFor(ownTarget); return !!m && m.strategies.some((st) => teachable(m, st, establishedIds(ownTarget, records))); };
   // after the own skill's explanation: the module's own guided practice and independent check, then the problem once more
   const afterOwn = (reasoning: Reasoning | null, plan: RecoveryState["plan"], est: Established | null = null): RecoveryState => {
-    const r = resolved(ownTarget, est);
     // the module's question alone after the explanation can also come as `verify` (a fact or step retried alone): it is asked
     // once, like the check, so "after the explanation and a question on your own" is true before the problem comes back
     const lessonAt = records.teaching.filter((t) => graph.evidenceTarget(t.competency) === ownTarget).at(-1)!.at;
     const aloneSince = records.attempts.some((a) => a.at > lessonAt && a.questionId !== originalQid && independentAttempt(a) && graph.evidenceTarget(a.competency) === ownTarget);
-    if (r.ms.phase === "chapter" || ((r.ms.phase === "guided" || r.ms.phase === "check" || (r.ms.phase === "verify" && !aloneSince)) && r.ms.question)) return { ...base, reasoning, plan, established: est, phase: "teach", active: ownTarget, reason: r.ms.reason };
+    // the finding that brought the explanation holds until its first answer alone; after that the module decides as before
+    const r = resolved(ownTarget, aloneSince ? null : est);
+    if (r.ms.phase === "chapter" || ((r.ms.phase === "guided" || r.ms.phase === "check" || (r.ms.phase === "verify" && !aloneSince)) && r.ms.question)) return { ...base, reasoning, plan, established: aloneSince ? null : est, phase: "teach", active: ownTarget, reason: r.ms.reason };
     return { ...base, reasoning, plan, phase: "return", active: null, reason: "Back to the original problem, after the explanation and a question on your own." };
   };
   const noGap = (reasoning: Reasoning | null, plan: RecoveryState["plan"]): RecoveryState => {
@@ -1965,9 +1971,8 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
     if (!narrowed) return null;
     if (ownCycle) return afterOwn(reasoning, plan, OWN_NOW);
     const now = ownNow(OWN_NOW, reasoning, plan, "The skills this problem builds on came out right. Here is this skill itself: an explanation, then a question on your own.");
-    if (now) return now;
-    // the question like the problem came out right: the problem once more, then the search as before
-    return tries.length === 1 && ownAlone.length && ownAlone.every(rightAnswer) && ownAlone.some((a) => likeOriginal(a.questionId)) ? noGap(reasoning, plan) : null;
+    // the question like the problem came out right (or nothing to explain): the search goes on as before
+    return now;
   };
   // 2. not a supported problem, or the diagnosis is unsure: check supporting skills along the relations
   const walkList: RecoveryState["supports"] = diagPaused ? [{ id: diagPaused.competency, type: "uses", depth: 1, via: null, assessable: true }, ...supports.filter((x) => x.id !== diagPaused!.competency)] : supports;
