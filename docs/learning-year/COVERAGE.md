@@ -1516,12 +1516,12 @@ Unsupported question type (0): .
 | airrn: Irrationality proofs in numbers: the prime that clashes, and a false step | `MATH.number.irrationality-proofs` | 129 | 0 | 25/60/44 | `2358baf4` |
 | airrs: Irrationality proofs: the next line, and isolating the surd | `MATH.number.irrationality-proofs` | 240 | 0 | 16/112/112 | `83193993` |
 | asjust: Justify a step in a multi-concept solution | `MATH.reasoning.synthesis` | 277 | 0 | 12/88/177 | `f0aa3926` |
-| cnbas: What a ruler-and-compasses construction gives (Class 6) | `MATH.geometry.basic-constructions` | 135 | 0 | 64/61/10 | `d197e9d9` |
-| cntri: Constructing triangles: the next step and what it gives (Class 7) | `MATH.geometry.construction-triangles` | 400 | 0 | 213/106/81 | `7a16a5b6` |
-| cnquad: Constructing quadrilaterals: what the finished figure gives (Class 8) | `MATH.geometry.construction-quadrilaterals` | 400 | 0 | 42/326/32 | `3f2d6f6d` |
-| cnbis: Perpendicular and angle bisectors: what they give (Class 9) | `MATH.geometry.constructions-bisectors` | 96 | 0 | 28/52/16 | `0f470521` |
-| cnroot: √n on the number line: the right triangle, the spiral and the semicircle (Class 9) | `MATH.number.root-length-construction` | 135 | 0 | 60/61/14 | `374652f7` |
-| cnscl: A triangle similar to a given one at a scale factor (Class 10) | `MATH.geometry.scaled-construction` | 188 | 0 | 36/112/40 | `5da590a2` |
+| cnbas: What a ruler-and-compasses construction gives (Class 6) | `MATH.geometry.basic-constructions` | 135 | 0 | 64/61/10 | `5e1a85b7` |
+| cntri: Constructing triangles: the next step and what it gives (Class 7) | `MATH.geometry.construction-triangles` | 400 | 0 | 213/106/81 | `cd517a92` |
+| cnquad: Constructing quadrilaterals: what the finished figure gives (Class 8) | `MATH.geometry.construction-quadrilaterals` | 400 | 0 | 42/326/32 | `76ab0a47` |
+| cnbis: Perpendicular and angle bisectors: what they give (Class 9) | `MATH.geometry.constructions-bisectors` | 96 | 0 | 28/52/16 | `7fb6d395` |
+| cnroot: √n on the number line: the right triangle, the spiral and the semicircle (Class 9) | `MATH.number.root-length-construction` | 135 | 0 | 60/61/14 | `349be805` |
+| cnscl: A triangle similar to a given one at a scale factor (Class 10) | `MATH.geometry.scaled-construction` | 188 | 0 | 36/112/40 | `1b0ef78c` |
 
 ## Whole competency graph
 
