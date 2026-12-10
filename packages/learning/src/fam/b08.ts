@@ -2707,11 +2707,7 @@ B08.push(
         : `The numbers m² − n², 2mn and m² + n² form a Pythagorean triple for whole numbers m > n. Take m = ${m} and n = ${n}. What is ${["m² − n²", "2mn", "m² + n²"][mode - 2]}?`,
     solve: (p) => {
       const [mode, m, n] = p;
-      // shown-arithmetic@2: each square, product, sum and difference of the rule is its own step
-      const sq = (id: string, x: number): Step => ({ id, op: "multiply", competency: PYTH, inputs: [x, x], value: x * x });
-      if (mode <= 1) return { steps: [{ id: "m", op: "divide", competency: PYTH, inputs: [2 * m, 2], value: m }, sq("m-squared", m), { id: "member", op: mode === 0 ? "add" : "subtract", competency: PYTH, inputs: [m * m, 1], value: genAns(p) }], answer: genAns(p) };
-      if (mode === 3) return { steps: [{ id: "twice-m", op: "multiply", competency: PYTH, inputs: [2, m], value: 2 * m }, { id: "member", op: "multiply", competency: PYTH, inputs: [2 * m, n], value: genAns(p) }], answer: genAns(p) };
-      return { steps: [sq("m-squared", m), sq("n-squared", n), { id: "member", op: mode === 2 ? "subtract" : "add", competency: PYTH, inputs: [m * m, n * n], value: genAns(p) }], answer: genAns(p) };
+      return mode <= 1 ? { steps: [{ id: "m", op: "divide", competency: PYTH, inputs: [2 * m, 2], value: m }, { id: "member", op: "evaluate", competency: PYTH, inputs: [mode === 0 ? "m² + 1" : "m² − 1", m], value: genAns(p) }], answer: genAns(p) } : { steps: [{ id: "member", op: "evaluate", competency: PYTH, inputs: [["m² − n²", "2mn", "m² + n²"][mode - 2], `${m}, ${n}`], value: genAns(p) }], answer: genAns(p) };
     },
     // independent: the three numbers must satisfy a² + b² = c² (with the other two members worked out)
     validate: ([mode, m, n], v) => {
@@ -2730,10 +2726,10 @@ B08.push(
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "m": ["The even member is 2m, so halving it gives m."], "m-squared": ["The rule uses m², which is m multiplied by itself."], "n-squared": ["The rule uses n², which is n multiplied by itself."], "twice-m": ["2mn means 2 × m × n: multiply two of the numbers first."], "member": ["Putting the numbers into the rule gives the member of the triple."] };
+      const w: Record<string, string[]> = { "m": ["The even member is 2m, so halving it gives m."], "member": ["Putting m into the rule gives the other members of the triple."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "m" ? `2m = ${s.inputs[0]}, so m = ${s.value}` : `${({ "m-squared": "m²", "n-squared": "n²", "twice-m": "2m", member: "The member asked for" } as Record<string, string>)[s.id]}: ${s.inputs[0]} ${({ multiply: "×", add: "+", subtract: "−" } as Record<string, string>)[s.op]} ${s.inputs[1]} = ${s.value}`),
+    explain: (s) => (s.id === "m" ? `2m = ${s.inputs[0]}, so m = ${s.value}` : `${s.inputs[0]} with ${s.inputs[1]}: ${s.value}`),
     domain: [[0, 4], [2, 20], [0, 8]],
     keep: genOk,
     difficulty: ([mode, m]) => (mode >= 2 ? 1 : m <= 10 ? 2 : 3),

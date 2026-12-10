@@ -6,8 +6,8 @@
    "date": "2026-12-10",
    "status": "waiting for approval",
    "pr": 525,
-   "title": "Class 10: eight more kinds of problem now show every calculation, so a hidden slip can be found",
-   "what": "Following yesterday's change: in eight more kinds of Class 10 problem the worked solution folded a calculation into one line (\"evaluate\", \"complete the square\", a product of three ratios, π as a single 22/7), so when a learner slipped on that calculation (a times-table fact such as 4 × 5, a sign in −6 ÷ 2 or −8 + 2, a carry in 25 + 16, a division that does not come out whole such as 3 ÷ 6) the app had nothing to ask about. Now each of those calculations is its own line with two numbers: Ceva and Menelaus ratios (tops and bottoms multiplied two at a time), the square root of a polynomial (the x² check: 4 × 4, then 20 − 16), one-one and onto for a quadratic (the vertex −b ÷ 2 and the least value term by term), adding and dividing functions at a point (4 × 3, then − 4), Pythagorean triples from m and n, the domain of √(ax + b) (−b ÷ a), the distance between parallel lines (a², b², their sum) and the frustum (× 22, then ÷ 7). The questions, answers and options are the same. Open a link, get the problem wrong, and use \"Show me how\" to see the new lines.",
+   "title": "Class 10: seven more kinds of problem now show every calculation, so a hidden slip can be found",
+   "what": "Following yesterday's change: in seven more kinds of Class 10 problem the worked solution folded a calculation into one line (\"evaluate\", \"complete the square\", a product of three ratios, π as a single 22/7), so when a learner slipped on that calculation (a times-table fact such as 4 × 5, a sign in −6 ÷ 2 or −8 + 2, a carry in 25 + 16, a division that does not come out whole such as 3 ÷ 6) the app had nothing to ask about. Now each of those calculations is its own line with two numbers: Ceva and Menelaus ratios (tops and bottoms multiplied two at a time), the square root of a polynomial (the x² check: 4 × 4, then 20 − 16), one-one and onto for a quadratic (the vertex −b ÷ 2 and the least value term by term), adding and dividing functions at a point (4 × 3, then − 4), the domain of √(ax + b) (−b ÷ a), the distance between parallel lines (a², b², their sum) and the frustum (× 22, then ÷ 7). The questions, answers and options are the same. Open a link, get the problem wrong, and use \"Show me how\" to see the new lines.",
    "links": [
     {
      "label": "Ceva and Menelaus: product of three ratios",
@@ -24,10 +24,6 @@
     {
      "label": "Adding, multiplying and dividing functions",
      "href": "/year/#try-skill=MATH.algebra.function-operations"
-    },
-    {
-     "label": "Pythagorean triples",
-     "href": "/year/#try-skill=MATH.geometry.pythagoras"
     },
     {
      "label": "Distance between parallel lines",
