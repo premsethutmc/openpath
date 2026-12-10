@@ -30,6 +30,14 @@
  *   the gap             a probe answered wrong alone: that skill only is taught (step-check lesson: established step:<key>),
  *                       then CHECKS fresh questions on the key alone; both right: back to the problem. A check wrong: another
  *                       explanation (up to LESSONS), then a person.
+ *   facts-after-limit@1  PROBE_LIMIT bounds the other calculations; the problem's times-table facts (at most FACT_KEYS) are still
+ *                       asked after it. Before, a problem with four other calculations never had its facts asked, and the search
+ *                       that followed took ten to thirty questions to reach the times tables, if it reached them.
+ *   neighbour-fact@1    a fact answered with the multiple next to it (7 × 7 = 56) is a slip in the table, not in one fact. When the
+ *                       fact is not left to ask again as a plain fact (a square has no turned-round form), the check after the
+ *                       explanation is a fact next to it in the same table (7 × 8, 7 × 6), which that slip would also get wrong.
+ *   decimal-quotient@1  a division of decimals whose result does not end (1 ÷ 4.5 = 2/9) is fraction division, like 13 ÷ 6: probed
+ *                       and checked with the whole-number division that has the same result (2 ÷ 9), not taught as decimal division.
  * Only for the problem's first wrong answer (after the return, recovery goes on as before). A single-gap learner is back at the
  * problem within PROBE_LIMIT + CHECKS + 1 questions after the first try. The search of a whole recovery is also capped per sitting (QUESTION_CAP): past it, the problem once more, then its own skill,
  * then a person.
@@ -69,6 +77,18 @@ const isWhole = (x: number) => Math.abs(x - Math.round(x)) <= 1e-9;
 const hardFact = ([a, b]: number[]) => [a, b].every((x) => x >= 3 && x <= 12 && x !== 10);
 /** the two numbers of a fact: 7 × 8 = 56 and 56 ÷ 7 = 8 are both the fact 7 × 8 (asked as "7 × 8 = ?", family mul) */
 const factOf = ([a, b, v]: number[]): [number, number] => (v === a * b ? [a, b] : [b, v]);
+/** decimal-quotient@1: a division of two positive decimals (at least one not whole, both ending) whose result does not end */
+function unendingDecimalDivision(s: Pick<Step, "op" | "inputs" | "value" | "fractions">): boolean {
+  const n = nums(s);
+  if (!n || s.op !== "divide" || s.fractions) return false;
+  const [a, b, v] = n;
+  return a > 0 && b > 0 && !(isWhole(a) && isWhole(b)) && ends(a) && ends(b) && !ends(v) && Math.abs(a / b - v) <= 1e-9 * Math.max(1, v);
+}
+/** the whole-number division with the same result, in lowest terms (1 ÷ 4.5 is 2 ÷ 9); null when it is not a small one */
+function sameDivision(v: number): [number, number] | null {
+  for (let q = 2; q <= 99; q++) { const p = v * q; if (Math.abs(p - Math.round(p)) <= 1e-7 && Math.round(p) >= 1 && Math.round(p) <= 9999) return [Math.round(p), q]; }
+  return null;
+}
 /** `skill`: the skill taught for the gap; `asks`: the skills and keys whose questions probe and check it (the gap's own, and for a
  *  division that does not come out whole, both fraction and decimal division of those taught: 27 ÷ 30 is the same slip) */
 export interface Gap { skill: string; key: string; asks?: { skill: string; key: string }[] }
@@ -93,6 +113,9 @@ export function stepGap(s: Pick<Step, "op" | "inputs" | "value" | "competency" |
     const key = (k: string) => (k === DEC_PROD ? "DP:divide" : "FR:divide");
     return skill ? { skill, key: key(skill), asks: [FR_MUL, DEC_PROD].filter(taught).map((k) => ({ skill: k, key: key(k) })) } : null;
   }
+  // decimal-quotient@1: a division of decimals whose result does not end (1 ÷ 4.5 = 2/9) cannot be written as a decimal either:
+  // it is fraction division, like 13 ÷ 6 (division-as-fraction@1), not decimal division
+  if (unendingDecimalDivision(s)) return taught(FR_MUL) ? { skill: FR_MUL, key: "FR:divide" } : null;
   const skill = operationSkill(s);
   if (!skill || !(USES.has(skill) || (skill === MT && hardFact(n))) || !taught(skill)) return null;
   const key = opKey({ ...s, competency: skill } as Step);
@@ -109,7 +132,9 @@ export function gapCandidates(steps: readonly Pick<Step, "op" | "inputs" | "valu
     const g = stepGap(s, taught);
     if (!g || out.some((c) => c.key === g.key) || (g.skill === MT && out.filter((c) => c.skill === MT).length >= FACT_KEYS)) continue;
     const n = nums(s)!;
-    out.push({ ...g, size: Math.max(Math.abs(n[0]), Math.abs(n[1])), whole: s.op === "divide" && wholeDivision(n), ends: ends(n[2]), ...(s.op === "divide" && wholeDivision(n) ? { at: [n[0], n[1]] as [number, number] } : {}), ...(g.skill === MT ? { fact: factOf(n) } : {}) });
+    // decimal-quotient@1: probed with the whole-number division that has the same result (2 ÷ 9 for 1 ÷ 4.5)
+    const same = unendingDecimalDivision(s) ? sameDivision(n[2]) : null;
+    out.push({ ...g, size: Math.max(Math.abs(n[0]), Math.abs(n[1])), whole: s.op === "divide" && wholeDivision(n), ends: ends(n[2]), ...(s.op === "divide" && wholeDivision(n) ? { at: [n[0], n[1]] as [number, number] } : same ? { at: same } : {}), ...(g.skill === MT ? { fact: factOf(n) } : {}) });
   }
   const rank = (c: Candidate) => { const i = RANK.indexOf(c.skill); return i < 0 ? RANK.length : i; };
   return out.map((c, i) => ({ c, i })).sort((x, y) => rank(x.c) - rank(y.c) || x.i - y.i).map((x) => x.c);
@@ -433,6 +458,28 @@ function pick(c: Candidate, d: StepFirstDeps, avoid: string, seen: ReadonlySet<s
   return found.sort((x, y) => x.score - y.score)[0]?.id;
 }
 
+/**
+ * neighbour-fact@1: the wrong answer to a plain fact was a multiple next to the right one in the same table (7 × 7 = 56, which is
+ * 7 × 8): the learner counted one group too many or too few. That is a slip in the table, not in one fact, so after the
+ * explanation a fact next to it in the same table is a fresh check that this slip would also get wrong.
+ */
+function neighbouringMultiple(wrong: Attempt, d: StepFirstDeps): boolean {
+  const step = isolatedCalculation(wrong.questionId, d)?.step, text = wrong.response.trim();
+  if (!step || step.op !== "multiply" || !/^\d+$/.test(text)) return false;
+  const [a, b] = step.inputs.map(Number);
+  return [a * b + a, a * b + b, a * b - a, a * b - b].includes(Number(text)) && Number(text) !== a * b;
+}
+/** the plain facts next to a × b in its two tables (family mul), nearest first; both numbers 3 to 9 before the 11 and 12 times
+ *  facts, never × 10 or below × 3 (hardFact) */
+export function neighbourFacts([a, b]: [number, number]): string[] {
+  const out: { id: string; rank: number }[] = [];
+  for (const k of [1, -1, 2, -2]) for (const [x, y, moved] of [[a, b + k, b + k], [a + k, b, a + k]]) {
+    if (!hardFact([x, y]) || out.some((o) => o.id === `gen:mul:${x},${y}` || o.id === `gen:mul:${y},${x}`)) continue;
+    out.push({ id: `gen:mul:${x},${y}`, rank: (moved > 9 ? 10 : 0) + Math.abs(k) });
+  }
+  return out.map((o, i) => ({ ...o, i })).sort((p, q) => p.rank - q.rank || p.i - q.i).map((o) => o.id);
+}
+
 /** step-first@1 for one problem after its first wrong try (see the header) */
 export function stepFirst(original: string, records: LearnerRecords, firstTryAt: string, d: StepFirstDeps, preferred?: Candidate, onlyPreferred = true): StepFirst {
   const base = original.replace(/:(mc|w)$/, "");
@@ -481,7 +528,9 @@ export function stepFirst(original: string, records: LearnerRecords, firstTryAt:
       if (atBoundary(c.skill) &&
           records.attempts.some(a => a.at > firstTryAt && a.context === stepCheckContext(original) &&
             a.activity === "diagnostic" && d.independent(a) && d.right(a) && d.targetOf(a.questionId) === c.skill)) continue;
-      if (probed >= PROBE_LIMIT) return null;
+      // facts-after-limit@1: PROBE_LIMIT bounds the other calculations. The problem's times-table facts (at most FACT_KEYS, one
+      // short question each) are still asked after it: the search that follows costs far more questions than they do
+      if (probed >= PROBE_LIMIT && c.skill !== MT) continue;
       if (unreadOn(c, firstTryAt) >= 2) continue;
       const q = pick(c, d, base, seen, !!onlyKey);
       if (!q) continue;
@@ -495,14 +544,20 @@ export function stepFirst(original: string, records: LearnerRecords, firstTryAt:
     // insensitive; the same product is already exposed. Leave verification open.
     if (c.skill === MT && isolatedRecallKey(wrong, d.prompt?.(wrong.questionId) ?? ""))
       return { back: c.skill, key: c.key, verified: false };
-    const after = on.filter((a) => a.at > last);
+    // neighbour-fact@1: answers to the facts next to it in the same table, asked after the explanation, count with the fact's own
+    const near = c.skill === MT && c.fact && neighbouringMultiple(wrong, d) ? neighbourFacts(c.fact) : [];
+    const after = near.length ? records.attempts.filter((a) => a.at > last && (onKey(c)(a) || (near.includes(a.questionId) && d.independent(a)))) : on.filter((a) => a.at > last);
     if (after.some((a) => !d.right(a))) return lessons.length < LESSONS ? { teach: c.skill, key: c.key, since: wrong.at } : { stop: c.skill, key: c.key };
     if (freshChecks(after, exposures, d, (id, key) => asks(c).some(g => g.skill === d.targetOf(id) && g.key === key)))
       return { back: c.skill, key: c.key, verified: true };
     if (unreadOn(c, last) >= 2) return after.length ? { back: c.skill, key: c.key, verified: false } : { stop: c.skill, key: c.key };
     // A previously seen mathematical fact in another presentation can still be
     // practised. Exhausting that practice can route back, but cannot mark repair.
-    const q = pick(c, d, base, seen, true, wrong) ?? (after.length < CHECKS ? pick(c, d, base, seen) : undefined);
+    const fresh = pick(c, d, base, seen, true, wrong), practice = after.length < CHECKS ? pick(c, d, base, seen) : undefined;
+    // neighbour-fact@1: no fresh question on the fact itself, and the fact is not left to ask again as a plain fact either
+    const neighbour = !fresh && after.length < CHECKS && !(practice && plainFact(d, practice))
+      ? near.find((id) => d.askable(id) && !seen.has(problemKeyOf(id)) && !seen.has(isolatedCalculation(id, d)?.identity ?? "")) : undefined;
+    const q = fresh ?? neighbour ?? practice;
     return q ? { ask: q, skill: c.skill, key: c.key, stage: "check" } : { back: c.skill, key: c.key, verified: false };
   }
   return null;
