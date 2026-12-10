@@ -110,10 +110,21 @@ export function stepGap(s: Pick<Step, "op" | "inputs" | "value" | "competency" |
 /** `whole`: the step divides two whole numbers (19 ÷ 2); a probe of the same shape is asked first */
 export interface Candidate extends Gap { size: number; whole: boolean; ends?: boolean; at?: [number, number]; fact?: [number, number] }
 const wholeDivision = (x: number[] | null) => !!x && isWhole(x[0]) && isWhole(x[1]) && !isWhole(x[2]);
+/**
+ * running-pairs@1: a true sum or product of three or more numbers (9 × 5 × 24) is worked two numbers at a time, left to right
+ * (9 × 5 = 45, then 45 × 24), and each of those is a calculation recovery can ask about. Any other step is itself.
+ */
+function runningPairs<T extends Pick<Step, "op" | "inputs" | "value" | "competency" | "fractions">>(s: T): (T | Pick<Step, "op" | "inputs" | "value" | "competency" | "fractions">)[] {
+  if ((s.op !== "add" && s.op !== "multiply") || s.inputs.length < 3 || typeof s.value !== "number" || !s.inputs.every((x) => typeof x === "number" && Number.isFinite(x))) return [s];
+  const xs = s.inputs as number[], run = ARITHMETIC_OPS[s.op].run, out: Pick<Step, "op" | "inputs" | "value" | "competency" | "fractions">[] = [];
+  let t = xs[0];
+  for (let i = 1; i < xs.length; i++) { const v = Number(run([t, xs[i]]).toPrecision(12)); out.push({ op: s.op, inputs: [t, xs[i]], value: v, competency: s.competency }); t = v; }
+  return Math.abs(t - s.value) <= 1e-9 * Math.max(1, Math.abs(s.value)) ? out : [s];
+}
 /** the distinct keys a problem's steps would be probed on, in probing order */
 export function gapCandidates(steps: readonly Pick<Step, "op" | "inputs" | "value" | "competency" | "fractions">[], taught: Taught): Candidate[] {
   const out: Candidate[] = [];
-  for (const s of steps) {
+  for (const s of steps.flatMap(runningPairs)) {
     const g = stepGap(s, taught);
     if (!g || out.some((c) => c.key === g.key) || (g.skill === MT && out.filter((c) => c.skill === MT).length >= FACT_KEYS)) continue;
     const n = nums(s)!;

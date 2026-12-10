@@ -1285,7 +1285,17 @@ export const B12: Def[] = [
     solve: ([a, b, c, t, o]) => {
       const inner = o ? a * t + b : t * t + c;
       const outer = o ? inner * inner + c : a * inner + b;
-      return { steps: [st("inner", "evaluate", FOP, [o ? "f" : "g", t], inner), st("outer", "evaluate", FOP, [o ? "g" : "f", inner], outer)], answer: outer };
+      // shown-arithmetic@1: each function value is worked as its product and its sum, two numbers per step, so recovery can see
+      // a signed product (3 × (−1)) or sum ((−3) + 3) inside it
+      const pn = (v: number) => (v < 0 ? `(${N(v)})` : N(v));
+      const value = (id: string, fn: "f" | "g", x: number): Step[] => {
+        const m = fn === "f" ? a : x, k = fn === "f" ? b : c, prod = m * x;
+        const put = st(`${id}-put`, "substitute", FOP, [fn, x], fn === "f" ? `${a === 1 ? "" : `${pn(a)} × `}${pn(x)}${b === 0 ? "" : ` + ${pn(b)}`}` : `${pn(x)} × ${pn(x)}${c === 0 ? "" : ` + ${pn(c)}`}`);
+        const times = fn === "f" && a === 1 ? [] : [st(k === 0 ? id : `${id}-times`, "multiply", FOP, [m, x], prod)];
+        const plus = k === 0 ? [] : [st(id, "add", FOP, [prod, k], prod + k)];
+        return times.length + plus.length ? [put, ...times, ...plus] : [st(id, "evaluate", FOP, [fn, x], x)];
+      };
+      return { steps: [...value("inner", o ? "f" : "g", t), ...value("outer", o ? "g" : "f", inner)], answer: outer };
     },
     // independent: write the composite as one polynomial first, then substitute
     validate: ([a, b, c, t, o], v) => v === (o ? horner([a * a, 2 * a * b, b * b + c], t) : horner([a, 0, a * c + b], t)),
@@ -1299,10 +1309,17 @@ export const B12: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "inner": ["In f(g(x)) the inner function is worked out first; its answer goes into the outer function."], "outer": ["The answer from the inner function is now the input of the outer one."] };
+      const w: Record<string, string[]> = { "inner": ["In f(g(x)) the inner function is worked out first; its answer goes into the outer function."], "outer": ["The answer from the inner function is now the input of the outer one."], "inner-put": ["In f(g(x)) the inner function is worked out first. Put the number in place of x."], "outer-put": ["The answer from the inner function is now the input of the outer one. Put it in place of x."], "inner-times": ["Multiply before adding."], "outer-times": ["Multiply before adding."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "inner" ? `First ${s.inputs[0]}(${N(Number(s.inputs[1]))}) = ${N(Number(s.value))}` : `Then ${s.inputs[0]}(${N(Number(s.inputs[1]))}) = ${N(Number(s.value))}`),
+    explain: (s) => {
+      const pn = (v: unknown) => (Number(v) < 0 ? `(${N(Number(v))})` : N(Number(v)));
+      const lead = s.id.startsWith("inner") ? "First" : "Then";
+      return s.op === "substitute" ? `${lead} ${s.inputs[0]}(${N(Number(s.inputs[1]))}) = ${s.value}`
+        : s.op === "multiply" ? `${pn(s.inputs[0])} × ${pn(s.inputs[1])} = ${N(Number(s.value))}`
+        : s.op === "add" ? `${pn(s.inputs[0])} + ${pn(s.inputs[1])} = ${N(Number(s.value))}`
+        : `${lead} ${s.inputs[0]}(${N(Number(s.inputs[1]))}) = ${N(Number(s.value))}`;
+    },
     domain: [[-4, 4], [-6, 6], [-6, 6], [-3, 3], [0, 1]],
     cap: 400,
     difficulty: ([a, , , t, o]) => (o === 0 && a > 0 && t >= 0 ? 1 : o === 0 || t >= 0 ? 2 : 3),

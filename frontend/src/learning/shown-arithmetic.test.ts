@@ -59,3 +59,11 @@ test("shown-arithmetic@1: every arithmetic step of these families is true and ha
     assert.ok(seen >= 20, `${fam}: ${seen} questions checked`);
   }
 });
+
+test("running-pairs@1: a product or sum of three numbers is probed as its running calculations", () => {
+  const k = gapCandidates([{ op: "multiply", inputs: [9, 5, 24], value: 1080, competency: "MATH.number.inverse-proportion" }], taught).map((c) => c.key);
+  assert.ok(k.includes("MM:2"), k.join(", ")); // 45 × 24
+  // a claim that is not true is left alone
+  assert.deepEqual(gapCandidates([{ op: "multiply", inputs: [9, 5, 24], value: 1000, competency: "MATH.number.inverse-proportion" }], taught), []);
+  assert.ok(gapCandidates([{ op: "add", inputs: [29, 18, 6], value: 53, competency: "MATH.statistics.dispersion" }], taught).some((c) => c.key === "MA:add:carry"));
+});
