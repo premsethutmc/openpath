@@ -41,7 +41,7 @@ import { latestReleases } from "./curricula";
 import { problemKeyOf } from "./families";
 import { graph } from "./graph";
 import type { Attempt, LearnerRecords } from "./records";
-import { DEC_OPS, DEC_PROD, ends, FR_ADD, FR_MUL, IA, identity, IM, keysOf, LDIV, MDAS, MMUL, MT, opKey, operationSkill, promptStep, stepCheckContext, wholeStepSkill, writtenStep, USES, type Step, type StepCheckDeps } from "./step-check";
+import { DEC_OPS, DEC_PROD, ends, FR_ADD, FR_MUL, IA, identity, IM, keysOf, LDIV, MDAS, MMUL, MT, opKey, operationSkill, promptStep, stepCheckContext, writtenStep, USES, type Step, type StepCheckDeps } from "./step-check";
 
 export const VERSION = "step-first@1";
 /** keys probed, at most, before recovery widens to its search */
@@ -71,7 +71,6 @@ const hardFact = ([a, b]: number[]) => [a, b].every((x) => x >= 3 && x <= 12 && 
 const factOf = ([a, b, v]: number[]): [number, number] => (v === a * b ? [a, b] : [b, v]);
 /** `skill`: the skill taught for the gap; `asks`: the skills and keys whose questions probe and check it (the gap's own, and for a
  *  division that does not come out whole, both fraction and decimal division of those taught: 27 ÷ 30 is the same slip) */
-const ADD_REGROUP = "MATH.number.addition-regroup", SUB_REGROUP = "MATH.number.subtraction-regroup";
 export interface Gap { skill: string; key: string; asks?: { skill: string; key: string }[] }
 /** a support skill taught to this learner before the problem's own skill; `first`: the class that teaches it first */
 export type Taught = ((skill: string) => boolean) & { first?: (skill: string) => number | null };
@@ -95,13 +94,6 @@ export function stepGap(s: Pick<Step, "op" | "inputs" | "value" | "competency" |
     return skill ? { skill, key: key(skill), asks: [FR_MUL, DEC_PROD].filter(taught).map((k) => ({ skill: k, key: key(k) })) } : null;
   }
   const skill = operationSkill(s);
-  // small-carry@1: a two-digit number and a one-digit number that carry or borrow past 20 (18 + 3, 91 − 4) are worked in columns
-  // exactly as 388 + 516 is (wholeStepSkill files them under Class 2 regrouping). The step is probed on the multi-digit skill's
-  // carry or borrow key, so a learner who writes 18 + 3 = 11 inside a Class 10 problem is asked a column sum, not passed over.
-  if (!skill && (s.op === "add" || s.op === "subtract") && v === (s.op === "add" ? a + b : a - b) && taught(MDAS)) {
-    const small = wholeStepSkill(s.op, "", a, b);
-    if (small === ADD_REGROUP || small === SUB_REGROUP) return { skill: MDAS, key: `MA:${s.op}:${s.op === "add" ? "carry" : "borrow"}` };
-  }
   if (!skill || !(USES.has(skill) || (skill === MT && hardFact(n))) || !taught(skill)) return null;
   const key = opKey({ ...s, competency: skill } as Step);
   return key ? { skill, key } : null;
