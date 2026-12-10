@@ -125,7 +125,7 @@ type Seg = Extract<DiagramPart, { p: "segment" }>;
 type Arc = Extract<DiagramPart, { p: "arc" }>;
 type Dot = Extract<DiagramPart, { p: "point" }>;
 type Fig = { parts: DiagramPart[]; says: string; w?: number; h?: number };
-class Missing extends Error { constructor(readonly tag: string) { super(tag); } }
+class Missing extends Error { tag: string; constructor(tag: string) { super(tag); this.tag = tag; } }
 
 const norm = (d: number) => ((d % 360) + 360) % 360;
 const turn = (x: number, y: number) => { const d = norm(x - y); return Math.min(d, 360 - d); };
@@ -153,7 +153,8 @@ const degIs = (x: number, want: number, tol = 0.35) => Math.abs(x - want) < tol;
 
 class Probe {
   fails = new Set<string>();
-  constructor(readonly parts: DiagramPart[], readonly says: string, readonly prompt: string, readonly key: number) {}
+  parts: DiagramPart[]; says: string; prompt: string; key: number;
+  constructor(parts: DiagramPart[], says: string, prompt: string, key: number) { this.parts = parts; this.says = says; this.prompt = prompt; this.key = key; }
   need(ok: unknown, tag: string) { if (!ok) this.fails.add(tag); return !!ok; }
   get segs() { return this.parts.filter((x): x is Seg => x.p === "segment"); }
   get arcs() { return this.parts.filter((x): x is Arc => x.p === "arc"); }
