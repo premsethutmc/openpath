@@ -6,7 +6,7 @@ import { moduleFor, question } from "../../../packages/learning/src/content";
 import { exposureKey, problemKeyOf, problemOf } from "../../../packages/learning/src/families";
 import { teachingMatchesMisconception } from "../../../packages/learning/src/hypotheses";
 import { probeReading } from "../../../packages/learning/src/reasoning";
-import { familySteps, lessonBlocks, teachingEligibility } from "../../../packages/learning/src/teaching-contract";
+import { familySteps, lessonBlocks, teachingEligibility, teachingLesson } from "../../../packages/learning/src/teaching-contract";
 import { strategyScopeProblems, teachingScopeFor } from "../../../packages/learning/src/teaching-presentation";
 import { contentEligibility, contentHash, currentRevision, explanationRegistry, internalTopicDemonstration } from "../../../packages/learning/src/explanation-review";
 import { rehearse, slipById } from "../../../packages/learning/src/lab/rehearsal";
@@ -108,7 +108,12 @@ test("the pending revision is refused for use in every teaching mode", () => {
       assert.equal(e.eligible, false, mode);
       assert.equal(e.independentlyApproved, false, mode);
       assert.deepEqual(e.failed, ["approved-for-usage"], mode);
+      // a general lesson page is held to the same rule
+      assert.equal(contentEligibility(module, strategy, { competency: SKILL, mode, usage: "lesson" }).eligible, false, mode);
     }
+    // the quadratics lesson page a child opens has no section from the pending revision, whatever questions it is built for
+    const page = teachingLesson(module, [strategy.guided, strategy.check, strategy.screens[0].instance!, ...TARGETS.map(([q]) => q)], 10);
+    assert.ok(page.blocks.every((b) => b.title !== strategy.screens[0].title && b.instance !== strategy.screens[0].instance));
   });
 });
 
