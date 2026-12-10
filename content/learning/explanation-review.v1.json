@@ -46024,7 +46024,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:17c1cf875e2a8cbc9467573c7c2631752bb53fdc4f93f3c352fa0efc707b1b46"
+     "supersedes": "sha256:17c1cf875e2a8cbc9467573c7c2631752bb53fdc4f93f3c352fa0efc707b1b46",
+     "authorship": {
+      "author": "Claude",
+      "commit": "b0dcb629723b7b8738cad4106c4bb2d6668605cc"
+     }
     }
    ]
   },

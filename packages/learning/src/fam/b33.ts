@@ -4,7 +4,7 @@
  *   afwin   Class 6   winning strategies, the move: answer your friend's move; the first number to say in a race to a target
  *   afwhy   Class 6   winning strategies, the reason: who wins with best play; why the "make a full round" rule always works
  *   airrn   Class 9–10 irrationality proofs, in numbers: the prime that ends up dividing both a and b; a number that shows
- *                      "m divides a², so m divides a" is false when m is not prime
+ *                      "m divides a², so m divides a" can fail when m has a repeated prime factor
  *   airrs   Class 9–10 irrationality proofs, the steps: the next line of the proof that √p is irrational; isolating √p
  *   asjust  Class 12  justify a multi-concept solution: the second-derivative test, area when a curve dips below the axis,
  *                      a system by its determinant, and why checking a few cases proves nothing
@@ -476,8 +476,8 @@ export const B33: Def[] = [
     },
     prompt: ([f, n]) =>
       f === 0
-        ? `To prove that √${n} is irrational, suppose √${n} = a/b with a and b whole numbers with no common factor, so a² = ${n}b². The proof then shows that one prime number divides both a and b. Which is the smallest prime that works in this proof?`
-        : `A proof says: "${n} divides a², so ${n} divides a." This step is false, because ${n} is not prime. What is the smallest whole number a for which ${n} divides a² but ${n} does not divide a?`,
+        ? `To prove that √${n} is irrational, suppose √${n} = a/b with a and b whole numbers with no common factor, so a² = ${n}b². Every prime occurs an even number of times in a square. Which is the smallest prime that occurs an odd number of times in the prime factorisation of ${n}, making the two sides impossible to match?`
+        : `A proof says: "${n} divides a², so ${n} divides a." What is the smallest whole number a for which ${n} divides a² but ${n} does not divide a?`,
     solve: ([f, n]) => {
       if (f === 0) return { steps: [IS("factorise", "factorise", [n], factorText(n)), IS("odd", "read", [factorText(n)], oddPrime(n))], answer: oddPrime(n) };
       // each prime of n, taken half as many times as in n (rounded up): their product is the smallest a with n | a²
@@ -508,7 +508,7 @@ export const B33: Def[] = [
         const small = factorPowers(n)[0][0];
         return differ(oddPrime(n), [
           { id: "smallest-factor", kind: "conceptual", competency: IRR, says: `${small} appears an even number of times in ${n} = ${factorText(n)}. The proof needs a prime that is left over when ${n} is split into a square times the rest.`, predict: small },
-          { id: "n-itself", kind: "conceptual", competency: IRR, says: `"${n} divides a², so ${n} divides a" is only safe when ${n} is prime. Use a prime that divides ${n} an odd number of times.`, predict: n },
+          { id: "n-itself", kind: "conceptual", competency: IRR, says: `The answer must be a prime. Factor ${n} and choose the smallest prime whose count is odd.`, predict: n },
         ], (v) => typeof v === "number" && v >= 2);
       }
       const a = smallestRoot(n);
@@ -521,12 +521,12 @@ export const B33: Def[] = [
     distractors: ([f, n]) => (f === 0 ? [2, 3, 5, 7, 11].filter((p) => p !== oddPrime(n)) : [smallestRoot(n) * 2, smallestRoot(n) + 1, n]),
     variants: () => [],
     stepWhy: (s) =>
-      s.id === "factorise" ? ["Writing the number as a product of primes shows which primes can pass from a² to a, and how often each appears."]
-      : s.id === "odd" ? ["A prime that appears an even number of times can be shared out evenly between a and b. One that appears an odd number of times cannot: it is the one the contradiction uses."]
+      s.id === "factorise" ? ["Writing the number as a product of primes lets us count the copies of each prime."]
+      : s.id === "odd" ? ["In a² each prime has an even count. In n × b² a prime with an odd count in n still has an odd count after adding its even count in b². The counts cannot match."]
       : s.id === "half" ? ["In a², every prime of a appears twice. So a needs each prime of the number at least half as many times, rounded up."]
       : s.id === "square" ? ["We square a to check that the number really divides a²."]
       : s.id === "check" ? ["A whole-number result shows the number divides a². Since a is smaller than the number, it cannot divide a: the step fails."]
-      : s.id === "answer" ? ["This a is the smallest one: any smaller number is missing one of the primes a² needs."]
+      : s.id === "answer" ? ["This a is the smallest one: every possible a must contain at least the required number of copies of each prime, so it must be a multiple of their product."]
       : ["Multiplying the primes together builds the number a."],
     explain: (s) =>
       s.id === "factorise" ? `Prime factors: ${s.inputs[0]} = ${s.value}`
@@ -539,10 +539,10 @@ export const B33: Def[] = [
     domain: [[0, 1], [2, 100]],
     difficulty: ([f, n]) => (f === 0 ? (isPrime(n) ? 1 : oddPrime(n) === factorPowers(n)[0][0] ? 2 : 3) : factorPowers(n).length > 1 ? 3 : 2),
     teach: {
-      idea: "A proof by contradiction assumes √n = a/b in lowest terms and reaches a prime that divides both a and b. The step 'p divides a², so p divides a' is true only for a prime p, because in a² every prime of a appears twice.",
-      method: "Write n as a product of primes. A prime that appears an odd number of times is the one the proof uses. For a number m with a repeated prime, a = the primes of m each taken half as often (rounded up) shows 'm divides a², so m divides a' is false.",
+      idea: "If a prime divides a², it divides a: squaring doubles each prime’s count and introduces no new primes. This also works for 6. If 6 divides a², both 2 and 3 divide a, so 6 divides a. It can fail with a repeated prime factor: 4 divides 2² but does not divide 2.",
+      method: "Write n as a product of primes. Choose the smallest prime with an odd count in n. Its count in n × b² is odd, whereas its count in a² is even. For a number m with a repeated prime, a = the primes of m each taken half as often (rounded up) shows 'm divides a², so m divides a' is false.",
       alternatives: [
-        { id: "count_primes", title: "Count each prime twice", kind: "conceptual", text: ["Write a as primes, then a² has every one of them twice.", "So if a prime divides a², it was already in a.", "But 4 = 2 × 2 can divide a² = 2 × 2 when a = 2: 4 does not divide 2. A number that is not prime can fail."] },
+        { id: "count_primes", title: "Count each prime twice", kind: "conceptual", text: ["Write a as a product of primes. In a² the number of copies of each prime is doubled.", "So if a prime divides a², it was already in a.", "If 6 divides a², its distinct primes 2 and 3 both divide a, so their product divides a too.", "But 4 = 2 × 2 can divide a² = 2 × 2 when a = 2: 4 does not divide 2. A number that is not prime can fail."] },
       ],
     },
     limits: "The prime the contradiction uses, and a counterexample to the step for a non-prime; a whole proof is written and marked by an educator.",
@@ -611,7 +611,7 @@ export const B33: Def[] = [
     word: ([f, p, s, t]) =>
       f === 0
         ? `Kavya is checking a classmate's proof that √${p} is irrational. It begins. ${proofLines(p).slice(0, s).map(([x], i) => `Line ${i + 1}: ${x}`).join(" ")} Which line should come next?`
-        : `A tile's side is ${surdText(p, s, t)} units. Imran wants to show this length is irrational, given that √${p} is irrational. He supposes the length equals a rational number r. Which line correctly makes √${p} the subject?`,
+        : `Imran wants to show that the value of ${surdText(p, s, t)} is irrational, given that √${p} is irrational. He supposes the expression equals a rational number r. Which line correctly makes √${p} the subject?`,
     stepWhy: (s) =>
       s.id === "given" ? ["Each new line of a proof may only use the lines already written, so we start from the last one."]
       : s.id === "next" ? ["The next line is the one that follows from what is already written, with no gap and no slip."]

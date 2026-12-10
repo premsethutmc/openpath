@@ -1513,8 +1513,8 @@ Unsupported question type (0): .
 | aacstr: Quick ways to count | `MATH.reasoning.explain-counting` | 122 | 0 | 91/31/0 | `b46f004d` |
 | afwin: The winning move: answer your friend, or race to a number | `MATH.reasoning.winning-strategies` | 136 | 0 | 41/65/30 | `d94da8cc` |
 | afwhy: Who wins, and why the strategy always works | `MATH.reasoning.winning-strategies` | 126 | 0 | 17/109/0 | `cd80e8bb` |
-| airrn: Irrationality proofs in numbers: the prime that clashes, and a false step | `MATH.number.irrationality-proofs` | 129 | 0 | 25/60/44 | `36456053` |
-| airrs: Irrationality proofs: the next line, and isolating the surd | `MATH.number.irrationality-proofs` | 240 | 0 | 16/112/112 | `44973ccb` |
+| airrn: Irrationality proofs in numbers: the prime that clashes, and a false step | `MATH.number.irrationality-proofs` | 129 | 0 | 25/60/44 | `2358baf4` |
+| airrs: Irrationality proofs: the next line, and isolating the surd | `MATH.number.irrationality-proofs` | 240 | 0 | 16/112/112 | `83193993` |
 | asjust: Justify a step in a multi-concept solution | `MATH.reasoning.synthesis` | 277 | 0 | 12/88/177 | `f0aa3926` |
 | cnbas: What a ruler-and-compasses construction gives (Class 6) | `MATH.geometry.basic-constructions` | 135 | 0 | 64/61/10 | `d197e9d9` |
 | cntri: Constructing triangles: the next step and what it gives (Class 7) | `MATH.geometry.construction-triangles` | 400 | 0 | 213/106/81 | `7a16a5b6` |
