@@ -4,7 +4,9 @@
  "entries": [
   {
    "date": "2026-12-10",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "fc37da0466a9a8d9841d15de67de3034ac43e5f7",
+   "pr": 517,
    "title": "Which divisors of a square also divide its root?",
    "what": "The irrationality lesson shows why the rule works for primes and for 6, and why 4 can fail. Proof questions ask for the smallest prime with an odd count. Expressions that can be negative are described as numbers.",
    "links": [
@@ -88,7 +90,9 @@
   },
   {
    "date": "2026-12-09",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "67736b5c810fd010f6c4fadb4a7b4cd672bd5d02",
+   "pr": 509,
    "title": "The question after a lesson now tests the step that went wrong",
    "what": "When a child slips on one step of a problem and gets a lesson for it, the question they answer on their own afterwards now uses that same step (for example, a word problem where they must choose between HCF and LCM, not just an LCM sum). Before, that question could come out right even if the lesson had not worked, so it proved nothing. When no such question is left, the app asks the same question as before.",
    "links": [
@@ -108,7 +112,9 @@
   },
   {
    "date": "2026-12-09",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "7150a9a2697984cafadf006e2140258f81ea2b21",
+   "pr": 504,
    "title": "Finding the subtraction inside a larger problem",
    "what": "Recovery can check the carry or borrow in a three-digit story problem or a missing-number equation and the subtraction used to find a remainder or a gap between numbers. A rational-number sum or midpoint can lead back to adding fractions with a common denominator. Ring areas and wheel distances can lead back to the decimal multiplication used in the calculation.",
    "links": [
@@ -136,7 +142,9 @@
   },
   {
    "date": "2026-12-09",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "bfbba4f1eb9de4cd1c725c7616e6c8ffa71b5072",
+   "pr": 505,
    "title": "A second look underneath before the same lesson again",
    "what": "When a child has had one explanation of a skill and still gets the question wrong, OpenPath no longer explains that same skill again straight away. It first asks one quick question on each skill the question is built on (for example the times table a number pattern uses). If one of those is wrong, that skill is taught. If they are all right, the second explanation comes as before.",
    "links": [
