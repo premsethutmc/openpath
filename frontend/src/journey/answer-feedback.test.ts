@@ -38,3 +38,36 @@ test("across every family: the kept text never states what the learner did, and 
   }
   assert.ok(kept > none, `${kept} with mathematics kept, ${none} with the note alone`);
 });
+
+// notation-case@1: a principle that opens on notation keeps its case (a Grade 10 learner read "N(A × B) = n(A) × n(B)")
+test("a principle that opens on notation is not capitalised; one that opens on a word is", () => {
+  const cases: [string, string][] = [
+    ["n(A) was subtracted from n(A × B); n(A × B) = n(A) × n(B), so divide by 8.", "n(A × B) = n(A) × n(B), so divide by 8."],
+    ["5 was left out; f(2) = 5, so it is in the range.", "f(2) = 5, so it is in the range."],
+    ["The least value was taken as reached; x = 3 is not in the domain.", "x = 3 is not in the domain."],
+    ["log 5 was taken as log 2 + log 3; log 5 = 1 − log 2.", "log 5 = 1 − log 2."],
+    ["The sign was dropped; x² is never negative.", "x² is never negative."],
+    ["The sign was dropped; a square is never negative.", "A square is never negative."],
+    ["The base was taken; divide the area by the base.", "Divide the area by the base."],
+    ["The rule was misread; logs turn products into sums.", "Logs turn products into sums."],
+    ["The angle was halved; sine of 30° is 1/2.", "Sine of 30° is 1/2."],
+  ];
+  for (const [says, shown] of cases) assert.equal(principleOf(says), shown, says);
+});
+
+test("across every family, a principle keeps the case of the notation it opens on", () => {
+  let notation = 0;
+  for (const f of FAMILIES.keys()) {
+    let items; try { items = pool(f).items.slice(0, 3); } catch { continue; }
+    for (const p of items) for (const b of p.bugs) {
+      const t = principleOf(b.says);
+      if (t === null) continue;
+      // the clause the principle starts with, as written in the modelled explanation
+      const first = b.says.split(/(?<=[.;:])\s+/).map((c) => c.trim()).find((c) => c.slice(1, 25) === t.slice(1, 25));
+      if (!first || !/^(?:[nfghp]\(|[xyk] [=<>≤≥]|[xy]²|(?:log|sin|cos|tan) )/.test(first)) continue;
+      notation++;
+      assert.equal(t[0], first[0], `${f} ${b.id}: ${t.slice(0, 50)}`);
+    }
+  }
+  assert.ok(notation > 0, "some principles open on notation");
+});

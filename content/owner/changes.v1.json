@@ -4,6 +4,22 @@
  "entries": [
   {
    "date": "2026-12-11",
+   "status": "waiting for approval",
+   "title": "Feedback after a wrong answer keeps maths notation as written",
+   "what": "After a wrong answer, the rule shown under “This answer is one that a common mix-up gives” no longer turns notation into a capital letter. A Grade 10 learner read “N(A × B) = n(A) × n(B)”; it now reads “n(A × B) = n(A) × n(B)”. The same holds for f(2), x = 3, log 5, sin x and the other rules that open on notation (113 kinds across the families). Rules that open on a word still start with a capital.",
+   "links": [
+    {
+     "label": "Relations and Cartesian products (Class 10): answer a practice question wrongly",
+     "href": "/year/#try-skill=MATH.algebra.relations"
+    },
+    {
+     "label": "Functions: domain and range",
+     "href": "/year/#try-skill=MATH.algebra.functions"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
    "status": "live",
    "commit": "d66fee4b12bc4e65019d3d6f5aee3b05c6a9d332",
    "pr": 529,
