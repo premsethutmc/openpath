@@ -77,14 +77,17 @@ jobs:
           }
           # these pass today: a failure here fails the job
           run a3-linear-equations curriculum-journey d1-grader-feedback foundation-preview interactive-preview learner-experience slice-journey \
-              tamil-help tamil-slips-sounds
+              tamil-help tamil-slips-sounds \
+              a2-explanations h1-handover m2-scenarios teaching-contract teaching-first-learner teaching-first-preview \
+              universal-teaching-presentation
           good=("${failed[@]}")
           # maths previews that failed when first run in CI (22 Nov 2026): lesson content and flows changed since the tests
           # were written in October (for example a lesson now has three worked examples where the test expects one).
           # Shown, but not failing the job, until each is repaired and moved to the list above.
-          run a2-explanations adaptive-loop curated-lessons h1-handover m2-scenarios \
-              mathematics-completion showcase-journey teaching-contract teaching-first-learner teaching-first-preview \
-              universal-teaching-presentation
+          # Repaired 11 Dec 2026 (audit of #530) and moved above: a2-explanations h1-handover m2-scenarios teaching-contract
+          # teaching-first-learner teaching-first-preview universal-teaching-presentation. Still here: adaptive-loop and
+          # showcase-journey (they catch learner defects being fixed), curated-lessons, mathematics-completion.
+          run adaptive-loop curated-lessons mathematics-completion showcase-journey
           echo "known broken and still failing: ${failed[*]:-none}"
           echo "failing that should pass: ${good[*]:-none}"
           [ ${#good[@]} -eq 0 ]
