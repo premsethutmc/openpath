@@ -772,7 +772,10 @@ const asparld: Def = {
     const N = a * a + b * b;
     const ans = sq(R_(Math.abs(k * c1 - c2), k * N), N);
     return {
-      steps: [S("match", "scale", LINE, [k, rs(R_(c2, k))], k === 1 ? lin2(a, b, c2) : `${poly([[R_(a), "x"], [R_(b), "y"], [R_(c2, k), ""]])} = 0`), S("divide", "divide-root", LINE, [rs(rabs(rsub(R_(c1), R_(c2, k)))), N], ans)],
+      steps: [S("match", "scale", LINE, [k, rs(R_(c2, k))], k === 1 ? lin2(a, b, c2) : `${poly([[R_(a), "x"], [R_(b), "y"], [R_(c2, k), ""]])} = 0`),
+        // shown-arithmetic@2: a² + b² under the root, each square and the sum its own step
+        ...(a !== 0 && b !== 0 ? [S("a-squared", "multiply", LINE, [a, a], a * a), S("b-squared", "multiply", LINE, [b, b], b * b), S("sum-squares", "add", LINE, [a * a, b * b], N)] : []),
+        S("divide", "divide-root", LINE, [rs(rabs(rsub(R_(c1), R_(c2, k)))), N], ans)],
       answer: ans,
     };
   },
@@ -803,9 +806,12 @@ const asparld: Def = {
   stepWhy: (s) =>
     ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
       "match": ["The distance formula needs the two parallel lines written with the same x and y coefficients, so scale one equation to match."],
+      "a-squared": ["The formula divides by √(a² + b²): square the x coefficient first."],
+      "b-squared": ["Square the y coefficient too; a negative number squared is positive."],
+      "sum-squares": ["Add the two squares: this is the number under the root."],
       "divide": ["With matching coefficients, the lines differ only in their constants. Dividing the difference by √(a² + b²) gives the perpendicular distance between them."],
     }),
-  explain: (s) => (s.id === "match" ? (s.inputs[0] === 1 ? `The x and y coefficients already match: ${s.value}` : `Divide the second equation by ${s.inputs[0]} so the coefficients match: ${s.value}`) : `Distance = |c₁ − c₂|/√(a² + b²) = ${s.inputs[0]}/√${s.inputs[1]} = ${s.value}`),
+  explain: (s) => (s.id === "a-squared" || s.id === "b-squared" ? `${s.id === "a-squared" ? "a²" : "b²"}: ${Number(s.inputs[0]) < 0 ? `(−${-Number(s.inputs[0])})` : s.inputs[0]} × ${Number(s.inputs[1]) < 0 ? `(−${-Number(s.inputs[1])})` : s.inputs[1]} = ${s.value}` : s.id === "sum-squares" ? `a² + b² = ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "match" ? (s.inputs[0] === 1 ? `The x and y coefficients already match: ${s.value}` : `Divide the second equation by ${s.inputs[0]} so the coefficients match: ${s.value}`) : `Distance = |c₁ − c₂|/√(a² + b²) = ${s.inputs[0]}/√${s.inputs[1]} = ${s.value}`),
   domain: [[0, 5], [-5, 5], [-9, 9], [1, 3], [-12, 12]],
   cap: 400,
   difficulty: ([a, b, , k]) => (k === 1 && (a * b === 0 || a * a + b * b === 25) ? 1 : k === 1 ? 2 : 3),
