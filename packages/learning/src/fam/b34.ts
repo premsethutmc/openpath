@@ -247,7 +247,7 @@ const cnbas: Def = {
       const arm = (d: number): P => ray(d, 4.2);
       return drawing(`An angle of ${t}° at O. An arc from O cuts both arms; equal arcs from those two points cross, and the line from O through the crossing bisects the angle.`, [
         { p: "segment", from: t === 180 ? arm(180) : [0, 0], to: arm(0) }, ...(t === 180 ? [] : [{ p: "segment", from: [0, 0], to: arm(t) } as Part]),
-        { p: "arc", at: [0, 0], r: 3, from: -6, to: t + 6 }, arcThrough(A, X, 12), arcThrough(B, X, 12), { p: "segment", from: [0, 0], to: ray(bisectWithCompasses(0, t), 5.2), dashed: true, accent: true },
+        { p: "arc", at: [0, 0], r: 3, from: -6, to: t + 6 }, arcThrough(A, X, 12), arcThrough(B, X, 12), { p: "segment", from: [0, 0], to: ray(t / 2, Math.hypot(...X) + 0.5), dashed: true, accent: true },
         { p: "point", at: [0, 0], label: "O", side: "s" }, { p: "text", at: t === 180 ? ray(140, 1.5) : ray(t * 0.22, 1.6), s: `${t}°` },
       ]);
     }
@@ -362,15 +362,15 @@ const cntri: Def = stepped({
   figure: ([f, a, b, c]) => {
     if (f <= 1) {
       const C = circles([0, 0], c, [a, 0], b)![0];
-      return drawing(`Triangle ABC being constructed: the base AB of ${a} cm is drawn, and arcs from A and from B cross at C.`, [
+      return drawing(`Completed construction for reference: the base AB of ${a} cm is drawn, and arcs from A and from B cross at C.`, [
         { p: "segment", from: [0, 0], to: [a, 0] }, arcThrough([0, 0], C, 14, f === 1), arcThrough([a, 0], C, 14, f === 0), { p: "segment", from: [0, 0], to: C, dashed: true }, { p: "segment", from: [a, 0], to: C, dashed: true },
         { p: "point", at: [0, 0], label: "A", side: "w" }, { p: "point", at: [a, 0], label: "B", side: "e" }, { p: "point", at: C, label: "C", side: "n" }, lbl([0, 0], [a, 0], `${a} cm`, -0.5),
       ]);
     }
     if (f === 2) {
-      const C = circles([0, 0], b, [a, 0], Math.max(a, b))![0];
+      const C = circles([0, 0], b, [a, 0], a + b - 1)![0];
       return drawing(`A side of ${a} cm with an arc of radius ${b} cm from one end; the third side is the radius of the arc from the other end.`, [
-        { p: "segment", from: [0, 0], to: [a, 0] }, { p: "arc", at: [0, 0], r: b, from: 10, to: 150 }, arcThrough([a, 0], C, 20, true), { p: "point", at: [0, 0], side: "w" }, { p: "point", at: [a, 0], side: "e" }, lbl([0, 0], [a, 0], `${a} cm`, -0.5),
+        { p: "segment", from: [0, 0], to: [a, 0] }, arcThrough([0, 0], C, 20), arcThrough([a, 0], C, 20, true), { p: "point", at: [0, 0], side: "w" }, { p: "point", at: [a, 0], side: "e" }, lbl([0, 0], [a, 0], `${a} cm`, -0.5),
       ]);
     }
     if (f === 3) {
@@ -533,13 +533,15 @@ const cnquad: Def = stepped({
       ]);
     }
     return drawing(`Quadrilateral PQRS with ∠P = ${a}°, ∠Q = ${b}° and ∠R = ${c}°, drawn to those angles; ∠S is to be measured.`, (() => {
-      // a quadrilateral with these angles: P at the origin, Q along the bottom, R and S found from the turning
-      const Q: P = [5, 0], R = ray(180 - b, 4, Q), dS = 180 - b + (180 - c), S = meet([0, 0], ray(a), R, ray(dS));
-      const ok = dist([0, 0], S) < 20 && S[1] > 0;
-      const Sx: P = ok ? S : [1, 3];
+      // Circumscribe a unit circle. At an interior angle θ each tangent from the
+      // vertex to its point of contact has length cot(θ/2).
+      const tangent = (degrees: number) => 1 / Math.tan(degrees * Math.PI / 360);
+      const Q: P = [tangent(a) + tangent(b), 0];
+      const R = ray(180 - b, tangent(b) + tangent(c), Q);
+      const S = ray(a, tangent(a) + tangent(360 - a - b - c));
       return [
-        { p: "segment", from: [0, 0], to: Q }, { p: "segment", from: Q, to: R }, { p: "segment", from: R, to: Sx }, { p: "segment", from: Sx, to: [0, 0] },
-        { p: "point", at: [0, 0], label: "P", side: "sw" }, { p: "point", at: Q, label: "Q", side: "se" }, { p: "point", at: R, label: "R", side: "ne" }, { p: "point", at: Sx, label: "S", side: "nw" },
+        { p: "segment", from: [0, 0], to: Q }, { p: "segment", from: Q, to: R }, { p: "segment", from: R, to: S }, { p: "segment", from: S, to: [0, 0] },
+        { p: "point", at: [0, 0], label: "P", side: "sw" }, { p: "point", at: Q, label: "Q", side: "se" }, { p: "point", at: R, label: "R", side: "ne" }, { p: "point", at: S, label: "S", side: "nw" },
       ] as Part[];
     })());
   },
@@ -676,9 +678,9 @@ const cnbis: Def = {
     }
     if (f === 1) {
       const t = DOUBLE[a];
-      return drawing(`An angle of ${t}° at O, to be bisected ${b === 1 ? "once" : b === 2 ? "twice" : "three times"}.`, [
+      return drawing(`An angle of ${t}° at O, with ${b} successive bisection${b === 1 ? "" : "s"} toward the horizontal arm; dashed rays show the results.`, [
         { p: "segment", from: t === 180 ? ray(180, 4) : [0, 0], to: ray(0, 4) }, ...(t < 180 ? [{ p: "segment", from: [0, 0], to: ray(t, 4) } as Part] : []), { p: "arc", at: [0, 0], r: 1.2, from: 0, to: t },
-        { p: "segment", from: [0, 0], to: ray(t / 2, 4), dashed: true, accent: true }, { p: "point", at: [0, 0], label: "O", side: "s" }, { p: "text", at: ray(t / 2 + 20, 1.9), s: `${t}°` },
+        ...Array.from({ length: b }, (_, i): Part => ({ p: "segment", from: [0, 0], to: ray(t / 2 ** (i + 1), 4), dashed: true, accent: i + 1 === b })), { p: "point", at: [0, 0], label: "O", side: "s" }, { p: "text", at: ray(t / 2 + 20, 1.9), s: `${t}°` },
       ]);
     }
     if (f === 2 || f === 4) {
@@ -689,8 +691,9 @@ const cnbis: Def = {
         { p: "point", at: [0, 0], label: "A", side: "w" }, { p: "point", at: [2 * p, 0], label: "B", side: "e" }, { p: "point", at: [p, 0], label: "M", side: "se" }, { p: "point", at: [p, q], label: "P", side: "e" },
       ]);
       const h = legsOf(a, b)[2];
-      return drawing(`A right triangle with the right angle at B, AB = ${p} cm and BC = ${q} cm, and the circle through A, B and C.`, [
+      return drawing(`A right triangle with the right angle at B, AB = ${p} cm and BC = ${q} cm, with two perpendicular bisectors meeting at O and the circle through A, B and C.`, [
         { p: "segment", from: [0, 0], to: [0, p] }, { p: "segment", from: [0, 0], to: [q, 0] }, { p: "segment", from: [0, p], to: [q, 0] }, { p: "right", at: [0, 0], a: [0, p], b: [q, 0] }, { p: "circle", at: [q / 2, p / 2], r: h / 2, dashed: true },
+        { p: "segment", from: [0, p / 2], to: [0.7 * q, p / 2], dashed: true }, { p: "segment", from: [q / 2, 0], to: [q / 2, 0.7 * p], dashed: true },
         { p: "point", at: [0, p], label: "A", side: "nw" }, { p: "point", at: [0, 0], label: "B", side: "sw" }, { p: "point", at: [q, 0], label: "C", side: "se" }, { p: "point", at: [q / 2, p / 2], label: "O", side: "ne" },
       ]);
     }
@@ -817,7 +820,8 @@ const cnroot: Def = {
         { p: "point", at: [0, 0], label: "A", side: "sw" }, { p: "point", at: [a, 0], label: "B", side: "s" }, { p: "point", at: [a + 1, 0], label: "C", side: "se" }, { p: "point", at: O, label: "O", side: "s" }, { p: "point", at: D, label: "D", side: "ne" },
       ], 320, 190);
     }
-    // the spiral up to √(a + 1)
+    // the spiral up to √(a + 1). From √17 on it goes past one full turn and the newest lines cross the first triangles,
+    // as the textbook spiral does; the new line is the one dashed and accented, so it is still the one read.
     const parts: Part[] = [];
     let p: P = [1, 0];
     parts.push({ p: "segment", from: [0, 0], to: p });
@@ -831,10 +835,10 @@ const cnroot: Def = {
   },
   teach: {
     idea: "In a right triangle, hypotenuse² = side² + side². So a right triangle with sides 2 and 1 has a hypotenuse of √5. Swing that hypotenuse down onto the number line with compasses and you have marked √5 exactly.",
-    method: "To mark √n: write n as a² + b² (or a² + 1 for the spiral). Take OA = a on the line, construct a perpendicular AB = b at A, and with centre O and radius OB draw an arc to the line. The point it reaches is √n.",
+    method: "For any positive whole n, mark AB = n and BC = 1 on the same ray. Draw a semicircle on diameter AC. The perpendicular at B meets it at D, and BD² = AB × BC = n. Transfer BD from zero onto the positive number line with compasses. A shortcut when two known lengths have squares adding to n is to construct them as perpendicular legs and transfer their hypotenuse.",
     alternatives: [
-      { id: "swing", title: "Swing the slanting side down", kind: "conceptual", text: ["The slanting side OB cannot be measured with a ruler marked in whole units, but compasses can carry it.", "Open them from O to B and turn the arc down to the number line: the length stays the same, so the point is √n from 0."] },
-      { id: "semicircle", title: "The semicircle way", kind: "conceptual", text: ["For √x: AB = x and BC = 1 on a line, a semicircle on AC, and a perpendicular at B up to the semicircle at D.", "With centre O, OD is the radius (x + 1)/2 and OB = (x − 1)/2, so BD² = OD² − OB² = x."] },
+      { id: "swing", title: "Swing the slanting side down", kind: "conceptual", text: ["The slanting side OB may fall between whole-unit ruler marks, but compasses can carry it.", "Open them from O to B and turn the arc down to the number line: the length stays the same, so the point is √n from 0."] },
+      { id: "semicircle", title: "The semicircle way", kind: "conceptual", text: ["For √x: AB = x and BC = 1 on a line, a semicircle on AC, and a perpendicular at B up to the semicircle at D.", "With centre O, OD is the radius (x + 1)/2 and OB = |x − 1|/2, so BD² = OD² − OB² = x."] },
     ],
   },
   limits: "Right triangles with whole sides 1–7, the semicircle method for whole numbers 2–15, the spiral to √21; drawing on the number line itself is a written task.",
@@ -845,8 +849,6 @@ const cnroot: Def = {
 const gcd = (x: number, y: number): number => (y ? gcd(y, x % y) : x);
 const sclOk = (m: number, n: number) => m !== n && gcd(m, n) === 1 && 3 * m >= n && m <= 3 * n;
 const SUBS = ["₀", "₁", "₂", "₃", "₄", "₅", "₆", "₇", "₈", "₉"];
-/** The example point number in the instructions: one that is neither number of the scale factor (so it gives nothing away). */
-const eg = (m: number, n: number) => [1, 2, 3].find((k) => k !== m && k !== n)!;
 const sclAnswer = ([f, s, m, n]: number[]) => (f === 0 ? (s * m) / n : f === 1 ? Math.max(m, n) : f === 2 ? n : m);
 
 const cnscl: Def = {
@@ -863,7 +865,7 @@ const cnscl: Def = {
   reject: (p) => gate([[0, 3], [0, 14], [1, 9], [2, 9]], (q) => cnscl.keep!(q), "Forms 0–3; scale factors m/n in lowest terms between 1/3 and 3.")(p),
   prompt: ([f, s, m, n]) =>
     f === 0 ? `Construct a triangle similar to triangle ABC with its sides ${m}/${n} of the corresponding sides of ABC. If BC = ${s} cm, how long is the matching side BC′ of the new triangle, in cm?`
-    : `To construct a triangle A′BC′ whose sides are ${m}/${n} of those of triangle ABC, draw a ray BX below BC and mark equal steps B₁, B₂, … along it with the compasses. ${f === 1 ? "How many points do you need to mark?" : f === 2 ? `Which point do you join to C? Give its number (for B${SUBS[eg(m, n)]}, type ${eg(m, n)}).` : `You join B${SUBS[n]} to C. Through which point do you draw the line parallel to B${SUBS[n]}C, to meet BC at C′? Give its number (for B${SUBS[eg(m, n)]}, type ${eg(m, n)}).`}`,
+    : `To construct a triangle A′BC′ whose sides are ${m}/${n} of those of triangle ABC, draw a ray BX below BC. ${f === 1 ? "You will mark equal steps along it with the compasses." : "Equal steps B₁, B₂, … have been marked along it."} ${f === 1 ? "What is the fewest number of points you need to mark?" : f === 2 ? `Which point do you join to C? Give the subscript of the point.` : `You join B${SUBS[n]} to C. Through which point do you draw the line parallel to B${SUBS[n]}C, to meet ${m > n ? "BC extended beyond C" : "BC"} at C′? Give the subscript of the point.`}`,
   solve: ([f, s, m, n]) => {
     const r = stepModel(SCL);
     if (f === 0) { const one = r.divide("part", s, n); r.multiply("side", one, m); }
@@ -902,32 +904,41 @@ const cnscl: Def = {
     part: ["A scale factor m/n cuts each side into n equal shares and keeps m of them."],
     side: ["A scale factor m/n cuts each side into n equal shares and keeps m of them."],
     count: ["Both of the points used, one for each number of the scale factor, must be on the ray."],
-    join: ["The line from that point to C cuts BC into the old triangle's shares."],
+    join: ["Bₙ is n equal steps from B. Joining Bₙ to C gives the direction of the parallel through Bₘ."],
     parallel: ["A line parallel to a side cuts the other sides in the same ratio, so it meets BC at m shares out of n: the new length."],
   }),
   difficulty: ([f, , m, n]) => (f === 0 ? (m < n ? 2 : 3) : f === 1 ? 1 : 2),
   figure: ([f, s, m, n]) => {
+    const len = f === 0 ? s : 6, k = Math.max(m, n);
+    const X = (i: number): P => ray(-35, 0.9 * len * i / k);
+    const A: P = [0.35 * len, 0.6 * len], C: P = [len, 0], B: P = [0, 0];
+    const marks: Part[] = [];
+    if (f !== 1) for (let i = 1; i <= k; i++) {
+      marks.push(arcThrough(X(i - 1), X(i), 10), { p: "point", at: X(i), label: `B${SUBS[i]}`, side: i % 2 ? "s" : "ne" });
+    }
     if (f > 0) {
-      // the question is the next step, so the picture stops before it: the triangle and the empty ray
-      const A: P = [2.1, 3.6], end = ray(-35, 5.6);
-      return drawing(`Triangle ABC with a ray BX drawn from B at an acute angle below BC, not yet marked.`, [
-        { p: "segment", from: [0, 0], to: [6, 0] }, { p: "segment", from: [0, 0], to: A }, { p: "segment", from: A, to: [6, 0] }, { p: "segment", from: [0, 0], to: end },
-        { p: "point", at: [0, 0], label: "B", side: "w" }, { p: "point", at: A, label: "A", side: "n" }, { p: "point", at: [6, 0], label: "C", side: "e" }, { p: "text", at: ray(-35, 5.9), s: "X" },
+      const stage = f === 1 ? "The auxiliary ray is ready to mark." : f === 2 ? "The equal steps are marked; the join to C comes next." : `B${SUBS[n]} has been joined to C; the parallel comes next.`;
+      return drawing(`Triangle ABC and ray BX. ${stage}`, [
+        { p: "segment", from: B, to: C }, { p: "segment", from: B, to: A }, { p: "segment", from: A, to: C },
+        { p: "segment", from: B, to: X(k + 1) }, ...marks,
+        ...(f === 3 ? [{ p: "segment", from: X(n), to: C, dashed: true } as Part] : []),
+        { p: "point", at: B, label: "B", side: "w" }, { p: "point", at: A, label: "A", side: "n" },
+        { p: "point", at: C, label: "C", side: "e" }, { p: "point", at: X(k + 1), label: "X", side: "e" },
       ]);
     }
-    const len = s, k = Math.max(m, n), X = (i: number): P => ray(-35, (0.9 * len * i) / k), Cn = meet(X(m), sub([len, 0], X(n)), [0, 0], [1, 0]);
-    const A: P = [0.35 * len, 0.6 * len], An = meet([0, 0], A, Cn, sub(A, [len, 0]));
+    const Cn = meet(X(m), sub(C, X(n)), B, [1, 0]), An = meet(B, A, Cn, sub(A, C));
     const parts: Part[] = [
       { p: "segment", from: [0, 0], to: [Math.max(len, Cn[0]) * 1.05, 0] }, { p: "segment", from: [0, 0], to: A }, { p: "segment", from: A, to: [len, 0] }, { p: "segment", from: [0, 0], to: X(k + 0.6) },
       { p: "segment", from: X(n), to: [len, 0], dashed: true }, { p: "segment", from: X(m), to: Cn, dashed: true, accent: true }, { p: "segment", from: Cn, to: An, accent: true },
       { p: "point", at: [0, 0], label: "B", side: "w" }, { p: "point", at: A, label: "A", side: "n" }, { p: "point", at: [len, 0], label: "C", side: m < n ? "e" : "n" }, { p: "point", at: Cn, label: "C′", side: m < n ? "n" : "ne" }, { p: "point", at: An, label: "A′", side: "e" },
     ];
-    for (let i = 1; i <= k; i++) parts.push({ p: "point", at: X(i) }, arcThrough(X(i - 1), X(i), 10));
-    return drawing(`Triangle ABC with a ray BX below BC marked in ${k} equal steps; a line from one step to C and a parallel line from another step to C′ on BC, with A′C′ parallel to AC.`, parts);
+    parts.push(...marks);
+    if (m > n) parts.push({ p: "segment", from: A, to: An, accent: true });
+    return drawing(`Triangle ABC with a ray BX below BC marked in ${k} equal steps; a line from one step to C and a parallel line from another step to C′ on ${m > n ? "BC extended beyond C, with BA extended beyond A to A′" : "BC"}, with A′C′ parallel to AC.`, parts);
   },
   teach: {
     idea: "Equal steps along a ray, joined to C, and a line parallel to that join cut BC in the same ratio (the basic proportionality theorem). So the parallel through step m, when step n is joined to C, makes BC′ exactly m/n of BC.",
-    method: "For a scale factor m/n: draw a ray BX at an acute angle below BC, mark the larger of m and n equal steps on it, join B_n to C, and draw the line through B_m parallel to B_nC to meet BC (extended if m > n) at C′. Then draw the line through C′ parallel to CA to meet BA at A′.",
+    method: "For a scale factor m/n: draw a ray BX at an acute angle below BC, mark the larger of m and n equal steps on it, join B_n to C, and draw the line through B_m parallel to B_nC to meet BC (extended if m > n) at C′. Then draw the line through C′ parallel to CA to meet BA (extended beyond A if m > n) at A′.",
     alternatives: [
       { id: "shares", title: "Shares of a side", kind: "procedural", text: ["The scale factor m/n means: cut each side into n equal shares and take m of them.", "Divide the side by n to find one share, then multiply by m."] },
     ],

@@ -3604,7 +3604,8 @@
      "title": "What the compasses keep the same",
      "text": [
       "Compasses keep one distance fixed. Every point on an arc is the same distance from its centre: that distance is the radius.",
-      "Almost every construction uses this one idea. If a point lies on two arcs, you know its distance from two centres at once."
+      "Almost every construction uses this one idea. If a point lies on two arcs, you know its distance from two centres at once.",
+      "These questions check measurements or construction steps. Draw the construction on paper and ask your teacher to check the arcs, lines and points."
      ],
      "math": [
       "Arc with centre P and radius 4 cm: every point on it is 4 cm from P",
@@ -3841,7 +3842,8 @@
      "title": "Enough information fixes a triangle",
      "text": [
       "A triangle is fixed (only its position can change) by any of these: three sides (SSS). Two sides and the angle between them (SAS). Two angles and the side between them (ASA). A right angle, the hypotenuse and one side (RHS).",
-      "Three angles alone are not enough: they fix the shape but not the size."
+      "Three angles alone are not enough: they fix the shape but not the size.",
+      "These questions check measurements or construction steps. Draw the construction on paper and ask your teacher to check the arcs, lines and points."
      ],
      "math": [
       "SSS: 5 cm, 6 cm, 7 cm",
@@ -4273,7 +4275,8 @@
      "text": [
       "The perpendicular bisector of AB is the set of all points the same distance from A and from B.",
       "The bisector of an angle is the set of all points the same distance from its two arms.",
-      "Both constructions find two such points with the compasses and join them."
+      "Both constructions find two such points with the compasses and join them.",
+      "These questions check measurements or construction steps. Draw the construction on paper and ask your teacher to check the arcs, lines and points."
      ],
      "math": [
       "P on the perpendicular bisector of AB  ⇔  PA = PB",
@@ -4560,7 +4563,8 @@
     {
      "title": "Dividing a segment in the ratio m : n",
      "text": [
-      "Draw AB and a ray AX at an acute angle. Mark m + n equal steps A₁, A₂, … on AX with a fixed compass opening. Join the last mark to B. Through Aₘ draw a line parallel to that join. It cuts AB at C."
+      "Draw AB and a ray AX at an acute angle. Mark m + n equal steps A₁, A₂, … on AX with a fixed compass opening. Join the last mark to B. Through Aₘ draw a line parallel to that join. It cuts AB at C.",
+      "These questions check measurements or construction steps. Draw the construction on paper and ask your teacher to check the arcs, lines and points."
      ],
      "math": [
       "Ratio 3 : 4: mark A₁ … A₇, join A₇B, through A₃ draw A₃C ∥ A₇B.",
@@ -4813,7 +4817,7 @@
     {
      "title": "Scale factor more than 1",
      "text": [
-      "For 7/5: mark 7 steps, join B₅C, and draw the parallel through B₇. It meets BC extended beyond C at C′. Then a parallel to CA through C′ meets BA extended at A′."
+      "For 7/5: mark 7 steps, join B₅C, and draw the parallel through B₇. It meets BC extended beyond C at C′. Then a parallel to CA through C′ meets BA extended beyond A at A′."
      ],
      "math": [
       "BC′/BC = BB₇/BB₅ = 7/5"
@@ -4891,7 +4895,8 @@
      "title": "Why five measurements",
      "text": [
       "A diagonal splits a quadrilateral into two triangles. The first triangle needs 3 measurements. The second shares the diagonal, so it needs only 2 more.",
-      "Four sides alone are not enough: a quadrilateral made of four hinged sticks can be pushed into many shapes."
+      "Four sides alone are not enough: a quadrilateral made of four hinged sticks can be pushed into many shapes.",
+      "These questions check measurements or construction steps. Draw the construction on paper and ask your teacher to check the arcs, lines and points."
      ],
      "math": [
       "3 + 2 = 5 independent measurements",
@@ -5254,7 +5259,9 @@
     {
      "title": "Pythagoras makes square roots",
      "text": [
-      "A right triangle with legs a and b has hypotenuse √(a² + b²). Choose legs whose squares add to n, and the hypotenuse has length √n exactly."
+      "A right triangle with legs a and b has hypotenuse √(a² + b²). Choose legs whose squares add to n, and the hypotenuse has length √n exactly.",
+      "These questions check measurements or construction steps. Draw the construction on paper and ask your teacher to check the arcs, lines and points.",
+      "For any positive whole n, draw consecutive lengths AB = n and BC = 1, then a semicircle on diameter AC. Draw a perpendicular at B to meet the semicircle at D. BD² = AB × BC = n, so transfer BD from zero onto the number line to mark √n."
      ],
      "math": [
       "legs 1, 1 → √2",
