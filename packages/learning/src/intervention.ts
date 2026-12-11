@@ -1749,7 +1749,12 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
     // first-step-only@1: an explanation given at once (right-run@1, twice-wrong-teach@1) is an earlier first step, never a
     // shorter way to a person. When an answer alone after it is wrong, the module goes on with everything it would have done
     // without the shortcut (its starting-point questions, practice together, further explanations) before the last return.
-    const direct = !!est && records.attempts.some((a) => a.at > lessonAt && a.questionId !== originalQid && independentAttempt(a) && !rightAnswer(a) && graph.evidenceTarget(a.competency) === ownTarget);
+    // Once the problem (this one or an earlier one) has come back after the own skill's first explanation since this problem's
+    // first try, that explanation and its continuation were the own-skill teaching cycle: from then on the module is followed
+    // exactly as without the shortcut (no second cycle on a later problem: policies C, one own-skill teaching cycle).
+    const firstOwnLesson = records.teaching.find((t) => graph.evidenceTarget(t.competency) === ownTarget && t.at > tries[0].at);
+    const cycleUsed = !firstOwnLesson || records.attempts.some((a) => a.activity === "original" && a.at > firstOwnLesson.at);
+    const direct = !!est && !cycleUsed && records.attempts.some((a) => a.at > lessonAt && a.questionId !== originalQid && independentAttempt(a) && !rightAnswer(a) && graph.evidenceTarget(a.competency) === ownTarget);
     if (direct && !r.done && r.ms.phase !== "pause" && (r.ms.phase === "chapter" || r.ms.question)) return { ...base, reasoning, plan, phase: "teach", active: ownTarget, reason: r.ms.reason };
     if (r.ms.phase === "chapter" || ((r.ms.phase === "guided" || r.ms.phase === "check" || (r.ms.phase === "verify" && !aloneSince)) && r.ms.question)) return { ...base, reasoning, plan, established: aloneSince ? null : est, phase: "teach", active: ownTarget, reason: r.ms.reason };
     return { ...base, reasoning, plan, phase: "return", active: null, reason: "Back to the original problem, after the explanation and a question on your own." };
