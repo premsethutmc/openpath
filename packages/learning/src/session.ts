@@ -7,6 +7,7 @@ import { decide } from "./grade";
 export { decide, creditOf } from "./grade";
 import { alignmentRecord } from "./method-alignment";
 import { moduleFor, question } from "./content";
+import { contentHash, explanationId } from "./explanation-review";
 import { releaseFor } from "./curricula";
 import type { CurriculumRelease } from "./curriculum";
 import { evidenceFor } from "./evidence";
@@ -39,7 +40,7 @@ export const make = {
   why: (c: Ctx, competency: string, screen: string, step: number): LearningRecord => ({ ...base(c), record: "why", policy: "why-taps@1", competency, screen, step }),
   explore: (c: Ctx, competency: string, screen: string, values: string): LearningRecord => ({ ...base(c), record: "explore", policy: "own-numbers@1", competency, screen, values }),
   understand: (c: Ctx, competency: string, concept: string, round: number, asked: number, firstTry: number): LearningRecord => ({ ...base(c), record: "understand", policy: "understanding@1", competency, concept, round, asked, firstTry }),
-  teach: (c: Ctx, competency: string, strategy: string, rule: string, o: { episode?: string } = {}): LearningRecord => ({ ...base(c), record: "teach", competency, strategy, rule, ...(() => { const m=moduleFor(competency), s=m?.strategies.find(s=>s.id===strategy); const methodAlignment=m&&s?alignmentRecord(m,s):undefined; return methodAlignment?{methodAlignment}:{}; })(), ...(o.episode !== undefined ? { episode: o.episode } : {}) }),
+  teach: (c: Ctx, competency: string, strategy: string, rule: string, o: { episode?: string } = {}): LearningRecord => ({ ...base(c), record: "teach", competency, strategy, rule, ...(() => { const m=moduleFor(competency), s=m?.strategies.find(s=>s.id===strategy); const methodAlignment=m&&s?alignmentRecord(m,s):undefined; return { ...(methodAlignment?{methodAlignment}:{}), ...(m&&s?{ explanation: `${explanationId(m.competency,s.id)}@${contentHash(m.competency,s)}` }:{}) }; })(), ...(o.episode !== undefined ? { episode: o.episode } : {}) }),
 };
 
 export function learnerState(learnerId: string, events: readonly { kind: string }[], now: number, o: { currentSession?: string; marks?: readonly WrittenMark[]; acknowledgements?: readonly HandoverAcknowledgement[] } = {}) {

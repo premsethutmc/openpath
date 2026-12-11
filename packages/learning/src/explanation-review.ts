@@ -43,7 +43,16 @@ export interface ExplanationRevision {
   reviewerRole: "none" | "ai-reviewer" | "engineer" | "educator";
   /** An authorised reviewer's identifier (educator decisions only). */
   reviewer?: string;
+  /** Who wrote this revision. Actionable for an independent AI decision only when verifiedAuthorship() accepts it. */
   authorship?: { author: LessonAI; commit: string };
+  /** The seal of the lineage evidence for `authorship` (authorship-lineage@1, scripts/authorship-lineage.ts), written by
+   *  explanation-attribution.ts; the lineage itself is in docs/audits/explanation-authorship.v1.json (not shipped to the app). */
+  authorshipEvidence?: AuthorshipSeal;
+  /** Set when git history does not establish one author for this revision (mixed, unknown, conflicting, malformed or
+   *  unresolved lineage). A recorded `authorship` is kept for audit but is not actionable while this is set. */
+  authorshipUnresolved?: { reason: string; asOf: string };
+  /** Earlier authorship records replaced by an explicit, reported re-attribution (kept for audit). */
+  authorshipHistory?: { author: LessonAI; commit: string; replaced: string; asOf: string }[];
   reviewedAt?: string;
   knownIssues: string[];
   scope: TeachingMode[];
@@ -52,6 +61,14 @@ export interface ExplanationRevision {
   /** sha256 over (id, contentHash, status, reviewer, reviewedAt, scope, provenance source): educator approvals only. */
   approvalDigest?: string;
 }
+/** One change point of a revision's lineage: the first-parent commit where its content took the hash `to`, and the commits
+ *  whose own changes produced it. */
+export interface LineagePoint { at: string; to: string; commits: string[] }
+/** A revision's lineage: the ref it was traced at and its change points. */
+export interface AuthorshipLineage { ref: string; points: LineagePoint[] }
+/** What the registry carries: the rule, the author and the digest of (id, content hash, rule, author, lineage). */
+export interface AuthorshipSeal { rule: typeof LINEAGE_RULE; author: LessonAI; digest: string }
+export const LINEAGE_RULE = "authorship-lineage@1" as const;
 export interface ExplanationRecord {
   id: string;
   subject: "mathematics";
@@ -120,6 +137,71 @@ export function approvalDigest(id: string, r: Pick<ExplanationRevision, "content
   return `sha256:${sha256Hex(canonicalJson({ id, contentHash: r.contentHash, status: r.status, reviewer: r.reviewer ?? null, reviewedAt: r.reviewedAt ?? null, scope: [...r.scope].sort(), source: r.provenance.source, ...(r.provenance.source === "independent-ai" ? { authorship: r.authorship, note: r.provenance.note } : {}) }))}`;
 }
 
+// ---------------------------------------------------------------- verified authorship (one contract)
+
+const SHA = /^[0-9a-f]{40}$/;
+export function evidenceDigest(id: string, contentHash: string, author: string, l: AuthorshipLineage): string {
+  return `sha256:${sha256Hex(canonicalJson({ id, contentHash, rule: LINEAGE_RULE, author, ref: l.ref, points: l.points.map((p) => ({ at: p.at, to: p.to, commits: p.commits })) }))}`;
+}
+/** Seal a lineage (the attribution tool, and test fixtures). */
+export const authorshipSeal = (id: string, contentHash: string, author: LessonAI, l: AuthorshipLineage): AuthorshipSeal => ({ rule: LINEAGE_RULE, author, digest: evidenceDigest(id, contentHash, author, l) });
+export interface VerifiedAuthorship { eligible: boolean; author: LessonAI | null; reviewer: LessonAI | null; problems: string[] }
+/** What git history says now (scripts/authorship-lineage.ts), for tooling that can read it. */
+export interface TracedAuthorship { author: string; contentHash: string | null; points: LineagePoint[]; problems: string[] }
+export interface AuthorshipCheck {
+  /** The reviewer who wants to decide: must be the other AI. */
+  reviewer?: string;
+  /** The revision's recorded lineage (docs/audits/explanation-authorship.v1.json), where the caller can read it; null: looked up and absent. */
+  lineage?: AuthorshipLineage | null;
+  /** Git history traced again now. */
+  traced?: TracedAuthorship;
+}
+/**
+ * verified-authorship@1: the ONE eligibility contract for an independent AI decision, used by attribution, the review
+ * queue, `decide`, registry validation and approval integrity. A revision's authorship is verified only when
+ *   - nothing marks it unresolved, and it carries a lineage seal (authorship-lineage@1) naming the recorded author;
+ *   - with its lineage (tooling, registry validation): the seal's digest matches it, it ends at this exact content hash,
+ *     and the recorded commit is one of its content-producing commits;
+ *   - with git history traced again (`decide`): history gives the same author and reproduces the same lineage.
+ * A well-formed commit SHA and matching registry fields are not proof: without the seal the answer is no. The app
+ * (approval integrity) checks the seal; the lineage behind it is checked wherever it can be read.
+ */
+export function verifiedAuthorship(id: string, rev: Pick<ExplanationRevision, "contentHash" | "authorship" | "authorshipEvidence" | "authorshipUnresolved">, o: AuthorshipCheck = {}): VerifiedAuthorship {
+  const problems: string[] = [];
+  const a = rev.authorship, e = rev.authorshipEvidence;
+  if (rev.authorshipUnresolved) problems.push(`authorship unresolved: ${rev.authorshipUnresolved.reason}`);
+  if (!a) problems.push("no recorded authorship");
+  else if ((a.author !== "Claude" && a.author !== "Codex") || !SHA.test(a.commit)) problems.push("malformed authorship record");
+  if (!e) problems.push("no lineage evidence for this revision");
+  else {
+    if (e.rule !== LINEAGE_RULE || !/^sha256:[0-9a-f]{64}$/.test(e.digest ?? "")) problems.push("lineage seal is not authorship-lineage@1");
+    if (a && e.author !== a.author) problems.push(`recorded author ${a.author} conflicts with lineage author ${e.author}`);
+  }
+  const l = o.lineage;
+  if (l === null) problems.push("no recorded lineage for this revision");
+  else if (l) {
+    if (!SHA.test(l.ref ?? "") || !Array.isArray(l.points) || !l.points.length || l.points.some((p) => !SHA.test(p.at) || !Array.isArray(p.commits) || !p.commits.length || p.commits.some((c) => !SHA.test(c)) || !/^sha256:[0-9a-f]{64}$/.test(p.to)))
+      problems.push("malformed lineage");
+    else {
+      if (l.points.at(-1)!.to !== rev.contentHash) problems.push("lineage is for another revision (stale hash)");
+      if (a && !l.points.some((p) => p.commits.includes(a.commit))) problems.push("recorded commit did not produce this content");
+      if (new Set(l.points.map((p) => p.at)).size !== l.points.length) problems.push("malformed lineage (a change point repeats)");
+      if (e && e.digest !== evidenceDigest(id, rev.contentHash, e.author, l)) problems.push("lineage does not match its seal");
+    }
+  }
+  const t = o.traced;
+  if (t) {
+    if (t.problems.length) problems.push(`git history: ${t.problems.join("; ")}`);
+    if (t.contentHash !== rev.contentHash) problems.push("git history: the content at this ref is not this revision");
+    if (t.author !== a?.author) problems.push(`git history gives author ${t.author}, not ${a?.author ?? "none"}`);
+    if (!l || canonicalJson(t.points) !== canonicalJson(l.points)) problems.push("git history does not reproduce the recorded lineage");
+  }
+  const author = !problems.length && a ? a.author : null;
+  const reviewer: LessonAI | null = author === "Claude" ? "Codex" : author === "Codex" ? "Claude" : null;
+  if (o.reviewer !== undefined && (o.reviewer !== reviewer || !reviewer)) problems.push(reviewer ? `only ${reviewer} may review this revision` : "no AI may review this revision");
+  return { eligible: !problems.length, author, reviewer, problems };
+}
+
 // ---------------------------------------------------------------- registry and mode
 
 // the registry in use and the teaching mode live on globalThis, so that every copy of this module (ESM and CJS loads of the same file in
@@ -166,13 +248,11 @@ export function approvalIntegrity(rec: ExplanationRecord, rev: ExplanationRevisi
   }
   const who = reg.reviewers.find(r => r.id === rev.reviewer);
   if (rev.provenance.source === "independent-ai") {
-    const author = rev.authorship?.author;
-    if (!who || who.role !== "ai-reviewer" || rev.reviewerRole !== "ai-reviewer" ||
-        !((author === "Claude" && who.id === "Codex") || (author === "Codex" && who.id === "Claude")))
-      problems.push("independent review needs the other authorised AI");
-    if (!/^[0-9a-f]{40}$/.test(rev.authorship?.commit ?? "") || rev.provenance.by !== who?.id ||
-        !rev.provenance.note.trim() || rev.provenance.at !== rev.reviewedAt)
-      problems.push("missing revision authorship, reviewer, date or reason");
+    const v = verifiedAuthorship(rec.id, rev, { reviewer: rev.reviewer });
+    if (!who || who.role !== "ai-reviewer" || rev.reviewerRole !== "ai-reviewer" || !v.eligible)
+      problems.push(`independent review needs the other authorised AI and verified authorship${v.problems.length ? ` (${v.problems.join("; ")})` : ""}`);
+    if (rev.provenance.by !== who?.id || !rev.provenance.note.trim() || rev.provenance.at !== rev.reviewedAt)
+      problems.push("missing revision reviewer, date or reason");
   } else {
     if (rev.provenance.source !== "educator" || rev.reviewerRole !== "educator" || who?.role !== "educator")
       problems.push("missing authorised educator approval");
@@ -269,7 +349,7 @@ export function contentEligibility(module: Module | null | undefined, strategy: 
 }
 
 /** Registry validation (scripts/explanation-review.ts check; tests): structural rules every committed registry meets. */
-export function validateRegistry(reg: ExplanationRegistry, modules: Module[], blocklist: Blocklist = explanationBlocklist()): string[] {
+export function validateRegistry(reg: ExplanationRegistry, modules: Module[], blocklist: Blocklist = explanationBlocklist(), lineages?: ReadonlyMap<string, AuthorshipLineage>): string[] {
   const problems: string[] = [];
   if (reg.schema !== EXPLANATION_REVIEW) problems.push(`schema ${reg.schema}`);
   const ids = new Set<string>();
@@ -283,7 +363,12 @@ export function validateRegistry(reg: ExplanationRegistry, modules: Module[], bl
       hashes.add(r.contentHash);
       if (!["approved", "pending_review", "revision_required", "demo_only", "blocked"].includes(r.status)) problems.push(`${e.id}: unknown status ${r.status}`);
       if (r.status === "blocked" && !r.knownIssues.length) problems.push(`${e.id}: blocked without a recorded issue`);
-      for (const p of approvalIntegrity(e, r, reg)) problems.push(`${e.id} ${r.contentHash.slice(7, 19)}: ${p}`);
+      // an independent approval whose authorship the attribution tool has marked unresolved is kept for audit and is inert
+      // (contentEligibility refuses it: integrity); listed by inertApprovals, not a structural problem of the registry
+      if (!(r.authorshipUnresolved && r.provenance.source === "independent-ai")) for (const p of approvalIntegrity(e, r, reg)) problems.push(`${e.id} ${r.contentHash.slice(7, 19)}: ${p}`);
+      // with the recorded lineages (tooling, tests): every seal must match its lineage (verified-authorship@1)
+      if (lineages && r.authorshipEvidence && !r.authorshipUnresolved)
+        for (const p of verifiedAuthorship(e.id, r, { lineage: lineages.get(`${e.id}@${r.contentHash}`) ?? null }).problems) problems.push(`${e.id} ${r.contentHash.slice(7, 19)}: ${p}`);
     }
   }
   // blocked revisions and the blocklist agree, both ways
@@ -301,6 +386,10 @@ export function validateRegistry(reg: ExplanationRegistry, modules: Module[], bl
     }
   return problems;
 }
+
+/** Independent AI decisions whose authorship is marked unresolved: recorded, never honoured (approvalIntegrity fails). */
+export const inertApprovals = (reg: ExplanationRegistry = state.registry) =>
+  reg.entries.flatMap((e) => e.revisions.filter((r) => r.authorshipUnresolved && r.provenance.source === "independent-ai").map((r) => ({ id: e.id, contentHash: r.contentHash, status: r.status, reason: r.authorshipUnresolved!.reason })));
 
 /** The current revision's record, for display and tooling. */
 export function currentRevision(m: Module, s: Strategy, reg: ExplanationRegistry = state.registry): { record: ExplanationRecord; revision: ExplanationRevision } | null {

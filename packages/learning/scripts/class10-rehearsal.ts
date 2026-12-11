@@ -20,6 +20,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { syllabusForClass, COVERAGE_COHORT, rehearse, sampleSkill, rehearsingClass, screen, slipById, slipsFor, type Outcome } from "../src/lab/rehearsal";
+import { shownExplanations } from "../src/explanation-usage";
 import { FIRST_SCORING, HALF_ODD, HALF_ODD_GROUP, fittingSkills, QUESTION_BUDGET, regressions, SCORING, SCORING_RULES, scoreRecovery, type Measures } from "./class10-rehearsal-score";
 
 const arg = (k: string, d: string) => { const i = process.argv.indexOf(k); return i >= 0 ? process.argv[i + 1] : d; };
@@ -74,7 +75,7 @@ if (process.argv.includes("--coverage-only")) {
 }
 
 type Rec = Omit<Outcome, keyof ReturnType<typeof scoreRecovery>> & ReturnType<typeof scoreRecovery>
-  & { problemSkill: string; s: number; exactAnswer?: string; slippedAnswer: string; asked?: string[] };
+  & { problemSkill: string; s: number; exactAnswer?: string; slippedAnswer: string; asked?: string[]; explanations: string[] };
 function runPair(p: Pair): Rec {
   const t = Date.now(), slip = slipById(p.slip);
   const learnerSlip = slip.id === HALF_ODD ? { ...slip, accepts: fittingSkills(p.qid, slip, "tn", grade) } : slip;
@@ -84,6 +85,7 @@ function runPair(p: Pair): Rec {
   }
   const scored = scoreRecovery(run.rows, p.qid, slip, "tn", grade);
   return { ...outcome, ...scored, skill: slip.skill, problemSkill: p.skill, exactAnswer: p.exactAnswer, slippedAnswer: p.slippedAnswer, s: Math.round((Date.now() - t) / 100) / 10,
+    explanations: shownExplanations(run.events),
     ...(scored.passed ? {} : { asked: run.asked() }) };
 }
 // a worker process: rehearses the pair it is sent, sends the outcome back, and waits for the next
@@ -146,7 +148,7 @@ const rules = Object.fromEntries([...new Set(history.map((h) => h.scoring ?? FIR
 }));
 const pairRows = recs.map((r) => ({ qid: r.qid, slip: r.slip, skill: r.problemSkill, gap: r.gapFound, teach: r.rightTeaching, checked: r.checked, back: r.returned, passed: r.passed,
   end: r.end, questions: r.questions, questionsToReturn: r.questionsToReturn, questionsToRecovery: r.questionsToRecovery, stuck: r.stuck, failure: r.failure,
-  gapQuestion: r.gapQuestion, fittingLesson: r.fittingLesson, checkQuestion: r.checkQuestion, lessons: r.lessons, exactAnswer: r.exactAnswer, slippedAnswer: r.slippedAnswer, s: r.s }));
+  gapQuestion: r.gapQuestion, fittingLesson: r.fittingLesson, checkQuestion: r.checkQuestion, lessons: r.lessons, explanations: r.explanations, exactAnswer: r.exactAnswer, slippedAnswer: r.slippedAnswer, s: r.s }));
 const halfOdd = recs.filter((r) => r.slip === HALF_ODD);
 const droppingTheHalf = { slip: HALF_ODD, label: HALF_ODD_GROUP, ...tally(halfOdd), learners: pairRows.filter((r) => r.slip === HALF_ODD) };
 if (reportDir) mkdirSync(reportDir, { recursive: true });

@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { moduleFor, question, type Module, type Strategy } from "../../../packages/learning/src/content";
 import {
-  addressedMisconception, approvalDigest, chapterExplanation, contentEligibility, contentHash, explanationBlocklist, explanationId, explanationRegistry, isMisconceptionSpecific, setExplanationRegistry, setTeachingMode, teachingMode, validateRegistry,
+  addressedMisconception, approvalDigest, authorshipSeal, chapterExplanation, contentEligibility, contentHash, explanationBlocklist, explanationId, explanationRegistry, isMisconceptionSpecific, setExplanationRegistry, setTeachingMode, teachingMode, validateRegistry,
   type ExplanationRegistry, type TeachingMode,
 } from "../../../packages/learning/src/explanation-review";
 import { modules } from "../../../packages/learning/src/content";
@@ -299,7 +299,12 @@ test("an independent AI approval is revision-bound and labelled as AI review", (
   Object.assign(v, { status: "approved", reviewer: "Codex", reviewerRole: "ai-reviewer", reviewedAt: date,
     authorship: { author: "Claude", commit: "a".repeat(40) }, provenance: { source: "independent-ai", by: "Codex", at: date, note: "Synthetic fixture only" },
     scope: ["demonstration", "supervised-evaluation"] });
+  delete v.authorshipUnresolved; delete v.authorshipEvidence;
   v.approvalDigest = approvalDigest(e.id,v);
+  // a well-formed commit and matching fields are not proof: without lineage evidence the approval is not genuine
+  assert.equal(contentEligibility(m,s,{ competency:m.competency,mode:"supervised-evaluation",usage:"lesson" },reg).eligible,false);
+  const lineage = { ref: "c".repeat(40), points: [{ at: "b".repeat(40), to: v.contentHash, commits: ["a".repeat(40)] }] };
+  v.authorshipEvidence = authorshipSeal(e.id, v.contentHash, "Claude", lineage);
   const read = () => contentEligibility(m,s,{ competency:m.competency,mode:"supervised-evaluation",usage:"lesson" },reg);
   assert.equal(read().independentlyApproved,true);
   assert.equal(read().educatorApproved,false);
@@ -312,6 +317,8 @@ test("an independent AI approval is revision-bound and labelled as AI review", (
   v.authorship!.author = "Codex";
   v.approvalDigest = approvalDigest(e.id,v);
   assert.equal(read().eligible,false);
+  v.authorshipEvidence = authorshipSeal(e.id, v.contentHash, "Codex", lineage);
+  assert.equal(read().eligible,false, "Codex may not approve its own revision, even with verified authorship");
 });
 
 test("an already-tried topic revision takes the same first live action as a missing revision", () => {
@@ -330,9 +337,28 @@ test("an already-tried topic revision takes the same first live action as a miss
   assert.equal(tried[2][1], "gen:ansecpt:3,2,1,3");
 });
 
-test("the approved swapped-leg lesson verifies two fresh problems giving tangent", () => {
+/** The registry with one revision's independent approval honoured: its unresolved mark lifted and a lineage seal for its
+ *  recorded author (what a verified re-review would record). Test fixture only. */
+function honoured(competency: string, strategy: string): ExplanationRegistry {
+  const reg = clone(), e = reg.entries.find(x => x.id === explanationId(competency, strategy))!;
+  const m = moduleFor(competency)!, v = e.revisions.find(x => x.contentHash === contentHash(competency, strat(m, strategy)))!;
+  delete v.authorshipUnresolved;
+  v.authorshipEvidence = authorshipSeal(e.id, v.contentHash, v.authorship!.author, { ref: "c".repeat(40), points: [{ at: "b".repeat(40), to: v.contentHash, commits: [v.authorship!.commit] }] });
+  return reg;
+}
+
+test("an approval bound to a commit that did not produce the lesson is inert: the swapped-leg lesson is not shown", () => {
+  const e = explanationRegistry().entries.find(x => x.id === explanationId("MATH.trigonometry.ratios", "label_legs_from_theta"))!;
+  const v = e.revisions.find(x => x.contentHash === contentHash("MATH.trigonometry.ratios", strat(moduleFor("MATH.trigonometry.ratios")!, "label_legs_from_theta")))!;
+  assert.equal(v.status, "approved");
+  assert.match(v.authorshipUnresolved?.reason ?? "", /did not produce this content/);
+  const { run } = rehearse("gen:anratio:2,6,7,0", slipById("trigSwapLegs"));
+  assert.equal(run.rows.findIndex(r => r.prompt === "LESSON label_legs_from_theta"), -1);
+});
+
+test("the approved swapped-leg lesson, once its authorship is verified, verifies two fresh problems giving tangent", () => {
   const original = "gen:anratio:2,6,7,0";
-  const { run } = rehearse(original, slipById("trigSwapLegs"));
+  const { run } = within("demonstration", honoured("MATH.trigonometry.ratios", "label_legs_from_theta"), () => rehearse(original, slipById("trigSwapLegs")));
   const taught = run.rows.findIndex(r => r.prompt === "LESSON label_legs_from_theta");
   assert.ok(taught > 0);
   const checks = run.rows.slice(taught + 1, taught + 3);

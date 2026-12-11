@@ -35,7 +35,7 @@ RECORDS = {
     'curriculum': {'release'},
     # ms (timing@1): about how long the question was on screen, in milliseconds; never part of how the answer counts
     'attempt': {'questionId', 'response', 'activity', 'hints', 'solution', 'competency', 'context', 'working', 'assessment', 'ms'},
-    'teach': {'rule', 'strategy', 'competency', 'episode', 'methodAlignment'},
+    'teach': {'rule', 'strategy', 'competency', 'episode', 'methodAlignment', 'explanation'},
     'skip': {'target'},
     # understanding@1: a finished round of a start-here idea's own questions; what the learner did, never an attempt or mastery
     'understand': {'policy', 'competency', 'concept', 'round', 'asked', 'firstTry'},
@@ -450,6 +450,9 @@ def checked_learning(event, pupil):
     elif record == 'teach':
         if 'methodAlignment' in event and (not isinstance(event['methodAlignment'], str) or not re.fullmatch(r'method-alignment@1:[0-9a-f]{64}', event['methodAlignment'])):
             _reject('Invalid method alignment policy.')
+        # usage@1: the exact explanation revision shown, "<competency>#<strategy>@sha256:<hex>", naming this event's own lesson
+        if 'explanation' in event and (not isinstance(event['explanation'], str) or event['explanation'].split('@sha256:')[0] != f"{event.get('competency')}#{event.get('strategy')}" or not re.fullmatch(r'[^@]+@sha256:[0-9a-f]{64}', event['explanation'])):
+            _reject('Invalid explanation revision.')
         m = c['modules'].get(event.get('competency'))
         if not m or event.get('strategy') not in {s['id'] for s in m['strategies']} or not _text(event.get('rule'), 40):
             _reject('Unknown teaching for this skill.')

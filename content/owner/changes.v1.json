@@ -4,6 +4,34 @@
  "entries": [
   {
    "date": "2026-12-11",
+   "status": "waiting for approval",
+   "title": "Who wrote each lesson is now traced lesson by lesson from the project history; four approved Class 10 topic lessons are paused until their review is redone",
+   "what": "No lesson's words changed. Each lesson's author (Claude or Codex) is now worked out from the exact project changes that wrote that lesson and everything it was built on, not from the whole pull request it arrived in. Of 1,628 current lessons, 1,263 are confirmed as written by Claude (only Codex may review them) and 5 by Codex (only Claude may review them); 360 have a mixed or unclear history, so neither AI may decide them until a person sorts them out. Four Class 10 topic lessons that had been approved (two in similar triangles, one in cones and spheres, one in trigonometric ratios) were approved against a project change that does not exist, so those approvals no longer count and the lessons are not shown in recovery until Claude reviews them again with your approval. Recovery now records exactly which lesson version a child was shown, so the review list puts the lessons children actually reach first. Nothing was approved, merged or deployed.",
+   "links": [
+    {
+     "label": "Change log",
+     "href": "/owner/#changes"
+    },
+    {
+     "label": "Class 10 rehearsal",
+     "href": "/owner/#rehearsal"
+    },
+    {
+     "label": "Similar triangles (two paused lessons)",
+     "href": "/year/#try-skill=MATH.geometry.similarity"
+    },
+    {
+     "label": "Cones and spheres (one paused lesson)",
+     "href": "/year/#try-skill=MATH.measurement.cones-spheres"
+    },
+    {
+     "label": "Trigonometric ratios (one paused lesson)",
+     "href": "/year/#try-skill=MATH.trigonometry.ratios"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
    "status": "live",
    "commit": "d66fee4b12bc4e65019d3d6f5aee3b05c6a9d332",
    "pr": 529,
