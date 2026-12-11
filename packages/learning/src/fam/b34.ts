@@ -820,7 +820,8 @@ const cnroot: Def = {
         { p: "point", at: [0, 0], label: "A", side: "sw" }, { p: "point", at: [a, 0], label: "B", side: "s" }, { p: "point", at: [a + 1, 0], label: "C", side: "se" }, { p: "point", at: O, label: "O", side: "s" }, { p: "point", at: D, label: "D", side: "ne" },
       ], 320, 190);
     }
-    // the spiral up to √(a + 1)
+    // the spiral up to √(a + 1). From √17 on it goes past one full turn and the newest lines cross the first triangles,
+    // as the textbook spiral does; the new line is the one dashed and accented, so it is still the one read.
     const parts: Part[] = [];
     let p: P = [1, 0];
     parts.push({ p: "segment", from: [0, 0], to: p });
@@ -864,7 +865,7 @@ const cnscl: Def = {
   reject: (p) => gate([[0, 3], [0, 14], [1, 9], [2, 9]], (q) => cnscl.keep!(q), "Forms 0–3; scale factors m/n in lowest terms between 1/3 and 3.")(p),
   prompt: ([f, s, m, n]) =>
     f === 0 ? `Construct a triangle similar to triangle ABC with its sides ${m}/${n} of the corresponding sides of ABC. If BC = ${s} cm, how long is the matching side BC′ of the new triangle, in cm?`
-    : `To construct a triangle A′BC′ whose sides are ${m}/${n} of those of triangle ABC, draw a ray BX below BC. ${f === 1 ? "You will mark equal steps along it with the compasses." : "Equal steps B₁, B₂, … have been marked along it."} ${f === 1 ? "How many points do you need to mark?" : f === 2 ? `Which point do you join to C? Give the subscript of the point.` : `You join B${SUBS[n]} to C. Through which point do you draw the line parallel to B${SUBS[n]}C, to meet ${m > n ? "BC extended beyond C" : "BC"} at C′? Give the subscript of the point.`}`,
+    : `To construct a triangle A′BC′ whose sides are ${m}/${n} of those of triangle ABC, draw a ray BX below BC. ${f === 1 ? "You will mark equal steps along it with the compasses." : "Equal steps B₁, B₂, … have been marked along it."} ${f === 1 ? "What is the fewest number of points you need to mark?" : f === 2 ? `Which point do you join to C? Give the subscript of the point.` : `You join B${SUBS[n]} to C. Through which point do you draw the line parallel to B${SUBS[n]}C, to meet ${m > n ? "BC extended beyond C" : "BC"} at C′? Give the subscript of the point.`}`,
   solve: ([f, s, m, n]) => {
     const r = stepModel(SCL);
     if (f === 0) { const one = r.divide("part", s, n); r.multiply("side", one, m); }
@@ -903,7 +904,7 @@ const cnscl: Def = {
     part: ["A scale factor m/n cuts each side into n equal shares and keeps m of them."],
     side: ["A scale factor m/n cuts each side into n equal shares and keeps m of them."],
     count: ["Both of the points used, one for each number of the scale factor, must be on the ray."],
-    join: ["The line from that point to C cuts BC into the old triangle's shares."],
+    join: ["Bₙ is n equal steps from B. Joining Bₙ to C gives the direction of the parallel through Bₘ."],
     parallel: ["A line parallel to a side cuts the other sides in the same ratio, so it meets BC at m shares out of n: the new length."],
   }),
   difficulty: ([f, , m, n]) => (f === 0 ? (m < n ? 2 : 3) : f === 1 ? 1 : 2),

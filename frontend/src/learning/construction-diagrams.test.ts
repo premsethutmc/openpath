@@ -541,6 +541,8 @@ const FORMS: Record<string, Check[]> = {
       q.need(marks.length === 0 && onRay.length === 0 && q.arcs.length === 0, "cnscl1:no-marks-yet");
       q.need(q.segs.length === 4, "cnscl1:nothing-joined-yet");
       q.need(/ready to mark/.test(q.says), "cnscl1:says-stage");
+      // marking more than the larger number still works, so the question must ask for the fewest (Codex, 2026-12-10)
+      q.need(/fewest number of points/.test(q.prompt), "cnscl1:asks-for-the-fewest");
       return;
     }
     q.need(marks.length === steps && marks.every((x, i) => x.label === "B" + SUB[i + 1]), "cnscl:steps-marked");
@@ -777,6 +779,7 @@ const CONTROLS: Control[] = [
   { name: "an enlargement whose question says the parallel meets BC, not BC extended", origin: "confirmed", family: "cnscl", tuple: [3, 0, 5, 3], refusedBy: "cnscl3:prompt-names-the-extension", change: d => { d.prompt = d.prompt.replace("BC extended beyond C", "BC"); } },
   { name: "an enlargement without BA extended to A′", origin: "confirmed", family: "cnscl", tuple: [0, 6, 3, 2], refusedBy: "cnscl0:BA-drawn-as-far-as-A′", change: d => { const A = at(d, "A"), A2 = at(d, "A′"); drop(d, x => x.p === "segment" && same(x.from, A) && same(x.to, A2)); } },
   { name: "an enlargement described as meeting BC itself", origin: "confirmed", family: "cnscl", tuple: [0, 6, 3, 2], refusedBy: "cnscl0:says-names-the-extension", change: d => { d.says = d.says.replace("BC extended beyond C, with BA extended beyond A to A′", "BC"); } },
+  { name: "the question asks how many points, not the fewest", origin: "confirmed", family: "cnscl", tuple: [1, 0, 3, 2], refusedBy: "cnscl1:asks-for-the-fewest", change: d => { d.prompt = d.prompt.replace("What is the fewest number of points you need to mark?", "How many points do you need to mark?"); } },
   { name: "the equal steps are drawn without their names", origin: "confirmed", family: "cnscl", tuple: [0, 6, 2, 3], refusedBy: "cnscl:marks-labelled", change: d => { for (const x of d.parts) if (x.p === "point" && /^B./.test(x.label ?? "")) delete x.label; } },
 
   // ---- mistakes a well-formed drawing could make
@@ -888,5 +891,17 @@ test("written checks and practical construction stay separate", () => {
     assert.deepEqual([...(withheldDrawings.get(family.competency) ?? [])].sort(), drawn.map(x => x.id).sort(), `${family.id}: drawn tasks withheld`);
     const chapter = chapters.find(x => x.competency === family.competency);
     assert.ok(chapter?.chapter.some(screen => screen.text.includes(NOTE)), `${family.id}: the chapter tells the learner what the questions check`);
+  }
+});
+
+test("cnscl: the join step gives the right reason", () => {
+  const scl = familyOf("cnscl");
+  for (const p of tuples(scl.domain as [number, number][])) {
+    if (scl.reject(p) || p[0] !== 2) continue;
+    const join = scl.solve(p).steps.find(x => x.id === "join")!;
+    const why = (scl.stepWhy!(join) ?? []).join(" ");
+    // BₙC meets BC only at C: the join gives the parallel's direction; it does not cut BC into shares (Codex, 2026-12-10)
+    assert.match(why, /direction of the parallel/, `${p}`);
+    assert.doesNotMatch(why, /cuts BC/, `${p}`);
   }
 });
