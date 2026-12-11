@@ -3,7 +3,7 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
-   "date": "2026-12-10",
+   "date": "2026-12-11",
    "status": "waiting for approval",
    "title": "Ruler and compass construction diagrams",
    "what": "The diagrams show where enlargement lines extend, where bisectors meet and which step comes next. The lessons explain how to construct a square-root length and how to check a drawing on paper.",
