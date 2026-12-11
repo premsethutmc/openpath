@@ -1304,7 +1304,7 @@ Object.assign(additionalWorkers, {
     const m = +(k[1] ?? k[3]), n = +(k[2] ?? k[4]);
     const side = /BC = (\d+) cm/.exec(q.prompt);
     if (side) return numeric(f("multiply", f("divide", +side[1], n), m));
-    if (/How many points/.test(q.prompt)) return String(Math.max(m, n));
+    if (/fewest number of points|How many points/.test(q.prompt)) return String(Math.max(m, n));
     if (/join to C\?/.test(q.prompt)) return String(n);
     if (/Through which point/.test(q.prompt)) return String(m);
     return "?";
