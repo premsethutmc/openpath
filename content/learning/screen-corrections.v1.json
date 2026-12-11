@@ -1503,6 +1503,115 @@
    ],
    "problem": "The ranges given are wrong: tan⁻¹ is (−π/2, π/2), not the closed interval; cot⁻¹ is (0, π); cosec⁻¹ leaves out 0 and sec⁻¹ leaves out π/2.",
    "severity": "medium"
+  },
+  {
+   "competency": "MATH.measurement.standard-mass",
+   "section": "spot_the_mistake",
+   "index": 0,
+   "original": "A question: “The balance in the picture is level: the bag of rice weighs the same as the weights on the other side. How much does the bag weigh, in grams? (1 kg = 1000 g)” A common wrong answer is 3. / The weights were counted, not added. Each weight has its own number of grams.",
+   "text": [
+    "Here is a question: a bag of rice balances a 1 kg weight, a 500 g weight and a 100 g weight on a level balance. How much does the bag weigh, in grams? (1 kg = 1000 g) Someone answers 3.",
+    "The weights were counted, not added. Each weight has its own number of grams.",
+    "Change the 1 kg to 1000 g, then add: 1000 + 500 = 1500, and 1500 + 100 = 1600. The bag weighs 1600 g."
+   ],
+   "problem": "It quoted 'the balance in the picture' without saying what it shows, called a modelled error 'a common wrong answer', and never showed the correct working.",
+   "severity": "medium"
+  },
+  {
+   "competency": "MATH.number.addition-regroup",
+   "section": "check_what_it_uses",
+   "index": 0,
+   "original": "Each step builds on another skill: Combine quantities within 20; Compose tens and ones. If a step is slow, practise that skill first. / Then the method is: Add the ones first. If there are 10 or more, carry 1 ten to the tens column. Then add the tens, including the carried ten.",
+   "text": [
+    "Each step builds on another skill: Combine quantities within 20; Compose tens and ones. If a step is slow, practise that skill first.",
+    "Compose tens and ones is the carry. In 47 + 28, the ones make 7 + 8 = 15. 15 ones is 1 ten and 5 ones, so write 5 and carry 1 ten.",
+    "Then the tens: 4 + 2 + 1 = 7 tens. So 47 + 28 = 75.",
+    "Then the method is: Add the ones first. If there are 10 or more, carry 1 ten to the tens column. Then add the tens, including the carried ten."
+   ],
+   "problem": "'Compose tens and ones' was named but not tied to the carry step.",
+   "severity": "medium"
+  },
+  {
+   "competency": "MATH.number.division-remainders",
+   "section": "worked_steps",
+   "index": 0,
+   "original": "Find the biggest multiple of the divisor that fits, then subtract it from the number.",
+   "text": [
+    "Find the biggest multiple of the divisor that fits, then subtract it from the number.",
+    "For 39 ÷ 6: 6 × 6 = 36 fits into 39, but 7 × 6 = 42 is too big. So there are 6 groups, and 39 − 36 = 3 is left over.",
+    "The remainder must be less than 6. If 6 or more were left over, one more group of 6 would fit.",
+    "In a story: 39 pencils packed in boxes of 6 fill 6 boxes, and 3 pencils are left over."
+   ],
+   "problem": "It gave the rule only: no 'too big' multiple, no reason the remainder is less than the divisor, no context.",
+   "severity": "medium"
+  },
+  {
+   "competency": "MATH.number.integer-multiply",
+   "section": "number_line",
+   "index": 0,
+   "original": "A fall of 3 °C each hour for 4 hours is 4 jumps of −3 on the number line. / Start at the first temperature and make the jumps.",
+   "text": [
+    "4 × (−3) is 4 jumps of −3 from 0 on the number line: −3, −6, −9, −12. So 4 × (−3) = −12.",
+    "Now make the first number 1 smaller each time: 3 × (−3) = −9, 2 × (−3) = −6, 1 × (−3) = −3, 0 × (−3) = 0. Each answer is 3 more than the one before.",
+    "Keep the pattern going: (−1) × (−3) = 3 and (−2) × (−3) = 6. So a negative times a negative is positive.",
+    "Use these sign rules for each product and quotient in the example."
+   ],
+   "problem": "The jumps did not match a product, and negative × negative was never shown.",
+   "severity": "medium"
+  },
+  {
+   "competency": "MATH.number.integer-multiply",
+   "section": "worked_steps",
+   "index": 0,
+   "original": "Work out each product or quotient with the sign rule, then add or subtract the results from left to right.",
+   "text": [
+    "Single products first. 2 × (−5) is 2 lots of −5, which is −10: different signs give a negative answer.",
+    "Division follows the same rule: 24 ÷ (−8) = −3, because (−3) × (−8) = 24. Same signs give a positive answer: (−4) × (−6) = 24.",
+    "Now a whole expression: work out each product or quotient with the sign rule, then add or subtract the results from left to right.",
+    "2 × (−5) − 24 ÷ (−8) = (−10) − (−3) = −10 + 3 = −7."
+   ],
+   "problem": "It started with a mixed expression and never said why the sign rule holds.",
+   "severity": "medium"
+  },
+  {
+   "competency": "MATH.number.integers",
+   "section": "worked_steps",
+   "index": 0,
+   "original": "Mark the numbers on a number line, then read them from left to right.",
+   "text": [
+    "Mark the numbers on a number line, then read them from left to right.",
+    "−8 is 8 steps left of 0 and −7 is 7 steps left of 0, so −8 is further left. 3 is 3 steps right of 0 and 7 is 7 steps right of 0.",
+    "Reading from left to right: −8, −7, 3, 7."
+   ],
+   "problem": "The numbers were never placed on the line before the order was read off.",
+   "severity": "medium"
+  },
+  {
+   "competency": "MATH.number.integer-add",
+   "section": "worked_steps",
+   "index": 0,
+   "original": "Change any subtraction into adding the opposite. Same signs: add the sizes and keep the sign. Different signs: subtract the sizes and take the sign of the larger size.",
+   "text": [
+    "Change any subtraction into adding the opposite. Same signs: add the sizes and keep the sign. Different signs: subtract the sizes and take the sign of the larger size.",
+    "(−17) + (−7): both are negative, so add the sizes, 17 + 7 = 24, and keep the minus. The answer is −24.",
+    "With a subtraction: 5 − 9 = 5 + (−9). The signs are different, so subtract the sizes: 9 − 5 = 4. 9 is the larger size and it is negative, so the answer is −4."
+   ],
+   "problem": "No intermediate step (17 + 7 = 24) and no example of subtraction rewritten as adding the opposite.",
+   "severity": "medium"
+  },
+  {
+   "competency": "MATH.number.multiplication-tables",
+   "section": "repeated_addition",
+   "index": 0,
+   "original": "7 × 8 means 8 groups of 7: 7, 14, 21, 28, 35, 42, 49, 56.",
+   "text": [
+    "7 × 8 means 8 groups of 7. Add one group at a time.",
+    "1 group: 7. 2 groups: 7 + 7 = 14. 3 groups: 14 + 7 = 21. 4 groups: 21 + 7 = 28.",
+    "5 groups: 28 + 7 = 35. 6 groups: 35 + 7 = 42. 7 groups: 42 + 7 = 49. 8 groups: 49 + 7 = 56. So 7 × 8 = 56.",
+    "Some books read 7 × 8 as 7 groups of 8. That is 8 + 8 + 8 + 8 + 8 + 8 + 8 = 56: the answer is the same."
+   ],
+   "problem": "All eight groups were listed at once, and the groups-of convention was not noted.",
+   "severity": "medium"
   }
  ]
 }

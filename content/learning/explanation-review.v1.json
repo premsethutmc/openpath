@@ -13262,22 +13262,27 @@
    "revisions": [
     {
      "contentHash": "sha256:2237f2422431965f776d0b71376415375a82192571af0cc6fbd7fa4739acb6a5",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-05T15:10:18.473Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-11T04:49:26.295Z",
+      "note": "Claude review: maths correct — (x − 1)(2x − 3) = 2x² − 5x + 3, roots 1 and 3/2; guided (3x − 1)(6x + 7) = 18x² + 15x − 7, roots 1/3, −7/6; check (2x + 1)(2x + 3) = 4x² + 8x + 3, roots −1/2, −3/2; check is fresh and catches only-larger-root (−1/2), signs-of-roots, not-divided. Not approvable: teachingEligibility is not-checked because its guided family auqsplit is outside the quadratics teaching scope and the strategy declares no scope. Revise: add scope {family: auqsplit}; with it the machine check reports 'worked-unverified' for the screen, so give the worked example as verifiable steps (math lines from the instance) before re-review.",
+      "ref": "abd64dc3f8696e032fba85bbb1078793c904e845"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Claude review: maths correct — (x − 1)(2x − 3) = 2x² − 5x + 3, roots 1 and 3/2; guided (3x − 1)(6x + 7) = 18x² + 15x − 7, roots 1/3, −7/6; check (2x + 1)(2x + 3) = 4x² + 8x + 3, roots −1/2, −3/2; check is fresh and catches only-larger-root (−1/2), signs-of-roots, not-divided. Not approvable: teachingEligibility is not-checked because its guided family auqsplit is outside the quadratics teaching scope and the strategy declares no scope. Revise: add scope {family: auqsplit}; with it the machine check reports 'worked-unverified' for the screen, so give the worked example as verifiable steps (math lines from the instance) before re-review."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Codex",
       "commit": "abd64dc3f8696e032fba85bbb1078793c904e845"
-     }
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-11T04:49:26.295Z"
     }
    ]
   },
@@ -13318,22 +13323,27 @@
    "revisions": [
     {
      "contentHash": "sha256:c107b5551a23e3b7385e2afc344de1d80aa9426315d20a37bf2b047c70717aed",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-05T15:10:18.475Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-11T04:49:27.230Z",
+      "note": "Claude review: maths correct — x(x + 8) = 768 with 24 × 32 = 768, (x − 24)(x + 32) = x² + 8x − 768, brother 24 (Vikram 32); guided 30² + 38² = 900 + 1444 = 2344, 2x² + 16x − 2280 = 0, roots 30, −38, answer C = 30; check 27 × 33 = 891, roots 27, −33; check fresh and catches other-quantity (33) and kept-impossible-root (−33). Not approvable: teachingEligibility is not-checked because family auqwp is outside the quadratics teaching scope and the strategy declares no scope. Revise: add scope {family: auqwp} (with it the machine check passes), then re-review.",
+      "ref": "abd64dc3f8696e032fba85bbb1078793c904e845"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Claude review: maths correct — x(x + 8) = 768 with 24 × 32 = 768, (x − 24)(x + 32) = x² + 8x − 768, brother 24 (Vikram 32); guided 30² + 38² = 900 + 1444 = 2344, 2x² + 16x − 2280 = 0, roots 30, −38, answer C = 30; check 27 × 33 = 891, roots 27, −33; check fresh and catches other-quantity (33) and kept-impossible-root (−33). Not approvable: teachingEligibility is not-checked because family auqwp is outside the quadratics teaching scope and the strategy declares no scope. Revise: add scope {family: auqwp} (with it the machine check passes), then re-review."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Codex",
       "commit": "abd64dc3f8696e032fba85bbb1078793c904e845"
-     }
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-11T04:49:27.230Z"
     },
     {
      "contentHash": "sha256:090d425e1adf5ba58257a15178f7de640a06fdfb209d08546793d6f6e27d1844",
@@ -40951,6 +40961,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:ce571e2f7c6497e55a83b7621739423db538972f1618e2a014ebe34690d35f70"
+    },
+    {
+     "contentHash": "sha256:918d87486c78ea8bb1a3a5d881464ac1af9e8d498be0984a1c35361ae9d04c06",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-11T04:48:35.817Z",
+      "note": "content changed: the decision on sha256:1a6c4a637685 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:1a6c4a63768516078b21ea754e71f3d2c5fecf9f37e6c1a815782d03d7297ecf"
     }
    ]
   },
@@ -42512,6 +42538,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:2f3c512fd03c29b346fdece125104efd07985d89df58fdc335d9a7e40bbe7be5",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-11T04:48:35.775Z",
+      "note": "content changed: the decision on sha256:e8ce815fe6d8 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:e8ce815fe6d85ab61c6511d4a282b6faedbef7cf455ff4fbf9b5a4b0c6df4b29"
     }
    ]
   },
@@ -45779,6 +45821,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:905652afcf26f768c4a911cc3e44ac950d95ab81621bf1b6561a5e875cd6988e",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-11T04:48:35.763Z",
+      "note": "content changed: the decision on sha256:782a9fccfd92 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:782a9fccfd927dc097f253489fd4292ef67ac468019d51df6e0cb5c0744d31ae"
     }
    ]
   },
@@ -49642,6 +49700,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:6c270976a6ba781b69ccfaed7bc6fe7984097a01682f5ce8de3ebffd55a20a55"
+    },
+    {
+     "contentHash": "sha256:9568a9924e424f925a208c3a6bd4f008b83d674887b4e7f4c3f489e22eee4331",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-11T04:48:35.934Z",
+      "note": "content changed: the decision on sha256:10bd42711f31 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:10bd42711f31c6ee10dc315ad6ddceddb42f8a788643166946ebbcfa460b4018"
     }
    ]
   },
@@ -49774,6 +49848,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:bffb8221da8e571da51aa4f26ab5da4f3f15c93cd16c3416c6b6ae87455dabea",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-11T04:48:35.935Z",
+      "note": "content changed: the decision on sha256:b9059bc8fe71 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:b9059bc8fe71b6874cd58c854912680ae7494b133a05a490314e78a4f9abcf9a"
     }
    ]
   },
@@ -49873,6 +49963,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:27334b4c1d1b05bcbd0a1a02434759dda711cf456e095e7c26c1dd758538e21d",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-11T04:48:35.935Z",
+      "note": "content changed: the decision on sha256:d1c810b5e1dc (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:d1c810b5e1dc3244d761fcb1460f2dedb0086917bb158482b3082a5326bd7462"
     }
    ]
   },
@@ -50016,6 +50122,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:3f8a00d8b72f211534873e5e43aa79888c5633c35d95f07226e176d236cddf1a",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-11T04:48:35.938Z",
+      "note": "content changed: the decision on sha256:b38caa5a7051 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:b38caa5a70512607d7d5ff83bbc97daa5bb6864c0304dcaba500f8632e3fb0eb"
     }
    ]
   },
@@ -52385,6 +52507,22 @@
      "scope": [
       "demonstration"
      ]
+    },
+    {
+     "contentHash": "sha256:21fbc455af3286599bad6e9722de9ff2a188351f589c5ca9aad431fd2d408011",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-11T04:48:35.555Z",
+      "note": "content changed: the decision on sha256:63b1f778bf5d (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:63b1f778bf5d38ab98d4c59117024a5f9c9810d5b706e0722be7058c3a780636"
     }
    ]
   },
