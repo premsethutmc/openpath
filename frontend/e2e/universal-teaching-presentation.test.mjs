@@ -11,7 +11,9 @@ const concepts = [
   { name: "integers", board: "cbse", grade: 7, competency: "MATH.number.integer-add", visual: ".movement-line" },
   { name: "fractions", board: "cbse", grade: 5, competency: "MATH.number.equivalent-fractions", visual: ".fraction-strip-visual" },
   { name: "cartesian-products", board: "tn", grade: 10, competency: "MATH.algebra.relations", visual: ".pair-visual" },
-  { name: "equations", board: "cbse", grade: 7, competency: "MATH.algebra.linear-equations", visual: ".equation-visual" },
+  // linear equations are a teaching-contract family: each step is shown as its own line of working, with no separate
+  // "equation transformation" picture (that adapter picture repeated the steps)
+  { name: "equations", board: "cbse", grade: 7, competency: "MATH.algebra.linear-equations", visual: null },
   { name: "mensuration", board: "cbse", grade: 5, competency: "MATH.measurement.area-squares", visual: ".geometry-visual" },
 ];
 
@@ -25,7 +27,7 @@ for (const width of [360, 393]) test(`${width}px universal teaching renders six 
     for (const concept of concepts) {
       await page.goto(`${base}/curriculum/?preview=1#b=${concept.board}&g=${concept.grade}&c=${encodeURIComponent(concept.competency)}`);
       await page.locator(".teaching-page").waitFor();
-      assert.ok(await page.locator(concept.visual).first().isVisible(), `${concept.name} selects its typed visual`);
+      if (concept.visual) assert.ok(await page.locator(concept.visual).first().isVisible(), `${concept.name} selects its typed visual`);
       const worked = page.locator(".progressive-worked").first();
       assert.ok(await worked.isVisible(), `${concept.name} has checked progressive working`);
       assert.equal(await worked.locator(".worked-step").count(), 0, "the worked answer is not revealed before learner action");
