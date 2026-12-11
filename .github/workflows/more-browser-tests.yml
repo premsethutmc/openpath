@@ -82,8 +82,9 @@ jobs:
           # maths previews that failed when first run in CI (22 Nov 2026): lesson content and flows changed since the tests
           # were written in October (for example a lesson now has three worked examples where the test expects one).
           # Shown, but not failing the job, until each is repaired and moved to the list above.
+          # (mathematics-completion moved to its own workflow, maths-journeys.yml: it needs the Django API and longer than 240 s)
           run a2-explanations adaptive-loop curated-lessons h1-handover m2-scenarios \
-              mathematics-completion showcase-journey teaching-contract teaching-first-learner teaching-first-preview \
+              showcase-journey teaching-contract teaching-first-learner teaching-first-preview \
               universal-teaching-presentation
           echo "known broken and still failing: ${failed[*]:-none}"
           echo "failing that should pass: ${good[*]:-none}"
