@@ -4,6 +4,27 @@
  "entries": [
   {
    "date": "2026-12-11",
+   "status": "waiting for approval",
+   "pr": 531,
+   "title": "A review that asks for changes no longer hides a lesson; lessons with wrong maths stay hidden",
+   "what": "When one AI reviews a lesson the other AI wrote and asks for changes, that finding no longer counts as a failed approval. Before, recording it would have removed the lesson from the practice-and-repair path, even though the lesson was still allowed in the demonstration app. Only an approval now needs every automatic teaching check to pass. A lesson whose checks find a false sum or a wrong answer is hidden everywhere and must be blocked, not just marked for changes. Nothing a learner sees changes today: no review decision was recorded and no lesson was approved. The two quadratic-equation lessons Codex wrote (both factors, which age is asked for) were used to test this; the Class 10 rehearsal is unchanged.",
+   "links": [
+    {
+     "label": "Quadratic equations (the two lessons)",
+     "href": "/year/#try-skill=MATH.algebra.quadratics"
+    },
+    {
+     "label": "Class 10 rehearsal (owner view)",
+     "href": "/owner/"
+    },
+    {
+     "label": "This change log",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
    "status": "live",
    "commit": "d66fee4b12bc4e65019d3d6f5aee3b05c6a9d332",
    "pr": 529,
