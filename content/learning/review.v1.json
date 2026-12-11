@@ -53414,7 +53414,7 @@
    "competency": "MATH.measurement.standard-mass",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "8f4c818c",
+   "contentHash": "54d39536",
    "state": "draft",
    "history": [
     {
@@ -53495,6 +53495,14 @@
      "role": "engineer",
      "at": "2026-12-11T05:34:01.201Z",
      "contentHash": "8f4c818c",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-11T07:43:44.073Z",
+     "contentHash": "54d39536",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
