@@ -3,7 +3,7 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "status": "waiting for approval",
    "title": "Ruler and compass construction diagrams",
    "what": "The diagrams show where enlargement lines extend, where bisectors meet and which step comes next. The lessons explain how to construct a square-root length and how to check a drawing on paper. In the similar-triangle questions, the marking question now asks for the fewest points, and the joining step gives the right reason.",
@@ -35,6 +35,22 @@
     {
      "label": "Construct irrational lengths such as √n",
      "href": "/year/#try-skill=MATH.number.root-length-construction"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "status": "waiting for approval",
+   "title": "Feedback after a wrong answer keeps maths notation as written",
+   "what": "After a wrong answer, the rule shown under “This answer is one that a common mix-up gives” no longer turns notation into a capital letter. A Grade 10 learner read “N(A × B) = n(A) × n(B)”; it now reads “n(A × B) = n(A) × n(B)”. The same holds for f(2), x = 3, log 5, sin x and the other rules that open on notation (113 kinds across the families). Rules that open on a word still start with a capital.",
+   "links": [
+    {
+     "label": "Relations and Cartesian products (Class 10): answer a practice question wrongly",
+     "href": "/year/#try-skill=MATH.algebra.relations"
+    },
+    {
+     "label": "Functions: domain and range",
+     "href": "/year/#try-skill=MATH.algebra.functions"
     }
    ]
   },
