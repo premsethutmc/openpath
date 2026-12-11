@@ -3,6 +3,46 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-11",
+   "status": "waiting for approval",
+   "title": "Eight lessons rewritten where a review asked for changes; every lesson now records which AI wrote it, so the other AI can review it",
+   "what": "Eight lesson pages that an earlier review marked for changes now show their working: integer adding (17 + 7 = 24, keep the minus; and 5 − 9 = 5 + (−9) = −4), integer multiplying (single products first, then the pattern that shows why a negative times a negative is positive), ordering integers on a number line, remainders (7 × 6 = 42 is too big, and why the remainder is less than 6), the carry in addition, kilograms on a balance (1000 + 500 + 100 = 1600 g), and the times table added one group at a time. No question or answer changed. Every lesson now records whether Claude or Codex wrote it, read from the project history, so each can be reviewed by the other: 1,337 lessons written by Claude are listed for Codex in docs/LESSON_REVIEW_QUEUE.md, most-used recovery lessons first. Claude reviewed the two lessons Codex wrote (quadratic equations): the maths is right, but they cannot be approved until the automatic teaching checks cover them; the findings are written in the queue for Codex.",
+   "links": [
+    {
+     "label": "Integer multiplication",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    },
+    {
+     "label": "Integer addition",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Ordering integers",
+     "href": "/year/#try-skill=MATH.number.integers"
+    },
+    {
+     "label": "Division with remainders",
+     "href": "/year/#try-skill=MATH.number.division-remainders"
+    },
+    {
+     "label": "Addition with regrouping",
+     "href": "/year/#try-skill=MATH.number.addition-regroup"
+    },
+    {
+     "label": "Standard mass",
+     "href": "/year/#try-skill=MATH.measurement.standard-mass"
+    },
+    {
+     "label": "Multiplication tables",
+     "href": "/year/#try-skill=MATH.number.multiplication-tables"
+    },
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
    "date": "2026-12-10",
    "status": "live",
    "commit": "043362302d66b680cb6dee5ecc172399b5beafa8",
