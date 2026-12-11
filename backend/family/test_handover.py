@@ -118,6 +118,10 @@ class ReentryEligibilityTests(LearningBase):
         self.assertEqual(self.save(self.rec('teach', competency=q['competency'], strategy=m['strategies'][0]['id'], rule='foundation-lesson-review@1')).status_code, 201)
         self.assertEqual(self.save(self.attempt('eq-d1', '2')).status_code, 201)
         self.assertEqual(self.records()[-1]['hints'], 1)
+        # review-wrong@1: a wrong answer after the lesson keeps the learner's own hint count, so it stays evidence of the slip
+        self.assertEqual(self.save(self.attempt('eq-d1', '3')).status_code, 201)
+        self.assertEqual(self.records()[-1]['decision']['verdict'], 'incorrect')
+        self.assertEqual(self.records()[-1]['hints'], 0)
 
         # Review cannot be disguised as an independent re-entry, even if a caller
         # has obtained an educator acknowledgement for this same visit.

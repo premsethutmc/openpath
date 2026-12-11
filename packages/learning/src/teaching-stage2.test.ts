@@ -153,6 +153,16 @@ describe("showcase readiness: each thing said once, solutions checked to the ans
     for (const b of blocks) if (b.label === ROLE_LABEL["worked-example"]) expect(b.worked?.verified).toBe(true);
   }, LONG);
 
+  // practised-first@1: "Practice this concept" follows a worked example of the kind it practises (Euclid opened on the division
+  // lemma and Pythagoras on the converse, while both practise only HCF / the theorem)
+  for (const c of CURATED6) test(`${c}: the first checked worked example is of the family practice is drawn from`, () => {
+    const m = mod(c), fam = teachingScopeFor(m).family;
+    const blocks = lessonBlocks(m);
+    const checked = blocks.filter((b) => b.role === "worked-example" && b.worked?.verified && b.instance);
+    if (!fam || !checked.some((b) => problemOf(b.instance!)?.family === fam)) return;
+    expect(problemOf(checked[0].instance!)!.family, c).toBe(fam);
+  }, LONG);
+
   test("Euclid: the explanation is said once and the division table is drawn once, on the worked example", () => {
     const blocks = lessonBlocks(mod("MATH.number.euclid-algorithm"));
     expect(blocks.filter((b) => b.representation?.kind === "division-chain").map((b) => b.role)).toEqual(["worked-example"]);

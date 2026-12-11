@@ -75,20 +75,15 @@ jobs:
               fi
             done
           }
-          # these pass today: a failure here fails the job
+          # every suite here fails the job. The ten previews quarantined on 22 Nov 2026 were repaired on 11-12 Dec 2026 (audit of
+          # #530: seven had drifted from the lessons; adaptive-loop, showcase-journey and curated-lessons caught learner defects,
+          # fixed in #534-#536). mathematics-completion runs in maths-journeys.yml (it needs the Django API and ~40 minutes).
           run a3-linear-equations curriculum-journey d1-grader-feedback foundation-preview interactive-preview learner-experience slice-journey \
-              tamil-help tamil-slips-sounds
-          good=("${failed[@]}")
-          # maths previews that failed when first run in CI (22 Nov 2026): lesson content and flows changed since the tests
-          # were written in October (for example a lesson now has three worked examples where the test expects one).
-          # Shown, but not failing the job, until each is repaired and moved to the list above.
-          # (mathematics-completion moved to its own workflow, maths-journeys.yml: it needs the Django API and longer than 240 s)
-          run a2-explanations adaptive-loop curated-lessons h1-handover m2-scenarios \
-              showcase-journey teaching-contract teaching-first-learner teaching-first-preview \
-              universal-teaching-presentation
-          echo "known broken and still failing: ${failed[*]:-none}"
-          echo "failing that should pass: ${good[*]:-none}"
-          [ ${#good[@]} -eq 0 ]
+              tamil-help tamil-slips-sounds \
+              a2-explanations h1-handover m2-scenarios teaching-contract teaching-first-learner teaching-first-preview \
+              universal-teaching-presentation adaptive-loop curated-lessons showcase-journey
+          echo "failing: ${failed[*]:-none}"
+          [ ${#failed[@]} -eq 0 ]
       - uses: actions/upload-artifact@v7
         if: always()
         with:

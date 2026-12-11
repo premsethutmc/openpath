@@ -8,7 +8,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { question } from "../../packages/learning/src/content.ts";
 import { problemOf } from "../../packages/learning/src/families.ts";
-import { graph } from "../../packages/learning/src/graph.ts";
+import { graph, relations } from "../../packages/learning/src/graph.ts";
 
 const base = process.env.YEAR_URL ?? "http://127.0.0.1:4412";
 const shots = process.env.SHOTS ?? "/tmp/adaptive-loop";
@@ -113,10 +113,14 @@ for (const width of [360]) test(`${width}px from the Assessment stage, the same 
     await page.getByRole("note", { name: "What we think happened" }).waitFor();
     await page.getByRole("heading", { name: graph.get("MATH.number.square-roots").name, exact: true }).waitFor();
     // the lesson offered is machine-checked and says it is not teacher-reviewed
-    await page.getByText(/checked automatically against its question\. A teacher has not reviewed it yet\./).waitFor();
+    await page.getByText(/has not been approved by an educator\. It has been checked automatically against its question\./).waitFor();
     await page.screenshot({ path: `${shots}/${width}-assessment-support.png`, fullPage: true });
-    // only confirmed relations are listed as what the problem uses (none of Pythagoras's are confirmed)
-    assert.equal(await page.locator(".trace-row").count(), 0);
+    // only confirmed relations are listed as what the problem uses: the steps the problem itself uses (step-check@1, such as
+    // square roots), never the curriculum's advisory links (plausible, support or disputed: none of Pythagoras's is confirmed)
+    const rows = (await page.locator(".trace-row .trace-text b").allInnerTexts()).map((t) => t.trim());
+    const advisory = (relations().get(C) ?? []).filter((r) => r.type !== "mandatory").map((r) => graph.get(r.from).name);
+    assert.deepEqual(rows.filter((n) => advisory.includes(n)), [], `advisory links shown as what the problem uses: ${rows}`);
+    assert.ok(rows.includes(graph.get("MATH.number.square-roots").name), `the step it uses is listed: ${rows}`);
   } catch (error) {
     await page.screenshot({ path: `${shots}/${width}-assessment-failure.png`, fullPage: true });
     throw error;
