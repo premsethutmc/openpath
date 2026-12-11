@@ -53414,7 +53414,7 @@
    "competency": "MATH.measurement.standard-mass",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "35a46b39",
+   "contentHash": "8f4c818c",
    "state": "draft",
    "history": [
     {
@@ -53487,6 +53487,14 @@
      "role": "engineer",
      "at": "2026-12-03T06:57:48.821Z",
      "contentHash": "35a46b39",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-11T05:34:01.201Z",
+     "contentHash": "8f4c818c",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -54212,7 +54220,7 @@
    "competency": "MATH.number.addition-regroup",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "c0787211",
+   "contentHash": "ad68d819",
    "state": "draft",
    "history": [
     {
@@ -54269,6 +54277,14 @@
      "role": "engineer",
      "at": "2026-11-27T04:08:05.824Z",
      "contentHash": "c0787211",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-11T05:34:01.201Z",
+     "contentHash": "ad68d819",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -55216,7 +55232,7 @@
    "competency": "MATH.number.division-remainders",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "e1a382c2",
+   "contentHash": "d39688a1",
    "state": "draft",
    "history": [
     {
@@ -55337,6 +55353,14 @@
      "role": "engineer",
      "at": "2026-12-08T20:46:04.165Z",
      "contentHash": "e1a382c2",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-11T05:34:01.201Z",
+     "contentHash": "d39688a1",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -56907,7 +56931,7 @@
    "competency": "MATH.number.integer-add",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "96990e33",
+   "contentHash": "c1fa191e",
    "state": "draft",
    "history": [
     {
@@ -56997,6 +57021,14 @@
      "at": "2026-12-09T04:53:35.328Z",
      "contentHash": "96990e33",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-11T05:34:01.201Z",
+     "contentHash": "c1fa191e",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
   },
@@ -57006,7 +57038,7 @@
    "competency": "MATH.number.integer-multiply",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "c450d55b",
+   "contentHash": "71d015da",
    "state": "draft",
    "history": [
     {
@@ -57072,6 +57104,14 @@
      "at": "2026-11-26T17:05:26.047Z",
      "contentHash": "c450d55b",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-11T05:34:01.201Z",
+     "contentHash": "71d015da",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
   },
@@ -57081,7 +57121,7 @@
    "competency": "MATH.number.integers",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "2767991d",
+   "contentHash": "b3da2615",
    "state": "draft",
    "history": [
     {
@@ -57146,6 +57186,14 @@
      "role": "engineer",
      "at": "2026-11-15T17:51:32.019Z",
      "contentHash": "2767991d",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-11T05:34:01.201Z",
+     "contentHash": "b3da2615",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -57915,7 +57963,7 @@
    "competency": "MATH.number.multiplication-tables",
    "origin": "authored",
    "author": "OpenPath (written with AI assistance; not educator-reviewed)",
-   "contentHash": "9c71c384",
+   "contentHash": "158ef364",
    "state": "draft",
    "history": [
     {
@@ -57996,6 +58044,14 @@
      "role": "engineer",
      "at": "2026-12-07T19:09:16.092Z",
      "contentHash": "9c71c384",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-11T05:34:01.201Z",
+     "contentHash": "158ef364",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
