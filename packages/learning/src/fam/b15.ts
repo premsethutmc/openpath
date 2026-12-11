@@ -299,6 +299,16 @@ const D_FCL: [number, number][] = [[-5, 5], [-9, 9], [-5, 5], [0, 2]];
 const fclOk = (p: number[]) => inDom(p, D_FCL) && Math.abs(p[2] - p[0]) <= 3 && !(p[2] === p[0] && p[3] === 2);
 const FCH = ["f is one-one and onto (a bijection)", "f is one-one but not onto", "f is onto but not one-one", "f is neither one-one nor onto"];
 const fclCs = (h: number, c: number) => [1, -2 * h, h * h + c];
+/** aofclass: f(m) for f(x) = x² − 2hx + (h² + c), one calculation a step (terms that are 0 are left out) */
+const fclNum = (x: number) => (x < 0 ? `(${n_(x)})` : n_(x));
+function fclLeast(h: number, c: number, m: number): Step[] {
+  const b = -2 * h, k = h * h + c, out: Step[] = [];
+  const put = (id: string, op: string, x: number, y: number, v: number) => (out.push({ id, op, competency: FUN, inputs: [x, y], value: v }), v);
+  let t = put("least-square", "multiply", m, m, m * m);
+  if (b !== 0 && m !== 0) t = put("least-sum", "add", t, put("least-x", "multiply", b, m, b * m), t + b * m);
+  if (k !== 0) put("least", "add", t, k, t + k);
+  return out;
+}
 const fclAt = (h: number, c: number, x: number) => (x - h) ** 2 + c;
 const fclCod = ([h, c, d, s]: number[]) => (s === 0 ? "ℝ" : `[${n_(s === 1 ? c : fclAt(h, c, d))}, ∞)`);
 const fclIdx = (oo: boolean, onto: boolean) => (oo ? (onto ? 0 : 1) : onto ? 2 : 3);
@@ -818,6 +828,8 @@ export const B15: Def[] = [
         t === 0
           ? [
               { id: "condition", op: "write", competency: FUN, inputs: [`${lin(a, b)} ≥ 0`], value: `${lin(a, b)} ≥ 0` },
+              // shown-arithmetic@2: the end of the interval is −b ÷ a, a division of its own (it need not come out whole)
+              ...(b !== 0 && Math.abs(a) !== 1 ? [{ id: "end", op: "divide", competency: INEQ, inputs: [-b, a], value: -b / a, ...(Number.isInteger(-b / a) ? {} : { fractions: true }) }] : []),
               { id: "solve", op: "solve", competency: INEQ, inputs: [a, b], value: ans },
             ]
           : [
@@ -859,8 +871,10 @@ export const B15: Def[] = [
             : String(s.inputs[0]).includes(">")
               ? ["The square root of a negative number is not a real number, and the root is also on the bottom of a fraction, so it must not be 0 either. The quantity under the root must be strictly positive."]
               : ["The square root of a negative number is not a real number, so the quantity under the root must not be negative. The root of 0 is 0, which is allowed."]
+          : s.id === "end"
+            ? ["ax + b ≥ 0 turns at the x where ax + b = 0: move b across with its sign changed and divide by a. Leave a division that does not come out whole as a fraction."]
           : ["The domain is every real x that satisfies the condition. Solving the inequality and writing the answer as an interval gives exactly those x."],
-    explain: (s) => (s.id === "factor" ? `Factorise: ${s.value}` : s.id === "condition" ? (s.inputs.length === 1 && typeof s.inputs[0] === "string" && s.inputs[0].includes("x") ? `The quantity under the root must be non-negative: ${s.value}` : `Condition on (x − a)(x − b): ${s.inputs[0]}`) : `Solve the condition: x ∈ ${s.value}`),
+    explain: (s) => (s.id === "end" ? `The end of the interval: ${fclNum(Number(s.inputs[0]))} ÷ ${fclNum(Number(s.inputs[1]))} = ${fr(Number(s.value))}` : s.id === "factor" ? `Factorise: ${s.value}` : s.id === "condition" ? (s.inputs.length === 1 && typeof s.inputs[0] === "string" && s.inputs[0].includes("x") ? `The quantity under the root must be non-negative: ${s.value}` : `Condition on (x − a)(x − b): ${s.inputs[0]}`) : `Solve the condition: x ∈ ${s.value}`),
     domain: D_DOM,
     keep: domOk,
     cap: 450,
@@ -974,7 +988,11 @@ export const B15: Def[] = [
       return {
         steps: [
           { id: "vertex", op: "complete-square", competency: QUAD, inputs: [h, c], value: `${bx(h)}²${c === 0 ? "" : ` ${c < 0 ? "−" : "+"} ${Math.abs(c)}`}` },
+          // shown-arithmetic@2: the vertex's x from the x coefficient, and the least value f(m) term by term (m: the vertex, or
+          // the start of the domain when that is to the right of it)
+          ...(h !== 0 ? [{ id: "axis", op: "divide", competency: QUAD, inputs: [2 * h, 2], value: h }] : []),
           { id: "one-one", op: "check", competency: FUN, inputs: [h, d], value: oo ? 1 : 0 },
+          ...fclLeast(h, c, Math.max(d, h)),
           { id: "onto", op: "check", competency: FUN, inputs: [d >= h ? fclAt(h, c, d) : c, s], value: onto ? 1 : 0 },
         ],
         answer: fclIdx(oo, onto),
@@ -1015,9 +1033,14 @@ export const B15: Def[] = [
       ((w: Record<string, string[]>) => w[`${s.id}|${s.op}`] ?? w[s.id] ?? null)({
         "vertex": ["A parabola turns at its vertex: on each side of it the graph goes only up or only down. Completing the square shows where the vertex is."],
         "one-one": ["A function is one-one when no two inputs give the same output. A parabola repeats its values on the two sides of the vertex, so it is one-one only if the domain stays on one side."],
+        "axis": ["The parabola y = x² + bx + c turns at x = −b ÷ 2: halve the x coefficient with its sign changed."],
+        "least-square": ["The least value is f at that x. Work f term by term: first the square."],
+        "least-x": ["Then the x term: the coefficient times x, with its sign."],
+        "least-sum": ["Add the two terms with their signs."],
+        "least": ["Then add the number term: this is the least value f reaches."],
         "onto": ["Onto means every element of the codomain is an output. Compare the range, the outputs actually reached, with the codomain."],
       }),
-    explain: (s) => (s.id === "vertex" ? `Complete the square: f(x) = ${s.value}, so the vertex is at x = ${n_(Number(s.inputs[0]))}` : s.id === "one-one" ? `One-one (the domain starts at ${n_(Number(s.inputs[1]))}, ${Number(s.inputs[1]) >= Number(s.inputs[0]) ? "not left of" : "left of"} the vertex): ${s.value ? "yes" : "no"}` : `Onto (the range is [${n_(Number(s.inputs[0]))}, ∞); is every element of the codomain reached?): ${s.value ? "yes" : "no"}`),
+    explain: (s) => (s.id === "axis" ? `The vertex is at x = −b ÷ 2: ${n_(Number(s.inputs[0]))} ÷ 2 = ${n_(Number(s.value))}` : s.id.startsWith("least") ? `${({ "least-square": "The square", "least-x": "The x term", "least-sum": "Add the terms", least: "Add the number term: the least value" } as Record<string, string>)[s.id]}: ${fclNum(Number(s.inputs[0]))} ${s.op === "multiply" ? "×" : "+"} ${fclNum(Number(s.inputs[1]))} = ${n_(Number(s.value))}` : s.id === "vertex" ? `Complete the square: f(x) = ${s.value}, so the vertex is at x = ${n_(Number(s.inputs[0]))}` : s.id === "one-one" ? `One-one (the domain starts at ${n_(Number(s.inputs[1]))}, ${Number(s.inputs[1]) >= Number(s.inputs[0]) ? "not left of" : "left of"} the vertex): ${s.value ? "yes" : "no"}` : `Onto (the range is [${n_(Number(s.inputs[0]))}, ∞); is every element of the codomain reached?): ${s.value ? "yes" : "no"}`),
     domain: D_FCL,
     keep: fclOk,
     cap: 300,

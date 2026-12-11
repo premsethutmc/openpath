@@ -1503,7 +1503,8 @@ export const B13: Def[] = [
         const mixed = w.multiply("radius-product", R, r);
         const sum = w.add("sum", squares, mixed);
         const prism = w.multiply("scale-height", sum, h);
-        const pi = w.multiply("scale-pi", prism, qn(PI7));
+        // shown-arithmetic@2: π = 22/7 is worked as × 22 then ÷ 7, each its own step
+        const pi = w.divide("scale-pi", w.multiply("times-22", prism, 22), 7);
         w.divide("volume", pi, 3);
         return { steps: w.steps, answer: ans };
       }
@@ -1513,11 +1514,11 @@ export const B13: Def[] = [
       w.named("slant", "root", [l2], l, { competency: PYTH });
       const sum = w.add("sum-radii", R, r);
       const product = w.multiply("slant-times-radii", l, sum);
-      const curved = w.multiply("csa", qn(PI7), product);
+      const curved = w.divide("csa", w.multiply("csa-22", product, 22), 7);
       if (p[0] === 2) {
         const R2 = w.multiply("large-square", R, R), r2 = w.multiply("small-square", r, r);
         const squares = w.add("sum-squares", R2, r2);
-        const ends = w.op("ends", "multiply", [qn(PI7), squares], { competency: CIRC });
+        const ends = w.op("ends", "divide", [w.multiply("ends-22", squares, 22), 7], { competency: CIRC });
         w.add("tsa", curved, ends);
       }
       return { steps: w.steps, answer: ans };
@@ -1552,10 +1553,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "large-square": ["The formula uses the larger radius multiplied by itself."], "small-square": ["Do the same for the smaller radius."], "sum-squares": ["Both squares enter the formula."], "radius-product": ["The frustum volume also uses the product of the radii."], "scale-height": ["The frustum volume is proportional to its vertical height."], "scale-pi": ["The volume formula includes π before dividing by three."], "radius-gap": ["The horizontal leg of the right triangle is the difference in radii."], "height-square": ["Pythagoras squares the vertical leg."], "gap-square": ["Pythagoras squares the horizontal leg."], "slant-square": ["The slant height is the hypotenuse."], "sum-radii": ["The curved area uses the sum, rather than the difference, of the radii."], "slant-times-radii": ["Multiply this sum by the slant height before multiplying by π."], "sum": ["A frustum is a cone with its top cut off; its volume rule uses R² + r² + Rr."], "volume": ["The frustum's volume is ⅓πh(R² + r² + Rr)."], "slant": ["The height and the difference of the radii make a right triangle with the slant height, so Pythagoras gives it."], "csa": ["The curved surface of a frustum is π × slant height × (R + r)."], "ends": ["A closed frustum also has a circle at each end."], "tsa": ["The total surface is the curved part plus both ends."] };
+      const w: Record<string, string[]> = { "large-square": ["The formula uses the larger radius multiplied by itself."], "small-square": ["Do the same for the smaller radius."], "sum-squares": ["Both squares enter the formula."], "radius-product": ["The frustum volume also uses the product of the radii."], "scale-height": ["The frustum volume is proportional to its vertical height."], "times-22": ["π is taken as 22/7: multiply by 22 first."], "csa-22": ["π is taken as 22/7: multiply by 22 first."], "ends-22": ["π is taken as 22/7: multiply by 22 first."], "scale-pi": ["Then divide by 7: together that multiplies by π. The volume formula includes π before dividing by three."], "radius-gap": ["The horizontal leg of the right triangle is the difference in radii."], "height-square": ["Pythagoras squares the vertical leg."], "gap-square": ["Pythagoras squares the horizontal leg."], "slant-square": ["The slant height is the hypotenuse."], "sum-radii": ["The curved area uses the sum, rather than the difference, of the radii."], "slant-times-radii": ["Multiply this sum by the slant height before multiplying by π."], "sum": ["A frustum is a cone with its top cut off; its volume rule uses R² + r² + Rr."], "volume": ["The frustum's volume is ⅓πh(R² + r² + Rr)."], "slant": ["The height and the difference of the radii make a right triangle with the slant height, so Pythagoras gives it."], "csa": ["The curved surface of a frustum is π × slant height × (R + r)."], "ends": ["A closed frustum also has a circle at each end."], "tsa": ["The total surface is the curved part plus both ends."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ "large-square": "Square the larger radius", "small-square": "Square the smaller radius", "sum-squares": "Add the two squared radii", "radius-product": "Multiply the radii", "scale-height": "Multiply by the height", "scale-pi": "Multiply by π", "radius-gap": "Find the difference in radii", "height-square": "Square the vertical height", "gap-square": "Square the difference in radii", "slant-square": "Add the squares to get the slant height squared", "sum-radii": "Add the two radii", "slant-times-radii": "Multiply the slant height by the sum", sum: "R² + r² + Rr", volume: "Volume ⅓πh(R² + r² + Rr)", slant: "Slant height l", csa: "Curved surface π l (R + r)", ends: "Two ends π(R² + r²)", tsa: "Total surface area" }),
+    explain: say({ "large-square": "Square the larger radius", "small-square": "Square the smaller radius", "sum-squares": "Add the two squared radii", "radius-product": "Multiply the radii", "scale-height": "Multiply by the height", "times-22": "Multiply by 22 (π = 22/7)", "csa-22": "Multiply by 22 (π = 22/7)", "ends-22": "Multiply by 22 (π = 22/7)", "scale-pi": "Divide by 7: that is × π", "radius-gap": "Find the difference in radii", "height-square": "Square the vertical height", "gap-square": "Square the difference in radii", "slant-square": "Add the squares to get the slant height squared", "sum-radii": "Add the two radii", "slant-times-radii": "Multiply the slant height by the sum", sum: "R² + r² + Rr", volume: "Volume ⅓πh(R² + r² + Rr)", slant: "Slant height l", csa: "Divide by 7: curved surface π l (R + r)", ends: "Divide by 7: two ends π(R² + r²)", tsa: "Total surface area" }),
     domain: FR_DOM,
     cap: 300,
     difficulty: ([a]) => (a === 1 ? 1 : a === 0 ? 2 : 3),
@@ -3940,7 +3941,10 @@ export const B13: Def[] = [
       const [m, a, b, c, d] = p;
       const [e, f] = menAF(p);
       const prod = q(a * c * e, b * d * f);
-      return { steps: [step("product", "multiply", CEVA, [`${a}/${b}`, `${c}/${d}`, `${e}/${f}`], dec(prod)), step("rule", "note", CEVA, [m === 0 ? "Ceva: the cevians meet at one point exactly when the product is 1" : "Menelaus: the three points are collinear exactly when the product is 1"], "")], answer: order3b(p).indexOf(qe(prod, Q(1)) ? 0 : 1) };
+      // shown-arithmetic@2: the three ratios are multiplied top by top and bottom by bottom, two numbers at a time
+      const tops = a * c * e, bottoms = b * d * f;
+      return { steps: [step("tops1", "multiply", CEVA, [a, c], a * c), step("tops", "multiply", CEVA, [a * c, e], tops), step("bottoms1", "multiply", CEVA, [b, d], b * d), step("bottoms", "multiply", CEVA, [b * d, f], bottoms),
+        tops % bottoms === 0 ? step("product", "divide", CEVA, [tops, bottoms], tops / bottoms) : { ...step("product", "divide", CEVA, [tops, bottoms], dec(prod)), fractions: true }, step("rule", "note", CEVA, [m === 0 ? "Ceva: the cevians meet at one point exactly when the product is 1" : "Menelaus: the three points are collinear exactly when the product is 1"], "")], answer: order3b(p).indexOf(qe(prod, Q(1)) ? 0 : 1) };
     },
     // independent: put the triangle on coordinates, construct D, E and F, and test directly (two cevians' meeting point
     // on the third cevian; or D, E, F on one line)
@@ -3973,10 +3977,10 @@ export const B13: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "product": ["The theorem is about the product of the three ratios, so we multiply them."], "rule": ["The product is checked against 1 to decide."] };
+      const w: Record<string, string[]> = { "tops1": ["The theorem is about the product of the three ratios. Fractions are multiplied top by top, two numbers at a time."], "tops": ["The third ratio's first number is multiplied in too."], "bottoms1": ["The bottoms are multiplied in the same way."], "bottoms": ["The third ratio's second number is multiplied in too."], "product": ["The product of the three ratios is the product of the tops over the product of the bottoms."], "rule": ["The product is checked against 1 to decide."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: say({ product: "Product of the three ratios" }),
+    explain: say({ tops1: "Multiply the first numbers of two ratios", tops: "Multiply by the third ratio's first number", bottoms1: "Multiply the second numbers of two ratios", bottoms: "Multiply by the third ratio's second number", product: "Product of the three ratios (tops over bottoms)" }),
     domain: [[0, 1], [1, 6], [1, 6], [1, 6], [1, 6], [0, 1]],
     keep: menOk,
     difficulty: ([m, , , , , y]) => (m === 1 ? 3 : y ? 2 : 2),
