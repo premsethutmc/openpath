@@ -4,6 +4,26 @@
  "entries": [
   {
    "date": "2026-12-11",
+   "status": "waiting for approval",
+   "title": "A lesson's first worked example is the kind of question its practice asks",
+   "what": "When a lesson works several kinds of question, the first worked example after the idea is now the kind “Practice this concept” asks next. Euclid's lesson opened on the division lemma but practised only HCF; it now opens on an HCF example. Pythagoras opened on the converse; it now opens on finding a side. 85 lessons change their first worked example this way (for example square roots, integer addition, triangle area); every example is still there, in the same order after the first.",
+   "links": [
+    {
+     "label": "Euclid's algorithm (HCF), Class 10",
+     "href": "/year/#try-skill=MATH.number.euclid-algorithm"
+    },
+    {
+     "label": "Pythagoras, Class 10",
+     "href": "/year/#try-skill=MATH.geometry.pythagoras"
+    },
+    {
+     "label": "Adding integers, Class 7",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
    "status": "live",
    "commit": "d66fee4b12bc4e65019d3d6f5aee3b05c6a9d332",
    "pr": 529,
