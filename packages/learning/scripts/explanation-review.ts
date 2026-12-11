@@ -107,14 +107,17 @@ if (cmd === "sync") {
     if (!author || !commit || arg("hash") !== hash || cur.authorship?.author !== author || cur.authorship.commit !== commit)
       throw new Error("Independent review needs the recorded authorship of this exact revision: --author, --author-commit and --hash must match it");
     const lineage = recordedLineages(root).get(`${id}@${hash}`) ?? null;
-    const recorded = verifiedAuthorship(id, cur, { reviewer, lineage });
+    // the seal lives in the report until a decision is recorded; then it is copied into the registry beside the decision
+    const sealed = { ...cur, authorshipEvidence: cur.authorshipEvidence ?? lineage?.seal };
+    const recorded = verifiedAuthorship(id, sealed, { reviewer, lineage });
     if (!recorded.eligible) throw new Error(`Independent review refused: ${recorded.problems.join("; ")}`);
     // verified-authorship@1: the recorded evidence, and git history traced again now, must agree (the same contract as attribution and approval integrity)
     const { lineages } = await traceLineage(root, join(root, "frontend/node_modules"), { ref: arg("ref") ?? "HEAD", ids: new Set([id]) });
     const t = lineages.get(id);
     const traced = { author: t?.author ?? "unknown", contentHash: t?.contentHash ?? null, problems: t?.problems ?? ["no lineage at this ref"], points: (t?.points ?? []).map((p) => ({ at: p.at, to: p.to, commits: p.producers.map((x) => x.commit) })) };
-    const v = verifiedAuthorship(id, cur, { reviewer, lineage, traced });
+    const v = verifiedAuthorship(id, sealed, { reviewer, lineage, traced });
     if (!v.eligible) throw new Error(`Independent review refused: ${v.problems.join("; ")}`);
+    cur.authorshipEvidence = sealed.authorshipEvidence;
     if (status === "approved" && !teachingEligibility(m, s).eligible) throw new Error("Automatic teaching checks failed");
     const at = now();
     Object.assign(cur, { status, reviewerRole: "ai-reviewer", reviewer, reviewedAt: at,

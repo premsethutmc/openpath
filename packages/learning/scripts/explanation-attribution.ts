@@ -13,7 +13,7 @@
  * Reconciliation of a current revision:
  *   - history gives one author and no recorded authorship: recorded, with its evidence (attributed);
  *   - same author, recorded commit produced the content: evidence added (verified);
- *   - same author, recorded commit did not produce it: the old record moves to authorshipHistory and the producing commit
+ *   - same author, recorded commit did not produce it: the old record is kept in the report's history and the producing commit
  *     is recorded (re-attributed, reported); for an approved revision (its approval binds the old record) it is unresolved;
  *   - a different author, or mixed, unknown, conflicting or malformed lineage: authorshipUnresolved is set; a recorded
  *     authorship stays for audit and is not actionable.
@@ -130,6 +130,18 @@ if (cmd === "attribute") void (async () => {
     unresolved: count((r) => !r.verified), outcomes, unresolvedByReason: reasons,
     recordedBefore529: count((r) => r.recordedBy === "before #529"), recordedBy529: count((r) => r.recordedBy === "#529"),
     independentDecisions: decisions.length, independentDecisionsValid: decisions.filter((d) => !d.integrity.length).length };
+  // keep the app's registry small: lineage seals stay in the registry only where an independent decision is recorded (the
+  // app checks those); every other seal, and re-attribution history (carried from earlier reports), live in the report
+  let prevHistory = new Map<string, unknown[]>();
+  try { prevHistory = new Map((JSON.parse(readFileSync(join(root, REPORT), "utf8")) as { records: { id: string; hash: string; history?: unknown[] }[] }).records.filter((x) => x.history?.length).map((x) => [`${x.id}@${x.hash}`, x.history!])); } catch { /* first run */ }
+  for (const x of records as { id: string; hash: string; seal?: unknown; history?: unknown[] }[]) {
+    const rev = reg.entries.find((e) => e.id === x.id)!.revisions.find((r) => r.contentHash === x.hash)!;
+    const hist = [...(prevHistory.get(`${x.id}@${x.hash}`) ?? []), ...(rev.authorshipHistory ?? [])];
+    if (hist.length) x.history = hist;
+    delete rev.authorshipHistory;
+    if (rev.authorshipEvidence) x.seal = rev.authorshipEvidence;
+    if (rev.provenance.source !== "independent-ai") delete rev.authorshipEvidence;
+  }
   if (!process.argv.includes("--dry")) {
     writeFileSync(join(root, REG), JSON.stringify(reg, null, 1) + "\n");
     writeFileSync(join(root, REPORT), JSON.stringify({ schema: "explanation-authorship@1", rule: "authorship-lineage@1", contract: "verifiedAuthorship (packages/learning/src/explanation-review.ts)",
@@ -155,7 +167,8 @@ else if (cmd === "queue") {
   for (const { m, s, id, hash } of current()) {
     const cur = reg.entries.find((x) => x.id === id)?.revisions.find((x) => x.contentHash === hash);
     if (!cur || cur.status !== "pending_review") continue;
-    const v = verifiedAuthorship(id, cur, { lineage: lineages.get(`${id}@${hash}`) ?? null });
+    const l = lineages.get(`${id}@${hash}`);
+    const v = verifiedAuthorship(id, { ...cur, authorshipEvidence: cur.authorshipEvidence ?? l?.seal }, { lineage: l ?? null });
     if (!v.eligible) { unresolved++; continue; }
     if (v.reviewer !== "Codex") continue;
     const u = uses.get(`${id}@${hash}`);

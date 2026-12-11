@@ -311,10 +311,11 @@ export function registryChain(revs: { contentHash: string; supersedes?: string }
 
 /** The recorded lineage of every sealed revision ("<id>@<hash>"), from the reconciliation report (verified-authorship@1). */
 export const AUTHORSHIP_REPORT = "docs/audits/explanation-authorship.v1.json";
-export function recordedLineages(root: string): Map<string, { ref: string; points: { at: string; to: string; commits: string[] }[] }> {
-  const out = new Map<string, { ref: string; points: { at: string; to: string; commits: string[] }[] }>();
-  let r: { records?: { id: string; hash: string; evidence?: { ref: string; points: { at: string; to: string; commits: string[] }[] } }[] };
+export interface RecordedLineage { ref: string; points: { at: string; to: string; commits: string[] }[]; seal?: { rule: "authorship-lineage@1"; author: "Claude" | "Codex"; digest: string } }
+export function recordedLineages(root: string): Map<string, RecordedLineage> {
+  const out = new Map<string, RecordedLineage>();
+  let r: { records?: { id: string; hash: string; evidence?: RecordedLineage; seal?: RecordedLineage["seal"] }[] };
   try { r = JSON.parse(readFileSync(join(root, AUTHORSHIP_REPORT), "utf8")); } catch { return out; }
-  for (const x of r.records ?? []) if (x.evidence) out.set(`${x.id}@${x.hash}`, x.evidence);
+  for (const x of r.records ?? []) if (x.evidence) out.set(`${x.id}@${x.hash}`, { ...x.evidence, ...(x.seal ? { seal: x.seal } : {}) });
   return out;
 }
