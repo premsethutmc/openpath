@@ -1510,7 +1510,7 @@
    "index": 0,
    "original": "A question: “The balance in the picture is level: the bag of rice weighs the same as the weights on the other side. How much does the bag weigh, in grams? (1 kg = 1000 g)” A common wrong answer is 3. / The weights were counted, not added. Each weight has its own number of grams.",
    "text": [
-    "Here is a question: a bag of rice balances a 1 kg weight, a 500 g weight and a 100 g weight on a level balance. How much does the bag weigh, in grams? (1 kg = 1000 g) Someone answers 3.",
+    "Here is a question. A bag of rice balances a 1 kg weight, a 500 g weight and a 100 g weight. How much does the bag weigh, in grams? (1 kg = 1000 g) Someone answers 3.",
     "The weights were counted, not added. Each weight has its own number of grams.",
     "Change the 1 kg to 1000 g, then add: 1000 + 500 = 1500, and 1500 + 100 = 1600. The bag weighs 1600 g."
    ],
