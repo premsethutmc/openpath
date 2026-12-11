@@ -237,9 +237,9 @@
    "policy": "assumed: the first lesson on the slip's skill repairs it",
    "expected": "pass",
    "pass": true,
-   "questions": 38,
+   "questions": 22,
    "provenance": {
-    "computed": 38
+    "computed": 22
    },
    "termination": "terminal: escalate",
    "checks": [
