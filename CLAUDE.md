@@ -13,6 +13,10 @@ Several sessions (Claude and Codex) work on this repository at the same time. To
 - Before merging, bring the branch up to date with `main` (merge or rebase) and let the checks run again if `main` moved.
 - A new English event kind must be added to `AppEvent` and `KINDS` in `frontend/src/english/logic/events.ts`, or
   typecheck fails for everyone.
+- Waiting less (fewer-reruns@1): after a `[regen]` push, push an ordinary commit (an empty one is fine) as soon as the
+  bot's "Regenerate and re-certify" commit lands. The ruleset does not let a pull request merge on the bot's commit, and
+  CI no longer runs there. Run the matched Class 10 rehearsal (`rehearsal.yml`) only when what a learner is taught or
+  asked changes, not for change-log or document updates.
 - Screens that fold sections ("School work", "Skill by skill") must keep the browser tests in `frontend/e2e/` opening
   those folds; run or update the tests that touch a screen you change.
 
