@@ -37345,7 +37345,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "1b0ef78c",
+   "contentHash": "2b2681f4",
    "state": "draft",
    "history": [
     {
@@ -37362,6 +37362,14 @@
      "role": "engineer",
      "at": "2026-12-10T10:04:59.812Z",
      "contentHash": "1b0ef78c",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-11T17:14:47.207Z",
+     "contentHash": "2b2681f4",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]

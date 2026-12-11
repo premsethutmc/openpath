@@ -1521,7 +1521,7 @@ Unsupported question type (0): .
 | cnquad: Constructing quadrilaterals: what the finished figure gives (Class 8) | `MATH.geometry.construction-quadrilaterals` | 400 | 0 | 42/326/32 | `76ab0a47` |
 | cnbis: Perpendicular and angle bisectors: what they give (Class 9) | `MATH.geometry.constructions-bisectors` | 96 | 0 | 28/52/16 | `7fb6d395` |
 | cnroot: √n on the number line: the right triangle, the spiral and the semicircle (Class 9) | `MATH.number.root-length-construction` | 135 | 0 | 60/61/14 | `349be805` |
-| cnscl: A triangle similar to a given one at a scale factor (Class 10) | `MATH.geometry.scaled-construction` | 188 | 0 | 36/112/40 | `1b0ef78c` |
+| cnscl: A triangle similar to a given one at a scale factor (Class 10) | `MATH.geometry.scaled-construction` | 188 | 0 | 36/112/40 | `2b2681f4` |
 
 ## Whole competency graph
 

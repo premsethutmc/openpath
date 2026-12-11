@@ -14,7 +14,7 @@
   "research/geometry-reasoner/geometry_reasoner/worker.py": "88580574b3f3ee656c51918f822cc8c27d2454ce71ef965e5074420607c26b51"
  },
  "entry": "packages/learning/src/server-grader.ts",
- "sha256": "740d60fe82975530c135fe7be62c8140343759888ed50e5ac0d5df0cd4ef7ca7",
+ "sha256": "a0b3ad362bc0308add177aee6639a58a809c3e604b3d19e0797deba709adec8a",
  "inputs": {
   "content/english/framework/en-0.2.0.json": "29d5e2f911093de7d2eb78e2e8f2259512f5559f8b1d999f5545c084094f5031",
   "content/learning/competency-additions.v1.json": "2f85fc98f562c664f5accc0760f82614cab897c1917126ef3fdb6752c2b3d0be",
@@ -122,7 +122,7 @@
   "content/learning/modules.v1.json": "c436eefdaa0a7d9481c42c8c9c8eae8b65a160f7bbc8c368463f862f17b0de4e",
   "content/learning/problems.v1.json": "2d0cca6da92e398d4077e07be65162787e59652cda5319b8928ab0ab52c4e727",
   "content/learning/question-status.v1.json": "561c104136ba8b36ed5d3ec54ba5d16291ad3e4e800658dfba23b54058fc0424",
-  "content/learning/review.v1.json": "d642d5bce739bd65805f9be91f819a8ab5047cee270a618ad52a7c09f86bde1d",
+  "content/learning/review.v1.json": "93f912365cf0ef61066957a36ea5e78d1cc5f423b35530a38b677f6caceab568",
   "content/learning/screen-corrections.v1.json": "e2465c3bf73d4db8f9ce134991de29c5e3c9b4f7058d730823c742262e3ead2b",
   "content/learning/showcase-grade10.v1.json": "68f993d4546bd2be88eb63d4c3a6edc8ab46c59fc2bfefd0deff3e8a0a32dbd5",
   "content/learning/teaching-contract-exemptions.v1.json": "894f4ca70a631fe2f9b2c33187630b6ce5443fb90b4d6ddc0914875ca0d1dce8",
@@ -254,7 +254,7 @@
   "packages/learning/src/fam/b31.ts": "0ceda4a70e9d015eea96cd4140daa5f16d602bd03eda62bbfcb79ecc8478a9bc",
   "packages/learning/src/fam/b32.ts": "d07334dd6f82820ecf06dc77fbff48dd181a0d3e51c597aab1e737e8367774cb",
   "packages/learning/src/fam/b33.ts": "5d13125d315547c9d2e05d56402e311d9efb056d4f83bf6d77df5d229084a5e0",
-  "packages/learning/src/fam/b34.ts": "d4b5aac2d19f5f7e9483c127c3f539706ebb34b965acee0079637abb83b7f14c",
+  "packages/learning/src/fam/b34.ts": "6b7f57b6a2d73dccf079fbe62f85b864b43a51bb69b80a7e42e2f3e40c7e8f58",
   "packages/learning/src/fam/core.ts": "479b4ea16efaed037ae35e38214eb3fc1e175dafaa5e6a57f75478582d8b9ae2",
   "packages/learning/src/fam/index.ts": "0db9fc233a1a16fa60f0aab698065e30d0b3da1417c566ae88ea1dd177def62a",
   "packages/learning/src/fam/linear-teaching.ts": "dda131607d6c27336c788b3bf9df2c7a559d3326a11978b38f5dfb8f5e43c947",
