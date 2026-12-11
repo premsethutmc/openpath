@@ -450,6 +450,9 @@ const PSQ_OPS: Record<string, [string, string]> = {
   "x-coefficient": ["The x term's coefficient", "Divide the x³ coefficient by it, keeping the sign: different signs give a negative answer."],
   "twice-x": ["Twice the x coefficient", "The x term of the square is 2 × (x term) × (number term), so we divide by twice the x coefficient, with its sign."],
   "number-term": ["The number term", "Divide the x coefficient of the square by it, keeping the sign: the same signs give a positive answer."],
+  "x-squared": ["The x term's coefficient, squared", "The x² term of the square has two parts: (x term)² and 2 × (first term) × (number term). Square the x coefficient first."],
+  "left-over": ["Take it from the x² coefficient", "What is left of the x² coefficient after (x term)² is taken away must be 2 × (first term) × (number term)."],
+  "twice-first-last": ["Twice the first coefficient × the number term", "It equals what was left, so the number term is right."],
 };
 /** alcompx: a(cx + d) + b = acx + (ad + b). */
 const compxWork = (c: Calc, [a, b, cc, d]: number[]): string => pl([c.mul("x-term", a, cc), c.add("number-term", c.mul("a-times-d", a, d), b)]);
@@ -1644,6 +1647,8 @@ export const B12: Def[] = [
         st("second", "write-term", PSQ, [2 * a * b, 2 * a], pl([b, 0])),
         ...k.steps.filter((x) => x.id === "twice-x" || x.id === "number-term"),
         st("third", "write-term", PSQ, [2 * b * c, 2 * b], N(c)),
+        // shown-arithmetic@2: the x² coefficient checks the number term: taking (x term)² from it leaves twice the first × the last
+        ...((sq) => [sq, st("left-over", "subtract", PSQ, [b * b + 2 * a * c, b * b], 2 * a * c), st("twice-first-last", "multiply", PSQ, [2 * a, c], 2 * a * c)])(st("x-squared", "multiply", PSQ, [b, b], b * b)),
         st("check", "check-polynomial-square", IDN, [pl([a, b, c])], pl(mulP([a, b, c], [a, b, c]))),
       ]))(calc(PSQ)),
       answer: pl([a, b, c]),
@@ -3744,12 +3749,15 @@ export const B12: Def[] = [
       const g = p * t + c;
       if (k === 4) return { steps: [-c / p < 0 ? st("zero", "divide", LIN, [-c, p], -c / p) : st("zero", "solve", LIN, [p, c], -c / p)], answer: -c / p };
       const v = [f + g, f - g, f * g, f / g][k];
-      const product = (label: string, coefficient: number) => coefficient * t < 0 ? [{
+      // shown-arithmetic@2: every product coefficient × t is shown (it was shown only when negative), and adding the constant
+      // is its own step, so a times-table fact, a carry or a sign inside f(t) or g(t) can be asked about
+      const product = (label: string, coefficient: number) => Math.abs(coefficient) !== 1 && t !== 0 ? [{
         ...st(label, "multiply", FOP, [coefficient, t], coefficient * t),
-        ...(k === 2 ? { ifSignLost: Q((Math.abs(a * t) + b) * (Math.abs(p * t) + c)) } : {}),
+        ...(k === 2 && coefficient * t < 0 ? { ifSignLost: Q((Math.abs(a * t) + b) * (Math.abs(p * t) + c)) } : {}),
       }] : [];
-      return { steps: [...product("f-product", a), st("f", "evaluate", FOP, ["f", t], f),
-        ...product("g-product", p), st("g", "evaluate", FOP, ["g", t], g),
+      const constant = (label: string, coefficient: number, n: number) => n !== 0 && coefficient * t !== 0 ? [st(label, "add", FOP, [coefficient * t, n], coefficient * t + n)] : [];
+      return { steps: [...product("f-product", a), ...constant("f-sum", a, b), st("f", "evaluate", FOP, ["f", t], f),
+        ...product("g-product", p), ...constant("g-sum", p, c), st("g", "evaluate", FOP, ["g", t], g),
         st("combine", ["add", "subtract", "multiply", "divide"][k], FOP, [f, g], v)], answer: v };
     },
     // independent: form the combined function's formula first (coefficients), then evaluate it at t; kind 4 substitutes
@@ -3777,10 +3785,10 @@ export const B12: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "f-product": ["Multiply the input by the coefficient in f."], "g-product": ["Multiply the input by the coefficient in g."], "f": ["To combine the functions at a point, we first find each one's value there."], "g": ["To combine the functions at a point, we first find each one's value there."], "combine": ["Combining functions at a point combines their values in the same way."], "zero": ["We cannot divide by zero, so any x that makes the bottom function 0 is left out."] };
+      const w: Record<string, string[]> = { "f-product": ["Multiply the input by the coefficient in f."], "g-product": ["Multiply the input by the coefficient in g."], "f-sum": ["Then add f's own number, with its sign."], "g-sum": ["Then add g's own number, with its sign."], "f": ["To combine the functions at a point, we first find each one's value there."], "g": ["To combine the functions at a point, we first find each one's value there."], "combine": ["Combining functions at a point combines their values in the same way."], "zero": ["We cannot divide by zero, so any x that makes the bottom function 0 is left out."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[`${s.id.replace(/\d+$/, "#")}|${s.op}`] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "zero" ? `g(x) = 0 when x = ${Q(Number(s.value))}, so that number is excluded` : s.id === "combine" ? `Combine: ${Q(Number(s.value))}` : s.op === "multiply" ? `${N(Number(s.inputs[0]))} × ${N(Number(s.inputs[1]))} = ${N(Number(s.value))}` : `${s.inputs[0]}(${N(Number(s.inputs[1]))}) = ${N(Number(s.value))}`),
+    explain: (s) => (s.id === "zero" ? `g(x) = 0 when x = ${Q(Number(s.value))}, so that number is excluded` : s.id === "combine" ? `Combine: ${Q(Number(s.value))}` : s.op === "multiply" ? `${N(Number(s.inputs[0]))} × ${N(Number(s.inputs[1]))} = ${N(Number(s.value))}` : s.op === "add" ? `${N(Number(s.inputs[0]))} + ${Number(s.inputs[1]) < 0 ? `(${N(Number(s.inputs[1]))})` : N(Number(s.inputs[1]))} = ${N(Number(s.value))}` : `${s.inputs[0]}(${N(Number(s.inputs[1]))}) = ${N(Number(s.value))}`),
     domain: [[0, 4], [-4, 4], [-6, 6], [1, 3], [-6, 6], [-3, 3]],
     cap: 400,
     difficulty: ([k]) => (k <= 1 ? 1 : k === 2 ? 2 : 3),

@@ -4,6 +4,148 @@
  "entries": [
   {
    "date": "2026-12-10",
+   "status": "waiting for approval",
+   "title": "Ruler and compass construction diagrams",
+   "what": "The diagrams show where enlargement lines extend, where bisectors meet and which step comes next. The lessons explain how to construct a square-root length and how to check a drawing on paper.",
+   "links": [
+    {
+     "label": "Owner",
+     "href": "/owner/"
+    },
+    {
+     "label": "Construct simple figures with ruler and compasses",
+     "href": "/year/#try-skill=MATH.geometry.basic-constructions"
+    },
+    {
+     "label": "Construct triangles from sufficient data",
+     "href": "/year/#try-skill=MATH.geometry.construction-triangles"
+    },
+    {
+     "label": "Construct perpendicular bisectors and angle bisectors",
+     "href": "/year/#try-skill=MATH.geometry.constructions-bisectors"
+    },
+    {
+     "label": "Construct similar figures and divide a segment in a ratio",
+     "href": "/year/#try-skill=MATH.geometry.scaled-construction"
+    },
+    {
+     "label": "Construct quadrilaterals from sufficient data",
+     "href": "/year/#try-skill=MATH.geometry.construction-quadrilaterals"
+    },
+    {
+     "label": "Construct irrational lengths such as √n",
+     "href": "/year/#try-skill=MATH.number.root-length-construction"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "status": "live",
+   "commit": "d66fee4b12bc4e65019d3d6f5aee3b05c6a9d332",
+   "pr": 529,
+   "title": "Eight lessons rewritten where a review asked for changes; every lesson now records which AI wrote it, so the other AI can review it",
+   "what": "Eight lesson pages that an earlier review marked for changes now show their working: integer adding (17 + 7 = 24, keep the minus; and 5 − 9 = 5 + (−9) = −4), integer multiplying (single products first, then the pattern that shows why a negative times a negative is positive), ordering integers on a number line, remainders (7 × 6 = 42 is too big, and why the remainder is less than 6), the carry in addition, kilograms on a balance (1000 + 500 + 100 = 1600 g), and the times table added one group at a time. No question or answer changed. Every lesson now records whether Claude or Codex wrote it, read from the project history, so each can be reviewed by the other: 1,337 lessons written by Claude are listed for Codex in docs/LESSON_REVIEW_QUEUE.md, most-used recovery lessons first. Claude reviewed the two lessons Codex wrote (quadratic equations): the maths is right, but they cannot be approved until the automatic teaching checks cover them; the findings are written in the queue for Codex.",
+   "links": [
+    {
+     "label": "Integer multiplication",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    },
+    {
+     "label": "Integer addition",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Ordering integers",
+     "href": "/year/#try-skill=MATH.number.integers"
+    },
+    {
+     "label": "Division with remainders",
+     "href": "/year/#try-skill=MATH.number.division-remainders"
+    },
+    {
+     "label": "Addition with regrouping",
+     "href": "/year/#try-skill=MATH.number.addition-regroup"
+    },
+    {
+     "label": "Standard mass",
+     "href": "/year/#try-skill=MATH.measurement.standard-mass"
+    },
+    {
+     "label": "Multiplication tables",
+     "href": "/year/#try-skill=MATH.number.multiplication-tables"
+    },
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "status": "live",
+   "commit": "043362302d66b680cb6dee5ecc172399b5beafa8",
+   "pr": 526,
+   "title": "Class 10: when the mistake is in the problem's own topic, the explanation now comes after a few questions, not after twenty",
+   "what": "When a learner got a problem wrong because of a mix-up in the topic itself (dividing the wrong way round in a unit-rate problem, deciding 'onto' from the wrong test), the app first asked about every skill the topic rests on. The learner answered ten to thirty questions on other topics, all right, before the topic was explained. Now, once four of those questions have come out right and none wrong, the app asks one more question like the problem; if that is wrong too, it explains the topic at once, checks it with a question of the same kind, and goes back to the problem. If a problem comes back and is wrong a second time, the explanation also comes straight away instead of after up to six more questions. The skills the problem's own working uses are still checked first, so a hidden arithmetic slip is still found. If the explanation does not help (the check after it is still wrong), the app carries on with everything it did before, in the same depth, before a teacher or parent is asked for. Open a link, get the problem wrong the same way twice, and count the questions before the explanation.",
+   "links": [
+    {
+     "label": "Unit rate (proportion)",
+     "href": "/year/#try-skill=MATH.number.proportion"
+    },
+    {
+     "label": "One-to-one and onto functions",
+     "href": "/year/#try-skill=MATH.sets-relations.function-types"
+    },
+    {
+     "label": "Relations (ordered pairs)",
+     "href": "/year/#try-skill=MATH.algebra.relations"
+    },
+    {
+     "label": "Class 10 rehearsal",
+     "href": "/owner/#rehearsal"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "status": "live",
+   "commit": "411cfe3bdc04eac4739faf2ae08a8cfee19c9a1d",
+   "pr": 525,
+   "title": "Class 10: seven more kinds of problem now show every calculation, so a hidden slip can be found",
+   "what": "Following yesterday's change: in seven more kinds of Class 10 problem the worked solution folded a calculation into one line (\"evaluate\", \"complete the square\", a product of three ratios, π as a single 22/7), so when a learner slipped on that calculation (a times-table fact such as 4 × 5, a sign in −6 ÷ 2 or −8 + 2, a carry in 25 + 16, a division that does not come out whole such as 3 ÷ 6) the app had nothing to ask about. Now each of those calculations is its own line with two numbers: Ceva and Menelaus ratios (tops and bottoms multiplied two at a time), the square root of a polynomial (the x² check: 4 × 4, then 20 − 16), one-one and onto for a quadratic (the vertex −b ÷ 2 and the least value term by term), adding and dividing functions at a point (4 × 3, then − 4), the domain of √(ax + b) (−b ÷ a), the distance between parallel lines (a², b², their sum) and the frustum (× 22, then ÷ 7). The questions, answers and options are the same. Open a link, get the problem wrong, and use \"Show me how\" to see the new lines.",
+   "links": [
+    {
+     "label": "Ceva and Menelaus: product of three ratios",
+     "href": "/year/#try-skill=MATH.geometry.ceva-menelaus"
+    },
+    {
+     "label": "Square root of a polynomial",
+     "href": "/year/#try-skill=MATH.algebra.polynomial-square-root"
+    },
+    {
+     "label": "One-one and onto; domain of a function",
+     "href": "/year/#try-skill=MATH.algebra.functions"
+    },
+    {
+     "label": "Adding, multiplying and dividing functions",
+     "href": "/year/#try-skill=MATH.algebra.function-operations"
+    },
+    {
+     "label": "Distance between parallel lines",
+     "href": "/year/#try-skill=MATH.coordinate.straight-lines"
+    },
+    {
+     "label": "Frustum of a cone",
+     "href": "/year/#try-skill=MATH.measurement.frustum"
+    },
+    {
+     "label": "The record of changes",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
    "status": "live",
    "commit": "890a8df1aa98d085ced9a0d765bb05b5d8f741c9",
    "pr": 519,
@@ -71,42 +213,6 @@
     {
      "label": "Class 10 rehearsal results",
      "href": "/owner/"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-10",
-   "status": "waiting for approval",
-   "title": "Ruler and compass construction diagrams",
-   "what": "The diagrams show where enlargement lines extend, where bisectors meet and which step comes next. The lessons explain how to construct a square-root length and how to check a drawing on paper.",
-   "links": [
-    {
-     "label": "Owner",
-     "href": "/owner/"
-    },
-    {
-     "label": "Construct simple figures with ruler and compasses",
-     "href": "/year/#try-skill=MATH.geometry.basic-constructions"
-    },
-    {
-     "label": "Construct triangles from sufficient data",
-     "href": "/year/#try-skill=MATH.geometry.construction-triangles"
-    },
-    {
-     "label": "Construct perpendicular bisectors and angle bisectors",
-     "href": "/year/#try-skill=MATH.geometry.constructions-bisectors"
-    },
-    {
-     "label": "Construct similar figures and divide a segment in a ratio",
-     "href": "/year/#try-skill=MATH.geometry.scaled-construction"
-    },
-    {
-     "label": "Construct quadrilaterals from sufficient data",
-     "href": "/year/#try-skill=MATH.geometry.construction-quadrilaterals"
-    },
-    {
-     "label": "Construct irrational lengths such as √n",
-     "href": "/year/#try-skill=MATH.number.root-length-construction"
     }
    ]
   },

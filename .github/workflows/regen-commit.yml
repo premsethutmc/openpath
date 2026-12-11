@@ -6,10 +6,10 @@ name: Regenerate and re-certify ([regen])
 #   node tools/regen.mjs --check --only coverage      COVERAGE.md again, as it reads the review counts (it rewrites
 #                                                     the file; a difference is expected, so its exit status is ignored)
 # Nothing changed: no commit. The pushed commit's message has no [regen], so it does not start this again.
-# A push made with the workflow token does not run CI by itself (its pull_request runs wait for a maintainer's approval,
-# "action_required"), so CI, My Learning Year and More browser tests are started by workflow_dispatch on the branch:
-# their checks attach to the same commit. With a REGEN_PUSH_TOKEN secret (a token that may push), the push itself starts
-# CI as any push does.
+# fewer-reruns@1: the bot's commit is an unattributed change, so the main ruleset does not let a pull request merge on
+# it whatever its checks say. CI is therefore NOT started on the bot's commit (it only held runners): the author pushes an
+# ordinary commit on top as soon as the bot's commit lands, and the checks run once, there. With a REGEN_PUSH_TOKEN
+# secret (a token that may push), the push itself starts CI as any push does.
 on:
   push:
     branches-ignore: [main]
@@ -68,12 +68,3 @@ jobs:
             commit -q -m "Regenerate and re-certify (regen-commit)" -m "node tools/regen.mjs, tools/recertify.sh and COVERAGE.md, for ${GITHUB_SHA::7} (run ${GITHUB_RUN_ID})."
           git push origin "HEAD:refs/heads/$BRANCH"
           echo "pushed=true" >> "$GITHUB_OUTPUT"
-      - name: Start CI on the pushed commit (the workflow token's push starts none)
-        if: steps.push.outputs.pushed == 'true' && env.HAS_PUSH_TOKEN != 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          BRANCH: ${{ github.ref_name }}
-        run: |
-          for wf in ci.yml learning-year.yml more-browser-tests.yml; do
-            gh workflow run "$wf" --repo "$GITHUB_REPOSITORY" --ref "$BRANCH" || echo "::warning::could not start $wf (workflow_dispatch must be in its copy on main)"
-          done

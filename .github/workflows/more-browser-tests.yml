@@ -3,6 +3,8 @@ name: More browser tests
 # Each file runs as its own suite (one failing does not hide the others); the job fails if any suite fails.
 on:
   pull_request:
+    # fewer-reruns@1: a pull request that only changes the owner's change log or documents shows children nothing new
+    paths-ignore: ["content/owner/changes.v1.json", "docs/**"]
   workflow_dispatch:
 permissions:
   contents: read
