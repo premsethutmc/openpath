@@ -14,7 +14,7 @@ learning: assumed: the first lesson on the slip's skill repairs it
   2 d0 recovery                           investigate  gen:disc:-1,-1 → 0 ✗ [computed: signMul] «How many different real solutions does x² − x − 1 = 0 have? (0, 1 or 2» {integer-multiply=not_started quadratic-discriminant=exposure}
   3 d0 recovery→number.integer-add        verify       gen:aiint:35,-11,1 → 46 ✓ [computed] «35 − (−11) = ?» {integer-multiply=not_started quadratic-discriminant=exposure}
   4 d0 recovery→number.integer-multiply   verify       gen:ajimul:-2,15 → 30 ✗ [computed: signMul] «−2 × 15 = ?» {integer-multiply=exposure quadratic-discriminant=exposure}
-  5 d0 recovery→number.integer-multiply   chapter        «LESSON worked_steps» {integer-multiply=exposure quadratic-discriminant=exposure}
+  5 d0 recovery→number.integer-multiply   chapter        «LESSON sign_table» {integer-multiply=exposure quadratic-discriminant=exposure}
   6 d0 recovery                           investigate  gen:ajimul:-13,15 → -195 ✓ [computed] «−13 × 15 = ?» {integer-multiply=guided quadratic-discriminant=exposure}
   7 d0 recovery                           investigate  gen:ajimul:-15,9 → -135 ✓ [computed] «−15 × 9 = ?» {integer-multiply=independent quadratic-discriminant=exposure}
   8 d0 recovery                           return       gen:disc:-4,-20 → 2 ✓ [computed] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=independent quadratic-discriminant=guided}
@@ -39,9 +39,9 @@ learning: assumed: no lesson repairs anything
   2 d0 recovery                           investigate  gen:disc:-1,-1 → 0 ✗ [computed: signMul] «How many different real solutions does x² − x − 1 = 0 have? (0, 1 or 2» {integer-multiply=not_started quadratic-discriminant=exposure}
   3 d0 recovery→number.integer-add        verify       gen:aiint:35,-11,1 → 46 ✓ [computed] «35 − (−11) = ?» {integer-multiply=not_started quadratic-discriminant=exposure}
   4 d0 recovery→number.integer-multiply   verify       gen:ajimul:-2,15 → 30 ✗ [computed: signMul] «−2 × 15 = ?» {integer-multiply=exposure quadratic-discriminant=exposure}
-  5 d0 recovery→number.integer-multiply   chapter        «LESSON worked_steps» {integer-multiply=exposure quadratic-discriminant=exposure}
+  5 d0 recovery→number.integer-multiply   chapter        «LESSON sign_table» {integer-multiply=exposure quadratic-discriminant=exposure}
   6 d0 recovery                           investigate  gen:ajimul:-13,15 → 195 ✗ [computed: signMul] «−13 × 15 = ?» {integer-multiply=exposure quadratic-discriminant=exposure}
-  7 d0 recovery→number.integer-multiply   chapter        «LESSON sign_table» {integer-multiply=exposure quadratic-discriminant=exposure}
+  7 d0 recovery→number.integer-multiply   chapter        «LESSON check_what_it_uses» {integer-multiply=exposure quadratic-discriminant=exposure}
   8 d0 recovery                           investigate  gen:ajimul:-15,9 → 135 ✗ [computed: signMul] «−15 × 9 = ?» {integer-multiply=exposure quadratic-discriminant=exposure}
   9 d0 recovery                           escalate       «Multiply integers using sign rules: different explanations have not clicked yet. Ask a teacher or parent; you » {integer-multiply=exposure quadratic-discriminant=exposure}
     end: terminal (escalate)
@@ -307,7 +307,7 @@ learning: assumed: the first lesson on the slip's skill repairs it
   5 d0 recovery→number.integer-add        guided       gen:aiint:16,-13,1 → 29 ✓ [computed] «16 − (−13) = ?» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
   6 d0 recovery→number.integer-add        check        gen:aiint:20,-7,1 → 27 ✓ [computed] «20 − (−7) = ?» {integer-multiply=not_started integer-add=guided quadratic-discriminant=exposure}
   7 d0 recovery→number.integer-multiply   verify       gen:ajimul:-2,15 → 30 ✗ [computed: signMul] «−2 × 15 = ?» {integer-multiply=exposure integer-add=guided quadratic-discriminant=exposure}
-  8 d0 recovery→number.integer-multiply   chapter        «LESSON worked_steps» {integer-multiply=exposure integer-add=guided quadratic-discriminant=exposure}
+  8 d0 recovery→number.integer-multiply   chapter        «LESSON sign_table» {integer-multiply=exposure integer-add=guided quadratic-discriminant=exposure}
   9 d0 recovery                           investigate  gen:ajimul:-13,15 → -195 ✓ [computed] «−13 × 15 = ?» {integer-multiply=guided integer-add=guided quadratic-discriminant=exposure}
  10 d0 recovery                           investigate  gen:ajimul:-15,9 → -135 ✓ [computed] «−15 × 9 = ?» {integer-multiply=independent integer-add=guided quadratic-discriminant=exposure}
  11 d0 recovery                           return       gen:disc:-4,-20 → 2 ✓ [computed] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {integer-multiply=independent integer-add=guided quadratic-discriminant=guided}
@@ -452,9 +452,9 @@ learning: assumed: the first lesson on the slip's skill repairs it
   1 d0 recovery                           attempt      gen:apmmul:-3,-3,1,-2,4,-1,5,0 → [[27, 3], [14, 1]] ✗ [computed: signMul] «A = [[−3, −3], [1, −2]] and B = [[4, −1], [5, 0]]. Find AB, written as» {integer-multiply=not_started matrices=exposure}
   2 d0 recovery                           investigate  gen:apmmul:2,1,2,2,-2,2,2,1 → [[6, 5], [8, 6]] ✗ [computed: signMul] «A = [[2, 1], [2, 2]] and B = [[−2, 2], [2, 1]]. Find AB, written as [[» {integer-multiply=not_started matrices=exposure}
   3 d0 recovery→number.integer-multiply   verify       gen:ajimul:-13,7 → 91 ✗ [computed: signMul] «−13 × 7 = ?» {integer-multiply=exposure matrices=exposure}
-  4 d0 recovery→number.integer-multiply   chapter        «LESSON worked_steps» {integer-multiply=exposure matrices=exposure}
-  5 d0 recovery→number.integer-multiply   guided       gen:aiintx:1,-9,9,45,-3 → -66 ✓ [computed] «Work out (−9) × 9 − 45 ÷ (−3).» {integer-multiply=guided matrices=exposure}
-  6 d0 recovery→number.integer-multiply   check        gen:aiintx:0,2,-2,-8,9 → -76 ✓ [computed] «Work out 2 × (−2) + (−8) × 9.» {integer-multiply=guided matrices=exposure}
+  4 d0 recovery→number.integer-multiply   chapter        «LESSON sign_table» {integer-multiply=exposure matrices=exposure}
+  5 d0 recovery→number.integer-multiply   guided       gen:aiintx:1,3,-7,-54,6 → -12 ✓ [computed] «Work out 3 × (−7) − (−54) ÷ 6.» {integer-multiply=guided matrices=exposure}
+  6 d0 recovery→number.integer-multiply   check        gen:aiintx:1,3,-6,-52,-4 → -31 ✓ [computed] «Work out 3 × (−6) − (−52) ÷ (−4).» {integer-multiply=guided matrices=exposure}
   7 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,9,9,-48,6 → 89 ✓ [computed] «Work out 9 × 9 − (−48) ÷ 6.» {integer-multiply=independent matrices=exposure}
   8 d0 recovery                           return       gen:apmmul:-3,-3,1,-2,4,-1,5,0 → [[-27, 3], [-6, -1]] ✓ [computed] «A = [[−3, −3], [1, −2]] and B = [[4, −1], [5, 0]]. Find AB, written as» {integer-multiply=independent matrices=guided}
   9 d0 recovery                           investigate  gen:apmmul:-3,0,-1,-1,-1,-2,4,-2 → [[3, 6], [-3, 4]] ✓ [computed] «A = [[−3, 0], [−1, −1]] and B = [[−1, −2], [4, −2]]. Find AB, written » {integer-multiply=independent matrices=guided}
@@ -479,20 +479,17 @@ learning: assumed: no lesson repairs anything
   1 d0 recovery                           attempt      gen:apmmul:-3,-3,1,-2,4,-1,5,0 → [[27, 3], [14, 1]] ✗ [computed: signMul] «A = [[−3, −3], [1, −2]] and B = [[4, −1], [5, 0]]. Find AB, written as» {integer-multiply=not_started matrices=exposure}
   2 d0 recovery                           investigate  gen:apmmul:2,1,2,2,-2,2,2,1 → [[6, 5], [8, 6]] ✗ [computed: signMul] «A = [[2, 1], [2, 2]] and B = [[−2, 2], [2, 1]]. Find AB, written as [[» {integer-multiply=not_started matrices=exposure}
   3 d0 recovery→number.integer-multiply   verify       gen:ajimul:-13,7 → 91 ✗ [computed: signMul] «−13 × 7 = ?» {integer-multiply=exposure matrices=exposure}
-  4 d0 recovery→number.integer-multiply   chapter        «LESSON worked_steps» {integer-multiply=exposure matrices=exposure}
-  5 d0 recovery→number.integer-multiply   guided       gen:aiintx:1,-9,9,45,-3 → 66 ✗ [computed: signMul] «Work out (−9) × 9 − 45 ÷ (−3).» {integer-multiply=exposure matrices=exposure}
-  6 d0 recovery→number.integer-multiply   check        gen:aiintx:0,2,-2,-8,9 → 76 ✗ [computed: signMul] «Work out 2 × (−2) + (−8) × 9.» {integer-multiply=exposure matrices=exposure}
-  7 d0 recovery→number.integer-multiply   chapter        «LESSON number_line» {integer-multiply=exposure matrices=exposure}
-  8 d0 recovery→number.integer-multiply   guided       gen:aiintx:0,-4,4,-7,9 → 79 ✗ [computed: signMul] «Work out (−4) × 4 + (−7) × 9.» {integer-multiply=exposure matrices=exposure}
-  9 d0 recovery→number.integer-multiply   check        gen:aiintx:1,-8,-8,-54,9:mc → A ✗ [computed: signMul] «Work out (−8) × (−8) − (−54) ÷ 9. Choose one.» {integer-multiply=exposure matrices=exposure}
- 10 d0 recovery→number.integer-multiply   chapter        «LESSON sign_table» {integer-multiply=exposure matrices=exposure}
- 11 d0 recovery→number.integer-multiply   guided       gen:aiintx:1,3,-7,-54,6 → 12 ✗ [computed: signMul] «Work out 3 × (−7) − (−54) ÷ 6.» {integer-multiply=exposure matrices=exposure}
- 12 d0 recovery→number.integer-multiply   check        gen:aiintx:1,3,-6,-52,-4 → 5 ✗ [computed: signMul] «Work out 3 × (−6) − (−52) ÷ (−4).» {integer-multiply=exposure matrices=exposure}
- 13 d0 recovery→number.integer-multiply   guided/together gen:ajimul:3,-3:mc → A ✗ [computed: signMul] «3 × (−3) = ? Choose one.» {integer-multiply=exposure matrices=exposure}
- 14 d0 recovery→number.integer-multiply   check        gen:ajimul:4,-8 → 32 ✗ [computed: signMul] «4 × (−8) = ?» {integer-multiply=exposure matrices=exposure}
- 15 d0 recovery→number.integer-multiply   guided/together gen:ajimul:3,-2 → 6 ✗ [computed: signMul] «3 × (−2) = ?» {integer-multiply=exposure matrices=exposure}
- 16 d0 recovery→number.integer-multiply   check        gen:ajimul:4,-9:mc → C ✗ [computed: signMul] «4 × (−9) = ? Choose one.» {integer-multiply=exposure matrices=exposure}
- 17 d0 recovery                           escalate       «Multiply integers using sign rules: different explanations have not clicked yet. Ask a teacher or parent; you » {integer-multiply=exposure matrices=exposure}
+  4 d0 recovery→number.integer-multiply   chapter        «LESSON sign_table» {integer-multiply=exposure matrices=exposure}
+  5 d0 recovery→number.integer-multiply   guided       gen:aiintx:1,3,-7,-54,6 → 12 ✗ [computed: signMul] «Work out 3 × (−7) − (−54) ÷ 6.» {integer-multiply=exposure matrices=exposure}
+  6 d0 recovery→number.integer-multiply   check        gen:aiintx:1,3,-6,-52,-4 → 5 ✗ [computed: signMul] «Work out 3 × (−6) − (−52) ÷ (−4).» {integer-multiply=exposure matrices=exposure}
+  7 d0 recovery→number.integer-multiply   chapter        «LESSON check_what_it_uses» {integer-multiply=exposure matrices=exposure}
+  8 d0 recovery→number.integer-multiply   guided       gen:aiintx:1,2,8,-30,-3 → 6 ✓ [computed] «Work out 2 × 8 − (−30) ÷ (−3).» {integer-multiply=guided matrices=exposure}
+  9 d0 recovery→number.integer-multiply   check        gen:aiintx:1,6,-8,30,-3 → 38 ✗ [computed: signMul] «Work out 6 × (−8) − 30 ÷ (−3).» {integer-multiply=guided matrices=exposure}
+ 10 d0 recovery→number.integer-multiply   guided/together gen:ajimul:3,-3:mc → A ✗ [computed: signMul] «3 × (−3) = ? Choose one.» {integer-multiply=guided matrices=exposure}
+ 11 d0 recovery→number.integer-multiply   check        gen:ajimul:4,-8 → 32 ✗ [computed: signMul] «4 × (−8) = ?» {integer-multiply=guided matrices=exposure}
+ 12 d0 recovery→number.integer-multiply   guided/together gen:ajimul:3,-2 → 6 ✗ [computed: signMul] «3 × (−2) = ?» {integer-multiply=guided matrices=exposure}
+ 13 d0 recovery→number.integer-multiply   check        gen:ajimul:4,-9:mc → C ✗ [computed: signMul] «4 × (−9) = ? Choose one.» {integer-multiply=guided matrices=exposure}
+ 14 d0 recovery                           escalate       «Multiply integers using sign rules: different explanations have not clicked yet. Ask a teacher or parent; you » {integer-multiply=guided matrices=exposure}
     end: terminal (escalate)
 
 ### S14 Class 10 child opens the discriminant normally: sign slip found, nothing overclaimed on the way
@@ -511,7 +508,7 @@ learning: assumed: the first lesson on the slip's skill repairs it
   3 d0 recovery                           investigate  gen:disc:-1,-1 → 0 ✗ [computed: signMul] «How many different real solutions does x² − x − 1 = 0 have? (0, 1 or 2» {quadratic-discriminant=guided integer-multiply=not_started}
   4 d0 recovery→number.integer-add        verify       gen:aiint:35,-11,1 → 46 ✓ [computed] «35 − (−11) = ?» {quadratic-discriminant=guided integer-multiply=not_started}
   5 d0 recovery→number.integer-multiply   verify       gen:ajimul:-2,15 → 30 ✗ [computed: signMul] «−2 × 15 = ?» {quadratic-discriminant=guided integer-multiply=exposure}
-  6 d0 recovery→number.integer-multiply   chapter        «LESSON worked_steps» {quadratic-discriminant=guided integer-multiply=exposure}
+  6 d0 recovery→number.integer-multiply   chapter        «LESSON sign_table» {quadratic-discriminant=guided integer-multiply=exposure}
   7 d0 recovery                           investigate  gen:ajimul:-13,15 → -195 ✓ [computed] «−13 × 15 = ?» {quadratic-discriminant=guided integer-multiply=guided}
   8 d0 recovery                           investigate  gen:ajimul:-15,9 → -135 ✓ [computed] «−15 × 9 = ?» {quadratic-discriminant=guided integer-multiply=independent}
   9 d0 recovery                           return       gen:disc:-7,-18 → 2 ✓ [computed] «How many different real solutions does x² − 7x − 18 = 0 have? (0, 1 or» {quadratic-discriminant=guided integer-multiply=independent}
@@ -671,9 +668,9 @@ learning: assumed: the first lesson on the slip's skill repairs it
   1 d0 recovery                           attempt      gen:disc:-4,-20 → 7 ✗ [guessed] «How many different real solutions does x² − 4x − 20 = 0 have? (0, 1 or» {quadratic-discriminant=exposure}
   2 d0 recovery                           investigate  gen:disc:-1,-1 → 14 ✗ [guessed] «How many different real solutions does x² − x − 1 = 0 have? (0, 1 or 2» {quadratic-discriminant=exposure}
   3 d0 recovery                           investigate  gen:ajimul:-3,-2 → 21 ✗ [guessed] «−3 × (−2) = ?» {quadratic-discriminant=exposure}
-  4 d0 recovery→number.integer-multiply   chapter        «LESSON worked_steps» {quadratic-discriminant=exposure}
+  4 d0 recovery→number.integer-multiply   chapter        «LESSON sign_table» {quadratic-discriminant=exposure}
   5 d0 recovery                           investigate  gen:ajimul:-6,-3 → 5 ✗ [guessed] «−6 × (−3) = ?» {quadratic-discriminant=exposure}
-  6 d0 recovery→number.integer-multiply   chapter        «LESSON sign_table» {quadratic-discriminant=exposure}
+  6 d0 recovery→number.integer-multiply   chapter        «LESSON check_what_it_uses» {quadratic-discriminant=exposure}
   7 d0 recovery                           investigate  gen:ajimul:-6,-2 → 12 ✓ [guessed] «−6 × (−2) = ?» {quadratic-discriminant=exposure}
   8 d0 recovery                           investigate  gen:ajimul:-7,-4 → 19 ✗ [guessed] «−7 × (−4) = ?» {quadratic-discriminant=exposure}
   9 d0 recovery                           escalate       «Multiply integers using sign rules: different explanations have not clicked yet. Ask a teacher or parent; you » {quadratic-discriminant=exposure}
@@ -819,7 +816,7 @@ learning: assumed: the first lesson on the slip's skill repairs it
  28 d0 recovery→number.integer-multiply   explore      gen:aiintx:1,-8,4,-60,-4 → 17 ✗ [computed: signMul] «Work out (−8) × 4 − (−60) ÷ (−4).» {integer-multiply=exposure factorisation=guided}
  29 d0 recovery→number.integer-multiply   explore      gen:aiintx:2,13,2,5,1 → 31 ✗ [computed: signMul] «In a quiz, every right answer scores +2 and every wrong answer scores » {integer-multiply=exposure factorisation=guided}
  30 d0 recovery→number.integer-multiply   explore      gen:aiintx:0,-5,3,5,-5 → 40 ✗ [computed: signMul] «Work out (−5) × 3 + 5 × (−5).» {integer-multiply=exposure factorisation=guided}
- 31 d0 recovery→number.integer-multiply   chapter        «LESSON number_line» {integer-multiply=exposure factorisation=guided}
+ 31 d0 recovery→number.integer-multiply   chapter        «LESSON sign_table» {integer-multiply=exposure factorisation=guided}
  32 d0 recovery→number.integer-multiply   verify       gen:ajimul:-13,7 → -91 ✓ [computed] «−13 × 7 = ?» {integer-multiply=guided factorisation=guided}
  33 d0 recovery→number.integer-multiply   verify       gen:ajidiv:12,-11 → 12 ✓ [computed] «−132 ÷ (−11) = ?» {integer-multiply=guided factorisation=guided}
  34 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,9,9,-48,6 → 89 ✓ [computed] «Work out 9 × 9 − (−48) ÷ 6.» {integer-multiply=independent factorisation=guided}

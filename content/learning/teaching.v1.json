@@ -3572,7 +3572,7 @@
    "kind": "card",
    "competency": "MATH.number.division-remainders",
    "title": "Interpret quotients and remainders",
-   "hash": "47155b7e",
+   "hash": "602e6960",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3888,7 +3888,7 @@
    "kind": "card",
    "competency": "MATH.number.integer-add",
    "title": "Add and subtract integers",
-   "hash": "0bf70646",
+   "hash": "5b4e0bad",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3904,7 +3904,7 @@
    "kind": "card",
    "competency": "MATH.number.integer-multiply",
    "title": "Multiply integers using sign rules",
-   "hash": "f0fb1339",
+   "hash": "6174fd1d",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3918,7 +3918,7 @@
    "kind": "card",
    "competency": "MATH.number.integers",
    "title": "Order signed integers",
-   "hash": "0ac18ced",
+   "hash": "9bf564de",
    "source": "rule",
    "from": "lesson",
    "classes": [
