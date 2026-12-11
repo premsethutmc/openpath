@@ -9,7 +9,10 @@
  *                               touched: ready → pending_review, revision → revision_required, demo → demo_only,
  *                               unsafe → blocked. Screening is never an approval.
  *   … decide <id> --status <approved|revision_required|demo_only|blocked> --reviewer <authorised id> --note "<what was checked>"
- *                               an independent AI decision adds --author, --author-commit and --hash after verifying authorship. List reviewers in
+ *                               an independent AI decision adds --author, --author-commit and --hash after verifying authorship. Only
+ *                               approved needs passing teaching checks; revision_required/demo_only may be recorded on content whose
+ *                               checks are incomplete; content the checks confirm wrong (claim-false, result-mismatch) is refused
+ *                               unless --status blocked. List reviewers in
  *                               "reviewers" (added by a reviewed change from the product owner, never by this tool).
  *   … check                     validate the registry against the content (exit 1 on any problem)
  *
@@ -19,7 +22,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { teachingEligibility } from "../src/teaching-contract";
 import { modules } from "../src/content";
-import { addressedMisconception, approvalDigest, chapterExplanation, contentHash, explanationBlocklist, explanationId, isMisconceptionSpecific, validateRegistry, type Blocklist, type ExplanationRegistry, type ExplanationRevision, type ReviewStatus } from "../src/explanation-review";
+import { addressedMisconception, approvalDigest, confirmedUnsafe, chapterExplanation, contentHash, explanationBlocklist, explanationId, isMisconceptionSpecific, validateRegistry, type Blocklist, type ExplanationRegistry, type ExplanationRevision, type ReviewStatus } from "../src/explanation-review";
 
 const file = join(import.meta.dirname, "../../../content/learning/explanation-review.v1.json");
 const blockFile = join(import.meta.dirname, "../../../content/learning/explanation-blocklist.v1.json");
@@ -28,7 +31,7 @@ const loadBlock = (): Blocklist => JSON.parse(readFileSync(blockFile, "utf8"));
 const saveBlock = (b: Blocklist) => writeFileSync(blockFile, JSON.stringify({ ...b, note: BLOCK_NOTE }, null, 1) + "\n");
 /** Every explanation of every module: its strategies and its concept section. */
 const explanations = () => modules.flatMap((m) => [...m.strategies, ...(m.chapter.length ? [chapterExplanation(m)] : [])].map((s) => ({ m, s })));
-const NOTE = "The explanation-review registry (explanation-review@1, packages/learning/src/explanation-review.ts), maintained with packages/learning/scripts/explanation-review.ts. One record per explanation; each decision applies to one exact content revision (sha256). Independent AI decisions require the other authorised AI, verified authorship for the exact revision, and passing teaching checks. Automated screening alone is not approval.";
+const NOTE = "The explanation-review registry (explanation-review@1, packages/learning/src/explanation-review.ts), maintained with packages/learning/scripts/explanation-review.ts. One record per explanation; each decision applies to one exact content revision (sha256). Independent AI decisions require the other authorised AI and verified authorship for the exact revision; only an approval also requires passing teaching checks, and content the checks confirm wrong (claim-false, result-mismatch) is blocked. Automated screening alone is not approval.";
 const load = (): ExplanationRegistry => JSON.parse(readFileSync(file, "utf8"));
 const save = (r: ExplanationRegistry) => writeFileSync(file, JSON.stringify({ ...r, note: NOTE }, null, 1) + "\n");
 const now = () => new Date().toISOString();
@@ -105,7 +108,10 @@ if (cmd === "sync") {
         !commit || !/^[0-9a-f]{40}$/.test(commit) || arg("hash") !== hash ||
         cur.authorship?.author !== author || cur.authorship.commit !== commit)
       throw new Error("Independent review needs previously verified authorship on this exact registered revision, the matching --author-commit, and --hash");
+    // only a positive approval needs passing teaching checks; confirmed unsafe content is blocked, never an ordinary revision
     if (status === "approved" && !teachingEligibility(m, s).eligible) throw new Error("Automatic teaching checks failed");
+    const unsafe = confirmedUnsafe(m, s);
+    if (status !== "blocked" && unsafe.length) throw new Error(`Automatic teaching checks confirm unsafe content (${unsafe.join("; ")}): record --status blocked`);
     const at = now();
     Object.assign(cur, { status, reviewerRole: "ai-reviewer", reviewer, reviewedAt: at,
       provenance: { source: "independent-ai", by: reviewer, at, note, ref: commit },

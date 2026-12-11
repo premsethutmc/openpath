@@ -9,8 +9,13 @@
  *               reviewer and review date (educator decisions), known safety issues, allowed usage scope
  *
  * Statuses: approved | pending_review | revision_required | demo_only | blocked.
- *   - Independent AI decisions require verified, opposite authorship and the current revision's teaching checks.
- *     Historic educator decisions retain their original provenance. Screening alone grants no approval.
+ *   - Every independent AI decision (approved, revision_required, demo_only, blocked) requires verified, opposite
+ *     authorship of the exact revision. Only a positive approval also requires the revision's teaching checks to pass.
+ *     A revision_required or demo_only decision is a finding, not a clearance: it is valid when the checks are incomplete
+ *     (not-checked, worked-unverified) and keeps its status-limited use (demonstration only, never supervised evaluation).
+ *     When the checks confirm unsafe content (claim-false, result-mismatch: confirmedUnsafe) it is refused everywhere,
+ *     and the decision to record is blocked. Historic educator decisions retain their original provenance. Screening
+ *     alone grants no approval.
  *   - A decision applies to one content hash. Any edit of the content changes the hash, so the earlier decision no
  *     longer applies: the new revision must be registered (scripts/explanation-review.ts sync: pending_review) and
  *     reviewed again. A blocked revision stays blocked; restoring its content restores the block.
@@ -185,6 +190,12 @@ export function approvalIntegrity(rec: ExplanationRecord, rev: ExplanationRevisi
 
 // ---------------------------------------------------------------- eligibility
 
+/** The teaching-check findings that confirm mathematically wrong content (a false arithmetic claim, or a worked result that is
+ *  not the question's checked answer). Incomplete verification ("not-checked", "worked-unverified") is not among them. */
+export const UNSAFE_VIOLATIONS = ["claim-false", "result-mismatch"] as const;
+export const confirmedUnsafe = (m: Module, s: Strategy): string[] =>
+  teachingEligibility(m, s).violations.filter((v) => UNSAFE_VIOLATIONS.some((u) => v.endsWith(`: ${u}`)));
+
 export interface EligibilityCheck { check: "exists" | "record" | "revision" | "not-blocked" | "integrity" | "approved-for-usage" | "competency" | "intervention" | "misconception-evidence"; ok: boolean; detail: string }
 export interface ContentEligibility {
   contract: typeof EXPLANATION_REVIEW;
@@ -252,7 +263,14 @@ export function contentEligibility(module: Module | null | undefined, strategy: 
   ].filter((x): x is string => !!x);
   if (strategy!.addresses !== undefined && addressedMisconception(strategy!) === null) meta.push("explicit misconception target is not supported by its task instances");
   const integrity = [...meta, ...approvalIntegrity(rec!, rev!, reg)];
-  if (rev!.provenance.source === "independent-ai" && !teachingEligibility(module!, strategy!).eligible) integrity.push("automatic teaching checks failed");
+  // Only a positive approval needs passing teaching checks. Any other independent decision (revision_required, demo_only)
+  // is a finding, not a clearance: incomplete automatic verification does not invalidate it, but checks that confirm a
+  // false claim or a result mismatch refuse it (that content must be blocked, not shown as an ordinary revision).
+  if (rev!.provenance.source === "independent-ai") {
+    if (rev!.status === "approved" && !teachingEligibility(module!, strategy!).eligible) integrity.push("automatic teaching checks failed");
+    const unsafe = confirmedUnsafe(module!, strategy!);
+    if (rev!.status !== "approved" && unsafe.length) integrity.push(`automatic teaching checks confirm unsafe content (${unsafe.join("; ")}): block this revision`);
+  }
   add("integrity", !integrity.length, integrity.length ? integrity.join("; ") : "review metadata consistent");
   const allowed = (!strategy!.requiresEducatorApproval || rev!.status === "approved" || internalTopicDemonstration()) && MODE_POLICY[m].statuses.includes(rev!.status) && (m === "demonstration" || rev!.scope.includes(m));
   add("approved-for-usage", allowed, allowed ? `${rev!.status} may be shown in ${m}` : `${rev!.status} may not be shown in ${m}`);
