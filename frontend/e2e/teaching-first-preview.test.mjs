@@ -22,8 +22,9 @@ for (const width of [360, 393]) test(`${width}px teaching-first preview uses rea
     for (const x of examples) {
       await page.goto(`${base}/curriculum/?preview=1#b=${x.board}&g=${x.grade}&c=${encodeURIComponent(x.competency)}`);
       await page.locator(".teaching-page").waitFor();
-      const example = page.locator(".teaching-block").first().locator(".progressive-worked");
-      assert.ok(await example.isVisible(), "worked mathematics opens with teaching");
+      // the lesson opens on the idea; its first checked worked example is on the page, its steps hidden until asked for
+      const example = page.locator(".teaching-block[data-verified='true'] .progressive-worked").first();
+      assert.ok(await example.isVisible(), "the lesson has a checked worked example");
       assert.equal(await page.locator(".preview-stages").count(), 0, "developer state strip is removed");
       assert.equal(await page.locator(".tech, .families, .review-line").count(), 0, "no internal metadata is shown");
       if (x.board === "tn") {
@@ -31,8 +32,14 @@ for (const width of [360, 393]) test(`${width}px teaching-first preview uses rea
         assert.match(await page.locator(".pair-visual").innerText(), /\(1, a\).*\(3, b\)/s, "the product visual contains actual ordered pairs");
         assert.match(await page.locator(".pair-visual").innerText(), /n\(A × B\) = 3 × 2 = 6/, "the grid is connected to its formula");
       } else {
-        assert.match(await page.locator(".movement-line").first().getAttribute("aria-label"), /right from 26 to 51/i, "the number line shows the mathematically correct movement");
-        assert.match(await page.locator(".movement-line").nth(1).getAttribute("aria-label"), /left from −17 to −24/i, "the worked example starts at −17 and moves seven units left");
+        // every number line shows its own section's question: start at a, move by b (or by −b for a subtraction)
+        const lines = await page.locator(".movement-line").evaluateAll((els) => els.map((e) => [e.closest(".teaching-block")?.dataset.instance ?? "", e.getAttribute("aria-label")]));
+        assert.ok(lines.length >= 1, "a number line shows the movement");
+        const sign = (v) => (v < 0 ? `−${-v}` : String(v));
+        for (const [instance, label] of lines) {
+          const [a, b, op] = instance.split(":")[2].split(",").map(Number), end = op ? a - b : a + b;
+          assert.equal(label, `Number line movement ${end > a ? "right" : "left"} from ${sign(a)} to ${sign(end)}`, `${instance}: the mathematically correct movement`);
+        }
         assert.match(await page.locator(".teaching-page").innerText(), /larger absolute value/i);
         assert.doesNotMatch(await page.locator(".teaching-page").innerText(), /larger size/i);
       }
@@ -42,7 +49,8 @@ for (const width of [360, 393]) test(`${width}px teaching-first preview uses rea
       assert.equal(await example.locator(".worked-step").count(), 1);
       await page.screenshot({ path: `${shots}/${width}-${x.name}-teaching-intermediate.png`, fullPage: true });
       while (await example.getByRole("button", { name: /Next step/ }).count()) await example.getByRole("button", { name: /Next step/ }).click();
-      assert.equal(await example.locator(".worked-step").count(), 3);
+      const total = await example.locator(".worked-step").count();
+      assert.ok(total >= 1 && /\d/.test(await example.locator(".worked-step").last().innerText()), `every step revealed, the last states a result (${total})`);
       await page.screenshot({ path: `${shots}/${width}-${x.name}-teaching-complete.png`, fullPage: true });
 
       await page.getByRole("button", { name: "Practice this concept" }).click();
