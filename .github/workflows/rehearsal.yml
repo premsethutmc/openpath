@@ -59,7 +59,7 @@ jobs:
         run: npm ci
         working-directory: frontend
       - if: steps.pick.outputs.sha != ''
-        run: node --import tsx ../packages/learning/scripts/class10-rehearsal.ts --class ${{ matrix.class }} --seed ${{ inputs.seed }} --per-skill ${{ inputs.perSkill }} --jobs 2 --report-dir ../rehearsal-out
+        run: node --import tsx --import "$GITHUB_WORKSPACE/tools/rehearsal-fixture/negative-review.ts" ../packages/learning/scripts/class10-rehearsal.ts --class ${{ matrix.class }} --seed ${{ inputs.seed }} --per-skill ${{ inputs.perSkill }} --jobs 2 --report-dir ../rehearsal-out
         working-directory: frontend
       - if: steps.pick.outputs.sha != ''
         name: Print the report into the log
