@@ -5,6 +5,18 @@
   {
    "date": "2026-12-11",
    "status": "waiting for approval",
+   "title": "Assessment looks into a mistake a learner keeps making after reading the lesson",
+   "what": "A learner who read a skill's lesson and then made the same mistake on the Assessment questions was moved on to practice without OpenPath looking into it (only the Practice route did). Answers given after reading the lesson were all saved as “helped”, and a helped wrong answer was not treated as evidence of a mistake. Now a wrong answer keeps the learner's own help count: after two answers that go the same way, Assessment asks the one extra question and works on what the problem needs (Pythagoras: square roots), as Practice does. A right answer after reading the lesson still counts as helped, so it is not taken as shown on your own.",
+   "links": [
+    {
+     "label": "Pythagoras, Class 10: open the lesson, then Assessment",
+     "href": "/year/#try-skill=MATH.geometry.pythagoras"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "status": "waiting for approval",
    "title": "Feedback after a wrong answer keeps maths notation as written",
    "what": "After a wrong answer, the rule shown under “This answer is one that a common mix-up gives” no longer turns notation into a capital letter. A Grade 10 learner read “N(A × B) = n(A) × n(B)”; it now reads “n(A × B) = n(A) × n(B)”. The same holds for f(2), x = 3, log 5, sin x and the other rules that open on notation (113 kinds across the families). Rules that open on a word still start with a capital.",
    "links": [
