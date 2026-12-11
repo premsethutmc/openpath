@@ -19,8 +19,13 @@ export function principleOf(says: string): string | null {
   const kept = clauses.filter((c, i) => !CLAIM.test(c) && !(i > 0 && CLAIM.test(clauses[i - 1]) && /^(they|it|this|that|these)\b/i.test(c)));
   if (!kept.length) return null;
   const text = kept.join(" ").replace(/[;:]$/, ".");
-  return text.charAt(0).toUpperCase() + text.slice(1);
+  // notation keeps its case: n(A × B), f(2), x = 3, log 5 and sin x are not capitalised as if they began a sentence
+  return MATH_START.test(text) ? text : text.charAt(0).toUpperCase() + text.slice(1);
 }
+
+/** a principle that opens on mathematics: a function or set count (n(…), f(…)), a lone letter other than the words "a" and
+ *  "i" (x = 3, k is …), a letter fused to a number or power (x², 3x is handled by the digit), or a named function (log, sin …) */
+export const MATH_START = /^(?:[a-z](?=\(|[²³ⁿ⁻⁰¹⁴-⁹]|\d)|[b-hj-z](?![a-z])|(?:log|ln|sin|cos|tan|sec|cosec|cot|lim|dy|dx|d\/dx)(?![a-z]))/;
 
 /** the neutral feedback for a wrong answer that a modelled mix-up predicts; null when no modelled mix-up gives this answer */
 export function answerFeedback(q: Question, raw: string): { note: string; principle: string | null } | null {

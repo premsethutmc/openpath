@@ -109,6 +109,8 @@ for (const width of [360, 393]) for (const sample of cases) test(`${width}px ${s
     const bad = await page.locator(".feedback.bad").innerText();
     assert.match(bad, sample.board === "tn" ? /common mix-up[\s\S]*n\(A\) × n\(B\), so divide by/i : subtractsNegative ? /subtracting a negative.*adding its opposite/i : /working|step|add/i);
     if (sample.board === "tn") assert.doesNotMatch(bad, /was subtracted/i, "no cause asserted from a single wrong answer");
+    // notation-case@1: the rule keeps its notation (it was shown as "N(A × B)")
+    if (sample.board === "tn") assert.match(bad, /n\(A × B\) = n\(A\) × n\(B\)/, "n(A × B) keeps its small n");
     await screenshot(page, `${width}-${sample.name}-learner-mistake`);
     await page.getByRole("button", { name: "Give me a hint", exact: true }).click();
     await page.getByRole("complementary", { name: "Contextual help" }).waitFor();
