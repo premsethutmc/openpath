@@ -4,7 +4,7 @@
  "entries": [
   {
    "date": "2026-12-11",
-   "status": "waiting for approval",
+   "status": "live",
    "title": "A lesson's first worked example is the kind of question its practice asks",
    "what": "When a lesson works several kinds of question, the first worked example after the idea is now the kind “Practice this concept” asks next. Euclid's lesson opened on the division lemma but practised only HCF; it now opens on an HCF example. Pythagoras opened on the converse; it now opens on finding a side. 85 lessons change their first worked example this way (for example square roots, integer addition, triangle area); every example is still there, in the same order after the first.",
    "links": [
@@ -20,11 +20,13 @@
      "label": "Adding integers, Class 7",
      "href": "/year/#try-skill=MATH.number.integer-add"
     }
-   ]
+   ],
+   "commit": "24cc8997045396514d6ec548e152b20a64fef12a",
+   "pr": 535
   },
   {
    "date": "2026-12-11",
-   "status": "waiting for approval",
+   "status": "live",
    "title": "Assessment looks into a mistake a learner keeps making after reading the lesson",
    "what": "A learner who read a skill's lesson and then made the same mistake on the Assessment questions was moved on to practice without OpenPath looking into it (only the Practice route did). Answers given after reading the lesson were all saved as “helped”, and a helped wrong answer was not treated as evidence of a mistake. Now a wrong answer keeps the learner's own help count: after two answers that go the same way, Assessment asks the one extra question and works on what the problem needs (Pythagoras: square roots), as Practice does. A right answer after reading the lesson still counts as helped, so it is not taken as shown on your own.",
    "links": [
@@ -32,7 +34,9 @@
      "label": "Pythagoras, Class 10: open the lesson, then Assessment",
      "href": "/year/#try-skill=MATH.geometry.pythagoras"
     }
-   ]
+   ],
+   "commit": "1afe9c6b5e4243b93924243a54bd68bee9290c01",
+   "pr": 536
   },
   {
    "date": "2026-12-11",

@@ -75,23 +75,15 @@ jobs:
               fi
             done
           }
-          # these pass today: a failure here fails the job
+          # every suite here fails the job. The ten previews quarantined on 22 Nov 2026 were repaired on 11-12 Dec 2026 (audit of
+          # #530: seven had drifted from the lessons; adaptive-loop, showcase-journey and curated-lessons caught learner defects,
+          # fixed in #534-#536). mathematics-completion runs in maths-journeys.yml (it needs the Django API and ~40 minutes).
           run a3-linear-equations curriculum-journey d1-grader-feedback foundation-preview interactive-preview learner-experience slice-journey \
               tamil-help tamil-slips-sounds \
               a2-explanations h1-handover m2-scenarios teaching-contract teaching-first-learner teaching-first-preview \
-              universal-teaching-presentation adaptive-loop
-          good=("${failed[@]}")
-          # maths previews that failed when first run in CI (22 Nov 2026): lesson content and flows changed since the tests
-          # were written in October (for example a lesson now has three worked examples where the test expects one).
-          # Shown, but not failing the job, until each is repaired and moved to the list above.
-          # Repaired 11 Dec 2026 (audit of #530) and moved above: a2-explanations h1-handover m2-scenarios teaching-contract
-          # teaching-first-learner teaching-first-preview universal-teaching-presentation. Still here: adaptive-loop and
-          # showcase-journey (they catch learner defects being fixed), curated-lessons, mathematics-completion.
-          # adaptive-loop moved above with review-wrong@1 (the Assessment entry investigates a repeated slip).
-          run curated-lessons mathematics-completion showcase-journey
-          echo "known broken and still failing: ${failed[*]:-none}"
-          echo "failing that should pass: ${good[*]:-none}"
-          [ ${#good[@]} -eq 0 ]
+              universal-teaching-presentation adaptive-loop curated-lessons showcase-journey
+          echo "failing: ${failed[*]:-none}"
+          [ ${#failed[@]} -eq 0 ]
       - uses: actions/upload-artifact@v7
         if: always()
         with:
