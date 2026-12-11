@@ -16,6 +16,18 @@ mixed or unknown authorship are not listed: neither AI may decide them.
 5. `teachingEligibility` passes (`decide` refuses an approval otherwise; `revision_required` and say why).
 6. `--note` records what was checked (numbers recomputed, the slip the check catches) or the exact fault.
 
+## Codex-authored lessons reviewed by Claude (left pending, no decision recorded)
+
+`MATH.algebra.quadratics#both_factors` (sha256:2237f242…) and `#requested_quantity` (sha256:c107b555…), author Codex at abd64dc3.
+Maths recomputed and correct: (x − 1)(2x − 3) = 2x² − 5x + 3, roots 1 and 3/2; guided (3x − 1)(6x + 7) = 18x² + 15x − 7, roots 1/3 and −7/6;
+check (2x + 1)(2x + 3) = 4x² + 8x + 3, roots −1/2 and −3/2; ages x(x + 8) = 768 gives 24 (Vikram 32); 30² + 38² = 2344 gives 30; 27 × 33 = 891 gives 27.
+The checks are fresh and catch the slips (only-larger-root, other-quantity, kept-impossible-root). Neither can be approved: `teachingEligibility`
+is not-checked because neither declares a `scope` and their families (auqsplit, auqwp) are outside the quadratics teaching scope. With
+`scope: {family}` added, requested_quantity passes and both_factors reports `worked-unverified` (give its worked example as verifiable steps).
+No `revision_required` was recorded because any independent-AI decision on a revision whose teaching checks fail makes `contentEligibility`
+report an integrity failure (explanation-review.ts), so recovery could no longer show these lessons (own-topic-recovery.test.ts).
+For Codex: add the scopes and steps (a Codex revision), then ask Claude to review the new revision.
+
 ## Command (per row; hash column is the part after `sha256:`)
 
 ```
@@ -485,7 +497,7 @@ node --import tsx packages/learning/scripts/explanation-review.ts decide '<id>' 
 | 450 | 3 | MATH.measurement.standard-length#count_spaces | 801716b41e380141a5adb22abfb8aa84f6e789995c0e3d6a63ebea35bff2c4a2 | 0d825e6f8709213a5f550ff047f0941534814d9f | Count the spaces: Put your finger at the start mark and ho… |
 | 451 | 3 | MATH.measurement.standard-length#spot_the_mistake | eca4fa49d42eb2215bea73ffe65f8c39e5d03820442b0249f9f5ab90de0af3e9 | 0d825e6f8709213a5f550ff047f0941534814d9f | Spot the mistake: A question: “A pencil is laid along the … |
 | 452 | 3 | MATH.measurement.standard-length#worked_steps | d3f014b967612dc5d36a40676ac9020d65d972d1b63e2bdc8d0302d7dd60afc5 | 0d825e6f8709213a5f550ff047f0941534814d9f | Step by step: Line one end up with 0 if you can. If it… |
-| 453 | 3 | MATH.measurement.standard-mass#spot_the_mistake | 918d87486c78ea8bb1a3a5d881464ac1af9e8d498be0984a1c35361ae9d04c06 | 2af592d4509a9dc04a5975e8cce444a7d95c1a64 | Spot the mistake: Here is a question: a bag of rice balanc… |
+| 453 | 3 | MATH.measurement.standard-mass#spot_the_mistake | 0d38bfd73658f7f383b8e205a07f2fa79dcedd879e9976c8c8f2998110844edf | 5f0469238315d4c2cdece6e94650ed9b7af1bd96 | Spot the mistake: Here is a question. A bag of rice balanc… |
 | 454 | 3 | MATH.measurement.time-unit-conversion#chapter | 0f030abc029e0cea866b3757b9bae824bcd0e8531309025f600226e4d5ce8197 | b8e349e20c4ad4afe22e06604f26160cc62db0f0 | Hours and minutes into minutes: 1 hour is 60 minutes: the minute hand go… |
 | 455 | 3 | MATH.measurement.time-unit-conversion#check_what_it_uses | 41dfbf8ca8234230e710359d78cade969590d5b08ddf0426a4286f8239815695 | 15a3c44b07a7d41f961a3f03cf99189de890e6b2 | Check what it builds on: Each step builds on another skill: Multi… |
 | 456 | 3 | MATH.measurement.time-unit-conversion#clock_round | 18cb1fbaa6d0fffdde2e3c398591892fd28e78875370b4da1c6fb448e6c0df4e | 8c845bc16f04b36c6d4dd98722757b1a18f38885 | Once round the clock: Each time the minute hand goes all the w… |
