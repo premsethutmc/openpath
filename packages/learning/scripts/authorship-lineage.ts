@@ -75,7 +75,9 @@ export const gitIn = (root: string): Git => (...a) => execFileSync("git", ["-C",
 type Hashes = Record<string, string> | null; // null: the commit could not be evaluated
 export class HashEvaluator {
   private cacheDir: string; private lanes: string[] = []; private mem = new Map<string, Hashes>();
-  constructor(private git: Git, private nodeModules: string, private log = (s: string) => process.stderr.write(s)) {
+  private git: Git; private nodeModules: string; private log: (s: string) => void;
+  constructor(git: Git, nodeModules: string, log: (s: string) => void = (s) => { process.stderr.write(s); }) {
+    this.git = git; this.nodeModules = nodeModules; this.log = log;
     this.cacheDir = join(git("rev-parse", "--path-format=absolute", "--git-common-dir").trim(), "openpath-authorship");
     mkdirSync(this.cacheDir, { recursive: true });
   }
