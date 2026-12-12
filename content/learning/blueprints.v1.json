@@ -6712,7 +6712,7 @@
       }
      ],
      "guided": "gen:aiintx:1,-2,-9,-45,9",
-     "check": "gen:aiintx:1,-9,4,-42,3",
+     "check": "gen:aiintx:1,-5,8,-32,-2",
      "replaceTemplateStrategy": true
     }
    ]
