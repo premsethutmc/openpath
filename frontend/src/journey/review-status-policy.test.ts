@@ -43,6 +43,8 @@ function decided(id: string, hash: string, d: Decision, base: ExplanationRegistr
   let rev = e.revisions.find((r) => r.contentHash === hash);
   if (!rev) e.revisions.push((rev = { contentHash: hash } as ExplanationRevision));
   const reviewer = d.reviewer ?? "Claude", approved = d.status === "approved";
+  // a fixture decision replaces any committed one on this revision (independent-session@1 fields included)
+  for (const k of ["reviewerSession", "contributors", "authorshipUnresolved"] as const) delete (rev as Partial<ExplanationRevision>)[k];
   Object.assign(rev, {
     status: d.status, reviewerRole: "ai-reviewer", reviewer, reviewedAt: AT,
     authorship: { author: d.author ?? "Codex", commit: d.commit ?? fixture.strategies[0].authorCommit },
@@ -90,11 +92,16 @@ test("the audited fixtures keep their original content and hashes, and their che
   }
 });
 
-test("no review decision is recorded: the committed registry has no independent non-approval and the fixtures stay pending", () => {
+test("committed independent non-approvals (#541) are valid findings on content the checks do not confirm wrong; the fixtures stay pending", () => {
   const reg = explanationRegistry();
   assert.deepEqual(validateRegistry(reg, modules), []);
-  const independent = reg.entries.flatMap((e) => e.revisions.filter((r) => r.provenance.source === "independent-ai"));
-  assert.ok(independent.every((r) => r.status === "approved"), "no committed revision_required/demo_only/blocked independent decision");
+  // every committed non-approval on a current revision: the guard would refuse it if its content were confirmed wrong
+  for (const e of reg.entries) for (const r of e.revisions) {
+    if (r.provenance.source !== "independent-ai" || r.status === "approved") continue;
+    const m = moduleFor(e.competency), s = m?.strategies.find((x) => x.id === e.strategy);
+    if (!m || !s || contentHash(m.competency, s) !== r.contentHash) continue;
+    assert.deepEqual(confirmedUnsafe(m, s), [], `${e.id}: a ${r.status} decision on content the checks confirm wrong must be blocked`);
+  }
   for (const f of fixture.strategies) {
     const r = reg.entries.find((e) => e.id === explanationId(Q, f.strategy.id))!.revisions.find((x) => x.contentHash === f.contentHash)!;
     assert.deepEqual([r.status, r.provenance.source, r.authorship], ["pending_review", "registry", { author: "Codex", commit: f.authorCommit }]);
