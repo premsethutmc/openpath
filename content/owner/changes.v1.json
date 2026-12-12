@@ -4,6 +4,58 @@
  "entries": [
   {
    "date": "2026-12-12",
+   "status": "waiting for approval",
+   "title": "The 10 lessons sent back by the independent review are rewritten",
+   "what": "Each lesson now fixes the exact fault the reviewer found. Sign table: a pattern shows why minus times minus is plus, and a screen shows why the same table works for division. Fraction times a whole number: the example is 5 × 2/7, so multiplying the top is really shown, with no unexplained division. Multiplying: 25 is split into 2 tens and 5 ones, with blocks, and the check is 68 × 7. Subtracting a negative: a pattern and a number line show why it adds. Tokens: the zero pairs are drawn, for 5 + (−3), 4 − (−3) and (−2) − (−5). Heights and distances: every step is shown, including when the distance is on the bottom, and the check uses 30°, so turning the ratio upside down gives a wrong answer. Pythagoras triples: a square-and-border picture in words replaces the algebra, and 9 × 9 = 81 is shown before 82. Quadratic graphs: why the meeting points solve the equation, with a picture. Similar triangles: every side is matched and scaled, the reason the perimeter scales is given, and the check asks for a side, so matching the wrong side gives a wrong answer. Functions: the one-one and onto tests are carried out in full. Each lesson waits for a separate Claude session to review it; nothing was approved.",
+   "links": [
+    {
+     "label": "Integer sign table",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    },
+    {
+     "label": "Fraction times a whole number",
+     "href": "/year/#try-skill=MATH.number.fraction-multiply"
+    },
+    {
+     "label": "Multiplying a 2-digit number",
+     "href": "/year/#try-skill=MATH.number.multi-multiplication"
+    },
+    {
+     "label": "Subtracting a negative, and tokens",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Heights and distances",
+     "href": "/year/#try-skill=MATH.trigonometry.heights-distances"
+    },
+    {
+     "label": "Pythagoras: triples rule",
+     "href": "/year/#try-skill=MATH.geometry.pythagoras"
+    },
+    {
+     "label": "Solving quadratics with a graph",
+     "href": "/year/#try-skill=MATH.algebra.quadratic-graphs"
+    },
+    {
+     "label": "Similar triangles",
+     "href": "/year/#try-skill=MATH.geometry.similarity"
+    },
+    {
+     "label": "One-one and onto functions",
+     "href": "/year/#try-skill=MATH.sets-relations.function-types"
+    },
+    {
+     "label": "Change log",
+     "href": "/owner/#changes"
+    },
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-12",
    "status": "live",
    "commit": "f0bc54b9d60dec7a7a9a819f51e1976960f75cac",
    "pr": 538,

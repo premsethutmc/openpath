@@ -13,7 +13,8 @@ test("signed addition: each kind of step is worked by an example of the same kin
   expect(fits(IA, "IA:add:-+")).toEqual(["tokens"]);          // 16 + (−1): different signs
   expect(fits(IA, "IA:add:+-")).toEqual(["tokens"]);
   expect(fits(IA, "IA:add:--")).toEqual(["worked_steps"]);    // (−17) + (−7): same signs
-  expect(fits(IA, "IA:subtract:+-")).toEqual(["spot_the_mistake", "subtract_negative"]); // 26 − (−25), 15 − (−19)
+  // 4 − (−3) with tokens and zero pairs, 26 − (−25), 15 − (−19)
+  expect(fits(IA, "IA:subtract:+-")).toEqual(["tokens", "spot_the_mistake", "subtract_negative"]);
 });
 
 test("column addition is not worked by a subtraction example", () => {

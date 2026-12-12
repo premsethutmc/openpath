@@ -12290,24 +12290,56 @@
      "title": "Step by step",
      "kind": "procedural",
      "needs": [],
+     "scope": {
+      "family": "amsim"
+     },
      "screens": [
       {
-       "title": "The method",
+       "title": "Match the sides from the letters",
+       "role": "strategy",
+       "instance": "gen:amsim:4,7,1,2",
        "text": [
-        "Match the sides from the order of the letters (AB ↔ PQ, BC ↔ QR, CA ↔ RP). Scale factor = PQ ÷ AB. Multiply the matching side by it."
+        "ΔABC ~ ΔPQR tells us A matches P, B matches Q and C matches R. So side AB matches PQ, BC matches QR and CA matches RP.",
+        "Match sides by these letters, not by their order in a list or by their size on the page.",
+        "In similar triangles every side is multiplied by the same number, the scale factor. Find it from the one pair we know: PQ ÷ AB.",
+        "Then multiply each side of ΔABC by it to get its matching side."
        ],
        "math": [
-        "ΔABC ~ ΔPQR (A matches P, B matches Q and C matches R). AB = 3 cm, BC = 5 cm, CA = 7 cm and PQ = 10.5 cm. Find the perimeter of ΔPQR, in cm.",
-        "Scale factor PQ ÷ AB: 10.5 ÷ 3 = 3.5",
-        "Perimeter of ΔABC: 3 + 5 + 7 = 15",
-        "Perimeters scale by the same factor: perimeter of ΔPQR: 15 × 3.5 = 52.5"
+        "Scale factor = PQ ÷ AB = 10.5 ÷ 3 = 3.5",
+        "QR matches BC: QR = 5 × 3.5 = 17.5",
+        "RP matches CA: RP = 7 × 3.5 = 24.5"
+       ]
+      },
+      {
+       "title": "Why the perimeter scales too",
+       "role": "strategy",
+       "instance": "gen:amsim:4,7,1,2",
+       "text": [
+        "The perimeter is the three sides added. Each side of ΔPQR is 3.5 times its matching side, so their total is 3.5 times the total of ΔABC.",
+        "So we can add the sides of ΔPQR, or multiply the perimeter of ΔABC by 3.5. Both give 52.5 cm."
        ],
-       "role": "worked-example",
-       "instance": "gen:amsim:4,7,1,2"
+       "math": [
+        "10.5 + 17.5 + 24.5 = 52.5",
+        "Perimeter of ΔABC: 3 + 5 + 7 = 15",
+        "15 × 3.5 = 52.5"
+       ]
+      },
+      {
+       "title": "Use the matching side",
+       "role": "strategy",
+       "instance": "gen:amsim:4,7,1,2",
+       "text": [
+        "A common slip is to scale the wrong side. For QR, using CA gives 7 × 3.5 = 24.5, but that is RP.",
+        "QR joins Q and R, which match B and C. So QR matches BC, and QR = 17.5 cm."
+       ],
+       "math": [
+        "Right: QR = BC × 3.5 = 5 × 3.5 = 17.5",
+        "Wrong: QR = CA × 3.5 = 7 × 3.5 = 24.5"
+       ]
       }
      ],
-     "guided": "gen:amsim:8,5,1,1",
-     "check": "gen:amsim:8,5,1,2"
+     "guided": "gen:amsim:3,3,0,1",
+     "check": "gen:amsim:2,4,0,1"
     },
     {
      "id": "proportion",
@@ -12914,6 +12946,2094 @@
    }
   },
   {
+   "competency": "MATH.number.integer-multiply",
+   "title": "Expressions and stories with several integer operations",
+   "chapter": [
+    {
+     "title": "Expressions and stories with several integer operations",
+     "text": [
+      "Brackets, then × and ÷, then + and −, also for integers. A product or quotient of two numbers with the same sign is positive. With different signs it is negative. Repeated falls or losses are multiplication by a negative number."
+     ],
+     "math": [
+      "Work out (−6) × (−3) + 3 × (−8).",
+      "First product: (−6) × (−3) = 18",
+      "Second product: 3 × (−8) = −24",
+      "Add: 18 + (−24) = −6"
+     ],
+     "tip": "The sign of (−6) × (−3) was wrong. Same signs give a positive product; different signs give a negative one.",
+     "role": "concept",
+     "instance": "gen:aiintx:0,-6,-3,3,-8"
+    },
+    {
+     "title": "Multiplying integers",
+     "text": [
+      "Multiplying by a negative number reverses the direction: so a negative times a positive is negative, and a negative times a negative is positive.",
+      "Multiply the sizes, then decide the sign: same signs give +, different signs give −."
+     ],
+     "math": [
+      "3 × (−3) = ?",
+      "3 × 3 = 9",
+      "Different signs give a negative product: −9"
+     ],
+     "role": "worked-example",
+     "instance": "gen:ajimul:3,-3"
+    },
+    {
+     "title": "Dividing integers",
+     "text": [
+      "Division undoes multiplication, so the sign rules are the same: same signs give a positive quotient, different signs a negative one.",
+      "Divide the sizes, then decide the sign. Check by multiplying the answer by the divisor."
+     ],
+     "math": [
+      "45 ÷ (−3) = ?",
+      "45 ÷ 3 = 15",
+      "Different signs give a negative quotient: −15"
+     ],
+     "role": "worked-example",
+     "instance": "gen:ajidiv:-15,-3"
+    }
+   ],
+   "diagnostics": [
+    "gen:aiintx:1,-8,4,-60,-4",
+    "gen:aiintx:2,13,2,5,1",
+    "gen:aiintx:0,-5,3,5,-5"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "The method",
+       "text": [
+        "Work out each product or quotient with the sign rule, then add or subtract the results from left to right."
+       ],
+       "math": [
+        "Work out 2 × (−5) − 24 ÷ (−8).",
+        "First product: 2 × (−5) = −10",
+        "The division: 24 ÷ (−8) = −3",
+        "Subtract: (−10) − (−3) = −7"
+       ],
+       "role": "worked-example",
+       "instance": "gen:aiintx:1,2,-5,24,-8"
+      }
+     ],
+     "guided": "gen:aiintx:1,-9,9,45,-3",
+     "check": "gen:aiintx:0,2,-2,-8,9"
+    },
+    {
+     "id": "number_line",
+     "title": "Picture it on a number line",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Picture it on a number line",
+       "text": [
+        "A fall of 3 °C each hour for 4 hours is 4 jumps of −3 on the number line.",
+        "Start at the first temperature and make the jumps."
+       ],
+       "math": [
+        "Work out (−4) × (−7) − (−24) ÷ (−8).",
+        "First product: (−4) × (−7) = 28",
+        "The division: (−24) ÷ (−8) = 3",
+        "Subtract: 28 − 3 = 25"
+       ],
+       "widget": {
+        "type": "numberline",
+        "from": -12,
+        "to": 6,
+        "step": 3
+       },
+       "role": "strategy",
+       "instance": "gen:aiintx:1,-4,-7,-24,-8"
+      }
+     ],
+     "guided": "gen:aiintx:0,-4,4,-7,9",
+     "check": "gen:aiintx:1,-8,-8,-54,9:mc"
+    },
+    {
+     "id": "sign_table",
+     "title": "A sign table",
+     "kind": "procedural",
+     "needs": [],
+     "scope": {
+      "family": "aiintx"
+     },
+     "screens": [
+      {
+       "title": "Why a negative times a negative is positive",
+       "role": "concept",
+       "instance": "gen:aiintx:1,-2,-4,-55,5",
+       "text": [
+        "Look at a pattern. Multiply −4 by 2, then 1, then 0. Each time the second number goes down by 1, the answer goes up by 4.",
+        "Keep the pattern going past 0. (−4) × (−1) is 4 more than 0, so it is 4. (−4) × (−2) is 4 more again, so it is 8.",
+        "So a negative times a negative is positive. The full table: + × + = +, − × − = +, + × − = −, − × + = −. Same signs give +. Different signs give −."
+       ],
+       "math": [
+        "(−4) × 2 = −8",
+        "(−4) × 1 = −4",
+        "(−4) × 0 = 0",
+        "(−4) × (−1) = 4",
+        "(−4) × (−2) = 8"
+       ]
+      },
+      {
+       "title": "The same table works for division",
+       "role": "concept",
+       "instance": "gen:aiintx:1,-2,-4,-55,5",
+       "text": [
+        "Division undoes multiplication. (−55) ÷ 5 asks: what times 5 makes −55? The answer is −11, because (−11) × 5 = −55.",
+        "So a division has the same signs as the multiplication it undoes. Same signs give +. Different signs give −. Use the table for × and for ÷."
+       ],
+       "math": [
+        "(−11) × 5 = −55, so (−55) ÷ 5 = −11",
+        "(−11) × (−5) = 55, so 55 ÷ (−5) = −11",
+        "11 × (−5) = −55, so (−55) ÷ (−5) = 11"
+       ]
+      },
+      {
+       "title": "Use the table, step by step",
+       "role": "strategy",
+       "instance": "gen:aiintx:1,-2,-4,-55,5",
+       "text": [
+        "Work out (−2) × (−4) − (−55) ÷ 5. Do the × and the ÷ first, then the subtraction.",
+        "For each one, decide the sign first from the table, then work out the size.",
+        "(−2) × (−4): same signs, so +. The size is 2 × 4 = 8.",
+        "(−55) ÷ 5: different signs, so −. The size is 55 ÷ 5 = 11.",
+        "Last, subtract. Taking away −11 is the same as adding 11."
+       ],
+       "math": [
+        "(−2) × (−4) = 8",
+        "(−55) ÷ 5 = −11",
+        "8 − (−11) = 8 + 11 = 19"
+       ]
+      }
+     ],
+     "guided": "gen:aiintx:1,-2,-9,-45,9",
+     "check": "gen:aiintx:1,-4,-8,-50,-2"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "role": "misconception",
+       "instance": "gen:aiintx:1,-3,-2,42,-2",
+       "title": "A common wrong answer",
+       "text": [
+        "A question: “Work out (−3) × (−2) − 42 ÷ (−2).” A common wrong answer is −15.",
+        "The sign of 42 ÷ (−2) was wrong. Dividing numbers with the same sign gives a positive answer. Different signs give a negative one."
+       ],
+       "math": [
+        "Not −15, but 27"
+       ]
+      }
+     ],
+     "guided": "gen:aiintx:1,-6,-2,-54,6",
+     "check": "gen:aiintx:1,7,7,-12,-6:mc"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "role": "prerequisite",
+       "title": "What it uses",
+       "text": [
+        "Each step builds on another skill: Add and subtract integers. If a step is slow, practise that skill first."
+       ]
+      }
+     ],
+     "guided": "gen:aiintx:1,2,8,-30,-3",
+     "check": "gen:aiintx:1,6,-8,30,-3"
+    }
+   ],
+   "practice": [
+    "gen:aiintx:1,9,9,-48,6",
+    "gen:aiintx:1,-7,-9,-15,-3:mc",
+    "gen:aiintx:1,-3,-7,-24,-6",
+    "gen:ajimul:-13,7",
+    "gen:ajidiv:-14,-12"
+   ],
+   "transfer": [
+    "gen:aiintx:0,6,-5,-7,4:w",
+    "gen:ajimul:3,-2:w",
+    "gen:ajidiv:12,-12:w"
+   ],
+   "retention": [
+    "gen:aiintx:1,-5,6,18,6",
+    "gen:ajimul:-8,-8:mc"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "aiintx",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "aiintx",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ajimul",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ajidiv",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "aiintx",
+    "seed": [
+     0,
+     -6,
+     -3,
+     3,
+     -8
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:aiintx:0,-6,-3,3,-8",
+     "gen:aiintx:1,-3,-2,42,-2",
+     "gen:aiintx:1,2,-5,24,-8"
+    ]
+   }
+  },
+  {
+   "competency": "MATH.number.fraction-multiply",
+   "title": "A fraction times a whole number",
+   "chapter": [
+    {
+     "title": "A fraction times a whole number",
+     "text": [
+      "k × a/b means k lots of a/b: the pieces stay the same size, there are just more of them."
+     ],
+     "math": [
+      "3 × 4/8 = ?",
+      "3 lots of 4 pieces: 3 × 4 = 12 pieces",
+      "The pieces are still the same size (each is 1/8): the bottom stays 8",
+      "12 pieces of size 1/8: 12 ÷ 8 = 12/8",
+      "So 3 × 4/8 = 12/8 = 3/2"
+     ],
+     "widget": {
+      "type": "grid",
+      "rows": 3,
+      "cols": 8,
+      "perRow": 4
+     },
+     "tip": "Top and bottom were both multiplied by 3: that gives an equal fraction, not 3 lots of it.",
+     "role": "concept",
+     "instance": "gen:fmulw:4,8,3"
+    },
+    {
+     "title": "Fraction word problems with whole numbers",
+     "text": [
+      "k lots of a/b is k × a pieces of size 1/b. A/b of a number is a of its b equal parts.",
+      "For k × a/b, multiply the top by k. For a/b of N, divide N by b, then multiply by a."
+     ],
+     "math": [
+      "Each glass holds 1/3 litre of buttermilk. How many litres do 4 such glasses hold?",
+      "4 lots of 1 pieces: 4 pieces",
+      "4 pieces of size 1/3: 4/3"
+     ],
+     "role": "worked-example",
+     "instance": "gen:avfwq:1,3,4,0"
+    }
+   ],
+   "diagnostics": [
+    "gen:fmulw:4,7,5",
+    "gen:fmulw:7,8,5",
+    "gen:fmulw:4,8,6"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "scope": {
+      "family": "fmulw"
+     },
+     "screens": [
+      {
+       "title": "What 5 × 2/7 means",
+       "role": "concept",
+       "instance": "gen:fmulw:2,7,5",
+       "text": [
+        "2/7 means 2 pieces, and each piece is one seventh of a whole.",
+        "5 × 2/7 means 5 lots of 2/7. In the picture each row is one whole cut into 7 equal pieces, and 2 pieces of each row are shaded.",
+        "Count the shaded pieces: 5 lots of 2 pieces is 5 × 2 = 10 pieces.",
+        "Each piece is still one seventh. Multiplying gives more pieces. It does not change the size of a piece."
+       ],
+       "math": [
+        "5 lots of 2 pieces: 5 × 2 = 10 pieces",
+        "Each piece is one seventh"
+       ],
+       "widget": {
+        "type": "grid",
+        "rows": 5,
+        "cols": 7,
+        "perRow": 2
+       }
+      },
+      {
+       "title": "The method",
+       "role": "strategy",
+       "instance": "gen:fmulw:2,7,5",
+       "text": [
+        "Multiply the top (the number of pieces) by the whole number.",
+        "Keep the bottom (the size of each piece) the same.",
+        "10 pieces that are each one seventh are written 10/7."
+       ],
+       "math": [
+        "5 × 2/7 = ?",
+        "Top: 5 × 2 = 10",
+        "Bottom: stays 7",
+        "So 5 × 2/7 = 10/7"
+       ]
+      },
+      {
+       "title": "Do not change the bottom",
+       "role": "strategy",
+       "instance": "gen:fmulw:2,7,5",
+       "text": [
+        "Some people multiply the bottom too: 5 × 2 = 10 and 5 × 7 = 35, giving 10/35. But 10/35 is the same as 2/7, so that says 5 lots of 2/7 is just 2/7. It cannot be: 5 lots must be more.",
+        "Some people multiply only the bottom: 2/35. That makes the pieces smaller, so the answer is less than 2/7. That is wrong too.",
+        "Only the number of pieces grows. The size of each piece stays the same."
+       ],
+       "math": [
+        "Right: 5 × 2/7 = 10/7",
+        "Wrong: 10/35 = 2/7 (no bigger)",
+        "Wrong: 2/35 (smaller)"
+       ]
+      }
+     ],
+     "guided": "gen:fmulw:2,11,4",
+     "check": "gen:fmulw:7,10,3"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "role": "misconception",
+       "instance": "gen:fmulw:7,10,5",
+       "title": "A common wrong answer",
+       "text": [
+        "A question: “5 × 7/10 = ?” A common wrong answer is 7/10.",
+        "Top and bottom were both multiplied by 5: that gives an equal fraction, not 5 lots of it."
+       ],
+       "math": [
+        "Not 7/10, but 7/2"
+       ]
+      }
+     ],
+     "guided": "gen:fmulw:1,3,9",
+     "check": "gen:fmulw:4,7,6:mc"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "role": "prerequisite",
+       "title": "What it uses",
+       "text": [
+        "Each step builds on another skill: Use multiplication facts. If a step is slow, practise that skill first."
+       ]
+      }
+     ],
+     "guided": "gen:fmulw:4,9,7",
+     "check": "gen:fmulw:7,10,2"
+    }
+   ],
+   "practice": [
+    "gen:fmulw:1,3,6",
+    "gen:fmulw:4,9,6:mc",
+    "gen:fmulw:1,3,7",
+    "gen:avfwq:5,9,9,1"
+   ],
+   "transfer": [
+    "gen:fmulw:4,7,2:mc",
+    "gen:avfwq:5,9,9,0:w"
+   ],
+   "retention": [
+    "gen:fmulw:4,9,5",
+    "gen:avfwq:1,12,9,0:mc"
+   ],
+   "probes": [
+    "gen:mul:3,4"
+   ],
+   "pool": {
+    "family": "fmulw",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "fmulw",
+     "version": "1.0.0"
+    },
+    {
+     "family": "avfwq",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "fmulw",
+    "seed": [
+     4,
+     8,
+     3
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:fmulw:4,8,3",
+     "gen:fmulw:7,10,5",
+     "gen:fmulw:1,3,8"
+    ]
+   }
+  },
+  {
+   "competency": "MATH.number.multi-multiplication",
+   "title": "Multiplying a two-digit number by a one-digit number",
+   "chapter": [
+    {
+     "title": "Multiplying a two-digit number by a one-digit number",
+     "text": [
+      "Split the two-digit number into tens and ones, multiply each part, then add."
+     ],
+     "math": [
+      "25 × 6 = ?",
+      "20 × 6 = 120",
+      "5 × 6 = 30",
+      "120 + 30 = 150"
+     ],
+     "tip": "The tens digit was multiplied as if it were 2, not 20: each digit's place value counts.",
+     "role": "concept",
+     "instance": "gen:mmul:25,6"
+    },
+    {
+     "title": "Products by doubling and halving or a nearest multiple",
+     "text": [
+      "Doubling one factor and halving the other leaves the product unchanged. A factor next to a multiple of ten is that multiple minus (or plus) one group.",
+      "Keep doubling one factor and halving the other until one of them is a ten, a hundred or another easy number. Or round a factor to the nearest multiple of ten, multiply, then take away (or add) the extra group."
+     ],
+     "math": [
+      "Work out 99 × 4 using the nearest multiple of ten: 99 × 4 = 100 × 4 − 4. What is 99 × 4?",
+      "100 × 4 = 400",
+      "400 − 4 = 396"
+     ],
+     "role": "worked-example",
+     "instance": "gen:avstrat:5,4,1"
+    },
+    {
+     "title": "Multiplying with partial products",
+     "text": [
+      "Keep 18 whole and split 67 into 60 + 7. The tens row gives 18 × 60 = 1080. To find the whole product, use the ones row too: 18 × 7 = 126. Add the rows: 1080 + 126 = 1206.",
+      "Multiply by the tens (the answer ends in 0), multiply by the ones, then add the partial products."
+     ],
+     "math": [
+      "Multiply 18 × 67 with partial products: split 67 into 60 + 7, work out 18 × 60 and 18 × 7, and add them. What is 18 × 67?",
+      "18 × 60 = 1080",
+      "18 × 7 = 126",
+      "Add the partial products: 1080 + 126 = 1206"
+     ],
+     "widget": {
+      "type": "table",
+      "head": [
+       "×",
+       "18"
+      ],
+      "rows": [
+       [
+        "60",
+        "1080"
+       ],
+       [
+        "7",
+        "126"
+       ],
+       [
+        "Total",
+        "1206"
+       ]
+      ]
+     },
+     "role": "worked-example",
+     "instance": "gen:avpp:18,67,0"
+    },
+    {
+     "title": "Multiplying with partial products",
+     "text": [
+      "Keep 35 whole and split 67 into 60 + 7. The tens row gives 35 × 60 = 2100. This is the partial product asked for. To find the whole product, use the ones row too: 35 × 7 = 245. Add the rows: 2100 + 245 = 2345.",
+      "Multiply by the tens (the answer ends in 0), multiply by the ones, then add the partial products."
+     ],
+     "math": [
+      "In 35 × 67, 67 is split into 60 + 7. What is the partial product 35 × 60?",
+      "35 × 60 = 2100"
+     ],
+     "widget": {
+      "type": "table",
+      "head": [
+       "×",
+       "35"
+      ],
+      "rows": [
+       [
+        "60",
+        "2100"
+       ],
+       [
+        "7",
+        "245"
+       ],
+       [
+        "Total",
+        "2345"
+       ]
+      ]
+     },
+     "role": "worked-example",
+     "instance": "gen:avpp:35,67,1"
+    },
+    {
+     "title": "Multiplying with the lattice method",
+     "text": [
+      "The lattice keeps every digit product in its place: each diagonal collects the digits of one place value.",
+      "Fill each box with the product of its digits: tens above the slash, ones below. Add along the diagonals from the bottom right. Carry when a total is 10 or more."
+     ],
+     "math": [
+      "The grid in the picture is the lattice for 27 × 21: 27 along the top, 21 down the right side, and each box holds the product of its digits written tens/ones. (The diagonals are not drawn: each runs from the top right to the bottom left, through the ones half of one box and the tens half of the next box below or to the left.) Add along the diagonals from the bottom right, carrying when a diagonal adds up to 10 or more. What is 27 × 21?",
+      "The working gives 7.",
+      "The working gives 2.",
+      "The working gives 1.",
+      "The working gives 2.",
+      "Work out 7 × 1 = 7.",
+      "Read the ones half of the cell: 7.",
+      "Read the tens half of the cell: 0.",
+      "Work out 7 × 2 = 14.",
+      "Read the ones half of the cell: 4.",
+      "Read the tens half of the cell: 1.",
+      "Work out 2 × 1 = 2.",
+      "Read the ones half of the cell: 2.",
+      "Read the tens half of the cell: 0.",
+      "Work out 2 × 2 = 4.",
+      "Read the ones half of the cell: 4.",
+      "Read the tens half of the cell: 0.",
+      "Work out 0 + 4 = 4.",
+      "Work out 4 + 2 = 6.",
+      "Work out 1 + 0 = 1.",
+      "Work out 1 + 4 = 5.",
+      "Read the retained digits by place value to get 567."
+     ],
+     "widget": {
+      "type": "table",
+      "head": [
+       "",
+       "2",
+       "7",
+       ""
+      ],
+      "rows": [
+       [
+        "",
+        "0/4",
+        "1/4",
+        "2"
+       ],
+       [
+        "",
+        "0/2",
+        "0/7",
+        "1"
+       ]
+      ]
+     },
+     "role": "worked-example",
+     "instance": "gen:avlat:27,21,0"
+    }
+   ],
+   "diagnostics": [
+    "gen:mmul:94,7",
+    "gen:mmul:73,8",
+    "gen:mmul:52,5"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "scope": {
+      "family": "mmul"
+     },
+     "screens": [
+      {
+       "title": "Split the number into tens and ones",
+       "role": "concept",
+       "instance": "gen:mmul:25,5",
+       "text": [
+        "25 is 2 tens and 5 ones. The 2 in 25 stands for 2 tens, which is 20, not 2.",
+        "25 × 5 means 5 groups of 25. Each group has 2 tens and 5 ones.",
+        "So 5 groups have 5 lots of 2 tens and 5 lots of 5 ones. We can multiply the tens and the ones on their own, then put them back together."
+       ],
+       "math": [
+        "25 = 20 + 5"
+       ],
+       "widget": {
+        "type": "blocks",
+        "hundreds": 0,
+        "tens": 2,
+        "ones": 5
+       }
+      },
+      {
+       "title": "The method",
+       "role": "strategy",
+       "instance": "gen:mmul:25,5",
+       "text": [
+        "Multiply the tens by 5. 5 lots of 2 tens is 10 tens, which is 100.",
+        "Multiply the ones by 5. 5 lots of 5 ones is 25.",
+        "Add the two answers. The 25 is 2 tens and 5 ones, so its 2 tens join the 10 tens: 12 tens and 5 ones is 125."
+       ],
+       "math": [
+        "25 × 5 = ?",
+        "Tens: 20 × 5 = 100 (5 × 2 tens = 10 tens)",
+        "Ones: 5 × 5 = 25 (2 tens and 5 ones)",
+        "Add: 100 + 25 = 125 (10 tens + 2 tens = 12 tens, and 5 ones)"
+       ]
+      },
+      {
+       "title": "Remember the tens are tens",
+       "role": "strategy",
+       "instance": "gen:mmul:25,5",
+       "text": [
+        "A common slip is to use 2 instead of 20: 2 × 5 = 10, then 10 + 25 = 35.",
+        "Check the size: 25 × 5 is more than 20 × 5, which is 100. So 35 is far too small.",
+        "Always multiply the tens as tens."
+       ],
+       "math": [
+        "Wrong: 2 × 5 = 10 and 10 + 25 = 35",
+        "Right: 20 × 5 = 100 and 100 + 25 = 125"
+       ]
+      }
+     ],
+     "guided": "gen:mmul:73,4",
+     "check": "gen:mmul:68,7"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "role": "misconception",
+       "instance": "gen:mmul:48,2",
+       "title": "A common wrong answer",
+       "text": [
+        "A question: “48 × 2 = ?” A common wrong answer is 24.",
+        "The tens digit was multiplied as if it were 4, not 40: each digit's place value counts."
+       ],
+       "math": [
+        "Not 24, but 96"
+       ]
+      }
+     ],
+     "guided": "gen:mmul:25,4",
+     "check": "gen:mmul:25,8:mc"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "role": "prerequisite",
+       "title": "What it uses",
+       "text": [
+        "Each step builds on another skill: Use multiplication facts. If a step is slow, practise that skill first."
+       ]
+      }
+     ],
+     "guided": "gen:mmul:78,9",
+     "check": "gen:mmul:51,4"
+    },
+    {
+     "id": "partial_products",
+     "title": "Multiplying with partial products",
+     "kind": "procedural",
+     "needs": [],
+     "scope": {
+      "family": "avpp"
+     },
+     "screens": [
+      {
+       "title": "Multiplying with partial products",
+       "text": [
+        "Keep 18 whole and split 67 into 60 + 7. The tens row gives 18 × 60 = 1080. To find the whole product, use the ones row too: 18 × 7 = 126. Add the rows: 1080 + 126 = 1206.",
+        "Multiply by the tens (the answer ends in 0), multiply by the ones, then add the partial products."
+       ],
+       "math": [
+        "Multiply 18 × 67 with partial products: split 67 into 60 + 7, work out 18 × 60 and 18 × 7, and add them. What is 18 × 67?",
+        "18 × 60 = 1080",
+        "18 × 7 = 126",
+        "Add the partial products: 1080 + 126 = 1206"
+       ],
+       "widget": {
+        "type": "table",
+        "head": [
+         "×",
+         "18"
+        ],
+        "rows": [
+         [
+          "60",
+          "1080"
+         ],
+         [
+          "7",
+          "126"
+         ],
+         [
+          "Total",
+          "1206"
+         ]
+        ]
+       },
+       "role": "worked-example",
+       "instance": "gen:avpp:18,67,0"
+      },
+      {
+       "title": "Multiplying with partial products",
+       "text": [
+        "Keep 35 whole and split 67 into 60 + 7. The tens row gives 35 × 60 = 2100. This is the partial product asked for. To find the whole product, use the ones row too: 35 × 7 = 245. Add the rows: 2100 + 245 = 2345.",
+        "Multiply by the tens (the answer ends in 0), multiply by the ones, then add the partial products."
+       ],
+       "math": [
+        "In 35 × 67, 67 is split into 60 + 7. What is the partial product 35 × 60?",
+        "35 × 60 = 2100"
+       ],
+       "widget": {
+        "type": "table",
+        "head": [
+         "×",
+         "35"
+        ],
+        "rows": [
+         [
+          "60",
+          "2100"
+         ],
+         [
+          "7",
+          "245"
+         ],
+         [
+          "Total",
+          "2345"
+         ]
+        ]
+       },
+       "role": "worked-example",
+       "instance": "gen:avpp:35,67,1"
+      }
+     ],
+     "guided": "gen:avpp:342,66,0",
+     "check": "gen:avpp:303,41,0"
+    }
+   ],
+   "practice": [
+    "gen:mmul:81,4",
+    "gen:mmul:78,8:mc",
+    "gen:mmul:81,7",
+    "gen:avstrat:1,18,1",
+    "gen:avpp:429,34,1",
+    "gen:avlat:24,55,0"
+   ],
+   "transfer": [
+    "gen:mmul:94,4:mc",
+    "gen:avstrat:2,34,0:w",
+    "gen:avpp:749,83,0:w"
+   ],
+   "retention": [
+    "gen:mmul:25,7",
+    "gen:avstrat:5,24,0:mc"
+   ],
+   "probes": [
+    "gen:mul:5,6"
+   ],
+   "pool": {
+    "family": "mmul",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "mmul",
+     "version": "1.0.0"
+    },
+    {
+     "family": "avstrat",
+     "version": "1.0.0"
+    },
+    {
+     "family": "avpp",
+     "version": "1.0.0"
+    },
+    {
+     "family": "avlat",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@1",
+    "family": "mmul",
+    "seed": [
+     25,
+     6
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:mmul:25,6",
+     "gen:mmul:48,2",
+     "gen:mmul:25,5"
+    ]
+   }
+  },
+  {
+   "competency": "MATH.number.integer-add",
+   "title": "Adding and subtracting integers",
+   "chapter": [
+    {
+     "title": "Adding and subtracting integers",
+     "text": [
+      "On a number line, adding a positive number moves right and adding a negative number moves left. Subtracting a number is the same as adding its opposite."
+     ],
+     "math": [
+      "(−14) + (−17) = ?",
+      "(−14) + (−17) = −31"
+     ],
+     "widget": {
+      "type": "numberline",
+      "from": -33,
+      "to": 2,
+      "step": 5,
+      "jumps": [
+       [
+        -14,
+        -31
+       ]
+      ]
+     },
+     "tip": "Two negatives were taken to make a positive; that rule is for multiplying. Adding two debts makes a bigger debt.",
+     "role": "concept",
+     "instance": "gen:aiint:-14,-17,0"
+    },
+    {
+     "title": "Integer differences in temperature and height",
+     "text": [
+      "The change from one value to another is end − start. On a number line it is the distance between the two points, counting through zero.",
+      "Subtract the start from the end. Subtracting a negative start means adding its size."
+     ],
+     "math": [
+      "A diver is at −2 m (below sea level). A seagull is at 13 m (above sea level). How many metres higher is the seagull than the diver?",
+      "Rise = end − start = 13 − (−2) = 15"
+     ],
+     "widget": {
+      "type": "numberline",
+      "from": -4,
+      "to": 15,
+      "step": 1,
+      "jumps": [
+       [
+        -2,
+        13
+       ]
+      ]
+     },
+     "role": "worked-example",
+     "instance": "gen:aitemp:-2,13,1"
+    },
+    {
+     "title": "Several integer changes in a row: temperatures, lifts and divers",
+     "text": [
+      "Rises and trips up are positive changes, falls and trips down are negative changes. Apply them one after another, in order.",
+      "Start at the first value. Add each rise, subtract each fall, one at a time. When you cross zero, count down to 0 and carry on into the negatives."
+     ],
+     "math": [
+      "At 6 a.m. the temperature in Leh was 2 °C. By noon it had risen by 2 °C. By night it fell by 8 °C, and by the next morning it had risen again by 6 °C. What was the temperature the next morning, in °C?",
+      "First change: 2 + 2 = 4",
+      "Second change: 4 − 8 = −4",
+      "Third change: (−4) + 6 = 2"
+     ],
+     "role": "worked-example",
+     "instance": "gen:aimulti:0,2,2,8,6"
+    }
+   ],
+   "diagnostics": [
+    "gen:aiint:-26,29,0",
+    "gen:aiint:-23,-22,1",
+    "gen:aiint:-4,35,1"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "The method",
+       "text": [
+        "Change any subtraction into adding the opposite. Same signs: add the sizes and keep the sign. Different signs: subtract the sizes and take the sign of the larger size."
+       ],
+       "math": [
+        "(−17) + (−7) = ?",
+        "(−17) + (−7) = −24"
+       ],
+       "widget": {
+        "type": "numberline",
+        "from": -26,
+        "to": 2,
+        "step": 5,
+        "jumps": [
+         [
+          -17,
+          -24
+         ]
+        ]
+       },
+       "role": "worked-example",
+       "instance": "gen:aiint:-17,-7,0"
+      }
+     ],
+     "guided": "gen:aiint:-28,-31,1",
+     "check": "gen:aiint:-38,35,1"
+    },
+    {
+     "id": "tokens",
+     "title": "Positive and negative tokens",
+     "kind": "conceptual",
+     "needs": [],
+     "scope": {
+      "family": "aiint"
+     },
+     "screens": [
+      {
+       "title": "Tokens and zero pairs",
+       "role": "concept",
+       "instance": "gen:aiint:5,-3,0",
+       "text": [
+        "A + token stands for 1 and a − token stands for −1. A + and a − together make 0. We call them a zero pair.",
+        "5 + (−3): put down 5 + tokens and 3 − tokens.",
+        "Make zero pairs: each − joins a +. There are 3 zero pairs, and they make 0, so take them away.",
+        "2 + tokens are left. So 5 + (−3) = 2."
+       ],
+       "math": [
+        "5 + (−3): 3 zero pairs make 0",
+        "2 + tokens are left: 5 + (−3) = 2"
+       ],
+       "widget": {
+        "type": "table",
+        "as": "tiles",
+        "head": [
+         "Tokens"
+        ],
+        "rows": [
+         [
+          "+",
+          "+",
+          "+",
+          "+",
+          "+",
+          "−",
+          "−",
+          "−"
+         ],
+         [
+          "+",
+          "+"
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Taking away tokens you do not have",
+       "role": "strategy",
+       "instance": "gen:aiint:4,-3,1",
+       "text": [
+        "4 − (−3): put down 4 + tokens. We must take away 3 − tokens, but there are none.",
+        "Add 3 zero pairs. Each zero pair is 0, so the value is still 4.",
+        "Now take away the 3 − tokens.",
+        "7 + tokens are left. So 4 − (−3) = 7."
+       ],
+       "math": [
+        "Start: 4 + tokens",
+        "Add 3 zero pairs: still 4",
+        "Take away 3 − tokens: 7 + tokens are left",
+        "4 − (−3) = 7"
+       ],
+       "widget": {
+        "type": "table",
+        "as": "tiles",
+        "head": [
+         "Tokens"
+        ],
+        "rows": [
+         [
+          "+",
+          "+",
+          "+",
+          "+"
+         ],
+         [
+          "+",
+          "+",
+          "+",
+          "+",
+          "+",
+          "−",
+          "+",
+          "−",
+          "+",
+          "−"
+         ],
+         [
+          "+",
+          "+",
+          "+",
+          "+",
+          "+",
+          "+",
+          "+"
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Starting with negative tokens",
+       "role": "strategy",
+       "instance": "gen:aiint:-2,-5,1",
+       "text": [
+        "(−2) − (−5): put down 2 − tokens. We must take away 5 − tokens, but there are only 2.",
+        "Add 3 zero pairs. Now there are 5 − tokens and 3 + tokens, and the value is still −2.",
+        "Take away the 5 − tokens. 3 + tokens are left. So (−2) − (−5) = 3."
+       ],
+       "math": [
+        "Start: 2 − tokens",
+        "Add 3 zero pairs: 5 − tokens and 3 + tokens",
+        "Take away 5 − tokens: 3 + tokens are left",
+        "(−2) − (−5) = 3"
+       ],
+       "widget": {
+        "type": "table",
+        "as": "tiles",
+        "head": [
+         "Tokens"
+        ],
+        "rows": [
+         [
+          "−",
+          "−"
+         ],
+         [
+          "−",
+          "−",
+          "+",
+          "−",
+          "+",
+          "−",
+          "+",
+          "−"
+         ],
+         [
+          "+",
+          "+",
+          "+"
+         ]
+        ]
+       }
+      }
+     ],
+     "guided": "gen:aiint:30,-9,1",
+     "check": "gen:aiint:-6,-21,1"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "role": "misconception",
+       "instance": "gen:aiint:26,-25,1",
+       "title": "A common wrong answer",
+       "text": [
+        "A question: “26 − (−25) = ?” A common wrong answer is 1.",
+        "Taking away (−25) was done as taking away 25. Subtracting a negative number is the same as adding its opposite."
+       ],
+       "math": [
+        "Not 1, but 51"
+       ]
+      }
+     ],
+     "guided": "gen:aiint:29,-17,0",
+     "check": "gen:aiint:-12,11,0:mc"
+    },
+    {
+     "id": "subtract_negative",
+     "title": "Subtracting a negative number",
+     "kind": "procedural",
+     "needs": [],
+     "scope": {
+      "family": "aiint"
+     },
+     "screens": [
+      {
+       "title": "Why taking away a negative adds",
+       "role": "concept",
+       "instance": "gen:aiint:3,-2,1",
+       "text": [
+        "Look at a pattern. Start at 3 and take away 2, then 1, then 0. Each time we take away 1 less, the answer goes up by 1.",
+        "Keep going. Taking away −1 gives 4, and taking away −2 gives 5. So 3 − (−2) = 5, the same as 3 + 2.",
+        "On the number line, taking away 2 moves 2 to the left. Taking away −2 does the opposite: it moves 2 to the right, from 3 to 5.",
+        "So subtracting a negative number is the same as adding the positive number."
+       ],
+       "math": [
+        "3 − 2 = 1",
+        "3 − 1 = 2",
+        "3 − 0 = 3",
+        "3 − (−1) = 4",
+        "3 − (−2) = 5",
+        "3 + 2 = 5"
+       ],
+       "widget": {
+        "type": "numberline",
+        "from": -2,
+        "to": 6,
+        "step": 1,
+        "marks": [
+         3,
+         5
+        ],
+        "jumps": [
+         [
+          3,
+          5
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Subtracting a negative number",
+       "role": "strategy",
+       "instance": "gen:aiint:15,-19,1",
+       "text": [
+        "Work out 15 − (−19). Taking away −19 is the same as adding 19.",
+        "On the number line, start at 15 and move 19 to the right. You land on 34.",
+        "Check: 34 is bigger than 15. Taking away a negative always makes the answer bigger."
+       ],
+       "math": [
+        "15 − (−19) = 15 + 19",
+        "15 + 19 = 34"
+       ],
+       "widget": {
+        "type": "numberline",
+        "from": 0,
+        "to": 35,
+        "step": 5,
+        "marks": [
+         15,
+         34
+        ],
+        "jumps": [
+         [
+          15,
+          34
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Do not take away the size",
+       "role": "strategy",
+       "instance": "gen:aiint:15,-19,1",
+       "text": [
+        "A common slip is to read 15 − (−19) as 15 − 19. That gives −4, which is smaller than 15.",
+        "But taking away a negative makes the answer bigger, so −4 cannot be right. Change − (−19) into + 19 first."
+       ],
+       "math": [
+        "Wrong: 15 − 19 = −4",
+        "Right: 15 + 19 = 34"
+       ]
+      }
+     ],
+     "guided": "gen:aiint:9,-13,1",
+     "check": "gen:aiint:7,-24,1"
+    }
+   ],
+   "practice": [
+    "gen:aiint:-3,1,0",
+    "gen:aiint:-5,34,0:mc",
+    "gen:aiint:-15,15,1",
+    "gen:aitemp:-6,5,0",
+    "gen:aimulti:2,-36,19,28,2"
+   ],
+   "transfer": [
+    "gen:aiint:-11,32,0:w",
+    "gen:aitemp:-9,5,0:w",
+    "gen:aimulti:2,-6,2,26,15:w"
+   ],
+   "retention": [
+    "gen:aiint:-14,18,1",
+    "gen:aitemp:-12,8,0:mc"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "aiint",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "aiint",
+     "version": "1.0.0"
+    },
+    {
+     "family": "aitemp",
+     "version": "1.0.0"
+    },
+    {
+     "family": "aimulti",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "aiint",
+    "seed": [
+     -14,
+     -17,
+     0
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:aiint:-14,-17,0",
+     "gen:aiint:26,-25,1",
+     "gen:aiint:-17,-7,0"
+    ]
+   }
+  },
+  {
+   "competency": "MATH.trigonometry.heights-distances",
+   "title": "Heights and distances with one right triangle",
+   "chapter": [
+    {
+     "title": "Heights and distances with one right triangle",
+     "text": [
+      "The height, the distance along the ground and the line of sight form a right triangle. The angle of elevation (or depression, which is equal to it by alternate angles) links two of its sides."
+     ],
+     "math": [
+      "A kite is flying at a height of 10 m above the ground. Its string, pulled tight, makes an angle of 45° with the ground. Find the length of the string in metres (exact value).",
+      "The sides involved need sin 45° = √2/2",
+      "So the answer is 10√2 m"
+     ],
+     "widget": {
+      "type": "triangle",
+      "right": true,
+      "sides": [
+       "10 m",
+       "",
+       "h"
+      ],
+      "angles": [
+       "",
+       "45°",
+       ""
+      ]
+     },
+     "tip": "The height was multiplied by sin θ; since sin θ = height ÷ length, the length is height ÷ sin θ.",
+     "role": "concept",
+     "instance": "gen:anheight:1,10,2"
+    },
+    {
+     "title": "Heights and distances with two observation points",
+     "text": [
+      "Each observation point gives a right triangle. The two triangles share the height h, and their bases differ by the distance walked.",
+      "Let x be the distance from the nearer point. Write h = x tan β and h = (x + d) tan α, set them equal, solve for x, then find h."
+     ],
+     "math": [
+      "From a point on level ground, the angle of elevation of the top of a tower is 30°. After walking 6 m straight towards the tower, the angle of elevation becomes 60°. Find the distance from the second point to the foot of the tower in metres. Give the exact value with a rational denominator (rationalise the denominator if a surd is left in it).",
+      "Write the height from this point: h = x tan 60°, with tan = √3",
+      "Write the height from this point: h = (x + 6) tan 30°, with tan = √3/3",
+      "Gather the x terms: the coefficient is (√3) − (√3/3) = 2√3/3",
+      "Expand the far-point equation: the part without x is 6 × (√3/3) = 2√3",
+      "Cancel the common factor √3/3, leaving 2x = 6; divide by two to find x = 3",
+      "State the near distance in metres: 3"
+     ],
+     "widget": {
+      "type": "triangle",
+      "right": true,
+      "sides": [
+       "x + 6",
+       "",
+       "h"
+      ],
+      "angles": [
+       "",
+       "30°",
+       ""
+      ]
+     }
+    }
+   ],
+   "diagnostics": [
+    "gen:anheight:0,65,2",
+    "gen:anheight:2,60,1",
+    "gen:anheight:0,50,0"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "scope": {
+      "family": "anheight"
+     },
+     "screens": [
+      {
+       "title": "Draw the triangle and name its sides",
+       "role": "strategy",
+       "instance": "gen:anheight:2,15,0",
+       "text": [
+        "The tower stands straight up from level ground, so the tower, the ground and the line of sight make a right triangle. The right angle is at the foot of the tower.",
+        "The 60° angle of elevation is at the point on the ground. Seen from that angle, the tower (h) is the opposite side and the 15 m along the ground is the adjacent side.",
+        "tan = opposite ÷ adjacent uses exactly these two sides: the one we know and the one we want.",
+        "Put in tan 60° = √3 and multiply both sides by 15."
+       ],
+       "math": [
+        "tan 60° = opposite ÷ adjacent = h ÷ 15",
+        "tan 60° = √3, so h ÷ 15 = √3",
+        "h = 15 × √3 = 15√3 m"
+       ],
+       "widget": {
+        "type": "triangle",
+        "right": true,
+        "sides": [
+         "15 m",
+         "",
+         "h"
+        ],
+        "angles": [
+         "",
+         "60°",
+         ""
+        ]
+       }
+      },
+      {
+       "title": "When the unknown is the distance",
+       "role": "strategy",
+       "instance": "gen:anheight:2,30,1",
+       "text": [
+        "Now the tower is 30 m high and the angle of elevation is 60°. We want the distance d from the point to the foot.",
+        "Again tower = opposite and distance = adjacent, so use tan. This time the unknown d is on the bottom of the fraction.",
+        "Multiply both sides by d, then divide both sides by √3.",
+        "To remove the root from the bottom, multiply the top and the bottom by √3. This does not change the value, because √3 ÷ √3 = 1."
+       ],
+       "math": [
+        "tan 60° = 30 ÷ d",
+        "√3 = 30 ÷ d, so d × √3 = 30",
+        "d = 30 ÷ √3 = (30 × √3) ÷ (√3 × √3) = 30√3 ÷ 3",
+        "d = 10√3 m"
+       ],
+       "widget": {
+        "type": "triangle",
+        "right": true,
+        "sides": [
+         "d",
+         "",
+         "30 m"
+        ],
+        "angles": [
+         "",
+         "60°",
+         ""
+        ]
+       }
+      },
+      {
+       "title": "Check the ratio is the right way up",
+       "role": "strategy",
+       "instance": "gen:anheight:2,30,1",
+       "text": [
+        "A common slip is to multiply by tan when the unknown is on the bottom: d = 30 × √3 = 30√3. That is the ratio upside down.",
+        "Check with sizes: √3 is about 1.7. At 60° the line of sight is steep, so the point is closer to the foot than the tower is high. 10√3 is about 17 m, less than 30 m. 30√3 is about 52 m, which is too far.",
+        "If the slanting line (the hypotenuse) is the side you know or want, use sin or cos with it instead. The steps are the same."
+       ],
+       "math": [
+        "√3 ≈ 1.7",
+        "Right: d = 30 ÷ √3 = 10√3 ≈ 17 m",
+        "Wrong: d = 30 × √3 ≈ 52 m"
+       ]
+      }
+     ],
+     "guided": "gen:anheight:0,60,0",
+     "check": "gen:anheight:0,65,1"
+    },
+    {
+     "id": "special-triangles",
+     "title": "Use the special triangles",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Use the special triangles",
+       "text": [
+        "A 30°–60°–90° triangle has sides in the ratio 1 : √3 : 2. A 45°–45°–90° triangle has sides 1 : 1 : √2.",
+        "Match the known side to its place in the ratio and scale."
+       ],
+       "math": [
+        "A tower stands vertically on level ground. From a point 100 m from its foot, the angle of elevation of the top of the tower is 30°. Find the height of the tower in metres (exact value, e.g. 10√3).",
+        "The sides involved need tan 30° = √3/3",
+        "So the answer is 100√3/3 m"
+       ],
+       "role": "strategy",
+       "instance": "gen:anheight:0,100,0"
+      }
+     ],
+     "guided": "gen:anheight:0,100,1",
+     "check": "gen:anheight:1,10,0:mc"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "role": "misconception",
+       "instance": "gen:anheight:2,15,1",
+       "title": "A common wrong answer",
+       "text": [
+        "A question: “The angle of elevation of the top of a 15 m high tower, seen from a point on the level ground, is 60°. How far is the point from the foot of the tower, in metres (exact value)?” A common wrong answer is 15√3.",
+        "The height was multiplied by tan θ. Since tan θ = height ÷ distance, the distance is height ÷ tan θ."
+       ],
+       "math": [
+        "Not 15√3, but 5√3"
+       ]
+      }
+     ],
+     "guided": "gen:anheight:0,100,2",
+     "check": "gen:anheight:1,100,1:mc"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "role": "prerequisite",
+       "title": "What it uses",
+       "text": [
+        "Each step builds on another skill: Use trigonometric ratios. If a step is slow, practise that skill first.",
+        "Then the method is: Draw the triangle, mark the known side and the side you want, choose the ratio that uses exactly those two (tan for height and distance, sin or cos with the hypotenuse), and solve."
+       ]
+      }
+     ],
+     "guided": "gen:anheight:0,45,0",
+     "check": "gen:anheight:2,60,2"
+    }
+   ],
+   "practice": [
+    "gen:anheight:0,45,1",
+    "gen:anheight:1,30,2:mc",
+    "gen:anheight:2,75,1",
+    "gen:antwo:1,52,0"
+   ],
+   "transfer": [
+    "gen:anheight:2,75,0:w",
+    "gen:antwo:1,52,1:w"
+   ],
+   "retention": [
+    "gen:anheight:2,60,0",
+    "gen:antwo:2,40,0:mc"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "anheight",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "anheight",
+     "version": "1.0.0"
+    },
+    {
+     "family": "antwo",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "anheight",
+    "seed": [
+     1,
+     10,
+     2
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:anheight:1,10,2",
+     "gen:anheight:2,15,1",
+     "gen:anheight:2,15,0"
+    ]
+   }
+  },
+  {
+   "competency": "MATH.algebra.quadratic-graphs",
+   "title": "Which line to draw with y = ax² to solve a quadratic",
+   "chapter": [
+    {
+     "title": "Which line to draw with y = ax² to solve a quadratic",
+     "text": [
+      "At a point where y = ax² meets the line y = mx + c, the y values are equal: ax² = mx + c. So the solutions of ax² − mx − c = 0 are the x-coordinates of the meeting points."
+     ],
+     "math": [
+      "The graph of y = x² has been drawn. To solve x² + 3x − 1 = 0 with it, which straight line should be drawn on the same axes?",
+      "x² + 3x − 1 = 0 is the same as x² = −3x + 1",
+      "So draw y = −3x + 1; the x-coordinates where it meets the curve are the solutions"
+     ],
+     "tip": "The other terms were copied to the line without changing their signs; moving a term to the other side of = changes its sign.",
+     "role": "concept",
+     "instance": "gen:alqline:1,3,-1"
+    },
+    {
+     "title": "Solving a quadratic equation from a table of values",
+     "text": [
+      "Solving f(x) = k means finding the x values where the graph of y = f(x) is at height k, where it meets the line y = k.",
+      "Look along the y row of the table for the value k, and read the x above each one. A quadratic gives at most two."
+     ],
+     "math": [
+      "The table in the picture gives values of y = x² − 2x − 7 for x from −4 to 4. Use it to solve x² − 2x − 7 = 1. Enter both solutions, separated by a comma.",
+      "In the table, y = 1 when x = −2 and x = 4"
+     ]
+    }
+   ],
+   "diagnostics": [
+    "gen:alqline:1,3,-2",
+    "gen:alqline:1,6,6",
+    "gen:alqline:1,-1,4"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "scope": {
+      "family": "alqline"
+     },
+     "screens": [
+      {
+       "title": "Why the meeting points solve the equation",
+       "role": "concept",
+       "instance": "gen:alqline:1,1,-6",
+       "text": [
+        "To solve x² + x − 6 = 0, rewrite it as x² = −x + 6. Draw the curve y = x² and the line y = −x + 6 on the same axes.",
+        "A point where they meet is on both graphs. There the curve gives y = x² and the line gives y = −x + 6, with the same x and the same y. So x² = −x + 6, which is x² + x − 6 = 0.",
+        "So every meeting point gives an x that solves the equation. And every solution x gives the same y on both graphs, so it is a meeting point. Read the solutions from the x-coordinates of the meeting points.",
+        "Here they meet at (2, 4) and (−3, 9), so x = 2 and x = −3. Check both in the equation."
+       ],
+       "math": [
+        "At x = 2: curve y = 2² = 4, line y = −2 + 6 = 4",
+        "2² + 2 − 6 = 0",
+        "At x = −3: curve y = (−3)² = 9, line y = 3 + 6 = 9",
+        "(−3)² + (−3) − 6 = 9 − 3 − 6 = 0"
+       ],
+       "widget": {
+        "type": "plane",
+        "range": 9,
+        "segments": [
+         [
+          [
+           -3,
+           9
+          ],
+          [
+           -2.5,
+           6.25
+          ]
+         ],
+         [
+          [
+           -2.5,
+           6.25
+          ],
+          [
+           -2,
+           4
+          ]
+         ],
+         [
+          [
+           -2,
+           4
+          ],
+          [
+           -1.5,
+           2.25
+          ]
+         ],
+         [
+          [
+           -1.5,
+           2.25
+          ],
+          [
+           -1,
+           1
+          ]
+         ],
+         [
+          [
+           -1,
+           1
+          ],
+          [
+           -0.5,
+           0.25
+          ]
+         ],
+         [
+          [
+           -0.5,
+           0.25
+          ],
+          [
+           0,
+           0
+          ]
+         ],
+         [
+          [
+           0,
+           0
+          ],
+          [
+           0.5,
+           0.25
+          ]
+         ],
+         [
+          [
+           0.5,
+           0.25
+          ],
+          [
+           1,
+           1
+          ]
+         ],
+         [
+          [
+           1,
+           1
+          ],
+          [
+           1.5,
+           2.25
+          ]
+         ],
+         [
+          [
+           1.5,
+           2.25
+          ],
+          [
+           2,
+           4
+          ]
+         ],
+         [
+          [
+           2,
+           4
+          ],
+          [
+           2.5,
+           6.25
+          ]
+         ],
+         [
+          [
+           2.5,
+           6.25
+          ],
+          [
+           3,
+           9
+          ]
+         ],
+         [
+          [
+           -3,
+           9
+          ],
+          [
+           6,
+           0
+          ]
+         ]
+        ],
+        "points": [
+         [
+          2,
+          4,
+          "(2, 4)"
+         ],
+         [
+          -3,
+          9,
+          "(−3, 9)"
+         ]
+        ]
+       }
+      },
+      {
+       "title": "The method",
+       "role": "worked-example",
+       "instance": "gen:alqline:1,3,-6",
+       "text": [
+        "Keep x² on one side. Move every other term to the other side by doing the same to both sides: subtract 3x and add 6.",
+        "The other side, −3x + 6, is the straight line to draw. Its meeting points with y = x² give the solutions."
+       ]
+      },
+      {
+       "title": "Change the signs when you move a term",
+       "role": "strategy",
+       "instance": "gen:alqline:1,3,-6",
+       "text": [
+        "A common slip is to keep the signs and draw y = 3x − 6.",
+        "Moving 3x across means subtracting 3x from both sides, so it becomes −3x. Moving −6 across means adding 6, so it becomes +6.",
+        "Check: put the line back. x² = −3x + 6 gives x² + 3x − 6 = 0, the equation we started with."
+       ],
+       "math": [
+        "Right: x² = −3x + 6",
+        "Wrong: x² = 3x − 6 gives x² − 3x + 6 = 0, a different equation"
+       ]
+      }
+     ],
+     "guided": "gen:alqline:1,5,6",
+     "check": "gen:alqline:1,-4,-3"
+    },
+    {
+     "id": "test-point",
+     "title": "Test with one x",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Test with one x",
+       "text": [
+        "Choose x = 1. On the curve, y = a.",
+        "Your line at x = 1 must satisfy: a − (line value) = the quadratic at x = 1."
+       ],
+       "math": [
+        "The graph of y = x² has been drawn. To solve x² + 3x − 4 = 0 with it, which straight line should be drawn on the same axes?",
+        "x² + 3x − 4 = 0 is the same as x² = −3x + 4",
+        "So draw y = −3x + 4; the x-coordinates where it meets the curve are the solutions"
+       ],
+       "role": "strategy",
+       "instance": "gen:alqline:1,3,-4"
+      }
+     ],
+     "guided": "gen:alqline:1,3,-5",
+     "check": "gen:alqline:1,6,9"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "role": "misconception",
+       "instance": "gen:alqline:2,-6,-8",
+       "title": "A common wrong answer",
+       "text": [
+        "A question: “The graph of y = 2x² has been drawn. To solve 2x² − 6x − 8 = 0 with it, which straight line should be drawn on the same axes?” A common wrong answer is “y = −6x − 8”.",
+        "The other terms were copied to the line without changing their signs. Moving a term to the other side of = changes its sign."
+       ],
+       "math": [
+        "Not “y = −6x − 8”, but “y = 6x + 8”"
+       ]
+      }
+     ],
+     "guided": "gen:alqline:1,6,5",
+     "check": "gen:alqline:1,-1,6"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "role": "prerequisite",
+       "title": "What it uses",
+       "text": [
+        "Each step builds on another skill: Solve linear equations. If a step is slow, practise that skill first.",
+        "Then the method is: Keep the ax² term on one side and move every other term to the other side (changing signs). The other side is the line to draw."
+       ]
+      }
+     ],
+     "guided": "gen:alqline:1,6,2",
+     "check": "gen:alqline:1,-1,7"
+    }
+   ],
+   "practice": [
+    "gen:alqline:1,-1,3",
+    "gen:alqline:1,6,3",
+    "gen:alqline:1,-1,1",
+    "gen:alqtab:-4,-2,-6"
+   ],
+   "transfer": [
+    "gen:alqline:1,6,1:w"
+   ],
+   "retention": [
+    "gen:alqline:1,3,-3",
+    "gen:alqtab:2,3,-4"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "alqline",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "alqline",
+     "version": "1.0.0"
+    },
+    {
+     "family": "alqtab",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "alqline",
+    "seed": [
+     1,
+     3,
+     -1
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:alqline:1,3,-1",
+     "gen:alqline:2,-6,-8",
+     "gen:alqline:1,3,-6"
+    ]
+   }
+  },
+  {
+   "competency": "MATH.sets-relations.function-types",
+   "title": "Classifying a function as one-one, onto or bijective",
+   "chapter": [
+    {
+     "title": "Classifying a function as one-one, onto or bijective",
+     "text": [
+      "One-one: different inputs give different outputs. Onto: every element of the codomain is an output. Both depend on the domain and codomain, not only on the formula."
+     ],
+     "math": [
+      "f: ℝ → ℝ is given by f(x) = −x² − 1. Which is true?",
+      "If f(x₁) = f(x₂), then not always x₁ = x₂",
+      "f(x) = y is not solvable for some y in the codomain",
+      "So f is neither one-one nor onto"
+     ],
+     "tip": "Every real y was assumed to be reached; but f(x) only takes values y ≤ −1, so it is not onto (and not one-one, since f(−1) = f(1)).",
+     "role": "concept",
+     "instance": "gen:aqonto:2,-1,-1"
+    }
+   ],
+   "diagnostics": [
+    "gen:aqonto:8,-2,0",
+    "gen:aqonto:0,2,-2",
+    "gen:aqonto:6,1,0"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "scope": {
+      "family": "aqonto"
+     },
+     "screens": [
+      {
+       "title": "Test one-one and onto",
+       "role": "strategy",
+       "instance": "gen:aqonto:3,2,-2",
+       "text": [
+        "One-one means two different inputs never give the same output. Test it: suppose f(x₁) = f(x₂) and see whether x₁ = x₂ must follow.",
+        "Here 2x₁² − 2 = 2x₂² − 2 gives x₁² = x₂², so x₁ = x₂ or x₁ = −x₂. The second can happen with x₁ ≠ x₂: f(1) = 0 and f(−1) = 0. So f is not one-one.",
+        "Onto means every y in the codomain is an output. Test it: take any y in [−2, ∞) and solve f(x) = y.",
+        "2x² − 2 = y gives x² = (y + 2) ÷ 2. Since y ≥ −2, y + 2 ≥ 0, so x = √((y + 2) ÷ 2) is a real number, in the domain ℝ. So f is onto. For example, y = 6 gives x² = 4, x = 2, and f(2) = 6."
+       ],
+       "math": [
+        "f(1) = 2 × 1² − 2 = 0 and f(−1) = 2 × (−1)² − 2 = 0, but 1 ≠ −1: not one-one",
+        "For y ≥ −2: x = √((y + 2) ÷ 2) is real: onto",
+        "y = 6: x² = (6 + 2) ÷ 2 = 4, x = 2, f(2) = 2 × 4 − 2 = 6",
+        "So f is onto but not one-one"
+       ]
+      },
+      {
+       "title": "The codomain and domain matter",
+       "role": "strategy",
+       "instance": "gen:aqonto:2,2,-2",
+       "text": [
+        "Take the same rule, f(x) = 2x² − 2, but now f: ℝ → ℝ. The onto test must be done again, for every y in the new codomain ℝ.",
+        "Try y = −4: 2x² − 2 = −4 gives x² = −1, and no real number squares to −1. So −4 is never an output, and f is not onto.",
+        "It is still not one-one (f(1) = f(−1)), so this f is neither one-one nor onto.",
+        "The domain matters for one-one in the same way. The counterexample needs both 1 and −1 in the domain. If the domain were [0, ∞), x₁² = x₂² would give x₁ = x₂, because neither can be negative."
+       ],
+       "math": [
+        "y = −4: x² = −1 has no real solution: not onto",
+        "f(1) = f(−1) = 0: not one-one",
+        "So f is neither one-one nor onto"
+       ]
+      }
+     ],
+     "guided": "gen:aqonto:0,-3,2",
+     "check": "gen:aqonto:4,1,-3"
+    },
+    {
+     "id": "graph",
+     "title": "Horizontal lines",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Horizontal lines",
+       "text": [
+        "Draw horizontal lines y = c for c in the codomain.",
+        "One-one: no line meets the graph twice. Onto: every such line meets it at least once."
+       ],
+       "math": [
+        "f: ℝ → ℝ is given by f(x) = −x² − 3. Which is true?",
+        "If f(x₁) = f(x₂), then not always x₁ = x₂",
+        "f(x) = y is not solvable for some y in the codomain",
+        "So f is neither one-one nor onto"
+       ],
+       "role": "strategy",
+       "instance": "gen:aqonto:2,-1,-3"
+      }
+     ],
+     "guided": "gen:aqonto:0,-1,3",
+     "check": "gen:aqonto:0,-1,0"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "role": "misconception",
+       "instance": "gen:aqonto:3,2,-3",
+       "title": "A common wrong answer",
+       "text": [
+        "A question: “f: ℝ → [−3, ∞) is given by f(x) = 2x² − 3. Which is true?” A common wrong answer is “neither one-one nor onto”.",
+        "A square was assumed never to be onto. The codomain here is [−3, ∞), and every y in it is reached. It is not one-one, since f(−1) = f(1)."
+       ],
+       "math": [
+        "Not “neither one-one nor onto”, but “onto but not one-one”"
+       ]
+      }
+     ],
+     "guided": "gen:aqonto:0,-1,2",
+     "check": "gen:aqonto:0,2,-1"
+    }
+   ],
+   "practice": [
+    "gen:aqonto:8,-3,1",
+    "gen:aqonto:8,-3,0",
+    "gen:aqonto:8,-3,3"
+   ],
+   "transfer": [
+    "gen:aqonto:3,3,3:w"
+   ],
+   "retention": [
+    "gen:aqonto:3,2,-1",
+    "gen:aqonto:8,-2,1"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "aqonto",
+    "version": "1.0.0"
+   },
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "aqonto",
+    "seed": [
+     2,
+     -1,
+     -1
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:aqonto:2,-1,-1",
+     "gen:aqonto:3,2,-3",
+     "gen:aqonto:3,2,-2"
+    ]
+   }
+  },
+  {
    "competency": "MATH.algebra.variables",
    "title": "The value of y = mx + c for a given x",
    "chapter": [
@@ -13455,382 +15575,6 @@
    }
   },
   {
-   "competency": "MATH.number.multi-multiplication",
-   "title": "Multiplying a two-digit number by a one-digit number",
-   "chapter": [
-    {
-     "title": "Multiplying a two-digit number by a one-digit number",
-     "text": [
-      "Split the two-digit number into tens and ones, multiply each part, then add."
-     ],
-     "math": [
-      "25 × 6 = ?",
-      "20 × 6 = 120",
-      "5 × 6 = 30",
-      "120 + 30 = 150"
-     ],
-     "tip": "The tens digit was multiplied as if it were 2, not 20: each digit's place value counts.",
-     "role": "concept",
-     "instance": "gen:mmul:25,6"
-    },
-    {
-     "title": "Products by doubling and halving or a nearest multiple",
-     "text": [
-      "Doubling one factor and halving the other leaves the product unchanged. A factor next to a multiple of ten is that multiple minus (or plus) one group.",
-      "Keep doubling one factor and halving the other until one of them is a ten, a hundred or another easy number. Or round a factor to the nearest multiple of ten, multiply, then take away (or add) the extra group."
-     ],
-     "math": [
-      "Work out 99 × 4 using the nearest multiple of ten: 99 × 4 = 100 × 4 − 4. What is 99 × 4?",
-      "100 × 4 = 400",
-      "400 − 4 = 396"
-     ],
-     "role": "worked-example",
-     "instance": "gen:avstrat:5,4,1"
-    },
-    {
-     "title": "Multiplying with partial products",
-     "text": [
-      "Keep 18 whole and split 67 into 60 + 7. The tens row gives 18 × 60 = 1080. To find the whole product, use the ones row too: 18 × 7 = 126. Add the rows: 1080 + 126 = 1206.",
-      "Multiply by the tens (the answer ends in 0), multiply by the ones, then add the partial products."
-     ],
-     "math": [
-      "Multiply 18 × 67 with partial products: split 67 into 60 + 7, work out 18 × 60 and 18 × 7, and add them. What is 18 × 67?",
-      "18 × 60 = 1080",
-      "18 × 7 = 126",
-      "Add the partial products: 1080 + 126 = 1206"
-     ],
-     "widget": {
-      "type": "table",
-      "head": [
-       "×",
-       "18"
-      ],
-      "rows": [
-       [
-        "60",
-        "1080"
-       ],
-       [
-        "7",
-        "126"
-       ],
-       [
-        "Total",
-        "1206"
-       ]
-      ]
-     },
-     "role": "worked-example",
-     "instance": "gen:avpp:18,67,0"
-    },
-    {
-     "title": "Multiplying with partial products",
-     "text": [
-      "Keep 35 whole and split 67 into 60 + 7. The tens row gives 35 × 60 = 2100. This is the partial product asked for. To find the whole product, use the ones row too: 35 × 7 = 245. Add the rows: 2100 + 245 = 2345.",
-      "Multiply by the tens (the answer ends in 0), multiply by the ones, then add the partial products."
-     ],
-     "math": [
-      "In 35 × 67, 67 is split into 60 + 7. What is the partial product 35 × 60?",
-      "35 × 60 = 2100"
-     ],
-     "widget": {
-      "type": "table",
-      "head": [
-       "×",
-       "35"
-      ],
-      "rows": [
-       [
-        "60",
-        "2100"
-       ],
-       [
-        "7",
-        "245"
-       ],
-       [
-        "Total",
-        "2345"
-       ]
-      ]
-     },
-     "role": "worked-example",
-     "instance": "gen:avpp:35,67,1"
-    },
-    {
-     "title": "Multiplying with the lattice method",
-     "text": [
-      "The lattice keeps every digit product in its place: each diagonal collects the digits of one place value.",
-      "Fill each box with the product of its digits: tens above the slash, ones below. Add along the diagonals from the bottom right. Carry when a total is 10 or more."
-     ],
-     "math": [
-      "The grid in the picture is the lattice for 27 × 21: 27 along the top, 21 down the right side, and each box holds the product of its digits written tens/ones. (The diagonals are not drawn: each runs from the top right to the bottom left, through the ones half of one box and the tens half of the next box below or to the left.) Add along the diagonals from the bottom right, carrying when a diagonal adds up to 10 or more. What is 27 × 21?",
-      "The working gives 7.",
-      "The working gives 2.",
-      "The working gives 1.",
-      "The working gives 2.",
-      "Work out 7 × 1 = 7.",
-      "Read the ones half of the cell: 7.",
-      "Read the tens half of the cell: 0.",
-      "Work out 7 × 2 = 14.",
-      "Read the ones half of the cell: 4.",
-      "Read the tens half of the cell: 1.",
-      "Work out 2 × 1 = 2.",
-      "Read the ones half of the cell: 2.",
-      "Read the tens half of the cell: 0.",
-      "Work out 2 × 2 = 4.",
-      "Read the ones half of the cell: 4.",
-      "Read the tens half of the cell: 0.",
-      "Work out 0 + 4 = 4.",
-      "Work out 4 + 2 = 6.",
-      "Work out 1 + 0 = 1.",
-      "Work out 1 + 4 = 5.",
-      "Read the retained digits by place value to get 567."
-     ],
-     "widget": {
-      "type": "table",
-      "head": [
-       "",
-       "2",
-       "7",
-       ""
-      ],
-      "rows": [
-       [
-        "",
-        "0/4",
-        "1/4",
-        "2"
-       ],
-       [
-        "",
-        "0/2",
-        "0/7",
-        "1"
-       ]
-      ]
-     },
-     "role": "worked-example",
-     "instance": "gen:avlat:27,21,0"
-    }
-   ],
-   "diagnostics": [
-    "gen:mmul:94,7",
-    "gen:mmul:73,8",
-    "gen:mmul:52,5"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [
-      "gen:mul:5,6"
-     ],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Multiply the tens by the one-digit number, then multiply the ones by it, then add the two answers. Any tens in the ones answer join the tens."
-       ],
-       "math": [
-        "25 × 5 = ?",
-        "20 × 5 = 100",
-        "5 × 5 = 25",
-        "100 + 25 = 125"
-       ],
-       "role": "worked-example",
-       "instance": "gen:mmul:25,5"
-      }
-     ],
-     "guided": "gen:mmul:48,3",
-     "check": "gen:mmul:25,9"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:mmul:48,2",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “48 × 2 = ?” A common wrong answer is 24.",
-        "The tens digit was multiplied as if it were 4, not 40: each digit's place value counts."
-       ],
-       "math": [
-        "Not 24, but 96"
-       ]
-      }
-     ],
-     "guided": "gen:mmul:25,4",
-     "check": "gen:mmul:25,8:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Use multiplication facts. If a step is slow, practise that skill first."
-       ]
-      }
-     ],
-     "guided": "gen:mmul:78,9",
-     "check": "gen:mmul:51,4"
-    },
-    {
-     "id": "partial_products",
-     "title": "Multiplying with partial products",
-     "kind": "procedural",
-     "needs": [],
-     "scope": {
-      "family": "avpp"
-     },
-     "screens": [
-      {
-       "title": "Multiplying with partial products",
-       "text": [
-        "Keep 18 whole and split 67 into 60 + 7. The tens row gives 18 × 60 = 1080. To find the whole product, use the ones row too: 18 × 7 = 126. Add the rows: 1080 + 126 = 1206.",
-        "Multiply by the tens (the answer ends in 0), multiply by the ones, then add the partial products."
-       ],
-       "math": [
-        "Multiply 18 × 67 with partial products: split 67 into 60 + 7, work out 18 × 60 and 18 × 7, and add them. What is 18 × 67?",
-        "18 × 60 = 1080",
-        "18 × 7 = 126",
-        "Add the partial products: 1080 + 126 = 1206"
-       ],
-       "widget": {
-        "type": "table",
-        "head": [
-         "×",
-         "18"
-        ],
-        "rows": [
-         [
-          "60",
-          "1080"
-         ],
-         [
-          "7",
-          "126"
-         ],
-         [
-          "Total",
-          "1206"
-         ]
-        ]
-       },
-       "role": "worked-example",
-       "instance": "gen:avpp:18,67,0"
-      },
-      {
-       "title": "Multiplying with partial products",
-       "text": [
-        "Keep 35 whole and split 67 into 60 + 7. The tens row gives 35 × 60 = 2100. This is the partial product asked for. To find the whole product, use the ones row too: 35 × 7 = 245. Add the rows: 2100 + 245 = 2345.",
-        "Multiply by the tens (the answer ends in 0), multiply by the ones, then add the partial products."
-       ],
-       "math": [
-        "In 35 × 67, 67 is split into 60 + 7. What is the partial product 35 × 60?",
-        "35 × 60 = 2100"
-       ],
-       "widget": {
-        "type": "table",
-        "head": [
-         "×",
-         "35"
-        ],
-        "rows": [
-         [
-          "60",
-          "2100"
-         ],
-         [
-          "7",
-          "245"
-         ],
-         [
-          "Total",
-          "2345"
-         ]
-        ]
-       },
-       "role": "worked-example",
-       "instance": "gen:avpp:35,67,1"
-      }
-     ],
-     "guided": "gen:avpp:342,66,0",
-     "check": "gen:avpp:303,41,0"
-    }
-   ],
-   "practice": [
-    "gen:mmul:81,4",
-    "gen:mmul:78,8:mc",
-    "gen:mmul:81,7",
-    "gen:avstrat:1,18,1",
-    "gen:avpp:429,34,1",
-    "gen:avlat:24,55,0"
-   ],
-   "transfer": [
-    "gen:mmul:94,4:mc",
-    "gen:avstrat:2,34,0:w",
-    "gen:avpp:749,83,0:w"
-   ],
-   "retention": [
-    "gen:mmul:25,7",
-    "gen:avstrat:5,24,0:mc"
-   ],
-   "probes": [
-    "gen:mul:5,6"
-   ],
-   "pool": {
-    "family": "mmul",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "mmul",
-     "version": "1.0.0"
-    },
-    {
-     "family": "avstrat",
-     "version": "1.0.0"
-    },
-    {
-     "family": "avpp",
-     "version": "1.0.0"
-    },
-    {
-     "family": "avlat",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@1",
-    "family": "mmul",
-    "seed": [
-     25,
-     6
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:mmul:25,6",
-     "gen:mmul:48,2",
-     "gen:mmul:25,5"
-    ]
-   }
-  },
-  {
    "competency": "MATH.number.division-remainders",
    "title": "The remainder of a division",
    "chapter": [
@@ -14262,177 +16006,6 @@
      "gen:ldiv:40,3",
      "gen:ldiv:79,8",
      "gen:ldiv:79,9"
-    ]
-   }
-  },
-  {
-   "competency": "MATH.number.fraction-multiply",
-   "title": "A fraction times a whole number",
-   "chapter": [
-    {
-     "title": "A fraction times a whole number",
-     "text": [
-      "k × a/b means k lots of a/b: the pieces stay the same size, there are just more of them."
-     ],
-     "math": [
-      "3 × 4/8 = ?",
-      "3 lots of 4 pieces: 3 × 4 = 12 pieces",
-      "The pieces are still the same size (each is 1/8): the bottom stays 8",
-      "12 pieces of size 1/8: 12 ÷ 8 = 12/8",
-      "So 3 × 4/8 = 12/8 = 3/2"
-     ],
-     "widget": {
-      "type": "grid",
-      "rows": 3,
-      "cols": 8,
-      "perRow": 4
-     },
-     "tip": "Top and bottom were both multiplied by 3: that gives an equal fraction, not 3 lots of it.",
-     "role": "concept",
-     "instance": "gen:fmulw:4,8,3"
-    },
-    {
-     "title": "Fraction word problems with whole numbers",
-     "text": [
-      "k lots of a/b is k × a pieces of size 1/b. A/b of a number is a of its b equal parts.",
-      "For k × a/b, multiply the top by k. For a/b of N, divide N by b, then multiply by a."
-     ],
-     "math": [
-      "Each glass holds 1/3 litre of buttermilk. How many litres do 4 such glasses hold?",
-      "4 lots of 1 pieces: 4 pieces",
-      "4 pieces of size 1/3: 4/3"
-     ],
-     "role": "worked-example",
-     "instance": "gen:avfwq:1,3,4,0"
-    }
-   ],
-   "diagnostics": [
-    "gen:fmulw:4,7,5",
-    "gen:fmulw:7,8,5",
-    "gen:fmulw:4,8,6"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [
-      "gen:mul:3,4"
-     ],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Multiply the top (the number of pieces) by the whole number and keep the bottom (the size of each piece) the same."
-       ],
-       "math": [
-        "8 × 1/3 = ?",
-        "8 lots of 1 piece: 8 × 1 = 8 pieces",
-        "The pieces are still the same size (each is 1/3): the bottom stays 3",
-        "8 pieces of size 1/3: 8 ÷ 3 = 8/3",
-        "So 8 × 1/3 = 8/3"
-       ],
-       "widget": {
-        "type": "grid",
-        "rows": 8,
-        "cols": 3,
-        "perRow": 1
-       },
-       "role": "worked-example",
-       "instance": "gen:fmulw:1,3,8"
-      }
-     ],
-     "guided": "gen:fmulw:4,9,4",
-     "check": "gen:fmulw:7,8,7"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:fmulw:7,10,5",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “5 × 7/10 = ?” A common wrong answer is 7/10.",
-        "Top and bottom were both multiplied by 5: that gives an equal fraction, not 5 lots of it."
-       ],
-       "math": [
-        "Not 7/10, but 7/2"
-       ]
-      }
-     ],
-     "guided": "gen:fmulw:1,3,9",
-     "check": "gen:fmulw:4,7,6:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Use multiplication facts. If a step is slow, practise that skill first."
-       ]
-      }
-     ],
-     "guided": "gen:fmulw:4,9,7",
-     "check": "gen:fmulw:7,10,2"
-    }
-   ],
-   "practice": [
-    "gen:fmulw:1,3,6",
-    "gen:fmulw:4,9,6:mc",
-    "gen:fmulw:1,3,7",
-    "gen:avfwq:5,9,9,1"
-   ],
-   "transfer": [
-    "gen:fmulw:4,7,2:mc",
-    "gen:avfwq:5,9,9,0:w"
-   ],
-   "retention": [
-    "gen:fmulw:4,9,5",
-    "gen:avfwq:1,12,9,0:mc"
-   ],
-   "probes": [
-    "gen:mul:3,4"
-   ],
-   "pool": {
-    "family": "fmulw",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "fmulw",
-     "version": "1.0.0"
-    },
-    {
-     "family": "avfwq",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "fmulw",
-    "seed": [
-     4,
-     8,
-     3
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:fmulw:4,8,3",
-     "gen:fmulw:7,10,5",
-     "gen:fmulw:1,3,8"
     ]
    }
   },
@@ -41362,13 +42935,13 @@
     {
      "title": "Generating Pythagorean triples by a rule",
      "text": [
-      "(m² + 1)² − (m² − 1)² = (2m)², so 2m, m² − 1 and m² + 1 always form a Pythagorean triple. In the same way (m² + n²)² = (m² − n²)² + (2mn)².",
-      "From the even member 2m, halve it to get m, then work out m² − 1 and m² + 1. With m and n given, substitute into the three expressions."
+      "Why the rule works, with m = 9: the triple is 18, 80 and 82. Draw a square of side 82 and cut a square of side 80 from its corner. What is left is a border 2 wide: two strips, each 80 long and 2 wide, and a small 2 by 2 square in the corner. That is four rows of 80 and four more small squares, so four rows of 81. Four rows of 9 × 9 is the same as 18 × 18, because 18 = 2 × 9. So the square of 82 is the square of 80 and the square of 18 added. The same happens for every m.",
+      "From the even member 2m, halve it to get m. Work out m × m, then take away 1 for m² − 1 and add 1 for m² + 1. With m and n given, put them into the three expressions."
      ],
      "math": [
       "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. Find the triple that contains 18 as its even member 2m. What is its largest number?",
       "2m = 18, so m = 9",
-      "m² + 1 with 9: 82"
+      "m² + 1 with m = 9: 9 × 9 + 1 = 81 + 1 = 82 (the other member, m² − 1, is 81 − 1 = 80)"
      ],
      "role": "worked-example",
      "instance": "gen:ahgen:0,9,0"
@@ -41424,13 +42997,13 @@
       {
        "title": "Generating Pythagorean triples by a rule",
        "text": [
-        "(m² + 1)² − (m² − 1)² = (2m)², so 2m, m² − 1 and m² + 1 always form a Pythagorean triple. In the same way (m² + n²)² = (m² − n²)² + (2mn)².",
-        "From the even member 2m, halve it to get m, then work out m² − 1 and m² + 1. With m and n given, substitute into the three expressions."
+        "Why the rule works, with m = 9: the triple is 18, 80 and 82. Draw a square of side 82 and cut a square of side 80 from its corner. What is left is a border 2 wide: two strips, each 80 long and 2 wide, and a small 2 by 2 square in the corner. That is four rows of 80 and four more small squares, so four rows of 81. Four rows of 9 × 9 is the same as 18 × 18, because 18 = 2 × 9. So the square of 82 is the square of 80 and the square of 18 added. The same happens for every m.",
+        "From the even member 2m, halve it to get m. Work out m × m, then take away 1 for m² − 1 and add 1 for m² + 1. With m and n given, put them into the three expressions."
        ],
        "math": [
         "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. Find the triple that contains 18 as its even member 2m. What is its largest number?",
         "2m = 18, so m = 9",
-        "m² + 1 with 9: 82"
+        "m² + 1 with m = 9: 9 × 9 + 1 = 81 + 1 = 82 (the other member, m² − 1, is 81 − 1 = 80)"
        ],
        "role": "worked-example",
        "instance": "gen:ahgen:0,9,0"
@@ -41497,13 +43070,13 @@
       {
        "title": "Generating Pythagorean triples by a rule",
        "text": [
-        "(m² + 1)² − (m² − 1)² = (2m)², so 2m, m² − 1 and m² + 1 always form a Pythagorean triple. In the same way (m² + n²)² = (m² − n²)² + (2mn)².",
-        "From the even member 2m, halve it to get m, then work out m² − 1 and m² + 1. With m and n given, substitute into the three expressions."
+        "Why the rule works, with m = 9: the triple is 18, 80 and 82. Draw a square of side 82 and cut a square of side 80 from its corner. What is left is a border 2 wide: two strips, each 80 long and 2 wide, and a small 2 by 2 square in the corner. That is four rows of 80 and four more small squares, so four rows of 81. Four rows of 9 × 9 is the same as 18 × 18, because 18 = 2 × 9. So the square of 82 is the square of 80 and the square of 18 added. The same happens for every m.",
+        "From the even member 2m, halve it to get m. Work out m × m, then take away 1 for m² − 1 and add 1 for m² + 1. With m and n given, put them into the three expressions."
        ],
        "math": [
         "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. Find the triple that contains 18 as its even member 2m. What is its largest number?",
         "2m = 18, so m = 9",
-        "m² + 1 with 9: 82"
+        "m² + 1 with m = 9: 9 × 9 + 1 = 81 + 1 = 82 (the other member, m² − 1, is 81 − 1 = 80)"
        ],
        "role": "worked-example",
        "instance": "gen:ahgen:0,9,0"
@@ -41557,13 +43130,13 @@
       {
        "title": "Generating Pythagorean triples by a rule",
        "text": [
-        "(m² + 1)² − (m² − 1)² = (2m)², so 2m, m² − 1 and m² + 1 always form a Pythagorean triple. In the same way (m² + n²)² = (m² − n²)² + (2mn)².",
-        "From the even member 2m, halve it to get m, then work out m² − 1 and m² + 1. With m and n given, substitute into the three expressions."
+        "Why the rule works, with m = 9: the triple is 18, 80 and 82. Draw a square of side 82 and cut a square of side 80 from its corner. What is left is a border 2 wide: two strips, each 80 long and 2 wide, and a small 2 by 2 square in the corner. That is four rows of 80 and four more small squares, so four rows of 81. Four rows of 9 × 9 is the same as 18 × 18, because 18 = 2 × 9. So the square of 82 is the square of 80 and the square of 18 added. The same happens for every m.",
+        "From the even member 2m, halve it to get m. Work out m × m, then take away 1 for m² − 1 and add 1 for m² + 1. With m and n given, put them into the three expressions."
        ],
        "math": [
         "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. Find the triple that contains 18 as its even member 2m. What is its largest number?",
         "2m = 18, so m = 9",
-        "m² + 1 with 9: 82"
+        "m² + 1 with m = 9: 9 × 9 + 1 = 81 + 1 = 82 (the other member, m² − 1, is 81 − 1 = 80)"
        ],
        "role": "worked-example",
        "instance": "gen:ahgen:0,9,0"
@@ -44889,475 +46462,6 @@
      "gen:aifmul:0,2,11,3,4",
      "gen:aifmul:2,1,8,3,11",
      "gen:aifmul:1,3,7,7,8"
-    ]
-   }
-  },
-  {
-   "competency": "MATH.number.integer-add",
-   "title": "Adding and subtracting integers",
-   "chapter": [
-    {
-     "title": "Adding and subtracting integers",
-     "text": [
-      "On a number line, adding a positive number moves right and adding a negative number moves left. Subtracting a number is the same as adding its opposite."
-     ],
-     "math": [
-      "(−14) + (−17) = ?",
-      "(−14) + (−17) = −31"
-     ],
-     "widget": {
-      "type": "numberline",
-      "from": -33,
-      "to": 2,
-      "step": 5,
-      "jumps": [
-       [
-        -14,
-        -31
-       ]
-      ]
-     },
-     "tip": "Two negatives were taken to make a positive; that rule is for multiplying. Adding two debts makes a bigger debt.",
-     "role": "concept",
-     "instance": "gen:aiint:-14,-17,0"
-    },
-    {
-     "title": "Integer differences in temperature and height",
-     "text": [
-      "The change from one value to another is end − start. On a number line it is the distance between the two points, counting through zero.",
-      "Subtract the start from the end. Subtracting a negative start means adding its size."
-     ],
-     "math": [
-      "A diver is at −2 m (below sea level). A seagull is at 13 m (above sea level). How many metres higher is the seagull than the diver?",
-      "Rise = end − start = 13 − (−2) = 15"
-     ],
-     "widget": {
-      "type": "numberline",
-      "from": -4,
-      "to": 15,
-      "step": 1,
-      "jumps": [
-       [
-        -2,
-        13
-       ]
-      ]
-     },
-     "role": "worked-example",
-     "instance": "gen:aitemp:-2,13,1"
-    },
-    {
-     "title": "Several integer changes in a row: temperatures, lifts and divers",
-     "text": [
-      "Rises and trips up are positive changes, falls and trips down are negative changes. Apply them one after another, in order.",
-      "Start at the first value. Add each rise, subtract each fall, one at a time. When you cross zero, count down to 0 and carry on into the negatives."
-     ],
-     "math": [
-      "At 6 a.m. the temperature in Leh was 2 °C. By noon it had risen by 2 °C. By night it fell by 8 °C, and by the next morning it had risen again by 6 °C. What was the temperature the next morning, in °C?",
-      "First change: 2 + 2 = 4",
-      "Second change: 4 − 8 = −4",
-      "Third change: (−4) + 6 = 2"
-     ],
-     "role": "worked-example",
-     "instance": "gen:aimulti:0,2,2,8,6"
-    }
-   ],
-   "diagnostics": [
-    "gen:aiint:-26,29,0",
-    "gen:aiint:-23,-22,1",
-    "gen:aiint:-4,35,1"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Change any subtraction into adding the opposite. Same signs: add the sizes and keep the sign. Different signs: subtract the sizes and take the sign of the larger size."
-       ],
-       "math": [
-        "(−17) + (−7) = ?",
-        "(−17) + (−7) = −24"
-       ],
-       "widget": {
-        "type": "numberline",
-        "from": -26,
-        "to": 2,
-        "step": 5,
-        "jumps": [
-         [
-          -17,
-          -24
-         ]
-        ]
-       },
-       "role": "worked-example",
-       "instance": "gen:aiint:-17,-7,0"
-      }
-     ],
-     "guided": "gen:aiint:-28,-31,1",
-     "check": "gen:aiint:-38,35,1"
-    },
-    {
-     "id": "tokens",
-     "title": "Positive and negative tokens",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Positive and negative tokens",
-       "text": [
-        "Use + tokens and − tokens. A + and a − together make zero and can be removed.",
-        "To take away tokens you do not have, first add zero pairs (+ and −), then remove what you need."
-       ],
-       "math": [
-        "16 + (−1) = ?",
-        "16 + (−1) = 15"
-       ],
-       "role": "strategy",
-       "instance": "gen:aiint:16,-1,0"
-      }
-     ],
-     "guided": "gen:aiint:-9,7,0",
-     "check": "gen:aiint:40,-11,1:mc"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:aiint:26,-25,1",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “26 − (−25) = ?” A common wrong answer is 1.",
-        "Taking away (−25) was done as taking away 25. Subtracting a negative number is the same as adding its opposite."
-       ],
-       "math": [
-        "Not 1, but 51"
-       ]
-      }
-     ],
-     "guided": "gen:aiint:29,-17,0",
-     "check": "gen:aiint:-12,11,0:mc"
-    },
-    {
-     "id": "subtract_negative",
-     "title": "Subtracting a negative number",
-     "kind": "procedural",
-     "needs": [],
-     "scope": {
-      "family": "aiint"
-     },
-     "screens": [
-      {
-       "title": "Subtracting a negative number",
-       "text": [
-        "On a number line, adding a positive number moves right and adding a negative number moves left. Subtracting a number is the same as adding its opposite.",
-        "Change any subtraction into adding the opposite. Same signs: add the sizes and keep the sign. Different signs: subtract the sizes and take the sign of the larger size."
-       ],
-       "math": [
-        "15 − (−19) = ?",
-        "To subtract (−19), add 19",
-        "15 + 19 = 34"
-       ],
-       "role": "worked-example",
-       "instance": "gen:aiint:15,-19,1"
-      }
-     ],
-     "guided": "gen:aiint:16,-13,1",
-     "check": "gen:aiint:20,-7,1"
-    }
-   ],
-   "practice": [
-    "gen:aiint:-3,1,0",
-    "gen:aiint:-5,34,0:mc",
-    "gen:aiint:-15,15,1",
-    "gen:aitemp:-6,5,0",
-    "gen:aimulti:2,-36,19,28,2"
-   ],
-   "transfer": [
-    "gen:aiint:-11,32,0:w",
-    "gen:aitemp:-9,5,0:w",
-    "gen:aimulti:2,-6,2,26,15:w"
-   ],
-   "retention": [
-    "gen:aiint:-14,18,1",
-    "gen:aitemp:-12,8,0:mc"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "aiint",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "aiint",
-     "version": "1.0.0"
-    },
-    {
-     "family": "aitemp",
-     "version": "1.0.0"
-    },
-    {
-     "family": "aimulti",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "aiint",
-    "seed": [
-     -14,
-     -17,
-     0
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:aiint:-14,-17,0",
-     "gen:aiint:26,-25,1",
-     "gen:aiint:-17,-7,0"
-    ]
-   }
-  },
-  {
-   "competency": "MATH.number.integer-multiply",
-   "title": "Expressions and stories with several integer operations",
-   "chapter": [
-    {
-     "title": "Expressions and stories with several integer operations",
-     "text": [
-      "Brackets, then × and ÷, then + and −, also for integers. A product or quotient of two numbers with the same sign is positive. With different signs it is negative. Repeated falls or losses are multiplication by a negative number."
-     ],
-     "math": [
-      "Work out (−6) × (−3) + 3 × (−8).",
-      "First product: (−6) × (−3) = 18",
-      "Second product: 3 × (−8) = −24",
-      "Add: 18 + (−24) = −6"
-     ],
-     "tip": "The sign of (−6) × (−3) was wrong. Same signs give a positive product; different signs give a negative one.",
-     "role": "concept",
-     "instance": "gen:aiintx:0,-6,-3,3,-8"
-    },
-    {
-     "title": "Multiplying integers",
-     "text": [
-      "Multiplying by a negative number reverses the direction: so a negative times a positive is negative, and a negative times a negative is positive.",
-      "Multiply the sizes, then decide the sign: same signs give +, different signs give −."
-     ],
-     "math": [
-      "3 × (−3) = ?",
-      "3 × 3 = 9",
-      "Different signs give a negative product: −9"
-     ],
-     "role": "worked-example",
-     "instance": "gen:ajimul:3,-3"
-    },
-    {
-     "title": "Dividing integers",
-     "text": [
-      "Division undoes multiplication, so the sign rules are the same: same signs give a positive quotient, different signs a negative one.",
-      "Divide the sizes, then decide the sign. Check by multiplying the answer by the divisor."
-     ],
-     "math": [
-      "45 ÷ (−3) = ?",
-      "45 ÷ 3 = 15",
-      "Different signs give a negative quotient: −15"
-     ],
-     "role": "worked-example",
-     "instance": "gen:ajidiv:-15,-3"
-    }
-   ],
-   "diagnostics": [
-    "gen:aiintx:1,-8,4,-60,-4",
-    "gen:aiintx:2,13,2,5,1",
-    "gen:aiintx:0,-5,3,5,-5"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Work out each product or quotient with the sign rule, then add or subtract the results from left to right."
-       ],
-       "math": [
-        "Work out 2 × (−5) − 24 ÷ (−8).",
-        "First product: 2 × (−5) = −10",
-        "The division: 24 ÷ (−8) = −3",
-        "Subtract: (−10) − (−3) = −7"
-       ],
-       "role": "worked-example",
-       "instance": "gen:aiintx:1,2,-5,24,-8"
-      }
-     ],
-     "guided": "gen:aiintx:1,-9,9,45,-3",
-     "check": "gen:aiintx:0,2,-2,-8,9"
-    },
-    {
-     "id": "number_line",
-     "title": "Picture it on a number line",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Picture it on a number line",
-       "text": [
-        "A fall of 3 °C each hour for 4 hours is 4 jumps of −3 on the number line.",
-        "Start at the first temperature and make the jumps."
-       ],
-       "math": [
-        "Work out (−4) × (−7) − (−24) ÷ (−8).",
-        "First product: (−4) × (−7) = 28",
-        "The division: (−24) ÷ (−8) = 3",
-        "Subtract: 28 − 3 = 25"
-       ],
-       "widget": {
-        "type": "numberline",
-        "from": -12,
-        "to": 6,
-        "step": 3
-       },
-       "role": "strategy",
-       "instance": "gen:aiintx:1,-4,-7,-24,-8"
-      }
-     ],
-     "guided": "gen:aiintx:0,-4,4,-7,9",
-     "check": "gen:aiintx:1,-8,-8,-54,9:mc"
-    },
-    {
-     "id": "sign_table",
-     "title": "A sign table",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "A sign table",
-       "text": [
-        "+ × + = +, − × − = +, + × − = −, − × + = −.",
-        "Decide the sign first, then multiply the sizes."
-       ],
-       "math": [
-        "Work out (−2) × (−4) − (−55) ÷ 5.",
-        "First product: (−2) × (−4) = 8",
-        "The division: (−55) ÷ 5 = −11",
-        "Subtract: 8 − (−11) = 19"
-       ],
-       "role": "strategy",
-       "instance": "gen:aiintx:1,-2,-4,-55,5"
-      }
-     ],
-     "guided": "gen:aiintx:1,3,-7,-54,6",
-     "check": "gen:aiintx:1,3,-6,-52,-4"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:aiintx:1,-3,-2,42,-2",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “Work out (−3) × (−2) − 42 ÷ (−2).” A common wrong answer is −15.",
-        "The sign of 42 ÷ (−2) was wrong. Dividing numbers with the same sign gives a positive answer. Different signs give a negative one."
-       ],
-       "math": [
-        "Not −15, but 27"
-       ]
-      }
-     ],
-     "guided": "gen:aiintx:1,-6,-2,-54,6",
-     "check": "gen:aiintx:1,7,7,-12,-6:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Add and subtract integers. If a step is slow, practise that skill first."
-       ]
-      }
-     ],
-     "guided": "gen:aiintx:1,2,8,-30,-3",
-     "check": "gen:aiintx:1,6,-8,30,-3"
-    }
-   ],
-   "practice": [
-    "gen:aiintx:1,9,9,-48,6",
-    "gen:aiintx:1,-7,-9,-15,-3:mc",
-    "gen:aiintx:1,-3,-7,-24,-6",
-    "gen:ajimul:-13,7",
-    "gen:ajidiv:-14,-12"
-   ],
-   "transfer": [
-    "gen:aiintx:0,6,-5,-7,4:w",
-    "gen:ajimul:3,-2:w",
-    "gen:ajidiv:12,-12:w"
-   ],
-   "retention": [
-    "gen:aiintx:1,-5,6,18,6",
-    "gen:ajimul:-8,-8:mc"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "aiintx",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "aiintx",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ajimul",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ajidiv",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "aiintx",
-    "seed": [
-     0,
-     -6,
-     -3,
-     3,
-     -8
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:aiintx:0,-6,-3,3,-8",
-     "gen:aiintx:1,-3,-2,42,-2",
-     "gen:aiintx:1,2,-5,24,-8"
     ]
    }
   },
@@ -53330,178 +54434,6 @@
    }
   },
   {
-   "competency": "MATH.algebra.quadratic-graphs",
-   "title": "Which line to draw with y = ax² to solve a quadratic",
-   "chapter": [
-    {
-     "title": "Which line to draw with y = ax² to solve a quadratic",
-     "text": [
-      "At a point where y = ax² meets the line y = mx + c, the y values are equal: ax² = mx + c. So the solutions of ax² − mx − c = 0 are the x-coordinates of the meeting points."
-     ],
-     "math": [
-      "The graph of y = x² has been drawn. To solve x² + 3x − 1 = 0 with it, which straight line should be drawn on the same axes?",
-      "x² + 3x − 1 = 0 is the same as x² = −3x + 1",
-      "So draw y = −3x + 1; the x-coordinates where it meets the curve are the solutions"
-     ],
-     "tip": "The other terms were copied to the line without changing their signs; moving a term to the other side of = changes its sign.",
-     "role": "concept",
-     "instance": "gen:alqline:1,3,-1"
-    },
-    {
-     "title": "Solving a quadratic equation from a table of values",
-     "text": [
-      "Solving f(x) = k means finding the x values where the graph of y = f(x) is at height k, where it meets the line y = k.",
-      "Look along the y row of the table for the value k, and read the x above each one. A quadratic gives at most two."
-     ],
-     "math": [
-      "The table in the picture gives values of y = x² − 2x − 7 for x from −4 to 4. Use it to solve x² − 2x − 7 = 1. Enter both solutions, separated by a comma.",
-      "In the table, y = 1 when x = −2 and x = 4"
-     ]
-    }
-   ],
-   "diagnostics": [
-    "gen:alqline:1,3,-2",
-    "gen:alqline:1,6,6",
-    "gen:alqline:1,-1,4"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Keep the ax² term on one side and move every other term to the other side (changing signs). The other side is the line to draw."
-       ],
-       "math": [
-        "The graph of y = x² has been drawn. To solve x² + 3x − 6 = 0 with it, which straight line should be drawn on the same axes?",
-        "x² + 3x − 6 = 0 is the same as x² = −3x + 6",
-        "So draw y = −3x + 6; the x-coordinates where it meets the curve are the solutions"
-       ],
-       "role": "worked-example",
-       "instance": "gen:alqline:1,3,-6"
-      }
-     ],
-     "guided": "gen:alqline:1,3,-7",
-     "check": "gen:alqline:1,6,8"
-    },
-    {
-     "id": "test-point",
-     "title": "Test with one x",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Test with one x",
-       "text": [
-        "Choose x = 1. On the curve, y = a.",
-        "Your line at x = 1 must satisfy: a − (line value) = the quadratic at x = 1."
-       ],
-       "math": [
-        "The graph of y = x² has been drawn. To solve x² + 3x − 4 = 0 with it, which straight line should be drawn on the same axes?",
-        "x² + 3x − 4 = 0 is the same as x² = −3x + 4",
-        "So draw y = −3x + 4; the x-coordinates where it meets the curve are the solutions"
-       ],
-       "role": "strategy",
-       "instance": "gen:alqline:1,3,-4"
-      }
-     ],
-     "guided": "gen:alqline:1,3,-5",
-     "check": "gen:alqline:1,6,9"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:alqline:2,-6,-8",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “The graph of y = 2x² has been drawn. To solve 2x² − 6x − 8 = 0 with it, which straight line should be drawn on the same axes?” A common wrong answer is “y = −6x − 8”.",
-        "The other terms were copied to the line without changing their signs. Moving a term to the other side of = changes its sign."
-       ],
-       "math": [
-        "Not “y = −6x − 8”, but “y = 6x + 8”"
-       ]
-      }
-     ],
-     "guided": "gen:alqline:1,6,5",
-     "check": "gen:alqline:1,-1,6"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Solve linear equations. If a step is slow, practise that skill first.",
-        "Then the method is: Keep the ax² term on one side and move every other term to the other side (changing signs). The other side is the line to draw."
-       ]
-      }
-     ],
-     "guided": "gen:alqline:1,6,2",
-     "check": "gen:alqline:1,-1,7"
-    }
-   ],
-   "practice": [
-    "gen:alqline:1,-1,3",
-    "gen:alqline:1,6,3",
-    "gen:alqline:1,-1,1",
-    "gen:alqtab:-4,-2,-6"
-   ],
-   "transfer": [
-    "gen:alqline:1,6,1:w"
-   ],
-   "retention": [
-    "gen:alqline:1,3,-3",
-    "gen:alqtab:2,3,-4"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "alqline",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "alqline",
-     "version": "1.0.0"
-    },
-    {
-     "family": "alqtab",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "alqline",
-    "seed": [
-     1,
-     3,
-     -1
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:alqline:1,3,-1",
-     "gen:alqline:2,-6,-8",
-     "gen:alqline:1,3,-6"
-    ]
-   }
-  },
-  {
    "competency": "MATH.sequences.power-sums",
    "title": "Sums of natural numbers, odd numbers, squares and cubes",
    "chapter": [
@@ -59013,226 +59945,6 @@
      "gen:angmean:0,1,66",
      "gen:angmean:2,2,50",
      "gen:angmean:0,0,163"
-    ]
-   }
-  },
-  {
-   "competency": "MATH.trigonometry.heights-distances",
-   "title": "Heights and distances with one right triangle",
-   "chapter": [
-    {
-     "title": "Heights and distances with one right triangle",
-     "text": [
-      "The height, the distance along the ground and the line of sight form a right triangle. The angle of elevation (or depression, which is equal to it by alternate angles) links two of its sides."
-     ],
-     "math": [
-      "A kite is flying at a height of 10 m above the ground. Its string, pulled tight, makes an angle of 45° with the ground. Find the length of the string in metres (exact value).",
-      "The sides involved need sin 45° = √2/2",
-      "So the answer is 10√2 m"
-     ],
-     "widget": {
-      "type": "triangle",
-      "right": true,
-      "sides": [
-       "10 m",
-       "",
-       "h"
-      ],
-      "angles": [
-       "",
-       "45°",
-       ""
-      ]
-     },
-     "tip": "The height was multiplied by sin θ; since sin θ = height ÷ length, the length is height ÷ sin θ.",
-     "role": "concept",
-     "instance": "gen:anheight:1,10,2"
-    },
-    {
-     "title": "Heights and distances with two observation points",
-     "text": [
-      "Each observation point gives a right triangle. The two triangles share the height h, and their bases differ by the distance walked.",
-      "Let x be the distance from the nearer point. Write h = x tan β and h = (x + d) tan α, set them equal, solve for x, then find h."
-     ],
-     "math": [
-      "From a point on level ground, the angle of elevation of the top of a tower is 30°. After walking 6 m straight towards the tower, the angle of elevation becomes 60°. Find the distance from the second point to the foot of the tower in metres. Give the exact value with a rational denominator (rationalise the denominator if a surd is left in it).",
-      "Write the height from this point: h = x tan 60°, with tan = √3",
-      "Write the height from this point: h = (x + 6) tan 30°, with tan = √3/3",
-      "Gather the x terms: the coefficient is (√3) − (√3/3) = 2√3/3",
-      "Expand the far-point equation: the part without x is 6 × (√3/3) = 2√3",
-      "Cancel the common factor √3/3, leaving 2x = 6; divide by two to find x = 3",
-      "State the near distance in metres: 3"
-     ],
-     "widget": {
-      "type": "triangle",
-      "right": true,
-      "sides": [
-       "x + 6",
-       "",
-       "h"
-      ],
-      "angles": [
-       "",
-       "30°",
-       ""
-      ]
-     }
-    }
-   ],
-   "diagnostics": [
-    "gen:anheight:0,65,2",
-    "gen:anheight:2,60,1",
-    "gen:anheight:0,50,0"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Draw the triangle, mark the known side and the side you want, choose the ratio that uses exactly those two (tan for height and distance, sin or cos with the hypotenuse), and solve."
-       ],
-       "math": [
-        "A tower stands vertically on level ground. From a point 15 m from its foot, the angle of elevation of the top of the tower is 60°. Find the height of the tower in metres (exact value, e.g. 10√3).",
-        "The sides involved need tan 60° = √3",
-        "So the answer is 15√3 m"
-       ],
-       "widget": {
-        "type": "triangle",
-        "right": true,
-        "sides": [
-         "15 m",
-         "",
-         "h"
-        ],
-        "angles": [
-         "",
-         "60°",
-         ""
-        ]
-       },
-       "role": "worked-example",
-       "instance": "gen:anheight:2,15,0"
-      }
-     ],
-     "guided": "gen:anheight:0,20,2",
-     "check": "gen:anheight:1,10,1"
-    },
-    {
-     "id": "special-triangles",
-     "title": "Use the special triangles",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Use the special triangles",
-       "text": [
-        "A 30°–60°–90° triangle has sides in the ratio 1 : √3 : 2. A 45°–45°–90° triangle has sides 1 : 1 : √2.",
-        "Match the known side to its place in the ratio and scale."
-       ],
-       "math": [
-        "A tower stands vertically on level ground. From a point 100 m from its foot, the angle of elevation of the top of the tower is 30°. Find the height of the tower in metres (exact value, e.g. 10√3).",
-        "The sides involved need tan 30° = √3/3",
-        "So the answer is 100√3/3 m"
-       ],
-       "role": "strategy",
-       "instance": "gen:anheight:0,100,0"
-      }
-     ],
-     "guided": "gen:anheight:0,100,1",
-     "check": "gen:anheight:1,10,0:mc"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:anheight:2,15,1",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “The angle of elevation of the top of a 15 m high tower, seen from a point on the level ground, is 60°. How far is the point from the foot of the tower, in metres (exact value)?” A common wrong answer is 15√3.",
-        "The height was multiplied by tan θ. Since tan θ = height ÷ distance, the distance is height ÷ tan θ."
-       ],
-       "math": [
-        "Not 15√3, but 5√3"
-       ]
-      }
-     ],
-     "guided": "gen:anheight:0,100,2",
-     "check": "gen:anheight:1,100,1:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Use trigonometric ratios. If a step is slow, practise that skill first.",
-        "Then the method is: Draw the triangle, mark the known side and the side you want, choose the ratio that uses exactly those two (tan for height and distance, sin or cos with the hypotenuse), and solve."
-       ]
-      }
-     ],
-     "guided": "gen:anheight:0,45,0",
-     "check": "gen:anheight:2,60,2"
-    }
-   ],
-   "practice": [
-    "gen:anheight:0,45,1",
-    "gen:anheight:1,30,2:mc",
-    "gen:anheight:2,75,1",
-    "gen:antwo:1,52,0"
-   ],
-   "transfer": [
-    "gen:anheight:2,75,0:w",
-    "gen:antwo:1,52,1:w"
-   ],
-   "retention": [
-    "gen:anheight:2,60,0",
-    "gen:antwo:2,40,0:mc"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "anheight",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "anheight",
-     "version": "1.0.0"
-    },
-    {
-     "family": "antwo",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "anheight",
-    "seed": [
-     1,
-     10,
-     2
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:anheight:1,10,2",
-     "gen:anheight:2,15,1",
-     "gen:anheight:2,15,0"
     ]
    }
   },
@@ -65368,141 +66080,6 @@
      "gen:aqbinid:0,6,-4,1",
      "gen:aqbinid:3,-3,4,1",
      "gen:aqbinid:2,8,5,1"
-    ]
-   }
-  },
-  {
-   "competency": "MATH.sets-relations.function-types",
-   "title": "Classifying a function as one-one, onto or bijective",
-   "chapter": [
-    {
-     "title": "Classifying a function as one-one, onto or bijective",
-     "text": [
-      "One-one: different inputs give different outputs. Onto: every element of the codomain is an output. Both depend on the domain and codomain, not only on the formula."
-     ],
-     "math": [
-      "f: ℝ → ℝ is given by f(x) = −x² − 1. Which is true?",
-      "If f(x₁) = f(x₂), then not always x₁ = x₂",
-      "f(x) = y is not solvable for some y in the codomain",
-      "So f is neither one-one nor onto"
-     ],
-     "tip": "Every real y was assumed to be reached; but f(x) only takes values y ≤ −1, so it is not onto (and not one-one, since f(−1) = f(1)).",
-     "role": "concept",
-     "instance": "gen:aqonto:2,-1,-1"
-    }
-   ],
-   "diagnostics": [
-    "gen:aqonto:8,-2,0",
-    "gen:aqonto:0,2,-2",
-    "gen:aqonto:6,1,0"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "For one-one, set f(x₁) = f(x₂) and see whether x₁ = x₂ follows. For onto, take any y in the codomain, solve f(x) = y, and check the solution lies in the domain."
-       ],
-       "math": [
-        "f: ℝ → [−2, ∞) is given by f(x) = 2x² − 2. Which is true?",
-        "If f(x₁) = f(x₂), then not always x₁ = x₂",
-        "f(x) = y is solvable for every y in the codomain",
-        "So f is onto but not one-one"
-       ],
-       "role": "worked-example",
-       "instance": "gen:aqonto:3,2,-2"
-      }
-     ],
-     "guided": "gen:aqonto:2,-1,-2",
-     "check": "gen:aqonto:0,-1,1"
-    },
-    {
-     "id": "graph",
-     "title": "Horizontal lines",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Horizontal lines",
-       "text": [
-        "Draw horizontal lines y = c for c in the codomain.",
-        "One-one: no line meets the graph twice. Onto: every such line meets it at least once."
-       ],
-       "math": [
-        "f: ℝ → ℝ is given by f(x) = −x² − 3. Which is true?",
-        "If f(x₁) = f(x₂), then not always x₁ = x₂",
-        "f(x) = y is not solvable for some y in the codomain",
-        "So f is neither one-one nor onto"
-       ],
-       "role": "strategy",
-       "instance": "gen:aqonto:2,-1,-3"
-      }
-     ],
-     "guided": "gen:aqonto:0,-1,3",
-     "check": "gen:aqonto:0,-1,0"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:aqonto:3,2,-3",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “f: ℝ → [−3, ∞) is given by f(x) = 2x² − 3. Which is true?” A common wrong answer is “neither one-one nor onto”.",
-        "A square was assumed never to be onto. The codomain here is [−3, ∞), and every y in it is reached. It is not one-one, since f(−1) = f(1)."
-       ],
-       "math": [
-        "Not “neither one-one nor onto”, but “onto but not one-one”"
-       ]
-      }
-     ],
-     "guided": "gen:aqonto:0,-1,2",
-     "check": "gen:aqonto:0,2,-1"
-    }
-   ],
-   "practice": [
-    "gen:aqonto:8,-3,1",
-    "gen:aqonto:8,-3,0",
-    "gen:aqonto:8,-3,3"
-   ],
-   "transfer": [
-    "gen:aqonto:3,3,3:w"
-   ],
-   "retention": [
-    "gen:aqonto:3,2,-1",
-    "gen:aqonto:8,-2,1"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "aqonto",
-    "version": "1.0.0"
-   },
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "aqonto",
-    "seed": [
-     2,
-     -1,
-     -1
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:aqonto:2,-1,-1",
-     "gen:aqonto:3,2,-3",
-     "gen:aqonto:3,2,-2"
     ]
    }
   },
