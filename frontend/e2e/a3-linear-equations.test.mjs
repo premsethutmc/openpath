@@ -1,5 +1,5 @@
 // Workstream A3: rendering check of the linear-equations explanations in the real renderer (slice harness, ?explain=<id>), desktop and mobile.
-// Each must render in full (every step revealed), carry the demonstration label (not "approved"), contain the corrected text, never the
+// Each must render in full (every step revealed), carry the label its review status allows (demonstration, or who approved it; never "an educator"), contain the corrected text, never the
 // defective text, and fit the screen (no horizontal overflow). Screenshots go to SHOTS_DIR.
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
@@ -36,11 +36,13 @@ for (const [id, must, never] of CASES) for (const [name, viewport] of [["desktop
       await page.waitForSelector(`[data-explanation="${id}"]`);
       const r = await page.evaluate(() => ({ eligible: document.querySelector("[data-explanation]").getAttribute("data-eligible"), status: document.querySelector("[data-explanation]").getAttribute("data-status"), text: document.body.innerText, sw: document.documentElement.scrollWidth, w: window.innerWidth }));
       assert.equal(r.eligible, "true", `shown in demonstration (${r.status})`);
-      assert.ok(["pending_review", "revision_required"].includes(r.status), `not approved (${r.status})`);
+      assert.ok(["pending_review", "revision_required", "approved"].includes(r.status), `status (${r.status})`);
       const flat = (x) => x.replace(/\s+/g, ""); // typeset maths loses its spaces in innerText
       for (const m of must) assert.ok(flat(r.text).includes(flat(m)), `contains: ${m}`);
       for (const m of never) assert.ok(!r.text.includes(m), `does not contain: ${m}`);
-      assert.match(r.text, /Demonstration: this explanation has not been approved by an educator/);
+      // independent review may approve a lesson (independent-session@1): then it says who approved it, never "an educator"
+      if (r.status === "approved") assert.match(r.text, /Approved by (Claude|Codex) after independent AI review\./);
+      else assert.match(r.text, /Demonstration: this explanation has not been approved by an educator/);
       assert.ok(!/Approved by an educator/.test(r.text), "never labelled approved");
       assert.ok(r.sw <= r.w + 1, `no horizontal overflow (${r.sw} > ${r.w})`);
       assert.deepEqual(errors, []);

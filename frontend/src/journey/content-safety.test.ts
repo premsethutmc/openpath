@@ -2,14 +2,15 @@
  * Workstream A2: end-to-end content-safety tests (explanation-review@1, misconception-evidence@1) through the integrated components
  * (real grader, records, evidence, adaptive engine, teaching gate and registry; only learner actions scripted).
  *
- * Approvals used here are IN-MEMORY TEST FIXTURES (reviewer "test-fixture-educator", never written to the registry): the committed registry
- * approves nothing. Each test restores the registry and the teaching mode.
+ * Approvals used here are IN-MEMORY TEST FIXTURES (reviewer "test-fixture-educator", never written to the registry). The tests run on the
+ * committed registry with its real approvals undone (registry-fixtures.ts), so they do not depend on which skills have been reviewed;
+ * test 0 validates the committed registry itself. Each test restores the registry and the teaching mode.
  */
 import assert from "node:assert/strict";
 import test from "node:test";
 import { moduleFor, question, type Module, type Strategy } from "../../../packages/learning/src/content";
 import {
-  addressedMisconception, approvalDigest, authorshipSeal, chapterExplanation, contentEligibility, contentHash, explanationBlocklist, explanationId, explanationRegistry, isMisconceptionSpecific, setExplanationRegistry, setTeachingMode, teachingMode, validateRegistry,
+  addressedMisconception, approvalDigest, approvalIntegrity, authorshipSeal, chapterExplanation, contentEligibility, contentHash, explanationBlocklist, explanationId, explanationRegistry, isMisconceptionSpecific, setExplanationRegistry, setTeachingMode, teachingMode, validateRegistry,
   type ExplanationRegistry, type TeachingMode,
 } from "../../../packages/learning/src/explanation-review";
 import { modules } from "../../../packages/learning/src/content";
@@ -22,6 +23,10 @@ import { rehearse, slipById } from "../../../packages/learning/src/lab/rehearsal
 import { learners, right, wrong } from "./learners";
 import { runScenario, SCENARIOS, type Scenario } from "./scenarios";
 import { SliceSession } from "./session";
+import { withoutApprovals } from "./registry-fixtures";
+
+const COMMITTED = explanationRegistry();
+setExplanationRegistry(withoutApprovals(COMMITTED));
 
 const LIN = "gen:lin:2,17,11";
 const LINC = question(LIN).competency;
@@ -56,10 +61,17 @@ const lin = () => moduleFor(LINC)!;
 const allLin = (m: Module) => m.competency === LINC;
 
 test("0 the committed registry covers every explanation and validates independent decisions", () => {
-  const reg = explanationRegistry();
+  const reg = COMMITTED;
   assert.deepEqual(validateRegistry(reg, modules), []);
   assert.deepEqual(reg.reviewers.map(r => [r.id, r.role]), [["Claude","ai-reviewer"],["Codex","ai-reviewer"]]);
-  assert.ok(reg.entries.flatMap(e => e.revisions).filter(r => r.status === "approved").every(r => r.provenance.source === "independent-ai" && r.reviewer !== r.authorship?.author), "every committed approval is an independent revision decision");
+  // every committed approval is an independent decision: the other AI, or a Claude session that wrote none of the revision
+  // (independent-session@1), checked by approvalIntegrity (verified authorship, reviewer session, digest). Inert approvals
+  // (authorship unresolved) are kept for audit and grant nothing; they are tested below.
+  for (const e of reg.entries) for (const r of e.revisions.filter((x) => x.status === "approved" && !x.authorshipUnresolved)) {
+    assert.equal(r.provenance.source, "independent-ai", e.id);
+    assert.deepEqual(approvalIntegrity(e, r, reg), [], e.id);
+    if (r.reviewer === r.authorship?.author) assert.ok(r.reviewerSession, `${e.id}: a same-AI approval names its independent session`);
+  }
   assert.equal(teachingMode(), "demonstration");
   const current = new Set(modules.flatMap((m) => [...m.strategies.map((s) => explanationId(m.competency, s.id)), ...(m.chapter.length ? [explanationId(m.competency, "chapter")] : [])]));
   assert.equal(reg.entries.filter((e) => current.has(e.id)).length, current.size, "every explanation and every concept section");
