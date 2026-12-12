@@ -67559,41 +67559,22 @@
    "revisions": [
     {
      "contentHash": "sha256:b79f1c9329f0e57cc972512df1c66278a1ba87cc210dced0e3d048d6e7b69fcf",
-     "status": "approved",
+     "status": "pending_review",
      "provenance": {
-      "source": "independent-ai",
-      "by": "Claude",
-      "at": "2026-12-12T19:12:44.720Z",
-      "note": "Recomputed 6 × 6 = 36 ordered pairs, totals 2 to 12 (11), total 2: 1 pair → 1/36, total 7: (1,6) … (6,1), 6 pairs → 6/36 = 1/6; table widget sums all correct. Guided two 1–5 spinners, total 7: (2,5),(3,4),(4,3),(5,2) = 4/25, option D; check 1–4 and 1–5, total 5: (1,4),(2,3),(3,2),(4,1) = 4/20 = 1/5. Says why (every pair equally likely, totals are not). Check is fresh (unequal spinners); the warned slips give wrong answers (totals as equally likely: 1/8; unordered pairs: 2/20 = 1/10). Class 6 wording ('ordered pair' defined); the table is a figure-marks widget, no own SVG.",
-      "ref": "407853ab5c7cef7c066dec4d76e31438dedd562b"
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-11-04T09:35:10.038Z",
+      "note": "registered: not yet screened or reviewed"
      },
-     "reviewerRole": "ai-reviewer",
+     "reviewerRole": "none",
      "knownIssues": [],
      "scope": [
-      "demonstration",
-      "supervised-evaluation"
+      "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "407853ab5c7cef7c066dec4d76e31438dedd562b"
-     },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:98b2cca2cb8bced9cc38f862c280ddc400aaf78cb3c9af76dcb564d9127d22f1"
-     },
-     "contributors": {
-      "rule": "independent-session@1",
-      "sessions": [
-       "session_014AeEbUkrcYSo6Uh3usHoUy"
-      ],
-      "complete": true,
-      "digest": "sha256:e4bb9ab7259da41a646500519a2f74b0db34cd5d2665893dfc6724ed8af81a64"
-     },
-     "reviewer": "Claude",
-     "reviewedAt": "2026-12-12T19:12:44.720Z",
-     "reviewerSession": "session_014AeEbY1eSHbvVeTLN2EapC",
-     "approvalDigest": "sha256:85c0a6a025430edf4787934a9ee54194c8bb5e5d66d122b5864e774b923f8a8e"
+     }
     }
    ]
   },
@@ -82529,41 +82510,22 @@
    "revisions": [
     {
      "contentHash": "sha256:196bc6be277112343c5775a5ee5a86839c9015c6a3b562a13b2615355a1e0d47",
-     "status": "revision_required",
+     "status": "pending_review",
      "provenance": {
-      "source": "independent-ai",
-      "by": "Claude",
-      "at": "2026-12-12T19:13:04.025Z",
-      "note": "Maths correct ((sec θ + tan θ)(sec θ − tan θ) = sec²θ − tan²θ = 1; guided sec − tan = 3/7, 2 tan θ = 7/3 − 3/7 = 40/21, tan θ = 20/21; check cosec − cot = 1/6, cosec θ = (6 + 1/6)/2 = 37/12, option D; forgetting to halve gives 37/6, option A). Fault (standard 3): the screen only says the difference is 1/k, with no worked example, but both the guided and the check questions need the next step (add or subtract the two equations, then halve), which the lesson never shows.",
-      "ref": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-11-08T05:27:09.813Z",
+      "note": "registered: not yet screened or reviewed"
      },
-     "reviewerRole": "ai-reviewer",
-     "knownIssues": [
-      "Maths correct ((sec θ + tan θ)(sec θ − tan θ) = sec²θ − tan²θ = 1; guided sec − tan = 3/7, 2 tan θ = 7/3 − 3/7 = 40/21, tan θ = 20/21; check cosec − cot = 1/6, cosec θ = (6 + 1/6)/2 = 37/12, option D; forgetting to halve gives 37/6, option A). Fault (standard 3): the screen only says the difference is 1/k, with no worked example, but both the guided and the check questions need the next step (add or subtract the two equations, then halve), which the lesson never shows."
-     ],
+     "reviewerRole": "none",
+     "knownIssues": [],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
-     },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:9ca3ca48140f8c698291b4495cb8832e5d2416025a25db9148b3b3247374d6ab"
-     },
-     "contributors": {
-      "rule": "independent-session@1",
-      "sessions": [
-       "session_014AeEbTN2thT566y23xBshs"
-      ],
-      "complete": true,
-      "digest": "sha256:7687899ebad792ddc5814caf92daf9f9db405b8ba2dc38944976c944be5a3788"
-     },
-     "reviewer": "Claude",
-     "reviewedAt": "2026-12-12T19:13:04.025Z",
-     "reviewerSession": "session_014AeEbY1eSHbvVeTLN2EapC"
+     }
     }
    ]
   },

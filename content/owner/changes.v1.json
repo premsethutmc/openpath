@@ -5,6 +5,74 @@
   {
    "date": "2026-12-12",
    "status": "waiting for approval",
+   "title": "Third independent review: 2 Class 10 recovery lessons approved, 12 sent back for revision",
+   "what": "No lesson's words changed. A Claude session that wrote none of these lessons read the next 15 lessons children reach in Class 10 recovery, redid every calculation and checked that each lesson's final question catches the mistake it warns about. Every number in all 15 was correct. Approved (2): two dice, counting the pairs; and inverse proportion (x × y stays the same). Sent back with the exact fault (12): solving quadratics by two numbers (stops at the factors and never reaches the solutions), the Venn diagram lesson for events (no diagram, the working stops before the answer), the events step-by-step lesson (the check needs the addition rule, which is never worked), sums of series (the check needs n(n + 1)/2, never shown), inverse functions (the step the questions need, expanding the bracket and moving a term, is never shown), the Venn diagram lesson for sets (no diagram; A − B is never explained), tree diagrams (the picture is a grid of dots, not a tree), the arithmetic progression 'what it builds on' screen (it shows no working), coordinate distance (the correct working is never shown and the check repeats the guided question's numbers), GCD of polynomials (no reason why the common factors give the GCD), sec θ ± tan θ (the questions need the adding-and-halving step, never shown) and the photo-resizing lesson (the check is the screen's own photo with one number changed). The tables-by-doubling lesson was found correct again but left waiting: it has no automatic teaching check yet, so it cannot be approved.",
+   "links": [
+    {
+     "label": "Change log",
+     "href": "/owner/#changes"
+    },
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    },
+    {
+     "label": "Multiplication facts by doubling",
+     "href": "/year/#try-skill=MATH.number.multiplication-tables"
+    },
+    {
+     "label": "Solving quadratic equations",
+     "href": "/year/#try-skill=MATH.algebra.quadratics"
+    },
+    {
+     "label": "Event algebra (Venn, addition rule)",
+     "href": "/year/#try-skill=MATH.probability.events"
+    },
+    {
+     "label": "Sums of special series",
+     "href": "/year/#try-skill=MATH.sequences.power-sums"
+    },
+    {
+     "label": "Sample spaces (two dice, tree diagrams)",
+     "href": "/year/#try-skill=MATH.probability.sample-space"
+    },
+    {
+     "label": "Inverse functions",
+     "href": "/year/#try-skill=MATH.algebra.inverse-functions"
+    },
+    {
+     "label": "Set operations",
+     "href": "/year/#try-skill=MATH.algebra.sets"
+    },
+    {
+     "label": "Arithmetic progressions",
+     "href": "/year/#try-skill=MATH.algebra.arithmetic-sequences"
+    },
+    {
+     "label": "Coordinate distance",
+     "href": "/year/#try-skill=MATH.coordinate.distance"
+    },
+    {
+     "label": "GCD of polynomials",
+     "href": "/year/#try-skill=MATH.algebra.polynomial-gcd-lcm"
+    },
+    {
+     "label": "Trigonometric identities",
+     "href": "/year/#try-skill=MATH.trigonometry.identities"
+    },
+    {
+     "label": "Adding or multiplying (proportional check)",
+     "href": "/year/#try-skill=MATH.reasoning.proportional-check"
+    },
+    {
+     "label": "Inverse proportion",
+     "href": "/year/#try-skill=MATH.algebra.inverse-proportion"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "status": "waiting for approval",
    "title": "Second independent review: 2 Class 10 recovery lessons approved, 12 sent back for revision",
    "what": "No lesson's words changed. A Claude session that wrote none of these lessons read the next 15 lessons children reach in Class 10 recovery, redid every calculation and checked that each lesson's final question catches the mistake it warns about. Every number in all 15 was correct. Approved (2): Euclid's algorithm for the HCF, and cylinder volume. Sent back with the exact fault (12): the discriminant sign lesson (it is about a negative c but its example has c positive), congruence modulo n (no reason why taking away a multiple of n works; the negative case is promised but not shown), pairs of linear equations (steps out of order and repeated; the check in both equations is never shown), combined solids (cancellations skip steps), long division (the method describes bring-down but the example uses chunking), the long-division 'what it builds on' screen (it shows nothing and names the wrong skill), direct proportion (the price of one equals the number of pencils, so it is unclear which number to multiply by), trigonometric identities (the questions never ask for the adding-and-halving step the lesson teaches), relations (no reason why the sizes multiply), multiplying decimals (no reason why the decimal places add; the estimate is not shown), rational expressions (the factorisations are never shown) and complementary events (in the check the given probabilities add to 1/2, so stopping at the sum still gives the right answer). The tables-by-doubling lesson was found correct again but left waiting: it has no automatic teaching check yet, so it cannot be approved.",
    "links": [
