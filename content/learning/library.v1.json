@@ -13263,7 +13263,9 @@
      "id": "worked_steps",
      "title": "Step by step",
      "kind": "procedural",
-     "needs": [],
+     "needs": [
+      "gen:mul:3,4"
+     ],
      "scope": {
       "family": "fmulw"
      },
@@ -13296,13 +13298,15 @@
        "text": [
         "Multiply the top (the number of pieces) by the whole number.",
         "Keep the bottom (the size of each piece) the same.",
-        "10 pieces that are each one seventh are written 10/7."
+        "10 pieces that are each one seventh are written 10/7.",
+        "10/7 is also 10 ÷ 7. Share 10 wholes equally among 7 children: cut each whole into 7 equal pieces and give each child one piece of every whole. Each child gets 10 pieces, each one seventh, which is 10/7."
        ],
        "math": [
         "5 × 2/7 = ?",
         "Top: 5 × 2 = 10",
         "Bottom: stays 7",
-        "So 5 × 2/7 = 10/7"
+        "So 5 × 2/7 = 10/7",
+        "10 ÷ 7 = 10/7 (each of 7 children gets 10 sevenths)"
        ]
       },
       {
@@ -13585,7 +13589,9 @@
      "id": "worked_steps",
      "title": "Step by step",
      "kind": "procedural",
-     "needs": [],
+     "needs": [
+      "gen:mul:5,6"
+     ],
      "scope": {
       "family": "mmul"
      },
@@ -13616,7 +13622,7 @@
        "text": [
         "Multiply the tens by 5. 5 lots of 2 tens is 10 tens, which is 100.",
         "Multiply the ones by 5. 5 lots of 5 ones is 25.",
-        "Add the two answers. The 25 is 2 tens and 5 ones, so its 2 tens join the 10 tens: 12 tens and 5 ones is 125."
+        "Add the two answers. The 25 is 2 tens and 5 ones. Its 2 tens join the 10 tens. That makes 12 tens and 5 ones, which is 125."
        ],
        "math": [
         "25 × 5 = ?",
@@ -42935,7 +42941,7 @@
     {
      "title": "Generating Pythagorean triples by a rule",
      "text": [
-      "Why the rule works, with m = 9: the triple is 18, 80 and 82. Draw a square of side 82 and cut a square of side 80 from its corner. What is left is a border 2 wide: two strips, each 80 long and 2 wide, and a small 2 by 2 square in the corner. That is four rows of 80 and four more small squares, so four rows of 81. Four rows of 9 × 9 is the same as 18 × 18, because 18 = 2 × 9. So the square of 82 is the square of 80 and the square of 18 added. The same happens for every m.",
+      "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. For whole numbers m > n, the numbers m² − n², 2mn and m² + n² also form one. Why the first rule works, with m = 9: the triple is 18, 80 and 82. Draw a square of side 82 and cut a square of side 80 from its corner. What is left is a border 2 wide: two strips, each 80 long and 2 wide, and a small 2 by 2 square in the corner. That is four rows of 80 and four more small squares, so four rows of 81. Four rows of 9 × 9 is the same as 18 × 18, because 18 = 2 × 9. So the square of 82 is the square of 80 and the square of 18 added. The same happens for every m.",
       "From the even member 2m, halve it to get m. Work out m × m, then take away 1 for m² − 1 and add 1 for m² + 1. With m and n given, put them into the three expressions."
      ],
      "math": [
@@ -42997,7 +43003,7 @@
       {
        "title": "Generating Pythagorean triples by a rule",
        "text": [
-        "Why the rule works, with m = 9: the triple is 18, 80 and 82. Draw a square of side 82 and cut a square of side 80 from its corner. What is left is a border 2 wide: two strips, each 80 long and 2 wide, and a small 2 by 2 square in the corner. That is four rows of 80 and four more small squares, so four rows of 81. Four rows of 9 × 9 is the same as 18 × 18, because 18 = 2 × 9. So the square of 82 is the square of 80 and the square of 18 added. The same happens for every m.",
+        "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. For whole numbers m > n, the numbers m² − n², 2mn and m² + n² also form one. Why the first rule works, with m = 9: the triple is 18, 80 and 82. Draw a square of side 82 and cut a square of side 80 from its corner. What is left is a border 2 wide: two strips, each 80 long and 2 wide, and a small 2 by 2 square in the corner. That is four rows of 80 and four more small squares, so four rows of 81. Four rows of 9 × 9 is the same as 18 × 18, because 18 = 2 × 9. So the square of 82 is the square of 80 and the square of 18 added. The same happens for every m.",
         "From the even member 2m, halve it to get m. Work out m × m, then take away 1 for m² − 1 and add 1 for m² + 1. With m and n given, put them into the three expressions."
        ],
        "math": [
@@ -43070,7 +43076,7 @@
       {
        "title": "Generating Pythagorean triples by a rule",
        "text": [
-        "Why the rule works, with m = 9: the triple is 18, 80 and 82. Draw a square of side 82 and cut a square of side 80 from its corner. What is left is a border 2 wide: two strips, each 80 long and 2 wide, and a small 2 by 2 square in the corner. That is four rows of 80 and four more small squares, so four rows of 81. Four rows of 9 × 9 is the same as 18 × 18, because 18 = 2 × 9. So the square of 82 is the square of 80 and the square of 18 added. The same happens for every m.",
+        "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. For whole numbers m > n, the numbers m² − n², 2mn and m² + n² also form one. Why the first rule works, with m = 9: the triple is 18, 80 and 82. Draw a square of side 82 and cut a square of side 80 from its corner. What is left is a border 2 wide: two strips, each 80 long and 2 wide, and a small 2 by 2 square in the corner. That is four rows of 80 and four more small squares, so four rows of 81. Four rows of 9 × 9 is the same as 18 × 18, because 18 = 2 × 9. So the square of 82 is the square of 80 and the square of 18 added. The same happens for every m.",
         "From the even member 2m, halve it to get m. Work out m × m, then take away 1 for m² − 1 and add 1 for m² + 1. With m and n given, put them into the three expressions."
        ],
        "math": [
@@ -43130,7 +43136,7 @@
       {
        "title": "Generating Pythagorean triples by a rule",
        "text": [
-        "Why the rule works, with m = 9: the triple is 18, 80 and 82. Draw a square of side 82 and cut a square of side 80 from its corner. What is left is a border 2 wide: two strips, each 80 long and 2 wide, and a small 2 by 2 square in the corner. That is four rows of 80 and four more small squares, so four rows of 81. Four rows of 9 × 9 is the same as 18 × 18, because 18 = 2 × 9. So the square of 82 is the square of 80 and the square of 18 added. The same happens for every m.",
+        "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. For whole numbers m > n, the numbers m² − n², 2mn and m² + n² also form one. Why the first rule works, with m = 9: the triple is 18, 80 and 82. Draw a square of side 82 and cut a square of side 80 from its corner. What is left is a border 2 wide: two strips, each 80 long and 2 wide, and a small 2 by 2 square in the corner. That is four rows of 80 and four more small squares, so four rows of 81. Four rows of 9 × 9 is the same as 18 × 18, because 18 = 2 × 9. So the square of 82 is the square of 80 and the square of 18 added. The same happens for every m.",
         "From the even member 2m, halve it to get m. Work out m × m, then take away 1 for m² − 1 and add 1 for m² + 1. With m and n given, put them into the three expressions."
        ],
        "math": [

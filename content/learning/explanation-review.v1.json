@@ -31196,6 +31196,22 @@
       "author": "Claude",
       "commit": "018f39f8a3abe58a49a9d712765361bf64c146c5"
      }
+    },
+    {
+     "contentHash": "sha256:7d92f015776676711bf7b926be7886e9acc8dd4ec4ee9919ab1ba237a36eca85",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-12T14:47:58.451Z",
+      "note": "content changed: the decision on sha256:0aa65a8715cd (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:0aa65a8715cdd90dcce695f73a4c19415614041bd6104b8648a4f563dd5e4ca5"
     }
    ]
   },
@@ -31386,6 +31402,22 @@
       "author": "Claude",
       "commit": "018f39f8a3abe58a49a9d712765361bf64c146c5"
      }
+    },
+    {
+     "contentHash": "sha256:37df0a7d9446710c80d1b62a2d3b0925f9ed9660d7f612666f23bac935399634",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-12T14:47:58.451Z",
+      "note": "content changed: the decision on sha256:3bfcf01694e3 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:3bfcf01694e3b59fa07d0bc4a019dcd25b112f2c626be270c98f95f8345e90ca"
     }
    ]
   },
@@ -31484,6 +31516,22 @@
       "author": "Claude",
       "commit": "018f39f8a3abe58a49a9d712765361bf64c146c5"
      }
+    },
+    {
+     "contentHash": "sha256:5006b90a5721aac5b260a0a7e9ba5f96d26c9442cd0306e50c2508d869b139f0",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-12T14:47:58.451Z",
+      "note": "content changed: the decision on sha256:5c58f27995c3 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:5c58f27995c34bb6e376354b92465b7651f2ee418e56638546989a8b51e8857b"
     }
    ]
   },
@@ -31582,6 +31630,22 @@
       "author": "Claude",
       "commit": "018f39f8a3abe58a49a9d712765361bf64c146c5"
      }
+    },
+    {
+     "contentHash": "sha256:00c4b0426c58d823d58b2e07cf9d9df78281e9c683197bc1e205efe7d258a289",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-12T14:47:58.450Z",
+      "note": "content changed: the decision on sha256:897e11d2425d (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:897e11d2425d52c4e21921aed92f1e246c2da805be37daff5f19fa737eda4862"
     }
    ]
   },
@@ -52376,6 +52440,22 @@
       "author": "Claude",
       "commit": "018f39f8a3abe58a49a9d712765361bf64c146c5"
      }
+    },
+    {
+     "contentHash": "sha256:fc42d5748378942422f323b370aa9e39e8fb14d4326693cf6a5d7114c9adf9e7",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-12T14:47:58.235Z",
+      "note": "content changed: the decision on sha256:d1caf8abed28 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:d1caf8abed28471fb19bda1bd79c2c6c39cf1c9d9e90b23dfc8a343c14d2af5c"
     }
    ]
   },
@@ -57080,6 +57160,22 @@
       "author": "Claude",
       "commit": "018f39f8a3abe58a49a9d712765361bf64c146c5"
      }
+    },
+    {
+     "contentHash": "sha256:29a05e13fd57f32ebe8a8cd0f5fac0cbfef39dbe49431f5ea7d191252689ba3f",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-12T14:47:58.237Z",
+      "note": "content changed: the decision on sha256:ad7fc5c407f7 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:ad7fc5c407f7c81b44d68b448c55e26c9ce0b189660c82349ea2f8469c2db5fe"
     }
    ]
   },
