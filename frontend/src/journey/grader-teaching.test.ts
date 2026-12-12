@@ -9,6 +9,11 @@ import { replayJourney } from "./grader-replay";
 import { checkProvenance } from "./provenance";
 import { checkScenario } from "./scenarios";
 import { usePrerequisiteAfterOwn, useTogether } from "../../../packages/learning/src/intervention";
+import { setExplanationRegistry } from "../../../packages/learning/src/explanation-review";
+import { withoutApprovals } from "./registry-fixtures";
+// These journeys test the gating of unapproved teaching (D1-14, J11, ...): they run with the real approvals undone, so they do
+// not depend on which skills independent review has approved (registry-fixtures.ts).
+setExplanationRegistry(withoutApprovals());
 // These tests are about the pause itself (the hand-over to a person and the bounded way back), reached by a learner who keeps
 // getting one skill wrong. With prereq-after-own@1 on, the module first checks the skills below, which adds questions that
 // these step counts do not expect; the pause that follows when nothing below is open is the same. So the rule is off here, and

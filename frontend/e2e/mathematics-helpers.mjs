@@ -159,7 +159,7 @@ async function answer(page, policy = () => null, { hint = false } = {}) {
   await card.waitFor();
   const qid = await card.getAttribute("data-qid");
   const q = question(qid);
-  const response = policy(qid) ?? q.answer;
+  const response = (await policy(qid)) ?? q.answer;
   if (hint && (await page.getByRole("button", { name: "Show a hint" }).count())) await page.getByRole("button", { name: "Show a hint" }).click();
   if (q.type === "choice") await card.getByRole("radio").nth("ABCD".indexOf(response)).click();
   else await card.getByLabel("Your answer").fill(response);
@@ -172,8 +172,14 @@ async function lesson(page) {
     const tryIt = page.getByRole("button", { name: "Try it" });
     if (await tryIt.count()) {
       const title = await page.locator(".lesson .eyebrow").innerText();
+      // the lesson is recorded as taught (saved), then the screen moves on. That can be straight to another lesson (a skill
+      // below was just taught, so this skill's explanations are given once more: prereq-after-own@1), so the wait is for this
+      // lesson's button to go, not for every lesson to leave the screen
+      const button = await tryIt.elementHandle();
+      const saved = page.waitForResponse((r) => r.request().method() === "POST" && r.url().includes("/events/"));
       await tryIt.click();
-      await page.locator(".lesson").waitFor({ state: "detached" });
+      await saved;
+      await page.waitForFunction((el) => !el.isConnected, button);
       return title;
     }
     await page.getByRole("button", { name: "Next", exact: true }).click();
