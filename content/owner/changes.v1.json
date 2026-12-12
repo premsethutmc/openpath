@@ -4,6 +4,34 @@
  "entries": [
   {
    "date": "2026-12-11",
+   "status": "waiting for approval",
+   "title": "Who wrote each lesson is now traced lesson by lesson from the project history; four approved Class 10 topic lessons are paused until their review is redone",
+   "what": "No lesson's words changed. Each lesson's author (Claude or Codex) is now worked out from the exact project changes that wrote that lesson and everything it was built on, not from the whole pull request it arrived in. Of 1,628 current lessons, 1,263 are confirmed as written by Claude (only Codex may review them) and 5 by Codex (only Claude may review them); 360 have a mixed or unclear history, so neither AI may decide them. Four approved Class 10 topic lessons (two in similar triangles, one in cones and spheres, one in trigonometric ratios) had been approved against a project change that does not exist, so those approvals no longer count and the lessons are paused until Claude reviews them again with your approval. The simulated-learner rehearsal for Classes 4 to 10 is unchanged: Class 10 still recovers 692 of 1,051 in time, the same learners, no new referrals; 15 learners now take one more question on the way (they meet a different first check) and still recover. Recovery now records exactly which lesson version a child was shown, so the review list puts the 73 lessons children actually reach first. Nothing was approved, merged or deployed.",
+   "links": [
+    {
+     "label": "Change log",
+     "href": "/owner/#changes"
+    },
+    {
+     "label": "Class 10 rehearsal",
+     "href": "/owner/#rehearsal"
+    },
+    {
+     "label": "Similar triangles (two paused lessons)",
+     "href": "/year/#try-skill=MATH.geometry.similarity"
+    },
+    {
+     "label": "Cones and spheres (one paused lesson)",
+     "href": "/year/#try-skill=MATH.measurement.cones-spheres"
+    },
+    {
+     "label": "Trigonometric ratios (one paused lesson)",
+     "href": "/year/#try-skill=MATH.trigonometry.ratios"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
    "status": "live",
    "title": "A lesson's first worked example is the kind of question its practice asks",
    "what": "When a lesson works several kinds of question, the first worked example after the idea is now the kind “Practice this concept” asks next. Euclid's lesson opened on the division lemma but practised only HCF; it now opens on an HCF example. Pythagoras opened on the converse; it now opens on finding a side. 85 lessons change their first worked example this way (for example square roots, integer addition, triangle area); every example is still there, in the same order after the first.",

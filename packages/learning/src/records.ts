@@ -37,7 +37,7 @@ export type LearningRecord =
   | (Base & { record: "curriculum"; release: CurriculumRelease })
   | (Base & { record: "attempt"; questionId: string; response: string; activity: LearningActivity; hints: number; solution: boolean; competency: string; context?: string; working?: string[]; assessment?: AttemptAssessment; decision?: ServerDecision; /** timing@1: about how long the question was on screen before this answer, in ms (absent on older records and after a long pause) */ ms?: number })
   // episode (research, deep-recovery@0): the recovery episode that delivered this lesson; absent on every older record
-  | (Base & { record: "teach"; rule: string; strategy: string; competency: string; methodAlignment?: string; episode?: string })
+  | (Base & { record: "teach"; rule: string; strategy: string; competency: string; methodAlignment?: string; episode?: string; /** the exact explanation shown: "<id>@sha256:<hash>" (usage@1) */ explanation?: string })
   | (Base & { record: "topic_session"; academicYear: string; stage: "diagnostic" | "plan"; target: string; minutes?: 15 | 30 | 60; curriculum: { id: string; version: string; hash: string } })
   | (Base & { record: "study_session"; planId:string; revision:number; phase:"start"|"active"|"ended"; time:StudyTime; advice?:StudyAdvice; summary?:StudySummary })
   | (Base & { record: "skip"; target: string })
