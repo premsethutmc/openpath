@@ -5,6 +5,19 @@
   {
    "date": "2026-12-12",
    "status": "waiting for approval",
+   "title": "The first worked example matches practice in every lesson the audit of #535 found",
+   "what": "Follow-up to #535. Sample space now opens on counting choices made in stages (it opened on dice), the kind its practice asks. Large numbers now shows a checked worked example that ends at the number (it stopped at the last period, so it was only a Method). A Class 7 learner's scientific-notation lesson now works a Class 7 question of the kind practice asks (it opened on the reverse kind because its example was a Class 8 question). In 12 lessons, such as angle pairs, rounding and transformations, the first worked example keeps its picture again. Two lessons still open on another kind and are recorded with the reason: linear equations (practice mixes three kinds) and triangle properties (the third angle is taught step by step, not as a worked example).",
+   "links": [
+    {"label": "Sample space", "href": "/year/#try-skill=MATH.probability.sample-space"},
+    {"label": "Large numbers (lakhs and thousands)", "href": "/year/#try-skill=MATH.number.large-numbers"},
+    {"label": "Scientific notation", "href": "/year/#try-skill=MATH.number.scientific-notation"},
+    {"label": "Angle pairs", "href": "/year/#try-skill=MATH.geometry.angle-pairs"},
+    {"label": "Rounding", "href": "/year/#try-skill=MATH.number.rounding"}
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "status": "waiting for approval",
    "title": "Lesson approval no longer depends on Codex: a separate Claude session that did not write a lesson may now approve it",
    "what": "No lesson's words changed. As you decided, the writer still can never approve its own work, but a Claude-written lesson can now be approved by a different Claude session (or by Codex, as before), and only if that session wrote no part of the lesson, including its check questions and anything it was regenerated from. Every Claude change already names the session that made it, so the project history proves who wrote what; an approval counts only if the change that records it names the reviewing session and that session appears nowhere in the lesson's history. The automatic maths and teaching checks must still pass. Of the 1,265 lessons now waiting for review, 1,263 are written by Claude and can be approved by Codex or by any Claude session that did not write them; 2 are written by Codex and can be approved by any Claude session; 356 still have a mixed or unclear history and nobody may approve them. Nothing was approved: the reviews will be done by a fresh Claude session, starting with the 73 lessons children reach in Class 10 recovery. The simulated-learner rehearsal for Classes 4 to 10 is unchanged.",
    "links": [

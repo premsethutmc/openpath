@@ -158,9 +158,12 @@ describe("showcase readiness: each thing said once, solutions checked to the ans
   for (const c of CURATED6) test(`${c}: the first checked worked example is of the family practice is drawn from`, () => {
     const m = mod(c), fam = teachingScopeFor(m).family;
     const blocks = lessonBlocks(m);
-    const checked = blocks.filter((b) => b.role === "worked-example" && b.worked?.verified && b.instance);
-    if (!fam || !checked.some((b) => problemOf(b.instance!)?.family === fam)) return;
-    expect(problemOf(checked[0].instance!)!.family, c).toBe(fam);
+    // practised-first@2: no silent pass. A checked solution carried by the concept counts (relations); a lesson with no checked
+    // solution of the practised family fails here (frontend/src/learning/practised-first.test.ts covers every lesson and grade)
+    const checked = blocks.filter((b) => (b.role === "worked-example" || b.role === "concept") && b.worked?.verified && b.instance);
+    expect(fam, c).toBeTruthy();
+    expect(checked.length, c).toBeGreaterThan(0);
+    expect(problemOf(checked[0].instance!)!.family, c).toBe(fam!);
   }, LONG);
 
   test("Euclid: the explanation is said once and the division table is drawn once, on the worked example", () => {
