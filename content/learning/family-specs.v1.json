@@ -30195,8 +30195,8 @@
     "other-member (procedural): Another member of the triple was given; the question asks for m² + n²."
    ],
    "teach": {
-    "idea": "(m² + 1)² − (m² − 1)² = (2m)², so 2m, m² − 1 and m² + 1 always form a Pythagorean triple. In the same way (m² + n²)² = (m² − n²)² + (2mn)².",
-    "method": "From the even member 2m, halve it to get m, then work out m² − 1 and m² + 1. With m and n given, substitute into the three expressions.",
+    "idea": "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple: the squares of the two smaller numbers add up to the square of the largest. For whole numbers m > n, the numbers m² − n², 2mn and m² + n² also form one.",
+    "method": "From the even member 2m, halve it to get m. Work out m × m, then take away 1 for m² − 1 and add 1 for m² + 1. With m and n given, put them into the three expressions.",
     "alternatives": [
      {
       "id": "check",
@@ -30218,7 +30218,7 @@
      }
     ]
    },
-   "fingerprint": "5dfbe9a6",
+   "fingerprint": "ae50757a",
    "validation": {
     "family": "ahgen",
     "deterministic": {

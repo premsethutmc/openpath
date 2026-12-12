@@ -182,7 +182,20 @@ async function lesson(page) {
       await page.waitForFunction((el) => !el.isConnected, button);
       return title;
     }
-    await page.getByRole("button", { name: "Next", exact: true }).click();
+    // after "Try it" the lesson can stay on screen for a moment while the answer is saved and the next step loads: once it
+    // has gone (no lesson, no button of it), the next step is worked by the caller
+    const next = page.getByRole("button", { name: "Next", exact: true });
+    if (!(await next.count())) {
+      if (!(await page.locator(".lesson").count())) return null;
+      await page.waitForTimeout(250);
+      continue;
+    }
+    try {
+      await next.click({ timeout: 5000 });
+    } catch (e) {
+      if (!(await page.locator(".lesson").count())) return null;
+      throw e;
+    }
   }
 }
 /** Work whatever is on screen (modules and recovery) until nothing is asked; the log says what happened. */

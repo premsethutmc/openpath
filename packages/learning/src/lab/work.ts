@@ -613,6 +613,15 @@ const SHAPES: Shape[] = [
     const m = new RegExp(String.raw`temperature .*? was (${NUM}) °C\. .*? it was (${NUM}) °C\. By how many degrees did the temperature rise`).exec(q.prompt);
     return m ? { value: calc.sub(calc.given(num(m[2])), calc.given(num(m[1]))).v, route: "later − earlier" } : null;
   },
+  // a start, then each rise added and each fall subtracted, in order (a temperature, a lift, a diver: as the rehearsal's aimulti worker)
+  (q, calc) => {
+    const start = new RegExp(String.raw`(?:temperature .*? was|starts at floor|diver is at) (${NUM})`).exec(q.prompt); if (!start) return null;
+    const moves = [...q.prompt.slice(start.index + start[0].length).matchAll(/(risen(?: again)? by|rises|up|fell by|dives down|down) (\d+)/g)];
+    if (moves.length !== 3 || !/What was the temperature|At which floor|Where is she now/.test(q.prompt)) return null;
+    let v = calc.given(num(start[1]));
+    for (const m of moves) v = /fell|down/.test(m[1]) ? calc.sub(v, calc.given(Number(m[2]))) : calc.add(v, calc.given(Number(m[2])));
+    return { value: v.v, route: "start, then each rise and fall in order" };
+  },
   // one is at −15 m, another at 3 m: how much higher (or how far above) is the second
   (q, calc) => {
     const m = new RegExp(String.raw`is at (${NUM}) m[^.]*\. An? \w+ is at (${NUM}) m[^.]*\. How (?:many metres higher|far above)`).exec(q.prompt);

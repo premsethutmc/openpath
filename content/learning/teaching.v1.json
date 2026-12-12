@@ -1275,7 +1275,7 @@
    "kind": "card",
    "competency": "MATH.algebra.quadratic-graphs",
    "title": "Solve quadratics graphically",
-   "hash": "d2b6f415",
+   "hash": "3d268683",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -2518,7 +2518,7 @@
    "kind": "card",
    "competency": "MATH.geometry.similarity",
    "title": "Apply triangle similarity",
-   "hash": "bd67c2f3",
+   "hash": "dc0d0aab",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3779,7 +3779,7 @@
    "kind": "card",
    "competency": "MATH.number.fraction-multiply",
    "title": "Multiply fractions by whole numbers",
-   "hash": "3cc3ad0d",
+   "hash": "5fe4b34b",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4045,7 +4045,7 @@
    "kind": "card",
    "competency": "MATH.number.multi-multiplication",
    "title": "Multiply multi-digit numbers",
-   "hash": "31c4b1e8",
+   "hash": "383d23eb",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5260,7 +5260,7 @@
    "kind": "card",
    "competency": "MATH.sets-relations.function-types",
    "title": "Classify functions as one-one, onto or bijective",
-   "hash": "d79ae38d",
+   "hash": "bcd042c0",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5656,7 +5656,7 @@
    "kind": "card",
    "competency": "MATH.trigonometry.heights-distances",
    "title": "Solve height and distance problems",
-   "hash": "64ccf64f",
+   "hash": "bf8ce4e9",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -11980,7 +11980,7 @@
    "kind": "help",
    "competency": "MATH.geometry.pythagoras",
    "title": "Generating Pythagorean triples by a rule",
-   "hash": "b8886581",
+   "hash": "a3ce31b3",
    "source": "rule",
    "from": "steps",
    "classes": [
