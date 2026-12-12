@@ -133,10 +133,10 @@ describe("matrix multiplication: a sign slip in one product", () => {
   });
   test("after the lesson: helped practice, then the same kind of product alone and right", () => {
     // the sign-table lesson (the worked steps fail their teaching checks): (−2) × (−9) − (−45) ÷ 9 = 18 + 5 = 23;
-    // its own check (−9) × 4 − (−42) ÷ 3 = −36 + 14 = −22 has the slipped one-negative product; 9 × 9 − (−48) ÷ 6 = 81 + 8 = 89
+    // its own check (−5) × 8 − (−32) ÷ (−2) = −40 − 16 = −56 has the slipped one-negative product; 9 × 9 − (−48) ÷ 6 = 81 + 8 = 89
     // (#500: no longer −13 × (−9), a product of two negatives that comes out right even with the sign slip)
     expect(rows.slice(4, 7).map((r) => [r.phase, r.qid, r.response, r.right, r.active])).toEqual([
-      ["guided", "gen:aiintx:1,-2,-9,-45,9", "23", true, IM], ["check", "gen:aiintx:1,-9,4,-42,3", "-22", true, IM], ["verify", "gen:aiintx:1,9,9,-48,6", "89", true, IM]]);
+      ["guided", "gen:aiintx:1,-2,-9,-45,9", "23", true, IM], ["check", "gen:aiintx:1,-5,8,-32,-2", "-56", true, IM], ["verify", "gen:aiintx:1,9,9,-48,6", "89", true, IM]]);
     expect(independent(rows[4])).toBe(false); // helped: it does not count as shown alone
     expect(independent(rows[6])).toBe(true);
     expect(rows.slice(4, 7).every((r) => r.fired?.length === 0)).toBe(true);
