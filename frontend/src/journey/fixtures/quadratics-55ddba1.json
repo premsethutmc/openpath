@@ -1,0 +1,57 @@
+{
+ "note": "Real-content regression fixtures: MATH.algebra.quadratics#both_factors and #requested_quantity exactly as at the audited revision 55ddba1cc02f94e945550fb3c538851d3251d7d5 (PR #529), with their registered hashes and verified authorship. Used by review-status-policy.test.ts only; no review decision is recorded anywhere.",
+ "auditedRevision": "55ddba1cc02f94e945550fb3c538851d3251d7d5",
+ "competency": "MATH.algebra.quadratics",
+ "strategies": [
+  {
+   "contentHash": "sha256:2237f2422431965f776d0b71376415375a82192571af0cc6fbd7fa4739acb6a5",
+   "author": "Codex",
+   "authorCommit": "abd64dc3f8696e032fba85bbb1078793c904e845",
+   "strategy": {
+    "id": "both_factors",
+    "requiresEducatorApproval": true,
+    "title": "Set each factor equal to zero",
+    "kind": "conceptual",
+    "needs": [],
+    "screens": [
+     {
+      "role": "worked-example",
+      "instance": "gen:auqsplit:1,-1,2,-3",
+      "title": "Both factors can give a root",
+      "text": [
+       "The equation 2x² − 5x + 3 = 0 factors as (x − 1)(2x − 3) = 0. A product is zero if either factor is zero.",
+       "From x − 1 = 0 we get x = 1. From 2x − 3 = 0 we get x = 3/2. Each value makes the original product zero, so give both."
+      ]
+     }
+    ],
+    "guided": "gen:auqsplit:3,-1,6,7",
+    "check": "gen:auqsplit:2,1,2,3"
+   }
+  },
+  {
+   "contentHash": "sha256:c107b5551a23e3b7385e2afc344de1d80aa9426315d20a37bf2b047c70717aed",
+   "author": "Codex",
+   "authorCommit": "abd64dc3f8696e032fba85bbb1078793c904e845",
+   "strategy": {
+    "id": "requested_quantity",
+    "requiresEducatorApproval": true,
+    "title": "Match the root to the quantity requested",
+    "kind": "conceptual",
+    "needs": [],
+    "screens": [
+     {
+      "role": "worked-example",
+      "instance": "gen:auqwp:1,24,8,1",
+      "title": "Which age does the unknown represent?",
+      "text": [
+       "Let x be the brother’s age. Vikram is eight years older, so his age is x + 8. The product gives x(x + 8) = 768.",
+       "Factoring gives (x − 24)(x + 32) = 0. An age must be positive, so x = 24. Vikram is 32, but the question asks for his brother’s age, 24."
+      ]
+     }
+    ],
+    "guided": "gen:auqwp:3,30,8,1:mc",
+    "check": "gen:auqwp:1,27,6,1"
+   }
+  }
+ ]
+}

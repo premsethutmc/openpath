@@ -1,6 +1,6 @@
 {
  "schema": "explanation-review@1",
- "note": "The explanation-review registry (explanation-review@1, packages/learning/src/explanation-review.ts), maintained with packages/learning/scripts/explanation-review.ts. One record per explanation; each decision applies to one exact content revision (sha256). Independent AI decisions require the other authorised AI, verified authorship for the exact revision, and passing teaching checks. Automated screening alone is not approval.",
+ "note": "The explanation-review registry (explanation-review@1, packages/learning/src/explanation-review.ts), maintained with packages/learning/scripts/explanation-review.ts. One record per explanation; each decision applies to one exact content revision (sha256). Independent AI decisions require the other authorised AI and verified authorship for the exact revision; only an approval also requires passing teaching checks, and content the checks confirm wrong (claim-false, result-mismatch) is blocked. Automated screening alone is not approval.",
  "reviewers": [
   {
    "id": "Claude",

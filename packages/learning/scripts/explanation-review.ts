@@ -10,7 +10,10 @@
  *                               unsafe → blocked. Screening is never an approval.
  *   … decide <id> --status <approved|revision_required|demo_only|blocked> --reviewer <authorised id> --note "<what was checked>"
  *                               an independent AI decision adds --author, --author-commit and --hash; it is refused unless
- *                               verifiedAuthorship() accepts the revision with git history traced again ([--ref HEAD]). List reviewers in
+ *                               verifiedAuthorship() accepts the revision with git history traced again ([--ref HEAD]). Only
+ *                               approved needs passing teaching checks; revision_required/demo_only may be recorded on content whose
+ *                               checks are incomplete; content the checks confirm wrong (claim-false, result-mismatch) is refused
+ *                               unless --status blocked. List reviewers in
  *                               "reviewers" (added by a reviewed change from the product owner, never by this tool).
  *                               Claude deciding a Claude-written revision adds --session <its own session id> (independent-session@1,
  *                               scripts/review-independence.ts): refused when that session wrote any commit of the revision's lineage.
@@ -27,7 +30,7 @@ import { teachingEligibility } from "../src/teaching-contract";
 import { modules } from "../src/content";
 import { gitIn, recordedLineages, traceLineage } from "./authorship-lineage";
 import { lineageSessions, verifyIndependence } from "./review-independence";
-import { addressedMisconception, approvalDigest, verifiedAuthorship, sessionId, chapterExplanation, contentHash, explanationBlocklist, explanationId, isMisconceptionSpecific, validateRegistry, type Blocklist, type ExplanationRegistry, type ExplanationRevision, type ReviewStatus } from "../src/explanation-review";
+import { addressedMisconception, approvalDigest, verifiedAuthorship, sessionId, chapterExplanation, confirmedUnsafe, contentHash, explanationBlocklist, explanationId, isMisconceptionSpecific, validateRegistry, type Blocklist, type ExplanationRegistry, type ExplanationRevision, type ReviewStatus } from "../src/explanation-review";
 
 const root = join(import.meta.dirname, "../../..");
 const file = join(root, "content/learning/explanation-review.v1.json");
@@ -37,7 +40,7 @@ const loadBlock = (): Blocklist => JSON.parse(readFileSync(blockFile, "utf8"));
 const saveBlock = (b: Blocklist) => writeFileSync(blockFile, JSON.stringify({ ...b, note: BLOCK_NOTE }, null, 1) + "\n");
 /** Every explanation of every module: its strategies and its concept section. */
 const explanations = () => modules.flatMap((m) => [...m.strategies, ...(m.chapter.length ? [chapterExplanation(m)] : [])].map((s) => ({ m, s })));
-const NOTE = "The explanation-review registry (explanation-review@1, packages/learning/src/explanation-review.ts), maintained with packages/learning/scripts/explanation-review.ts. One record per explanation; each decision applies to one exact content revision (sha256). Independent AI decisions require the other authorised AI, verified authorship for the exact revision, and passing teaching checks. Automated screening alone is not approval.";
+const NOTE = "The explanation-review registry (explanation-review@1, packages/learning/src/explanation-review.ts), maintained with packages/learning/scripts/explanation-review.ts. One record per explanation; each decision applies to one exact content revision (sha256). Independent AI decisions require the other authorised AI and verified authorship for the exact revision; only an approval also requires passing teaching checks, and content the checks confirm wrong (claim-false, result-mismatch) is blocked. Automated screening alone is not approval.";
 const load = (): ExplanationRegistry => JSON.parse(readFileSync(file, "utf8"));
 const save = (r: ExplanationRegistry) => writeFileSync(file, JSON.stringify({ ...r, note: NOTE }, null, 1) + "\n");
 const now = () => new Date().toISOString();
@@ -130,7 +133,10 @@ if (cmd === "sync") {
     if (!v.eligible) throw new Error(`Independent review refused: ${v.problems.join("; ")}`);
     cur.authorshipEvidence = sealed.authorshipEvidence;
     if (sealed.contributors) cur.contributors = sealed.contributors; else delete cur.contributors;
+    // only a positive approval needs passing teaching checks; confirmed unsafe content is blocked, never an ordinary revision
     if (status === "approved" && !teachingEligibility(m, s).eligible) throw new Error("Automatic teaching checks failed");
+    const unsafe = confirmedUnsafe(m, s);
+    if (status !== "blocked" && unsafe.length) throw new Error(`Automatic teaching checks confirm unsafe content (${unsafe.join("; ")}): record --status blocked`);
     const at = now();
     delete cur.reviewerSession;
     Object.assign(cur, { status, reviewerRole: "ai-reviewer", reviewer, reviewedAt: at, ...(reviewerSession ? { reviewerSession } : {}),
