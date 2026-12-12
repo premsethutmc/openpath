@@ -6739,6 +6739,7 @@
      "scope": {
       "family": "fmulw"
      },
+     "buildsOnPrerequisites": true,
      "screens": [
       {
        "title": "What 5 × 2/7 means",
@@ -6768,13 +6769,15 @@
        "text": [
         "Multiply the top (the number of pieces) by the whole number.",
         "Keep the bottom (the size of each piece) the same.",
-        "10 pieces that are each one seventh are written 10/7."
+        "10 pieces that are each one seventh are written 10/7.",
+        "10/7 is also 10 ÷ 7. Share 10 wholes equally among 7 children: cut each whole into 7 equal pieces and give each child one piece of every whole. Each child gets 10 pieces, each one seventh, which is 10/7."
        ],
        "math": [
         "5 × 2/7 = ?",
         "Top: 5 × 2 = 10",
         "Bottom: stays 7",
-        "So 5 × 2/7 = 10/7"
+        "So 5 × 2/7 = 10/7",
+        "10 ÷ 7 = 10/7 (each of 7 children gets 10 sevenths)"
        ]
       },
       {
@@ -6820,6 +6823,7 @@
      "scope": {
       "family": "mmul"
      },
+     "buildsOnPrerequisites": true,
      "screens": [
       {
        "title": "Split the number into tens and ones",
@@ -6847,7 +6851,7 @@
        "text": [
         "Multiply the tens by 5. 5 lots of 2 tens is 10 tens, which is 100.",
         "Multiply the ones by 5. 5 lots of 5 ones is 25.",
-        "Add the two answers. The 25 is 2 tens and 5 ones, so its 2 tens join the 10 tens: 12 tens and 5 ones is 125."
+        "Add the two answers. The 25 is 2 tens and 5 ones. Its 2 tens join the 10 tens. That makes 12 tens and 5 ones, which is 125."
        ],
        "math": [
         "25 × 5 = ?",
