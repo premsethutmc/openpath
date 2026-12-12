@@ -202,7 +202,7 @@ export interface AuthorshipCheck {
  * A well-formed commit SHA and matching registry fields are not proof: without the seal the answer is no. The app
  * (approval integrity) checks the seal; the lineage behind it is checked wherever it can be read.
  */
-export function verifiedAuthorship(id: string, rev: Pick<ExplanationRevision, "contentHash" | "authorship" | "authorshipEvidence" | "authorshipUnresolved">, o: AuthorshipCheck = {}): VerifiedAuthorship {
+export function verifiedAuthorship(id: string, rev: Pick<ExplanationRevision, "contentHash" | "authorship" | "authorshipEvidence" | "authorshipUnresolved" | "contributors">, o: AuthorshipCheck = {}): VerifiedAuthorship {
   const problems: string[] = [];
   const a = rev.authorship, e = rev.authorshipEvidence;
   if (rev.authorshipUnresolved) problems.push(`authorship unresolved: ${rev.authorshipUnresolved.reason}`);
