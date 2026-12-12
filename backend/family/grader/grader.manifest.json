@@ -14,7 +14,7 @@
   "research/geometry-reasoner/geometry_reasoner/worker.py": "88580574b3f3ee656c51918f822cc8c27d2454ce71ef965e5074420607c26b51"
  },
  "entry": "packages/learning/src/server-grader.ts",
- "sha256": "42785e4d03fa562ef3f1de64d757c7dc10d5912494e1e43ae9e4cc5f35dd2931",
+ "sha256": "5f0daf00de81af49123816ed834ba12a9cfb59ea68e5ec7d099b687bb44250e6",
  "inputs": {
   "content/english/framework/en-0.2.0.json": "29d5e2f911093de7d2eb78e2e8f2259512f5559f8b1d999f5545c084094f5031",
   "content/learning/competency-additions.v1.json": "2f85fc98f562c664f5accc0760f82614cab897c1917126ef3fdb6752c2b3d0be",
@@ -110,7 +110,7 @@
   "content/learning/curricula/tn-samacheer-mathematics-grade-9.v1.0.0.json": "71c740381b83949c3311f315609646f37adc4ce3cd8f8a0116d443412a684779",
   "content/learning/curricula/tn-samacheer-mathematics-grade-9.v1.1.0.json": "ad5a8fd8d2b87f71f29c9e96d958efb86412ada62b66d70f4a2b5b6d194e9963",
   "content/learning/explanation-blocklist.v1.json": "117b86561dcfa1f7225cdc83f3a1c868a2d8141f62029d0bc5f5b50dd5b21fa0",
-  "content/learning/explanation-review.v1.json": "3606217cbeca1abdf362eb58db1e62468ea526f2e98bb632f489d7dcefe41af7",
+  "content/learning/explanation-review.v1.json": "e4fc6bbf25fd1782d0cd3b62f86aaec1b787b20f8b8cc86309172d3d9d3b9dd8",
   "content/learning/form-rules.v1.json": "080134b795b0f174443e6a716f87e24c9184bc1f481db7a89fe1454c1a1b5083",
   "content/learning/goals.v1.json": "ce68e02e772b6944ee20ab45186ec070da33f64af6b7aa81ab32b87af9f55dcf",
   "content/learning/grading-certifications.v1.json": "79e4144eb331173f070c9fa09826a7414856523dbd8ffdb09e78c6b629cd08a7",
@@ -219,7 +219,7 @@
   "packages/learning/src/evidence.ts": "0faadebe80160221245629e30fe37addb2d461a6db37f63de469613fa582d76f",
   "packages/learning/src/exact-e5.ts": "cb6811fdacee8f3fdcd0fa008648d0e71db4612f59e9b180b15472721bdf500e",
   "packages/learning/src/exact/rational.ts": "d77f86970d46ccf137d86a40ae12c4a484503a4905bfb5e66f6fd722b6cf19ea",
-  "packages/learning/src/explanation-review.ts": "4a6478490c1969d69ee5258192db9cdd3e811f75cc8d73ac06a89c1fddf2ee7c",
+  "packages/learning/src/explanation-review.ts": "7864790ddcd8bd6827e054bf26a1258882365535bee30bd2231fcd935d4a5c2b",
   "packages/learning/src/extract.ts": "f138d21ac65ea11a565e363066d406c2dfb9fa56993b56eeb0a9945594847142",
   "packages/learning/src/fam/b01.ts": "53dcb153f6a53b91aeebf1993abdb119eabfb29b6156a221382ddc016da4811e",
   "packages/learning/src/fam/b02.ts": "f701a9eabf3ea8509d1d63efe961a28c0ec30690b228801177c9faad71a8e589",
