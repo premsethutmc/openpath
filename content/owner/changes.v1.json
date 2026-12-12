@@ -4,6 +4,19 @@
  "entries": [
   {
    "date": "2026-12-12",
+   "status": "waiting for approval",
+   "title": "The first worked example matches practice in every lesson the audit of #535 found",
+   "what": "Follow-up to #535. Sample space now opens on counting choices made in stages (it opened on dice), the kind its practice asks. Large numbers now shows a checked worked example that ends at the number (it stopped at the last period, so it was only a Method). A Class 7 learner's scientific-notation lesson now works a Class 7 question of the kind practice asks (it opened on the reverse kind because its example was a Class 8 question). In 12 lessons, such as angle pairs, rounding and transformations, the first worked example keeps its picture again. Two lessons still open on another kind and are recorded with the reason: linear equations (practice mixes three kinds) and triangle properties (the third angle is taught step by step, not as a worked example).",
+   "links": [
+    {"label": "Sample space", "href": "/year/#try-skill=MATH.probability.sample-space"},
+    {"label": "Large numbers (lakhs and thousands)", "href": "/year/#try-skill=MATH.number.large-numbers"},
+    {"label": "Scientific notation", "href": "/year/#try-skill=MATH.number.scientific-notation"},
+    {"label": "Angle pairs", "href": "/year/#try-skill=MATH.geometry.angle-pairs"},
+    {"label": "Rounding", "href": "/year/#try-skill=MATH.number.rounding"}
+   ]
+  },
+  {
+   "date": "2026-12-12",
    "status": "live",
    "commit": "f0bc54b9d60dec7a7a9a819f51e1976960f75cac",
    "pr": 538,

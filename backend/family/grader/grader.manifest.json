@@ -14,7 +14,7 @@
   "research/geometry-reasoner/geometry_reasoner/worker.py": "88580574b3f3ee656c51918f822cc8c27d2454ce71ef965e5074420607c26b51"
  },
  "entry": "packages/learning/src/server-grader.ts",
- "sha256": "47049b2b60f2a1c1387ed6762129baa2d3984b9e0e274c3bd877da6d76d34d5b",
+ "sha256": "42785e4d03fa562ef3f1de64d757c7dc10d5912494e1e43ae9e4cc5f35dd2931",
  "inputs": {
   "content/english/framework/en-0.2.0.json": "29d5e2f911093de7d2eb78e2e8f2259512f5559f8b1d999f5545c084094f5031",
   "content/learning/competency-additions.v1.json": "2f85fc98f562c664f5accc0760f82614cab897c1917126ef3fdb6752c2b3d0be",
@@ -125,7 +125,7 @@
   "content/learning/review.v1.json": "8fedaa89f7d71b23881be4293660c75c2df0781d7e8a0f5b6fef5b1e260f54c4",
   "content/learning/screen-corrections.v1.json": "081a599b51bd29d5d6c5e56e73c2bcb7388d4646325260a65f32d1f7d56d8828",
   "content/learning/showcase-grade10.v1.json": "68f993d4546bd2be88eb63d4c3a6edc8ab46c59fc2bfefd0deff3e8a0a32dbd5",
-  "content/learning/teaching-contract-exemptions.v1.json": "894f4ca70a631fe2f9b2c33187630b6ce5443fb90b4d6ddc0914875ca0d1dce8",
+  "content/learning/teaching-contract-exemptions.v1.json": "b983c9674e58fa6fac41b3583bf761e6fc4cb0bbb7dc35f9e388d049226946a6",
   "content/learning/teaching-scope-grade5.v1.json": "946199ee73d9b3d81252de631c2be090f703d8a63ea10dd48001e0c6fef11b12",
   "content/learning/teaching-scope-grade7.v1.json": "a34edba408ed257da707d6c97e88f3505bcba7a4fded2a71388ed6cdf3333c19",
   "content/learning/teaching-scope-grade8.v1.json": "0dc0d2295b37037da4d2966656fe9b9ba4016e01c8e0d3d6439bd66d5b3cf47f",
@@ -356,7 +356,7 @@
   "packages/learning/src/symbolic-domain.ts": "6f6284a39e637a907160ad5a17219a91970c0ec9dc637e9405ffe9bfac5880c6",
   "packages/learning/src/symbolic-equivalence.ts": "909857c3d33d52535b0b91057c74896a20a9304bfd9f0f38a804b8d51248fb12",
   "packages/learning/src/tally.ts": "9b827fdf3ea658fa0e174678ce91a32cc04263a3efe1d336126e3bfe9e905791",
-  "packages/learning/src/teaching-contract.ts": "7b0f556e2cdf058b65ebe1a315bd93a5bd6222eb24e0cf4940c621145d396e52",
+  "packages/learning/src/teaching-contract.ts": "aa1658271dbbd6e9a748fe4e524de30a0e8046b39263a5259026dc3c84d7cfa6",
   "packages/learning/src/teaching-exposure.ts": "0de322e1501780c367654f3f298c237aeecbad2feeb86ce2feaf73d826c087c9",
   "packages/learning/src/teaching-presentation.ts": "71208a14330ea40aff1da396e0dad09735fbe28c3c13e25c6a282e9872e4706f",
   "packages/learning/src/tiles.ts": "c4b2e603cc6c95bc5febacb447a1490f31cd0ee7862fcef3cfd7b7a1380a56a9",
