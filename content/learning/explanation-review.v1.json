@@ -8469,15 +8469,18 @@
     },
     {
      "contentHash": "sha256:6002d64f862af7adca046456807dc68c599cb68c3198efe880aa7745642f5d54",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-29T10:59:11.317Z",
-      "note": "content changed: the decision on sha256:89ce3ef2bbd4 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T22:29:38.769Z",
+      "note": "Maths correct (4x + 4y = −20 ×2 → 8x + 8y = −40; 2x + 3y = −12 ×4 → 8x + 12y = −48; −4y = 8, y = −2; 4x − 8 = −20, x = −3; guided x − y = 1, x − 3y = 7 → (−2, −3); check x + 3y = 1, x − y = 1 → (1, 0), option C). Faults (standard 3): the lesson is 'Substitution' and its text says make x the subject and put it into the other equation, but the worked example solves by elimination (multiply both equations to match the x coefficients, then subtract); substitution is never shown (e.g. x = −5 − y from the first, 2(−5 − y) + 3y = −12, y = −2). The line 'Subtract: −4y = 8, so y = −2' repeats the previous step. No slip is named, so standard 4 cannot be checked.",
+      "ref": "f37a3fde5d8d30e2ddb98e2b1323a5c02d219efc"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (4x + 4y = −20 ×2 → 8x + 8y = −40; 2x + 3y = −12 ×4 → 8x + 12y = −48; −4y = 8, y = −2; 4x − 8 = −20, x = −3; guided x − y = 1, x − 3y = 7 → (−2, −3); check x + 3y = 1, x − y = 1 → (1, 0), option C). Faults (standard 3): the lesson is 'Substitution' and its text says make x the subject and put it into the other equation, but the worked example solves by elimination (multiply both equations to match the x coefficients, then subtract); substitution is never shown (e.g. x = −5 − y from the first, 2(−5 − y) + 3y = −12, y = −2). The line 'Subtract: −4y = 8, so y = −2' repeats the previous step. No slip is named, so standard 4 cannot be checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -8485,7 +8488,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "f37a3fde5d8d30e2ddb98e2b1323a5c02d219efc"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:1a075ddd791badcdfb91cb8a7e3a6c12e6d73d1cb6da29722be0b421f49998ba"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:eaf11c7fe4bc7328a8c9aa6d270a92bb6367f86716985227407950a1b3304a61"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T22:29:38.769Z",
+     "reviewerSession": "session_014AeEbTdouo1Rt7QvViiDfP"
     }
    ]
   },
@@ -13381,15 +13402,18 @@
     },
     {
      "contentHash": "sha256:f000f631dfb8e252055f16fc5042b2e0090dfb7ac086d9e1e10396f972f8d40d",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-30T16:14:10.534Z",
-      "note": "content changed: the decision on sha256:40687535a518 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T22:29:52.210Z",
+      "note": "Maths correct (−k/4 = −6, −k = −24, k = 24; guided 36 + 6k + 12 = 0, k = −8; check k/3 = −6, k = −18). Faults (standard 3): only the sum relation is worked; the guided question needs substituting a zero (6² + 6k + 12 = 0) and the check needs product = c/a, and neither step is shown; it never says why sum = −b/a and product = c/a; no slip is named (taking product as −c/a gives 18), so standard 4 cannot be checked.",
+      "ref": "a9c2e0c0bb60584978c7784e515169ccffdc24f8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (−k/4 = −6, −k = −24, k = 24; guided 36 + 6k + 12 = 0, k = −8; check k/3 = −6, k = −18). Faults (standard 3): only the sum relation is worked; the guided question needs substituting a zero (6² + 6k + 12 = 0) and the check needs product = c/a, and neither step is shown; it never says why sum = −b/a and product = c/a; no slip is named (taking product as −c/a gives 18), so standard 4 cannot be checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -13397,7 +13421,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "a9c2e0c0bb60584978c7784e515169ccffdc24f8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:0a56671c0dfcc2ff4100f3fe5baf62968415c56c55716e7f891b0d2225038402"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXv5KQcppsmiVBA7Jx",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:abd5dacf1001851e3f46672f21e8e38530a4ad1bd645fabb445224ec4092d242"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T22:29:52.210Z",
+     "reviewerSession": "session_014AeEbTdouo1Rt7QvViiDfP"
     }
    ]
   },
@@ -14193,22 +14235,42 @@
    "revisions": [
     {
      "contentHash": "sha256:65dea5334eec7bafd561b818995aade85e00baf20f17a7cd845c07bec79c2355",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.166Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T22:29:42.336Z",
+      "note": "Maths correct as far as it goes (instance x² + 2x + 5: D = 4 − 20 = −16, 0 solutions; guided x² + 10x − 19: D = 100 + 76 = 176, 2; check x² − 2x − 2: D = 4 + 8 = 12, 2). Faults: (standard 1/6) the lesson is 'Picture the parabola' but no picture is shown: the three cases (crosses twice, touches, stays above) need a scene or figure; (standard 3) the discriminant b² − 4c is never written and never worked for any equation, nor which sign gives which case; (standard 4) the guided and check answers are both 2, so a child who always answers 2 passes; no slip is named.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct as far as it goes (instance x² + 2x + 5: D = 4 − 20 = −16, 0 solutions; guided x² + 10x − 19: D = 100 + 76 = 176, 2; check x² − 2x − 2: D = 4 + 8 = 12, 2). Faults: (standard 1/6) the lesson is 'Picture the parabola' but no picture is shown: the three cases (crosses twice, touches, stays above) need a scene or figure; (standard 3) the discriminant b² − 4c is never written and never worked for any equation, nor which sign gives which case; (standard 4) the guided and check answers are both 2, so a child who always answers 2 passes; no slip is named."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:23b83e4ade112127fdb480020cd5651487cab1e739b9050132751116281c1a2b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:e8a1520ee47e94d11dada787edb43eedd561d4b75fe15948f609a14bb8f74f7d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T22:29:42.336Z",
+     "reviewerSession": "session_014AeEbTdouo1Rt7QvViiDfP"
     }
    ]
   },
@@ -14223,22 +14285,42 @@
    "revisions": [
     {
      "contentHash": "sha256:48d0f8c9f4871a07fb7eb326fa7b2de734ef3ea774dbdfb739711624b1cc8b8e",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.166Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T22:29:44.012Z",
+      "note": "Arithmetic correct (16 − (−20) = 36; (−4)² = 16; guided x² + 10x − 18: 100 + 72 = 172, 2; check x² − 10x + 20: 100 − 80 = 20, 2; squaring −10 as −100 would give 0, so that slip is caught). Fault (standard 3): the sign facts are never connected to the discriminant: b² − 4ac is not written, the equation that gives 16 − (−20) (e.g. x² + 4x − 5) is not shown, and the rule from the sign of the discriminant to 0, 1 or 2 solutions, which both questions need, is not stated.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Arithmetic correct (16 − (−20) = 36; (−4)² = 16; guided x² + 10x − 18: 100 + 72 = 172, 2; check x² − 10x + 20: 100 − 80 = 20, 2; squaring −10 as −100 would give 0, so that slip is caught). Fault (standard 3): the sign facts are never connected to the discriminant: b² − 4ac is not written, the equation that gives 16 − (−20) (e.g. x² + 4x − 5) is not shown, and the rule from the sign of the discriminant to 0, 1 or 2 solutions, which both questions need, is not stated."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:f51f0d4b3444131d1d9973b11800b9d272b188ef446a41942c99cd769459ec0c"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:b8a381293d3e88e1b053cdad0c6ebc9a24a660e26d9436c03f0a2ab911aecc37"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T22:29:44.012Z",
+     "reviewerSession": "session_014AeEbTdouo1Rt7QvViiDfP"
     }
    ]
   },
@@ -15094,15 +15176,18 @@
     },
     {
      "contentHash": "sha256:1bceb508e85e36a753467fa07aae2a53e8e83d2b49f4d2d586f0c4380465e8ff",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.339Z",
-      "note": "content changed: the decision on sha256:cc3d068793ce (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T22:29:54.539Z",
+      "note": "Maths correct (7 × 1 = 7; guided 6 ÷ 3 = 2; check 3 × 2 = 6, option A; adding gives 5, option C). Faults: (standard 1/6) the lesson is 'Draw the pairs as a grid' but no grid is shown (no scene or widget with A down the side and B along the top); (standard 3) the example has n(B) = 1, a single column, so it does not show why the count is rows × columns; the guided question needs the reverse step (6 ÷ 3), which is never shown; 'a relation is a choice of cells to tick' is never shown either.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (7 × 1 = 7; guided 6 ÷ 3 = 2; check 3 × 2 = 6, option A; adding gives 5, option C). Faults: (standard 1/6) the lesson is 'Draw the pairs as a grid' but no grid is shown (no scene or widget with A down the side and B along the top); (standard 3) the example has n(B) = 1, a single column, so it does not show why the count is rows × columns; the guided question needs the reverse step (6 ÷ 3), which is never shown; 'a relation is a choice of cells to tick' is never shown either."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -15110,7 +15195,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:53a9b6e4d59d831e843e116edea6ceea277963175a3f0525888fbf7fa117911c"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:1dba9d12b245129c0d3cc1baca68185a25b0467085ea61cbdf3da80af317aa6a"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T22:29:54.539Z",
+     "reviewerSession": "session_014AeEbTdouo1Rt7QvViiDfP"
     }
    ]
   },
@@ -24808,15 +24911,18 @@
     },
     {
      "contentHash": "sha256:ba26fc70215823d46ce8428848da3c890cf8b361f503b33e0cfc49c37b848e14",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-01T16:03:12.816Z",
-      "note": "content changed: the decision on sha256:0c86ee0ea334 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T22:29:57.342Z",
+      "note": "Maths correct (y₂ − y₃ = −3, y₃ − y₁ = 5, y₁ − y₂ = −2; 3 + 15 + 2 = 20, area 10; guided −3(−6) + 2(4) + (−1)(2) = 24, area 12; check −1(−5) + 1(8) + 0 = 13, area 13/2; forgetting to halve gives 13). Faults (standard 3): the formula Area = ½ |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| is never written before it is used (it appears only as the sum line), and the lesson never says why it works or why the absolute value is needed; 'Add the three products' is repeated as two lines; which vertex is (x₁, y₁) is not said.",
+      "ref": "cc93a63a826cffee49bd702811c82a21ee305520"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (y₂ − y₃ = −3, y₃ − y₁ = 5, y₁ − y₂ = −2; 3 + 15 + 2 = 20, area 10; guided −3(−6) + 2(4) + (−1)(2) = 24, area 12; check −1(−5) + 1(8) + 0 = 13, area 13/2; forgetting to halve gives 13). Faults (standard 3): the formula Area = ½ |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)| is never written before it is used (it appears only as the sum line), and the lesson never says why it works or why the absolute value is needed; 'Add the three products' is repeated as two lines; which vertex is (x₁, y₁) is not said."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -24824,7 +24930,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "cc93a63a826cffee49bd702811c82a21ee305520"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:d77097153968dcda1c266307ede2c65cd2ea9fb39715c26b6322496f981baa7f"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbWYkei9KAC3yLAqSfb",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:6641b5d7d0e3f58a7b2cc067806116141f20aa469491ff4bfe8cc19b4773035f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T22:29:57.342Z",
+     "reviewerSession": "session_014AeEbTdouo1Rt7QvViiDfP"
     }
    ]
   },
@@ -27685,22 +27810,42 @@
    "revisions": [
     {
      "contentHash": "sha256:9035d23ad19f841c79abf01e8c22ee5975f043e7fd922e75d5f6648778126090",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.736Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T22:29:59.370Z",
+      "note": "Maths correct (Menelaus: 3/2 × 4/1 = 6, so AF/FB = 1/6; guided 2/5 × 2/5 = 4/25, AF : FB = 25 : 4; check Ceva 5/2 × 3/5 = 3/2, AF : FB = 2 : 3, option A; the product slip gives 3 : 2, option B, so it is caught). Faults (standard 3): no working is shown (3/2 × 4 = 6, then the reciprocal); the theorem is not written in its order round the triangle ((AF/FB)(BD/DC)(CE/EA) = 1), and the check uses Ceva (concurrent lines), which the lesson never names or says has the same product rule; it never says why the product is 1.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (Menelaus: 3/2 × 4/1 = 6, so AF/FB = 1/6; guided 2/5 × 2/5 = 4/25, AF : FB = 25 : 4; check Ceva 5/2 × 3/5 = 3/2, AF : FB = 2 : 3, option A; the product slip gives 3 : 2, option B, so it is caught). Faults (standard 3): no working is shown (3/2 × 4 = 6, then the reciprocal); the theorem is not written in its order round the triangle ((AF/FB)(BD/DC)(CE/EA) = 1), and the check uses Ceva (concurrent lines), which the lesson never names or says has the same product rule; it never says why the product is 1."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c7b27ff3b759503da7c1058c2b0e0dfd23cfa774f77321577a2ea1956f4ecd57"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:fd280cfb3e59a6ea588f50494c3347fed554a4ad63707efe0ad0f07e882bef2b"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T22:29:59.370Z",
+     "reviewerSession": "session_014AeEbTdouo1Rt7QvViiDfP"
     }
    ]
   },
@@ -28166,15 +28311,18 @@
     },
     {
      "contentHash": "sha256:a24b08e647ade6368166683502fb5062fb4c7ba2184553eeb6cd511c82ed3398",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-10T05:23:01.243Z",
-      "note": "content changed: the decision on sha256:ee76ba845787 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T22:29:47.676Z",
+      "note": "Maths correct (180° − 119° = 61°; guided 180° − 118° = 62°; check angle in a semicircle 90°, 180° − 90° − 16° = 74°, option B). Faults (standard 3): the lesson is 'Draw the radii' but the example uses the cyclic-quadrilateral rule without drawing any radius or isosceles triangle, so the method it names is never shown; no picture of the radii (standard 1/6: a teaching picture would be a scene); the check needs the angle in a semicircle (90°), which the lesson never mentions; no slip is named.",
+      "ref": "98b56c6efd240c3a7c0cb2193870155f6164f538"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (180° − 119° = 61°; guided 180° − 118° = 62°; check angle in a semicircle 90°, 180° − 90° − 16° = 74°, option B). Faults (standard 3): the lesson is 'Draw the radii' but the example uses the cyclic-quadrilateral rule without drawing any radius or isosceles triangle, so the method it names is never shown; no picture of the radii (standard 1/6: a teaching picture would be a scene); the check needs the angle in a semicircle (90°), which the lesson never mentions; no slip is named."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -28182,7 +28330,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c49f7785083a8e1910ad74fb04f2a157267d7f3d54f0950ac30cd04eab37bf2d"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:6a2447347777a1664af7b46a59f0e1e5dba1fa7e9b55b5a4b0883871a858d3f4"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T22:29:47.676Z",
+     "reviewerSession": "session_014AeEbTdouo1Rt7QvViiDfP"
     }
    ]
   },
@@ -28579,22 +28745,42 @@
    "revisions": [
     {
      "contentHash": "sha256:3621df0b954735d073ba405380763581a5ee8c5bb6a49a190d51abffeb6fcf5c",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.462Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T22:29:45.725Z",
+      "note": "Maths correct (ABC ≅ QPR: A↔Q, B↔P, C↔R, ∠P = ∠B = 75°; guided ABC ≅ RQP: PQ ↔ CB = 7; check ABC ≅ QRP: QR ↔ AB = 6; alphabetical matching P↔A, Q↔B, R↔C would give BC = 7, so that slip is caught). Faults: (standard 3) the only example matches one angle, but both questions ask for a side, and the step of matching a side letter by letter (Q↔A and R↔B, so QR = AB) is never shown; (standard 5) 'P sits in the same places as B' is ungrammatical and unclear (the same position in the statement).",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (ABC ≅ QPR: A↔Q, B↔P, C↔R, ∠P = ∠B = 75°; guided ABC ≅ RQP: PQ ↔ CB = 7; check ABC ≅ QRP: QR ↔ AB = 6; alphabetical matching P↔A, Q↔B, R↔C would give BC = 7, so that slip is caught). Faults: (standard 3) the only example matches one angle, but both questions ask for a side, and the step of matching a side letter by letter (Q↔A and R↔B, so QR = AB) is never shown; (standard 5) 'P sits in the same places as B' is ungrammatical and unclear (the same position in the statement)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:656f3fc6b3257a8b827bace129c8e87623d7ca108bb9c8bc9232a2f1d2d91673"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:f982ea01bca1ab0371ecff1396e82bfdf5ec02ee8be52e6dbeb517766c5c6f52"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T22:29:45.725Z",
+     "reviewerSession": "session_014AeEbTdouo1Rt7QvViiDfP"
     }
    ]
   },
@@ -35581,22 +35767,41 @@
    "revisions": [
     {
      "contentHash": "sha256:54729c03b20bd15396242c9ac563f39e3f5f92faf83ebf1f0e7cd23c6fa52216",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.148Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T22:29:40.645Z",
+      "note": "Maths correct (AB = AD given, CB = CD given, AC common, SSS, then ∠BAC = ∠DAC by CPCT; guided option A; check: O midpoint of both gives AO = BO and CO = DO, vertically opposite angles at O equal, so SAS, option D). teachingEligibility not-checked. Faults (standard 3/4): the check needs a reason the lesson never shows (vertically opposite angles are equal) and the SAS condition that the angle lies between the two sides; the only example uses 'given' and 'common' and SSS. It never says why the criterion must come before CPCT (the parts are equal only once the triangles are proved congruent). No figure of the kite ABCD or of the crossing segments, so the child must picture which parts match.",
+      "ref": "a6a755a88d7ec266ebac505291fc8a2d36416937"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (AB = AD given, CB = CD given, AC common, SSS, then ∠BAC = ∠DAC by CPCT; guided option A; check: O midpoint of both gives AO = BO and CO = DO, vertically opposite angles at O equal, so SAS, option D). teachingEligibility not-checked. Faults (standard 3/4): the check needs a reason the lesson never shows (vertically opposite angles are equal) and the SAS condition that the angle lies between the two sides; the only example uses 'given' and 'common' and SSS. It never says why the criterion must come before CPCT (the parts are equal only once the triangles are proved congruent). No figure of the kite ABCD or of the crossing segments, so the child must picture which parts match."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "a6a755a88d7ec266ebac505291fc8a2d36416937"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:4640963b30fb11c27777b32a80f0559253181c36fff3eec3181ae91d80e2926c"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:2f1ea67222e15d70c11fe4da18dedf7a677b4ade2b7e81f5917e4186b5147951"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T22:29:40.645Z",
+     "reviewerSession": "session_014AeEbTdouo1Rt7QvViiDfP"
     }
    ]
   },
@@ -46652,15 +46857,18 @@
     },
     {
      "contentHash": "sha256:2f3c512fd03c29b346fdece125104efd07985d89df58fdc335d9a7e40bbe7be5",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-11T04:48:35.775Z",
-      "note": "content changed: the decision on sha256:e8ce815fe6d8 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T22:30:03.190Z",
+      "note": "Maths correct (7 + 8 = 15 = 1 ten 5 ones, 4 + 2 + 1 = 7 tens, 75; guided 56 + 39 = 95, blocks 8 tens 15 ones; check 19 + 29 = 48, blocks 3 tens 18 ones; forgetting the carry gives 38, so the slip is caught). Fault (standard 5): for Class 2 the first paragraph is adult curriculum language: it lists skill names ('Combine quantities within 20; Compose tens and ones') and uses 'compose', which is never explained to the child; 'If a step is slow, practise that skill first' is advice for a teacher, not a child.",
+      "ref": "2af592d4509a9dc04a5975e8cce444a7d95c1a64"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (7 + 8 = 15 = 1 ten 5 ones, 4 + 2 + 1 = 7 tens, 75; guided 56 + 39 = 95, blocks 8 tens 15 ones; check 19 + 29 = 48, blocks 3 tens 18 ones; forgetting the carry gives 38, so the slip is caught). Fault (standard 5): for Class 2 the first paragraph is adult curriculum language: it lists skill names ('Combine quantities within 20; Compose tens and ones') and uses 'compose', which is never explained to the child; 'If a step is slow, practise that skill first' is advice for a teacher, not a child."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -46668,7 +46876,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "2af592d4509a9dc04a5975e8cce444a7d95c1a64"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:8e391d982c9d3f665e0d30a7452d834c823f088ec3b4e76646e3068fbc989091"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:5e160808b48b21f3d80731cbb352fa0612bef63e558d2e28a39780433eadb268"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T22:30:03.190Z",
+     "reviewerSession": "session_014AeEbTdouo1Rt7QvViiDfP"
     }
    ]
   },
@@ -63889,15 +64115,18 @@
     },
     {
      "contentHash": "sha256:73fcbbdf65d4f21b71ba501220da897941dffa91c32d776c95f4b4054ca63a02",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-22T04:47:49.583Z",
-      "note": "content changed: the decision on sha256:dfb36a7deca1 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T22:30:05.131Z",
+      "note": "Maths correct (50² = 2500, 60² = 3600, 53² = 2809; guided 33² = 1089; check 43² = 1849). Faults (standard 3): it says the root ends in 3 or 7 without saying why (3 × 3 = 9, 7 × 7 = 49), and then just 'Try 53' without the step that decides between 53 and 57 (55² = 3025 is more than 2809, so the root is below 55) or what to do if the first try is wrong; the check needs that same choice (43 or 47); no slip is named, so standard 4 cannot be checked.",
+      "ref": "948978a6b46143e31922da712fe18da179380568"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (50² = 2500, 60² = 3600, 53² = 2809; guided 33² = 1089; check 43² = 1849). Faults (standard 3): it says the root ends in 3 or 7 without saying why (3 × 3 = 9, 7 × 7 = 49), and then just 'Try 53' without the step that decides between 53 and 57 (55² = 3025 is more than 2809, so the root is below 55) or what to do if the first try is wrong; the check needs that same choice (43 or 47); no slip is named, so standard 4 cannot be checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -63905,7 +64134,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "948978a6b46143e31922da712fe18da179380568"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:f4358aedcff68be39c54ae46716e307d98245023e1d524d1b2710413d5583544"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:67be9accef617e8f11ab1d0f7de2fcc6f679d19d78ef70980ea1997a6db2cf6d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T22:30:05.131Z",
+     "reviewerSession": "session_014AeEbTdouo1Rt7QvViiDfP"
     }
    ]
   },
@@ -66328,22 +66575,42 @@
    "revisions": [
     {
      "contentHash": "sha256:a68f7b099be59dfe68d4318509557f00b7cd9447804a40611d23ed803850a5f7",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.749Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T22:30:07.084Z",
+      "note": "Fractions correct as far as shown (1/4 + 2/5 = 5/20 + 8/20 = 13/20; guided 4/13 + 4/13 = 8/13, loss 5/13; check 1/2 + 2/5 = 9/10, loss 1/10). Faults: (standard 2/3) the worked example stops at \"P(the rest) = 1 − 13/20\" and never gives the answer 7/20; the common-denominator step (1/4 = 5/20, 2/5 = 8/20) the text asks for is skipped; no slip is named (e.g. adding numerators and denominators, 1/4 + 2/5 = 3/9), so standard 4 cannot be checked.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Fractions correct as far as shown (1/4 + 2/5 = 5/20 + 8/20 = 13/20; guided 4/13 + 4/13 = 8/13, loss 5/13; check 1/2 + 2/5 = 9/10, loss 1/10). Faults: (standard 2/3) the worked example stops at \"P(the rest) = 1 − 13/20\" and never gives the answer 7/20; the common-denominator step (1/4 = 5/20, 2/5 = 8/20) the text asks for is skipped; no slip is named (e.g. adding numerators and denominators, 1/4 + 2/5 = 3/9), so standard 4 cannot be checked."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:aa849665880ec5026ce7ee490b1cff5aaec128a667e4255dbbfc8e4e00c93516"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:00031ba2879966137c55c8b67f551e6f24028068ede1536b1d1bed8ed28dc661"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T22:30:07.084Z",
+     "reviewerSession": "session_014AeEbTdouo1Rt7QvViiDfP"
     }
    ]
   },
@@ -75613,22 +75880,42 @@
    "revisions": [
     {
      "contentHash": "sha256:bb1cee5630f4f9c9028659b4aa7230058a13f76ad5a62fd5754f20a65e6167b0",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.856Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T22:30:01.291Z",
+      "note": "Maths correct (B ∩ C = {b}, 2 × 1 = 2; guided A = {−1, 0, 1}, 3 × 4 = 12; check 3 × 2 × 2 = 12, option C; adding gives 7, option D). Faults: (standard 3) the example jumps to (A × B) ∩ (A × C) = A × (B ∩ C) without explaining it with the grid (the 2 × 2 grid widget shows A × B only); the check needs a product of three sets, which a grid (rows × columns) never shows; the guided question needs listing the integers −1 ≤ x < 2, not shown; (standard 5) 'B ∩ C has 1 elements' is ungrammatical.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (B ∩ C = {b}, 2 × 1 = 2; guided A = {−1, 0, 1}, 3 × 4 = 12; check 3 × 2 × 2 = 12, option C; adding gives 7, option D). Faults: (standard 3) the example jumps to (A × B) ∩ (A × C) = A × (B ∩ C) without explaining it with the grid (the 2 × 2 grid widget shows A × B only); the check needs a product of three sets, which a grid (rows × columns) never shows; the guided question needs listing the integers −1 ≤ x < 2, not shown; (standard 5) 'B ∩ C has 1 elements' is ungrammatical."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:68ed81bbc778fc85940c203ae3074a25850e4349b52dce36ec600068bbbf2b05"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:20e236241b958f5279a9171e5c01147abea2488287492bc158020a94f6fcb43f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T22:30:01.291Z",
+     "reviewerSession": "session_014AeEbTdouo1Rt7QvViiDfP"
     }
    ]
   },
@@ -83409,22 +83696,42 @@
    "revisions": [
     {
      "contentHash": "sha256:4e2502a7cf90555b6da90e1e09c8f01ff48a36be86987f943d290565dbaac7ee",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.771Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T22:29:49.731Z",
+      "note": "Maths correct (cos 45° − tan 60° = √2/2 − √3 = (√2 − 2√3)/2; the wrong answer sin 45° − cot 60° = √2/2 − √3/3 = (3√2 − 2√3)/6; guided sin 45° sin 90° = √2/2; check sin 45° tan 60° = √6/2, option C; the swap gives √6/6, option B, so the slip is caught). Fault (standard 3): the correct working is never shown (cos 45° = √2/2, tan 60° = √3, common denominator 2), only 'Not … but …'; the example of the swap uses 30° values that this question does not use, and swapping sin and cos changes nothing at 45°, so the explanation of the wrong answer is confusing; no table of the standard values.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (cos 45° − tan 60° = √2/2 − √3 = (√2 − 2√3)/2; the wrong answer sin 45° − cot 60° = √2/2 − √3/3 = (3√2 − 2√3)/6; guided sin 45° sin 90° = √2/2; check sin 45° tan 60° = √6/2, option C; the swap gives √6/6, option B, so the slip is caught). Fault (standard 3): the correct working is never shown (cos 45° = √2/2, tan 60° = √3, common denominator 2), only 'Not … but …'; the example of the swap uses 30° values that this question does not use, and swapping sin and cos changes nothing at 45°, so the explanation of the wrong answer is confusing; no table of the standard values."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a702e23569010a043edf7721a4175cb5161a7d39c9e8cd8aa89d4a4352abc0f0"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:554671fcc0b5ccc898f770146263ad5d56a3413f045cb9977d09a5e99d7fc6c4"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T22:29:49.731Z",
+     "reviewerSession": "session_014AeEbTdouo1Rt7QvViiDfP"
     },
     {
      "contentHash": "sha256:eb8c898d4a83df225e49ddc6fb2ff2206dc5de86d62e88af1f4a2a816d2b2084",
