@@ -4,6 +4,78 @@
  "entries": [
   {
    "date": "2026-12-12",
+   "status": "waiting for approval",
+   "title": "Second independent review: 2 Class 10 recovery lessons approved, 12 sent back for revision",
+   "what": "No lesson's words changed. A Claude session that wrote none of these lessons read the next 15 lessons children reach in Class 10 recovery, redid every calculation and checked that each lesson's final question catches the mistake it warns about. Every number in all 15 was correct. Approved (2): Euclid's algorithm for the HCF, and cylinder volume. Sent back with the exact fault (12): the discriminant sign lesson (it is about a negative c but its example has c positive), congruence modulo n (no reason why taking away a multiple of n works; the negative case is promised but not shown), pairs of linear equations (steps out of order and repeated; the check in both equations is never shown), combined solids (cancellations skip steps), long division (the method describes bring-down but the example uses chunking), the long-division 'what it builds on' screen (it shows nothing and names the wrong skill), direct proportion (the price of one equals the number of pencils, so it is unclear which number to multiply by), trigonometric identities (the questions never ask for the adding-and-halving step the lesson teaches), relations (no reason why the sizes multiply), multiplying decimals (no reason why the decimal places add; the estimate is not shown), rational expressions (the factorisations are never shown) and complementary events (in the check the given probabilities add to 1/2, so stopping at the sum still gives the right answer). The tables-by-doubling lesson was found correct again but left waiting: it has no automatic teaching check yet, so it cannot be approved.",
+   "links": [
+    {
+     "label": "Change log",
+     "href": "/owner/#changes"
+    },
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    },
+    {
+     "label": "Multiplication facts by doubling",
+     "href": "/year/#try-skill=MATH.number.multiplication-tables"
+    },
+    {
+     "label": "Quadratic discriminant",
+     "href": "/year/#try-skill=MATH.algebra.quadratic-discriminant"
+    },
+    {
+     "label": "Congruence modulo n",
+     "href": "/year/#try-skill=MATH.number.modular-arithmetic"
+    },
+    {
+     "label": "Pairs of linear equations",
+     "href": "/year/#try-skill=MATH.algebra.linear-systems"
+    },
+    {
+     "label": "Combined solids",
+     "href": "/year/#try-skill=MATH.measurement.combined-solids"
+    },
+    {
+     "label": "Long division",
+     "href": "/year/#try-skill=MATH.number.long-division"
+    },
+    {
+     "label": "Euclid's algorithm (HCF)",
+     "href": "/year/#try-skill=MATH.number.euclid-algorithm"
+    },
+    {
+     "label": "Direct proportion",
+     "href": "/year/#try-skill=MATH.number.proportion"
+    },
+    {
+     "label": "Cylinder volume",
+     "href": "/year/#try-skill=MATH.measurement.cylinder"
+    },
+    {
+     "label": "Trigonometric identities",
+     "href": "/year/#try-skill=MATH.trigonometry.identities"
+    },
+    {
+     "label": "Relations",
+     "href": "/year/#try-skill=MATH.algebra.relations"
+    },
+    {
+     "label": "Multiplying decimals",
+     "href": "/year/#try-skill=MATH.number.decimal-product"
+    },
+    {
+     "label": "Rational expressions",
+     "href": "/year/#try-skill=MATH.algebra.rational-expressions"
+    },
+    {
+     "label": "Complementary events",
+     "href": "/year/#try-skill=MATH.probability.complements"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-12",
    "status": "live",
    "commit": "29cfd1cce7de85cfd9315f0e4d343338cb20e19e",
    "pr": 541,
