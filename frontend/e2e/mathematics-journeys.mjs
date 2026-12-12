@@ -1,5 +1,5 @@
 /**
- * The mathematics acceptance journeys (registered by mathematics-completion.test.mjs, which holds the helpers).
+ * The mathematics acceptance journeys (run by mathematics-completion.test.mjs; helpers in mathematics-helpers.mjs).
  * Synthetic learners and reviewers only; every screen is the real app against the real Django API; content is
  * released by synthetic reviewers in the same run (four eyes), nothing is approved in the repository.
  */
@@ -12,7 +12,7 @@ import { assigned } from "../../packages/learning/src/curriculum.ts";
 import { problemOf, show } from "../../packages/learning/src/families.ts";
 import { graph } from "../../packages/learning/src/graph.ts";
 import { make } from "../../packages/learning/src/session.ts";
-import { call, home, learnerPage, mode, open, pathTo, records, releaseSkills, reviewer, setupBoard, shot, tile, tileStatus, timeTravel, toVerified, work } from "./mathematics-completion.test.mjs";
+import { call, home, learnerPage, mode, open, pathTo, records, releaseSkills, reviewer, setupBoard, shot, tile, tileStatus, timeTravel, toVerified, work } from "./mathematics-helpers.mjs";
 
 const DJANGO = mode === "django";
 

@@ -412,13 +412,15 @@ def checked_learning(event, pupil):
             visits = [e for e in prior if e.get('record') == 'study_session' and e.get('planId') == plan_id]
             if not visits or visits[-1]['phase'] == 'ended':
                 _reject('Open this study session before recording answers; a completed summary is final.')
-        if any(e.get('record') == 'teach' and e.get('rule') == 'foundation-lesson-review@1' and e.get('sessionId') == event['sessionId']
-               and e.get('competency') == q['competency'] for e in prior):
-            event = {**event, 'hints': max(1, event['hints'])}
+        # an answer after the learner opened this skill's lesson in the same visit is assisted (lesson-review@1). review-wrong@1: that
+        # is applied after grading, to answers that were not wrong: a wrong answer stays evidence of what went wrong (the engine
+        # does not read a helped wrong answer as a slip, so a slip repeated after reading the lesson was never looked into)
+        reviewed = any(e.get('record') == 'teach' and e.get('rule') == 'foundation-lesson-review@1' and e.get('sessionId') == event['sessionId']
+                       and e.get('competency') == q['competency'] for e in prior)
         if isinstance(event.get('context'), str) and event['context'].startswith('reentry:'):
             from .kernel_grader import run
             from .models import HandoverAcknowledgement
-            if event['context'] != f"reentry:{q['competency']}" or event['activity'] != 'diagnostic' or event['hints'] or event['solution']:
+            if event['context'] != f"reentry:{q['competency']}" or event['activity'] != 'diagnostic' or event['hints'] or reviewed or event['solution']:
                 _reject('Re-entry must be the offered fresh question on your own.')
             from .handover import _json as acknowledgement_json
             acknowledgements = [acknowledgement_json(a) for a in HandoverAcknowledgement.objects.filter(pupil=pupil)]
@@ -440,6 +442,8 @@ def checked_learning(event, pupil):
             event = {**event, 'shadowDecision': shadow}  # shadow mode: kept for the comparison report, never used for credit or replay
         # grading-decision@1 (stage 7): the server's decision is kept in the immutable event body and appended to the decision log (views.py)
         event = {**event, 'decision': decision}
+        if reviewed and (event.get('assessment') or {}).get('answerCorrect') is not False:
+            event = {**event, 'hints': max(1, event['hints'])}
         if event['activity'] == 'retention':
             # the same rule as the app (status@1): two distinct right first answers on your own, then seven full days
             from .models import WrittenMark
