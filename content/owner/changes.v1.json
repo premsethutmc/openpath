@@ -4,7 +4,9 @@
  "entries": [
   {
    "date": "2026-12-12",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "0a81adac83b4349e7b4057b4930ad90ea1c0b39b",
+   "pr": 540,
    "title": "The first worked example matches practice in every lesson the audit of #535 found",
    "what": "Follow-up to #535. Sample space now opens on counting choices made in stages (it opened on dice), the kind its practice asks. Large numbers now shows a checked worked example that ends at the number (it stopped at the last period, so it was only a Method). A Class 7 learner's scientific-notation lesson now works a Class 7 question of the kind practice asks (it opened on the reverse kind because its example was a Class 8 question). In 12 lessons, such as angle pairs, rounding and transformations, the first worked example keeps its picture again. Two lessons still open on another kind and are recorded with the reason: linear equations (practice mixes three kinds) and triangle properties (the third angle is taught step by step, not as a worked example).",
    "links": [
