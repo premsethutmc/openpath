@@ -205,12 +205,6 @@
    "reason": "Hand-written lesson section (grade7-lessons@1): it explains the idea with its own worked case; no generated question of this module is about it."
   },
   {
-   "competency": "MATH.number.large-numbers",
-   "title": "The method",
-   "rule": "worked-unverified",
-   "reason": "aeind's steps must each carry a positional-value justification (mathematical-explanation tests), so no separate answer step is added; the section is shown as a Method."
-  },
-  {
    "competency": "MATH.statistics.statistical-questions",
    "title": "Conclusions the data can support",
    "rule": "no-instance",
