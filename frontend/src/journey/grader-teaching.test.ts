@@ -3,7 +3,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { moduleFor } from "../../../packages/learning/src/content";
-import { contentEligibility } from "../../../packages/learning/src/explanation-review";
+import { contentEligibility, setExplanationRegistry } from "../../../packages/learning/src/explanation-review";
+import { nothingApproved } from "./registry-fixtures";
 import { JOURNEYS, runJourney, traceOf, C, REF, type JourneyTrace } from "./grader-journeys";
 import { replayJourney } from "./grader-replay";
 import { checkProvenance } from "./provenance";
@@ -15,6 +16,9 @@ import { usePrerequisiteAfterOwn, useTogether } from "../../../packages/learning
 // its own behaviour (including "nothing below: still pauses") is tested in learning/prerequisite-after-own.test.ts.
 usePrerequisiteAfterOwn(false);
 useTogether(false); // together@1 (walk-throughs before the stop) is tested in learning/together.test.ts
+// These journeys test teaching and the supervised gate with nothing approved (D1-01 shows a pending explanation, D1-14 refuses it):
+// committed independent approvals are tested in content-safety.test.ts.
+setExplanationRegistry(nothingApproved());
 
 const runs = new Map<string, { t: JourneyTrace; prov: string[]; props: ReturnType<typeof checkScenario> }>();
 const get = (id: string) => {

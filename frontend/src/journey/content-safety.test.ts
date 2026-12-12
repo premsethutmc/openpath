@@ -2,8 +2,8 @@
  * Workstream A2: end-to-end content-safety tests (explanation-review@1, misconception-evidence@1) through the integrated components
  * (real grader, records, evidence, adaptive engine, teaching gate and registry; only learner actions scripted).
  *
- * Approvals used here are IN-MEMORY TEST FIXTURES (reviewer "test-fixture-educator", never written to the registry): the committed registry
- * approves nothing. Each test restores the registry and the teaching mode.
+ * Approvals used here are IN-MEMORY TEST FIXTURES (reviewer "test-fixture-educator", never written to the registry). The committed registry
+ * holds only independent AI decisions (independent-session@1); tests about the gate with nothing approved use nothingApproved(). Each test restores the registry and the teaching mode.
  */
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -22,6 +22,7 @@ import { rehearse, slipById } from "../../../packages/learning/src/lab/rehearsal
 import { learners, right, wrong } from "./learners";
 import { runScenario, SCENARIOS, type Scenario } from "./scenarios";
 import { SliceSession } from "./session";
+import { nothingApproved } from "./registry-fixtures";
 
 const LIN = "gen:lin:2,17,11";
 const LINC = question(LIN).competency;
@@ -59,7 +60,14 @@ test("0 the committed registry covers every explanation and validates independen
   const reg = explanationRegistry();
   assert.deepEqual(validateRegistry(reg, modules), []);
   assert.deepEqual(reg.reviewers.map(r => [r.id, r.role]), [["Claude","ai-reviewer"],["Codex","ai-reviewer"]]);
-  assert.ok(reg.entries.flatMap(e => e.revisions).filter(r => r.status === "approved").every(r => r.provenance.source === "independent-ai" && r.reviewer !== r.authorship?.author), "every committed approval is an independent revision decision");
+  for (const e of reg.entries) for (const r of e.revisions.filter((x) => x.status === "approved")) {
+    assert.equal(r.provenance.source, "independent-ai", `${e.id}: every committed approval is an independent revision decision`);
+    // the writer never approves its own work: another AI, or (independent-session@1) a Claude session that is not among the sessions that
+    // wrote the revision; the full integrity check (seals, digests, git lineage) is approvalIntegrity, tested in learning/independent-review.test.ts
+    const otherAi = r.reviewer !== r.authorship?.author;
+    const otherSession = !!r.reviewerSession && r.contributors?.complete === true && !r.contributors.sessions.includes(r.reviewerSession);
+    assert.ok(otherAi || otherSession, `${e.id}: approved by someone who did not write it`);
+  }
   assert.equal(teachingMode(), "demonstration");
   const current = new Set(modules.flatMap((m) => [...m.strategies.map((s) => explanationId(m.competency, s.id)), ...(m.chapter.length ? [explanationId(m.competency, "chapter")] : [])]));
   assert.equal(reg.entries.filter((e) => current.has(e.id)).length, current.size, "every explanation and every concept section");
@@ -114,7 +122,7 @@ test("3 a blocked explanation is refused in every mode, as intervention and on t
 
 test("3b the concept section is gated like an explanation: refused in supervised mode until approved", () => {
   const m = lin();
-  within("supervised-evaluation", null, () => {
+  within("supervised-evaluation", nothingApproved(), () => {
     assert.equal(contentEligibility(m, chapterExplanation(m), { competency: m.competency, usage: "lesson" }).eligible, false);
     assert.equal(teachingLesson(m, []).blocks.length, 0, "nothing unapproved on the lesson page");
   });
@@ -190,7 +198,7 @@ test("8 an approved general explanation is used when no misconception is establi
 
 test("9 no eligible explanation: a bounded pause, no teaching, no mastery", () => {
   for (const id of ["2a", "4a", "5b"]) {
-    const r = within("supervised-evaluation", null, () => runScenario(sc(id)));
+    const r = within("supervised-evaluation", nothingApproved(), () => runScenario(sc(id)));
     assert.equal(teaches(r).length, 0, `${id}: nothing taught`);
     assert.ok(r.terminated, `${id}: the run ends`);
     assert.equal(r.f.ended?.phase, "pause", `${id}: ${r.f.ended?.phase}`);
@@ -202,7 +210,7 @@ test("9 no eligible explanation: a bounded pause, no teaching, no mastery", () =
 });
 
 test("10 a failed delayed check still requires recovery under the content gate (supervised, nothing approved)", () => {
-  within("supervised-evaluation", null, () => {
+  within("supervised-evaluation", nothingApproved(), () => {
     const r = runScenario({ id: "cs10", category: 6, start: LIN, learner: () => learners.strong(), expect: {} } as Scenario);
     r.f.later(8);
     assert.equal(r.f.currentPhase, "retention");
