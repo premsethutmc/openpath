@@ -2729,14 +2729,25 @@ B08.push(
       const w: Record<string, string[]> = { "m": ["The even member is 2m, so halving it gives m."], "member": ["Putting m into the rule gives the other members of the triple."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "m" ? `2m = ${s.inputs[0]}, so m = ${s.value}` : `${s.inputs[0]} with ${s.inputs[1]}: ${s.value}`),
+    explain: (s) => {
+      if (s.id === "m") return `2m = ${s.inputs[0]}, so m = ${s.value}`;
+      // modes 0 and 1: show m × m, then the ± 1, and the other member, so every number of the triple is worked out
+      if (typeof s.inputs[1] === "number") {
+        const m = s.inputs[1], sq = m * m, plus = s.inputs[0] === "m² + 1";
+        return `${s.inputs[0]} with m = ${m}: ${m} × ${m} ${plus ? "+" : "−"} 1 = ${sq} ${plus ? "+" : "−"} 1 = ${s.value} (the other member, ${plus ? "m² − 1" : "m² + 1"}, is ${sq} ${plus ? "−" : "+"} 1 = ${plus ? sq - 1 : sq + 1})`;
+      }
+      return `${s.inputs[0]} with ${s.inputs[1]}: ${s.value}`;
+    },
     domain: [[0, 4], [2, 20], [0, 8]],
     keep: genOk,
     difficulty: ([mode, m]) => (mode >= 2 ? 1 : m <= 10 ? 2 : 3),
     word: ([mode, m, n]) => (mode <= 1 ? `${name(m)} wants a right-angled garden bed with whole-number sides, one of them ${2 * m} m. Using the rule 2m, m² − 1, m² + 1, what is the ${mode === 0 ? "longest side" : "third side (not the longest)"} in metres?` : `A carpenter builds right-angled frames using the rule: sides m² − n², 2mn and m² + n². For m = ${m} and n = ${n}, how long is the side ${["m² − n²", "2mn", "m² + n²"][mode - 2]}, in cm?`),
     teach: {
-      idea: "(m² + 1)² − (m² − 1)² = (2m)², so 2m, m² − 1 and m² + 1 always form a Pythagorean triple. In the same way (m² + n²)² = (m² − n²)² + (2mn)².",
-      method: "From the even member 2m, halve it to get m, then work out m² − 1 and m² + 1. With m and n given, substitute into the three expressions.",
+      idea: "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple: the squares of the two smaller numbers add up to the square of the largest. For whole numbers m > n, the numbers m² − n², 2mn and m² + n² also form one.",
+      // pythagoras-class7@1: why the rule works, with the example's own numbers and a picture in words (no algebraic identities)
+      ideaFor: ([mode, m]) => mode > 1 ? "For whole numbers m > n, the numbers m² − n², 2mn and m² + n² form a Pythagorean triple: the squares of the two smaller numbers add up to the square of the largest. Put m and n into the three expressions." :
+        `Why the rule works, with m = ${m}: the triple is ${2 * m}, ${m * m - 1} and ${m * m + 1}. Draw a square of side ${m * m + 1} and cut a square of side ${m * m - 1} from its corner. What is left is a border 2 wide: two strips, each ${m * m - 1} long and 2 wide, and a small 2 by 2 square in the corner. That is four rows of ${m * m - 1} and four more small squares, so four rows of ${m * m}. Four rows of ${m} × ${m} is the same as ${2 * m} × ${2 * m}, because ${2 * m} = 2 × ${m}. So the square of ${m * m + 1} is the square of ${m * m - 1} and the square of ${2 * m} added. The same happens for every m.`,
+      method: "From the even member 2m, halve it to get m. Work out m × m, then take away 1 for m² − 1 and add 1 for m² + 1. With m and n given, put them into the three expressions.",
       alternatives: [
         { id: "check", title: "Check the triple", kind: "procedural", text: ["Square the two smaller numbers and add them; square the largest.", "If they are equal, the triple is right."] },
         { id: "odd_squares", title: "From odd squares", kind: "conceptual", text: ["Every odd square is a sum of consecutive odd numbers: 9 = 1 + 3 + 5.", "When an odd square is itself the next odd number in such a sum, as 9 after 16 = 1 + 3 + 5 + 7, it gives 9 + 16 = 25: the triple 3, 4, 5."] },

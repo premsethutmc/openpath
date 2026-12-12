@@ -372,7 +372,10 @@ export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords
   const onTopic = (s: Strategy) => (!!stepKey && s.id === "partial_products" && stepKey.startsWith("MM:")) || !wrongFamily || isMisconceptionSpecific(s) || !relevant(s) || !allowed.some((x) => !isMisconceptionSpecific(x) && !relevant(x));
   const usable = allowed.filter((s) => teachable(m, s, misconceptionEvidence) && onTopic(s));
   const inGrade = usable.filter((s) => withinGrade(records, s.check));
-  return (inGrade.length ? inGrade : usable).sort((a, b) => specific(a) - specific(b) || relevant(a) - relevant(b) || Number(a.kind !== kind) - Number(b.kind !== kind) || needState(a) - needState(b) || m.strategies.indexOf(a) - m.strategies.indexOf(b));
+  // operation-first@1: a lesson written for exactly the step that went wrong (the worked subtraction of a negative, the worked column
+  // addition) comes before a general one that also shows it (the tokens lesson works subtractions of negatives too)
+  const forStep = (s: Strategy) => Number(!(OPERATION_ONLY.has(s.id) && !!stepKey && fitsArithmeticStep(m, s, stepKey)));
+  return (inGrade.length ? inGrade : usable).sort((a, b) => specific(a) - specific(b) || forStep(a) - forStep(b) || relevant(a) - relevant(b) || Number(a.kind !== kind) - Number(b.kind !== kind) || needState(a) - needState(b) || m.strategies.indexOf(a) - m.strategies.indexOf(b));
 }
 /** The operations explicitly explained in the worked method. An inverse
  * representation can fit: the fraction lesson writes eight thirds as 8 ÷ 3.

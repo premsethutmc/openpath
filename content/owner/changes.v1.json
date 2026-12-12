@@ -5,14 +5,81 @@
   {
    "date": "2026-12-12",
    "status": "waiting for approval",
+   "title": "The 10 lessons sent back by the independent review are rewritten",
+   "what": "Each lesson now fixes the exact fault the reviewer found. Sign table: a pattern shows why minus times minus is plus, and a screen shows why the same table works for division. Fraction times a whole number: the example is 5 × 2/7, so multiplying the top is really shown, with no unexplained division. Multiplying: 25 is split into 2 tens and 5 ones, with blocks, and the check is 68 × 7. Subtracting a negative: a pattern and a number line show why it adds. Tokens: the zero pairs are drawn, for 5 + (−3), 4 − (−3) and (−2) − (−5). Heights and distances: every step is shown, including when the distance is on the bottom, and the check uses 30°, so turning the ratio upside down gives a wrong answer. Pythagoras triples: a square-and-border picture in words replaces the algebra, and 9 × 9 = 81 is shown before 82. Quadratic graphs: why the meeting points solve the equation, with a picture. Similar triangles: every side is matched and scaled, the reason the perimeter scales is given, and the check asks for a side, so matching the wrong side gives a wrong answer. Functions: the one-one and onto tests are carried out in full. Each lesson waits for a separate Claude session to review it; nothing was approved.",
+   "links": [
+    {
+     "label": "Integer sign table",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    },
+    {
+     "label": "Fraction times a whole number",
+     "href": "/year/#try-skill=MATH.number.fraction-multiply"
+    },
+    {
+     "label": "Multiplying a 2-digit number",
+     "href": "/year/#try-skill=MATH.number.multi-multiplication"
+    },
+    {
+     "label": "Subtracting a negative, and tokens",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Heights and distances",
+     "href": "/year/#try-skill=MATH.trigonometry.heights-distances"
+    },
+    {
+     "label": "Pythagoras: triples rule",
+     "href": "/year/#try-skill=MATH.geometry.pythagoras"
+    },
+    {
+     "label": "Solving quadratics with a graph",
+     "href": "/year/#try-skill=MATH.algebra.quadratic-graphs"
+    },
+    {
+     "label": "Similar triangles",
+     "href": "/year/#try-skill=MATH.geometry.similarity"
+    },
+    {
+     "label": "One-one and onto functions",
+     "href": "/year/#try-skill=MATH.sets-relations.function-types"
+    },
+    {
+     "label": "Change log",
+     "href": "/owner/#changes"
+    },
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "status": "waiting for approval",
    "title": "The first worked example matches practice in every lesson the audit of #535 found",
    "what": "Follow-up to #535. Sample space now opens on counting choices made in stages (it opened on dice), the kind its practice asks. Large numbers now shows a checked worked example that ends at the number (it stopped at the last period, so it was only a Method). A Class 7 learner's scientific-notation lesson now works a Class 7 question of the kind practice asks (it opened on the reverse kind because its example was a Class 8 question). In 12 lessons, such as angle pairs, rounding and transformations, the first worked example keeps its picture again. Two lessons still open on another kind and are recorded with the reason: linear equations (practice mixes three kinds) and triangle properties (the third angle is taught step by step, not as a worked example).",
    "links": [
-    {"label": "Sample space", "href": "/year/#try-skill=MATH.probability.sample-space"},
-    {"label": "Large numbers (lakhs and thousands)", "href": "/year/#try-skill=MATH.number.large-numbers"},
-    {"label": "Scientific notation", "href": "/year/#try-skill=MATH.number.scientific-notation"},
-    {"label": "Angle pairs", "href": "/year/#try-skill=MATH.geometry.angle-pairs"},
-    {"label": "Rounding", "href": "/year/#try-skill=MATH.number.rounding"}
+    {
+     "label": "Sample space",
+     "href": "/year/#try-skill=MATH.probability.sample-space"
+    },
+    {
+     "label": "Large numbers (lakhs and thousands)",
+     "href": "/year/#try-skill=MATH.number.large-numbers"
+    },
+    {
+     "label": "Scientific notation",
+     "href": "/year/#try-skill=MATH.number.scientific-notation"
+    },
+    {
+     "label": "Angle pairs",
+     "href": "/year/#try-skill=MATH.geometry.angle-pairs"
+    },
+    {
+     "label": "Rounding",
+     "href": "/year/#try-skill=MATH.number.rounding"
+    }
    ]
   },
   {
