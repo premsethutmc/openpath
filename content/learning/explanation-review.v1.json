@@ -745,23 +745,44 @@
     },
     {
      "contentHash": "sha256:396f54a91879065928aedfa0f95619ff6a4906f62e397446cb5c3303aceac993",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-22T04:47:49.587Z",
-      "note": "content changed: the decision on sha256:12df7bb8a660 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T07:14:36.753Z",
+      "note": "Recomputed d = 17 − 12 = 5, 15 jumps from term 1 to term 16, 12 + 75 = 87; guided 7 + 10 × 7 = 77; check 14 + 12 × 3 = 50. Explains why (count the jumps between terms, not the terms). The check is fresh; the warned slip (13 jumps) gives 53, so it is caught. Class 9 wording; no pictures.",
+      "ref": "948978a6b46143e31922da712fe18da179380568"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:12df7bb8a660e6f355dc5391f911ad57dcf9533bd7106bf61ebafeb5e06956c4",
      "authorship": {
       "author": "Claude",
       "commit": "948978a6b46143e31922da712fe18da179380568"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:3b6f754ed816a364f5e45cfb11b6e4fd0ef65e5c9b6e89669796aa39261bede9"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:b991a4b0a4c5e087af8a1a23cf8ae4f37644be992daa28d9af44e3b122054971"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T07:14:36.753Z",
+     "reviewerSession": "session_014AeEbUNM24uiSAB3QC8cSx",
+     "approvalDigest": "sha256:ab6f77a700d54fb74c14bc6f5890395a20855e9a57949431073000aa318b6fa8"
     }
    ]
   },
@@ -6167,23 +6188,41 @@
    "revisions": [
     {
      "contentHash": "sha256:609a232f6670b880be0d0bc5422378473d84e0338f806c304870303246b7264c",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "engineering",
-      "by": "Workstream A3 (AI-assisted engineering)",
-      "at": "2026-10-31T00:00:00.000Z",
-      "note": "new linear-equations explanation; worked lines machine-checked (teaching contract) and independently re-derived (linear-equations.test.ts); revised after two rounds of independent AI review; pending educator review, not approved",
-      "ref": "docs/linear-equations-teaching/06-REVIEW-RECORDS.md"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T07:14:41.244Z",
+      "note": "Recomputed x − 4 = 11 → x = 15 (check 15 − 4 = 11); 5x = 35 → x = 7; 3x + 4 = 19 → 3x = 15 → x = 5 (3 × 5 + 4 = 19); guided 7x + 5 = 75 → 10; check 2x + 15 = 17 → 2x = 2 → x = 1. Says why (doing the same to both sides keeps the balance; undo the last step first). Check is fresh; adding 15 instead of taking it away gives 16, dividing first gives a non-whole wrong value, so the slips are caught. Class 6 wording; no pictures.",
+      "ref": "4f97427b2734b448a15d4f0601fe5596957c42b8"
      },
-     "reviewerRole": "engineer",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "4f97427b2734b448a15d4f0601fe5596957c42b8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:142a73db5321336e75513da01f525a58295d375929141ff3fa79a606abb0a6b0"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_017U7eMtFoCVSvJWNbZVNtYB"
+      ],
+      "complete": true,
+      "digest": "sha256:dc5750a0456fffc4fd3be8a28d87ad56c744dfb70b84f14349be54c3a2752600"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T07:14:41.244Z",
+     "reviewerSession": "session_014AeEbUNM24uiSAB3QC8cSx",
+     "approvalDigest": "sha256:2019fb334c8c76b83f41ab6e2f3866dbd7a8dfa6fa698e1c477df5579c0a8945"
     }
    ]
   },
@@ -14260,22 +14299,42 @@
    "revisions": [
     {
      "contentHash": "sha256:795f444cc4a30b8520a535b2cf5daaaafd928cc2670b70c8b5b522f4ad0e9a6b",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.670Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T07:14:09.788Z",
+      "note": "Maths correct (x² + 3x − 6 = 0 ⇔ x² = −3x + 6, line y = −3x + 6; guided y = −3x + 7, A; check x² + 6x + 8 = 0 → y = −6x − 8, D; not changing signs gives C, changing one sign gives A or B, so the check discriminates). Fault (standard 3): it says the x-coordinates where the line meets y = x² are the solutions but not why: at a meeting point both graphs have the same y, so x² = −3x + 6 there, which is the equation rearranged. Add that line.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (x² + 3x − 6 = 0 ⇔ x² = −3x + 6, line y = −3x + 6; guided y = −3x + 7, A; check x² + 6x + 8 = 0 → y = −6x − 8, D; not changing signs gives C, changing one sign gives A or B, so the check discriminates). Fault (standard 3): it says the x-coordinates where the line meets y = x² are the solutions but not why: at a meeting point both graphs have the same y, so x² = −3x + 6 there, which is the equation rearranged. Add that line."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:51f94f9242cc946d6dbf3cd84a78c5e080a7537a0e3f36bc29f5ce4c2487eac9"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:c742c5b42e3ffd7c1604d813dc2d424e49e009836c1cf5d20e0e2a86c44705e2"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T07:14:09.788Z",
+     "reviewerSession": "session_014AeEbUNM24uiSAB3QC8cSx"
     }
    ]
   },
@@ -31449,15 +31508,18 @@
     },
     {
      "contentHash": "sha256:46309b50f55089bb2d546b0ca7c5bba93d70aa1ed8951ba1be560486ccfcdb37",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-29T19:26:15.559Z",
-      "note": "content changed: the decision on sha256:bab2a5f2b406 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T07:14:07.576Z",
+      "note": "Maths correct: 74²=5476, 70²=4900, 576, √576=24; 6²+8²=100 ≠ 11²=121, not right-angled; (m²+1)²−(m²−1)²=4m²=(2m)²; 2m=18, m=9, m²+1=82; guided 45,36→27; check 3721−3600=121→11 (adding the squares gives no whole answer, so the slip is caught). Faults: (standard 5) the third screen proves triples with (m²+1)² − (m²−1)² = (2m)² and (m²+n²)² = (m²−n²)² + (2mn)², which need the (a ± b)² identities a Class 7 child (earliest class 7) has not met, with no explanation; (standard 2/3) 'm² + 1 with 9: 82' skips 9² = 81, 81 + 1 = 82, and the triple's other members (18, 80, 82) are never shown.",
+      "ref": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 74²=5476, 70²=4900, 576, √576=24; 6²+8²=100 ≠ 11²=121, not right-angled; (m²+1)²−(m²−1)²=4m²=(2m)²; 2m=18, m=9, m²+1=82; guided 45,36→27; check 3721−3600=121→11 (adding the squares gives no whole answer, so the slip is caught). Faults: (standard 5) the third screen proves triples with (m²+1)² − (m²−1)² = (2m)² and (m²+n²)² = (m²−n²)² + (2mn)², which need the (a ± b)² identities a Class 7 child (earliest class 7) has not met, with no explanation; (standard 2/3) 'm² + 1 with 9: 82' skips 9² = 81, 81 + 1 = 82, and the triple's other members (18, 80, 82) are never shown."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -31465,7 +31527,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:5e7f7251e6354ba57772c8f3941aa9e408ab639589c875301d0d09ae745c4810"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbUyxeWM3KMvr9t8fHd",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:6f9bd4b19c6c067ced0ca5a9908ef304ef84b1442ccd2c189bd389188af4c72a"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T07:14:07.576Z",
+     "reviewerSession": "session_014AeEbUNM24uiSAB3QC8cSx"
     },
     {
      "contentHash": "sha256:c16925d0ff126f038b4fb7a650053ec074945f5debbfff9e7dcb7d15e901f7d2",
@@ -33591,15 +33672,18 @@
     },
     {
      "contentHash": "sha256:05e3a4aceae208e7a7131bae8dd98f905802d9c2144b17c5a257f53e8a9cf08a",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.306Z",
-      "note": "content changed: the decision on sha256:bbfc8b4e0207 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T07:14:14.612Z",
+      "note": "Maths correct (10.5 ÷ 3 = 3.5, perimeter 15 × 3.5 = 52.5; guided k = 7.5 ÷ 3 = 2.5, RP = 7 × 2.5 = 17.5; check perimeter 16 × 2.5 = 40). Faults: (standard 4) the method's warning is to match sides by the letter order, but the check asks for a perimeter, where any matching gives 40, so that slip cannot show; the check is also the screen example's question on the guided question's triangle; (standard 3) 'perimeters scale by the same factor' is asserted, not explained (each side is multiplied by 3.5, so their sum is too).",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (10.5 ÷ 3 = 3.5, perimeter 15 × 3.5 = 52.5; guided k = 7.5 ÷ 3 = 2.5, RP = 7 × 2.5 = 17.5; check perimeter 16 × 2.5 = 40). Faults: (standard 4) the method's warning is to match sides by the letter order, but the check asks for a perimeter, where any matching gives 40, so that slip cannot show; the check is also the screen example's question on the guided question's triangle; (standard 3) 'perimeters scale by the same factor' is asserted, not explained (each side is multiplied by 3.5, so their sum is too)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -33607,7 +33691,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:46ec6e494d0a7a574f0ba08ffd750b09a21355fd6baed11168964b294f38765e"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVrjMbfDWRx58TG72Z",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:aff549a8fee0d3d94709804acf55640e3f574e9f1fb75e6885f6ff9459565037"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T07:14:14.612Z",
+     "reviewerSession": "session_014AeEbUNM24uiSAB3QC8cSx"
     }
    ]
   },
@@ -39429,23 +39532,44 @@
     },
     {
      "contentHash": "sha256:cc51a1f6aee6ef0448cf2a4a1a35c4519c8baf91356fdace8ac264a8e2d55b5f",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-10T05:23:00.816Z",
-      "note": "content changed: the decision on sha256:e80ceb839df4 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T07:15:26.018Z",
+      "note": "Recomputed 40² + 9² = 1681, l = 41, πrl = 3.14 × 1640 = 5149.6, πr² = 3.14 × 1600 = 5024, total 10173.6; guided r 35, h 12: l = 37, 22/7 × 35 × 37 = 4070 + 22/7 × 1225 = 3850, total 7920; check r 15, h 8: 225 + 64 = 289, l = 17 (B). Explains why (the slice through the tip gives a right triangle, slant height opposite the right angle). Check is fresh; adding r + h gives 23 and forgetting the root gives 289, both offered, so the slips are caught. Class 9 wording.",
+      "ref": "98b56c6efd240c3a7c0cb2193870155f6164f538"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:e80ceb839df44005d96b5b579dd7ed84e3453ba3e24f2a9b0fac76f70e30fb86",
      "authorship": {
       "author": "Claude",
       "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:3a198e657029ab79183fbe19ac7c23b5ad366bdef653cc25575cf66894cf505c"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:30fa4157faa3bda532eee65888742b3ea0fcac411337762f84d3db401ea162ed"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T07:15:26.018Z",
+     "reviewerSession": "session_014AeEbUNM24uiSAB3QC8cSx",
+     "approvalDigest": "sha256:4bf3c05b0ebad50543bfa04125f90e49dc92fe4c9cb5bd4b7631aef627fd663b"
     }
    ]
   },
@@ -52219,15 +52343,18 @@
     },
     {
      "contentHash": "sha256:7ae93696beb74ff77ee9e9b5bb46eef43d732ad786ba7c6e19cae77a7ff82964",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-30T06:57:08.141Z",
-      "note": "content changed: the decision on sha256:de3b8450a860 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T07:12:41.872Z",
+      "note": "Maths correct (8×1/3=8/3; guided 4×4/9=16/9; check 7×7/8=49/8; multiplying the bottom too gives 49/56, so the check discriminates). Fault (standard 3): the worked example uses a unit fraction, so 'multiply the top by the whole number' is only ever shown as 8 × 1 = 8; a Class 5 child never sees a top other than 1 multiplied (needed for 4×4/9 and 7×7/8). Use a non-unit example (e.g. 3 × 2/5 = 6/5). Also the line '8 pieces of size 1/3: 8 ÷ 3 = 8/3' brings in a division the method never mentions; say '8 pieces of size 1/3 make 8/3'.",
+      "ref": "57f16d9f899fee9b7765958dc0d4b61a05ca82d0"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (8×1/3=8/3; guided 4×4/9=16/9; check 7×7/8=49/8; multiplying the bottom too gives 49/56, so the check discriminates). Fault (standard 3): the worked example uses a unit fraction, so 'multiply the top by the whole number' is only ever shown as 8 × 1 = 8; a Class 5 child never sees a top other than 1 multiplied (needed for 4×4/9 and 7×7/8). Use a non-unit example (e.g. 3 × 2/5 = 6/5). Also the line '8 pieces of size 1/3: 8 ÷ 3 = 8/3' brings in a division the method never mentions; say '8 pieces of size 1/3 make 8/3'."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -52235,7 +52362,27 @@
      "authorship": {
       "author": "Claude",
       "commit": "57f16d9f899fee9b7765958dc0d4b61a05ca82d0"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:efe3490121e3040c6134084e2f518450c5ac0c76e913892a83c4eaa635510f76"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXv5KQcppsmiVBA7Jx",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:3958b8f34a0aa90d672602a29c611a7ef1ccffbbcb496134bc388ea1dc4b5452"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T07:12:41.872Z",
+     "reviewerSession": "session_014AeEbUNM24uiSAB3QC8cSx"
     }
    ]
   },
@@ -53903,22 +54050,41 @@
    "revisions": [
     {
      "contentHash": "sha256:caadad0c3c62c72355329d9fbebba5adb60f2aeae89bf80f9aa4bff708e732f7",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-09T04:12:28.452Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T07:13:10.548Z",
+      "note": "Maths correct (15 − (−19) = 15 + 19 = 34; guided 16 − (−13) = 29; check 20 − (−7) = 27; the slip 20 − 7 = 13 is caught). Fault (standard 3): the step the lesson is named for, 'subtracting a number is the same as adding its opposite', is only asserted: there is no reason (e.g. the pattern 15−2=13, 15−1=14, 15−0=15, 15−(−1)=16, or adding zero pairs and taking away the negatives), and the number-line movement it describes is not shown for 15 − (−19). Also 'sizes' (absolute value) is used without being explained for Class 5.",
+      "ref": "d8df852bb0efd86b73560fb5ff55e2e22ae0f5e4"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (15 − (−19) = 15 + 19 = 34; guided 16 − (−13) = 29; check 20 − (−7) = 27; the slip 20 − 7 = 13 is caught). Fault (standard 3): the step the lesson is named for, 'subtracting a number is the same as adding its opposite', is only asserted: there is no reason (e.g. the pattern 15−2=13, 15−1=14, 15−0=15, 15−(−1)=16, or adding zero pairs and taking away the negatives), and the number-line movement it describes is not shown for 15 − (−19). Also 'sizes' (absolute value) is used without being explained for Class 5."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "d8df852bb0efd86b73560fb5ff55e2e22ae0f5e4"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:4ba49f42c1508249ffc5eafea1f353a17d1cc409a88e945ce09308e25543c772"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH"
+      ],
+      "complete": true,
+      "digest": "sha256:d066a530ec9dee6c281929d2790037961f5ec6878748be6de914133d3ae2aacf"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T07:13:10.548Z",
+     "reviewerSession": "session_014AeEbUNM24uiSAB3QC8cSx"
     }
    ]
   },
@@ -53967,15 +54133,18 @@
     },
     {
      "contentHash": "sha256:2fd47d1486f3f7a87ab0ec15ba378e0ac5c5d631fcb055170c70af9fabe73d1d",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.191Z",
-      "note": "content changed: the decision on sha256:39d42b3d016d (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T07:13:30.147Z",
+      "note": "Maths correct (16 + (−1) = 15; guided (−9) + 7 = −2; check 40 − (−11) = 51, option C). Fault (standard 3): the screen describes adding zero pairs to take away tokens you do not have, but the only worked line is '16 + (−1) = 15' with no tokens drawn, paired or removed; the check is a subtraction of a negative, exactly the step never shown. Work a small take-away-negatives case with tokens (e.g. 3 − (−2): 3 + tokens, add 2 zero pairs, take away 2 − tokens, 5 left).",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (16 + (−1) = 15; guided (−9) + 7 = −2; check 40 − (−11) = 51, option C). Fault (standard 3): the screen describes adding zero pairs to take away tokens you do not have, but the only worked line is '16 + (−1) = 15' with no tokens drawn, paired or removed; the check is a subtraction of a negative, exactly the step never shown. Work a small take-away-negatives case with tokens (e.g. 3 − (−2): 3 + tokens, add 2 zero pairs, take away 2 − tokens, 5 left)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -53983,7 +54152,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:9db4d9054dcf3f18f7922e1b09ebef0b31ea15e02eafe2664ecff79c31e09cf9"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:3f664f45a7ee6d8bde4279138871e0b6cb0e98559f4136ab480d552c91b21f69"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T07:13:30.147Z",
+     "reviewerSession": "session_014AeEbUNM24uiSAB3QC8cSx"
     }
    ]
   },
@@ -54223,23 +54411,42 @@
    "revisions": [
     {
      "contentHash": "sha256:e001cf5a5adacf0b872f8d5bb843e52e1944be43014f0f417c6d0e304f7bb2b6",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "ai-screening",
-      "by": "Milestone 2 closure audit (three independent AI reviews, machine data; errors verified by hand)",
-      "at": "2026-10-31T00:00:00.000Z",
-      "note": "screening: ready for supervised educational evaluation. Not an educator review.",
-      "ref": "docs/milestone-2/closure/03-TEACHING-CONTENT-MATRIX.md"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T07:12:21.240Z",
+      "note": "Maths correct ((−2)(−4)=8, (−55)÷5=−11, 8−(−11)=19; guided 3(−7)−(−54)÷6=−21+9=−12; check 3(−6)−(−52)÷(−4)=−18−13=−31) and the check catches a wrong-sign quotient (gives −5). Fault (standard 3): the screen gives only the sign table, with no reason why − × − = + (e.g. the pattern 3×(−2)=−6, 2×(−2)=−4, …, (−1)×(−2)=+2); and the table is written for × only ('then multiply the sizes') while the example and both questions also divide: add that the same signs rule holds for ÷.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
      "reviewerRole": "ai-reviewer",
-     "knownIssues": [],
+     "knownIssues": [
+      "Maths correct ((−2)(−4)=8, (−55)÷5=−11, 8−(−11)=19; guided 3(−7)−(−54)÷6=−21+9=−12; check 3(−6)−(−52)÷(−4)=−18−13=−31) and the check catches a wrong-sign quotient (gives −5). Fault (standard 3): the screen gives only the sign table, with no reason why − × − = + (e.g. the pattern 3×(−2)=−6, 2×(−2)=−4, …, (−1)×(−2)=+2); and the table is written for × only ('then multiply the sizes') while the example and both questions also divide: add that the same signs rule holds for ÷."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:afe8e5f1f60ff9faba41c40883332c4edb50bd626fb0dcd1dbadae6132bcb702"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:bc47911a66b41f116ce02548fe714f2f9803c6179b6772e9fc4c4e776ef7ce33"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T07:12:21.240Z",
+     "reviewerSession": "session_014AeEbUNM24uiSAB3QC8cSx"
     }
    ]
   },
@@ -56325,22 +56532,41 @@
    "revisions": [
     {
      "contentHash": "sha256:9ee220a530f82587351bf319bff08aa95cbbf5614b0607e6f22f358efda49074",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-09T04:12:28.321Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T07:13:08.264Z",
+      "note": "Recomputed 388 + 516: ones 8+6=14 write 4 carry 1; tens 8+1=9, 9+1=10 write 0 carry 1; hundreds 3+1=4, 4+5=9; 904 correct. Guided 776+159=935, check 247+591=838 correct. Says why (ten ones make a ten, ten tens a hundred). Check is fresh and has a carry into the hundreds: forgetting the carry gives 738, so the warned slip is caught. Class 3 wording, no pictures, engine rules not touched.",
+      "ref": "d8df852bb0efd86b73560fb5ff55e2e22ae0f5e4"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "d8df852bb0efd86b73560fb5ff55e2e22ae0f5e4"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:883e76e10dbaabc8c5a30952cf08d39c83b415d76dc382c8ca461559556d2674"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH"
+      ],
+      "complete": true,
+      "digest": "sha256:6c227c2619a50927b8dafa0c59f10bd95518bfc0d865e7b6c5932485f79d0ac0"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T07:13:08.264Z",
+     "reviewerSession": "session_014AeEbUNM24uiSAB3QC8cSx",
+     "approvalDigest": "sha256:1856c56c66336302455f1396604bafdf47a07adf93564c5ef2c96616385d43eb"
     }
    ]
   },
@@ -56843,15 +57069,18 @@
     },
     {
      "contentHash": "sha256:9e11124d792f207c3853cd1660ec9ad8050ee74b15c74a79bb882f3aeb2ed2bc",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:09.978Z",
-      "note": "content changed: the decision on sha256:a6703828f1cf (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T07:12:44.312Z",
+      "note": "Maths correct (20×5=100, 5×5=25, 125; guided 48×3=144; check 25×9=225). Faults: (standard 3) it never says why splitting works: 25 is 2 tens and 5 ones (25 = 20 + 5), so 25 × 5 = 20 × 5 + 5 × 5; the rule mentions tens joining from the ones answer but the example has none to show it; (standard 4) the check 25 × 9 reuses the example's 25, so it is the screen example with one number changed; use a fresh number with a carry into the tens (e.g. 37 × 6).",
+      "ref": "aa9fb82c469940fda7af6043aa16683b0e65fe98"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (20×5=100, 5×5=25, 125; guided 48×3=144; check 25×9=225). Faults: (standard 3) it never says why splitting works: 25 is 2 tens and 5 ones (25 = 20 + 5), so 25 × 5 = 20 × 5 + 5 × 5; the rule mentions tens joining from the ones answer but the example has none to show it; (standard 4) the check 25 × 9 reuses the example's 25, so it is the screen example with one number changed; use a fresh number with a carry into the tens (e.g. 37 × 6)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -56859,7 +57088,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "aa9fb82c469940fda7af6043aa16683b0e65fe98"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:6776419215e70b7e67b932872efed1e00b1c9dfe2ec90587f3d9bd523d1e6e38"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:5f477cfb2746de189e98bc50df0a108dee7f0c21738833a938e9564f8ce6d80a"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T07:12:44.312Z",
+     "reviewerSession": "session_014AeEbUNM24uiSAB3QC8cSx"
     }
    ]
   },
@@ -75152,22 +75399,42 @@
    "revisions": [
     {
      "contentHash": "sha256:9360fe19b0caed4eb12e10ee87d03fbda0453d1c74bbb49e436ce0e3be6416a4",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.945Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T07:14:39.118Z",
+      "note": "Conclusions correct (2x² − 2 on ℝ → [−2, ∞) is onto, not one-one: C; guided −x² − 2 on ℝ → ℝ neither: D; check −x + 1 bijective: A). Fault (standard 2/3): the worked example states results without doing either test it describes: no pair showing f(x₁) = f(x₂) with x₁ ≠ x₂ (e.g. f(1) = f(−1) = 0), and no solving of 2x² − 2 = y (x = ±√((y + 2)/2), real because y ≥ −2). Show both steps.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Conclusions correct (2x² − 2 on ℝ → [−2, ∞) is onto, not one-one: C; guided −x² − 2 on ℝ → ℝ neither: D; check −x + 1 bijective: A). Fault (standard 2/3): the worked example states results without doing either test it describes: no pair showing f(x₁) = f(x₂) with x₁ ≠ x₂ (e.g. f(1) = f(−1) = 0), and no solving of 2x² − 2 = y (x = ±√((y + 2)/2), real because y ≥ −2). Show both steps."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:294668669be9e9c572798f692ca4e5a9d7dc0363ff1391591812f999ee744b78"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:9f388f7541496be3e65ce4913d86729eb3f1635ce6a1f19f7ae4c8f91f463770"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T07:14:39.118Z",
+     "reviewerSession": "session_014AeEbUNM24uiSAB3QC8cSx"
     }
    ]
   },
@@ -81499,22 +81766,42 @@
    "revisions": [
     {
      "contentHash": "sha256:629a3b7524686e1d3b689b3d6b2693d0b1504a219c09414e6a22eda0aee84e00",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.761Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T07:13:32.578Z",
+      "note": "Answers correct (15 tan 60° = 15√3; guided 20 ÷ sin 30° = 40; check 10 ÷ tan 45° = 10). Faults: (standard 3) the worked example skips every step it tells the child to do: no triangle, no 'tan 60° = height ÷ 15', no 'height = 15 × tan 60° = 15√3'; it jumps from 'tan 60° = √3' to the answer; (standard 4) the check uses 45°, where tan 45° = 1, so multiplying instead of dividing (10 × tan 45°) gives the same right answer, 10: it cannot catch the inverted-ratio slip. Use an angle with tan ≠ 1 (30° or 60°).",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Answers correct (15 tan 60° = 15√3; guided 20 ÷ sin 30° = 40; check 10 ÷ tan 45° = 10). Faults: (standard 3) the worked example skips every step it tells the child to do: no triangle, no 'tan 60° = height ÷ 15', no 'height = 15 × tan 60° = 15√3'; it jumps from 'tan 60° = √3' to the answer; (standard 4) the check uses 45°, where tan 45° = 1, so multiplying instead of dividing (10 × tan 45°) gives the same right answer, 10: it cannot catch the inverted-ratio slip. Use an angle with tan ≠ 1 (30° or 60°)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2f62721c36e01c5bb038670b734e0a334be9ceac99cb4e4c4b482565fe0953e1"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:14c6ef988f49c370044010e36073b7e638e6653b3f4c75101aae53d53045a9bd"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T07:13:32.578Z",
+     "reviewerSession": "session_014AeEbUNM24uiSAB3QC8cSx"
     }
    ]
   },

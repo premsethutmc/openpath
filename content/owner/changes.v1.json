@@ -5,6 +5,78 @@
   {
    "date": "2026-12-12",
    "status": "waiting for approval",
+   "title": "First independent review: 4 Class 10 recovery lessons approved, 10 sent back for revision",
+   "what": "No lesson's words changed. A Claude session that wrote none of these lessons read 15 of the lessons children reach in Class 10 recovery, redid every calculation and checked that each lesson's final question catches the mistake it warns about. Approved (4): adding in columns with a carry, arithmetic progressions step by step, linear equations by keeping the balance, and the hidden right triangle in a cone. Sent back with the exact fault (10): the integer sign table (no reason why minus times minus is plus, and it is used for division without saying so), multiplying a fraction by a whole number (the example only uses a top of 1), multi-digit multiplication (no reason for splitting into tens and ones; the check reuses 25), subtracting a negative (the rule is only asserted), positive and negative tokens (the token steps are never shown), heights and distances (steps skipped; the check uses 45° where tan is 1, so dividing the wrong way still gives the right answer), Pythagoras (the triples screen needs algebra a Class 7 child has not met), solving a quadratic with a graph (no reason why the crossing points are the answers), similar triangles (the check asks for a perimeter, where matching the sides wrongly still works) and one-one and onto functions (the tests are named but never carried out). The tables-by-doubling lesson was found correct but left waiting: it has no automatic teaching check yet, so it cannot be approved.",
+   "links": [
+    {
+     "label": "Change log",
+     "href": "/owner/#changes"
+    },
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    },
+    {
+     "label": "Multiplying integers",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    },
+    {
+     "label": "Fraction × whole number",
+     "href": "/year/#try-skill=MATH.number.fraction-multiply"
+    },
+    {
+     "label": "Multi-digit multiplication",
+     "href": "/year/#try-skill=MATH.number.multi-multiplication"
+    },
+    {
+     "label": "Column addition (approved)",
+     "href": "/year/#try-skill=MATH.number.multi-digit-add-subtract"
+    },
+    {
+     "label": "Adding and subtracting integers (2 lessons)",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Heights and distances",
+     "href": "/year/#try-skill=MATH.trigonometry.heights-distances"
+    },
+    {
+     "label": "Pythagoras",
+     "href": "/year/#try-skill=MATH.geometry.pythagoras"
+    },
+    {
+     "label": "Solving quadratics with a graph",
+     "href": "/year/#try-skill=MATH.algebra.quadratic-graphs"
+    },
+    {
+     "label": "Tables by doubling (left waiting)",
+     "href": "/year/#try-skill=MATH.number.multiplication-tables"
+    },
+    {
+     "label": "Similar triangles",
+     "href": "/year/#try-skill=MATH.geometry.similarity"
+    },
+    {
+     "label": "Arithmetic progressions (approved)",
+     "href": "/year/#try-skill=MATH.algebra.arithmetic-sequences"
+    },
+    {
+     "label": "One-one and onto functions",
+     "href": "/year/#try-skill=MATH.sets-relations.function-types"
+    },
+    {
+     "label": "Linear equations, balance (approved)",
+     "href": "/year/#try-skill=MATH.algebra.linear-equations"
+    },
+    {
+     "label": "Cone slant height (approved)",
+     "href": "/year/#try-skill=MATH.measurement.cones-spheres"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "status": "waiting for approval",
    "title": "The first worked example matches practice in every lesson the audit of #535 found",
    "what": "Follow-up to #535. Sample space now opens on counting choices made in stages (it opened on dice), the kind its practice asks. Large numbers now shows a checked worked example that ends at the number (it stopped at the last period, so it was only a Method). A Class 7 learner's scientific-notation lesson now works a Class 7 question of the kind practice asks (it opened on the reverse kind because its example was a Class 8 question). In 12 lessons, such as angle pairs, rounding and transformations, the first worked example keeps its picture again. Two lessons still open on another kind and are recorded with the reason: linear equations (practice mixes three kinds) and triangle properties (the third angle is taught step by step, not as a worked example).",
    "links": [
