@@ -194,7 +194,7 @@ export function synthesise(bp: Blueprint, blueprintVersion: string): Synthesised
       // the scope may name any family the template module itself draws from (its pools: the competency's other sub-skills),
       // never a family outside the module
       const family = st.scope?.family;
-      if (!st.scope || !family || !poolFamilies(base).includes(family) || FAMILIES.get(family)?.competency !== bp.competency || st.buildsOnPrerequisites || st.screens.some(sc => sc.worked || !sc.instance))
+      if (!st.scope || !family || !poolFamilies(base).includes(family) || FAMILIES.get(family)?.competency !== bp.competency || (st.buildsOnPrerequisites && !st.replaceTemplateStrategy) || st.screens.some(sc => sc.worked || !sc.instance))
         throw new Error(`${LIBRARY_POLICY}: ${st.id}: template additions require explicit scoped instances`);
       for (const key of new Set(st.screens.map(sc => exposureKey(sc.instance!)))) {
         if (reserved.has(key) && !(st.replaceTemplateStrategy && previous?.screens.some(sc => sc.instance && exposureKey(sc.instance) === key))) throw new Error(`${LIBRARY_POLICY}: ${st.id}: shown example repeats a reserved exposure`);
@@ -208,10 +208,15 @@ export function synthesise(bp: Blueprint, blueprintVersion: string): Synthesised
       for (const sc of st.screens) {
         if (exposureKey(sc.instance!) === exposureKey(st.check!)) throw new Error(`${LIBRARY_POLICY}: ${st.id}: check repeats shown example`);
       }
-      const candidate: Strategy = { ...(st.requiresEducatorApproval ? { requiresEducatorApproval: true } : {}), id: st.id, title: st.title, kind: st.kind, needs: [], scope: st.scope,
+      // a replacement that builds on the same prerequisite facts keeps the template strategy's probe questions (its needs)
+      const candidate: Strategy = { ...(st.requiresEducatorApproval ? { requiresEducatorApproval: true } : {}), id: st.id, title: st.title, kind: st.kind, needs: st.buildsOnPrerequisites && previous ? previous.needs : [], scope: st.scope,
         ...(st.addresses !== undefined ? { addresses: st.addresses } : {}), screens: st.screens, guided: st.guided!, check: st.check! };
       const problems = strategyScopeProblems(base, candidate);
       if (problems.length) throw new Error(`${LIBRARY_POLICY}: ${st.id}: ${problems.join('; ')}`);
+      // keep-scope@1: a replacement keeps the template strategy's scope. The declared scope checks the replacement's own
+      // examples and questions above; a strategy that had none stays a general lesson of the module (so the check after it
+      // may still be a question of the step the learner slipped on, from any of the module's families)
+      if (st.replaceTemplateStrategy && previous && previous.scope === undefined) { const { scope: _declared, ...general } = candidate; return general; }
       return candidate;
     });
     return { ...base, strategies: [
