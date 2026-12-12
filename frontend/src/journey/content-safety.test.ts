@@ -2,14 +2,15 @@
  * Workstream A2: end-to-end content-safety tests (explanation-review@1, misconception-evidence@1) through the integrated components
  * (real grader, records, evidence, adaptive engine, teaching gate and registry; only learner actions scripted).
  *
- * Approvals used here are IN-MEMORY TEST FIXTURES (reviewer "test-fixture-educator", never written to the registry): the committed registry
- * approves nothing. Each test restores the registry and the teaching mode.
+ * Approvals used here are IN-MEMORY TEST FIXTURES (reviewer "test-fixture-educator", never written to the registry). The tests run on the
+ * committed registry with its real approvals undone (registry-fixtures.ts), so they do not depend on which skills have been reviewed;
+ * test 0 validates the committed registry itself. Each test restores the registry and the teaching mode.
  */
 import assert from "node:assert/strict";
 import test from "node:test";
 import { moduleFor, question, type Module, type Strategy } from "../../../packages/learning/src/content";
 import {
-  addressedMisconception, approvalDigest, chapterExplanation, contentEligibility, contentHash, explanationBlocklist, explanationId, explanationRegistry, isMisconceptionSpecific, setExplanationRegistry, setTeachingMode, teachingMode, validateRegistry,
+  addressedMisconception, approvalDigest, approvalIntegrity, authorshipSeal, chapterExplanation, contentEligibility, contentHash, explanationBlocklist, explanationId, explanationRegistry, isMisconceptionSpecific, setExplanationRegistry, setTeachingMode, teachingMode, validateRegistry,
   type ExplanationRegistry, type TeachingMode,
 } from "../../../packages/learning/src/explanation-review";
 import { modules } from "../../../packages/learning/src/content";
@@ -22,6 +23,10 @@ import { rehearse, slipById } from "../../../packages/learning/src/lab/rehearsal
 import { learners, right, wrong } from "./learners";
 import { runScenario, SCENARIOS, type Scenario } from "./scenarios";
 import { SliceSession } from "./session";
+import { withoutApprovals } from "./registry-fixtures";
+
+const COMMITTED = explanationRegistry();
+setExplanationRegistry(withoutApprovals(COMMITTED));
 
 const LIN = "gen:lin:2,17,11";
 const LINC = question(LIN).competency;
@@ -56,10 +61,17 @@ const lin = () => moduleFor(LINC)!;
 const allLin = (m: Module) => m.competency === LINC;
 
 test("0 the committed registry covers every explanation and validates independent decisions", () => {
-  const reg = explanationRegistry();
+  const reg = COMMITTED;
   assert.deepEqual(validateRegistry(reg, modules), []);
   assert.deepEqual(reg.reviewers.map(r => [r.id, r.role]), [["Claude","ai-reviewer"],["Codex","ai-reviewer"]]);
-  assert.ok(reg.entries.flatMap(e => e.revisions).filter(r => r.status === "approved").every(r => r.provenance.source === "independent-ai" && r.reviewer !== r.authorship?.author), "every committed approval is an independent revision decision");
+  // every committed approval is an independent decision: the other AI, or a Claude session that wrote none of the revision
+  // (independent-session@1), checked by approvalIntegrity (verified authorship, reviewer session, digest). Inert approvals
+  // (authorship unresolved) are kept for audit and grant nothing; they are tested below.
+  for (const e of reg.entries) for (const r of e.revisions.filter((x) => x.status === "approved" && !x.authorshipUnresolved)) {
+    assert.equal(r.provenance.source, "independent-ai", e.id);
+    assert.deepEqual(approvalIntegrity(e, r, reg), [], e.id);
+    if (r.reviewer === r.authorship?.author) assert.ok(r.reviewerSession, `${e.id}: a same-AI approval names its independent session`);
+  }
   assert.equal(teachingMode(), "demonstration");
   const current = new Set(modules.flatMap((m) => [...m.strategies.map((s) => explanationId(m.competency, s.id)), ...(m.chapter.length ? [explanationId(m.competency, "chapter")] : [])]));
   assert.equal(reg.entries.filter((e) => current.has(e.id)).length, current.size, "every explanation and every concept section");
@@ -299,7 +311,12 @@ test("an independent AI approval is revision-bound and labelled as AI review", (
   Object.assign(v, { status: "approved", reviewer: "Codex", reviewerRole: "ai-reviewer", reviewedAt: date,
     authorship: { author: "Claude", commit: "a".repeat(40) }, provenance: { source: "independent-ai", by: "Codex", at: date, note: "Synthetic fixture only" },
     scope: ["demonstration", "supervised-evaluation"] });
+  delete v.authorshipUnresolved; delete v.authorshipEvidence;
   v.approvalDigest = approvalDigest(e.id,v);
+  // a well-formed commit and matching fields are not proof: without lineage evidence the approval is not genuine
+  assert.equal(contentEligibility(m,s,{ competency:m.competency,mode:"supervised-evaluation",usage:"lesson" },reg).eligible,false);
+  const lineage = { ref: "c".repeat(40), points: [{ at: "b".repeat(40), to: v.contentHash, commits: ["a".repeat(40)] }] };
+  v.authorshipEvidence = authorshipSeal(e.id, v.contentHash, "Claude", lineage);
   const read = () => contentEligibility(m,s,{ competency:m.competency,mode:"supervised-evaluation",usage:"lesson" },reg);
   assert.equal(read().independentlyApproved,true);
   assert.equal(read().educatorApproved,false);
@@ -312,6 +329,8 @@ test("an independent AI approval is revision-bound and labelled as AI review", (
   v.authorship!.author = "Codex";
   v.approvalDigest = approvalDigest(e.id,v);
   assert.equal(read().eligible,false);
+  v.authorshipEvidence = authorshipSeal(e.id, v.contentHash, "Codex", lineage);
+  assert.equal(read().eligible,false, "Codex may not approve its own revision, even with verified authorship");
 });
 
 test("an already-tried topic revision takes the same first live action as a missing revision", () => {
@@ -330,9 +349,28 @@ test("an already-tried topic revision takes the same first live action as a miss
   assert.equal(tried[2][1], "gen:ansecpt:3,2,1,3");
 });
 
-test("the approved swapped-leg lesson verifies two fresh problems giving tangent", () => {
+/** The registry with one revision's independent approval honoured: its unresolved mark lifted and a lineage seal for its
+ *  recorded author (what a verified re-review would record). Test fixture only. */
+function honoured(competency: string, strategy: string): ExplanationRegistry {
+  const reg = clone(), e = reg.entries.find(x => x.id === explanationId(competency, strategy))!;
+  const m = moduleFor(competency)!, v = e.revisions.find(x => x.contentHash === contentHash(competency, strat(m, strategy)))!;
+  delete v.authorshipUnresolved;
+  v.authorshipEvidence = authorshipSeal(e.id, v.contentHash, v.authorship!.author, { ref: "c".repeat(40), points: [{ at: "b".repeat(40), to: v.contentHash, commits: [v.authorship!.commit] }] });
+  return reg;
+}
+
+test("an approval bound to a commit that did not produce the lesson is inert: the swapped-leg lesson is not shown", () => {
+  const e = explanationRegistry().entries.find(x => x.id === explanationId("MATH.trigonometry.ratios", "label_legs_from_theta"))!;
+  const v = e.revisions.find(x => x.contentHash === contentHash("MATH.trigonometry.ratios", strat(moduleFor("MATH.trigonometry.ratios")!, "label_legs_from_theta")))!;
+  assert.equal(v.status, "approved");
+  assert.match(v.authorshipUnresolved?.reason ?? "", /did not produce this content/);
+  const { run } = rehearse("gen:anratio:2,6,7,0", slipById("trigSwapLegs"));
+  assert.equal(run.rows.findIndex(r => r.prompt === "LESSON label_legs_from_theta"), -1);
+});
+
+test("the approved swapped-leg lesson, once its authorship is verified, verifies two fresh problems giving tangent", () => {
   const original = "gen:anratio:2,6,7,0";
-  const { run } = rehearse(original, slipById("trigSwapLegs"));
+  const { run } = within("demonstration", honoured("MATH.trigonometry.ratios", "label_legs_from_theta"), () => rehearse(original, slipById("trigSwapLegs")));
   const taught = run.rows.findIndex(r => r.prompt === "LESSON label_legs_from_theta");
   assert.ok(taught > 0);
   const checks = run.rows.slice(taught + 1, taught + 3);

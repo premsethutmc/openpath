@@ -81,12 +81,14 @@ for (const width of [360, 393]) for (const sample of cases) test(`${width}px ${s
 
     await page.getByRole("article", { name: "Mathematics teaching and practice" }).waitFor();
     assert.ok(await page.locator(".pair-visual, .movement-line").first().isVisible());
-    const firstExample = page.locator(".teaching-block").first().locator(".progressive-worked");
+    // the lesson opens on the idea; the first checked worked example is wherever the lesson puts it (concept first)
+    const firstBlock = page.locator(".teaching-block:has(.progressive-worked)").first();
+    const firstExample = firstBlock.locator(".progressive-worked");
     await firstExample.getByRole("button", { name: /Next step/ }).click();
     await screenshot(page, `${width}-${sample.name}-learner-teaching`);
     await page.reload();
     await page.getByRole("article", { name: "Mathematics teaching and practice" }).waitFor();
-    assert.equal(await page.locator(".teaching-block").first().locator(".worked-step").count(), 1, "worked-step progress resumes");
+    assert.equal(await page.locator(".teaching-block:has(.progressive-worked)").first().locator(".worked-step").count(), 1, "worked-step progress resumes");
 
     await page.getByRole("button", { name: "Practice this concept", exact: true }).click();
     await page.getByRole("article", { name: "Curriculum practice" }).waitFor();
@@ -102,7 +104,13 @@ for (const width of [360, 393]) for (const sample of cases) test(`${width}px ${s
     // stage 2: practice starts with a fresh question rather than the example solved on the page, so the diagnosis is checked when
     // the question is the subtraction kind (an addition question gets the general next step)
     const subtractsNegative = /^gen:aiint:-?\d+,-\d+,1/.test(qid);
-    assert.match(await page.locator(".feedback.bad").innerText(), sample.board === "tn" ? /subtracted.*divide/i : subtractsNegative ? /subtracting a negative.*adding its opposite/i : /working|step|add/i);
+    // answer-feedback@1: a wrong answer that a modelled mix-up gives is named as such, with the rule to use; what the learner
+    // did is not asserted from one answer (no "was subtracted"), because a wrong answer alone does not show why
+    const bad = await page.locator(".feedback.bad").innerText();
+    assert.match(bad, sample.board === "tn" ? /common mix-up[\s\S]*n\(A\) × n\(B\), so divide by/i : subtractsNegative ? /subtracting a negative.*adding its opposite/i : /working|step|add/i);
+    if (sample.board === "tn") assert.doesNotMatch(bad, /was subtracted/i, "no cause asserted from a single wrong answer");
+    // notation-case@1: the rule keeps its notation (it was shown as "N(A × B)")
+    if (sample.board === "tn") assert.match(bad, /n\(A × B\) = n\(A\) × n\(B\)/, "n(A × B) keeps its small n");
     await screenshot(page, `${width}-${sample.name}-learner-mistake`);
     await page.getByRole("button", { name: "Give me a hint", exact: true }).click();
     await page.getByRole("complementary", { name: "Contextual help" }).waitFor();

@@ -1,5 +1,5 @@
 /**
- * The mathematics acceptance journeys (registered by mathematics-completion.test.mjs, which holds the helpers).
+ * The mathematics acceptance journeys (run by mathematics-completion.test.mjs; helpers in mathematics-helpers.mjs).
  * Synthetic learners and reviewers only; every screen is the real app against the real Django API; content is
  * released by synthetic reviewers in the same run (four eyes), nothing is approved in the repository.
  */
@@ -12,7 +12,7 @@ import { assigned } from "../../packages/learning/src/curriculum.ts";
 import { problemOf, show } from "../../packages/learning/src/families.ts";
 import { graph } from "../../packages/learning/src/graph.ts";
 import { make } from "../../packages/learning/src/session.ts";
-import { call, home, learnerPage, mode, open, pathTo, records, releaseSkills, reviewer, setupBoard, shot, tile, tileStatus, timeTravel, toVerified, work } from "./mathematics-completion.test.mjs";
+import { call, home, learnerPage, mode, open, pathTo, records, releaseSkills, reviewer, setupBoard, shot, tile, tileStatus, timeTravel, toVerified, work } from "./mathematics-helpers.mjs";
 
 const DJANGO = mode === "django";
 
@@ -36,14 +36,18 @@ function anyWrong(qid) {
 /**
  * A learner with one gap below the skill: questions of the skill are answered with the misconception that points at
  * the prerequisite, the prerequisite's own questions are answered wrong — until the learner has been taught the
- * prerequisite (then everything is answered right). `taught()` reads that from the records the policy is given.
+ * prerequisite (then everything is answered right), read from the saved records before each answer.
+ * The gap lasts: the skill's own explanations do not mend it (scoped-teaching-priority@1, 4a746297, and prereq-after-own@1,
+ * b95b3f7b, teach a mistake in its own topic first and go below only when that has not worked; the journeys were written
+ * before, when two mistakes sent the learner straight to the prerequisite).
  */
-function gapLearner(target, bugId, prerequisite) {
+function gapLearner(target, bugId, prerequisite, taughtYet) {
   const state = { taught: false, targetWrong: 0, prereqWrong: 0 };
-  const policy = (qid) => {
+  const policy = async (qid) => {
+    if (!state.taught && (await taughtYet())) state.taught = true;
     if (state.taught) return null;
     const q = question(qid);
-    if (graph.evidenceTarget(q.competency) === target && state.targetWrong < 2) {
+    if (graph.evidenceTarget(q.competency) === target) {
       const v = predicted(qid, bugId);
       if (v !== null && v !== undefined) {
         state.targetWrong++;
@@ -51,10 +55,8 @@ function gapLearner(target, bugId, prerequisite) {
       }
     }
     if (q.competency === prerequisite || graph.evidenceTarget(q.competency) === prerequisite) {
-      if (state.prereqWrong < 1) {
-        state.prereqWrong++;
-        return anyWrong(qid);
-      }
+      state.prereqWrong++;
+      return anyWrong(qid);
     }
     return null;
   };
@@ -62,15 +64,13 @@ function gapLearner(target, bugId, prerequisite) {
 }
 /** Work a skill whose learner has a gap; the log must show the prerequisite taught and the return to the skill. */
 async function recoverInModule(page, learner, path, target, bugId, prerequisite, prefix) {
-  const { policy, state } = gapLearner(target, bugId, prerequisite);
+  const taughtYet = async () => (await records(page, learner)).some((r) => r.record === "teach" && r.competency === prerequisite);
+  const { policy } = gapLearner(target, bugId, prerequisite, taughtYet);
   await open(page, path);
   const log = [];
   for (let round = 0; round < 4; round++) {
-    const part = await work(page, (qid) => policy(qid), 40);
+    const part = await work(page, policy, 40);
     log.push(...part);
-    const recs = await records(page, learner);
-    if (recs.some((r) => r.record === "teach" && r.competency === prerequisite)) state.taught = true;
-    if (state.taught && part.length === 0) break;
     if (!part.length) break;
   }
   await shot(page, `${prefix}-recovered`);
@@ -211,7 +211,12 @@ test("unseen textbook: a new book is read, mapped with no code change, and learn
   await page.getByLabel("Textbook contents").fill(UNSEEN);
   await page.getByRole("button", { name: "Read the textbook" }).click();
   await page.getByRole("heading", { name: "Check the skills for each outcome" }).waitFor();
-  await page.locator(".outcome", { hasText: "poem about triangles" }).getByText("No matching skill: kept as a proposal.").waitFor();
+  // an outcome that is not mathematics is never forced onto a skill: the mapper (meaning@4) finds no clear match, so it is either
+  // kept as a proposal or offered for a person to choose, with nothing ticked ("write a poem about triangles" shares the word
+  // "triangle" with three skills, so it is offered; the journey expected "no matching skill", which meaning@4 never said)
+  const poem = page.locator(".outcome", { hasText: "poem about triangles" });
+  await poem.waitFor();
+  for (const box of await poem.getByRole("checkbox").all()) assert.equal(await box.isChecked(), false, "nothing is ticked for the poem");
   await shot(page, "unseen-1-mapping");
   // every clear mapping is ticked; an outcome left unticked is not assigned
   const hcf = page.locator(".outcome", { hasText: "HCF of two numbers" }).getByRole("checkbox").first();
@@ -227,6 +232,11 @@ test("unseen textbook: a new book is read, mapped with no code change, and learn
   const recs = await records(page, learner);
   const enrol = recs.find((r) => r.record === "enrol");
   assert.ok(enrol.curriculum.id, "the book became a curriculum release in the learner's record");
+  // the poem, left unticked, is not assigned; the HCF outcome is
+  const release = recs.find((r) => r.record === "curriculum" && r.release.id === enrol.curriculum.id).release;
+  const mapped = assigned(release);
+  assert.ok(!mapped.some((a) => /poem/.test(a.outcome.text)), "the poem outcome assigns no skill");
+  assert.ok(mapped.some((a) => /HCF/.test(a.outcome.text)), "the HCF outcome is assigned");
   await context.close();
 });
 
@@ -285,7 +295,7 @@ test("written work: a drawn answer is pending, shared with an educator, marked i
   const saved = await call(page, `/pupils/${learner}/events/`, { subject: "mathematics", seq, event });
   assert.ok([200, 201].includes(saved.status), JSON.stringify(saved.data));
   await page.reload();
-  await page.getByText("Written work").waitFor();
+  await page.getByRole("heading", { name: "Written work" }).waitFor();
   await page.getByText(/Waiting for an educator/).waitFor();
   await shot(page, "written-1-pending");
   // the parent shares written work with the educator; the educator marks it in the review app

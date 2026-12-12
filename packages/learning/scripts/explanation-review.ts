@@ -9,12 +9,18 @@
  *                               touched: ready → pending_review, revision → revision_required, demo → demo_only,
  *                               unsafe → blocked. Screening is never an approval.
  *   … decide <id> --status <approved|revision_required|demo_only|blocked> --reviewer <authorised id> --note "<what was checked>"
- *                               an independent AI decision adds --author, --author-commit and --hash after verifying authorship. Only
+ *                               an independent AI decision adds --author, --author-commit and --hash; it is refused unless
+ *                               verifiedAuthorship() accepts the revision with git history traced again ([--ref HEAD]). Only
  *                               approved needs passing teaching checks; revision_required/demo_only may be recorded on content whose
  *                               checks are incomplete; content the checks confirm wrong (claim-false, result-mismatch) is refused
  *                               unless --status blocked. List reviewers in
  *                               "reviewers" (added by a reviewed change from the product owner, never by this tool).
- *   … check                     validate the registry against the content (exit 1 on any problem)
+ *                               Claude deciding a Claude-written revision adds --session <its own session id> (independent-session@1,
+ *                               scripts/review-independence.ts): refused when that session wrote any commit of the revision's lineage.
+ *                               The decision must then be committed with that session as the commit's only Claude-Session trailer.
+ *   … check                     validate the registry against the content, and (full history) the Claude-session decisions
+ *                               against git (exit 1 on any problem)
+ *   … verify-git                only the git verification of Claude-session decisions (CI; fetches history when one exists)
  *
  * The educator-review packet is written by frontend/scripts/explanation-review-packet.mts (it needs the scenarios).
  */
@@ -22,9 +28,12 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { teachingEligibility } from "../src/teaching-contract";
 import { modules } from "../src/content";
-import { addressedMisconception, approvalDigest, confirmedUnsafe, chapterExplanation, contentHash, explanationBlocklist, explanationId, isMisconceptionSpecific, validateRegistry, type Blocklist, type ExplanationRegistry, type ExplanationRevision, type ReviewStatus } from "../src/explanation-review";
+import { gitIn, recordedLineages, traceLineage } from "./authorship-lineage";
+import { lineageSessions, verifyIndependence } from "./review-independence";
+import { addressedMisconception, approvalDigest, verifiedAuthorship, sessionId, chapterExplanation, confirmedUnsafe, contentHash, explanationBlocklist, explanationId, isMisconceptionSpecific, validateRegistry, type Blocklist, type ExplanationRegistry, type ExplanationRevision, type ReviewStatus } from "../src/explanation-review";
 
-const file = join(import.meta.dirname, "../../../content/learning/explanation-review.v1.json");
+const root = join(import.meta.dirname, "../../..");
+const file = join(root, "content/learning/explanation-review.v1.json");
 const blockFile = join(import.meta.dirname, "../../../content/learning/explanation-blocklist.v1.json");
 const BLOCK_NOTE = "Blocked explanation revisions (explanation-review@1). A revision listed here is refused in every teaching mode whatever the registry says. Entries are added when a revision is blocked; removing one is a deliberate, reviewed change. Correcting a blocked explanation means new content (a new revision), never unblocking the old one.";
 const loadBlock = (): Blocklist => JSON.parse(readFileSync(blockFile, "utf8"));
@@ -86,7 +95,7 @@ if (cmd === "sync") {
   }
   save(r);
   console.log(`screen: ${n} revision(s) given an AI screening classification`);
-} else if (cmd === "decide") {
+} else if (cmd === "decide") void (async () => {
   const [id] = rest;
   const status = arg("status") as ReviewStatus, reviewer = arg("reviewer"), note = arg("note");
   if (!id || !status || !reviewer || !note) throw new Error("decide <id> --status <s> --reviewer <id> --note <text>");
@@ -104,29 +113,56 @@ if (cmd === "sync") {
   const history = { ...cur };
   if (who.role === "ai-reviewer") {
     const author = arg("author"), commit = arg("author-commit");
-    if (!((author === "Codex" && reviewer === "Claude") || (author === "Claude" && reviewer === "Codex")) ||
-        !commit || !/^[0-9a-f]{40}$/.test(commit) || arg("hash") !== hash ||
-        cur.authorship?.author !== author || cur.authorship.commit !== commit)
-      throw new Error("Independent review needs previously verified authorship on this exact registered revision, the matching --author-commit, and --hash");
+    if (!author || !commit || arg("hash") !== hash || cur.authorship?.author !== author || cur.authorship.commit !== commit)
+      throw new Error("Independent review needs the recorded authorship of this exact revision: --author, --author-commit and --hash must match it");
+    const session = arg("session");
+    if (session !== undefined && !sessionId(session)) throw new Error(`decide: --session ${session} is not a Claude session id (session_…)`);
+    const reviewerSession = session === undefined ? undefined : sessionId(session)!;
+    const lineage = recordedLineages(root).get(`${id}@${hash}`) ?? null;
+    // the seals live in the report until a decision is recorded; then they are copied into the registry beside the decision
+    const sealed = { ...cur, authorshipEvidence: cur.authorshipEvidence ?? lineage?.seal, contributors: cur.contributors ?? lineage?.contributors };
+    const recorded = verifiedAuthorship(id, sealed, { reviewer, reviewerSession, lineage });
+    if (!recorded.eligible) throw new Error(`Independent review refused: ${recorded.problems.join("; ")}`);
+    // verified-authorship@1: the recorded evidence, and git history traced again now, must agree (the same contract as attribution and approval integrity)
+    const { lineages } = await traceLineage(root, join(root, "frontend/node_modules"), { ref: arg("ref") ?? "HEAD", ids: new Set([id]) });
+    const t = lineages.get(id);
+    const traced = { author: t?.author ?? "unknown", contentHash: t?.contentHash ?? null, problems: t?.problems ?? ["no lineage at this ref"], points: (t?.points ?? []).map((p) => ({ at: p.at, to: p.to, commits: p.producers.map((x) => x.commit) })) };
+    // independent-session@1: the sessions that wrote it, read again from the trailers of the traced lineage's commits
+    const sessions = sealed.contributors || reviewerSession ? lineageSessions(gitIn(root), traced.points.flatMap((p) => p.commits)) : undefined;
+    const v = verifiedAuthorship(id, sealed, { reviewer, reviewerSession, lineage, traced, ...(sessions ? { sessions } : {}) });
+    if (!v.eligible) throw new Error(`Independent review refused: ${v.problems.join("; ")}`);
+    cur.authorshipEvidence = sealed.authorshipEvidence;
+    if (sealed.contributors) cur.contributors = sealed.contributors; else delete cur.contributors;
     // only a positive approval needs passing teaching checks; confirmed unsafe content is blocked, never an ordinary revision
     if (status === "approved" && !teachingEligibility(m, s).eligible) throw new Error("Automatic teaching checks failed");
     const unsafe = confirmedUnsafe(m, s);
     if (status !== "blocked" && unsafe.length) throw new Error(`Automatic teaching checks confirm unsafe content (${unsafe.join("; ")}): record --status blocked`);
     const at = now();
-    Object.assign(cur, { status, reviewerRole: "ai-reviewer", reviewer, reviewedAt: at,
+    delete cur.reviewerSession;
+    Object.assign(cur, { status, reviewerRole: "ai-reviewer", reviewer, reviewedAt: at, ...(reviewerSession ? { reviewerSession } : {}),
       provenance: { source: "independent-ai", by: reviewer, at, note, ref: commit },
       knownIssues: status === "approved" ? [] : [note], scope: status === "approved" ? ["demonstration","supervised-evaluation"] : ["demonstration"] });
+    if (reviewerSession) console.log(`decide: commit this change with the trailer "Claude-Session: https://claude.ai/code/${reviewerSession}" (and no other Claude-Session); check verifies it from git`);
   } else
   Object.assign(cur, { status, provenance: { source: "educator", by: reviewer, at: now(), note, ref: `previous: ${history.status} (${history.provenance.source})` }, reviewerRole: "educator", reviewer, reviewedAt: now(), knownIssues: status === "approved" ? [] : [note], scope: status === "approved" ? ["demonstration", "supervised-evaluation"] : ["demonstration"] });
   cur.approvalDigest = status === "approved" ? approvalDigest(id, cur) : undefined;
   save(r);
   if (status === "blocked") { const b = loadBlock(); b.entries.push({ id, contentHash: hash, reason: note, blockedAt: now(), by: reviewer }); saveBlock(b); }
   console.log(`decide: ${id} ${hash.slice(0, 19)} → ${status} by ${reviewer}`);
-} else if (cmd === "check") {
-  const problems = validateRegistry(load(), modules);
+})();
+else if (cmd === "check") {
+  const reg = load(), lineages = recordedLineages(root);
+  const problems = validateRegistry(reg, modules, undefined, lineages);
+  if (gitIn(root)("rev-parse", "--is-shallow-repository").trim() === "false") problems.push(...verifyIndependence(root, reg, lineages).problems);
+  else console.log("check: shallow repository, Claude-session decisions not verified from git (run verify-git)");
   for (const p of problems) console.log(p);
   console.log(problems.length ? `${problems.length} problem(s)` : "explanation-review registry OK");
   if (problems.length) process.exit(1);
+} else if (cmd === "verify-git") {
+  const v = verifyIndependence(root, load(), recordedLineages(root), { fetchIfShallow: !!process.env.CI, log: (x) => process.stderr.write(x) });
+  for (const p of v.problems) console.log(p);
+  console.log(v.problems.length ? `${v.problems.length} problem(s)` : `independent-session@1: ${v.decisions} Claude-session decision(s) and ${v.seals} session seal(s) verified from git`);
+  if (v.problems.length) process.exit(1);
 } else {
   const r = load();
   const cur = modules.flatMap((m) => [...m.strategies, ...(m.chapter.length ? [chapterExplanation(m)] : [])].map((s) => r.entries.find((e) => e.id === explanationId(m.competency, s.id))?.revisions.find((x) => x.contentHash === contentHash(m.competency, s))?.status ?? "unregistered"));

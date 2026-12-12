@@ -14,6 +14,7 @@ import test, { after, before } from "node:test";
 import fixture from "./fixtures/quadratics-55ddba1.json";
 import { moduleFor, modules, question, type Module, type Strategy } from "../../../packages/learning/src/content";
 import {
+  authorshipSeal,
   addressedMisconception, approvalDigest, chapterExplanation, confirmedUnsafe, contentEligibility, contentHash, explanationBlocklist, explanationId, explanationRegistry,
   isMisconceptionSpecific, setExplanationRegistry, setTeachingMode, validateRegistry,
   type ExplanationRegistry, type ExplanationRevision, type ReviewStatus, type TeachingMode,
@@ -48,6 +49,9 @@ function decided(id: string, hash: string, d: Decision, base: ExplanationRegistr
     provenance: { source: "independent-ai", by: reviewer, at: AT, note: "in-memory fixture (review-status-policy.test.ts); no decision is recorded", ref: d.commit ?? fixture.strategies[0].authorCommit },
     knownIssues: approved ? [] : ["fixture finding"], scope: d.scope ?? (approved ? ["demonstration", "supervised-evaluation"] : ["demonstration"]),
   } satisfies Partial<ExplanationRevision>);
+  // verified-authorship@1 (#532): an approval carries the lineage seal of the revision (here a one-commit lineage of the fixture commit)
+  const commit = d.commit ?? fixture.strategies[0].authorCommit;
+  rev.authorshipEvidence = authorshipSeal(id, hash, d.author ?? "Codex", { ref: commit, points: [{ at: commit, to: hash, commits: [commit] }] });
   rev.approvalDigest = approved ? (d.digest === "forged" ? `sha256:${"0".repeat(64)}` : approvalDigest(id, rev)) : undefined;
   return base;
 }

@@ -15,6 +15,7 @@ import { moduleState, RETRY_LIMIT } from "../../../packages/learning/src/interve
 import { learners, misconception, right, wrong, type Learner } from "./learners";
 import { runScenario, SCENARIOS, type Scenario } from "./scenarios";
 import { SliceSession } from "./session";
+import { withoutApprovals } from "./registry-fixtures";
 /** What a learner writes: each new equation once (not the "do this to both sides" lines), ending with the answer. */
 const learnerWorking = (steps: string[], answer: string) => { const w = steps.slice(1).filter((l) => !l.startsWith("Check") && l.split(" = ").length === 2 && !/ [−+] \S+ = .* [−+] \S+$/.test(l) && !/÷/.test(l)); return w.at(-1) === `x = ${answer}` ? w : [...w, `x = ${answer}`]; };
 
@@ -259,7 +260,7 @@ function within<T>(mode: "demonstration" | "supervised-evaluation", reg: Explana
 const clone = (): ExplanationRegistry => JSON.parse(JSON.stringify(explanationRegistry()));
 
 test("J11 no eligible explanation (supervised evaluation, nothing approved): a bounded pause, no teaching, no mastery", () => {
-  const r = within("supervised-evaluation", null, () => runScenario(S({ learner: () => persistent("forgot-divide") })));
+  const r = within("supervised-evaluation", withoutApprovals(), () => runScenario(S({ learner: () => persistent("forgot-divide") })));
   assert.equal(teaches(r).length, 0);
   assert.equal(r.f.ended?.phase, "pause");
   assert.ok(!SHOWN.includes(ev(r).status));
@@ -279,11 +280,12 @@ test("J12 blocked content: a blocked explanation is never shown; the four known-
 });
 
 test("J13 unapproved content in supervised mode is refused; demonstration labels it; an educator-approved fixture is shown", () => {
+  const none = withoutApprovals(); // the gate with nothing approved, whatever independent review has approved (registry-fixtures.ts)
   for (const s of [chapterExplanation(M()), ...M().strategies]) {
-    const sup = contentEligibility(M(), s, { competency: C, mode: "supervised-evaluation", misconceptionEvidence: true, usage: s.id === "chapter" ? "lesson" : "intervention" });
+    const sup = contentEligibility(M(), s, { competency: C, mode: "supervised-evaluation", misconceptionEvidence: true, usage: s.id === "chapter" ? "lesson" : "intervention" }, none);
     assert.equal(sup.eligible, false, s.id);
     assert.ok(sup.failed.includes("approved-for-usage"), s.id);
-    const demo = contentEligibility(M(), s, { competency: C, mode: "demonstration", misconceptionEvidence: [addressedMisconception(s) ?? ""], usage: s.id === "chapter" ? "lesson" : "intervention" });
+    const demo = contentEligibility(M(), s, { competency: C, mode: "demonstration", misconceptionEvidence: [addressedMisconception(s) ?? ""], usage: s.id === "chapter" ? "lesson" : "intervention" }, none);
     assert.ok(demo.eligible && !demo.educatorApproved && /not been approved/.test(demo.label), s.id);
     assert.ok(["pending_review", "revision_required"].includes(demo.status), `${s.id}: ${demo.status}`);
   }

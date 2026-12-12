@@ -1,46 +1,47 @@
 /**
- * Authorship of explanation revisions (explanation-review@1), read from git history, so that the independent AI review
- * (the OTHER AI than the author) can be recorded. Deterministic; re-run after any sync.
+ * Authorship of explanation revisions (explanation-review@1), traced from git history, so that the independent AI review
+ * (the OTHER AI than the author) can be recorded. Deterministic for a given <ref>; re-run after any sync.
  *
- *   node --import tsx packages/learning/scripts/explanation-attribution.ts attribute [--ref origin/main] [--dry]
- *   … queue [--ref origin/main]      write docs/LESSON_REVIEW_QUEUE.md (Claude-authored revisions for Codex, in priority order)
+ *   node --import tsx packages/learning/scripts/explanation-attribution.ts attribute [--ref origin/main] [--baseline <sha>] [--jobs 2] [--dry]
+ *       records lineage evidence on every current revision, marks unresolved ones, and writes the reconciliation report
+ *       docs/audits/explanation-authorship.v1.json
+ *   … sessions   seal the contributing Claude sessions of every lineage in the report (independent-session@1; git reads
+ *                only, no re-trace; attribute does this too)
+ *   … queue      write docs/LESSON_REVIEW_QUEUE.md (every decidable revision, who may decide it, in priority order)
  *
- * Rule (attribute):
- *  1. The introducing commit of a revision is the first commit on the first-parent history of <ref> whose registry
- *     (content/learning/explanation-review.v1.json) holds that content hash for that explanation. Content and registry
- *     always arrive together on main (`check` fails on an unregistered current revision), so this is where the content
- *     came in.
- *  2. Its change set: a merge commit's second-parent range (the pull request's commits, P1..P2); otherwise the commit
- *     itself (squash or direct). Bot commits (github-actions, "regen-commit") and merge commits are ignored.
- *  3. Claude when a commit carries a Claude trailer (Claude-Session, Co-Authored-By: Claude) and nothing marks Codex.
- *     Codex when the branch is codex/* or a subject says "(Codex)", and NO commit carries a Claude trailer.
- *     Both signals: mixed. Neither: unknown.
- *  4. Lineage: a revision that supersedes an earlier one inherits its content. It is attributed only when every earlier
- *     revision in its chain has the same author (a revision Codex changed on top of Claude's text is mixed, and so is the
- *     reverse); an unknown or mixed link leaves it unattributed.
- *  5. The recorded commit is the last commit of the change set that carries the author's signal (for Codex: the last
- *     non-bot commit). Existing authorship is never overwritten; a disagreement is reported.
- * Only current, non-approved revisions are given authorship. Nothing here approves anything.
+ * Rule: authorship-lineage@1 (scripts/authorship-lineage.ts): revision-specific evidence from the commits that produced
+ * the content and everything it was built on; one author for the whole lineage or it is unresolved. Eligibility is the
+ * one contract verifiedAuthorship() (src/explanation-review.ts), shared with `decide` and approval integrity.
+ * Reconciliation of a current revision:
+ *   - history gives one author and no recorded authorship: recorded, with its evidence (attributed);
+ *   - same author, recorded commit produced the content: evidence added (verified);
+ *   - same author, recorded commit did not produce it: the old record is kept in the report's history and the producing commit
+ *     is recorded (re-attributed, reported); for an approved revision (its approval binds the old record) it is unresolved;
+ *   - a different author, or mixed, unknown, conflicting or malformed lineage: authorshipUnresolved is set; a recorded
+ *     authorship stays for audit and is not actionable.
+ * Nothing here approves anything.
  */
-import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { modules } from "../src/content";
 import { latestReleases } from "../src/curricula";
 import { assigned } from "../src/curriculum";
-import { chapterExplanation, contentHash, explanationId, type ExplanationRegistry, type LessonAI } from "../src/explanation-review";
+import { approvalIntegrity, authorshipSeal, chapterExplanation, contentHash, explanationId, verifiedAuthorship, type ExplanationRegistry, type ExplanationRevision } from "../src/explanation-review";
+import { explanationUsage } from "../src/explanation-usage";
+import { AUTHORSHIP_REPORT, agree, gitIn, recordedLineages, registryChain, traceLineage, type Lineage } from "./authorship-lineage";
+import { sealContributors, type ReportRecord } from "./review-independence";
 
 const root = join(import.meta.dirname, "../../..");
 const REG = "content/learning/explanation-review.v1.json";
-const git = (...a: string[]) => execFileSync("git", ["-C", root, ...a], { encoding: "utf8", maxBuffer: 1 << 30 });
+const REPORT = AUTHORSHIP_REPORT;
+const git = gitIn(root);
 const arg = (n: string) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : undefined; };
 const ref = arg("ref") ?? "origin/main";
 const cmd = process.argv[2];
+const nodeModules = join(root, "frontend/node_modules");
+const current = () => modules.flatMap((m) => [...m.strategies, ...(m.chapter.length ? [chapterExplanation(m)] : [])].map((s) => ({ m, s, id: explanationId(m.competency, s.id), hash: contentHash(m.competency, s) })));
 
-type Author = LessonAI | "mixed" | "unknown";
-interface ChangeSet { introducedBy: string; pr: string; author: Author; commit: string | null; why: string }
-
-/** first-parent introduction of every (id, hash) */
+/** first-parent introduction of every (id, hash) into the registry (to report delayed registry synchronisation) */
 function introductions(): Map<string, string> {
   const commits = git("log", "--first-parent", "--reverse", "--format=%H", ref, "--", REG).trim().split("\n");
   const seen = new Map<string, string>();
@@ -50,125 +51,182 @@ function introductions(): Map<string, string> {
   }
   return seen;
 }
-
-const csCache = new Map<string, ChangeSet>();
-function changeSet(c: string): ChangeSet {
-  const hit = csCache.get(c); if (hit) return hit;
-  const [parents, subject] = git("log", "-1", "--format=%P%x00%s", c).trim().split("\0");
-  const ps = parents.split(" ");
-  const pr = /^Merge pull request #(\d+) from [^/]+\/(\S+)/.exec(subject) ?? (ps.length === 1 ? /\(#(\d+)\)$()/.exec(subject) : null); // merge, or squash "(#N)"
-  const range = ps.length > 1 ? [`${ps[0]}..${ps[1]}`] : ["-1", c];
-  const raw = git("log", "--format=%H%x00%an%x00%P%x00%B%x1e", ...range).split("\x1e").map((x) => x.trim()).filter(Boolean);
-  const own = raw.map((x) => { const [h, an, p, b] = x.split("\0"); return { h, an, merge: p.split(" ").length > 1, b }; })
-    .filter((x) => !x.merge && !/\[bot\]/.test(x.an) && !/^Regenerate and re-certify \(regen-commit\)/.test(x.b)); // newest first
-  const claudeMark = (b: string) => /^Claude-Session:/m.test(b) || /^Co-Authored-By:\s*Claude/im.test(b);
-  const codexMark = (b: string) => /^[^\n]*\(Codex\)/.test(b);
-  const branch = pr?.[2] ?? "";
-  const claude = own.filter((x) => claudeMark(x.b)), codex = branch.startsWith("codex/") || own.some((x) => codexMark(x.b));
-  const label = pr ? `#${pr[1]} ${branch || "squash " + c.slice(0, 8)}` : `direct ${c.slice(0, 8)}: ${subject.slice(0, 60)}`;
-  let r: ChangeSet;
-  if (!own.length) r = { introducedBy: c, pr: label, author: "unknown", commit: null, why: "no authored commits (bot or merge only)" };
-  else if (claude.length && codex) r = { introducedBy: c, pr: label, author: "mixed", commit: null, why: "Claude trailers and Codex marking in one change set" };
-  else if (claude.length) r = { introducedBy: c, pr: label, author: "Claude", commit: claude[0].h, why: `${claude.length}/${own.length} commits carry Claude trailers` };
-  else if (codex) r = { introducedBy: c, pr: label, author: "Codex", commit: own[0].h, why: `${branch.startsWith("codex/") ? "codex/ branch" : "(Codex) subject"}, no Claude trailers` };
-  else r = { introducedBy: c, pr: label, author: "unknown", commit: null, why: "no Claude trailer and no Codex marking" };
-  csCache.set(c, r);
-  return r;
-}
-
-interface Row { id: string; competency: string; strategy: string; hash: string; status: string; author: Author; commit: string | null; pr: string; why: string; title: string; screens: number }
-function attributeAll(): { reg: ExplanationRegistry; rows: Row[] } {
+if (cmd === "attribute") void (async () => {
   const reg = JSON.parse(readFileSync(join(root, REG), "utf8")) as ExplanationRegistry;
+  const baselineSha = arg("baseline");
+  const baseline = baselineSha ? JSON.parse(git("show", `${baselineSha}:${REG}`)) as ExplanationRegistry : null;
+  let branches: Record<string, string> = {};
+  try { branches = (JSON.parse(readFileSync(join(root, REPORT), "utf8")) as { pulls?: Record<string, string> }).pulls ?? {}; } catch { /* first run */ }
+  const { head, lineages } = await traceLineage(root, nodeModules, { ref, jobs: Number(arg("jobs") ?? 2), branches });
   const intro = introductions();
-  const rows: Row[] = [];
-  for (const m of modules) for (const s of [...m.strategies, ...(m.chapter.length ? [chapterExplanation(m)] : [])]) {
-    const id = explanationId(m.competency, s.id), hash = contentHash(m.competency, s);
-    const e = reg.entries.find((x) => x.id === id), cur = e?.revisions.find((x) => x.contentHash === hash);
-    if (!e || !cur || cur.status === "approved" || cur.status === "blocked") continue;
-    const of = (h: string): ChangeSet | null => { const c = intro.get(`${id}@${h}`); return c ? changeSet(c) : null; };
-    const mine = of(hash);
-    let author: Author = mine?.author ?? "unknown", why = mine ? mine.why : `not on ${ref} yet`;
-    // lineage: every earlier revision in the chain must have the same author
-    for (let h = cur.supersedes, guard = 0; h && author !== "unknown" && author !== "mixed" && guard < 100; guard++) {
-      const prev = e.revisions.find((x) => x.contentHash === h);
-      const a = prev?.authorship?.author ?? of(h)?.author ?? "unknown";
-      if (a !== author) { why = `lineage: builds on ${h.slice(7, 17)} (${a})`; author = a === "unknown" ? "unknown" : "mixed"; }
-      h = prev?.supersedes;
+  const commits: Record<string, { subject: string; signal: string; why: string }> = {};
+  const records: unknown[] = [];
+  const outcomes: Record<string, number> = {}, reasons: Record<string, number> = {};
+  for (const { id, hash } of current()) {
+    const e = reg.entries.find((x) => x.id === id), rev = e?.revisions.find((x) => x.contentHash === hash);
+    if (!e || !rev || rev.status === "blocked") continue;
+    const t: Lineage | undefined = lineages.get(id);
+    const before = baseline?.entries.find((x) => x.id === id)?.revisions.find((x) => x.contentHash === hash)?.authorship ?? null;
+    const recorded = rev.authorship ?? null;
+    const problems = [...(t?.problems ?? ["no lineage at this ref"])];
+    if (t && t.contentHash !== hash) problems.push("stale: the registered current hash is not the content at this ref");
+    const chain = registryChain(e.revisions, hash);
+    if (chain.problem) problems.push(chain.problem);
+    const author = t && !problems.length && (t.author === "Claude" || t.author === "Codex") ? t.author : null;
+    const points = (t?.points ?? []).map((p) => ({ at: p.at, to: p.to, commits: p.producers.map((x) => x.commit) }));
+    const lineageCommits = new Set(points.flatMap((p) => p.commits));
+    const lineage = { ref: head, points };
+    const discrepancies: string[] = [];
+    delete rev.authorshipEvidence; delete rev.authorshipUnresolved;
+    let outcome: string;
+    const unresolve = (reason: string) => { rev.authorshipUnresolved = { reason, asOf: head }; outcome = "unresolved"; reasons[reason.replace(/[0-9a-f]{8,}/g, "…")] = (reasons[reason.replace(/[0-9a-f]{8,}/g, "…")] ?? 0) + 1; };
+    if (!author) unresolve(problems.length ? problems.join("; ") : `history gives ${t?.author ?? "no"} author`);
+    else if (!recorded) { rev.authorship = { author, commit: t!.commit! }; rev.authorshipEvidence = authorshipSeal(id, hash, author, lineage); outcome = "attributed"; }
+    else if (recorded.author !== author) { discrepancies.push(`recorded ${recorded.author}, history ${author}`); unresolve(`recorded ${recorded.author} conflicts with history (${author})`); }
+    else if (lineageCommits.has(recorded.commit)) { rev.authorshipEvidence = authorshipSeal(id, hash, author, lineage); outcome = "verified"; }
+    else if (rev.status === "approved") { discrepancies.push(`recorded commit ${recorded.commit.slice(0, 8)} did not produce this content`); unresolve(`recorded commit ${recorded.commit.slice(0, 8)} did not produce this content, and an approval is bound to it`); }
+    else {
+      discrepancies.push(`recorded commit ${recorded.commit.slice(0, 8)} did not produce this content; re-attributed to ${t!.commit!.slice(0, 8)}`);
+      (rev.authorshipHistory ??= []).push({ ...recorded, replaced: "not a producing commit", asOf: head });
+      rev.authorship = { author, commit: t!.commit! }; rev.authorshipEvidence = authorshipSeal(id, hash, author, lineage); outcome = "re-attributed";
     }
-    const commit = author === "Claude" || author === "Codex" ? mine!.commit : null;
-    rows.push({ id, competency: m.competency, strategy: s.id, hash, status: cur.status, author, commit, pr: mine?.pr ?? "-", why, title: s.title, screens: s.screens.length });
+    if (t && recorded && t.author !== recorded.author && !discrepancies.length) discrepancies.push(`recorded ${recorded.author}, history ${t.author}`);
+    const introAt = intro.get(`${id}@${hash}`), lastAt = t?.points.at(-1)?.at;
+    if (introAt && lastAt && introAt !== lastAt) discrepancies.push(`registry recorded this revision at ${introAt.slice(0, 8)}, content changed at ${lastAt.slice(0, 8)} (delayed registry synchronisation)`);
+    for (const r of t?.revisits ?? []) discrepancies.push(`content returned to an earlier revision: ${r}`);
+    for (const p of t?.points ?? []) for (const x of p.producers) commits[x.commit] ??= { subject: git("log", "-1", "--format=%s", x.commit).trim().slice(0, 100), signal: x.signal, why: x.why };
+    const v = verifiedAuthorship(id, rev, { lineage: rev.authorshipEvidence ? lineage : null });
+    outcomes[outcome!] = (outcomes[outcome!] ?? 0) + 1;
+    records.push({ id, hash, status: rev.status, current: true, recordedBefore529: before, recorded, recordedBy: !recorded ? null : before && before.author === recorded.author && before.commit === recorded.commit ? "before #529" : "#529",
+      traced: { author: t?.author ?? "unknown", commit: t?.commit ?? null, problems }, outcome: outcome!, now: rev.authorship ?? null, verified: v.eligible, eligibleReviewer: v.reviewer, ...(rev.authorshipEvidence ? { evidence: lineage } : {}),
+      registryChain: chain.chain, lineage: (t?.points ?? []).map((p) => ({ at: p.at, kind: p.kind, pr: p.pr, from: p.from, to: p.to, author: p.author, producers: p.producers.map((x) => `${x.commit}:${x.signal}`), problems: p.problems })), discrepancies });
   }
-  return { reg, rows };
-}
-
-if (cmd === "attribute") {
-  const { reg, rows } = attributeAll();
-  let set = 0, kept = 0; const disagree: string[] = [];
-  for (const r of rows) {
-    const rev = reg.entries.find((e) => e.id === r.id)!.revisions.find((x) => x.contentHash === r.hash)!;
-    if (rev.authorship) {
-      if (r.author === "Claude" || r.author === "Codex") { if (rev.authorship.author !== r.author) disagree.push(`${r.id}: recorded ${rev.authorship.author}, history ${r.author}`); }
-      kept++; continue;
-    }
-    if (r.author !== "Claude" && r.author !== "Codex") continue;
-    rev.authorship = { author: r.author, commit: r.commit! };
-    set++;
+  // independent AI decisions on earlier (non-current) revisions: the same reconciliation, on the lineage up to that revision
+  const cur = new Set(current().map((c) => `${c.id}@${c.hash}`));
+  for (const e of reg.entries) for (const rev of e.revisions) {
+    if (rev.provenance.source !== "independent-ai" || cur.has(`${e.id}@${rev.contentHash}`)) continue;
+    const t = lineages.get(e.id), k = t ? t.points.findIndex((p) => p.to === rev.contentHash) : -1;
+    delete rev.authorshipEvidence; delete rev.authorshipUnresolved;
+    const pre = k >= 0 ? t!.points.slice(0, k + 1) : [];
+    const problems = pre.flatMap((p) => p.problems);
+    const author = pre.length && !problems.length ? agree(pre.map((p) => p.author)) : "unknown";
+    const points = pre.map((p) => ({ at: p.at, to: p.to, commits: p.producers.map((x) => x.commit) }));
+    const recorded = rev.authorship;
+    let outcome = "unresolved";
+    if (!pre.length) rev.authorshipUnresolved = { reason: `this revision is not in the content history of ${ref}`, asOf: head };
+    else if (author !== "Claude" && author !== "Codex") rev.authorshipUnresolved = { reason: problems.length ? problems.join("; ") : `history gives ${author} author`, asOf: head };
+    else if (!recorded || recorded.author !== author) rev.authorshipUnresolved = { reason: `recorded ${recorded?.author ?? "no author"} conflicts with history (${author})`, asOf: head };
+    else if (!points.some((p) => p.commits.includes(recorded.commit))) rev.authorshipUnresolved = { reason: `recorded commit ${recorded.commit.slice(0, 8)} did not produce this content, and an approval is bound to it`, asOf: head };
+    else { rev.authorshipEvidence = authorshipSeal(e.id, rev.contentHash, author, { ref: pre.at(-1)!.at, points }); outcome = "verified"; }
+    for (const p of pre) for (const x of p.producers) commits[x.commit] ??= { subject: git("log", "-1", "--format=%s", x.commit).trim().slice(0, 100), signal: x.signal, why: x.why };
+    records.push({ id: e.id, hash: rev.contentHash, status: rev.status, current: false, recorded, traced: { author, problems }, outcome, verified: verifiedAuthorship(e.id, rev, { lineage: rev.authorshipEvidence ? { ref: pre.at(-1)!.at, points } : null }).eligible, eligibleReviewer: null, ...(rev.authorshipEvidence ? { evidence: { ref: pre.at(-1)!.at, points } } : {}),
+      lineage: pre.map((p) => ({ at: p.at, kind: p.kind, pr: p.pr, from: p.from, to: p.to, author: p.author, producers: p.producers.map((x) => `${x.commit}:${x.signal}`), problems: p.problems })), discrepancies: [] });
   }
-  const eff = (r: Row) => reg.entries.find((e) => e.id === r.id)!.revisions.find((x) => x.contentHash === r.hash)!.authorship?.author ?? r.author;
-  const count = (a: string) => rows.filter((r) => eff(r) === a).length;
-  const why: Record<string, number> = {};
-  for (const r of rows.filter((x) => eff(x) === "unknown" || eff(x) === "mixed")) { const k = `${r.author}: ${r.pr.startsWith("direct") ? "direct commit" : r.pr} — ${r.why.replace(/[0-9a-f]{10}/, "…")}`; why[k] = (why[k] ?? 0) + 1; }
-  if (!process.argv.includes("--dry")) writeFileSync(join(root, REG), JSON.stringify(reg, null, 1) + "\n");
-  console.log(JSON.stringify({ current_non_approved: rows.length, Claude: count("Claude"), Codex: count("Codex"), mixed: count("mixed"), unknown: count("unknown"), newly_set: set, already_recorded: kept, disagreements: disagree, unattributed_by_reason: why }, null, 1));
-  if (process.argv.includes("--list")) for (const r of rows.filter((x) => x.author !== "Claude")) console.log(r.author, r.id, r.hash.slice(7, 19), r.pr, r.why);
-} else if (cmd === "queue") {
+  // independent AI decisions on any revision (current or not), after reconciliation
+  const built = new Map((records as { id: string; hash: string; evidence?: { ref: string; points: { at: string; to: string; commits: string[] }[] } }[]).filter((x) => x.evidence).map((x) => [`${x.id}@${x.hash}`, x.evidence!]));
+  const decisions = reg.entries.flatMap((e) => e.revisions.filter((r) => r.provenance.source === "independent-ai").map((r) => ({ id: e.id, hash: r.contentHash, status: r.status, reviewer: r.reviewer, author: r.authorship ?? null,
+    current: current().some((c) => c.id === e.id && c.hash === r.contentHash), integrity: approvalIntegrity(e, r, reg), authorship: verifiedAuthorship(e.id, r, { reviewer: r.reviewer, lineage: built.get(`${e.id}@${r.contentHash}`) ?? null }).problems })));
+  type R = { current: boolean; verified: boolean; eligibleReviewer: string | null; recordedBy?: string | null };
+  const currentRecords = (records as R[]).filter((r) => r.current);
+  const count = (f: (r: R) => boolean) => currentRecords.filter(f).length;
+  const summary = { ref, head, baseline: baselineSha ?? null, current: currentRecords.length, verifiedClaude: count((r) => r.verified && r.eligibleReviewer === "Codex"), verifiedCodex: count((r) => r.verified && r.eligibleReviewer === "Claude"),
+    unresolved: count((r) => !r.verified), outcomes, unresolvedByReason: reasons,
+    recordedBefore529: count((r) => r.recordedBy === "before #529"), recordedBy529: count((r) => r.recordedBy === "#529"),
+    independentDecisions: decisions.length, independentDecisionsValid: decisions.filter((d) => !d.integrity.length).length };
+  // keep the app's registry small: lineage seals stay in the registry only where an independent decision is recorded (the
+  // app checks those); every other seal, and re-attribution history (carried from earlier reports), live in the report
+  let prevHistory = new Map<string, unknown[]>();
+  try { prevHistory = new Map((JSON.parse(readFileSync(join(root, REPORT), "utf8")) as { records: { id: string; hash: string; history?: unknown[] }[] }).records.filter((x) => x.history?.length).map((x) => [`${x.id}@${x.hash}`, x.history!])); } catch { /* first run */ }
+  for (const x of records as { id: string; hash: string; seal?: unknown; history?: unknown[] }[]) {
+    const rev = reg.entries.find((e) => e.id === x.id)!.revisions.find((r) => r.contentHash === x.hash)!;
+    const hist = [...(prevHistory.get(`${x.id}@${x.hash}`) ?? []), ...(rev.authorshipHistory ?? [])];
+    if (hist.length) x.history = hist;
+    delete rev.authorshipHistory;
+    if (rev.authorshipEvidence) x.seal = rev.authorshipEvidence;
+    if (rev.provenance.source !== "independent-ai") delete rev.authorshipEvidence;
+  }
+  const sealedSessions = sealContributors(git, records as ReportRecord[], reg);
+  Object.assign(summary, { sessionSeals: sealedSessions.sealed, sessionSealsComplete: sealedSessions.complete });
+  if (!process.argv.includes("--dry")) {
+    writeFileSync(join(root, REG), JSON.stringify(reg, null, 1) + "\n");
+    writeFileSync(join(root, REPORT), JSON.stringify({ schema: "explanation-authorship@1", rule: "authorship-lineage@1", contract: "verifiedAuthorship (packages/learning/src/explanation-review.ts)",
+      note: "GENERATED by packages/learning/scripts/explanation-attribution.ts attribute. One row per current, non-blocked explanation revision: the recorded authorship before #529 and now, what git history gives (lineage: every first-parent change point and the commits that produced it, as commit:signal), the outcome, discrepancies, and the reviewer allowed to decide it (null: nobody).",
+      summary, decisions, pulls: branches, commits, records }, null, 0).replace(/\},\{"id"/g, '},\n{"id"') + "\n");
+  }
+  console.log(JSON.stringify(summary, null, 1));
+})();
+else if (cmd === "sessions") {
+  const text = readFileSync(join(root, REPORT), "utf8"), report = JSON.parse(text) as { summary: Record<string, unknown>; records: ReportRecord[] };
   const reg = JSON.parse(readFileSync(join(root, REG), "utf8")) as ExplanationRegistry;
-  const rehearsal = JSON.parse(readFileSync(join(root, "content/owner/class10-rehearsal.v1.json"), "utf8"));
-  // the lessons a learner reaches most: Class 10 rehearsal recovery lessons, by how often recovery sends a child there
-  // (the child lab names its lessons in words, not by skill id; the skills it exercises are among these)
-  const uses = new Map<string, number>();
-  JSON.stringify(rehearsal, (k, v) => { if (k === "lessons" && Array.isArray(v)) for (const x of v) if (typeof x === "string") uses.set(x, (uses.get(x) ?? 0) + 1); return v; });
-  const first = new Map<string, number>();
-  for (const r of latestReleases) for (const a of assigned(r)) if ((first.get(a.competency) ?? 99) > r.grade) first.set(a.competency, r.grade);
+  const n = sealContributors(git, report.records, reg);
+  Object.assign(report.summary, { sessionSeals: n.sealed, sessionSealsComplete: n.complete });
+  writeFileSync(join(root, REPORT), JSON.stringify(report, null, 0).replace(/\},\{"id"/g, '},\n{"id"') + "\n");
+  writeFileSync(join(root, REG), JSON.stringify(reg, null, 1) + "\n");
+  console.log(`sessions: ${n.sealed} lineage(s) sealed, ${n.complete} with every commit's Claude session known`);
+}
+else if (cmd === "queue") {
+  const reg = JSON.parse(readFileSync(join(root, REG), "utf8")) as ExplanationRegistry;
+  const lineages = recordedLineages(root);
+  const rehearsal = JSON.parse(readFileSync(join(root, "content/owner/class10-rehearsal.v1.json"), "utf8")) as { pairs: { qid: string; slip: string; explanations?: string[] }[] };
+  if (!rehearsal.pairs.every((p) => Array.isArray(p.explanations))) throw new Error("queue: the Class 10 rehearsal does not record the exact explanations shown (usage@1); regenerate it");
+  const first = new Map<string, number>(), direct10 = new Set<string>();
+  for (const r of latestReleases) for (const a of assigned(r)) { if ((first.get(a.competency) ?? 99) > r.grade) first.set(a.competency, r.grade); if (r.grade === 10) direct10.add(a.competency); }
   const cls = (c: string) => first.get(c) ?? 99;
-  const rows: (Row & { tier: number })[] = [];
-  for (const m of modules) for (const s of [...m.strategies, ...(m.chapter.length ? [chapterExplanation(m)] : [])]) {
-    const id = explanationId(m.competency, s.id), hash = contentHash(m.competency, s);
+  // usage@1: exact explanation revisions shown in Class 10 recovery, from the rehearsal's canonical teach records
+  const usage = explanationUsage(rehearsal.pairs.map((p) => p.explanations!), new Set(current().map((c) => `${c.id}@${c.hash}`)));
+  const uses = usage.current, stale = [...usage.stale.keys()], pageOnly = [...usage.pages.keys()];
+  type Q = { id: string; competency: string; hash: string; author: string; commit: string; except: string[] | null; title: string; learners: number; episodes: number; tier: number };
+  const rows: Q[] = [];
+  let unresolved = 0;
+  for (const { m, s, id, hash } of current()) {
     const cur = reg.entries.find((x) => x.id === id)?.revisions.find((x) => x.contentHash === hash);
-    if (!cur || cur.status !== "pending_review" || cur.authorship?.author !== "Claude") continue;
-    const tier = uses.has(m.competency) ? 0 : 1;
+    if (!cur || cur.status !== "pending_review") continue;
+    const l = lineages.get(`${id}@${hash}`);
+    const v = verifiedAuthorship(id, { ...cur, authorshipEvidence: cur.authorshipEvidence ?? l?.seal, contributors: cur.contributors ?? l?.contributors }, { lineage: l ?? null });
+    if (!v.eligible || !v.author) { unresolved++; continue; }
+    const u = uses.get(`${id}@${hash}`);
     const opening = (s.screens[0]?.text ?? []).join(" ").replace(/\s+/g, " ").replace(/\|/g, "/");
-    rows.push({ id, competency: m.competency, strategy: s.id, hash, status: cur.status, author: "Claude", commit: cur.authorship.commit, pr: "", why: "", title: `${s.title}: ${opening.slice(0, 40)}${opening.length > 40 ? "…" : ""}`, screens: s.screens.length, tier });
+    rows.push({ id, competency: m.competency, hash, author: v.author, commit: cur.authorship!.commit, except: v.claudeExcept, title: `${s.title}: ${opening.slice(0, 40)}${opening.length > 40 ? "…" : ""}`, learners: u?.learners ?? 0, episodes: u?.episodes ?? 0, tier: u ? 0 : 1 });
   }
-  rows.sort((a, b) => a.tier - b.tier || (uses.get(b.competency) ?? 0) - (uses.get(a.competency) ?? 0) || (cls(b.competency) === 10 ? 1 : 0) - (cls(a.competency) === 10 ? 1 : 0) || cls(a.competency) - cls(b.competency) || a.id.localeCompare(b.id));
-  const tierName = ["Class 10 rehearsal recovery lessons (most used first)", "All other lessons (Class 10 first, then by class)"];
+  rows.sort((a, b) => a.tier - b.tier || b.learners - a.learners || b.episodes - a.episodes || (direct10.has(b.competency) ? 1 : 0) - (direct10.has(a.competency) ? 1 : 0) || cls(a.competency) - cls(b.competency) || a.id.localeCompare(b.id));
+  // independent-session@1: excluded sessions get short names, most frequent first (S1 …)
+  const freq = new Map<string, number>();
+  for (const r of rows) for (const x of r.except ?? []) freq.set(x, (freq.get(x) ?? 0) + 1);
+  const legend = [...freq].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([x, n], i) => ({ x, n, short: `S${i + 1}` }));
+  const short = new Map(legend.map((l) => [l.x, l.short]));
+  const who = (r: Q) => r.author === "Codex" ? "Claude (any session)" : r.except === null ? "Codex only (a lineage commit has no Claude-Session)" : `Codex, or Claude: any session except ${r.except.map((x) => short.get(x)).join(", ")}`;
+  const count = (f: (r: Q) => boolean) => rows.filter(f).length;
+  const tierName = ["Explanations shown in Class 10 rehearsal recovery (exact revision; most learners first)", "All other explanations (directly assigned in Class 10 first, then by earliest class)"];
   const table = (t: number) => [
     `## ${t + 1}. ${tierName[t]}: ${rows.filter((r) => r.tier === t).length}`, "",
-    "| # | class | id | hash | author commit | summary |", "|---|---|---|---|---|---|",
-    ...rows.filter((r) => r.tier === t).map((r) => `| ${rows.indexOf(r) + 1} | ${cls(r.competency) === 99 ? "-" : cls(r.competency)} | ${r.id} | ${r.hash.slice(7)} | ${r.commit} | ${r.title.replace(/\|/g, "/")} |`), ""];
+    `| # | Class 10 | earliest class |${t === 0 ? " learners | uses |" : ""} id | hash | author | author commit | may decide | summary |`, `|---|---|---|${t === 0 ? "---|---|" : ""}---|---|---|---|---|---|`,
+    ...rows.filter((r) => r.tier === t).map((r) => `| ${rows.indexOf(r) + 1} | ${direct10.has(r.competency) ? "direct" : "-"} | ${cls(r.competency) === 99 ? "-" : cls(r.competency)} |${t === 0 ? ` ${r.learners} | ${r.episodes} |` : ""} ${r.id} | ${r.hash.slice(7)} | ${r.author} | ${r.commit} | ${who(r)} | ${r.title.replace(/\|/g, "/")} |`), ""];
   const lines = [
-    "# Lesson review queue (for Codex)",
+    "# Lesson review queue",
     "",
     "Generated by `node --import tsx packages/learning/scripts/explanation-attribution.ts queue`; do not edit by hand.",
-    "After every registry sync run `attribute` (records authorship from git history) and then `queue`.",
+    "After every registry sync run `attribute` (traces authorship from git history; writes docs/audits/explanation-authorship.v1.json) and then `queue`.",
+    "How to review: docs/LESSON_REVIEW_GUIDE.md.",
     "",
-    `Every row is a current \`pending_review\` explanation revision whose verified author is **Claude** (${rows.length} in all), so only`,
-    "**Codex** may decide it. Authorship rule: header of `packages/learning/scripts/explanation-attribution.ts`. Revisions with",
-    "mixed or unknown authorship are not listed: neither AI may decide them.",
+    `Every row is a current \`pending_review\` explanation revision whose authorship is verified (\`verifiedAuthorship\`, authorship-lineage@1); ${rows.length} in all.`,
+    `The writer never decides its own work. "may decide" names who may: for a revision written by **Claude** (${count((r) => r.author === "Claude")}), **Codex**, or a **Claude session that wrote`,
+    `none of it** (independent-session@1: no commit of its lineage carries that session's Claude-Session trailer; ${count((r) => r.author === "Claude" && r.except !== null)} rows), or Codex only when a`,
+    `lineage commit names no session (${count((r) => r.author === "Claude" && r.except === null)} rows); for a revision written by **Codex** (${count((r) => r.author === "Codex")}), any Claude session.`,
+    `${unresolved} pending revisions have unresolved authorship (mixed, unknown, conflicting or malformed lineage): nobody may decide them; each is`,
+    "listed with its reason in docs/audits/explanation-authorship.v1.json.",
     "",
-    "## Review standard (each revision; no sampling)",
+    "Excluded Claude sessions (short name: session, rows it is excluded from):",
     "",
-    "1. Read the rendered content: every screen, worked step, the guided question and the independent check question with their answers.",
-    "2. Recompute every arithmetic and algebra statement. One wrong number is `blocked` (unsafe), never an ordinary `revision_required`.",
-    "3. It teaches the strategy's own step (its title's idea), in order, without skipping a step a child needs.",
-    "4. The check is fresh (not a screen's example) and discriminating (the slip the lesson warns about gives a wrong answer).",
-    "5. `teachingEligibility` passes for an approval (`decide` refuses an approval otherwise). Incomplete checks (not-checked,",
-    "   worked-unverified) do not stop a `revision_required` finding; checks that confirm claim-false or result-mismatch require `blocked`.",
-    "6. `--note` records what was checked (numbers recomputed, the slip the check catches) or the exact fault.",
+    ...legend.map((l) => `- ${l.short}: \`${l.x}\` (${l.n})`),
     "",
-    "## Codex-authored lessons reviewed by Claude (left pending, no decision recorded)",
+    `Priority (usage@1): the exact explanation revisions (id and content hash) that Class 10 rehearsal recovery showed, read from the canonical`,
+    `teach records of ${rehearsal.pairs.length} simulated learners; one use per (learner, episode, revision). "learners" counts distinct learners, "uses" episodes.`,
+    `"Class 10" says whether the skill is directly assigned in Class 10; "earliest class" is the first class that assigns it.`,
+    `${stale.length} shown revision(s) are no longer current (stale hashes, not counted); ${pageOnly.length} lesson page(s) shown are not explanation revisions.`,
     "",
-    "`MATH.algebra.quadratics#both_factors` (sha256:2237f242…) and `#requested_quantity` (sha256:c107b555…), author Codex at abd64dc3.",
+    "## Codex-authored lessons reviewed by Claude in #529 (left pending, no decision recorded)",
+    "",
+    "`MATH.algebra.quadratics#both_factors` (sha256:2237f242…) and `#requested_quantity` (sha256:c107b555…), recorded author Codex at abd64dc3.",
     "Maths recomputed and correct: (x − 1)(2x − 3) = 2x² − 5x + 3, roots 1 and 3/2; guided (3x − 1)(6x + 7) = 18x² + 15x − 7, roots 1/3 and −7/6;",
     "check (2x + 1)(2x + 3) = 4x² + 8x + 3, roots −1/2 and −3/2; ages x(x + 8) = 768 gives 24 (Vikram 32); 30² + 38² = 2344 gives 30; 27 × 33 = 891 gives 27.",
     "The checks are fresh and catch the slips (only-larger-root, other-quantity, kept-impossible-root). Neither can be approved: `teachingEligibility`",
@@ -179,18 +237,30 @@ if (cmd === "attribute") {
     "a `revision_required` finding on these revisions keeps them in demonstration recovery (own-topic-recovery.test.ts, review-status-policy.test.ts).",
     "For Codex: add the scopes and steps (a Codex revision), then ask Claude to review the new revision.",
     "",
-    "## Command (per row; hash column is the part after `sha256:`)",
+    "## Commands (per row; hash column is the part after `sha256:`; the standard is in docs/LESSON_REVIEW_GUIDE.md)",
+    "",
+    "Claude, from a session not excluded on the row (`<session>` is your own session id, `session_…`, the one your commits' Claude-Session trailer names):",
     "",
     "```",
-    "node --import tsx packages/learning/scripts/explanation-review.ts decide '<id>' --status <approved|revision_required> \\",
+    "node --import tsx ../packages/learning/scripts/explanation-review.ts decide '<id>' --status <approved|revision_required> \\",
+    "  --reviewer Claude --session <session> --author <author> --author-commit <author commit> --hash sha256:<hash> --note \"<what was checked>\"",
+    "```",
+    "",
+    "Then commit the registry change with exactly one Claude-Session trailer, your own; `check` (and CI's `verify-git`) refuses the decision otherwise.",
+    "",
+    "Codex (Claude-written rows):",
+    "",
+    "```",
+    "node --import tsx ../packages/learning/scripts/explanation-review.ts decide '<id>' --status <approved|revision_required> \\",
     "  --reviewer Codex --author Claude --author-commit <author commit> --hash sha256:<hash> --note \"<what was checked>\"",
     "```",
-    "(Run from `frontend/`, prefixing the script path with `../`.)",
+    "(Run from `frontend/`. `decide` traces the revision's lineage from git again (full, non-shallow history; the first run evaluates history",
+    "once and caches it), re-reads the sessions that wrote it from the commits' trailers, and refuses unless both reproduce the recorded evidence.)",
     "",
     ...table(0), ...table(1),
   ];
   writeFileSync(join(root, "docs/LESSON_REVIEW_QUEUE.md"), lines.join("\n"));
-  console.log(`queue: ${rows.length} rows written to docs/LESSON_REVIEW_QUEUE.md`);
+  console.log(`queue: ${rows.length} rows (${rows.filter((r) => r.tier === 0).length} shown in Class 10 recovery); Claude-written ${count((r) => r.author === "Claude")} (independent Claude session may decide ${count((r) => r.author === "Claude" && r.except !== null)}, Codex only ${count((r) => r.author === "Claude" && r.except === null)}); Codex-written ${count((r) => r.author === "Codex")}; ${unresolved} unresolved; sessions excluded: ${legend.slice(0, 5).map((l) => `${l.x} ${l.n}`).join(", ")}; ${stale.length} stale shown hashes`);
 } else {
-  console.log("usage: explanation-attribution.ts attribute [--dry] [--list] | queue");
+  console.log("usage: explanation-attribution.ts attribute [--ref <ref>] [--baseline <sha>] [--dry] | queue");
 }

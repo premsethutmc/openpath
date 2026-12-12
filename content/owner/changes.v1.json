@@ -3,25 +3,106 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
-   "date": "2026-12-11",
-   "status": "waiting for approval",
-   "pr": 531,
-   "title": "A review that asks for changes no longer hides a lesson; lessons with wrong maths stay hidden",
-   "what": "When one AI reviews a lesson the other AI wrote and asks for changes, that finding no longer counts as a failed approval. Before, recording it would have removed the lesson from the practice-and-repair path, even though the lesson was still allowed in the demonstration app. Only an approval now needs every automatic teaching check to pass. A lesson whose checks find a false sum or a wrong answer is hidden everywhere and must be blocked, not just marked for changes. Nothing a learner sees changes today: no review decision was recorded and no lesson was approved. The two quadratic-equation lessons Codex wrote (both factors, which age is asked for) were used to test this; the Class 10 rehearsal is unchanged.",
+   "date": "2026-12-12",
+   "status": "live",
+   "commit": "f0bc54b9d60dec7a7a9a819f51e1976960f75cac",
+   "pr": 538,
+   "title": "Lesson approval no longer depends on Codex: a separate Claude session that did not write a lesson may now approve it",
+   "what": "No lesson's words changed. As you decided, the writer still can never approve its own work, but a Claude-written lesson can now be approved by a different Claude session (or by Codex, as before), and only if that session wrote no part of the lesson, including its check questions and anything it was regenerated from. Every Claude change already names the session that made it, so the project history proves who wrote what; an approval counts only if the change that records it names the reviewing session and that session appears nowhere in the lesson's history. The automatic maths and teaching checks must still pass. Of the 1,265 lessons now waiting for review, 1,263 are written by Claude and can be approved by Codex or by any Claude session that did not write them; 2 are written by Codex and can be approved by any Claude session; 356 still have a mixed or unclear history and nobody may approve them. Nothing was approved: the reviews will be done by a fresh Claude session, starting with the 73 lessons children reach in Class 10 recovery. The simulated-learner rehearsal for Classes 4 to 10 is unchanged.",
    "links": [
     {
-     "label": "Quadratic equations (the two lessons)",
-     "href": "/year/#try-skill=MATH.algebra.quadratics"
-    },
-    {
-     "label": "Class 10 rehearsal (owner view)",
-     "href": "/owner/"
-    },
-    {
-     "label": "This change log",
+     "label": "Change log",
      "href": "/owner/#changes"
+    },
+    {
+     "label": "Owner view",
+     "href": "/owner/"
     }
    ]
+  },
+  {
+   "date": "2026-12-11",
+   "status": "live",
+   "title": "Who wrote each lesson is now traced lesson by lesson from the project history; four approved Class 10 topic lessons are paused until their review is redone",
+   "what": "No lesson's words changed. Each lesson's author (Claude or Codex) is now worked out from the exact project changes that wrote that lesson and everything it was built on, not from the whole pull request it arrived in. Of 1,628 current lessons, 1,263 are confirmed as written by Claude (only Codex may review them) and 5 by Codex (only Claude may review them); 360 have a mixed or unclear history, so neither AI may decide them. Four approved Class 10 topic lessons (two in similar triangles, one in cones and spheres, one in trigonometric ratios) had been approved against a project change that does not exist, so those approvals no longer count and the lessons are paused until Claude reviews them again with your approval. The simulated-learner rehearsal for Classes 4 to 10 is unchanged: Class 10 still recovers 692 of 1,051 in time, the same learners, no new referrals; 15 learners now take one more question on the way (they meet a different first check) and still recover. Recovery now records exactly which lesson version a child was shown, so the review list puts the 73 lessons children actually reach first. Nothing was approved, merged or deployed.",
+   "links": [
+    {
+     "label": "Change log",
+     "href": "/owner/#changes"
+    },
+    {
+     "label": "Class 10 rehearsal",
+     "href": "/owner/#rehearsal"
+    },
+    {
+     "label": "Similar triangles (two paused lessons)",
+     "href": "/year/#try-skill=MATH.geometry.similarity"
+    },
+    {
+     "label": "Cones and spheres (one paused lesson)",
+     "href": "/year/#try-skill=MATH.measurement.cones-spheres"
+    },
+    {
+     "label": "Trigonometric ratios (one paused lesson)",
+     "href": "/year/#try-skill=MATH.trigonometry.ratios"
+    }
+   ],
+   "commit": "f449179471d4fa172c40b0439210b06b3530788c",
+   "pr": 532
+  },
+  {
+   "date": "2026-12-11",
+   "status": "live",
+   "title": "A lesson's first worked example is the kind of question its practice asks",
+   "what": "When a lesson works several kinds of question, the first worked example after the idea is now the kind “Practice this concept” asks next. Euclid's lesson opened on the division lemma but practised only HCF; it now opens on an HCF example. Pythagoras opened on the converse; it now opens on finding a side. 85 lessons change their first worked example this way (for example square roots, integer addition, triangle area); every example is still there, in the same order after the first.",
+   "links": [
+    {
+     "label": "Euclid's algorithm (HCF), Class 10",
+     "href": "/year/#try-skill=MATH.number.euclid-algorithm"
+    },
+    {
+     "label": "Pythagoras, Class 10",
+     "href": "/year/#try-skill=MATH.geometry.pythagoras"
+    },
+    {
+     "label": "Adding integers, Class 7",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    }
+   ],
+   "commit": "24cc8997045396514d6ec548e152b20a64fef12a",
+   "pr": 535
+  },
+  {
+   "date": "2026-12-11",
+   "status": "live",
+   "title": "Assessment looks into a mistake a learner keeps making after reading the lesson",
+   "what": "A learner who read a skill's lesson and then made the same mistake on the Assessment questions was moved on to practice without OpenPath looking into it (only the Practice route did). Answers given after reading the lesson were all saved as “helped”, and a helped wrong answer was not treated as evidence of a mistake. Now a wrong answer keeps the learner's own help count: after two answers that go the same way, Assessment asks the one extra question and works on what the problem needs (Pythagoras: square roots), as Practice does. A right answer after reading the lesson still counts as helped, so it is not taken as shown on your own.",
+   "links": [
+    {
+     "label": "Pythagoras, Class 10: open the lesson, then Assessment",
+     "href": "/year/#try-skill=MATH.geometry.pythagoras"
+    }
+   ],
+   "commit": "1afe9c6b5e4243b93924243a54bd68bee9290c01",
+   "pr": 536
+  },
+  {
+   "date": "2026-12-11",
+   "status": "live",
+   "title": "Feedback after a wrong answer keeps maths notation as written",
+   "what": "After a wrong answer, the rule shown under “This answer is one that a common mix-up gives” no longer turns notation into a capital letter. A Grade 10 learner read “N(A × B) = n(A) × n(B)”; it now reads “n(A × B) = n(A) × n(B)”. The same holds for f(2), x = 3, log 5, sin x and the other rules that open on notation (113 kinds across the families). Rules that open on a word still start with a capital.",
+   "links": [
+    {
+     "label": "Relations and Cartesian products (Class 10): answer a practice question wrongly",
+     "href": "/year/#try-skill=MATH.algebra.relations"
+    },
+    {
+     "label": "Functions: domain and range",
+     "href": "/year/#try-skill=MATH.algebra.functions"
+    }
+   ],
+   "commit": "2c1b81263ab54e727c6437d7a426c908d59a7a46",
+   "pr": 534
   },
   {
    "date": "2026-12-11",
