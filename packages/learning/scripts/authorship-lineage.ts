@@ -39,7 +39,7 @@ export interface ChangePoint { at: string; from: string | null; to: string; kind
 export interface Lineage { id: string; contentHash: string | null; points: ChangePoint[]; author: Signal; commit: string | null; problems: string[]; revisits: string[] }
 
 const TOUCH = ["content", "packages"];
-const BOT = (an: string, body: string) => /\[bot\]/.test(an) || /^Regenerate and re-certify \(regen-commit\)/.test(body);
+export const BOT = (an: string, body: string) => /\[bot\]/.test(an) || /^Regenerate and re-certify \(regen-commit\)/.test(body);
 export const claudeMark = (b: string) => /^Claude-Session:/m.test(b) || /^Co-Authored-By:\s*Claude/im.test(b);
 export const codexMark = (subject: string) => /\(Codex\)/.test(subject);
 /** The signal of one commit message, given its branch and whether any commit of that branch carries a Claude trailer. */
@@ -311,11 +311,13 @@ export function registryChain(revs: { contentHash: string; supersedes?: string }
 
 /** The recorded lineage of every sealed revision ("<id>@<hash>"), from the reconciliation report (verified-authorship@1). */
 export const AUTHORSHIP_REPORT = "docs/audits/explanation-authorship.v1.json";
-export interface RecordedLineage { ref: string; points: { at: string; to: string; commits: string[] }[]; seal?: { rule: "authorship-lineage@1"; author: "Claude" | "Codex"; digest: string } }
+export interface RecordedLineage { ref: string; points: { at: string; to: string; commits: string[] }[]; seal?: { rule: "authorship-lineage@1"; author: "Claude" | "Codex"; digest: string };
+  /** independent-session@1 (scripts/review-independence.ts): the Claude sessions whose commits produced the lineage. */
+  contributors?: { rule: "independent-session@1"; sessions: string[]; complete: boolean; digest: string } }
 export function recordedLineages(root: string): Map<string, RecordedLineage> {
   const out = new Map<string, RecordedLineage>();
-  let r: { records?: { id: string; hash: string; evidence?: RecordedLineage; seal?: RecordedLineage["seal"] }[] };
+  let r: { records?: { id: string; hash: string; evidence?: RecordedLineage; seal?: RecordedLineage["seal"]; contributors?: RecordedLineage["contributors"] }[] };
   try { r = JSON.parse(readFileSync(join(root, AUTHORSHIP_REPORT), "utf8")); } catch { return out; }
-  for (const x of r.records ?? []) if (x.evidence) out.set(`${x.id}@${x.hash}`, { ...x.evidence, ...(x.seal ? { seal: x.seal } : {}) });
+  for (const x of r.records ?? []) if (x.evidence) out.set(`${x.id}@${x.hash}`, { ...x.evidence, ...(x.seal ? { seal: x.seal } : {}), ...(x.contributors ? { contributors: x.contributors } : {}) });
   return out;
 }

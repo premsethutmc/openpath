@@ -9,7 +9,9 @@
  *               reviewer and review date (educator decisions), known safety issues, allowed usage scope
  *
  * Statuses: approved | pending_review | revision_required | demo_only | blocked.
- *   - Independent AI decisions require verified, opposite authorship and the current revision's teaching checks.
+ *   - Independent AI decisions require verified authorship, a reviewer who did not write the revision and the current
+ *     revision's teaching checks. The reviewer is the other AI, or (independent-session@1) a Claude session that wrote
+ *     none of a Claude-written revision's lineage, named on the decision and on the commit that records it.
  *     Historic educator decisions retain their original provenance. Screening alone grants no approval.
  *   - A decision applies to one content hash. Any edit of the content changes the hash, so the earlier decision no
  *     longer applies: the new revision must be registered (scripts/explanation-review.ts sync: pending_review) and
@@ -51,6 +53,13 @@ export interface ExplanationRevision {
   /** Set when git history does not establish one author for this revision (mixed, unknown, conflicting, malformed or
    *  unresolved lineage). A recorded `authorship` is kept for audit but is not actionable while this is set. */
   authorshipUnresolved?: { reason: string; asOf: string };
+  /** independent-session@1: the Claude sessions whose commits produced this revision's lineage, sealed to its lineage
+   *  evidence (written by explanation-attribution.ts from the commits' Claude-Session trailers, re-read from git by
+   *  `decide` and `verify-git`). */
+  contributors?: SessionSeal;
+  /** The Claude session that recorded an independent decision (its id, session_…). Required when Claude reviews a
+   *  Claude-written revision; it must be the Claude-Session trailer of the commit that records the decision. */
+  reviewerSession?: string;
   /** Earlier authorship records replaced by an explicit, reported re-attribution (kept for audit). */
   authorshipHistory?: { author: LessonAI; commit: string; replaced: string; asOf: string }[];
   reviewedAt?: string;
@@ -69,6 +78,21 @@ export interface AuthorshipLineage { ref: string; points: LineagePoint[] }
 /** What the registry carries: the rule, the author and the digest of (id, content hash, rule, author, lineage). */
 export interface AuthorshipSeal { rule: typeof LINEAGE_RULE; author: LessonAI; digest: string }
 export const LINEAGE_RULE = "authorship-lineage@1" as const;
+/** independent-session@1: which Claude sessions wrote a revision. `complete` is false when a commit of its lineage carries
+ *  no readable Claude-Session trailer (its session is unknown, so no Claude session can be shown to be independent). */
+export const SESSION_RULE = "independent-session@1" as const;
+export interface SessionSeal { rule: typeof SESSION_RULE; sessions: string[]; complete: boolean; digest: string }
+/** A Claude session id (session_…) from a Claude-Session trailer value or a bare id; null when it is not one. */
+export function sessionId(v: string | undefined | null): string | null {
+  const m = /^(?:https:\/\/claude\.ai\/code\/)?(session_[A-Za-z0-9]{8,})\/?$/.exec((v ?? "").trim());
+  return m ? m[1] : null;
+}
+export function contributorsDigest(id: string, contentHash: string, lineageDigest: string, sessions: string[], complete: boolean): string {
+  return `sha256:${sha256Hex(canonicalJson({ id, contentHash, rule: SESSION_RULE, lineage: lineageDigest, sessions: [...sessions].sort(), complete }))}`;
+}
+/** Seal the contributing sessions of a revision to its lineage seal (the attribution tool, and test fixtures). */
+export const contributorsSeal = (id: string, contentHash: string, lineage: AuthorshipSeal, sessions: string[], complete: boolean): SessionSeal =>
+  ({ rule: SESSION_RULE, sessions: [...new Set(sessions)].sort(), complete, digest: contributorsDigest(id, contentHash, lineage.digest, sessions, complete) });
 export interface ExplanationRecord {
   id: string;
   subject: "mathematics";
@@ -133,8 +157,8 @@ export function addressedMisconception(s: Strategy): string | null {
   }
   return null;
 }
-export function approvalDigest(id: string, r: Pick<ExplanationRevision, "contentHash" | "status" | "reviewer" | "reviewedAt" | "scope" | "provenance" | "authorship">): string {
-  return `sha256:${sha256Hex(canonicalJson({ id, contentHash: r.contentHash, status: r.status, reviewer: r.reviewer ?? null, reviewedAt: r.reviewedAt ?? null, scope: [...r.scope].sort(), source: r.provenance.source, ...(r.provenance.source === "independent-ai" ? { authorship: r.authorship, note: r.provenance.note } : {}) }))}`;
+export function approvalDigest(id: string, r: Pick<ExplanationRevision, "contentHash" | "status" | "reviewer" | "reviewedAt" | "scope" | "provenance" | "authorship" | "reviewerSession">): string {
+  return `sha256:${sha256Hex(canonicalJson({ id, contentHash: r.contentHash, status: r.status, reviewer: r.reviewer ?? null, reviewedAt: r.reviewedAt ?? null, scope: [...r.scope].sort(), source: r.provenance.source, ...(r.provenance.source === "independent-ai" ? { authorship: r.authorship, note: r.provenance.note, ...(r.reviewerSession !== undefined ? { reviewerSession: r.reviewerSession } : {}) } : {}) }))}`;
 }
 
 // ---------------------------------------------------------------- verified authorship (one contract)
@@ -145,12 +169,24 @@ export function evidenceDigest(id: string, contentHash: string, author: string, 
 }
 /** Seal a lineage (the attribution tool, and test fixtures). */
 export const authorshipSeal = (id: string, contentHash: string, author: LessonAI, l: AuthorshipLineage): AuthorshipSeal => ({ rule: LINEAGE_RULE, author, digest: evidenceDigest(id, contentHash, author, l) });
-export interface VerifiedAuthorship { eligible: boolean; author: LessonAI | null; reviewer: LessonAI | null; problems: string[] }
+export interface VerifiedAuthorship {
+  eligible: boolean; author: LessonAI | null;
+  /** The other AI (always eligible to review a verified revision). */
+  reviewer: LessonAI | null;
+  /** independent-session@1: Claude sessions may review this revision except these ([] = any Claude session: a Codex-written
+   *  revision); null: no Claude session may (unverified authorship, or the sessions that wrote it are not established). */
+  claudeExcept: string[] | null;
+  problems: string[];
+}
 /** What git history says now (scripts/authorship-lineage.ts), for tooling that can read it. */
 export interface TracedAuthorship { author: string; contentHash: string | null; points: LineagePoint[]; problems: string[] }
 export interface AuthorshipCheck {
-  /** The reviewer who wants to decide: must be the other AI. */
+  /** The reviewer who wants to decide: the other AI, or Claude from a session that wrote none of a Claude revision. */
   reviewer?: string;
+  /** The reviewing Claude session (session_… or its URL): required when Claude reviews a Claude-written revision. */
+  reviewerSession?: string;
+  /** The contributing sessions read again now from the Claude-Session trailers of the lineage's commits (git). */
+  sessions?: { sessions: string[]; complete: boolean };
   /** The revision's recorded lineage (docs/audits/explanation-authorship.v1.json), where the caller can read it; null: looked up and absent. */
   lineage?: AuthorshipLineage | null;
   /** Git history traced again now. */
@@ -196,10 +232,30 @@ export function verifiedAuthorship(id: string, rev: Pick<ExplanationRevision, "c
     if (t.author !== a?.author) problems.push(`git history gives author ${t.author}, not ${a?.author ?? "none"}`);
     if (!l || canonicalJson(t.points) !== canonicalJson(l.points)) problems.push("git history does not reproduce the recorded lineage");
   }
+  // independent-session@1: the contributing sessions, sealed to this revision's lineage seal
+  const cs = rev.contributors;
+  if (cs) {
+    if (cs.rule !== SESSION_RULE || !Array.isArray(cs.sessions) || typeof cs.complete !== "boolean" || cs.sessions.some((x) => sessionId(x) !== x) || canonicalJson(cs.sessions) !== canonicalJson([...new Set(cs.sessions)].sort()))
+      problems.push("malformed contributing-session seal");
+    else if (!e || cs.digest !== contributorsDigest(id, rev.contentHash, e.digest, cs.sessions, cs.complete)) problems.push("contributing sessions do not match their seal");
+    if (o.sessions && (canonicalJson([...new Set(o.sessions.sessions)].sort()) !== canonicalJson(cs.sessions) || o.sessions.complete !== cs.complete))
+      problems.push("git history: the sessions that wrote this revision are not the sealed ones");
+  } else if (o.sessions) problems.push("git history: no contributing-session seal to compare");
   const author = !problems.length && a ? a.author : null;
   const reviewer: LessonAI | null = author === "Claude" ? "Codex" : author === "Codex" ? "Claude" : null;
-  if (o.reviewer !== undefined && (o.reviewer !== reviewer || !reviewer)) problems.push(reviewer ? `only ${reviewer} may review this revision` : "no AI may review this revision");
-  return { eligible: !problems.length, author, reviewer, problems };
+  const claudeExcept = author === "Codex" ? [] : author === "Claude" && cs?.complete ? [...cs.sessions] : null;
+  if (o.reviewer !== undefined) {
+    const s = o.reviewerSession === undefined ? undefined : sessionId(o.reviewerSession);
+    if (!reviewer) problems.push("no AI may review this revision");
+    else if (s === null) problems.push(`reviewer session ${o.reviewerSession} is not a Claude session id`);
+    else if (o.reviewer === reviewer) { if (reviewer === "Codex" && s) problems.push("a Codex decision carries no Claude session"); }
+    else if (o.reviewer === "Claude" && author === "Claude") {
+      if (!s) problems.push("a Claude review of a Claude-written revision needs the reviewing session (--session)");
+      else if (!claudeExcept) problems.push(cs ? "a commit of this revision's lineage has no Claude-Session trailer: only Codex may review it" : "the sessions that wrote this revision are not established: only Codex may review it");
+      else if (claudeExcept.includes(s)) problems.push(`session ${s} contributed to this revision: only Codex or another Claude session may review it`);
+    } else problems.push(`only ${reviewer}${author === "Claude" ? " or an independent Claude session" : ""} may review this revision`);
+  }
+  return { eligible: !problems.length, author, reviewer, claudeExcept, problems };
 }
 
 // ---------------------------------------------------------------- registry and mode
@@ -248,9 +304,9 @@ export function approvalIntegrity(rec: ExplanationRecord, rev: ExplanationRevisi
   }
   const who = reg.reviewers.find(r => r.id === rev.reviewer);
   if (rev.provenance.source === "independent-ai") {
-    const v = verifiedAuthorship(rec.id, rev, { reviewer: rev.reviewer });
+    const v = verifiedAuthorship(rec.id, rev, { reviewer: rev.reviewer, reviewerSession: rev.reviewerSession });
     if (!who || who.role !== "ai-reviewer" || rev.reviewerRole !== "ai-reviewer" || !v.eligible)
-      problems.push(`independent review needs the other authorised AI and verified authorship${v.problems.length ? ` (${v.problems.join("; ")})` : ""}`);
+      problems.push(`independent review needs an authorised reviewer who did not write the revision (the other AI, or a Claude session that wrote none of it) and verified authorship${v.problems.length ? ` (${v.problems.join("; ")})` : ""}`);
     if (rev.provenance.by !== who?.id || !rev.provenance.note.trim() || rev.provenance.at !== rev.reviewedAt)
       problems.push("missing revision reviewer, date or reason");
   } else {
