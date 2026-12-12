@@ -1,0 +1,14 @@
+{
+  "policy": "practised-first@2",
+  "note": "Lessons whose first checked solution is not the kind of question their practice starts with, and why. frontend/src/learning/practised-first.test.ts fails when any other lesson (for a learner of any grade) opens on a different kind, and when an entry here no longer needs to be here.",
+  "entries": [
+    {
+      "competency": "MATH.algebra.linear-equations",
+      "reason": "Practice mixes three kinds (ax + b = c, x on both sides, brackets) in the order of the candidates; the lesson works all three, one-step first. Practice is not ordered by kind because the family has no cases (teach.caseOf)."
+    },
+    {
+      "competency": "MATH.geometry.triangle-properties",
+      "reason": "The third angle (ahtri) is taught as a step-by-step lesson whose sections are strategies, not a checked worked example, so the first checked solution is the exterior angle. Making its 'Find what is left for the third angle' section a worked example changes reviewed content and needs a new explanation review."
+    }
+  ]
+}
