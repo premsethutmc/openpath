@@ -454,7 +454,7 @@ learning: assumed: the first lesson on the slip's skill repairs it
   3 d0 recovery→number.integer-multiply   verify       gen:ajimul:-13,7 → 91 ✗ [computed: signMul] «−13 × 7 = ?» {integer-multiply=exposure matrices=exposure}
   4 d0 recovery→number.integer-multiply   chapter        «LESSON sign_table» {integer-multiply=exposure matrices=exposure}
   5 d0 recovery→number.integer-multiply   guided       gen:aiintx:1,-2,-9,-45,9 → 23 ✓ [computed] «Work out (−2) × (−9) − (−45) ÷ 9.» {integer-multiply=guided matrices=exposure}
-  6 d0 recovery→number.integer-multiply   check        gen:aiintx:1,-9,4,-42,3 → -22 ✓ [computed] «Work out (−9) × 4 − (−42) ÷ 3.» {integer-multiply=guided matrices=exposure}
+  6 d0 recovery→number.integer-multiply   check        gen:aiintx:1,-5,8,-32,-2 → -56 ✓ [computed] «Work out (−5) × 8 − (−32) ÷ (−2).» {integer-multiply=guided matrices=exposure}
   7 d0 recovery→number.integer-multiply   verify       gen:aiintx:1,9,9,-48,6 → 89 ✓ [computed] «Work out 9 × 9 − (−48) ÷ 6.» {integer-multiply=independent matrices=exposure}
   8 d0 recovery                           return       gen:apmmul:-3,-3,1,-2,4,-1,5,0 → [[-27, 3], [-6, -1]] ✓ [computed] «A = [[−3, −3], [1, −2]] and B = [[4, −1], [5, 0]]. Find AB, written as» {integer-multiply=independent matrices=guided}
   9 d0 recovery                           investigate  gen:apmmul:-3,0,-1,-1,-1,-2,4,-2 → [[3, 6], [-3, 4]] ✓ [computed] «A = [[−3, 0], [−1, −1]] and B = [[−1, −2], [4, −2]]. Find AB, written » {integer-multiply=independent matrices=guided}
@@ -481,7 +481,7 @@ learning: assumed: no lesson repairs anything
   3 d0 recovery→number.integer-multiply   verify       gen:ajimul:-13,7 → 91 ✗ [computed: signMul] «−13 × 7 = ?» {integer-multiply=exposure matrices=exposure}
   4 d0 recovery→number.integer-multiply   chapter        «LESSON sign_table» {integer-multiply=exposure matrices=exposure}
   5 d0 recovery→number.integer-multiply   guided       gen:aiintx:1,-2,-9,-45,9 → 13 ✗ [computed: signMul] «Work out (−2) × (−9) − (−45) ÷ 9.» {integer-multiply=exposure matrices=exposure}
-  6 d0 recovery→number.integer-multiply   check        gen:aiintx:1,-9,4,-42,3 → 22 ✗ [computed: signMul] «Work out (−9) × 4 − (−42) ÷ 3.» {integer-multiply=exposure matrices=exposure}
+  6 d0 recovery→number.integer-multiply   check        gen:aiintx:1,-5,8,-32,-2 → 24 ✗ [computed: signMul] «Work out (−5) × 8 − (−32) ÷ (−2).» {integer-multiply=exposure matrices=exposure}
   7 d0 recovery→number.integer-multiply   chapter        «LESSON check_what_it_uses» {integer-multiply=exposure matrices=exposure}
   8 d0 recovery→number.integer-multiply   guided       gen:aiintx:1,2,8,-30,-3 → 6 ✓ [computed] «Work out 2 × 8 − (−30) ÷ (−3).» {integer-multiply=guided matrices=exposure}
   9 d0 recovery→number.integer-multiply   check        gen:aiintx:1,6,-8,30,-3 → 38 ✗ [computed: signMul] «Work out 6 × (−8) − 30 ÷ (−3).» {integer-multiply=guided matrices=exposure}
