@@ -230,12 +230,12 @@ export function checkRepresentation(r: Representation, p: Problem): boolean {
 }
 
 /** The lesson as the learner sees it, with each section's role, label, checked parts and contract violations. */
-export function lessonBlocks(module: Module, practiceIds: string[] = []): LessonBlock[] {
+export function lessonBlocks(module: Module, practiceIds: string[] = [], grade: number | null = null): LessonBlock[] {
   const scope = teachingScopeFor(module);
   const exampleId = scope.strategyId ? module.strategies.find((s) => s.id === scope.strategyId)?.guided : undefined;
   const exampleProblem = exampleId ? problemOf(exampleId) : null;
   const primaryId = exampleId && exampleProblem && scope.accepts(exampleProblem) ? exampleId : practiceIds[0] ?? module.practice[0];
-  const blocks = lessonScreens(module).map(({ screen, strategy }): LessonBlock => {
+  const build = ({ screen, strategy }: { screen: Screen; strategy: Strategy | null }): LessonBlock => {
     const isChapter = strategy === null;
     const role = roleOf(screen, strategy);
     const violations: Violation[] = [];
@@ -346,7 +346,29 @@ export function lessonBlocks(module: Module, practiceIds: string[] = []): Lesson
     const lines = worked ? [] : (screen.math ?? []).filter((l) => !falseArithmetic(l));
     review.push(...lines);
     return { role, label, title: screen.title, text: screen.text, instance: p?.id ?? null, worked, representation, visual, widget: shownWidget, figure, ...(lines.length ? { lines } : {}), tip: screen.tip ?? null, claims: { verified, review }, violations: violations.filter((v) => !exempt.some((e) => e.rule === v)), exempt };
-  });
+  };
+  const screens = lessonScreens(module);
+  let blocks = screens.map(build);
+  if (grade !== null) {
+    // practised-first@2: for a learner, a strategy's worked example whose own question is from a later grade is worked again on
+    // a question of the same family from the learner's grade (one of the practice candidates), when that solution is complete,
+    // checked and breaks no rule; otherwise the section is left out below (grade-order@1)
+    const inGrade = (id: string) => { const g = gradeOfQuestion(id.replace(/:(mc|w)$/, "")); return g === null || g <= grade; };
+    blocks = blocks.map((b, i) => {
+      const { screen, strategy } = screens[i];
+      if (!strategy || b.role !== "worked-example" || !b.instance || inGrade(b.instance)) return b;
+      const family = problemOf(b.instance)?.family;
+      const alternatives = [...new Set(practiceIds.map((id) => id.replace(/:(mc|w)$/, "")))].filter((id) => inGrade(id) && problemOf(id)?.family === family).reverse();
+      for (const id of alternatives) {
+        const again = build({ screen: { ...screen, instance: id }, strategy });
+        if (again.worked?.verified && again.instance === id && !again.violations.length) return again;
+      }
+      return b;
+    });
+    // the sections the learner's lesson shows are chosen before repetition is removed, so a sentence or picture is never
+    // dropped from a shown section because a hidden one said it first
+    blocks = sectionsForGrade(blocks, grade);
+  }
   return SCOPE.has(module.competency) ? withoutRepetition(blocks, scope.family) : blocks;
 }
 
@@ -382,6 +404,18 @@ function caseKey(id: string | null) {
   return p ? (caseOf ? `${p.family}:${caseOf(p.params)}` : p.id) : null;
 }
 export function withoutRepetition(blocks: LessonBlock[], practisedFamily?: string | null): LessonBlock[] {
+  // the journey is concept, then worked example: a checked worked example comes straight after the opening concept sections.
+  // practised-first@1: when the lesson works several kinds, the one its practice is drawn from (the module's own family) comes
+  // first, so "Practice this concept" follows the example of the same kind (Euclid: an HCF before the division lemma; Pythagoras:
+  // the theorem before its converse). practised-first@2: the move is made before repetition is removed, so the moved example
+  // keeps its own sentences and picture (a later example says them again only if they differ), and it goes after the opening
+  // run of concept sections (a concept section later in the lesson, for another family, no longer stops the move)
+  const checked = (b: LessonBlock) => b.role === "worked-example" && !!b.worked?.verified;
+  const practised = practisedFamily ? blocks.findIndex((b) => checked(b) && !!b.instance && problemOf(b.instance)?.family === practisedFamily) : -1;
+  const w = practised >= 0 ? practised : blocks.findIndex(checked);
+  const firstOther = blocks.findIndex((b) => b.role !== "concept");
+  const lead = firstOther < 0 ? blocks.length : firstOther;
+  if (w > lead) blocks = [...blocks.slice(0, lead), blocks[w], ...blocks.slice(lead, w), ...blocks.slice(w + 1)];
   const template = (line: string) => line.replace(/“[^”]*”|"[^"]*"/g, "#").replace(/[−-]?\d+(?:\.\d+)?/g, "#").replace(/\s+/g, " ").trim().toLowerCase();
   const said = new Set<string>();
   const keepPicture = new Map<string, number>();
@@ -411,15 +445,6 @@ export function withoutRepetition(blocks: LessonBlock[], practisedFamily?: strin
     const ownFigure = !!b.figure && (!!worked || blockNames(b).has(pictureFamily(b.figure.type)));
     return { ...b, label, tip, text: hasPicture || ownFigure ? text : text.map((line) => line.replace(/, as in the picture(?=[.?])/g, "")), worked, ...(picture ? {} : { representation: null, visual: null, widget: null }), figure: ownFigure ? b.figure : null };
   });
-  // the journey is concept, then worked example: a checked worked example comes straight after the concept sections.
-  // practised-first@1: when the lesson works several kinds, the one its practice is drawn from (the module's own family) comes
-  // first, so "Practice this concept" follows the example of the same kind (Euclid: an HCF before the division lemma; Pythagoras:
-  // the theorem before its converse)
-  const checked = (b: LessonBlock) => b.role === "worked-example" && !!b.worked?.verified;
-  const practised = practisedFamily ? out.findIndex((b) => checked(b) && !!b.instance && problemOf(b.instance)?.family === practisedFamily) : -1;
-  const w = practised >= 0 ? practised : out.findIndex(checked);
-  const lastConcept = out.reduce((n, b, i) => (b.role === "concept" ? i : n), -1);
-  if (w > lastConcept + 1) out.splice(lastConcept + 1, 0, ...out.splice(w, 1));
   return out;
 }
 
@@ -432,7 +457,11 @@ export function familySteps(p: Problem): { worked: NonNullable<LessonBlock["work
   const last = p.steps.at(-1)!;
   const lastValue = typeof last.value === "number" ? last.value : Array.isArray(last.value) ? NaN : numericAnswer(String(last.value));
   // the last step's value is the answer (as a number, or exactly as the answer is written), and the family's independent check accepts it
-  const sameValue = (Number.isFinite(answer) && Math.abs(lastValue - answer) < 1e-9) || squash(show(last.value)) === squash(p.answer) || reachesComposite(p);
+  // practised-first@2: a place-value decomposition (every step is the value of one place or period) whose values add up to the
+  // answer is completed by putting the parts together: that last step is computed here, and shown, so the solution ends at the answer
+  const parts = p.steps.every((st) => st.op === "place" && typeof st.value === "number") ? p.steps.map((st) => st.value as number) : null;
+  const together = parts && parts.length > 1 && Number.isFinite(answer) && Math.abs(lastValue - answer) >= 1e-9 && Math.abs(parts.reduce((a, b) => a + b, 0) - answer) < 1e-9 ? parts : null;
+  const sameValue = (Number.isFinite(answer) && Math.abs(lastValue - answer) < 1e-9) || squash(show(last.value)) === squash(p.answer) || reachesComposite(p) || !!together;
   // the family's independent check accepts the stored answer (families take a number, the written answer, a list, or an option index)
   const forms: unknown[] = [p.answer, signedNumbers(p.answer), ...(Number.isFinite(answer) ? [answer] : []), ...(/^[A-D]$/.test(p.answer) ? ["ABCD".indexOf(p.answer)] : [])];
   const checked = forms.some((v) => { try { return family.validate(p.params, v as never); } catch { return false; } });
@@ -448,8 +477,16 @@ export function familySteps(p: Problem): { worked: NonNullable<LessonBlock["work
   // trace of the solver's operation ("subtract: 2 and −4 → −2"), not an explanation, so the step's own sentence stands alone
   const steps = p.steps.map((st) => ({ expression: displayStep(p, st), explanation: st.justification ? familyStepExplanation(p, st) : "" }));
   if (steps.some((x) => !x.expression)) return null;
+  if (together) {
+    const shown = together.filter((v) => v !== 0);
+    const written = (v: number) => (/^MATH\.number\.(large-numbers|indian|place-value)/.test(p.competency) ? indian(v) : v.toLocaleString("en-US"));
+    steps.push({ expression: `${shown.map(written).join(" + ")} = ${written(answer)}`, explanation: "Putting the parts together gives the number: each part fills its own places, and every empty place keeps its 0." });
+    claims.push(`${shown.join(" + ")} = ${answer}`);
+  }
   return { worked: { question: question(p.id).prompt, steps, verified: complete, source: "family-steps" }, claims };
 }
+/** A whole number with Indian commas (1,99,405). */
+const indian = (v: number) => { const s = String(Math.abs(v)), last = s.slice(-3), rest = s.slice(0, -3); return (v < 0 ? "−" : "") + (rest ? `${rest.replace(/\B(?=(\d{2})+(?!\d))/g, ",")},${last}` : last); };
 const squash = (x: string) => x.replace(/\s+/g, "").replace(/−/g, "-");
 /** Signed numbers as written: "(x − 1)" gives −1, "(−3, 4)" gives −3 and 4. */
 const signedNumbers = (x: string) => [...x.replace(/−/g, "-").matchAll(/([+-])?\s*(\d+(?:\.\d+)?)/g)].map((m) => (m[1] === "-" ? -1 : 1) * Number(m[2]));
@@ -499,7 +536,7 @@ export function alignedPractice(module: Module, ids: string[], grade: number | n
   // the lesson is assembled from the candidate list as given (not from the reordered one), so the order never changes what is taught
   // grade-order@1: for a learner, from the questions within their grade, and only the sections their lesson shows
   if (grade !== null) ids = ids.filter(withinGradeOf(grade));
-  const blocks = sectionsForGrade(lessonBlocks(module, ids), grade);
+  const blocks = sectionsForGrade(lessonBlocks(module, ids, grade), grade);
   // a question the lesson has already used (its answer or its common wrong answer is on the page) is not practice: it goes last
   // any question the lesson itself uses (solved, or quoted with its common wrong answer) is not fresh practice
   const shown = new Set(blocks.flatMap((b) => (b.instance ? [exposureKey(b.instance)] : [])));
@@ -536,7 +573,7 @@ export function teachingLesson(module: Module, candidates: string[], grade: numb
   const contentLabel = all.length && all.every((e) => e.educatorApproved) ? "Approved by an educator for supervised evaluation." : all.length && all.every(e => e.independentlyApproved) ? "All explanations passed independent review." : "Demonstration: these explanations have not been approved by an educator.";
   // grade-order@1: a learner's lesson (grade given) holds no later-grade question, in its sections or its practice
   const inGrade = grade === null ? candidates : candidates.filter(withinGradeOf(grade));
-  return { blocks: sectionsForGrade(lessonBlocks(shown, inGrade), grade), practice: alignedPractice(shown, inGrade, grade), candidates: inGrade, contentLabel };
+  return { blocks: sectionsForGrade(lessonBlocks(shown, inGrade, grade), grade), practice: alignedPractice(shown, inGrade, grade), candidates: inGrade, contentLabel };
 }
 
 /** Platform-wide violation counts (the ratchet baseline): by rule, and by module. */

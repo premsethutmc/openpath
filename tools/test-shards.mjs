@@ -31,7 +31,7 @@ const WEIGHT = {
   "src/learning/foundations.test.ts": 51, "src/journey/answer-feedback.test.ts": 51, "src/year/help-audit.test.ts": 50,
   "src/journey/deep-recovery-evidence.test.ts": 49, "src/year/picture-words.test.ts": 49,
   "src/journey/deep-recovery-app.test.ts": 49, "src/year/deeper-calculus.test.ts": 49,
-  "src/learning/lesson-checks.test.ts": 45, "src/journey/deep-recovery-module-115.test.ts": 44,
+  "src/learning/lesson-checks.test.ts": 45, "src/learning/practised-first.test.ts": 180, "src/journey/deep-recovery-module-115.test.ts": 44,
   "src/year/visual-data.test.ts": 43, "src/learning/retention-cycle.test.ts": 42, "src/learning/step-model.test.ts": 41,
   "src/learning/engine.test.ts": 40, "src/journey/grader-teaching.test.ts": 31,
   "src/journey/deep-recovery-phase5.test.ts": 31, "src/journey/sub-skill-evidence.test.ts": 31,
