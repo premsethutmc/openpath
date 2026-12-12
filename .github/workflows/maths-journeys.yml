@@ -2,8 +2,8 @@ name: Maths journeys
 # The mathematics acceptance journeys (frontend/e2e/mathematics-journeys.mjs, run by mathematics-completion.test.mjs) through the
 # year app against the real Django API: prerequisite recovery in Grades 2, 5, 8, 10 and 12, board transfer, an unseen textbook,
 # progression, one learner per grade 1-12 and written work. They need YEAR_API=django and far longer than the 240 s a file gets
-# in "More browser tests", where they never ran (the helpers and the journeys imported each other and hung). Reports only until
-# the journeys written for prerequisite-first recovery are brought up to date (continue-on-error below).
+# in "More browser tests", where they never ran (the helpers and the journeys imported each other and hung). Blocking since
+# the journeys follow topic-first recovery (#542: 21 of 21 locally and in CI).
 on:
   pull_request:
     paths:
@@ -23,7 +23,6 @@ jobs:
     name: Maths journeys (Django API, Grades 1-12)
     runs-on: ubuntu-24.04
     timeout-minutes: 90
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
