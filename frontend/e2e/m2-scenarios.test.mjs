@@ -7,13 +7,17 @@ import { extname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
+import { MAX_INTERACTIONS, SCENARIOS } from "../src/journey/scenarios.ts";
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_PATH ?? "playwright");
 const dist = fileURLToPath(new URL("../dist-slice/", import.meta.url));
 const shots = process.env.SHOTS_DIR ?? fileURLToPath(new URL("../../docs/milestone-2/screenshots/", import.meta.url));
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
 const SCEN = (process.env.M2_SCENARIOS ?? "2a,3a,4a,4b,2f,2d,6a").split(",");
-const MAX = 160;
+// The browser counts every click (each question and its feedback, every "show next step" of a lesson); the engine's own
+// bound is MAX_INTERACTIONS learner actions (400 since prereq-after-own@1), so a run may take up to twice that many clicks.
+const MAX = 2 * MAX_INTERACTIONS;
+const expected = (id) => SCENARIOS.find((s) => s.id === id)?.expect.ended ?? [];
 
 async function run(page, id, name) {
   const errors = []; page.on("pageerror", (e) => errors.push(String(e))); page.on("console", (m) => { if (m.type() === "error") errors.push(m.text().slice(0, 300)); });
@@ -75,5 +79,6 @@ for (const id of SCEN) for (const [name, viewport] of [["desktop", { width: 1366
       assert.deepEqual(r.issues, []);
       assert.ok(r.steps < MAX, `ended within ${MAX} interactions`);
       assert.ok(r.ended, "the engine reached a stopping state");
+      if (expected(id).length) assert.ok(expected(id).includes(r.ended.phase), `ended in ${r.ended.phase}, expected ${expected(id)}`);
     } finally { await browser.close(); }
   });

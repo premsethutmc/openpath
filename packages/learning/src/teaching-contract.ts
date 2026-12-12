@@ -347,7 +347,7 @@ export function lessonBlocks(module: Module, practiceIds: string[] = []): Lesson
     review.push(...lines);
     return { role, label, title: screen.title, text: screen.text, instance: p?.id ?? null, worked, representation, visual, widget: shownWidget, figure, ...(lines.length ? { lines } : {}), tip: screen.tip ?? null, claims: { verified, review }, violations: violations.filter((v) => !exempt.some((e) => e.rule === v)), exempt };
   });
-  return SCOPE.has(module.competency) ? withoutRepetition(blocks) : blocks;
+  return SCOPE.has(module.competency) ? withoutRepetition(blocks, scope.family) : blocks;
 }
 
 /** grade8-fix-platform: the kinds of picture a section's words name ("The histogram shows", "the pie chart", "the table"). */
@@ -381,7 +381,7 @@ function caseKey(id: string | null) {
   // without the family's own cases, two questions are not known to be the same kind: nothing is treated as a repeat
   return p ? (caseOf ? `${p.family}:${caseOf(p.params)}` : p.id) : null;
 }
-export function withoutRepetition(blocks: LessonBlock[]): LessonBlock[] {
+export function withoutRepetition(blocks: LessonBlock[], practisedFamily?: string | null): LessonBlock[] {
   const template = (line: string) => line.replace(/“[^”]*”|"[^"]*"/g, "#").replace(/[−-]?\d+(?:\.\d+)?/g, "#").replace(/\s+/g, " ").trim().toLowerCase();
   const said = new Set<string>();
   const keepPicture = new Map<string, number>();
@@ -411,8 +411,13 @@ export function withoutRepetition(blocks: LessonBlock[]): LessonBlock[] {
     const ownFigure = !!b.figure && (!!worked || blockNames(b).has(pictureFamily(b.figure.type)));
     return { ...b, label, tip, text: hasPicture || ownFigure ? text : text.map((line) => line.replace(/, as in the picture(?=[.?])/g, "")), worked, ...(picture ? {} : { representation: null, visual: null, widget: null }), figure: ownFigure ? b.figure : null };
   });
-  // the journey is concept, then worked example: a checked worked example comes straight after the concept sections
-  const w = out.findIndex((b) => b.role === "worked-example" && b.worked?.verified);
+  // the journey is concept, then worked example: a checked worked example comes straight after the concept sections.
+  // practised-first@1: when the lesson works several kinds, the one its practice is drawn from (the module's own family) comes
+  // first, so "Practice this concept" follows the example of the same kind (Euclid: an HCF before the division lemma; Pythagoras:
+  // the theorem before its converse)
+  const checked = (b: LessonBlock) => b.role === "worked-example" && !!b.worked?.verified;
+  const practised = practisedFamily ? out.findIndex((b) => checked(b) && !!b.instance && problemOf(b.instance)?.family === practisedFamily) : -1;
+  const w = practised >= 0 ? practised : out.findIndex(checked);
   const lastConcept = out.reduce((n, b, i) => (b.role === "concept" ? i : n), -1);
   if (w > lastConcept + 1) out.splice(lastConcept + 1, 0, ...out.splice(w, 1));
   return out;
