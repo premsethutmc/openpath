@@ -654,22 +654,42 @@
    "revisions": [
     {
      "contentHash": "sha256:ccbc054817f11d024e3a376daaa2b946d99be1a10d27adcd40cf9675dfbd4d36",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.190Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T19:12:55.448Z",
+      "note": "Guided 12 + 18 × 4 = 84 and check 10 + 19 × 6 = 124 correct. Fault (standard 3): the screen teaches nothing: it names a skill ('Use multiplication facts') and repeats the method sentence, with no worked step, no example of counting the jumps (term 19 is 18 jumps from term 1), and no reason why it is n − 1.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Guided 12 + 18 × 4 = 84 and check 10 + 19 × 6 = 124 correct. Fault (standard 3): the screen teaches nothing: it names a skill ('Use multiplication facts') and repeats the method sentence, with no worked step, no example of counting the jumps (term 19 is 18 jumps from term 1), and no reason why it is n − 1."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:afc117174839e37972dfb328cc2b113cfdecab671fbbd785c180e457d7beccd1"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:bd4623ee2dcc491e614e79c1755781ee409e73fde37a683bfc7e8784c0cee666"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T19:12:55.448Z",
+     "reviewerSession": "session_014AeEbY1eSHbvVeTLN2EapC"
     }
    ]
   },
@@ -5928,22 +5948,42 @@
    "revisions": [
     {
      "contentHash": "sha256:94418c1e7740d4b218e565ca6dc069ac87f1fa807c248a3824334c3314aa16ff",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.864Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T19:12:47.409Z",
+      "note": "Maths correct (y(2x) = −5x − 4 → 2xy + 5x = −4 → x(2y + 5) = −4 → f⁻¹(x) = −4/(2x + 5); guided (2x + 1)/(2x + 2) and check (2x + 3)/(x + 2) verified by solving). Faults (standard 3): the step from y(2x) = −5x − 4 to x(2y + 5) = −4 is skipped (2xy = −5x − 4, add 5x to both sides); the example's denominator 2x has no constant, so the step both the guided and check questions need (expand y(x − 2) = xy − 2y and move −2y across) is never shown; it never says why solving for x gives the inverse (f⁻¹ sends y back to x); no slip is named, so the check cannot be shown to catch one.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (y(2x) = −5x − 4 → 2xy + 5x = −4 → x(2y + 5) = −4 → f⁻¹(x) = −4/(2x + 5); guided (2x + 1)/(2x + 2) and check (2x + 3)/(x + 2) verified by solving). Faults (standard 3): the step from y(2x) = −5x − 4 to x(2y + 5) = −4 is skipped (2xy = −5x − 4, add 5x to both sides); the example's denominator 2x has no constant, so the step both the guided and check questions need (expand y(x − 2) = xy − 2y and move −2y across) is never shown; it never says why solving for x gives the inverse (f⁻¹ sends y back to x); no slip is named, so the check cannot be shown to catch one."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:3ce4f4de7da968f54ff60fbf532e5517bbf64e502a1a02f2c22355757c25c2f7"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:a4d9e504836f813f6bdb7f8fa70f71211213bf326250f2b64c7b222153651e46"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T19:12:47.409Z",
+     "reviewerSession": "session_014AeEbY1eSHbvVeTLN2EapC"
     }
    ]
   },
@@ -6068,22 +6108,42 @@
    "revisions": [
     {
      "contentHash": "sha256:8666f656dfb0aeeb2676736e364dc118ab218906c4530493abf2565e3d26e63d",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.459Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T19:13:32.466Z",
+      "note": "Recomputed 4 × 3 = 12, 12 ÷ 6 = 2 (and 3 × 4 ÷ 6 = 2 by the screen's rule); guided 10 × 6 = 60, 60 ÷ 4 = 15; check 3 × 16 = 48, 48 ÷ 4 = 12. Says why (x twice as big makes y half as big, so x × y stays the same). Check is fresh; the direct-proportion slip (16 × 4 ÷ 3 = 21⅓) gives a wrong answer, so it is caught. Class 6 wording; no pictures.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:1f58d9f15a554b1ce31b73d427c387281186881f1ac6fd950cdd8e7e08d2de47"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:e1a4934c1f2d3993efdf65962437670a1e2c4075c18df972f669c29fb8986744"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T19:13:32.466Z",
+     "reviewerSession": "session_014AeEbY1eSHbvVeTLN2EapC",
+     "approvalDigest": "sha256:b4b42539e742995a4e5d5374073c96bfb5a595d91b3238cb1e5f78cba7535258"
     }
    ]
   },
@@ -12310,22 +12370,42 @@
    "revisions": [
     {
      "contentHash": "sha256:056748103e60748abb48cc6ecdfdec765909fb3cb0e2732adb1da58b10e7231f",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.636Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T19:13:01.296Z",
+      "note": "Maths correct (x² − x − 2 = (x − 2)(x + 1), x² − 4 = (x − 2)(x + 2), GCD x − 2; guided (x − 4)(x − 6) and (x − 4)(x + 2) → x − 4; check (x + 6)(x − 4) and (x + 6)(x + 3) → x + 6). Faults (standard 3): it never says why the common factors give the GCD (each divides both polynomials, and nothing larger does); the method's 'with the smaller power' is never shown (every factor in the example is to power 1); no slip is named, so standard 4 cannot be checked.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (x² − x − 2 = (x − 2)(x + 1), x² − 4 = (x − 2)(x + 2), GCD x − 2; guided (x − 4)(x − 6) and (x − 4)(x + 2) → x − 4; check (x + 6)(x − 4) and (x + 6)(x + 3) → x + 6). Faults (standard 3): it never says why the common factors give the GCD (each divides both polynomials, and nothing larger does); the method's 'with the smaller power' is never shown (every factor in the example is to power 1); no slip is named, so standard 4 cannot be checked."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:5abb9fea7902c0ec44f790bfb31f522fb75c228ad5b4ee5c8738ae4405d639e0"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:2e929a8e2a8aaeabe7233244980ba6cfc363b7db3978d4bd3dc0ff6ae84d41f0"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T19:13:01.296Z",
+     "reviewerSession": "session_014AeEbY1eSHbvVeTLN2EapC"
     }
    ]
   },
@@ -14571,15 +14651,18 @@
     },
     {
      "contentHash": "sha256:330ef879f2c9bd4cab581bd9fc876667466f0a5004c86f48321fd12613c4a377",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-20T07:14:43.970Z",
-      "note": "content changed: the decision on sha256:f0b0ee87bd1a (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T19:11:06.867Z",
+      "note": "Maths correct (−2 × −5 = 10, −2 + −5 = −7, (x − 2)(x − 5) = x² − 7x + 10; guided 2, 5; check x² − 8x + 12 = (x − 2)(x − 6) → 2, 6). Faults (standard 3): the worked example stops at (x − 2)(x − 5) = 0 and never takes the step to the solutions (x − 2 = 0 or x − 5 = 0, so x = 2 or x = 5), which is what the question asks; a child who answers with the two numbers found (−2, −5) is not warned. It never says why the two numbers work ((x + p)(x + q) = x² + (p + q)x + pq). The guided question is the screen's own example (gen:quad:-7,10) repeated.",
+      "ref": "7f2a8702e1df543f59678e89e44c68a790f0160f"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (−2 × −5 = 10, −2 + −5 = −7, (x − 2)(x − 5) = x² − 7x + 10; guided 2, 5; check x² − 8x + 12 = (x − 2)(x − 6) → 2, 6). Faults (standard 3): the worked example stops at (x − 2)(x − 5) = 0 and never takes the step to the solutions (x − 2 = 0 or x − 5 = 0, so x = 2 or x = 5), which is what the question asks; a child who answers with the two numbers found (−2, −5) is not warned. It never says why the two numbers work ((x + p)(x + q) = x² + (p + q)x + pq). The guided question is the screen's own example (gen:quad:-7,10) repeated."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -14587,7 +14670,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "7f2a8702e1df543f59678e89e44c68a790f0160f"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:312fa5bcd3d65f7ebd04f4a81e55b85000ba3366c311469cea6705e39ee97d1c"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbXcQwajjyNgQDA82DL",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:9d7a1be0d07fdb5a5d222e16a194e3a54b4175672b0824d31ef9377e9a9d0d39"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T19:11:06.867Z",
+     "reviewerSession": "session_014AeEbY1eSHbvVeTLN2EapC"
     }
    ]
   },
@@ -15491,22 +15591,42 @@
    "revisions": [
     {
      "contentHash": "sha256:3109a25b522fe37012718394840289317728970542aada2bc445fc6eff892d98",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.773Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T19:12:49.749Z",
+      "note": "Maths correct (A = {3, 6, 9, 12, 15}, B = {4, 8, 12, 16}, A ∪ B = {3, 4, 6, 8, 9, 12, 15, 16}; guided A − B = {3, 9, 15}; check A ∩ B = {12}). Faults: (standard 1/6) the lesson is 'Place the elements in a Venn diagram' but no diagram is shown and no element is placed in a region (12 in the middle is never shown); a Venn picture must be a scene or figure-marks case; (standard 3) A − B, which the guided question asks, is never explained (the text names only union, intersection and the complement of the union).",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (A = {3, 6, 9, 12, 15}, B = {4, 8, 12, 16}, A ∪ B = {3, 4, 6, 8, 9, 12, 15, 16}; guided A − B = {3, 9, 15}; check A ∩ B = {12}). Faults: (standard 1/6) the lesson is 'Place the elements in a Venn diagram' but no diagram is shown and no element is placed in a region (12 in the middle is never shown); a Venn picture must be a scene or figure-marks case; (standard 3) A − B, which the guided question asks, is never explained (the text names only union, intersection and the complement of the union)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:710e27443a8fc456ba665ad228edcd020fce92dbb3e0fb61990fd43887efd319"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:7316c0fd1122b2ff86aad0583d1d5351f594d25839f5d8c87ff1096501616c39"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T19:12:49.749Z",
+     "reviewerSession": "session_014AeEbY1eSHbvVeTLN2EapC"
     }
    ]
   },
@@ -23965,15 +24085,18 @@
     },
     {
      "contentHash": "sha256:2e7cbf7ad5d01e1a503c8c86fd93ad4036d9b76dc3468f1313f5d03ab1913dfa",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.013Z",
-      "note": "content changed: the decision on sha256:4a6d9c6cdb8b (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T19:12:58.745Z",
+      "note": "Maths correct ((−6, 1) to (6, 6): across 12, up 5, √(144 + 25) = √169 = 13; adding gives 17; guided across 4, up 3 → 5; check across 4, down 3 → 5, option A; adding gives 7, option C). Faults: (standard 2/3) the correct working is never shown: no 6 − (−6) = 12, 6 − 1 = 5, 12² + 5² = 169, √169 = 13; it does not say why the distance is a hypotenuse (across and up are the two shorter sides of a right triangle); (standard 4) the check is the guided question moved: the same across 4 and up/down 3, the same answer 5.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct ((−6, 1) to (6, 6): across 12, up 5, √(144 + 25) = √169 = 13; adding gives 17; guided across 4, up 3 → 5; check across 4, down 3 → 5, option A; adding gives 7, option C). Faults: (standard 2/3) the correct working is never shown: no 6 − (−6) = 12, 6 − 1 = 5, 12² + 5² = 169, √169 = 13; it does not say why the distance is a hypotenuse (across and up are the two shorter sides of a right triangle); (standard 4) the check is the guided question moved: the same across 4 and up/down 3, the same answer 5."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -23981,7 +24104,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:77788208d608a72192d10a99e72fa7e245dc997d81d0c2927c2f85f94f58aa76"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:55841f218f4119ab7d892d5e8388c297949e734580784a06b8275baad2509a1d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T19:12:58.745Z",
+     "reviewerSession": "session_014AeEbY1eSHbvVeTLN2EapC"
     }
    ]
   },
@@ -66737,22 +66878,42 @@
    "revisions": [
     {
      "contentHash": "sha256:950f7900db65b77981b58c607b448966c44af2ff84d56a251555ef4595070c32",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:18.199Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T19:11:31.315Z",
+      "note": "Maths correct (13/29 − 11/29 = 2/29; guided P(A ∪ B) = 12/24 + 10/24 − 3/24 = 19/24, neither 5/24; check 16/29 − 13/29 = 3/29, option D; P(A) − P(B) gives 2/29, option C, so that slip is caught). Faults: (standard 1/6) the lesson is 'Fill a Venn diagram' but no diagram is shown: no scene or figure with the overlap, A-only, B-only and outside regions filled in; (standard 2/3) the worked line stops at 13/29 − 11/29 without the result 2/29, it never says why A only = P(A) − overlap (A is its A-only part plus the overlap), and the 'outside = 1 − all three regions' step the guided question needs is never worked.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (13/29 − 11/29 = 2/29; guided P(A ∪ B) = 12/24 + 10/24 − 3/24 = 19/24, neither 5/24; check 16/29 − 13/29 = 3/29, option D; P(A) − P(B) gives 2/29, option C, so that slip is caught). Faults: (standard 1/6) the lesson is 'Fill a Venn diagram' but no diagram is shown: no scene or figure with the overlap, A-only, B-only and outside regions filled in; (standard 2/3) the worked line stops at 13/29 − 11/29 without the result 2/29, it never says why A only = P(A) − overlap (A is its A-only part plus the overlap), and the 'outside = 1 − all three regions' step the guided question needs is never worked."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:ab0022c1070fe0551a401da57679dccade31c6b00e5e7da1c7d659751f51ca95"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:6c82fc23d3da9d600f7bf769d7c413de0bdc8b90753da70d34fe27440e1df745"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T19:11:31.315Z",
+     "reviewerSession": "session_014AeEbY1eSHbvVeTLN2EapC"
     }
    ]
   },
@@ -66782,15 +66943,18 @@
     },
     {
      "contentHash": "sha256:07fa72352e73bf0596e58b383a925cfe1b829114aae4cc5322e6c7ee6fd6646e",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.687Z",
-      "note": "content changed: the decision on sha256:d362b4cf3eb6 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T19:11:49.547Z",
+      "note": "Maths correct (1/10 − 0 = 1/10; guided 18/27 − 13/27 = 5/27; check P(A ∪ B) = 9/24 + 17/24 − 8/24 = 18/24 = 3/4). Faults (standard 3): the method says 'write the addition rule, put in the values, solve', but the only worked line never uses the addition rule (P(A ∪ B) = P(A) + P(B) − P(A ∩ B)), yet the check asks for P(A ∪ B); the example has P(A ∩ B) = 0, so the subtraction it shows changes nothing, and the line stops at '1/10 − 0' without the result; no reason is given for subtracting the overlap (it is counted in both P(A) and P(B)).",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (1/10 − 0 = 1/10; guided 18/27 − 13/27 = 5/27; check P(A ∪ B) = 9/24 + 17/24 − 8/24 = 18/24 = 3/4). Faults (standard 3): the method says 'write the addition rule, put in the values, solve', but the only worked line never uses the addition rule (P(A ∪ B) = P(A) + P(B) − P(A ∩ B)), yet the check asks for P(A ∪ B); the example has P(A ∩ B) = 0, so the subtraction it shows changes nothing, and the line stops at '1/10 − 0' without the result; no reason is given for subtracting the overlap (it is counted in both P(A) and P(B))."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -66798,7 +66962,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:3956a074ca01ef3bab03af1745ca143686373969ecd1e5d4d3d01ec9872af00a"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:ae8b0c80a6877f8aa29eee023ff4ea59f4604aaf5a79241e19471b50205a8432"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T19:11:49.547Z",
+     "reviewerSession": "session_014AeEbY1eSHbvVeTLN2EapC"
     }
    ]
   },
@@ -67550,15 +67732,18 @@
     },
     {
      "contentHash": "sha256:21198278a8953f8f0de5de106af0642853886d273515161ec975895594b01bcb",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-05T03:43:25.982Z",
-      "note": "content changed: the decision on sha256:a1b314eed8e5 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T19:12:52.875Z",
+      "note": "Maths correct (4 × 3 = 12; guided 4 × 3 × 3 = 36; check 3 × 2 × 3 = 18, option B; adding 3 + 2 + 3 = 8, option D, so the check catches the adding slip). Faults: (standard 1) the lesson says 'Draw a tree diagram' but the picture is a 4 × 3 grid of dots, not a tree: no branches for rice, no curry branches from each; (standard 3) it jumps to '4 × 3 = 12' without counting the branch ends or saying why they multiply (each of the 4 rice branches has 3 curry branches: 3 + 3 + 3 + 3 = 4 × 3).",
+      "ref": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (4 × 3 = 12; guided 4 × 3 × 3 = 36; check 3 × 2 × 3 = 18, option B; adding 3 + 2 + 3 = 8, option D, so the check catches the adding slip). Faults: (standard 1) the lesson says 'Draw a tree diagram' but the picture is a 4 × 3 grid of dots, not a tree: no branches for rice, no curry branches from each; (standard 3) it jumps to '4 × 3 = 12' without counting the branch ends or saying why they multiply (each of the 4 rice branches has 3 curry branches: 3 + 3 + 3 + 3 = 4 × 3)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -67566,7 +67751,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:428841758bfe0c4546a0dbd72394fe7310c88889b6e3f223bea7abbd5c618754"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTN2thT566y23xBshs",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:9d637f2c24285ddcc90eb49371f1d325a8eec3dc33ae9ac88932661ef36979ba"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T19:12:52.875Z",
+     "reviewerSession": "session_014AeEbY1eSHbvVeTLN2EapC"
     }
    ]
   },
@@ -72124,15 +72327,18 @@
     },
     {
      "contentHash": "sha256:8831640d50447064f3a50da76f54a0eb2300f581742388947f7939b76d163f21",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-22T04:47:49.836Z",
-      "note": "content changed: the decision on sha256:71ca806bacb6 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T19:13:30.049Z",
+      "note": "Maths correct (12 + 12 = 24, 8 + 12 = 20; 24 ÷ 12 = 2, 8 × 2 = 16; guided 3 × 8/6 = 4; check 21 ÷ 12 = 1.75, 8 × 1.75 = 14, option B; adding 9 gives 17, option A). Says why adding stretches the picture. Fault (standard 4): the check is the screen's own example (the same 12 cm × 8 cm photo, the same Priya) with only the new width changed from 24 to 21; it is not fresh. The example's scale factor is also whole (2) while the check needs 1.75, a step never shown.",
+      "ref": "948978a6b46143e31922da712fe18da179380568"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (12 + 12 = 24, 8 + 12 = 20; 24 ÷ 12 = 2, 8 × 2 = 16; guided 3 × 8/6 = 4; check 21 ÷ 12 = 1.75, 8 × 1.75 = 14, option B; adding 9 gives 17, option A). Says why adding stretches the picture. Fault (standard 4): the check is the screen's own example (the same 12 cm × 8 cm photo, the same Priya) with only the new width changed from 24 to 21; it is not fresh. The example's scale factor is also whole (2) while the check needs 1.75, a step never shown."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -72140,7 +72346,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "948978a6b46143e31922da712fe18da179380568"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:20d354acb4c36d0431320cf24bd8474c612c162acd0eb0d0b046bce0345d2250"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:f6f613fbd9525fd7ebdd7f91c2952713fbf2ca8ca6c67562203ef4a43082bd1c"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T19:13:30.049Z",
+     "reviewerSession": "session_014AeEbY1eSHbvVeTLN2EapC"
     }
    ]
   },
@@ -74494,15 +74719,18 @@
     },
     {
      "contentHash": "sha256:7c5779f49a0442e2b2ebc5a950d91b1e8f0b63e044543df8282929e9f53d12a2",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-10T05:23:01.234Z",
-      "note": "content changed: the decision on sha256:f40f02da0f76 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-12T19:12:32.112Z",
+      "note": "Maths correct (odd numbers to 53: n = (53 + 1)/2 = 27, 27² = 729; guided n = 20, 400; check 1 + … + 12 = 12 × 13/2 = 78; using n² gives 144, so that slip would show). Faults: (standard 3) the check needs n(n + 1)/2, a formula never shown in the lesson (only n² for odd numbers is used); 'There are 27 terms' skips the count it tells the child to do ((53 + 1)/2 = 27); it never says why the odd numbers add to n² (or why n(n + 1)/2, e.g. pairing the ends).",
+      "ref": "98b56c6efd240c3a7c0cb2193870155f6164f538"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (odd numbers to 53: n = (53 + 1)/2 = 27, 27² = 729; guided n = 20, 400; check 1 + … + 12 = 12 × 13/2 = 78; using n² gives 144, so that slip would show). Faults: (standard 3) the check needs n(n + 1)/2, a formula never shown in the lesson (only n² for odd numbers is used); 'There are 27 terms' skips the count it tells the child to do ((53 + 1)/2 = 27); it never says why the odd numbers add to n² (or why n(n + 1)/2, e.g. pairing the ends)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -74510,7 +74738,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:298ed5cf93e398748829498ec1edab11250e9ef8ab8020e608f0c78ee81236c3"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:2f76b4d02d0ab31cf9f1f6d7e0678a3f2d130e38bac7696b22d18f58f1c29c63"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-12T19:12:32.112Z",
+     "reviewerSession": "session_014AeEbY1eSHbvVeTLN2EapC"
     }
    ]
   },
