@@ -4,7 +4,9 @@
  "entries": [
   {
    "date": "2026-12-12",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "96a38efaa03ce5d3f4aaf4370f8d294a20af4c6b",
+   "pr": 549,
    "title": "Second independent review: 2 Class 10 recovery lessons approved, 12 sent back for revision",
    "what": "No lesson's words changed. A Claude session that wrote none of these lessons read the next 15 lessons children reach in Class 10 recovery, redid every calculation and checked that each lesson's final question catches the mistake it warns about. Every number in all 15 was correct. Approved (2): Euclid's algorithm for the HCF, and cylinder volume. Sent back with the exact fault (12): the discriminant sign lesson (it is about a negative c but its example has c positive), congruence modulo n (no reason why taking away a multiple of n works; the negative case is promised but not shown), pairs of linear equations (steps out of order and repeated; the check in both equations is never shown), combined solids (cancellations skip steps), long division (the method describes bring-down but the example uses chunking), the long-division 'what it builds on' screen (it shows nothing and names the wrong skill), direct proportion (the price of one equals the number of pencils, so it is unclear which number to multiply by), trigonometric identities (the questions never ask for the adding-and-halving step the lesson teaches), relations (no reason why the sizes multiply), multiplying decimals (no reason why the decimal places add; the estimate is not shown), rational expressions (the factorisations are never shown) and complementary events (in the check the given probabilities add to 1/2, so stopping at the sum still gives the right answer). The tables-by-doubling lesson was found correct again but left waiting: it has no automatic teaching check yet, so it cannot be approved.",
    "links": [
