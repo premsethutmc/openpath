@@ -49062,6 +49062,12 @@
       "rule": "authorship-lineage@1",
       "author": "Codex",
       "digest": "sha256:b0bf520450d6a6b6e84d13289c0438887e59849c12517cc5efdc517d37898052"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [],
+      "complete": false,
+      "digest": "sha256:f8bfa5986a0006b560279b172793d9ffca4222d7feada6b4270d387f941f3fe3"
      }
     }
    ]
@@ -56767,6 +56773,12 @@
       "rule": "authorship-lineage@1",
       "author": "Codex",
       "digest": "sha256:1245a2f0fe79625b4a65ed3cabe4f37c31e2820cf81378fd2961a094c1325ce4"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [],
+      "complete": false,
+      "digest": "sha256:23e50a0b0ec639c1253dbd1f2c1e03b53c94639c9afaed0a0f95ba70bcd7b73d"
      }
     }
    ]
@@ -74889,6 +74901,12 @@
       "rule": "authorship-lineage@1",
       "author": "Codex",
       "digest": "sha256:d0c2583ca44500642f084073f1b3ba96b11b746c7a141c850d3bbba91194e90c"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [],
+      "complete": false,
+      "digest": "sha256:19b8b5b0d86b415a983c00eb5454c3efebaf5dfc3431739a4b3a8de11f979e02"
      }
     }
    ]

@@ -112,6 +112,10 @@ jobs:
         run: pip install -r ../backend/requirements.txt
       - name: Typecheck
         run: npm run typecheck
+      # independent-session@1: a Claude approval of a Claude-written lesson is valid only when git shows the session that
+      # recorded it wrote none of the lesson; fetches full history only when such a decision exists
+      - name: Independent review decisions verified from git
+        run: node --import tsx ../packages/learning/scripts/explanation-review.ts verify-git
       # test-shards@1: the frontend test suite (npm test) runs in the parallel "Frontend tests" jobs below
       - name: Production build
         run: npm run build

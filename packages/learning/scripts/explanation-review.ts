@@ -12,7 +12,12 @@
  *                               an independent AI decision adds --author, --author-commit and --hash; it is refused unless
  *                               verifiedAuthorship() accepts the revision with git history traced again ([--ref HEAD]). List reviewers in
  *                               "reviewers" (added by a reviewed change from the product owner, never by this tool).
- *   … check                     validate the registry against the content (exit 1 on any problem)
+ *                               Claude deciding a Claude-written revision adds --session <its own session id> (independent-session@1,
+ *                               scripts/review-independence.ts): refused when that session wrote any commit of the revision's lineage.
+ *                               The decision must then be committed with that session as the commit's only Claude-Session trailer.
+ *   … check                     validate the registry against the content, and (full history) the Claude-session decisions
+ *                               against git (exit 1 on any problem)
+ *   … verify-git                only the git verification of Claude-session decisions (CI; fetches history when one exists)
  *
  * The educator-review packet is written by frontend/scripts/explanation-review-packet.mts (it needs the scenarios).
  */
@@ -20,8 +25,9 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { teachingEligibility } from "../src/teaching-contract";
 import { modules } from "../src/content";
-import { recordedLineages, traceLineage } from "./authorship-lineage";
-import { addressedMisconception, approvalDigest, verifiedAuthorship, chapterExplanation, contentHash, explanationBlocklist, explanationId, isMisconceptionSpecific, validateRegistry, type Blocklist, type ExplanationRegistry, type ExplanationRevision, type ReviewStatus } from "../src/explanation-review";
+import { gitIn, recordedLineages, traceLineage } from "./authorship-lineage";
+import { lineageSessions, verifyIndependence } from "./review-independence";
+import { addressedMisconception, approvalDigest, verifiedAuthorship, sessionId, chapterExplanation, contentHash, explanationBlocklist, explanationId, isMisconceptionSpecific, validateRegistry, type Blocklist, type ExplanationRegistry, type ExplanationRevision, type ReviewStatus } from "../src/explanation-review";
 
 const root = join(import.meta.dirname, "../../..");
 const file = join(root, "content/learning/explanation-review.v1.json");
@@ -106,23 +112,31 @@ if (cmd === "sync") {
     const author = arg("author"), commit = arg("author-commit");
     if (!author || !commit || arg("hash") !== hash || cur.authorship?.author !== author || cur.authorship.commit !== commit)
       throw new Error("Independent review needs the recorded authorship of this exact revision: --author, --author-commit and --hash must match it");
+    const session = arg("session");
+    if (session !== undefined && !sessionId(session)) throw new Error(`decide: --session ${session} is not a Claude session id (session_…)`);
+    const reviewerSession = session === undefined ? undefined : sessionId(session)!;
     const lineage = recordedLineages(root).get(`${id}@${hash}`) ?? null;
-    // the seal lives in the report until a decision is recorded; then it is copied into the registry beside the decision
-    const sealed = { ...cur, authorshipEvidence: cur.authorshipEvidence ?? lineage?.seal };
-    const recorded = verifiedAuthorship(id, sealed, { reviewer, lineage });
+    // the seals live in the report until a decision is recorded; then they are copied into the registry beside the decision
+    const sealed = { ...cur, authorshipEvidence: cur.authorshipEvidence ?? lineage?.seal, contributors: cur.contributors ?? lineage?.contributors };
+    const recorded = verifiedAuthorship(id, sealed, { reviewer, reviewerSession, lineage });
     if (!recorded.eligible) throw new Error(`Independent review refused: ${recorded.problems.join("; ")}`);
     // verified-authorship@1: the recorded evidence, and git history traced again now, must agree (the same contract as attribution and approval integrity)
     const { lineages } = await traceLineage(root, join(root, "frontend/node_modules"), { ref: arg("ref") ?? "HEAD", ids: new Set([id]) });
     const t = lineages.get(id);
     const traced = { author: t?.author ?? "unknown", contentHash: t?.contentHash ?? null, problems: t?.problems ?? ["no lineage at this ref"], points: (t?.points ?? []).map((p) => ({ at: p.at, to: p.to, commits: p.producers.map((x) => x.commit) })) };
-    const v = verifiedAuthorship(id, sealed, { reviewer, lineage, traced });
+    // independent-session@1: the sessions that wrote it, read again from the trailers of the traced lineage's commits
+    const sessions = sealed.contributors || reviewerSession ? lineageSessions(gitIn(root), traced.points.flatMap((p) => p.commits)) : undefined;
+    const v = verifiedAuthorship(id, sealed, { reviewer, reviewerSession, lineage, traced, ...(sessions ? { sessions } : {}) });
     if (!v.eligible) throw new Error(`Independent review refused: ${v.problems.join("; ")}`);
     cur.authorshipEvidence = sealed.authorshipEvidence;
+    if (sealed.contributors) cur.contributors = sealed.contributors; else delete cur.contributors;
     if (status === "approved" && !teachingEligibility(m, s).eligible) throw new Error("Automatic teaching checks failed");
     const at = now();
-    Object.assign(cur, { status, reviewerRole: "ai-reviewer", reviewer, reviewedAt: at,
+    delete cur.reviewerSession;
+    Object.assign(cur, { status, reviewerRole: "ai-reviewer", reviewer, reviewedAt: at, ...(reviewerSession ? { reviewerSession } : {}),
       provenance: { source: "independent-ai", by: reviewer, at, note, ref: commit },
       knownIssues: status === "approved" ? [] : [note], scope: status === "approved" ? ["demonstration","supervised-evaluation"] : ["demonstration"] });
+    if (reviewerSession) console.log(`decide: commit this change with the trailer "Claude-Session: https://claude.ai/code/${reviewerSession}" (and no other Claude-Session); check verifies it from git`);
   } else
   Object.assign(cur, { status, provenance: { source: "educator", by: reviewer, at: now(), note, ref: `previous: ${history.status} (${history.provenance.source})` }, reviewerRole: "educator", reviewer, reviewedAt: now(), knownIssues: status === "approved" ? [] : [note], scope: status === "approved" ? ["demonstration", "supervised-evaluation"] : ["demonstration"] });
   cur.approvalDigest = status === "approved" ? approvalDigest(id, cur) : undefined;
@@ -131,10 +145,18 @@ if (cmd === "sync") {
   console.log(`decide: ${id} ${hash.slice(0, 19)} → ${status} by ${reviewer}`);
 })();
 else if (cmd === "check") {
-  const problems = validateRegistry(load(), modules, undefined, recordedLineages(root));
+  const reg = load(), lineages = recordedLineages(root);
+  const problems = validateRegistry(reg, modules, undefined, lineages);
+  if (gitIn(root)("rev-parse", "--is-shallow-repository").trim() === "false") problems.push(...verifyIndependence(root, reg, lineages).problems);
+  else console.log("check: shallow repository, Claude-session decisions not verified from git (run verify-git)");
   for (const p of problems) console.log(p);
   console.log(problems.length ? `${problems.length} problem(s)` : "explanation-review registry OK");
   if (problems.length) process.exit(1);
+} else if (cmd === "verify-git") {
+  const v = verifyIndependence(root, load(), recordedLineages(root), { fetchIfShallow: !!process.env.CI, log: (x) => process.stderr.write(x) });
+  for (const p of v.problems) console.log(p);
+  console.log(v.problems.length ? `${v.problems.length} problem(s)` : `independent-session@1: ${v.decisions} Claude-session decision(s) and ${v.seals} session seal(s) verified from git`);
+  if (v.problems.length) process.exit(1);
 } else {
   const r = load();
   const cur = modules.flatMap((m) => [...m.strategies, ...(m.chapter.length ? [chapterExplanation(m)] : [])].map((s) => r.entries.find((e) => e.id === explanationId(m.competency, s.id))?.revisions.find((x) => x.contentHash === contentHash(m.competency, s))?.status ?? "unregistered"));

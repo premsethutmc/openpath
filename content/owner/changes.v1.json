@@ -3,8 +3,24 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
-   "date": "2026-12-11",
+   "date": "2026-12-12",
    "status": "waiting for approval",
+   "title": "Lesson approval no longer depends on Codex: a separate Claude session that did not write a lesson may now approve it",
+   "what": "No lesson's words changed. As you decided, the writer still can never approve its own work, but a Claude-written lesson can now be approved by a different Claude session (or by Codex, as before), and only if that session wrote no part of the lesson, including its check questions and anything it was regenerated from. Every Claude change already names the session that made it, so the project history proves who wrote what; an approval counts only if the change that records it names the reviewing session and that session appears nowhere in the lesson's history. The automatic maths and teaching checks must still pass. Of the 1,265 lessons now waiting for review, 1,263 are written by Claude and can be approved by Codex or by any Claude session that did not write them; 2 are written by Codex and can be approved by any Claude session; 356 still have a mixed or unclear history and nobody may approve them. Nothing was approved: the reviews will be done by a fresh Claude session, starting with the 73 lessons children reach in Class 10 recovery. The simulated-learner rehearsal for Classes 4 to 10 is unchanged.",
+   "links": [
+    {
+     "label": "Change log",
+     "href": "/owner/#changes"
+    },
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "status": "live",
    "title": "Who wrote each lesson is now traced lesson by lesson from the project history; four approved Class 10 topic lessons are paused until their review is redone",
    "what": "No lesson's words changed. Each lesson's author (Claude or Codex) is now worked out from the exact project changes that wrote that lesson and everything it was built on, not from the whole pull request it arrived in. Of 1,628 current lessons, 1,263 are confirmed as written by Claude (only Codex may review them) and 5 by Codex (only Claude may review them); 360 have a mixed or unclear history, so neither AI may decide them. Four approved Class 10 topic lessons (two in similar triangles, one in cones and spheres, one in trigonometric ratios) had been approved against a project change that does not exist, so those approvals no longer count and the lessons are paused until Claude reviews them again with your approval. The simulated-learner rehearsal for Classes 4 to 10 is unchanged: Class 10 still recovers 692 of 1,051 in time, the same learners, no new referrals; 15 learners now take one more question on the way (they meet a different first check) and still recover. Recovery now records exactly which lesson version a child was shown, so the review list puts the 73 lessons children actually reach first. Nothing was approved, merged or deployed.",
    "links": [
@@ -28,7 +44,9 @@
      "label": "Trigonometric ratios (one paused lesson)",
      "href": "/year/#try-skill=MATH.trigonometry.ratios"
     }
-   ]
+   ],
+   "commit": "f449179471d4fa172c40b0439210b06b3530788c",
+   "pr": 532
   },
   {
    "date": "2026-12-11",
