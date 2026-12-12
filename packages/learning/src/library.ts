@@ -213,6 +213,10 @@ export function synthesise(bp: Blueprint, blueprintVersion: string): Synthesised
         ...(st.addresses !== undefined ? { addresses: st.addresses } : {}), screens: st.screens, guided: st.guided!, check: st.check! };
       const problems = strategyScopeProblems(base, candidate);
       if (problems.length) throw new Error(`${LIBRARY_POLICY}: ${st.id}: ${problems.join('; ')}`);
+      // keep-scope@1: a replacement keeps the template strategy's scope. The declared scope checks the replacement's own
+      // examples and questions above; a strategy that had none stays a general lesson of the module (so the check after it
+      // may still be a question of the step the learner slipped on, from any of the module's families)
+      if (st.replaceTemplateStrategy && previous && previous.scope === undefined) { const { scope: _declared, ...general } = candidate; return general; }
       return candidate;
     });
     return { ...base, strategies: [

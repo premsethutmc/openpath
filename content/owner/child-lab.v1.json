@@ -1302,9 +1302,9 @@
    "pairedWith": "S09",
    "expected": "pass",
    "pass": true,
-   "questions": 24,
+   "questions": 13,
    "provenance": {
-    "computed": 24
+    "computed": 13
    },
    "termination": "terminal: escalate",
    "checks": [

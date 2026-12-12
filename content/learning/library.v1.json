@@ -12290,9 +12290,6 @@
      "title": "Step by step",
      "kind": "procedural",
      "needs": [],
-     "scope": {
-      "family": "amsim"
-     },
      "screens": [
       {
        "title": "Match the sides from the letters",
@@ -13059,9 +13056,6 @@
      "title": "A sign table",
      "kind": "procedural",
      "needs": [],
-     "scope": {
-      "family": "aiintx"
-     },
      "screens": [
       {
        "title": "Why a negative times a negative is positive",
@@ -13113,7 +13107,7 @@
       }
      ],
      "guided": "gen:aiintx:1,-2,-9,-45,9",
-     "check": "gen:aiintx:1,-4,-8,-50,-2"
+     "check": "gen:aiintx:1,-9,4,-42,3"
     },
     {
      "id": "spot_the_mistake",
@@ -13266,9 +13260,6 @@
      "needs": [
       "gen:mul:3,4"
      ],
-     "scope": {
-      "family": "fmulw"
-     },
      "screens": [
       {
        "title": "What 5 × 2/7 means",
@@ -13592,9 +13583,6 @@
      "needs": [
       "gen:mul:5,6"
      ],
-     "scope": {
-      "family": "mmul"
-     },
      "screens": [
       {
        "title": "Split the number into tens and ones",
@@ -13948,9 +13936,6 @@
      "title": "Positive and negative tokens",
      "kind": "conceptual",
      "needs": [],
-     "scope": {
-      "family": "aiint"
-     },
      "screens": [
       {
        "title": "Tokens and zero pairs",
@@ -14334,9 +14319,6 @@
      "title": "Step by step",
      "kind": "procedural",
      "needs": [],
-     "scope": {
-      "family": "anheight"
-     },
      "screens": [
       {
        "title": "Draw the triangle and name its sides",
@@ -14573,9 +14555,6 @@
      "title": "Step by step",
      "kind": "procedural",
      "needs": [],
-     "scope": {
-      "family": "alqline"
-     },
      "screens": [
       {
        "title": "Why the meeting points solve the equation",
@@ -14913,9 +14892,6 @@
      "title": "Step by step",
      "kind": "procedural",
      "needs": [],
-     "scope": {
-      "family": "aqonto"
-     },
      "screens": [
       {
        "title": "Test one-one and onto",
@@ -14952,7 +14928,7 @@
       }
      ],
      "guided": "gen:aqonto:0,-3,2",
-     "check": "gen:aqonto:4,1,-3"
+     "check": "gen:aqonto:6,-3,3"
     },
     {
      "id": "graph",
