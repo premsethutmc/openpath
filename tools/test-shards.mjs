@@ -23,7 +23,7 @@ const WEIGHT = {
   "src/learning/prerequisite-after-own.test.ts": 224, "src/learning/generalisation.test.ts": 220,
   "src/journey/linear-equations.test.ts": 131, "src/learning/machine-validation.test.ts": 129,
   "src/learning/dashboard.test.ts": 107, "src/learning/learner-hypothesis.test.ts": 95,
-  "src/journey/deep-recovery.test.ts": 90, "src/year/deepen.test.ts": 89, "src/learning/class10-rehearsal.test.ts": 88,
+  "src/journey/deep-recovery.test.ts": 90, "src/journey/review-status-policy.test.ts": 100, "src/year/deepen.test.ts": 89, "src/learning/class10-rehearsal.test.ts": 88,
   "src/year/step-ask.test.ts": 87, "src/year/guess-picture.test.ts": 84, "src/year/lesson-interactions.test.ts": 83,
   "src/journey/deep-recovery-phase4.test.ts": 82, "src/learning/adaptive-journey.test.ts": 79,
   "src/year/practice-tool.test.ts": 74, "src/year/scene.test.ts": 63, "src/year/worked-out.test.ts": 62,
