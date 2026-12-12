@@ -4,7 +4,9 @@
  "entries": [
   {
    "date": "2026-12-12",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "f0bc54b9d60dec7a7a9a819f51e1976960f75cac",
+   "pr": 538,
    "title": "Lesson approval no longer depends on Codex: a separate Claude session that did not write a lesson may now approve it",
    "what": "No lesson's words changed. As you decided, the writer still can never approve its own work, but a Claude-written lesson can now be approved by a different Claude session (or by Codex, as before), and only if that session wrote no part of the lesson, including its check questions and anything it was regenerated from. Every Claude change already names the session that made it, so the project history proves who wrote what; an approval counts only if the change that records it names the reviewing session and that session appears nowhere in the lesson's history. The automatic maths and teaching checks must still pass. Of the 1,265 lessons now waiting for review, 1,263 are written by Claude and can be approved by Codex or by any Claude session that did not write them; 2 are written by Codex and can be approved by any Claude session; 356 still have a mixed or unclear history and nobody may approve them. Nothing was approved: the reviews will be done by a fresh Claude session, starting with the 73 lessons children reach in Class 10 recovery. The simulated-learner rehearsal for Classes 4 to 10 is unchanged.",
    "links": [
