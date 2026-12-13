@@ -111,6 +111,10 @@ jobs:
       - name: Backend dependencies for simulated-answer parity
         run: pip install -r ../backend/requirements.txt
       - name: Typecheck
+        # the mathematics-integration project type-checks the large content JSON files it imports (about 4.3 GB of heap),
+        # just above Node's default limit on this runner: give tsc room so the check does not fail on memory
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: npm run typecheck
       # independent-session@1: a Claude approval of a Claude-written lesson is valid only when git shows the session that
       # recorded it wrote none of the lesson; fetches full history only when such a decision exists
