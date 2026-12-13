@@ -4,7 +4,9 @@
  "entries": [
   {
    "date": "2026-12-13",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "e51d3b01935c3701375bb1b3df9fbbaeb52973fc",
+   "pr": 564,
    "title": "Eighth independent review: 15 lessons, 6 approved and 9 sent back for revision",
    "what": "No lesson's words changed. A Claude session that wrote none of these lessons read the next 15 decidable lessons in the queue (ratio, counting outcomes, factorising, expanding brackets, multiplying polynomials and constructing triangles), redid every calculation and checked each lesson's final question. Every number was correct. Approved: ratio as equal groups (the check catches stopping before the simplest form and writing it backwards), ratio spot the mistake (the check catches writing the ratio the other way round), counting outcomes spot the mistake, the tree diagram and counting step by step (each check catches adding instead of multiplying), and multiplying polynomials spot the mistake (the check catches x × x² written as x²). Sent back, each with the exact fault: ratio overview (no check question; says 'option C' without showing the options), ratio step by step (says what to do but not why dividing by the HCF keeps the ratio equal), factorising overview (no check question; a stray 'c'; the middle-term split taught twice in different letters), factorising spot the mistake (the check's options leave out −2, the warned slip's answer), factorising step by step (no reason why the numbers multiply to the constant and add to the x term), factorising and polynomials check what it builds on (teach no step; the guided question is the original question), add the signed numbers (no worked example with a negative; the guided question has no negative), and constructing triangles overview (no check question; no picture of the construction). Left waiting: the 5 Class 10 recovery lessons and the red-die, blue-die dice lesson, which tests keep pending (the doubling lesson also fails its automatic teaching checks).",
    "links": [
