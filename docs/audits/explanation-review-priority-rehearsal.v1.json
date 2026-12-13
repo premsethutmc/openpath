@@ -1,0 +1,46 @@
+{
+  "schema": "review-priority-rehearsal-comparison@1",
+  "scope": "Matched simulated TN Class 10 only. Compared all fields of every case except elapsed seconds. The internal topic override was unset. Durable repair markers are not fields in this report.",
+  "controlSource": "a968f1e989d743f77421a2affca53aa68ec271f4",
+  "candidateSource": "b1a96b62f7b616030de50f56b6a43f18e370b26d",
+  "original": {
+    "digest": "sha256:5d92ee1bd86e495222fb715adc58dfdceebaa911889eea4ebf3ac43a3bd253a9",
+    "cases": 1051,
+    "timely": 692,
+    "referrals": 216,
+    "params": {
+      "grade": 10,
+      "seed": 2026,
+      "perSkill": 14
+    }
+  },
+  "control": {
+    "digest": "sha256:42fc8dacfa52c549fd837e1c73e87b790716b9b4d4ad914c0f3311fc04a2f76a",
+    "cases": 1051,
+    "timely": 692,
+    "referrals": 216,
+    "params": {
+      "grade": 10,
+      "seed": 2026,
+      "perSkill": 14
+    }
+  },
+  "candidate": {
+    "digest": "sha256:6e7edc38921fdb44b803941c5474409ec6b925eadf79ed4d87c28f97df691be1",
+    "cases": 1051,
+    "timely": 692,
+    "referrals": 216,
+    "params": {
+      "grade": 10,
+      "seed": 2026,
+      "perSkill": 14
+    }
+  },
+  "matchedCaseCount": 1051,
+  "controlCandidateDifferentCases": 0,
+  "originalCandidateDifferentCases": 551,
+  "originalCandidateDifferentExactExplanationSequences": 550,
+  "controlCandidateLostTimely": 0,
+  "controlCandidateNewReferrals": 0,
+  "controlCandidateDifferentExactExplanationSequences": 0
+}

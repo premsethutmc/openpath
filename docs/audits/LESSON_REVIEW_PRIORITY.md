@@ -47,3 +47,19 @@ This is an eligibility recheck, not a new recovery simulation and not a change t
 
 The capture guard rejects a replay with one question ID replaced, even if its grade, seed and case
 count are unchanged. The unchanged-capture artifacts regenerate byte for byte after this guard.
+
+## Matched exact-revision replay
+
+[Hosted rehearsal #85](https://github.com/premsethutmc/openpath/actions/runs/49127184314) ran both exact commits.
+
+The [comparison](explanation-review-priority-rehearsal.v1.json) matches all 1,051 question/slip cases
+on pinned base `a968f1e` and the queue-only draft `b1a96b6`. Every reported per-case field other than elapsed seconds
+agrees, including the exact explanation sequences. There were no lost timely recoveries or new referrals
+from the queue change. The pinned base and draft each return 692 timely,
+with 216 referrals. This is simulation evidence only.
+
+The original checked-in capture and the new replay have 550
+different exact explanation sequences. That is a comparison of earlier and current code, not an effect
+of this draft. The [usage captures](explanation-usage-captures.v1.json) preserve the canonical observations
+from both. Running `queue` without flags regenerates the [refreshed reconciliation](explanation-review-priority.v1.json)
+and [queue](../LESSON_REVIEW_QUEUE.md) from those captures and the checked-out registry/authorship report.
