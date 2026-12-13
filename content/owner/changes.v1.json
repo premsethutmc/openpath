@@ -4,6 +4,78 @@
  "entries": [
   {
    "date": "2026-12-12",
+   "status": "waiting for approval",
+   "title": "Fourth independent review: 15 Class 10 recovery lessons sent back for revision, none approved",
+   "what": "No lesson's words changed. A Claude session that wrote none of these lessons read the next 15 lessons children reach in Class 10 recovery, redid every calculation and checked each lesson's final question. Every number in all 15 was correct, but none met the full standard, so all 15 were sent back with the exact fault: substitution (the worked example uses elimination, not substitution), triangle proofs (the check needs vertically opposite angles and SAS, never shown), picture the parabola (no picture, the discriminant is never worked, and both questions have the answer 2), subtracting a negative (never connected to b² − 4ac), trace and place (only an angle is matched, but the questions ask for a side; unclear wording), draw the radii (no radius is drawn; the check needs the angle in a semicircle), trigonometric ratios spot the mistake (no correct working shown), zeros of a polynomial (only the sum rule is worked; the questions need substitution and the product rule), relations as a grid (no grid is shown), area from coordinates (the formula is never written or explained), Ceva and Menelaus (no working; the check uses Ceva, never named), Cartesian products (the identity and the three-set product are never explained), adding with a carry (adult curriculum wording for Class 2), square roots (the step that picks 53 rather than 57 is skipped) and probability of the rest (the worked example stops at 1 − 13/20 without the answer 7/20). Left waiting: tables by doubling (no automatic teaching check yet); two dice, sec θ ± tan θ and geometric progressions (a test fixes their review state; the geometric progressions lesson was found to need a reason for the power n − 1).",
+   "links": [
+    {
+     "label": "Change log",
+     "href": "/owner/#changes"
+    },
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    },
+    {
+     "label": "Pairs of linear equations: substitution",
+     "href": "/year/#try-skill=MATH.algebra.linear-systems"
+    },
+    {
+     "label": "Triangle proofs: statement and reason",
+     "href": "/year/#try-skill=MATH.geometry.triangle-proof"
+    },
+    {
+     "label": "Quadratic discriminant",
+     "href": "/year/#try-skill=MATH.algebra.quadratic-discriminant"
+    },
+    {
+     "label": "Triangle congruence: trace and place",
+     "href": "/year/#try-skill=MATH.geometry.congruence"
+    },
+    {
+     "label": "Circle theorems: draw the radii",
+     "href": "/year/#try-skill=MATH.geometry.circle-theorems"
+    },
+    {
+     "label": "Trigonometric ratios: spot the mistake",
+     "href": "/year/#try-skill=MATH.trigonometry.ratios"
+    },
+    {
+     "label": "Zeros of a polynomial",
+     "href": "/year/#try-skill=MATH.algebra.polynomial-zeros"
+    },
+    {
+     "label": "Relations as a grid",
+     "href": "/year/#try-skill=MATH.algebra.relations"
+    },
+    {
+     "label": "Area of a triangle from coordinates",
+     "href": "/year/#try-skill=MATH.coordinate.polygon-area"
+    },
+    {
+     "label": "Ceva and Menelaus",
+     "href": "/year/#try-skill=MATH.geometry.ceva-menelaus"
+    },
+    {
+     "label": "Cartesian products",
+     "href": "/year/#try-skill=MATH.sets-relations.cartesian-product"
+    },
+    {
+     "label": "Adding with a carry",
+     "href": "/year/#try-skill=MATH.number.addition-regroup"
+    },
+    {
+     "label": "Square roots",
+     "href": "/year/#try-skill=MATH.number.square-roots"
+    },
+    {
+     "label": "Probability of the rest (complements)",
+     "href": "/year/#try-skill=MATH.probability.complements"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-12",
    "status": "live",
    "commit": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89",
    "pr": 547,
