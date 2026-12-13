@@ -5,6 +5,114 @@
   {
    "date": "2026-12-13",
    "status": "waiting for approval",
+   "title": "32 lessons sent back by the fourth to eighth independent reviews are rewritten (first half)",
+   "what": "Each lesson now fixes the exact fault the reviewer found, shows every step with its reason, names one common slip, and ends with a new practice question and a new check question that the slip gets wrong. Substitution: x = 11 + 3y put into the other equation, with the bracket multiplied out. Triangle proofs: the statement-and-reason table in order, why SAS needs the angle between the sides, and vertically opposite angles, with pictures. Series: 1 + 2 + … + 24 paired and halved (600 ÷ 2 = 300). Discriminant: a picture of the three cases, D worked for each, and b² − 4ac with a negative c and a negative b. Counting up: 32 → 40 → 81 on a number line (8 + 41 = 49), in short sentences for Class 2. Sets: what ∪, ∩, − and ′ mean, A ∪ B written before (A ∪ B)′, and a filled-in membership table ('no and no'). Congruence: a side matched letter by letter (RP = CB). Circles: the radii drawn, an isosceles triangle, and why the angle in a semicircle is 90°. Zeros: why sum = −b/a and product = c/a, the product rule and putting a zero in. Distance: across and up drawn as a right-angled triangle. Relations: the grid drawn, going back (12 ÷ 4 = 3) and relations as ticked cells. Cones: why l² = r² + h², the curved area πrl and the total area worked. Triangle area: the formula written, checked against ½ × base × height, and why the bars are needed. Domain: why each rule, every step of 3x − 3 ≥ 0, and why 1 gets a square bracket. Ceva and Menelaus: the theorem round the triangle, why the product is 1, and Ceva named. Straight lines: the slope −10 and c = −15 worked. Cartesian products: the grid for A × B, (A × B) ∩ (A × C) and three sets; why we multiply and set-builder listing. Adding with a carry: plain words for Class 2 with blocks. Square roots: why the root ends in 3 or 7 and the middle test (55² = 3025). Horizontal lines: drawn on the graphs, with the domain and codomain. Complements: why the probabilities add to 1 and the common denominator. Reflections: fold-the-paper and spot-the-mistake with fresh checks and pictures, and an overview in Class 4 words. Primes: a sieve that crosses numbers out, every number tested, and rectangles (77 = 7 × 11). The overviews of reflections and constructing triangles now have their own practice and check questions. Each lesson waits for a separate Claude session or Codex to review it; nothing was approved.",
+   "links": [
+    {
+     "label": "Pairs of equations: substitution",
+     "href": "/year/#try-skill=MATH.algebra.linear-systems"
+    },
+    {
+     "label": "Triangle proofs",
+     "href": "/year/#try-skill=MATH.geometry.triangle-proof"
+    },
+    {
+     "label": "Sums of series",
+     "href": "/year/#try-skill=MATH.sequences.power-sums"
+    },
+    {
+     "label": "Discriminant",
+     "href": "/year/#try-skill=MATH.algebra.quadratic-discriminant"
+    },
+    {
+     "label": "Subtracting by counting up",
+     "href": "/year/#try-skill=MATH.number.subtraction-regroup"
+    },
+    {
+     "label": "Sets",
+     "href": "/year/#try-skill=MATH.algebra.sets"
+    },
+    {
+     "label": "Congruent triangles",
+     "href": "/year/#try-skill=MATH.geometry.congruence"
+    },
+    {
+     "label": "Circle theorems",
+     "href": "/year/#try-skill=MATH.geometry.circle-theorems"
+    },
+    {
+     "label": "Constructing triangles",
+     "href": "/year/#try-skill=MATH.geometry.construction-triangles"
+    },
+    {
+     "label": "Zeros of a polynomial",
+     "href": "/year/#try-skill=MATH.algebra.polynomial-zeros"
+    },
+    {
+     "label": "Distance between points",
+     "href": "/year/#try-skill=MATH.coordinate.distance"
+    },
+    {
+     "label": "Relations",
+     "href": "/year/#try-skill=MATH.algebra.relations"
+    },
+    {
+     "label": "Cones",
+     "href": "/year/#try-skill=MATH.measurement.cones-spheres"
+    },
+    {
+     "label": "Area from coordinates",
+     "href": "/year/#try-skill=MATH.coordinate.polygon-area"
+    },
+    {
+     "label": "Domain of a function",
+     "href": "/year/#try-skill=MATH.algebra.functions"
+    },
+    {
+     "label": "Ceva and Menelaus",
+     "href": "/year/#try-skill=MATH.geometry.ceva-menelaus"
+    },
+    {
+     "label": "Straight lines",
+     "href": "/year/#try-skill=MATH.coordinate.straight-lines"
+    },
+    {
+     "label": "Cartesian products",
+     "href": "/year/#try-skill=MATH.sets-relations.cartesian-product"
+    },
+    {
+     "label": "Adding with a carry",
+     "href": "/year/#try-skill=MATH.number.addition-regroup"
+    },
+    {
+     "label": "Square roots",
+     "href": "/year/#try-skill=MATH.number.square-roots"
+    },
+    {
+     "label": "One-one and onto functions",
+     "href": "/year/#try-skill=MATH.sets-relations.function-types"
+    },
+    {
+     "label": "Complementary events",
+     "href": "/year/#try-skill=MATH.probability.complements"
+    },
+    {
+     "label": "Reflections",
+     "href": "/year/#try-skill=MATH.geometry.transformations"
+    },
+    {
+     "label": "Prime numbers",
+     "href": "/year/#try-skill=MATH.number.primes"
+    },
+    {
+     "label": "Change log",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "status": "waiting for approval",
    "title": "Eighth independent review: 15 lessons, 6 approved and 9 sent back for revision",
    "what": "No lesson's words changed. A Claude session that wrote none of these lessons read the next 15 decidable lessons in the queue (ratio, counting outcomes, factorising, expanding brackets, multiplying polynomials and constructing triangles), redid every calculation and checked each lesson's final question. Every number was correct. Approved: ratio as equal groups (the check catches stopping before the simplest form and writing it backwards), ratio spot the mistake (the check catches writing the ratio the other way round), counting outcomes spot the mistake, the tree diagram and counting step by step (each check catches adding instead of multiplying), and multiplying polynomials spot the mistake (the check catches x × x² written as x²). Sent back, each with the exact fault: ratio overview (no check question; says 'option C' without showing the options), ratio step by step (says what to do but not why dividing by the HCF keeps the ratio equal), factorising overview (no check question; a stray 'c'; the middle-term split taught twice in different letters), factorising spot the mistake (the check's options leave out −2, the warned slip's answer), factorising step by step (no reason why the numbers multiply to the constant and add to the x term), factorising and polynomials check what it builds on (teach no step; the guided question is the original question), add the signed numbers (no worked example with a negative; the guided question has no negative), and constructing triangles overview (no check question; no picture of the construction). Left waiting: the 5 Class 10 recovery lessons and the red-die, blue-die dice lesson, which tests keep pending (the doubling lesson also fails its automatic teaching checks).",
    "links": [
