@@ -82794,18 +82794,15 @@
     },
     {
      "contentHash": "sha256:0be1900af78bc7fd40cab9b4f2ce7bb2f03d3ac5aadef6ea47d79aca5f8ba04a",
-     "status": "revision_required",
+     "status": "pending_review",
      "provenance": {
-      "source": "independent-ai",
-      "by": "Claude",
-      "at": "2026-12-13T01:58:37.631Z",
-      "note": "Answers correct (sec 570°: 210°, third quadrant, −2√3/3; sec 870°: 150°, second quadrant, −2√3/3). Fault: no worked example applies the rule (cos 120° is not worked); the lesson never shows taking away 360° turns, which both questions need; and the guided and check questions have the same answer, −2√3/3, so the check does not show the step was learnt.",
-      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-11-26T17:15:24.994Z",
+      "note": "content changed: the decision on sha256:6b26beaa1554 (pending_review) no longer applies; review again"
      },
-     "reviewerRole": "ai-reviewer",
-     "knownIssues": [
-      "Answers correct (sec 570°: 210°, third quadrant, −2√3/3; sec 870°: 150°, second quadrant, −2√3/3). Fault: no worked example applies the rule (cos 120° is not worked); the lesson never shows taking away 360° turns, which both questions need; and the guided and check questions have the same answer, −2√3/3, so the check does not show the step was learnt."
-     ],
+     "reviewerRole": "none",
+     "knownIssues": [],
      "scope": [
       "demonstration"
      ],
@@ -82813,24 +82810,7 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:0f9ddee071496e62ff8e66be2d37cf337f00f170040c228622b293ce8e800487"
-     },
-     "contributors": {
-      "rule": "independent-session@1",
-      "sessions": [
-       "session_014AeEbTJ4mMA1LyENtooPii",
-       "session_014AeEbTN2thT566y23xBshs"
-      ],
-      "complete": true,
-      "digest": "sha256:5a6ba1dd3d0992fa1a662e1c1c14594e701569011cbff7f73d84953db9ebf812"
-     },
-     "reviewer": "Claude",
-     "reviewedAt": "2026-12-13T01:58:37.631Z",
-     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD"
+     }
     }
    ]
   },

@@ -5,8 +5,8 @@
   {
    "date": "2026-12-13",
    "status": "waiting for approval",
-   "title": "Fifth independent review: 15 lessons, 3 approved and 12 sent back for revision",
-   "what": "No lesson's words changed. A Claude session that wrote none of these lessons read the last 14 lessons children reach in Class 10 recovery and the first lesson of the rest of the queue, redid every calculation and checked each lesson's final question. Every number was correct. Approved: inverse proportion (multiply to the fixed product, then divide), volume of a cylinder (base area × height, like a prism) and probability of equally likely outcomes. Sent back, each with the exact fault: pair the ends (the pairing is never carried out and the example uses n² with no reason), counting up (the example breaks a ten instead of counting up), set operations (A ∪ B and the meaning of ∪ and ′ are skipped), constructing triangles (the check is the lesson's own example), distance between points (no reason: the right-angled triangle is never mentioned), cones (only the slant height is worked, not the surface areas the questions ask for), domain of a function (no reason for the rules or the square bracket), straight lines spot the mistake (no working shown), Cartesian products (no reason for multiplying; the set-builder step the check needs is not shown), horizontal lines (no horizontal line is used and the check repeats the guided question), All Sin Tan Cos (no worked example; removing 360° turns is never shown; both questions have the same answer) and transformations (negative coordinates and adult wording for Class 4). Left waiting: tables by doubling (no automatic teaching check yet); two dice, sec θ ± tan θ and geometric progressions (a test fixes their review state). Class 10 recovery lessons still to decide: those 4 only.",
+   "title": "Fifth independent review: 14 lessons, 3 approved and 11 sent back for revision",
+   "what": "No lesson's words changed. A Claude session that wrote none of these lessons read the remaining 14 lessons children reach in Class 10 recovery and the first lesson of the rest of the queue, redid every calculation and checked each lesson's final question; 14 decisions were recorded (one, All Sin Tan Cos, is fixed by a test, see below). Every number was correct. Approved: inverse proportion (multiply to the fixed product, then divide), volume of a cylinder (base area × height, like a prism) and probability of equally likely outcomes. Sent back, each with the exact fault: pair the ends (the pairing is never carried out and the example uses n² with no reason), counting up (the example breaks a ten instead of counting up), set operations (A ∪ B and the meaning of ∪ and ′ are skipped), constructing triangles (the check is the lesson's own example), distance between points (no reason: the right-angled triangle is never mentioned), cones (only the slant height is worked, not the surface areas the questions ask for), domain of a function (no reason for the rules or the square bracket), straight lines spot the mistake (no working shown), Cartesian products (no reason for multiplying; the set-builder step the check needs is not shown), horizontal lines (no horizontal line is used and the check repeats the guided question) and transformations (negative coordinates and adult wording for Class 4). Left waiting: tables by doubling (no automatic teaching check yet); two dice, sec θ ± tan θ, geometric progressions and All Sin Tan Cos (a test fixes their review state; All Sin Tan Cos was found to need a worked example, the step that removes 360° turns, and a check whose answer differs from the guided question's). Class 10 recovery lessons still to decide: those 5 only.",
    "links": [
     {
      "label": "Change log",
@@ -67,10 +67,6 @@
     {
      "label": "One-one and onto: horizontal lines",
      "href": "/year/#try-skill=MATH.sets-relations.function-types"
-    },
-    {
-     "label": "Signs in each quadrant (All, Sin, Tan, Cos)",
-     "href": "/year/#try-skill=MATH.trigonometry.functions"
     },
     {
      "label": "Reflections, translations and rotations",
