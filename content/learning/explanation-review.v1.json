@@ -35860,22 +35860,42 @@
    "revisions": [
     {
      "contentHash": "sha256:85c6a1a26adf8d28d62811ec99869d4b41fbe855e2602212098b7f2744c98797",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.308Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T07:13:15.605Z",
+      "note": "Numbers correct ((0, 4) in x = 5: 5 units, image (10, 4); guided (7, 9) in y = 6 gives (7, 3); check (0, 3) in x = 5 gives (10, 3), option B). Fault (standard 4): the check is the screen's example with only y changed (same P at x = 0, same mirror x = 5, image again at x = 10); copying the example's x answers it, so it is not fresh. Use a different point and mirror line.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct ((0, 4) in x = 5: 5 units, image (10, 4); guided (7, 9) in y = 6 gives (7, 3); check (0, 3) in x = 5 gives (10, 3), option B). Fault (standard 4): the check is the screen's example with only y changed (same P at x = 0, same mirror x = 5, image again at x = 10); copying the example's x answers it, so it is not fresh. Use a different point and mirror line."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:61dcbb41d3ca76ceb94732afa1a28358e3aebf08be3f3a38789743f8c5e5ed8d"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:588b74b6d3473b7b5136fb656f62301e9d0566c7655a5fbbba5d6f21dd2c9a8d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T07:13:15.605Z",
+     "reviewerSession": "session_014AeEbV6xbCwmVww2ygqepm"
     }
    ]
   },
@@ -35890,22 +35910,42 @@
    "revisions": [
     {
      "contentHash": "sha256:2f8bb1c2f3a68e29fa7603646c1dd3e240f83a090354f6fcdbf8eb265e42ea29",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.310Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T07:13:18.175Z",
+      "note": "Numbers correct ((7, 8) in y = 6 gives (7, 4); the slip (5, 8) changes x; guided (6, 3) in y = 5 gives (6, 7); check (4, 2) in y = 4 gives (4, 6), option C). Faults: (standard 4) the check's options (4, 7), (4, 4), (4, 6), (4, 2) all keep x = 4, so the warned slip (changing x, giving (6, 2)) is not an option and the check cannot catch it; (standard 3) no correct working is shown: it never says 8 is 2 above y = 6, so the image is 2 below, at y = 4.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct ((7, 8) in y = 6 gives (7, 4); the slip (5, 8) changes x; guided (6, 3) in y = 5 gives (6, 7); check (4, 2) in y = 4 gives (4, 6), option C). Faults: (standard 4) the check's options (4, 7), (4, 4), (4, 6), (4, 2) all keep x = 4, so the warned slip (changing x, giving (6, 2)) is not an option and the check cannot catch it; (standard 3) no correct working is shown: it never says 8 is 2 above y = 6, so the image is 2 below, at y = 4."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:fc9dcf267d52768569dd615f89eaf0a9f60ce0af161c7380c61441793a50dbf1"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:4b2f361d6650cf6ec8bb2be238b997a2b6c5864625aa68140c39fbe5e5ee3ecd"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T07:13:18.175Z",
+     "reviewerSession": "session_014AeEbV6xbCwmVww2ygqepm"
     }
    ]
   },
@@ -35920,22 +35960,42 @@
    "revisions": [
     {
      "contentHash": "sha256:f480434f505ddbf15c062b026c197ac37b1364955d14d6068ffe90e2c40c745f",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.307Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T07:13:20.718Z",
+      "note": "Recomputed: (6, 2) is 3 below y = 5, image 3 above at (6, 8), matching the plane picture (P, P', mirror y = 5); guided (8, 0) in y = 4 gives (8, 8); check (4, 3) in y = 4 gives (4, 5). Reason given (same distance on the other side; only the coordinate across the line changes). Check is fresh (distance 1, new line) and the slips (changing x, or stopping on the line at (4, 4)) give wrong answers. Class 4 wording; picture through the plane widget; teaching checks pass.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:121e64809ebbfdae8e900bf97db652c6b85d06f6d62273f66739f4e6dcb43d65"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:d017c15a39e6ef4f6762fb2c6ef3a7201b294110aa4aecc04a785e7782a0f411"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T07:13:20.718Z",
+     "reviewerSession": "session_014AeEbV6xbCwmVww2ygqepm",
+     "approvalDigest": "sha256:27df7fb62009d307536210bded9d521768d9af6898a3b1537a0c756f7b26560c"
     }
    ]
   },
@@ -52344,22 +52404,41 @@
    "revisions": [
     {
      "contentHash": "sha256:3a9647f58da29ffaeb62c24ce7a84fa91e999313fe2c55464d3c43631cb9b578",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.141Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T07:13:23.470Z",
+      "note": "Numbers correct (12 = 1 × 12 = 2 × 6 = 3 × 4; factors 1, 2, 3, 4, 6, 12; 3 × 4 array picture). Faults: (standard 3) the lesson is 'Find factors and multiples' but multiples are never taught or shown; (standard 4/7) it has no guided or check question, so nothing tests the step (teaching contract not-checked).",
+      "ref": "a6a755a88d7ec266ebac505291fc8a2d36416937"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct (12 = 1 × 12 = 2 × 6 = 3 × 4; factors 1, 2, 3, 4, 6, 12; 3 × 4 array picture). Faults: (standard 3) the lesson is 'Find factors and multiples' but multiples are never taught or shown; (standard 4/7) it has no guided or check question, so nothing tests the step (teaching contract not-checked)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "a6a755a88d7ec266ebac505291fc8a2d36416937"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:5a5929577a3d0dd550311d8a9f83eaa0d2d8ac9a2be6bb53d8996ccdcb4d3440"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:eb4c574daaa6d1c0a30f1a52df1097f54413198b9af36b17aa454e59a058bfef"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T07:13:23.470Z",
+     "reviewerSession": "session_014AeEbV6xbCwmVww2ygqepm"
     }
    ]
   },
@@ -52374,22 +52453,41 @@
    "revisions": [
     {
      "contentHash": "sha256:2e52315a5a3a49687de0a3ac384f7757f260bcb0fb9e2c2e9911db3f5d91ff6a",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.141Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T07:13:25.828Z",
+      "note": "Guided correct (18: 1, 2, 3, 6, 9, 18, six factors); check correct (LCM of 6 and 8 is 24). Faults: (standard 3) the whole lesson is one line ('Try 1, 2, 3, ... and stop when the pairs meet') with no example, no pairs shown and no reason why stopping is safe; (standard 4) the check asks for a common multiple of 6 and 8, which this factor-pairs lesson does not teach.",
+      "ref": "c884a58ca18fce1191a61cf13c7d21d027aa9a43"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Guided correct (18: 1, 2, 3, 6, 9, 18, six factors); check correct (LCM of 6 and 8 is 24). Faults: (standard 3) the whole lesson is one line ('Try 1, 2, 3, ... and stop when the pairs meet') with no example, no pairs shown and no reason why stopping is safe; (standard 4) the check asks for a common multiple of 6 and 8, which this factor-pairs lesson does not teach."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "c884a58ca18fce1191a61cf13c7d21d027aa9a43"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:723051884b31eeb5e6503187361b1d6f01967d5960034b01f023217a30ec493a"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:971a6080cdaaf939dd4ef503955f150c2b2a9fe947d34dd76a294ee00d734796"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T07:13:25.828Z",
+     "reviewerSession": "session_014AeEbV6xbCwmVww2ygqepm"
     }
    ]
   },
@@ -54350,15 +54448,18 @@
     },
     {
      "contentHash": "sha256:ca295541df8f0e502b782d634527e0fa18f174bb64dfd94f4c3d4418ec5282cb",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-30T19:54:40.776Z",
-      "note": "content changed: the decision on sha256:fe8e95d52949 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T07:14:00.366Z",
+      "note": "Numbers correct (13 × 18 = 234; HCF(28, 64) = 4, HCF(4, 68) = 4; co-prime HCFs 13, 2, 13, 1; LCM(4, 6) = 12, LCM(12, 14) = 84; HCF(32, 80) = 16; 22 × 99 = 2178, 2178 / 11 = 198). Faults: (standard 4/7) no guided or check question (teaching contract not-checked); (standard 5) earliest class is 4, but the HCF × LCM reason ('each prime factor the smaller number of times') needs prime factorisation with repeated factors, beyond Class 4 words; (standard 3) the first screen says 13 and 18 have no common factor so LCM = 13 × 18 without saying why that makes the product the lowest, and its tip 'The highest common factor was found' refers to a step the screen never shows.",
+      "ref": "df740323950433f40e52fc0f10bea50b34badfa8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct (13 × 18 = 234; HCF(28, 64) = 4, HCF(4, 68) = 4; co-prime HCFs 13, 2, 13, 1; LCM(4, 6) = 12, LCM(12, 14) = 84; HCF(32, 80) = 16; 22 × 99 = 2178, 2178 / 11 = 198). Faults: (standard 4/7) no guided or check question (teaching contract not-checked); (standard 5) earliest class is 4, but the HCF × LCM reason ('each prime factor the smaller number of times') needs prime factorisation with repeated factors, beyond Class 4 words; (standard 3) the first screen says 13 and 18 have no common factor so LCM = 13 × 18 without saying why that makes the product the lowest, and its tip 'The highest common factor was found' refers to a step the screen never shows."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -54366,7 +54467,28 @@
      "authorship": {
       "author": "Claude",
       "commit": "df740323950433f40e52fc0f10bea50b34badfa8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:d3a0472340bec923c08fd04113cac8d352040f8908e9c2f4aed6138207a46869"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_014AeEbXv5KQcppsmiVBA7Jx",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:48b13784bdfea5c786be4f4159ac09302c957c8f5bcfb4c87cf150ce125dbac9"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T07:14:00.366Z",
+     "reviewerSession": "session_014AeEbV6xbCwmVww2ygqepm"
     }
    ]
   },
@@ -54412,15 +54534,18 @@
     },
     {
      "contentHash": "sha256:26984db57d28ced748a562e5383ed4999e6493de533854b3d5d9c55a40296aa4",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T15:20:07.707Z",
-      "note": "content changed: the decision on sha256:c633e3921608 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T07:14:18.560Z",
+      "note": "Guided and check correct (LCM of 6 and 19 = 114; of 11 and 20 = 220). Fault (standard 3/4): the screen only says 'Each step builds on another skill: Multiply multi-digit numbers'; it gives no method or example for the LCM, yet the check asks for an LCM, so passing it shows nothing this lesson taught. 'Each step builds on another skill' then names one skill: unclear for Class 4.",
+      "ref": "79539a1d536d780ce5da8928c08d80244c7ec11f"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Guided and check correct (LCM of 6 and 19 = 114; of 11 and 20 = 220). Fault (standard 3/4): the screen only says 'Each step builds on another skill: Multiply multi-digit numbers'; it gives no method or example for the LCM, yet the check asks for an LCM, so passing it shows nothing this lesson taught. 'Each step builds on another skill' then names one skill: unclear for Class 4."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -54428,7 +54553,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "79539a1d536d780ce5da8928c08d80244c7ec11f"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a70b09edc8406bd7cf8a4e88d1f2af79298d3dd7ffd98b4c5bbce7481caf3927"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbTkLKokvPVsgEfypFF",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:0bcdcf2f13fe60b531114e59b713a5d5ba8ebac40505f9eeb1cef539d246c679"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T07:14:18.560Z",
+     "reviewerSession": "session_014AeEbV6xbCwmVww2ygqepm"
     }
    ]
   },
@@ -54458,15 +54602,18 @@
     },
     {
      "contentHash": "sha256:3cdb0f3e604365fea1f9e86b4b6ef9bf65c57039bc079af4cf04b2b7c9a83c92",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.131Z",
-      "note": "content changed: the decision on sha256:c238692ab983 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T07:14:39.099Z",
+      "note": "Numbers correct (LCM(11, 22) = 22; guided LCM(6, 18) = 18; check LCM(12, 18) = 36). Fault (standard 3): the text teaches the ladder (divide both by a common factor, multiply the divisors by what is left), but the worked lines use a different method ('HCF of 11 and 22 is 11; LCM = 1 × 22 = 22', where 1 is never explained). The ladder is never shown: divide by 11 to leave 1 and 2, so LCM = 11 × 1 × 2 = 22; for the check, 2 then 3 leave 2 and 3, 2 × 3 × 2 × 3 = 36.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct (LCM(11, 22) = 22; guided LCM(6, 18) = 18; check LCM(12, 18) = 36). Fault (standard 3): the text teaches the ladder (divide both by a common factor, multiply the divisors by what is left), but the worked lines use a different method ('HCF of 11 and 22 is 11; LCM = 1 × 22 = 22', where 1 is never explained). The ladder is never shown: divide by 11 to leave 1 and 2, so LCM = 11 × 1 × 2 = 22; for the check, 2 then 3 leave 2 and 3, 2 × 3 × 2 × 3 = 36."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -54474,7 +54621,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:011f22db0692694df2d9a329112e672e4348198f950bd65e778729427f3e85f6"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:3c4e2377d32b7c9985fc725baa5fe052d5213f2eb8a2913ac54bb1efc581eec7"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T07:14:39.099Z",
+     "reviewerSession": "session_014AeEbV6xbCwmVww2ygqepm"
     }
    ]
   },
@@ -54489,22 +54654,42 @@
    "revisions": [
     {
      "contentHash": "sha256:484db209c2c425b7e819358694aca1d529e921ac25b29ec0a6a6e4d6c313b496",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.366Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T07:14:41.625Z",
+      "note": "Numbers correct (12 = 2 × 2 × 3, 14 = 2 × 7, 2 × 2 × 3 × 7 = 84; guided 11 × 23 = 253; check 12 × 19 = 228, option C). Faults: (standard 3) the worked lines switch to another method ('HCF of 12 and 14 is 2; LCM = 6 × 14', where 6 = 12 / 2 is not explained) instead of the prime-factor method on the screen; (standard 4) the check's 12 and 19 share no prime, so the usual slip (multiplying the numbers, or counting a shared prime twice) also gives 228: it does not show the 'greatest number of times' step was learnt.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct (12 = 2 × 2 × 3, 14 = 2 × 7, 2 × 2 × 3 × 7 = 84; guided 11 × 23 = 253; check 12 × 19 = 228, option C). Faults: (standard 3) the worked lines switch to another method ('HCF of 12 and 14 is 2; LCM = 6 × 14', where 6 = 12 / 2 is not explained) instead of the prime-factor method on the screen; (standard 4) the check's 12 and 19 share no prime, so the usual slip (multiplying the numbers, or counting a shared prime twice) also gives 228: it does not show the 'greatest number of times' step was learnt."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:7608870c43010f67ab1dc5a65aa1938c7723ce02c96fd7b2687642d9ef6bf635"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:5d7849ca71d80b40fc47d7133c5fa45548ee5be6a7ca55ef426280f6d8ee0732"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T07:14:41.625Z",
+     "reviewerSession": "session_014AeEbV6xbCwmVww2ygqepm"
     }
    ]
   },
@@ -54519,22 +54704,42 @@
    "revisions": [
     {
      "contentHash": "sha256:1f10b4a3ee94828255a3fb247ca0814632fbebf36ee0c17488f80145a1e50f96",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.367Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T07:14:44.141Z",
+      "note": "Numbers correct (12 × 16 = 192; HCF 4, LCM 192 / 4 = 48; guided 11 × 19 = 209; check 11 × 21 = 231, option C). Fault (standard 4): the warned slip is multiplying the two numbers, but the check's 11 and 21 (and the guided 11 and 19) share no factor, so multiplying gives the right answer: the check cannot catch the slip. Also (standard 3) no working for 48 is shown (16, 32, 48 is the first multiple of 16 that 12 divides).",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct (12 × 16 = 192; HCF 4, LCM 192 / 4 = 48; guided 11 × 19 = 209; check 11 × 21 = 231, option C). Fault (standard 4): the warned slip is multiplying the two numbers, but the check's 11 and 21 (and the guided 11 and 19) share no factor, so multiplying gives the right answer: the check cannot catch the slip. Also (standard 3) no working for 48 is shown (16, 32, 48 is the first multiple of 16 that 12 divides)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:10f1ac3d4a35be6d73f593fd841cc94deb43fc33815e6d554b296fc621978246"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:5653afc911f388fa03821869773b1b0d15065bd73433ee4fb413b2def6193a75"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T07:14:44.141Z",
+     "reviewerSession": "session_014AeEbV6xbCwmVww2ygqepm"
     }
    ]
   },
@@ -54549,22 +54754,42 @@
    "revisions": [
     {
      "contentHash": "sha256:e278f60c1766c35ff70bd6d5c59e87efb9cf5716f5533d36c0414f9d421f0332",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.366Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T07:14:46.544Z",
+      "note": "Numbers correct (13 × 19 = 247; guided LCM(12, 15) = 60; check LCM(12, 13) = 156). Faults: (standard 3) the method says go up the times table of the larger number until the smaller divides it, but the worked lines skip that and use 'no common factor, so LCM = 13 × 19' (19, 38, ..., 247 is never counted in words); (standard 4) the check's 12 and 13 share no factor, so simply multiplying gives 156 without the method being learnt.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct (13 × 19 = 247; guided LCM(12, 15) = 60; check LCM(12, 13) = 156). Faults: (standard 3) the method says go up the times table of the larger number until the smaller divides it, but the worked lines skip that and use 'no common factor, so LCM = 13 × 19' (19, 38, ..., 247 is never counted in words); (standard 4) the check's 12 and 13 share no factor, so simply multiplying gives 156 without the method being learnt."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:0d63748f968f63c027ead6b1081bc57856e108a886a9f456f84040bf8a38383e"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:43d4b9803c6365ed60052c63e6d4542abd0db9cfdcf34cc6db6b67c00892b663"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T07:14:46.544Z",
+     "reviewerSession": "session_014AeEbV6xbCwmVww2ygqepm"
     }
    ]
   },
@@ -61154,15 +61379,18 @@
     },
     {
      "contentHash": "sha256:c43664ae0631d6b54bc0e2d62d4b188031bc43295833ca5f16580f7b5bf95016",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:10.190Z",
-      "note": "content changed: the decision on sha256:5b72655e2847 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T07:14:48.959Z",
+      "note": "Numbers correct (96 = 8 × 12, 8 = 2 × 2 × 2, 12 = 2 × 2 × 3, product 2⁵ × 3 = 96; guided 130 = 2 × 5 × 13; check 18 = 2 × 3 × 3, option C; writing 1 gives D, stopping at 9 gives B). Faults: (standard 1/6) the lesson is 'A factor tree' but no tree is shown (no factortree widget or scene); (standard 3) the worked lines then use repeated division (96 / 2 = 48 ... 3 / 3 = 1), a different method from the tree the text describes.",
+      "ref": "aa9fb82c469940fda7af6043aa16683b0e65fe98"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct (96 = 8 × 12, 8 = 2 × 2 × 2, 12 = 2 × 2 × 3, product 2⁵ × 3 = 96; guided 130 = 2 × 5 × 13; check 18 = 2 × 3 × 3, option C; writing 1 gives D, stopping at 9 gives B). Faults: (standard 1/6) the lesson is 'A factor tree' but no tree is shown (no factortree widget or scene); (standard 3) the worked lines then use repeated division (96 / 2 = 48 ... 3 / 3 = 1), a different method from the tree the text describes."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -61170,7 +61398,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "aa9fb82c469940fda7af6043aa16683b0e65fe98"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:4e588f6442a68d5826a8134f692c663af199a6aa156ed585c6e7899e292f25fb"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:2e7bde7574f0c796d31f7318380b05c1e387b53e43a19704cff2909a81f05f14"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T07:14:48.959Z",
+     "reviewerSession": "session_014AeEbV6xbCwmVww2ygqepm"
     }
    ]
   },
@@ -61185,22 +61431,42 @@
    "revisions": [
     {
      "contentHash": "sha256:749deaa6b5de84149cd65345bf25add7c299fb1407c337b4c02d6c4f29d0a9d7",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.562Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T07:14:51.327Z",
+      "note": "Numbers correct (280 = 2 × 2 × 2 × 5 × 7; guided 195 = 3 × 5 × 13; check 80 = 2 × 2 × 2 × 2 × 5, option B; the slip with 1 is option A, so it is caught). Fault (standard 3): it says 1 is not prime without saying why (a prime has exactly two factors, 1 has one), and no correct working is shown for 280 (280 / 2 = 140, / 2 = 70, / 2 = 35, / 5 = 7).",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct (280 = 2 × 2 × 2 × 5 × 7; guided 195 = 3 × 5 × 13; check 80 = 2 × 2 × 2 × 2 × 5, option B; the slip with 1 is option A, so it is caught). Fault (standard 3): it says 1 is not prime without saying why (a prime has exactly two factors, 1 has one), and no correct working is shown for 280 (280 / 2 = 140, / 2 = 70, / 2 = 35, / 5 = 7)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:e4d842ef189f487a8f707d9ee9fe462263505b03970f896c23a364261902de2a"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:4088ebcc4922c50e703e1c25b4094be2e398f916376acaf924761431ddbac0bf"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T07:14:51.327Z",
+     "reviewerSession": "session_014AeEbV6xbCwmVww2ygqepm"
     }
    ]
   },
@@ -61246,15 +61512,18 @@
     },
     {
      "contentHash": "sha256:a7d23ef1733bba1d3ae597141f4d17cad276b67808cec423998da482da406567",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-12T09:25:45.548Z",
-      "note": "content changed: the decision on sha256:74528f34ed5e (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T07:14:53.978Z",
+      "note": "Numbers correct (255 / 3 = 85, 85 / 5 = 17, 17 / 17 = 1; factor tree picture of 255 matches; guided 231 = 3 × 7 × 11; check 264 = 2 × 2 × 2 × 3 × 11). Faults (standard 3): no reason is given why the divisors are the prime factors (255 = 3 × 85 = 3 × 5 × 17); and the example never divides by the same prime twice, though the check needs 2 three times (264 / 2 = 132, / 2 = 66, / 2 = 33), so the 'again and again' step is not shown.",
+      "ref": "916ae63753f36193658ae54c91ef4734d24f58c3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct (255 / 3 = 85, 85 / 5 = 17, 17 / 17 = 1; factor tree picture of 255 matches; guided 231 = 3 × 7 × 11; check 264 = 2 × 2 × 2 × 3 × 11). Faults (standard 3): no reason is given why the divisors are the prime factors (255 = 3 × 85 = 3 × 5 × 17); and the example never divides by the same prime twice, though the check needs 2 three times (264 / 2 = 132, / 2 = 66, / 2 = 33), so the 'again and again' step is not shown."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -61262,7 +61531,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "916ae63753f36193658ae54c91ef4734d24f58c3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2842492ae7be75b5a81e3fdd422b05d3661c05e48c8ff71353d50806ef6be337"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:478ac805c4a947bcbb8bd70f4fafbd4d385769ad6e843b65004a949a8d19ef92"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T07:14:53.978Z",
+     "reviewerSession": "session_014AeEbV6xbCwmVww2ygqepm"
     }
    ]
   },
@@ -61387,22 +61675,42 @@
    "revisions": [
     {
      "contentHash": "sha256:d3c3e612d81c93eade3fb80f3732ed817e45faec8b623e8714ba8a023a053c07",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.373Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T07:14:56.422Z",
+      "note": "Numbers correct (primes 67 to 87: 67, 71, 73, 79, 83; 69 = 3 × 23, 77 = 7 × 11, 81, 85, 87 = 3 × 29 are not; guided 37, 41, 43, 47; check 71, 73, 79). Fault (standard 3): the rectangle idea is never used in the example: it jumps to 'test each number for factors: the primes are ...' without one test, and never says why more than one row means a factor (rows × columns = the number, e.g. 77 = 7 rows of 11).",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct (primes 67 to 87: 67, 71, 73, 79, 83; 69 = 3 × 23, 77 = 7 × 11, 81, 85, 87 = 3 × 29 are not; guided 37, 41, 43, 47; check 71, 73, 79). Fault (standard 3): the rectangle idea is never used in the example: it jumps to 'test each number for factors: the primes are ...' without one test, and never says why more than one row means a factor (rows × columns = the number, e.g. 77 = 7 rows of 11)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:b2f721043a41ed351943df7ab6c62cba0c7aa7cec283fcc9a91fa6cc44027fa5"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:6bd13af41e535e5c7c0114ef529c60473f9aa6ba944fb5a4c942b6801ea3bdfb"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T07:14:56.422Z",
+     "reviewerSession": "session_014AeEbV6xbCwmVww2ygqepm"
     }
    ]
   },
