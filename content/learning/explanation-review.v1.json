@@ -62528,6 +62528,22 @@
       "author": "Claude",
       "commit": "17857c5a78d1392f1d8950b54eff4e68fae68dd7"
      }
+    },
+    {
+     "contentHash": "sha256:6feae87cd319e7a57f5870a2360cbfe361225e03eb7e155544b358a1e4b3e74d",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T18:13:21.207Z",
+      "note": "content changed: the decision on sha256:ea0f8f771678 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:ea0f8f771678756741cc347c47b04a54c89cd25d5b190ba32660f495477c674a"
     }
    ]
   },

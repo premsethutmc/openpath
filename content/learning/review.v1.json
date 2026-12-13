@@ -59305,7 +59305,7 @@
    "competency": "MATH.number.primes",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "4ec21cfc",
+   "contentHash": "90d96406",
    "state": "draft",
    "history": [
     {
@@ -59386,6 +59386,14 @@
      "role": "engineer",
      "at": "2026-12-13T15:34:51.474Z",
      "contentHash": "4ec21cfc",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-13T18:13:22.573Z",
+     "contentHash": "90d96406",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]

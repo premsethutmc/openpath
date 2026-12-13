@@ -25112,12 +25112,12 @@
        "text": [
         "Put 15 squares in rows of 5. They make a rectangle with 3 rows. Rows × squares in a row = 15, so 3 × 5 = 15.",
         "So a rectangle with more than one row shows a factor: 15 is not prime.",
-        "Try 13 squares. 2 rows leave 1 square over, and so do 3, 4, 5 and 6 rows. The only rectangle is 1 row of 13, so 13 is prime."
+        "Try 13 squares. 2, 3, 4, 5 or 6 rows always leave some squares over. The only rectangle is 1 row of 13, so 13 is prime."
        ],
        "math": [
         "3 × 5 = 15",
-        "13 = 2 × 6 + 1",
-        "13 = 3 × 4 + 1",
+        "13 = 2 × 6 + 1, 13 = 3 × 4 + 1, 13 = 4 × 3 + 1",
+        "13 = 5 × 2 + 3, 13 = 6 × 2 + 1",
         "13: only 1 row of 13"
        ],
        "widget": {
