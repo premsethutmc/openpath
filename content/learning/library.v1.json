@@ -4085,22 +4085,56 @@
      "needs": [],
      "screens": [
       {
-       "title": "Square root and denominator",
+       "title": "Why each rule",
+       "instance": "gen:aodom:0,3,-3",
        "text": [
-        "Under a square root: set the expression ≥ 0. In a denominator: set it ≠ 0. A square root in a denominator: set it > 0. Solve the condition and write the answer in interval notation."
+        "A real function can only use the x-values that give a real number. Two things break that.",
+        "A square root of a negative number is not real: no real number times itself is negative. So the expression under √ must be ≥ 0.",
+        "Division by 0 has no answer. So a denominator must be ≠ 0. A square root in a denominator needs both, so its inside must be > 0."
        ],
        "math": [
-        "Find the domain of the real function f(x) = √(3x − 3). Write it in interval notation.",
-        "The quantity under the root must be non-negative: 3x − 3 ≥ 0",
-        "The end of the interval: 3 ÷ 3 = 1",
-        "Solve the condition: x ∈ [1, ∞)"
+        "under √: expression ≥ 0",
+        "denominator: expression ≠ 0",
+        "√ in a denominator: expression > 0"
        ],
-       "role": "worked-example",
-       "instance": "gen:aodom:0,3,-3"
+       "role": "strategy"
+      },
+      {
+       "title": "√(3x − 3): every step",
+       "instance": "gen:aodom:0,3,-3",
+       "text": [
+        "Write the condition: 3x − 3 ≥ 0. Add 3 to both sides: 3x ≥ 3. Divide both sides by 3, a positive number, so the sign stays: x ≥ 1.",
+        "x = 1 is allowed, because √(3 − 3) = √0 = 0 is a real number. So 1 gets a square bracket. ∞ is not a number, so it always gets a round bracket.",
+        "A common slip is to write (1, ∞). That leaves out x = 1, where the function is 0."
+       ],
+       "math": [
+        "3x − 3 ≥ 0",
+        "3x ≥ 3",
+        "x ≥ 3 ÷ 3 = 1",
+        "f(1) = √0 = 0, so 1 is included",
+        "Domain: [1, ∞)",
+        "Slip: (1, ∞) leaves out 1"
+       ],
+       "role": "strategy"
+      },
+      {
+       "title": "A root in the denominator: round brackets",
+       "instance": "gen:aodom:3,-5,-3",
+       "text": [
+        "f(x) = 1/√(x² + 8x + 15). Here the inside must be > 0, because 0 would mean dividing by 0.",
+        "x² + 8x + 15 = (x + 3)(x + 5). It is 0 at x = −5 and x = −3, and positive outside them (try x = 0: 15 > 0. X = −4: −1 < 0).",
+        "So the domain is (−∞, −5) ∪ (−3, ∞), with round brackets at −5 and −3, because there the denominator is 0."
+       ],
+       "math": [
+        "x² + 8x + 15 = (x + 3)(x + 5) > 0",
+        "x = 0: 15 > 0; x = −4: (−1) × 1 = −1 < 0",
+        "Domain: (−∞, −5) ∪ (−3, ∞)"
+       ],
+       "role": "strategy"
       }
      ],
-     "guided": "gen:aodom:0,3,-1",
-     "check": "gen:aodom:0,3,-7:mc"
+     "guided": "gen:aodom:0,4,-10",
+     "check": "gen:aodom:0,6,-11"
     },
     {
      "id": "interval_notation",
@@ -12510,20 +12544,42 @@
      "needs": [],
      "screens": [
       {
-       "title": "The method",
+       "title": "Count each set, then multiply",
+       "role": "strategy",
+       "instance": "gen:apcartn:0,3,2,2",
        "text": [
-        "Count each set first (list it if it is in set-builder form), then multiply. A × B and B × A have the same number of pairs, but different pairs: (a, b) ≠ (b, a) unless a = b."
+        "A = {x ∈ ℤ : 0 ≤ x < 3} and B = {a, b}. List A first: 0 ≤ x includes 0, and x < 3 stops before 3. So A = {0, 1, 2}, with 3 elements.",
+        "Each element of A pairs with each element of B: 0 makes 2 pairs, 1 makes 2 and 2 makes 2. That is 2 + 2 + 2, which is 3 × 2.",
+        "So n(A × B) = n(A) × n(B) = 3 × 2 = 6.",
+        "A common slip is to include the end: {0, 1, 2, 3} has 4 elements and gives 8, which is wrong because x < 3 leaves out 3."
        ],
        "math": [
-        "A = {1, 2}, B = {a, b, c} and C = {10, 20, 30}. How many elements does A × B × C have?",
-        "Multiply: 2 × 3 × 3 = 18"
+        "A = {0, 1, 2}, n(A) = 3",
+        "2 + 2 + 2 = 3 × 2 = 6",
+        "n(A × B) = 6",
+        "Slip: 4 × 2 = 8 is wrong"
+       ]
+      },
+      {
+       "title": "(A × B) ∪ (B × A)",
+       "role": "strategy",
+       "instance": "gen:apcartn:2,6,5,0",
+       "text": [
+        "A = {1, 2, 3, 4, 5, 6} and B = {a, b, c, d, e}. A × B has 6 × 5 = 30 pairs, each with a number first.",
+        "B × A has 5 × 6 = 30 pairs, each with a letter first. So no pair is in both: (1, a) is not the same as (a, 1).",
+        "The union holds both lists: 30 + 30 = 60. A common slip is to count 30, as if A × B and B × A were the same set."
        ],
-       "role": "worked-example",
-       "instance": "gen:apcartn:1,2,3,1"
+       "math": [
+        "n(A × B) = 6 × 5 = 30",
+        "n(B × A) = 5 × 6 = 30",
+        "(1, a) ≠ (a, 1)",
+        "30 + 30 = 60",
+        "Slip: 30 is wrong"
+       ]
       }
      ],
-     "guided": "gen:apcartn:2,5,5,0",
-     "check": "gen:apcartn:0,3,4,4"
+     "guided": "gen:apcartn:0,2,5,0",
+     "check": "gen:apcartn:0,6,5,0"
     },
     {
      "id": "grid",
@@ -12532,27 +12588,113 @@
      "needs": [],
      "screens": [
       {
-       "title": "A grid of pairs",
+       "title": "List the set, then draw the grid",
+       "role": "strategy",
+       "instance": "gen:apcartn:0,2,3,2",
        "text": [
-        "Draw a grid with a row for each element of A and a column for each element of B.",
-        "Each cell is one ordered pair, so the number of cells is rows × columns."
+        "A = {x ∈ ℤ : 0 ≤ x < 2} and B = {a, b, c}. First list A: the integers from 0 (included, because of ≤) up to 2 (not included, because of <). So A = {0, 1}.",
+        "Draw a grid with a row for each element of A and a column for each element of B. Each cell is one ordered pair, such as (0, a).",
+        "Every pair of A × B is in exactly one cell, so n(A × B) is the number of cells: rows × columns = 2 × 3 = 6."
        ],
        "math": [
-        "A = {1, 2}, B = {a, b} and C = {b, c}. How many elements does (A × B) ∩ (A × C) have?",
-        "B ∩ C has 1 elements, and (A × B) ∩ (A × C) = A × (B ∩ C)",
-        "Multiply: 2 × 1 = 2"
+        "A = {0, 1}",
+        "2 rows, 3 columns",
+        "n(A × B) = 2 × 3 = 6"
        ],
        "widget": {
-        "type": "grid",
-        "rows": 2,
-        "cols": 2
-       },
+        "type": "table",
+        "head": [
+         "",
+         "a",
+         "b",
+         "c"
+        ],
+        "rows": [
+         [
+          "0",
+          "(0, a)",
+          "(0, b)",
+          "(0, c)"
+         ],
+         [
+          "1",
+          "(1, a)",
+          "(1, b)",
+          "(1, c)"
+         ]
+        ]
+       }
+      },
+      {
+       "title": "(A × B) ∩ (A × C) on the grid",
        "role": "strategy",
-       "instance": "gen:apcartn:3,2,2,1"
+       "instance": "gen:apcartn:3,3,3,1",
+       "text": [
+        "A = {1, 2, 3}, B = {a, b, c} and C = {c, d, e}. Put all the letters along the top. A × B fills the columns a, b, c and A × C fills the columns c, d, e.",
+        "A pair is in both only if its letter is in both B and C. Only column c is in both, so (A × B) ∩ (A × C) = A × (B ∩ C) = A × {c}.",
+        "B ∩ C has 1 element, so the answer is 3 × 1 = 3 pairs: (1, c), (2, c) and (3, c)."
+       ],
+       "math": [
+        "B ∩ C = {c}",
+        "(A × B) ∩ (A × C) = A × (B ∩ C)",
+        "3 × 1 = 3"
+       ],
+       "widget": {
+        "type": "table",
+        "head": [
+         "",
+         "a",
+         "b",
+         "c",
+         "d",
+         "e"
+        ],
+        "rows": [
+         [
+          "1",
+          "A × B",
+          "A × B",
+          "both",
+          "A × C",
+          "A × C"
+         ],
+         [
+          "2",
+          "A × B",
+          "A × B",
+          "both",
+          "A × C",
+          "A × C"
+         ],
+         [
+          "3",
+          "A × B",
+          "A × B",
+          "both",
+          "A × C",
+          "A × C"
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Three sets: each cell, then each element of C",
+       "role": "strategy",
+       "instance": "gen:apcartn:1,3,5,2",
+       "text": [
+        "A = {1, 2, 3}, B = {a, b, c, d, e} and C = {10, 20, 30, 40}. A × B is a grid of 3 × 5 = 15 cells.",
+        "An element of A × B × C is a cell's pair followed by one element of C. Each of the 15 cells can be followed by any of the 4 elements of C.",
+        "So n(A × B × C) = 15 × 4 = 3 × 5 × 4 = 60. A common slip is to add: 3 + 5 + 4 = 12."
+       ],
+       "math": [
+        "3 × 5 = 15 cells",
+        "15 × 4 = 60",
+        "Slip: 3 + 5 + 4 = 12 is wrong"
+       ]
       }
      ],
-     "guided": "gen:apcartn:0,3,4,1",
-     "check": "gen:apcartn:1,3,2,0:mc"
+     "guided": "gen:apcartn:0,5,5,1",
+     "check": "gen:apcartn:1,2,4,1"
     },
     {
      "id": "spot_the_mistake",
@@ -15865,23 +16007,500 @@
      "needs": [],
      "screens": [
       {
-       "title": "Horizontal lines",
+       "title": "Meets twice: not one-one; misses: not onto",
+       "role": "strategy",
+       "instance": "gen:aqonto:2,3,-3",
        "text": [
-        "Draw horizontal lines y = c for c in the codomain.",
-        "One-one: no line meets the graph twice. Onto: every such line meets it at least once."
+        "f: ℝ → ℝ, f(x) = 3x² − 3. Draw the graph and slide a horizontal line y = c up and down, for every c in the codomain.",
+        "The line y = 0 meets the graph twice: f(−1) = 3 − 3 = 0 and f(1) = 0. Two inputs give the same output, so f is not one-one.",
+        "The lowest point is −3, because 3x² is never negative. The line y = −4 never meets the graph: no x gives −4, so f is not onto ℝ.",
+        "So f is neither one-one nor onto."
        ],
        "math": [
-        "f: ℝ → ℝ is given by f(x) = −x² − 3. Which is true?",
-        "If f(x₁) = f(x₂), then not always x₁ = x₂",
-        "f(x) = y is not solvable for some y in the codomain",
-        "So f is neither one-one nor onto"
+        "f(−1) = 3 − 3 = 0 and f(1) = 0",
+        "3x² ≥ 0, so f(x) ≥ −3",
+        "−4 is never reached",
+        "neither one-one nor onto"
        ],
+       "widget": {
+        "type": "diagram",
+        "w": 300,
+        "h": 230,
+        "says": "The graph of y = 3x² − 3, a U shape whose lowest point is (0, −3). The horizontal line y = 0 meets it twice, at x = −1 and x = 1. The horizontal line y = −4 is below the lowest point and does not meet it.",
+        "parts": [
+         {
+          "p": "segment",
+          "from": [
+           78,
+           82
+          ],
+          "to": [
+           222,
+           82
+          ],
+          "arrow": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           150,
+           226
+          ],
+          "to": [
+           150,
+           10
+          ],
+          "arrow": true
+         },
+         {
+          "p": "text",
+          "at": [
+           216,
+           98
+          ],
+          "s": "x"
+         },
+         {
+          "p": "text",
+          "at": [
+           162,
+           16
+          ],
+          "s": "y"
+         },
+         {
+          "p": "curve",
+          "points": [
+           [
+            117.6,
+            22.78
+           ],
+           [
+            119.76,
+            39.69
+           ],
+           [
+            121.92,
+            55.44
+           ],
+           [
+            124.08,
+            70.02
+           ],
+           [
+            126.24,
+            83.43
+           ],
+           [
+            128.4,
+            95.68
+           ],
+           [
+            130.56,
+            106.76
+           ],
+           [
+            132.72,
+            116.68
+           ],
+           [
+            134.88,
+            125.42
+           ],
+           [
+            137.04,
+            133
+           ],
+           [
+            139.2,
+            139.42
+           ],
+           [
+            141.36,
+            144.67
+           ],
+           [
+            143.52,
+            148.75
+           ],
+           [
+            145.68,
+            151.67
+           ],
+           [
+            147.84,
+            153.42
+           ],
+           [
+            150,
+            154
+           ],
+           [
+            152.16,
+            153.42
+           ],
+           [
+            154.32,
+            151.67
+           ],
+           [
+            156.48,
+            148.75
+           ],
+           [
+            158.64,
+            144.67
+           ],
+           [
+            160.8,
+            139.42
+           ],
+           [
+            162.96,
+            133
+           ],
+           [
+            165.12,
+            125.42
+           ],
+           [
+            167.28,
+            116.68
+           ],
+           [
+            169.44,
+            106.76
+           ],
+           [
+            171.6,
+            95.68
+           ],
+           [
+            173.76,
+            83.43
+           ],
+           [
+            175.92,
+            70.02
+           ],
+           [
+            178.08,
+            55.44
+           ],
+           [
+            180.24,
+            39.69
+           ],
+           [
+            182.4,
+            22.78
+           ]
+          ],
+          "accent": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           78,
+           178
+          ],
+          "to": [
+           222,
+           178
+          ],
+          "dashed": true
+         },
+         {
+          "p": "text",
+          "at": [
+           205.2,
+           170
+          ],
+          "s": "y = −4"
+         },
+         {
+          "p": "point",
+          "at": [
+           126,
+           82
+          ],
+          "label": "−1",
+          "side": "nw"
+         },
+         {
+          "p": "point",
+          "at": [
+           174,
+           82
+          ],
+          "label": "1",
+          "side": "ne"
+         },
+         {
+          "p": "point",
+          "at": [
+           150,
+           154
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "title": "The codomain and the domain change the answer",
        "role": "strategy",
-       "instance": "gen:aqonto:2,-1,-3"
+       "instance": "gen:aqonto:3,3,2",
+       "text": [
+        "f: ℝ → [2, ∞), f(x) = 3x² + 2. Now the codomain starts at 2, the lowest point. Every line y = c with c ≥ 2 meets the graph, so f is onto.",
+        "The line y = 5 meets it twice: f(−1) = f(1) = 5. So f is onto but not one-one.",
+        "If the domain were only x ≥ 0, you would draw only the right half of the U. Then every line meets it at most once.",
+        "A common slip is to judge the whole U when the domain is [0, ∞). Look only at the part of the graph over the domain."
+       ],
+       "math": [
+        "f(x) ≥ 2 for every x, and every c ≥ 2 is reached",
+        "f(−1) = 3 + 2 = 5 and f(1) = 5",
+        "onto but not one-one"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 300,
+        "h": 220,
+        "says": "The graph of y = 3x² + 2, a U shape whose lowest point is (0, 2). The horizontal line y = 5 meets it twice, at x = −1 and x = 1. Every horizontal line at height 2 or more meets it.",
+        "parts": [
+         {
+          "p": "segment",
+          "from": [
+           90,
+           190
+          ],
+          "to": [
+           210,
+           190
+          ],
+          "arrow": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           150,
+           210
+          ],
+          "to": [
+           150,
+           30
+          ],
+          "arrow": true
+         },
+         {
+          "p": "text",
+          "at": [
+           204,
+           206
+          ],
+          "s": "x"
+         },
+         {
+          "p": "text",
+          "at": [
+           162,
+           36
+          ],
+          "s": "y"
+         },
+         {
+          "p": "curve",
+          "points": [
+           [
+            120,
+            15
+           ],
+           [
+            122,
+            32.4
+           ],
+           [
+            124,
+            48.6
+           ],
+           [
+            126,
+            63.6
+           ],
+           [
+            128,
+            77.4
+           ],
+           [
+            130,
+            90
+           ],
+           [
+            132,
+            101.4
+           ],
+           [
+            134,
+            111.6
+           ],
+           [
+            136,
+            120.6
+           ],
+           [
+            138,
+            128.4
+           ],
+           [
+            140,
+            135
+           ],
+           [
+            142,
+            140.4
+           ],
+           [
+            144,
+            144.6
+           ],
+           [
+            146,
+            147.6
+           ],
+           [
+            148,
+            149.4
+           ],
+           [
+            150,
+            150
+           ],
+           [
+            152,
+            149.4
+           ],
+           [
+            154,
+            147.6
+           ],
+           [
+            156,
+            144.6
+           ],
+           [
+            158,
+            140.4
+           ],
+           [
+            160,
+            135
+           ],
+           [
+            162,
+            128.4
+           ],
+           [
+            164,
+            120.6
+           ],
+           [
+            166,
+            111.6
+           ],
+           [
+            168,
+            101.4
+           ],
+           [
+            170,
+            90
+           ],
+           [
+            172,
+            77.4
+           ],
+           [
+            174,
+            63.6
+           ],
+           [
+            176,
+            48.6
+           ],
+           [
+            178,
+            32.4
+           ],
+           [
+            180,
+            15
+           ]
+          ],
+          "accent": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           90,
+           90
+          ],
+          "to": [
+           210,
+           90
+          ],
+          "dashed": true
+         },
+         {
+          "p": "text",
+          "at": [
+           198,
+           82
+          ],
+          "s": "y = 5"
+         },
+         {
+          "p": "point",
+          "at": [
+           130,
+           90
+          ],
+          "label": "−1",
+          "side": "nw"
+         },
+         {
+          "p": "point",
+          "at": [
+           170,
+           90
+          ],
+          "label": "1",
+          "side": "ne"
+         },
+         {
+          "p": "point",
+          "at": [
+           150,
+           150
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "title": "A straight line: each line meets it once",
+       "role": "strategy",
+       "instance": "gen:aqonto:0,-3,1",
+       "text": [
+        "f: ℝ → ℝ, f(x) = −3x + 1 is a sloping straight line. Every horizontal line meets it exactly once.",
+        "Once at most means one-one. At least once means onto. So f is one-one and onto (bijective)."
+       ],
+       "math": [
+        "each line y = c meets it once: x = (1 − c) ÷ 3",
+        "bijective"
+       ]
       }
      ],
-     "guided": "gen:aqonto:0,-1,3",
-     "check": "gen:aqonto:0,-1,0"
+     "guided": "gen:aqonto:8,-2,3",
+     "check": "gen:aqonto:4,1,-3"
     },
     {
      "id": "spot_the_mistake",
@@ -18141,21 +18760,40 @@
      "needs": [],
      "screens": [
       {
-       "title": "The method",
+       "title": "Why the probabilities add up to 1",
+       "role": "strategy",
+       "instance": "gen:ancomp:0,11,0,20",
        "text": [
-        "Add the probabilities you know (with a common denominator) and take the sum from 1."
+        "Every time, exactly one outcome happens. So the probabilities of all the outcomes add up to 1.",
+        "Either E happens or it does not, never both. So P(E) + P(not E) = 1, and P(not E) = 1 − P(E).",
+        "If P(E) = 11/20, then P(not E) = 1 − 11/20 = 20/20 − 11/20 = 9/20."
        ],
        "math": [
-        "A match can end in a win, a draw or a loss. The probability of a win is 1/4 and the probability of a draw is 2/5. What is the probability of a loss?",
-        "1/4 + 2/5 = 13/20",
-        "P(the rest) = 1 − 13/20: the probabilities of all the outcomes add up to 1"
+        "P(E) + P(not E) = 1",
+        "1 − 11/20 = 20/20 − 11/20 = 9/20"
+       ]
+      },
+      {
+       "title": "Add with one denominator, then take from 1",
+       "role": "strategy",
+       "instance": "gen:ancomp:1,11,2,14",
+       "text": [
+        "A match ends in a win, a draw or a loss. P(win) = 11/14 and P(draw) = 1/7. The loss is everything else.",
+        "To add, the fractions need the same denominator. 1/7 = 2/14: multiplying the top and bottom by 2 keeps the same value. Then 11/14 + 2/14 = 13/14.",
+        "P(loss) = 1 − 13/14 = 14/14 − 13/14 = 1/14.",
+        "A common slip is to add the tops and the bottoms: 11/14 + 1/7 = 12/21. That is not the sum, and it gives a wrong loss of 9/21."
        ],
-       "role": "worked-example",
-       "instance": "gen:ancomp:1,5,8,20"
+       "math": [
+        "1/7 = 2/14",
+        "11/14 + 2/14 = 13/14",
+        "1 − 13/14 = 14/14 − 13/14 = 1/14",
+        "P(loss) = 1/14",
+        "Slip: 11/14 + 1/7 = 12/21 is wrong, and 1 − 12/21 = 9/21"
+       ]
       }
      ],
-     "guided": "gen:ancomp:1,4,4,13",
-     "check": "gen:ancomp:1,5,4,10"
+     "guided": "gen:ancomp:1,5,9,16",
+     "check": "gen:ancomp:1,3,2,10"
     },
     {
      "id": "tickets",
@@ -22454,6 +23092,1198 @@
    }
   },
   {
+   "competency": "MATH.geometry.ceva-menelaus",
+   "title": "Ceva's and Menelaus' theorems: the missing ratio",
+   "chapter": [
+    {
+     "title": "Ceva's and Menelaus' theorems: the missing ratio",
+     "text": [
+      "Going round the triangle, the three ratios (BD/DC)(CE/EA)(AF/FB) multiply to 1, both when three lines from the corners meet at a point (Ceva) and when one straight line cuts the three sides, one of them extended (Menelaus)."
+     ],
+     "math": [
+      "In ΔABC, the lines AD, BE and CF meet at one point, with D on BC, E on CA and F on AB. BD : DC = 1 : 3 and CE : EA = 3 : 2. Find AF : FB in its simplest form.",
+      "The theorem: Ceva: (BD/DC) × (CE/EA) × (AF/FB) = 1",
+      "Top of AF/FB: 3 × 2 = 6",
+      "Bottom of AF/FB: 1 × 3 = 3",
+      "Multiply the bottoms of the given fractions: 3 × 2 = 6",
+      "Multiply their tops: 1 × 3 = 3",
+      "Find the greatest common factor: 6, 3 → 3",
+      "Divide the first part by the common factor: 6 ÷ 3 = 2",
+      "Divide the second part by the same factor: 3 ÷ 3 = 1",
+      "First term ÷ their highest common factor: 6 ÷ 3 = 2",
+      "Second term ÷ their highest common factor: 3 ÷ 3 = 1",
+      "Simplest form: 2, 1 → 2:1"
+     ],
+     "tip": "The two ratios were multiplied and the result used as AF : FB. The product of all three ratios is 1, so AF/FB is the reciprocal of that product.",
+     "role": "concept",
+     "instance": "gen:amceva:0,1,3,3,2"
+    },
+    {
+     "title": "Testing concurrency with Ceva's theorem and collinearity with Menelaus' theorem",
+     "text": [
+      "Ceva: lines AD, BE and CF from the vertices meet at one point exactly when (BD/DC)(CE/EA)(AF/FB) = 1. Menelaus: points D, E and F on the three side lines (one of them extended) lie on one straight line exactly when the same product is 1.",
+      "Go round the triangle in order (B to C, C to A, A to B), write the three ratios as fractions and multiply. A product of exactly 1 means concurrent (Ceva) or collinear (Menelaus)."
+     ],
+     "math": [
+      "In ΔABC, D, E and F lie on BC, CA and AB with BD : DC = 5 : 1, CE : EA = 4 : 5 and AF : FB = 1 : 4. Which statement is true?",
+      "Multiply the first numbers of two ratios: 5 × 4 = 20",
+      "Multiply by the third ratio's first number: 20 × 1 = 20",
+      "Multiply the second numbers of two ratios: 1 × 5 = 5",
+      "Multiply by the third ratio's second number: 5 × 4 = 20",
+      "Product of the three ratios (tops over bottoms): 20 ÷ 20 = 1",
+      "Ceva: the cevians meet at one point exactly when the product is 1"
+     ]
+    }
+   ],
+   "diagnostics": [
+    "gen:amceva:0,3,1,5,3",
+    "gen:amceva:0,4,3,1,2",
+    "gen:amceva:0,4,5,1,6"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "The method",
+       "text": [
+        "Put the two known ratios into the product, solve for AF/FB (it is the reciprocal of their product), and simplify."
+       ],
+       "math": [
+        "A straight line cuts side AB of ΔABC at F, side CA at E, and side BC extended at D. BD : DC = 3 : 2 and CE : EA = 4 : 3. Find AF : FB in its simplest form.",
+        "The theorem: Menelaus: (BD/DC) × (CE/EA) × (AF/FB) = 1",
+        "Top of AF/FB: 2 × 3 = 6",
+        "Bottom of AF/FB: 3 × 4 = 12",
+        "Multiply the bottoms of the given fractions: 2 × 3 = 6",
+        "Multiply their tops: 3 × 4 = 12",
+        "Find the greatest common factor: 6, 12 → 6",
+        "Divide the first part by the common factor: 6 ÷ 6 = 1",
+        "Divide the second part by the same factor: 12 ÷ 6 = 2",
+        "First term ÷ their highest common factor: 6 ÷ 6 = 1",
+        "Second term ÷ their highest common factor: 12 ÷ 6 = 2",
+        "Simplest form: 1, 2 → 1:2"
+       ],
+       "role": "worked-example",
+       "instance": "gen:amceva:1,3,2,4,3"
+      }
+     ],
+     "guided": "gen:amceva:1,3,2,4,5",
+     "check": "gen:amceva:0,5,2,3,4"
+    },
+    {
+     "id": "mass_points",
+     "title": "Balance the corners (mass points)",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Balance the corners (mass points)",
+       "text": [
+        "Hang weights at B and C so that D balances them: weight at B × BD = weight at C × DC.",
+        "Do the same at E for C and A. The weights at A and B then give AF : FB = weight at B : weight at A."
+       ],
+       "math": [
+        "A straight line cuts side AB of ΔABC at F, side CA at E, and side BC extended at D. BD : DC = 1 : 4 and CE : EA = 5 : 2. Find AF : FB in its simplest form.",
+        "The theorem: Menelaus: (BD/DC) × (CE/EA) × (AF/FB) = 1",
+        "Top of AF/FB: 4 × 2 = 8",
+        "Bottom of AF/FB: 1 × 5 = 5",
+        "Multiply the bottoms of the given fractions: 4 × 2 = 8",
+        "Multiply their tops: 1 × 5 = 5",
+        "Find the greatest common factor: 8, 5 → 1",
+        "Divide the first part by the common factor: 8 ÷ 1 = 8",
+        "Divide the second part by the same factor: 5 ÷ 1 = 5",
+        "Simplest form: 8, 5 → 8:5"
+       ],
+       "role": "strategy",
+       "instance": "gen:amceva:1,1,4,5,2"
+      }
+     ],
+     "guided": "gen:amceva:0,3,1,5,6",
+     "check": "gen:amceva:0,1,3,2,1:mc"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "A common wrong answer",
+       "role": "misconception",
+       "instance": "gen:amceva:1,3,2,4,1",
+       "text": [
+        "A straight line cuts side AB of ΔABC at F, side CA at E, and side BC extended at D. BD : DC = 3 : 2 and CE : EA = 4 : 1. Find AF : FB. A common wrong answer is 6:1.",
+        "The two ratios were multiplied and the result used as AF : FB. The product of all three ratios is 1, so AF/FB is the reciprocal of that product."
+       ],
+       "math": [
+        "Wrong: 3/2 × 4/1 = 6 used as AF : FB = 6 : 1"
+       ]
+      },
+      {
+       "title": "Solved correctly: go round the triangle",
+       "role": "strategy",
+       "instance": "gen:amceva:1,3,2,4,1",
+       "text": [
+        "Menelaus' theorem: going round the triangle from A to B to C and back to A, (AF/FB) × (BD/DC) × (CE/EA) = 1.",
+        "Why it is 1: draw a line through C parallel to AB, meeting the cutting line at G. Similar triangles give BD/DC = BF/CG and CE/EA = CG/AF. Multiply them: CG cancels, leaving BF/AF.",
+        "Here (BD/DC) × (CE/EA) = 3/2 × 4/1 = 6. So AF/FB × 6 = 1, and AF/FB = 1/6."
+       ],
+       "math": [
+        "(AF/FB) × (BD/DC) × (CE/EA) = 1",
+        "3/2 × 4/1 = 12/2 = 6",
+        "AF/FB × 6 = 1",
+        "AF/FB = 1/6, so AF : FB = 1 : 6"
+       ]
+      },
+      {
+       "title": "Ceva: three lines through one point, the same rule",
+       "role": "strategy",
+       "instance": "gen:amceva:0,4,5,1,2",
+       "text": [
+        "When AD, BE and CF meet at one point O, Ceva's theorem gives the same product: (AF/FB) × (BD/DC) × (CE/EA) = 1.",
+        "Why: triangles with the same height have areas in the ratio of their bases, so BD/DC = area ABO ÷ area ACO, and the same for the other two. Multiplied, the areas cancel.",
+        "BD : DC = 4 : 5 and CE : EA = 1 : 2. The product 4/5 × 1/2 = 2/5, so AF/FB = 5/2 and AF : FB = 5 : 2."
+       ],
+       "math": [
+        "4/5 × 1/2 = 4/10 = 2/5",
+        "AF/FB × 2/5 = 1",
+        "AF/FB = 5/2, so AF : FB = 5 : 2"
+       ]
+      }
+     ],
+     "guided": "gen:amceva:1,2,5,5,6",
+     "check": "gen:amceva:0,3,5,3,1:mc"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "role": "prerequisite",
+       "title": "What it uses",
+       "text": [
+        "Each step builds on another skill: Use multiplication facts; Represent and simplify ratios. If a step is slow, practise that skill first.",
+        "Then the method is: Put the two known ratios into the product, solve for AF/FB (it is the reciprocal of their product), and simplify."
+       ]
+      }
+     ],
+     "guided": "gen:amceva:0,3,1,5,4",
+     "check": "gen:amceva:1,1,4,5,6"
+    }
+   ],
+   "practice": [
+    "gen:amceva:0,4,3,1,1",
+    "gen:amceva:0,4,5,1,1:mc",
+    "gen:amceva:1,5,3,4,5",
+    "gen:ammen:1,2,1,5,4,0"
+   ],
+   "transfer": [
+    "gen:amceva:0,4,3,1,6:w"
+   ],
+   "retention": [
+    "gen:amceva:0,3,1,5,2",
+    "gen:ammen:0,5,1,4,5,0"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "amceva",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "amceva",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ammen",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "amceva",
+    "seed": [
+     0,
+     1,
+     3,
+     3,
+     2
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:amceva:0,1,3,3,2",
+     "gen:amceva:1,3,2,4,1",
+     "gen:amceva:1,3,2,4,3"
+    ]
+   }
+  },
+  {
+   "competency": "MATH.coordinate.straight-lines",
+   "title": "The equation of a line through two points",
+   "chapter": [
+    {
+     "title": "The equation of a line through two points",
+     "text": [
+      "A straight line has the same slope everywhere, so the slope from the two given points fixes its direction, and either point fixes its position."
+     ],
+     "math": [
+      "Find the equation of the straight line through A(−1, −5) and B(4, 5). Write it as y = mx + c and type the right-hand side (for example 2x − 3).",
+      "Rise: y₂ − y₁ = 5 − (−5) = 10",
+      "Run: x₂ − x₁ = 4 − (−1) = 5",
+      "Slope m = (y₂ − y₁)/(x₂ − x₁) = 10/5 = 2",
+      "m × x₁ = 2 × (−1) = −2",
+      "c = y₁ − m·x₁ = −5 − (−2) = −3",
+      "Put A into y = mx + c: c = y₁ − m·x₁ = −3",
+      "So y = 2x − 3"
+     ],
+     "tip": "The slope was found as (change in x)/(change in y); slope is rise over run, (y₂ − y₁)/(x₂ − x₁).",
+     "role": "concept",
+     "instance": "gen:asline:-1,-5,4,5"
+    },
+    {
+     "title": "The perpendicular distance from a point to a line",
+     "text": [
+      "The shortest way from a point to a line is along the perpendicular. Its length is |ax₀ + by₀ + c| divided by √(a² + b²), the length of the normal vector (a, b).",
+      "Substitute the point into ax + by + c, take the absolute value, and divide by √(a² + b²). Simplify the surd."
+     ],
+     "math": [
+      "Find the perpendicular distance from the point (0, 0) to the line 3x + 5y + 4 = 0.",
+      "ax₀ + by₀ = 0 + 0 = 0",
+      "ax₀ + by₀ + c = 0 + 4 = 4",
+      "Put the point into ax + by + c: 4",
+      "a² = 3 × 3 = 9",
+      "b² = 5 × 5 = 25",
+      "a² + b² = 9 + 25 = 34",
+      "√(a² + b²) = √34",
+      "Distance = |ax₀ + by₀ + c|/√(a² + b²) = 2√34/17"
+     ]
+    },
+    {
+     "title": "The distance between two parallel lines",
+     "text": [
+      "Parallel lines can be written with the same x and y coefficients. Then they differ only in the constant, and the gap between them is |c₁ − c₂|/√(a² + b²).",
+      "Divide one equation so the x and y coefficients match the other, then use |c₁ − c₂|/√(a² + b²)."
+     ],
+     "math": [
+      "Find the distance between the parallel lines y + 5 = 0 and y + 11 = 0.",
+      "The x and y coefficients already match: y + 11 = 0",
+      "Distance = |c₁ − c₂|/√(a² + b²) = 6/√1 = 6"
+     ]
+    },
+    {
+     "title": "The angle between two lines in general form",
+     "text": [
+      "The angle between two lines is the difference of their inclinations, so tan θ = (m₁ − m₂)/(1 + m₁m₂) from the subtraction formula for tan. The absolute value gives the acute angle.",
+      "Find each slope as −a/b, then work out |(m₁ − m₂)/(1 + m₁m₂)|."
+     ],
+     "math": [
+      "Find tan θ, where θ is the acute angle between the lines 5x + 4y − 4 = 0 and −x + y + 4 = 0.",
+      "Work out 0 − 5 = −5.",
+      "Work out 0 − −1 = 1.",
+      "Work out −5 ÷ 4 = −1.25.",
+      "Work out 1 ÷ 1 = 1.",
+      "Work out −5 × 1 = −5.",
+      "Work out 1 × 4 = 4.",
+      "Work out −5 − 4 = −9.",
+      "Work out 4 × 1 = 4.",
+      "Work out −5 × 1 = −5.",
+      "Work out 4 + −5 = −1.",
+      "Work out −9 ÷ −1 = 9.",
+      "Take the magnitude of the tangent ratio: 9."
+     ]
+    },
+    {
+     "title": "Parallel, perpendicular or neither",
+     "text": [
+      "The slope of ax + by + c = 0 is −a/b. Parallel lines have equal slopes. Perpendicular lines have slopes whose product is −1.",
+      "Find both slopes (or test a₁b₂ − a₂b₁ = 0 for parallel and a₁a₂ + b₁b₂ = 0 for perpendicular, which also works for vertical lines)."
+     ],
+     "math": [
+      "Are the lines 6x − y + 3 = 0 and 6x − y − 3 = 0 parallel, perpendicular, or neither?",
+      "a₁ × b₂ = 6 × (−1) = −6",
+      "a₂ × b₁ = 6 × (−1) = −6",
+      "a₁b₂ − a₂b₁ = −6 − (−6) = 0",
+      "a₁b₂ − a₂b₁ = 0 (0 means parallel)",
+      "a₁ × a₂ = 6 × 6 = 36",
+      "b₁ × b₂ = −1 × (−1) = 1",
+      "a₁a₂ + b₁b₂ = 36 + 1 = 37",
+      "a₁a₂ + b₁b₂ = 37 (0 means perpendicular)",
+      "So the lines are parallel"
+     ]
+    },
+    {
+     "title": "Slope from the inclination, and the inclination from the slope",
+     "text": [
+      "The inclination θ of a line is the angle it makes with the positive x-axis (0° ≤ θ < 180°). Its slope is m = tan θ. Upward lines have acute θ and positive slope. Downward lines have obtuse θ and negative slope.",
+      "Slope from the angle: m = tan θ (exact values for 30°, 45°, 60° and their supplements). Angle from the slope: find the acute angle with tan = |m|, and use 180° minus it when m is negative. Then y − y₁ = m(x − x₁)."
+     ],
+     "math": [
+      "A straight line has slope √3/3. Find its inclination θ in degrees (0° ≤ θ < 180°).",
+      "tan θ = √3/3 with 0° ≤ θ < 180° gives θ = 30°"
+     ]
+    },
+    {
+     "title": "Collinear points by equal slopes",
+     "text": [
+      "Three points lie on one straight line exactly when the slope from the first to the second equals the slope from the first to the third (or from the second to the third).",
+      "Work out the slope of AB, write the slope of AC with k in it, set them equal and solve for k."
+     ],
+     "math": [
+      "The points A(3, 2), B(5, 0) and C(0, k) are collinear. Using slopes, find k.",
+      "Rise: y₂ − y₁ = 0 − 2 = −2",
+      "Run: x₂ − x₁ = 5 − 3 = 2",
+      "Slope of AB = −2/2 = −1",
+      "Run from A to C: x₃ − x₁ = 0 − 3 = −3",
+      "Rise from A to C: m × (x₃ − x₁) = −1 × (−3) = 3",
+      "k = y₁ + rise from A to C = 2 + 3 = 5",
+      "Collinear points give equal slopes: slope AC = slope AB, so k = 5"
+     ]
+    },
+    {
+     "title": "Equations of lines in point–slope, intercept and normal form, and lines parallel to the axes",
+     "text": [
+      "A line is fixed by a point and a slope (y − y₁ = m(x − x₁)), by its intercepts (x/a + y/b = 1), or by the length p and direction ω of the perpendicular from the origin (x cos ω + y sin ω = p). Lines parallel to the axes are simply x = k or y = k.",
+      "Pick the form that matches the data, put the numbers in, and rearrange to y = mx + c (or read off k for a line parallel to an axis)."
+     ],
+     "math": [
+      "The segment of a line between the coordinate axes is bisected at the point (3, 2). Find the equation of the line. Write it as y = mx + c and type the right-hand side.",
+      "Use x/a + y/b = 1 with a, b twice the coordinates",
+      "So the answer is −(2/3)x + 4"
+     ]
+    },
+    {
+     "title": "The parametric form of a line: the point at a given distance",
+     "text": [
+      "Every point of the line through (x₁, y₁) with inclination θ can be written as x = x₁ + r cos θ, y = y₁ + r sin θ, where r is the signed distance from (x₁, y₁) along the line.",
+      "Write cos θ and sin θ, put them into the parametric equations, then substitute the given r (negative r goes the other way)."
+     ],
+     "math": [
+      "A line passes through A(−4, −2) and makes an angle θ with the positive x-axis, where cos θ = −3/5 and sin θ = 4/5. Write its parametric equations x = x₁ + r cos θ, y = y₁ + r sin θ (r is the signed distance from A) and find the point with r = −5. Type it as (x, y).",
+      "Parametric form: x = −4 + r(−3/5), y = −2 + r(4/5)",
+      "Horizontal change = −5 × (−3/5) = 3",
+      "Vertical change = −5 × 4/5 = −4",
+      "Put r = −5: (−1, −6)"
+     ]
+    },
+    {
+     "title": "From the general form Ax + By + C = 0: slope, intercepts, normal form, parallel and perpendicular lines",
+     "text": [
+      "Ax + By + C = 0 can be rewritten as y = −(A/B)x − C/B (slope and y-intercept), as x/(−C/A) + y/(−C/B) = 1 (intercepts), or, dividing by ∓√(A² + B²), as x cos ω + y sin ω = p with p > 0. Parallel lines share A : B. Perpendicular slopes multiply to −1.",
+      "Make y the subject to read the slope and y-intercept. Move C across and divide to get the intercept form. Divide by √(A² + B²), with the sign chosen to make the right-hand side positive, for the normal form."
+     ],
+     "math": [
+      "Write the line 3x − y − 5 = 0 in intercept form x/a + y/b = 1. What is its x-intercept a?",
+      "Rearrange: y = 3x − 5",
+      "x-intercept = −C ÷ A = 5 ÷ 3 = 5/3",
+      "So the answer is 5/3"
+     ]
+    },
+    {
+     "title": "Are two points on the same side of a line?",
+     "text": [
+      "A line ax + by + c = 0 splits the plane into two half-planes: on one side ax + by + c is positive, on the other negative, and on the line it is zero.",
+      "Put each point into ax + by + c. Same signs: the same side. Opposite signs: opposite sides. Zero: the point is on the line."
+     ],
+     "math": [
+      "Where do the points P(−3, −2) and Q(−4, 3) lie relative to the line 2x − 2y − 1 = 0?",
+      "Put P and Q into the left-hand side: −3 and −15",
+      "Same signs: the same side (option B)"
+     ]
+    },
+    {
+     "title": "A line through the point of intersection of two given lines",
+     "text": [
+      "For any λ, L₁ + λL₂ = 0 is a straight line through the point where L₁ = 0 and L₂ = 0 meet. One more condition (a point, or a slope) picks out the value of λ.",
+      "Either solve L₁ = 0 and L₂ = 0 for the point of intersection and use the condition, or write L₁ + λL₂ = 0, apply the condition to find λ, and simplify."
+     ],
+     "math": [
+      "Find the equation of the line through the point of intersection of x + y + 4 = 0 and 3x − 2y − 3 = 0 that passes through (3, −1). (You may use the family L₁ + λL₂ = 0.) Write it as y = mx + c and type the right-hand side.",
+      "L₁ + λL₂ = 0 passes through the intersection for every λ",
+      "Use the condition: the condition fixes λ; the line passes through (−1, −3)",
+      "Slope of the line = 2 ÷ 4 = 1/2",
+      "m × x₁ = 1/2 × (−1) = −1/2",
+      "c = y₁ − m·x₁ = −3 − (−1/2) = −5/2",
+      "y = (1/2)x − 5/2"
+     ]
+    }
+   ],
+   "diagnostics": [
+    "gen:asline:-4,5,-2,2",
+    "gen:asline:-5,-5,-3,3",
+    "gen:asline:-4,2,-1,0"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [
+      "gen:aiint:5,-5,1"
+     ],
+     "screens": [
+      {
+       "title": "The method",
+       "text": [
+        "Find m = (y₂ − y₁)/(x₂ − x₁), then use y − y₁ = m(x − x₁) and rearrange to y = mx + c."
+       ],
+       "math": [
+        "Find the equation of the straight line through A(1, 5) and B(3, 4). Write it as y = mx + c and type the right-hand side (for example 2x − 3).",
+        "Rise: y₂ − y₁ = 4 − 5 = −1",
+        "Run: x₂ − x₁ = 3 − 1 = 2",
+        "Slope m = (y₂ − y₁)/(x₂ − x₁) = −1/2 = −1/2",
+        "m × x₁ = −1/2 × 1 = −1/2",
+        "c = y₁ − m·x₁ = 5 − (−1/2) = 11/2",
+        "Put A into y = mx + c: c = y₁ − m·x₁ = 11/2",
+        "So y = −(1/2)x + 11/2"
+       ],
+       "role": "worked-example",
+       "instance": "gen:asline:1,5,3,4"
+      }
+     ],
+     "guided": "gen:asline:-5,-1,6,-3",
+     "check": "gen:asline:-2,0,6,4"
+    },
+    {
+     "id": "two_point",
+     "title": "Two-point form",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Two-point form",
+       "text": [
+        "Write (y − y₁)/(y₂ − y₁) = (x − x₁)/(x₂ − x₁).",
+        "Cross-multiply and make y the subject."
+       ],
+       "math": [
+        "Find the equation of the straight line through A(−1, −2) and B(2, 6). Write it as y = mx + c and type the right-hand side (for example 2x − 3).",
+        "Rise: y₂ − y₁ = 6 − (−2) = 8",
+        "Run: x₂ − x₁ = 2 − (−1) = 3",
+        "Slope m = (y₂ − y₁)/(x₂ − x₁) = 8/3 = 8/3",
+        "m × x₁ = 8/3 × (−1) = −8/3",
+        "c = y₁ − m·x₁ = −2 − (−8/3) = 2/3",
+        "Put A into y = mx + c: c = y₁ − m·x₁ = 2/3",
+        "So y = (8/3)x + 2/3"
+       ],
+       "widget": {
+        "type": "plane",
+        "points": [
+         [
+          -1,
+          -2,
+          "A"
+         ],
+         [
+          2,
+          6,
+          "B"
+         ]
+        ],
+        "segments": [
+         [
+          [
+           -1,
+           -2
+          ],
+          [
+           2,
+           6
+          ]
+         ]
+        ],
+        "range": 7
+       },
+       "role": "strategy",
+       "instance": "gen:asline:-1,-2,2,6"
+      }
+     ],
+     "guided": "gen:asline:-3,-2,5,1",
+     "check": "gen:asline:-6,6,3,3:mc"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "A common wrong answer",
+       "role": "misconception",
+       "instance": "gen:asline:-2,5,-1,-5",
+       "text": [
+        "Find the equation of the straight line through A(−2, 5) and B(−1, −5), as y = mx + c. A common wrong answer is −(1/10)x + 24/5.",
+        "The slope was found as (change in x)/(change in y). Slope is rise over run, (y₂ − y₁)/(x₂ − x₁)."
+       ],
+       "math": [
+        "Wrong: slope = (−1 − (−2)) ÷ (−5 − 5) = −1/10"
+       ]
+      },
+      {
+       "title": "Solved correctly",
+       "role": "strategy",
+       "instance": "gen:asline:-2,5,-1,-5",
+       "text": [
+        "Rise: the y values, −5 − 5 = −10. Run: the x values in the same order, −1 − (−2) = 1. So the slope m = −10 ÷ 1 = −10.",
+        "The line passes through A(−2, 5), so x = −2 and y = 5 must fit y = −10x + c. That gives 5 = 20 + c, so c = −15.",
+        "Check with B(−1, −5): −10 × (−1) − 15 = 10 − 15 = −5. It fits, so the line is y = −10x − 15."
+       ],
+       "math": [
+        "m = (−5 − 5) ÷ (−1 − (−2)) = −10 ÷ 1 = −10",
+        "5 = −10 × (−2) + c = 20 + c",
+        "c = 5 − 20 = −15",
+        "Check: −10 × (−1) − 15 = −5",
+        "y = −10x − 15"
+       ]
+      }
+     ],
+     "guided": "gen:asline:1,-5,2,4",
+     "check": "gen:asline:-1,5,2,-5"
+    }
+   ],
+   "practice": [
+    "gen:asline:-3,-5,1,5",
+    "gen:asline:2,3,3,2:mc",
+    "gen:asline:-6,-5,-1,-4",
+    "gen:asperpd:2,5,-9,-3,-1",
+    "gen:asparld:4,3,-6,2,-7",
+    "gen:aslang:5,2,-5,4",
+    "gen:aspar:1,-4,-2,-1",
+    "gen:asslope:1,0,-2,2",
+    "gen:ascoll:-1,-2,2,-4,-5",
+    "gen:aslineq:2,3,-2,0,0",
+    "gen:aslinpar:-4,4,4,1",
+    "gen:asgenf:4,2,-1,-6,1",
+    "gen:asside:0,1,-4,5,9",
+    "gen:asfam:-1,2,0,8,2,6"
+   ],
+   "transfer": [
+    "gen:asline:-4,-3,0,-5:w",
+    "gen:asperpd:2,2,-9,-2,2:w",
+    "gen:asparld:5,1,5,2,-12:w"
+   ],
+   "retention": [
+    "gen:asline:-6,-4,-4,5",
+    "gen:asperpd:2,-2,3,-4,-4:mc"
+   ],
+   "probes": [
+    "gen:aiint:5,-5,1"
+   ],
+   "pool": {
+    "family": "asline",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "asline",
+     "version": "1.0.0"
+    },
+    {
+     "family": "asperpd",
+     "version": "1.0.0"
+    },
+    {
+     "family": "asparld",
+     "version": "1.0.0"
+    },
+    {
+     "family": "aslang",
+     "version": "1.0.0"
+    },
+    {
+     "family": "aspar",
+     "version": "1.0.0"
+    },
+    {
+     "family": "asslope",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ascoll",
+     "version": "1.0.0"
+    },
+    {
+     "family": "aslineq",
+     "version": "1.0.0"
+    },
+    {
+     "family": "aslinpar",
+     "version": "1.0.0"
+    },
+    {
+     "family": "asgenf",
+     "version": "1.0.0"
+    },
+    {
+     "family": "asside",
+     "version": "1.0.0"
+    },
+    {
+     "family": "asfam",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "asline",
+    "seed": [
+     -1,
+     -5,
+     4,
+     5
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:asline:-1,-5,4,5",
+     "gen:asline:-2,5,-1,-5",
+     "gen:asline:1,5,3,4"
+    ]
+   }
+  },
+  {
+   "competency": "MATH.number.addition-regroup",
+   "title": "Adding two-digit numbers with regrouping",
+   "chapter": [
+    {
+     "title": "Adding two-digit numbers with regrouping",
+     "text": [
+      "Ten ones make one ten. When the ones add up to 10 or more, swap ten of them for a ten."
+     ],
+     "math": [
+      "36 + 24 = ?",
+      "Ones: 6 + 4 = 10",
+      "10 ones = 1 ten and 0 ones: carry the ten",
+      "Tens: 3 + 2 + 1 carried = 6 tens"
+     ],
+     "widget": {
+      "type": "blocks",
+      "hundreds": 0,
+      "tens": 5,
+      "ones": 10
+     },
+     "tip": "All of 10 was written in the ones place; 10 is 1 ten and 0 ones.",
+     "role": "concept",
+     "instance": "gen:addr:36,24"
+    },
+    {
+     "title": "Adding two-digit numbers without regrouping, and totals up to 200",
+     "text": [
+      "Adding tens to tens and ones to ones works because each digit counts a different place. When the ones stay under 10, nothing needs to be regrouped.",
+      "Split both numbers into tens and ones, add the tens, add the ones, and put them together. On a number line, jump the tens first, then the ones."
+     ],
+     "math": [
+      "54 + 74 = ?",
+      "Tens: 50 + 70 = 120",
+      "Ones: 4 + 4 = 8",
+      "120 + 8 = 128"
+     ],
+     "widget": {
+      "type": "numberline",
+      "from": 54,
+      "to": 128,
+      "step": 10,
+      "jumps": [
+       [
+        54,
+        124
+       ],
+       [
+        124,
+        128
+       ]
+      ]
+     }
+    }
+   ],
+   "diagnostics": [
+    "gen:addr:66,15",
+    "gen:addr:19,37",
+    "gen:addr:36,18"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [
+      "gen:aatens:5,10"
+     ],
+     "screens": [
+      {
+       "title": "The method",
+       "text": [
+        "Add the ones first. If there are 10 or more, carry 1 ten to the tens column. Then add the tens, including the carried ten."
+       ],
+       "math": [
+        "56 + 35 = ?",
+        "Ones: 6 + 5 = 11",
+        "11 ones = 1 ten and 1 one: carry the ten",
+        "Tens: 5 + 3 + 1 carried = 9 tens"
+       ],
+       "widget": {
+        "type": "blocks",
+        "hundreds": 0,
+        "tens": 8,
+        "ones": 11
+       },
+       "role": "worked-example",
+       "instance": "gen:addr:56,35"
+      }
+     ],
+     "guided": "gen:addr:66,27",
+     "check": "gen:addr:11,29",
+     "scope": {
+      "family": "addr",
+      "subSkill": "addition-regroup.carrying@1"
+     }
+    },
+    {
+     "id": "make_ten",
+     "title": "Make a ten first",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Make a ten first",
+       "text": [
+        "Break the second number to make a ten with the first. 38 + 25 = 38 + 2 + 23 = 40 + 23.",
+        "A round number of tens is easy to add to."
+       ],
+       "math": [
+        "66 + 24 = ?",
+        "Ones: 6 + 4 = 10",
+        "10 ones = 1 ten and 0 ones: carry the ten",
+        "Tens: 6 + 2 + 1 carried = 9 tens"
+       ],
+       "widget": {
+        "type": "numberline",
+        "from": 66,
+        "to": 90,
+        "jumps": [
+         [
+          66,
+          70
+         ],
+         [
+          70,
+          90
+         ]
+        ]
+       },
+       "role": "strategy",
+       "instance": "gen:addr:66,24"
+      }
+     ],
+     "guided": "gen:addr:56,38",
+     "check": "gen:addr:19,28:mc",
+     "scope": {
+      "family": "addr",
+      "subSkill": "addition-regroup.carrying@1"
+     }
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "role": "misconception",
+       "instance": "gen:addr:11,19",
+       "title": "A common wrong answer",
+       "text": [
+        "A question: “11 + 19 = ?” A common wrong answer is 210.",
+        "All of 10 was written in the ones place; 10 is 1 ten and 0 ones."
+       ],
+       "math": [
+        "Not 210, but 30"
+       ]
+      }
+     ],
+     "guided": "gen:addr:66,25",
+     "check": "gen:addr:66,17:mc",
+     "scope": {
+      "family": "addr",
+      "subSkill": "addition-regroup.carrying@1"
+     }
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Two things you already know",
+       "role": "prerequisite",
+       "instance": "gen:addr:56,29",
+       "text": [
+        "Adding with a carry uses two things you already know.",
+        "First, adding two small numbers, like 6 + 9 = 15.",
+        "Second, 10 ones make 1 ten. So 15 ones is the same as 1 ten and 5 ones.",
+        "In 56 + 29, add the ones: 6 + 9 = 15. Write 5 ones and carry the 1 ten.",
+        "Then add the tens: 5 + 2 + 1 = 8 tens. So 56 + 29 = 85.",
+        "A common slip is to forget the carried ten. That gives 75, not 85.",
+        "If 6 + 9 feels slow, practise adding small numbers first."
+       ],
+       "math": [
+        "6 + 9 = 15",
+        "15 ones = 1 ten and 5 ones",
+        "5 + 2 + 1 = 8 tens",
+        "56 + 29 = 85",
+        "Slip: 75 is wrong"
+       ],
+       "widget": {
+        "type": "blocks",
+        "hundreds": 0,
+        "tens": 7,
+        "ones": 15
+       }
+      }
+     ],
+     "guided": "gen:addr:19,26",
+     "check": "gen:addr:36,28"
+    }
+   ],
+   "practice": [
+    "gen:addr:76,16",
+    "gen:addr:76,17:mc",
+    "gen:addr:38,59",
+    "gen:aeaddn:1,54,82"
+   ],
+   "transfer": [
+    "gen:addr:19,25:w",
+    "gen:aeaddn:1,46,62:w"
+   ],
+   "retention": [
+    "gen:addr:66,26",
+    "gen:aeaddn:1,54,62:mc"
+   ],
+   "probes": [
+    "gen:aatens:5,10"
+   ],
+   "pool": {
+    "family": "addr",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "addr",
+     "version": "1.0.0"
+    },
+    {
+     "family": "aeaddn",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "addr",
+    "seed": [
+     36,
+     24
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:addr:36,24",
+     "gen:addr:11,19",
+     "gen:addr:56,35"
+    ]
+   }
+  },
+  {
+   "competency": "MATH.number.square-roots",
+   "title": "The square root of a perfect square",
+   "chapter": [
+    {
+     "title": "The square root of a perfect square",
+     "text": [
+      "√25 is the number that, multiplied by itself, makes 25.",
+      "So we look for the whole number whose square is 25."
+     ],
+     "math": [
+      "√25 = ?",
+      "5 × 5 = 25"
+     ],
+     "tip": "The number was squared; the square root goes the other way.",
+     "role": "concept",
+     "instance": "gen:root:5",
+     "textFrom": "instance"
+    },
+    {
+     "title": "Is it a perfect square? Last digits of squares",
+     "text": [
+      "The last digit of a square depends only on the last digit of the number, and a square can only end in zero, one, four, five, six or nine. So a number ending in two, three, seven or eight is never a perfect square. A number ending in another digit may or may not be one.",
+      "Rule out the numbers ending in two, three, seven or eight. For the others, find the two neighbouring squares the number lies between. A perfect square must be one of them exactly."
+     ],
+     "math": [
+      "Without working out the whole square, which digit does 12² end in?",
+      "The last digit of 2 × 2 = 4",
+      "So the answer is option A: 4"
+     ],
+     "role": "worked-example",
+     "instance": "gen:ahpsq:1,12"
+    },
+    {
+     "title": "The square root of a non-square, to one decimal place",
+     "text": [
+      "A non-square has a square root between two whole numbers that never ends as a decimal. The long-division method finds its digits one at a time. One more digit than needed lets you round.",
+      "Pair the digits from the decimal point and use the long-division method to two decimal places, then round to one. Check: the square of your answer should be close to the number."
+     ],
+     "math": [
+      "Find √63 correct to one decimal place (use the long-division method, or squaring to check).",
+      "Pair the digits from the decimal point: 63 . 00 00; 7 × 7 = 49 is the largest square up to 63: digit 7, remainder 14; bring down 00 to make 1400; double 7 is 14, and 149 × 9 = 1341 is the largest that fits: digit 9, remainder 59; bring down 00 to make 5900; double 79 is 158, and 1583 × 3 = 4749 is the largest that fits: digit 3, remainder 1151. So √63 = 7.93 to two decimal places",
+      "Rounded to one decimal place: 7.9"
+     ],
+     "role": "worked-example",
+     "instance": "gen:ahsqd:63"
+    },
+    {
+     "title": "Square root of a larger perfect square or decimal",
+     "text": [
+      "In a perfect square every prime factor appears an even number of times, so the primes split into equal pairs. The square root takes one prime from each pair.",
+      "Write the number as a product of primes, group equal primes in pairs and multiply one prime from each pair. For a decimal, find the root without the point, then give the answer half as many decimal places."
+     ],
+     "math": [
+      "Find √3.24.",
+      "3.24 = 324 ÷ 100, so find √324 first",
+      "324 = 2 × 2 × 3 × 3 × 3 × 3",
+      "Take one prime from each pair: 2 × 3 × 3 = 18",
+      "√100 = 10, so divide by 10: 1.8"
+     ],
+     "role": "worked-example",
+     "instance": "gen:aksqf:1,18"
+    },
+    {
+     "title": "Between which two whole numbers a square root lies",
+     "text": [
+      "If a² < N < (a + 1)², then a < √N < a + 1, because bigger numbers have bigger square roots.",
+      "Square the whole numbers one after another until a square passes the number. The two whole numbers whose squares lie just below and just above it are the answer."
+     ],
+     "math": [
+      "√183 lies between two consecutive whole numbers. Which two? Give the answer as (smaller, larger), for example (40, 41).",
+      "13² = 169, which is less than the number",
+      "14² = 196, which is more than the number",
+      "So the square root lies between 13 and 14: (13, 14)"
+     ],
+     "widget": {
+      "type": "numberline",
+      "from": 169,
+      "to": 196,
+      "marks": [
+       183
+      ]
+     },
+     "role": "worked-example",
+     "instance": "gen:aksqe:183"
+    },
+    {
+     "title": "How many numbers lie between two consecutive squares",
+     "text": [
+      "(n + 1)² − n² = 2n + 1, so the jump from one square to the next is 2n + 1, and the numbers strictly between them are 2n.",
+      "Use the pattern: between n² and (n + 1)² there are 2n whole numbers. Check it on a small case: list the numbers between two small neighbouring squares and count them."
+     ],
+     "math": [
+      "How many whole numbers lie between 24² and 25², not counting these two squares?",
+      "The bigger square: 25² = 25 × 25 = 625",
+      "The smaller square: 24² = 24 × 24 = 576",
+      "Bigger square take away smaller square: 625 − 576 = 49",
+      "Leave out the square at the end: 49 − 1 = 48"
+     ],
+     "role": "worked-example",
+     "instance": "gen:aksqb:24"
+    }
+   ],
+   "diagnostics": [
+    "gen:root:16",
+    "gen:root:50",
+    "gen:root:34"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "The last digit gives two choices",
+       "role": "strategy",
+       "instance": "gen:root:57",
+       "text": [
+        "Find √3249. The last digit of a square comes only from the last digit of the number squared. 3249 ends in 9.",
+        "Only 3 × 3 = 9 and 7 × 7 = 49 end in 9. So the root ends in 3 or 7.",
+        "50² = 2500 and 60² = 3600, and 3249 is between them. So the root is between 50 and 60: it is 53 or 57.",
+        "To choose, try the middle: 55² = 3025. 3249 is more than 3025, so the root is more than 55. It is 57.",
+        "Check: 57² = 3249."
+       ],
+       "math": [
+        "3 × 3 = 9, 7 × 7 = 49",
+        "50² = 2500, 60² = 3600",
+        "53 or 57",
+        "55² = 3025, and 3249 > 3025",
+        "√3249 = 57",
+        "Check: 57 × 57 = 3249"
+       ],
+       "widget": {
+        "type": "table",
+        "head": [
+         "last digit",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9"
+        ],
+        "rows": [
+         [
+          "of its square",
+          "1",
+          "4",
+          "9",
+          "6",
+          "5",
+          "6",
+          "9",
+          "4",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Always test the middle",
+       "role": "strategy",
+       "instance": "gen:root:46",
+       "text": [
+        "Find √2116. It ends in 6, and 4 × 4 = 16 and 6 × 6 = 36 end in 6, so the root ends in 4 or 6.",
+        "40² = 1600 and 50² = 2500, so the root is 44 or 46. 45² = 2025, and 2116 is more than that, so the root is 46.",
+        "A common slip is to take the first choice, 44, without testing 45². Then 44² = 1936, not 2116: if your check fails, take the other choice."
+       ],
+       "math": [
+        "4 × 4 = 16, 6 × 6 = 36",
+        "40² = 1600, 50² = 2500",
+        "45² = 2025, and 2116 > 2025",
+        "√2116 = 46",
+        "Slip: 44² = 1936 is not 2116"
+       ]
+      }
+     ],
+     "guided": "gen:root:27",
+     "check": "gen:root:58"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "role": "misconception",
+       "instance": "gen:root:32",
+       "title": "A common wrong answer",
+       "text": [
+        "A question: “√1024 = ?” A common wrong answer is 512.",
+        "The number was halved. The square root is the number that multiplied by itself gives it."
+       ],
+       "math": [
+        "Not 512, but 32"
+       ]
+      }
+     ],
+     "guided": "gen:root:54",
+     "check": "gen:root:42:mc"
+    }
+   ],
+   "practice": [
+    "gen:root:30",
+    "gen:root:55:mc",
+    "gen:root:31",
+    "gen:ahpsq:1,73",
+    "gen:ahsqd:132",
+    "gen:aksqf:1,32",
+    "gen:aksqe:458",
+    "gen:aksqb:54"
+   ],
+   "transfer": [
+    "gen:root:56:mc",
+    "gen:ahsqd:153:w",
+    "gen:aksqf:1,35:w"
+   ],
+   "retention": [
+    "gen:root:100",
+    "gen:ahpsq:1,71"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "root",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "root",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ahpsq",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ahsqd",
+     "version": "1.0.0"
+    },
+    {
+     "family": "aksqf",
+     "version": "1.0.0"
+    },
+    {
+     "family": "aksqe",
+     "version": "1.0.0"
+    },
+    {
+     "family": "aksqb",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@1+teaching-contract@1",
+    "family": "root",
+    "seed": [
+     5
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:root:5",
+     "gen:root:32",
+     "gen:root:53"
+    ]
+   }
+  },
+  {
    "competency": "MATH.algebra.variables",
    "title": "The value of y = mx + c for a given x",
    "chapter": [
@@ -23784,229 +25614,6 @@
    }
   },
   {
-   "competency": "MATH.number.square-roots",
-   "title": "The square root of a perfect square",
-   "chapter": [
-    {
-     "title": "The square root of a perfect square",
-     "text": [
-      "√25 is the number that, multiplied by itself, makes 25.",
-      "So we look for the whole number whose square is 25."
-     ],
-     "math": [
-      "√25 = ?",
-      "5 × 5 = 25"
-     ],
-     "tip": "The number was squared; the square root goes the other way.",
-     "role": "concept",
-     "instance": "gen:root:5",
-     "textFrom": "instance"
-    },
-    {
-     "title": "Is it a perfect square? Last digits of squares",
-     "text": [
-      "The last digit of a square depends only on the last digit of the number, and a square can only end in zero, one, four, five, six or nine. So a number ending in two, three, seven or eight is never a perfect square. A number ending in another digit may or may not be one.",
-      "Rule out the numbers ending in two, three, seven or eight. For the others, find the two neighbouring squares the number lies between. A perfect square must be one of them exactly."
-     ],
-     "math": [
-      "Without working out the whole square, which digit does 12² end in?",
-      "The last digit of 2 × 2 = 4",
-      "So the answer is option A: 4"
-     ],
-     "role": "worked-example",
-     "instance": "gen:ahpsq:1,12"
-    },
-    {
-     "title": "The square root of a non-square, to one decimal place",
-     "text": [
-      "A non-square has a square root between two whole numbers that never ends as a decimal. The long-division method finds its digits one at a time. One more digit than needed lets you round.",
-      "Pair the digits from the decimal point and use the long-division method to two decimal places, then round to one. Check: the square of your answer should be close to the number."
-     ],
-     "math": [
-      "Find √63 correct to one decimal place (use the long-division method, or squaring to check).",
-      "Pair the digits from the decimal point: 63 . 00 00; 7 × 7 = 49 is the largest square up to 63: digit 7, remainder 14; bring down 00 to make 1400; double 7 is 14, and 149 × 9 = 1341 is the largest that fits: digit 9, remainder 59; bring down 00 to make 5900; double 79 is 158, and 1583 × 3 = 4749 is the largest that fits: digit 3, remainder 1151. So √63 = 7.93 to two decimal places",
-      "Rounded to one decimal place: 7.9"
-     ],
-     "role": "worked-example",
-     "instance": "gen:ahsqd:63"
-    },
-    {
-     "title": "Square root of a larger perfect square or decimal",
-     "text": [
-      "In a perfect square every prime factor appears an even number of times, so the primes split into equal pairs. The square root takes one prime from each pair.",
-      "Write the number as a product of primes, group equal primes in pairs and multiply one prime from each pair. For a decimal, find the root without the point, then give the answer half as many decimal places."
-     ],
-     "math": [
-      "Find √3.24.",
-      "3.24 = 324 ÷ 100, so find √324 first",
-      "324 = 2 × 2 × 3 × 3 × 3 × 3",
-      "Take one prime from each pair: 2 × 3 × 3 = 18",
-      "√100 = 10, so divide by 10: 1.8"
-     ],
-     "role": "worked-example",
-     "instance": "gen:aksqf:1,18"
-    },
-    {
-     "title": "Between which two whole numbers a square root lies",
-     "text": [
-      "If a² < N < (a + 1)², then a < √N < a + 1, because bigger numbers have bigger square roots.",
-      "Square the whole numbers one after another until a square passes the number. The two whole numbers whose squares lie just below and just above it are the answer."
-     ],
-     "math": [
-      "√183 lies between two consecutive whole numbers. Which two? Give the answer as (smaller, larger), for example (40, 41).",
-      "13² = 169, which is less than the number",
-      "14² = 196, which is more than the number",
-      "So the square root lies between 13 and 14: (13, 14)"
-     ],
-     "widget": {
-      "type": "numberline",
-      "from": 169,
-      "to": 196,
-      "marks": [
-       183
-      ]
-     },
-     "role": "worked-example",
-     "instance": "gen:aksqe:183"
-    },
-    {
-     "title": "How many numbers lie between two consecutive squares",
-     "text": [
-      "(n + 1)² − n² = 2n + 1, so the jump from one square to the next is 2n + 1, and the numbers strictly between them are 2n.",
-      "Use the pattern: between n² and (n + 1)² there are 2n whole numbers. Check it on a small case: list the numbers between two small neighbouring squares and count them."
-     ],
-     "math": [
-      "How many whole numbers lie between 24² and 25², not counting these two squares?",
-      "The bigger square: 25² = 25 × 25 = 625",
-      "The smaller square: 24² = 24 × 24 = 576",
-      "Bigger square take away smaller square: 625 − 576 = 49",
-      "Leave out the square at the end: 49 − 1 = 48"
-     ],
-     "role": "worked-example",
-     "instance": "gen:aksqb:24"
-    }
-   ],
-   "diagnostics": [
-    "gen:root:16",
-    "gen:root:50",
-    "gen:root:34"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The square root of a perfect square, step by step",
-       "text": [
-        "So we look for the whole number whose square is 2809."
-       ],
-       "math": [
-        "√2809 = ?",
-        "53 × 53 = 2809"
-       ],
-       "role": "worked-example",
-       "instance": "gen:root:53",
-       "textFrom": "instance"
-      }
-     ],
-     "guided": "gen:root:33",
-     "check": "gen:root:43"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:root:32",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “√1024 = ?” A common wrong answer is 512.",
-        "The number was halved. The square root is the number that multiplied by itself gives it."
-       ],
-       "math": [
-        "Not 512, but 32"
-       ]
-      }
-     ],
-     "guided": "gen:root:54",
-     "check": "gen:root:42:mc"
-    }
-   ],
-   "practice": [
-    "gen:root:30",
-    "gen:root:55:mc",
-    "gen:root:31",
-    "gen:ahpsq:1,73",
-    "gen:ahsqd:132",
-    "gen:aksqf:1,32",
-    "gen:aksqe:458",
-    "gen:aksqb:54"
-   ],
-   "transfer": [
-    "gen:root:56:mc",
-    "gen:ahsqd:153:w",
-    "gen:aksqf:1,35:w"
-   ],
-   "retention": [
-    "gen:root:100",
-    "gen:ahpsq:1,71"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "root",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "root",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ahpsq",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ahsqd",
-     "version": "1.0.0"
-    },
-    {
-     "family": "aksqf",
-     "version": "1.0.0"
-    },
-    {
-     "family": "aksqe",
-     "version": "1.0.0"
-    },
-    {
-     "family": "aksqb",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@1+teaching-contract@1",
-    "family": "root",
-    "seed": [
-     5
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:root:5",
-     "gen:root:32",
-     "gen:root:53"
-    ]
-   }
-  },
-  {
    "competency": "MATH.measurement.volume-cubes",
    "title": "The volume of a cuboid in unit cubes",
    "chapter": [
@@ -25213,242 +26820,6 @@
      "gen:cnt:8,3",
      "gen:cnt:8,0",
      "gen:cnt:8,1"
-    ]
-   }
-  },
-  {
-   "competency": "MATH.number.addition-regroup",
-   "title": "Adding two-digit numbers with regrouping",
-   "chapter": [
-    {
-     "title": "Adding two-digit numbers with regrouping",
-     "text": [
-      "Ten ones make one ten. When the ones add up to 10 or more, swap ten of them for a ten."
-     ],
-     "math": [
-      "36 + 24 = ?",
-      "Ones: 6 + 4 = 10",
-      "10 ones = 1 ten and 0 ones: carry the ten",
-      "Tens: 3 + 2 + 1 carried = 6 tens"
-     ],
-     "widget": {
-      "type": "blocks",
-      "hundreds": 0,
-      "tens": 5,
-      "ones": 10
-     },
-     "tip": "All of 10 was written in the ones place; 10 is 1 ten and 0 ones.",
-     "role": "concept",
-     "instance": "gen:addr:36,24"
-    },
-    {
-     "title": "Adding two-digit numbers without regrouping, and totals up to 200",
-     "text": [
-      "Adding tens to tens and ones to ones works because each digit counts a different place. When the ones stay under 10, nothing needs to be regrouped.",
-      "Split both numbers into tens and ones, add the tens, add the ones, and put them together. On a number line, jump the tens first, then the ones."
-     ],
-     "math": [
-      "54 + 74 = ?",
-      "Tens: 50 + 70 = 120",
-      "Ones: 4 + 4 = 8",
-      "120 + 8 = 128"
-     ],
-     "widget": {
-      "type": "numberline",
-      "from": 54,
-      "to": 128,
-      "step": 10,
-      "jumps": [
-       [
-        54,
-        124
-       ],
-       [
-        124,
-        128
-       ]
-      ]
-     }
-    }
-   ],
-   "diagnostics": [
-    "gen:addr:66,15",
-    "gen:addr:19,37",
-    "gen:addr:36,18"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [
-      "gen:aatens:5,10"
-     ],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Add the ones first. If there are 10 or more, carry 1 ten to the tens column. Then add the tens, including the carried ten."
-       ],
-       "math": [
-        "56 + 35 = ?",
-        "Ones: 6 + 5 = 11",
-        "11 ones = 1 ten and 1 one: carry the ten",
-        "Tens: 5 + 3 + 1 carried = 9 tens"
-       ],
-       "widget": {
-        "type": "blocks",
-        "hundreds": 0,
-        "tens": 8,
-        "ones": 11
-       },
-       "role": "worked-example",
-       "instance": "gen:addr:56,35"
-      }
-     ],
-     "guided": "gen:addr:66,27",
-     "check": "gen:addr:11,29",
-     "scope": {
-      "family": "addr",
-      "subSkill": "addition-regroup.carrying@1"
-     }
-    },
-    {
-     "id": "make_ten",
-     "title": "Make a ten first",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Make a ten first",
-       "text": [
-        "Break the second number to make a ten with the first. 38 + 25 = 38 + 2 + 23 = 40 + 23.",
-        "A round number of tens is easy to add to."
-       ],
-       "math": [
-        "66 + 24 = ?",
-        "Ones: 6 + 4 = 10",
-        "10 ones = 1 ten and 0 ones: carry the ten",
-        "Tens: 6 + 2 + 1 carried = 9 tens"
-       ],
-       "widget": {
-        "type": "numberline",
-        "from": 66,
-        "to": 90,
-        "jumps": [
-         [
-          66,
-          70
-         ],
-         [
-          70,
-          90
-         ]
-        ]
-       },
-       "role": "strategy",
-       "instance": "gen:addr:66,24"
-      }
-     ],
-     "guided": "gen:addr:56,38",
-     "check": "gen:addr:19,28:mc",
-     "scope": {
-      "family": "addr",
-      "subSkill": "addition-regroup.carrying@1"
-     }
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:addr:11,19",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “11 + 19 = ?” A common wrong answer is 210.",
-        "All of 10 was written in the ones place; 10 is 1 ten and 0 ones."
-       ],
-       "math": [
-        "Not 210, but 30"
-       ]
-      }
-     ],
-     "guided": "gen:addr:66,25",
-     "check": "gen:addr:66,17:mc",
-     "scope": {
-      "family": "addr",
-      "subSkill": "addition-regroup.carrying@1"
-     }
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Combine quantities within 20; Compose tens and ones. If a step is slow, practise that skill first.",
-        "Then the method is: Add the ones first. If there are 10 or more, carry 1 ten to the tens column. Then add the tens, including the carried ten."
-       ]
-      }
-     ],
-     "guided": "gen:addr:56,39",
-     "check": "gen:addr:19,29"
-    }
-   ],
-   "practice": [
-    "gen:addr:76,16",
-    "gen:addr:76,17:mc",
-    "gen:addr:38,59",
-    "gen:aeaddn:1,54,82"
-   ],
-   "transfer": [
-    "gen:addr:19,25:w",
-    "gen:aeaddn:1,46,62:w"
-   ],
-   "retention": [
-    "gen:addr:66,26",
-    "gen:aeaddn:1,54,62:mc"
-   ],
-   "probes": [
-    "gen:aatens:5,10"
-   ],
-   "pool": {
-    "family": "addr",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "addr",
-     "version": "1.0.0"
-    },
-    {
-     "family": "aeaddn",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "addr",
-    "seed": [
-     36,
-     24
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:addr:36,24",
-     "gen:addr:11,19",
-     "gen:addr:56,35"
     ]
    }
   },
@@ -60699,210 +62070,6 @@
    }
   },
   {
-   "competency": "MATH.geometry.ceva-menelaus",
-   "title": "Ceva's and Menelaus' theorems: the missing ratio",
-   "chapter": [
-    {
-     "title": "Ceva's and Menelaus' theorems: the missing ratio",
-     "text": [
-      "Going round the triangle, the three ratios (BD/DC)(CE/EA)(AF/FB) multiply to 1, both when three lines from the corners meet at a point (Ceva) and when one straight line cuts the three sides, one of them extended (Menelaus)."
-     ],
-     "math": [
-      "In ΔABC, the lines AD, BE and CF meet at one point, with D on BC, E on CA and F on AB. BD : DC = 1 : 3 and CE : EA = 3 : 2. Find AF : FB in its simplest form.",
-      "The theorem: Ceva: (BD/DC) × (CE/EA) × (AF/FB) = 1",
-      "Top of AF/FB: 3 × 2 = 6",
-      "Bottom of AF/FB: 1 × 3 = 3",
-      "Multiply the bottoms of the given fractions: 3 × 2 = 6",
-      "Multiply their tops: 1 × 3 = 3",
-      "Find the greatest common factor: 6, 3 → 3",
-      "Divide the first part by the common factor: 6 ÷ 3 = 2",
-      "Divide the second part by the same factor: 3 ÷ 3 = 1",
-      "First term ÷ their highest common factor: 6 ÷ 3 = 2",
-      "Second term ÷ their highest common factor: 3 ÷ 3 = 1",
-      "Simplest form: 2, 1 → 2:1"
-     ],
-     "tip": "The two ratios were multiplied and the result used as AF : FB. The product of all three ratios is 1, so AF/FB is the reciprocal of that product.",
-     "role": "concept",
-     "instance": "gen:amceva:0,1,3,3,2"
-    },
-    {
-     "title": "Testing concurrency with Ceva's theorem and collinearity with Menelaus' theorem",
-     "text": [
-      "Ceva: lines AD, BE and CF from the vertices meet at one point exactly when (BD/DC)(CE/EA)(AF/FB) = 1. Menelaus: points D, E and F on the three side lines (one of them extended) lie on one straight line exactly when the same product is 1.",
-      "Go round the triangle in order (B to C, C to A, A to B), write the three ratios as fractions and multiply. A product of exactly 1 means concurrent (Ceva) or collinear (Menelaus)."
-     ],
-     "math": [
-      "In ΔABC, D, E and F lie on BC, CA and AB with BD : DC = 5 : 1, CE : EA = 4 : 5 and AF : FB = 1 : 4. Which statement is true?",
-      "Multiply the first numbers of two ratios: 5 × 4 = 20",
-      "Multiply by the third ratio's first number: 20 × 1 = 20",
-      "Multiply the second numbers of two ratios: 1 × 5 = 5",
-      "Multiply by the third ratio's second number: 5 × 4 = 20",
-      "Product of the three ratios (tops over bottoms): 20 ÷ 20 = 1",
-      "Ceva: the cevians meet at one point exactly when the product is 1"
-     ]
-    }
-   ],
-   "diagnostics": [
-    "gen:amceva:0,3,1,5,3",
-    "gen:amceva:0,4,3,1,2",
-    "gen:amceva:0,4,5,1,6"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Put the two known ratios into the product, solve for AF/FB (it is the reciprocal of their product), and simplify."
-       ],
-       "math": [
-        "A straight line cuts side AB of ΔABC at F, side CA at E, and side BC extended at D. BD : DC = 3 : 2 and CE : EA = 4 : 3. Find AF : FB in its simplest form.",
-        "The theorem: Menelaus: (BD/DC) × (CE/EA) × (AF/FB) = 1",
-        "Top of AF/FB: 2 × 3 = 6",
-        "Bottom of AF/FB: 3 × 4 = 12",
-        "Multiply the bottoms of the given fractions: 2 × 3 = 6",
-        "Multiply their tops: 3 × 4 = 12",
-        "Find the greatest common factor: 6, 12 → 6",
-        "Divide the first part by the common factor: 6 ÷ 6 = 1",
-        "Divide the second part by the same factor: 12 ÷ 6 = 2",
-        "First term ÷ their highest common factor: 6 ÷ 6 = 1",
-        "Second term ÷ their highest common factor: 12 ÷ 6 = 2",
-        "Simplest form: 1, 2 → 1:2"
-       ],
-       "role": "worked-example",
-       "instance": "gen:amceva:1,3,2,4,3"
-      }
-     ],
-     "guided": "gen:amceva:1,3,2,4,5",
-     "check": "gen:amceva:0,5,2,3,4"
-    },
-    {
-     "id": "mass_points",
-     "title": "Balance the corners (mass points)",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Balance the corners (mass points)",
-       "text": [
-        "Hang weights at B and C so that D balances them: weight at B × BD = weight at C × DC.",
-        "Do the same at E for C and A. The weights at A and B then give AF : FB = weight at B : weight at A."
-       ],
-       "math": [
-        "A straight line cuts side AB of ΔABC at F, side CA at E, and side BC extended at D. BD : DC = 1 : 4 and CE : EA = 5 : 2. Find AF : FB in its simplest form.",
-        "The theorem: Menelaus: (BD/DC) × (CE/EA) × (AF/FB) = 1",
-        "Top of AF/FB: 4 × 2 = 8",
-        "Bottom of AF/FB: 1 × 5 = 5",
-        "Multiply the bottoms of the given fractions: 4 × 2 = 8",
-        "Multiply their tops: 1 × 5 = 5",
-        "Find the greatest common factor: 8, 5 → 1",
-        "Divide the first part by the common factor: 8 ÷ 1 = 8",
-        "Divide the second part by the same factor: 5 ÷ 1 = 5",
-        "Simplest form: 8, 5 → 8:5"
-       ],
-       "role": "strategy",
-       "instance": "gen:amceva:1,1,4,5,2"
-      }
-     ],
-     "guided": "gen:amceva:0,3,1,5,6",
-     "check": "gen:amceva:0,1,3,2,1:mc"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:amceva:1,3,2,4,1",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “A straight line cuts side AB of ΔABC at F, side CA at E, and side BC extended at D. BD : DC = 3 : 2 and CE : EA = 4 : 1. Find AF : FB in its simplest form.” A common wrong answer is 6:1.",
-        "The two ratios were multiplied and the result used as AF : FB. The product of all three ratios is 1, so AF/FB is the reciprocal of that product."
-       ],
-       "math": [
-        "Not 6:1, but 1:6"
-       ]
-      }
-     ],
-     "guided": "gen:amceva:1,2,5,2,5",
-     "check": "gen:amceva:0,5,2,3,5:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Use multiplication facts; Represent and simplify ratios. If a step is slow, practise that skill first.",
-        "Then the method is: Put the two known ratios into the product, solve for AF/FB (it is the reciprocal of their product), and simplify."
-       ]
-      }
-     ],
-     "guided": "gen:amceva:0,3,1,5,4",
-     "check": "gen:amceva:1,1,4,5,6"
-    }
-   ],
-   "practice": [
-    "gen:amceva:0,4,3,1,1",
-    "gen:amceva:0,4,5,1,1:mc",
-    "gen:amceva:1,5,3,4,5",
-    "gen:ammen:1,2,1,5,4,0"
-   ],
-   "transfer": [
-    "gen:amceva:0,4,3,1,6:w"
-   ],
-   "retention": [
-    "gen:amceva:0,3,1,5,2",
-    "gen:ammen:0,5,1,4,5,0"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "amceva",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "amceva",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ammen",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "amceva",
-    "seed": [
-     0,
-     1,
-     3,
-     3,
-     2
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:amceva:0,1,3,3,2",
-     "gen:amceva:1,3,2,4,1",
-     "gen:amceva:1,3,2,4,3"
-    ]
-   }
-  },
-  {
    "competency": "MATH.geometry.midpoint-theorem",
    "title": "Using the midpoint theorem",
    "chapter": [
@@ -72987,415 +74154,6 @@
     "examples": [
      "gen:aspair:-6,1,-5,1",
      "gen:aspair:-5,1,4,3"
-    ]
-   }
-  },
-  {
-   "competency": "MATH.coordinate.straight-lines",
-   "title": "The equation of a line through two points",
-   "chapter": [
-    {
-     "title": "The equation of a line through two points",
-     "text": [
-      "A straight line has the same slope everywhere, so the slope from the two given points fixes its direction, and either point fixes its position."
-     ],
-     "math": [
-      "Find the equation of the straight line through A(−1, −5) and B(4, 5). Write it as y = mx + c and type the right-hand side (for example 2x − 3).",
-      "Rise: y₂ − y₁ = 5 − (−5) = 10",
-      "Run: x₂ − x₁ = 4 − (−1) = 5",
-      "Slope m = (y₂ − y₁)/(x₂ − x₁) = 10/5 = 2",
-      "m × x₁ = 2 × (−1) = −2",
-      "c = y₁ − m·x₁ = −5 − (−2) = −3",
-      "Put A into y = mx + c: c = y₁ − m·x₁ = −3",
-      "So y = 2x − 3"
-     ],
-     "tip": "The slope was found as (change in x)/(change in y); slope is rise over run, (y₂ − y₁)/(x₂ − x₁).",
-     "role": "concept",
-     "instance": "gen:asline:-1,-5,4,5"
-    },
-    {
-     "title": "The perpendicular distance from a point to a line",
-     "text": [
-      "The shortest way from a point to a line is along the perpendicular. Its length is |ax₀ + by₀ + c| divided by √(a² + b²), the length of the normal vector (a, b).",
-      "Substitute the point into ax + by + c, take the absolute value, and divide by √(a² + b²). Simplify the surd."
-     ],
-     "math": [
-      "Find the perpendicular distance from the point (0, 0) to the line 3x + 5y + 4 = 0.",
-      "ax₀ + by₀ = 0 + 0 = 0",
-      "ax₀ + by₀ + c = 0 + 4 = 4",
-      "Put the point into ax + by + c: 4",
-      "a² = 3 × 3 = 9",
-      "b² = 5 × 5 = 25",
-      "a² + b² = 9 + 25 = 34",
-      "√(a² + b²) = √34",
-      "Distance = |ax₀ + by₀ + c|/√(a² + b²) = 2√34/17"
-     ]
-    },
-    {
-     "title": "The distance between two parallel lines",
-     "text": [
-      "Parallel lines can be written with the same x and y coefficients. Then they differ only in the constant, and the gap between them is |c₁ − c₂|/√(a² + b²).",
-      "Divide one equation so the x and y coefficients match the other, then use |c₁ − c₂|/√(a² + b²)."
-     ],
-     "math": [
-      "Find the distance between the parallel lines y + 5 = 0 and y + 11 = 0.",
-      "The x and y coefficients already match: y + 11 = 0",
-      "Distance = |c₁ − c₂|/√(a² + b²) = 6/√1 = 6"
-     ]
-    },
-    {
-     "title": "The angle between two lines in general form",
-     "text": [
-      "The angle between two lines is the difference of their inclinations, so tan θ = (m₁ − m₂)/(1 + m₁m₂) from the subtraction formula for tan. The absolute value gives the acute angle.",
-      "Find each slope as −a/b, then work out |(m₁ − m₂)/(1 + m₁m₂)|."
-     ],
-     "math": [
-      "Find tan θ, where θ is the acute angle between the lines 5x + 4y − 4 = 0 and −x + y + 4 = 0.",
-      "Work out 0 − 5 = −5.",
-      "Work out 0 − −1 = 1.",
-      "Work out −5 ÷ 4 = −1.25.",
-      "Work out 1 ÷ 1 = 1.",
-      "Work out −5 × 1 = −5.",
-      "Work out 1 × 4 = 4.",
-      "Work out −5 − 4 = −9.",
-      "Work out 4 × 1 = 4.",
-      "Work out −5 × 1 = −5.",
-      "Work out 4 + −5 = −1.",
-      "Work out −9 ÷ −1 = 9.",
-      "Take the magnitude of the tangent ratio: 9."
-     ]
-    },
-    {
-     "title": "Parallel, perpendicular or neither",
-     "text": [
-      "The slope of ax + by + c = 0 is −a/b. Parallel lines have equal slopes. Perpendicular lines have slopes whose product is −1.",
-      "Find both slopes (or test a₁b₂ − a₂b₁ = 0 for parallel and a₁a₂ + b₁b₂ = 0 for perpendicular, which also works for vertical lines)."
-     ],
-     "math": [
-      "Are the lines 6x − y + 3 = 0 and 6x − y − 3 = 0 parallel, perpendicular, or neither?",
-      "a₁ × b₂ = 6 × (−1) = −6",
-      "a₂ × b₁ = 6 × (−1) = −6",
-      "a₁b₂ − a₂b₁ = −6 − (−6) = 0",
-      "a₁b₂ − a₂b₁ = 0 (0 means parallel)",
-      "a₁ × a₂ = 6 × 6 = 36",
-      "b₁ × b₂ = −1 × (−1) = 1",
-      "a₁a₂ + b₁b₂ = 36 + 1 = 37",
-      "a₁a₂ + b₁b₂ = 37 (0 means perpendicular)",
-      "So the lines are parallel"
-     ]
-    },
-    {
-     "title": "Slope from the inclination, and the inclination from the slope",
-     "text": [
-      "The inclination θ of a line is the angle it makes with the positive x-axis (0° ≤ θ < 180°). Its slope is m = tan θ. Upward lines have acute θ and positive slope. Downward lines have obtuse θ and negative slope.",
-      "Slope from the angle: m = tan θ (exact values for 30°, 45°, 60° and their supplements). Angle from the slope: find the acute angle with tan = |m|, and use 180° minus it when m is negative. Then y − y₁ = m(x − x₁)."
-     ],
-     "math": [
-      "A straight line has slope √3/3. Find its inclination θ in degrees (0° ≤ θ < 180°).",
-      "tan θ = √3/3 with 0° ≤ θ < 180° gives θ = 30°"
-     ]
-    },
-    {
-     "title": "Collinear points by equal slopes",
-     "text": [
-      "Three points lie on one straight line exactly when the slope from the first to the second equals the slope from the first to the third (or from the second to the third).",
-      "Work out the slope of AB, write the slope of AC with k in it, set them equal and solve for k."
-     ],
-     "math": [
-      "The points A(3, 2), B(5, 0) and C(0, k) are collinear. Using slopes, find k.",
-      "Rise: y₂ − y₁ = 0 − 2 = −2",
-      "Run: x₂ − x₁ = 5 − 3 = 2",
-      "Slope of AB = −2/2 = −1",
-      "Run from A to C: x₃ − x₁ = 0 − 3 = −3",
-      "Rise from A to C: m × (x₃ − x₁) = −1 × (−3) = 3",
-      "k = y₁ + rise from A to C = 2 + 3 = 5",
-      "Collinear points give equal slopes: slope AC = slope AB, so k = 5"
-     ]
-    },
-    {
-     "title": "Equations of lines in point–slope, intercept and normal form, and lines parallel to the axes",
-     "text": [
-      "A line is fixed by a point and a slope (y − y₁ = m(x − x₁)), by its intercepts (x/a + y/b = 1), or by the length p and direction ω of the perpendicular from the origin (x cos ω + y sin ω = p). Lines parallel to the axes are simply x = k or y = k.",
-      "Pick the form that matches the data, put the numbers in, and rearrange to y = mx + c (or read off k for a line parallel to an axis)."
-     ],
-     "math": [
-      "The segment of a line between the coordinate axes is bisected at the point (3, 2). Find the equation of the line. Write it as y = mx + c and type the right-hand side.",
-      "Use x/a + y/b = 1 with a, b twice the coordinates",
-      "So the answer is −(2/3)x + 4"
-     ]
-    },
-    {
-     "title": "The parametric form of a line: the point at a given distance",
-     "text": [
-      "Every point of the line through (x₁, y₁) with inclination θ can be written as x = x₁ + r cos θ, y = y₁ + r sin θ, where r is the signed distance from (x₁, y₁) along the line.",
-      "Write cos θ and sin θ, put them into the parametric equations, then substitute the given r (negative r goes the other way)."
-     ],
-     "math": [
-      "A line passes through A(−4, −2) and makes an angle θ with the positive x-axis, where cos θ = −3/5 and sin θ = 4/5. Write its parametric equations x = x₁ + r cos θ, y = y₁ + r sin θ (r is the signed distance from A) and find the point with r = −5. Type it as (x, y).",
-      "Parametric form: x = −4 + r(−3/5), y = −2 + r(4/5)",
-      "Horizontal change = −5 × (−3/5) = 3",
-      "Vertical change = −5 × 4/5 = −4",
-      "Put r = −5: (−1, −6)"
-     ]
-    },
-    {
-     "title": "From the general form Ax + By + C = 0: slope, intercepts, normal form, parallel and perpendicular lines",
-     "text": [
-      "Ax + By + C = 0 can be rewritten as y = −(A/B)x − C/B (slope and y-intercept), as x/(−C/A) + y/(−C/B) = 1 (intercepts), or, dividing by ∓√(A² + B²), as x cos ω + y sin ω = p with p > 0. Parallel lines share A : B. Perpendicular slopes multiply to −1.",
-      "Make y the subject to read the slope and y-intercept. Move C across and divide to get the intercept form. Divide by √(A² + B²), with the sign chosen to make the right-hand side positive, for the normal form."
-     ],
-     "math": [
-      "Write the line 3x − y − 5 = 0 in intercept form x/a + y/b = 1. What is its x-intercept a?",
-      "Rearrange: y = 3x − 5",
-      "x-intercept = −C ÷ A = 5 ÷ 3 = 5/3",
-      "So the answer is 5/3"
-     ]
-    },
-    {
-     "title": "Are two points on the same side of a line?",
-     "text": [
-      "A line ax + by + c = 0 splits the plane into two half-planes: on one side ax + by + c is positive, on the other negative, and on the line it is zero.",
-      "Put each point into ax + by + c. Same signs: the same side. Opposite signs: opposite sides. Zero: the point is on the line."
-     ],
-     "math": [
-      "Where do the points P(−3, −2) and Q(−4, 3) lie relative to the line 2x − 2y − 1 = 0?",
-      "Put P and Q into the left-hand side: −3 and −15",
-      "Same signs: the same side (option B)"
-     ]
-    },
-    {
-     "title": "A line through the point of intersection of two given lines",
-     "text": [
-      "For any λ, L₁ + λL₂ = 0 is a straight line through the point where L₁ = 0 and L₂ = 0 meet. One more condition (a point, or a slope) picks out the value of λ.",
-      "Either solve L₁ = 0 and L₂ = 0 for the point of intersection and use the condition, or write L₁ + λL₂ = 0, apply the condition to find λ, and simplify."
-     ],
-     "math": [
-      "Find the equation of the line through the point of intersection of x + y + 4 = 0 and 3x − 2y − 3 = 0 that passes through (3, −1). (You may use the family L₁ + λL₂ = 0.) Write it as y = mx + c and type the right-hand side.",
-      "L₁ + λL₂ = 0 passes through the intersection for every λ",
-      "Use the condition: the condition fixes λ; the line passes through (−1, −3)",
-      "Slope of the line = 2 ÷ 4 = 1/2",
-      "m × x₁ = 1/2 × (−1) = −1/2",
-      "c = y₁ − m·x₁ = −3 − (−1/2) = −5/2",
-      "y = (1/2)x − 5/2"
-     ]
-    }
-   ],
-   "diagnostics": [
-    "gen:asline:-4,5,-2,2",
-    "gen:asline:-5,-5,-3,3",
-    "gen:asline:-4,2,-1,0"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [
-      "gen:aiint:5,-5,1"
-     ],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Find m = (y₂ − y₁)/(x₂ − x₁), then use y − y₁ = m(x − x₁) and rearrange to y = mx + c."
-       ],
-       "math": [
-        "Find the equation of the straight line through A(1, 5) and B(3, 4). Write it as y = mx + c and type the right-hand side (for example 2x − 3).",
-        "Rise: y₂ − y₁ = 4 − 5 = −1",
-        "Run: x₂ − x₁ = 3 − 1 = 2",
-        "Slope m = (y₂ − y₁)/(x₂ − x₁) = −1/2 = −1/2",
-        "m × x₁ = −1/2 × 1 = −1/2",
-        "c = y₁ − m·x₁ = 5 − (−1/2) = 11/2",
-        "Put A into y = mx + c: c = y₁ − m·x₁ = 11/2",
-        "So y = −(1/2)x + 11/2"
-       ],
-       "role": "worked-example",
-       "instance": "gen:asline:1,5,3,4"
-      }
-     ],
-     "guided": "gen:asline:-5,-1,6,-3",
-     "check": "gen:asline:-2,0,6,4"
-    },
-    {
-     "id": "two_point",
-     "title": "Two-point form",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Two-point form",
-       "text": [
-        "Write (y − y₁)/(y₂ − y₁) = (x − x₁)/(x₂ − x₁).",
-        "Cross-multiply and make y the subject."
-       ],
-       "math": [
-        "Find the equation of the straight line through A(−1, −2) and B(2, 6). Write it as y = mx + c and type the right-hand side (for example 2x − 3).",
-        "Rise: y₂ − y₁ = 6 − (−2) = 8",
-        "Run: x₂ − x₁ = 2 − (−1) = 3",
-        "Slope m = (y₂ − y₁)/(x₂ − x₁) = 8/3 = 8/3",
-        "m × x₁ = 8/3 × (−1) = −8/3",
-        "c = y₁ − m·x₁ = −2 − (−8/3) = 2/3",
-        "Put A into y = mx + c: c = y₁ − m·x₁ = 2/3",
-        "So y = (8/3)x + 2/3"
-       ],
-       "widget": {
-        "type": "plane",
-        "points": [
-         [
-          -1,
-          -2,
-          "A"
-         ],
-         [
-          2,
-          6,
-          "B"
-         ]
-        ],
-        "segments": [
-         [
-          [
-           -1,
-           -2
-          ],
-          [
-           2,
-           6
-          ]
-         ]
-        ],
-        "range": 7
-       },
-       "role": "strategy",
-       "instance": "gen:asline:-1,-2,2,6"
-      }
-     ],
-     "guided": "gen:asline:-3,-2,5,1",
-     "check": "gen:asline:-6,6,3,3:mc"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:asline:-2,5,-1,-5",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “Find the equation of the straight line through A(−2, 5) and B(−1, −5). Write it as y = mx + c and type the right-hand side (for example 2x − 3).” A common wrong answer is −(1/10)x + 24/5.",
-        "The slope was found as (change in x)/(change in y). Slope is rise over run, (y₂ − y₁)/(x₂ − x₁)."
-       ],
-       "math": [
-        "Not −(1/10)x + 24/5, but −10x − 15"
-       ]
-      }
-     ],
-     "guided": "gen:asline:-3,6,6,-1",
-     "check": "gen:asline:0,-4,3,3:mc"
-    }
-   ],
-   "practice": [
-    "gen:asline:-3,-5,1,5",
-    "gen:asline:2,3,3,2:mc",
-    "gen:asline:-6,-5,-1,-4",
-    "gen:asperpd:2,5,-9,-3,-1",
-    "gen:asparld:4,3,-6,2,-7",
-    "gen:aslang:5,2,-5,4",
-    "gen:aspar:1,-4,-2,-1",
-    "gen:asslope:1,0,-2,2",
-    "gen:ascoll:-1,-2,2,-4,-5",
-    "gen:aslineq:2,3,-2,0,0",
-    "gen:aslinpar:-4,4,4,1",
-    "gen:asgenf:4,2,-1,-6,1",
-    "gen:asside:0,1,-4,5,9",
-    "gen:asfam:-1,2,0,8,2,6"
-   ],
-   "transfer": [
-    "gen:asline:-4,-3,0,-5:w",
-    "gen:asperpd:2,2,-9,-2,2:w",
-    "gen:asparld:5,1,5,2,-12:w"
-   ],
-   "retention": [
-    "gen:asline:-6,-4,-4,5",
-    "gen:asperpd:2,-2,3,-4,-4:mc"
-   ],
-   "probes": [
-    "gen:aiint:5,-5,1"
-   ],
-   "pool": {
-    "family": "asline",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "asline",
-     "version": "1.0.0"
-    },
-    {
-     "family": "asperpd",
-     "version": "1.0.0"
-    },
-    {
-     "family": "asparld",
-     "version": "1.0.0"
-    },
-    {
-     "family": "aslang",
-     "version": "1.0.0"
-    },
-    {
-     "family": "aspar",
-     "version": "1.0.0"
-    },
-    {
-     "family": "asslope",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ascoll",
-     "version": "1.0.0"
-    },
-    {
-     "family": "aslineq",
-     "version": "1.0.0"
-    },
-    {
-     "family": "aslinpar",
-     "version": "1.0.0"
-    },
-    {
-     "family": "asgenf",
-     "version": "1.0.0"
-    },
-    {
-     "family": "asside",
-     "version": "1.0.0"
-    },
-    {
-     "family": "asfam",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "asline",
-    "seed": [
-     -1,
-     -5,
-     4,
-     5
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:asline:-1,-5,4,5",
-     "gen:asline:-2,5,-1,-5",
-     "gen:asline:1,5,3,4"
     ]
    }
   },

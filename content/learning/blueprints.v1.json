@@ -2196,13 +2196,54 @@
      "kind": "procedural",
      "screens": [
       {
-       "title": "Square root and denominator",
+       "title": "Why each rule",
+       "instance": "gen:aodom:0,3,-3",
        "text": [
-        "Under a square root: set the expression ≥ 0. In a denominator: set it ≠ 0. A square root in a denominator: set it > 0. Solve the condition and write the answer in interval notation."
+        "A real function can only use the x-values that give a real number. Two things break that.",
+        "A square root of a negative number is not real: no real number times itself is negative. So the expression under √ must be ≥ 0.",
+        "Division by 0 has no answer. So a denominator must be ≠ 0. A square root in a denominator needs both, so its inside must be > 0."
        ],
-       "worked": true
+       "math": [
+        "under √: expression ≥ 0",
+        "denominator: expression ≠ 0",
+        "√ in a denominator: expression > 0"
+       ]
+      },
+      {
+       "title": "√(3x − 3): every step",
+       "instance": "gen:aodom:0,3,-3",
+       "text": [
+        "Write the condition: 3x − 3 ≥ 0. Add 3 to both sides: 3x ≥ 3. Divide both sides by 3, a positive number, so the sign stays: x ≥ 1.",
+        "x = 1 is allowed, because √(3 − 3) = √0 = 0 is a real number. So 1 gets a square bracket. ∞ is not a number, so it always gets a round bracket.",
+        "A common slip is to write (1, ∞). That leaves out x = 1, where the function is 0."
+       ],
+       "math": [
+        "3x − 3 ≥ 0",
+        "3x ≥ 3",
+        "x ≥ 3 ÷ 3 = 1",
+        "f(1) = √0 = 0, so 1 is included",
+        "Domain: [1, ∞)",
+        "Slip: (1, ∞) leaves out 1"
+       ]
+      },
+      {
+       "title": "A root in the denominator: round brackets",
+       "instance": "gen:aodom:3,-5,-3",
+       "text": [
+        "f(x) = 1/√(x² + 8x + 15). Here the inside must be > 0, because 0 would mean dividing by 0.",
+        "x² + 8x + 15 = (x + 3)(x + 5). It is 0 at x = −5 and x = −3, and positive outside them (try x = 0: 15 > 0; x = −4: −1 < 0).",
+        "So the domain is (−∞, −5) ∪ (−3, ∞), with round brackets at −5 and −3, because there the denominator is 0."
+       ],
+       "math": [
+        "x² + 8x + 15 = (x + 3)(x + 5) > 0",
+        "x = 0: 15 > 0; x = −4: (−1) × 1 = −1 < 0",
+        "Domain: (−∞, −5) ∪ (−3, ∞)"
+       ]
       }
-     ]
+     ],
+     "reserveExample": true,
+     "guided": "gen:aodom:0,4,-10",
+     "check": "gen:aodom:0,6,-11"
     },
     {
      "id": "interval_notation",
@@ -7194,6 +7235,171 @@
      ],
      "guided": "gen:apcartset:2,3,2,0,0",
      "check": "gen:apcartset:3,2,4,5,1"
+    },
+    {
+     "id": "grid",
+     "title": "A grid of pairs",
+     "kind": "conceptual",
+     "scope": {
+      "family": "apcartn"
+     },
+     "screens": [
+      {
+       "title": "List the set, then draw the grid",
+       "role": "strategy",
+       "instance": "gen:apcartn:0,2,3,2",
+       "text": [
+        "A = {x ∈ ℤ : 0 ≤ x < 2} and B = {a, b, c}. First list A: the integers from 0 (included, because of ≤) up to 2 (not included, because of <). So A = {0, 1}.",
+        "Draw a grid with a row for each element of A and a column for each element of B. Each cell is one ordered pair, such as (0, a).",
+        "Every pair of A × B is in exactly one cell, so n(A × B) is the number of cells: rows × columns = 2 × 3 = 6."
+       ],
+       "math": [
+        "A = {0, 1}",
+        "2 rows, 3 columns",
+        "n(A × B) = 2 × 3 = 6"
+       ],
+       "widget": {
+        "type": "table",
+        "head": [
+         "",
+         "a",
+         "b",
+         "c"
+        ],
+        "rows": [
+         [
+          "0",
+          "(0, a)",
+          "(0, b)",
+          "(0, c)"
+         ],
+         [
+          "1",
+          "(1, a)",
+          "(1, b)",
+          "(1, c)"
+         ]
+        ]
+       }
+      },
+      {
+       "title": "(A × B) ∩ (A × C) on the grid",
+       "role": "strategy",
+       "instance": "gen:apcartn:3,3,3,1",
+       "text": [
+        "A = {1, 2, 3}, B = {a, b, c} and C = {c, d, e}. Put all the letters along the top. A × B fills the columns a, b, c and A × C fills the columns c, d, e.",
+        "A pair is in both only if its letter is in both B and C. Only column c is in both, so (A × B) ∩ (A × C) = A × (B ∩ C) = A × {c}.",
+        "B ∩ C has 1 element, so the answer is 3 × 1 = 3 pairs: (1, c), (2, c) and (3, c)."
+       ],
+       "math": [
+        "B ∩ C = {c}",
+        "(A × B) ∩ (A × C) = A × (B ∩ C)",
+        "3 × 1 = 3"
+       ],
+       "widget": {
+        "type": "table",
+        "head": [
+         "",
+         "a",
+         "b",
+         "c",
+         "d",
+         "e"
+        ],
+        "rows": [
+         [
+          "1",
+          "A × B",
+          "A × B",
+          "both",
+          "A × C",
+          "A × C"
+         ],
+         [
+          "2",
+          "A × B",
+          "A × B",
+          "both",
+          "A × C",
+          "A × C"
+         ],
+         [
+          "3",
+          "A × B",
+          "A × B",
+          "both",
+          "A × C",
+          "A × C"
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Three sets: each cell, then each element of C",
+       "role": "strategy",
+       "instance": "gen:apcartn:1,3,5,2",
+       "text": [
+        "A = {1, 2, 3}, B = {a, b, c, d, e} and C = {10, 20, 30, 40}. A × B is a grid of 3 × 5 = 15 cells.",
+        "An element of A × B × C is a cell's pair followed by one element of C. Each of the 15 cells can be followed by any of the 4 elements of C.",
+        "So n(A × B × C) = 15 × 4 = 3 × 5 × 4 = 60. A common slip is to add: 3 + 5 + 4 = 12."
+       ],
+       "math": [
+        "3 × 5 = 15 cells",
+        "15 × 4 = 60",
+        "Slip: 3 + 5 + 4 = 12 is wrong"
+       ]
+      }
+     ],
+     "guided": "gen:apcartn:0,5,5,1",
+     "check": "gen:apcartn:1,2,4,1",
+     "replaceTemplateStrategy": true
+    },
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "apcartn"
+     },
+     "screens": [
+      {
+       "title": "Count each set, then multiply",
+       "role": "strategy",
+       "instance": "gen:apcartn:0,3,2,2",
+       "text": [
+        "A = {x ∈ ℤ : 0 ≤ x < 3} and B = {a, b}. List A first: 0 ≤ x includes 0, and x < 3 stops before 3. So A = {0, 1, 2}, with 3 elements.",
+        "Each element of A pairs with each element of B: 0 makes 2 pairs, 1 makes 2 and 2 makes 2. That is 2 + 2 + 2, which is 3 × 2.",
+        "So n(A × B) = n(A) × n(B) = 3 × 2 = 6.",
+        "A common slip is to include the end: {0, 1, 2, 3} has 4 elements and gives 8, which is wrong because x < 3 leaves out 3."
+       ],
+       "math": [
+        "A = {0, 1, 2}, n(A) = 3",
+        "2 + 2 + 2 = 3 × 2 = 6",
+        "n(A × B) = 6",
+        "Slip: 4 × 2 = 8 is wrong"
+       ]
+      },
+      {
+       "title": "(A × B) ∪ (B × A)",
+       "role": "strategy",
+       "instance": "gen:apcartn:2,6,5,0",
+       "text": [
+        "A = {1, 2, 3, 4, 5, 6} and B = {a, b, c, d, e}. A × B has 6 × 5 = 30 pairs, each with a number first.",
+        "B × A has 5 × 6 = 30 pairs, each with a letter first. So no pair is in both: (1, a) is not the same as (a, 1).",
+        "The union holds both lists: 30 + 30 = 60. A common slip is to count 30, as if A × B and B × A were the same set."
+       ],
+       "math": [
+        "n(A × B) = 6 × 5 = 30",
+        "n(B × A) = 5 × 6 = 30",
+        "(1, a) ≠ (a, 1)",
+        "30 + 30 = 60",
+        "Slip: 30 is wrong"
+       ]
+      }
+     ],
+     "guided": "gen:apcartn:0,2,5,0",
+     "check": "gen:apcartn:0,6,5,0",
+     "replaceTemplateStrategy": true
     }
    ]
   },
@@ -8520,6 +8726,511 @@
      "guided": "gen:aqonto:0,-3,2",
      "check": "gen:aqonto:6,-3,3",
      "replaceTemplateStrategy": true
+    },
+    {
+     "id": "graph",
+     "title": "Horizontal lines",
+     "kind": "conceptual",
+     "scope": {
+      "family": "aqonto"
+     },
+     "screens": [
+      {
+       "title": "Meets twice: not one-one; misses: not onto",
+       "role": "strategy",
+       "instance": "gen:aqonto:2,3,-3",
+       "text": [
+        "f: ℝ → ℝ, f(x) = 3x² − 3. Draw the graph and slide a horizontal line y = c up and down, for every c in the codomain.",
+        "The line y = 0 meets the graph twice: f(−1) = 3 − 3 = 0 and f(1) = 0. Two inputs give the same output, so f is not one-one.",
+        "The lowest point is −3, because 3x² is never negative. The line y = −4 never meets the graph: no x gives −4, so f is not onto ℝ.",
+        "So f is neither one-one nor onto."
+       ],
+       "math": [
+        "f(−1) = 3 − 3 = 0 and f(1) = 0",
+        "3x² ≥ 0, so f(x) ≥ −3",
+        "−4 is never reached",
+        "neither one-one nor onto"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 300,
+        "h": 230,
+        "says": "The graph of y = 3x² − 3, a U shape whose lowest point is (0, −3). The horizontal line y = 0 meets it twice, at x = −1 and x = 1. The horizontal line y = −4 is below the lowest point and does not meet it.",
+        "parts": [
+         {
+          "p": "segment",
+          "from": [
+           78,
+           82
+          ],
+          "to": [
+           222,
+           82
+          ],
+          "arrow": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           150,
+           226
+          ],
+          "to": [
+           150,
+           10
+          ],
+          "arrow": true
+         },
+         {
+          "p": "text",
+          "at": [
+           216,
+           98
+          ],
+          "s": "x"
+         },
+         {
+          "p": "text",
+          "at": [
+           162,
+           16
+          ],
+          "s": "y"
+         },
+         {
+          "p": "curve",
+          "points": [
+           [
+            117.6,
+            22.78
+           ],
+           [
+            119.76,
+            39.69
+           ],
+           [
+            121.92,
+            55.44
+           ],
+           [
+            124.08,
+            70.02
+           ],
+           [
+            126.24,
+            83.43
+           ],
+           [
+            128.4,
+            95.68
+           ],
+           [
+            130.56,
+            106.76
+           ],
+           [
+            132.72,
+            116.68
+           ],
+           [
+            134.88,
+            125.42
+           ],
+           [
+            137.04,
+            133.0
+           ],
+           [
+            139.2,
+            139.42
+           ],
+           [
+            141.36,
+            144.67
+           ],
+           [
+            143.52,
+            148.75
+           ],
+           [
+            145.68,
+            151.67
+           ],
+           [
+            147.84,
+            153.42
+           ],
+           [
+            150.0,
+            154.0
+           ],
+           [
+            152.16,
+            153.42
+           ],
+           [
+            154.32,
+            151.67
+           ],
+           [
+            156.48,
+            148.75
+           ],
+           [
+            158.64,
+            144.67
+           ],
+           [
+            160.8,
+            139.42
+           ],
+           [
+            162.96,
+            133.0
+           ],
+           [
+            165.12,
+            125.42
+           ],
+           [
+            167.28,
+            116.68
+           ],
+           [
+            169.44,
+            106.76
+           ],
+           [
+            171.6,
+            95.68
+           ],
+           [
+            173.76,
+            83.43
+           ],
+           [
+            175.92,
+            70.02
+           ],
+           [
+            178.08,
+            55.44
+           ],
+           [
+            180.24,
+            39.69
+           ],
+           [
+            182.4,
+            22.78
+           ]
+          ],
+          "accent": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           78,
+           178
+          ],
+          "to": [
+           222,
+           178
+          ],
+          "dashed": true
+         },
+         {
+          "p": "text",
+          "at": [
+           205.2,
+           170
+          ],
+          "s": "y = −4"
+         },
+         {
+          "p": "point",
+          "at": [
+           126,
+           82
+          ],
+          "label": "−1",
+          "side": "nw"
+         },
+         {
+          "p": "point",
+          "at": [
+           174,
+           82
+          ],
+          "label": "1",
+          "side": "ne"
+         },
+         {
+          "p": "point",
+          "at": [
+           150,
+           154
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "title": "The codomain and the domain change the answer",
+       "role": "strategy",
+       "instance": "gen:aqonto:3,3,2",
+       "text": [
+        "f: ℝ → [2, ∞), f(x) = 3x² + 2. Now the codomain starts at 2, the lowest point. Every line y = c with c ≥ 2 meets the graph, so f is onto.",
+        "The line y = 5 meets it twice: f(−1) = f(1) = 5. So f is onto but not one-one.",
+        "If the domain were only x ≥ 0, you would draw only the right half of the U. Then every line meets it at most once.",
+        "A common slip is to judge the whole U when the domain is [0, ∞). Look only at the part of the graph over the domain."
+       ],
+       "math": [
+        "f(x) ≥ 2 for every x, and every c ≥ 2 is reached",
+        "f(−1) = 3 + 2 = 5 and f(1) = 5",
+        "onto but not one-one"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 300,
+        "h": 220,
+        "says": "The graph of y = 3x² + 2, a U shape whose lowest point is (0, 2). The horizontal line y = 5 meets it twice, at x = −1 and x = 1. Every horizontal line at height 2 or more meets it.",
+        "parts": [
+         {
+          "p": "segment",
+          "from": [
+           90,
+           190
+          ],
+          "to": [
+           210,
+           190
+          ],
+          "arrow": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           150,
+           210
+          ],
+          "to": [
+           150,
+           30
+          ],
+          "arrow": true
+         },
+         {
+          "p": "text",
+          "at": [
+           204,
+           206
+          ],
+          "s": "x"
+         },
+         {
+          "p": "text",
+          "at": [
+           162,
+           36
+          ],
+          "s": "y"
+         },
+         {
+          "p": "curve",
+          "points": [
+           [
+            120.0,
+            15.0
+           ],
+           [
+            122.0,
+            32.4
+           ],
+           [
+            124.0,
+            48.6
+           ],
+           [
+            126.0,
+            63.6
+           ],
+           [
+            128.0,
+            77.4
+           ],
+           [
+            130.0,
+            90.0
+           ],
+           [
+            132.0,
+            101.4
+           ],
+           [
+            134.0,
+            111.6
+           ],
+           [
+            136.0,
+            120.6
+           ],
+           [
+            138.0,
+            128.4
+           ],
+           [
+            140.0,
+            135.0
+           ],
+           [
+            142.0,
+            140.4
+           ],
+           [
+            144.0,
+            144.6
+           ],
+           [
+            146.0,
+            147.6
+           ],
+           [
+            148.0,
+            149.4
+           ],
+           [
+            150.0,
+            150.0
+           ],
+           [
+            152.0,
+            149.4
+           ],
+           [
+            154.0,
+            147.6
+           ],
+           [
+            156.0,
+            144.6
+           ],
+           [
+            158.0,
+            140.4
+           ],
+           [
+            160.0,
+            135.0
+           ],
+           [
+            162.0,
+            128.4
+           ],
+           [
+            164.0,
+            120.6
+           ],
+           [
+            166.0,
+            111.6
+           ],
+           [
+            168.0,
+            101.4
+           ],
+           [
+            170.0,
+            90.0
+           ],
+           [
+            172.0,
+            77.4
+           ],
+           [
+            174.0,
+            63.6
+           ],
+           [
+            176.0,
+            48.6
+           ],
+           [
+            178.0,
+            32.4
+           ],
+           [
+            180.0,
+            15.0
+           ]
+          ],
+          "accent": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           90,
+           90
+          ],
+          "to": [
+           210,
+           90
+          ],
+          "dashed": true
+         },
+         {
+          "p": "text",
+          "at": [
+           198.0,
+           82
+          ],
+          "s": "y = 5"
+         },
+         {
+          "p": "point",
+          "at": [
+           130,
+           90
+          ],
+          "label": "−1",
+          "side": "nw"
+         },
+         {
+          "p": "point",
+          "at": [
+           170,
+           90
+          ],
+          "label": "1",
+          "side": "ne"
+         },
+         {
+          "p": "point",
+          "at": [
+           150,
+           150
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "title": "A straight line: each line meets it once",
+       "role": "strategy",
+       "instance": "gen:aqonto:0,-3,1",
+       "text": [
+        "f: ℝ → ℝ, f(x) = −3x + 1 is a sloping straight line. Every horizontal line meets it exactly once.",
+        "Once at most means one-one. At least once means onto. So f is one-one and onto (bijective)."
+       ],
+       "math": [
+        "each line y = c meets it once: x = (1 − c) ÷ 3",
+        "bijective"
+       ]
+      }
+     ],
+     "guided": "gen:aqonto:8,-2,3",
+     "check": "gen:aqonto:4,1,-3",
+     "replaceTemplateStrategy": true
     }
    ]
   },
@@ -9293,6 +10004,51 @@
      ],
      "guided": "gen:ancomp:1,11,2,16",
      "check": "gen:ancomp:1,9,4,20",
+     "replaceTemplateStrategy": true
+    },
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "ancomp"
+     },
+     "screens": [
+      {
+       "title": "Why the probabilities add up to 1",
+       "role": "strategy",
+       "instance": "gen:ancomp:0,11,0,20",
+       "text": [
+        "Every time, exactly one outcome happens. So the probabilities of all the outcomes add up to 1.",
+        "Either E happens or it does not, never both. So P(E) + P(not E) = 1, and P(not E) = 1 − P(E).",
+        "If P(E) = 11/20, then P(not E) = 1 − 11/20 = 20/20 − 11/20 = 9/20."
+       ],
+       "math": [
+        "P(E) + P(not E) = 1",
+        "1 − 11/20 = 20/20 − 11/20 = 9/20"
+       ]
+      },
+      {
+       "title": "Add with one denominator, then take from 1",
+       "role": "strategy",
+       "instance": "gen:ancomp:1,11,2,14",
+       "text": [
+        "A match ends in a win, a draw or a loss. P(win) = 11/14 and P(draw) = 1/7. The loss is everything else.",
+        "To add, the fractions need the same denominator. 1/7 = 2/14: multiplying the top and bottom by 2 keeps the same value. Then 11/14 + 2/14 = 13/14.",
+        "P(loss) = 1 − 13/14 = 14/14 − 13/14 = 1/14.",
+        "A common slip is to add the tops and the bottoms: 11/14 + 1/7 = 12/21. That is not the sum, and it gives a wrong loss of 9/21."
+       ],
+       "math": [
+        "1/7 = 2/14",
+        "11/14 + 2/14 = 13/14",
+        "1 − 13/14 = 14/14 − 13/14 = 1/14",
+        "P(loss) = 1/14",
+        "Slip: 11/14 + 1/7 = 12/21 is wrong, and 1 − 12/21 = 9/21"
+       ]
+      }
+     ],
+     "guided": "gen:ancomp:1,5,9,16",
+     "check": "gen:ancomp:1,3,2,10",
      "replaceTemplateStrategy": true
     }
    ]
@@ -11145,6 +11901,292 @@
      ],
      "guided": "gen:altria:-2,-4,5,-3,1,5",
      "check": "gen:altria:-1,-2,4,-4,-3,4",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.geometry.ceva-menelaus",
+   "title": "Ceva's and Menelaus' theorems: the missing ratio",
+   "family": "amceva",
+   "seed": [
+    0,
+    1,
+    3,
+    3,
+    2
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "scope": {
+      "family": "amceva"
+     },
+     "screens": [
+      {
+       "title": "A common wrong answer",
+       "role": "misconception",
+       "instance": "gen:amceva:1,3,2,4,1",
+       "text": [
+        "A straight line cuts side AB of ΔABC at F, side CA at E, and side BC extended at D. BD : DC = 3 : 2 and CE : EA = 4 : 1. Find AF : FB. A common wrong answer is 6:1.",
+        "The two ratios were multiplied and the result used as AF : FB. The product of all three ratios is 1, so AF/FB is the reciprocal of that product."
+       ],
+       "math": [
+        "Wrong: 3/2 × 4/1 = 6 used as AF : FB = 6 : 1"
+       ]
+      },
+      {
+       "title": "Solved correctly: go round the triangle",
+       "role": "strategy",
+       "instance": "gen:amceva:1,3,2,4,1",
+       "text": [
+        "Menelaus' theorem: going round the triangle from A to B to C and back to A, (AF/FB) × (BD/DC) × (CE/EA) = 1.",
+        "Why it is 1: draw a line through C parallel to AB, meeting the cutting line at G. Similar triangles give BD/DC = BF/CG and CE/EA = CG/AF. Multiply them: CG cancels, leaving BF/AF.",
+        "Here (BD/DC) × (CE/EA) = 3/2 × 4/1 = 6. So AF/FB × 6 = 1, and AF/FB = 1/6."
+       ],
+       "math": [
+        "(AF/FB) × (BD/DC) × (CE/EA) = 1",
+        "3/2 × 4/1 = 12/2 = 6",
+        "AF/FB × 6 = 1",
+        "AF/FB = 1/6, so AF : FB = 1 : 6"
+       ]
+      },
+      {
+       "title": "Ceva: three lines through one point, the same rule",
+       "role": "strategy",
+       "instance": "gen:amceva:0,4,5,1,2",
+       "text": [
+        "When AD, BE and CF meet at one point O, Ceva's theorem gives the same product: (AF/FB) × (BD/DC) × (CE/EA) = 1.",
+        "Why: triangles with the same height have areas in the ratio of their bases, so BD/DC = area ABO ÷ area ACO, and the same for the other two. Multiplied, the areas cancel.",
+        "BD : DC = 4 : 5 and CE : EA = 1 : 2. The product 4/5 × 1/2 = 2/5, so AF/FB = 5/2 and AF : FB = 5 : 2."
+       ],
+       "math": [
+        "4/5 × 1/2 = 4/10 = 2/5",
+        "AF/FB × 2/5 = 1",
+        "AF/FB = 5/2, so AF : FB = 5 : 2"
+       ]
+      }
+     ],
+     "guided": "gen:amceva:1,2,5,5,6",
+     "check": "gen:amceva:0,3,5,3,1:mc",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.coordinate.straight-lines",
+   "title": "The equation of a line through two points",
+   "family": "asline",
+   "seed": [
+    -1,
+    -5,
+    4,
+    5
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "scope": {
+      "family": "asline"
+     },
+     "screens": [
+      {
+       "title": "A common wrong answer",
+       "role": "misconception",
+       "instance": "gen:asline:-2,5,-1,-5",
+       "text": [
+        "Find the equation of the straight line through A(−2, 5) and B(−1, −5), as y = mx + c. A common wrong answer is −(1/10)x + 24/5.",
+        "The slope was found as (change in x)/(change in y). Slope is rise over run, (y₂ − y₁)/(x₂ − x₁)."
+       ],
+       "math": [
+        "Wrong: slope = (−1 − (−2)) ÷ (−5 − 5) = −1/10"
+       ]
+      },
+      {
+       "title": "Solved correctly",
+       "role": "strategy",
+       "instance": "gen:asline:-2,5,-1,-5",
+       "text": [
+        "Rise: the y values, −5 − 5 = −10. Run: the x values in the same order, −1 − (−2) = 1. So the slope m = −10 ÷ 1 = −10.",
+        "The line passes through A(−2, 5), so x = −2 and y = 5 must fit y = −10x + c. That gives 5 = 20 + c, so c = −15.",
+        "Check with B(−1, −5): −10 × (−1) − 15 = 10 − 15 = −5. It fits, so the line is y = −10x − 15."
+       ],
+       "math": [
+        "m = (−5 − 5) ÷ (−1 − (−2)) = −10 ÷ 1 = −10",
+        "5 = −10 × (−2) + c = 20 + c",
+        "c = 5 − 20 = −15",
+        "Check: −10 × (−1) − 15 = −5",
+        "y = −10x − 15"
+       ]
+      }
+     ],
+     "guided": "gen:asline:1,-5,2,4",
+     "check": "gen:asline:-1,5,2,-5",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.number.addition-regroup",
+   "title": "Adding two-digit numbers with regrouping",
+   "family": "addr",
+   "seed": [
+    36,
+    24
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "scope": {
+      "family": "addr"
+     },
+     "buildsOnPrerequisites": true,
+     "screens": [
+      {
+       "title": "Two things you already know",
+       "role": "prerequisite",
+       "instance": "gen:addr:56,29",
+       "text": [
+        "Adding with a carry uses two things you already know.",
+        "First, adding two small numbers, like 6 + 9 = 15.",
+        "Second, 10 ones make 1 ten. So 15 ones is the same as 1 ten and 5 ones.",
+        "In 56 + 29, add the ones: 6 + 9 = 15. Write 5 ones and carry the 1 ten.",
+        "Then add the tens: 5 + 2 + 1 = 8 tens. So 56 + 29 = 85.",
+        "A common slip is to forget the carried ten. That gives 75, not 85.",
+        "If 6 + 9 feels slow, practise adding small numbers first."
+       ],
+       "math": [
+        "6 + 9 = 15",
+        "15 ones = 1 ten and 5 ones",
+        "5 + 2 + 1 = 8 tens",
+        "56 + 29 = 85",
+        "Slip: 75 is wrong"
+       ],
+       "widget": {
+        "type": "blocks",
+        "hundreds": 0,
+        "tens": 7,
+        "ones": 15
+       }
+      }
+     ],
+     "guided": "gen:addr:19,26",
+     "check": "gen:addr:36,28",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.number.square-roots",
+   "title": "The square root of a perfect square",
+   "family": "root",
+   "seed": [
+    5
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "root"
+     },
+     "screens": [
+      {
+       "title": "The last digit gives two choices",
+       "role": "strategy",
+       "instance": "gen:root:57",
+       "text": [
+        "Find √3249. The last digit of a square comes only from the last digit of the number squared. 3249 ends in 9.",
+        "Only 3 × 3 = 9 and 7 × 7 = 49 end in 9. So the root ends in 3 or 7.",
+        "50² = 2500 and 60² = 3600, and 3249 is between them. So the root is between 50 and 60: it is 53 or 57.",
+        "To choose, try the middle: 55² = 3025. 3249 is more than 3025, so the root is more than 55. It is 57.",
+        "Check: 57² = 3249."
+       ],
+       "math": [
+        "3 × 3 = 9, 7 × 7 = 49",
+        "50² = 2500, 60² = 3600",
+        "53 or 57",
+        "55² = 3025, and 3249 > 3025",
+        "√3249 = 57",
+        "Check: 57 × 57 = 3249"
+       ],
+       "widget": {
+        "type": "table",
+        "head": [
+         "last digit",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9"
+        ],
+        "rows": [
+         [
+          "of its square",
+          "1",
+          "4",
+          "9",
+          "6",
+          "5",
+          "6",
+          "9",
+          "4",
+          "1"
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Always test the middle",
+       "role": "strategy",
+       "instance": "gen:root:46",
+       "text": [
+        "Find √2116. It ends in 6, and 4 × 4 = 16 and 6 × 6 = 36 end in 6, so the root ends in 4 or 6.",
+        "40² = 1600 and 50² = 2500, so the root is 44 or 46. 45² = 2025, and 2116 is more than that, so the root is 46.",
+        "A common slip is to take the first choice, 44, without testing 45². Then 44² = 1936, not 2116: if your check fails, take the other choice."
+       ],
+       "math": [
+        "4 × 4 = 16, 6 × 6 = 36",
+        "40² = 1600, 50² = 2500",
+        "45² = 2025, and 2116 > 2025",
+        "√2116 = 46",
+        "Slip: 44² = 1936 is not 2116"
+       ]
+      }
+     ],
+     "guided": "gen:root:27",
+     "check": "gen:root:58",
      "replaceTemplateStrategy": true
     }
    ]
