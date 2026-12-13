@@ -48632,7 +48632,7 @@
    "competency": "MATH.geometry.construction-triangles",
    "origin": "authored",
    "author": "OpenPath (written with AI assistance; not educator-reviewed)",
-   "contentHash": "a51d26df",
+   "contentHash": "1346a5e2",
    "state": "draft",
    "history": [
     {
@@ -48665,6 +48665,14 @@
      "role": "engineer",
      "at": "2026-12-13T15:34:51.474Z",
      "contentHash": "a51d26df",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-13T19:31:05.203Z",
+     "contentHash": "1346a5e2",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]

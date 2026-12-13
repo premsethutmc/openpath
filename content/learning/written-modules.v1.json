@@ -3842,7 +3842,7 @@
      "role": "concept",
      "instance": "gen:cntri:1,6,7,8",
      "text": [
-      "A triangle is fixed (only its position can change) by any of these: three sides (SSS); two sides and the angle between them (SAS); two angles and the side between them (ASA); a right angle, the hypotenuse and one side (RHS).",
+      "A triangle is fixed (only its position can change) by any of these. Three sides (SSS). Two sides and the angle between them (SAS). Two angles and the side between them (ASA). A right angle, the hypotenuse and one side (RHS).",
       "Three angles alone are not enough: they fix the shape but not the size."
      ],
      "math": [

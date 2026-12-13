@@ -29910,6 +29910,22 @@
       "author": "Claude",
       "commit": "17857c5a78d1392f1d8950b54eff4e68fae68dd7"
      }
+    },
+    {
+     "contentHash": "sha256:d909f5b86d71655a3e341d2241933b5d9d6409f0864608d3c5a995705b6b7785",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T19:31:03.449Z",
+      "note": "content changed: the decision on sha256:a700a2955f7e (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:a700a2955f7e9c3fd4cab13dede44f04d1f0e64e5ca5cce79d51d4b6f6320d87"
     }
    ]
   },
