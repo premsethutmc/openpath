@@ -1046,7 +1046,7 @@
     "idea": "The discriminant b² − 4ac of ax² + bx + c = 0 decides how many real solutions there are: positive, two; zero, one; negative, none.",
     "method": "Work out b², then 4ac with each sign kept, then subtract, and read the sign of the result."
    },
-   "fingerprint": "50cbfc70",
+   "fingerprint": "3d016e88",
    "validation": {
     "family": "disc",
     "deterministic": {
