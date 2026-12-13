@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { moduleFor } from "../../../packages/learning/src/content";
 import { approvalDigest, approvalIntegrity, authorshipSeal, validateRegistry, type AuthorshipLineage, contentEligibility, contentHash, explanationId, explanationRegistry, verifiedAuthorship, type ExplanationRegistry, type ExplanationRevision } from "../../../packages/learning/src/explanation-review";
 import { make } from "../../../packages/learning/src/session";
-import { explanationUsage, shownExplanations } from "../../../packages/learning/src/explanation-usage";
+import { explanationUsage, historicalExplanationUsage, shownExplanations } from "../../../packages/learning/src/explanation-usage";
 import { agree, commitSignal, recordedLineages, registryChain, squashSignal, traceLineage } from "../../../packages/learning/scripts/authorship-lineage";
 import { modules } from "../../../packages/learning/src/content";
 
@@ -126,6 +126,37 @@ test("control: duplicated usage telemetry counts once per learner and episode; s
   assert.deepEqual(u.current.get(x), { learners: 2, episodes: 3 });
   assert.deepEqual(u.stale.get(old), { learners: 1, episodes: 1 });
   assert.equal(u.pages.size, 1);
+});
+
+test("historical demand unions learners by full explanation ID but preserves each revision's episode counts", () => {
+  const id = "MATH.a#steps", other = "MATH.a#visual";
+  const old = `${id}@${H}`, current = `${id}@${H2}`, separate = `${other}@${H}`;
+  const shown = [[old, old, current, separate], [old], [current, current]];
+  const exact = explanationUsage(shown, new Set([current, separate]));
+  const { demand, diagnostics } = historicalExplanationUsage(shown, new Set([old, current, separate]), new Set([id, other]));
+  const d = demand.get(id)!;
+  assert.equal(d.learners, 3, "a learner observed on two revisions must not count twice");
+  assert.equal(d.revisionEpisodes, 6);
+  assert.deepEqual(d.revisions.get(H), exact.stale.get(old));
+  assert.deepEqual(d.revisions.get(H2), exact.current.get(current));
+  assert.equal(demand.get(other)!.learners, 1, "no transfer within the same competency");
+  assert.equal(diagnostics.size, 0);
+});
+
+test("historical demand excludes malformed, unknown, retired and page-only observations", () => {
+  const id = "MATH.a#steps";
+  const known = `${id}@${H}`, unknown = `${id}@${H2}`;
+  const retired = `MATH.a#retired@${H2}`, malformed = `${known}\n`, page = `${id}@none`;
+  const { demand, diagnostics } = historicalExplanationUsage(
+    [[known, retired, retired, unknown, malformed, page], [retired, unknown]],
+    new Set([known, retired]), new Set([id]),
+  );
+  assert.deepEqual([...demand.keys()], [id]);
+  assert.equal(demand.get(id)!.revisionEpisodes, 1);
+  assert.equal(diagnostics.get(unknown)?.reason, "unknown-revision", "hash belongs to a different strategy");
+  assert.equal(diagnostics.get(malformed)?.reason, "malformed-reference");
+  assert.equal(diagnostics.get(page)?.reason, "lesson-page");
+  assert.deepEqual(diagnostics.get(retired), { reason: "retired-explanation", learners: 2, episodes: 3 });
 });
 
 test("the canonical teach record names the exact explanation revision shown", () => {
