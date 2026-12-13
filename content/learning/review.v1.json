@@ -60414,7 +60414,7 @@
    "competency": "MATH.number.square-roots",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "915ce178",
+   "contentHash": "3dd28d86",
    "state": "draft",
    "history": [
     {
@@ -60551,6 +60551,14 @@
      "role": "engineer",
      "at": "2026-12-13T15:34:51.474Z",
      "contentHash": "915ce178",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-13T16:26:48.125Z",
+     "contentHash": "3dd28d86",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]

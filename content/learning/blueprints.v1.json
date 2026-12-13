@@ -12120,7 +12120,7 @@
      "screens": [
       {
        "title": "The last digit gives two choices",
-       "role": "strategy",
+       "role": "worked-example",
        "instance": "gen:root:57",
        "text": [
         "Find √3249. The last digit of a square comes only from the last digit of the number squared. 3249 ends in 9.",
