@@ -154,7 +154,8 @@ describe("platform-wide", () => {
   test("Tamil Nadu Grade 10 Relations keeps its three-step kernel worked example", () => {
     const b = lessonBlocks(modules.find((m) => m.competency === "MATH.algebra.relations")!)[0];
     expect(b.worked!.verified).toBe(true);
-    expect(b.worked!.steps.map((s) => s.expression)).toEqual(["n(A × B) = n(A) × n(B)", "6 = 3 × n(B)", "6 ÷ 3 = 2"]);
+    // its example is the grid lesson's guided question (gen:aocart:5,7,2 since revise-batch3a)
+    expect(b.worked!.steps.map((s) => s.expression)).toEqual(["n(A × B) = n(A) × n(B)", "35 = 5 × n(B)", "35 ÷ 5 = 7"]);
   }, LONG);
 
   test("the sectors opening keeps its lighthouse example rather than pairing its tip with a wiper", () => {

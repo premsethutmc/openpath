@@ -7,12 +7,6 @@
   {"competency": "MATH.coordinate.cartesian", "title": "Corners of a rectangle on a grid", "rule": "no-instance", "reason": "Hand-written lesson section (grade8-fix): a worked example written out in full; the module's ahmap pool practises it."},
   {"competency": "MATH.statistics.statistical-questions", "title": "Summarising data with the mean", "rule": "no-instance", "reason": "Hand-written lesson section (grade8-fix): teaches the mean that the practice question wm-stq-p2 asks for; a worked example written out in full."},
   {
-   "competency": "MATH.number.primes",
-   "title": "The method",
-   "rule": "text-not-instance",
-   "reason": "General rule, not an example: trial division by 2, 3, 5 and 7 suffices below 100."
-  },
-  {
    "competency": "MATH.number.real-numbers",
    "title": "Writing a recurring decimal as a fraction",
    "rule": "text-not-instance",
@@ -147,18 +141,6 @@
   {
    "competency": "MATH.geometry.basic-constructions",
    "title": "Worked: a square of side 5 cm",
-   "rule": "no-instance",
-   "reason": "Construction topic: the learner's drawing is marked by an educator, so no automatically marked question can be tied to this section."
-  },
-  {
-   "competency": "MATH.geometry.construction-triangles",
-   "title": "When there is no triangle",
-   "rule": "no-instance",
-   "reason": "Construction topic: the learner's drawing is marked by an educator, so no automatically marked question can be tied to this section."
-  },
-  {
-   "competency": "MATH.geometry.construction-triangles",
-   "title": "Worked: triangle PQR with PQ = 6 cm, QR = 5 cm, PR = 4 cm",
    "rule": "no-instance",
    "reason": "Construction topic: the learner's drawing is marked by an educator, so no automatically marked question can be tied to this section."
   },
