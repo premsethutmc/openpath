@@ -6218,22 +6218,42 @@
    "revisions": [
     {
      "contentHash": "sha256:598c2bbabb69afbe60c7ab45f76385515c7a445280aa47f27325431a16f2941f",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.459Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T10:17:30.063Z",
+      "note": "Numbers correct (8 × 10 = 80, 80 ÷ 10 = 8; guided 3 × 18 = 54, 54 ÷ 6 = 9; check 10 × 6 = 60, 60 ÷ 6 = 10, option C; the product slip 60 is option A, so it is caught). Faults (standard 3): in the example the old y (10) equals the new x (10), so 'shared by 10' cannot show which number to divide by; and it never says why the product is used (in inverse proportion x × y stays the same). Use numbers where y and the new x differ, and write 8 × 10 = 80, 80 ÷ 10 = 8 as steps.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct (8 × 10 = 80, 80 ÷ 10 = 8; guided 3 × 18 = 54, 54 ÷ 6 = 9; check 10 × 6 = 60, 60 ÷ 6 = 10, option C; the product slip 60 is option A, so it is caught). Faults (standard 3): in the example the old y (10) equals the new x (10), so 'shared by 10' cannot show which number to divide by; and it never says why the product is used (in inverse proportion x × y stays the same). Use numbers where y and the new x differ, and write 8 × 10 = 80, 80 ÷ 10 = 8 as steps."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:866ede3dc27342f56d7eb845407b3dc0cf7c1cf3bd0170797ca0f206bef8fefb"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:a7f846ae446ab68f84559ce85e19c7658999e1e4057aa2615e7226af47c6fde7"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T10:17:30.063Z",
+     "reviewerSession": "session_014AeEbVNoar9U2CdSKSGpSy"
     }
    ]
   },
@@ -6248,22 +6268,42 @@
    "revisions": [
     {
      "contentHash": "sha256:3a3082773c9efe995d17a25757621e66f102d1461f766ab1df2f328eea1083f7",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.459Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T10:17:32.195Z",
+      "note": "Numbers correct (3 × 16 = 48, 48 ÷ 2 = 24; guided 6 × 15 = 90, 90 ÷ 15 = 6; check 3 × 5 = 15, 15 ÷ 5 = 3, option C). Faults: (standard 3) the lesson is 'Go through one worker', but the worked example has no workers and no 'one' step: it uses x × y = 48 without saying why it stays the same, so the worker idea is never applied; the rule is given in letters (a workers, d days, (a × d) ÷ b), which is adult phrasing for Class 6 (standard 5); (standard 4) in the check the new x equals the old y (x = 3, y = 5, then x = 5), so the answer is just the old x, 3: swapping the two numbers answers it without the method (the guided question has the same shape).",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct (3 × 16 = 48, 48 ÷ 2 = 24; guided 6 × 15 = 90, 90 ÷ 15 = 6; check 3 × 5 = 15, 15 ÷ 5 = 3, option C). Faults: (standard 3) the lesson is 'Go through one worker', but the worked example has no workers and no 'one' step: it uses x × y = 48 without saying why it stays the same, so the worker idea is never applied; the rule is given in letters (a workers, d days, (a × d) ÷ b), which is adult phrasing for Class 6 (standard 5); (standard 4) in the check the new x equals the old y (x = 3, y = 5, then x = 5), so the answer is just the old x, 3: swapping the two numbers answers it without the method (the guided question has the same shape)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c6f81d7da3b4ece4c8900c7ca896ec2e12a4263d80505c8e162bc2d41eb21653"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:5c7db257dd2438ad8861bafc73dd16cda9327359a9e549a2f41f42aac6135ba3"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T10:17:32.195Z",
+     "reviewerSession": "session_014AeEbVNoar9U2CdSKSGpSy"
     }
    ]
   },
@@ -15924,22 +15964,42 @@
    "revisions": [
     {
      "contentHash": "sha256:a97088bc90efeff12408d77c5870506af33c6c81388cd864f656dda0e7ea3376",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.773Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T10:17:34.220Z",
+      "note": "Numbers correct (A = {4, 8, 12}, B = {2, 4, …, 14}, B − A = {2, 6, 10, 14}; guided (A ∪ B)′ in 1–20 with multiples of 5 and 3 = {1, 2, 4, 7, 8, 11, 13, 14, 16, 17, 19}; check (A ∪ B)′ in 1–12 with multiples of 4 and 5 = {1, 2, 3, 6, 7, 9, 11}). Faults (standard 3): both the guided and the check ask for the complement (A ∪ B)′, which the lesson never explains (no rule 'no and no', no meaning of ′); and the membership table it teaches is never drawn or filled in: the worked example only lists A, B and B − A.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct (A = {4, 8, 12}, B = {2, 4, …, 14}, B − A = {2, 6, 10, 14}; guided (A ∪ B)′ in 1–20 with multiples of 5 and 3 = {1, 2, 4, 7, 8, 11, 13, 14, 16, 17, 19}; check (A ∪ B)′ in 1–12 with multiples of 4 and 5 = {1, 2, 3, 6, 7, 9, 11}). Faults (standard 3): both the guided and the check ask for the complement (A ∪ B)′, which the lesson never explains (no rule 'no and no', no meaning of ′); and the membership table it teaches is never drawn or filled in: the worked example only lists A, B and B − A."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:6a008dd1c6d473b34f6f68aaaf91fd0c32c69133ef609542f5abba8bb62e0cb2"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:f3f2705054bce5b5034bfca10046c0af0439ea8481e07774e359be9a5e47128f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T10:17:34.220Z",
+     "reviewerSession": "session_014AeEbVNoar9U2CdSKSGpSy"
     }
    ]
   },
@@ -15993,23 +16053,44 @@
     },
     {
      "contentHash": "sha256:34bd229c72f5474b616b2b14af2090749bb869b3e82ebcdce2352f3f21a47eea",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.397Z",
-      "note": "content changed: the decision on sha256:3109a25b522f (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T10:12:03.972Z",
+      "note": "Recomputed A = {3, 6, 9, 12, 15}, B = {4, 8, 12, 16}, both 12, A only 3, 6, 9, 15, B only 4, 8, 16, A ∪ B = {3, 4, 6, 8, 9, 12, 15, 16}, A − B = {3, 6, 9, 15}; the Venn picture (figure-marks diagram) places the same numbers and 1, 2, 5, 7, 10, 11, 13, 14 outside. Guided A − B in 1–10 = {3, 9}; check A − B with A = multiples of 5, B = multiples of 3 in 1–20 = {5, 10, 20}. Says why (12 is in both, so it is not in A − B). Check is fresh; the warned slip (all of A) gives 5, 10, 15, 20, so it is caught. Class 6 wording.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:3109a25b522fe37012718394840289317728970542aada2bc445fc6eff892d98",
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c959d07a177f0b71453c7c7ae3b0cfd130a9418572d1065f338b23da63663c8b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:e6d0b704204fdae101041c43d8e5c87fb35bcc49ffc435e6f6c9596e0c05e53f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T10:12:03.972Z",
+     "reviewerSession": "session_014AeEbVNoar9U2CdSKSGpSy",
+     "approvalDigest": "sha256:c97f65924e802847e3189dd7c0e8e4c497fa95727b88da0c9c2bed7e34b865fc"
     }
    ]
   },
@@ -29481,15 +29562,18 @@
     },
     {
      "contentHash": "sha256:2518d21626453b6669e1a2af0b1e7ecaa829d5e0011fc87a37b9b6875470c0bc",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-09T12:22:38.575Z",
-      "note": "content changed: the decision on sha256:76934db07d1a (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T10:20:36.024Z",
+      "note": "Steps correct (r > 3 cm = ½AB so the arcs cross; SSS gives ∠APM = ∠BPM, SAS gives AM = BM and ∠AMP = ∠BMP, linear pair gives 90°; angle bisector OP = OQ, PR = QR, OR common, SSS); the perpendicular-bisector picture (figure-marks diagram) matches the steps. Faults: (standard 4) no guided or check question is attached, so nothing checks the step was learnt; (standard 1) the angle-bisector construction has no picture of O, P, Q, R although its steps name them; (standard 5) for Class 6 it relies on undefined terms: congruent (≅), SSS, SAS, CPCT, linear pair, ⇔, 'the set of all points'.",
+      "ref": "903055fe7b9ad1fa78cb1959884214f1dc67c184"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Steps correct (r > 3 cm = ½AB so the arcs cross; SSS gives ∠APM = ∠BPM, SAS gives AM = BM and ∠AMP = ∠BMP, linear pair gives 90°; angle bisector OP = OQ, PR = QR, OR common, SSS); the perpendicular-bisector picture (figure-marks diagram) matches the steps. Faults: (standard 4) no guided or check question is attached, so nothing checks the step was learnt; (standard 1) the angle-bisector construction has no picture of O, P, Q, R although its steps name them; (standard 5) for Class 6 it relies on undefined terms: congruent (≅), SSS, SAS, CPCT, linear pair, ⇔, 'the set of all points'."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -29497,7 +29581,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "903055fe7b9ad1fa78cb1959884214f1dc67c184"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:35d1851915cc2f86b112c9ef19f34fb007a5e107d55de21d0695088b60dff399"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:6ac447d205ec6f5b89fbe10520199f27149c9925d3b406fb71148a1dc9beac7f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T10:20:36.024Z",
+     "reviewerSession": "session_014AeEbVNoar9U2CdSKSGpSy"
     }
    ]
   },
@@ -29512,22 +29613,41 @@
    "revisions": [
     {
      "contentHash": "sha256:d1480b8dcb5f195eacd06997549a589522f5038a073664e6c7602b7baf987d42",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.150Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T10:20:37.992Z",
+      "note": "Facts correct (90° perpendicular, 45° = half of 90°, 60° equilateral, 30° = half of 60°, 120° two radius steps, 135° = 90° + 45°; guided 45° answer A; the tip says bisecting a right angle gives 45° on one side and 135° with the other ray). Faults: (standard 4) the check, construct 135°, is answered by the screen itself ('135° — 90° + 45°' and the tip), so its plan is copied; (standard 3) no construction is shown step by step: where to put the compasses for the perpendicular at a point, for 60°, or which angle to bisect; (standard 1) no picture of any construction.",
+      "ref": "6df363fae51565a96f4822d74ceb3259e8bd85e3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Facts correct (90° perpendicular, 45° = half of 90°, 60° equilateral, 30° = half of 60°, 120° two radius steps, 135° = 90° + 45°; guided 45° answer A; the tip says bisecting a right angle gives 45° on one side and 135° with the other ray). Faults: (standard 4) the check, construct 135°, is answered by the screen itself ('135° — 90° + 45°' and the tip), so its plan is copied; (standard 3) no construction is shown step by step: where to put the compasses for the perpendicular at a point, for 60°, or which angle to bisect; (standard 1) no picture of any construction."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "6df363fae51565a96f4822d74ceb3259e8bd85e3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:ae470287514b3c8332f306b279e157c23d81ca98aebc334cbe2a8a534a35c38c"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:6af1b94956eb2fb1cedf9316aca0b623fff6c8fcd61b961ff778c0750925a24b"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T10:20:37.992Z",
+     "reviewerSession": "session_014AeEbVNoar9U2CdSKSGpSy"
     }
    ]
   },
@@ -29542,22 +29662,41 @@
    "revisions": [
     {
      "contentHash": "sha256:129678281a38df59d2ba977ffaa43b452a5e4dc048c3ec0d290302b1ece7db15",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.149Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T10:18:25.102Z",
+      "note": "Angle-bisector reasoning correct (OP = OQ, PR = QR, OR common, SSS, so ∠POR = ∠QOR; guided answer C). Faults: (standard 3/4) the check asks why the perpendicular-bisector radius must be more than half of AB, which this lesson never shows or mentions (it shows only the angle bisector); its claim that 'in both bisector constructions SSS gives the congruence' is incomplete for the perpendicular bisector, which also needs SAS for AM = BM and the right angle; (standard 5) SSS, CPCT and ≅ are undefined for Class 6; no picture.",
+      "ref": "a6a755a88d7ec266ebac505291fc8a2d36416937"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Angle-bisector reasoning correct (OP = OQ, PR = QR, OR common, SSS, so ∠POR = ∠QOR; guided answer C). Faults: (standard 3/4) the check asks why the perpendicular-bisector radius must be more than half of AB, which this lesson never shows or mentions (it shows only the angle bisector); its claim that 'in both bisector constructions SSS gives the congruence' is incomplete for the perpendicular bisector, which also needs SAS for AM = BM and the right angle; (standard 5) SSS, CPCT and ≅ are undefined for Class 6; no picture."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "a6a755a88d7ec266ebac505291fc8a2d36416937"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:7412d967d0a459d07f1af5c0291c2e9cceea1008e75340e2515cd9297c5a840c"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:928b1db177638ddd572ed66c94c9a2ba95d921921951c3b0cd7aa30f45f7af94"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T10:18:25.102Z",
+     "reviewerSession": "session_014AeEbVNoar9U2CdSKSGpSy"
     }
    ]
   },
@@ -51625,15 +51764,18 @@
     },
     {
      "contentHash": "sha256:2f61af1ae3e6dfbf4109c5b889da19b7b97fd224c8968e5247532de3cb88e71c",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-10T09:42:10.473Z",
-      "note": "content changed: the decision on sha256:17c1cf875e2a (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T10:20:42.257Z",
+      "note": "Arithmetic correct (33 = 1 × 30 + 3, 30 = 10 × 3 + 0, HCF 3; 28 = 1 × 19 + 9, 19 = 2 × 9 + 1; 928 = 10 × 92 + 8, 92 = 11 × 8 + 4, 8 = 2 × 4, 3 divisions; LCM(20, 225) = 2² × 3² × 5² = 900). Faults: (standard 4) no guided or check question is attached; (standard 3) two worked examples stop before the HCF: 28 and 19 never reaches 9 = 9 × 1 + 0 or says the HCF is 1, and 928 and 92 never says the HCF is 4; the LCM screen tells the child to check HCF × LCM = product but does not (HCF 5, 5 × 900 = 4500 = 20 × 225); the first screen's tip ('The lowest common multiple was found') speaks of an LCM the screen never mentions; (standard 5) 'Fundamental Theorem of Arithmetic' and 'Aryabhata's mutual division' are not Class 6 language.",
+      "ref": "b0dcb629723b7b8738cad4106c4bb2d6668605cc"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Arithmetic correct (33 = 1 × 30 + 3, 30 = 10 × 3 + 0, HCF 3; 28 = 1 × 19 + 9, 19 = 2 × 9 + 1; 928 = 10 × 92 + 8, 92 = 11 × 8 + 4, 8 = 2 × 4, 3 divisions; LCM(20, 225) = 2² × 3² × 5² = 900). Faults: (standard 4) no guided or check question is attached; (standard 3) two worked examples stop before the HCF: 28 and 19 never reaches 9 = 9 × 1 + 0 or says the HCF is 1, and 928 and 92 never says the HCF is 4; the LCM screen tells the child to check HCF × LCM = product but does not (HCF 5, 5 × 900 = 4500 = 20 × 225); the first screen's tip ('The lowest common multiple was found') speaks of an LCM the screen never mentions; (standard 5) 'Fundamental Theorem of Arithmetic' and 'Aryabhata's mutual division' are not Class 6 language."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -51641,7 +51783,29 @@
      "authorship": {
       "author": "Claude",
       "commit": "b0dcb629723b7b8738cad4106c4bb2d6668605cc"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:59fd3a7cfa715cd35520a70f6941e7697979cac932f1e61c3d7a4fe98a9b2b6b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbWYkei9KAC3yLAqSfb",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:f3cc3c2cbd604fd4e79e611d0403f40067007149cdc0dc56f69f91099f4a872e"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T10:20:42.257Z",
+     "reviewerSession": "session_014AeEbVNoar9U2CdSKSGpSy"
     }
    ]
   },
@@ -51671,15 +51835,18 @@
     },
     {
      "contentHash": "sha256:df48daba7589964d6caf9bea8c11d545b0eae10ea8020678ca1fed388bef46e2",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.015Z",
-      "note": "content changed: the decision on sha256:6f8c80bafc77 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T10:20:54.368Z",
+      "note": "Numbers correct (HCF(22, 72) = 2, LCM = 22 × 72 ÷ 2 = 792; guided HCF(30, 62) = 2; check HCF(15, 80) = 5, option A; the LCM slip 240 is option D, so it is caught). Fault (standard 3): no correct working is shown: the screen names the slip and gives 2, but never finds it (factors of 22 are 1, 2, 11, 22; 2 divides 72, 11 and 22 do not; or 72 = 3 × 22 + 6, 22 = 3 × 6 + 4, 6 = 1 × 4 + 2, 4 = 2 × 2), and the skill is Euclid's algorithm.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct (HCF(22, 72) = 2, LCM = 22 × 72 ÷ 2 = 792; guided HCF(30, 62) = 2; check HCF(15, 80) = 5, option A; the LCM slip 240 is option D, so it is caught). Fault (standard 3): no correct working is shown: the screen names the slip and gives 2, but never finds it (factors of 22 are 1, 2, 11, 22; 2 divides 72, 11 and 22 do not; or 72 = 3 × 22 + 6, 22 = 3 × 6 + 4, 6 = 1 × 4 + 2, 4 = 2 × 2), and the skill is Euclid's algorithm."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -51687,7 +51854,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:512eac7cd2fc6125e8b01e547b6aadfaaedab399c6cb3f0e35a57fc05e50a40e"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:e1be26d498fc43855ceb4ebefaff7d68de9daa5e24c6fa58f6adbbc7916d6341"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T10:20:54.368Z",
+     "reviewerSession": "session_014AeEbVNoar9U2CdSKSGpSy"
     }
    ]
   },
@@ -61756,15 +61941,18 @@
     },
     {
      "contentHash": "sha256:ecd24d5deac823baf8c003a06f9313bf76fb4be7515037b856a41178f1e76de7",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.135Z",
-      "note": "content changed: the decision on sha256:d05c56cbe63a (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T10:17:13.586Z",
+      "note": "Numbers correct (primes 34–53: 37, 41, 43, 47, 53; guided 47–63: 47, 53, 59, 61; check 34–49: 37, 41, 43, 47). Faults: (standard 4) the check is the screen's example cut short (same start 34, end 49 instead of 53): its answer is the example's list without 53, so copying answers it; (standard 3) the worked line does not use the sieve it teaches: no number is crossed out (39 = 3 × 13, 49 = 7 × 7, 51 = 3 × 17 are never shown), it only states the answer, and no grid is shown although the method starts 'write the numbers in a grid'.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct (primes 34–53: 37, 41, 43, 47, 53; guided 47–63: 47, 53, 59, 61; check 34–49: 37, 41, 43, 47). Faults: (standard 4) the check is the screen's example cut short (same start 34, end 49 instead of 53): its answer is the example's list without 53, so copying answers it; (standard 3) the worked line does not use the sieve it teaches: no number is crossed out (39 = 3 × 13, 49 = 7 × 7, 51 = 3 × 17 are never shown), it only states the answer, and no grid is shown although the method starts 'write the numbers in a grid'."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -61772,7 +61960,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:78a2b282643c93385d5d3f997ebc6470930a6e78ba1d1aa8a140bb37316c1eb0"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:767188a69bb222856bda05a5d86ccd4a5ae6e2d55a3e423d7cf155719f594105"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T10:17:13.586Z",
+     "reviewerSession": "session_014AeEbVNoar9U2CdSKSGpSy"
     }
    ]
   },
@@ -61787,22 +61994,42 @@
    "revisions": [
     {
      "contentHash": "sha256:6109a14de6a3e113f3ff07210cb567e3f233db6ded8a6e271a1d83b51f988502",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.373Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T10:17:15.706Z",
+      "note": "Numbers correct (primes 47–61: 47, 53, 59, 61; guided 47–62 the same; check 34–48: 37, 41, 43, 47; 2, 3, 5, 7 suffice below 121). Fault (standard 3): the lesson is 'Step by step' but its only worked line states the answer ('Test each number … the primes are 47, 53, 59, 61'); no number is tested, e.g. 49 = 7 × 7, 51 = 3 × 17, 57 = 3 × 19 are never shown being divided, so the child does not see the step. Also the guided question (47–62) is the example with one more number and the same answer.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct (primes 47–61: 47, 53, 59, 61; guided 47–62 the same; check 34–48: 37, 41, 43, 47; 2, 3, 5, 7 suffice below 121). Fault (standard 3): the lesson is 'Step by step' but its only worked line states the answer ('Test each number … the primes are 47, 53, 59, 61'); no number is tested, e.g. 49 = 7 × 7, 51 = 3 × 17, 57 = 3 × 19 are never shown being divided, so the child does not see the step. Also the guided question (47–62) is the example with one more number and the same answer."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:91e2d83b8632b74e77619c6d86d391d1beba35619410aebd4181921f073a5cd0"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:e749899c52eb956bd9c4fafbf46c6c8f1b04df2ac4d7123dd26e488596b63433"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T10:17:15.706Z",
+     "reviewerSession": "session_014AeEbVNoar9U2CdSKSGpSy"
     }
    ]
   },
@@ -62236,15 +62463,18 @@
     },
     {
      "contentHash": "sha256:23105992f5c30137d44492fea6b74bec28c40b83c8bc5d11ce1a807e21c78c67",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:09.987Z",
-      "note": "content changed: the decision on sha256:e88334d94fb8 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T10:20:56.281Z",
+      "note": "Numbers correct (guided 21 ÷ 3 = 7, 7 × 7 = 49; check 10 ÷ 2 = 5, 10 × 5 = 50). Fault (standard 3): the lesson teaches no step of direct proportion: its one sentence names a prerequisite ('Use multiplication facts') and says to practise it; there is no worked example, no reason (find the cost of one, then multiply) and no slip, so passing the check does not show anything this lesson taught.",
+      "ref": "9812f538a2984de5fffbd22682c447d8fd93aeb8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct (guided 21 ÷ 3 = 7, 7 × 7 = 49; check 10 ÷ 2 = 5, 10 × 5 = 50). Fault (standard 3): the lesson teaches no step of direct proportion: its one sentence names a prerequisite ('Use multiplication facts') and says to practise it; there is no worked example, no reason (find the cost of one, then multiply) and no slip, so passing the check does not show anything this lesson taught."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -62252,7 +62482,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "9812f538a2984de5fffbd22682c447d8fd93aeb8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2e92d0086648757aed32d0ea39a7c875ea50e32b67af05906235d537572ea9b8"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:048000a8c02a3984e697de7588bf2beeb4ab3bb0f541cb448c1c3d0bd86f3262"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T10:20:56.281Z",
+     "reviewerSession": "session_014AeEbVNoar9U2CdSKSGpSy"
     }
    ]
   },
@@ -62298,15 +62546,18 @@
     },
     {
      "contentHash": "sha256:29b1ee0fc44b401106d287e98a89b0639f50d43db296ab008b35f450c252d028",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.010Z",
-      "note": "content changed: the decision on sha256:eb127c3fec47 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T10:21:07.370Z",
+      "note": "Numbers correct (104 ÷ 8 = 13, 13 × 11 = 143; the slip 104 + 3 = 107; guided 9 ÷ 3 = 3, 3 × 12 = 36; check 40 ÷ 8 = 5, 5 × 11 = 55, option B; the adding slip 43 is option A, so it is caught). Fault (standard 3): no correct working is shown: the screen says to find the price of one pencil and multiply by 11, but never writes 104 ÷ 8 = 13 or 13 × 11 = 143, so the child who made the slip does not see the right steps.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct (104 ÷ 8 = 13, 13 × 11 = 143; the slip 104 + 3 = 107; guided 9 ÷ 3 = 3, 3 × 12 = 36; check 40 ÷ 8 = 5, 5 × 11 = 55, option B; the adding slip 43 is option A, so it is caught). Fault (standard 3): no correct working is shown: the screen says to find the price of one pencil and multiply by 11, but never writes 104 ÷ 8 = 13 or 13 × 11 = 143, so the child who made the slip does not see the right steps."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -62314,7 +62565,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:9864ee541720765271848cd1bb714dee33f80426ca8631e49f103fc221fec410"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:c5124cfe46b7f6c7ed8c39903fc5187fc2610d56a3d8a6570208af79307c4a60"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T10:21:07.370Z",
+     "reviewerSession": "session_014AeEbVNoar9U2CdSKSGpSy"
     },
     {
      "contentHash": "sha256:36c88d6e27e1e90f391929b9085444d6527fb527f83b7a80965209ea37bf9650",
@@ -62384,23 +62654,44 @@
     },
     {
      "contentHash": "sha256:74e67a1a9be92934083c5c1ea0a037831d394dd0f385b5d654c13869713e0d39",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.380Z",
-      "note": "content changed: the decision on sha256:44dd38b7f5eb (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T10:16:41.934Z",
+      "note": "Recomputed 28 ÷ 4 = 7, 10 × 7 = 70, check 4 × 7 = 28; guided 75 ÷ 5 = 15, 6 × 15 = 90; check 21 ÷ 3 = 7, 5 × 7 = 35. Says why (each pencil costs the same, so 10 pencils cost 10 times one). The earlier fault is fixed: the price of one (₹7) differs from every count. Check is fresh (3 and 5 pencils); the warned adding slip gives 21 + 2 = 23, not 35, so it is caught. Class 6 wording; no pictures.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:44dd38b7f5ebd4305f327eebdb3244f56897ddcc917a50ee974fec79c0ed00f5",
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:57bd00171b67da989dd73af24871460fc4c7464bf3599415b0d67b69b54eba33"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:30e78709cf394660992d04e4649122bc5c770a2d178b405f1eddfb020076814c"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T10:16:41.934Z",
+     "reviewerSession": "session_014AeEbVNoar9U2CdSKSGpSy",
+     "approvalDigest": "sha256:209a09c30e30e64c3d626ea79f8ee9fb2a5d68e0081c8ef451abae8f05e2b7a8"
     }
    ]
   },
@@ -72559,15 +72850,18 @@
     },
     {
      "contentHash": "sha256:ea90f01ea595acc16467ed4f10c2fd2dd683b330375be4c0723929d3bdcf7f18",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.323Z",
-      "note": "content changed: the decision on sha256:54b5dadeb626 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T10:17:18.400Z",
+      "note": "Numbers correct (2x + 3y = 180, 3x + y = 95 gives x = 15, y = 50; guided 2x + 5y = 167, 3x + 2y = 124 gives (26, 23); check 4x + y = 116, x + 3y = 150 gives (18, 44), option B; the swap is option D (44, 18), so the check catches the slip). Fault (standard 3): no correct working is shown: the two equations are never written and never solved (y = 95 − 3x, 2x + 285 − 9x = 180, x = 15, y = 50), and it does not show matching each value to its letter; the screen only names the slip and gives the answer.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct (2x + 3y = 180, 3x + y = 95 gives x = 15, y = 50; guided 2x + 5y = 167, 3x + 2y = 124 gives (26, 23); check 4x + y = 116, x + 3y = 150 gives (18, 44), option B; the swap is option D (44, 18), so the check catches the slip). Fault (standard 3): no correct working is shown: the two equations are never written and never solved (y = 95 − 3x, 2x + 285 − 9x = 180, x = 15, y = 50), and it does not show matching each value to its letter; the screen only names the slip and gives the answer."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -72575,7 +72869,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c68ce336a0f5cdd7bf917fabebda1bb20838c8c3010e04904ee00cb87fdc6898"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:e3c93d678a5adbddb87b65f5f88854f290c96f799c874b1d876bf8723949244e"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T10:17:18.400Z",
+     "reviewerSession": "session_014AeEbVNoar9U2CdSKSGpSy"
     }
    ]
   },
