@@ -1706,8 +1706,8 @@
      "math": [
       "How many different real solutions does x² + 2x + 5 = 0 have?",
       "b × b = 2 × 2 = 4",
-      "b² = 2² = 4",
-      "4ac = 4 × 5 = 20",
+      "So b² = 4",
+      "4ac = 4 × 1 × 5 = 20",
       "b² − 4ac = 4 − 20 = −16",
       "−16 is negative: no real solutions"
      ],
@@ -1783,13 +1783,14 @@
         "4ac is 4 × a × c, with c's own sign: 4ac = 12. Then b² − 4ac = 1 − 12 = −11, which is negative: no real solutions."
        ],
        "math": [
-        "a = 1, b = −1, c = 3",
-        "b² = (−1) × (−1) = 1",
+        "How many different real solutions does x² − x + 3 = 0 have?",
+        "b × b = (−1) × (−1) = 1",
+        "So b² = 1",
         "4ac = 4 × 1 × 3 = 12",
         "b² − 4ac = 1 − 12 = −11",
         "−11 is negative: no real solutions"
        ],
-       "role": "strategy",
+       "role": "worked-example",
        "instance": "gen:disc:-1,3"
       },
       {

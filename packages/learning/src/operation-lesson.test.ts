@@ -51,7 +51,7 @@ test("a missed decimal point in a product still receives the multiplication meth
   const lesson = run.rows.find(r => r.phase === "chapter")!;
   const m = moduleFor(decimals)!;
   expect(lesson).toMatchObject({ prompt: "LESSON worked_steps", active: decimals });
-  expect(m.strategies.find(s => s.id === "worked_steps")!.screens[0].math).toContain("0.83 × 5.9 = ?");
+  expect(m.strategies.find(s => s.id === "worked_steps")!.screens[0].math).toContain("83 × 59 = 4897");
   expect(scoreRecovery(run.rows, pipe, slipById("pointDropped")).passed).toBe(true);
 }, 60_000);
 
