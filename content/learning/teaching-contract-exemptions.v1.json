@@ -31,12 +31,6 @@
    "reason": "General fact, not an example: the circumference is a little more than 3 diameters."
   },
   {
-   "competency": "MATH.measurement.combined-solids",
-   "title": "The method",
-   "rule": "text-not-instance",
-   "reason": "General formulas, not an example: the volume formulas with 1/3 and 2/3."
-  },
-  {
    "competency": "MATH.trigonometry.ratios",
    "title": "The square-root pattern",
    "rule": "text-not-instance",

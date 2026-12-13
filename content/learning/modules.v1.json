@@ -1076,17 +1076,38 @@
      "screens": [
       {
        "title": "Multiply to c, add to b",
+       "role": "strategy",
+       "instance": "gen:quad:-7,10",
        "text": [
-        "For x² + bx + c, find two numbers that multiply to c and add to b. They give the factors."
+        "Why it works: (x + p)(x + q) = x² + (p + q)x + pq. So for x² + bx + c, the two numbers p and q multiply to c and add to b.",
+        "For x² − 7x + 10, find two numbers that multiply to 10 and add to −7: −2 and −5. So x² − 7x + 10 = (x − 2)(x − 5).",
+        "A product is 0 only when one of its factors is 0. So x − 2 = 0 or x − 5 = 0, which gives x = 2 or x = 5.",
+        "A common slip is to give the two numbers, −2 and −5, as the answer. The solutions have the opposite signs."
        ],
        "math": [
-        "x² − 7x + 10: −2 × −5 = 10, −2 + −5 = −7",
-        "(x − 2)(x − 5) = 0"
+        "(−2) × (−5) = 10, and −2 + (−5) = −7",
+        "(x − 2)(x − 5) = 0",
+        "x − 2 = 0 or x − 5 = 0",
+        "x = 2 or x = 5"
+       ]
+      },
+      {
+       "title": "When c is negative",
+       "role": "strategy",
+       "instance": "gen:quad:-3,-10",
+       "text": [
+        "For x² − 3x − 10, the two numbers multiply to −10, so one is negative and one is positive. They add to −3: −5 and 2.",
+        "So (x − 5)(x + 2) = 0, and x = 5 or x = −2. Check: 5 × 5 − 3 × 5 − 10 = 0."
        ],
-       "instance": "gen:quad:-7,10"
+       "math": [
+        "(−5) × 2 = −10, and −5 + 2 = −3",
+        "(x − 5)(x + 2) = 0",
+        "x = 5 or x = −2",
+        "Check: 5 × 5 − 3 × 5 − 10 = 25 − 15 − 10 = 0"
+       ]
       }
      ],
-     "guided": "gen:quad:-7,10",
+     "guided": "gen:quad:-5,4",
      "check": "gen:quad:-8,12"
     },
     {

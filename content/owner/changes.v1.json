@@ -3,6 +3,106 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-13",
+   "status": "waiting for approval",
+   "title": "The 23 lessons sent back by the second and third independent reviews are rewritten",
+   "what": "Each lesson now fixes the exact fault the second and third reviews found, shows every step with its reason, names one common slip, and ends with a new practice question and a new check question that the slip gets wrong. Discriminant: a second example with a negative c (x² − 2x − 8: 4 − (−32) = 36). Congruence: why taking away a multiple of n works, and a negative number (−22 ≡ 5 mod 9). Pairs of equations: the steps in order, the whole multiplied equation written out, and both checks shown. Combined solids: every cancellation written, and why the cone's ⅓ and the leftover half make ÷ 6. Long division: the bracket steps (71 ÷ 9 = 7 r 8, bring down 1, 81 ÷ 9 = 9), a step that gives 0, and a check (720 ÷ 9) that catches a missing 0; the 'what it uses' lesson shows the times table and take-away each step uses. Proportion: 4 pencils cost ₹28, so the price of one (₹7) is not the number of pencils. Relations: why n(A × B) = n(A) × n(B), and why there are 2 to the power n(A) × n(B) relations, with an example. Decimals: why the decimal places add, the estimate worked, and an answer that ends in 0. Identities: add and halve for sec θ, subtract and halve for tan θ, then sin θ; the check asks for cosec θ, so forgetting to halve gives a wrong answer. Rational expressions: both factorisations and the common bracket shown. Tickets: unlike denominators turned into tickets, and a check whose answer is not the sum. Quadratics: why the two numbers work, and the step from the brackets to the solutions. Probability: the addition rule with a real overlap, and a Venn diagram picture filled in region by region. Arithmetic progressions: why term n is n − 1 jumps on. Inverse functions: every step, including a bottom with a number (x − 1). Sets: a Venn diagram picture with each number in its region, and A − B explained. Distance: the full working (12² + 5² = 169, √169 = 13) and a fresh check. Tree diagram: a real tree picture, with its ends counted. Series: the term count worked, why the odd numbers add to n², and 1 + 2 + … + n = n(n + 1)/2. GCD: why the common factor is the GCD, and the smaller power. Photo resizing: a scale factor that is not whole, and a fresh check. Each lesson waits for a separate Claude session or Codex to review it; nothing was approved.",
+   "links": [
+    {
+     "label": "Quadratic discriminant: a negative c",
+     "href": "/year/#try-skill=MATH.algebra.quadratic-discriminant"
+    },
+    {
+     "label": "Congruence modulo n",
+     "href": "/year/#try-skill=MATH.number.modular-arithmetic"
+    },
+    {
+     "label": "Pairs of linear equations",
+     "href": "/year/#try-skill=MATH.algebra.linear-systems"
+    },
+    {
+     "label": "Combined solids",
+     "href": "/year/#try-skill=MATH.measurement.combined-solids"
+    },
+    {
+     "label": "Long division",
+     "href": "/year/#try-skill=MATH.number.long-division"
+    },
+    {
+     "label": "Direct proportion",
+     "href": "/year/#try-skill=MATH.number.proportion"
+    },
+    {
+     "label": "Relations: A × B",
+     "href": "/year/#try-skill=MATH.algebra.relations"
+    },
+    {
+     "label": "Multiplying decimals",
+     "href": "/year/#try-skill=MATH.number.decimal-product"
+    },
+    {
+     "label": "Trigonometric identities: add and halve",
+     "href": "/year/#try-skill=MATH.trigonometry.identities"
+    },
+    {
+     "label": "Rational expressions: cancelling",
+     "href": "/year/#try-skill=MATH.algebra.rational-expressions"
+    },
+    {
+     "label": "Complementary events: tickets",
+     "href": "/year/#try-skill=MATH.probability.complements"
+    },
+    {
+     "label": "Quadratics: find two numbers",
+     "href": "/year/#try-skill=MATH.algebra.quadratics"
+    },
+    {
+     "label": "Probability: addition rule and Venn diagram",
+     "href": "/year/#try-skill=MATH.probability.events"
+    },
+    {
+     "label": "Arithmetic progressions: counting jumps",
+     "href": "/year/#try-skill=MATH.algebra.arithmetic-sequences"
+    },
+    {
+     "label": "Inverse functions",
+     "href": "/year/#try-skill=MATH.algebra.inverse-functions"
+    },
+    {
+     "label": "Sets: Venn diagram",
+     "href": "/year/#try-skill=MATH.algebra.sets"
+    },
+    {
+     "label": "Distance between two points",
+     "href": "/year/#try-skill=MATH.coordinate.distance"
+    },
+    {
+     "label": "Sample space: tree diagram",
+     "href": "/year/#try-skill=MATH.probability.sample-space"
+    },
+    {
+     "label": "Sums of series",
+     "href": "/year/#try-skill=MATH.sequences.power-sums"
+    },
+    {
+     "label": "GCD of polynomials",
+     "href": "/year/#try-skill=MATH.algebra.polynomial-gcd-lcm"
+    },
+    {
+     "label": "Proportional or additive",
+     "href": "/year/#try-skill=MATH.reasoning.proportional-check"
+    },
+    {
+     "label": "Change log",
+     "href": "/owner/#changes"
+    },
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
    "date": "2026-12-12",
    "status": "live",
    "commit": "024388cc41ef5d1653bb889c6eaad61d9190a10d",

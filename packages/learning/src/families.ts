@@ -636,7 +636,7 @@ const F: Def[] = [
           : s.id === "discriminant"
             ? ["The discriminant is the part under the square root in the quadratic formula."]
             : ["A positive discriminant gives two real solutions, zero gives one, and a negative one gives none, because a negative number has no real square root."]),
-    explain: (s) => (s.id === "b-times-b" ? `b × b = ${par(s.inputs[0])} × ${par(s.inputs[1])} = ${show(s.value)}` : s.id === "square" ? `b² = ${par(s.inputs[0])}² = ${show(s.value)}` : s.id === "four-q" ? `4ac = 4 × ${par(s.inputs[1])} = ${neg(show(s.value))}` : s.id === "discriminant" ? `b² − 4ac = ${s.inputs[0]} − ${par(s.inputs[1])} = ${neg(show(s.value))}` : `${show(s.inputs[0] as number)} is ${(s.inputs[0] as number) > 0 ? "positive: two solutions" : s.inputs[0] === 0 ? "zero: one solution" : "negative: no real solutions"}`),
+    explain: (s) => (s.id === "b-times-b" ? `b × b = ${par(s.inputs[0])} × ${par(s.inputs[1])} = ${show(s.value)}` : s.id === "square" ? `So b² = ${show(s.value)}` : s.id === "four-q" ? `4ac = 4 × 1 × ${par(s.inputs[1])} = ${neg(show(s.value))}` : s.id === "discriminant" ? `b² − 4ac = ${s.inputs[0]} − ${par(s.inputs[1])} = ${neg(show(s.value))}` : `${show(s.inputs[0] as number)} is ${(s.inputs[0] as number) > 0 ? "positive: two solutions" : s.inputs[0] === 0 ? "zero: one solution" : "negative: no real solutions"}`),
     teach: {
       idea: "The discriminant b² − 4ac of ax² + bx + c = 0 decides how many real solutions there are: positive, two; zero, one; negative, none.",
       method: "Work out b², then 4ac with each sign kept, then subtract, and read the sign of the result.",
