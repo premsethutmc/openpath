@@ -2289,15 +2289,18 @@
     },
     {
      "contentHash": "sha256:97d255ed19dfaa643f00f0f32f217324da1180868624d9e9a2ed44384e360046",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-30T19:54:40.605Z",
-      "note": "content changed: the decision on sha256:da61111f0b75 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T13:28:33.586Z",
+      "note": "All worked numbers recomputed and correct: 12 / (-4) = -3, -4 + (-3) = -7; 100x^2 - y^2 = (10x + y)(10x - y); 8x^3 + 729: a = 2x, b = 9, middle 18; 25x^2y - 30xy^2 = 5xy(5x - 6y); 30x^2 + 17x + 2: 5 and 12, (5x + 2)(6x + 1); 12x^2 + 17x + 6: 8 and 9. Faults: (standard 4) no guided and no check question (packet: not found); (standard 5) the cube screen says 'find a, b (and c)' with no c anywhere; the last two screens teach splitting the middle term twice in different notation (p, q, r, s then m, n, p, q), confusing for Class 7. Teaching-contract check is not-checked.",
+      "ref": "f2429bb18d785d57d39d3e660bd8e88e8fbcec3f"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "All worked numbers recomputed and correct: 12 / (-4) = -3, -4 + (-3) = -7; 100x^2 - y^2 = (10x + y)(10x - y); 8x^3 + 729: a = 2x, b = 9, middle 18; 25x^2y - 30xy^2 = 5xy(5x - 6y); 30x^2 + 17x + 2: 5 and 12, (5x + 2)(6x + 1); 12x^2 + 17x + 6: 8 and 9. Faults: (standard 4) no guided and no check question (packet: not found); (standard 5) the cube screen says 'find a, b (and c)' with no c anywhere; the last two screens teach splitting the middle term twice in different notation (p, q, r, s then m, n, p, q), confusing for Class 7. Teaching-contract check is not-checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -2305,7 +2308,29 @@
      "authorship": {
       "author": "Claude",
       "commit": "f2429bb18d785d57d39d3e660bd8e88e8fbcec3f"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:45b2fcbf639dca7b5d113b1092e7415e530a12938a456fff0da2dff8da733ac1"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_014AeEbXv5KQcppsmiVBA7Jx",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:c01b1fe0c8df81bf97ad33daacb98fe9aec7cb3d97bf8c737a14af68b6456d44"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T13:28:33.586Z",
+     "reviewerSession": "session_014AeEbUAWNbdcez8gJBSm2u"
     }
    ]
   },
@@ -2335,15 +2360,18 @@
     },
     {
      "contentHash": "sha256:629e09d3ff73369f79ec366e61c0b4ea9066af1601ab2700bde23a1497c68154",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:09.988Z",
-      "note": "content changed: the decision on sha256:d171aa009f24 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T13:28:35.624Z",
+      "note": "Answers right: x^2 - 11x + 28 = (x - 4)(x - 7), box -7; check x^2 - 9x + 20 = (x - 4)(x - 5), box -5. Faults: (standard 3) the one screen only names a prerequisite ('Add and subtract integers') and teaches no step of the skill and no why; (standard 4) the guided question gen:factor:-4,-7 is the original question itself, and no slip is named for the check to catch.",
+      "ref": "9812f538a2984de5fffbd22682c447d8fd93aeb8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Answers right: x^2 - 11x + 28 = (x - 4)(x - 7), box -7; check x^2 - 9x + 20 = (x - 4)(x - 5), box -5. Faults: (standard 3) the one screen only names a prerequisite ('Add and subtract integers') and teaches no step of the skill and no why; (standard 4) the guided question gen:factor:-4,-7 is the original question itself, and no slip is named for the check to catch."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -2351,7 +2379,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "9812f538a2984de5fffbd22682c447d8fd93aeb8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:50f2c0dad1897451cc2bd67410626dbf9ca7fd99e32b848349c8071465c6f65d"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:a823cab1f28917edddd8aaccdc959c19860bf615040e33a2aa06c5addbe0bdaa"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T13:28:35.624Z",
+     "reviewerSession": "session_014AeEbUAWNbdcez8gJBSm2u"
     }
    ]
   },
@@ -2381,15 +2427,18 @@
     },
     {
      "contentHash": "sha256:949cd1c62b416a490461dc5268ab616765c4b411b5ffa82848d2b13ccde5f6d3",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.011Z",
-      "note": "content changed: the decision on sha256:f0c01ada5667 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T13:28:40.430Z",
+      "note": "Maths correct: x^2 + 4x - 45 = (x - 5)(x + 9) (-5 + 9 = 4, -5 x 9 = -45); shown wrong answer 4 is the copied x coefficient; guided x^2 + 2x - 35 = (x - 5)(x + 7); check x^2 - 2x - 15 = (x - 5)(x + 3), option B. Fault (standard 4): the check's options are 2, 3, 4, 5; the warned slip (copying the x coefficient) gives -2, which is not an option, so the check cannot show the slip was unlearnt (a learner who copies is simply pushed off it by the options). Include -2 among the options or make the check typed.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: x^2 + 4x - 45 = (x - 5)(x + 9) (-5 + 9 = 4, -5 x 9 = -45); shown wrong answer 4 is the copied x coefficient; guided x^2 + 2x - 35 = (x - 5)(x + 7); check x^2 - 2x - 15 = (x - 5)(x + 3), option B. Fault (standard 4): the check's options are 2, 3, 4, 5; the warned slip (copying the x coefficient) gives -2, which is not an option, so the check cannot show the slip was unlearnt (a learner who copies is simply pushed off it by the options). Include -2 among the options or make the check typed."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -2397,7 +2446,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:6fb8ec1c3124d04bf5df74b6f562d23922b0e6983e4957f8fbad22be69260819"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:e67f0986021c65056f45e4c0a2d7661a63bb0c01b5792bf35f854331b9f8e55c"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T13:28:40.430Z",
+     "reviewerSession": "session_014AeEbUAWNbdcez8gJBSm2u"
     }
    ]
   },
@@ -2443,15 +2510,18 @@
     },
     {
      "contentHash": "sha256:8ffb6aa9fa914097ff1ed05131bddaf62bab8d437a0fc713b28b0ccab1711aa8",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.010Z",
-      "note": "content changed: the decision on sha256:bc05a911156c (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T13:28:42.642Z",
+      "note": "Numbers correct: x^2 - 5x + 4 = (x - 4)(x - 1) (4 / (-4) = -1, -4 + (-1) = -5); guided x^2 - 10x + 24 = (x - 4)(x - 6); check x^2 - 3x - 10 = (x - 5)(x + 2), and the sign slip gives -2, so it is caught. Fault (standard 3): the screen says only what to do and never why the two numbers must multiply to the constant and add to the x coefficient ((x + m)(x + n) = x^2 + (m + n)x + mn); it says 'list pairs that multiply to the constant' but the example lists no pairs and divides instead.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct: x^2 - 5x + 4 = (x - 4)(x - 1) (4 / (-4) = -1, -4 + (-1) = -5); guided x^2 - 10x + 24 = (x - 4)(x - 6); check x^2 - 3x - 10 = (x - 5)(x + 2), and the sign slip gives -2, so it is caught. Fault (standard 3): the screen says only what to do and never why the two numbers must multiply to the constant and add to the x coefficient ((x + m)(x + n) = x^2 + (m + n)x + mn); it says 'list pairs that multiply to the constant' but the example lists no pairs and divides instead."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -2459,7 +2529,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:48310fbaa55b85edc08e5c388445dacd3af8b66f67e8a94a12f2510e6d483040"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:dd7793dca8fe759713570f8ed7e4561907d3450e04b9ac9f272bc4a9151fdb29"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T13:28:42.642Z",
+     "reviewerSession": "session_014AeEbUAWNbdcez8gJBSm2u"
     }
    ]
   },
@@ -5036,22 +5125,42 @@
    "revisions": [
     {
      "contentHash": "sha256:8ce32400f31792d5cddde52f3f056a19c2aaabc1c08beb77884d25f5022e0e93",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.160Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T13:28:44.624Z",
+      "note": "Answers right: (x + 2)(x + 8): 2 + 8 = 10; check (x - 5)(x + 3): -5 + 3 = -2. Faults: (standard 3) one sentence of rules and no worked example with a negative number ('the x term is the sum of the two signed products' is never shown, e.g. -5x + 3x = -2x); (standard 4) the guided question gen:expand:2,8 is the original question itself and has no negative number, so it practises nothing the lesson is about; the warned slip (dropping the sign: 5 + 3 = 8) is not named.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Answers right: (x + 2)(x + 8): 2 + 8 = 10; check (x - 5)(x + 3): -5 + 3 = -2. Faults: (standard 3) one sentence of rules and no worked example with a negative number ('the x term is the sum of the two signed products' is never shown, e.g. -5x + 3x = -2x); (standard 4) the guided question gen:expand:2,8 is the original question itself and has no negative number, so it practises nothing the lesson is about; the warned slip (dropping the sign: 5 + 3 = 8) is not named."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:1d4c008f0b04807c3ec1d6178c14117577efe7817e21c15dc3ca9f56668504ce"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:cf639325e6944aa785f3d1a30ac4f556be68203e8ed6effb994db02bd6f1da79"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T13:28:44.624Z",
+     "reviewerSession": "session_014AeEbUAWNbdcez8gJBSm2u"
     }
    ]
   },
@@ -13771,15 +13880,18 @@
     },
     {
      "contentHash": "sha256:19f5230bb152a207dfa3ca5fb8eee74da4cc866c47d5ec17e877340bd9d05233",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:10.225Z",
-      "note": "content changed: the decision on sha256:c4ec10b456f6 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T13:28:46.699Z",
+      "note": "Answers right: (2x - 6)(2x^2 + 2x - 5) = 4x^3 - 8x^2 - 22x + 30; check (2x + 1)(2x^2 - 3x + 4) = 4x^3 - 4x^2 + 5x + 4. Faults: (standard 3) the one screen only names a prerequisite ('Simplify linear expressions') and teaches no step of multiplying polynomials and no why; (standard 4) the guided question gen:alpmul:2,-6,2,2,-5 is the original question itself, and no slip is named for the check to catch.",
+      "ref": "9812f538a2984de5fffbd22682c447d8fd93aeb8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Answers right: (2x - 6)(2x^2 + 2x - 5) = 4x^3 - 8x^2 - 22x + 30; check (2x + 1)(2x^2 - 3x + 4) = 4x^3 - 4x^2 + 5x + 4. Faults: (standard 3) the one screen only names a prerequisite ('Simplify linear expressions') and teaches no step of multiplying polynomials and no why; (standard 4) the guided question gen:alpmul:2,-6,2,2,-5 is the original question itself, and no slip is named for the check to catch."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -13787,7 +13899,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "9812f538a2984de5fffbd22682c447d8fd93aeb8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:dda604b11bc673551a79489d344530ca7267404b5ee16642bf14f2205471ed16"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:ad2e2e57d804d33ce7ff8288d52ceabeab0e87751418e5c6657c477bd0312485"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T13:28:46.699Z",
+     "reviewerSession": "session_014AeEbUAWNbdcez8gJBSm2u"
     }
    ]
   },
@@ -13879,23 +14009,44 @@
     },
     {
      "contentHash": "sha256:051b766d5ea1b24c9da99e02219c3839a1b86102e62ab664b932fa54b64515ec",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.243Z",
-      "note": "content changed: the decision on sha256:e0183e19f285 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T13:28:49.732Z",
+      "note": "Read the screen and both questions. Recomputed: (x - 5)(x^2 - x + 3) = x^3 - 6x^2 + 8x - 15; the shown wrong answer (0, -4, 7, -15) is exactly what x * x^2 -> x^2 and x * x -> x gives; the reason (powers add) is stated. Guided (3x - 3)(2x^2 - 2x + 4) = 6x^3 - 12x^2 + 18x - 12; check (4x + 6)(3x^2 + 5x - 6) = 12x^3 + 38x^2 + 6x - 36, option B; the warned slip gives (0, 30, 26, -36), a listed option, so the check catches it. Fresh numbers. Class 7 wording.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:e0183e19f285d4938b1fc3db6337c3ef0e3bb370be20b169758861134adc9bae",
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:7e48aa487e841eb60f65a53830d91030b22a66588dc94328a70fa1226d60965b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:baf0f7109fbffe27caa775ccbc44bca9cf67e27b3cefba94c8bab1259ed2bc04"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T13:28:49.732Z",
+     "reviewerSession": "session_014AeEbUAWNbdcez8gJBSm2u",
+     "approvalDigest": "sha256:e17e23945970fda668cd5e28b643b3466f7ae77c044c41c086ddb11223e5a5eb"
     }
    ]
   },
@@ -29421,15 +29572,18 @@
     },
     {
      "contentHash": "sha256:f9765abc985758dd35d107e5147c0fbcce51bb63fcc042fc9f2517a78f38950e",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-09T12:22:38.572Z",
-      "note": "content changed: the decision on sha256:b277148f7ef9 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T13:29:25.407Z",
+      "note": "Statements and numbers correct: SSS/SAS/ASA/RHS conditions; 4 + 5 = 9 > 6 so PQR exists, arcs 4 cm from P and 5 cm from Q meet at R; 3 + 4 = 7 < 8, no triangle. Faults: (standard 4) the explanation has no guided and no check question (packet: not found), so nothing shows the construction was learnt; (standard 1/6) a construction lesson with arcs and a base described in words but no picture of the construction (it should be a scene/diagram of the engine). Teaching-contract check is not-checked.",
+      "ref": "903055fe7b9ad1fa78cb1959884214f1dc67c184"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Statements and numbers correct: SSS/SAS/ASA/RHS conditions; 4 + 5 = 9 > 6 so PQR exists, arcs 4 cm from P and 5 cm from Q meet at R; 3 + 4 = 7 < 8, no triangle. Faults: (standard 4) the explanation has no guided and no check question (packet: not found), so nothing shows the construction was learnt; (standard 1/6) a construction lesson with arcs and a base described in words but no picture of the construction (it should be a scene/diagram of the engine). Teaching-contract check is not-checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -29437,7 +29591,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "903055fe7b9ad1fa78cb1959884214f1dc67c184"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:928bd3a5a1c6bc1aa2fb7ed7137a0e0385be11e72c7cb99cc486b9ea72a5329a"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:ce37d1e2a7c553cad66e596f7b4616d67c87871e0e3f599d2d9e207fdf65ec48"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T13:29:25.407Z",
+     "reviewerSession": "session_014AeEbUAWNbdcez8gJBSm2u"
     }
    ]
   },
@@ -63277,15 +63449,18 @@
     },
     {
      "contentHash": "sha256:b0c10178497c706faafbe93f3dbfeb42369a3db9d636c6f07eade86b84b43489",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-29T19:26:15.613Z",
-      "note": "content changed: the decision on sha256:ae393caa8871 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T13:28:18.995Z",
+      "note": "Numbers recomputed and correct: HCF(117, 65) = 13, 9:5; 12 : 11 = 36 : 33; 1 x 36 = 9 x 4 = 36, equivalent. Faults: (standard 4) the explanation has no guided and no check question (packet: not found), so nothing shows the step was learnt; (standard 1) the third screen ends 'So the answer is option C' but the options are never shown on the screen. Teaching-contract check is not-checked.",
+      "ref": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers recomputed and correct: HCF(117, 65) = 13, 9:5; 12 : 11 = 36 : 33; 1 x 36 = 9 x 4 = 36, equivalent. Faults: (standard 4) the explanation has no guided and no check question (packet: not found), so nothing shows the step was learnt; (standard 1) the third screen ends 'So the answer is option C' but the options are never shown on the screen. Teaching-contract check is not-checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -63293,7 +63468,28 @@
      "authorship": {
       "author": "Claude",
       "commit": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:17d31da1d32493a015e3a8135e2c4c20a08a99b7e537bffd0ba1930f8c7f1344"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVrjMbfDWRx58TG72Z",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:482d1d81d7e9fce9c61c3aefda411b4ebb3109e1dc329b54251c6fa681eae8fb"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T13:28:18.995Z",
+     "reviewerSession": "session_014AeEbUAWNbdcez8gJBSm2u"
     }
    ]
   },
@@ -63339,23 +63535,45 @@
     },
     {
      "contentHash": "sha256:0bbc5bcf89d1a76a477fd192f9e59538fc7d68ead8772d3821f767f0208e616f",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-29T19:26:15.612Z",
-      "note": "content changed: the decision on sha256:8753c5c4e645 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T13:28:21.925Z",
+      "note": "Read the screen and both questions. Recomputed: HCF(16, 6) = 2, 8 groups and 3 groups, 8:3; guided HCF(40, 24) = 8, 5:3; check 8 : 12 -> HCF 4 -> 2:3, option C. Says why (equal groups of 2: for every 8 there are 3). Check is fresh and discriminating: dividing by a common factor that is not the highest gives 4:6 and writing it the other way gives 3:2, both listed options. Class 6 wording; no picture.",
+      "ref": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:8753c5c4e645cdaa6e4f789c91672e63ca5ad1d8496241808a07f8b9ac8f028b",
      "authorship": {
       "author": "Claude",
       "commit": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:3873fedd732676bf4f6a5d3608c720e93b302d3e88e45fbe099dff280580e91b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVrjMbfDWRx58TG72Z",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:bef2c12a3fe0b312ca51268d5f88073cec571041c21c57b14bcdfccb7dca5dda"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T13:28:21.925Z",
+     "reviewerSession": "session_014AeEbUAWNbdcez8gJBSm2u",
+     "approvalDigest": "sha256:42a3b4dfdb5a374fdfd38dab9fc6d0130012657fd93dfc5f664f1cbd33f73df2"
     }
    ]
   },
@@ -63385,23 +63603,44 @@
     },
     {
      "contentHash": "sha256:20392d5a324701e24ad24a73ce5862470cb320b94c5683cebea15c6215a955c2",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.207Z",
-      "note": "content changed: the decision on sha256:7809b346977f (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T13:28:24.625Z",
+      "note": "Read the screen and both questions. 60 : 18, HCF 6, = 10:3; the shown wrong answer 3:10 is the reversed ratio and the reason (the first quantity named comes first) is given. Guided 36 : 42 = 6:7; check 108 : 24, HCF 12, = 9:2, option C; the warned reversal slip gives 2:9, a listed option, so the check catches it. Fresh numbers. Class 6 wording.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:7809b346977fc84e1833c4c908e7a3c409756d7f6375fdfc52d7ebf932884347",
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:bc8ed0db8f167763ed025492103cb9b61551b21f431cd088b0135879c2ca031c"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:fbf2def389c9887ca402ed64affb56beddfc46b2af021bd0308b2830d850f185"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T13:28:24.625Z",
+     "reviewerSession": "session_014AeEbUAWNbdcez8gJBSm2u",
+     "approvalDigest": "sha256:5f9cb34d9e1b8cd6027fa397c580498630ed654ad303e98740866a83ac6d8ce5"
     }
    ]
   },
@@ -63431,15 +63670,18 @@
     },
     {
      "contentHash": "sha256:b003a9723ea2cc75e929a2e05ede921ff5fdf0bf1f25d213887bef0286fad680",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-29T19:26:15.612Z",
-      "note": "content changed: the decision on sha256:13888ecce44c (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T13:28:38.112Z",
+      "note": "Numbers correct: HCF(132, 48) = 12, 132/12 = 11, 48/12 = 4, 11:4 (bars 11 and 4 match); guided HCF(42, 30) = 6, 7:5; check HCF(98, 140) = 14, 7:10. Fault (standard 3): the screen gives only what to do ('make the units the same, then divide both numbers by their HCF') and never why: that dividing both terms by the same number keeps the ratio equal (like an equivalent fraction) and that using the highest common factor leaves no common factor, so it is the simplest form. 'Make the units the same' is said but the example has no units. No slip is named for the check to catch.",
+      "ref": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct: HCF(132, 48) = 12, 132/12 = 11, 48/12 = 4, 11:4 (bars 11 and 4 match); guided HCF(42, 30) = 6, 7:5; check HCF(98, 140) = 14, 7:10. Fault (standard 3): the screen gives only what to do ('make the units the same, then divide both numbers by their HCF') and never why: that dividing both terms by the same number keeps the ratio equal (like an equivalent fraction) and that using the highest common factor leaves no common factor, so it is the simplest form. 'Make the units the same' is said but the example has no units. No slip is named for the check to catch."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -63447,7 +63689,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:f361f84d24a068e549a90f1349245d0935a94c654db7abb22b2af4554637bc40"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:c381ef1ab621427f72756f57857899409ead70b64721478f2f57b07275e51e2b"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T13:28:38.112Z",
+     "reviewerSession": "session_014AeEbUAWNbdcez8gJBSm2u"
     }
    ]
   },
@@ -69539,23 +69799,44 @@
     },
     {
      "contentHash": "sha256:c55a96ce31467f04e5fef689defde23980983ba5c8009c6b4e9f713b2229f5e4",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-05T03:43:25.982Z",
-      "note": "content changed: the decision on sha256:d4094f93d44b (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T13:28:26.612Z",
+      "note": "Read the screen and both questions. 3 x 2 x 5 = 30; shown wrong answer 3 + 2 + 5 = 10 with the reason (each choice goes with every next choice, so multiply). Guided 5 x 4 x 5 = 100; check 4 x 3 x 5 = 60, option B; the warned adding slip gives 12, a listed option. Fresh numbers and context. Class 6 wording.",
+      "ref": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:d4094f93d44b527092f7ae8be404c93dbdb2bcaf70968d6b59d4ab29f11eb36f",
      "authorship": {
       "author": "Claude",
       "commit": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:b2ee0e5b41fe34f57a16327c879083256fd0a6762d7ac137474f7c811d26e570"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTN2thT566y23xBshs",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:bbe891e3a2a3cdb07385a5ae245f820315fcb8c17d85fb36f501c3f9a49d61f1"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T13:28:26.612Z",
+     "reviewerSession": "session_014AeEbUAWNbdcez8gJBSm2u",
+     "approvalDigest": "sha256:96c58ad9476b337ade2c104b7a0fed26a6755632107a714ee106e162351708ed"
     }
    ]
   },
@@ -69626,23 +69907,45 @@
     },
     {
      "contentHash": "sha256:48f08bfd90a0cb3f846debaf7a09f787cc216bbb1d48d26d0e2d75f2e1bf75c4",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.274Z",
-      "note": "content changed: the decision on sha256:21198278a895 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T13:28:28.737Z",
+      "note": "Read both screens and the tree picture (engine diagram figure: 4 rice branches R1-R4 from the start, 3 curry branches C1-C3 from each, 16 segments, 12 ends, matches the words). Recomputed: 3 + 3 + 3 + 3 = 4 x 3 = 12; 2 x 4 = 8 ends, 8 x 2 = 16; guided 3 x 4 = 12; check 2 x 3 x 5 = 30. Says why it multiplies (3 ends for each of the 4 rice branches). The warned adding slip gives 2 + 3 + 5 = 10 on the check, so it is caught. Earlier faults (grid not a tree, no why) fixed. Class 6 wording.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:21198278a8953f8f0de5de106af0642853886d273515161ec975895594b01bcb",
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2b4afc54fcbf3540a02204795a0f0d6d8ffabd59af9016d62871a35b1d4907c9"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTN2thT566y23xBshs",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:8333d7bc4513b40016e48e9fd19e515ff61fca35cbfd76e9a838c6353a7267dd"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T13:28:28.737Z",
+     "reviewerSession": "session_014AeEbUAWNbdcez8gJBSm2u",
+     "approvalDigest": "sha256:fc4c8ca33c00dacb95795b58e6b1aeb871fe6f3c73927e26a7ede2a855eee3be"
     }
    ]
   },
@@ -69672,23 +69975,44 @@
     },
     {
      "contentHash": "sha256:106c8540bc78d38f4c94e103f3fd6f415f6592772f17ff51f3378f945ca6b263",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-05T03:43:25.981Z",
-      "note": "content changed: the decision on sha256:a19e992b9a6f (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-13T13:28:30.569Z",
+      "note": "Read the screen, the 2 x 5 table of pairs (10 cells, matches 2 x 5 = 10) and both questions. Recomputed: 2 x 5 = 10, 10 x 4 = 40; guided 3 x 3 x 2 = 18; check 3 x 2 x 2 = 12. Says why (every branch splits into the same number of branches). Check uses new numbers; adding gives 7, wrong. Table is a widget, no own SVG. Class 6 wording.",
+      "ref": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:a19e992b9a6f4471c98702ff282a87ff61139efe6836184a43a2d3bfb4b18a26",
      "authorship": {
       "author": "Claude",
       "commit": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:826f3087e2610e5cad0edbae69ac9f64b07af9d54a8e1fa72d5aa2cc84cb456a"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTN2thT566y23xBshs",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:ea6d97aee7d1274407a244e1846cb0082fd840d1bfbaea449b02aa7e11afdf3f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-13T13:28:30.569Z",
+     "reviewerSession": "session_014AeEbUAWNbdcez8gJBSm2u",
+     "approvalDigest": "sha256:8d27f3c5a450e816bdadfb1acd8bb25655bb2cb25097b84498c963dbfe5303bf"
     }
    ]
   },
