@@ -4,7 +4,9 @@
  "entries": [
   {
    "date": "2026-12-13",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "f1594909cf9bfc817a84c99ea9bac9049250d4fb",
+   "pr": 562,
    "title": "Seventh independent review: 15 lessons, 2 approved and 13 sent back for revision",
    "what": "No lesson's words changed. A Claude session that wrote none of these lessons read the next 15 lessons in the queue (prime numbers, choosing a model, inverse proportion, sets, ruler-and-compass bisectors, Euclid's algorithm and direct proportion), redid every calculation and checked each lesson's final question. Every number was correct. Approved: placing elements in a Venn diagram (A − B is the 'A only' region; the check catches writing all of A), and direct proportion step by step (find the cost of one, then multiply; the check catches adding). Sent back, each with the exact fault: use a sieve (the check is the lesson's own example cut short; nothing is crossed out), primes step by step (no number is actually tested), choosing a model spot the mistake (the equations are never written or solved), inverse proportion spot the mistake (in the example the two 10s cannot be told apart; no reason why x × y stays the same), go through one worker (the example never uses the worker idea; the check is answered by swapping the numbers), membership table (the check asks for a complement the lesson never explains; no table is drawn), bisectors overview (no check question; congruence words beyond Class 6; no picture for the angle bisector), special angles (the check, 135°, is answered on the screen; no construction steps or picture), why it works (the check asks about the radius, which the lesson never mentions), Euclid overview (no check question; two examples stop before the HCF), Euclid spot the mistake, proportion spot the mistake (no working shown) and proportion check what it builds on (teaches no step). Left waiting: the 5 Class 10 recovery lessons, which tests keep pending.",
    "links": [
