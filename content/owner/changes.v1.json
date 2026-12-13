@@ -4,6 +4,78 @@
  "entries": [
   {
    "date": "2026-12-13",
+   "status": "waiting for approval",
+   "title": "Fifth independent review: 14 lessons, 3 approved and 11 sent back for revision",
+   "what": "No lesson's words changed. A Claude session that wrote none of these lessons read the remaining 14 lessons children reach in Class 10 recovery and the first lesson of the rest of the queue, redid every calculation and checked each lesson's final question; 14 decisions were recorded (one, All Sin Tan Cos, is fixed by a test, see below). Every number was correct. Approved: inverse proportion (multiply to the fixed product, then divide), volume of a cylinder (base area × height, like a prism) and probability of equally likely outcomes. Sent back, each with the exact fault: pair the ends (the pairing is never carried out and the example uses n² with no reason), counting up (the example breaks a ten instead of counting up), set operations (A ∪ B and the meaning of ∪ and ′ are skipped), constructing triangles (the check is the lesson's own example), distance between points (no reason: the right-angled triangle is never mentioned), cones (only the slant height is worked, not the surface areas the questions ask for), domain of a function (no reason for the rules or the square bracket), straight lines spot the mistake (no working shown), Cartesian products (no reason for multiplying; the set-builder step the check needs is not shown), horizontal lines (no horizontal line is used and the check repeats the guided question) and transformations (negative coordinates and adult wording for Class 4). Left waiting: tables by doubling (no automatic teaching check yet); two dice, sec θ ± tan θ, geometric progressions and All Sin Tan Cos (a test fixes their review state; All Sin Tan Cos was found to need a worked example, the step that removes 360° turns, and a check whose answer differs from the guided question's). Class 10 recovery lessons still to decide: those 5 only.",
+   "links": [
+    {
+     "label": "Change log",
+     "href": "/owner/#changes"
+    },
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    },
+    {
+     "label": "Inverse proportion (approved)",
+     "href": "/year/#try-skill=MATH.algebra.inverse-proportion"
+    },
+    {
+     "label": "Volume of a cylinder (approved)",
+     "href": "/year/#try-skill=MATH.measurement.cylinder"
+    },
+    {
+     "label": "Probability of equally likely outcomes (approved)",
+     "href": "/year/#try-skill=MATH.probability.classical"
+    },
+    {
+     "label": "Sums of series: pair the ends",
+     "href": "/year/#try-skill=MATH.sequences.power-sums"
+    },
+    {
+     "label": "Subtracting by counting up",
+     "href": "/year/#try-skill=MATH.number.subtraction-regroup"
+    },
+    {
+     "label": "Set operations",
+     "href": "/year/#try-skill=MATH.algebra.sets"
+    },
+    {
+     "label": "Constructing triangles (SAS and ASA)",
+     "href": "/year/#try-skill=MATH.geometry.construction-triangles"
+    },
+    {
+     "label": "Distance between two points",
+     "href": "/year/#try-skill=MATH.coordinate.distance"
+    },
+    {
+     "label": "Cone slant height and surface area",
+     "href": "/year/#try-skill=MATH.measurement.cones-spheres"
+    },
+    {
+     "label": "Domain of a function",
+     "href": "/year/#try-skill=MATH.algebra.functions"
+    },
+    {
+     "label": "Straight lines: spot the mistake",
+     "href": "/year/#try-skill=MATH.coordinate.straight-lines"
+    },
+    {
+     "label": "Counting a Cartesian product",
+     "href": "/year/#try-skill=MATH.sets-relations.cartesian-product"
+    },
+    {
+     "label": "One-one and onto: horizontal lines",
+     "href": "/year/#try-skill=MATH.sets-relations.function-types"
+    },
+    {
+     "label": "Reflections, translations and rotations",
+     "href": "/year/#try-skill=MATH.geometry.transformations"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-13",
    "status": "live",
    "commit": "7d98c0421c0bc21239a35b56d61c028f44c9c417",
    "pr": 555,
