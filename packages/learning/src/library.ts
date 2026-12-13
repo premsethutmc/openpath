@@ -261,7 +261,17 @@ export function synthesise(bp: Blueprint, blueprintVersion: string): Synthesised
       return { id: st.id, title: st.title, kind: st.kind, scope: st.scope, ...(st.addresses !== undefined ? { addresses: st.addresses } : {}), needs: st.buildsOnPrerequisites ? probes : [], screens: st.screens, guided: st.guided!, check: st.check! };
     }
     const ex = st.reserveExample || st.screens.some((s) => s.worked) ? example() : seed;
-    return { id: st.id, title: st.title, kind: st.kind, needs: st.buildsOnPrerequisites ? probes : [], screens: st.screens.map((s) => screen(s, ex, st.kind === "prerequisite" ? "prerequisite" : "strategy")), guided: take("practice", "typed"), check: take("check", k % 2 ? "mc" : "typed") };
+    const screens = st.screens.map((s) => screen(s, ex, st.kind === "prerequisite" ? "prerequisite" : "strategy"));
+    // own-check@1: a strategy may name its own guided or check question (a fresh one of the family's partition, that the slip the
+    // lesson warns about gets wrong). The drawn question stays reserved, so every other lesson and list of the module keeps its own.
+    const drawnGuided = take("practice", "typed"), drawnCheck = take("check", k % 2 ? "mc" : "typed");
+    const own = (id: string | undefined, phase: "practice" | "check", drawn: string) => {
+      if (id === undefined) return drawn;
+      if (!selectable(id) || !phasePool(bp.family, phase).some(p => exposureKey(p) === exposureKey(id)) || used.has(exposureKey(id))) throw new Error(`${LIBRARY_POLICY}: ${st.id}: own ${phase} item is unavailable, reused or in the wrong partition`);
+      used.add(exposureKey(id));
+      return id;
+    };
+    return { id: st.id, title: st.title, kind: st.kind, needs: st.buildsOnPrerequisites ? probes : [], screens, guided: own(st.guided, "practice", drawnGuided), check: own(st.check, "check", drawnCheck) };
   });
   return {
     competency: bp.competency,

@@ -892,7 +892,7 @@
    "kind": "card",
    "competency": "MATH.algebra.inverse-functions",
    "title": "Analyse inverse functions",
-   "hash": "10bd41e0",
+   "hash": "438fe8f6",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -980,7 +980,7 @@
    "kind": "card",
    "competency": "MATH.algebra.linear-systems",
    "title": "Solve pairs of linear equations",
-   "hash": "8f1d69aa",
+   "hash": "1049157e",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1176,7 +1176,7 @@
    "kind": "card",
    "competency": "MATH.algebra.polynomial-gcd-lcm",
    "title": "Find GCD and LCM of polynomials",
-   "hash": "03a8a794",
+   "hash": "f48be036",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1259,7 +1259,7 @@
    "kind": "card",
    "competency": "MATH.algebra.quadratic-discriminant",
    "title": "Interpret the quadratic discriminant",
-   "hash": "670d7d39",
+   "hash": "723ddc2e",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1288,7 +1288,7 @@
    "kind": "card",
    "competency": "MATH.algebra.quadratics",
    "title": "Solve quadratic equations",
-   "hash": "13b30d78",
+   "hash": "aabce75b",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1317,7 +1317,7 @@
    "kind": "card",
    "competency": "MATH.algebra.relations",
    "title": "Represent relations",
-   "hash": "3c313f31",
+   "hash": "c5281b31",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -2873,7 +2873,7 @@
    "kind": "card",
    "competency": "MATH.measurement.combined-solids",
    "title": "Calculate measures of combined solids",
-   "hash": "c336fc4b",
+   "hash": "227f318d",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3541,7 +3541,7 @@
    "kind": "card",
    "competency": "MATH.number.decimal-product",
    "title": "Multiply and divide decimals",
-   "hash": "3af0a7d1",
+   "hash": "4933f400",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3967,7 +3967,7 @@
    "kind": "card",
    "competency": "MATH.number.long-division",
    "title": "Divide multi-digit numbers",
-   "hash": "b6953a1c",
+   "hash": "10b4af6e",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4014,7 +4014,7 @@
    "kind": "card",
    "competency": "MATH.number.modular-arithmetic",
    "title": "Use congruence modulo n",
-   "hash": "5fbcd7e8",
+   "hash": "2811387c",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4262,7 +4262,7 @@
    "kind": "card",
    "competency": "MATH.number.proportion",
    "title": "Solve direct proportions",
-   "hash": "6a73480d",
+   "hash": "f65895df",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4668,7 +4668,7 @@
    "kind": "card",
    "competency": "MATH.probability.events",
    "title": "Apply event algebra",
-   "hash": "69e7899c",
+   "hash": "7b84c6ee",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5182,7 +5182,7 @@
    "kind": "card",
    "competency": "MATH.sequences.power-sums",
    "title": "Sum special series of natural numbers",
-   "hash": "232fe3bb",
+   "hash": "9f9505ec",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -23011,7 +23011,7 @@
    "kind": "help",
    "competency": "MATH.algebra.quadratic-discriminant",
    "title": "How many real solutions a quadratic has",
-   "hash": "7e6a3841",
+   "hash": "ca0434bc",
    "source": "rule",
    "from": "steps",
    "classes": [

@@ -1385,18 +1385,6 @@
    "severity": "low"
   },
   {
-   "competency": "MATH.reasoning.proportional-check",
-   "section": "why_not_add",
-   "index": 0,
-   "original": "Making the photo 24 cm wide by adding 12 cm on both sides would give 24 cm by 20 cm: the height is no longer the same part of the width, so the picture is stretched or squashed. / Multiplying both sides by 24 ÷ 12 gives 24 cm by 16 cm: the height and the width change in the same ratio, so the shape is kept.",
-   "text": [
-    "A photo is 12 cm wide and 8 cm tall. Making it 24 cm wide by adding 12 cm to both sides would give 24 cm by 20 cm: the height is no longer the same part of the width, so the picture is stretched or squashed.",
-    "Multiplying both sides by 24 ÷ 12 = 2 gives 24 cm by 16 cm: the height and the width change in the same ratio, so the shape is kept."
-   ],
-   "problem": "The photo's original size (12 cm by 8 cm) is never stated, so the numbers cannot be followed.",
-   "severity": "low"
-  },
-  {
    "competency": "MATH.reasoning.winning-strategies",
    "section": "chapter",
    "index": 1,

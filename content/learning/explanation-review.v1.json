@@ -59,7 +59,7 @@
      "supersedes": "sha256:adff69f8301239123d28ee85a43d3242fc99f5541966a6a1bb8278d4822a6dd7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -135,7 +135,7 @@
      "supersedes": "sha256:a6df19b36c7f96cd356b00392900046358857847d7c98a4bd5d768340f9b5db4",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -181,7 +181,7 @@
      "supersedes": "sha256:85bbf06c2d2a2b579ddefece6ec2ad10fa9d0e76c7c1fd425735b80a278fdb7a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -289,7 +289,7 @@
      "supersedes": "sha256:e23f37e51ca3c6866f556b8e6192215fe4761e76d4c7c404f51e2feb1c75f119",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -638,7 +638,7 @@
      "supersedes": "sha256:3da903f738ee0960af1cf55a345dcdbfd05fb53c36882b51540197a318cacb0a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -680,7 +680,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:0bcfb73997925cbc3bb69bf4ea4de010c7ad0702e207977955ce92e6069bd185"
+      "digest": "sha256:78a0baca39496725918ec0c86dbc5bedd4ec2225d56add4a36ba8b9282fb6869"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T19:12:55.448Z",
@@ -688,7 +688,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:9b4ba62150d259b3f099001a4ef06e2da7b129fd3c08abe66a0912080d1cb8ac"
+      "digest": "sha256:bb8b0d2339db116db39e8591ee921e1ee4c54847625c9da37ecb4aed913d4d41"
+     }
+    },
+    {
+     "contentHash": "sha256:88cfdf753f3be22393e7ce7832cb217d090390e60189207dd7d85eb94a2c9e50",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.392Z",
+      "note": "content changed: the decision on sha256:ccbc054817f1 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:ccbc054817f11d024e3a376daaa2b946d99be1a10d27adcd40cf9675dfbd4d36",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -792,7 +812,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:578b9191f0f6d3d7e16ffbcded97ed3b2cd8f427e8d6d141540d745c78c81a05"
+      "digest": "sha256:40b6fc62670e079f176d3d870656af59b33ad4f9bcc66092dceaf4197c0b6b4f"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T07:14:36.753Z",
@@ -801,7 +821,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:4f28caa0490ebb3bb1e0a9dd1eb455562e2d6175d5fb3a456affaa49971a82c6"
+      "digest": "sha256:e73e8889421a58a8321b6fe1b4354a45c4ba71e2885b683eedee3f8ed3505f1b"
      }
     }
    ]
@@ -895,7 +915,7 @@
      "supersedes": "sha256:316430e13e03ac53e1400629a5e0b2e231d6b97d9ce96845398c3fd955438875",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -1093,7 +1113,7 @@
      "supersedes": "sha256:fd3cb1b1e6fff72eea54d5e925a87fc698f818e8d979bc6f3cd36d36dc6024c6",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -1261,7 +1281,7 @@
      "supersedes": "sha256:5e5a43397372db0d5dcffe280b79e0459593d0b55cad03cfaf8827546772b058",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -1323,7 +1343,7 @@
      "supersedes": "sha256:d9b2f808a23a182873890cf6f282527e4bc38eff84bf4e7a64127435274a06fc",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -1369,7 +1389,7 @@
      "supersedes": "sha256:e7819228851974bcfef4ea281f9c741474fe704396fecb137c15625e1b2a13ab",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -1445,7 +1465,7 @@
      "supersedes": "sha256:9090aae397a78a765733ea2a191548a8cf442c5da978a276ff46d7d580edec80",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -1705,7 +1725,7 @@
      "supersedes": "sha256:33a7d97155124652db9c3da42bbab7191b88b6c9a596cc1dbb7be6a461d0cba3",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -1783,7 +1803,7 @@
      "supersedes": "sha256:fce972018ed3f0b52a712cdd7c31a736810a67cfffaf6a8e01d6ba9e2a13be42",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -1864,7 +1884,7 @@
      "supersedes": "sha256:1be8bff7d430284d2f0c560df1be9cfe38445f7744a7294ddc7b178773104ebe",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -1974,7 +1994,7 @@
      "supersedes": "sha256:0d40c24030b8c1d2ce91cebc543796fddf6cf799f03d0b9abf7ef14e9a2f723a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -2516,7 +2536,7 @@
      "supersedes": "sha256:999f6e4e9f35797e35df5c51db595a31a695f253b57b3ae83075c9ec45b75865",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -2736,7 +2756,7 @@
      "supersedes": "sha256:88fe92722c541aec003b4bb46bab744e081a9d23570589f717d02736cfbde702",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -3277,11 +3297,6 @@
       "author": "Claude",
       "commit": "ae861492beda2e3bc20f134618c06511764373b3"
      },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:a005a9cca975fceb52c6f970738efc94f5926496054fc9510ca8956dd74c5176"
-     },
      "contributors": {
       "rule": "independent-session@1",
       "sessions": [
@@ -3289,11 +3304,16 @@
        "session_014AeEbTTEB8Ly4fcvgh9VDH"
       ],
       "complete": true,
-      "digest": "sha256:9a78af53431db84193828b61500eef3affc2f960b6b55a1c2bb9f35b0bfbdcf4"
+      "digest": "sha256:9d195b464e0f12351a4425452eb46cead2fd2563b887f094f9878a991d289b38"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T01:58:28.261Z",
-     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD"
+     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD",
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:7d5e54d31740f38c9469cd4d1631c32691129bf61ca4868e8bb06a5aa5efc29e"
+     }
     }
    ]
   },
@@ -3854,7 +3874,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -4474,7 +4494,7 @@
      "supersedes": "sha256:91f0df01db94a1cdf422a527ee738b68e4b9bf745f1ecc69096a029d321f6063",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -4520,7 +4540,7 @@
      "supersedes": "sha256:d995d6d895f7fcb77d8468ab0e49c4dd08bd8cb0ea7e079ca4637200c4b983a0",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -4582,7 +4602,7 @@
      "supersedes": "sha256:5a624cddce5f9f3126a8b1c033fcfd820156bae64d9ca2412d57242e1cc74a9c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -4658,7 +4678,7 @@
      "supersedes": "sha256:f28535bdda7552f976b3409e8111e9d8a264f6a578436621da5bc3ab82002500",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -4752,7 +4772,7 @@
      "supersedes": "sha256:4c5ef69261e99f1316c065e83b6f76da22a1f7a4cb28704cacf2da759f73561c",
      "authorshipUnresolved": {
       "reason": "6e67b269: 65a435a2: regenerated with no authored source change before it",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -4846,7 +4866,7 @@
      "supersedes": "sha256:c4ad40125777d4512109881a280c16ef2923755484d1291098b87d9318cbfd0e",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -4908,7 +4928,7 @@
      "supersedes": "sha256:31d98d0dada7a1c36e9a48b09d5f49154964b15e170f342a2506ac34f1e8829a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -4954,7 +4974,7 @@
      "supersedes": "sha256:fff59a384042b1f5073200b35b8b7b3245960dcac74147e4ff281fb7fe5a203b",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -5000,7 +5020,7 @@
      "supersedes": "sha256:957306d34f88c223496e8e5f98b6434a3176c3e251c51b6fc61413b4a655f179",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -5814,7 +5834,7 @@
      "supersedes": "sha256:c757d5fa9d4534df670943f341fdce870f43fa1914593174567548ac443a0ef7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -5994,7 +6014,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:17ab5286c01e706cd74ce1943109812e7b0fea1aff3dcba004f8a7413de74450"
+      "digest": "sha256:a35c244cf8bcb9cfe98c0afd9a0799237f12b20738a03c07d7be0fcfefffbf80"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T19:12:47.409Z",
@@ -6002,7 +6022,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:9229be147b1ca074f75f0fc9a99607758e798dbb96ba3d52e966d29b384fbe76"
+      "digest": "sha256:696667a74ef2f68dea8c61f8666f44a0ee7a6862c4ccacb9d66801ac6de22efa"
+     }
+    },
+    {
+     "contentHash": "sha256:3427d03f4840acdd90492908772dea2c79f0604c61a87b9d1e3ec7e0791784d6",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.393Z",
+      "note": "content changed: the decision on sha256:94418c1e7740 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:94418c1e7740d4b218e565ca6dc069ac87f1fa807c248a3824334c3314aa16ff",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -6112,7 +6152,7 @@
      "supersedes": "sha256:50f7214a2854e3a5338b8cecd0b4f86ca0c9c83d0bcdee8c3fc4def4c0987bfb",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -6153,7 +6193,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:0fce8927b3abcb5131a77143cd118668979464d0eed63abed756bc1dbe0855e7"
+      "digest": "sha256:87fc64a772598a870e5db1bb993242d1ceb5b6d522440a5c3abc7ad22f1a44f8"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T19:13:32.466Z",
@@ -6162,7 +6202,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:317c09826af419acd0854b8b5821a4da3dde75762e39dd2ef4752849553f95cf"
+      "digest": "sha256:21033071e4751cd20a116a02113f3db749ec148d48078c3a8cba3f87e89e82fe"
      }
     }
    ]
@@ -6256,11 +6296,6 @@
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:ddc3371e4f5cb6dec726a80547de3cad1c4d002e6c3e2611e8bc1eed898e4f96"
-     },
      "contributors": {
       "rule": "independent-session@1",
       "sessions": [
@@ -6268,12 +6303,17 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:e89ee31b5f8da29ba30c09086170f8a1aecdb4c494f2b2e7bd4c3d0c3f13d716"
+      "digest": "sha256:f8349b92b1062d7582c016c3409cda377e9fd3c0ae7235bea62456b2b87facfe"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T01:57:07.502Z",
      "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD",
-     "approvalDigest": "sha256:ec2b5d10123f7717ec1e251e0f435702f430054660c9439f523478898e81d5d1"
+     "approvalDigest": "sha256:ec2b5d10123f7717ec1e251e0f435702f430054660c9439f523478898e81d5d1",
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:6d4a66cebbae2039326e0436a071ef4713143cd2985f101644ae4039f300e0f8"
+     }
     }
    ]
   },
@@ -6312,7 +6352,7 @@
        "session_017U7eMtFoCVSvJWNbZVNtYB"
       ],
       "complete": true,
-      "digest": "sha256:25cb5f9e5a6818b96f7790e85a2242fb857b9d7b61f90b6e3199a41106f0863d"
+      "digest": "sha256:6eef84f41a18c91ebd991998d4bd5b02c2133bbf26064bfa9ac062a4af52905c"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T07:14:41.244Z",
@@ -6321,7 +6361,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:354128d8a0d033b8c5dfdb290999ef168625211b03fd0888822371acb52ff1ba"
+      "digest": "sha256:661598a7415509c709708ecf574a206718804464198aa49af1e53d66e7d4a6bc"
      }
     }
    ]
@@ -8144,7 +8184,7 @@
      "supersedes": "sha256:73e7d01d1a870cd89f27b214fa8bbd3dcfbe5a5cbaf23753d78350865439b8c8",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -8262,7 +8302,7 @@
      "supersedes": "sha256:23e2c94afe7eaf7f21bc7155b9bcecf6e058e722d2d285b95f52ae6f010a4106",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -8308,7 +8348,7 @@
      "supersedes": "sha256:681751777cdb18481afdcba31f53a1bc07f2aa3bccfaa5d1ded863f5774a7347",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -8537,7 +8577,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:0b35362101c66585302de192befffe6f00ca78fe6e139fcab0feb0f412da99da"
+      "digest": "sha256:c2084cedfa550148470939e8c0119b3f25d61636a3a0b16646c0786318c2b5f5"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T22:29:38.769Z",
@@ -8545,7 +8585,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:21ea73fb17e1bb0842f6f2db408873ac6315a1336011ddfb2edd8ce42fd02643"
+      "digest": "sha256:36e13a3c39abd9f72ff2eaba69ad4196a6a45e61d94c8fe2579372e11de8a64d"
      }
     }
    ]
@@ -8620,7 +8660,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:1610a8e890dd7ad69c8ee6de6ec171b7d5e8e24f105befb1e412c9d3036fc03c"
+      "digest": "sha256:ed01e7c260e9872aa5e1609ba33b9c565b5e2c0cacd6c5073ace39478321275a"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T16:14:02.257Z",
@@ -8628,7 +8668,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:236caa49063d3f9ef4ad65855a7780ea1278ebfe615f2ee1eb70d481c43e5343"
+      "digest": "sha256:9f445388b3e45debb4245c8534b0ec245c323becb0ebb2adba9ede66b846c18f"
+     }
+    },
+    {
+     "contentHash": "sha256:e3a73d1181218c4cb17030eddbbc3815bec3aef4f26328e101b2f043254441f0",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.366Z",
+      "note": "content changed: the decision on sha256:6fd90d5ef2a0 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:6fd90d5ef2a045321c79b0054beb7499c37156afbacdab0af1d334d750de0588",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -8742,7 +8802,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -9376,7 +9436,7 @@
      "supersedes": "sha256:72273d59385718e6f8314a6af6a1719cdaa02b3a1a4e96e218ae7afa34171ea8",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -9454,7 +9514,7 @@
      "supersedes": "sha256:fe5d272ad59708e1d6863e9326a67baa29e3c06a2cdc11cd163e70d9c7ebabab",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -9578,7 +9638,7 @@
      "supersedes": "sha256:a068d668ff3f7e2d50d4559211592bcdceb93cc0598dfc572830da99f04643ce",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -9640,7 +9700,7 @@
      "supersedes": "sha256:e79803d6a16ad9907d4af54ebcb1eb1a3274ea97a9381ed3cbdf4a76849f6cf2",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -9732,7 +9792,7 @@
      "supersedes": "sha256:41a1cdf8758c28cd1c00dd0110269bea04747078f54a525c1dae3be06bd5f53c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -9840,7 +9900,7 @@
      "supersedes": "sha256:ac1be4e8d72cc2d7f052adc7c07a93bcba566934d322557a793ec1838f20d466",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -9994,7 +10054,7 @@
      "supersedes": "sha256:7afebfc075f343b360851b730c48ada4bd24099073ef7ff6b48d350a15623f50",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -11117,7 +11177,7 @@
      "supersedes": "sha256:5313c9f6bf7791768a6ee435bf3a70f841c800300cad20e41da1957afe4fdcea",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -11347,7 +11407,7 @@
      "supersedes": "sha256:5068f38577f5c4ffb3f7acc867c9fc294408bdd511e11f576839b2f2686a96d7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -11413,7 +11473,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -11585,7 +11645,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -11753,7 +11813,7 @@
      "supersedes": "sha256:b70f9dea644b238c50cba554f74a0d52b03b5a496d02122bc07c082c46862066",
      "authorshipUnresolved": {
       "reason": "6e67b269: f4887578: a merge inside the branch produced this content",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -11787,7 +11847,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -11899,7 +11959,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -11981,7 +12041,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -12059,7 +12119,7 @@
      "supersedes": "sha256:6003f5cc43423bdfc2923ebb8f80480ce929596f88e1af72b824c877afc936d1",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -12183,7 +12243,7 @@
      "supersedes": "sha256:7b95731d5fa1adf8663c4d92d49a4e7abd3a4d90d33669c61e3568107a3cbee2",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -12277,7 +12337,7 @@
      "supersedes": "sha256:61662be123eaa0925ec4fff4fcfac482b43d96c4d1ae7c3a6b200ff6ed99023d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -12339,7 +12399,7 @@
      "supersedes": "sha256:cc22b821221ad074226502bdccf0aa1003ead557c923570e4dab521d33df5e45",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -12457,7 +12517,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:3d785f4b66364550a8c42269936fc1e0d15e913d8b63bfa597228a5240f45e11"
+      "digest": "sha256:4d6d5470797bc47a6a6d8cc1b8d5726d7908a3036131dddd8ff2dda6d253c808"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T19:13:01.296Z",
@@ -12465,7 +12525,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:4d581da4a938e9a620222c6a107a0c367cdddf78371f17ec63157003bb833885"
+      "digest": "sha256:f4133aae53d041cbe55fa20d5bb544d03b9d3dd5081b213057de7115898366e3"
+     }
+    },
+    {
+     "contentHash": "sha256:2943a1110cc589c28adbef2d4c9291ef53275dec6e63c60f85affef57a3c41c4",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.401Z",
+      "note": "content changed: the decision on sha256:056748103e60 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:056748103e60748abb48cc6ecdfdec765909fb3cb0e2732adb1da58b10e7231f",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -12541,7 +12621,7 @@
      "supersedes": "sha256:3e1e03d7800d976b30f6c6441dbf7e6126b29622a3b4332354fc89b584fcc5f1",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -12679,7 +12759,7 @@
      "supersedes": "sha256:e463ec3d1896c11c21e4edb848f56afdd42598a824edde96d03e6efa2727720c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -12725,7 +12805,7 @@
      "supersedes": "sha256:62ebeca971015cd4bfd03a90cb180faa30df206804222a53b3a30dd6a64614ab",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -12803,7 +12883,7 @@
      "supersedes": "sha256:a5acea6f5499e151ccfc96fcd8fae74c70092ac0b0e0dceac17015b96aa323e6",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -12959,7 +13039,7 @@
      "supersedes": "sha256:7c7cfbed7bc814fa30d07425af7b2c47da79dfa00a4b5b80250cfaca9bdf14bd",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -13115,7 +13195,7 @@
      "supersedes": "sha256:761191110877c4d295bacfede4fa698b7c0f459f3f9f675a2de91992a2b9bd3a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -13470,7 +13550,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:dbaad42a7e80bf0ebbb51bf34f2ac98f4b94d1cc8635e4d7324cb38bf63f4411"
+      "digest": "sha256:ac8c00e7e889c0f292cecde3f1d2b02cc1c745bb3cb4b1a6042222f9bea213aa"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T22:29:52.210Z",
@@ -13478,7 +13558,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:5a65acf8cbf44746165f7dbe18d1d6daa0216247d5322e43252a36d9a06ce49b"
+      "digest": "sha256:af8849746d1aa2a03c59741f0ba4b852fe5800040460948f3ff0c8ab590f92c9"
      }
     }
    ]
@@ -13620,7 +13700,7 @@
      "supersedes": "sha256:73849ae19ac89c40a2e8382c69a628302e34851f7c5b5a31a04e6e1f8b53a9a6",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -13728,7 +13808,7 @@
      "supersedes": "sha256:d055b86121e0f1cc9d51535f68613aad1f5396eb857c72303167249bd3213779",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -13852,7 +13932,7 @@
      "supersedes": "sha256:0c919ea6174db3244a204744ff96bfa7d758b9798fbf4e8feef4ff38014b4b91",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -13930,7 +14010,7 @@
      "supersedes": "sha256:9e7166ba5dc2240adb963212230204eebcdd98f0ebba4d5a208432be631a1522",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -14006,7 +14086,7 @@
      "supersedes": "sha256:82a88a7ad093e68ee68647ce3d894ffe2f5c8b00cadb529b8855879c7c35e9e9",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -14098,7 +14178,7 @@
      "supersedes": "sha256:9ea890940220078f4c89b2f0ddc89a5eac61242dee94ebb62796a1823a3946ac",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -14157,7 +14237,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:e19147098e5ca6cc9be688ba8d3793262c61cfbaca1f81b137233271604b4c5a"
+      "digest": "sha256:d7ea7bb26eef75dd1f9f315f6c9a6ebb6439a8e027bc0373e1505fca4f2ed1c0"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T16:12:32.322Z",
@@ -14165,7 +14245,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:9afa1701f6359a6e1a802a5d4288f68ef6b2e0b451b9a570a742534d40a84c92"
+      "digest": "sha256:0abde07fad9de161bbe30d1c5af9e498aea437c4406dc29def485cb0441db027"
+     }
+    },
+    {
+     "contentHash": "sha256:3665794d2aef53f72c752810359ab204cef83b95b852058688acc6e21128cefe",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.118Z",
+      "note": "content changed: the decision on sha256:b41e8cd3fc4a (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:b41e8cd3fc4a1dddc7b5be99ee3b36928a4ca81b7abe117109fadfa9138cccfb",
+     "authorship": {
+      "author": "Claude",
+      "commit": "bfd5df782ea06a9227a9db1c3be7e0a91d0c689e"
      }
     }
    ]
@@ -14261,6 +14361,26 @@
       "author": "Claude",
       "commit": "a9c2e0c0bb60584978c7784e515169ccffdc24f8"
      }
+    },
+    {
+     "contentHash": "sha256:7b01b5c015d703e33ddbd9dddc1999916e7d2cfb004176afc73cd333c02e3adf",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.119Z",
+      "note": "content changed: the decision on sha256:f697324360fe (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:f697324360feade344aa6fe67b727f6d5f4e16733c2ef3aae04b45f951ecb03d",
+     "authorship": {
+      "author": "Claude",
+      "commit": "bfd5df782ea06a9227a9db1c3be7e0a91d0c689e"
+     }
     }
    ]
   },
@@ -14301,7 +14421,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:407bd2a3a13bd7f5c46d7be0c7ad9a88c4919f82af94ca34ff41367179fdd2f9"
+      "digest": "sha256:74f801127ad3bf9a26fe5b49a6c680a8d9d63ef18410f5f44a0cf237f8c0a8b8"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T22:29:42.336Z",
@@ -14309,7 +14429,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:7c63bbe32ed51f3c9a659fd6c1b17a1a334178e8740c7ff03dd67c1314b3c88e"
+      "digest": "sha256:55165fb1fa17940d1d98fc4f35ae29d21b4f539e474785982662a0b4786c3fba"
      }
     }
    ]
@@ -14351,7 +14471,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:7792038645fe1bda4a5052d714b370252081cdcb134331390a493942e5b56d4d"
+      "digest": "sha256:30412a5c6edd48e00fac6c86e5e67d6606697cc3b97684de5135beebe95685d2"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T22:29:44.012Z",
@@ -14359,7 +14479,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:9a442fba92c3a9148a3307ee92435b30fc7ecd1afbab673fbbaae969be6cfc08"
+      "digest": "sha256:31b51d38423de7397bac2e0a78a01c6d2c7c601c1a9b72db091d9cf426302a18"
      }
     }
    ]
@@ -14736,7 +14856,7 @@
      "approvalDigest": "sha256:2c023bb9bd72a365b95c3243af0df1721527169f4c2bf5e3dbff7adbd155e06f",
      "authorshipUnresolved": {
       "reason": "this revision is not in the content history of origin/main",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -14840,7 +14960,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:a18c285e041830ac470c1a552cf05f317e9f31a6c5ecb9dcd7e018c68ac11300"
+      "digest": "sha256:ff52d7911a007707be54294e9efe0dca016b7789905f99bfb9d1ca61e08ca329"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T19:11:06.867Z",
@@ -14848,7 +14968,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:8ed6933ac8c45af77acf7162b3da208d8710f987f98046eb84ab1b374f5c309e"
+      "digest": "sha256:055ef1db339a958de977c281bb05111602bd1e16964f9d550acc25264658b4b2"
+     }
+    },
+    {
+     "contentHash": "sha256:74128e372ffbffeeb8dc32d15b987edc857fa95f48d774ef89c7c8e36b7ea4c4",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.083Z",
+      "note": "content changed: the decision on sha256:330ef879f2c9 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:330ef879f2c9bd4cab581bd9fc876667466f0a5004c86f48321fd12613c4a377",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -14926,7 +15066,7 @@
      "supersedes": "sha256:57537a384e9eb347d11d3b81042bf7a14c39651cd50f93813121e1cbd30123d6",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -15050,7 +15190,7 @@
      "supersedes": "sha256:f7f4f1acc041604403c6c66e53014e9de832e19a42d44cd46cf7abeaaec533b7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -15109,7 +15249,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:dadcf1d19fd2c8de765c235bd84e0d4292f6fb54502674a27352e26206f4a55d"
+      "digest": "sha256:a3b6692ce6c9bda9463adc5f3437d01ef883ce7ca52bafc8ce41fa998e91fdc9"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T16:16:02.892Z",
@@ -15117,7 +15257,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:ca674448af5a29012bf4a3d63b1dc8f0ef94151c4a2ebeb3089b4f815a70664b"
+      "digest": "sha256:60115c85c515395735eb4cb5d7cf375be15f382f62c41f81259ccf05d9c207bb"
+     }
+    },
+    {
+     "contentHash": "sha256:f9d3248613c6eaeea8e32bca4c68f3749e7301e73d08f8e2a8043bcd855bf445",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.387Z",
+      "note": "content changed: the decision on sha256:1859c757dfc6 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:1859c757dfc6a971758eef7a8de43bf37a3d0ebcdc1e03d47b0847eb0c1c542e",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -15179,7 +15339,7 @@
      "supersedes": "sha256:b158251e2569bf1e9163a7258b0b7cbb70fe35ff1ac5f1079f20057268123d7f",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -15284,7 +15444,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:9f6e34c1fd456d29c312715b51a11f236bfa115214fd99414e26daf96193a7c9"
+      "digest": "sha256:bcb278c3ef8c0f4c6f0353d10a73792c06f99a06361ab4250c7e9d054bce8ca2"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T22:29:54.539Z",
@@ -15292,7 +15452,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:65af0e45aa5fa5dc7bde1cc8a363a1442ca9c59c3ee245ba4819ab7212798ab0"
+      "digest": "sha256:8c7ae7e16547334ff42c811d3f34e5e1798ba0c24587802c2dc8f8d35d99731c"
      }
     }
    ]
@@ -15380,7 +15540,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:aaf91d84f4c58b2cd6060d1a1935dc1b51e67f136760d6116879deb80bb214dd"
+      "digest": "sha256:85fc2777ef2339d858b8440bfdecf2b8969b7104eb7fd9dfade74f1f89150bd4"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T16:15:19.479Z",
@@ -15388,7 +15548,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:b805968540aa4475f33a9e5ad62e7126d6dc800e885aa7b610c81bfd66fcd3f1"
+      "digest": "sha256:5bea80c20eba60b8a98cd90f51c15b9d0be4b5d20f53429225ad94d97977de8c"
+     }
+    },
+    {
+     "contentHash": "sha256:8d0f9871f9d23024b332a3abf31a4cbd7d5c8d85afc9362de074348ee8247f5f",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.381Z",
+      "note": "content changed: the decision on sha256:c5acb24591e0 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:c5acb24591e0f63f3512c5bfe2c6d2afb3ea71bd4476326cf2722d6c9cc16f23",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -15728,7 +15908,7 @@
      "supersedes": "sha256:c46ed06099b61ed187639964f228c4c7754a5abfad515d488b94ba21b542d096",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -15800,7 +15980,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:8be7fc3a898b4e0988423fa7f41977e3ee12385a8df7dfe593706739a4d05f49"
+      "digest": "sha256:ea823f4e062c1fd0d119fe28951048a58ebffb30cce511260cce04926e0c4e29"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T19:12:49.749Z",
@@ -15808,7 +15988,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:e8879525dd7d1e358ce85b7de249ed93309c1bc14ac22782f4994904ee5ab060"
+      "digest": "sha256:98a843ebe9b09aebb8271d9e25b9c712c8340a152e49629305451ef50b2f98e9"
+     }
+    },
+    {
+     "contentHash": "sha256:34bd229c72f5474b616b2b14af2090749bb869b3e82ebcdce2352f3f21a47eea",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.397Z",
+      "note": "content changed: the decision on sha256:3109a25b522f (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:3109a25b522fe37012718394840289317728970542aada2bc445fc6eff892d98",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -15843,11 +16043,6 @@
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:a89f5d467100584b012bc27a56d76cbe86330441886e14de1db596bdb59938de"
-     },
      "contributors": {
       "rule": "independent-session@1",
       "sessions": [
@@ -15855,11 +16050,16 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:0306ae8d1925ba4b11e47c9aa456d5a203e967cbc2ed8f796e6384c7235b3438"
+      "digest": "sha256:143ee7f48027f53382343ebf985d6e2de7909bed44b8574d109a2f35c26156b0"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T01:57:09.553Z",
-     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD"
+     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD",
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a993eddaea51122305449b89195edb294815b3b4204027e290437b816ea444fd"
+     }
     }
    ]
   },
@@ -16219,7 +16419,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -17851,7 +18051,7 @@
      "supersedes": "sha256:df14ad5d11b9a4b8ec53225ed1992a72b2d2f2b349ee8133d5d0a9b4b1054835",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -19405,7 +19605,7 @@
      "supersedes": "sha256:74bf901b6526a94cc144ac10f435faa21c8937c31bf14440471d8cae71cc49d9",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -19853,7 +20053,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -19995,7 +20195,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -20235,7 +20435,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -20651,7 +20851,7 @@
      "supersedes": "sha256:05ab86924588feedb39bf84d95de468a452fb433e422e924496d7fb5760ecdf1",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -20953,7 +21153,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -21065,7 +21265,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -21177,7 +21377,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -21881,7 +22081,7 @@
      "supersedes": "sha256:23716f4ba4cc5c245d6b708bf3339b1612f9966060548257557db8a9c52e2a20",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -22079,7 +22279,7 @@
      "supersedes": "sha256:5367e7f57e91064f6641152b713c923990937348f819a52742e854c1f0219d02",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -22201,7 +22401,7 @@
      "supersedes": "sha256:22659028bc6493719681c4a5c69178e7cada0705bdeff2860310436802ab4507",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -22247,7 +22447,7 @@
      "supersedes": "sha256:19ccfbe09e778257ad48ed5ee3391d0ab335ccc89e5bad9ab23e88d571238af3",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -22905,7 +23105,7 @@
      "supersedes": "sha256:83f06bd0ca91f4ef9865f0e2e45e557709ae6f54c45dcc93da787fe65191cb7c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -23703,7 +23903,7 @@
      "supersedes": "sha256:04537f94d36c53286dc123a5dee5bd2fcbcfd4ec47e3af84daeb1040390332af",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -23795,7 +23995,7 @@
      "supersedes": "sha256:6cb65f361d32cdc85ac6b4cc904de614d85b67ea7a9bbdc6c6a3b701a0a30804",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -23887,7 +24087,7 @@
      "supersedes": "sha256:4213e8138220f0d1e205cbe2aaab6a7b24dc243cd3d9d4c3db5030b1af8e0ed3",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -24211,7 +24411,7 @@
      "supersedes": "sha256:d7fe5dd787f36cf7fea578efdbb3a0e0e4ca322698e48939435d6b42b7f5ab72",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -24316,7 +24516,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:02e53a67d891e735d5ac04135cf7e8be9eaa1c7424496aeb8a3e66537e09e0e4"
+      "digest": "sha256:fa68969e2b7059d1829194cdac775a5555d6ce837b0d9b9951da676030337074"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T19:12:58.745Z",
@@ -24324,7 +24524,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:baa893c64bb7fb92d2f01ef950bf18da40afd07bc1d9877795f0c96d38e30cb7"
+      "digest": "sha256:32f1e2f82d6bb5708a84c8c02089ab0f1a14ac2f00a6b1c0a4a52ae38072a221"
+     }
+    },
+    {
+     "contentHash": "sha256:ed8b1a61e6b8131fbc16d04ff78a926c365dbd35b2053e7f397d85a3a75fce67",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.399Z",
+      "note": "content changed: the decision on sha256:2e7cbf7ad5d0 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:2e7cbf7ad5d01e1a503c8c86fd93ad4036d9b76dc3468f1313f5d03ab1913dfa",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -24375,11 +24595,6 @@
       "author": "Claude",
       "commit": "a9c2e0c0bb60584978c7784e515169ccffdc24f8"
      },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:027464405dcf46d45006f354b9e5fa5762c624461227086e0278c1dcd8a29b0f"
-     },
      "contributors": {
       "rule": "independent-session@1",
       "sessions": [
@@ -24388,11 +24603,16 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:78f025a1aef30ce62bbee48ddea0556c2a220afe9e911c92f2feff7dd2656528"
+      "digest": "sha256:f9665b33b4fcb6cf4e3e46f3f3b4771a8fba5a5813c06bcd12bee2906723c251"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T01:57:47.547Z",
-     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD"
+     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD",
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:e30c525ab92abbb43c3d9de6f66ce704f86102984a103ff16fb8ec4841dad826"
+     }
     }
    ]
   },
@@ -24453,7 +24673,7 @@
      "supersedes": "sha256:4c45e55f0e0404bface965ea9c8012c56db1cfac28825b1c067698d842244295",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -24499,7 +24719,7 @@
      "supersedes": "sha256:7d329673baba0709806003773db126e3e7d78d1fe5b3f7747df49040da7cec4f",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -24601,7 +24821,7 @@
      "supersedes": "sha256:c3e9b68c37d6a43f572849cad69ff1b6009e717a823a412b033f8f7754fc665b",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -24925,7 +25145,7 @@
      "supersedes": "sha256:5d20664902d3e8b34bd3ede88034491d1bd6e0a459ff75386def23441daa3fbb",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -25061,7 +25281,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:39e7e97b7a2c0e94931b4fb1aa8b9322331113dc6f8b88328826710740835c2c"
+      "digest": "sha256:c9bdfa8fb468d52e0913256b5cb647fd942d2a38af1f5ce054981bff3bd17e4e"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T22:29:57.342Z",
@@ -25069,7 +25289,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:50459fbacec93324b2b9462dbe2b5a98710fe3d65a371e6660717a45ebfcb8fd"
+      "digest": "sha256:79f02d5aed3b253ee733a88f7ee3dfd6e638bfb0de359a92294a09e7818a6d6b"
      }
     }
    ]
@@ -25115,7 +25335,7 @@
      "supersedes": "sha256:9cd8d8e00be42b9276845a345b38873df7a6cba4838ad3505d57e3d88e2df08a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -25187,7 +25407,7 @@
      "supersedes": "sha256:f6570b99e42a2a7837d528a3b273affa68a83af372265ab060911564e1355450",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -25279,7 +25499,7 @@
      "supersedes": "sha256:0a49ec00603a80cad1d184c4ac1d5228ff186c75bdd39aedea5ee2d89cdd0f3b",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -25345,7 +25565,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -25439,7 +25659,7 @@
      "supersedes": "sha256:4c5a732deafd82c6eb4b74441c84e4b210dfab88c10a582e79f90f253b43eb14",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -25581,7 +25801,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -25675,7 +25895,7 @@
      "supersedes": "sha256:97fc3695c90aaafb93f7a83074bf18fda1aa55572ddc10878625a343ffdf7337",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -25793,7 +26013,7 @@
      "supersedes": "sha256:0afce5389d8b6049a1996cd349fcecc231db0c46b6f35ed785782414109392e2",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -25839,7 +26059,7 @@
      "supersedes": "sha256:7f5c87eab131d751cd8939c6d0f3b22499854e50a8f4a2448326061113edbe8d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -25937,7 +26157,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -26167,7 +26387,7 @@
      "supersedes": "sha256:d4687c48cc89b367dc3e3b348b5ea92e28ba33f152f4d92621a866898d61e501",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -26218,11 +26438,6 @@
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:fa0559a9675a4bee5679cf159ec57b4004872d5fecfbaa9042ce8aea5c3ba8fc"
-     },
      "contributors": {
       "rule": "independent-session@1",
       "sessions": [
@@ -26231,11 +26446,16 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:7f9ecd7324406f6b120471acb947015455583e68ed626b2d4e04a8fd514c6273"
+      "digest": "sha256:2d87e463ded72bf584134fcb7686ffb42cd28fa8c1f6d7b42821bc02c59b4317"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T01:58:31.029Z",
-     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD"
+     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD",
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:36808daae969ad073458c0bb31b42aa67ac9e113e87cc35fc1c9a1b6d32f8732"
+     }
     }
    ]
   },
@@ -26312,7 +26532,7 @@
      "supersedes": "sha256:ffa1326fbd0cd7297a0038551824e1cfa29caaf5d9515fff1738275febf7f936",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -26390,7 +26610,7 @@
      "supersedes": "sha256:419102bccd1458c69cf45bc13295c1ad390ffcd9580b392e51ebe369fb092175",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -27776,7 +27996,7 @@
      "supersedes": "sha256:275c55ed8096055c853b1ebdd0a7541e43893b180d0b7da3cb8dafec6b26302f",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -27826,7 +28046,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     },
     {
@@ -27936,7 +28156,7 @@
      "supersedes": "sha256:658aaae0d885f3484a42791b139e07a53a64ff4ebba8a1a158ae70697cb4c04a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -27978,7 +28198,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:f081da817f1162a1f941f502b0c9042cfd0a0c0360f5be59a2ef3d34ad4002c3"
+      "digest": "sha256:fe3319969a9087486378c0ab087388bac056d2c9070089b42c849964b9bdb663"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T22:29:59.370Z",
@@ -27986,7 +28206,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:ed5bec98c70e54b8b0f18b617d2ac2af68e83a2323e4ca5cdc2b821191f76ba9"
+      "digest": "sha256:9730bbdbd620cf756085b6046f8d1c8cfb773405e72310b0403c6f6b270ef435"
      }
     }
    ]
@@ -28064,7 +28284,7 @@
      "supersedes": "sha256:8046aed973c950c437efb64085cf5af2889fe6b20f06e2dcd1db4db812b6f41b",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -28142,7 +28362,7 @@
      "supersedes": "sha256:6cdd51bf31c538291280213d54e8c1e80edda61c2166b978cb4f8a15dd0ea9ad",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -28218,7 +28438,7 @@
      "supersedes": "sha256:5486b8f53e778a9d2627430840179640a349f558b477760af444cb8a77dd580e",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -28294,7 +28514,7 @@
      "supersedes": "sha256:fd8374582aa8f5bf0f6f5687ff641cc85d27fe5477add57d491c964c5b0423a8",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -28392,7 +28612,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -28481,7 +28701,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:a5b557867b8a245731f2b578a8b0eb078a24513d76f53c17086764e02ccff76a"
+      "digest": "sha256:eb2fbeec87d73226f94fd84e2b052951cd3433c6a8e8ca426b70d2a006deafd7"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T22:29:47.676Z",
@@ -28489,7 +28709,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:378c878323ce31a722e4be2a6637648638520a2acef138b620e9fa9ae35298ed"
+      "digest": "sha256:68d4e81f89df3df51741c77271812753bb6051f455c2a399f52937fb6236bc68"
      }
     }
    ]
@@ -28913,7 +29133,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:41572c0b5bb424cedf6d003a8ff29d09f7850d4549853997f26858bb1a0926d3"
+      "digest": "sha256:39bdfce34de63ecfb34f54fddb8dc9219ca3042a61d067be097cd807bb8edc5a"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T22:29:45.725Z",
@@ -28921,7 +29141,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:356278b2359656a673d949d0e2587546420dacdfb051ec420a60da633cb98b27"
+      "digest": "sha256:1431b394db96315770fcb29c711a9fb64d334e0fd94e12451e4cfc9c87d028f7"
      }
     }
    ]
@@ -29170,22 +29390,22 @@
       "author": "Claude",
       "commit": "6df363fae51565a96f4822d74ceb3259e8bd85e3"
      },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:3f30db4bd55b3c83e89bd4eddf8822340711ac26d51a812294e8abf09776775b"
-     },
      "contributors": {
       "rule": "independent-session@1",
       "sessions": [
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:30c589935db6d847a21ca36e1c2ac7da9b8483718522eb758b00263cca759e2a"
+      "digest": "sha256:07579d3e1e8e0e9580e50b816001864c96d8650aca39c85f35a3ea867ac72b41"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T01:57:11.373Z",
-     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD"
+     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD",
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:f2b8d1bef6500521f5d37f2d7aa191b80fd2e5b1d5bf560d586e47b732619344"
+     }
     }
    ]
   },
@@ -30468,7 +30688,7 @@
      "supersedes": "sha256:e6287bed5fd31ca800d8f72bb55cdbf4815e83f81677a4d370e459d75a63c365",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -32458,7 +32678,7 @@
      "supersedes": "sha256:c6f39edeceaf09293870eb4b78305294b4e0f6bb3690f373b67c973cddf40b0c",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -32672,7 +32892,7 @@
      "supersedes": "sha256:40bc7052f8350180c2b1f812f80c04556a0ba150b807b5b9e7903453ba476a6f",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -32780,7 +33000,7 @@
      "supersedes": "sha256:7f1b1ac58270b88ec28b00435dc0781d843f7fca214b15fe249f3227e253750a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -32842,7 +33062,7 @@
      "supersedes": "sha256:109ecc9dd7b4bca012cd5bc2ac82535a73e041e37e14e8ba344fb6e086d069a4",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -33366,7 +33586,7 @@
      "supersedes": "sha256:a4d6e6732f8194d161db80d36374e80574d8d7026e04fe8989a36859b4eb02f6",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -33778,7 +33998,7 @@
      "supersedes": "sha256:2a3aff0ae3f50155eb4c1a76f42e691147612759f53e45265feb20830e3edebc",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -33824,7 +34044,7 @@
      "supersedes": "sha256:9a3d6e749c634d992330a49675c96510a8864ea313ed5423bea204665211a3ad",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -33870,7 +34090,7 @@
      "supersedes": "sha256:17a57a4f515951e8df961db1e6385cd4ce490edf48acee2abbc22cd294415374",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -33932,7 +34152,7 @@
      "supersedes": "sha256:f8bdf0832633957d22716bfc625323f6b624df518cc2be090032d9b7a8141c9d",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -33978,7 +34198,7 @@
      "supersedes": "sha256:392a354f22e6cd9949405e8d65f91674d9fb8fd5b21268f57d0b0f1a68f54629",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -34024,7 +34244,7 @@
      "supersedes": "sha256:2474a7b6ef58c3b345120e90df652fda59a8e798e16a78afbc28490eeefb5dc6",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -34138,7 +34358,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -34207,7 +34427,7 @@
      "approvalDigest": "sha256:0a051359683bea182fc2f8a73c9d8d29381d67c7790f3bb990a1a85f898e038e",
      "authorshipUnresolved": {
       "reason": "recorded commit 903bf620 did not produce this content, and an approval is bound to it",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -34246,7 +34466,7 @@
      "approvalDigest": "sha256:1360370d299dfce3bfe2f9a687b12c6296916bfd71276af60516ca244c1fe90a",
      "authorshipUnresolved": {
       "reason": "recorded commit 903bf620 did not produce this content, and an approval is bound to it",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -35154,7 +35374,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -35236,7 +35456,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -35364,7 +35584,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -35540,7 +35760,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -35607,11 +35827,6 @@
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:98b54719e58ac8ba8289f7c51c9850d07cb5df55a8a2aaa4c27adab0c385673b"
-     },
      "contributors": {
       "rule": "independent-session@1",
       "sessions": [
@@ -35621,11 +35836,16 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:46f402d81807b7f3645bf91013aec1a970e076d296283b4ce5ecb665e1f2ea93"
+      "digest": "sha256:07e8d2e8c58caac81f9b8d92d52c6c9731881c513338e60e07ae077ae55757ee"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T01:58:40.222Z",
-     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD"
+     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD",
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:447ab5add4d817432364b4925582d861646abb3343f522dc5ad1217d1df0050e"
+     }
     }
    ]
   },
@@ -35776,7 +35996,7 @@
      "supersedes": "sha256:3916bc60f6f1b28c99cca017cebeb7775ccaf34e5d21814faf64acdb2793a61a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -36095,7 +36315,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:ce3ccf9e475a2000e80c79cbb9c0f056aa0d2826772ce07a3fc1275e56879600"
+      "digest": "sha256:66a9b65a15590a3fd7e163cf506867d0abfe5253935c2babf5f1e369ec88eb85"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T22:29:40.645Z",
@@ -36103,7 +36323,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:e1b3514bdd1190144fde28e932037e699ace7f97c29c6a853ed874f66e743818"
+      "digest": "sha256:e7014d407cb4448a998f3274fdbeb53fcc265192d349c0c46e2383fa553faed3"
      }
     }
    ]
@@ -36211,7 +36431,7 @@
      "supersedes": "sha256:79eb2afbccb0d17c3ca7323e217c6e28f52de1b69c7e56ad4966f62e7cf32e52",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -36903,7 +37123,7 @@
      "supersedes": "sha256:b7dde3bce25693b6fda0167fbce093e22954595a93c990c848498773dc59dc5c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -37011,7 +37231,7 @@
      "supersedes": "sha256:64526019b9fa7e7041b1cecd57a04641328abbcc39399ab7de8de4cce3e767bf",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -37103,7 +37323,7 @@
      "supersedes": "sha256:786bb465ab94a9903c961f6be63c422e409cb482b3d80d3c7a0e0fa78f479cd8",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -37595,7 +37815,7 @@
      "supersedes": "sha256:70c886ee646196eda44ef78e274877b43686aec4a26bba06146192226d3ffac9",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -37671,7 +37891,7 @@
      "supersedes": "sha256:07c57ca9e7dbfe3f3e8fc3243969245c51b047e34af452d52ce73aba3f7dcc28",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -37747,7 +37967,7 @@
      "supersedes": "sha256:5c92a2d1e2eb388686276b1fb8bc5c60aba358a9d1eb5cc7e8b9b8316cab147d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -38241,7 +38461,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -39515,7 +39735,7 @@
      "supersedes": "sha256:0fc4d7f0dc95e649e50242bcea16b84661e10ec9d1e7db5a4fc88ffd49348745",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -39696,7 +39916,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:c66e48f3faa14ffe48df5661a6248948219b6a894790c03bfabe2eaa65012158"
+      "digest": "sha256:4ef79f421ca57d4be84bb234fa7ccca085f071eb5a25eb6bc6a3c8af4bbbcbe4"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T16:14:05.484Z",
@@ -39704,7 +39924,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:e28058c5e1477d117e4d0d3668f29a865ebb9dab961bf1ad1e3a1024e66eb3c8"
+      "digest": "sha256:aa01544e1f829d5580b04c2d09cad96a6b29cad1e69a51fa6d46d7f77aa86d99"
+     }
+    },
+    {
+     "contentHash": "sha256:19bd6787c1f9ab74dafc967907d3e862e3250e31c1e273902b0674aa8c793d25",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.375Z",
+      "note": "content changed: the decision on sha256:98630467e848 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:98630467e848bd8d002e661dbeb94fdc5d07d2fe29d8da992fb419f79bc4434c",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -39782,7 +40022,7 @@
      "supersedes": "sha256:b61e742356b05fca094e2f4293bb890b3d5dd44856d7017a08963c592eee8d03",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -39876,7 +40116,7 @@
      "supersedes": "sha256:0e76107cb9f56896c8b6d3e162c6976bad020bed89bc4e89329e6776bd356bc7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -39954,7 +40194,7 @@
      "supersedes": "sha256:938a8f5df1be1bed735ece3d4697084de144ee92a06ff5663eba95fcbadc8422",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -40094,7 +40334,7 @@
      "supersedes": "sha256:3ea5eb1efadee82d9dec96a18abf678e04b35641803a91446decae9207f9bc4c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -40208,7 +40448,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -40312,7 +40552,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:81afc5f54be79b1d80798d8bd1f59c6c43c2c9d09eb05cbb2aea89ffca3d9022"
+      "digest": "sha256:e8f7b33ec7f23dec723bae91281aff5a626190c9178a45557e5e672df3c605cc"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T07:15:26.018Z",
@@ -40321,7 +40561,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:0322fbfd9781edab3de090c9aeebcaee8172b03a67c813ea322856b9879d8c6f"
+      "digest": "sha256:ef88c85d9f5a8508173bdcdc85ccb2f361587b86e1cc78a61eb2497624aade1e"
      }
     }
    ]
@@ -40360,7 +40600,7 @@
      "approvalDigest": "sha256:b2f104fe0b389eff176791d9ef70e38e52a677282f9f654861e47987c521eb48",
      "authorshipUnresolved": {
       "reason": "recorded commit 903bf620 did not produce this content, and an approval is bound to it",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -40457,11 +40697,6 @@
       "author": "Claude",
       "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
      },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:9e799bbc59e90bc7398f0513e1f72fbefccc44182c8d2793b14faae3f0f10f8b"
-     },
      "contributors": {
       "rule": "independent-session@1",
       "sessions": [
@@ -40471,11 +40706,16 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:bfc2392f9ae9dfae9143ec3387eecec3da566cb796e517f38cfe6cd208cea45b"
+      "digest": "sha256:7732842d6a747767e46eb2611fe144e55a10c3cd65d58ab54b42c37af8043311"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T01:57:50.306Z",
-     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD"
+     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD",
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:e525190b88605ef4f5b4dab3be6eb5b0f3da03401e71ff106d02b31be2b1aaa3"
+     }
     }
    ]
   },
@@ -40556,7 +40796,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -40822,7 +41062,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -40902,11 +41142,6 @@
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:eb2aa2e1578ed9c5ff7b510f221b52e37bae545ef7ac2945818f462a6091da0e"
-     },
      "contributors": {
       "rule": "independent-session@1",
       "sessions": [
@@ -40915,12 +41150,17 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:5520fea651d20b4460f818d66f69062a3a94ce89a4f585531d489839c937e4ea"
+      "digest": "sha256:2be66c52a80a84acfc02181a405b567c586d29c10f3e338672643ec4b58db8bb"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T01:57:28.361Z",
      "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD",
-     "approvalDigest": "sha256:6a147907fda5d5efecc5986bb6dbabf70d359b37ba2971b0f9b41a9e60a5e1de"
+     "approvalDigest": "sha256:6a147907fda5d5efecc5986bb6dbabf70d359b37ba2971b0f9b41a9e60a5e1de",
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:4d0263914f6e0837db326a83aaa0bf94fbdb7b2d2beddcea4e8b182985fddeac"
+     }
     }
    ]
   },
@@ -41006,7 +41246,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:f3944ef0cec248edeaa488943d396e182c9faed3d78a2517d42b7c7fe76093f1"
+      "digest": "sha256:58f53756bbd7f5eaaf5a036e613cb1d827505173f5ddaa32d5a6e5d74cfa2856"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T16:14:54.180Z",
@@ -41015,7 +41255,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:a559273f3e414f975c883202dfdd7b0626f6284c279e021c812cbd32511c536c"
+      "digest": "sha256:1cac308dc1c487aa36a2b19f7419bd55298b09326c7ed4fb343e32d073ca5ee8"
      }
     }
    ]
@@ -41109,7 +41349,7 @@
      "supersedes": "sha256:c3f762bd8f0ca7f6ba8da11f406b42651842b1e3e4c412490a36262be06ad394",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -41307,7 +41547,7 @@
      "supersedes": "sha256:7106f66fc9c367b8bd7639b4a4989793849e8f7cbad2c5dda3f08903dc6db066",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -41477,7 +41717,7 @@
      "supersedes": "sha256:eb8418e5e2860f1db94cf4606af5e99d723a5ad71bac0f56267b911c04e409c7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -41571,7 +41811,7 @@
      "supersedes": "sha256:be391a3560aca058ed2c29691062de25e7d21458b2413beecd22e04575547991",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -42853,7 +43093,7 @@
      "supersedes": "sha256:a34136c11ac656c79be725d0dde8914e83d59574b387ec6b905dcde635ca6620",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -43267,7 +43507,7 @@
      "supersedes": "sha256:d5331b5c626e2b1c8e3c69d8d94925a7e93bbe1d3a28e0064bff63193042f7c8",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -44177,7 +44417,7 @@
      "supersedes": "sha256:a9900cc0cedc7dcb0742f5dc2db279cd084b1f9c6f200e30954f31b4a4816e16",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -44285,7 +44525,7 @@
      "supersedes": "sha256:4c016e93acd11130b381f3e91e9ef575d5f81b5299004fd15844e43595d7bbf9",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -44377,7 +44617,7 @@
      "supersedes": "sha256:316e1d60837f56f7a707fc13861ceb8ab8564c395fc6baee41b8797726c43ae6",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -44699,7 +44939,7 @@
      "supersedes": "sha256:245f208c154dc95a8c4d9ada54a9ad5d067bf8f426b586a4e71bb1bb126ce073",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -44841,7 +45081,7 @@
      "supersedes": "sha256:56599a8b591efbd884fc70a8120af5c131cba0c71ff250370a3c2b6629b0af60",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -44933,7 +45173,7 @@
      "supersedes": "sha256:899ea832c49d3c026d70fbc2f43a39d8ee2a7e36ad8f2d1a5b2d283dfe74989e",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -45041,7 +45281,7 @@
      "supersedes": "sha256:1509cc4f7fa44ae8dc6cacbe1cad572b4c4796275574520237a4604113a83e32",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -45255,7 +45495,7 @@
      "supersedes": "sha256:f9091b3a0dae0714dc067de318103da2ded48c23182be3d0a929446902d88a9a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -45333,7 +45573,7 @@
      "supersedes": "sha256:3795e15a53fbcfcc1bd2df135a3d55ac4c2d80669c8c56c61144d0f9f16a510a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -45507,7 +45747,7 @@
      "supersedes": "sha256:2395aa496c56d833dc087c005ae13e25eb7cb81387fc5079cc3a6534fcb4b0d9",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -45557,7 +45797,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -45607,7 +45847,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -45657,7 +45897,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -45753,7 +45993,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -45919,7 +46159,7 @@
      "supersedes": "sha256:c935d67f32894949fc497bc2ef013ae80159dcc1cd6fe232c0647603b12b5280",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -46137,7 +46377,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -46403,7 +46643,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -46785,7 +47025,7 @@
      "supersedes": "sha256:45e28918fe2a0d5213e65443b34de9748a01c74b8ff12e8cc562cba1aeec77c3",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -46847,7 +47087,7 @@
      "supersedes": "sha256:e648d6a8d1aea21e5bef27a5878d3d25b17d8ed698881ff9161980dc839e7ac3",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -46955,7 +47195,7 @@
      "supersedes": "sha256:0b5539511bea18c9a41b7d4207f58650c2c06cb18c91a2fa1db123eeab2046a6",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -47231,7 +47471,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:3e39a1dc82a649900fc6f2948e0eaecb752e71e66b2db73d82f777542d93ed18"
+      "digest": "sha256:0142bf947a0d47620e7696f5d98faf6a1f0cd533dadea498c5ae6e9640490d06"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T22:30:03.190Z",
@@ -47239,7 +47479,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:c38fd2da6c01c8445064781f82935452e6367600bfe2fe965570994f43d3402f"
+      "digest": "sha256:29e4301b4c6d16240934a6c621047f731939d5d76695e190a5f21c7e6cc53cbb"
      }
     }
    ]
@@ -47494,7 +47734,7 @@
      "supersedes": "sha256:69e220ff50fa27674229b8e2bff7c8b62dc2804fb601399290ebadaafc6512c4",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -47572,7 +47812,7 @@
      "supersedes": "sha256:75dd369eb2105200f4e66fbc765592e38f966b5443f35bdba793ff8bb80ff44d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -47742,7 +47982,7 @@
      "supersedes": "sha256:329eeb7eb75fcaf6412d0fdbff3642f38e1c513c870ff6eb25f8f1d81df5d164",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -47972,7 +48212,7 @@
      "supersedes": "sha256:1276c4f897f8e066a988b9c53cd8b706566f50fd04005255a2d6f050b6c3aeac",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -48034,7 +48274,7 @@
      "supersedes": "sha256:b3abaf942270acdc18844205378dc362a4c8267e36795676dbdddf6e696c9d03",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -48126,7 +48366,7 @@
      "supersedes": "sha256:32a4b669bace171eff731168430c94911cbd7d33a2f01d570deb772cd68021d7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -48204,7 +48444,7 @@
      "supersedes": "sha256:79ebdcfa1a59d8826c00e17d1a895fda2cc048bc70ebaa7421a44258dfa2853b",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -48434,7 +48674,7 @@
      "supersedes": "sha256:3df4a167907f6be3fd6ea6ef92b79871a31904e4f7943cbe2bfc224414664ff0",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -48512,7 +48752,7 @@
      "supersedes": "sha256:ffdd2d3d13446fad527622936cdd20353d175cc5f482fd7da1a8836f81b3c56f",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -48604,7 +48844,7 @@
      "supersedes": "sha256:e5be8322151969ec62656e0ab0e895132e2d44a79adabfeca50ae878d7370eea",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -48698,7 +48938,7 @@
      "supersedes": "sha256:8c497e13628ca74bb9406d9cb8e4904097e2ec0dbe9376cbffe16ef37a92b365",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -48832,7 +49072,7 @@
      "supersedes": "sha256:7be669afdc91b0827e9b52d8fcfbb6aed3872b1e3d6078d37c676db038ce9f76",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -48894,7 +49134,7 @@
      "supersedes": "sha256:58c694ca289281ef651ec842c19c3d999d45730bb0d98c3050dfa63be2795d27",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -49124,7 +49364,7 @@
      "supersedes": "sha256:e1883a14ca33eeaa6916a104f44617516657dd29b36aa907c969f37207cf8f46",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -49372,7 +49612,7 @@
      "supersedes": "sha256:bfdd209d4f0c45118540758565b80330fbe394ff1c2a3504701f72ab2d81fe83",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -49444,7 +49684,7 @@
      "supersedes": "sha256:a8c00bc3c5383cf15a8c0daf3dbf0c03e3decaba0b7f4b6855886e9c406816a9",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -49552,7 +49792,7 @@
      "supersedes": "sha256:f733916d9ce5e95e05318e66878748bad89b408c9931de9d3b5c3ef3277f68d5",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -49614,7 +49854,7 @@
      "supersedes": "sha256:ee4826b75dfaa14e923d954cae7894fb6c4acc21f077b98d80bf2da23b47c477",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -49718,7 +49958,7 @@
      "supersedes": "sha256:945ca53031676cf921eb5ed3ce657fed27c0cb632ee699960617cd1c9a1818fb",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -49794,7 +50034,7 @@
      "supersedes": "sha256:60e9200533f70f08f79729a4aeccd6a4496499a1aa905551b9fd02e8a293a8bf",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -49904,7 +50144,7 @@
      "supersedes": "sha256:d8108e7f64160cd69fae24e6a88aaf8adc83e087b12e376ee524fcb7a5473cfa",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -50023,12 +50263,12 @@
       "rule": "independent-session@1",
       "sessions": [],
       "complete": false,
-      "digest": "sha256:4e33ef5a24c69bf3784f22bb280fdbb3f072ecb5822b9194c85a689f3d66f670"
+      "digest": "sha256:1bd176957e9deeb571f6b3442f561e9a365db769f47a13c08684cf142f5bd6e4"
      },
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Codex",
-      "digest": "sha256:dfd86bd347fc44fe84d925233abefcdf38913e2da26ebbcf26d754cf0dffd450"
+      "digest": "sha256:40f4a46ae22e1361a379c0833ec71df80406c4127ec99145c65d238446522cad"
      }
     }
    ]
@@ -50179,7 +50419,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:bc6260e9e6f07199a793eab8a15c8fff97b0fd4fb48b693c76479cbdff2b474c"
+      "digest": "sha256:8062ae10c7e182a3e1467097ba9e7478e24241897910a9fe4afb0e81c94796a7"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T16:15:42.695Z",
@@ -50187,7 +50427,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:24391b4095ba5700db2c5d56174dabc948098ba0bfecafcacc97bd574c9c3ab8"
+      "digest": "sha256:2bc800ae34b67c04681bd800c98b31c492469e4ac18178c3431a5220b338da02"
+     }
+    },
+    {
+     "contentHash": "sha256:5c68f9e4fe8a5814f1929dc020382bbb61cfbd1984978064893c9f6f47b397d3",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.382Z",
+      "note": "content changed: the decision on sha256:99dfa3216a80 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:99dfa3216a802e2f8ad9b8d74a5a5e66c72ac7741ad4deaf6500149486209926",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -50349,7 +50609,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -50431,7 +50691,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -50527,7 +50787,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -50706,7 +50966,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -51441,7 +51701,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:6db405bb88cc2819a2bd30d69940402e2033bc3450c79c47c7ef059bbe5cdf57"
+      "digest": "sha256:9721f1f592af3c3caf8237f38cf9101a5dfdff069dca74edca0f0d4a48d6a33d"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T16:14:49.077Z",
@@ -51450,7 +51710,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:f1fea8f9faa54391dd565d1b8b621a5f2d07cf0b3b49f1ea675eda7c8461e379"
+      "digest": "sha256:80c517a33f5a3f537082b541e1e12e55fd02e3be0e68bd89a72df4279ea83a1e"
      }
     }
    ]
@@ -51976,7 +52236,7 @@
      "supersedes": "sha256:a83a1b0b02f50aa65f9bddeba5ef4c3b8d726e99a5fcb81903ac2536b0681918",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -52318,7 +52578,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -52476,7 +52736,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -52728,7 +52988,7 @@
      "supersedes": "sha256:c7a206916e4ed92b37ea6fdecfe135df8a61753caa559f9ac0e9e524ba44def7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -52774,7 +53034,7 @@
      "supersedes": "sha256:a8df661c58f6ac70ab57216d2eb7e7eb2498c339f48917b49c4042d5cada423e",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -52836,7 +53096,7 @@
      "supersedes": "sha256:0aeb0d94a6423a4037fcae2788f9bf8f43650f0daebfe257264a4ff84982acd0",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -52912,7 +53172,7 @@
      "supersedes": "sha256:dbdcceb11f35100898b27709430561bc7df1451608ca7ed35f9e8ddf10bd1a8d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -52990,7 +53250,7 @@
      "supersedes": "sha256:60ee87d66d524cc014453cf83cac7a500361dd5fa848a2ae4e9c437ad764a710",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -53671,7 +53931,7 @@
      "supersedes": "sha256:0b4dc02f20c7c63591c68127d7521f642967ba09b68199c67e257ce70985fcf0",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -53813,7 +54073,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -55707,7 +55967,7 @@
      "supersedes": "sha256:73cdfc152f9cb46f37867b783dc3942013fc2c208de95a1f5cf2739eb30ead63",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -56327,7 +56587,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:52bd87b660c8192869d5b6cf8eb097857dbde758af8a58eb37d5434944bdbc20"
+      "digest": "sha256:fec7c5f12993f1203f9c7fcef9f1213bf4906d2f8ac1a99ca93c45463befc7b0"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T16:15:40.130Z",
@@ -56335,7 +56595,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:4e80664d285c0ed84d6f854305ee9b7ba805462472b5cd68250880392c4f29c1"
+      "digest": "sha256:1bde7ae52835a8638b58cc137735bb7321509c44a5d03644487c920b3a1080d6"
+     }
+    },
+    {
+     "contentHash": "sha256:fa6cdfb018e07edd61fd37456b07962f792e6058e9d4912ac7f313b1fb7f5837",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.379Z",
+      "note": "content changed: the decision on sha256:f3173316f017 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:f3173316f0172e944a641196dcaa9c4bfca3312d409fd83a4df6444a209fb734",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -56457,7 +56737,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:88fe7277357b39fb6acc06b80e2b8a925d30855ec91c801d5fb86f0fad44a649"
+      "digest": "sha256:623391b05f428ae95b2ad81f85447f0df904da954d3d164995f09472672eeea9"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T16:14:25.314Z",
@@ -56465,7 +56745,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:b7b2b16133634b14ad4ac5cddc1f216a5796c540e87f789e9ae05eceb5fa5e3e"
+      "digest": "sha256:5d440e3781d1cb4917518bde49f9371ae499a2d3f176bf0917301c35aa79107c"
+     }
+    },
+    {
+     "contentHash": "sha256:5c4e0da46311d957d27aaac73396b921d6f62bf6640706f7de2a940f57e33cee",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.379Z",
+      "note": "content changed: the decision on sha256:e925388c3c67 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:e925388c3c67270a29c2cd484c3f216d83ea144bd55899ba68551bed0b586a55",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -56575,7 +56875,7 @@
      "supersedes": "sha256:fa1d04a9adb5a428bbdae541e71e3f26592fb545da31031fdfb0adba97bb1e93",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -56663,7 +56963,7 @@
      "supersedes": "sha256:8deff5fade5e162c79ff5c873d47d87da71fdbd0c477d8a93fc6349e36232998",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -56755,7 +57055,7 @@
      "supersedes": "sha256:70a94a04c1c1799aeb61fc93cd6dd9cf799e34a4a3e6f25eabbdb2ee79c29783",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -57177,7 +57477,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -57423,7 +57723,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:98c5479cd8dbb5756d621672ccc884fbea203402d7504db898aa1e93b647303c"
+      "digest": "sha256:9a305fd7101c60722bbcaa254fd660cffa2be45c62e780d00ad5b2238aa9af08"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T16:13:26.110Z",
@@ -57431,7 +57731,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:c146217d9c4ae4a9fa7f3998eaf90d211e045004aabf8d9dbd5b7726a7f28c36"
+      "digest": "sha256:142591daaa8cbdc9a195d65723712c13c1c5261d95652eb61be1cc2f20a9e56a"
+     }
+    },
+    {
+     "contentHash": "sha256:fcaa33fa308e3fbc0492986677699e4fc18a90162cbc1aa3ff12bf6f0b6d5dca",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.363Z",
+      "note": "content changed: the decision on sha256:5892b3d88e92 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:5892b3d88e923004ede46c8310539bd274cb97590ec6e022df2fb9a27a0b161c",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -57557,7 +57877,7 @@
      "supersedes": "sha256:0b91c8f8f79c1c181c111ab37ca31abcb1fb3a15183d4ffb06f159d2b2c319f1",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -57623,7 +57943,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -57663,7 +57983,7 @@
        "session_014AeEbTTEB8Ly4fcvgh9VDH"
       ],
       "complete": true,
-      "digest": "sha256:cf5bf485e6c353d217778378dc2ba4295b2069f5a200a8c15a1bf29a61a77553"
+      "digest": "sha256:b6cfa4727c30120cd79460a9b24e810a20a4ff7dd18776b78703cfea6a0d4987"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T07:13:08.264Z",
@@ -57672,7 +57992,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:7f553a9daee8000faa5b01a58d20d329851b9a704a237fae7568ab96c4b33cb2"
+      "digest": "sha256:6087416919266a316a414af132cdb0a05e4c8aa1af50471fe493dd144d208934"
      }
     }
    ]
@@ -57750,7 +58070,7 @@
      "supersedes": "sha256:c8d005969e6551a955a81e837cd318d8962c635751513e6321461035050bcd90",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -57874,7 +58194,7 @@
      "supersedes": "sha256:637c788dfa48111748284bf46866e5cae2a92d13e82e08a9ccaec64e982396e3",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -58000,7 +58320,7 @@
      "supersedes": "sha256:45fde307cff8e29719fdcb7e408b7b7aed60f42c4c29f43c804a780220fad412",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -58106,12 +58426,12 @@
       "rule": "independent-session@1",
       "sessions": [],
       "complete": false,
-      "digest": "sha256:d89b01a9d44cd9df4e916f2810861b5e1acd3be57a3d6435c6310688496d7a11"
+      "digest": "sha256:7baf96115d15ff997359e9bc1b8a6e6ba48c9d071f86ed01d2f95318538c5564"
      },
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Codex",
-      "digest": "sha256:e4e1dff078163ad60d2c368c261cfa18f525f791fc5ea7d0208a8c8ffd34367d"
+      "digest": "sha256:d4d7a24b1d07bee57375164f045b3d5a24d9c68dd1f73b60c903df3ca00380a8"
      }
     }
    ]
@@ -58426,7 +58746,7 @@
      "supersedes": "sha256:d47a399f8c87597e9263f2aec4e16d597ba18711a4eaa5b73bc7f0d8dc219a8b",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -58648,7 +58968,7 @@
      "supersedes": "sha256:aafd66b39364df4d1ea213d6e6c6d689bfcf8208bd78ecc5344deb57d2f68adf",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -58818,7 +59138,7 @@
      "supersedes": "sha256:ff3ac25ca688c88ebaab116ce7b203580394a2e251c0de698b177e6aa6ce1260",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -58916,7 +59236,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -59028,7 +59348,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -59120,7 +59440,7 @@
      "supersedes": "sha256:231fa40fb10ffa29e1c53dca969ddf44e77a3f2e9deaf74263c68d52606c6e22",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -59504,7 +59824,7 @@
      "supersedes": "sha256:c3957b8a2590e201e2728185d04397053ad86f70f7cd2960d38854c7cd5eb499",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -59582,7 +59902,7 @@
      "supersedes": "sha256:c1617242875331d0d965a1b07b967308cffc40680ddb825ce24487257c16a785",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -59647,7 +59967,7 @@
      "supersedes": "sha256:a6dfa73691f65f467963d0209e7d934c401e6a341321d3a43086f7b660121543",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -59696,7 +60016,7 @@
      "supersedes": "sha256:6b67a031eb317ef4867589cbdcc514991d8290aac0a1a50a0b536643b4979ea4",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -59806,7 +60126,7 @@
      "supersedes": "sha256:481e7eb3fa1dc26af8f567db095e55c7522399feeec19447e5f85f2e655f870d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -60106,7 +60426,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -60218,7 +60538,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -60283,7 +60603,7 @@
      "supersedes": "sha256:a823196c273d574096e1331b3fc57d90b8c9fdded85ae039911b72a1bf1663a3",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -60377,7 +60697,7 @@
      "supersedes": "sha256:227bc00b6a6b5d21f2582aabff8e947e914bd946637e0307c62f8f94616d8f92",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -60455,7 +60775,7 @@
      "supersedes": "sha256:7ed3051265c31cc56644890fd3dfceae6518fa125b037559f027bc3fd1869d24",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -60485,7 +60805,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -60531,7 +60851,7 @@
      "supersedes": "sha256:632630c4f1975f5b3161d28e396d2abc9e439d7790c739dd1a53dc3edba474b8",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -60561,7 +60881,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -60591,7 +60911,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -60621,7 +60941,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -60680,7 +61000,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -60803,7 +61123,7 @@
      "supersedes": "sha256:a7845cce3b41eb004ba281f0f13a22fd780e8ad9805d32a7427c4c07b18cd05d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -61051,7 +61371,7 @@
      "supersedes": "sha256:9b9df137cc4b549f60d33de3173123316e3a46de991a0cc3452e0ce9848e2f13",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -61577,7 +61897,7 @@
      "supersedes": "sha256:975fd328e0045e7bd20c64f24406718bbd090dafc64c371e534a1e388c62eac4",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -61743,7 +62063,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:f1daa5a4a921a42fec96f0856537eefb889831bb9019200a3c4e198a62f4ac20"
+      "digest": "sha256:7d831aaafe49dc91791f7b2de975639f13e208775b9c1773a179484186166231"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T16:14:51.824Z",
@@ -61751,7 +62071,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:dcc2c6e06afe1977b36bb49a771ab380c808fcd067a47ada11b42e920ca63203"
+      "digest": "sha256:6e93e9a00aa76c5e40bc1b34b3ef769e92b28608dc3273038e1344d631171d3b"
+     }
+    },
+    {
+     "contentHash": "sha256:74e67a1a9be92934083c5c1ea0a037831d394dd0f385b5d654c13869713e0d39",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.380Z",
+      "note": "content changed: the decision on sha256:44dd38b7f5eb (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:44dd38b7f5ebd4305f327eebdb3244f56897ddcc917a50ee974fec79c0ed00f5",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -62105,7 +62445,7 @@
      "supersedes": "sha256:0fec9addcae6929cfd53dff75794f64cf551758c9ca700f9f12165ec85fbb0cc",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -62243,7 +62583,7 @@
      "supersedes": "sha256:8256fd30d968211b0210f4638d86b0244b7808d98d558bf59c325c436194b063",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -62746,7 +63086,7 @@
      "supersedes": "sha256:019a6c57f489571f7e01d1a1b69bb1658942e4f8d6ee850ae64c52da31587954",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -62974,7 +63314,7 @@
      "supersedes": "sha256:b4d36384f821ef36bae8c7293e3a06b702ddf19ebe3b590413099d852fe8feaf",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -63146,7 +63486,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -63212,7 +63552,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -63354,7 +63694,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -63970,7 +64310,7 @@
      "supersedes": "sha256:656eb3bdc0633f8eea66fb39c03727ce9df5bf39a550fa8d4e94eec850bc0c41",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -64689,7 +65029,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:82a49d58d5483420ba544209a33de2cc541c4a9469101235835cb3eef2d810bb"
+      "digest": "sha256:5676fae75eec85adbd96ff07a6286557b3cb4842ed16065a9359cca650831c39"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T22:30:05.131Z",
@@ -64697,7 +65037,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:f68b94acac10abc40f10e884c9ca401da05e96b013ae200cd96654f8c5227c5b"
+      "digest": "sha256:3d943a9beeb4e294d410f01df9b845f3ad68809a5c7a1e87a4787106b1aeb29a"
      }
     }
    ]
@@ -64824,11 +65164,6 @@
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:5f8b07e95e27d2708534ea7925cc717f87b0473b602fb4116b34648585a577fd"
-     },
      "contributors": {
       "rule": "independent-session@1",
       "sessions": [
@@ -64836,11 +65171,16 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:f76a1b1c8508b07e1e1e27ca1d4e12dddf5a01b05f4b43ee09725862f81a70b8"
+      "digest": "sha256:c83b5b7c8bc946568c612019d892b787dd3fddcc36399f8b19a033924b4f8a7d"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T01:57:05.399Z",
-     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD"
+     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD",
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:290d27dcee2102e657967102ba3b162db46e47fc8bd1f115061e62b2e8e0279b"
+     }
     }
    ]
   },
@@ -65209,7 +65549,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -65407,7 +65747,7 @@
      "supersedes": "sha256:8eec511bfaae4a0b7a6732e378d446a62ef47a6615fa9019fb672043b3c22b5e",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -65697,7 +66037,7 @@
      "supersedes": "sha256:908efd4e261fd5c11681f90345630e54cffa8444d90db7cd70560db39784580f",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -65743,7 +66083,7 @@
      "supersedes": "sha256:3fb51fd20bd2bef4752a39153cc09c99e93c89466a0a5d2b62622f8567921b7e",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -65819,7 +66159,7 @@
      "supersedes": "sha256:87e0862560dfbaf040d0787e7d3f27fce89d103ae5c75bc43e78158c28c885c3",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -65929,7 +66269,7 @@
      "supersedes": "sha256:941a26ddf73cda78a1fffeeb7716b71463a5e080bc464d4acd04845f736084ab",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -66087,7 +66427,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -66169,7 +66509,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -66231,7 +66571,7 @@
      "supersedes": "sha256:7768222a120fce4e882d76c8e123c5e07f633d6b4f6e9e01dd1368e307c1b219",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -66349,7 +66689,7 @@
      "supersedes": "sha256:a915522d1e15e28548037504aec07830c65ce4fc8386d741b6c0fb8634f0f526",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -66395,7 +66735,7 @@
      "supersedes": "sha256:c4832d243f876aa8219eb1324a3dec033159c35b2c784543b4adb78b8e545d4f",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -66643,7 +66983,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -66751,7 +67091,7 @@
      "supersedes": "sha256:c0b3c0248803d868db6529ac98b0e6c654f89cf2401ef6d2408066d2f2967bc1",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -66893,11 +67233,6 @@
       "author": "Claude",
       "commit": "948978a6b46143e31922da712fe18da179380568"
      },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:f1d075a7bef2e4d528869fe6a1922851960a09d649862d525d316ee9a8cb2afa"
-     },
      "contributors": {
       "rule": "independent-session@1",
       "sessions": [
@@ -66906,12 +67241,17 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:c8fbcb817e8deae1a185bb611c52d86824a29e3a006960daa7cdf2dde83dbef2"
+      "digest": "sha256:299dc237cf564d116425bda449ee6f6c3f1e017e3e828b0f98f276301b54286f"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T01:58:09.957Z",
      "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD",
-     "approvalDigest": "sha256:b805ef1e738b10d8c181b31252e6abfdcf88858784ec6de50eb7df208107b83e"
+     "approvalDigest": "sha256:b805ef1e738b10d8c181b31252e6abfdcf88858784ec6de50eb7df208107b83e",
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:273121c3524d8fb9bd7fca0ce19492cce342d6d2d5a4ec69eb1c2ae9b8c7951b"
+     }
     }
    ]
   },
@@ -67138,7 +67478,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:1a62e573197d39b095f0b9d60fccc9bdf5ccd1c38185a76d80d4373934c34056"
+      "digest": "sha256:513e498e951ccf941ebff721f8d862fe28471458963677f6bed0ba5a5ff89916"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T16:16:05.307Z",
@@ -67146,7 +67486,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:65f982ff238f559febb3c76baea6b63250bb389e0b5c0d9ee7a0322c1ed0bbc0"
+      "digest": "sha256:f7387d90c10621dbf972c66efc9245a640d9175468c91905385f584d5b59e2b2"
+     }
+    },
+    {
+     "contentHash": "sha256:fade19bb4accb166c6fb51f5009c8ec4aaa83f513e5f5134031040e06e60c4d6",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.389Z",
+      "note": "content changed: the decision on sha256:f0b82097e188 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:f0b82097e18867804499815fc3bcbdf617505a018fa71a63b36fde820ac4a007",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -67188,7 +67548,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:2149b163982ebcca35ad61f33a4805481b0db13bedc58be83d6de7ceaf3a3908"
+      "digest": "sha256:7d036bcefd198bfb52c11df604f2dc5918f4931e07eba965735dd2dc93e89934"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T22:30:07.084Z",
@@ -67196,7 +67556,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:68bf5455c218ed90fd3d57992b8591a03596e130abca0fbbcd94571dfb13e96d"
+      "digest": "sha256:7a88afb1a6297d887ec4dad13bf9d076b1fdcba393825263c363ccc22951807e"
      }
     }
    ]
@@ -67456,7 +67816,7 @@
      "supersedes": "sha256:ecb12054da6ad73d23ce5495e2cfc9e3723a61520464cfe17cd5a3ff23b78ddd",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -67758,7 +68118,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:8e47fa7d8e04f8d06691d0d45465d744b1ca045cf7083788965e206862c9aabd"
+      "digest": "sha256:daecc6f53ff2e750425c1d6ef66e5f6923f90c1f6b324e54136b509bf9e4f8df"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T19:11:31.315Z",
@@ -67766,7 +68126,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:b505c5c8b1e73806646abb24b48978b36eb6716bb70a1f5d99a8c6d54492506b"
+      "digest": "sha256:83cfcd7a642a3741f100adbfd150a1d4fcb7447f2c41e26f68e4d8b756db6a0f"
+     }
+    },
+    {
+     "contentHash": "sha256:8c2ea6d5c03fdf1a5d6f75dfc5ddc1411ee70440ea5bd7ece93d7bbf2d5f5088",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.391Z",
+      "note": "content changed: the decision on sha256:950f7900db65 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:950f7900db65b77981b58c607b448966c44af2ff84d56a251555ef4595070c32",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -67825,7 +68205,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:d3131ebc23274b503825c5fc8d7a0cdde26f6673f9bbe8d70dd8a2f768a0e697"
+      "digest": "sha256:bfa25ecac7364d6c04f322a6ad4ea95b467997d2afaf71a93466246892f65829"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T19:11:49.547Z",
@@ -67833,7 +68213,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:3b671bf9228e4f3053033746cc0edf052252341cda3417e16677744358c4b797"
+      "digest": "sha256:b285615557f88cda029590cc70699addecb6ff494b06661a3ad10c767c80af8c"
+     }
+    },
+    {
+     "contentHash": "sha256:7121be72206da86cc926417044d35a43a313268f893acd4b4a5427b09a2521f6",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.390Z",
+      "note": "content changed: the decision on sha256:07fa72352e73 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:07fa72352e73bf0596e58b383a925cfe1b829114aae4cc5322e6c7ee6fd6646e",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -68229,7 +68629,7 @@
      "supersedes": "sha256:b1da2c7b2d1d9c49b7002bb94ba00b6eaa46375779113d578f952eaed00b6850",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -68275,7 +68675,7 @@
      "supersedes": "sha256:974899a8dfcc55851b4743ce788638186ef14d6ab11fb9a2cb507d940321ff40",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -68367,7 +68767,7 @@
      "supersedes": "sha256:82092c85050d105747992a29c184f9f73ff5c1d65fc1c4841ba394ad6027f38c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -68509,7 +68909,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -68614,7 +69014,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:7a627d5016cb71faffd3378cd9b289278ac793635dafc419c56a684442fd26fc"
+      "digest": "sha256:2784831e93126046126c583507ff7b236d7ae47321c11721de9ebf8c83825f68"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T19:12:52.875Z",
@@ -68622,7 +69022,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:7829e11887fcb0f9895f093bd20cfc5fa6274bc2f816796e19e3f8607d22f63a"
+      "digest": "sha256:0738d1e3876f712b2170110c6075cf00e3e5c59c64fcde6b6c819b036a5932cd"
+     }
+    },
+    {
+     "contentHash": "sha256:48f08bfd90a0cb3f846debaf7a09f787cc216bbb1d48d26d0e2d75f2e1bf75c4",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.274Z",
+      "note": "content changed: the decision on sha256:21198278a895 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:21198278a8953f8f0de5de106af0642853886d273515161ec975895594b01bcb",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -68714,7 +69134,7 @@
      "supersedes": "sha256:df85b5db97147b001d21ef9b49cd85432f68f31030252fec15c69e5e37755cf9",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -68832,7 +69252,7 @@
      "supersedes": "sha256:e9de47af06508de696f7621128bf30df739a8c2fe5025be6e082982f31b4eb04",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -68878,7 +69298,7 @@
      "supersedes": "sha256:6ef259933ed8696106550b48d14abb3056e29346c16f9fee2cb9a9be59f8c301",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -68940,7 +69360,7 @@
      "supersedes": "sha256:2c8b886a88e0ed0cd416bf19d423ef8e77c8959361cb7024985258ed1115e571",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -69062,7 +69482,7 @@
      "supersedes": "sha256:b648b953bf66d45f47d5f02c528a3d424d453049d1b245b43e2f19919b361431",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -69108,7 +69528,7 @@
      "supersedes": "sha256:b451a6a278a6e5a77ec83013d5a4730ae2f03d969b42ca5361d878ef55eace21",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -69386,7 +69806,7 @@
      "supersedes": "sha256:d116d2cbef8bbf80059fd32e9efb40b727e894c645bf92ac0bff973a35f725c8",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -69462,7 +69882,7 @@
      "supersedes": "sha256:1194228423d1623fd5c2c32df0b5ad36463c3cc97621b946b609c3cbf4a0e140",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -69524,7 +69944,7 @@
      "supersedes": "sha256:8bbd2574475872e0d9dec8afa72825695ac5f786d63683e7bcb67841f3f3165c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -69618,7 +70038,7 @@
      "supersedes": "sha256:b79542d1e5feac85fad30fa796a1a3dfee12a1f678cc7f02adc01626c42f3200",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -70004,7 +70424,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -70100,7 +70520,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -70166,7 +70586,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -70296,7 +70716,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -70392,7 +70812,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -70474,7 +70894,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -70604,7 +71024,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -71754,7 +72174,7 @@
      "supersedes": "sha256:a5c7db03062a4e1b86cbf0da3e7a17ccd1985406718f6032b4d9b983b74bf68f",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -71800,7 +72220,7 @@
      "supersedes": "sha256:7e2042b287cb7219698ba868b50738f92568811a52e93dff7e055491bca89bb8",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -71892,7 +72312,7 @@
      "supersedes": "sha256:3d9618050201b0f34607e20bffb4ec9cde89fc3140d05125230e77d207ad1990",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -71938,7 +72358,7 @@
      "supersedes": "sha256:e5319694b2db651c4af6a6c4a212d3bef49cd260148e10647e1a32db7847e6bb",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -72444,7 +72864,7 @@
      "supersedes": "sha256:266dbf661a69bab74e04c2ac0e7e4731113b0efc8af68d94a910a5fffaab7963",
      "authorshipUnresolved": {
       "reason": "6e67b269: 65a435a2: regenerated with no authored source change before it",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -72538,7 +72958,7 @@
      "supersedes": "sha256:82488557e6cb25e36023fbe019474e6dba5f4cdf9005c2f38bd92fab5e363eff",
      "authorshipUnresolved": {
       "reason": "6e67b269: 65a435a2: regenerated with no authored source change before it",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -72676,7 +73096,7 @@
      "supersedes": "sha256:cdbe9e3427921e3b4e7c85da925830f9a13713fe457867c35c07450c99faac19",
      "authorshipUnresolved": {
       "reason": "6e67b269: 65a435a2: regenerated with no authored source change before it",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -73210,7 +73630,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:2ef6bf5c2ad679aa1e92091beefc0ad455910b5abd71f6b4246279e6b2b6a0b8"
+      "digest": "sha256:f5b8ec401ccbda2ab7a0e5ae34eddc00ffe33750d49d4771737204e1b8121ebc"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T19:13:30.049Z",
@@ -73218,7 +73638,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:1487cb8b81c912ebdfe3df076d62f69c830afdbdad4b23ac5e41f645f3fa28fd"
+      "digest": "sha256:c3649105215806c22fa38d3207098333bb6c8afc4863deaf5c04496ce869379f"
+     }
+    },
+    {
+     "contentHash": "sha256:60dde66c8aff3dc62b05c1c8ed44d18eb58da9ef811f4943207dbcf3aaf74890",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.407Z",
+      "note": "content changed: the decision on sha256:8831640d5044 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:8831640d50447064f3a50da76f54a0eb2300f581742388947f7939b76d163f21",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -74390,7 +74830,7 @@
      "supersedes": "sha256:d344b87a12e946cb4307287da20b4fd58bfbfbc7242471b4913388ccfdb5c9ff",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -74466,7 +74906,7 @@
      "supersedes": "sha256:3bee7306493273e911ee6708226e8d2eba5dd84e98a38c6ed9b4d73069687174",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -74558,7 +74998,7 @@
      "supersedes": "sha256:6c9c393f46b2f7159292cca61c0e75f3d1207df3feea9c20322ffad7b997e4b0",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -74620,7 +75060,7 @@
      "supersedes": "sha256:c086c77db3f7c821ab87e015eff7980b3d61aee6fa5c69e0b35f7b2be806a8f0",
      "authorshipUnresolved": {
       "reason": "6e67b269: 65a435a2: regenerated with no authored source change before it",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -74712,7 +75152,7 @@
      "supersedes": "sha256:4fb1dd54895433da06cd98c1c9c94be3fe96d279c402fbf86f9b0737bd0ab76d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -74788,7 +75228,7 @@
      "supersedes": "sha256:a07b3b9da53b510446bef8087b12af09e9f23872d1a2d6df7517968912e0891b",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -75164,7 +75604,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -75306,7 +75746,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -75466,7 +75906,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -75517,11 +75957,6 @@
       "author": "Claude",
       "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
      },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:720d581b339887e80e23e8f060e4f7f6f21dc2ce6fd74f1ba9db446dbbe65f69"
-     },
      "contributors": {
       "rule": "independent-session@1",
       "sessions": [
@@ -75530,11 +75965,16 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:4756fff32932b30efd3c51cde66764103ac36851f05e55349297701c6e16519a"
+      "digest": "sha256:6950e633e4bd70f490105b12b72aeeab07f1c5e81e9a9e0a6bd889520e8aaf4f"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T01:57:03.314Z",
-     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD"
+     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD",
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:cb098a3541662288fa1eaea1dc38b0145246100e7a5eb5957afb620d590e9268"
+     }
     }
    ]
   },
@@ -75622,7 +76062,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:f5796bd1670646b2441bbc633314c1e47ae950a8b5da9ea3de13324ed884359c"
+      "digest": "sha256:6a016cb1f2f682ae13e8f926e045e73dfcdc62626ece7962f2c23d49a3cb05ca"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T19:12:32.112Z",
@@ -75630,7 +76070,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:9181f5f468b695be2269a5ef02b32af2d5062448b0155e93f6617bf7275591dc"
+      "digest": "sha256:34696625b4f9098fd19509c5ff65e0d36c9597ede381b9f14c618d822f1b4878"
+     }
+    },
+    {
+     "contentHash": "sha256:0df942813255da9fa56c75fa12b65d0a621ce74ee3085747fb1536489fecd90d",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.400Z",
+      "note": "content changed: the decision on sha256:7c5779f49a04 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:7c5779f49a0442e2b2ebc5a950d91b1e8f0b63e044543df8282929e9f53d12a2",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -75894,7 +76354,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -76472,7 +76932,7 @@
      "supersedes": "sha256:40ce9d80acb477ae39fdf3b3e54a5822c3ad4dd4a6608ef4fdddd7b5cd792dcd",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -76514,7 +76974,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:a63d1449d0ccb6aa79c7eee828eaf4a96aae062f250bea6ee3a84c13e51260a4"
+      "digest": "sha256:8502f78b6aa7a61a292898e5e12f618b0d698840aca1c6bc8ca1d233bb079d92"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T22:30:01.291Z",
@@ -76522,7 +76982,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:849d37e89899d7d91e37be1431a7575ce92b47eedda6f44f8e63bcbe65a6c426"
+      "digest": "sha256:9632432951011510bb231a969cbb91ffecacb4d47fd0aa97317c8464026517ad"
      }
     }
    ]
@@ -76563,12 +77023,12 @@
       "rule": "independent-session@1",
       "sessions": [],
       "complete": false,
-      "digest": "sha256:c39a0d0cda0e334915a48aee377bf02917e1752b50a23efee9a19250c2884a45"
+      "digest": "sha256:5f921100a4ae90b3fe92e89e1574a7a3e12cd010ca07f1c45783d49735688a14"
      },
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Codex",
-      "digest": "sha256:69561eb953edb762114990b7020cc8929439a585e376096bf58855dcda49d9f2"
+      "digest": "sha256:f6b646df5a9d23cfcde1d92acd36ad8a36dbe47a84bca266a9b49141a565bb3e"
      }
     }
    ]
@@ -76649,11 +77109,6 @@
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:e2e4862538c32cb70b74933b7a1f78aa2ee7650f4e46a2dbb4176f2486c7ff31"
-     },
      "contributors": {
       "rule": "independent-session@1",
       "sessions": [
@@ -76661,11 +77116,16 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:3d453cec72acf748fc19703444e6c800dcfe412e883d07b6e7de9cdc4b35444b"
+      "digest": "sha256:e2310cdd763f0d1f96ce34770c3aa0baca55f3d9df0e7772b394ab98226201f8"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T01:58:33.113Z",
-     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD"
+     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD",
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a94d406cdfc80b6eca883e79cd8df65973e64b11e291fb67b4c87dbe0f65f98d"
+     }
     }
    ]
   },
@@ -76745,11 +77205,6 @@
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:746790e770c6893d5e11dd961e0a48819626c6b4f388b115a6b7667ac772c21e"
-     },
      "contributors": {
       "rule": "independent-session@1",
       "sessions": [
@@ -76757,11 +77212,16 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:cd0f7d33969df8548a78e4faa6f68e1feab7a6a4ec270e338d1f7229fd8b070c"
+      "digest": "sha256:3d4c9ea711ae4ba365be5ef273e1674b66cbd817539e48cd0ceccc6eb42a6dbc"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T01:58:35.213Z",
-     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD"
+     "reviewerSession": "session_014AeEbWc3M1LDmnaaHQA3aD",
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a8ffec938ba6c00fca751541c63678c38923458480b0fa82bb072d74adb63b7c"
+     }
     }
    ]
   },
@@ -76990,7 +77450,7 @@
      "supersedes": "sha256:4d6343e6aecbd931b4aa7a308a0447a5cc51ddf3ab4713fc1d9a5c2ece4fdcde",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -77362,7 +77822,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -77562,7 +78022,7 @@
      "supersedes": "sha256:4187e4a2ea738a3f9279f9a9a70746dccd97f5ac1cb1e29d2d2bd3d51d6173a2",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -77982,7 +78442,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -78140,7 +78600,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -78206,7 +78666,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -78358,7 +78818,7 @@
      "supersedes": "sha256:26bfdedf8d97380bcba09f84fe3a0a5fa1da3b29fc3c8183c531633be446d53d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -78530,7 +78990,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -78688,7 +79148,7 @@
      "supersedes": "sha256:3152ebee0e8ca7ba5ee4bebad194c17a42e4f8bfc2ed3740ba44acf5659f36b4",
      "authorshipUnresolved": {
       "reason": "cf0273b3: a00d7844: a merge inside the branch produced this content; 6e67b269: 445d1ba4: a merge inside the branch produced this content",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -78846,7 +79306,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -78912,7 +79372,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -79262,7 +79722,7 @@
      "supersedes": "sha256:a1024fe826278c1b8f1441f58a750f54056ac3cd5ef279c926464f43018579db",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -79340,7 +79800,7 @@
      "supersedes": "sha256:ca609afa99b69ea429967f1cc0662b36611804e56c3fb2ca71b3c53460da709e",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -79458,7 +79918,7 @@
      "supersedes": "sha256:ff12bf0f7ce84f849a8ba6b2fa11cca68f6395140f3aa2b1a9a5916347a2c29c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -79600,7 +80060,7 @@
      "supersedes": "sha256:5934d6654a07ff5c2c6919d381cb52e7b9869049f0ab2dc065f21ef41c38a4c7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -79708,7 +80168,7 @@
      "supersedes": "sha256:ac3af86d381499cd5b0b7c32e68e7475108762226580329c4861a91c4396877d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -79818,7 +80278,7 @@
      "supersedes": "sha256:9d3059a9bd006494af639ddbddb2e78f75e70ed4865ad8b713b88e721896fc37",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -80218,7 +80678,7 @@
      "supersedes": "sha256:85411a90ec498ede408ad9fe8962442f7c7fcd05c10bd660007ef95302747561",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -80274,7 +80734,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -80304,7 +80764,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -80350,7 +80810,7 @@
      "supersedes": "sha256:d5addc0116a25385ee8784aaca1f1616de6e8e853d8768d329a32ed393a3fd25",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -80380,7 +80840,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -80410,7 +80870,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -80440,7 +80900,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -80470,7 +80930,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -80542,7 +81002,7 @@
      "supersedes": "sha256:994526f43aaa378808c5376130b46d6d768cfac262b084209c62f02666b68079",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -80948,7 +81408,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -80978,7 +81438,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -81024,7 +81484,7 @@
      "supersedes": "sha256:e85262823ddf963e20382aa3bb7fe789348509bec7f8dfea4222487653c1164d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -81159,7 +81619,7 @@
      "supersedes": "sha256:4046252ebdaacf0b64ce0d53a9036aeee8f5d2894252616fc9cd4c8efa846ac9",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -81221,7 +81681,7 @@
      "supersedes": "sha256:066348709686e0271340cb8b99ee1b89b24821691abb09a71d160772cf0957bf",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -81283,7 +81743,7 @@
      "supersedes": "sha256:1fc3acc9ae90e6872c605af6494f0c8da984636689d539e9900347bc84cbec65",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -81433,7 +81893,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -82887,7 +83347,7 @@
      "supersedes": "sha256:dd5eefecc661faa8fba6fb0d8f2496ca7680b0c1c437900d7a0974e9a5f9f878",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -83123,7 +83583,7 @@
      "supersedes": "sha256:d8421948c5da0f129c0571084ad62d7397edcd00fb2f01484f9a4289701a784e",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -83393,7 +83853,7 @@
        "session_014AeEbXv5KQcppsmiVBA7Jx"
       ],
       "complete": true,
-      "digest": "sha256:c83313fcf018bf6d392009647fef061418c289a5965efe115647021ecb2c4b60"
+      "digest": "sha256:47ffd1caef1e8c66f1f2df629fd13f678981f28104f0e5bb93b3068913a7127b"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T16:15:16.921Z",
@@ -83401,7 +83861,27 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:4173e17f6db98d9d5959c5fb04358d247960fb950f93549c48b47c3a9a24fc80"
+      "digest": "sha256:8483faad3f0f52aca6e7ba3555a71b655a74d293ac4ec8b25771013856608f6c"
+     }
+    },
+    {
+     "contentHash": "sha256:72a2ff7e65c511edf456ec930178daeec33265ca1e90527c908b9242a02a4233",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-13T02:07:45.153Z",
+      "note": "content changed: the decision on sha256:7a2585db7d96 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:7a2585db7d964ee42f9c9699fc0cbf5d0522a0b4cb12fa27a3c0e137f64d88af",
+     "authorship": {
+      "author": "Claude",
+      "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      }
     }
    ]
@@ -83463,7 +83943,7 @@
      "supersedes": "sha256:f78a357ba8666ed20b749e77811705f1de37a41feb078683fb3834c646358e44",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -83731,7 +84211,7 @@
      "supersedes": "sha256:de109c0ed4055864a9c38468cc9aa6b53b59283ecc929960ce08982a9a8b9196",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -83947,7 +84427,7 @@
      "supersedes": "sha256:ce5d9a6a5e1dcf34ff010f11f492b2e35d74adcf71779bdbefe6f38999807d88",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -84065,7 +84545,7 @@
      "supersedes": "sha256:e5167b8c2755f603e30343aa646d17f76ff038bb094f516024c61f18f6e0bde1",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -84293,7 +84773,7 @@
      "supersedes": "sha256:092b3506adf162e604319df792c45bd66b3b77509afd3e4e56ac05143f9d7b5e",
      "authorshipUnresolved": {
       "reason": "6e67b269: 445d1ba4: a merge inside the branch produced this content",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -84369,7 +84849,7 @@
      "supersedes": "sha256:3ce252b7e124e5c49caf00bc8e7c3a3cb649d0443504ea40b2fc58f4dbbe84f2",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -84408,7 +84888,7 @@
      "approvalDigest": "sha256:3a41719f09d1a8b8534b2ee37b164e75f68b1c538bc0255001b486da22c89d8d",
      "authorshipUnresolved": {
       "reason": "recorded commit 903bf620 did not produce this content, and an approval is bound to it",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -84450,7 +84930,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:78eb01832e96434e69a0a5573d1a35e3400af2c01c0b63487d9fa2cce9b27b55"
+      "digest": "sha256:836d6735dede988850cab2bad67578d47f761289018980fba122c5a43a457d8a"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T22:29:49.731Z",
@@ -84458,7 +84938,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:ecc7f3398f89e5441ce1c2d0b900d2093d82be79ac70c67d5cad136f020907c9"
+      "digest": "sha256:7b051bf7467750ee132f9673cbdab683a4fc670ba8959dd93e1e5c9c2eccd1bb"
      }
     },
     {
@@ -84520,7 +85000,7 @@
      "supersedes": "sha256:f7b5d0642ba6534aa8520c60e929eb097207392a719b3b055c8e51fd44f6db31",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -84566,7 +85046,7 @@
      "supersedes": "sha256:5fbe097474ce07312507d3bc20f9e4cbff38f3c1ade59fb06da6f13fe3fdf5aa",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -84952,7 +85432,7 @@
      "supersedes": "sha256:95c504bb44e60e5d197cf9021971bde415810b6abdb757d5beffc67b75edc00e",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -84998,7 +85478,7 @@
      "supersedes": "sha256:aedc53f0b8b665d0647d77170441da1d8e4a03947ed84e70727754c10428a5d7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -85090,7 +85570,7 @@
      "supersedes": "sha256:01de993c122ba213489cc5d43ec783cd4eb2c176b20a92254c68e35e667d1632",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -85136,7 +85616,7 @@
      "supersedes": "sha256:e1ecc9678d381379e519d86b213b6857b5c4cbaaf89aec2b2422528ab1c3b07f",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -85198,7 +85678,7 @@
      "supersedes": "sha256:0a5391176f3ecc1d98ce4e892ab3814e52633be38d54751d73cfa8de66c44209",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -85316,7 +85796,7 @@
      "supersedes": "sha256:fc998c03507218564dce857f2bab199e48396af233927fd5ca48e6522a97125c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -85378,7 +85858,7 @@
      "supersedes": "sha256:b4c7423f78f781e0a577bada2da1ed9c587e5e9cd23d4bcc4a60cb9e1ff9c124",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -85466,7 +85946,7 @@
      "supersedes": "sha256:6c2cae233a42fb9e625e33b2598fd619e83de4b051baaa03854589da50bbd4b4",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -85574,7 +86054,7 @@
      "supersedes": "sha256:fe5804e8a35094f4f8a1b23b1b562a85b3e2b83cfb7c6bc341e81dd571785cd8",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]
@@ -85636,7 +86116,7 @@
      "supersedes": "sha256:9e0b12236d0c88deb33fa35a0e2c04f73b28ba5b70a9d1f31f66842cf3f3f3f0",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "ec04c910e98ff98a61a8bd0a32669c3ea374ea89"
+      "asOf": "7d98c0421c0bc21239a35b56d61c028f44c9c417"
      }
     }
    ]

@@ -767,13 +767,34 @@
      "id": "careful_signs",
      "title": "Write each part with its sign",
      "kind": "procedural",
+     "reserveExample": true,
      "screens": [
       {
        "title": "b², then 4ac, then subtract",
        "text": [
-        "Write b², then 4ac with c's own sign, then subtract."
+        "For x² − x + 3 = 0, a = 1, b = −1 and c = 3. Write each with its own sign.",
+        "b² is b × b. A negative times a negative is positive, so b² = 1.",
+        "4ac is 4 × a × c, with c's own sign: 4ac = 12. Then b² − 4ac = 1 − 12 = −11, which is negative: no real solutions."
        ],
        "worked": true
+      },
+      {
+       "title": "When c is negative",
+       "instance": "gen:disc:-2,-8",
+       "text": [
+        "For x² − 2x − 8 = 0, a = 1, b = −2 and c = −8. Now 4ac has a negative c: 4 × 1 × (−8) = −32.",
+        "b² − 4ac takes away −32. Taking away a negative number adds it, so 4 − (−32) = 4 + 32 = 36.",
+        "36 is positive, so there are two different real solutions.",
+        "A common slip is to drop the sign of c and write 4ac = 32. That gives 4 − 32 = −28, and the wrong answer 'no real solutions'."
+       ],
+       "math": [
+        "a = 1, b = −2, c = −8",
+        "b² = (−2) × (−2) = 4",
+        "4ac = 4 × 1 × (−8) = −32",
+        "b² − 4ac = 4 − (−32) = 4 + 32 = 36",
+        "36 is positive: two real solutions",
+        "Slip: 4ac = 32 gives 4 − 32 = −28: wrong"
+       ]
       }
      ]
     },
@@ -1464,13 +1485,40 @@
      "id": "add_subtract",
      "title": "Add and subtract the two equations",
      "kind": "procedural",
+     "reserveExample": true,
+     "guided": "gen:ansecpt:5,2,1,2",
+     "check": "gen:ansecpt:5,1,1,1",
      "screens": [
       {
-       "title": "Two equations, two unknowns",
+       "title": "Add the two equations, then halve",
        "text": [
-        "Add the sum and the difference and halve: that is sec θ (or cosec θ). Subtract and halve: that is tan θ (or cot θ). Then sin θ = tan θ ÷ sec θ, and cos θ = cot θ ÷ cosec θ."
+        "sec²θ − tan²θ = 1 factorises: (sec θ + tan θ)(sec θ − tan θ) = 1. So sec θ − tan θ is 1 divided by sec θ + tan θ.",
+        "Now there are two equations: sec θ + tan θ = 7/3 and sec θ − tan θ = 3/7. Add them: tan θ cancels and sec θ is counted twice.",
+        "So 2 sec θ = 7/3 + 3/7 = 58/21, and sec θ is half of that.",
+        "A common slip is to stop at 58/21. That is 2 sec θ, not sec θ."
        ],
-       "worked": true
+       "math": [
+        "sec θ − tan θ = 1 ÷ 7/3 = 3/7",
+        "Add: 2 sec θ = 7/3 + 3/7",
+        "7/3 + 3/7 = 49/21 + 9/21 = 58/21",
+        "Halve: sec θ = 58/21 ÷ 2 = 29/21"
+       ]
+      },
+      {
+       "title": "Subtract for tan θ, then sin θ",
+       "instance": "gen:ansecpt:7,1,0,2",
+       "text": [
+        "If sec θ + tan θ = 7, then sec θ − tan θ = 1/7. Take the second equation away from the first: sec θ cancels and tan θ is counted twice.",
+        "So 2 tan θ = 7 − 1/7 = 48/7, and tan θ = 24/7. Adding instead gives 2 sec θ = 50/7, so sec θ = 25/7.",
+        "Then sin θ = tan θ ÷ sec θ, because tan θ = sin θ ÷ cos θ and sec θ = 1 ÷ cos θ.",
+        "The same works for cosec θ + cot θ, because cosec²θ − cot²θ = 1: add and halve for cosec θ, subtract and halve for cot θ."
+       ],
+       "math": [
+        "sec θ − tan θ = 1 ÷ 7 = 1/7",
+        "Subtract: 2 tan θ = 7 − 1/7 = 48/7, so tan θ = 24/7",
+        "Add: 2 sec θ = 7 + 1/7 = 50/7, so sec θ = 25/7",
+        "sin θ = 24/7 ÷ 25/7 = 24/25"
+       ]
       }
      ]
     },
@@ -3496,6 +3544,385 @@
      ],
      "guided": "gen:akdice:5,5,0,9:mc",
      "check": "gen:akdice:6,6,0,3"
+    },
+    {
+     "id": "tree",
+     "title": "Draw a tree diagram",
+     "kind": "conceptual",
+     "scope": {
+      "family": "akss",
+      "subSkill": "sample-space.stages@1"
+     },
+     "screens": [
+      {
+       "title": "Draw a tree diagram",
+       "role": "strategy",
+       "instance": "gen:akss:1,4,3,0",
+       "text": [
+        "4 kinds of rice and 3 curries. Draw one branch for each rice: 4 branches.",
+        "From the end of each rice branch, draw one branch for each curry: 3 branches. Each end is one meal, such as rice 2 with curry 3.",
+        "Count the ends: 3 for each of the 4 rice branches. Adding 3 four times is 4 × 3, so the number of meals is the two numbers multiplied.",
+        "A common slip is to add, 4 + 3 = 7. That counts the dishes, not the meals."
+       ],
+       "math": [
+        "3 + 3 + 3 + 3 = 12",
+        "4 × 3 = 12",
+        "There are 12 meals"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 300,
+        "h": 320,
+        "says": "A tree diagram. From the start, 4 branches go to the rice R1, R2, R3 and R4. From the end of each rice branch, 3 branches go to the curries C1, C2 and C3. There are 12 branch ends.",
+        "parts": [
+         {
+          "p": "point",
+          "at": [
+           20,
+           160
+          ]
+         },
+         {
+          "p": "segment",
+          "from": [
+           20,
+           160
+          ],
+          "to": [
+           110,
+           40
+          ]
+         },
+         {
+          "p": "segment",
+          "from": [
+           110,
+           40
+          ],
+          "to": [
+           230,
+           12
+          ]
+         },
+         {
+          "p": "point",
+          "at": [
+           230,
+           12
+          ],
+          "label": "C1",
+          "side": "e"
+         },
+         {
+          "p": "segment",
+          "from": [
+           110,
+           40
+          ],
+          "to": [
+           230,
+           40
+          ]
+         },
+         {
+          "p": "point",
+          "at": [
+           230,
+           40
+          ],
+          "label": "C2",
+          "side": "e"
+         },
+         {
+          "p": "segment",
+          "from": [
+           110,
+           40
+          ],
+          "to": [
+           230,
+           68
+          ]
+         },
+         {
+          "p": "point",
+          "at": [
+           230,
+           68
+          ],
+          "label": "C3",
+          "side": "e"
+         },
+         {
+          "p": "point",
+          "at": [
+           110,
+           40
+          ],
+          "label": "R1",
+          "side": "nw"
+         },
+         {
+          "p": "segment",
+          "from": [
+           20,
+           160
+          ],
+          "to": [
+           110,
+           120
+          ]
+         },
+         {
+          "p": "segment",
+          "from": [
+           110,
+           120
+          ],
+          "to": [
+           230,
+           92
+          ]
+         },
+         {
+          "p": "point",
+          "at": [
+           230,
+           92
+          ],
+          "label": "C1",
+          "side": "e"
+         },
+         {
+          "p": "segment",
+          "from": [
+           110,
+           120
+          ],
+          "to": [
+           230,
+           120
+          ]
+         },
+         {
+          "p": "point",
+          "at": [
+           230,
+           120
+          ],
+          "label": "C2",
+          "side": "e"
+         },
+         {
+          "p": "segment",
+          "from": [
+           110,
+           120
+          ],
+          "to": [
+           230,
+           148
+          ]
+         },
+         {
+          "p": "point",
+          "at": [
+           230,
+           148
+          ],
+          "label": "C3",
+          "side": "e"
+         },
+         {
+          "p": "point",
+          "at": [
+           110,
+           120
+          ],
+          "label": "R2",
+          "side": "nw"
+         },
+         {
+          "p": "segment",
+          "from": [
+           20,
+           160
+          ],
+          "to": [
+           110,
+           200
+          ]
+         },
+         {
+          "p": "segment",
+          "from": [
+           110,
+           200
+          ],
+          "to": [
+           230,
+           172
+          ]
+         },
+         {
+          "p": "point",
+          "at": [
+           230,
+           172
+          ],
+          "label": "C1",
+          "side": "e"
+         },
+         {
+          "p": "segment",
+          "from": [
+           110,
+           200
+          ],
+          "to": [
+           230,
+           200
+          ]
+         },
+         {
+          "p": "point",
+          "at": [
+           230,
+           200
+          ],
+          "label": "C2",
+          "side": "e"
+         },
+         {
+          "p": "segment",
+          "from": [
+           110,
+           200
+          ],
+          "to": [
+           230,
+           228
+          ]
+         },
+         {
+          "p": "point",
+          "at": [
+           230,
+           228
+          ],
+          "label": "C3",
+          "side": "e"
+         },
+         {
+          "p": "point",
+          "at": [
+           110,
+           200
+          ],
+          "label": "R3",
+          "side": "nw"
+         },
+         {
+          "p": "segment",
+          "from": [
+           20,
+           160
+          ],
+          "to": [
+           110,
+           280
+          ]
+         },
+         {
+          "p": "segment",
+          "from": [
+           110,
+           280
+          ],
+          "to": [
+           230,
+           252
+          ]
+         },
+         {
+          "p": "point",
+          "at": [
+           230,
+           252
+          ],
+          "label": "C1",
+          "side": "e"
+         },
+         {
+          "p": "segment",
+          "from": [
+           110,
+           280
+          ],
+          "to": [
+           230,
+           280
+          ]
+         },
+         {
+          "p": "point",
+          "at": [
+           230,
+           280
+          ],
+          "label": "C2",
+          "side": "e"
+         },
+         {
+          "p": "segment",
+          "from": [
+           110,
+           280
+          ],
+          "to": [
+           230,
+           308
+          ]
+         },
+         {
+          "p": "point",
+          "at": [
+           230,
+           308
+          ],
+          "label": "C3",
+          "side": "e"
+         },
+         {
+          "p": "point",
+          "at": [
+           110,
+           280
+          ],
+          "label": "R4",
+          "side": "nw"
+         }
+        ]
+       }
+      },
+      {
+       "title": "A third choice: grow the tree again",
+       "role": "strategy",
+       "instance": "gen:akss:1,2,4,2",
+       "text": [
+        "2 kinds of rice, 4 curries and 2 sweets. The tree for rice and curry has 2 × 4 = 8 ends.",
+        "From each of those 8 ends grow 2 sweet branches. So the number of meals is multiplied by 2 again."
+       ],
+       "math": [
+        "Rice and curry: 2 × 4 = 8 ends",
+        "With a sweet: 8 × 2 = 16",
+        "There are 16 meals"
+       ]
+      }
+     ],
+     "guided": "gen:akss:0,3,4,0",
+     "check": "gen:akss:0,2,3,5",
+     "replaceTemplateStrategy": true
     }
    ]
   },
@@ -7520,6 +7947,1362 @@
      ],
      "guided": "gen:aqonto:0,-3,2",
      "check": "gen:aqonto:6,-3,3",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.number.modular-arithmetic",
+   "title": "Congruence modulo n, step by step",
+   "family": "anmod",
+   "seed": [
+    174,
+    7
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "anmod"
+     },
+     "screens": [
+      {
+       "title": "What 213 ≡ r (mod 4) asks",
+       "role": "strategy",
+       "instance": "gen:anmod:213,4",
+       "text": [
+        "213 ≡ r (mod 4) means that 213 and r leave the same remainder when they are divided by 4. So 213 − r is a multiple of 4.",
+        "The least non-negative r is one of 0, 1, 2 or 3. To find it, take away the largest multiple of 4 that is not more than 213.",
+        "What is left is less than 4, and 213 minus it is a multiple of 4. So what is left is r."
+       ],
+       "math": [
+        "r is one of 0, 1, 2 or 3",
+        "4 × 53 = 212, and 4 × 54 = 216 is more than 213",
+        "213 − 212 = 1",
+        "Check: 213 − 1 = 212 = 4 × 53, a multiple of 4",
+        "So 213 ≡ 1 (mod 4): r = 1"
+       ]
+      },
+      {
+       "title": "A negative number: −22 (mod 9)",
+       "role": "strategy",
+       "instance": "gen:anmod:-22,9",
+       "text": [
+        "The rule is the same for a negative number: take away the largest multiple of 9 that is not more than −22. That multiple is below −22.",
+        "9 × (−2) = −18 is more than −22, so it is too big. 9 × (−3) = −27 is not more than −22, so we use −27.",
+        "Taking away −27 adds 27: −22 + 27 = 5. Then −22 − 5 = −27 is a multiple of 9, so r = 5.",
+        "A common slip is to find the remainder of 22 and keep it: 22 = 9 × 2 + 4 gives 4. But −22 − 4 = −26 is not a multiple of 9, so 4 is wrong. Writing −4 is wrong too: r must be 0 or more."
+       ],
+       "math": [
+        "r is one of 0, 1, 2, …, 8",
+        "9 × (−2) = −18, which is more than −22",
+        "9 × (−3) = −27, which is not more than −22",
+        "−22 − (−27) = −22 + 27 = 5",
+        "Check: −22 − 5 = −27 = 9 × (−3)",
+        "So −22 ≡ 5 (mod 9): r = 5",
+        "Slip: 22 = 9 × 2 + 4 gives 4, but −22 − 4 = −26 is not a multiple of 9"
+       ]
+      }
+     ],
+     "guided": "gen:anmod:-54,10",
+     "check": "gen:anmod:-70,9",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.algebra.linear-systems",
+   "title": "Elimination, step by step",
+   "family": "alsys",
+   "seed": [
+    2,
+    -3,
+    2,
+    3,
+    -1,
+    1
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "alsys"
+     },
+     "screens": [
+      {
+       "title": "When a letter already has the same number",
+       "role": "strategy",
+       "instance": "gen:alsys:5,-2,4,-2,4,-2",
+       "text": [
+        "Solve 5x − 2y = 24 and 4x − 2y = 20. Both equations have −2y, so the y terms are already the same.",
+        "Take the second equation away from the first. Equal amounts taken from equal amounts leave equal amounts, and the −2y terms cancel.",
+        "That leaves only x. Then put x = 4 back into the first equation to find y.",
+        "Last, check the pair in both equations, not just one."
+       ],
+       "math": [
+        "(5x − 2y) − (4x − 2y) = 24 − 20",
+        "x = 4",
+        "Put x = 4 into 5x − 2y = 24: 20 − 2y = 24",
+        "−2y = 24 − 20 = 4, so y = 4 ÷ (−2) = −2",
+        "Check the first: 5 × 4 − 2 × (−2) = 20 + 4 = 24",
+        "Check the second: 4 × 4 − 2 × (−2) = 16 + 4 = 20",
+        "The solution is (4, −2)"
+       ]
+      },
+      {
+       "title": "Multiply first, then take away",
+       "role": "strategy",
+       "instance": "gen:alsys:4,1,5,4,3,1",
+       "text": [
+        "Solve 4x + y = 13 and 5x + 4y = 19. Here the y terms are different: y and 4y.",
+        "Multiply the whole first equation by 4, so it has 4y too. Multiply every term, the right side as well: 4 × 13 = 52.",
+        "Now both equations have 4y. Take the second away from the first to remove y, then find x, then y.",
+        "A common slip is to multiply only the left side. That gives 16x + 4y = 13, and then 11x = −6, which is wrong."
+       ],
+       "math": [
+        "4 × (4x + y = 13) gives 16x + 4y = 52",
+        "(16x + 4y) − (5x + 4y) = 52 − 19",
+        "11x = 33, so x = 33 ÷ 11 = 3",
+        "Put x = 3 into 4x + y = 13: 12 + y = 13, so y = 1",
+        "Check the second: 5 × 3 + 4 × 1 = 15 + 4 = 19",
+        "The solution is (3, 1)",
+        "Slip: 16x + 4y = 13 gives 11x = 13 − 19 = −6: wrong"
+       ]
+      }
+     ],
+     "guided": "gen:alsys:2,-4,2,-1,-5,-3",
+     "check": "gen:alsys:2,1,3,2,0,4",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.measurement.combined-solids",
+   "title": "Volumes of combined solids, step by step",
+   "family": "amcombv",
+   "seed": [
+    1,
+    5,
+    2,
+    4
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "amcombv"
+     },
+     "screens": [
+      {
+       "title": "The cylinder part",
+       "role": "strategy",
+       "instance": "gen:amcombv:1,5,2,7",
+       "text": [
+        "The solid is a cylinder with a cone on top. Its volume is the cylinder's volume plus the cone's volume, because the two parts fill different space.",
+        "The cylinder's volume is πr²H. Write the radius as a fraction: 17.5 = 35/2. So r² × H = 35/2 × 35/2 × 2.",
+        "Cancel before multiplying. One 35 with the 7 of π: 35 ÷ 7 = 5. The height 2 with one of the halves: 2 ÷ 2 = 1. The other half with the 22 of π: 22 ÷ 2 = 11.",
+        "What is left is 11 × 5 × 35."
+       ],
+       "math": [
+        "Cylinder = 22/7 × 35/2 × 35/2 × 2",
+        "35 ÷ 7 = 5, 2 ÷ 2 = 1, 22 ÷ 2 = 11",
+        "11 × 5 × 35 = 1925",
+        "Check: 22 ÷ 7 × 17.5 × 17.5 × 2 = 1925",
+        "The cylinder is 1925 cm³"
+       ]
+      },
+      {
+       "title": "The cone part",
+       "role": "strategy",
+       "instance": "gen:amcombv:1,5,2,7",
+       "text": [
+        "The cone's volume is ⅓πr²h, with the same radius 35/2 and height 7.",
+        "Cancel: the height 7 with the 7 of π: 7 ÷ 7 = 1. One half with the 22: 22 ÷ 2 = 11. That leaves 11 × 35 × 35 on top.",
+        "Below, there is still the other half and the ⅓. Dividing by 2 and then by 3 is dividing by 6.",
+        "A common slip is to forget the ⅓. A cone holds one third of the cylinder with the same base and height."
+       ],
+       "math": [
+        "Cone = ⅓ × 22/7 × 35/2 × 35/2 × 7",
+        "7 ÷ 7 = 1, 22 ÷ 2 = 11",
+        "11 × 35 = 385, and 385 × 35 = 13475",
+        "2 × 3 = 6, so the cone is 13475/6 cm³",
+        "Check: 22 ÷ 7 × 17.5 × 17.5 × 7 ÷ 3 = 13475 ÷ 6"
+       ]
+      },
+      {
+       "title": "Add the two parts",
+       "role": "strategy",
+       "instance": "gen:amcombv:1,5,2,7",
+       "text": [
+        "Write 1925 in sixths so the two volumes can be added: 1925 = 11550/6.",
+        "Then add the tops: 11550 + 13475 = 25025. The whole solid is 25025/6 cm³."
+       ],
+       "math": [
+        "1925 × 6 = 11550",
+        "11550/6 + 13475/6 = 25025/6",
+        "The volume is 25025/6 cm³"
+       ]
+      }
+     ],
+     "guided": "gen:amcombv:1,2,5,10",
+     "check": "gen:amcombv:1,6,3,9",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.number.long-division",
+   "title": "Long division, step by step",
+   "family": "ldiv",
+   "seed": [
+    40,
+    3
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "ldiv"
+     },
+     "screens": [
+      {
+       "title": "711 ÷ 9 in a long division",
+       "role": "strategy",
+       "instance": "gen:ldiv:79,9",
+       "text": [
+        "Write 711 inside the bracket and 9 outside. Start with the first digit, 7. There are no 9s in 7, so use the first two digits, 71.",
+        "How many 9s are in 71? 7 × 9 = 63 and 8 × 9 = 72 is too much, so 7. Write 7 on top, over the 1.",
+        "The 7 on top stands for 70, because it is in the tens place: 70 nines are 630.",
+        "Take away: 71 − 63 = 8. Bring down the last 1 next to the 8 to make 81.",
+        "How many 9s are in 81? 9 × 9 = 81, so write 9 on top. 81 − 81 = 0, so nothing is left."
+       ],
+       "math": [
+        "7 × 9 = 63, and 8 × 9 = 72 is more than 71",
+        "71 − 63 = 8",
+        "Bring down 1: 81",
+        "9 × 9 = 81, and 81 − 81 = 0",
+        "The answer is 79",
+        "Check: 79 × 9 = 711"
+       ]
+      },
+      {
+       "title": "When a step gives 0",
+       "role": "strategy",
+       "instance": "gen:ldiv:70,6",
+       "text": [
+        "Work out 420 ÷ 6. There are no 6s in 4, so use 42. 7 × 6 = 42, so write 7 on top. 42 − 42 = 0.",
+        "Bring down the 0. How many 6s are in 0? None, so write 0 on top.",
+        "Every digit you bring down gets a digit on top. A common slip is to stop at 7, but 7 × 6 = 42, not 420."
+       ],
+       "math": [
+        "No 6s in 4, so use 42",
+        "7 × 6 = 42, and 42 − 42 = 0",
+        "Bring down 0: 0 ÷ 6 = 0",
+        "The answer is 70",
+        "Check: 70 × 6 = 420"
+       ]
+      }
+     ],
+     "guided": "gen:ldiv:57,5",
+     "check": "gen:ldiv:80,9",
+     "replaceTemplateStrategy": true
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "scope": {
+      "family": "ldiv"
+     },
+     "screens": [
+      {
+       "title": "What each step uses",
+       "role": "prerequisite",
+       "instance": "gen:ldiv:56,6",
+       "text": [
+        "Each step of a long division uses two things you already know: a times table of the number you divide by, and a take-away.",
+        "In 336 ÷ 6, the first step asks: how many 6s are in 33? Say the 6 times table: 5 × 6 = 30 and 6 × 6 = 36. 36 is too much, so it is 5.",
+        "Then take away: 33 − 30 = 3. The number left must be less than 6. If it is 6 or more, you chose too few.",
+        "Bring down 6 to make 36. The 6 times table again: 6 × 6 = 36, so the next digit is 6, and 36 − 36 = 0.",
+        "If a times table is slow, practise it first. Then each step is quick."
+       ],
+       "math": [
+        "5 × 6 = 30, and 6 × 6 = 36 is more than 33",
+        "33 − 30 = 3, which is less than 6",
+        "Bring down 6: 36",
+        "6 × 6 = 36, and 36 − 36 = 0",
+        "336 ÷ 6 = 56"
+       ]
+      }
+     ],
+     "guided": "gen:ldiv:33,9",
+     "check": "gen:ldiv:74,8",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.number.proportion",
+   "title": "Direct proportion, step by step",
+   "family": "prop",
+   "seed": [
+    3,
+    7,
+    6
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "prop"
+     },
+     "screens": [
+      {
+       "title": "Find the cost of one first",
+       "role": "strategy",
+       "instance": "gen:prop:4,7,10",
+       "text": [
+        "4 pencils cost ₹28. How much do 10 pencils cost?",
+        "Each pencil costs the same. So share ₹28 equally among the 4 pencils: one pencil costs ₹7.",
+        "10 pencils cost 10 times as much as one pencil. So multiply the price of one, ₹7, by 10.",
+        "A common slip is to add. 10 pencils is 6 more than 4, but ₹28 + ₹6 = ₹34 is wrong: each extra pencil costs ₹7, not ₹1."
+       ],
+       "math": [
+        "One pencil: 28 ÷ 4 = 7, so ₹7",
+        "10 pencils: 10 × 7 = 70, so ₹70",
+        "Check: 4 pencils cost 4 × 7 = 28, so ₹28"
+       ]
+      }
+     ],
+     "guided": "gen:prop:5,15,6",
+     "check": "gen:prop:3,7,5",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.algebra.relations",
+   "title": "Cartesian products and relations, step by step",
+   "family": "aocart",
+   "seed": [
+    8,
+    6,
+    2
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "aocart"
+     },
+     "screens": [
+      {
+       "title": "Why the sizes multiply",
+       "role": "strategy",
+       "instance": "gen:aocart:4,6,2",
+       "text": [
+        "A × B is the set of all ordered pairs (a, b) with a from A and b from B.",
+        "Say B = {p, q, r, s, t, u}. The element 1 of A makes 6 pairs: (1, p), (1, q), …, (1, u). Each of the 4 elements of A makes 6 pairs in the same way.",
+        "So there are 4 rows of 6 pairs: n(A × B) = n(A) × n(B). Turned round, n(B) = n(A × B) ÷ n(A).",
+        "Here n(A × B) = 24 and n(A) = 4. A common slip is to answer n(A), 4. The question asks for n(B)."
+       ],
+       "math": [
+        "n(A × B) = n(A) × n(B)",
+        "n(B) = 24 ÷ 4 = 6",
+        "Check: 4 × 6 = 24"
+       ]
+      },
+      {
+       "title": "Counting relations",
+       "role": "strategy",
+       "instance": "gen:aocart:2,4,1",
+       "text": [
+        "A relation from A to B is any set of pairs taken from A × B. For each pair there are 2 choices: it is in the relation or it is out.",
+        "With A = {1} and B = {p, q} there are 2 pairs, so 2 × 2 = 4 relations: none, only (1, p), only (1, q), or both.",
+        "Here A = {1, 2} and B = {p, q, r, s}, so A × B has 2 × 4 = 8 pairs. Each pair doubles the count, so there are 2 raised to the power 8 relations."
+       ],
+       "math": [
+        "2 pairs: 2 × 2 = 4 relations",
+        "n(A × B) = 2 × 4 = 8",
+        "2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256",
+        "There are 256 relations from A to B"
+       ]
+      }
+     ],
+     "guided": "gen:aocart:6,7,2",
+     "check": "gen:aocart:4,5,2",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.number.decimal-product",
+   "title": "Multiplying decimals, step by step",
+   "family": "aidmul",
+   "seed": [
+    94,
+    0,
+    88,
+    2
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "aidmul"
+     },
+     "screens": [
+      {
+       "title": "Why the decimal places add",
+       "role": "strategy",
+       "instance": "gen:aidmul:83,2,59,1",
+       "text": [
+        "Work out 0.83 × 5.9. First estimate: 0.83 is close to 0.8 and 5.9 is close to 6, so the answer is close to 4.8.",
+        "0.83 is 83 hundredths and 5.9 is 59 tenths. Multiply the whole numbers: 83 × 59 = 4897.",
+        "A hundredth times a tenth is a thousandth. So the answer is 4897 thousandths: 3 decimal places, which is 2 + 1.",
+        "4.897 is close to the estimate 4.8, so the point is in the right place."
+       ],
+       "math": [
+        "Estimate: 0.8 × 6 = 4.8",
+        "83 × 59 = 4897",
+        "Decimal places: 2 + 1 = 3",
+        "4897 thousandths = 4.897",
+        "So 0.83 × 5.9 = 4.897"
+       ]
+      },
+      {
+       "title": "When the answer ends in 0",
+       "role": "strategy",
+       "instance": "gen:aidmul:5,0,56,2",
+       "text": [
+        "Work out 5 × 0.56. Multiply the whole numbers: 5 × 56 = 280.",
+        "0.56 has 2 decimal places and 5 has none, so the answer has 2 decimal places: 2.80.",
+        "Place the point first, then drop the zero at the end: 2.80 = 2.8.",
+        "A common slip is to drop the zero first. That gives 28, then 0.28, which is wrong. Check with an estimate: 5 × 0.5 = 2.5, close to 2.8."
+       ],
+       "math": [
+        "5 × 56 = 280",
+        "Decimal places: 0 + 2 = 2",
+        "280 with 2 decimal places: 2.80 = 2.8",
+        "Estimate: 5 × 0.5 = 2.5",
+        "Slip: dropping the zero first gives 28, then 0.28: wrong"
+       ]
+      }
+     ],
+     "guided": "gen:aidmul:12,0,55,2",
+     "check": "gen:aidmul:66,0,45,2",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.algebra.rational-expressions",
+   "title": "Cancelling common factors",
+   "family": "alratl",
+   "seed": [
+    5,
+    -1,
+    -6
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "scope": {
+      "family": "alratl"
+     },
+     "screens": [
+      {
+       "title": "A common wrong answer",
+       "role": "misconception",
+       "instance": "gen:alratl:-1,3,5",
+       "text": [
+        "Reduce (x² + 2x − 3) / (x² + 4x − 5). A common wrong answer is (x − 1)/(x + 5), that is (−1, 5).",
+        "The wrong bracket was cancelled. Only a factor that is in both the top and the bottom can be cancelled.",
+        "Factorise both first. Top: two numbers that multiply to −3 and add to 2 are 3 and −1. Bottom: two numbers that multiply to −5 and add to 4 are 5 and −1.",
+        "(x + 3) is only on the top, so it cannot be cancelled. (x − 1) is on the top and the bottom."
+       ],
+       "math": [
+        "x² + 2x − 3 = (x + 3)(x − 1)",
+        "x² + 4x − 5 = (x + 5)(x − 1)",
+        "Wrong: cancelling (x + 3) leaves (x − 1)/(x + 5)"
+       ]
+      },
+      {
+       "title": "Solved correctly",
+       "role": "strategy",
+       "instance": "gen:alratl:-1,3,5",
+       "text": [
+        "Cancel the bracket that is on the top and the bottom, (x − 1). Dividing the top and the bottom by the same thing keeps the fraction equal.",
+        "What is left is (x + 3)/(x + 5), so p = 3 and q = 5."
+       ],
+       "math": [
+        "(x + 3)(x − 1) / ((x + 5)(x − 1))",
+        "Cancel (x − 1): (x + 3)/(x + 5)",
+        "So (p, q) = (3, 5)"
+       ]
+      }
+     ],
+     "guided": "gen:alratl:-5,-1,3",
+     "check": "gen:alratl:-5,4,-6:mc",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.probability.complements",
+   "title": "Complementary events with tickets",
+   "family": "ancomp",
+   "seed": [
+    1,
+    5,
+    11,
+    18
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "tickets",
+     "title": "Think of tickets",
+     "kind": "conceptual",
+     "scope": {
+      "family": "ancomp"
+     },
+     "screens": [
+      {
+       "title": "Think of tickets",
+       "role": "strategy",
+       "instance": "gen:ancomp:1,5,11,19",
+       "text": [
+        "Imagine 19 equally likely tickets in a box. A win takes 5 of them and a draw takes 11.",
+        "Every ticket is a win, a draw or a loss. So the loss tickets are the ones left over: 19 − 16 = 3.",
+        "That is why the probabilities of all the outcomes add up to 1: all 19 tickets together are certain."
+       ],
+       "math": [
+        "Win and draw: 5 + 11 = 16 tickets",
+        "Loss: 19 − 16 = 3 tickets",
+        "P(loss) = 1 − 16/19 = 3/19"
+       ]
+      },
+      {
+       "title": "Different denominators: choose the number of tickets",
+       "role": "strategy",
+       "instance": "gen:ancomp:1,3,2,18",
+       "text": [
+        "Here P(win) = 1/6 and P(draw) = 1/9. Use a number of tickets that 6 and 9 both go into: 18.",
+        "1/6 of 18 tickets is 3 tickets, and 1/9 of 18 tickets is 2 tickets. So the win and the draw take 5 tickets.",
+        "The loss takes the other 13 tickets, so P(loss) = 13/18.",
+        "A common slip is to stop at the win and the draw together, 5/18. That is P(win or draw), not P(loss)."
+       ],
+       "math": [
+        "18 ÷ 6 = 3, so 1/6 = 3/18",
+        "18 ÷ 9 = 2, so 1/9 = 2/18",
+        "Win and draw: 3 + 2 = 5 tickets",
+        "Loss: 18 − 5 = 13 tickets",
+        "P(loss) = 1 − 5/18 = 13/18"
+       ]
+      }
+     ],
+     "guided": "gen:ancomp:1,11,2,16",
+     "check": "gen:ancomp:1,9,4,20",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.probability.events",
+   "title": "The addition rule and the Venn diagram",
+   "family": "asaddp",
+   "seed": [
+    19,
+    18,
+    14,
+    13,
+    0
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "asaddp"
+     },
+     "screens": [
+      {
+       "title": "The addition rule, and why it takes away the overlap",
+       "role": "strategy",
+       "instance": "gen:asaddp:25,16,12,6,0",
+       "text": [
+        "P(A) = 16/25, P(B) = 12/25 and P(A ∩ B) = 6/25. Find P(A ∪ B).",
+        "The outcomes in both A and B are counted in P(A) and counted again in P(B). Adding P(A) and P(B) counts them twice.",
+        "So take the overlap away once: P(A ∪ B) = P(A) + P(B) − P(A ∩ B).",
+        "A common slip is to add P(A) and P(B) only. Here that gives 28/25, more than 1, which no probability can be."
+       ],
+       "math": [
+        "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)",
+        "= 16/25 + 12/25 − 6/25",
+        "16 + 12 − 6 = 22",
+        "P(A ∪ B) = 22/25"
+       ]
+      },
+      {
+       "title": "Neither A nor B",
+       "role": "strategy",
+       "instance": "gen:asaddp:29,11,15,7,2",
+       "text": [
+        "P(A) = 11/29, P(B) = 15/29 and P(A ∩ B) = 7/29. Find the probability that neither happens.",
+        "First find P(A ∪ B) with the addition rule. 'Neither' is everything outside A ∪ B, so take it away from 1."
+       ],
+       "math": [
+        "P(A ∪ B) = 11/29 + 15/29 − 7/29",
+        "11 + 15 − 7 = 19, so P(A ∪ B) = 19/29",
+        "Neither: 1 − 19/29 = 10/29"
+       ]
+      }
+     ],
+     "guided": "gen:asaddp:22,8,17,5,0",
+     "check": "gen:asaddp:19,13,9,6,0",
+     "replaceTemplateStrategy": true
+    },
+    {
+     "id": "venn",
+     "title": "Fill a Venn diagram",
+     "kind": "conceptual",
+     "scope": {
+      "family": "asaddp"
+     },
+     "screens": [
+      {
+       "title": "Fill a Venn diagram",
+       "role": "strategy",
+       "instance": "gen:asaddp:29,13,19,11,3",
+       "text": [
+        "P(A) = 13/29, P(B) = 19/29 and P(A ∩ B) = 11/29. Fill the diagram one part at a time, starting in the middle.",
+        "The overlap is both A and B: 11/29.",
+        "Circle A is made of two parts: A only and the overlap. So A only = P(A) − overlap = 2/29. In the same way, B only = 8/29.",
+        "The four parts together make 1. So outside both circles is 1 minus the three parts inside: 8/29."
+       ],
+       "math": [
+        "Overlap: P(A ∩ B) = 11/29",
+        "A only: 13/29 − 11/29 = 2/29",
+        "B only: 19/29 − 11/29 = 8/29",
+        "Inside the circles: 2 + 11 + 8 = 21, so 21/29",
+        "Outside: 1 − 21/29 = 8/29"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 420,
+        "h": 260,
+        "says": "A Venn diagram: two overlapping circles A and B in a box. A only 2/29, both 11/29, B only 8/29, outside both 8/29.",
+        "parts": [
+         {
+          "p": "polygon",
+          "points": [
+           [
+            5,
+            5
+           ],
+           [
+            415,
+            5
+           ],
+           [
+            415,
+            255
+           ],
+           [
+            5,
+            255
+           ]
+          ]
+         },
+         {
+          "p": "circle",
+          "at": [
+           150,
+           120
+          ],
+          "r": 90
+         },
+         {
+          "p": "circle",
+          "at": [
+           270,
+           120
+          ],
+          "r": 90
+         },
+         {
+          "p": "text",
+          "at": [
+           22,
+           24
+          ],
+          "s": "U"
+         },
+         {
+          "p": "text",
+          "at": [
+           70,
+           34
+          ],
+          "s": "A"
+         },
+         {
+          "p": "text",
+          "at": [
+           350,
+           34
+          ],
+          "s": "B"
+         },
+         {
+          "p": "text",
+          "at": [
+           105,
+           125
+          ],
+          "s": "2/29"
+         },
+         {
+          "p": "text",
+          "at": [
+           210,
+           125
+          ],
+          "s": "11/29",
+          "accent": true
+         },
+         {
+          "p": "text",
+          "at": [
+           315,
+           125
+          ],
+          "s": "8/29"
+         },
+         {
+          "p": "text",
+          "at": [
+           210,
+           240
+          ],
+          "s": "outside: 8/29"
+         }
+        ]
+       }
+      },
+      {
+       "title": "Read the answer from the diagram",
+       "role": "strategy",
+       "instance": "gen:asaddp:29,13,19,11,3",
+       "text": [
+        "P(A ∩ B′) means A happens and B does not: that is the part A only. So P(A ∩ B′) = 2/29.",
+        "A common slip is to work out P(A) − P(B). That takes away all of B, not just the overlap. Only the overlap is inside A."
+       ],
+       "math": [
+        "P(A ∩ B′) = A only = 13/29 − 11/29 = 2/29",
+        "Wrong: P(A) − P(B) is not the A-only part"
+       ]
+      }
+     ],
+     "guided": "gen:asaddp:17,5,9,1,2",
+     "check": "gen:asaddp:25,7,6,4,3",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.algebra.arithmetic-sequences",
+   "title": "Term n of an arithmetic progression",
+   "family": "apn",
+   "seed": [
+    9,
+    2,
+    5
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "scope": {
+      "family": "apn"
+     },
+     "screens": [
+      {
+       "title": "What it uses: counting jumps and a times fact",
+       "role": "prerequisite",
+       "instance": "gen:apn:8,6,13",
+       "text": [
+        "The progression 8, 14, 20, … goes up by 6 each time. Each step from one term to the next is one jump of 6.",
+        "Term 1 is the start, with no jump. Term 2 is 1 jump on and term 3 is 2 jumps on. So term n is n − 1 jumps on.",
+        "Term 13 is 12 jumps on. The jumps add up to 12 × 6, a multiplication fact. Then add it to the first term.",
+        "A common slip is to use 13 jumps: 8 + 13 × 6 = 86 is term 14, not term 13. If the times fact is slow, practise it first."
+       ],
+       "math": [
+        "Term 3: 8 + 2 × 6 = 20",
+        "Term 13: 13 − 1 = 12 jumps",
+        "12 × 6 = 72",
+        "8 + 72 = 80"
+       ]
+      }
+     ],
+     "guided": "gen:apn:17,4,17",
+     "check": "gen:apn:11,5,9",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.algebra.inverse-functions",
+   "title": "Finding an inverse function, step by step",
+   "family": "apinvf",
+   "seed": [
+    -3,
+    -4,
+    0,
+    1
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "apinvf"
+     },
+     "screens": [
+      {
+       "title": "Why we solve for x",
+       "role": "strategy",
+       "instance": "gen:apinvf:-5,-4,2,0",
+       "text": [
+        "f sends x to y = f(x). The inverse f⁻¹ sends y back to x. So to find it, write y = f(x) and solve for x in terms of y.",
+        "Here y = (−5x − 4)/(2x). Multiply both sides by 2x to clear the fraction: y × 2x = −5x − 4, that is 2xy = −5x − 4.",
+        "Get every x term on one side: add 5x to both sides. Then take x out as a common factor and divide.",
+        "Last, write x for y, because f⁻¹ is written as a function of x."
+       ],
+       "math": [
+        "2xy = −5x − 4",
+        "Add 5x to both sides: 2xy + 5x = −4",
+        "x(2y + 5) = −4",
+        "x = −4/(2y + 5)",
+        "f⁻¹(x) = −4/(2x + 5)"
+       ]
+      },
+      {
+       "title": "A bottom with a number: expand first",
+       "role": "strategy",
+       "instance": "gen:apinvf:-3,-4,1,-1",
+       "text": [
+        "Find the inverse of f(x) = (−3x − 4)/(x − 1). Write y = (−3x − 4)/(x − 1) and multiply both sides by (x − 1).",
+        "Expand the bracket: y(x − 1) = xy − y. Every term of the bracket is multiplied by y.",
+        "Move the x terms to the left and the rest to the right. A term changes sign when it moves across: −y becomes +y, and −3x becomes +3x.",
+        "A common slip is to lose a sign when moving terms. Check with a number: f(2) = −10, so f⁻¹(−10) must be 2."
+       ],
+       "math": [
+        "y(x − 1) = −3x − 4",
+        "xy − y = −3x − 4",
+        "xy + 3x = y − 4",
+        "x(y + 3) = y − 4",
+        "x = (y − 4)/(y + 3)",
+        "f⁻¹(x) = (x − 4)/(x + 3)",
+        "Check: f(2) = (−3 × 2 − 4) ÷ (2 − 1) = −10",
+        "f⁻¹(−10) = (−10 − 4) ÷ (−10 + 3) = −14 ÷ (−7) = 2"
+       ]
+      }
+     ],
+     "guided": "gen:apinvf:4,-1,1,4",
+     "check": "gen:apinvf:-3,4,1,2",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.algebra.sets",
+   "title": "Venn diagrams for set operations",
+   "family": "aosetop",
+   "seed": [
+    12,
+    4,
+    5,
+    0
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "venn",
+     "title": "Place the elements in a Venn diagram",
+     "kind": "conceptual",
+     "scope": {
+      "family": "aosetop"
+     },
+     "screens": [
+      {
+       "title": "Place each element in its region",
+       "role": "strategy",
+       "instance": "gen:aosetop:16,3,4,0",
+       "text": [
+        "U = {1, 2, …, 16}, A is the multiples of 3 and B is the multiples of 4. First list A = {3, 6, 9, 12, 15} and B = {4, 8, 12, 16}.",
+        "12 is in A and in B, so it goes in the middle, where the circles overlap. It is written once.",
+        "The rest of A goes in A only, and the rest of B in B only. Numbers in neither set go outside the circles.",
+        "A ∪ B is everything inside the circles: all three regions."
+       ],
+       "math": [
+        "A = {3, 6, 9, 12, 15}",
+        "B = {4, 8, 12, 16}",
+        "Both: 12",
+        "A only: 3, 6, 9, 15",
+        "B only: 4, 8, 16",
+        "A ∪ B = {3, 4, 6, 8, 9, 12, 15, 16}"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 420,
+        "h": 260,
+        "says": "A Venn diagram: circles A and B in a box U. A only holds 3, 6, 9 and 15; the middle holds 12; B only holds 4, 8 and 16; outside both are 1, 2, 5, 7, 10, 11, 13 and 14.",
+        "parts": [
+         {
+          "p": "polygon",
+          "points": [
+           [
+            5,
+            5
+           ],
+           [
+            415,
+            5
+           ],
+           [
+            415,
+            255
+           ],
+           [
+            5,
+            255
+           ]
+          ]
+         },
+         {
+          "p": "circle",
+          "at": [
+           150,
+           120
+          ],
+          "r": 90
+         },
+         {
+          "p": "circle",
+          "at": [
+           270,
+           120
+          ],
+          "r": 90
+         },
+         {
+          "p": "text",
+          "at": [
+           22,
+           24
+          ],
+          "s": "U"
+         },
+         {
+          "p": "text",
+          "at": [
+           70,
+           34
+          ],
+          "s": "A"
+         },
+         {
+          "p": "text",
+          "at": [
+           350,
+           34
+          ],
+          "s": "B"
+         },
+         {
+          "p": "text",
+          "at": [
+           105,
+           125
+          ],
+          "s": "3, 6, 9, 15"
+         },
+         {
+          "p": "text",
+          "at": [
+           210,
+           125
+          ],
+          "s": "12",
+          "accent": true
+         },
+         {
+          "p": "text",
+          "at": [
+           315,
+           125
+          ],
+          "s": "4, 8, 16"
+         },
+         {
+          "p": "text",
+          "at": [
+           210,
+           240
+          ],
+          "s": "1, 2, 5, 7, 10, 11, 13, 14"
+         }
+        ]
+       }
+      },
+      {
+       "title": "Reading A − B and A ∩ B",
+       "role": "strategy",
+       "instance": "gen:aosetop:16,3,4,0",
+       "text": [
+        "A − B means the elements that are in A but not in B. On the diagram that is the region A only.",
+        "12 is in A, but it is also in B, so it is not in A − B. A ∩ B is the middle region: just 12.",
+        "A common slip is to write all of A for A − B. That keeps 12, which is in B."
+       ],
+       "math": [
+        "A − B = A only = {3, 6, 9, 15}",
+        "A ∩ B = the middle = {12}",
+        "Wrong: {3, 6, 9, 12, 15} keeps 12"
+       ]
+      }
+     ],
+     "guided": "gen:aosetop:10,3,2,2",
+     "check": "gen:aosetop:20,5,3,2",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.coordinate.distance",
+   "title": "The distance between two points",
+   "family": "cdist",
+   "seed": [
+    -5,
+    -2,
+    -1,
+    1
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "scope": {
+      "family": "cdist"
+     },
+     "screens": [
+      {
+       "title": "A common wrong answer",
+       "role": "misconception",
+       "instance": "gen:cdist:-6,1,6,6",
+       "text": [
+        "What is the distance between (−6, 1) and (6, 6)? A common wrong answer is 17.",
+        "The across and up distances were added. The straight distance is the hypotenuse: √(across² + up²).",
+        "Going 12 across and then 5 up walks along two sides of a right triangle. The straight line between the points is the third side, the hypotenuse, which is shorter."
+       ],
+       "math": [
+        "Wrong: 12 + 5 = 17 goes along the two short sides"
+       ]
+      },
+      {
+       "title": "Solved correctly",
+       "role": "strategy",
+       "instance": "gen:cdist:-6,1,6,6",
+       "text": [
+        "Across: take the x values away, 6 − (−6) = 12. Up: take the y values away, 6 − 1 = 5.",
+        "These are the two shorter sides of a right triangle. By Pythagoras, the distance squared is 12² + 5², so the distance is its square root."
+       ],
+       "math": [
+        "Across: 6 − (−6) = 12",
+        "Up: 6 − 1 = 5",
+        "12 × 12 + 5 × 5 = 144 + 25 = 169",
+        "√169 = 13",
+        "The distance is 13"
+       ]
+      }
+     ],
+     "guided": "gen:cdist:-6,0,2,-6",
+     "check": "gen:cdist:0,-6,5,6",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.sequences.power-sums",
+   "title": "Sums of special series, step by step",
+   "family": "alsum",
+   "seed": [
+    1,
+    28
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "alsum"
+     },
+     "screens": [
+      {
+       "title": "Odd numbers: count the terms, then add in pairs",
+       "role": "strategy",
+       "instance": "gen:alsum:1,27",
+       "text": [
+        "Find 1 + 3 + 5 + … + 53. First count the terms. The odd numbers go 1, 3, 5, …, so adding 1 to each and halving gives 1, 2, 3, ….",
+        "So 53 is odd number (53 + 1) ÷ 2 = 27: there are 27 terms.",
+        "Why the sum is n²: write the sum forwards and backwards, one under the other. Each column adds a number and its partner: 1 + 53 = 54, 3 + 51 = 54, and so on.",
+        "There are 27 columns of 54. That is the sum twice, so the sum is 27 × 54 ÷ 2 = 27 × 27. In general, n odd numbers add up to n × n."
+       ],
+       "math": [
+        "n = (53 + 1) ÷ 2 = 27",
+        "1 + 53 = 54, and 3 + 51 = 54",
+        "27 × 54 ÷ 2 = 729",
+        "27 × 27 = 729",
+        "The sum is 729"
+       ]
+      },
+      {
+       "title": "1 + 2 + 3 + … + n: the same trick",
+       "role": "strategy",
+       "instance": "gen:alsum:0,15",
+       "text": [
+        "Find 1 + 2 + 3 + … + 15. Write it forwards and backwards again: each column makes 1 + 15 = 16, 2 + 14 = 16, and so on, which is n + 1.",
+        "There are 15 columns of 16, and that is the sum twice. So the sum is 15 × 16 ÷ 2. In general 1 + 2 + … + n = n(n + 1)/2.",
+        "A common slip is to use n² here. n² is only for the odd numbers: 15 × 15 = 225 is wrong."
+       ],
+       "math": [
+        "1 + 15 = 16, and 2 + 14 = 16",
+        "15 × 16 ÷ 2 = 120",
+        "The sum is 120",
+        "Slip: 15 × 15 = 225 is wrong"
+       ]
+      }
+     ],
+     "guided": "gen:alsum:0,14",
+     "check": "gen:alsum:0,23",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.algebra.polynomial-gcd-lcm",
+   "title": "GCD of polynomials, step by step",
+   "family": "algcd",
+   "seed": [
+    6,
+    -4,
+    1
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "algcd"
+     },
+     "screens": [
+      {
+       "title": "Factorise, then keep what both share",
+       "role": "strategy",
+       "instance": "gen:algcd:-2,1,2",
+       "text": [
+        "Find the GCD of x² − x − 2 and x² − 4. First factorise each one completely.",
+        "x² − x − 2: two numbers that multiply to −2 and add to −1 are −2 and 1. x² − 4 is a difference of two squares.",
+        "(x − 2) is a factor of both, so it divides both. (x + 1) and (x + 2) are each in only one, so they do not divide both. So nothing bigger than x − 2 divides both.",
+        "A common slip is to multiply all the factors together. That is the LCM, not the GCD. Another slip is to give a factor of only one, such as x + 1."
+       ],
+       "math": [
+        "x² − x − 2 = (x − 2)(x + 1)",
+        "x² − 4 = (x − 2)(x + 2)",
+        "In both: x − 2",
+        "GCD = x − 2"
+       ]
+      },
+      {
+       "title": "With the smaller power",
+       "role": "strategy",
+       "instance": "gen:algcd:-2,1,2",
+       "text": [
+        "Sometimes a factor appears more than once. Then the GCD takes it as many times as it is in both: the smaller power.",
+        "For (x − 2)²(x + 1) and (x − 2)(x + 2), (x − 2) is twice in the first but once in the second. So the GCD takes it once: x − 2."
+       ],
+       "math": [
+        "(x − 2)²(x + 1) and (x − 2)(x + 2)",
+        "(x − 2): power 2 and power 1, the smaller is 1",
+        "GCD = x − 2"
+       ]
+      }
+     ],
+     "guided": "gen:algcd:3,-1,6",
+     "check": "gen:algcd:-5,-1,4",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.reasoning.proportional-check",
+   "title": "Proportional, not additive",
+   "family": "akresize",
+   "seed": [
+    1,
+    12,
+    11,
+    24
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "why_not_add",
+     "title": "Why adding goes wrong",
+     "kind": "conceptual",
+     "scope": {
+      "family": "akresize"
+     },
+     "screens": [
+      {
+       "title": "Why adding goes wrong",
+       "role": "strategy",
+       "instance": "gen:akresize:0,12,8,24",
+       "text": [
+        "A photo is 12 cm wide and 8 cm tall. Making it 24 cm wide by adding 12 cm to both sides would give 24 cm by 20 cm.",
+        "Then the height is no longer the same part of the width, so the picture is stretched or squashed.",
+        "Multiplying both sides by 24 ÷ 12 = 2 gives 24 cm by 16 cm. The width and the height change in the same ratio, so the shape is kept."
+       ],
+       "math": [
+        "Adding: 8 + 12 = 20, a stretched picture",
+        "The scale factor is 24 ÷ 12 = 2",
+        "Multiply: 8 × 2 = 16"
+       ]
+      },
+      {
+       "title": "When the scale factor is not a whole number",
+       "role": "strategy",
+       "instance": "gen:akresize:0,10,7,15",
+       "text": [
+        "A photo is 10 cm wide and 7 cm tall, and the copy is 15 cm wide. The scale factor is 15 ÷ 10 = 1.5: every length is 1.5 times as long.",
+        "So the height is 7 × 1.5 = 10.5 cm. Check: 10 × 1.5 = 15 gives the width back.",
+        "Adding would give 7 + 5 = 12 cm, the wrong shape."
+       ],
+       "math": [
+        "The scale factor is 15 ÷ 10 = 1.5",
+        "Multiply: 7 × 1.5 = 10.5",
+        "Check: 10 × 1.5 = 15",
+        "Adding: 7 + 5 = 12 is wrong"
+       ]
+      }
+     ],
+     "guided": "gen:akresize:1,12,6,15",
+     "check": "gen:akresize:0,6,4,9",
      "replaceTemplateStrategy": true
     }
    ]

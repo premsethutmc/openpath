@@ -125,10 +125,12 @@ learning: assumed: the first lesson on the slip's skill repairs it
  18 d40 recovery                           return       gen:ldiv:18,7 → 21 ✗ [computed: tables78] «126 ÷ 7 = ?» {multiplication-tables=independent long-division=exposure}
  19 d40 recovery→number.long-division      verify       gen:ldiv:65,7 → 68 ✗ [computed: tables78] «455 ÷ 7 = ?» {multiplication-tables=independent long-division=exposure}
  20 d40 recovery→number.long-division      chapter        «LESSON worked_steps» {multiplication-tables=independent long-division=exposure}
- 21 d40 recovery→number.long-division      guided       gen:ldiv:57,2 → 57 ✓ [computed: tables78] «114 ÷ 2 = ?» {multiplication-tables=independent long-division=guided}
- 22 d40 recovery→number.long-division      check        gen:ldiv:74,9 → 74 ✓ [computed: tables78] «666 ÷ 9 = ?» {multiplication-tables=independent long-division=guided}
- 23 d40 recovery                           return       gen:ldiv:18,7 → 21 ✗ [computed: tables78] «126 ÷ 7 = ?» {multiplication-tables=independent long-division=guided}
- 24 d40 recovery                           escalate       «This problem has been tried several times after the extra work, and it is still not coming out. That is not a » {multiplication-tables=independent long-division=guided}
+ 21 d40 recovery→number.long-division      guided       gen:ldiv:57,5 → 57 ✓ [computed: tables78] «285 ÷ 5 = ?» {multiplication-tables=independent long-division=guided}
+ 22 d40 recovery→number.long-division      check        gen:ldiv:80,9 → 78 ✗ [computed: tables78] «720 ÷ 9 = ?» {multiplication-tables=independent long-division=guided}
+ 23 d40 recovery→number.long-division      explore      gen:ldiv:90,5 → 90 ✓ [computed] «450 ÷ 5 = ?» {multiplication-tables=independent long-division=guided}
+ 24 d40 recovery→number.long-division      explore      gen:ldiv:56,5 → 56 ✓ [computed] «280 ÷ 5 = ?» {multiplication-tables=independent long-division=independent}
+ 25 d40 recovery                           return       gen:ldiv:18,7 → 21 ✗ [computed: tables78] «126 ÷ 7 = ?» {multiplication-tables=independent long-division=independent}
+ 26 d40 recovery                           escalate       «This problem has been tried several times after the extra work, and it is still not coming out. That is not a » {multiplication-tables=independent long-division=independent}
     end: terminal (escalate)
 
 ### S04 Times tables known on other facts: the exact fact 126 ÷ 7 needs is still asked

@@ -383,11 +383,11 @@ describe("a decimal product inside an area problem (written-numbers@1: decimal m
   });
   test("teaching scope: decimal multiplication and division only (not the rhombus, not fractions)", () => {
     expect(lessons(rows)).toEqual([DP]);
-    // after the lesson the slip is gone (the scripted assumption): 1.8 × 7.4 = 13.32 (18 × 74 = 1332) with help, then alone
-    // 0.9 × 80 = 72 and 0.2 × 67 = 13.4
+    // after the lesson the slip is gone (the scripted assumption): 12 × 0.55 = 6.6 (12 × 55 = 660, 2 places: 6.60) with help,
+    // then alone 66 × 0.45 = 29.7 (66 × 45 = 2970, 2 places: 29.70) and 0.2 × 67 = 13.4
     const lesson = rows.findIndex((r) => r.prompt.startsWith("LESSON"));
     const after = rows.slice(lesson + 1).filter((r) => r.qid && target(r.qid) === DP);
-    expect(after.map((r) => [question(r.qid!).prompt, r.response, r.right])).toEqual([["1.8 × 7.4 = ?", "13.32", true], ["0.9 × 80 = ?", "72", true], ["0.2 × 67 = ?", "13.4", true]]);
+    expect(after.map((r) => [question(r.qid!).prompt, r.response, r.right])).toEqual([["12 × 0.55 = ?", "6.6", true], ["66 × 0.45 = ?", "29.7", true], ["0.2 × 67 = ?", "13.4", true]]);
     // the first with help (guided, one hint), then the lesson's check and a practice question with no help
     expect(after.map((r) => [r.activity, r.hints ?? 0])).toEqual([["guided", 1], ["check", 0], ["practice", 0]]);
   });
