@@ -34,3 +34,16 @@ node --import tsx ../packages/learning/scripts/explanation-attribution.ts queue 
 
 The matched replay is a separate step. It compares current main and this queue-only change on Class 10,
 seed 2026, 14 problems per skill. It does not rewrite the owner’s existing learning-outcome scorecard.
+
+### Registry-only recheck after #564
+
+While the pinned comparison was running, main advanced to
+`e51d3b01935c3701375bb1b3df9fbbaeb52973fc`. I ran the corrected queue against that registry in a
+separate checkout with the same saved capture. It had **1,184** eligible rows, **35** in the historical
+tier and **30 of 33** actionable obsolete keys. The additional exclusion is
+`MATH.probability.sample-space#tree`: its replacement
+`sha256:48f08bfd90a0cb3f846debaf7a09f787cc216bbb1d48d26d0e2d75f2e1bf75c4` was approved in #564.
+This is an eligibility recheck, not a new recovery simulation and not a change to the original checkpoint.
+
+The capture guard rejects a replay with one question ID replaced, even if its grade, seed and case
+count are unchanged. The unchanged-capture artifacts regenerate byte for byte after this guard.

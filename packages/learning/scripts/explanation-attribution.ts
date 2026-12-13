@@ -198,7 +198,7 @@ else if (cmd === "queue") {
   const contents = current();
   const byId = new Map(contents.map((c) => [c.id, c]));
   const active = new Set(contents.map((c) => `${c.id}@${c.hash}`));
-  const registered = new Map(reg.entries.flatMap((e) => e.revisions.map((r) => [`${e.id}@${r.contentHash}`, r] as const)));
+  const registered = new Map<string, ExplanationRevision>(reg.entries.flatMap((e) => e.revisions.map((r) => [`${e.id}@${r.contentHash}`, r] as const)));
   const usesOf = (r: typeof rehearsal) => explanationUsage(r.pairs.map((p) => p.explanations), active);
   const usage = usesOf(rehearsal), auditUsage = usesOf(baseline);
   const keyOf = (p: typeof rehearsal.pairs[number]) => JSON.stringify([p.qid, p.slip]);
@@ -206,6 +206,8 @@ else if (cmd === "queue") {
   const baselineCases = new Map(baseline.pairs.map((p) => [keyOf(p), p.explanations]));
   if (baselineCases.size !== baseline.pairs.length || currentCases.size !== rehearsal.pairs.length)
     throw new Error("queue: duplicate simulated learner keys; cannot reconcile distinct learners");
+  if (baselineCases.size !== currentCases.size || [...baselineCases.keys()].some((key) => !currentCases.has(key)))
+    throw new Error("queue: rehearsal question-and-slip cases differ; use an exact matched cohort");
   // Keep one learner array per matched case. Do not add the distinct-learner counts from separate captures.
   // Revision-episode exposures from two distinct runs are additive; they are not unique cross-revision episodes.
   const sameCapture = rehearsal.digest === baseline.digest;
