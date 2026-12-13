@@ -37490,7 +37490,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "50cbfc70",
+   "contentHash": "3d016e88",
    "state": "draft",
    "history": [
     {
@@ -37555,6 +37555,14 @@
      "role": "engineer",
      "at": "2026-11-30T16:01:48.538Z",
      "contentHash": "50cbfc70",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-13T01:15:16.658Z",
+     "contentHash": "3d016e88",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -43633,7 +43641,7 @@
    "competency": "MATH.algebra.quadratic-discriminant",
    "origin": "synthesised",
    "author": "OpenPath (written with AI assistance; not educator-reviewed)",
-   "contentHash": "5cfcc983",
+   "contentHash": "1dc3051e",
    "state": "draft",
    "history": [
     {
@@ -43778,6 +43786,14 @@
      "role": "engineer",
      "at": "2026-12-13T00:49:38.308Z",
      "contentHash": "5cfcc983",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-13T01:15:16.658Z",
+     "contentHash": "1dc3051e",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
