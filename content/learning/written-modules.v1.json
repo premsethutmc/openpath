@@ -3839,8 +3839,10 @@
    "chapter": [
     {
      "title": "Enough information fixes a triangle",
+     "role": "concept",
+     "instance": "gen:cntri:1,6,7,8",
      "text": [
-      "A triangle is fixed (only its position can change) by any of these: three sides (SSS). Two sides and the angle between them (SAS). Two angles and the side between them (ASA). A right angle, the hypotenuse and one side (RHS).",
+      "A triangle is fixed (only its position can change) by any of these: three sides (SSS); two sides and the angle between them (SAS); two angles and the side between them (ASA); a right angle, the hypotenuse and one side (RHS).",
       "Three angles alone are not enough: they fix the shape but not the size."
      ],
      "math": [
@@ -3852,143 +3854,228 @@
      "tip": "Two sides and an angle that is NOT between them can give two different triangles, or none."
     },
     {
-     "title": "Worked: triangle PQR with PQ = 6 cm, QR = 5 cm, PR = 4 cm",
+     "title": "Worked: triangle ABC with AB = 6 cm, BC = 4 cm, CA = 5 cm",
+     "role": "concept",
+     "instance": "gen:cntri:1,6,4,5",
      "text": [
-      "Each step says what you do and, after the dash, why."
+      "Each step says what you do and, after the dash, why.",
+      "So to find C from A, open the compasses to 5 cm, the length of CA."
      ],
      "math": [
-      "0. Check: 4 + 5 = 9 > 6. — The two shorter sides beat the longest, so the triangle exists.",
-      "1. Draw PQ = 6 cm. — The base; the longest side is easiest.",
-      "2. Arc with centre P, radius 4 cm. — R is somewhere on it, because PR = 4 cm.",
-      "3. Arc with centre Q, radius 5 cm. — R is also on this arc, because QR = 5 cm.",
-      "4. The arcs cross at R; join PR and QR. — R is the only point (on this side) 4 cm from P and 5 cm from Q."
+      "0. Check: 4 + 5 = 9 > 6. — The two shorter sides together are longer than the longest, so the triangle exists.",
+      "1. Draw AB = 6 cm. — The base.",
+      "2. Arc with centre A, radius 5 cm. — C is somewhere on it, because CA = 5 cm.",
+      "3. Arc with centre B, radius 4 cm. — C is also on this arc, because BC = 4 cm.",
+      "4. The arcs cross at C; join CA and CB. — C is the only point (on this side) 5 cm from A and 4 cm from B."
      ],
-     "tip": "Match each radius to the right end: the 4 cm arc goes round P because PR = 4 cm.",
+     "tip": "Match each radius to the right end: the 5 cm arc goes round A because CA = 5 cm.",
      "widget": {
       "type": "diagram",
       "w": 320,
       "h": 200,
-      "says": "The base PQ of 6 cm, an arc of radius 4 cm from P and an arc of radius 5 cm from Q crossing at R, and R joined to P and Q.",
+      "says": "The base AB of 6 cm, an arc of radius 5 cm from A and an arc of radius 4 cm from B crossing at C, and C joined to A and B.",
       "parts": [
        {
         "p": "segment",
         "from": [
-         65.79,
-         158.3
+         60,
+         165
         ],
         "to": [
-         254.21,
-         158.3
+         240,
+         165
         ]
        },
        {
         "p": "arc",
         "at": [
-         65.79,
-         158.3
+         60,
+         165
         ],
-        "r": 125.62,
-        "from": 39.771133672187425,
-        "to": 71.77113367218743,
+        "r": 150,
+        "from": 27.4,
+        "to": 55.4,
         "accent": true
        },
        {
         "p": "arc",
         "at": [
-         254.21,
-         158.3
+         240,
+         165
         ],
-        "r": 157.02,
-        "from": 122.59037789072914,
-        "to": 154.59037789072914,
+        "r": 120,
+        "from": 108.2,
+        "to": 140.2,
         "accent": true
        },
        {
         "p": "segment",
         "from": [
-         65.79,
-         158.3
+         60,
+         165
         ],
         "to": [
-         136.45,
-         54.44
+         172.5,
+         65.78
         ]
        },
        {
         "p": "segment",
         "from": [
-         254.21,
-         158.3
+         240,
+         165
         ],
         "to": [
-         136.45,
-         54.44
+         172.5,
+         65.78
         ]
        },
        {
         "p": "point",
         "at": [
-         65.79,
-         158.3
+         60,
+         165
         ],
-        "label": "P",
+        "label": "A",
         "side": "w"
        },
        {
         "p": "point",
         "at": [
-         254.21,
-         158.3
+         240,
+         165
         ],
-        "label": "Q",
+        "label": "B",
         "side": "e"
        },
        {
         "p": "point",
         "at": [
-         136.45,
-         54.44
+         172.5,
+         65.78
         ],
-        "label": "R",
+        "label": "C",
         "side": "n"
        },
        {
         "p": "text",
         "at": [
-         160,
-         174
+         150,
+         181
         ],
         "s": "6 cm"
        },
        {
         "p": "text",
         "at": [
-         83.84,
-         100.09
+         94.25,
+         115.39
         ],
-        "s": "4 cm"
+        "s": "5 cm"
        },
        {
         "p": "text",
         "at": [
-         214.17,
-         100.09
+         228.25,
+         115.39
         ],
-        "s": "5 cm"
+        "s": "4 cm"
        }
       ]
      }
     },
     {
      "title": "When there is no triangle",
+     "role": "concept",
+     "instance": "gen:cntri:2,10,3,0",
      "text": [
-      "Try 3 cm, 4 cm and 8 cm. Draw the 8 cm base. Arcs of 3 cm and 4 cm from its ends cannot reach each other, because together they cover only 7 cm."
+      "Try 3 cm, 4 cm and 8 cm. Draw the 8 cm base. Arcs of 3 cm and 4 cm from its ends cannot reach each other, because together they cover only 7 cm.",
+      "So each side must be less than the sum of the other two. With sides of 10 cm and 3 cm, the third side must be less than 10 + 3 = 13 cm: at most 12 cm as a whole number."
      ],
      "math": [
       "3 + 4 = 7 < 8  ⇒  no triangle",
-      "Rule: each side is less than the sum of the other two."
+      "10 + 3 = 13, so the third side is at most 12 cm"
      ],
-     "tip": "Check before you construct: add the two shorter sides and compare with the longest."
+     "tip": "Check before you construct: add the two shorter sides and compare with the longest.",
+     "widget": {
+      "type": "diagram",
+      "w": 320,
+      "h": 170,
+      "says": "A base of 8 cm. An arc of radius 3 cm from the left end and an arc of radius 4 cm from the right end do not reach each other.",
+      "parts": [
+       {
+        "p": "segment",
+        "from": [
+         40,
+         140
+        ],
+        "to": [
+         280,
+         140
+        ]
+       },
+       {
+        "p": "arc",
+        "at": [
+         40,
+         140
+        ],
+        "r": 90,
+        "from": 5,
+        "to": 80,
+        "accent": true
+       },
+       {
+        "p": "arc",
+        "at": [
+         280,
+         140
+        ],
+        "r": 120,
+        "from": 100,
+        "to": 175,
+        "accent": true
+       },
+       {
+        "p": "point",
+        "at": [
+         40,
+         140
+        ]
+       },
+       {
+        "p": "point",
+        "at": [
+         280,
+         140
+        ]
+       },
+       {
+        "p": "text",
+        "at": [
+         160,
+         160
+        ],
+        "s": "8 cm"
+       },
+       {
+        "p": "text",
+        "at": [
+         85,
+         60
+        ],
+        "s": "3 cm"
+       },
+       {
+        "p": "text",
+        "at": [
+         230,
+         40
+        ],
+        "s": "4 cm"
+       }
+      ]
+     }
     }
    ],
    "diagnostics": [
@@ -4023,20 +4110,256 @@
      "needs": [],
      "screens": [
       {
-       "title": "SAS and ASA in order",
+       "title": "ASA: a side and the two angles at its ends",
+       "role": "strategy",
+       "instance": "gen:cntri:3,8,7,5",
        "text": [
-        "SAS: draw one side, make the given angle at one end, mark the second side along its arm, join.",
-        "ASA: draw the given side, make both angles at its two ends on the same side, and the arms meet at the third corner."
+        "Construct triangle ABC with AB = 8 cm, ∠A = 70° and ∠B = 50°. Draw AB = 8 cm first: it is the side between the two angles.",
+        "Make 70° at A and 50° at B, both on the same side of AB. The arms are rays that go on, so they cross: that point is C.",
+        "There is only one such point, so the triangle is fixed. The arms meet only if the two angles add up to less than 180°.",
+        "The angles of a triangle add up to 180°, so ∠C = 180° − 70° − 50° = 60°. A common slip is to take away only one angle: 180° − 70° = 110° is wrong."
        ],
        "math": [
-        "SAS (AB = 6, ∠A = 60°, AC = 4.5): AB, then 60° at A, then AC = 4.5 on the arm, then join BC",
-        "ASA (PQ = 6.5, ∠P = 40°, ∠Q = 110°): PQ, then 40° at P and 110° at Q on the same side, R where the arms meet"
+        "70° + 50° = 120°, less than 180°",
+        "∠C = 180° − 70° − 50° = 60°",
+        "Slip: 180° − 70° = 110° is wrong"
        ],
-       "tip": "In ASA the two angles must add to less than 180°, or the arms never meet."
+       "widget": {
+        "type": "diagram",
+        "w": 300,
+        "h": 210,
+        "says": "Base AB of 8 cm. At A an angle of 70° and at B an angle of 50° are made on the same side. Their arms meet at C.",
+        "parts": [
+         {
+          "p": "segment",
+          "from": [
+           40,
+           190
+          ],
+          "to": [
+           240,
+           190
+          ]
+         },
+         {
+          "p": "segment",
+          "from": [
+           40,
+           190
+          ],
+          "to": [
+           100.51,
+           23.76
+          ],
+          "accent": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           240,
+           190
+          ],
+          "to": [
+           100.51,
+           23.76
+          ],
+          "accent": true
+         },
+         {
+          "p": "arc",
+          "at": [
+           40,
+           190
+          ],
+          "r": 22,
+          "from": 0,
+          "to": 70
+         },
+         {
+          "p": "arc",
+          "at": [
+           240,
+           190
+          ],
+          "r": 22,
+          "from": 130,
+          "to": 180
+         },
+         {
+          "p": "text",
+          "at": [
+           78,
+           180
+          ],
+          "s": "70°"
+         },
+         {
+          "p": "text",
+          "at": [
+           200,
+           180
+          ],
+          "s": "50°"
+         },
+         {
+          "p": "text",
+          "at": [
+           140,
+           206
+          ],
+          "s": "8 cm"
+         },
+         {
+          "p": "point",
+          "at": [
+           40,
+           190
+          ],
+          "label": "A",
+          "side": "sw"
+         },
+         {
+          "p": "point",
+          "at": [
+           240,
+           190
+          ],
+          "label": "B",
+          "side": "se"
+         },
+         {
+          "p": "point",
+          "at": [
+           100.51,
+           23.76
+          ],
+          "label": "C",
+          "side": "n"
+         }
+        ]
+       }
+      },
+      {
+       "title": "SAS: two sides and the angle between them",
+       "role": "strategy",
+       "instance": "gen:cntri:3,8,7,5",
+       "text": [
+        "Construct triangle ABC with AB = 7 cm, ∠A = 50° and AC = 5 cm. Draw AB = 7 cm, then make 50° at A.",
+        "The angle fixes the direction of AC. Mark AC = 5 cm along that arm: its length fixes where C is.",
+        "Join C to B. Only one point is 5 cm from A in that direction, so these three facts fix exactly one triangle."
+       ],
+       "math": [
+        "AB = 7 cm, then 50° at A",
+        "AC = 5 cm along the arm",
+        "join BC"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 300,
+        "h": 200,
+        "says": "Base AB of 7 cm. An angle of 50° is made at A. AC = 5 cm is marked along its arm, and C is joined to B.",
+        "parts": [
+         {
+          "p": "segment",
+          "from": [
+           40,
+           180
+          ],
+          "to": [
+           250,
+           180
+          ]
+         },
+         {
+          "p": "segment",
+          "from": [
+           40,
+           180
+          ],
+          "to": [
+           136.42,
+           65.09
+          ]
+         },
+         {
+          "p": "segment",
+          "from": [
+           136.42,
+           65.09
+          ],
+          "to": [
+           250,
+           180
+          ],
+          "accent": true
+         },
+         {
+          "p": "arc",
+          "at": [
+           40,
+           180
+          ],
+          "r": 24,
+          "from": 0,
+          "to": 50
+         },
+         {
+          "p": "text",
+          "at": [
+           82,
+           170
+          ],
+          "s": "50°"
+         },
+         {
+          "p": "text",
+          "at": [
+           145.0,
+           196
+          ],
+          "s": "7 cm"
+         },
+         {
+          "p": "text",
+          "at": [
+           102.42,
+           118.55
+          ],
+          "s": "5 cm"
+         },
+         {
+          "p": "point",
+          "at": [
+           40,
+           180
+          ],
+          "label": "A",
+          "side": "sw"
+         },
+         {
+          "p": "point",
+          "at": [
+           250,
+           180
+          ],
+          "label": "B",
+          "side": "se"
+         },
+         {
+          "p": "point",
+          "at": [
+           136.42,
+           65.09
+          ],
+          "label": "C",
+          "side": "n"
+         }
+        ]
+       }
       }
      ],
-     "guided": "wm-tri-g2",
-     "check": "wr:tri:sas"
+     "guided": "gen:cntri:3,8,6,7",
+     "check": "gen:cntri:3,8,12,3"
     }
    ],
    "practice": [
@@ -4051,7 +4374,11 @@
     "wr:tri:rhs",
     "wm-tri-r1"
    ],
-   "probes": []
+   "probes": [],
+   "chapterRecheck": {
+    "guided": "gen:cntri:1,5,3,4",
+    "check": "gen:cntri:0,9,8,7"
+   }
   },
   {
    "competency": "MATH.reasoning.proof-intro",
@@ -4210,22 +4537,316 @@
      "needs": [],
      "screens": [
       {
-       "title": "Build the table",
+       "title": "Build the table, in order",
+       "role": "strategy",
+       "instance": "gen:amcrit:0,9,10",
        "text": [
-        "List the two triangles. Under them, write three pairs of equal parts, each with a reason. Name the criterion. Only then use CPCT for the part you want."
+        "In ΔABC and ΔPQR, BC = QR = 9 cm, CA = RP = 10 cm and AB = PQ = 11 cm. Write each fact as a statement with its reason, one per row.",
+        "Three pairs of sides are equal, so the criterion is SSS. Write it as its own row: ΔABC ≅ ΔPQR (SSS).",
+        "Only after that row can you say ∠A = ∠P, with the reason CPCT (matching parts of congruent triangles are equal).",
+        "Why this order: the angles are not known to be equal until the triangles are proved congruent. CPCT is a result of the criterion, so it comes after it."
        ],
        "math": [
-        "Statement | Reason",
-        "AB = AD | given",
-        "CB = CD | given",
-        "AC = AC | common",
-        "△ABC ≅ △ADC | SSS",
-        "∠BAC = ∠DAC | CPCT"
+        "BC = QR = 9 cm | given",
+        "CA = RP = 10 cm | given",
+        "AB = PQ = 11 cm | given",
+        "ΔABC ≅ ΔPQR | SSS",
+        "∠A = ∠P | CPCT"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 380,
+        "h": 150,
+        "says": "Two triangles ABC and PQR of the same shape and size. BC and QR have one tick, CA and RP two ticks, AB and PQ three ticks: the matching sides are equal.",
+        "parts": [
+         {
+          "p": "segment",
+          "from": [
+           152,
+           125
+          ],
+          "to": [
+           96.36,
+           32.43
+          ],
+          "ticks": 1
+         },
+         {
+          "p": "segment",
+          "from": [
+           96.36,
+           32.43
+          ],
+          "to": [
+           20,
+           125
+          ],
+          "ticks": 2
+         },
+         {
+          "p": "segment",
+          "from": [
+           20,
+           125
+          ],
+          "to": [
+           152,
+           125
+          ],
+          "ticks": 3
+         },
+         {
+          "p": "point",
+          "at": [
+           20,
+           125
+          ],
+          "label": "A",
+          "side": "sw"
+         },
+         {
+          "p": "point",
+          "at": [
+           152,
+           125
+          ],
+          "label": "B",
+          "side": "se"
+         },
+         {
+          "p": "point",
+          "at": [
+           96.36,
+           32.43
+          ],
+          "label": "C",
+          "side": "n"
+         },
+         {
+          "p": "segment",
+          "from": [
+           332,
+           125
+          ],
+          "to": [
+           276.36,
+           32.43
+          ],
+          "ticks": 1
+         },
+         {
+          "p": "segment",
+          "from": [
+           276.36,
+           32.43
+          ],
+          "to": [
+           200,
+           125
+          ],
+          "ticks": 2
+         },
+         {
+          "p": "segment",
+          "from": [
+           200,
+           125
+          ],
+          "to": [
+           332,
+           125
+          ],
+          "ticks": 3
+         },
+         {
+          "p": "point",
+          "at": [
+           200,
+           125
+          ],
+          "label": "P",
+          "side": "sw"
+         },
+         {
+          "p": "point",
+          "at": [
+           332,
+           125
+          ],
+          "label": "Q",
+          "side": "se"
+         },
+         {
+          "p": "point",
+          "at": [
+           276.36,
+           32.43
+          ],
+          "label": "R",
+          "side": "n"
+         }
+        ]
+       }
+      },
+      {
+       "title": "SAS: the angle must be between the two sides",
+       "role": "strategy",
+       "instance": "gen:amcrit:1,12,1",
+       "text": [
+        "BC = QR = 12 cm, ∠C = ∠R = 80° and CA = RP = 13 cm. The angle C is where the sides BC and CA meet: it is between them. So the criterion is SAS.",
+        "If the angle is not between the two sides, it is not SAS. CA = RP = 7 cm, AB = PQ = 6 cm and ∠C = ∠R = 45° is side, side and an angle at the wrong place.",
+        "Such facts can fit two different triangles, so they prove nothing. A common slip is to call them SAS: the answer is that the facts are not enough."
+       ],
+       "math": [
+        "∠C is between BC and CA: SAS",
+        "CA = RP = 7 cm, AB = PQ = 6 cm, ∠C = ∠R = 45°",
+        "∠C is not between CA and AB: not SAS, the facts are not enough"
        ]
+      },
+      {
+       "title": "Reasons you find yourself",
+       "role": "strategy",
+       "instance": "gen:amcrit:1,12,1",
+       "text": [
+        "Segments AB and CD cross at O, and O is the midpoint of both. Not every fact is given: some come from the figure.",
+        "AO = BO and CO = DO, because O is the midpoint of AB and of CD. ∠AOC = ∠BOD, because they are vertically opposite angles.",
+        "Why vertically opposite angles are equal: each one makes a straight angle with ∠AOD, so each is 180° − ∠AOD.",
+        "The angle at O is between AO and CO, and between BO and DO. So ΔAOC ≅ ΔBOD by SAS."
+       ],
+       "math": [
+        "AO = BO | O is the midpoint of AB",
+        "CO = DO | O is the midpoint of CD",
+        "∠AOC = ∠BOD | vertically opposite angles",
+        "∠AOC = 180° − ∠AOD = ∠BOD",
+        "ΔAOC ≅ ΔBOD | SAS"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 300,
+        "h": 200,
+        "says": "Segments AB and CD cross at O, the midpoint of both. AO and OB have one tick, CO and OD two ticks. AC and BD are joined, making triangles AOC and BOD. The angles AOC and BOD are opposite each other at O.",
+        "parts": [
+         {
+          "p": "segment",
+          "from": [
+           50,
+           50
+          ],
+          "to": [
+           150,
+           100
+          ],
+          "ticks": 1
+         },
+         {
+          "p": "segment",
+          "from": [
+           150,
+           100
+          ],
+          "to": [
+           250,
+           150
+          ],
+          "ticks": 1
+         },
+         {
+          "p": "segment",
+          "from": [
+           80,
+           160
+          ],
+          "to": [
+           150,
+           100
+          ],
+          "ticks": 2
+         },
+         {
+          "p": "segment",
+          "from": [
+           150,
+           100
+          ],
+          "to": [
+           220,
+           40
+          ],
+          "ticks": 2
+         },
+         {
+          "p": "segment",
+          "from": [
+           50,
+           50
+          ],
+          "to": [
+           80,
+           160
+          ]
+         },
+         {
+          "p": "segment",
+          "from": [
+           250,
+           150
+          ],
+          "to": [
+           220,
+           40
+          ]
+         },
+         {
+          "p": "point",
+          "at": [
+           50,
+           50
+          ],
+          "label": "A",
+          "side": "nw"
+         },
+         {
+          "p": "point",
+          "at": [
+           250,
+           150
+          ],
+          "label": "B",
+          "side": "se"
+         },
+         {
+          "p": "point",
+          "at": [
+           80,
+           160
+          ],
+          "label": "C",
+          "side": "sw"
+         },
+         {
+          "p": "point",
+          "at": [
+           220,
+           40
+          ],
+          "label": "D",
+          "side": "ne"
+         },
+         {
+          "p": "point",
+          "at": [
+           150,
+           100
+          ],
+          "label": "O",
+          "side": "e"
+         }
+        ]
+       }
       }
      ],
-     "guided": "wm-tpf-g1",
-     "check": "wm-tpf-c1"
+     "guided": "gen:amcrit:1,12,2",
+     "check": "gen:amcrit:5,5,4"
     },
     {
      "id": "work_backwards",

@@ -12190,6 +12190,689 @@
      "replaceTemplateStrategy": true
     }
    ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.geometry.transformations",
+   "title": "Reflecting a point in a mirror line on a grid",
+   "family": "aerefl",
+   "seed": [
+    0,
+    5,
+    0,
+    5
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [
+    {
+     "title": "Reflecting a point in a mirror line",
+     "role": "concept",
+     "instance": "gen:aerefl:0,6,3,7",
+     "text": [
+      "A mirror line works like a fold. The image is as far behind the line as the point is in front of it.",
+      "P is at (3, 7). The mirror line x = 6 goes straight up and down. P is 3 squares to the left of it.",
+      "So the image is 3 squares to the right of the line, at (9, 7). Only the first number changes."
+     ],
+     "math": [
+      "6 − 3 = 3 squares",
+      "6 + 3 = 9",
+      "The image is (9, 7)"
+     ],
+     "widget": {
+      "type": "diagram",
+      "w": 230,
+      "h": 210,
+      "says": "Squared paper with axes. The dashed mirror line x = 6 goes up and down. P is at (3, 7) and its image P′ is at (9, 7).",
+      "parts": [
+       {
+        "p": "segment",
+        "from": [
+         30,
+         190
+        ],
+        "to": [
+         206,
+         190
+        ],
+        "arrow": true
+       },
+       {
+        "p": "segment",
+        "from": [
+         30,
+         190
+        ],
+        "to": [
+         30,
+         14
+        ],
+        "arrow": true
+       },
+       {
+        "p": "segment",
+        "from": [
+         126,
+         190
+        ],
+        "to": [
+         126,
+         14
+        ],
+        "dashed": true
+       },
+       {
+        "p": "text",
+        "at": [
+         148,
+         18
+        ],
+        "s": "x = 6"
+       },
+       {
+        "p": "point",
+        "at": [
+         78,
+         78
+        ],
+        "label": "P",
+        "side": "nw"
+       },
+       {
+        "p": "point",
+        "at": [
+         174,
+         78
+        ],
+        "label": "P′",
+        "side": "ne",
+        "hollow": true
+       },
+       {
+        "p": "segment",
+        "from": [
+         78,
+         78
+        ],
+        "to": [
+         174,
+         78
+        ],
+        "accent": true,
+        "arrow": true
+       }
+      ]
+     }
+    },
+    {
+     "title": "Sliding a point",
+     "role": "concept",
+     "instance": "gen:aetrans:5,1,2,2",
+     "text": [
+      "A slide moves a point without turning or flipping it. Every point moves the same number of squares.",
+      "P is at (5, 1). Slide it 2 squares to the right and 2 squares up.",
+      "Add the squares moved right to the first number: 5 + 2 = 7. Add the squares moved up to the second number: 1 + 2 = 3.",
+      "So P moves to (7, 3). A move to the left or down is taken away instead."
+     ],
+     "math": [
+      "5 + 2 = 7",
+      "1 + 2 = 3",
+      "P moves to (7, 3)"
+     ]
+    },
+    {
+     "title": "Turning a point about O (from Class 7)",
+     "role": "concept",
+     "instance": "gen:aerot:1,2,2",
+     "text": [
+      "A half turn about the origin O(0, 0) sends a point straight through O to the other side, the same distance away.",
+      "P(1, 2) is 1 to the right of O and 2 up. After a half turn it is 1 to the left and 2 down: (−1, −2).",
+      "Flips, slides and turns all keep a shape the same size and shape."
+     ],
+     "math": [
+      "P(1, 2) → (−1, −2)"
+     ]
+    }
+   ],
+   "strategies": [
+    {
+     "id": "fold_grid",
+     "title": "Fold the grid paper",
+     "kind": "conceptual",
+     "scope": {
+      "family": "aerefl"
+     },
+     "screens": [
+      {
+       "title": "Fold along the mirror line",
+       "role": "strategy",
+       "instance": "gen:aerefl:0,6,3,8",
+       "text": [
+        "P is at (3, 8) and the mirror line is x = 6. Draw them on squared paper and fold the paper along the mirror line.",
+        "Press on P. Its mark on the other side is the image. Folding does not stretch the paper, so the image is as far from the fold as P is.",
+        "P is 6 − 3 = 3 squares to the left of the fold, so the image is 3 squares to the right: x = 6 + 3 = 9.",
+        "The fold x = 6 goes straight up and down, so P moves straight across. Its y stays 8. The image is (9, 8)."
+       ],
+       "math": [
+        "6 − 3 = 3 squares from the fold",
+        "6 + 3 = 9",
+        "y stays 8",
+        "The image is (9, 8)"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 230,
+        "h": 210,
+        "says": "Squared paper with axes. The dashed mirror line x = 6 goes up and down. P is at (3, 8) and its image P′ is at (9, 8), the same distance on the other side.",
+        "parts": [
+         {
+          "p": "segment",
+          "from": [
+           30,
+           190
+          ],
+          "to": [
+           206,
+           190
+          ],
+          "arrow": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           30,
+           190
+          ],
+          "to": [
+           30,
+           14
+          ],
+          "arrow": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           126,
+           190
+          ],
+          "to": [
+           126,
+           14
+          ],
+          "dashed": true
+         },
+         {
+          "p": "text",
+          "at": [
+           148,
+           18
+          ],
+          "s": "x = 6"
+         },
+         {
+          "p": "point",
+          "at": [
+           78,
+           62
+          ],
+          "label": "P",
+          "side": "nw"
+         },
+         {
+          "p": "point",
+          "at": [
+           174,
+           62
+          ],
+          "label": "P′",
+          "side": "ne",
+          "hollow": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           78,
+           62
+          ],
+          "to": [
+           174,
+           62
+          ],
+          "accent": true,
+          "arrow": true
+         }
+        ]
+       }
+      },
+      {
+       "title": "A fold that goes across",
+       "role": "strategy",
+       "instance": "gen:aerefl:1,4,4,6",
+       "text": [
+        "P is at (4, 6) and the mirror line is y = 4. This fold goes straight across, so P moves straight down and its x stays 4.",
+        "P is 6 − 4 = 2 squares above the fold, so the image is 2 squares below it: y = 4 − 2 = 2. The image is (4, 2).",
+        "A common slip is to change the wrong number. For a fold that goes across, only y changes; for one that goes up and down, only x changes."
+       ],
+       "math": [
+        "6 − 4 = 2 squares above",
+        "4 − 2 = 2",
+        "x stays 4",
+        "The image is (4, 2)"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 230,
+        "h": 210,
+        "says": "Squared paper with axes. The dashed mirror line y = 4 goes across. P is at (4, 6) and its image P′ is at (4, 2).",
+        "parts": [
+         {
+          "p": "segment",
+          "from": [
+           30,
+           190
+          ],
+          "to": [
+           206,
+           190
+          ],
+          "arrow": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           30,
+           190
+          ],
+          "to": [
+           30,
+           14
+          ],
+          "arrow": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           30,
+           126
+          ],
+          "to": [
+           206,
+           126
+          ],
+          "dashed": true
+         },
+         {
+          "p": "text",
+          "at": [
+           196,
+           118
+          ],
+          "s": "y = 4"
+         },
+         {
+          "p": "point",
+          "at": [
+           94,
+           94
+          ],
+          "label": "P",
+          "side": "nw"
+         },
+         {
+          "p": "point",
+          "at": [
+           94,
+           158
+          ],
+          "label": "P′",
+          "side": "ne",
+          "hollow": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           94,
+           94
+          ],
+          "to": [
+           94,
+           158
+          ],
+          "accent": true,
+          "arrow": true
+         }
+        ]
+       }
+      }
+     ],
+     "guided": "gen:aerefl:1,4,4,5",
+     "check": "gen:aerefl:0,8,7,9",
+     "replaceTemplateStrategy": true
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "scope": {
+      "family": "aerefl"
+     },
+     "screens": [
+      {
+       "title": "A common wrong answer",
+       "role": "misconception",
+       "instance": "gen:aerefl:1,6,7,8",
+       "text": [
+        "In the picture, the point P is at (7, 8) and the mirror line is y = 6. Reflect P in the mirror line. A common wrong answer is (5, 8).",
+        "The wrong coordinate was changed: a mirror line y = 6 goes across, so the point moves up or down and only y changes."
+       ],
+       "math": [
+        "Wrong: (5, 8) changes x"
+       ]
+      },
+      {
+       "title": "Solved correctly",
+       "role": "strategy",
+       "instance": "gen:aerefl:1,6,7,8",
+       "text": [
+        "The mirror line y = 6 goes across, so P moves straight down and x stays 7.",
+        "P is at y = 8, which is 8 − 6 = 2 above the line. The image is the same distance below it: y = 6 − 2 = 4.",
+        "So the image is (7, 4)."
+       ],
+       "math": [
+        "8 − 6 = 2 above the line",
+        "6 − 2 = 4",
+        "x stays 7",
+        "The image is (7, 4)"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 230,
+        "h": 210,
+        "says": "Squared paper with axes. The dashed mirror line y = 6 goes across. P is at (7, 8) and its image P′ is at (7, 4), 2 squares below the line.",
+        "parts": [
+         {
+          "p": "segment",
+          "from": [
+           30,
+           190
+          ],
+          "to": [
+           206,
+           190
+          ],
+          "arrow": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           30,
+           190
+          ],
+          "to": [
+           30,
+           14
+          ],
+          "arrow": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           30,
+           94
+          ],
+          "to": [
+           206,
+           94
+          ],
+          "dashed": true
+         },
+         {
+          "p": "text",
+          "at": [
+           196,
+           86
+          ],
+          "s": "y = 6"
+         },
+         {
+          "p": "point",
+          "at": [
+           142,
+           62
+          ],
+          "label": "P",
+          "side": "nw"
+         },
+         {
+          "p": "point",
+          "at": [
+           142,
+           126
+          ],
+          "label": "P′",
+          "side": "ne",
+          "hollow": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           142,
+           62
+          ],
+          "to": [
+           142,
+           126
+          ],
+          "accent": true,
+          "arrow": true
+         }
+        ]
+       }
+      }
+     ],
+     "guided": "gen:aerefl:1,3,2,1",
+     "check": "gen:aerefl:1,6,8,7",
+     "replaceTemplateStrategy": true
+    }
+   ],
+   "replaceTemplateChapter": true,
+   "chapterRecheck": {
+    "guided": "gen:aerefl:1,6,8,2",
+    "check": "gen:aerefl:1,5,6,7"
+   }
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.number.primes",
+   "title": "Listing the prime numbers in a range",
+   "family": "agprime",
+   "seed": [
+    34,
+    18
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "sieve",
+     "title": "Use a sieve",
+     "kind": "conceptual",
+     "scope": {
+      "family": "agprime"
+     },
+     "screens": [
+      {
+       "title": "Cross out the multiples",
+       "role": "strategy",
+       "instance": "gen:agprime:53,10",
+       "text": [
+        "List the prime numbers from 53 to 63. Write the numbers in a row, then cross out every number that has a small factor.",
+        "Cross out the multiples of 2: 54, 56, 58, 60 and 62. Then the multiples of 3: 57 = 3 × 19 and 63 = 3 × 21.",
+        "Then the multiples of 5: 55 = 5 × 11. The multiples of 7 here, 56 and 63, are crossed out already.",
+        "The numbers left are 53, 59 and 61. They are prime."
+       ],
+       "math": [
+        "÷ 2: 54, 56, 58, 60, 62",
+        "57 = 3 × 19, 63 = 3 × 21",
+        "55 = 5 × 11",
+        "Primes: 53, 59, 61"
+       ],
+       "widget": {
+        "type": "table",
+        "head": [
+         "53",
+         "54",
+         "55",
+         "56",
+         "57",
+         "58",
+         "59",
+         "60",
+         "61",
+         "62",
+         "63"
+        ],
+        "rows": [
+         [
+          "prime",
+          "÷ 2",
+          "÷ 5",
+          "÷ 2",
+          "÷ 3",
+          "÷ 2",
+          "prime",
+          "÷ 2",
+          "prime",
+          "÷ 2",
+          "÷ 3"
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Why 2, 3, 5 and 7 are enough",
+       "role": "strategy",
+       "instance": "gen:agprime:53,10",
+       "text": [
+        "A number that is not prime is a product of two smaller numbers. If both were 11 or more, the number would be at least 11 × 11 = 121.",
+        "So a number below 100 that is not prime has a factor of 10 or less. That factor is a multiple of 2, 3, 5 or 7, so the sieve catches it.",
+        "A common slip is to sieve only by 2 and 5. Then 57 = 3 × 19 looks prime, but it is not."
+       ],
+       "math": [
+        "11 × 11 = 121",
+        "below 100: a factor of 10 or less",
+        "factors to try: 2, 3, 5, 7",
+        "Slip: 57 = 3 × 19 is not prime"
+       ]
+      }
+     ],
+     "guided": "gen:agprime:62,18",
+     "check": "gen:agprime:77,13",
+     "replaceTemplateStrategy": true
+    },
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "agprime"
+     },
+     "screens": [
+      {
+       "title": "Test each number",
+       "role": "strategy",
+       "instance": "gen:agprime:24,13",
+       "text": [
+        "List the prime numbers from 24 to 37. Even numbers bigger than 2 can be divided by 2, so cross them out first.",
+        "Test each odd number. 25 = 5 × 5, 27 = 3 × 9, 33 = 3 × 11 and 35 = 5 × 7, so they are not prime.",
+        "Test 29: 29 ÷ 2, 29 ÷ 3 and 29 ÷ 5 all leave a remainder, and 7 × 4 = 28, so 29 ÷ 7 does too. 29 is prime.",
+        "31 and 37 pass the same tests. So the primes are 29, 31 and 37."
+       ],
+       "math": [
+        "25 = 5 × 5, 27 = 3 × 9, 33 = 3 × 11, 35 = 5 × 7",
+        "29: 3 × 9 = 27, 3 × 10 = 30, 7 × 4 = 28",
+        "31: 3 × 10 = 30, 7 × 4 = 28",
+        "37: 3 × 12 = 36, 7 × 5 = 35",
+        "Primes: 29, 31, 37"
+       ]
+      },
+      {
+       "title": "Do not skip 3 and 7",
+       "role": "strategy",
+       "instance": "gen:agprime:24,13",
+       "text": [
+        "A number that does not end in 0, 2, 4, 5, 6 or 8 can still have the factor 3 or 7.",
+        "A common slip is to try only 2 and 5. Then 27 and 33 look prime, but 27 = 3 × 9 and 33 = 3 × 11.",
+        "Try 2, 3, 5 and 7 every time. For numbers below 100 that is enough."
+       ],
+       "math": [
+        "last digit not 0, 2, 4, 5, 6 or 8",
+        "27 = 3 × 9",
+        "33 = 3 × 11",
+        "try 2, 3, 5 and 7 below 100"
+       ]
+      }
+     ],
+     "guided": "gen:agprime:53,14",
+     "check": "gen:agprime:56,15",
+     "replaceTemplateStrategy": true
+    },
+    {
+     "id": "rectangles",
+     "title": "Only one rectangle",
+     "kind": "conceptual",
+     "scope": {
+      "family": "agprime"
+     },
+     "screens": [
+      {
+       "title": "Squares in rows",
+       "role": "strategy",
+       "instance": "gen:agprime:8,10",
+       "text": [
+        "Put 15 squares in rows of 5. They make a rectangle with 3 rows. Rows × squares in a row = 15, so 3 × 5 = 15.",
+        "So a rectangle with more than one row shows a factor: 15 is not prime.",
+        "Try 13 squares. 2 rows leave 1 square over, and so do 3, 4, 5 and 6 rows. The only rectangle is 1 row of 13, so 13 is prime."
+       ],
+       "math": [
+        "3 × 5 = 15",
+        "13 = 2 × 6 + 1",
+        "13 = 3 × 4 + 1",
+        "13: only 1 row of 13"
+       ],
+       "widget": {
+        "type": "grid",
+        "rows": 3,
+        "cols": 5,
+        "shaded": 15
+       }
+      },
+      {
+       "title": "From 71 to 87",
+       "role": "strategy",
+       "instance": "gen:agprime:71,16",
+       "text": [
+        "List the primes from 71 to 87. Look for a rectangle for each number.",
+        "75 = 3 rows of 25, 77 = 7 rows of 11, 81 = 9 rows of 9, 85 = 5 rows of 17 and 87 = 3 rows of 29. The even numbers make 2 rows.",
+        "71, 73, 79 and 83 make only 1 row, so they are prime.",
+        "A common slip is to keep 77 because it is odd and does not end in 5. But 7 × 11 = 77."
+       ],
+       "math": [
+        "75 = 3 × 25, 77 = 7 × 11, 81 = 9 × 9",
+        "85 = 5 × 17, 87 = 3 × 29",
+        "Primes: 71, 73, 79, 83",
+        "Slip: 77 = 7 × 11 is not prime"
+       ]
+      }
+     ],
+     "guided": "gen:agprime:25,17",
+     "check": "gen:agprime:63,13",
+     "replaceTemplateStrategy": true
+    }
+   ]
   }
  ]
 }
