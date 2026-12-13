@@ -131,7 +131,7 @@ export function canonicalJson(v: unknown): string {
 export const explanationId = (competency: string, strategy: string) => `${competency}#${strategy}`;
 /** A module's concept section (its chapter), shown before or beside its explanations, reviewed as an explanation of its own. */
 export const CHAPTER = "chapter";
-export const chapterExplanation = (m: Module): Strategy => ({ id: CHAPTER, title: m.title, kind: "conceptual", needs: [], screens: m.chapter, guided: "", check: "" });
+export const chapterExplanation = (m: Module): Strategy => ({ id: CHAPTER, title: m.title, kind: "conceptual", needs: [], screens: m.chapter, guided: m.chapterRecheck?.guided ?? "", check: m.chapterRecheck?.check ?? "" });
 const questionText = (id: string) => { if (!id) return null; try { const q = question(id); return { prompt: q.prompt, answer: q.answer, options: q.options ?? null }; } catch { return null; } };
 /** The content a review covers: everything the learner is shown, and the guided and independent recheck questions with their text. */
 export const explanationContent = (competency: string, s: Strategy) => ({ competency, id: s.id, title: s.title, kind: s.kind, needs: s.needs, screens: s.screens, ...(s.scope !== undefined ? { scope: s.scope } : {}), ...(s.addresses !== undefined ? { addresses: s.addresses } : {}), guided: s.guided, check: s.check, recheck: { guided: questionText(s.guided), check: questionText(s.check) } });

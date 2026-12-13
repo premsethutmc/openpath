@@ -756,12 +756,387 @@
      "kind": "conceptual",
      "screens": [
       {
-       "title": "Crossings",
+       "title": "Where the curve meets the x-axis",
+       "instance": "gen:disc:2,3",
        "text": [
-        "y = x² + bx + c is a U-shaped curve. Two solutions: it crosses the x-axis twice. One: it just touches it. None: it stays above it. The discriminant tells you which, without drawing."
+        "The graph of y = x² + bx + c is a U-shaped curve. A solution of x² + bx + c = 0 is an x where y is 0: where the curve meets the x-axis.",
+        "So there are three cases. The curve crosses the axis twice (two solutions), just touches it (one), or stays above it (none).",
+        "The discriminant D = b² − 4c tells which, without drawing. The formula gives x = (−b ± √D) ÷ 2: D positive gives two values, D zero gives one, and D negative gives none, because a negative number has no real square root."
+       ],
+       "math": [
+        "D = b² − 4c",
+        "x = (−b ± √D) ÷ 2",
+        "D > 0: crosses twice, 2 solutions",
+        "D = 0: touches, 1 solution",
+        "D < 0: stays above, 0 solutions"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 420,
+        "h": 170,
+        "says": "Three U-shaped curves above a line for the x-axis. The first crosses the axis at two points (2 solutions), the second just touches it at one point (1 solution), the third stays above it (0 solutions).",
+        "parts": [
+         {
+          "p": "segment",
+          "from": [
+           10,
+           118
+          ],
+          "to": [
+           130,
+           118
+          ]
+         },
+         {
+          "p": "curve",
+          "points": [
+           [
+            16.8,
+            60.58
+           ],
+           [
+            22.12,
+            75.67
+           ],
+           [
+            27.44,
+            89.17
+           ],
+           [
+            32.76,
+            101.08
+           ],
+           [
+            38.08,
+            111.41
+           ],
+           [
+            43.4,
+            120.14
+           ],
+           [
+            48.72,
+            127.29
+           ],
+           [
+            54.04,
+            132.85
+           ],
+           [
+            59.36,
+            136.82
+           ],
+           [
+            64.68,
+            139.21
+           ],
+           [
+            70.0,
+            140.0
+           ],
+           [
+            75.32,
+            139.21
+           ],
+           [
+            80.64,
+            136.82
+           ],
+           [
+            85.96,
+            132.85
+           ],
+           [
+            91.28,
+            127.29
+           ],
+           [
+            96.6,
+            120.14
+           ],
+           [
+            101.92,
+            111.41
+           ],
+           [
+            107.24,
+            101.08
+           ],
+           [
+            112.56,
+            89.17
+           ],
+           [
+            117.88,
+            75.67
+           ],
+           [
+            123.2,
+            60.58
+           ]
+          ],
+          "accent": true
+         },
+         {
+          "p": "text",
+          "at": [
+           70,
+           158
+          ],
+          "s": "crosses twice: 2"
+         },
+         {
+          "p": "segment",
+          "from": [
+           150,
+           118
+          ],
+          "to": [
+           270,
+           118
+          ]
+         },
+         {
+          "p": "curve",
+          "points": [
+           [
+            156.8,
+            38.58
+           ],
+           [
+            162.12,
+            53.67
+           ],
+           [
+            167.44,
+            67.17
+           ],
+           [
+            172.76,
+            79.08
+           ],
+           [
+            178.08,
+            89.41
+           ],
+           [
+            183.4,
+            98.14
+           ],
+           [
+            188.72,
+            105.29
+           ],
+           [
+            194.04,
+            110.85
+           ],
+           [
+            199.36,
+            114.82
+           ],
+           [
+            204.68,
+            117.21
+           ],
+           [
+            210.0,
+            118.0
+           ],
+           [
+            215.32,
+            117.21
+           ],
+           [
+            220.64,
+            114.82
+           ],
+           [
+            225.96,
+            110.85
+           ],
+           [
+            231.28,
+            105.29
+           ],
+           [
+            236.6,
+            98.14
+           ],
+           [
+            241.92,
+            89.41
+           ],
+           [
+            247.24,
+            79.08
+           ],
+           [
+            252.56,
+            67.17
+           ],
+           [
+            257.88,
+            53.67
+           ],
+           [
+            263.2,
+            38.58
+           ]
+          ],
+          "accent": true
+         },
+         {
+          "p": "text",
+          "at": [
+           210,
+           158
+          ],
+          "s": "touches: 1"
+         },
+         {
+          "p": "segment",
+          "from": [
+           290,
+           118
+          ],
+          "to": [
+           410,
+           118
+          ]
+         },
+         {
+          "p": "curve",
+          "points": [
+           [
+            302.4,
+            32.42
+           ],
+           [
+            307.16,
+            44.5
+           ],
+           [
+            311.92,
+            55.31
+           ],
+           [
+            316.68,
+            64.85
+           ],
+           [
+            321.44,
+            73.11
+           ],
+           [
+            326.2,
+            80.11
+           ],
+           [
+            330.96,
+            85.83
+           ],
+           [
+            335.72,
+            90.28
+           ],
+           [
+            340.48,
+            93.46
+           ],
+           [
+            345.24,
+            95.36
+           ],
+           [
+            350.0,
+            96.0
+           ],
+           [
+            354.76,
+            95.36
+           ],
+           [
+            359.52,
+            93.46
+           ],
+           [
+            364.28,
+            90.28
+           ],
+           [
+            369.04,
+            85.83
+           ],
+           [
+            373.8,
+            80.11
+           ],
+           [
+            378.56,
+            73.11
+           ],
+           [
+            383.32,
+            64.85
+           ],
+           [
+            388.08,
+            55.31
+           ],
+           [
+            392.84,
+            44.5
+           ],
+           [
+            397.6,
+            32.42
+           ]
+          ],
+          "accent": true
+         },
+         {
+          "p": "text",
+          "at": [
+           350,
+           158
+          ],
+          "s": "stays above: 0"
+         }
+        ]
+       }
+      },
+      {
+       "title": "Work out D, then read the picture",
+       "instance": "gen:disc:2,3",
+       "text": [
+        "x² + 2x + 3 = 0: b = 2 and c = 3, so D = 2² − 4 × 3 = 4 − 12 = −8. D is negative, so the curve stays above the axis: 0 solutions.",
+        "x² − 4x + 4 = 0: b = −4 and c = 4. b² = (−4) × (−4) = 16, so D = 16 − 16 = 0. The curve just touches the axis: 1 solution."
+       ],
+       "math": [
+        "x² + 2x + 3: D = 2² − 4 × 3 = 4 − 12 = −8",
+        "−8 is negative: 0 solutions",
+        "x² − 4x + 4: D = (−4)² − 4 × 4 = 16 − 16 = 0",
+        "0: 1 solution"
+       ]
+      },
+      {
+       "title": "Keep the sign of c",
+       "instance": "gen:disc:2,-10",
+       "text": [
+        "x² + 2x − 10 = 0: here c = −10, so 4c = −40. Then D = 4 − (−40) = 4 + 40 = 44, which is positive: the curve crosses twice, 2 solutions.",
+        "A common slip is to drop the sign of c and work out 4 − 40 = −36. That gives the wrong answer 0 solutions."
+       ],
+       "math": [
+        "4c = 4 × (−10) = −40",
+        "D = 2² − 4c = 4 − (−40) = 4 + 40 = 44",
+        "44 is positive: 2 solutions",
+        "Slip: 4 − 40 = −36 gives 0 solutions: wrong"
        ]
       }
-     ]
+     ],
+     "guided": "gen:disc:2,9",
+     "check": "gen:disc:2,-16"
     },
     {
      "id": "careful_signs",
@@ -804,12 +1179,38 @@
      "kind": "prerequisite",
      "screens": [
       {
-       "title": "Two sign facts",
+       "title": "Taking away a negative in b² − 4ac",
        "text": [
-        "Taking away a negative number adds: 16 − (−20) = 36. And a square is never negative: (−4)² = 16."
+        "For x² + 4x − 5 = 0, a = 1, b = 4 and c = −5. The discriminant is b² − 4ac.",
+        "b² = 4 × 4 = 16. 4ac = 4 × 1 × (−5) = −20, a negative number, because c is negative.",
+        "So b² − 4ac = 16 − (−20). Taking away a negative number is the same as adding it: 16 − (−20) = 16 + 20 = 36.",
+        "36 is positive, so the equation has two different real solutions. (Zero would give one, and a negative number none.)"
+       ],
+       "math": [
+        "a = 1, b = 4, c = −5",
+        "b² = 4 × 4 = 16",
+        "4ac = 4 × 1 × (−5) = −20",
+        "b² − 4ac = 16 − (−20) = 16 + 20 = 36",
+        "36 is positive: 2 solutions"
+       ]
+      },
+      {
+       "title": "Squaring a negative b",
+       "text": [
+        "For x² − 4x − 5 = 0, b = −4. b² means (−4) × (−4). A negative times a negative is positive, so b² = 16, the same as before.",
+        "A square is never negative. A common slip is to write (−4)² = −16. Then −16 − (−20) = 4, which only happens to be positive here.",
+        "For x² − 10x + 20 = 0 the same slip would give −100 − 80 = −180 and 'no solutions'. The right value is 100 − 80 = 20: two solutions."
+       ],
+       "math": [
+        "(−4)² = (−4) × (−4) = 16",
+        "Slip: (−4)² = −16 is wrong",
+        "x² − 10x + 20: b² − 4ac = 100 − 80 = 20",
+        "Slip: −100 − 80 = −180: wrong"
        ]
       }
-     ]
+     ],
+     "guided": "gen:disc:1,-12",
+     "check": "gen:disc:-6,6"
     }
    ]
   },
@@ -6851,6 +7252,177 @@
      ],
      "guided": "gen:amshell:2,1,1",
      "check": "gen:amshell:3,1,0"
+    },
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "amcone"
+     },
+     "screens": [
+      {
+       "title": "Slant height: a hidden right triangle",
+       "role": "strategy",
+       "instance": "gen:amcone:0,3,0,0",
+       "text": [
+        "A cone has base radius 9 cm and height 12 cm. The height goes straight down from the tip to the centre of the base, at a right angle to the base.",
+        "So the height, the radius and the slant height l make a right-angled triangle, with l the longest side.",
+        "By Pythagoras, l² = 9² + 12² = 81 + 144 = 225, so l = 15 cm."
+       ],
+       "math": [
+        "l² = r² + h²",
+        "l² = 9² + 12² = 81 + 144 = 225",
+        "l = √225 = 15"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 260,
+        "h": 220,
+        "says": "A cone standing on its base. The height goes straight up from the centre of the base to the tip, the radius goes from the centre to the edge of the base, and the slant height goes from the tip to the edge. Height and radius meet at a right angle.",
+        "parts": [
+         {
+          "p": "segment",
+          "from": [
+           130,
+           20
+          ],
+          "to": [
+           40,
+           180
+          ]
+         },
+         {
+          "p": "segment",
+          "from": [
+           130,
+           20
+          ],
+          "to": [
+           220,
+           180
+          ],
+          "accent": true
+         },
+         {
+          "p": "ellipse",
+          "at": [
+           130,
+           180
+          ],
+          "rx": 90,
+          "ry": 22
+         },
+         {
+          "p": "segment",
+          "from": [
+           130,
+           20
+          ],
+          "to": [
+           130,
+           180
+          ],
+          "dashed": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           130,
+           180
+          ],
+          "to": [
+           220,
+           180
+          ],
+          "dashed": true
+         },
+         {
+          "p": "right",
+          "at": [
+           130,
+           180
+          ],
+          "a": [
+           130,
+           20
+          ],
+          "b": [
+           220,
+           180
+          ]
+         },
+         {
+          "p": "text",
+          "at": [
+           118,
+           105
+          ],
+          "s": "h"
+         },
+         {
+          "p": "text",
+          "at": [
+           175,
+           196
+          ],
+          "s": "r"
+         },
+         {
+          "p": "text",
+          "at": [
+           190,
+           95
+          ],
+          "s": "l",
+          "accent": true
+         },
+         {
+          "p": "point",
+          "at": [
+           130,
+           20
+          ]
+         }
+        ]
+       }
+      },
+      {
+       "title": "Curved surface area = πrl",
+       "role": "strategy",
+       "instance": "gen:amcone:0,7,1,1",
+       "text": [
+        "Radius 28 cm, height 21 cm, π = 22/7. First l: l² = 28² + 21² = 784 + 441 = 1225, so l = 35 cm.",
+        "Cut the curved surface along a slant line and open it out: it is part of a circle of radius l. Its curved edge is the base's edge, 2πr long, out of a full edge of 2πl.",
+        "So its area is 2πr ÷ 2πl of the whole circle πl², which is πrl. Here 22/7 × 28 × 35 = 22 × 4 × 35 = 3080 cm²."
+       ],
+       "math": [
+        "l² = 28² + 21² = 784 + 441 = 1225, l = 35",
+        "curved area = πrl",
+        "22/7 × 28 × 35 = 22 × 4 × 35 = 3080"
+       ]
+      },
+      {
+       "title": "Total surface area = πr(l + r)",
+       "role": "strategy",
+       "instance": "gen:amcone:0,9,1,2",
+       "text": [
+        "Radius 36 cm, height 27 cm, π = 3.14. l² = 36² + 27² = 1296 + 729 = 2025, so l = 45 cm.",
+        "The total surface is the curved part and the circle at the bottom: πrl + πr² = πr(l + r).",
+        "So the total is 3.14 × 36 × (45 + 36) = 3.14 × 36 × 81 = 9156.24 cm².",
+        "A common slip is to use the height in place of the slant height: 3.14 × 36 × (27 + 36) = 7121.52, which is wrong."
+       ],
+       "math": [
+        "l² = 36² + 27² = 1296 + 729 = 2025, l = 45",
+        "total = πrl + πr² = πr(l + r)",
+        "3.14 × 36 × 81 = 9156.24",
+        "Slip: 3.14 × 36 × 63 = 7121.52 is wrong"
+       ]
+      }
+     ],
+     "guided": "gen:amcone:1,4,1,2",
+     "check": "gen:amcone:1,3,1,2",
+     "replaceTemplateStrategy": true
     }
    ]
   },
@@ -8087,6 +8659,54 @@
      "guided": "gen:alsys:2,-4,2,-1,-5,-3",
      "check": "gen:alsys:2,1,3,2,0,4",
      "replaceTemplateStrategy": true
+    },
+    {
+     "id": "substitution",
+     "title": "Substitution",
+     "kind": "procedural",
+     "scope": {
+      "family": "alsys"
+     },
+     "screens": [
+      {
+       "title": "Make x the subject of one equation",
+       "role": "strategy",
+       "instance": "gen:alsys:1,-3,2,1,-4,-5",
+       "text": [
+        "Solve x − 3y = 11 and 2x + y = −13. The first equation has x on its own, so make x the subject of it.",
+        "Add 3y to both sides of x − 3y = 11. Doing the same to both sides keeps it true, so x = 11 + 3y.",
+        "Both equations are about the same x and y. So in the second equation, x is the same number as 11 + 3y."
+       ],
+       "math": [
+        "x − 3y = 11",
+        "Add 3y to both sides: x = 11 + 3y"
+       ]
+      },
+      {
+       "title": "Put it into the other equation, then back",
+       "role": "strategy",
+       "instance": "gen:alsys:1,-3,2,1,-4,-5",
+       "text": [
+        "Replace x in 2x + y = −13 by (11 + 3y). Now the equation has only y, so it can be solved.",
+        "Multiply out the bracket: 2 × 11 = 22 and 2 × 3y = 6y. Then 22 + 6y + y = −13, so 7y = −35 and y = −5.",
+        "Put y = −5 back into x = 11 + 3y to find x. Then check the pair in both equations.",
+        "A common slip is to multiply only the 11 by 2. That gives 22 + 3y + y = −13, so 4y = −35, which is wrong."
+       ],
+       "math": [
+        "2(11 + 3y) + y = −13",
+        "22 + 6y + y = −13",
+        "7y = −13 − 22 = −35, so y = −35 ÷ 7 = −5",
+        "x = 11 + 3 × (−5) = 11 − 15 = −4",
+        "Check the first: −4 − 3 × (−5) = −4 + 15 = 11",
+        "Check the second: 2 × (−4) + (−5) = −8 − 5 = −13",
+        "The solution is (−4, −5)",
+        "Slip: 22 + 3y + y = −13 gives 4y = −35: wrong"
+       ]
+      }
+     ],
+     "guided": "gen:alsys:1,-2,2,-1,-2,3",
+     "check": "gen:alsys:1,-2,3,1,1,-4",
+     "replaceTemplateStrategy": true
     }
    ]
   },
@@ -8373,6 +8993,115 @@
      ],
      "guided": "gen:aocart:6,7,2",
      "check": "gen:aocart:4,5,2",
+     "replaceTemplateStrategy": true
+    },
+    {
+     "id": "grid",
+     "title": "Draw the pairs as a grid",
+     "kind": "conceptual",
+     "scope": {
+      "family": "aocart"
+     },
+     "screens": [
+      {
+       "title": "A down the side, B along the top",
+       "role": "strategy",
+       "instance": "gen:aocart:3,4,0",
+       "text": [
+        "A = {1, 2, 3} and B = {p, q, r, s}. A pair in A × B has an element of A first and an element of B second.",
+        "Put A down the side and B along the top. Each cell is one pair: row 1, column p is (1, p).",
+        "Every pair is in exactly one cell, and every cell is a pair. There are 3 rows and 4 columns, so 3 × 4 = 12 cells: n(A × B) = 12.",
+        "A common slip is to add: 3 + 4 = 7. That counts the elements, not the pairs."
+       ],
+       "math": [
+        "3 rows, 4 columns",
+        "n(A × B) = 3 × 4 = 12",
+        "Slip: 3 + 4 = 7 is wrong"
+       ],
+       "widget": {
+        "type": "table",
+        "head": [
+         "",
+         "p",
+         "q",
+         "r",
+         "s"
+        ],
+        "rows": [
+         [
+          "1",
+          "(1, p)",
+          "(1, q)",
+          "(1, r)",
+          "(1, s)"
+         ],
+         [
+          "2",
+          "(2, p)",
+          "(2, q)",
+          "(2, r)",
+          "(2, s)"
+         ],
+         [
+          "3",
+          "(3, p)",
+          "(3, q)",
+          "(3, r)",
+          "(3, s)"
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Going back: how many columns?",
+       "role": "strategy",
+       "instance": "gen:aocart:4,3,2",
+       "text": [
+        "A = {1, 2, 3, 4} and n(A × B) = 12. The grid has 4 rows, one for each element of A, and 12 cells in all.",
+        "Each row has one cell for each element of B. So the number of columns is 12 ÷ 4 = 3, and n(B) = 3.",
+        "A common slip is to take away: 12 − 4 = 8. The cells are rows times columns, so divide."
+       ],
+       "math": [
+        "4 rows, 12 cells",
+        "columns = 12 ÷ 4 = 3",
+        "n(B) = 3",
+        "Slip: 12 − 4 = 8 is wrong"
+       ]
+      },
+      {
+       "title": "A relation is a choice of cells",
+       "role": "strategy",
+       "instance": "gen:aocart:2,1,1",
+       "text": [
+        "A relation from A to B is any set of pairs from A × B: tick some cells and leave the rest.",
+        "With A = {1, 2} and B = {p}, the grid has 2 cells: (1, p) and (2, p). Each cell is ticked or not: 2 choices, then 2 choices.",
+        "So there are 2 × 2 = 4 relations: none ticked, only (1, p), only (2, p), or both."
+       ],
+       "math": [
+        "cells: (1, p), (2, p)",
+        "2 × 2 = 4 relations"
+       ],
+       "widget": {
+        "type": "table",
+        "head": [
+         "",
+         "p"
+        ],
+        "rows": [
+         [
+          "1",
+          "(1, p)"
+         ],
+         [
+          "2",
+          "(2, p)"
+         ]
+        ]
+       }
+      }
+     ],
+     "guided": "gen:aocart:5,7,2",
+     "check": "gen:aocart:3,8,0",
      "replaceTemplateStrategy": true
     }
    ]
@@ -9058,6 +9787,271 @@
      "guided": "gen:aosetop:10,3,2,2",
      "check": "gen:aosetop:20,5,3,2",
      "replaceTemplateStrategy": true
+    },
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "aosetop"
+     },
+     "screens": [
+      {
+       "title": "What ∪, ∩, − and ′ mean",
+       "role": "strategy",
+       "instance": "gen:aosetop:13,3,4,0",
+       "text": [
+        "U = {1, 2, …, 13} is the set of everything we are talking about. A is the multiples of 3 and B is the multiples of 4: A = {3, 6, 9, 12} and B = {4, 8, 12}.",
+        "A ∪ B (A union B) holds every element that is in A or in B or in both. Each element is written once, so 12 appears once.",
+        "A ∩ B holds the elements in both: {12}. A − B holds those in A but not in B: {3, 6, 9}.",
+        "A′ (the complement of A) holds the elements of U that are not in A."
+       ],
+       "math": [
+        "A = {3, 6, 9, 12}",
+        "B = {4, 8, 12}",
+        "A ∪ B = {3, 4, 6, 8, 9, 12}",
+        "A ∩ B = {12}",
+        "A − B = {3, 6, 9}"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 420,
+        "h": 260,
+        "says": "A Venn diagram: circles A and B in a box U. A only holds 3, 6 and 9; the middle holds 12; B only holds 4 and 8; outside both are 1, 2, 5, 7, 10, 11 and 13.",
+        "parts": [
+         {
+          "p": "polygon",
+          "points": [
+           [
+            5,
+            5
+           ],
+           [
+            415,
+            5
+           ],
+           [
+            415,
+            255
+           ],
+           [
+            5,
+            255
+           ]
+          ]
+         },
+         {
+          "p": "circle",
+          "at": [
+           150,
+           120
+          ],
+          "r": 90
+         },
+         {
+          "p": "circle",
+          "at": [
+           270,
+           120
+          ],
+          "r": 90
+         },
+         {
+          "p": "text",
+          "at": [
+           22,
+           24
+          ],
+          "s": "U"
+         },
+         {
+          "p": "text",
+          "at": [
+           70,
+           34
+          ],
+          "s": "A"
+         },
+         {
+          "p": "text",
+          "at": [
+           350,
+           34
+          ],
+          "s": "B"
+         },
+         {
+          "p": "text",
+          "at": [
+           105,
+           125
+          ],
+          "s": "3, 6, 9"
+         },
+         {
+          "p": "text",
+          "at": [
+           210,
+           125
+          ],
+          "s": "12",
+          "accent": true
+         },
+         {
+          "p": "text",
+          "at": [
+           315,
+           125
+          ],
+          "s": "4, 8"
+         },
+         {
+          "p": "text",
+          "at": [
+           210,
+           240
+          ],
+          "s": "1, 2, 5, 7, 10, 11, 13"
+         }
+        ]
+       }
+      },
+      {
+       "title": "(A ∪ B)′: first the union, then what is left",
+       "role": "strategy",
+       "instance": "gen:aosetop:17,3,2,4",
+       "text": [
+        "U = {1, 2, …, 17}, A is the multiples of 3 and B is the multiples of 2. Write A and B in roster form first.",
+        "Then write A ∪ B: everything in A or B. Go through 1 to 17 in order so nothing is missed.",
+        "(A ∪ B)′ is everything in U that is not in A ∪ B: the numbers that are in neither A nor B.",
+        "A common slip is to stop at A ∪ B. The dash ′ asks for what is left over, not the union itself."
+       ],
+       "math": [
+        "A = {3, 6, 9, 12, 15}",
+        "B = {2, 4, 6, 8, 10, 12, 14, 16}",
+        "A ∪ B = {2, 3, 4, 6, 8, 9, 10, 12, 14, 15, 16}",
+        "(A ∪ B)′ = {1, 5, 7, 11, 13, 17}",
+        "Slip: giving A ∪ B is wrong"
+       ]
+      }
+     ],
+     "guided": "gen:aosetop:12,3,5,4",
+     "check": "gen:aosetop:16,3,4,4",
+     "replaceTemplateStrategy": true
+    },
+    {
+     "id": "table",
+     "title": "Membership table",
+     "kind": "conceptual",
+     "scope": {
+      "family": "aosetop"
+     },
+     "screens": [
+      {
+       "title": "One row for each element",
+       "role": "strategy",
+       "instance": "gen:aosetop:10,3,5,4",
+       "text": [
+        "U = {1, 2, …, 10}, A is the multiples of 3 and B is the multiples of 5. Make a table with one row for each element of U.",
+        "In each row write yes or no for 'in A?' and 'in B?'. 3, 6 and 9 are in A; 5 and 10 are in B.",
+        "(A ∪ B)′ means not in A ∪ B. An element is in A ∪ B if it has at least one yes, so it is in (A ∪ B)′ only when both answers are no.",
+        "Read down the last column: the rows with no and no are 1, 2, 4, 7 and 8."
+       ],
+       "math": [
+        "A = {3, 6, 9}, B = {5, 10}",
+        "no and no: 1, 2, 4, 7, 8",
+        "(A ∪ B)′ = {1, 2, 4, 7, 8}"
+       ],
+       "widget": {
+        "type": "table",
+        "head": [
+         "x",
+         "in A?",
+         "in B?",
+         "in (A ∪ B)′?"
+        ],
+        "rows": [
+         [
+          1,
+          "no",
+          "no",
+          "yes"
+         ],
+         [
+          2,
+          "no",
+          "no",
+          "yes"
+         ],
+         [
+          3,
+          "yes",
+          "no",
+          "no"
+         ],
+         [
+          4,
+          "no",
+          "no",
+          "yes"
+         ],
+         [
+          5,
+          "no",
+          "yes",
+          "no"
+         ],
+         [
+          6,
+          "yes",
+          "no",
+          "no"
+         ],
+         [
+          7,
+          "no",
+          "no",
+          "yes"
+         ],
+         [
+          8,
+          "no",
+          "no",
+          "yes"
+         ],
+         [
+          9,
+          "yes",
+          "no",
+          "no"
+         ],
+         [
+          10,
+          "no",
+          "yes",
+          "no"
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Other columns from the same two answers",
+       "role": "strategy",
+       "instance": "gen:aosetop:10,3,5,4",
+       "text": [
+        "The same two answers give every other set. A ∪ B: at least one yes. A ∩ B: yes and yes. A − B: yes for A and no for B.",
+        "A common slip is to take the rows with a no in either column. Then 3 (no for B) and 5 (no for A) would be put in (A ∪ B)′, which is wrong."
+       ],
+       "math": [
+        "A ∪ B = {3, 5, 6, 9, 10}",
+        "A − B = {3, 6, 9}",
+        "Slip: 3 and 5 are not in (A ∪ B)′"
+       ]
+      }
+     ],
+     "guided": "gen:aosetop:11,4,3,4",
+     "check": "gen:aosetop:14,5,2,4",
+     "replaceTemplateStrategy": true
     }
    ]
   },
@@ -9117,6 +10111,185 @@
      ],
      "guided": "gen:cdist:-6,0,2,-6",
      "check": "gen:cdist:0,-6,5,6",
+     "replaceTemplateStrategy": true
+    },
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "cdist"
+     },
+     "screens": [
+      {
+       "title": "Across and up make a right-angled triangle",
+       "role": "strategy",
+       "instance": "gen:cdist:-6,0,6,5",
+       "text": [
+        "Find the distance between (−6, 0) and (6, 5). Go across from (−6, 0) to (6, 0): 6 − (−6) = 12 units.",
+        "Then go up from (6, 0) to (6, 5): 5 − 0 = 5 units. Across and up meet at a right angle.",
+        "So across and up are the two shorter sides of a right-angled triangle, and the distance is its longest side.",
+        "By Pythagoras, distance² = 12² + 5² = 144 + 25 = 169, so the distance is √169 = 13."
+       ],
+       "math": [
+        "across = 6 − (−6) = 12",
+        "up = 5 − 0 = 5",
+        "distance² = 12² + 5² = 144 + 25 = 169",
+        "distance = √169 = 13"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 300,
+        "h": 170,
+        "says": "Coordinate axes with the points (−6, 0) and (6, 5). A dashed line goes across from (−6, 0) to (6, 0), 12 units, and a dashed line goes up from (6, 0) to (6, 5), 5 units, with a right angle where they meet. The distance is the slanted side joining the two points.",
+        "parts": [
+         {
+          "p": "segment",
+          "from": [
+           24,
+           135
+          ],
+          "to": [
+           276,
+           135
+          ],
+          "arrow": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           150,
+           153
+          ],
+          "to": [
+           150,
+           27
+          ],
+          "arrow": true
+         },
+         {
+          "p": "text",
+          "at": [
+           270,
+           151
+          ],
+          "s": "x"
+         },
+         {
+          "p": "text",
+          "at": [
+           162,
+           33
+          ],
+          "s": "y"
+         },
+         {
+          "p": "segment",
+          "from": [
+           42,
+           135
+          ],
+          "to": [
+           258,
+           135
+          ],
+          "dashed": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           258,
+           135
+          ],
+          "to": [
+           258,
+           45
+          ],
+          "dashed": true
+         },
+         {
+          "p": "right",
+          "at": [
+           258,
+           135
+          ],
+          "a": [
+           42,
+           135
+          ],
+          "b": [
+           258,
+           45
+          ]
+         },
+         {
+          "p": "segment",
+          "from": [
+           42,
+           135
+          ],
+          "to": [
+           258,
+           45
+          ],
+          "accent": true
+         },
+         {
+          "p": "point",
+          "at": [
+           42,
+           135
+          ],
+          "label": "(−6, 0)",
+          "side": "sw"
+         },
+         {
+          "p": "point",
+          "at": [
+           258,
+           45
+          ],
+          "label": "(6, 5)",
+          "side": "ne"
+         },
+         {
+          "p": "text",
+          "at": [
+           190,
+           149
+          ],
+          "s": "12"
+         },
+         {
+          "p": "text",
+          "at": [
+           272,
+           90.0
+          ],
+          "s": "5"
+         }
+        ]
+       }
+      },
+      {
+       "title": "Square, add, then take the square root",
+       "role": "strategy",
+       "instance": "gen:cdist:-6,2,6,-3",
+       "text": [
+        "Between (−6, 2) and (6, −3): across 6 − (−6) = 12, and down 2 − (−3) = 5. Going down is still a side of length 5.",
+        "12² + 5² = 169 again, so the distance is 13.",
+        "A common slip is to add across and up: 12 + 5 = 17. The slanted side is shorter than the two sides together, so 17 is too long."
+       ],
+       "math": [
+        "across = 12, down = 2 − (−3) = 5",
+        "12² + 5² = 144 + 25 = 169",
+        "√169 = 13",
+        "Slip: 12 + 5 = 17 is wrong"
+       ]
+      }
+     ],
+     "guided": "gen:cdist:-6,-3,6,6",
+     "check": "gen:cdist:-3,-3,3,5",
      "replaceTemplateStrategy": true
     }
    ]
@@ -9180,6 +10353,56 @@
      ],
      "guided": "gen:alsum:0,14",
      "check": "gen:alsum:0,23",
+     "replaceTemplateStrategy": true
+    },
+    {
+     "id": "pairs",
+     "title": "Pair the ends (Gauss)",
+     "kind": "conceptual",
+     "scope": {
+      "family": "alsum"
+     },
+     "screens": [
+      {
+       "title": "1 + 2 + … + 24: forwards and backwards",
+       "role": "strategy",
+       "instance": "gen:alsum:0,24",
+       "text": [
+        "Find 1 + 2 + 3 + … + 24. Write the sum forwards, and under it write the same sum backwards.",
+        "Add each column: 1 + 24 = 25, 2 + 23 = 25, 3 + 22 = 25. Every column adds to 25, because the top goes up by 1 when the bottom goes down by 1.",
+        "There are 24 columns of 25, so the two rows together make 24 × 25 = 600. That is the sum twice.",
+        "So the sum is half of that: 600 ÷ 2 = 300. In general 1 + 2 + … + n = n(n + 1) ÷ 2.",
+        "A common slip is to stop at 600. Both rows were added, so 600 is twice the sum: halve it."
+       ],
+       "math": [
+        "1 + 24 = 25, 2 + 23 = 25, 3 + 22 = 25",
+        "24 × 25 = 600",
+        "600 ÷ 2 = 300",
+        "1 + 2 + … + n = n(n + 1) ÷ 2",
+        "The sum is 300",
+        "Slip: stopping at 600 is wrong"
+       ]
+      },
+      {
+       "title": "Odd numbers: count the terms first",
+       "role": "strategy",
+       "instance": "gen:alsum:1,10",
+       "text": [
+        "Find 1 + 3 + 5 + … + 19. First count the terms: adding 1 and halving turns 1, 3, 5, … into 1, 2, 3, …, so 19 is term (19 + 1) ÷ 2 = 10.",
+        "Pair the ends again: 1 + 19 = 20, 3 + 17 = 20, and so on. There are 10 columns of 20, which is 200: the sum twice.",
+        "So the sum is 200 ÷ 2 = 100. That is 10 × 10: the sum of the first n odd numbers is always n × n, because each column is 2n and there are n of them, halved."
+       ],
+       "math": [
+        "n = (19 + 1) ÷ 2 = 10",
+        "1 + 19 = 20, 3 + 17 = 20",
+        "10 × 20 = 200",
+        "200 ÷ 2 = 100 = 10 × 10",
+        "The sum is 100"
+       ]
+      }
+     ],
+     "guided": "gen:alsum:0,26",
+     "check": "gen:alsum:0,19",
      "replaceTemplateStrategy": true
     }
    ]
@@ -9303,6 +10526,625 @@
      ],
      "guided": "gen:akresize:1,12,6,15",
      "check": "gen:akresize:0,6,4,9",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.number.subtraction-regroup",
+   "title": "Subtracting two-digit numbers with regrouping",
+   "family": "acsub2",
+   "seed": [
+    85,
+    57
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "count_up",
+     "title": "Count up from the smaller number",
+     "kind": "conceptual",
+     "scope": {
+      "family": "acsub2"
+     },
+     "screens": [
+      {
+       "title": "Jump to the next ten, then on",
+       "role": "strategy",
+       "instance": "gen:acsub2:81,32",
+       "text": [
+        "To find 81 − 32, start at the smaller number, 32. Count up to 81.",
+        "First jump to the next ten. From 32 to 40 is a jump of 8.",
+        "Then jump from 40 to 81. That is a jump of 41.",
+        "The jumps fill the gap from 32 to 81. The gap is the difference.",
+        "Add the jumps: 8 + 41 = 49. So 81 − 32 = 49."
+       ],
+       "math": [
+        "32 → 40: jump 8",
+        "40 → 81: jump 41",
+        "8 + 41 = 49",
+        "81 − 32 = 49"
+       ],
+       "widget": {
+        "type": "numberline",
+        "from": 30,
+        "to": 85,
+        "marks": [
+         32,
+         40,
+         81
+        ],
+        "jumps": [
+         [
+          32,
+          40
+         ],
+         [
+          40,
+          81
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Do not forget the small jump",
+       "role": "strategy",
+       "instance": "gen:acsub2:55,46",
+       "text": [
+        "Find 55 − 46. Start at 46. Jump 4 to get to 50.",
+        "Then jump 5 to get to 55. Add the jumps: 4 + 5 = 9. So 55 − 46 = 9.",
+        "A common slip is to forget the first small jump. That gives 5, not 9."
+       ],
+       "math": [
+        "46 → 50: jump 4",
+        "50 → 55: jump 5",
+        "4 + 5 = 9",
+        "55 − 46 = 9",
+        "Slip: 5 is wrong"
+       ],
+       "widget": {
+        "type": "numberline",
+        "from": 45,
+        "to": 56,
+        "marks": [
+         46,
+         50,
+         55
+        ],
+        "jumps": [
+         [
+          46,
+          50
+         ],
+         [
+          50,
+          55
+         ]
+        ]
+       }
+      }
+     ],
+     "guided": "gen:acsub2:81,28",
+     "check": "gen:acsub2:56,18",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.geometry.congruence",
+   "title": "Corresponding parts of congruent triangles",
+   "family": "ahcong",
+   "seed": [
+    3,
+    0,
+    2,
+    7,
+    9,
+    4
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "trace",
+     "title": "Trace and place",
+     "kind": "conceptual",
+     "scope": {
+      "family": "ahcong"
+     },
+     "screens": [
+      {
+       "title": "Match the letters by their places",
+       "role": "strategy",
+       "instance": "gen:ahcong:2,0,2,5,8,9",
+       "text": [
+        "Triangle ABC ≅ triangle QPR means: trace ABC, and the tracing fits exactly on QPR. Each corner lands on the corner written in the same place.",
+        "Write the two names one above the other. First letters: A and Q. Second: B and P. Third: C and R.",
+        "A side has two letters. RP is made of R and P. R matches C and P matches B, so RP lies on CB. In triangle ABC, BC = 8 cm, so RP = 8 cm.",
+        "A common slip is to match in alphabetical order: P with A, Q with B, R with C. That makes RP match CA = 9 cm, which is wrong."
+       ],
+       "math": [
+        "A ↔ Q, B ↔ P, C ↔ R",
+        "R ↔ C and P ↔ B, so RP = CB",
+        "RP = BC = 8 cm",
+        "Slip: RP = CA = 9 cm is wrong"
+       ],
+       "widget": {
+        "type": "table",
+        "head": [
+         "",
+         "1st",
+         "2nd",
+         "3rd"
+        ],
+        "rows": [
+         [
+          "ABC",
+          "A",
+          "B",
+          "C"
+         ],
+         [
+          "QPR",
+          "Q",
+          "P",
+          "R"
+         ]
+        ]
+       }
+      },
+      {
+       "title": "An angle matches the same way",
+       "role": "strategy",
+       "instance": "gen:ahcong:2,1,0,10,6,3:mc",
+       "text": [
+        "In triangle ABC, ∠A = 75°, ∠B = 55° and ∠C = 50°, and ABC ≅ QPR again. ∠P is at the second letter, so it matches ∠B.",
+        "Matching parts of congruent triangles are equal, because the tracing fits exactly. So ∠P = ∠B = 55°."
+       ],
+       "math": [
+        "P ↔ B",
+        "∠P = ∠B = 55°"
+       ]
+      }
+     ],
+     "guided": "gen:ahcong:5,0,0,4,7,5",
+     "check": "gen:ahcong:1,0,2,4,8,11",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.geometry.circle-theorems",
+   "title": "Angles in a circle",
+   "family": "alangle",
+   "seed": [
+    3,
+    74
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "radii",
+     "title": "Draw the radii",
+     "kind": "conceptual",
+     "scope": {
+      "family": "alangle"
+     },
+     "screens": [
+      {
+       "title": "Two radii make an isosceles triangle",
+       "role": "strategy",
+       "instance": "gen:alangle:4,96",
+       "text": [
+        "O is the centre of a circle, and A and B are on it. ∠AOB = 96°. Draw the radii OA and OB: every radius is the same length, so OA = OB.",
+        "A triangle with two equal sides is isosceles, and its base angles are equal: ∠OAB = ∠OBA.",
+        "The angles of triangle OAB add up to 180°. Take away 96° and share what is left equally between the two base angles.",
+        "A common slip is to forget to share: 180° − 96° = 84° is both base angles together, not one."
+       ],
+       "math": [
+        "OA = OB (radii)",
+        "∠OAB + ∠OBA = 180° − 96° = 84°",
+        "∠OAB = 84° ÷ 2 = 42°",
+        "Slip: 84° is wrong"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 300,
+        "h": 210,
+        "says": "A circle with centre O. Radii OA and OB are drawn, each marked with one tick to show they are equal, and the chord AB joins their ends. Triangle OAB is isosceles.",
+        "parts": [
+         {
+          "p": "circle",
+          "at": [
+           150,
+           110
+          ],
+          "r": 85
+         },
+         {
+          "p": "segment",
+          "from": [
+           150,
+           110
+          ],
+          "to": [
+           70.13,
+           139.07
+          ],
+          "ticks": 1
+         },
+         {
+          "p": "segment",
+          "from": [
+           150,
+           110
+          ],
+          "to": [
+           229.87,
+           139.07
+          ],
+          "ticks": 1
+         },
+         {
+          "p": "segment",
+          "from": [
+           70.13,
+           139.07
+          ],
+          "to": [
+           229.87,
+           139.07
+          ],
+          "accent": true
+         },
+         {
+          "p": "point",
+          "at": [
+           150,
+           110
+          ],
+          "label": "O",
+          "side": "n"
+         },
+         {
+          "p": "point",
+          "at": [
+           70.13,
+           139.07
+          ],
+          "label": "A",
+          "side": "w"
+         },
+         {
+          "p": "point",
+          "at": [
+           229.87,
+           139.07
+          ],
+          "label": "B",
+          "side": "e"
+         }
+        ]
+       }
+      },
+      {
+       "title": "Why the angle in a semicircle is 90°",
+       "role": "strategy",
+       "instance": "gen:alangle:3,53",
+       "text": [
+        "AB is a diameter, so its middle is the centre O, and C is on the circle. Draw the radius OC. Now OA = OC = OB.",
+        "Triangle OAC is isosceles, so ∠OCA = ∠CAB. Triangle OBC is isosceles, so ∠OCB = ∠CBA. So ∠ACB = ∠CAB + ∠CBA.",
+        "The three angles of triangle ABC add up to 180°, and ∠ACB is half of that. So ∠ACB = 90°: the angle in a semicircle is a right angle.",
+        "If ∠CAB = 53°, then ∠CBA = 180° − 90° − 53° = 37°. A common slip is to forget the 90° and write 180° − 53° = 127°."
+       ],
+       "math": [
+        "OA = OC = OB (radii)",
+        "∠ACB = ∠CAB + ∠CBA",
+        "2 × ∠ACB = 180°, so ∠ACB = 90°",
+        "∠CBA = 180° − 90° − 53° = 37°",
+        "Slip: 180° − 53° = 127° is wrong"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 300,
+        "h": 210,
+        "says": "A circle with centre O and diameter AB. C is on the circle. Radii OA, OB and OC are each marked with one tick. Triangle ACB has a right angle at C.",
+        "parts": [
+         {
+          "p": "circle",
+          "at": [
+           150,
+           110
+          ],
+          "r": 85
+         },
+         {
+          "p": "segment",
+          "from": [
+           65.0,
+           110.0
+          ],
+          "to": [
+           235.0,
+           110.0
+          ]
+         },
+         {
+          "p": "segment",
+          "from": [
+           150,
+           110
+          ],
+          "to": [
+           189.91,
+           34.95
+          ],
+          "ticks": 1
+         },
+         {
+          "p": "segment",
+          "from": [
+           150,
+           110
+          ],
+          "to": [
+           65.0,
+           110.0
+          ],
+          "ticks": 1
+         },
+         {
+          "p": "segment",
+          "from": [
+           150,
+           110
+          ],
+          "to": [
+           235.0,
+           110.0
+          ],
+          "ticks": 1
+         },
+         {
+          "p": "segment",
+          "from": [
+           65.0,
+           110.0
+          ],
+          "to": [
+           189.91,
+           34.95
+          ]
+         },
+         {
+          "p": "segment",
+          "from": [
+           189.91,
+           34.95
+          ],
+          "to": [
+           235.0,
+           110.0
+          ]
+         },
+         {
+          "p": "right",
+          "at": [
+           189.91,
+           34.95
+          ],
+          "a": [
+           65.0,
+           110.0
+          ],
+          "b": [
+           235.0,
+           110.0
+          ]
+         },
+         {
+          "p": "point",
+          "at": [
+           150,
+           110
+          ],
+          "label": "O",
+          "side": "s"
+         },
+         {
+          "p": "point",
+          "at": [
+           65.0,
+           110.0
+          ],
+          "label": "A",
+          "side": "w"
+         },
+         {
+          "p": "point",
+          "at": [
+           235.0,
+           110.0
+          ],
+          "label": "B",
+          "side": "e"
+         },
+         {
+          "p": "point",
+          "at": [
+           189.91,
+           34.95
+          ],
+          "label": "C",
+          "side": "n"
+         }
+        ]
+       }
+      }
+     ],
+     "guided": "gen:alangle:4,88",
+     "check": "gen:alangle:3,43",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.algebra.polynomial-zeros",
+   "title": "Finding an unknown coefficient from a condition on the zeros",
+   "family": "ahzk",
+   "seed": [
+    0,
+    1,
+    -3,
+    -2
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "ahzk"
+     },
+     "screens": [
+      {
+       "title": "Why sum = −b/a and product = c/a",
+       "role": "strategy",
+       "instance": "gen:ahzk:0,2,3,-1",
+       "text": [
+        "If α and β are the zeros of ax² + bx + c, then ax² + bx + c = a(x − α)(x − β). Multiplying out gives ax² − a(α + β)x + aαβ.",
+        "The x terms must match: b = −a(α + β), so α + β = −b/a. The numbers on their own must match: c = aαβ, so αβ = c/a.",
+        "Example: the sum of the zeros of 2x² + kx − 1 is 3. Here a = 2 and b = k, so −k/2 = 3. Multiply both sides by 2, then change the sign."
+       ],
+       "math": [
+        "a(x − α)(x − β) = ax² − a(α + β)x + aαβ",
+        "α + β = −b/a, αβ = c/a",
+        "−k/2 = 3",
+        "−k = 2 × 3 = 6",
+        "k = −6"
+       ]
+      },
+      {
+       "title": "The product rule",
+       "role": "strategy",
+       "instance": "gen:ahzk:1,3,-3,5",
+       "text": [
+        "The product of the zeros of 3x² + 5x + k is −3. The product is c/a, and here c = k and a = 3, so k/3 = −3.",
+        "Multiply both sides by 3: k = −9.",
+        "A common slip is to give the product a minus sign, like the sum: −k/3 = −3 gives k = 9, which is wrong. Only the sum has the minus sign."
+       ],
+       "math": [
+        "k/3 = −3",
+        "k = 3 × (−3) = −9",
+        "Slip: −k/3 = −3 gives k = 9: wrong"
+       ]
+      },
+      {
+       "title": "When a zero is given, put it in",
+       "role": "strategy",
+       "instance": "gen:ahzk:2,4,6,0",
+       "text": [
+        "One zero of x² + kx + 24 is 4. A zero is a value of x that makes the polynomial equal to 0, so put x = 4 in and set it equal to 0.",
+        "4² + 4k + 24 = 0 gives 16 + 4k + 24 = 0, so 4k = −40 and k = −10.",
+        "Check: x² − 10x + 24 at x = 4 is 16 − 40 + 24 = 0."
+       ],
+       "math": [
+        "4² + 4k + 24 = 0",
+        "16 + 4k + 24 = 0",
+        "4k = −40, so k = −40 ÷ 4 = −10",
+        "Check: 16 − 40 + 24 = 0"
+       ]
+      }
+     ],
+     "guided": "gen:ahzk:2,1,4,0",
+     "check": "gen:ahzk:1,5,-5,7",
+     "replaceTemplateStrategy": true
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.coordinate.polygon-area",
+   "title": "The area of a triangle from its vertices",
+   "family": "altria",
+   "seed": [
+    0,
+    -3,
+    1,
+    1,
+    4,
+    3
+   ],
+   "author": "Claude (written with AI assistance; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "scope": {
+      "family": "altria"
+     },
+     "screens": [
+      {
+       "title": "The formula, and why it gives the area",
+       "role": "strategy",
+       "instance": "gen:altria:0,-2,2,-2,2,5",
+       "text": [
+        "Call the corners (x₁, y₁), (x₂, y₂) and (x₃, y₃), in the order they are given. Then Area = ½ |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|.",
+        "Try it on (0, −2), (2, −2), (2, 5). This is a right-angled triangle with base 2 and height 7, so its area is ½ × 2 × 7 = 7.",
+        "The formula gives ½ |0 × (−7) + 2 × 7 + 2 × 0| = ½ × 14 = 7: the same, because it adds and takes away the areas under each side of the triangle.",
+        "Taking the corners the other way round gives −14 inside the bars. An area cannot be negative, so the bars |…| keep its size."
+       ],
+       "math": [
+        "Area = ½ |x₁(y₂ − y₃) + x₂(y₃ − y₁) + x₃(y₁ − y₂)|",
+        "½ × 2 × 7 = 7",
+        "0 × (−2 − 5) + 2 × (5 − (−2)) + 2 × (−2 − (−2)) = 0 + 14 + 0 = 14",
+        "½ × 14 = 7",
+        "Other order: 0 × 7 + 2 × 0 + 2 × (−7) = −14, and |−14| = 14"
+       ]
+      },
+      {
+       "title": "Each bracket, each product, then halve",
+       "role": "strategy",
+       "instance": "gen:altria:-4,-4,3,-1,-3,3",
+       "text": [
+        "Corners (−4, −4), (3, −1), (−3, 3). So x₁ = −4, y₁ = −4, x₂ = 3, y₂ = −1, x₃ = −3, y₃ = 3.",
+        "Work out the three brackets first, then multiply each by its x, then add.",
+        "The total is 46, so the area is ½ × 46 = 23 square units.",
+        "A common slip is to forget the ½ and give 46."
+       ],
+       "math": [
+        "y₂ − y₃ = −1 − 3 = −4",
+        "y₃ − y₁ = 3 − (−4) = 7",
+        "y₁ − y₂ = −4 − (−1) = −3",
+        "(−4) × (−4) = 16, 3 × 7 = 21, (−3) × (−3) = 9",
+        "16 + 21 + 9 = 46",
+        "Area = ½ × 46 = 23",
+        "Slip: 46 is wrong"
+       ]
+      }
+     ],
+     "guided": "gen:altria:-2,-4,5,-3,1,5",
+     "check": "gen:altria:-1,-2,4,-4,-3,4",
      "replaceTemplateStrategy": true
     }
    ]
