@@ -4,6 +4,42 @@
  "entries": [
   {
    "date": "2026-12-13",
+   "status": "waiting for approval",
+   "title": "Sixth independent review: 15 lessons, 1 approved and 14 sent back for revision",
+   "what": "No lesson's words changed. A Claude session that wrote none of these lessons read the next 15 lessons in the queue (reflections, factors, HCF and LCM, prime factors and primes), redid every calculation and checked each lesson's final question. Every number was correct. Approved: reflecting a point step by step (count the distance to the mirror line, then the same on the other side). Sent back, each with the exact fault: fold the grid paper (the check is the lesson's own example with one number changed), reflections spot the mistake (the check's choices leave out the warned wrong answer; no working shown), factors and multiples (multiples never taught; no check question), factor pairs (one line with no example; the check asks about multiples), HCF and LCM overview (no check question; the HCF × LCM reason is beyond Class 4), check what it builds on (no LCM method, yet the check asks for an LCM), divide both together (the example does not use the ladder it teaches), LCM by prime factors (the example switches method and the check's numbers share no prime, so multiplying also gives the answer), LCM spot the mistake and LCM step by step (the check's numbers share no factor, so the warned slip gives the right answer; the method is not shown), factor tree (no tree is shown and the example divides instead), prime factors spot the mistake (no reason why 1 is not prime; no working), prime factors step by step (no reason; the check needs dividing by the same prime again, never shown) and only one rectangle (the rectangle idea is never used in the example). Left waiting: the 5 Class 10 recovery lessons (tables by doubling has no automatic teaching check and a test forbids approving it; two dice, sec θ ± tan θ, geometric progressions and All Sin Tan Cos are fixed by tests).",
+   "links": [
+    {
+     "label": "Change log",
+     "href": "/owner/#changes"
+    },
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    },
+    {
+     "label": "Reflections (1 approved, 2 sent back)",
+     "href": "/year/#try-skill=MATH.geometry.transformations"
+    },
+    {
+     "label": "Factors and multiples (sent back)",
+     "href": "/year/#try-skill=MATH.number.factors-multiples"
+    },
+    {
+     "label": "HCF and LCM (sent back)",
+     "href": "/year/#try-skill=MATH.number.hcf-lcm"
+    },
+    {
+     "label": "Prime factorisation (sent back)",
+     "href": "/year/#try-skill=MATH.number.prime-factorisation"
+    },
+    {
+     "label": "Prime numbers (sent back)",
+     "href": "/year/#try-skill=MATH.number.primes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-13",
    "status": "live",
    "commit": "410114859f6c833388a2beb7126c3bd32df79e03",
    "pr": 557,
