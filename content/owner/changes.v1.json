@@ -3,6 +3,82 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-13",
+   "status": "waiting for approval",
+   "title": "Fifth independent review: 15 lessons, 3 approved and 12 sent back for revision",
+   "what": "No lesson's words changed. A Claude session that wrote none of these lessons read the last 14 lessons children reach in Class 10 recovery and the first lesson of the rest of the queue, redid every calculation and checked each lesson's final question. Every number was correct. Approved: inverse proportion (multiply to the fixed product, then divide), volume of a cylinder (base area × height, like a prism) and probability of equally likely outcomes. Sent back, each with the exact fault: pair the ends (the pairing is never carried out and the example uses n² with no reason), counting up (the example breaks a ten instead of counting up), set operations (A ∪ B and the meaning of ∪ and ′ are skipped), constructing triangles (the check is the lesson's own example), distance between points (no reason: the right-angled triangle is never mentioned), cones (only the slant height is worked, not the surface areas the questions ask for), domain of a function (no reason for the rules or the square bracket), straight lines spot the mistake (no working shown), Cartesian products (no reason for multiplying; the set-builder step the check needs is not shown), horizontal lines (no horizontal line is used and the check repeats the guided question), All Sin Tan Cos (no worked example; removing 360° turns is never shown; both questions have the same answer) and transformations (negative coordinates and adult wording for Class 4). Left waiting: tables by doubling (no automatic teaching check yet); two dice, sec θ ± tan θ and geometric progressions (a test fixes their review state). Class 10 recovery lessons still to decide: those 4 only.",
+   "links": [
+    {
+     "label": "Change log",
+     "href": "/owner/#changes"
+    },
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    },
+    {
+     "label": "Inverse proportion (approved)",
+     "href": "/year/#try-skill=MATH.algebra.inverse-proportion"
+    },
+    {
+     "label": "Volume of a cylinder (approved)",
+     "href": "/year/#try-skill=MATH.measurement.cylinder"
+    },
+    {
+     "label": "Probability of equally likely outcomes (approved)",
+     "href": "/year/#try-skill=MATH.probability.classical"
+    },
+    {
+     "label": "Sums of series: pair the ends",
+     "href": "/year/#try-skill=MATH.sequences.power-sums"
+    },
+    {
+     "label": "Subtracting by counting up",
+     "href": "/year/#try-skill=MATH.number.subtraction-regroup"
+    },
+    {
+     "label": "Set operations",
+     "href": "/year/#try-skill=MATH.algebra.sets"
+    },
+    {
+     "label": "Constructing triangles (SAS and ASA)",
+     "href": "/year/#try-skill=MATH.geometry.construction-triangles"
+    },
+    {
+     "label": "Distance between two points",
+     "href": "/year/#try-skill=MATH.coordinate.distance"
+    },
+    {
+     "label": "Cone slant height and surface area",
+     "href": "/year/#try-skill=MATH.measurement.cones-spheres"
+    },
+    {
+     "label": "Domain of a function",
+     "href": "/year/#try-skill=MATH.algebra.functions"
+    },
+    {
+     "label": "Straight lines: spot the mistake",
+     "href": "/year/#try-skill=MATH.coordinate.straight-lines"
+    },
+    {
+     "label": "Counting a Cartesian product",
+     "href": "/year/#try-skill=MATH.sets-relations.cartesian-product"
+    },
+    {
+     "label": "One-one and onto: horizontal lines",
+     "href": "/year/#try-skill=MATH.sets-relations.function-types"
+    },
+    {
+     "label": "Signs in each quadrant (All, Sin, Tan, Cos)",
+     "href": "/year/#try-skill=MATH.trigonometry.functions"
+    },
+    {
+     "label": "Reflections, translations and rotations",
+     "href": "/year/#try-skill=MATH.geometry.transformations"
+    }
+   ]
+  },
+  {
    "date": "2026-12-12",
    "status": "waiting for approval",
    "title": "Fourth independent review: 15 Class 10 recovery lessons sent back for revision, none approved",
