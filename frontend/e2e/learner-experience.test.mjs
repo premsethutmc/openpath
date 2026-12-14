@@ -161,7 +161,7 @@ for (const width of [360, 393]) test(`${width}px Tamil Nadu Grade 10 Relations: 
     await page.getByRole("article", { name: "Mathematics teaching and practice" }).waitFor();
     const example = page.locator(".progressive-worked").first(); // stage 2: the worked example may follow the concept section
     while (await example.getByRole("button", { name: /Next step/ }).count()) await example.getByRole("button", { name: /Next step/ }).click();
-    assert.deepEqual((await example.locator(".step-expression").allTextContents()).map((t) => t.trim()), ["n(A × B) = n(A) × n(B)", "6 = 3 × n(B)", "6 ÷ 3 = 2"]);
+    assert.deepEqual((await example.locator(".step-expression").allTextContents()).map((t) => t.trim()), ["n(A × B) = n(A) × n(B)", "35 = 5 × n(B)", "35 ÷ 5 = 7"]);
     await noEngineering(page, "TN teaching");
     await page.screenshot({ path: `${shots}/${width}-tn-relations.png`, fullPage: true });
   } finally {

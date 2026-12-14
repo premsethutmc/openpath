@@ -175,8 +175,8 @@ describe("showcase readiness: each thing said once, solutions checked to the ans
   test("composite answers: a solution counts as complete only when its steps produce the answer", () => {
     const at = (c: string) => lessonBlocks(mod(c)).find((b) => b.title === "The method")!;
     // option, set, tuple, matrix, exact value: produced by the steps
-    // linear-systems: its template "The method" is replaced by a taught lesson (revise-batch2), with its own checked lines
-    for (const c of ["MATH.algebra.quadratic-graphs", "MATH.algebra.sets", "MATH.algebra.matrices", "MATH.trigonometry.ratios", "MATH.algebra.rational-expressions"]) expect(at(c).worked?.verified, c).toBe(true);
+    // linear-systems and sets: their template "The method" is replaced by a taught lesson (revise-batch2, revise-batch3a); the sets lines are recomputed in frontend/src/learning/sets-lesson-recomputed.test.ts
+    for (const c of ["MATH.algebra.quadratic-graphs", "MATH.algebra.matrices", "MATH.trigonometry.ratios", "MATH.algebra.rational-expressions"]) expect(at(c).worked?.verified, c).toBe(true);
     // grade7-teaching@1: the prime factorisation now ends with a step that lists the primes (the answer), so it is a checked worked example
     expect(at("MATH.number.prime-factorisation").worked?.verified).toBe(true);
     // grade7-lessons@1: the factorisation now ends with a step that states the answer, so it is a checked worked example

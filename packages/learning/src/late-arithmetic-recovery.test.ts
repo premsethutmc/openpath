@@ -151,13 +151,13 @@ test("a matching sign response preserves the live family question, single retry 
   expect(run.state().records.teaching).toHaveLength(0);
 });
 
-test("a previously verified signed recovery keeps its lesson, checks and timely solved return", async () => {
+test("a previously verified signed recovery keeps its checks and timely solved return (taught by the sign table, which since #547 explains products)", async () => {
   const { rehearse, slipById } = await import("./lab/rehearsal");
   const { scoreRecovery } = await import("../scripts/class10-rehearsal-score");
   const original = "gen:apinvv:-2,-4,2,-3,-2", slip = slipById("signMul");
   const { run } = rehearse(original, slip);
   expect(run.rows.slice(0,6).map(r => r.qid ?? r.prompt)).toEqual([
-    original, "gen:ajimul:3,-2", "LESSON worked_steps", "gen:ajimul:4,-4", "gen:ajimul:-6,4", original,
+    original, "gen:ajimul:3,-2", "LESSON sign_table", "gen:ajimul:4,-4", "gen:ajimul:-6,4", original,
   ]);
   expect(run.rows.slice(3,6).every(r => r.right && !r.hints && !r.solution && r.provenance === "computed")).toBe(true);
   expect(scoreRecovery(run.rows, original, slip).passed).toBe(true);

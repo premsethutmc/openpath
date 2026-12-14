@@ -530,9 +530,9 @@ learning: assumed: the first lesson on the slip's skill repairs it
  23 d0 algebra.quadratic-discriminant     verify       gen:aodk:0,5,5 → 10 ✓ [computed] «Find the positive value of k for which the quadratic equation 5x² − kx» {quadratic-discriminant=independent integer-multiply=independent}
  24 d0 algebra.quadratic-discriminant     verify       gen:aodkr:1,1,25 → k ≤ −10 or k ≥ 10 ✓ [computed] «Find all the real values of k for which the equation x² + kx + 25 = 0 » {quadratic-discriminant=independent integer-multiply=independent}
  25 d0 algebra.quadratic-discriminant     verify       gen:disc:-1,5:mc → A ✓ [computed] «How many different real solutions does x² − x + 5 = 0 have? Choose one» {quadratic-discriminant=transfer integer-multiply=independent}
- 26 d0 algebra.quadratic-discriminant     verify       gen:disc:-2,-2 → 2 ✓ [computed] «How many different real solutions does x² − 2x − 2 = 0 have? (0, 1 or » {quadratic-discriminant=transfer integer-multiply=independent}
+ 26 d0 algebra.quadratic-discriminant     verify       gen:disc:2,-16 → 2 ✓ [computed] «How many different real solutions does x² + 2x − 16 = 0 have? (0, 1 or» {quadratic-discriminant=transfer integer-multiply=independent}
  27 d0 algebra.quadratic-discriminant     verify       gen:disc:-2,-3:mc → C ✓ [computed] «How many different real solutions does x² − 2x − 3 = 0 have? Choose on» {quadratic-discriminant=transfer integer-multiply=independent}
- 28 d0 algebra.quadratic-discriminant     verify       gen:disc:-10,20 → 2 ✓ [computed] «How many different real solutions does x² − 10x + 20 = 0 have? (0, 1 o» {quadratic-discriminant=transfer integer-multiply=independent}
+ 28 d0 algebra.quadratic-discriminant     verify       gen:disc:-6,6 → 2 ✓ [computed] «How many different real solutions does x² − 6x + 6 = 0 have? (0, 1 or » {quadratic-discriminant=transfer integer-multiply=independent}
  29 d0 algebra.quadratic-discriminant     done           «» {quadratic-discriminant=transfer integer-multiply=independent}
     end: terminal (done)
 
@@ -559,8 +559,8 @@ learning: assumed: the first lesson on the slip's skill repairs it
  10 d0 recovery→number.compare-numbers    explore      gen:aacmp:52,90,1 → 52 ✓ [computed] «Which number is less: 52 or 90?» {addition-regroup=exposure}
  11 d0 recovery→number.compare-numbers    explore      gen:aacmp:18,6,0 → 18 ✓ [computed] «Which number is more: 18 or 6?» {addition-regroup=exposure}
  12 d0 recovery→number.addition-regroup   chapter        «LESSON check_what_it_uses» {addition-regroup=exposure}
- 13 d0 recovery→number.addition-regroup   guided       gen:addr:56,39 → 95 ✓ [computed] «56 + 39 = ?» {addition-regroup=guided}
- 14 d0 recovery→number.addition-regroup   check        gen:addr:19,29 → 48 ✓ [computed] «19 + 29 = ?» {addition-regroup=guided}
+ 13 d0 recovery→number.addition-regroup   guided       gen:addr:19,26 → 45 ✓ [computed] «19 + 26 = ?» {addition-regroup=guided}
+ 14 d0 recovery→number.addition-regroup   check        gen:addr:36,28 → 64 ✓ [computed] «36 + 28 = ?» {addition-regroup=guided}
  15 d0 recovery                           return       gen:addr:47,38 → 85 ✓ [computed] «47 + 38 = ?» {addition-regroup=guided}
  16 d0 recovery                           investigate  gen:addr:36,24 → 60 ✓ [computed] «36 + 24 = ?» {addition-regroup=independent}
  17 d0 recovery                           investigate  gen:aeaddn:1,54,74 → 128 ✓ [computed] «54 + 74 = ?» {addition-regroup=independent}
@@ -589,8 +589,8 @@ learning: assumed: no lesson repairs anything
  10 d0 recovery→number.compare-numbers    explore      gen:aacmp:52,90,1 → 52 ✓ [computed] «Which number is less: 52 or 90?» {addition-regroup=exposure}
  11 d0 recovery→number.compare-numbers    explore      gen:aacmp:18,6,0 → 18 ✓ [computed] «Which number is more: 18 or 6?» {addition-regroup=exposure}
  12 d0 recovery→number.addition-regroup   chapter        «LESSON check_what_it_uses» {addition-regroup=exposure}
- 13 d0 recovery→number.addition-regroup   guided       gen:addr:56,39 → 85 ✗ [computed: noCarry] «56 + 39 = ?» {addition-regroup=exposure}
- 14 d0 recovery→number.addition-regroup   check        gen:addr:19,29 → 38 ✗ [computed: noCarry] «19 + 29 = ?» {addition-regroup=exposure}
+ 13 d0 recovery→number.addition-regroup   guided       gen:addr:19,26 → 35 ✗ [computed: noCarry] «19 + 26 = ?» {addition-regroup=exposure}
+ 14 d0 recovery→number.addition-regroup   check        gen:addr:36,28 → 54 ✗ [computed: noCarry] «36 + 28 = ?» {addition-regroup=exposure}
  15 d0 recovery                           return       gen:addr:47,38 → 75 ✗ [computed: noCarry] «47 + 38 = ?» {addition-regroup=exposure}
  16 d0 recovery                           escalate       «This problem has been tried several times after the extra work, and it is still not coming out. That is not a » {addition-regroup=exposure}
     end: terminal (escalate)
@@ -636,8 +636,8 @@ learning: assumed: no lesson repairs anything
   6 d0 recovery→number.place-value-tens   explore      gen:aatens:4,5 → 45 ✓ [computed] «What number do the blocks in the picture show? (Each long block is a t» {subtraction-regroup=exposure}
   7 d0 recovery→number.subtraction        explore      gen:aasub:17,12 → 5 ✓ [computed] «17 − 12 = ? (The ten frames show 17. Take away 12.)» {subtraction-regroup=exposure}
   8 d0 recovery→number.subtraction-regroup chapter        «LESSON count_up» {subtraction-regroup=exposure}
-  9 d0 recovery→number.subtraction-regroup guided       gen:acsub2:82,43 → 41 ✗ [computed: smallerFromLarger] «82 − 43 = ?» {subtraction-regroup=exposure}
- 10 d0 recovery→number.subtraction-regroup check        gen:acsub2:94,68:mc → D ✗ [computed: smallerFromLarger] «94 − 68 = ? Choose one.» {subtraction-regroup=exposure}
+  9 d0 recovery→number.subtraction-regroup guided       gen:acsub2:81,28 → 67 ✗ [computed: smallerFromLarger] «81 − 28 = ?» {subtraction-regroup=exposure}
+ 10 d0 recovery→number.subtraction-regroup check        gen:acsub2:56,18 → 42 ✗ [computed: smallerFromLarger] «56 − 18 = ?» {subtraction-regroup=exposure}
  11 d0 recovery→number.subtraction-regroup chapter        «LESSON check_what_it_uses» {subtraction-regroup=exposure}
  12 d0 recovery→number.subtraction-regroup guided       gen:acsub2:55,48 → 13 ✗ [computed: smallerFromLarger] «55 − 48 = ?» {subtraction-regroup=exposure}
  13 d0 recovery→number.subtraction-regroup check        gen:acsub2:94,86 → 12 ✗ [computed: smallerFromLarger] «94 − 86 = ?» {subtraction-regroup=exposure}

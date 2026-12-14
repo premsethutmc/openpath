@@ -30,7 +30,7 @@ for (const width of [360, 393]) test(`${width}px teaching-first preview uses rea
       if (x.board === "tn") {
         assert.doesNotMatch(await page.locator(".teaching-page").innerText(), /reflexive|symmetric|transitive/i, "the product-count lesson does not mix in a separate relations-property concept");
         assert.match(await page.locator(".pair-visual").innerText(), /\(1, a\).*\(3, b\)/s, "the product visual contains actual ordered pairs");
-        assert.match(await page.locator(".pair-visual").innerText(), /n\(A × B\) = 3 × 2 = 6/, "the grid is connected to its formula");
+        assert.match(await page.locator(".pair-visual").innerText(), /n\(A × B\) = 5 × 7 = 35/, "the grid is connected to its formula");
       } else {
         // every number line shows its own section's question: start at a, move by b (or by −b for a subtraction)
         const lines = await page.locator(".movement-line").evaluateAll((els) => els.map((e) => [e.closest(".teaching-block")?.dataset.instance ?? "", e.getAttribute("aria-label")]));

@@ -96,6 +96,9 @@ export interface Module {
   /** written@2: the part of the skill a computer cannot mark (a proof, construction, graph sketch or justification),
    * offered once the skill is shown on your own; an educator marks it, and while it waits nothing else is held up. */
   written?: string[];
+  /** chapter-recheck@1: the chapter's own guided and independent check questions (fresh ones its slip gets wrong), so the
+   * chapter is reviewed and machine-checked like any explanation. Absent: the chapter names none. */
+  chapterRecheck?: { guided: string; check: string };
 }
 export interface Fragment {
   id: string;

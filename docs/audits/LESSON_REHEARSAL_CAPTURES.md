@@ -26,6 +26,18 @@ fields, and the diagnostics agree exactly. The three excluded current revisions 
 `866a0f438470411ac8eb3f39774ae82f4e26ffa8` had the same tree as the audited head, so there was no
 legitimate population difference to account for on this base.
 
+### Main advanced while the draft was being checked
+
+Main merged the separate lesson-rewrite PR #567 at `eb7e8d92044fef4f5f4fd103ad552eea7e8bdd3d`.
+On that registry, keeping exactly the same captures puts **59 of 1,216** eligible revisions in the
+historical tier: **35** seen at their current hash and **24** seen only at a predecessor hash.
+The reconciliation now has **57** obsolete keys and **54** actionable replacements; the original 33
+are still present. The three exclusions are the same. The old exact-hash-only ranks of the original
+30 actionable rows move after the newly eligible lessons enter the queue; their corrected ranks,
+hashes and reviewer fields remain the same. The new report retains every existing field of the
+upstream queue and all of its reconciliation rows on this registry. This is a registry-only
+comparison using pinned evidence, not a claim that the rewritten lessons were rehearsed.
+
 The full [machine reconciliation](explanation-review-priority.v1.json) uses a version 2 schema at its
 existing path. It keeps the selected counts (`currentLearners` / `currentEpisodes`) separate from
 `historicalCurrentLearners` / `historicalCurrentEpisodes`. A row can be current observed, current

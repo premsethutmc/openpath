@@ -83,6 +83,10 @@ export interface Blueprint {
   aiAssisted: boolean;
   licence: string;
   chapter: BlueprintScreen[];
+  /** chapter-recheck@1: a template extension replaces the template chapter with these screens (each about its own scoped
+   * question), and names the chapter's own fresh guided and check questions, so the chapter is checked like any lesson. */
+  replaceTemplateChapter?: boolean;
+  chapterRecheck?: { guided: string; check: string };
   strategies: BlueprintStrategy[];
 }
 export interface SynthesisedModule extends Module {
@@ -175,12 +179,36 @@ const worked = (ex: Problem) => [ex.prompt.replace(/ \(.*\)$/, "").replace(/ Cho
 export function synthesise(bp: Blueprint, blueprintVersion: string): SynthesisedModule {
   if (bp.extendsTemplate) {
     const base = fromTemplate(bp.family, bp.competency, blueprintVersion);
-    if (bp.chapter.length) throw new Error(`${LIBRARY_POLICY}: template extensions cannot replace the chapter`);
+    if (bp.chapter.length && !bp.replaceTemplateChapter) throw new Error(`${LIBRARY_POLICY}: template extensions cannot replace the chapter`);
+    if (!!bp.replaceTemplateChapter !== !!bp.chapterRecheck || (bp.replaceTemplateChapter && !bp.chapter.length)) throw new Error(`${LIBRARY_POLICY}: a replaced chapter needs its screens and its own guided and check questions`);
     const ids = new Set(base.strategies.map(s => s.id));
     const shown = new Set([...base.chapter, ...base.strategies.flatMap(s => s.screens)]
       .flatMap(sc => sc.instance ? [exposureKey(sc.instance)] : []));
     const reserved = new Set([...shown, ...[...base.diagnostics, ...base.practice, ...base.transfer, ...base.retention,
       ...base.strategies.flatMap(s => [s.guided, s.check])].map(exposureKey)]);
+    // chapter-recheck@1: the replacement chapter's screens are about questions of the module's own families (never a reserved
+    // exposure other than one the template chapter already showed), and its guided and check questions are fresh ones of the
+    // practice and check partitions of the main family
+    let chapter = base.chapter;
+    let chapterRecheck: Module["chapterRecheck"];
+    if (bp.replaceTemplateChapter) {
+      const before = new Set(base.chapter.flatMap(sc => sc.instance ? [exposureKey(sc.instance)] : []));
+      for (const sc of bp.chapter) {
+        const p = sc.instance ? problemOf(sc.instance.replace(/:(mc|w)$/, "")) : null;
+        if (sc.worked || !p || !poolFamilies(base).includes(p.family) || !selectable(sc.instance!)) throw new Error(`${LIBRARY_POLICY}: chapter: each screen needs its own question of the module`);
+        const key = exposureKey(sc.instance!);
+        if (reserved.has(key) && !before.has(key)) throw new Error(`${LIBRARY_POLICY}: chapter: shown example repeats a reserved exposure`);
+        reserved.add(key);
+      }
+      const { guided, check } = bp.chapterRecheck!;
+      for (const [id, phase] of [[guided, "practice"], [check, "check"]] as const) {
+        if (!id || !selectable(id) || reserved.has(exposureKey(id)) || !phasePool(bp.family, phase).some(q => exposureKey(q) === exposureKey(id)))
+          throw new Error(`${LIBRARY_POLICY}: chapter: ${phase} item unavailable, reused or outside partition`);
+        reserved.add(exposureKey(id));
+      }
+      chapter = bp.chapter.map(({ worked: _w, ...sc }) => sc);
+      chapterRecheck = { guided, check };
+    }
     const candidateIds = new Set<string>();
     const additions: Strategy[] = bp.strategies.map(st => {
       if (candidateIds.has(st.id)) throw new Error(`${LIBRARY_POLICY}: duplicate strategy ${st.id}`);
@@ -219,7 +247,7 @@ export function synthesise(bp: Blueprint, blueprintVersion: string): Synthesised
       if (st.replaceTemplateStrategy && previous && previous.scope === undefined) { const { scope: _declared, ...general } = candidate; return general; }
       return candidate;
     });
-    return { ...base, strategies: [
+    return { ...base, chapter, ...(chapterRecheck ? { chapterRecheck } : {}), strategies: [
       ...base.strategies.map(s => additions.find(a => a.id === s.id) ?? s),
       ...additions.filter(a => !base.strategies.some(s => s.id === a.id)),
     ] };
