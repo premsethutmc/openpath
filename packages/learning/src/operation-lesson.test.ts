@@ -55,21 +55,24 @@ test("a missed decimal point in a product still receives the multiplication meth
   expect(scoreRecovery(run.rows, pipe, slipById("pointDropped")).passed).toBe(true);
 }, 60_000);
 
-test("the fraction explanation explicitly represents a non-whole division and all three dice recoveries stay timely", () => {
+test("the fraction explanation works a whole number times a fraction with a top above 1 and all three dice recoveries stay timely", () => {
   for (const id of ["gen:akdice:4,4,1,6", "gen:akdice:5,6,1,7", "gen:akdice:5,6,1,10"]) {
     const { run } = replay(id, "halfOdd");
     const lesson = run.rows.find(r => r.phase === "chapter")!;
     expect(lesson).toMatchObject({ active: "MATH.number.fraction-multiply", prompt: "LESSON worked_steps" });
-    expect(moduleFor(lesson.active!)!.strategies.find(s => s.id === "worked_steps")!.screens[0].math?.join(" ")).toContain("8 ÷ 3 = 8/3");
+    expect(moduleFor(lesson.active!)!.strategies.find(s => s.id === "worked_steps")!.screens[0].math?.join(" ")).toContain("5 × 2 = 10 pieces");
     expect(scoreRecovery(run.rows, id, slipById("halfOdd")).passed).toBe(true);
   }
 }, 60_000);
 
-test("a failed signed product cannot select the card that only explains the sign of a quotient", () => {
+test("a failed signed product is taught by a card that explains the sign of a product, not only of a quotient", () => {
   const { run } = replay("gen:alcompx:-4,-4,4,6", "signMul");
   expect(run.rows.some(r => r.prompt === "−13 × 7 = ?" && r.response === "91" && !r.right)).toBe(true);
   const lesson = run.rows.find(r => r.phase === "chapter" && r.active === "MATH.number.integer-multiply");
-  expect(lesson?.prompt).toBe("LESSON worked_steps");
+  // since #547 the sign table first shows why a negative times a negative is positive (a product), then division
+  expect(lesson?.prompt).toBe("LESSON sign_table");
+  const table = moduleFor("MATH.number.integer-multiply")!.strategies.find(s => s.id === "sign_table")!;
+  expect(table.screens[0].math).toContain("(−4) × (−1) = 4");
 }, 60_000);
 
 test("the division and partial-product chapters reserve released examples apart from independent work", () => {

@@ -1181,18 +1181,6 @@
    "severity": "medium"
   },
   {
-   "competency": "MATH.number.primes",
-   "section": "sieve",
-   "index": 0,
-   "original": "Write the numbers in a grid. Cross out 1. / Keep 2 and cross out every other multiple of 2. Keep 3 and cross out its multiples. Do the same for 5 and 7. The numbers left are prime.",
-   "text": [
-    "Write the numbers in a grid. Cross out 1.",
-    "Keep 2 and cross out all the other multiples of 2. Keep 3 and cross out its other multiples. Do the same for 5 and 7. The numbers left are prime."
-   ],
-   "problem": "'Cross out every other multiple of 2' can be read as crossing out alternate multiples.",
-   "severity": "low"
-  },
-  {
    "competency": "MATH.number.radicals",
    "section": "chapter",
    "index": 4,
@@ -1226,19 +1214,6 @@
     "Start at the number the question names and move the given number of parts, each 1/q long (right adds, left subtracts). For halfway, add the two numbers and divide by 2."
    ],
    "problem": "Uses q, s and 'the named end' without saying what they are.",
-   "severity": "low"
-  },
-  {
-   "competency": "MATH.number.square-roots",
-   "section": "worked_steps",
-   "index": 0,
-   "original": "So we look for the whole number whose square is 2809.",
-   "text": [
-    "√2809 is the whole number that, multiplied by itself, makes 2809.",
-    "50 × 50 = 2500 and 60 × 60 = 3600, so the root is between 50 and 60. 2809 ends in 9, so the root ends in 3 or 7.",
-    "Try 53: 53 × 53 = 2809, so √2809 = 53."
-   ],
-   "problem": "Promises a step-by-step method but is a single fragment starting with 'So', with no steps or answer.",
    "severity": "low"
   },
   {
@@ -1503,20 +1478,6 @@
     "Change the 1 kg to 1000 g, then add: 1000 + 500 = 1500, and 1500 + 100 = 1600. The bag weighs 1600 g."
    ],
    "problem": "It quoted 'the balance in the picture' without saying what it shows, called a modelled error 'a common wrong answer', and never showed the correct working.",
-   "severity": "medium"
-  },
-  {
-   "competency": "MATH.number.addition-regroup",
-   "section": "check_what_it_uses",
-   "index": 0,
-   "original": "Each step builds on another skill: Combine quantities within 20; Compose tens and ones. If a step is slow, practise that skill first. / Then the method is: Add the ones first. If there are 10 or more, carry 1 ten to the tens column. Then add the tens, including the carried ten.",
-   "text": [
-    "Each step builds on another skill: Combine quantities within 20; Compose tens and ones. If a step is slow, practise that skill first.",
-    "Compose tens and ones is the carry. In 47 + 28, the ones make 7 + 8 = 15. 15 ones is 1 ten and 5 ones, so write 5 and carry 1 ten.",
-    "Then the tens: 4 + 2 + 1 = 7 tens. So 47 + 28 = 75.",
-    "Then the method is: Add the ones first. If there are 10 or more, carry 1 ten to the tens column. Then add the tens, including the carried ten."
-   ],
-   "problem": "'Compose tens and ones' was named but not tied to the carry step.",
    "severity": "medium"
   },
   {

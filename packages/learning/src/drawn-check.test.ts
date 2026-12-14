@@ -10,9 +10,9 @@ import { keyboardOffered } from "./written.ts";
 
 const drawn = modules.flatMap((m) => m.strategies.filter((s) => !keyboardOffered(s.check)).map((s) => ({ m, s })));
 
-test("the six construction strategies with a drawn check are known", () => {
+test("the five construction strategies with a drawn check are known", () => {
   expect(drawn.map(({ m, s }) => `${m.competency}:${s.id}`).sort()).toEqual([
-    "MATH.geometry.basic-constructions:step_by_step", "MATH.geometry.construction-quadrilaterals:order_of_steps", "MATH.geometry.construction-triangles:step_by_step",
+    "MATH.geometry.basic-constructions:step_by_step", "MATH.geometry.construction-quadrilaterals:order_of_steps",
     "MATH.geometry.constructions-bisectors:special_angles", "MATH.geometry.scaled-construction:step_by_step", "MATH.number.root-length-construction:spiral_steps",
   ]);
   expect(modules.flatMap((m) => m.strategies).every((s) => !s.guided || keyboardOffered(s.guided))).toBe(true);

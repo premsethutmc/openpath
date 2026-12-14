@@ -1213,7 +1213,7 @@
    "kind": "card",
    "competency": "MATH.algebra.polynomial-zeros",
    "title": "Relate zeros of a polynomial to its graph and coefficients",
-   "hash": "56ba5cf3",
+   "hash": "28dc5a5b",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1259,7 +1259,7 @@
    "kind": "card",
    "competency": "MATH.algebra.quadratic-discriminant",
    "title": "Interpret the quadratic discriminant",
-   "hash": "723ddc2e",
+   "hash": "a2ece865",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1354,7 +1354,7 @@
    "kind": "card",
    "competency": "MATH.algebra.sets",
    "title": "Use set operations",
-   "hash": "5a3236a6",
+   "hash": "6448544c",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1841,7 +1841,7 @@
    "kind": "card",
    "competency": "MATH.coordinate.distance",
    "title": "Use coordinate distance and section formulas",
-   "hash": "583dcb18",
+   "hash": "64255399",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1901,7 +1901,7 @@
    "kind": "card",
    "competency": "MATH.coordinate.polygon-area",
    "title": "Find polygon areas from coordinates",
-   "hash": "b63a0a7d",
+   "hash": "ccdc0f29",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -2162,7 +2162,7 @@
    "kind": "card",
    "competency": "MATH.geometry.construction-triangles",
    "title": "Construct triangles from sufficient data",
-   "hash": "72604eac",
+   "hash": "5b4cc2ba",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -2643,7 +2643,7 @@
    "kind": "card",
    "competency": "MATH.geometry.triangle-proof",
    "title": "Prove triangle relationships",
-   "hash": "10761f03",
+   "hash": "e947c10f",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -2905,7 +2905,7 @@
    "kind": "card",
    "competency": "MATH.measurement.cones-spheres",
    "title": "Calculate cone and sphere measures",
-   "hash": "2acee462",
+   "hash": "6ec696e2",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4225,7 +4225,7 @@
    "kind": "card",
    "competency": "MATH.number.primes",
    "title": "Distinguish prime and composite numbers",
-   "hash": "7b70112c",
+   "hash": "3696db49",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4459,7 +4459,7 @@
    "kind": "card",
    "competency": "MATH.number.square-roots",
    "title": "Find squares and square roots",
-   "hash": "1ce206d5",
+   "hash": "2424ad63",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4626,7 +4626,7 @@
    "kind": "card",
    "competency": "MATH.probability.complements",
    "title": "Use complementary events",
-   "hash": "db3393e8",
+   "hash": "0f02acf1",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -5246,7 +5246,7 @@
    "kind": "card",
    "competency": "MATH.sets-relations.cartesian-product",
    "title": "Form Cartesian products and count their elements",
-   "hash": "2c943bf1",
+   "hash": "e6b0e9e8",
    "source": "rule",
    "from": "lesson",
    "classes": [
