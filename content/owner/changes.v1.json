@@ -4,7 +4,9 @@
  "entries": [
   {
    "date": "2026-12-13",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "eb7e8d92044fef4f5f4fd103ad552eea7e8bdd3d",
+   "pr": 567,
    "title": "32 lessons sent back by the fourth to eighth independent reviews are rewritten (first half)",
    "what": "Each lesson now fixes the exact fault the reviewer found, shows every step with its reason, names one common slip, and ends with a new practice question and a new check question that the slip gets wrong. Substitution: x = 11 + 3y put into the other equation, with the bracket multiplied out. Triangle proofs: the statement-and-reason table in order, why SAS needs the angle between the sides, and vertically opposite angles, with pictures. Series: 1 + 2 + … + 24 paired and halved (600 ÷ 2 = 300). Discriminant: a picture of the three cases, D worked for each, and b² − 4ac with a negative c and a negative b. Counting up: 32 → 40 → 81 on a number line (8 + 41 = 49), in short sentences for Class 2. Sets: what ∪, ∩, − and ′ mean, A ∪ B written before (A ∪ B)′, and a filled-in membership table ('no and no'). Congruence: a side matched letter by letter (RP = CB). Circles: the radii drawn, an isosceles triangle, and why the angle in a semicircle is 90°. Zeros: why sum = −b/a and product = c/a, the product rule and putting a zero in. Distance: across and up drawn as a right-angled triangle. Relations: the grid drawn, going back (12 ÷ 4 = 3) and relations as ticked cells. Cones: why l² = r² + h², the curved area πrl and the total area worked. Triangle area: the formula written, checked against ½ × base × height, and why the bars are needed. Domain: why each rule, every step of 3x − 3 ≥ 0, and why 1 gets a square bracket. Ceva and Menelaus: the theorem round the triangle, why the product is 1, and Ceva named. Straight lines: the slope −10 and c = −15 worked. Cartesian products: the grid for A × B, (A × B) ∩ (A × C) and three sets; why we multiply and set-builder listing. Adding with a carry: plain words for Class 2 with blocks. Square roots: why the root ends in 3 or 7 and the middle test (55² = 3025). Horizontal lines: drawn on the graphs, with the domain and codomain. Complements: why the probabilities add to 1 and the common denominator. Reflections: fold-the-paper and spot-the-mistake with fresh checks and pictures, and an overview in Class 4 words. Primes: a sieve that crosses numbers out, every number tested, and rectangles (77 = 7 × 11). The overviews of reflections and constructing triangles now have their own practice and check questions. Each lesson waits for a separate Claude session or Codex to review it; nothing was approved. Not yet in the app: the reflections overview and the constructing-triangles overview each name their own practice question and check question, but the app does not ask them yet (it asks questions only after a method lesson, not after an overview); wiring that in is separate work. The sets lessons no longer have a machine-checked worked example, so a new test rebuilds every set they write out from the question's own numbers (frontend/src/learning/sets-lesson-recomputed.test.ts).",
    "links": [
@@ -112,7 +114,9 @@
   },
   {
    "date": "2026-12-13",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "866a0f438470411ac8eb3f39774ae82f4e26ffa8",
+   "pr": 565,
    "title": "Lessons learners often need stay near the front of the review queue",
    "what": "When a maths lesson is rewritten, its earlier use in the Class 10 rehearsal still helps decide what to review first. The list separately shows whether the replacement has been used. No lesson was approved or changed.",
    "links": [
