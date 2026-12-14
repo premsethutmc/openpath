@@ -40194,7 +40194,7 @@
    "competency": "MATH.algebra.factorisation",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "208f162b",
+   "contentHash": "0b6e02fb",
    "state": "draft",
    "history": [
     {
@@ -40323,6 +40323,14 @@
      "role": "engineer",
      "at": "2026-12-14T15:05:17.798Z",
      "contentHash": "208f162b",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-14T15:35:13.795Z",
+     "contentHash": "0b6e02fb",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]

@@ -13758,8 +13758,8 @@
        ]
       }
      ],
-     "guided": "gen:factor:8,3",
-     "check": "gen:factor:-8,-3",
+     "guided": "gen:factor:-4,-9",
+     "check": "gen:factor:-9,5",
      "replaceTemplateStrategy": true
     },
     {
@@ -13798,7 +13798,7 @@
       }
      ],
      "guided": "gen:factor:9,-7",
-     "check": "gen:factor:-9,5",
+     "check": "gen:factor:-1,7",
      "replaceTemplateStrategy": true
     },
     {
@@ -13836,7 +13836,7 @@
    "replaceTemplateChapter": true,
    "chapterRecheck": {
     "guided": "gen:factor:7,8",
-    "check": "gen:factor:-1,7"
+    "check": "gen:factor:5,-1"
    }
   },
   {
