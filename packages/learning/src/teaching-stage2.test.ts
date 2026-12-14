@@ -169,7 +169,7 @@ describe("showcase readiness: each thing said once, solutions checked to the ans
   test("Euclid: the explanation is said once and the division table is drawn once, on the worked example", () => {
     const blocks = lessonBlocks(mod("MATH.number.euclid-algorithm"));
     expect(blocks.filter((b) => b.representation?.kind === "division-chain").map((b) => b.role)).toEqual(["worked-example"]);
-    expect(blocks.flatMap((b) => b.text).filter((t) => t.startsWith("So the HCF does not change")).length).toBe(1);
+    expect(blocks.flatMap((b) => b.text).filter((t) => t.startsWith("So the HCF of 93 and 75 is the same as the HCF of 75 and 18")).length).toBe(1);
   }, LONG);
 
   test("composite answers: a solution counts as complete only when its steps produce the answer", () => {
@@ -178,9 +178,11 @@ describe("showcase readiness: each thing said once, solutions checked to the ans
     // linear-systems and sets: their template "The method" is replaced by a taught lesson (revise-batch2, revise-batch3a); the sets lines are recomputed in frontend/src/learning/sets-lesson-recomputed.test.ts
     for (const c of ["MATH.algebra.quadratic-graphs", "MATH.algebra.matrices", "MATH.trigonometry.ratios", "MATH.algebra.rational-expressions"]) expect(at(c).worked?.verified, c).toBe(true);
     // grade7-teaching@1: the prime factorisation now ends with a step that lists the primes (the answer), so it is a checked worked example
-    expect(at("MATH.number.prime-factorisation").worked?.verified).toBe(true);
+    // (revise-batch3b: its template "The method" is the taught lesson "Divide by the same prime again and again", still a checked worked example)
+    const titled = (c: string, t: string) => lessonBlocks(mod(c)).find((b) => b.title === t)!;
+    expect(titled("MATH.number.prime-factorisation", "Divide by the same prime again and again").worked?.verified).toBe(true);
     // grade7-lessons@1: the factorisation now ends with a step that states the answer, so it is a checked worked example
-    expect(at("MATH.algebra.factorisation").worked?.verified).toBe(true);
+    expect(titled("MATH.algebra.factorisation", "Why the numbers multiply to the constant and add to the x term").worked?.verified).toBe(true);
     // the square root's last step multiplies back
     for (const c of ["MATH.algebra.polynomial-square-root"]) {
       expect(at(c).label, c).toBe("Method");

@@ -1050,18 +1050,6 @@
    "severity": "low"
   },
   {
-   "competency": "MATH.number.hcf-lcm",
-   "section": "chapter",
-   "index": 5,
-   "original": "For two numbers, HCF × LCM = the product of the numbers: for each prime factor, the HCF uses it the smaller number of times it appears in the two numbers and the LCM the larger number of times, so together they use it exactly as often as the two numbers do altogether. / Write HCF × LCM = first number × second number, put in the three values you know, and divide to find the fourth.",
-   "text": [
-    "For two numbers, HCF × LCM = the product of the numbers. (Why: the HCF uses each prime factor the smaller number of times and the LCM the larger number of times, so together they use it as often as the two numbers do.)",
-    "Write HCF × LCM = first number × second number, put in the three values you know, and divide to find the fourth."
-   ],
-   "problem": "The prime-power justification of HCF × LCM is too advanced for class 4.",
-   "severity": "low"
-  },
-  {
    "competency": "MATH.number.indian-international-numeration",
    "section": "check_what_it_uses",
    "index": 0,
@@ -1191,18 +1179,6 @@
    ],
    "problem": "Writes the q-th root as 'ᵠ√' (a superscript phi), which is not q and confuses the notation.",
    "severity": "low"
-  },
-  {
-   "competency": "MATH.number.ratio",
-   "section": "chapter",
-   "index": 2,
-   "original": "Ratios compare by multiplication. a : b and c : d are equivalent when a/b = c/d. The one with the larger fraction is the greater ratio. / Cross-multiply: compare a × d with b × c. Equal products mean equivalent ratios. Otherwise the larger product shows the greater ratio. Or write both with the same second term.",
-   "text": [
-    "Ratios compare by multiplication. a : b and c : d are equivalent when a/b = c/d. The one with the larger fraction is the greater ratio.",
-    "Cross-multiply: compare a × d with b × c. Equal products mean equivalent ratios. If a × d is larger, a : b is greater. If b × c is larger, c : d is greater. Or write both with the same second term."
-   ],
-   "problem": "'The larger product shows the greater ratio' does not say which product belongs to which ratio.",
-   "severity": "medium"
   },
   {
    "competency": "MATH.number.rational-numbers",
