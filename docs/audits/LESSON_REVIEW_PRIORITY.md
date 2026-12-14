@@ -21,16 +21,9 @@ When two comparable captures are used, a matched question-and-slip case still co
 explanation ID. Exact-current counts and exposure status use the selected capture, not historical demand.
 Unregistered hashes, malformed references, retired explanation IDs and lesson pages are diagnostic only.
 
-To reproduce the first proof from a checkout of this draft:
-
-```sh
-git show a968f1e989d743f77421a2affca53aa68ec271f4:content/owner/class10-rehearsal.v1.json > /tmp/openpath-review-original.json
-cd frontend
-node --import tsx ../packages/learning/scripts/explanation-attribution.ts queue \
-  --rehearsal /tmp/openpath-review-original.json \
-  --queue-out /tmp/openpath-review-original.md \
-  --audit-out /tmp/openpath-review-original-audit.json
-```
+The original-input proof remains checked in. To reproduce its exact registry and queue, check out the
+historical draft that produced it; use the same initial registry (`a968f1e`) rather than the later approved registry.
+See [capture lifecycle](LESSON_REHEARSAL_CAPTURES.md) for the current generation and frozen-audit commands.
 
 The matched replay is a separate step. It compares current main and this queue-only change on Class 10,
 seed 2026, 14 problems per skill. It does not rewrite the owner’s existing learning-outcome scorecard.

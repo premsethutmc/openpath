@@ -7,8 +7,9 @@
  *       docs/audits/explanation-authorship.v1.json
  *   … sessions   seal the contributing Claude sessions of every lineage in the report (independent-session@1; git reads
  *                only, no re-trace; attribute does this too)
- *   … queue      write the review queue and machine-readable reconciliation, using the saved usage captures if present
- *                --rehearsal PATH --audit-baseline PATH overrides the two inputs; --record-captures saves them for future runs
+ *   … queue      write the review queue and reconcile saved captures; reject an untracked owner rehearsal
+ *                --record-captures --execution <run/job identity> --job-log <downloaded GitHub job log> ingests an execution
+ *                --pinned [execution-id] reproduces an explicitly selected snapshot without reading the owner rehearsal
  *
  * Rule: authorship-lineage@1 (scripts/authorship-lineage.ts): revision-specific evidence from the commits that produced
  * the content and everything it was built on; one author for the whole lineage or it is unresolved. Eligibility is the
@@ -22,8 +23,7 @@
  *     authorship stays for audit and is not actionable.
  * Nothing here approves anything.
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { createHash } from "node:crypto";
+import { readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { modules } from "../src/content";
 import { latestReleases } from "../src/curricula";
@@ -32,6 +32,7 @@ import { approvalIntegrity, authorshipSeal, chapterExplanation, contentHash, exp
 import { explanationUsage, historicalExplanationUsage, revisionIdentity } from "../src/explanation-usage";
 import { AUTHORSHIP_REPORT, agree, gitIn, recordedLineages, registryChain, traceLineage, type Lineage } from "./authorship-lineage";
 import { sealContributors, type ReportRecord } from "./review-independence";
+import { captureInputs, captureJob, caseKey, ingest, readManifest, type Capture } from "./rehearsal-captures";
 
 const root = join(import.meta.dirname, "../../..");
 const REG = "content/learning/explanation-review.v1.json";
@@ -169,29 +170,25 @@ else if (cmd === "sessions") {
 else if (cmd === "queue") {
   const reg = JSON.parse(readFileSync(join(root, REG), "utf8")) as ExplanationRegistry;
   const lineages = recordedLineages(root);
-  const recordedPath = "content/owner/class10-rehearsal.v1.json";
-  const capturePath = join(root, "docs/audits/explanation-usage-captures.v1.json");
-  const readRehearsal = (path: string) => {
-    const bytes = readFileSync(resolve(root, path));
-    const data = JSON.parse(bytes.toString("utf8")) as { params: unknown; summary: unknown; pairs: { qid: string; slip: string; explanations: string[] }[] };
-    if (!data.pairs.every((p) => typeof p.qid === "string" && typeof p.slip === "string" && Array.isArray(p.explanations) && p.explanations.every((x) => typeof x === "string")))
-      throw new Error("queue: the rehearsal does not record the exact explanations shown (usage@1); regenerate it");
-    return { params: data.params, summary: data.summary, pairs: data.pairs.map(({ qid, slip, explanations }) => ({ qid, slip, explanations })), digest: `sha256:${createHash("sha256").update(bytes).digest("hex")}` };
-  };
-  const manual = arg("rehearsal") ?? arg("audit-baseline");
-  type Capture = ReturnType<typeof readRehearsal>;
-  const pinned = !manual && existsSync(capturePath) ? JSON.parse(readFileSync(capturePath, "utf8")) as {
-    schema: string; baseline: Capture; selected: Capture;
-  } : null;
-  if (pinned && pinned.schema !== "explanation-usage-captures@1") throw new Error("queue: unsupported rehearsal capture schema");
-  const rehearsal = pinned?.selected ?? readRehearsal(arg("rehearsal") ?? recordedPath);
-  const baseline = pinned?.baseline ?? (arg("audit-baseline") ? readRehearsal(arg("audit-baseline")!) : rehearsal);
-  const sample = (capture: Capture) => {
-    const p = capture.params as { grade?: number; perSkill?: number; seed?: number };
-    return [p?.grade, p?.perSkill, p?.seed];
-  };
-  if (JSON.stringify(sample(rehearsal)) !== JSON.stringify(sample(baseline)))
-    throw new Error("queue: incompatible rehearsal samples; keep historical demand on comparable learner cases");
+  const has = (name: string) => process.argv.includes(`--${name}`);
+  const value = (name: string) => { const v = arg(name); return v && !v.startsWith("--") ? v : undefined; };
+  const recordedPath = resolve(root, value("stored-rehearsal") ?? "content/owner/class10-rehearsal.v1.json");
+  const capturePath = resolve(root, value("manifest") ?? "docs/audits/explanation-usage-captures.v2.json");
+  if (has("audit-baseline")) throw new Error("queue: the original audit is frozen in the manifest; use --pinned for reproducibility");
+  if (has("pinned") && has("record-captures")) throw new Error("queue: run ingestion and pinned reproduction separately");
+  if (!has("record-captures") && ["job-log", "execution", "rehearsal", "archive-other-cohort"].some(has))
+    throw new Error("queue: execution inputs require --record-captures");
+  const original = readManifest(readFileSync(capturePath), capturePath);
+  let manifest = original;
+  if (has("record-captures")) {
+    const execution = value("execution"), log = value("job-log"), supplied = value("rehearsal");
+    if (!execution || !log) throw new Error("queue: --record-captures needs --execution and --job-log (see docs/LESSON_REVIEW_GUIDE.md)");
+    manifest = ingest(original, captureJob(execution, readFileSync(resolve(root, log), "utf8"),
+      supplied ? readFileSync(resolve(root, supplied)) : undefined), has("archive-other-cohort"));
+  }
+  const pinned = has("pinned") ? value("pinned") ?? manifest.selectedExecution : undefined;
+  const { baseline, selected: rehearsal, captures, freshness } = captureInputs(manifest, pinned ? null : readFileSync(recordedPath), pinned);
+  const provenance = ({ pairs, ...rest }: Capture) => ({ ...rest, cases: pairs.length });
   const first = new Map<string, number>(), direct10 = new Set<string>();
   for (const r of latestReleases) for (const a of assigned(r)) { if ((first.get(a.competency) ?? 99) > r.grade) first.set(a.competency, r.grade); if (r.grade === 10) direct10.add(a.competency); }
   const cls = (c: string) => first.get(c) ?? 99;
@@ -201,26 +198,20 @@ else if (cmd === "queue") {
   const registered = new Map<string, ExplanationRevision>(reg.entries.flatMap((e) => e.revisions.map((r) => [`${e.id}@${r.contentHash}`, r] as const)));
   const usesOf = (r: typeof rehearsal) => explanationUsage(r.pairs.map((p) => p.explanations), active);
   const usage = usesOf(rehearsal), auditUsage = usesOf(baseline);
-  const keyOf = (p: typeof rehearsal.pairs[number]) => JSON.stringify([p.qid, p.slip]);
-  const currentCases = new Map(rehearsal.pairs.map((p) => [keyOf(p), p.explanations]));
-  const baselineCases = new Map(baseline.pairs.map((p) => [keyOf(p), p.explanations]));
-  if (baselineCases.size !== baseline.pairs.length || currentCases.size !== rehearsal.pairs.length)
-    throw new Error("queue: duplicate simulated learner keys; cannot reconcile distinct learners");
-  if (baselineCases.size !== currentCases.size || [...baselineCases.keys()].some((key) => !currentCases.has(key)))
-    throw new Error("queue: rehearsal question-and-slip cases differ; use an exact matched cohort");
-  // Keep one learner array per matched case. Do not add the distinct-learner counts from separate captures.
-  // Revision-episode exposures from two distinct runs are additive; they are not unique cross-revision episodes.
-  const sameCapture = rehearsal.digest === baseline.digest;
-  const historical = historicalExplanationUsage(
-    [...new Set([...baselineCases.keys(), ...currentCases.keys()])].map((k) => sameCapture
-      ? currentCases.get(k)! : [...(baselineCases.get(k) ?? []), ...(currentCases.get(k) ?? [])]),
-    new Set(registered.keys()), new Set(byId.keys()),
-  );
+  const currentCases = new Map(rehearsal.pairs.map((p) => [caseKey(p), p.explanations]));
+  // Only the manifest's compatible cohort participates. One array per stable simulated learner, concatenating
+  // exact observations from separate accepted executions without summing their distinct-learner counts.
+  const historicalCases = new Map([...currentCases.keys()].map((k) => [k, [] as string[]]));
+  for (const capture of captures) for (const p of capture.pairs) {
+    const learner = historicalCases.get(caseKey(p))!;
+    for (const observation of p.explanations) learner.push(observation);
+  }
+  const historical = historicalExplanationUsage([...historicalCases.values()], new Set(registered.keys()), new Set(byId.keys()));
   type Q = {
     id: string; competency: string; hash: string; author: string; commit: string; except: string[] | null; title: string;
-    historicalLearners: number; historicalRevisionEpisodes: number; currentLearners: number; currentEpisodes: number;
+    historicalLearners: number; historicalRevisionEpisodes: number; historicalCurrentLearners: number; historicalCurrentEpisodes: number; currentLearners: number; currentEpisodes: number;
     predecessors: { hash: string; learners: number; revisionEpisodes: number }[];
-    exposureStatus: "current observed" | "predecessor only" | "unobserved";
+    exposureStatus: "current observed" | "current historical only" | "predecessor only" | "unobserved";
     tier: number;
   };
   const rows: Q[] = [];
@@ -234,14 +225,15 @@ else if (cmd === "queue") {
     authorship.set(k, v);
     if (cur.status !== "pending_review") continue;
     if (!v.eligible || !v.author) { unresolved++; continue; }
-    const u = usage.current.get(k), h = historical.demand.get(id);
+    const u = usage.current.get(k), h = historical.demand.get(id), hc = h?.revisions.get(hash);
     const predecessors = [...(h?.revisions ?? [])].filter(([old]) => old !== hash).sort(([a], [b]) => a.localeCompare(b))
       .map(([hash, v]) => ({ hash, learners: v.learners, revisionEpisodes: v.episodes }));
     const opening = (s.screens[0]?.text ?? []).join(" ").replace(/\s+/g, " ").replace(/\|/g, "/");
     rows.push({ id, competency: m.competency, hash, author: v.author, commit: cur.authorship!.commit, except: v.claudeExcept, title: `${s.title}: ${opening.slice(0, 40)}${opening.length > 40 ? "…" : ""}`,
       historicalLearners: h?.learners ?? 0, historicalRevisionEpisodes: h?.revisionEpisodes ?? 0,
+      historicalCurrentLearners: hc?.learners ?? 0, historicalCurrentEpisodes: hc?.episodes ?? 0,
       currentLearners: u?.learners ?? 0, currentEpisodes: u?.episodes ?? 0, predecessors,
-      exposureStatus: u ? "current observed" : predecessors.length ? "predecessor only" : "unobserved", tier: h ? 0 : 1 });
+      exposureStatus: u ? "current observed" : hc ? "current historical only" : predecessors.length ? "predecessor only" : "unobserved", tier: h ? 0 : 1 });
   }
   const curriculumOrder = (a: Q, b: Q) => Number(direct10.has(b.competency)) - Number(direct10.has(a.competency)) || cls(a.competency) - cls(b.competency) || a.id.localeCompare(b.id);
   // Reconstruct the previous algorithm on the unchanged audit capture and the same eligible revisions.
@@ -266,17 +258,17 @@ else if (cmd === "queue") {
       previousRank: !exclusionReason && id ? previousRank.get(id) ?? null : null, correctedRank: !exclusionReason && id ? ranked.get(id) ?? null : null };
   });
   const report = {
-    schema: "explanation-review-priority@1",
-    note: "Historical learners are distinct simulated learner cases across registered revisions of one explanation ID. Historical exposures count one use per case, episode, revision and capture; not unique episodes across revisions or captures. Exact-current counts come only from the selected rehearsal. Nothing here changes eligibility, reviews or approval.",
-    auditCapture: { digest: baseline.digest, cases: baseline.pairs.length, params: baseline.params, summary: baseline.summary },
-    selectedCapture: { digest: rehearsal.digest, cases: rehearsal.pairs.length, params: rehearsal.params, summary: rehearsal.summary },
-    matchedCases: [...baselineCases.keys()].filter((k) => currentCases.has(k)).length,
+    schema: "explanation-review-priority@2",
+    note: "Historical learners are distinct matched simulated cases per explanation ID. Separate verified executions add revision-episode exposures, not unique teaching episodes. Latest exact-current counts describe only the selected capture. Usage never grants eligibility or approval.",
+    auditCapture: provenance(baseline), selectedCapture: provenance(rehearsal), freshness,
+    historicalCaptures: captures.map(provenance), separateCohorts: pinned ? [] : manifest.captures.filter((c) => c.cohortDigest !== rehearsal.cohortDigest).map(provenance),
+    matchedCases: currentCases.size,
     obsoleteRevisionKeys: reconciliation.length, actionableObsoleteRevisionKeys: reconciliation.filter((r) => !r.exclusionReason).length,
     diagnostics: [...historical.diagnostics].sort(([a], [b]) => a.localeCompare(b)).map(([key, v]) => ({ key, ...v })),
     reconciliation,
     queue: rows.map((r, i) => ({ rank: i + 1, previousRank: previousRank.get(r.id), id: r.id, currentHash: r.hash, author: r.author, authorCommit: r.commit,
       eligibleReviewer: authorship.get(`${r.id}@${r.hash}`)!.reviewer, excludedClaudeSessions: r.except, exposureStatus: r.exposureStatus,
-      historicalLearners: r.historicalLearners, historicalRevisionEpisodes: r.historicalRevisionEpisodes, currentLearners: r.currentLearners, currentEpisodes: r.currentEpisodes, predecessors: r.predecessors })),
+      historicalLearners: r.historicalLearners, historicalRevisionEpisodes: r.historicalRevisionEpisodes, historicalCurrentLearners: r.historicalCurrentLearners, historicalCurrentEpisodes: r.historicalCurrentEpisodes, currentLearners: r.currentLearners, currentEpisodes: r.currentEpisodes, predecessors: r.predecessors })),
   };
   // independent-session@1: excluded sessions get short names, most frequent first (S1 …)
   const freq = new Map<string, number>();
@@ -288,8 +280,8 @@ else if (cmd === "queue") {
   const tierName = ["Historical Class 10 rehearsal demand (most learners first)", "All other explanations (directly assigned in Class 10 first, then by earliest class)"];
   const table = (t: number) => [
     `## ${t + 1}. ${tierName[t]}: ${rows.filter((r) => r.tier === t).length}`, "",
-    `| # | Class 10 | earliest class |${t === 0 ? " historical learners | revision-episode exposures | current learners | current episodes | exposure | predecessors |" : ""} id | hash | author | author commit | may decide | summary |`, `|---|---|---|${t === 0 ? "---|---|---|---|---|---|" : ""}---|---|---|---|---|---|`,
-    ...rows.filter((r) => r.tier === t).map((r) => `| ${rows.indexOf(r) + 1} | ${direct10.has(r.competency) ? "direct" : "-"} | ${cls(r.competency) === 99 ? "-" : cls(r.competency)} |${t === 0 ? ` ${r.historicalLearners} | ${r.historicalRevisionEpisodes} | ${r.currentLearners} | ${r.currentEpisodes} | ${r.exposureStatus} | ${r.predecessors.map((p) => `${p.hash} (${p.learners}/${p.revisionEpisodes})`).join(", ") || "-"} |` : ""} ${r.id} | ${r.hash.slice(7)} | ${r.author} | ${r.commit} | ${who(r)} | ${r.title.replace(/\|/g, "/")} |`), ""];
+    `| # | Class 10 | earliest class |${t === 0 ? " historical learners | revision-episode exposures | historical exact-current learners/episodes | latest exact-current learners/episodes | exposure | predecessors |" : ""} id | hash | author | author commit | may decide | summary |`, `|---|---|---|${t === 0 ? "---|---|---|---|---|---|" : ""}---|---|---|---|---|---|`,
+    ...rows.filter((r) => r.tier === t).map((r) => `| ${rows.indexOf(r) + 1} | ${direct10.has(r.competency) ? "direct" : "-"} | ${cls(r.competency) === 99 ? "-" : cls(r.competency)} |${t === 0 ? ` ${r.historicalLearners} | ${r.historicalRevisionEpisodes} | ${r.historicalCurrentLearners}/${r.historicalCurrentEpisodes} | ${r.currentLearners}/${r.currentEpisodes} | ${r.exposureStatus} | ${r.predecessors.map((p) => `${p.hash} (${p.learners}/${p.revisionEpisodes})`).join(", ") || "-"} |` : ""} ${r.id} | ${r.hash.slice(7)} | ${r.author} | ${r.commit} | ${who(r)} | ${r.title.replace(/\|/g, "/")} |`), ""];
   const lines = [
     "# Lesson review queue",
     "",
@@ -309,9 +301,10 @@ else if (cmd === "queue") {
     ...legend.map((l) => `- ${l.short}: \`${l.x}\` (${l.n})`),
     "",
     "Priority: distinct simulated learners across registered revisions of the same explanation, then revision-episode exposures.",
-    "Exposures are not unique teaching episodes across revisions or rehearsal captures. Exact-current counts come from the selected capture only.",
+    "Exposures are not unique teaching episodes across revisions or executions. Historical exact-current and latest exact-current are separate.",
     "Predecessors show exact hashes (learners / revision-episode exposures). Historical demand does not approve a lesson or show that the replacement was used.",
-    `Selected Class 10 rehearsal: ${rehearsal.pairs.length} simulated cases. Original audit capture: ${baseline.pairs.length}. Reconciliation: docs/audits/explanation-review-priority.v1.json.`,
+    `Selected Class 10 rehearsal: ${rehearsal.executionId} (source ${rehearsal.sourceCommit}; ${rehearsal.completedAt}). ${freshness.status}.`,
+    `${rehearsal.pairs.length} matched cases; ${captures.length} compatible executions. The original audit capture is retained. Reconciliation: docs/audits/explanation-review-priority.v1.json.`,
     `"Class 10" says whether the skill is directly assigned in Class 10; "earliest class" is the first class that assigns it.`,
     "",
     "## Codex-authored lessons reviewed by Claude in #529 (left pending, no decision recorded)",
@@ -353,9 +346,12 @@ else if (cmd === "queue") {
   const serialize = (data: object) => "{\n" + Object.entries(data).map(([k, v]) =>
     JSON.stringify(k) + ": " + (Array.isArray(v) ? "[\n" + v.map((row) => JSON.stringify(row)).join(",\n") + "\n]" : JSON.stringify(v)),
   ).join(",\n") + "\n}\n";
-  if (process.argv.includes("--record-captures")) {
-    if (!arg("rehearsal") || !arg("audit-baseline")) throw new Error("queue: --record-captures requires both rehearsal inputs");
-    writeFileSync(capturePath, serialize({ schema: "explanation-usage-captures@1", baseline, selected: rehearsal }));
+  if (manifest !== original) {
+    const bytes = Buffer.from(serialize(manifest));
+    readManifest(bytes, "new manifest");
+    const temporary = `${capturePath}.${process.pid}.tmp`;
+    writeFileSync(temporary, bytes, { flag: "wx" });
+    renameSync(temporary, capturePath);
   }
   writeFileSync(resolve(root, arg("queue-out") ?? "docs/LESSON_REVIEW_QUEUE.md"), lines.join("\n"));
   writeFileSync(resolve(root, arg("audit-out") ?? "docs/audits/explanation-review-priority.v1.json"), serialize(report));

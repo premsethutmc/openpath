@@ -3,6 +3,34 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-14",
+   "status": "waiting for approval",
+   "title": "New maths rehearsals now add to the lesson review history",
+   "what": "The review list keeps earlier rehearsals, refuses to ignore an unrecorded report, and separates what was shown before from what was shown in the latest run. Copies do not add to the counts. No lesson or recovery rule changed.",
+   "links": [
+    {
+     "label": "Owner change log",
+     "href": "/owner/#changes"
+    },
+    {
+     "label": "Class 10 rehearsal",
+     "href": "/owner/#rehearsal"
+    },
+    {
+     "label": "Multiplying signed numbers",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    },
+    {
+     "label": "Multiplying fractions",
+     "href": "/year/#try-skill=MATH.number.fraction-multiply"
+    },
+    {
+     "label": "Multi-digit multiplication",
+     "href": "/year/#try-skill=MATH.number.multi-multiplication"
+    }
+   ]
+  },
+  {
    "date": "2026-12-13",
    "status": "waiting for approval",
    "title": "Lessons learners often need stay near the front of the review queue",

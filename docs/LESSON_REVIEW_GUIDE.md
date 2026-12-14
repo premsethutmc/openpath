@@ -56,11 +56,43 @@ git commit -am "Review: <ids> (independent Claude session)" \
 node --import tsx ../packages/learning/scripts/explanation-review.ts check
 ```
 
-Priority: section 1 of the queue first (the 73 lessons Class 10 rehearsal recovery shows, most learners first), then
-section 2 (directly assigned in Class 10 first, then by earliest class). Commit decisions in small batches, each commit
+Priority: section 1 of the generated queue first (historical Class 10 demand, most distinct simulated cases first),
+then section 2 (directly assigned in Class 10 first, then by earliest class). Commit decisions in small batches, each commit
 carrying only your own session trailer; open a pull request for them (CLAUDE.md), with an entry in
 `content/owner/changes.v1.json` linking `/owner/` and each approved skill's `/year/#try-skill=<competency>`.
 
 `decide` re-traces the lesson's authorship from git (the first run evaluates history once and caches it), re-reads the
 sessions that wrote it from the commits' trailers, and refuses when they differ from the recorded evidence, when your
 session is among them, when authorship is unresolved, when the hash is stale, or when an approval fails the teaching checks.
+
+## Refreshing rehearsal usage
+
+The queue uses `docs/audits/explanation-usage-captures.v2.json`. Keep the original audit and the December 13
+matched evidence; never replace the manifest with a new two-file snapshot. Rehearsal evidence affects ordering only.
+It is not a lesson review and does not change what any learner is taught.
+
+From `frontend/`, download the original log for the successful Class 10 candidate job. Keep its numeric run
+and job IDs from GitHub (a rerun creates a new job ID). Ingest the job, then commit the manifest and the two
+generated outputs together:
+
+```sh
+gh run view <run-id> --repo premsethutmc/openpath --job <job-id> --log > /tmp/rehearsal-job.log
+node --import tsx ../packages/learning/scripts/explanation-attribution.ts queue --record-captures   --execution github-actions:premsethutmc/openpath:<run-id>:<job-id> --job-log /tmp/rehearsal-job.log
+node --import tsx ../packages/learning/scripts/explanation-attribution.ts queue
+```
+
+Use the ordinary, no-override Rehearsal workflow. The queue extracts the checked-out source, configuration
+and exact JSON artifact from the log. It validates the cohort and observations; a copied log under a different
+job ID is refused. If your log viewer omits the report markers, use GitHub's decoded job log rather than the web
+page text. Verify the GitHub job link before ingesting: offline log evidence is not a signed attestation, so do not
+substitute a hand-written log or assert that the CLI queries GitHub. `--rehearsal` can cross-check externally supplied
+JSON; cosmetic differences do not count twice. Use the exact emitted JSON bytes when updating the checked-in report.
+
+Ordinary generation stops if the checked-in Class 10 rehearsal is unknown to the manifest. A manifest may have
+a verified newer compatible job even while the owner card still points at a known older artifact; the output
+identifies both. `--archive-other-cohort` explicitly stores an incompatible job out of the active usage tier.
+It cannot make different questions, configurations or grade populations comparable. `queue --pinned <execution-id>`
+uses the selected historical cut and bypasses the checked-in report check for reproduction only; omit the ID after
+`--pinned` to use the manifest selection. Use the same registry and authorship state (and manifest) to reproduce
+a historical queue; a later approval can legitimately remove a row. Never ingest the control side of a matched
+development replay unless it is intentionally part of the evidence set.
