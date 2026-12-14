@@ -31,3 +31,63 @@ export function explanationUsage(learners: readonly (readonly string[])[], curre
   }
   return out;
 }
+
+export interface HistoricalDemand {
+  learners: number;
+  /** Sum of revision-episode exposures, not unique teaching episodes across revisions. */
+  revisionEpisodes: number;
+  revisions: Map<string, Usage>;
+}
+
+export type HistoricalDiagnostic = "lesson-page" | "malformed-reference" | "unknown-revision" | "retired-explanation";
+export function revisionIdentity(key: string): { id: string; hash: string } | null {
+  const match = /^([^#@\s]+#[^#@\s]+)@(sha256:[a-f0-9]{64})$/.exec(key);
+  return match && match[0] === key ? { id: match[1]!, hash: match[2]! } : null;
+}
+
+/** Demand is keyed by the complete explanation (competency AND strategy). The caller supplies all registered
+ * revisions and live explanation IDs, not just the revisions eligible for a review decision. This is evidence of
+ * historical demand only. An array is one simulated learner; a repeated reference within it is another episode
+ * on that revision, as deduplicated by shownExplanations(). */
+export function historicalExplanationUsage(
+  learners: readonly (readonly string[])[],
+  registered: ReadonlySet<string>,
+  liveIds: ReadonlySet<string>,
+) {
+  const demand = new Map<string, HistoricalDemand>();
+  const diagnostics = new Map<string, Usage & { reason: HistoricalDiagnostic }>();
+  const classifications = new Map<string, NonNullable<ReturnType<typeof revisionIdentity>> | HistoricalDiagnostic>();
+  function classify(key: string) {
+    if (key.endsWith(NOT_AN_EXPLANATION)) return "lesson-page";
+    const identity = revisionIdentity(key);
+    if (!identity) return "malformed-reference";
+    if (!registered.has(key)) return "unknown-revision";
+    if (!liveIds.has(identity.id)) return "retired-explanation";
+    return identity;
+  }
+  for (const shown of learners) {
+    const seenIds = new Set<string>(), seenKeys = new Set<string>();
+    for (const key of shown) {
+      const identity = classifications.get(key) ?? classify(key);
+      classifications.set(key, identity);
+      const freshKey = !seenKeys.has(key);
+      seenKeys.add(key);
+      if (typeof identity === "string") {
+        const u = diagnostics.get(key) ?? { reason: identity, learners: 0, episodes: 0 };
+        u.episodes++;
+        if (freshKey) u.learners++;
+        diagnostics.set(key, u);
+        continue;
+      }
+      const h = demand.get(identity.id) ?? { learners: 0, revisionEpisodes: 0, revisions: new Map<string, Usage>() };
+      const u = h.revisions.get(identity.hash) ?? { learners: 0, episodes: 0 };
+      if (!seenIds.has(identity.id)) { h.learners++; seenIds.add(identity.id); }
+      h.revisionEpisodes++;
+      u.episodes++;
+      if (freshKey) u.learners++;
+      h.revisions.set(identity.hash, u);
+      demand.set(identity.id, h);
+    }
+  }
+  return { demand, diagnostics };
+}

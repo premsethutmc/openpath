@@ -112,6 +112,34 @@
   },
   {
    "date": "2026-12-13",
+   "status": "waiting for approval",
+   "title": "Lessons learners often need stay near the front of the review queue",
+   "what": "When a maths lesson is rewritten, its earlier use in the Class 10 rehearsal still helps decide what to review first. The list separately shows whether the replacement has been used. No lesson was approved or changed.",
+   "links": [
+    {
+     "label": "Owner change log",
+     "href": "/owner/#changes"
+    },
+    {
+     "label": "Class 10 rehearsal",
+     "href": "/owner/#rehearsal"
+    },
+    {
+     "label": "Multiplying signed numbers",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    },
+    {
+     "label": "Multiplying fractions",
+     "href": "/year/#try-skill=MATH.number.fraction-multiply"
+    },
+    {
+     "label": "Multi-digit multiplication",
+     "href": "/year/#try-skill=MATH.number.multi-multiplication"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-13",
    "status": "live",
    "commit": "e51d3b01935c3701375bb1b3df9fbbaeb52973fc",
    "pr": 564,
