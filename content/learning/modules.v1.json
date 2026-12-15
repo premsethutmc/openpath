@@ -997,19 +997,39 @@
    "chapter": [
     {
      "title": "Factor pairs",
+     "role": "concept",
+     "instance": "gen:agfac:54",
      "text": [
-      "Factors come in pairs that multiply to the number: 12 = 1 × 12 = 2 × 6 = 3 × 4."
+      "A factor of 54 divides 54 with nothing left over. 54 squares can be put in 6 rows of 9, so 6 and 9 are factors: 6 × 9 = 54.",
+      "Factors come in pairs that multiply to the number: 1 × 54, 2 × 27, 3 × 18 and 6 × 9.",
+      "So the factors of 54 are 1, 2, 3, 6, 9, 18, 27 and 54."
      ],
      "math": [
-      "Factors of 12: try 1, 2, 3, … in turn",
-      "1 × 12, 2 × 6, 3 × 4 (4 × 3 repeats a pair: stop)",
-      "Factors: 1, 2, 3, 4, 6, 12"
+      "6 × 9 = 54",
+      "1 × 54, 2 × 27, 3 × 18, 6 × 9",
+      "Factors: 1, 2, 3, 6, 9, 18, 27, 54"
      ],
      "widget": {
-      "type": "array",
-      "rows": 3,
-      "cols": 4
+      "type": "grid",
+      "rows": 6,
+      "cols": 9,
+      "shaded": 54
      }
+    },
+    {
+     "title": "Multiples are in the times table",
+     "role": "concept",
+     "instance": "gen:agjump:4,6,58",
+     "text": [
+      "A multiple of 4 is a number in the 4 times table: 4, 8, 12, 16, … A frog that jumps 4 at a time from 0 lands only on multiples of 4.",
+      "A rabbit that jumps 6 at a time lands on 6, 12, 18, 24, … Both land on 12, 24, 36 and 48: these are common multiples of 4 and 6.",
+      "The smallest of them, 12, is the lowest common multiple. Factors divide a number. Multiples are what the number goes into."
+     ],
+     "math": [
+      "4, 8, 12, 16, 20, 24, …",
+      "6, 12, 18, 24, 30, 36, …",
+      "both: 12, 24, 36, 48"
+     ]
     }
    ],
    "diagnostics": [
@@ -1024,14 +1044,71 @@
      "needs": [],
      "screens": [
       {
-       "title": "Pairs",
+       "title": "Try 1, 2, 3, … and write each pair",
+       "role": "strategy",
+       "instance": "gen:agfac:48",
        "text": [
-        "Try 1, 2, 3, … and stop when the pairs meet."
+        "Find all the factors of 48. A factor divides 48 with nothing left over.",
+        "Try 1, 2, 3, … in turn. Each time one divides 48, write the pair: 48 ÷ 2 = 24, so 2 × 24 = 48 and both 2 and 24 are factors.",
+        "5 and 7 do not divide 48. 6 × 8 = 48 is a pair. The next try, 8, gives 8 × 6, the same pair turned round.",
+        "Stop there: every pair after this point is an earlier pair turned round, so there are no new factors.",
+        "So the factors of 48 are 1, 2, 3, 4, 6, 8, 12, 16, 24 and 48."
+       ],
+       "math": [
+        "1 × 48, 2 × 24, 3 × 16, 4 × 12, 6 × 8",
+        "48 ÷ 5 = 9 r 3, 48 ÷ 7 = 6 r 6",
+        "8 × 6 repeats 6 × 8: stop",
+        "Factors: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48"
+       ],
+       "widget": {
+        "type": "table",
+        "head": [
+         "smaller",
+         "larger"
+        ],
+        "rows": [
+         [
+          "1",
+          "48"
+         ],
+         [
+          "2",
+          "24"
+         ],
+         [
+          "3",
+          "16"
+         ],
+         [
+          "4",
+          "12"
+         ],
+         [
+          "6",
+          "8"
+         ]
+        ]
+       }
+      },
+      {
+       "title": "Write both numbers of each pair",
+       "role": "strategy",
+       "instance": "gen:agfac:49",
+       "text": [
+        "For 49: 1 × 49 is a pair. 2, 3, 4, 5 and 6 do not divide 49. 7 × 7 = 49: the pair meets itself, so 7 is written once.",
+        "So the factors of 49 are 1, 7 and 49.",
+        "A common slip is to write only the numbers you tried. For 48 that gives 1, 2, 3, 4, 6, which misses 8, 12, 16, 24 and 48."
+       ],
+       "math": [
+        "49 ÷ 2, 49 ÷ 3, 49 ÷ 4, 49 ÷ 5, 49 ÷ 6 all leave a remainder",
+        "1 × 49, 7 × 7",
+        "Factors: 1, 7, 49",
+        "Slip: 1, 2, 3, 4, 6 misses 8, 12, 16, 24 and 48"
        ]
       }
      ],
-     "guided": "fx-g1",
-     "check": "fx-c1"
+     "guided": "gen:agfac:32",
+     "check": "gen:agfac:30"
     }
    ],
    "practice": [
@@ -1045,7 +1122,11 @@
     "fx-r1",
     "fx-r2"
    ],
-   "probes": []
+   "probes": [],
+   "chapterRecheck": {
+    "guided": "gen:agfac:52",
+    "check": "gen:agfac:56"
+   }
   },
   {
    "competency": "MATH.algebra.quadratics",

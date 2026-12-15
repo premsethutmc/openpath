@@ -1354,9 +1354,9 @@
    "pairedWith": "S01c",
    "expected": "pass",
    "pass": true,
-   "questions": 35,
+   "questions": 33,
    "provenance": {
-    "computed": 35
+    "computed": 33
    },
    "termination": "terminal: solved_after_help",
    "checks": [
