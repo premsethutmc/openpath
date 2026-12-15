@@ -145,18 +145,6 @@
    "reason": "Construction topic: the learner's drawing is marked by an educator, so no automatically marked question can be tied to this section."
   },
   {
-   "competency": "MATH.geometry.constructions-bisectors",
-   "title": "Worked: bisecting an angle at O",
-   "rule": "no-instance",
-   "reason": "Construction topic: the learner's drawing is marked by an educator, so no automatically marked question can be tied to this section."
-  },
-  {
-   "competency": "MATH.geometry.constructions-bisectors",
-   "title": "Worked: the perpendicular bisector of AB = 6 cm",
-   "rule": "no-instance",
-   "reason": "Construction topic: the learner's drawing is marked by an educator, so no automatically marked question can be tied to this section."
-  },
-  {
    "competency": "MATH.number.equivalent-fractions",
    "title": "What changes and what stays",
    "rule": "no-instance",

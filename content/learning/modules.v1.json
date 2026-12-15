@@ -997,19 +997,45 @@
    "chapter": [
     {
      "title": "Factor pairs",
+     "role": "concept",
+     "instance": "gen:agfac:12",
      "text": [
-      "Factors come in pairs that multiply to the number: 12 = 1 × 12 = 2 × 6 = 3 × 4."
+      "A factor of 12 divides 12 exactly, with nothing left over.",
+      "Factors come in pairs that multiply to 12. 3 rows of 4 dots make 3 × 4 = 12 dots, so 3 and 4 are a pair.",
+      "Try 1, 2, 3, … in turn: 1 × 12, 2 × 6, 3 × 4. The next one, 4 × 3, is the pair 3 × 4 again, so stop.",
+      "So the factors of 12 are 1, 2, 3, 4, 6 and 12."
      ],
      "math": [
-      "Factors of 12: try 1, 2, 3, … in turn",
-      "1 × 12, 2 × 6, 3 × 4 (4 × 3 repeats a pair: stop)",
-      "Factors: 1, 2, 3, 4, 6, 12"
+      "1 × 12 = 12",
+      "2 × 6 = 12",
+      "3 × 4 = 12",
+      "4 × 3 repeats 3 × 4: stop",
+      "Factors of 12: 1, 2, 3, 4, 6, 12"
      ],
      "widget": {
       "type": "array",
       "rows": 3,
       "cols": 4
      }
+    },
+    {
+     "title": "Multiples and common multiples",
+     "role": "concept",
+     "instance": "gen:agjump:4,6,58",
+     "text": [
+      "A multiple of 4 is a number in the 4 times table. A frog that jumps 4 at a time lands on 4, 8, 12, 16, … These are the multiples of 4, and they go on for ever.",
+      "Factors and multiples are two ways to read one fact: 3 × 4 = 12 says 4 is a factor of 12, and 12 is a multiple of 4.",
+      "A rabbit that jumps 6 at a time lands on 6, 12, 18, 24, … The numbers both animals land on are in both times tables. They are the common multiples of 4 and 6.",
+      "Up to 58 they are 12, 24, 36 and 48. The smallest, 12, is the lowest common multiple.",
+      "A common slip is to stop at the first one. Both lists go on, so after 12 come 24, 36 and 48 too."
+     ],
+     "math": [
+      "Multiples of 4: 4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56",
+      "Multiples of 6: 6, 12, 18, 24, 30, 36, 42, 48, 54",
+      "In both, up to 58: 12, 24, 36, 48",
+      "Lowest common multiple of 4 and 6: 12",
+      "3 × 4 = 12"
+     ]
     }
    ],
    "diagnostics": [
@@ -1024,14 +1050,44 @@
      "needs": [],
      "screens": [
       {
-       "title": "Pairs",
+       "title": "Try 1, 2, 3, … and stop when the pairs meet",
+       "role": "strategy",
+       "instance": "gen:agfac:48",
        "text": [
-        "Try 1, 2, 3, … and stop when the pairs meet."
+        "A factor of 48 divides 48 exactly. Factors come in pairs that multiply to 48, so each try can find two factors at once.",
+        "Try 1, 2, 3, … in turn: 1 × 48, 2 × 24, 3 × 16 and 4 × 12 all make 48. 5 does not divide 48. 6 × 8 = 48. 7 does not divide 48.",
+        "The next try is 8, but 8 × 6 is the pair 6 × 8 again. The pairs have met, so stop.",
+        "Why stopping is safe: as the small number in a pair goes up, its partner goes down. Once they meet, every pair after that is one you already have, the other way round.",
+        "So the factors of 48 are 1, 2, 3, 4, 6, 8, 12, 16, 24 and 48: 10 factors."
+       ],
+       "math": [
+        "1 × 48 = 48",
+        "2 × 24 = 48",
+        "3 × 16 = 48",
+        "4 × 12 = 48",
+        "5 and 7 do not divide 48",
+        "6 × 8 = 48",
+        "8 × 6 repeats 6 × 8: stop",
+        "Factors of 48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48 (10 factors)"
+       ]
+      },
+      {
+       "title": "Write both numbers of every pair",
+       "role": "strategy",
+       "instance": "gen:agfac:48",
+       "text": [
+        "A common slip is to write only the small number of each pair: 1, 2, 3, 4, 6. That misses half of the factors.",
+        "Each pair gives two factors. 6 × 8 = 48 gives 6 and 8, and 3 × 16 = 48 gives 3 and 16. Write both."
+       ],
+       "math": [
+        "Slip: 1, 2, 3, 4, 6 misses 8, 12, 16, 24, 48",
+        "6 × 8 = 48 gives 6 and 8",
+        "3 × 16 = 48 gives 3 and 16"
        ]
       }
      ],
-     "guided": "fx-g1",
-     "check": "fx-c1"
+     "guided": "gen:agfac:54",
+     "check": "gen:agfac:56"
     }
    ],
    "practice": [
@@ -1045,7 +1101,11 @@
     "fx-r1",
     "fx-r2"
    ],
-   "probes": []
+   "probes": [],
+   "chapterRecheck": {
+    "guided": "gen:agfac:52",
+    "check": "gen:agjump:3,8,59"
+   }
   },
   {
    "competency": "MATH.algebra.quadratics",

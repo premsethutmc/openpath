@@ -562,13 +562,39 @@
      "screens": [
       {
        "title": "Keep each sign",
+       "role": "prerequisite",
+       "instance": "gen:expand:-7,3",
        "text": [
-        "When a number is negative, keep its sign in each product. The x term is the sum of the two signed products, so a negative product makes it smaller."
+        "(x − 7)(x + 3) has four products. Write each one with its sign: x × x = x², x × 3 = 3x, −7 × x = −7x and −7 × 3 = −21.",
+        "The two middle products are both x terms, so they join into one: 3x + (−7x) = −4x. Adding a negative number makes the total smaller.",
+        "Why the x term is a sum: each x term is x times one number from the brackets, so together they are (−7 + 3)x = −4x.",
+        "So (x − 7)(x + 3) = x² − 4x − 21, and the number in the box is −4."
        ],
-       "role": "prerequisite"
+       "math": [
+        "x × 3 = 3x",
+        "−7 × x = −7x",
+        "−7 × 3 = −21",
+        "3x + (−7x) = −4x",
+        "−7 + 3 = −4",
+        "(x − 7)(x + 3) = x² − 4x − 21"
+       ]
+      },
+      {
+       "title": "The slip: dropping the minus sign",
+       "role": "prerequisite",
+       "instance": "gen:expand:-7,3",
+       "text": [
+        "A common slip is to drop the minus sign and add 7 + 3 = 10. That gives x² + 10x − 21, which is wrong.",
+        "Check by putting x = 1 into both sides: (1 − 7)(1 + 3) = −6 × 4 = −24, and 1 − 4 − 21 = −24. They match, so −4 is right."
+       ],
+       "math": [
+        "Slip: 7 + 3 = 10 is wrong",
+        "x = 1: (1 − 7)(1 + 3) = −6 × 4 = −24",
+        "x = 1: 1 − 4 − 21 = −24"
+       ]
       }
      ],
-     "guided": "gen:expand:2,8",
+     "guided": "gen:expand:-8,5",
      "check": "gen:expand:-5,3"
     },
     {
@@ -13873,20 +13899,53 @@
      "needs": [],
      "screens": [
       {
+       "title": "A common wrong answer",
        "role": "misconception",
        "instance": "gen:anstd:1,2,2,3,1",
-       "title": "A common wrong answer",
        "text": [
-        "A question: “Find the exact value of cos 45° − tan 60°.” A common wrong answer is (3√2 − 2√3)/6.",
-        "The values of sin and cos were swapped (and tan taken as cot): for example sin 30° = 1/2 and cos 30° = √3/2."
+        "Find the exact value of cos 45° − tan 60°. A common wrong answer is (3√2 − 2√3)/6.",
+        "It comes from reading the table the wrong way: tan 60° was taken as √3/3. But √3/3 is tan 30°, not tan 60°.",
+        "The cos 45° part was right: at 45°, sin and cos are equal, both √2/2, so mixing them up there changes nothing."
        ],
        "math": [
-        "Not (3√2 − 2√3)/6, but (√2 − 2√3)/2"
+        "Wrong: √2/2 − √3/3 = (3√2 − 2√3)/6",
+        "√3/3 is tan 30°, not tan 60°",
+        "sin 45° = cos 45° = √2/2"
+       ]
+      },
+      {
+       "title": "The values to use, and why",
+       "role": "strategy",
+       "instance": "gen:anstd:1,2,2,3,1",
+       "text": [
+        "In the right triangle with angles 30° and 60°, the sides are 1, √3 and 2. Opposite over hypotenuse gives sin 30° = 1/2 and sin 60° = √3/2. Adjacent over hypotenuse gives cos 30° = √3/2 and cos 60° = 1/2.",
+        "tan is sin ÷ cos. So tan 60° = (√3/2) ÷ (1/2) = √3. It is more than 1 because 60° is a steep angle: the opposite side is longer than the adjacent side."
+       ],
+       "math": [
+        "sin 30° = 1/2, cos 30° = √3/2, tan 30° = √3/3",
+        "sin 45° = √2/2, cos 45° = √2/2, tan 45° = 1",
+        "sin 60° = √3/2, cos 60° = 1/2, tan 60° = √3",
+        "tan 60° = (√3/2) ÷ (1/2) = √3"
+       ]
+      },
+      {
+       "title": "Solved correctly",
+       "role": "strategy",
+       "instance": "gen:anstd:1,2,2,3,1",
+       "text": [
+        "cos 45° = √2/2 and tan 60° = √3.",
+        "To subtract, write √3 over 2 as well: √3 = 2√3/2. Then subtract the tops: √2/2 − 2√3/2 = (√2 − 2√3)/2.",
+        "A quick check: tan 60° must be more than 1. If the value you used for tan 60° is less than 1, you have used tan 30°."
+       ],
+       "math": [
+        "cos 45° = √2/2",
+        "tan 60° = √3 = 2√3/2",
+        "√2/2 − 2√3/2 = (√2 − 2√3)/2"
        ]
       }
      ],
-     "guided": "gen:anstd:0,2,0,4,2",
-     "check": "gen:anstd:0,2,2,3,2:mc"
+     "guided": "gen:anstd:2,3,0,1,1",
+     "check": "gen:anstd:0,3,2,3,0:mc"
     },
     {
      "id": "check_what_it_uses",
@@ -17801,20 +17860,37 @@
      "needs": [],
      "screens": [
       {
+       "title": "A common wrong answer",
        "role": "misconception",
        "instance": "gen:prop:8,13,11",
-       "title": "A common wrong answer",
        "text": [
-        "A question: “8 pencils cost ₹104. At the same price each, how much do 11 pencils cost, in rupees?” A common wrong answer is 107.",
-        "The change in the number of pencils (3) was added to the price. Every pencil costs the same, so find the price of one pencil and multiply it by 11."
+        "8 pencils cost ₹104. At the same price each, how much do 11 pencils cost? A common wrong answer is ₹107.",
+        "It comes from adding the 3 extra pencils to the price: 104 + 3 = 107. That would make each extra pencil cost only ₹1."
        ],
        "math": [
-        "Not 107, but 143"
+        "11 − 8 = 3 more pencils",
+        "Wrong: 104 + 3 = 107"
+       ]
+      },
+      {
+       "title": "Solved correctly",
+       "role": "strategy",
+       "instance": "gen:prop:8,13,11",
+       "text": [
+        "Every pencil costs the same, so first find the price of one pencil: share ₹104 among 8 pencils. 104 ÷ 8 = 13, so one pencil costs ₹13.",
+        "11 pencils cost 11 times as much as one: 13 × 11 = 143. So 11 pencils cost ₹143.",
+        "Check: 3 more pencils cost 3 × 13 = ₹39 more, and 104 + 39 = 143."
+       ],
+       "math": [
+        "104 ÷ 8 = 13",
+        "13 × 11 = 143",
+        "11 pencils cost ₹143",
+        "Check: 3 × 13 = 39 and 104 + 39 = 143"
        ]
       }
      ],
-     "guided": "gen:prop:3,3,12",
-     "check": "gen:prop:8,5,11:mc"
+     "guided": "gen:prop:6,3,9",
+     "check": "gen:prop:2,12,3:mc"
     },
     {
      "id": "check_what_it_uses",
@@ -17823,15 +17899,26 @@
      "needs": [],
      "screens": [
       {
+       "title": "What it uses: sharing and the times tables",
        "role": "prerequisite",
-       "title": "What it uses",
+       "instance": "gen:prop:6,12,10",
        "text": [
-        "Each step builds on another skill: Use multiplication facts. If a step is slow, practise that skill first."
+        "This skill uses two things you already know: sharing by division, and the times tables.",
+        "6 pencils cost ₹72. How much do 10 pencils cost? Every pencil costs the same, so share ₹72 among the 6 pencils: 72 ÷ 6 = 12. One pencil costs ₹12. You know this from the times table: 6 × 12 = 72.",
+        "Then 10 pencils cost 10 times as much as one: 12 × 10 = 120. So 10 pencils cost ₹120.",
+        "A common slip is to add the 4 extra pencils to the price: 72 + 4 = 76. That is wrong, because each pencil costs ₹12, not ₹1.",
+        "If 72 ÷ 6 or 12 × 10 feels slow, practise those facts first."
+       ],
+       "math": [
+        "72 ÷ 6 = 12 (because 6 × 12 = 72)",
+        "12 × 10 = 120",
+        "10 pencils cost ₹120",
+        "Slip: 72 + 4 = 76 is wrong"
        ]
       }
      ],
-     "guided": "gen:prop:3,7,7",
-     "check": "gen:prop:2,5,10"
+     "guided": "gen:prop:7,10,8",
+     "check": "gen:prop:4,8,5"
     }
    ],
    "practice": [
@@ -25207,6 +25294,2395 @@
    }
   },
   {
+   "competency": "MATH.algebra.factorisation",
+   "title": "Factorising x² + px + q",
+   "chapter": [
+    {
+     "title": "Factorising x² + px + q",
+     "text": [
+      "Expanding (x + m)(x + n) gives x² + (m + n)x + mn. So to factorise x² + px + q, find two numbers that multiply to q and add to p.",
+      "For x² − 7x + 12 the numbers multiply to 12 and add to −7. One bracket already shows −4, so the other number is 12 ÷ (−4) = −3.",
+      "A common slip is the sign. 12 is positive and −7 is negative, so both numbers are negative: +3 would add to −4 + 3 = −1, not −7."
+     ],
+     "math": [
+      "Factorise: x² − 7x + 12 = (x − 4)(x + □). What number goes in the box (it may be negative)?",
+      "The numbers multiply to 12: 12 ÷ (−4) = −3",
+      "Check they add to the x coefficient: −4 + (−3) = −7",
+      "So the number in the box is −3: the x coefficient minus the given number, −7 − (−4) = −3",
+      "Slip: −4 + 3 = −1, not −7"
+     ],
+     "role": "concept",
+     "instance": "gen:factor:-4,-3"
+    },
+    {
+     "title": "Factorising a difference of squares or a perfect square",
+     "text": [
+      "a² − b² = (a + b)(a − b), a² + 2ab + b² = (a + b)² and a² − 2ab + b² = (a − b)². An expression that matches one of these can be factorised at once.",
+      "Take out any common factor first. Then find a and b as the square roots of the first and last terms. For a perfect square, check that the middle term is 2ab."
+     ],
+     "math": [
+      "Factorise 100x² − y² using an identity. Write it as (ax + by)(ax − by) with positive whole numbers and type (a, b).",
+      "Using the identity: (10x + y)(10x − y)",
+      "The number with x is a = 10 and the number with y is b = 1 (y on its own means 1y), so type (10, 1)."
+     ],
+     "role": "worked-example",
+     "instance": "gen:ajfsq:0,10,1,1"
+    },
+    {
+     "title": "Factorising with the cube identities",
+     "text": [
+      "A sum of two cubes factorises as a³ + b³ = (a + b)(a² − ab + b²), and a difference of two cubes as a³ − b³ = (a − b)(a² + ab + b²).",
+      "Write each cube term as (something)³ to find a and b, then fill the second bracket from the identity."
+     ],
+     "math": [
+      "Use an identity to factorise: 8x³ + 729 = (2x + 9)(4x² − □x + 81). What number goes in the box?",
+      "Match a³ + b³ = (a + b)(a² − ab + b²): a = 2x, b = 9",
+      "The middle term is 2 × 9 = 18"
+     ],
+     "role": "worked-example",
+     "instance": "gen:ajfcub:0,2,9,0"
+    },
+    {
+     "title": "Factorising by a common factor or by grouping",
+     "text": [
+      "Factorising undoes expanding: a common factor of every term can be taken outside a bracket, and after grouping, a common bracket can be taken out too.",
+      "Find the highest common factor of the numbers and the letters. For four terms, take a common factor out of each pair so that the same bracket appears twice, then take that bracket out."
+     ],
+     "math": [
+      "Factorise 25x²y − 30xy² completely by taking out the highest common factor. Write it as g·xy(ax − by) and type (g, a, b).",
+      "The highest common factor of the two terms is 5xy",
+      "Dividing each term by 5xy leaves 5x and 6y, so it is 5xy(5x − 6y) and you type (5, 5, 6)."
+     ],
+     "role": "worked-example",
+     "instance": "gen:ajfgrp:0,5,5,6,1"
+    },
+    {
+     "title": "Factorising ax² + bx + c by splitting the middle term",
+     "text": [
+      "Expanding (5x + 2)(6x + 1) gives 30x² + 5x + 12x + 2. The two middle parts, 5x and 12x, add up to 17x, and 5 × 12 = 60 = 30 × 2, the first number times the last. Expanding always works like this.",
+      "So to factorise ax² + bx + c, undo it: find two numbers that multiply to a × c and add to b. Write bx as those two parts, group the four terms in pairs, take out the common factor of each pair, then the common bracket."
+     ],
+     "math": [
+      "Factorise 30x² + 17x + 2 by splitting the middle term. Write it as (5x + □)(6x + □) and type the two numbers in the boxes in order, for example (3, −2).",
+      "a × c = 30 × 2 = 60",
+      "Two numbers that multiply to a × c and add to b: 5 and 12",
+      "Check: the parts multiply to a × c: 5 × 12 = 60",
+      "Check: the parts add to b: 5 + 12 = 17",
+      "Split the middle term into 5x and 12x (their product is a × c and their sum is 17)",
+      "Group and take out the common bracket: (5x + 2)(6x + 1)",
+      "Check: (5x + 2)(6x + 1) = 30x² + 5x + 12x + 2 = 30x² + 17x + 2"
+     ],
+     "role": "worked-example",
+     "instance": "gen:ajfspl:5,2,6,1"
+    },
+    {
+     "title": "Splitting the middle term: finding the two numbers",
+     "text": [
+      "The same method again, with 12x² + 17x + 6: here a × c = 12 × 6 = 72 and b = 17.",
+      "Find two numbers that multiply to 72 and add to 17. Try the pairs that make 72: 8 and 9 work. The question calls them r and s."
+     ],
+     "math": [
+      "To factorise 12x² + 17x + 6 by splitting the middle term, 17x is written as rx + sx, where r + s = 17 and rs = 12 × 6 = 72. Find r and s. Enter both, separated by a comma.",
+      "a × c = 12 × 6 = 72",
+      "Two numbers with sum 17 and product a × c: 8 and 9",
+      "Check: the two parts multiplied: 8 × 9 = 72",
+      "Check: the two parts added: 8 + 9 = 17",
+      "Both checks hold, so r and s are 8 and 9"
+     ],
+     "role": "worked-example",
+     "instance": "gen:alsplit:0,4,3,3,2"
+    }
+   ],
+   "diagnostics": [
+    "gen:factor:-6,-8",
+    "gen:factor:-7,-3",
+    "gen:factor:-6,-2"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Why: multiply to the constant, add to the x coefficient",
+       "role": "strategy",
+       "instance": "gen:factor:-4,-1",
+       "text": [
+        "Expand (x + m)(x + n): x × x = x², the two middle products x × n and m × x make (m + n)x, and m × n = mn.",
+        "So (x + m)(x + n) = x² + (m + n)x + mn. The two numbers in the brackets must multiply to the constant and add to the number in front of x."
+       ],
+       "math": [
+        "(x + m)(x + n) = x² + (m + n)x + mn"
+       ]
+      },
+      {
+       "title": "The method",
+       "role": "worked-example",
+       "instance": "gen:factor:-4,-1",
+       "text": [
+        "For x² − 5x + 4, list the pairs of whole numbers that multiply to 4: 1 and 4, 2 and 2, −1 and −4, −2 and −2.",
+        "Add each pair: 5, 4, −5 and −4. Only −1 and −4 add to −5.",
+        "One bracket already has −4, so the box is −1: x² − 5x + 4 = (x − 4)(x − 1). Expanding it back gives x² − 5x + 4, so it is right.",
+        "A common slip is the right number with the wrong sign, +1 instead of −1. Adding checks the sign: −4 + 1 = −3, not −5."
+       ],
+       "math": [
+        "1 × 4 = 4 and 1 + 4 = 5",
+        "2 × 2 = 4 and 2 + 2 = 4",
+        "(−1) × (−4) = 4 and −1 + (−4) = −5",
+        "(−2) × (−2) = 4 and −2 + (−2) = −4",
+        "(x − 4)(x − 1) = x² − x − 4x + 4 = x² − 5x + 4",
+        "Slip: −4 + 1 = −3, not −5"
+       ]
+      }
+     ],
+     "guided": "gen:factor:-4,-9",
+     "check": "gen:factor:-9,5"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "A common wrong answer",
+       "role": "misconception",
+       "instance": "gen:factor:-5,9",
+       "text": [
+        "Factorise: x² + 4x − 45 = (x − 5)(x + □). A common wrong answer is 4.",
+        "The number in front of x was copied into the bracket. But 4 is the sum of the two numbers, not one of them."
+       ],
+       "math": [
+        "Wrong: 4 is the x coefficient copied"
+       ]
+      },
+      {
+       "title": "Solved correctly",
+       "role": "strategy",
+       "instance": "gen:factor:-5,9",
+       "text": [
+        "(x + m)(x + n) = x² + (m + n)x + mn, so the two numbers multiply to −45 and add to 4.",
+        "One number is −5, so the other is −45 ÷ (−5) = 9. Check the sum: −5 + 9 = 4.",
+        "So x² + 4x − 45 = (x − 5)(x + 9), and the box is 9.",
+        "Test a copied number before you write it: −5 × 4 = −20, not −45, so 4 cannot be right."
+       ],
+       "math": [
+        "−45 ÷ (−5) = 9",
+        "−5 + 9 = 4",
+        "(x − 5)(x + 9) = x² + 4x − 45",
+        "Copied 4: −5 × 4 = −20, not −45"
+       ]
+      }
+     ],
+     "guided": "gen:factor:9,-7",
+     "check": "gen:factor:-7,-4"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "title": "What it uses: multiplying and adding negative numbers",
+       "role": "prerequisite",
+       "instance": "gen:factor:-8,-7",
+       "text": [
+        "Factorising uses two things you already know about negative numbers: how to multiply them and how to add them.",
+        "For x² − 15x + 56 = (x − 8)(x + □), the two numbers multiply to 56 and add to −15.",
+        "A negative times a negative is positive, so (−8) × (−7) = 56. Adding a negative moves down, so −8 + (−7) = −15. Both hold, so the box is −7.",
+        "A common slip is to think (−8) × (−7) is negative and choose 7 instead. Then −8 + 7 = −1, not −15.",
+        "If multiplying or adding negative numbers feels slow, practise that first."
+       ],
+       "math": [
+        "(−8) × (−7) = 56",
+        "−8 + (−7) = −15",
+        "x² − 15x + 56 = (x − 8)(x − 7)",
+        "Slip: −8 + 7 = −1, not −15"
+       ]
+      }
+     ],
+     "guided": "gen:factor:-1,-9",
+     "check": "gen:factor:-8,-3"
+    }
+   ],
+   "practice": [
+    "gen:factor:-5,4",
+    "gen:factor:-7,-6:mc",
+    "gen:factor:-6,-4",
+    "gen:ajfsq:2,3,7,0",
+    "gen:ajfcub:2,3,2,2",
+    "gen:ajfgrp:1,5,1,2,-2",
+    "gen:ajfspl:3,-8,6,7",
+    "gen:alsplit:1,4,-5,3,-2"
+   ],
+   "transfer": [
+    "gen:factor:-6,-5:mc",
+    "gen:ajfsq:0,5,12,0:w",
+    "gen:ajfspl:1,-7,3,4:w"
+   ],
+   "retention": [
+    "gen:factor:-5,8",
+    "gen:ajfsq:1,11,9,0:mc"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "factor",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "factor",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ajfsq",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ajfcub",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ajfgrp",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ajfspl",
+     "version": "1.0.0"
+    },
+    {
+     "family": "alsplit",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@1",
+    "family": "factor",
+    "seed": [
+     -4,
+     -3
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:factor:-4,-3",
+     "gen:factor:-5,9",
+     "gen:factor:-4,-1"
+    ]
+   },
+   "chapterRecheck": {
+    "guided": "gen:factor:7,2",
+    "check": "gen:factor:-8,-2:mc"
+   }
+  },
+  {
+   "competency": "MATH.number.euclid-algorithm",
+   "title": "The highest common factor",
+   "chapter": [
+    {
+     "title": "Euclid's division algorithm",
+     "text": [
+      "The HCF of two numbers is the biggest number that divides both exactly.",
+      "Any number that divides both 33 and 30 also divides 33 − 30, and so it divides the remainder when 33 is divided by 30.",
+      "So the HCF does not change when 33 is replaced by that remainder, 3.",
+      "Keep dividing until the remainder is 0. The last number you divided by is the HCF: here 3.",
+      "A common slip is to give a common multiple instead. The HCF is never bigger than the smaller number."
+     ],
+     "math": [
+      "What is the highest common factor (HCF) of 30 and 33?",
+      "33 = 1 × 30 + 3",
+      "30 = 10 × 3 + 0: the remainder is 0, so the HCF is 3",
+      "The last number divided by, 3, is the HCF"
+     ],
+     "role": "concept",
+     "instance": "gen:hcf:30,33"
+    },
+    {
+     "title": "The HCF by repeated division, step by step",
+     "text": [
+      "Divide the bigger number by the smaller. Then divide the last divisor by the remainder. Repeat until the remainder is 0: the last divisor is the HCF.",
+      "For 28 and 19 the second remainder is 1. One more division finishes it: 9 ÷ 1 = 9 with remainder 0. So the HCF of 28 and 19 is 1: they have no common factor except 1."
+     ],
+     "math": [
+      "Find the HCF of 28 and 19 by repeated division: divide 28 by 19, then divide 19 by the remainder, and keep dividing the last divisor by the last remainder until the remainder is 0. What is the remainder in the second division?",
+      "28 ÷ 19: 19 goes in 1 time",
+      "19 × 1 = 19",
+      "28 − 19 = 9",
+      "28 ÷ 19 leaves remainder 9",
+      "19 ÷ 9: 9 goes in 2 times",
+      "9 × 2 = 18",
+      "19 − 18 = 1",
+      "19 ÷ 9 leaves remainder 1",
+      "9 = 9 × 1 + 0: the remainder is 0",
+      "The last divisor is 1, so the HCF of 28 and 19 is 1"
+     ],
+     "role": "worked-example",
+     "instance": "gen:aeeuc:1,28,19"
+    },
+    {
+     "title": "The steps of Euclid's division algorithm",
+     "text": [
+      "Write each division as: bigger number = divisor × quotient + remainder. Then move one step along: the divisor becomes the new bigger number, and the remainder the new divisor.",
+      "Each step makes the numbers smaller, so the remainder must reach 0. For 928 and 92 that happens at the third division, so the last divisor, 4, is the HCF of 928 and 92."
+     ],
+     "math": [
+      "Euclid's division algorithm finds the HCF of 928 and 92: divide 928 by 92, then divide 92 by the remainder, and keep dividing the last divisor by the last remainder until a remainder is 0. How many divisions are made altogether (counting the one with remainder 0)?",
+      "92 fits into 928 10 whole times",
+      "92 fits 10 times: 92 × 10 = 920",
+      "Left over: 928 − 920 = 8",
+      "928 = 92 × 10 + 8",
+      "8 fits into 92 11 whole times",
+      "8 fits 11 times: 8 × 11 = 88",
+      "Left over: 92 − 88 = 4",
+      "92 = 8 × 11 + 4",
+      "8 ÷ 4 = 2 exactly",
+      "4 fits 2 times: 4 × 2 = 8",
+      "Left over: 8 − 8 = 0",
+      "8 = 4 × 2 + 0",
+      "3 divisions altogether, counting the last one with remainder 0",
+      "The last divisor is 4, so the HCF of 928 and 92 is 4"
+     ],
+     "role": "worked-example",
+     "instance": "gen:agediv:0,928,92"
+    },
+    {
+     "title": "HCF and LCM from prime factorisations",
+     "text": [
+      "Every whole number bigger than 1 can be written as a product of primes in only one way.",
+      "HCF: take the primes both numbers share, each as many times as the number with fewer of it. LCM: take every prime, each as many times as the number with more of it.",
+      "20 = 2 × 2 × 5 and 225 = 3 × 3 × 5 × 5 share only one 5, so their HCF is 5. Their LCM is 900. Check: HCF × LCM = 5 × 900 = 4500, and 20 × 225 = 4500 too."
+     ],
+     "math": [
+      "20 = 2 × 2 × 5 and 225 = 3 × 3 × 5 × 5. Use these prime factorisations to find the LCM of 20 and 225.",
+      "Every prime, as many times as the number that has it most: 2 × 2 × 3 × 3 × 5 × 5",
+      "2 × 2 = 4",
+      "4 × 3 = 12",
+      "12 × 3 = 36",
+      "36 × 5 = 180",
+      "180 × 5 = 900",
+      "2 × 2 × 3 × 3 × 5 × 5 = 900",
+      "HCF of 20 and 225: 5 (the one prime both have)",
+      "Check: 5 × 900 = 4500 and 20 × 225 = 4500"
+     ],
+     "role": "worked-example",
+     "instance": "gen:agfta:1,10258"
+    }
+   ],
+   "diagnostics": [
+    "gen:hcf:24,60",
+    "gen:hcf:36,78",
+    "gen:hcf:16,56"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Euclid's division algorithm, step by step",
+       "text": [
+        "So the HCF does not change when the larger number is replaced by that remainder. Repeat until the remainder is 0: the last divisor is the HCF."
+       ],
+       "math": [
+        "What is the highest common factor (HCF) of 54 and 96?",
+        "96 = 1 × 54 + 42",
+        "54 = 1 × 42 + 12",
+        "42 = 3 × 12 + 6",
+        "12 = 2 × 6 + 0: the remainder is 0, so the HCF is 6",
+        "The last number divided by, 6, is the HCF"
+       ],
+       "role": "worked-example",
+       "instance": "gen:hcf:54,96",
+       "textFrom": "instance"
+      }
+     ],
+     "guided": "gen:hcf:15,48",
+     "check": "gen:hcf:75,81"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "A common wrong answer",
+       "role": "misconception",
+       "instance": "gen:hcf:22,72",
+       "text": [
+        "What is the highest common factor (HCF) of 22 and 72? A common wrong answer is 792.",
+        "792 is the lowest common multiple: a number that both 22 and 72 divide. The HCF is the biggest number that divides both, so it can be no bigger than 22."
+       ],
+       "math": [
+        "Wrong: 792 is the LCM (22 × 72 ÷ 2 = 792)",
+        "The HCF is at most 22"
+       ]
+      },
+      {
+       "title": "Solved correctly, by Euclid's algorithm",
+       "role": "strategy",
+       "instance": "gen:hcf:22,72",
+       "text": [
+        "Divide the bigger number by the smaller and keep the remainder. Any number that divides 72 and 22 also divides the remainder, so the HCF stays the same while the numbers get smaller.",
+        "72 = 3 × 22 + 6. Now find the HCF of 22 and 6: 22 = 3 × 6 + 4. Then of 6 and 4: 6 = 1 × 4 + 2. Then of 4 and 2: 4 = 2 × 2 + 0.",
+        "The remainder is 0, so the last number you divided by, 2, is the HCF of 22 and 72."
+       ],
+       "math": [
+        "72 = 3 × 22 + 6",
+        "22 = 3 × 6 + 4",
+        "6 = 1 × 4 + 2",
+        "4 = 2 × 2 + 0",
+        "HCF of 22 and 72 = 2"
+       ]
+      }
+     ],
+     "guided": "gen:hcf:75,85",
+     "check": "gen:hcf:57,72:mc"
+    }
+   ],
+   "practice": [
+    "gen:hcf:22,74",
+    "gen:hcf:57,63:mc",
+    "gen:hcf:69,92",
+    "gen:aeeuc:1,141,122",
+    "gen:agediv:1,103,49",
+    "gen:agfta:0,8998"
+   ],
+   "transfer": [
+    "gen:hcf:15,95:mc",
+    "gen:aeeuc:0,214,113:w",
+    "gen:agediv:1,921,452:w"
+   ],
+   "retention": [
+    "gen:hcf:30,63",
+    "gen:aeeuc:1,176,143:mc"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "hcf",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "hcf",
+     "version": "1.0.0"
+    },
+    {
+     "family": "aeeuc",
+     "version": "1.0.0"
+    },
+    {
+     "family": "agediv",
+     "version": "1.0.0"
+    },
+    {
+     "family": "agfta",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@1+teaching-contract@1",
+    "family": "hcf",
+    "seed": [
+     30,
+     33
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:hcf:30,33",
+     "gen:hcf:22,72",
+     "gen:hcf:54,96"
+    ]
+   },
+   "chapterRecheck": {
+    "guided": "gen:hcf:45,55",
+    "check": "gen:hcf:21,93:mc"
+   }
+  },
+  {
+   "competency": "MATH.number.hcf-lcm",
+   "title": "The lowest common multiple of two numbers",
+   "chapter": [
+    {
+     "title": "The lowest common multiple of two numbers",
+     "text": [
+      "The lowest common multiple (LCM) of two numbers is the smallest number in both times tables.",
+      "Each number in the 18 times table is 18 × something. 13 is a prime number that does not divide 18, so for 13 to divide 18 × something, the something must be 13 or a multiple of 13.",
+      "So the first number in the 18 times table that 13 divides is 18 × 13 = 234. The LCM of 13 and 18 is 234.",
+      "Multiplying the two numbers gives the LCM only when they share no factor except 1. When they share a factor, the product is a common multiple that is too big."
+     ],
+     "math": [
+      "What is the lowest common multiple (LCM) of 13 and 18?",
+      "13 and 18 have no common factor other than 1",
+      "LCM = 13 × 18 = 234 (check: both 18 and the other number divide it)",
+      "18 × 13 = 234"
+     ],
+     "widget": {
+      "type": "numberline",
+      "from": 0,
+      "to": 234,
+      "marks": [
+       18,
+       36,
+       54,
+       72,
+       90,
+       108,
+       126,
+       144,
+       162,
+       180,
+       198,
+       216,
+       234
+      ],
+      "jumps": [
+       [
+        0,
+        13
+       ],
+       [
+        13,
+        26
+       ],
+       [
+        26,
+        39
+       ],
+       [
+        39,
+        52
+       ],
+       [
+        52,
+        65
+       ],
+       [
+        65,
+        78
+       ],
+       [
+        78,
+        91
+       ],
+       [
+        91,
+        104
+       ],
+       [
+        104,
+        117
+       ],
+       [
+        117,
+        130
+       ],
+       [
+        130,
+        143
+       ],
+       [
+        143,
+        156
+       ],
+       [
+        156,
+        169
+       ],
+       [
+        169,
+        182
+       ],
+       [
+        182,
+        195
+       ],
+       [
+        195,
+        208
+       ],
+       [
+        208,
+        221
+       ],
+       [
+        221,
+        234
+       ]
+      ]
+     },
+     "role": "concept",
+     "instance": "gen:aglcm:13,18"
+    },
+    {
+     "title": "The highest common factor of three numbers",
+     "text": [
+      "The HCF is the biggest number that divides every one of the numbers exactly.",
+      "Find the HCF of the first two numbers, then find the HCF of that result and the third number."
+     ],
+     "math": [
+      "What is the highest common factor (HCF) of 28, 64 and 68?",
+      "HCF of 28 and 64 is 4",
+      "Now with 68: the HCF of 4 and 68 is 4"
+     ],
+     "widget": {
+      "type": "table",
+      "head": [
+       "Number",
+       "Its factors"
+      ],
+      "rows": [
+       [
+        28,
+        "1, 2, 4, 7, 14, 28"
+       ],
+       [
+        64,
+        "1, 2, 4, 8, 16, 32, 64"
+       ],
+       [
+        68,
+        "1, 2, 4, 17, 34, 68"
+       ]
+      ]
+     },
+     "role": "worked-example",
+     "instance": "gen:aghcf3:28,64,68"
+    },
+    {
+     "title": "Which pair of numbers is co-prime?",
+     "text": [
+      "Co-prime numbers have no common factor except 1, so their HCF is 1. Neither number needs to be prime: two numbers can each have many factors and still be co-prime, as long as no factor other than 1 divides both.",
+      "For each pair, test the small primes two, three, five, seven, … : if one of them divides both numbers, the pair is not co-prime. If none does, it is."
+     ],
+     "math": [
+      "Two numbers are co-prime when their only common factor is 1. Which pair of numbers is co-prime?",
+      "HCF of 13 and 39 is 13",
+      "HCF of 20 and 34 is 2",
+      "HCF of 39 and 65 is 13",
+      "HCF of 26 and 35 is 1: co-prime",
+      "Only 26 and 35 have no common factor except 1, so they are the co-prime pair"
+     ],
+     "role": "worked-example",
+     "instance": "gen:agcop:8"
+    },
+    {
+     "title": "The lowest common multiple of three numbers",
+     "text": [
+      "The LCM of three numbers is the smallest number in all three times tables.",
+      "Find the LCM of two of the numbers, then the LCM of that and the third. Or go up the times table of the largest number until the other two both divide it."
+     ],
+     "math": [
+      "What is the lowest common multiple (LCM) of 4, 6 and 14?",
+      "LCM of 4 and 6 is 12",
+      "LCM of 12 and 14 is 84"
+     ],
+     "role": "worked-example",
+     "instance": "gen:aglcm3:4,6,14"
+    },
+    {
+     "title": "Sharing, grouping and timing problems: HCF or LCM?",
+     "text": [
+      "Sharing or cutting into the biggest equal parts with nothing left over uses the HCF (it divides both). Waiting for two repeating events to happen together, or buying equal amounts in packets, uses the LCM (both divide it).",
+      "Ask: is the answer smaller than the numbers (a part of them)? Then it is the HCF. Is it bigger (a time or amount both reach)? Then it is the LCM. Then work it out."
+     ],
+     "math": [
+      "A school has 32 girls and 80 boys going on a trip. They must be put into groups of the same size, each group all girls or all boys. What is the largest possible group size?",
+      "The parts must divide both amounts exactly and be as large as possible: use the HCF",
+      "HCF of 32 and 80 = 16"
+     ],
+     "role": "worked-example",
+     "instance": "gen:aghlw:2,32,80"
+    },
+    {
+     "title": "Using HCF × LCM = product of the two numbers",
+     "text": [
+      "For two numbers, HCF × LCM = the first number × the second number.",
+      "Why: the HCF is the part the two numbers share. Multiplying the two numbers counts that shared part twice, but the LCM counts it only once. Multiplying the LCM by the HCF puts the second copy back.",
+      "For example, 4 and 6 share 2: the HCF is 2 and the LCM is 12, and 2 × 12 = 24 = 4 × 6.",
+      "So write HCF × LCM = first number × second number, put in the three numbers you know, and divide to find the fourth."
+     ],
+     "math": [
+      "The HCF of 22 and 99 is 11. Use HCF × LCM = product of the numbers to find their LCM.",
+      "22 × 99 = 2178",
+      "2178 ÷ 11 = 198",
+      "Example: 4 and 6 have HCF 2 and LCM 12: 2 × 12 = 24 = 4 × 6"
+     ],
+     "role": "worked-example",
+     "instance": "gen:aghlp:0,11,2,9"
+    }
+   ],
+   "diagnostics": [
+    "gen:aglcm:6,16",
+    "gen:aglcm:4,10",
+    "gen:aglcm:12,20"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Go up the times table of the bigger number",
+       "role": "worked-example",
+       "instance": "gen:aglcm:10,15",
+       "text": [
+        "The LCM of 10 and 15 is the smallest number that is in both times tables.",
+        "Go up the times table of the bigger number, 15. At each number ask: does 10 divide it exactly?",
+        "15: no, 15 ÷ 10 leaves 5 over. 30: yes, 30 = 3 × 10. So the LCM of 10 and 15 is 30.",
+        "Why start with the bigger number: every number in its times table is already a multiple of it, so you only test the smaller number, and you get there in fewer steps."
+       ],
+       "math": [
+        "1 × 15 = 15: 15 ÷ 10 leaves 5 over",
+        "2 × 15 = 30: 30 = 3 × 10",
+        "LCM of 10 and 15 = 30"
+       ]
+      },
+      {
+       "title": "The slip: multiplying the two numbers",
+       "role": "strategy",
+       "instance": "gen:aglcm:10,15",
+       "text": [
+        "A common slip is to multiply the two numbers: 10 × 15 = 150.",
+        "150 is in both times tables, but it is not the lowest: 30 comes first. Multiplying only gives the LCM when the numbers share no factor except 1, and 10 and 15 share 5."
+       ],
+       "math": [
+        "Slip: 10 × 15 = 150 is a common multiple, not the lowest",
+        "10 = 2 × 5 and 15 = 3 × 5 share 5"
+       ]
+      }
+     ],
+     "guided": "gen:aglcm:10,12",
+     "check": "gen:aglcm:6,8"
+    },
+    {
+     "id": "prime_factors",
+     "title": "Use prime factors",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Every prime, as often as either number needs it",
+       "role": "strategy",
+       "instance": "gen:aglcm:12,14",
+       "text": [
+        "Write each number as a product of primes: 12 = 2 × 2 × 3 and 14 = 2 × 7.",
+        "The LCM must contain all of 12, so it needs 2 × 2 × 3. It must contain all of 14, so it needs a 2 and a 7.",
+        "The 2 of 14 is already there in 2 × 2 × 3, so do not take it again. Only the 7 is new: LCM = 2 × 2 × 3 × 7 = 84.",
+        "So take each prime the greatest number of times it appears in either number: 2 twice (from 12), 3 once and 7 once."
+       ],
+       "math": [
+        "12 = 2 × 2 × 3",
+        "14 = 2 × 7",
+        "LCM = 2 × 2 × 3 × 7 = 84",
+        "Check: 84 ÷ 12 = 7 and 84 ÷ 14 = 6"
+       ]
+      },
+      {
+       "title": "The slip: a shared prime taken twice",
+       "role": "strategy",
+       "instance": "gen:aglcm:12,14",
+       "text": [
+        "A common slip is to take the shared 2 twice, once from each number: 2 × 2 × 3 × 2 × 7 = 168.",
+        "168 is 12 × 14, a common multiple, but not the lowest. A prime both numbers share is taken only as often as the number that has more of it."
+       ],
+       "math": [
+        "Slip: 2 × 2 × 3 × 2 × 7 = 168 = 12 × 14",
+        "84 is lower, and both 12 and 14 divide it"
+       ]
+      }
+     ],
+     "guided": "gen:aglcm:10,14",
+     "check": "gen:aglcm:6,14:mc"
+    },
+    {
+     "id": "ladder",
+     "title": "Divide both together",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "The ladder for 11 and 22",
+       "role": "strategy",
+       "instance": "gen:aglcm:11,22",
+       "text": [
+        "Write 11 and 22 side by side. Both can be divided by 11, so write 11 on the left and the answers, 1 and 2, underneath.",
+        "1 and 2 have no common factor except 1, so stop.",
+        "Multiply the numbers down the left side and along the bottom: 11 × 1 × 2 = 22. So the LCM of 11 and 22 is 22.",
+        "Why it works: the left side is the part the two numbers share, taken once. The bottom row is what each number has left over. Together they make the smallest number that both divide."
+       ],
+       "math": [
+        "11 | 11 and 22",
+        "11 ÷ 11 = 1 and 22 ÷ 11 = 2",
+        "1 and 2 share no factor: stop",
+        "11 × 1 × 2 = 22"
+       ]
+      },
+      {
+       "title": "Another ladder: 14 and 16",
+       "role": "strategy",
+       "instance": "gen:aglcm:14,16",
+       "text": [
+        "14 and 16 are both even, so divide both by 2: 14 ÷ 2 = 7 and 16 ÷ 2 = 8.",
+        "7 and 8 share no factor except 1, so stop. LCM = 2 × 7 × 8 = 112.",
+        "A common slip is to multiply only the numbers down the left side. That gives 2, which is the HCF, not the LCM. Always multiply by the bottom numbers too."
+       ],
+       "math": [
+        "2 | 14 and 16",
+        "14 ÷ 2 = 7 and 16 ÷ 2 = 8",
+        "7 and 8 share no factor: stop",
+        "2 × 7 × 8 = 112",
+        "Slip: 2 alone is the HCF"
+       ]
+      }
+     ],
+     "guided": "gen:aglcm:15,18",
+     "check": "gen:aglcm:16,24:mc"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "A common wrong answer",
+       "role": "misconception",
+       "instance": "gen:aglcm:12,16",
+       "text": [
+        "What is the lowest common multiple (LCM) of 12 and 16? A common wrong answer is 192.",
+        "It comes from multiplying: 12 × 16 = 192. That is a common multiple, but not the lowest, because 12 and 16 share the factor 4."
+       ],
+       "math": [
+        "Wrong: 12 × 16 = 192",
+        "12 = 4 × 3 and 16 = 4 × 4 share 4"
+       ]
+      },
+      {
+       "title": "Solved correctly",
+       "role": "strategy",
+       "instance": "gen:aglcm:12,16",
+       "text": [
+        "Go up the times table of 16 and stop at the first number that 12 divides exactly.",
+        "16: no, 4 left over. 32: no, 8 left over. 48: yes, 48 = 4 × 12. So the LCM of 12 and 16 is 48.",
+        "Multiplying gave 192 = 4 × 48: the shared 4 was counted twice."
+       ],
+       "math": [
+        "16 = 1 × 12 + 4",
+        "32 = 2 × 12 + 8",
+        "48 = 4 × 12",
+        "LCM of 12 and 16 = 48",
+        "192 = 4 × 48"
+       ]
+      }
+     ],
+     "guided": "gen:aglcm:6,10",
+     "check": "gen:aglcm:6,9:mc"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "title": "What it uses: the times tables",
+       "role": "prerequisite",
+       "instance": "gen:aglcm:4,6",
+       "text": [
+        "Finding the lowest common multiple uses the times tables you already know.",
+        "To find the LCM of 4 and 6, say the 6 times table: 6, 12, 18, … At each number ask: is it in the 4 times table?",
+        "6 is not. 12 is: 3 × 4 = 12. So the LCM of 4 and 6 is 12.",
+        "A common slip is to multiply: 4 × 6 = 24. 24 is in both tables, but 12 comes first.",
+        "If the times tables feel slow, practise them first."
+       ],
+       "math": [
+        "6 times table: 6, 12, 18",
+        "3 × 4 = 12",
+        "LCM of 4 and 6 = 12",
+        "Slip: 4 × 6 = 24 is not the lowest"
+       ]
+      }
+     ],
+     "guided": "gen:aglcm:2,8",
+     "check": "gen:aglcm:10,18"
+    }
+   ],
+   "practice": [
+    "gen:aglcm:11,16",
+    "gen:aglcm:11,17:mc",
+    "gen:aglcm:13,14",
+    "gen:aghcf3:28,56,66",
+    "gen:agcop:9",
+    "gen:aglcm3:3,9,14",
+    "gen:aghlw:1,57,78",
+    "gen:aghlp:1,5,1,9"
+   ],
+   "transfer": [
+    "gen:aglcm:11,14:w",
+    "gen:aghcf3:18,45,69:w",
+    "gen:aglcm3:3,9,13:w"
+   ],
+   "retention": [
+    "gen:aglcm:12,17",
+    "gen:aghcf3:16,60,64:mc"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "aglcm",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "aglcm",
+     "version": "1.0.0"
+    },
+    {
+     "family": "aghcf3",
+     "version": "1.0.0"
+    },
+    {
+     "family": "agcop",
+     "version": "1.0.0"
+    },
+    {
+     "family": "aglcm3",
+     "version": "1.0.0"
+    },
+    {
+     "family": "aghlw",
+     "version": "1.0.0"
+    },
+    {
+     "family": "aghlp",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "aglcm",
+    "seed": [
+     13,
+     18
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:aglcm:13,18",
+     "gen:aglcm:12,16",
+     "gen:aglcm:13,19"
+    ]
+   },
+   "chapterRecheck": {
+    "guided": "gen:aglcm:20,22",
+    "check": "gen:aglcm:4,12:mc"
+   }
+  },
+  {
+   "competency": "MATH.algebra.inverse-proportion",
+   "title": "An inverse proportion",
+   "chapter": [
+    {
+     "title": "An inverse proportion",
+     "text": [
+      "In an inverse proportion, when one quantity is multiplied by some number the other is divided by it, so their product never changes (workers × days = the total work)."
+     ],
+     "math": [
+      "x and y are in inverse proportion. When x = 4, y = 3. What is y when x = 3?",
+      "x × y stays the same: 4 × 3 = 12",
+      "y = 12 ÷ 3 = 4"
+     ],
+     "tip": "The product 4 × 3 = 12 is right, but it must then be shared by 3.",
+     "role": "concept",
+     "instance": "gen:ahinv:4,3,3"
+    },
+    {
+     "title": "Time taken working together",
+     "text": [
+      "Think of the work done in one day: a person who takes p days does 1/p of the job each day. Working together, the parts done per day add up.",
+      "Add 1/p and 1/q to get the part of the job done in one day together. The number of days is 1 divided by that fraction."
+     ],
+     "math": [
+      "Arjun can finish a job alone in 3 days, and Meena can finish it alone in 9 days. Working together at the same rates, how many days will they take?",
+      "Part of the job done in one day together: 1/3 + 1/9 = 4/9",
+      "Days for the whole job: 1 ÷ 4/9 = 9/4"
+     ],
+     "role": "worked-example",
+     "instance": "gen:ahwork:3,9"
+    },
+    {
+     "title": "Direct proportion, inverse proportion or neither?",
+     "text": [
+      "Two quantities are in inverse proportion when their product stays the same (double one, the other halves). They are in direct proportion when their ratio stays the same. One going up while the other goes down is not enough for inverse proportion.",
+      "Multiply x × y in every row: all equal means inverse proportion. Divide y ÷ x in every row: all equal means direct proportion. Otherwise neither."
+     ],
+     "math": [
+      "The table shows pairs of values of two quantities x and y. Are x and y in direct proportion, in inverse proportion, or neither?",
+      "The working gives 4.",
+      "The working gives 8.",
+      "The working gives 6.",
+      "The working gives 12.",
+      "The working gives 8.",
+      "The working gives 16.",
+      "The working gives 10.",
+      "The working gives 20.",
+      "Work out 4 × 8 = 32.",
+      "Work out 6 × 12 = 72.",
+      "Work out 8 × 16 = 128.",
+      "Work out 10 × 20 = 200.",
+      "Work out 8 ÷ 4 = 2.",
+      "Work out 12 ÷ 6 = 2.",
+      "Work out 16 ÷ 8 = 2.",
+      "Work out 20 ÷ 10 = 2.",
+      "Compare the row results: direct proportion.",
+      "Select direct proportion."
+     ],
+     "role": "worked-example",
+     "instance": "gen:ahvary:1,27"
+    },
+    {
+     "title": "Inverse proportion: workers and time, speed and time",
+     "text": [
+      "When one quantity goes up and the job stays the same, the other goes down in the same ratio: workers × days (or speed × time) is constant.",
+      "Multiply the first pair to get the whole job (worker-days, or distance). Divide by the new number of workers (or the new speed)."
+     ],
+     "math": [
+      "4 workers can build a wall in 27 days. How many days would 18 workers take, working at the same rate?",
+      "The whole job is 4 × 27 = 108 (it stays the same)",
+      "108 ÷ 18 = 6"
+     ],
+     "role": "worked-example",
+     "instance": "gen:ahman:0,4,27,18"
+    },
+    {
+     "title": "Compound variation: workers, hours and days",
+     "text": [
+      "With two changes, look at each separately: more workers or more hours a day mean fewer days (inverse). More work to do means more days (direct). The total work (worker-hours, or worker-days per item) stays the same.",
+      "Write the total work for the first situation (workers × hours a day × days). The second situation needs the same total, so divide it by workers × hours a day. For items, scale by the new number of items first."
+     ],
+     "math": [
+      "16 workers, working 5 hours a day, finish a job in 14 days. How many days will 7 workers take for the same job, working 10 hours a day?",
+      "The work stays in proportion: 16 × 5 × 14 = 1120",
+      "Work the new team does in one day: 7 × 10 = 70",
+      "1120 ÷ 70 = 16 days"
+     ],
+     "role": "worked-example",
+     "instance": "gen:ahcomp:0,187"
+    }
+   ],
+   "diagnostics": [
+    "gen:ahinv:6,15,10",
+    "gen:ahinv:3,24,6",
+    "gen:ahinv:2,18,6"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "The method",
+       "text": [
+        "Multiply the two given values to get the fixed product, then divide it by the new value."
+       ],
+       "math": [
+        "x and y are in inverse proportion. When x = 3, y = 24. What is y when x = 12?",
+        "x × y stays the same: 3 × 24 = 72",
+        "y = 72 ÷ 12 = 6"
+       ],
+       "role": "worked-example",
+       "instance": "gen:ahinv:3,24,12"
+      }
+     ],
+     "guided": "gen:ahinv:2,26,13",
+     "check": "gen:ahinv:6,25,3"
+    },
+    {
+     "id": "unitary",
+     "title": "Go through one worker",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Go through one worker",
+       "role": "strategy",
+       "instance": "gen:ahinv:3,16,2",
+       "text": [
+        "Think of x as the number of workers and y as the number of days they take to finish a job. 3 workers take 16 days.",
+        "One worker alone must do all of the work, so takes 3 times as long: 3 × 16 = 48 days.",
+        "2 workers share those 48 days of work: 48 ÷ 2 = 24 days. So y = 24 when x = 2.",
+        "Why x × y stays the same: the whole job is always 48 days of work for one worker, however many workers share it. That is what inverse proportion means."
+       ],
+       "math": [
+        "3 workers: 16 days",
+        "1 worker: 3 × 16 = 48 days",
+        "2 workers: 48 ÷ 2 = 24 days",
+        "y = 24"
+       ]
+      },
+      {
+       "title": "The slip: stopping at one worker",
+       "role": "strategy",
+       "instance": "gen:ahinv:3,16,2",
+       "text": [
+        "A common slip is to stop at one worker and answer 48. 48 days is what one worker takes.",
+        "The question asks about 2 workers, so share the work out: divide by the new number of workers. Fewer workers than before take longer, and 24 is more than 16."
+       ],
+       "math": [
+        "Slip: 48 is for 1 worker, not 2",
+        "48 ÷ 2 = 24"
+       ]
+      }
+     ],
+     "guided": "gen:ahinv:8,15,12",
+     "check": "gen:ahinv:4,30,8"
+    },
+    {
+     "id": "ratio",
+     "title": "Invert the ratio",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Invert the ratio",
+       "text": [
+        "If x becomes twice as big, y becomes half as big.",
+        "So y(new) = y(old) × x(old) ÷ x(new)."
+       ],
+       "math": [
+        "x and y are in inverse proportion. When x = 4, y = 3. What is y when x = 6?",
+        "x × y stays the same: 4 × 3 = 12",
+        "y = 12 ÷ 6 = 2"
+       ],
+       "role": "strategy",
+       "instance": "gen:ahinv:4,3,6"
+      }
+     ],
+     "guided": "gen:ahinv:10,6,4",
+     "check": "gen:ahinv:3,16,4"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "A common wrong answer",
+       "role": "misconception",
+       "instance": "gen:ahinv:6,20,4",
+       "text": [
+        "x and y are in inverse proportion. When x = 6, y = 20. What is y when x = 4? A common wrong answer is 120.",
+        "The product 6 × 20 = 120 is right, but 120 is x × y, not y."
+       ],
+       "math": [
+        "Wrong: 120 is x × y, not y"
+       ]
+      },
+      {
+       "title": "Solved correctly",
+       "role": "strategy",
+       "instance": "gen:ahinv:6,20,4",
+       "text": [
+        "In inverse proportion x × y stays the same: when x gets bigger, y gets smaller by the same factor. So 6 × 20 = 120 for every pair.",
+        "When x = 4, 4 × y must also be 120. So y = 120 ÷ 4 = 30.",
+        "Check: 4 × 30 = 120. x went down from 6 to 4, and y went up from 20 to 30, as it should."
+       ],
+       "math": [
+        "6 × 20 = 120",
+        "4 × y = 120",
+        "y = 120 ÷ 4 = 30",
+        "Check: 4 × 30 = 120"
+       ]
+      }
+     ],
+     "guided": "gen:ahinv:10,27,6",
+     "check": "gen:ahinv:3,18,9:mc"
+    }
+   ],
+   "practice": [
+    "gen:ahinv:10,6,5",
+    "gen:ahinv:5,21,3:mc",
+    "gen:ahinv:7,10,5",
+    "gen:ahwork:8,18",
+    "gen:ahvary:1,26",
+    "gen:ahman:2,18,25,15",
+    "gen:ahcomp:1,8"
+   ],
+   "transfer": [
+    "gen:ahinv:8,25,5:w",
+    "gen:ahwork:8,19:w",
+    "gen:ahvary:1,9:w"
+   ],
+   "retention": [
+    "gen:ahinv:4,3,2",
+    "gen:ahwork:11,20:mc"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "ahinv",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "ahinv",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ahwork",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ahvary",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ahman",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ahcomp",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "ahinv",
+    "seed": [
+     4,
+     3,
+     3
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:ahinv:4,3,3",
+     "gen:ahinv:8,10,10",
+     "gen:ahinv:3,24,12"
+    ]
+   }
+  },
+  {
+   "competency": "MATH.number.prime-factorisation",
+   "title": "Writing a number as a product of primes",
+   "chapter": [
+    {
+     "title": "Writing a number as a product of primes",
+     "text": [
+      "Every whole number greater than 1 is either prime or can be split into primes in exactly one way (apart from order)."
+     ],
+     "math": [
+      "Write 256 as a product of prime numbers. List the primes from smallest to largest, repeating a prime as often as it occurs (for example, 12 is written 2, 2, 3).",
+      "256 ÷ 2 = 128",
+      "128 ÷ 2 = 64",
+      "64 ÷ 2 = 32",
+      "32 ÷ 2 = 16",
+      "16 ÷ 2 = 8",
+      "8 ÷ 2 = 4",
+      "4 ÷ 2 = 2",
+      "2 ÷ 2 = 1",
+      "The divisors are the prime factors: (2, 2, 2, 2, 2, 2, 2, 2)"
+     ],
+     "widget": {
+      "type": "factortree",
+      "n": 256
+     },
+     "tip": "1 was written as a factor. 1 is not a prime number, so it is not part of the list.",
+     "role": "concept",
+     "instance": "gen:ajpf:256"
+    },
+    {
+     "title": "The smallest multiplier that makes a perfect square",
+     "text": [
+      "In a perfect square every prime factor comes in pairs, because the number is something times itself.",
+      "Write the number as a product of primes and pair equal primes. Multiply together the primes that have no partner: that is the smallest multiplier."
+     ],
+     "math": [
+      "What is the smallest whole number that 396 must be multiplied by so that the product is a perfect square?",
+      "Factorise into primes: 2 × 2 × 3 × 3 × 11.",
+      "The working gives 11.",
+      "The smallest multiplier is 11."
+     ],
+     "role": "worked-example",
+     "instance": "gen:ajsqm:396"
+    },
+    {
+     "title": "Divisibility and co-primeness from prime factorisations",
+     "text": [
+      "B divides A exactly when every prime of B appears in A at least as many times. Two numbers are co-prime when they share no prime factor, so their only common factor is 1.",
+      "Compare the powers prime by prime: if each power in B is at most the power in A, A is divisible by B. If no prime appears in both, they are co-prime."
+     ],
+     "math": [
+      "A = 3 × 5 and B = 2² × 3² × 5 × 7. Using only these prime factorisations (no long division), decide which statement is true.",
+      "Every prime power in A also appears in B (at least as high), so B is divisible by A",
+      "So the true statement is: B is divisible by A."
+     ],
+     "role": "worked-example",
+     "instance": "gen:ajpfdc:0,1,1,0,2,2,1,1"
+    }
+   ],
+   "diagnostics": [
+    "gen:ajpf:99",
+    "gen:ajpf:152",
+    "gen:ajpf:125"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "The method",
+       "role": "worked-example",
+       "instance": "gen:ajpf:108",
+       "text": [
+        "Divide by the smallest prime that goes exactly. Keep dividing by it until it no longer goes, then move on to the next prime. Stop when 1 is left.",
+        "108 ÷ 2 = 54, and 54 ÷ 2 = 27. 27 is odd, so 2 does not go again: move on to 3. 27 ÷ 3 = 9, 9 ÷ 3 = 3 and 3 ÷ 3 = 1.",
+        "Why the divisors are the prime factors: each division writes the number as a prime times what is left. 108 = 2 × 54 = 2 × 2 × 27 = 2 × 2 × 3 × 9, and so on. When 1 is left, the number has been split into primes only.",
+        "So 108 = 2 × 2 × 3 × 3 × 3."
+       ],
+       "math": [
+        "108 ÷ 2 = 54",
+        "54 ÷ 2 = 27",
+        "27 ÷ 2 does not go: try 3",
+        "27 ÷ 3 = 9",
+        "9 ÷ 3 = 3",
+        "3 ÷ 3 = 1",
+        "108 = 2 × 2 × 3 × 3 × 3"
+       ]
+      },
+      {
+       "title": "The slip: moving on too soon",
+       "role": "strategy",
+       "instance": "gen:ajpf:108",
+       "text": [
+        "A common slip is to divide by 2 once and then move on to 3. That gives 2, 3, 3, 3, and 2 × 3 × 3 × 3 = 54, not 108.",
+        "Always try the same prime again before you move on: 54 is still even."
+       ],
+       "math": [
+        "Slip: 2 × 3 × 3 × 3 = 54, not 108",
+        "54 ÷ 2 = 27"
+       ]
+      }
+     ],
+     "guided": "gen:ajpf:100",
+     "check": "gen:ajpf:196"
+    },
+    {
+     "id": "factor_tree",
+     "title": "A factor tree",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Split until every branch ends in a prime",
+       "role": "strategy",
+       "instance": "gen:ajpf:96",
+       "text": [
+        "A factor tree splits a number into two factors, then splits each factor that is not prime, until every branch ends in a prime.",
+        "This tree splits 96 = 2 × 48. 48 is not prime, so split it: 48 = 2 × 24. Then 24 = 2 × 12, 12 = 2 × 6 and 6 = 2 × 3.",
+        "2 and 3 are prime, so the tree stops. The primes at the ends of the branches are 2, 2, 2, 2, 2 and 3, so 96 = 2 × 2 × 2 × 2 × 2 × 3.",
+        "You may split another way, for example 96 = 8 × 12. The primes at the ends always come out the same, because a number can be split into primes in only one way."
+       ],
+       "math": [
+        "96 = 2 × 48",
+        "48 = 2 × 24",
+        "24 = 2 × 12",
+        "12 = 2 × 6",
+        "6 = 2 × 3",
+        "Primes at the ends: 2, 2, 2, 2, 2, 3",
+        "96 = 8 × 12 gives the same primes"
+       ],
+       "widget": {
+        "type": "factortree",
+        "n": 96
+       }
+      },
+      {
+       "title": "The slip: a branch that is not prime",
+       "role": "strategy",
+       "instance": "gen:ajpf:96",
+       "text": [
+        "A common slip is to stop at a branch that is not prime, for example writing 2, 2, 2, 2, 6. But 6 = 2 × 3, so it must be split again.",
+        "Check every end: each must have only two factors, 1 and itself."
+       ],
+       "math": [
+        "Slip: 6 is not prime",
+        "6 = 2 × 3"
+       ]
+      }
+     ],
+     "guided": "gen:ajpf:225",
+     "check": "gen:ajpf:150:mc"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "A common wrong answer",
+       "role": "misconception",
+       "instance": "gen:ajpf:280",
+       "text": [
+        "Write 280 as a product of prime numbers. A common wrong answer is (1, 2, 2, 2, 5, 7): the 1 should not be there.",
+        "A prime number has exactly two factors: 1 and itself. 7 has two factors, 1 and 7, so 7 is prime. 1 has only one factor, 1, so 1 is not prime.",
+        "Multiplying by 1 changes nothing, so a 1 in the list adds nothing to the product."
+       ],
+       "math": [
+        "Wrong: (1, 2, 2, 2, 5, 7)",
+        "Factors of 7: 1 and 7 (two, so prime)",
+        "Factors of 1: only 1 (one, so not prime)"
+       ]
+      },
+      {
+       "title": "Solved correctly",
+       "role": "strategy",
+       "instance": "gen:ajpf:280",
+       "text": [
+        "Divide by the smallest prime that goes exactly, again and again. 2 goes three times: 280 ÷ 2 = 140, 140 ÷ 2 = 70 and 70 ÷ 2 = 35.",
+        "35 is odd and 3 does not go into it, so try 5: 35 ÷ 5 = 7. 7 is prime: 7 ÷ 7 = 1.",
+        "When 1 is left you stop. That 1 tells you to stop. It is not a factor. So 280 = 2 × 2 × 2 × 5 × 7."
+       ],
+       "math": [
+        "280 ÷ 2 = 140",
+        "140 ÷ 2 = 70",
+        "70 ÷ 2 = 35",
+        "35 ÷ 3 does not go",
+        "35 ÷ 5 = 7",
+        "7 ÷ 7 = 1",
+        "280 = 2 × 2 × 2 × 5 × 7"
+       ]
+      }
+     ],
+     "guided": "gen:ajpf:140",
+     "check": "gen:ajpf:198:mc"
+    }
+   ],
+   "practice": [
+    "gen:ajpf:156",
+    "gen:ajpf:136:mc",
+    "gen:ajpf:126",
+    "gen:ajsqm:336",
+    "gen:ajpfdc:0,2,0,1,2,1,1,1"
+   ],
+   "transfer": [
+    "gen:ajpf:120:mc",
+    "gen:ajsqm:388:w"
+   ],
+   "retention": [
+    "gen:ajpf:98",
+    "gen:ajsqm:284:mc"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "ajpf",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "ajpf",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ajsqm",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ajpfdc",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "ajpf",
+    "seed": [
+     256
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:ajpf:256",
+     "gen:ajpf:280",
+     "gen:ajpf:255"
+    ]
+   }
+  },
+  {
+   "competency": "MATH.number.ratio",
+   "title": "A ratio in its simplest form",
+   "chapter": [
+    {
+     "title": "A ratio in its simplest form",
+     "text": [
+      "A ratio compares two quantities of the same kind. Dividing both terms by the same number gives an equal ratio, like an equivalent fraction.",
+      "Divide both terms by their highest common factor: 117 and 65 share 13, and 117 ÷ 13 = 9, 65 ÷ 13 = 5. 9 and 5 share no factor except 1, so 9 : 5 is the simplest form.",
+      "A common slip is to stop too early, after dividing by a common factor that is not the highest. Check that the two terms left share no factor except 1."
+     ],
+     "math": [
+      "Write the ratio 117 : 65 in its simplest form.",
+      "The highest common factor of 117 and 65 is 13",
+      "First term ÷ HCF: 117 ÷ 13 = 9",
+      "Second term ÷ HCF: 65 ÷ 13 = 5",
+      "117 ÷ 13 : 65 ÷ 13 = 9:5"
+     ],
+     "widget": {
+      "type": "bars",
+      "labels": [
+       "first",
+       "second"
+      ],
+      "values": [
+       9,
+       5
+      ]
+     },
+     "role": "concept",
+     "instance": "gen:ajrat:9,5,13,0"
+    },
+    {
+     "title": "The missing term of an equivalent ratio",
+     "text": [
+      "Equivalent ratios are made by multiplying (or dividing) both terms by the same number, just like equivalent fractions.",
+      "Find what the known term was multiplied by, then multiply the other term by the same number."
+     ],
+     "math": [
+      "Fill in the box: 12 : 11 = □ : 33. What number goes in the box?",
+      "33 ÷ 11 = 3: the terms were multiplied by 3",
+      "12 × 3 = 36"
+     ],
+     "role": "worked-example",
+     "instance": "gen:ajeqr:12,11,3,1"
+    },
+    {
+     "title": "Comparing two ratios, or deciding whether they are equivalent",
+     "text": [
+      "Ratios compare by multiplication. a : b and c : d are equivalent when a/b = c/d.",
+      "Cross-multiply: compare a × d with b × c. Equal products mean the ratios are equivalent. Otherwise the larger product shows the greater ratio. Or write both with the same second term."
+     ],
+     "math": [
+      "Compare the ratios 1 : 9 and 4 : 36. Which statement is true?",
+      "First term of the first ratio × second term of the second: 1 × 36 = 36",
+      "Second term of the first ratio × first term of the second: 9 × 4 = 36",
+      "Cross-multiply: 36 and 36. They are equal, so the ratios are equivalent",
+      "So 1 : 9 and 4 : 36 are equivalent"
+     ],
+     "role": "worked-example",
+     "instance": "gen:ajrcmp:1,9,4,36"
+    }
+   ],
+   "diagnostics": [
+    "gen:ajrat:7,6,50,1",
+    "gen:ajrat:5,12,75,1",
+    "gen:ajrat:9,11,4,0"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Divide both terms by the highest common factor",
+       "role": "worked-example",
+       "instance": "gen:ajrat:11,4,12,0",
+       "text": [
+        "The ratio 132 : 48 compares two amounts. Dividing both terms by the same number keeps the comparison the same, just as 2/4 = 1/2 for fractions.",
+        "To reach the simplest form in one step, divide by the highest common factor (HCF). 132 = 12 × 11 and 48 = 12 × 4, so the HCF of 132 and 48 is 12.",
+        "132 ÷ 12 = 11 and 48 ÷ 12 = 4. 11 and 4 share no factor except 1, so 11 : 4 is the simplest form.",
+        "A common slip is to divide by a smaller common factor, such as 2, and stop: 66 : 24 is equal to 132 : 48, but not the simplest, because 66 and 24 still share 6."
+       ],
+       "math": [
+        "Like 2/4 = 1/2",
+        "132 = 12 × 11",
+        "48 = 12 × 4",
+        "132 ÷ 12 = 11 and 48 ÷ 12 = 4",
+        "132 : 48 = 11 : 4",
+        "Slip: 132 ÷ 2 = 66 and 48 ÷ 2 = 24, but 66 : 24 is not simplest (66 = 6 × 11, 24 = 6 × 4)"
+       ]
+      },
+      {
+       "title": "When the units are different",
+       "role": "strategy",
+       "instance": "gen:ajrat:3,5,40,1",
+       "text": [
+        "A ratio compares quantities in the same unit. 120 cm to 2 m mixes centimetres and metres, so change the metres first: 2 m = 200 cm.",
+        "Now the ratio is 120 : 200. The HCF of 120 and 200 is 40: 120 ÷ 40 = 3 and 200 ÷ 40 = 5. So the ratio is 3 : 5."
+       ],
+       "math": [
+        "2 m = 2 × 100 = 200 cm",
+        "120 : 200",
+        "HCF of 120 and 200 = 40",
+        "120 ÷ 40 = 3 and 200 ÷ 40 = 5",
+        "120 cm : 2 m = 3 : 5"
+       ]
+      }
+     ],
+     "guided": "gen:ajrat:2,5,12,0",
+     "check": "gen:ajrat:9,11,6,0:mc"
+    },
+    {
+     "id": "groups",
+     "title": "Equal groups",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Equal groups",
+       "text": [
+        "16 : 6 means 16 of one thing for every 6 of another.",
+        "Make groups of 2: 8 groups and 3 groups. So for every 8 of the first there are 3 of the second: 8 : 3."
+       ],
+       "math": [
+        "Write the ratio 16 : 6 in its simplest form.",
+        "The highest common factor of 16 and 6 is 2",
+        "First term ÷ HCF: 16 ÷ 2 = 8",
+        "Second term ÷ HCF: 6 ÷ 2 = 3",
+        "16 ÷ 2 : 6 ÷ 2 = 8:3"
+       ],
+       "role": "strategy",
+       "instance": "gen:ajrat:8,3,2,0",
+       "textFrom": "instance"
+      }
+     ],
+     "guided": "gen:ajrat:5,3,8,0",
+     "check": "gen:ajrat:2,3,4,0:mc"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "role": "misconception",
+       "instance": "gen:ajrat:10,3,6,0",
+       "title": "A common wrong answer",
+       "text": [
+        "A question: “Write the ratio 60 : 18 in its simplest form.” A common wrong answer is 3:10.",
+        "The ratio was written the other way round. The first quantity named comes first."
+       ],
+       "math": [
+        "Not 3:10, but 10:3"
+       ]
+      }
+     ],
+     "guided": "gen:ajrat:6,7,6,0",
+     "check": "gen:ajrat:9,2,12,0:mc"
+    }
+   ],
+   "practice": [
+    "gen:ajrat:11,12,75,1",
+    "gen:ajrat:12,5,13,0:mc",
+    "gen:ajrat:7,9,7,0",
+    "gen:ajeqr:10,4,2,1",
+    "gen:ajrcmp:9,10,1,12"
+   ],
+   "transfer": [
+    "gen:ajrat:1,8,8,0:w",
+    "gen:ajeqr:9,5,7,1:w",
+    "gen:ajrcmp:5,2,11,5:w"
+   ],
+   "retention": [
+    "gen:ajrat:10,9,6,0",
+    "gen:ajeqr:3,10,12,0:mc"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "ajrat",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "ajrat",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ajeqr",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ajrcmp",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "ajrat",
+    "seed": [
+     9,
+     5,
+     13,
+     0
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:ajrat:9,5,13,0",
+     "gen:ajrat:10,3,6,0",
+     "gen:ajrat:11,4,12,0"
+    ]
+   },
+   "chapterRecheck": {
+    "guided": "gen:ajrat:5,2,13,0",
+    "check": "gen:ajrat:7,2,12,0:mc"
+   }
+  },
+  {
+   "competency": "MATH.algebra.polynomials",
+   "title": "Multiplying a binomial by a trinomial",
+   "chapter": [
+    {
+     "title": "Multiplying a binomial by a trinomial",
+     "text": [
+      "Multiplication distributes over addition: each term of the first bracket multiplies every term of the second, and when powers of x are multiplied their indices add."
+     ],
+     "math": [
+      "Multiply (3x + 1)(x² − 5x − 5) and simplify. Write the result as px³ + qx² + rx + s and give (p, q, r, s).",
+      "ax times the x² coefficient: 3 × 1 = 3",
+      "ax times the x coefficient: 3 × (−5) = −15",
+      "ax times the number term: 3 × (−5) = −15",
+      "Multiply this term by every term of the second bracket: 3x × (x² − 5x − 5) = 3x³ − 15x² − 15x",
+      "b times the x² coefficient: 1 × 1 = 1",
+      "b times the x coefficient: 1 × (−5) = −5",
+      "b times the number term: 1 × (−5) = −5",
+      "Multiply this term by every term of the second bracket: 1 × (x² − 5x − 5) = x² − 5x − 5",
+      "Add the two x² terms: −15 + 1 = −14",
+      "Add the two x terms: −15 + (−5) = −20",
+      "Add the two rows and collect like terms: the coefficients are (3, −14, −20, −5)"
+     ],
+     "tip": "x × x² was written as x² (and x × x as x); when you multiply, the powers add: x × x² = x³.",
+     "role": "concept",
+     "instance": "gen:alpmul:3,1,1,-5,-5"
+    },
+    {
+     "title": "The quotient when a cubic is divided by x − r",
+     "text": [
+      "Dividing by x − r leaves p(x) = (x − r) × quotient + remainder. Synthetic division finds the quotient's coefficients one at a time.",
+      "Write the coefficients of p(x) (0 for a missing power). Bring down the first. Multiply by r and add to the next, again and again. The last number is the remainder. The others are the quotient."
+     ],
+     "math": [
+      "Divide p(x) = 3x³ − 11x² + 3x + 22 by x − 2. What is the quotient?",
+      "Bring down the first coefficient: 3",
+      "Multiply the last number by r: 2 × 3 = 6",
+      "Add the next coefficient: −11 + 6 = −5",
+      "2 × 3 + −11 = −5",
+      "Multiply the last number by r: 2 × (−5) = −10",
+      "Add the next coefficient: 3 + (−10) = −7",
+      "2 × −5 + 3 = −7",
+      "Multiply the last number by r: 2 × (−7) = −14",
+      "Add the next coefficient: 22 + (−14) = 8",
+      "2 × −7 + 22 = 8: this last number is the remainder",
+      "The quotient is 3x² − 5x − 7"
+     ],
+     "role": "worked-example",
+     "instance": "gen:alpdiv:3,2,-5,-7,8"
+    },
+    {
+     "title": "Recognising and classifying polynomials",
+     "text": [
+      "A polynomial in x is a sum of terms a·xⁿ with n a whole number (0, 1, 2, …). Its degree is the highest power of x. By degree it is constant, linear, quadratic or cubic, and by its number of terms a monomial, binomial or trinomial.",
+      "Write each term as a power of x: 1/x is x⁻¹ and √x is x^½, so they are not allowed. Collect like terms, then read the highest power (the degree) and count the terms."
+     ],
+     "math": [
+      "By its number of terms (after collecting like terms), what kind of polynomial is 3x² − 7x?",
+      "Collect like terms and order by powers: 3x² − 7x",
+      "It has 2 as its number of terms: answer B"
+     ],
+     "role": "worked-example",
+     "instance": "gen:alpoly:3,9"
+    },
+    {
+     "title": "Degree and coefficients of a polynomial",
+     "text": [
+      "The degree of a monomial is the sum of the powers of its variables (in x²y³ the powers add up to five, so its degree is five). The degree of a polynomial is the highest degree of its terms. The coefficient of a power is the number multiplying it, with its sign.",
+      "Collect like terms. For each term add the powers of its letters. The largest such sum is the degree. For a coefficient, find the term with that power and read the number (and sign) in front; 0 if it is missing."
+     ],
+     "math": [
+      "What is the degree of the monomial −5y²z²?",
+      "Read the power of y: in −5y²z², it is 2",
+      "Read the power of z: in −5y²z², it is 2",
+      "Add the powers in this term: 2 + 2 = 4",
+      "The highest of the term degrees (4) is 4"
+     ],
+     "role": "worked-example",
+     "instance": "gen:alpdeg:2,53"
+    },
+    {
+     "title": "Adding and subtracting polynomials",
+     "text": [
+      "Only like terms (the same power of x) can be added. Subtracting a polynomial adds its negative, so every sign inside the bracket changes.",
+      "Remove the brackets (changing every sign of the second polynomial for subtraction), then collect the x³ terms, the x² terms, the x terms and the numbers."
+     ],
+     "math": [
+      "Simplify (−7x³ + 4x² + 8x) + (6x³ − 8x² − 5). Write the result as ax³ + bx² + cx + d and give (a, b, c, d).",
+      "The x³ coefficients: −7 + 6 = −1",
+      "The x² coefficients: 4 + (−8) = −4",
+      "Add the coefficients of each power: (−1, −4, 8, −5)"
+     ],
+     "role": "worked-example",
+     "instance": "gen:aladd:0,114"
+    },
+    {
+     "title": "The value of a polynomial and the zero of a linear polynomial",
+     "text": [
+      "The value of p(x) at x = t is what you get by putting t in place of x. A zero of p(x) is a value of x that makes p(x) = 0.",
+      "Substitute the number in brackets, work out the powers with their signs first, then multiply and add. For a zero of ax + b, solve ax + b = 0: x = −b/a."
+     ],
+     "math": [
+      "Find the value of p(x) = 4x² + 5x − 3 at x = 2, that is, p(2).",
+      "The power: 2 × 2 = 4",
+      "The term: 4 × 4 = 16",
+      "The term: 5 × 2 = 10",
+      "Add the terms: 16 + 10 = 26",
+      "Add the terms: 26 + (−3) = 23",
+      "Put x = 2 into 4x² + 5x − 3: 23"
+     ],
+     "role": "worked-example",
+     "instance": "gen:aleval:0,36"
+    },
+    {
+     "title": "Dividing a polynomial by a monomial",
+     "text": [
+      "Dividing a sum by a monomial divides each term separately: (A + B + C) ÷ m = A/m + B/m + C/m, and xᵃ ÷ xᵇ = xᵃ⁻ᵇ.",
+      "Split the division into one division per term. Divide the coefficients and subtract the powers of x."
+     ],
+     "math": [
+      "Divide 42x⁵ − 42x⁴ + 21x³ by 7x³. Write the quotient as px² + qx + r and give (p, q, r).",
+      "The x² coefficient: 42 ÷ 7 = 6",
+      "The x coefficient: −42 ÷ 7 = −6",
+      "The number term: 21 ÷ 7 = 3",
+      "Divide each term by 7x³: subtract the powers and divide the coefficients: 6x² − 6x + 3",
+      "So (p, q, r) = (6, −6, 3)"
+     ],
+     "role": "worked-example",
+     "instance": "gen:almono:7,3,6,-6,3,0"
+    },
+    {
+     "title": "The division algorithm with a non-monic or quadratic divisor",
+     "text": [
+      "For any polynomials p(x) and d(x) ≠ 0 there are a quotient q(x) and a remainder r(x) with p(x) = d(x)q(x) + r(x) and deg r < deg d (the division algorithm).",
+      "Long division: divide the leading term of what is left by the leading term of d(x), multiply d(x) by it, subtract, and repeat until the degree of what is left is less than that of d(x). For Ax + B, synthetic division at x = −B/A gives A times the quotient."
+     ],
+     "math": [
+      "Divide p(x) = x³ − 9x² + 25x − 6 by x² − 4x + 2. Write p(x) = (x² − 4x + 2) × q(x) + r(x), where q(x) = ax + b and r(x) = cx + d. Give (a, b, c, d).",
+      "Next quotient coefficient: 1 ÷ 1 = 1",
+      "A times the first quotient term: −4 × 1 = −4",
+      "Take it away from the coefficient above: −9 − (−4) = −5",
+      "Next quotient coefficient: −5 ÷ 1 = −5",
+      "B times the first quotient term: 2 × 1 = 2",
+      "Take it away from the coefficient above: 25 − 2 = 23",
+      "A times the second quotient term: −4 × (−5) = 20",
+      "Take it away from the coefficient above: 23 − 20 = 3",
+      "B times the second quotient term: 2 × (−5) = −10",
+      "Take it away from the coefficient above: −6 − (−10) = 4",
+      "What is left is the remainder: 3x + 4",
+      "The quotient is x − 5 and the remainder is 3x + 4, so (a, b, c, d) = (1, −5, 3, 4)"
+     ],
+     "role": "worked-example",
+     "instance": "gen:alldiv:1,-4,2,1,-5,3,4"
+    }
+   ],
+   "diagnostics": [
+    "gen:alpmul:4,-2,1,5,5",
+    "gen:alpmul:4,-5,2,-2,5",
+    "gen:alpmul:2,-5,3,-2,-5"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "The method",
+       "text": [
+        "Multiply the second bracket by ax, then by b. Write the two rows under each other, power below power, and add like terms."
+       ],
+       "math": [
+        "Multiply (3x − 2)(2x² − 2x + 6) and simplify. Write the result as px³ + qx² + rx + s and give (p, q, r, s).",
+        "ax times the x² coefficient: 3 × 2 = 6",
+        "ax times the x coefficient: 3 × (−2) = −6",
+        "ax times the number term: 3 × 6 = 18",
+        "Multiply this term by every term of the second bracket: 3x × (2x² − 2x + 6) = 6x³ − 6x² + 18x",
+        "b times the x² coefficient: −2 × 2 = −4",
+        "b times the x coefficient: −2 × (−2) = 4",
+        "b times the number term: −2 × 6 = −12",
+        "Multiply this term by every term of the second bracket: −2 × (2x² − 2x + 6) = −4x² + 4x − 12",
+        "Add the two x² terms: −6 + (−4) = −10",
+        "Add the two x terms: 18 + 4 = 22",
+        "Add the two rows and collect like terms: the coefficients are (6, −10, 22, −12)"
+       ],
+       "role": "worked-example",
+       "instance": "gen:alpmul:3,-2,2,-2,6"
+      }
+     ],
+     "guided": "gen:alpmul:2,-3,2,3,-6",
+     "check": "gen:alpmul:1,2,1,1,4"
+    },
+    {
+     "id": "grid",
+     "title": "Use a multiplication grid",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Use a multiplication grid",
+       "text": [
+        "Draw a grid with ax and b down the side and cx², dx and e along the top.",
+        "Fill each cell with the product of its row and column, then add the cells on each diagonal (they hold the same power of x)."
+       ],
+       "math": [
+        "Multiply (x − 2)(2x² − x + 3) and simplify. Write the result as px³ + qx² + rx + s and give (p, q, r, s).",
+        "ax times the x² coefficient: 1 × 2 = 2",
+        "ax times the x coefficient: 1 × (−1) = −1",
+        "ax times the number term: 1 × 3 = 3",
+        "Multiply this term by every term of the second bracket: x × (2x² − x + 3) = 2x³ − x² + 3x",
+        "b times the x² coefficient: −2 × 2 = −4",
+        "b times the x coefficient: −2 × (−1) = 2",
+        "b times the number term: −2 × 3 = −6",
+        "Multiply this term by every term of the second bracket: −2 × (2x² − x + 3) = −4x² + 2x − 6",
+        "Add the two x² terms: −1 + (−4) = −5",
+        "Add the two x terms: 3 + 2 = 5",
+        "Add the two rows and collect like terms: the coefficients are (2, −5, 5, −6)"
+       ],
+       "widget": {
+        "type": "table",
+        "head": [
+         "×",
+         "2x²",
+         "−x",
+         "3"
+        ],
+        "rows": [
+         [
+          "x",
+          "2x³",
+          "−x²",
+          "3x"
+         ],
+         [
+          "−2",
+          "−4x²",
+          "2x",
+          "−6"
+         ]
+        ]
+       },
+       "role": "strategy",
+       "instance": "gen:alpmul:1,-2,2,-1,3"
+      }
+     ],
+     "guided": "gen:alpmul:2,3,3,-4,1",
+     "check": "gen:alpmul:2,2,1,-2,4:mc"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "role": "misconception",
+       "instance": "gen:alpmul:1,-5,1,-1,3",
+       "title": "A common wrong answer",
+       "text": [
+        "A question: “Multiply (x − 5)(x² − x + 3) and simplify. Write the result as px³ + qx² + rx + s and give (p, q, r, s).” A common wrong answer is (0, −4, 7, −15).",
+        "x × x² was written as x² (and x × x as x). When you multiply, the powers add: x × x² = x³."
+       ],
+       "math": [
+        "Not (0, −4, 7, −15), but (1, −6, 8, −15)"
+       ]
+      }
+     ],
+     "guided": "gen:alpmul:3,-3,2,-2,4",
+     "check": "gen:alpmul:4,6,3,5,-6:mc"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "title": "What it uses: multiplying terms and collecting like terms",
+       "role": "prerequisite",
+       "instance": "gen:alpmul:1,5,1,-2,5",
+       "text": [
+        "Multiplying (x + 5)(x² − 2x + 5) uses two things you already know: multiplying terms, and collecting like terms.",
+        "Multiply each term of the first bracket by each term of the second. x gives x³, −2x² and 5x. 5 gives 5x², −10x and 25. That is 2 × 3 = 6 products.",
+        "Why every pair: (x + 5) times the second bracket is x times it plus 5 times it.",
+        "Now collect like terms, as in simplifying an expression: −2x² + 5x² = 3x² and 5x − 10x = −5x. So the answer is x³ + 3x² − 5x + 25, and (p, q, r, s) = (1, 3, −5, 25).",
+        "A common slip is to multiply the 5 only by x² and forget −2x and 5. Every term must meet every term.",
+        "If collecting like terms feels slow, practise simplifying expressions first."
+       ],
+       "math": [
+        "x × x² = x³",
+        "x × (−2x) = −2x²",
+        "x × 5 = 5x",
+        "5 × x² = 5x²",
+        "5 × (−2x) = −10x",
+        "5 × 5 = 25",
+        "−2x² + 5x² = 3x²",
+        "5x − 10x = −5x",
+        "(x + 5)(x² − 2x + 5) = x³ + 3x² − 5x + 25"
+       ]
+      }
+     ],
+     "guided": "gen:alpmul:2,3,3,3,2",
+     "check": "gen:alpmul:2,4,3,-4,4"
+    }
+   ],
+   "practice": [
+    "gen:alpmul:2,2,3,-4,-1",
+    "gen:alpmul:3,-3,2,-4,6:mc",
+    "gen:alpmul:3,-5,1,5,2",
+    "gen:alpdiv:2,1,-2,-4,4",
+    "gen:alpoly:3,8",
+    "gen:alpdeg:2,23",
+    "gen:aladd:1,76",
+    "gen:aleval:0,31",
+    "gen:almono:9,3,6,-6,-4,0",
+    "gen:alldiv:1,3,-1,2,4,5,2"
+   ],
+   "transfer": [
+    "gen:alpmul:4,2,2,3,3:w",
+    "gen:alpmul:3,5,2,4,6:w"
+   ],
+   "retention": [
+    "gen:alpmul:4,-6,2,-2,1",
+    "gen:alpdiv:2,4,0,-7,8:mc"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "alpmul",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "alpmul",
+     "version": "1.0.0"
+    },
+    {
+     "family": "alpdiv",
+     "version": "1.0.0"
+    },
+    {
+     "family": "alpoly",
+     "version": "1.0.0"
+    },
+    {
+     "family": "alpdeg",
+     "version": "1.0.0"
+    },
+    {
+     "family": "aladd",
+     "version": "1.0.0"
+    },
+    {
+     "family": "aleval",
+     "version": "1.0.0"
+    },
+    {
+     "family": "almono",
+     "version": "1.0.0"
+    },
+    {
+     "family": "alldiv",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "alpmul",
+    "seed": [
+     3,
+     1,
+     1,
+     -5,
+     -5
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:alpmul:3,1,1,-5,-5",
+     "gen:alpmul:1,-5,1,-1,3",
+     "gen:alpmul:3,-2,2,-2,6"
+    ]
+   }
+  },
+  {
+   "competency": "MATH.reasoning.model-selection",
+   "title": "Modelling with a pair of linear equations",
+   "chapter": [
+    {
+     "title": "Modelling with a pair of linear equations",
+     "text": [
+      "Two unknown prices and two facts about them: each fact is one linear equation, and the pair that makes both true is the answer."
+     ],
+     "math": [
+      "For a school play, 3 children's tickets and 2 adult tickets cost ₹163, and 1 child's ticket and 4 adult tickets cost ₹241. Let a child's ticket cost ₹x and an adult's ticket ₹y. Write two equations, solve them, and give the answer as (x, y).",
+      "Translate the two conditions: 3x + 2y = 163 and 1x + 4y = 241",
+      "Make the x coefficients equal: 3 × 1 = 3",
+      "Scale the first y coefficient: 1 × 2 = 2",
+      "Scale the first right side: 1 × 163 = 163",
+      "Scale the second y coefficient: 3 × 4 = 12",
+      "Scale the second right side: 3 × 241 = 723",
+      "Subtract the y coefficients: 2 − 12 = −10",
+      "Subtract the right sides: 163 − 723 = −560",
+      "Subtract the scaled equations to remove x: −10y = −560",
+      "Divide to find y: −560 ÷ (−10) = 56",
+      "Substitute y into the first equation: 2 × 56 = 112",
+      "Take away the known part: 163 − 112 = 51",
+      "Divide to find x: 51 ÷ 3 = 17",
+      "Write x first and y second: (17, 56)"
+     ],
+     "tip": "The two values were written the wrong way round; the question asks for (x, y): the child's ticket first.",
+     "role": "concept",
+     "instance": "gen:anpair:17,56,2"
+    },
+    {
+     "title": "Modelling with a quadratic and rejecting the impossible root",
+     "text": [
+      "Call the width x. Then the length is x + d and the area condition is x(x + d) = A, a quadratic. A quadratic has two roots, but only a positive width fits a real plot.",
+      "Write x² + dx − A = 0, factorise (two numbers with product −A and sum d) or use the formula, then reject the root that cannot be a length."
+     ],
+     "math": [
+      "The length of a rectangular plot is 8 m more than its width, and its area is 240 m². Form a quadratic equation and find the width of the plot in metres.",
+      "Width x, length x + 8: x(x + 8) = 240, so x² + 8x − 240 = 0",
+      "The roots are 12, −20",
+      "−20 is not a possible width, so the width is 12 m"
+     ]
+    }
+   ],
+   "diagnostics": [
+    "gen:anpair:8,21,1",
+    "gen:anpair:7,15,3",
+    "gen:anpair:7,35,3"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "The method",
+       "text": [
+        "Name the unknowns, write one equation per fact, eliminate one unknown (multiply so its coefficients match, then subtract), solve, substitute back, and check both facts."
+       ],
+       "math": [
+        "For a school play, 1 child's ticket and 2 adult tickets cost ₹47, and 3 children's tickets and 1 adult ticket cost ₹91. Let a child's ticket cost ₹x and an adult's ticket ₹y. Write two equations, solve them, and give the answer as (x, y).",
+        "Translate the two conditions: 1x + 2y = 47 and 3x + 1y = 91",
+        "Make the x coefficients equal: 1 × 3 = 3",
+        "Scale the first y coefficient: 3 × 2 = 6",
+        "Scale the first right side: 3 × 47 = 141",
+        "Scale the second y coefficient: 1 × 1 = 1",
+        "Scale the second right side: 1 × 91 = 91",
+        "Subtract the y coefficients: 6 − 1 = 5",
+        "Subtract the right sides: 141 − 91 = 50",
+        "Subtract the scaled equations to remove x: 5y = 50",
+        "Divide to find y: 50 ÷ 5 = 10",
+        "Substitute y into the first equation: 2 × 10 = 20",
+        "Take away the known part: 47 − 20 = 27",
+        "Divide to find x: 27 ÷ 1 = 27",
+        "Write x first and y second: (27, 10)"
+       ],
+       "role": "worked-example",
+       "instance": "gen:anpair:27,10,1"
+      }
+     ],
+     "guided": "gen:anpair:26,54,3",
+     "check": "gen:anpair:15,16,3"
+    },
+    {
+     "id": "substitute",
+     "title": "Substitution",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Substitution",
+       "text": [
+        "From the equation with a coefficient 1, write one unknown in terms of the other.",
+        "Put it into the other equation, solve, and check both facts with the prices."
+       ],
+       "math": [
+        "For a school play, 3 children's tickets and 2 adult tickets cost ₹143, and 1 child's ticket and 4 adult tickets cost ₹141. Let a child's ticket cost ₹x and an adult's ticket ₹y. Write two equations, solve them, and give the answer as (x, y).",
+        "Translate the two conditions: 3x + 2y = 143 and 1x + 4y = 141",
+        "Make the x coefficients equal: 3 × 1 = 3",
+        "Scale the first y coefficient: 1 × 2 = 2",
+        "Scale the first right side: 1 × 143 = 143",
+        "Scale the second y coefficient: 3 × 4 = 12",
+        "Scale the second right side: 3 × 141 = 423",
+        "Subtract the y coefficients: 2 − 12 = −10",
+        "Subtract the right sides: 143 − 423 = −280",
+        "Subtract the scaled equations to remove x: −10y = −280",
+        "Divide to find y: −280 ÷ (−10) = 28",
+        "Substitute y into the first equation: 2 × 28 = 56",
+        "Take away the known part: 143 − 56 = 87",
+        "Divide to find x: 87 ÷ 3 = 29",
+        "Write x first and y second: (29, 28)"
+       ],
+       "role": "strategy",
+       "instance": "gen:anpair:29,28,2"
+      }
+     ],
+     "guided": "gen:anpair:9,22,4",
+     "check": "gen:anpair:7,35,0:mc"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "A common wrong answer",
+       "role": "misconception",
+       "instance": "gen:anpair:15,50,0",
+       "text": [
+        "2 children's tickets and 3 adult tickets cost ₹180, and 3 children's tickets and 1 adult ticket cost ₹95. A child's ticket costs ₹x and an adult's ₹y. A common wrong answer is (50, 15).",
+        "The two values are right but in the wrong order. x is the child's ticket, so it comes first."
+       ],
+       "math": [
+        "Wrong: (50, 15) has x and y swapped"
+       ]
+      },
+      {
+       "title": "Solved correctly",
+       "role": "strategy",
+       "instance": "gen:anpair:15,50,0",
+       "text": [
+        "Write one equation for each sentence. 2 children's and 3 adult tickets cost ₹180: 2x + 3y = 180. 3 children's and 1 adult ticket cost ₹95: 3x + y = 95.",
+        "The second equation gives y = 95 − 3x. Put this in place of y in the first: 2x + 3(95 − 3x) = 180, so 2x + 285 − 9x = 180.",
+        "Then 285 − 7x = 180, so 7x = 105 and x = 15. Then y = 95 − 3 × 15 = 50.",
+        "x is the child's ticket and y the adult's, so the answer is (x, y) = (15, 50). Check both sentences: 2 × 15 + 3 × 50 = 180 and 3 × 15 + 50 = 95."
+       ],
+       "math": [
+        "2x + 3y = 180",
+        "3x + y = 95",
+        "y = 95 − 3x",
+        "2x + 3(95 − 3x) = 180",
+        "2x + 285 − 9x = 180",
+        "7x = 285 − 180 = 105",
+        "x = 105 ÷ 7 = 15",
+        "y = 95 − 3 × 15 = 95 − 45 = 50",
+        "(x, y) = (15, 50)",
+        "Check: 2 × 15 + 3 × 50 = 30 + 150 = 180",
+        "Check: 3 × 15 + 50 = 45 + 50 = 95"
+       ]
+      }
+     ],
+     "guided": "gen:anpair:9,22,3",
+     "check": "gen:anpair:21,37,4:mc"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "role": "prerequisite",
+       "title": "What it uses",
+       "text": [
+        "Each step builds on another skill: Use multiplication facts; Multiply multi-digit numbers; Solve linear equations; Divide multi-digit numbers. If a step is slow, practise that skill first.",
+        "Then the method is: Name the unknowns, write one equation per fact, eliminate one unknown (multiply so its coefficients match, then subtract), solve, substitute back, and check both facts."
+       ]
+      }
+     ],
+     "guided": "gen:anpair:9,15,0",
+     "check": "gen:anpair:12,40,2"
+    }
+   ],
+   "practice": [
+    "gen:anpair:21,38,3",
+    "gen:anpair:26,30,4:mc",
+    "gen:anpair:13,38,0",
+    "gen:anquad:12,9"
+   ],
+   "transfer": [
+    "gen:anpair:27,57,0:w",
+    "gen:anquad:23,11:w"
+   ],
+   "retention": [
+    "gen:anpair:14,31,3",
+    "gen:anquad:25,10:mc"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "anpair",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "anpair",
+     "version": "1.0.0"
+    },
+    {
+     "family": "anquad",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2",
+    "family": "anpair",
+    "seed": [
+     17,
+     56,
+     2
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:anpair:17,56,2",
+     "gen:anpair:15,50,0",
+     "gen:anpair:27,10,1"
+    ]
+   }
+  },
+  {
    "competency": "MATH.algebra.variables",
    "title": "The value of y = mx + c for a given x",
    "chapter": [
@@ -26737,443 +29213,6 @@
      "gen:vol:2,2,2",
      "gen:vol:8,8,7",
      "gen:vol:2,2,3"
-    ]
-   }
-  },
-  {
-   "competency": "MATH.algebra.factorisation",
-   "title": "Factorising x² + px + q",
-   "chapter": [
-    {
-     "title": "Factorising x² + px + q",
-     "text": [
-      "(x + m)(x + n) = x² + (m + n)x + mn: the two numbers multiply to the constant and add to the x coefficient."
-     ],
-     "math": [
-      "Factorise: x² − 7x + 12 = (x − 4)(x + □). What number goes in the box (it may be negative)?",
-      "The numbers multiply to 12: 12 ÷ (−4) = −3",
-      "Check they add to the x coefficient: −4 + (−3) = −7",
-      "So the number in the box is −3: the x coefficient minus the given number, −7 − (−4) = −3"
-     ],
-     "tip": "The x coefficient was copied into the bracket; the two numbers in the brackets add up to it.",
-     "role": "concept",
-     "instance": "gen:factor:-4,-3"
-    },
-    {
-     "title": "Factorising a difference of squares or a perfect square",
-     "text": [
-      "a² − b² = (a + b)(a − b), a² + 2ab + b² = (a + b)² and a² − 2ab + b² = (a − b)². An expression that matches one of these can be factorised at once.",
-      "Take out any common factor first. Then find a and b as the square roots of the first and last terms. For a perfect square, check that the middle term is 2ab."
-     ],
-     "math": [
-      "Factorise 100x² − y² using an identity. Write it as (ax + by)(ax − by) with positive whole numbers and type (a, b).",
-      "Using the identity: (10x + y)(10x − y)",
-      "The number with x is a = 10 and the number with y is b = 1 (y on its own means 1y), so type (10, 1)."
-     ],
-     "role": "worked-example",
-     "instance": "gen:ajfsq:0,10,1,1"
-    },
-    {
-     "title": "Factorising with the cube identities",
-     "text": [
-      "A sum of two cubes factorises as a³ + b³ = (a + b)(a² − ab + b²), and a difference of two cubes as a³ − b³ = (a − b)(a² + ab + b²).",
-      "Write each cube term as (something)³ to find a, b (and c), then fill the second bracket from the identity."
-     ],
-     "math": [
-      "Use an identity to factorise: 8x³ + 729 = (2x + 9)(4x² − □x + 81). What number goes in the box?",
-      "Match a³ + b³ = (a + b)(a² − ab + b²): a = 2x, b = 9",
-      "The middle term is 2 × 9 = 18"
-     ],
-     "role": "worked-example",
-     "instance": "gen:ajfcub:0,2,9,0"
-    },
-    {
-     "title": "Factorising by a common factor or by grouping",
-     "text": [
-      "Factorising undoes expanding: a common factor of every term can be taken outside a bracket, and after grouping, a common bracket can be taken out too.",
-      "Find the highest common factor of the numbers and the letters. For four terms, take a common factor out of each pair so that the same bracket appears twice, then take that bracket out."
-     ],
-     "math": [
-      "Factorise 25x²y − 30xy² completely by taking out the highest common factor. Write it as g·xy(ax − by) and type (g, a, b).",
-      "The highest common factor of the two terms is 5xy",
-      "Dividing each term by 5xy leaves 5x and 6y, so it is 5xy(5x − 6y) and you type (5, 5, 6)."
-     ],
-     "role": "worked-example",
-     "instance": "gen:ajfgrp:0,5,5,6,1"
-    },
-    {
-     "title": "Factorising ax² + bx + c by splitting the middle term",
-     "text": [
-      "If ax² + bx + c = (px + q)(rx + s), then b splits into two parts whose product is a × c: ps and qr.",
-      "Find two numbers that multiply to a × c and add to b. Write bx as their sum, group the four terms in pairs, take out the common factor of each pair, then the common bracket."
-     ],
-     "math": [
-      "Factorise 30x² + 17x + 2 by splitting the middle term. Write it as (5x + □)(6x + □) and type the two numbers in the boxes in order, for example (3, −2).",
-      "a × c = 30 × 2 = 60",
-      "Two numbers that multiply to a × c and add to b: 5 and 12",
-      "Check: the parts multiply to a × c: 5 × 12 = 60",
-      "Check: the parts add to b: 5 + 12 = 17",
-      "Split the middle term into 5x and 12x (their product is a × c and their sum is 17)",
-      "Group and take out the common bracket: (5x + 2)(6x + 1)"
-     ],
-     "role": "worked-example",
-     "instance": "gen:ajfspl:5,2,6,1"
-    },
-    {
-     "title": "Splitting the middle term of ax² + bx + c",
-     "text": [
-      "If ax² + bx + c = (mx + p)(nx + q), then a × c = (mn)(pq) = (mq)(np), and b = mq + np. So bx splits into two parts whose product is ac.",
-      "Find two numbers with sum b and product a × c. Write bx as the sum of those two terms, group the four terms in pairs, take out the common factor of each pair, and then the common bracket."
-     ],
-     "math": [
-      "To factorise 12x² + 17x + 6 by splitting the middle term, 17x is written as rx + sx, where r + s = 17 and rs = 12 × 6 = 72. Find r and s. Enter both, separated by a comma.",
-      "a × c = 12 × 6 = 72",
-      "Two numbers with sum 17 and product a × c: 8 and 9",
-      "Check: the two parts multiplied: 8 × 9 = 72",
-      "Check: the two parts added: 8 + 9 = 17",
-      "Both checks hold, so r and s are 8 and 9"
-     ],
-     "role": "worked-example",
-     "instance": "gen:alsplit:0,4,3,3,2"
-    }
-   ],
-   "diagnostics": [
-    "gen:factor:-6,-8",
-    "gen:factor:-7,-3",
-    "gen:factor:-6,-2"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "List pairs that multiply to the constant. Choose the pair that adds to the x coefficient. Watch the signs."
-       ],
-       "math": [
-        "Factorise: x² − 5x + 4 = (x − 4)(x + □). What number goes in the box (it may be negative)?",
-        "The numbers multiply to 4: 4 ÷ (−4) = −1",
-        "Check they add to the x coefficient: −4 + (−1) = −5",
-        "So the number in the box is −1: the x coefficient minus the given number, −5 − (−4) = −1"
-       ],
-       "role": "worked-example",
-       "instance": "gen:factor:-4,-1"
-      }
-     ],
-     "guided": "gen:factor:-4,-6",
-     "check": "gen:factor:-5,2"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:factor:-5,9",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “Factorise: x² + 4x − 45 = (x − 5)(x + □). What number goes in the box (it may be negative)?” A common wrong answer is 4.",
-        "The x coefficient was copied into the bracket. The two numbers in the brackets add up to it."
-       ],
-       "math": [
-        "Not 4, but 9"
-       ]
-      }
-     ],
-     "guided": "gen:factor:-5,7",
-     "check": "gen:factor:-5,3:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Add and subtract integers. If a step is slow, practise that skill first."
-       ]
-      }
-     ],
-     "guided": "gen:factor:-4,-7",
-     "check": "gen:factor:-4,-5"
-    }
-   ],
-   "practice": [
-    "gen:factor:-5,4",
-    "gen:factor:-7,-6:mc",
-    "gen:factor:-6,-4",
-    "gen:ajfsq:2,3,7,0",
-    "gen:ajfcub:2,3,2,2",
-    "gen:ajfgrp:1,5,1,2,-2",
-    "gen:ajfspl:3,-8,6,7",
-    "gen:alsplit:1,4,-5,3,-2"
-   ],
-   "transfer": [
-    "gen:factor:-6,-5:mc",
-    "gen:ajfsq:0,5,12,0:w",
-    "gen:ajfspl:1,-7,3,4:w"
-   ],
-   "retention": [
-    "gen:factor:-5,8",
-    "gen:ajfsq:1,11,9,0:mc"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "factor",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "factor",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ajfsq",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ajfcub",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ajfgrp",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ajfspl",
-     "version": "1.0.0"
-    },
-    {
-     "family": "alsplit",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@1",
-    "family": "factor",
-    "seed": [
-     -4,
-     -3
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:factor:-4,-3",
-     "gen:factor:-5,9",
-     "gen:factor:-4,-1"
-    ]
-   }
-  },
-  {
-   "competency": "MATH.number.euclid-algorithm",
-   "title": "The highest common factor",
-   "chapter": [
-    {
-     "title": "Euclid's division algorithm",
-     "text": [
-      "Any number that divides both 33 and 30 also divides the remainder when 33 is divided by 30.",
-      "So the HCF does not change when the larger number is replaced by that remainder. Repeat until the remainder is 0: the last divisor is the HCF."
-     ],
-     "math": [
-      "What is the highest common factor (HCF) of 30 and 33?",
-      "33 = 1 × 30 + 3",
-      "30 = 10 × 3 + 0: the remainder is 0, so the HCF is 3",
-      "The last number divided by, 3, is the HCF"
-     ],
-     "tip": "The lowest common multiple was found; the HCF is the largest number that divides both.",
-     "role": "concept",
-     "instance": "gen:hcf:30,33",
-     "textFrom": "instance"
-    },
-    {
-     "title": "The HCF by repeated division, step by step",
-     "text": [
-      "Any number that divides both a and b also divides the remainder of a ÷ b. So the HCF does not change when (a, b) is replaced by (b, remainder), and the numbers shrink until the remainder is 0: the last divisor is the HCF.",
-      "Divide the larger by the smaller. Then divide the divisor by the remainder. Repeat until the remainder is 0. The last non-zero remainder is the HCF."
-     ],
-     "math": [
-      "Find the HCF of 28 and 19 by repeated division: divide 28 by 19, then divide 19 by the remainder, and keep dividing the last divisor by the last remainder until the remainder is 0. What is the remainder in the second division?",
-      "28 ÷ 19: 19 goes in 1 time",
-      "19 × 1 = 19",
-      "28 − 19 = 9",
-      "28 ÷ 19 leaves remainder 9",
-      "19 ÷ 9: 9 goes in 2 times",
-      "9 × 2 = 18",
-      "19 − 18 = 1",
-      "19 ÷ 9 leaves remainder 1"
-     ],
-     "role": "worked-example",
-     "instance": "gen:aeeuc:1,28,19"
-    },
-    {
-     "title": "The steps of Euclid's division algorithm",
-     "text": [
-      "If a = bq + r, every common factor of a and b is also a factor of r, so HCF(a, b) = HCF(b, r). Repeating with smaller and smaller numbers must end with remainder 0. The last divisor is the HCF. (Aryabhata's 'mutual division' uses the same chain of divisions.)",
-      "Write a = b × q + r. Replace (a, b) by (b, r) and repeat. Stop when the remainder is 0: the divisor at that step is the HCF."
-     ],
-     "math": [
-      "Euclid's division algorithm finds the HCF of 928 and 92: divide 928 by 92, then divide 92 by the remainder, and keep dividing the last divisor by the last remainder until a remainder is 0. How many divisions are made altogether (counting the one with remainder 0)?",
-      "92 fits into 928 10 whole times",
-      "92 fits 10 times: 92 × 10 = 920",
-      "Left over: 928 − 920 = 8",
-      "928 = 92 × 10 + 8",
-      "8 fits into 92 11 whole times",
-      "8 fits 11 times: 8 × 11 = 88",
-      "Left over: 92 − 88 = 4",
-      "92 = 8 × 11 + 4",
-      "8 ÷ 4 = 2 exactly",
-      "4 fits 2 times: 4 × 2 = 8",
-      "Left over: 8 − 8 = 0",
-      "8 = 4 × 2 + 0",
-      "3 divisions altogether, counting the last one with remainder 0"
-     ],
-     "role": "worked-example",
-     "instance": "gen:agediv:0,928,92"
-    },
-    {
-     "title": "HCF and LCM from prime factorisations",
-     "text": [
-      "By the Fundamental Theorem of Arithmetic every number has exactly one prime factorisation. A common factor can only use primes both numbers have, as often as both allow. A common multiple must contain every prime of each number.",
-      "HCF: multiply the common primes, each as many times as BOTH numbers have it (the smaller count). LCM: multiply every prime that appears, each as many times as the number that has it MOST. Check: HCF × LCM = the product of the two numbers."
-     ],
-     "math": [
-      "20 = 2 × 2 × 5 and 225 = 3 × 3 × 5 × 5. Use these prime factorisations to find the LCM of 20 and 225.",
-      "Every prime, as many times as the number that has it most: 2 × 2 × 3 × 3 × 5 × 5",
-      "2 × 2 = 4",
-      "4 × 3 = 12",
-      "12 × 3 = 36",
-      "36 × 5 = 180",
-      "180 × 5 = 900",
-      "2 × 2 × 3 × 3 × 5 × 5 = 900"
-     ],
-     "role": "worked-example",
-     "instance": "gen:agfta:1,10258"
-    }
-   ],
-   "diagnostics": [
-    "gen:hcf:24,60",
-    "gen:hcf:36,78",
-    "gen:hcf:16,56"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Euclid's division algorithm, step by step",
-       "text": [
-        "So the HCF does not change when the larger number is replaced by that remainder. Repeat until the remainder is 0: the last divisor is the HCF."
-       ],
-       "math": [
-        "What is the highest common factor (HCF) of 54 and 96?",
-        "96 = 1 × 54 + 42",
-        "54 = 1 × 42 + 12",
-        "42 = 3 × 12 + 6",
-        "12 = 2 × 6 + 0: the remainder is 0, so the HCF is 6",
-        "The last number divided by, 6, is the HCF"
-       ],
-       "role": "worked-example",
-       "instance": "gen:hcf:54,96",
-       "textFrom": "instance"
-      }
-     ],
-     "guided": "gen:hcf:15,48",
-     "check": "gen:hcf:75,81"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:hcf:22,72",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “What is the highest common factor (HCF) of 22 and 72?” A common wrong answer is 792.",
-        "The lowest common multiple was found. The HCF is the largest number that divides both."
-       ],
-       "math": [
-        "Not 792, but 2"
-       ]
-      }
-     ],
-     "guided": "gen:hcf:30,62",
-     "check": "gen:hcf:15,80:mc"
-    }
-   ],
-   "practice": [
-    "gen:hcf:22,74",
-    "gen:hcf:57,63:mc",
-    "gen:hcf:69,92",
-    "gen:aeeuc:1,141,122",
-    "gen:agediv:1,103,49",
-    "gen:agfta:0,8998"
-   ],
-   "transfer": [
-    "gen:hcf:15,95:mc",
-    "gen:aeeuc:0,214,113:w",
-    "gen:agediv:1,921,452:w"
-   ],
-   "retention": [
-    "gen:hcf:30,63",
-    "gen:aeeuc:1,176,143:mc"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "hcf",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "hcf",
-     "version": "1.0.0"
-    },
-    {
-     "family": "aeeuc",
-     "version": "1.0.0"
-    },
-    {
-     "family": "agediv",
-     "version": "1.0.0"
-    },
-    {
-     "family": "agfta",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@1+teaching-contract@1",
-    "family": "hcf",
-    "seed": [
-     30,
-     33
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:hcf:30,33",
-     "gen:hcf:22,72",
-     "gen:hcf:54,96"
     ]
    }
   },
@@ -47969,498 +50008,6 @@
    }
   },
   {
-   "competency": "MATH.number.hcf-lcm",
-   "title": "The lowest common multiple of two numbers",
-   "chapter": [
-    {
-     "title": "The lowest common multiple of two numbers",
-     "text": [
-      "A common multiple is in both times tables. The lowest one is the first time they meet."
-     ],
-     "math": [
-      "What is the lowest common multiple (LCM) of 13 and 18?",
-      "13 and 18 have no common factor other than 1",
-      "LCM = 13 × 18 = 234 (check: both 18 and the other number divide it)"
-     ],
-     "widget": {
-      "type": "numberline",
-      "from": 0,
-      "to": 234,
-      "marks": [
-       18,
-       36,
-       54,
-       72,
-       90,
-       108,
-       126,
-       144,
-       162,
-       180,
-       198,
-       216,
-       234
-      ],
-      "jumps": [
-       [
-        0,
-        13
-       ],
-       [
-        13,
-        26
-       ],
-       [
-        26,
-        39
-       ],
-       [
-        39,
-        52
-       ],
-       [
-        52,
-        65
-       ],
-       [
-        65,
-        78
-       ],
-       [
-        78,
-        91
-       ],
-       [
-        91,
-        104
-       ],
-       [
-        104,
-        117
-       ],
-       [
-        117,
-        130
-       ],
-       [
-        130,
-        143
-       ],
-       [
-        143,
-        156
-       ],
-       [
-        156,
-        169
-       ],
-       [
-        169,
-        182
-       ],
-       [
-        182,
-        195
-       ],
-       [
-        195,
-        208
-       ],
-       [
-        208,
-        221
-       ],
-       [
-        221,
-        234
-       ]
-      ]
-     },
-     "tip": "The highest common factor was found. The LCM is the smallest number that BOTH divide into: it is never smaller than the larger number.",
-     "role": "concept",
-     "instance": "gen:aglcm:13,18"
-    },
-    {
-     "title": "The highest common factor of three numbers",
-     "text": [
-      "The HCF is the biggest number that divides every one of the numbers exactly.",
-      "Find the HCF of the first two numbers, then find the HCF of that result and the third number."
-     ],
-     "math": [
-      "What is the highest common factor (HCF) of 28, 64 and 68?",
-      "HCF of 28 and 64 is 4",
-      "Now with 68: the HCF of 4 and 68 is 4"
-     ],
-     "widget": {
-      "type": "table",
-      "head": [
-       "Number",
-       "Its factors"
-      ],
-      "rows": [
-       [
-        28,
-        "1, 2, 4, 7, 14, 28"
-       ],
-       [
-        64,
-        "1, 2, 4, 8, 16, 32, 64"
-       ],
-       [
-        68,
-        "1, 2, 4, 17, 34, 68"
-       ]
-      ]
-     },
-     "role": "worked-example",
-     "instance": "gen:aghcf3:28,64,68"
-    },
-    {
-     "title": "Which pair of numbers is co-prime?",
-     "text": [
-      "Co-prime numbers have no common factor except 1, so their HCF is 1. Neither number needs to be prime: two numbers can each have many factors and still be co-prime, as long as no factor other than 1 divides both.",
-      "For each pair, test the small primes two, three, five, seven, … : if one of them divides both numbers, the pair is not co-prime. If none does, it is."
-     ],
-     "math": [
-      "Two numbers are co-prime when their only common factor is 1. Which pair of numbers is co-prime?",
-      "HCF of 13 and 39 is 13",
-      "HCF of 20 and 34 is 2",
-      "HCF of 39 and 65 is 13",
-      "HCF of 26 and 35 is 1: co-prime",
-      "Only 26 and 35 have no common factor except 1, so the answer is option D"
-     ],
-     "role": "worked-example",
-     "instance": "gen:agcop:8"
-    },
-    {
-     "title": "The lowest common multiple of three numbers",
-     "text": [
-      "The LCM of three numbers is the smallest number in all three times tables.",
-      "Find the LCM of two of the numbers, then the LCM of that and the third. Or go up the times table of the largest number until the other two both divide it."
-     ],
-     "math": [
-      "What is the lowest common multiple (LCM) of 4, 6 and 14?",
-      "LCM of 4 and 6 is 12",
-      "LCM of 12 and 14 is 84"
-     ],
-     "role": "worked-example",
-     "instance": "gen:aglcm3:4,6,14"
-    },
-    {
-     "title": "Sharing, grouping and timing problems: HCF or LCM?",
-     "text": [
-      "Sharing or cutting into the biggest equal parts with nothing left over uses the HCF (it divides both). Waiting for two repeating events to happen together, or buying equal amounts in packets, uses the LCM (both divide it).",
-      "Ask: is the answer smaller than the numbers (a part of them)? Then it is the HCF. Is it bigger (a time or amount both reach)? Then it is the LCM. Then work it out."
-     ],
-     "math": [
-      "A school has 32 girls and 80 boys going on a trip. They must be put into groups of the same size, each group all girls or all boys. What is the largest possible group size?",
-      "The parts must divide both amounts exactly and be as large as possible: use the HCF",
-      "HCF of 32 and 80 = 16"
-     ],
-     "role": "worked-example",
-     "instance": "gen:aghlw:2,32,80"
-    },
-    {
-     "title": "Using HCF × LCM = product of the two numbers",
-     "text": [
-      "For two numbers, HCF × LCM = the product of the numbers: for each prime factor, the HCF uses it the smaller number of times it appears in the two numbers and the LCM the larger number of times, so together they use it exactly as often as the two numbers do altogether.",
-      "Write HCF × LCM = first number × second number, put in the three values you know, and divide to find the fourth."
-     ],
-     "math": [
-      "The HCF of 22 and 99 is 11. Use HCF × LCM = product of the numbers to find their LCM.",
-      "22 × 99 = 2178",
-      "2178 ÷ 11 = 198"
-     ],
-     "role": "worked-example",
-     "instance": "gen:aghlp:0,11,2,9"
-    }
-   ],
-   "diagnostics": [
-    "gen:aglcm:6,16",
-    "gen:aglcm:4,10",
-    "gen:aglcm:12,20"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Go up the times table of the larger number and stop at the first one the smaller number divides exactly."
-       ],
-       "math": [
-        "What is the lowest common multiple (LCM) of 13 and 19?",
-        "13 and 19 have no common factor other than 1",
-        "LCM = 13 × 19 = 247 (check: both 19 and the other number divide it)"
-       ],
-       "widget": {
-        "type": "numberline",
-        "from": 0,
-        "to": 247,
-        "marks": [
-         19,
-         38,
-         57,
-         76,
-         95,
-         114,
-         133,
-         152,
-         171,
-         190,
-         209,
-         228,
-         247
-        ],
-        "jumps": [
-         [
-          0,
-          13
-         ],
-         [
-          13,
-          26
-         ],
-         [
-          26,
-          39
-         ],
-         [
-          39,
-          52
-         ],
-         [
-          52,
-          65
-         ],
-         [
-          65,
-          78
-         ],
-         [
-          78,
-          91
-         ],
-         [
-          91,
-          104
-         ],
-         [
-          104,
-          117
-         ],
-         [
-          117,
-          130
-         ],
-         [
-          130,
-          143
-         ],
-         [
-          143,
-          156
-         ],
-         [
-          156,
-          169
-         ],
-         [
-          169,
-          182
-         ],
-         [
-          182,
-          195
-         ],
-         [
-          195,
-          208
-         ],
-         [
-          208,
-          221
-         ],
-         [
-          221,
-          234
-         ],
-         [
-          234,
-          247
-         ]
-        ]
-       },
-       "role": "worked-example",
-       "instance": "gen:aglcm:13,19"
-      }
-     ],
-     "guided": "gen:aglcm:12,15",
-     "check": "gen:aglcm:12,13"
-    },
-    {
-     "id": "prime_factors",
-     "title": "Use prime factors",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Use prime factors",
-       "text": [
-        "Write each number as a product of primes: 12 = 2 × 2 × 3 and 14 = 2 × 7.",
-        "Take each prime the greatest number of times it appears in either: 2 × 2 × 3 × 7 = 84."
-       ],
-       "math": [
-        "What is the lowest common multiple (LCM) of 12 and 14?",
-        "The highest common factor of 12 and 14 is 2",
-        "LCM = 6 × 14 = 84 (check: both 14 and the other number divide it)"
-       ],
-       "role": "strategy",
-       "instance": "gen:aglcm:12,14",
-       "textFrom": "instance"
-      }
-     ],
-     "guided": "gen:aglcm:11,23",
-     "check": "gen:aglcm:12,19:mc"
-    },
-    {
-     "id": "ladder",
-     "title": "Divide both together",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Divide both together",
-       "text": [
-        "Divide both numbers by a common factor and write the quotients below. Repeat until no common factor is left.",
-        "Multiply the divisors on the left by the numbers left at the bottom."
-       ],
-       "math": [
-        "What is the lowest common multiple (LCM) of 11 and 22?",
-        "The highest common factor of 11 and 22 is 11",
-        "LCM = 1 × 22 = 22 (check: both 22 and the other number divide it)"
-       ],
-       "role": "strategy",
-       "instance": "gen:aglcm:11,22"
-      }
-     ],
-     "guided": "gen:aglcm:6,18",
-     "check": "gen:aglcm:12,18"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:aglcm:12,16",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “What is the lowest common multiple (LCM) of 12 and 16?” A common wrong answer is 192.",
-        "12 × 16 is a common multiple, but 12 and 16 share the factor 4, so a smaller one comes first."
-       ],
-       "math": [
-        "Not 192, but 48"
-       ]
-      }
-     ],
-     "guided": "gen:aglcm:11,19",
-     "check": "gen:aglcm:11,21:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Multiply multi-digit numbers. If a step is slow, practise that skill first."
-       ]
-      }
-     ],
-     "guided": "gen:aglcm:6,19",
-     "check": "gen:aglcm:11,20"
-    }
-   ],
-   "practice": [
-    "gen:aglcm:11,16",
-    "gen:aglcm:11,17:mc",
-    "gen:aglcm:13,14",
-    "gen:aghcf3:28,56,66",
-    "gen:agcop:9",
-    "gen:aglcm3:3,9,14",
-    "gen:aghlw:1,57,78",
-    "gen:aghlp:1,5,1,9"
-   ],
-   "transfer": [
-    "gen:aglcm:11,14:w",
-    "gen:aghcf3:18,45,69:w",
-    "gen:aglcm3:3,9,13:w"
-   ],
-   "retention": [
-    "gen:aglcm:12,17",
-    "gen:aghcf3:16,60,64:mc"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "aglcm",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "aglcm",
-     "version": "1.0.0"
-    },
-    {
-     "family": "aghcf3",
-     "version": "1.0.0"
-    },
-    {
-     "family": "agcop",
-     "version": "1.0.0"
-    },
-    {
-     "family": "aglcm3",
-     "version": "1.0.0"
-    },
-    {
-     "family": "aghlw",
-     "version": "1.0.0"
-    },
-    {
-     "family": "aghlp",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "aglcm",
-    "seed": [
-     13,
-     18
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:aglcm:13,18",
-     "gen:aglcm:12,16",
-     "gen:aglcm:13,19"
-    ]
-   }
-  },
-  {
    "competency": "MATH.number.mixed-fractions",
    "title": "Writing a mixed number as an improper fraction",
    "chapter": [
@@ -50127,263 +51674,6 @@
      "gen:ahfib:8,9,5",
      "gen:ahfib:2,7,10",
      "gen:ahfib:8,9,6"
-    ]
-   }
-  },
-  {
-   "competency": "MATH.algebra.inverse-proportion",
-   "title": "An inverse proportion",
-   "chapter": [
-    {
-     "title": "An inverse proportion",
-     "text": [
-      "In an inverse proportion, when one quantity is multiplied by some number the other is divided by it, so their product never changes (workers × days = the total work)."
-     ],
-     "math": [
-      "x and y are in inverse proportion. When x = 4, y = 3. What is y when x = 3?",
-      "x × y stays the same: 4 × 3 = 12",
-      "y = 12 ÷ 3 = 4"
-     ],
-     "tip": "The product 4 × 3 = 12 is right, but it must then be shared by 3.",
-     "role": "concept",
-     "instance": "gen:ahinv:4,3,3"
-    },
-    {
-     "title": "Time taken working together",
-     "text": [
-      "Think of the work done in one day: a person who takes p days does 1/p of the job each day. Working together, the parts done per day add up.",
-      "Add 1/p and 1/q to get the part of the job done in one day together. The number of days is 1 divided by that fraction."
-     ],
-     "math": [
-      "Arjun can finish a job alone in 3 days, and Meena can finish it alone in 9 days. Working together at the same rates, how many days will they take?",
-      "Part of the job done in one day together: 1/3 + 1/9 = 4/9",
-      "Days for the whole job: 1 ÷ 4/9 = 9/4"
-     ],
-     "role": "worked-example",
-     "instance": "gen:ahwork:3,9"
-    },
-    {
-     "title": "Direct proportion, inverse proportion or neither?",
-     "text": [
-      "Two quantities are in inverse proportion when their product stays the same (double one, the other halves). They are in direct proportion when their ratio stays the same. One going up while the other goes down is not enough for inverse proportion.",
-      "Multiply x × y in every row: all equal means inverse proportion. Divide y ÷ x in every row: all equal means direct proportion. Otherwise neither."
-     ],
-     "math": [
-      "The table shows pairs of values of two quantities x and y. Are x and y in direct proportion, in inverse proportion, or neither?",
-      "The working gives 4.",
-      "The working gives 8.",
-      "The working gives 6.",
-      "The working gives 12.",
-      "The working gives 8.",
-      "The working gives 16.",
-      "The working gives 10.",
-      "The working gives 20.",
-      "Work out 4 × 8 = 32.",
-      "Work out 6 × 12 = 72.",
-      "Work out 8 × 16 = 128.",
-      "Work out 10 × 20 = 200.",
-      "Work out 8 ÷ 4 = 2.",
-      "Work out 12 ÷ 6 = 2.",
-      "Work out 16 ÷ 8 = 2.",
-      "Work out 20 ÷ 10 = 2.",
-      "Compare the row results: direct proportion.",
-      "Select direct proportion."
-     ],
-     "role": "worked-example",
-     "instance": "gen:ahvary:1,27"
-    },
-    {
-     "title": "Inverse proportion: workers and time, speed and time",
-     "text": [
-      "When one quantity goes up and the job stays the same, the other goes down in the same ratio: workers × days (or speed × time) is constant.",
-      "Multiply the first pair to get the whole job (worker-days, or distance). Divide by the new number of workers (or the new speed)."
-     ],
-     "math": [
-      "4 workers can build a wall in 27 days. How many days would 18 workers take, working at the same rate?",
-      "The whole job is 4 × 27 = 108 (it stays the same)",
-      "108 ÷ 18 = 6"
-     ],
-     "role": "worked-example",
-     "instance": "gen:ahman:0,4,27,18"
-    },
-    {
-     "title": "Compound variation: workers, hours and days",
-     "text": [
-      "With two changes, look at each separately: more workers or more hours a day mean fewer days (inverse). More work to do means more days (direct). The total work (worker-hours, or worker-days per item) stays the same.",
-      "Write the total work for the first situation (workers × hours a day × days). The second situation needs the same total, so divide it by workers × hours a day. For items, scale by the new number of items first."
-     ],
-     "math": [
-      "16 workers, working 5 hours a day, finish a job in 14 days. How many days will 7 workers take for the same job, working 10 hours a day?",
-      "The work stays in proportion: 16 × 5 × 14 = 1120",
-      "Work the new team does in one day: 7 × 10 = 70",
-      "1120 ÷ 70 = 16 days"
-     ],
-     "role": "worked-example",
-     "instance": "gen:ahcomp:0,187"
-    }
-   ],
-   "diagnostics": [
-    "gen:ahinv:6,15,10",
-    "gen:ahinv:3,24,6",
-    "gen:ahinv:2,18,6"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Multiply the two given values to get the fixed product, then divide it by the new value."
-       ],
-       "math": [
-        "x and y are in inverse proportion. When x = 3, y = 24. What is y when x = 12?",
-        "x × y stays the same: 3 × 24 = 72",
-        "y = 72 ÷ 12 = 6"
-       ],
-       "role": "worked-example",
-       "instance": "gen:ahinv:3,24,12"
-      }
-     ],
-     "guided": "gen:ahinv:2,26,13",
-     "check": "gen:ahinv:6,25,3"
-    },
-    {
-     "id": "unitary",
-     "title": "Go through one worker",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Go through one worker",
-       "text": [
-        "If a workers take d days, 1 worker takes a × d days (one person does all the work).",
-        "Then b workers share it: (a × d) ÷ b days."
-       ],
-       "math": [
-        "x and y are in inverse proportion. When x = 3, y = 16. What is y when x = 2?",
-        "x × y stays the same: 3 × 16 = 48",
-        "y = 48 ÷ 2 = 24"
-       ],
-       "role": "strategy",
-       "instance": "gen:ahinv:3,16,2"
-      }
-     ],
-     "guided": "gen:ahinv:6,15,15",
-     "check": "gen:ahinv:3,5,5:mc"
-    },
-    {
-     "id": "ratio",
-     "title": "Invert the ratio",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Invert the ratio",
-       "text": [
-        "If x becomes twice as big, y becomes half as big.",
-        "So y(new) = y(old) × x(old) ÷ x(new)."
-       ],
-       "math": [
-        "x and y are in inverse proportion. When x = 4, y = 3. What is y when x = 6?",
-        "x × y stays the same: 4 × 3 = 12",
-        "y = 12 ÷ 6 = 2"
-       ],
-       "role": "strategy",
-       "instance": "gen:ahinv:4,3,6"
-      }
-     ],
-     "guided": "gen:ahinv:10,6,4",
-     "check": "gen:ahinv:3,16,4"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:ahinv:8,10,10",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “x and y are in inverse proportion. When x = 8, y = 10. What is y when x = 10?” A common wrong answer is 80.",
-        "The product 8 × 10 = 80 is right, but it must then be shared by 10."
-       ],
-       "math": [
-        "Not 80, but 8"
-       ]
-      }
-     ],
-     "guided": "gen:ahinv:3,18,6",
-     "check": "gen:ahinv:10,6,6:mc"
-    }
-   ],
-   "practice": [
-    "gen:ahinv:10,6,5",
-    "gen:ahinv:5,21,3:mc",
-    "gen:ahinv:7,10,5",
-    "gen:ahwork:8,18",
-    "gen:ahvary:1,26",
-    "gen:ahman:2,18,25,15",
-    "gen:ahcomp:1,8"
-   ],
-   "transfer": [
-    "gen:ahinv:8,25,5:w",
-    "gen:ahwork:8,19:w",
-    "gen:ahvary:1,9:w"
-   ],
-   "retention": [
-    "gen:ahinv:4,3,2",
-    "gen:ahwork:11,20:mc"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "ahinv",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "ahinv",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ahwork",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ahvary",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ahman",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ahcomp",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "ahinv",
-    "seed": [
-     4,
-     3,
-     3
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:ahinv:4,3,3",
-     "gen:ahinv:8,10,10",
-     "gen:ahinv:3,24,12"
     ]
    }
   },
@@ -54336,416 +55626,6 @@
      "gen:ajd99:20,1",
      "gen:ajd99:88,-2",
      "gen:ajd99:20,2"
-    ]
-   }
-  },
-  {
-   "competency": "MATH.number.prime-factorisation",
-   "title": "Writing a number as a product of primes",
-   "chapter": [
-    {
-     "title": "Writing a number as a product of primes",
-     "text": [
-      "Every whole number greater than 1 is either prime or can be split into primes in exactly one way (apart from order)."
-     ],
-     "math": [
-      "Write 256 as a product of prime numbers. List the primes from smallest to largest, repeating a prime as often as it occurs (for example, 12 is written 2, 2, 3).",
-      "256 ÷ 2 = 128",
-      "128 ÷ 2 = 64",
-      "64 ÷ 2 = 32",
-      "32 ÷ 2 = 16",
-      "16 ÷ 2 = 8",
-      "8 ÷ 2 = 4",
-      "4 ÷ 2 = 2",
-      "2 ÷ 2 = 1",
-      "The divisors are the prime factors: (2, 2, 2, 2, 2, 2, 2, 2)"
-     ],
-     "widget": {
-      "type": "factortree",
-      "n": 256
-     },
-     "tip": "1 was written as a factor. 1 is not a prime number, so it is not part of the list.",
-     "role": "concept",
-     "instance": "gen:ajpf:256"
-    },
-    {
-     "title": "The smallest multiplier that makes a perfect square",
-     "text": [
-      "In a perfect square every prime factor comes in pairs, because the number is something times itself.",
-      "Write the number as a product of primes and pair equal primes. Multiply together the primes that have no partner: that is the smallest multiplier."
-     ],
-     "math": [
-      "What is the smallest whole number that 396 must be multiplied by so that the product is a perfect square?",
-      "Factorise into primes: 2 × 2 × 3 × 3 × 11.",
-      "The working gives 11.",
-      "The smallest multiplier is 11."
-     ],
-     "role": "worked-example",
-     "instance": "gen:ajsqm:396"
-    },
-    {
-     "title": "Divisibility and co-primeness from prime factorisations",
-     "text": [
-      "B divides A exactly when every prime of B appears in A at least as many times. Two numbers are co-prime when they share no prime factor, so their only common factor is 1.",
-      "Compare the powers prime by prime: if each power in B is at most the power in A, A is divisible by B. If no prime appears in both, they are co-prime."
-     ],
-     "math": [
-      "A = 3 × 5 and B = 2² × 3² × 5 × 7. Using only these prime factorisations (no long division), decide which statement is true.",
-      "Every prime power in A also appears in B (at least as high), so B is divisible by A",
-      "So the true statement is: B is divisible by A."
-     ],
-     "role": "worked-example",
-     "instance": "gen:ajpfdc:0,1,1,0,2,2,1,1"
-    }
-   ],
-   "diagnostics": [
-    "gen:ajpf:99",
-    "gen:ajpf:152",
-    "gen:ajpf:125"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Divide by the smallest prime that goes exactly (2, then 3, then 5 …) again and again until 1 is left. The divisors are the prime factors."
-       ],
-       "math": [
-        "Write 255 as a product of prime numbers. List the primes from smallest to largest, repeating a prime as often as it occurs (for example, 12 is written 2, 2, 3).",
-        "255 ÷ 3 = 85",
-        "85 ÷ 5 = 17",
-        "17 ÷ 17 = 1",
-        "The divisors are the prime factors: (3, 5, 17)"
-       ],
-       "widget": {
-        "type": "factortree",
-        "n": 255
-       },
-       "role": "worked-example",
-       "instance": "gen:ajpf:255"
-      }
-     ],
-     "guided": "gen:ajpf:231",
-     "check": "gen:ajpf:264"
-    },
-    {
-     "id": "factor_tree",
-     "title": "A factor tree",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "A factor tree",
-       "text": [
-        "Split 96 into two factors: 96 = 8 × 12.",
-        "Keep splitting every factor that is not prime: 8 = 2 × 2 × 2; 12 = 2 × 2 × 3.",
-        "The primes at the ends of the branches are the answer: 2, 2, 2, 2, 2, 3."
-       ],
-       "math": [
-        "Write 96 as a product of prime numbers. List the primes from smallest to largest, repeating a prime as often as it occurs (for example, 12 is written 2, 2, 3).",
-        "96 ÷ 2 = 48",
-        "48 ÷ 2 = 24",
-        "24 ÷ 2 = 12",
-        "12 ÷ 2 = 6",
-        "6 ÷ 2 = 3",
-        "3 ÷ 3 = 1",
-        "The divisors are the prime factors: (2, 2, 2, 2, 2, 3)"
-       ],
-       "role": "strategy",
-       "instance": "gen:ajpf:96",
-       "textFrom": "instance"
-      }
-     ],
-     "guided": "gen:ajpf:130",
-     "check": "gen:ajpf:18:mc"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:ajpf:280",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “Write 280 as a product of prime numbers. List the primes from smallest to largest, repeating a prime as often as it occurs (for example, 12 is written 2, 2, 3).” A common wrong answer is (1, 2, 2, 2, 5, 7).",
-        "1 was written as a factor. 1 is not a prime number, so it is not part of the list."
-       ],
-       "math": [
-        "Not (1, 2, 2, 2, 5, 7), but (2, 2, 2, 5, 7)"
-       ]
-      }
-     ],
-     "guided": "gen:ajpf:195",
-     "check": "gen:ajpf:80:mc"
-    }
-   ],
-   "practice": [
-    "gen:ajpf:156",
-    "gen:ajpf:136:mc",
-    "gen:ajpf:126",
-    "gen:ajsqm:336",
-    "gen:ajpfdc:0,2,0,1,2,1,1,1"
-   ],
-   "transfer": [
-    "gen:ajpf:120:mc",
-    "gen:ajsqm:388:w"
-   ],
-   "retention": [
-    "gen:ajpf:98",
-    "gen:ajsqm:284:mc"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "ajpf",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "ajpf",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ajsqm",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ajpfdc",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "ajpf",
-    "seed": [
-     256
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:ajpf:256",
-     "gen:ajpf:280",
-     "gen:ajpf:255"
-    ]
-   }
-  },
-  {
-   "competency": "MATH.number.ratio",
-   "title": "A ratio in its simplest form",
-   "chapter": [
-    {
-     "title": "A ratio in its simplest form",
-     "text": [
-      "A ratio compares two quantities of the same kind. Dividing both by the same number gives an equal ratio, like an equivalent fraction."
-     ],
-     "math": [
-      "Write the ratio 117 : 65 in its simplest form.",
-      "The highest common factor of 117 and 65 is 13",
-      "First term ÷ HCF: 117 ÷ 13 = 9",
-      "Second term ÷ HCF: 65 ÷ 13 = 5",
-      "117 ÷ 13 : 65 ÷ 13 = 9:5"
-     ],
-     "widget": {
-      "type": "bars",
-      "labels": [
-       "first",
-       "second"
-      ],
-      "values": [
-       9,
-       5
-      ]
-     },
-     "tip": "The ratio was written the other way round; the first quantity named comes first.",
-     "role": "concept",
-     "instance": "gen:ajrat:9,5,13,0"
-    },
-    {
-     "title": "The missing term of an equivalent ratio",
-     "text": [
-      "Equivalent ratios are made by multiplying (or dividing) both terms by the same number, just like equivalent fractions.",
-      "Find what the known term was multiplied by, then multiply the other term by the same number."
-     ],
-     "math": [
-      "Fill in the box: 12 : 11 = □ : 33. What number goes in the box?",
-      "33 ÷ 11 = 3: the terms were multiplied by 3",
-      "12 × 3 = 36"
-     ],
-     "role": "worked-example",
-     "instance": "gen:ajeqr:12,11,3,1"
-    },
-    {
-     "title": "Comparing two ratios, or deciding whether they are equivalent",
-     "text": [
-      "Ratios compare by multiplication. a : b and c : d are equivalent when a/b = c/d. The one with the larger fraction is the greater ratio.",
-      "Cross-multiply: compare a × d with b × c. Equal products mean equivalent ratios. Otherwise the larger product shows the greater ratio. Or write both with the same second term."
-     ],
-     "math": [
-      "Compare the ratios 1 : 9 and 4 : 36. Which statement is true?",
-      "First term of the first ratio × second term of the second: 1 × 36 = 36",
-      "Second term of the first ratio × first term of the second: 9 × 4 = 36",
-      "Cross-multiply: 36 and 36. They are equal, so the ratios are equivalent",
-      "So the answer is option C: 1 : 9 and 4 : 36 are equivalent"
-     ],
-     "role": "worked-example",
-     "instance": "gen:ajrcmp:1,9,4,36"
-    }
-   ],
-   "diagnostics": [
-    "gen:ajrat:7,6,50,1",
-    "gen:ajrat:5,12,75,1",
-    "gen:ajrat:9,11,4,0"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Make the units the same, then divide both numbers by their highest common factor."
-       ],
-       "math": [
-        "Write the ratio 132 : 48 in its simplest form.",
-        "The highest common factor of 132 and 48 is 12",
-        "First term ÷ HCF: 132 ÷ 12 = 11",
-        "Second term ÷ HCF: 48 ÷ 12 = 4",
-        "132 ÷ 12 : 48 ÷ 12 = 11:4"
-       ],
-       "widget": {
-        "type": "bars",
-        "labels": [
-         "first",
-         "second"
-        ],
-        "values": [
-         11,
-         4
-        ]
-       },
-       "role": "worked-example",
-       "instance": "gen:ajrat:11,4,12,0"
-      }
-     ],
-     "guided": "gen:ajrat:7,5,6,0",
-     "check": "gen:ajrat:7,10,14,0"
-    },
-    {
-     "id": "groups",
-     "title": "Equal groups",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Equal groups",
-       "text": [
-        "16 : 6 means 16 of one thing for every 6 of another.",
-        "Make groups of 2: 8 groups and 3 groups. So for every 8 of the first there are 3 of the second: 8 : 3."
-       ],
-       "math": [
-        "Write the ratio 16 : 6 in its simplest form.",
-        "The highest common factor of 16 and 6 is 2",
-        "First term ÷ HCF: 16 ÷ 2 = 8",
-        "Second term ÷ HCF: 6 ÷ 2 = 3",
-        "16 ÷ 2 : 6 ÷ 2 = 8:3"
-       ],
-       "role": "strategy",
-       "instance": "gen:ajrat:8,3,2,0",
-       "textFrom": "instance"
-      }
-     ],
-     "guided": "gen:ajrat:5,3,8,0",
-     "check": "gen:ajrat:2,3,4,0:mc"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:ajrat:10,3,6,0",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “Write the ratio 60 : 18 in its simplest form.” A common wrong answer is 3:10.",
-        "The ratio was written the other way round. The first quantity named comes first."
-       ],
-       "math": [
-        "Not 3:10, but 10:3"
-       ]
-      }
-     ],
-     "guided": "gen:ajrat:6,7,6,0",
-     "check": "gen:ajrat:9,2,12,0:mc"
-    }
-   ],
-   "practice": [
-    "gen:ajrat:11,12,75,1",
-    "gen:ajrat:12,5,13,0:mc",
-    "gen:ajrat:7,9,7,0",
-    "gen:ajeqr:10,4,2,1",
-    "gen:ajrcmp:9,10,1,12"
-   ],
-   "transfer": [
-    "gen:ajrat:1,8,8,0:w",
-    "gen:ajeqr:9,5,7,1:w",
-    "gen:ajrcmp:5,2,11,5:w"
-   ],
-   "retention": [
-    "gen:ajrat:10,9,6,0",
-    "gen:ajeqr:3,10,12,0:mc"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "ajrat",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "ajrat",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ajeqr",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ajrcmp",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "ajrat",
-    "seed": [
-     9,
-     5,
-     13,
-     0
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:ajrat:9,5,13,0",
-     "gen:ajrat:10,3,6,0",
-     "gen:ajrat:11,4,12,0"
     ]
    }
   },
@@ -59141,376 +60021,6 @@
    }
   },
   {
-   "competency": "MATH.algebra.polynomials",
-   "title": "Multiplying a binomial by a trinomial",
-   "chapter": [
-    {
-     "title": "Multiplying a binomial by a trinomial",
-     "text": [
-      "Multiplication distributes over addition: each term of the first bracket multiplies every term of the second, and when powers of x are multiplied their indices add."
-     ],
-     "math": [
-      "Multiply (3x + 1)(x² − 5x − 5) and simplify. Write the result as px³ + qx² + rx + s and give (p, q, r, s).",
-      "ax times the x² coefficient: 3 × 1 = 3",
-      "ax times the x coefficient: 3 × (−5) = −15",
-      "ax times the number term: 3 × (−5) = −15",
-      "Multiply this term by every term of the second bracket: 3x × (x² − 5x − 5) = 3x³ − 15x² − 15x",
-      "b times the x² coefficient: 1 × 1 = 1",
-      "b times the x coefficient: 1 × (−5) = −5",
-      "b times the number term: 1 × (−5) = −5",
-      "Multiply this term by every term of the second bracket: 1 × (x² − 5x − 5) = x² − 5x − 5",
-      "Add the two x² terms: −15 + 1 = −14",
-      "Add the two x terms: −15 + (−5) = −20",
-      "Add the two rows and collect like terms: the coefficients are (3, −14, −20, −5)"
-     ],
-     "tip": "x × x² was written as x² (and x × x as x); when you multiply, the powers add: x × x² = x³.",
-     "role": "concept",
-     "instance": "gen:alpmul:3,1,1,-5,-5"
-    },
-    {
-     "title": "The quotient when a cubic is divided by x − r",
-     "text": [
-      "Dividing by x − r leaves p(x) = (x − r) × quotient + remainder. Synthetic division finds the quotient's coefficients one at a time.",
-      "Write the coefficients of p(x) (0 for a missing power). Bring down the first. Multiply by r and add to the next, again and again. The last number is the remainder. The others are the quotient."
-     ],
-     "math": [
-      "Divide p(x) = 3x³ − 11x² + 3x + 22 by x − 2. What is the quotient?",
-      "Bring down the first coefficient: 3",
-      "Multiply the last number by r: 2 × 3 = 6",
-      "Add the next coefficient: −11 + 6 = −5",
-      "2 × 3 + −11 = −5",
-      "Multiply the last number by r: 2 × (−5) = −10",
-      "Add the next coefficient: 3 + (−10) = −7",
-      "2 × −5 + 3 = −7",
-      "Multiply the last number by r: 2 × (−7) = −14",
-      "Add the next coefficient: 22 + (−14) = 8",
-      "2 × −7 + 22 = 8: this last number is the remainder",
-      "The quotient is 3x² − 5x − 7"
-     ],
-     "role": "worked-example",
-     "instance": "gen:alpdiv:3,2,-5,-7,8"
-    },
-    {
-     "title": "Recognising and classifying polynomials",
-     "text": [
-      "A polynomial in x is a sum of terms a·xⁿ with n a whole number (0, 1, 2, …). Its degree is the highest power of x. By degree it is constant, linear, quadratic or cubic, and by its number of terms a monomial, binomial or trinomial.",
-      "Write each term as a power of x: 1/x is x⁻¹ and √x is x^½, so they are not allowed. Collect like terms, then read the highest power (the degree) and count the terms."
-     ],
-     "math": [
-      "By its number of terms (after collecting like terms), what kind of polynomial is 3x² − 7x?",
-      "Collect like terms and order by powers: 3x² − 7x",
-      "It has 2 as its number of terms: answer B"
-     ],
-     "role": "worked-example",
-     "instance": "gen:alpoly:3,9"
-    },
-    {
-     "title": "Degree and coefficients of a polynomial",
-     "text": [
-      "The degree of a monomial is the sum of the powers of its variables (in x²y³ the powers add up to five, so its degree is five). The degree of a polynomial is the highest degree of its terms. The coefficient of a power is the number multiplying it, with its sign.",
-      "Collect like terms. For each term add the powers of its letters. The largest such sum is the degree. For a coefficient, find the term with that power and read the number (and sign) in front; 0 if it is missing."
-     ],
-     "math": [
-      "What is the degree of the monomial −5y²z²?",
-      "Read the power of y: in −5y²z², it is 2",
-      "Read the power of z: in −5y²z², it is 2",
-      "Add the powers in this term: 2 + 2 = 4",
-      "The highest of the term degrees (4) is 4"
-     ],
-     "role": "worked-example",
-     "instance": "gen:alpdeg:2,53"
-    },
-    {
-     "title": "Adding and subtracting polynomials",
-     "text": [
-      "Only like terms (the same power of x) can be added. Subtracting a polynomial adds its negative, so every sign inside the bracket changes.",
-      "Remove the brackets (changing every sign of the second polynomial for subtraction), then collect the x³ terms, the x² terms, the x terms and the numbers."
-     ],
-     "math": [
-      "Simplify (−7x³ + 4x² + 8x) + (6x³ − 8x² − 5). Write the result as ax³ + bx² + cx + d and give (a, b, c, d).",
-      "The x³ coefficients: −7 + 6 = −1",
-      "The x² coefficients: 4 + (−8) = −4",
-      "Add the coefficients of each power: (−1, −4, 8, −5)"
-     ],
-     "role": "worked-example",
-     "instance": "gen:aladd:0,114"
-    },
-    {
-     "title": "The value of a polynomial and the zero of a linear polynomial",
-     "text": [
-      "The value of p(x) at x = t is what you get by putting t in place of x. A zero of p(x) is a value of x that makes p(x) = 0.",
-      "Substitute the number in brackets, work out the powers with their signs first, then multiply and add. For a zero of ax + b, solve ax + b = 0: x = −b/a."
-     ],
-     "math": [
-      "Find the value of p(x) = 4x² + 5x − 3 at x = 2, that is, p(2).",
-      "The power: 2 × 2 = 4",
-      "The term: 4 × 4 = 16",
-      "The term: 5 × 2 = 10",
-      "Add the terms: 16 + 10 = 26",
-      "Add the terms: 26 + (−3) = 23",
-      "Put x = 2 into 4x² + 5x − 3: 23"
-     ],
-     "role": "worked-example",
-     "instance": "gen:aleval:0,36"
-    },
-    {
-     "title": "Dividing a polynomial by a monomial",
-     "text": [
-      "Dividing a sum by a monomial divides each term separately: (A + B + C) ÷ m = A/m + B/m + C/m, and xᵃ ÷ xᵇ = xᵃ⁻ᵇ.",
-      "Split the division into one division per term. Divide the coefficients and subtract the powers of x."
-     ],
-     "math": [
-      "Divide 42x⁵ − 42x⁴ + 21x³ by 7x³. Write the quotient as px² + qx + r and give (p, q, r).",
-      "The x² coefficient: 42 ÷ 7 = 6",
-      "The x coefficient: −42 ÷ 7 = −6",
-      "The number term: 21 ÷ 7 = 3",
-      "Divide each term by 7x³: subtract the powers and divide the coefficients: 6x² − 6x + 3",
-      "So (p, q, r) = (6, −6, 3)"
-     ],
-     "role": "worked-example",
-     "instance": "gen:almono:7,3,6,-6,3,0"
-    },
-    {
-     "title": "The division algorithm with a non-monic or quadratic divisor",
-     "text": [
-      "For any polynomials p(x) and d(x) ≠ 0 there are a quotient q(x) and a remainder r(x) with p(x) = d(x)q(x) + r(x) and deg r < deg d (the division algorithm).",
-      "Long division: divide the leading term of what is left by the leading term of d(x), multiply d(x) by it, subtract, and repeat until the degree of what is left is less than that of d(x). For Ax + B, synthetic division at x = −B/A gives A times the quotient."
-     ],
-     "math": [
-      "Divide p(x) = x³ − 9x² + 25x − 6 by x² − 4x + 2. Write p(x) = (x² − 4x + 2) × q(x) + r(x), where q(x) = ax + b and r(x) = cx + d. Give (a, b, c, d).",
-      "Next quotient coefficient: 1 ÷ 1 = 1",
-      "A times the first quotient term: −4 × 1 = −4",
-      "Take it away from the coefficient above: −9 − (−4) = −5",
-      "Next quotient coefficient: −5 ÷ 1 = −5",
-      "B times the first quotient term: 2 × 1 = 2",
-      "Take it away from the coefficient above: 25 − 2 = 23",
-      "A times the second quotient term: −4 × (−5) = 20",
-      "Take it away from the coefficient above: 23 − 20 = 3",
-      "B times the second quotient term: 2 × (−5) = −10",
-      "Take it away from the coefficient above: −6 − (−10) = 4",
-      "What is left is the remainder: 3x + 4",
-      "The quotient is x − 5 and the remainder is 3x + 4, so (a, b, c, d) = (1, −5, 3, 4)"
-     ],
-     "role": "worked-example",
-     "instance": "gen:alldiv:1,-4,2,1,-5,3,4"
-    }
-   ],
-   "diagnostics": [
-    "gen:alpmul:4,-2,1,5,5",
-    "gen:alpmul:4,-5,2,-2,5",
-    "gen:alpmul:2,-5,3,-2,-5"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Multiply the second bracket by ax, then by b. Write the two rows under each other, power below power, and add like terms."
-       ],
-       "math": [
-        "Multiply (3x − 2)(2x² − 2x + 6) and simplify. Write the result as px³ + qx² + rx + s and give (p, q, r, s).",
-        "ax times the x² coefficient: 3 × 2 = 6",
-        "ax times the x coefficient: 3 × (−2) = −6",
-        "ax times the number term: 3 × 6 = 18",
-        "Multiply this term by every term of the second bracket: 3x × (2x² − 2x + 6) = 6x³ − 6x² + 18x",
-        "b times the x² coefficient: −2 × 2 = −4",
-        "b times the x coefficient: −2 × (−2) = 4",
-        "b times the number term: −2 × 6 = −12",
-        "Multiply this term by every term of the second bracket: −2 × (2x² − 2x + 6) = −4x² + 4x − 12",
-        "Add the two x² terms: −6 + (−4) = −10",
-        "Add the two x terms: 18 + 4 = 22",
-        "Add the two rows and collect like terms: the coefficients are (6, −10, 22, −12)"
-       ],
-       "role": "worked-example",
-       "instance": "gen:alpmul:3,-2,2,-2,6"
-      }
-     ],
-     "guided": "gen:alpmul:2,-3,2,3,-6",
-     "check": "gen:alpmul:1,2,1,1,4"
-    },
-    {
-     "id": "grid",
-     "title": "Use a multiplication grid",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Use a multiplication grid",
-       "text": [
-        "Draw a grid with ax and b down the side and cx², dx and e along the top.",
-        "Fill each cell with the product of its row and column, then add the cells on each diagonal (they hold the same power of x)."
-       ],
-       "math": [
-        "Multiply (x − 2)(2x² − x + 3) and simplify. Write the result as px³ + qx² + rx + s and give (p, q, r, s).",
-        "ax times the x² coefficient: 1 × 2 = 2",
-        "ax times the x coefficient: 1 × (−1) = −1",
-        "ax times the number term: 1 × 3 = 3",
-        "Multiply this term by every term of the second bracket: x × (2x² − x + 3) = 2x³ − x² + 3x",
-        "b times the x² coefficient: −2 × 2 = −4",
-        "b times the x coefficient: −2 × (−1) = 2",
-        "b times the number term: −2 × 3 = −6",
-        "Multiply this term by every term of the second bracket: −2 × (2x² − x + 3) = −4x² + 2x − 6",
-        "Add the two x² terms: −1 + (−4) = −5",
-        "Add the two x terms: 3 + 2 = 5",
-        "Add the two rows and collect like terms: the coefficients are (2, −5, 5, −6)"
-       ],
-       "widget": {
-        "type": "table",
-        "head": [
-         "×",
-         "2x²",
-         "−x",
-         "3"
-        ],
-        "rows": [
-         [
-          "x",
-          "2x³",
-          "−x²",
-          "3x"
-         ],
-         [
-          "−2",
-          "−4x²",
-          "2x",
-          "−6"
-         ]
-        ]
-       },
-       "role": "strategy",
-       "instance": "gen:alpmul:1,-2,2,-1,3"
-      }
-     ],
-     "guided": "gen:alpmul:2,3,3,-4,1",
-     "check": "gen:alpmul:2,2,1,-2,4:mc"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:alpmul:1,-5,1,-1,3",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “Multiply (x − 5)(x² − x + 3) and simplify. Write the result as px³ + qx² + rx + s and give (p, q, r, s).” A common wrong answer is (0, −4, 7, −15).",
-        "x × x² was written as x² (and x × x as x). When you multiply, the powers add: x × x² = x³."
-       ],
-       "math": [
-        "Not (0, −4, 7, −15), but (1, −6, 8, −15)"
-       ]
-      }
-     ],
-     "guided": "gen:alpmul:3,-3,2,-2,4",
-     "check": "gen:alpmul:4,6,3,5,-6:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Simplify linear expressions. If a step is slow, practise that skill first."
-       ]
-      }
-     ],
-     "guided": "gen:alpmul:2,-6,2,2,-5",
-     "check": "gen:alpmul:2,1,2,-3,4"
-    }
-   ],
-   "practice": [
-    "gen:alpmul:2,2,3,-4,-1",
-    "gen:alpmul:3,-3,2,-4,6:mc",
-    "gen:alpmul:3,-5,1,5,2",
-    "gen:alpdiv:2,1,-2,-4,4",
-    "gen:alpoly:3,8",
-    "gen:alpdeg:2,23",
-    "gen:aladd:1,76",
-    "gen:aleval:0,31",
-    "gen:almono:9,3,6,-6,-4,0",
-    "gen:alldiv:1,3,-1,2,4,5,2"
-   ],
-   "transfer": [
-    "gen:alpmul:4,2,2,3,3:w",
-    "gen:alpmul:3,5,2,4,6:w"
-   ],
-   "retention": [
-    "gen:alpmul:4,-6,2,-2,1",
-    "gen:alpdiv:2,4,0,-7,8:mc"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "alpmul",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "alpmul",
-     "version": "1.0.0"
-    },
-    {
-     "family": "alpdiv",
-     "version": "1.0.0"
-    },
-    {
-     "family": "alpoly",
-     "version": "1.0.0"
-    },
-    {
-     "family": "alpdeg",
-     "version": "1.0.0"
-    },
-    {
-     "family": "aladd",
-     "version": "1.0.0"
-    },
-    {
-     "family": "aleval",
-     "version": "1.0.0"
-    },
-    {
-     "family": "almono",
-     "version": "1.0.0"
-    },
-    {
-     "family": "alldiv",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "alpmul",
-    "seed": [
-     3,
-     1,
-     1,
-     -5,
-     -5
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:alpmul:3,1,1,-5,-5",
-     "gen:alpmul:1,-5,1,-1,3",
-     "gen:alpmul:3,-2,2,-2,6"
-    ]
-   }
-  },
-  {
    "competency": "MATH.algebra.factor-theorem",
    "title": "The remainder theorem",
    "chapter": [
@@ -63151,217 +63661,6 @@
      "gen:angarr:9,4,2,1",
      "gen:angarr:9,8,4,3",
      "gen:angarr:9,6,4,3"
-    ]
-   }
-  },
-  {
-   "competency": "MATH.reasoning.model-selection",
-   "title": "Modelling with a pair of linear equations",
-   "chapter": [
-    {
-     "title": "Modelling with a pair of linear equations",
-     "text": [
-      "Two unknown prices and two facts about them: each fact is one linear equation, and the pair that makes both true is the answer."
-     ],
-     "math": [
-      "For a school play, 3 children's tickets and 2 adult tickets cost ₹163, and 1 child's ticket and 4 adult tickets cost ₹241. Let a child's ticket cost ₹x and an adult's ticket ₹y. Write two equations, solve them, and give the answer as (x, y).",
-      "Translate the two conditions: 3x + 2y = 163 and 1x + 4y = 241",
-      "Make the x coefficients equal: 3 × 1 = 3",
-      "Scale the first y coefficient: 1 × 2 = 2",
-      "Scale the first right side: 1 × 163 = 163",
-      "Scale the second y coefficient: 3 × 4 = 12",
-      "Scale the second right side: 3 × 241 = 723",
-      "Subtract the y coefficients: 2 − 12 = −10",
-      "Subtract the right sides: 163 − 723 = −560",
-      "Subtract the scaled equations to remove x: −10y = −560",
-      "Divide to find y: −560 ÷ (−10) = 56",
-      "Substitute y into the first equation: 2 × 56 = 112",
-      "Take away the known part: 163 − 112 = 51",
-      "Divide to find x: 51 ÷ 3 = 17",
-      "Write x first and y second: (17, 56)"
-     ],
-     "tip": "The two values were written the wrong way round; the question asks for (x, y): the child's ticket first.",
-     "role": "concept",
-     "instance": "gen:anpair:17,56,2"
-    },
-    {
-     "title": "Modelling with a quadratic and rejecting the impossible root",
-     "text": [
-      "Call the width x. Then the length is x + d and the area condition is x(x + d) = A, a quadratic. A quadratic has two roots, but only a positive width fits a real plot.",
-      "Write x² + dx − A = 0, factorise (two numbers with product −A and sum d) or use the formula, then reject the root that cannot be a length."
-     ],
-     "math": [
-      "The length of a rectangular plot is 8 m more than its width, and its area is 240 m². Form a quadratic equation and find the width of the plot in metres.",
-      "Width x, length x + 8: x(x + 8) = 240, so x² + 8x − 240 = 0",
-      "The roots are 12, −20",
-      "−20 is not a possible width, so the width is 12 m"
-     ]
-    }
-   ],
-   "diagnostics": [
-    "gen:anpair:8,21,1",
-    "gen:anpair:7,15,3",
-    "gen:anpair:7,35,3"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "The method",
-       "text": [
-        "Name the unknowns, write one equation per fact, eliminate one unknown (multiply so its coefficients match, then subtract), solve, substitute back, and check both facts."
-       ],
-       "math": [
-        "For a school play, 1 child's ticket and 2 adult tickets cost ₹47, and 3 children's tickets and 1 adult ticket cost ₹91. Let a child's ticket cost ₹x and an adult's ticket ₹y. Write two equations, solve them, and give the answer as (x, y).",
-        "Translate the two conditions: 1x + 2y = 47 and 3x + 1y = 91",
-        "Make the x coefficients equal: 1 × 3 = 3",
-        "Scale the first y coefficient: 3 × 2 = 6",
-        "Scale the first right side: 3 × 47 = 141",
-        "Scale the second y coefficient: 1 × 1 = 1",
-        "Scale the second right side: 1 × 91 = 91",
-        "Subtract the y coefficients: 6 − 1 = 5",
-        "Subtract the right sides: 141 − 91 = 50",
-        "Subtract the scaled equations to remove x: 5y = 50",
-        "Divide to find y: 50 ÷ 5 = 10",
-        "Substitute y into the first equation: 2 × 10 = 20",
-        "Take away the known part: 47 − 20 = 27",
-        "Divide to find x: 27 ÷ 1 = 27",
-        "Write x first and y second: (27, 10)"
-       ],
-       "role": "worked-example",
-       "instance": "gen:anpair:27,10,1"
-      }
-     ],
-     "guided": "gen:anpair:26,54,3",
-     "check": "gen:anpair:15,16,3"
-    },
-    {
-     "id": "substitute",
-     "title": "Substitution",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Substitution",
-       "text": [
-        "From the equation with a coefficient 1, write one unknown in terms of the other.",
-        "Put it into the other equation, solve, and check both facts with the prices."
-       ],
-       "math": [
-        "For a school play, 3 children's tickets and 2 adult tickets cost ₹143, and 1 child's ticket and 4 adult tickets cost ₹141. Let a child's ticket cost ₹x and an adult's ticket ₹y. Write two equations, solve them, and give the answer as (x, y).",
-        "Translate the two conditions: 3x + 2y = 143 and 1x + 4y = 141",
-        "Make the x coefficients equal: 3 × 1 = 3",
-        "Scale the first y coefficient: 1 × 2 = 2",
-        "Scale the first right side: 1 × 143 = 143",
-        "Scale the second y coefficient: 3 × 4 = 12",
-        "Scale the second right side: 3 × 141 = 423",
-        "Subtract the y coefficients: 2 − 12 = −10",
-        "Subtract the right sides: 143 − 423 = −280",
-        "Subtract the scaled equations to remove x: −10y = −280",
-        "Divide to find y: −280 ÷ (−10) = 28",
-        "Substitute y into the first equation: 2 × 28 = 56",
-        "Take away the known part: 143 − 56 = 87",
-        "Divide to find x: 87 ÷ 3 = 29",
-        "Write x first and y second: (29, 28)"
-       ],
-       "role": "strategy",
-       "instance": "gen:anpair:29,28,2"
-      }
-     ],
-     "guided": "gen:anpair:9,22,4",
-     "check": "gen:anpair:7,35,0:mc"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:anpair:15,50,0",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “For a school play, 2 children's tickets and 3 adult tickets cost ₹180, and 3 children's tickets and 1 adult ticket cost ₹95. Let a child's ticket cost ₹x and an adult's ticket ₹y. Write two equations, solve them, and give the answer as (x, y).” A common wrong answer is (50, 15).",
-        "The two values were written the wrong way round. The question asks for (x, y): the child's ticket first."
-       ],
-       "math": [
-        "Not (50, 15), but (15, 50)"
-       ]
-      }
-     ],
-     "guided": "gen:anpair:26,23,3",
-     "check": "gen:anpair:18,44,4:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Use multiplication facts; Multiply multi-digit numbers; Solve linear equations; Divide multi-digit numbers. If a step is slow, practise that skill first.",
-        "Then the method is: Name the unknowns, write one equation per fact, eliminate one unknown (multiply so its coefficients match, then subtract), solve, substitute back, and check both facts."
-       ]
-      }
-     ],
-     "guided": "gen:anpair:9,15,0",
-     "check": "gen:anpair:12,40,2"
-    }
-   ],
-   "practice": [
-    "gen:anpair:21,38,3",
-    "gen:anpair:26,30,4:mc",
-    "gen:anpair:13,38,0",
-    "gen:anquad:12,9"
-   ],
-   "transfer": [
-    "gen:anpair:27,57,0:w",
-    "gen:anquad:23,11:w"
-   ],
-   "retention": [
-    "gen:anpair:14,31,3",
-    "gen:anquad:25,10:mc"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "anpair",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "anpair",
-     "version": "1.0.0"
-    },
-    {
-     "family": "anquad",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2",
-    "family": "anpair",
-    "seed": [
-     17,
-     56,
-     2
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:anpair:17,56,2",
-     "gen:anpair:15,50,0",
-     "gen:anpair:27,10,1"
     ]
    }
   },

@@ -4891,28 +4891,27 @@
    "chapter": [
     {
      "title": "Two sets of equal distances",
+     "role": "concept",
+     "instance": "gen:cnbis:2,0,0",
      "text": [
-      "The perpendicular bisector of AB is the set of all points the same distance from A and from B.",
-      "The bisector of an angle is the set of all points the same distance from its two arms.",
-      "Both constructions find two such points with the compasses and join them."
-     ],
-     "math": [
-      "P on the perpendicular bisector of AB  ⇔  PA = PB",
-      "P on the bisector of ∠XOY  ⇔  P is equally far from OX and OY"
+      "The perpendicular bisector of a line AB cuts it into two equal halves and meets it at a right angle. Every point on it is the same distance from A as from B.",
+      "The bisector of an angle cuts the angle into two equal angles. Every point on it is the same distance from the two arms.",
+      "Both constructions use compasses to find points that are the same distance from two places, and then join them with a ruler."
      ]
     },
     {
      "title": "Worked: the perpendicular bisector of AB = 6 cm",
+     "role": "concept",
+     "instance": "gen:cnbis:2,0,0",
      "text": [
-      "Each step says what you do and, after the dash, why."
+      "Each step says what you do and, after the dash, why.",
+      "Why the line PQ is the perpendicular bisector: fold the paper so that A lands exactly on B. The fold line goes through P and Q, because each is as far from A as from B. A fold that puts A on B cuts AB into two equal halves and makes a right angle with it."
      ],
      "math": [
-      "1. With centres A and B and radius r > 3 cm, draw arcs above and below AB, crossing at P and Q. — r > ½AB, so the arcs cross.",
-      "2. PA = PB = r and QA = QB = r. — Equal radii.",
-      "3. Join PQ, cutting AB at M. — The line through two points equally far from A and B.",
-      "4. △PAQ ≅ △PBQ (SSS: PA = PB, QA = QB, PQ common), so ∠APM = ∠BPM. — CPCT",
-      "5. △APM ≅ △BPM (SAS: PA = PB, ∠APM = ∠BPM, PM common), so AM = BM and ∠AMP = ∠BMP. — CPCT",
-      "6. ∠AMP + ∠BMP = 180° and they are equal, so each is 90°. — Linear pair"
+      "1. Open the compasses to 4 cm, more than half of 6 cm (which is 3 cm). With centre A, draw arcs above and below AB. — The arcs must reach past the middle of AB to cross.",
+      "2. Keep the same radius. With centre B, draw arcs that cross the first ones at P and Q. — PA = PB = 4 cm and QA = QB = 4 cm.",
+      "3. Join PQ. It cuts AB at M. — P and Q are each the same distance from A and from B.",
+      "4. Check: AM = MB = 3 cm, and the angle at M is 90°."
      ],
      "tip": "If the radius is half of AB or less, the arcs do not cross and there is nothing to join.",
      "widget": {
@@ -5100,14 +5099,179 @@
      }
     },
     {
-     "title": "Worked: bisecting an angle at O",
-     "text": [],
-     "math": [
-      "1. With centre O, draw an arc cutting the arms at P and Q. — OP = OQ",
-      "2. With centres P and Q and one radius, draw arcs meeting at R inside the angle. — PR = QR",
-      "3. Join OR. — △OPR ≅ △OQR (SSS, OR common), so ∠POR = ∠QOR by CPCT."
+     "title": "Worked: bisecting an angle of 150°",
+     "role": "concept",
+     "instance": "gen:cnbis:0,0,7",
+     "text": [
+      "Each step says what you do and, after the dash, why.",
+      "Triangles OPR and OQR have the same three sides, so they are the same shape and size: one fits exactly on top of the other. So their angles at O are equal.",
+      "A common slip is to give the whole angle instead of half of it. The bisector makes half of 150°, which is 75°, with each arm."
      ],
-     "tip": "In step 2 the two arcs must have the same radius; otherwise R is not equally far from P and Q."
+     "math": [
+      "1. With centre O, draw an arc that cuts the arms at P and Q. — OP = OQ.",
+      "2. With centres P and Q and the same radius, draw arcs that meet at R inside the angle. — PR = QR.",
+      "3. Join OR. — OR is a side of both triangles OPR and OQR, so the two triangles have the same three sides, and ∠POR = ∠QOR.",
+      "4. Each half is 150° ÷ 2 = 75°."
+     ],
+     "tip": "In step 2 the two arcs must have the same radius; otherwise R is not the same distance from P and Q.",
+     "widget": {
+      "type": "diagram",
+      "w": 300,
+      "h": 200,
+      "says": "An angle of 150° at O. An arc from O cuts the arms at P and Q; equal arcs from P and Q meet at R; OR is the bisector.",
+      "parts": [
+       {
+        "p": "segment",
+        "from": [
+         150,
+         170
+        ],
+        "to": [
+         290,
+         170
+        ]
+       },
+       {
+        "p": "segment",
+        "from": [
+         150,
+         170
+        ],
+        "to": [
+         28.76,
+         100.0
+        ]
+       },
+       {
+        "p": "arc",
+        "at": [
+         150,
+         170
+        ],
+        "r": 70,
+        "from": -8,
+        "to": 158
+       },
+       {
+        "p": "arc",
+        "at": [
+         220,
+         170.0
+        ],
+        "r": 80,
+        "from": 118.69,
+        "to": 146.69
+       },
+       {
+        "p": "arc",
+        "at": [
+         89.38,
+         135.0
+        ],
+        "r": 80,
+        "from": 3.31,
+        "to": 31.31
+       },
+       {
+        "p": "segment",
+        "from": [
+         150,
+         170
+        ],
+        "to": [
+         220,
+         170.0
+        ],
+        "ticks": 1
+       },
+       {
+        "p": "segment",
+        "from": [
+         150,
+         170
+        ],
+        "to": [
+         89.38,
+         135.0
+        ],
+        "ticks": 1
+       },
+       {
+        "p": "segment",
+        "from": [
+         220,
+         170.0
+        ],
+        "to": [
+         165.76,
+         111.2
+        ],
+        "dashed": true,
+        "ticks": 2
+       },
+       {
+        "p": "segment",
+        "from": [
+         89.38,
+         135.0
+        ],
+        "to": [
+         165.76,
+         111.2
+        ],
+        "dashed": true,
+        "ticks": 2
+       },
+       {
+        "p": "segment",
+        "from": [
+         150,
+         170
+        ],
+        "to": [
+         176.11,
+         72.56
+        ],
+        "accent": true
+       },
+       {
+        "p": "point",
+        "at": [
+         150,
+         170
+        ],
+        "label": "O",
+        "side": "sw"
+       },
+       {
+        "p": "point",
+        "at": [
+         220,
+         170.0
+        ],
+        "label": "P",
+        "side": "s"
+       },
+       {
+        "p": "point",
+        "at": [
+         89.38,
+         135.0
+        ],
+        "label": "Q",
+        "side": "w"
+       },
+       {
+        "p": "point",
+        "at": [
+         165.76,
+         111.2
+        ],
+        "label": "R",
+        "side": "ne"
+       }
+      ]
+     }
     }
    ],
    "diagnostics": [
@@ -5117,21 +5281,342 @@
    "strategies": [
     {
      "id": "why_it_works",
-     "title": "Why it works: congruent triangles",
+     "title": "Why it works: equal lengths",
      "kind": "conceptual",
      "needs": [],
      "screens": [
       {
-       "title": "Every arc is a pair of equal lengths",
+       "title": "Why the arcs must cross",
+       "role": "strategy",
+       "instance": "gen:cnbis:2,0,0",
        "text": [
-        "Write down every pair of equal lengths the compasses gave you. Then look for two triangles that use them. In both bisector constructions, SSS gives the congruence, and CPCT gives the equal angles."
+        "To bisect AB = 6 cm, draw arcs of the same radius from A and from B. Every point on an arc is one radius away from its centre.",
+        "Half of AB is 3 cm. With a radius of 4 cm, which is more than 3 cm, the arcs reach past the middle and cross twice: at P above AB and at Q below it.",
+        "P is on both arcs, so PA = PB = 4 cm. Q is too. Any point the same distance from A and from B lies on the fold line that puts A onto B, and that line cuts AB in half at a right angle. So the line through P and Q is the perpendicular bisector.",
+        "A common slip is to think the arcs should meet at the middle of AB, with a radius of exactly 3 cm. Then they only touch at one point, and one point is not enough to draw a line."
        ],
        "math": [
-        "Angle bisector: OP = OQ, PR = QR, OR common  ⇒  △OPR ≅ △OQR (SSS)  ⇒  ∠POR = ∠QOR"
-       ]
+        "Half of AB: 6 ÷ 2 = 3 cm",
+        "Radius 4 cm, more than 3 cm: the arcs cross at P and Q",
+        "PA = PB = 4 cm and QA = QB = 4 cm",
+        "Radius 3 cm: the arcs only touch at the middle",
+        "Radius 2 cm: the arcs do not meet"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 320,
+        "h": 220,
+        "says": "AB of 6 cm. Arcs of radius 4 cm from A and from B cross at P above AB and Q below it; PQ is joined.",
+        "parts": [
+         {
+          "p": "segment",
+          "from": [
+           83.47,
+           110
+          ],
+          "to": [
+           236.53,
+           110
+          ]
+         },
+         {
+          "p": "arc",
+          "at": [
+           83.47,
+           110
+          ],
+          "r": 102.04,
+          "from": 27.409622109270856,
+          "to": 55.409622109270856,
+          "accent": false
+         },
+         {
+          "p": "arc",
+          "at": [
+           83.47,
+           110
+          ],
+          "r": 102.04,
+          "from": -55.409622109270856,
+          "to": -27.409622109270856,
+          "accent": false
+         },
+         {
+          "p": "arc",
+          "at": [
+           236.53,
+           110
+          ],
+          "r": 102.04,
+          "from": 124.59037789072914,
+          "to": 152.59037789072914,
+          "accent": false
+         },
+         {
+          "p": "arc",
+          "at": [
+           236.53,
+           110
+          ],
+          "r": 102.04,
+          "from": -152.59037789072914,
+          "to": -124.59037789072914,
+          "accent": false
+         },
+         {
+          "p": "segment",
+          "from": [
+           160,
+           42.51
+          ],
+          "to": [
+           160,
+           177.49
+          ],
+          "accent": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           83.47,
+           110
+          ],
+          "to": [
+           160,
+           42.51
+          ],
+          "dashed": true
+         },
+         {
+          "p": "segment",
+          "from": [
+           236.53,
+           110
+          ],
+          "to": [
+           160,
+           42.51
+          ],
+          "dashed": true
+         },
+         {
+          "p": "point",
+          "at": [
+           83.47,
+           110
+          ],
+          "label": "A",
+          "side": "w"
+         },
+         {
+          "p": "point",
+          "at": [
+           236.53,
+           110
+          ],
+          "label": "B",
+          "side": "e"
+         },
+         {
+          "p": "point",
+          "at": [
+           160,
+           42.51
+          ],
+          "label": "P",
+          "side": "e"
+         },
+         {
+          "p": "point",
+          "at": [
+           160,
+           177.49
+          ],
+          "label": "Q",
+          "side": "e"
+         }
+        ]
+       }
+      },
+      {
+       "title": "Why the angle bisector works",
+       "role": "strategy",
+       "instance": "gen:cnbis:0,0,5",
+       "text": [
+        "To bisect an angle at O, draw an arc from O that cuts the arms at P and Q. So OP = OQ.",
+        "Then draw two arcs of the same radius from P and from Q. They meet at R, so PR = QR.",
+        "Join OR. Triangles OPR and OQR have all three sides equal: OP = OQ, PR = QR, and OR is a side of both. Two triangles with the same three sides are the same shape and size: one fits exactly on top of the other. Such triangles are called congruent, and this reason is written SSS (side, side, side).",
+        "So the angles at O match: ∠POR = ∠QOR. OR cuts the angle into two equal halves. For an angle of 120°, each half is 60°."
+       ],
+       "math": [
+        "OP = OQ (one arc from O)",
+        "PR = QR (the same radius from P and Q)",
+        "OR is a side of both triangles",
+        "Same three sides (SSS): △OPR and △OQR are congruent",
+        "So ∠POR = ∠QOR",
+        "120° ÷ 2 = 60°"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 300,
+        "h": 200,
+        "says": "An angle of 120° at O. An arc from O cuts the arms at P and Q (OP = OQ); arcs of the same radius from P and Q meet at R (PR = QR); OR is the bisector.",
+        "parts": [
+         {
+          "p": "segment",
+          "from": [
+           130,
+           170
+          ],
+          "to": [
+           290,
+           170
+          ]
+         },
+         {
+          "p": "segment",
+          "from": [
+           130,
+           170
+          ],
+          "to": [
+           50.0,
+           31.44
+          ]
+         },
+         {
+          "p": "arc",
+          "at": [
+           130,
+           170
+          ],
+          "r": 80,
+          "from": -8,
+          "to": 128
+         },
+         {
+          "p": "arc",
+          "at": [
+           210,
+           170.0
+          ],
+          "r": 90,
+          "from": 96.34,
+          "to": 124.34
+         },
+         {
+          "p": "arc",
+          "at": [
+           90.0,
+           100.72
+          ],
+          "r": 90,
+          "from": -4.34,
+          "to": 23.66
+         },
+         {
+          "p": "segment",
+          "from": [
+           130,
+           170
+          ],
+          "to": [
+           210,
+           170.0
+          ],
+          "ticks": 1
+         },
+         {
+          "p": "segment",
+          "from": [
+           130,
+           170
+          ],
+          "to": [
+           90.0,
+           100.72
+          ],
+          "ticks": 1
+         },
+         {
+          "p": "segment",
+          "from": [
+           210,
+           170.0
+          ],
+          "to": [
+           178.72,
+           85.61
+          ],
+          "dashed": true,
+          "ticks": 2
+         },
+         {
+          "p": "segment",
+          "from": [
+           90.0,
+           100.72
+          ],
+          "to": [
+           178.72,
+           85.61
+          ],
+          "dashed": true,
+          "ticks": 2
+         },
+         {
+          "p": "segment",
+          "from": [
+           130,
+           170
+          ],
+          "to": [
+           198.72,
+           50.97
+          ],
+          "accent": true
+         },
+         {
+          "p": "point",
+          "at": [
+           130,
+           170
+          ],
+          "label": "O",
+          "side": "sw"
+         },
+         {
+          "p": "point",
+          "at": [
+           210,
+           170.0
+          ],
+          "label": "P",
+          "side": "s"
+         },
+         {
+          "p": "point",
+          "at": [
+           90.0,
+           100.72
+          ],
+          "label": "Q",
+          "side": "w"
+         },
+         {
+          "p": "point",
+          "at": [
+           178.72,
+           85.61
+          ],
+          "label": "R",
+          "side": "ne"
+         }
+        ]
+       }
       }
      ],
-     "guided": "wm-bis-g1",
+     "guided": "gen:cnbis:0,1,3",
      "check": "wm-bis-c1"
     },
     {
@@ -5141,23 +5626,351 @@
      "needs": [],
      "screens": [
       {
-       "title": "Build angles from 60° and 90°",
+       "title": "60°: an equilateral triangle",
+       "role": "strategy",
+       "instance": "gen:cnbis:0,0,3",
        "text": [
-        "60° comes from an equilateral triangle (same radius twice). 90° comes from a perpendicular. Bisecting halves any angle you can make."
+        "Draw a ray from O. With the compasses at O, draw a big arc that cuts the ray at P.",
+        "Keep the same radius. Put the compasses at P and draw an arc that cuts the first arc at Q. Join OQ.",
+        "OP, PQ and OQ are all one radius long, so triangle OPQ is equilateral. Its three angles are equal and add up to 180°, so each is 180° ÷ 3 = 60°.",
+        "To make 30°, bisect the 60° angle: 60° ÷ 2 = 30°."
        ],
        "math": [
-        "90° — perpendicular at a point",
-        "45° — bisect 90°",
-        "60° — equal radius twice along an arc",
-        "30° — bisect 60°",
-        "120° — step the same radius twice round the arc",
-        "135° — 90° + 45°"
+        "OP = PQ = OQ (one radius)",
+        "180° ÷ 3 = 60°",
+        "∠POQ = 60°",
+        "60° ÷ 2 = 30°"
        ],
-       "tip": "Say which angle in your figure is the one asked for: bisecting a right angle makes 45° on one side and 135° with the other ray."
+       "widget": {
+        "type": "diagram",
+        "w": 300,
+        "h": 200,
+        "says": "A ray from O. An arc centred at O cuts it at P; an arc of the same radius centred at P cuts the first arc at Q. OP, PQ and OQ are equal, so the angle at O is 60°.",
+        "parts": [
+         {
+          "p": "segment",
+          "from": [
+           50,
+           180
+          ],
+          "to": [
+           290,
+           180
+          ]
+         },
+         {
+          "p": "segment",
+          "from": [
+           50,
+           180
+          ],
+          "to": [
+           140.0,
+           24.12
+          ]
+         },
+         {
+          "p": "arc",
+          "at": [
+           50,
+           180
+          ],
+          "r": 120,
+          "from": -6,
+          "to": 72
+         },
+         {
+          "p": "arc",
+          "at": [
+           170,
+           180
+          ],
+          "r": 120,
+          "from": 106,
+          "to": 134
+         },
+         {
+          "p": "segment",
+          "from": [
+           50,
+           180
+          ],
+          "to": [
+           170,
+           180
+          ],
+          "ticks": 1
+         },
+         {
+          "p": "segment",
+          "from": [
+           50,
+           180
+          ],
+          "to": [
+           110.0,
+           76.08
+          ],
+          "ticks": 1
+         },
+         {
+          "p": "segment",
+          "from": [
+           170,
+           180
+          ],
+          "to": [
+           110.0,
+           76.08
+          ],
+          "dashed": true,
+          "ticks": 1
+         },
+         {
+          "p": "point",
+          "at": [
+           50,
+           180
+          ],
+          "label": "O",
+          "side": "sw"
+         },
+         {
+          "p": "point",
+          "at": [
+           170,
+           180
+          ],
+          "label": "P",
+          "side": "s"
+         },
+         {
+          "p": "point",
+          "at": [
+           110.0,
+           76.08
+          ],
+          "label": "Q",
+          "side": "nw"
+         },
+         {
+          "p": "text",
+          "at": [
+           92,
+           168
+          ],
+          "s": "60°"
+         }
+        ]
+       }
+      },
+      {
+       "title": "90°: half of a straight line",
+       "role": "strategy",
+       "instance": "gen:cnbis:0,0,4",
+       "text": [
+        "A straight line at O is an angle of 180°. Bisect it to make 90°.",
+        "Put the compasses at O and mark P and Q on the line, one on each side, the same distance from O.",
+        "Open the compasses wider. Draw arcs from P and from Q that cross at R above O, and join OR. R is the same distance from P and Q, so OR is the perpendicular bisector of PQ: ∠ROQ = 180° ÷ 2 = 90°.",
+        "To make 45°, bisect the 90° angle: 90° ÷ 2 = 45°."
+       ],
+       "math": [
+        "OP = OQ",
+        "PR = QR",
+        "180° ÷ 2 = 90°",
+        "90° ÷ 2 = 45°"
+       ],
+       "widget": {
+        "type": "diagram",
+        "w": 320,
+        "h": 200,
+        "says": "A straight line with O on it. P and Q are on the line, the same distance from O. Arcs of the same radius from P and Q cross at R above O; OR stands at a right angle to the line.",
+        "parts": [
+         {
+          "p": "segment",
+          "from": [
+           30,
+           180
+          ],
+          "to": [
+           290,
+           180
+          ]
+         },
+         {
+          "p": "arc",
+          "at": [
+           160,
+           180
+          ],
+          "r": 70,
+          "from": -12,
+          "to": 12
+         },
+         {
+          "p": "arc",
+          "at": [
+           160,
+           180
+          ],
+          "r": 70,
+          "from": 168,
+          "to": 192
+         },
+         {
+          "p": "arc",
+          "at": [
+           90,
+           180
+          ],
+          "r": 100,
+          "from": 31,
+          "to": 61
+         },
+         {
+          "p": "arc",
+          "at": [
+           230,
+           180
+          ],
+          "r": 100,
+          "from": 119,
+          "to": 149
+         },
+         {
+          "p": "segment",
+          "from": [
+           90,
+           180
+          ],
+          "to": [
+           160,
+           108.59
+          ],
+          "dashed": true,
+          "ticks": 2
+         },
+         {
+          "p": "segment",
+          "from": [
+           230,
+           180
+          ],
+          "to": [
+           160,
+           108.59
+          ],
+          "dashed": true,
+          "ticks": 2
+         },
+         {
+          "p": "segment",
+          "from": [
+           90,
+           180
+          ],
+          "to": [
+           160,
+           180
+          ],
+          "ticks": 1
+         },
+         {
+          "p": "segment",
+          "from": [
+           160,
+           180
+          ],
+          "to": [
+           230,
+           180
+          ],
+          "ticks": 1
+         },
+         {
+          "p": "segment",
+          "from": [
+           160,
+           180
+          ],
+          "to": [
+           160,
+           30
+          ],
+          "accent": true
+         },
+         {
+          "p": "right",
+          "at": [
+           160,
+           180
+          ],
+          "a": [
+           230,
+           180
+          ],
+          "b": [
+           160,
+           108.59
+          ]
+         },
+         {
+          "p": "point",
+          "at": [
+           160,
+           180
+          ],
+          "label": "O",
+          "side": "s"
+         },
+         {
+          "p": "point",
+          "at": [
+           90,
+           180
+          ],
+          "label": "P",
+          "side": "s"
+         },
+         {
+          "p": "point",
+          "at": [
+           230,
+           180
+          ],
+          "label": "Q",
+          "side": "s"
+         },
+         {
+          "p": "point",
+          "at": [
+           160,
+           108.59
+          ],
+          "label": "R",
+          "side": "e"
+         }
+        ]
+       }
+      },
+      {
+       "title": "Count the halvings",
+       "role": "strategy",
+       "instance": "gen:cnbis:1,3,2",
+       "text": [
+        "Each bisection cuts the angle you have into two equal halves.",
+        "Start with a straight angle, 180°. Bisect it: 180° ÷ 2 = 90°. Bisect one of those halves: 90° ÷ 2 = 45°. The smallest angle is 45°.",
+        "A common slip is to bisect only once and answer 90°. Count how many times you bisect, and halve that many times."
+       ],
+       "math": [
+        "180° ÷ 2 = 90°",
+        "90° ÷ 2 = 45°",
+        "Slip: halving only once gives 90°"
+       ]
       }
      ],
-     "guided": "wm-bis-g2",
-     "check": "wr:bis:135"
+     "guided": "gen:cnbis:1,0,2",
+     "check": "gen:cnbis:1,1,2:mc"
     }
    ],
    "practice": [
@@ -5172,7 +5985,11 @@
     "wr:con:angbis",
     "wm-bis-r1"
    ],
-   "probes": []
+   "probes": [],
+   "chapterRecheck": {
+    "guided": "gen:cnbis:1,1,1:mc",
+    "check": "gen:cnbis:0,0,6:mc"
+   }
   },
   {
    "competency": "MATH.geometry.scaled-construction",
