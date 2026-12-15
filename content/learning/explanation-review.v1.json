@@ -59,7 +59,7 @@
      "supersedes": "sha256:adff69f8301239123d28ee85a43d3242fc99f5541966a6a1bb8278d4822a6dd7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -135,7 +135,7 @@
      "supersedes": "sha256:a6df19b36c7f96cd356b00392900046358857847d7c98a4bd5d768340f9b5db4",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -181,7 +181,7 @@
      "supersedes": "sha256:85bbf06c2d2a2b579ddefece6ec2ad10fa9d0e76c7c1fd425735b80a278fdb7a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -289,7 +289,7 @@
      "supersedes": "sha256:e23f37e51ca3c6866f556b8e6192215fe4761e76d4c7c404f51e2feb1c75f119",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -638,7 +638,7 @@
      "supersedes": "sha256:3da903f738ee0960af1cf55a345dcdbfd05fb53c36882b51540197a318cacb0a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -812,7 +812,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:36c95329cf134cc51214b006b85565a2595a4faab0efbbb4a78573a3f82d2b90"
+      "digest": "sha256:7c9ea63476cd18608a6503d915807216ed125fb77cc019cfaeec2b04f1ec9692"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T07:14:36.753Z",
@@ -821,7 +821,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:1808917659a48062c100a079824483b7624b22ced18eff8134606df8beabb840"
+      "digest": "sha256:3cea81371c5dba90080f1b6d6ebc9a3d9a1f22d0524b4220db870a3a3441ab8f"
      }
     }
    ]
@@ -915,7 +915,7 @@
      "supersedes": "sha256:316430e13e03ac53e1400629a5e0b2e231d6b97d9ce96845398c3fd955438875",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -1113,7 +1113,7 @@
      "supersedes": "sha256:fd3cb1b1e6fff72eea54d5e925a87fc698f818e8d979bc6f3cd36d36dc6024c6",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -1281,7 +1281,7 @@
      "supersedes": "sha256:5e5a43397372db0d5dcffe280b79e0459593d0b55cad03cfaf8827546772b058",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -1343,7 +1343,7 @@
      "supersedes": "sha256:d9b2f808a23a182873890cf6f282527e4bc38eff84bf4e7a64127435274a06fc",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -1389,7 +1389,7 @@
      "supersedes": "sha256:e7819228851974bcfef4ea281f9c741474fe704396fecb137c15625e1b2a13ab",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -1465,7 +1465,7 @@
      "supersedes": "sha256:9090aae397a78a765733ea2a191548a8cf442c5da978a276ff46d7d580edec80",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -1725,7 +1725,7 @@
      "supersedes": "sha256:33a7d97155124652db9c3da42bbab7191b88b6c9a596cc1dbb7be6a461d0cba3",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -1803,7 +1803,7 @@
      "supersedes": "sha256:fce972018ed3f0b52a712cdd7c31a736810a67cfffaf6a8e01d6ba9e2a13be42",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -1884,7 +1884,7 @@
      "supersedes": "sha256:1be8bff7d430284d2f0c560df1be9cfe38445f7744a7294ddc7b178773104ebe",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -1994,7 +1994,7 @@
      "supersedes": "sha256:0d40c24030b8c1d2ce91cebc543796fddf6cf799f03d0b9abf7ef14e9a2f723a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -2797,7 +2797,7 @@
      "supersedes": "sha256:999f6e4e9f35797e35df5c51db595a31a695f253b57b3ae83075c9ec45b75865",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -3017,7 +3017,7 @@
      "supersedes": "sha256:88fe92722c541aec003b4bb46bab744e081a9d23570589f717d02736cfbde702",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -4155,7 +4155,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -4775,7 +4775,7 @@
      "supersedes": "sha256:91f0df01db94a1cdf422a527ee738b68e4b9bf745f1ecc69096a029d321f6063",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -4821,7 +4821,7 @@
      "supersedes": "sha256:d995d6d895f7fcb77d8468ab0e49c4dd08bd8cb0ea7e079ca4637200c4b983a0",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -4883,7 +4883,7 @@
      "supersedes": "sha256:5a624cddce5f9f3126a8b1c033fcfd820156bae64d9ca2412d57242e1cc74a9c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -4959,7 +4959,7 @@
      "supersedes": "sha256:f28535bdda7552f976b3409e8111e9d8a264f6a578436621da5bc3ab82002500",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -5053,7 +5053,7 @@
      "supersedes": "sha256:4c5ef69261e99f1316c065e83b6f76da22a1f7a4cb28704cacf2da759f73561c",
      "authorshipUnresolved": {
       "reason": "6e67b269: 65a435a2: regenerated with no authored source change before it",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -5147,7 +5147,7 @@
      "supersedes": "sha256:c4ad40125777d4512109881a280c16ef2923755484d1291098b87d9318cbfd0e",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -5209,7 +5209,7 @@
      "supersedes": "sha256:31d98d0dada7a1c36e9a48b09d5f49154964b15e170f342a2506ac34f1e8829a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -5255,7 +5255,7 @@
      "supersedes": "sha256:fff59a384042b1f5073200b35b8b7b3245960dcac74147e4ff281fb7fe5a203b",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -5301,7 +5301,7 @@
      "supersedes": "sha256:957306d34f88c223496e8e5f98b6434a3176c3e251c51b6fc61413b4a655f179",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -6155,7 +6155,7 @@
      "supersedes": "sha256:c757d5fa9d4534df670943f341fdce870f43fa1914593174567548ac443a0ef7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -6473,7 +6473,7 @@
      "supersedes": "sha256:50f7214a2854e3a5338b8cecd0b4f86ca0c9c83d0bcdee8c3fc4def4c0987bfb",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -6514,7 +6514,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:c07612b7d35b7728ad2dcb5a3111eabc58c11539756475be5ddf60e0407a67a2"
+      "digest": "sha256:0fb48ccb8b4cd7a1657fa988ef209b4bc1c6112b8f41d43a5163b5d74b7dc0ef"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T19:13:32.466Z",
@@ -6523,7 +6523,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:87f2bc93b8b2585deb71a60447952c8b466c05f459def629aeb991e305ffb1f3"
+      "digest": "sha256:7c96b1c555c4009e78f5a7c194392731dd6ded0d34ab53eabd48a4ffe6e68227"
      }
     }
    ]
@@ -6680,7 +6680,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:62972484fe23a5d5de2a339a075dcef08db57cd87f5fa5fe68e4c7196e70ac30"
+     "supersedes": "sha256:62972484fe23a5d5de2a339a075dcef08db57cd87f5fa5fe68e4c7196e70ac30",
+     "authorship": {
+      "author": "Claude",
+      "commit": "e43a347aa524f103f9d244c928ea41d58283a210"
+     }
     }
    ]
   },
@@ -6720,7 +6724,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:4331eea2a704a66da621c63915f95a00b3f1fda54bf2b4187547dbe9d8d88dea"
+      "digest": "sha256:67ad76b1fdb0832df84713ad81697dccadbbe9a5a01449d13f6b39016c8adcb0"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T01:57:07.502Z",
@@ -6729,7 +6733,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:fbf2bb63d12734f2db6a38e1d3eef5611032a796ab618c07ae2aea5d46e602c1"
+      "digest": "sha256:1156bc07553fb9929d20fe1382803d976447c84b129a0e4dd79801b57cf37dbe"
      }
     }
    ]
@@ -6769,7 +6773,7 @@
        "session_017U7eMtFoCVSvJWNbZVNtYB"
       ],
       "complete": true,
-      "digest": "sha256:bbce12e4052311b4b9dc9f7a652e51717996e192037aa5a864a97b908c29c470"
+      "digest": "sha256:7c83ce2df941f3b7c10f1ab90bfa04f37e58f96d85dd1403bffddf2b1a2fbfc4"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T07:14:41.244Z",
@@ -6778,7 +6782,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:624850b187746ee70ebc2a04564bb2d43749405cc13f7118944fbac0233a3ef6"
+      "digest": "sha256:2dac2fed98ab53d9f8a22b16685ddf6143388eaed58fbc65740812a040ea33e9"
      }
     }
    ]
@@ -8601,7 +8605,7 @@
      "supersedes": "sha256:73e7d01d1a870cd89f27b214fa8bbd3dcfbe5a5cbaf23753d78350865439b8c8",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -8719,7 +8723,7 @@
      "supersedes": "sha256:23e2c94afe7eaf7f21bc7155b9bcecf6e058e722d2d285b95f52ae6f010a4106",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -8765,7 +8769,7 @@
      "supersedes": "sha256:681751777cdb18481afdcba31f53a1bc07f2aa3bccfaa5d1ded863f5774a7347",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -9239,7 +9243,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -9873,7 +9877,7 @@
      "supersedes": "sha256:72273d59385718e6f8314a6af6a1719cdaa02b3a1a4e96e218ae7afa34171ea8",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -9951,7 +9955,7 @@
      "supersedes": "sha256:fe5d272ad59708e1d6863e9326a67baa29e3c06a2cdc11cd163e70d9c7ebabab",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -10075,7 +10079,7 @@
      "supersedes": "sha256:a068d668ff3f7e2d50d4559211592bcdceb93cc0598dfc572830da99f04643ce",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -10137,7 +10141,7 @@
      "supersedes": "sha256:e79803d6a16ad9907d4af54ebcb1eb1a3274ea97a9381ed3cbdf4a76849f6cf2",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -10229,7 +10233,7 @@
      "supersedes": "sha256:41a1cdf8758c28cd1c00dd0110269bea04747078f54a525c1dae3be06bd5f53c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -10337,7 +10341,7 @@
      "supersedes": "sha256:ac1be4e8d72cc2d7f052adc7c07a93bcba566934d322557a793ec1838f20d466",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -10491,7 +10495,7 @@
      "supersedes": "sha256:7afebfc075f343b360851b730c48ada4bd24099073ef7ff6b48d350a15623f50",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -11614,7 +11618,7 @@
      "supersedes": "sha256:5313c9f6bf7791768a6ee435bf3a70f841c800300cad20e41da1957afe4fdcea",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -11844,7 +11848,7 @@
      "supersedes": "sha256:5068f38577f5c4ffb3f7acc867c9fc294408bdd511e11f576839b2f2686a96d7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -11910,7 +11914,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -12082,7 +12086,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -12250,7 +12254,7 @@
      "supersedes": "sha256:b70f9dea644b238c50cba554f74a0d52b03b5a496d02122bc07c082c46862066",
      "authorshipUnresolved": {
       "reason": "6e67b269: f4887578: a merge inside the branch produced this content",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -12284,7 +12288,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -12396,7 +12400,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -12478,7 +12482,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -12556,7 +12560,7 @@
      "supersedes": "sha256:6003f5cc43423bdfc2923ebb8f80480ce929596f88e1af72b824c877afc936d1",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -12680,7 +12684,7 @@
      "supersedes": "sha256:7b95731d5fa1adf8663c4d92d49a4e7abd3a4d90d33669c61e3568107a3cbee2",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -12774,7 +12778,7 @@
      "supersedes": "sha256:61662be123eaa0925ec4fff4fcfac482b43d96c4d1ae7c3a6b200ff6ed99023d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -12836,7 +12840,7 @@
      "supersedes": "sha256:cc22b821221ad074226502bdccf0aa1003ead557c923570e4dab521d33df5e45",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -13058,7 +13062,7 @@
      "supersedes": "sha256:3e1e03d7800d976b30f6c6441dbf7e6126b29622a3b4332354fc89b584fcc5f1",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -13196,7 +13200,7 @@
      "supersedes": "sha256:e463ec3d1896c11c21e4edb848f56afdd42598a824edde96d03e6efa2727720c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -13242,7 +13246,7 @@
      "supersedes": "sha256:62ebeca971015cd4bfd03a90cb180faa30df206804222a53b3a30dd6a64614ab",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -13320,7 +13324,7 @@
      "supersedes": "sha256:a5acea6f5499e151ccfc96fcd8fae74c70092ac0b0e0dceac17015b96aa323e6",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -13476,7 +13480,7 @@
      "supersedes": "sha256:7c7cfbed7bc814fa30d07425af7b2c47da79dfa00a4b5b80250cfaca9bdf14bd",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -13632,7 +13636,7 @@
      "supersedes": "sha256:761191110877c4d295bacfede4fa698b7c0f459f3f9f675a2de91992a2b9bd3a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -14157,7 +14161,7 @@
      "supersedes": "sha256:73849ae19ac89c40a2e8382c69a628302e34851f7c5b5a31a04e6e1f8b53a9a6",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -14306,7 +14310,7 @@
      "supersedes": "sha256:d055b86121e0f1cc9d51535f68613aad1f5396eb857c72303167249bd3213779",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -14364,7 +14368,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:a06d742783e70e67815e6601806b896a4f7042cc4ed45a66a1627fd719249219"
+      "digest": "sha256:688929b8e120780bd1e6e36ee68b02bceb4d508a30f7de9ffdf49803f9435f2e"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T13:28:49.732Z",
@@ -14373,7 +14377,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:e3a6af8d91ae0146223d5e25b94e3879d7fa713530b3f223b0226ced3f29b7e1"
+      "digest": "sha256:15aa923925b4056a28ec3636c357ed049046826b5642e7c4c396f5ae9b41293c"
      }
     }
    ]
@@ -14451,7 +14455,7 @@
      "supersedes": "sha256:0c919ea6174db3244a204744ff96bfa7d758b9798fbf4e8feef4ff38014b4b91",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -14529,7 +14533,7 @@
      "supersedes": "sha256:9e7166ba5dc2240adb963212230204eebcdd98f0ebba4d5a208432be631a1522",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -14605,7 +14609,7 @@
      "supersedes": "sha256:82a88a7ad093e68ee68647ce3d894ffe2f5c8b00cadb529b8855879c7c35e9e9",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -14697,7 +14701,7 @@
      "supersedes": "sha256:9ea890940220078f4c89b2f0ddc89a5eac61242dee94ebb62796a1823a3946ac",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -15415,7 +15419,7 @@
      "approvalDigest": "sha256:2c023bb9bd72a365b95c3243af0df1721527169f4c2bf5e3dbff7adbd155e06f",
      "authorshipUnresolved": {
       "reason": "this revision is not in the content history of HEAD",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -15625,7 +15629,7 @@
      "supersedes": "sha256:57537a384e9eb347d11d3b81042bf7a14c39651cd50f93813121e1cbd30123d6",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -15749,7 +15753,7 @@
      "supersedes": "sha256:f7f4f1acc041604403c6c66e53014e9de832e19a42d44cd46cf7abeaaec533b7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -15898,7 +15902,7 @@
      "supersedes": "sha256:b158251e2569bf1e9163a7258b0b7cbb70fe35ff1ac5f1079f20057268123d7f",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -16487,7 +16491,7 @@
      "supersedes": "sha256:c46ed06099b61ed187639964f228c4c7754a5abfad515d488b94ba21b542d096",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -16639,7 +16643,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:7f592d1f3ce11687062372e7d94e4aa1313e70e1683eff87b778c83007048cf9"
+      "digest": "sha256:cc3657ba92db0a20ece1f76a4ad420c19d6240b09192a38c3b50c5923df5ef6b"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T10:12:03.972Z",
@@ -16648,7 +16652,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:eae396fe0ed8b850685bc580d582efe3b9c73c843009df1551e964f4d9be7cc5"
+      "digest": "sha256:a08df99af1f581d0abec58c6484c9753e7092a324fef7d0c35b6bd62f5fe7e4a"
      }
     }
    ]
@@ -17079,7 +17083,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -18711,7 +18715,7 @@
      "supersedes": "sha256:df14ad5d11b9a4b8ec53225ed1992a72b2d2f2b349ee8133d5d0a9b4b1054835",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -20265,7 +20269,7 @@
      "supersedes": "sha256:74bf901b6526a94cc144ac10f435faa21c8937c31bf14440471d8cae71cc49d9",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -20713,7 +20717,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -20855,7 +20859,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -21095,7 +21099,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -21511,7 +21515,7 @@
      "supersedes": "sha256:05ab86924588feedb39bf84d95de468a452fb433e422e924496d7fb5760ecdf1",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -21813,7 +21817,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -21925,7 +21929,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -22037,7 +22041,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -22741,7 +22745,7 @@
      "supersedes": "sha256:23716f4ba4cc5c245d6b708bf3339b1612f9966060548257557db8a9c52e2a20",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -22939,7 +22943,7 @@
      "supersedes": "sha256:5367e7f57e91064f6641152b713c923990937348f819a52742e854c1f0219d02",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -23061,7 +23065,7 @@
      "supersedes": "sha256:22659028bc6493719681c4a5c69178e7cada0705bdeff2860310436802ab4507",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -23107,7 +23111,7 @@
      "supersedes": "sha256:19ccfbe09e778257ad48ed5ee3391d0ab335ccc89e5bad9ab23e88d571238af3",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -23765,7 +23769,7 @@
      "supersedes": "sha256:83f06bd0ca91f4ef9865f0e2e45e557709ae6f54c45dcc93da787fe65191cb7c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -24563,7 +24567,7 @@
      "supersedes": "sha256:04537f94d36c53286dc123a5dee5bd2fcbcfd4ec47e3af84daeb1040390332af",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -24655,7 +24659,7 @@
      "supersedes": "sha256:6cb65f361d32cdc85ac6b4cc904de614d85b67ea7a9bbdc6c6a3b701a0a30804",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -24747,7 +24751,7 @@
      "supersedes": "sha256:4213e8138220f0d1e205cbe2aaab6a7b24dc243cd3d9d4c3db5030b1af8e0ed3",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -25071,7 +25075,7 @@
      "supersedes": "sha256:d7fe5dd787f36cf7fea578efdbb3a0e0e4ca322698e48939435d6b42b7f5ab72",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -25353,7 +25357,7 @@
      "supersedes": "sha256:4c45e55f0e0404bface965ea9c8012c56db1cfac28825b1c067698d842244295",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -25399,7 +25403,7 @@
      "supersedes": "sha256:7d329673baba0709806003773db126e3e7d78d1fe5b3f7747df49040da7cec4f",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -25501,7 +25505,7 @@
      "supersedes": "sha256:c3e9b68c37d6a43f572849cad69ff1b6009e717a823a412b033f8f7754fc665b",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -25825,7 +25829,7 @@
      "supersedes": "sha256:5d20664902d3e8b34bd3ede88034491d1bd6e0a459ff75386def23441daa3fbb",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -26035,7 +26039,7 @@
      "supersedes": "sha256:9cd8d8e00be42b9276845a345b38873df7a6cba4838ad3505d57e3d88e2df08a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -26107,7 +26111,7 @@
      "supersedes": "sha256:f6570b99e42a2a7837d528a3b273affa68a83af372265ab060911564e1355450",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -26199,7 +26203,7 @@
      "supersedes": "sha256:0a49ec00603a80cad1d184c4ac1d5228ff186c75bdd39aedea5ee2d89cdd0f3b",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -26265,7 +26269,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -26359,7 +26363,7 @@
      "supersedes": "sha256:4c5a732deafd82c6eb4b74441c84e4b210dfab88c10a582e79f90f253b43eb14",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -26501,7 +26505,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -26595,7 +26599,7 @@
      "supersedes": "sha256:97fc3695c90aaafb93f7a83074bf18fda1aa55572ddc10878625a343ffdf7337",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -26713,7 +26717,7 @@
      "supersedes": "sha256:0afce5389d8b6049a1996cd349fcecc231db0c46b6f35ed785782414109392e2",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -26759,7 +26763,7 @@
      "supersedes": "sha256:7f5c87eab131d751cd8939c6d0f3b22499854e50a8f4a2448326061113edbe8d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -26857,7 +26861,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -27087,7 +27091,7 @@
      "supersedes": "sha256:d4687c48cc89b367dc3e3b348b5ea92e28ba33f152f4d92621a866898d61e501",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -27252,7 +27256,7 @@
      "supersedes": "sha256:ffa1326fbd0cd7297a0038551824e1cfa29caaf5d9515fff1738275febf7f936",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -27330,7 +27334,7 @@
      "supersedes": "sha256:419102bccd1458c69cf45bc13295c1ad390ffcd9580b392e51ebe369fb092175",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -28716,7 +28720,7 @@
      "supersedes": "sha256:275c55ed8096055c853b1ebdd0a7541e43893b180d0b7da3cb8dafec6b26302f",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -28766,7 +28770,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     },
     {
@@ -28876,7 +28880,7 @@
      "supersedes": "sha256:658aaae0d885f3484a42791b139e07a53a64ff4ebba8a1a158ae70697cb4c04a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -29024,7 +29028,7 @@
      "supersedes": "sha256:8046aed973c950c437efb64085cf5af2889fe6b20f06e2dcd1db4db812b6f41b",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -29102,7 +29106,7 @@
      "supersedes": "sha256:6cdd51bf31c538291280213d54e8c1e80edda61c2166b978cb4f8a15dd0ea9ad",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -29178,7 +29182,7 @@
      "supersedes": "sha256:5486b8f53e778a9d2627430840179640a349f558b477760af444cb8a77dd580e",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -29254,7 +29258,7 @@
      "supersedes": "sha256:fd8374582aa8f5bf0f6f5687ff641cc85d27fe5477add57d491c964c5b0423a8",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -29352,7 +29356,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -31667,7 +31671,7 @@
      "supersedes": "sha256:e6287bed5fd31ca800d8f72bb55cdbf4815e83f81677a4d370e459d75a63c365",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -33657,7 +33661,7 @@
      "supersedes": "sha256:c6f39edeceaf09293870eb4b78305294b4e0f6bb3690f373b67c973cddf40b0c",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -33871,7 +33875,7 @@
      "supersedes": "sha256:40bc7052f8350180c2b1f812f80c04556a0ba150b807b5b9e7903453ba476a6f",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -33979,7 +33983,7 @@
      "supersedes": "sha256:7f1b1ac58270b88ec28b00435dc0781d843f7fca214b15fe249f3227e253750a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -34041,7 +34045,7 @@
      "supersedes": "sha256:109ecc9dd7b4bca012cd5bc2ac82535a73e041e37e14e8ba344fb6e086d069a4",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -34565,7 +34569,7 @@
      "supersedes": "sha256:a4d6e6732f8194d161db80d36374e80574d8d7026e04fe8989a36859b4eb02f6",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -34977,7 +34981,7 @@
      "supersedes": "sha256:2a3aff0ae3f50155eb4c1a76f42e691147612759f53e45265feb20830e3edebc",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -35023,7 +35027,7 @@
      "supersedes": "sha256:9a3d6e749c634d992330a49675c96510a8864ea313ed5423bea204665211a3ad",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -35069,7 +35073,7 @@
      "supersedes": "sha256:17a57a4f515951e8df961db1e6385cd4ce490edf48acee2abbc22cd294415374",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -35131,7 +35135,7 @@
      "supersedes": "sha256:f8bdf0832633957d22716bfc625323f6b624df518cc2be090032d9b7a8141c9d",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -35177,7 +35181,7 @@
      "supersedes": "sha256:392a354f22e6cd9949405e8d65f91674d9fb8fd5b21268f57d0b0f1a68f54629",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -35223,7 +35227,7 @@
      "supersedes": "sha256:2474a7b6ef58c3b345120e90df652fda59a8e798e16a78afbc28490eeefb5dc6",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -35337,7 +35341,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -35406,7 +35410,7 @@
      "approvalDigest": "sha256:0a051359683bea182fc2f8a73c9d8d29381d67c7790f3bb990a1a85f898e038e",
      "authorshipUnresolved": {
       "reason": "recorded commit 903bf620 did not produce this content, and an approval is bound to it",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -35445,7 +35449,7 @@
      "approvalDigest": "sha256:1360370d299dfce3bfe2f9a687b12c6296916bfd71276af60516ca244c1fe90a",
      "authorshipUnresolved": {
       "reason": "recorded commit 903bf620 did not produce this content, and an approval is bound to it",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -36353,7 +36357,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -36435,7 +36439,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -36563,7 +36567,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -36739,7 +36743,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -37024,7 +37028,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:b7a20d414ec02b095b5457356c780e4b4e56287e915183caacb70359bf971140"
+      "digest": "sha256:7fbd3d03bd56f5bfcb22fd29f8f3ab53441e38ef48d2fba19931e06d80e681b7"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T07:13:20.718Z",
@@ -37033,7 +37037,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:fa51761a92298dac010b62835d87ed95f853735994699a2544bd83846b8e8a0a"
+      "digest": "sha256:591d90ecc6a5346da86dbdbd5818f7341906cb9905e27a062fccf0fec3ae5391"
      }
     }
    ]
@@ -37095,7 +37099,7 @@
      "supersedes": "sha256:3916bc60f6f1b28c99cca017cebeb7775ccaf34e5d21814faf64acdb2793a61a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -37550,7 +37554,7 @@
      "supersedes": "sha256:79eb2afbccb0d17c3ca7323e217c6e28f52de1b69c7e56ad4966f62e7cf32e52",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -38242,7 +38246,7 @@
      "supersedes": "sha256:b7dde3bce25693b6fda0167fbce093e22954595a93c990c848498773dc59dc5c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -38350,7 +38354,7 @@
      "supersedes": "sha256:64526019b9fa7e7041b1cecd57a04641328abbcc39399ab7de8de4cce3e767bf",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -38442,7 +38446,7 @@
      "supersedes": "sha256:786bb465ab94a9903c961f6be63c422e409cb482b3d80d3c7a0e0fa78f479cd8",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -38934,7 +38938,7 @@
      "supersedes": "sha256:70c886ee646196eda44ef78e274877b43686aec4a26bba06146192226d3ffac9",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -39010,7 +39014,7 @@
      "supersedes": "sha256:07c57ca9e7dbfe3f3e8fc3243969245c51b047e34af452d52ce73aba3f7dcc28",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -39086,7 +39090,7 @@
      "supersedes": "sha256:5c92a2d1e2eb388686276b1fb8bc5c60aba358a9d1eb5cc7e8b9b8316cab147d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -39580,7 +39584,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -40854,7 +40858,7 @@
      "supersedes": "sha256:0fc4d7f0dc95e649e50242bcea16b84661e10ec9d1e7db5a4fc88ffd49348745",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -41141,7 +41145,7 @@
      "supersedes": "sha256:b61e742356b05fca094e2f4293bb890b3d5dd44856d7017a08963c592eee8d03",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -41235,7 +41239,7 @@
      "supersedes": "sha256:0e76107cb9f56896c8b6d3e162c6976bad020bed89bc4e89329e6776bd356bc7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -41313,7 +41317,7 @@
      "supersedes": "sha256:938a8f5df1be1bed735ece3d4697084de144ee92a06ff5663eba95fcbadc8422",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -41453,7 +41457,7 @@
      "supersedes": "sha256:3ea5eb1efadee82d9dec96a18abf678e04b35641803a91446decae9207f9bc4c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -41567,7 +41571,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -41671,7 +41675,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:5318696793ee21c05a983dd942304d136dee4189a75deae3a6238e397aba6a0f"
+      "digest": "sha256:16d56d36853fce2f471b43e06b9806d473aca9863c666f2dfec5e1a2093b59c9"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T07:15:26.018Z",
@@ -41680,7 +41684,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:27ea2ca732baf327457cb850abe4d359a04b915aef687c46311f102a59c0df5b"
+      "digest": "sha256:103c2a207604005d7f7cb41d98a3f8bf7b0be282bec779ac158314d8278679a6"
      }
     }
    ]
@@ -41719,7 +41723,7 @@
      "approvalDigest": "sha256:b2f104fe0b389eff176791d9ef70e38e52a677282f9f654861e47987c521eb48",
      "authorshipUnresolved": {
       "reason": "recorded commit 903bf620 did not produce this content, and an approval is bound to it",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -41935,7 +41939,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -42201,7 +42205,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -42289,7 +42293,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:265f542be47f8f9dcb69b43739f1b1a915fb0a0b80f7683481765f350c7a1f45"
+      "digest": "sha256:f09f738ea3dd201e3766d1ce1f2d1ca773a0457d9da3163f196c44780562a455"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T01:57:28.361Z",
@@ -42298,7 +42302,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:4d23a717e50cccb2f849a2d76eca6bb42eb8f659b7d39c5955d283a96c2a4796"
+      "digest": "sha256:39ee647b72997a35be0c0dfab1a2906a24e17fc5e828261a1c80dba911cc3521"
      }
     }
    ]
@@ -42385,7 +42389,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:ff14debba4e93a67b872f29130f667fdccdff64d9de3754d52d943ae43c1dac9"
+      "digest": "sha256:cdc7b1e44aeb09b7bd18a9898d6a557ad80fe08c19cf542183109d275c61b497"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T16:14:54.180Z",
@@ -42394,7 +42398,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:36d147c390aaf2ac8c6fb6b457e74650050b0402d7a993b1f862f4905b30ff78"
+      "digest": "sha256:1f469f24d3a1a706ad64de249a7c69459ab820d54c3ca27a5ce25c9078add98e"
      }
     }
    ]
@@ -42488,7 +42492,7 @@
      "supersedes": "sha256:c3f762bd8f0ca7f6ba8da11f406b42651842b1e3e4c412490a36262be06ad394",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -42686,7 +42690,7 @@
      "supersedes": "sha256:7106f66fc9c367b8bd7639b4a4989793849e8f7cbad2c5dda3f08903dc6db066",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -42856,7 +42860,7 @@
      "supersedes": "sha256:eb8418e5e2860f1db94cf4606af5e99d723a5ad71bac0f56267b911c04e409c7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -42950,7 +42954,7 @@
      "supersedes": "sha256:be391a3560aca058ed2c29691062de25e7d21458b2413beecd22e04575547991",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -44232,7 +44236,7 @@
      "supersedes": "sha256:a34136c11ac656c79be725d0dde8914e83d59574b387ec6b905dcde635ca6620",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -44646,7 +44650,7 @@
      "supersedes": "sha256:d5331b5c626e2b1c8e3c69d8d94925a7e93bbe1d3a28e0064bff63193042f7c8",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -45556,7 +45560,7 @@
      "supersedes": "sha256:a9900cc0cedc7dcb0742f5dc2db279cd084b1f9c6f200e30954f31b4a4816e16",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -45664,7 +45668,7 @@
      "supersedes": "sha256:4c016e93acd11130b381f3e91e9ef575d5f81b5299004fd15844e43595d7bbf9",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -45756,7 +45760,7 @@
      "supersedes": "sha256:316e1d60837f56f7a707fc13861ceb8ab8564c395fc6baee41b8797726c43ae6",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -46078,7 +46082,7 @@
      "supersedes": "sha256:245f208c154dc95a8c4d9ada54a9ad5d067bf8f426b586a4e71bb1bb126ce073",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -46220,7 +46224,7 @@
      "supersedes": "sha256:56599a8b591efbd884fc70a8120af5c131cba0c71ff250370a3c2b6629b0af60",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -46312,7 +46316,7 @@
      "supersedes": "sha256:899ea832c49d3c026d70fbc2f43a39d8ee2a7e36ad8f2d1a5b2d283dfe74989e",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -46420,7 +46424,7 @@
      "supersedes": "sha256:1509cc4f7fa44ae8dc6cacbe1cad572b4c4796275574520237a4604113a83e32",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -46634,7 +46638,7 @@
      "supersedes": "sha256:f9091b3a0dae0714dc067de318103da2ded48c23182be3d0a929446902d88a9a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -46712,7 +46716,7 @@
      "supersedes": "sha256:3795e15a53fbcfcc1bd2df135a3d55ac4c2d80669c8c56c61144d0f9f16a510a",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -46886,7 +46890,7 @@
      "supersedes": "sha256:2395aa496c56d833dc087c005ae13e25eb7cb81387fc5079cc3a6534fcb4b0d9",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -46936,7 +46940,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -46986,7 +46990,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -47036,7 +47040,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -47132,7 +47136,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -47298,7 +47302,7 @@
      "supersedes": "sha256:c935d67f32894949fc497bc2ef013ae80159dcc1cd6fe232c0647603b12b5280",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -47516,7 +47520,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -47782,7 +47786,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -48164,7 +48168,7 @@
      "supersedes": "sha256:45e28918fe2a0d5213e65443b34de9748a01c74b8ff12e8cc562cba1aeec77c3",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -48226,7 +48230,7 @@
      "supersedes": "sha256:e648d6a8d1aea21e5bef27a5878d3d25b17d8ed698881ff9161980dc839e7ac3",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -48334,7 +48338,7 @@
      "supersedes": "sha256:0b5539511bea18c9a41b7d4207f58650c2c06cb18c91a2fa1db123eeab2046a6",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -48893,7 +48897,7 @@
      "supersedes": "sha256:69e220ff50fa27674229b8e2bff7c8b62dc2804fb601399290ebadaafc6512c4",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -48971,7 +48975,7 @@
      "supersedes": "sha256:75dd369eb2105200f4e66fbc765592e38f966b5443f35bdba793ff8bb80ff44d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -49141,7 +49145,7 @@
      "supersedes": "sha256:329eeb7eb75fcaf6412d0fdbff3642f38e1c513c870ff6eb25f8f1d81df5d164",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -49371,7 +49375,7 @@
      "supersedes": "sha256:1276c4f897f8e066a988b9c53cd8b706566f50fd04005255a2d6f050b6c3aeac",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -49433,7 +49437,7 @@
      "supersedes": "sha256:b3abaf942270acdc18844205378dc362a4c8267e36795676dbdddf6e696c9d03",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -49525,7 +49529,7 @@
      "supersedes": "sha256:32a4b669bace171eff731168430c94911cbd7d33a2f01d570deb772cd68021d7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -49603,7 +49607,7 @@
      "supersedes": "sha256:79ebdcfa1a59d8826c00e17d1a895fda2cc048bc70ebaa7421a44258dfa2853b",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -49833,7 +49837,7 @@
      "supersedes": "sha256:3df4a167907f6be3fd6ea6ef92b79871a31904e4f7943cbe2bfc224414664ff0",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -49911,7 +49915,7 @@
      "supersedes": "sha256:ffdd2d3d13446fad527622936cdd20353d175cc5f482fd7da1a8836f81b3c56f",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -50003,7 +50007,7 @@
      "supersedes": "sha256:e5be8322151969ec62656e0ab0e895132e2d44a79adabfeca50ae878d7370eea",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -50097,7 +50101,7 @@
      "supersedes": "sha256:8c497e13628ca74bb9406d9cb8e4904097e2ec0dbe9376cbffe16ef37a92b365",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -50231,7 +50235,7 @@
      "supersedes": "sha256:7be669afdc91b0827e9b52d8fcfbb6aed3872b1e3d6078d37c676db038ce9f76",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -50293,7 +50297,7 @@
      "supersedes": "sha256:58c694ca289281ef651ec842c19c3d999d45730bb0d98c3050dfa63be2795d27",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -50523,7 +50527,7 @@
      "supersedes": "sha256:e1883a14ca33eeaa6916a104f44617516657dd29b36aa907c969f37207cf8f46",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -50771,7 +50775,7 @@
      "supersedes": "sha256:bfdd209d4f0c45118540758565b80330fbe394ff1c2a3504701f72ab2d81fe83",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -50843,7 +50847,7 @@
      "supersedes": "sha256:a8c00bc3c5383cf15a8c0daf3dbf0c03e3decaba0b7f4b6855886e9c406816a9",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -50951,7 +50955,7 @@
      "supersedes": "sha256:f733916d9ce5e95e05318e66878748bad89b408c9931de9d3b5c3ef3277f68d5",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -51013,7 +51017,7 @@
      "supersedes": "sha256:ee4826b75dfaa14e923d954cae7894fb6c4acc21f077b98d80bf2da23b47c477",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -51117,7 +51121,7 @@
      "supersedes": "sha256:945ca53031676cf921eb5ed3ce657fed27c0cb632ee699960617cd1c9a1818fb",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -51193,7 +51197,7 @@
      "supersedes": "sha256:60e9200533f70f08f79729a4aeccd6a4496499a1aa905551b9fd02e8a293a8bf",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -51303,7 +51307,7 @@
      "supersedes": "sha256:d8108e7f64160cd69fae24e6a88aaf8adc83e087b12e376ee524fcb7a5473cfa",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -51422,12 +51426,12 @@
       "rule": "independent-session@1",
       "sessions": [],
       "complete": false,
-      "digest": "sha256:f4a176d78889fc02531ce03617490f913cff4364af080b81ca925c2cbdc5a6d1"
+      "digest": "sha256:a82afa4c075d27006aa19306e865b2301feca2df9ad5688640cfb662d7cd942f"
      },
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Codex",
-      "digest": "sha256:efdcb8f96b71380171d573ba7e40d20e8f93bb0176d3518a469f9c0dfda45629"
+      "digest": "sha256:40d40de2420405277f484b67b0a9833e2aef171c1ac25cff0b601307b04cb587"
      }
     }
    ]
@@ -51768,7 +51772,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -51850,7 +51854,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -51946,7 +51950,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -52125,7 +52129,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -52946,7 +52950,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:15081376a91c493c10e65b445256f1606265a628af5a270f4ad7cd41950ead9a"
+      "digest": "sha256:07ecb4a29c68249102724531c17df232e3f8076a4b9fedb9003839b8119a6521"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T16:14:49.077Z",
@@ -52955,7 +52959,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:edd7d96df873d38b396c9cc17c56b63fb0bbacc08680bd855ffa614b4e0dd5f5"
+      "digest": "sha256:1735a83701947be1fbe7a3b3daec9161fc72e822271e1949fb1494f10edba236"
      }
     }
    ]
@@ -53481,7 +53485,7 @@
      "supersedes": "sha256:a83a1b0b02f50aa65f9bddeba5ef4c3b8d726e99a5fcb81903ac2536b0681918",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -53901,7 +53905,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -54059,7 +54063,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -54311,7 +54315,7 @@
      "supersedes": "sha256:c7a206916e4ed92b37ea6fdecfe135df8a61753caa559f9ac0e9e524ba44def7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -54357,7 +54361,7 @@
      "supersedes": "sha256:a8df661c58f6ac70ab57216d2eb7e7eb2498c339f48917b49c4042d5cada423e",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -54419,7 +54423,7 @@
      "supersedes": "sha256:0aeb0d94a6423a4037fcae2788f9bf8f43650f0daebfe257264a4ff84982acd0",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -54495,7 +54499,7 @@
      "supersedes": "sha256:dbdcceb11f35100898b27709430561bc7df1451608ca7ed35f9e8ddf10bd1a8d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -54573,7 +54577,7 @@
      "supersedes": "sha256:60ee87d66d524cc014453cf83cac7a500361dd5fa848a2ae4e9c437ad764a710",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -55254,7 +55258,7 @@
      "supersedes": "sha256:0b4dc02f20c7c63591c68127d7521f642967ba09b68199c67e257ce70985fcf0",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -55396,7 +55400,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -57537,7 +57541,7 @@
      "supersedes": "sha256:73cdfc152f9cb46f37867b783dc3942013fc2c208de95a1f5cf2739eb30ead63",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -58445,7 +58449,7 @@
      "supersedes": "sha256:fa1d04a9adb5a428bbdae541e71e3f26592fb545da31031fdfb0adba97bb1e93",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -58533,7 +58537,7 @@
      "supersedes": "sha256:8deff5fade5e162c79ff5c873d47d87da71fdbd0c477d8a93fc6349e36232998",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -58625,7 +58629,7 @@
      "supersedes": "sha256:70a94a04c1c1799aeb61fc93cd6dd9cf799e34a4a3e6f25eabbdb2ee79c29783",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -59047,7 +59051,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -59447,7 +59451,7 @@
      "supersedes": "sha256:0b91c8f8f79c1c181c111ab37ca31abcb1fb3a15183d4ffb06f159d2b2c319f1",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -59513,7 +59517,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -59553,7 +59557,7 @@
        "session_014AeEbTTEB8Ly4fcvgh9VDH"
       ],
       "complete": true,
-      "digest": "sha256:1a91d468ba15321b8aad2b8665866bff49291936cfaf9024843f57cbea946c63"
+      "digest": "sha256:9df7a31a39c4d6e1129d87f36322ec5d63e35d74eecff77c55b4336f1132873c"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T07:13:08.264Z",
@@ -59562,7 +59566,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:0becfae370a7c861ba41dcc8bc9255b3304028133f943e07a742bf09379fd44f"
+      "digest": "sha256:722c4dc509d8e316ddf4f409e9d5693c0b73868a3125af097a7f8365be5b6862"
      }
     }
    ]
@@ -59640,7 +59644,7 @@
      "supersedes": "sha256:c8d005969e6551a955a81e837cd318d8962c635751513e6321461035050bcd90",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -59764,7 +59768,7 @@
      "supersedes": "sha256:637c788dfa48111748284bf46866e5cae2a92d13e82e08a9ccaec64e982396e3",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -59890,7 +59894,7 @@
      "supersedes": "sha256:45fde307cff8e29719fdcb7e408b7b7aed60f42c4c29f43c804a780220fad412",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -59996,12 +60000,12 @@
       "rule": "independent-session@1",
       "sessions": [],
       "complete": false,
-      "digest": "sha256:e019417afecdaf9a0f089cb598dcb66edfe88b684a69dd443dd17b2eab07e8c0"
+      "digest": "sha256:d02d48f3eac19dcb7171809aba89780beaad085e915980a436e0b29d24dd6556"
      },
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Codex",
-      "digest": "sha256:f058207ebd50bd6a87a8e76dbc1bc9d454d3e4d2f91391050708c11d6fde15b7"
+      "digest": "sha256:30d476d8a0a106294fadec26dad36a118f91234f76bd4cd498a41783dc00ee0c"
      }
     }
    ]
@@ -60316,7 +60320,7 @@
      "supersedes": "sha256:d47a399f8c87597e9263f2aec4e16d597ba18711a4eaa5b73bc7f0d8dc219a8b",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -60538,7 +60542,7 @@
      "supersedes": "sha256:aafd66b39364df4d1ea213d6e6c6d689bfcf8208bd78ecc5344deb57d2f68adf",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -60708,7 +60712,7 @@
      "supersedes": "sha256:ff3ac25ca688c88ebaab116ce7b203580394a2e251c0de698b177e6aa6ce1260",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -60806,7 +60810,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -60918,7 +60922,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -61010,7 +61014,7 @@
      "supersedes": "sha256:231fa40fb10ffa29e1c53dca969ddf44e77a3f2e9deaf74263c68d52606c6e22",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -61394,7 +61398,7 @@
      "supersedes": "sha256:c3957b8a2590e201e2728185d04397053ad86f70f7cd2960d38854c7cd5eb499",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -61472,7 +61476,7 @@
      "supersedes": "sha256:c1617242875331d0d965a1b07b967308cffc40680ddb825ce24487257c16a785",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -61537,7 +61541,7 @@
      "supersedes": "sha256:a6dfa73691f65f467963d0209e7d934c401e6a341321d3a43086f7b660121543",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -61586,7 +61590,7 @@
      "supersedes": "sha256:6b67a031eb317ef4867589cbdcc514991d8290aac0a1a50a0b536643b4979ea4",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -61696,7 +61700,7 @@
      "supersedes": "sha256:481e7eb3fa1dc26af8f567db095e55c7522399feeec19447e5f85f2e655f870d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -61996,7 +62000,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -62108,7 +62112,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -62173,7 +62177,7 @@
      "supersedes": "sha256:a823196c273d574096e1331b3fc57d90b8c9fdded85ae039911b72a1bf1663a3",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -62267,7 +62271,7 @@
      "supersedes": "sha256:227bc00b6a6b5d21f2582aabff8e947e914bd946637e0307c62f8f94616d8f92",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -62345,7 +62349,7 @@
      "supersedes": "sha256:7ed3051265c31cc56644890fd3dfceae6518fa125b037559f027bc3fd1869d24",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -62375,7 +62379,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -62421,7 +62425,7 @@
      "supersedes": "sha256:632630c4f1975f5b3161d28e396d2abc9e439d7790c739dd1a53dc3edba474b8",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -62451,7 +62455,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -62481,7 +62485,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -62511,7 +62515,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -62570,7 +62574,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -62693,7 +62697,7 @@
      "supersedes": "sha256:a7845cce3b41eb004ba281f0f13a22fd780e8ad9805d32a7427c4c07b18cd05d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -63064,7 +63068,7 @@
      "supersedes": "sha256:9b9df137cc4b549f60d33de3173123316e3a46de991a0cc3452e0ce9848e2f13",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -63732,7 +63736,7 @@
      "supersedes": "sha256:975fd328e0045e7bd20c64f24406718bbd090dafc64c371e534a1e388c62eac4",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -63895,7 +63899,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:9365e37700f60dbbbc3aab4498c5cccad9d78a0da1b18c2ac6482d393b87db21"
+      "digest": "sha256:90ff1d274a19a5f7ed2caf0a81c2aeb8248df664f53a0a8bc4e01a07bd31946c"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T10:21:07.370Z",
@@ -63903,7 +63907,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:42d02442770445c66105e5ee885486ab75ee3f0c5d68c791c51876ae35174d1a"
+      "digest": "sha256:c1dc41b7386716d0dbf3fe9b691314eabfd469096d754b7ad13a2e2cd2e94d6e"
      }
     },
     {
@@ -64001,7 +64005,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:3ec6442e13a142102bf238815020e0a6612b97f0cf5348d3fcf15165d86cca68"
+      "digest": "sha256:b2bc75e751897a606e5bb92b4f850066ebdb23a4beaf8e11385c94990e3534e4"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T10:16:41.934Z",
@@ -64010,7 +64014,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:ea6fc95822cc449e66d95394e438aa0d31924f2f05eb7f61eb824bdabcd9ae01"
+      "digest": "sha256:82a13548b26b144479efc01d5738858508a1f688115d4dd49ab689ea30c0cc4e"
      }
     }
    ]
@@ -64364,7 +64368,7 @@
      "supersedes": "sha256:0fec9addcae6929cfd53dff75794f64cf551758c9ca700f9f12165ec85fbb0cc",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -64502,7 +64506,7 @@
      "supersedes": "sha256:8256fd30d968211b0210f4638d86b0244b7808d98d558bf59c325c436194b063",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -64731,7 +64735,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:85c47c2bd69bf261c0fac32eded24b061ab7fad1a47f294ebfa117f2df5e1330"
+      "digest": "sha256:77a1317b95958871c6a0bc9f28837d1447395185b01111ce453fb853cb92fee8"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T13:28:21.925Z",
@@ -64740,7 +64744,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:2c98019e07267c6e0c84e4879b9fff1c3004f3e482f563913502b077e54d5509"
+      "digest": "sha256:cac19115a8fbf7ad23884ef866ed6d7647323dd406b3e84c4cef7ae0a7845915"
      }
     }
    ]
@@ -64798,7 +64802,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:c8291b02af31e40fb4345824c908483702159b723350316c25685b2a3d8ad09e"
+      "digest": "sha256:052da839a98d0506de54549046e051a79af7781797d9c300c945e680cd4c36a6"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T13:28:24.625Z",
@@ -64807,7 +64811,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:18456bc3e7dec80d6550d717a6b87a98ce9bfb4e904ee69122572f929423c1a6"
+      "digest": "sha256:42832f5727630ce54c052e38c124208e1d1d3132c9dd9187ea95f2ddd6b531ad"
      }
     }
    ]
@@ -65133,7 +65137,7 @@
      "supersedes": "sha256:019a6c57f489571f7e01d1a1b69bb1658942e4f8d6ee850ae64c52da31587954",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -65361,7 +65365,7 @@
      "supersedes": "sha256:b4d36384f821ef36bae8c7293e3a06b702ddf19ebe3b590413099d852fe8feaf",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -65533,7 +65537,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -65599,7 +65603,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -65741,7 +65745,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -66357,7 +66361,7 @@
      "supersedes": "sha256:656eb3bdc0633f8eea66fb39c03727ce9df5bf39a550fa8d4e94eec850bc0c41",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -67656,7 +67660,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -67854,7 +67858,7 @@
      "supersedes": "sha256:8eec511bfaae4a0b7a6732e378d446a62ef47a6615fa9019fb672043b3c22b5e",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -68144,7 +68148,7 @@
      "supersedes": "sha256:908efd4e261fd5c11681f90345630e54cffa8444d90db7cd70560db39784580f",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -68190,7 +68194,7 @@
      "supersedes": "sha256:3fb51fd20bd2bef4752a39153cc09c99e93c89466a0a5d2b62622f8567921b7e",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -68266,7 +68270,7 @@
      "supersedes": "sha256:87e0862560dfbaf040d0787e7d3f27fce89d103ae5c75bc43e78158c28c885c3",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -68376,7 +68380,7 @@
      "supersedes": "sha256:941a26ddf73cda78a1fffeeb7716b71463a5e080bc464d4acd04845f736084ab",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -68534,7 +68538,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -68616,7 +68620,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -68678,7 +68682,7 @@
      "supersedes": "sha256:7768222a120fce4e882d76c8e123c5e07f633d6b4f6e9e01dd1368e307c1b219",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -68796,7 +68800,7 @@
      "supersedes": "sha256:a915522d1e15e28548037504aec07830c65ce4fc8386d741b6c0fb8634f0f526",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -68842,7 +68846,7 @@
      "supersedes": "sha256:c4832d243f876aa8219eb1324a3dec033159c35b2c784543b4adb78b8e545d4f",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -69090,7 +69094,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -69198,7 +69202,7 @@
      "supersedes": "sha256:c0b3c0248803d868db6529ac98b0e6c654f89cf2401ef6d2408066d2f2967bc1",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -69348,7 +69352,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:6566c191f3ccb5deb2e5fc2c021be9075fd00b7b4cab1f7c853a8e46dde02ec6"
+      "digest": "sha256:9fee13702836139ce3d1f150e199ef3a3d9aa522a5f0a49222094603e6f98065"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T01:58:09.957Z",
@@ -69357,7 +69361,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:ddc88e95edaea57e2800a26da00668bcbca512dee3f1718540e22ea7bc79e2a2"
+      "digest": "sha256:039b711409ab79dae2d1b557554aef60a7c95732d358e33896ddac37637300af"
      }
     }
    ]
@@ -69943,7 +69947,7 @@
      "supersedes": "sha256:ecb12054da6ad73d23ce5495e2cfc9e3723a61520464cfe17cd5a3ff23b78ddd",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -70756,7 +70760,7 @@
      "supersedes": "sha256:b1da2c7b2d1d9c49b7002bb94ba00b6eaa46375779113d578f952eaed00b6850",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -70802,7 +70806,7 @@
      "supersedes": "sha256:974899a8dfcc55851b4743ce788638186ef14d6ab11fb9a2cb507d940321ff40",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -70894,7 +70898,7 @@
      "supersedes": "sha256:82092c85050d105747992a29c184f9f73ff5c1d65fc1c4841ba394ad6027f38c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -71036,7 +71040,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -71094,7 +71098,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:1b930d5863bd2c4490f1647a2c4ece7b26f527c99e8a9d90a47300ceda53f3b2"
+      "digest": "sha256:81ec985f914b7859f2a79033962001419b3166835d50f86d59bf6bcc0e0bb202"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T13:28:26.612Z",
@@ -71103,7 +71107,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:9c9ac1632556acdc76d279a84977a19ed90a81735f2c84879722aa339d23148d"
+      "digest": "sha256:ed2727ec9e1dee9ad7be4ca9e6b53f6e0cbda020d745604f583bfaef8b46d2c1"
      }
     }
    ]
@@ -71203,7 +71207,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:a0fe5a0298812f5e001cf50a3dfd11aed0296d50b39d2cccaea0d0b263af01b4"
+      "digest": "sha256:62547dd1d95e070381ffefcabfa32358801d16cf0cc7835d6b0dbc5370f39144"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T13:28:28.737Z",
@@ -71212,7 +71216,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:d168fac53f8faacfe39f7624b49d5c1e92026ab7d0f5c047c6624c0ae70cfdf1"
+      "digest": "sha256:9e264d9daa953def94b5e389f1f536126aace0cd1239bf3b6a1ce30d7082c97f"
      }
     }
    ]
@@ -71270,7 +71274,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:d8bea597f12c3dfdbe0c31cbac8546d53240fe1537630eabb2aeab9279a9ef56"
+      "digest": "sha256:9c7d205619de3f23971b1372ec3245ab5fbafa92232ced942af2ff83b3eb9da9"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-13T13:28:30.569Z",
@@ -71279,7 +71283,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:ba4a5901ce5e18bf1f9578261b1f4cba2398575ca9a540b20f26b0a831d2711f"
+      "digest": "sha256:a2969038cb929b06f33a808c91fe8244f2d3e229707edc73946e64ebcd091a3d"
      }
     }
    ]
@@ -71325,7 +71329,7 @@
      "supersedes": "sha256:df85b5db97147b001d21ef9b49cd85432f68f31030252fec15c69e5e37755cf9",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -71443,7 +71447,7 @@
      "supersedes": "sha256:e9de47af06508de696f7621128bf30df739a8c2fe5025be6e082982f31b4eb04",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -71489,7 +71493,7 @@
      "supersedes": "sha256:6ef259933ed8696106550b48d14abb3056e29346c16f9fee2cb9a9be59f8c301",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -71551,7 +71555,7 @@
      "supersedes": "sha256:2c8b886a88e0ed0cd416bf19d423ef8e77c8959361cb7024985258ed1115e571",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -71673,7 +71677,7 @@
      "supersedes": "sha256:b648b953bf66d45f47d5f02c528a3d424d453049d1b245b43e2f19919b361431",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -71719,7 +71723,7 @@
      "supersedes": "sha256:b451a6a278a6e5a77ec83013d5a4730ae2f03d969b42ca5361d878ef55eace21",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -71997,7 +72001,7 @@
      "supersedes": "sha256:d116d2cbef8bbf80059fd32e9efb40b727e894c645bf92ac0bff973a35f725c8",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -72073,7 +72077,7 @@
      "supersedes": "sha256:1194228423d1623fd5c2c32df0b5ad36463c3cc97621b946b609c3cbf4a0e140",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -72135,7 +72139,7 @@
      "supersedes": "sha256:8bbd2574475872e0d9dec8afa72825695ac5f786d63683e7bcb67841f3f3165c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -72229,7 +72233,7 @@
      "supersedes": "sha256:b79542d1e5feac85fad30fa796a1a3dfee12a1f678cc7f02adc01626c42f3200",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -72615,7 +72619,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -72711,7 +72715,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -72777,7 +72781,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -72907,7 +72911,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -73003,7 +73007,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -73085,7 +73089,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -73215,7 +73219,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -74365,7 +74369,7 @@
      "supersedes": "sha256:a5c7db03062a4e1b86cbf0da3e7a17ccd1985406718f6032b4d9b983b74bf68f",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -74411,7 +74415,7 @@
      "supersedes": "sha256:7e2042b287cb7219698ba868b50738f92568811a52e93dff7e055491bca89bb8",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -74544,7 +74548,7 @@
      "supersedes": "sha256:3d9618050201b0f34607e20bffb4ec9cde89fc3140d05125230e77d207ad1990",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -74590,7 +74594,7 @@
      "supersedes": "sha256:e5319694b2db651c4af6a6c4a212d3bef49cd260148e10647e1a32db7847e6bb",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -75096,7 +75100,7 @@
      "supersedes": "sha256:266dbf661a69bab74e04c2ac0e7e4731113b0efc8af68d94a910a5fffaab7963",
      "authorshipUnresolved": {
       "reason": "6e67b269: 65a435a2: regenerated with no authored source change before it",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -75190,7 +75194,7 @@
      "supersedes": "sha256:82488557e6cb25e36023fbe019474e6dba5f4cdf9005c2f38bd92fab5e363eff",
      "authorshipUnresolved": {
       "reason": "6e67b269: 65a435a2: regenerated with no authored source change before it",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -75328,7 +75332,7 @@
      "supersedes": "sha256:cdbe9e3427921e3b4e7c85da925830f9a13713fe457867c35c07450c99faac19",
      "authorshipUnresolved": {
       "reason": "6e67b269: 65a435a2: regenerated with no authored source change before it",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -77062,7 +77066,7 @@
      "supersedes": "sha256:d344b87a12e946cb4307287da20b4fd58bfbfbc7242471b4913388ccfdb5c9ff",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -77138,7 +77142,7 @@
      "supersedes": "sha256:3bee7306493273e911ee6708226e8d2eba5dd84e98a38c6ed9b4d73069687174",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -77230,7 +77234,7 @@
      "supersedes": "sha256:6c9c393f46b2f7159292cca61c0e75f3d1207df3feea9c20322ffad7b997e4b0",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -77292,7 +77296,7 @@
      "supersedes": "sha256:c086c77db3f7c821ab87e015eff7980b3d61aee6fa5c69e0b35f7b2be806a8f0",
      "authorshipUnresolved": {
       "reason": "6e67b269: 65a435a2: regenerated with no authored source change before it",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -77384,7 +77388,7 @@
      "supersedes": "sha256:4fb1dd54895433da06cd98c1c9c94be3fe96d279c402fbf86f9b0737bd0ab76d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -77460,7 +77464,7 @@
      "supersedes": "sha256:a07b3b9da53b510446bef8087b12af09e9f23872d1a2d6df7517968912e0891b",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -77836,7 +77840,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -77978,7 +77982,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -78138,7 +78142,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -78606,7 +78610,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -79184,7 +79188,7 @@
      "supersedes": "sha256:40ce9d80acb477ae39fdf3b3e54a5822c3ad4dd4a6608ef4fdddd7b5cd792dcd",
      "authorshipUnresolved": {
       "reason": "history gives mixed author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -79295,12 +79299,12 @@
       "rule": "independent-session@1",
       "sessions": [],
       "complete": false,
-      "digest": "sha256:b1cabaf01bedeafd5b178a14ecb2284539ad641e337b9c0596d35deb31fcc32a"
+      "digest": "sha256:4c0b97b8982938ede4aa714ad21c7076cfc454b91f70dcc9c016a8b6f5c0ac13"
      },
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Codex",
-      "digest": "sha256:98dddabceb94c10848b50f38977f0911b88c151254916af26c5ff5a700ae0ac9"
+      "digest": "sha256:dfddc6b8b13bfcc118ff900b2a2077cdff7bbc55b6282659074fc516fe1e27a1"
      }
     }
    ]
@@ -79762,7 +79766,7 @@
      "supersedes": "sha256:4d6343e6aecbd931b4aa7a308a0447a5cc51ddf3ab4713fc1d9a5c2ece4fdcde",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -80134,7 +80138,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -80334,7 +80338,7 @@
      "supersedes": "sha256:4187e4a2ea738a3f9279f9a9a70746dccd97f5ac1cb1e29d2d2bd3d51d6173a2",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -80754,7 +80758,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -80912,7 +80916,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -80978,7 +80982,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -81130,7 +81134,7 @@
      "supersedes": "sha256:26bfdedf8d97380bcba09f84fe3a0a5fa1da3b29fc3c8183c531633be446d53d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -81302,7 +81306,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -81460,7 +81464,7 @@
      "supersedes": "sha256:3152ebee0e8ca7ba5ee4bebad194c17a42e4f8bfc2ed3740ba44acf5659f36b4",
      "authorshipUnresolved": {
       "reason": "cf0273b3: a00d7844: a merge inside the branch produced this content; 6e67b269: 445d1ba4: a merge inside the branch produced this content",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -81618,7 +81622,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -81684,7 +81688,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -82034,7 +82038,7 @@
      "supersedes": "sha256:a1024fe826278c1b8f1441f58a750f54056ac3cd5ef279c926464f43018579db",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -82112,7 +82116,7 @@
      "supersedes": "sha256:ca609afa99b69ea429967f1cc0662b36611804e56c3fb2ca71b3c53460da709e",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -82230,7 +82234,7 @@
      "supersedes": "sha256:ff12bf0f7ce84f849a8ba6b2fa11cca68f6395140f3aa2b1a9a5916347a2c29c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -82372,7 +82376,7 @@
      "supersedes": "sha256:5934d6654a07ff5c2c6919d381cb52e7b9869049f0ab2dc065f21ef41c38a4c7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -82480,7 +82484,7 @@
      "supersedes": "sha256:ac3af86d381499cd5b0b7c32e68e7475108762226580329c4861a91c4396877d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -82590,7 +82594,7 @@
      "supersedes": "sha256:9d3059a9bd006494af639ddbddb2e78f75e70ed4865ad8b713b88e721896fc37",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -82990,7 +82994,7 @@
      "supersedes": "sha256:85411a90ec498ede408ad9fe8962442f7c7fcd05c10bd660007ef95302747561",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -83046,7 +83050,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -83076,7 +83080,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -83122,7 +83126,7 @@
      "supersedes": "sha256:d5addc0116a25385ee8784aaca1f1616de6e8e853d8768d329a32ed393a3fd25",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -83152,7 +83156,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -83182,7 +83186,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -83212,7 +83216,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -83242,7 +83246,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -83314,7 +83318,7 @@
      "supersedes": "sha256:994526f43aaa378808c5376130b46d6d768cfac262b084209c62f02666b68079",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -83720,7 +83724,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -83750,7 +83754,7 @@
      ],
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -83796,7 +83800,7 @@
      "supersedes": "sha256:e85262823ddf963e20382aa3bb7fe789348509bec7f8dfea4222487653c1164d",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -83931,7 +83935,7 @@
      "supersedes": "sha256:4046252ebdaacf0b64ce0d53a9036aeee8f5d2894252616fc9cd4c8efa846ac9",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -83993,7 +83997,7 @@
      "supersedes": "sha256:066348709686e0271340cb8b99ee1b89b24821691abb09a71d160772cf0957bf",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -84055,7 +84059,7 @@
      "supersedes": "sha256:1fc3acc9ae90e6872c605af6494f0c8da984636689d539e9900347bc84cbec65",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -84205,7 +84209,7 @@
      },
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -85659,7 +85663,7 @@
      "supersedes": "sha256:dd5eefecc661faa8fba6fb0d8f2496ca7680b0c1c437900d7a0974e9a5f9f878",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -85895,7 +85899,7 @@
      "supersedes": "sha256:d8421948c5da0f129c0571084ad62d7397edcd00fb2f01484f9a4289701a784e",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -86255,7 +86259,7 @@
      "supersedes": "sha256:f78a357ba8666ed20b749e77811705f1de37a41feb078683fb3834c646358e44",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -86523,7 +86527,7 @@
      "supersedes": "sha256:de109c0ed4055864a9c38468cc9aa6b53b59283ecc929960ce08982a9a8b9196",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -86739,7 +86743,7 @@
      "supersedes": "sha256:ce5d9a6a5e1dcf34ff010f11f492b2e35d74adcf71779bdbefe6f38999807d88",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -86857,7 +86861,7 @@
      "supersedes": "sha256:e5167b8c2755f603e30343aa646d17f76ff038bb094f516024c61f18f6e0bde1",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -87085,7 +87089,7 @@
      "supersedes": "sha256:092b3506adf162e604319df792c45bd66b3b77509afd3e4e56ac05143f9d7b5e",
      "authorshipUnresolved": {
       "reason": "6e67b269: 445d1ba4: a merge inside the branch produced this content",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -87161,7 +87165,7 @@
      "supersedes": "sha256:3ce252b7e124e5c49caf00bc8e7c3a3cb649d0443504ea40b2fc58f4dbbe84f2",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -87200,7 +87204,7 @@
      "approvalDigest": "sha256:3a41719f09d1a8b8534b2ee37b164e75f68b1c538bc0255001b486da22c89d8d",
      "authorshipUnresolved": {
       "reason": "recorded commit 903bf620 did not produce this content, and an approval is bound to it",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -87242,7 +87246,7 @@
        "session_01SetMKcJSEoaDyVFjtUwsDG"
       ],
       "complete": true,
-      "digest": "sha256:f41eb3d35983dbdc3b6f63c74e7f2ab11d8c0f708815ed5b7b0ea9fc3d095c06"
+      "digest": "sha256:4c27f2132953cec19ef374044e4b2a0efc16864b798524ef4d45b9bd05d16851"
      },
      "reviewer": "Claude",
      "reviewedAt": "2026-12-12T22:29:49.731Z",
@@ -87250,7 +87254,7 @@
      "authorshipEvidence": {
       "rule": "authorship-lineage@1",
       "author": "Claude",
-      "digest": "sha256:e4f0bba94442f0e17ccc82f903a6d5d3cc367e77f3f5e456939fef6f6b86b8e6"
+      "digest": "sha256:7adb1d9e0b1f2d62e1ebf88f07c324006b212807b1251026ff0eb7ac17136dbd"
      }
     },
     {
@@ -87312,7 +87316,7 @@
      "supersedes": "sha256:f7b5d0642ba6534aa8520c60e929eb097207392a719b3b055c8e51fd44f6db31",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -87358,7 +87362,7 @@
      "supersedes": "sha256:5fbe097474ce07312507d3bc20f9e4cbff38f3c1ade59fb06da6f13fe3fdf5aa",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -87744,7 +87748,7 @@
      "supersedes": "sha256:95c504bb44e60e5d197cf9021971bde415810b6abdb757d5beffc67b75edc00e",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -87790,7 +87794,7 @@
      "supersedes": "sha256:aedc53f0b8b665d0647d77170441da1d8e4a03947ed84e70727754c10428a5d7",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -87882,7 +87886,7 @@
      "supersedes": "sha256:01de993c122ba213489cc5d43ec783cd4eb2c176b20a92254c68e35e667d1632",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -87928,7 +87932,7 @@
      "supersedes": "sha256:e1ecc9678d381379e519d86b213b6857b5c4cbaaf89aec2b2422528ab1c3b07f",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -87990,7 +87994,7 @@
      "supersedes": "sha256:0a5391176f3ecc1d98ce4e892ab3814e52633be38d54751d73cfa8de66c44209",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -88108,7 +88112,7 @@
      "supersedes": "sha256:fc998c03507218564dce857f2bab199e48396af233927fd5ca48e6522a97125c",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -88170,7 +88174,7 @@
      "supersedes": "sha256:b4c7423f78f781e0a577bada2da1ed9c587e5e9cd23d4bcc4a60cb9e1ff9c124",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -88258,7 +88262,7 @@
      "supersedes": "sha256:6c2cae233a42fb9e625e33b2598fd619e83de4b051baaa03854589da50bbd4b4",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -88366,7 +88370,7 @@
      "supersedes": "sha256:fe5804e8a35094f4f8a1b23b1b562a85b3e2b83cfb7c6bc341e81dd571785cd8",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
@@ -88428,7 +88432,7 @@
      "supersedes": "sha256:9e0b12236d0c88deb33fa35a0e2c04f73b28ba5b70a9d1f31f66842cf3f3f3f0",
      "authorshipUnresolved": {
       "reason": "history gives unknown author",
-      "asOf": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
+      "asOf": "e43a347aa524f103f9d244c928ea41d58283a210"
      }
     }
    ]
