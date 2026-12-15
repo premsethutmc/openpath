@@ -63835,7 +63835,7 @@
    "strategy": "spot_the_mistake",
    "intervention": "conceptual",
    "misconceptionSpecific": true,
-   "addresses": "additive",
+   "addresses": null,
    "revisions": [
     {
      "contentHash": "sha256:3aa77e96760e26b926a5a5f861b470758c2ec94c987d9da578fcde27c620cb76",
@@ -63925,6 +63925,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:29b1ee0fc44b401106d287e98a89b0639f50d43db296ab008b35f450c252d028"
+    },
+    {
+     "contentHash": "sha256:dfe5a612054ec37ce6452b03a295a8641d13e537574d1ab81456d4b894b5f1f9",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-15T11:57:17.070Z",
+      "note": "content changed: the decision on sha256:36c88d6e27e1 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:36c88d6e27e1e90f391929b9085444d6527fb527f83b7a80965209ea37bf9650"
     }
    ]
   },
@@ -87216,7 +87232,7 @@
    "strategy": "spot_the_mistake",
    "intervention": "procedural",
    "misconceptionSpecific": true,
-   "addresses": "sin-cos-swapped",
+   "addresses": null,
    "revisions": [
     {
      "contentHash": "sha256:4e2502a7cf90555b6da90e1e09c8f01ff48a36be86987f943d290565dbaac7ee",
@@ -87272,6 +87288,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:4e2502a7cf90555b6da90e1e09c8f01ff48a36be86987f943d290565dbaac7ee"
+    },
+    {
+     "contentHash": "sha256:22ae7bfa075974407ee639a1c225212d9cbc81609055dd508d9bcf2d99ce47fe",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-15T11:57:17.034Z",
+      "note": "content changed: the decision on sha256:eb8c898d4a83 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:eb8c898d4a83df225e49ddc6fb2ff2206dc5de86d62e88af1f4a2a816d2b2084"
     }
    ]
   },
