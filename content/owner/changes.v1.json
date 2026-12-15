@@ -3,6 +3,70 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-15",
+   "status": "waiting for approval",
+   "title": "30 lessons sent back by the independent reviews are rewritten (second half)",
+   "what": "Each lesson now fixes the exact fault the reviewer found, shows every step with its reason, names one common slip, and ends with a new practice question and a new check question that the slip gets wrong. Factors: pairs tried in turn for 48 (1 × 48 … 6 × 8, stop when the pairs meet, and why stopping is safe); the overview now teaches multiples and common multiples (a frog jumping 4s and a rabbit jumping 6s meet at 12, 24, 36, 48). Bisectors: why the radius must be more than half of AB, why the angle bisector works (the same three sides, explained in Class 6 words), 60° from an equilateral triangle and 90° from a straight line, step by step with pictures; the overview drops ≅, SAS, CPCT and ⇔ and draws the angle bisector. Expanding brackets: (x − 7)(x + 3) with every signed product, −7x + 3x = −4x, and the dropped-sign slip. Trigonometric values: the table of values, why tan 60° = √3, and cos 45° − tan 60° worked to (√2 − 2√3)/2. Proportion: 104 ÷ 8 = 13 and 13 × 11 = 143 written out; the 'what it builds on' lesson now teaches sharing and the times tables with 72 ÷ 6 = 12. Factorising: why the two numbers multiply to the constant and add to the x coefficient, all the pairs listed, a check whose options include the copied-coefficient slip (now typed), negative numbers in the 'what it builds on' lesson, and an overview with one notation and no stray c. Euclid's algorithm: 72 = 3 × 22 + 6 down to HCF 2; the overview finishes every chain (HCF of 28 and 19 is 1, of 928 and 92 is 4), checks HCF × LCM = 5 × 900 = 4500, and drops the adult names. LCM: up the 15 times table to 30, prime factors with the shared 2 taken once (84), the ladder drawn out (11 × 1 × 2 = 22; 2 × 7 × 8 = 112), 16, 32, 48 for 12 and 16, and checks where multiplying the two numbers is wrong; the overview explains HCF × LCM in Class 4 words. Inverse proportion: workers and days through one worker (3 × 16 = 48, 48 ÷ 2 = 24) and why the product stays the same; spot-the-mistake uses 6 × 20 = 120, 120 ÷ 4 = 30. Prime factors: 108 divided by 2 twice then 3 three times, and why the divisors are the primes; a factor tree drawn for 96; why 1 is not prime and 280 worked out. Ratio: why dividing by the HCF keeps the ratio and leaves the simplest form, the slip of stopping early, and a units example (120 cm to 2 m = 3 : 5); the overview no longer mentions an option it does not show. Multiplying polynomials: every term times every term, then like terms collected, for (x + 5)(x² − 2x + 5). Ticket problems: both equations written and solved (x = 15, y = 50) and each value matched to its letter. The overviews of factors, bisectors, factorising, Euclid's algorithm, HCF and LCM, and ratio now have their own practice and check questions. Each lesson waits for a separate Claude session or Codex to review it; nothing was approved. Not yet in the app: those six overviews each name their own practice question and check question, but the app does not ask them yet (it asks questions only after a method lesson, not after an overview); wiring that in is separate work. The special-angles lesson's check is now a typed question (bisecting 90° twice), not a drawing, so the list of lessons with a drawn check has four entries instead of five.",
+   "links": [
+    {
+     "label": "Factors and multiples",
+     "href": "/year/#try-skill=MATH.number.factors-multiples"
+    },
+    {
+     "label": "Bisectors",
+     "href": "/year/#try-skill=MATH.geometry.constructions-bisectors"
+    },
+    {
+     "label": "Expanding brackets",
+     "href": "/year/#try-skill=MATH.algebra.identities"
+    },
+    {
+     "label": "Trigonometric values",
+     "href": "/year/#try-skill=MATH.trigonometry.ratios"
+    },
+    {
+     "label": "Direct proportion",
+     "href": "/year/#try-skill=MATH.number.proportion"
+    },
+    {
+     "label": "Factorising",
+     "href": "/year/#try-skill=MATH.algebra.factorisation"
+    },
+    {
+     "label": "Euclid's algorithm",
+     "href": "/year/#try-skill=MATH.number.euclid-algorithm"
+    },
+    {
+     "label": "HCF and LCM",
+     "href": "/year/#try-skill=MATH.number.hcf-lcm"
+    },
+    {
+     "label": "Inverse proportion",
+     "href": "/year/#try-skill=MATH.algebra.inverse-proportion"
+    },
+    {
+     "label": "Prime factors",
+     "href": "/year/#try-skill=MATH.number.prime-factorisation"
+    },
+    {
+     "label": "Ratio",
+     "href": "/year/#try-skill=MATH.number.ratio"
+    },
+    {
+     "label": "Multiplying polynomials",
+     "href": "/year/#try-skill=MATH.algebra.polynomials"
+    },
+    {
+     "label": "Ticket problems: pairs of equations",
+     "href": "/year/#try-skill=MATH.reasoning.model-selection"
+    },
+    {
+     "label": "The owner's change log",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
    "date": "2026-12-13",
    "status": "live",
    "commit": "eb7e8d92044fef4f5f4fd103ad552eea7e8bdd3d",

@@ -686,7 +686,7 @@
    "kind": "card",
    "competency": "MATH.algebra.factorisation",
    "title": "Factor algebraic expressions",
-   "hash": "3462edde",
+   "hash": "1a000c10",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -2176,7 +2176,7 @@
    "kind": "card",
    "competency": "MATH.geometry.constructions-bisectors",
    "title": "Construct perpendicular and angle bisectors",
-   "hash": "65aa7ab8",
+   "hash": "3af9e28b",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3692,7 +3692,7 @@
    "kind": "card",
    "competency": "MATH.number.factors-multiples",
    "title": "Find factors and multiples",
-   "hash": "b7f497ca",
+   "hash": "440f4490",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -3839,7 +3839,7 @@
    "kind": "card",
    "competency": "MATH.number.hcf-lcm",
    "title": "Find common factors, common multiples, HCF and LCM",
-   "hash": "92c70d41",
+   "hash": "de02a621",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4205,7 +4205,7 @@
    "kind": "card",
    "competency": "MATH.number.prime-factorisation",
    "title": "Express a number as a product of primes",
-   "hash": "7180d342",
+   "hash": "1448087f",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4296,7 +4296,7 @@
    "kind": "card",
    "competency": "MATH.number.ratio",
    "title": "Represent and simplify ratios",
-   "hash": "41a565dc",
+   "hash": "66ea55f8",
    "source": "rule",
    "from": "lesson",
    "classes": [
