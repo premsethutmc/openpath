@@ -41474,7 +41474,7 @@
    "competency": "MATH.algebra.inverse-proportion",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "4b427d27",
+   "contentHash": "d911c685",
    "state": "draft",
    "history": [
     {
@@ -41571,6 +41571,14 @@
      "role": "engineer",
      "at": "2026-12-14T15:00:06.301Z",
      "contentHash": "4b427d27",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-15T02:57:58.743Z",
+     "contentHash": "d911c685",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]

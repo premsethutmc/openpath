@@ -13246,7 +13246,7 @@
       }
      ],
      "guided": "gen:ahinv:10,6,3",
-     "check": "gen:ahinv:4,30,8",
+     "check": "gen:ahinv:5,21,7",
      "replaceTemplateStrategy": true
     }
    ]
