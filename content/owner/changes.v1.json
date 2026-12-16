@@ -4,7 +4,9 @@
  "entries": [
   {
    "date": "2026-12-15",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "ab73a05a7ec25401d81d1e7ead923e0b3892d138",
+   "pr": 571,
    "title": "The last two sent-back 'spot the mistake' lessons are rewritten",
    "what": "These two lessons now show the correct working, not only the wrong answer. Trigonometric values: a table of the standard values, why tan 60° = √3 (sin ÷ cos), and cos 45° − tan 60° worked step by step to (√2 − 2√3)/2; the wrong answer is explained as using tan 30° in place of tan 60°. Direct proportion: 8 pencils for ₹104, so one pencil costs 104 ÷ 8 = ₹13 and 11 pencils cost 13 × 11 = ₹143, with a check; the slip of adding the 3 extra pencils to the price (107) is explained. Each ends with a new practice question and a new check question whose options include the slip's wrong answer. Each lesson waits for a separate Claude session or Codex to review it; nothing was approved.",
    "links": [
@@ -24,7 +26,9 @@
   },
   {
    "date": "2026-12-13",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "4f52c7333866cb06cb18b31430acc172f3f89e72",
+   "pr": 570,
    "title": "The other 28 lessons sent back by the sixth to eighth independent reviews are rewritten (second half)",
    "what": "Each lesson now fixes the exact fault the reviewer found, shows every step with its reason, names one common slip, and ends with a new practice question and a new check question that the slip gets wrong. Ratio: why dividing by the HCF keeps the ratio equal and gives the simplest form, units made the same first, and an overview with its own questions and no unexplained 'option C'. Choosing a model: the two equations written and solved (x = 15, y = 50) before matching each value to its letter. Inverse proportion: numbers where the old y and the new x differ, why x × y stays the same, and the one-worker step in plain words. Factors and multiples: factor pairs written out with why you can stop, multiples taught, and an overview with a picture and its own questions. HCF and LCM: the times-table method, the ladder, prime factors taken the greatest number of times, and checks whose numbers share a factor, so multiplying gives a wrong answer; the overview explains HCF × LCM with the ladder, in Class 4 words. Bisectors: why each construction works told with folds and equal lengths (no congruence words), why the radius must be more than half of AB, 60° from an equal-sided triangle, with pictures; the overview has its own questions. Factorising: why the two numbers multiply to the constant and add to the x term, the copy slip caught by a typed check, and an overview with one notation for splitting the middle term. Euclid: every chain worked to remainder 0, the HCF stated, and HCF × LCM checked. Prime factors: a factor tree drawn, dividing by the same prime again, and why 1 is not prime. Expanding brackets, direct proportion and multiplying polynomials: the 'what it builds on' lessons now teach the step with an example. Each lesson waits for a separate Claude session or Codex to review it; nothing was approved.",
    "links": [
