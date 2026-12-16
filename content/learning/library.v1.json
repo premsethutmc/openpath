@@ -13921,20 +13921,53 @@
      "needs": [],
      "screens": [
       {
+       "title": "A common wrong answer",
        "role": "misconception",
        "instance": "gen:anstd:1,2,2,3,1",
-       "title": "A common wrong answer",
        "text": [
-        "A question: “Find the exact value of cos 45° − tan 60°.” A common wrong answer is (3√2 − 2√3)/6.",
-        "The values of sin and cos were swapped (and tan taken as cot): for example sin 30° = 1/2 and cos 30° = √3/2."
+        "Find the exact value of cos 45° − tan 60°. A common wrong answer is (3√2 − 2√3)/6.",
+        "It comes from reading the table the wrong way: tan 60° was taken as √3/3. But √3/3 is tan 30°, not tan 60°.",
+        "The cos 45° part was right: at 45°, sin and cos are equal, both √2/2, so mixing them up there changes nothing."
        ],
        "math": [
-        "Not (3√2 − 2√3)/6, but (√2 − 2√3)/2"
+        "Wrong: √2/2 − √3/3 = (3√2 − 2√3)/6",
+        "√3/3 is tan 30°, not tan 60°",
+        "sin 45° = cos 45° = √2/2"
+       ]
+      },
+      {
+       "title": "The values to use, and why",
+       "role": "strategy",
+       "instance": "gen:anstd:1,2,2,3,1",
+       "text": [
+        "In the right triangle with angles 30° and 60°, the sides are 1, √3 and 2. Opposite over hypotenuse gives sin 30° = 1/2 and sin 60° = √3/2. Adjacent over hypotenuse gives cos 30° = √3/2 and cos 60° = 1/2.",
+        "tan is sin ÷ cos. So tan 60° = (√3/2) ÷ (1/2) = √3. It is more than 1 because 60° is a steep angle: the opposite side is longer than the adjacent side."
+       ],
+       "math": [
+        "sin 30° = 1/2, cos 30° = √3/2, tan 30° = √3/3",
+        "sin 45° = √2/2, cos 45° = √2/2, tan 45° = 1",
+        "sin 60° = √3/2, cos 60° = 1/2, tan 60° = √3",
+        "tan 60° = (√3/2) ÷ (1/2) = √3"
+       ]
+      },
+      {
+       "title": "Solved correctly",
+       "role": "strategy",
+       "instance": "gen:anstd:1,2,2,3,1",
+       "text": [
+        "cos 45° = √2/2 and tan 60° = √3.",
+        "To subtract, write √3 over 2 as well: √3 = 2√3/2. Then subtract the tops: √2/2 − 2√3/2 = (√2 − 2√3)/2.",
+        "A quick check: tan 60° must be more than 1. If the value you used for tan 60° is less than 1, you have used tan 30°."
+       ],
+       "math": [
+        "cos 45° = √2/2",
+        "tan 60° = √3 = 2√3/2",
+        "√2/2 − 2√3/2 = (√2 − 2√3)/2"
        ]
       }
      ],
-     "guided": "gen:anstd:0,2,0,4,2",
-     "check": "gen:anstd:0,2,2,3,2:mc"
+     "guided": "gen:anstd:2,3,0,1,1",
+     "check": "gen:anstd:0,3,2,3,0:mc"
     },
     {
      "id": "check_what_it_uses",
@@ -17849,20 +17882,37 @@
      "needs": [],
      "screens": [
       {
+       "title": "A common wrong answer",
        "role": "misconception",
        "instance": "gen:prop:8,13,11",
-       "title": "A common wrong answer",
        "text": [
-        "A question: “8 pencils cost ₹104. At the same price each, how much do 11 pencils cost, in rupees?” A common wrong answer is 107.",
-        "The change in the number of pencils (3) was added to the price. Every pencil costs the same, so find the price of one pencil and multiply it by 11."
+        "8 pencils cost ₹104. At the same price each, how much do 11 pencils cost? A common wrong answer is ₹107.",
+        "It comes from adding the 3 extra pencils to the price: 104 + 3 = 107. That would make each extra pencil cost only ₹1."
        ],
        "math": [
-        "Not 107, but 143"
+        "11 − 8 = 3 more pencils",
+        "Wrong: 104 + 3 = 107"
+       ]
+      },
+      {
+       "title": "Solved correctly",
+       "role": "strategy",
+       "instance": "gen:prop:8,13,11",
+       "text": [
+        "Every pencil costs the same, so first find the price of one pencil: share ₹104 among 8 pencils. 104 ÷ 8 = 13, so one pencil costs ₹13.",
+        "11 pencils cost 11 times as much as one: 13 × 11 = 143. So 11 pencils cost ₹143.",
+        "Check: 3 more pencils cost 3 × 13 = ₹39 more, and 104 + 39 = 143."
+       ],
+       "math": [
+        "104 ÷ 8 = 13",
+        "13 × 11 = 143",
+        "11 pencils cost ₹143",
+        "Check: 3 × 13 = 39 and 104 + 39 = 143"
        ]
       }
      ],
-     "guided": "gen:prop:3,3,12",
-     "check": "gen:prop:8,5,11:mc"
+     "guided": "gen:prop:5,5,10",
+     "check": "gen:prop:2,12,3:mc"
     },
     {
      "id": "check_what_it_uses",

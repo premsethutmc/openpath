@@ -3,6 +3,26 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-15",
+   "status": "waiting for approval",
+   "title": "The last two sent-back 'spot the mistake' lessons are rewritten",
+   "what": "These two lessons now show the correct working, not only the wrong answer. Trigonometric values: a table of the standard values, why tan 60° = √3 (sin ÷ cos), and cos 45° − tan 60° worked step by step to (√2 − 2√3)/2; the wrong answer is explained as using tan 30° in place of tan 60°. Direct proportion: 8 pencils for ₹104, so one pencil costs 104 ÷ 8 = ₹13 and 11 pencils cost 13 × 11 = ₹143, with a check; the slip of adding the 3 extra pencils to the price (107) is explained. Each ends with a new practice question and a new check question whose options include the slip's wrong answer. Each lesson waits for a separate Claude session or Codex to review it; nothing was approved.",
+   "links": [
+    {
+     "label": "Trigonometric values",
+     "href": "/year/#try-skill=MATH.trigonometry.ratios"
+    },
+    {
+     "label": "Direct proportion",
+     "href": "/year/#try-skill=MATH.number.proportion"
+    },
+    {
+     "label": "The owner's change log",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
    "date": "2026-12-13",
    "status": "waiting for approval",
    "title": "The other 28 lessons sent back by the sixth to eighth independent reviews are rewritten (second half)",
