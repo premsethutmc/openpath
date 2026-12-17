@@ -39,8 +39,8 @@ test("every sum in the taught working is true, every box accepts its own answer,
         }
         const ask = s.ask ? { lead: s.ask.lead, lhs: s.ask.value, value: s.ask.value } : askOf(s.shown);
         if (ask) assert.ok(judge(ask, ask.value), `${at}: ${ask.lead}`);
-        const sum = s.ask && /([\d\s−+×÷()²]+) =$/.exec(s.ask.lead), want = sum && calc(sum[1].trim());
-        if (want !== null && want !== false && Number.isFinite(want)) assert.equal(calc(s.ask!.value), want, `${at}: ${s.ask!.lead}`);
+        const sum = s.ask && /([\d\s−+×÷()²]+) =$/.exec(s.ask.lead), want = sum ? calc(sum[1].trim()) : null;
+        if (want !== null && Number.isFinite(want)) assert.equal(calc(s.ask!.value), want, `${at}: ${s.ask!.lead}`);
       }
       const ends = family === "quad" ? (() => { const m = /solutions are (−?\d+) and (−?\d+)/.exec(last)!, [a, b] = [calc(m[1])!, calc(m[2])!]; return a !== b && [a, b].every((x) => x * x + p[0] * x + p[1] === 0); })()
         : family === "alsys" ? last.endsWith(`The solution is (${p[4]}, ${p[5]}).`.replace(/-/g, "−"))
