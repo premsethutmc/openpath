@@ -693,23 +693,44 @@
     },
     {
      "contentHash": "sha256:88cfdf753f3be22393e7ce7832cb217d090390e60189207dd7d85eb94a2c9e50",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.392Z",
-      "note": "content changed: the decision on sha256:ccbc054817f1 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T04:12:48.271Z",
+      "note": "Read every screen (also rendered in the child build, with the practice steps under it) and both questions. Recomputed: 13 - 1 = 12 jumps, 12 x 6 = 72, 80; 8 + 13 x 6 = 86 is term 14; guided 17 + 16 x 4 = 81; check 11 + 8 x 5 = 51. Earlier fault fixed: it shows the jumps from term 1 to terms 2 and 3, says why there are n - 1, and works the times fact. The warned slip (9 jumps) gives 56 on the check, so it is caught. Fresh numbers; Class 9 wording; the practice steps count jumps the same way.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:ccbc054817f11d024e3a376daaa2b946d99be1a10d27adcd40cf9675dfbd4d36",
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:e382b0cbede095186dd2b597cb296d6075e4ce5b53277bb7db3a5f4f9a441111"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:ca51846b99698af2bee2cb07ffd8cc0539faef17aea10ce42b1127cd3a768afd"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T04:12:48.271Z",
+     "reviewerSession": "session_014AeEbXJqkuqCEjoe5WvbTC",
+     "approvalDigest": "sha256:6e5b42a3c7732508d7e3e453c79622565465af909aef75ca4c02b2bc406bcb59"
     }
    ]
   },
@@ -6348,23 +6369,44 @@
     },
     {
      "contentHash": "sha256:3427d03f4840acdd90492908772dea2c79f0604c61a87b9d1e3ec7e0791784d6",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.393Z",
-      "note": "content changed: the decision on sha256:94418c1e7740 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T04:12:46.376Z",
+      "note": "Read every screen (also rendered in the child build, with the practice steps under it) and both questions. Recomputed and confirmed by putting numbers in: -4/(2x + 5); (x - 4)/(x + 3), f(2) = -10 and back to 2; guided (-4x - 1)/(x - 4); check (-2x + 4)/(x + 3). Earlier faults fixed: says why solving for x gives the inverse, each move is written (add 5x to both sides; expand y(x - 1) = xy - y; move the terms), and a bottom with a number is worked. Losing the warned sign gives (2x - 4)/(x + 3) on the check, so it is caught. Fresh numbers; Class 10 wording.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:94418c1e7740d4b218e565ca6dc069ac87f1fa807c248a3824334c3314aa16ff",
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:3880ea1b42c88348644f1d7031668dcebe17d00f7e00efddd76ff2a7e34e8aa4"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:93ec8b752d0b51980d393182ec6d1357df790b52c3df1014573df532d49804a5"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T04:12:46.376Z",
+     "reviewerSession": "session_014AeEbXJqkuqCEjoe5WvbTC",
+     "approvalDigest": "sha256:cbb80a82566d7ea81ad6162a856bd71c5ab7467bb9beaaa87ed0ded39f8ebb50"
     }
    ]
   },
@@ -15601,15 +15643,18 @@
     },
     {
      "contentHash": "sha256:74128e372ffbffeeb8dc32d15b987edc857fa95f48d774ef89c7c8e36b7ea4c4",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.083Z",
-      "note": "content changed: the decision on sha256:330ef879f2c9 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T04:12:01.616Z",
+      "note": "Maths on the screens correct: (x - 2)(x - 5), (x - 5)(x + 2), guided 1 and 4, check 2 and 6; the earlier faults are fixed. Fault (standards 1 and 3): what the child does on each screen contradicts its words, on the very sign the lesson warns about. Screen 1 says find two numbers that multiply to 10 and ADD TO -7 (-2 and -5); its 'Work it with me' then says 'Two numbers that multiply to 10 and add to 7'. Screen 2 says 'They add to -3: -5 and 2'; its practice says 'multiply to -10 and add to 3'. The guided help says 'add to 5' for x^2 - 5x + 4. The practice means the solutions, the lesson means the numbers in the brackets, and nothing says so. The practice also never shows the brackets: it goes from the pair to 'Each bracket can be zero: x = 2 or x = 5'. Make the steps of the quad family (gen:quad) say the pair that adds to b, then the two brackets, then each bracket equal to 0, or teach the screen the way the steps work.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths on the screens correct: (x - 2)(x - 5), (x - 5)(x + 2), guided 1 and 4, check 2 and 6; the earlier faults are fixed. Fault (standards 1 and 3): what the child does on each screen contradicts its words, on the very sign the lesson warns about. Screen 1 says find two numbers that multiply to 10 and ADD TO -7 (-2 and -5); its 'Work it with me' then says 'Two numbers that multiply to 10 and add to 7'. Screen 2 says 'They add to -3: -5 and 2'; its practice says 'multiply to -10 and add to 3'. The guided help says 'add to 5' for x^2 - 5x + 4. The practice means the solutions, the lesson means the numbers in the brackets, and nothing says so. The practice also never shows the brackets: it goes from the pair to 'Each bracket can be zero: x = 2 or x = 5'. Make the steps of the quad family (gen:quad) say the pair that adds to b, then the two brackets, then each bracket equal to 0, or teach the screen the way the steps work."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -15617,7 +15662,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2527abf34b92e4eb76af9d765a3b84ab3a1ab975f835f64094f3c7bb8df512f7"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbXcQwajjyNgQDA82DL",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:0cb74ef37db8b0a4065127596b7260e116443520b54fc41571869b5928dc7651"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T04:12:01.616Z",
+     "reviewerSession": "session_014AeEbXJqkuqCEjoe5WvbTC"
     }
    ]
   },
@@ -15890,23 +15953,45 @@
     },
     {
      "contentHash": "sha256:f9d3248613c6eaeea8e32bca4c68f3749e7301e73d08f8e2a8043bcd855bf445",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.387Z",
-      "note": "content changed: the decision on sha256:1859c757dfc6 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T04:11:50.295Z",
+      "note": "Read every screen (also rendered in the child build, with the practice steps under it) and both questions. Recomputed: (x + 3)(x - 1) and (x + 5)(x - 1), so (3, 5); guided (x - 5)(x - 1) / ((x - 5)(x + 3)) gives (-1, 3); check (x - 5)(x + 4) / ((x - 5)(x - 6)) gives (4, -6), option B. Earlier fault fixed: both factorisations are found and it says which bracket is in both the top and the bottom and why it may be cancelled. Cancelling the wrong bracket gives (-5, -6), option A on the check, so the slip is caught. Fresh numbers; Class 9 wording.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:1859c757dfc6a971758eef7a8de43bf37a3d0ebcdc1e03d47b0847eb0c1c542e",
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:96022a8b63c912440bf380416a5319aef6a13e23a2e3767f31c248f7548e0f82"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:c0cb52c63e4d2eb33be446abbe1456d94a09617eed8cf0d681c9954409239200"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T04:11:50.295Z",
+     "reviewerSession": "session_014AeEbXJqkuqCEjoe5WvbTC",
+     "approvalDigest": "sha256:eb19c3c96b35fd3c58be584e168d92bb9b1b8d3b6a256760896e08e5ab1a5088"
     }
    ]
   },
@@ -16201,15 +16286,18 @@
     },
     {
      "contentHash": "sha256:8d0f9871f9d23024b332a3abf31a4cbd7d5c8d85afc9362de074348ee8247f5f",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.381Z",
-      "note": "content changed: the decision on sha256:c5acb24591e0 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T04:11:20.274Z",
+      "note": "Maths correct: 24 / 4 = 6; 2^2 = 4; 2^8 = 256; guided 42 / 6 = 7; check 20 / 4 = 5; answering n(A) gives 4, not 5. The earlier faults (why the sizes multiply, an example for counting relations) are fixed. Fault (standard 4): the check is not fresh. 'A = {1, 2, 3, 4} and n(A x B) = 20. How many elements does B have?' is screen 1's example 'A = {1, 2, 3, 4} and n(A x B) = 24. How many elements does B have?' with one number changed: the same set A, the same n(A) = 4 already given on the screen, the same division by 4. A child can copy the line 24 / 4 with 20 in it without finding n(A). Use a set A of another size in the check (e.g. A with 3 or 5 elements).",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 24 / 4 = 6; 2^2 = 4; 2^8 = 256; guided 42 / 6 = 7; check 20 / 4 = 5; answering n(A) gives 4, not 5. The earlier faults (why the sizes multiply, an example for counting relations) are fixed. Fault (standard 4): the check is not fresh. 'A = {1, 2, 3, 4} and n(A x B) = 20. How many elements does B have?' is screen 1's example 'A = {1, 2, 3, 4} and n(A x B) = 24. How many elements does B have?' with one number changed: the same set A, the same n(A) = 4 already given on the screen, the same division by 4. A child can copy the line 24 / 4 with 20 in it without finding n(A). Use a set A of another size in the check (e.g. A with 3 or 5 elements)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -16217,7 +16305,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:f1d933afafda773134e78d898952dcc1741096113051263e5611b707fe25c85c"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:9935d8180ce22922b1e93cb848d2d9d7f1b4c341bbacbf746a10d65762eec0ae"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T04:11:20.274Z",
+     "reviewerSession": "session_014AeEbXJqkuqCEjoe5WvbTC"
     }
    ]
   },
@@ -25258,15 +25364,18 @@
     },
     {
      "contentHash": "sha256:ed8b1a61e6b8131fbc16d04ff78a926c365dbd35b2053e7f397d85a3a75fce67",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.399Z",
-      "note": "content changed: the decision on sha256:2e7cbf7ad5d0 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T04:12:50.670Z",
+      "note": "Maths correct: 6 - (-6) = 12, 6 - 1 = 5, 144 + 25 = 169, 13; guided 8 and -6, 10; check 5 and 12, 13; adding gives 17. The earlier faults (working not shown, no reason) are fixed. Fault (standard 4): the check is not fresh. (0, -6) to (5, 6) is 5 across and 12 up: the screen's own triangle (12 across, 5 up) turned round, with the same sum 25 + 144 = 169, the same root and the same answer 13 that both screens have just given. The wrong answer it should catch, 17, is also printed on screen 1 as wrong. A child can answer 13 without working anything out. Use another triangle in the check (e.g. 8 and 15, giving 17, or 9 and 12, giving 15).",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 6 - (-6) = 12, 6 - 1 = 5, 144 + 25 = 169, 13; guided 8 and -6, 10; check 5 and 12, 13; adding gives 17. The earlier faults (working not shown, no reason) are fixed. Fault (standard 4): the check is not fresh. (0, -6) to (5, 6) is 5 across and 12 up: the screen's own triangle (12 across, 5 up) turned round, with the same sum 25 + 144 = 169, the same root and the same answer 13 that both screens have just given. The wrong answer it should catch, 17, is also printed on screen 1 as wrong. A child can answer 13 without working anything out. Use another triangle in the check (e.g. 8 and 15, giving 17, or 9 and 12, giving 15)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -25274,7 +25383,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:0b9b82b6cc81262b5a412ddd744e02015a97bd91e802325ef6b2446141740586"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:2964aaea7746f526a3216b218910498b8b58fee1a2ff4167e68c1765dd05563a"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T04:12:50.670Z",
+     "reviewerSession": "session_014AeEbXJqkuqCEjoe5WvbTC"
     }
    ]
   },
@@ -51728,23 +51856,45 @@
     },
     {
      "contentHash": "sha256:5c68f9e4fe8a5814f1929dc020382bbb61cfbd1984978064893c9f6f47b397d3",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.382Z",
-      "note": "content changed: the decision on sha256:99dfa3216a80 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T04:11:35.465Z",
+      "note": "Read every screen (also rendered in the child build, with the practice steps under it) and both questions. Recomputed: 83 x 59 = 4897, 2 + 1 places, 4.897, estimate 4.8; 5 x 56 = 280, 2.80 = 2.8; guided 12 x 55 = 660, 6.6; check 66 x 45 = 2970, 29.70 = 29.7. Earlier faults fixed: says why the places add (hundredths times tenths are thousandths), shows the estimate, and works an answer that ends in 0. Dropping the zero first gives 2.97 on the check, so the slip is caught. Fresh numbers; Class 5 wording.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:99dfa3216a802e2f8ad9b8d74a5a5e66c72ac7741ad4deaf6500149486209926",
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:dc149f5d9f362b7e596473426f4f5257f7e7caf80eb5e88097eb5a848c5333c4"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:137e7bcf3b719eafdc73b9112b49ba5861d8413ae69b200ae0bb6c03d6024d8f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T04:11:35.465Z",
+     "reviewerSession": "session_014AeEbXJqkuqCEjoe5WvbTC",
+     "approvalDigest": "sha256:151fc18540e61fd5ae1724ae250a6daf3600c4617f60e3ad030619801df3b0aa"
     }
    ]
   },
@@ -58394,23 +58544,47 @@
     },
     {
      "contentHash": "sha256:fa6cdfb018e07edd61fd37456b07962f792e6058e9d4912ac7f313b1fb7f5837",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.379Z",
-      "note": "content changed: the decision on sha256:f3173316f017 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T04:11:33.801Z",
+      "note": "Read every screen (also rendered in the child build, with the practice steps under it) and both questions. Recomputed: 33 - 5 x 6 = 3, 36 = 6 x 6, 336 / 6 = 56; guided 29 - 27 = 2, 27 = 3 x 9, 33; check 59 - 56 = 3, 32 = 4 x 8, 74. Earlier fault fixed: it names the two things each step uses (the divisor's times table and a take-away) and shows both in every step; the practice says why 33 is taken first. Choosing too few or too many gives 73 or 75 on the check, so a table slip is caught. Fresh numbers; Class 4 wording.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:f3173316f0172e944a641196dcaa9c4bfca3312d409fd83a4df6444a209fb734",
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:4af32b09b9ba2d5db3987df03dc67144271b0e3bdd89e4b52590e319e78f8850"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTkLKokvPVsgEfypFF",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXcQwajjyNgQDA82DL",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:d71411cc3aecbc64712fdccd4c156d475252d42b694e595a4b0fece1570b6916"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T04:11:33.801Z",
+     "reviewerSession": "session_014AeEbXJqkuqCEjoe5WvbTC",
+     "approvalDigest": "sha256:71ec43f343c30af00bc8c55947fe7ca5281923171d03018c0176b8cb1c6b37e5"
     }
    ]
   },
@@ -58544,23 +58718,46 @@
     },
     {
      "contentHash": "sha256:5c4e0da46311d957d27aaac73396b921d6f62bf6640706f7de2a940f57e33cee",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.379Z",
-      "note": "content changed: the decision on sha256:e925388c3c67 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T04:11:01.853Z",
+      "note": "Read every screen (also rendered in the child build, with the practice steps under it) and both questions. Recomputed: 71 = 7 x 9 + 8, 81 = 9 x 9, 711 / 9 = 79; 420 / 6 = 70; guided 285 / 5 = 57; check 720 / 9 = 80. Earlier fault fixed: the bracket steps are worked one at a time and it says the 7 on top stands for 70 nines. The practice board follows the same method. The warned slip (stopping before the 0) gives 8 on the check, so it is caught. Fresh numbers; Class 4 wording.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:e925388c3c67270a29c2cd484c3f216d83ea144bd55899ba68551bed0b586a55",
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a2bcc6a736c64b88b809c2a2c848fd9172dc2e05dd8945b1332682676b7b176d"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXcQwajjyNgQDA82DL",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:7a6f4c7a54a894f19ee44b58bdd04592c13b35dd415f78ce0b6fec24fd6666a5"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T04:11:01.853Z",
+     "reviewerSession": "session_014AeEbXJqkuqCEjoe5WvbTC",
+     "approvalDigest": "sha256:fae04968eb2eb93b29f03a226bb02d8d1be74e263befdf026134c0ea84c1c507"
     }
    ]
   },
@@ -69906,23 +70103,44 @@
     },
     {
      "contentHash": "sha256:fade19bb4accb166c6fb51f5009c8ec4aaa83f513e5f5134031040e06e60c4d6",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.389Z",
-      "note": "content changed: the decision on sha256:f0b82097e188 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T04:11:52.153Z",
+      "note": "Read every screen (also rendered in the child build, with the practice steps under it) and both questions. Recomputed: 5 + 11 = 16, 3/19; 3/18 + 2/18 = 5/18, 13/18; guided 1 - 13/16 = 3/16; check 9/20 + 4/20 = 13/20, 7/20. Earlier faults fixed: different denominators are turned into tickets, and the check's loss differs from win plus draw, so stopping at 13/20 (the warned slip) is caught. Says why the probabilities add to 1. Fresh numbers; Class 9 wording.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:f0b82097e18867804499815fc3bcbdf617505a018fa71a63b36fde820ac4a007",
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:246ef3ae668b8b0f1b5e10bbaf8ea13a8a60f7e559d69e50e9c3c58f17d7c0c3"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:2d929dac791adc72aee3aa2e2925f18d522ad14735791f4994b35141d77d78e2"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T04:11:52.153Z",
+     "reviewerSession": "session_014AeEbXJqkuqCEjoe5WvbTC",
+     "approvalDigest": "sha256:d289f8ba6a9812e1906f5d6f6955a44d38a6864cd8095ba3a531284c55bd8bb2"
     }
    ]
   },
@@ -70566,15 +70784,18 @@
     },
     {
      "contentHash": "sha256:8c2ea6d5c03fdf1a5d6f75dfc5ddc1411ee70440ea5bd7ece93d7bbf2d5f5088",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.391Z",
-      "note": "content changed: the decision on sha256:950f7900db65 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T04:12:03.481Z",
+      "note": "Maths correct: 13 - 11 = 2, 19 - 11 = 8, 2 + 11 + 8 = 21, outside 8/29; guided 4/17; check 7/25 - 4/25 = 3/25, and P(A) - P(B) gives 1/25, so the slip is caught. The diagram (engine figure) on screen 1 matches the numbers. Faults (standards 1 and 3): screen 2 is 'Read the answer from the diagram' but has no diagram: the child sees only text and the question, with nothing to read from. Put the same figure on screen 2. The outside step, which the guided question needs, is not worked where the child can see it: the child build shows only the first working line ('Overlap: 11/29'), so 2 + 11 + 8 = 21 and 1 - 21/29 = 8/29 never appear, and the text gives only 'outside is 1 minus the three parts inside: 8/29'. Put that sum in the text. The guided help then uses P(A) + P(B) - P(A and B), a rule this lesson does not teach.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 13 - 11 = 2, 19 - 11 = 8, 2 + 11 + 8 = 21, outside 8/29; guided 4/17; check 7/25 - 4/25 = 3/25, and P(A) - P(B) gives 1/25, so the slip is caught. The diagram (engine figure) on screen 1 matches the numbers. Faults (standards 1 and 3): screen 2 is 'Read the answer from the diagram' but has no diagram: the child sees only text and the question, with nothing to read from. Put the same figure on screen 2. The outside step, which the guided question needs, is not worked where the child can see it: the child build shows only the first working line ('Overlap: 11/29'), so 2 + 11 + 8 = 21 and 1 - 21/29 = 8/29 never appear, and the text gives only 'outside is 1 minus the three parts inside: 8/29'. Put that sum in the text. The guided help then uses P(A) + P(B) - P(A and B), a rule this lesson does not teach."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -70582,7 +70803,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:7f11da81550e43f1774f53148ce403fc1ba85740fc6212da6c6b9bf61a0d23ed"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:f5fe9cadbb51ed8077ce0725e8bb16fe47314120b5a9f223860017ee7abd4e38"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T04:12:03.481Z",
+     "reviewerSession": "session_014AeEbXJqkuqCEjoe5WvbTC"
     }
    ]
   },
@@ -70653,23 +70892,45 @@
     },
     {
      "contentHash": "sha256:7121be72206da86cc926417044d35a43a313268f893acd4b4a5427b09a2521f6",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.390Z",
-      "note": "content changed: the decision on sha256:07fa72352e73 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T04:12:05.819Z",
+      "note": "Read every screen (also rendered in the child build, with the practice steps under it) and both questions. Recomputed: 16 + 12 - 6 = 22, 22/25; slip 28/25 > 1; 11 + 15 - 7 = 19, 10/29; guided 8/22 + 17/22 - 5/22 = 20/22 = 10/11; check 13 + 9 - 6 = 16, 16/19. Earlier faults fixed: the addition rule is written and used with a real overlap, and it says why the overlap is taken away (counted twice). Adding only gives 22/19 on the check, so the slip is caught. Fresh numbers; Class 10 wording; the practice steps follow the same rule.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:07fa72352e73bf0596e58b383a925cfe1b829114aae4cc5322e6c7ee6fd6646e",
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:5317cd8bba915774e4f1ff98949b8f0ffcdd591699d65fc1f170f50d5b55660f"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:b50daea42b90cee4dc15ce931d42645255bae90fce7eba275a21bfb152aa06af"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T04:12:05.819Z",
+     "reviewerSession": "session_014AeEbXJqkuqCEjoe5WvbTC",
+     "approvalDigest": "sha256:d1df6cc74f4dd9d084d9ce341f5a783c6d3fdcbe18d28c38a71c7078339fba0b"
     }
    ]
   },
@@ -71248,22 +71509,41 @@
    "revisions": [
     {
      "contentHash": "sha256:b79f1c9329f0e57cc972512df1c66278a1ba87cc210dced0e3d048d6e7b69fcf",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-04T09:35:10.038Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T04:12:44.516Z",
+      "note": "Maths correct: 36 pairs, 11 totals, 6 pairs make 7, 1/6; the table's 36 sums are right; guided 4/25, option D; check 4/20 = 1/5, and treating the 8 totals as equally likely gives 1/8, so that slip is caught. Faults (standard 3): the step the lesson is named for, counting the pairs, is never shown to the child. The six pairs (1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1) are only in screen 1's second working line, and the child build shows only the first ('Total 2: (1, 1)'). Screen 2 says 'List the pairs that give the total' and then gives '6 pairs fit' with no list. It also never says that (1, 6) and (6, 1) are two different pairs, although the guided question offers the answer of a child who counts them once (2/25). Put the list, and that sentence, in the text. (Standard 5): 'P = 1/36' uses P without saying it means the probability; the earliest class here is Class 6.",
+      "ref": "407853ab5c7cef7c066dec4d76e31438dedd562b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 36 pairs, 11 totals, 6 pairs make 7, 1/6; the table's 36 sums are right; guided 4/25, option D; check 4/20 = 1/5, and treating the 8 totals as equally likely gives 1/8, so that slip is caught. Faults (standard 3): the step the lesson is named for, counting the pairs, is never shown to the child. The six pairs (1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1) are only in screen 1's second working line, and the child build shows only the first ('Total 2: (1, 1)'). Screen 2 says 'List the pairs that give the total' and then gives '6 pairs fit' with no list. It also never says that (1, 6) and (6, 1) are two different pairs, although the guided question offers the answer of a child who counts them once (2/25). Put the list, and that sentence, in the text. (Standard 5): 'P = 1/36' uses P without saying it means the probability; the earliest class here is Class 6."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "407853ab5c7cef7c066dec4d76e31438dedd562b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:6671c73e6db26b82964c0a050bbb77bd4f9cca99afa41ef3176810e458d2d53a"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy"
+      ],
+      "complete": true,
+      "digest": "sha256:46e2b40c1ee8ae93dfb17074a538173e173c42a0a369e617d1381e432bec8643"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T04:12:44.516Z",
+     "reviewerSession": "session_014AeEbXJqkuqCEjoe5WvbTC"
     }
    ]
   },
@@ -78635,23 +78915,44 @@
     },
     {
      "contentHash": "sha256:0df942813255da9fa56c75fa12b65d0a621ce74ee3085747fb1536489fecd90d",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.400Z",
-      "note": "content changed: the decision on sha256:7c5779f49a04 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T04:12:35.285Z",
+      "note": "Read every screen (also rendered in the child build, with the practice steps under it) and both questions. Recomputed: (53 + 1) / 2 = 27, 27 x 54 / 2 = 729 = 27 x 27; 15 x 16 / 2 = 120; slip 15 x 15 = 225; guided 14 x 15 / 2 = 105; check 23 x 24 / 2 = 276. Earlier faults fixed: the count is worked, both sums are explained by pairing forwards and backwards, and n(n + 1)/2 is taught before the check needs it. Using n^2 gives 529 on the check, so the slip is caught. Fresh numbers; Class 10 wording.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:7c5779f49a0442e2b2ebc5a950d91b1e8f0b63e044543df8282929e9f53d12a2",
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:306403f8cf81cb48d08ec4e942b238451798f9809483a215f9e42c2863fa1db5"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:eadcd26565c117cad230c429cdf800aaf359ca9f62cb36ef280aaf53d4e1812f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T04:12:35.285Z",
+     "reviewerSession": "session_014AeEbXJqkuqCEjoe5WvbTC",
+     "approvalDigest": "sha256:cbf6dc0e0478067a45c566be7b3ea68a9a45ad52325bdbdb97a23b708894dc15"
     }
    ]
   },
@@ -86528,23 +86829,44 @@
     },
     {
      "contentHash": "sha256:72a2ff7e65c511edf456ec930178daeec33265ca1e90527c908b9242a02a4233",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.153Z",
-      "note": "content changed: the decision on sha256:7a2585db7d96 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T04:11:18.330Z",
+      "note": "Read every screen (also rendered in the child build, with the practice steps under it) and both questions. Recomputed: 1 / (7/3) = 3/7, 7/3 + 3/7 = 58/21, half is 29/21; 7 - 1/7 = 48/7, tan = 24/7, sec = 25/7, sin = 24/25, and sec^2 - tan^2 = 1; guided (5/2 - 2/5) / 2 = 21/20; check (5 + 1/5) / 2 = 13/5. Earlier faults fixed: guided and check now need the add or subtract and the halving, and sin has an example. Not halving gives 26/5 on the check, so the slip is caught. Says why one ratio cancels and the other is counted twice. Class 9 wording.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:7a2585db7d964ee42f9c9699fc0cbf5d0522a0b4cb12fa27a3c0e137f64d88af",
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2d6a5477a59e6da18a8fb3546d11a604a8b16edeb29d8dfc29f0651466194f89"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTN2thT566y23xBshs",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbXv5KQcppsmiVBA7Jx"
+      ],
+      "complete": true,
+      "digest": "sha256:ec02f0c053d74a14469b211cc6db1a743e168e482259e75d4741b59818245dfc"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T04:11:18.330Z",
+     "reviewerSession": "session_014AeEbXJqkuqCEjoe5WvbTC",
+     "approvalDigest": "sha256:9f44bec12a9eb80d0d3a3459af49410fd83c2c656acdb1c89cd0361fd93b380c"
     }
    ]
   },

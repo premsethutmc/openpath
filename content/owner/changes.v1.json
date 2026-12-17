@@ -3,6 +3,70 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-17",
+   "status": "waiting for approval",
+   "title": "Tenth independent review: 15 Class 10 recovery lessons, 10 approved and 5 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the maths is correct. Approved (10): two lessons on dividing multi-digit numbers, adding and subtracting trigonometric equations, multiplying decimals, the wrong bracket in rational expressions, complementary events with tickets, the addition rule for events, sums of special series, inverse functions, and arithmetic progressions. Sent back (5): relations (the check question is the example with one number changed); finding two numbers for a quadratic (the practice says the pair adds to 7 where the lesson says -7); filling a Venn diagram (the screen that says 'read the answer from the diagram' has no diagram); two dice (the six pairs that make 7 are never listed where the child can see them); distance between points (the check question is the example's triangle turned round, with the same answer). No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "Dividing multi-digit numbers (two lessons approved)",
+     "href": "/year/#try-skill=MATH.number.long-division"
+    },
+    {
+     "label": "Trigonometric identities (approved)",
+     "href": "/year/#try-skill=MATH.trigonometry.identities"
+    },
+    {
+     "label": "Multiplying decimals (approved)",
+     "href": "/year/#try-skill=MATH.number.decimal-product"
+    },
+    {
+     "label": "Simplifying rational expressions (approved)",
+     "href": "/year/#try-skill=MATH.algebra.rational-expressions"
+    },
+    {
+     "label": "Complementary events (approved)",
+     "href": "/year/#try-skill=MATH.probability.complements"
+    },
+    {
+     "label": "Event algebra (one lesson approved, one sent back)",
+     "href": "/year/#try-skill=MATH.probability.events"
+    },
+    {
+     "label": "Special series (approved)",
+     "href": "/year/#try-skill=MATH.sequences.power-sums"
+    },
+    {
+     "label": "Inverse functions (approved)",
+     "href": "/year/#try-skill=MATH.algebra.inverse-functions"
+    },
+    {
+     "label": "Arithmetic progressions (approved)",
+     "href": "/year/#try-skill=MATH.algebra.arithmetic-sequences"
+    },
+    {
+     "label": "Relations (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.relations"
+    },
+    {
+     "label": "Quadratic equations (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.quadratics"
+    },
+    {
+     "label": "Two dice (sent back)",
+     "href": "/year/#try-skill=MATH.probability.sample-space"
+    },
+    {
+     "label": "Distance between points (sent back)",
+     "href": "/year/#try-skill=MATH.coordinate.distance"
+    },
+    {
+     "label": "What changed",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
    "date": "2026-12-16",
    "status": "live",
    "commit": "c3f4e6ae67bf49353d437b43f04aacff04fb0596",

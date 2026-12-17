@@ -10,7 +10,7 @@ import { moduleFor, question } from "../../../packages/learning/src/content";
 import { exposureKey, pool, phasePool, problemOf } from "../../../packages/learning/src/families";
 import { gradeRequest } from "../../../packages/learning/src/server-grader";
 import { NEUTRAL_CLAIM, probeReading } from "../../../packages/learning/src/reasoning";
-import { contentEligibility, isMisconceptionSpecific } from "../../../packages/learning/src/explanation-review";
+import { contentEligibility, currentRevision, isMisconceptionSpecific } from "../../../packages/learning/src/explanation-review";
 import { unitCheck } from "../../../packages/learning/src/intervention";
 import { skillUnits } from "../../../packages/learning/src/skill-units";
 import { learnerState, make } from "../../../packages/learning/src/session";
@@ -66,7 +66,7 @@ test("freshness@2: the problem key treats the mirror total and the :mc / :w form
   assert.equal(candidateStrategies()[0].check, "gen:akdice:4,5,0,5", "the corrected recheck of 4e655e73");
 });
 
-test("connected: the loaded module has the two general dice explanations, scoped to 'total is exactly k', pending educator review", () => {
+test("connected: the loaded module has the two general dice explanations, scoped to 'total is exactly k', with the review status the registry records", () => {
   const m = moduleFor(C)!;
   const dice = m.strategies.filter((s) => s.id.startsWith("akdice_"));
   assert.deepEqual(dice.map((s) => s.id), ["akdice_pairs", "akdice_order"]);
@@ -74,7 +74,7 @@ test("connected: the loaded module has the two general dice explanations, scoped
     assert.equal(isMisconceptionSpecific(s), false);
     assert.deepEqual(s.scope, { family: "akdice", parameters: [{ index: 2, values: [0] }] });
     const r = contentEligibility(m, s, { competency: C, usage: "intervention", misconceptionEvidence: [], mode: "demonstration" });
-    assert.equal(r.eligible, true); assert.equal(r.status, "pending_review"); assert.equal(r.educatorApproved, false);
+    assert.equal(r.eligible, true); assert.equal(r.status, recorded(s), "the status a reviewer recorded for this revision"); assert.equal(r.educatorApproved, false);
     assert.equal(contentEligibility(m, s, { competency: C, usage: "intervention", misconceptionEvidence: [], mode: "supervised-evaluation" }).eligible, false, "never in supervised evaluation until approved");
   }
   // scope-from-config@1: the module now also has a stages skill unit from connectionConfig
@@ -86,6 +86,7 @@ test("connected: the loaded module has the two general dice explanations, scoped
 
 const T = "totals-equally-likely";
 const wrongReply = (q: string) => (q.endsWith(":mc") ? ["A", "B", "C", "D"].find((x) => x !== String(question(q).answer))! : probeReading(q.replace(/:(mc|w)$/, ""), T).predicted[0] ?? "1/2");
+const recorded = (s: Parameters<typeof currentRevision>[1]) => { const c = currentRevision(moduleFor(C)!, s); assert.ok(c, `${s.id} is registered`); return c.revision.status; };
 const exact = (q: string | null | undefined) => !!q && problem(q).family === "akdice" && problem(q).params[2] === 0;
 
 test("real path: wrong exact-total answers → general dice teaching (neutral) → fresh exact-total check alone → save/reload → same-skill delayed check → recovery", () => {
@@ -106,7 +107,7 @@ test("real path: wrong exact-total answers → general dice teaching (neutral) �
   assert.equal(n.phase, "chapter", n.reason);
   assert.ok(n.strategy!.id.startsWith("akdice_"), `the dice teaching: ${n.strategy!.id}`);
   assert.ok(!n.reason.includes("equally likely") || n.reason.startsWith(NEUTRAL_CLAIM), `no claim about the learner: ${n.reason}`);
-  assert.equal(n.contentReview?.status, "pending_review"); assert.equal(n.contentReview?.educatorApproved, false);
+  assert.equal(n.contentReview?.status, recorded(n.strategy!)); assert.equal(n.contentReview?.educatorApproved, false);
   assert.ok(!["independent", "transfer", "verified"].includes(s.state().evidence(C).status), "not shown while the dice answers are wrong");
   presented.push(...n.strategy!.screens.flatMap((sc) => (sc.instance ? [sc.instance] : [])));
   s.taught(n);
