@@ -72826,41 +72826,22 @@
    "revisions": [
     {
      "contentHash": "sha256:47747424c03a6b5b018f04051eadd36dafa3b24aaed1c81309db7595b09afa42",
-     "status": "approved",
+     "status": "pending_review",
      "provenance": {
-      "source": "independent-ai",
-      "by": "Claude",
-      "at": "2026-12-17T22:09:22.884Z",
-      "note": "Read both screens (also rendered in the child build, with the practice steps) and both questions. Recomputed: 6 x 6 = 36; total 9 is (3, 6), (4, 5), (5, 4), (6, 3), 4/36 = 1/9; guided 5 x 5 = 25, (4, 5) and (5, 4), 2/25, option C; check total 3 is (1, 2) and (2, 1), 2/36 = 1/18. Counting each pair in one order only gives 1/36 on the check and 1/25 (option D) on the guided question, so the slip is caught. The two colours say why (3, 6) and (6, 3) are different rolls, and the 6 by 6 table, correct in every cell, shows both. Fresh totals; Class 6 wording; the practice follows the same steps: all pairs, the pairs that fit, divide.",
-      "ref": "407853ab5c7cef7c066dec4d76e31438dedd562b"
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-11-04T09:35:10.039Z",
+      "note": "registered: not yet screened or reviewed"
      },
-     "reviewerRole": "ai-reviewer",
+     "reviewerRole": "none",
      "knownIssues": [],
      "scope": [
-      "demonstration",
-      "supervised-evaluation"
+      "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "407853ab5c7cef7c066dec4d76e31438dedd562b"
-     },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:88e1605e3f1ea71d92a4661525faf69d1479cc31bdc566dbe98d38cd48d86a6d"
-     },
-     "contributors": {
-      "rule": "independent-session@1",
-      "sessions": [
-       "session_014AeEbUkrcYSo6Uh3usHoUy"
-      ],
-      "complete": true,
-      "digest": "sha256:95c4e9a1a15b7ad949e3f115f77c971f0fe3a3e468732013f0bc1a818900d3cc"
-     },
-     "reviewer": "Claude",
-     "reviewedAt": "2026-12-17T22:09:22.884Z",
-     "reviewerSession": "session_014AeEbWz6e9A8R4pHP3xBSS",
-     "approvalDigest": "sha256:2503a286e5a1b116c32523b83de12a2f4f0b01a6888a497aafe42f5efce1242f"
+     }
     }
    ]
   },
