@@ -4,7 +4,9 @@
  "entries": [
   {
    "date": "2026-12-17",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "fe8f584764075483a5473592b1bd2781d1de1191",
+   "pr": 583,
    "title": "Thirteenth independent review: 15 Class 10 recovery lessons decided, 2 approved and 13 sent back",
    "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (2): finding the LCM from prime factors, and the mistake lesson on writing 1 as a prime factor. Sent back (13): reflections, three lessons (the picture with the reflected point is never shown; one lesson never teaches a mirror line that goes across, though both its questions need it); factors and multiples, two lessons (the questions show the words “A picture” and no picture; a number line has its labels printed over each other); LCM, four lessons (the words go up the times table, but the practice opens on prime factors); the LCM ladder (the check cannot catch stopping too early); prime factors, the tree (the practice divides instead of splitting) and step by step (it never says to try the next prime); prime numbers as rectangles (it never says which rows to try). No lesson was changed. The exact faults are recorded for the writer to fix.",
    "links": [
