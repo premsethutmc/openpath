@@ -4,6 +4,74 @@
  "entries": [
   {
    "date": "2026-12-17",
+   "status": "waiting for approval",
+   "title": "Eleventh independent review: 13 Class 10 recovery lessons decided, 3 approved and 10 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. Approved (3): why adding goes wrong when a picture is made bigger, subtracting a negative in the discriminant, and the area of a triangle from its corners. Sent back (10): GCD of polynomials (it says multiplying all the factors gives the LCM, which is not true); triangle proofs (one screen shows a picture of one figure and a question about another); picture the parabola and the grid of pairs in relations (each check question is the example with one number changed); congruent triangles (the practice says 'P = B = 55°' where it means the angles); substitution (the practice uses elimination instead); draw the radii (the circle and its radii never appear); zeros of a polynomial (the words put the zero in, the practice finds the other zero); Ceva and Menelaus (a step of the reason is missing and there is no picture); Cartesian products (the practice still says '1 elements'). Two more were read but not decided. The mistake lesson in trigonometric ratios is right, but the review tool refused a decision because its authorship record is out of date. Secant plus tangent never shows the halving step its questions need, but an automatic test only works while that lesson is undecided, so the test has to change first. No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "Adding or multiplying to resize a picture (approved)",
+     "href": "/year/#try-skill=MATH.reasoning.proportional-check"
+    },
+    {
+     "label": "Quadratic discriminant (one lesson approved, one sent back)",
+     "href": "/year/#try-skill=MATH.algebra.quadratic-discriminant"
+    },
+    {
+     "label": "Area of a triangle from its corners (approved)",
+     "href": "/year/#try-skill=MATH.coordinate.polygon-area"
+    },
+    {
+     "label": "GCD and LCM of polynomials (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.polynomial-gcd-lcm"
+    },
+    {
+     "label": "Trigonometric identities (read, not decided)",
+     "href": "/year/#try-skill=MATH.trigonometry.identities"
+    },
+    {
+     "label": "Triangle proofs (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.triangle-proof"
+    },
+    {
+     "label": "Congruent triangles (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.congruence"
+    },
+    {
+     "label": "Pairs of linear equations (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.linear-systems"
+    },
+    {
+     "label": "Circle theorems (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.circle-theorems"
+    },
+    {
+     "label": "Zeros of a polynomial (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.polynomial-zeros"
+    },
+    {
+     "label": "Relations (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.relations"
+    },
+    {
+     "label": "Ceva and Menelaus (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.ceva-menelaus"
+    },
+    {
+     "label": "Cartesian products (sent back)",
+     "href": "/year/#try-skill=MATH.sets-relations.cartesian-product"
+    },
+    {
+     "label": "Trigonometric ratios (read, not decided)",
+     "href": "/year/#try-skill=MATH.trigonometry.ratios"
+    },
+    {
+     "label": "What changed",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
    "status": "live",
    "commit": "654add215e421755493e4a040066ba57d2647f0b",
    "pr": 576,

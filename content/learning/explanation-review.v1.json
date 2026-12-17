@@ -9053,15 +9053,18 @@
     },
     {
      "contentHash": "sha256:5cde23d459bc036b47d44d30670765bc5f1b61a8b872b67815f531bc71b35b89",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.741Z",
-      "note": "content changed: the decision on sha256:6002d64f862a (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T10:17:41.828Z",
+      "note": "Maths correct: x = 11 + 3y, 7y = -35, (-4, -5) holds in both; slip 4y = -35; guided (-2, 3); check 27 + 7y = -1, (1, -4), and multiplying only the 9 gives 3y = -28, so the slip is caught. Earlier fault fixed in the words: substitution is taught and worked. Fault (standards 1 and 3): what the child does on each screen contradicts its words. Under both screens 'Work it with me' solves by elimination: 'First equation x the second x coefficient, y term: -3 x 2 = -6', 'Make the x coefficients equal: 2x - 6y = 22 and 2x + y = -13', 'Subtract: -7y = 35'. It never makes x the subject or replaces x by 11 + 3y, and the help for the guided question is elimination too. These are the family steps of gen:alsys. Give this lesson substitution steps (a second method in the family), or screens without that practice.",
+      "ref": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: x = 11 + 3y, 7y = -35, (-4, -5) holds in both; slip 4y = -35; guided (-2, 3); check 27 + 7y = -1, (1, -4), and multiplying only the 9 gives 3y = -28, so the slip is caught. Earlier fault fixed in the words: substitution is taught and worked. Fault (standards 1 and 3): what the child does on each screen contradicts its words. Under both screens 'Work it with me' solves by elimination: 'First equation x the second x coefficient, y term: -3 x 2 = -6', 'Make the x coefficients equal: 2x - 6y = 22 and 2x + y = -13', 'Subtract: -7y = 35'. It never makes x the subject or replaces x by 11 + 3y, and the help for the guided question is elimination too. These are the family steps of gen:alsys. Give this lesson substitution steps (a second method in the family), or screens without that practice."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -9069,7 +9072,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:94871d4c880170886eb89b02cdc4386e2cbcf1881e5021da0d28f90bfd1dcbf4"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:562185c4e008794cc8e4e7a6ab5dfc139f5ae4e11281e253d30adbf3c95d075f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T10:17:41.828Z",
+     "reviewerSession": "session_014AeEbWPgwoa4LEw5bVRa3H"
     }
    ]
   },
@@ -13035,15 +13057,18 @@
     },
     {
      "contentHash": "sha256:2943a1110cc589c28adbef2d4c9291ef53275dec6e63c60f85affef57a3c41c4",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.401Z",
-      "note": "content changed: the decision on sha256:056748103e60 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T10:15:49.100Z",
+      "note": "Factorisations correct: (x - 2)(x + 1), (x - 2)(x + 2), GCD x - 2; guided (x + 3)(x - 1), (x + 3)(x + 6); check (x - 5)(x - 1), (x - 5)(x + 4), GCD x - 5. Fault (standard 2): screen 1 says 'A common slip is to multiply all the factors together. That is the LCM'. It is not: all the factors multiplied are (x - 2)^2 (x + 1)(x + 2), the product of the two polynomials. The LCM takes the shared factor once: (x - 2)(x + 1)(x + 2). In a skill that also teaches the LCM this teaches a wrong LCM. Fault (standards 1 and 3): screen 2 teaches the smaller power with (x - 2)^2 (x + 1) and (x - 2)(x + 2), but the question and the practice under it are screen 1's x^2 - x - 2 and x^2 - 4 again, where every power is 1, so the smaller power is never practised.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Factorisations correct: (x - 2)(x + 1), (x - 2)(x + 2), GCD x - 2; guided (x + 3)(x - 1), (x + 3)(x + 6); check (x - 5)(x - 1), (x - 5)(x + 4), GCD x - 5. Fault (standard 2): screen 1 says 'A common slip is to multiply all the factors together. That is the LCM'. It is not: all the factors multiplied are (x - 2)^2 (x + 1)(x + 2), the product of the two polynomials. The LCM takes the shared factor once: (x - 2)(x + 1)(x + 2). In a skill that also teaches the LCM this teaches a wrong LCM. Fault (standards 1 and 3): screen 2 teaches the smaller power with (x - 2)^2 (x + 1) and (x - 2)(x + 2), but the question and the practice under it are screen 1's x^2 - x - 2 and x^2 - 4 again, where every power is 1, so the smaller power is never practised."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -13051,7 +13076,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:d54f7e4f41ec71671f6c9bad2e9420d1df9149f5be453ac6b1086b697c02c3ca"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:cb0a6d53342e75c9bb5353df8f811bf6ec34232a03ce8513517c358a2097428d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T10:15:49.100Z",
+     "reviewerSession": "session_014AeEbWPgwoa4LEw5bVRa3H"
     }
    ]
   },
@@ -14068,15 +14111,18 @@
     },
     {
      "contentHash": "sha256:5dad2f34aefa6e0db29a6621ed116e28e06fec3c0e925afa3921a2f6107d24f9",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.781Z",
-      "note": "content changed: the decision on sha256:f000f631dfb8 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T10:18:59.090Z",
+      "note": "Maths correct: -k/2 = 3, k = -6; k/3 = -3, k = -9; 16 + 4k + 24 = 0, k = -10; guided 1 + k + 4 = 0, k = -5; check k/5 = -5, k = -25, and the minus slip gives 25, so it is caught. Earlier faults fixed: both relations are explained and worked. Fault (standards 1 and 3): screen 3 is 'When a zero is given, put it in' and works 4^2 + 4k + 24 = 0, but the practice under it does something else: 'The other zero = 24 / 4 = 6', 'Sum of the zeros = 4 + 6 = 10', 'k = (-1) x 10'. It never puts x = 4 in, and nothing says these are two ways to the same answer. The help for the guided question, the same kind, also finds the other zero instead. These are the family steps of gen:ahzk:2,...: make them substitute the zero, or teach the other-zero way on the screen.",
+      "ref": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: -k/2 = 3, k = -6; k/3 = -3, k = -9; 16 + 4k + 24 = 0, k = -10; guided 1 + k + 4 = 0, k = -5; check k/5 = -5, k = -25, and the minus slip gives 25, so it is caught. Earlier faults fixed: both relations are explained and worked. Fault (standards 1 and 3): screen 3 is 'When a zero is given, put it in' and works 4^2 + 4k + 24 = 0, but the practice under it does something else: 'The other zero = 24 / 4 = 6', 'Sum of the zeros = 4 + 6 = 10', 'k = (-1) x 10'. It never puts x = 4 in, and nothing says these are two ways to the same answer. The help for the guided question, the same kind, also finds the other zero instead. These are the family steps of gen:ahzk:2,...: make them substitute the zero, or teach the other-zero way on the screen."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -14084,7 +14130,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:45ad982da398e670b44f482227463f8bd1ddb24898b4c2cf00ca520fefeb5a22"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXv5KQcppsmiVBA7Jx",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:3b4727ff2bf1f6cdca4a4ed6133fd0db5845bde74c0e8718672483ef03755cd7"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T10:18:59.090Z",
+     "reviewerSession": "session_014AeEbWPgwoa4LEw5bVRa3H"
     }
    ]
   },
@@ -15043,15 +15108,18 @@
     },
     {
      "contentHash": "sha256:214015b052d5857f680abb9d490d7e6a8e2441eb14831333de443325c9ba7c13",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.550Z",
-      "note": "content changed: the decision on sha256:65dea5334eec (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T10:17:02.842Z",
+      "note": "Maths correct: 4 - 12 = -8, 0; 16 - 16 = 0, 1; 4 + 40 = 44, 2; slip 4 - 40 = -36; guided 4 - 36 = -32, 0; check 4 + 64 = 68, 2. Earlier faults fixed: the three cases are drawn (engine diagram, matches the words), D is worked, the slip is named and gives 0 on the check. Fault (standard 4): the check is not fresh. It is screen 3's own example x^2 + 2x - 10 = 0 with one number changed (x^2 + 2x - 16 = 0), with the same b, the same signs and the same answer 2, so a child who remembers the screen's answer passes. The guided question x^2 + 2x + 9 = 0 is likewise screen 2's x^2 + 2x + 3 with only c changed. Use a check with a different b, for example a negative one.",
+      "ref": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 4 - 12 = -8, 0; 16 - 16 = 0, 1; 4 + 40 = 44, 2; slip 4 - 40 = -36; guided 4 - 36 = -32, 0; check 4 + 64 = 68, 2. Earlier faults fixed: the three cases are drawn (engine diagram, matches the words), D is worked, the slip is named and gives 0 on the check. Fault (standard 4): the check is not fresh. It is screen 3's own example x^2 + 2x - 10 = 0 with one number changed (x^2 + 2x - 16 = 0), with the same b, the same signs and the same answer 2, so a child who remembers the screen's answer passes. The guided question x^2 + 2x + 9 = 0 is likewise screen 2's x^2 + 2x + 3 with only c changed. Use a check with a different b, for example a negative one."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -15059,7 +15127,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:72308ea262e790988e958d37f807784f14fab1d1480e428fab01dcbbe5dfb874"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:658c65465e3871a4e184188b6a5b2d0755cd738ae0e468d1e1f9f064835108f5"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T10:17:02.842Z",
+     "reviewerSession": "session_014AeEbWPgwoa4LEw5bVRa3H"
     }
    ]
   },
@@ -15113,23 +15199,44 @@
     },
     {
      "contentHash": "sha256:21961d76b0480843cd7b779ac5e9f668fa0155596cc920f3d783dc7239f090e7",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.551Z",
-      "note": "content changed: the decision on sha256:48d0f8c9f487 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T10:17:05.164Z",
+      "note": "Read every screen (also rendered in the child build, with the practice steps under it) and both questions. Recomputed: 16 - (-20) = 36, two solutions; (-4)^2 = 16; -16 + 20 = 4; 100 - 80 = 20 and the slip -100 - 80 = -180; guided 1 + 48 = 49, 2; check 36 - 24 = 12, 2. Earlier fault fixed: b^2 - 4ac is written, a, b and c are read from the equation, and the sign of the result is tied to 2, 1 or 0 solutions. Says why (-4)^2 is positive. Writing (-6)^2 as -36 gives -60 and the answer 0 on the check, so the warned slip is caught; taking away a negative is what the guided question practises. Fresh numbers; Class 10 wording.",
+      "ref": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:48d0f8c9f4871a07fb7eb326fa7b2de734ef3ea774dbdfb739711624b1cc8b8e",
      "authorship": {
       "author": "Claude",
       "commit": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:b1e85743926321bbe8b44da540e731879fc707d1e3bcc7ee6a678549faf8f830"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:0cf3a5a5c200f17fbf3e78642802ac0edc6be2556f787759299400e94f6e8a24"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T10:17:05.164Z",
+     "reviewerSession": "session_014AeEbWPgwoa4LEw5bVRa3H",
+     "approvalDigest": "sha256:598dadd35b96ee28a6e81588fb322da7e6b07c98cc92a0b3953368bb2d9751ab"
     }
    ]
   },
@@ -16170,15 +16277,18 @@
     },
     {
      "contentHash": "sha256:70404616d5508488e0399ba524a5832eaf1435261ae6ed7982431ef7edb51853",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.752Z",
-      "note": "content changed: the decision on sha256:1bceb508e85e (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T10:19:16.950Z",
+      "note": "Maths correct: 3 x 4 = 12; 12 / 4 = 3; 2 x 2 = 4 relations; guided 35 / 5 = 7; check 3 x 8 = 24, and adding gives 11, so the slip is caught. Earlier faults fixed: the grid is drawn, the reverse step is worked, a relation is shown as a choice of cells, and the practice follows the words. Fault (standard 4): the check is not fresh. It is screen 1's own example, the same A = {1, 2, 3} and the same question, with only B made longer ({p, q, r, s} to {p, ..., w}). Change both sets, so that the child has to find the rows as well as the columns.",
+      "ref": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 3 x 4 = 12; 12 / 4 = 3; 2 x 2 = 4 relations; guided 35 / 5 = 7; check 3 x 8 = 24, and adding gives 11, so the slip is caught. Earlier faults fixed: the grid is drawn, the reverse step is worked, a relation is shown as a choice of cells, and the practice follows the words. Fault (standard 4): the check is not fresh. It is screen 1's own example, the same A = {1, 2, 3} and the same question, with only B made longer ({p, q, r, s} to {p, ..., w}). Change both sets, so that the child has to find the rows as well as the columns."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -16186,7 +16296,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2b081200f45bc673e91c36011ddcda70d597c51e148659d1ba5e464c88a74f8e"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:801c202b703a29a1cda0cd26dd922dd1c18fa13e8acad1d9fbec1af948ad831d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T10:19:16.950Z",
+     "reviewerSession": "session_014AeEbWPgwoa4LEw5bVRa3H"
     }
    ]
   },
@@ -26171,23 +26300,46 @@
     },
     {
      "contentHash": "sha256:dcb2eae149116e89b58fc534eca168960fdf9b9cd61082801bb2ec85e34d662b",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.783Z",
-      "note": "content changed: the decision on sha256:ba26fc702158 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T10:20:11.224Z",
+      "note": "Read every screen (also rendered in the child build, with the practice steps under it) and both questions. Recomputed: base 2, height 7, area 7; 0 + 14 + 0 = 14; the other order gives -14; brackets -4, 7, -3, products 16, 21, 9, 46, area 23; guided 16 + 45 - 1 = 60, 30; check 8 + 24 - 6 = 26, 13 (cross-checked with side vectors: 5 x 6 - 2 x 2 = 26). Earlier faults fixed: the formula is written before it is used, the corners are named in order, it is tested on a right-angled triangle whose area is known, and it says why the bars are there. Forgetting the half gives 26 on the check, so the warned slip is caught. The triangle on each screen is the question's own and matches its corners; the practice follows the same order. Fresh numbers; Class 10 wording.",
+      "ref": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:ba26fc70215823d46ce8428848da3c890cf8b361f503b33e0cfc49c37b848e14",
      "authorship": {
       "author": "Claude",
       "commit": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:8aab8aa8739420d47b86e9e60de9a4ef9c04d357a832e039b3ba1068dd0749cb"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbWYkei9KAC3yLAqSfb",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:ebb8d3db1c5ac3ebb48dd0e70ccaa6be749e33aea3efd0d18c249bf78c0026f7"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T10:20:11.224Z",
+     "reviewerSession": "session_014AeEbWPgwoa4LEw5bVRa3H",
+     "approvalDigest": "sha256:ca07016a3b04e62fe9eb50fee6c467ca95f8e5425c4bdfc9bcdac4166d320912"
     }
    ]
   },
@@ -29128,15 +29280,18 @@
     },
     {
      "contentHash": "sha256:f134394713e4dd5229d715eddfc24921032d18d82dff32c21819f9a76e2b3c62",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.786Z",
-      "note": "content changed: the decision on sha256:9035d23ad19f (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T10:20:13.572Z",
+      "note": "Maths correct: 3/2 x 4 = 6, 1 : 6; 4/5 x 1/2 = 2/5, 5 : 2; guided 2/5 x 5/6 = 1/3, 3 : 1; check 3/5 x 3 = 9/5, 5 : 9, option D, and not inverting gives 9 : 5, so the slip is caught. Earlier faults fixed: the working is shown and Ceva is taught. Faults (standard 3): the reason given for Ceva skips the step it needs: 'triangles with the same height have areas in the ratio of their bases, so BD/DC = area ABO / area ACO'. ABO and ACO do not stand on BD and DC; the triangles that do are ABD, ACD and OBD, OCD, and ABO and ACO come from taking the second pair from the first. (Standard 1): no screen has a picture. Screen 2 asks the child to draw a line through C parallel to AB meeting the cutting line at G and to see two pairs of similar triangles, which it does not name (DBF and DCG, AFE and CGE), and screen 3 uses O and the areas round it, all from words alone. Add an engine diagram to screens 2 and 3 and the missing area step.",
+      "ref": "7acbcce93d1c9238bff6372f02b2ae8e4e121d17"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 3/2 x 4 = 6, 1 : 6; 4/5 x 1/2 = 2/5, 5 : 2; guided 2/5 x 5/6 = 1/3, 3 : 1; check 3/5 x 3 = 9/5, 5 : 9, option D, and not inverting gives 9 : 5, so the slip is caught. Earlier faults fixed: the working is shown and Ceva is taught. Faults (standard 3): the reason given for Ceva skips the step it needs: 'triangles with the same height have areas in the ratio of their bases, so BD/DC = area ABO / area ACO'. ABO and ACO do not stand on BD and DC; the triangles that do are ABD, ACD and OBD, OCD, and ABO and ACO come from taking the second pair from the first. (Standard 1): no screen has a picture. Screen 2 asks the child to draw a line through C parallel to AB meeting the cutting line at G and to see two pairs of similar triangles, which it does not name (DBF and DCG, AFE and CGE), and screen 3 uses O and the areas round it, all from words alone. Add an engine diagram to screens 2 and 3 and the missing area step."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -29144,7 +29299,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "7acbcce93d1c9238bff6372f02b2ae8e4e121d17"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:854bb006cad414d29e5cd748111c359bea2d17a3b215eb5591b0cfc33011791b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:33d53301ab74d268d0ccd9f4309b057a300e40154f494ca71bc35f20b5b66d67"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T10:20:13.572Z",
+     "reviewerSession": "session_014AeEbWPgwoa4LEw5bVRa3H"
     }
    ]
   },
@@ -29651,15 +29824,18 @@
     },
     {
      "contentHash": "sha256:84e7f8d7649ac35b9ae88c80259aa285adb26e6ccd8934157924489cce50feef",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.780Z",
-      "note": "content changed: the decision on sha256:a24b08e647ad (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T10:18:20.029Z",
+      "note": "Maths correct: 180 - 96 = 84, 42; angle in a semicircle from two isosceles triangles, 90; 90 - 53 = 37; guided 46; check 47, and 180 - 43 = 137 is caught. The words now teach the radii well. Fault (standard 1, pictures): the circle and its radii are never shown to the child. In the child build both screens take the question's own figure in place of the lesson's diagram: screen 1 shows a plain triangle with sides r, r and 96 degrees, with no O, A, B or circle; screen 2 shows a right triangle whose long side is 'AB (diameter)', with no centre O and no radius OC, then a triangle with angle sliders A and B. Screen 2's whole argument is about OA, OB and OC and triangles OAC and OBC, so the picture does not match its words in a lesson named 'Draw the radii'. Also, in the lesson's own diagram for screen 1 angle AOB is drawn at about 140 degrees, not 96: redraw it when it is made to show.",
+      "ref": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 180 - 96 = 84, 42; angle in a semicircle from two isosceles triangles, 90; 90 - 53 = 37; guided 46; check 47, and 180 - 43 = 137 is caught. The words now teach the radii well. Fault (standard 1, pictures): the circle and its radii are never shown to the child. In the child build both screens take the question's own figure in place of the lesson's diagram: screen 1 shows a plain triangle with sides r, r and 96 degrees, with no O, A, B or circle; screen 2 shows a right triangle whose long side is 'AB (diameter)', with no centre O and no radius OC, then a triangle with angle sliders A and B. Screen 2's whole argument is about OA, OB and OC and triangles OAC and OBC, so the picture does not match its words in a lesson named 'Draw the radii'. Also, in the lesson's own diagram for screen 1 angle AOB is drawn at about 140 degrees, not 96: redraw it when it is made to show."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -29667,7 +29843,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:3f107db3fad2bbd03269e7c554e1ab2131f77f40acf636db552446b14314b343"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:84cb8b698a033077aa1e009467a0533a349df8856cbdbcc4197f434560dbbeaa"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T10:18:20.029Z",
+     "reviewerSession": "session_014AeEbWPgwoa4LEw5bVRa3H"
     }
    ]
   },
@@ -30103,15 +30297,18 @@
     },
     {
      "contentHash": "sha256:1b7de9306c6a49149a4608d7e645658c861de031d3525c78fd492690293e0acb",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.779Z",
-      "note": "content changed: the decision on sha256:3621df0b9547 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T10:17:07.466Z",
+      "note": "Maths correct: RP = CB = 8, alphabetical slip 9; angle P = angle B = 55 degrees (75 + 55 + 50 = 180); guided PQ = CB = 7; check RP = BA = 4, and the slip gives CA = 11, so it is caught. Earlier fault fixed: a side is matched letter by letter, with the two names in a table. Fault (standard 5, left from the last review): the practice step on screen 2, the only line the child is shown for the angle, still says 'In the statement, P sits in the same places as B, so P = B = 55 degrees'. One letter has one place, and P = B says two corners are equal; it should say P is in the same place as B, so angle P = angle B = 55 degrees. The text comes from the steps of the ahcong family (gen:ahcong:2,1,0,10,6,3:mc).",
+      "ref": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: RP = CB = 8, alphabetical slip 9; angle P = angle B = 55 degrees (75 + 55 + 50 = 180); guided PQ = CB = 7; check RP = BA = 4, and the slip gives CA = 11, so it is caught. Earlier fault fixed: a side is matched letter by letter, with the two names in a table. Fault (standard 5, left from the last review): the practice step on screen 2, the only line the child is shown for the angle, still says 'In the statement, P sits in the same places as B, so P = B = 55 degrees'. One letter has one place, and P = B says two corners are equal; it should say P is in the same place as B, so angle P = angle B = 55 degrees. The text comes from the steps of the ahcong family (gen:ahcong:2,1,0,10,6,3:mc)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -30119,7 +30316,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:713d0b50aa5799b9e9270c70fc9de0f93c9fca5d3fd8096dd37fa5f294e0073f"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:7f8fec77296f556cdf23d274404c2fb74f019d086b6cfc898655983fca3cec1f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T10:17:07.466Z",
+     "reviewerSession": "session_014AeEbWPgwoa4LEw5bVRa3H"
     }
    ]
   },
@@ -37670,15 +37885,18 @@
     },
     {
      "contentHash": "sha256:3bd99e135fdf8eac401c0add64cd80cb9b6dbe73512597de5d8bf1fb5a55f989",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.539Z",
-      "note": "content changed: the decision on sha256:54729c03b20b (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T10:17:00.538Z",
+      "note": "Maths correct: SSS 9, 10, 11; SAS with C between BC and CA; CA = 7, AB = 6, C = 45 degrees fits two triangles (7 sin 45 = 4.95 < 6 < 7); AOC and BOD by SAS; guided SAS; check 8 sin 30 = 4 < 5 < 8, not enough, option D, and choosing SAS is caught. Faults (standards 1 and 3): on screen 3 the words and the picture are the crossing segments AB and CD, but the question pinned above that picture, and the practice under it, are screen 2's triangles ABC and PQR with 12 cm, 80 degrees and 13 cm (instance gen:amcrit:1,12,1). The child reads a question about one figure beside the picture of another, and never works the crossing-segments proof. Screen 1 is 'Build the table' but the child build shows only its first row (BC = QR = 9 cm | given): the rows for SSS and CPCT, and their order, are never seen as a table. Put the table in a widget and give screen 3 its own question or none.",
+      "ref": "17857c5a78d1392f1d8950b54eff4e68fae68dd7"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: SSS 9, 10, 11; SAS with C between BC and CA; CA = 7, AB = 6, C = 45 degrees fits two triangles (7 sin 45 = 4.95 < 6 < 7); AOC and BOD by SAS; guided SAS; check 8 sin 30 = 4 < 5 < 8, not enough, option D, and choosing SAS is caught. Faults (standards 1 and 3): on screen 3 the words and the picture are the crossing segments AB and CD, but the question pinned above that picture, and the practice under it, are screen 2's triangles ABC and PQR with 12 cm, 80 degrees and 13 cm (instance gen:amcrit:1,12,1). The child reads a question about one figure beside the picture of another, and never works the crossing-segments proof. Screen 1 is 'Build the table' but the child build shows only its first row (BC = QR = 9 cm | given): the rows for SSS and CPCT, and their order, are never seen as a table. Put the table in a widget and give screen 3 its own question or none."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -37686,7 +37904,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "17857c5a78d1392f1d8950b54eff4e68fae68dd7"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a6fe5a45012fdb62b35f895478b948b5d60a69b4e470534855e78923d4f11079"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:cc4fffe34052e4c353b01c33f1c66ddc60d84391909fac99d7fb7ca55a83d02d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T10:17:00.538Z",
+     "reviewerSession": "session_014AeEbWPgwoa4LEw5bVRa3H"
     }
    ]
   },
@@ -76463,23 +76698,46 @@
     },
     {
      "contentHash": "sha256:60dde66c8aff3dc62b05c1c8ed44d18eb58da9ef811f4943207dbcf3aaf74890",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.407Z",
-      "note": "content changed: the decision on sha256:8831640d5044 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T10:16:12.676Z",
+      "note": "Read every screen (also rendered in the child build, with the practice steps under it) and both questions. Recomputed: 12 + 12 = 24, 8 + 12 = 20; 24 / 12 = 2, 8 x 2 = 16; 15 / 10 = 1.5, 7 x 1.5 = 10.5, 10 x 1.5 = 15; adding 5 gives 12; guided 6 x 15/12 = 7.5; check 4 x 9/6 = 6. Earlier faults fixed: the check is a new photo with all three lengths changed, and a scale factor that is not whole is worked. Says why adding changes the shape. Adding 3 gives 7 on the check, so the warned slip is caught. The practice steps use the same method. Class 7 wording.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:8831640d50447064f3a50da76f54a0eb2300f581742388947f7939b76d163f21",
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:5e499e61f085fb73dff72c1df1bec27d1bb8dffbf2182427feb0317318c5757b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:153df381fac51231d8d5fc5fd15091f498878a164ec62554c6e1ec34af3cabb7"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T10:16:12.676Z",
+     "reviewerSession": "session_014AeEbWPgwoa4LEw5bVRa3H",
+     "approvalDigest": "sha256:3635990cdfcc2bdd39e4b68cf7119ba4e2eb663a1058ab943d94248873a8d376"
     }
    ]
   },
@@ -79848,15 +80106,18 @@
     },
     {
      "contentHash": "sha256:2a3c3da07779fb488a350d34beaaf175512e9df8abc6e088f4c3cfa8e8a421c4",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.695Z",
-      "note": "content changed: the decision on sha256:bb1cee5630f4 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T10:20:16.052Z",
+      "note": "Maths correct: A = {0, 1}, 2 x 3 = 6; B and C share c, 3 x 1 = 3; 3 x 5 x 4 = 60; guided 5 x 5 = 25; check 2 x 4 x 3 = 24, and adding gives 9, so the slip is caught. Earlier standard 3 faults fixed: the integers are listed, the intersection is shown on the grid, and three sets are worked; the check is fresh. Fault (standard 5, left from the last review): the practice on screen 2 still tells the child 'B ∩ C has 1 elements', beside the screen's own 'has 1 element'. It comes from the steps of the apcartn family (gen:apcartn:3,3,3,1): write '1 element' when the count is 1.",
+      "ref": "7acbcce93d1c9238bff6372f02b2ae8e4e121d17"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: A = {0, 1}, 2 x 3 = 6; B and C share c, 3 x 1 = 3; 3 x 5 x 4 = 60; guided 5 x 5 = 25; check 2 x 4 x 3 = 24, and adding gives 9, so the slip is caught. Earlier standard 3 faults fixed: the integers are listed, the intersection is shown on the grid, and three sets are worked; the check is fresh. Fault (standard 5, left from the last review): the practice on screen 2 still tells the child 'B ∩ C has 1 elements', beside the screen's own 'has 1 element'. It comes from the steps of the apcartn family (gen:apcartn:3,3,3,1): write '1 element' when the count is 1."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -79864,7 +80125,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "7acbcce93d1c9238bff6372f02b2ae8e4e121d17"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:08992441f27dfa06a9d57874ca60f7c9d498be28dfd84f24948745a5be38f305"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:93c90f73609327f68dbfd2a644b2261f07fba84a67dbf642a516602a8794819c"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T10:20:16.052Z",
+     "reviewerSession": "session_014AeEbWPgwoa4LEw5bVRa3H"
     }
    ]
   },
