@@ -14,6 +14,35 @@ export function guessPictures<V>(guessing: boolean, own: V | null | undefined, l
 }
 
 /**
+ * lesson-own-picture@1: a screen about a generated question has two pictures, the question's and the one made for the
+ * lesson. The question's never takes the lesson's place (token tiles, a circle and its radii). Returns the question's
+ * picture to show with the question, and the lesson's to show with the working; `own` is left out where it adds nothing.
+ *  - the screen's picture is only the question's own again: the child's version of it (kid-say@1) is used;
+ *  - the question's is a plain number line the words never speak of, or the same kind of picture with the same numbers:
+ *    the lesson's says it all (unless it also says the answer: then the question keeps its own).
+ */
+export function screenPictures<V>(lesson: V | null | undefined, question: V | null | undefined, kid: V | null | undefined, prompt: string, answer = ""): { own: V | null; lesson: V | null } {
+  const own = kid ?? question ?? null;
+  if (!lesson || same(lesson, question) || same(lesson, own)) return { own: null, lesson: kid ?? lesson ?? null };
+  if (!own) return { own: null, lesson };
+  const kind = (v: V) => (v as { type?: string }).type;
+  const line = kind(own) === "numberline" && !/number line|\b(?:line|arrow|mark(?:ed|s)?|shown|picture)\b/i.test(prompt);
+  return { own: line || (kind(own) === kind(lesson) && sameFacts(own, lesson) && !(factsOf(lesson).includes(answer) && !factsOf(own).includes(answer))) ? null : own, lesson };
+}
+const factsOf = (v: unknown, out: string[] = []): string[] => {
+  if (v === null || v === undefined || typeof v === "boolean") return out;
+  if (typeof v !== "object") { if (v !== "?" && v !== "") out.push(String(v)); }
+  else if (Array.isArray(v)) v.forEach((x) => factsOf(x, out));
+  else for (const [k, x] of Object.entries(v)) if (!["type", "as", "title", "note", "name", "notToScale"].includes(k)) factsOf(x, out);
+  return out;
+};
+/** Every number and word of the question's picture is in the lesson's too ("?" aside), so showing both repeats it. */
+function sameFacts(own: unknown, lesson: unknown): boolean {
+  const have = factsOf(lesson);
+  return factsOf(own).every((b) => { const i = have.indexOf(b); if (i < 0) return false; have.splice(i, 1); return true; });
+}
+
+/**
  * A layout with a "?" that sits in the same column as its answer in another row: the answer can be read straight off.
  * Only where the columns are places (a pattern stacked by its repeat); in a table of data with real headings two equal
  * numbers in a column are a coincidence, not a give-away.
@@ -54,5 +83,6 @@ export function lessonPictures<V>(guessing: boolean, own: V | null | undefined, 
   const same = (x: V | null) => !!x && !!own && JSON.stringify(x) === JSON.stringify(own);
   const holds = (x: V | null) => byChild && !!x && !same(x) && pictureGivesAnswer(x, answer, prompt);
   const held = holds(pics.withWorking) ? pics.withWorking : holds(pics.before) ? pics.before : null;
-  return { before: holds(pics.before) ? null : pics.before, withWorking: holds(pics.withWorking) ? null : pics.withWorking, after: held };
+  // the question keeps its own picture (with its "?") while the lesson's, which shows the answer, waits
+  return { before: holds(pics.before) ? own ?? null : pics.before, withWorking: holds(pics.withWorking) ? null : pics.withWorking, after: held };
 }

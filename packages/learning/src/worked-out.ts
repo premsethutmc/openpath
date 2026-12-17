@@ -6,6 +6,8 @@
  * One handler per type (data and plain arithmetic; nothing is generated when the learner asks). Add a type here when its
  * steps leap over the work.
  */
+import { countingUp, TAUGHT_ALONE, taughtWays } from "./taught-ways";
+
 export interface Worked {
   next: string; shown: string;
   /** another skill this step leans on (its card is offered), where there is one */
@@ -606,16 +608,18 @@ export const WORKED_OUT: readonly string[] = Object.keys(HANDLERS);
 const NAMES: Record<string, string> = { agptest: "Try each prime", avdiv: "Long division", ldiv: "Long division", rect: "Length × width", aesym: "One at a time", aedigsym: "One at a time", aesurop: "Simplest surds first", aerat: "Clear the root below", auaprec: "One term at a time" };
 /** methods@2: every way written for a question, the taught one first, each with its name; null when none is written. */
 /** Ways whose type's own steps are the same method in a shorter form: no second tab is offered beside them. */
-export const SOLE_WAYS: readonly string[] = ["Same bottom (LCM)", "Divide", "Whole × bottom + top", "Out of 100"];
+export const SOLE_WAYS: readonly string[] = ["Same bottom (LCM)", "Divide", "Whole × bottom + top", "Out of 100", ...TAUGHT_ALONE];
 export function workedWays(q: Q): { name: string; steps: Worked[] }[] | null {
   try {
+    const taught = taughtWays(q.family, q.params);
+    if (taught) return taught;
     if (Object.prototype.hasOwnProperty.call(HANDLERS, q.family)) { const w = HANDLERS[q.family](q); if (w && w.length >= 2) {
       const usual = { name: NAMES[q.family] ?? "The usual way", steps: w };
       // side-answer@1: the same long division with the answer written at the side ("6 ) 348 ( 58"), as many books set it out
       return q.family === "ldiv" || q.family === "avdiv" ? [usual, { name: "Answer at the side", steps: atTheSide(w) }] : [usual];
     } }
     const c = columns(q.prompt, q.answer);
-    if (c && c.length >= 2) return [{ name: "In columns", steps: c }];
+    if (c && c.length >= 2) return [{ name: "In columns", steps: c }, ...(q.family === "acsub2" ? [countingUp(q.params)] : [])];
     if (q.family === "avpp") { const lm = longMultiply(q); return lm && lm.length >= 2 ? [{ name: "In columns", steps: lm }] : null; }
     const tf = timesFact(q.prompt, q.answer);
     if (tf) return tf;

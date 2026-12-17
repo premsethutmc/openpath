@@ -1579,7 +1579,7 @@ export const B08: Def[] = [
       const w: Record<string, string[]> = { "match": ["In a congruence statement the letters are written in matching order, so matching places give matching sides.", "Matching sides of congruent triangles are equal."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => `In the statement, ${s.inputs[0]} sits in the same places as ${s.inputs[1]}, so ${s.inputs[0]} = ${s.inputs[1]} = ${s.value}${String(s.inputs[0]).length === 1 ? "°" : " cm"}`,
+    explain: (s) => (String(s.inputs[0]).length === 1 ? `In the statement, ${s.inputs[0]} is in the same place as ${s.inputs[1]}, so angle ${s.inputs[0]} = angle ${s.inputs[1]} = ${s.value}°` : `In the statement, ${s.inputs[0]} sits in the same places as ${s.inputs[1]}, so ${s.inputs[0]} = ${s.inputs[1]} = ${s.value} cm`),
     domain: [[1, 5], [0, 1], [0, 2], [3, 11], [3, 11], [3, 11]],
     cap: 400,
     difficulty: ([perm, f]) => (perm <= 2 ? 1 : f === 0 ? 2 : 3),
