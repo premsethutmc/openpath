@@ -9114,15 +9114,18 @@
     },
     {
      "contentHash": "sha256:e3a73d1181218c4cb17030eddbbc3815bec3aef4f26328e101b2f043254441f0",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.366Z",
-      "note": "content changed: the decision on sha256:6fd90d5ef2a0 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-16T19:15:06.891Z",
+      "note": "Maths correct: (4, -2) and (3, 1) hold in both equations; slip 11x = -6; guided (-5, -3); check (0, 4), where multiplying only the left side gives x = -4, so the slip is caught. Fault (standards 1 and 3): what the child is asked to do on each screen contradicts its words. Screen 1 teaches that the y terms are already equal, so take one equation from the other at once; its 'Work it with me' then says 'First: multiply them. First equation x the second x coefficient, y term: -2 x 4' and goes through 20x - 8y = 96 and 20x - 10y = 100. Screen 2 teaches multiplying by 4 to remove y; its practice multiplies by 5 and by 4 to remove x. Those are the family steps of the instances gen:alsys:5,-2,4,-2,4,-2 and gen:alsys:4,1,5,4,3,1. Teach the elimination those steps carry out, or have the steps follow the lesson.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: (4, -2) and (3, 1) hold in both equations; slip 11x = -6; guided (-5, -3); check (0, 4), where multiplying only the left side gives x = -4, so the slip is caught. Fault (standards 1 and 3): what the child is asked to do on each screen contradicts its words. Screen 1 teaches that the y terms are already equal, so take one equation from the other at once; its 'Work it with me' then says 'First: multiply them. First equation x the second x coefficient, y term: -2 x 4' and goes through 20x - 8y = 96 and 20x - 10y = 100. Screen 2 teaches multiplying by 4 to remove y; its practice multiplies by 5 and by 4 to remove x. Those are the family steps of the instances gen:alsys:5,-2,4,-2,4,-2 and gen:alsys:4,1,5,4,3,1. Teach the elimination those steps carry out, or have the steps follow the lesson."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -9130,7 +9133,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:4f73edc675e1e8989184f653df5a31d8776bba8e97f9040c065ded1abb9dbbff"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:54c9ddd32ea0c59816ca37c054eff93f4591b8c8b87449ed12b6978ebc0ab9a0"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-16T19:15:06.891Z",
+     "reviewerSession": "session_014AeEbUdhkYUUpzNin1YNWK"
     }
    ]
   },
@@ -14773,15 +14795,18 @@
     },
     {
      "contentHash": "sha256:3665794d2aef53f72c752810359ab204cef83b95b852058688acc6e21128cefe",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.118Z",
-      "note": "content changed: the decision on sha256:b41e8cd3fc4a (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-16T19:14:15.837Z",
+      "note": "Maths correct: 1 - 12 = -11; 4 - (-32) = 36; slip 4 - 32 = -28; guided 25 - 52 = -27, 0; check x^2 - 2x - 3: 4 + 12 = 16, 2 solutions (C); dropping the sign gives -8 (option A). The negative-c step is now taught. Fault (standard 4): the check is not fresh. x^2 - 2x - 3 = 0 is screen 2's example x^2 - 2x - 8 = 0 with one number changed: same a, same b, b^2 = 4 already worked, c negative again, and the same answer 'two', which the screen has just given. Change the check or the example so that b differs (e.g. work x^2 - 3x - 10 = 0: 9 + 40 = 49).",
+      "ref": "bfd5df782ea06a9227a9db1c3be7e0a91d0c689e"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 1 - 12 = -11; 4 - (-32) = 36; slip 4 - 32 = -28; guided 25 - 52 = -27, 0; check x^2 - 2x - 3: 4 + 12 = 16, 2 solutions (C); dropping the sign gives -8 (option A). The negative-c step is now taught. Fault (standard 4): the check is not fresh. x^2 - 2x - 3 = 0 is screen 2's example x^2 - 2x - 8 = 0 with one number changed: same a, same b, b^2 = 4 already worked, c negative again, and the same answer 'two', which the screen has just given. Change the check or the example so that b differs (e.g. work x^2 - 3x - 10 = 0: 9 + 40 = 49)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -14789,7 +14814,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "bfd5df782ea06a9227a9db1c3be7e0a91d0c689e"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2295ba4f6be4e7475b3cc86397e261dc672deb0b68e12daab926640424d6cf24"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXv5KQcppsmiVBA7Jx",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:83052ad00d2703cdd8c160e211949e7c61a9c9d9c4f980ffb0c254b3e948b12a"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-16T19:14:15.837Z",
+     "reviewerSession": "session_014AeEbUdhkYUUpzNin1YNWK"
     }
    ]
   },
@@ -15285,15 +15329,18 @@
     },
     {
      "contentHash": "sha256:b27efff4cd32216b0cb155f1b8361103765832923dd87e5bc70049ea34e436c6",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-12T16:53:13.069Z",
-      "note": "content changed: the decision on sha256:a361dc1321e6 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-16T19:13:30.368Z",
+      "note": "Maths correct: the line y = -x + 6 meets y = x^2 at (2, 4) and (-3, 9); x^2 + 3x - 6 = 0 gives y = -3x + 6; guided C; check y = 4x + 3, A, and keeping the signs gives option B, so the slip is caught. The reason the meeting points are solutions is now given. Fault (standards 1 and 3): screen 2, 'The method', says 'subtract 3x and add 6' and '-3x + 6 is the straight line to draw', but its equation x^2 + 3x - 6 = 0 is nowhere on the screen: the screen has no math lines and the child build shows no example on it. The child has just worked with x^2 + x - 6 = 0, where 3x does not appear. State the equation and show the step x^2 = -3x + 6, or keep x^2 + x - 6 = 0. Also the label (-3, 9) is cut off at the top of the screen 1 graph.",
+      "ref": "f5e1f60c63897c76c1cd010a292b10d941c3a226"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: the line y = -x + 6 meets y = x^2 at (2, 4) and (-3, 9); x^2 + 3x - 6 = 0 gives y = -3x + 6; guided C; check y = 4x + 3, A, and keeping the signs gives option B, so the slip is caught. The reason the meeting points are solutions is now given. Fault (standards 1 and 3): screen 2, 'The method', says 'subtract 3x and add 6' and '-3x + 6 is the straight line to draw', but its equation x^2 + 3x - 6 = 0 is nowhere on the screen: the screen has no math lines and the child build shows no example on it. The child has just worked with x^2 + x - 6 = 0, where 3x does not appear. State the equation and show the step x^2 = -3x + 6, or keep x^2 + x - 6 = 0. Also the label (-3, 9) is cut off at the top of the screen 1 graph."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -15301,7 +15348,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "f5e1f60c63897c76c1cd010a292b10d941c3a226"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:1f7eb9c946924a1c25e1022e1ee1dceba8e862678c398eb19cd9ba829dfcc41e"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:ebb567d42b7f696154355f3f9295f31fb62322d9c4199c1b9712ee07ef4da5f7"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-16T19:13:30.368Z",
+     "reviewerSession": "session_014AeEbUdhkYUUpzNin1YNWK"
     }
    ]
   },
@@ -33400,15 +33465,18 @@
     },
     {
      "contentHash": "sha256:00c4b0426c58d823d58b2e07cf9d9df78281e9c683197bc1e205efe7d258a289",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-12T14:51:26.246Z",
-      "note": "content changed: the decision on sha256:c16925d0ff12 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-16T19:13:27.424Z",
+      "note": "Maths correct: 5476 - 4900 = 576 = 24 squared; 100 is not 121; 18, 80, 82; 4 x 81 = 324 = 18 squared; guided 27; check 11. Faults, all on screen 3 except the last: (standard 3) the second rule (m^2 - n^2, 2mn, m^2 + n^2) is stated with no reason and no example, and the child is told only to 'put them into the three expressions'; work one (m = 3, n = 2 gives 5, 12, 13) or remove it. (standards 1 and 5) the reason for the first rule is an 11-sentence paragraph telling a Class 7 child to imagine a square of 82 with a square of 80 cut out; no picture is shown and 'four rows of 9 x 9' is unclear; use small numbers with an engine picture. (standard 3) screen 1's only words are 'From c^2 = a^2 + b^2: a^2 = c^2 - b^2': it does not say c is the hypotenuse or why we subtract.",
+      "ref": "664b88daf475df5d19ee32493baa2b09a47ba663"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 5476 - 4900 = 576 = 24 squared; 100 is not 121; 18, 80, 82; 4 x 81 = 324 = 18 squared; guided 27; check 11. Faults, all on screen 3 except the last: (standard 3) the second rule (m^2 - n^2, 2mn, m^2 + n^2) is stated with no reason and no example, and the child is told only to 'put them into the three expressions'; work one (m = 3, n = 2 gives 5, 12, 13) or remove it. (standards 1 and 5) the reason for the first rule is an 11-sentence paragraph telling a Class 7 child to imagine a square of 82 with a square of 80 cut out; no picture is shown and 'four rows of 9 x 9' is unclear; use small numbers with an engine picture. (standard 3) screen 1's only words are 'From c^2 = a^2 + b^2: a^2 = c^2 - b^2': it does not say c is the hypotenuse or why we subtract."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -33416,7 +33484,27 @@
      "authorship": {
       "author": "Claude",
       "commit": "664b88daf475df5d19ee32493baa2b09a47ba663"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:08b6feb4ae0ec500420d3684eb3eaaf85c7b2ba500907391094b20d8d422765e"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbUyxeWM3KMvr9t8fHd",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:cd64e154af6222780ad708a30a2d58c064b42701cd0cd74211c23e44ba0a3f2d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-16T19:13:27.424Z",
+     "reviewerSession": "session_014AeEbUdhkYUUpzNin1YNWK"
     }
    ]
   },
@@ -35588,23 +35676,46 @@
     },
     {
      "contentHash": "sha256:df231dd2b288e8f9bd157c0bedb9503158750ed63265517ea5ca29113229cf8b",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-12T16:53:13.040Z",
-      "note": "content changed: the decision on sha256:8b0cd141b467 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-16T19:13:35.714Z",
+      "note": "Read all 3 screens (also rendered) and both questions. Recomputed: k = 10.5 / 3 = 3.5; QR = 17.5, RP = 24.5; 10.5 + 17.5 + 24.5 = 15 x 3.5 = 52.5; guided k = 3, RP = 21; check k = 4, RP = 6 x 4 = 24. Sides are matched from the letters and the reason the perimeter scales is given. Earlier faults fixed: the check now asks for one side on a new triangle, and using the wrong side gives 20 (BC) or 16 (AB), so the warned slip is caught. Class 8 wording.",
+      "ref": "f5e1f60c63897c76c1cd010a292b10d941c3a226"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:8b0cd141b467e1aadebaff5247bc1360612ea3f3f0485d130fb5c7cea0a2ff10",
      "authorship": {
       "author": "Claude",
       "commit": "f5e1f60c63897c76c1cd010a292b10d941c3a226"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:7eeb309be914e385c8aa596bae54a05c0483a6e64a4e7d1ff55e5322a0e8977f"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVrjMbfDWRx58TG72Z",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:32520b58dae12a1e3e6c07df10699a08ccb396759f379f10f8ac9e16426a6512"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-16T19:13:35.714Z",
+     "reviewerSession": "session_014AeEbUdhkYUUpzNin1YNWK",
+     "approvalDigest": "sha256:e7c07288fa12ad830a149ca11673d8ed702f906ec1b19363c5b644b50462e393"
     }
    ]
   },
@@ -41052,23 +41163,45 @@
     },
     {
      "contentHash": "sha256:19bd6787c1f9ab74dafc967907d3e862e3250e31c1e273902b0674aa8c793d25",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.375Z",
-      "note": "content changed: the decision on sha256:98630467e848 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-16T19:15:10.326Z",
+      "note": "Read all 3 screens (also rendered) and both questions. Recomputed with pi = 22/7: cylinder 22/7 x 35/2 x 35/2 x 2 = 11 x 5 x 35 = 1925; cone 11 x 35 x 35 / 6 = 13475/6; 1925 = 11550/6; total 25025/6. Guided 770 + 1540/3 = 3850/3; check 4158 + 4158 = 8316. Earlier fault fixed: every cancellation is written out, including the second half and the one third that make 6. Forgetting the one third gives 4158 + 12474 = 16632 on the check, so the slip is caught. Fresh numbers; Class 10 wording.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:98630467e848bd8d002e661dbeb94fdc5d07d2fe29d8da992fb419f79bc4434c",
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:96dd3c3eafed4345e26726dc17cf99b1054b245b939b99a228e452c0311804b1"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXv5KQcppsmiVBA7Jx",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:2b44f62f2144daedaeda956f926d952a62c8e2d2f5bed941b8e164d5dee7817e"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-16T19:15:10.326Z",
+     "reviewerSession": "session_014AeEbUdhkYUUpzNin1YNWK",
+     "approvalDigest": "sha256:461f4581d0d13ae80421503a6a971be0d213469e4e40bafff91e6495c3ac11ac"
     }
    ]
   },
@@ -54873,23 +55006,47 @@
     },
     {
      "contentHash": "sha256:881e6e712dcf5966a2769c32d97b8b3b0ce4a956671427443c797a09c4ea4783",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-12T16:53:13.059Z",
-      "note": "content changed: the decision on sha256:fc42d5748378 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-16T19:12:16.155Z",
+      "note": "Read all 3 screens (also rendered) and both questions. Recomputed: 5 x 2/7 = 10/7; 10/35 = 2/7; 2/35 < 2/7; guided 4 x 2/11 = 8/11; check 3 x 7/10 = 21/10. The 5 x 7 grid with 2 of 7 shaded in each row matches the words (10 shaded sevenths) and is an engine widget. Earlier faults fixed: the top is not 1, and 10 / 7 is explained by sharing. Says why the bottom stays. The warned slips give 21/30 and 7/30 on the check, so they are caught. Class 5 wording.",
+      "ref": "f5e1f60c63897c76c1cd010a292b10d941c3a226"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:fc42d5748378942422f323b370aa9e39e8fb14d4326693cf6a5d7114c9adf9e7",
      "authorship": {
       "author": "Claude",
       "commit": "f5e1f60c63897c76c1cd010a292b10d941c3a226"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:e2c889f351ec3d740c6169703af6bad9f2dbab2c2313c4c5ec8dbb7e1d7fab6f"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXv5KQcppsmiVBA7Jx",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:beb19a8516a878093553c0fe2bb20e2880d8a6d96f5ca6beabac1e8cd6b08e68"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-16T19:12:16.155Z",
+     "reviewerSession": "session_014AeEbUdhkYUUpzNin1YNWK",
+     "approvalDigest": "sha256:a2ea97fc02f75f8c51d6dd824390eeac5d55e2dd92f8662b06eb47061f7060de"
     }
    ]
   },
@@ -56842,15 +56999,18 @@
     },
     {
      "contentHash": "sha256:8bab6b974c948f99711151df551b469dc342d06c2459746200ccadad4761ff80",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-12T14:51:26.021Z",
-      "note": "content changed: the decision on sha256:caadad0c3c62 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-16T19:12:38.931Z",
+      "note": "Maths correct: 3 - 2, 1, 0, -1, -2 = 1, 2, 3, 4, 5; 15 - (-19) = 34; guided 9 - (-13) = 22; check 7 - (-24) = 31, and the slip 7 - 24 = -17 is caught. The reason is now taught well. Fault (standard 5, left from the last review): the third screen is headed 'Do not take away the size', but 'size' (19 as the size of -19) is never explained anywhere in the lesson, so the heading means nothing to a Class 5 child. Rename it, e.g. 'Do not drop the minus sign: 15 - (-19) is not 15 - 19'. Also, in the child build the question's own number line replaces the lesson's, so the jumps 3 to 5 and 15 to 34 described in the words are not drawn.",
+      "ref": "018f39f8a3abe58a49a9d712765361bf64c146c5"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 3 - 2, 1, 0, -1, -2 = 1, 2, 3, 4, 5; 15 - (-19) = 34; guided 9 - (-13) = 22; check 7 - (-24) = 31, and the slip 7 - 24 = -17 is caught. The reason is now taught well. Fault (standard 5, left from the last review): the third screen is headed 'Do not take away the size', but 'size' (19 as the size of -19) is never explained anywhere in the lesson, so the heading means nothing to a Class 5 child. Rename it, e.g. 'Do not drop the minus sign: 15 - (-19) is not 15 - 19'. Also, in the child build the question's own number line replaces the lesson's, so the jumps 3 to 5 and 15 to 34 described in the words are not drawn."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -56858,7 +57018,23 @@
      "authorship": {
       "author": "Claude",
       "commit": "018f39f8a3abe58a49a9d712765361bf64c146c5"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:9eab3475afdb07cca2e79039a338dc0f807b98d1498e2cd126f9c4de4dafc05c"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH"
+      ],
+      "complete": true,
+      "digest": "sha256:5eeeb0f18746ec8b464a8eb4034de0b53b9f00359343b7f2fbae158d405b39c9"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-16T19:12:38.931Z",
+     "reviewerSession": "session_014AeEbUdhkYUUpzNin1YNWK"
     }
    ]
   },
@@ -56969,15 +57145,18 @@
     },
     {
      "contentHash": "sha256:bc5ee4425acc5cd5863a9b159d3137a3c6a61cdd81caa3d76ef0241c8dd51dbd",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-12T16:53:13.063Z",
-      "note": "content changed: the decision on sha256:152840f4d351 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-16T19:12:56.238Z",
+      "note": "Words and maths correct: 5 + (-3) = 2; 4 - (-3) = 7 with 3 zero pairs; (-2) - (-5) = 3 with 3 zero pairs; guided 30 - (-9) = 39; check -6 - (-21) = 15. Fault (standard 1, pictures): the token tiles are never shown to the child. Rendered in the child build, all 3 screens show the question's number line (points at 0 and 5, 0 and 4, -2 and 0) because a screen with an instance takes the question's figure in place of the lesson's widget (Learn.tsx, kq.figure ?? raw.widget). So a lesson about putting down, pairing and removing tokens has no tokens, and its picture does not match its words. Make the tiles show: a scene or figure the engine draws, or screens whose instance does not replace them.",
+      "ref": "f5e1f60c63897c76c1cd010a292b10d941c3a226"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Words and maths correct: 5 + (-3) = 2; 4 - (-3) = 7 with 3 zero pairs; (-2) - (-5) = 3 with 3 zero pairs; guided 30 - (-9) = 39; check -6 - (-21) = 15. Fault (standard 1, pictures): the token tiles are never shown to the child. Rendered in the child build, all 3 screens show the question's number line (points at 0 and 5, 0 and 4, -2 and 0) because a screen with an instance takes the question's figure in place of the lesson's widget (Learn.tsx, kq.figure ?? raw.widget). So a lesson about putting down, pairing and removing tokens has no tokens, and its picture does not match its words. Make the tiles show: a scene or figure the engine draws, or screens whose instance does not replace them."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -56985,7 +57164,27 @@
      "authorship": {
       "author": "Claude",
       "commit": "f5e1f60c63897c76c1cd010a292b10d941c3a226"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:db600a7648906e114f34d1e615d6eb6c4d94995469db9cb926d07f1f9d83fac5"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:0f57436af3e11187d1249d91305a72f71070d153fee8cff024688fbf2d3709a4"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-16T19:12:56.238Z",
+     "reviewerSession": "session_014AeEbUdhkYUUpzNin1YNWK"
     }
    ]
   },
@@ -57304,23 +57503,44 @@
     },
     {
      "contentHash": "sha256:5864bc99cbd5629ce536512b3f6424b184936d7a1f559fe31e2dc82eb02a1c59",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-12T19:08:27.268Z",
-      "note": "content changed: the decision on sha256:9947a28c0e2a (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-16T19:11:57.111Z",
+      "note": "Read all 3 screens (also rendered in the child build) and both questions. Recomputed: the pattern (-4) x 2, 1, 0, -1, -2 = -8, -4, 0, 4, 8; (-11) x 5 = -55, (-11) x (-5) = 55, 11 x (-5) = -55 and the three divisions; (-2)(-4) - (-55) / 5 = 8 + 11 = 19. Guided 18 + 5 = 23; check -40 - 16 = -56. Both earlier faults are fixed: the pattern says why - x - = +, and division is tied to multiplication. A wrong sign on the check's quotient gives -24, so the slip is caught. Fresh numbers; Class 7 wording; the practice steps under the lesson follow the same order.",
+      "ref": "aac933ef9f2a79bc3739045fa128aee173c48198"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:9947a28c0e2a86b74db6b07bc1da08f784f50b59660d82096855596e51116b1f",
      "authorship": {
       "author": "Claude",
       "commit": "aac933ef9f2a79bc3739045fa128aee173c48198"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:04c639ca6ff3cc34839e4fcf7e00ef893d03f78f5e925cfa2e40629b6ce2a7c0"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:b954e07acfdbe99a0b086fdeed719a234e6ae5969d1a55dca75dec9e2609a7a9"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-16T19:11:57.111Z",
+     "reviewerSession": "session_014AeEbUdhkYUUpzNin1YNWK",
+     "approvalDigest": "sha256:1a7d26ccfdaace7be5b5ae673891d694538dda889afa814b18e01082e39e4202"
     }
    ]
   },
@@ -59310,23 +59530,46 @@
     },
     {
      "contentHash": "sha256:fcaa33fa308e3fbc0492986677699e4fc18a90162cbc1aa3ff12bf6f0b6d5dca",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.363Z",
-      "note": "content changed: the decision on sha256:5892b3d88e92 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-16T19:14:36.097Z",
+      "note": "Read both screens (also rendered) and both questions. Recomputed: 4 x 53 = 212, 216 > 213, r = 1; 9 x (-2) = -18, 9 x (-3) = -27, -22 + 27 = 5, -22 - 5 = -27; slip -22 - 4 = -26 is not a multiple of 9; guided -54 + 60 = 6; check -70 + 72 = 2. Earlier faults fixed: says why taking away a multiple of n gives r, and works a negative number. The warned slips give 7 (remainder of 70) and -7 on the check, so they are caught. Fresh numbers; Class 10 wording; the practice steps follow the same method.",
+      "ref": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:5892b3d88e923004ede46c8310539bd274cb97590ec6e022df2fb9a27a0b161c",
      "authorship": {
       "author": "Claude",
       "commit": "1028f84fd2ae04a989ae1142ddc373a5303fb771"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:b742413700649da31138ca0c911f93818bc788e3e5e1f113965f0187c3bd3c7f"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbWYkei9KAC3yLAqSfb",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:1382560a567f8877eefd1b110cfde913ea7180c27e4de05a4da1c182e2ddc00e"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-16T19:14:36.097Z",
+     "reviewerSession": "session_014AeEbUdhkYUUpzNin1YNWK",
+     "approvalDigest": "sha256:6c9e66871fd71b61a4fc914a1bceb6123ab8363a066fdca5b1589d0e4aed82d6"
     }
    ]
   },
@@ -60131,23 +60374,45 @@
     },
     {
      "contentHash": "sha256:2735fb6073ad47be10c07d3c48e133891d2c70d520ff9dce030aec24617a18b8",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-12T16:53:13.061Z",
-      "note": "content changed: the decision on sha256:29a05e13fd57 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-16T19:12:18.457Z",
+      "note": "Read all 3 screens (also rendered) and both questions. Recomputed: 25 = 20 + 5; 20 x 5 = 100, 5 x 5 = 25, 125; slip 10 + 25 = 35; guided 73 x 4 = 292; check 68 x 7 = 420 + 56 = 476. The blocks (2 tens, 5 ones) match 25. Earlier faults fixed: one example throughout, says why splitting works, shows the tens joining, and the check uses a fresh number with a carry. The warned slip (6 for 60) gives 42 + 56 = 98 on the check, so it is caught. Class 3 wording.",
+      "ref": "f5e1f60c63897c76c1cd010a292b10d941c3a226"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:29a05e13fd57f32ebe8a8cd0f5fac0cbfef39dbe49431f5ea7d191252689ba3f",
      "authorship": {
       "author": "Claude",
       "commit": "f5e1f60c63897c76c1cd010a292b10d941c3a226"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:0ade8e840050c2f8632a14903ae584600ccd2f3dba4839516a23479adb818be6"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:e85833cbbb3daf4271c8c41550a70a8be6000d6fc0445e4f736213ab382c7830"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-16T19:12:18.457Z",
+     "reviewerSession": "session_014AeEbUdhkYUUpzNin1YNWK",
+     "approvalDigest": "sha256:883b3136d52caa315ed941a7dae77256f4fa5b58588c8efd116b9a24fa5820c9"
     }
    ]
   },
@@ -60241,16 +60506,18 @@
     },
     {
      "contentHash": "sha256:7c24363e57fe65dde9871436ec5a23823e37c311bb0ae587ebd8c315ea59f0f0",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "engineering",
-      "by": "Workstream A2 (AI-assisted engineering)",
-      "at": "2026-10-31T00:00:00.000Z",
-      "note": "correction of the blocked revision: “double three times” from 14 corrected (three doublings from 7, two from 14). Arithmetic machine-verified (content-corrections.test.ts). Pending educator review; not approved. Independent AI review: mathematics correct, acceptable for educator review.",
-      "ref": "docs/teaching-content-safety/04-CONTENT-CORRECTIONS.md"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-16T19:13:32.900Z",
+      "note": "Numbers correct: 7, 14, 28, 56; 7 x 2, x 4, x 8; guided 6 x 4 = 24; check 9 x 8 = 72. Faults: (standard 3) it never says why doubling works (4 groups of 7 are 2 groups and 2 groups more; 8 groups are 4 groups and 4 groups more); it only states that 8 is 2 x 2 x 2. (standard 5) the heading '8 is 2 x 2 x 2' uses a product of three numbers with no explanation or picture for a Class 2 child. (standard 4) no slip is named (e.g. stopping one double early, 9 x 8 = 36) for the check to catch. The teaching-contract check is also not-checked (no scope).",
+      "ref": "0d825e6f8709213a5f550ff047f0941534814d9f"
      },
-     "reviewerRole": "engineer",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Numbers correct: 7, 14, 28, 56; 7 x 2, x 4, x 8; guided 6 x 4 = 24; check 9 x 8 = 72. Faults: (standard 3) it never says why doubling works (4 groups of 7 are 2 groups and 2 groups more; 8 groups are 4 groups and 4 groups more); it only states that 8 is 2 x 2 x 2. (standard 5) the heading '8 is 2 x 2 x 2' uses a product of three numbers with no explanation or picture for a Class 2 child. (standard 4) no slip is named (e.g. stopping one double early, 9 x 8 = 36) for the check to catch. The teaching-contract check is also not-checked (no scope)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -60258,7 +60525,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "0d825e6f8709213a5f550ff047f0941534814d9f"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:bf02931bd262dd59785931fafa81e0a4b47e9a0d93f58eb0d1fe4e9ccdd839f8"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_017U7eMtFoCVSvJWNbZVNtYB",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:28bb1508449b43f2e32a87b303fdd06587a8f9bac6d2f01c973655cba6f8e67a"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-16T19:13:32.900Z",
+     "reviewerSession": "session_014AeEbUdhkYUUpzNin1YNWK"
     }
    ]
   },
@@ -79709,15 +79993,18 @@
     },
     {
      "contentHash": "sha256:77107df23caa8034c5465973543432e80669080afb2ace8e02418eacc0daf241",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-12T16:53:13.075Z",
-      "note": "content changed: the decision on sha256:7053bc9f7cf7 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-16T19:13:37.733Z",
+      "note": "Maths correct: f(1) = f(-1) = 0; y = 6 gives x = 2; y = -4 has no real x; guided -3x + 2 and check -3x^3 + 3 are bijective (A). Both tests are now worked. Fault (standard 4): the lesson warns that the codomain decides onto and that +/- roots break one-one, but the check is a cubic on R to R that is one-one and onto, so a child who ignores the codomain and calls every function onto still gets A; the guided answer is A as well, so repeating it passes. Use a check whose answer turns on the codomain (e.g. an even-power rule on R to R, different from the screens). (standard 3) both worked examples are the same 2x^2 - 2; no one-one function is ever worked, although the guided and check questions both need one.",
+      "ref": "f5e1f60c63897c76c1cd010a292b10d941c3a226"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: f(1) = f(-1) = 0; y = 6 gives x = 2; y = -4 has no real x; guided -3x + 2 and check -3x^3 + 3 are bijective (A). Both tests are now worked. Fault (standard 4): the lesson warns that the codomain decides onto and that +/- roots break one-one, but the check is a cubic on R to R that is one-one and onto, so a child who ignores the codomain and calls every function onto still gets A; the guided answer is A as well, so repeating it passes. Use a check whose answer turns on the codomain (e.g. an even-power rule on R to R, different from the screens). (standard 3) both worked examples are the same 2x^2 - 2; no one-one function is ever worked, although the guided and check questions both need one."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -79725,7 +80012,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "f5e1f60c63897c76c1cd010a292b10d941c3a226"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:5b03e45460107d32a84357a1bceff4ffe30966044b37fcf913ca428c12f22b8d"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:14eaa9568c6a47188ef8adac4eacdd1087e41ee5ad5a740b2f443e335162373b"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-16T19:13:37.733Z",
+     "reviewerSession": "session_014AeEbUdhkYUUpzNin1YNWK"
     }
    ]
   },
@@ -86116,23 +86421,44 @@
     },
     {
      "contentHash": "sha256:c362fd83ed6f94eb894a9f7f1429c4977812e3c7301abf1b86a42cdf089cb5e5",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-12T16:53:13.065Z",
-      "note": "content changed: the decision on sha256:0649b7220070 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-16T19:12:58.894Z",
+      "note": "Read all 3 screens (also rendered) and both questions. Recomputed: h = 15 tan 60 = 15 root 3; d = 30 / root 3 = 10 root 3, about 17; wrong 30 root 3, about 52; guided 60 / root 3 = 20 root 3; check 65 / tan 30 = 65 root 3. The engine triangles have the right angle at the foot, the tower upright and 60 degrees at the point, as the words say. Earlier faults fixed: sides named, tan = opposite / adjacent shown, every step worked, and the check uses 30 degrees, so multiplying instead of dividing gives 65 root 3 / 3 and is caught. Class 10 wording.",
+      "ref": "f5e1f60c63897c76c1cd010a292b10d941c3a226"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:0649b7220070e37c3922e5985c8a59c23bca4336a0e0e45ed17f8e5123bfd91b",
      "authorship": {
       "author": "Claude",
       "commit": "f5e1f60c63897c76c1cd010a292b10d941c3a226"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:f5b3bc4177691bf11883d3ebd6f1094e81c252c97e3eae0ad80715116ec36c60"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:be2636fe93724b4e5c11b8fd4d7f8df15fc9bf49f33f6de613220edaa4df2187"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-16T19:12:58.894Z",
+     "reviewerSession": "session_014AeEbUdhkYUUpzNin1YNWK",
+     "approvalDigest": "sha256:229e8e20635fd4a264c9ead2bd6784a98bfeb48f3cb5a35e22b6e489eca5f234"
     }
    ]
   },
