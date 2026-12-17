@@ -37391,15 +37391,18 @@
     },
     {
      "contentHash": "sha256:0e7229d4782dd36431e46e1f308db1f21e70bfaf44ef829e699d7053836a0a82",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.794Z",
-      "note": "content changed: the decision on sha256:59c29779ea27 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T16:21:08.454Z",
+      "note": "Maths correct: (3, 7) in x = 6 gives (9, 7); (5, 1) slid 2 right, 2 up gives (7, 3); half turn (1, 2) to (-1, -2); guided (8, 10); check (6, 3). Earlier faults fixed: the slide is worked, the turn is marked Class 7. Fault (standard 3): only a mirror line that goes up and down is taught, and screen 1 ends 'Only the first number changes'. The guided question (y = 6) and the check (y = 5) both have a mirror line that goes across, which no screen teaches: a child who follows the lesson changes the first number and answers (4, 7). Teach a line that goes across, and say which number changes and why. Fault (standard 1, pictures): the lesson's own picture never reaches the child: in the child build the question's plain figure (P and the line, no axis numbers) replaces it, so no screen ever shows the image P'. That picture also says 'squared paper' but has no squares in it, so the distance cannot be counted on it.",
+      "ref": "17857c5a78d1392f1d8950b54eff4e68fae68dd7"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: (3, 7) in x = 6 gives (9, 7); (5, 1) slid 2 right, 2 up gives (7, 3); half turn (1, 2) to (-1, -2); guided (8, 10); check (6, 3). Earlier faults fixed: the slide is worked, the turn is marked Class 7. Fault (standard 3): only a mirror line that goes up and down is taught, and screen 1 ends 'Only the first number changes'. The guided question (y = 6) and the check (y = 5) both have a mirror line that goes across, which no screen teaches: a child who follows the lesson changes the first number and answers (4, 7). Teach a line that goes across, and say which number changes and why. Fault (standard 1, pictures): the lesson's own picture never reaches the child: in the child build the question's plain figure (P and the line, no axis numbers) replaces it, so no screen ever shows the image P'. That picture also says 'squared paper' but has no squares in it, so the distance cannot be counted on it."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -37407,7 +37410,27 @@
      "authorship": {
       "author": "Claude",
       "commit": "17857c5a78d1392f1d8950b54eff4e68fae68dd7"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a6e672deeec9cd93d4772b7fcc2904a4b201819f60ec74d171c95e44321b6994"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:9a47ec69b983d15e00d2d1f686ede4c122ed2e64e722edb7379ca6169f763eaa"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T16:21:08.454Z",
+     "reviewerSession": "session_014AeEbW2v2VaARbDgG4E2fT"
     }
    ]
   },
@@ -37461,15 +37484,18 @@
     },
     {
      "contentHash": "sha256:f29529ef2180c1108ab4a48d213feec438ba95ec685b37fa7428519936860c46",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.793Z",
-      "note": "content changed: the decision on sha256:85c6a1a26adf (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T16:21:11.524Z",
+      "note": "Maths correct: 6 - 3 = 3, (9, 8); 6 - 4 = 2, (4, 2); guided (4, 3); check (9, 9), and changing the wrong number gives (7, 7), so the slip is caught. Earlier fault fixed: the check is a fresh point and line, and both directions are taught with the reason. Fault (standard 1, pictures): the lesson is 'press on P, its mark on the other side is the image', but the lesson's own picture never reaches the child: in the child build the question's plain figure (P and the line, no axis numbers) replaces it, so no screen ever shows the image P'. That picture also says 'squared paper' but has no squares in it, so the distance cannot be counted on it. Draw the squares, and show the picture with the working.",
+      "ref": "17857c5a78d1392f1d8950b54eff4e68fae68dd7"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 6 - 3 = 3, (9, 8); 6 - 4 = 2, (4, 2); guided (4, 3); check (9, 9), and changing the wrong number gives (7, 7), so the slip is caught. Earlier fault fixed: the check is a fresh point and line, and both directions are taught with the reason. Fault (standard 1, pictures): the lesson is 'press on P, its mark on the other side is the image', but the lesson's own picture never reaches the child: in the child build the question's plain figure (P and the line, no axis numbers) replaces it, so no screen ever shows the image P'. That picture also says 'squared paper' but has no squares in it, so the distance cannot be counted on it. Draw the squares, and show the picture with the working."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -37477,7 +37503,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "17857c5a78d1392f1d8950b54eff4e68fae68dd7"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:33574f81d8024558b0dcc6e50fed506f848acb846d6cd9c65af6f53f275e992c"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:c122d64690a2cfa0f25fd345fa0ee62b93478a4473843fd8bf69eaa605409b92"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T16:21:11.524Z",
+     "reviewerSession": "session_014AeEbW2v2VaARbDgG4E2fT"
     }
    ]
   },
@@ -37531,15 +37575,18 @@
     },
     {
      "contentHash": "sha256:af87977fd94554e91177b2b9140c97fe5a4d90289fd3494e2f04676e6238f1c5",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.794Z",
-      "note": "content changed: the decision on sha256:2f8bb1c2f3a6 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T16:21:14.173Z",
+      "note": "Maths correct: (7, 8) in y = 6 gives (7, 4); slip (5, 8); guided (2, 5); check (8, 5), and the slip gives (4, 7), so it is caught. Earlier faults fixed: the answer is worked and typed, not picked. Fault (standard 1, pictures): the lesson's own picture never reaches the child: in the child build the question's plain figure (P and the line, no axis numbers) replaces it, so no screen ever shows the image P'. That picture also says 'squared paper' but has no squares in it, so the distance cannot be counted on it. Fault (standard 4): the check keeps the example's own mirror line y = 6, with P again just above it ((7, 8) became (8, 7)); use another line, best one that goes up and down, so that the child must decide which number changes.",
+      "ref": "17857c5a78d1392f1d8950b54eff4e68fae68dd7"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: (7, 8) in y = 6 gives (7, 4); slip (5, 8); guided (2, 5); check (8, 5), and the slip gives (4, 7), so it is caught. Earlier faults fixed: the answer is worked and typed, not picked. Fault (standard 1, pictures): the lesson's own picture never reaches the child: in the child build the question's plain figure (P and the line, no axis numbers) replaces it, so no screen ever shows the image P'. That picture also says 'squared paper' but has no squares in it, so the distance cannot be counted on it. Fault (standard 4): the check keeps the example's own mirror line y = 6, with P again just above it ((7, 8) became (8, 7)); use another line, best one that goes up and down, so that the child must decide which number changes."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -37547,7 +37594,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "17857c5a78d1392f1d8950b54eff4e68fae68dd7"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:75edf4466e2bb7a0bc4a332d64cf269bf996b6c44bff042441189fc33ea1a553"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:4d070a675ba9c4535e7f525bc3f3de89fd3fb35e733eb0ebf48b3fff4eb3c919"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T16:21:14.173Z",
+     "reviewerSession": "session_014AeEbW2v2VaARbDgG4E2fT"
     }
    ]
   },
@@ -54276,15 +54341,18 @@
     },
     {
      "contentHash": "sha256:eb857a8626e94a050e93594fdb9c58a28f9e3ced07e9417d39d5083611b06d85",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.482Z",
-      "note": "content changed: the decision on sha256:3a9647f58da2 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T16:21:41.425Z",
+      "note": "Maths correct: pairs 1 x 54, 2 x 27, 3 x 18, 6 x 9; common multiples of 4 and 6: 12, 24, 36, 48; guided 1, 2, 4, 13, 26, 52; check 1, 2, 4, 7, 8, 14, 28, 56. Earlier faults fixed: multiples are taught and there is a check. Fault (standard 1, pictures): on screen 2 the number line prints every label from 0 to 58 on top of each other, so from 10 on none can be read and the child cannot see where the jumps land. The guided and check questions show only the words 'A picture' where a picture should be (figure type array is not drawn by figure-marks). Fault (standard 3): screen 1 lists the pairs without saying how to find them (try 1, 2, 3, ...) or how to know that none is missing, which is what the check asks.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: pairs 1 x 54, 2 x 27, 3 x 18, 6 x 9; common multiples of 4 and 6: 12, 24, 36, 48; guided 1, 2, 4, 13, 26, 52; check 1, 2, 4, 7, 8, 14, 28, 56. Earlier faults fixed: multiples are taught and there is a check. Fault (standard 1, pictures): on screen 2 the number line prints every label from 0 to 58 on top of each other, so from 10 on none can be read and the child cannot see where the jumps land. The guided and check questions show only the words 'A picture' where a picture should be (figure type array is not drawn by figure-marks). Fault (standard 3): screen 1 lists the pairs without saying how to find them (try 1, 2, 3, ...) or how to know that none is missing, which is what the check asks."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -54292,7 +54360,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c138aab353d625041ea82b8cd1f078b0367e471500b61dcc46ee9a8425b9bedd"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:b496799efbe0b02dddc96a4b019c3ce459f4d9c9a4cca500976257f12c6e1da4"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T16:21:41.425Z",
+     "reviewerSession": "session_014AeEbW2v2VaARbDgG4E2fT"
     }
    ]
   },
@@ -54345,15 +54430,18 @@
     },
     {
      "contentHash": "sha256:102a493fbce4914872d3d2fcf40638939789ee8ecc02eef4c64d2a66612e0af0",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.479Z",
-      "note": "content changed: the decision on sha256:2e52315a5a3a (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T16:21:43.955Z",
+      "note": "Maths correct: 48 = 1 x 48, 2 x 24, 3 x 16, 4 x 12, 6 x 8; 48 / 5 = 9 r 3, 48 / 7 = 6 r 6; 49: 1, 7, 49; guided 1, 2, 4, 8, 16, 32; check 1, 2, 3, 5, 6, 10, 15, 30, and writing only the numbers tried gives 1, 2, 3, 5, so the slip is caught. Earlier faults fixed: every pair is shown, it says why stopping is safe, and the check is on factors. The words can stay as they are. Fault (standards 1 and 6): the guided question (32) and the check (30) both show the child the bare words 'A picture' under the question, at phone and desktop width, with no picture. Their figure type is array, which has no case in figure-marks.ts. Draw it there (without giving a factor pair away before the answer), or take the figure off these questions.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 48 = 1 x 48, 2 x 24, 3 x 16, 4 x 12, 6 x 8; 48 / 5 = 9 r 3, 48 / 7 = 6 r 6; 49: 1, 7, 49; guided 1, 2, 4, 8, 16, 32; check 1, 2, 3, 5, 6, 10, 15, 30, and writing only the numbers tried gives 1, 2, 3, 5, so the slip is caught. Earlier faults fixed: every pair is shown, it says why stopping is safe, and the check is on factors. The words can stay as they are. Fault (standards 1 and 6): the guided question (32) and the check (30) both show the child the bare words 'A picture' under the question, at phone and desktop width, with no picture. Their figure type is array, which has no case in figure-marks.ts. Draw it there (without giving a factor pair away before the answer), or take the figure off these questions."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -54361,7 +54449,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:559cb736f30b1abd19ba2b375872870c943292da83a1add00c1798c3c46ca21e"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:18b8c0c583b600788a67ad68aa855b176275263781365c90a4e80ffaaae2a060"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T16:21:43.955Z",
+     "reviewerSession": "session_014AeEbW2v2VaARbDgG4E2fT"
     }
    ]
   },
@@ -56390,15 +56495,18 @@
     },
     {
      "contentHash": "sha256:f7ff7d4bf8539f36ca0c68bc771a54d153e643da2ddf0ef4ed13711f427bf794",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.847Z",
-      "note": "content changed: the decision on sha256:ca295541df8f (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T16:22:22.852Z",
+      "note": "Maths correct: LCM(6, 13) = 78; HCF(36, 52, 68) = 4; 21 and 26 co-prime; LCM(3, 9, 10) = 90; HCF(60, 76) = 4; 90 x 110 = 9900, / 10 = 990; guided 24; check 63, and multiplying gives 189. Earlier faults fixed in the words: it says when the product is the LCM and has a check. Fault (standards 1, 3 and 5): the practice contradicts the taught step. Screen 1 teaches going up the 13 times table, but under it 'Work it with me' opens on 'Prime factors' ('Write 6 as a product of primes', 'Take every prime, as many times as it appears...'), which this lesson never mentions and which needs prime factorisation; the taught way is only the second tab, 'Another way'. Open the practice, and the help for the guided question, on listing the multiples. The same on screens 2 and 4: the words find the answer two numbers at a time, the practice opens on primes of all three. Earliest class is 4.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: LCM(6, 13) = 78; HCF(36, 52, 68) = 4; 21 and 26 co-prime; LCM(3, 9, 10) = 90; HCF(60, 76) = 4; 90 x 110 = 9900, / 10 = 990; guided 24; check 63, and multiplying gives 189. Earlier faults fixed in the words: it says when the product is the LCM and has a check. Fault (standards 1, 3 and 5): the practice contradicts the taught step. Screen 1 teaches going up the 13 times table, but under it 'Work it with me' opens on 'Prime factors' ('Write 6 as a product of primes', 'Take every prime, as many times as it appears...'), which this lesson never mentions and which needs prime factorisation; the taught way is only the second tab, 'Another way'. Open the practice, and the help for the guided question, on listing the multiples. The same on screens 2 and 4: the words find the answer two numbers at a time, the practice opens on primes of all three. Earliest class is 4."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -56406,7 +56514,29 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:0a98135148886df39946517e4201977557dc93eadc83583a269c413209ba9f65"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_014AeEbXv5KQcppsmiVBA7Jx",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:4a9a8f371f9b471697e009a59c6eda69a2401fd344e73e338571011ade5125db"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T16:22:22.852Z",
+     "reviewerSession": "session_014AeEbW2v2VaARbDgG4E2fT"
     }
    ]
   },
@@ -56494,15 +56624,18 @@
     },
     {
      "contentHash": "sha256:eea304dfd8776763c51ad6735965ab790131329dfcb5e07f31d80efeeae8348f",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.847Z",
-      "note": "content changed: the decision on sha256:26984db57d28 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T16:22:45.121Z",
+      "note": "Maths correct: 22 x 10 = 220, 110 / 20 = 5 r 10, 220 / 20 = 11; guided 60; check 140, and multiplying gives 280. Earlier fault fixed in the words: it shows how the LCM uses the two skills. Fault (standards 1 and 3): the lesson says an LCM uses 'two things you already know', a times table and dividing, but the child is not given those to do. Under the screen 'Work it with me' opens on 'Prime factors' ('Write 20 as a product of primes', 'Take every prime, as many times as it appears...'), which this lesson never mentions and which needs prime factorisation; the taught way is only the second tab, 'List the multiples'. Open the practice, and the help for the guided question, on listing the multiples. Fault (standard 5): 'things you already know' is shown with the 22 times table up to 220, which a Class 4 child does not know; use a table they know.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 22 x 10 = 220, 110 / 20 = 5 r 10, 220 / 20 = 11; guided 60; check 140, and multiplying gives 280. Earlier fault fixed in the words: it shows how the LCM uses the two skills. Fault (standards 1 and 3): the lesson says an LCM uses 'two things you already know', a times table and dividing, but the child is not given those to do. Under the screen 'Work it with me' opens on 'Prime factors' ('Write 20 as a product of primes', 'Take every prime, as many times as it appears...'), which this lesson never mentions and which needs prime factorisation; the taught way is only the second tab, 'List the multiples'. Open the practice, and the help for the guided question, on listing the multiples. Fault (standard 5): 'things you already know' is shown with the 22 times table up to 220, which a Class 4 child does not know; use a table they know."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -56510,7 +56643,27 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:57190d4129487cdd9c17c5c0a2f9e46eb17da44c7c0f1bc8944cffcbd5a9c873"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbTkLKokvPVsgEfypFF",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:5958f64cddcf6862f6a7e300dccdfdddf6becf2f7cff510d617ac8c8336ab934"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T16:22:45.121Z",
+     "reviewerSession": "session_014AeEbW2v2VaARbDgG4E2fT"
     }
    ]
   },
@@ -56581,15 +56734,18 @@
     },
     {
      "contentHash": "sha256:116bea00452fa27f8796fe1f61efb773b9770ce1279760d6abfacf1a8eaf94c0",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.846Z",
-      "note": "content changed: the decision on sha256:3cdb0f3e6043 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T16:22:48.578Z",
+      "note": "Maths correct: 14, 18 to 7, 9, 2 x 7 x 9 = 126; 8, 20 to 4, 10 to 2, 5, 40; slip 80; guided 112; check 22, 24 to 11, 12, 264. Earlier fault fixed: the ladder is drawn and explained. Fault (standard 4): the check cannot catch the slip screen 2 warns about, stopping after one step. 22 and 24 share only one 2, so one step is the whole ladder and stopping there gives 264, the right answer; the guided 14 and 16 needs only one step too. Use a check that needs two steps, e.g. 12 and 20 (60; stopping early gives 2 x 6 x 10 = 120). Fault (standards 1 and 3): under both screens, and in the guided question's help, 'Work it with me' opens on 'Prime factors', not on its own third tab 'Division ladder', the method being taught.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 14, 18 to 7, 9, 2 x 7 x 9 = 126; 8, 20 to 4, 10 to 2, 5, 40; slip 80; guided 112; check 22, 24 to 11, 12, 264. Earlier fault fixed: the ladder is drawn and explained. Fault (standard 4): the check cannot catch the slip screen 2 warns about, stopping after one step. 22 and 24 share only one 2, so one step is the whole ladder and stopping there gives 264, the right answer; the guided 14 and 16 needs only one step too. Use a check that needs two steps, e.g. 12 and 20 (60; stopping early gives 2 x 6 x 10 = 120). Fault (standards 1 and 3): under both screens, and in the guided question's help, 'Work it with me' opens on 'Prime factors', not on its own third tab 'Division ladder', the method being taught."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -56597,7 +56753,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:284c552636cd5e9ee83ceb2fca5e0eec783a7cf7cb1632b1405918171aa93b0a"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:004a59e4fafd2e673e23bacb194f4b46191958fe154ded8e584b93f172544095"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T16:22:48.578Z",
+     "reviewerSession": "session_014AeEbW2v2VaARbDgG4E2fT"
     }
    ]
   },
@@ -56651,23 +56826,44 @@
     },
     {
      "contentHash": "sha256:bebf229b77ab8eed1150c4eddcc47426a018e8840fae89983f4e385cbe251e28",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.846Z",
-      "note": "content changed: the decision on sha256:484db209c2c4 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T16:22:51.501Z",
+      "note": "Read every screen (also rendered in the child build, with all the practice steps under it) and both questions. Recomputed: 10 = 2 x 5, 14 = 2 x 7, 70, 70 / 10 = 7, 70 / 14 = 5; 15 = 3 x 5, 24 = 2 x 2 x 2 x 3, 120, slip 360; guided 14 = 2 x 7, 24 = 2 x 2 x 2 x 3, 168; check 18 = 2 x 3 x 3, 20 = 2 x 2 x 5, 2 x 2 x 3 x 3 x 5 = 180. Earlier faults fixed: the prime-factor method is worked on screen and the check's numbers share a prime. It says why one shared 2 is enough (a common multiple must contain both products). Counting the shared 2 twice gives 360 on the check and taking it once gives 90, so both slips are caught. Fresh numbers; 'primes' and 'multiple' open their meaning; the practice follows the same method in the same order. No picture is claimed or needed.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:484db209c2c425b7e819358694aca1d529e921ac25b29ec0a6a6e4d6c313b496",
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:7ef9a594334f55ee563280c331eabf32980d7e7ca2976586c1341f2d9d830b9d"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:0e7bc8c2c3c9063aa0788db075982a9b965d29061197730223296627db3a3157"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T16:22:51.501Z",
+     "reviewerSession": "session_014AeEbW2v2VaARbDgG4E2fT",
+     "approvalDigest": "sha256:d8078909ad53350e7c236f10c5815868004d7d6e203e253d6d59478033b31435"
     }
    ]
   },
@@ -56721,15 +56917,18 @@
     },
     {
      "contentHash": "sha256:6c1f4ff2419051b7f903508d761928edad4247052da5536fab7d9acebe1de141",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.846Z",
-      "note": "content changed: the decision on sha256:1f10b4a3ee94 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T16:22:54.199Z",
+      "note": "Maths correct: 12 x 16 = 192; 16, 32, 48, remainders 4 and 8, 48 / 12 = 4; guided 16; check 24, and multiplying gives 48, so the slip is caught. Earlier faults fixed in the words: 48 is worked and the check shares a factor. Fault (standards 1, 3 and 5): 'Solved correctly' goes up the 16 times table, but the child then does something else. Under the screen 'Work it with me' opens on 'Prime factors' ('Write 12 as a product of primes', 'Take every prime, as many times as it appears...'), which this lesson never mentions and which needs prime factorisation; the taught way is only the second tab, 'List the multiples'. Open the practice, and the help for the guided question, on listing the multiples. Earliest class is 4.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 12 x 16 = 192; 16, 32, 48, remainders 4 and 8, 48 / 12 = 4; guided 16; check 24, and multiplying gives 48, so the slip is caught. Earlier faults fixed in the words: 48 is worked and the check shares a factor. Fault (standards 1, 3 and 5): 'Solved correctly' goes up the 16 times table, but the child then does something else. Under the screen 'Work it with me' opens on 'Prime factors' ('Write 12 as a product of primes', 'Take every prime, as many times as it appears...'), which this lesson never mentions and which needs prime factorisation; the taught way is only the second tab, 'List the multiples'. Open the practice, and the help for the guided question, on listing the multiples. Earliest class is 4."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -56737,7 +56936,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c9db8b966b163a2f2a1ca1c1fdd9871385ec0817af64dba4efbc8f30603a8736"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:5525015025536d4191c991e68f0ca5b65110eb655a3ca914469e4b464de49a69"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T16:22:54.199Z",
+     "reviewerSession": "session_014AeEbW2v2VaARbDgG4E2fT"
     }
    ]
   },
@@ -56791,15 +57008,18 @@
     },
     {
      "contentHash": "sha256:8c98d4601ad1784825b6d01f7796146757d6f942c7477ffe6bfef5ba0907e405",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.845Z",
-      "note": "content changed: the decision on sha256:e278f60c1766 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T16:22:56.802Z",
+      "note": "Maths correct: 15 / 10 = 1 r 5, 30 / 10 = 3, LCM 30, slip 150; guided 60; check 18, 36, 54, 72, 90, so 90, and multiplying gives 180, so the slip is caught. Earlier faults fixed in the words: the table is counted and the check shares a factor. Fault (standards 1, 3 and 5): the lesson is 'Go up the times table of the larger number', but the child never does it. Under the screen 'Work it with me' opens on 'Prime factors' ('Write 10 as a product of primes', 'Take every prime, as many times as it appears...'), which this lesson never mentions and which needs prime factorisation; the taught way is only the second tab, 'List the multiples'. Open the practice, and the help for the guided question, on listing the multiples. Earliest class is 4.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 15 / 10 = 1 r 5, 30 / 10 = 3, LCM 30, slip 150; guided 60; check 18, 36, 54, 72, 90, so 90, and multiplying gives 180, so the slip is caught. Earlier faults fixed in the words: the table is counted and the check shares a factor. Fault (standards 1, 3 and 5): the lesson is 'Go up the times table of the larger number', but the child never does it. Under the screen 'Work it with me' opens on 'Prime factors' ('Write 10 as a product of primes', 'Take every prime, as many times as it appears...'), which this lesson never mentions and which needs prime factorisation; the taught way is only the second tab, 'List the multiples'. Open the practice, and the help for the guided question, on listing the multiples. Earliest class is 4."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -56807,7 +57027,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:e507b79342656a22ba5fe59c1d645ad8983a3a93d2c821eafaf6f877b0286af6"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:f96e856ab50a5888660ca36b78a47632751d1e025a08251d6ac51e2abacf1d66"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T16:22:56.802Z",
+     "reviewerSession": "session_014AeEbW2v2VaARbDgG4E2fT"
     }
    ]
   },
@@ -63612,15 +63850,18 @@
     },
     {
      "contentHash": "sha256:793941f458e7afce460cf4d83dae9131215d683edc9a0756d74742373c1e70f8",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.865Z",
-      "note": "content changed: the decision on sha256:c43664ae0631 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T16:22:59.438Z",
+      "note": "Maths correct: 100 = 2 x 50 = 2 x 2 x 25 = 2 x 2 x 5 x 5, also 10 x 10; guided 2, 2, 3, 3, 3; check 2, 2, 7, 7, and stopping at 49 is wrong, so the slip is caught. Earlier fault fixed on screen 1: the tree is drawn. Fault (standard 3): the practice under both screens, and the guided question's help, is still repeated division (100 / 2 = 50, 50 / 2 = 25, 25 / 5 = 5, 5 / 5 = 1, 'The divisors are the prime factors'), not a tree: the child never splits a number into two factors, and 'divisors' and the last line / 5 = 1 are not in this lesson. Fault (standard 1, pictures): screen 2 is about starting another way, 10 x 10, but no tree is shown for it, and the practice there goes back to 100 / 2. Show the second tree and let the child split.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 100 = 2 x 50 = 2 x 2 x 25 = 2 x 2 x 5 x 5, also 10 x 10; guided 2, 2, 3, 3, 3; check 2, 2, 7, 7, and stopping at 49 is wrong, so the slip is caught. Earlier fault fixed on screen 1: the tree is drawn. Fault (standard 3): the practice under both screens, and the guided question's help, is still repeated division (100 / 2 = 50, 50 / 2 = 25, 25 / 5 = 5, 5 / 5 = 1, 'The divisors are the prime factors'), not a tree: the child never splits a number into two factors, and 'divisors' and the last line / 5 = 1 are not in this lesson. Fault (standard 1, pictures): screen 2 is about starting another way, 10 x 10, but no tree is shown for it, and the practice there goes back to 100 / 2. Show the second tree and let the child split."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -63628,7 +63869,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:672fed2d3aa966e236750df06113a22f876b847ab616d06d6e7eb535ad61b36a"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:46a0237f104900048f854c55673747ceb15371abc4dc7affed4c2b10ff2fdc8f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T16:22:59.438Z",
+     "reviewerSession": "session_014AeEbW2v2VaARbDgG4E2fT"
     }
    ]
   },
@@ -63682,23 +63942,44 @@
     },
     {
      "contentHash": "sha256:341e3fee97b8f6039fef65b3c1959c73c292e8f355e8074b1dbdff9a5559cddd",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.866Z",
-      "note": "content changed: the decision on sha256:749deaa6b5de (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T16:23:02.096Z",
+      "note": "Read every screen (also rendered in the child build, with all the practice steps under it) and both questions. Recomputed: 280 / 2 = 140, / 2 = 70, / 2 = 35, / 5 = 7; 2 x 2 x 2 x 5 x 7 = 280; guided 390 = 2 x 3 x 5 x 13; check 182 = 2 x 7 x 13 (182 / 2 = 91, 91 / 7 = 13). Earlier faults fixed: it says why 1 is not prime (a prime has exactly two factors, 1 has one) and that multiplying by 1 changes nothing, and 280 is fully worked. The check is typed, so writing 1 gives (1, 2, 7, 13), which is marked wrong: the warned slip is caught; stopping at 91 is wrong too. Fresh numbers. 'Prime number' and 'factor' open their meaning; the practice does the same divisions and then asks what went wrong with the 1.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:749deaa6b5de84149cd65345bf25add7c299fb1407c337b4c02d6c4f29d0a9d7",
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2fa45b7d0c1e835e0b73f31f83140ab99ca7c1c42efb4acf76309960ef0966f4"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:c8ce18b5ea221dac7e9b0d4d8a732b83598bb6366873c2d3da6d6fca9a280cb0"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T16:23:02.096Z",
+     "reviewerSession": "session_014AeEbW2v2VaARbDgG4E2fT",
+     "approvalDigest": "sha256:b288d9703efb8eb93c4cbf357a253cf5307e8844ff198d596717bd4951682a4e"
     }
    ]
   },
@@ -63786,15 +64067,18 @@
     },
     {
      "contentHash": "sha256:d801482c82442ac9183c9be7561fd8458713f8ecc323d22b4c95715ed25e4795",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.865Z",
-      "note": "content changed: the decision on sha256:a7d23ef1733b (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T16:23:04.650Z",
+      "note": "Maths correct: 224, 112, 56, 28, 14, 7, 1; 2 x 2 x 2 x 2 x 2 x 7 = 224; slip 14; guided 2, 2, 3, 19; check 2, 3, 3, 3, 5, and using each prime once gives 30, so the slip is caught. Earlier faults fixed: it says why the divisors are the prime factors and divides by 2 again and again. Fault (standard 3): it never says what to do when the prime no longer goes and the number left is not prime. In the only example what is left after the 2s is 7, already prime. The check needs that step twice: 270 / 2 = 135, then try 3 (45, 15, 5), then 5; the guided 228 needs it at 57. Add 'when 2 no longer goes, try the next prime: 3, 5, 7, ...' and an example that does it.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 224, 112, 56, 28, 14, 7, 1; 2 x 2 x 2 x 2 x 2 x 7 = 224; slip 14; guided 2, 2, 3, 19; check 2, 3, 3, 3, 5, and using each prime once gives 30, so the slip is caught. Earlier faults fixed: it says why the divisors are the prime factors and divides by 2 again and again. Fault (standard 3): it never says what to do when the prime no longer goes and the number left is not prime. In the only example what is left after the 2s is 7, already prime. The check needs that step twice: 270 / 2 = 135, then try 3 (45, 15, 5), then 5; the guided 228 needs it at 57. Add 'when 2 no longer goes, try the next prime: 3, 5, 7, ...' and an example that does it."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -63802,7 +64086,27 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c1fa396bcdac505ac2ea30b678e018e1879a45f56d0ee794419fce2a98b25e8b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:5c8184f00154a00e2ae8ee320f606e912b1b0b0ddb6e1ade8cefa2c0c084a89d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T16:23:04.650Z",
+     "reviewerSession": "session_014AeEbW2v2VaARbDgG4E2fT"
     }
    ]
   },
@@ -63986,15 +64290,18 @@
     },
     {
      "contentHash": "sha256:6feae87cd319e7a57f5870a2360cbfe361225e03eb7e155544b358a1e4b3e74d",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T18:13:21.207Z",
-      "note": "content changed: the decision on sha256:ea0f8f771678 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T16:23:07.238Z",
+      "note": "Maths correct: 3 x 5 = 15; the five remainders for 13; 75, 77, 81, 85, 87 are not prime; 71, 73, 79, 83 are; guided 29, 31, 37, 41; check 67, 71, 73, and keeping odd numbers that do not end in 5 adds 63 and 69, so the slip is caught. Earlier fault partly fixed: rows now mean factors. Fault (standard 3): screen 2 says 71, 73, 79 and 83 'make only 1 row' with no row tried, and no screen says which numbers of rows to try or when to stop (for 71: 2, 3, 5, 7), though the check asks exactly that of 67, 71 and 73. Why 13 stops at 6 rows is not said either. Fault (standards 1 and 3): the practice under both screens is one line, 'decide which kind it is', which gives the whole answer ('the primes are 11, 13, 17') and uses no rectangle; screen 1's own question, 8 to 18, is never worked.",
+      "ref": "b3d34f1acdbb6484afd39e1a184be6f845dc28ff"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 3 x 5 = 15; the five remainders for 13; 75, 77, 81, 85, 87 are not prime; 71, 73, 79, 83 are; guided 29, 31, 37, 41; check 67, 71, 73, and keeping odd numbers that do not end in 5 adds 63 and 69, so the slip is caught. Earlier fault partly fixed: rows now mean factors. Fault (standard 3): screen 2 says 71, 73, 79 and 83 'make only 1 row' with no row tried, and no screen says which numbers of rows to try or when to stop (for 71: 2, 3, 5, 7), though the check asks exactly that of 67, 71 and 73. Why 13 stops at 6 rows is not said either. Fault (standards 1 and 3): the practice under both screens is one line, 'decide which kind it is', which gives the whole answer ('the primes are 11, 13, 17') and uses no rectangle; screen 1's own question, 8 to 18, is never worked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -64002,7 +64309,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "b3d34f1acdbb6484afd39e1a184be6f845dc28ff"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:1f8862bd5aa5da863e2307c3ea68ace816cc45b4bc68ad20258dec13274c720e"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:9c6c22169e8ea9b76bff36f50458185925bf75961e9a9187f501509e5f421fa0"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T16:23:07.238Z",
+     "reviewerSession": "session_014AeEbW2v2VaARbDgG4E2fT"
     }
    ]
   },
