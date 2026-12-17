@@ -87268,41 +87268,22 @@
    "revisions": [
     {
      "contentHash": "sha256:196bc6be277112343c5775a5ee5a86839c9015c6a3b562a13b2615355a1e0d47",
-     "status": "revision_required",
+     "status": "pending_review",
      "provenance": {
-      "source": "independent-ai",
-      "by": "Claude",
-      "at": "2026-12-17T10:15:51.576Z",
-      "note": "Maths correct: 2 gives 1/2; guided (7/3 - 3/7) / 2 = 20/21; check (6 + 1/6) / 2 = 37/12, option D. Faults (standard 3): the lesson is one sentence. It stops at sec - tan = 1/k, but the guided question asks for tan and the check for cosec, which need the two equations added or subtracted and then halved, a step it never shows. It has no worked example with a number, and does not say why sec^2 - tan^2 = 1 (from 1 + tan^2 = sec^2). Fault (standard 4): no slip is named (the check's traps are not halving, 37/6, and subtracting instead of adding, 35/12).",
-      "ref": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-11-08T05:27:09.813Z",
+      "note": "registered: not yet screened or reviewed"
      },
-     "reviewerRole": "ai-reviewer",
-     "knownIssues": [
-      "Maths correct: 2 gives 1/2; guided (7/3 - 3/7) / 2 = 20/21; check (6 + 1/6) / 2 = 37/12, option D. Faults (standard 3): the lesson is one sentence. It stops at sec - tan = 1/k, but the guided question asks for tan and the check for cosec, which need the two equations added or subtracted and then halved, a step it never shows. It has no worked example with a number, and does not say why sec^2 - tan^2 = 1 (from 1 + tan^2 = sec^2). Fault (standard 4): no slip is named (the check's traps are not halving, 37/6, and subtracting instead of adding, 35/12)."
-     ],
+     "reviewerRole": "none",
+     "knownIssues": [],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
-     },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:1410a4051ff29398fefa15b5c57ce5f172f582f192af0bbdf8296d3cc7f4d96b"
-     },
-     "contributors": {
-      "rule": "independent-session@1",
-      "sessions": [
-       "session_014AeEbTN2thT566y23xBshs"
-      ],
-      "complete": true,
-      "digest": "sha256:4aa9a8f508f4deca28f048432fdab6eddea08baf755cb43f48ef8da7cbc5c148"
-     },
-     "reviewer": "Claude",
-     "reviewedAt": "2026-12-17T10:15:51.576Z",
-     "reviewerSession": "session_014AeEbWPgwoa4LEw5bVRa3H"
+     }
     }
    ]
   },
