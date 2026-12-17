@@ -3,7 +3,7 @@
  *   dice   totals-equally-likely, order-ignored   (MATH.probability.sample-space · sample-space.dice-exact-total@1; general teaching only, #113)
  *   geometry exterior angle, vertically opposite  (triangle-properties.exterior-angle@1 · angle-pairs.opposite@2)
  * The pupil's first answer (one wrong answer on the skill) is stored through the API; from then on the UI and the engine decide
- * every screen: investigation, the explanation (pending educator review), guided practice, the recheck, reload. A later visit's
+ * every screen: investigation, the explanation (with its recorded review status), guided practice, the recheck, reload. A later visit's
  * independent answers are stored through the API; nine days on, the delayed check is answered WRONG in the UI, and the UI must
  * give the skill's general explanation and a fresh same-skill question, answered right, then reload.
  *   cd frontend && node scripts/build-mathematics-journey.mjs && node scripts/build-year.mjs --test
@@ -22,6 +22,7 @@ import { probeReading } from "../../packages/learning/src/reasoning";
 import { hypotheses } from "../../packages/learning/src/hypotheses";
 import { learnerState, make } from "../../packages/learning/src/session";
 import { withDecisions } from "../../packages/learning/src/records";
+import { currentRevision } from "../../packages/learning/src/explanation-review";
 import { connectedSkill, connectionConfig } from "../../packages/learning/src/skill-connections";
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH ?? "playwright") as typeof import("playwright");
@@ -111,7 +112,9 @@ try {
         const l = await lesson(); learnt = true; taught = st.strategy?.id ?? null;
         trail.push({ kind: "lesson", strategy: taught ?? undefined, review: l.review });
         if (process.env.DEBUG) console.log("step", JSON.stringify(trail.at(-1)));
-        assert.equal(l.review, "pending_review", `${c.name}: the explanation is shown as pending educator review`);
+        const m = moduleFor(c.competency)!, shown = m.strategies.find((s) => s.id === taught), rev = shown && currentRevision(m, shown);
+        assert.ok(rev, `${c.name}: the explanation shown is registered`);
+        assert.equal(l.review, rev.revision.status, `${c.name}: the explanation is shown with the review status the registry records`);
         continue;
       }
       const qid = (await page.locator("[data-qid]").getAttribute("data-qid"))!;
