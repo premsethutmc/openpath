@@ -3599,15 +3599,18 @@
     },
     {
      "contentHash": "sha256:d2acd2679dd14f642a8dd6b2c6d0bfac58d2de2042f37a27dd3649e28572380a",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.600Z",
-      "note": "content changed: the decision on sha256:653339d19f0f (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T13:19:15.836Z",
+      "note": "Maths correct: [1, infinity); (x + 3)(x + 5), f inside 15 at 0 and -1 at -4, domain right; guided [5/2, infinity); check [11/6, infinity), and the round bracket is the warned slip, so it is caught. Earlier faults fixed: each rule has its reason and the square bracket is explained. Fault (standard 5, screen 3): the text reads '(try x = 0: 15 > 0. X = -4: -1 < 0)', a capital X for the variable x; write x = -4. Fault (standard 3, screen 3): it says the expression is 'positive outside them', on both sides of -5 and -3, but tries a number only on the right (0) and in the middle (-4). The left part of the answer, (-infinity, -5), is never tested: add for example x = -6: (-3) x (-1) = 3 > 0.",
+      "ref": "7acbcce93d1c9238bff6372f02b2ae8e4e121d17"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: [1, infinity); (x + 3)(x + 5), f inside 15 at 0 and -1 at -4, domain right; guided [5/2, infinity); check [11/6, infinity), and the round bracket is the warned slip, so it is caught. Earlier faults fixed: each rule has its reason and the square bracket is explained. Fault (standard 5, screen 3): the text reads '(try x = 0: 15 > 0. X = -4: -1 < 0)', a capital X for the variable x; write x = -4. Fault (standard 3, screen 3): it says the expression is 'positive outside them', on both sides of -5 and -3, but tries a number only on the right (0) and in the middle (-4). The left part of the answer, (-infinity, -5), is never tested: add for example x = -6: (-3) x (-1) = 3 > 0."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -3615,7 +3618,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "7acbcce93d1c9238bff6372f02b2ae8e4e121d17"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:fc0f85446fcac05511966d30e49bd95a93e9c369ec743cc332ba571120988531"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTN2thT566y23xBshs",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH"
+      ],
+      "complete": true,
+      "digest": "sha256:dfc61bbe0150fac99078232d7b2a9110721037438ed11cca3fd84b96d17fa7af"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T13:19:15.836Z",
+     "reviewerSession": "session_014AeEbU53Te3gWCkNTdRKJp"
     }
    ]
   },
@@ -17007,15 +17027,18 @@
     },
     {
      "contentHash": "sha256:2d1be2d60a25247d7a5c03cb94f6b80aadebb50a3a3d9fba434a56c64e825bfc",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.768Z",
-      "note": "content changed: the decision on sha256:508f16921f94 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T13:18:14.391Z",
+      "note": "Maths correct: the union {3, 4, 6, 8, 9, 12}; (A or B)' = {1, 5, 7, 11, 13, 17}; guided {1, 2, 4, 7, 8, 11}; check {1, 2, 5, 7, 10, 11, 13, 14}; the signs are now explained. Fault (standard 3): screen 2 is 'first the union, then what is left', but the child never sees that union. It is only in the third working line, and the child build shows only the first (A = {3, 6, 9, 12, 15}). The practice and the guided help go from A and B straight to (A or B)' under the words 'put the like parts together'. Put A union B in the text, and as its own practice step (aosetop family). Fault (standard 4): the check is not fresh. It is screen 1's own A and B (multiples of 3 and of 4) with U ending at 16, and screen 1's picture already prints the numbers outside both circles, 1, 2, 5, 7, 10, 11, 13: the check's answer but for 14. Use other multiples. (Standard 5): 'roster form' is not explained.",
+      "ref": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: the union {3, 4, 6, 8, 9, 12}; (A or B)' = {1, 5, 7, 11, 13, 17}; guided {1, 2, 4, 7, 8, 11}; check {1, 2, 5, 7, 10, 11, 13, 14}; the signs are now explained. Fault (standard 3): screen 2 is 'first the union, then what is left', but the child never sees that union. It is only in the third working line, and the child build shows only the first (A = {3, 6, 9, 12, 15}). The practice and the guided help go from A and B straight to (A or B)' under the words 'put the like parts together'. Put A union B in the text, and as its own practice step (aosetop family). Fault (standard 4): the check is not fresh. It is screen 1's own A and B (multiples of 3 and of 4) with U ending at 16, and screen 1's picture already prints the numbers outside both circles, 1, 2, 5, 7, 10, 11, 13: the check's answer but for 14. Use other multiples. (Standard 5): 'roster form' is not explained."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -17023,7 +17046,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c43a08b71bca636169bd3067ac27b5378e85ee9dcfcd13022f1876fe23823eb3"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:36a92b71b6bcd9493fc25c40f353a777159f6f2aceca029be60890249c15cfab"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T13:18:14.391Z",
+     "reviewerSession": "session_014AeEbU53Te3gWCkNTdRKJp"
     }
    ]
   },
@@ -25602,15 +25643,18 @@
     },
     {
      "contentHash": "sha256:308f04975b4f5acaf1fba0cb54f413ad95ea3dea2f508c19aa6b63e69b58049b",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.769Z",
-      "note": "content changed: the decision on sha256:388a051a7e42 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T13:18:38.239Z",
+      "note": "Maths correct: 12 and 5, 169, 13; 12 and -5, 13; slip 17; guided 12 and 9, 15; check 6 and 8, 10, and adding gives 14, so the slip is caught. The words are now right: they say why across and up are the two shorter sides, and the check is a fresh triangle. Fault (standard 1, pictures): on screen 1's diagram both points' labels are cut off at the edge. The label (-6, 0) starts at about x = -13 in a picture that starts at 0, so the child reads '6, 0)' with the bracket and the minus sign gone, on a screen whose step is 6 - (-6) = 12; (6, 5) also loses its last bracket. It is the same at phone and at desktop width. Make the diagram wider or move the labels inside it (w 300, points at x = 42 and 258); nothing else needs to change.",
+      "ref": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 12 and 5, 169, 13; 12 and -5, 13; slip 17; guided 12 and 9, 15; check 6 and 8, 10, and adding gives 14, so the slip is caught. The words are now right: they say why across and up are the two shorter sides, and the check is a fresh triangle. Fault (standard 1, pictures): on screen 1's diagram both points' labels are cut off at the edge. The label (-6, 0) starts at about x = -13 in a picture that starts at 0, so the child reads '6, 0)' with the bracket and the minus sign gone, on a screen whose step is 6 - (-6) = 12; (6, 5) also loses its last bracket. It is the same at phone and at desktop width. Make the diagram wider or move the labels inside it (w 300, points at x = 42 and 258); nothing else needs to change."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -25618,7 +25662,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:73b6a5d104e1885108dc6612730a619c94aee33ae66acc907403284b7730a07e"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXv5KQcppsmiVBA7Jx",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:5b020c46aa50ca7ff2875b195b751449ce9872ccfb8423267fb112147169a1aa"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T13:18:38.239Z",
+     "reviewerSession": "session_014AeEbU53Te3gWCkNTdRKJp"
     }
    ]
   },
@@ -27508,23 +27571,45 @@
     },
     {
      "contentHash": "sha256:d19d32ff0373a047ecc5958922cf61a75d01d92e4236ee86b7abf102b4b3e48a",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.790Z",
-      "note": "content changed: the decision on sha256:c3a1bde3bfcd (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T13:19:19.643Z",
+      "note": "Read every screen (also rendered in the child build, with the practice steps under it) and both questions. Recomputed: slope -10 / 1 = -10, 5 = 20 + c, c = -15, and B fits; the wrong slope -1/10 gives c = 24/5, as stated; guided slope 9, c = -14; check slope -10/3, c = 5 - 10/3 = 5/3. Earlier fault fixed: the rise, the run, the slope and c are all worked, it says why the point must fit the equation, and the line is tested with the second point. The line on the picture turns about A and passes through B at the right slope. Turning the slope upside down gives -(3/10)x + 47/10 on the check, so the warned slip is caught. Fresh points; Class 10 wording; the practice follows the same order.",
+      "ref": "7acbcce93d1c9238bff6372f02b2ae8e4e121d17"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:c3a1bde3bfcd3aa7e959f3a3cc8c0c76535cdfed486edc8f76dd2eaca56e26a1",
      "authorship": {
       "author": "Claude",
       "commit": "7acbcce93d1c9238bff6372f02b2ae8e4e121d17"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:9d310d281244e7f385ef042c7739f22459567a7b0d3063ca73439a87e218d399"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:30469c931178c272e41466a13456a6a56ff8c18121751eb9127b81921b25f42b"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T13:19:19.643Z",
+     "reviewerSession": "session_014AeEbU53Te3gWCkNTdRKJp",
+     "approvalDigest": "sha256:30e55cb9b1ef207ccf9924d5c11f565f1b80b9eead7ab1d2368fd042c346845c"
     }
    ]
   },
@@ -30662,15 +30747,18 @@
     },
     {
      "contentHash": "sha256:c1b7728e4d0aef572fa1922d9597e591ca80b23df7bb52ea8ff77a090f49340a",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.536Z",
-      "note": "content changed: the decision on sha256:46553ff713c3 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T13:18:17.115Z",
+      "note": "Maths correct: 180 - 70 - 50 = 60; guided 50; check 30, and taking away only one angle gives 60, so the slip is caught. Earlier faults fixed in the words: the check is fresh and each case says why it fixes one triangle. Fault (standards 1 and 3): screen 2 teaches SAS (AB = 7 cm, angle A = 50, AC = 5 cm), but the question, picture and practice the child sees under it are screen 1's ASA triangle (AB = 8 cm, 70 and 50 degrees, 180 - 70 = 110, 110 - 50). Its instance is gen:cntri:3,8,7,5, whose own figure replaces the lesson's SAS diagram, so that diagram is never shown, and the pinned line 'AB = 7 cm, then 50 at A' stands beside a triangle marked 70 and 50. Half of the lesson is never pictured or practised, and neither question uses SAS. Give screen 2 an SAS question, or none, so that its own diagram shows.",
+      "ref": "17857c5a78d1392f1d8950b54eff4e68fae68dd7"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 180 - 70 - 50 = 60; guided 50; check 30, and taking away only one angle gives 60, so the slip is caught. Earlier faults fixed in the words: the check is fresh and each case says why it fixes one triangle. Fault (standards 1 and 3): screen 2 teaches SAS (AB = 7 cm, angle A = 50, AC = 5 cm), but the question, picture and practice the child sees under it are screen 1's ASA triangle (AB = 8 cm, 70 and 50 degrees, 180 - 70 = 110, 110 - 50). Its instance is gen:cntri:3,8,7,5, whose own figure replaces the lesson's SAS diagram, so that diagram is never shown, and the pinned line 'AB = 7 cm, then 50 at A' stands beside a triangle marked 70 and 50. Half of the lesson is never pictured or practised, and neither question uses SAS. Give screen 2 an SAS question, or none, so that its own diagram shows."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -30678,7 +30766,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "17857c5a78d1392f1d8950b54eff4e68fae68dd7"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:e10c995c7eb6ed1dec38d53b3c990f352ed9e4481e10fe0f43a9c214310f4b42"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:53ea8342c939aca3232c0db73f2c7d13e9fb84060506622b48fadde31d4794b0"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T13:18:17.115Z",
+     "reviewerSession": "session_014AeEbU53Te3gWCkNTdRKJp"
     }
    ]
   },
@@ -42338,15 +42443,18 @@
     },
     {
      "contentHash": "sha256:fb04fae286b100dad5b26eed0f727954d7063ff03e80cb4edb0ed302e1219389",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.699Z",
-      "note": "content changed: the decision on sha256:920e6880f9f5 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T13:18:56.936Z",
+      "note": "Maths correct: l = 15; l = 35, 3080; l = 45, 3.14 x 36 x 81 = 9156.24, slip 7121.52; guided l = 52, 15072; check l = 39, 8478, and using the height gives 5765.04, so the slip is caught. Earlier faults fixed in the words: both areas are worked and explained. Fault (standard 1, pictures): screen 1 is 'a hidden right triangle' but the child never sees it. In the child build the question's own plain cone takes the place of the lesson's diagram: no height line, no radius, no right angle and no l. Screen 2 asks the child to cut the cone open and see part of a circle of radius l, with no picture of it. Fault (standard 4): the check is screen 3's own example (radius 36 cm, pi = 3.14, total surface) with only the height changed, 27 to 15. Use another radius.",
+      "ref": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: l = 15; l = 35, 3080; l = 45, 3.14 x 36 x 81 = 9156.24, slip 7121.52; guided l = 52, 15072; check l = 39, 8478, and using the height gives 5765.04, so the slip is caught. Earlier faults fixed in the words: both areas are worked and explained. Fault (standard 1, pictures): screen 1 is 'a hidden right triangle' but the child never sees it. In the child build the question's own plain cone takes the place of the lesson's diagram: no height line, no radius, no right angle and no l. Screen 2 asks the child to cut the cone open and see part of a circle of radius l, with no picture of it. Fault (standard 4): the check is screen 3's own example (radius 36 cm, pi = 3.14, total surface) with only the height changed, 27 to 15. Use another radius."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -42354,7 +42462,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:6baf2d7a5c45ea8a4ae7e433e050015d2de83aafba035ea48dede91010bf6819"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:53e0d22b3d3c063f50d02bf24e6d8c6e7e5563fa654a70fdc9a6af3fab158625"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T13:18:56.936Z",
+     "reviewerSession": "session_014AeEbU53Te3gWCkNTdRKJp"
     }
    ]
   },
@@ -67849,15 +67976,18 @@
     },
     {
      "contentHash": "sha256:e938f056207231cdb7b7fffa65a8b76a43dd4965c31c9bec6612e44470086f6d",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T16:26:17.796Z",
-      "note": "content changed: the decision on sha256:314448fc5129 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T13:17:24.057Z",
+      "note": "Maths correct: 55^2 = 3025, 57^2 = 3249; 44^2 = 1936, 45^2 = 2025, 46^2 = 2116; guided 27; check 58. The earlier faults (why 3 or 7, how to choose) are fixed in the words. Fault (standard 4): in every example and both questions the answer is the larger of the two choices (57 not 53, 46 not 44, 27 not 23, 58 not 52), so a child who always takes the larger one, without testing the middle, is right every time; no number below the middle square is ever worked. Use a check, or a second example, whose root is the smaller choice (e.g. root 2809 = 53 or root 1849 = 43). Fault (standards 1 and 3): the practice under each screen and the help for the guided question are one line, '57 x 57 =', '46 x 46 =', '27 x 27 =': they give the root away and never use the last digit, the two tens or the middle. These are the steps of the root family (gen:root).",
+      "ref": "f0b26c98c0a686c8b0c0f6bdfe25bb740e6f4dc5"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 55^2 = 3025, 57^2 = 3249; 44^2 = 1936, 45^2 = 2025, 46^2 = 2116; guided 27; check 58. The earlier faults (why 3 or 7, how to choose) are fixed in the words. Fault (standard 4): in every example and both questions the answer is the larger of the two choices (57 not 53, 46 not 44, 27 not 23, 58 not 52), so a child who always takes the larger one, without testing the middle, is right every time; no number below the middle square is ever worked. Use a check, or a second example, whose root is the smaller choice (e.g. root 2809 = 53 or root 1849 = 43). Fault (standards 1 and 3): the practice under each screen and the help for the guided question are one line, '57 x 57 =', '46 x 46 =', '27 x 27 =': they give the root away and never use the last digit, the two tens or the middle. These are the steps of the root family (gen:root)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -67865,7 +67995,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "f0b26c98c0a686c8b0c0f6bdfe25bb740e6f4dc5"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:244ef2204aa31ba0321be65f1e4b79683b3dca9d311db3ad105bf50cbc1ea2de"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:56d7445bafbef64ee07fd19fce019ae3976000f1e89b01b59634fc52528a831d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T13:17:24.057Z",
+     "reviewerSession": "session_014AeEbU53Te3gWCkNTdRKJp"
     }
    ]
   },
@@ -68011,15 +68160,18 @@
     },
     {
      "contentHash": "sha256:b05b9b72491a6b8c5cc98b78655c1cfa03f18ace55664ef44ab3976cd90f70d7",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.778Z",
-      "note": "content changed: the decision on sha256:1ac133f45836 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T13:18:11.388Z",
+      "note": "Maths correct: 8 + 41 = 49; 4 + 5 = 9; guided 2 + 51 = 53; check 2 + 36 = 38, and forgetting the small jump gives 36, so the slip is caught. Earlier fault fixed in the words and the number lines, which now show the jumps. Fault (standards 1 and 3): what the child does on each screen contradicts its words. Under both screens 'Work it with me' borrows in columns: 'The ones: can 2 be taken from 1? No. Borrow 1 from the tens, which makes 11', '11 - 2 = 9', '7 - 3 = 4'. The other tab is 'By place value'. It never jumps 32 to 40 to 81, and the help for the guided question borrows too. These are the steps of the acsub2 family (gen:acsub2): give it counting up as a method and open that one here, or use screens without that practice.",
+      "ref": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 8 + 41 = 49; 4 + 5 = 9; guided 2 + 51 = 53; check 2 + 36 = 38, and forgetting the small jump gives 36, so the slip is caught. Earlier fault fixed in the words and the number lines, which now show the jumps. Fault (standards 1 and 3): what the child does on each screen contradicts its words. Under both screens 'Work it with me' borrows in columns: 'The ones: can 2 be taken from 1? No. Borrow 1 from the tens, which makes 11', '11 - 2 = 9', '7 - 3 = 4'. The other tab is 'By place value'. It never jumps 32 to 40 to 81, and the help for the guided question borrows too. These are the steps of the acsub2 family (gen:acsub2): give it counting up as a method and open that one here, or use screens without that practice."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -68027,7 +68179,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:8b93024553373856c226ca338f52851a138e70408a0b0de7d07e999d4005291f"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:4227c2648ff22a779f0b3dadc9c9647a02861c101b845186526ebff8bdc35c23"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T13:18:11.388Z",
+     "reviewerSession": "session_014AeEbU53Te3gWCkNTdRKJp"
     }
    ]
   },
@@ -70429,15 +70599,18 @@
     },
     {
      "contentHash": "sha256:252fc00fd244bb55960fd5a43e44b69107e92bc9e71554547a905bd3782c9698",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.760Z",
-      "note": "content changed: the decision on sha256:a68f7b099be5 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T13:17:28.839Z",
+      "note": "Maths correct: 9/20; 11/14 + 2/14 = 13/14, 1/14; slip 12/21 and 9/21; guided 14/16, 1/8; check 3/10 + 2/10 = 1/2, 1/2. The earlier faults (answer not reached, denominators skipped, no slip) are fixed in the words, and adding tops and bottoms gives 11/15 on the check, so that slip is caught. Fault (standard 4): on the check the win and draw together are 1/2 and the loss is also 1/2. A child who adds and stops, and never takes the sum from 1, which is the step this lesson teaches, still gets the right answer. Use a check whose loss differs from win plus draw, as #tickets does (e.g. 3/10 and 2/5: sum 7/10, loss 3/10).",
+      "ref": "7acbcce93d1c9238bff6372f02b2ae8e4e121d17"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 9/20; 11/14 + 2/14 = 13/14, 1/14; slip 12/21 and 9/21; guided 14/16, 1/8; check 3/10 + 2/10 = 1/2, 1/2. The earlier faults (answer not reached, denominators skipped, no slip) are fixed in the words, and adding tops and bottoms gives 11/15 on the check, so that slip is caught. Fault (standard 4): on the check the win and draw together are 1/2 and the loss is also 1/2. A child who adds and stops, and never takes the sum from 1, which is the step this lesson teaches, still gets the right answer. Use a check whose loss differs from win plus draw, as #tickets does (e.g. 3/10 and 2/5: sum 7/10, loss 3/10)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -70445,7 +70618,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "7acbcce93d1c9238bff6372f02b2ae8e4e121d17"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:4b87322b5ce6d14454da71fd6139b98de31ab2ce4ec4e4d2985de62c358e242f"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:9764d4bbf461f59d9052491a1c97bdcbe7639bd958e7b81741f6c75418ffd22e"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T13:17:28.839Z",
+     "reviewerSession": "session_014AeEbU53Te3gWCkNTdRKJp"
     }
    ]
   },
@@ -79056,23 +79247,44 @@
     },
     {
      "contentHash": "sha256:9232df86c1ef6d81046687fbb5faba2496f7199c99df66a643b26492f31e10c6",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.771Z",
-      "note": "content changed: the decision on sha256:004f1990e165 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T13:18:08.195Z",
+      "note": "Read every screen (also rendered in the child build, with the practice steps under it) and both questions. Recomputed: 24 x 25 = 600, 300; (19 + 1) / 2 = 10 terms, 10 x 20 = 200, 100 = 10 x 10; guided 26 x 27 / 2 = 351; check 19 x 20 / 2 = 190. Earlier faults fixed: the pairing is carried out, it is halved with the reason (both rows were added), n(n + 1)/2 is written before the check needs it, and the odd numbers are counted and paired the same way. Says why every column is equal. Stopping before halving gives 380 on the check, so the warned slip is caught. Fresh number of terms (odd, where the examples are even); Class 10 wording; the practice works the same products.",
+      "ref": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:004f1990e165158c55469fe2534540e4105d5858c0904ea1c494424c83001e7e",
      "authorship": {
       "author": "Claude",
       "commit": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:9ca137170bd7de45d185fdb1f8f34da22743332a651151b882bb48839a555d42"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:1dbca3e07f1ca1dc0d10c0a5a8261c02256733be04f35f326a4a39f7ba213831"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T13:18:08.195Z",
+     "reviewerSession": "session_014AeEbU53Te3gWCkNTdRKJp",
+     "approvalDigest": "sha256:5e00dd249bd8e8caaebdd8a2398cdf1ab2e1c9b1fb8972ac2bcfd63c7e808f27"
     }
    ]
   },
@@ -80289,15 +80501,18 @@
     },
     {
      "contentHash": "sha256:6e96a72be344effd37e670ca51de9c87626486fff88294675027e40e70d8c950",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.695Z",
-      "note": "content changed: the decision on sha256:8ac464eb4ccd (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T13:19:22.226Z",
+      "note": "Maths correct: 3 x 2 = 6, slip 8; 30 + 30 = 60; guided 2 x 5 = 10; check 6 x 5 = 30, and counting the end 4 gives 35, so the slip is caught. Earlier faults fixed: it says why the sizes multiply, lists the integers and works the union. Fault (standard 4): the check is not fresh. It is the guided question with one number changed (-2 <= x < 0 to -2 <= x < 4; the same start -2 and the same B = {a, b, c, d, e}), and its whole product, 6 x 5 = 30 with the same B, is already printed on screen 2. Change the start of A and the size of B.",
+      "ref": "7acbcce93d1c9238bff6372f02b2ae8e4e121d17"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 3 x 2 = 6, slip 8; 30 + 30 = 60; guided 2 x 5 = 10; check 6 x 5 = 30, and counting the end 4 gives 35, so the slip is caught. Earlier faults fixed: it says why the sizes multiply, lists the integers and works the union. Fault (standard 4): the check is not fresh. It is the guided question with one number changed (-2 <= x < 0 to -2 <= x < 4; the same start -2 and the same B = {a, b, c, d, e}), and its whole product, 6 x 5 = 30 with the same B, is already printed on screen 2. Change the start of A and the size of B."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -80305,7 +80520,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "7acbcce93d1c9238bff6372f02b2ae8e4e121d17"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:b1e13fc630342631125c6fe9d118919776d40931084aa30a6af494810dd22559"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:d7172921deb22fd17f45bce01b6b78ea42295623af35a3a61307867bf8313978"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T13:19:22.226Z",
+     "reviewerSession": "session_014AeEbU53Te3gWCkNTdRKJp"
     }
    ]
   },
@@ -80405,15 +80638,18 @@
     },
     {
      "contentHash": "sha256:740d5aeb18bb96cc2933e12abeed070f0f323e30911f3b2f3157cdb6a2e481db",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.735Z",
-      "note": "content changed: the decision on sha256:100c65e6cc89 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T13:19:25.043Z",
+      "note": "Maths correct: f(1) = f(-1) = 0, lowest -3; 3x^2 + 2 onto [2, infinity), 5 at 1 and -1; x = (1 - c)/3; guided C; check A, and judging the whole U gives C, so the slip is caught. Earlier faults fixed: horizontal lines are drawn and used, and the check is fresh. Fault (standard 3): the check's own case, a U on the domain [0, infinity), is never finished. Screen 2 says only that every line then meets the right half 'at most once'; it does not say that this makes f one-one, nor that every line from the lowest point up still meets the right half, so f is still onto, and no picture shows the half. Fault (standard 1): on screen 2's picture the labels '1' and 'y = 5' are printed over each other. The practice under every screen ('If f(x1) = f(x2), then not always x1 = x2') uses signs and a test the lesson never explains or joins to the lines.",
+      "ref": "7acbcce93d1c9238bff6372f02b2ae8e4e121d17"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: f(1) = f(-1) = 0, lowest -3; 3x^2 + 2 onto [2, infinity), 5 at 1 and -1; x = (1 - c)/3; guided C; check A, and judging the whole U gives C, so the slip is caught. Earlier faults fixed: horizontal lines are drawn and used, and the check is fresh. Fault (standard 3): the check's own case, a U on the domain [0, infinity), is never finished. Screen 2 says only that every line then meets the right half 'at most once'; it does not say that this makes f one-one, nor that every line from the lowest point up still meets the right half, so f is still onto, and no picture shows the half. Fault (standard 1): on screen 2's picture the labels '1' and 'y = 5' are printed over each other. The practice under every screen ('If f(x1) = f(x2), then not always x1 = x2') uses signs and a test the lesson never explains or joins to the lines."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -80421,7 +80657,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "7acbcce93d1c9238bff6372f02b2ae8e4e121d17"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:d3c6446e5b1662a40de25f645e144d42f9786817934565b885bce467d7fcf962"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:58e3d44f170520d5f9c19552082488eafb25f1576fa2da2ab3d8dc6704ce1280"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T13:19:25.043Z",
+     "reviewerSession": "session_014AeEbU53Te3gWCkNTdRKJp"
     }
    ]
   },
