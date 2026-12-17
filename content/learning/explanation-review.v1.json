@@ -6640,23 +6640,44 @@
     },
     {
      "contentHash": "sha256:c6793e0522b04aaa4b709b3e9ba21a35ceac5666f241bc77495f93de6610e5f3",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.844Z",
-      "note": "content changed: the decision on sha256:598c2bbabb69 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T19:17:26.060Z",
+      "note": "Read every screen (also rendered in the child build, with the practice steps under it) and both questions. Recomputed: 8 x 10 = 80, 80 / 10 = 8; 6 x 20 = 120, 120 / 5 = 24, 5 x 24 = 120; guided 270 / 6 = 45; check 3 x 24 = 72, 72 / 8 = 9, option C. Earlier faults fixed: a second example has an old y (20) different from the new x (5), so it is clear which number to divide by, and it says why x x y stays the same. Stopping at the product gives 72, option B on the check, so the warned slip is caught; treating it as direct proportion gives 64, option A. Fresh numbers; Class 6 wording; the practice follows the same two steps.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:598c2bbabb69afbe60c7ab45f76385515c7a445280aa47f27325431a16f2941f",
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:d279916246e1542d5bbfbcda761be93eef10489c11424986a6e62c8296249003"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:0921b98366a5fd591c4e0ef3d4c542df034294de312f7ec13651caf9395c3bb1"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T19:17:26.060Z",
+     "reviewerSession": "session_014AeEbUpwBMbvinx4LctuSH",
+     "approvalDigest": "sha256:f6b0e708cac7b77df042cad5b2e6928ed925c9a8026380f21835f1616ad5a649"
     }
    ]
   },
@@ -6730,23 +6751,44 @@
     },
     {
      "contentHash": "sha256:93626e6630a0a644a31527b6d940d838ce30ead17742ac67a91cabe1e201d03a",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-15T02:57:38.030Z",
-      "note": "content changed: the decision on sha256:62972484fe23 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T19:17:28.118Z",
+      "note": "Read every screen (also rendered in the child build, with the practice steps under it) and both questions. Recomputed: 8 x 15 = 120, 120 / 12 = 10, 12 x 10 = 120; slip 15 x 12 / 8 = 22.5; guided 60 / 3 = 20; check 5 x 21 = 105, 105 / 7 = 15. Earlier faults fixed: the one-worker step is worked and explained, then matched to x and y; the rule in letters is gone; the check's new x (7) is not its old y (21). The warned slip gives 21 x 7 / 5 = 29.4 on the check, so it is caught. It says why the product stays the same (one worker does the whole job). Fresh numbers; Class 6 wording; the practice has the same two steps, product then share.",
+      "ref": "e43a347aa524f103f9d244c928ea41d58283a210"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:62972484fe23a5d5de2a339a075dcef08db57cd87f5fa5fe68e4c7196e70ac30",
      "authorship": {
       "author": "Claude",
       "commit": "e43a347aa524f103f9d244c928ea41d58283a210"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:9a9d1d3a7248e1ef9c740f2533269f492f04131924dea8c013991a52d18fa571"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:28efdab4d35d1cf8c29eea06e049b8837203e74f4a3797e3e7a57425913c455b"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T19:17:28.118Z",
+     "reviewerSession": "session_014AeEbUpwBMbvinx4LctuSH",
+     "approvalDigest": "sha256:aceecbd8bd2846ce582666b45a24e590c2945934737274e6003f8c058090ded5"
     }
    ]
   },
@@ -16866,15 +16908,18 @@
     },
     {
      "contentHash": "sha256:25d18eb8b777f7dd32b816b033778f6a1e133f607ee7375e2ae29d5f0b63503a",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.768Z",
-      "note": "content changed: the decision on sha256:a97088bc90ef (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T19:17:30.364Z",
+      "note": "Maths correct: {1, 2, 4, 7, 8}; A or B = {3, 5, 6, 9, 10}; guided {1, 2, 5, 7, 10, 11}; check {1, 3, 7, 9, 11, 13}, and taking rows with a single no leaves out only 10, so the slip is caught. Earlier faults fixed: the table is drawn and the complement is explained. Fault (standards 1 and 3): the lesson is the membership table, but the child never fills in a row. The table is shown already complete, above the question's practice, so it gives the answer before the work; the practice then lists A, lists B and jumps to the answer under the words 'put the like parts together', which is not what (A or B)' means: the elements wanted are in neither set. The guided help is the same. Let the practice answer 'in A?' and 'in B?', then pick the rows with no and no (aosetop family steps).",
+      "ref": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: {1, 2, 4, 7, 8}; A or B = {3, 5, 6, 9, 10}; guided {1, 2, 5, 7, 10, 11}; check {1, 3, 7, 9, 11, 13}, and taking rows with a single no leaves out only 10, so the slip is caught. Earlier faults fixed: the table is drawn and the complement is explained. Fault (standards 1 and 3): the lesson is the membership table, but the child never fills in a row. The table is shown already complete, above the question's practice, so it gives the answer before the work; the practice then lists A, lists B and jumps to the answer under the words 'put the like parts together', which is not what (A or B)' means: the elements wanted are in neither set. The guided help is the same. Let the practice answer 'in A?' and 'in B?', then pick the rows with no and no (aosetop family steps)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -16882,7 +16927,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "dd8d3b7c615ba9e99303c8a9f9710014f4f52da3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:1f065becd0b7e56af2ae8721f4923f3234a0a8640ec584efab9827fb76ac6816"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:7284e0d6bebbf17540ac9cd930f1c96f75eaabc5b7f979caf98fe3381069cda8"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T19:17:30.364Z",
+     "reviewerSession": "session_014AeEbUpwBMbvinx4LctuSH"
     }
    ]
   },
@@ -30899,15 +30962,18 @@
     },
     {
      "contentHash": "sha256:33deea09a245c30f37643749a5e13029d9bfb2e5b3898a16e5ab8624d302916b",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.503Z",
-      "note": "content changed: the decision on sha256:2518d2162645 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T19:18:05.769Z",
+      "note": "Maths correct: 90 / 2 = 45; 110 / 2 = 55, 180 - 55 = 125; guided 45; check 180 - 50 = 130. Earlier faults fixed in the words: folding replaces SSS and CPCT. Fault (standards 1 and 3): screen 2 teaches the perpendicular bisector of AB = 6 cm, but the child build shows a picture and question about bisecting 90 degrees at O, and the practice is 90 / 2. The lesson's own diagram (A, B, P, Q, M) never appears, and of the four steps only step 1 is shown. On screen 3 the diagram with P, Q and R is replaced in the same way, and only step 1 of 3 is shown, so neither construction can be followed. Fault (standard 4): the check (angle AOB = 100) is screen 3's example (110) with one number changed. The guided question is screen 1's own question, whose answer 45 is already given.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 90 / 2 = 45; 110 / 2 = 55, 180 - 55 = 125; guided 45; check 180 - 50 = 130. Earlier faults fixed in the words: folding replaces SSS and CPCT. Fault (standards 1 and 3): screen 2 teaches the perpendicular bisector of AB = 6 cm, but the child build shows a picture and question about bisecting 90 degrees at O, and the practice is 90 / 2. The lesson's own diagram (A, B, P, Q, M) never appears, and of the four steps only step 1 is shown. On screen 3 the diagram with P, Q and R is replaced in the same way, and only step 1 of 3 is shown, so neither construction can be followed. Fault (standard 4): the check (angle AOB = 100) is screen 3's example (110) with one number changed. The guided question is screen 1's own question, whose answer 45 is already given."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -30915,7 +30981,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:d15420b88d33660b74d6faf5adc56625fed5eead1de625d5e18aa360ef6a3022"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:c8370340d1d1c3426514a21cc0353b835bd130bb0dd59cb6976e563bc9426b2b"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T19:18:05.769Z",
+     "reviewerSession": "session_014AeEbUpwBMbvinx4LctuSH"
     }
    ]
   },
@@ -30968,15 +31051,18 @@
     },
     {
      "contentHash": "sha256:a892de4cb987faeeb9d395deca1842d8a217781b90bc698475b64934fcd6d5bd",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.502Z",
-      "note": "content changed: the decision on sha256:d1480b8dcb5f (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T19:18:08.266Z",
+      "note": "Maths correct: 180 / 3 = 60; 60, 30, 15; 90, 45, 22.5; check 90 / 2 / 2 / 2 = 11.25, and stopping one halving short gives 22.5, so the slip is caught. Earlier faults fixed in the words: 60 degrees is constructed and explained and the check is fresh. Fault (standard 1, pictures): screen 1's own diagram (the arcs, P, Q and the three equal sides) never reaches the child. The question's figure, a finished 60 degree angle with no P or Q, takes its place, and the practice there is 60 / 2 and 30 / 2, not the construction. Fault (standard 3): the check begins from 90 degrees, but how to make it is only named ('comes from the perpendicular bisector'), not shown. The guided question is the screens' own question word for word, with its answer 15 already given on screen 2.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 180 / 3 = 60; 60, 30, 15; 90, 45, 22.5; check 90 / 2 / 2 / 2 = 11.25, and stopping one halving short gives 22.5, so the slip is caught. Earlier faults fixed in the words: 60 degrees is constructed and explained and the check is fresh. Fault (standard 1, pictures): screen 1's own diagram (the arcs, P, Q and the three equal sides) never reaches the child. The question's figure, a finished 60 degree angle with no P or Q, takes its place, and the practice there is 60 / 2 and 30 / 2, not the construction. Fault (standard 3): the check begins from 90 degrees, but how to make it is only named ('comes from the perpendicular bisector'), not shown. The guided question is the screens' own question word for word, with its answer 15 already given on screen 2."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -30984,7 +31070,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:01d6317760da87785787993416c0e8143164e710cad11ef04850d890edbe438c"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:0ab080d551743dd3e94cad7f5e4cc8979921358de46f8461d921ca85d7703440"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T19:18:08.266Z",
+     "reviewerSession": "session_014AeEbUpwBMbvinx4LctuSH"
     }
    ]
   },
@@ -31037,15 +31140,18 @@
     },
     {
      "contentHash": "sha256:2e46284d0937a5022563e2166772d5aaa31fe20eb220c7dbfe985e6fbcbf9a7b",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.501Z",
-      "note": "content changed: the decision on sha256:129678281a38 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T19:18:10.514Z",
+      "note": "Maths correct: 90 - 45 = 45, 22.5, 67.5; guided 30 + 15 = 45; check 180 - 45 = 135, 67.5, 112.5. Halving the larger angle gives 90 and not adding the first ray gives 67.5, so both slips are caught. Earlier faults fixed in the words: equal sides are explained without SSS or CPCT, and the radius is explained. Fault (standard 1, pictures): screens 1 and 3 argue about OP = OQ, PR = QR and about arcs from A and B, but their own diagrams never reach the child. Both show the figure of the rays at 45 and 90 degrees, with no P, Q, R and no segment AB. Fault (standards 1 and 3): the question and practice under screens 1 and 3 are screen 2's (90 - 45, 45 / 2, 45 + 22.5), so nothing the child does there is about equal triangles or the radius.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 90 - 45 = 45, 22.5, 67.5; guided 30 + 15 = 45; check 180 - 45 = 135, 67.5, 112.5. Halving the larger angle gives 90 and not adding the first ray gives 67.5, so both slips are caught. Earlier faults fixed in the words: equal sides are explained without SSS or CPCT, and the radius is explained. Fault (standard 1, pictures): screens 1 and 3 argue about OP = OQ, PR = QR and about arcs from A and B, but their own diagrams never reach the child. Both show the figure of the rays at 45 and 90 degrees, with no P, Q, R and no segment AB. Fault (standards 1 and 3): the question and practice under screens 1 and 3 are screen 2's (90 - 45, 45 / 2, 45 + 22.5), so nothing the child does there is about equal triangles or the radius."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -31053,7 +31159,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:b8bf62ed53c8cf352e7eb29821557b6f588a0ef2504cd76a21b86e8f540ba53a"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:ae1228d2eb9ffe7eea30c7c468c4e68933b9f170652ea97ca535b2078ae36ee5"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T19:18:10.514Z",
+     "reviewerSession": "session_014AeEbUpwBMbvinx4LctuSH"
     }
    ]
   },
@@ -53483,15 +53606,18 @@
     },
     {
      "contentHash": "sha256:1af403f06a14569d74870b0c35988353b0916eaaafb3e5f68c579493d5284760",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.863Z",
-      "note": "content changed: the decision on sha256:2f61af1ae3e6 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T19:19:45.051Z",
+      "note": "Maths correct: 93 = 75 + 18, 75 = 4 x 18 + 3, HCF 3; 153 and 50 in 4 divisions, HCF 1; 925 and 415 in 6, HCF 5; 200 x 3000 = 1000 x 600; guided 2; check 15. The last quotient on the check is 5, so the slip is caught. Earlier faults fixed in the words: every chain reaches 0 and the product check is shown. Fault (standards 1 and 3): screen 1 teaches repeated division, but 'Work it with me', and the help for the guided question, open on 'Prime factors'; the taught way is only the third tab. On screen 2 the practice does the first division, 153 - 150 = 3, then jumps to 'takes 4 divisions' without the other three. Fault (standard 5): the practice shows the child internal names as instructions, 'Next: division-lemma.' on screen 3 and 'First: lowest-powers.' on screen 4.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 93 = 75 + 18, 75 = 4 x 18 + 3, HCF 3; 153 and 50 in 4 divisions, HCF 1; 925 and 415 in 6, HCF 5; 200 x 3000 = 1000 x 600; guided 2; check 15. The last quotient on the check is 5, so the slip is caught. Earlier faults fixed in the words: every chain reaches 0 and the product check is shown. Fault (standards 1 and 3): screen 1 teaches repeated division, but 'Work it with me', and the help for the guided question, open on 'Prime factors'; the taught way is only the third tab. On screen 2 the practice does the first division, 153 - 150 = 3, then jumps to 'takes 4 divisions' without the other three. Fault (standard 5): the practice shows the child internal names as instructions, 'Next: division-lemma.' on screen 3 and 'First: lowest-powers.' on screen 4."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -53499,7 +53625,29 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:bbb01e8eddb46835a21f8b5b9852bcfe32dfba7371430f227797d756e8f4af37"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbWYkei9KAC3yLAqSfb",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:76ccadcef362d80b3a0d8208cfbf11fca5b9f7afe50fd5a8ed815f3d392862e7"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T19:19:45.051Z",
+     "reviewerSession": "session_014AeEbUpwBMbvinx4LctuSH"
     }
    ]
   },
@@ -53570,15 +53718,18 @@
     },
     {
      "contentHash": "sha256:e3181600976c13d30b2ceaffad3e9558de88f76d36e1c5de74c09b11d0d5e32e",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.863Z",
-      "note": "content changed: the decision on sha256:df48daba7589 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T19:20:22.159Z",
+      "note": "Maths correct: 72 = 3 x 22 + 6, 22 = 3 x 6 + 4, 6 = 4 + 2, 4 = 2 x 2, HCF 2, LCM 792; guided 5; check 44 = 3 x 12 + 8, 12 = 8 + 4, 8 = 2 x 4, HCF 4, and the LCM slip gives 132, so it is caught. Earlier fault fixed in the words: the working is shown to remainder 0. Fault (standards 1 and 3): 'Solved correctly with Euclid's algorithm' teaches repeated division, but under both screens 'Work it with me', and the help for the guided question, open on 'Prime factors' ('Write 22 as a product of primes'), which this lesson never mentions; the taught way is only the third tab, 'Division method'. Of the four divisions the child build shows only the first as a working line. Open the practice, and the help for the guided question, on the division method.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 72 = 3 x 22 + 6, 22 = 3 x 6 + 4, 6 = 4 + 2, 4 = 2 x 2, HCF 2, LCM 792; guided 5; check 44 = 3 x 12 + 8, 12 = 8 + 4, 8 = 2 x 4, HCF 4, and the LCM slip gives 132, so it is caught. Earlier fault fixed in the words: the working is shown to remainder 0. Fault (standards 1 and 3): 'Solved correctly with Euclid's algorithm' teaches repeated division, but under both screens 'Work it with me', and the help for the guided question, open on 'Prime factors' ('Write 22 as a product of primes'), which this lesson never mentions; the taught way is only the third tab, 'Division method'. Of the four divisions the child build shows only the first as a working line. Open the practice, and the help for the guided question, on the division method."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -53586,7 +53737,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:4accb66c636db727b62b798fa79a93033cffae6a88061071e8e27147503d316d"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:05849d96e72356be1cf42ede7def2e402c5a84869630be62b95a847c4c9a91f2"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T19:20:22.159Z",
+     "reviewerSession": "session_014AeEbUpwBMbvinx4LctuSH"
     }
    ]
   },
@@ -64415,15 +64585,18 @@
     },
     {
      "contentHash": "sha256:5bdcaca0d13ffa27d06373e4514ba091a86f8044fca9533455ce9ff8d38ff9c2",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.795Z",
-      "note": "content changed: the decision on sha256:ecd24d5deac8 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T19:17:01.581Z",
+      "note": "Maths correct: 53, 59, 61; guided 67, 71, 73, 79; check 79, 83, 89, and sieving only by 2 and 5 leaves 77, 81 and 87, so the slip is caught. Earlier faults fixed in the words: the crossing out is shown and the check is fresh. Fault (standards 1 and 3): in the child build the text is folded to the first sentence of each paragraph, and what is left reads 'Cross out the multiples of 2 ... Then the multiples of 5: 55 = 5 x 11. The numbers left are 53, 59 and 61'. The multiples of 3 (57, 63) and of 7 are hidden under 'Tell me more', so the visible method is the very slip screen 2 warns about. Put each prime in its own paragraph. Fault (standard 3): the practice is one line, 'Test each number from 53 to 63 for factors other than 1 and itself: the primes are 53, 59, 61'. It gives the answer and crosses nothing out (agprime family steps).",
+      "ref": "17857c5a78d1392f1d8950b54eff4e68fae68dd7"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 53, 59, 61; guided 67, 71, 73, 79; check 79, 83, 89, and sieving only by 2 and 5 leaves 77, 81 and 87, so the slip is caught. Earlier faults fixed in the words: the crossing out is shown and the check is fresh. Fault (standards 1 and 3): in the child build the text is folded to the first sentence of each paragraph, and what is left reads 'Cross out the multiples of 2 ... Then the multiples of 5: 55 = 5 x 11. The numbers left are 53, 59 and 61'. The multiples of 3 (57, 63) and of 7 are hidden under 'Tell me more', so the visible method is the very slip screen 2 warns about. Put each prime in its own paragraph. Fault (standard 3): the practice is one line, 'Test each number from 53 to 63 for factors other than 1 and itself: the primes are 53, 59, 61'. It gives the answer and crosses nothing out (agprime family steps)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -64431,7 +64604,27 @@
      "authorship": {
       "author": "Claude",
       "commit": "17857c5a78d1392f1d8950b54eff4e68fae68dd7"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:295dd0edbb71920000e6bf98855d92e384444b37dca027807949026644425970"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:b97edda3f0135ed023b5e7acd71d2cf80eacca453b5b19bfce1918449a34f2f7"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T19:17:01.581Z",
+     "reviewerSession": "session_014AeEbUpwBMbvinx4LctuSH"
     }
    ]
   },
@@ -64485,15 +64678,18 @@
     },
     {
      "contentHash": "sha256:a3a0f7b909ad4cad70eeeb2d54f82e1ae728b6659c28712effd7f076eaa7851c",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.794Z",
-      "note": "content changed: the decision on sha256:6109a14de6a3 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T19:17:04.203Z",
+      "note": "Maths correct: 25, 27, 33, 35 factorised, 29, 31, 37 tested; guided 53, 59, 61, 67; check 59, 61, 67, 71, and trying only 2 and 5 leaves 57, 63 and 69, so the slip is caught. Earlier fault fixed in the words: numbers are tested one by one. Fault (standard 4): the check (56 to 71) is not fresh. It overlaps the guided question (53 to 67) on 56 to 67, so three of its four answers, 59, 61 and 67, are the guided answers; only 68 to 71 is new. Use a separate range. Fault (standards 1 and 3): the lesson is 'Step by step' but the practice under both screens, and the guided help, is one line, 'Test each number from 24 to 37 for factors other than 1 and itself: the primes are 29, 31, 37'. It gives the answer and tests no number (agprime family steps).",
+      "ref": "17857c5a78d1392f1d8950b54eff4e68fae68dd7"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 25, 27, 33, 35 factorised, 29, 31, 37 tested; guided 53, 59, 61, 67; check 59, 61, 67, 71, and trying only 2 and 5 leaves 57, 63 and 69, so the slip is caught. Earlier fault fixed in the words: numbers are tested one by one. Fault (standard 4): the check (56 to 71) is not fresh. It overlaps the guided question (53 to 67) on 56 to 67, so three of its four answers, 59, 61 and 67, are the guided answers; only 68 to 71 is new. Use a separate range. Fault (standards 1 and 3): the lesson is 'Step by step' but the practice under both screens, and the guided help, is one line, 'Test each number from 24 to 37 for factors other than 1 and itself: the primes are 29, 31, 37'. It gives the answer and tests no number (agprime family steps)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -64501,7 +64697,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "17857c5a78d1392f1d8950b54eff4e68fae68dd7"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:6135c0b6e272a4dfc598a7f47de1632413a42b16b95c9d48e1b3c106e80538e5"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:f831296758d57375c923f3edc15c281024650566ea998c0350a5d063c9a73d0a"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T19:17:04.203Z",
+     "reviewerSession": "session_014AeEbUpwBMbvinx4LctuSH"
     }
    ]
   },
@@ -64976,23 +65190,45 @@
     },
     {
      "contentHash": "sha256:95fdc168f98db050d9ce12ed2224b3b0f1424ea7843d831b40ee198bb7fbcc45",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.770Z",
-      "note": "content changed: the decision on sha256:23105992f5c3 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T19:30:34.064Z",
+      "note": "Read every screen (also rendered in the child build, with the practice steps under it) and both questions. Recomputed: 18 / 6 = 3, 9 x 3 = 27, slip 18 x 9 = 162; guided 70 / 7 = 10, 80; check 28 / 4 = 7, 12 x 7 = 84. Earlier fault fixed: it names the two facts it uses, a division and a multiplication, works both on one question and says what each one finds. Multiplying the total straight away gives 336 on the check, so the warned slip is caught, and it says why that is wrong (9 packs of 6). Fresh numbers; Class 6 wording; the practice finds one pencil, then nine.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:23105992f5c30137d44492fea6b74bec28c40b83c8bc5d11ce1a807e21c78c67",
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:80c74e97e1f5020619a4dccd0e0a16beef0b7da377a5fd7f5aaf41c46cad7077"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:2eaad79fd2361007e3b12bd2266ae209853cba72ab34f89d21a7104ab3965abf"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T19:30:34.064Z",
+     "reviewerSession": "session_014AeEbUpwBMbvinx4LctuSH",
+     "approvalDigest": "sha256:6384f9ab66a34024d37425f7425cc0ec2960e043ae267321e97937d67f3bf611"
     }
    ]
   },
@@ -65833,15 +66069,18 @@
     },
     {
      "contentHash": "sha256:a29555bd4b3db9355742e1160ff41c04d2ffd8a6df8945fd11efbfdf0eec8685",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.838Z",
-      "note": "content changed: the decision on sha256:b0c10178497c (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T19:30:49.331Z",
+      "note": "Maths correct: 65 / 13 = 5, 26 / 13 = 2; 5 : 6 = 30 : 36; 9/36 and 20/36; guided 5 : 8; check 84 / 12 = 7, 24 / 12 = 2, option D. Earlier faults fixed in part: there are now questions, and screen 2 explains the missing term. Fault (standard 1), still there from the last review: the practice on screen 3 ends 'So the answer is option B: 5 : 9 is greater than 1 : 4', but the question on the screen, 'Which statement is true?', shows no statements or options. Fault (standard 5): the steps read 'Last: assemble simplified ratio.' and 'Next: find the cross-multiply.', which are internal names, not Class 6 words. Fault (standard 4): no screen names a slip, such as stopping at 42 : 12 or turning the ratio round, though the check offers both. The guided question 65 : 104 keeps the example's 65 and its HCF 13.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 65 / 13 = 5, 26 / 13 = 2; 5 : 6 = 30 : 36; 9/36 and 20/36; guided 5 : 8; check 84 / 12 = 7, 24 / 12 = 2, option D. Earlier faults fixed in part: there are now questions, and screen 2 explains the missing term. Fault (standard 1), still there from the last review: the practice on screen 3 ends 'So the answer is option B: 5 : 9 is greater than 1 : 4', but the question on the screen, 'Which statement is true?', shows no statements or options. Fault (standard 5): the steps read 'Last: assemble simplified ratio.' and 'Next: find the cross-multiply.', which are internal names, not Class 6 words. Fault (standard 4): no screen names a slip, such as stopping at 42 : 12 or turning the ratio round, though the check offers both. The guided question 65 : 104 keeps the example's 65 and its HCF 13."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -65849,7 +66088,29 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:3a917898405eafb5cb36e6e934967c8a7f2bd6668d44980dd1c1401fffd59b3e"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVrjMbfDWRx58TG72Z",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:53afe132ee8fdfb41b21d50917ea6e2e457563b9f24939ab8387c347e24c4813"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T19:30:49.331Z",
+     "reviewerSession": "session_014AeEbUpwBMbvinx4LctuSH"
     }
    ]
   },
@@ -66071,15 +66332,18 @@
     },
     {
      "contentHash": "sha256:9c918e33d78f8b7aa5ceba866a30f82119eb2b8a288396dc2e81848313da4a8c",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.836Z",
-      "note": "content changed: the decision on sha256:b003a9723ea2 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T19:30:52.791Z",
+      "note": "Maths correct: 54 / 6 = 9, 42 / 6 = 7; 2 m = 200 cm, 120 / 40 = 3, 200 / 40 = 5; guided 12 : 7; check 54 / 6 = 9, 48 / 6 = 8, option A, and stopping after dividing by 2 gives 27 : 24, option D, so the slip is caught. Earlier faults fixed: it says why the ratio stays equal, works an example with units and names the slip. Fault (standard 4): the check is not fresh. 54 : 48 is screen 1's example 54 : 42 with one number changed: the same first term, the same HCF 6 and the same 54 / 6 = 9 already worked on the screen. Use a new pair with another HCF, e.g. 45 : 60. Fault (standard 5): the last practice step reads 'assemble simplified ratio', an internal name, not a Class 6 instruction.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 54 / 6 = 9, 42 / 6 = 7; 2 m = 200 cm, 120 / 40 = 3, 200 / 40 = 5; guided 12 : 7; check 54 / 6 = 9, 48 / 6 = 8, option A, and stopping after dividing by 2 gives 27 : 24, option D, so the slip is caught. Earlier faults fixed: it says why the ratio stays equal, works an example with units and names the slip. Fault (standard 4): the check is not fresh. 54 : 48 is screen 1's example 54 : 42 with one number changed: the same first term, the same HCF 6 and the same 54 / 6 = 9 already worked on the screen. Use a new pair with another HCF, e.g. 45 : 60. Fault (standard 5): the last practice step reads 'assemble simplified ratio', an internal name, not a Class 6 instruction."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -66087,7 +66351,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:3ab84a4cee4cae7a0002715076a3055a96be6e873bae0e921fcad62e30a4274a"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:e0827e2ad31474fd49b5c6e60bba180266ca528acb9acb6fc04b58159d6dd34b"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T19:30:52.791Z",
+     "reviewerSession": "session_014AeEbUpwBMbvinx4LctuSH"
     }
    ]
   },
@@ -75822,15 +76105,18 @@
     },
     {
      "contentHash": "sha256:2977406b222498c585ffa64598f189704476145a7a5fce0724c72dfd237ca40e",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.841Z",
-      "note": "content changed: the decision on sha256:ea90f01ea595 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T19:17:23.900Z",
+      "note": "Maths correct: x = 15, y = 50; guided (29, 59); check 21 + 22 = 43, 63 + 11 = 74, (21, 11), and the swap gives (11, 21), so it is caught. Earlier fault fixed in the words: the equations are written and solved by substitution. Fault (standards 1 and 3): the child then does another method. Under both screens, and in the guided help, the practice is elimination: 2 x 3 = 6, 3 x 3 = 9, 3 x 180 = 540, 2 x 95 = 190, 7y = 350. It never uses y = 95 - 3x, and nothing says these are two ways to the same answer. Fault (standard 5): the first practice line reads 'First: find the translate the two conditions', and '3x + 1y' is written for 3x + y. Fault (standard 1): the child build folds screen 2 to 'From the second, y = 95 - 3x. That gives -7x = -105', hiding the substitution between them.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: x = 15, y = 50; guided (29, 59); check 21 + 22 = 43, 63 + 11 = 74, (21, 11), and the swap gives (11, 21), so it is caught. Earlier fault fixed in the words: the equations are written and solved by substitution. Fault (standards 1 and 3): the child then does another method. Under both screens, and in the guided help, the practice is elimination: 2 x 3 = 6, 3 x 3 = 9, 3 x 180 = 540, 2 x 95 = 190, 7y = 350. It never uses y = 95 - 3x, and nothing says these are two ways to the same answer. Fault (standard 5): the first practice line reads 'First: find the translate the two conditions', and '3x + 1y' is written for 3x + y. Fault (standard 1): the child build folds screen 2 to 'From the second, y = 95 - 3x. That gives -7x = -105', hiding the substitution between them."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -75838,7 +76124,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:abbddc2bc23b610acd19a58cf888bce7525223b4ca769ae2737a739dbd33cd10"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:c97bec84f4d06d6d1750ca6e21374b421bf69fa2ffd43c9cc9472477af110f48"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T19:17:23.900Z",
+     "reviewerSession": "session_014AeEbUpwBMbvinx4LctuSH"
     }
    ]
   },

@@ -4,6 +4,50 @@
  "entries": [
   {
    "date": "2026-12-17",
+   "status": "waiting for approval",
+   "title": "Fourteenth independent review: 14 lessons decided, 3 approved and 11 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (3): what direct proportion builds on, and two lessons on inverse proportion (go through one worker, and spot the mistake). Sent back (11): bisecting lines and angles, three lessons (the lessons' own pictures never reach the child, and some practice is about another construction); highest common factor, two lessons (they teach repeated division, but the practice opens on prime factors); prime numbers, two lessons (the practice gives the answer in one line; the sieve hides the step for 3; one check repeats most of the practice answers); ratios, two lessons (one names an option the child cannot see; one check is the example with one number changed); choosing a model (it teaches substitution, but the practice does elimination); the membership table for sets (the child never fills in a row). Left waiting: adding with a carry, what it builds on (found correct; it would be approved, but a test fixes its review state). Also sec θ ± tan θ, All Sin Tan Cos and geometric progressions, for the same reason; all three need changes (the adding-and-halving step is missing; taking away 360° is never taught; there is no reason for the power n − 1, and the check cannot catch a sign slip). Also left waiting: the mistake lessons on trigonometric values and direct proportion, because the records cannot confirm who wrote them, so the review tool refuses a decision. No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "Direct proportion: check what it builds on (approved)",
+     "href": "/year/#try-skill=MATH.number.proportion"
+    },
+    {
+     "label": "Inverse proportion: two lessons (approved)",
+     "href": "/year/#try-skill=MATH.algebra.inverse-proportion"
+    },
+    {
+     "label": "Bisecting lines and angles: three lessons (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.constructions-bisectors"
+    },
+    {
+     "label": "Highest common factor: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.number.euclid-algorithm"
+    },
+    {
+     "label": "Prime numbers: sieve and step by step (sent back)",
+     "href": "/year/#try-skill=MATH.number.primes"
+    },
+    {
+     "label": "Ratios: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.number.ratio"
+    },
+    {
+     "label": "Choosing a model: spot the mistake (sent back)",
+     "href": "/year/#try-skill=MATH.reasoning.model-selection"
+    },
+    {
+     "label": "Sets: membership table (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.sets"
+    },
+    {
+     "label": "This list",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
    "status": "live",
    "commit": "fe8f584764075483a5473592b1bd2781d1de1191",
    "pr": 583,
