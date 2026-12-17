@@ -4,6 +4,78 @@
  "entries": [
   {
    "date": "2026-12-17",
+   "status": "waiting for approval",
+   "title": "Twelfth independent review: 12 Class 10 recovery lessons decided, 2 approved and 10 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (2): adding 1 + 2 + 3 and so on by pairing the ends, and the mistake lesson on the equation of a straight line. Sent back (10): square roots (the answer is always the larger choice, and the practice gives the root away); probability of the rest (on the check, stopping halfway gives the right answer by luck); subtracting by counting up (the practice borrows in columns instead); set operations (the union is never shown, and the check repeats the first example); constructing triangles (the second screen shows the first screen's triangle); distance between two points (the picture cuts off the minus sign of −6); cones (the hidden triangle is never shown, and the check changes only the height); domain of a function (a capital X for x, and one side is never tested); Cartesian products (the check is the practice question with one number changed); one-one and onto functions (the half graph the check needs is never finished). Three more were read but not decided, because automatic tests only work while those lessons are undecided, so the tests have to change first: adding with a carry is right and can be approved; geometric sequences and the signs of the trigonometric functions give rules with no reason and should be sent back. No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "Adding with a carry (read, not decided)",
+     "href": "/year/#try-skill=MATH.number.addition-regroup"
+    },
+    {
+     "label": "Adding 1 + 2 + … + n by pairing (approved)",
+     "href": "/year/#try-skill=MATH.sequences.power-sums"
+    },
+    {
+     "label": "Equation of a straight line: spot the mistake (approved)",
+     "href": "/year/#try-skill=MATH.coordinate.straight-lines"
+    },
+    {
+     "label": "Square roots (sent back)",
+     "href": "/year/#try-skill=MATH.number.square-roots"
+    },
+    {
+     "label": "Geometric sequences (read, not decided)",
+     "href": "/year/#try-skill=MATH.algebra.geometric-sequences"
+    },
+    {
+     "label": "Probability of the rest (sent back)",
+     "href": "/year/#try-skill=MATH.probability.complements"
+    },
+    {
+     "label": "Subtracting by counting up (sent back)",
+     "href": "/year/#try-skill=MATH.number.subtraction-regroup"
+    },
+    {
+     "label": "Set operations (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.sets"
+    },
+    {
+     "label": "Constructing triangles (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.construction-triangles"
+    },
+    {
+     "label": "Distance between two points (sent back)",
+     "href": "/year/#try-skill=MATH.coordinate.distance"
+    },
+    {
+     "label": "Cones (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.cones-spheres"
+    },
+    {
+     "label": "Domain of a function (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.functions"
+    },
+    {
+     "label": "Cartesian products (sent back)",
+     "href": "/year/#try-skill=MATH.sets-relations.cartesian-product"
+    },
+    {
+     "label": "One-one and onto functions (sent back)",
+     "href": "/year/#try-skill=MATH.sets-relations.function-types"
+    },
+    {
+     "label": "Signs of the trigonometric functions (read, not decided)",
+     "href": "/year/#try-skill=MATH.trigonometry.functions"
+    },
+    {
+     "label": "This list of changes",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
    "status": "live",
    "commit": "9a5be20fdba46dcae2263c6ee38daafe556334ec",
    "pr": 578,
