@@ -14,7 +14,7 @@
   "research/geometry-reasoner/geometry_reasoner/worker.py": "88580574b3f3ee656c51918f822cc8c27d2454ce71ef965e5074420607c26b51"
  },
  "entry": "packages/learning/src/server-grader.ts",
- "sha256": "33256a8ae0aa9365c99db759abd0e43680e049c13f903c6e15577c33445f13e9",
+ "sha256": "f0948615108a54a68e12c52ec3b47d2d22e32868571e8a6a43c2e5e40955d3dc",
  "inputs": {
   "content/english/framework/en-0.2.0.json": "29d5e2f911093de7d2eb78e2e8f2259512f5559f8b1d999f5545c084094f5031",
   "content/learning/competency-additions.v1.json": "2f85fc98f562c664f5accc0760f82614cab897c1917126ef3fdb6752c2b3d0be",
@@ -110,7 +110,7 @@
   "content/learning/curricula/tn-samacheer-mathematics-grade-9.v1.0.0.json": "71c740381b83949c3311f315609646f37adc4ce3cd8f8a0116d443412a684779",
   "content/learning/curricula/tn-samacheer-mathematics-grade-9.v1.1.0.json": "ad5a8fd8d2b87f71f29c9e96d958efb86412ada62b66d70f4a2b5b6d194e9963",
   "content/learning/explanation-blocklist.v1.json": "117b86561dcfa1f7225cdc83f3a1c868a2d8141f62029d0bc5f5b50dd5b21fa0",
-  "content/learning/explanation-review.v1.json": "c3dbd53f690dbc52d67e4dd01c2fcf97c24d2e6c700dab47453e7d1b82e8bb5d",
+  "content/learning/explanation-review.v1.json": "6b678e5920411bda109bbf974b6c4b79916f588fb249cafc078696f4ca01eb9e",
   "content/learning/form-rules.v1.json": "080134b795b0f174443e6a716f87e24c9184bc1f481db7a89fe1454c1a1b5083",
   "content/learning/goals.v1.json": "ce68e02e772b6944ee20ab45186ec070da33f64af6b7aa81ab32b87af9f55dcf",
   "content/learning/grading-certifications.v1.json": "79e4144eb331173f070c9fa09826a7414856523dbd8ffdb09e78c6b629cd08a7",
@@ -358,7 +358,7 @@
   "packages/learning/src/symbolic-equivalence.ts": "909857c3d33d52535b0b91057c74896a20a9304bfd9f0f38a804b8d51248fb12",
   "packages/learning/src/tally.ts": "9b827fdf3ea658fa0e174678ce91a32cc04263a3efe1d336126e3bfe9e905791",
   "packages/learning/src/taught-ways.ts": "389c245a3f86840e64c09012b23c5a8725bc2bf9b926ece27e2307522435ce64",
-  "packages/learning/src/teaching-contract.ts": "3eae3075d8256ff4939b5dcd990a6e49de04ec4312bc397c52f0a666d9797e80",
+  "packages/learning/src/teaching-contract.ts": "53bbe94b8eba629b5226b6482b7034c63aca16803b970006145f28fc3d2b90b9",
   "packages/learning/src/teaching-exposure.ts": "0de322e1501780c367654f3f298c237aeecbad2feeb86ce2feaf73d826c087c9",
   "packages/learning/src/teaching-presentation.ts": "71208a14330ea40aff1da396e0dad09735fbe28c3c13e25c6a282e9872e4706f",
   "packages/learning/src/tiles.ts": "c4b2e603cc6c95bc5febacb447a1490f31cd0ee7862fcef3cfd7b7a1380a56a9",
