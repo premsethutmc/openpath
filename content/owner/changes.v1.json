@@ -5,16 +5,12 @@
   {
    "date": "2026-12-18",
    "status": "ready",
-   "title": "Two worked examples use only their own question's numbers",
-   "what": "In adding integers, the worked example's side sum 5 − 9 is now 7 − 24, using the example's own numbers. In multiplying integers, the side example (−4) × (−6) is replaced by a line that uses the example's own (−3) × (−8). An automatic rule asks this of every worked example, and these two had broken it since 11 December. Two out-of-date tests were also brought up to date. Both lessons wait for a fresh review.",
+   "title": "The integer-addition worked example uses only its own question's numbers",
+   "what": "In adding integers, the worked example's side sum 5 − 9 is now 7 − 24, using the example's own numbers, as an automatic rule asks of every worked example. Two out-of-date tests were also brought up to date. The lesson waits for a fresh review.",
    "links": [
     {
      "label": "Adding integers",
      "href": "/year/#try-skill=MATH.number.integer-add"
-    },
-    {
-     "label": "Multiplying integers",
-     "href": "/year/#try-skill=MATH.number.integer-multiply"
     },
     {
      "label": "The owner's change log",
