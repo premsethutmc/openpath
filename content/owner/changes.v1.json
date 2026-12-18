@@ -4,7 +4,7 @@
  "entries": [
   {
    "date": "2026-12-18",
-   "status": "waiting for approval",
+   "status": "live",
    "title": "Nineteenth independent review: 15 lessons decided, 2 approved and 13 sent back",
    "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (2): probability with equally likely outcomes, the 'out of how many?' lesson (8 red out of 18 balls is 4/9) and the mistake lesson (blue balls must be compared with all the balls, not the other balls); in both, the check question catches the mistake. Sent back (13): circle theorems, the step-by-step lesson (its check needs the angle in a semicircle, which it never teaches); triangle proofs, two lessons (one has no practice questions and uses sin, which Class 9 has not met; the other's check is its own example); cones and spheres, two lessons (one is only a skill name and formulas; the mistake lesson never shows the slant height 50 or the right working); irrational numbers, three lessons (one has no practice questions; one gives no reasons for its steps; one's check asks about a step it never teaches); recurring decimals, three lessons (the working that gives 237 and 245 is skipped, and the mistake lesson never shows the right working); probability, the 'what it uses' lesson (only skill names and a rule); complementary events, the chapter lesson (no practice questions, and its examples stop before the answers 1/9 and 16/17). Left waiting: trigonometric functions, the 'All, Sin, Tan, Cos' lesson (it has faults, but a test requires this skill's lessons to stay unreviewed); and, as in earlier reviews, rows whose state a test fixes or whose writer the tool cannot confirm. No lesson was changed. The exact faults are recorded for the writer to fix.",
    "links": [
@@ -40,7 +40,9 @@
      "label": "All changes",
      "href": "/owner/#changes"
     }
-   ]
+   ],
+   "commit": "5b6dba8b1dd2c4457ead53b98f1b49325f026813",
+   "pr": 598
   },
   {
    "date": "2026-12-18",
