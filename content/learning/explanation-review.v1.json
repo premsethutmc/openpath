@@ -72200,15 +72200,18 @@
     },
     {
      "contentHash": "sha256:b2ccc8835cc02a75eed9cb683f8148cd61bce6235bcca579dbf9e391d87e9846",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.319Z",
-      "note": "content changed: the decision on sha256:16f59a887f54 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T16:24:20.733Z",
+      "note": "Read all four screens. Recomputed: 5/18 + 11/18 = 16/18 = 8/9, 1 − 8/9 = 1/9; 6/17 + 13/17 = 19/17, 19/17 − 3/17 = 16/17. Faults: no guided or check question is found for this lesson (both 'not found'), so nothing checks it was learnt (standard 4); the worked examples stop before the answer: the loss example never writes 1/9 and the addition-rule example never writes 19/17 or 16/17 (standard 3); the 'which number cannot be a probability' screen asks about 'these numbers' but never shows the list, only −0.66 (standard 1).",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Read all four screens. Recomputed: 5/18 + 11/18 = 16/18 = 8/9, 1 − 8/9 = 1/9; 6/17 + 13/17 = 19/17, 19/17 − 3/17 = 16/17. Faults: no guided or check question is found for this lesson (both 'not found'), so nothing checks it was learnt (standard 4); the worked examples stop before the answer: the loss example never writes 1/9 and the addition-rule example never writes 19/17 or 16/17 (standard 3); the 'which number cannot be a probability' screen asks about 'these numbers' but never shows the list, only −0.66 (standard 1)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -72216,7 +72219,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:ace466df7365f1fd4c78e1ee703e314bcf0fa638aed79e6ad1efc8703ac72344"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:6e95e5bf116de415de54cab13244656e248f48ffdebf706b91f6d5dec3a1672f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T16:24:20.733Z",
+     "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv"
     }
    ]
   },
@@ -88825,18 +88847,15 @@
     },
     {
      "contentHash": "sha256:0be1900af78bc7fd40cab9b4f2ce7bb2f03d3ac5aadef6ea47d79aca5f8ba04a",
-     "status": "revision_required",
+     "status": "pending_review",
      "provenance": {
-      "source": "independent-ai",
-      "by": "Claude",
-      "at": "2026-12-18T16:07:30.949Z",
-      "note": "Recomputed: cos 120° = −1/2; guided sec 570° (570 − 360 = 210°, third quadrant, sec = −2/√3 = −2√3/3) and check sec 870° (870 − 720 = 150°, second quadrant, −2√3/3) are right. Faults: the lesson is only the ASTC rule and three reference-angle formulas, with no worked example (standard 3); both questions need angles above 360° reduced by 360° first, which the lesson never says; the check has the same answer as the guided question and warns no slip it could catch (standard 4).",
-      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-11-26T17:15:24.994Z",
+      "note": "content changed: the decision on sha256:6b26beaa1554 (pending_review) no longer applies; review again"
      },
-     "reviewerRole": "ai-reviewer",
-     "knownIssues": [
-      "Recomputed: cos 120° = −1/2; guided sec 570° (570 − 360 = 210°, third quadrant, sec = −2/√3 = −2√3/3) and check sec 870° (870 − 720 = 150°, second quadrant, −2√3/3) are right. Faults: the lesson is only the ASTC rule and three reference-angle formulas, with no worked example (standard 3); both questions need angles above 360° reduced by 360° first, which the lesson never says; the check has the same answer as the guided question and warns no slip it could catch (standard 4)."
-     ],
+     "reviewerRole": "none",
+     "knownIssues": [],
      "scope": [
       "demonstration"
      ],
@@ -88844,24 +88863,7 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:6e97148229963dd4ab122d0a2398351f7058251218f61dbf818d50f5e0b6990c"
-     },
-     "contributors": {
-      "rule": "independent-session@1",
-      "sessions": [
-       "session_014AeEbTJ4mMA1LyENtooPii",
-       "session_014AeEbTN2thT566y23xBshs"
-      ],
-      "complete": true,
-      "digest": "sha256:df261f95b31b52aa6a29f5c7a3dde93baf3ae98c831a64896e316d663a26b765"
-     },
-     "reviewer": "Claude",
-     "reviewedAt": "2026-12-18T16:07:30.949Z",
-     "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv"
+     }
     }
    ]
   },
