@@ -2375,15 +2375,18 @@
     },
     {
      "contentHash": "sha256:069a9049688ccc49c5ac379393eed0295d335ef16a401d50702a860fbe70a415",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T15:32:13.273Z",
-      "note": "content changed: the decision on sha256:56b85ffdbcfc (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T22:10:46.282Z",
+      "note": "Maths correct on all six screens: 8 x 2 = 16; (11x + 12y)(11x - 12y); x^3 + 64 = (x + 4)(x^2 - 4x + 16); (3x + 7)(x - 2); (x + 3)(3x - 5); -8 and 15; guided 8; check -1. Earlier faults fixed: there are now guided and check questions, and r, s are used throughout. Fault (standard 5): in the child build the practice shows internal names as instructions: 'First: find the using the identity.' (screen 2), 'Next: find-pair.' and 'Next: split.' (screen 5), and 'read it off the picture' on screens 2, 4 and 6, which have no picture. Fault (standard 4): six methods are taught, but the guided and check questions test only screen 1; no question shows that squares, cubes, grouping or splitting were learnt. Keep x^2 + px + q here and give the others their own lessons and checks.",
+      "ref": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct on all six screens: 8 x 2 = 16; (11x + 12y)(11x - 12y); x^3 + 64 = (x + 4)(x^2 - 4x + 16); (3x + 7)(x - 2); (x + 3)(3x - 5); -8 and 15; guided 8; check -1. Earlier faults fixed: there are now guided and check questions, and r, s are used throughout. Fault (standard 5): in the child build the practice shows internal names as instructions: 'First: find the using the identity.' (screen 2), 'Next: find-pair.' and 'Next: split.' (screen 5), and 'read it off the picture' on screens 2, 4 and 6, which have no picture. Fault (standard 4): six methods are taught, but the guided and check questions test only screen 1; no question shows that squares, cubes, grouping or splitting were learnt. Keep x^2 + px + q here and give the others their own lessons and checks."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -2391,7 +2394,30 @@
      "authorship": {
       "author": "Claude",
       "commit": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a559c841bb2e0c4c6b81ae3eb8f6702454ea92925a2e21523da5d38216d52834"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_014AeEbXv5KQcppsmiVBA7Jx",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:7643e3007ff0658c4bd2596d5ebd5f0ca45b134b6159f1c46230ca576923d5fb"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T22:10:46.282Z",
+     "reviewerSession": "session_014AeEbWz6e9A8R4pHP3xBSS"
     }
    ]
   },
@@ -2462,15 +2488,18 @@
     },
     {
      "contentHash": "sha256:a9d2eddf3b4bfbc61bc0b7a1854a150b9d47b1d4f26aae6fca66cddb3bfa84a3",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.848Z",
-      "note": "content changed: the decision on sha256:629e09d3ff73 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T22:10:48.043Z",
+      "note": "Maths correct: -17 - (-8) = -9, (-8) x (-9) = 72, slip -25 gives 200; guided -9; check -11 - (-7) = -4, and the slip gives -18, so it is caught. Earlier faults fixed in the words: the integer step is worked and the slip named. Fault (standards 1 and 3): the lesson teaches finding the box by subtracting, -17 - (-8), then checking the product. In the child build 'Work it with me', and the help for the guided question, go the other way: the first step is 72 / (-8) = -9, which gives the answer; the subtraction the lesson is about comes last, when -9 is already on the screen. Dividing integers is never taught here. Fault (standard 5): that last step reads only 'take one away from the other', which does not say which from which, the very thing the slip is about. Start the practice with -17 - (-8), then check the product.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: -17 - (-8) = -9, (-8) x (-9) = 72, slip -25 gives 200; guided -9; check -11 - (-7) = -4, and the slip gives -18, so it is caught. Earlier faults fixed in the words: the integer step is worked and the slip named. Fault (standards 1 and 3): the lesson teaches finding the box by subtracting, -17 - (-8), then checking the product. In the child build 'Work it with me', and the help for the guided question, go the other way: the first step is 72 / (-8) = -9, which gives the answer; the subtraction the lesson is about comes last, when -9 is already on the screen. Dividing integers is never taught here. Fault (standard 5): that last step reads only 'take one away from the other', which does not say which from which, the very thing the slip is about. Start the practice with -17 - (-8), then check the product."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -2478,7 +2507,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c531f0a1c1e0fefbcf8cc3ad894e41d01791a91a1b0e4e3895c2b9de4eae388b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:4361dd5ec6f506837bb29210e697595d06056331afb3813014cc88a76fde2372"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T22:10:48.043Z",
+     "reviewerSession": "session_014AeEbWz6e9A8R4pHP3xBSS"
     }
    ]
   },
@@ -2569,15 +2617,18 @@
     },
     {
      "contentHash": "sha256:ef8df800072e355b9dcf3fd1b5517473671bc269f15721ae27777eee2fa4e1b9",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T15:32:13.272Z",
-      "note": "content changed: the decision on sha256:e66860456341 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T22:10:50.533Z",
+      "note": "Maths correct: 4 - (-5) = 9, (-5) x 9 = -45; guided -7; check 7. Earlier fault fixed: the check is typed, and copying the x coefficient gives 6, so the slip is caught. Fault (standard 3): it never says why copying is wrong. Both screens only state that the two numbers 'add up to' the x coefficient; multiplying out (x - 5)(x + 9), where 9x - 5x = 4x, is not shown, and neither is what the wrong 4 gives (-5 + 4 = -1, not 4). Fault (standards 1 and 3): screen 2 finds the box from the sum, 4 - (-5), then checks the product, but the practice starts with -45 / (-5) = 9 and reaches the sum step, the one this mistake is about, only when the answer is already on the screen.",
+      "ref": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 4 - (-5) = 9, (-5) x 9 = -45; guided -7; check 7. Earlier fault fixed: the check is typed, and copying the x coefficient gives 6, so the slip is caught. Fault (standard 3): it never says why copying is wrong. Both screens only state that the two numbers 'add up to' the x coefficient; multiplying out (x - 5)(x + 9), where 9x - 5x = 4x, is not shown, and neither is what the wrong 4 gives (-5 + 4 = -1, not 4). Fault (standards 1 and 3): screen 2 finds the box from the sum, 4 - (-5), then checks the product, but the practice starts with -45 / (-5) = 9 and reaches the sum step, the one this mistake is about, only when the answer is already on the screen."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -2585,7 +2636,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:bddc3c4ccd47c508ea4ad57376c9f988239bb7d0ee4a8f3e3c190d719bc0865a"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:cde650b42bc8a84187dadda9f78c601d93216bce9d3fba14bad5a86c4e1143c9"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T22:10:50.533Z",
+     "reviewerSession": "session_014AeEbWz6e9A8R4pHP3xBSS"
     }
    ]
   },
@@ -2725,23 +2795,46 @@
     },
     {
      "contentHash": "sha256:80102898bdda753a15c2baf2350a7dc4c0e237d99756e9517718a97964630774",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T15:32:13.272Z",
-      "note": "content changed: the decision on sha256:bd187f673f02 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T22:10:04.026Z",
+      "note": "Read both screens (also rendered in the child build, with the practice steps) and both questions. Recomputed: 2 x 7 = 14, 2 + 7 = 9; (-8) x (-7) = 56, -8 - 7 = -15; slip 7 gives -56 and -1; guided (-4) x (-9) = 36, sum -13; check (-9) x 5 = -45, -9 + 5 = -4. Earlier faults fixed: it multiplies out (x + m)(x + n) to show why the numbers multiply to the constant and add to the x coefficient, and it lists the pairs for 14. The warned sign slip gives -5 on the check, and (-9) x (-5) = 45, so it is caught. Fresh numbers; Class 7 wording; the practice uses the same two tests, product then sum.",
+      "ref": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:bd187f673f02f6433a867776b83624e35d278421982d07024cf11abf39875d5d",
      "authorship": {
       "author": "Claude",
       "commit": "d7d6b6b369ef0184cd04c6c06d641629f5e0142a"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:3b1c3f9965c23a07211fccbdba60e1fc9b54eccfe2c68378fa8b8af4e08c581f"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:b9b9fdc79094cb56ad95ba33bfb217675c27f64fff84421ff8a0eb81be40aee8"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T22:10:04.026Z",
+     "reviewerSession": "session_014AeEbWz6e9A8R4pHP3xBSS",
+     "approvalDigest": "sha256:cd9c7dbdcd6d56080aa8668b26f782929657fd5926a127016bd672f63cd8db3c"
     }
    ]
   },
@@ -5397,15 +5490,18 @@
     },
     {
      "contentHash": "sha256:e8c1dc8b25bb9fcb181248732175129d0475b447f78f4cf9ad28d749b2cc5f69",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.510Z",
-      "note": "content changed: the decision on sha256:8ce32400f317 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T22:10:52.412Z",
+      "note": "Maths correct: 8x - 3x = 5x, -3 x 8 = -24; -6x - 7x = -13x, (-7) x (-6) = 42; guided 4; check -2, and dropping the sign gives 16, so the slip is caught. Earlier faults fixed in the words: two examples with negative numbers, the slip named, a fresh guided question, and a correct area grid. Fault (standard 5): in the child build the practice, and the help for the guided question, read 'First: form outer term.' / 'Distribute to get the corresponding term with coefficient 8.' / 'Next: form inner term.' Outer term, inner term, distribute and coefficient are not explained in the lesson and are not Class 7 wording. Fault (standard 3): those steps do not show the multiplying the lesson teaches (x x 8 = 8x, -3 x x = -3x), so the child does not practise keeping the sign. Write them as the lesson does.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 8x - 3x = 5x, -3 x 8 = -24; -6x - 7x = -13x, (-7) x (-6) = 42; guided 4; check -2, and dropping the sign gives 16, so the slip is caught. Earlier faults fixed in the words: two examples with negative numbers, the slip named, a fresh guided question, and a correct area grid. Fault (standard 5): in the child build the practice, and the help for the guided question, read 'First: form outer term.' / 'Distribute to get the corresponding term with coefficient 8.' / 'Next: form inner term.' Outer term, inner term, distribute and coefficient are not explained in the lesson and are not Class 7 wording. Fault (standard 3): those steps do not show the multiplying the lesson teaches (x x 8 = 8x, -3 x x = -3x), so the child does not practise keeping the sign. Write them as the lesson does."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -5413,7 +5509,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:8f0c9b48da8e262665797c46def19f38d88462e9795728f3696b05ba92f2557a"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:1ab5c5a2505cfa4a6f10b0cbd119b49a314761beb6115d45fdcfae3001d9e98a"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T22:10:52.412Z",
+     "reviewerSession": "session_014AeEbWz6e9A8R4pHP3xBSS"
     }
    ]
   },
@@ -14424,15 +14538,18 @@
     },
     {
      "contentHash": "sha256:e33dcf2c97ec2653aeb3d51a330f5c37ad702b2888fdccbcefb0f6ecc2c3919b",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-14T14:59:55.861Z",
-      "note": "content changed: the decision on sha256:19f5230bb152 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T22:10:54.187Z",
+      "note": "Maths correct: 2x^3 - 7x^2 - 3x - 4; guided (6, 15, 13, 6); check (4, -10, -2, 5), and losing the sign of -5 gives +10, so the slip is caught. Earlier faults fixed in the words: every product is worked and the slip is named. Fault (standard 5): in the child build the practice, and the help for the guided question, show internal names as instructions, 'Next: distribute-term.' and 'Last: collect-coefficients.', and use letters the lesson never gives: 'find the ax times the x^2 coefficient', 'find the b times the number term'. Fault (standard 3): the check has no x term in its second bracket (2x^2 - 1), so the practice needs a 0 in its place; the lesson never shows a missing term.",
+      "ref": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 2x^3 - 7x^2 - 3x - 4; guided (6, 15, 13, 6); check (4, -10, -2, 5), and losing the sign of -5 gives +10, so the slip is caught. Earlier faults fixed in the words: every product is worked and the slip is named. Fault (standard 5): in the child build the practice, and the help for the guided question, show internal names as instructions, 'Next: distribute-term.' and 'Last: collect-coefficients.', and use letters the lesson never gives: 'find the ax times the x^2 coefficient', 'find the b times the number term'. Fault (standard 3): the check has no x term in its second bracket (2x^2 - 1), so the practice needs a 0 in its place; the lesson never shows a missing term."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -14440,7 +14557,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "6ba57210a4f3dc988aa7b02feebe8a23cf2ec862"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:bd345c6df06d94b4dc24f9498f405647eedb6ad33064757d99f09cc7a6f1bcee"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:49aa0babdc9643aa587ba8b706e56220cc67523a86d9534d1193264f4565290f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T22:10:54.187Z",
+     "reviewerSession": "session_014AeEbWz6e9A8R4pHP3xBSS"
     }
    ]
   },
@@ -30741,15 +30877,18 @@
     },
     {
      "contentHash": "sha256:d909f5b86d71655a3e341d2241933b5d9d6409f0864608d3c5a995705b6b7785",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T19:31:03.449Z",
-      "note": "content changed: the decision on sha256:a700a2955f7e (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T22:11:56.041Z",
+      "note": "Maths correct: 4 + 5 = 9 > 6, arcs 5 cm from A and 4 cm from B; 3 + 4 = 7 < 8; 10 + 3 = 13, so 12; guided 4; check 8, and the wrong side gives 7, so it is caught. Earlier fault fixed: guided and check questions added. Fault (standards 1 and 3): screen 2 says 'Each step says what you do and, after the dash, why', but the child build shows only line 0, the check that the triangle exists. Steps 1 to 4 (draw AB, the arc from A, the arc from B, join C) never appear, so the construction is not taught; the practice is one line, 'read it off the picture'. Fault (standard 1, pictures): screen 3's own diagram, arcs of 3 cm and 4 cm that do not reach on an 8 cm base, is replaced by the question's figure, two arcs that cross on a 10 cm base, beside the words 'cannot reach each other' and '3 + 4 = 7 < 8, no triangle'.",
+      "ref": "ab0d5b4957b8e2eda0e79b07e3a06b60429e1272"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 4 + 5 = 9 > 6, arcs 5 cm from A and 4 cm from B; 3 + 4 = 7 < 8; 10 + 3 = 13, so 12; guided 4; check 8, and the wrong side gives 7, so it is caught. Earlier fault fixed: guided and check questions added. Fault (standards 1 and 3): screen 2 says 'Each step says what you do and, after the dash, why', but the child build shows only line 0, the check that the triangle exists. Steps 1 to 4 (draw AB, the arc from A, the arc from B, join C) never appear, so the construction is not taught; the practice is one line, 'read it off the picture'. Fault (standard 1, pictures): screen 3's own diagram, arcs of 3 cm and 4 cm that do not reach on an 8 cm base, is replaced by the question's figure, two arcs that cross on a 10 cm base, beside the words 'cannot reach each other' and '3 + 4 = 7 < 8, no triangle'."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -30757,7 +30896,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "ab0d5b4957b8e2eda0e79b07e3a06b60429e1272"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:d584a4d1da2b8d220c248959d46ca720af4799bf0205a8824d250c44a487a896"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:d82759f67d3cc1d6b8a22f46836e59cbf7f75b3131bbce7914c17f682792c2ba"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T22:11:56.041Z",
+     "reviewerSession": "session_014AeEbWz6e9A8R4pHP3xBSS"
     }
    ]
   },
@@ -30876,15 +31033,18 @@
     },
     {
      "contentHash": "sha256:bcf31784595630fb5d2d7db504c63c3042e6c5a79c47df13e4d32095e25ac142",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:24.811Z",
-      "note": "content changed: the decision on sha256:754eb3f53e95 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T22:11:58.562Z",
+      "note": "Statements correct: the arcs cross when r + s > b and each radius is less than the other plus b; guided 5 + 9 = 14, so 13; check B, as 3 + 5 > 7 while 2 + 3 < 6, 4 + 4 = 8 and 1 + 2 = 3, so the flat-triangle slip is caught. Fault (standards 1 and 6): the lesson is about two circles crossing, touching or not reaching, but there is no picture at all; it needs a scene or diagram of the engine. Fault (standard 3): there is no worked example. 'Example' opens only a rule in letters, 'radii r and s, base b: ... (and each of r, s is less than the other plus b)'; no lengths are tried, and the part in brackets is never explained. The guided question asks for the longest whole-number side, which the lesson does not show. Fault (standard 5): a rule in three letters is too abstract for Class 7 without numbers. The teaching check is not-checked.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Statements correct: the arcs cross when r + s > b and each radius is less than the other plus b; guided 5 + 9 = 14, so 13; check B, as 3 + 5 > 7 while 2 + 3 < 6, 4 + 4 = 8 and 1 + 2 = 3, so the flat-triangle slip is caught. Fault (standards 1 and 6): the lesson is about two circles crossing, touching or not reaching, but there is no picture at all; it needs a scene or diagram of the engine. Fault (standard 3): there is no worked example. 'Example' opens only a rule in letters, 'radii r and s, base b: ... (and each of r, s is less than the other plus b)'; no lengths are tried, and the part in brackets is never explained. The guided question asks for the longest whole-number side, which the lesson does not show. Fault (standard 5): a rule in three letters is too abstract for Class 7 without numbers. The teaching check is not-checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -30892,7 +31052,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:7fe8aa6dcc3ea27965ac7795234b29d2bbf2e1ccb7e5ddb5149cc50ab0ce90b4"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:ecb33f4744eec06fd56de1b61c44d7ea5789d25f29c1ac252d0ce6db2abc7e30"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T22:11:58.562Z",
+     "reviewerSession": "session_014AeEbWz6e9A8R4pHP3xBSS"
     }
    ]
   },
@@ -33628,15 +33805,18 @@
     },
     {
      "contentHash": "sha256:7d92f015776676711bf7b926be7886e9acc8dd4ec4ee9919ab1ba237a36eca85",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-12T14:51:26.247Z",
-      "note": "content changed: the decision on sha256:9247b95c4ea3 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T22:12:41.311Z",
+      "note": "Maths correct: 576 + 4900 = 5476 = 74^2; 36 + 64 = 100, not 121; m = 9 gives 18, 80, 82, and 324 + 6400 = 6724 = 82^2. Fault (standard 4): there is no guided and no check question, so nothing shows the lesson was learnt. Fault (standard 3): the title is 'A missing side', but only the hypotenuse is worked; finding a shorter side is never shown, and c^2 = a^2 + b^2 is stated with no reason or picture of the squares. Fault (standard 1): screen 1's tip, 'The two sides were added. The theorem adds the squares of the sides', answers a mistake nobody has made on the screen. Fault (standard 5): screen 3 puts two rules in m and n and a square-cutting argument in one paragraph of nine sentences, with no picture, for Class 7. The teaching check is not-checked.",
+      "ref": "664b88daf475df5d19ee32493baa2b09a47ba663"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 576 + 4900 = 5476 = 74^2; 36 + 64 = 100, not 121; m = 9 gives 18, 80, 82, and 324 + 6400 = 6724 = 82^2. Fault (standard 4): there is no guided and no check question, so nothing shows the lesson was learnt. Fault (standard 3): the title is 'A missing side', but only the hypotenuse is worked; finding a shorter side is never shown, and c^2 = a^2 + b^2 is stated with no reason or picture of the squares. Fault (standard 1): screen 1's tip, 'The two sides were added. The theorem adds the squares of the sides', answers a mistake nobody has made on the screen. Fault (standard 5): screen 3 puts two rules in m and n and a square-cutting argument in one paragraph of nine sentences, with no picture, for Class 7. The teaching check is not-checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -33644,7 +33824,27 @@
      "authorship": {
       "author": "Claude",
       "commit": "664b88daf475df5d19ee32493baa2b09a47ba663"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:0dfdd4169359d40e7107b25926ae4c7085ca856369e4ee25687153b0729768c3"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVrjMbfDWRx58TG72Z",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:f1a141b8d167becd1ea744fb37dc585369e8935ca34fd53ac5998c339a9082d4"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T22:12:41.311Z",
+     "reviewerSession": "session_014AeEbWz6e9A8R4pHP3xBSS"
     }
    ]
   },
@@ -33674,15 +33874,18 @@
     },
     {
      "contentHash": "sha256:63c3a1d5450d9517e56113b75d8fde586d5d5a542f78903510b2320f5be5c8bf",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T06:55:58.984Z",
-      "note": "content changed: the decision on sha256:c7276c095721 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T22:12:43.081Z",
+      "note": "Answers correct: 7225 - 5625 = 1600, 40; check 5476 - 576 = 4900, 70. Fault (standard 3): the lesson is two sentences, 'Each step builds on another skill: Find squares and square roots. If a step is slow, practise that skill first.' It works no square and no square root, does not say where each is used, and gives no reason. Opening 'Example' is not even possible, though the screen says 'Tap a button below to open it. You can open both.' Fault (standard 4): the guided question (85, 75) is the original question itself, and no slip is named for the check to catch. Work one square (75 x 75) and one square root (1600) inside a triangle question, and name a slip such as halving in place of taking the square root.",
+      "ref": "ea88b25c3da13d1d62016aee61271a6ff26a833c"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Answers correct: 7225 - 5625 = 1600, 40; check 5476 - 576 = 4900, 70. Fault (standard 3): the lesson is two sentences, 'Each step builds on another skill: Find squares and square roots. If a step is slow, practise that skill first.' It works no square and no square root, does not say where each is used, and gives no reason. Opening 'Example' is not even possible, though the screen says 'Tap a button below to open it. You can open both.' Fault (standard 4): the guided question (85, 75) is the original question itself, and no slip is named for the check to catch. Work one square (75 x 75) and one square root (1600) inside a triangle question, and name a slip such as halving in place of taking the square root."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -33690,7 +33893,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "ea88b25c3da13d1d62016aee61271a6ff26a833c"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c80b2fbfbb7a9698540f133b2b18fdbfaf3b7b7d59041b332d230691a7cb5e93"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVrjMbfDWRx58TG72Z",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:30477e33b0afa6341aefb7089e674efefa3aa109c19355855055412a570d758c"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T22:12:43.081Z",
+     "reviewerSession": "session_014AeEbWz6e9A8R4pHP3xBSS"
     }
    ]
   },
@@ -33705,22 +33926,42 @@
    "revisions": [
     {
      "contentHash": "sha256:a63ad000f54d6d034c848764b9fcf076fec54fd9bdc8a9b9fa305bb0635e8ea7",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.465Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T22:12:45.015Z",
+      "note": "Maths correct: 2025 - 729 = 1296 = 36^2, slip 45 - 27 = 18; guided 1156 - 256 = 900, 30; check 6724 - 6400 = 324, 18, option B, and subtracting the sides gives 2, option D, so the slip is caught. Fault (standard 3): it says only what to do, 'Subtract the squares, then take the square root', and never why. It does not say that the square on the hypotenuse equals the other two squares together, nor show that 18 fails (27^2 + 18^2 = 1053, not 2025). Fault (standard 3): there is no correct working in the lesson; its only line is 'Not 18, but 36', which gives the answer just above the practice that asks for it.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 2025 - 729 = 1296 = 36^2, slip 45 - 27 = 18; guided 1156 - 256 = 900, 30; check 6724 - 6400 = 324, 18, option B, and subtracting the sides gives 2, option D, so the slip is caught. Fault (standard 3): it says only what to do, 'Subtract the squares, then take the square root', and never why. It does not say that the square on the hypotenuse equals the other two squares together, nor show that 18 fails (27^2 + 18^2 = 1053, not 2025). Fault (standard 3): there is no correct working in the lesson; its only line is 'Not 18, but 36', which gives the answer just above the practice that asks for it."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2691035ce60bb4765dc92b83b67ede1fcb4816896947189187ba4cc26723ef61"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:41ac0cfb6ed39283f6d6c0a169e91f3f4c8529ffc043fd0169087c0ff572d4b3"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T22:12:45.015Z",
+     "reviewerSession": "session_014AeEbWz6e9A8R4pHP3xBSS"
     }
    ]
   },
@@ -33818,15 +34059,18 @@
     },
     {
      "contentHash": "sha256:37df0a7d9446710c80d1b62a2d3b0925f9ed9660d7f612666f23bac935399634",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-12T14:51:26.246Z",
-      "note": "content changed: the decision on sha256:b4628c501539 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T22:12:47.719Z",
+      "note": "Maths correct: 729 + 1296 = 2025 = 45^2; 100 is not 121; 18, 80, 82; guided 1156 - 900 = 256, 16; check 121 + 3600 = 3721, 61, option B, and adding the sides gives 71, option D. Fault (standard 1, pictures): the lesson is 'Draw a square on each side of the triangle', but the picture is a plain triangle with no squares, so the areas it compares are never seen. Fault (standard 3): finding a shorter side is only instructions, with no numbers; the guided question asks for exactly that (34 and 30), while the only worked triangle finds the hypotenuse. a^2 + b^2 is used without saying what a and b are. Fault (standard 3): screens 2 and 3 (the converse, and triples from 2m, m^2 - 1, m^2 + 1) are other ideas, not squares on the sides, and no question tests them.",
+      "ref": "664b88daf475df5d19ee32493baa2b09a47ba663"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 729 + 1296 = 2025 = 45^2; 100 is not 121; 18, 80, 82; guided 1156 - 900 = 256, 16; check 121 + 3600 = 3721, 61, option B, and adding the sides gives 71, option D. Fault (standard 1, pictures): the lesson is 'Draw a square on each side of the triangle', but the picture is a plain triangle with no squares, so the areas it compares are never seen. Fault (standard 3): finding a shorter side is only instructions, with no numbers; the guided question asks for exactly that (34 and 30), while the only worked triangle finds the hypotenuse. a^2 + b^2 is used without saying what a and b are. Fault (standard 3): screens 2 and 3 (the converse, and triples from 2m, m^2 - 1, m^2 + 1) are other ideas, not squares on the sides, and no question tests them."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -33834,7 +34078,28 @@
      "authorship": {
       "author": "Claude",
       "commit": "664b88daf475df5d19ee32493baa2b09a47ba663"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:626678d135d53bb362747258272a2e908dfa4d7116b7c580367457abd2418811"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTN2thT566y23xBshs",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbUyxeWM3KMvr9t8fHd",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:b37a25f7b637fb1332086b78f95009aff7d6ebc9949fd355ea76c323992924a9"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T22:12:47.719Z",
+     "reviewerSession": "session_014AeEbWz6e9A8R4pHP3xBSS"
     }
    ]
   },
@@ -33916,15 +34181,18 @@
     },
     {
      "contentHash": "sha256:5006b90a5721aac5b260a0a7e9ba5f96d26c9442cd0306e50c2508d869b139f0",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-12T14:51:26.247Z",
-      "note": "content changed: the decision on sha256:f9536766cae6 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T22:12:50.015Z",
+      "note": "Maths correct: 16 and 30 are 2 x 8 and 2 x 15, 2 x 17 = 34, 256 + 900 = 1156; guided 40, 75, 85 is 5 times 8-15-17; check 324 + 6400 = 6724, 82. Fault (standard 4): the check (18, 80) is 2 times 9-40-41, a triple the lesson never names, so the taught way cannot be used on it; passing it shows only squaring and square roots. Fault (standards 1 and 3): the lesson teaches spotting a triple, but the practice squares 16 and 30, adds and takes the root, and never looks for the common factor 2 or uses 17; the guided help is the same. Fault (standard 3): it does not show that 8-15-17 is right-angled (64 + 225 = 289) or why making every side twice as long keeps the right angle, and names no slip.",
+      "ref": "664b88daf475df5d19ee32493baa2b09a47ba663"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 16 and 30 are 2 x 8 and 2 x 15, 2 x 17 = 34, 256 + 900 = 1156; guided 40, 75, 85 is 5 times 8-15-17; check 324 + 6400 = 6724, 82. Fault (standard 4): the check (18, 80) is 2 times 9-40-41, a triple the lesson never names, so the taught way cannot be used on it; passing it shows only squaring and square roots. Fault (standards 1 and 3): the lesson teaches spotting a triple, but the practice squares 16 and 30, adds and takes the root, and never looks for the common factor 2 or uses 17; the guided help is the same. Fault (standard 3): it does not show that 8-15-17 is right-angled (64 + 225 = 289) or why making every side twice as long keeps the right angle, and names no slip."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -33932,7 +34200,27 @@
      "authorship": {
       "author": "Claude",
       "commit": "664b88daf475df5d19ee32493baa2b09a47ba663"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c4f1e2836ff9d51655e28fa2e9f98e3cc9dac2c6e5df21b4d5527e7ede007997"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbUyxeWM3KMvr9t8fHd",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:91eabfe815a227a79785996567568c90a97d5e223089e37f6b370c6858a08f79"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T22:12:50.015Z",
+     "reviewerSession": "session_014AeEbWz6e9A8R4pHP3xBSS"
     }
    ]
   },
@@ -41210,15 +41498,18 @@
     },
     {
      "contentHash": "sha256:38887eadce0ad847e5348d17f4af1ca83da980d4f1841d4f61fe3f9006b6ca94",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-01T16:03:12.626Z",
-      "note": "content changed: the decision on sha256:db236a06105e (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-17T22:13:27.350Z",
+      "note": "Maths correct on all seven screens: 3.14 x 52 = 163.28; 12.56; 264 x 58 = 15312 cm = 153.12 m; 1386 x 60 / 360 = 231; 3.14 x 51 = 160.14; 1916 / 610 = 3.14098; 308 x 7/22 = 98. Fault (standard 4): there is no guided and no check question, so nothing shows the lesson was learnt. Fault (standards 1 and 3): the title is 'Circumference of a circle', but it goes on to area, wheels, sectors, rings, the history of pi and working backwards, seven ideas in one Class 7 lesson. The area reason (slices laid head to tail make a near rectangle) has no picture, so it cannot be followed. Fault (standard 5): the practice on screen 6 ends 'Last: state.', an internal name, and screen 4 says 'remember the fact you need'. The teaching check is not-checked.",
+      "ref": "cc93a63a826cffee49bd702811c82a21ee305520"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct on all seven screens: 3.14 x 52 = 163.28; 12.56; 264 x 58 = 15312 cm = 153.12 m; 1386 x 60 / 360 = 231; 3.14 x 51 = 160.14; 1916 / 610 = 3.14098; 308 x 7/22 = 98. Fault (standard 4): there is no guided and no check question, so nothing shows the lesson was learnt. Fault (standards 1 and 3): the title is 'Circumference of a circle', but it goes on to area, wheels, sectors, rings, the history of pi and working backwards, seven ideas in one Class 7 lesson. The area reason (slices laid head to tail make a near rectangle) has no picture, so it cannot be followed. Fault (standard 5): the practice on screen 6 ends 'Last: state.', an internal name, and screen 4 says 'remember the fact you need'. The teaching check is not-checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -41226,7 +41517,29 @@
      "authorship": {
       "author": "Claude",
       "commit": "cc93a63a826cffee49bd702811c82a21ee305520"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:b362db11515308ef5685a090ce5a348d7bac64e73316a55f5aa64cfdad963a7a"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbWYkei9KAC3yLAqSfb",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:d7f6290135f712aa17f651e4ccd9ce52e47839ed4a15d5ef38da763e62b5c42e"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-17T22:13:27.350Z",
+     "reviewerSession": "session_014AeEbWz6e9A8R4pHP3xBSS"
     }
    ]
   },
