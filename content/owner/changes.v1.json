@@ -3,6 +3,27 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-18",
+   "status": "waiting for approval",
+   "pr": 573,
+   "title": "Trigonometric values: the check question now catches the mistake the lesson teaches",
+   "what": "The lesson warns against using tan 30° in place of tan 60°, but a child who did exactly that in the check found no matching answer. The check is now tan²60° − tan²45°: the right answer is 2, and using tan 30° gives −2/3, which is one of the options. The other two options are the two common slips with squares. The lesson now says a tan 60° value below 1 may come from tan 30°, not that it must. The direct proportion lesson was tested the same way and needed no change. The changed lesson waits for an independent review; nothing was approved.",
+   "links": [
+    {
+     "label": "Trigonometric values",
+     "href": "/year/#try-skill=MATH.trigonometry.ratios"
+    },
+    {
+     "label": "Direct proportion (unchanged)",
+     "href": "/year/#try-skill=MATH.number.proportion"
+    },
+    {
+     "label": "The owner's change log",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
    "date": "2026-12-17",
    "status": "live",
    "title": "Lessons show their own pictures, and the help works the way the lesson teaches",
@@ -440,7 +461,7 @@
    "commit": "ab73a05a7ec25401d81d1e7ead923e0b3892d138",
    "pr": 571,
    "title": "The last two sent-back 'spot the mistake' lessons are rewritten",
-   "what": "These two lessons now show the correct working, not only the wrong answer. Trigonometric values: a table of the standard values, why tan 60° = √3 (sin ÷ cos), and cos 45° − tan 60° worked step by step to (√2 − 2√3)/2; the wrong answer is explained as using tan 30° in place of tan 60°. Direct proportion: 8 pencils for ₹104, so one pencil costs 104 ÷ 8 = ₹13 and 11 pencils cost 13 × 11 = ₹143, with a check; the slip of adding the 3 extra pencils to the price (107) is explained. Each ends with a new practice question and a new check question whose options include the slip's wrong answer. Each lesson waits for a separate Claude session or Codex to review it; nothing was approved.",
+   "what": "These two lessons now show the correct working, not only the wrong answer. Trigonometric values: a table of the standard values, why tan 60° = √3 (sin ÷ cos), and cos 45° − tan 60° worked step by step to (√2 − 2√3)/2; the wrong answer is explained as using tan 30° in place of tan 60°. Direct proportion: 8 pencils for ₹104, so one pencil costs 104 ÷ 8 = ₹13 and 11 pencils cost 13 × 11 = ₹143, with a check; the slip of adding the 3 extra pencils to the price (107) is explained. Each ends with a new practice question and a new check question. Correction (16 December): only the direct proportion check offered the slip's wrong answer; the trigonometry check (sin 60° + tan 60°) did not, and is replaced in the entry above. Each lesson waits for a separate Claude session or Codex to review it; nothing was approved.",
    "links": [
     {
      "label": "Trigonometric values",

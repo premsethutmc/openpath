@@ -7934,7 +7934,7 @@
        "text": [
         "cos 45° = √2/2 and tan 60° = √3.",
         "To subtract, write √3 over 2 as well: √3 = 2√3/2. Then subtract the tops: √2/2 − 2√3/2 = (√2 − 2√3)/2.",
-        "A quick check: tan 60° must be more than 1. If the value you used for tan 60° is less than 1, you have used tan 30°."
+        "A quick check: tan 60° must be more than 1. If the value you used for tan 60° is less than 1, check the table again: you may have used tan 30° by mistake."
        ],
        "math": [
         "cos 45° = √2/2",
@@ -7944,7 +7944,7 @@
       }
      ],
      "guided": "gen:anstd:2,3,0,1,1",
-     "check": "gen:anstd:0,3,2,3,0:mc",
+     "check": "gen:anstd:2,3,2,2,4:mc",
      "replaceTemplateStrategy": true
     }
    ]
