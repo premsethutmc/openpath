@@ -3,7 +3,7 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
-   "date": "2026-12-16",
+   "date": "2026-12-18",
    "status": "waiting for approval",
    "pr": 573,
    "title": "Trigonometric values: the check question now catches the mistake the lesson teaches",
@@ -16,6 +16,437 @@
     {
      "label": "Direct proportion (unchanged)",
      "href": "/year/#try-skill=MATH.number.proportion"
+    },
+    {
+     "label": "The owner's change log",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "status": "ready",
+   "title": "Lessons show their own pictures, and the help works the way the lesson teaches",
+   "what": "Two faults that touched many lessons. First, the practice question's picture was taking the place of the picture made for the lesson: the token lesson showed no tokens and the circle lesson no circle. Now the question keeps its picture and the lesson's own stands with the working. Second, 'Work it with me' and 'I'm stuck' used another method than the lesson. Quadratics now finds the two numbers that add to b and writes the brackets; simultaneous equations remove the letter that already matches, and the substitution lesson opens on substitution; an unknown k is found by putting the zero in; square roots use the tens and the last digit; counting up is a way of its own in subtraction. Two wrongly worded help lines (congruent triangles, sets) are corrected. No lesson was approved by this change.",
+   "links": [
+    {
+     "label": "Tokens (adding integers)",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Circle theorems",
+     "href": "/year/#try-skill=MATH.geometry.circle-theorems"
+    },
+    {
+     "label": "Quadratic equations",
+     "href": "/year/#try-skill=MATH.algebra.quadratics"
+    },
+    {
+     "label": "Simultaneous equations",
+     "href": "/year/#try-skill=MATH.algebra.linear-systems"
+    },
+    {
+     "label": "Square roots",
+     "href": "/year/#try-skill=MATH.number.square-roots"
+    }
+   ],
+   "pr": 582
+  },
+  {
+   "date": "2026-12-17",
+   "status": "live",
+   "commit": "b12d551ded231dd48f57e8f29c667a793f4b3b12",
+   "pr": 587,
+   "title": "Fifteenth independent review: 14 lessons decided, 1 approved and 13 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (1): factorising step by step. Sent back (13): factorising, three lessons (one teaches six methods but checks only the first; in two the practice gives the answer before the step being taught); expanding brackets with signs and multiplying polynomials (the practice shows words meant for the computer, such as 'distribute-term'); constructing triangles, two lessons (the drawing steps never reach the child, and one has no picture of the arcs); Pythagoras, five lessons (one has no questions, one teaches almost nothing, one never says why, one talks about squares it does not draw, and one teaches a short cut that the practice and the check do not use); circumference of a circle (seven ideas in one lesson and no questions). Left waiting: two dice, where every order counts (found correct; it would be approved, but two tests fix its review state). Also, as in the last review, four lessons whose review state is fixed by a test (sec θ ± tan θ, All Sin Tan Cos, geometric progressions, and what adding with a carry builds on), and the mistake lessons on trigonometric values and direct proportion, because the records cannot confirm who wrote them. No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "Two dice: every order counts (left waiting)",
+     "href": "/year/#try-skill=MATH.probability.sample-space"
+    },
+    {
+     "label": "Factorising: step by step (approved), three other lessons (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.factorisation"
+    },
+    {
+     "label": "Expanding brackets: keep each sign (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.identities"
+    },
+    {
+     "label": "Multiplying polynomials: what it builds on (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.polynomials"
+    },
+    {
+     "label": "Constructing triangles: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.construction-triangles"
+    },
+    {
+     "label": "Pythagoras: five lessons (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.pythagoras"
+    },
+    {
+     "label": "Circumference of a circle (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.circle-area"
+    },
+    {
+     "label": "This list",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "status": "live",
+   "commit": "d57ee2afa72e7b26ca6fbe160fb49c3210d2d7f5",
+   "pr": 585,
+   "title": "Fourteenth independent review: 14 lessons decided, 3 approved and 11 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (3): what direct proportion builds on, and two lessons on inverse proportion (go through one worker, and spot the mistake). Sent back (11): bisecting lines and angles, three lessons (the lessons' own pictures never reach the child, and some practice is about another construction); highest common factor, two lessons (they teach repeated division, but the practice opens on prime factors); prime numbers, two lessons (the practice gives the answer in one line; the sieve hides the step for 3; one check repeats most of the practice answers); ratios, two lessons (one names an option the child cannot see; one check is the example with one number changed); choosing a model (it teaches substitution, but the practice does elimination); the membership table for sets (the child never fills in a row). Left waiting: adding with a carry, what it builds on (found correct; it would be approved, but a test fixes its review state). Also sec θ ± tan θ, All Sin Tan Cos and geometric progressions, for the same reason; all three need changes (the adding-and-halving step is missing; taking away 360° is never taught; there is no reason for the power n − 1, and the check cannot catch a sign slip). Also left waiting: the mistake lessons on trigonometric values and direct proportion, because the records cannot confirm who wrote them, so the review tool refuses a decision. No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "Direct proportion: check what it builds on (approved)",
+     "href": "/year/#try-skill=MATH.number.proportion"
+    },
+    {
+     "label": "Inverse proportion: two lessons (approved)",
+     "href": "/year/#try-skill=MATH.algebra.inverse-proportion"
+    },
+    {
+     "label": "Bisecting lines and angles: three lessons (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.constructions-bisectors"
+    },
+    {
+     "label": "Highest common factor: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.number.euclid-algorithm"
+    },
+    {
+     "label": "Prime numbers: sieve and step by step (sent back)",
+     "href": "/year/#try-skill=MATH.number.primes"
+    },
+    {
+     "label": "Ratios: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.number.ratio"
+    },
+    {
+     "label": "Choosing a model: spot the mistake (sent back)",
+     "href": "/year/#try-skill=MATH.reasoning.model-selection"
+    },
+    {
+     "label": "Sets: membership table (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.sets"
+    },
+    {
+     "label": "This list",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "status": "live",
+   "commit": "fe8f584764075483a5473592b1bd2781d1de1191",
+   "pr": 583,
+   "title": "Thirteenth independent review: 15 Class 10 recovery lessons decided, 2 approved and 13 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (2): finding the LCM from prime factors, and the mistake lesson on writing 1 as a prime factor. Sent back (13): reflections, three lessons (the picture with the reflected point is never shown; one lesson never teaches a mirror line that goes across, though both its questions need it); factors and multiples, two lessons (the questions show the words “A picture” and no picture; a number line has its labels printed over each other); LCM, four lessons (the words go up the times table, but the practice opens on prime factors); the LCM ladder (the check cannot catch stopping too early); prime factors, the tree (the practice divides instead of splitting) and step by step (it never says to try the next prime); prime numbers as rectangles (it never says which rows to try). No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "LCM and HCF: prime factors (approved), five others (sent back)",
+     "href": "/year/#try-skill=MATH.number.hcf-lcm"
+    },
+    {
+     "label": "Prime factorisation: spot the mistake (approved), two others (sent back)",
+     "href": "/year/#try-skill=MATH.number.prime-factorisation"
+    },
+    {
+     "label": "Reflections, slides and turns (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.transformations"
+    },
+    {
+     "label": "Factors and multiples (sent back)",
+     "href": "/year/#try-skill=MATH.number.factors-multiples"
+    },
+    {
+     "label": "Prime numbers as rectangles (sent back)",
+     "href": "/year/#try-skill=MATH.number.primes"
+    },
+    {
+     "label": "This list",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "status": "live",
+   "commit": "1a52957291ad08e0fa5af76ff41b82262393188a",
+   "pr": 580,
+   "title": "Twelfth independent review: 12 Class 10 recovery lessons decided, 2 approved and 10 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (2): adding 1 + 2 + 3 and so on by pairing the ends, and the mistake lesson on the equation of a straight line. Sent back (10): square roots (the answer is always the larger choice, and the practice gives the root away); probability of the rest (on the check, stopping halfway gives the right answer by luck); subtracting by counting up (the practice borrows in columns instead); set operations (the union is never shown, and the check repeats the first example); constructing triangles (the second screen shows the first screen's triangle); distance between two points (the picture cuts off the minus sign of −6); cones (the hidden triangle is never shown, and the check changes only the height); domain of a function (a capital X for x, and one side is never tested); Cartesian products (the check is the practice question with one number changed); one-one and onto functions (the half graph the check needs is never finished). Three more were read but not decided, because automatic tests only work while those lessons are undecided, so the tests have to change first: adding with a carry is right and can be approved; geometric sequences and the signs of the trigonometric functions give rules with no reason and should be sent back. No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "Adding with a carry (read, not decided)",
+     "href": "/year/#try-skill=MATH.number.addition-regroup"
+    },
+    {
+     "label": "Adding 1 + 2 + … + n by pairing (approved)",
+     "href": "/year/#try-skill=MATH.sequences.power-sums"
+    },
+    {
+     "label": "Equation of a straight line: spot the mistake (approved)",
+     "href": "/year/#try-skill=MATH.coordinate.straight-lines"
+    },
+    {
+     "label": "Square roots (sent back)",
+     "href": "/year/#try-skill=MATH.number.square-roots"
+    },
+    {
+     "label": "Geometric sequences (read, not decided)",
+     "href": "/year/#try-skill=MATH.algebra.geometric-sequences"
+    },
+    {
+     "label": "Probability of the rest (sent back)",
+     "href": "/year/#try-skill=MATH.probability.complements"
+    },
+    {
+     "label": "Subtracting by counting up (sent back)",
+     "href": "/year/#try-skill=MATH.number.subtraction-regroup"
+    },
+    {
+     "label": "Set operations (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.sets"
+    },
+    {
+     "label": "Constructing triangles (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.construction-triangles"
+    },
+    {
+     "label": "Distance between two points (sent back)",
+     "href": "/year/#try-skill=MATH.coordinate.distance"
+    },
+    {
+     "label": "Cones (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.cones-spheres"
+    },
+    {
+     "label": "Domain of a function (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.functions"
+    },
+    {
+     "label": "Cartesian products (sent back)",
+     "href": "/year/#try-skill=MATH.sets-relations.cartesian-product"
+    },
+    {
+     "label": "One-one and onto functions (sent back)",
+     "href": "/year/#try-skill=MATH.sets-relations.function-types"
+    },
+    {
+     "label": "Signs of the trigonometric functions (read, not decided)",
+     "href": "/year/#try-skill=MATH.trigonometry.functions"
+    },
+    {
+     "label": "This list of changes",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "status": "live",
+   "commit": "9a5be20fdba46dcae2263c6ee38daafe556334ec",
+   "pr": 578,
+   "title": "Eleventh independent review: 13 Class 10 recovery lessons decided, 3 approved and 10 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. Approved (3): why adding goes wrong when a picture is made bigger, subtracting a negative in the discriminant, and the area of a triangle from its corners. Sent back (10): GCD of polynomials (it says multiplying all the factors gives the LCM, which is not true); triangle proofs (one screen shows a picture of one figure and a question about another); picture the parabola and the grid of pairs in relations (each check question is the example with one number changed); congruent triangles (the practice says 'P = B = 55°' where it means the angles); substitution (the practice uses elimination instead); draw the radii (the circle and its radii never appear); zeros of a polynomial (the words put the zero in, the practice finds the other zero); Ceva and Menelaus (a step of the reason is missing and there is no picture); Cartesian products (the practice still says '1 elements'). Two more were read but not decided. The mistake lesson in trigonometric ratios is right, but the review tool refused a decision because its authorship record is out of date. Secant plus tangent never shows the halving step its questions need, but an automatic test only works while that lesson is undecided, so the test has to change first. No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "Adding or multiplying to resize a picture (approved)",
+     "href": "/year/#try-skill=MATH.reasoning.proportional-check"
+    },
+    {
+     "label": "Quadratic discriminant (one lesson approved, one sent back)",
+     "href": "/year/#try-skill=MATH.algebra.quadratic-discriminant"
+    },
+    {
+     "label": "Area of a triangle from its corners (approved)",
+     "href": "/year/#try-skill=MATH.coordinate.polygon-area"
+    },
+    {
+     "label": "GCD and LCM of polynomials (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.polynomial-gcd-lcm"
+    },
+    {
+     "label": "Trigonometric identities (read, not decided)",
+     "href": "/year/#try-skill=MATH.trigonometry.identities"
+    },
+    {
+     "label": "Triangle proofs (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.triangle-proof"
+    },
+    {
+     "label": "Congruent triangles (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.congruence"
+    },
+    {
+     "label": "Pairs of linear equations (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.linear-systems"
+    },
+    {
+     "label": "Circle theorems (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.circle-theorems"
+    },
+    {
+     "label": "Zeros of a polynomial (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.polynomial-zeros"
+    },
+    {
+     "label": "Relations (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.relations"
+    },
+    {
+     "label": "Ceva and Menelaus (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.ceva-menelaus"
+    },
+    {
+     "label": "Cartesian products (sent back)",
+     "href": "/year/#try-skill=MATH.sets-relations.cartesian-product"
+    },
+    {
+     "label": "Trigonometric ratios (read, not decided)",
+     "href": "/year/#try-skill=MATH.trigonometry.ratios"
+    },
+    {
+     "label": "What changed",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "status": "live",
+   "commit": "654add215e421755493e4a040066ba57d2647f0b",
+   "pr": 576,
+   "title": "Tenth independent review: 15 Class 10 recovery lessons, 10 approved and 5 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the maths is correct. Approved (10): two lessons on dividing multi-digit numbers, adding and subtracting trigonometric equations, multiplying decimals, the wrong bracket in rational expressions, complementary events with tickets, the addition rule for events, sums of special series, inverse functions, and arithmetic progressions. Sent back (5): relations (the check question is the example with one number changed); finding two numbers for a quadratic (the practice says the pair adds to 7 where the lesson says -7); filling a Venn diagram (the screen that says 'read the answer from the diagram' has no diagram); two dice (the six pairs that make 7 are never listed where the child can see them); distance between points (the check question is the example's triangle turned round, with the same answer). No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "Dividing multi-digit numbers (two lessons approved)",
+     "href": "/year/#try-skill=MATH.number.long-division"
+    },
+    {
+     "label": "Trigonometric identities (approved)",
+     "href": "/year/#try-skill=MATH.trigonometry.identities"
+    },
+    {
+     "label": "Multiplying decimals (approved)",
+     "href": "/year/#try-skill=MATH.number.decimal-product"
+    },
+    {
+     "label": "Simplifying rational expressions (approved)",
+     "href": "/year/#try-skill=MATH.algebra.rational-expressions"
+    },
+    {
+     "label": "Complementary events (approved)",
+     "href": "/year/#try-skill=MATH.probability.complements"
+    },
+    {
+     "label": "Event algebra (one lesson approved, one sent back)",
+     "href": "/year/#try-skill=MATH.probability.events"
+    },
+    {
+     "label": "Special series (approved)",
+     "href": "/year/#try-skill=MATH.sequences.power-sums"
+    },
+    {
+     "label": "Inverse functions (approved)",
+     "href": "/year/#try-skill=MATH.algebra.inverse-functions"
+    },
+    {
+     "label": "Arithmetic progressions (approved)",
+     "href": "/year/#try-skill=MATH.algebra.arithmetic-sequences"
+    },
+    {
+     "label": "Relations (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.relations"
+    },
+    {
+     "label": "Quadratic equations (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.quadratics"
+    },
+    {
+     "label": "Two dice (sent back)",
+     "href": "/year/#try-skill=MATH.probability.sample-space"
+    },
+    {
+     "label": "Distance between points (sent back)",
+     "href": "/year/#try-skill=MATH.coordinate.distance"
+    },
+    {
+     "label": "What changed",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "status": "live",
+   "commit": "c3f4e6ae67bf49353d437b43f04aacff04fb0596",
+   "pr": 574,
+   "title": "Ninth independent review: 15 Class 10 recovery lessons, 7 approved and 8 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the maths is correct. Approved (7): multiplying integers with a sign table, multiplying a fraction by a whole number, multiplying multi-digit numbers, heights and distances, similar triangles, remainders (modulo n), and combined solids. Sent back (8): subtracting a negative number (a heading uses the word 'size' without explaining it); positive and negative tokens (the child sees a number line and never the tokens); Pythagoras (a second rule for triples with no reason or example, and a long description with no picture); solving quadratics with a graph (the method screen never shows its equation); doubling (it does not say why doubling works); types of functions (the check question does not test the warned mistake); the discriminant (the check question is almost the same as the example); pairs of linear equations (the practice steps use a different method from the one taught). No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "Multiplying integers (approved)",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    },
+    {
+     "label": "Multiplying fractions by whole numbers (approved)",
+     "href": "/year/#try-skill=MATH.number.fraction-multiply"
+    },
+    {
+     "label": "Multiplying multi-digit numbers (approved)",
+     "href": "/year/#try-skill=MATH.number.multi-multiplication"
+    },
+    {
+     "label": "Heights and distances (approved)",
+     "href": "/year/#try-skill=MATH.trigonometry.heights-distances"
+    },
+    {
+     "label": "Similar triangles (approved)",
+     "href": "/year/#try-skill=MATH.geometry.similarity"
+    },
+    {
+     "label": "Remainders, modulo n (approved)",
+     "href": "/year/#try-skill=MATH.number.modular-arithmetic"
+    },
+    {
+     "label": "Combined solids (approved)",
+     "href": "/year/#try-skill=MATH.measurement.combined-solids"
+    },
+    {
+     "label": "Adding and subtracting integers (two lessons sent back)",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Pythagoras (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.pythagoras"
+    },
+    {
+     "label": "Solving quadratics with a graph (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.quadratic-graphs"
+    },
+    {
+     "label": "Multiplication facts (sent back)",
+     "href": "/year/#try-skill=MATH.number.multiplication-tables"
+    },
+    {
+     "label": "Types of functions (sent back)",
+     "href": "/year/#try-skill=MATH.sets-relations.function-types"
+    },
+    {
+     "label": "The discriminant (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.quadratic-discriminant"
+    },
+    {
+     "label": "Pairs of linear equations (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.linear-systems"
     },
     {
      "label": "The owner's change log",

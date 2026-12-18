@@ -773,7 +773,7 @@ Unsupported question type (0): .
 | ahext: The exterior angle of a triangle | `MATH.geometry.triangle-properties` | 400 | 0 | 1/195/204 | `fb3c2720` |
 | ahiso: Angles of an isosceles triangle | `MATH.geometry.triangle-properties` | 137 | 0 | 7/95/35 | `548ebe48` |
 | ahineq: How long can the third side be? | `MATH.geometry.triangle-properties` | 380 | 0 | 42/319/19 | `89cb615b` |
-| ahcong: Corresponding parts of congruent triangles | `MATH.geometry.congruence` | 400 | 0 | 160/197/43 | `cf8258a0` |
+| ahcong: Corresponding parts of congruent triangles | `MATH.geometry.congruence` | 400 | 0 | 160/197/43 | `9a0d06a2` |
 | ahpar: Angles made by a transversal with parallel lines | `MATH.geometry.parallel-angles` | 400 | 0 | 160/80/160 | `7af72054` |
 | ahparx: Finding x from angles at parallel lines | `MATH.geometry.parallel-angles` | 400 | 0 | 115/85/200 | `e13078b4` |
 | ahpyth: A missing side of a right triangle | `MATH.geometry.pythagoras` | 156 | 0 | 24/44/88 | `6b1cdae0` |
@@ -1150,7 +1150,7 @@ Unsupported question type (0): .
 | apsigch: Writing an arithmetic series in sigma notation | `MATH.sequences.sequence-notation` | 300 | 0 | 112/68/120 | `0e0b38fc` |
 | aptel: A telescoping sum | `MATH.sequences.series-summation` | 400 | 0 | 27/73/300 | `5b787b86` |
 | apsumk: A sum using the standard sums of k, k² and k³ | `MATH.sequences.series-summation` | 400 | 0 | 3/150/247 | `9cdee9a5` |
-| apcartn: Counting the elements of Cartesian products | `MATH.sets-relations.cartesian-product` | 270 | 0 | 100/100/70 | `bbd30084` |
+| apcartn: Counting the elements of Cartesian products | `MATH.sets-relations.cartesian-product` | 270 | 0 | 100/100/70 | `af980444` |
 | apcartset: Reading the sets from a Cartesian product | `MATH.sets-relations.cartesian-product` | 300 | 0 | 29/199/72 | `b9eb7118` |
 | apintop: Intersection, union and difference of intervals | `MATH.sets-relations.real-intervals` | 400 | 0 | 96/153/151 | `bb31a342` |
 | apineq: Solving a double linear inequality | `MATH.sets-relations.real-intervals` | 400 | 0 | 34/166/200 | `76ed27a6` |
