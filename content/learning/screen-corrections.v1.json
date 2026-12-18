@@ -1519,7 +1519,7 @@
    "text": [
     "Change any subtraction into adding the opposite. Same signs: add the sizes and keep the sign. Different signs: subtract the sizes and take the sign of the larger size.",
     "(−17) + (−7): both are negative, so add the sizes, 17 + 7 = 24, and keep the minus. The answer is −24.",
-    "With a subtraction: 7 − 24 = 7 + (−24). The signs are different, so subtract the sizes: 24 − 7 = 17. 24 is the larger size and it is negative, so the answer is −17."
+    "With a subtraction: 5 − 9 = 5 + (−9). The signs are different, so subtract the sizes: 9 − 5 = 4. 9 is the larger size and it is negative, so the answer is −4."
    ],
    "problem": "No intermediate step (17 + 7 = 24) and no example of subtraction rewritten as adding the opposite.",
    "severity": "medium"

@@ -57379,7 +57379,7 @@
    "competency": "MATH.number.integer-add",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "cd41eb85",
+   "contentHash": "75bf5b4d",
    "state": "draft",
    "history": [
     {
@@ -57492,14 +57492,6 @@
      "role": "engineer",
      "at": "2026-12-12T18:16:17.028Z",
      "contentHash": "75bf5b4d",
-     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
-    },
-    {
-     "state": "draft",
-     "by": "content pipeline",
-     "role": "engineer",
-     "at": "2026-12-18T09:04:07.267Z",
-     "contentHash": "cd41eb85",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]

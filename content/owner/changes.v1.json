@@ -4,22 +4,6 @@
  "entries": [
   {
    "date": "2026-12-18",
-   "status": "ready",
-   "title": "The integer-addition worked example uses only its own question's numbers",
-   "what": "In adding integers, the worked example's side sum 5 − 9 is now 7 − 24, using the example's own numbers, as an automatic rule asks of every worked example. Two out-of-date tests were also brought up to date. The lesson waits for a fresh review.",
-   "links": [
-    {
-     "label": "Adding integers",
-     "href": "/year/#try-skill=MATH.number.integer-add"
-    },
-    {
-     "label": "The owner's change log",
-     "href": "/owner/#changes"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-18",
    "status": "live",
    "commit": "7f9b6bc175ba844092df56c08f412b47886093a8",
    "pr": 591,
