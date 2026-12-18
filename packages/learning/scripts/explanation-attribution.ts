@@ -22,7 +22,6 @@
  *     authorship stays for audit and is not actionable.
  * Nothing here approves anything.
  */
-import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join, resolve } from "node:path";
@@ -38,8 +37,6 @@ const root = join(import.meta.dirname, "../../..");
 const REG = "content/learning/explanation-review.v1.json";
 const REPORT = AUTHORSHIP_REPORT;
 const git = gitIn(root);
-/** lost-commit@1: whether a commit is in this repository at all (a full history is required, as for tracing) */
-const commitExists = (sha: string) => spawnSync("git", ["-C", root, "cat-file", "-e", `${sha}^{commit}`]).status === 0;
 const arg = (n: string) => { const i = process.argv.indexOf(`--${n}`); return i > 0 ? process.argv[i + 1] : undefined; };
 const ref = arg("ref") ?? "origin/main";
 const cmd = process.argv[2];
@@ -89,14 +86,6 @@ if (cmd === "attribute") void (async () => {
     else if (!recorded) { rev.authorship = { author, commit: t!.commit! }; rev.authorshipEvidence = authorshipSeal(id, hash, author, lineage); outcome = "attributed"; }
     else if (recorded.author !== author) { discrepancies.push(`recorded ${recorded.author}, history ${author}`); unresolve(`recorded ${recorded.author} conflicts with history (${author})`); }
     else if (lineageCommits.has(recorded.commit)) { rev.authorshipEvidence = authorshipSeal(id, hash, author, lineage); outcome = "verified"; }
-    // lost-commit@1: the recorded commit exists nowhere (its branch was closed or squashed away), the history's author is the same,
-    // and the content was produced in the history: the record is re-pointed to the producing commit and the old one kept in
-    // authorshipHistory. A recorded commit that exists but did not produce the content still refuses the approval.
-    else if (rev.status === "approved" && !commitExists(recorded.commit) && t?.commit) {
-      discrepancies.push(`recorded commit ${recorded.commit.slice(0, 8)} no longer exists (closed or squashed branch); re-attributed to ${t.commit.slice(0, 8)}, same author`);
-      (rev.authorshipHistory ??= []).push({ ...recorded, replaced: "commit no longer exists (lost-commit@1)", asOf: head });
-      rev.authorship = { author, commit: t.commit }; rev.authorshipEvidence = authorshipSeal(id, hash, author, lineage); outcome = "re-attributed";
-    }
     else if (rev.status === "approved") { discrepancies.push(`recorded commit ${recorded.commit.slice(0, 8)} did not produce this content`); unresolve(`recorded commit ${recorded.commit.slice(0, 8)} did not produce this content, and an approval is bound to it`); }
     else {
       discrepancies.push(`recorded commit ${recorded.commit.slice(0, 8)} did not produce this content; re-attributed to ${t!.commit!.slice(0, 8)}`);
