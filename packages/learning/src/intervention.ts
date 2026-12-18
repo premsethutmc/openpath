@@ -1,6 +1,6 @@
 import { teachingScopeFor } from "./teaching-presentation";
 import { internalTopicDemonstration, topicReferral } from "./explanation-review";
-import { alignmentActive, followupCompatible, methodCompatibility, qualifiedFollowup } from "./method-alignment";
+import { alignmentActive, alignmentEntry, followupCompatible, methodCompatibility, qualifiedFollowup } from "./method-alignment";
 import { taughtExposureKeys } from "./teaching-exposure";
 /**
  * The unified learning module (Explore → Strategy → Chapter → Practise → Verify) and prerequisite recovery.
@@ -375,7 +375,10 @@ export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords
   // operation-first@1: a lesson written for exactly the step that went wrong (the worked subtraction of a negative, the worked column
   // addition) comes before a general one that also shows it (the tokens lesson works subtractions of negatives too)
   const forStep = (s: Strategy) => Number(!(OPERATION_ONLY.has(s.id) && !!stepKey && fitsArithmeticStep(m, s, stepKey)));
-  return (inGrade.length ? inGrade : usable).sort((a, b) => specific(a) - specific(b) || forStep(a) - forStep(b) || relevant(a) - relevant(b) || Number(a.kind !== kind) - Number(b.kind !== kind) || needState(a) - needState(b) || m.strategies.indexOf(a) - m.strategies.indexOf(b));
+  // method-first@1 (pythagoras-reconstruction): where the module's lessons carry method maps, one that teaches the method of the
+  // question last got wrong comes before one that does not (a triple-rule slip gets "Spot a triple", not the shorter-side lesson)
+  const teachesIt = (s: Strategy) => Number(!(lastWrong && alignmentEntry(m, s) && methodCompatibility(m, s, lastWrong.questionId).status === "covered"));
+  return (inGrade.length ? inGrade : usable).sort((a, b) => specific(a) - specific(b) || forStep(a) - forStep(b) || relevant(a) - relevant(b) || teachesIt(a) - teachesIt(b) || Number(a.kind !== kind) - Number(b.kind !== kind) || needState(a) - needState(b) || m.strategies.indexOf(a) - m.strategies.indexOf(b));
 }
 /** The operations explicitly explained in the worked method. An inverse
  * representation can fit: the fraction lesson writes eight thirds as 8 ÷ 3.

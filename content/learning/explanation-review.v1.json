@@ -33860,7 +33860,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:7d92f015776676711bf7b926be7886e9acc8dd4ec4ee9919ab1ba237a36eca85"
+     "supersedes": "sha256:7d92f015776676711bf7b926be7886e9acc8dd4ec4ee9919ab1ba237a36eca85",
+     "authorship": {
+      "author": "Claude",
+      "commit": "5642f2dec4d698c937baed75b953d34b050a08a9"
+     }
     }
    ]
   },
@@ -33943,7 +33947,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:63c3a1d5450d9517e56113b75d8fde586d5d5a542f78903510b2320f5be5c8bf"
+     "supersedes": "sha256:63c3a1d5450d9517e56113b75d8fde586d5d5a542f78903510b2320f5be5c8bf",
+     "authorship": {
+      "author": "Claude",
+      "commit": "5642f2dec4d698c937baed75b953d34b050a08a9"
+     }
     }
    ]
   },
@@ -34009,7 +34017,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:a63ad000f54d6d034c848764b9fcf076fec54fd9bdc8a9b9fa305bb0635e8ea7"
+     "supersedes": "sha256:a63ad000f54d6d034c848764b9fcf076fec54fd9bdc8a9b9fa305bb0635e8ea7",
+     "authorship": {
+      "author": "Claude",
+      "commit": "5642f2dec4d698c937baed75b953d34b050a08a9"
+     }
     }
    ]
   },
@@ -34163,7 +34175,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:37df0a7d9446710c80d1b62a2d3b0925f9ed9660d7f612666f23bac935399634"
+     "supersedes": "sha256:37df0a7d9446710c80d1b62a2d3b0925f9ed9660d7f612666f23bac935399634",
+     "authorship": {
+      "author": "Claude",
+      "commit": "aa9674bc08bea1f9e856484332ca2c1c4089bd38"
+     }
     }
    ]
   },
@@ -34300,7 +34316,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:5006b90a5721aac5b260a0a7e9ba5f96d26c9442cd0306e50c2508d869b139f0"
+     "supersedes": "sha256:5006b90a5721aac5b260a0a7e9ba5f96d26c9442cd0306e50c2508d869b139f0",
+     "authorship": {
+      "author": "Claude",
+      "commit": "5642f2dec4d698c937baed75b953d34b050a08a9"
+     }
     }
    ]
   },
@@ -34459,7 +34479,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:00c4b0426c58d823d58b2e07cf9d9df78281e9c683197bc1e205efe7d258a289"
+     "supersedes": "sha256:00c4b0426c58d823d58b2e07cf9d9df78281e9c683197bc1e205efe7d258a289",
+     "authorship": {
+      "author": "Claude",
+      "commit": "aa9674bc08bea1f9e856484332ca2c1c4089bd38"
+     }
     }
    ]
   },
