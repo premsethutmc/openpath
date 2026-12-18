@@ -34316,7 +34316,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:5006b90a5721aac5b260a0a7e9ba5f96d26c9442cd0306e50c2508d869b139f0"
+     "supersedes": "sha256:5006b90a5721aac5b260a0a7e9ba5f96d26c9442cd0306e50c2508d869b139f0",
+     "authorship": {
+      "author": "Claude",
+      "commit": "ceab9b13e82a8f9d96fc402bf42e198618e82cd2"
+     }
     }
    ]
   },
