@@ -4,6 +4,46 @@
  "entries": [
   {
    "date": "2026-12-18",
+   "status": "waiting for approval",
+   "title": "Nineteenth independent review: 15 lessons decided, 2 approved and 13 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (2): probability with equally likely outcomes, the 'out of how many?' lesson (8 red out of 18 balls is 4/9) and the mistake lesson (blue balls must be compared with all the balls, not the other balls); in both, the check question catches the mistake. Sent back (13): circle theorems, the step-by-step lesson (its check needs the angle in a semicircle, which it never teaches); triangle proofs, two lessons (one has no practice questions and uses sin, which Class 9 has not met; the other's check is its own example); cones and spheres, two lessons (one is only a skill name and formulas; the mistake lesson never shows the slant height 50 or the right working); irrational numbers, three lessons (one has no practice questions; one gives no reasons for its steps; one's check asks about a step it never teaches); recurring decimals, three lessons (the working that gives 237 and 245 is skipped, and the mistake lesson never shows the right working); probability, the 'what it uses' lesson (only skill names and a rule); complementary events, the chapter lesson (no practice questions, and its examples stop before the answers 1/9 and 16/17). Left waiting: trigonometric functions, the 'All, Sin, Tan, Cos' lesson (it has faults, but a test requires this skill's lessons to stay unreviewed); and, as in earlier reviews, rows whose state a test fixes or whose writer the tool cannot confirm. No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "Probability, equally likely outcomes: two approved, one sent back",
+     "href": "/year/#try-skill=MATH.probability.classical"
+    },
+    {
+     "label": "Circle theorems: step by step (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.circle-theorems"
+    },
+    {
+     "label": "Triangle proofs: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.triangle-proof"
+    },
+    {
+     "label": "Cones and spheres: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.cones-spheres"
+    },
+    {
+     "label": "Irrational numbers: three lessons (sent back)",
+     "href": "/year/#try-skill=MATH.number.irrationality-proofs"
+    },
+    {
+     "label": "Recurring decimals as fractions: three lessons (sent back)",
+     "href": "/year/#try-skill=MATH.number.real-numbers"
+    },
+    {
+     "label": "Complementary events: the chapter lesson (sent back)",
+     "href": "/year/#try-skill=MATH.probability.complements"
+    },
+    {
+     "label": "All changes",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
    "status": "live",
    "title": "Eighteenth independent review: 12 lessons sent back, none approved",
    "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Sent back (12): GCD of polynomials, three lessons (one is only a skill name and a rule, the mistake lesson never shows the factorisations, and the 'shared zero' lesson never finds a zero); rational expressions, one lesson (only a skill name and a rule); distance between two points, six lessons across two skills (no practice questions on the chapter lesson, the surd step √125 = 5√5 is never shown, the triangle lesson says to count on a grid that the picture does not show, and three lessons are only skill names and a rule); circle theorems, two lessons (only a rule; the mistake lesson never says why the angle in a semicircle is 90°, and its questions are about a different fact). Left waiting: two dice, the lesson that every order counts, and adding with a carry, the lesson on what it uses (both read correctly and would be approved, but tests still require these skills' lessons to stay unapproved); trigonometric identities, the reciprocal-pair lesson (it has faults, but a test uses it as a fixture, so a decision on it breaks the tests); trigonometric ratios and direct proportion, the mistake lessons (the review tool could not confirm who wrote them); the geometric progression lessons are held by a separate test too.",
