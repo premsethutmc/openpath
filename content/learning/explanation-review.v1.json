@@ -13286,22 +13286,42 @@
    "revisions": [
     {
      "contentHash": "sha256:ee9ed1cf6ca17a2604aa9f21f0921516664315751934fdfb7b1b7ef51f0cfb6a",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.642Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T10:17:43.252Z",
+      "note": "Maths correct: guided x² − 3x + 2 = (x − 1)(x − 2), x² + x − 2 = (x + 2)(x − 1), GCD x − 1; check x² − 1 = (x − 1)(x + 1), x² + 6x + 5 = (x + 1)(x + 5), GCD x + 1. Faults (standards 3, 4, 5): the lesson is a skill name and one method sentence: no worked factorisation and no reason why the shared factors make the GCD; the guided question is the original question itself; no slip is named, so the check cannot show one was unlearnt; 'If a step is slow, practise that skill first' is advice for a teacher.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: guided x² − 3x + 2 = (x − 1)(x − 2), x² + x − 2 = (x + 2)(x − 1), GCD x − 1; check x² − 1 = (x − 1)(x + 1), x² + 6x + 5 = (x + 1)(x + 5), GCD x + 1. Faults (standards 3, 4, 5): the lesson is a skill name and one method sentence: no worked factorisation and no reason why the shared factors make the GCD; the guided question is the original question itself; no slip is named, so the check cannot show one was unlearnt; 'If a step is slow, practise that skill first' is advice for a teacher."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:102fcd9fe3564ee91a2f17bb059323d41ceaa4a88aa93e65a1f55d2c08391143"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:f37daec72d1f170e6768f9602df2bee48fa1c720b2416e65c69039faa9bd377a"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T10:17:43.252Z",
+     "reviewerSession": "session_014AeEbVKMhwpZqhN1Fsuxga"
     }
    ]
   },
@@ -13331,15 +13351,18 @@
     },
     {
      "contentHash": "sha256:30445c8a4e8a5059942e4d8d86b8821aba4cb2cc63e31a94affcdea8be91256d",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.254Z",
-      "note": "content changed: the decision on sha256:2132d2cd9aec (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T10:17:46.801Z",
+      "note": "Maths correct: x² − 10x + 24 = (x − 4)(x − 6), x² − 3x − 4 = (x − 4)(x + 1), GCD x − 4, and x − 6 divides only the first; guided (x − 1)(x − 2) and (x + 3)(x − 1) give x − 1; check (x − 1)(x − 2) and (x − 1)(x + 1) give x − 1 (C), and the warned slip (a factor of one only) is x − 2 (D) or x + 1 (B), so it is caught. Fault (standard 3): the right working is never shown: neither factorisation is written, so 'Not x − 6, but x − 4' is unexplained and the child does not see that x − 4 is in both.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: x² − 10x + 24 = (x − 4)(x − 6), x² − 3x − 4 = (x − 4)(x + 1), GCD x − 4, and x − 6 divides only the first; guided (x − 1)(x − 2) and (x + 3)(x − 1) give x − 1; check (x − 1)(x − 2) and (x − 1)(x + 1) give x − 1 (C), and the warned slip (a factor of one only) is x − 2 (D) or x + 1 (B), so it is caught. Fault (standard 3): the right working is never shown: neither factorisation is written, so 'Not x − 6, but x − 4' is unexplained and the child does not see that x − 4 is in both."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -13347,7 +13370,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:64c151c2a62be68d61e5810f6121ced89b814661706cc5cd72a2758c9c2b64c9"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:1fde290c6045941dae76c99d43d52e57b5f2f267179a9678298eb5dda9939c8b"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T10:17:46.801Z",
+     "reviewerSession": "session_014AeEbVKMhwpZqhN1Fsuxga"
     }
    ]
   },
@@ -13453,22 +13494,42 @@
    "revisions": [
     {
      "contentHash": "sha256:8c13c1cdf8a9ac38307ba48ad7c89dd7f33a713c42a11be85a786324169c1300",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.638Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T10:17:49.328Z",
+      "note": "Maths correct: x² − x − 2 = (x − 2)(x + 1), x² + x − 6 = (x − 2)(x + 3), GCD x − 2; guided (x − 4)(x − 6) and (x − 4)(x + 3) give x − 4; check (x + 6)(x − 4) and (x + 6)(x + 2) give x + 6 (A). Faults (standards 3 and 4): the lesson is titled 'Look for a shared zero' but the worked example only factorises; it never finds the shared zero (x = 2: 4 − 2 − 2 = 0 and 4 + 2 − 6 = 0) or turns it into the factor x − 2, so the idea it names is not shown; no slip is named (for example the sign: zero −6 gives x + 6, not x − 6), so the check cannot show one was unlearnt.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: x² − x − 2 = (x − 2)(x + 1), x² + x − 6 = (x − 2)(x + 3), GCD x − 2; guided (x − 4)(x − 6) and (x − 4)(x + 3) give x − 4; check (x + 6)(x − 4) and (x + 6)(x + 2) give x + 6 (A). Faults (standards 3 and 4): the lesson is titled 'Look for a shared zero' but the worked example only factorises; it never finds the shared zero (x = 2: 4 − 2 − 2 = 0 and 4 + 2 − 6 = 0) or turns it into the factor x − 2, so the idea it names is not shown; no slip is named (for example the sign: zero −6 gives x + 6, not x − 6), so the check cannot show one was unlearnt."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:43f1d4c32551829b340789bc629d8dd33942006770b4a3509f797fb2d6812145"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:e0c77936de802edfbf619193b27f60bc77a85e76d50a242157f2af091e4df24e"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T10:17:49.328Z",
+     "reviewerSession": "session_014AeEbVKMhwpZqhN1Fsuxga"
     }
    ]
   },
@@ -16246,22 +16307,42 @@
    "revisions": [
     {
      "contentHash": "sha256:0f8336a74bec34758c403b3941f23e0c0a085342117d8d9eccff414efcfdd9a2",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.646Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T10:17:52.158Z",
+      "note": "Maths correct: guided (x + 4)(x − 3) / ((x − 3)(x − 5)) = (x + 4)/(x − 5), (4, −5); check (x + 2)(x + 6) / ((x + 2)(x + 4)) = (x + 6)/(x + 4), (6, 4). Faults (standards 3, 4, 5): a skill name and one method sentence: no worked example and no reason why a common bracket may be cancelled (it divides to 1); the guided question is the original question itself; no slip is named (for example cancelling single terms), so the check cannot show one was unlearnt; 'If a step is slow, practise that skill first' is advice for a teacher.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: guided (x + 4)(x − 3) / ((x − 3)(x − 5)) = (x + 4)/(x − 5), (4, −5); check (x + 2)(x + 6) / ((x + 2)(x + 4)) = (x + 6)/(x + 4), (6, 4). Faults (standards 3, 4, 5): a skill name and one method sentence: no worked example and no reason why a common bracket may be cancelled (it divides to 1); the guided question is the original question itself; no slip is named (for example cancelling single terms), so the check cannot show one was unlearnt; 'If a step is slow, practise that skill first' is advice for a teacher."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:bc98ff67786ba4f1602de8b2145b3893a2a895d0891d6d8d84df40bac8c3c6cd"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:462ab56d7a7781ca5ce9bd033ee992f03c0926c653a2bf10aee8c0fc2f9c95d7"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T10:17:52.158Z",
+     "reviewerSession": "session_014AeEbVKMhwpZqhN1Fsuxga"
     }
    ]
   },
@@ -25506,15 +25587,18 @@
     },
     {
      "contentHash": "sha256:4de36073d8d91c41a6e4ad912ab37434cb829adaa6835e082da4e673483f0afb",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-29T19:26:15.711Z",
-      "note": "content changed: the decision on sha256:6eb7115ad1b9 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T10:18:57.833Z",
+      "note": "Maths correct: across 2, up 5, 4 + 25 = 29, √29; midpoint of (−4, 3), (6, 3) is (1, 3); D = A + C − B = (0, −2), midpoints of AC and BD both (−3/2, −5/2); AB² = 20, BC² = 68, CA² = 16, none equal and 20 + 16 ≠ 68. Faults: (standard 4) no guided or check question (both not found); (standard 3) the parallelogram screen jumps to 'D = (0, −2)' without the working (−2 + (−1) − (−3) = 0, −2 + (−3) − (−3) = −2), and the distance example ends '√29 = √29' with no word on why 29 cannot be simplified; 'Across: 3 − (1)' writes a needless bracket. Teaching-contract check: not-checked.",
+      "ref": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: across 2, up 5, 4 + 25 = 29, √29; midpoint of (−4, 3), (6, 3) is (1, 3); D = A + C − B = (0, −2), midpoints of AC and BD both (−3/2, −5/2); AB² = 20, BC² = 68, CA² = 16, none equal and 20 + 16 ≠ 68. Faults: (standard 4) no guided or check question (both not found); (standard 3) the parallelogram screen jumps to 'D = (0, −2)' without the working (−2 + (−1) − (−3) = 0, −2 + (−3) − (−3) = −2), and the distance example ends '√29 = √29' with no word on why 29 cannot be simplified; 'Across: 3 − (1)' writes a needless bracket. Teaching-contract check: not-checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -25522,7 +25606,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:88b236515b189dbe194fd0f4e91006d666fe37ede8a44afc68a18932a82fec97"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:39c77248c359aa7cfc3a9e66aeea5beaa6974af6bf8768d2ea7d2a255c667c07"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T10:18:57.833Z",
+     "reviewerSession": "session_014AeEbVKMhwpZqhN1Fsuxga"
     }
    ]
   },
@@ -25537,22 +25639,42 @@
    "revisions": [
     {
      "contentHash": "sha256:d6dc4983caa6afd71dbfcef153ad7ff17701e4ff07347c60dfba898da5fa6a7b",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.679Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T10:19:00.812Z",
+      "note": "Maths correct: guided A(0, −4), B(5, 6): 5² + 10² = 125, √125 = 5√5; check A(−1, 6), B(0, 5): 1 + 1 = 2, √2. Faults (standards 3, 4, 5): three skill names and one method sentence: no worked example and no reason why the formula works (AB is the hypotenuse); the guided question is the original question itself; no slip is named, so the check cannot show one was unlearnt; 'If a step is slow, practise that skill first' is advice for a teacher.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: guided A(0, −4), B(5, 6): 5² + 10² = 125, √125 = 5√5; check A(−1, 6), B(0, 5): 1 + 1 = 2, √2. Faults (standards 3, 4, 5): three skill names and one method sentence: no worked example and no reason why the formula works (AB is the hypotenuse); the guided question is the original question itself; no slip is named, so the check cannot show one was unlearnt; 'If a step is slow, practise that skill first' is advice for a teacher."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:99341f03960cd207e6c4e8a83c4c969f6b55298f8f7366e30876e8b81d745420"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:8a88b607ae25913e7d6f9bcd4db34950e1b0daa645f9b15d09817f0637a82c9f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T10:19:00.812Z",
+     "reviewerSession": "session_014AeEbVKMhwpZqhN1Fsuxga"
     }
    ]
   },
@@ -25582,15 +25704,18 @@
     },
     {
      "contentHash": "sha256:a243b32eca24e84a03756bc4eb5ed68005e3ea053dd4d5e5035234ee879be519",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.283Z",
-      "note": "content changed: the decision on sha256:a4045c003fa1 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T10:19:04.596Z",
+      "note": "Maths correct: A(2, 1), B(6, −3): across 4, down 4, 16 + 16 = 32, √32 = 4√2, and the slip 4 + 4 = 8; guided 7² + 4² = 65, √65; check 10² + 4² = 116, √116 = 2√29 (B), and the warned adding slip gives 14 (C), so the check catches it. Fault (standard 3): the right working is never shown: no 4² + 4² = 32 and no √32 = √16 × √2 = 4√2, so 'Not 8, but 4√2' is unexplained.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: A(2, 1), B(6, −3): across 4, down 4, 16 + 16 = 32, √32 = 4√2, and the slip 4 + 4 = 8; guided 7² + 4² = 65, √65; check 10² + 4² = 116, √116 = 2√29 (B), and the warned adding slip gives 14 (C), so the check catches it. Fault (standard 3): the right working is never shown: no 4² + 4² = 32 and no √32 = √16 × √2 = 4√2, so 'Not 8, but 4√2' is unexplained."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -25598,7 +25723,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:d7fcfaaa4af82b6a67ef96cb450c8103ea30bf3772b5f955d0f947348ab41082"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:bcbeeb3e875ba4ac5c75997acb9f6084a41c417aba0165680fe37e33dc8f0102"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T10:19:04.596Z",
+     "reviewerSession": "session_014AeEbVKMhwpZqhN1Fsuxga"
     }
    ]
   },
@@ -25628,15 +25771,18 @@
     },
     {
      "contentHash": "sha256:28e4085eb333d346b8f09c68670f58ea63dd013db5df9c6104494c47398a3eb9",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-29T19:26:15.709Z",
-      "note": "content changed: the decision on sha256:22d4847a2718 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T10:19:08.124Z",
+      "note": "Maths correct: across −2 − (−4) = 2, up 6 − 2 = 4, 4 + 16 = 20, √20 = 2√5; guided 5² + 7² = 74, √74; check 4² + 8² = 80, √80 = 4√5 (A). Faults: (standard 1) the text says 'Count the two sides on the grid', but the picture is a right triangle with sides 2, 4 and AB and no grid or points A and B, so there is nothing to count; (standard 3) √20 = 2√5 is not shown (√20 = √4 × √5 = 2√5), the step the answer form needs; (standard 4) no slip is named, so the check cannot show one was unlearnt; 'Up: 6 − (2)' writes a needless bracket.",
+      "ref": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: across −2 − (−4) = 2, up 6 − 2 = 4, 4 + 16 = 20, √20 = 2√5; guided 5² + 7² = 74, √74; check 4² + 8² = 80, √80 = 4√5 (A). Faults: (standard 1) the text says 'Count the two sides on the grid', but the picture is a right triangle with sides 2, 4 and AB and no grid or points A and B, so there is nothing to count; (standard 3) √20 = 2√5 is not shown (√20 = √4 × √5 = 2√5), the step the answer form needs; (standard 4) no slip is named, so the check cannot show one was unlearnt; 'Up: 6 − (2)' writes a needless bracket."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -25644,7 +25790,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:dfff6adbf9b9bf30b243e06061d9e2027a23e897f654382a4fc83d8494c634d4"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:c0ba5f2434cc154983452df165074e11d01583a89e0197280af6b02d1b820abe"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T10:19:08.124Z",
+     "reviewerSession": "session_014AeEbVKMhwpZqhN1Fsuxga"
     }
    ]
   },
@@ -25674,15 +25838,18 @@
     },
     {
      "contentHash": "sha256:43ae96379fbc9117c601ee8862746a9f26f1fcafcb3c812a8f4d1c545ae92ecf",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-29T19:26:15.708Z",
-      "note": "content changed: the decision on sha256:cc57815af951 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T10:19:11.297Z",
+      "note": "Maths correct: across 5, up 10, 25 + 100 = 125, √125 = 5√5; guided 12² + 7² = 193, √193; check 2² + 1² = 5, √5. Faults (standards 3 and 4): it never says why squaring, adding and taking the root gives the distance (AB is the hypotenuse of the across-and-up right triangle); √125 = 5√5 is not shown (√125 = √25 × √5); no slip is named, and the check (√5) needs no simplifying, so it does not test the surd step the lesson asks for.",
+      "ref": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: across 5, up 10, 25 + 100 = 125, √125 = 5√5; guided 12² + 7² = 193, √193; check 2² + 1² = 5, √5. Faults (standards 3 and 4): it never says why squaring, adding and taking the root gives the distance (AB is the hypotenuse of the across-and-up right triangle); √125 = 5√5 is not shown (√125 = √25 × √5); no slip is named, and the check (√5) needs no simplifying, so it does not test the surd step the lesson asks for."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -25690,7 +25857,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:b648785008c3ff5ac48e647a390e0db66cc151e3cbfcd8c48553c102faea6d36"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:9ff2debfab82051510117c4aa177c3b8c6e93bbe6a990ee7be2601feca3f4d1f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T10:19:11.297Z",
+     "reviewerSession": "session_014AeEbVKMhwpZqhN1Fsuxga"
     }
    ]
   },
@@ -25814,15 +25999,18 @@
     },
     {
      "contentHash": "sha256:a35641b7f16b8cd92282f37d7e76832965ca830907aef360110800a93f7fb4b0",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-30T16:14:10.308Z",
-      "note": "content changed: the decision on sha256:1d990a9c6cbc (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T10:19:36.263Z",
+      "note": "Maths correct: guided (−2, 4), (4, −4): 6² + 8² = 100, distance 10; check (−2, 6), (1, 2): 3² + 4² = 25, distance 5. Faults (standards 3, 4, 5): three skill names and one method sentence: no worked example and no reason why the method works (the distance is the hypotenuse); the guided question is the original question itself; no slip is named, so the check cannot show one was unlearnt; 'If a step is slow, practise that skill first' is advice for a teacher.",
+      "ref": "a9c2e0c0bb60584978c7784e515169ccffdc24f8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: guided (−2, 4), (4, −4): 6² + 8² = 100, distance 10; check (−2, 6), (1, 2): 3² + 4² = 25, distance 5. Faults (standards 3, 4, 5): three skill names and one method sentence: no worked example and no reason why the method works (the distance is the hypotenuse); the guided question is the original question itself; no slip is named, so the check cannot show one was unlearnt; 'If a step is slow, practise that skill first' is advice for a teacher."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -25830,7 +26018,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "a9c2e0c0bb60584978c7784e515169ccffdc24f8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c8ef3a19fba0c99959886e4226ec5d007adcbcb7a2b6312ab1bc43e50e3e1f3d"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXv5KQcppsmiVBA7Jx",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:1d408a9f4fe539e9a91086022743b70269e2e105eca70b4a3260216cc2c42d4e"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T10:19:36.263Z",
+     "reviewerSession": "session_014AeEbVKMhwpZqhN1Fsuxga"
     }
    ]
   },
@@ -30190,22 +30396,42 @@
    "revisions": [
     {
      "contentHash": "sha256:091c9f09ee7ce64c61000081ef3c4810d640687ae52c89a2b9e84059e53d56f4",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.684Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T10:23:20.034Z",
+      "note": "Maths correct: guided 180° − 116° = 64°; check 180° − 114° = 66°. Faults (standards 3, 4, 5): a skill name and one method sentence: no worked example, and it never names or explains the fact these questions use (opposite angles of a cyclic quadrilateral add to 180°); the guided question is the original question itself; no slip is named, so the check cannot show one was unlearnt; '(×2, ÷2, 180° − , 90° − )' is a code, not a sentence for Class 9, and 'If a step is slow, practise that skill first' is advice for a teacher.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: guided 180° − 116° = 64°; check 180° − 114° = 66°. Faults (standards 3, 4, 5): a skill name and one method sentence: no worked example, and it never names or explains the fact these questions use (opposite angles of a cyclic quadrilateral add to 180°); the guided question is the original question itself; no slip is named, so the check cannot show one was unlearnt; '(×2, ÷2, 180° − , 90° − )' is a code, not a sentence for Class 9, and 'If a step is slow, practise that skill first' is advice for a teacher."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:7e3ed3a82d7b925aa44f5f6d39d3bf02365af4c79e5b33137722c722e7768433"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:0c6b5158a40174ff50d94edd98a0706d8392c5d64b7a8b9466645c5d144010e7"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T10:23:20.034Z",
+     "reviewerSession": "session_014AeEbVKMhwpZqhN1Fsuxga"
     }
    ]
   },
@@ -30343,15 +30569,18 @@
     },
     {
      "contentHash": "sha256:cd8d62c37837bca1d7227533d2aec8f678fd679ff035ec7d378b9ae187ade3a6",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.286Z",
-      "note": "content changed: the decision on sha256:ffef3d06cdb7 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T10:23:23.335Z",
+      "note": "Maths correct: angle in a semicircle ∠ACB = 90°, so ∠CBA = 180° − 90° − 18° = 72°; guided 180° − 117° = 63°; check 180° − 115° = 65° (C). Faults: (standard 3) the right working is never shown: it does not say that ∠ACB = 90° because AB is a diameter, or write 180° − 90° − 18° = 72°, so 'Not 18, but 72' is unexplained; (standard 4) the guided and check questions are about a cyclic quadrilateral (opposite angles add to 180°), not the angle in a semicircle the lesson is about, so passing them does not show the warned slip (taking ∠CAB = ∠CBA) was unlearnt.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: angle in a semicircle ∠ACB = 90°, so ∠CBA = 180° − 90° − 18° = 72°; guided 180° − 117° = 63°; check 180° − 115° = 65° (C). Faults: (standard 3) the right working is never shown: it does not say that ∠ACB = 90° because AB is a diameter, or write 180° − 90° − 18° = 72°, so 'Not 18, but 72' is unexplained; (standard 4) the guided and check questions are about a cyclic quadrilateral (opposite angles add to 180°), not the angle in a semicircle the lesson is about, so passing them does not show the warned slip (taking ∠CAB = ∠CBA) was unlearnt."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -30359,7 +30588,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:0cb3ff8d0376e09b6cf8c2b764275d27b8c4fcc0ef06b9dfee1b021eedab2489"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:48b144eb369718d41f518309532a0a2749d2fbafa5e355782b6e1da4745399f0"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T10:23:23.335Z",
+     "reviewerSession": "session_014AeEbVKMhwpZqhN1Fsuxga"
     }
    ]
   },
@@ -73262,22 +73509,41 @@
    "revisions": [
     {
      "contentHash": "sha256:47747424c03a6b5b018f04051eadd36dafa3b24aaed1c81309db7595b09afa42",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-04T09:35:10.039Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T10:17:40.615Z",
+      "note": "Read both screens and the 6 × 6 sum table (figure-marks table; every cell is row + column). Maths recomputed: totals of 9 in order (3, 6), (4, 5), (5, 4), (6, 3): 4 of 6 × 6 = 36, 4/36 = 1/9. Guided spinners 1–5, total 9: (4, 5), (5, 4), 2/25 (C); check dice total 3: (1, 2), (2, 1), 2/36 = 1/18; the warned slip (counting 1 and 2 once) gives 1/36, so the check catches it and is not a screen's example. Says why order counts (red 3, blue 6 differs from red 6, blue 3). Class 6 language.",
+      "ref": "407853ab5c7cef7c066dec4d76e31438dedd562b"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "407853ab5c7cef7c066dec4d76e31438dedd562b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:88e1605e3f1ea71d92a4661525faf69d1479cc31bdc566dbe98d38cd48d86a6d"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy"
+      ],
+      "complete": true,
+      "digest": "sha256:95c4e9a1a15b7ad949e3f115f77c971f0fe3a3e468732013f0bc1a818900d3cc"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T10:17:40.615Z",
+     "reviewerSession": "session_014AeEbVKMhwpZqhN1Fsuxga",
+     "approvalDigest": "sha256:911a0dbfacb93caed9d2e5dab605f53b8530b06881794aff294131d72f961309"
     }
    ]
   },
@@ -89089,22 +89355,41 @@
    "revisions": [
     {
      "contentHash": "sha256:196bc6be277112343c5775a5ee5a86839c9015c6a3b562a13b2615355a1e0d47",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:09.813Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T10:15:00.886Z",
+      "note": "Maths correct: (sec θ + tan θ)(sec θ − tan θ) = sec²θ − tan²θ = 1; guided sec θ − tan θ = 3/7, 2 tan θ = 7/3 − 3/7 = 40/21, tan θ = 20/21; check cosec θ − cot θ = 1/6, 2 cosec θ = 6 + 1/6 = 37/6, cosec θ = 37/12 (D). Faults (standards 3 and 4): one sentence and no worked example: the original question (sec θ + tan θ = 2, so sec θ − tan θ = 1/2) is never worked, and the step both the guided and the check need (add or subtract the two equations to find one function) is never taught; it does not say why sec²θ − tan²θ = 1 (divide sin²θ + cos²θ = 1 by cos²θ); no slip is named, so the check cannot show one was unlearnt.",
+      "ref": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: (sec θ + tan θ)(sec θ − tan θ) = sec²θ − tan²θ = 1; guided sec θ − tan θ = 3/7, 2 tan θ = 7/3 − 3/7 = 40/21, tan θ = 20/21; check cosec θ − cot θ = 1/6, 2 cosec θ = 6 + 1/6 = 37/6, cosec θ = 37/12 (D). Faults (standards 3 and 4): one sentence and no worked example: the original question (sec θ + tan θ = 2, so sec θ − tan θ = 1/2) is never worked, and the step both the guided and the check need (add or subtract the two equations to find one function) is never taught; it does not say why sec²θ − tan²θ = 1 (divide sin²θ + cos²θ = 1 by cos²θ); no slip is named, so the check cannot show one was unlearnt."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:1410a4051ff29398fefa15b5c57ce5f172f582f192af0bbdf8296d3cc7f4d96b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTN2thT566y23xBshs"
+      ],
+      "complete": true,
+      "digest": "sha256:4aa9a8f508f4deca28f048432fdab6eddea08baf755cb43f48ef8da7cbc5c148"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T10:15:00.886Z",
+     "reviewerSession": "session_014AeEbVKMhwpZqhN1Fsuxga"
     }
    ]
   },
