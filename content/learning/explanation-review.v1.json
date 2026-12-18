@@ -3266,23 +3266,44 @@
     },
     {
      "contentHash": "sha256:137f4aebf60181e96d789bf44d137dd8bf4a992c2e5f24a72e166a3574087507",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-10T05:23:01.205Z",
-      "note": "content changed: the decision on sha256:a1bb8e911edb (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T19:31:53.767Z",
+      "note": "Read every line. Recomputed: f(−3) = 3 × (−3) + 3 = −6, g(−6) = 36 − 4 = 32; guided (f ∘ g)(1): g(1) = 4, f(4) = 10; check (f ∘ g)(0): g(0) = −3, f(−3) = −5 (B). It teaches the order (the function nearest the bracket goes first) with the machine picture in words and a full worked example. The check is fresh (different functions, f ∘ g at 0) and the wrong-order slip gives f(0) = −2, g(−2) = 1, which is option C, so it is caught. Language suits Class 10; no drawing.",
+      "ref": "98b56c6efd240c3a7c0cb2193870155f6164f538"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:a1bb8e911edb83a50b38165318d8ed32bae8915837e892aa646bcef8ec79dfd3",
      "authorship": {
       "author": "Claude",
       "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:230f88068b0173555ffad57eeadc9913cc2c3d2962c994bf4753a6e3d7856e88"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:8db6da1e18b87578cfd621f6549a0653f6552eb2ca6f9274be6b6fb9678ffd90"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T19:31:53.767Z",
+     "reviewerSession": "session_014AeEbWoAKF4ccjgogdjiAW",
+     "approvalDigest": "sha256:9429a879a4a9bceb43195d1c0336bf70227fe6259ea4e44d036b3f32438e00fc"
     }
    ]
   },
@@ -3297,22 +3318,42 @@
    "revisions": [
     {
      "contentHash": "sha256:3752b92f57aa96cf5e472093cf7437c23317a68ad071162a43154daec0ab03fb",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.647Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T19:31:59.575Z",
+      "note": "Read every line. Recomputed: f(−3) = −10, g(−10) = 104; wrong order g(−3) = 13, f(13) = 22 (the stated slip); guided f(−2) = 2, g(2) = 5; check (f ∘ g)(3): g(3) = 14, f(14) = −57 (B). It names the slip and why ((g ∘ f)(x) means g(f(x))). The check is fresh (other functions, f ∘ g) and the wrong-order slip gives f(3) = −13, g(−13) = 174, which is option D, so it is caught.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:636250ba48070582749342ded925f3738da08f6ba17b2966860ecfc59604afba"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:ad302daf56cf17a29552a4db95356e122bc345ce35485f948a188e84f95e3849"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T19:31:59.575Z",
+     "reviewerSession": "session_014AeEbWoAKF4ccjgogdjiAW",
+     "approvalDigest": "sha256:e596a5dc68edfcc147b5dfb2a12bb7362fe4098c21edc10e8f0c16803e08214d"
     }
    ]
   },
@@ -3342,15 +3383,18 @@
     },
     {
      "contentHash": "sha256:514b1b39ef88fe36522185dde98cb7dd12a421baf102908f1f92f656acc9a840",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-10T05:23:01.205Z",
-      "note": "content changed: the decision on sha256:681bd974092b (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T19:32:05.777Z",
+      "note": "\"Inner function\" is never defined: the lesson never says that (g ∘ f)(x) means g(f(x)), so the child is not told why f is found first, only that it is. Numbers right: f(1) = −1 + 5 = 4, g(4) = 16 − 6 = 10; guided f(−1) = 4, g(4) = 20; check f(0) = −1, g(−1) = 3.",
+      "ref": "98b56c6efd240c3a7c0cb2193870155f6164f538"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "\"Inner function\" is never defined: the lesson never says that (g ∘ f)(x) means g(f(x)), so the child is not told why f is found first, only that it is. Numbers right: f(1) = −1 + 5 = 4, g(4) = 16 − 6 = 10; guided f(−1) = 4, g(4) = 20; check f(0) = −1, g(−1) = 3."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -3358,7 +3402,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:028cd27f01c094c17412c6d2f79f401b5e4dd7aad99e9e029367439d798e6a48"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:36eb09a6cd44ebc1f20f5044f851bbd60b3c4aeac75b3605b51fbf5d65da5923"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T19:32:05.777Z",
+     "reviewerSession": "session_014AeEbWoAKF4ccjgogdjiAW"
     }
    ]
   },
@@ -3624,15 +3686,18 @@
     },
     {
      "contentHash": "sha256:bd887657f7554071f54f193cdefd750e64e4e8b33c6cee0e2d297c1b7d28fa40",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-10T17:22:47.961Z",
-      "note": "content changed: the decision on sha256:2b4d6eca1529 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T19:32:46.889Z",
+      "note": "No guided or check question (both not found), so nothing checks what the lesson teaches. On the one-one/onto screen \"the vertex is at x = −b ÷ 2\" is wrong as a rule (it is −b ÷ (2a); it only works here because a = 1) and the vertex is found twice in the wrong order; the range screen stops at \"the least value is f(2) = 1\" without writing the range [1, ∞); the relation screen states the answer without counting any images. Numbers right: √(−6x) gives (−∞, 0]; (x − 1)(x − 2) ≥ 0 gives (−∞, 1] ∪ [2, ∞); 3x² − 12x + 13 = 3(x − 2)² + 1; x² − 6x + 15 = (x − 3)² + 6.",
+      "ref": "ae861492beda2e3bc20f134618c06511764373b3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "No guided or check question (both not found), so nothing checks what the lesson teaches. On the one-one/onto screen \"the vertex is at x = −b ÷ 2\" is wrong as a rule (it is −b ÷ (2a); it only works here because a = 1) and the vertex is found twice in the wrong order; the range screen stops at \"the least value is f(2) = 1\" without writing the range [1, ∞); the relation screen states the answer without counting any images. Numbers right: √(−6x) gives (−∞, 0]; (x − 1)(x − 2) ≥ 0 gives (−∞, 1] ∪ [2, ∞); 3x² − 12x + 13 = 3(x − 2)² + 1; x² − 6x + 15 = (x − 3)² + 6."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -3640,7 +3705,28 @@
      "authorship": {
       "author": "Claude",
       "commit": "ae861492beda2e3bc20f134618c06511764373b3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:7c0f99e517005eedd68f40f5c1fe83fcec8da67cc12a0098211226781661ef83"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTN2thT566y23xBshs",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:7954a334e68840b3b21fc620053dc121c57c32f9a3c5797a16ff9aa7bc0b4cbd"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T19:32:46.889Z",
+     "reviewerSession": "session_014AeEbWoAKF4ccjgogdjiAW"
     }
    ]
   },
@@ -3681,22 +3767,41 @@
    "revisions": [
     {
      "contentHash": "sha256:ee576e084279e966f7b064634fc561abff3e43a19e3c1de4b59de4616b280468",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:09.836Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T19:32:52.941Z",
+      "note": "The guided and check questions are quadratics with a negative x² term (−x² − 8x − 12 ≥ 0, −x² − 11x − 30 ≥ 0), but the lesson only says \"factorise first and test one number in each region\": it never works one, never multiplies by −1 with the flip, never factorises or tests a region. Numbers right: −6x ≥ 0 gives x ≤ 0; guided (x + 2)(x + 6) ≤ 0 gives [−6, −2]; check (x + 5)(x + 6) ≤ 0 gives [−6, −5] (D), and the no-flip slip is option A.",
+      "ref": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "The guided and check questions are quadratics with a negative x² term (−x² − 8x − 12 ≥ 0, −x² − 11x − 30 ≥ 0), but the lesson only says \"factorise first and test one number in each region\": it never works one, never multiplies by −1 with the flip, never factorises or tests a region. Numbers right: −6x ≥ 0 gives x ≤ 0; guided (x + 2)(x + 6) ≤ 0 gives [−6, −2]; check (x + 5)(x + 6) ≤ 0 gives [−6, −5] (D), and the no-flip slip is option A."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:4ad2ce73c0303cddf3a788a99cea18cc2bf4978941f45c88dbff8462d650a141"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTN2thT566y23xBshs"
+      ],
+      "complete": true,
+      "digest": "sha256:120565f365b0b7e4d1d460a6b8767539eb14299ee5af18faf97d81a8a2b4f08a"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T19:32:52.941Z",
+     "reviewerSession": "session_014AeEbWoAKF4ccjgogdjiAW"
     }
    ]
   },
@@ -3711,22 +3816,41 @@
    "revisions": [
     {
      "contentHash": "sha256:62ce18c8b86e57ea183ec0289d5ca826053a6ff98520c7de3502948df8669b59",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:09.830Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T19:32:58.222Z",
+      "note": "Only the bracket rule, no example written in interval notation; ∪ is used without saying what it means beyond \"joined\". The guided question needs the roots of x² − 8x + 15 taken out of a denominator, which this lesson does not teach. Numbers right: guided (−∞, 3) ∪ (3, 5) ∪ (5, ∞); check 3x − 6 ≥ 0 gives [2, ∞).",
+      "ref": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Only the bracket rule, no example written in interval notation; ∪ is used without saying what it means beyond \"joined\". The guided question needs the roots of x² − 8x + 15 taken out of a denominator, which this lesson does not teach. Numbers right: guided (−∞, 3) ∪ (3, 5) ∪ (5, ∞); check 3x − 6 ≥ 0 gives [2, ∞)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:f303520f954463328d9771dc5f44dae6810d10c69b8c8e87fd2933d8c7d39547"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTN2thT566y23xBshs"
+      ],
+      "complete": true,
+      "digest": "sha256:c7b9ac28d6aee3a1684d2d522d92fc45cd24df05da5cff62ddf686722c864b14"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T19:32:58.222Z",
+     "reviewerSession": "session_014AeEbWoAKF4ccjgogdjiAW"
     }
    ]
   },
@@ -3888,23 +4012,44 @@
     },
     {
      "contentHash": "sha256:c653edb611bf3dabfaab179451a5a9320630922270c4ea13d5ba956ac8b62576",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:09.825Z",
-      "note": "content changed: the decision on sha256:a0b2e012928d (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T19:33:04.440Z",
+      "note": "Read every line. Recomputed: 3x − 2 ≥ 0 gives x ≥ 2/3, so [2/3, ∞), not (2/3, ∞); guided 3x − 9 ≥ 0 gives [3, ∞); check −x² − 10x − 24 ≥ 0 is (x + 4)(x + 6) ≤ 0, giving [−6, −4] (A). It names the slip and why (√0 = 0 is real, so the end point is in the domain). The check is fresh (a quadratic, taught on this skill's chapter screen) and the open-end slip gives (−6, −4), option D, so it is caught.",
+      "ref": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:a0b2e012928def663485cda6d6cd8bbf2e4fb505aca6afdda6dc69ff728c3e77",
      "authorship": {
       "author": "Claude",
       "commit": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:24d9e3cf36ff633eb4bea9ddd1be0017a8cb34888c378f4885369a1640bf1165"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTN2thT566y23xBshs",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:70dcdd33c152fcbdd4170b08c52c9d48a04514e4059ae1bc3b8adef34165d486"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T19:33:04.440Z",
+     "reviewerSession": "session_014AeEbWoAKF4ccjgogdjiAW",
+     "approvalDigest": "sha256:0654ca0b9e65f9dc6cc2325a64d9d0c3f943231cfdd211c17ed3dafdd9156a39"
     }
    ]
   },
@@ -6430,22 +6575,42 @@
    "revisions": [
     {
      "contentHash": "sha256:242cced3d4531b26b0146ebae2d949194c221eab3b7abcca79bece111c7b741b",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.867Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T19:33:09.725Z",
+      "note": "Only a skill name and a one-line rule: no worked example of solving y = f(x) for x with a fraction, and no reason why swapping the roles gives the inverse. Numbers right: guided y = −5/(2x − 3) gives x = (3y − 5)/(2y), so f⁻¹(x) = (3x − 5)/(2x); check y(x + 4) = −5x + 2 gives x = (2 − 4y)/(y + 5), so f⁻¹(x) = (−4x + 2)/(x + 5).",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Only a skill name and a one-line rule: no worked example of solving y = f(x) for x with a fraction, and no reason why swapping the roles gives the inverse. Numbers right: guided y = −5/(2x − 3) gives x = (3y − 5)/(2y), so f⁻¹(x) = (3x − 5)/(2x); check y(x + 4) = −5x + 2 gives x = (2 − 4y)/(y + 5), so f⁻¹(x) = (−4x + 2)/(x + 5)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:6f9c4be9f22a67d1879ebf69ff017de3d5a3071a64cadf9d87011f45f2188674"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:25d2cff93da728a8d488a6c49f53c537994ecbbfbc2eeb23f4ee18a4e669c740"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T19:33:09.725Z",
+     "reviewerSession": "session_014AeEbWoAKF4ccjgogdjiAW"
     }
    ]
   },
@@ -72268,15 +72433,18 @@
     },
     {
      "contentHash": "sha256:e292fb09dc25bb14545475748fb2b96c7fcc41a5587a0bf51ac79406927639c5",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-22T04:47:49.940Z",
-      "note": "content changed: the decision on sha256:22314bf8ebb4 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T19:28:55.653Z",
+      "note": "Only skill names and a one-line rule (\"add the probabilities you know and take the sum from 1\"): no worked example and no reason why the probabilities of all the outcomes add to 1. Numbers right: guided 1 − 2/17 − 13/17 = 2/17; check 1 − 6/13 − 4/13 = 3/13.",
+      "ref": "948978a6b46143e31922da712fe18da179380568"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Only skill names and a one-line rule (\"add the probabilities you know and take the sum from 1\"): no worked example and no reason why the probabilities of all the outcomes add to 1. Numbers right: guided 1 − 2/17 − 13/17 = 2/17; check 1 − 6/13 − 4/13 = 3/13."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -72284,7 +72452,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "948978a6b46143e31922da712fe18da179380568"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:4678746d3271100beb38e3eeae001ec572984f44308f2cd5a61294a34891d5d2"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:6ec90e927fe8a7e5006205b3189caa1591c91b28f101caf49773ba6bf8805c2c"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T19:28:55.653Z",
+     "reviewerSession": "session_014AeEbWoAKF4ccjgogdjiAW"
     }
    ]
   },
@@ -72346,15 +72532,18 @@
     },
     {
      "contentHash": "sha256:47171810775755b731c3895894e27cf188e113632928b5136e268f6a2419243f",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.319Z",
-      "note": "content changed: the decision on sha256:4080575071cc (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T19:29:49.882Z",
+      "note": "The check does not catch the warned slip: the lesson warns about turning P(win or draw) upside down, but the check's options (8/11, 8/19, 11/19, 18/19) do not include 19/11, the upside-down answer. The lesson also never shows 1/10 + 3/20 = 2/20 + 3/20 = 5/20 = 1/4. Numbers right: 1 − 1/4 = 3/4; guided 1 − 8/11 = 3/11; check 1 − 11/19 = 8/19 (B).",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "The check does not catch the warned slip: the lesson warns about turning P(win or draw) upside down, but the check's options (8/11, 8/19, 11/19, 18/19) do not include 19/11, the upside-down answer. The lesson also never shows 1/10 + 3/20 = 2/20 + 3/20 = 5/20 = 1/4. Numbers right: 1 − 1/4 = 3/4; guided 1 − 8/11 = 3/11; check 1 − 11/19 = 8/19 (B)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -72362,7 +72551,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:8dca1d86fd038936c56a0861ceec4cc6f6443a56ec3c6846a61736a71ab19ec5"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:a5bbffb0f9ad6035c8c47e6c0dcf389db4ed1d42efab02eb8905922525cb81c2"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T19:29:49.882Z",
+     "reviewerSession": "session_014AeEbWoAKF4ccjgogdjiAW"
     }
    ]
   },
@@ -84689,15 +84897,18 @@
     },
     {
      "contentHash": "sha256:45b3634191c714422ee01513de69e00f0f41af42e16e22f46c64a1e0624341d7",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-22T04:47:49.951Z",
-      "note": "content changed: the decision on sha256:e8ca67b48316 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T19:29:55.647Z",
+      "note": "Only skill names and a one-line rule (class mark, Σfx, Σf, divide): no worked example, no table worked through, no reason why each class mark is weighted by its frequency. Numbers right: guided Σfx = 1675, Σf = 67, mean 25; check Σfx = 2700, Σf = 50, mean 54.",
+      "ref": "948978a6b46143e31922da712fe18da179380568"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Only skill names and a one-line rule (class mark, Σfx, Σf, divide): no worked example, no table worked through, no reason why each class mark is weighted by its frequency. Numbers right: guided Σfx = 1675, Σf = 67, mean 25; check Σfx = 2700, Σf = 50, mean 54."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -84705,7 +84916,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "948978a6b46143e31922da712fe18da179380568"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:39a9f7326bbc77d9100d110a2c1789e456c7509b5ab2cb5f95a464e8fb362ca4"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:dc1742d74b7f363cdded3eb236e999d9aaafdd9d83e27b71ba395f8daeae3a6f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T19:29:55.647Z",
+     "reviewerSession": "session_014AeEbWoAKF4ccjgogdjiAW"
     }
    ]
   },
@@ -84735,15 +84964,18 @@
     },
     {
      "contentHash": "sha256:8d5b5a8ebc3d6bfc2536cab0f759ca76d0d4e845d20c856abbb8b0d5851e0cd1",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.329Z",
-      "note": "content changed: the decision on sha256:27b02a19a2e2 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T19:30:02.011Z",
+      "note": "The check does not discriminate: in gen:angmean:3,1,22 the class marks 35, 45, 55, 65, 75 average to 55 without their frequencies, which is also the right mean (Σfx = 2475, Σf = 45, 2475/45 = 55), so the warned slip gives the right answer C. The lesson also never shows the right working for its own example (Σfx = 2880, Σf = 40, 2880/40 = 72). Numbers right: slip 70 (average of 30, 50, 70, 90, 110); guided Σfx = 1550, Σf = 62, mean 25.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "The check does not discriminate: in gen:angmean:3,1,22 the class marks 35, 45, 55, 65, 75 average to 55 without their frequencies, which is also the right mean (Σfx = 2475, Σf = 45, 2475/45 = 55), so the warned slip gives the right answer C. The lesson also never shows the right working for its own example (Σfx = 2880, Σf = 40, 2880/40 = 72). Numbers right: slip 70 (average of 30, 50, 70, 90, 110); guided Σfx = 1550, Σf = 62, mean 25."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -84751,7 +84983,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:80913e4c9da122b76eb165e07fe5b0554ca4975f9790e81c04bbb82266a9bbbb"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:a9030a9955db294ab8c789fd2071365778f0fcadf0e3134df08a9e67bfecd939"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T19:30:02.011Z",
+     "reviewerSession": "session_014AeEbWoAKF4ccjgogdjiAW"
     }
    ]
   },
@@ -89594,22 +89844,41 @@
    "revisions": [
     {
      "contentHash": "sha256:95672ceb13dfbc5a1fe6e7ae7a39f4ac5efef57940a4e90e420a004130b0ebbe",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:09.813Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T19:30:06.922Z",
+      "note": "The halving step comes from nowhere: k is never defined and the lesson never says that sec θ (or cosec θ) is half of k + 1/k because sec θ − tan θ = 1/k. The check (find cos θ from cosec θ + cot θ = 5/3) needs cosec θ = 17/15, cot θ = 8/15 and cos θ = cot θ ÷ cosec θ = 8/17, steps the lesson does not teach. Arithmetic right: 7/3 + 3/7 = 49/21 + 9/21 = 58/21, half is 29/21; guided 3/5; check 8/17 (C).",
+      "ref": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "The halving step comes from nowhere: k is never defined and the lesson never says that sec θ (or cosec θ) is half of k + 1/k because sec θ − tan θ = 1/k. The check (find cos θ from cosec θ + cot θ = 5/3) needs cosec θ = 17/15, cot θ = 8/15 and cos θ = cot θ ÷ cosec θ = 8/17, steps the lesson does not teach. Arithmetic right: 7/3 + 3/7 = 49/21 + 9/21 = 58/21, half is 29/21; guided 3/5; check 8/17 (C)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:b144e810a7763309036a33e4a1fd7b8f2a5c7b63d06a108837ca3bd4676b46d0"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTN2thT566y23xBshs"
+      ],
+      "complete": true,
+      "digest": "sha256:866696a7f4ec1aa2f6be4995a375d7cd4e153a08f1f26e440281276a070f5937"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T19:30:06.922Z",
+     "reviewerSession": "session_014AeEbWoAKF4ccjgogdjiAW"
     },
     {
      "contentHash": "sha256:81ac81283aa7f62ed8ca7092c683e23697183913c8d4a37958537c235818c681",
@@ -89685,15 +89954,18 @@
     },
     {
      "contentHash": "sha256:d464d327154289756e84335023fff0c9dc87d30cf5900dba8d4256b8bd540ba2",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:09.813Z",
-      "note": "content changed: the decision on sha256:99e670b62050 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T19:30:12.125Z",
+      "note": "The check does not catch the warned slip: the lesson warns about turning the ratio upside down, but the check asks for cot θ with options 16/15, 8/15, 17/15, 5/3, which do not include 15/8, the upside-down answer. The lesson also never shows how sec θ = 29/21 and tan θ = 20/21 are found from 7/3 and 3/7. Numbers right: sin θ = (20/21) ÷ (29/21) = 20/29; guided tan θ = (7/5 − 5/7)/2 = 12/35; check cot θ = (5/3 − 3/5)/2 = 8/15 (B).",
+      "ref": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "The check does not catch the warned slip: the lesson warns about turning the ratio upside down, but the check asks for cot θ with options 16/15, 8/15, 17/15, 5/3, which do not include 15/8, the upside-down answer. The lesson also never shows how sec θ = 29/21 and tan θ = 20/21 are found from 7/3 and 3/7. Numbers right: sin θ = (20/21) ÷ (29/21) = 20/29; guided tan θ = (7/5 − 5/7)/2 = 12/35; check cot θ = (5/3 − 3/5)/2 = 8/15 (B)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -89701,7 +89973,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:bdae4e7e499d964a795292acf0ba834e922a3eff08e2654eb91d7da72b373753"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTN2thT566y23xBshs",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:8440c248f81f141c273d71c370a9e9a874b26977c358319ecc78469418d14ae7"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T19:30:12.125Z",
+     "reviewerSession": "session_014AeEbWoAKF4ccjgogdjiAW"
     },
     {
      "contentHash": "sha256:aab5765df51abe90cf1b3e9db4c08eaad4c3d575925e5645e61e2e093b5242fc",
@@ -90424,22 +90714,42 @@
    "revisions": [
     {
      "contentHash": "sha256:c4c8923a2dcccdad908d9f550d9d536cdb9c74766e920a9423f7c44bfe8aa27f",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.771Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T19:30:18.071Z",
+      "note": "Only a skill name and a rule, no worked example; the values listed are only for 30°, 45°, 60° (\"cos the reverse order\" is not explained), yet the guided question needs cos 0° = 1, which the lesson never gives. Numbers right: guided 1 − 1/2 = 1/2; check 1/2 + 3 = 7/2.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Only a skill name and a rule, no worked example; the values listed are only for 30°, 45°, 60° (\"cos the reverse order\" is not explained), yet the guided question needs cos 0° = 1, which the lesson never gives. Numbers right: guided 1 − 1/2 = 1/2; check 1/2 + 3 = 7/2."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:d6387c86d4cca6b33e011d0ffdb9176116881268fc16ff906237960033d40a5f"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:566b91a789dad874693d00d5f5c19d70a44dd2f2f83166d620ed81c9be659af8"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T19:30:18.071Z",
+     "reviewerSession": "session_014AeEbWoAKF4ccjgogdjiAW"
     }
    ]
   },

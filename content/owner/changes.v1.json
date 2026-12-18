@@ -4,6 +4,46 @@
  "entries": [
   {
    "date": "2026-12-18",
+   "status": "waiting for approval",
+   "title": "Twentieth independent review: 15 lessons decided, 3 approved and 12 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (3): combining functions, the 'two machines in a row' lesson (f(−3) = −6, then g(−6) = 32) and the mistake lesson (g ∘ f means f first, so 104, not 22); the domain of a function, the mistake lesson (the end point belongs: [2/3, ∞), not (2/3, ∞)); in all three the check question catches the mistake. Sent back (12): complementary events, two lessons (one is only skill names and a rule; in the mistake lesson the check's choices do not include the upside-down answer it warns about); grouped mean, two lessons (one is only skill names and a rule; in the mistake lesson the check's class marks average to the right answer 55 even without frequencies, so the slip is not caught); trigonometric identities, two lessons (the 'adding fractions' lesson never says why it halves; the mistake lesson's check choices do not include the upside-down answer 15/8); trigonometric ratios, the 'what it uses' lesson (only a rule, and it never gives cos 0° that its practice question needs); combining functions, the step-by-step lesson (never says that (g ∘ f)(x) means g(f(x)), so 'inner function' is unexplained); the domain of a function, three lessons (the chapter lesson has no practice questions and gives the vertex as −b ÷ 2; the 'solving the condition' lesson never works a quadratic, which both its questions need; the interval-notation lesson has no example); inverse functions, the 'what it uses' lesson (only a skill name and a rule). Left waiting: solving linear inequalities, the chapter lesson (a test requires this skill's lessons to stay unreviewed); and, as in earlier reviews, rows whose state a test fixes or whose writer the tool cannot confirm. No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "Combining functions: two approved, one sent back",
+     "href": "/year/#try-skill=MATH.algebra.function-operations"
+    },
+    {
+     "label": "Domain and range of a function: one approved, three sent back",
+     "href": "/year/#try-skill=MATH.algebra.functions"
+    },
+    {
+     "label": "Complementary events: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.probability.complements"
+    },
+    {
+     "label": "Grouped mean: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.statistics.grouped-mean"
+    },
+    {
+     "label": "Trigonometric identities: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.trigonometry.identities"
+    },
+    {
+     "label": "Trigonometric ratios: what it uses (sent back)",
+     "href": "/year/#try-skill=MATH.trigonometry.ratios"
+    },
+    {
+     "label": "Inverse functions: what it uses (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.inverse-functions"
+    },
+    {
+     "label": "All changes",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
    "status": "live",
    "title": "Nineteenth independent review: 15 lessons decided, 2 approved and 13 sent back",
    "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (2): probability with equally likely outcomes, the 'out of how many?' lesson (8 red out of 18 balls is 4/9) and the mistake lesson (blue balls must be compared with all the balls, not the other balls); in both, the check question catches the mistake. Sent back (13): circle theorems, the step-by-step lesson (its check needs the angle in a semicircle, which it never teaches); triangle proofs, two lessons (one has no practice questions and uses sin, which Class 9 has not met; the other's check is its own example); cones and spheres, two lessons (one is only a skill name and formulas; the mistake lesson never shows the slant height 50 or the right working); irrational numbers, three lessons (one has no practice questions; one gives no reasons for its steps; one's check asks about a step it never teaches); recurring decimals, three lessons (the working that gives 237 and 245 is skipped, and the mistake lesson never shows the right working); probability, the 'what it uses' lesson (only skill names and a rule); complementary events, the chapter lesson (no practice questions, and its examples stop before the answers 1/9 and 16/17). Left waiting: trigonometric functions, the 'All, Sin, Tan, Cos' lesson (it has faults, but a test requires this skill's lessons to stay unreviewed); and, as in earlier reviews, rows whose state a test fixes or whose writer the tool cannot confirm. No lesson was changed. The exact faults are recorded for the writer to fix.",
