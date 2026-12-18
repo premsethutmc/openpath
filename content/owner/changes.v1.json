@@ -3,6 +3,42 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-18",
+   "status": "waiting for approval",
+   "title": "Sixteenth independent review: 15 lessons decided, 1 approved and 14 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (1): circumference of a circle, measure with a string. Sent back (14): circumference of a circle, two lessons (the mistake lesson never shows the right working; the step-by-step lesson never says why C = π × diameter); similar triangles, two lessons (one says to cross-multiply but does something else; the mistake lesson never shows the right working); centres of a triangle, four lessons (the lessons teach one centre and then ask about another, and two checks repeat the example with new letters); cylinders, two lessons (one uses adult words and teaches nothing; the mistake lesson never shows the right working); wiper-blade sectors, two lessons (one uses adult words and teaches nothing; in the mistake lesson the check cannot show the mistake it warns about); the largest product from four digits, two lessons (one mixes three unrelated ideas and has no questions; one uses adult words and teaches nothing). Left waiting: five lessons whose review state is fixed by a test (sec θ ± tan θ, All Sin Tan Cos, geometric progressions, what adding with a carry builds on, and two dice: every order counts), and the mistake lessons on trigonometric values and direct proportion, because the records cannot confirm who wrote them. No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "Circumference: measure with a string (approved), two other lessons (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.circle-area"
+    },
+    {
+     "label": "Similar triangles: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.similarity"
+    },
+    {
+     "label": "Centres of a triangle: four lessons (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.triangle-concurrency"
+    },
+    {
+     "label": "Cylinders: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.cylinder"
+    },
+    {
+     "label": "Sectors: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.sectors"
+    },
+    {
+     "label": "Largest product from four digits: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.reasoning.mathematical-argument"
+    },
+    {
+     "label": "All changes",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
    "date": "2026-12-17",
    "status": "live",
    "commit": "b12d551ded231dd48f57e8f29c667a793f4b3b12",
