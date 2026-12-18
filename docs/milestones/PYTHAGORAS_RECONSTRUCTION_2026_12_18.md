@@ -11,14 +11,14 @@ carried over, and the rejected revisions stay in each record's history.
 
 | Explanation | New revision | Rejected revision kept |
 |---|---|---|
-| chapter | `sha256:de7bd43378a78daaf83888206f5bf462b0fe845f133dc9f721699c0f1d9b4607` | `sha256:7d92f0157766…` |
+| chapter | `sha256:dc0d676fb9857ba881bafcc33c37543fdff4d081ef1aa715132352fa501acb1a` | `sha256:7d92f0157766…` |
 | worked_steps | `sha256:f61f49471e291d6d319e3bf9d1fdc49e8330ccfd87936fc1a387f5da25db7538` | `sha256:46309b50f550…`, `sha256:00c4b0426c58…` |
 | squares_on_sides | `sha256:e57f2a31d47c98e822f74d7192dbfbdc3172a2355455f43257ecc9edf0adee4e` | `sha256:37df0a7d9446…` |
 | triples | `sha256:e3979e3156a2234be49bc38509e65635dcb64b304742995ee17f8604fdbc189b` | `sha256:5006b90a5721…` |
 | spot_the_mistake | `sha256:dfa90039e2922c89e24cfb53798c2727e902701ed47751f497f2db458e980814` | `sha256:a63ad000f54d…` |
 | check_what_it_uses | `sha256:b28d8472425a592f2d3ec0b5f01b39af1357b8ffbbfb418a080d55efc03ce009` | `sha256:63c3a1d5450d…` |
 
-Authorship is Claude: commits aa9674bc, 5642f2de and ceab9b13, recorded by `explanation-attribution.ts attribute`. These commits
+Authorship is Claude: commits aa9674bc, 5642f2de, ceab9b13 and 7d16ddfa, recorded by `explanation-attribution.ts attribute`. These commits
 carry no `Claude-Session` trailer because this session's id was not available to it. So the contributing sessions
 cannot be sealed, and the independent-review exclusions are as follows. **Codex may review. No Claude session can yet
 be shown to be independent**, because the writing session is unknown. If the owner gives this session's id, the
