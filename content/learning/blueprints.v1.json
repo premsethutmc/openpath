@@ -14393,7 +14393,7 @@
      "instance": "gen:ahconv:0,1,0,0",
      "text": [
       "If the two numbers are not equal, even by a little, there is no right angle.",
-      "Here the sides are 3 cm, 4 cm and 6 cm, so the longest is 6 cm."
+      "Of the sides 3 cm, 4 cm and 6 cm, the longest is 6 cm."
      ],
      "math": [
       "A triangle has sides 3 cm, 4 cm and 6 cm. Is it a right-angled triangle?",
@@ -14637,7 +14637,7 @@
        "role": "strategy",
        "instance": "gen:ahconv:9,0,0,0",
        "text": [
-        "The rule works the other way round too. If the square of the longest side equals the other two squares added, there is a right angle, across from the longest side.",
+        "Turned round, the rule tests a triangle: when the square of the longest side equals the other two squares added, there is a right angle, across from the longest side.",
         "20, 21 and 29 are not a multiple of a triple we know, so test the squares."
        ],
        "math": [
@@ -14669,7 +14669,7 @@
        "role": "strategy",
        "instance": "gen:ahgen:1,6,0",
        "text": [
-        "For a whole number m bigger than 1, the numbers 2m, m² − 1 and m² + 1 are a triple.",
+        "The even-number rule again: 2m, m² − 1 and m² + 1, for m bigger than 1.",
         "Here the question gives the even member, 2m = 12. Halve it to find m = 6. Using 12 itself as m is a slip."
        ],
        "math": [
@@ -14686,7 +14686,7 @@
        "role": "strategy",
        "instance": "gen:ahgen:2,4,3",
        "text": [
-        "For positive whole numbers m and n, with m bigger than n, the numbers m² − n², 2mn and m² + n² are a triple.",
+        "The two-number rule: m² − n², 2mn and m² + n², for positive whole numbers with m bigger than n.",
         "Take m = 4 and n = 3. Work out all three, then check."
        ],
        "math": [
@@ -14790,7 +14790,7 @@
        "role": "worked-example",
        "instance": "gen:ahpyth:54,72,0",
        "text": [
-        "Now use both skills in a whole question. The hypotenuse is the side across from the right angle.",
+        "Now use both skills in a whole question. The hypotenuse faces the right angle.",
         "Square both shorter sides, add, then take the square root."
        ],
        "math": [
