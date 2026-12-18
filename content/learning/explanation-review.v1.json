@@ -33860,7 +33860,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:7d92f015776676711bf7b926be7886e9acc8dd4ec4ee9919ab1ba237a36eca85"
+     "supersedes": "sha256:7d92f015776676711bf7b926be7886e9acc8dd4ec4ee9919ab1ba237a36eca85",
+     "authorship": {
+      "author": "Claude",
+      "commit": "4f828bf717b25e974cc5487f2383fb89a6b69c02"
+     }
     }
    ]
   },
