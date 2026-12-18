@@ -27584,12 +27584,35 @@
    "title": "A missing side of a right triangle",
    "chapter": [
     {
+     "title": "Which side is the hypotenuse?",
+     "role": "concept",
+     "instance": "gen:ahpyth:40,42,0",
+     "text": [
+      "A right-angled triangle has one right angle, marked with a small square. The side across from the right angle is the hypotenuse. It is the one side that does not touch the right angle, and it is always the longest side.",
+      "Turn the triangle round and the hypotenuse is still the side across from the right angle. It does not have to be the sloping side, or the side at the bottom.",
+      "This triangle has shorter sides 40 cm and 42 cm. The side marked ? is across from the right angle, so it is the hypotenuse, even though the triangle is turned."
+     ],
+     "widget": {
+      "type": "scene",
+      "kind": "squares",
+      "a": 40,
+      "b": 42,
+      "ask": "c",
+      "turn": 200,
+      "unit": "cm",
+      "prompt": "Tap the picture, or use the slider, to draw a square on each side.",
+      "success": "1600 + 1764 = 3364. The two small squares make the big one, so the hypotenuse is √3364 = 58 cm.",
+      "goal": {
+       "measure": "show",
+       "equals": 3
+      }
+     }
+    },
+    {
      "title": "The hypotenuse, and how to find it",
      "role": "worked-example",
      "instance": "gen:ahpyth:12,16,0",
      "text": [
-      "A right-angled triangle has one right angle, marked with a small square. The side across from the right angle is the hypotenuse. It is the one side that does not touch the right angle, and it is always the longest side.",
-      "Turn the triangle round and the hypotenuse is still the side across from the right angle. It does not have to be the sloping side, or the side at the bottom.",
       "Baudhayana–Pythagoras: draw a square on each side. The two squares on the shorter sides, put together, have exactly the area of the square on the hypotenuse.",
       "So to find the hypotenuse: square each shorter side, add the two squares, then find the side of a square with that area. That side is the square root."
      ],
@@ -27607,7 +27630,6 @@
       "a": 12,
       "b": 16,
       "ask": "c",
-      "turn": 200,
       "unit": "cm",
       "prompt": "Tap the picture, or use the slider, to draw the squares one step at a time.",
       "success": "144 + 256 = 400. The two small squares make the big one, so the hypotenuse is √400 = 20 cm.",
