@@ -163,7 +163,7 @@
     {
       "competency": "MATH.geometry.pythagoras",
       "strategy": "triples",
-      "contentHash": "d3b55208d7d168db3489f10277e2eec662216a12319fdef789f489c88f1e6780",
+      "contentHash": "90195c4c591a96d04e1fc217ff088c645b5a8797e65c45f360555dbada9f3afb",
       "methods": [
         "triple-scale:hypotenuse",
         "triple-scale:shorter side",

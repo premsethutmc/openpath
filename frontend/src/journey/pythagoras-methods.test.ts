@@ -25,6 +25,7 @@ import { alignmentEntry, alignmentHash, followupCompatible, methodCompatibility,
 import { scaledTriple } from "../../../packages/learning/src/pythagoras-triples";
 import { problemOf } from "../../../packages/learning/src/families";
 import { make } from "../../../packages/learning/src/session";
+import { teachingEligibility } from "../../../packages/learning/src/teaching-contract";
 import { addressedMisconception } from "../../../packages/learning/src/explanation-review";
 import { Driver, right } from "../learning/driver";
 import { coveredBy, freshnessProblems, undemonstrated, workedProblems } from "./pythagoras-evidence";
@@ -51,6 +52,9 @@ test("every Pythagoras lesson has a current map (no unmapped bypass), pending re
     assert.deepEqual([...e.methods].sort(), [...MAP[s.id]].sort(), `${s.id} maps ${MAP[s.id]}`);
     assert.deepEqual(undemonstrated(e.methods, s), [], `${s.id}: each mapped method has a recomputed worked example`);
     for (const sc of s.screens) if (sc.role !== "misconception" && sc.role !== "prerequisite") assert.deepEqual(workedProblems(sc), [], `${s.id} / ${sc.title}`);
+    // a lesson that fails the teaching checks is never given by the engine, whatever its map says
+    assert.deepEqual(teachingEligibility(m, s).violations, [], `${s.id} passes the teaching checks`);
+    assert.equal(teachingEligibility(m, s).eligible, true, `${s.id} can be taught`);
   }
 });
 

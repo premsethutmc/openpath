@@ -706,7 +706,7 @@ export function moduleState(competency: string, records: LearnerRecords, ev: Ski
  *  prerequisite or a misconception lesson, never one outside the learner's skill scope). */
 function gapLesson(m: Module, q: string, records: LearnerRecords): Strategy | null {
   const given = new Set(records.teaching.filter((t) => t.competency === m.competency).map((t) => t.strategy));
-  return m.strategies.find((s) => !given.has(s.id) && s.kind !== "prerequisite" && !isMisconceptionSpecific(s) && !s.requiresEducatorApproval && scopeAllows(m, s, records)
+  return m.strategies.find((s) => !given.has(s.id) && s.kind !== "prerequisite" && !isMisconceptionSpecific(s) && teachable(m, s, []) && !s.requiresEducatorApproval && scopeAllows(m, s, records)
     && methodCompatibility(m, s, q).status === "covered") ?? null;
 }
 /** retention-display@1: a scheduled delayed check carries its exact opening instant (the same instant the evidence uses to open it) */
@@ -1208,20 +1208,12 @@ function freshTableCheck(m: Module, st: Strategy, records: LearnerRecords, id: s
       && followupCompatible(m, st, qid, records) && !seen.has(shownMultiplicationFacts(question(qid).prompt)[0]);
   });
 }
-/** The strategy's own check when the learner has not met that problem (in any format or relabelling) and it is compatible. */
-function freshOwnCheck(m: Module, st: Strategy, records: LearnerRecords): string | null {
-  const met = new Set([...records.attempts, ...records.unresolved, ...(records.pending ?? [])].map((a) => problemKeyOf(a.questionId)));
-  for (const key of taughtExposureKeys(records)) met.add(key);
-  return keyboardOffered(st.check) && !answered(records, st.check) && withinGrade(records, st.check) && !quarantined(st.check) && !met.has(problemKeyOf(st.check)) && followupCompatible(m, st, st.check, records) ? st.check : null;
-}
 /** The question for a block's check alone: the strategy's own check if the learner has never seen it, else a fresh one. */
 export const blockCheck = (m: Module, st: Strategy, records: LearnerRecords): string | null => {
   // operation-worked@1: a one-step lesson is checked on its own check, the same step (a different step cannot show the slip)
   if (OPERATION_ONLY.has(st.id) && keyboardOffered(st.check) && !answered(records, st.check) && withinGrade(records, st.check) && !quarantined(st.check)) return st.check;
   const unit = unitOfStrategy(m, st);
-  // own-check-first@1 (pythagoras-reconstruction): the lesson's own reserved check, while it is fresh and uses the method taught,
-  // before any other check from the pool
-  if (alignmentActive(m, st, records) && !unit) return freshOwnCheck(m, st, records) ?? questionForRequirement(m, "check", records, id => followupCompatible(m, st, id, records));
+  if (alignmentActive(m, st, records) && !unit) return questionForRequirement(m, "check", records, id => followupCompatible(m, st, id, records));
   if (unit) return freshTableCheck(m, st, records, unitCheck(m, unit, records, st));
   const own = keyboardOffered(st.check) && !answered(records, st.check) && withinGrade(records, st.check) ? st.check : null;
   const usual = own ?? fromPool(m, "check", records);

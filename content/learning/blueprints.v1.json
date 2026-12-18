@@ -14567,10 +14567,12 @@
        ],
        "math": [
         "A right-angled triangle has shorter sides 24 cm and 45 cm, as in the picture. How long is the hypotenuse, in cm?",
+        "The four triples 3-4-5, 5-12-13, 8-15-17, 7-24-25: 9 + 16 = 25, 25 + 144 = 169, 64 + 225 = 289, 49 + 576 = 625",
         "24 = 3 × 8 and 45 = 3 × 15",
         "8, 15, 17 is a triple: 64 + 225 = 289 = 17 × 17",
         "Hypotenuse = 3 × 17 = 51",
-        "The hypotenuse is 51 cm. Check: 576 + 2025 = 2601 = 51 × 51."
+        "The hypotenuse is 51 cm. Check: 576 + 2025 = 2601 = 51 × 51.",
+        "The slip: 3 + 2 = 5, 4 + 2 = 6, 5 + 2 = 7, and 25 + 36 = 61, not 49"
        ],
        "widget": {
         "type": "triangle",
@@ -14636,7 +14638,8 @@
         "The longest side: 14",
         "5 × 5 + 12 × 12 = 25 + 144 = 169",
         "14 × 14 = 196",
-        "169 is not 196, so the triangle is not right-angled."
+        "169 is not 196, so the triangle is not right-angled.",
+        "5, 12, 13 is a triple (25 + 144 = 169), but here the longest side is 14, not 13"
        ]
       },
       {
