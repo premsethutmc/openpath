@@ -86,7 +86,7 @@ test("Grade 8 lesson page: a checked shorter-side worked example, a checked hypo
   assert.ok(L.practice.some((id) => caseOf(id) === "shorter side"));
   // each sentence once on the page, numbers aside (as the browser showcase reads it)
   for (const g of [8, 10, null]) {
-    const sentences = teachingLesson(m, pageCandidates(m), g).blocks.flatMap((b) => [...b.text, ...(b.tip ? [b.tip] : [])]).flatMap((t) => t.match(/[^.?!]+[.?!]/g) ?? [t]).map((t) => t.replace(/\d+/g, "#").trim());
+    const sentences = teachingLesson(m, pageCandidates(m), g).blocks.flatMap((b) => [...b.text, ...(b.worked && b.role !== "worked-example" ? [b.worked.verified ? "Worked example" : "The steps"] : []), ...(b.tip ? [b.tip] : [])]).flatMap((t) => t.match(/[^.?!]+[.?!]/g) ?? [t]).map((t) => t.replace(/\d+/g, "#").trim());
     assert.equal(new Set(sentences).size, sentences.length, `Grade ${g}: no sentence repeated`);
   }
 });

@@ -27706,7 +27706,7 @@
     },
     {
      "title": "Making a triple from an even number",
-     "role": "concept",
+     "role": "worked-example",
      "instance": "gen:ahgen:1,4,0",
      "text": [
       "A Pythagorean triple is three whole numbers that fit the rule, such as 8, 15 and 17: 64 + 225 = 289.",
@@ -27724,7 +27724,7 @@
     },
     {
      "title": "Making a triple from two numbers",
-     "role": "concept",
+     "role": "worked-example",
      "instance": "gen:ahgen:3,5,3",
      "text": [
       "A second rule uses two numbers. For positive whole numbers m and n, with m bigger than n, the numbers m² − n², 2mn and m² + n² are a triple.",
