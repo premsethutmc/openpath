@@ -34,6 +34,128 @@
   {
    "date": "2026-12-17",
    "status": "live",
+   "commit": "b12d551ded231dd48f57e8f29c667a793f4b3b12",
+   "pr": 587,
+   "title": "Fifteenth independent review: 14 lessons decided, 1 approved and 13 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (1): factorising step by step. Sent back (13): factorising, three lessons (one teaches six methods but checks only the first; in two the practice gives the answer before the step being taught); expanding brackets with signs and multiplying polynomials (the practice shows words meant for the computer, such as 'distribute-term'); constructing triangles, two lessons (the drawing steps never reach the child, and one has no picture of the arcs); Pythagoras, five lessons (one has no questions, one teaches almost nothing, one never says why, one talks about squares it does not draw, and one teaches a short cut that the practice and the check do not use); circumference of a circle (seven ideas in one lesson and no questions). Left waiting: two dice, where every order counts (found correct; it would be approved, but two tests fix its review state). Also, as in the last review, four lessons whose review state is fixed by a test (sec θ ± tan θ, All Sin Tan Cos, geometric progressions, and what adding with a carry builds on), and the mistake lessons on trigonometric values and direct proportion, because the records cannot confirm who wrote them. No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "Two dice: every order counts (left waiting)",
+     "href": "/year/#try-skill=MATH.probability.sample-space"
+    },
+    {
+     "label": "Factorising: step by step (approved), three other lessons (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.factorisation"
+    },
+    {
+     "label": "Expanding brackets: keep each sign (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.identities"
+    },
+    {
+     "label": "Multiplying polynomials: what it builds on (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.polynomials"
+    },
+    {
+     "label": "Constructing triangles: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.construction-triangles"
+    },
+    {
+     "label": "Pythagoras: five lessons (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.pythagoras"
+    },
+    {
+     "label": "Circumference of a circle (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.circle-area"
+    },
+    {
+     "label": "This list",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "status": "live",
+   "commit": "d57ee2afa72e7b26ca6fbe160fb49c3210d2d7f5",
+   "pr": 585,
+   "title": "Fourteenth independent review: 14 lessons decided, 3 approved and 11 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (3): what direct proportion builds on, and two lessons on inverse proportion (go through one worker, and spot the mistake). Sent back (11): bisecting lines and angles, three lessons (the lessons' own pictures never reach the child, and some practice is about another construction); highest common factor, two lessons (they teach repeated division, but the practice opens on prime factors); prime numbers, two lessons (the practice gives the answer in one line; the sieve hides the step for 3; one check repeats most of the practice answers); ratios, two lessons (one names an option the child cannot see; one check is the example with one number changed); choosing a model (it teaches substitution, but the practice does elimination); the membership table for sets (the child never fills in a row). Left waiting: adding with a carry, what it builds on (found correct; it would be approved, but a test fixes its review state). Also sec θ ± tan θ, All Sin Tan Cos and geometric progressions, for the same reason; all three need changes (the adding-and-halving step is missing; taking away 360° is never taught; there is no reason for the power n − 1, and the check cannot catch a sign slip). Also left waiting: the mistake lessons on trigonometric values and direct proportion, because the records cannot confirm who wrote them, so the review tool refuses a decision. No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "Direct proportion: check what it builds on (approved)",
+     "href": "/year/#try-skill=MATH.number.proportion"
+    },
+    {
+     "label": "Inverse proportion: two lessons (approved)",
+     "href": "/year/#try-skill=MATH.algebra.inverse-proportion"
+    },
+    {
+     "label": "Bisecting lines and angles: three lessons (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.constructions-bisectors"
+    },
+    {
+     "label": "Highest common factor: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.number.euclid-algorithm"
+    },
+    {
+     "label": "Prime numbers: sieve and step by step (sent back)",
+     "href": "/year/#try-skill=MATH.number.primes"
+    },
+    {
+     "label": "Ratios: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.number.ratio"
+    },
+    {
+     "label": "Choosing a model: spot the mistake (sent back)",
+     "href": "/year/#try-skill=MATH.reasoning.model-selection"
+    },
+    {
+     "label": "Sets: membership table (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.sets"
+    },
+    {
+     "label": "This list",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "status": "live",
+   "commit": "fe8f584764075483a5473592b1bd2781d1de1191",
+   "pr": 583,
+   "title": "Thirteenth independent review: 15 Class 10 recovery lessons decided, 2 approved and 13 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (2): finding the LCM from prime factors, and the mistake lesson on writing 1 as a prime factor. Sent back (13): reflections, three lessons (the picture with the reflected point is never shown; one lesson never teaches a mirror line that goes across, though both its questions need it); factors and multiples, two lessons (the questions show the words “A picture” and no picture; a number line has its labels printed over each other); LCM, four lessons (the words go up the times table, but the practice opens on prime factors); the LCM ladder (the check cannot catch stopping too early); prime factors, the tree (the practice divides instead of splitting) and step by step (it never says to try the next prime); prime numbers as rectangles (it never says which rows to try). No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "LCM and HCF: prime factors (approved), five others (sent back)",
+     "href": "/year/#try-skill=MATH.number.hcf-lcm"
+    },
+    {
+     "label": "Prime factorisation: spot the mistake (approved), two others (sent back)",
+     "href": "/year/#try-skill=MATH.number.prime-factorisation"
+    },
+    {
+     "label": "Reflections, slides and turns (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.transformations"
+    },
+    {
+     "label": "Factors and multiples (sent back)",
+     "href": "/year/#try-skill=MATH.number.factors-multiples"
+    },
+    {
+     "label": "Prime numbers as rectangles (sent back)",
+     "href": "/year/#try-skill=MATH.number.primes"
+    },
+    {
+     "label": "This list",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "status": "live",
    "commit": "1a52957291ad08e0fa5af76ff41b82262393188a",
    "pr": 580,
    "title": "Twelfth independent review: 12 Class 10 recovery lessons decided, 2 approved and 10 sent back",
