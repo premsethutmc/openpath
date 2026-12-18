@@ -4,7 +4,7 @@
  "entries": [
   {
    "date": "2026-12-18",
-   "status": "waiting for approval",
+   "status": "live",
    "title": "Twentieth independent review: 15 lessons decided, 3 approved and 12 sent back",
    "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (3): combining functions, the 'two machines in a row' lesson (f(−3) = −6, then g(−6) = 32) and the mistake lesson (g ∘ f means f first, so 104, not 22); the domain of a function, the mistake lesson (the end point belongs: [2/3, ∞), not (2/3, ∞)); in all three the check question catches the mistake. Sent back (12): complementary events, two lessons (one is only skill names and a rule; in the mistake lesson the check's choices do not include the upside-down answer it warns about); grouped mean, two lessons (one is only skill names and a rule; in the mistake lesson the check's class marks average to the right answer 55 even without frequencies, so the slip is not caught); trigonometric identities, two lessons (the 'adding fractions' lesson never says why it halves; the mistake lesson's check choices do not include the upside-down answer 15/8); trigonometric ratios, the 'what it uses' lesson (only a rule, and it never gives cos 0° that its practice question needs); combining functions, the step-by-step lesson (never says that (g ∘ f)(x) means g(f(x)), so 'inner function' is unexplained); the domain of a function, three lessons (the chapter lesson has no practice questions and gives the vertex as −b ÷ 2; the 'solving the condition' lesson never works a quadratic, which both its questions need; the interval-notation lesson has no example); inverse functions, the 'what it uses' lesson (only a skill name and a rule). Left waiting: solving linear inequalities, the chapter lesson (a test requires this skill's lessons to stay unreviewed); and, as in earlier reviews, rows whose state a test fixes or whose writer the tool cannot confirm. No lesson was changed. The exact faults are recorded for the writer to fix.",
    "links": [
@@ -40,7 +40,9 @@
      "label": "All changes",
      "href": "/owner/#changes"
     }
-   ]
+   ],
+   "commit": "33f8b9e2faeaa1cb1aa813aaf7f04ba1eeb46a7c",
+   "pr": 600
   },
   {
    "date": "2026-12-18",
