@@ -27580,6 +27580,553 @@
    }
   },
   {
+   "competency": "MATH.geometry.pythagoras",
+   "title": "A missing side of a right triangle",
+   "chapter": [
+    {
+     "title": "The hypotenuse, and how to find it",
+     "role": "concept",
+     "instance": "gen:ahpyth:12,16,0",
+     "text": [
+      "A right-angled triangle has one right angle, marked with a small square. The side across from the right angle is the hypotenuse. It is the one side that does not touch the right angle, and it is always the longest side.",
+      "Turn the triangle round and the hypotenuse is still the side across from the right angle. It does not have to be the sloping side, or the side at the bottom.",
+      "Baudhayana–Pythagoras: draw a square on each side. The two squares on the shorter sides, put together, have exactly the area of the square on the hypotenuse.",
+      "So to find the hypotenuse: square each shorter side, add the two squares, then find the side of a square with that area. That side is the square root."
+     ],
+     "math": [
+      "A right-angled triangle has shorter sides 12 cm and 16 cm, as in the picture. How long is the hypotenuse, in cm?",
+      "Square one shorter side: 12 × 12 = 144",
+      "Square the other shorter side: 16 × 16 = 256",
+      "Add the squares: 144 + 256 = 400. This is the area of the square on the hypotenuse.",
+      "Find its side: √400 = 20, because 20 × 20 = 400",
+      "The hypotenuse is 20 cm."
+     ],
+     "widget": {
+      "type": "scene",
+      "kind": "squares",
+      "a": 12,
+      "b": 16,
+      "ask": "c",
+      "turn": 200,
+      "unit": "cm",
+      "prompt": "Tap the picture, or use the slider, to draw the squares one step at a time.",
+      "success": "144 + 256 = 400. The two small squares make the big one, so the hypotenuse is √400 = 20 cm.",
+      "goal": {
+       "measure": "show",
+       "equals": 3
+      }
+     }
+    },
+    {
+     "title": "Finding a shorter side",
+     "role": "concept",
+     "instance": "gen:ahpyth:14,48,1",
+     "text": [
+      "Sometimes the hypotenuse is known and a shorter side is missing. First find the hypotenuse: the side across from the right angle. Here it is 50 cm.",
+      "The square on the hypotenuse is the two smaller squares together. So take the square you know away from it. What is left is the square on the missing side.",
+      "Then find the side of that square, its square root. The answer must be shorter than the hypotenuse."
+     ],
+     "math": [
+      "A right-angled triangle has hypotenuse 50 cm and one shorter side 48 cm, as in the picture. How long is the other shorter side, in cm?",
+      "Square the hypotenuse: 50 × 50 = 2500",
+      "Square the shorter side you know: 48 × 48 = 2304",
+      "Take it away: 2500 − 2304 = 196. This is the area of the square on the missing side.",
+      "Find its side: √196 = 14, because 14 × 14 = 196",
+      "The missing side is 14 cm. Check: 196 + 2304 = 2500."
+     ],
+     "tip": "Hypotenuse missing: add the squares. Shorter side missing: take the smaller square away from the bigger one. Then take the square root, and write the unit, cm.",
+     "widget": {
+      "type": "scene",
+      "kind": "squares",
+      "a": 14,
+      "b": 48,
+      "ask": "a",
+      "unit": "cm",
+      "prompt": "Tap the picture, or use the slider, to draw the squares one step at a time.",
+      "success": "2500 − 2304 = 196, so the missing side is √196 = 14 cm.",
+      "goal": {
+       "measure": "show",
+       "equals": 3
+      }
+     }
+    },
+    {
+     "title": "Is it right-angled? The rule the other way round",
+     "role": "concept",
+     "instance": "gen:ahconv:7,0,2,0",
+     "text": [
+      "The rule works the other way round too. If the square of the longest side equals the other two squares added, the triangle has a right angle, across from the longest side.",
+      "Find the longest side first, wherever it is in the list. Here the sides are 15 cm, 25 cm and 20 cm, so the longest is 25 cm."
+     ],
+     "math": [
+      "A triangle has sides 15 cm, 25 cm and 20 cm. Is it a right-angled triangle?",
+      "The longest side: 25",
+      "The other two, squared and added: 15 × 15 + 20 × 20 = 225 + 400 = 625",
+      "The longest side squared: 25 × 25 = 625",
+      "625 = 625, so it is right-angled. The right angle is across from the 25 cm side."
+     ]
+    },
+    {
+     "title": "Not right-angled",
+     "role": "concept",
+     "instance": "gen:ahconv:0,1,0,0",
+     "text": [
+      "If the two numbers are not equal, even by a little, there is no right angle.",
+      "Here the sides are 3 cm, 4 cm and 6 cm, so the longest is 6 cm."
+     ],
+     "math": [
+      "A triangle has sides 3 cm, 4 cm and 6 cm. Is it a right-angled triangle?",
+      "The longest side: 6",
+      "The other two, squared and added: 3 × 3 + 4 × 4 = 9 + 16 = 25",
+      "The longest side squared: 6 × 6 = 36",
+      "25 is not 36, so it is not right-angled."
+     ]
+    },
+    {
+     "title": "Making a triple from an even number",
+     "role": "concept",
+     "instance": "gen:ahgen:1,4,0",
+     "text": [
+      "A Pythagorean triple is three whole numbers that fit the rule, such as 8, 15 and 17: 64 + 225 = 289.",
+      "One rule makes them. For a whole number m bigger than 1, the numbers 2m, m² − 1 and m² + 1 are a triple. (m = 1 would give 2, 0 and 2, and a side of 0 is not a triangle.)",
+      "Questions often give the even number 2m, not m. Halve it first. Using the even number itself as m is a common slip: here 8 gives m = 4, not m = 8."
+     ],
+     "math": [
+      "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. Find the triple that contains 8 as its even member 2m. What is its other smaller number?",
+      "2m = 8, so m = 8 ÷ 2 = 4",
+      "m² = 4 × 4 = 16",
+      "m² − 1 = 16 − 1 = 15. This is the other smaller number.",
+      "m² + 1 = 16 + 1 = 17",
+      "The triple is 8, 15, 17. Check: 64 + 225 = 289 = 17 × 17."
+     ]
+    },
+    {
+     "title": "Making a triple from two numbers",
+     "role": "concept",
+     "instance": "gen:ahgen:3,5,3",
+     "text": [
+      "A second rule uses two numbers. For positive whole numbers m and n, with m bigger than n, the numbers m² − n², 2mn and m² + n² are a triple.",
+      "n must be at least 1, and m bigger than n. With n = 0, or with m equal to n, one of the numbers is 0, and there is no triangle.",
+      "Work out all three numbers, then check that they fit the rule."
+     ],
+     "math": [
+      "The numbers m² − n², 2mn and m² + n² form a Pythagorean triple for whole numbers m > n. Take m = 5 and n = 3. What is 2mn?",
+      "m² = 5 × 5 = 25 and n² = 3 × 3 = 9",
+      "m² − n² = 25 − 9 = 16",
+      "2mn = 2 × 5 × 3 = 30",
+      "m² + n² = 25 + 9 = 34",
+      "The triple is 16, 30, 34. Check: 256 + 900 = 1156 = 34 × 34."
+     ]
+    }
+   ],
+   "diagnostics": [
+    "gen:ahpyth:36,77,2",
+    "gen:ahpyth:21,28,0",
+    "gen:ahpyth:33,56,2"
+   ],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Finding a shorter side, step by step",
+       "role": "worked-example",
+       "instance": "gen:ahpyth:24,32,1",
+       "text": [
+        "The hypotenuse is the side across from the right angle. In this triangle it is 40 cm, and 32 cm is one of the shorter sides.",
+        "The square on the hypotenuse is the two smaller squares put together. Take away the square you know, and the square on the missing side is left.",
+        "The missing side is the square root of what is left. It must come out shorter than the hypotenuse."
+       ],
+       "math": [
+        "A right-angled triangle has hypotenuse 40 cm and one shorter side 32 cm, as in the picture. How long is the other shorter side, in cm?",
+        "Square the hypotenuse: 40 × 40 = 1600",
+        "Square the shorter side you know: 32 × 32 = 1024",
+        "Take it away: 1600 − 1024 = 576",
+        "Find its side: √576 = 24, because 24 × 24 = 576",
+        "The missing side is 24 cm. Check: 576 + 1024 = 1600."
+       ],
+       "tip": "Take away the squares, not the sides: 40 − 32 = 8 is not the answer.",
+       "widget": {
+        "type": "scene",
+        "kind": "squares",
+        "a": 24,
+        "b": 32,
+        "ask": "a",
+        "unit": "cm",
+        "prompt": "Tap the picture, or use the slider, to draw the squares one step at a time.",
+        "success": "1600 − 1024 = 576, so the missing side is √576 = 24 cm.",
+        "goal": {
+         "measure": "show",
+         "equals": 3
+        }
+       }
+      }
+     ],
+     "guided": "gen:ahpyth:42,56,2",
+     "check": "gen:ahpyth:30,72,1"
+    },
+    {
+     "id": "squares_on_sides",
+     "title": "Squares on the sides",
+     "kind": "conceptual",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Squares on the sides",
+       "role": "strategy",
+       "instance": "gen:ahpyth:20,48,0",
+       "text": [
+        "Draw a square on each side of a right-angled triangle. A square's area is its side times itself.",
+        "The two squares on the shorter sides together have exactly the area of the square on the hypotenuse, the side across from the right angle.",
+        "So the hypotenuse is the side of a square whose area is the two small areas added."
+       ],
+       "math": [
+        "A right-angled triangle has shorter sides 20 cm and 48 cm, as in the picture. How long is the hypotenuse, in cm?",
+        "Square on the 20 cm side: 20 × 20 = 400",
+        "Square on the 48 cm side: 48 × 48 = 2304",
+        "Together: 400 + 2304 = 2704, the area of the big square",
+        "Its side: √2704 = 52, because 52 × 52 = 2704",
+        "The hypotenuse is 52 cm."
+       ],
+       "widget": {
+        "type": "scene",
+        "kind": "squares",
+        "a": 20,
+        "b": 48,
+        "ask": "c",
+        "unit": "cm",
+        "prompt": "Tap the picture, or use the slider, to draw the squares one step at a time.",
+        "success": "400 + 2304 = 2704, so the hypotenuse is √2704 = 52 cm.",
+        "goal": {
+         "measure": "show",
+         "equals": 3
+        }
+       }
+      },
+      {
+       "title": "The same squares find a shorter side",
+       "role": "strategy",
+       "instance": "gen:ahpyth:36,48,1",
+       "text": [
+        "The same picture finds a shorter side. Now the big square is known: its side is the hypotenuse, 60 cm, across from the right angle. The triangle is turned, but that does not change which side it is.",
+        "Take the small square you know away from the big square. What is left is the other small square, and its side is the missing side."
+       ],
+       "math": [
+        "A right-angled triangle has hypotenuse 60 cm and one shorter side 48 cm, as in the picture. How long is the other shorter side, in cm?",
+        "Big square: 60 × 60 = 3600",
+        "Small square you know: 48 × 48 = 2304",
+        "Left over: 3600 − 2304 = 1296",
+        "Its side: √1296 = 36, because 36 × 36 = 1296",
+        "The missing side is 36 cm. Check: 1296 + 2304 = 3600."
+       ],
+       "widget": {
+        "type": "scene",
+        "kind": "squares",
+        "a": 36,
+        "b": 48,
+        "ask": "a",
+        "turn": 120,
+        "unit": "cm",
+        "prompt": "Tap the picture, or use the slider, to draw the squares one step at a time.",
+        "success": "3600 − 2304 = 1296, so the missing side is √1296 = 36 cm.",
+        "goal": {
+         "measure": "show",
+         "equals": 3
+        }
+       }
+      }
+     ],
+     "guided": "gen:ahpyth:32,60,0",
+     "check": "gen:ahpyth:57,76,1"
+    },
+    {
+     "id": "triples",
+     "title": "Spot a triple",
+     "kind": "procedural",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Spot a triple and scale it",
+       "role": "strategy",
+       "instance": "gen:ahpyth:24,45,0",
+       "text": [
+        "Four right-angled triangles with whole-number sides are worth knowing: 3-4-5, 5-12-13, 8-15-17 and 7-24-25. Each fits the rule: 9 + 16 = 25, 25 + 144 = 169, 64 + 225 = 289, 49 + 576 = 625.",
+        "Make every side the same number of times longer and the triangle keeps its right angle: it is the same shape, only bigger. Each square grows by that number times itself, so the squares still add up.",
+        "Here 24 = 3 × 8 and 45 = 3 × 15. So this is the 8-15-17 triangle made 3 times bigger, and the hypotenuse is 3 × 17 = 51 cm.",
+        "A slip to avoid: adding the same number to every side does not keep the right angle. 3, 4, 5 with 2 added gives 5, 6, 7, and 25 + 36 = 61, not 49."
+       ],
+       "math": [
+        "A right-angled triangle has shorter sides 24 cm and 45 cm, as in the picture. How long is the hypotenuse, in cm?",
+        "24 = 3 × 8 and 45 = 3 × 15",
+        "8, 15, 17 is a triple: 64 + 225 = 289 = 17 × 17",
+        "Hypotenuse = 3 × 17 = 51",
+        "The hypotenuse is 51 cm. Check: 576 + 2025 = 2601 = 51 × 51."
+       ]
+      },
+      {
+       "title": "Scale a triple to find a shorter side",
+       "role": "strategy",
+       "instance": "gen:ahpyth:25,60,1",
+       "text": [
+        "The hypotenuse is 65 cm and one shorter side is 60 cm. 65 = 5 × 13 and 60 = 5 × 12.",
+        "12 and 13 belong to the 5-12-13 triple, so this triangle is 5-12-13 made 5 times bigger. The missing side is 5 × 5 = 25 cm.",
+        "This short cut works only when the sides are a multiple of a triple you know. If they are not, square the sides and take the square root."
+       ],
+       "math": [
+        "A right-angled triangle has hypotenuse 65 cm and one shorter side 60 cm, as in the picture. How long is the other shorter side, in cm?",
+        "65 = 5 × 13 and 60 = 5 × 12",
+        "5, 12, 13 is a triple: 25 + 144 = 169 = 13 × 13",
+        "Missing side = 5 × 5 = 25",
+        "The missing side is 25 cm. Check: 625 + 3600 = 4225 = 65 × 65."
+       ]
+      },
+      {
+       "title": "Is it right-angled? Yes",
+       "role": "strategy",
+       "instance": "gen:ahconv:9,0,0,0",
+       "text": [
+        "The rule works the other way round too. If the square of the longest side equals the other two squares added, there is a right angle, across from the longest side.",
+        "20, 21 and 29 are not a multiple of a triple we know, so test the squares."
+       ],
+       "math": [
+        "A triangle has sides 20 cm, 21 cm and 29 cm. Is it a right-angled triangle?",
+        "The longest side: 29",
+        "20 × 20 + 21 × 21 = 400 + 441 = 841",
+        "29 × 29 = 841",
+        "Equal, so the triangle is right-angled."
+       ]
+      },
+      {
+       "title": "Is it right-angled? No",
+       "role": "strategy",
+       "instance": "gen:ahconv:2,1,1,0",
+       "text": [
+        "Sides of 14 cm, 5 cm and 12 cm look close to 5-12-13, but close is not enough. The longest side is 14 cm."
+       ],
+       "math": [
+        "A triangle has sides 14 cm, 5 cm and 12 cm. Is it a right-angled triangle?",
+        "The longest side: 14",
+        "5 × 5 + 12 × 12 = 25 + 144 = 169",
+        "14 × 14 = 196",
+        "169 is not 196, so the triangle is not right-angled."
+       ]
+      },
+      {
+       "title": "Make a triple from an even number",
+       "role": "strategy",
+       "instance": "gen:ahgen:1,6,0",
+       "text": [
+        "For a whole number m bigger than 1, the numbers 2m, m² − 1 and m² + 1 are a triple.",
+        "Here the question gives the even member, 2m = 12. Halve it to find m = 6. Using 12 itself as m is a slip."
+       ],
+       "math": [
+        "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. Find the triple that contains 12 as its even member 2m. What is its other smaller number?",
+        "2m = 12, so m = 12 ÷ 2 = 6",
+        "m² = 6 × 6 = 36",
+        "m² − 1 = 36 − 1 = 35. This is the other smaller number.",
+        "m² + 1 = 36 + 1 = 37",
+        "The triple is 12, 35, 37. Check: 144 + 1225 = 1369 = 37 × 37."
+       ]
+      },
+      {
+       "title": "Make a triple from two numbers",
+       "role": "strategy",
+       "instance": "gen:ahgen:2,4,3",
+       "text": [
+        "For positive whole numbers m and n, with m bigger than n, the numbers m² − n², 2mn and m² + n² are a triple.",
+        "Take m = 4 and n = 3. Work out all three, then check."
+       ],
+       "math": [
+        "The numbers m² − n², 2mn and m² + n² form a Pythagorean triple for whole numbers m > n. Take m = 4 and n = 3. What is m² − n²?",
+        "m² = 4 × 4 = 16 and n² = 3 × 3 = 9",
+        "m² − n² = 16 − 9 = 7",
+        "2mn = 2 × 4 × 3 = 24",
+        "m² + n² = 16 + 9 = 25",
+        "The triple is 7, 24, 25. Check: 49 + 576 = 625 = 25 × 25."
+       ]
+      }
+     ],
+     "guided": "gen:ahpyth:21,72,1",
+     "check": "gen:ahpyth:45,60,0"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "needs": [],
+     "addresses": "subtracted-sides",
+     "screens": [
+      {
+       "title": "A common wrong answer",
+       "role": "misconception",
+       "instance": "gen:ahpyth:27,36,2",
+       "text": [
+        "A question: the hypotenuse is 45 cm and one shorter side is 27 cm. How long is the other shorter side? A common wrong answer is 18, from 45 − 27 = 18.",
+        "Test it. If the sides were 27, 18 and 45, the two small squares would make 729 + 324 = 1053. The big square is 45 × 45 = 2025. They do not match, so 18 cannot be right.",
+        "Why it goes wrong: the rule is about the squares on the sides, not the sides themselves. Taking away the lengths leaves out the squares."
+       ],
+       "math": [
+        "Wrong: 45 − 27 = 18",
+        "Test: 27 × 27 + 18 × 18 = 729 + 324 = 1053, not 45 × 45 = 2025"
+       ]
+      },
+      {
+       "title": "The right working",
+       "role": "worked-example",
+       "instance": "gen:ahpyth:27,36,2",
+       "text": [
+        "Take away the squares, not the sides. The square on the hypotenuse is the two smaller squares together, so taking one away leaves the other."
+       ],
+       "math": [
+        "A right-angled triangle has hypotenuse 45 cm and one shorter side 27 cm, as in the picture. How long is the other shorter side, in cm?",
+        "Square the hypotenuse: 45 × 45 = 2025",
+        "Square the shorter side you know: 27 × 27 = 729",
+        "Take it away: 2025 − 729 = 1296",
+        "√1296 = 36, because 36 × 36 = 1296",
+        "The missing side is 36 cm. Check: 729 + 1296 = 2025."
+       ],
+       "widget": {
+        "type": "scene",
+        "kind": "squares",
+        "a": 27,
+        "b": 36,
+        "ask": "b",
+        "unit": "cm",
+        "prompt": "Tap the picture, or use the slider, to draw the squares one step at a time.",
+        "success": "2025 − 729 = 1296, so the missing side is √1296 = 36 cm, not 18 cm.",
+        "goal": {
+         "measure": "show",
+         "equals": 3
+        }
+       }
+      }
+     ],
+     "guided": "gen:ahpyth:48,64,2",
+     "check": "gen:ahpyth:33,44,1"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "title": "What it builds on: squares and square roots",
+       "role": "prerequisite",
+       "instance": "gen:ahpyth:54,72,0",
+       "text": [
+        "Every Pythagoras question uses two older skills: squaring a number, and finding a square root.",
+        "Squaring means multiplying a number by itself. It is the area of a square with that side. For 54 × 54, split 54 into 50 and 4: 50 × 54 = 2700 and 4 × 54 = 216, so 54 × 54 = 2916.",
+        "A square root goes back the other way: it is the side of a square with that area. 9 × 9 = 81, so 90 × 90 = 8100, and √8100 = 90.",
+        "A common slip is halving instead of taking the square root. Half of 8100 is 4050, but 4050 × 4050 is far more than 8100. Always check: the root times itself must give the number back."
+       ],
+       "math": [
+        "54 × 54 = 2700 + 216 = 2916",
+        "90 × 90 = 8100, so √8100 = 90",
+        "Not 8100 ÷ 2 = 4050: 4050 × 4050 is not 8100"
+       ]
+      },
+      {
+       "title": "Back to the triangle: the hypotenuse",
+       "role": "worked-example",
+       "instance": "gen:ahpyth:54,72,0",
+       "text": [
+        "Now use both skills in a whole question. The hypotenuse is the side across from the right angle.",
+        "Square both shorter sides, add, then take the square root."
+       ],
+       "math": [
+        "A right-angled triangle has shorter sides 54 cm and 72 cm, as in the picture. How long is the hypotenuse, in cm?",
+        "Square one shorter side: 54 × 54 = 2916",
+        "Square the other: 72 × 72 = 5184",
+        "Add: 2916 + 5184 = 8100",
+        "√8100 = 90, because 90 × 90 = 8100",
+        "The hypotenuse is 90 cm."
+       ]
+      },
+      {
+       "title": "And a shorter side",
+       "role": "worked-example",
+       "instance": "gen:ahpyth:3,4,1",
+       "text": [
+        "For a shorter side, square, take away, then take the square root."
+       ],
+       "math": [
+        "A right-angled triangle has hypotenuse 5 cm and one shorter side 4 cm, as in the picture. How long is the other shorter side, in cm?",
+        "Square the hypotenuse: 5 × 5 = 25",
+        "Square the shorter side you know: 4 × 4 = 16",
+        "Take it away: 25 − 16 = 9",
+        "√9 = 3, because 3 × 3 = 9. Not 9 ÷ 2.",
+        "The missing side is 3 cm."
+       ]
+      }
+     ],
+     "guided": "gen:ahpyth:7,24,1",
+     "check": "gen:ahpyth:30,40,1"
+    }
+   ],
+   "practice": [
+    "gen:ahpyth:40,75,0",
+    "gen:ahpyth:39,80,2:mc",
+    "gen:ahpyth:16,63,1",
+    "gen:ahconv:10,0,1,0",
+    "gen:ahgen:0,5,0"
+   ],
+   "transfer": [
+    "gen:ahpyth:16,63,0:w",
+    "gen:ahconv:2,0,0,0:w",
+    "gen:ahgen:3,9,5:w"
+   ],
+   "retention": [
+    "gen:ahpyth:6,8,2",
+    "gen:ahconv:3,0,0,0"
+   ],
+   "probes": [],
+   "pool": {
+    "family": "ahpyth",
+    "version": "1.0.0"
+   },
+   "pools": [
+    {
+     "family": "ahpyth",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ahconv",
+     "version": "1.0.0"
+    },
+    {
+     "family": "ahgen",
+     "version": "1.0.0"
+    }
+   ],
+   "provenance": {
+    "origin": "synthesised",
+    "policy": "library@2+template@2+teaching-contract@1",
+    "family": "ahpyth",
+    "seed": [
+     24,
+     70,
+     0
+    ],
+    "blueprintVersion": "1.0.0",
+    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
+    "aiAssisted": true,
+    "licence": "CC0",
+    "examples": [
+     "gen:ahpyth:24,70,0",
+     "gen:ahpyth:27,36,2",
+     "gen:ahpyth:24,70,1"
+    ]
+   },
+   "chapterRecheck": {
+    "guided": "gen:ahpyth:48,55,1",
+    "check": "gen:ahpyth:13,84,0"
+   }
+  },
+  {
    "competency": "MATH.algebra.variables",
    "title": "The value of y = mx + c for a given x",
    "chapter": [
@@ -51770,355 +52317,6 @@
      "gen:ahpar:145,4",
      "gen:ahpar:37,4",
      "gen:ahpar:37,3"
-    ]
-   }
-  },
-  {
-   "competency": "MATH.geometry.pythagoras",
-   "title": "A missing side of a right triangle",
-   "chapter": [
-    {
-     "title": "Finding the hypotenuse",
-     "text": [
-      "The hypotenuse is the side opposite the right angle, and the longest side. Take a right-angled triangle whose two shorter sides are 24 cm and 70 cm (as in the picture): we want its hypotenuse.",
-      "The square on the hypotenuse is the sum of the squares on the other two sides: c² = a² + b²."
-     ],
-     "math": [
-      "A right-angled triangle has shorter sides 24 cm and 70 cm, as in the picture. How long is the hypotenuse, in cm?",
-      "The square of one shorter side: 24 × 24 = 576",
-      "The square of the other shorter side: 70 × 70 = 4900",
-      "576 + 4900 = 5476",
-      "√5476 = 74"
-     ],
-     "tip": "The two sides were added. The theorem adds the squares of the sides, then takes the square root.",
-     "role": "concept",
-     "instance": "gen:ahpyth:24,70,0",
-     "textFrom": "instance"
-    },
-    {
-     "title": "Is the triangle right-angled? The converse of Pythagoras",
-     "text": [
-      "The converse of Baudhayana–Pythagoras: if the square of the longest side equals the sum of the squares of the other two, the angle opposite the longest side is a right angle. If not, there is no right angle.",
-      "Find the longest side. Square it, and add the squares of the other two. Equal: right-angled. Not equal, even by a little: not right-angled."
-     ],
-     "math": [
-      "A carpenter checks the corner of a wooden picture frame he is making. He marks a point 6 cm from the corner along one side and a point 8 cm from the corner along the other, and the two marks are 11 cm apart. Is the corner a right angle?",
-      "The longest side is 11",
-      "The square of the first shorter side: 6 × 6 = 36",
-      "The square of the second shorter side: 8 × 8 = 64",
-      "The square of the longest side: 11 × 11 = 121",
-      "The squares of the other two add to 36 + 64 = 100",
-      "100 and 121 are not equal, so the triangle is not right-angled",
-      "So the answer is: No, it is not right-angled"
-     ],
-     "role": "worked-example",
-     "instance": "gen:ahconv:1,1,0,1"
-    },
-    {
-     "title": "Generating Pythagorean triples by a rule",
-     "text": [
-      "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. For whole numbers m > n, the numbers m² − n², 2mn and m² + n² also form one. Why the first rule works, with m = 9: the triple is 18, 80 and 82. Draw a square of side 82 and cut a square of side 80 from its corner. What is left is a border 2 wide: two strips, each 80 long and 2 wide, and a small 2 by 2 square in the corner. That is four rows of 80 and four more small squares, so four rows of 81. Four rows of 9 × 9 is the same as 18 × 18, because 18 = 2 × 9. So the square of 82 is the square of 80 and the square of 18 added. The same happens for every m.",
-      "From the even member 2m, halve it to get m. Work out m × m, then take away 1 for m² − 1 and add 1 for m² + 1. With m and n given, put them into the three expressions."
-     ],
-     "math": [
-      "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. Find the triple that contains 18 as its even member 2m. What is its largest number?",
-      "2m = 18, so m = 9",
-      "m² + 1 with m = 9: 9 × 9 + 1 = 81 + 1 = 82 (the other member, m² − 1, is 81 − 1 = 80)"
-     ],
-     "role": "worked-example",
-     "instance": "gen:ahgen:0,9,0"
-    }
-   ],
-   "diagnostics": [
-    "gen:ahpyth:36,77,2",
-    "gen:ahpyth:21,28,0",
-    "gen:ahpyth:33,56,2"
-   ],
-   "strategies": [
-    {
-     "id": "worked_steps",
-     "title": "Step by step",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Finding a shorter side, step by step",
-       "text": [
-        "From c² = a² + b²: a² = c² − b²."
-       ],
-       "math": [
-        "A right-angled triangle has hypotenuse 74 cm and one shorter side 70 cm, as in the picture. How long is the other shorter side, in cm?",
-        "The square of the hypotenuse: 74 × 74 = 5476",
-        "The square of the known shorter side: 70 × 70 = 4900",
-        "5476 − 4900 = 576",
-        "√576 = 24"
-       ],
-       "role": "worked-example",
-       "instance": "gen:ahpyth:24,70,1",
-       "textFrom": "instance"
-      },
-      {
-       "title": "Is the triangle right-angled? The converse of Pythagoras",
-       "text": [
-        "The converse of Baudhayana–Pythagoras: if the square of the longest side equals the sum of the squares of the other two, the angle opposite the longest side is a right angle. If not, there is no right angle.",
-        "Find the longest side. Square it, and add the squares of the other two. Equal: right-angled. Not equal, even by a little: not right-angled."
-       ],
-       "math": [
-        "A carpenter checks the corner of a wooden picture frame he is making. He marks a point 6 cm from the corner along one side and a point 8 cm from the corner along the other, and the two marks are 11 cm apart. Is the corner a right angle?",
-        "The longest side is 11",
-        "The square of the first shorter side: 6 × 6 = 36",
-        "The square of the second shorter side: 8 × 8 = 64",
-        "The square of the longest side: 11 × 11 = 121",
-        "The squares of the other two add to 36 + 64 = 100",
-        "100 and 121 are not equal, so the triangle is not right-angled",
-        "So the answer is: No, it is not right-angled"
-       ],
-       "role": "worked-example",
-       "instance": "gen:ahconv:1,1,0,1"
-      },
-      {
-       "title": "Generating Pythagorean triples by a rule",
-       "text": [
-        "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. For whole numbers m > n, the numbers m² − n², 2mn and m² + n² also form one. Why the first rule works, with m = 9: the triple is 18, 80 and 82. Draw a square of side 82 and cut a square of side 80 from its corner. What is left is a border 2 wide: two strips, each 80 long and 2 wide, and a small 2 by 2 square in the corner. That is four rows of 80 and four more small squares, so four rows of 81. Four rows of 9 × 9 is the same as 18 × 18, because 18 = 2 × 9. So the square of 82 is the square of 80 and the square of 18 added. The same happens for every m.",
-        "From the even member 2m, halve it to get m. Work out m × m, then take away 1 for m² − 1 and add 1 for m² + 1. With m and n given, put them into the three expressions."
-       ],
-       "math": [
-        "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. Find the triple that contains 18 as its even member 2m. What is its largest number?",
-        "2m = 18, so m = 9",
-        "m² + 1 with m = 9: 9 × 9 + 1 = 81 + 1 = 82 (the other member, m² − 1, is 81 − 1 = 80)"
-       ],
-       "role": "worked-example",
-       "instance": "gen:ahgen:0,9,0"
-      }
-     ],
-     "guided": "gen:ahpyth:27,36,1",
-     "check": "gen:ahpyth:11,60,1"
-    },
-    {
-     "id": "squares_on_sides",
-     "title": "Squares on the sides",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Squares on the sides",
-       "text": [
-        "Draw a square on each side of the triangle. The two smaller squares together have the same area as the big one.",
-        "So the area of the big square is a² + b², and its side is the square root.",
-        "To find a shorter side, go the other way round, step by step.",
-        "First, square the hypotenuse. That is the area of the big square.",
-        "Then square the shorter side you know and take it away. What is left is the area of the other small square.",
-        "Last, take the square root of what is left. That is the missing side.",
-        "Check: the two smaller squares add up to the big square again."
-       ],
-       "math": [
-        "A right-angled triangle has shorter sides 27 cm and 36 cm, as in the picture. How long is the hypotenuse, in cm?",
-        "The square of one shorter side: 27 × 27 = 729",
-        "The square of the other shorter side: 36 × 36 = 1296",
-        "729 + 1296 = 2025",
-        "√2025 = 45"
-       ],
-       "widget": {
-        "type": "triangle",
-        "right": true,
-        "sides": [
-         "36",
-         "45",
-         "27"
-        ]
-       },
-       "role": "strategy",
-       "instance": "gen:ahpyth:27,36,0"
-      },
-      {
-       "title": "Is the triangle right-angled? The converse of Pythagoras",
-       "text": [
-        "The converse of Baudhayana–Pythagoras: if the square of the longest side equals the sum of the squares of the other two, the angle opposite the longest side is a right angle. If not, there is no right angle.",
-        "Find the longest side. Square it, and add the squares of the other two. Equal: right-angled. Not equal, even by a little: not right-angled."
-       ],
-       "math": [
-        "A carpenter checks the corner of a wooden picture frame he is making. He marks a point 6 cm from the corner along one side and a point 8 cm from the corner along the other, and the two marks are 11 cm apart. Is the corner a right angle?",
-        "The longest side is 11",
-        "The square of the first shorter side: 6 × 6 = 36",
-        "The square of the second shorter side: 8 × 8 = 64",
-        "The square of the longest side: 11 × 11 = 121",
-        "The squares of the other two add to 36 + 64 = 100",
-        "100 and 121 are not equal, so the triangle is not right-angled",
-        "So the answer is: No, it is not right-angled"
-       ],
-       "role": "worked-example",
-       "instance": "gen:ahconv:1,1,0,1"
-      },
-      {
-       "title": "Generating Pythagorean triples by a rule",
-       "text": [
-        "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. For whole numbers m > n, the numbers m² − n², 2mn and m² + n² also form one. Why the first rule works, with m = 9: the triple is 18, 80 and 82. Draw a square of side 82 and cut a square of side 80 from its corner. What is left is a border 2 wide: two strips, each 80 long and 2 wide, and a small 2 by 2 square in the corner. That is four rows of 80 and four more small squares, so four rows of 81. Four rows of 9 × 9 is the same as 18 × 18, because 18 = 2 × 9. So the square of 82 is the square of 80 and the square of 18 added. The same happens for every m.",
-        "From the even member 2m, halve it to get m. Work out m × m, then take away 1 for m² − 1 and add 1 for m² + 1. With m and n given, put them into the three expressions."
-       ],
-       "math": [
-        "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. Find the triple that contains 18 as its even member 2m. What is its largest number?",
-        "2m = 18, so m = 9",
-        "m² + 1 with m = 9: 9 × 9 + 1 = 81 + 1 = 82 (the other member, m² − 1, is 81 − 1 = 80)"
-       ],
-       "role": "worked-example",
-       "instance": "gen:ahgen:0,9,0"
-      }
-     ],
-     "guided": "gen:ahpyth:16,30,1",
-     "check": "gen:ahpyth:11,60,0:mc"
-    },
-    {
-     "id": "triples",
-     "title": "Spot a triple",
-     "kind": "procedural",
-     "needs": [],
-     "screens": [
-      {
-       "title": "Spot a triple",
-       "text": [
-        "16 and 30 are 2 × 8 and 2 × 15: this triangle is 2 times the 8-15-17 triangle.",
-        "So its hypotenuse is 2 × 17 = 34."
-       ],
-       "math": [
-        "A right-angled triangle has shorter sides 16 cm and 30 cm, as in the picture. How long is the hypotenuse, in cm?",
-        "The square of one shorter side: 16 × 16 = 256",
-        "The square of the other shorter side: 30 × 30 = 900",
-        "256 + 900 = 1156",
-        "√1156 = 34"
-       ],
-       "role": "strategy",
-       "instance": "gen:ahpyth:16,30,0",
-       "textFrom": "instance"
-      },
-      {
-       "title": "Is the triangle right-angled? The converse of Pythagoras",
-       "text": [
-        "The converse of Baudhayana–Pythagoras: if the square of the longest side equals the sum of the squares of the other two, the angle opposite the longest side is a right angle. If not, there is no right angle.",
-        "Find the longest side. Square it, and add the squares of the other two. Equal: right-angled. Not equal, even by a little: not right-angled."
-       ],
-       "math": [
-        "A carpenter checks the corner of a wooden picture frame he is making. He marks a point 6 cm from the corner along one side and a point 8 cm from the corner along the other, and the two marks are 11 cm apart. Is the corner a right angle?",
-        "The longest side is 11",
-        "The square of the first shorter side: 6 × 6 = 36",
-        "The square of the second shorter side: 8 × 8 = 64",
-        "The square of the longest side: 11 × 11 = 121",
-        "The squares of the other two add to 36 + 64 = 100",
-        "100 and 121 are not equal, so the triangle is not right-angled",
-        "So the answer is: No, it is not right-angled"
-       ],
-       "role": "worked-example",
-       "instance": "gen:ahconv:1,1,0,1"
-      },
-      {
-       "title": "Generating Pythagorean triples by a rule",
-       "text": [
-        "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. For whole numbers m > n, the numbers m² − n², 2mn and m² + n² also form one. Why the first rule works, with m = 9: the triple is 18, 80 and 82. Draw a square of side 82 and cut a square of side 80 from its corner. What is left is a border 2 wide: two strips, each 80 long and 2 wide, and a small 2 by 2 square in the corner. That is four rows of 80 and four more small squares, so four rows of 81. Four rows of 9 × 9 is the same as 18 × 18, because 18 = 2 × 9. So the square of 82 is the square of 80 and the square of 18 added. The same happens for every m.",
-        "From the even member 2m, halve it to get m. Work out m × m, then take away 1 for m² − 1 and add 1 for m² + 1. With m and n given, put them into the three expressions."
-       ],
-       "math": [
-        "For any whole number m greater than 1, the numbers 2m, m² − 1 and m² + 1 form a Pythagorean triple. Find the triple that contains 18 as its even member 2m. What is its largest number?",
-        "2m = 18, so m = 9",
-        "m² + 1 with m = 9: 9 × 9 + 1 = 81 + 1 = 82 (the other member, m² − 1, is 81 − 1 = 80)"
-       ],
-       "role": "worked-example",
-       "instance": "gen:ahgen:0,9,0"
-      }
-     ],
-     "guided": "gen:ahpyth:40,75,2",
-     "check": "gen:ahpyth:18,80,0"
-    },
-    {
-     "id": "spot_the_mistake",
-     "title": "Spot the mistake",
-     "kind": "conceptual",
-     "needs": [],
-     "screens": [
-      {
-       "role": "misconception",
-       "instance": "gen:ahpyth:27,36,2",
-       "title": "A common wrong answer",
-       "text": [
-        "A question: “A right-angled triangle has hypotenuse 45 cm and one shorter side 27 cm, as in the picture. How long is the other shorter side, in cm?” A common wrong answer is 18.",
-        "The sides were subtracted. Subtract the squares, then take the square root."
-       ],
-       "math": [
-        "Not 18, but 36"
-       ]
-      }
-     ],
-     "guided": "gen:ahpyth:16,30,2",
-     "check": "gen:ahpyth:18,80,1:mc"
-    },
-    {
-     "id": "check_what_it_uses",
-     "title": "Check what it builds on",
-     "kind": "prerequisite",
-     "needs": [],
-     "screens": [
-      {
-       "role": "prerequisite",
-       "title": "What it uses",
-       "text": [
-        "Each step builds on another skill: Find squares and square roots. If a step is slow, practise that skill first."
-       ]
-      }
-     ],
-     "guided": "gen:ahpyth:40,75,1",
-     "check": "gen:ahpyth:24,70,2"
-    }
-   ],
-   "practice": [
-    "gen:ahpyth:40,75,0",
-    "gen:ahpyth:39,80,2:mc",
-    "gen:ahpyth:16,63,1",
-    "gen:ahconv:10,0,1,0",
-    "gen:ahgen:0,5,0"
-   ],
-   "transfer": [
-    "gen:ahpyth:16,63,0:w",
-    "gen:ahconv:2,0,0,0:w",
-    "gen:ahgen:3,9,5:w"
-   ],
-   "retention": [
-    "gen:ahpyth:6,8,2",
-    "gen:ahconv:3,0,0,0"
-   ],
-   "probes": [],
-   "pool": {
-    "family": "ahpyth",
-    "version": "1.0.0"
-   },
-   "pools": [
-    {
-     "family": "ahpyth",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ahconv",
-     "version": "1.0.0"
-    },
-    {
-     "family": "ahgen",
-     "version": "1.0.0"
-    }
-   ],
-   "provenance": {
-    "origin": "synthesised",
-    "policy": "library@2+template@2+teaching-contract@1",
-    "family": "ahpyth",
-    "seed": [
-     24,
-     70,
-     0
-    ],
-    "blueprintVersion": "1.0.0",
-    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-    "aiAssisted": true,
-    "licence": "CC0",
-    "examples": [
-     "gen:ahpyth:24,70,0",
-     "gen:ahpyth:27,36,2",
-     "gen:ahpyth:24,70,1"
     ]
    }
   },

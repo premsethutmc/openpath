@@ -1,6 +1,6 @@
 import { teachingScopeFor } from "./teaching-presentation";
 import { internalTopicDemonstration, topicReferral } from "./explanation-review";
-import { alignmentActive, followupCompatible, qualifiedFollowup } from "./method-alignment";
+import { alignmentActive, followupCompatible, methodCompatibility, qualifiedFollowup } from "./method-alignment";
 import { taughtExposureKeys } from "./teaching-exposure";
 /**
  * The unified learning module (Explore → Strategy → Chapter → Practise → Verify) and prerequisite recovery.
@@ -688,11 +688,23 @@ export function moduleState(competency: string, records: LearnerRecords, ev: Ski
   const latest = records.teaching.filter(t=>t.competency===competency).at(-1);
   const taught = latest && m.strategies.find(s=>s.id===latest.strategy);
   if (taught && alignmentActive(m,taught,records) && !["diagnostic","probe"].includes(activity) && !followupCompatible(m,taught,q,records)) {
+    // method-gap-lesson@1 (pythagoras-reconstruction): the question needs a method no lesson given here has taught. Where another
+    // lesson of this module teaches it (its method map says so) and has not been given yet, that lesson comes next: teaching
+    // first, not a run of checks on a method the question does not use. Its own guided question and check follow as for any lesson.
+    const gap=gapLesson(m,q,records);
+    if(gap)return {...ms,phase:"chapter",question:null,activity:undefined,strategy:gap,teachingReview:teachingStatus(m,gap),why:`method-gap-lesson@1: ${q} needs ${gap.id}`,reason:"The next question uses a method not explained yet. Here it is, then one on your own."};
     const replacement=blockCheck(m,taught,records);
     if(replacement)return {...ms,phase:"check",activity:"check",question:replacement,strategy:taught,reason:"One fresh question using the method explained. Other methods still need their own teaching or established evidence."};
     return withHandover({...ms,phase:"pause",question:null,reason:"No fresh question is supported by this explanation and your established methods. This teaching gap is not mastery; ask a teacher for the missing method."},m,records,now);
   }
   return { ...ms, activity };
+}
+/** method-gap-lesson@1: a lesson of the module not given yet whose current method map covers the question (never a
+ *  prerequisite or a misconception lesson, never one outside the learner's skill scope). */
+function gapLesson(m: Module, q: string, records: LearnerRecords): Strategy | null {
+  const given = new Set(records.teaching.filter((t) => t.competency === m.competency).map((t) => t.strategy));
+  return m.strategies.find((s) => !given.has(s.id) && s.kind !== "prerequisite" && !s.addresses && !s.requiresEducatorApproval && scopeAllows(m, s, records)
+    && methodCompatibility(m, s, q).status === "covered") ?? null;
 }
 /** retention-display@1: a scheduled delayed check carries its exact opening instant (the same instant the evidence uses to open it) */
 const withSchedule = (ms: ModuleState, ev: SkillEvidence): ModuleState => (ev.retention === "scheduled" && ev.retentionDueAt ? { ...ms, retentionOpensAt: ev.retentionDueAt } : ms);
@@ -738,8 +750,11 @@ function moduleStep(competency: string, records: LearnerRecords, ev: SkillEviden
   // grade8-fix-platform: a question the learner was taught (solved on a lesson they were shown) is served only as a last resort,
   // when no fresh question of the list is left
   const taught = taughtExposureKeys(records);
+  // freshness@2 (pythagoras-reconstruction): a listed question whose problem was already answered in another form (the same
+  // triangle asked for another side) is not asked again; only families that declare a problemKey are affected
+  const metProblems = new Set(records.attempts.map((a) => problemKeyOf(a.questionId)));
   const unanswered = (ids: string[]) => {
-    const open = gradeFirst(records, ids.filter((id) => keyboardOffered(id) && !answered(records, id) && withinGrade(records, id)));
+    const open = gradeFirst(records, ids.filter((id) => keyboardOffered(id) && !answered(records, id) && !metProblems.has(problemKeyOf(id)) && withinGrade(records, id)));
     return open.find((id) => !taught.has(exposureKey(id))) ?? open[0] ?? null;
   };
   // skill-units@1: skills taught here with a scoped explanation (exterior angle, vertically opposite angles, two dice, ...)
@@ -1190,12 +1205,20 @@ function freshTableCheck(m: Module, st: Strategy, records: LearnerRecords, id: s
       && followupCompatible(m, st, qid, records) && !seen.has(shownMultiplicationFacts(question(qid).prompt)[0]);
   });
 }
+/** The strategy's own check when the learner has not met that problem (in any format or relabelling) and it is compatible. */
+function freshOwnCheck(m: Module, st: Strategy, records: LearnerRecords): string | null {
+  const met = new Set([...records.attempts, ...records.unresolved, ...(records.pending ?? [])].map((a) => problemKeyOf(a.questionId)));
+  for (const key of taughtExposureKeys(records)) met.add(key);
+  return keyboardOffered(st.check) && !answered(records, st.check) && withinGrade(records, st.check) && !quarantined(st.check) && !met.has(problemKeyOf(st.check)) && followupCompatible(m, st, st.check, records) ? st.check : null;
+}
 /** The question for a block's check alone: the strategy's own check if the learner has never seen it, else a fresh one. */
 export const blockCheck = (m: Module, st: Strategy, records: LearnerRecords): string | null => {
   // operation-worked@1: a one-step lesson is checked on its own check, the same step (a different step cannot show the slip)
   if (OPERATION_ONLY.has(st.id) && keyboardOffered(st.check) && !answered(records, st.check) && withinGrade(records, st.check) && !quarantined(st.check)) return st.check;
   const unit = unitOfStrategy(m, st);
-  if (alignmentActive(m, st, records) && !unit) return questionForRequirement(m, "check", records, id => followupCompatible(m, st, id, records));
+  // own-check-first@1 (pythagoras-reconstruction): the lesson's own reserved check, while it is fresh and uses the method taught,
+  // before any other check from the pool
+  if (alignmentActive(m, st, records) && !unit) return freshOwnCheck(m, st, records) ?? questionForRequirement(m, "check", records, id => followupCompatible(m, st, id, records));
   if (unit) return freshTableCheck(m, st, records, unitCheck(m, unit, records, st));
   const own = keyboardOffered(st.check) && !answered(records, st.check) && withinGrade(records, st.check) ? st.check : null;
   const usual = own ?? fromPool(m, "check", records);

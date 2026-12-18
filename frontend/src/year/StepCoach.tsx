@@ -7,7 +7,7 @@
  * Practice and feedback only: never in a test.
  */
 import { useMemo, useState } from "react";
-import { lessonWay } from "../../../packages/learning/src/lesson-way";
+import { openingWay } from "../../../packages/learning/src/lesson-way";
 import { briefOf, cardFor, helpMethods, stepsHelp } from "../../../packages/learning/src/step-help";
 import { smallerOf } from "../../../packages/learning/src/working";
 import { Board } from "./Board";
@@ -82,12 +82,14 @@ function StepEntry({ ask, onRight }: { ask: StepAsk & { choices?: string[] }; on
  *  `onDone` is called when the last step has been done or shown. */
 /** one-help@1: in practice the coach lives inside the child's own working ("Work it out step by step"), not beside it:
  *  `shown` opens it from outside (the "I'm stuck" button and the "Help" button in the working are the same thing). */
-export function StepCoach({ qid, onUsed, opener = "I'm stuck", startOpen = false, onDone, shown }: { qid: string; onUsed?: () => void; opener?: string; startOpen?: boolean; onDone?: () => void; shown?: boolean }) {
+/** `way`: the lesson just taught (taught-ways@2): its way of working (a name), or null for the usual way; left out where
+ *  the question is not asked straight after a lesson. */
+export function StepCoach({ qid, onUsed, opener = "I'm stuck", startOpen = false, onDone, shown, way }: { qid: string; onUsed?: () => void; opener?: string; startOpen?: boolean; onDone?: () => void; shown?: boolean; way?: string | null }) {
   // methods@1: where a question can be worked more than one way, the ways are tabs (the taught method first)
   const methods = useMemo(() => helpMethods(qid), [qid]);
   // remembered-way@1: the way a child last chose (a layout their book uses) opens first next time, on this device
   // taught-ways@1: a question inside a lesson opens on the way that lesson teaches, whatever was chosen elsewhere
-  const [method, setMethod] = useState(() => { const taught = methods.indexOf(lessonWay(qid) ?? ""); if (taught >= 0) return taught; try { const i = methods.indexOf(localStorage.getItem("openpath-way") ?? ""); return i > 0 ? i : 0; } catch { return 0; } });
+  const [method, setMethod] = useState(() => openingWay(methods, qid, way));
   const steps = useMemo(() => stepsHelp(qid, method), [qid, method]);
   // chintu@1: on a question of Classes 1 to 5, Chintu the cat says what to do next
   const cls = useMemo(() => classOfQuestion(qid), [qid]);

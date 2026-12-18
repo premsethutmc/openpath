@@ -1806,6 +1806,8 @@ export const B08: Def[] = [
       instance: pythTeaching,
       caseOf: ([, , f]) => (f === 0 ? "hypotenuse" : "shorter side"),
     },
+    // freshness@2: the hypotenuse of 6 and 8 and a shorter side of 10 and 6 are the same triangle: one problem, whichever side is asked
+    problemKey: ([a, b]) => `${a},${b}`,
     limits: "Whole-number right triangles with hypotenuse up to 100; the converse and surd answers are not asked here.",
   },
 

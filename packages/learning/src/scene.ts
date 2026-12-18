@@ -39,6 +39,7 @@
  * and areas), a `triangle` kind (two angles set, the third follows), and a line that turns about a fixed point (`through`).
  */
 
+import { squaresDraw, squaresGeometry, squaresProblems, type SquareSide } from "./scene-figures";
 import { pickAt, pickCheck, pickDraw, pickName, pickParts, pickWords, ratiosAt, ratiosDraw, ratiosOf, TALLY_BOX, tallyDraw, tallyInDrop, tallyTileAt, tallyNum, tallyTileXY, tallyTileLabel, tangentAt, tangentDraw, tangentOf, tileText, type PickFigure } from "./scene-figures";
 import { tallyAt, tallyClicks, tallyProblems, type TallyScene } from "./tally";
 import { LIFT, liftAct, liftRemind, liftCue, liftCum, liftFloors, liftFrames, liftLook, liftNow, liftProblems, liftRest, liftSum } from "./lift";
@@ -156,6 +157,12 @@ export interface RatiosScene extends Base { kind: "ratios" }
 /** conic-tangent@1: the ellipse x²/a² + y²/b² = 1 (a and b whole, 2 to 6) with a point that goes round it in steps of 15°.
  * The tangent at the point is drawn (with `normal`, the normal as well) and its slope is worked out exactly: −b²x/(a²y). */
 export interface TangentScene extends Base { kind: "tangent"; a: number; b: number; normal?: boolean }
+/** squares@1: a right triangle with legs a and b (whole, its hypotenuse whole) and a square on each side, built one step
+ *  at a time by tapping: the triangle with its sides, the two squares that are known, the third square's area (their sum
+ *  for the hypotenuse, their difference for a leg), then its side as the square root. `ask` is the side worked out ("c",
+ *  the hypotenuse; "a" or "b", a leg); `turn` turns the whole figure, so the hypotenuse is found by the right angle it
+ *  faces, not by where it lies; `unit` is written after the lengths. */
+export interface SquaresScene extends Base { kind: "squares"; a: number; b: number; ask: SquareSide; turn?: number; unit?: string }
 /** tally@1: the counter and the lift (tally.ts), with the goal and options every scene has. */
 export type TallyKind = Omit<TallyScene, "goal"> & Base;
 /** lift@1: a tally scene that is a lift ride (lift.ts), not a counter of rupees, degrees or metres. */
@@ -171,7 +178,7 @@ export const ownStart = (s: Scene): boolean => isLift(s) || s.kind === "sort";
 export const startTap = (s: Scene): number | null => (s.kind === "sort" ? SORT_GO : isLift(s) ? 2 : null);
 /** How long the child may do nothing before what to do is said again (at most three times). */
 export const remindMs = (s: Scene): number => (s.kind === "sort" ? 7000 : 6000);
-export type Scene = SortKind | BoxesKind | TallyKind | PickScene | RatiosScene | TangentScene | StripsScene | SlopeScene | AccumulateScene | LineScene | TriangleScene | TransformScene | RectangleScene | JoinScene | FractionScene | NumberLineScene | ArrayScene | CommasScene | OrderScene | BarsScene;
+export type Scene = SortKind | BoxesKind | TallyKind | PickScene | RatiosScene | TangentScene | SquaresScene | StripsScene | SlopeScene | AccumulateScene | LineScene | TriangleScene | TransformScene | RectangleScene | JoinScene | FractionScene | NumberLineScene | ArrayScene | CommasScene | OrderScene | BarsScene;
 export type CurveScene = StripsScene | SlopeScene | AccumulateScene;
 export type SceneKind = Scene["kind"];
 
@@ -256,6 +263,16 @@ export function curveText(s: Curve): string {
   }));
 }
 
+/** squares@1: the three sides and their squares. */
+function squaresOf(s: SquaresScene) { const c = Math.round(Math.sqrt(s.a * s.a + s.b * s.b)); return { len: { a: s.a, b: s.b, c } as Record<SquareSide, number>, sq: { a: s.a * s.a, b: s.b * s.b, c: c * c } as Record<SquareSide, number> }; }
+/** squares@1: the line under the picture at each step, every operation in words a child can read. */
+export function squaresWords(s: SquaresScene, step: number): string {
+  const q = squaresOf(s), [k1, k2] = (["a", "b", "c"] as SquareSide[]).filter((k) => k !== s.ask), u = s.unit ? ` ${s.unit}` : "";
+  if (step <= 0) return `The hypotenuse is across from the right angle${s.ask === "c" ? ": that is the side we want" : `: it is ${q.len.c}${u}`}.`;
+  if (step === 1) return `Square each side we know: ${q.len[k1]} × ${q.len[k1]} = ${q.sq[k1]} and ${q.len[k2]} × ${q.len[k2]} = ${q.sq[k2]}.`;
+  if (step === 2) return s.ask === "c" ? `The two small squares together make the big one: ${q.sq.a} + ${q.sq.b} = ${q.sq.c}.` : `The big square is the two small ones together, so take away the one we know: ${q.sq.c} − ${q.sq[s.ask === "a" ? "b" : "a"]} = ${q.sq[s.ask]}.`;
+  return `The side of a square of ${q.sq[s.ask]} is √${q.sq[s.ask]} = ${q.len[s.ask]}${u}, because ${q.len[s.ask]} × ${q.len[s.ask]} = ${q.sq[s.ask]}.`;
+}
 /** The whole-degree angles a triangle scene can show: the two set angles are kept to a triangle (their sum at most 170°). */
 function tri(state: SceneState) { const a = state.a, b = Math.min(state.b, 170 - a); return { a, b, c: 180 - a - b }; }
 
@@ -265,6 +282,7 @@ export function controls(s: Scene): Control[] {
   if (s.kind === "boxes") return [{ key: "step", label: "Steps done", min: 0, max: 2 * (s.a + s.b) - 1, step: 1, start: 0 }];
   if (s.kind === "tally") return [{ key: "dropped", label: "Tiles in the lift", min: 0, max: s.tiles.length, step: 1, start: 0 }];
   if (s.kind === "pick") return [{ key: "part", label: "Which part", min: 0, max: pickParts(s.figure).length, step: 1, start: 0 }];
+  if (s.kind === "squares") return [{ key: "show", label: "Step", min: 0, max: 3, step: 1, start: 0 }];
   if (s.kind === "tangent") return [{ key: "turn", label: "Move the point round", min: 0, max: 345, step: 15, start: s.goal.measure === "turn" && s.goal.equals === 30 ? 60 : 30 }];
   if (s.kind === "ratios") return [{ key: "angle", label: "Angle θ", min: 15, max: 70, step: 5, start: s.goal.measure === "angle" && s.goal.equals === 40 ? 25 : 40 }, { key: "size", label: "Size", min: 5, max: 10, step: 1, start: s.goal.measure === "size" && s.goal.equals === 8 ? 6 : 8 }];
   if (s.kind === "strips") return [{ key: "n", label: "Strips", min: 1, max: s.max ?? 100, step: 1, start: Math.min(4, s.max ?? 100) }];
@@ -386,6 +404,7 @@ export function measures(s: Scene, state: SceneState): Record<string, number> {
   if (s.kind === "sort") { const n = sortNow(s, state); return { done: n.finished ? 1 : 0, step: n.step }; }
   if (s.kind === "boxes") { const b = boxesNow(s, state); return { placed: b.placed, counted: b.counted, step: b.step }; }
   if (s.kind === "pick") { const id = pickParts(s.figure)[state.part - 1]; return { part: state.part, wrong: id !== undefined && s.ask.includes(id) ? 0 : 1 }; }
+  if (s.kind === "squares") { const q = squaresOf(s); return { show: state.show, side: state.show >= 3 ? q.len[s.ask] : 0, area: state.show >= 2 ? q.sq[s.ask] : 0 }; }
   if (s.kind === "tangent") { const t = tangentOf(s.a, s.b, state.turn); return { turn: state.turn, x: r6(t.x), y: r6(t.y), flat: t.flat ? 1 : 0, upright: t.upright ? 1 : 0, slope: t.upright ? 0 : r6(t.slope), sloped: t.upright ? 0 : 1 }; }
   if (s.kind === "ratios") { const r = ratiosOf(state.angle, state.size); return { angle: state.angle, size: state.size, sin: r6(r.sin), cos: r6(r.cos), tan: r6(r.tan) }; }
   if (s.kind === "bars") {
@@ -428,7 +447,7 @@ export function measures(s: Scene, state: SceneState): Record<string, number> {
   if (s.kind === "slope") return { x: state.x, value: f.value(state.x), slope: f.slope(state.x) };
   return { x: state.x, height: f.value(state.x), total: f.area(s.from, state.x), width: state.x - s.from };
 }
-const MEASURES: Record<SceneKind, string[]> = { sort: ["done", "step"], boxes: ["placed", "counted", "step"], tally: ["total", "dropped"], tangent: ["turn", "x", "y", "flat", "upright", "slope", "sloped"], pick: ["part", "wrong"], ratios: ["angle", "size", "sin", "cos", "tan"], bars: ["y", "miss", "above"], order: ["wrong", "first", "last"], commas: ["a", "b", "c", "miss"], fraction: ["n", "k", "miss", "ahead", "behind", "other", "exact"], numberline: ["x", "moved", "size"], array: ["rows", "cols", "count", "off", "left"], strips: ["n", "sum", "exact", "gap", "gapPercent"], slope: ["x", "value", "slope"], accumulate: ["x", "height", "total", "width"], line: ["m", "c", "miss"], triangle: ["a", "b", "c", "sum", "miss"], transform: ["a", "b", "c", "d", "det", "miss"], rectangle: ["w", "h", "perimeter", "area", "off", "shortOfBest"], join: ["k", "left", "right", "point", "gap", "miss"] };
+const MEASURES: Record<SceneKind, string[]> = { sort: ["done", "step"], boxes: ["placed", "counted", "step"], tally: ["total", "dropped"], tangent: ["turn", "x", "y", "flat", "upright", "slope", "sloped"], squares: ["show", "side", "area"], pick: ["part", "wrong"], ratios: ["angle", "size", "sin", "cos", "tan"], bars: ["y", "miss", "above"], order: ["wrong", "first", "last"], commas: ["a", "b", "c", "miss"], fraction: ["n", "k", "miss", "ahead", "behind", "other", "exact"], numberline: ["x", "moved", "size"], array: ["rows", "cols", "count", "off", "left"], strips: ["n", "sum", "exact", "gap", "gapPercent"], slope: ["x", "value", "slope"], accumulate: ["x", "height", "total", "width"], line: ["m", "c", "miss"], triangle: ["a", "b", "c", "sum", "miss"], transform: ["a", "b", "c", "d", "det", "miss"], rectangle: ["w", "h", "perimeter", "area", "off", "shortOfBest"], join: ["k", "left", "right", "point", "gap", "miss"] };
 
 /** Whether the goal is reached in this state. */
 export function met(s: Scene, state: SceneState): boolean {
@@ -509,6 +528,7 @@ export function readout(s: Scene, state: SceneState): string {
     return `${head} = ${state.at !== undefined && state.at !== total ? "…" : u(total)}`;
   }
   if (s.kind === "pick") { const id = pickParts(s.figure)[state.part - 1]; return id === undefined ? "Tap the picture to choose." : `You chose ${pickName(s.figure, id).split(":")[0]}.`; }
+  if (s.kind === "squares") return squaresWords(s, state.show);
   if (s.kind === "tangent") { const t = tangentOf(s.a, s.b, state.turn), two = (n: number) => fmt(Math.round(n * 100) / 100); return `Point (${two(t.x)}, ${two(t.y)}) · ${t.upright ? "the tangent is straight up: it has no slope" : t.flat ? "the tangent is flat: slope 0" : `slope of the tangent = ${two(t.slope)}`}${s.normal && !t.upright && !t.flat ? ` · slope of the normal = ${two(-1 / t.slope)}` : ""}`; }
   if (s.kind === "ratios") { const r = ratiosOf(state.angle, state.size), one = (n: number) => fmt(Math.round(n * 10) / 10), two = (n: number) => fmt(Math.round(n * 100) / 100); return `θ = ${state.angle}° · sin θ = ${one(r.opp)} ÷ ${one(state.size)} = ${two(r.sin)} · cos θ = ${two(r.cos)} · tan θ = ${two(r.tan)}`; }
   const m = measures(s, state);
@@ -601,6 +621,14 @@ export function draw(s: Scene, state: SceneState): Shape[] {
     return tallyDraw({ floors: s.floors, start: s.start, tiles: s.tiles, used, at: state.at ?? tallyTotal(s, state), from: state.from, held, refused: state.refused ? state.refused - 1 : undefined, unit: s.unit, hintArrow: used.length === 0 && !held, ...(s.goTo ? { goTo: true } : {}), ...(state.taken ? { taken: state.taken - 1 } : {}) });
   }
   if (s.kind === "pick") { const id = pickParts(s.figure)[state.part - 1] ?? null; return pickDraw(s.figure, id, id !== null && s.ask.includes(id), !!s.labels); }
+  if (s.kind === "squares") {
+    const q = squaresOf(s), known = (["a", "b", "c"] as SquareSide[]).filter((k) => k !== s.ask), n = state.show, u = s.unit ? ` ${s.unit}` : "";
+    const show: SquareSide[] = n >= 2 ? ["a", "b", "c"] : n >= 1 ? known : [];
+    const areas: Partial<Record<SquareSide, string>> = {};
+    for (const k of show) areas[k] = k === s.ask ? String(q.sq[k]) : String(q.sq[k]);
+    const sides = Object.fromEntries((["a", "b", "c"] as SquareSide[]).map((k) => [k, k === s.ask && n < 3 ? "?" : `${q.len[k]}${u}`])) as Record<SquareSide, string>;
+    return squaresDraw(s.a, s.b, s.turn ?? 0, show, areas, sides, n === 2 || n === 3 ? s.ask : null);
+  }
   if (s.kind === "tangent") return tangentDraw(s.a, s.b, state.turn, !!s.normal);
   if (s.kind === "ratios") return ratiosDraw(state.angle, state.size, (n) => fmt(Math.round(n * 10) / 10));
   const out: Shape[] = [];
@@ -897,6 +925,8 @@ export function pointer(s: Scene, state: SceneState, x: number, y: number, hold?
  * on the tray, it goes back. Every other kind is unchanged by letting go.
  */
 export function release(s: Scene, state: SceneState, x: number, y: number): SceneState {
+  // squares@1: a tap on the picture builds the next step (the slider goes back as well as forward)
+  if (s.kind === "squares") return x < 0 ? state : set(s, state, "show", state.show + 1);
   if (s.kind === "sort") return state.held === undefined ? state : sortGrip(s, state, x, y) === state.held ? sortAct(s, state, state.held) : sortRest(state);
   if (s.kind === "boxes") {
     // boxes@1: while counting, any touch on a thing is a tap; then a thing tapped, or let go on the board, goes on it
@@ -1023,6 +1053,7 @@ export function describe(s: Scene): string {
     return `A lift beside a big counter${u}. The lift starts on floor ${fmt(s.start)}. Its floors go from ${fmt(lo)} to ${fmt(hi)}; 0 is the ground floor${lo < 0 ? ", and the floors below it are basement floors with minus numbers" : ""}. Tiles to put in the lift${s.anyOrder ? ", in any order" : ", one after another"}: ${s.goTo ? s.tiles.map((_, i) => `one that takes it to ${fmt(tallyAt(s.start, s.tiles, i + 1))}`).join(", ") : s.tiles.map((t) => tileText(t, s.unit)).join(", ")}. A plus tile takes the lift up and a minus tile takes it down, one floor at a time, and the counter says every number on the way. Tap a tile or drag it to the lift, or use the slider. ${s.prompt}`;
   }
   if (s.kind === "pick") return `A picture of ${pickWords(s.figure)}. Its parts can be chosen by tapping them, or with a slider. ${s.prompt}`;
+  if (s.kind === "squares") { const q = squaresOf(s), u = s.unit ? ` ${s.unit}` : ""; return `A right-angled triangle${s.turn ? ", turned round," : ""} with its right angle marked by a small square. Its two shorter sides are ${s.ask === "a" ? "?" : `${q.len.a}${u}`} and ${s.ask === "b" ? "?" : `${q.len.b}${u}`}, and the hypotenuse, the side across from the right angle, is ${s.ask === "c" ? "?" : `${q.len.c}${u}`}. A square is drawn on each side, one step at a time, by tapping the picture or with a slider; each square shows its area. ${s.prompt}`; }
   if (s.kind === "tangent") return `An interactive ellipse, ${s.a} units wide each side of its centre and ${s.b} units high. A point moves round it, by dragging or with a slider, and the tangent line${s.normal ? " and the normal" : ""} at the point is drawn, with its slope. ${s.prompt}`;
   if (s.kind === "ratios") return `An interactive right triangle with the angle θ at the left. Two sliders set the angle and the size, and sin θ, cos θ and tan θ are worked out from its sides. ${s.prompt}`;
   if (s.kind === "strips") return `${named(s, `An interactive graph of y = ${curveText(s)} from x = ${fmt(s.from)} to x = ${fmt(s.to)}.`)} A slider sets how many strips are drawn under the curve. ${s.prompt}`;
@@ -1101,6 +1132,13 @@ export function check(v: unknown): string[] {
     if (why) bad.push(why);
     else if (!(Array.isArray(s.ask) && s.ask.length >= 1 && s.ask.every((a) => pickParts(s.figure).includes(a)))) bad.push("ask must name parts of the figure");
     if (typeof s.hint !== "string" || !s.hint.trim() || s.hint.length > 200) bad.push("hint must be 1 to 200 characters");
+  } else if (s.kind === "squares") {
+    const c = Math.sqrt(s.a * s.a + s.b * s.b);
+    if (!(Number.isInteger(s.a) && Number.isInteger(s.b) && s.a >= 1 && s.b >= 1 && s.a <= 100 && s.b <= 100 && Number.isInteger(c))) bad.push("the legs must be whole numbers with a whole hypotenuse");
+    else bad.push(...squaresProblems(squaresGeometry(s.a, s.b), s.a, s.b));
+    if (!["a", "b", "c"].includes(s.ask)) bad.push("ask must be a, b or c");
+    if (s.turn !== undefined && !(Number.isInteger(s.turn) && s.turn >= 0 && s.turn < 360)) bad.push("turn must be whole degrees from 0 to 359");
+    if (s.unit !== undefined && !(typeof s.unit === "string" && /^[a-z]{1,3}$/.test(s.unit))) bad.push("unit must be a short unit such as cm");
   } else if (s.kind === "tangent") {
     if (!(Number.isInteger(s.a) && Number.isInteger(s.b) && s.a >= 2 && s.a <= 6 && s.b >= 2 && s.b <= 6)) bad.push("an ellipse needs whole half-widths a and b from 2 to 6");
   } else if (s.kind === "ratios") {

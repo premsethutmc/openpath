@@ -3,6 +3,26 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-18",
+   "status": "waiting for approval",
+   "title": "Pythagoras lessons rebuilt: each teaches one method fully, with squares you can see, and checks only what it taught",
+   "what": "The six Pythagoras explanations sent back in the November and December reviews are rewritten. The opening lesson now says which side is the hypotenuse by the right angle it faces (the triangle is turned to show it), works a missing hypotenuse and a missing shorter side with units, the rule the other way round with a yes and a no, and both rules that make triples. 'Squares on the sides' now draws a real square on each side, one step at a time, and works both kinds of question. 'Spot a triple' teaches the four triples, scaling for a hypotenuse and for a shorter side, the converse, and both triple rules (including when a question gives the even number 2m), and its own questions are only ones those triples can answer. 'Step by step' is about the shorter side only. 'Spot the mistake' shows the slip 45 − 27 = 18, why it fails, and the right working. 'What it builds on' teaches squaring and square roots, then a whole question of each kind. 'I'm stuck' after a lesson now works the question the way that lesson taught. A learner is never asked a method no lesson has taught yet: the lesson that teaches it comes first. All six wait for a fresh independent review; none is approved.",
+   "links": [
+    {
+     "label": "Pythagoras: the child's view",
+     "href": "/year/#try-skill=MATH.geometry.pythagoras"
+    },
+    {
+     "label": "Owner view",
+     "href": "/owner/"
+    },
+    {
+     "label": "This list",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
    "date": "2026-12-17",
    "status": "ready",
    "title": "Lessons show their own pictures, and the help works the way the lesson teaches",

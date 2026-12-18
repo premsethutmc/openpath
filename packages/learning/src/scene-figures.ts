@@ -596,3 +596,78 @@ export function sortDraw(L: SortLayout, v: SortView): Shape[] {
   if (v.finger) out.push({ t: "text", x: v.finger[0], y: v.finger[1], s: "👆", role: "sort-finger" });
   return out;
 }
+
+/* squares@1: a right triangle with a square drawn on each of its three sides (Baudhayana–Pythagoras). Legs a and b meet at
+ * the right angle; the hypotenuse c faces it. The squares stand outside the triangle on its own sides, at the true lengths,
+ * so the picture is the rule: the two squares on the legs together have the area of the square on the hypotenuse. The
+ * figure can be turned (`turn`, degrees) so the hypotenuse is not always the sloping side: it is the side across from the
+ * right angle, wherever that is. Geometry only; scene.ts gives it its steps, words and checks. */
+export type SquareSide = "a" | "b" | "c";
+export interface SquaresGeometry { tri: [number, number][]; right: [number, number]; squares: Record<SquareSide, [number, number][]> }
+/** The figure in plain units (y up), before it is placed in the box: the right angle at (0, 0), a along x, b along y. */
+export function squaresGeometry(a: number, b: number): SquaresGeometry {
+  const A: [number, number] = [a, 0], B: [number, number] = [0, b];
+  return {
+    tri: [[0, 0], A, B], right: [0, 0],
+    squares: {
+      a: [[0, 0], A, [a, -a], [0, -a]],
+      b: [[0, 0], [-b, 0], [-b, b], B],
+      // outwards from the hypotenuse AB, away from the right angle: along (b, a)
+      c: [A, [a + b, a], [b, a + b], B],
+    },
+  };
+}
+/** What is wrong with a squares figure: each "square" must have four equal sides and four right angles, sit on its own
+ *  side of the triangle, and the triangle must have its right angle where it is marked. Empty when it is a true figure. */
+export function squaresProblems(g: SquaresGeometry, a: number, b: number): string[] {
+  const bad: string[] = [], eps = 1e-6, sub = (p: number[], q: number[]) => [p[0] - q[0], p[1] - q[1]], len = (v: number[]) => Math.hypot(v[0], v[1]);
+  const [R, A, B] = g.tri, ra = sub(A, R), rb = sub(B, R);
+  if (Math.abs(ra[0] * rb[0] + ra[1] * rb[1]) > eps) bad.push("the marked angle is not a right angle");
+  if (Math.abs(len(ra) - a) > eps || Math.abs(len(rb) - b) > eps) bad.push("the legs are not the lengths given");
+  const sides: Record<SquareSide, [number[], number[]]> = { a: [R, A], b: [R, B], c: [A, B] };
+  for (const k of ["a", "b", "c"] as SquareSide[]) {
+    const q = g.squares[k];
+    if (q.length !== 4) { bad.push(`the square on ${k} needs four corners`); continue; }
+    const e = q.map((p, i) => sub(q[(i + 1) % 4], p)), n = e.map(len);
+    if (n.some((x) => Math.abs(x - n[0]) > eps)) bad.push(`the square on ${k} has unequal sides`);
+    if (e.some((v, i) => Math.abs(v[0] * e[(i + 1) % 4][0] + v[1] * e[(i + 1) % 4][1]) > eps)) bad.push(`the square on ${k} has a corner that is not a right angle`);
+    const [p, r] = sides[k], has = (pt: number[]) => q.some((x) => Math.abs(x[0] - pt[0]) < eps && Math.abs(x[1] - pt[1]) < eps);
+    if (!has(p) || !has(r) || Math.abs(n[0] - len(sub(r, p))) > eps) bad.push(`the square on ${k} is not on that side`);
+    // outside the triangle: the square's centre is on the other side of its edge from the third corner
+    const third = R === p || R === r ? (k === "a" ? B : A) : R, mid = [(q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2];
+    const cross = (o: number[], u: number[], v: number[]) => (u[0] - o[0]) * (v[1] - o[1]) - (u[1] - o[1]) * (v[0] - o[0]);
+    if (Math.sign(cross(p, r, mid)) === Math.sign(cross(p, r, third))) bad.push(`the square on ${k} is drawn over the triangle`);
+  }
+  return bad;
+}
+/** The drawing: the figure turned and fitted into the 340 × 220 box. `show` lists the squares drawn so far, `areas` the
+ *  label inside each (a number or "?"), `sides` the label beside each side. */
+export function squaresDraw(a: number, b: number, turn: number, show: SquareSide[], areas: Partial<Record<SquareSide, string>>, sides: Record<SquareSide, string>, lit: SquareSide | null): Shape[] {
+  const g = squaresGeometry(a, b), t = (turn * Math.PI) / 180, rot = (p: [number, number]): [number, number] => [p[0] * Math.cos(t) - p[1] * Math.sin(t), p[0] * Math.sin(t) + p[1] * Math.cos(t)];
+  const all = [...g.tri, ...Object.values(g.squares).flat()].map(rot);
+  const xs = all.map((p) => p[0]), ys = all.map((p) => p[1]), [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const k = Math.min(280 / (x1 - x0), 170 / (y1 - y0)), ox = 170 - ((x0 + x1) / 2) * k, oy = 110 + ((y0 + y1) / 2) * k;
+  const P = (p: [number, number]): [number, number] => { const r = rot(p); return [px(ox + r[0] * k), px(oy - r[1] * k)]; };
+  const poly = (pts: [number, number][]) => `M${pts.map((p) => P(p).join(" ")).join("L")}Z`;
+  const out: Shape[] = [];
+  const cen = P([a / 3, b / 3]), wide = (t: string, per: number) => (t.length * per) / 2;
+  const edges: Record<SquareSide, [[number, number], [number, number]]> = { a: [g.tri[0], g.tri[1]], b: [g.tri[0], g.tri[2]], c: [g.tri[1], g.tri[2]] };
+  /** the point `d` px out from the middle of a side, away from the triangle (into its square) */
+  const outFrom = (k: SquareSide, d: number) => { const [p, q] = edges[k], m0 = P([(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]), e0 = P(p), e1 = P(q), l = Math.hypot(e1[0] - e0[0], e1[1] - e0[1]) || 1; let nx = -(e1[1] - e0[1]) / l, ny = (e1[0] - e0[0]) / l; if (nx * (m0[0] - cen[0]) + ny * (m0[1] - cen[1]) < 0) { nx = -nx; ny = -ny; } return [px(m0[0] + nx * d), px(m0[1] + ny * d)] as const; };
+  for (const s of ["a", "b", "c"] as SquareSide[]) if (show.includes(s)) {
+    const q = g.squares[s], side = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]) * k;
+    out.push({ t: "path", d: poly(q), role: s === lit ? "moved" : ({ a: "wedge0", b: "wedge1", c: "wedge2" } as const)[s] });
+    // a square too small for both numbers has its area written just beyond it
+    const [e0, e1] = edges[s].map(P), across = Math.abs(e1[1] - e0[1]) / (Math.hypot(e1[0] - e0[0], e1[1] - e0[1]) || 1);
+    const reach = 12 + across * 2 * wide(sides[s].padEnd(6), 6.6) + (1 - across) * 8 + across * wide(areas[s] ?? "", 7.6) + 6, inside = Math.max(side * 0.6, reach);
+    const at = inside <= side - 8 ? outFrom(s, inside) : outFrom(s, side + 12);
+    if (areas[s] !== undefined) out.push({ t: "text", x: px(at[0] - wide(areas[s]!, 7.6)), y: px(at[1] + 5), s: areas[s]!, role: "value" });
+  }
+  out.push({ t: "path", d: poly(g.tri), role: "shape" });
+  // the right-angle mark: a small square in the corner
+  const r = Math.min(Math.min(a, b) * 0.18, 12 / k);
+  out.push({ t: "path", d: `M${P([r, 0]).join(" ")}L${P([r, r]).join(" ")}L${P([0, r]).join(" ")}`, role: "mark" });
+  // each side's length sits just outside it (inside its square once the square is drawn)
+  for (const s of ["a", "b", "c"] as SquareSide[]) { const [p, q] = edges[s], e0 = P(p), e1 = P(q), across = Math.abs(e1[1] - e0[1]) / (Math.hypot(e1[0] - e0[0], e1[1] - e0[1]) || 1), at = outFrom(s, 12 + across * wide(sides[s], 6.6)); out.push({ t: "text", x: px(at[0] - wide(sides[s], 6.6)), y: px(at[1] + 4), s: sides[s], role: "label" }); }
+  return out;
+}

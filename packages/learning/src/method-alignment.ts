@@ -5,6 +5,7 @@ import { sha256Hex } from './digest';
 import { independentAttempt, rightAnswer, nativeItem } from './evidence';
 import { moduleFor as lookupModule, question, type Module, type Strategy } from './content';
 import type { LearnerRecords } from './records';
+import { scaledTriple } from './pythagoras-triples';
 export const ALIGNMENT_POLICY = 'method-alignment@1';
 export const alignmentHash = (s: Strategy) => sha256Hex(JSON.stringify(s.screens));
 export const alignmentEntry = (m: Module, s: Strategy) => manifest.lessons.find(x=>x.competency===m.competency && x.strategy===s.id);
@@ -26,6 +27,15 @@ export function methodRequirements(id: string): string[] | null {
   // Families that already declare teaching cases can supply precise requirements, but no lesson is
   // silently credited with them: an explicit content-pinned coverage entry is still needed.
   const c=FAMILIES.get(p.family)?.teach?.caseOf;return c?[`${p.family}:${c(p.params)}`]:null;
+}
+/** triple-scale@1 (pythagoras-reconstruction, 2026-12-18): a lesson that teaches recognising and scaling the taught triples
+ * (3-4-5, 5-12-13, 8-15-17, 7-24-25), with no general method beside it, covers a missing side only of a triangle that is a
+ * whole-number multiple of one of them: its map names `triple-scale:<case>`, never `ahpyth:<case>`. Nothing else is covered
+ * conditionally; an unmapped lesson still covers nothing. */
+export function conditionallyCovered(methods: readonly string[], requirement: string, id: string): boolean {
+  if (!requirement.startsWith('ahpyth:') || !methods.includes(requirement.replace('ahpyth:', 'triple-scale:'))) return false;
+  const p = problemOf(id.replace(/:(mc|w)$/, ''));
+  return !!p && p.family === 'ahpyth' && scaledTriple(p.params[0], p.params[1]) !== null;
 }
 export type AlignmentStatus='covered'|'incompatible'|'unknown'|'diagnostic';
 /** Require two distinct validated first unaided answers; latest failure invalidates that method.
@@ -49,17 +59,39 @@ export function methodCompatibility(m: Module,s: Strategy,id: string,known: Read
   if(usage==='diagnostic')return {status:'diagnostic',missing:[]};
   const e=alignmentEntry(m,s),req=methodRequirements(id);
   if(!e||e.contentHash!==alignmentHash(s)||!req)return {status:'unknown',missing:req??[]};
-  const missing=req.filter(x=>!e.methods.includes(x)&&!known.has(x));return {status:missing.length?'incompatible':'covered',missing};
+  const missing=req.filter(x=>!e.methods.includes(x)&&!known.has(x)&&!conditionallyCovered(e.methods,x,id));return {status:missing.length?'incompatible':'covered',missing};
+}
+/** replay-history@1 (pythagoras-reconstruction, 2026-12-18): the methods a recorded lesson taught. A record of the current
+ * revision gets the current map; a record of a superseded revision kept in the entry's `history` gets the map that revision
+ * had, so answers given after it are judged as they were when they were given. Any other record: null (not replayable). */
+export function taughtMethods(m: Module,s: Strategy,record: string): string[]|null {
+  const e=alignmentEntry(m,s) as (ReturnType<typeof alignmentEntry> & { history?: { contentHash: string; methods: string[] }[] })|undefined;
+  if(!e)return null;
+  if(e.contentHash===alignmentHash(s)&&record===`${ALIGNMENT_POLICY}:${e.contentHash}`)return e.methods;
+  return e.history?.find(h=>record===`${ALIGNMENT_POLICY}:${h.contentHash}`)?.methods??null;
 }
 export function alignmentRecord(m: Module,s: Strategy): string|undefined {return alignmentEntry(m,s)?`${ALIGNMENT_POLICY}:${alignmentHash(s)}`:undefined;}
 export function alignmentActive(m: Module,s: Strategy,records:LearnerRecords) {return records.teaching.filter(t=>t.competency===m.competency&&t.strategy===s.id).at(-1)?.methodAlignment?.startsWith(ALIGNMENT_POLICY+':')??false;}
 export function followupCompatible(m:Module,s:Strategy,id:string,records:LearnerRecords):boolean {
   const t=records.teaching.filter(t=>t.competency===m.competency&&t.strategy===s.id).at(-1);
   if(!t?.methodAlignment)return true; // explicit legacy replay; not a claim of compatibility
-  if(t.methodAlignment!==alignmentRecord(m,s))return false;
+  const taught=taughtMethods(m,s,t.methodAlignment);
+  if(!taught)return false;
   const known=establishedMethods(records,t.at);
   for(const a of records.attempts)if(a.at>=t.at&&independentAttempt(a)&&!rightAnswer(a))for(const method of methodRequirements(a.questionId)??[])known.delete(method);
-  return methodCompatibility(m,s,id,known).status==='covered';
+  // taught-union@1 (pythagoras-reconstruction, 2026-12-18): a method another lesson of this module taught earlier is still
+  // taught, unless an answer alone needing it has gone wrong since that lesson. The latest lesson alone decided before, so a
+  // module whose methods are taught by different lessons (Pythagoras: the converse and the triple rules in "Spot a triple")
+  // could never follow one lesson with a question taught by another.
+  const earlier=new Set<string>();
+  for(const s2 of m.strategies)if(s2.id!==s.id){
+    const t2=records.teaching.filter(r=>r.competency===m.competency&&r.strategy===s2.id).at(-1);
+    const ms=t2?.methodAlignment?taughtMethods(m,s2,t2.methodAlignment):null;
+    if(ms)for(const x of ms)if(!records.attempts.some(a=>a.at>=t2!.at&&independentAttempt(a)&&!rightAnswer(a)&&(methodRequirements(a.questionId)??[]).includes(x.replace('triple-scale:','ahpyth:'))))earlier.add(x);
+  }
+  const all=[...taught,...earlier];
+  const req=methodRequirements(id);
+  return !!req&&req.every(x=>all.includes(x)||known.has(x)||conditionallyCovered(all,x,id));
 }
 export function selectAligned(m:Module,s:Strategy,ids:string[],seen:ReadonlySet<string>,known:ReadonlySet<string>=new Set()) {
   const classified=ids.map(id=>({id,...methodCompatibility(m,s,id,known)}));
