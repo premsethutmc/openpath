@@ -40,6 +40,35 @@
   },
   {
    "date": "2026-12-17",
+   "status": "ready",
+   "title": "Lessons show their own pictures, and the help works the way the lesson teaches",
+   "what": "Two faults that touched many lessons. First, the practice question's picture was taking the place of the picture made for the lesson: the token lesson showed no tokens and the circle lesson no circle. Now the question keeps its picture and the lesson's own stands with the working. Second, 'Work it with me' and 'I'm stuck' used another method than the lesson. Quadratics now finds the two numbers that add to b and writes the brackets; simultaneous equations remove the letter that already matches, and the substitution lesson opens on substitution; an unknown k is found by putting the zero in; square roots use the tens and the last digit; counting up is a way of its own in subtraction. Two wrongly worded help lines (congruent triangles, sets) are corrected. No lesson was approved by this change.",
+   "links": [
+    {
+     "label": "Tokens (adding integers)",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Circle theorems",
+     "href": "/year/#try-skill=MATH.geometry.circle-theorems"
+    },
+    {
+     "label": "Quadratic equations",
+     "href": "/year/#try-skill=MATH.algebra.quadratics"
+    },
+    {
+     "label": "Simultaneous equations",
+     "href": "/year/#try-skill=MATH.algebra.linear-systems"
+    },
+    {
+     "label": "Square roots",
+     "href": "/year/#try-skill=MATH.number.square-roots"
+    }
+   ],
+   "pr": 582
+  },
+  {
+   "date": "2026-12-17",
    "status": "live",
    "commit": "b12d551ded231dd48f57e8f29c667a793f4b3b12",
    "pr": 587,

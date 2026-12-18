@@ -27,11 +27,13 @@ export function Figure({ v }: { v: V }) {
       if (v.as === "tiles") {
         // a heading that only counts the places (1, 2, 3 or Card 1) says nothing: only words such as "left" are kept
         const caps = head.map((h) => (/^(?:|\d+|cards?(?: \d+)?|word|first|second|third|fourth|fifth|sixth)$/i.test(String(h).trim()) ? "" : String(h)));
+        // tokens@1: + and − tokens (up to ten in a row) are small and in two colours, so every one is on a phone's screen
+        const tokens = rows.every((r) => r.every((c) => c === "+" || c === "−"));
         return (
-          <figure className="figure tiles" aria-label={label}>
+          <figure className={`figure tiles${tokens ? " tokens" : ""}`} aria-label={label}>
             {rows.map((r, i) => (
               <div className="tile-row" key={i}>
-                {r.map((c, j) => <span className={`tile${c === "?" ? " ask" : ""}${String(c).trim() === "" ? " gap" : ""}`} key={j}>{i === 0 && caps[j] ? <small>{caps[j]}</small> : null}{typeof c === "number" ? minus(c) : c}</span>)}
+                {r.map((c, j) => <span className={`tile${tokens && c === "−" ? " minus" : ""}${c === "?" ? " ask" : ""}${String(c).trim() === "" ? " gap" : ""}`} key={j}>{i === 0 && !tokens && caps[j] ? <small>{caps[j]}</small> : null}{typeof c === "number" ? minus(c) : c}</span>)}
               </div>
             ))}
           </figure>
