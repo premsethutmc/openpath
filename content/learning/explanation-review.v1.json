@@ -33860,7 +33860,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:7d92f015776676711bf7b926be7886e9acc8dd4ec4ee9919ab1ba237a36eca85"
+     "supersedes": "sha256:7d92f015776676711bf7b926be7886e9acc8dd4ec4ee9919ab1ba237a36eca85",
+     "authorship": {
+      "author": "Claude",
+      "commit": "17671eeb85f9ea6c7edb95d2bab2a5ec80d3507f"
+     }
     }
    ]
   },
@@ -33943,7 +33947,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:63c3a1d5450d9517e56113b75d8fde586d5d5a542f78903510b2320f5be5c8bf"
+     "supersedes": "sha256:63c3a1d5450d9517e56113b75d8fde586d5d5a542f78903510b2320f5be5c8bf",
+     "authorship": {
+      "author": "Claude",
+      "commit": "17671eeb85f9ea6c7edb95d2bab2a5ec80d3507f"
+     }
     }
    ]
   },
@@ -34308,7 +34316,11 @@
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:5006b90a5721aac5b260a0a7e9ba5f96d26c9442cd0306e50c2508d869b139f0"
+     "supersedes": "sha256:5006b90a5721aac5b260a0a7e9ba5f96d26c9442cd0306e50c2508d869b139f0",
+     "authorship": {
+      "author": "Claude",
+      "commit": "17671eeb85f9ea6c7edb95d2bab2a5ec80d3507f"
+     }
     }
    ]
   },
