@@ -6,15 +6,15 @@ How to review: docs/LESSON_REVIEW_GUIDE.md.
 
 Every row is a current `pending_review` explanation revision whose authorship is verified (`verifiedAuthorship`, authorship-lineage@1); 1148 in all.
 The writer never decides its own work. "may decide" names who may: for a revision written by **Claude** (1146), **Codex**, or a **Claude session that wrote
-none of it** (independent-session@1: no commit of its lineage carries that session's Claude-Session trailer; 1146 rows), or Codex only when a
-lineage commit names no session (0 rows); for a revision written by **Codex** (2), any Claude session.
+none of it** (independent-session@1: no commit of its lineage carries that session's Claude-Session trailer; 1145 rows), or Codex only when a
+lineage commit names no session (1 rows); for a revision written by **Codex** (2), any Claude session.
 356 pending revisions have unresolved authorship (mixed, unknown, conflicting or malformed lineage): nobody may decide them; each is
 listed with its reason in docs/audits/explanation-authorship.v1.json.
 
 Excluded Claude sessions (short name: session, rows it is excluded from):
 
-- S1: `session_01SetMKcJSEoaDyVFjtUwsDG` (981)
-- S2: `session_014AeEbUkrcYSo6Uh3usHoUy` (980)
+- S1: `session_01SetMKcJSEoaDyVFjtUwsDG` (980)
+- S2: `session_014AeEbUkrcYSo6Uh3usHoUy` (979)
 - S3: `session_014AeEbTJ4mMA1LyENtooPii` (383)
 - S4: `session_014AeEbTgDmnSrkuompQnNjt` (107)
 - S5: `session_014AeEbVwXpmk18Ksa85QGi6` (97)
@@ -29,8 +29,8 @@ Excluded Claude sessions (short name: session, rows it is excluded from):
 - S14: `session_014AeEbXcQwajjyNgQDA82DL` (10)
 - S15: `session_014AeEbTkLKokvPVsgEfypFF` (5)
 - S16: `session_014AeEbXq6BnhNAyKN3jv4jJ` (4)
-- S17: `session_014AeEbUAWNbdcez8gJBSm2u` (2)
-- S18: `session_014AeEbUt6gV2HYYXV5pANgF` (2)
+- S17: `session_014AeEbUt6gV2HYYXV5pANgF` (2)
+- S18: `session_014AeEbUAWNbdcez8gJBSm2u` (1)
 - S19: `session_014AeEbXK2vJj3KKF4nwB6TD` (1)
 
 Priority: distinct simulated learners across registered revisions of the same explanation, then revision-episode exposures.
@@ -77,7 +77,7 @@ once and caches it), re-reads the sessions that wrote it from the commits' trail
 | # | Class 10 | earliest class | historical learners | revision-episode exposures | current learners | current episodes | exposure | predecessors | id | hash | author | author commit | may decide | summary |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | direct | 9 | 5 | 10 | 5 | 5 | current observed | - | MATH.trigonometry.identities#reciprocal_pair | 196bc6be277112343c5775a5ee5a86839c9015c6a3b562a13b2615355a1e0d47 | Claude | 5e4c1fd83d3688d108dd1966b4a7e3b659062242 | Codex, or Claude: any session except S6 | Sum and difference are reciprocals: (sec θ + tan θ)(sec θ − tan θ) = sec²θ −… |
-| 2 | direct | 9 | 3 | 6 | 0 | 0 | predecessor only | sha256:4e2502a7cf90555b6da90e1e09c8f01ff48a36be86987f943d290565dbaac7ee (3/6) | MATH.trigonometry.ratios#spot_the_mistake | 22ae7bfa075974407ee639a1c225212d9cbc81609055dd508d9bcf2d99ce47fe | Claude | 548af225eb206a0f389d2437e9fa01d576f2fae8 | Codex, or Claude: any session except S17, S2, S1 | Spot the mistake: Find the exact value of cos 45° − tan 60… |
+| 2 | direct | 9 | 3 | 6 | 0 | 0 | predecessor only | sha256:4e2502a7cf90555b6da90e1e09c8f01ff48a36be86987f943d290565dbaac7ee (3/6) | MATH.trigonometry.ratios#spot_the_mistake | d4d67669864929faf4ec1a85c496f2ae7237e37fc2a55e9792f6c18c87d49206 | Claude | 9dcff05890178a5c2dd37413bc5b3ded2c96e266 | Codex only (a lineage commit has no Claude-Session) | Spot the mistake: Find the exact value of cos 45° − tan 60… |
 | 3 | - | 2 | 3 | 6 | 0 | 0 | predecessor only | sha256:2f3c512fd03c29b346fdece125104efd07985d89df58fdc335d9a7e40bbe7be5 (3/6) | MATH.number.addition-regroup#check_what_it_uses | 6c80c75adba0e5bf3b66b5108be8309ba0ef114d5ad8f7590687ea05f85bedbb | Claude | 7acbcce93d1c9238bff6372f02b2ae8e4e121d17 | Codex, or Claude: any session except S11, S2, S1 | Check what it builds on: Adding with a carry uses two things you … |
 | 4 | direct | 9 | 2 | 4 | 2 | 2 | current observed | - | MATH.algebra.geometric-sequences#ratio_then_power | bb7e81ce5933d751312d7e1f6c6dd52fa2d785d2071d837ca851c1ba1c4cc1e4 | Claude | 5e4c1fd83d3688d108dd1966b4a7e3b659062242 | Codex, or Claude: any session except S6 | Ratio, power, then multiply: Divide the second term by the first to g… |
 | 5 | - | 11 | 1 | 2 | 1 | 1 | current observed | - | MATH.trigonometry.functions#astc | 0be1900af78bc7fd40cab9b4f2ce7bb2f03d3ac5aadef6ea47d79aca5f8ba04a | Claude | 8c007a8937fdcc1bedff22aebb519c66070aa455 | Codex, or Claude: any session except S3, S6 | Which functions are positive where: In the first quadrant all the functions … |
@@ -86,7 +86,7 @@ once and caches it), re-reads the sessions that wrote it from the commits' trail
 
 | # | Class 10 | earliest class | id | hash | author | author commit | may decide | summary |
 |---|---|---|---|---|---|---|---|---|
-| 6 | direct | 6 | MATH.number.proportion#spot_the_mistake | dfe5a612054ec37ce6452b03a295a8641d13e537574d1ab81456d4b894b5f1f9 | Claude | 548af225eb206a0f389d2437e9fa01d576f2fae8 | Codex, or Claude: any session except S3, S17, S2, S5, S1 | Spot the mistake: 8 pencils cost ₹104. At the same price e… |
+| 6 | direct | 6 | MATH.number.proportion#spot_the_mistake | dfe5a612054ec37ce6452b03a295a8641d13e537574d1ab81456d4b894b5f1f9 | Claude | 548af225eb206a0f389d2437e9fa01d576f2fae8 | Codex, or Claude: any session except S3, S18, S2, S5, S1 | Spot the mistake: 8 pencils cost ₹104. At the same price e… |
 | 7 | direct | 6 | MATH.probability.sample-space#akdice_order | 47747424c03a6b5b018f04051eadd36dafa3b24aaed1c81309db7595b09afa42 | Claude | 407853ab5c7cef7c066dec4d76e31438dedd562b | Codex, or Claude: any session except S2 | Red die, blue die: every order counts: Colour the first die red and the second … |
 | 8 | direct | 7 | MATH.measurement.circle-area#spot_the_mistake | 229aa450e014f197f74bf688bfe087668e82055eb92c698b8e643a0801f870e9 | Claude | 8c007a8937fdcc1bedff22aebb519c66070aa455 | Codex, or Claude: any session except S3, S2, S1 | Spot the mistake: A question: “A circle has a radius of 17… |
 | 9 | direct | 7 | MATH.measurement.circle-area#string | 65368408d36e70ac1b22a1e59e806d587d8d358eb8cdfd5dcb46ead6d82ff30d | Claude | ccc89333e59d8e589cad5983aa2f6d011e5fcb3b | Codex, or Claude: any session except S2, S1 | Measure with a string: Wrap a string around a bangle or a lid a… |
@@ -784,7 +784,7 @@ once and caches it), re-reads the sessions that wrote it from the commits' trail
 | 701 | - | 7 | MATH.geometry.congruence#worked_steps | efcbc3ae8c9c49e33fd907838310a01bc9828c22c5d9d9de7f14c00b23d2ad2a | Claude | ccc89333e59d8e589cad5983aa2f6d011e5fcb3b | Codex, or Claude: any session except S2, S1 | Step by step: Write the two names one above the other.… |
 | 702 | - | 7 | MATH.geometry.polyhedra-euler#chapter | db2a7c808b32fc080e9bada66740ab2333c0fc387bc8e3348137d3aae9b5b7a4 | Claude | 8c007a8937fdcc1bedff22aebb519c66070aa455 | Codex, or Claude: any session except S3, S2, S9, S1 | Euler's formula F + V − E = 2: For every polyhedron without holes, face… |
 | 703 | - | 7 | MATH.geometry.polyhedra-euler#check_cube | db341b1f42eade7998e99be4a9a16918bec69944274c6760f6fa9b999cac21b4 | Claude | ccc89333e59d8e589cad5983aa2f6d011e5fcb3b | Codex, or Claude: any session except S2, S1 | Check it on a cube first: A cube has 6 faces, 8 vertices and 12 ed… |
-| 704 | - | 7 | MATH.geometry.polyhedra-euler#check_what_it_uses | 2907c89500672de9c4eb3fb2d8604ce437fb52b7ad35bf0a85f190c8df7b7541 | Claude | 35869dc49dd328d8daf3d31845e06737c15be880 | Codex, or Claude: any session except S18 | Check what it builds on: Each step builds on another skill: Find … |
+| 704 | - | 7 | MATH.geometry.polyhedra-euler#check_what_it_uses | 2907c89500672de9c4eb3fb2d8604ce437fb52b7ad35bf0a85f190c8df7b7541 | Claude | 35869dc49dd328d8daf3d31845e06737c15be880 | Codex, or Claude: any session except S17 | Check what it builds on: Each step builds on another skill: Find … |
 | 705 | - | 7 | MATH.geometry.polyhedra-euler#spot_the_mistake | 5bebba4de94660cce3c4fee181228e383e777d693e95d61f9a3a5c108b8f3966 | Claude | 2fa83bfe643ba8abd227cc2a3600da7418532bf3 | Codex, or Claude: any session except S2, S1 | Spot the mistake: A question: “A polyhedron has 16 faces a… |
 | 706 | - | 7 | MATH.geometry.polyhedra-euler#worked_steps | d7b42576a4e3d9d64a8103017af5357b3919a7b89166f96a37719e7e4fe21329 | Claude | ccc89333e59d8e589cad5983aa2f6d011e5fcb3b | Codex, or Claude: any session except S2, S1 | Step by step: Write F + V − E = 2, put in the two numb… |
 | 707 | - | 7 | MATH.measurement.parallelogram-rhombus-area#chapter | af80bd84ed93780334b0ef41d6ba383831aab46c3d3014e9d50846e54573022f | Claude | 8c007a8937fdcc1bedff22aebb519c66070aa455 | Codex, or Claude: any session except S3, S4, S2, S1 | Area and perimeter of a parallelogram: Cut a triangle off one end of a parallel… |
@@ -819,7 +819,7 @@ once and caches it), re-reads the sessions that wrote it from the commits' trail
 | 736 | - | 7 | MATH.reasoning.proportional-check#unitary | d14d84f6131dca6018dfa4c79027757290b06396476f9c0e48fe51fdfd80918b | Claude | aa9fb82c469940fda7af6043aa16683b0e65fe98 | Codex, or Claude: any session except S4, S2, S1 | Unitary method: Find the amount for one unit first: cups… |
 | 737 | - | 7 | MATH.reasoning.proportional-check#worked_steps | a6c30c0fc8ab07711ad71921f41019e6fd4f02b7b8b5053a223fac2ae8313f10 | Claude | aa9fb82c469940fda7af6043aa16683b0e65fe98 | Codex, or Claude: any session except S4, S2, S1 | Step by step: Find the scale factor: new ÷ old for the… |
 | 738 | - | 7 | MATH.sequences.virahanka-numbers#chapter | 77f6299acc74e9bc01d167436bfea27fdd259ff3bfa8604a5d3a3d27f9c50413 | Claude | 8c007a8937fdcc1bedff22aebb519c66070aa455 | Codex, or Claude: any session except S3, S4 | A Virahanka-Fibonacci style sequence: Each new term is made from the two terms… |
-| 739 | - | 7 | MATH.sequences.virahanka-numbers#check_what_it_uses | 8bf7f20c345ff0d207aeca27a467f5ebde4f5fa9822871c0379ac538eb47a05b | Claude | 35869dc49dd328d8daf3d31845e06737c15be880 | Codex, or Claude: any session except S4, S18 | Check what it builds on: Each step builds on another skill: Combi… |
+| 739 | - | 7 | MATH.sequences.virahanka-numbers#check_what_it_uses | 8bf7f20c345ff0d207aeca27a467f5ebde4f5fa9822871c0379ac538eb47a05b | Claude | 35869dc49dd328d8daf3d31845e06737c15be880 | Codex, or Claude: any session except S4, S17 | Check what it builds on: Each step builds on another skill: Combi… |
 | 740 | - | 7 | MATH.sequences.virahanka-numbers#numbered | 9ed926e31716642b56c5358d7979f4740a613f0da4ff52d6af196a900fa71393 | Claude | 7548a1225f55ace6648aedf779b4a1fd30b9ead7 | Codex, or Claude: any session except S4 | Number every term: Write 1, 2, 3 … above the terms as you g… |
 | 741 | - | 7 | MATH.sequences.virahanka-numbers#rhythms | ea6d0d42a4bcb88b80c8544c42251a9e1f9fb4a1fa98be949a4633854c1c7b9b | Claude | 7548a1225f55ace6648aedf779b4a1fd30b9ead7 | Codex, or Claude: any session except S4 | Virahanka's rhythms: Virahanka counted rhythms made of short … |
 | 742 | - | 7 | MATH.sequences.virahanka-numbers#spot_the_mistake | 6ecd8c6759e30fef3a9d63090bb26b121f26fdaf0beb38274e46e97012a6f5c1 | Claude | 7548a1225f55ace6648aedf779b4a1fd30b9ead7 | Codex, or Claude: any session except S4 | Spot the mistake: A question: “A sequence begins 2, 7, and… |
