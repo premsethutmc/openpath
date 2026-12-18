@@ -30636,15 +30636,18 @@
     },
     {
      "contentHash": "sha256:5049bda61f74cc4b060abd0d6587ee586b645b1b72dda0e8e01ffa8944cc09d4",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-10T05:23:01.243Z",
-      "note": "content changed: the decision on sha256:864e4c0cc56c (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T16:08:17.809Z",
+      "note": "Recomputed: 180° − 133° = 47°; guided 180° − 132° = 48°; check 90° − 17° = 73°. Faults: the only example is the guided question with 133 changed to 132 (standard 4); the check needs 'the angle in a semicircle is 90°', a fact the lesson never states or shows (it only lists '90° −' as a relation); it never says why opposite angles of a cyclic quadrilateral add up to 180° (standard 3).",
+      "ref": "98b56c6efd240c3a7c0cb2193870155f6164f538"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Recomputed: 180° − 133° = 47°; guided 180° − 132° = 48°; check 90° − 17° = 73°. Faults: the only example is the guided question with 133 changed to 132 (standard 4); the check needs 'the angle in a semicircle is 90°', a fact the lesson never states or shows (it only lists '90° −' as a relation); it never says why opposite angles of a cyclic quadrilateral add up to 180° (standard 3)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -30652,7 +30655,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "98b56c6efd240c3a7c0cb2193870155f6164f538"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:e17254337df926d78c48fc0fdf7d02e181ad981d527d0a1e9f7741c1d9b6949f"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:1cdd8997bc3ca7cc53cb19c076475f25fd3c40da8d3285b797fe0756bb840cc5"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T16:08:17.809Z",
+     "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv"
     }
    ]
   },
@@ -38938,15 +38959,18 @@
     },
     {
      "contentHash": "sha256:9d218052c5f8bc4ecb75cb249464827a8b0ffd53c16386d74dbcc4867fd933f7",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-22T04:47:49.346Z",
-      "note": "content changed: the decision on sha256:1006d2e39541 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T16:08:35.313Z",
+      "note": "Read all three screens. Proof that angles opposite equal sides are equal is correct (SAS, then CPCT); SSA example correct (10 × sin 30° = 5 < 6 < 10, so two positions of C). Faults: no guided or check question is found for this lesson (both 'not found'), so nothing shows the step was learnt (standard 4); the SSA screen uses sin 30°, which a Class 9 learner (earliest class) has not met (standard 5).",
+      "ref": "948978a6b46143e31922da712fe18da179380568"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Read all three screens. Proof that angles opposite equal sides are equal is correct (SAS, then CPCT); SSA example correct (10 × sin 30° = 5 < 6 < 10, so two positions of C). Faults: no guided or check question is found for this lesson (both 'not found'), so nothing shows the step was learnt (standard 4); the SSA screen uses sin 30°, which a Class 9 learner (earliest class) has not met (standard 5)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -38954,7 +38978,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "948978a6b46143e31922da712fe18da179380568"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2592dc7aeede4049174d929631651b1674aa231434c6ec43d01c353aa20e91ba"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:12f6161ba93d4e335cd1e5532d322a741552471b147934f82c314df3d44078e6"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T16:08:35.313Z",
+     "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv"
     }
    ]
   },
@@ -39058,22 +39099,41 @@
    "revisions": [
     {
      "contentHash": "sha256:f8966d8437f950c768d53969c79233155a96f48d213051424f4fca82f29bd8a2",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.148Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T16:08:37.058Z",
+      "note": "Reasoning correct: QS = RS, ∠PSQ = ∠PSR = 90°, PS common gives △PSQ ≅ △PSR (SAS), so PQ = PR by CPCT. Fault (standard 4): the screen's only example (S the midpoint of QR, PS ⊥ QR, prove PQ = PR) is word for word both the guided question wm-tpf-g2 and the check wr:tpf:perp-mid, so the check is not fresh and passing it does not show the method was learnt.",
+      "ref": "a6a755a88d7ec266ebac505291fc8a2d36416937"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Reasoning correct: QS = RS, ∠PSQ = ∠PSR = 90°, PS common gives △PSQ ≅ △PSR (SAS), so PQ = PR by CPCT. Fault (standard 4): the screen's only example (S the midpoint of QR, PS ⊥ QR, prove PQ = PR) is word for word both the guided question wm-tpf-g2 and the check wr:tpf:perp-mid, so the check is not fresh and passing it does not show the method was learnt."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "a6a755a88d7ec266ebac505291fc8a2d36416937"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:d89f9b54cc24f6bedce239e43931d1ff96f7ca1108ed135b129a49d0d2bdeb4f"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:3121c24103a7be5954161ed5a11278366c04c173d6a563cd6b22e51319dc978d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T16:08:37.058Z",
+     "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv"
     }
    ]
   },
@@ -43306,15 +43366,18 @@
     },
     {
      "contentHash": "sha256:20cf3d08caec9b300c069538c306a51ae16652b4c05b13b74880b1653e62337d",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.289Z",
-      "note": "content changed: the decision on sha256:f03aa862c927 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T16:08:39.720Z",
+      "note": "Recomputed: guided l = √(10² + 24²) = 26; check l = √(35² + 12²) = 37, CSA = 22/7 × 35 × 37 = 4070. Fault (standard 3): the lesson is only a skill name and the formulas l = √(r² + h²), πrl, πr(l + r); it works no example and never says why the slant height (not the height) is used, so nothing is taught step by step.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Recomputed: guided l = √(10² + 24²) = 26; check l = √(35² + 12²) = 37, CSA = 22/7 × 35 × 37 = 4070. Fault (standard 3): the lesson is only a skill name and the formulas l = √(r² + h²), πrl, πr(l + r); it works no example and never says why the slant height (not the height) is used, so nothing is taught step by step."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -43322,7 +43385,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:34c97e541724c0c10c3c812b3eb66be17f1c249295440c8702b0f96335cf8cba"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:ee55d61a99f3c6220f04380db249a75e6d40546ae1af42f50f8099065963279a"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T16:08:39.720Z",
+     "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv"
     }
    ]
   },
@@ -43443,22 +43524,42 @@
    "revisions": [
     {
      "contentHash": "sha256:8012cc25c4d00fa1ae4763c77c9bbd59ab107a9b6fbb1d40a210320cea0d8d34",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.687Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T16:08:41.468Z",
+      "note": "Recomputed: l = √(14² + 48²) = 50, TSA = 22/7 × 14 × (50 + 14) = 2816; with the height 44 × 62 = 2728; guided l = 50, 3.14 × 48 × 98 = 14770.56; check l = 17, 3.14 × 15 × 17 = 800.7 (A), the height slip 376.8 is option C, so it is caught. Fault (standard 3): the lesson never shows the right working: l = √(196 + 2304) = 50 is not written, and neither is 22/7 × 14 × 64 = 2816, so the learner sees only 'Not 2728, but 2816'.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Recomputed: l = √(14² + 48²) = 50, TSA = 22/7 × 14 × (50 + 14) = 2816; with the height 44 × 62 = 2728; guided l = 50, 3.14 × 48 × 98 = 14770.56; check l = 17, 3.14 × 15 × 17 = 800.7 (A), the height slip 376.8 is option C, so it is caught. Fault (standard 3): the lesson never shows the right working: l = √(196 + 2304) = 50 is not written, and neither is 22/7 × 14 × 64 = 2816, so the learner sees only 'Not 2728, but 2816'."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2c5719f6c3057226dfa6e164be08044c9271c4d2f8eed768ffa208949042e672"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:fc2267b66a9cfa638e7fc91ff2eeeb47dadd4f52e340092607f7fc0e9cc7c5c4"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T16:08:41.468Z",
+     "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv"
     }
    ]
   },
@@ -59742,22 +59843,41 @@
    "revisions": [
     {
      "contentHash": "sha256:1e56ae350b4df01254de6fca4162785310f90dcd82537bc65ca3bd25c8698db8",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.154Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T16:08:43.255Z",
+      "note": "Read all three screens; the √2 proof (2b² = a², 2 | a, a = 2c, b² = 2c², 2 | b, contradiction) and 5 − 3√2 = r ⇒ √2 = (5 − r)/3 are correct. Faults: no guided or check question is found for this lesson (both 'not found'), so nothing checks it was learnt (standard 4); the symbol '|' (p | a²) is used without saying it means 'divides' (standard 5, Class 9).",
+      "ref": "a6a755a88d7ec266ebac505291fc8a2d36416937"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Read all three screens; the √2 proof (2b² = a², 2 | a, a = 2c, b² = 2c², 2 | b, contradiction) and 5 − 3√2 = r ⇒ √2 = (5 − r)/3 are correct. Faults: no guided or check question is found for this lesson (both 'not found'), so nothing checks it was learnt (standard 4); the symbol '|' (p | a²) is used without saying it means 'divides' (standard 5, Class 9)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "a6a755a88d7ec266ebac505291fc8a2d36416937"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:5abb19f591aded0bf27da4120d840586c7998daadcb45edf18ca55ea31e2ff10"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:d16602602becf15498b723a64dbb41428f8735135a39515f2c5262fa637e40ee"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T16:08:43.255Z",
+     "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv"
     }
    ]
   },
@@ -59787,15 +59907,18 @@
     },
     {
      "contentHash": "sha256:4e136217169c704f3bc836aafe77567057cc7c9ac2ea7d7137f61cccbac4da22",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-22T04:47:49.347Z",
-      "note": "content changed: the decision on sha256:32d2ea2c6d0d (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T16:08:45.084Z",
+      "note": "Algebra correct: a² = pb², a = pc gives p²c² = pb², so b² = pc²; 7 + 4√3 = r gives √3 = (r − 7)/4 (option C). Faults: the √p template is a chain of arrows with no reasons (it never says why p | a² gives p | a, or what is contradicted), so it does not say why each step works (standard 3); the guided question is the screen's own example 7 + 4√3 (standard 4).",
+      "ref": "948978a6b46143e31922da712fe18da179380568"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Algebra correct: a² = pb², a = pc gives p²c² = pb², so b² = pc²; 7 + 4√3 = r gives √3 = (r − 7)/4 (option C). Faults: the √p template is a chain of arrows with no reasons (it never says why p | a² gives p | a, or what is contradicted), so it does not say why each step works (standard 3); the guided question is the screen's own example 7 + 4√3 (standard 4)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -59803,7 +59926,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "948978a6b46143e31922da712fe18da179380568"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2581c01e5054491e4d2dbc39d3685744bd1d5896b93addda5c04d4ffd44afc46"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:e3b62874bc0c2c8b6f4e7465ddd90530710d32f728d89329dbc2633cf6c5075b"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T16:08:45.084Z",
+     "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv"
     }
    ]
   },
@@ -59818,22 +59958,41 @@
    "revisions": [
     {
      "contentHash": "sha256:9946915bb19970b2c8d43b43a4afc5360b01414ff9c67d64e9c40b0422ae5b19",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.154Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T16:08:46.809Z",
+      "note": "Statement correct: HCF(a, b) = 1 clashes with p | a and p | b; guided answer A is right. Fault (standard 4): the check wm-irr-c1 asks which fact takes '7 divides a²' to '7 divides a' (answer D, a prime dividing a² divides a), which this lesson never teaches; it does not test the clash the lesson is about, so passing or failing it says nothing about this lesson.",
+      "ref": "a6a755a88d7ec266ebac505291fc8a2d36416937"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Statement correct: HCF(a, b) = 1 clashes with p | a and p | b; guided answer A is right. Fault (standard 4): the check wm-irr-c1 asks which fact takes '7 divides a²' to '7 divides a' (answer D, a prime dividing a² divides a), which this lesson never teaches; it does not test the clash the lesson is about, so passing or failing it says nothing about this lesson."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "a6a755a88d7ec266ebac505291fc8a2d36416937"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:e57c8a352a6add8333d72c3a2b0cd0a24ecddc673e95f3fd5ed6859300858002"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:4129126e7f04fec545b74127b4e648a4243dbcac44cf720a2aa66d7f739b1fac"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T16:08:46.809Z",
+     "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv"
     }
    ]
   },
@@ -67848,22 +68007,42 @@
    "revisions": [
     {
      "contentHash": "sha256:3c7214806b60d920964d40922ede2979db512569d88899fe53312e4a725c1f63",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.724Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T16:08:48.558Z",
+      "note": "Recomputed: 2 + 39/99 = 237/99 = 79/33; guided 2 + 38/99 = 236/99; check 2 + 40/99 = 238/99 (C). Faults: the worked lines use x ('100x − x … 99x = 237') but this lesson never says 'let x = 2.3939…' and never shows 100x = 239.3939…, so 237 appears from nowhere (standards 3 and 5); it mixes two methods (the 99 rule and multiply-and-subtract) without saying why 39/99 is right.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Recomputed: 2 + 39/99 = 237/99 = 79/33; guided 2 + 38/99 = 236/99; check 2 + 40/99 = 238/99 (C). Faults: the worked lines use x ('100x − x … 99x = 237') but this lesson never says 'let x = 2.3939…' and never shows 100x = 239.3939…, so 237 appears from nowhere (standards 3 and 5); it mixes two methods (the 99 rule and multiply-and-subtract) without saying why 39/99 is right."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:cd37b5f24229615b429d5eb548d840d385895e7d2d042649c2012989c6e1cb13"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:bc1c74e57d2ca4ae35945a484ae823d6f8efc0ad1cab4a65de802546aac6f046"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T16:08:48.558Z",
+     "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv"
     }
    ]
   },
@@ -67878,22 +68057,42 @@
    "revisions": [
     {
      "contentHash": "sha256:9864f61e9b85894109c58b9b9119227d65ea32408a46715cc159b71c288fabd7",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.725Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T16:08:50.691Z",
+      "note": "Recomputed: 2.4646… = 2 + 46/99 = 244/99; guided 2 + 48/99 = 246/99 = 82/33; check 2 + 41/99 = 239/99 (C); the cut-off slip 2.41 is option A, so it is caught. Fault (standard 3): the lesson never shows the right working: 2 + 46/99 = (198 + 46)/99 = 244/99 (or 100x − x = 244) is not written; the learner sees only 'Not 2.46, but 244/99'.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Recomputed: 2.4646… = 2 + 46/99 = 244/99; guided 2 + 48/99 = 246/99 = 82/33; check 2 + 41/99 = 239/99 (C); the cut-off slip 2.41 is option A, so it is caught. Fault (standard 3): the lesson never shows the right working: 2 + 46/99 = (198 + 46)/99 = 244/99 (or 100x − x = 244) is not written; the learner sees only 'Not 2.46, but 244/99'."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:63fee25a229bbf84c3a0be0166d751af6cda838b0c252c30e6d8c7ab161bdc2a"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:9aa103d1525284b2dbdbc262ae395271e4d31983cf326643a9c85f8666edca1c"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T16:08:50.691Z",
+     "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv"
     }
    ]
   },
@@ -67923,15 +68122,18 @@
     },
     {
      "contentHash": "sha256:806825945db3a2fd7eb1087ce4e82d93787a546367857e15cd153e36a169a8c7",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.304Z",
-      "note": "content changed: the decision on sha256:efb517811101 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T16:08:53.394Z",
+      "note": "Recomputed: 100x − x = 247.4747… − 2.4747… = 245, 245/99 in lowest terms (5 × 7² over 3² × 11); guided 2 + 36/99 = 234/99 = 26/11; check 2 + 32/99 = 230/99. Fault (standard 3): the key step is skipped: it never writes x = 2.4747… and 100x = 247.4747…, so the learner never sees the repeating tails cancel or where 245 comes from.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Recomputed: 100x − x = 247.4747… − 2.4747… = 245, 245/99 in lowest terms (5 × 7² over 3² × 11); guided 2 + 36/99 = 234/99 = 26/11; check 2 + 32/99 = 230/99. Fault (standard 3): the key step is skipped: it never writes x = 2.4747… and 100x = 247.4747…, so the learner never sees the repeating tails cancel or where 245 comes from."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -67939,7 +68141,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:6b43d9c513fd40b47ef25c3eaa09705610c64a9dec96afb3460dcdd03d75574a"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:c9cc9b06173330c5da46901a74487b0164fd467b7e5d78b30f8af2fb8e8d3df6"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T16:08:53.394Z",
+     "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv"
     }
    ]
   },
@@ -71620,22 +71840,42 @@
    "revisions": [
     {
      "contentHash": "sha256:a8c9cad87684e4ff565297fb37555b5bd9ad8e39d5113fc4c0871335e027f5ae",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.746Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T16:08:55.294Z",
+      "note": "Recomputed: guided 3 + 5 + 6 = 14, 6/14 = 3/7; check 5 + 6 + 8 = 19, 5/19. Faults: the lesson is only two skill names and a one-line rule, with no worked example (standard 3); the guided question is the lesson's original question.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Recomputed: guided 3 + 5 + 6 = 14, 6/14 = 3/7; check 5 + 6 + 8 = 19, 5/19. Faults: the lesson is only two skill names and a one-line rule, with no worked example (standard 3); the guided question is the lesson's original question."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:b6bbed988f9b3705bebdc9b88455f5b474c39d1e955056976aeb82af12387691"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:40fbe11ebc2c240d122385709af83a4ad0614883be4fe78ad6cf3e9b4704de40"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T16:08:55.294Z",
+     "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv"
     }
    ]
   },
@@ -71743,23 +71983,44 @@
     },
     {
      "contentHash": "sha256:8a89eee8ed7fe344f03205acffcf904b2a6ca7a0704498199952e4bcd816a61d",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-22T04:47:49.514Z",
-      "note": "content changed: the decision on sha256:4afe9e54db00 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T16:08:57.151Z",
+      "note": "Read the screen and both questions. Recomputed: 8 + 7 + 3 = 18, 8/18 = 4/9; guided 9 + 7 + 3 = 19, 9/19; check 5 + 6 + 8 = 19, blue 6/19 (option C). It says why: numbering the 18 balls makes every ball equally likely, so red is 8 out of 18. The check is fresh (new numbers, a different colour) and the 'compare with the other balls' slip gives 6/13, option B, so it is caught. Class 9 language; no picture; teaching checks pass.",
+      "ref": "948978a6b46143e31922da712fe18da179380568"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:4afe9e54db000e302a382e6afba1589f67c2d7751a901fab1812b12e991baa37",
      "authorship": {
       "author": "Claude",
       "commit": "948978a6b46143e31922da712fe18da179380568"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:8627c8c4c2e60bd3b051779359afebb9bc5d70f579e899ff0e740c50019d78d3"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:48de7ca0680cc5a21a426f4bc0ffcc791a4931bd49c914eaa635865210160194"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T16:08:57.151Z",
+     "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv",
+     "approvalDigest": "sha256:66d11db18e1609aed761d174af91cca30736793e59ef0f7f5231e040a71c583a"
     }
    ]
   },
@@ -71789,23 +72050,44 @@
     },
     {
      "contentHash": "sha256:7619ee1db93f88b3a6c2bad43c551ab72e31b5a999da237922cabb9d6e87995c",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:24.955Z",
-      "note": "content changed: the decision on sha256:f7ee89e787c3 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T16:08:59.336Z",
+      "note": "Read the screen and both questions. Recomputed: 3 blue out of 6 + 3 = 9 balls, 3/9 = 1/3; the slip 3/6 = 1/2; guided red 6/9 = 2/3; check 5 + 4 + 5 = 14, blue 4/14 = 2/7 (option B). The check is fresh (three colours, new numbers) and the warned slip (blue against the other balls) gives 4/10 = 2/5, option C, so it is caught. Names the mistake and the fix (compare with all 9 balls); Class 9 language; teaching checks pass.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:f7ee89e787c36755564ba75fcd730ecafaa924bac9d7f1a0f0664d67ffebf75c",
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2b97c94408da77b073ffb49da8b3ab960105fa9d146d745e898682638ebda436"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:d8398cf19b2ed16dca0954cb4bcf0234f2d7f800a6a5f9ba1687c462633e4ae7"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T16:08:59.336Z",
+     "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv",
+     "approvalDigest": "sha256:0c13771aecb642538f2eea1260d68dba50c4ee4c1c4bdb7215d42c3c3182c76c"
     }
    ]
   },
@@ -88543,15 +88825,18 @@
     },
     {
      "contentHash": "sha256:0be1900af78bc7fd40cab9b4f2ce7bb2f03d3ac5aadef6ea47d79aca5f8ba04a",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:24.994Z",
-      "note": "content changed: the decision on sha256:6b26beaa1554 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T16:07:30.949Z",
+      "note": "Recomputed: cos 120° = −1/2; guided sec 570° (570 − 360 = 210°, third quadrant, sec = −2/√3 = −2√3/3) and check sec 870° (870 − 720 = 150°, second quadrant, −2√3/3) are right. Faults: the lesson is only the ASTC rule and three reference-angle formulas, with no worked example (standard 3); both questions need angles above 360° reduced by 360° first, which the lesson never says; the check has the same answer as the guided question and warns no slip it could catch (standard 4).",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Recomputed: cos 120° = −1/2; guided sec 570° (570 − 360 = 210°, third quadrant, sec = −2/√3 = −2√3/3) and check sec 870° (870 − 720 = 150°, second quadrant, −2√3/3) are right. Faults: the lesson is only the ASTC rule and three reference-angle formulas, with no worked example (standard 3); both questions need angles above 360° reduced by 360° first, which the lesson never says; the check has the same answer as the guided question and warns no slip it could catch (standard 4)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -88559,7 +88844,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:6e97148229963dd4ab122d0a2398351f7058251218f61dbf818d50f5e0b6990c"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTN2thT566y23xBshs"
+      ],
+      "complete": true,
+      "digest": "sha256:df261f95b31b52aa6a29f5c7a3dde93baf3ae98c831a64896e316d663a26b765"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T16:07:30.949Z",
+     "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv"
     }
    ]
   },
