@@ -21,7 +21,8 @@ for (const id of ["gen:apmmul:2,-1,-2,4,-3,0,4,2", "gen:apmmul:-1,-3,-3,1,4,4,-1
 
 test("frustum steps show π as 22/7, not as a long decimal", () => {
   const shown = (id: string) => (stepsHelp(id) ?? []).map((h) => h.shown);
-  expect(shown("gen:amfrust:0,5,1,0,5")).toContain("Multiply by π: 13965 × 22/7 = 43890");
+  // shown-arithmetic@2: × 22/7 is shown as two steps a child can check, × 22 then ÷ 7
+  expect(shown("gen:amfrust:0,5,1,0,5")).toEqual(expect.arrayContaining(["Multiply by 22 (π = 22/7): 13965 × 22 = 307230", "Divide by 7: that is × π: 307230 ÷ 7 = 43890"]));
   for (const id of ["gen:amfrust:0,5,1,0,5", "gen:amfrust:1,1,1,1,15", "gen:amfrust:2,5,1,1,5"])
     for (const s of shown(id)) expect(s).not.toContain("3.142857");
 });
