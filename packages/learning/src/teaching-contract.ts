@@ -394,6 +394,12 @@ const blockNames = (b: LessonBlock) => namedPictures([...b.text, ...(b.lines ?? 
  *  - unchecked steps are not shown beside a checked worked example (only a Method section keeps its unchecked steps). */
 const PICTURE_ALIAS: Record<string, string> = { triangle: "right-triangle" };
 function pictureKind(b: LessonBlock) {
+  // distinct-scene@1 (pythagoras-reconstruction): a scene is a teaching picture of its own numbers (squares on a 20-48-52
+  // triangle is not squares on a 36-48-60 one, nor a hypotenuse the same picture as a shorter side): it is one kind with
+  // itself only, never dropped as a repeat of another scene of the same engine kind
+  // a labelled triangle of other side lengths is likewise another picture (Pythagoras: 24-45-51 and 25-60-65)
+  if (!b.representation && !b.visual && (b.widget as { type?: string } | null)?.type === "triangle") return `triangle:${JSON.stringify(b.widget)}`;
+  if (!b.representation && !b.visual && (b.widget as { type?: string } | null)?.type === "scene") { const { prompt: _p, success: _s, ...facts } = b.widget as Record<string, unknown>; return `scene:${JSON.stringify(facts)}`; }
   const k = b.representation?.kind ?? (b.visual as { kind?: string } | null)?.kind ?? (b.widget as { type?: string } | null)?.type;
   return k ? PICTURE_ALIAS[k] ?? k : null;
 }

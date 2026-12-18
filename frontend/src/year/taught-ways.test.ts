@@ -68,10 +68,10 @@ test("a pair of equations: a letter that already matches is taken away at once, 
 test("a lesson that teaches another way opens its own questions on that way", () => {
   for (const [id, way] of Object.entries(LESSON_WAY)) {
     const [c, sid] = id.split("#"), s = modules.find((m) => m.competency === c)!.strategies.find((x) => x.id === sid)!;
-    for (const q of [...s.screens.map((x) => x.instance), s.guided, s.check]) if (q) {
-      assert.equal(lessonWay(q), way, q);
-      assert.ok(helpMethods(q).includes(way), `${q}: ${helpMethods(q)}`);
-    }
+    // the lesson's guided and check questions always can be worked its way; an example of another kind it also shows (the
+    // converse in "Spot a triple") keeps its own way
+    for (const q of [s.guided, s.check]) assert.ok(helpMethods(q).includes(way), `${q}: ${helpMethods(q)}`);
+    for (const q of [...s.screens.map((x) => x.instance), s.guided, s.check]) if (q) assert.equal(lessonWay(q), helpMethods(q).includes(way) ? way : null, q);
   }
   assert.equal(lessonWay("gen:alsys:5,-2,4,-2,4,-2"), null);
   assert.equal(stepsHelp("gen:acsub2:81,32", helpMethods("gen:acsub2:81,32").indexOf("Counting up"))!.at(-1)!.shown, "8 + 41 = 49");

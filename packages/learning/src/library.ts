@@ -239,7 +239,13 @@ export function synthesise(bp: Blueprint, blueprintVersion: string): Synthesised
       // a replacement that builds on the same prerequisite facts keeps the template strategy's probe questions (its needs)
       const candidate: Strategy = { ...(st.requiresEducatorApproval ? { requiresEducatorApproval: true } : {}), id: st.id, title: st.title, kind: st.kind, needs: st.buildsOnPrerequisites && previous ? previous.needs : [], scope: st.scope,
         ...(st.addresses !== undefined ? { addresses: st.addresses } : {}), screens: st.screens, guided: st.guided!, check: st.check! };
-      const problems = strategyScopeProblems(base, candidate);
+      // general-replacement@1 (pythagoras-reconstruction): a replacement of a general template lesson (one with no scope) may show
+      // examples of any of the module's own families, as the general lesson it replaces did; its guided and check questions stay
+      // in the declared family, and every shown example is still a selectable question of the module
+      const general = !!st.replaceTemplateStrategy && !!previous && previous.scope === undefined;
+      if (general && st.screens.some(sc => { const q = problemOf(sc.instance!.replace(/:(mc|w)$/, "")); return !q || !poolFamilies(base).includes(q.family) || !selectable(sc.instance!); }))
+        throw new Error(`${LIBRARY_POLICY}: ${st.id}: a shown example is not a question of the module`);
+      const problems = strategyScopeProblems(base, general ? { ...candidate, screens: candidate.screens.filter(sc => problemOf(sc.instance!.replace(/:(mc|w)$/, ""))?.family === family) } : candidate);
       if (problems.length) throw new Error(`${LIBRARY_POLICY}: ${st.id}: ${problems.join('; ')}`);
       // keep-scope@1: a replacement keeps the template strategy's scope. The declared scope checks the replacement's own
       // examples and questions above; a strategy that had none stays a general lesson of the module (so the check after it

@@ -85,29 +85,46 @@
     {
       "competency": "MATH.geometry.pythagoras",
       "strategy": "worked_steps",
-      "contentHash": "38b4bbbf8714327eea6613c9caec52d51023868c5a9f4ee79d93e9343b7e40b7",
+      "contentHash": "8aa5d691f647620bcd1bf5e779fd7a4547881384ab551a597d8469e4c2108f70",
       "methods": [
-        "ahpyth:shorter side",
-        "pythagoras-converse",
-        "triple-rule-2m",
-        "triple-rule-mn"
+        "ahpyth:shorter side"
       ],
       "status": "engineering-mapping-pending-educator-review",
-      "rationale": "The instance-specific text and worked steps subtract squared lengths and take a square root. Extended (method-sections@1, 2026-11-10): two further sections, the converse (find the longest side, compare its square with the sum of the other two squares; equal: right-angled, otherwise not; worked example) and generating triples (2m, m² − 1, m² + 1 from the even member, worked example; m² − n², 2mn, m² + n² by substitution, explained in the text without its own worked example). Previous revision 0d50b6d2. Triples section reworded (2026-12-12, independent review #541): both rules are stated, the reason for 2m, m² − 1, m² + 1 is a square with a border instead of (a ± b)² identities, and m × m is worked before ± 1; the methods taught are unchanged. Previous revision 7b57982f."
+      "rationale": "Rebuilt (pythagoras-reconstruction@1, 2026-12-18, after independent review #587): one worked shorter-side example (40 and 32 to 24): which side is the hypotenuse and why, square, subtract the squares, square root, check, with the squares drawn by the scene engine. It maps only the shorter side: the converse and triple sections it used to carry are removed, not declared. Previous revision 38b4bbbf, kept in history for replay.",
+      "history": [
+        {
+          "contentHash": "38b4bbbf8714327eea6613c9caec52d51023868c5a9f4ee79d93e9343b7e40b7",
+          "methods": [
+            "ahpyth:shorter side",
+            "pythagoras-converse",
+            "triple-rule-2m",
+            "triple-rule-mn"
+          ]
+        }
+      ]
     },
     {
       "competency": "MATH.geometry.pythagoras",
       "strategy": "squares_on_sides",
-      "contentHash": "a8e503d4c0be1ce7a6fed52c591d68b1f2aba8955da13e38d9bc9a8fa0a105b4",
+      "contentHash": "c9e80e89d5f4752082d2244793e9870eb2ddb221e4d31e4193028542556f035e",
       "methods": [
         "ahpyth:hypotenuse",
-        "ahpyth:shorter side",
-        "pythagoras-converse",
-        "triple-rule-2m",
-        "triple-rule-mn"
+        "ahpyth:shorter side"
       ],
       "status": "engineering-mapping-pending-educator-review",
-      "rationale": "The two smaller squares add to the large square; its side is the square root. Extended (foundations fix, 2026-11-09): a shorter side step by step, square the hypotenuse, take away the known side's square, take the square root, check. Previous revision e1c61180 covered the hypotenuse only. Extended (method-sections@1, 2026-11-10): two further sections, the converse (find the longest side, compare its square with the sum of the other two squares; equal: right-angled, otherwise not; worked example) and generating triples (2m, m² − 1, m² + 1 from the even member, worked example; m² − n², 2mn, m² + n² by substitution, explained in the text without its own worked example). Previous revision 946d0448. Triples section reworded (2026-12-12, independent review #541): both rules are stated, the reason for 2m, m² − 1, m² + 1 is a square with a border instead of (a ± b)² identities, and m × m is worked before ± 1; the methods taught are unchanged. Previous revision c4c6f23d."
+      "rationale": "Rebuilt (pythagoras-reconstruction@1, 2026-12-18, after independent review #587): squares drawn on all three sides by the scene engine; the area relation; a worked hypotenuse (20, 48 to 52) and a worked shorter side (60, 48 to 36, the figure turned). The converse and triple sections are removed. Previous revision a8e503d4, kept in history for replay.",
+      "history": [
+        {
+          "contentHash": "a8e503d4c0be1ce7a6fed52c591d68b1f2aba8955da13e38d9bc9a8fa0a105b4",
+          "methods": [
+            "ahpyth:hypotenuse",
+            "ahpyth:shorter side",
+            "pythagoras-converse",
+            "triple-rule-2m",
+            "triple-rule-mn"
+          ]
+        }
+      ]
     },
     {
       "competency": "MATH.number.fraction-multiply",
@@ -142,6 +159,41 @@
       ],
       "status": "engineering-mapping-pending-educator-review",
       "rationale": "The extra table changes limits for x²+c; it does not work another antiderivative."
+    },
+    {
+      "competency": "MATH.geometry.pythagoras",
+      "strategy": "triples",
+      "contentHash": "3c1f0175490d45de2b463d43a3b8fbd4f905db288acf65dfb7d05f33081fad78",
+      "methods": [
+        "triple-scale:hypotenuse",
+        "triple-scale:shorter side",
+        "pythagoras-converse",
+        "triple-rule-2m",
+        "triple-rule-mn"
+      ],
+      "status": "engineering-mapping-pending-educator-review",
+      "rationale": "Rebuilt (pythagoras-reconstruction@1, 2026-12-18, after independent review #587): recognising and scaling 3-4-5, 5-12-13, 8-15-17, 7-24-25 (worked hypotenuse 24, 45 to 51 and shorter side 65, 60 to 25); the converse with a yes (20, 21, 29) and a no (14, 5, 12); 2m, m² − 1, m² + 1 from a given even member 2m = 12; m² − n², 2mn, m² + n² with m = 4, n = 3, all three worked and checked. Recognition has no general fallback here, so it covers only triangles that are multiples of those four triples (triple-scale@1), never a general ahpyth case. Previously unmapped (a legacy lesson whose follow-ups were not checked)."
+    },
+    {
+      "competency": "MATH.geometry.pythagoras",
+      "strategy": "spot_the_mistake",
+      "contentHash": "6bf73923e72edebfe551f2d6f44caca4a58e14ef0b4a5a7f9c8fe1f66242ba6b",
+      "methods": [
+        "ahpyth:shorter side"
+      ],
+      "status": "engineering-mapping-pending-educator-review",
+      "rationale": "Rebuilt (pythagoras-reconstruction@1, 2026-12-18, after independent review #587): the slip 45 − 27 = 18 is shown, tested (729 + 324 = 1053, not 2025) and explained, then the full shorter-side working (2025 − 729 = 1296, √1296 = 36). Guided and check questions give different answers when the sides are subtracted. Previously unmapped (a legacy lesson whose follow-ups were not checked)."
+    },
+    {
+      "competency": "MATH.geometry.pythagoras",
+      "strategy": "check_what_it_uses",
+      "contentHash": "c3a57a5acfaa19d38fead089d4db606b34568456fd47dfd8710b481fe480f72d",
+      "methods": [
+        "ahpyth:hypotenuse",
+        "ahpyth:shorter side"
+      ],
+      "status": "engineering-mapping-pending-educator-review",
+      "rationale": "Rebuilt (pythagoras-reconstruction@1, 2026-12-18, after independent review #587): teaches the prerequisite (squaring 54 by parts, √8100 from 9 × 9, the halving slip), then reconnects it to a complete hypotenuse (54, 72 to 90) and a complete shorter side (5, 4 to 3). Previously unmapped (a legacy lesson whose follow-ups were not checked)."
     }
   ]
 }

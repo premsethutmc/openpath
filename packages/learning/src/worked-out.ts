@@ -611,7 +611,7 @@ const NAMES: Record<string, string> = { agptest: "Try each prime", avdiv: "Long 
 export const SOLE_WAYS: readonly string[] = ["Same bottom (LCM)", "Divide", "Whole × bottom + top", "Out of 100", ...TAUGHT_ALONE];
 export function workedWays(q: Q): { name: string; steps: Worked[] }[] | null {
   try {
-    const taught = taughtWays(q.family, q.params);
+    const taught = taughtWays(q.family, q.params, q.prompt);
     if (taught) return taught;
     if (Object.prototype.hasOwnProperty.call(HANDLERS, q.family)) { const w = HANDLERS[q.family](q); if (w && w.length >= 2) {
       const usual = { name: NAMES[q.family] ?? "The usual way", steps: w };

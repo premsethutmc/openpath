@@ -1,6 +1,6 @@
 import { teachingScopeFor } from "./teaching-presentation";
 import { internalTopicDemonstration, topicReferral } from "./explanation-review";
-import { alignmentActive, followupCompatible, qualifiedFollowup } from "./method-alignment";
+import { alignmentActive, alignmentEntry, followupCompatible, methodCompatibility, qualifiedFollowup } from "./method-alignment";
 import { taughtExposureKeys } from "./teaching-exposure";
 /**
  * The unified learning module (Explore → Strategy → Chapter → Practise → Verify) and prerequisite recovery.
@@ -375,7 +375,13 @@ export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords
   // operation-first@1: a lesson written for exactly the step that went wrong (the worked subtraction of a negative, the worked column
   // addition) comes before a general one that also shows it (the tokens lesson works subtractions of negatives too)
   const forStep = (s: Strategy) => Number(!(OPERATION_ONLY.has(s.id) && !!stepKey && fitsArithmeticStep(m, s, stepKey)));
-  return (inGrade.length ? inGrade : usable).sort((a, b) => specific(a) - specific(b) || forStep(a) - forStep(b) || relevant(a) - relevant(b) || Number(a.kind !== kind) - Number(b.kind !== kind) || needState(a) - needState(b) || m.strategies.indexOf(a) - m.strategies.indexOf(b));
+  // method-first@1 (pythagoras-reconstruction): where the module's lessons carry method maps, one that teaches the method of the
+  // question last got wrong comes before one that does not (a triple-rule slip gets "Spot a triple", not the shorter-side lesson)
+  // it decides only where no lesson's check is of the family that went wrong (the converse and the triple rules have no lesson of
+  // their own family): elsewhere the family already chooses, as before
+  const noOwnFamily = !!wrongFamily && usable.every((s) => relevant(s) === 1);
+  const teachesIt = (s: Strategy) => Number(noOwnFamily && !!lastWrong && !!alignmentEntry(m, s) && methodCompatibility(m, s, lastWrong.questionId).status === "incompatible");
+  return (inGrade.length ? inGrade : usable).sort((a, b) => specific(a) - specific(b) || forStep(a) - forStep(b) || relevant(a) - relevant(b) || teachesIt(a) - teachesIt(b) || Number(a.kind !== kind) - Number(b.kind !== kind) || needState(a) - needState(b) || m.strategies.indexOf(a) - m.strategies.indexOf(b));
 }
 /** The operations explicitly explained in the worked method. An inverse
  * representation can fit: the fraction lesson writes eight thirds as 8 ÷ 3.
@@ -688,11 +694,23 @@ export function moduleState(competency: string, records: LearnerRecords, ev: Ski
   const latest = records.teaching.filter(t=>t.competency===competency).at(-1);
   const taught = latest && m.strategies.find(s=>s.id===latest.strategy);
   if (taught && alignmentActive(m,taught,records) && !["diagnostic","probe"].includes(activity) && !followupCompatible(m,taught,q,records)) {
+    // method-gap-lesson@1 (pythagoras-reconstruction): the question needs a method no lesson given here has taught. Where another
+    // lesson of this module teaches it (its method map says so) and has not been given yet, that lesson comes next: teaching
+    // first, not a run of checks on a method the question does not use. Its own guided question and check follow as for any lesson.
+    const gap=gapLesson(m,q,records);
+    if(gap)return {...ms,phase:"chapter",question:null,activity:undefined,strategy:gap,teachingReview:teachingStatus(m,gap),why:`method-gap-lesson@1: ${q} needs ${gap.id}`,reason:"The next question uses a method not explained yet. Here it is, then one on your own."};
     const replacement=blockCheck(m,taught,records);
     if(replacement)return {...ms,phase:"check",activity:"check",question:replacement,strategy:taught,reason:"One fresh question using the method explained. Other methods still need their own teaching or established evidence."};
     return withHandover({...ms,phase:"pause",question:null,reason:"No fresh question is supported by this explanation and your established methods. This teaching gap is not mastery; ask a teacher for the missing method."},m,records,now);
   }
   return { ...ms, activity };
+}
+/** method-gap-lesson@1: a lesson of the module not given yet whose current method map covers the question (never a
+ *  prerequisite or a misconception lesson, never one outside the learner's skill scope). */
+function gapLesson(m: Module, q: string, records: LearnerRecords): Strategy | null {
+  const given = new Set(records.teaching.filter((t) => t.competency === m.competency).map((t) => t.strategy));
+  return m.strategies.find((s) => !given.has(s.id) && s.kind !== "prerequisite" && !isMisconceptionSpecific(s) && teachable(m, s, []) && !s.requiresEducatorApproval && scopeAllows(m, s, records)
+    && methodCompatibility(m, s, q).status === "covered") ?? null;
 }
 /** retention-display@1: a scheduled delayed check carries its exact opening instant (the same instant the evidence uses to open it) */
 const withSchedule = (ms: ModuleState, ev: SkillEvidence): ModuleState => (ev.retention === "scheduled" && ev.retentionDueAt ? { ...ms, retentionOpensAt: ev.retentionDueAt } : ms);
@@ -738,8 +756,11 @@ function moduleStep(competency: string, records: LearnerRecords, ev: SkillEviden
   // grade8-fix-platform: a question the learner was taught (solved on a lesson they were shown) is served only as a last resort,
   // when no fresh question of the list is left
   const taught = taughtExposureKeys(records);
+  // freshness@2 (pythagoras-reconstruction): a listed question whose problem was already answered in another form (the same
+  // triangle asked for another side) is not asked again; only families that declare a problemKey are affected
+  const metProblems = new Set(records.attempts.map((a) => problemKeyOf(a.questionId)));
   const unanswered = (ids: string[]) => {
-    const open = gradeFirst(records, ids.filter((id) => keyboardOffered(id) && !answered(records, id) && withinGrade(records, id)));
+    const open = gradeFirst(records, ids.filter((id) => keyboardOffered(id) && !answered(records, id) && !metProblems.has(problemKeyOf(id)) && withinGrade(records, id)));
     return open.find((id) => !taught.has(exposureKey(id))) ?? open[0] ?? null;
   };
   // skill-units@1: skills taught here with a scoped explanation (exterior angle, vertically opposite angles, two dice, ...)

@@ -36,6 +36,7 @@ import { WorkedByYou } from "./WorkedByYou";
 import { SmallAsk as StepHelp } from "./SmallAsk";
 import { ownIt } from "../../../packages/learning/src/taught";
 import { helpMethods, stepsHelp } from "../../../packages/learning/src/step-help";
+import { lessonWayOf } from "../../../packages/learning/src/lesson-way";
 import { recipeFor } from "../../../packages/learning/src/recipe";
 import { practiceScene, sceneForQuestion, sceneIsPicture } from "../../../packages/learning/src/scenes";
 import { HANDWRITING_ENABLED } from "../writing/features";
@@ -588,7 +589,8 @@ export function Feedback({ fb, onNext, label = "Continue", onRetry, onInvestigat
 }
 
 /** One question: answer, see feedback. */
-export function Ask({ qid, activity, ctx, onAnswered, context, hintAllowed = false, heading, resumeKey, previous, showHint = false }: { qid: string; activity: LearningActivity; ctx: Ctx; onAnswered?: (fb: Fb) => void; context?: string; hintAllowed?: boolean; heading?: string; resumeKey?: string; previous?: Fb; showHint?: boolean }) {
+/** `way`: the way the lesson just taught works it (taught-ways@2; see StepCoach), where the question follows a lesson. */
+export function Ask({ qid, activity, ctx, onAnswered, context, hintAllowed = false, heading, resumeKey, previous, showHint = false, way }: { qid: string; activity: LearningActivity; ctx: Ctx; onAnswered?: (fb: Fb) => void; context?: string; hintAllowed?: boolean; heading?: string; resumeKey?: string; previous?: Fb; showHint?: boolean; way?: string | null }) {
   const q = question(qid);
   const [value, setValue] = useResume(resumeKey && `${resumeKey}:answer`, previous?.response ?? "");
   const [hint, setHint] = useResume(resumeKey && `${resumeKey}:hint`, showHint);
@@ -663,10 +665,10 @@ export function Ask({ qid, activity, ctx, onAnswered, context, hintAllowed = fal
           {KID && coach && canCoach ? null : KID ? <WorkingSteps value={working} setValue={setWorking} check={activity === "guided" || activity === "practice"} more={beyondArithmetic(q.competency)} /> : <textarea aria-label="Your working" rows={3} value={working} onChange={(e) => setWorking(e.target.value)} placeholder={"One step per line, e.g.\n7 × 5 + 7 × 3 = 35 + 21 = 56"} />}
           {!KID && <p className="small muted">Any correct way is fine. Your working is kept with your answer; it does not change how the answer counts.</p>}
           {canCoach && (coach
-            ? <StepCoach key={qid} qid={qid} shown onUsed={usedStep} />
+            ? <StepCoach key={qid} qid={qid} way={way} shown onUsed={usedStep} />
             : <button type="button" className="secondary coach-help" data-testid="working-help" onClick={askHelp}><span aria-hidden="true">✋ </span>Help me with the next step</button>)}
           {/* one-place@1: everything for working a question out sits here: the steps, help, and the rough-work pad */}
-          {!canCoach && hintAllowed && KID && <StepCoach key={qid} qid={qid} onUsed={usedStep} />}
+          {!canCoach && hintAllowed && KID && <StepCoach key={qid} qid={qid} way={way} onUsed={usedStep} />}
           {/* ldiv-paper@1: a division gets its long-division layout as blank paper wherever the step help is not filling it
               in (in a test above all); like the pad it is never read */}
           {KID && !(coach && canCoach) && ldivPaper && <LongDivisionPaper key={`ldp:${qid}`} {...ldivPaper} />}
@@ -679,7 +681,7 @@ export function Ask({ qid, activity, ctx, onAnswered, context, hintAllowed = fal
         {hintAllowed && q.hint && !hint && <button className="secondary" type="button" onClick={() => setHint(true)}>Show a hint</button>}
         {/* step-help@1: in practice with help, a stuck child asks for one rung at a time; using it is recorded as help (a hint) */}
         {/* help for a question with working lives inside "Work it out step by step"; a tapped answer keeps it here */}
-        {!workable && hintAllowed && KID && <StepCoach key={qid} qid={qid} onUsed={usedStep} />}
+        {!workable && hintAllowed && KID && <StepCoach key={qid} qid={qid} way={way} onUsed={usedStep} />}
         <button
           className="primary"
           disabled={(!value.trim() && !working.trim()) || ctx.saving || (q.type === "written" && writtenTask(q.id)?.answer === "drawing" && !HANDWRITING_ENABLED)}
@@ -975,7 +977,7 @@ export function Module({ competency, ctx, onExit, onLearn, embedded = false, onF
         {!KID && <p className="why">{shownReason}</p>}
         {KID && ms.context === "together" && <p className="kid-saved" role="status">{ms.reason}</p>}
         {KID && held.length > 0 && <p className="kid-saved" role="status">✓ Saved. {held.length} answered — you'll see how you did at the end.</p>}
-        <Ask resumeKey={resumeKey && `${resumeKey}:${ms.question}`} key={ms.question} qid={ms.question} activity={ms.activity ?? activityOf(ms.phase, question(ms.question))} ctx={ctx} context={ms.context} hintAllowed={ms.phase === "guided"} onAnswered={(f) => (KID && curActivity && isTest(curActivity) ? setHeld([...held, { qid: f.qid, response: f.response, right: f.right, ...serverMarks(f), ...(f.working?.length ? { working: f.working } : {}) }]) : setFb(f))} />
+        <Ask resumeKey={resumeKey && `${resumeKey}:${ms.question}`} key={ms.question} qid={ms.question} activity={ms.activity ?? activityOf(ms.phase, question(ms.question))} ctx={ctx} context={ms.context} hintAllowed={ms.phase === "guided"} way={ms.phase === "guided" && ms.strategy ? lessonWayOf(competency, ms.strategy.id) : undefined} onAnswered={(f) => (KID && curActivity && isTest(curActivity) ? setHeld([...held, { qid: f.qid, response: f.response, right: f.right, ...serverMarks(f), ...(f.working?.length ? { working: f.working } : {}) }]) : setFb(f))} />
         {/* kid-look@1: a child who does not know yet is never left to guess: the lesson is one tap away, before answering */}
         {teachMe ?? (KID && onLearn && (ms.phase === "explore" || ms.phase === "check") && <button className="secondary wide kid-learn" onClick={onLearn}>I don't know this yet — teach me 📖</button>)}
       </div>
