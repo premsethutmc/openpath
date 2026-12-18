@@ -1646,7 +1646,7 @@ export const B16: Def[] = [
         "union": ["The two products share no pair, because their first entries come from sets with nothing in common. So the size of the union is the sum."],
         "common": ["A pair is in both products only if its second entry is in both B and C. So the intersection is A × (B ∩ C)."],
       }),
-    explain: (s) => (s.id === "count-a" ? `List A: it has ${s.value} elements` : s.id === "pairs" ? `n(A × B) = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "union" ? `B × A has ${s.inputs[1]} pairs too, none of them in A × B (A and B have no common element): ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "common" ? `B ∩ C has ${s.value} elements, and (A × B) ∩ (A × C) = A × (B ∩ C)` : `Multiply: ${s.inputs.join(" × ")} = ${s.value}`),
+    explain: (s) => (s.id === "count-a" ? `List A: it has ${s.value} elements` : s.id === "pairs" ? `n(A × B) = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value}` : s.id === "union" ? `B × A has ${s.inputs[1]} pairs too, none of them in A × B (A and B have no common element): ${s.inputs[0]} + ${s.inputs[1]} = ${s.value}` : s.id === "common" ? `B ∩ C has ${s.value} element${s.value === 1 ? "" : "s"}, and (A × B) ∩ (A × C) = A × (B ∩ C)` : `Multiply: ${s.inputs.join(" × ")} = ${s.value}`),
     domain: [[0, 3], [2, 6], [2, 5], [0, 4]],
     keep: ([v, , n, o]) => (v === 2 ? o === 0 : v === 3 ? o >= 1 && o <= n - 1 : true),
     difficulty: ([v]) => (v === 1 ? 1 : v === 0 ? 2 : 3),

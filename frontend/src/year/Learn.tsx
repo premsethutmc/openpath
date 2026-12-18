@@ -21,7 +21,7 @@ import { SketchPad } from "./SketchPad";
 import { ScenePlayer } from "./Scene";
 import type { Scene } from "../../../packages/learning/src/scene";
 import { GuessFirst, PlayFirst, RecipeLesson } from "./Recipe";
-import { lessonPictures } from "./guess-picture";
+import { lessonPictures, screenPictures } from "./guess-picture";
 import { Explore } from "./Explore";
 import { StepCoach, classOfSkill } from "./StepCoach";
 import { WhereUsed } from "./WhereUsed";
@@ -780,7 +780,7 @@ export function Lesson({ s, onDone, saving, resumeKey, doneLabel = "Try it", com
   // kid-say@1: a worked example about a generated question reads (and pictures) the way the question will
   const kq = KID && raw.instance ? safeKid(question(raw.instance)) : null;
   const swap = (t: string) => (t === question(raw.instance!).prompt ? kq!.say : t);
-  const sc = kq ? { ...raw, text: raw.text.map(swap), math: raw.math?.map(swap), widget: (kq.figure as typeof raw.widget) ?? raw.widget } : raw;
+  const sc = kq ? { ...raw, text: raw.text.map(swap), math: raw.math?.map(swap) } : raw;
   const last = i === screens.length - 1;
   // scenes@2: a section about a generated question gets that question's interactive scene (its own numbers), under any picture
   const scene = raw.instance ? sceneForQuestion(raw.instance) : null;
@@ -794,19 +794,21 @@ export function Lesson({ s, onDone, saving, resumeKey, doneLabel = "Try it", com
   // no-spoiler@1: a teaching picture that shows the answer waits until the child has done the steps
   const byYou = KID && !!raw.instance && !!stepsHelp(raw.instance);
   const asked = byYou ? question(raw.instance!) : null;
-  const pics = lessonPictures(!!guess, own, sc.widget, byYou, asked ? String(asked.answer) : "", asked?.prompt ?? "");
+  // lesson-own-picture@1: the question's picture stands with the question; the lesson's own comes with the working
+  const two = kq ? screenPictures(raw.widget, question(raw.instance!).figure as typeof raw.widget | undefined, kq.figure as typeof raw.widget | undefined, kq.say, String(question(raw.instance!).answer)) : { own: null, lesson: raw.widget ?? null };
+  const pics = lessonPictures(!!guess || !!two.own, guess ? own : two.own ?? own, two.lesson, byYou, asked ? String(asked.answer) : "", asked?.prompt ?? "");
   const later = !!pics.withWorking;
   const picture = pics.before && <Picture w={pics.before} competency={competency} />;
   const laterPicture = pics.withWorking && <Picture w={pics.withWorking} competency={competency} />;
   // explore@1: under the working of an example, its own numbers can be changed (lessons only)
   // lesson-interactions@1 (the child build): the working of an example is done by the learner, step by step, and not only read
   const afterPicture = pics.after && <Picture w={pics.after} competency={competency} />;
-  const working = sc.math && <>{later && laterPicture}{byYou ? <><div className="formula"><span>{mx(sc.math[0])}</span></div>{/* step-scene@1: the lift above the child's own steps (Class 1–5 adding and taking away) */}<LiftHelp key={`lift:${raw.instance}`} qid={raw.instance!} onOpen={() => whyTaps.record?.(competency ?? "", sc.title ?? s.title, -1)} /><WorkedByYou key={raw.instance} qid={raw.instance!} after={afterPicture || undefined} />{/* scribble@2: rough work beside a lesson's steps is the lesson's Scribble button (lesson-tools@1) */}</> : raw.instance && sc.math.length >= 3 ? <SteppedMath lines={sc.math} whys={stepWhys(raw.instance)} qid={raw.instance} onWhy={(step) => whyTaps.record?.(competency ?? "", sc.title ?? s.title, step)} /> : <div className="formula">{sc.math.map((m, k) => <span key={k}>{mx(m)}</span>)}</div>}{raw.instance && !KID && <Explore key={raw.instance} qid={raw.instance} />}</>;
+  const working = !sc.math ? (later ? laterPicture : null) : <>{later && laterPicture}{byYou ? <><div className="formula"><span>{mx(sc.math[0])}</span></div>{/* step-scene@1: the lift above the child's own steps (Class 1–5 adding and taking away) */}<LiftHelp key={`lift:${raw.instance}`} qid={raw.instance!} onOpen={() => whyTaps.record?.(competency ?? "", sc.title ?? s.title, -1)} /><WorkedByYou key={raw.instance} qid={raw.instance!} after={afterPicture || undefined} />{/* scribble@2: rough work beside a lesson's steps is the lesson's Scribble button (lesson-tools@1) */}</> : raw.instance && sc.math.length >= 3 ? <SteppedMath lines={sc.math} whys={stepWhys(raw.instance)} qid={raw.instance} onWhy={(step) => whyTaps.record?.(competency ?? "", sc.title ?? s.title, step)} /> : <div className="formula">{sc.math.map((m, k) => <span key={k}>{mx(m)}</span>)}</div>}{raw.instance && !KID && <Explore key={raw.instance} qid={raw.instance} />}</>;
   const here = `${s.title}-${i}`;
   const t = tools.at === here ? tools : { at: here, example: null, pad: false, small: false };
   const set = (p: Partial<typeof t>) => setTools({ ...t, ...p });
   const showPicture = !(play && raw.instance && sceneIsPicture(raw.instance)) && !!picture;
-  const hasExample = !!(showPicture || scene || sc.math);
+  const hasExample = !!(showPicture || scene || sc.math || later);
   // a screen that is only its example (no words to read) opens on it
   const exampleOpen = hasExample && (t.example ?? !sc.text.join("").trim());
   // lesson-pin@1: the example's question (and its own still picture) stays pinned while the steps scroll under it; the
