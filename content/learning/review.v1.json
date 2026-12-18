@@ -49634,7 +49634,7 @@
    "competency": "MATH.geometry.pythagoras",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "0bbc51ba",
+   "contentHash": "2938c306",
    "state": "draft",
    "history": [
     {
@@ -49747,6 +49747,14 @@
      "role": "engineer",
      "at": "2026-12-12T15:37:27.720Z",
      "contentHash": "0bbc51ba",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-18T04:24:42.710Z",
+     "contentHash": "2938c306",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
