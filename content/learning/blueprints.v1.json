@@ -14284,7 +14284,7 @@
    "chapter": [
     {
      "title": "The hypotenuse, and how to find it",
-     "role": "concept",
+     "role": "worked-example",
      "instance": "gen:ahpyth:12,16,0",
      "text": [
       "A right-angled triangle has one right angle, marked with a small square. The side across from the right angle is the hypotenuse. It is the one side that does not touch the right angle, and it is always the longest side.",
@@ -14318,7 +14318,7 @@
     },
     {
      "title": "Finding a shorter side",
-     "role": "concept",
+     "role": "worked-example",
      "instance": "gen:ahpyth:14,48,1",
      "text": [
       "Sometimes the hypotenuse is known and a shorter side is missing. First find the hypotenuse: the side across from the right angle. Here it is 50 cm.",
@@ -14571,7 +14571,16 @@
         "8, 15, 17 is a triple: 64 + 225 = 289 = 17 × 17",
         "Hypotenuse = 3 × 17 = 51",
         "The hypotenuse is 51 cm. Check: 576 + 2025 = 2601 = 51 × 51."
-       ]
+       ],
+       "widget": {
+        "type": "triangle",
+        "right": true,
+        "sides": [
+         "45 cm",
+         "?",
+         "24 cm"
+        ]
+       }
       },
       {
        "title": "Scale a triple to find a shorter side",
@@ -14588,7 +14597,16 @@
         "5, 12, 13 is a triple: 25 + 144 = 169 = 13 × 13",
         "Missing side = 5 × 5 = 25",
         "The missing side is 25 cm. Check: 625 + 3600 = 4225 = 65 × 65."
-       ]
+       ],
+       "widget": {
+        "type": "triangle",
+        "right": true,
+        "sides": [
+         "60 cm",
+         "65 cm",
+         "?"
+        ]
+       }
       },
       {
        "title": "Is it right-angled? Yes",
@@ -14664,7 +14682,6 @@
      "title": "Spot the mistake",
      "kind": "conceptual",
      "replaceTemplateStrategy": true,
-     "addresses": "subtracted-sides",
      "scope": {
       "family": "ahpyth"
      },
@@ -14675,6 +14692,7 @@
        "instance": "gen:ahpyth:27,36,2",
        "text": [
         "A question: the hypotenuse is 45 cm and one shorter side is 27 cm. How long is the other shorter side? A common wrong answer is 18, from 45 − 27 = 18.",
+        "The sides were subtracted. Subtract the squares, then take the square root.",
         "Test it. If the sides were 27, 18 and 45, the two small squares would make 729 + 324 = 1053. The big square is 45 × 45 = 2025. They do not match, so 18 cannot be right.",
         "Why it goes wrong: the rule is about the squares on the sides, not the sides themselves. Taking away the lengths leaves out the squares."
        ],
@@ -14757,7 +14775,16 @@
         "Add: 2916 + 5184 = 8100",
         "√8100 = 90, because 90 × 90 = 8100",
         "The hypotenuse is 90 cm."
-       ]
+       ],
+       "widget": {
+        "type": "triangle",
+        "right": true,
+        "sides": [
+         "72 cm",
+         "?",
+         "54 cm"
+        ]
+       }
       },
       {
        "title": "And a shorter side",
@@ -14773,7 +14800,16 @@
         "Take it away: 25 − 16 = 9",
         "√9 = 3, because 3 × 3 = 9. Not 9 ÷ 2.",
         "The missing side is 3 cm."
-       ]
+       ],
+       "widget": {
+        "type": "triangle",
+        "right": true,
+        "sides": [
+         "4 cm",
+         "5 cm",
+         "?"
+        ]
+       }
       }
      ],
      "guided": "gen:ahpyth:7,24,1",

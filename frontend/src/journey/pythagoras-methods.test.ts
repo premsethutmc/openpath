@@ -25,6 +25,7 @@ import { alignmentEntry, alignmentHash, followupCompatible, methodCompatibility,
 import { scaledTriple } from "../../../packages/learning/src/pythagoras-triples";
 import { problemOf } from "../../../packages/learning/src/families";
 import { make } from "../../../packages/learning/src/session";
+import { addressedMisconception } from "../../../packages/learning/src/explanation-review";
 import { Driver, right } from "../learning/driver";
 import { coveredBy, freshnessProblems, undemonstrated, workedProblems } from "./pythagoras-evidence";
 
@@ -97,9 +98,9 @@ test("each lesson's guided and check questions use what it taught, are fresh, an
 
 test("the misconception lesson's questions tell the slip from the right working", () => {
   const m = moduleFor(SKILL)!, s = m.strategies.find((x) => x.id === "spot_the_mistake")!;
-  assert.equal(s.addresses, "subtracted-sides");
+  assert.equal(addressedMisconception(s), "subtracted-sides");
   for (const id of [s.guided, s.check]) {
-    const q = question(id), slip = q.bugs?.find((b) => b.id === "subtracted-sides") ?? problemOf(id)!.bugs.find((b) => b.id === "subtracted-sides");
+    const q = question(id), slip = problemOf(id)!.bugs.find((b) => b.id === "subtracted-sides");
     assert.ok(slip && slip.predict !== null && String(slip.predict) !== q.answer, `${id}: subtracting the sides gives ${slip?.predict}, not ${q.answer}`);
   }
   const text = s.screens.flatMap((sc) => [...sc.text, ...(sc.math ?? [])]).join(" ");

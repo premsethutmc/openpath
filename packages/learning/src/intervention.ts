@@ -703,7 +703,7 @@ export function moduleState(competency: string, records: LearnerRecords, ev: Ski
  *  prerequisite or a misconception lesson, never one outside the learner's skill scope). */
 function gapLesson(m: Module, q: string, records: LearnerRecords): Strategy | null {
   const given = new Set(records.teaching.filter((t) => t.competency === m.competency).map((t) => t.strategy));
-  return m.strategies.find((s) => !given.has(s.id) && s.kind !== "prerequisite" && !s.addresses && !s.requiresEducatorApproval && scopeAllows(m, s, records)
+  return m.strategies.find((s) => !given.has(s.id) && s.kind !== "prerequisite" && !isMisconceptionSpecific(s) && !s.requiresEducatorApproval && scopeAllows(m, s, records)
     && methodCompatibility(m, s, q).status === "covered") ?? null;
 }
 /** retention-display@1: a scheduled delayed check carries its exact opening instant (the same instant the evidence uses to open it) */

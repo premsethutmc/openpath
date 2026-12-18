@@ -33847,12 +33847,12 @@
      "reviewerSession": "session_014AeEbWz6e9A8R4pHP3xBSS"
     },
     {
-     "contentHash": "sha256:1becaf83aae251921a5adefc0528dc8d539ba01ad4371ba638cf93defc11621a",
+     "contentHash": "sha256:de7bd43378a78daaf83888206f5bf462b0fe845f133dc9f721699c0f1d9b4607",
      "status": "pending_review",
      "provenance": {
       "source": "registry",
       "by": "explanation-review sync",
-      "at": "2026-12-18T03:45:21.619Z",
+      "at": "2026-12-18T04:59:27.070Z",
       "note": "content changed: the decision on sha256:7d92f0157766 (revision_required) no longer applies; review again"
      },
      "reviewerRole": "none",
@@ -33930,12 +33930,12 @@
      "reviewerSession": "session_014AeEbWz6e9A8R4pHP3xBSS"
     },
     {
-     "contentHash": "sha256:3da4b3e002caf12befdbd29481da69b8aa0b609706b4433fb622913c5f1b8ee3",
+     "contentHash": "sha256:b28d8472425a592f2d3ec0b5f01b39af1357b8ffbbfb418a080d55efc03ce009",
      "status": "pending_review",
      "provenance": {
       "source": "registry",
       "by": "explanation-review sync",
-      "at": "2026-12-18T03:45:21.619Z",
+      "at": "2026-12-18T04:59:27.070Z",
       "note": "content changed: the decision on sha256:63c3a1d5450d (revision_required) no longer applies; review again"
      },
      "reviewerRole": "none",
@@ -33996,12 +33996,12 @@
      "reviewerSession": "session_014AeEbWz6e9A8R4pHP3xBSS"
     },
     {
-     "contentHash": "sha256:e1d03260e93b2d9d516e1d5e86a34540fe756b06b23db46ff4f0d49038139f38",
+     "contentHash": "sha256:dfa90039e2922c89e24cfb53798c2727e902701ed47751f497f2db458e980814",
      "status": "pending_review",
      "provenance": {
       "source": "registry",
       "by": "explanation-review sync",
-      "at": "2026-12-18T03:45:21.619Z",
+      "at": "2026-12-18T04:59:27.069Z",
       "note": "content changed: the decision on sha256:a63ad000f54d (revision_required) no longer applies; review again"
      },
      "reviewerRole": "none",
@@ -34155,7 +34155,7 @@
      "provenance": {
       "source": "registry",
       "by": "explanation-review sync",
-      "at": "2026-12-18T03:45:21.618Z",
+      "at": "2026-12-18T04:59:27.069Z",
       "note": "content changed: the decision on sha256:37df0a7d9446 (revision_required) no longer applies; review again"
      },
      "reviewerRole": "none",
@@ -34287,12 +34287,12 @@
      "reviewerSession": "session_014AeEbWz6e9A8R4pHP3xBSS"
     },
     {
-     "contentHash": "sha256:f9f8dcea40153aa4a376fb4bcab2eb8decebfe3f3a587997a752506a343d7ab7",
+     "contentHash": "sha256:04cf09ad1e9e53158d50274bff8aac1fa4c301ca89b84edcff0b4ec3fa48b786",
      "status": "pending_review",
      "provenance": {
       "source": "registry",
       "by": "explanation-review sync",
-      "at": "2026-12-18T03:45:21.618Z",
+      "at": "2026-12-18T04:59:27.069Z",
       "note": "content changed: the decision on sha256:5006b90a5721 (revision_required) no longer applies; review again"
      },
      "reviewerRole": "none",
@@ -34451,7 +34451,7 @@
      "provenance": {
       "source": "registry",
       "by": "explanation-review sync",
-      "at": "2026-12-18T03:45:21.617Z",
+      "at": "2026-12-18T04:59:27.068Z",
       "note": "content changed: the decision on sha256:00c4b0426c58 (revision_required) no longer applies; review again"
      },
      "reviewerRole": "none",
