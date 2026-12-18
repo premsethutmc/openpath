@@ -5,6 +5,38 @@
   {
    "date": "2026-12-18",
    "status": "waiting for approval",
+   "title": "Seventeenth independent review: 15 lessons decided, 1 approved and 14 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (1): pairs of equations, the mistake lesson on writing the answer as (x, y) with x first. Sent back (14): the largest product from four digits, three lessons (the rule is stated but never shown by comparing the two pairings, and the mistake lesson never shows the right working); histograms, four lessons (one has no practice or check question; the number-line lesson's example has no boundary to mark; one check does not use the boundary rule it teaches; the mistake lesson never shows which bars to add); arithmetic progressions, the mistake lesson (never shows 12 + 17 × 4); remainder theorem, four lessons (the 'synthetic division' lesson does substitution instead; letters r, a, b, c are never explained; one lesson is only a list of skill names; the mistake lesson never shows the right working); pairs of equations, two lessons (one has no practice or check question and uses an undefined letter; one is only a list of skill names). Left waiting: three geometric-progression lessons whose review state is fixed by a test, and the rows earlier reviews left for the same reasons. No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "Largest product from four digits: three lessons (sent back)",
+     "href": "/year/#try-skill=MATH.reasoning.mathematical-argument"
+    },
+    {
+     "label": "Histograms: four lessons (sent back)",
+     "href": "/year/#try-skill=MATH.statistics.histograms"
+    },
+    {
+     "label": "Arithmetic progressions: the mistake lesson (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.arithmetic-sequences"
+    },
+    {
+     "label": "Remainder and factor theorems: four lessons (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.factor-theorem"
+    },
+    {
+     "label": "Pairs of linear equations: x first (approved), two other lessons (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.linear-systems"
+    },
+    {
+     "label": "All changes",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "status": "waiting for approval",
    "title": "Sixteenth independent review: 15 lessons decided, 1 approved and 14 sent back",
    "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (1): circumference of a circle, measure with a string. Sent back (14): circumference of a circle, two lessons (the mistake lesson never shows the right working; the step-by-step lesson never says why C = π × diameter); similar triangles, two lessons (one says to cross-multiply but does something else; the mistake lesson never shows the right working); centres of a triangle, four lessons (the lessons teach one centre and then ask about another, and two checks repeat the example with new letters); cylinders, two lessons (one uses adult words and teaches nothing; the mistake lesson never shows the right working); wiper-blade sectors, two lessons (one uses adult words and teaches nothing; in the mistake lesson the check cannot show the mistake it warns about); the largest product from four digits, two lessons (one mixes three unrelated ideas and has no questions; one uses adult words and teaches nothing). Left waiting: five lessons whose review state is fixed by a test (sec θ ± tan θ, All Sin Tan Cos, geometric progressions, what adding with a carry builds on, and two dice: every order counts), and the mistake lessons on trigonometric values and direct proportion, because the records cannot confirm who wrote them. No lesson was changed. The exact faults are recorded for the writer to fix.",
    "links": [
