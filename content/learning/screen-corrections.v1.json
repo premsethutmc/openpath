@@ -1491,7 +1491,7 @@
    "original": "Work out each product or quotient with the sign rule, then add or subtract the results from left to right.",
    "text": [
     "Single products first. 2 × (−5) is 2 lots of −5, which is −10: different signs give a negative answer.",
-    "Division follows the same rule: 24 ÷ (−8) = −3, because (−3) × (−8) = 24. Same signs give a positive answer: (−4) × (−6) = 24.",
+    "Division follows the same rule: 24 ÷ (−8) = −3, because (−3) × (−8) = 24. That product also shows the other rule: same signs give a positive answer.",
     "Now a whole expression: work out each product or quotient with the sign rule, then add or subtract the results from left to right.",
     "2 × (−5) − 24 ÷ (−8) = (−10) − (−3) = −10 + 3 = −7."
    ],
@@ -1519,7 +1519,7 @@
    "text": [
     "Change any subtraction into adding the opposite. Same signs: add the sizes and keep the sign. Different signs: subtract the sizes and take the sign of the larger size.",
     "(−17) + (−7): both are negative, so add the sizes, 17 + 7 = 24, and keep the minus. The answer is −24.",
-    "With a subtraction: 5 − 9 = 5 + (−9). The signs are different, so subtract the sizes: 9 − 5 = 4. 9 is the larger size and it is negative, so the answer is −4."
+    "With a subtraction: 7 − 24 = 7 + (−24). The signs are different, so subtract the sizes: 24 − 7 = 17. 24 is the larger size and it is negative, so the answer is −17."
    ],
    "problem": "No intermediate step (17 + 7 = 24) and no example of subtraction rewritten as adding the opposite.",
    "severity": "medium"
