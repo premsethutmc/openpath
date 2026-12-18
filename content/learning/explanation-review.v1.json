@@ -36304,22 +36304,42 @@
    "revisions": [
     {
      "contentHash": "sha256:ee0362b980b65592066951f988d5e4d06137a021b64cd87ce89d0f892e9f4eef",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.730Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T04:10:12.845Z",
+      "note": "Maths correct (8.75 ÷ 7 = 1.25, 8 × 1.25 = 10; guided 8.75 ÷ 5 = 1.75, 7 × 1.75 = 12.25; check 10.5 ÷ 3 = 3.5, 5 × 3.5 = 17.5, option B; adding 7.5 gives 12.5, option C). Faults (standard 3): the method sentence ('Write PQ/AB = QR/BC … cross-multiply') is not what the worked steps do (they use a scale factor), and the proportion and cross-multiplication are never shown (8.75/7 = QR/8, 7 × QR = 70); it never says why the sides are in proportion (similar triangles are one shape scaled, so every side is multiplied by the same number).",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (8.75 ÷ 7 = 1.25, 8 × 1.25 = 10; guided 8.75 ÷ 5 = 1.75, 7 × 1.75 = 12.25; check 10.5 ÷ 3 = 3.5, 5 × 3.5 = 17.5, option B; adding 7.5 gives 12.5, option C). Faults (standard 3): the method sentence ('Write PQ/AB = QR/BC … cross-multiply') is not what the worked steps do (they use a scale factor), and the proportion and cross-multiplication are never shown (8.75/7 = QR/8, 7 × QR = 70); it never says why the sides are in proportion (similar triangles are one shape scaled, so every side is multiplied by the same number)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:d309fb5284ca72a95132e82c3bc1ac2bc9e01657de51bc6c69bfe19f155c91ce"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:6639bd3ce5a3c81fdab020c5d692f33c82ca8dfc9a15c0d9474e53bbf798963b"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T04:10:12.845Z",
+     "reviewerSession": "session_014AeEbWNRYFtZDuD5HSjzRc"
     }
    ]
   },
@@ -36412,22 +36432,42 @@
    "revisions": [
     {
      "contentHash": "sha256:b87c21c937a79319e8ec6d0adf9d4c4e0fe4d9764c7f1df16cc6a250ced21c34",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.730Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T04:10:14.424Z",
+      "note": "Maths correct (RP matches CA: 8.75 ÷ 7 = 1.25, 10 × 1.25 = 12.5; the slip 10 + 1.75 = 11.75; guided 3 ÷ 2 = 1.5, 3 × 1.5 = 4.5; check 36 ÷ 4 = 9, 6 × 9 = 54, option B; adding 32 gives 38, option C, so the slip is caught). Fault (standard 3): the correct working is never shown: only 'Not 11.75, but 12.5'; it never writes that RP matches CA, 8.75 ÷ 7 = 1.25 and 10 × 1.25 = 12.5.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (RP matches CA: 8.75 ÷ 7 = 1.25, 10 × 1.25 = 12.5; the slip 10 + 1.75 = 11.75; guided 3 ÷ 2 = 1.5, 3 × 1.5 = 4.5; check 36 ÷ 4 = 9, 6 × 9 = 54, option B; adding 32 gives 38, option C, so the slip is caught). Fault (standard 3): the correct working is never shown: only 'Not 11.75, but 12.5'; it never writes that RP matches CA, 8.75 ÷ 7 = 1.25 and 10 × 1.25 = 12.5."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:67dd42652c166adfca2396b4216fcacfe98184fa877b8cdea0b5a2828a36472b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:4ae7503840ae6710bf67aeb84bc807b06196874e6ae2fc095eab70047a47f164"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T04:10:14.424Z",
+     "reviewerSession": "session_014AeEbWNRYFtZDuD5HSjzRc"
     }
    ]
   },
@@ -38165,15 +38205,18 @@
     },
     {
      "contentHash": "sha256:588e961dc3582c35cdd6db369129d780a1484d6d83e222c02989194ced48b157",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T06:55:59.584Z",
-      "note": "content changed: the decision on sha256:4eb2ee40bebe (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T04:10:16.029Z",
+      "note": "Folds are correct (corner onto corner gives the perpendicular bisector; side onto side gives the angle bisector). Faults: (standard 3) the screen teaches the circumcentre and incentre, but its worked example is about the orthocentre, and altitudes are never explained (only 'the orthocentre is where the three altitudes meet'); (standard 4) the check (P two thirds along RD from a corner to a midpoint: the centroid, option B) is about the centroid and medians, which the lesson never mentions, so passing it does not show this lesson was learnt.",
+      "ref": "843f1d7cc0b105a177d80fec07c17e637d3ca137"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Folds are correct (corner onto corner gives the perpendicular bisector; side onto side gives the angle bisector). Faults: (standard 3) the screen teaches the circumcentre and incentre, but its worked example is about the orthocentre, and altitudes are never explained (only 'the orthocentre is where the three altitudes meet'); (standard 4) the check (P two thirds along RD from a corner to a midpoint: the centroid, option B) is about the centroid and medians, which the lesson never mentions, so passing it does not show this lesson was learnt."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -38181,7 +38224,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "843f1d7cc0b105a177d80fec07c17e637d3ca137"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:4c49d162e8274099991632d72b335ceec4c91e8b38fd9da284e1da27d0a87524"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVrjMbfDWRx58TG72Z",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:452a6e868e69b62187ecd574fc3833a4e4fec1d6ee6d83cd411c416dbd47a690"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T04:10:16.029Z",
+     "reviewerSession": "session_014AeEbWNRYFtZDuD5HSjzRc"
     }
    ]
   },
@@ -38243,15 +38304,18 @@
     },
     {
      "contentHash": "sha256:2cdc3bca71ee393ef4fd4c94b7915a934909f2ac0163e2fbf3c3eea4cdfaaf92",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.715Z",
-      "note": "content changed: the decision on sha256:df9b6f199a80 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T04:10:18.138Z",
+      "note": "Maths correct (KP : PD = 6 : 3 = 2 : 1 on a median, so P is the centroid, option D; guided: the line through the midpoint at right angles to MN is the perpendicular bisector, option C; check: altitudes, option B). Fault (standard 4): the check (which lines meet at the orthocentre) cannot catch the warned slip (taking a point inside the triangle to be the incentre): it asks nothing about which centre a point is, and the lesson never teaches altitudes or the orthocentre that the check asks about.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (KP : PD = 6 : 3 = 2 : 1 on a median, so P is the centroid, option D; guided: the line through the midpoint at right angles to MN is the perpendicular bisector, option C; check: altitudes, option B). Fault (standard 4): the check (which lines meet at the orthocentre) cannot catch the warned slip (taking a point inside the triangle to be the incentre): it asks nothing about which centre a point is, and the lesson never teaches altitudes or the orthocentre that the check asks about."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -38259,7 +38323,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:e51ab805684ebdefe272701fc9fe93b85bccc1dd78b29f479b56a770238d380e"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:0a6c684861cf0f6e97d6a20016889c068b2cbbaf2d4d9c66b2e75ac13c5796bf"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T04:10:18.138Z",
+     "reviewerSession": "session_014AeEbWNRYFtZDuD5HSjzRc"
     }
    ]
   },
@@ -38305,15 +38388,18 @@
     },
     {
      "contentHash": "sha256:d2af20947c13439c10526c573cef412727f2d68ea8f2bf049f222d198933420b",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.714Z",
-      "note": "content changed: the decision on sha256:34a69a26ef50 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T04:10:20.177Z",
+      "note": "Statements correct (circumcircle through the corners, incircle touching the sides; orthocentre where the altitudes meet, answers D and C). Faults: (standard 3) the screen teaches the circumcentre and incentre, then its example is about the orthocentre, with altitudes never explained; (standard 4) the check is the guided question with new letters (orthocentre of △ABC vs △RST, same options), and no slip is warned about, so it is not fresh or discriminating.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Statements correct (circumcircle through the corners, incircle touching the sides; orthocentre where the altitudes meet, answers D and C). Faults: (standard 3) the screen teaches the circumcentre and incentre, then its example is about the orthocentre, with altitudes never explained; (standard 4) the check is the guided question with new letters (orthocentre of △ABC vs △RST, same options), and no slip is warned about, so it is not fresh or discriminating."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -38321,7 +38407,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2ede372dbc22d8a456256f1549a7e0af12e6e89f118db31287870750c183fbb7"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVrjMbfDWRx58TG72Z",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:044861f57b121249abb15be30526b8ddf58271edccf4bca4a8f0b2ec3c6247cc"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T04:10:20.177Z",
+     "reviewerSession": "session_014AeEbWNRYFtZDuD5HSjzRc"
     }
    ]
   },
@@ -38351,15 +38456,18 @@
     },
     {
      "contentHash": "sha256:0be86f451daf7b9911c425fec92ea7829786794d2933673edf142c5f8ba0083d",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T06:55:59.583Z",
-      "note": "content changed: the decision on sha256:fe56e938ba2c (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T04:14:03.363Z",
+      "note": "Statements correct (LD is a median, LP : PD = 18 : 9 = 2 : 1, so P is the centroid, option B; guided: altitudes, option D; check XP : PD = 8 : 4 = 2 : 1, centroid, option C). Faults: (standard 4) the check is the worked example with new letters and lengths (a point two thirds along a median, same answer, the centroid), and no slip is warned about, so it shows nothing new; (standard 3) it states that the centroid divides each median 2 : 1 but never says why or shows it.",
+      "ref": "843f1d7cc0b105a177d80fec07c17e637d3ca137"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Statements correct (LD is a median, LP : PD = 18 : 9 = 2 : 1, so P is the centroid, option B; guided: altitudes, option D; check XP : PD = 8 : 4 = 2 : 1, centroid, option C). Faults: (standard 4) the check is the worked example with new letters and lengths (a point two thirds along a median, same answer, the centroid), and no slip is warned about, so it shows nothing new; (standard 3) it states that the centroid divides each median 2 : 1 but never says why or shows it."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -38367,7 +38475,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "843f1d7cc0b105a177d80fec07c17e637d3ca137"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2775317d9120dd77c42b1f49a143bf6cadb4677de7977222f0893a372e7ab67d"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVrjMbfDWRx58TG72Z",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:ad29ca752d8a12c1e8620b619bc5877c1b11a38709fc4e67820a6c96e2b2b984"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T04:14:03.363Z",
+     "reviewerSession": "session_014AeEbWNRYFtZDuD5HSjzRc"
     }
    ]
   },
@@ -41569,15 +41695,18 @@
     },
     {
      "contentHash": "sha256:229aa450e014f197f74bf688bfe087668e82055eb92c698b8e643a0801f870e9",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.174Z",
-      "note": "content changed: the decision on sha256:a94dedcfe2a8 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T04:10:07.315Z",
+      "note": "Maths correct (2 × 3.14 × 17 = 106.76; the area slip 3.14 × 17² = 907.46; guided 3.14 × 56 = 175.84; check 22/7 × 28 = 88, option C; the area slip 22/7 × 14² = 616 is option A, so it is caught). Fault (standard 3): the correct working is never shown: the screen only says 'Not 907.46, but 106.76'; it never writes 2 × 3.14 × 17 = 106.76 (or d = 34, 3.14 × 34), so the child who made the slip does not see the right steps.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (2 × 3.14 × 17 = 106.76; the area slip 3.14 × 17² = 907.46; guided 3.14 × 56 = 175.84; check 22/7 × 28 = 88, option C; the area slip 22/7 × 14² = 616 is option A, so it is caught). Fault (standard 3): the correct working is never shown: the screen only says 'Not 907.46, but 106.76'; it never writes 2 × 3.14 × 17 = 106.76 (or d = 34, 3.14 × 34), so the child who made the slip does not see the right steps."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -41585,7 +41714,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:df11d4052902bf7f7f9050b1f25720b9e604df47b5e4c8aedd37553a8d52277b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:3ebb648784d2070d7a54301f7c81721f13c85955e2ae8f65c8b43b7eb07a214b"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T04:10:07.315Z",
+     "reviewerSession": "session_014AeEbWNRYFtZDuD5HSjzRc"
     }
    ]
   },
@@ -41600,22 +41747,42 @@
    "revisions": [
     {
      "contentHash": "sha256:65368408d36e70ac1b22a1e59e806d587d8d358eb8cdfd5dcb46ead6d82ff30d",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.479Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T04:10:09.202Z",
+      "note": "Recomputed d = 2 × 49 = 98, 22/7 × 98 = 308; guided 3.14 × 92 = 288.88; check 3.14 × 64 = 200.96, option B. Says why C = π × d (the string is a little more than 3 diameters long; that number is π). The check is fresh; skipping the doubling (π × r = 100.48) is option D and the area slip 3215.36 is option C, so both are caught. Class 7 wording; no pictures.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:9c3d995a315bb6a4efb10d1743e91f6505fa7d05b1919d96b9adf9a6236d8b70"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:21765aff6e0c2bcf1e18d7b7594ea8ae884352476f2cb924edd0dddd0eb9442d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T04:10:09.202Z",
+     "reviewerSession": "session_014AeEbWNRYFtZDuD5HSjzRc",
+     "approvalDigest": "sha256:5c7c94b2ea8cae13019cf3c295f50e81498f937e3a21c94251b4ef81a753e9cc"
     }
    ]
   },
@@ -41630,22 +41797,42 @@
    "revisions": [
     {
      "contentHash": "sha256:8dc98a08f8d5935a663349a4886bd0300724b3df3969c18baf72079a2b645cb4",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.479Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T04:10:11.150Z",
+      "note": "Maths correct (d = 66, 3.14 × 66 = 207.24; guided 3.14 × 90 = 282.6; check 3.14 × 48 = 150.72; skipping the doubling gives 75.36, so that slip is caught). Fault (standard 3): it says only what to do (C = π × diameter = 2 × π × radius, double the radius) and never why: nothing says the distance around is always about 3.14 diameters, or why 2 × π × radius is the same as π × diameter.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (d = 66, 3.14 × 66 = 207.24; guided 3.14 × 90 = 282.6; check 3.14 × 48 = 150.72; skipping the doubling gives 75.36, so that slip is caught). Fault (standard 3): it says only what to do (C = π × diameter = 2 × π × radius, double the radius) and never why: nothing says the distance around is always about 3.14 diameters, or why 2 × π × radius is the same as π × diameter."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:04b6d2cddf6c66fd37d534d5dbcca3c79fd5ffed4a82b7e2301151430cec3004"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:4f2686ef6017a7ecf594c353263d00b59ecb9d72f385af8273f83c907c6ef789"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T04:10:11.150Z",
+     "reviewerSession": "session_014AeEbWNRYFtZDuD5HSjzRc"
     }
    ]
   },
@@ -43345,22 +43532,42 @@
    "revisions": [
     {
      "contentHash": "sha256:bdb0797d826ca64b77462a306baca992815aa9da9ef2095fe553bf89a46a9936",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.521Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T04:14:05.221Z",
+      "note": "Maths correct (r = 14, 22/7 × 14² × 2 = 1232; check 22/7 × 17.5² × 25 = 24062.5). Faults: (standard 5) adult curriculum language for Class 8: 'Each step builds on another skill: Calculate circle area and circumference. If a step is slow, practise that skill first' names a skill and gives advice for a teacher, not the child; (standard 3) no worked step and no reason why V = πr²h (the circle's area stacked up the height); (standard 4) the guided question is the original question itself (gen:aicylv:4,2,1).",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (r = 14, 22/7 × 14² × 2 = 1232; check 22/7 × 17.5² × 25 = 24062.5). Faults: (standard 5) adult curriculum language for Class 8: 'Each step builds on another skill: Calculate circle area and circumference. If a step is slow, practise that skill first' names a skill and gives advice for a teacher, not the child; (standard 3) no worked step and no reason why V = πr²h (the circle's area stacked up the height); (standard 4) the guided question is the original question itself (gen:aicylv:4,2,1)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:acf9c876f23c179302aa23437b47ff31496ca24855a3161f6623a0367c162450"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:a6e59831a4e57e9ae3f63d7724e106e64f825472dccd3cde59ddf78544fd03e5"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T04:14:05.221Z",
+     "reviewerSession": "session_014AeEbWNRYFtZDuD5HSjzRc"
     }
    ]
   },
@@ -43457,15 +43664,18 @@
     },
     {
      "contentHash": "sha256:e9a41ddab5f279b148222ec4c3c9c465581c5077edb17a65c89d12a813b1b94e",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.185Z",
-      "note": "content changed: the decision on sha256:0d7a9723d258 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T04:25:37.240Z",
+      "note": "Maths correct (r = 10.5, 22/7 × 10.5² × 8 = 2772; the slip 2 × 22/7 × 10.5 × 8 = 528; guided 22/7 × 14² × 17 = 10472; check 22/7 × 17.5² × 25 = 24062.5, option D; the curved-area slip 2750 is option B, so it is caught). Fault (standard 3): the correct working is never shown: only 'Not 528, but 2772'; it never writes r = 21 ÷ 2 = 10.5, base area 22/7 × 10.5² = 346.5, × 8 = 2772, so the child who made the slip does not see the right steps.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (r = 10.5, 22/7 × 10.5² × 8 = 2772; the slip 2 × 22/7 × 10.5 × 8 = 528; guided 22/7 × 14² × 17 = 10472; check 22/7 × 17.5² × 25 = 24062.5, option D; the curved-area slip 2750 is option B, so it is caught). Fault (standard 3): the correct working is never shown: only 'Not 528, but 2772'; it never writes r = 21 ÷ 2 = 10.5, base area 22/7 × 10.5² = 346.5, × 8 = 2772, so the child who made the slip does not see the right steps."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -43473,7 +43683,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:287cc54bf4074c76e9040ce311e37b5bdba99201049a3dcd203ecf9f7fc0a043"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:8c5acdde69107167cc21588f4ad439a14c7b9eb440a30271d1dad028ddfd5ccb"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T04:25:37.240Z",
+     "reviewerSession": "session_014AeEbWNRYFtZDuD5HSjzRc"
     }
    ]
   },
@@ -47364,22 +47592,42 @@
    "revisions": [
     {
      "contentHash": "sha256:f0447316f6154a7d866340217448afe4bed38ab7ddbf5358f52caf91b55a518b",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-29T19:26:15.600Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T04:26:03.548Z",
+      "note": "Maths correct (150/360 × 22/7 × (28² − 7²) = 5/12 × 22/7 × 735 = 962.5; check 90/360 × 22/7 × (49² − 42²) = 1/4 × 22/7 × 637 = 500.5). Faults: (standard 5) adult curriculum language for Class 8: 'Each step builds on another skill: Multiply multi-digit numbers. If a step is slow, practise that skill first' names a skill and is advice for a teacher; (standard 3) the screen teaches nothing: no worked step, no reason for big sector minus small sector; (standard 4) the guided question is the original question itself (gen:aiwiper:0,7,28,7).",
+      "ref": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (150/360 × 22/7 × (28² − 7²) = 5/12 × 22/7 × 735 = 962.5; check 90/360 × 22/7 × (49² − 42²) = 1/4 × 22/7 × 637 = 500.5). Faults: (standard 5) adult curriculum language for Class 8: 'Each step builds on another skill: Multiply multi-digit numbers. If a step is slow, practise that skill first' names a skill and is advice for a teacher; (standard 3) the screen teaches nothing: no worked step, no reason for big sector minus small sector; (standard 4) the guided question is the original question itself (gen:aiwiper:0,7,28,7)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:3fe54c9d0423b594a810f9753076ad6fde3b36d958ee90a201d330a261f92f5d"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:8d15dcaa8f24072f889c36bc877558be7b0e53d122539af7cd0ebecab839cbe4"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T04:26:03.548Z",
+     "reviewerSession": "session_014AeEbWNRYFtZDuD5HSjzRc"
     }
    ]
   },
@@ -47456,22 +47704,42 @@
    "revisions": [
     {
      "contentHash": "sha256:57321453b87676a53484baa6f9e4f77d2f4c39ffdb9b588fda29e89d982bd07f",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.534Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T04:26:05.841Z",
+      "note": "Maths correct (quarter circle 1/4 × 22/7 × 7² = 77/2; triangle 49/2; leaf 2 × (77/2 − 49/2) = 28; guided 60/360 × 22/7 × (28² − 7²) = 385; check 120/360 × 22/7 × (56² − 35²) = 2002, option A). Faults: (standard 3) the correct working is never shown: only 'Not 77/2, but 28', without the quarter circle 38.5, the triangle 24.5 and 2 × 14 = 28; (standard 4) the guided and check questions are wiper-blade questions, so the warned slip (giving a whole quarter circle for the leaf) cannot show in them.",
+      "ref": "21ad3b84d656a054910ef70c651106f9afc51832"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (quarter circle 1/4 × 22/7 × 7² = 77/2; triangle 49/2; leaf 2 × (77/2 − 49/2) = 28; guided 60/360 × 22/7 × (28² − 7²) = 385; check 120/360 × 22/7 × (56² − 35²) = 2002, option A). Faults: (standard 3) the correct working is never shown: only 'Not 77/2, but 28', without the quarter circle 38.5, the triangle 24.5 and 2 × 14 = 28; (standard 4) the guided and check questions are wiper-blade questions, so the warned slip (giving a whole quarter circle for the leaf) cannot show in them."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "21ad3b84d656a054910ef70c651106f9afc51832"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a7c94b2f7113c55e70bc67531163ae7cd9e4d80fdd2e1557bf9631cd969f8da8"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:7a3cb2ab447a5c3c9186e186727cd4646c8af03cb06551b41f8af416bff249c2"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T04:26:05.841Z",
+     "reviewerSession": "session_014AeEbWNRYFtZDuD5HSjzRc"
     }
    ]
   },
@@ -75843,15 +76111,18 @@
     },
     {
      "contentHash": "sha256:44f3fa3e278c4ae81b1915adf813e8352ad3b4cd496c3f656e62d211cefba872",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.322Z",
-      "note": "content changed: the decision on sha256:a7d9de3680fc (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T04:26:08.859Z",
+      "note": "Maths correct (91 × 42 = 3822, larger than 92 × 41 = 3772; PQ² = 25 + 25 = 50, QR² = 4 + 36 = 40, PR² = 9 + 1 = 10, 40 + 10 = 50, so a right angle; 119 = 7 × 17, so no power of 119 ends in 0). Faults: (standard 3) one lesson holds three unrelated ideas (largest product from digits, the shape of three points from distances, prime factors of aⁿ), and only the first is its title; (standard 4) it has no guided or check question (both 'not found'), so nothing checks that it was learnt.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (91 × 42 = 3822, larger than 92 × 41 = 3772; PQ² = 25 + 25 = 50, QR² = 4 + 36 = 40, PR² = 9 + 1 = 10, 40 + 10 = 50, so a right angle; 119 = 7 × 17, so no power of 119 ends in 0). Faults: (standard 3) one lesson holds three unrelated ideas (largest product from digits, the shape of three points from distances, prime factors of aⁿ), and only the first is its title; (standard 4) it has no guided or check question (both 'not found'), so nothing checks that it was learnt."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -75859,7 +76130,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c451db11aabdfc22366a2a251b0d1e81a2fc46b4022154bce3a53148a2c25d4c"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVrjMbfDWRx58TG72Z",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:d3aef119fd0c8c814c75bb097837bd0bc81744180cdbe6a7f95f8a8eddda6ec3"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T04:26:08.859Z",
+     "reviewerSession": "session_014AeEbWNRYFtZDuD5HSjzRc"
     }
    ]
   },
@@ -75921,15 +76211,18 @@
     },
     {
      "contentHash": "sha256:f50d7f0ac80379745d65df42b44f4d4927702925f66e93954470d1a11d761138",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T15:20:07.878Z",
-      "note": "content changed: the decision on sha256:16a9fb5b82bf (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-18T04:26:23.302Z",
+      "note": "Maths correct (83 × 75 = 6225, more than 85 × 73 = 6205; check 52 × 43 = 2236, more than 53 × 42 = 2226). Faults: (standard 5) adult curriculum language for Class 8: 'Each step builds on another skill: Compose tens and ones; Multiply multi-digit numbers. If a step is slow, practise that skill first' lists skill names and is advice for a teacher; (standard 3) the screen teaches nothing: no worked step and no reason why the larger digits go in the tens places; (standard 4) the guided question is the original question itself (gen:angarr:8,7,5,3).",
+      "ref": "79539a1d536d780ce5da8928c08d80244c7ec11f"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (83 × 75 = 6225, more than 85 × 73 = 6205; check 52 × 43 = 2236, more than 53 × 42 = 2226). Faults: (standard 5) adult curriculum language for Class 8: 'Each step builds on another skill: Compose tens and ones; Multiply multi-digit numbers. If a step is slow, practise that skill first' lists skill names and is advice for a teacher; (standard 3) the screen teaches nothing: no worked step and no reason why the larger digits go in the tens places; (standard 4) the guided question is the original question itself (gen:angarr:8,7,5,3)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -75937,7 +76230,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "79539a1d536d780ce5da8928c08d80244c7ec11f"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:5ec24631c1a61aa92ea1778d9efa681f922aab386082cc55a69a3dcfa7e2ee4b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTkLKokvPVsgEfypFF",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVrjMbfDWRx58TG72Z",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:fd96ef4aad8856d21a1c33751901c0816677e8044ab196ad4d1b810d8e2f8dc2"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-18T04:26:23.302Z",
+     "reviewerSession": "session_014AeEbWNRYFtZDuD5HSjzRc"
     }
    ]
   },
