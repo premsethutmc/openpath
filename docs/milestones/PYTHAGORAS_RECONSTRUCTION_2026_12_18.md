@@ -75,12 +75,33 @@ triples it teaches (triple-scale@1).
 
 ## Recovery rehearsal
 
-See the PR description for the matched comparison of the final candidate against the control (#582 head 6905aaf6,
-seed 2026, 14 per skill, cohort independent-workers@2), with case-level differences.
+The final candidate was 2122bb3e (run 50310636255). The control was 6905aaf6, the #582 head this PR is stacked on. Both used seed 2026, 14 per
+skill, cohort independent-workers@2, the same workflow and the same runner image, with the same cohort in every class.
 
-Baseline reconciliation: 705/1,051 was main after #574 (17 Dec). #576 raised it to 716/1,051 (25 changed cases in
-modular arithmetic and others, accepted by the owner). Current main cc107c6 and the control 6905aaf6 both give
-716/1,051 timely and 209 referred, with every case identical (run 50221411108).
+| Class | Control timely / pairs | Candidate | Lost timely | New referrals | Cases changed |
+|---|---|---|---|---|---|
+| 4 | 143 / 310 | 143 | 0 | 0 | 0 |
+| 5 | 273 / 490 | 274 | 0 | 0 | 2 (1 now timely: `gen:avfwq:8,11,7,1`) |
+| 6 | 360 / 584 | 361 | 0 | 0 | 5 (1 now timely: `gen:avfwq:8,11,7,1`) |
+| 7 | 302 / 593 | 302 | 0 | 0 | 0 |
+| 8 | 315 / 474 | 315 | 0 | 0 | 5 (no outcome change) |
+| 9 | 322 / 545 | 322 | 0 | 0 | 0 |
+| 10 | 716 / 1,051 | 716 | 0 | 0 | 8 (no outcome change) |
+
+Class 10 referrals stay at 209. The scoring is unchanged and still requires a fresh unaided check and the original question
+back within eight questions. The eight changed Class 10 cases are these:
+- Two converse slips are checked on 29,0,2,0 rather than 10,0,1,0.
+- Two triple-rule slips now get a fresh triple check.
+- One referred m,n case asks more questions before it is referred: 26 rather than 19.
+- Three circle-tangent cases that were already late take one more question: 9 rather than 8.
+
+Earlier candidates of this PR lost 4 timely Class 10 cases and 1 in Class 5. In those cases a triple-rule slip was first given
+the shorter-side lesson, and the triple lesson was never given because it failed a teaching check. Both causes were fixed
+before this run: method-first@1, and a triples lesson that passes the checks.
+
+Baseline reconciliation: 705/1,051 was main after #574 (17 Dec). #576 raised it to 716/1,051, which the owner accepted.
+Current main cc107c6 and the control 6905aaf6 both give 716/1,051 timely and 209 referred, with every case identical (run
+50221411108).
 
 ## Limitations
 
