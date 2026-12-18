@@ -73509,41 +73509,22 @@
    "revisions": [
     {
      "contentHash": "sha256:47747424c03a6b5b018f04051eadd36dafa3b24aaed1c81309db7595b09afa42",
-     "status": "approved",
+     "status": "pending_review",
      "provenance": {
-      "source": "independent-ai",
-      "by": "Claude",
-      "at": "2026-12-18T10:17:40.615Z",
-      "note": "Read both screens and the 6 × 6 sum table (figure-marks table; every cell is row + column). Maths recomputed: totals of 9 in order (3, 6), (4, 5), (5, 4), (6, 3): 4 of 6 × 6 = 36, 4/36 = 1/9. Guided spinners 1–5, total 9: (4, 5), (5, 4), 2/25 (C); check dice total 3: (1, 2), (2, 1), 2/36 = 1/18; the warned slip (counting 1 and 2 once) gives 1/36, so the check catches it and is not a screen's example. Says why order counts (red 3, blue 6 differs from red 6, blue 3). Class 6 language.",
-      "ref": "407853ab5c7cef7c066dec4d76e31438dedd562b"
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-11-04T09:35:10.039Z",
+      "note": "registered: not yet screened or reviewed"
      },
-     "reviewerRole": "ai-reviewer",
+     "reviewerRole": "none",
      "knownIssues": [],
      "scope": [
-      "demonstration",
-      "supervised-evaluation"
+      "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "407853ab5c7cef7c066dec4d76e31438dedd562b"
-     },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:88e1605e3f1ea71d92a4661525faf69d1479cc31bdc566dbe98d38cd48d86a6d"
-     },
-     "contributors": {
-      "rule": "independent-session@1",
-      "sessions": [
-       "session_014AeEbUkrcYSo6Uh3usHoUy"
-      ],
-      "complete": true,
-      "digest": "sha256:95c4e9a1a15b7ad949e3f115f77c971f0fe3a3e468732013f0bc1a818900d3cc"
-     },
-     "reviewer": "Claude",
-     "reviewedAt": "2026-12-18T10:17:40.615Z",
-     "reviewerSession": "session_014AeEbVKMhwpZqhN1Fsuxga",
-     "approvalDigest": "sha256:911a0dbfacb93caed9d2e5dab605f53b8530b06881794aff294131d72f961309"
+     }
     }
    ]
   },
@@ -89355,41 +89336,22 @@
    "revisions": [
     {
      "contentHash": "sha256:196bc6be277112343c5775a5ee5a86839c9015c6a3b562a13b2615355a1e0d47",
-     "status": "revision_required",
+     "status": "pending_review",
      "provenance": {
-      "source": "independent-ai",
-      "by": "Claude",
-      "at": "2026-12-18T10:15:00.886Z",
-      "note": "Maths correct: (sec θ + tan θ)(sec θ − tan θ) = sec²θ − tan²θ = 1; guided sec θ − tan θ = 3/7, 2 tan θ = 7/3 − 3/7 = 40/21, tan θ = 20/21; check cosec θ − cot θ = 1/6, 2 cosec θ = 6 + 1/6 = 37/6, cosec θ = 37/12 (D). Faults (standards 3 and 4): one sentence and no worked example: the original question (sec θ + tan θ = 2, so sec θ − tan θ = 1/2) is never worked, and the step both the guided and the check need (add or subtract the two equations to find one function) is never taught; it does not say why sec²θ − tan²θ = 1 (divide sin²θ + cos²θ = 1 by cos²θ); no slip is named, so the check cannot show one was unlearnt.",
-      "ref": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-11-08T05:27:09.813Z",
+      "note": "registered: not yet screened or reviewed"
      },
-     "reviewerRole": "ai-reviewer",
-     "knownIssues": [
-      "Maths correct: (sec θ + tan θ)(sec θ − tan θ) = sec²θ − tan²θ = 1; guided sec θ − tan θ = 3/7, 2 tan θ = 7/3 − 3/7 = 40/21, tan θ = 20/21; check cosec θ − cot θ = 1/6, 2 cosec θ = 6 + 1/6 = 37/6, cosec θ = 37/12 (D). Faults (standards 3 and 4): one sentence and no worked example: the original question (sec θ + tan θ = 2, so sec θ − tan θ = 1/2) is never worked, and the step both the guided and the check need (add or subtract the two equations to find one function) is never taught; it does not say why sec²θ − tan²θ = 1 (divide sin²θ + cos²θ = 1 by cos²θ); no slip is named, so the check cannot show one was unlearnt."
-     ],
+     "reviewerRole": "none",
+     "knownIssues": [],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
-     },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:1410a4051ff29398fefa15b5c57ce5f172f582f192af0bbdf8296d3cc7f4d96b"
-     },
-     "contributors": {
-      "rule": "independent-session@1",
-      "sessions": [
-       "session_014AeEbTN2thT566y23xBshs"
-      ],
-      "complete": true,
-      "digest": "sha256:4aa9a8f508f4deca28f048432fdab6eddea08baf755cb43f48ef8da7cbc5c148"
-     },
-     "reviewer": "Claude",
-     "reviewedAt": "2026-12-18T10:15:00.886Z",
-     "reviewerSession": "session_014AeEbVKMhwpZqhN1Fsuxga"
+     }
     }
    ]
   },

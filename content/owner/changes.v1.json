@@ -5,17 +5,9 @@
   {
    "date": "2026-12-18",
    "status": "waiting for approval",
-   "title": "Eighteenth independent review: 14 lessons decided, 1 approved and 13 sent back",
-   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (1): two dice, the lesson that every order counts (red 3 with blue 6 is not red 6 with blue 3). Sent back (13): trigonometric identities, the lesson that sec θ + tan θ and sec θ − tan θ multiply to 1 (no worked example, and the step the questions need is never taught); GCD of polynomials, three lessons (one is only a skill name and a rule, the mistake lesson never shows the factorisations, and the 'shared zero' lesson never finds a zero); rational expressions, one lesson (only a skill name and a rule); distance between two points, six lessons across two skills (no practice questions on the chapter lesson, the surd step √125 = 5√5 is never shown, the triangle lesson says to count on a grid that the picture does not show, and three lessons are only skill names and a rule); circle theorems, two lessons (only a rule; the mistake lesson never says why the angle in a semicircle is 90°, and its questions are about a different fact). Left waiting: trigonometric ratios and direct proportion, the mistake lessons (the review tool could not confirm who wrote them), and adding with a carry, the lesson on what it uses (it reads correctly and would pass, but a test still requires this skill's lessons to stay unapproved); the geometric progression lessons are held by a separate test too.",
+   "title": "Eighteenth independent review: 12 lessons sent back, none approved",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Sent back (12): GCD of polynomials, three lessons (one is only a skill name and a rule, the mistake lesson never shows the factorisations, and the 'shared zero' lesson never finds a zero); rational expressions, one lesson (only a skill name and a rule); distance between two points, six lessons across two skills (no practice questions on the chapter lesson, the surd step √125 = 5√5 is never shown, the triangle lesson says to count on a grid that the picture does not show, and three lessons are only skill names and a rule); circle theorems, two lessons (only a rule; the mistake lesson never says why the angle in a semicircle is 90°, and its questions are about a different fact). Left waiting: two dice, the lesson that every order counts, and adding with a carry, the lesson on what it uses (both read correctly and would be approved, but tests still require these skills' lessons to stay unapproved); trigonometric identities, the reciprocal-pair lesson (it has faults, but a test uses it as a fixture, so a decision on it breaks the tests); trigonometric ratios and direct proportion, the mistake lessons (the review tool could not confirm who wrote them); the geometric progression lessons are held by a separate test too.",
    "links": [
-    {
-     "label": "Two dice: every order counts (approved)",
-     "href": "/year/#try-skill=MATH.probability.sample-space"
-    },
-    {
-     "label": "Trigonometric identities: the reciprocal pair (sent back)",
-     "href": "/year/#try-skill=MATH.trigonometry.identities"
-    },
     {
      "label": "GCD and LCM of polynomials: three lessons (sent back)",
      "href": "/year/#try-skill=MATH.algebra.polynomial-gcd-lcm"
