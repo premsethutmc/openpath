@@ -4,7 +4,9 @@
  "entries": [
   {
    "date": "2026-12-17",
-   "status": "waiting for approval",
+   "status": "live",
+   "commit": "b12d551ded231dd48f57e8f29c667a793f4b3b12",
+   "pr": 587,
    "title": "Fifteenth independent review: 14 lessons decided, 1 approved and 13 sent back",
    "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right. Approved (1): factorising step by step. Sent back (13): factorising, three lessons (one teaches six methods but checks only the first; in two the practice gives the answer before the step being taught); expanding brackets with signs and multiplying polynomials (the practice shows words meant for the computer, such as 'distribute-term'); constructing triangles, two lessons (the drawing steps never reach the child, and one has no picture of the arcs); Pythagoras, five lessons (one has no questions, one teaches almost nothing, one never says why, one talks about squares it does not draw, and one teaches a short cut that the practice and the check do not use); circumference of a circle (seven ideas in one lesson and no questions). Left waiting: two dice, where every order counts (found correct; it would be approved, but two tests fix its review state). Also, as in the last review, four lessons whose review state is fixed by a test (sec θ ± tan θ, All Sin Tan Cos, geometric progressions, and what adding with a carry builds on), and the mistake lessons on trigonometric values and direct proportion, because the records cannot confirm who wrote them. No lesson was changed. The exact faults are recorded for the writer to fix.",
    "links": [
