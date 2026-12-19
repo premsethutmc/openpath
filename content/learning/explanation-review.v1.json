@@ -4580,22 +4580,41 @@
    "revisions": [
     {
      "contentHash": "sha256:24b2dc851501955fbcc45cae8eb161baf6ade5c4f64c88af6b6f3ae8e287830b",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:09.955Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T16:12:12.002Z",
+      "note": "Reasoning correct; guided 3 × 2⁸ = 768; check 3 × (−3)⁹ = −59049, and the warned slip (n multiplications) gives 3 × (−3)¹⁰ = 177147, so it is caught. Fault (standard 3): the idea is stated in words only, with no worked example (e.g. 3, 6, 12: 5th term = 3 × 2⁴ = 48, four multiplications) and no formula a × r^(n − 1); the check has r = −3 to an odd power, and the lesson never says the sign of the answer.",
+      "ref": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Reasoning correct; guided 3 × 2⁸ = 768; check 3 × (−3)⁹ = −59049, and the warned slip (n multiplications) gives 3 × (−3)¹⁰ = 177147, so it is caught. Fault (standard 3): the idea is stated in words only, with no worked example (e.g. 3, 6, 12: 5th term = 3 × 2⁴ = 48, four multiplications) and no formula a × r^(n − 1); the check has r = −3 to an odd power, and the lesson never says the sign of the answer."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:f4f6966f3b51a7c0134466a688da5523b76158fa4ee899d2ab80dfd7dcb9c442"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTN2thT566y23xBshs"
+      ],
+      "complete": true,
+      "digest": "sha256:b5721b17bc37501e9da6e3ebe9dd461f67dfd7406bf425a2cf65980a673a9550"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T16:12:12.002Z",
+     "reviewerSession": "session_014AeEbTPTy7ByD8Y8R6nQMU"
     }
    ]
   },
@@ -4636,22 +4655,41 @@
    "revisions": [
     {
      "contentHash": "sha256:941ae59f5c011902378cbb4cbc1172721bd5da350927f31c904d011e0647d5f0",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:09.955Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T16:12:14.140Z",
+      "note": "Values correct (2⁴ = 16; (−3)³ = −27; (−3)⁴ = 81); guided 9 × (−3)⁴ = 729; check 5 × (−3)⁵ = −1215, option D. Fault (standards 3 and 4): it does not say why the sign alternates (each pair of negative factors makes a positive), and the check does not catch the slips it warns about: power taken as multiplication (5 × (−3 × 5) = −75) or the minus sign lost (+1215) are not among the options (A −95 is the AP slip, B −759375 (ar)⁵, C 3645 the n-power slip).",
+      "ref": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Values correct (2⁴ = 16; (−3)³ = −27; (−3)⁴ = 81); guided 9 × (−3)⁴ = 729; check 5 × (−3)⁵ = −1215, option D. Fault (standards 3 and 4): it does not say why the sign alternates (each pair of negative factors makes a positive), and the check does not catch the slips it warns about: power taken as multiplication (5 × (−3 × 5) = −75) or the minus sign lost (+1215) are not among the options (A −95 is the AP slip, B −759375 (ar)⁵, C 3645 the n-power slip)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:ca83e2a7ada74bcc5adad56824a249fe8e48f6e002aaea76d5481ea577eadd5a"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTN2thT566y23xBshs"
+      ],
+      "complete": true,
+      "digest": "sha256:f551d8f7d1b524b569c9a69ab63d853d38dc34ffb9da4c761a1751a0ef998283"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T16:12:14.140Z",
+     "reviewerSession": "session_014AeEbTPTy7ByD8Y8R6nQMU"
     }
    ]
   },
@@ -4666,22 +4704,41 @@
    "revisions": [
     {
      "contentHash": "sha256:bb7e81ce5933d751312d7e1f6c6dd52fa2d785d2071d837ca851c1ba1c4cc1e4",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:09.955Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T16:11:33.117Z",
+      "note": "Maths correct (r = 9 ÷ (−3) = −3, (−3)⁸ = 6561, −3 × 6561 = −19683; guided 9 × (−3)⁵ = −2187; check −5 × 3³ = −135, option A; power-n slip −405 is option C). Fault (standard 3): it gives only the order of steps and never says why the power is one less than the term number (the first term has no factor r: a, ar, ar², …) or why (−3)⁸ is positive (an even number of negative factors), though it tells the child to 'watch the sign'.",
+      "ref": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (r = 9 ÷ (−3) = −3, (−3)⁸ = 6561, −3 × 6561 = −19683; guided 9 × (−3)⁵ = −2187; check −5 × 3³ = −135, option A; power-n slip −405 is option C). Fault (standard 3): it gives only the order of steps and never says why the power is one less than the term number (the first term has no factor r: a, ar, ar², …) or why (−3)⁸ is positive (an even number of negative factors), though it tells the child to 'watch the sign'."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:27aedd6846e6acf52e75df6dc6420787b819c429eba063097370d9113d8371e9"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTN2thT566y23xBshs"
+      ],
+      "complete": true,
+      "digest": "sha256:03ecd1c309a559a962bd84e76356b70441e849841ffdf13de6c60c291ed0e894"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T16:11:33.117Z",
+     "reviewerSession": "session_014AeEbTPTy7ByD8Y8R6nQMU"
     }
    ]
   },
@@ -4727,15 +4784,18 @@
     },
     {
      "contentHash": "sha256:60f3634acc27a5b44a5fb4358e305bf29d9800d091833a7490e662d81537aa4f",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:24.984Z",
-      "note": "content changed: the decision on sha256:43eb0a9695f5 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T16:12:16.602Z",
+      "note": "Maths correct (AP slip −3, 9, 21, …, 8th = 81; correct 8th = −3 × (−3)⁷ = 6561; guided 9 × (−3)³ = −243; check 5 × (−3)⁶ = 3645, option C; AP slip −115 is option A, caught). Fault (standard 3): no correct working is shown, only 'Not 81, but 6561': r = 9 ÷ (−3) = −3 and 8th term = −3 × (−3)⁷ = 6561 are never written, so the child who made the slip does not see the right steps.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (AP slip −3, 9, 21, …, 8th = 81; correct 8th = −3 × (−3)⁷ = 6561; guided 9 × (−3)³ = −243; check 5 × (−3)⁶ = 3645, option C; AP slip −115 is option A, caught). Fault (standard 3): no correct working is shown, only 'Not 81, but 6561': r = 9 ÷ (−3) = −3 and 8th term = −3 × (−3)⁷ = 6561 are never written, so the child who made the slip does not see the right steps."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -4743,7 +4803,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:324d0e474192637404859d79a3557f966d53b22e4267cd1402978b352d0ce8f0"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTN2thT566y23xBshs",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:726013f86ffdeac67d1963c4d4aaf991408e61393ccb13fb01643540f50c0f58"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T16:12:16.602Z",
+     "reviewerSession": "session_014AeEbTPTy7ByD8Y8R6nQMU"
     }
    ]
   },
@@ -6052,15 +6131,18 @@
     },
     {
      "contentHash": "sha256:8cedef5bd08749a695267ad0ac5c8ebbeae1b2d3a9bfd7987396553fefa8a43d",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:24.829Z",
-      "note": "content changed: the decision on sha256:9fa4a1881889 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T16:12:19.583Z",
+      "note": "Maths correct (−6x − 15 < −15 gives x > 0; system x ≥ 4 and x ≤ 11 gives [4, 11]; Imran (135 + x)/3 ≥ 50 gives 15 ≤ x ≤ 100; |x + 8| ≤ 2 gives [−10, −6]). Faults: standard 4, the lesson has no guided or check question (both 'not found'); standard 3, the word problem jumps from (82 + 53 + x)/3 ≥ 50 to the answer without multiplying by 3 and taking 135; the answer is written '15 <= x <= 100' (computer notation, not ≤); standard 5, 'δ-neighbourhood' and 'x ∈ ℝ' are not defined for a Class 10 child.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (−6x − 15 < −15 gives x > 0; system x ≥ 4 and x ≤ 11 gives [4, 11]; Imran (135 + x)/3 ≥ 50 gives 15 ≤ x ≤ 100; |x + 8| ≤ 2 gives [−10, −6]). Faults: standard 4, the lesson has no guided or check question (both 'not found'); standard 3, the word problem jumps from (82 + 53 + x)/3 ≥ 50 to the answer without multiplying by 3 and taking 135; the answer is written '15 <= x <= 100' (computer notation, not ≤); standard 5, 'δ-neighbourhood' and 'x ∈ ℝ' are not defined for a Class 10 child."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -6068,7 +6150,27 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:d85b5ca5f204e2d2e8c56381568e6e8aa66afa8fe21a2d4fa497f0ca601fdece"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTN2thT566y23xBshs",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:9bbb72b399d38c7af7bdab1fd5e6f8d5ab12dabfcdfafa97e0ac72f44f6082df"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T16:12:19.583Z",
+     "reviewerSession": "session_014AeEbTPTy7ByD8Y8R6nQMU"
     }
    ]
   },
@@ -6109,22 +6211,41 @@
    "revisions": [
     {
      "contentHash": "sha256:6854c79c12a4033c4ff8527cd8b91dd98dda2ee7d973017b2cd94b9b03cdc10d",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:09.792Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T16:12:21.446Z",
+      "note": "Maths correct (3 < 5 and −3 > −5; guided 2x − 1 < 7 gives x < 4; check 3x + 7 < 19 gives x < 4, option B). Fault (standard 4): neither the guided nor the check question divides by a negative number, so the slip this lesson is about (keeping the sign when dividing by a negative) cannot show in either answer; passing the check does not show the flip rule was learnt. Also no inequality is solved using the rule.",
+      "ref": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (3 < 5 and −3 > −5; guided 2x − 1 < 7 gives x < 4; check 3x + 7 < 19 gives x < 4, option B). Fault (standard 4): neither the guided nor the check question divides by a negative number, so the slip this lesson is about (keeping the sign when dividing by a negative) cannot show in either answer; passing the check does not show the flip rule was learnt. Also no inequality is solved using the rule."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:6e5ef6b8a79db8cd08e16dfb7a6aa16e7542d4acbe2b3045d4ffc50fb30fce03"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTN2thT566y23xBshs"
+      ],
+      "complete": true,
+      "digest": "sha256:e690380b0f3adf211f1678c591cfab32cd1914c31b13819c5f3e8a4b431514d3"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T16:12:21.446Z",
+     "reviewerSession": "session_014AeEbTPTy7ByD8Y8R6nQMU"
     }
    ]
   },
@@ -6216,15 +6337,18 @@
     },
     {
      "contentHash": "sha256:2323f7c4477918ff4ce3d493e512230cb4c945dbb2e0953bcf837966ecb379db",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:24.827Z",
-      "note": "content changed: the decision on sha256:c4bb0bf25cb2 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T16:12:24.146Z",
+      "note": "Maths correct (5x − 6 < 14 gives 5x < 20, x < 4; check −4x + 13 < 1 gives x > 3, option C; the boundary slip x ≥ 3 is option D, caught). Fault (standard 3): no correct working or reason is shown, only 'Not x ≤ 4, but x < 4': the steps 5x < 20, x < 4 are never written, and it does not show why 4 is left out (5 × 4 − 6 = 14, which is not less than 14).",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (5x − 6 < 14 gives 5x < 20, x < 4; check −4x + 13 < 1 gives x > 3, option C; the boundary slip x ≥ 3 is option D, caught). Fault (standard 3): no correct working or reason is shown, only 'Not x ≤ 4, but x < 4': the steps 5x < 20, x < 4 are never written, and it does not show why 4 is left out (5 × 4 − 6 = 14, which is not less than 14)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -6232,7 +6356,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:64572c2687f68f8ded85f0a6b7f854e6a01ea72a406340e21b9237c33d7bee8c"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTN2thT566y23xBshs",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:56d4cace17458967deda8bc436431e25ed8b7c790d49d4f864eb6df42e008e60"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T16:12:24.146Z",
+     "reviewerSession": "session_014AeEbTPTy7ByD8Y8R6nQMU"
     }
    ]
   },
@@ -6247,22 +6390,41 @@
    "revisions": [
     {
      "contentHash": "sha256:a5b49b35d781337140ace2e6170ffd5e011d9cd79343d173d159e98ebe08c231",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:09.793Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T16:12:26.268Z",
+      "note": "Check recomputed: −4x + 11 < −5 gives x > 4, option C; with the test the keep-sign slip x < 4 (option D) would be caught; guided x > 5 correct. Fault (standard 3): no worked example applies the test (e.g. for x > 5 in −6x + 14 < −16: x = 6 gives −22 < −16, true; x = 4 gives −10, false); 'a number on the other side' is not explained, it does not say why testing works, and 'the answer is likely correct' leaves the child unsure what to conclude.",
+      "ref": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Check recomputed: −4x + 11 < −5 gives x > 4, option C; with the test the keep-sign slip x < 4 (option D) would be caught; guided x > 5 correct. Fault (standard 3): no worked example applies the test (e.g. for x > 5 in −6x + 14 < −16: x = 6 gives −22 < −16, true; x = 4 gives −10, false); 'a number on the other side' is not explained, it does not say why testing works, and 'the answer is likely correct' leaves the child unsure what to conclude."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:7fae01cbf7263935d6f2b5db9410570a7774eec51443a3099966db049257f122"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTN2thT566y23xBshs"
+      ],
+      "complete": true,
+      "digest": "sha256:ae121d29ef5b648e87d5f23d882a9e8c47aeb509d3da3c5c632b76b9aea8d6c7"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T16:12:26.268Z",
+     "reviewerSession": "session_014AeEbTPTy7ByD8Y8R6nQMU"
     }
    ]
   },
@@ -90332,15 +90494,18 @@
     },
     {
      "contentHash": "sha256:0be1900af78bc7fd40cab9b4f2ce7bb2f03d3ac5aadef6ea47d79aca5f8ba04a",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:24.994Z",
-      "note": "content changed: the decision on sha256:6b26beaa1554 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T16:11:49.257Z",
+      "note": "Quadrant signs and reference-angle rules correct; guided sec 570° = sec 210° = −2√3/3 and check sec 870° = sec 150° = −2√3/3 correct. Fault (standards 3 and 4): no worked example; both questions need an angle above 360° brought back by subtracting 360° (570° → 210°, 870° → 150°), a step the lesson never mentions, and the reference-angle lines use θ without saying θ must first be between 0° and 360°. The check's co-function slip (−2) is about a method the lesson does not teach.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Quadrant signs and reference-angle rules correct; guided sec 570° = sec 210° = −2√3/3 and check sec 870° = sec 150° = −2√3/3 correct. Fault (standards 3 and 4): no worked example; both questions need an angle above 360° brought back by subtracting 360° (570° → 210°, 870° → 150°), a step the lesson never mentions, and the reference-angle lines use θ without saying θ must first be between 0° and 360°. The check's co-function slip (−2) is about a method the lesson does not teach."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -90348,7 +90513,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:6e97148229963dd4ab122d0a2398351f7058251218f61dbf818d50f5e0b6990c"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTN2thT566y23xBshs"
+      ],
+      "complete": true,
+      "digest": "sha256:df261f95b31b52aa6a29f5c7a3dde93baf3ae98c831a64896e316d663a26b765"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T16:11:49.257Z",
+     "reviewerSession": "session_014AeEbTPTy7ByD8Y8R6nQMU"
     }
    ]
   },
