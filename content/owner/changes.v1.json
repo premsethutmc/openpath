@@ -4,7 +4,7 @@
  "entries": [
   {
    "date": "2026-12-19",
-   "status": "waiting for approval",
+   "status": "live",
    "title": "Twenty-second independent review: 15 lessons decided, 0 approved and 15 sent back",
    "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. Sent back (15), all with correct sums but a teaching fault: solving quadratics, chapter (stops at 'x − 2 = 0 or x − 3 = 0' without the answers, no practice or check question) and 'what a square can be' (practice is the child's own question again; the check needs factorising, which it does not teach; questions shown as 'x² + 0x − 49'); relations, chapter (no practice or check; quotes a choose-one question without its choices) and mistake lesson (no working); locus and triangle area, mistake lessons (only 'not this, but that', with no working); triangle area 'box it in a rectangle' (never draws the rectangle: the working is the formula instead) and 'what it uses' (skill names and teacher advice); tangents, 'what it uses' (skill names) and mistake lesson (no working); scaled constructions, chapter (no practice or check, no picture), 'three questions' (no reason why, practice is the child's own question) and 'why it works' (the check's wrong choices are not real mistakes, so it does not show learning); symmetric and skew matrices, 'what it uses' (skill names) and mistake lesson (no working). Left waiting: adding with a carry ('two things you already know': it reads well and every sum is right, but a test requires it to stay unapproved), geometric sequences, linear inequalities, quadrant signs, the two-dice lesson and 'sum and difference are reciprocals', because tests require those lessons to stay unreviewed; trigonometric ratios and direct proportion mistake lessons, because the review tool could not confirm their writer from git history. No lesson was changed. The exact faults are recorded for the writer to fix.",
    "links": [
@@ -40,7 +40,9 @@
      "label": "All changes",
      "href": "/owner/#changes"
     }
-   ]
+   ],
+   "commit": "a6131750a539d151036bdb1be31fbc62a469eca9",
+   "pr": 605
   },
   {
    "date": "2026-12-19",
