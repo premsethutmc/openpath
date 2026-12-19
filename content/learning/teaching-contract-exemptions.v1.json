@@ -245,12 +245,6 @@
    "title": "Check it on a cube first",
    "rule": "text-not-instance",
    "reason": "Standard example, not this question: a cube's faces, vertices and edges (6 + 8 − 12 = 2) check Euler's rule before it is used on the question's own numbers."
-  },
-  {
-   "competency": "MATH.number.integer-multiply",
-   "title": "Picture it on a number line",
-   "rule": "text-not-instance",
-   "reason": "General pattern, not an example: 4 × (−3), 3 × (−3), … down to (−2) × (−3) shows why a negative times a negative is positive, in steps small enough to follow on the line."
   }
  ]
 }

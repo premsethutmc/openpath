@@ -8,12 +8,12 @@
  "byRule": {
   "no-instance": 9,
   "worked-unverified": 137,
-  "text-not-instance": 36,
+  "text-not-instance": 40,
   "decorative-visual": 6
  },
  "exempted": {
   "no-instance": 29,
-  "text-not-instance": 17
+  "text-not-instance": 16
  },
  "byModule": {
   "MATH.number.fraction-models": {
@@ -76,12 +76,21 @@
   "MATH.trigonometry.functions": {
    "worked-unverified": 1
   },
+  "MATH.number.integer-multiply": {
+   "text-not-instance": 2
+  },
+  "MATH.number.integer-add": {
+   "text-not-instance": 1
+  },
   "MATH.number.subtraction-regroup": {
    "worked-unverified": 1
   },
   "MATH.number.addition-regroup": {
    "worked-unverified": 1,
    "text-not-instance": 2
+  },
+  "MATH.number.division-remainders": {
+   "text-not-instance": 1
   },
   "MATH.algebra.determinants": {
    "worked-unverified": 1
