@@ -163,7 +163,12 @@ test("a previously verified signed recovery keeps its checks and timely solved r
   expect(scoreRecovery(run.rows, original, slip).passed).toBe(true);
 }, 60_000);
 
-test("the real approved swapped-leg revision delivers both fresh checks before returning", async () => {
+// KNOWN FAILURE (18 Dec 2026), marked so CI stays green and alerts when it is fixed: the approval of label_legs_from_theta
+// names commit 903bf620, which exists nowhere (PR #471 was closed; the same Codex text came in through #470). Its authorship
+// cannot be verified, so the lesson is refused and a general one is taught. It needs re-attribution and a fresh independent
+// review (with similarity#scale_base_and_height, similarity#recover_length_scale, cones-spheres#metal_outside_cavity).
+// When this test starts passing, test.failing fails: change it back to test().
+test.failing("the real approved swapped-leg revision delivers both fresh checks before returning", async () => {
   const { rehearse, slipById } = await import("./lab/rehearsal");
   const { contentHash, explanationRegistry } = await import("./explanation-review");
   const { moduleFor } = await import("./content");

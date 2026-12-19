@@ -9,6 +9,8 @@ Several sessions (Claude and Codex) work on this repository at the same time. To
   - English core (typecheck, acceptance tests, simulation, demo)
   - Browser end-to-end (production build, API, PostgreSQL)
   - Backend tests (Python 3.12)
+  - Learning package tests (bun): `packages/learning/src/*.test.ts`. A test that is known to fail and waiting on something
+    else is marked `test.failing` with the reason, so it alerts when it starts passing.
 - If `main` is already broken when you start, fix it in its own small pull request first; do not build on top of it.
 - Before merging, bring the branch up to date with `main` (merge or rebase) and let the checks run again if `main` moved.
 - A new English event kind must be added to `AppEvent` and `KINDS` in `frontend/src/english/logic/events.ts`, or
