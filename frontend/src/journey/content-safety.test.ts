@@ -349,28 +349,47 @@ test("an already-tried topic revision takes the same first live action as a miss
   assert.equal(tried[2][1], "gen:ansecpt:3,2,1,3");
 });
 
-/** The registry with one revision's independent approval honoured: its unresolved mark lifted and a lineage seal for its
- *  recorded author (what a verified re-review would record). Test fixture only. */
-function honoured(competency: string, strategy: string): ExplanationRegistry {
-  const reg = clone(), e = reg.entries.find(x => x.id === explanationId(competency, strategy))!;
-  const m = moduleFor(competency)!, v = e.revisions.find(x => x.contentHash === contentHash(competency, strat(m, strategy)))!;
-  delete v.authorshipUnresolved;
-  v.authorshipEvidence = authorshipSeal(e.id, v.contentHash, v.authorship!.author, { ref: "c".repeat(40), points: [{ at: "b".repeat(40), to: v.contentHash, commits: [v.authorship!.commit] }] });
+const SWAPPED = "MATH.trigonometry.ratios";
+const SWAPPED_STRATEGY = "label_legs_from_theta";
+
+function swappedLegRevision(reg: ExplanationRegistry) {
+  const e = reg.entries.find(x => x.id === explanationId(SWAPPED, SWAPPED_STRATEGY))!;
+  const v = e.revisions.find(x => x.contentHash === contentHash(SWAPPED, strat(moduleFor(SWAPPED)!, SWAPPED_STRATEGY)))!;
+  return { e, v };
+}
+
+/** Synthetic independent review in memory only; never changes the committed registry. */
+function swappedLegApproval() {
+  const reg = clone(), { e, v } = swappedLegRevision(reg);
+  const at = "2026-12-19T12:00:00Z";
+  Object.assign(v, {
+    status: "approved", reviewer: "Claude", reviewerRole: "ai-reviewer", reviewedAt: at,
+    provenance: { source: "independent-ai", by: "Claude", at, note: "In-memory fixture", ref: v.authorship!.commit },
+    scope: ["demonstration", "supervised-evaluation"],
+  });
+  v.approvalDigest = approvalDigest(e.id, v);
+  assert.deepEqual(approvalIntegrity(e, v, reg), []);
   return reg;
 }
 
-test("an approval bound to a commit that did not produce the lesson is inert: the swapped-leg lesson is not shown", () => {
-  const e = explanationRegistry().entries.find(x => x.id === explanationId("MATH.trigonometry.ratios", "label_legs_from_theta"))!;
-  const v = e.revisions.find(x => x.contentHash === contentHash("MATH.trigonometry.ratios", strat(moduleFor("MATH.trigonometry.ratios")!, "label_legs_from_theta")))!;
-  assert.equal(v.status, "approved");
-  assert.match(v.authorshipUnresolved?.reason ?? "", /did not produce this content/);
-  const { run } = rehearse("gen:anratio:2,6,7,0", slipById("trigSwapLegs"));
-  assert.equal(run.rows.findIndex(r => r.prompt === "LESSON label_legs_from_theta"), -1);
+test("swapped-leg attribution is corrected without carrying over the former approval", () => {
+  const reg = explanationRegistry(), { e, v } = swappedLegRevision(reg);
+  assert.equal(v.authorship?.commit, "c93605c8603cfe8b51be70a83df885948cc5cf9f");
+  assert.ok(v.authorshipHistory?.some(h => h.commit === "903bf620645a744e0782afc974b08e3be83eb476"));
+  if (v.status === "approved") {
+    assert.deepEqual(approvalIntegrity(e, v, reg), []);
+    assert.notEqual(v.reviewedAt, "2026-12-06T06:52:50Z");
+  } else {
+    assert.equal(v.status, "pending_review");
+    assert.equal(v.approvalDigest, undefined);
+    const { run } = rehearse("gen:anratio:2,6,7,0", slipById("trigSwapLegs"));
+    assert.equal(run.rows.findIndex(r => r.prompt === "LESSON label_legs_from_theta"), -1);
+  }
 });
 
-test("the approved swapped-leg lesson, once its authorship is verified, verifies two fresh problems giving tangent", () => {
+test("with a synthetic independent approval the swapped-leg lesson verifies two fresh tangent problems", () => {
   const original = "gen:anratio:2,6,7,0";
-  const { run } = within("demonstration", honoured("MATH.trigonometry.ratios", "label_legs_from_theta"), () => rehearse(original, slipById("trigSwapLegs")));
+  const { run } = within("demonstration", swappedLegApproval(), () => rehearse(original, slipById("trigSwapLegs")));
   const taught = run.rows.findIndex(r => r.prompt === "LESSON label_legs_from_theta");
   assert.ok(taught > 0);
   const checks = run.rows.slice(taught + 1, taught + 3);
