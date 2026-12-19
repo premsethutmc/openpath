@@ -4,6 +4,50 @@
  "entries": [
   {
    "date": "2026-12-19",
+   "status": "waiting for approval",
+   "title": "Twenty-fifth independent review: 9 lessons sent back, 3 found ready but held by tests",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. Sent back (9), all with correct sums but a teaching fault: which functions are positive where (no example; never says to take away 360° first); geometric sequences, 'ratio, power, then multiply' (never says why the power is one less than the term number), 'count the multiplications' (no example), 'powers' (the check cannot catch the slips it warns about) and mistake lesson (no working); inequalities, chapter (no practice or check; skips steps; '<=' and undefined symbols), 'why the sign flips' (neither question divides by a negative), mistake lesson (no working, no reason 4 is left out) and 'test with a number' (no worked test). Found ready but not recorded, because a test still expects their old status and a reviewer may not change tests: adding with a carry, 'two things you already know' (56 + 29 = 85 with the blocks picture; the check 36 + 28 catches forgetting the carry) and two dice, 'every order counts' (total 9 is 4 of 36 pairs; the check, total 3, catches counting (1, 2) and (2, 1) once). Also held by a test: sec and tan, 'their product is 1', which needs revision (the questions ask for tan or cosec alone, a step the lesson never shows). Not decided: trigonometric values and proportion mistake lessons (the review tool could not match their recorded authorship to git history, so no reviewer may decide them yet) and inequalities 'step by step' (its automatic step check fails; no fault found by reading).",
+   "links": [
+    {
+     "label": "Trigonometric functions: which are positive where (sent back)",
+     "href": "/year/#try-skill=MATH.trigonometry.functions"
+    },
+    {
+     "label": "Geometric sequences: four lessons (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.geometric-sequences"
+    },
+    {
+     "label": "Linear inequalities: four lessons (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.inequalities"
+    },
+    {
+     "label": "Adding with a carry: 'two things you already know' (ready, held by a test)",
+     "href": "/year/#try-skill=MATH.number.addition-regroup"
+    },
+    {
+     "label": "Two dice: 'every order counts' (ready, held by a test)",
+     "href": "/year/#try-skill=MATH.probability.sample-space"
+    },
+    {
+     "label": "Trigonometric identities: 'their product is 1' (needs revision, held by a test)",
+     "href": "/year/#try-skill=MATH.trigonometry.identities"
+    },
+    {
+     "label": "Trigonometric values: mistake lesson (not decided)",
+     "href": "/year/#try-skill=MATH.trigonometry.ratios"
+    },
+    {
+     "label": "Direct proportion: mistake lesson (not decided)",
+     "href": "/year/#try-skill=MATH.number.proportion"
+    },
+    {
+     "label": "All changes",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
    "status": "live",
    "title": "Twenty-fourth independent review: 15 lessons decided, 1 approved and 14 sent back",
    "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. Approved (1): shares and dividends 'step by step' (dividend on one share is 8% of the face value, then times the number of shares; every line right, and the check catches taking the dividend on the market price). Sent back (14), all with correct sums but a teaching fault: modular arithmetic, 'add or take away the modulus' (uses 'class' without explaining it; never shows adding), 'what it uses' (skill names and teacher advice), 'wrap around a clock' (uses 'residue' without explaining it; the clock is never used in the example) and mistake lesson (only 'not this, but that', no working); events, chapter (no practice or check; the first example stops before the answer) and mistake lesson (no working; the check never asks for 'neither'); sum of odd numbers, mistake lesson (no working; the check adds all numbers, so the mistake cannot happen); Cartesian product, mistake lesson (2 × 3 × 2 = 12 never written); one-one and onto, chapter (no practice or check; no reasons) and mistake lesson (the check has no square and repeats the practice question); variance, 'what it uses' (skill names) and mistake lesson (no working); ogive, chapter (no practice or check; no ogive shown) and 'what it uses' (skill names). Left waiting: the first 15 rows of the queue (reciprocals, geometric sequences, inequalities, quadrant signs, adding with a carry, the two-dice lesson), because tests still require those lessons to stay unreviewed; the trigonometric ratios and direct proportion mistake lessons, because the review tool cannot confirm their writer from git history; the two Codex quadratics lessons, which fail the automatic teaching checks. No lesson was changed. The exact faults are recorded for the writer to fix.",
