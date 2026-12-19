@@ -47778,6 +47778,7 @@
    "teach": {
     "idea": "A recurring decimal is rational: multiplying by a power of 10 shifts the repeating part, and subtracting makes the endless tail cancel.",
     "method": "Let x be the number. Multiply by 10 for one repeating digit, by 100 for two, and subtract so the repeating tails cancel; then divide and simplify.",
+    "working": {},
     "alternatives": [
      {
       "id": "nines",
@@ -47790,7 +47791,7 @@
      }
     ]
    },
-   "fingerprint": "9549dde1",
+   "fingerprint": "e4df5358",
    "validation": {
     "family": "amrec",
     "deterministic": {

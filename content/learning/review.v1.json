@@ -21664,7 +21664,7 @@
    "version": "1.0.0",
    "origin": "family",
    "author": "OpenPath engineering (generator code, written with AI assistance)",
-   "contentHash": "9549dde1",
+   "contentHash": "e4df5358",
    "state": "draft",
    "history": [
     {
@@ -21681,6 +21681,14 @@
      "role": "engineer",
      "at": "2026-10-30T02:48:20.189Z",
      "contentHash": "9549dde1",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-19T15:57:40.242Z",
+     "contentHash": "e4df5358",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -60094,7 +60102,7 @@
    "competency": "MATH.number.real-numbers",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "9c966533",
+   "contentHash": "c27fb74a",
    "state": "draft",
    "history": [
     {
@@ -60175,6 +60183,14 @@
      "role": "engineer",
      "at": "2026-12-03T03:11:43.066Z",
      "contentHash": "9c966533",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-19T15:57:40.242Z",
+     "contentHash": "c27fb74a",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
