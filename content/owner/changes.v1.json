@@ -7,7 +7,7 @@
    "status": "waiting for approval",
    "pr": 573,
    "title": "Trigonometric values: the check question now catches the mistake the lesson teaches",
-   "what": "The lesson warns against using tan 30° in place of tan 60°, but a child who did exactly that in the check found no matching answer. The check is now tan²60° − tan²45°: the right answer is 2, and using tan 30° gives −2/3, which is one of the options. The other two options are the two common slips with squares. The lesson now says a tan 60° value below 1 may come from tan 30°, not that it must. The direct proportion lesson was tested the same way and needed no change. The changed lesson waits for an independent review; nothing was approved.",
+   "what": "The lesson warns against using tan 30° in place of tan 60°, but a child who did exactly that in the check found no matching answer. The check is now tan²60° − tan²45°: the right answer is 2, and using tan 30° gives −2/3, which is one of the options. The other two options are the two common slips with squares. The lesson now says a tan 60° value below 1 may come from tan 30°, not that it must. The direct proportion lesson was tested the same way and needed no change. Independent review confirmed the new check catches the intended answer and sent the lesson back: the feedback for that wrong answer explains sine and cosine instead of correcting the tangent mix-up. Nothing was approved.",
    "links": [
     {
      "label": "Trigonometric values",

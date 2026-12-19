@@ -89439,15 +89439,18 @@
     },
     {
      "contentHash": "sha256:d4d67669864929faf4ec1a85c496f2ae7237e37fc2a55e9792f6c18c87d49206",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-18T04:08:19.871Z",
-      "note": "content changed: the decision on sha256:22ae7bfa0759 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Codex",
+      "at": "2026-12-19T11:47:28.096Z",
+      "note": "The fresh check is correctly keyed B: 3 − 1 = 2, and using tan 30° for tan 60° gives D: 1/3 − 1 = −2/3. But the actual feedback for D shows only sin 30° and cos 30°; it never corrects the tangent lookup this lesson teaches. Make the feedback for this exact choice show tan 60° = √3, tan 30° = √3/3 and the two resulting expressions. Add a learner-visible negative control that rejects sine/cosine-only feedback.",
+      "ref": "9dcff05890178a5c2dd37413bc5b3ded2c96e266"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "The fresh check is correctly keyed B: 3 − 1 = 2, and using tan 30° for tan 60° gives D: 1/3 − 1 = −2/3. But the actual feedback for D shows only sin 30° and cos 30°; it never corrects the tangent lookup this lesson teaches. Make the feedback for this exact choice show tan 60° = √3, tan 30° = √3/3 and the two resulting expressions. Add a learner-visible negative control that rejects sine/cosine-only feedback."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -89455,7 +89458,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "9dcff05890178a5c2dd37413bc5b3ded2c96e266"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2dbde10bd50cf3ecda4e2c6ea5cce5cedabb21109b66c5f37e61f69e41655dec"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUAWNbdcez8gJBSm2u",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": false,
+      "digest": "sha256:5ba29b10c8b6229eb68e2f498d1c7743d25434ec7d94ec5625e41daafef6a3eb"
+     },
+     "reviewer": "Codex",
+     "reviewedAt": "2026-12-19T11:47:28.096Z"
     }
    ]
   },
