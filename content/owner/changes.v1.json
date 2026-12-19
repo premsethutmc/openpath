@@ -5,6 +5,38 @@
   {
    "date": "2026-12-19",
    "status": "waiting for approval",
+   "title": "Twenty-third independent review: 15 lessons decided, 1 approved and 14 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. Approved (1): GST 'step by step' (discount first, then GST, then the bill; every line right, and the check catches GST on the list price or the whole GST taken as CGST). Sent back (14), all with correct sums but a teaching fault: combined solids, 'what it uses' (skill names and teacher advice), mistake lesson (only 'not this, but that', no working) and 'take the object apart' (steps like '3.5 × 2 = 7' and '22 ÷ 2 = 11' cannot be followed, no picture though it says to sketch); frustum, 'what it uses' (skill names) and mistake lesson (no working); GST, 'read it like a bill' (never shows the CGST and SGST lines; check needs a discount it does not teach), chapter (no practice or check; never teaches the price before GST), 'what it uses' (skill names) and mistake lesson (warns about going back from the amount paid, but both questions work forwards); recurring deposit, 'what it uses' (skill names) and mistake lesson (no working; the mistake's answer is not among the check's choices); shares and dividends, chapter (no practice or check; never works out investment or return), 'think about one share' (the example never works out one share) and mistake lesson (no working; the questions never ask for the return). Left waiting: the first 15 rows of the queue (sum and difference reciprocals, geometric sequences, linear inequalities, quadrant signs, adding with a carry, the two-dice lesson), because tests require those lessons to stay unreviewed (decisions were recorded, the tests failed, and they were taken back); trigonometric ratios and direct proportion mistake lessons, because the review tool could not confirm their writer from git history. No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "GST: five lessons (1 approved, 4 sent back)",
+     "href": "/year/#try-skill=MATH.number.gst"
+    },
+    {
+     "label": "Combined solids: three lessons (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.combined-solids"
+    },
+    {
+     "label": "Frustum: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.frustum"
+    },
+    {
+     "label": "Recurring deposit: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.number.recurring-deposit"
+    },
+    {
+     "label": "Shares and dividends: three lessons (sent back)",
+     "href": "/year/#try-skill=MATH.number.shares-dividends"
+    },
+    {
+     "label": "All changes",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "status": "waiting for approval",
    "title": "Twenty-second independent review: 15 lessons decided, 0 approved and 15 sent back",
    "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. Sent back (15), all with correct sums but a teaching fault: solving quadratics, chapter (stops at 'x − 2 = 0 or x − 3 = 0' without the answers, no practice or check question) and 'what a square can be' (practice is the child's own question again; the check needs factorising, which it does not teach; questions shown as 'x² + 0x − 49'); relations, chapter (no practice or check; quotes a choose-one question without its choices) and mistake lesson (no working); locus and triangle area, mistake lessons (only 'not this, but that', with no working); triangle area 'box it in a rectangle' (never draws the rectangle: the working is the formula instead) and 'what it uses' (skill names and teacher advice); tangents, 'what it uses' (skill names) and mistake lesson (no working); scaled constructions, chapter (no practice or check, no picture), 'three questions' (no reason why, practice is the child's own question) and 'why it works' (the check's wrong choices are not real mistakes, so it does not show learning); symmetric and skew matrices, 'what it uses' (skill names) and mistake lesson (no working). Left waiting: adding with a carry ('two things you already know': it reads well and every sum is right, but a test requires it to stay unapproved), geometric sequences, linear inequalities, quadrant signs, the two-dice lesson and 'sum and difference are reciprocals', because tests require those lessons to stay unreviewed; trigonometric ratios and direct proportion mistake lessons, because the review tool could not confirm their writer from git history. No lesson was changed. The exact faults are recorded for the writer to fix.",
    "links": [
