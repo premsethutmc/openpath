@@ -16469,22 +16469,41 @@
    "revisions": [
     {
      "contentHash": "sha256:d7605df0125fdc46412a1614bb8f1a012ea49eb4eeca5cea9b0b97d45c065721",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.141Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T04:28:34.151Z",
+      "note": "Checked: (x − 2)(x − 3) = x² − 5x + 6. Faults: (standard 3) the worked example stops at \"x − 2 = 0 or x − 3 = 0\" and never finishes to x = 2 or x = 3, or checks a root (4 − 10 + 6 = 0); it does not say why a zero product forces a zero factor (a × b = 0 with a ≠ 0 means b = 0), or how the factors were found (two numbers with product 6 and sum −5); (standard 4) there is no guided or check question (teaching contract not checked).",
+      "ref": "c884a58ca18fce1191a61cf13c7d21d027aa9a43"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Checked: (x − 2)(x − 3) = x² − 5x + 6. Faults: (standard 3) the worked example stops at \"x − 2 = 0 or x − 3 = 0\" and never finishes to x = 2 or x = 3, or checks a root (4 − 10 + 6 = 0); it does not say why a zero product forces a zero factor (a × b = 0 with a ≠ 0 means b = 0), or how the factors were found (two numbers with product 6 and sum −5); (standard 4) there is no guided or check question (teaching contract not checked)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "c884a58ca18fce1191a61cf13c7d21d027aa9a43"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:714b8807bb8984266d7d35731360e60eebbcf9b19516358bbe0cf044c0f670cf"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:0bb0146030cc58efc49ebf5d7639371fb52c4a4bf3e357fa93b232f743ef1644"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T04:28:34.151Z",
+     "reviewerSession": "session_014AeEbVfxhvbc7dV4iyeT3v"
     }
    ]
   },
@@ -16573,15 +16592,18 @@
     },
     {
      "contentHash": "sha256:dd1e8437a3f8400b03c5868e79e713e2d56b4a4411883aa5bb5fb2faf83b724d",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-20T07:14:43.970Z",
-      "note": "content changed: the decision on sha256:77aea4808c43 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T04:28:35.890Z",
+      "note": "Maths correct: x² ≥ 0 for real x, x² = −1 has no real root, x² = 49 gives 7 and −7; guided x² − 49 = 0 gives −7, 7; check x² − 6x = 0 gives x(x − 6) = 0, so 0 and 6. Faults: (standard 4) the guided question is the learner's original question unchanged (gen:quad:0,-49), and the check needs taking x out as a common factor, which this lesson does not teach, so it does not test the idea taught (two square roots, no real root of a negative); (standard 5) the questions are shown as \"x² + 0x − 49 = 0\" and \"x² − 6x + 0 = 0\", with a 0x term and + 0 a child would not write.",
+      "ref": "7f2a8702e1df543f59678e89e44c68a790f0160f"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: x² ≥ 0 for real x, x² = −1 has no real root, x² = 49 gives 7 and −7; guided x² − 49 = 0 gives −7, 7; check x² − 6x = 0 gives x(x − 6) = 0, so 0 and 6. Faults: (standard 4) the guided question is the learner's original question unchanged (gen:quad:0,-49), and the check needs taking x out as a common factor, which this lesson does not teach, so it does not test the idea taught (two square roots, no real root of a negative); (standard 5) the questions are shown as \"x² + 0x − 49 = 0\" and \"x² − 6x + 0 = 0\", with a 0x term and + 0 a child would not write."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -16589,7 +16611,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "7f2a8702e1df543f59678e89e44c68a790f0160f"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:d636115b6861c6516de18a2ec21c0a0a890a8d8a7dc4e44050d47d89592303fa"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbXcQwajjyNgQDA82DL",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:31aed65d9b291559fff75dd3fc45f0c475a481ceb93cfa33c4ab57e7318a0c8a"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T04:28:35.890Z",
+     "reviewerSession": "session_014AeEbVfxhvbc7dV4iyeT3v"
     }
    ]
   },
@@ -17119,15 +17158,18 @@
     },
     {
      "contentHash": "sha256:03d82dfdfb9364a7e79a4da68bbcca7f79421178e3e088e230a8249fd0355362",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.339Z",
-      "note": "content changed: the decision on sha256:8758bf271f3c (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T04:32:43.042Z",
+      "note": "Checked: n(B) = 48 ÷ 8 = 6; for a < b on {1, 2, 3, 4}: not reflexive, not symmetric, transitive. Faults: (standard 4) there is no guided or check question (teaching contract not checked); (standard 3) the second worked example quotes a multiple-choice question ('Which statement is true?') without its statements, and gives no counter-example for 'not reflexive' (1 < 1 is false) or 'not symmetric' ((1, 2) in R but (2, 1) not).",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Checked: n(B) = 48 ÷ 8 = 6; for a < b on {1, 2, 3, 4}: not reflexive, not symmetric, transitive. Faults: (standard 4) there is no guided or check question (teaching contract not checked); (standard 3) the second worked example quotes a multiple-choice question ('Which statement is true?') without its statements, and gives no counter-example for 'not reflexive' (1 < 1 is false) or 'not symmetric' ((1, 2) in R but (2, 1) not)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -17135,7 +17177,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:1940afd53ad78db73584d24501237fc49e93c419c03b7d09123a05185e2d1346"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:02ac2b771ea9f893f36fbbf204412751e3bdcb11ce147c195490a88f5b85f413"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T04:32:43.042Z",
+     "reviewerSession": "session_014AeEbVfxhvbc7dV4iyeT3v"
     }
    ]
   },
@@ -17274,15 +17334,18 @@
     },
     {
      "contentHash": "sha256:761e5ffeba2409de1df65e5cc74499821428d602197a9eb8c8377146e27e124e",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.339Z",
-      "note": "content changed: the decision on sha256:b95e2c05cc37 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T04:32:45.182Z",
+      "note": "Maths correct: n(A × B) = 7 × 1 = 7, relations 2^7 = 128; guided 40 ÷ 10 = 4; check 2^(3 × 2) = 64 (option A; the pairs slip 6 is D, so caught). Faults: (standard 3) no working, only 'Not 7, but 128': 7 × 1 = 7 pairs and 2^7 = 128 are never written, nor why each pair is in or out (2 choices per pair); the guided question counts n(B), not relations, so it does not practise the idea taught.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: n(A × B) = 7 × 1 = 7, relations 2^7 = 128; guided 40 ÷ 10 = 4; check 2^(3 × 2) = 64 (option A; the pairs slip 6 is D, so caught). Faults: (standard 3) no working, only 'Not 7, but 128': 7 × 1 = 7 pairs and 2^7 = 128 are never written, nor why each pair is in or out (2 choices per pair); the guided question counts n(B), not relations, so it does not practise the idea taught."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -17290,7 +17353,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c281fee4987a0b6aecc7df3df4734f85ae06a0dddc9f4e55f4259985ec6b15d1"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:1b06e66539443574de59953a36a255e4ee46a5001b85633c3fbd403c228eeb0b"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T04:32:45.182Z",
+     "reviewerSession": "session_014AeEbVfxhvbc7dV4iyeT3v"
     }
    ]
   },
@@ -26885,22 +26966,42 @@
    "revisions": [
     {
      "contentHash": "sha256:6f00153d68f50f51766f792c9febe232b4b9211e11fe3b26bdb00e861d7c6ba7",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:18.139Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T04:32:46.960Z",
+      "note": "Recomputed: PA² = 9PB² gives (x + 3)² + (y + 4)² = 9[(x − 2)² + (y + 2)²], 8x² + 8y² − 42x + 28y + 47 = 0, x² + y² − (21/4)x + (7/2)y + 47/8; reversed ratio gives (29/4)x + (17/2)y + 217/8 as stated; check A(2, 0), B(−2, 0): x² + y² + 5x + 4 (option B; reversed −5x is A, caught). Fault (standard 3): no working at all, only 'Not …, but …': PA = 3PB, squaring to PA² = 9PB², expanding and dividing by 8 are never shown.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Recomputed: PA² = 9PB² gives (x + 3)² + (y + 4)² = 9[(x − 2)² + (y + 2)²], 8x² + 8y² − 42x + 28y + 47 = 0, x² + y² − (21/4)x + (7/2)y + 47/8; reversed ratio gives (29/4)x + (17/2)y + 217/8 as stated; check A(2, 0), B(−2, 0): x² + y² + 5x + 4 (option B; reversed −5x is A, caught). Fault (standard 3): no working at all, only 'Not …, but …': PA = 3PB, squaring to PA² = 9PB², expanding and dividing by 8 are never shown."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:6c8d7c3299eea380bdf31ec6c90da0d378f8e7e0a24171de93da5525e24641e8"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:f0aec3a875fad2cc5f160712e2b2529781b70b10bc757b5dfab13014d6fdf46f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T04:32:46.960Z",
+     "reviewerSession": "session_014AeEbVfxhvbc7dV4iyeT3v"
     }
    ]
   },
@@ -27144,15 +27245,18 @@
     },
     {
      "contentHash": "sha256:34b72081b91930f2bb72025b2dddd2f6484e68a15b1f7633a3cb6a12ff419531",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-01T16:03:12.816Z",
-      "note": "content changed: the decision on sha256:006b162beb0d (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T04:33:40.993Z",
+      "note": "Arithmetic correct: 3 + 2 − 3 = 2, area ½ × 2 = 1; guided 21; check (−1)(−6) + 2(5) + 4(1) = 20, area 10 (option B; dropping ½ gives 20, A). Fault (standard 3): the screen is titled 'Box it in a rectangle' and says to draw the smallest rectangle and take away the corner triangles, but the working is the coordinate formula x₁(y₂ − y₃) + …; the rectangle method is never shown (no rectangle, no corner triangles), and 'Add the three products' is written twice for one sum.",
+      "ref": "cc93a63a826cffee49bd702811c82a21ee305520"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Arithmetic correct: 3 + 2 − 3 = 2, area ½ × 2 = 1; guided 21; check (−1)(−6) + 2(5) + 4(1) = 20, area 10 (option B; dropping ½ gives 20, A). Fault (standard 3): the screen is titled 'Box it in a rectangle' and says to draw the smallest rectangle and take away the corner triangles, but the working is the coordinate formula x₁(y₂ − y₃) + …; the rectangle method is never shown (no rectangle, no corner triangles), and 'Add the three products' is written twice for one sum."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -27160,7 +27264,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "cc93a63a826cffee49bd702811c82a21ee305520"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:b62e7ec1be308fe07f9c4c420922571dc083b44895ce91389adda2b0cf2a3f65"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbWYkei9KAC3yLAqSfb",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:6fca03503fa82e9b4a8acf0046354663cb174dbceea0afd889b07f396abbf504"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T04:33:40.993Z",
+     "reviewerSession": "session_014AeEbVfxhvbc7dV4iyeT3v"
     }
    ]
   },
@@ -27285,22 +27408,42 @@
    "revisions": [
     {
      "contentHash": "sha256:633057f8efae2f67a58b4286f1eeefc4bf3021b1a76f7ae403a1407ca01270f9",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.681Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T04:33:42.830Z",
+      "note": "Maths correct: guided (−4)(0) + 5(1) + 0(−1) = 5, area 5/2; check (−2)(0) + 3(2) + (−3)(−2) = 12, area 6. Faults: (standard 5) the screen is a skill name ('Calculate triangle area') and teacher advice ('If a step is slow, practise that skill first'), not a lesson; (standard 3) no worked example; (standard 4) the guided question is the learner's original question unchanged (gen:altria:-4,0,5,1,0,1).",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: guided (−4)(0) + 5(1) + 0(−1) = 5, area 5/2; check (−2)(0) + 3(2) + (−3)(−2) = 12, area 6. Faults: (standard 5) the screen is a skill name ('Calculate triangle area') and teacher advice ('If a step is slow, practise that skill first'), not a lesson; (standard 3) no worked example; (standard 4) the guided question is the learner's original question unchanged (gen:altria:-4,0,5,1,0,1)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:ffb63e6155fdffac70082de507033a08ec0f82276a67b4ace6e17bee447343ba"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:78d5b3f8302e2cd196c6db4926486d81ce6d803bc5567a3b03274b24da6353b2"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T04:33:42.830Z",
+     "reviewerSession": "session_014AeEbVfxhvbc7dV4iyeT3v"
     }
    ]
   },
@@ -27315,22 +27458,42 @@
    "revisions": [
     {
      "contentHash": "sha256:5675605c62787ce3e895630aff231d3e2779808d76f11a93a235064c742f95d7",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.681Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T04:33:44.682Z",
+      "note": "Recomputed: 0(−6) + 2(3) + (−1)(3) = 3, area 3/2; slip 3; guided 11; check (−2)(−7) + 1(7) + 3(0) = 21, area 21/2 (option B; dropping ½ is A, caught). Fault (standard 3): no working, only 'Not 3, but 3/2': the formula, the three products and the halving are never written.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Recomputed: 0(−6) + 2(3) + (−1)(3) = 3, area 3/2; slip 3; guided 11; check (−2)(−7) + 1(7) + 3(0) = 21, area 21/2 (option B; dropping ½ is A, caught). Fault (standard 3): no working, only 'Not 3, but 3/2': the formula, the three products and the halving are never written."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:0a90f16d96c9c6f277e3783de264100b064d01ed39d340b6899ae3a491a45ad2"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:7ec5979cbcf674d4f4fea6e37a445ce9db2d9262d8014d6aee2d37ba8bbb2bed"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T04:33:44.682Z",
+     "reviewerSession": "session_014AeEbVfxhvbc7dV4iyeT3v"
     }
    ]
   },
@@ -30628,22 +30791,42 @@
    "revisions": [
     {
      "contentHash": "sha256:a36cfad912ce2a664a9fe7c81486d1a2e1ab3035cdaa21e92ca73fa8214f6ae5",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.734Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T04:33:46.448Z",
+      "note": "Maths correct: PT = √(17² − 14²) = √93; check r = √(26² − 8²) = √612 = 6√17. Faults: (standard 5) skill names ('Apply the Baudhayana-Pythagoras theorem and its converse; Simplify radicals') and teacher advice ('If a step is slow, practise that skill first'); (standard 3) no worked example and no reason why OT ⟂ PT; (standard 4) the guided question is the learner's original question unchanged (gen:amtlen:14,17,0).",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: PT = √(17² − 14²) = √93; check r = √(26² − 8²) = √612 = 6√17. Faults: (standard 5) skill names ('Apply the Baudhayana-Pythagoras theorem and its converse; Simplify radicals') and teacher advice ('If a step is slow, practise that skill first'); (standard 3) no worked example and no reason why OT ⟂ PT; (standard 4) the guided question is the learner's original question unchanged (gen:amtlen:14,17,0)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:ae8b87e407a9472d5dfaf861815f6001e637e813c030561673f94f589d77c8fa"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:03672162d9b066135a11df41937e6f37c0e091d9126a9e6a999117c4a3eef208"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T04:33:46.448Z",
+     "reviewerSession": "session_014AeEbVfxhvbc7dV4iyeT3v"
     }
    ]
   },
@@ -30704,22 +30887,42 @@
    "revisions": [
     {
      "contentHash": "sha256:980285c8ce18759df9dda7f71ad7ce96cc681f363681b32743466c268da8b55e",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.734Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T04:33:48.048Z",
+      "note": "Recomputed: OT² = 3² − 2² = 5, r = √5; slip √(9 + 4) = √13; guided OP = √(25 + 400) = 5√17; check PT = √(9 − 4) = √5 (option D; adding squares, √13, is C, caught). Fault (standard 3): no working, only 'Not √13, but √5': the right angle at T, OT² = 9 − 4 = 5 and √5 are never written.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Recomputed: OT² = 3² − 2² = 5, r = √5; slip √(9 + 4) = √13; guided OP = √(25 + 400) = 5√17; check PT = √(9 − 4) = √5 (option D; adding squares, √13, is C, caught). Fault (standard 3): no working, only 'Not √13, but √5': the right angle at T, OT² = 9 − 4 = 5 and √5 are never written."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:e5f9563e933eef8a429fcae78cf283e67b90dde6f9fc2e4622d5a3514008013c"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:fe543649db625042deb7f962d40a542d975e5d7c0a219334051cdc7f9539213d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T04:33:48.048Z",
+     "reviewerSession": "session_014AeEbVfxhvbc7dV4iyeT3v"
     }
    ]
   },
@@ -36233,15 +36436,18 @@
     },
     {
      "contentHash": "sha256:eef8ed95e7b3862cd27917d81b3166b80e9b1be889fcbf9d14b4ad4e6962698d",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-09T12:22:38.576Z",
-      "note": "content changed: the decision on sha256:73936bcb04bb (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T04:34:28.561Z",
+      "note": "Checked: ratio 3 : 4 uses 7 marks and A₃C ∥ A₇B, AC/CB = 3/4 by BPT; scale 3/5 steps and scale 7/5 (BC′/BC = 7/5) are correct. Faults: (standard 4) there is no guided or check question (teaching contract not checked); (standard 1/6) a construction lesson with no picture of the construction (no scene or figure shows the ray, marks or parallels).",
+      "ref": "903055fe7b9ad1fa78cb1959884214f1dc67c184"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Checked: ratio 3 : 4 uses 7 marks and A₃C ∥ A₇B, AC/CB = 3/4 by BPT; scale 3/5 steps and scale 7/5 (BC′/BC = 7/5) are correct. Faults: (standard 4) there is no guided or check question (teaching contract not checked); (standard 1/6) a construction lesson with no picture of the construction (no scene or figure shows the ray, marks or parallels)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -36249,7 +36455,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "903055fe7b9ad1fa78cb1959884214f1dc67c184"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:ec2d86f9349c6375175aea6a38aa87b2380b164d1557d1907822415344fea222"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:cb97fc40eb289f0d6662bfabf25e0dad56841f8621d253ed4ecbf2222ad5e965"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T04:34:28.561Z",
+     "reviewerSession": "session_014AeEbVfxhvbc7dV4iyeT3v"
     }
    ]
   },
@@ -36279,15 +36504,18 @@
     },
     {
      "contentHash": "sha256:bbc9a7f81f7a30cac8ab5879f06625ee2e9ae654899fb7bda8af7b67ecc284fe",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:24.815Z",
-      "note": "content changed: the decision on sha256:fd5552a76d83 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T04:34:30.727Z",
+      "note": "Rules correct: ratio 2 : 5 → 7 steps, join P₇Q, parallel through P₂; scale 2/3 → 3 steps, join B₃C, parallel through B₂; guided answer C (7 steps, join P₇). Faults: (standard 3) it says only what to do, not why the parallel through the m-th mark gives the ratio (Basic Proportionality Theorem); no picture of the marks; (standard 4) the guided question is the learner's original question unchanged (wm-scl-g2).",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Rules correct: ratio 2 : 5 → 7 steps, join P₇Q, parallel through P₂; scale 2/3 → 3 steps, join B₃C, parallel through B₂; guided answer C (7 steps, join P₇). Faults: (standard 3) it says only what to do, not why the parallel through the m-th mark gives the ratio (Basic Proportionality Theorem); no picture of the marks; (standard 4) the guided question is the learner's original question unchanged (wm-scl-g2)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -36295,7 +36523,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:e72d29569941f583ad8d259be26d46d61074687a090b00ee73010b565c6a4374"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:aef8496ee4ec90cccebe886a443337a825137c1ec9edbe08c0817143a9580d40"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T04:34:30.727Z",
+     "reviewerSession": "session_014AeEbVfxhvbc7dV4iyeT3v"
     }
    ]
   },
@@ -36325,15 +36570,18 @@
     },
     {
      "contentHash": "sha256:fff37676005203792e662a4c011f936f3c1371ba51c295272ba4a81438f3018e",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:24.815Z",
-      "note": "content changed: the decision on sha256:dd11d27eb720 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T04:34:32.750Z",
+      "note": "Checked: AD/DB = AE/EC gives 4/6 = 6/EC, EC = 9; check answer D (A₃C ∥ A₅B, AC/CB = AA₃/A₃A₅ = 3/2). Faults: (standard 4) the guided question is the learner's original question unchanged (wm-scl-g1), and the check's wrong options (3 cm from A, ray 5 cm long, acute angle) are not slips, so the only option naming parallel lines is right whether or not the idea was learnt; (standard 3) 'Count on the ray, read off on the segment' is not worked: the lesson never applies AD/DB = AE/EC to numbers or names the triangle (△AA₅B) in which the parallel is drawn.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Checked: AD/DB = AE/EC gives 4/6 = 6/EC, EC = 9; check answer D (A₃C ∥ A₅B, AC/CB = AA₃/A₃A₅ = 3/2). Faults: (standard 4) the guided question is the learner's original question unchanged (wm-scl-g1), and the check's wrong options (3 cm from A, ray 5 cm long, acute angle) are not slips, so the only option naming parallel lines is right whether or not the idea was learnt; (standard 3) 'Count on the ray, read off on the segment' is not worked: the lesson never applies AD/DB = AE/EC to numbers or names the triangle (△AA₅B) in which the parallel is drawn."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -36341,7 +36589,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:aa250a62f3619b568346fb274697a9d0293d399db7ac5ad966217c23e3503cc4"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:38c7971db8e5d249bc5c09d2a09ac253bd719fca1441a2c8b07515629648b5a7"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T04:34:32.750Z",
+     "reviewerSession": "session_014AeEbVfxhvbc7dV4iyeT3v"
     }
    ]
   },
@@ -41092,22 +41357,42 @@
    "revisions": [
     {
      "contentHash": "sha256:b98a38c81f4b9bc055a17840780778879a47cd08cd45d5fa8d577e2a5f23b08f",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.938Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T04:34:34.519Z",
+      "note": "Maths correct: guided P = (A + A′)/2 = [[1, 0, −3], [0, 0, −1/2], [−3, −1/2, 4]]; check P = [[1, 2, 2], [2, −1, 3], [2, 3, 2]]. Faults: (standard 5) skill name ('Operate on matrices') and teacher advice ('If a step is slow, practise that skill first'); (standard 3) no worked example of writing A′, adding and halving; (standard 4) the guided question is the learner's original question unchanged (gen:aqsym:1,-1,-3,-3,1,-2,0).",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: guided P = (A + A′)/2 = [[1, 0, −3], [0, 0, −1/2], [−3, −1/2, 4]]; check P = [[1, 2, 2], [2, −1, 3], [2, 3, 2]]. Faults: (standard 5) skill name ('Operate on matrices') and teacher advice ('If a step is slow, practise that skill first'); (standard 3) no worked example of writing A′, adding and halving; (standard 4) the guided question is the learner's original question unchanged (gen:aqsym:1,-1,-3,-3,1,-2,0)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:9fda9241699793c6b0208d3afffde972d401b260c6f4377588aa8ba5652ca11c"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:5bf2f7a9a7e2955d1bf4195b0641619d7745f8020878884ba8205b2a2f67df49"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T04:34:34.519Z",
+     "reviewerSession": "session_014AeEbVfxhvbc7dV4iyeT3v"
     }
    ]
   },
@@ -41168,22 +41453,42 @@
    "revisions": [
     {
      "contentHash": "sha256:5ecfd02b49455ed486206397140fc629d4be3c6cecca774428332a1689920f13",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.937Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T04:46:03.719Z",
+      "note": "Recomputed: Q = ½(A − A′): (−2 − 3)/2 = −5/2, (−3 + 2)/2 = −1/2, (5 + 4)/2 = 9/2, so Q = [[0, −5/2, −1/2], [5/2, 0, 9/2], [1/2, −9/2, 0]]; the A′ − A slip gives −Q as stated; guided Q = [[0, −1/2, −3], [1/2, 0, −1], [3, 1, 0]]; check Q = [[0, −3/2, −1/2], [3/2, 0, 7/2], [1/2, −7/2, 0]] (option C; the A′ − A slip is option A, caught). Fault (standard 3): no working, only 'Not …, but …': A′ is never written, A − A′ is never formed entry by entry, and the halving is not shown.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Recomputed: Q = ½(A − A′): (−2 − 3)/2 = −5/2, (−3 + 2)/2 = −1/2, (5 + 4)/2 = 9/2, so Q = [[0, −5/2, −1/2], [5/2, 0, 9/2], [1/2, −9/2, 0]]; the A′ − A slip gives −Q as stated; guided Q = [[0, −1/2, −3], [1/2, 0, −1], [3, 1, 0]]; check Q = [[0, −3/2, −1/2], [3/2, 0, 7/2], [1/2, −7/2, 0]] (option C; the A′ − A slip is option A, caught). Fault (standard 3): no working, only 'Not …, but …': A′ is never written, A − A′ is never formed entry by entry, and the halving is not shown."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:4341549a8027e79c011e7ba5f29646318c53995d4e0cc1f00ac970a67afa61a4"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:302679c9b9c890e3fb443a1866bdef5b3fd9ea2ff7c970d15a5dead4b5daedc0"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T04:46:03.719Z",
+     "reviewerSession": "session_014AeEbVfxhvbc7dV4iyeT3v"
     }
    ]
   },

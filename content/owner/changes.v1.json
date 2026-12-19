@@ -4,6 +4,46 @@
  "entries": [
   {
    "date": "2026-12-19",
+   "status": "waiting for approval",
+   "title": "Twenty-second independent review: 15 lessons decided, 0 approved and 15 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. Sent back (15), all with correct sums but a teaching fault: solving quadratics, chapter (stops at 'x − 2 = 0 or x − 3 = 0' without the answers, no practice or check question) and 'what a square can be' (practice is the child's own question again; the check needs factorising, which it does not teach; questions shown as 'x² + 0x − 49'); relations, chapter (no practice or check; quotes a choose-one question without its choices) and mistake lesson (no working); locus and triangle area, mistake lessons (only 'not this, but that', with no working); triangle area 'box it in a rectangle' (never draws the rectangle: the working is the formula instead) and 'what it uses' (skill names and teacher advice); tangents, 'what it uses' (skill names) and mistake lesson (no working); scaled constructions, chapter (no practice or check, no picture), 'three questions' (no reason why, practice is the child's own question) and 'why it works' (the check's wrong choices are not real mistakes, so it does not show learning); symmetric and skew matrices, 'what it uses' (skill names) and mistake lesson (no working). Left waiting: adding with a carry ('two things you already know': it reads well and every sum is right, but a test requires it to stay unapproved), geometric sequences, linear inequalities, quadrant signs, the two-dice lesson and 'sum and difference are reciprocals', because tests require those lessons to stay unreviewed; trigonometric ratios and direct proportion mistake lessons, because the review tool could not confirm their writer from git history. No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "Solving quadratics: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.quadratics"
+    },
+    {
+     "label": "Relations: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.relations"
+    },
+    {
+     "label": "Locus: mistake lesson (sent back)",
+     "href": "/year/#try-skill=MATH.coordinate.locus"
+    },
+    {
+     "label": "Triangle area: three lessons (sent back)",
+     "href": "/year/#try-skill=MATH.coordinate.polygon-area"
+    },
+    {
+     "label": "Tangents to a circle: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.circle-tangents"
+    },
+    {
+     "label": "Scaled constructions: three lessons (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.scaled-construction"
+    },
+    {
+     "label": "Symmetric and skew matrices: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.matrices.transpose-symmetry"
+    },
+    {
+     "label": "All changes",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
    "status": "live",
    "title": "Twenty-first independent review: 15 lessons decided, 0 approved and 15 sent back",
    "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. All the sums are right, but none of the 15 could be approved. Sent back (15): inverse functions, two lessons (the 'check by composing' lesson never does the check; the mistake lesson shows no working); three equations in three unknowns, matrices and zeros of a polynomial, mistake lessons (only 'not this, but that', with no working); square root of a polynomial, two lessons (one is skill names and a rule; in the mistake lesson the check's answer is all plus signs, so the warned slip gives the right answer); zeros of a polynomial, three more lessons (the chapter has no practice or check question, a cut-off example question and a missing graph picture; 'use the factor form' skips the comparing step; 'substitute a zero' works a different kind of question); the discriminant chapter and solving quadratics with graphs, chapter (no practice or check question; the graphs chapter speaks of a table picture that is not shown); quadratic graphs, three more lessons (skill names only; no working; 'test with one x' never does the test). Left waiting: geometric sequences, linear inequalities, trigonometric functions (the quadrant signs lesson), adding with a carry, the two-dice lesson and the trigonometric identities 'sum and difference are reciprocals' lesson, because tests require those lessons to stay unreviewed; trigonometric ratios and direct proportion, mistake lessons, because the review tool could not confirm their writer from git history. No lesson was changed. The exact faults are recorded for the writer to fix.",
