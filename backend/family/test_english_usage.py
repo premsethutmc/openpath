@@ -1,8 +1,9 @@
-from datetime import datetime, timedelta, timezone as tz
+from datetime import timedelta
 
 from django.contrib.auth import get_user_model
 from django.core.management import call_command
 from django.test import TestCase
+from django.utils import timezone
 from io import StringIO
 
 from family.english_usage import usage
@@ -13,7 +14,8 @@ class EnglishUsageTests(TestCase):
     def test_counts_by_activity_without_names_or_text(self):
         user = get_user_model().objects.create_user(username="p@example.com", email="p@example.com", password="x-long-password")
         pupil = Pupil.objects.create(parent=user, display_name="Secretname", consent_policy="guardian")
-        now = datetime(2026, 11, 20, 10, 0, tzinfo=tz.utc)
+        # dated from the real clock: the english_usage command counts the last 30 days from now, so a fixed date expires
+        now = timezone.now().replace(hour=12, minute=0, second=0, microsecond=0)
         seq = iter(range(1, 100))
 
         def add(kind, at, **body):
