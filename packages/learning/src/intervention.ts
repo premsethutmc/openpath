@@ -375,7 +375,11 @@ export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords
   // operation-first@1: a lesson written for exactly the step that went wrong (the worked subtraction of a negative, the worked column
   // addition) comes before a general one that also shows it (the tokens lesson works subtractions of negatives too)
   const forStep = (s: Strategy) => Number(!(OPERATION_ONLY.has(s.id) && !!stepKey && fitsArithmeticStep(m, s, stepKey)));
-  return (inGrade.length ? inGrade : usable).sort((a, b) => specific(a) - specific(b) || forStep(a) - forStep(b) || relevant(a) - relevant(b) || Number(a.kind !== kind) - Number(b.kind !== kind) || needState(a) - needState(b) || m.strategies.indexOf(a) - m.strategies.indexOf(b));
+  // approved-first@1: among lessons that fit equally well, one whose exact revision has a verified independent approval comes
+  // before one still waiting for review, so a lesson that becomes teachable never pushes an approved one aside
+  const approval = new Map<Strategy, number>();
+  const pending = (s: Strategy) => approval.get(s) ?? approval.set(s, Number(!contentReviewOf(m, s, misconceptionEvidence).independentlyApproved)).get(s)!;
+  return (inGrade.length ? inGrade : usable).sort((a, b) => specific(a) - specific(b) || forStep(a) - forStep(b) || relevant(a) - relevant(b) || pending(a) - pending(b) || Number(a.kind !== kind) - Number(b.kind !== kind) || needState(a) - needState(b) || m.strategies.indexOf(a) - m.strategies.indexOf(b));
 }
 /** The operations explicitly explained in the worked method. An inverse
  * representation can fit: the fraction lesson writes eight thirds as 8 ÷ 3.

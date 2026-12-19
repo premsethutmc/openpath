@@ -186,6 +186,38 @@ jobs:
           node ../tools/test-shards.mjs --run ${{ matrix.shard }} 10 2>&1 | tee test.log
           ../.github/scripts/require-tests.sh test.log "Frontend tests, shard ${{ matrix.shard }}/10"
 
+  learning-package:
+    # package-tests@1: packages/learning/src/*.test.ts (bun:test) ran nowhere in CI, so failures went unseen for weeks
+    name: Learning package tests (bun)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: pip install -r backend/requirements.txt
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm ci
+      # Bun from its npm package at a pinned version: no install script is downloaded and run
+      - name: Install Bun 1.4.4
+        run: npm install -g bun@1.4.4 && bun --version
+      - name: Tests
+        run: |
+          bun test --timeout 300000 packages/learning/src/ 2>&1 | tee bun-test.log
+          grep -qE "^ *0 fail$" bun-test.log || { echo "::error title=Learning package tests::a test failed"; exit 1; }
+
   frontend-tests-all:
     name: Frontend tests (all shards)
     if: always()

@@ -3,6 +3,34 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-19",
+   "status": "ready",
+   "title": "Recovery prefers an approved lesson; the lesson tests now run on every change",
+   "what": "When several lessons fit a child's mistake equally well, recovery now picks one with a verified independent approval before one still waiting for review. Before this, fixing a lesson's wording could push an approved lesson aside: a child with a sign slip in multiplying integers lost the approved sign-table lesson. With that fixed, three worked examples now use only their own question's numbers (adding integers, multiplying integers, remainders), and they wait for review. About 2,300 lesson and recovery tests had not run on any change since November; they now run every time. One is marked as a known failure: the lesson for a child who swaps the opposite and adjacent sides needs a fresh review before it can be used.",
+   "links": [
+    {
+     "label": "Multiplying integers",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    },
+    {
+     "label": "Adding integers",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Remainders",
+     "href": "/year/#try-skill=MATH.number.division-remainders"
+    },
+    {
+     "label": "Trigonometric ratios",
+     "href": "/year/#try-skill=MATH.trigonometry.ratios"
+    },
+    {
+     "label": "The owner's change log",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
    "date": "2026-12-18",
    "status": "live",
    "title": "Twentieth independent review: 15 lessons decided, 3 approved and 12 sent back",

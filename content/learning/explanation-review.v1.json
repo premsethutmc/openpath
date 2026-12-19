@@ -54322,6 +54322,22 @@
       "author": "Claude",
       "commit": "2af592d4509a9dc04a5975e8cce444a7d95c1a64"
      }
+    },
+    {
+     "contentHash": "sha256:2ba50a4f300e4627125af00faf1fc55e0a400fefe61eaf34e659c1dfea350656",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-19T03:10:17.130Z",
+      "note": "content changed: the decision on sha256:905652afcf26 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:905652afcf26f768c4a911cc3e44ac950d95ab81621bf1b6561a5e875cd6988e"
     }
    ]
   },
@@ -59432,6 +59448,22 @@
       "author": "Claude",
       "commit": "2af592d4509a9dc04a5975e8cce444a7d95c1a64"
      }
+    },
+    {
+     "contentHash": "sha256:733fbac37251d3a0d676f04ef32c83f321b11588b2210937234a1266a1b3c472",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-19T03:10:17.019Z",
+      "note": "content changed: the decision on sha256:9568a9924e42 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:9568a9924e424f925a208c3a6bd4f008b83d674887b4e7f4c3f489e22eee4331"
     }
    ]
   },
@@ -59819,6 +59851,22 @@
       "author": "Claude",
       "commit": "2af592d4509a9dc04a5975e8cce444a7d95c1a64"
      }
+    },
+    {
+     "contentHash": "sha256:bf8179b4eb9b4d7e684d13ad5df021f14ed81c83d07d5a74f6e6abdab168a849",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-19T03:10:17.015Z",
+      "note": "content changed: the decision on sha256:27334b4c1d1b (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:27334b4c1d1b05bcbd0a1a02434759dda711cf456e095e7c26c1dd758538e21d"
     }
    ]
   },
