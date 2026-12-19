@@ -43418,15 +43418,18 @@
     },
     {
      "contentHash": "sha256:48657cc82498b39655b79d71caa828992d92e80e4eefe2ddb0d5d262f323ca77",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-30T16:14:10.724Z",
-      "note": "content changed: the decision on sha256:cf841976bc1a (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T07:25:48.747Z",
+      "note": "Maths correct: guided hemisphere (2/3)(22/7)(3.5)³ = 539/6, cone (1/3)(22/7)(3.5)²(2) = 77/3, total 115.5; check cylinder (22/7)(14²)(6) = 3696, cone 1232, total 4928. Faults: (standard 5) the screen is a list of skill names ('Use multiplication facts; Multiply multi-digit numbers; …') and teacher advice ('If a step is slow, practise that skill first'), not words for a Class 10 child; (standard 3) no worked example: the formulas are listed but never applied to a solid.",
+      "ref": "a9c2e0c0bb60584978c7784e515169ccffdc24f8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: guided hemisphere (2/3)(22/7)(3.5)³ = 539/6, cone (1/3)(22/7)(3.5)²(2) = 77/3, total 115.5; check cylinder (22/7)(14²)(6) = 3696, cone 1232, total 4928. Faults: (standard 5) the screen is a list of skill names ('Use multiplication facts; Multiply multi-digit numbers; …') and teacher advice ('If a step is slow, practise that skill first'), not words for a Class 10 child; (standard 3) no worked example: the formulas are listed but never applied to a solid."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -43434,7 +43437,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "a9c2e0c0bb60584978c7784e515169ccffdc24f8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:44ed88426cf92ee45dfb852ceadf79b59b2c1a6684b8c6d5c21e02443b4b1596"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXv5KQcppsmiVBA7Jx",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:c1a98ec413a3e8dd135b360a3017b87a9d9bf2b11208068975f1c87e5fd3013f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T07:25:48.747Z",
+     "reviewerSession": "session_014AeEbVv622ERwLHFm4ZPuX"
     }
    ]
   },
@@ -43449,22 +43470,42 @@
    "revisions": [
     {
      "contentHash": "sha256:de8b1000dde9f5eea1236b632645a62869b8bbfbfee2cb482d76e52e83dbade7",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.716Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T07:25:50.666Z",
+      "note": "Maths correct: cylinder (22/7)(21²)(14) = 19404, sphere (4/3)(22/7)(21³) = 38808, total 58212; one hemisphere only 19404 + 19404 = 38808; guided 3696 + 616 = 4312; check 539/6 + 77 = 1001/6 (option C). Fault (standard 3): no working, only 'Not 38808, but 58212': the cylinder 19404, the two hemispheres making one sphere 38808 and the sum are never written.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: cylinder (22/7)(21²)(14) = 19404, sphere (4/3)(22/7)(21³) = 38808, total 58212; one hemisphere only 19404 + 19404 = 38808; guided 3696 + 616 = 4312; check 539/6 + 77 = 1001/6 (option C). Fault (standard 3): no working, only 'Not 38808, but 58212': the cylinder 19404, the two hemispheres making one sphere 38808 and the sum are never written."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:31104ef473763ba2965e7ecf80cf7a91a77fcd26e57950fce3769f6ad24652d1"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:2b7761cd592462734239d911786a90957b72fa061418e684664b4bc2f91d6dca"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T07:25:50.666Z",
+     "reviewerSession": "session_014AeEbVv622ERwLHFm4ZPuX"
     }
    ]
   },
@@ -43494,15 +43535,18 @@
     },
     {
      "contentHash": "sha256:b6b6ff800f9810d223d1cd0537242fea6d530a2897b7301b86139a1e45db9dda",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-30T16:14:10.722Z",
-      "note": "content changed: the decision on sha256:70765412e7ab (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T07:25:52.874Z",
+      "note": "Maths correct: hemisphere (2/3)(22/7)(7/2)³ = 539/6, cone (1/3)(22/7)(7/2)²(3) = 38.5, total 539/6 + 231/6 = 385/3; guided 8624 + 34496/3 = 41888/3; check 539/6 + 539/6 = 539/3 (option A). Faults: (standard 3) the steps cannot be followed: 'The radius in halves: 3.5 × 2 = 7', 'cancel: 22 ÷ 2 = 11', '11 × 7 = 77', '77 × 7 = 539', then '539/6' never show r³ = 343/8 or where the 6 comes from; it tells the child to sketch the object and draw where the solids meet, but no picture is shown; (standard 4) no slip is warned about, and on the check (cone 7 cm tall) the cone and the hemisphere both have volume 539/6, so the one-piece answer 539/6 is the same whichever piece is left out.",
+      "ref": "a9c2e0c0bb60584978c7784e515169ccffdc24f8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: hemisphere (2/3)(22/7)(7/2)³ = 539/6, cone (1/3)(22/7)(7/2)²(3) = 38.5, total 539/6 + 231/6 = 385/3; guided 8624 + 34496/3 = 41888/3; check 539/6 + 539/6 = 539/3 (option A). Faults: (standard 3) the steps cannot be followed: 'The radius in halves: 3.5 × 2 = 7', 'cancel: 22 ÷ 2 = 11', '11 × 7 = 77', '77 × 7 = 539', then '539/6' never show r³ = 343/8 or where the 6 comes from; it tells the child to sketch the object and draw where the solids meet, but no picture is shown; (standard 4) no slip is warned about, and on the check (cone 7 cm tall) the cone and the hemisphere both have volume 539/6, so the one-piece answer 539/6 is the same whichever piece is left out."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -43510,7 +43554,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "a9c2e0c0bb60584978c7784e515169ccffdc24f8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:f9ab1664f0a34b3a87648f439675c5e9bb5460c1c7e148636b70a931d1eeee15"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXv5KQcppsmiVBA7Jx",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:bad40586d6be7e55b682828537f865a070c68bafb7f011575f0d3db07e6ec0ca"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T07:25:52.874Z",
+     "reviewerSession": "session_014AeEbVv622ERwLHFm4ZPuX"
     }
    ]
   },
@@ -45376,15 +45438,18 @@
     },
     {
      "contentHash": "sha256:c3509e0975ab844e72ddb5f83798f4f9c90c2f185ea8af9c608ba34938c10430",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.303Z",
-      "note": "content changed: the decision on sha256:95b49ca4ef72 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T07:25:55.079Z",
+      "note": "Maths correct: guided (1/3)(22/7)(3)(225 + 121 + 165) = 1606; check (1/3)(22/7)(35)(361 + 49 + 133) = 19910. Faults: (standard 5) the screen is a skill name ('Apply the Baudhayana-Pythagoras theorem and its converse') and teacher advice ('If a step is slow, practise that skill first'); (standard 3) no worked example: the four formulas are listed but never used, and why the slant height is √(h² + (R − r)²) is not shown.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: guided (1/3)(22/7)(3)(225 + 121 + 165) = 1606; check (1/3)(22/7)(35)(361 + 49 + 133) = 19910. Faults: (standard 5) the screen is a skill name ('Apply the Baudhayana-Pythagoras theorem and its converse') and teacher advice ('If a step is slow, practise that skill first'); (standard 3) no worked example: the four formulas are listed but never used, and why the slant height is √(h² + (R − r)²) is not shown."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -45392,7 +45457,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:374d7c2437ccba6bc8455af1141c095df644295967ac110c032e3a33dbeae63d"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:da95a5b913dfc2f22d0e41631fb562b8ae6a6f1d3735032b494fd3486564b693"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T07:25:55.079Z",
+     "reviewerSession": "session_014AeEbVv622ERwLHFm4ZPuX"
     }
    ]
   },
@@ -45407,22 +45490,42 @@
    "revisions": [
     {
      "contentHash": "sha256:110b99fbcbd358b9f007e58441486aa01926df0203d09314759efbc5e5b6d799",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.721Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T07:25:56.903Z",
+      "note": "Maths correct: l = √(12² + 35²) = 37, curved (22/7)(37)(45) = 36630/7, ends (22/7)(1600 + 25) = 35750/7, total 10340; with h for l, 11880/7 + 35750/7 = 47630/7; guided l = 10, (22/7)(10)(42) = 1320; check l = 26, 19448/7 + 13816/7 = 4752 (option B; height slip 31768/7 is C, caught). Fault (standard 3): no working, only 'Not 47630/7, but 10340': the slant height 37, the curved surface and the two ends are never written.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: l = √(12² + 35²) = 37, curved (22/7)(37)(45) = 36630/7, ends (22/7)(1600 + 25) = 35750/7, total 10340; with h for l, 11880/7 + 35750/7 = 47630/7; guided l = 10, (22/7)(10)(42) = 1320; check l = 26, 19448/7 + 13816/7 = 4752 (option B; height slip 31768/7 is C, caught). Fault (standard 3): no working, only 'Not 47630/7, but 10340': the slant height 37, the curved surface and the two ends are never written."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:4e21ed766c0841c0a03ae7a92c222a94256f391961d74367326549610d94f7f9"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:76c2481c20a19d0fa5996a2225a4cbcacb2f5f1c80e69e69194f60fb1bd1551a"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T07:25:56.903Z",
+     "reviewerSession": "session_014AeEbVv622ERwLHFm4ZPuX"
     }
    ]
   },
@@ -58259,15 +58362,18 @@
     },
     {
      "contentHash": "sha256:87c9c515c6b8bfa9677248a997a6632c83e1ed280dffadb9a8f147fe90d4afaf",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-29T19:26:16.145Z",
-      "note": "content changed: the decision on sha256:d16a20f82aaf (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T07:26:22.537Z",
+      "note": "Maths correct: 1400 × 28 ÷ 100 = 392, 1400 + 392 = 1792; guided 1700 + 306 = 2006; check 2500 − 250 = 2250, 12% = 270, 2520 (option C). Faults: (standard 3) the lesson says a bill shows CGST and SGST on separate lines at half the rate and to add the three lines, but the worked example never shows those lines (14% = ₹196 each); 'for the price before tax, remember the total is (100 + rate)%' is never worked; (standard 4) the check has a 10% discount, a step this lesson does not teach.",
+      "ref": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 1400 × 28 ÷ 100 = 392, 1400 + 392 = 1792; guided 1700 + 306 = 2006; check 2500 − 250 = 2250, 12% = 270, 2520 (option C). Faults: (standard 3) the lesson says a bill shows CGST and SGST on separate lines at half the rate and to add the three lines, but the worked example never shows those lines (14% = ₹196 each); 'for the price before tax, remember the total is (100 + rate)%' is never worked; (standard 4) the check has a 10% discount, a step this lesson does not teach."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -58275,7 +58381,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:1be3bb72cfd58718555dcb0dde6a4a0e21a1012a469995f0386ce00f1feeb7d5"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbTiGoqfwHKu2Rh27et"
+      ],
+      "complete": true,
+      "digest": "sha256:cfd0c7a3b06349603e9d1cc933205abd23cecdfe6d6197f7fd04417fb7ff29e9"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T07:26:22.537Z",
+     "reviewerSession": "session_014AeEbVv622ERwLHFm4ZPuX"
     }
    ]
   },
@@ -58305,15 +58428,18 @@
     },
     {
      "contentHash": "sha256:34ae50e0de82286224a90db4104f27ad4ae7ea406275bfd69a889ed243fa2c88",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-29T19:26:16.146Z",
-      "note": "content changed: the decision on sha256:c3b92cc9a623 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T07:26:25.110Z",
+      "note": "Maths correct: 1700 × 18 ÷ 100 = 306, CGST 306 ÷ 2 = 153; the bill table (1700, 0, 1700, 153, 153) is right. Faults: (standard 3) the title promises 'the price before GST', which the screen never teaches; (standard 4) there is no guided or check question (the automatic teaching checks fail).",
+      "ref": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 1700 × 18 ÷ 100 = 306, CGST 306 ÷ 2 = 153; the bill table (1700, 0, 1700, 153, 153) is right. Faults: (standard 3) the title promises 'the price before GST', which the screen never teaches; (standard 4) there is no guided or check question (the automatic teaching checks fail)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -58321,7 +58447,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c2d4c9a6770fb643cc656fb01a16750e509284d02db97c9951dee8223c5dc603"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbTiGoqfwHKu2Rh27et"
+      ],
+      "complete": true,
+      "digest": "sha256:b88c4c0cedfb7e15c9099b5bfdb17a731c9dadfef6307f58cce5d9f462176e9f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T07:26:25.110Z",
+     "reviewerSession": "session_014AeEbVv622ERwLHFm4ZPuX"
     }
    ]
   },
@@ -58336,22 +58479,41 @@
    "revisions": [
     {
      "contentHash": "sha256:844cba6d6b923da52b9d3ab99e384c6382b7ad008e52518871d0ba01d71f1a7a",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-29T19:26:16.146Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T07:26:27.479Z",
+      "note": "Maths correct: guided 2900 − 435 = 2465, × 1.12 = 2760.80; check 1600 − 160 = 1440, × 1.05 = 1512. Faults: (standard 5) the screen is skill names ('Multiply multi-digit numbers; Divide multi-digit numbers') and teacher advice ('If a step is slow, practise that skill first'); (standard 3) no worked example: the method is a paragraph of rules, never applied to a bill.",
+      "ref": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: guided 2900 − 435 = 2465, × 1.12 = 2760.80; check 1600 − 160 = 1440, × 1.05 = 1512. Faults: (standard 5) the screen is skill names ('Multiply multi-digit numbers; Divide multi-digit numbers') and teacher advice ('If a step is slow, practise that skill first'); (standard 3) no worked example: the method is a paragraph of rules, never applied to a bill."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:f26a1b8d55799d2db4b9a455bc9aa9e814bf87f8f294299672295ff4b5e7d2db"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTiGoqfwHKu2Rh27et"
+      ],
+      "complete": true,
+      "digest": "sha256:5d0b027a4db92291aa27b5007b559581f771e1e2cf7c2b1c16ac21172b86608a"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T07:26:27.479Z",
+     "reviewerSession": "session_014AeEbVv622ERwLHFm4ZPuX"
     }
    ]
   },
@@ -58366,22 +58528,41 @@
    "revisions": [
     {
      "contentHash": "sha256:21e9695d39bf4333733edd5c8f08c2da8b351d9f6a636d0eacf54c215f4f47e3",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-15T12:34:57.098Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T07:26:29.229Z",
+      "note": "Maths correct: 1680 ÷ 105 × 100 = 1600; wrong 1680 − 5% of 1680 = 1680 − 84 = 1596; guided 1200 − 60 = 1140, 12% = 136.80, CGST 68.40; check 1300 − 195 = 1105, + 5% = 1160.25 (option D). Faults: (standard 4) the lesson warns about taking GST off the amount paid when going back to the price before GST, but neither the guided nor the check question goes back: both work forwards from a list price, so the warned slip cannot happen; (standard 3) the working 1680 ÷ 105 = 16, 16 × 100 = 1600 is never written, only 'Not 1596, but 1600'.",
+      "ref": "6d06810df761f518f9ef318a25d839dd79d62929"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 1680 ÷ 105 × 100 = 1600; wrong 1680 − 5% of 1680 = 1680 − 84 = 1596; guided 1200 − 60 = 1140, 12% = 136.80, CGST 68.40; check 1300 − 195 = 1105, + 5% = 1160.25 (option D). Faults: (standard 4) the lesson warns about taking GST off the amount paid when going back to the price before GST, but neither the guided nor the check question goes back: both work forwards from a list price, so the warned slip cannot happen; (standard 3) the working 1680 ÷ 105 = 16, 16 × 100 = 1600 is never written, only 'Not 1596, but 1600'."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "6d06810df761f518f9ef318a25d839dd79d62929"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:7a2ec5e45e1e52817cef6deeb672a8c85ab52aeed3b6e8fe31dabc4495ff16a4"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTRBPjqpgwMDDBUY8P"
+      ],
+      "complete": true,
+      "digest": "sha256:009f3ce9bcb7efb4cbc0144f65bac486e2fbf7ad0002e45ef6d891952eb36e70"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T07:26:29.229Z",
+     "reviewerSession": "session_014AeEbVv622ERwLHFm4ZPuX"
     }
    ]
   },
@@ -58411,23 +58592,43 @@
     },
     {
      "contentHash": "sha256:8c6c3ea78f2c09cebcfba27f6b52f313ef91eadca4cbc0ea1ef6c972d2d0e990",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-29T19:26:16.145Z",
-      "note": "content changed: the decision on sha256:dcf5224314b2 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T07:26:31.341Z",
+      "note": "Recomputed: 5% of 1200 = 60, 1200 − 60 = 1140; 1140 × 12 = 13680, ÷ 100 = 136.80; 1140 + 136.80 = 1276.80; bill table (discount 60, 1140, CGST 6% 68.40, SGST 68.40) matches. Guided 3500 − 350 = 3150, + 5% = 3307.50. Check 2500 − 250 = 2250, 12% = 270, CGST 135; fresh (asks CGST, different item and rates); the slips the method guards against give wrong answers (GST on the list price gives 150; the whole GST instead of half gives 270). Steps in order, each written; language fits Class 10; the table is a widget, no own drawing.",
+      "ref": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:dcf5224314b2cfae0bd9dedf252cbc85669398924b898d0b832a36648d7b5b93",
      "authorship": {
       "author": "Claude",
       "commit": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:fd2f3bcc9c3d63f261cd96ccb8d94d0042389c492a26a704f2d9e5bb4b2688f7"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbTiGoqfwHKu2Rh27et"
+      ],
+      "complete": true,
+      "digest": "sha256:8202e2aea8ea152e582aea727484e0f769ef4c3a5284c56b1417da5299f62a6c"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T07:26:31.341Z",
+     "reviewerSession": "session_014AeEbVv622ERwLHFm4ZPuX",
+     "approvalDigest": "sha256:352c273986a941f337488e1f2124993f3910f72456c23b6a55144fc7ed13123d"
     }
    ]
   },
@@ -69093,22 +69294,41 @@
    "revisions": [
     {
      "contentHash": "sha256:eca5b834df87b0dc9e996df3ede0c5679271b89b53462d9c282cda6adf9eb75c",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-01T16:03:13.341Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T07:27:10.651Z",
+      "note": "Maths correct: guided I = 700 × (24 × 25/2) × 5/100 × 1/12 = 875, maturity 16800 + 875 = 17675; check 1600 × 300 × 5/1200 = 2000. Faults: (standard 5) skill name and teacher advice ('Multiply multi-digit numbers. If a step is slow, practise that skill first'); (standard 3) no worked example, and it does not say why N(N + 1)/2 appears (the first deposit stays N months, the last 1 month).",
+      "ref": "cc93a63a826cffee49bd702811c82a21ee305520"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: guided I = 700 × (24 × 25/2) × 5/100 × 1/12 = 875, maturity 16800 + 875 = 17675; check 1600 × 300 × 5/1200 = 2000. Faults: (standard 5) skill name and teacher advice ('Multiply multi-digit numbers. If a step is slow, practise that skill first'); (standard 3) no worked example, and it does not say why N(N + 1)/2 appears (the first deposit stays N months, the last 1 month)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "cc93a63a826cffee49bd702811c82a21ee305520"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:47559ebdd7e08e13855984d76eca41eccdf1880b5d1a9d2b94041fce9d976979"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbWYkei9KAC3yLAqSfb"
+      ],
+      "complete": true,
+      "digest": "sha256:f66b74f4ac1af9adc5bafa1bc2f5579dfafbca13c6e385280f22b9cce4005dcf"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T07:27:10.651Z",
+     "reviewerSession": "session_014AeEbVv622ERwLHFm4ZPuX"
     }
    ]
   },
@@ -69123,22 +69343,41 @@
    "revisions": [
     {
      "contentHash": "sha256:5b6e6b0417226de006c4318d78f87857e1026f5463cb2204d7faa550b7a6f839",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-15T12:34:57.099Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T07:27:12.430Z",
+      "note": "Maths correct: I = 1800 × 300 × 10/1200 = 4500; wrong 1800 × 24 × 10% × 2 = 8640; guided 1700 × 300 × 8/1200 = 3400; check I = 500 × 21 × 9/1200 = 78.75, maturity 3078.75 (option C). Faults: (standard 3) no working, only 'Not 8640, but 4500': N(N + 1)/2 = 300 month-units and the interest line are never written; (standard 4) the warned slip on the check gives 3000 × 9% × 6/12 = 135, maturity 3135, which is not among the options, so the check does not show the slip was unlearnt.",
+      "ref": "6d06810df761f518f9ef318a25d839dd79d62929"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: I = 1800 × 300 × 10/1200 = 4500; wrong 1800 × 24 × 10% × 2 = 8640; guided 1700 × 300 × 8/1200 = 3400; check I = 500 × 21 × 9/1200 = 78.75, maturity 3078.75 (option C). Faults: (standard 3) no working, only 'Not 8640, but 4500': N(N + 1)/2 = 300 month-units and the interest line are never written; (standard 4) the warned slip on the check gives 3000 × 9% × 6/12 = 135, maturity 3135, which is not among the options, so the check does not show the slip was unlearnt."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "6d06810df761f518f9ef318a25d839dd79d62929"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:149606f6ce0d1b6d048c44b1900e5cb499b59e5e6ad0b3c8804cae714637b583"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTRBPjqpgwMDDBUY8P"
+      ],
+      "complete": true,
+      "digest": "sha256:1718954b9b1de2b25e3416df491990a4b607e02a28b884468dd56c2f06c88f8c"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T07:27:12.430Z",
+     "reviewerSession": "session_014AeEbVv622ERwLHFm4ZPuX"
     }
    ]
   },
@@ -70005,22 +70244,41 @@
    "revisions": [
     {
      "contentHash": "sha256:ac4bd86022eb125a9e6b38dace33d302aa8a3907babcc46e6be2c5171d0fff98",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-15T12:34:57.100Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T07:27:14.409Z",
+      "note": "Maths correct: 8% of ₹10 = ₹0.80, 60 × 0.80 = ₹48; the table is right. Faults: (standard 3) the title promises investment and return, but the screen never works out the money invested (60 × ₹9 = ₹540) or the return (48/540); the tip says 'The dividend was worked out on the market value', describing a mistake the screen does not show; (standard 4) there is no guided or check question (the automatic teaching checks fail).",
+      "ref": "6d06810df761f518f9ef318a25d839dd79d62929"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 8% of ₹10 = ₹0.80, 60 × 0.80 = ₹48; the table is right. Faults: (standard 3) the title promises investment and return, but the screen never works out the money invested (60 × ₹9 = ₹540) or the return (48/540); the tip says 'The dividend was worked out on the market value', describing a mistake the screen does not show; (standard 4) there is no guided or check question (the automatic teaching checks fail)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "6d06810df761f518f9ef318a25d839dd79d62929"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:3d940f8f65ef1cef364761da8f7fed6bc5867838668732c2c173a0b02a4df7a4"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTRBPjqpgwMDDBUY8P"
+      ],
+      "complete": true,
+      "digest": "sha256:8f181363538404e50b719bebc4b726abdf56e7358aa9ecc6be598e6d6d65d196"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T07:27:14.409Z",
+     "reviewerSession": "session_014AeEbVv622ERwLHFm4ZPuX"
     }
    ]
   },
@@ -70050,15 +70308,18 @@
     },
     {
      "contentHash": "sha256:4e07ebd158356dae14bb06ae4e224c7e934303c799be597697c8c6c0fa46c1ef",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.721Z",
-      "note": "content changed: the decision on sha256:b37aac87ba93 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T07:27:16.828Z",
+      "note": "Maths correct: 90 × ₹200 = ₹18000; guided 5% of ₹20 = ₹1, × 60 = ₹60; check 370 × ₹11 = ₹4070 (option A; face value 3700 is D). Fault (standard 3): the lesson says to work out what one share costs and earns, then multiply, and that the return is the same for one share as for all, but the example does neither: it gives only 90 × ₹200 and never works out one share's dividend or the return.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 90 × ₹200 = ₹18000; guided 5% of ₹20 = ₹1, × 60 = ₹60; check 370 × ₹11 = ₹4070 (option A; face value 3700 is D). Fault (standard 3): the lesson says to work out what one share costs and earns, then multiply, and that the return is the same for one share as for all, but the example does neither: it gives only 90 × ₹200 and never works out one share's dividend or the return."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -70066,7 +70327,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:d5b3bfd4903ceccb0a138d9efad6fefb24e91709f4fa7437ca7b01226d539b15"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTRBPjqpgwMDDBUY8P"
+      ],
+      "complete": true,
+      "digest": "sha256:b45bc579a696202ef66911929d464ab70fe255fc94ee1b988a9eed8fcceb09a6"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T07:27:16.828Z",
+     "reviewerSession": "session_014AeEbVv622ERwLHFm4ZPuX"
     }
    ]
   },
@@ -70096,15 +70374,18 @@
     },
     {
      "contentHash": "sha256:5e2a4cf6cf2043c392468a23ed2072434bae9f1f311bb5caea5bd76e4db1699a",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.722Z",
-      "note": "content changed: the decision on sha256:5d49a200caa8 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T07:27:18.997Z",
+      "note": "Maths correct: dividend per share 10% of ₹100 = ₹10, return 10/110 × 100 = 100/11 %; guided 410 × 12% of ₹10 = ₹492; check 270 × ₹9 = ₹2430 (option B). Faults: (standard 3) no working, only 'Not 10, but 100/11'; (standard 4) the lesson warns about giving the dividend rate as the return, but the guided question asks for income and the check for the money invested, so neither tests the warned slip.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: dividend per share 10% of ₹100 = ₹10, return 10/110 × 100 = 100/11 %; guided 410 × 12% of ₹10 = ₹492; check 270 × ₹9 = ₹2430 (option B). Faults: (standard 3) no working, only 'Not 10, but 100/11'; (standard 4) the lesson warns about giving the dividend rate as the return, but the guided question asks for income and the check for the money invested, so neither tests the warned slip."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -70112,7 +70393,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a32417cc8dd9c28bbe0244cc254a9a7d0e32a01612c048986f6678fd554e1cb4"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTRBPjqpgwMDDBUY8P"
+      ],
+      "complete": true,
+      "digest": "sha256:88b2634ee47141f654f092781f543e57c2e1ca0da0394f0e2a5b8d3eb4182344"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T07:27:18.997Z",
+     "reviewerSession": "session_014AeEbVv622ERwLHFm4ZPuX"
     }
    ]
   },
