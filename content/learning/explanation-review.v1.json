@@ -6625,22 +6625,42 @@
    "revisions": [
     {
      "contentHash": "sha256:59d4149d12e09b864af1e286e3657b164d1a923d50a0b9894419ba156ecbdd2d",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.865Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T01:33:00.022Z",
+      "note": "Maths correct: y(x − 6) = 3x − 4, x(y − 3) = 6y − 4, f⁻¹(x) = (6x − 4)/(x − 3); guided xy = −3x + 4, x(y + 3) = 4, f⁻¹(x) = 4/(x + 3); check y(3x + 4) = −3x − 3, x(3y + 3) = −4y − 3, f⁻¹(x) = (−4x − 3)/(3x + 3) (B). Fault (standard 3): the lesson's own idea, checking by composing, is never worked: it does not compute f(1) = (3 − 4)/(1 − 6) = 1/5 and then f⁻¹(1/5) = (6/5 − 4)/(1/5 − 3) = 1; the worked lines only solve for f⁻¹, starting at 'y(x − 6) = 3x − 4' without first writing y = (3x − 4)/(x − 6).",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: y(x − 6) = 3x − 4, x(y − 3) = 6y − 4, f⁻¹(x) = (6x − 4)/(x − 3); guided xy = −3x + 4, x(y + 3) = 4, f⁻¹(x) = 4/(x + 3); check y(3x + 4) = −3x − 3, x(3y + 3) = −4y − 3, f⁻¹(x) = (−4x − 3)/(3x + 3) (B). Fault (standard 3): the lesson's own idea, checking by composing, is never worked: it does not compute f(1) = (3 − 4)/(1 − 6) = 1/5 and then f⁻¹(1/5) = (6/5 − 4)/(1/5 − 3) = 1; the worked lines only solve for f⁻¹, starting at 'y(x − 6) = 3x − 4' without first writing y = (3x − 4)/(x − 6)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:56bdf12541a694dfb8f5e1ffd6ddb33241911690961c87ad772b5240241a9bb6"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:64910ade766da5965e005024c2841efc5ee65218948ddf743f6c3a6d28e8e470"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T01:33:00.022Z",
+     "reviewerSession": "session_014AeEbTehFGxjpYD9sxKkbK"
     },
     {
      "contentHash": "sha256:0b6a39b4e5733ee4ff0037445f9e04af1875938474ff217d1153242d667d323b",
@@ -6686,15 +6706,18 @@
     },
     {
      "contentHash": "sha256:e207f31b4dc31a3c19edb776d0cfe47248fab41613642b9eca4b3dbb6fff5834",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.395Z",
-      "note": "content changed: the decision on sha256:24f0b1f2b947 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T01:33:02.487Z",
+      "note": "Maths correct: f(x) = (3x − 4)/(3x): 3xy = 3x − 4, 3x(y − 1) = −4, f⁻¹(x) = −4/(3x − 3); the slip 1/f(x) = 3x/(3x − 4); guided f⁻¹(x) = (3x − 3)/(2x + 4); check y(2x + 3) = 3x + 1, x(2y − 3) = 1 − 3y, f⁻¹(x) = (−3x + 1)/(2x − 3) (B), and the reciprocal slip is option C, so it is caught. Fault (standard 3): the correct working is never shown, only 'Not 3x/(3x − 4), but −4/(3x − 3)': no y = f(x), solving for x, or renaming y as x.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: f(x) = (3x − 4)/(3x): 3xy = 3x − 4, 3x(y − 1) = −4, f⁻¹(x) = −4/(3x − 3); the slip 1/f(x) = 3x/(3x − 4); guided f⁻¹(x) = (3x − 3)/(2x + 4); check y(2x + 3) = 3x + 1, x(2y − 3) = 1 − 3y, f⁻¹(x) = (−3x + 1)/(2x − 3) (B), and the reciprocal slip is option C, so it is caught. Fault (standard 3): the correct working is never shown, only 'Not 3x/(3x − 4), but −4/(3x − 3)': no y = f(x), solving for x, or renaming y as x."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -6702,7 +6725,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:faef08ad91e9ddcfb1e81f50224f5c36400c9e9ce52c6c4aefaf54abfe1d50f1"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:75a7c5f003c7b1ddf9d9fdf281b99f72cd308347f3b02801b523a5087d79f1c3"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T01:33:02.487Z",
+     "reviewerSession": "session_014AeEbTehFGxjpYD9sxKkbK"
     },
     {
      "contentHash": "sha256:4f91aaf23524c65b421ee0901c9a3e0c05f8e43f614e317a29abe37716535949",
@@ -9149,15 +9190,18 @@
     },
     {
      "contentHash": "sha256:0f2693a9ca8a0430bcc89085abb54e8fadd11578430db2890428a52dddb8fde0",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.270Z",
-      "note": "content changed: the decision on sha256:8cdcbdb9cb17 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T01:33:04.724Z",
+      "note": "Maths correct: (−1, −4, 1) satisfies all three equations (−1 − 8 + 1 = −8; −2 − 4 − 1 = −7; −1 + 4 + 2 = 5); guided (−3, −1, −4) checks; check (0, 0, −1) (C), and the order slip gives (−1, 0, 0), option A, so it is caught. Fault (standard 3): only 'Not (1, −4, −1), but (−1, −4, 1)': no working and no check by substitution, which is what shows why order matters ((1, −4, −1) fits the first equation but gives 2 − 4 + 1 = −1, not −7, in the second).",
+      "ref": "682ee422ff966edabf2bb667bd20eec9cb57dfc3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: (−1, −4, 1) satisfies all three equations (−1 − 8 + 1 = −8; −2 − 4 − 1 = −7; −1 + 4 + 2 = 5); guided (−3, −1, −4) checks; check (0, 0, −1) (C), and the order slip gives (−1, 0, 0), option A, so it is caught. Fault (standard 3): only 'Not (1, −4, −1), but (−1, −4, 1)': no working and no check by substitution, which is what shows why order matters ((1, −4, −1) fits the first equation but gives 2 − 4 + 1 = −1, not −7, in the second)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -9165,7 +9209,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "682ee422ff966edabf2bb667bd20eec9cb57dfc3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:f36fc83fa3fcecf8b7ab047fed065d9b720f3c984bad5b398b670a95ab85468b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:2411d0604c517a3510b662308ffc49fcdc30c5c59f2dcdc3fadb01ebad019ac3"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T01:33:04.724Z",
+     "reviewerSession": "session_014AeEbTehFGxjpYD9sxKkbK"
     }
    ]
   },
@@ -10581,15 +10643,18 @@
     },
     {
      "contentHash": "sha256:8526a937cf8f540e0c3d4e0f718c627f2d76467e83271f67022ae11ed535e9b9",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.402Z",
-      "note": "content changed: the decision on sha256:cdb5603ec8a2 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T01:33:07.050Z",
+      "note": "Maths correct: AB = [[(−3)(−1) + 0·4, (−3)(−2) + 0·(−2)], [(−1)(−1) + (−1)·4, (−1)(−2) + (−1)(−2)]] = [[3, 6], [−3, 4]]; entry-by-entry gives [[3, 0], [−4, 2]]; guided [[14, 4], [−5, −1]]; check [[3, 3], [0, 2]][[4, 5], [3, −1]] = [[21, 12], [6, −2]] (B), and entry-by-entry gives [[12, 15], [0, −2]], option D, so it is caught. Fault (standard 3): the correct working is never shown, only 'Not …, but …': no entry is worked as row × column (e.g. top left: (−3)(−1) + 0 × 4 = 3).",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: AB = [[(−3)(−1) + 0·4, (−3)(−2) + 0·(−2)], [(−1)(−1) + (−1)·4, (−1)(−2) + (−1)(−2)]] = [[3, 6], [−3, 4]]; entry-by-entry gives [[3, 0], [−4, 2]]; guided [[14, 4], [−5, −1]]; check [[3, 3], [0, 2]][[4, 5], [3, −1]] = [[21, 12], [6, −2]] (B), and entry-by-entry gives [[12, 15], [0, −2]], option D, so it is caught. Fault (standard 3): the correct working is never shown, only 'Not …, but …': no entry is worked as row × column (e.g. top left: (−3)(−1) + 0 × 4 = 3)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -10597,7 +10662,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:ae16156fa4a58b674dd0744e83b382c5827dcb7e24e264a75935215305e1130a"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:b069d11ba000e0ad57100fe4eee8824a9c18a1c4a26fcf5f32eaac8b4fe1c6fe"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T01:33:07.050Z",
+     "reviewerSession": "session_014AeEbTehFGxjpYD9sxKkbK"
     }
    ]
   },
@@ -14048,15 +14131,18 @@
     },
     {
      "contentHash": "sha256:846966f43eaef9a4ef7c5d53dddcc3a5326c5286f8c2e50375bffb79b59763e8",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.277Z",
-      "note": "content changed: the decision on sha256:fe4c299f509c (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T01:33:09.515Z",
+      "note": "Maths correct: √(9x⁴) = 3x², 18 ÷ (2 × 3) = 3, 6 ÷ (2 × 3) = 1; check (3x² + 3x + 5)² = 9x⁴ + 18x³ + 39x² + 30x + 25. Faults: (standard 5) the first paragraph lists skill names ('Find squares and square roots; Use algebraic identities') and gives teacher advice ('If a step is slow, practise that skill first'); (standard 3) the method is given in words only, with no worked example and no 'square your answer to check' shown, and nothing says why dividing by twice the first term works ((a + b + c)² has the cross term 2ab).",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: √(9x⁴) = 3x², 18 ÷ (2 × 3) = 3, 6 ÷ (2 × 3) = 1; check (3x² + 3x + 5)² = 9x⁴ + 18x³ + 39x² + 30x + 25. Faults: (standard 5) the first paragraph lists skill names ('Find squares and square roots; Use algebraic identities') and gives teacher advice ('If a step is slow, practise that skill first'); (standard 3) the method is given in words only, with no worked example and no 'square your answer to check' shown, and nothing says why dividing by twice the first term works ((a + b + c)² has the cross term 2ab)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -14064,7 +14150,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:fb84a46393e21034f61b384a597e7832fab7f099e8edaf1cc41a259b2fbf51bb"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:d2d349e6a3a8d180eef48341c6fa516a65d590945a8eaf9b638a52c536664d02"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T01:33:09.515Z",
+     "reviewerSession": "session_014AeEbTehFGxjpYD9sxKkbK"
     }
    ]
   },
@@ -14188,15 +14293,18 @@
     },
     {
      "contentHash": "sha256:118954c2ea83f6a9b80f255b261a411fc131bac58c6c51b37cdd025af3d01cdc",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.277Z",
-      "note": "content changed: the decision on sha256:9cb5d5abf745 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T01:33:12.092Z",
+      "note": "Maths correct: (4x² − 6x − 5)² = 16x⁴ − 48x³ − 4x² + 60x + 25; the all-plus slip (4x² + 6x + 5)² gives +48x³; guided 4x² − 5x − 2. Faults: (standard 4) the check 4x⁴ + 16x³ + 28x² + 24x + 9 has the root 2x² + 4x + 3, all plus, so the warned slip (giving every term a plus sign) gives the right answer (A) and is not caught; (standard 3) no working is shown, only 'Not …, but …' (e.g. −48x³ ÷ (2 × 4x²) = −6x).",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: (4x² − 6x − 5)² = 16x⁴ − 48x³ − 4x² + 60x + 25; the all-plus slip (4x² + 6x + 5)² gives +48x³; guided 4x² − 5x − 2. Faults: (standard 4) the check 4x⁴ + 16x³ + 28x² + 24x + 9 has the root 2x² + 4x + 3, all plus, so the warned slip (giving every term a plus sign) gives the right answer (A) and is not caught; (standard 3) no working is shown, only 'Not …, but …' (e.g. −48x³ ÷ (2 × 4x²) = −6x)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -14204,7 +14312,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2fdb04c5c0601f7f0f99c9b0e5ba002889ba12387a16330caf5b9e673000afe7"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:3b583e764477ed99264069e1abe27e900a636f715ace563cf64cb1d7bc9719a7"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T01:33:12.092Z",
+     "reviewerSession": "session_014AeEbTehFGxjpYD9sxKkbK"
     }
    ]
   },
@@ -14424,15 +14550,18 @@
     },
     {
      "contentHash": "sha256:493d63db4db095ccecb633e2bd5ecd4a8b504476ce2c551eceb1ba1d6c02260a",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-01T03:47:41.171Z",
-      "note": "content changed: the decision on sha256:9eea824ba68a (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T01:33:16.064Z",
+      "note": "Maths correct: x² + kx − 2 with sum −3 gives k = 3; (x + 9)(6x − 7) = 6x² + 47x − 63, zeros −9 and 7/6; −8 + 5 = −3 vs −43/6, −40 vs −20/3; α² + β² = 9 − 10/3 = 17/3; x² − 6x − 2; 16 + 16k = 0 gives k = −1. Faults: (standard 4) no guided or check question (both 'not found'; teachingEligibility not-checked); (standard 1) the equal-roots example question is cut off ('…kx² + 4x − 4 = 0 have two equal'); the last screen says 'The picture shows the graph of y = p(x)' but no picture is shown, so '0 points' cannot be seen.",
+      "ref": "c6fada74cdcb82b31297b5124bfb3baad3761782"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: x² + kx − 2 with sum −3 gives k = 3; (x + 9)(6x − 7) = 6x² + 47x − 63, zeros −9 and 7/6; −8 + 5 = −3 vs −43/6, −40 vs −20/3; α² + β² = 9 − 10/3 = 17/3; x² − 6x − 2; 16 + 16k = 0 gives k = −1. Faults: (standard 4) no guided or check question (both 'not found'; teachingEligibility not-checked); (standard 1) the equal-roots example question is cut off ('…kx² + 4x − 4 = 0 have two equal'); the last screen says 'The picture shows the graph of y = p(x)' but no picture is shown, so '0 points' cannot be seen."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -14440,7 +14569,27 @@
      "authorship": {
       "author": "Claude",
       "commit": "c6fada74cdcb82b31297b5124bfb3baad3761782"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a5e2fbdfc8601ac02ac110f2c7492e11150c51829363920b5e8273085efc17fc"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXv5KQcppsmiVBA7Jx",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:70f7328b9d30189e46915d771e22d5cb42788d98d99d4fee08ecdabc58c6f96f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T01:33:16.064Z",
+     "reviewerSession": "session_014AeEbTehFGxjpYD9sxKkbK"
     }
    ]
   },
@@ -14486,15 +14635,18 @@
     },
     {
      "contentHash": "sha256:ca9cbe7ca783093881983eddc913c5e45b2e256c08085f4fa78b4088148649c7",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-30T16:14:10.534Z",
-      "note": "content changed: the decision on sha256:f01cc67ca7aa (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T01:33:18.791Z",
+      "note": "Maths correct: −k/4 = −6, k = 24; guided k/2 = −5, k = −10; check −k = −3, k = 3. Fault (standard 3): the screen says to expand a(x − α)(x − β) and compare coefficients, but the worked lines skip that step: they jump to 'Sum of the zeros = −k/4' without showing k = −a(α + β) = −4 × (−6) from the comparison, so the factor form is never used; no slip is warned about, and the guided question (a product of zeros) is a case not shown.",
+      "ref": "a9c2e0c0bb60584978c7784e515169ccffdc24f8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: −k/4 = −6, k = 24; guided k/2 = −5, k = −10; check −k = −3, k = 3. Fault (standard 3): the screen says to expand a(x − α)(x − β) and compare coefficients, but the worked lines skip that step: they jump to 'Sum of the zeros = −k/4' without showing k = −a(α + β) = −4 × (−6) from the comparison, so the factor form is never used; no slip is warned about, and the guided question (a product of zeros) is a case not shown."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -14502,7 +14654,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "a9c2e0c0bb60584978c7784e515169ccffdc24f8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:4a88e1618852782595cc3ca1047c94cc5f98f99e9afb7a198c3fe41968395c34"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXv5KQcppsmiVBA7Jx",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:954d481fc005a1cbcb4c454ff545312320c64e3fa4fadef94c17a315b13f39a1"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T01:33:18.791Z",
+     "reviewerSession": "session_014AeEbTehFGxjpYD9sxKkbK"
     }
    ]
   },
@@ -14517,22 +14687,42 @@
    "revisions": [
     {
      "contentHash": "sha256:0f4a721ee81e2ab3b45487b8bf71bc3d911bd2d0a2bc242d440ff6f3a1db6f55",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.468Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T01:33:21.089Z",
+      "note": "Maths correct: x² + kx + 3, sum −k = −4, k = 4; the slip −4; guided 25 + 5k + 5 = 0, k = −6; check x² + kx − 8, sum −3, k = 3 (C), and the sign slip gives −3, option A, so it is caught. Fault (standard 3): the correct working is never shown, only 'Not −4, but 4': no sum = −b/a = −k/1 = −4, so k = 4.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: x² + kx + 3, sum −k = −4, k = 4; the slip −4; guided 25 + 5k + 5 = 0, k = −6; check x² + kx − 8, sum −3, k = 3 (C), and the sign slip gives −3, option A, so it is caught. Fault (standard 3): the correct working is never shown, only 'Not −4, but 4': no sum = −b/a = −k/1 = −4, so k = 4."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:3788b1c04b1a9a6e6de22c48e0b7e624d42e483ce526830aa23a93fea0908468"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:90f28b86a89d8f9997e98353f33d43abfe905e13bd0902df9c99635d156f514f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T01:33:21.089Z",
+     "reviewerSession": "session_014AeEbTehFGxjpYD9sxKkbK"
     }
    ]
   },
@@ -14578,15 +14768,18 @@
     },
     {
      "contentHash": "sha256:65fb37a6375c1d0192547a7bff9cc600716f859f839ec23fc60a2ae4498d7e35",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-30T16:14:10.534Z",
-      "note": "content changed: the decision on sha256:85e572385076 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T01:33:23.516Z",
+      "note": "Fault (standard 3): the lesson teaches 'put x = r into the polynomial and solve for k', but its worked example is a sum-of-zeros question solved with −k/5 = −6 (k = 30), which uses no substitution; the guided question is also a sum question (k = 4). Only the check uses the method (9 + 3k − 6 = 0, k = −1, option C), which the child has never seen worked.",
+      "ref": "a9c2e0c0bb60584978c7784e515169ccffdc24f8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Fault (standard 3): the lesson teaches 'put x = r into the polynomial and solve for k', but its worked example is a sum-of-zeros question solved with −k/5 = −6 (k = 30), which uses no substitution; the guided question is also a sum question (k = 4). Only the check uses the method (9 + 3k − 6 = 0, k = −1, option C), which the child has never seen worked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -14594,7 +14787,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "a9c2e0c0bb60584978c7784e515169ccffdc24f8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:efec62a0411e5aeec71eef13443b3576822321918c7a3af6038d9b987832aa91"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXv5KQcppsmiVBA7Jx",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:060e942721cd0f6037db2083243615ef328ed786fbec2df80975f5ac65a5e8de"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T01:33:23.516Z",
+     "reviewerSession": "session_014AeEbTehFGxjpYD9sxKkbK"
     }
    ]
   },
@@ -15630,15 +15841,18 @@
     },
     {
      "contentHash": "sha256:7b01b5c015d703e33ddbd9dddc1999916e7d2cfb004176afc73cd333c02e3adf",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T02:07:45.119Z",
-      "note": "content changed: the decision on sha256:f697324360fe (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T01:33:27.208Z",
+      "note": "Maths correct: 4 − 20 = −16, no real solutions; 4x² − kx + 16: k² − 256 = 0, k = 16; x² − x + k: 1 − 4k < 0, k > 1/4. Faults: (standard 4) no guided or check question (both 'not found'; teachingEligibility not-checked); (standard 3) the equal-roots steps are out of order: it writes k² − 256 = 0 before working 4a = 16 and 16 × 16 = 256, and repeats 'the discriminant b² − 4ac = 0' twice.",
+      "ref": "bfd5df782ea06a9227a9db1c3be7e0a91d0c689e"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 4 − 20 = −16, no real solutions; 4x² − kx + 16: k² − 256 = 0, k = 16; x² − x + k: 1 − 4k < 0, k > 1/4. Faults: (standard 4) no guided or check question (both 'not found'; teachingEligibility not-checked); (standard 3) the equal-roots steps are out of order: it writes k² − 256 = 0 before working 4a = 16 and 16 × 16 = 256, and repeats 'the discriminant b² − 4ac = 0' twice."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -15646,7 +15860,28 @@
      "authorship": {
       "author": "Claude",
       "commit": "bfd5df782ea06a9227a9db1c3be7e0a91d0c689e"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:1825d639fd8c94aa6b1948b222e7c4585d3bfa24c39f53b703ce2fd0edcdc20f"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXv5KQcppsmiVBA7Jx",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:25c56522ccea2cbdd2d6dfccb8a00349e0f07240a569b64040f4137bc97eba36"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T01:33:27.208Z",
+     "reviewerSession": "session_014AeEbTehFGxjpYD9sxKkbK"
     }
    ]
   },
@@ -15843,22 +16078,42 @@
    "revisions": [
     {
      "contentHash": "sha256:5e41a6763d93669d904565bc2f893af4bfe6ec8beb73db5845762258cc6a8b48",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.673Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T01:33:29.176Z",
+      "note": "Maths correct: x² + 3x − 1 = 0 is x² = −3x + 1; x² − 2x − 7 = 1 gives (x − 4)(x + 2) = 0, x = −2 and 4. Faults: (standard 4) no guided or check question (both 'not found'; teachingEligibility not-checked); (standard 1) the table example says 'The table in the picture' but no table or picture is shown, so the child cannot see y = 1 at x = −2 and x = 4.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: x² + 3x − 1 = 0 is x² = −3x + 1; x² − 2x − 7 = 1 gives (x − 4)(x + 2) = 0, x = −2 and 4. Faults: (standard 4) no guided or check question (both 'not found'; teachingEligibility not-checked); (standard 1) the table example says 'The table in the picture' but no table or picture is shown, so the child cannot see y = 1 at x = −2 and x = 4."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:f223fab63a8965adc669898a363de7674e2ab34ecef3a39178f22e0fec05f40a"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:d0172d57b3c8b75a3cf05aaa51adc169a77aa4fb36aac2044a85cf0f1ea8db55"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T01:33:29.176Z",
+     "reviewerSession": "session_014AeEbTehFGxjpYD9sxKkbK"
     }
    ]
   },
@@ -15873,22 +16128,42 @@
    "revisions": [
     {
      "contentHash": "sha256:bbbee262b74eb1087694c7b7e7e7c6132d53233b254fe381ea9523f0854fb8db",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.673Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T01:33:31.322Z",
+      "note": "Check x² − x + 7 = 0 gives x² = x − 7, line y = x − 7 (A); the no-sign-change slip gives y = −x + 7, option B, so it is caught. Faults: (standard 5) the first paragraph is a skill name ('Solve linear equations') and teacher advice ('If a step is slow, practise that skill first'); (standard 3) no worked example and no reason why the other side is the line (where the curve and line meet, their y values are equal); the guided question is the original question.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Check x² − x + 7 = 0 gives x² = x − 7, line y = x − 7 (A); the no-sign-change slip gives y = −x + 7, option B, so it is caught. Faults: (standard 5) the first paragraph is a skill name ('Solve linear equations') and teacher advice ('If a step is slow, practise that skill first'); (standard 3) no worked example and no reason why the other side is the line (where the curve and line meet, their y values are equal); the guided question is the original question."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:f49780067a18ffc82446a13bf7c24f2f251ebc630293cc135b3b3877d8bcba9b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:1a05b45a88316c864c0350bde48dfb13d1f7dd24576b2e293068ac0e872e742f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T01:33:31.322Z",
+     "reviewerSession": "session_014AeEbTehFGxjpYD9sxKkbK"
     }
    ]
   },
@@ -15950,15 +16225,18 @@
     },
     {
      "contentHash": "sha256:285f103aef2084f0b153205e9b6332277f630e4cf2c43cdc673443a75f59fe03",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.279Z",
-      "note": "content changed: the decision on sha256:0f99e3bd87f0 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T01:33:33.951Z",
+      "note": "Maths correct: 2x² − 6x − 8 = 0 is 2x² = 6x + 8, line y = 6x + 8; slip y = −6x − 8; guided y = −6x − 5; check x² − x + 6 = 0 gives y = x − 6 (B), and the no-sign-change slip gives y = −x + 6, option A, so it is caught. Fault (standard 3): only 'Not …, but …': it never writes the step 2x² − 6x − 8 = 0 → 2x² = 6x + 8 (add 6x and 8 to both sides), nor why the line's x values solve the equation.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: 2x² − 6x − 8 = 0 is 2x² = 6x + 8, line y = 6x + 8; slip y = −6x − 8; guided y = −6x − 5; check x² − x + 6 = 0 gives y = x − 6 (B), and the no-sign-change slip gives y = −x + 6, option A, so it is caught. Fault (standard 3): only 'Not …, but …': it never writes the step 2x² − 6x − 8 = 0 → 2x² = 6x + 8 (add 6x and 8 to both sides), nor why the line's x values solve the equation."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -15966,7 +16244,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:412b0f26d8bd4a80fc93548c14afad8f10a0a5310b886d77ee54d49a5746b130"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:f9a0967595953a85ff2b955de38a631b021f1f24fbb1c45218abfb65de5c204d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T01:33:33.951Z",
+     "reviewerSession": "session_014AeEbTehFGxjpYD9sxKkbK"
     }
    ]
   },
@@ -15981,22 +16278,42 @@
    "revisions": [
     {
      "contentHash": "sha256:4ad5f46dc5bc06d6fdb020f98f7380a02bc01fe391c46d1ee528a110b10eee74",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.671Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T01:33:43.917Z",
+      "note": "Maths correct: x² + 3x − 4 = 0 is x² = −3x + 4; at x = 1 the curve gives 1, the line gives 1, and the quadratic gives 0, so the test holds; guided y = −3x + 5 (C); check x² + 6x + 9 = 0 gives y = −6x − 9 (C), and the no-sign-change slip gives y = 6x + 9, option D, so it is caught. Fault (standard 3): the lesson's idea, testing with x = 1, is never worked: the example only rearranges the equation and never puts x = 1 into the curve, the line and the quadratic; the rule 'a − (line value) = the quadratic at x = 1' is not explained (it holds because the quadratic is ax² − (mx + c)), and 'On the curve, y = a' uses a without saying it is the number in front of x².",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct: x² + 3x − 4 = 0 is x² = −3x + 4; at x = 1 the curve gives 1, the line gives 1, and the quadratic gives 0, so the test holds; guided y = −3x + 5 (C); check x² + 6x + 9 = 0 gives y = −6x − 9 (C), and the no-sign-change slip gives y = 6x + 9, option D, so it is caught. Fault (standard 3): the lesson's idea, testing with x = 1, is never worked: the example only rearranges the equation and never puts x = 1 into the curve, the line and the quadratic; the rule 'a − (line value) = the quadratic at x = 1' is not explained (it holds because the quadratic is ax² − (mx + c)), and 'On the curve, y = a' uses a without saying it is the number in front of x²."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a7ed9787894215ea69ce58244cda4acad11fff65ac7e90574e3e2cc14a16ef3f"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:cd1799fd8a9e76d86830f0c8d41f7393839a38b0c82357cbc4927095083b44be"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T01:33:43.917Z",
+     "reviewerSession": "session_014AeEbTehFGxjpYD9sxKkbK"
     }
    ]
   },
