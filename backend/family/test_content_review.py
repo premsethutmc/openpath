@@ -7,7 +7,7 @@ from unittest import mock
 
 from django.core.management import call_command
 
-from .content_review import items
+from .content_review import _corrected, items
 from .models import ContentDecision
 from .tests import FamilyTestCase
 
@@ -49,6 +49,20 @@ class ContentReviewTests(ReviewBase):
             if item.startswith(('curriculum:', 'recipe:', 'card:', 'help:')):
                 continue  # a release's hash is its own (checked by the release tests), a lesson's, card's or step help's is generated (teaching.v1.json): not in the repository registry
             self.assertEqual(meta['hash'], repo.get(item), item)
+
+    def test_repair_metadata_only_applies_to_the_original_screen(self):
+        lesson = {'id': 'worked_steps', 'screens': [{'text': ['old'], 'instance': 'old-id', 'math': ['old math']}]}
+        module = {'competency': 'unit', 'chapter': [], 'strategies': [lesson]}
+        example = {'instance': 'new-id', 'math': ['new math']}
+        widget = {'type': 'numberline'}
+        followups = {'slip': 'lost-sign', 'guided': 'g', 'check': 'c'}
+        correction = {'competency': 'unit', 'section': 'worked_steps', 'index': 0, 'original': 'old',
+                      'text': ['new'], 'example': example, 'widget': widget, 'followups': followups}
+        corrected = _corrected(module, [correction])['strategies'][0]
+        self.assertEqual(corrected['repairFollowups'], followups)
+        self.assertEqual(corrected['screens'], [{'text': ['new'], **example, 'widget': widget}])
+        changed = {**lesson, 'screens': [{'text': ['independently rewritten']}]}
+        self.assertEqual(_corrected({**module, 'strategies': [changed]}, [correction])['strategies'], [changed])
 
     def test_roles_workflow_and_history(self):
         fam = 'family:mmul'

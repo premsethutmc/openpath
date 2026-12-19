@@ -49,14 +49,24 @@ def _corrected(m, fixes):
     mine = {(c['section'], c['index']): c for c in fixes if c['competency'] == m['competency']}
     if not mine:
         return m
-    def fix(section):
-        def one(i, x):
-            c = mine.get((section, i))
-            return {**x, 'text': c['text']} if c and ' / '.join(x.get('text') or []) == c['original'] else x
-        return one
-    ch = fix('chapter')
-    return {**m, 'chapter': [ch(i, x) for i, x in enumerate(m['chapter'])],
-            'strategies': [{**s, 'screens': [fix(s['id'])(i, x) for i, x in enumerate(s['screens'])]} for s in m['strategies']]}
+    def matching(section, index, screen):
+        c = mine.get((section, index))
+        return c if c and ' / '.join(screen.get('text') or []) == c['original'] else None
+
+    def fix(section, index, screen):
+        c = matching(section, index, screen)
+        if c is None:
+            return screen
+        return {**screen, 'text': c['text'], **c.get('example', {}),
+                **({'widget': c['widget']} if c.get('widget') is not None else {})}
+
+    def strategy(s):
+        c = matching(s['id'], 0, s['screens'][0]) if s['screens'] else None
+        followups = {'repairFollowups': c['followups']} if c and c.get('followups') is not None else {}
+        return {**s, **followups, 'screens': [fix(s['id'], i, x) for i, x in enumerate(s['screens'])]}
+
+    return {**m, 'chapter': [fix('chapter', i, x) for i, x in enumerate(m['chapter'])],
+            'strategies': [strategy(s) for s in m['strategies']]}
 
 
 @lru_cache
