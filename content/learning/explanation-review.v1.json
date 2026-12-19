@@ -62236,15 +62236,18 @@
     },
     {
      "contentHash": "sha256:8dba7a5fa3e5d960269677f3b5af2c400f21d732746019d0d98320b004016388",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-01T09:08:59.639Z",
-      "note": "content changed: the decision on sha256:29d21654daf5 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T10:38:45.348Z",
+      "note": "Maths correct (46 × 3 = 138, 139 − 138 = 1; guided 213 − 5 × 42 = 3; check 17 − 8 = 1; giving the quotient 2 is caught). Faults: (standard 5) 'does not change the class mod 3' uses 'class', which is never explained; (standard 3) the title promises adding the modulus but only taking away is shown (adding is what a negative number needs), and the step '139 − (138) = 1' is written with a stray bracket.",
+      "ref": "92ae05a119540242b90038519bb686647aa0388e"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (46 × 3 = 138, 139 − 138 = 1; guided 213 − 5 × 42 = 3; check 17 − 8 = 1; giving the quotient 2 is caught). Faults: (standard 5) 'does not change the class mod 3' uses 'class', which is never explained; (standard 3) the title promises adding the modulus but only taking away is shown (adding is what a negative number needs), and the step '139 − (138) = 1' is written with a stray bracket."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -62252,7 +62255,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "92ae05a119540242b90038519bb686647aa0388e"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:0d072148eb3c42d7c36bf1bb687d100ab647227cf69323dbebd3a11c5b21ca8f"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbWYkei9KAC3yLAqSfb",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:f29a7dcbf5450e94cf0c4855e88e50fea898111acf2690ead77e60baab9b911f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T10:38:45.348Z",
+     "reviewerSession": "session_014AeEbVzgabh4btNoSep6wX"
     }
    ]
   },
@@ -62428,15 +62450,18 @@
     },
     {
      "contentHash": "sha256:5b01a4f7eda1f2e879b91e4b7458e9b7d2307b83d990b92bc7543b0f952daea1",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-02T15:06:41.527Z",
-      "note": "content changed: the decision on sha256:3cec382c27b4 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T10:38:59.758Z",
+      "note": "Maths correct (91 − 9 × 10 = 1; check 19 − 10 = 9). Faults: (standard 5) the screen is a list of skill names ('Divide multi-digit numbers; Multiply multi-digit numbers') with advice for a teacher ('If a step is slow, practise that skill first'), not teaching for a child; (standard 3) no worked example; (standard 4) the guided question is the original question itself.",
+      "ref": "674c9fe4ac89dc707ce8774669016848ebfaa5cf"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (91 − 9 × 10 = 1; check 19 − 10 = 9). Faults: (standard 5) the screen is a list of skill names ('Divide multi-digit numbers; Multiply multi-digit numbers') with advice for a teacher ('If a step is slow, practise that skill first'), not teaching for a child; (standard 3) no worked example; (standard 4) the guided question is the original question itself."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -62444,7 +62469,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "674c9fe4ac89dc707ce8774669016848ebfaa5cf"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:cc5048f937506905eb5fd3cd0904d47988d7ab9e7612bcebfa9be192f431fa5f"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbWYkei9KAC3yLAqSfb",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:c998e0ed0b7dc336ddff64d042491251cc025123a29d5c6d331882acae1bfbd1"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T10:38:59.758Z",
+     "reviewerSession": "session_014AeEbVzgabh4btNoSep6wX"
     }
    ]
   },
@@ -62490,15 +62534,18 @@
     },
     {
      "contentHash": "sha256:0edac40ad6950d891602c0753c4c7b80575c4e440541f5c6409923fbe32f5c83",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-01T09:08:59.639Z",
-      "note": "content changed: the decision on sha256:a8a5e2d004ef (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T10:39:02.514Z",
+      "note": "Maths correct (8 × 9 = 72, 73 − 72 = 1; guided 138 − 7 × 19 = 5; check 193 − 9 × 21 = 4, option A; the quotient 21 is option D, so caught). Faults: (standard 5) 'lands on the residue' uses 'residue', never explained (the question asks for the least non-negative r); (standard 3) the clock idea is never used in the worked example: it does not say 73 steps on a 9-hour clock is 8 full turns (72 steps) and 1 more step, so the picture and the method stay unconnected.",
+      "ref": "92ae05a119540242b90038519bb686647aa0388e"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (8 × 9 = 72, 73 − 72 = 1; guided 138 − 7 × 19 = 5; check 193 − 9 × 21 = 4, option A; the quotient 21 is option D, so caught). Faults: (standard 5) 'lands on the residue' uses 'residue', never explained (the question asks for the least non-negative r); (standard 3) the clock idea is never used in the worked example: it does not say 73 steps on a 9-hour clock is 8 full turns (72 steps) and 1 more step, so the picture and the method stay unconnected."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -62506,7 +62553,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "92ae05a119540242b90038519bb686647aa0388e"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:dd616bc1cb97fc049c8db9d03d516c934ce48a94c28209331b2196ca2b442d75"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbWYkei9KAC3yLAqSfb",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:32da2dbd8379eb108acac023d41aeca74a3b4f8cbea1accdfab7ab7215580b98"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T10:39:02.514Z",
+     "reviewerSession": "session_014AeEbVzgabh4btNoSep6wX"
     }
    ]
   },
@@ -62536,15 +62602,18 @@
     },
     {
      "contentHash": "sha256:d3b0c4a2b5c655b7d52039fdb00be48ecdd68433fce8484a1d652adcafd8ddf0",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.317Z",
-      "note": "content changed: the decision on sha256:4a13de34304f (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T10:39:04.829Z",
+      "note": "Maths correct (73 = 9 × 8 + 1, quotient 9, remainder 1; guided 140 − 135 = 5; check 128 − 120 = 8, option B; the quotient 10 is option A, so caught). Fault (standard 3): no correct working is shown, only 'Not 9, but 1': it never writes 73 = 8 × 9 + 1 or 73 − 72 = 1.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (73 = 9 × 8 + 1, quotient 9, remainder 1; guided 140 − 135 = 5; check 128 − 120 = 8, option B; the quotient 10 is option A, so caught). Fault (standard 3): no correct working is shown, only 'Not 9, but 1': it never writes 73 = 8 × 9 + 1 or 73 − 72 = 1."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -62552,7 +62621,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:34e0c257d83048aee9e4e76049efe938b66a838ea156d7211b0a5555a3d232d3"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:40f78a15a6e1f2451a0693b99e55ed9356690a58f0a47c91fb6c13a5c4ea4098"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T10:39:04.829Z",
+     "reviewerSession": "session_014AeEbVzgabh4btNoSep6wX"
     }
    ]
   },
@@ -70440,23 +70527,43 @@
     },
     {
      "contentHash": "sha256:d130857c266daf2b1a74cd68871a2af07872c4ab87335c55f78d3d1ed7988e98",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-30T19:54:41.530Z",
-      "note": "content changed: the decision on sha256:5ae2e85ccc0e (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T10:39:17.290Z",
+      "note": "All numbers recomputed: dividend on one share 8% of ₹50 = ₹4; income 190 × ₹4 = ₹760; table widget (face ₹50, market ₹40, dividend ₹4) matches. Guided investment 470 × ₹200 = ₹94000 (the investment rule is on the screen). Check 8% of ₹10 = ₹0.80, 320 × ₹0.80 = ₹256; taking 8% of the market value ₹12 gives ₹307.20, so the face-value step is tested; fresh numbers. Steps in order; Class 10 language; table widget, no own drawing.",
+      "ref": "f2429bb18d785d57d39d3e660bd8e88e8fbcec3f"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:5ae2e85ccc0e4ed261b289ea92b175b318bfe44602e920286ac4a9359a78e924",
      "authorship": {
       "author": "Claude",
       "commit": "f2429bb18d785d57d39d3e660bd8e88e8fbcec3f"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:026171a85ce5656721f7d84455bacf7ad63f1cf4bbb261254c49b1f7092d6867"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbXv5KQcppsmiVBA7Jx"
+      ],
+      "complete": true,
+      "digest": "sha256:f00bbb9d9dbd29c0615b1eab134c3607d3413ba20c1f71d59c430521b64e058d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T10:39:17.290Z",
+     "reviewerSession": "session_014AeEbVzgabh4btNoSep6wX",
+     "approvalDigest": "sha256:ae4269eb311c76479d10f120f820c3eb0a1c2593825ad2474cd144beb5c90ccc"
     }
    ]
   },
@@ -74130,15 +74237,18 @@
     },
     {
      "contentHash": "sha256:265e3ed048d296ffff2afe6f61b8260da57bf0558e9a757663626cfe86eb6b30",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-02T15:06:41.777Z",
-      "note": "content changed: the decision on sha256:5a2ee820795e (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T10:39:59.025Z",
+      "note": "Maths checked (32/19 − 13/19 = 1; spinner A ∩ B = ∅, A ∪ B = {2, 5, 6, 7}; balls A ∪ B = {1–4, 7–12}; three events 32/27 − 14/27 + 1/9 = 7/9). Faults: (standard 4) no guided or check question (both 'not found'); (standard 2/3) the first worked example stops at '32/19 − 13/19' and never gives the answer 19/19 = 1; four ideas on one page with no practice; teaching contract not checked.",
+      "ref": "674c9fe4ac89dc707ce8774669016848ebfaa5cf"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths checked (32/19 − 13/19 = 1; spinner A ∩ B = ∅, A ∪ B = {2, 5, 6, 7}; balls A ∪ B = {1–4, 7–12}; three events 32/27 − 14/27 + 1/9 = 7/9). Faults: (standard 4) no guided or check question (both 'not found'); (standard 2/3) the first worked example stops at '32/19 − 13/19' and never gives the answer 19/19 = 1; four ideas on one page with no practice; teaching contract not checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -74146,7 +74256,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "674c9fe4ac89dc707ce8774669016848ebfaa5cf"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:1db29d37e392864249d87a991c78ab706ef15c2bb1a04f95008b682269c0d3c9"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbWYkei9KAC3yLAqSfb",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:d91469f704808c535a0d8f162e11ef918722e4895b14479fa29c9027adcc0ec1"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T10:39:59.025Z",
+     "reviewerSession": "session_014AeEbVzgabh4btNoSep6wX"
     }
    ]
   },
@@ -74176,15 +74305,18 @@
     },
     {
      "contentHash": "sha256:f48f09b9e29b8b292a364eea01b1faea9487225d9c85db5bfc3898d296a3ee80",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.688Z",
-      "note": "content changed: the decision on sha256:cc0f750f1de5 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T10:40:01.466Z",
+      "note": "Maths correct (union 6/14 + 7/14 − 4/14 = 9/14, neither 5/14; slip 1 − 6/14 − 7/14 = 1/14; guided 6/19; check 14/28 + 20/28 − 13/28 = 3/4, option D). Faults: (standard 3) no correct working, only 'Not 1/14, but 5/14'; (standard 4) the warned slip is about 'neither' (1 − P(A) − P(B)), but the check asks for P(A ∪ B), where that slip cannot happen.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (union 6/14 + 7/14 − 4/14 = 9/14, neither 5/14; slip 1 − 6/14 − 7/14 = 1/14; guided 6/19; check 14/28 + 20/28 − 13/28 = 3/4, option D). Faults: (standard 3) no correct working, only 'Not 1/14, but 5/14'; (standard 4) the warned slip is about 'neither' (1 − P(A) − P(B)), but the check asks for P(A ∪ B), where that slip cannot happen."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -74192,7 +74324,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:718d4f62ddc8c5a5f2d762624dc3fa13208081e6268451593d5938f27ac643cb"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:696bb9dd7d9d2c8aae269f13de1adad1fd299f0c311abf0c2a26c5771552b5e5"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T10:40:01.466Z",
+     "reviewerSession": "session_014AeEbVzgabh4btNoSep6wX"
     }
    ]
   },
@@ -82462,22 +82612,42 @@
    "revisions": [
     {
      "contentHash": "sha256:e9d4de712d4507dc64836479039cbf61797d0d05cd57c0712472239434ac69cb",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.675Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T10:40:03.486Z",
+      "note": "Maths correct (1 + 3 + … + 57 has 29 terms, 29² = 841; adding 1 to 57 gives 1653; guided 23² = 529; check 18 × 19 ÷ 2 = 171, option D). Faults: (standard 3) no working, only 'Not 1653, but 841' (never counts the 29 odd numbers or uses n²); (standard 4) the check adds all numbers 1 to 18, so the warned slip (adding all numbers instead of the odd ones) cannot happen in it.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (1 + 3 + … + 57 has 29 terms, 29² = 841; adding 1 to 57 gives 1653; guided 23² = 529; check 18 × 19 ÷ 2 = 171, option D). Faults: (standard 3) no working, only 'Not 1653, but 841' (never counts the 29 odd numbers or uses n²); (standard 4) the check adds all numbers 1 to 18, so the warned slip (adding all numbers instead of the odd ones) cannot happen in it."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:de69eb25aa45e7ae6adea32f2aad71582adcedf3958d83c7f82dc776d303e02e"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:91da535ffe2e5a6169ab7d0c2d11bf8e99134e85b893d1cce204f7c0f6c30bf6"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T10:40:03.486Z",
+     "reviewerSession": "session_014AeEbVzgabh4btNoSep6wX"
     }
    ]
   },
@@ -83594,15 +83764,18 @@
     },
     {
      "contentHash": "sha256:0e9caf0e0e690cf824b2c46b1a02389f758818c572d578e7998c1b8480f6693a",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.387Z",
-      "note": "content changed: the decision on sha256:ec001237508c (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T10:40:05.771Z",
+      "note": "Maths correct (2 × 3 × 2 = 12, adding gives 7; guided 3 × 4 = 12; check 3 × 2 × 3 = 18, option A; adding gives 8, option D, so caught). Fault (standard 3): the reason is given but the correct working is not: the screen never writes n(A) × n(B) × n(C) = 2 × 3 × 2 = 12, only 'Not 7, but 12'.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (2 × 3 × 2 = 12, adding gives 7; guided 3 × 4 = 12; check 3 × 2 × 3 = 18, option A; adding gives 8, option D, so caught). Fault (standard 3): the reason is given but the correct working is not: the screen never writes n(A) × n(B) × n(C) = 2 × 3 × 2 = 12, only 'Not 7, but 12'."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -83610,7 +83783,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:f4cdcddd7698dd7ad0a2ed2aa2b2df2f46a7383d16dad7cdffa9e61fd6bb0c21"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:3115c660833a42e5c313d624629a159fcd955b1406b4fcb6b0e41961025ef426"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T10:40:05.771Z",
+     "reviewerSession": "session_014AeEbVzgabh4btNoSep6wX"
     }
    ]
   },
@@ -83731,15 +83922,18 @@
     },
     {
      "contentHash": "sha256:ff1eeb620065d8b2a7cf1533efdd330905f1715a2ded8eb21d72f16157fc7f79",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-22T11:04:36.948Z",
-      "note": "content changed: the decision on sha256:b19eeec6dbe9 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T10:40:07.742Z",
+      "note": "Classification correct (−x² − 1 is not one-one since f(1) = f(−1) = −2, and not onto ℝ since every output is ≤ −1). Faults: (standard 4) no guided or check question (both 'not found'); (standard 3) the steps state the conclusions without the reasons (no pair of inputs with the same output, no output that is never reached); teaching contract not checked.",
+      "ref": "bb7b093a62ee80d43650d97a0e23d1b4701750d8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Classification correct (−x² − 1 is not one-one since f(1) = f(−1) = −2, and not onto ℝ since every output is ≤ −1). Faults: (standard 4) no guided or check question (both 'not found'); (standard 3) the steps state the conclusions without the reasons (no pair of inputs with the same output, no output that is never reached); teaching contract not checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -83747,7 +83941,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "bb7b093a62ee80d43650d97a0e23d1b4701750d8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:0e037f15d987b3da9cc53427c40a09f28821bc5386411538e8440021a0db08e0"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:9a6017d3bd416d13762019bb9e972f178da69aa3763d270dded8885dd7e11fa8"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T10:40:07.742Z",
+     "reviewerSession": "session_014AeEbVzgabh4btNoSep6wX"
     }
    ]
   },
@@ -83900,15 +84112,18 @@
     },
     {
      "contentHash": "sha256:9f142f4c4251af233d152f7e550442af1f7ca342a7e3e70b571d9d0b141e9ec8",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.472Z",
-      "note": "content changed: the decision on sha256:aaa8652f7b1e (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T10:40:10.204Z",
+      "note": "Classification correct (2x² − 3 on ℝ → [−3, ∞): onto, not one-one as f(−1) = f(1) = −1; guided −x + 2 and check 2x − 1 both bijective, option A). Faults: (standard 4) the warned slip is assuming a square is never onto, but the check is a straight line with no square, and it is the guided question with new numbers and the same answer, so it is neither fresh nor catches the slip; (standard 3) it does not show why every y ≥ −3 is reached (x = √((y + 3)/2)).",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Classification correct (2x² − 3 on ℝ → [−3, ∞): onto, not one-one as f(−1) = f(1) = −1; guided −x + 2 and check 2x − 1 both bijective, option A). Faults: (standard 4) the warned slip is assuming a square is never onto, but the check is a straight line with no square, and it is the guided question with new numbers and the same answer, so it is neither fresh nor catches the slip; (standard 3) it does not show why every y ≥ −3 is reached (x = √((y + 3)/2))."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -83916,7 +84131,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:98d731ad7365e8ab51b4a44db56f5dccd092d4110769ff65ca7046322eead35f"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:32febc14c285ff5991958b9594853c991b18bf20ad5ed9e814f942e3cdc43f93"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T10:40:10.204Z",
+     "reviewerSession": "session_014AeEbVzgabh4btNoSep6wX"
     }
    ]
   },
@@ -85096,22 +85330,42 @@
    "revisions": [
     {
      "contentHash": "sha256:95b47a2fe678dbf3fe5e23793e210b15671dc63c42a251c5bbd4aa13e4f50ac2",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:18.214Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T10:40:12.461Z",
+      "note": "Maths correct (guided N = 27, Σfx = 438, Σfx² = 7332, σ² = 7332/27 − (438/27)² = 680/81; check N = 15, x̄ = 23.2, 556 − 538.24 = 17.76). Faults: (standard 5) the screen is a list of skill names ('Calculate grouped mean median and mode') with advice for a teacher ('If a step is slow, practise that skill first'), not teaching for a child; (standard 3) no worked example; (standard 4) the guided question is the original question itself.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (guided N = 27, Σfx = 438, Σfx² = 7332, σ² = 7332/27 − (438/27)² = 680/81; check N = 15, x̄ = 23.2, 556 − 538.24 = 17.76). Faults: (standard 5) the screen is a list of skill names ('Calculate grouped mean median and mode') with advice for a teacher ('If a step is slow, practise that skill first'), not teaching for a child; (standard 3) no worked example; (standard 4) the guided question is the original question itself."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:990be7d0c352c8b1c6c8d8d117bdd986027b6f4479148f1a77c1ee6a530346b8"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:ca06975cdc5d8591b853034e0249e0f259c28795c32a135ba1bdc6fb6d2c5f98"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T10:40:12.461Z",
+     "reviewerSession": "session_014AeEbVzgabh4btNoSep6wX"
     }
    ]
   },
@@ -85141,15 +85395,18 @@
     },
     {
      "contentHash": "sha256:1d03fe0f2f2fdb8e211c32f64cc085ef17b471b72bd579586d1da97fd3e70527",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.698Z",
-      "note": "content changed: the decision on sha256:316d147c0811 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T10:40:14.987Z",
+      "note": "Maths correct (N = 21, Σfx = 380, Σfx² = 7950, σ² = (166950 − 144400)/441 = 22550/441; dividing by 20 gives 2255/42; check N = 20, x̄ = 6.4, 48.4 − 40.96 = 7.44, option C; dividing by 19 gives 744/95, option B, so caught). Fault (standard 3): no working at all, only 'Not 2255/42, but 22550/441': no N, mean or sum of squared deviations is shown.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (N = 21, Σfx = 380, Σfx² = 7950, σ² = (166950 − 144400)/441 = 22550/441; dividing by 20 gives 2255/42; check N = 20, x̄ = 6.4, 48.4 − 40.96 = 7.44, option C; dividing by 19 gives 744/95, option B, so caught). Fault (standard 3): no working at all, only 'Not 2255/42, but 22550/441': no N, mean or sum of squared deviations is shown."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -85157,7 +85414,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:320c53e8a1e0b621ddef5a83248598ab54587b5d631407c9f62809713788a0aa"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:0da63b73bb0240f5306d95c2e739cd38ab93b7b189bd62a9836b32410d5bb93d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T10:40:14.987Z",
+     "reviewerSession": "session_014AeEbVzgabh4btNoSep6wX"
     }
    ]
   },
@@ -87164,15 +87439,18 @@
     },
     {
      "contentHash": "sha256:a595fd0c5c597a20b96ea24b9b4173c34309be74f3104bd87efb16c452b76a94",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-01T03:47:42.063Z",
-      "note": "content changed: the decision on sha256:bb7e95c03613 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T10:40:32.639Z",
+      "note": "Maths correct (n = 40; cumulative 3, 15, 24, 29, 40; position 20 in 60–70: 60 + 5 ÷ 9 × 10 = 65.56 = 590/9). Faults: (standard 4) no guided or check question (both 'not found'); (standard 1/3) the lesson is about reading a less-than ogive but shows no ogive, only a table and the formula; teaching contract not checked.",
+      "ref": "c6fada74cdcb82b31297b5124bfb3baad3761782"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (n = 40; cumulative 3, 15, 24, 29, 40; position 20 in 60–70: 60 + 5 ÷ 9 × 10 = 65.56 = 590/9). Faults: (standard 4) no guided or check question (both 'not found'); (standard 1/3) the lesson is about reading a less-than ogive but shows no ogive, only a table and the formula; teaching contract not checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -87180,7 +87458,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "c6fada74cdcb82b31297b5124bfb3baad3761782"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c495ed69e28be2b2e2f5cbff42e552ecb3ca6087e84df84e60b17e5fe9951e5f"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbXv5KQcppsmiVBA7Jx"
+      ],
+      "complete": true,
+      "digest": "sha256:24cafe41c3b1ea7560d265125fe792974222e6e28cadda82067c8b08f1eb544d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T10:40:32.639Z",
+     "reviewerSession": "session_014AeEbVzgabh4btNoSep6wX"
     }
    ]
   },
@@ -87195,22 +87491,41 @@
    "revisions": [
     {
      "contentHash": "sha256:be54b2768b74380deee446b9ff64944a6e52b46969918408557905abda92b060",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-29T19:26:16.150Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-19T10:40:35.339Z",
+      "note": "Maths correct (guided n = 36, position 27 is the cumulative 27 at 50, Q3 = 50; check Q1 = 20 + 7 ÷ 12 × 10, Q3 = 50 + 1 ÷ 11 × 10, IQR = 1655/66). Faults: (standard 5) the screen is a list of skill names ('Use multiplication facts') with advice for a teacher ('If a step is slow, practise that skill first'), not teaching for a child; (standard 3) no worked example of the formula; (standard 4) the guided question is the original question itself.",
+      "ref": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (guided n = 36, position 27 is the cumulative 27 at 50, Q3 = 50; check Q1 = 20 + 7 ÷ 12 × 10, Q3 = 50 + 1 ÷ 11 × 10, IQR = 1655/66). Faults: (standard 5) the screen is a list of skill names ('Use multiplication facts') with advice for a teacher ('If a step is slow, practise that skill first'), not teaching for a child; (standard 3) no worked example of the formula; (standard 4) the guided question is the original question itself."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "45443e32aacad3259103c43daddd5b8cba7d3c2c"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:69391d05f4c577c978c97aef5b09ca801a4a747c25dc4b889b8a0fb546db1008"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTiGoqfwHKu2Rh27et"
+      ],
+      "complete": true,
+      "digest": "sha256:c1f78e0b8485d1ba25fcbbdd3ccf935483978601e3d74fb86905503d110450f9"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-19T10:40:35.339Z",
+     "reviewerSession": "session_014AeEbVzgabh4btNoSep6wX"
     }
    ]
   },
