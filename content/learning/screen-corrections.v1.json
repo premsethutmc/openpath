@@ -1518,13 +1518,12 @@
    "index": 0,
    "original": "Change any subtraction into adding the opposite. Same signs: add the sizes and keep the sign. Different signs: subtract the sizes and take the sign of the larger size.",
    "text": [
-    "For 26 − (−25), start at 26. Adding a negative moves left, but we are subtracting a negative, so go the opposite way: move 25 places right.",
-    "Rewrite the subtraction as adding the opposite: 26 − (−25) = 26 + 25 = 51.",
-    "If you move left, you have added −25 instead of subtracting it. Keep the outer subtraction sign and the inner number sign separate."
+    "For (−17) + (−7), start at −17. Adding −7 means moving 7 places left, not right.",
+    "Both numbers are negative. Add their absolute values: 17 + 7 = 24. Keep the minus sign: (−17) + (−7) = −24. Two minus signs make a positive product, not a positive sum.",
+    "For different signs, subtract the smaller absolute value from the larger absolute value. Keep the sign of the number with the larger absolute value. If the absolute values are equal, the sum is zero.",
+    "Subtracting a negative is a different case: it means adding its opposite. Use the separate subtraction lesson for that case."
    ],
-   "example": { "instance": "gen:aiint:26,-25,1", "math": ["26 − (−25) = 26 + 25", "26 + 25 = 51"] },
-   "widget": { "type": "numberline", "from": 26, "to": 51, "step": 5, "marks": [26, 51], "jumps": [[26, 51]] },
-   "followups": { "slip": "minus-negative-as-minus", "guided": "gen:aiint:-31,-23,1", "check": "gen:aiint:40,-11,1" },
+   "followups": { "slip": "negatives-make-positive", "guided": "gen:aiint:-11,-38,0", "check": "gen:aiint:-14,-40,0" },
    "problem": "No intermediate step (17 + 7 = 24) and no example of subtraction rewritten as adding the opposite.",
    "severity": "medium"
   },

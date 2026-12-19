@@ -8,7 +8,7 @@ import { teachingEligibility } from "../../../packages/learning/src/teaching-con
 
 test("revised arithmetic screens and follow-ups expose the slip", () => {
   for (const [name, method, guidedWrong, checkWrong] of [
-    ["integer-add", "worked_steps", [-54], [29]],
+    ["integer-add", "worked_steps", [49], [54]],
     ["integer-multiply", "worked_steps", [30, -30, 12], [58, -58, 38]],
     ["integer-multiply", "number_line", [44, -44, 28], [50, -50, 22]],
     ["division-remainders", "worked_steps", [5], [12]],
@@ -24,8 +24,8 @@ test("revised arithmetic screens and follow-ups expose the slip", () => {
       let wrong: number[];
       if (name === "integer-add") {
         const [a, b, op] = p.params;
-        assert.ok(op === 1 && b < 0);
-        wrong = [a + b];
+        assert.ok(op === 0 && a < 0 && b < 0);
+        wrong = [-(a + b)];
       } else if (name === "integer-multiply") {
         const [mode, a, b, c, d] = p.params;
         const first = a * b, second = mode === 0 ? c * d : -(c / d);
@@ -118,8 +118,8 @@ test("a bound alternative is offered on the observed slip but cannot displace th
     r.attempts.push({ id: "answer", at, session, questionId, response, activity: "diagnostic", hints: 0, solution: false, competency: m.competency, n: 1 });
     return orderStrategies(m, diagnose(m, r.attempts), r).map(s => s.id);
   };
-  assert.ok(order("integer-add", "gen:aiint:-6,-21,1", "-27").includes("worked_steps"));
-  assert.ok(!order("integer-add", "gen:aiint:-6,-21,1", "0").includes("worked_steps"));
+  assert.ok(order("integer-add", "gen:aiint:-6,-21,0", "27").includes("worked_steps"));
+  assert.ok(!order("integer-add", "gen:aiint:-6,-21,0", "0").includes("worked_steps"));
   const sign = order("integer-multiply", "gen:aiintx:1,6,-8,30,-3", "-58");
   assert.ok(sign.includes("sign_table"));
   assert.ok(!sign.includes("worked_steps") && !sign.includes("number_line"));
@@ -136,9 +136,9 @@ test("a guided answer and one unguided check do not verify arithmetic repair", a
   const common = { session, competency: m.competency, n: 1, solution: false };
   r.teaching.push({ at: taught, competency: m.competency, rule: m.competency, strategy: s.id, session, explanation: `${m.competency}#${s.id}@${contentHash(m.competency, s)}` });
   r.attempts.push(
-    { ...common, id: "diagnosis", at: first, questionId: "gen:aiint:-6,-21,1", response: "-27", activity: "diagnostic", hints: 0, credit: false },
-    { ...common, id: "guided", at: "2026-12-19T00:02:00Z", questionId: s.repairFollowups!.guided, response: "-8", activity: "guided", hints: 1, credit: true },
-    { ...common, id: "first-check", at: "2026-12-19T00:03:00Z", questionId: s.repairFollowups!.check, response: "51", activity: "check", hints: 0, credit: true },
+    { ...common, id: "diagnosis", at: first, questionId: "gen:aiint:-6,-21,0", response: "27", activity: "diagnostic", hints: 0, credit: false },
+    { ...common, id: "guided", at: "2026-12-19T00:02:00Z", questionId: s.repairFollowups!.guided, response: "-49", activity: "guided", hints: 1, credit: true },
+    { ...common, id: "first-check", at: "2026-12-19T00:03:00Z", questionId: s.repairFollowups!.check, response: "-54", activity: "check", hints: 0, credit: true },
   );
   const { probeReading } = await import("../../../packages/learning/src/reasoning");
   const slip = s.repairFollowups!.slip;
@@ -154,7 +154,7 @@ test("a guided answer and one unguided check do not verify arithmetic repair", a
   assert.equal(verifiedArithmeticSupport("gen:apinvv:2,5,3,-5,5", m.competency, r, first, taught, deps), false);
   r.attempts.push({ ...common, id: "unrelated-check", at: "2026-12-19T00:04:00Z", questionId: "gen:aiint:-38,35,1", response: "-73", activity: "check", hints: 0, credit: true });
   assert.equal(verifiedArithmeticSupport("gen:apinvv:2,5,3,-5,5", m.competency, r, first, taught, deps), false);
-  r.attempts.push({ ...common, id: "second-fresh-check", at: "2026-12-19T00:05:00Z", questionId: "gen:aiint:-14,-40,1", response: "26", activity: "check", hints: 0, credit: true });
+  r.attempts.push({ ...common, id: "second-fresh-check", at: "2026-12-19T00:05:00Z", questionId: "gen:aiint:-24,-2,0", response: "-26", activity: "check", hints: 0, credit: true });
   assert.equal(verifiedArithmeticSupport("gen:apinvv:2,5,3,-5,5", m.competency, r, first, taught, deps), true);
 });
 
