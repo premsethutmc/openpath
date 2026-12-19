@@ -10,6 +10,7 @@ import { workedStepSkill } from "../step-check";
 import type { Bug, Def, Step, Value } from "../family-kit";
 import { gcd, near, par, fmt, simpson } from "../family-kit";
 import { stepModel } from "../step-model";
+import { AMREC_WORKING } from "../recurring-working";
 
 const none = () => null;
 const NAMES = ["Anu", "Ravi", "Meena", "Arjun", "Kavya", "Imran", "Divya", "Karthik", "Lakshmi", "Selvi", "Farhan", "Priya"];
@@ -1835,6 +1836,8 @@ export const B13: Def[] = [
     teach: {
       idea: "A recurring decimal is rational: multiplying by a power of 10 shifts the repeating part, and subtracting makes the endless tail cancel.",
       method: "Let x be the number. Multiply by 10 for one repeating digit, by 100 for two, and subtract so the repeating tails cancel; then divide and simplify.",
+      // recurring-working@1: every step written out and checked exactly (two-digit blocks; the others keep the template)
+      working: AMREC_WORKING,
       alternatives: [{
         id: "nines", title: "The nines rule", kind: "procedural", text: ["0.ddd… = d/9 and 0.ababab… = ab/99.", "If one digit comes before the repeat, as in 0.2777…, use (27 − 2)/90."],
         // stage 2: the rule applied to the question's own decimal

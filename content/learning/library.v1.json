@@ -62314,17 +62314,64 @@
      "needs": [],
      "screens": [
       {
-       "title": "The method",
+       "title": "Every step",
        "text": [
-        "Let x be the number. Multiply by 10 for one repeating digit, by 100 for two, and subtract so the repeating tails cancel. Then divide and simplify."
+        "Call the number x. Multiply it so that one whole repeating block moves in front of the point, then subtract x: the endless tails cancel and only whole numbers are left."
        ],
        "math": [
         "Write 2.474747… (the block 47 repeats for ever) as a fraction p/q.",
-        "Multiply by 100 and subtract: 100x − x removes the repeating block: 99x = 245",
-        "Divide: 245 ÷ 99 = 245/99"
+        "Let x = 2.474747…",
+        "100x = 247.474747…",
+        "100x − x = 247.474747… − 2.474747…",
+        "99x = 247 − 2 = 245",
+        "x = 245/99",
+        "245 = 5 × 7 × 7 and 99 = 3 × 3 × 11 share no factor, so 245/99 is in lowest terms"
+       ],
+       "why": [
+        "Call the number x. The block 47 repeats for ever.",
+        "The block 47 has 2 digits, so multiply by 100: the point moves 2 places and one whole block jumps in front of it.",
+        "Line the two numbers up: after the point both tails are the same, block under block, so subtracting removes the endless tail.",
+        "100x − x is 99x, and only the whole numbers are left on the right.",
+        "Divide both sides by 99.",
+        "A fraction is in lowest terms when the top and bottom share no factor."
        ],
        "role": "worked-example",
-       "instance": "gen:amrec:1,2,47"
+       "instance": "gen:amrec:1,2,47",
+       "working": {
+        "lesson": "worked_steps",
+        "part": 0
+       }
+      },
+      {
+       "title": "Why 100, and not 10",
+       "text": [
+        "A block of 2 digits needs 100: the point moves 2 places, so the tails line up block under block. Multiplying by 10 moves it only 1 place."
+       ],
+       "math": [
+        "Write 2.474747… (the block 47 repeats for ever) as a fraction p/q.",
+        "10x = 24.747474…: its tail 0.747474… is not the tail 0.474747… of x, so 10x − x = 22.272727… still goes on for ever",
+        "Let y = 2.030303…",
+        "100y = 203.030303…",
+        "100y − y = 203.030303… − 2.030303…",
+        "99y = 203 − 2 = 201",
+        "y = 201/99 = 67/33",
+        "201 and 99 share the factor 3: 201 ÷ 3 = 67 and 99 ÷ 3 = 33, so 201/99 = 67/33"
+       ],
+       "why": [
+        "Multiplying by 10 moves the point only 1 place, which is not a whole block of 2: the tails do not line up and nothing cancels.",
+        "Call the number y. The block 03 repeats for ever.",
+        "The block 03 has 2 digits, so multiply by 100: the point moves 2 places and one whole block jumps in front of it.",
+        "Line the two numbers up: after the point both tails are the same, block under block, so subtracting removes the endless tail.",
+        "100y − y is 99y, and only the whole numbers are left on the right.",
+        "Divide both sides by 99.",
+        "Not every answer is already in lowest terms: when the top and bottom share a factor, divide both by it."
+       ],
+       "role": "worked-example",
+       "instance": "gen:amrec:1,2,47",
+       "working": {
+        "lesson": "worked_steps",
+        "part": 1
+       }
       }
      ],
      "guided": "gen:amrec:1,2,36",
@@ -62337,19 +62384,64 @@
      "needs": [],
      "screens": [
       {
-       "title": "The nines rule",
+       "title": "Multiply and subtract",
        "text": [
-        "A block of two digits repeats, so 0.3939… = 39/99.",
-        "2.3939… = 2 + 39/99 = 237/99 = 79/33."
+        "Start with the method that always works: call the number x, multiply by 100 and subtract."
        ],
        "math": [
         "Write 2.393939… (the block 39 repeats for ever) as a fraction p/q.",
-        "Multiply by 100 and subtract: 100x − x removes the repeating block: 99x = 237",
-        "Divide: 237 ÷ 99 = 79/33"
+        "Let x = 2.393939…",
+        "100x = 239.393939…",
+        "100x − x = 239.393939… − 2.393939…",
+        "99x = 239 − 2 = 237",
+        "x = 237/99 = 79/33"
+       ],
+       "why": [
+        "Call the number x. The block 39 repeats for ever.",
+        "The block 39 has 2 digits, so multiply by 100: the point moves 2 places and one whole block jumps in front of it.",
+        "Line the two numbers up: after the point both tails are the same, block under block, so subtracting removes the endless tail.",
+        "100x − x is 99x, and only the whole numbers are left on the right.",
+        "Divide both sides by 99."
        ],
        "role": "strategy",
        "instance": "gen:amrec:1,2,39",
-       "textFrom": "instance"
+       "working": {
+        "lesson": "nines",
+        "part": 0
+       }
+      },
+      {
+       "title": "Why the denominator is 99",
+       "text": [
+        "The same multiply-and-subtract on the repeating part alone shows where 99 comes from. Then the whole number is added back."
+       ],
+       "math": [
+        "Write 2.393939… (the block 39 repeats for ever) as a fraction p/q.",
+        "Let y = 0.393939…",
+        "100y = 39.393939…",
+        "100y − y = 39.393939… − 0.393939…",
+        "99y = 39 − 0 = 39",
+        "y = 39/99",
+        "2 + 39/99 = 198/99 + 39/99 = (198 + 39)/99 = 237/99",
+        "39/100 = 0.39 stops there; 0.393939… goes on, so 39/100 is too small",
+        "39/99 alone is 0.393939…, not 2.393939…: the whole number 2 must be added"
+       ],
+       "why": [
+        "Call the number y. The block 39 repeats for ever.",
+        "The block 39 has 2 digits, so multiply by 100: the point moves 2 places and one whole block jumps in front of it.",
+        "Line the two numbers up: after the point both tails are the same, block under block, so subtracting removes the endless tail.",
+        "100y − y is 99y, and only the whole numbers are left on the right.",
+        "Divide both sides by 99.",
+        "The whole number is a fraction over the same denominator, so the two parts add.",
+        "A denominator of 100 gives a decimal that stops; a repeating block of 2 digits needs 99.",
+        "The fraction for the repeating part is less than 1, so the whole number has to be added on."
+       ],
+       "role": "strategy",
+       "instance": "gen:amrec:1,2,39",
+       "working": {
+        "lesson": "nines",
+        "part": 1
+       }
       }
      ],
      "guided": "gen:amrec:1,2,38",
@@ -62362,16 +62454,55 @@
      "needs": [],
      "screens": [
       {
-       "role": "misconception",
-       "instance": "gen:amrec:1,2,46",
        "title": "A common wrong answer",
        "text": [
         "A question: “Write 2.464646… (the block 46 repeats for ever) as a fraction p/q.” A common wrong answer is 2.46.",
         "The decimal was cut off after two digits. A repeating block of two digits goes over 99, not 100."
        ],
        "math": [
-        "Not 2.46, but 244/99"
-       ]
+        "Write 2.464646… (the block 46 repeats for ever) as a fraction p/q.",
+        "2.46 = 246/100 = 123/50, but that is the decimal that stops at 2.46"
+       ],
+       "why": [
+        "Cutting the decimal off gives a different number: it stops, but the recurring one goes on for ever."
+       ],
+       "role": "misconception",
+       "instance": "gen:amrec:1,2,46",
+       "working": {
+        "lesson": "spot_the_mistake",
+        "part": 0
+       }
+      },
+      {
+       "title": "The right working",
+       "text": [
+        "Work out the repeating part with multiply-and-subtract, then add the whole number."
+       ],
+       "math": [
+        "Write 2.464646… (the block 46 repeats for ever) as a fraction p/q.",
+        "Let y = 0.464646…",
+        "100y = 46.464646…",
+        "100y − y = 46.464646… − 0.464646…",
+        "99y = 46 − 0 = 46",
+        "y = 46/99",
+        "2 + 46/99 = 198/99 + 46/99 = (198 + 46)/99 = 244/99",
+        "2.464646… − 2.46 = 0.00464646… = 23/4950, which is more than 0, so the recurring number is larger"
+       ],
+       "why": [
+        "Call the number y. The block 46 repeats for ever.",
+        "The block 46 has 2 digits, so multiply by 100: the point moves 2 places and one whole block jumps in front of it.",
+        "Line the two numbers up: after the point both tails are the same, block under block, so subtracting removes the endless tail.",
+        "100y − y is 99y, and only the whole numbers are left on the right.",
+        "Divide both sides by 99.",
+        "The whole number is a fraction over the same denominator, so the two parts add.",
+        "The recurring number keeps adding digits after the point, so it is bigger than the number that stops."
+       ],
+       "role": "misconception",
+       "instance": "gen:amrec:1,2,46",
+       "working": {
+        "lesson": "spot_the_mistake",
+        "part": 1
+       }
       }
      ],
      "guided": "gen:amrec:1,2,48",

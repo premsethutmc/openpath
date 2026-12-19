@@ -35,6 +35,7 @@ import { selectable } from "./question-status";
 import { FAMILY_VERSION } from "./spec";
 import { strategyScopeProblems } from "./teaching-presentation";
 import { CONNECTION_CONFIGS } from "./skill-connections";
+import { stepLine, stepWhy } from "./recurring-working";
 import grade7Scope from "../../../content/learning/teaching-scope-grade7.v1.json";
 import grade8Scope from "../../../content/learning/teaching-scope-grade8.v1.json";
 
@@ -360,17 +361,28 @@ export function fromTemplate(family: string, competency: string, version: string
     // picture-words@1: the lesson's picture stands beside the same words, so it is drawn the way they name it
     return w ? { widget: ((w as { type?: string }).type === "table" ? pictured(p.prompt, w as Visual) : w) as Screen["widget"] } : {};
   };
+  // recurring-working@1: a family that writes out (and checks) the whole working for a lesson's example shows it screen by
+  // screen, each line with its reason; the lesson's own practice and check questions are never used as an example in it
+  const working = (lesson: string, e: Problem, role: NonNullable<Screen["role"]>, guided: string, check: string, firstText?: string[]): Screen[] | null => {
+    const avoid = [guided, check].flatMap((id) => { const p = problemOf(id.replace(/:(mc|w)$/, "")); return p ? [p.params] : []; });
+    const ws = def.teach!.working?.screens(e.params, lesson, avoid);
+    if (!ws?.length) return null;
+    const asked = worked(e)[0];
+    return ws.map((w, part) => ({ title: w.title, text: part === 0 && firstText ? firstText : w.text, math: [asked, ...w.steps.map(stepLine)], why: w.steps.map(stepWhy), role, instance: e.id, working: { lesson, part } }));
+  };
+  const stepsGuided = take("practice", "typed"), stepsCheck = take("check", "typed");
   const strategies: Strategy[] = [
-    { id: "worked_steps", title: "Step by step", kind: "procedural", needs: probes, screens: [inst
+    { id: "worked_steps", title: "Step by step", kind: "procedural", needs: probes, screens: working("worked_steps", stepsEx, "worked-example", stepsGuided, stepsCheck) ?? [inst
       ? { title: `${inst(stepsEx.params).concept.title}, step by step`, text: inst(stepsEx.params).concept.text.slice(-1), math: worked(stepsEx), role: "worked-example", instance: stepsEx.id, textFrom: "instance" }
-      : { title: "The method", text: [def.teach.method], math: worked(stepsEx), ...vis(def.teach.visual, stepsEx), role: "worked-example", instance: stepsEx.id }], guided: take("practice", "typed"), check: take("check", "typed") },
+      : { title: "The method", text: [def.teach.method], math: worked(stepsEx), ...vis(def.teach.visual, stepsEx), role: "worked-example", instance: stepsEx.id }], guided: stepsGuided, check: stepsCheck },
   ];
   // template@2: the family's further ways of explaining, each with its own example (and picture)
   for (const alt of def.teach.alternatives ?? []) {
     const fits = (p: Problem) => !alt.applies || alt.applies(p.params);
     const e = ex(fits) ?? (fits(stepsEx) ? stepsEx : null);
     if (!e) continue; // no question this way of explaining is about: it is not paired with one it does not fit
-    strategies.push({ id: alt.id, title: alt.title, kind: alt.kind, needs: [], screens: [{ title: alt.title, text: alt.textFor ? alt.textFor(e.params) : alt.text, math: worked(e), ...vis(alt.visual, e), role: "strategy", instance: e.id, ...(alt.textFor ? { textFrom: "instance" as const } : {}) }], guided: take("practice", "typed"), check: take("check", strategies.length % 2 ? "mc" : "typed") });
+    const guided = take("practice", "typed"), check = take("check", strategies.length % 2 ? "mc" : "typed");
+    strategies.push({ id: alt.id, title: alt.title, kind: alt.kind, needs: [], screens: working(alt.id, e, "strategy", guided, check) ?? [{ title: alt.title, text: alt.textFor ? alt.textFor(e.params) : alt.text, math: worked(e), ...vis(alt.visual, e), role: "strategy", instance: e.id, ...(alt.textFor ? { textFrom: "instance" as const } : {}) }], guided, check });
   }
   if (mistakeEx) {
     const b = conceptual(mistakeEx)!;
@@ -378,7 +390,9 @@ export function fromTemplate(family: string, competency: string, version: string
     const opts = mistakeEx.type === "choice" ? (mistakeEx as { options?: string[] }).options : undefined;
     const wrong = opts && typeof b.predict === "number" && opts[b.predict] ? `“${opts[b.predict]}”` : minus(show(b.predict as number));
     const right = opts && opts["ABCD".indexOf(mistakeEx.answer)] ? `“${opts["ABCD".indexOf(mistakeEx.answer)]}”` : minus(mistakeEx.answer);
-    strategies.push({ id: "spot_the_mistake", title: "Spot the mistake", kind: b.kind === "conceptual" ? "conceptual" : "procedural", needs: [], screens: [{ role: "misconception", instance: mistakeEx.id, title: "A common wrong answer", text: [`A question: “${mistakeEx.prompt.replace(/ \((?:[^()]|\([^()]*\))*[.!?]\)$/, "")}” A common wrong answer is ${wrong}.`, b.says], math: [`Not ${wrong}, but ${right}`] }], guided: take("practice", "typed"), check: take("check", "mc") });
+    const said = [`A question: “${mistakeEx.prompt.replace(/ \((?:[^()]|\([^()]*\))*[.!?]\)$/, "")}” A common wrong answer is ${wrong}.`, b.says];
+    const guided = take("practice", "typed"), check = take("check", "mc");
+    strategies.push({ id: "spot_the_mistake", title: "Spot the mistake", kind: b.kind === "conceptual" ? "conceptual" : "procedural", needs: [], screens: working("spot_the_mistake", mistakeEx, "misconception", guided, check, said) ?? [{ role: "misconception", instance: mistakeEx.id, title: "A common wrong answer", text: said, math: [`Not ${wrong}, but ${right}`] }], guided, check });
   }
   if (uses.length)
     strategies.push({ id: "check_what_it_uses", title: "Check what it builds on", kind: "prerequisite", needs: [], screens: [{ role: "prerequisite", title: "What it uses", text: [`Each step builds on another skill: ${uses.join("; ")}. If a step is slow, practise that skill first.`, ...(WHOLE_LESSON.has(competency) ? [] : [`Then the method is: ${def.teach.method}`])] }], guided: take("practice", "typed"), check: take("check", "typed") });

@@ -69118,6 +69118,22 @@
      "reviewer": "Claude",
      "reviewedAt": "2026-12-18T16:08:48.558Z",
      "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv"
+    },
+    {
+     "contentHash": "sha256:001cafb9679ecc09f2c213a5bbbda3fdb3fedbcdc5d06f015cab4924d83b68a8",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-19T15:05:25.529Z",
+      "note": "content changed: the decision on sha256:3c7214806b60 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:3c7214806b60d920964d40922ede2979db512569d88899fe53312e4a725c1f63"
     }
    ]
   },
@@ -69168,6 +69184,22 @@
      "reviewer": "Claude",
      "reviewedAt": "2026-12-18T16:08:50.691Z",
      "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv"
+    },
+    {
+     "contentHash": "sha256:d60e5c59594a70e4faa7c95d70c1f72c87c5f84cd2166ee7474cd6833d7ad4f5",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-19T15:05:25.533Z",
+      "note": "content changed: the decision on sha256:9864f61e9b85 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:9864f61e9b85894109c58b9b9119227d65ea32408a46715cc159b71c288fabd7"
     }
    ]
   },
@@ -69235,6 +69267,22 @@
      "reviewer": "Claude",
      "reviewedAt": "2026-12-18T16:08:53.394Z",
      "reviewerSession": "session_014AeEbVRVZgCgbF2T69b8Lv"
+    },
+    {
+     "contentHash": "sha256:424af882c0edb82e7f333b45ba7f44d42bff0d30025656e79194312c81f5e6be",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-19T15:05:25.525Z",
+      "note": "content changed: the decision on sha256:806825945db3 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:806825945db3a2fd7eb1087ce4e82d93787a546367857e15cd153e36a169a8c7"
     }
    ]
   },
