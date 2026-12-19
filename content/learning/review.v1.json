@@ -55632,7 +55632,7 @@
    "competency": "MATH.number.division-remainders",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "b2796be0",
+   "contentHash": "1300d96e",
    "state": "draft",
    "history": [
     {
@@ -55769,6 +55769,14 @@
      "role": "engineer",
      "at": "2026-12-19T17:22:49.552Z",
      "contentHash": "b2796be0",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-19T18:37:26.163Z",
+     "contentHash": "1300d96e",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
