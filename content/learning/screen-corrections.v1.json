@@ -1462,8 +1462,8 @@
    "index": 0,
    "original": "Find the biggest multiple of the divisor that fits, then subtract it from the number.",
    "text": [
-    "39 ÷ 6 asks how many full groups of 6 fit and how many are left. Six groups use 6 × 6 = 36; there are not enough left for one more group.",
-    "Take away what the full groups use: 39 − 36 = 3. The quotient is 6 groups; the remainder is 3 left over. Do not put 6 in the remainder box.",
+    "39 ÷ 6 asks how many full groups of 6 fit and how many are left. Six groups use 6 × 6 = 36. There are not enough left for one more group.",
+    "Take away what the full groups use: 39 − 36 = 3. The quotient is 6 groups. The remainder is 3 left over. Do not put 6 in the remainder box.",
     "The remainder is less than the divisor: otherwise one more full group would fit."
    ],
    "followups": { "slip": "quotient-as-remainder", "guided": "gen:divr:39,7", "check": "gen:divr:90,7" },

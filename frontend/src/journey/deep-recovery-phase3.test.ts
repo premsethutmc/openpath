@@ -81,17 +81,23 @@ test("adjacent episodes: a lesson from another recovery is ignored by its id; ad
 
 test("recovery ids: old records without one replay unchanged; the shipped engine ignores the field", () => {
   const c = { learnerId: "compat", sessionId: "s1", at: "2026-11-05T09:00:00.000Z" };
-  const old = make.teach(c, LS, moduleFor(LS)!.strategies[0].id, "diagnosis");
+  const modern = make.teach(c, LS, moduleFor(LS)!.strategies[0].id, "diagnosis");
+  if (modern.record !== "teach") throw new Error("expected a teaching event");
+  const { explanation, ...old } = modern;
+  assert.match(explanation!, /^MATH\.algebra\.linear-systems#.+@sha256:[a-f0-9]{64}$/);
   assert.ok(!("episode" in old), "records made without an id have no field at all");
   assert.deepEqual(readRecords("compat", [old]).teaching[0], { at: c.at, rule: "diagnosis", strategy: moduleFor(LS)!.strategies[0].id, competency: LS, session: "s1" });
   const tagged = make.teach(c, LS, moduleFor(LS)!.strategies[0].id, "diagnosis", { episode: "deep:x#y" });
-  assert.equal(readRecords("compat", [tagged]).teaching[0].episode, "deep:x#y");
+  assert.deepEqual(readRecords("compat", [tagged]).teaching[0], { ...readRecords("compat", [old]).teaching[0]!, explanation, episode: "deep:x#y" });
   // the same history with and without ids: identical evidence and identical shipped module decisions
   const s = new SliceSession("p3-replay", OWN, T0);
   runDeep(s, ORIG, deepGap());
   const ids = s.events as LearningRecord[];
   const stripped = ids.map((e) => { const { episode: _e, ...rest } = e as LearningRecord & { episode?: string }; return rest as LearningRecord; });
   assert.ok(ids.some((e) => (e as { episode?: string }).episode), "the run wrote ids");
+  const exact = (events: LearningRecord[]) => events.flatMap(e => "explanation" in e && e.explanation ? [e.explanation] : []);
+  assert.ok(exact(ids).length > 0, "the comparison includes exact lesson identities");
+  assert.deepEqual(exact(stripped), exact(ids));
   const a = learnerState(s.learnerId, ids, s.now), b = learnerState(s.learnerId, stripped, s.now);
   for (const k of [OWN, PF, LS, L2V]) {
     assert.deepEqual(a.evidence(k).status, b.evidence(k).status, k);
