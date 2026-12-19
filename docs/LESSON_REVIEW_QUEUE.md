@@ -6,24 +6,24 @@ How to review: docs/LESSON_REVIEW_GUIDE.md.
 
 Every row is a current `pending_review` explanation revision whose authorship is verified (`verifiedAuthorship`, authorship-lineage@1); 1061 in all.
 The writer never decides its own work. "may decide" names who may: for a revision written by **Claude** (1059), **Codex**, or a **Claude session that wrote
-none of it** (independent-session@1: no commit of its lineage carries that session's Claude-Session trailer; 1059 rows), or Codex only when a
-lineage commit names no session (0 rows); for a revision written by **Codex** (2), any Claude session.
+none of it** (independent-session@1: no commit of its lineage carries that session's Claude-Session trailer; 1056 rows), or Codex only when a
+lineage commit names no session (3 rows); for a revision written by **Codex** (2), any Claude session.
 356 pending revisions have unresolved authorship (mixed, unknown, conflicting or malformed lineage): nobody may decide them; each is
 listed with its reason in docs/audits/explanation-authorship.v1.json.
 
 Excluded Claude sessions (short name: session, rows it is excluded from):
 
-- S1: `session_014AeEbUkrcYSo6Uh3usHoUy` (903)
-- S2: `session_01SetMKcJSEoaDyVFjtUwsDG` (898)
+- S1: `session_014AeEbUkrcYSo6Uh3usHoUy` (900)
+- S2: `session_01SetMKcJSEoaDyVFjtUwsDG` (895)
 - S3: `session_014AeEbTJ4mMA1LyENtooPii` (354)
 - S4: `session_014AeEbTgDmnSrkuompQnNjt` (107)
 - S5: `session_014AeEbTN2thT566y23xBshs` (87)
 - S6: `session_014AeEbVwXpmk18Ksa85QGi6` (86)
-- S7: `session_014AeEbTRBPjqpgwMDDBUY8P` (57)
+- S7: `session_014AeEbTRBPjqpgwMDDBUY8P` (56)
 - S8: `session_014AeEbTiGoqfwHKu2Rh27et` (43)
 - S9: `session_014AeEbWYkei9KAC3yLAqSfb` (33)
 - S10: `session_014AeEbVrjMbfDWRx58TG72Z` (29)
-- S11: `session_014AeEbTTEB8Ly4fcvgh9VDH` (21)
+- S11: `session_014AeEbTTEB8Ly4fcvgh9VDH` (18)
 - S12: `session_017U7eMtFoCVSvJWNbZVNtYB` (15)
 - S13: `session_014AeEbXv5KQcppsmiVBA7Jx` (12)
 - S14: `session_014AeEbXcQwajjyNgQDA82DL` (10)
@@ -270,7 +270,7 @@ once and caches it), re-reads the sessions that wrote it from the commits' trail
 | 187 | - | 2 | MATH.number.addition-regroup#worked_steps | 71eda03559392f132b33dd731e6333dc52822ede6611ad8bbeea84a3a6099518 | Claude | 5e4c1fd83d3688d108dd1966b4a7e3b659062242 | Codex, or Claude: any session except S5, S1, S2 | Step by step: Add the ones first. If there are 10 or m… |
 | 188 | - | 2 | MATH.number.division-remainders#chapter | 66361ecc66fc27c826b0d3740be0c760c3f43651083be56c0ce3436b3f1f8e8c | Claude | 674c9fe4ac89dc707ce8774669016848ebfaa5cf | Codex, or Claude: any session except S3, S1, S10, S9, S2 | The remainder of a division: Dividing makes equal groups. The remaind… |
 | 189 | - | 2 | MATH.number.division-remainders#spot_the_mistake | b0e4911edd56cc2ddc29e48f9cbde3eea4736faf8bb980bc5b0cc58c8c7bb12f | Claude | 8c007a8937fdcc1bedff22aebb519c66070aa455 | Codex, or Claude: any session except S3, S1, S2 | Spot the mistake: A question: “50 ÷ 8 = 6 remainder □. Wha… |
-| 190 | - | 2 | MATH.number.division-remainders#worked_steps | 905652afcf26f768c4a911cc3e44ac950d95ab81621bf1b6561a5e875cd6988e | Claude | 2af592d4509a9dc04a5975e8cce444a7d95c1a64 | Codex, or Claude: any session except S11, S1, S2 | Step by step: Find the biggest multiple of the divisor… |
+| 190 | - | 2 | MATH.number.division-remainders#worked_steps | 2ba50a4f300e4627125af00faf1fc55e0a400fefe61eaf34e659c1dfea350656 | Claude | 7f653dda2ac29ec98442376da69329bf6d50a967 | Codex only (a lineage commit has no Claude-Session) | Step by step: Find the biggest multiple of the divisor… |
 | 191 | - | 2 | MATH.number.hundreds#chapter | b72439726060b4815be237d5909012bc8f0349f4f48091df46f3d2aebb45b4a1 | Claude | 4d31482f77085d4436b2a4dc305da9ae45fcf9e8 | Codex, or Claude: any session except S3, S1, S2 | Hundreds, tens and ones from blocks: Ten ones make a ten and ten tens make a … |
 | 192 | - | 2 | MATH.number.hundreds#check_what_it_uses | 54b96f1d4d493a713fd0248835111987230eaf15a74c134ac703dbb138fae2f3 | Claude | ccc89333e59d8e589cad5983aa2f6d011e5fcb3b | Codex, or Claude: any session except S1, S2 | Check what it builds on: Each step builds on another skill: Compo… |
 | 193 | - | 2 | MATH.number.hundreds#place_table | c29e05e98a8dab6a38ba19f5bb4c1edb8c35ac68f33bb21939a469bad909aaca | Claude | 8c007a8937fdcc1bedff22aebb519c66070aa455 | Codex, or Claude: any session except S3, S1, S2 | A place-value table: Draw three boxes labelled H, T and O. Wr… |
@@ -533,7 +533,7 @@ once and caches it), re-reads the sessions that wrote it from the commits' trail
 | 450 | - | 5 | MATH.number.fraction-product#spot_the_mistake | bacbd37dfecb43fb33fdcec414bc81832ffaab4e53194d97e01eec022e742315 | Claude | 2fa83bfe643ba8abd227cc2a3600da7418532bf3 | Codex, or Claude: any session except S1, S2 | Spot the mistake: A question: “2 1/8 × 3/11 = ?” A common … |
 | 451 | - | 5 | MATH.number.integer-add#chapter | 3f0ad048f07c3e777aad7115fc6b3d9120672eaf1e667dca53c4cea6bc6a1c70 | Claude | 8c007a8937fdcc1bedff22aebb519c66070aa455 | Codex, or Claude: any session except S3, S4, S1, S2 | Adding and subtracting integers: On a number line, adding a positive numb… |
 | 452 | - | 5 | MATH.number.integer-add#spot_the_mistake | 72d74b1bae3bf8381af82f29afa3c1c7de9ea54a455fe9d51de7ab664ef5e5f8 | Claude | 8c007a8937fdcc1bedff22aebb519c66070aa455 | Codex, or Claude: any session except S3, S7, S1, S2 | Spot the mistake: A question: “26 − (−25) = ?” A common wr… |
-| 453 | - | 5 | MATH.number.integer-add#worked_steps | 9568a9924e424f925a208c3a6bd4f008b83d674887b4e7f4c3f489e22eee4331 | Claude | 2af592d4509a9dc04a5975e8cce444a7d95c1a64 | Codex, or Claude: any session except S7, S11, S1, S2 | Step by step: Change any subtraction into adding the o… |
+| 453 | - | 5 | MATH.number.integer-add#worked_steps | 733fbac37251d3a0d676f04ef32c83f321b11588b2210937234a1266a1b3c472 | Claude | 7f653dda2ac29ec98442376da69329bf6d50a967 | Codex only (a lineage commit has no Claude-Session) | Step by step: Change any subtraction into adding the o… |
 | 454 | - | 5 | MATH.number.integers#chapter | 6102cb2972de9dfad1d10f2aeff1722d3099167c6323b113ff11c2f73b189e40 | Claude | 29d7eee96d6621fe7ba0d810f4440e30eaf4a24b | Codex, or Claude: any session except S7, S1, S2 | Ordering positive and negative integers: On a number line, numbers get bigger as … |
 | 455 | - | 5 | MATH.number.integers#spot_the_mistake | 724e96db4ff919d8ee745457696d42ae90a11053402a84fdf532b8e45a9a963b | Claude | 2fa83bfe643ba8abd227cc2a3600da7418532bf3 | Codex, or Claude: any session except S1, S2 | Spot the mistake: A question: “Arrange these integers in i… |
 | 456 | - | 5 | MATH.number.integers#worked_steps | 3f8a00d8b72f211534873e5e43aa79888c5633c35d95f07226e176d236cddf1a | Claude | 2af592d4509a9dc04a5975e8cce444a7d95c1a64 | Codex, or Claude: any session except S11, S1, S2 | Step by step: Mark the numbers on a number line, then … |
@@ -711,7 +711,7 @@ once and caches it), re-reads the sessions that wrote it from the commits' trail
 | 628 | - | 7 | MATH.number.integer-multiply#check_what_it_uses | c88ac53bfbbd3dfcfd5ad4c41966a093a80c0e431af062d693df87fb9593ebac | Claude | 9812f538a2984de5fffbd22682c447d8fd93aeb8 | Codex, or Claude: any session except S4, S1, S2 | Check what it builds on: Each step builds on another skill: Add a… |
 | 629 | - | 7 | MATH.number.integer-multiply#number_line | bffb8221da8e571da51aa4f26ab5da4f3f15c93cd16c3416c6b6ae87455dabea | Claude | 2af592d4509a9dc04a5975e8cce444a7d95c1a64 | Codex, or Claude: any session except S11, S1, S2 | Picture it on a number line: 4 × (−3) is 4 jumps of −3 from 0 on the … |
 | 630 | - | 7 | MATH.number.integer-multiply#spot_the_mistake | 69a6a2f97de8e6165871615e6711944f6c22745eee6380945319d5600c701556 | Claude | 8c007a8937fdcc1bedff22aebb519c66070aa455 | Codex, or Claude: any session except S3, S1, S2 | Spot the mistake: A question: “Work out (−3) × (−2) − 42 ÷… |
-| 631 | - | 7 | MATH.number.integer-multiply#worked_steps | 27334b4c1d1b05bcbd0a1a02434759dda711cf456e095e7c26c1dd758538e21d | Claude | 2af592d4509a9dc04a5975e8cce444a7d95c1a64 | Codex, or Claude: any session except S11, S1, S2 | Step by step: Single products first. 2 × (−5) is 2 lot… |
+| 631 | - | 7 | MATH.number.integer-multiply#worked_steps | bf8179b4eb9b4d7e684d13ad5df021f14ed81c83d07d5a74f6e6abdab168a849 | Claude | 7f653dda2ac29ec98442376da69329bf6d50a967 | Codex only (a lineage commit has no Claude-Session) | Step by step: Single products first. 2 × (−5) is 2 lot… |
 | 632 | - | 7 | MATH.number.rational-numbers#chapter | 99a4186146046acbab10f761ad0129d394672aea6351118c276a4d68bfc3dd79 | Claude | df740323950433f40e52fc0f10bea50b34badfa8 | Codex, or Claude: any session except S3, S4, S8, S1, S6, S13, S2 | Adding, subtracting, multiplying and dividing rational numbers: Rational numbers follow the same rules a… |
 | 633 | - | 7 | MATH.number.rational-numbers#spot_the_mistake | b47982a7d03414b4132aed05f08e5a5f599807d2a9cad42c5d9927953fdd61c7 | Claude | aa9fb82c469940fda7af6043aa16683b0e65fe98 | Codex, or Claude: any session except S4, S1, S12, S2 | Spot the mistake: A question: “Work out 2/5 × (−7/9).” A c… |
 | 634 | - | 7 | MATH.number.rational-numbers#worked_steps | db46adf535c8dc4020667acf899e0d1ef371db6398671b3f2c6e0b23d0fa4c9f | Claude | f37a3fde5d8d30e2ddb98e2b1323a5c02d219efc | Codex, or Claude: any session except S8, S1, S2 | Step by step: For + and −, write both with a common de… |
