@@ -4,6 +4,50 @@
  "entries": [
   {
    "date": "2026-12-19",
+   "status": "waiting for approval",
+   "title": "Twenty-fourth independent review: 15 lessons decided, 1 approved and 14 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. Approved (1): shares and dividends 'step by step' (dividend on one share is 8% of the face value, then times the number of shares; every line right, and the check catches taking the dividend on the market price). Sent back (14), all with correct sums but a teaching fault: modular arithmetic, 'add or take away the modulus' (uses 'class' without explaining it; never shows adding), 'what it uses' (skill names and teacher advice), 'wrap around a clock' (uses 'residue' without explaining it; the clock is never used in the example) and mistake lesson (only 'not this, but that', no working); events, chapter (no practice or check; the first example stops before the answer) and mistake lesson (no working; the check never asks for 'neither'); sum of odd numbers, mistake lesson (no working; the check adds all numbers, so the mistake cannot happen); Cartesian product, mistake lesson (2 × 3 × 2 = 12 never written); one-one and onto, chapter (no practice or check; no reasons) and mistake lesson (the check has no square and repeats the practice question); variance, 'what it uses' (skill names) and mistake lesson (no working); ogive, chapter (no practice or check; no ogive shown) and 'what it uses' (skill names). Left waiting: the first 15 rows of the queue (reciprocals, geometric sequences, inequalities, quadrant signs, adding with a carry, the two-dice lesson), because tests still require those lessons to stay unreviewed; the trigonometric ratios and direct proportion mistake lessons, because the review tool cannot confirm their writer from git history; the two Codex quadratics lessons, which fail the automatic teaching checks. No lesson was changed. The exact faults are recorded for the writer to fix.",
+   "links": [
+    {
+     "label": "Modular arithmetic: four lessons (sent back)",
+     "href": "/year/#try-skill=MATH.number.modular-arithmetic"
+    },
+    {
+     "label": "Shares and dividends: 'step by step' (approved)",
+     "href": "/year/#try-skill=MATH.number.shares-dividends"
+    },
+    {
+     "label": "Events: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.probability.events"
+    },
+    {
+     "label": "Sum of odd numbers: mistake lesson (sent back)",
+     "href": "/year/#try-skill=MATH.sequences.power-sums"
+    },
+    {
+     "label": "Cartesian product: mistake lesson (sent back)",
+     "href": "/year/#try-skill=MATH.sets-relations.cartesian-product"
+    },
+    {
+     "label": "One-one and onto: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.sets-relations.function-types"
+    },
+    {
+     "label": "Variance: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.statistics.dispersion"
+    },
+    {
+     "label": "Ogive and quartiles: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.statistics.ogive-quartiles"
+    },
+    {
+     "label": "All changes",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
    "status": "live",
    "title": "Twenty-third independent review: 15 lessons decided, 1 approved and 14 sent back",
    "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. Approved (1): GST 'step by step' (discount first, then GST, then the bill; every line right, and the check catches GST on the list price or the whole GST taken as CGST). Sent back (14), all with correct sums but a teaching fault: combined solids, 'what it uses' (skill names and teacher advice), mistake lesson (only 'not this, but that', no working) and 'take the object apart' (steps like '3.5 × 2 = 7' and '22 ÷ 2 = 11' cannot be followed, no picture though it says to sketch); frustum, 'what it uses' (skill names) and mistake lesson (no working); GST, 'read it like a bill' (never shows the CGST and SGST lines; check needs a discount it does not teach), chapter (no practice or check; never teaches the price before GST), 'what it uses' (skill names) and mistake lesson (warns about going back from the amount paid, but both questions work forwards); recurring deposit, 'what it uses' (skill names) and mistake lesson (no working; the mistake's answer is not among the check's choices); shares and dividends, chapter (no practice or check; never works out investment or return), 'think about one share' (the example never works out one share) and mistake lesson (no working; the questions never ask for the return). Left waiting: the first 15 rows of the queue (sum and difference reciprocals, geometric sequences, linear inequalities, quadrant signs, adding with a carry, the two-dice lesson), because tests require those lessons to stay unreviewed (decisions were recorded, the tests failed, and they were taken back); trigonometric ratios and direct proportion mistake lessons, because the review tool could not confirm their writer from git history. No lesson was changed. The exact faults are recorded for the writer to fix.",
