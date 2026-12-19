@@ -17,6 +17,7 @@ import { learnerState, make } from "../../../packages/learning/src/session";
 import { withDecisions } from "../../../packages/learning/src/records";
 import { candidateStrategies, pairsWithTotal } from "../../../content/learning/src/two-dice-candidate.mts";
 import { COMPETENCY as C, problem, problemKey } from "./two-dice";
+import { current, recordedReview, withReviewStates, type FixtureState } from "./registry-fixtures";
 import { SliceSession } from "./session";
 
 const PHASES = ["diagnostic", "practice", "check", "retention"] as const;
@@ -73,15 +74,36 @@ test("connected: the loaded module has the two general dice explanations, scoped
   for (const s of dice) {
     assert.equal(isMisconceptionSpecific(s), false);
     assert.deepEqual(s.scope, { family: "akdice", parameters: [{ index: 2, values: [0] }] });
+    // the recorded decision, kept apart: status, educator approval, independent AI approval, supervised eligibility
+    const rec = recordedReview(C, s.id);
     const r = contentEligibility(m, s, { competency: C, usage: "intervention", misconceptionEvidence: [], mode: "demonstration" });
-    assert.equal(r.eligible, true); assert.equal(r.status, recorded(s), "the status a reviewer recorded for this revision"); assert.equal(r.educatorApproved, false);
-    assert.equal(contentEligibility(m, s, { competency: C, usage: "intervention", misconceptionEvidence: [], mode: "supervised-evaluation" }).eligible, false, "never in supervised evaluation until approved");
+    assert.equal(r.eligible, true); assert.equal(r.status, rec.status, "the status a reviewer recorded for this revision");
+    assert.equal(r.educatorApproved, rec.educatorApproved); assert.equal(r.independentlyApproved, rec.educatorApproved || rec.independentAI);
+    assert.equal(contentEligibility(m, s, { competency: C, usage: "intervention", misconceptionEvidence: [], mode: "supervised-evaluation" }).eligible, rec.educatorApproved || rec.independentAI, "supervised evaluation only with a genuine approval");
   }
   // scope-from-config@1: the module now also has a stages skill unit from connectionConfig
   const allUnits = skillUnits(m);
   assert.equal(allUnits.length, 2, "two skill units: stages and dice");
   const diceUnit = allUnits.find((u) => u.key.startsWith("akdice"));
   assert.ok(diceUnit, "one dice skill unit scoped to exact-total");
+});
+
+test("each review state of the dice explanations (fixtures) is reported apart", () => {
+  const m = moduleFor(C)!;
+  for (const s of m.strategies.filter((x) => x.id.startsWith("akdice_"))) {
+    const read = (state: FixtureState, mode: "demonstration" | "supervised-evaluation") =>
+      contentEligibility(m, s, { competency: C, usage: "intervention", misconceptionEvidence: [], mode }, withReviewStates([current(C, s.id, state)]));
+    for (const state of ["pending", "revision-required"] as const) {
+      assert.equal(read(state, "demonstration").eligible, true, `${s.id} ${state}: labelled demonstration`);
+      assert.equal(read(state, "supervised-evaluation").eligible, false, `${s.id} ${state}: never in supervised evaluation`);
+      assert.equal(read(state, "demonstration").independentlyApproved, false);
+    }
+    const edu = read("educator-approved", "supervised-evaluation");
+    assert.deepEqual([edu.eligible, edu.educatorApproved, edu.independentlyApproved], [true, true, true], `${s.id}: ${edu.failed}`);
+    const ai = read("independent-ai-approved", "supervised-evaluation");
+    assert.deepEqual([ai.eligible, ai.educatorApproved, ai.independentlyApproved], [true, false, true], `${s.id}: ${ai.checks.filter((c) => !c.ok).map((c) => c.detail)}`);
+    assert.match(ai.label, /after independent AI review/);
+  }
 });
 
 const T = "totals-equally-likely";
@@ -107,7 +129,7 @@ test("real path: wrong exact-total answers â†’ general dice teaching (neutral) â
   assert.equal(n.phase, "chapter", n.reason);
   assert.ok(n.strategy!.id.startsWith("akdice_"), `the dice teaching: ${n.strategy!.id}`);
   assert.ok(!n.reason.includes("equally likely") || n.reason.startsWith(NEUTRAL_CLAIM), `no claim about the learner: ${n.reason}`);
-  assert.equal(n.contentReview?.status, recorded(n.strategy!)); assert.equal(n.contentReview?.educatorApproved, false);
+  assert.equal(n.contentReview?.status, recorded(n.strategy!)); assert.equal(n.contentReview?.educatorApproved, recordedReview(C, n.strategy!.id).educatorApproved);
   assert.ok(!["independent", "transfer", "verified"].includes(s.state().evidence(C).status), "not shown while the dice answers are wrong");
   presented.push(...n.strategy!.screens.flatMap((sc) => (sc.instance ? [sc.instance] : [])));
   s.taught(n);

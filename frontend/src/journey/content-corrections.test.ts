@@ -8,6 +8,7 @@ import test from "node:test";
 import { moduleFor, modules } from "../../../packages/learning/src/content";
 import { contentEligibility, contentHash, explanationBlocklist, explanationId, explanationRegistry } from "../../../packages/learning/src/explanation-review";
 import { phasePool, problemOf } from "../../../packages/learning/src/families";
+import { recordedReview } from "./registry-fixtures";
 
 const strat = (c: string, id: string) => moduleFor(c)!.strategies.find((s) => s.id === id)!;
 const text = (c: string, id: string) => strat(c, id).screens.flatMap((s) => [...s.text, ...(s.math ?? [])]).join("\n");
@@ -97,7 +98,7 @@ test("C' no quoted question in any 'spot the mistake' explanation is cut off (th
   assert.ok(n > 100, `${n} explanations checked`);
 });
 
-test("the four corrections: earlier revision blocked, new revision pending review or flagged for revision, nothing approved", () => {
+test("the four corrections: earlier revision blocked, the corrected revision registered and gated by its own decision", () => {
   for (const [c, id] of [[TAB, "doubling"], [MISS, "worked_steps"], [MISS, "check_what_it_uses"], [RAT, "spot_the_mistake"]]) {
     const e = explanationRegistry().entries.find((x) => x.id === explanationId(c, id))!;
     // a corrected explanation may later be retired from its module (replaced by skill-scoped teaching): its registered history
@@ -105,7 +106,7 @@ test("the four corrections: earlier revision blocked, new revision pending revie
     const live = moduleFor(c)!.strategies.find((s) => s.id === id);
     const cur = live ? e.revisions.find((r) => r.contentHash === contentHash(c, live))! : e.revisions.at(-1)!;
     assert.ok(cur, `${c}#${id}: current revision registered`);
-    assert.ok(["pending_review", "revision_required"].includes(cur.status), `${c}#${id}: ${cur.status} (not approved)`);
+    assert.notEqual(cur.status, "blocked", `${c}#${id}: the corrected revision is not the blocked one`);
     // the blocked revision is the nearest earlier one marked blocked (a corrected revision may itself have been revised
     // again since, e.g. grade7-lessons@1, without being approved)
     let prev = e.revisions.find((r) => r.contentHash === cur.supersedes)!;
@@ -115,7 +116,8 @@ test("the four corrections: earlier revision blocked, new revision pending revie
     assert.ok(prev.knownIssues.length);
     if (!live) continue;
     const el = contentEligibility(moduleFor(c), live, { competency: c, mode: "supervised-evaluation", misconceptionEvidence: true });
-    assert.equal(el.eligible, false, "not usable in supervised evaluation until an educator approves it");
-    assert.equal(el.educatorApproved, false);
+    const rec = recordedReview(c, id);
+    assert.equal(el.eligible, rec.educatorApproved || rec.independentAI, "usable in supervised evaluation only with a genuine approval");
+    assert.equal(el.educatorApproved, rec.educatorApproved);
   }
 });

@@ -33,12 +33,14 @@ for (const [id, must, never] of CASES) for (const [name, viewport] of [["desktop
       await page.waitForSelector(`[data-explanation="${id}"]`);
       const r = await page.evaluate(() => ({ eligible: document.querySelector("[data-explanation]").getAttribute("data-eligible"), status: document.querySelector("[data-explanation]").getAttribute("data-status"), text: document.body.innerText, sw: document.documentElement.scrollWidth, w: window.innerWidth }));
       assert.equal(r.eligible, "true", `shown in demonstration (${r.status})`);
-      assert.ok(["pending_review", "revision_required"].includes(r.status), `not approved (${r.status})`);
+      assert.ok(["pending_review", "revision_required", "approved"].includes(r.status), `status (${r.status})`);
       const flat = (x) => x.replace(/\s+/g, ""); // typeset maths loses its spaces in innerText
       for (const m of must) assert.ok(flat(r.text).includes(flat(m)), `contains: ${m}`);
       for (const m of never) assert.ok(!r.text.includes(m), `does not contain: ${m}`);
-      assert.match(r.text, /Demonstration: this explanation has not been approved by an educator/);
-      assert.ok(!/Approved by an educator/.test(r.text), "never labelled approved");
+      // the label follows the recorded decision: an independent AI approval says who approved it, never "an educator"
+      if (r.status === "approved") assert.match(r.text, /Approved by (Claude|Codex) after independent AI review\./);
+      else assert.match(r.text, /Demonstration: this explanation has not been approved by an educator/);
+      assert.ok(!/Approved by an educator/.test(r.text), "never labelled approved by an educator");
       assert.ok(r.sw <= r.w + 1, `no horizontal overflow (${r.sw} > ${r.w})`);
       assert.deepEqual(errors, []);
       await page.screenshot({ path: `${shots}/${id.replace(/[#.]/g, "_")}-${name}.png`, fullPage: true });

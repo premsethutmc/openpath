@@ -1,11 +1,13 @@
 /**
  * Addition with regrouping (MATH.number.addition-regroup): the carrying sub-skill is scoped and connected,
- * pending educator review. The addr family's bugs point to place-value-tens and within-20 addition
+ * whatever its review status. The addr family's bugs point to place-value-tens and within-20 addition
  * (prerequisite competencies), so without the sub-skill mapping and scoped strategies, a wrong carrying
  * answer routes the learner OUT of the module entirely (§16.5 of the consolidation dashboard).
  *
  * This test verifies the corrected path: wrong carrying answer → module's own carrying teaching →
- * fresh carrying check alone → save/reload → same-skill delayed check → recovery on the carrying skill.
+ * fresh carrying check alone → save/reload → same-skill delayed check → recovery on the carrying skill. It runs on the
+ * committed registry (whatever reviewers have decided) and again with every carrying explanation pending (a fixture), where
+ * the teaching must be labelled unapproved.
  */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -17,6 +19,7 @@ import { connectionConfig } from "../../../packages/learning/src/skill-connectio
 import { learnerState, make } from "../../../packages/learning/src/session";
 import { withDecisions } from "../../../packages/learning/src/records";
 import { SliceSession } from "./session";
+import { moduleTargets, recordedReview, withRegistry, withReviewStates } from "./registry-fixtures";
 
 const C = "MATH.number.addition-regroup";
 const isAddr = (q: string | null | undefined) => !!q && !!problemOf(q.replace(/:(mc|w)$/, "")) && problemOf(q.replace(/:(mc|w)$/, ""))!.family === "addr";
@@ -33,7 +36,7 @@ const wrongCarrying = (q: string): string => {
   return noRegroup && typeof noRegroup.predict === "number" ? String(noRegroup.predict) : String(Number(p.answer) - 10);
 };
 
-test("connected: the module has a carrying skill unit covering all addr strategies, pending educator review", () => {
+test("connected: the module has a carrying skill unit covering all addr strategies", () => {
   const m = moduleFor(C)!;
   const units = skillUnits(m);
   assert.equal(units.length, 1, "one carrying skill unit");
@@ -53,7 +56,7 @@ test("connected: the module has a carrying skill unit covering all addr strategi
   assert.ok(!units[0].accepts("gen:aeaddn:0,23,45"), "the carrying unit does not accept aeaddn questions");
 });
 
-test("real path: wrong carrying answers → module's own teaching → fresh check → save/reload → delayed check → recovery", () => {
+function realPath(review: (n: ReturnType<SliceSession["next"]>) => void) {
   const at = Date.parse("2026-01-01T00:00:00Z"), s = new SliceSession("addition-regroup-carrying", C, at);
   s.events.push(make.pathway({ learnerId: s.learnerId, sessionId: s.session, at: new Date(at - 1000).toISOString() }, C));
 
@@ -88,8 +91,7 @@ test("real path: wrong carrying answers → module's own teaching → fresh chec
   const m = moduleFor(C)!;
   assert.ok(m.strategies.some((st) => st.id === n.strategy!.id), `teaching is from this module: ${n.strategy!.id}`);
   assert.equal(n.competency, C, "teaching is for addition-regroup, not a prerequisite");
-  assert.ok(["pending_review", "revision_required"].includes(n.contentReview?.status ?? ""), `content review status is pending or revision_required, not approved: ${n.contentReview?.status}`);
-  assert.equal(n.contentReview?.educatorApproved, false);
+  review(n);
 
   // Record the teaching
   presented.push(...n.strategy!.screens.flatMap((sc) => (sc.instance ? [sc.instance] : [])));
@@ -144,4 +146,19 @@ test("real path: wrong carrying answers → module's own teaching → fresh chec
   assert.ok(["teach", "support", "recover"].includes(rc.phase), `recovery phase is teach/support/recover: ${rc.phase}`);
   assert.equal(rc.competency, C, "recovery competency stays addition-regroup");
   assert.equal(s.state().evidence(C).retention, "failed");
-});
+}
+
+test("real path: wrong carrying answers → module's own teaching → fresh check → save/reload → delayed check → recovery", () =>
+  realPath((n) => {
+    // the status the registry records for this exact revision, and an approval only when it is a genuine one
+    const rec = recordedReview(C, n.strategy!.id);
+    assert.equal(n.contentReview?.status, rec.status, "the status recorded for the revision taught");
+    assert.equal(n.contentReview?.educatorApproved, rec.educatorApproved);
+  }));
+
+test("real path with every carrying explanation pending (fixture): the same journey, taught as unapproved demonstration", () =>
+  withRegistry(withReviewStates(moduleTargets(C, "pending")), "demonstration", () => realPath((n) => {
+    assert.equal(n.contentReview?.status, "pending_review");
+    assert.equal(n.contentReview?.educatorApproved, false);
+    assert.match(n.contentReview?.label ?? "", /not been approved/);
+  })));
