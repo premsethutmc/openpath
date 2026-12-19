@@ -55047,6 +55047,22 @@
       "author": "Claude",
       "commit": "2af592d4509a9dc04a5975e8cce444a7d95c1a64"
      }
+    },
+    {
+     "contentHash": "sha256:58197864a42a13023b7721e0d8693b85551fa27c31d0a3ae80f2fc72ba9b0618",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-19T12:48:08.977Z",
+      "note": "content changed: the decision on sha256:905652afcf26 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:905652afcf26f768c4a911cc3e44ac950d95ab81621bf1b6561a5e875cd6988e"
     }
    ]
   },
@@ -60255,6 +60271,22 @@
       "author": "Claude",
       "commit": "2af592d4509a9dc04a5975e8cce444a7d95c1a64"
      }
+    },
+    {
+     "contentHash": "sha256:386c93caa228e27357ec4bef3a9dbf7acbbfb79e5c5fdc2a343d4f5e606c0aa0",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-19T12:48:08.886Z",
+      "note": "content changed: the decision on sha256:9568a9924e42 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:9568a9924e424f925a208c3a6bd4f008b83d674887b4e7f4c3f489e22eee4331"
     }
    ]
   },
@@ -60415,6 +60447,22 @@
       "author": "Claude",
       "commit": "2af592d4509a9dc04a5975e8cce444a7d95c1a64"
      }
+    },
+    {
+     "contentHash": "sha256:dcb0eb98cda767e2d011db148d1fba5c8980ebce4f09f9372c6803ecd0681f1f",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-19T12:48:08.883Z",
+      "note": "content changed: the decision on sha256:bffb8221da8e (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:bffb8221da8e571da51aa4f26ab5da4f3f15c93cd16c3416c6b6ae87455dabea"
     }
    ]
   },
@@ -60642,6 +60690,22 @@
       "author": "Claude",
       "commit": "2af592d4509a9dc04a5975e8cce444a7d95c1a64"
      }
+    },
+    {
+     "contentHash": "sha256:73d8de02783800820a3ffe41fb70c033f4ad14f3dd5241db2de7473d6cf30dac",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-19T12:48:08.882Z",
+      "note": "content changed: the decision on sha256:27334b4c1d1b (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:27334b4c1d1b05bcbd0a1a02434759dda711cf456e095e7c26c1dd758538e21d"
     }
    ]
   },

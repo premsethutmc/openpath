@@ -55632,7 +55632,7 @@
    "competency": "MATH.number.division-remainders",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "d39688a1",
+   "contentHash": "b2796be0",
    "state": "draft",
    "history": [
     {
@@ -55761,6 +55761,14 @@
      "role": "engineer",
      "at": "2026-12-11T05:34:01.201Z",
      "contentHash": "d39688a1",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-19T12:46:36.591Z",
+     "contentHash": "b2796be0",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
@@ -57379,7 +57387,7 @@
    "competency": "MATH.number.integer-add",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "75bf5b4d",
+   "contentHash": "4081a86c",
    "state": "draft",
    "history": [
     {
@@ -57493,6 +57501,14 @@
      "at": "2026-12-12T18:16:17.028Z",
      "contentHash": "75bf5b4d",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-19T12:46:36.591Z",
+     "contentHash": "4081a86c",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
   },
@@ -57502,7 +57518,7 @@
    "competency": "MATH.number.integer-multiply",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "a0a8f907",
+   "contentHash": "bde910dc",
    "state": "draft",
    "history": [
     {
@@ -57599,6 +57615,14 @@
      "role": "engineer",
      "at": "2026-12-12T20:10:06.638Z",
      "contentHash": "a0a8f907",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-19T12:46:36.591Z",
+     "contentHash": "bde910dc",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
