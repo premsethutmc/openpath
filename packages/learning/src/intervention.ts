@@ -31,7 +31,7 @@ import { modulePhasePool } from "./library";
 import { discriminatingProbe, familyOf, hypothesesFor, investigateContext, investigation, investigationTrigger, openHypothesis, teachingMatchesMisconception } from "./hypotheses";
 import { claimWording, NEUTRAL_CLAIM, nextFromReasoning, probeReading, reason, withTail, type Reasoning } from "./reasoning";
 import { alignedPractice, teachingEligibility, type TeachingEligibility } from "./teaching-contract";
-import { contentEligibility, isMisconceptionSpecific, teachingMode, type ContentEligibility } from "./explanation-review";
+import { contentEligibility, contentHash, explanationId, isMisconceptionSpecific, teachingMode, type ContentEligibility } from "./explanation-review";
 import { evidenceBasis, type EvidenceBasis } from "./misconception-evidence";
 import type { Attempt, LearnerRecords } from "./records";
 import { connectedSkill, connectionConfig } from "./skill-connections";
@@ -359,7 +359,11 @@ export function orderStrategies(m: Module, d: Diagnosis, records: LearnerRecords
       if (keys.length === 1) { stepKey = keys[0]; break; }
     }
   }
-  const inScope = m.strategies.filter(x => scopeAllows(m, x, records, skill));
+  const protectedSignTable = m.competency === IM && m.strategies.some(s => s.id === "sign_table" && scopeAllows(m, s, records, skill)
+    && (!stepKey || fitsArithmeticStep(m, s, stepKey)) && contentReviewOf(m, s, misconceptionEvidence).independentlyApproved);
+  const inScope = m.strategies.filter(x => scopeAllows(m, x, records, skill) && (!x.repairFollowups
+    || (!protectedSignTable && !!lastWrong && independentAttempt(lastWrong)
+      && probeReading(lastWrong.questionId.replace(/:(mc|w)$/, ""), x.repairFollowups.slip, lastWrong.response).reading === "predicted")));
   // add-sign-ops@1: in the addition and signed-addition skills a key only narrows the choice when some explanation fits it;
   // with none it may use (no worked column addition; the worked subtraction of a negative is only for an established
   // misconception) the module's choice stands rather than the learner being referred with no explanation at all
@@ -1153,7 +1157,19 @@ export function subSkillGap(m: Module, records: LearnerRecords): { family: strin
  * check, as before). Before this, a learner who had met the guided problem (e.g. 2x = 26 as the practice question that started the
  * recovery, then 2x = 26 "choose one" as the guided item) got no guided practice at all.
  */
+function boundRepairItem(m: Module, st: Strategy, records: LearnerRecords, phase: "guided" | "check"): string | null {
+  const bound = st.repairFollowups;
+  const taught = records.teaching.filter(t => t.competency === m.competency).at(-1);
+  if (!bound || !taught || taught.strategy !== st.id
+    || taught.explanation !== `${explanationId(m.competency, st.id)}@${contentHash(m.competency, st)}`) return null;
+  const id = bound[phase];
+  return withinGrade(records, id) && keyboardOffered(id) && !quarantined(id)
+    && !presentedProblems(records, moduleFor).has(problemKeyOf(id))
+    && probeReading(id, bound.slip).discriminates ? id : null;
+}
+
 export function guidedItem(m: Module, st: Strategy, records: LearnerRecords): string | null {
+  if (st.repairFollowups) return boundRepairItem(m, st, records, "guided");
   const met = new Set([...records.attempts, ...records.unresolved, ...(records.pending ?? [])].map((a) => problemKeyOf(a.questionId)));
   if (followupCompatible(m, st, st.guided, records) && keyboardOffered(st.guided) && !answered(records, st.guided) && !met.has(problemKeyOf(st.guided))) return st.guided;
   const p = problemOf(st.guided.replace(/:(mc|w)$/, ""));
@@ -1192,6 +1208,7 @@ function freshTableCheck(m: Module, st: Strategy, records: LearnerRecords, id: s
 }
 /** The question for a block's check alone: the strategy's own check if the learner has never seen it, else a fresh one. */
 export const blockCheck = (m: Module, st: Strategy, records: LearnerRecords): string | null => {
+  if (st.repairFollowups) return boundRepairItem(m, st, records, "check");
   // operation-worked@1: a one-step lesson is checked on its own check, the same step (a different step cannot show the slip)
   if (OPERATION_ONLY.has(st.id) && keyboardOffered(st.check) && !answered(records, st.check) && withinGrade(records, st.check) && !quarantined(st.check)) return st.check;
   const unit = unitOfStrategy(m, st);

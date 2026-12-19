@@ -134,7 +134,7 @@ export const CHAPTER = "chapter";
 export const chapterExplanation = (m: Module): Strategy => ({ id: CHAPTER, title: m.title, kind: "conceptual", needs: [], screens: m.chapter, guided: m.chapterRecheck?.guided ?? "", check: m.chapterRecheck?.check ?? "" });
 const questionText = (id: string) => { if (!id) return null; try { const q = question(id); return { prompt: q.prompt, answer: q.answer, options: q.options ?? null }; } catch { return null; } };
 /** The content a review covers: everything the learner is shown, and the guided and independent recheck questions with their text. */
-export const explanationContent = (competency: string, s: Strategy) => ({ competency, id: s.id, title: s.title, kind: s.kind, needs: s.needs, screens: s.screens, ...(s.scope !== undefined ? { scope: s.scope } : {}), ...(s.addresses !== undefined ? { addresses: s.addresses } : {}), guided: s.guided, check: s.check, recheck: { guided: questionText(s.guided), check: questionText(s.check) } });
+export const explanationContent = (competency: string, s: Strategy) => ({ competency, id: s.id, title: s.title, kind: s.kind, needs: s.needs, screens: s.screens, ...(s.scope !== undefined ? { scope: s.scope } : {}), ...(s.addresses !== undefined ? { addresses: s.addresses } : {}), ...(s.repairFollowups ? { repairFollowups: { ...s.repairFollowups, guidedText: questionText(s.repairFollowups.guided), checkText: questionText(s.repairFollowups.check) } } : {}), guided: s.guided, check: s.check, recheck: { guided: questionText(s.guided), check: questionText(s.check) } });
 const hashCache = new Map<string, string>();
 export function contentHash(competency: string, s: Strategy): string {
   const text = canonicalJson(explanationContent(competency, s));

@@ -104,7 +104,7 @@ export interface LearnerRecords {
   goals: Map<string, { pathway: string; targetYear?: number; since: string }>;
   curricula: Map<string, CurriculumRelease>;
   attempts: Attempt[];
-  teaching: { at: string; rule: string; strategy: string; competency: string; session: string; methodAlignment?: string; episode?: string }[];
+  teaching: { at: string; rule: string; strategy: string; competency: string; session: string; methodAlignment?: string; episode?: string; explanation?: string }[];
   skips: { at: string; target: string }[];
   /** understanding@1: finished start-here rounds, oldest first. Shown to the parent; used to offer the idea again. Not evidence of a skill. */
   understanding: { at: string; competency: string; concept: string; round: number; asked: number; firstTry: number }[];
@@ -156,7 +156,7 @@ export function readRecords(learnerId: string, events: readonly { kind: string }
       // a marked written answer enters the engine as the educator's mark, never as the learner's own text
       const response = mark ? (mark.verdict === "correct" ? MARKED_RIGHT : MARKED_NOT) : r.response;
       out.attempts.push({ id: r.id, at: r.at, session: r.sessionId, questionId: r.questionId, response, activity: r.activity, hints: r.hints, solution: r.solution || (r.activity === "guided" && out.teaching.some((t) => t.rule === "foundation-lesson-review@1" && t.session === r.sessionId && t.competency === r.competency && Date.parse(t.at) <= Date.parse(r.at))), competency: r.competency, n, context: r.context, ...(r.working ? { working: r.working } : {}), ...(mark ? { written: { text: r.response, mark } } : {}), ...(mark ? { credit: mark.verdict === "correct" } : serverVerdict(r) === "correct" || serverVerdict(r) === "incorrect" ? { credit: serverVerdict(r) === "correct" } : {}) , ...(r.assessment ? { assessment: r.assessment } : {}), ...(typeof r.ms === "number" && r.ms > 0 && r.ms <= 600_000 ? { ms: r.ms } : {}) });
-    } else if (r.record === "teach") out.teaching.push({ at: r.at, rule: r.rule, strategy: r.strategy, competency: r.competency, session: r.sessionId, ...(r.methodAlignment ? { methodAlignment: r.methodAlignment } : {}), ...(r.episode !== undefined ? { episode: r.episode } : {}) });
+    } else if (r.record === "teach") out.teaching.push({ at: r.at, rule: r.rule, strategy: r.strategy, competency: r.competency, session: r.sessionId, ...(r.methodAlignment ? { methodAlignment: r.methodAlignment } : {}), ...(r.episode !== undefined ? { episode: r.episode } : {}), ...(r.explanation ? { explanation: r.explanation } : {}) });
     else if (r.record === "skip") out.skips.push({ at: r.at, target: r.target });
     else if (r.record === "understand") { if (r.policy === "understanding@1" && typeof r.competency === "string" && typeof r.concept === "string" && [r.round, r.asked, r.firstTry].every((n) => Number.isInteger(n) && n >= 0) && r.asked >= 1 && r.firstTry <= r.asked) out.understanding.push({ at: r.at, competency: r.competency, concept: r.concept, round: r.round, asked: r.asked, firstTry: r.firstTry }); }
   }

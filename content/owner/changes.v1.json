@@ -4,6 +4,26 @@
  "entries": [
   {
    "date": "2026-12-19",
+   "status": "waiting for approval",
+   "title": "Integer and remainder lessons show the mistakes they check",
+   "what": "The worked examples and number line now match their questions. Fresh written checks distinguish keeping the minus sign, subtracting a negative, and counting groups instead of finding what is left. Existing approved lessons stay unchanged; these revisions still need independent review.",
+   "links": [
+    {
+     "label": "Adding integers",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Multiplying integers",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    },
+    {
+     "label": "Division with remainders",
+     "href": "/year/#try-skill=MATH.number.division-remainders"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
    "status": "live",
    "title": "Twenty-third independent review: 15 lessons decided, 1 approved and 14 sent back",
    "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. Approved (1): GST 'step by step' (discount first, then GST, then the bill; every line right, and the check catches GST on the list price or the whole GST taken as CGST). Sent back (14), all with correct sums but a teaching fault: combined solids, 'what it uses' (skill names and teacher advice), mistake lesson (only 'not this, but that', no working) and 'take the object apart' (steps like '3.5 × 2 = 7' and '22 ÷ 2 = 11' cannot be followed, no picture though it says to sketch); frustum, 'what it uses' (skill names) and mistake lesson (no working); GST, 'read it like a bill' (never shows the CGST and SGST lines; check needs a discount it does not teach), chapter (no practice or check; never teaches the price before GST), 'what it uses' (skill names) and mistake lesson (warns about going back from the amount paid, but both questions work forwards); recurring deposit, 'what it uses' (skill names) and mistake lesson (no working; the mistake's answer is not among the check's choices); shares and dividends, chapter (no practice or check; never works out investment or return), 'think about one share' (the example never works out one share) and mistake lesson (no working; the questions never ask for the return). Left waiting: the first 15 rows of the queue (sum and difference reciprocals, geometric sequences, linear inequalities, quadrant signs, adding with a carry, the two-dice lesson), because tests require those lessons to stay unreviewed (decisions were recorded, the tests failed, and they were taken back); trigonometric ratios and direct proportion mistake lessons, because the review tool could not confirm their writer from git history. No lesson was changed. The exact faults are recorded for the writer to fix.",

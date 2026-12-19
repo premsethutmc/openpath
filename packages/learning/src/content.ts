@@ -65,6 +65,8 @@ export interface Screen {
 }
 export interface Strategy {
   requiresEducatorApproval?: true;
+  /** Exact post-lesson checks for a diagnosed answer pattern, not generic verification slots. */
+  repairFollowups?: { slip: string; guided: string; check: string };
   /** Explicit intervention scope; absent keeps the existing module/instance-family behavior. */
   scope?: { family: string; subSkill?: string; parameters?: import("./subskill-projection").SubSkillDef["parameters"] };
   /** Stable misconception ID; reviewed and bound to the scoped family, never inferred from rewritten prose. */
