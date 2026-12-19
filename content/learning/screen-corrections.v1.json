@@ -1462,11 +1462,11 @@
    "index": 0,
    "original": "Find the biggest multiple of the divisor that fits, then subtract it from the number.",
    "text": [
-    "Find the biggest multiple of the divisor that fits, then subtract it from the number.",
-    "For 39 ÷ 6: 6 × 6 = 36 fits into 39, but 7 × 6 = 42 is too big. So there are 6 groups, and 39 − 36 = 3 is left over.",
-    "The remainder must be less than 6. If 6 or more were left over, one more group of 6 would fit.",
-    "In a story: 39 pencils packed in boxes of 6 fill 6 boxes, and 3 pencils are left over."
+    "39 ÷ 6 asks how many full groups of 6 fit and how many are left. Six groups use 6 × 6 = 36. There are not enough left for one more group.",
+    "Take away what the full groups use: 39 − 36 = 3. The quotient is 6 groups. The remainder is 3 left over. Do not put 6 in the remainder box.",
+    "The remainder is less than the divisor: otherwise one more full group would fit."
    ],
+   "followups": { "slip": "quotient-as-remainder", "guided": "gen:divr:39,7", "check": "gen:divr:90,7" },
    "problem": "It gave the rule only: no 'too big' multiple, no reason the remainder is less than the divisor, no context.",
    "severity": "medium"
   },
@@ -1476,11 +1476,12 @@
    "index": 0,
    "original": "A fall of 3 °C each hour for 4 hours is 4 jumps of −3 on the number line. / Start at the first temperature and make the jumps.",
    "text": [
-    "4 × (−3) is 4 jumps of −3 from 0 on the number line: −3, −6, −9, −12. So 4 × (−3) = −12.",
-    "Now make the first number 1 smaller each time: 3 × (−3) = −9, 2 × (−3) = −6, 1 × (−3) = −3, 0 × (−3) = 0. Each answer is 3 more than the one before.",
-    "Keep the pattern going: (−1) × (−3) = 3 and (−2) × (−3) = 6. So a negative times a negative is positive.",
-    "Use these sign rules for each product and quotient in the example."
+    "Look first at 4 × (−7): start at zero and make four jumps of −7. You land at −28.",
+    "The products for 4 and −4 must add to zero: the two factors 4 and −4 cancel when added. So the product for −4 is the opposite of −28, which is 28.",
+    "The next step is division: (−24) ÷ (−8) = 3 because 3 × (−8) = −24. Finish with 28 − 3 = 25."
    ],
+   "followups": { "slip": "sign-rule", "guided": "gen:aiintx:1,6,-6,-48,6", "check": "gen:aiintx:1,-9,4,-42,3" },
+   "widget": {"type": "numberline", "from": -28, "to": 28, "step": 7, "marks": [-28, 0, 28], "jumps": [[0, -7], [-7, -14], [-14, -21], [-21, -28], [0, 28]]},
    "problem": "The jumps did not match a product, and negative × negative was never shown.",
    "severity": "medium"
   },
@@ -1490,11 +1491,11 @@
    "index": 0,
    "original": "Work out each product or quotient with the sign rule, then add or subtract the results from left to right.",
    "text": [
-    "Single products first. 2 × (−5) is 2 lots of −5, which is −10: different signs give a negative answer.",
-    "Division follows the same rule: 24 ÷ (−8) = −3, because (−3) × (−8) = 24. Same signs give a positive answer: (−4) × (−6) = 24.",
-    "Now a whole expression: work out each product or quotient with the sign rule, then add or subtract the results from left to right.",
-    "2 × (−5) − 24 ÷ (−8) = (−10) − (−3) = −10 + 3 = −7."
+    "First multiply: 2 × (−5) means two lots of −5, so it is −10. Different signs give a negative product.",
+    "Now divide: 24 ÷ (−8) = −3 because (−3) × (−8) = 24. Different signs give a negative quotient, too.",
+    "Now subtract the quotient, not its size: (−10) − (−3) = −10 + 3 = −7."
    ],
+   "followups": { "slip": "sign-rule", "guided": "gen:aiintx:1,3,-7,-54,6", "check": "gen:aiintx:1,6,-8,30,-3" },
    "problem": "It started with a mixed expression and never said why the sign rule holds.",
    "severity": "medium"
   },
@@ -1517,10 +1518,12 @@
    "index": 0,
    "original": "Change any subtraction into adding the opposite. Same signs: add the sizes and keep the sign. Different signs: subtract the sizes and take the sign of the larger size.",
    "text": [
-    "Change any subtraction into adding the opposite. Same signs: add the sizes and keep the sign. Different signs: subtract the sizes and take the sign of the larger size.",
-    "(−17) + (−7): both are negative, so add the sizes, 17 + 7 = 24, and keep the minus. The answer is −24.",
-    "With a subtraction: 5 − 9 = 5 + (−9). The signs are different, so subtract the sizes: 9 − 5 = 4. 9 is the larger size and it is negative, so the answer is −4."
+    "For (−17) + (−7), start at −17. Adding −7 means moving 7 places left, not right.",
+    "Both numbers are negative. Add their absolute values: 17 + 7 = 24. Keep the minus sign: (−17) + (−7) = −24. Two minus signs make a positive product, not a positive sum.",
+    "For different signs, subtract the smaller absolute value from the larger absolute value. Keep the sign of the number with the larger absolute value. If the absolute values are equal, the sum is zero.",
+    "Subtracting a negative is a different case: it means adding its opposite. Use the separate subtraction lesson for that case."
    ],
+   "followups": { "slip": "negatives-make-positive", "guided": "gen:aiint:-11,-38,0", "check": "gen:aiint:-14,-40,0" },
    "problem": "No intermediate step (17 + 7 = 24) and no example of subtraction rewritten as adding the opposite.",
    "severity": "medium"
   },
