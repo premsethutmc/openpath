@@ -940,7 +940,7 @@ Unsupported question type (0): .
 | alcub: All the zeros of a cubic, by the factor theorem | `MATH.algebra.factor-theorem` | 165 | 0 | 81/28/56 | `160adf4b` |
 | alrule: The rule behind a table of values | `MATH.algebra.linear-two-variables` | 300 | 0 | 51/186/63 | `62e832c2` |
 | alsol2: Completing a solution of ax + by = c | `MATH.algebra.linear-two-variables` | 300 | 0 | 112/158/30 | `41e30db6` |
-| algcd: GCD of two quadratics | `MATH.algebra.polynomial-gcd-lcm` | 300 | 0 | 18/114/168 | `0279c287` |
+| algcd: GCD of two quadratics | `MATH.algebra.polynomial-gcd-lcm` | 300 | 0 | 18/114/168 | `3de7c260` |
 | allcm: LCM of two quadratics | `MATH.algebra.polynomial-gcd-lcm` | 300 | 0 | 35/109/156 | `2cad3954` |
 | alratl: A rational expression in lowest terms | `MATH.algebra.rational-expressions` | 300 | 0 | 18/116/166 | `3aad9fb2` |
 | alratx: Excluded values of a rational expression | `MATH.algebra.rational-expressions` | 300 | 0 | 57/137/106 | `4ae10148` |
@@ -982,7 +982,7 @@ Unsupported question type (0): .
 | alinf: Solutions of a linear equation in two variables | `MATH.algebra.linear-two-variables` | 300 | 0 | 154/68/78 | `3ff98061` |
 | almeth: Substitution, elimination and cross-multiplication: the key step | `MATH.algebra.linear-systems` | 450 | 0 | 85/183/182 | `ca04b7ec` |
 | alkcase: The value of k for no solution or infinitely many | `MATH.algebra.linear-systems` | 300 | 0 | 100/104/96 | `4da413fe` |
-| alsysx: Pairs of linear equations from ages, digits, speeds and rectangles | `MATH.algebra.linear-systems` | 400 | 0 | 109/72/219 | `1a4e75be` |
+| alsysx: Pairs of linear equations from ages, digits, speeds and rectangles | `MATH.algebra.linear-systems` | 400 | 0 | 109/72/219 | `5be87e8e` |
 | alfop: Sum, difference, product and quotient of functions | `MATH.algebra.function-operations` | 400 | 0 | 160/80/160 | `e4e2db55` |
 | alsump: Sums of series whose general term is a polynomial in k | `MATH.sequences.power-sums` | 300 | 0 | 80/156/64 | `67b48357` |
 | alcvoc: Parts of a circle and its symmetry | `MATH.geometry.circle-theorems` | 400 | 0 | 165/160/75 | `6f4da6c0` |
@@ -1028,8 +1028,8 @@ Unsupported question type (0): .
 | amcyc: Cyclic patterns in recurring decimals (sevenths and thirteenths) | `MATH.number.real-numbers` | 400 | 0 | 0/167/233 | `c7552215` |
 | amdec: A fraction as a terminating or recurring decimal | `MATH.number.real-numbers` | 88 | 0 | 6/36/46 | `c9b5be98` |
 | amrop: Operations on real numbers: adding and multiplying surds | `MATH.number.real-numbers` | 400 | 0 | 175/50/175 | `7888bd7a` |
-| amcube: Surface area and volume of a cube combined with a hemisphere or cylinder | `MATH.measurement.combined-solids` | 400 | 0 | 122/54/224 | `94e8cbf4` |
-| ammodel: Modelling real objects (tents, bowls, tanks, cones) as combinations of solids | `MATH.measurement.combined-solids` | 818 | 0 | 4/132/682 | `243b6914` |
+| amcube: Surface area and volume of a cube combined with a hemisphere or cylinder | `MATH.measurement.combined-solids` | 400 | 0 | 122/54/224 | `ade6cfa5` |
+| ammodel: Modelling real objects (tents, bowls, tanks, cones) as combinations of solids | `MATH.measurement.combined-solids` | 818 | 0 | 4/132/682 | `2c5936b6` |
 | amcshape: Area and perimeter of composite shapes with semicircles, quadrants, triangles and trapeziums | `MATH.measurement.trapezium-area` | 450 | 0 | 90/180/180 | `715df9f8` |
 | ammidc: Using the converse of the midpoint theorem | `MATH.geometry.midpoint-theorem` | 400 | 0 | 134/266/0 | `b5d19f82` |
 | ampyrp: Surface area of pyramids with rectangular, triangular, hexagonal and other bases | `MATH.measurement.pyramids` | 400 | 0 | 100/100/200 | `6cf860ac` |
@@ -1083,7 +1083,7 @@ Unsupported question type (0): .
 | aosetop: Union, intersection, difference and complement of finite sets | `MATH.algebra.sets` | 400 | 0 | 157/157/86 | `b6edaff6` |
 | aosub: Counting subsets and proper subsets of a finite set | `MATH.algebra.sets` | 110 | 0 | 4/29/77 | `c453381e` |
 | aoinex: Counting with n(A ∪ B) = n(A) + n(B) − n(A ∩ B) | `MATH.algebra.sets` | 300 | 0 | 93/104/103 | `f99a9be7` |
-| aocart: Counting elements of A × B and relations from A to B | `MATH.algebra.relations` | 228 | 0 | 99/99/30 | `a9b169d3` |
+| aocart: Counting elements of A × B and relations from A to B | `MATH.algebra.relations` | 228 | 0 | 99/99/30 | `e06e7a57` |
 | aorel: Is a relation given by a rule reflexive, symmetric, transitive? | `MATH.algebra.relations` | 102 | 0 | 24/36/42 | `2456e45f` |
 | aodom: The domain of a real function | `MATH.algebra.functions` | 450 | 0 | 90/126/234 | `b1246150` |
 | aorange: The range of a quadratic function | `MATH.algebra.functions` | 300 | 0 | 50/113/137 | `d5ec8a59` |
@@ -1176,7 +1176,7 @@ Unsupported question type (0): .
 | apadj3: The adjoint of a 3 × 3 matrix | `MATH.matrices.adjoint-inverse` | 300 | 0 | 0/127/173 | `73a9abe5` |
 | aprank: The rank of a 3 × 4 matrix | `MATH.matrices.rank-row-reduction` | 300 | 0 | 100/100/100 | `5ef557b8` |
 | apcartl: Writing out the ordered pairs (or triples) of a Cartesian product | `MATH.sets-relations.cartesian-product` | 120 | 0 | 40/60/20 | `0a8b5d8e` |
-| apcarteq: Equal ordered pairs | `MATH.sets-relations.cartesian-product` | 1008 | 0 | 168/672/168 | `ced55fff` |
+| apcarteq: Equal ordered pairs | `MATH.sets-relations.cartesian-product` | 1008 | 0 | 168/672/168 | `2f72f435` |
 | apmcon: Constructing a matrix from a rule aᵢⱼ (and its transpose) | `MATH.algebra.matrices` | 160 | 0 | 20/12/128 | `43f8a815` |
 | apmtype: The order and the type of a matrix | `MATH.algebra.matrices` | 279 | 0 | 213/0/66 | `5eab4334` |
 | apmeq: Equality of matrices | `MATH.algebra.matrices` | 2171 | 0 | 1859/156/156 | `cca66a31` |
@@ -1275,7 +1275,7 @@ Unsupported question type (0): .
 | aslocpar: The locus of a point equidistant from a point and a line | `MATH.coordinate.locus` | 400 | 0 | 4/74/322 | `56d13652` |
 | aspair: The slopes of a pair of lines through the origin | `MATH.coordinate.pair-of-lines` | 300 | 0 | 11/58/231 | `ba66ecf7` |
 | aspairang: The angle between a pair of lines through the origin | `MATH.coordinate.pair-of-lines` | 300 | 0 | 16/55/229 | `e9ee688a` |
-| asline: The equation of a line through two points | `MATH.coordinate.straight-lines` | 400 | 0 | 20/124/256 | `ad08508c` |
+| asline: The equation of a line through two points | `MATH.coordinate.straight-lines` | 400 | 0 | 20/124/256 | `433a7e0e` |
 | asperpd: The perpendicular distance from a point to a line | `MATH.coordinate.straight-lines` | 400 | 0 | 124/276/0 | `ad050566` |
 | asparld: The distance between two parallel lines | `MATH.coordinate.straight-lines` | 400 | 0 | 29/114/257 | `bd65657f` |
 | aslang: The angle between two lines in general form | `MATH.coordinate.straight-lines` | 400 | 0 | 40/181/179 | `6027af9d` |
@@ -1303,7 +1303,7 @@ Unsupported question type (0): .
 | ascloc: The circle described by a condition on |z| | `MATH.number.complex-locus` | 400 | 0 | 28/172/200 | `61a8fbf8` |
 | asdemo: Powers of a complex number by de Moivre's theorem | `MATH.number.de-moivre-roots` | 110 | 0 | 20/30/60 | `d4ced15b` |
 | asroot: The nth roots of a complex number | `MATH.number.de-moivre-roots` | 120 | 0 | 9/42/69 | `f1a871e3` |
-| asaddp: The addition rule for two events | `MATH.probability.events` | 400 | 0 | 17/195/188 | `215e9375` |
+| asaddp: The addition rule for two events | `MATH.probability.events` | 400 | 0 | 17/195/188 | `b7968023` |
 | asmex: Mutually exclusive and exhaustive events | `MATH.probability.events` | 320 | 0 | 80/160/80 | `eeb9aa3d` |
 | asbayes: Bayes' theorem: which source produced it | `MATH.probability.bayes` | 400 | 0 | 17/54/329 | `ee2d77d5` |
 | astotp: Bayes' theorem: which bag the ball came from | `MATH.probability.bayes` | 400 | 0 | 80/27/293 | `c37a2562` |
@@ -1317,7 +1317,7 @@ Unsupported question type (0): .
 | aslinpar: The parametric form of a line: the point at a given distance | `MATH.coordinate.straight-lines` | 300 | 0 | 60/106/134 | `daedc7ed` |
 | asgenf: From the general form Ax + By + C = 0: slope, intercepts, normal form, parallel and perpendicular lines | `MATH.coordinate.straight-lines` | 500 | 0 | 144/214/142 | `5d7baa7c` |
 | asevset: Events as sets of outcomes: not A, A and B, A or B | `MATH.probability.events` | 300 | 0 | 143/157/0 | `7cf6d428` |
-| asadd3: The addition theorem for three events | `MATH.probability.events` | 300 | 0 | 0/97/203 | `95f13dc1` |
+| asadd3: The addition theorem for three events | `MATH.probability.events` | 300 | 0 | 0/97/203 | `9bde4c03` |
 | asbern: One-point, two-point and Bernoulli distributions | `MATH.probability.binomial-distribution` | 300 | 0 | 54/146/100 | `e8cde7a6` |
 | asleq: Vector and Cartesian equations of a line in space | `MATH.coordinate.space-lines` | 300 | 0 | 100/100/100 | `90624ac3` |
 | asint3: The point of intersection of two lines in space | `MATH.coordinate.space-lines` | 300 | 0 | 70/230/0 | `6db9052a` |
@@ -1375,7 +1375,7 @@ Unsupported question type (0): .
 | atcsimp: Simplifying with the compound-angle formulas | `MATH.trigonometry.compound-angle-identities` | 126 | 0 | 42/42/42 | `bc0f4b5d` |
 | athalf: Half-angle values from one ratio | `MATH.trigonometry.compound-angle-identities` | 120 | 0 | 10/30/80 | `4684ad8b` |
 | atmdf: Mean deviation of a frequency distribution | `MATH.statistics.mean-deviation` | 400 | 0 | 134/133/133 | `b1be8bc9` |
-| atgvar: Variance of grouped data by the step-deviation method | `MATH.statistics.dispersion` | 400 | 0 | 143/143/114 | `2c02368e` |
+| atgvar: Variance of grouped data by the step-deviation method | `MATH.statistics.dispersion` | 400 | 0 | 143/143/114 | `e327e2ee` |
 | atpara: Area of a parallelogram by the cross product | `MATH.vectors.products` | 300 | 0 | 13/137/150 | `0a6c1cb6` |
 | athalft: Half-angle formulae in a triangle | `MATH.trigonometry.triangle-laws` | 300 | 0 | 100/100/100 | `f1906abc` |
 | atapp: Distances and heights with the sine and cosine rules | `MATH.trigonometry.triangle-laws` | 400 | 0 | 0/282/118 | `e1264c01` |
@@ -1402,7 +1402,7 @@ Unsupported question type (0): .
 | auqsplit: Solving ax² + bx + c = 0 by splitting the middle term | `MATH.algebra.quadratics` | 400 | 0 | 60/128/212 | `fb6175d2` |
 | auqf: Solving a quadratic equation with the quadratic formula (irrational roots) | `MATH.algebra.quadratics` | 400 | 0 | 36/44/320 | `a151e609` |
 | auqcs: Completing the square: x² + bx + c = (x + h)² + k | `MATH.algebra.quadratics` | 620 | 0 | 155/155/310 | `ccf71667` |
-| auqwp: Quadratic word problems: numbers, ages and speeds | `MATH.algebra.quadratics` | 400 | 0 | 13/288/99 | `b4bd5203` |
+| auqwp: Quadratic word problems: numbers, ages and speeds | `MATH.algebra.quadratics` | 400 | 0 | 13/288/99 | `46cdfe05` |
 | ausec: The section formula: internal division, midpoint and points of trisection | `MATH.coordinate.distance` | 400 | 0 | 46/92/262 | `3bbbeae0` |
 | aurat: The ratio in which a point or an axis divides a segment | `MATH.coordinate.distance` | 400 | 0 | 99/256/45 | `3ed92fb7` |
 | aucen: The centroid of a triangle, and a missing vertex from the centroid | `MATH.coordinate.distance` | 400 | 0 | 14/186/200 | `a5fda193` |

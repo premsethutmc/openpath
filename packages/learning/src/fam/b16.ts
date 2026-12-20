@@ -448,6 +448,8 @@ const cl16Choices = (p: number[]) => shuf16("apcartl", p, cl16Lists(p).map((o) =
 const D_CEQ: [number, number][] = [[0, 2], [-6, 6], [-6, 6], [0, 5]];
 const ceqK = (s: number) => 2 + (s % 2);
 const ceqU = (s: number) => 1 + (s % 3);
+/** slip-visibility@1: n/d as a number when whole, else as the written fraction (an input recovery does not read as integers) */
+const ceqQ = (n: number, d: number): number | string => (n % d === 0 ? n / d : rs(rr(n, d)));
 const ceqW = (s: number) => (s % 2 ? -1 : 1) * (1 + ((s + 1) % 3));
 function ceqText([f, x, y, s]: number[]) {
   if (f === 0) {
@@ -3461,7 +3463,15 @@ const NEW16: Def[] = [
     reject: (p) => (ceqOk(p) ? null : "Pairs with whole-number solutions x, y from −6 to 6."),
     prompt: ceqText,
     solve: ([f, x, y, s]) => ({
-      steps: [st("equate", "compare", CART, ["first entries", "second entries"], f === 0 ? "two equations, one in each unknown" : "two simultaneous equations"), ...(f === 0 ? [st("scale-x", "multiply", LIN, [ceqK(s), x / ceqK(s)], x)] : []), st("solve", "solve", f === 0 ? LIN : "MATH.algebra.linear-systems", [f, s], `(${n_(x)}, ${n_(y)})`)],
+      // slip-visibility@1: the arithmetic of each way of solving, one step per operation (operationTagged marks the signed ones)
+      steps: [st("equate", "compare", CART, ["first entries", "second entries"], f === 0 ? "two equations, one in each unknown" : "two simultaneous equations"),
+        // a value that is not whole is written as a fraction ("−16/3"): fraction arithmetic, not an integer step
+        ...(f === 0 ? [st("x-part", "subtract", CART, [ceqQ(x + ceqU(s) * ceqK(s), ceqK(s)), ceqU(s)], ceqQ(x, ceqK(s))), st("scale-x", "multiply", x % ceqK(s) === 0 ? CART : LIN, [ceqK(s), x / ceqK(s)], x), st("y-value", "subtract", CART, [ceqQ(y * ceqK(s) + ceqW(s), ceqK(s)), ceqQ(ceqW(s), ceqK(s))], y)]
+          // x + y = A and x − y = B: adding gives 2x = A + B, then y = A − x
+          : f === 1 ? [st("add-equations", "add", CART, [x + y, x - y], 2 * x), st("x-value", "divide", CART, [2 * x, 2], x), st("y-value", "subtract", CART, [x + y, x], y)]
+          // 2x + y = A and x − 3y = B: 3 × the first plus the second gives 7x = 3A + B, then y = A − 2x
+          : [st("scale-first", "multiply", CART, [2 * x + y, 3], 3 * (2 * x + y)), st("add-equations", "add", CART, [3 * (2 * x + y), x - 3 * y], 7 * x), st("x-value", "divide", CART, [7 * x, 7], x), st("x-term", "multiply", CART, [2, x], 2 * x), st("y-value", "subtract", CART, [2 * x + y, 2 * x], y)]),
+        st("solve", "solve", f === 0 ? LIN : "MATH.algebra.linear-systems", [f, s], `(${n_(x)}, ${n_(y)})`)],
       answer: `(${n_(x)}, ${n_(y)})`,
     }),
     // independent: substitute the answer into both entries
@@ -3496,8 +3506,21 @@ const NEW16: Def[] = [
         "scale-x": ["Multiply both sides by the denominator to isolate x."],
         "equate": ["Two ordered pairs are equal only when their first entries are equal and their second entries are equal."],
         "solve": ["Each equation has one unknown, so solve each on its own."],
+        "x-part": ["Take the number added to x/k away from both sides, keeping its sign."],
+        "y-value": ["Take away (or add back) the number next to the unknown, keeping its sign, so the unknown is on its own."],
+        "add-equations": ["Adding the equations cancels y, because +y and −y (or +3y and −3y) add to 0."],
+        "scale-first": ["Multiply the first equation by 3 so that its y term (3y) cancels the −3y in the second."],
+        "x-value": ["Divide both sides by the number of x's."],
+        "x-term": ["Put the value of x back into the first equation: first work out its x term."],
       }),
-    explain: (s) => (s.id === "equate" ? `Equal ordered pairs: equate the ${s.inputs[0]} and the ${s.inputs[1]}: ${s.value}` : s.id === "scale-x" ? `x = ${s.inputs[0]} × (${rs(rr(Number(s.value), Number(s.inputs[0])))}) = ${n_(Number(s.value))}` : `Solving gives (x, y) = ${s.value}`),
+    explain: (s) => {
+      // slip-visibility@1: the arithmetic steps, written with fractions where a value is not whole
+      const f = (v: number) => { for (let d = 1; d <= 12; d++) if (Math.abs(v * d - Math.round(v * d)) < 1e-9) return d === 1 ? n_(v) : rs(rr(Math.round(v * d), d)); return String(v); };
+      const sym: Record<string, string> = { add: "+", subtract: "−", multiply: "×", divide: "÷" };
+      const w = (v: unknown) => (typeof v === "string" ? v : f(Number(v)));
+      if (sym[s.op] && s.id !== "scale-x") { const b = w(s.inputs[1]); return `${w(s.inputs[0])} ${sym[s.op]} ${/^[−-]/.test(b) ? `(${b})` : b} = ${w(s.value)}`; }
+      return s.id === "equate" ? `Equal ordered pairs: equate the ${s.inputs[0]} and the ${s.inputs[1]}: ${s.value}` : s.id === "scale-x" ? `x = ${s.inputs[0]} × (${rs(rr(Number(s.value), Number(s.inputs[0])))}) = ${n_(Number(s.value))}` : `Solving gives (x, y) = ${s.value}`;
+    },
     domain: D_CEQ,
     keep: ceqOk,
     difficulty: ([f]) => (f === 0 ? 2 : f === 1 ? 1 : 3),

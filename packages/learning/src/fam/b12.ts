@@ -1078,8 +1078,11 @@ export const B12: Def[] = [
     reject: (p) => (!inR(p, [[-6, 6], [-6, 6], [-6, 6]]) || p.includes(0) || new Set(p).size !== 3 || p[1] >= p[2] ? "(x + a)(x + b) and (x + a)(x + c) with different non-zero a, b, c from −6 to 6." : null),
     prompt: ([a, b, c]) => `Find the GCD of ${pl(mulP([1, a], [1, b]))} and ${pl(mulP([1, a], [1, c]))}.`,
     solve: ([a, b, c]) => ({
+      // slip-visibility@1: each factorisation's two numbers, checked by their product and sum (arith-ops@2, as alratx)
       steps: [
+        ...((k) => (pairWork(k, "1", a, b), k.steps))(calc(GL)),
         st("factor1", "factorise", FAC, [pl(mulP([1, a], [1, b]))], `(${pl([1, a])})(${pl([1, b])})`),
+        ...((k) => (pairWork(k, "2", a, c), k.steps))(calc(GL)),
         st("factor2", "factorise", FAC, [pl(mulP([1, a], [1, c]))], `(${pl([1, a])})(${pl([1, c])})`),
         st("common", "compare", GL, [pl([1, a])], pl([1, a])),
       ],
@@ -3678,7 +3681,7 @@ export const B12: Def[] = [
     prompt: (p) => sysxText(p),
     solve: (p) => {
       const [x, y] = sysxAns(p);
-      return { steps: [st("model", "write", SYS, [p[0]], sysxEqs(p)), st("solve", "solve", SYS, [], tup(x, y))], answer: tup(x, y) };
+      return { steps: [st("model", "write", SYS, [p[0]], sysxEqs(p)), ...sysxWork(p), st("solve", "solve", SYS, [], tup(x, y))], answer: tup(x, y) };
     },
     // independent: the pair must satisfy both conditions as stated in the problem
     validate: (p, v) => {
@@ -4554,6 +4557,33 @@ function sysxText(p: number[]): string {
   if (k === 2) return `A motor boat goes ${(u + v) * w} km downstream in ${w} ${w === 1 ? "hour" : "hours"}, and ${(u - v) * (w + 1)} km upstream in ${w + 1} hours. Find the speed of the boat in still water and the speed of the stream, in km/h. Give (boat, stream).`;
   return `The length of a rectangular garden is ${v} m more than its width, and its perimeter is ${2 * (2 * u + v)} m. Find its length and width in metres. Give (length, width).`;
 }
+/** slip-visibility@1: the arithmetic of solving each model, one operation per step (the method the lesson teaches:
+ *  undo the multipliers, then add the two equations for twice one unknown and subtract them for twice the other, or
+ *  substitute for the ages). */
+function sysxWork(p: number[]): Step[] {
+  const [k, u, v, w] = p;
+  const [x, y] = sysxAns(p);
+  const c = calc(SYS);
+  if (k === 0) {
+    // x + y = S and x − w = v(y − w): x = vy − vw + w, so (v + 1)y = S + vw − w
+    const vw = c.mul("ages-vw", v, w), top = c.sub("ages-top", c.add("ages-sum", x + y, vw), w), times = c.add("ages-times", v, 1);
+    c.sub("ages-x", x + y, c.div("ages-y", top, times));
+  } else {
+    // the sum and the difference of the two unknowns, then add for 2x and subtract for 2y
+    const sum = k === 1 ? u + v : k === 2 ? c.div("undo-sum", (u + v) * w, w) : c.div("undo-sum", 2 * (2 * u + v), 2);
+    if (k === 1) {
+      // (10y + x) − (10x + y) = 9(y − x): the model's difference is y − x, so adding gives 2y and subtracting gives 2x
+      const diff = c.div("undo-difference", 9 * (y - x), 9);
+      c.div("y-value", c.add("add-equations", sum, diff), 2);
+      c.div("x-value", c.sub("subtract-equations", sum, diff), 2);
+    } else {
+      const diff = k === 2 ? c.div("undo-difference", (u - v) * (w + 1), w + 1) : v;
+      c.div("x-value", c.add("add-equations", sum, diff), 2);
+      c.div("y-value", c.sub("subtract-equations", sum, diff), 2);
+    }
+  }
+  return c.steps;
+}
 function sysxEqs(p: number[]): string {
   const [k, u, v, w] = p;
   const [x, y] = sysxAns(p);
@@ -4802,5 +4832,21 @@ const OPS: Record<string, Record<string, [string, string]>> = {
     "b-coefficient": ["The x coefficient: (−1) × sum", "In x² − (sum)x + (product) the sum is taken away, so the x coefficient is the sum with its sign changed."],
   },
   alkcase: { "k-value": ["m times the first coefficient", "The second equation is m times the first, so the matching coefficient is m times as big, with its sign."] },
+  // slip-visibility@1
+  algcd: PAIR_OPS,
+  alsysx: {
+    "undo-sum": ["The sum of the two unknowns", "Divide by the number the sum was multiplied by, to undo it."],
+    "undo-difference": ["The difference of the two unknowns", "Divide by the number the difference was multiplied by, to undo it."],
+    "add-equations": ["Add the two equations", "Adding the sum and the difference cancels one unknown and leaves twice the other."],
+    "subtract-equations": ["Subtract the two equations", "Taking the difference from the sum cancels the first unknown and leaves twice the second."],
+    "x-value": ["Halve it", "Twice the first unknown is known, so divide by 2."],
+    "y-value": ["Halve it", "Twice the second unknown is known, so divide by 2."],
+    "ages-vw": ["Open the bracket", "v(y − w) is vy − vw: multiply the times by the years."],
+    "ages-sum": ["Put the ages together", "Substituting x = vy − vw + w into x + y = S gives (v + 1)y = S + vw − w; first add vw."],
+    "ages-top": ["Take away the years", "Then take away w to finish the right-hand side."],
+    "ages-times": ["How many times y", "vy and y together make (v + 1) lots of y."],
+    "ages-y": ["The son's age", "Divide both sides by v + 1 to leave y on its own."],
+    "ages-x": ["The father's age", "The two ages add to the sum, so take the son's age away."],
+  },
 };
 B12.splice(0, B12.length, ...B12.map((d) => (OPS[d.id] ? withOps(d, OPS[d.id]) : d)));

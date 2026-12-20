@@ -4602,8 +4602,6 @@ const SURD_LABS: Record<string, Lab> = {
   "x-k2": ["The largest square factor", "A square root is simpler when the biggest square number that divides it is taken out."],
   "x-m": ["What is left under the root", "Dividing by the square factor leaves the number that stays under the square root sign."],
 };
-/** r = 7k/2 written as a decimal in the question: the number of halves, r × 2, for the fraction r = 7k/2 (k odd, k > 1). */
-const halves = (k: number): Step[] => (k % 2 === 1 && k > 1 ? [xop(COMB, "x-r2", "multiply", (7 * k) / 2, 2)] : []);
 const HALVES: Record<string, Lab> = { "x-r2": ["The radius in halves", "Writing the radius as a fraction (so many halves) lets the 7 in 22/7 cancel."] };
 const parts4 = (fs: number[]) => fs.map((n) => pr(n));
 /** The numbers that make up each part of ammodel, as fractions, in the order of its parts. */
@@ -4970,7 +4968,8 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
       const r = q(7 * k, 2);
       // exposed@3: the change's last division when it ends in a decimal (231 ÷ 2 = 115.5), and the final sum or difference
       const sum = (all: Step[]) => totalled(all, [Q(w === 1 ? a ** 3 : 6 * a * a), val(st.find((x) => x.id === "part")!.value)!], w === 1 && m === 2);
-      st = put(st, "part", halves(k));
+      // fewer-hidden@1: 3.5 written in halves too (k = 1), as for every other odd k: the chain cancels 7/2, not 3.5
+      st = put(st, "part", inHalves(k));
       if (w === 1) return sum(put(put(st, "cube", [sq(CVOL, "x-a2", a), xop(CVOL, "x-a3", "multiply", a * a, a)]), "part", chain(COMB, "x-part", m === 1 ? [PI7, r, r, pr(h)] : [pr(2, 3), PI7, r, r, r], true)));
       return sum(put(put(st, "cube", [sq(COMB, "x-a2", a), xop(COMB, "x-6a2", "multiply", 6, a * a)]), "part", chain(COMB, "x-part", m === 1 ? [pr(2), PI7, r, pr(h)] : [PI7, r, r], true)));
     },
@@ -4984,8 +4983,10 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
     { num: vd, own: { total: "Total" } },
   ],
   ammodel: [
-    (p, st) => totalled(modelFactors(p).reduce((out, fr, i) => put(out, `p${i}`, chain(COMB, `x-p${i}`, fr, true)), p[0] === 0 ? st : put(st, "p0", halves(p[1]))), st.filter((x) => /^p\d$/.test(x.id)).map((x) => val(x.value)!)),
-    { ...HALVES, "x-p#-c#": ["Cancel", CANCEL], "x-p#-m#": ["Multiply", PAIRS], "x-p#-d": ["Divide", ONCE], "x-p#-e": ["Divide", ENDS] },
+    // fewer-hidden@1: the tent's question gives the diameter, so its radius is a division (7 ÷ 2 = 3.5, 14 ÷ 2 = 7) before the
+    // parts; the other models give the radius as a decimal, written in halves for every odd k (3.5 too), as amcombv does
+    (p, st) => totalled(modelFactors(p).reduce((out, fr, i) => put(out, `p${i}`, chain(COMB, `x-p${i}`, fr, true)), put(st, "p0", p[0] === 0 ? [xop(COMB, "x-r", "divide", 7 * p[1], 2)] : inHalves(p[1]))), st.filter((x) => /^p\d$/.test(x.id)).map((x) => val(x.value)!)),
+    { ...HALVES, "x-r": ["The radius: half the diameter", "The floor's diameter is given; every formula for the walls and the roof uses the radius, which is half of it."], "x-p#-c#": ["Cancel", CANCEL], "x-p#-m#": ["Multiply", PAIRS], "x-p#-d": ["Divide", ONCE], "x-p#-e": ["Divide", ENDS] },
     { num: vd, own: { total: "Total" } },
   ],
   amcshape: [
