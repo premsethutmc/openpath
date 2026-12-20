@@ -195,6 +195,29 @@ describe("negative controls: each must fail", () => {
       fails(checkWorking([...p], fraction(p[1], p[2]), lesson, w, w.map((sc) => sc.steps.map(stepLine))), /repeats an earlier step for y/);
     });
   }
+  // Codex review 4e0d646: structural edits made to the generator and the screen together; the independent specification
+  // (recurring-working-spec.ts) must refuse each
+  const both = (p: readonly number[], lesson: "worked_steps" | "nines" | "spot_the_mistake", edit: (w: WorkingScreen[]) => void) => {
+    const w = lessonWorking([...p], lesson, [[1, 2, 36], [1, 2, 32]])!;
+    edit(w);
+    return checkWorking([...p], fraction(p[1], p[2]), lesson, w, w.map((sc) => sc.steps.map(stepLine)), [[1, 2, 36], [1, 2, 32]]);
+  };
+  test("step by step: the whole y contrast deleted, only the 10x misalignment left", () =>
+    fails(both(P, "worked_steps", (w) => { w[1].steps = w[1].steps.filter((x) => x.kind === "misalign"); }), /spec: screen 2 has 1 steps, expected 7/));
+  test("99 rule: the whole y proof deleted, the fraction addition and warnings kept", () =>
+    fails(both([1, 2, 39], "nines", (w) => { w[1].steps = w[1].steps.filter((x) => !("v" in x && x.v === "y")); }), /spec: screen 2 has 3 steps, expected 8/));
+  test("spot the mistake: the addition moved before the y proof", () =>
+    fails(both([1, 2, 46], "spot_the_mistake", (w) => { const j = w[1].steps.findIndex((x) => x.kind === "join"); const [join] = w[1].steps.splice(j, 1); w[1].steps.unshift(join); }), /spec: screen 2 step 1: kind is join, expected let/));
+  test("spot the mistake: the truncation of 0.46 while the wrong answer stays 2.46", () =>
+    fails(both([1, 2, 46], "spot_the_mistake", (w) => { w[0].steps[0] = { ...w[0].steps[0], of: { whole: 0, pre: "", block: "46" } }; }), /spec: screen 1 step 1: about 0\.\(46\), expected 2\.\(46\)/));
+  for (const [p, lesson] of [[P, "worked_steps"], [[1, 2, 39], "nines"], [[1, 2, 46], "spot_the_mistake"]] as const) {
+    test(`${lesson}: y replaced with 2y (false coefficients such as 1002y)`, () =>
+      fails(both(p, lesson, (w) => { for (const sc of w) sc.steps = sc.steps.map((x) => ("v" in x && x.v === "y" ? { ...x, v: "2y" } : x)); }), /spec: screen 2 step \d+: v is 2y, expected y/));
+  }
+  test("a contrast that does not simplify, or is the lesson's own check, fails", () => {
+    fails(both(P, "worked_steps", (w) => { w[1].steps = w[1].steps.map((x) => (x.kind !== "misalign" ? { ...x, of: { whole: 2, pre: "", block: "01" } } : x)); }), /not a reducible contrast/);
+    fails(both(P, "worked_steps", (w) => { w[1].steps = w[1].steps.map((x) => (x.kind !== "misalign" ? { ...x, of: { whole: 2, pre: "", block: "36" } } : x)); }), /not a reducible contrast/);
+  });
   test("a step on a letter before it is defined fails", () => {
     const w = base(); w[0].steps = [w[0].steps[1], ...w[0].steps];
     fails(checkWorking(P, A, "worked_steps", w), /uses x before x is defined/);

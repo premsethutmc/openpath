@@ -56,6 +56,9 @@ A section's text, its mathematics and its approval are checked separately; passi
    repeating part by itself and joining the whole number back; for the mistake lesson the cut-off answer, the right
    working and the comparison). The screens must show exactly the checked lines, each with a reason, about one question,
    in order; the lesson's practice and check questions are never its example or a contrast in it.
+   The working must also match, step for step, an independent specification of each lesson
+   (`recurring-working-spec.ts`, sharing no code with the generator): the same steps, order, letters, decimals and
+   multipliers, so an edit made to the generator and the screen together still fails.
 4. **Approval**: still the review registry. A changed working is a new revision, pending review.
 
 `withoutRepetition` never cuts a step of a checked working; the check runs on the assembled lesson (`lessonBlocks`), and

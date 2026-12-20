@@ -367,7 +367,7 @@ export type Def = {
      *  lesson's own practice and check questions, which no example in the working may be. Null: the lesson keeps its template. */
     working?: {
       screens: (p: number[], lesson: string, avoid: number[][]) => import("./recurring-working").WorkingScreen[] | null;
-      check: (p: number[], answer: string, lesson: string, screens: import("./recurring-working").WorkingScreen[], shown?: string[][]) => string[];
+      check: (p: number[], answer: string, lesson: string, screens: import("./recurring-working").WorkingScreen[], shown?: string[][], avoid?: number[][]) => string[];
     };
   };
   // ---- families@2

@@ -12,6 +12,8 @@
  * shows a checked working as the section's worked solution and never lets withoutRepetition drop one of its steps).
  */
 
+import { specProblems } from "./recurring-working-spec";
+
 // ---------------------------------------------------------------- exact rationals
 type Rat = readonly [bigint, bigint];
 const absB = (a: bigint) => (a < 0n ? -a : a);
@@ -204,8 +206,9 @@ export const REQUIRED: Record<WorkingLesson, WorkingStep["kind"][]> = {
  * throughout; the text on screen must be exactly the lines written from the checked steps.
  * `shown`: the lines actually on each screen (the screen's math after its question line), in the same screen order.
  */
-export function checkWorking(p: readonly number[], answer: string, lesson: WorkingLesson, screens: WorkingScreen[], shown?: string[][]): string[] {
-  const problems: string[] = [];
+export function checkWorking(p: readonly number[], answer: string, lesson: WorkingLesson, screens: WorkingScreen[], shown?: string[][], avoid: readonly (readonly number[])[] = []): string[] {
+  // the working is exactly the independently specified one (recurring-working-spec.ts), step for step, then checked exactly
+  const problems: string[] = specProblems(p, lesson, screens as unknown as { steps: Record<string, unknown>[] }[], avoid);
   const d = amrecDecimal(p);
   const m = /^(\d+)\/(\d+)$/.exec(answer) ?? /^(\d+)$/.exec(answer);
   if (!m) return [`answer ${answer} is not a fraction`];
@@ -297,5 +300,5 @@ export function checkWorking(p: readonly number[], answer: string, lesson: Worki
 const LESSONS = new Set<string>(["worked_steps", "nines", "spot_the_mistake"]);
 export const AMREC_WORKING = {
   screens: (p: number[], lesson: string, avoid: number[][]) => (LESSONS.has(lesson) ? lessonWorking(p, lesson as WorkingLesson, avoid) : null),
-  check: (p: number[], answer: string, lesson: string, screens: WorkingScreen[], shown?: string[][]) => (LESSONS.has(lesson) ? checkWorking(p, answer, lesson as WorkingLesson, screens, shown) : [`no working is defined for ${lesson}`]),
+  check: (p: number[], answer: string, lesson: string, screens: WorkingScreen[], shown?: string[][], avoid: number[][] = []) => (LESSONS.has(lesson) ? checkWorking(p, answer, lesson as WorkingLesson, screens, shown, avoid) : [`no working is defined for ${lesson}`]),
 };

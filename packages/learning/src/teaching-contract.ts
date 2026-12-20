@@ -484,7 +484,7 @@ export function workingProblems(screen: Screen, strategy: Strategy | null, p: Pr
   if (own.some((sc) => (sc.why?.length ?? 0) !== (sc.math?.length ?? 1) - 1 || sc.why!.some((x) => !x.trim()))) problems.push("a working step has no reason");
   // the unaided checks are never the example or an example inside the working
   for (const id of [strategy.guided, strategy.check]) if (id && id.replace(/:(mc|w)$/, "") === p.id) problems.push(`${id === strategy.check ? "the check" : "the guided question"} is the lesson's own example`);
-  problems.push(...family.teach.working.check(p.params, p.answer, w.lesson, screens, own.map((sc) => (sc.math ?? []).slice(1))));
+  problems.push(...family.teach.working.check(p.params, p.answer, w.lesson, screens, own.map((sc) => (sc.math ?? []).slice(1)), avoid));
   return problems;
 }
 
