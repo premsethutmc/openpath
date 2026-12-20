@@ -1176,7 +1176,7 @@
    "kind": "card",
    "competency": "MATH.algebra.polynomial-gcd-lcm",
    "title": "Find GCD and LCM of polynomials",
-   "hash": "f48be036",
+   "hash": "23099673",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -1971,7 +1971,7 @@
    "kind": "card",
    "competency": "MATH.coordinate.straight-lines",
    "title": "Use straight-line equations",
-   "hash": "4fbd4a3b",
+   "hash": "769a24df",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -4668,7 +4668,7 @@
    "kind": "card",
    "competency": "MATH.probability.events",
    "title": "Apply event algebra",
-   "hash": "7b84c6ee",
+   "hash": "d55c8445",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -15064,7 +15064,7 @@
    "kind": "help",
    "competency": "MATH.algebra.polynomial-gcd-lcm",
    "title": "GCD of two quadratics",
-   "hash": "1d22a9f6",
+   "hash": "ca39d612",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15598,7 +15598,7 @@
    "kind": "help",
    "competency": "MATH.algebra.linear-systems",
    "title": "Pairs of linear equations from ages, digits, speeds and rectangles",
-   "hash": "bf29a761",
+   "hash": "2f086500",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15892,7 +15892,7 @@
    "kind": "help",
    "competency": "MATH.measurement.combined-solids",
    "title": "Surface area and volume of a cube combined with a hemisphere or cylinder",
-   "hash": "5813d062",
+   "hash": "a35941ed",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16110,7 +16110,7 @@
    "kind": "help",
    "competency": "MATH.measurement.combined-solids",
    "title": "Modelling real objects (tents, bowls, tanks, cones) as combinations of solids",
-   "hash": "e98f0eca",
+   "hash": "16c37719",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -17183,7 +17183,7 @@
    "kind": "help",
    "competency": "MATH.algebra.relations",
    "title": "Counting elements of A × B and relations from A to B",
-   "hash": "747638ec",
+   "hash": "fce3efcc",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -18031,7 +18031,7 @@
    "kind": "help",
    "competency": "MATH.sets-relations.cartesian-product",
    "title": "Equal ordered pairs",
-   "hash": "792b8a54",
+   "hash": "752475c6",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19831,7 +19831,7 @@
    "kind": "help",
    "competency": "MATH.probability.events",
    "title": "The addition theorem for three events",
-   "hash": "98bcde9a",
+   "hash": "25897507",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -19847,7 +19847,7 @@
    "kind": "help",
    "competency": "MATH.probability.events",
    "title": "The addition rule for two events",
-   "hash": "eb6de171",
+   "hash": "c0013772",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20222,7 +20222,7 @@
    "kind": "help",
    "competency": "MATH.coordinate.straight-lines",
    "title": "The equation of a line through two points",
-   "hash": "263288b0",
+   "hash": "b89e6e79",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -20894,7 +20894,7 @@
    "kind": "help",
    "competency": "MATH.statistics.dispersion",
    "title": "Variance of grouped data by the step-deviation method",
-   "hash": "3ce16d09",
+   "hash": "a3e4a724",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -22079,7 +22079,7 @@
    "kind": "help",
    "competency": "MATH.algebra.quadratics",
    "title": "Quadratic word problems: numbers, ages and speeds",
-   "hash": "6c9da771",
+   "hash": "36b42cda",
    "source": "rule",
    "from": "steps",
    "classes": [
