@@ -5,6 +5,38 @@
   {
    "date": "2026-12-20",
    "status": "waiting for approval",
+   "title": "Twenty-eighth independent review: 15 lessons decided, all 15 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen, worked out every number again (every calendar date was checked against the real calendar) and checked the practice and check questions. Every sum and date is right, but each lesson has a teaching fault, so all 15 are sent back. Sides and corners: the mistake lesson only says 'Not 5, but 23' and never shows 4 + 4 and 5 + 5 + 5; 'step by step' writes 4 × 2 and 5 × 3 for Class 1, and its check needs 'a circle has 0 sides', which it never says. Calendar: 'add 7', the chapter and 'step by step' write lines like 3 + 7 × 1 = 10 for Class 1 (the chapter also says 'a leap year divides by 4' and has no practice or check); 'what it uses' is a skill name for a teacher; the mistake lesson never counts the Tuesdays 3, 10, 17. Longest and shortest: the chapter's ordering method gives shortest first while its example asks tallest first; 'compare two at a time' shows only towers 1 and 2 but answers tower 4, and never compares two at a time; the mistake lesson has no picture and no heights. Heaviest and lightest: the chapter and 'step by step' say the picture shows every parcel's cubes but show one balance (and 'step by step' labels it Parcel 1 for a question about bags); 'one in each hand' never says more cubes means heavier; the mistake lesson's check is its own example with two bags swapped. Making change: 'what it uses' is a skill name and teacher advice, and its practice question is the original question. Not decided: longest and shortest 'step by step' (no fault found by reading, but the automatic teaching check fails, so it cannot be approved). No lesson was changed.",
+   "links": [
+    {
+     "label": "Sides and corners: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.shape-properties"
+    },
+    {
+     "label": "Calendar: five lessons (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.calendar"
+    },
+    {
+     "label": "Longest and shortest: three lessons (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.length-comparison"
+    },
+    {
+     "label": "Heaviest and lightest: four lessons (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.mass-comparison"
+    },
+    {
+     "label": "Making change: one lesson (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.money-change"
+    },
+    {
+     "label": "All changes",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "status": "waiting for approval",
    "title": "Twenty-seventh independent review: 15 lessons decided, 3 approved and 12 sent back",
    "what": "A separate Claude session that wrote none of these lessons read every screen, worked out every number again and checked the practice and check questions. Approved (3), all in repeating patterns: 'clap and say it' (9, 9, 7, 7, … the next card is 9; the check's answer is 1, and starting the pattern again gives 5, so the slip is caught), 'put each repeat in its own row' (the ? sits under 3; the check catches copying the last card) and 'step by step' (2, 4, 7, 8 starts again with 2; the check's answer is 1). Sent back (12). Every sum in them is right, but each has a teaching fault. Calendar patterns: the mistake lesson never shows 5 + 7 = 12 and one more for the step right, and the mistake's answer is not one of the check's choices; '2 by 2 square' and 'step by step' write lines like '10 + 3 moves: 31' that read as a wrong sum, and 'step by step' never teaches the diagonal move its check needs. Repeating patterns: in the chapter, the shapes-and-colours picture shows the opposite of what the words say, and the weaving screen teaches groups of 3 for a pattern that repeats every 4; in the mistake lesson, the check gives the right answer even with the mistake. Places in a row: every worked example uses an animal in place 1, so the counting is never shown; the checks ask 'how many to the right', which the lessons never teach; 'what it uses' is a skill name for a teacher. Sides and corners: 'what it uses' is the same kind of teacher note, and 'skip count' writes 4 × 3 for Class 1 while its check (3 triangles) is answered on the screen itself.",
    "links": [
