@@ -69121,19 +69121,42 @@
     },
     {
      "contentHash": "sha256:001cafb9679ecc09f2c213a5bbbda3fdb3fedbcdc5d06f015cab4924d83b68a8",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-19T15:05:25.529Z",
-      "note": "content changed: the decision on sha256:3c7214806b60 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Codex",
+      "at": "2026-12-20T01:16:42.983Z",
+      "note": "Arithmetic and fresh cut-off feedback pass. “Start with the method that always works: call the number x, multiply by 100 and subtract.” overstates the 100 multiplier; limit that instruction to this two-digit repeat beginning immediately after the point. The validator still accepts a coordinated deletion of y = 39/99 from the generated working and screen. Require divide in the fractional-part derivation, not just elsewhere in the lesson.",
+      "ref": "bb32ccc65d310974ecba438b8ea377ffa6785e99"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Arithmetic and fresh cut-off feedback pass. “Start with the method that always works: call the number x, multiply by 100 and subtract.” overstates the 100 multiplier; limit that instruction to this two-digit repeat beginning immediately after the point. The validator still accepts a coordinated deletion of y = 39/99 from the generated working and screen. Require divide in the fractional-part derivation, not just elsewhere in the lesson."
+     ],
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:3c7214806b60d920964d40922ede2979db512569d88899fe53312e4a725c1f63"
+     "supersedes": "sha256:3c7214806b60d920964d40922ede2979db512569d88899fe53312e4a725c1f63",
+     "authorship": {
+      "author": "Claude",
+      "commit": "bb32ccc65d310974ecba438b8ea377ffa6785e99"
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:0498834410adb7730528fa4d6a879a65e4ae83f3fde0b899cbcaa61914d51ca9"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": false,
+      "digest": "sha256:d75d841577a3db3519f63b3a65a6d85c0c3ed9ac02807b3e637f181121b5175f"
+     },
+     "reviewer": "Codex",
+     "reviewedAt": "2026-12-20T01:16:42.983Z"
     }
    ]
   },
@@ -69187,19 +69210,42 @@
     },
     {
      "contentHash": "sha256:d60e5c59594a70e4faa7c95d70c1f72c87c5f84cd2166ee7474cd6833d7ad4f5",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-19T15:05:25.533Z",
-      "note": "content changed: the decision on sha256:9864f61e9b85 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Codex",
+      "at": "2026-12-20T01:16:45.753Z",
+      "note": "The cut-off feedback and difference 23/4950 are correct, but the comparison line jumps from 0.00464646… to 23/4950; its reason only explains which is bigger. Show 244/99 − 123/50 = (12200 − 12177)/4950. The validator also accepts deleting y = 46/99 from both the generated working and screen. Require the division before adding the whole part.",
+      "ref": "bb32ccc65d310974ecba438b8ea377ffa6785e99"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "The cut-off feedback and difference 23/4950 are correct, but the comparison line jumps from 0.00464646… to 23/4950; its reason only explains which is bigger. Show 244/99 − 123/50 = (12200 − 12177)/4950. The validator also accepts deleting y = 46/99 from both the generated working and screen. Require the division before adding the whole part."
+     ],
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:9864f61e9b85894109c58b9b9119227d65ea32408a46715cc159b71c288fabd7"
+     "supersedes": "sha256:9864f61e9b85894109c58b9b9119227d65ea32408a46715cc159b71c288fabd7",
+     "authorship": {
+      "author": "Claude",
+      "commit": "bb32ccc65d310974ecba438b8ea377ffa6785e99"
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:db84532ade9e79ebe1a82112d0ecc5466fb4adcde14b771b1d5dfdb4e65097d4"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": false,
+      "digest": "sha256:5c5ebccc5c5648ee03269b76689bc295ef0d285d87c2ce49ced1ae81f905436b"
+     },
+     "reviewer": "Codex",
+     "reviewedAt": "2026-12-20T01:16:45.753Z"
     }
    ]
   },
@@ -69270,19 +69316,43 @@
     },
     {
      "contentHash": "sha256:424af882c0edb82e7f333b45ba7f44d42bff0d30025656e79194312c81f5e6be",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-19T15:05:25.525Z",
-      "note": "content changed: the decision on sha256:806825945db3 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Codex",
+      "at": "2026-12-20T01:16:40.227Z",
+      "note": "The displayed 245/99, factorization, 10x counterexample, and 67/33 contrast are correct; guided and check are fresh. The safeguard still accepts removing 100y = 203.030303… from both the generated contrast and visible maths. Require each derivation to contain its own scaled equation before subtraction.",
+      "ref": "bb32ccc65d310974ecba438b8ea377ffa6785e99"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "The displayed 245/99, factorization, 10x counterexample, and 67/33 contrast are correct; guided and check are fresh. The safeguard still accepts removing 100y = 203.030303… from both the generated contrast and visible maths. Require each derivation to contain its own scaled equation before subtraction."
+     ],
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:806825945db3a2fd7eb1087ce4e82d93787a546367857e15cd153e36a169a8c7"
+     "supersedes": "sha256:806825945db3a2fd7eb1087ce4e82d93787a546367857e15cd153e36a169a8c7",
+     "authorship": {
+      "author": "Claude",
+      "commit": "bb32ccc65d310974ecba438b8ea377ffa6785e99"
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:ec3194ab99ae0e67b22d5b9985abce00823671d36c9083bff7f2e8b656f25172"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": false,
+      "digest": "sha256:344f2d9f6a0de68e48188ee1b50b974009aa4676e53daedb8087df0c02c540f5"
+     },
+     "reviewer": "Codex",
+     "reviewedAt": "2026-12-20T01:16:40.227Z"
     }
    ]
   },
