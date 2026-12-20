@@ -12442,22 +12442,42 @@
    "revisions": [
     {
      "contentHash": "sha256:96514bbcbd1f74f7ec16e6502102c3766dba25eca0d43f7af74f421a8a2888d1",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.249Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:49:52.409Z",
+      "note": "Maths correct (July 2027 calendar, 5 is Monday; one row down 5 + 7 = 12, one column right 13; ten-per-row slip 5 + 10 + 1 = 16; guided April 2026 19 up 12; check May 2026 18 up 11, option D). Faults: (standard 3) no correct working is shown, only 'Not 16, but 13': the screen says one row down adds 7 but never writes 5 + 7 = 12 and one more for the column to the right, 13, so the +1 for the sideways move is never taught. (standard 4) the check asks a move up; the warned slip (a row is 10) gives 18 - 10 = 8, which is not among its options (25, 12, 10, 11), so the check does not show whether the slip was unlearnt.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (July 2027 calendar, 5 is Monday; one row down 5 + 7 = 12, one column right 13; ten-per-row slip 5 + 10 + 1 = 16; guided April 2026 19 up 12; check May 2026 18 up 11, option D). Faults: (standard 3) no correct working is shown, only 'Not 16, but 13': the screen says one row down adds 7 but never writes 5 + 7 = 12 and one more for the column to the right, 13, so the +1 for the sideways move is never taught. (standard 4) the check asks a move up; the warned slip (a row is 10) gives 18 - 10 = 8, which is not among its options (25, 12, 10, 11), so the check does not show whether the slip was unlearnt."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c6bc2cdf8a5bda2e298256e8ce86ca63a6cf576ac0118c63b064836f9ec2589e"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:770dd48f917b0d68003198bd00dfcbbf653257350f99a816ccfe38a40b8a930e"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:49:52.409Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -12519,15 +12539,18 @@
     },
     {
      "contentHash": "sha256:d3effedea84a6a84473e91db263ae897a1924f33cf0c4076d466b8de420f9959",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.759Z",
-      "note": "content changed: the decision on sha256:d2385e2b48f6 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:15.268Z",
+      "note": "Maths correct (October 2027 calendar, 10 is Sunday: square 10, 11, 17, 18; down +7, right +1, down-right +8, down-left +6; 10 + 7 + 7 + 7 = 31; guided June 2026 12 up 5; check October 2027 from 3 down-right 3 times: 11, 19, 27, option B; forgetting the sideways move gives 24, option D, so the diagonal taught here is checked). Fault (standard 5): the working line '10 + 3 moves: 31.' reads to a Class 1 child as the sum 10 + 3 = 31 (a wrong sum); it should say 10 + 7 + 7 + 7 = 31 as the screen's own text does.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (October 2027 calendar, 10 is Sunday: square 10, 11, 17, 18; down +7, right +1, down-right +8, down-left +6; 10 + 7 + 7 + 7 = 31; guided June 2026 12 up 5; check October 2027 from 3 down-right 3 times: 11, 19, 27, option B; forgetting the sideways move gives 24, option D, so the diagonal taught here is checked). Fault (standard 5): the working line '10 + 3 moves: 31.' reads to a Class 1 child as the sum 10 + 3 = 31 (a wrong sum); it should say 10 + 7 + 7 + 7 = 31 as the screen's own text does."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -12535,7 +12558,27 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:74809e98c7decfe712025d735502cbb6d117cde68c1b5c45191cb49fe8e54317"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:cdc445d285b1e6daa79e49083dd925bb2edaeff7335670a5199c97c82f3f0d7b"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:15.268Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -12550,22 +12593,42 @@
    "revisions": [
     {
      "contentHash": "sha256:35199c383bfd638393089e4d5d01fa588186cc089a950d1ca17b1b8ef21fa56a",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.249Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:17.300Z",
+      "note": "Maths correct (April 2026, 17 down one row 24; guided March 2027 2 down 3 times 9, 16, 23; check January 2026 2 down-left once 8). Faults: (standard 3) the method says 'work out how much one move adds or takes away' but never says why a row down adds 7 (a week has 7 days) nor how to find the change for a sideways or diagonal move; the check needs down-left (+6), which this lesson never teaches. (standard 5) the line '17 + 1 moves: 24.' reads to a Class 1 child as the wrong sum 17 + 1 = 24; it should be 17 + 7 = 24.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (April 2026, 17 down one row 24; guided March 2027 2 down 3 times 9, 16, 23; check January 2026 2 down-left once 8). Faults: (standard 3) the method says 'work out how much one move adds or takes away' but never says why a row down adds 7 (a week has 7 days) nor how to find the change for a sideways or diagonal move; the check needs down-left (+6), which this lesson never teaches. (standard 5) the line '17 + 1 moves: 24.' reads to a Class 1 child as the wrong sum 17 + 1 = 24; it should be 17 + 7 = 24."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:61b0056cd3f6fe8d738269ed97d00e6c9e0191db792c6f2532bdf6fb70515f87"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:45dd901b53d0072548ee42fdc3b7cad542c30c8ac1e7d8d63c107b2cde177f97"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:17.300Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -17854,15 +17917,18 @@
     },
     {
      "contentHash": "sha256:06e9cd669bdff7559781dcea3cfd52bb14a9dcc1bf8a48ac69d20c5aba8357a3",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.716Z",
-      "note": "content changed: the decision on sha256:0135d80546a5 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:27.516Z",
+      "note": "Checked: 6, 1, 6, 1, 6, ? next 1; triangle-triangle-circle part has 3 shapes; over 1 under 3 in 13 crossings: overs at 1, 5, 9, 13 = 4; red circle, blue square, red triangle, ... item 9 is a red triangle. Faults: (standard 1) on the two-ways screen the picture contradicts the words: the table shows shapes circle, square repeating every 2 and colours red, blue, green repeating every 3, while the words say shapes repeat every 3 and colours every 2; and it ends 'That is option B' with no options on the screen. (standard 3) the weaving screen teaches 'over, over, under' and 'count in groups of 3' but its example repeats every 4 (over, under, under, under), and the working jumps from 'repeats every 4' to 'So the answer is 4' without 13 = 4 + 4 + 4 + 1 (one over in each of 3 full repeats and one more at crossing 13). (standard 4) no guided or check question is found; teachingEligibility reports not-checked.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Checked: 6, 1, 6, 1, 6, ? next 1; triangle-triangle-circle part has 3 shapes; over 1 under 3 in 13 crossings: overs at 1, 5, 9, 13 = 4; red circle, blue square, red triangle, ... item 9 is a red triangle. Faults: (standard 1) on the two-ways screen the picture contradicts the words: the table shows shapes circle, square repeating every 2 and colours red, blue, green repeating every 3, while the words say shapes repeat every 3 and colours every 2; and it ends 'That is option B' with no options on the screen. (standard 3) the weaving screen teaches 'over, over, under' and 'count in groups of 3' but its example repeats every 4 (over, under, under, under), and the working jumps from 'repeats every 4' to 'So the answer is 4' without 13 = 4 + 4 + 4 + 1 (one over in each of 3 full repeats and one more at crossing 13). (standard 4) no guided or check question is found; teachingEligibility reports not-checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -17870,7 +17936,28 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:9b5c7e2e478e70a9a32155ccdecfc50265090f39149f1e498b19fff9f2907585"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_014AeEbXcQwajjyNgQDA82DL",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:76625739b5a05873cb0f9e9ab2b4ec7e25a85c0ee75c31b63a20c5290ba939ab"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:27.516Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -17885,22 +17972,42 @@
    "revisions": [
     {
      "contentHash": "sha256:3ba835ca32cc5481d6432966e4173867676171514a2361f77192423cdb6f24a0",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.211Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:29.558Z",
+      "note": "Recomputed: 9, 9, 7, 7, 9, 9, 7, 7, 9, ? has 9 cards = 2 repeats of 4 and 1 card, so ? is place 2 of 9, 9, 7, 7: 9. Guided 2, 8, 3, 4, 2, 8, 3, 4, 2, ? place 2: 8. Check 5, 5, 1, 1, 5, 5, 1, 1, 5, 5, 1, ? (11 cards, ? is place 4): 1; restarting the pattern gives 5, so the start-again slip is caught; a different pattern from the example. Number-card picture matches; plain Class 1 words (say it, clap on the first of each repeat, one more after the last card); figure widget only, no drawn SVG; teaching checks pass.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:ad000d179376ee6f163facc2cd2f578ce3e01f1ac239c6d241c8c8aa8533c0ba"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:0732189e802c0803e38e7845cabc954d33f38e7f41f5dd7b380acec3e67d2e97"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:29.558Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy",
+     "approvalDigest": "sha256:5e493f215968a29fb1a01727f76e03cb8c078fddfadd2f9f9a1beb367b0e830a"
     }
    ]
   },
@@ -17930,23 +18037,44 @@
     },
     {
      "contentHash": "sha256:bd86e66541005dd11e3327fb247baa4085acbd50a09e5bc41adf381d2669f78c",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-17T08:40:58.925Z",
-      "note": "content changed: the decision on sha256:65faaecae2c1 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:31.551Z",
+      "note": "Recomputed: 2, 8, 3, 4, 2, 8, 3, 4, 2, 8, ? (10 cards): rows 2 8 3 4 / 2 8 3 4 / 2 8 ?, the ? sits under 3, so 3. Row picture (tiles table) matches the words. Guided 4, 4, 7, 7, 4, 4, 7, 7, 4, 4, 7, ? place 4: 7. Check 1, 9, 2, 3, 1, 9, 2, 3, ? starts a new row: 1, option D; copying the last card gives 3 (B) and skipping one gives 9 (A), so both slips are caught. Fresh pattern; Class 1 language; why it works is said (each row is one repeat, so the ? matches the number above it).",
+      "ref": "a9972b82cbfb0a960a38656a865502d2e7021fad"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:65faaecae2c1a34c01cecd4cdbf83ad9cc2b4bef8dffadbb18bd4582ee058210",
      "authorship": {
       "author": "Claude",
       "commit": "a9972b82cbfb0a960a38656a865502d2e7021fad"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2bdf5af59112705a0d54bc35772a3748cf46b13d3b0d00840ba4b63fa92b7ce9"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXcQwajjyNgQDA82DL",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:e7528aefe4c03ea4dc814ccbfa9e5c2adb19dad9fc76022abbd7371dd0767a6c"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:31.551Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy",
+     "approvalDigest": "sha256:8314542cd2607ba522f27fd80463d0663635f1680291c317572261f8594dc40c"
     }
    ]
   },
@@ -17961,22 +18089,42 @@
    "revisions": [
     {
      "contentHash": "sha256:c5a29448279fc2954a5a2d93311b3f2f7b361a6e5cb4d8ad006a26dacf22b473",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.212Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:33.543Z",
+      "note": "Maths correct (9, 9, 7, 7, 9, 9, 7, 7, 9, 9, 7, ? is place 4 of 9, 9, 7, 7: 7; restarting gives 9; guided 4, 4, 7, 7, 4, 4, 7, 7, 4, 4, ? place 3: 7). Faults: (standard 4) the check 4, 4, 7, 7, 4, 4, 7, 7, 4, ? has answer 4 (place 2), and the warned slip, starting the pattern again from its first number, also gives 4, so the check cannot catch it. (standard 3) no correct working is shown, only 'Not 9, but 7': the last part 9, 9, 7 is never written out to show one more 7 finishes it.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (9, 9, 7, 7, 9, 9, 7, 7, 9, 9, 7, ? is place 4 of 9, 9, 7, 7: 7; restarting gives 9; guided 4, 4, 7, 7, 4, 4, 7, 7, 4, 4, ? place 3: 7). Faults: (standard 4) the check 4, 4, 7, 7, 4, 4, 7, 7, 4, ? has answer 4 (place 2), and the warned slip, starting the pattern again from its first number, also gives 4, so the check cannot catch it. (standard 3) no correct working is shown, only 'Not 9, but 7': the last part 9, 9, 7 is never written out to show one more 7 finishes it."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:44657ee91fc565c7326d38a0873ed3b7007f6bad71797aa928a71acfd7ad2fb0"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:3e52424386cfea9a8a6b4c69cc33a32b45ee01da41ec0a2ae788df7eae85d771"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:33.543Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -18006,23 +18154,44 @@
     },
     {
      "contentHash": "sha256:6e5b3774ac5e144e12e4c0a2023dc5cbeb5dea8db7c37b6bb8dd8379d7533759",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-17T08:40:58.924Z",
-      "note": "content changed: the decision on sha256:16ba33b1d004 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:35.480Z",
+      "note": "Recomputed: 2, 4, 7, 8, 2, 4, 7, 8, ? (8 cards = 2 full repeats) so ? is place 1: 2; tiles picture with rows 2 4 7 8 / 2 4 7 8 / ? matches. Guided 9, 9, 7, 7, 9, 9, 7, 7, ? place 1: 9. Check 5, 5, 1, 1, 5, 5, 1, 1, 5, 5, ? (10 cards, place 3): 1; restarting from the first number or copying the last card gives 5, so the slip is caught; a different pattern and place from the example. Method stated in Class 1 words with the reason (see where the last part stops); teaching checks pass; no drawn SVG.",
+      "ref": "a9972b82cbfb0a960a38656a865502d2e7021fad"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:16ba33b1d00482dcc93036e389765ae76ac88b2fe2ceea7e8c3c7de839d90d73",
      "authorship": {
       "author": "Claude",
       "commit": "a9972b82cbfb0a960a38656a865502d2e7021fad"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:e39c5d59d957fad60fd71ab7b7496cc0690b093e87c08f522663916cb84e3e75"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXcQwajjyNgQDA82DL",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:6991818b46bb656fa35e666c5e9145dd4e9a4c87bc1bc63d3021ffe118397852"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:35.480Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy",
+     "approvalDigest": "sha256:40a72fe6da89b890bf6eb1597bac6791923909f1c57a491d260cf13f6dd2b22d"
     }
    ]
   },
@@ -34958,15 +35127,18 @@
     },
     {
      "contentHash": "sha256:898442f5b2c8118e10527a6339c0f9b337dcc673a56e5a6f8ae40382d2b307e2",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.719Z",
-      "note": "content changed: the decision on sha256:7608c55853bf (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:37.913Z",
+      "note": "Checked: parrot first from the left in parrot, goat, rabbit, dog, hen (1); shelves top 8 balls, middle 9 cups, bottom 2 cars: just above the cups is the top shelf, 8; fence square (1,1) to (5,5): duck (2,3), dog (2,2), goat (3,4) inside, cow (6,6) outside. Faults: (standard 3) the first example's animal is in place 1, so counting along the row and 'first from the left can be last from the right' are never shown; the fence screen gives no working ('Look at the picture: the answer is cow') and ends 'So the answer is option C: cow' with no options on the screen. (standard 4) no guided or check question is found; teachingEligibility reports not-checked.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Checked: parrot first from the left in parrot, goat, rabbit, dog, hen (1); shelves top 8 balls, middle 9 cups, bottom 2 cars: just above the cups is the top shelf, 8; fence square (1,1) to (5,5): duck (2,3), dog (2,2), goat (3,4) inside, cow (6,6) outside. Faults: (standard 3) the first example's animal is in place 1, so counting along the row and 'first from the left can be last from the right' are never shown; the fence screen gives no working ('Look at the picture: the answer is cow') and ends 'So the answer is option C: cow' with no options on the screen. (standard 4) no guided or check question is found; teachingEligibility reports not-checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -34974,7 +35146,28 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:5be2ed925925321f643ff6461c4bf0174188b20736c00bc022fb5fd1583ebff5"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVrjMbfDWRx58TG72Z",
+       "session_014AeEbXcQwajjyNgQDA82DL",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:e83d22f427bde6c38b4236acdd2abf9f0c8221ee156f48270a2a7ebd1d13cbef"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:37.913Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -35004,15 +35197,18 @@
     },
     {
      "contentHash": "sha256:607fc5c293447a513144e1d8735d6c1ed0e70b5da7eba10a4e8ae4941e06e138",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:10.005Z",
-      "note": "content changed: the decision on sha256:5f762b3b99f1 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:39.857Z",
+      "note": "Maths correct (guided duck at place 7 of 7: 6 animals to its left; check parrot at place 7 of 8: 6 to its left). Faults (standards 3 and 5): the screen is a curriculum pointer, 'Each step builds on another skill: Count objects to 20. If a step is slow, practise that skill first.' (a skill name and advice for a teacher, not words for a Class 1 child), with no example of counting along a row; the guided question gen:aarow:7,7,2,0 is the original question itself.",
+      "ref": "9812f538a2984de5fffbd22682c447d8fd93aeb8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (guided duck at place 7 of 7: 6 animals to its left; check parrot at place 7 of 8: 6 to its left). Faults (standards 3 and 5): the screen is a curriculum pointer, 'Each step builds on another skill: Count objects to 20. If a step is slow, practise that skill first.' (a skill name and advice for a teacher, not words for a Class 1 child), with no example of counting along a row; the guided question gen:aarow:7,7,2,0 is the original question itself."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -35020,7 +35216,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "9812f538a2984de5fffbd22682c447d8fd93aeb8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:3fa33998726906540e569ede6d01341c1f03fc79a6fb8efdb0a394afbae4d15b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:fcbc334fe4cc856b68f93723163eff8e50b25c71d5ca3a81ef2acc59db8b40e8"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:39.857Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -35050,15 +35264,18 @@
     },
     {
      "contentHash": "sha256:998cb2d82df5bec5bf315313d573823cf84a5740850d2ffdcd1fbf50643a41c4",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:10.005Z",
-      "note": "content changed: the decision on sha256:28184f872c2c (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:41.842Z",
+      "note": "Maths correct (duck first of duck, cat, dog, cow, parrot, hen, rabbit: place 1; guided hen place 1; check cat at place 3 of 7: 4 to its right, option B). Faults: (standard 3) the example's animal is in place 1, so numbering the boxes 1 to 7 is never shown doing any work (no counting past the first box). (standard 4) the check asks 'how many animals are to the right of the cat', which this lesson never teaches (count only the animals after the cat, not the cat; or 7 - 3 = 4); numbering the boxes gives the cat's place, 3, not the answer.",
+      "ref": "aa9fb82c469940fda7af6043aa16683b0e65fe98"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (duck first of duck, cat, dog, cow, parrot, hen, rabbit: place 1; guided hen place 1; check cat at place 3 of 7: 4 to its right, option B). Faults: (standard 3) the example's animal is in place 1, so numbering the boxes 1 to 7 is never shown doing any work (no counting past the first box). (standard 4) the check asks 'how many animals are to the right of the cat', which this lesson never teaches (count only the animals after the cat, not the cat; or 7 - 3 = 4); numbering the boxes gives the cat's place, 3, not the answer."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -35066,7 +35283,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "aa9fb82c469940fda7af6043aa16683b0e65fe98"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a690c4fcbcf87b8e03fc3d51f58756a1f99b85086bb301350303536490e6494d"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:60b9736cb28393a582e3913b501b4ea46e8e1b27dfc86f5d4d54d420909ef85a"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:41.842Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -35081,22 +35316,42 @@
    "revisions": [
     {
      "contentHash": "sha256:cd83af092b74a065ab9a9d217e2f661fd1ebb30d120f2230d38520d0edb12e63",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.213Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:43.831Z",
+      "note": "Maths correct (duck, cat, dog, cow, parrot, hen, rabbit: dog at place 3, 2 to its left, 4 to its right; guided parrot place 1; check duck at place 7 of 8: 6 to its left, option A; counting the other side gives 1, option C, so the slip is caught). Fault (standard 3): no correct working is shown, only 'Not 2, but 4': the four animals to the right of the dog (cow, parrot, hen, rabbit) are never pointed to or counted for the Class 1 child.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (duck, cat, dog, cow, parrot, hen, rabbit: dog at place 3, 2 to its left, 4 to its right; guided parrot place 1; check duck at place 7 of 8: 6 to its left, option A; counting the other side gives 1, option C, so the slip is caught). Fault (standard 3): no correct working is shown, only 'Not 2, but 4': the four animals to the right of the dog (cow, parrot, hen, rabbit) are never pointed to or counted for the Class 1 child."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:f428b22444d2e32879e272fd1132c689d9bb839ff9a66bbeec3a06a5370505c4"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:c25b36757fa877c345a9f491c1c9be3748bf6cfe0739fa5081ae082fb20d7d3e"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:43.831Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -35126,15 +35381,18 @@
     },
     {
      "contentHash": "sha256:91fb9dc6dbc68c1bbbe0d015a2cdd6482e1564f905090c7199a90ed0e125f8c4",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-17T08:40:58.926Z",
-      "note": "content changed: the decision on sha256:fe7f90b1fcb8 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:45.755Z",
+      "note": "Maths correct (duck first in duck, cat, dog, cow, parrot: place 1; guided cat in hen, cow, cat, duck, rabbit: place 3 from the right; check rabbit at place 3 of 7: 4 to its right). Faults: (standard 3) the worked example's animal is in place 1, so 'count each animal once, moving along the row' is never shown. (standard 4) the check asks how many animals are to the right of the rabbit, but the method taught (start at the side, count until you reach the animal asked about) gives 5 when followed from the right (duck, cow, hen, dog, rabbit), the count-self slip; counting the animals beside it, not the animal itself, is never taught.",
+      "ref": "a9972b82cbfb0a960a38656a865502d2e7021fad"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (duck first in duck, cat, dog, cow, parrot: place 1; guided cat in hen, cow, cat, duck, rabbit: place 3 from the right; check rabbit at place 3 of 7: 4 to its right). Faults: (standard 3) the worked example's animal is in place 1, so 'count each animal once, moving along the row' is never shown. (standard 4) the check asks how many animals are to the right of the rabbit, but the method taught (start at the side, count until you reach the animal asked about) gives 5 when followed from the right (duck, cow, hen, dog, rabbit), the count-self slip; counting the animals beside it, not the animal itself, is never taught."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -35142,7 +35400,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "a9972b82cbfb0a960a38656a865502d2e7021fad"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:60ffc0cc19210fd6ddd821ccc3f2aa1a9d5136bdc4a6bffdbe45606f8869c054"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXcQwajjyNgQDA82DL",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:520cfa458896b6d597b9ea7bd26aeceb305bcc16bcd3e11689ded6ed07b8eb2b"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:45.755Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -37044,15 +37320,18 @@
     },
     {
      "contentHash": "sha256:38f740fdc8bdcf8ac47f58ee3f34ef552d56f138882a32073c6e3012b7578507",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-01T16:03:12.483Z",
-      "note": "content changed: the decision on sha256:9bc174715e9d (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:51:26.461Z",
+      "note": "Maths correct (guided 3 hexagons x 6 sides = 18; check pentagon 5 + square 4 = 9 corners). Faults (standards 3 and 5): the screen is a curriculum pointer, 'Each step builds on another skill: Represent multiplication as equal groups. If a step is slow, practise that skill first.' (a skill name and teacher advice, not words for a Class 1 child), and the method sentence is never shown on a shape; the guided question gen:abside:6,3,3,0,0 is the original question itself.",
+      "ref": "cc93a63a826cffee49bd702811c82a21ee305520"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (guided 3 hexagons x 6 sides = 18; check pentagon 5 + square 4 = 9 corners). Faults (standards 3 and 5): the screen is a curriculum pointer, 'Each step builds on another skill: Represent multiplication as equal groups. If a step is slow, practise that skill first.' (a skill name and teacher advice, not words for a Class 1 child), and the method sentence is never shown on a shape; the guided question gen:abside:6,3,3,0,0 is the original question itself."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -37060,7 +37339,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "cc93a63a826cffee49bd702811c82a21ee305520"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:e4aa0b914ad3b9688323a64fb34f3bfb0169e6a901adc173584befba77014c1b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbWYkei9KAC3yLAqSfb",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:2b4ce2ecc0a626941677f69f6a3d384c75ca84b387515e9f9ed036c29c0a96bd"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:51:26.461Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -37090,15 +37387,18 @@
     },
     {
      "contentHash": "sha256:a1dc7d8881147e96ac3fbdc7518f4db99ddc2882bf075c50971569667859b7a7",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-01T16:03:12.483Z",
-      "note": "content changed: the decision on sha256:3ac2b875eaaf (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:51:29.008Z",
+      "note": "Maths correct (3 squares x 4 = 12, triangle 3, 12 + 3 = 15; array picture 3 rows of 4 matches; guided square 4 + circle 0 = 4 sides; check 3 triangles (9) and 3 circles (0) = 9, option A). Faults: (standard 5) for Class 1, the earliest class, the working writes '4 x 3 = 12' (multiplication); it should skip count 4, 8, 12 as the lesson's own title says. (standard 4) the check, 3 triangles and 3 circles, is answered on the screen itself ('Three triangles have 3 sides each: count 3, 6, 9'), so it is not fresh. Also the teaching contract reports text-not-instance on this screen.",
+      "ref": "cc93a63a826cffee49bd702811c82a21ee305520"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (3 squares x 4 = 12, triangle 3, 12 + 3 = 15; array picture 3 rows of 4 matches; guided square 4 + circle 0 = 4 sides; check 3 triangles (9) and 3 circles (0) = 9, option A). Faults: (standard 5) for Class 1, the earliest class, the working writes '4 x 3 = 12' (multiplication); it should skip count 4, 8, 12 as the lesson's own title says. (standard 4) the check, 3 triangles and 3 circles, is answered on the screen itself ('Three triangles have 3 sides each: count 3, 6, 9'), so it is not fresh. Also the teaching contract reports text-not-instance on this screen."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -37106,7 +37406,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "cc93a63a826cffee49bd702811c82a21ee305520"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:9dea46211b97aa96e6176dc333d39f0e25c0ca3b1986fa49ffde7a944f40598d"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbWYkei9KAC3yLAqSfb",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:d68f385e3f571d18e06af4fb81b27bc31a2cbc6d70e932b43355dc35f7b56bee"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:51:29.008Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
