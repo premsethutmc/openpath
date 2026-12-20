@@ -169,6 +169,15 @@ describe("negative controls: each must fail", () => {
   test("the contrast's scaled equation (100y = 203.030303…) left out of working and screen", () => fails(omit(P, "worked_steps", "scale"), /y = 2\.\(03\) is not worked in full: no scale/));
   test("y = 39/99 left out of working and screen", () => fails(omit([1, 2, 39], "nines", "divide"), /y = 0\.\(39\) is not worked in full: no divide/));
   test("y = 46/99 left out of working and screen", () => fails(omit([1, 2, 46], "spot_the_mistake", "divide"), /y = 0\.\(46\) is not worked in full: no divide/));
+  // Codex review 6e3c8bc: 10000y − y after only 100y was written, continued as 99y
+  for (const [p, lesson, v, at] of [[P, "worked_steps", "x", 0], [P, "worked_steps", "y", 1], [[1, 2, 39], "nines", "x", 0], [[1, 2, 39], "nines", "y", 1], [[1, 2, 46], "spot_the_mistake", "y", 1]] as const) {
+    test(`${lesson}: ${v} subtracted as 10000${v} − ${v} after 100${v} fails`, () => {
+      const w = lessonWorking([...p], lesson, [[1, 2, 36], [1, 2, 32]])!;
+      w[at].steps = w[at].steps.map((x) => (x.kind === "subtract" && x.v === v ? { ...x, hi: 4 } : x));
+      fails(checkWorking([...p], fraction(p[1], p[2]), lesson, w), /uses 10000. − ., not 100. − ./);
+      fails(checkWorking([...p], fraction(p[1], p[2]), lesson, w), /not worked in full: no subtract/);
+    });
+  }
   test("nines names the multiplier for this block width", () => expect(strategy("nines").screens[0].text[0]).toContain("the repeating block has 2 digits, so multiply by 100"));
 
   test("only the final answer is shown", () => {
@@ -240,27 +249,28 @@ describe("negative controls: each must fail", () => {
 describe("review integrity", () => {
   const reg = explanationRegistry();
   const decided = (id: string) => reg.entries.find((e) => e.id === explanationId(RN, id))!.revisions.filter((r) => r.status === "revision_required" && r.provenance.source === "independent-ai");
-  test("the #598 rejections and later review decisions are kept, and each lesson's current revision is new and pending review", () => {
+  test("the #598 rejections and later review decisions are kept, and no current revision is approved", () => {
     for (const id of LESSONS) {
       const rec = reg.entries.find((e) => e.id === explanationId(RN, id))!;
       const rejected = decided(id);
       expect(rejected.some((r) => r.reviewerSession === "session_014AeEbVRVZgCgbF2T69b8Lv")).toBe(true); // #598
       expect(rejected.some((r) => r.reviewer === "Codex")).toBe(true); // review of 57e1dc0
       const cur = rec.revisions.find((r) => r.contentHash === contentHash(RN, strategy(id)))!;
-      // worked_steps' screens did not change after the Codex review (only its check did), so that decision still stands on them
-      if (id === "worked_steps") expect(cur.status).toBe("revision_required");
-      else { expect(cur.status).toBe("pending_review"); expect(rejected.map((r) => r.contentHash)).toContain(cur.supersedes!); }
+      // a new revision waits for review; one whose screens did not change keeps the decision recorded on them
+      expect(["pending_review", "revision_required"]).toContain(cur.status);
+      if (cur.status === "pending_review") expect(rejected.map((r) => r.contentHash)).toContain(cur.supersedes!);
       expect(contentEligibility(m, strategy(id), { competency: RN, usage: "lesson" }).independentlyApproved).toBe(false);
     }
   });
   test("a rejected or stale revision marked approved does not approve the new content", () => {
     const fake: ExplanationRegistry = JSON.parse(JSON.stringify(reg));
-    for (const id of ["nines", "spot_the_mistake"]) { // the lessons whose screens changed since their last decision
+    for (const id of LESSONS) {
+      // every revision before the current one marked approved: the current screens are still not approved
       const rec = fake.entries.find((e) => e.id === explanationId(RN, id))!;
-      for (const r of rec.revisions) if (r.status === "revision_required") r.status = "approved";
+      const hash = contentHash(RN, strategy(id));
+      for (const r of rec.revisions) if (r.contentHash !== hash) r.status = "approved";
       const e = contentEligibility(m, strategy(id), { competency: RN, usage: "lesson" }, fake);
       expect(e.independentlyApproved).toBe(false);
-      expect(e.status).toBe("pending_review");
     }
   });
   test("a contributing session cannot be the independent reviewer", () => {

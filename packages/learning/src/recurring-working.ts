@@ -223,6 +223,10 @@ export function checkWorking(p: readonly number[], answer: string, lesson: Worki
     switch (s.kind) {
       case "scale": if (s.by !== hi && s.by !== lo) problems.push(`scale: multiplier ${10 ** s.by} does not move a whole block (needs ${10 ** hi}${lo ? ` or ${10 ** lo}` : ""})`); break;
       case "subtract": case "collect": case "divide":
+        // only the multiples that move whole blocks past the point are used: 10^(digits before the repeat + block width)
+        // and 10^(digits before the repeat). 10000y − y for a two-digit block also cancels, but it is not the 100y written
+        // above and would give 9999y, not 99y.
+        if (s.hi !== hi || s.lo !== lo) problems.push(`${s.kind}: uses ${10 ** s.hi}${s.v} − ${s.lo ? 10 ** s.lo : ""}${s.v}, not ${10 ** hi}${s.v} − ${lo ? 10 ** lo : ""}${s.v}`);
         if (!eq(frac(mul(x, pow10(s.hi))), frac(mul(x, pow10(s.lo))))) problems.push(`${s.kind}: the tails of ${10 ** s.hi}${s.v} and ${s.lo ? 10 ** s.lo : ""}${s.v} differ, so they do not cancel`);
         if (s.kind !== "subtract") {
           const a = floorR(mul(x, pow10(s.hi))) - floorR(mul(x, pow10(s.lo))), D = BigInt(10 ** s.hi - 10 ** s.lo);
@@ -247,7 +251,7 @@ export function checkWorking(p: readonly number[], answer: string, lesson: Worki
     const { hi, lo } = multipliers(s.of), rest = steps.slice(i + 1);
     const chain: [WorkingStep["kind"], (t: WorkingStep) => boolean][] = [
       ...(lo > 0 ? [["scale", (t: WorkingStep) => t.kind === "scale" && t.by === lo] as [WorkingStep["kind"], (t: WorkingStep) => boolean]] : []),
-      ["scale", (t) => t.kind === "scale" && t.by === hi], ["subtract", (t) => t.kind === "subtract"], ["collect", (t) => t.kind === "collect"], ["divide", (t) => t.kind === "divide"]];
+      ["scale", (t) => t.kind === "scale" && t.by === hi], ["subtract", (t) => t.kind === "subtract" && t.hi === hi && t.lo === lo], ["collect", (t) => t.kind === "collect" && t.hi === hi && t.lo === lo], ["divide", (t) => t.kind === "divide" && t.hi === hi && t.lo === lo]];
     let at = 0;
     for (const [k, fits] of chain) {
       const j = rest.findIndex((t, n) => n >= at && "v" in t && t.v === s.v && same(t.of, s.of) && fits(t));
