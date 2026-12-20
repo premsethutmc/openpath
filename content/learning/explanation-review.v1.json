@@ -4942,15 +4942,18 @@
     },
     {
      "contentHash": "sha256:1f179be71b0122a3b3bff58fa9c1f019fc605ac03662739aaeea9c52c592e4b8",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.789Z",
-      "note": "content changed: the decision on sha256:4be068688b70 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T14:57:04.383Z",
+      "note": "Maths correct (2, 3, 4 grows by 1, step 4 = 5; triangles 3, 5, 7, 9). Faults: (standard 5) the matchstick step writes '3 + 3 × 2 = 9', multiplication and order of operations for Class 1 (the earliest class); it should be 3 + 2 + 2 + 2 = 9 or the count 3, 5, 7, 9. The matchstick question says 'as in the picture' but the screen shows only a table of stick counts, no picture of the triangles. (standard 4) No guided or check question is found for this explanation, so nothing checks what it teaches; teachingEligibility reports not-checked.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (2, 3, 4 grows by 1, step 4 = 5; triangles 3, 5, 7, 9). Faults: (standard 5) the matchstick step writes '3 + 3 × 2 = 9', multiplication and order of operations for Class 1 (the earliest class); it should be 3 + 2 + 2 + 2 = 9 or the count 3, 5, 7, 9. The matchstick question says 'as in the picture' but the screen shows only a table of stick counts, no picture of the triangles. (standard 4) No guided or check question is found for this explanation, so nothing checks what it teaches; teachingEligibility reports not-checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -4958,7 +4961,27 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:5ca2657bc98970f59d0949666078fff79b2781fd1085c23121d1dba9e0bbdc76"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:68456b1d0c5391f08b12d179eb9a6f6e04629e33171af4151d030063fa33114d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T14:57:04.383Z",
+     "reviewerSession": "session_014AeEbTiH4DK2HTZEHZsDyp"
     }
    ]
   },
@@ -5020,15 +5043,18 @@
     },
     {
      "contentHash": "sha256:b1a458f287111d3cc5ad7079163928ee3d4a2e7eb7e1ce65abb0f541ee103cbe",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.789Z",
-      "note": "content changed: the decision on sha256:d0cf74519eba (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T14:57:06.860Z",
+      "note": "Maths correct (1, 2, 3, step 8 = 8; next-only slip 4; guided 4, 10, 16 + 6 each, step 8 = 46; check 9, 14, 19 + 5 each, step 6 = 34, option B; next-only gives 24, option D, so the slip is caught). Fault (standard 3): no correct working is shown: the screen says only 'Keep adding 1 until step 8. Not 4, but 8'; the counts for steps 4 to 8 (4, 5, 6, 7, 8) are never written, so a Class 1 child who stopped at the next step does not see the steps to continue.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (1, 2, 3, step 8 = 8; next-only slip 4; guided 4, 10, 16 + 6 each, step 8 = 46; check 9, 14, 19 + 5 each, step 6 = 34, option B; next-only gives 24, option D, so the slip is caught). Fault (standard 3): no correct working is shown: the screen says only 'Keep adding 1 until step 8. Not 4, but 8'; the counts for steps 4 to 8 (4, 5, 6, 7, 8) are never written, so a Class 1 child who stopped at the next step does not see the steps to continue."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -5036,7 +5062,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2bbd104708aa0c88a6d05cf3a4cd61c4b0ed49d4c08aeb63b8e6149d1da52166"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:c7eec765ebef6c673c6a9d7d78f393aa522e7eb0a1ed34d70cb6027e597f0c27"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T14:57:06.860Z",
+     "reviewerSession": "session_014AeEbTiH4DK2HTZEHZsDyp"
     }
    ]
   },
@@ -5082,23 +5127,44 @@
     },
     {
      "contentHash": "sha256:d17f22314310ec0d1b1c93cea683b4525909a4b42de5870f3e1cf785f76a0c6b",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.788Z",
-      "note": "content changed: the decision on sha256:cf750e1f2072 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T14:57:09.316Z",
+      "note": "Recomputed: 6, 8, 10 grows by 2; step 4 = 12 (table picture with '?' at step 4 matches). Guided 7, 12, 17 + 5: 22, 27, 32, 37 = step 7. Check 10, 16, 22 + 6: 28, 34, 40 = step 6, option B; stopping at the next step gives 28 (option C) and one step too many 46 (option A), so the step-counting the table teaches is checked. Fresh numbers; plain Class 1 words; table is a figure widget.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:cf750e1f20725cd563e515710785075c4fda2302203f7ce3daaea877d3e6c43b",
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:b0b4a8979d14c4285171a730ed96256bf8ed17802458ef5fe4b6f79a1ad8445b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:f995a1a5c56c2b1097932cb460186cd9c11e57b5f46adf41a3bb5eeb3a7cd468"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T14:57:09.316Z",
+     "reviewerSession": "session_014AeEbTiH4DK2HTZEHZsDyp",
+     "approvalDigest": "sha256:7c29df98c95c2eec9fd012b9a59b67b698e6bd71e306637a1ed84b834c5ce5d6"
     }
    ]
   },
@@ -5160,15 +5226,18 @@
     },
     {
      "contentHash": "sha256:d1667f6f397691d971529b1b662a362cd9cd5bb9f2e936c8aa41500d93fdd3a8",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.788Z",
-      "note": "content changed: the decision on sha256:c4db864b858b (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T14:57:12.017Z",
+      "note": "Maths correct (2, 3, 4 grows by 1, step 8 = 2 + 7 = 9; guided 7, 10, 13 + 3: step 5 = 19; check 10, 16, 22 + 6: 28, 34, 40, 46 = step 7). Fault (standard 3): the picture shows steps 1 to 3 only, and the working 'Keep adding 1: 4, 5, 6, 7, 8, 9' starts with 4, which is step 3 already in the table, and never says which step each number is. The lesson says 'until you reach the step you want' but never shows the counting of steps (step 4 = 5, … step 8 = 9), the very thing a Class 1 child gets wrong (stopping one step early or late).",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (2, 3, 4 grows by 1, step 8 = 2 + 7 = 9; guided 7, 10, 13 + 3: step 5 = 19; check 10, 16, 22 + 6: 28, 34, 40, 46 = step 7). Fault (standard 3): the picture shows steps 1 to 3 only, and the working 'Keep adding 1: 4, 5, 6, 7, 8, 9' starts with 4, which is step 3 already in the table, and never says which step each number is. The lesson says 'until you reach the step you want' but never shows the counting of steps (step 4 = 5, … step 8 = 9), the very thing a Class 1 child gets wrong (stopping one step early or late)."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -5176,7 +5245,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:d255cc8cd8eec77da3324dbd7891cee2b44b1a8c50953288a1500787419de1c6"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:ae09f012214ef5ee5e93ef0f568906bb90abcfec43ea06b12b3aeb9f63f21233"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T14:57:12.017Z",
+     "reviewerSession": "session_014AeEbTiH4DK2HTZEHZsDyp"
     }
    ]
   },
@@ -6275,15 +6363,18 @@
     },
     {
      "contentHash": "sha256:960a6a613bd8301eae54127bab2486d1dfdbcbc9faf2c7f1e9044d235027672a",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:24.828Z",
-      "note": "content changed: the decision on sha256:64e906d4e675 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T14:56:44.545Z",
+      "note": "Maths correct (−3x + 9 < −12, −3x < −21, x > 7; check at x = 8 gives −15 < −12; guided 5x < 0, x < 0; check −2x < 22, x > −11; not reversing gives x < −11, so the slip is caught). Fault (standard 3): the step 'Take 9 from both sides: the right side becomes −21' never writes the new inequality −3x < −21, so the child does not see what is then divided by −3; and the reason for reversing is circular ('because dividing by a negative number reverses an inequality') with no example of why (for instance 2 < 3 but −2 > −3). Also teachingEligibility reports worked-unverified on this screen.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (−3x + 9 < −12, −3x < −21, x > 7; check at x = 8 gives −15 < −12; guided 5x < 0, x < 0; check −2x < 22, x > −11; not reversing gives x < −11, so the slip is caught). Fault (standard 3): the step 'Take 9 from both sides: the right side becomes −21' never writes the new inequality −3x < −21, so the child does not see what is then divided by −3; and the reason for reversing is circular ('because dividing by a negative number reverses an inequality') with no example of why (for instance 2 < 3 but −2 > −3). Also teachingEligibility reports worked-unverified on this screen."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -6291,7 +6382,24 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:06a8ca2f4ee1c81adc0e38224f57dfd0c171255a9f602a0e87a20a0a674f3a20"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTN2thT566y23xBshs"
+      ],
+      "complete": true,
+      "digest": "sha256:f1e378d53d6d277a9367efaf8cebc4218543d34514fdde0a53c4e1de92d0ab7a"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T14:56:44.545Z",
+     "reviewerSession": "session_014AeEbTiH4DK2HTZEHZsDyp"
     }
    ]
   },
@@ -12213,15 +12321,18 @@
     },
     {
      "contentHash": "sha256:b34b48a3f80f42e4436a606e3799ab2e57170070c2f6ff327d59160ef6e3e528",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.760Z",
-      "note": "content changed: the decision on sha256:3084f21c6716 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T14:57:15.071Z",
+      "note": "Arithmetic checked (15 − 7 = 8; 77 + 3 = 80; 58 − 2 = 56; 73 → 7 + 3 = 10 → 1, 3 → 3, 1 × 3 = 3, and 219 → 12 → 3). Faults: (standard 5) for Class 1, the earliest class, the chapter uses a negative change ('One move changes the date by −7'), 'remainder when divided by 9', multiplying check numbers and Pascal's triangle, none suitable or explained at that class; the calendar line '15 + 1 moves: 8.' reads as a wrong sum (it should say 15 − 7 = 8). The Pascal screen shows only '1 + 9 = 10' without building the two rows. (standard 4) No guided or check question is found; teachingEligibility reports not-checked.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Arithmetic checked (15 − 7 = 8; 77 + 3 = 80; 58 − 2 = 56; 73 → 7 + 3 = 10 → 1, 3 → 3, 1 × 3 = 3, and 219 → 12 → 3). Faults: (standard 5) for Class 1, the earliest class, the chapter uses a negative change ('One move changes the date by −7'), 'remainder when divided by 9', multiplying check numbers and Pascal's triangle, none suitable or explained at that class; the calendar line '15 + 1 moves: 8.' reads as a wrong sum (it should say 15 − 7 = 8). The Pascal screen shows only '1 + 9 = 10' without building the two rows. (standard 4) No guided or check question is found; teachingEligibility reports not-checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -12229,7 +12340,27 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:e96843455c3304f57c5d06e6ba024f124f299b55ecdfe7df4df7ea6cb0a4bcf3"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:c98148ba3299a869d76876486e0ebc5337cafb7783de4af6aa8e5a1ebbabe1bc"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T14:57:15.071Z",
+     "reviewerSession": "session_014AeEbTiH4DK2HTZEHZsDyp"
     }
    ]
   },
@@ -12259,15 +12390,18 @@
     },
     {
      "contentHash": "sha256:2265f5bf4822cb82e5feff65e1101b6587d867d7a6b7d528531a4711ccd72ebb",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:10.046Z",
-      "note": "content changed: the decision on sha256:efb25eeb2cb2 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T14:57:17.712Z",
+      "note": "Maths correct (May 2027 from 9 down three rows: 9 + 7 + 7 + 7 = 30; check June 2027 from 19 up one row: 19 − 7 = 12). Fault (standards 3 and 5): the screen is a curriculum pointer, 'Each step builds on another skill: Combine quantities within 20. If a step is slow, practise that skill first.' (a skill name and advice for a teacher, not words for a Class 1 child), with no example of moving on a calendar; the guided question gen:aacalpat:1,4,9,0,3 is the original question itself.",
+      "ref": "9812f538a2984de5fffbd22682c447d8fd93aeb8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (May 2027 from 9 down three rows: 9 + 7 + 7 + 7 = 30; check June 2027 from 19 up one row: 19 − 7 = 12). Fault (standards 3 and 5): the screen is a curriculum pointer, 'Each step builds on another skill: Combine quantities within 20. If a step is slow, practise that skill first.' (a skill name and advice for a teacher, not words for a Class 1 child), with no example of moving on a calendar; the guided question gen:aacalpat:1,4,9,0,3 is the original question itself."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -12275,7 +12409,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "9812f538a2984de5fffbd22682c447d8fd93aeb8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:fcba625da4a0d704383ca545fe592ff194b1e379b33c0c8bd868eae0e51feae3"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:b1849ddbd0b065a63a7c8b0adbf718ae0f37ba46b9f71f87b13b69fd33de4e04"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T14:57:17.712Z",
+     "reviewerSession": "session_014AeEbTiH4DK2HTZEHZsDyp"
     }
    ]
   },
@@ -51587,23 +51739,44 @@
     },
     {
      "contentHash": "sha256:6c80c75adba0e5bf3b66b5108be8309ba0ef114d5ad8f7590687ea05f85bedbb",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-13T15:37:01.792Z",
-      "note": "content changed: the decision on sha256:2f3c512fd03c (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T14:56:41.804Z",
+      "note": "Recomputed: 6 + 9 = 15 = 1 ten 5 ones; 5 + 2 + 1 = 8 tens; 56 + 29 = 85; forgetting the carry gives 75. Blocks picture (7 tens, 15 ones before regrouping) matches 56 + 29. Guided 19 + 26 = 45; check 36 + 28 = 64; forgetting the carried ten gives 54, so the warned slip is caught; the check is not the screen's example. The earlier fault (curriculum skill names, teacher advice) is fixed: wording is now plain Class 2 language addressed to the child.",
+      "ref": "7acbcce93d1c9238bff6372f02b2ae8e4e121d17"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:2f3c512fd03c29b346fdece125104efd07985d89df58fdc335d9a7e40bbe7be5",
      "authorship": {
       "author": "Claude",
       "commit": "7acbcce93d1c9238bff6372f02b2ae8e4e121d17"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:9421c0929fbfbf17d83d8ed6d57b405f3e0d8af5733e087231e27d049011eba6"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTTEB8Ly4fcvgh9VDH",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:1d1773f7485d56fecaeca85a292de6845d205f5cdad755edcb79cc2ae6371040"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T14:56:41.804Z",
+     "reviewerSession": "session_014AeEbTiH4DK2HTZEHZsDyp",
+     "approvalDigest": "sha256:aad3281275411d0d26035811404f20215612ec40dbd76ae5e049ad5e70d751d2"
     }
    ]
   },
@@ -87733,15 +87906,18 @@
     },
     {
      "contentHash": "sha256:385a58d588a66694d05b822af49122bb8ec094370fbab4d9fe93e96581afb387",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-01T03:47:42.061Z",
-      "note": "content changed: the decision on sha256:1dc0deacf9f7 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T14:56:47.820Z",
+      "note": "Maths correct (n = 3 + 12 + 9 + 5 + 11 = 40; cumulative 3, 15, 24, 29, 40; Q1 position 10, 50 + (10 − 3) ÷ 12 × 10 = 335/6 ≈ 55.83; guided less than 70 = 24; check (6, 5, 3, 11, 7) less than 70 = 6 + 5 + 3 = 14, option B). Fault (standards 3 and 4): the lesson is titled 'Draw the ogive' but no ogive is drawn or plotted (no points (50, 3), (60, 15), …, no picture); its worked steps are only the interpolation formula. The guided and check questions ask 'how many scored less than 70', read as the cumulative frequency at the upper limit 70, which the lesson never teaches, so the check does not test what was taught.",
+      "ref": "c6fada74cdcb82b31297b5124bfb3baad3761782"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (n = 3 + 12 + 9 + 5 + 11 = 40; cumulative 3, 15, 24, 29, 40; Q1 position 10, 50 + (10 − 3) ÷ 12 × 10 = 335/6 ≈ 55.83; guided less than 70 = 24; check (6, 5, 3, 11, 7) less than 70 = 6 + 5 + 3 = 14, option B). Fault (standards 3 and 4): the lesson is titled 'Draw the ogive' but no ogive is drawn or plotted (no points (50, 3), (60, 15), …, no picture); its worked steps are only the interpolation formula. The guided and check questions ask 'how many scored less than 70', read as the cumulative frequency at the upper limit 70, which the lesson never teaches, so the check does not test what was taught."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -87749,7 +87925,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "c6fada74cdcb82b31297b5124bfb3baad3761782"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a4d51d450ebc6ebd63a283cdf0a23393f53cdb64db0d5fe754594569944849aa"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbXv5KQcppsmiVBA7Jx"
+      ],
+      "complete": true,
+      "digest": "sha256:67a3441cf4c96e6296c7ea1ef57dea1dad956dfa3ed320ffdf9a68fdde451486"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T14:56:47.820Z",
+     "reviewerSession": "session_014AeEbTiH4DK2HTZEHZsDyp"
     }
    ]
   },
@@ -87764,22 +87958,41 @@
    "revisions": [
     {
      "contentHash": "sha256:d3221a29d7d9e1079f2374a2af1a803c007a7fec3e145958123f2283df0b6a4b",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-15T12:34:57.102Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T14:56:50.089Z",
+      "note": "Maths correct (table 6, 5, 3, 11, 7, n = 32; Q3 at 24: 70 + 10 ÷ 11 × 10 = 870/11; Q1 at 8: 50 + 2 ÷ 5 × 10 = 54; IQR 870/11 − 54 = 276/11; guided median 30 + 5 ÷ 6 × 10 = 115/3; check Q3 = 890/11, Q1 = 335/6, IQR = 1655/66, option C; Q3-only slip is option A, so it is caught). Fault (standard 3): no correct working is shown: the screen says only 'Not 870/11, but 276/11'; Q1 (position 8, class 50–60, 50 + (8 − 6) ÷ 5 × 10 = 54) and the subtraction 870/11 − 54 = 276/11 are never written.",
+      "ref": "6d06810df761f518f9ef318a25d839dd79d62929"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (table 6, 5, 3, 11, 7, n = 32; Q3 at 24: 70 + 10 ÷ 11 × 10 = 870/11; Q1 at 8: 50 + 2 ÷ 5 × 10 = 54; IQR 870/11 − 54 = 276/11; guided median 30 + 5 ÷ 6 × 10 = 115/3; check Q3 = 890/11, Q1 = 335/6, IQR = 1655/66, option C; Q3-only slip is option A, so it is caught). Fault (standard 3): no correct working is shown: the screen says only 'Not 870/11, but 276/11'; Q1 (position 8, class 50–60, 50 + (8 − 6) ÷ 5 × 10 = 54) and the subtraction 870/11 − 54 = 276/11 are never written."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "6d06810df761f518f9ef318a25d839dd79d62929"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:dd8207eb2d1cc3231010d9a7fce436600c649d676ce7cb1d131ddb43accead0e"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTRBPjqpgwMDDBUY8P"
+      ],
+      "complete": true,
+      "digest": "sha256:47342b1510d816e55410348d5ed0cd815346b605ca60369fafeaa33668d564b1"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T14:56:50.089Z",
+     "reviewerSession": "session_014AeEbTiH4DK2HTZEHZsDyp"
     }
    ]
   },
@@ -87825,23 +88038,44 @@
     },
     {
      "contentHash": "sha256:741c143409d7a557315e0e4adfafef710bc83500f62e398005075a4541ff27bd",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-01T03:47:42.061Z",
-      "note": "content changed: the decision on sha256:340b019c04af (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T14:56:52.975Z",
+      "note": "Every step recomputed: n = 6 + 5 + 3 + 11 + 7 = 32; cumulative 6, 11, 14, 25, 32 (cumulative table picture matches); Q3 position 32 × 0.75 = 24, class 70–80, 24 − 14 = 10, 10 × 10 = 100, 100 ÷ 11 = 9.09, 70 + 9.09 = 79.09 = 870/11. Guided median at 16: 70 + 2 ÷ 11 × 10 = 790/11. Check Q1 at 8: class 50–60, 50 + (8 − 6) ÷ 5 × 10 = 54; it asks a different quartile in a different class from the worked example; taking the class middle gives 55, so the method is tested. Method and its reason (read across the straight line) are stated; Class 10 language; no drawn SVG.",
+      "ref": "c6fada74cdcb82b31297b5124bfb3baad3761782"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:340b019c04af60cfd8be29f88966101ce72018cc254aee829019cc02d99b17bd",
      "authorship": {
       "author": "Claude",
       "commit": "c6fada74cdcb82b31297b5124bfb3baad3761782"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:0020d5911062781c8f43e2794a30962041eb7ff8e91424e9a5f7cf0cd3b87a6e"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbXv5KQcppsmiVBA7Jx"
+      ],
+      "complete": true,
+      "digest": "sha256:db9f006cf5d54c1678b84fb9d7a541971a286528e1c3c8ff287f72f258d2dc1d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T14:56:52.975Z",
+     "reviewerSession": "session_014AeEbTiH4DK2HTZEHZsDyp",
+     "approvalDigest": "sha256:24ba484775616ca1500677f9977bf64931002da4e9d91bd5f6edb5075e922440"
     }
    ]
   },
@@ -90859,22 +91093,42 @@
    "revisions": [
     {
      "contentHash": "sha256:adea44b64fb9e4bfff703e1ff212cc342996ce32b1ea43e72b1b409eaa177080",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.764Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T14:56:55.330Z",
+      "note": "Maths correct (guided 45 tan 30° = 15√3; check string = 60 ÷ sin 60° = 120/√3 = 40√3). Fault (standards 3 and 5): the screen is a curriculum pointer, 'Each step builds on another skill: Use trigonometric ratios. If a step is slow, practise that skill first.' (a skill name and advice for a teacher, not words for the child), and no step is worked: the method sentence is never shown on a triangle. The guided question gen:anheight:0,45,0 is the original question itself.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (guided 45 tan 30° = 15√3; check string = 60 ÷ sin 60° = 120/√3 = 40√3). Fault (standards 3 and 5): the screen is a curriculum pointer, 'Each step builds on another skill: Use trigonometric ratios. If a step is slow, practise that skill first.' (a skill name and advice for a teacher, not words for the child), and no step is worked: the method sentence is never shown on a triangle. The guided question gen:anheight:0,45,0 is the original question itself."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a67b18d0dfc4dd119f65c7530a44cf66247927f9fa8867d04f9ecf4bcf438ba9"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:623a8414e673332ba947219995c8b0dd8b2294a9a6a9b584b44ef84fa8c7a748"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T14:56:55.330Z",
+     "reviewerSession": "session_014AeEbTiH4DK2HTZEHZsDyp"
     }
    ]
   },
@@ -90904,15 +91158,18 @@
     },
     {
      "contentHash": "sha256:cc9a00481447d7e10cff3962924eb2aca6898c09958977ad0a8df17796acadc0",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.331Z",
-      "note": "content changed: the decision on sha256:70d176a64b2e (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T14:56:57.633Z",
+      "note": "Maths correct (100 tan 30° = 100√3/3; guided 100 ÷ tan 30° = 100√3; check 10 tan 45° = 10, option C). Fault (standard 3): the screen teaches 'match the known side to its place in the ratio 1 : √3 : 2 and scale', but the worked example does not use the ratio: it says only 'The sides involved need tan 30° = √3/3' and jumps to 100√3/3. It never says which side is 1 and which √3 (the side opposite 30° is 1), never writes height = 100 × √3/3 (or 100 ÷ √3 = 100√3/3), so the step from the ratio to the answer is missing.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (100 tan 30° = 100√3/3; guided 100 ÷ tan 30° = 100√3; check 10 tan 45° = 10, option C). Fault (standard 3): the screen teaches 'match the known side to its place in the ratio 1 : √3 : 2 and scale', but the worked example does not use the ratio: it says only 'The sides involved need tan 30° = √3/3' and jumps to 100√3/3. It never says which side is 1 and which √3 (the side opposite 30° is 1), never writes height = 100 × √3/3 (or 100 ÷ √3 = 100√3/3), so the step from the ratio to the answer is missing."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -90920,7 +91177,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:9c23591a9d7a6d2048106e85700fc864514c1e2cde6d8959941d1767c286cf1d"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:bff572d76ba0e61c0ea284fade23fc1a6c326b61af48a5a7ce334919fedad1d0"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T14:56:57.633Z",
+     "reviewerSession": "session_014AeEbTiH4DK2HTZEHZsDyp"
     }
    ]
   },
@@ -90950,15 +91225,18 @@
     },
     {
      "contentHash": "sha256:8ccd2bd777b3a10ef611afc6f687b33aef5a92ada2ec33993ee4431eddccd584",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.332Z",
-      "note": "content changed: the decision on sha256:14d2168e7994 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T14:57:00.861Z",
+      "note": "Maths correct (15 ÷ tan 60° = 15/√3 = 5√3; the wrong answer 15 × √3 = 15√3; guided 100 ÷ sin 30° = 200; check 100 ÷ tan 45° = 100, option B). Fault (standard 4): the warned slip (multiplying the height by tan θ) gives 100 × tan 45° = 100, the same as the right answer, so the check cannot catch it; the check needs an angle other than 45°. Also (standard 3) the working 15 ÷ √3 = 15√3/3 = 5√3 is not shown, only 'Not 15√3, but 5√3'.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (15 ÷ tan 60° = 15/√3 = 5√3; the wrong answer 15 × √3 = 15√3; guided 100 ÷ sin 30° = 200; check 100 ÷ tan 45° = 100, option B). Fault (standard 4): the warned slip (multiplying the height by tan θ) gives 100 × tan 45° = 100, the same as the right answer, so the check cannot catch it; the check needs an angle other than 45°. Also (standard 3) the working 15 ÷ √3 = 15√3/3 = 5√3 is not shown, only 'Not 15√3, but 5√3'."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -90966,7 +91244,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:36600dd5b36e2cf80386027cc35af5b9c6557d5bb48c2f93606e23106df5061d"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:cf64cc973d239275755846e6ff1b64b2ab23aff63c8b05eb2cae34db87f21f3c"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T14:57:00.861Z",
+     "reviewerSession": "session_014AeEbTiH4DK2HTZEHZsDyp"
     }
    ]
   },

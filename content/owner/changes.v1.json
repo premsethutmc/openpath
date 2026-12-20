@@ -3,6 +3,50 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-20",
+   "status": "waiting for approval",
+   "title": "Twenty-sixth independent review: 14 lessons decided, 3 approved and 11 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. Approved (3): adding with a carry, 'two things you already know' (56 + 29 = 85 with the blocks picture; the check 36 + 28 catches forgetting the carry); ogive and quartiles, 'step by step' (upper quartile 870/11, every line right; the check asks the lower quartile, 54); growing patterns, 'extend the table' (6, 8, 10, 12; the check, step 6 of 10, 16, 22, is 40). Sent back (11), all with correct sums but a teaching fault: linear inequalities, 'step by step' (never writes −3x < −21; the reason the sign flips is circular); ogive, 'draw the ogive' (no ogive drawn; the questions ask something it never teaches) and mistake lesson (no working); heights and distances, 'what it uses' (skill names and teacher advice), 'special triangles' (never uses the ratio it teaches) and mistake lesson (at 45° the mistake gives the right answer, so the check cannot catch it); growing patterns, chapter (3 + 3 × 2 for Class 1; no practice or check), mistake lesson (no working) and 'step by step' (never shows which step each number is); calendar patterns, chapter (negative numbers, remainders and Pascal's triangle for Class 1; no practice or check) and 'what it uses' (skill names). Found ready but not recorded, because a browser test still expects it unreviewed and a reviewer may not change tests: two dice, 'every order counts' (total 9 is 4 of 36 pairs; the check, total 3, catches counting (1, 2) and (2, 1) once). Not decided: sec and tan, 'their product is 1' (needs revision: the questions ask for tan or cosec alone, a step never shown; held because a test uses this lesson for a made-up approval); trigonometric values and direct proportion mistake lessons (found ready, but the review tool could not match their recorded writer to git history); the two Codex quadratics lessons (they fail the automatic teaching checks; no fault found by reading). No lesson was changed.",
+   "links": [
+    {
+     "label": "Adding with a carry: 'two things you already know' (approved)",
+     "href": "/year/#try-skill=MATH.number.addition-regroup"
+    },
+    {
+     "label": "Two dice: 'every order counts' (ready, held by a test)",
+     "href": "/year/#try-skill=MATH.probability.sample-space"
+    },
+    {
+     "label": "Ogive and quartiles: three lessons (1 approved, 2 sent back)",
+     "href": "/year/#try-skill=MATH.statistics.ogive-quartiles"
+    },
+    {
+     "label": "Growing patterns: four lessons (1 approved, 3 sent back)",
+     "href": "/year/#try-skill=MATH.algebra.growing-patterns"
+    },
+    {
+     "label": "Linear inequalities: 'step by step' (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.inequalities"
+    },
+    {
+     "label": "Heights and distances: three lessons (sent back)",
+     "href": "/year/#try-skill=MATH.trigonometry.heights-distances"
+    },
+    {
+     "label": "Calendar patterns: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.number-patterns"
+    },
+    {
+     "label": "Trigonometric identities: 'their product is 1' (not decided)",
+     "href": "/year/#try-skill=MATH.trigonometry.identities"
+    },
+    {
+     "label": "All changes",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
    "date": "2026-12-19",
    "status": "live",
    "title": "Twenty-fifth independent review: 9 lessons sent back, 3 found ready but held by tests",
