@@ -199,6 +199,7 @@ const OP_LABEL: Record<string, [string, string[]]> = {
   "run-c": ["Run from A to C: x₃ − x₁", ["C is on the same line, so the rise from A to C is the slope times this run.", SUB_WHY]],
   "m-run": ["Rise from A to C: m × (x₃ − x₁)", ["Rise = slope × run, for any two points of a line.", MUL_WHY]],
   "k": ["k = y₁ + rise from A to C", ["C's y is A's y moved up by that rise.", ADD_WHY]],
+  "m": ["Slope m = rise ÷ run", ["Slope is how far the line goes up for each one step across: the rise divided by the run.", DIV_WHY]],
   "m-x1": ["m × x₁", ["The slope times A's x is the part of A's y that comes from mx.", MUL_WHY]],
   "c": ["c = y₁ − m·x₁", ["What is left of A's y is the number c.", SUB_WHY]],
   "ax0": ["a × x₀", ["Put the point's x into ax.", MUL_WHY]],
@@ -631,7 +632,9 @@ const asline: Def = {
     const [product, intercept] = slopeInterceptSteps(m, x1, y1);
     const mx = x1 !== 0 && m[0] !== 0 ? [{ ...product,
       ifSignLost: poly([[m, "x"], [rsub(R_(y1), R_(Math.abs(m[0] * x1), m[1])), ""]]) }, intercept] : [];
-    return { steps: [ar("rise", "subtract", y2, y1), ar("run", "subtract", x2, x1), S("slope", "divide", LINE, [y2 - y1, x2 - x1], rs(m)), ...mx, S("intercept", "substitute", LINE, [x1, y1, rs(m)], rs(c)), S("equation", "write", LINE, [rs(m), rs(c)], ans)], answer: ans };
+    // line-ops@1: rise ÷ run as a number too (a quotient with a negative rise, or one that is not whole), shown as the fraction m
+    const quot: ExactLineStep = { ...ar("m", "divide", y2 - y1, x2 - x1), exactLine: [mi(y2 - y1), mi(x2 - x1), rs(m)] };
+    return { steps: [ar("rise", "subtract", y2, y1), ar("run", "subtract", x2, x1), quot, S("slope", "divide", LINE, [y2 - y1, x2 - x1], rs(m)), ...mx, S("intercept", "substitute", LINE, [x1, y1, rs(m)], rs(c)), S("equation", "write", LINE, [rs(m), rs(c)], ans)], answer: ans };
   },
   // independent: the answer must pass through both points and be a straight line (collinear sample points)
   validate: ([x1, y1, x2, y2], v) => {
@@ -2789,6 +2792,46 @@ function rootW(n: number, f: number, rho: number) {
 // ================================================================ probability
 
 const pf = (n: number, d: number) => rs(R_(n, d));
+// ---- frac-ops@1: a probability step whose fractions are written as text (P(A) + P(B) = 8/11 + 2/11) is carried as numbers
+// too, in a step of its own just before it (id "op-" + its id), so recovery can see the fraction arithmetic it uses
+// (operationTagged adds `uses: fraction-add` / `fraction-multiply`; `fractions`: the numbers are written as fractions). The
+// method's own steps stay as they were; withFracOps explains the new ones.
+/** A probability (or whole number) as written in a step ("3/11", 1), as an exact fraction. */
+const fracOf = (x: number | string): R => {
+  if (typeof x === "number") return R_(x);
+  const m = /^(−?\d+)(?:\/(\d+))?$/.exec(x);
+  if (!m) throw new Error(`frac-ops: ${x} is not a fraction`);
+  return R_(Number(m[1].replace("−", "-")), m[2] ? Number(m[2]) : 1);
+};
+const FRAC_OP: Record<string, (a: R, b: R) => R> = { add: radd, subtract: rsub, multiply: rmul };
+type FracStep = ExactLineStep & { fractions: true };
+/** frac-ops@1: each +, − or × step written with fractions as text, preceded by the same operation on the numbers. */
+function fracOps(steps: Step[]): Step[] {
+  return steps.flatMap((s) => {
+    const f = FRAC_OP[s.op];
+    if (!f || s.inputs.length !== 2 || !s.inputs.some((x) => typeof x === "string")) return [s];
+    const [a, b] = s.inputs.map((x) => fracOf(x as number | string)), v = f(a, b);
+    const twin: FracStep = { ...S(`op-${s.id}`, s.op, s.competency, [rv(a), rv(b)], rv(v)), fractions: true, exactLine: [rs(a), rs(b), rs(v)] };
+    return [twin, s];
+  });
+}
+const FRAC_WHY: Record<string, string> = {
+  add: "To add fractions, write them over a common denominator and add the tops; the bottom stays the same.",
+  subtract: "To take one fraction from another, write them over a common denominator and take away the tops; 1 is the whole, N/N.",
+  multiply: "A whole number times a fraction multiplies the top; then simplify.",
+};
+/** frac-ops@1: a family whose steps include fraction twins explains them in one line each (other steps unchanged). */
+const withFracOps = (d: Def): Def => {
+  const why = d.stepWhy, explain = d.explain;
+  return {
+    ...d,
+    stepWhy: (s) => (s.id.startsWith("op-") && (s as FracStep).exactLine ? [FRAC_WHY[s.op]] : why ? why(s) : null),
+    explain: (s) => {
+      const e = (s as FracStep).exactLine;
+      return s.id.startsWith("op-") && e ? `With the fractions: ${e[0]} ${OP_SYM[s.op]} ${e[1]} = ${e[2]}` : explain(s);
+    },
+  };
+};
 const ADDQ = ["P(A ∪ B)", "P(A ∩ B)", "P(A′ ∩ B′), the probability that neither A nor B happens", "P(A ∩ B′), the probability that A happens but B does not"];
 const asaddp: Def = {
   id: "asaddp",
@@ -2822,7 +2865,7 @@ const asaddp: Def = {
       S("complement", "subtract", COMP, [1, pf(u, N)], (N - u) / N),
       S("only", "subtract", EV, [pf(a, N), pf(c, N)], (a - c) / N),
     ];
-    return { steps: q === 2 ? [both, st[0], st[2]] : q === 3 ? [st[3]] : [both, st[q]], answer: ans };
+    return { steps: fracOps(q === 2 ? [both, st[0], st[2]] : q === 3 ? [st[3]] : [both, st[q]]), answer: ans };
   },
   // word-steps@1: the class's story gives counts of students, not probabilities: the same rule on the counts, then the count
   // wanted out of the class
@@ -4164,7 +4207,7 @@ const asadd3: Def = {
   solve: (p) => {
     const c = add3Counts(p);
     const U = c.A + c.B + c.C - c.AB - c.BC - c.AC + c.ABC;
-    return { steps: add3Steps(p, (x) => pf(x, c.N)), answer: p[6] === 2 ? (c.A + c.B + c.C - 2 * (c.AB + c.BC + c.AC) + 3 * c.ABC) / c.N : p[6] ? (c.N - U) / c.N : U / c.N };
+    return { steps: fracOps(add3Steps(p, (x) => pf(x, c.N))), answer: p[6] === 2 ? (c.A + c.B + c.C - 2 * (c.AB + c.BC + c.AC) + 3 * c.ABC) / c.N : p[6] ? (c.N - U) / c.N : U / c.N };
   },
   // word-steps@1: the class's story gives counts of students: the same working on the counts, then the count wanted out of the
   // class
@@ -5045,9 +5088,9 @@ export const B19: Def[] = [
   asarg, aspolm,
   ascloc,
   asdemo, asroot,
-  asaddp, asmex,
+  withFracOps(asaddp), asmex,
   asbayes, astotp,
   asbinom, asbinmv,
-  ascinv, asconj, asslope, lineOps(ascoll), lineOps(aslineq), lineOps(aslinpar), lineOps(asgenf), asevset, asadd3, asbern, asleq, asint3, asplaneq, asplang, astaneh, aspairbis, asside, lineOps(asfam),
+  ascinv, asconj, asslope, lineOps(ascoll), lineOps(aslineq), lineOps(aslinpar), lineOps(asgenf), asevset, withFracOps(asadd3), asbern, asleq, asint3, asplaneq, asplang, astaneh, aspairbis, asside, lineOps(asfam),
 ];
 void RV;

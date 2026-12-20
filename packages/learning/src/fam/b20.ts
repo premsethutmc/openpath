@@ -15,6 +15,7 @@ import { b1Object, laObject, m2Object } from "../typed-contract.ts";
 import { fmt, gcd, near, neg, simpson, sup } from "../family-kit";
 import { evaluate, parse } from "../answer-types";
 import { stepModel, type Operand, type StepModel } from "../step-model";
+import { workedStepSkill } from "../step-check";
 
 const CRV = "MATH.probability.continuous-random-variables";
 const IND = "MATH.probability.independent-events";
@@ -3478,33 +3479,38 @@ export const B20: Def[] = [
     figure: (p) => gvarTable(p),
     solve: (p) => {
       const d = gvarData(p), w = stepModel(DISP);
+      // arith-ops@1: a whole-number product is tagged with its arithmetic skill (a times-table fact such as 7 × 4 or 5 × 5,
+      // multi-digit multiplication), so recovery can see it; a signed one stays a step of the skill (operationTagged)
+      const mul = (id: string, a: Operand, b: Operand) => w.op(id, "multiply", [a, b], { competency: workedStepSkill("multiply", DISP, n20(a), n20(b)) });
+      // arith-ops@1: the mid-points first, each class's two ends added and halved (10–15: 10 + 15 = 25, 25 ÷ 2 = 12.5)
+      d.lows.forEach((lo, i) => w.divide(`op-mid${i + 1}`, w.add(`op-ends${i + 1}`, lo, lo + d.h), 2));
       const old = gvarOps(d,p[0]===0);
       w.steps.push(...old);
       const lookup = (id:string,n:number): Operand => old.some(s=>s.id===id) ? {id,value:n} : n;
       const su2 = sum20(w,"fu2-sum",d.fs.flatMap((f,i) => {
         if (i===2) return [];
         const u = lookup(`op-u${i+1}`,i-2);
-        return [w.multiply(`fu2-${i}`,f,w.multiply(`u-square-${i}`,u,u))];
+        return [mul(`fu2-${i}`,f,mul(`u-square-${i}`,u,u))];
       }));
       if(p[0]===1){
         w.named("result","read coded square sum",[su2],n20(su2));
         return {steps:w.steps,answer:n20(su2)};
       }
-      const h2=w.multiply("width-square",d.h,d.h);
+      const h2=mul("width-square",d.h,d.h);
       if(p[0]===2) {
-        const r=w.multiply("scaled-squares",h2,su2);
+        const r=mul("scaled-squares",h2,su2);
         return {steps:w.steps,answer:r.value};
       }
       const su=lookup("op-sum3",d.Su), N=sum20(w,"frequency-sum",d.fs);
-      const first=w.multiply("variance-first",su2,N), second=w.multiply("variance-second",su,su);
+      const first=mul("variance-first",su2,N), second=mul("variance-second",su,su);
       const difference=w.subtract("variance-difference",first,second);
       const g=gcd(d.h,n20(N))||1;
       if(d.h===n20(N)) w.named("variance","read variance after cancelling equal factors",[difference],difference.value);
       else {
         const a=g===1 ? d.h : w.divide("reduce-width",d.h,g);
         const b=g===1 ? N : w.divide("reduce-frequency-total",N,g);
-        const numerator=w.multiply("variance-scaled",difference,w.multiply("reduced-width-square",a,a));
-        w.divide("variance",numerator,w.multiply("variance-denominator",b,b));
+        const numerator=mul("variance-scaled",difference,mul("reduced-width-square",a,a));
+        w.divide("variance",numerator,mul("variance-denominator",b,b));
       }
       return {steps:w.steps,answer:d.h*d.h*(d.Su2/d.N-(d.Su/d.N)**2)};
     },
@@ -3544,7 +3550,7 @@ export const B20: Def[] = [
       ].filter((b) => b.predict !== null);
     },
     variants: () => [],
-    stepWhy: (s) => s.id.startsWith("op-") ? ["Code each class relative to the assumed centre, then weight by its frequency."] : ["Use the coded differences, frequencies and class width to compute the requested sum or variance."],
+    stepWhy: (s) => /^op-(ends|mid)/.test(s.id) ? ["The mid-point of a class stands for every value in it: it is halfway between the class's two ends."] : s.id.startsWith("op-") ? ["Code each class relative to the assumed centre, then weight by its frequency."] : ["Use the coded differences, frequencies and class width to compute the requested sum or variance."],
     explain: (s) => s.id.startsWith("op-") ? gvarText(s) : print20(s),
     domain: [[0, 2], [0, 5], [0, 2], [0, 79]],
     keep: (p) => gvarOk(p),
@@ -4514,6 +4520,8 @@ function gvarOps(d: ReturnType<typeof gvarData>, withFu: boolean): Step[] {
 }
 const gvarText = (s: Step) => {
   const [a, b] = s.inputs as number[], v = Number(s.value), k = s.id.replace(/^op-[a-z]+/, "");
+  if (s.id.startsWith("op-ends")) return `Class ${k}: the two ends added, ${a} + ${b} = ${v}`;
+  if (s.id.startsWith("op-mid")) return `Class ${k}: mid-point x = ${a} ÷ 2 = ${neg(v)}`;
   if (s.id.startsWith("op-d")) return `Class ${k}: x − A = ${neg(a)} − ${neg(b)} = ${neg(v)}`;
   if (s.id.startsWith("op-u")) return `Class ${k}: u = ${neg(a)} ÷ ${b} = ${neg(v)}`;
   if (s.id.startsWith("op-fu")) return `Class ${k}: f × u = ${a} × ${b < 0 ? `(${neg(b)})` : b} = ${neg(v)}`;
