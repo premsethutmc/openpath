@@ -10,7 +10,7 @@ test("revised arithmetic screens and follow-ups expose the slip", () => {
   for (const [name, method, guidedWrong, checkWrong] of [
     ["integer-add", "worked_steps", [49], [54]],
     ["integer-multiply", "worked_steps", [30, -30, 12], [58, -58, 38]],
-    ["integer-multiply", "number_line", [44, -44, 28], [50, -50, 22]],
+    ["integer-multiply", "number_line", [-22, 22, -38], [-22, 22, -50]],
     ["division-remainders", "worked_steps", [5], [12]],
   ] as const) {
     const m = moduleFor("MATH.number." + name)!;
@@ -29,7 +29,8 @@ test("revised arithmetic screens and follow-ups expose the slip", () => {
       } else if (name === "integer-multiply") {
         const [mode, a, b, c, d] = p.params;
         const first = a * b, second = mode === 0 ? c * d : -(c / d);
-        assert.ok(first < 0 && (mode === 0 ? second < 0 : c / d < 0));
+        // the number-line lesson teaches negative × negative, so its follow-ups multiply two negatives
+        assert.ok((method === "number_line" ? a < 0 && b < 0 : first < 0) && (mode === 0 ? second < 0 : c / d < 0));
         wrong = [(-first + second), (first - second), (-first - second)];
       } else {
         const [n, divisor] = p.params;
@@ -63,7 +64,7 @@ test("the Year lesson renders the revised words and number line", async () => {
       s, competency: m.competency, onDone() {}, saving: false,
     }));
     assert.match(markup, /four jumps of −7/);
-    assert.match(markup, /same distance|opposite of −28/);
+    assert.match(markup, /negative times a negative is positive/);
     assert.match(markup, /<svg\b/);
     assert.doesNotMatch(markup, /first temperature/);
   } finally {
