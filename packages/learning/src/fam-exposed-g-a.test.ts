@@ -1,6 +1,6 @@
 /**
  * fewer-hidden@1 (20 Dec 2026): the arithmetic a rehearsal slip changes is written out as steps with two numbers in and one
- * number out, so step-first recovery can see it (scripts/slip-visibility.ts). Families: auqsplit, auqwp (b21), ahgen (b08),
+ * number out, so step-first recovery can see it (scripts/slip-visibility.ts). Families: auqsplit, auqwp (b21),
  * amrecast, amcube, ammodel (b13). Every expected value below is worked out by hand in the comments, never read from the
  * family's own solver.
  */
@@ -32,47 +32,9 @@ function explained(qid: string) {
   }
 }
 
-describe("ahgen: the rule's arithmetic, one operation at a time", () => {
-  test("2m = 28: m = 14, 14 × 14, + 1", () => {
-    // 28 ÷ 2 = 14; 14 × 14 = 196 (two digits by two: multi-digit multiplication); 196 + 1 = 197, the largest member
-    const q = "gen:ahgen:0,14,0";
-    expect(norm(problemOf(q)!.answer)).toBe("197");
-    expect(ids(q)).toEqual(["m", "op-m-squared", "op-plus-one", "member"]);
-    expect(ops(q)["op-m-squared"]).toEqual(["multiply", 14, 14, 196, MMUL]);
-    expect(ops(q)["op-plus-one"].slice(0, 4)).toEqual(["add", 196, 1, 197]);
-    expect(explainStep(problemOf(q)!, problemOf(q)!.steps[1])).toBe("m²: 14 × 14 = 196");
-    // 2m = 10: m = 5, 5 × 5 = 25 (a times-table fact), 25 − 1 = 24, the other smaller member
-    const s = "gen:ahgen:1,5,0";
-    expect(norm(problemOf(s)!.answer)).toBe("24");
-    expect(ids(s)).toEqual(["m", "op-m-squared", "op-minus-one", "member"]);
-    expect(ops(s)["op-m-squared"]).toEqual(["multiply", 5, 5, 25, MT]);
-    expect(ops(s)["op-minus-one"].slice(0, 4)).toEqual(["subtract", 25, 1, 24]);
-    explained(q);
-    explained(s);
-  });
-  test("m = 8, n = 4: m² − n²; m = 7, n = 3: 2mn; m = 9, n = 5: m² + n²", () => {
-    // 8 × 8 = 64, 4 × 4 = 16, 64 − 16 = 48 (borrow: 4 < 6)
-    const d = "gen:ahgen:2,8,4";
-    expect(norm(problemOf(d)!.answer)).toBe("48");
-    expect(ids(d)).toEqual(["op-m-squared", "op-n-squared", "op-difference", "member"]);
-    expect(ops(d)["op-m-squared"]).toEqual(["multiply", 8, 8, 64, MT]);
-    expect(ops(d)["op-n-squared"]).toEqual(["multiply", 4, 4, 16, MT]);
-    expect(ops(d)["op-difference"]).toEqual(["subtract", 64, 16, 48, MDAS]);
-    // 2 × 7 = 14, 14 × 3 = 42
-    const t = "gen:ahgen:3,7,3";
-    expect(norm(problemOf(t)!.answer)).toBe("42");
-    expect(ids(t)).toEqual(["op-two-m", "op-two-m-n", "member"]);
-    expect(ops(t)["op-two-m"]).toEqual(["multiply", 2, 7, 14, MT]);
-    expect(ops(t)["op-two-m-n"]).toEqual(["multiply", 14, 3, 42, MMUL]);
-    // 9 × 9 = 81, 5 × 5 = 25, 81 + 25 = 106 (carry: 8 + 2 = 10 in the tens)
-    const s = "gen:ahgen:4,9,5";
-    expect(norm(problemOf(s)!.answer)).toBe("106");
-    expect(ops(s)["op-sum"]).toEqual(["add", 81, 25, 106, MDAS]);
-    for (const x of [d, t, s]) explained(x);
-    stepsHold("ahgen");
-  });
-});
-
+// ahgen is not changed here: writing out its rule's arithmetic changed the Pythagoras lessons (their worked examples are
+// ahgen questions), which reopened lessons an educator had sent back and moved a Class 10 learner who adds lengths instead of
+// squares (late-arithmetic-recovery.test.ts) off the Pythagoras lesson. Left for its own change.
 describe("auqwp: factorising the standard form, one operation at a time", () => {
   test("consecutive numbers with product 20", () => {
     // x(x + 1) = 20: x² + x − 20 = 0. Two numbers with product −20 and sum 1: −4 and 5. (−4) × 5 = −20, (−4) + 5 = 1.
@@ -173,7 +135,7 @@ describe("amcube and ammodel: the radius before the parts", () => {
 
 describe("slip visibility: recovery sees at least this share of the slipped operations", () => {
   // achieved on 20 Dec 2026 (before: auqsplit 118/275, auqwp 15/203, ahgen 0/62, amrecast 78/157, amcube 215/302, ammodel 189/319)
-  const floor: Record<string, [number, number]> = { auqsplit: [118, 275], auqwp: [113, 203], ahgen: [62, 62], amrecast: [78, 157], amcube: [259, 302], ammodel: [222, 319] };
+  const floor: Record<string, [number, number]> = { auqsplit: [118, 275], auqwp: [113, 203], amrecast: [78, 157], amcube: [259, 302], ammodel: [222, 319] };
   for (const [f, [v, n]] of Object.entries(floor))
     test(f, () => {
       const r = visibility(f);

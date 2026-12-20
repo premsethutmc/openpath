@@ -12574,7 +12574,9 @@
      "math": [
       "If (x/3 + 1, y − 2/3) = (5/3, −20/3), find x and y. Write the answer as (x, y).",
       "Equal ordered pairs: equate the first entries and the second entries: two equations, one in each unknown",
+      "5/3 − 1 = 2/3",
       "x = 3 × (2/3) = 2",
+      "−20/3 − (−2/3) = −6",
       "Solving gives (x, y) = (2, −6)"
      ]
     }
@@ -16994,6 +16996,11 @@
      "math": [
       "The length of a rectangular garden is 5 m more than its width, and its perimeter is 78 m. Find its length and width in metres. Give (length, width).",
       "Let the two unknowns be x and y: x − y = 5 and 2(x + y) = 78",
+      "The sum of the two unknowns: 78 ÷ 2 = 39",
+      "Add the two equations: 39 + 5 = 44",
+      "Halve it: 44 ÷ 2 = 22",
+      "Subtract the two equations: 39 − 5 = 34",
+      "Halve it: 34 ÷ 2 = 17",
       "Solving the pair gives (22, 17)"
      ]
     }
@@ -17306,6 +17313,7 @@
       "Edge squared: 27 × 27 = 729",
       "Edge cubed: 729 × 27 = 19683",
       "Cube: Cube a³: 19683",
+      "The radius in halves: 3.5 × 2 = 7",
       "The change, with π = 22/7, cancel: 22 ÷ 2 = 11",
       "The change, with π = 22/7, multiply: 11 × 7 = 77",
       "The change, with π = 22/7, multiply: 77 × 17 = 1309",
@@ -18209,16 +18217,34 @@
      ],
      "guided": "gen:aocart:10,4,2",
      "check": "gen:aocart:3,2,1:mc"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "role": "prerequisite",
+       "title": "What it uses",
+       "text": [
+        "Each step builds on another skill: Use multiplication facts. If a step is slow, practise that skill first.",
+        "Then the method is: Multiply the sizes for the product. For the number of relations, raise 2 to the power n(A) × n(B)."
+       ]
+      }
+     ],
+     "guided": "gen:aocart:4,4,0",
+     "check": "gen:aocart:5,10,2"
     }
    ],
    "practice": [
-    "gen:aocart:4,4,0",
-    "gen:aocart:9,8,0:mc",
-    "gen:aocart:10,4,0",
+    "gen:aocart:9,8,0",
+    "gen:aocart:10,4,0:mc",
+    "gen:aocart:6,4,0",
     "gen:aorel:7,0,6"
    ],
    "transfer": [
-    "gen:aocart:6,4,0:w"
+    "gen:aocart:6,4,2:w"
    ],
    "retention": [
     "gen:aocart:7,7,2",
@@ -19059,7 +19085,9 @@
      ],
      "math": [
       "For two events A and B, P(A) = 18/19, P(B) = 14/19 and P(A ∩ B) = 13/19. Find P(A ∪ B).",
+      "With the fractions: 18/19 + 14/19 = 32/19",
       "P(A) + P(B) = 18/19 + 14/19 = 32/19",
+      "With the fractions: 32/19 − 13/19 = 1",
       "P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 32/19 − 13/19"
      ],
      "tip": "P(A) + P(B) counts the outcomes in both events twice; subtract P(A ∩ B) once.",
@@ -19100,11 +19128,17 @@
      ],
      "math": [
       "For events A, B and C, P(A) = 13/27, P(B) = 11/27, P(C) = 8/27, P(A ∩ B) = 5/27, P(B ∩ C) = 4/27, P(A ∩ C) = 5/27 and P(A ∩ B ∩ C) = 1/9. Find P(A ∪ B ∪ C).",
+      "With the fractions: 13/27 + 11/27 = 8/9",
       "P(A) + P(B) = 13/27 + 11/27 = 8/9",
+      "With the fractions: 8/9 + 8/27 = 32/27",
       "Add P(C): 8/9 + 8/27 = 32/27",
+      "With the fractions: 5/27 + 4/27 = 1/3",
       "P(A ∩ B) + P(B ∩ C) = 5/27 + 4/27 = 1/3",
+      "With the fractions: 1/3 + 5/27 = 14/27",
       "Add P(A ∩ C): 1/3 + 5/27 = 14/27",
+      "With the fractions: 32/27 − 14/27 = 2/3",
       "Subtract the pairs: 32/27 − 14/27 = 2/3",
+      "With the fractions: 2/3 + 1/9 = 7/9",
       "Add back P(A ∩ B ∩ C): P(A ∪ B ∪ C) = 2/3 + 1/9 = 7/9"
      ]
     }
@@ -21137,7 +21171,11 @@
      ],
      "math": [
       "Find the GCD of x² + 2x − 24 and x² + 7x + 6.",
+      "Check the number term: the two numbers multiplied: 6 × (−4) = −24",
+      "Check the x term: the two numbers added: 6 + (−4) = 2",
       "x² + 2x − 24 = (x + 6)(x − 4)",
+      "Check the number term: the two numbers multiplied: 6 × 1 = 6",
+      "Check the x term: the two numbers added: 6 + 1 = 7",
       "x² + 7x + 6 = (x + 6)(x + 1)",
       "The factor in both is x + 6"
      ],
@@ -21264,7 +21302,11 @@
        ],
        "math": [
         "Find the GCD of x² − x − 2 and x² + x − 6.",
+        "Check the number term: the two numbers multiplied: −2 × 1 = −2",
+        "Check the x term: the two numbers added: −2 + 1 = −1",
         "x² − x − 2 = (x − 2)(x + 1)",
+        "Check the number term: the two numbers multiplied: −2 × 3 = −6",
+        "Check the x term: the two numbers added: −2 + 3 = 1",
         "x² + x − 6 = (x − 2)(x + 3)",
         "The factor in both is x − 2"
        ],
@@ -23448,6 +23490,7 @@
       "Find the equation of the straight line through A(−1, −5) and B(4, 5). Write it as y = mx + c and type the right-hand side (for example 2x − 3).",
       "Rise: y₂ − y₁ = 5 − (−5) = 10",
       "Run: x₂ − x₁ = 4 − (−1) = 5",
+      "Slope m = rise ÷ run = 10 ÷ 5 = 2",
       "Slope m = (y₂ − y₁)/(x₂ − x₁) = 10/5 = 2",
       "m × x₁ = 2 × (−1) = −2",
       "c = y₁ − m·x₁ = −5 − (−2) = −3",
@@ -23648,6 +23691,7 @@
         "Find the equation of the straight line through A(1, 5) and B(3, 4). Write it as y = mx + c and type the right-hand side (for example 2x − 3).",
         "Rise: y₂ − y₁ = 4 − 5 = −1",
         "Run: x₂ − x₁ = 3 − 1 = 2",
+        "Slope m = rise ÷ run = −1 ÷ 2 = −1/2",
         "Slope m = (y₂ − y₁)/(x₂ − x₁) = −1/2 = −1/2",
         "m × x₁ = −1/2 × 1 = −1/2",
         "c = y₁ − m·x₁ = 5 − (−1/2) = 11/2",
@@ -23677,6 +23721,7 @@
         "Find the equation of the straight line through A(−1, −2) and B(2, 6). Write it as y = mx + c and type the right-hand side (for example 2x − 3).",
         "Rise: y₂ − y₁ = 6 − (−2) = 8",
         "Run: x₂ − x₁ = 2 − (−1) = 3",
+        "Slope m = rise ÷ run = 8 ÷ 3 = 8/3",
         "Slope m = (y₂ − y₁)/(x₂ − x₁) = 8/3 = 8/3",
         "m × x₁ = 8/3 × (−1) = −8/3",
         "c = y₁ − m·x₁ = −2 − (−8/3) = 2/3",
@@ -78238,6 +78283,16 @@
      ],
      "math": [
       "For the grouped frequency distribution in the table, take the assumed mean A as the mid-point of the middle class and use the mid-points x of the classes. With d = x − A, find Σfd².",
+      "Class 1: the two ends added, 0 + 5 = 5",
+      "Class 1: mid-point x = 5 ÷ 2 = 2.5",
+      "Class 2: the two ends added, 5 + 10 = 15",
+      "Class 2: mid-point x = 15 ÷ 2 = 7.5",
+      "Class 3: the two ends added, 10 + 15 = 25",
+      "Class 3: mid-point x = 25 ÷ 2 = 12.5",
+      "Class 4: the two ends added, 15 + 20 = 35",
+      "Class 4: mid-point x = 35 ÷ 2 = 17.5",
+      "Class 5: the two ends added, 20 + 25 = 45",
+      "Class 5: mid-point x = 45 ÷ 2 = 22.5",
       "Class 1: x − A = 2.5 − 12.5 = −10",
       "Class 1: u = −10 ÷ 5 = −2",
       "Class 2: x − A = 7.5 − 12.5 = −5",

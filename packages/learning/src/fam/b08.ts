@@ -10,7 +10,7 @@ import { evaluate, parse } from "../answer-types";
 import { fmt, gcd, near, signed } from "../family-kit";
 import { bothSidesTeaching, bracket, bracketTeaching, lin as linTerm } from "./linear-teaching";
 import { stepModel, type Operand, type StepModel } from "../step-model";
-import { plainStepSkill, workedStepSkill } from "../step-check";
+import { plainStepSkill } from "../step-check";
 const valEarly=(x:Operand):number=>typeof x==="number"?x:x.value;
 const sumEarly=(w:StepModel,id:string,rs:Operand[]):Operand => {
   if(!rs.length)return 0;
@@ -2707,14 +2707,7 @@ B08.push(
         : `The numbers m² − n², 2mn and m² + n² form a Pythagorean triple for whole numbers m > n. Take m = ${m} and n = ${n}. What is ${["m² − n²", "2mn", "m² + n²"][mode - 2]}?`,
     solve: (p) => {
       const [mode, m, n] = p;
-      // fewer-hidden@1: the rule's arithmetic, one operation at a time, before the member is written: m × m (a times-table fact
-      // up to 12 × 12, multi-digit multiplication beyond: workedStepSkill), then ± 1; or m², n² and their difference or sum; or
-      // 2 × m, then × n
-      const mul = (id: string, a: number, b: number) => opStep(id, "multiply", workedStepSkill("multiply", PYTH, a, b), a, b);
-      const ops = mode <= 1 ? [mul("op-m-squared", m, m), opStep(mode === 0 ? "op-plus-one" : "op-minus-one", mode === 0 ? "add" : "subtract", PYTH, m * m, 1)]
-        : mode === 3 ? [mul("op-two-m", 2, m), mul("op-two-m-n", 2 * m, n)]
-        : [mul("op-m-squared", m, m), mul("op-n-squared", n, n), opStep(mode === 2 ? "op-difference" : "op-sum", mode === 2 ? "subtract" : "add", PYTH, m * m, n * n)];
-      return mode <= 1 ? { steps: [{ id: "m", op: "divide", competency: PYTH, inputs: [2 * m, 2], value: m }, ...ops, { id: "member", op: "evaluate", competency: PYTH, inputs: [mode === 0 ? "m² + 1" : "m² − 1", m], value: genAns(p) }], answer: genAns(p) } : { steps: [...ops, { id: "member", op: "evaluate", competency: PYTH, inputs: [["m² − n²", "2mn", "m² + n²"][mode - 2], `${m}, ${n}`], value: genAns(p) }], answer: genAns(p) };
+      return mode <= 1 ? { steps: [{ id: "m", op: "divide", competency: PYTH, inputs: [2 * m, 2], value: m }, { id: "member", op: "evaluate", competency: PYTH, inputs: [mode === 0 ? "m² + 1" : "m² − 1", m], value: genAns(p) }], answer: genAns(p) } : { steps: [{ id: "member", op: "evaluate", competency: PYTH, inputs: [["m² − n²", "2mn", "m² + n²"][mode - 2], `${m}, ${n}`], value: genAns(p) }], answer: genAns(p) };
     },
     // independent: the three numbers must satisfy a² + b² = c² (with the other two members worked out)
     validate: ([mode, m, n], v) => {
@@ -3408,16 +3401,6 @@ const OPS08: Record<string, Record<string, [say: string, why: string]>> = {
     "op-square1": ["The square of the first shorter side", "The test compares squares of the sides, so each side is multiplied by itself."],
     "op-square2": ["The square of the second shorter side", "The test compares squares of the sides, so each side is multiplied by itself."],
     "op-square-longest": ["The square of the longest side", "This is the square the other two must add up to if the angle is a right angle."],
-  },
-  ahgen: {
-    "op-m-squared": ["m²", "Every member of the rule is built from m², so first multiply m by itself."],
-    "op-n-squared": ["n²", "The rule also needs n², so multiply n by itself."],
-    "op-plus-one": ["m² + 1", "The largest member of the triple is one more than m²."],
-    "op-minus-one": ["m² − 1", "The other smaller member is one less than m²."],
-    "op-difference": ["m² − n²", "This member is n² taken away from m²; line up the digits and borrow when the top digit is smaller."],
-    "op-sum": ["m² + n²", "The largest member is the two squares added; carry when a column adds to ten or more."],
-    "op-two-m": ["2 × m", "2mn means 2 × m × n: multiply two numbers at a time, starting with 2 × m."],
-    "op-two-m-n": ["2m × n", "Then multiply by n to finish 2mn."],
   },
   ahcomp: { "op-new-day": ["Work the new team does in one day", "The total work stays the same, so we need how much the new team does each day to divide it by."] },
   ahmap: {

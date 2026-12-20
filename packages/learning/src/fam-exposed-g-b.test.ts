@@ -81,7 +81,7 @@ describe("hidden arithmetic is its own steps", () => {
   test("atgvar: variance by step deviation, classes 0–5 … 20–25 with frequencies 2, 3, 10, 7, 3", () => {
     const q = "gen:atgvar:0,0,0,39";
     // the frequencies are the question's own table (what the learner reads), not the solver's working
-    expect((problemOf(q)!.figure as { rows: string[][] }).rows).toEqual([["0–5", "2"], ["5–10", "3"], ["10–15", "10"], ["15–20", "7"], ["20–25", "3"]]);
+    expect((problemOf(q)!.figure as unknown as { rows: string[][] }).rows).toEqual([["0–5", "2"], ["5–10", "3"], ["10–15", "10"], ["15–20", "7"], ["20–25", "3"]]);
     // mid-points: 0 + 5 = 5, ÷ 2 = 2.5; 5 + 10 = 15 → 7.5; 10 + 15 = 25 → 12.5 (= A); 15 + 20 = 35 → 17.5; 20 + 25 = 45 → 22.5
     // h = 5, u = −2, −1, 0, 1, 2; u² = 4, 1, 1, 4; fu² = 2 × 4 = 8, 3 × 1 = 3, 7 × 1 = 7, 3 × 4 = 12; Σfu² = 30
     // Σfu = −4 − 3 + 7 + 6 = 6; N = 25; h² = 5 × 5 = 25
