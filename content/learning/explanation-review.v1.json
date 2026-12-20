@@ -9440,19 +9440,45 @@
     },
     {
      "contentHash": "sha256:13906761407b671953fc22aa8fca3baa163620ae2bbcb15341e05a103f529cde",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-20T09:37:45.535Z",
-      "note": "content changed: the decision on sha256:8fd30d9e35a0 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Codex",
+      "at": "2026-12-20T13:20:14.676Z",
+      "note": "The garden now shows 78 ÷ 2 = 39, (39 + 5)/2 = 22 and (39 − 5)/2 = 17. The shopping example still ends at x = 14 without the requested pair and substitution check (42 + 105 = 147 and 28 + 105 = 133). Define m, use consistent minus signs in −5/-21 and provide guided practice and a fresh check.",
+      "ref": "a1a0bddccf4aa0343551cc038ef33e3700e528eb"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "The garden now shows 78 ÷ 2 = 39, (39 + 5)/2 = 22 and (39 − 5)/2 = 17. The shopping example still ends at x = 14 without the requested pair and substitution check (42 + 105 = 147 and 28 + 105 = 133). Define m, use consistent minus signs in −5/-21 and provide guided practice and a fresh check."
+     ],
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:8fd30d9e35a0150a60ba5162ffb1535255fc8cc38537578686c588a279adf59e"
+     "supersedes": "sha256:8fd30d9e35a0150a60ba5162ffb1535255fc8cc38537578686c588a279adf59e",
+     "authorship": {
+      "author": "Claude",
+      "commit": "a1a0bddccf4aa0343551cc038ef33e3700e528eb"
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:01a3ad1f5f3bcf45e6fb5785c3cea42573e8936a16d113120b6f8da94aa73fbf"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTiGoqfwHKu2Rh27et",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXv5KQcppsmiVBA7Jx",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": false,
+      "digest": "sha256:8bcb595d589b1025ff11a79f93447a262487942ad025a77877e66c0192865ba9"
+     },
+     "reviewer": "Codex",
+     "reviewedAt": "2026-12-20T13:20:14.676Z"
     }
    ]
   },
@@ -13813,19 +13839,42 @@
     },
     {
      "contentHash": "sha256:1890739e98554e5a91d07a8b0f429f635a2683ca9dd737541c2beb5307d8b4a2",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-20T09:37:45.566Z",
-      "note": "content changed: the decision on sha256:8c13c1cdf8a9 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Codex",
+      "at": "2026-12-20T13:20:02.264Z",
+      "note": "Both product and sum checks are correct. The lesson still only factors the quadratics. Show that x = 2 gives 4 − 2 − 2 = 0 and 4 + 2 − 6 = 0 and explain why that gives x − 2. Address the sign slip explicitly before checking x + 6 for a shared zero of −6.",
+      "ref": "a1a0bddccf4aa0343551cc038ef33e3700e528eb"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Both product and sum checks are correct. The lesson still only factors the quadratics. Show that x = 2 gives 4 − 2 − 2 = 0 and 4 + 2 − 6 = 0 and explain why that gives x − 2. Address the sign slip explicitly before checking x + 6 for a shared zero of −6."
+     ],
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:8c13c1cdf8a9ac38307ba48ad7c89dd7f33a713c42a11be85a786324169c1300"
+     "supersedes": "sha256:8c13c1cdf8a9ac38307ba48ad7c89dd7f33a713c42a11be85a786324169c1300",
+     "authorship": {
+      "author": "Claude",
+      "commit": "a1a0bddccf4aa0343551cc038ef33e3700e528eb"
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:33264e25925a3afb74c32117e2554401cdc7adc634b8ffe0b51f27fcc56df5c4"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": false,
+      "digest": "sha256:86f68ddd7e73ca5fed1af981122a1eff7ab947c23e95e2f9d12d7bd718d96fea"
+     },
+     "reviewer": "Codex",
+     "reviewedAt": "2026-12-20T13:20:02.264Z"
     }
    ]
   },
@@ -17258,18 +17307,38 @@
    "revisions": [
     {
      "contentHash": "sha256:d79e4aa6e078911c51d45ab7b2e4810936a5c24e9213760990e7fe0d7231ca0a",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-20T09:37:45.543Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Codex",
+      "at": "2026-12-20T13:20:33.387Z",
+      "note": "The guided 4 × 4 = 16 and check 50 ÷ 5 = 10 are correct. The only method given is to multiply sizes and raise 2 to the product. Show how to undo the product when one size is missing before asking that inverse question, and distinguish counting pairs from counting relations with a worked example.",
+      "ref": "a1a0bddccf4aa0343551cc038ef33e3700e528eb"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "The guided 4 × 4 = 16 and check 50 ÷ 5 = 10 are correct. The only method given is to multiply sizes and raise 2 to the product. Show how to undo the product when one size is missing before asking that inverse question, and distinguish counting pairs from counting relations with a worked example."
+     ],
      "scope": [
       "demonstration"
-     ]
+     ],
+     "authorship": {
+      "author": "Claude",
+      "commit": "a1a0bddccf4aa0343551cc038ef33e3700e528eb"
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:d71b307fa50a0fae5964d1afbb86effc1518dc2ec5f16c48ba4aae60879d3612"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [],
+      "complete": false,
+      "digest": "sha256:0d2a129e8a3ed53e262ce8661d30c53a3cd1e51068be518aad4613df691ce773"
+     },
+     "reviewer": "Codex",
+     "reviewedAt": "2026-12-20T13:20:33.387Z"
     }
    ]
   },
@@ -74417,19 +74486,44 @@
     },
     {
      "contentHash": "sha256:0d578929bdf82ddc383ac0959c3439c42489233e7d9cf3099a1b302a65c88b5b",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-20T09:37:45.553Z",
-      "note": "content changed: the decision on sha256:265e3ed048d2 (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Codex",
+      "at": "2026-12-20T13:20:25.027Z",
+      "note": "The new arithmetic does give 32/19 − 13/19 = 1 and the three-event example gives 2/3 + 1/9 = 7/9. The last two-event line stops at the subtraction. Connect the result to the union and provide guided practice and a fresh check for the four ideas, still missing on this revision.",
+      "ref": "a1a0bddccf4aa0343551cc038ef33e3700e528eb"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "The new arithmetic does give 32/19 − 13/19 = 1 and the three-event example gives 2/3 + 1/9 = 7/9. The last two-event line stops at the subtraction. Connect the result to the union and provide guided practice and a fresh check for the four ideas, still missing on this revision."
+     ],
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:265e3ed048d296ffff2afe6f61b8260da57bf0558e9a757663626cfe86eb6b30"
+     "supersedes": "sha256:265e3ed048d296ffff2afe6f61b8260da57bf0558e9a757663626cfe86eb6b30",
+     "authorship": {
+      "author": "Claude",
+      "commit": "a1a0bddccf4aa0343551cc038ef33e3700e528eb"
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:92ed7b298453c59145622635470ab81619f252d6cb3604c3b97a6d0459652a0b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbWYkei9KAC3yLAqSfb",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": false,
+      "digest": "sha256:8f086b97fb0dbee82f8463e607eaed8b9c50d43ae0344c1d1e4e91dc1a7529dd"
+     },
+     "reviewer": "Codex",
+     "reviewedAt": "2026-12-20T13:20:25.027Z"
     }
    ]
   },
