@@ -178,6 +178,27 @@ describe("negative controls: each must fail", () => {
       fails(checkWorking([...p], fraction(p[1], p[2]), lesson, w), /not worked in full: no subtract/);
     });
   }
+  // Codex review 2bb428e: a true-looking line about another decimal inserted under y, in working and screen alike
+  for (const [p, lesson, at] of [[P, "worked_steps", 1], [[1, 2, 39], "nines", 1], [[1, 2, 46], "spot_the_mistake", 1]] as const) {
+    test(`${lesson}: an extra subtraction for y about another decimal fails`, () => {
+      const w = lessonWorking([...p], lesson, [[1, 2, 36], [1, 2, 32]])!;
+      const i = w[at].steps.findIndex((x) => x.kind === "subtract" && "v" in x && x.v === "y");
+      const other = { whole: 2, pre: "", block: "47" === w[at].steps[i].of.block ? "39" : "47" };
+      w[at].steps.splice(i, 0, { ...(w[at].steps[i] as Extract<typeof w[number]["steps"][number], { kind: "subtract" }>), of: other });
+      const shown = w.map((sc) => sc.steps.map(stepLine));
+      fails(checkWorking([...p], fraction(p[1], p[2]), lesson, w, shown), /says y is 2\.\(\d\d\), but y = /);
+    });
+    test(`${lesson}: a repeated subtraction for y fails`, () => {
+      const w = lessonWorking([...p], lesson, [[1, 2, 36], [1, 2, 32]])!;
+      const i = w[at].steps.findIndex((x) => x.kind === "subtract" && "v" in x && x.v === "y");
+      w[at].steps.splice(i, 0, w[at].steps[i]);
+      fails(checkWorking([...p], fraction(p[1], p[2]), lesson, w, w.map((sc) => sc.steps.map(stepLine))), /repeats an earlier step for y/);
+    });
+  }
+  test("a step on a letter before it is defined fails", () => {
+    const w = base(); w[0].steps = [w[0].steps[1], ...w[0].steps];
+    fails(checkWorking(P, A, "worked_steps", w), /uses x before x is defined/);
+  });
   test("nines names the multiplier for this block width", () => expect(strategy("nines").screens[0].text[0]).toContain("the repeating block has 2 digits, so multiply by 100"));
 
   test("only the final answer is shown", () => {

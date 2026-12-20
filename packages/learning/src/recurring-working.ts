@@ -244,6 +244,25 @@ export function checkWorking(p: readonly number[], answer: string, lesson: Worki
   for (const k of REQUIRED[lesson]) if (!kinds.includes(k)) problems.push(`missing step: ${k}`);
   const first = (k: WorkingStep["kind"]) => kinds.indexOf(k);
   if (first("subtract") >= 0 && (first("let") < 0 || first("let") > first("subtract") || first("scale") < 0 || first("scale") > first("subtract"))) problems.push("the subtraction comes before x and the scaled equation are written");
+  // each letter stands for the decimal its latest "Let" gave it: a step on y is about that decimal and no other (Codex review
+  // 2bb428e: "100y − y = 247.474747… − 2.474747…" written after "Let y = 2.030303…" is false, though each number is true of x)
+  const named = new Map<string, RecDecimal>();
+  steps.forEach((s, i) => {
+    if (!("v" in s)) return;
+    if (s.kind === "let") { named.set(s.v, s.of); return; }
+    const meant = named.get(s.v);
+    if (!meant) problems.push(`step ${i + 1} (${s.kind}) uses ${s.v} before ${s.v} is defined`);
+    else if (!same(meant, s.of)) problems.push(`step ${i + 1} (${s.kind}) says ${s.v} is ${s.of.whole}.${s.of.pre}(${s.of.block}), but ${s.v} = ${meant.whole}.${meant.pre}(${meant.block})`);
+  });
+  // a working shows each step of a decimal once: a second scaled equation, subtraction, collection or division for the same
+  // letter and decimal is a repeat at best and a false line at worst
+  const seen = new Set<string>();
+  steps.forEach((s, i) => {
+    if (!("v" in s) || s.kind === "let") return;
+    const key = `${s.v}|${s.kind}|${"by" in s ? s.by : ""}|${s.of.whole}.${s.of.pre}(${s.of.block})`;
+    if (seen.has(key)) problems.push(`step ${i + 1} (${s.kind}) repeats an earlier step for ${s.v}`);
+    seen.add(key);
+  });
   // every decimal that is worked (each "Let …") is worked in full and in order: the scaled equation(s), the subtraction,
   // the whole numbers and the division, for that same decimal and letter (a contrast or the repeating part alone too)
   steps.forEach((s, i) => {
