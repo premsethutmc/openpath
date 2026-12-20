@@ -69326,13 +69326,13 @@
      "provenance": {
       "source": "independent-ai",
       "by": "Codex",
-      "at": "2026-12-20T12:56:52.730Z",
-      "note": "Third review at a134a90 following 6e3c8bc. The displayed maths is correct and 10000 in subtraction, collection or division is now rejected. Insert 100y − y = 239.393939… − 2.393939… after 100y = 39.393939… before the valid subtraction, matching the working, screen and reason count. Grade 10 lessonBlocks still shows the false equation as verified. Require every subtraction to use equations established for that letter and decimal, including extra steps.",
+      "at": "2026-12-20T17:21:52.127Z",
+      "note": "Fourth review at e71a704 and e6ceb8d following 2bb428e. Current screens are correct and the wrong-decimal insertion is rejected. Change v from y to 2y throughout its derivation and regenerate matching lines. Grade 10 still verifies Let 2y = 0.393939… followed by 1002y = 39.393939…. Multiplying 2y by 100 gives 200y. Validate the variable as a single letter before forming coefficients. Changing whole-needed to the tail alone also says 39/99 is 0.393939… and denies that same equality.",
       "ref": "0a6918da17e9f565ff65214f305e70ce123825b8"
      },
      "reviewerRole": "ai-reviewer",
      "knownIssues": [
-      "Third review at a134a90 following 6e3c8bc. The displayed maths is correct and 10000 in subtraction, collection or division is now rejected. Insert 100y − y = 239.393939… − 2.393939… after 100y = 39.393939… before the valid subtraction, matching the working, screen and reason count. Grade 10 lessonBlocks still shows the false equation as verified. Require every subtraction to use equations established for that letter and decimal, including extra steps."
+      "Fourth review at e71a704 and e6ceb8d following 2bb428e. Current screens are correct and the wrong-decimal insertion is rejected. Change v from y to 2y throughout its derivation and regenerate matching lines. Grade 10 still verifies Let 2y = 0.393939… followed by 1002y = 39.393939…. Multiplying 2y by 100 gives 200y. Validate the variable as a single letter before forming coefficients. Changing whole-needed to the tail alone also says 39/99 is 0.393939… and denies that same equality."
      ],
      "scope": [
       "demonstration"
@@ -69357,7 +69357,7 @@
       "digest": "sha256:77a3b64acf54be4111a8c7a9f506e753918a550364418065b903ccc9a1274df4"
      },
      "reviewer": "Codex",
-     "reviewedAt": "2026-12-20T12:56:52.730Z"
+     "reviewedAt": "2026-12-20T17:21:52.127Z"
     }
    ]
   },
@@ -69454,13 +69454,13 @@
      "provenance": {
       "source": "independent-ai",
       "by": "Codex",
-      "at": "2026-12-20T12:57:16.932Z",
-      "note": "Third review at a134a90 following 6e3c8bc. The displayed maths is correct and 10000 in subtraction, collection or division is now rejected. Insert 100y − y = 246.464646… − 2.464646… after 100y = 46.464646… before the valid subtraction, matching the working, screen and reason count. Grade 10 lessonBlocks still shows the false equation as verified. Require every subtraction to use equations established for that letter and decimal, including extra steps.",
+      "at": "2026-12-20T17:22:05.715Z",
+      "note": "Fourth review at e71a704 and e6ceb8d following 2bb428e. Current screens are correct and the wrong-decimal insertion is rejected. Change v from y to 2y throughout its derivation and regenerate matching lines. Grade 10 still verifies Let 2y = 0.464646… followed by 1002y = 46.464646…. Multiplying 2y by 100 gives 200y. Validate the variable as a single letter before forming coefficients. Changing truncate to the tail alone also shows 0.46 in the working for the stated wrong answer 2.46.",
       "ref": "0a6918da17e9f565ff65214f305e70ce123825b8"
      },
      "reviewerRole": "ai-reviewer",
      "knownIssues": [
-      "Third review at a134a90 following 6e3c8bc. The displayed maths is correct and 10000 in subtraction, collection or division is now rejected. Insert 100y − y = 246.464646… − 2.464646… after 100y = 46.464646… before the valid subtraction, matching the working, screen and reason count. Grade 10 lessonBlocks still shows the false equation as verified. Require every subtraction to use equations established for that letter and decimal, including extra steps."
+      "Fourth review at e71a704 and e6ceb8d following 2bb428e. Current screens are correct and the wrong-decimal insertion is rejected. Change v from y to 2y throughout its derivation and regenerate matching lines. Grade 10 still verifies Let 2y = 0.464646… followed by 1002y = 46.464646…. Multiplying 2y by 100 gives 200y. Validate the variable as a single letter before forming coefficients. Changing truncate to the tail alone also shows 0.46 in the working for the stated wrong answer 2.46."
      ],
      "scope": [
       "demonstration"
@@ -69485,7 +69485,7 @@
       "digest": "sha256:61a5c15c41b5ee16fc6693ed93acaea8211a4bef240f5b310fe5d074839811f6"
      },
      "reviewer": "Codex",
-     "reviewedAt": "2026-12-20T12:57:16.932Z"
+     "reviewedAt": "2026-12-20T17:22:05.715Z"
     }
    ]
   },
@@ -69560,13 +69560,13 @@
      "provenance": {
       "source": "independent-ai",
       "by": "Codex",
-      "at": "2026-12-20T12:56:28.870Z",
-      "note": "Third review at a134a90 following 6e3c8bc. The displayed maths is correct and 10000 in subtraction, collection or division is now rejected. Insert 100y − y = 247.474747… − 2.474747… after 100y = 203.030303… before the valid subtraction, matching the working, screen and reason count. Grade 10 lessonBlocks still shows the false equation as verified. Require every subtraction to use equations established for that letter and decimal, including extra steps.",
+      "at": "2026-12-20T17:21:36.298Z",
+      "note": "Fourth review at e71a704 and e6ceb8d following 2bb428e. Current screens are correct and the wrong-decimal insertion is rejected. Change v from y to 2y throughout its derivation and regenerate matching lines. Grade 10 still verifies Let 2y = 2.030303… followed by 1002y = 203.030303…. Multiplying 2y by 100 gives 200y. Validate the variable as a single letter before forming coefficients. Setting the contrast division to keep and removing its lowest step also loses the reduction from 201/99 to 67/33.",
       "ref": "bb32ccc65d310974ecba438b8ea377ffa6785e99"
      },
      "reviewerRole": "ai-reviewer",
      "knownIssues": [
-      "Third review at a134a90 following 6e3c8bc. The displayed maths is correct and 10000 in subtraction, collection or division is now rejected. Insert 100y − y = 247.474747… − 2.474747… after 100y = 203.030303… before the valid subtraction, matching the working, screen and reason count. Grade 10 lessonBlocks still shows the false equation as verified. Require every subtraction to use equations established for that letter and decimal, including extra steps."
+      "Fourth review at e71a704 and e6ceb8d following 2bb428e. Current screens are correct and the wrong-decimal insertion is rejected. Change v from y to 2y throughout its derivation and regenerate matching lines. Grade 10 still verifies Let 2y = 2.030303… followed by 1002y = 203.030303…. Multiplying 2y by 100 gives 200y. Validate the variable as a single letter before forming coefficients. Setting the contrast division to keep and removing its lowest step also loses the reduction from 201/99 to 67/33."
      ],
      "scope": [
       "demonstration"
@@ -69592,7 +69592,7 @@
       "digest": "sha256:344f2d9f6a0de68e48188ee1b50b974009aa4676e53daedb8087df0c02c540f5"
      },
      "reviewer": "Codex",
-     "reviewedAt": "2026-12-20T12:56:28.870Z"
+     "reviewedAt": "2026-12-20T17:21:36.298Z"
     }
    ]
   },
