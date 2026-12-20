@@ -1425,6 +1425,12 @@ const QWP_OPS: Record<string, [label: string, why: string]> = {
   "two-s": ["2 × the difference", "(x + s)² = x² + 2sx + s²: the x term is 2 times the difference times x."],
   "s-squared": ["The difference squared", "The number term of (x + s)² is the difference times itself."],
   "constant": ["Total − the difference squared", "Move the total to the left: the number term is the difference squared take away the total, which is negative here."],
+  "divide-x": ["Divide every term by their common factor: the x term", "Every term of the equation shares this factor; dividing it out leaves x² on its own and smaller numbers to factorise."],
+  "divide-constant": ["… and the number term", "The number term is divided by the same factor, so the equation stays true."],
+  "pair-product": ["Two numbers whose product is the number term", "To factorise x² + bx + c, find two numbers that multiply to c and add to b. Check the product: different signs give a negative product."],
+  "pair-sum": ["… and whose sum is the x term's number", "The same two numbers must add to the number in front of x. Adding a negative and a positive number: take the smaller size from the larger and keep the sign of the larger."],
+  "move1": ["First bracket = 0: move its number across", "A product is 0 only when a bracket is 0. The number in the bracket moves to the other side with its sign changed, which is multiplying it by −1."],
+  "move2": ["Second bracket = 0: move its number across", "The other bracket gives the other root the same way: its number crosses over with its sign changed."],
 };
 const qwpD = ([, x, s, t]: number[]) => (t * x * (x + s)) / s;
 const qwpHolds = (p: number[], y: number) => {
@@ -1462,7 +1468,18 @@ const auqwp = F({
     const o = ops(QUAD);
     if (k === 2) { o.mul("t-times-s", t, s); o.mul("d-times-s", qwpD(p), s); }
     if (k === 3) { o.mul("two-s", 2, s); o.mul("s-squared", s, s); o.sub("constant", x * x + (x + s) ** 2, s * s); }
-    return { steps: [...o.steps, st("form", "model", QUAD, `Let x be the quantity asked for: ${eq}`, eq), st("roots", "factorise", FAC, `The roots are x = ${x} and x = ${other}`, `${x}, ${other}`), st("reject", "interpret", "MATH.reasoning.model-selection", `${other} is negative, which does not fit the situation, so x = ${x}`, x)], answer: x };
+    // fewer-hidden@1: factorising the standard form, one operation at a time. A common factor of every term is divided out first
+    // (the train's t, the squares' 2), leaving x² + sx − x(x + s); the two numbers with product −x(x + s) and sum s are −x and
+    // x + s, checked by multiplying and adding (in the order of the brackets (x − x)(x + x + s), the answer's bracket first);
+    // each bracket = 0 moves its number across with its sign changed, which is multiplying it by −1
+    const f = ops(QUAD), d = k === 0 ? 1 : s;
+    const common = k === 2 ? t : k === 3 ? 2 : 1;
+    if (common !== 1) { f.div("divide-x", common * d, common); f.div("divide-constant", common * x * (x + d), common); }
+    f.mul("pair-product", -x, x + d);
+    f.add("pair-sum", -x, x + d);
+    f.mul("move1", -1, -x);
+    f.mul("move2", -1, x + d);
+    return { steps: [...o.steps, st("form", "model", QUAD, `Let x be the quantity asked for: ${eq}`, eq), ...f.steps, st("roots", "factorise", FAC, `The roots are x = ${x} and x = ${other}`, `${x}, ${other}`), st("reject", "interpret", "MATH.reasoning.model-selection", `${other} is negative, which does not fit the situation, so x = ${x}`, x)], answer: x };
   },
   // independent: try every whole number from 1 to 400 in the story itself
   validate: (p, v) => {
