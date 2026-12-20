@@ -25,6 +25,7 @@ import { runScenario, type Run } from "./scenarios";
 import { SliceSession } from "./session";
 import { useMachineValidation } from "../../../packages/learning/src/machine-validation";
 import { START_CROSS, START_EXT } from "./geometry-journeys";
+import { recordedReview } from "./registry-fixtures";
 
 const TRI = "MATH.geometry.triangle-properties", PAIRS = "MATH.geometry.angle-pairs";
 const SKILLS = [
@@ -47,7 +48,7 @@ for (const S of SKILLS) test(`${S.skill}: general skill-scoped teaching exists, 
     for (const id of [...s.screens.map((x) => x.instance!), s.guided, s.check]) assert.equal(skillOf(S.competency, id), S.skill, `${s.id}: ${id}`);
     assert.ok(s.screens.every((x) => (x.widget as { type?: string } | undefined)?.type === S.widget), `${s.id}: the existing visuals@2 picture`);
     const recs = registry().filter((r) => r.competency === S.competency && r.strategy === s.id);
-    assert.equal(recs.length, 1); assert.equal(recs[0].revisions.at(-1)!.status, "pending_review", `${s.id} awaits an educator`);
+    assert.equal(recs.length, 1); recordedReview(S.competency, s.id); // the exact current revision is registered, whatever reviewers decided
   }
   // scope-from-config@1: template strategies whose family maps to a subSkill without parameter constraints
   // also receive scope; blueprint-authored strategies always have scope (set in the blueprint itself)
@@ -87,7 +88,7 @@ for (const S of SKILLS) test(`${S.skill}: a wrong answer leads to this skill's t
   assert.equal(r.phase, "teach", r.reason);
   const lesson = L.next(S.competency, { inRecovery: true });
   assert.equal(lesson.phase, "chapter"); assert.equal(lesson.strategy!.id, S.first, "this skill's general explanation");
-  assert.equal(lesson.contentReview?.status, "pending_review"); assert.equal(lesson.contentReview?.educatorApproved, false);
+  { const rec = recordedReview(S.competency, lesson.strategy!.id); assert.equal(lesson.contentReview?.status, rec.status); assert.equal(lesson.contentReview?.educatorApproved, rec.educatorApproved); }
   L.taught(lesson); taught = true;
   const g = L.next(S.competency, { inRecovery: true });
   assert.equal(g.phase, "guided"); assert.equal(skillOf(S.competency, g.question!), S.skill);

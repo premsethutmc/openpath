@@ -10,7 +10,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { moduleFor, question, type Module, type Strategy } from "../../../packages/learning/src/content";
 import {
-  addressedMisconception, approvalDigest, approvalIntegrity, authorshipSeal, chapterExplanation, contentEligibility, contentHash, explanationBlocklist, explanationId, explanationRegistry, isMisconceptionSpecific, setExplanationRegistry, setTeachingMode, teachingMode, validateRegistry,
+  addressedMisconception, approvalDigest, approvalIntegrity, authorshipSeal, chapterExplanation, contentEligibility, contentHash, explanationBlocklist, explanationId, explanationRegistry, isMisconceptionSpecific, teachingMode, validateRegistry,
   type ExplanationRegistry, type TeachingMode,
 } from "../../../packages/learning/src/explanation-review";
 import { modules } from "../../../packages/learning/src/content";
@@ -23,40 +23,30 @@ import { rehearse, slipById } from "../../../packages/learning/src/lab/rehearsal
 import { learners, right, wrong } from "./learners";
 import { runScenario, SCENARIOS, type Scenario } from "./scenarios";
 import { SliceSession } from "./session";
-import { withoutApprovals } from "./registry-fixtures";
+import { current, FIXTURE_EDUCATOR, installForFile, withoutApprovals, withRegistry, withReviewStates } from "./registry-fixtures";
 
 const COMMITTED = explanationRegistry();
-setExplanationRegistry(withoutApprovals(COMMITTED));
+installForFile(() => withoutApprovals(COMMITTED));
 
 const LIN = "gen:lin:2,17,11";
 const LINC = question(LIN).competency;
-const FIX = "test-fixture-educator";
 const sc = (id: string) => SCENARIOS.find((s) => s.id === id)!;
 const teaches = (r: ReturnType<typeof runScenario>) => r.f.session.events.filter((e) => (e as { record?: string }).record === "teach") as unknown as { competency: string; strategy: string; at: string }[];
 const reviews = (r: ReturnType<typeof runScenario>) => r.f.session.trace.filter((t) => t.component === "explanation-review.contentEligibility").map((t) => ({ ...(t.input as { strategy: string; mode: TeachingMode }), ...(t.output as { eligible: boolean; status: string; educatorApproved: boolean; label: string; misconceptionEvidence: boolean; basis: string }) }));
 const strat = (m: Module, id: string) => m.strategies.find((s) => s.id === id)!;
 const clone = (): ExplanationRegistry => JSON.parse(JSON.stringify(explanationRegistry()));
 
-/** A registry in which a test-fixture educator approved the CURRENT revision of the given explanations. */
+/** A registry in which a test-fixture educator approved the CURRENT revision of the given explanations (blocked revisions stay
+ *  blocked), built by the shared fixture (registry-fixtures.ts) through the production approval digest. */
 function approved(pick: (m: Module, s: Strategy) => boolean, edit?: (r: ExplanationRegistry) => void): ExplanationRegistry {
-  const r = clone();
-  r.reviewers = [{ id: FIX, role: "educator", addedAt: "2026-01-01T00:00:00.000Z", addedBy: "content-safety.test.ts (in memory only)", note: "test fixture, never committed" }];
-  for (const m of modules)
-    for (const s of [...m.strategies, ...(m.chapter.length ? [chapterExplanation(m)] : [])]) {
-      if (!pick(m, s)) continue;
-      const e = r.entries.find((x) => x.id === explanationId(m.competency, s.id))!;
-      const cur = e.revisions.find((x) => x.contentHash === contentHash(m.competency, s))!;
-      if (cur.status === "blocked") continue;
-      Object.assign(cur, { status: "approved", provenance: { source: "educator", by: FIX, at: "2026-06-01T00:00:00.000Z", note: "fixture" }, reviewerRole: "educator", reviewer: FIX, reviewedAt: "2026-06-01T00:00:00.000Z", knownIssues: [], scope: ["demonstration", "supervised-evaluation"] });
-      cur.approvalDigest = approvalDigest(e.id, cur);
-    }
+  const base = explanationRegistry();
+  const targets = modules.flatMap((m) => [...m.strategies, ...(m.chapter.length ? [chapterExplanation(m)] : [])].filter((s) => pick(m, s)).map((s) => current(m.competency, s.id, "educator-approved")))
+    .filter((t) => base.entries.find((e) => e.id === t.id)!.revisions.find((v) => v.contentHash === t.contentHash)!.status !== "blocked");
+  const r = withReviewStates(targets, base);
   edit?.(r);
   return r;
 }
-function within<T>(mode: TeachingMode, reg: ExplanationRegistry | null, fn: () => T): T {
-  const pm = setTeachingMode(mode), pr = reg ? setExplanationRegistry(reg) : null;
-  try { return fn(); } finally { setTeachingMode(pm); if (pr) setExplanationRegistry(pr); }
-}
+const within = <T>(mode: TeachingMode, reg: ExplanationRegistry | null, fn: () => T): T => withRegistry(reg, mode, fn);
 const lin = () => moduleFor(LINC)!;
 const allLin = (m: Module) => m.competency === LINC;
 
@@ -266,7 +256,7 @@ test("14 forged or altered review metadata cannot bypass eligibility", () => {
   const forgeries: [string, (r: ExplanationRegistry) => void][] = [
     ["approved by AI screening", (r) => { const v = rev(r); v.provenance = { ...v.provenance, source: "ai-screening" }; v.approvalDigest = approvalDigest(id, v); }],
     ["approved by an unlisted reviewer", (r) => { const v = rev(r); v.reviewer = "someone-else"; v.provenance.by = "someone-else"; v.approvalDigest = approvalDigest(id, v); }],
-    ["reviewer listed without the educator role", (r) => { (r.reviewers[0] as { role: string }).role = "engineer"; }],
+    ["reviewer listed without the educator role", (r) => { (r.reviewers.find((x) => x.id === FIXTURE_EDUCATOR)! as { role: string }).role = "engineer"; }],
     ["digest left from another revision", (r) => { rev(r).approvalDigest = approvalDigest(id, { ...rev(r), contentHash: "sha256:0" }); }],
     ["no digest", (r) => { delete rev(r).approvalDigest; }],
     ["reviewed before the reviewer was authorised", (r) => { const v = rev(r); v.reviewedAt = "2025-01-01T00:00:00.000Z"; v.approvalDigest = approvalDigest(id, v); }],
@@ -311,7 +301,8 @@ test("an independent AI approval is revision-bound and labelled as AI review", (
   Object.assign(v, { status: "approved", reviewer: "Codex", reviewerRole: "ai-reviewer", reviewedAt: date,
     authorship: { author: "Claude", commit: "a".repeat(40) }, provenance: { source: "independent-ai", by: "Codex", at: date, note: "Synthetic fixture only" },
     scope: ["demonstration", "supervised-evaluation"] });
-  delete v.authorshipUnresolved; delete v.authorshipEvidence;
+  // a synthetic record: no lineage or contributing-session seal from whatever the real revision carries today
+  delete v.authorshipUnresolved; delete v.authorshipEvidence; delete v.contributors;
   v.approvalDigest = approvalDigest(e.id,v);
   // a well-formed commit and matching fields are not proof: without lineage evidence the approval is not genuine
   assert.equal(contentEligibility(m,s,{ competency:m.competency,mode:"supervised-evaluation",usage:"lesson" },reg).eligible,false);

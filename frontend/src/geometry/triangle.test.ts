@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import { A,B,INITIAL_C,clampC,triangleAngles } from './triangle';
 import { moduleFor,question } from '../../../packages/learning/src/content';
 import { problemKeyOf } from '../../../packages/learning/src/families';
+import { recordedReview } from '../journey/registry-fixtures';
 const distance=(p:readonly number[],q:readonly number[])=>Math.hypot(p[0]-q[0],p[1]-q[1]);
 test('triangle measurements agree with independent cosine-law angles, including obtuse shapes',()=>{
   for(let x=0;x<=6;x+=.25)for(let y=.1;y<=5.5;y+=.25){
@@ -56,9 +57,10 @@ test('old worked_steps teaching and answers still resume without invented master
   assert.equal(JSON.stringify({events:s.events,decisions:s.decisions}),before);
 });
 
-test('the revised selected explanation remains scoped and pending, never approved by the interaction',()=>{
+test('the revised selected explanation is registered, and the interaction approves nothing',()=>{
   const m=moduleFor('MATH.geometry.triangle-properties')!,s=m.strategies.find(s=>s.id==='worked_steps')!;
-  assert.equal(currentRevision(m,s)?.revision.status,'pending_review');
+  const rec=recordedReview(m.competency,s.id);
+  assert.equal(currentRevision(m,s)?.revision.status,rec.status);
   const evaluation=contentEligibility(m,s,{competency:m.competency,usage:'lesson',mode:'supervised-evaluation'});
-  assert.equal(evaluation.eligible,false);assert.equal(evaluation.educatorApproved,false);
+  assert.equal(evaluation.eligible,rec.educatorApproved||rec.independentAI);assert.equal(evaluation.educatorApproved,rec.educatorApproved);
 });
