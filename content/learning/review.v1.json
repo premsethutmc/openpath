@@ -60102,7 +60102,7 @@
    "competency": "MATH.number.real-numbers",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "c27fb74a",
+   "contentHash": "2d03fb44",
    "state": "draft",
    "history": [
     {
@@ -60191,6 +60191,14 @@
      "role": "engineer",
      "at": "2026-12-19T15:57:40.242Z",
      "contentHash": "c27fb74a",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-20T03:24:47.455Z",
+     "contentHash": "2d03fb44",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
