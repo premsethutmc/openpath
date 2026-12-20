@@ -4844,8 +4844,8 @@ const OPS: Record<string, Record<string, [string, string]>> = {
     "ages-vw": ["Open the bracket", "v(y − w) is vy − vw: multiply the times by the years."],
     "ages-sum": ["Put the ages together", "Substituting x = vy − vw + w into x + y = S gives (v + 1)y = S + vw − w; first add vw."],
     "ages-top": ["Take away the years", "Then take away w to finish the right-hand side."],
-    "ages-times": ["How many times y", "vy and y together are (v + 1)y."],
-    "ages-y": ["The son's age", "Divide by v + 1."],
+    "ages-times": ["How many times y", "vy and y together make (v + 1) lots of y."],
+    "ages-y": ["The son's age", "Divide both sides by v + 1 to leave y on its own."],
     "ages-x": ["The father's age", "The two ages add to the sum, so take the son's age away."],
   },
 };
