@@ -14,7 +14,7 @@
   "research/geometry-reasoner/geometry_reasoner/worker.py": "88580574b3f3ee656c51918f822cc8c27d2454ce71ef965e5074420607c26b51"
  },
  "entry": "packages/learning/src/server-grader.ts",
- "sha256": "421baf5d324f6b9dadddbae9fafd289b5b0740ba2426df305e5e38ea185c220b",
+ "sha256": "d63efb8709f1fde9917639c2b01b59c04f37d101d9848dab8c1bb04d21cfdfbc",
  "inputs": {
   "content/english/framework/en-0.2.0.json": "29d5e2f911093de7d2eb78e2e8f2259512f5559f8b1d999f5545c084094f5031",
   "content/learning/competency-additions.v1.json": "2f85fc98f562c664f5accc0760f82614cab897c1917126ef3fdb6752c2b3d0be",
@@ -110,7 +110,7 @@
   "content/learning/curricula/tn-samacheer-mathematics-grade-9.v1.0.0.json": "71c740381b83949c3311f315609646f37adc4ce3cd8f8a0116d443412a684779",
   "content/learning/curricula/tn-samacheer-mathematics-grade-9.v1.1.0.json": "ad5a8fd8d2b87f71f29c9e96d958efb86412ada62b66d70f4a2b5b6d194e9963",
   "content/learning/explanation-blocklist.v1.json": "117b86561dcfa1f7225cdc83f3a1c868a2d8141f62029d0bc5f5b50dd5b21fa0",
-  "content/learning/explanation-review.v1.json": "7e9092237ffae98f34f7f057a68620c181e48a2ab57ce5d34f30395cac5b4e02",
+  "content/learning/explanation-review.v1.json": "f761e2632543d55e206e383cb1e176a2c3192d646f06988bc858dbf8d13e7ef7",
   "content/learning/form-rules.v1.json": "080134b795b0f174443e6a716f87e24c9184bc1f481db7a89fe1454c1a1b5083",
   "content/learning/goals.v1.json": "ce68e02e772b6944ee20ab45186ec070da33f64af6b7aa81ab32b87af9f55dcf",
   "content/learning/grading-certifications.v1.json": "79e4144eb331173f070c9fa09826a7414856523dbd8ffdb09e78c6b629cd08a7",
@@ -324,7 +324,7 @@
   "packages/learning/src/reasoner/verifier/verifier.ts": "cea2e801381edd4a1246d72f17dcf2366dc32c8061b628a9f52ce6a8fc64c275",
   "packages/learning/src/reasoning.ts": "e773bcc2aa0ea750c1a6f9f5e07cc9cde64016755dd96f3d76e996c4cfebb7fd",
   "packages/learning/src/records.ts": "a75e7c903c7e32e4902f65a9a069e47ded2421f5f2043b6698f54f3a43ebd30f",
-  "packages/learning/src/recurring-working.ts": "bde5de4f4bdb9dfe561b8665cf2b631eba020a29fc8fd4ec34b5d7189eaeab9e",
+  "packages/learning/src/recurring-working.ts": "9fd2eaf7cfc89fc31e1a90653a9044fe38d7a7c57582abe219e57a486d31adc1",
   "packages/learning/src/reentry-eligibility.ts": "2e0ad062c192ae637567112881376c13f84f2c5b098f50270e205f1b7acded5f",
   "packages/learning/src/review.ts": "3a86049eae136e9622dd3d9a2e201601bbe17919c43e6108e073b451591af9f2",
   "packages/learning/src/rewrite-registry.ts": "88e26604a679e7956c5c43e33d4d997bee6c0d041a58708f1fec7c24c1c9b5eb",
