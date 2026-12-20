@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { moduleFor, question, type Module, type Strategy } from "../../../packages/learning/src/content";
-import { approvalDigest, chapterExplanation, contentEligibility, contentHash, explanationBlocklist, explanationId, explanationRegistry, isMisconceptionSpecific, addressedMisconception, setExplanationRegistry, setTeachingMode, type ExplanationRegistry } from "../../../packages/learning/src/explanation-review";
+import { chapterExplanation, contentEligibility, contentHash, explanationBlocklist, explanationId, explanationRegistry, isMisconceptionSpecific, addressedMisconception, type ExplanationRegistry } from "../../../packages/learning/src/explanation-review";
 import { FAMILIES, phasePool, problemOf, type Problem } from "../../../packages/learning/src/families";
 import { gradeRequest } from "../../../packages/learning/src/server-grader";
 import { teachingEligibility } from "../../../packages/learning/src/teaching-contract";
@@ -15,7 +15,7 @@ import { moduleState, RETRY_LIMIT } from "../../../packages/learning/src/interve
 import { learners, misconception, right, wrong, type Learner } from "./learners";
 import { runScenario, SCENARIOS, type Scenario } from "./scenarios";
 import { SliceSession } from "./session";
-import { withoutApprovals } from "./registry-fixtures";
+import { current, moduleTargets, withoutApprovals, withRegistry, withReviewStates } from "./registry-fixtures";
 /** What a learner writes: each new equation once (not the "do this to both sides" lines), ending with the answer. */
 const learnerWorking = (steps: string[], answer: string) => { const w = steps.slice(1).filter((l) => !l.startsWith("Check") && l.split(" = ").length === 2 && !/ [−+] \S+ = .* [−+] \S+$/.test(l) && !/÷/.test(l)); return w.at(-1) === `x = ${answer}` ? w : [...w, `x = ${answer}`]; };
 
@@ -253,10 +253,7 @@ test("J10 failed delayed retention: recovery required, earlier achievement kept,
   assert.notEqual(ms.phase, "done");
 });
 
-function within<T>(mode: "demonstration" | "supervised-evaluation", reg: ExplanationRegistry | null, fn: () => T): T {
-  const pm = setTeachingMode(mode), pr = reg ? setExplanationRegistry(reg) : null;
-  try { return fn(); } finally { setTeachingMode(pm); if (pr) setExplanationRegistry(pr); }
-}
+const within = <T>(mode: "demonstration" | "supervised-evaluation", reg: ExplanationRegistry | null, fn: () => T): T => withRegistry(reg, mode, fn);
 const clone = (): ExplanationRegistry => JSON.parse(JSON.stringify(explanationRegistry()));
 
 test("J11 no eligible explanation (supervised evaluation, nothing approved): a bounded pause, no teaching, no mastery", () => {
@@ -280,21 +277,17 @@ test("J12 blocked content: a blocked explanation is never shown; the four known-
 });
 
 test("J13 unapproved content in supervised mode is refused; demonstration labels it; an educator-approved fixture is shown", () => {
-  const none = withoutApprovals(); // the gate with nothing approved, whatever independent review has approved (registry-fixtures.ts)
+  const none = withReviewStates(moduleTargets(C, "pending")); // every explanation pending, whatever reviewers have decided (registry-fixtures.ts)
   for (const s of [chapterExplanation(M()), ...M().strategies]) {
     const sup = contentEligibility(M(), s, { competency: C, mode: "supervised-evaluation", misconceptionEvidence: true, usage: s.id === "chapter" ? "lesson" : "intervention" }, none);
     assert.equal(sup.eligible, false, s.id);
     assert.ok(sup.failed.includes("approved-for-usage"), s.id);
     const demo = contentEligibility(M(), s, { competency: C, mode: "demonstration", misconceptionEvidence: [addressedMisconception(s) ?? ""], usage: s.id === "chapter" ? "lesson" : "intervention" }, none);
     assert.ok(demo.eligible && !demo.educatorApproved && /not been approved/.test(demo.label), s.id);
-    assert.ok(["pending_review", "revision_required"].includes(demo.status), `${s.id}: ${demo.status}`);
+    assert.equal(demo.status, "pending_review", s.id);
   }
   // an in-memory educator approval (test fixture, never committed) makes the same explanation usable in supervised evaluation
-  const reg = clone();
-  reg.reviewers = [{ id: "fixture-educator", role: "educator", addedAt: "2026-01-01T00:00:00.000Z", addedBy: "linear-equations.test.ts", note: "in memory only" }];
-  const id = explanationId(C, "two_steps"), rev = reg.entries.find((x) => x.id === id)!.revisions.find((x) => x.contentHash === contentHash(C, strat("two_steps")))!;
-  Object.assign(rev, { status: "approved", provenance: { source: "educator", by: "fixture-educator", at: "2026-06-01T00:00:00.000Z", note: "fixture" }, reviewerRole: "educator", reviewer: "fixture-educator", reviewedAt: "2026-06-01T00:00:00.000Z", scope: ["demonstration", "supervised-evaluation"] });
-  rev.approvalDigest = approvalDigest(id, rev);
+  const reg = withReviewStates([current(C, "two_steps", "educator-approved")]);
   const e = contentEligibility(M(), strat("two_steps"), { competency: C, mode: "supervised-evaluation" }, reg);
   assert.ok(e.eligible && e.educatorApproved);
 });

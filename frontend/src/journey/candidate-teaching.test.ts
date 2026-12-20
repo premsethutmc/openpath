@@ -12,6 +12,7 @@ import { hypotheses, investigateContext } from '../../../packages/learning/src/h
 import { learnerState, make } from '../../../packages/learning/src/session';
 import { withDecisions } from '../../../packages/learning/src/records';
 import { SliceSession } from './session';
+import { recordedReview } from './registry-fixtures';
 
 const cases = [
  ['MATH.statistics.median-mode','akmed',['fix_mean_for_median','fix_one_middle']],
@@ -31,8 +32,9 @@ for(const [competency,family,ids] of cases){
    const target=addressedMisconception(s);
    const req={competency,usage:'intervention' as const,misconceptionEvidence:target?[target]:[]};
    const c=contentEligibility(m,s,{...req,mode:'demonstration'});
-   assert.equal(c.eligible,true,JSON.stringify(c));assert.equal(c.status,'pending_review');assert.equal(c.educatorApproved,false);
-   assert.equal(contentEligibility(m,s,{...req,mode:'supervised-evaluation'}).eligible,false);
+   const rec=recordedReview(competency,id);
+   assert.equal(c.eligible,true,JSON.stringify(c));assert.equal(c.status,rec.status);assert.equal(c.educatorApproved,rec.educatorApproved);
+   assert.equal(contentEligibility(m,s,{...req,mode:'supervised-evaluation'}).eligible,rec.educatorApproved||rec.independentAI);
    if(target)assert.equal(contentEligibility(m,s,{...req,mode:'demonstration',misconceptionEvidence:[]}).eligible,false);
   }
  });
