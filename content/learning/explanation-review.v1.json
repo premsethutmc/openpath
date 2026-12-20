@@ -69160,19 +69160,42 @@
     },
     {
      "contentHash": "sha256:e997b7b77506e104a6baca521cefb4fa33d18d15ab68cf92b9c65f9a43e7e303",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-20T02:38:19.501Z",
-      "note": "content changed: the decision on sha256:001cafb9679e (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Codex",
+      "at": "2026-12-20T05:48:40.872Z",
+      "note": "The multiplier is correctly scoped and omission of y = 39/99 is now caught. A synchronized counterexample still passes checkWorking: replace only the subtraction and its visible line with 10000y − y = 3939.393939… − 0.393939…, keeping the preceding scale at 100y and collection at 99y. Bind both subtraction multipliers to the established equations and carry the same coefficients through collection and division.",
+      "ref": "0a6918da17e9f565ff65214f305e70ce123825b8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "The multiplier is correctly scoped and omission of y = 39/99 is now caught. A synchronized counterexample still passes checkWorking: replace only the subtraction and its visible line with 10000y − y = 3939.393939… − 0.393939…, keeping the preceding scale at 100y and collection at 99y. Bind both subtraction multipliers to the established equations and carry the same coefficients through collection and division."
+     ],
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:001cafb9679ecc09f2c213a5bbbda3fdb3fedbcdc5d06f015cab4924d83b68a8"
+     "supersedes": "sha256:001cafb9679ecc09f2c213a5bbbda3fdb3fedbcdc5d06f015cab4924d83b68a8",
+     "authorship": {
+      "author": "Claude",
+      "commit": "0a6918da17e9f565ff65214f305e70ce123825b8"
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a0fba05f706e702627954c31293b9a2d1d38e70c517fc9017e60b89007e2b815"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": false,
+      "digest": "sha256:77a3b64acf54be4111a8c7a9f506e753918a550364418065b903ccc9a1274df4"
+     },
+     "reviewer": "Codex",
+     "reviewedAt": "2026-12-20T05:48:40.872Z"
     }
    ]
   },
@@ -69265,19 +69288,42 @@
     },
     {
      "contentHash": "sha256:523b838eac87ca287e39234d58206381222c88479da1874f20554fb78d6d12c3",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-20T02:38:19.504Z",
-      "note": "content changed: the decision on sha256:d60e5c59594a (revision_required) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Codex",
+      "at": "2026-12-20T05:48:51.530Z",
+      "note": "The common-denominator line is correct and omission of y = 46/99 is now caught. A synchronized counterexample still passes checkWorking: replace only the subtraction and its visible line with 10000y − y = 4646.464646… − 0.464646…, keeping the preceding scale at 100y and collection at 99y. Bind both subtraction multipliers to the established equations and carry the same coefficients through collection and division.",
+      "ref": "0a6918da17e9f565ff65214f305e70ce123825b8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "The common-denominator line is correct and omission of y = 46/99 is now caught. A synchronized counterexample still passes checkWorking: replace only the subtraction and its visible line with 10000y − y = 4646.464646… − 0.464646…, keeping the preceding scale at 100y and collection at 99y. Bind both subtraction multipliers to the established equations and carry the same coefficients through collection and division."
+     ],
      "scope": [
       "demonstration"
      ],
-     "supersedes": "sha256:d60e5c59594a70e4faa7c95d70c1f72c87c5f84cd2166ee7474cd6833d7ad4f5"
+     "supersedes": "sha256:d60e5c59594a70e4faa7c95d70c1f72c87c5f84cd2166ee7474cd6833d7ad4f5",
+     "authorship": {
+      "author": "Claude",
+      "commit": "0a6918da17e9f565ff65214f305e70ce123825b8"
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:41f9a40fbce5322ab6441fe4d15d1014303c4f59fd0446bab33c24e155467953"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": false,
+      "digest": "sha256:61a5c15c41b5ee16fc6693ed93acaea8211a4bef240f5b310fe5d074839811f6"
+     },
+     "reviewer": "Codex",
+     "reviewedAt": "2026-12-20T05:48:51.530Z"
     }
    ]
   },
@@ -69352,13 +69398,13 @@
      "provenance": {
       "source": "independent-ai",
       "by": "Codex",
-      "at": "2026-12-20T01:16:40.227Z",
-      "note": "The displayed 245/99, factorization, 10x counterexample, and 67/33 contrast are correct; guided and check are fresh. The safeguard still accepts removing 100y = 203.030303… from both the generated contrast and visible maths. Require each derivation to contain its own scaled equation before subtraction.",
+      "at": "2026-12-20T05:48:31.183Z",
+      "note": "Re-review of 57e1dc0: the missing contrast scale is now caught and the shown maths is correct. A synchronized counterexample still passes checkWorking: replace only the subtraction and its visible line with 10000y − y = 20303.030303… − 2.030303…, keeping the preceding scale at 100y and collection at 99y. Bind both subtraction multipliers to the established equations and carry the same coefficients through collection and division.",
       "ref": "bb32ccc65d310974ecba438b8ea377ffa6785e99"
      },
      "reviewerRole": "ai-reviewer",
      "knownIssues": [
-      "The displayed 245/99, factorization, 10x counterexample, and 67/33 contrast are correct; guided and check are fresh. The safeguard still accepts removing 100y = 203.030303… from both the generated contrast and visible maths. Require each derivation to contain its own scaled equation before subtraction."
+      "Re-review of 57e1dc0: the missing contrast scale is now caught and the shown maths is correct. A synchronized counterexample still passes checkWorking: replace only the subtraction and its visible line with 10000y − y = 20303.030303… − 2.030303…, keeping the preceding scale at 100y and collection at 99y. Bind both subtraction multipliers to the established equations and carry the same coefficients through collection and division."
      ],
      "scope": [
       "demonstration"
@@ -69384,7 +69430,7 @@
       "digest": "sha256:344f2d9f6a0de68e48188ee1b50b974009aa4676e53daedb8087df0c02c540f5"
      },
      "reviewer": "Codex",
-     "reviewedAt": "2026-12-20T01:16:40.227Z"
+     "reviewedAt": "2026-12-20T05:48:31.183Z"
     }
    ]
   },
