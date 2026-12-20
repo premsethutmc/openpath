@@ -4,7 +4,7 @@
  "entries": [
   {
    "date": "2026-12-19",
-   "status": "waiting for approval",
+   "status": "live",
    "title": "Twenty-fifth independent review: 9 lessons sent back, 3 found ready but held by tests",
    "what": "A separate Claude session that wrote none of these lessons read every screen as a child sees it, worked out every number again and checked the practice and check questions. Sent back (9), all with correct sums but a teaching fault: which functions are positive where (no example; never says to take away 360° first); geometric sequences, 'ratio, power, then multiply' (never says why the power is one less than the term number), 'count the multiplications' (no example), 'powers' (the check cannot catch the slips it warns about) and mistake lesson (no working); inequalities, chapter (no practice or check; skips steps; '<=' and undefined symbols), 'why the sign flips' (neither question divides by a negative), mistake lesson (no working, no reason 4 is left out) and 'test with a number' (no worked test). Found ready but not recorded, because a test still expects their old status and a reviewer may not change tests: adding with a carry, 'two things you already know' (56 + 29 = 85 with the blocks picture; the check 36 + 28 catches forgetting the carry) and two dice, 'every order counts' (total 9 is 4 of 36 pairs; the check, total 3, catches counting (1, 2) and (2, 1) once). Also held by a test: sec and tan, 'their product is 1', which needs revision (the questions ask for tan or cosec alone, a step the lesson never shows). Not decided: trigonometric values and proportion mistake lessons (the review tool could not match their recorded authorship to git history, so no reviewer may decide them yet) and inequalities 'step by step' (its automatic step check fails; no fault found by reading).",
    "links": [
@@ -44,7 +44,9 @@
      "label": "All changes",
      "href": "/owner/#changes"
     }
-   ]
+   ],
+   "commit": "8200398da9304bf98e99e059c0231ba9e4437fe5",
+   "pr": 615
   },
   {
    "date": "2026-12-19",
