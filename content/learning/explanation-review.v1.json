@@ -69164,13 +69164,13 @@
      "provenance": {
       "source": "independent-ai",
       "by": "Codex",
-      "at": "2026-12-20T05:48:40.872Z",
-      "note": "The multiplier is correctly scoped and omission of y = 39/99 is now caught. A synchronized counterexample still passes checkWorking: replace only the subtraction and its visible line with 10000y − y = 3939.393939… − 0.393939…, keeping the preceding scale at 100y and collection at 99y. Bind both subtraction multipliers to the established equations and carry the same coefficients through collection and division.",
+      "at": "2026-12-20T12:56:52.730Z",
+      "note": "Third review at a134a90 following 6e3c8bc. The displayed maths is correct and 10000 in subtraction, collection or division is now rejected. Insert 100y − y = 239.393939… − 2.393939… after 100y = 39.393939… before the valid subtraction, matching the working, screen and reason count. Grade 10 lessonBlocks still shows the false equation as verified. Require every subtraction to use equations established for that letter and decimal, including extra steps.",
       "ref": "0a6918da17e9f565ff65214f305e70ce123825b8"
      },
      "reviewerRole": "ai-reviewer",
      "knownIssues": [
-      "The multiplier is correctly scoped and omission of y = 39/99 is now caught. A synchronized counterexample still passes checkWorking: replace only the subtraction and its visible line with 10000y − y = 3939.393939… − 0.393939…, keeping the preceding scale at 100y and collection at 99y. Bind both subtraction multipliers to the established equations and carry the same coefficients through collection and division."
+      "Third review at a134a90 following 6e3c8bc. The displayed maths is correct and 10000 in subtraction, collection or division is now rejected. Insert 100y − y = 239.393939… − 2.393939… after 100y = 39.393939… before the valid subtraction, matching the working, screen and reason count. Grade 10 lessonBlocks still shows the false equation as verified. Require every subtraction to use equations established for that letter and decimal, including extra steps."
      ],
      "scope": [
       "demonstration"
@@ -69195,7 +69195,7 @@
       "digest": "sha256:77a3b64acf54be4111a8c7a9f506e753918a550364418065b903ccc9a1274df4"
      },
      "reviewer": "Codex",
-     "reviewedAt": "2026-12-20T05:48:40.872Z"
+     "reviewedAt": "2026-12-20T12:56:52.730Z"
     }
    ]
   },
@@ -69292,13 +69292,13 @@
      "provenance": {
       "source": "independent-ai",
       "by": "Codex",
-      "at": "2026-12-20T05:48:51.530Z",
-      "note": "The common-denominator line is correct and omission of y = 46/99 is now caught. A synchronized counterexample still passes checkWorking: replace only the subtraction and its visible line with 10000y − y = 4646.464646… − 0.464646…, keeping the preceding scale at 100y and collection at 99y. Bind both subtraction multipliers to the established equations and carry the same coefficients through collection and division.",
+      "at": "2026-12-20T12:57:16.932Z",
+      "note": "Third review at a134a90 following 6e3c8bc. The displayed maths is correct and 10000 in subtraction, collection or division is now rejected. Insert 100y − y = 246.464646… − 2.464646… after 100y = 46.464646… before the valid subtraction, matching the working, screen and reason count. Grade 10 lessonBlocks still shows the false equation as verified. Require every subtraction to use equations established for that letter and decimal, including extra steps.",
       "ref": "0a6918da17e9f565ff65214f305e70ce123825b8"
      },
      "reviewerRole": "ai-reviewer",
      "knownIssues": [
-      "The common-denominator line is correct and omission of y = 46/99 is now caught. A synchronized counterexample still passes checkWorking: replace only the subtraction and its visible line with 10000y − y = 4646.464646… − 0.464646…, keeping the preceding scale at 100y and collection at 99y. Bind both subtraction multipliers to the established equations and carry the same coefficients through collection and division."
+      "Third review at a134a90 following 6e3c8bc. The displayed maths is correct and 10000 in subtraction, collection or division is now rejected. Insert 100y − y = 246.464646… − 2.464646… after 100y = 46.464646… before the valid subtraction, matching the working, screen and reason count. Grade 10 lessonBlocks still shows the false equation as verified. Require every subtraction to use equations established for that letter and decimal, including extra steps."
      ],
      "scope": [
       "demonstration"
@@ -69323,7 +69323,7 @@
       "digest": "sha256:61a5c15c41b5ee16fc6693ed93acaea8211a4bef240f5b310fe5d074839811f6"
      },
      "reviewer": "Codex",
-     "reviewedAt": "2026-12-20T05:48:51.530Z"
+     "reviewedAt": "2026-12-20T12:57:16.932Z"
     }
    ]
   },
@@ -69398,13 +69398,13 @@
      "provenance": {
       "source": "independent-ai",
       "by": "Codex",
-      "at": "2026-12-20T05:48:31.183Z",
-      "note": "Re-review of 57e1dc0: the missing contrast scale is now caught and the shown maths is correct. A synchronized counterexample still passes checkWorking: replace only the subtraction and its visible line with 10000y − y = 20303.030303… − 2.030303…, keeping the preceding scale at 100y and collection at 99y. Bind both subtraction multipliers to the established equations and carry the same coefficients through collection and division.",
+      "at": "2026-12-20T12:56:28.870Z",
+      "note": "Third review at a134a90 following 6e3c8bc. The displayed maths is correct and 10000 in subtraction, collection or division is now rejected. Insert 100y − y = 247.474747… − 2.474747… after 100y = 203.030303… before the valid subtraction, matching the working, screen and reason count. Grade 10 lessonBlocks still shows the false equation as verified. Require every subtraction to use equations established for that letter and decimal, including extra steps.",
       "ref": "bb32ccc65d310974ecba438b8ea377ffa6785e99"
      },
      "reviewerRole": "ai-reviewer",
      "knownIssues": [
-      "Re-review of 57e1dc0: the missing contrast scale is now caught and the shown maths is correct. A synchronized counterexample still passes checkWorking: replace only the subtraction and its visible line with 10000y − y = 20303.030303… − 2.030303…, keeping the preceding scale at 100y and collection at 99y. Bind both subtraction multipliers to the established equations and carry the same coefficients through collection and division."
+      "Third review at a134a90 following 6e3c8bc. The displayed maths is correct and 10000 in subtraction, collection or division is now rejected. Insert 100y − y = 247.474747… − 2.474747… after 100y = 203.030303… before the valid subtraction, matching the working, screen and reason count. Grade 10 lessonBlocks still shows the false equation as verified. Require every subtraction to use equations established for that letter and decimal, including extra steps."
      ],
      "scope": [
       "demonstration"
@@ -69430,7 +69430,7 @@
       "digest": "sha256:344f2d9f6a0de68e48188ee1b50b974009aa4676e53daedb8087df0c02c540f5"
      },
      "reviewer": "Codex",
-     "reviewedAt": "2026-12-20T05:48:31.183Z"
+     "reviewedAt": "2026-12-20T12:56:28.870Z"
     }
    ]
   },
