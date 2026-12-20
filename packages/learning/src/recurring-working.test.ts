@@ -74,7 +74,8 @@ describe("the three lessons as assembled", () => {
     expect(b).toContain("2 + 46/99 = 198/99 + 46/99 = (198 + 46)/99 = 244/99");
     expect(fraction(2, 46)).toBe("244/99");
     // 244/99 − 123/50 = (12200 − 12177)/4950 = 23/4950 > 0
-    expect(b.at(-1)).toContain("= 23/4950, which is more than 0");
+    expect(b.at(-1)).toBe("244/99 − 123/50 = 12200/4950 − 12177/4950 = (12200 − 12177)/4950 = 23/4950, which is more than 0: 2.464646… is larger than 2.46 by 0.00464646…");
+    expect(244 * 50 - 123 * 99).toBe(23); // 4950 = 99 × 50
     expect(s.screens[0].text).toContain("The decimal was cut off after two digits. A repeating block of two digits goes over 99, not 100.");
   });
 
@@ -158,6 +159,18 @@ describe("negative controls: each must fail", () => {
     fails(checkWorking([1, 2, 46], "244/99", "spot_the_mistake", drop(w, "join")), /missing step: join/);
     fails(checkWorking([1, 2, 39], "79/33", "nines", drop(lessonWorking([1, 2, 39], "nines")!, "whole-needed")), /missing step: whole-needed/);
   });
+  // the same step left out of both the working and the screen (Codex review, 57e1dc0): each worked decimal must be worked in full
+  const omit = (p: number[], lesson: "worked_steps" | "nines" | "spot_the_mistake", kind: string) => {
+    let gone = false;
+    const w = lessonWorking(p, lesson, [[1, 2, 36], [1, 2, 32]])!.map((sc) => ({ ...sc, steps: sc.steps.filter((x) => (!gone && x.kind === kind && "v" in x && x.v === "y" ? ((gone = true), false) : true)) }));
+    expect(gone).toBe(true);
+    return checkWorking(p, fraction(p[1], p[2]), lesson, w, w.map((sc) => sc.steps.map(stepLine)));
+  };
+  test("the contrast's scaled equation (100y = 203.030303…) left out of working and screen", () => fails(omit(P, "worked_steps", "scale"), /y = 2\.\(03\) is not worked in full: no scale/));
+  test("y = 39/99 left out of working and screen", () => fails(omit([1, 2, 39], "nines", "divide"), /y = 0\.\(39\) is not worked in full: no divide/));
+  test("y = 46/99 left out of working and screen", () => fails(omit([1, 2, 46], "spot_the_mistake", "divide"), /y = 0\.\(46\) is not worked in full: no divide/));
+  test("nines names the multiplier for this block width", () => expect(strategy("nines").screens[0].text[0]).toContain("the repeating block has 2 digits, so multiply by 100"));
+
   test("only the final answer is shown", () => {
     const w = base().map((s) => ({ ...s, steps: s.steps.filter((x) => x.kind === "divide") }));
     const p = checkWorking(P, A, "worked_steps", w);
@@ -226,22 +239,23 @@ describe("negative controls: each must fail", () => {
 
 describe("review integrity", () => {
   const reg = explanationRegistry();
-  test("the three #598 rejections are kept, and each lesson's current revision is new and pending review", () => {
+  const decided = (id: string) => reg.entries.find((e) => e.id === explanationId(RN, id))!.revisions.filter((r) => r.status === "revision_required" && r.provenance.source === "independent-ai");
+  test("the #598 rejections and later review decisions are kept, and each lesson's current revision is new and pending review", () => {
     for (const id of LESSONS) {
       const rec = reg.entries.find((e) => e.id === explanationId(RN, id))!;
-      const rejected = rec.revisions.filter((r) => r.status === "revision_required" && r.provenance.source === "independent-ai");
-      expect(rejected.length).toBe(1);
-      expect(rejected[0].reviewerSession).toBe("session_014AeEbVRVZgCgbF2T69b8Lv");
+      const rejected = decided(id);
+      expect(rejected.some((r) => r.reviewerSession === "session_014AeEbVRVZgCgbF2T69b8Lv")).toBe(true); // #598
+      expect(rejected.some((r) => r.reviewer === "Codex")).toBe(true); // review of 57e1dc0
       const cur = rec.revisions.find((r) => r.contentHash === contentHash(RN, strategy(id)))!;
-      expect(cur.status).toBe("pending_review");
-      expect(cur.supersedes).toBe(rejected[0].contentHash);
-      const e = contentEligibility(m, strategy(id), { competency: RN, usage: "lesson" });
-      expect(e.independentlyApproved).toBe(false);
+      // worked_steps' screens did not change after the Codex review (only its check did), so that decision still stands on them
+      if (id === "worked_steps") expect(cur.status).toBe("revision_required");
+      else { expect(cur.status).toBe("pending_review"); expect(rejected.map((r) => r.contentHash)).toContain(cur.supersedes!); }
+      expect(contentEligibility(m, strategy(id), { competency: RN, usage: "lesson" }).independentlyApproved).toBe(false);
     }
   });
   test("a rejected or stale revision marked approved does not approve the new content", () => {
     const fake: ExplanationRegistry = JSON.parse(JSON.stringify(reg));
-    for (const id of LESSONS) {
+    for (const id of ["nines", "spot_the_mistake"]) { // the lessons whose screens changed since their last decision
       const rec = fake.entries.find((e) => e.id === explanationId(RN, id))!;
       for (const r of rec.revisions) if (r.status === "revision_required") r.status = "approved";
       const e = contentEligibility(m, strategy(id), { competency: RN, usage: "lesson" }, fake);
@@ -251,7 +265,7 @@ describe("review integrity", () => {
   });
   test("a contributing session cannot be the independent reviewer", () => {
     const rec = reg.entries.find((e) => e.id === explanationId(RN, "nines"))!;
-    const rev = rec.revisions.find((r) => r.status === "revision_required")!;
+    const rev = rec.revisions.find((r) => r.status === "revision_required" && r.contributors?.sessions.length)!;
     const contributor = rev.contributors!.sessions[0];
     const asContributor = verifiedAuthorship(rec.id, rev, { reviewer: "Claude", reviewerSession: contributor });
     expect(asContributor.eligible).toBe(false);

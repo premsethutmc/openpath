@@ -113,7 +113,8 @@ export function stepLine(s: WorkingStep): string {
     }
     case "compare": {
       const shown = `${s.of.whole}.${s.of.pre}${s.of.block}`, digits = s.of.pre.length + s.of.block.length, cut = rat(BigInt(shown.replace(".", "")), pow10(digits)), d = sub(x, cut);
-      return `${written(x, s.of, 0)} − ${shown} = ${written(d, s.of, -digits)} = ${fracText(d)}, which is more than 0, so the recurring number is larger`;
+      const L = (x[1] * cut[1]) / gcdB(x[1], cut[1]);
+      return `${fracText(x)} − ${fracText(cut)} = ${x[0] * (L / x[1])}/${L} − ${cut[0] * (L / cut[1])}/${L} = (${x[0] * (L / x[1])} − ${cut[0] * (L / cut[1])})/${L} = ${fracText(d)}, which is more than 0: ${written(x, s.of, 0)} is larger than ${shown} by ${written(d, s.of, -digits)}`;
     }
   }
 }
@@ -180,7 +181,7 @@ export function lessonWorking(p: readonly number[], lesson: WorkingLesson, avoid
   if (lesson === "nines") {
     const t = tailOf(d);
     return [
-      { title: "Multiply and subtract", text: ["Start with the method that always works: call the number x, multiply by 100 and subtract."], steps: derivation(d) },
+      { title: "Multiply and subtract", text: ["Start with the method that always works: call the number x. Here the repeating block has 2 digits, so multiply by 100, then subtract."], steps: derivation(d) },
       { title: "Why the denominator is 99", text: ["The same multiply-and-subtract on the repeating part alone shows where 99 comes from. Then the whole number is added back."], steps: [...derivation(t, "y", true), { kind: "join", of: d }, { kind: "over-power", of: d }, ...(d.whole ? [{ kind: "whole-needed", of: d } as WorkingStep] : [])] },
     ];
   }
@@ -239,6 +240,21 @@ export function checkWorking(p: readonly number[], answer: string, lesson: Worki
   for (const k of REQUIRED[lesson]) if (!kinds.includes(k)) problems.push(`missing step: ${k}`);
   const first = (k: WorkingStep["kind"]) => kinds.indexOf(k);
   if (first("subtract") >= 0 && (first("let") < 0 || first("let") > first("subtract") || first("scale") < 0 || first("scale") > first("subtract"))) problems.push("the subtraction comes before x and the scaled equation are written");
+  // every decimal that is worked (each "Let …") is worked in full and in order: the scaled equation(s), the subtraction,
+  // the whole numbers and the division, for that same decimal and letter (a contrast or the repeating part alone too)
+  steps.forEach((s, i) => {
+    if (s.kind !== "let") return;
+    const { hi, lo } = multipliers(s.of), rest = steps.slice(i + 1);
+    const chain: [WorkingStep["kind"], (t: WorkingStep) => boolean][] = [
+      ...(lo > 0 ? [["scale", (t: WorkingStep) => t.kind === "scale" && t.by === lo] as [WorkingStep["kind"], (t: WorkingStep) => boolean]] : []),
+      ["scale", (t) => t.kind === "scale" && t.by === hi], ["subtract", (t) => t.kind === "subtract"], ["collect", (t) => t.kind === "collect"], ["divide", (t) => t.kind === "divide"]];
+    let at = 0;
+    for (const [k, fits] of chain) {
+      const j = rest.findIndex((t, n) => n >= at && "v" in t && t.v === s.v && same(t.of, s.of) && fits(t));
+      if (j < 0) { problems.push(`${s.v} = ${s.of.whole}.${s.of.pre}(${s.of.block}) is not worked in full: no ${k}`); break; }
+      at = j + 1;
+    }
+  });
   // the main decimal's own derivation reaches the checked answer
   const main = steps.filter((s) => same(s.of, d));
   const div = main.find((s) => s.kind === "divide") as Extract<WorkingStep, { kind: "divide" }> | undefined;
