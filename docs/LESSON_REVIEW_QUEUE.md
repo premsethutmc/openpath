@@ -13,12 +13,12 @@ listed with its reason in docs/audits/explanation-authorship.v1.json.
 
 Excluded Claude sessions (short name: session, rows it is excluded from):
 
-- S1: `session_014AeEbUkrcYSo6Uh3usHoUy` (819)
-- S2: `session_01SetMKcJSEoaDyVFjtUwsDG` (809)
+- S1: `session_014AeEbUkrcYSo6Uh3usHoUy` (818)
+- S2: `session_01SetMKcJSEoaDyVFjtUwsDG` (808)
 - S3: `session_014AeEbTJ4mMA1LyENtooPii` (314)
 - S4: `session_014AeEbTgDmnSrkuompQnNjt` (100)
 - S5: `session_014AeEbVwXpmk18Ksa85QGi6` (78)
-- S6: `session_014AeEbTN2thT566y23xBshs` (76)
+- S6: `session_014AeEbTN2thT566y23xBshs` (77)
 - S7: `session_014AeEbTRBPjqpgwMDDBUY8P` (40)
 - S8: `session_014AeEbTiGoqfwHKu2Rh27et` (31)
 - S9: `session_014AeEbVrjMbfDWRx58TG72Z` (28)
@@ -72,24 +72,24 @@ node --import tsx ../packages/learning/scripts/explanation-review.ts decide '<id
 (Run from `frontend/`. `decide` traces the revision's lineage from git again (full, non-shallow history; the first run evaluates history
 once and caches it), re-reads the sessions that wrote it from the commits' trailers, and refuses unless both reproduce the recorded evidence.)
 
-## 1. Historical Class 10 rehearsal demand (most learners first): 1
+## 1. Historical Class 10 rehearsal demand (most learners first): 2
 
 | # | Class 10 | earliest class | historical learners | revision-episode exposures | current learners | current episodes | exposure | predecessors | id | hash | author | author commit | may decide | summary |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | direct | 9 | 3 | 6 | 0 | 0 | predecessor only | sha256:4e2502a7cf90555b6da90e1e09c8f01ff48a36be86987f943d290565dbaac7ee (3/6) | MATH.trigonometry.ratios#spot_the_mistake | 22ae7bfa075974407ee639a1c225212d9cbc81609055dd508d9bcf2d99ce47fe | Claude | 548af225eb206a0f389d2437e9fa01d576f2fae8 | Codex, or Claude: any session except S17, S1, S2 | Spot the mistake: Find the exact value of cos 45° − tan 60… |
+| 1 | direct | 9 | 5 | 10 | 5 | 5 | current observed | - | MATH.trigonometry.identities#reciprocal_pair | 196bc6be277112343c5775a5ee5a86839c9015c6a3b562a13b2615355a1e0d47 | Claude | 5e4c1fd83d3688d108dd1966b4a7e3b659062242 | Codex, or Claude: any session except S6 | Sum and difference are reciprocals: (sec θ + tan θ)(sec θ − tan θ) = sec²θ −… |
+| 2 | direct | 9 | 3 | 6 | 0 | 0 | predecessor only | sha256:4e2502a7cf90555b6da90e1e09c8f01ff48a36be86987f943d290565dbaac7ee (3/6) | MATH.trigonometry.ratios#spot_the_mistake | 22ae7bfa075974407ee639a1c225212d9cbc81609055dd508d9bcf2d99ce47fe | Claude | 548af225eb206a0f389d2437e9fa01d576f2fae8 | Codex, or Claude: any session except S17, S1, S2 | Spot the mistake: Find the exact value of cos 45° − tan 60… |
 
-## 2. All other explanations (directly assigned in Class 10 first, then by earliest class): 947
+## 2. All other explanations (directly assigned in Class 10 first, then by earliest class): 946
 
 | # | Class 10 | earliest class | id | hash | author | author commit | may decide | summary |
 |---|---|---|---|---|---|---|---|---|
-| 2 | direct | 6 | MATH.number.proportion#spot_the_mistake | dfe5a612054ec37ce6452b03a295a8641d13e537574d1ab81456d4b894b5f1f9 | Claude | 548af225eb206a0f389d2437e9fa01d576f2fae8 | Codex, or Claude: any session except S3, S17, S1, S5, S2 | Spot the mistake: 8 pencils cost ₹104. At the same price e… |
-| 3 | direct | 6 | MATH.probability.sample-space#akdice_order | 47747424c03a6b5b018f04051eadd36dafa3b24aaed1c81309db7595b09afa42 | Claude | 407853ab5c7cef7c066dec4d76e31438dedd562b | Codex, or Claude: any session except S1 | Red die, blue die: every order counts: Colour the first die red and the second … |
-| 4 | direct | 10 | MATH.algebra.quadratics#both_factors | 2237f2422431965f776d0b71376415375a82192571af0cc6fbd7fa4739acb6a5 | Codex | abd64dc3f8696e032fba85bbb1078793c904e845 | Claude (any session) | Set each factor equal to zero: The equation 2x² − 5x + 3 = 0 factors as… |
-| 5 | direct | 10 | MATH.algebra.quadratics#requested_quantity | c107b5551a23e3b7385e2afc344de1d80aa9426315d20a37bf2b047c70717aed | Codex | abd64dc3f8696e032fba85bbb1078793c904e845 | Claude (any session) | Match the root to the quantity requested: Let x be the brother’s age. Vikram is ei… |
-| 6 | - | 1 | MATH.measurement.length-comparison#worked_steps | 30274ec9906ae5009345b64d53d23368474fe12ca16e9213ec20933ad2456e8e | Claude | ccc89333e59d8e589cad5983aa2f6d011e5fcb3b | Codex, or Claude: any session except S1, S2 | Step by step: Check that all the ends start together. … |
-| 7 | - | 1 | MATH.measurement.money-totals#worked_steps | 34bd53827258a31055f8309cacd32e302fecac12ac2a54c793c93b57f76aa0d2 | Claude | 4d31482f77085d4436b2a4dc305da9ae45fcf9e8 | Codex, or Claude: any session except S3, S1, S2 | Step by step: Start with the coin or note worth the mo… |
-| 8 | - | 1 | MATH.measurement.non-standard-units#worked_steps | dfba7327863856db059870b5837f9fd0aa2637b3cf3c82dc1aee7cb960f9845e | Claude | ccc89333e59d8e589cad5983aa2f6d011e5fcb3b | Codex, or Claude: any session except S1, S2 | Step by step: Count the units (the jumps) from one end… |
-| 9 | - | 1 | MATH.measurement.time-order#chapter | 43aba756ad126687668d511e3432d9c1ab4a79c57c828239436cd79736e37b5b | Claude | ccc89333e59d8e589cad5983aa2f6d011e5fcb3b | Codex, or Claude: any session except S1, S2 | Putting the day's events in order: A day goes in order: morning (waking up,… |
+| 3 | direct | 6 | MATH.number.proportion#spot_the_mistake | dfe5a612054ec37ce6452b03a295a8641d13e537574d1ab81456d4b894b5f1f9 | Claude | 548af225eb206a0f389d2437e9fa01d576f2fae8 | Codex, or Claude: any session except S3, S17, S1, S5, S2 | Spot the mistake: 8 pencils cost ₹104. At the same price e… |
+| 4 | direct | 6 | MATH.probability.sample-space#akdice_order | 47747424c03a6b5b018f04051eadd36dafa3b24aaed1c81309db7595b09afa42 | Claude | 407853ab5c7cef7c066dec4d76e31438dedd562b | Codex, or Claude: any session except S1 | Red die, blue die: every order counts: Colour the first die red and the second … |
+| 5 | direct | 10 | MATH.algebra.quadratics#both_factors | 2237f2422431965f776d0b71376415375a82192571af0cc6fbd7fa4739acb6a5 | Codex | abd64dc3f8696e032fba85bbb1078793c904e845 | Claude (any session) | Set each factor equal to zero: The equation 2x² − 5x + 3 = 0 factors as… |
+| 6 | direct | 10 | MATH.algebra.quadratics#requested_quantity | c107b5551a23e3b7385e2afc344de1d80aa9426315d20a37bf2b047c70717aed | Codex | abd64dc3f8696e032fba85bbb1078793c904e845 | Claude (any session) | Match the root to the quantity requested: Let x be the brother’s age. Vikram is ei… |
+| 7 | - | 1 | MATH.measurement.length-comparison#worked_steps | 30274ec9906ae5009345b64d53d23368474fe12ca16e9213ec20933ad2456e8e | Claude | ccc89333e59d8e589cad5983aa2f6d011e5fcb3b | Codex, or Claude: any session except S1, S2 | Step by step: Check that all the ends start together. … |
+| 8 | - | 1 | MATH.measurement.money-totals#worked_steps | 34bd53827258a31055f8309cacd32e302fecac12ac2a54c793c93b57f76aa0d2 | Claude | 4d31482f77085d4436b2a4dc305da9ae45fcf9e8 | Codex, or Claude: any session except S3, S1, S2 | Step by step: Start with the coin or note worth the mo… |
+| 9 | - | 1 | MATH.measurement.non-standard-units#worked_steps | dfba7327863856db059870b5837f9fd0aa2637b3cf3c82dc1aee7cb960f9845e | Claude | ccc89333e59d8e589cad5983aa2f6d011e5fcb3b | Codex, or Claude: any session except S1, S2 | Step by step: Count the units (the jumps) from one end… |
 | 10 | - | 1 | MATH.measurement.time-order#clock | a191edc5f57f6c168ea9aa1414e672d7648347f0b890f7283babdc357d29477d | Claude | ccc89333e59d8e589cad5983aa2f6d011e5fcb3b | Codex, or Claude: any session except S1, S2 | Match each to a time: Think of when each thing happens: waking… |
 | 11 | - | 1 | MATH.measurement.time-order#spot_the_mistake | 7d7b2ab58803ef4a1c025ffbf03b998bd347746c1fddf6e68897f347f1540e46 | Claude | 2fa83bfe643ba8abd227cc2a3600da7418532bf3 | Codex, or Claude: any session except S1, S2 | Spot the mistake: A question: “Here are some things Selvi … |
 | 12 | - | 1 | MATH.measurement.time-order#worked_steps | fb5b21a8d0120b9301be1268e2bcb636e6a08e8dfd18e47d117f0494cd2d3fb4 | Claude | ccc89333e59d8e589cad5983aa2f6d011e5fcb3b | Codex, or Claude: any session except S1, S2 | Step by step: Find what happens first in the morning a… |
