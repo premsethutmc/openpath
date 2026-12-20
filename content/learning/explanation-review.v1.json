@@ -51175,22 +51175,42 @@
    "revisions": [
     {
      "contentHash": "sha256:43aba756ad126687668d511e3432d9c1ab4a79c57c828239436cd79736e37b5b",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.229Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T22:27:02.325Z",
+      "note": "Answers correct (wakes up 2, comes back home 1, plays outside 4, eats dinner 3: 2, 1, 4, 3; shortest of eat lunch, a school week, sleep at night, tie your shoelaces is 4). Faults: (standard 4) no guided or check question is found (teachingEligibility not-checked). (standard 3) both worked examples give only the answer: 'First to last: 2, 1, 4, 3' never says which part of the day each event belongs to, and 'Number 4 is the one asked for' never says that tying shoelaces takes a few minutes while lunch takes longer, a night's sleep hours and a school week days, which is the comparison the screen asks the child to make.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Answers correct (wakes up 2, comes back home 1, plays outside 4, eats dinner 3: 2, 1, 4, 3; shortest of eat lunch, a school week, sleep at night, tie your shoelaces is 4). Faults: (standard 4) no guided or check question is found (teachingEligibility not-checked). (standard 3) both worked examples give only the answer: 'First to last: 2, 1, 4, 3' never says which part of the day each event belongs to, and 'Number 4 is the one asked for' never says that tying shoelaces takes a few minutes while lunch takes longer, a night's sleep hours and a school week days, which is the comparison the screen asks the child to make."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:fed3d1330b9a61ba0679a8a8964c5a68263260f31d6114d5b666bc7b25f33205"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:c5b7d4fc0a2a096b878191f1660f310612ad6f74490df7d785fc5846b92c68bf"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T22:27:02.325Z",
+     "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH"
     }
    ]
   },
@@ -92533,41 +92553,22 @@
    "revisions": [
     {
      "contentHash": "sha256:196bc6be277112343c5775a5ee5a86839c9015c6a3b562a13b2615355a1e0d47",
-     "status": "revision_required",
+     "status": "pending_review",
      "provenance": {
-      "source": "independent-ai",
-      "by": "Claude",
-      "at": "2026-12-20T22:11:19.810Z",
-      "note": "Maths correct ((sec θ + tan θ)(sec θ − tan θ) = sec²θ − tan²θ = 1, so k gives 1/k; original 2 gives 1/2; guided sec θ − tan θ = 3/7, tan θ = (7/3 − 3/7) ÷ 2 = 20/21; check cosec θ − cot θ = 1/6, cosec θ = (6 + 1/6) ÷ 2 = 37/12, option D). Fault (standards 3 and 4): the only screen stops at sec θ − tan θ = 1/k. The guided question asks for tan θ and the check for cosec θ, which need the next step, adding or subtracting the two equations and halving (cosec θ = (k + 1/k)/2), and the lesson never shows it or works any number through (not even k = 2 giving 1/2). The lesson names no slip, so the check cannot show a warned slip was unlearnt.",
-      "ref": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-11-08T05:27:09.813Z",
+      "note": "registered: not yet screened or reviewed"
      },
-     "reviewerRole": "ai-reviewer",
-     "knownIssues": [
-      "Maths correct ((sec θ + tan θ)(sec θ − tan θ) = sec²θ − tan²θ = 1, so k gives 1/k; original 2 gives 1/2; guided sec θ − tan θ = 3/7, tan θ = (7/3 − 3/7) ÷ 2 = 20/21; check cosec θ − cot θ = 1/6, cosec θ = (6 + 1/6) ÷ 2 = 37/12, option D). Fault (standards 3 and 4): the only screen stops at sec θ − tan θ = 1/k. The guided question asks for tan θ and the check for cosec θ, which need the next step, adding or subtracting the two equations and halving (cosec θ = (k + 1/k)/2), and the lesson never shows it or works any number through (not even k = 2 giving 1/2). The lesson names no slip, so the check cannot show a warned slip was unlearnt."
-     ],
+     "reviewerRole": "none",
+     "knownIssues": [],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
-     },
-     "authorshipEvidence": {
-      "rule": "authorship-lineage@1",
-      "author": "Claude",
-      "digest": "sha256:1410a4051ff29398fefa15b5c57ce5f172f582f192af0bbdf8296d3cc7f4d96b"
-     },
-     "contributors": {
-      "rule": "independent-session@1",
-      "sessions": [
-       "session_014AeEbTN2thT566y23xBshs"
-      ],
-      "complete": true,
-      "digest": "sha256:4aa9a8f508f4deca28f048432fdab6eddea08baf755cb43f48ef8da7cbc5c148"
-     },
-     "reviewer": "Claude",
-     "reviewedAt": "2026-12-20T22:11:19.810Z",
-     "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH"
+     }
     }
    ]
   },
