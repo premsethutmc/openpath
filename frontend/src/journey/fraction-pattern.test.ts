@@ -18,6 +18,7 @@ import { modules } from "../../../packages/learning/src/content";
 import { contentHash } from "../../../packages/learning/src/explanation-review";
 import { make, learnerState } from "../../../packages/learning/src/session";
 import { SliceSession } from "./session";
+import { recordedReview } from "./registry-fixtures";
 
 const at = Date.parse("2026-01-01T00:00:00Z");
 const DAY = 86400000;
@@ -157,7 +158,8 @@ test("teaching: the hand-written lessons are kept; each skill has its own scoped
       if (["adford", "adfordu"].includes(ex.family)) { const sorted = [...fracs(ex.prompt.split(".")[0])].sort((a, b) => value(a) - value(b)); assert.equal(math.at(-1), `So the answer is (${sorted.map(([t, bb]) => `${t}/${bb}`).join(", ")})`); }
       if (ex.family === "eqfrac") assert.ok(equalities(math).length >= 1 && /^Check by cross-multiplying/.test(math.at(-1)!), `${st.id}: cross-multiplication check`);
       const rec = reg.find((r) => r.competency === config.competency && r.strategy === st.id);
-      assert.ok(rec && rec.revisions.length > 0 && rec.revisions.every((r) => r.status === "pending_review"), `${st.id}: pending review, never approved`);
+      assert.ok(rec && rec.revisions.length > 0, `${st.id}: registered`);
+      recordedReview(config.competency, st.id); // the exact current revision is registered (review decisions are tested in content-safety)
     }
   }
   assert.ok(modules.length > 0);
