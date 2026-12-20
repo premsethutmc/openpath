@@ -3,6 +3,50 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-20",
+   "status": "waiting for approval",
+   "title": "Integer and remainder lessons: words a child knows, and the sign step taught",
+   "what": "Fixes found when these four lessons were read before review. Adding integers says 'size' (how far from 0) instead of 'absolute value', drops the remark about products, and shows a different-sign example, (−24) + 7 = −17, on the number line. Multiplying on a number line now shows why a negative times a negative is positive (the answers go up by 7 each step), and its practice and check questions multiply two negatives, so getting that sign wrong is caught. Multiplying step by step shows the same pattern before it uses (−3) × (−8) = 24. Division with remainders says 'the number you divide by' instead of 'divisor' and shows why only 6 groups fit. These revisions still need an independent review.",
+   "links": [
+    {
+     "label": "Adding integers",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Multiplying integers",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    },
+    {
+     "label": "Division with remainders",
+     "href": "/year/#try-skill=MATH.number.division-remainders"
+    },
+    {
+     "label": "Change log",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "status": "waiting for approval",
+   "title": "Integer and remainder lessons show the mistakes they check",
+   "what": "The worked examples and number line now match their questions. Fresh written checks distinguish keeping the minus sign, subtracting a negative, and counting groups instead of finding what is left. Existing approved lessons stay unchanged; these revisions still need independent review.",
+   "links": [
+    {
+     "label": "Adding integers",
+     "href": "/year/#try-skill=MATH.number.integer-add"
+    },
+    {
+     "label": "Multiplying integers",
+     "href": "/year/#try-skill=MATH.number.integer-multiply"
+    },
+    {
+     "label": "Division with remainders",
+     "href": "/year/#try-skill=MATH.number.division-remainders"
+    }
+   ]
+  },
+  {
    "date": "2026-12-19",
    "status": "live",
    "title": "Twenty-fourth independent review: 15 lessons decided, 1 approved and 14 sent back",
