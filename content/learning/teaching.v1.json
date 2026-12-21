@@ -3042,7 +3042,7 @@
    "kind": "card",
    "competency": "MATH.measurement.money-change",
    "title": "Find simple change",
-   "hash": "ef01302b",
+   "hash": "3e36126b",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -6848,9 +6848,9 @@
    "kind": "help",
    "competency": "MATH.measurement.money-change",
    "title": "Finding the change",
-   "hash": "1d54276f",
-   "source": "rule",
-   "from": "steps",
+   "hash": "a4c39aee",
+   "source": "written",
+   "from": null,
    "classes": [
     "CBSE 1",
     "CBSE 2",

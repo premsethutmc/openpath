@@ -52883,7 +52883,7 @@
    "competency": "MATH.measurement.money-change",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "7be1f983",
+   "contentHash": "23490bfb",
    "state": "draft",
    "history": [
     {
@@ -52948,6 +52948,14 @@
      "role": "engineer",
      "at": "2026-12-03T06:57:48.821Z",
      "contentHash": "7be1f983",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-21T05:21:05.770Z",
+     "contentHash": "23490bfb",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
