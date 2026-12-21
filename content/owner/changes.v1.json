@@ -3,6 +3,38 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-21",
+   "status": "waiting for approval",
+   "title": "Thirtieth independent review: 15 lessons decided, 1 approved and 14 sent back",
+   "what": "A separate Claude session that wrote none of these lessons opened each one as a child sees it, read every screen, worked out every number again and checked the practice and check questions. Approved (1): adding 'spot the mistake' (5 + 8 is 13, not 3: the + sign means put the groups together, then count on 8 from 5; the check 2 + 13 offers 11, the answer a child gets by taking away, so the slip is caught). Sent back (14). Every sum, count and order in them is right, but each has a teaching fault. Order of the day: 'match each to a time' shows a clock at 7:00 that belongs to nothing in the lesson and never gives the example's events a time; the mistake lesson and 'step by step' give only the finished order, never why. Adding: 'fill ten frames' teaches the frame but works on a number line, and its check never fills a frame. Which number is more: 'build both with blocks' builds only 43, never 61; the chapter has no practice or check and runs from 7 and 8 up to 7-digit numbers; the mistake lesson and 'step by step' never say why tens come first (one ten is ten ones), and equal tens have no example. Counting objects: the pictures are plain blue dots where the words say flowers, apples and stars; the chapter has no practice or check; the ten-frame lesson never uses the ten; the check of 'step by step' is its example again (8 dots); and a step line reads 'find the touch and count each one', which is not a sentence. Equal groups: the chapter has no practice or check and never shows the running count; 'what it uses' is a skill name for a teacher. Not decided: trigonometric ratios and direct proportion 'spot the mistake' (both read and found ready again, but the review tool still refuses them because their recorded history does not match git; they need their authorship record refreshed first); trigonometric identities 'sum and difference are reciprocals' and the two-dice lesson (automatic tests are built on them being unreviewed); two Codex quadratics lessons, and 'step by step' for longest and shortest, money totals, and clips and spans (no fault found by reading, but the automatic teaching checks fail, so they cannot be approved). No lesson was changed.",
+   "links": [
+    {
+     "label": "Adding: one lesson approved, one sent back",
+     "href": "/year/#try-skill=MATH.number.addition"
+    },
+    {
+     "label": "Order of the day: three lessons (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.time-order"
+    },
+    {
+     "label": "Which number is more: four lessons (sent back)",
+     "href": "/year/#try-skill=MATH.number.compare-numbers"
+    },
+    {
+     "label": "Counting objects: four lessons (sent back)",
+     "href": "/year/#try-skill=MATH.number.count-objects"
+    },
+    {
+     "label": "Equal groups: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.number.equal-groups"
+    },
+    {
+     "label": "All changes",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
    "date": "2026-12-20",
    "status": "live",
    "title": "Twenty-ninth independent review: 15 lessons decided, 1 approved and 14 sent back",
