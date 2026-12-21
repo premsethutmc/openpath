@@ -300,7 +300,7 @@ export function describe(v: V): string {
     case "blocks":
       return `Base-ten blocks: ${num(v.hundreds)} hundreds, ${num(v.tens)} tens and ${num(v.ones)} ones`;
     case "numberline":
-      return `A number line from ${minus(num(v.from))} to ${minus(num(v.to))}${arr<number>(v.marks).length ? `, marked at ${arr<number>(v.marks).map(minus).join(", ")}` : ""}${arr<[number, number]>(v.jumps).length ? `, with jumps ${arr<[number, number]>(v.jumps).map(([a, b]) => `${minus(a)} to ${minus(b)}`).join(", ")}` : ""}${arr<Iv>(v.intervals).length ? `, with ${arr<Iv>(v.intervals).map(ivText).join(" and ")} shaded` : ""}`;
+      return `A number line from ${minus(num(v.from))} to ${minus(num(v.to))}${arr<number>(v.marks).length ? `, marked at ${arr<number>(v.marks).map(minus).join(", ")}` : ""}${arr<[number, number]>(v.jumps).length ? `, with jumps ${arr<[number, number]>(v.jumps).map(([a, b], i) => { const label = arr<string>(v.jumpLabels)[i]; return `${minus(a)} to ${minus(b)}${label ? ` (${label})` : ""}`; }).join(", ")}` : ""}${arr<Iv>(v.intervals).length ? `, with ${arr<Iv>(v.intervals).map(ivText).join(" and ")} shaded` : ""}`;
     case "clock":
       return "A clock face (read the time from the hands)";
     case "money": {
@@ -476,12 +476,20 @@ export function figureDraw(v: V): FigureDrawing {
       const step = num(v.step, span <= 20 ? 1 : Math.ceil(span / 10));
       const X = (n: number) => 20 + ((n - from) / span) * 360;
       const out: Mark[] = [mk("line", { x1: 10, y1: 60, x2: 390, y2: 60, stroke: INK, strokeWidth: 2 })];
-      for (let n = from; n <= to + 1e-9; n += step) {
+      const ticks = arr<number>(v.ticks).filter((n) => Number.isFinite(n) && n >= from && n <= to);
+      const regularTicks: number[] = [];
+      if (!ticks.length) for (let n = from; n <= to + 1e-9; n += step) regularTicks.push(n);
+      for (const n of ticks.length ? ticks : regularTicks) {
         out.push(mk("line", { x1: X(n), y1: 54, x2: X(n), y2: 66, stroke: INK }));
         out.push(mk("text", { x: X(n), y: 84, fontSize: 12, textAnchor: "middle", fill: INK }, num(v.unknown, NaN) === n ? "?" : minus(Math.round(n * 100) / 100)));
       }
       for (const m of arr<number>(v.marks)) out.push(mk("circle", { cx: X(m), cy: 60, r: 6, fill: ACC }));
-      arr<[number, number]>(v.jumps).forEach(([a, b]) => out.push(mk("path", { d: `M ${X(a)} 54 Q ${(X(a) + X(b)) / 2} ${14} ${X(b)} 54`, fill: "none", stroke: ACC, strokeWidth: 2, markerEnd: "" })));
+      arr<[number, number]>(v.jumps).forEach(([a, b], i) => {
+        const mid = (X(a) + X(b)) / 2;
+        out.push(mk("path", { d: `M ${X(a)} 54 Q ${mid} 14 ${X(b)} 54`, fill: "none", stroke: ACC, strokeWidth: 2, markerEnd: "" }));
+        const label = arr<string>(v.jumpLabels)[i];
+        if (label) out.push(mk("text", { x: mid, y: 25, fontSize: 15, textAnchor: "middle", fill: INK }, label));
+      });
       arr<Iv>(v.intervals).forEach((iv) => {
         const x0 = iv.lo === null ? 10 : X(iv.lo);
         const x1 = iv.hi === null ? 390 : X(iv.hi);

@@ -126,7 +126,28 @@ export function countingUp([a, b]: number[]): Way {
     : [first, { next: `now jump from ${ten} to ${a}.`, shown: `From ${ten} to ${a} is a jump of ${j2}.`, ask: { lead: `From ${ten} to ${a} is a jump of`, value: String(j2) } }, { next: "add the two jumps.", shown: `${j1} + ${j2} = ${j1 + j2}` }]) };
 }
 
-const WAYS: Record<string, (p: number[]) => Way[] | null> = { quad: twoNumbers, alsys: pairOfEquations, ahzk: putTheZeroIn, root: rootByLastDigit };
+/** Money change uses the same two jumps in help as in its worked lesson. One jump is enough at a boundary. */
+function moneyCountingUp([price, note]: number[]): Way[] | null {
+  const paid = [10, 20, 50, 100][note];
+  if (!(price < paid)) return null;
+  const ten = Math.ceil(price / 10) * 10, first = ten - price, second = paid - ten;
+  const jump = (from: number, to: number, cue: string): Worked => ({
+    next: cue,
+    shown: `₹${from} + ₹${to - from} = ₹${to}`,
+    ask: { lead: `How much more from ₹${from} to ₹${to}?`, value: String(to - from) },
+  });
+  const steps = first > 0 && second > 0 ? [
+    jump(price, ten, `Start at ₹${price}. Count up to ₹${ten}.`),
+    jump(ten, paid, `Keep counting from ₹${ten} to ₹${paid}.`),
+    { next: `Add the ₹${first} and ₹${second} jumps to find the change.`, shown: `₹${first} + ₹${second} = ₹${first + second} change`,
+      ask: { lead: `₹${first} + ₹${second} makes how much change?`, value: String(first + second) } },
+  ] : [
+    { ...jump(price, paid, `Start at ₹${price} and count up to ₹${paid}.`), shown: `The one jump is ₹${paid - price} change.` },
+  ];
+  return [{ name: "Counting up", steps: order(steps) }];
+}
+
+const WAYS: Record<string, (p: number[]) => Way[] | null> = { quad: twoNumbers, alsys: pairOfEquations, ahzk: putTheZeroIn, root: rootByLastDigit, abchange: moneyCountingUp };
 export const taughtWays = (family: string, params: number[]): Way[] | null => (Object.prototype.hasOwnProperty.call(WAYS, family) ? WAYS[family](params) : null);
 /** The only ways here that stand alone: the type's own steps are the same work in other words, not a second way. */
 export const TAUGHT_ALONE = ["Two brackets", "Elimination", "Put the zero in", "Tens, then the last digit"];

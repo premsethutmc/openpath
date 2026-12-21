@@ -31,5 +31,9 @@ export const MATH_START = /^(?:[a-z](?=\(|[²³ⁿ⁻⁰¹⁴-⁹]|\d)|[b-hj-z](
 export function answerFeedback(q: Question, raw: string): { note: string; principle: string | null } | null {
   const m = misconceptionOf(q, raw);
   if (!m) return null;
+  // The added-price misconception has a counting-on explanation in the child's
+  // feedback. Keep the diagnosis record and the question's wrong-answer models unchanged.
+  if (q.id.startsWith("gen:abchange:") && m.hypothesis === "conceptual")
+    return { note: MIXUP_NOTE, principle: "Start at the price and count up to the money paid. Add the jumps, not the two amounts." };
   return { note: MIXUP_NOTE, principle: principleOf(m.says) };
 }

@@ -5,6 +5,271 @@
  "note": "Module blueprints for the content-production pipeline (packages/learning/src/library.ts). A blueprint holds the teaching text a person wrote; synthesis adds questions from the problem family, each checked by the family's independent check. Original, CC0, written with AI assistance, not educator-reviewed: every synthesised module starts as a draft in content/learning/review.v1.json.",
  "blueprints": [
   {
+   "extendsTemplate": true,
+   "competency": "MATH.measurement.money-change",
+   "title": "Finding the change",
+   "family": "abchange",
+   "seed": [
+    7,
+    1
+   ],
+   "author": "Codex (AI-assisted; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "addresses": "stopped-at-ten",
+     "scope": {
+      "family": "abchange"
+     },
+     "screens": [
+      {
+       "title": "Step by step",
+       "text": [
+        "The price is where we start. The amount paid is where we stop.",
+        "Write down both jumps. Then add them to find the change."
+       ],
+       "math": [
+        "An item costs ₹53. You pay ₹100. How much change do you get, in rupees?",
+        "₹53 + ₹7 = ₹60",
+        "₹60 + ₹40 = ₹100",
+        "₹7 + ₹40 = ₹47 change"
+       ],
+       "why": [
+        "This first jump gets us to the next ten.",
+        "We keep counting until we reach the money paid.",
+        "The two jumps are the money we give back."
+       ],
+       "role": "misconception",
+       "instance": "gen:abchange:53,3",
+       "working": {
+        "lesson": "worked_steps",
+        "part": 0
+       },
+       "widget": {
+        "type": "numberline",
+        "from": 53,
+        "to": 100,
+        "ticks": [
+         53,
+         60,
+         100
+        ],
+        "jumps": [
+         [
+          53,
+          60
+         ],
+         [
+          60,
+          100
+         ]
+        ],
+        "jumpLabels": [
+         "+₹7",
+         "+₹40"
+        ]
+       }
+      }
+     ],
+     "guided": "gen:abchange:62,3",
+     "check": "gen:abchange:67,3",
+     "replaceTemplateStrategy": true,
+     "buildsOnPrerequisites": true
+    },
+    {
+     "id": "shopkeeper",
+     "title": "Count up like a shopkeeper",
+     "kind": "procedural",
+     "scope": {
+      "family": "abchange"
+     },
+     "screens": [
+      {
+       "title": "Count up like a shopkeeper",
+       "text": [
+        "Pretend you are the shopkeeper. Start at the price and count on to the amount paid.",
+        "Each arrow shows money you hand back. The two arrows together are the change."
+       ],
+       "math": [
+        "An item costs ₹26. You pay ₹50. How much change do you get, in rupees?",
+        "₹26 + ₹4 = ₹30",
+        "₹30 + ₹20 = ₹50",
+        "₹4 + ₹20 = ₹24 change"
+       ],
+       "why": [
+        "This first jump gets us to the next ten.",
+        "We keep counting until we reach the money paid.",
+        "The two jumps are the money we give back."
+       ],
+       "role": "strategy",
+       "instance": "gen:abchange:26,2",
+       "working": {
+        "lesson": "shopkeeper",
+        "part": 0
+       },
+       "widget": {
+        "type": "numberline",
+        "from": 26,
+        "to": 50,
+        "ticks": [
+         26,
+         30,
+         50
+        ],
+        "jumps": [
+         [
+          26,
+          30
+         ],
+         [
+          30,
+          50
+         ]
+        ],
+        "jumpLabels": [
+         "+₹4",
+         "+₹20"
+        ]
+       }
+      }
+     ],
+     "guided": "gen:abchange:34,2",
+     "check": "gen:abchange:52,3",
+     "replaceTemplateStrategy": true,
+     "buildsOnPrerequisites": true
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "scope": {
+      "family": "abchange"
+     },
+     "screens": [
+      {
+       "title": "Spot the mistake",
+       "text": [
+        "₹3 only gets you to ₹40. The customer paid ₹50, so there is another jump.",
+        "₹87 adds the price and the payment. To find the change, add the jumps instead."
+       ],
+       "math": [
+        "An item costs ₹37. You pay ₹50. How much change do you get, in rupees?",
+        "₹37 + ₹3 = ₹40",
+        "₹40 + ₹10 = ₹50",
+        "₹3 + ₹10 = ₹13 change"
+       ],
+       "why": [
+        "This first jump gets us to the next ten.",
+        "We keep counting until we reach the money paid.",
+        "The two jumps are the money we give back."
+       ],
+       "role": "misconception",
+       "instance": "gen:abchange:37,2",
+       "working": {
+        "lesson": "spot_the_mistake",
+        "part": 0
+       },
+       "widget": {
+        "type": "numberline",
+        "from": 37,
+        "to": 50,
+        "ticks": [
+         37,
+         40,
+         50
+        ],
+        "jumps": [
+         [
+          37,
+          40
+         ],
+         [
+          40,
+          50
+         ]
+        ],
+        "jumpLabels": [
+         "+₹3",
+         "+₹10"
+        ]
+       }
+      }
+     ],
+     "guided": "gen:abchange:54,3",
+     "check": "gen:abchange:11,2",
+     "replaceTemplateStrategy": true,
+     "buildsOnPrerequisites": true
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "scope": {
+      "family": "abchange"
+     },
+     "screens": [
+      {
+       "title": "Check what it builds on",
+       "text": [
+        "How much more to get from ₹22 to ₹30? How much more to get from ₹30 to ₹50?",
+        "Use both answers. ₹30 is a stop along the way, not the amount paid."
+       ],
+       "math": [
+        "An item costs ₹22. You pay ₹50. How much change do you get, in rupees?",
+        "₹22 + ₹8 = ₹30",
+        "₹30 + ₹20 = ₹50",
+        "₹8 + ₹20 = ₹28 change"
+       ],
+       "why": [
+        "This first jump gets us to the next ten.",
+        "We keep counting until we reach the money paid.",
+        "The two jumps are the money we give back."
+       ],
+       "role": "worked-example",
+       "instance": "gen:abchange:22,2",
+       "working": {
+        "lesson": "check_what_it_uses",
+        "part": 0
+       },
+       "widget": {
+        "type": "numberline",
+        "from": 22,
+        "to": 50,
+        "ticks": [
+         22,
+         30,
+         50
+        ],
+        "jumps": [
+         [
+          22,
+          30
+         ],
+         [
+          30,
+          50
+         ]
+        ],
+        "jumpLabels": [
+         "+₹8",
+         "+₹20"
+        ]
+       }
+      }
+     ],
+     "guided": "gen:abchange:28,2",
+     "check": "gen:abchange:25,2",
+     "replaceTemplateStrategy": true,
+     "buildsOnPrerequisites": true
+    }
+   ]
+  },
+  {
    "competency": "MATH.number.exponents",
    "title": "Work out powers",
    "family": "pow",
