@@ -48137,8 +48137,8 @@
    "competency": "MATH.measurement.money-change",
    "strategy": "worked_steps",
    "intervention": "procedural",
-   "misconceptionSpecific": false,
-   "addresses": null,
+   "misconceptionSpecific": true,
+   "addresses": "stopped-at-ten",
    "revisions": [
     {
      "contentHash": "sha256:24174b1d3e1b90ff55513c4493945a53ed2edc8cf747027c3837f51e880c9ea9",
@@ -48211,6 +48211,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:00f1237ba476ffe87756acc2e641ddb09a2b7a3611fac0978222ff9e4d2974eb"
+    },
+    {
+     "contentHash": "sha256:bc8828e610de5bea1b542f2cbceba76c4d11519f83b8ef0ddd1d0e9ecf068f77",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-21T07:07:59.067Z",
+      "note": "content changed: the decision on sha256:462789755405 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:46278975540504a331242c434f9b5fe8f06328757d642e04a1c6bf11c0504b79"
     }
    ]
   },
