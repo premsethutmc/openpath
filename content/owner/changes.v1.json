@@ -4,7 +4,7 @@
  "entries": [
   {
    "date": "2026-12-20",
-   "status": "waiting for approval",
+   "status": "live",
    "title": "Twenty-ninth independent review: 15 lessons decided, 1 approved and 14 sent back",
    "what": "A separate Claude session that wrote none of these lessons read every screen, worked out every number again and checked the practice and check questions. Approved (1): money totals 'jumps on a number line' (₹20, ₹10, ₹1, ₹1, ₹1: the jumps 20, 30, 31, 32, 33 match the picture; the check's answer is 81, and counting the coins one each gives 5, which is one of the choices, so the slip is caught). Sent back (14). Every sum in them is right, but each has a teaching fault. Making change: 'count up like a shopkeeper' teaches counting up but its example is a subtraction and its number line never jumps in tens; 'step by step' shows only 10 − 7, never the two-step count its questions need; the mistake lesson only says 'Not 57, but 43'. Coins and notes: the chapter has no practice or check and never says how to tell a ₹20 coin from a ₹20 note; 'how many ₹1 coins' shows five coins in the picture while its words name three; the mistake lesson only says 'Not 4, but 2'; 'step by step' never compares the values, and its check cannot catch the slip it warns about. Money totals: the chapter has no practice or check and writes '₹20 − ₹0 = ₹20 still to pay'; 'what it uses' is a skill name for a teacher; the mistake lesson only says 'Not 5, but 86'. Measuring with clips and spans: the chapter has no practice or check; 'hand spans' teaches spans but its example counts matchsticks, and its number line (0 to 6) does not match the words (4 to 10); in the mistake lesson the check starts at 0, so the mistake gives the right answer. Order of the day: the chapter has no practice or check, and its examples give only the answers (2, 1, 4, 3; 'number 4'), never why. Not decided: trigonometric identities 'sum and difference are reciprocals' has a fault (it stops at sec θ − tan θ = 1/k, but its questions ask for tan θ and cosec θ, which need adding the two equations and halving, never shown), but recording it breaks an automatic test that builds on that lesson's record, so it stays undecided; trigonometric ratios and direct proportion 'spot the mistake' were found ready, but the review tool refuses them because their recorded history no longer matches git (the change is traced to the merge of pull request 571, not the branch commit), so they need their authorship record refreshed first; the two-dice lesson (a browser test expects it unreviewed); two Codex quadratics lessons and three 'step by step' lessons (no fault found by reading, but the automatic teaching checks fail, so they cannot be approved). No lesson was changed.",
    "links": [
@@ -32,7 +32,9 @@
      "label": "All changes",
      "href": "/owner/#changes"
     }
-   ]
+   ],
+   "commit": "b47b540ac123fa5ad2d889847f9c3068095fc048",
+   "pr": 626
   },
   {
    "date": "2026-12-20",
