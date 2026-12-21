@@ -200,7 +200,7 @@
       }
      ],
      "guided": "gen:abchange:54,3",
-     "check": "gen:abchange:64,3",
+     "check": "gen:abchange:11,2",
      "replaceTemplateStrategy": true,
      "buildsOnPrerequisites": true
     },

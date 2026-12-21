@@ -15,7 +15,7 @@ const m = synthesise(blueprints.blueprints.find(b => b.competency === SKILL) as 
 const lessons = [
   ["worked_steps", 53, 60, 100, 7, 40, 47, 33, 3, 167],
   ["shopkeeper", 26, 30, 50, 4, 20, 24, 48, 8, 152],
-  ["spot_the_mistake", 37, 40, 50, 3, 10, 13, 36, 6, 164],
+  ["spot_the_mistake", 37, 40, 50, 3, 10, 13, 39, 9, 61],
   ["check_what_it_uses", 22, 30, 50, 8, 20, 28, 25, 5, 75],
 ] as const;
 const get = (id: string) => m.strategies.find(s => s.id === id)!;
@@ -46,6 +46,7 @@ describe("Class 2 change is taught by counting up", () => {
       }
       expect(helpMethods(s.guided)).toEqual(["Counting up"]);
       expect(stepsHelp(s.guided)?.map(step => step.shown)).toHaveLength(3);
+      expect(stepsHelp(s.guided)?.every(step => !!step.ask)).toBe(true);
       expect(stepsHelp(s.guided)?.[2].shown).toMatch(/^₹[0-9]+ \+ ₹[0-9]+ = ₹[0-9]+ change$/);
       const q = question(s.check);
       expect(isCorrect(q, String(right))).toBe(true);
@@ -64,13 +65,13 @@ describe("Class 2 change is taught by counting up", () => {
   });
 
   test("single-jump boundary help does not invent a zero jump", () => {
-    expect(stepsHelp("gen:abchange:48,2")?.map(s => s.shown)).toEqual(["₹48 + ₹2 = ₹50", "The one jump is ₹2 change."]);
-    expect(stepsHelp("gen:abchange:20,3")?.map(s => s.shown)).toEqual(["₹20 + ₹80 = ₹100", "The one jump is ₹80 change."]);
+    expect(stepsHelp("gen:abchange:48,2")?.map(s => s.shown)).toEqual(["The one jump is ₹2 change."]);
+    expect(stepsHelp("gen:abchange:20,3")?.map(s => s.shown)).toEqual(["The one jump is ₹80 change."]);
   });
 
   test("a choice question offers both slips and sends each to its own feedback", () => {
     const q = question(get("spot_the_mistake").check + ":mc");
-    for (const [amount, phrase] of [[6, "add both jumps"], [164, "not the two amounts"]] as const) {
+    for (const [amount, phrase] of [[9, "add both jumps"], [61, "not the two amounts"]] as const) {
       const i = q.options!.indexOf(String(amount));
       expect(i).toBeGreaterThanOrEqual(0);
       expect(answerFeedback(q, "ABCD"[i])?.principle).toContain(phrase);

@@ -137,12 +137,12 @@ function moneyCountingUp([price, note]: number[]): Way[] | null {
     ask: { lead: `How much more from ₹${from} to ₹${to}?`, value: String(to - from) },
   });
   const steps = first > 0 && second > 0 ? [
-    jump(price, ten, "Start at the price. Count up to the next ten."),
-    jump(ten, paid, "Keep counting until you reach the money paid."),
-    { next: "Add the two jumps to find the change.", shown: `₹${first} + ₹${second} = ₹${first + second} change` },
+    jump(price, ten, `Start at ₹${price}. Count up to ₹${ten}.`),
+    jump(ten, paid, `Keep counting from ₹${ten} to ₹${paid}.`),
+    { next: `Add the ₹${first} and ₹${second} jumps to find the change.`, shown: `₹${first} + ₹${second} = ₹${first + second} change`,
+      ask: { lead: `₹${first} + ₹${second} makes how much change?`, value: String(first + second) } },
   ] : [
-    jump(price, paid, "Start at the price and count up to the money paid."),
-    { next: "You have reached the money paid.", shown: `The one jump is ₹${paid - price} change.` },
+    { ...jump(price, paid, `Start at ₹${price} and count up to ₹${paid}.`), shown: `The one jump is ₹${paid - price} change.` },
   ];
   return [{ name: "Counting up", steps: order(steps) }];
 }
