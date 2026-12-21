@@ -51225,22 +51225,42 @@
    "revisions": [
     {
      "contentHash": "sha256:a191edc5f57f6c168ea9aa1414e672d7648347f0b890f7283babdc357d29477d",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.226Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-21T01:11:24.543Z",
+      "note": "Maths correct (2, 1, 3, 4; guided 4, 1, 2, 3; check 1, 4, 2, 3, option B). Faults: (standard 1) the clock picture shows 7:00, a time in no line of the lesson (6, 8 and 8) and of no event in the table. (standard 3) the lesson says match each to a time, but the example's events (comes back home, eats lunch at school, goes to bed) are never given a time, and the only worked line is the answer 'First to last: 2, 1, 3, 4'. (standard 5) 'school near 8' and 'dinner near 8 at night' with 'Earlier times come first' does not tell a Class 1 child how 8 in the morning comes before 8 at night. The machine check also reports text-not-instance.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (2, 1, 3, 4; guided 4, 1, 2, 3; check 1, 4, 2, 3, option B). Faults: (standard 1) the clock picture shows 7:00, a time in no line of the lesson (6, 8 and 8) and of no event in the table. (standard 3) the lesson says match each to a time, but the example's events (comes back home, eats lunch at school, goes to bed) are never given a time, and the only worked line is the answer 'First to last: 2, 1, 3, 4'. (standard 5) 'school near 8' and 'dinner near 8 at night' with 'Earlier times come first' does not tell a Class 1 child how 8 in the morning comes before 8 at night. The machine check also reports text-not-instance."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:03ed5381f35a0466d6e7b4e229a84bbad8a9de3ecb4fb80ddc0320c876a99a23"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:69bc21de3533ab9447ced66053d0c92c252e34be79f07005f23707bfa889de2e"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-21T01:11:24.543Z",
+     "reviewerSession": "session_014AeEbUS5zTxPHzuKsAzN6f"
     }
    ]
   },
@@ -51255,22 +51275,42 @@
    "revisions": [
     {
      "contentHash": "sha256:7d7b2ab58803ef4a1c025ffbf03b998bd347746c1fddf6e68897f347f1540e46",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.228Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-21T01:11:26.289Z",
+      "note": "Order correct (2, 1, 4, 3; guided 1, 2, 4, 3; check 2, 3, 4, 1, option A; the as-listed slip 1, 2, 3, 4 is option B, so it is caught). Fault (standard 3): the right order is only stated ('Not 1, 2, 3, 4, but 2, 1, 4, 3', and the one step shown is 'First to last: 2, 1, 4, 3'). The child is never shown why: lunch at school (2) comes first, then coming home (1), then dinner (4), then bed (3). 'Think about when each one happens' names no time or part of the day for any of them.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Order correct (2, 1, 4, 3; guided 1, 2, 4, 3; check 2, 3, 4, 1, option A; the as-listed slip 1, 2, 3, 4 is option B, so it is caught). Fault (standard 3): the right order is only stated ('Not 1, 2, 3, 4, but 2, 1, 4, 3', and the one step shown is 'First to last: 2, 1, 4, 3'). The child is never shown why: lunch at school (2) comes first, then coming home (1), then dinner (4), then bed (3). 'Think about when each one happens' names no time or part of the day for any of them."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:5153c92242368e6efd083d7f143719de73a497a09d8b69d021ac4668bd6451bf"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:cc7a90bc91e1a3ab8c9e696e935880837ac63c10fcf084b16f73113b58d08a41"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-21T01:11:26.289Z",
+     "reviewerSession": "session_014AeEbUS5zTxPHzuKsAzN6f"
     }
    ]
   },
@@ -51285,22 +51325,42 @@
    "revisions": [
     {
      "contentHash": "sha256:fb5b21a8d0120b9301be1268e2bcb636e6a08e8dfd18e47d117f0494cd2d3fb4",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.224Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-21T01:11:28.001Z",
+      "note": "Order correct (3, 2, 4, 1; guided 3, 1, 2, 4; check 1, 3, 2, 4). Fault (standard 3): the lesson is called 'Step by step' and says ask 'what comes next?' until every number is used, but the only step shown is the finished answer 'First to last: 3, 2, 4, 1'. The asking is never done: wakes up (3), then breakfast (2), then comes back home (4), then plays outside (1). The machine check also reports worked-unverified.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Order correct (3, 2, 4, 1; guided 3, 1, 2, 4; check 1, 3, 2, 4). Fault (standard 3): the lesson is called 'Step by step' and says ask 'what comes next?' until every number is used, but the only step shown is the finished answer 'First to last: 3, 2, 4, 1'. The asking is never done: wakes up (3), then breakfast (2), then comes back home (4), then plays outside (1). The machine check also reports worked-unverified."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:4a3d1e66d22a74ddaa8f4b2eff1256a86d07df0b9c873429fa70aba761d4d932"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:fb1fcfb8c98dcde184dd3b34a310dfda16c19c0c37cb1f7c55d596d413a23a93"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-21T01:11:28.001Z",
+     "reviewerSession": "session_014AeEbUS5zTxPHzuKsAzN6f"
     }
    ]
   },
@@ -53070,23 +53130,44 @@
     },
     {
      "contentHash": "sha256:593a7caeb2795f78565896a1d60064d7b3dac582785c42f14c18097860f1a0b5",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-05T03:43:26.079Z",
-      "note": "content changed: the decision on sha256:fe8e1ddbc247 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-21T01:11:22.781Z",
+      "note": "Read the screen as a child sees it (family build, all steps opened) and both questions. Recomputed: 5 + 8 = 13; the slip 8 − 5 = 3; the steps shown are start at 5, count on 8, land on 13, on a number line 0 to 20 marked at 5. Guided 5 + 5 = 10. Check 2 + 13 = 15, option B; taking the smaller away gives 13 − 2 = 11, option A, so the warned slip is caught; new numbers. Says why (the + sign means put the two groups together). Class 1 words, short sentences; number line is an engine picture.",
+      "ref": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:fe8e1ddbc247d54b08ca32bff79e8224dd5ccfa77198350fb5c9e5e6efcaa8f2",
      "authorship": {
       "author": "Claude",
       "commit": "5e4c1fd83d3688d108dd1966b4a7e3b659062242"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:6e39136a6fdd37534acc8f8284018a732778f2089b123fee0314433eedf70ac0"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTN2thT566y23xBshs",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:068dfa747400fb0791e66b25c06472581a737ac39f187d021f6126f37dbeb2a0"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-21T01:11:22.781Z",
+     "reviewerSession": "session_014AeEbUS5zTxPHzuKsAzN6f",
+     "approvalDigest": "sha256:604f42067a843619e698bbe7ceadf0060192b36e04c0ed62f898398407e5ee20"
     }
    ]
   },
@@ -53132,15 +53213,18 @@
     },
     {
      "contentHash": "sha256:2820e6ab2d1b10bdd2a4bb8d857c1cb936904de379d0df143bc90658b6e1efe4",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.035Z",
-      "note": "content changed: the decision on sha256:743dc0877d1b (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-21T01:11:30.162Z",
+      "note": "Maths correct (4 + 14 = 18; guided 17 + 3 = 20; check 4 + 3 = 7, option C). Faults: (standard 3) the words teach filling a ten frame and counting the rest after 10, but the worked steps are a number-line count, 'Start at 4. Count on 14: you land on 18'; it never shows 10 in the full frame and 8 more. (standard 1) the ten-frame picture is 18 counters all alike, so the 4 and the 14 cannot be seen. (standard 4) the check 4 + 3 = 7 never fills a frame, so it does not test counting on after 10.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (4 + 14 = 18; guided 17 + 3 = 20; check 4 + 3 = 7, option C). Faults: (standard 3) the words teach filling a ten frame and counting the rest after 10, but the worked steps are a number-line count, 'Start at 4. Count on 14: you land on 18'; it never shows 10 in the full frame and 8 more. (standard 1) the ten-frame picture is 18 counters all alike, so the 4 and the 14 cannot be seen. (standard 4) the check 4 + 3 = 7 never fills a frame, so it does not test counting on after 10."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -53148,7 +53232,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:644e6e6acc013d56d6c9a8ffabc4e8848b8dc455bcf1607a089e689af912adae"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTN2thT566y23xBshs",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:aca87690baf39d0f99e500e6c096b0eefb19272760d06bb14d45c9cfe1ea2391"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-21T01:11:30.162Z",
+     "reviewerSession": "session_014AeEbUS5zTxPHzuKsAzN6f"
     }
    ]
   },
@@ -53225,22 +53328,42 @@
    "revisions": [
     {
      "contentHash": "sha256:107ec728257c58c5dffc6785a826e5af0fb041f97697bdc4a915dc1374cab2aa",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.230Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-21T01:11:31.897Z",
+      "note": "Maths correct (61 is more than 43; guided 59 is less than 98; check 43 is more than 34, and comparing ones first gives 34). Faults: (standard 1) the title and words say build both numbers, but the blocks picture shows only 43 (4 tens 3 ones); 61 (6 tens 1 one) is never built, so the two cannot be compared. (standard 3) 'more tens is more, whatever the ones' is a rule with no reason: it never says one ten is ten ones, more than any 9 ones. (standard 4) the check uses 43 and 34, both already on the lesson's number cards beside 61.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (61 is more than 43; guided 59 is less than 98; check 43 is more than 34, and comparing ones first gives 34). Faults: (standard 1) the title and words say build both numbers, but the blocks picture shows only 43 (4 tens 3 ones); 61 (6 tens 1 one) is never built, so the two cannot be compared. (standard 3) 'more tens is more, whatever the ones' is a rule with no reason: it never says one ten is ten ones, more than any 9 ones. (standard 4) the check uses 43 and 34, both already on the lesson's number cards beside 61."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:4113ead82c1be9c47fcab61f8bc85fbc1caa29c75ccbdd4b4e37e693bd9efde1"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:ada197091ecfea2e5411f3480fb3dab37d24da797574d4af9b376f9ba874d926"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-21T01:11:31.897Z",
+     "reviewerSession": "session_014AeEbUS5zTxPHzuKsAzN6f"
     }
    ]
   },
@@ -53318,15 +53441,18 @@
     },
     {
      "contentHash": "sha256:94b61f1ef4c3f5afb712ced382152aef65f7d83f7fbe947599f63e0a07082b5b",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.737Z",
-      "note": "content changed: the decision on sha256:8a03d08dd5c0 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-21T01:11:41.314Z",
+      "note": "Every number checked and correct (8 more than 7; 57 between 56 and 58; 10, 28, 33; 1 < 3; 1, 2, 4, 7; 1 < 5; 74321 and 12347; 5093050 > 5043830 > 5035930 > 5030587 > 5010115, fourth 5030587). Faults: (standard 4) no guided question and no check question. (standards 3 and 5) nine different ideas in one lesson for a skill first met in Class 1, up to crores, 7-digit numbers and 'ascending' and 'descending'. The tip on screen 1 says 'The smaller number was chosen' though nobody has chosen; 'a football is the one asked for' does not say it is bigger; the picture gives a button and a football the heights 1 and 3, which mean nothing.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Every number checked and correct (8 more than 7; 57 between 56 and 58; 10, 28, 33; 1 < 3; 1, 2, 4, 7; 1 < 5; 74321 and 12347; 5093050 > 5043830 > 5035930 > 5030587 > 5010115, fourth 5030587). Faults: (standard 4) no guided question and no check question. (standards 3 and 5) nine different ideas in one lesson for a skill first met in Class 1, up to crores, 7-digit numbers and 'ascending' and 'descending'. The tip on screen 1 says 'The smaller number was chosen' though nobody has chosen; 'a football is the one asked for' does not say it is bigger; the picture gives a button and a football the heights 1 and 3, which mean nothing."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -53334,7 +53460,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:92a7be17924a6bc22119ce0c6d0f18aa2d9a8abfb46aea3fe5459190123e89a5"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:8921702b578c282d5fca83461c755cb5c7d4a01e27ec79633f3720241590be2d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-21T01:11:41.314Z",
+     "reviewerSession": "session_014AeEbUS5zTxPHzuKsAzN6f"
     }
    ]
   },
@@ -53349,22 +53494,42 @@
    "revisions": [
     {
      "contentHash": "sha256:c8bd1602ecc2e0b64647b2d36e11e06065204070ad636e104e16cc557d8f782a",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.230Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-21T01:11:43.031Z",
+      "note": "Maths correct (82; guided 34; check 81, and comparing ones first gives 69, so the slip is caught). Fault (standard 3): it gives the rule but not why. 'Compare the tens first: the number with more tens is more' never says that one ten is ten ones, so 8 tens are more than 7 tens and 5 ones; and it never shows how the wrong answer came (5 ones is more than 2 ones). A child who looked at the ones first is told to change the order, not shown why.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (82; guided 34; check 81, and comparing ones first gives 69, so the slip is caught). Fault (standard 3): it gives the rule but not why. 'Compare the tens first: the number with more tens is more' never says that one ten is ten ones, so 8 tens are more than 7 tens and 5 ones; and it never shows how the wrong answer came (5 ones is more than 2 ones). A child who looked at the ones first is told to change the order, not shown why."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c55bd904d8128a4575319cace6b48f83ecab9b3abb97cb7d5914ac668b206677"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:5a19ae07396ce10d8e7d0957fc884cadd469cdad082f798eaa2e02e1340aa8ff"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-21T01:11:43.031Z",
+     "reviewerSession": "session_014AeEbUS5zTxPHzuKsAzN6f"
     }
    ]
   },
@@ -53379,22 +53544,42 @@
    "revisions": [
     {
      "contentHash": "sha256:159abec571a88fdd995fae8e6bcfd9740b8b4ccee3996eb65f6df0c9c9e54ef4",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.230Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-21T01:11:44.810Z",
+      "note": "Maths correct (82; guided 57 is less than 66; check 22 is less than 80, and comparing ones first gives 80). Faults (standard 3): the method is a rule with no reason (it never says one ten is worth ten ones, so more tens always wins); and its second half, 'if the tens are the same, compare the ones', has no example, and neither the guided nor the check question has equal tens, so a pair such as 43 and 47 is never met.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (82; guided 57 is less than 66; check 22 is less than 80, and comparing ones first gives 80). Faults (standard 3): the method is a rule with no reason (it never says one ten is worth ten ones, so more tens always wins); and its second half, 'if the tens are the same, compare the ones', has no example, and neither the guided nor the check question has equal tens, so a pair such as 43 and 47 is never met."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:f4842a5767cb7c4cf1934b8b4a90d6433fe6f7ab487d80bd3581e049e6680582"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:9c4f41fc75793dc4dc4315926b18964c1df38e7ff60cecc195253dfe3509e802"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-21T01:11:44.810Z",
+     "reviewerSession": "session_014AeEbUS5zTxPHzuKsAzN6f"
     }
    ]
   },
@@ -54377,22 +54562,42 @@
    "revisions": [
     {
      "contentHash": "sha256:53b677b024f570a7498a90a6ea056baa1daf7d83c9dca8e7467fd4ee3f5d4559",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.199Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-21T01:11:46.508Z",
+      "note": "Count correct (8 dots, answer 8). Faults: (standard 4) no guided question and no check question. (standard 1) the question asks for flowers but the picture is 8 plain blue dots. (standard 5) the tip says 'One object was missed' though nothing has been counted yet; the child's step line reads 'First: find the touch and count each one', which is not a sentence. The count is cut short as '1, 2, 3 … 8' for a child learning to count.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Count correct (8 dots, answer 8). Faults: (standard 4) no guided question and no check question. (standard 1) the question asks for flowers but the picture is 8 plain blue dots. (standard 5) the tip says 'One object was missed' though nothing has been counted yet; the child's step line reads 'First: find the touch and count each one', which is not a sentence. The count is cut short as '1, 2, 3 … 8' for a child learning to count."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:9f1374d15d69782000a5442bf89d4b1ad07d8c3cf9b8072b1736c10f5581cc40"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:68d63c43bd029f92d9769a7afdf8bce9625f9bc34a6f4eea2c72405ab5ec1f34"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-21T01:11:46.508Z",
+     "reviewerSession": "session_014AeEbUS5zTxPHzuKsAzN6f"
     }
    ]
   },
@@ -54407,22 +54612,42 @@
    "revisions": [
     {
      "contentHash": "sha256:b5511cdebddcca0aa05c35bb415ef09b966d4d09910e6169952dd2a358ce3585",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.199Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-21T01:11:48.252Z",
+      "note": "Counts correct (8; guided 14; check 20, option C; missing one gives 19, option A, so the slip is caught). Faults: (standard 1) the question says apples but the picture is 8 plain blue dots. (standard 3) the lesson never shows which object was missed or how: the count is cut short as '1, 2, 3 … 8'. (standard 5) the child's step line reads 'First: find the touch and count each one', which is not a sentence.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Counts correct (8; guided 14; check 20, option C; missing one gives 19, option A, so the slip is caught). Faults: (standard 1) the question says apples but the picture is 8 plain blue dots. (standard 3) the lesson never shows which object was missed or how: the count is cut short as '1, 2, 3 … 8'. (standard 5) the child's step line reads 'First: find the touch and count each one', which is not a sentence."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a0a945b921ef515f4fc5bbdba531affd8d93a150a6f5d8efab083c04090f7b9a"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:dac901b0cf5f7e9623debdc2948c5bbc938931376dd4011d83ea8c31abf758cb"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-21T01:11:48.252Z",
+     "reviewerSession": "session_014AeEbUS5zTxPHzuKsAzN6f"
     }
    ]
   },
@@ -54468,15 +54693,18 @@
     },
     {
      "contentHash": "sha256:019a36014f1418123a3088b05c911797044488ad01e6b3cfafc2f3c15b74cb65",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.017Z",
-      "note": "content changed: the decision on sha256:e31543eb0655 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-21T01:12:04.845Z",
+      "note": "Counts correct (14 = a full frame and 4; guided 20; check 8, option B). Faults: (standard 3) the words teach a full frame of 10 and then 11, 12, 13, but the worked step is plain counting '1, 2, 3 … 14' and never uses the 10. (standard 4) the check has 8 objects, which never fills a frame, so it does not test counting on after 10. (standard 1) the question says apples but the picture is plain blue dots. (standard 5) the child's step line reads 'First: find the touch and count each one'. The machine check also reports text-not-instance.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Counts correct (14 = a full frame and 4; guided 20; check 8, option B). Faults: (standard 3) the words teach a full frame of 10 and then 11, 12, 13, but the worked step is plain counting '1, 2, 3 … 14' and never uses the 10. (standard 4) the check has 8 objects, which never fills a frame, so it does not test counting on after 10. (standard 1) the question says apples but the picture is plain blue dots. (standard 5) the child's step line reads 'First: find the touch and count each one'. The machine check also reports text-not-instance."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -54484,7 +54712,26 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2dd17aa69bc668430f5fd6058761beb9f203bb7cb99a1d69280f9d6da9d6b586"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:b943359b3a192164c4642cac9229f4def689add0b30b460523c93abd4ca4b80d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-21T01:12:04.845Z",
+     "reviewerSession": "session_014AeEbUS5zTxPHzuKsAzN6f"
     }
    ]
   },
@@ -54499,22 +54746,42 @@
    "revisions": [
     {
      "contentHash": "sha256:427c2ba100317cf61920e8becbd9df85ecb596988d3453cbe1b09e2589cbf978",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.198Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-21T01:12:06.584Z",
+      "note": "Counts correct (8; guided 14; check 8). Faults: (standard 4) the check is not fresh: it is the example again, the same 8 dots in one row, with 'birds' for 'stars', and the same answer 8. (standard 1) stars and birds are both plain blue dots. (standard 3) the step by step count is cut short as '1, 2, 3 … 8'. (standard 5) the child's step line reads 'First: find the touch and count each one', which is not a sentence. The machine check also reports worked-unverified and decorative-visual.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Counts correct (8; guided 14; check 8). Faults: (standard 4) the check is not fresh: it is the example again, the same 8 dots in one row, with 'birds' for 'stars', and the same answer 8. (standard 1) stars and birds are both plain blue dots. (standard 3) the step by step count is cut short as '1, 2, 3 … 8'. (standard 5) the child's step line reads 'First: find the touch and count each one', which is not a sentence. The machine check also reports worked-unverified and decorative-visual."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:61c9ce2ce5a7b36b059c547d50b1fbbb081ed2640c2d8eb437a88332982df380"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:3d85a55e1510faa0b549dd77a4c570e88e48f1f71eb120fd1388ee284f30720f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-21T01:12:06.584Z",
+     "reviewerSession": "session_014AeEbUS5zTxPHzuKsAzN6f"
     }
    ]
   },
@@ -56342,15 +56609,18 @@
     },
     {
      "contentHash": "sha256:bcba4e598c4c66843bbc544ed45fc0f881f63287e7b550f01fad5eacdf5c4e35",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.778Z",
-      "note": "content changed: the decision on sha256:f88d78deb0e7 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-21T01:15:34.377Z",
+      "note": "Maths correct (9 groups of 3 = 27; 3 groups of 3: 3 + 3 + 3). Faults: (standard 4) no guided question and no check question. (standard 3) the words explain 4 groups of 3 (3 + 3 + 3 + 3, 4 × 3) but the picture and working are 9 groups of 3; it adds nine 3s in one line and never shows the running count 3, 6, 9 … 27. (standard 5) the tip says '9 and 3 were added' though nobody has answered yet; the second screen asks 'which repeated addition' without giving any choices.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (9 groups of 3 = 27; 3 groups of 3: 3 + 3 + 3). Faults: (standard 4) no guided question and no check question. (standard 3) the words explain 4 groups of 3 (3 + 3 + 3 + 3, 4 × 3) but the picture and working are 9 groups of 3; it adds nine 3s in one line and never shows the running count 3, 6, 9 … 27. (standard 5) the tip says '9 and 3 were added' though nobody has answered yet; the second screen asks 'which repeated addition' without giving any choices."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -56358,7 +56628,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c2614efadcb1f1dd5f7a76eb10ce9c6769b7fd7eaf49bf54b586d7ec02e884a2"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:8244fdf99e41b329c42615187150998d37f1c6087a2d0b44a99bae2d8e1cfeeb"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-21T01:15:34.377Z",
+     "reviewerSession": "session_014AeEbUS5zTxPHzuKsAzN6f"
     }
    ]
   },
@@ -56373,22 +56661,42 @@
    "revisions": [
     {
      "contentHash": "sha256:ca293a64dff2f867dae8ba144c5d0728ffc23c921f41040aa311d1e8ab701d27",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.270Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-21T01:15:36.074Z",
+      "note": "Maths correct (guided 7 groups of 2 = 14; check 10 groups of 7 = 70; adding gives 17, so that slip is caught). Faults: (standard 5) 'Each step builds on another skill: Combine quantities within 20. If a step is slow, practise that skill first.' is a skill name and advice for a teacher, not words for a Class 1 child, and 70 is well past 20. (standard 3) no worked example and no picture: 'Skip count: 3, 6, 9, 12' names no number of groups and no reason.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (guided 7 groups of 2 = 14; check 10 groups of 7 = 70; adding gives 17, so that slip is caught). Faults: (standard 5) 'Each step builds on another skill: Combine quantities within 20. If a step is slow, practise that skill first.' is a skill name and advice for a teacher, not words for a Class 1 child, and 70 is well past 20. (standard 3) no worked example and no picture: 'Skip count: 3, 6, 9, 12' names no number of groups and no reason."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:d4634708677852045c500c64f176b4da3036b062677121e4863a1e1afc9d3ff2"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:b43c1bec5ad134f542511f9ac691a27aecfd8c77e331bc1f28d7758005308cf0"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-21T01:15:36.074Z",
+     "reviewerSession": "session_014AeEbUS5zTxPHzuKsAzN6f"
     }
    ]
   },
