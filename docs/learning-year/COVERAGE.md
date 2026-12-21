@@ -1006,7 +1006,7 @@ Unsupported question type (0): .
 | amseg: Area of a segment of a circle | `MATH.measurement.sectors` | 122 | 0 | 40/21/61 | `8c042ecb` |
 | amclock: Area swept and distance travelled by a clock hand | `MATH.measurement.sectors` | 300 | 0 | 42/126/132 | `77f7b5c5` |
 | amsecinv: Finding the angle or radius of a sector | `MATH.measurement.sectors` | 212 | 0 | 68/72/72 | `459ff061` |
-| amrec: Writing a recurring decimal as a fraction | `MATH.number.real-numbers` | 400 | 0 | 8/328/64 | `9549dde1` |
+| amrec: Writing a recurring decimal as a fraction | `MATH.number.real-numbers` | 400 | 0 | 8/328/64 | `e4df5358` |
 | amterm: Will the decimal terminate or recur? | `MATH.number.real-numbers` | 300 | 0 | 84/169/47 | `5544e6a0` |
 | amplaces: How many decimal places before a fraction terminates | `MATH.number.real-numbers` | 300 | 0 | 67/103/130 | `d3646556` |
 | amirr: Picking out the irrational number | `MATH.number.real-numbers` | 300 | 0 | 65/200/35 | `50c4d84f` |

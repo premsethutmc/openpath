@@ -3,6 +3,22 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-21",
+   "status": "waiting for approval",
+   "title": "Recurring decimals: each lesson is checked against its own method",
+   "what": "Step by step, the 99 rule and Spot the mistake must each show the reasoning for their own method. The checker now rejects a screen that belongs to a different method, even when all its arithmetic is right. The lesson screens and their review decisions are unchanged.",
+   "links": [
+    {
+     "label": "Recurring decimals as fractions",
+     "href": "/year/#try-skill=MATH.number.real-numbers"
+    },
+    {
+     "label": "Owner's change log",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
    "date": "2026-12-20",
    "status": "live",
    "title": "Twenty-ninth independent review: 15 lessons decided, 1 approved and 14 sent back",
@@ -145,6 +161,22 @@
    ],
    "commit": "8e5915867eb5bf721ac5e317297512583fb803a4",
    "pr": 620
+  },
+  {
+   "date": "2026-12-19",
+   "status": "waiting for approval",
+   "title": "Recurring decimals: the three sent-back lessons now show every step",
+   "what": "The three lessons the nineteenth review (#598) sent back now write out the whole working, each line with its reason, and a check works every number out again exactly before a lesson can be shown. Step by step: x = 2.474747…, 100x = 247.474747…, 100x − x with the same tail under each other, 99x = 247 − 2 = 245, x = 245/99, and why 245/99 cannot be simplified; then why multiplying by 10 does not line the tails up, and 2.030303… = 201/99 = 67/33 as an answer that does simplify. The 99 rule: 2.393939… worked by multiply-and-subtract to 237/99 = 79/33, then 0.393939… = 39/99 by the same method, 2 + 39/99 = (198 + 39)/99 = 237/99, why 39/100 is too small and why the 2 cannot be left out. Spot the mistake: 2.46 = 246/100 = 123/50 is only the decimal that stops; 0.464646… = 46/99; 2 + 46/99 = (198 + 46)/99 = 244/99; the recurring number is larger: 244/99 − 123/50 = (12200 − 12177)/4950 = 23/4950. Practice and check questions are unchanged (2.3636…, 2.3232…, 2.3838…, 2.4040…, 2.4848…, 2.4141…); the mistake checks still offer the cut-off answer and explain it. All three are new revisions waiting for independent review; the #598 decisions are kept. Not changed: the opening section of this skill still shows only 99x = 247 (it was not among the three). After the Codex review (20 Dec): the 99 lesson now says why it multiplies by 100 (the block has 2 digits), the comparison shows its fraction working, and the check now fails if any worked decimal (the contrast, or the repeating part alone) skips a step.",
+   "links": [
+    {
+     "label": "Recurring decimals as fractions (child's view)",
+     "href": "/year/#try-skill=MATH.number.real-numbers"
+    },
+    {
+     "label": "Owner's view",
+     "href": "/owner/"
+    }
+   ]
   },
   {
    "date": "2026-12-19",

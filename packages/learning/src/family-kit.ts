@@ -361,6 +361,14 @@ export type Def = {
     /** teaching-contract@1: which kind of question this is (for a family that mixes kinds, such as square and odd-number
      *  patterns): a lesson draws its sections' questions from different kinds, each taught as itself. */
     caseOf?: (p: number[]) => string;
+    /** recurring-working@1: the complete written working a lesson shows for one question, screen by screen, as structured
+     *  steps (recurring-working.ts), and the exact check of those steps against the question's checked answer. `lesson` is
+     *  the way of explaining (worked_steps, an alternative's id, spot_the_mistake); `avoid` are the parameters of that
+     *  lesson's own practice and check questions, which no example in the working may be. Null: the lesson keeps its template. */
+    working?: {
+      screens: (p: number[], lesson: string, avoid: number[][]) => import("./recurring-working").WorkingScreen[] | null;
+      check: (p: number[], answer: string, lesson: string, screens: import("./recurring-working").WorkingScreen[], shown?: string[][], avoid?: number[][]) => string[];
+    };
   };
   // ---- families@2
   /** A picture the question needs (it is part of the question, and of its specification). */

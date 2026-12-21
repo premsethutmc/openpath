@@ -61,7 +61,8 @@ export type Violation =
   | "no-instance" //             a teaching section that is not tied to a concrete question
   | "text-not-instance" //       the text quotes numbers that are not in its question, solution or picture
   | "decorative-visual" //       a picture that does not show the mathematics (dots to look at), presented as teaching
-  | "representation-mismatch"; // the picture's data are not those of the question
+  | "representation-mismatch" // the picture's data are not those of the question
+  | "working-unchecked"; //      recurring-working@1: a section showing a family's written working that its exact check does not pass
 
 export interface LessonBlock {
   role: TeachRole;
@@ -70,7 +71,7 @@ export interface LessonBlock {
   title: string;
   text: string[];
   instance: string | null;
-  worked: { question: string; options?: string[]; steps: { expression: string; explanation: string }[]; verified: boolean; source: "contract" | "kernel" | "compatibility" | "family-steps" } | null;
+  worked: { question: string; options?: string[]; steps: { expression: string; explanation: string }[]; verified: boolean; source: "contract" | "kernel" | "compatibility" | "family-steps" | "working" } | null;
   /** grade7-lessons@1: the section question's own picture (a table, chart or figure the question refers to), when the
    * section has no other picture: a worked solution of "the table in the picture" must show the table. */
   figure?: { type: string; [k: string]: unknown } | null;
@@ -302,9 +303,22 @@ export function lessonBlocks(module: Module, practiceIds: string[] = [], grade: 
       }
       }
     }
+    // recurring-working@1: a section that shows the family's written working is its worked solution only when the family's
+    // exact check passes for the whole lesson AND the screens show exactly the checked lines. Separate from where the text
+    // came from (textFrom) and from any arithmetic found in the text: provenance never stands in for this check.
+    if (screen.working && p && family) {
+      const problems = workingProblems(screen, strategy, p);
+      if (problems.length) { violations.push("working-unchecked"); review.push(...problems.map((x) => `working: ${x}`)); worked = null; }
+      else {
+        const lines = screen.math!.slice(1);
+        worked = { question: question(p.id).prompt, steps: lines.map((expression, k) => ({ expression, explanation: screen.why?.[k] ?? "" })), verified: true, source: "working" };
+        verified.push(...lines.map((l) => `checked exactly: ${l}`));
+        review.push(...(screen.why ?? []));
+      }
+    }
     // stage 2 (Grade 10 scope): a worked-example section with no checked presentation shows its question's own solution,
     // the family's solver steps, when that solution is complete and its result is the checked answer
-    if (role === "worked-example" && !worked?.verified && !own && p && family && SCOPE.has(module.competency)) {
+    if (role === "worked-example" && !screen.working && !worked?.verified && !own && p && family && SCOPE.has(module.competency)) {
       const fs = familySteps(p);
       if (fs) {
         worked = fs.worked;
@@ -435,7 +449,9 @@ export function withoutRepetition(blocks: LessonBlock[], practisedFamily?: strin
     // unchecked steps are shown only as a lesson's labelled Method, never beside a checked worked example
     let worked = b.worked && !b.worked.verified && (checkedCases.has(caseKey(b.instance)) || (checkedCases.size > 0 && b.role !== "worked-example")) ? null : b.worked;
     let label = b.label;
-    if (worked?.verified) {
+    // recurring-working@1: each step of a checked working is indispensable: a later screen of the same example (the 99 for the
+    // repeating part, the right working after a wrong answer) is never cut as a repeat of an earlier one
+    if (worked?.verified && worked.source !== "working") {
       const key = caseKey(b.instance)!, before = solved.get(key);
       if (before !== undefined && before >= worked.steps.length) { worked = null; if (b.role === "worked-example") label = "Method"; }
       else solved.set(key, Math.max(before ?? 0, worked.steps.length));
@@ -446,6 +462,34 @@ export function withoutRepetition(blocks: LessonBlock[], practisedFamily?: strin
     return { ...b, label, tip, text: hasPicture || ownFigure ? text : text.map((line) => line.replace(/, as in the picture(?=[.?])/g, "")), worked, ...(picture ? {} : { representation: null, visual: null, widget: null }), figure: ownFigure ? b.figure : null };
   });
   return out;
+}
+
+/** recurring-working@1: what is wrong with a screen's written working: the family's exact check of every screen of that
+ *  lesson for this question (the same parameters, with the lesson's own practice and check never used as an example), and
+ *  whether the screens show exactly the checked lines with a reason for each. Empty: complete and checked. */
+export function workingProblems(screen: Screen, strategy: Strategy | null, p: Problem): string[] {
+  const family = FAMILIES.get(p.family);
+  const w = screen.working;
+  if (!w || !family?.teach?.working) return ["no written working for this family"];
+  if (!strategy) return ["a written working outside a way of explaining"];
+  // The strategy identifies the lesson; a screen cannot select a different proof by labelling itself as one.
+  const lesson = strategy.id;
+  const own = strategy.screens.filter((sc) => sc.working);
+  const mismatch = [screen, ...own].find((sc) => sc.working!.lesson !== lesson);
+  if (mismatch) return [`the working is for the wrong strategy: expected ${lesson}, found ${mismatch.working!.lesson}`];
+  const avoid = [strategy.guided, strategy.check].flatMap((id) => { const q = id ? problemOf(id.replace(/:(mc|w)$/, "")) : null; return q ? [q.params] : []; });
+  const screens = family.teach.working.screens(p.params, lesson, avoid);
+  if (!screens) return [`the family has no working for ${lesson} on this question`];
+  const problems: string[] = [];
+  if (own.some((sc) => sc.instance !== screen.instance)) problems.push("the working's screens are about different questions");
+  if (own.some((sc, i) => sc.working!.part !== i)) problems.push("the working's screens are out of order or missing");
+  const asked = question(p.id).prompt.replace(/ \(.*\)$/, "").replace(/ Choose one\.$/, "");
+  if (own.some((sc) => !sc.math?.length || !asked.startsWith(sc.math[0].replace(/ \(.*\)$/, "")))) problems.push("a working screen does not start with its question");
+  if (own.some((sc) => (sc.why?.length ?? 0) !== (sc.math?.length ?? 1) - 1 || sc.why!.some((x) => !x.trim()))) problems.push("a working step has no reason");
+  // the unaided checks are never the example or an example inside the working
+  for (const id of [strategy.guided, strategy.check]) if (id && id.replace(/:(mc|w)$/, "") === p.id) problems.push(`${id === strategy.check ? "the check" : "the guided question"} is the lesson's own example`);
+  problems.push(...family.teach.working.check(p.params, p.answer, lesson, screens, own.map((sc) => (sc.math ?? []).slice(1)), avoid));
+  return problems;
 }
 
 /** The question's own solution from the family's solver: steps, explanations, the arithmetic claims that hold, and whether the
