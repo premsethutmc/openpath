@@ -3,6 +3,120 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-21",
+   "status": "waiting for approval",
+   "title": "Recurring decimals: each lesson is checked against its own method",
+   "what": "Step by step, the 99 rule and Spot the mistake must each show the reasoning for their own method. The checker now rejects a screen that belongs to a different method, even when all its arithmetic is right. The lesson screens and their review decisions are unchanged.",
+   "links": [
+    {
+     "label": "Recurring decimals as fractions",
+     "href": "/year/#try-skill=MATH.number.real-numbers"
+    },
+    {
+     "label": "Owner's change log",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "status": "live",
+   "title": "Twenty-ninth independent review: 15 lessons decided, 1 approved and 14 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen, worked out every number again and checked the practice and check questions. Approved (1): money totals 'jumps on a number line' (₹20, ₹10, ₹1, ₹1, ₹1: the jumps 20, 30, 31, 32, 33 match the picture; the check's answer is 81, and counting the coins one each gives 5, which is one of the choices, so the slip is caught). Sent back (14). Every sum in them is right, but each has a teaching fault. Making change: 'count up like a shopkeeper' teaches counting up but its example is a subtraction and its number line never jumps in tens; 'step by step' shows only 10 − 7, never the two-step count its questions need; the mistake lesson only says 'Not 57, but 43'. Coins and notes: the chapter has no practice or check and never says how to tell a ₹20 coin from a ₹20 note; 'how many ₹1 coins' shows five coins in the picture while its words name three; the mistake lesson only says 'Not 4, but 2'; 'step by step' never compares the values, and its check cannot catch the slip it warns about. Money totals: the chapter has no practice or check and writes '₹20 − ₹0 = ₹20 still to pay'; 'what it uses' is a skill name for a teacher; the mistake lesson only says 'Not 5, but 86'. Measuring with clips and spans: the chapter has no practice or check; 'hand spans' teaches spans but its example counts matchsticks, and its number line (0 to 6) does not match the words (4 to 10); in the mistake lesson the check starts at 0, so the mistake gives the right answer. Order of the day: the chapter has no practice or check, and its examples give only the answers (2, 1, 4, 3; 'number 4'), never why. Not decided: trigonometric identities 'sum and difference are reciprocals' has a fault (it stops at sec θ − tan θ = 1/k, but its questions ask for tan θ and cosec θ, which need adding the two equations and halving, never shown), but recording it breaks an automatic test that builds on that lesson's record, so it stays undecided; trigonometric ratios and direct proportion 'spot the mistake' were found ready, but the review tool refuses them because their recorded history no longer matches git (the change is traced to the merge of pull request 571, not the branch commit), so they need their authorship record refreshed first; the two-dice lesson (a browser test expects it unreviewed); two Codex quadratics lessons and three 'step by step' lessons (no fault found by reading, but the automatic teaching checks fail, so they cannot be approved). No lesson was changed.",
+   "links": [
+    {
+     "label": "Money totals: one lesson approved, three sent back",
+     "href": "/year/#try-skill=MATH.measurement.money-totals"
+    },
+    {
+     "label": "Making change: three lessons (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.money-change"
+    },
+    {
+     "label": "Coins and notes: four lessons (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.money-coins"
+    },
+    {
+     "label": "Measuring with clips and spans: three lessons (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.non-standard-units"
+    },
+    {
+     "label": "Order of the day: one lesson (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.time-order"
+    },
+    {
+     "label": "All changes",
+     "href": "/owner/#changes"
+    }
+   ],
+   "commit": "b47b540ac123fa5ad2d889847f9c3068095fc048",
+   "pr": 626
+  },
+  {
+   "date": "2026-12-20",
+   "status": "live",
+   "title": "Twenty-eighth independent review: 15 lessons decided, all 15 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen, worked out every number again (every calendar date was checked against the real calendar) and checked the practice and check questions. Every sum and date is right, but each lesson has a teaching fault, so all 15 are sent back. Sides and corners: the mistake lesson only says 'Not 5, but 23' and never shows 4 + 4 and 5 + 5 + 5; 'step by step' writes 4 × 2 and 5 × 3 for Class 1, and its check needs 'a circle has 0 sides', which it never says. Calendar: 'add 7', the chapter and 'step by step' write lines like 3 + 7 × 1 = 10 for Class 1 (the chapter also says 'a leap year divides by 4' and has no practice or check); 'what it uses' is a skill name for a teacher; the mistake lesson never counts the Tuesdays 3, 10, 17. Longest and shortest: the chapter's ordering method gives shortest first while its example asks tallest first; 'compare two at a time' shows only towers 1 and 2 but answers tower 4, and never compares two at a time; the mistake lesson has no picture and no heights. Heaviest and lightest: the chapter and 'step by step' say the picture shows every parcel's cubes but show one balance (and 'step by step' labels it Parcel 1 for a question about bags); 'one in each hand' never says more cubes means heavier; the mistake lesson's check is its own example with two bags swapped. Making change: 'what it uses' is a skill name and teacher advice, and its practice question is the original question. Not decided: longest and shortest 'step by step' (no fault found by reading, but the automatic teaching check fails, so it cannot be approved). No lesson was changed.",
+   "links": [
+    {
+     "label": "Sides and corners: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.shape-properties"
+    },
+    {
+     "label": "Calendar: five lessons (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.calendar"
+    },
+    {
+     "label": "Longest and shortest: three lessons (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.length-comparison"
+    },
+    {
+     "label": "Heaviest and lightest: four lessons (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.mass-comparison"
+    },
+    {
+     "label": "Making change: one lesson (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.money-change"
+    },
+    {
+     "label": "All changes",
+     "href": "/owner/#changes"
+    }
+   ],
+   "commit": "18048c1f116f934fead02d5ca3a9ed34aec8c696",
+   "pr": 624
+  },
+  {
+   "date": "2026-12-20",
+   "status": "live",
+   "title": "Twenty-seventh independent review: 15 lessons decided, 3 approved and 12 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen, worked out every number again and checked the practice and check questions. Approved (3), all in repeating patterns: 'clap and say it' (9, 9, 7, 7, … the next card is 9; the check's answer is 1, and starting the pattern again gives 5, so the slip is caught), 'put each repeat in its own row' (the ? sits under 3; the check catches copying the last card) and 'step by step' (2, 4, 7, 8 starts again with 2; the check's answer is 1). Sent back (12). Every sum in them is right, but each has a teaching fault. Calendar patterns: the mistake lesson never shows 5 + 7 = 12 and one more for the step right, and the mistake's answer is not one of the check's choices; '2 by 2 square' and 'step by step' write lines like '10 + 3 moves: 31' that read as a wrong sum, and 'step by step' never teaches the diagonal move its check needs. Repeating patterns: in the chapter, the shapes-and-colours picture shows the opposite of what the words say, and the weaving screen teaches groups of 3 for a pattern that repeats every 4; in the mistake lesson, the check gives the right answer even with the mistake. Places in a row: every worked example uses an animal in place 1, so the counting is never shown; the checks ask 'how many to the right', which the lessons never teach; 'what it uses' is a skill name for a teacher. Sides and corners: 'what it uses' is the same kind of teacher note, and 'skip count' writes 4 × 3 for Class 1 while its check (3 triangles) is answered on the screen itself.",
+   "links": [
+    {
+     "label": "Repeating patterns: five lessons (3 approved, 2 sent back)",
+     "href": "/year/#try-skill=MATH.algebra.repeating-patterns"
+    },
+    {
+     "label": "Calendar patterns: three lessons (sent back)",
+     "href": "/year/#try-skill=MATH.algebra.number-patterns"
+    },
+    {
+     "label": "Places in a row: five lessons (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.positions"
+    },
+    {
+     "label": "Sides and corners: two lessons (sent back)",
+     "href": "/year/#try-skill=MATH.geometry.shape-properties"
+    },
+    {
+     "label": "All changes",
+     "href": "/owner/#changes"
+    }
+   ],
+   "commit": "0a4dbb88d97521143ad4cad939d549029455f745",
+   "pr": 622
+  },
+  {
    "date": "2026-12-20",
    "status": "live",
    "title": "Twenty-sixth independent review: 14 lessons decided, 3 approved and 11 sent back",

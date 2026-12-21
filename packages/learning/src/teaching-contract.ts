@@ -472,10 +472,14 @@ export function workingProblems(screen: Screen, strategy: Strategy | null, p: Pr
   const w = screen.working;
   if (!w || !family?.teach?.working) return ["no written working for this family"];
   if (!strategy) return ["a written working outside a way of explaining"];
+  // The strategy identifies the lesson; a screen cannot select a different proof by labelling itself as one.
+  const lesson = strategy.id;
+  const own = strategy.screens.filter((sc) => sc.working);
+  const mismatch = [screen, ...own].find((sc) => sc.working!.lesson !== lesson);
+  if (mismatch) return [`the working is for the wrong strategy: expected ${lesson}, found ${mismatch.working!.lesson}`];
   const avoid = [strategy.guided, strategy.check].flatMap((id) => { const q = id ? problemOf(id.replace(/:(mc|w)$/, "")) : null; return q ? [q.params] : []; });
-  const screens = family.teach.working.screens(p.params, w.lesson, avoid);
-  if (!screens) return [`the family has no working for ${w.lesson} on this question`];
-  const own = strategy.screens.filter((sc) => sc.working?.lesson === w.lesson);
+  const screens = family.teach.working.screens(p.params, lesson, avoid);
+  if (!screens) return [`the family has no working for ${lesson} on this question`];
   const problems: string[] = [];
   if (own.some((sc) => sc.instance !== screen.instance)) problems.push("the working's screens are about different questions");
   if (own.some((sc, i) => sc.working!.part !== i)) problems.push("the working's screens are out of order or missing");
@@ -484,7 +488,7 @@ export function workingProblems(screen: Screen, strategy: Strategy | null, p: Pr
   if (own.some((sc) => (sc.why?.length ?? 0) !== (sc.math?.length ?? 1) - 1 || sc.why!.some((x) => !x.trim()))) problems.push("a working step has no reason");
   // the unaided checks are never the example or an example inside the working
   for (const id of [strategy.guided, strategy.check]) if (id && id.replace(/:(mc|w)$/, "") === p.id) problems.push(`${id === strategy.check ? "the check" : "the guided question"} is the lesson's own example`);
-  problems.push(...family.teach.working.check(p.params, p.answer, w.lesson, screens, own.map((sc) => (sc.math ?? []).slice(1)), avoid));
+  problems.push(...family.teach.working.check(p.params, p.answer, lesson, screens, own.map((sc) => (sc.math ?? []).slice(1)), avoid));
   return problems;
 }
 

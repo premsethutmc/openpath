@@ -113,6 +113,31 @@ describe("the three lessons as assembled", () => {
   });
 });
 
+describe("working belongs to the strategy being taught", () => {
+  for (const expected of LESSONS) for (const supplied of LESSONS) {
+    if (expected === supplied) continue;
+    test(`${expected} cannot borrow ${supplied}'s complete worked screens`, () => {
+      const source = strategy(supplied);
+      const swapped = { ...strategy(expected), screens: source.screens };
+      const screen = swapped.screens[0];
+      expect(workingProblems(screen, swapped, problemOf(screen.instance!)!).join(" ")).toContain(`expected ${expected}, found ${supplied}`);
+      const eligibility = teachingEligibility({ ...m, strategies: [swapped] }, swapped);
+      expect(eligibility.eligible).toBe(false);
+      const blocks = lessonBlocks({ ...m, strategies: [swapped] }, [], 10);
+      const shown = blocks.find((b) => b.title === screen.title);
+      expect(shown?.violations).toContain("working-unchecked");
+      expect(shown?.worked).toBeNull();
+    });
+  }
+
+  test("a second screen cannot declare a different strategy", () => {
+    const own = strategy("nines");
+    const [first, second] = own.screens;
+    const swapped = { ...own, screens: [first, { ...second, working: { ...second.working!, lesson: "worked_steps" } }] };
+    expect(workingProblems(first, swapped, problemOf(first.instance!)!).join(" ")).toContain("expected nines, found worked_steps");
+  });
+});
+
 describe("assessment: emitted options and feedback", () => {
   test("the misconception check offers the cut-off answer, and choosing it gives the over-99 explanation", () => {
     for (const id of ["spot_the_mistake", "nines"] as const) {

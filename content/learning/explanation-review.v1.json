@@ -12442,22 +12442,42 @@
    "revisions": [
     {
      "contentHash": "sha256:96514bbcbd1f74f7ec16e6502102c3766dba25eca0d43f7af74f421a8a2888d1",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.249Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:49:52.409Z",
+      "note": "Maths correct (July 2027 calendar, 5 is Monday; one row down 5 + 7 = 12, one column right 13; ten-per-row slip 5 + 10 + 1 = 16; guided April 2026 19 up 12; check May 2026 18 up 11, option D). Faults: (standard 3) no correct working is shown, only 'Not 16, but 13': the screen says one row down adds 7 but never writes 5 + 7 = 12 and one more for the column to the right, 13, so the +1 for the sideways move is never taught. (standard 4) the check asks a move up; the warned slip (a row is 10) gives 18 - 10 = 8, which is not among its options (25, 12, 10, 11), so the check does not show whether the slip was unlearnt.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (July 2027 calendar, 5 is Monday; one row down 5 + 7 = 12, one column right 13; ten-per-row slip 5 + 10 + 1 = 16; guided April 2026 19 up 12; check May 2026 18 up 11, option D). Faults: (standard 3) no correct working is shown, only 'Not 16, but 13': the screen says one row down adds 7 but never writes 5 + 7 = 12 and one more for the column to the right, 13, so the +1 for the sideways move is never taught. (standard 4) the check asks a move up; the warned slip (a row is 10) gives 18 - 10 = 8, which is not among its options (25, 12, 10, 11), so the check does not show whether the slip was unlearnt."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c6bc2cdf8a5bda2e298256e8ce86ca63a6cf576ac0118c63b064836f9ec2589e"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:770dd48f917b0d68003198bd00dfcbbf653257350f99a816ccfe38a40b8a930e"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:49:52.409Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -12519,15 +12539,18 @@
     },
     {
      "contentHash": "sha256:d3effedea84a6a84473e91db263ae897a1924f33cf0c4076d466b8de420f9959",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.759Z",
-      "note": "content changed: the decision on sha256:d2385e2b48f6 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:15.268Z",
+      "note": "Maths correct (October 2027 calendar, 10 is Sunday: square 10, 11, 17, 18; down +7, right +1, down-right +8, down-left +6; 10 + 7 + 7 + 7 = 31; guided June 2026 12 up 5; check October 2027 from 3 down-right 3 times: 11, 19, 27, option B; forgetting the sideways move gives 24, option D, so the diagonal taught here is checked). Fault (standard 5): the working line '10 + 3 moves: 31.' reads to a Class 1 child as the sum 10 + 3 = 31 (a wrong sum); it should say 10 + 7 + 7 + 7 = 31 as the screen's own text does.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (October 2027 calendar, 10 is Sunday: square 10, 11, 17, 18; down +7, right +1, down-right +8, down-left +6; 10 + 7 + 7 + 7 = 31; guided June 2026 12 up 5; check October 2027 from 3 down-right 3 times: 11, 19, 27, option B; forgetting the sideways move gives 24, option D, so the diagonal taught here is checked). Fault (standard 5): the working line '10 + 3 moves: 31.' reads to a Class 1 child as the sum 10 + 3 = 31 (a wrong sum); it should say 10 + 7 + 7 + 7 = 31 as the screen's own text does."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -12535,7 +12558,27 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:74809e98c7decfe712025d735502cbb6d117cde68c1b5c45191cb49fe8e54317"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:cdc445d285b1e6daa79e49083dd925bb2edaeff7335670a5199c97c82f3f0d7b"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:15.268Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -12550,22 +12593,42 @@
    "revisions": [
     {
      "contentHash": "sha256:35199c383bfd638393089e4d5d01fa588186cc089a950d1ca17b1b8ef21fa56a",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.249Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:17.300Z",
+      "note": "Maths correct (April 2026, 17 down one row 24; guided March 2027 2 down 3 times 9, 16, 23; check January 2026 2 down-left once 8). Faults: (standard 3) the method says 'work out how much one move adds or takes away' but never says why a row down adds 7 (a week has 7 days) nor how to find the change for a sideways or diagonal move; the check needs down-left (+6), which this lesson never teaches. (standard 5) the line '17 + 1 moves: 24.' reads to a Class 1 child as the wrong sum 17 + 1 = 24; it should be 17 + 7 = 24.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (April 2026, 17 down one row 24; guided March 2027 2 down 3 times 9, 16, 23; check January 2026 2 down-left once 8). Faults: (standard 3) the method says 'work out how much one move adds or takes away' but never says why a row down adds 7 (a week has 7 days) nor how to find the change for a sideways or diagonal move; the check needs down-left (+6), which this lesson never teaches. (standard 5) the line '17 + 1 moves: 24.' reads to a Class 1 child as the wrong sum 17 + 1 = 24; it should be 17 + 7 = 24."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:61b0056cd3f6fe8d738269ed97d00e6c9e0191db792c6f2532bdf6fb70515f87"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:45dd901b53d0072548ee42fdc3b7cad542c30c8ac1e7d8d63c107b2cde177f97"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:17.300Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -17854,15 +17917,18 @@
     },
     {
      "contentHash": "sha256:06e9cd669bdff7559781dcea3cfd52bb14a9dcc1bf8a48ac69d20c5aba8357a3",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.716Z",
-      "note": "content changed: the decision on sha256:0135d80546a5 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:27.516Z",
+      "note": "Checked: 6, 1, 6, 1, 6, ? next 1; triangle-triangle-circle part has 3 shapes; over 1 under 3 in 13 crossings: overs at 1, 5, 9, 13 = 4; red circle, blue square, red triangle, ... item 9 is a red triangle. Faults: (standard 1) on the two-ways screen the picture contradicts the words: the table shows shapes circle, square repeating every 2 and colours red, blue, green repeating every 3, while the words say shapes repeat every 3 and colours every 2; and it ends 'That is option B' with no options on the screen. (standard 3) the weaving screen teaches 'over, over, under' and 'count in groups of 3' but its example repeats every 4 (over, under, under, under), and the working jumps from 'repeats every 4' to 'So the answer is 4' without 13 = 4 + 4 + 4 + 1 (one over in each of 3 full repeats and one more at crossing 13). (standard 4) no guided or check question is found; teachingEligibility reports not-checked.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Checked: 6, 1, 6, 1, 6, ? next 1; triangle-triangle-circle part has 3 shapes; over 1 under 3 in 13 crossings: overs at 1, 5, 9, 13 = 4; red circle, blue square, red triangle, ... item 9 is a red triangle. Faults: (standard 1) on the two-ways screen the picture contradicts the words: the table shows shapes circle, square repeating every 2 and colours red, blue, green repeating every 3, while the words say shapes repeat every 3 and colours every 2; and it ends 'That is option B' with no options on the screen. (standard 3) the weaving screen teaches 'over, over, under' and 'count in groups of 3' but its example repeats every 4 (over, under, under, under), and the working jumps from 'repeats every 4' to 'So the answer is 4' without 13 = 4 + 4 + 4 + 1 (one over in each of 3 full repeats and one more at crossing 13). (standard 4) no guided or check question is found; teachingEligibility reports not-checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -17870,7 +17936,28 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:9b5c7e2e478e70a9a32155ccdecfc50265090f39149f1e498b19fff9f2907585"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTRBPjqpgwMDDBUY8P",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_014AeEbXcQwajjyNgQDA82DL",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:76625739b5a05873cb0f9e9ab2b4ec7e25a85c0ee75c31b63a20c5290ba939ab"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:27.516Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -17885,22 +17972,42 @@
    "revisions": [
     {
      "contentHash": "sha256:3ba835ca32cc5481d6432966e4173867676171514a2361f77192423cdb6f24a0",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.211Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:29.558Z",
+      "note": "Recomputed: 9, 9, 7, 7, 9, 9, 7, 7, 9, ? has 9 cards = 2 repeats of 4 and 1 card, so ? is place 2 of 9, 9, 7, 7: 9. Guided 2, 8, 3, 4, 2, 8, 3, 4, 2, ? place 2: 8. Check 5, 5, 1, 1, 5, 5, 1, 1, 5, 5, 1, ? (11 cards, ? is place 4): 1; restarting the pattern gives 5, so the start-again slip is caught; a different pattern from the example. Number-card picture matches; plain Class 1 words (say it, clap on the first of each repeat, one more after the last card); figure widget only, no drawn SVG; teaching checks pass.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:ad000d179376ee6f163facc2cd2f578ce3e01f1ac239c6d241c8c8aa8533c0ba"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:0732189e802c0803e38e7845cabc954d33f38e7f41f5dd7b380acec3e67d2e97"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:29.558Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy",
+     "approvalDigest": "sha256:5e493f215968a29fb1a01727f76e03cb8c078fddfadd2f9f9a1beb367b0e830a"
     }
    ]
   },
@@ -17930,23 +18037,44 @@
     },
     {
      "contentHash": "sha256:bd86e66541005dd11e3327fb247baa4085acbd50a09e5bc41adf381d2669f78c",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-17T08:40:58.925Z",
-      "note": "content changed: the decision on sha256:65faaecae2c1 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:31.551Z",
+      "note": "Recomputed: 2, 8, 3, 4, 2, 8, 3, 4, 2, 8, ? (10 cards): rows 2 8 3 4 / 2 8 3 4 / 2 8 ?, the ? sits under 3, so 3. Row picture (tiles table) matches the words. Guided 4, 4, 7, 7, 4, 4, 7, 7, 4, 4, 7, ? place 4: 7. Check 1, 9, 2, 3, 1, 9, 2, 3, ? starts a new row: 1, option D; copying the last card gives 3 (B) and skipping one gives 9 (A), so both slips are caught. Fresh pattern; Class 1 language; why it works is said (each row is one repeat, so the ? matches the number above it).",
+      "ref": "a9972b82cbfb0a960a38656a865502d2e7021fad"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:65faaecae2c1a34c01cecd4cdbf83ad9cc2b4bef8dffadbb18bd4582ee058210",
      "authorship": {
       "author": "Claude",
       "commit": "a9972b82cbfb0a960a38656a865502d2e7021fad"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2bdf5af59112705a0d54bc35772a3748cf46b13d3b0d00840ba4b63fa92b7ce9"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXcQwajjyNgQDA82DL",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:e7528aefe4c03ea4dc814ccbfa9e5c2adb19dad9fc76022abbd7371dd0767a6c"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:31.551Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy",
+     "approvalDigest": "sha256:8314542cd2607ba522f27fd80463d0663635f1680291c317572261f8594dc40c"
     }
    ]
   },
@@ -17961,22 +18089,42 @@
    "revisions": [
     {
      "contentHash": "sha256:c5a29448279fc2954a5a2d93311b3f2f7b361a6e5cb4d8ad006a26dacf22b473",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.212Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:33.543Z",
+      "note": "Maths correct (9, 9, 7, 7, 9, 9, 7, 7, 9, 9, 7, ? is place 4 of 9, 9, 7, 7: 7; restarting gives 9; guided 4, 4, 7, 7, 4, 4, 7, 7, 4, 4, ? place 3: 7). Faults: (standard 4) the check 4, 4, 7, 7, 4, 4, 7, 7, 4, ? has answer 4 (place 2), and the warned slip, starting the pattern again from its first number, also gives 4, so the check cannot catch it. (standard 3) no correct working is shown, only 'Not 9, but 7': the last part 9, 9, 7 is never written out to show one more 7 finishes it.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (9, 9, 7, 7, 9, 9, 7, 7, 9, 9, 7, ? is place 4 of 9, 9, 7, 7: 7; restarting gives 9; guided 4, 4, 7, 7, 4, 4, 7, 7, 4, 4, ? place 3: 7). Faults: (standard 4) the check 4, 4, 7, 7, 4, 4, 7, 7, 4, ? has answer 4 (place 2), and the warned slip, starting the pattern again from its first number, also gives 4, so the check cannot catch it. (standard 3) no correct working is shown, only 'Not 9, but 7': the last part 9, 9, 7 is never written out to show one more 7 finishes it."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:44657ee91fc565c7326d38a0873ed3b7007f6bad71797aa928a71acfd7ad2fb0"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:3e52424386cfea9a8a6b4c69cc33a32b45ee01da41ec0a2ae788df7eae85d771"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:33.543Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -18006,23 +18154,44 @@
     },
     {
      "contentHash": "sha256:6e5b3774ac5e144e12e4c0a2023dc5cbeb5dea8db7c37b6bb8dd8379d7533759",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-17T08:40:58.924Z",
-      "note": "content changed: the decision on sha256:16ba33b1d004 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:35.480Z",
+      "note": "Recomputed: 2, 4, 7, 8, 2, 4, 7, 8, ? (8 cards = 2 full repeats) so ? is place 1: 2; tiles picture with rows 2 4 7 8 / 2 4 7 8 / ? matches. Guided 9, 9, 7, 7, 9, 9, 7, 7, ? place 1: 9. Check 5, 5, 1, 1, 5, 5, 1, 1, 5, 5, ? (10 cards, place 3): 1; restarting from the first number or copying the last card gives 5, so the slip is caught; a different pattern and place from the example. Method stated in Class 1 words with the reason (see where the last part stops); teaching checks pass; no drawn SVG.",
+      "ref": "a9972b82cbfb0a960a38656a865502d2e7021fad"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:16ba33b1d00482dcc93036e389765ae76ac88b2fe2ceea7e8c3c7de839d90d73",
      "authorship": {
       "author": "Claude",
       "commit": "a9972b82cbfb0a960a38656a865502d2e7021fad"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:e39c5d59d957fad60fd71ab7b7496cc0690b093e87c08f522663916cb84e3e75"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXcQwajjyNgQDA82DL",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:6991818b46bb656fa35e666c5e9145dd4e9a4c87bc1bc63d3021ffe118397852"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:35.480Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy",
+     "approvalDigest": "sha256:40a72fe6da89b890bf6eb1597bac6791923909f1c57a491d260cf13f6dd2b22d"
     }
    ]
   },
@@ -34958,15 +35127,18 @@
     },
     {
      "contentHash": "sha256:898442f5b2c8118e10527a6339c0f9b337dcc673a56e5a6f8ae40382d2b307e2",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.719Z",
-      "note": "content changed: the decision on sha256:7608c55853bf (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:37.913Z",
+      "note": "Checked: parrot first from the left in parrot, goat, rabbit, dog, hen (1); shelves top 8 balls, middle 9 cups, bottom 2 cars: just above the cups is the top shelf, 8; fence square (1,1) to (5,5): duck (2,3), dog (2,2), goat (3,4) inside, cow (6,6) outside. Faults: (standard 3) the first example's animal is in place 1, so counting along the row and 'first from the left can be last from the right' are never shown; the fence screen gives no working ('Look at the picture: the answer is cow') and ends 'So the answer is option C: cow' with no options on the screen. (standard 4) no guided or check question is found; teachingEligibility reports not-checked.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Checked: parrot first from the left in parrot, goat, rabbit, dog, hen (1); shelves top 8 balls, middle 9 cups, bottom 2 cars: just above the cups is the top shelf, 8; fence square (1,1) to (5,5): duck (2,3), dog (2,2), goat (3,4) inside, cow (6,6) outside. Faults: (standard 3) the first example's animal is in place 1, so counting along the row and 'first from the left can be last from the right' are never shown; the fence screen gives no working ('Look at the picture: the answer is cow') and ends 'So the answer is option C: cow' with no options on the screen. (standard 4) no guided or check question is found; teachingEligibility reports not-checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -34974,7 +35146,28 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:5be2ed925925321f643ff6461c4bf0174188b20736c00bc022fb5fd1583ebff5"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVrjMbfDWRx58TG72Z",
+       "session_014AeEbXcQwajjyNgQDA82DL",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:e83d22f427bde6c38b4236acdd2abf9f0c8221ee156f48270a2a7ebd1d13cbef"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:37.913Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -35004,15 +35197,18 @@
     },
     {
      "contentHash": "sha256:607fc5c293447a513144e1d8735d6c1ed0e70b5da7eba10a4e8ae4941e06e138",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:10.005Z",
-      "note": "content changed: the decision on sha256:5f762b3b99f1 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:39.857Z",
+      "note": "Maths correct (guided duck at place 7 of 7: 6 animals to its left; check parrot at place 7 of 8: 6 to its left). Faults (standards 3 and 5): the screen is a curriculum pointer, 'Each step builds on another skill: Count objects to 20. If a step is slow, practise that skill first.' (a skill name and advice for a teacher, not words for a Class 1 child), with no example of counting along a row; the guided question gen:aarow:7,7,2,0 is the original question itself.",
+      "ref": "9812f538a2984de5fffbd22682c447d8fd93aeb8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (guided duck at place 7 of 7: 6 animals to its left; check parrot at place 7 of 8: 6 to its left). Faults (standards 3 and 5): the screen is a curriculum pointer, 'Each step builds on another skill: Count objects to 20. If a step is slow, practise that skill first.' (a skill name and advice for a teacher, not words for a Class 1 child), with no example of counting along a row; the guided question gen:aarow:7,7,2,0 is the original question itself."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -35020,7 +35216,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "9812f538a2984de5fffbd22682c447d8fd93aeb8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:3fa33998726906540e569ede6d01341c1f03fc79a6fb8efdb0a394afbae4d15b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:fcbc334fe4cc856b68f93723163eff8e50b25c71d5ca3a81ef2acc59db8b40e8"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:39.857Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -35050,15 +35264,18 @@
     },
     {
      "contentHash": "sha256:998cb2d82df5bec5bf315313d573823cf84a5740850d2ffdcd1fbf50643a41c4",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-08T05:27:10.005Z",
-      "note": "content changed: the decision on sha256:28184f872c2c (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:41.842Z",
+      "note": "Maths correct (duck first of duck, cat, dog, cow, parrot, hen, rabbit: place 1; guided hen place 1; check cat at place 3 of 7: 4 to its right, option B). Faults: (standard 3) the example's animal is in place 1, so numbering the boxes 1 to 7 is never shown doing any work (no counting past the first box). (standard 4) the check asks 'how many animals are to the right of the cat', which this lesson never teaches (count only the animals after the cat, not the cat; or 7 - 3 = 4); numbering the boxes gives the cat's place, 3, not the answer.",
+      "ref": "aa9fb82c469940fda7af6043aa16683b0e65fe98"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (duck first of duck, cat, dog, cow, parrot, hen, rabbit: place 1; guided hen place 1; check cat at place 3 of 7: 4 to its right, option B). Faults: (standard 3) the example's animal is in place 1, so numbering the boxes 1 to 7 is never shown doing any work (no counting past the first box). (standard 4) the check asks 'how many animals are to the right of the cat', which this lesson never teaches (count only the animals after the cat, not the cat; or 7 - 3 = 4); numbering the boxes gives the cat's place, 3, not the answer."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -35066,7 +35283,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "aa9fb82c469940fda7af6043aa16683b0e65fe98"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a690c4fcbcf87b8e03fc3d51f58756a1f99b85086bb301350303536490e6494d"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTgDmnSrkuompQnNjt",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:60b9736cb28393a582e3913b501b4ea46e8e1b27dfc86f5d4d54d420909ef85a"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:41.842Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -35081,22 +35316,42 @@
    "revisions": [
     {
      "contentHash": "sha256:cd83af092b74a065ab9a9d217e2f661fd1ebb30d120f2230d38520d0edb12e63",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.213Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:43.831Z",
+      "note": "Maths correct (duck, cat, dog, cow, parrot, hen, rabbit: dog at place 3, 2 to its left, 4 to its right; guided parrot place 1; check duck at place 7 of 8: 6 to its left, option A; counting the other side gives 1, option C, so the slip is caught). Fault (standard 3): no correct working is shown, only 'Not 2, but 4': the four animals to the right of the dog (cow, parrot, hen, rabbit) are never pointed to or counted for the Class 1 child.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (duck, cat, dog, cow, parrot, hen, rabbit: dog at place 3, 2 to its left, 4 to its right; guided parrot place 1; check duck at place 7 of 8: 6 to its left, option A; counting the other side gives 1, option C, so the slip is caught). Fault (standard 3): no correct working is shown, only 'Not 2, but 4': the four animals to the right of the dog (cow, parrot, hen, rabbit) are never pointed to or counted for the Class 1 child."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:f428b22444d2e32879e272fd1132c689d9bb839ff9a66bbeec3a06a5370505c4"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:c25b36757fa877c345a9f491c1c9be3748bf6cfe0739fa5081ae082fb20d7d3e"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:43.831Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -35126,15 +35381,18 @@
     },
     {
      "contentHash": "sha256:91fb9dc6dbc68c1bbbe0d015a2cdd6482e1564f905090c7199a90ed0e125f8c4",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-17T08:40:58.926Z",
-      "note": "content changed: the decision on sha256:fe7f90b1fcb8 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:50:45.755Z",
+      "note": "Maths correct (duck first in duck, cat, dog, cow, parrot: place 1; guided cat in hen, cow, cat, duck, rabbit: place 3 from the right; check rabbit at place 3 of 7: 4 to its right). Faults: (standard 3) the worked example's animal is in place 1, so 'count each animal once, moving along the row' is never shown. (standard 4) the check asks how many animals are to the right of the rabbit, but the method taught (start at the side, count until you reach the animal asked about) gives 5 when followed from the right (duck, cow, hen, dog, rabbit), the count-self slip; counting the animals beside it, not the animal itself, is never taught.",
+      "ref": "a9972b82cbfb0a960a38656a865502d2e7021fad"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (duck first in duck, cat, dog, cow, parrot: place 1; guided cat in hen, cow, cat, duck, rabbit: place 3 from the right; check rabbit at place 3 of 7: 4 to its right). Faults: (standard 3) the worked example's animal is in place 1, so 'count each animal once, moving along the row' is never shown. (standard 4) the check asks how many animals are to the right of the rabbit, but the method taught (start at the side, count until you reach the animal asked about) gives 5 when followed from the right (duck, cow, hen, dog, rabbit), the count-self slip; counting the animals beside it, not the animal itself, is never taught."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -35142,7 +35400,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "a9972b82cbfb0a960a38656a865502d2e7021fad"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:60ffc0cc19210fd6ddd821ccc3f2aa1a9d5136bdc4a6bffdbe45606f8869c054"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbXcQwajjyNgQDA82DL",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:520cfa458896b6d597b9ea7bd26aeceb305bcc16bcd3e11689ded6ed07b8eb2b"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:50:45.755Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -37044,15 +37320,18 @@
     },
     {
      "contentHash": "sha256:38f740fdc8bdcf8ac47f58ee3f34ef552d56f138882a32073c6e3012b7578507",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-01T16:03:12.483Z",
-      "note": "content changed: the decision on sha256:9bc174715e9d (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:51:26.461Z",
+      "note": "Maths correct (guided 3 hexagons x 6 sides = 18; check pentagon 5 + square 4 = 9 corners). Faults (standards 3 and 5): the screen is a curriculum pointer, 'Each step builds on another skill: Represent multiplication as equal groups. If a step is slow, practise that skill first.' (a skill name and teacher advice, not words for a Class 1 child), and the method sentence is never shown on a shape; the guided question gen:abside:6,3,3,0,0 is the original question itself.",
+      "ref": "cc93a63a826cffee49bd702811c82a21ee305520"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (guided 3 hexagons x 6 sides = 18; check pentagon 5 + square 4 = 9 corners). Faults (standards 3 and 5): the screen is a curriculum pointer, 'Each step builds on another skill: Represent multiplication as equal groups. If a step is slow, practise that skill first.' (a skill name and teacher advice, not words for a Class 1 child), and the method sentence is never shown on a shape; the guided question gen:abside:6,3,3,0,0 is the original question itself."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -37060,7 +37339,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "cc93a63a826cffee49bd702811c82a21ee305520"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:e4aa0b914ad3b9688323a64fb34f3bfb0169e6a901adc173584befba77014c1b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbWYkei9KAC3yLAqSfb",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:2b4ce2ecc0a626941677f69f6a3d384c75ca84b387515e9f9ed036c29c0a96bd"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:51:26.461Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -37090,15 +37387,18 @@
     },
     {
      "contentHash": "sha256:a1dc7d8881147e96ac3fbdc7518f4db99ddc2882bf075c50971569667859b7a7",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-01T16:03:12.483Z",
-      "note": "content changed: the decision on sha256:3ac2b875eaaf (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T16:51:29.008Z",
+      "note": "Maths correct (3 squares x 4 = 12, triangle 3, 12 + 3 = 15; array picture 3 rows of 4 matches; guided square 4 + circle 0 = 4 sides; check 3 triangles (9) and 3 circles (0) = 9, option A). Faults: (standard 5) for Class 1, the earliest class, the working writes '4 x 3 = 12' (multiplication); it should skip count 4, 8, 12 as the lesson's own title says. (standard 4) the check, 3 triangles and 3 circles, is answered on the screen itself ('Three triangles have 3 sides each: count 3, 6, 9'), so it is not fresh. Also the teaching contract reports text-not-instance on this screen.",
+      "ref": "cc93a63a826cffee49bd702811c82a21ee305520"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (3 squares x 4 = 12, triangle 3, 12 + 3 = 15; array picture 3 rows of 4 matches; guided square 4 + circle 0 = 4 sides; check 3 triangles (9) and 3 circles (0) = 9, option A). Faults: (standard 5) for Class 1, the earliest class, the working writes '4 x 3 = 12' (multiplication); it should skip count 4, 8, 12 as the lesson's own title says. (standard 4) the check, 3 triangles and 3 circles, is answered on the screen itself ('Three triangles have 3 sides each: count 3, 6, 9'), so it is not fresh. Also the teaching contract reports text-not-instance on this screen."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -37106,7 +37406,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "cc93a63a826cffee49bd702811c82a21ee305520"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:9dea46211b97aa96e6176dc333d39f0e25c0ca3b1986fa49ffde7a944f40598d"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbWYkei9KAC3yLAqSfb",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:d68f385e3f571d18e06af4fb81b27bc31a2cbc6d70e932b43355dc35f7b56bee"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T16:51:29.008Z",
+     "reviewerSession": "session_014AeEbXL9tQvbJtgZx1piqy"
     }
    ]
   },
@@ -37121,22 +37439,42 @@
    "revisions": [
     {
      "contentHash": "sha256:48b8906e2203819533b931c250e4b5821e8581dae2720262142fa24ecbd0e6d8",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.257Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T19:10:29.987Z",
+      "note": "Maths correct (2 squares x 4 + 3 pentagons x 5 = 8 + 15 = 23 corners; counting the shapes gives 5; guided hexagon 6 + 2 circles 0 = 6; check pentagon 5 + square 4 = 9 sides, option D, and counting the shapes gives 2, option B, so the slip is caught). Fault (standard 3): no correct working is shown, only 'Not 5, but 23': the child is never shown that each square has 4 corners and each pentagon 5, or how 4, 8 and 5, 10, 15 add to 23.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (2 squares x 4 + 3 pentagons x 5 = 8 + 15 = 23 corners; counting the shapes gives 5; guided hexagon 6 + 2 circles 0 = 6; check pentagon 5 + square 4 = 9 sides, option D, and counting the shapes gives 2, option B, so the slip is caught). Fault (standard 3): no correct working is shown, only 'Not 5, but 23': the child is never shown that each square has 4 corners and each pentagon 5, or how 4, 8 and 5, 10, 15 add to 23."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:8d0297fa542739212b16d5d902aeecc798eba1917713fee79aa03edfb953a861"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:dbe2a033f2db7ae274fff92e9c50538da1f4114aa485b6be6a34a7d5cf38c792"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T19:10:29.987Z",
+     "reviewerSession": "session_014AeEbUqyBnKbBW4JJDHXFC"
     }
    ]
   },
@@ -37166,15 +37504,18 @@
     },
     {
      "contentHash": "sha256:0586351fd80461b707c710140d78f37ad6a121ae69d647e4388e488cbcca912c",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-12-01T16:03:12.482Z",
-      "note": "content changed: the decision on sha256:945f45e10c69 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T19:11:10.720Z",
+      "note": "Maths correct (2 squares: 4 + 4 = 8; 3 pentagons: 5 + 5 + 5 = 15; 8 + 15 = 23; guided 3 squares 12 + pentagon 5 = 17 corners; check 3 triangles 9 + 3 circles 0 = 9 sides). Faults: (standard 5) for Class 1, the earliest class, the working writes '4 x 2 = 8' and '5 x 3 = 15' (multiplication); it should count on or skip count (4, 8; 5, 10, 15). (standard 4) the check needs 'a circle has 0 sides', which this lesson never says. Teaching contract also reports worked-unverified.",
+      "ref": "cc93a63a826cffee49bd702811c82a21ee305520"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (2 squares: 4 + 4 = 8; 3 pentagons: 5 + 5 + 5 = 15; 8 + 15 = 23; guided 3 squares 12 + pentagon 5 = 17 corners; check 3 triangles 9 + 3 circles 0 = 9 sides). Faults: (standard 5) for Class 1, the earliest class, the working writes '4 x 2 = 8' and '5 x 3 = 15' (multiplication); it should count on or skip count (4, 8; 5, 10, 15). (standard 4) the check needs 'a circle has 0 sides', which this lesson never says. Teaching contract also reports worked-unverified."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -37182,7 +37523,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "cc93a63a826cffee49bd702811c82a21ee305520"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:37c6ef1a9dc6acf37973b0aeda9c70ba4fd2dda6e71a8c1e8714e4a116cf6bc3"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbWYkei9KAC3yLAqSfb",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:9184bc3101ebe75ca6e07f4ba4fdcef1a0b7d5f796560cd2901e816b88fe6704"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T19:11:10.720Z",
+     "reviewerSession": "session_014AeEbUqyBnKbBW4JJDHXFC"
     }
    ]
   },
@@ -42677,22 +43036,42 @@
    "revisions": [
     {
      "contentHash": "sha256:ca0279303ef1e3a5e9148efb0f1ef5425052e990714c18d028ee8209b623f0e0",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.216Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T19:11:12.823Z",
+      "note": "Dates checked against the March 2026 calendar (Tuesdays 3, 10, 17, 24, 31): second Tuesday 3 + 7 = 10; guided first Tuesday 3; check November 2027 Wednesdays 3, 10, 17: third is 17, option B, and the one-too-many slip 24 is option C, so it is caught. Fault (standard 5): for Class 1, the earliest class, the working writes '3 + 7 x 1 = 10' (multiplication), against the lesson's own words 'the first one + 7 + 7'; write 3 + 7 = 10. The example adds only one week, so adding 7 again for a third or fourth one is never shown.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Dates checked against the March 2026 calendar (Tuesdays 3, 10, 17, 24, 31): second Tuesday 3 + 7 = 10; guided first Tuesday 3; check November 2027 Wednesdays 3, 10, 17: third is 17, option B, and the one-too-many slip 24 is option C, so it is caught. Fault (standard 5): for Class 1, the earliest class, the working writes '3 + 7 x 1 = 10' (multiplication), against the lesson's own words 'the first one + 7 + 7'; write 3 + 7 = 10. The example adds only one week, so adding 7 again for a third or fourth one is never shown."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:cc6e834e30161d6ea967395d2b7a875d7dbdc794ab4617e433ee23eec3353a99"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:e22b7b29c329d1ae70de54bab89346c855953fbac394d476c688a8d0ba4d6254"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T19:11:12.823Z",
+     "reviewerSession": "session_014AeEbUqyBnKbBW4JJDHXFC"
     }
    ]
   },
@@ -42738,15 +43117,18 @@
     },
     {
      "contentHash": "sha256:70186ae4b1ffa4cb912624e69fe6764beebf17e28c3de7751d093773ce92d632",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.724Z",
-      "note": "content changed: the decision on sha256:f26550b89786 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T19:11:30.968Z",
+      "note": "Checked every date: May 2026 Sundays 3, 10 (second 10); July 2026 Wednesdays 1, 8, 15, 22, 29 (5); 17 - 9 = 8; 25 May to 3 June 6 + 3 = 9; before Monday Sunday; after post-monsoon winter; February 2032 has 29; 19/12/2025; Karthik 15/12/2019 on 10/05/2026 is 6; 6 August 2027 is a Friday. Faults: (standard 5) for Class 1 the first screen writes '3 + 7 x 1 = 10' (multiplication), and the facts screen uses 'A leap year divides by 4' and 'Multiply weeks by 7 and years by 12', words a Class 1 child does not have. (standard 4) no guided or check question is found; teachingEligibility reports not-checked.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Checked every date: May 2026 Sundays 3, 10 (second 10); July 2026 Wednesdays 1, 8, 15, 22, 29 (5); 17 - 9 = 8; 25 May to 3 June 6 + 3 = 9; before Monday Sunday; after post-monsoon winter; February 2032 has 29; 19/12/2025; Karthik 15/12/2019 on 10/05/2026 is 6; 6 August 2027 is a Friday. Faults: (standard 5) for Class 1 the first screen writes '3 + 7 x 1 = 10' (multiplication), and the facts screen uses 'A leap year divides by 4' and 'Multiply weeks by 7 and years by 12', words a Class 1 child does not have. (standard 4) no guided or check question is found; teachingEligibility reports not-checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -42754,7 +43136,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:e1af78a229f6f9c8f0a1207fb9408dbfc034adbac2f71e0948045a8e7e1d6e15"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:5622de52a8a723d2325f9d8c3976c0459c989af7c957676edcedb0a112029f3b"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T19:11:30.968Z",
+     "reviewerSession": "session_014AeEbUqyBnKbBW4JJDHXFC"
     }
    ]
   },
@@ -42784,15 +43184,18 @@
     },
     {
      "contentHash": "sha256:4ef16a0f354372ab3ee0024ceb85de5b834f570d99c75c12b6679fd939694694",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.724Z",
-      "note": "content changed: the decision on sha256:299c0391745a (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T19:11:33.778Z",
+      "note": "Maths correct (December 2026 Tuesdays 1, 8, 15: third is 15; check first Wednesday 2). Faults (standards 3 and 5): the screen is a curriculum pointer, 'Each step builds on another skill: Combine quantities within 20. If a step is slow, practise that skill first.' (a skill name and teacher advice, not words for a Class 1 child), and the method is never shown on a calendar; the guided question gen:aacald:0,11,2,3 is the original question itself.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (December 2026 Tuesdays 1, 8, 15: third is 15; check first Wednesday 2). Faults (standards 3 and 5): the screen is a curriculum pointer, 'Each step builds on another skill: Combine quantities within 20. If a step is slow, practise that skill first.' (a skill name and teacher advice, not words for a Class 1 child), and the method is never shown on a calendar; the guided question gen:aacald:0,11,2,3 is the original question itself."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -42800,7 +43203,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:86d27947755823dbe38ee73ae3f434fe66806d405e322bd980e1c48adf63e9be"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:fe0cb976c61bad22153805b7e0ca064fafa7443b4eb986c7f7b37aa62c301701"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T19:11:33.778Z",
+     "reviewerSession": "session_014AeEbUqyBnKbBW4JJDHXFC"
     }
    ]
   },
@@ -42815,22 +43236,42 @@
    "revisions": [
     {
      "contentHash": "sha256:cd435957d43ffff75adea590af6cb4a10046976c8475119782658b0d8eb0af52",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.216Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T19:11:35.861Z",
+      "note": "Maths correct (March 2026 Tuesdays 3, 10, 17, 24: third is 17, the slip 24 is one too many; guided September 2026 Thursdays 3, 10, 17, 24: fourth 24; check May 2026 first Sunday 3, option B, and the one-too-many slip 10 is option D, so it is caught). Fault (standard 3): no correct working is shown, only 'Not 24, but 17': the Tuesdays 3 (first), 10 (second), 17 (third) are never pointed to or counted down the column for the Class 1 child.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (March 2026 Tuesdays 3, 10, 17, 24: third is 17, the slip 24 is one too many; guided September 2026 Thursdays 3, 10, 17, 24: fourth 24; check May 2026 first Sunday 3, option B, and the one-too-many slip 10 is option D, so it is caught). Fault (standard 3): no correct working is shown, only 'Not 24, but 17': the Tuesdays 3 (first), 10 (second), 17 (third) are never pointed to or counted down the column for the Class 1 child."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:c0db48dbece084d1b5a4f8ffe56ee6d11e9afb9bbf47310cd9462d09e5a05be5"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:613709eb7ff88072e13c8412aa5839865e19738806d3b9be1ec29cda7004d144"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T19:11:35.861Z",
+     "reviewerSession": "session_014AeEbUqyBnKbBW4JJDHXFC"
     }
    ]
   },
@@ -42860,15 +43301,18 @@
     },
     {
      "contentHash": "sha256:4ba41cb0367d0cc15f00eaad4a30ed1d0f4df7d61ed586547127da7dd33c1008",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.723Z",
-      "note": "content changed: the decision on sha256:4570b0bfb78a (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T19:11:38.411Z",
+      "note": "Maths correct (December 2026 Wednesdays 2, 9, 16, 23, 30: fifth is 30; guided May 2027 Fridays 7, 14, 21, 28: fourth 28; check February 2027 first Thursday 4). Faults: (standard 5) for Class 1 the working writes '2 + 7 x 4 = 30' (multiplication). (standard 3) the method says go down the column counting first, second, third, but the example jumps with x 4 and never counts 2, 9, 16, 23, 30 down the column. Teaching contract also reports worked-unverified.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (December 2026 Wednesdays 2, 9, 16, 23, 30: fifth is 30; guided May 2027 Fridays 7, 14, 21, 28: fourth 28; check February 2027 first Thursday 4). Faults: (standard 5) for Class 1 the working writes '2 + 7 x 4 = 30' (multiplication). (standard 3) the method says go down the column counting first, second, third, but the example jumps with x 4 and never counts 2, 9, 16, 23, 30 down the column. Teaching contract also reports worked-unverified."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -42876,7 +43320,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:bf817ae29e1b0bd9a6edbe609cc1f09a08618672089f365ddede2a51ae3c1781"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:b312875a384487d334e405277ec2d1880a57d88c2e354628ee57bda4603b1b47"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T19:11:38.411Z",
+     "reviewerSession": "session_014AeEbUqyBnKbBW4JJDHXFC"
     }
    ]
   },
@@ -46335,15 +46797,18 @@
     },
     {
      "contentHash": "sha256:ef000f1e5bb9ddee348b9cb83059da95c01e1f5f6e3d9ad7af5d3d35dac1c080",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.725Z",
-      "note": "content changed: the decision on sha256:8820a0414b89 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T19:11:41.473Z",
+      "note": "Checked: ribbons 3, 5, 9, 7: ribbon 3 is longest; towers 7, 5, 3 tallest to shortest 1, 2, 3. Faults: (standard 3) the ordering screen's method, 'Find the shortest and write its number. Then find the shortest of the ones left', gives shortest first (3, 2, 1), but its own example asks tallest to shortest and answers 1, 2, 3; and 'each one is longer than the one before it. Start from the longest and each one is shorter' contradicts itself. (standard 4) no guided or check question is found; teachingEligibility reports not-checked.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Checked: ribbons 3, 5, 9, 7: ribbon 3 is longest; towers 7, 5, 3 tallest to shortest 1, 2, 3. Faults: (standard 3) the ordering screen's method, 'Find the shortest and write its number. Then find the shortest of the ones left', gives shortest first (3, 2, 1), but its own example asks tallest to shortest and answers 1, 2, 3; and 'each one is longer than the one before it. Start from the longest and each one is shorter' contradicts itself. (standard 4) no guided or check question is found; teachingEligibility reports not-checked."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -46351,7 +46816,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:1ecb2d8111640d97ed74e12ab5a37744e3213a7bb6a41274dcb7f069cd873a09"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:ee78ca6aff8fb48e418288cd0b46e2fb0a1905ee7e64a132f22d0c1ec44ae6dc"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T19:11:41.473Z",
+     "reviewerSession": "session_014AeEbUqyBnKbBW4JJDHXFC"
     }
    ]
   },
@@ -46366,22 +46849,42 @@
    "revisions": [
     {
      "contentHash": "sha256:8d92af303a7a4c4fe4ee562eeb6278337b0e7273c8d912f5453d03a8a8e1bab2",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.218Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T19:11:43.490Z",
+      "note": "Maths correct (towers 5, 7, 9, 11, 3: tower 4 tallest; guided pencils 3, 5, 9, 7: 3; check towers 3, 11, 7, 9, 5: tower 2, option C; choosing the shortest gives 1, option D, so the slip is caught). Faults: (standard 1) the picture shows only two towers (1 and 2: 5 and 7), but the answer is tower 4, which is not in it. (standard 3) the lesson's method, compare two at a time and keep the longer, is never shown: the working is 'compare the other ends: number 4', not 1 v 2 keep 2, then 3, then 4, then 4 v 5 keep 4.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (towers 5, 7, 9, 11, 3: tower 4 tallest; guided pencils 3, 5, 9, 7: 3; check towers 3, 11, 7, 9, 5: tower 2, option C; choosing the shortest gives 1, option D, so the slip is caught). Faults: (standard 1) the picture shows only two towers (1 and 2: 5 and 7), but the answer is tower 4, which is not in it. (standard 3) the lesson's method, compare two at a time and keep the longer, is never shown: the working is 'compare the other ends: number 4', not 1 v 2 keep 2, then 3, then 4, then 4 v 5 keep 4."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:4033997ce4a00ec9459031297d6e69975f01457c86a9ae792d9f1956217250df"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:f44d98fc5d2648ea8974b4dabe8b3083d75d3acb2d815492ba869319bdeb326d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T19:11:43.490Z",
+     "reviewerSession": "session_014AeEbUqyBnKbBW4JJDHXFC"
     }
    ]
   },
@@ -46396,22 +46899,42 @@
    "revisions": [
     {
      "contentHash": "sha256:7b8f02934333863b34ab62c8f56c5c646de5543d27967007afcc08288ad2b15d",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.218Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T19:11:45.492Z",
+      "note": "Maths correct (towers 7, 3, 5, 11, 9: tallest is 4 (11), shortest is 2 (3); guided ribbons 7, 5, 3, 11, 9: 4; check ribbons 3, 11, 5, 9, 7: ribbon 2, option B; choosing the shortest gives 1, option D, so the slip is caught). Fault (standard 3): the screen has no picture of the towers and no heights, only 'Not 2, but 4', so the child cannot see why: tower 4 reaching furthest and tower 2 stopping first are never shown.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (towers 7, 3, 5, 11, 9: tallest is 4 (11), shortest is 2 (3); guided ribbons 7, 5, 3, 11, 9: 4; check ribbons 3, 11, 5, 9, 7: ribbon 2, option B; choosing the shortest gives 1, option D, so the slip is caught). Fault (standard 3): the screen has no picture of the towers and no heights, only 'Not 2, but 4', so the child cannot see why: tower 4 reaching furthest and tower 2 stopping first are never shown."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:e3840760afb5bef0f225d6f555f7d53619661863768a58afcaa5c462ef88ef8e"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:9bea7133ca00dcf4ef9ec93072b40fd071d97979dadeb2ab11847757d7f863c7"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T19:11:45.492Z",
+     "reviewerSession": "session_014AeEbUqyBnKbBW4JJDHXFC"
     }
    ]
   },
@@ -47126,22 +47649,42 @@
    "revisions": [
     {
      "contentHash": "sha256:87c4bb7aaa7632082c3a3c957bf8cb441d5320704929a67c10590e79ce896839",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.219Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T19:11:47.533Z",
+      "note": "Checked: cubes 5, 11, 2, 8: parcel 2 (11 cubes) heaviest; balance table 3 down 1 up, 2 down 3 up: lightest to heaviest 1, 3, 2. Faults: (standard 1) on the first screen the words say 'The picture shows how many cubes balanced each one' but the picture shows only Parcel 1 against 5 cubes, so parcel 2's 11 cubes are not shown; (standard 3) the working 'Compare the cubes: number 2 is the one asked for' never says 11 is the most. (standard 4) no guided or check question is found; teachingEligibility reports not-checked.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Checked: cubes 5, 11, 2, 8: parcel 2 (11 cubes) heaviest; balance table 3 down 1 up, 2 down 3 up: lightest to heaviest 1, 3, 2. Faults: (standard 1) on the first screen the words say 'The picture shows how many cubes balanced each one' but the picture shows only Parcel 1 against 5 cubes, so parcel 2's 11 cubes are not shown; (standard 3) the working 'Compare the cubes: number 2 is the one asked for' never says 11 is the most. (standard 4) no guided or check question is found; teachingEligibility reports not-checked."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:7f2fd4a6733c27f62d52e37c2cb00af25a53f73021b340d61b772345ded9e41b"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:fa60260c96e884850e699ce55190b12be06e20a469e3790e21a499f91191eecf"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T19:11:47.533Z",
+     "reviewerSession": "session_014AeEbUqyBnKbBW4JJDHXFC"
     }
    ]
   },
@@ -47156,22 +47699,42 @@
    "revisions": [
     {
      "contentHash": "sha256:9a4a48ed66d1365c34b05cce8e120b155e4f70c66e0d2b1a6e17ae5dcc0bc675",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.219Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T19:11:49.603Z",
+      "note": "Maths correct (cubes 11, 8, 2, 5: lightest parcel 3; guided bags 2, 11, 8, 5: heaviest bag 2; check bags 2, 8, 5, 11: bag 4, option A; going by size gives bag 2, option C, so the slip is caught). Fault (standard 3): the lesson explains the hand and the balance going down, but never says how to read the cubes (more cubes to balance means heavier, fewer means lighter); the working is only 'Compare the cubes: number 3', so why 2 cubes means lightest is not taught, and the question asks for the lightest.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (cubes 11, 8, 2, 5: lightest parcel 3; guided bags 2, 11, 8, 5: heaviest bag 2; check bags 2, 8, 5, 11: bag 4, option A; going by size gives bag 2, option C, so the slip is caught). Fault (standard 3): the lesson explains the hand and the balance going down, but never says how to read the cubes (more cubes to balance means heavier, fewer means lighter); the working is only 'Compare the cubes: number 3', so why 2 cubes means lightest is not taught, and the question asks for the lightest."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:07a74ce4486fb6892493f8091570b05f77e446534d4d4d1fdc30ac0684d484b7"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:8c9fe87ac02827751faabb690e0fc5ad930504be04852f9bfef86558945fe2d4"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T19:11:49.603Z",
+     "reviewerSession": "session_014AeEbUqyBnKbBW4JJDHXFC"
     }
    ]
   },
@@ -47186,22 +47749,42 @@
    "revisions": [
     {
      "contentHash": "sha256:d1632e61f0a2b4a52ead36c6588deac0dc20f6c3cb2b4dcb65b4f57fab94e16e",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.219Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T19:11:51.641Z",
+      "note": "Maths correct (bags 5, 11, 2, 8: bag 2 heaviest; going by size gives bag 1; guided parcels 2, 8, 11, 5: lightest 1). Faults: (standard 4) the check, bags 5, 11, 8, 2 with bag 1 the biggest, is the example again with bags 3 and 4 swapped: same biggest bag, same answer bag 2 with the same 11 cubes. (standard 3) no correct working is shown, only 'Not 1, but 2': bag 2 taking 11 cubes, the most, is never pointed to.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (bags 5, 11, 2, 8: bag 2 heaviest; going by size gives bag 1; guided parcels 2, 8, 11, 5: lightest 1). Faults: (standard 4) the check, bags 5, 11, 8, 2 with bag 1 the biggest, is the example again with bags 3 and 4 swapped: same biggest bag, same answer bag 2 with the same 11 cubes. (standard 3) no correct working is shown, only 'Not 1, but 2': bag 2 taking 11 cubes, the most, is never pointed to."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a845e976102fb61d3c3e241798402aa51816decadbca04ca590eb0d07655def6"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:6cd962c40ee24115cc3fadfe62024be3f609419a4d657ecf7121136b53d1e45b"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T19:11:51.641Z",
+     "reviewerSession": "session_014AeEbUqyBnKbBW4JJDHXFC"
     }
    ]
   },
@@ -47231,15 +47814,18 @@
     },
     {
      "contentHash": "sha256:4a339f26db0065a0ff995f895652f2a4f92e21b06f3afe0166777843c93eb9a2",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-26T17:15:25.028Z",
-      "note": "content changed: the decision on sha256:721972facd94 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T19:11:54.032Z",
+      "note": "Maths correct (bags 11, 2, 8, 5: bag 1 heaviest; guided parcels 11, 2, 8, 5: 1; check parcels 2, 8, 5, 11: 4; going by size gives 2). Faults: (standard 1) the question is about bags and 'the picture shows how many cubes balanced each one', but the picture is one balance labelled 'Parcel 1' against 11 cubes, so the other bags' cubes are not shown and the label does not match. (standard 3) the working 'Compare the cubes: number 1' never says 11 is the most. Teaching contract also reports worked-unverified.",
+      "ref": "8c007a8937fdcc1bedff22aebb519c66070aa455"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (bags 11, 2, 8, 5: bag 1 heaviest; guided parcels 11, 2, 8, 5: 1; check parcels 2, 8, 5, 11: 4; going by size gives 2). Faults: (standard 1) the question is about bags and 'the picture shows how many cubes balanced each one', but the picture is one balance labelled 'Parcel 1' against 11 cubes, so the other bags' cubes are not shown and the label does not match. (standard 3) the working 'Compare the cubes: number 1' never says 11 is the most. Teaching contract also reports worked-unverified."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -47247,7 +47833,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "8c007a8937fdcc1bedff22aebb519c66070aa455"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:5c0226d2465ffb9ce02f7e4daec492628d4cf5ba9e9c58bbaaf0057117244e85"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:561228ef9102e6b6051b309bbba1cb0fe6f900ab86b5561e2675b8a8b7b975d5"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T19:11:54.032Z",
+     "reviewerSession": "session_014AeEbUqyBnKbBW4JJDHXFC"
     }
    ]
   },
@@ -47324,22 +47928,42 @@
    "revisions": [
     {
      "contentHash": "sha256:434668e33b11620773f928ac5ed1c09b102cebb9474096caeb13d1b8b7f0f31e",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.267Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T19:11:56.082Z",
+      "note": "Maths correct (100 - 20 = 80; check 100 - 69 = 31). Faults (standards 3 and 5): the screen is a curriculum pointer, 'Each step builds on another skill: Find differences within 20. If a step is slow, practise that skill first.' (a skill name and teacher advice, not words for a Class 1 child; and the questions are within 100, not 20), with no worked example of counting up; the guided question gen:abchange:20,3 is the original question itself.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (100 - 20 = 80; check 100 - 69 = 31). Faults (standards 3 and 5): the screen is a curriculum pointer, 'Each step builds on another skill: Find differences within 20. If a step is slow, practise that skill first.' (a skill name and teacher advice, not words for a Class 1 child; and the questions are within 100, not 20), with no worked example of counting up; the guided question gen:abchange:20,3 is the original question itself."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:3debf697d8d5eb1ec02c21f0252df2837011a5eed17a537c9973553cd76a7230"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:3a74f410c82bb509b5d08614e56ff0b4523f4d2018b1eb3379dbd8697b3cca84"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T19:11:56.082Z",
+     "reviewerSession": "session_014AeEbUqyBnKbBW4JJDHXFC"
     }
    ]
   },
@@ -47354,22 +47978,42 @@
    "revisions": [
     {
      "contentHash": "sha256:917e6bf1f5d71278b916223cb60a840e00392f409e8a8842db3453486b03b643",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.266Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T22:12:12.123Z",
+      "note": "Maths correct (50 − 48 = 2; guided 100 − 48 = 52; check 100 − 38 = 62, option C, and the adding slip 138 is option B). Faults (standards 1 and 3): the screen teaches counting up from the price ('up to the next ten, then tens') but its worked line is a subtraction, '₹50 − ₹48 = ₹2 change'; counting up is never shown in words or numbers. The number line picture has a zero-length second jump [50, 50], so 'then tens' is never shown either, while the guided and check questions need both parts (48 to 50 is 2, then 50 to 100 is 5 tens, 50; 2 + 50 = 52).",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (50 − 48 = 2; guided 100 − 48 = 52; check 100 − 38 = 62, option C, and the adding slip 138 is option B). Faults (standards 1 and 3): the screen teaches counting up from the price ('up to the next ten, then tens') but its worked line is a subtraction, '₹50 − ₹48 = ₹2 change'; counting up is never shown in words or numbers. The number line picture has a zero-length second jump [50, 50], so 'then tens' is never shown either, while the guided and check questions need both parts (48 to 50 is 2, then 50 to 100 is 5 tens, 50; 2 + 50 = 52)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:8945526c8f641dc7a0d5ebf99962386256658747fcff10dadde6a55f18cac2ae"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:0e6a4fe6b7f11ee9da133c287addddfdd3b8b9da8c856f063fe8032d9fc04e3e"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T22:12:12.123Z",
+     "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH"
     }
    ]
   },
@@ -47384,22 +48028,42 @@
    "revisions": [
     {
      "contentHash": "sha256:3f3168b554729000fb1c686748da846051f84537afafe8c2caede10de6990d50",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.267Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T22:12:14.160Z",
+      "note": "Maths correct (50 − 7 = 43, the wrong 50 + 7 = 57; guided 50 − 47 = 3; check 50 − 38 = 12, option D, and the adding slip 88 is option C, so it is caught). Fault (standard 3): no correct working is shown, only 'Not 57, but 43': the child is never shown counting up from 7 to 10 (3) and on to 50 (40), 3 + 40 = 43, or 50 − 7 = 43.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (50 − 7 = 43, the wrong 50 + 7 = 57; guided 50 − 47 = 3; check 50 − 38 = 12, option D, and the adding slip 88 is option C, so it is caught). Fault (standard 3): no correct working is shown, only 'Not 57, but 43': the child is never shown counting up from 7 to 10 (3) and on to 50 (40), 3 + 40 = 43, or 50 − 7 = 43."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:1e01b9b2fd8af8f7a2d6587b9b14194c3c4a09aeb5ecc75e56598e7e29754fad"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:460d552646e0d38f41eb9be2b8ab2445b7e2c455228f69e3d50c07cb20a2bb40"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T22:12:14.160Z",
+     "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH"
     }
    ]
   },
@@ -47429,15 +48093,18 @@
     },
     {
      "contentHash": "sha256:00f1237ba476ffe87756acc2e641ddb09a2b7a3611fac0978222ff9e4d2974eb",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.774Z",
-      "note": "content changed: the decision on sha256:24174b1d3e1b (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T22:12:23.759Z",
+      "note": "Maths correct (10 − 7 = 3; guided 100 − 78 = 22; check 100 − 57 = 43). Fault (standard 3): the method is 'count up to the next ten, then in tens, add the jumps', but the only worked line is the one-step '₹10 − ₹7 = ₹3'; no two-step count is ever shown, while the guided and check questions need it (78 to 80 is 2, 80 to 100 is 20, 2 + 20 = 22). Teaching contract also reports worked-unverified.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (10 − 7 = 3; guided 100 − 78 = 22; check 100 − 57 = 43). Fault (standard 3): the method is 'count up to the next ten, then in tens, add the jumps', but the only worked line is the one-step '₹10 − ₹7 = ₹3'; no two-step count is ever shown, while the guided and check questions need it (78 to 80 is 2, 80 to 100 is 20, 2 + 20 = 22). Teaching contract also reports worked-unverified."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -47445,7 +48112,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:a1a79fdf1f192b43051610ec071a0da449237d516c6d3b835c6a2bf16393a2a0"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:1bcabfc77032be7b05124df840fe4c48d4b40a99480c791a1b87570df967d298"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T22:12:23.759Z",
+     "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH"
     }
    ]
   },
@@ -47475,15 +48160,18 @@
     },
     {
      "contentHash": "sha256:abe8b4f356c8bda49cc5de885cbdeed6d459190145ec2a2337ee61d3b7c984c1",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-22T04:47:49.609Z",
-      "note": "content changed: the decision on sha256:802f2e07df90 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T22:12:41.683Z",
+      "note": "Values correct (coins ₹1, ₹2, ₹5, ₹10, ₹20; notes ₹10, ₹20, ₹50, ₹100, ₹200, ₹500; example ₹20, ₹5, ₹1 has one ₹20 coin). Faults: (standard 4) no guided or check question is found (packet: not found; teachingEligibility not-checked), so nothing shows the idea was learnt. (standard 3) ₹10 and ₹20 are listed as both coins and notes, and the example asks for '₹20 coins', but the lesson never says how to tell a coin from a note; the worked lines only list the money and give 1, without pointing at which one is the ₹20 coin.",
+      "ref": "948978a6b46143e31922da712fe18da179380568"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Values correct (coins ₹1, ₹2, ₹5, ₹10, ₹20; notes ₹10, ₹20, ₹50, ₹100, ₹200, ₹500; example ₹20, ₹5, ₹1 has one ₹20 coin). Faults: (standard 4) no guided or check question is found (packet: not found; teachingEligibility not-checked), so nothing shows the idea was learnt. (standard 3) ₹10 and ₹20 are listed as both coins and notes, and the example asks for '₹20 coins', but the lesson never says how to tell a coin from a note; the worked lines only list the money and give 1, without pointing at which one is the ₹20 coin."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -47491,7 +48179,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "948978a6b46143e31922da712fe18da179380568"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:1ee7a5cb2e407a55ddedd10e3a629926c7eb58781ea733b4cfe096da1bb88563"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_014AeEbVwXpmk18Ksa85QGi6",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:13b7d23ea5cb4e276d1de9b2ea2a7a0335eca8ad2611d102af702e24951a6d7d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T22:12:41.683Z",
+     "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH"
     }
    ]
   },
@@ -47506,22 +48212,42 @@
    "revisions": [
     {
      "contentHash": "sha256:e320b1a1436712f9d2b8e8b7319d2441ebb35c1ad5574781f205965ed1907534",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.220Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T22:12:43.717Z",
+      "note": "Maths correct (₹20, ₹10, ₹2: most is 20; guided ₹50, ₹5, ₹10, ₹100 has one ₹50 note; check ₹1, ₹5, ₹10, ₹1, ₹20: most is 20, option A, and the most-numerous slip 1 is option D). Faults: (standard 1) the screen's picture shows five coins ₹1, ₹2, ₹5, ₹10, ₹20, but the words on the same screen say 'Look at the money in the picture … The money is ₹20, ₹10, ₹2': the picture does not match the worked example. (standard 3) the guided question ('How many ₹50 notes?') practises counting one kind of note, not the lesson's idea (which is worth the most).",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (₹20, ₹10, ₹2: most is 20; guided ₹50, ₹5, ₹10, ₹100 has one ₹50 note; check ₹1, ₹5, ₹10, ₹1, ₹20: most is 20, option A, and the most-numerous slip 1 is option D). Faults: (standard 1) the screen's picture shows five coins ₹1, ₹2, ₹5, ₹10, ₹20, but the words on the same screen say 'Look at the money in the picture … The money is ₹20, ₹10, ₹2': the picture does not match the worked example. (standard 3) the guided question ('How many ₹50 notes?') practises counting one kind of note, not the lesson's idea (which is worth the most)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:d84cc5bd79d0372792e661a24fec15be109bf1e17f6e925c6f35936c742b54ae"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:6659c5a1dab04a26b16e1aa6c4e4179e468cd8de9a6c246afd4bdcc8e3a4b1af"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T22:12:43.717Z",
+     "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH"
     }
    ]
   },
@@ -47551,15 +48277,18 @@
     },
     {
      "contentHash": "sha256:6f26ccd2173f41650bf6b5407dd45fd5823712e5319b20e3e4d7a26e9914b2ca",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.728Z",
-      "note": "content changed: the decision on sha256:a752c166414e (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T22:12:46.147Z",
+      "note": "Maths correct (₹10, ₹2, ₹10, ₹5: all 4 counted is the slip, two ₹10 coins; guided least of ₹2, ₹20, ₹20, ₹20, ₹5 is 2; check ₹20, ₹10, ₹20 has 2 ₹20 coins, option C, and counting all, 3, is option D, so it is caught). Fault (standard 3): no correct working is shown, only 'Not 4, but 2': the child is never shown reading each coin (₹10 yes, ₹2 no, ₹10 yes, ₹5 no) and counting 1, 2. The guided question (worth the least) does not practise the lesson's idea.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (₹10, ₹2, ₹10, ₹5: all 4 counted is the slip, two ₹10 coins; guided least of ₹2, ₹20, ₹20, ₹20, ₹5 is 2; check ₹20, ₹10, ₹20 has 2 ₹20 coins, option C, and counting all, 3, is option D, so it is caught). Fault (standard 3): no correct working is shown, only 'Not 4, but 2': the child is never shown reading each coin (₹10 yes, ₹2 no, ₹10 yes, ₹5 no) and counting 1, 2. The guided question (worth the least) does not practise the lesson's idea."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -47567,7 +48296,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:4f9bf944ae24216b515f4468576b6f9d53664240f6d947b8c92f4d3a15312743"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:38a8afdff8573f5b789631c315bdf344e7a9c4c7ed58b68af5375a9035be2745"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T22:12:46.147Z",
+     "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH"
     }
    ]
   },
@@ -47597,15 +48344,18 @@
     },
     {
      "contentHash": "sha256:f8103228af3c272621f0cdd54c28b278a396585e5d873448a97fc6149c4be71a",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.727Z",
-      "note": "content changed: the decision on sha256:f67a3f8ac71b (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T22:12:48.381Z",
+      "note": "Maths correct (₹10, ₹2, ₹5, ₹10: most is 10; guided ₹5, ₹100, ₹100, ₹5, ₹5: 100; check ₹5, ₹20, ₹1, ₹100, ₹10: 100). Faults: (standard 3) the worked lines list the money and give 10 without the comparison the method describes (10 is more than 5, 5 more than 2). (standard 4) the slip the lesson warns about, choosing by how many there are, cannot give a wrong answer on the check, where every value appears once. Teaching contract also reports worked-unverified.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (₹10, ₹2, ₹5, ₹10: most is 10; guided ₹5, ₹100, ₹100, ₹5, ₹5: 100; check ₹5, ₹20, ₹1, ₹100, ₹10: 100). Faults: (standard 3) the worked lines list the money and give 10 without the comparison the method describes (10 is more than 5, 5 more than 2). (standard 4) the slip the lesson warns about, choosing by how many there are, cannot give a wrong answer on the check, where every value appears once. Teaching contract also reports worked-unverified."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -47613,7 +48363,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:82f3588d731310422e93c9eb79f51ae4cf2eaaf6e2460086316243c5c0d58f79"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:6355a8eb07ce6f9e7561fae3767f503b16795d2a5562746751b4546fb0f1a10d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T22:12:48.381Z",
+     "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH"
     }
    ]
   },
@@ -47963,15 +48731,18 @@
     },
     {
      "contentHash": "sha256:42c58cbef50d01e9188c35ad896fe0f1a54bcf8a0547380ae35457a531542a45",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.729Z",
-      "note": "content changed: the decision on sha256:3a0552d5394f (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T22:12:50.658Z",
+      "note": "Maths correct (2 + 2 + 2 = 6; 20, 25, 30, 35 is 3 ₹5 coins; ten ₹2 coins make ₹20; 5 + 5 + 2 + 2 + 2 = 16 = 5 + 5 + 5 + 1; 7 + 12 = 19). Faults: (standard 4) no guided or check question is found (teachingEligibility not-checked). (standards 3 and 5) on 'Making an amount', the line '₹20 − ₹0 = ₹20 still to pay' means nothing to a Class 1 child and the count to 10 coins (2, 4, … 20) is not shown; on 'The total cost of two things' the words say start at the bigger price and count on, but the example writes ₹7 + ₹12 = ₹19 without counting on from 12.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (2 + 2 + 2 = 6; 20, 25, 30, 35 is 3 ₹5 coins; ten ₹2 coins make ₹20; 5 + 5 + 2 + 2 + 2 = 16 = 5 + 5 + 5 + 1; 7 + 12 = 19). Faults: (standard 4) no guided or check question is found (teachingEligibility not-checked). (standards 3 and 5) on 'Making an amount', the line '₹20 − ₹0 = ₹20 still to pay' means nothing to a Class 1 child and the count to 10 coins (2, 4, … 20) is not shown; on 'The total cost of two things' the words say start at the bigger price and count on, but the example writes ₹7 + ₹12 = ₹19 without counting on from 12."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -47979,7 +48750,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:01840461a82a4674d5039996f0ba64748eedc0422d4b9f520852b7d091c73351"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:b610fd27861ed86b2d9642a5ba17f8cdcd443da88a452b5a776a44ded0ff5d3a"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T22:12:50.658Z",
+     "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH"
     }
    ]
   },
@@ -48009,15 +48798,18 @@
     },
     {
      "contentHash": "sha256:bd7ab5265212f2aeb3f2b0d50ea82b310428f56ac59147bfc840bd1aa99c162b",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.729Z",
-      "note": "content changed: the decision on sha256:7ab06f4d9496 (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T22:12:52.971Z",
+      "note": "Maths correct (10, 15, 17; guided 20 + 20 + 2 + 2 = 44; check 10 + 5 + 5 + 1 + 1 = 22). Faults (standards 3, 4 and 5): the screen is a curriculum pointer, 'Each step builds on another skill: Combine quantities within 20. If a step is slow, practise that skill first.' (a skill name and teacher advice, not words for a Class 1 child; the totals go past 20), with no worked example on a picture; the guided question gen:aamoney:42,1 is the original question itself.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (10, 15, 17; guided 20 + 20 + 2 + 2 = 44; check 10 + 5 + 5 + 1 + 1 = 22). Faults (standards 3, 4 and 5): the screen is a curriculum pointer, 'Each step builds on another skill: Combine quantities within 20. If a step is slow, practise that skill first.' (a skill name and teacher advice, not words for a Class 1 child; the totals go past 20), with no worked example on a picture; the guided question gen:aamoney:42,1 is the original question itself."
+     ],
      "scope": [
       "demonstration"
      ],
@@ -48025,7 +48817,25 @@
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:83b3fbc83cb2b4041261de738b41e7b2ca9ca1f2b477bf8021d938a14ec9a0f3"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:a06da3fe369fbeb948469d5f085bb7a31387066ac23600a23e66e818876bf30c"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T22:12:52.971Z",
+     "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH"
     }
    ]
   },
@@ -48055,23 +48865,44 @@
     },
     {
      "contentHash": "sha256:973f99a5f2d5b07cdd8b84f32acebcb77e7eceaf4f0e152f0c7bbdae9ed38fe7",
-     "status": "pending_review",
+     "status": "approved",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-11-27T04:17:32.729Z",
-      "note": "content changed: the decision on sha256:3eac56c69d7f (pending_review) no longer applies; review again"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T22:12:55.230Z",
+      "note": "Read the screen and its number line (0 to 33, jumps 0→20, 20→30, 30→31, 31→32, 32→33, matching the picture ₹20, ₹10, ₹1, ₹1, ₹1 and every worked line: 0 + 20 = 20, 30, 31, 32, 33). Guided ₹50, ₹20, ₹10, ₹10, ₹10 = 100. Check ₹50, ₹20, ₹5, ₹5, ₹1 = 81, option C; counting the coins one each gives 5, option D, so the slip is caught. Check is fresh (different coins). Class 1 words, short sentences. Number line is an engine widget; coins are figure marks.",
+      "ref": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
      },
-     "reviewerRole": "none",
+     "reviewerRole": "ai-reviewer",
      "knownIssues": [],
      "scope": [
-      "demonstration"
+      "demonstration",
+      "supervised-evaluation"
      ],
      "supersedes": "sha256:3eac56c69d7fb1ee0c962df04a78a622c43dfb8221919dc5564b7976b8f646d9",
      "authorship": {
       "author": "Claude",
       "commit": "4d31482f77085d4436b2a4dc305da9ae45fcf9e8"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:39790e6cb4f06fd3a035c2e4f648c955ebce1afa9b07b39fa6c47f9a9d6543cf"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbTJ4mMA1LyENtooPii",
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:fc642a0a7a10e12f58f7ad979e38ae3d7781762f152f54da6c3401f2e815b948"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T22:12:55.230Z",
+     "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH",
+     "approvalDigest": "sha256:6eb6951705e35b789c9c9a50d717f8f8bab0ffb4352913a17d0009bedb275dee"
     }
    ]
   },
@@ -48086,22 +48917,42 @@
    "revisions": [
     {
      "contentHash": "sha256:51f2e77539866b224ff58ba553e14864c2e3bfc72741dc84ec03c86509eb034f",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.221Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T22:12:57.248Z",
+      "note": "Maths correct (₹50, ₹20, ₹10, ₹5, ₹1 = 86, the slip counts 5 pieces; guided 50 + 5 + 2 = 57; check 50 + 5 + 5 + 5 + 5 = 70, option D, and 5 is option A, so it is caught). Fault (standard 3): no correct working is shown, only 'Not 5, but 86': the child is never shown counting on 50, 70, 80, 85, 86.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (₹50, ₹20, ₹10, ₹5, ₹1 = 86, the slip counts 5 pieces; guided 50 + 5 + 2 = 57; check 50 + 5 + 5 + 5 + 5 = 70, option D, and 5 is option A, so it is caught). Fault (standard 3): no correct working is shown, only 'Not 5, but 86': the child is never shown counting on 50, 70, 80, 85, 86."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:fa33cab5327ea66959858a61a0a0b380247c076fcb1dd73d134db95d7f217333"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:5a2836e5ad6d58bd7e8d96ed35fd900bcd68035e9201554d2969f3243ee7036d"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T22:12:57.248Z",
+     "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH"
     }
    ]
   },
@@ -48162,22 +49013,42 @@
    "revisions": [
     {
      "contentHash": "sha256:2f2ec433d232668df9407c34bb7b7ffa33b122ac81fb5e257af92b33bec9b599",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.222Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T22:12:59.236Z",
+      "note": "Maths correct (5 to 8 is 3 jumps; rope 10 spans is longer than mat 3). Faults: (standard 4) no guided or check question is found (teachingEligibility not-checked). (standard 3) the containers screen's worked line 'Number 3 took the number of cups asked for.' gives no counts and no comparison, so the child is not shown why pot 3 holds the most; the two-units rule ('the unit with the smaller count is the longer one') has no example.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (5 to 8 is 3 jumps; rope 10 spans is longer than mat 3). Faults: (standard 4) no guided or check question is found (teachingEligibility not-checked). (standard 3) the containers screen's worked line 'Number 3 took the number of cups asked for.' gives no counts and no comparison, so the child is not shown why pot 3 holds the most; the two-units rule ('the unit with the smaller count is the longer one') has no example."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:de16ad445f397166fa83592824ec91451f406138d8972c2e23dcab6dadd4d816"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:d400f45ab3439a430613557e2c814ccdd1cece75981cb56ab58fae49abe94cb3"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T22:12:59.236Z",
+     "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH"
     }
    ]
   },
@@ -48192,22 +49063,42 @@
    "revisions": [
     {
      "contentHash": "sha256:4a9a524fe2845da326bfb82898e99edf7910a1be2415394e50af90cfb5cec59b",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.222Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T22:18:06.073Z",
+      "note": "Maths correct (4 to 10 is 6 jumps; guided 4 to 10 is 6 paper clips; check 0 to 9 is 9, option B). Faults: (standard 1) the screen's number line runs 0 to 6 with six jumps, but the words on the same screen say the ribbon starts at the dot at 4 and ends at the dot at 10: the picture does not match the example. (standard 3) the screen teaches laying hand spans, but its example, guided and check questions are all counting jumps between two dots on a line of matchsticks or clips, which the words never explain (count the jumps from the start dot to the end dot, not the dots).",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (4 to 10 is 6 jumps; guided 4 to 10 is 6 paper clips; check 0 to 9 is 9, option B). Faults: (standard 1) the screen's number line runs 0 to 6 with six jumps, but the words on the same screen say the ribbon starts at the dot at 4 and ends at the dot at 10: the picture does not match the example. (standard 3) the screen teaches laying hand spans, but its example, guided and check questions are all counting jumps between two dots on a line of matchsticks or clips, which the words never explain (count the jumps from the start dot to the end dot, not the dots)."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:2edf51633879b40cfde062c704ed1c89a0f7aa0ea9cde2110dc6f891f554f464"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:4a77b79a535291bd8dd2c60dce8ae6db2ea5a3c6b23302f0e866da2eda06e45a"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T22:18:06.073Z",
+     "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH"
     }
    ]
   },
@@ -48222,22 +49113,42 @@
    "revisions": [
     {
      "contentHash": "sha256:6cf8b67a0a4d1d171a79089c2981882449120c821ca56563682b6d698524be7b",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.222Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T22:18:08.069Z",
+      "note": "Maths correct (5 to 8 is 3 jumps, the slip reads 8; guided 3 to 8 is 5; check 0 to 9 is 9, option C). Faults: (standard 4) the check starts at the dot at 0, so the warned slip (reading the number at the end) gives 9, the right answer: passing the check does not show the slip was unlearnt. (standard 3) no correct working is shown, only 'Not 8, but 3': the child is never shown counting the jumps 5 to 6, 6 to 7, 7 to 8 (1, 2, 3), or 8 − 5 = 3.",
+      "ref": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Maths correct (5 to 8 is 3 jumps, the slip reads 8; guided 3 to 8 is 5; check 0 to 9 is 9, option C). Faults: (standard 4) the check starts at the dot at 0, so the warned slip (reading the number at the end) gives 9, the right answer: passing the check does not show the slip was unlearnt. (standard 3) no correct working is shown, only 'Not 8, but 3': the child is never shown counting the jumps 5 to 6, 6 to 7, 7 to 8 (1, 2, 3), or 8 − 5 = 3."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "2fa83bfe643ba8abd227cc2a3600da7418532bf3"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:ca1d3ebe7f429c67701d1b7f16bbd85df48f434241755d88dd8ba9c7e0068f35"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:4a77988f8a9439090619f08022495290073cc8512e688ae73583042be1ecd29f"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T22:18:08.069Z",
+     "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH"
     }
    ]
   },
@@ -50264,22 +51175,42 @@
    "revisions": [
     {
      "contentHash": "sha256:43aba756ad126687668d511e3432d9c1ab4a79c57c828239436cd79736e37b5b",
-     "status": "pending_review",
+     "status": "revision_required",
      "provenance": {
-      "source": "registry",
-      "by": "explanation-review sync",
-      "at": "2026-10-31T05:23:17.229Z",
-      "note": "registered: not yet screened or reviewed"
+      "source": "independent-ai",
+      "by": "Claude",
+      "at": "2026-12-20T22:27:02.325Z",
+      "note": "Answers correct (wakes up 2, comes back home 1, plays outside 4, eats dinner 3: 2, 1, 4, 3; shortest of eat lunch, a school week, sleep at night, tie your shoelaces is 4). Faults: (standard 4) no guided or check question is found (teachingEligibility not-checked). (standard 3) both worked examples give only the answer: 'First to last: 2, 1, 4, 3' never says which part of the day each event belongs to, and 'Number 4 is the one asked for' never says that tying shoelaces takes a few minutes while lunch takes longer, a night's sleep hours and a school week days, which is the comparison the screen asks the child to make.",
+      "ref": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
      },
-     "reviewerRole": "none",
-     "knownIssues": [],
+     "reviewerRole": "ai-reviewer",
+     "knownIssues": [
+      "Answers correct (wakes up 2, comes back home 1, plays outside 4, eats dinner 3: 2, 1, 4, 3; shortest of eat lunch, a school week, sleep at night, tie your shoelaces is 4). Faults: (standard 4) no guided or check question is found (teachingEligibility not-checked). (standard 3) both worked examples give only the answer: 'First to last: 2, 1, 4, 3' never says which part of the day each event belongs to, and 'Number 4 is the one asked for' never says that tying shoelaces takes a few minutes while lunch takes longer, a night's sleep hours and a school week days, which is the comparison the screen asks the child to make."
+     ],
      "scope": [
       "demonstration"
      ],
      "authorship": {
       "author": "Claude",
       "commit": "ccc89333e59d8e589cad5983aa2f6d011e5fcb3b"
-     }
+     },
+     "authorshipEvidence": {
+      "rule": "authorship-lineage@1",
+      "author": "Claude",
+      "digest": "sha256:fed3d1330b9a61ba0679a8a8964c5a68263260f31d6114d5b666bc7b25f33205"
+     },
+     "contributors": {
+      "rule": "independent-session@1",
+      "sessions": [
+       "session_014AeEbUkrcYSo6Uh3usHoUy",
+       "session_01SetMKcJSEoaDyVFjtUwsDG"
+      ],
+      "complete": true,
+      "digest": "sha256:c5b7d4fc0a2a096b878191f1660f310612ad6f74490df7d785fc5846b92c68bf"
+     },
+     "reviewer": "Claude",
+     "reviewedAt": "2026-12-20T22:27:02.325Z",
+     "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH"
     }
    ]
   },
