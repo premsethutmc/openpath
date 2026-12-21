@@ -22,6 +22,7 @@
      "id": "worked_steps",
      "title": "Step by step",
      "kind": "procedural",
+     "addresses": "stopped-at-ten",
      "scope": {
       "family": "abchange"
      },
@@ -43,7 +44,7 @@
         "We keep counting until we reach the money paid.",
         "The two jumps are the money we give back."
        ],
-       "role": "worked-example",
+       "role": "misconception",
        "instance": "gen:abchange:53,3",
        "working": {
         "lesson": "worked_steps",

@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { answerFeedback } from "./answer-feedback";
 import { isCorrect, misconceptionOf, question, type Strategy } from "./content";
+import { addressedMisconception } from "./explanation-review";
 import { diagnose } from "./diagnostic";
 import { synthesise, type Blueprint } from "./library";
 import blueprints from "../../../content/learning/blueprints.v1.json";
@@ -76,6 +77,14 @@ describe("Class 2 change is taught by counting up", () => {
       expect(i).toBeGreaterThanOrEqual(0);
       expect(answerFeedback(q, "ABCD"[i])?.principle).toContain(phrase);
     }
+  });
+
+  test("the two-jump worked recovery lesson explicitly targets stopping at ten, not borrowing", () => {
+    const worked = get("worked_steps");
+    expect(addressedMisconception(worked)).toBe("stopped-at-ten");
+    const key = question(worked.check);
+    expect(misconceptionOf(key, "3")?.id).toBe("stopped-at-ten");
+    expect(misconceptionOf(key, "167")?.id).toBe("added");
   });
 
   test("the diagnostic distinguishes the slips without changing routing", () => {
