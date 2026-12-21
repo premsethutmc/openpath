@@ -69499,13 +69499,13 @@
      "provenance": {
       "source": "independent-ai",
       "by": "Codex",
-      "at": "2026-12-20T17:21:52.127Z",
-      "note": "Fourth review at e71a704 and e6ceb8d following 2bb428e. Current screens are correct and the wrong-decimal insertion is rejected. Change v from y to 2y throughout its derivation and regenerate matching lines. Grade 10 still verifies Let 2y = 0.393939… followed by 1002y = 39.393939…. Multiplying 2y by 100 gives 200y. Validate the variable as a single letter before forming coefficients. Changing whole-needed to the tail alone also says 39/99 is 0.393939… and denies that same equality.",
+      "at": "2026-12-21T01:27:11.900Z",
+      "note": "Fifth review at 974e0f0 following 4e0d646. Current screens are correct and the independent specification rejects the previous edits. Keep strategy.id = nines and its question, guided and check IDs. Set both screens’ working.lesson to worked_steps and use that generator’s titles, text, math and reasons for the same example. Grade 10 verifies both screens and teachingEligibility passes despite losing the repeating-part proof and addition of the whole number. Bind the specification to the strategy ID and reject inconsistent screen labels. The changed hash still requires separate review.",
       "ref": "0a6918da17e9f565ff65214f305e70ce123825b8"
      },
      "reviewerRole": "ai-reviewer",
      "knownIssues": [
-      "Fourth review at e71a704 and e6ceb8d following 2bb428e. Current screens are correct and the wrong-decimal insertion is rejected. Change v from y to 2y throughout its derivation and regenerate matching lines. Grade 10 still verifies Let 2y = 0.393939… followed by 1002y = 39.393939…. Multiplying 2y by 100 gives 200y. Validate the variable as a single letter before forming coefficients. Changing whole-needed to the tail alone also says 39/99 is 0.393939… and denies that same equality."
+      "Fifth review at 974e0f0 following 4e0d646. Current screens are correct and the independent specification rejects the previous edits. Keep strategy.id = nines and its question, guided and check IDs. Set both screens’ working.lesson to worked_steps and use that generator’s titles, text, math and reasons for the same example. Grade 10 verifies both screens and teachingEligibility passes despite losing the repeating-part proof and addition of the whole number. Bind the specification to the strategy ID and reject inconsistent screen labels. The changed hash still requires separate review."
      ],
      "scope": [
       "demonstration"
@@ -69530,7 +69530,7 @@
       "digest": "sha256:77a3b64acf54be4111a8c7a9f506e753918a550364418065b903ccc9a1274df4"
      },
      "reviewer": "Codex",
-     "reviewedAt": "2026-12-20T17:21:52.127Z"
+     "reviewedAt": "2026-12-21T01:27:11.900Z"
     }
    ]
   },
@@ -69627,13 +69627,13 @@
      "provenance": {
       "source": "independent-ai",
       "by": "Codex",
-      "at": "2026-12-20T17:22:05.715Z",
-      "note": "Fourth review at e71a704 and e6ceb8d following 2bb428e. Current screens are correct and the wrong-decimal insertion is rejected. Change v from y to 2y throughout its derivation and regenerate matching lines. Grade 10 still verifies Let 2y = 0.464646… followed by 1002y = 46.464646…. Multiplying 2y by 100 gives 200y. Validate the variable as a single letter before forming coefficients. Changing truncate to the tail alone also shows 0.46 in the working for the stated wrong answer 2.46.",
+      "at": "2026-12-21T01:27:14.052Z",
+      "note": "Fifth review at 974e0f0 following 4e0d646. Current screens are correct and the independent specification rejects the previous edits. Keep strategy.id = spot_the_mistake and its question, guided and check IDs. Set both screens’ working.lesson to nines and use that generator’s titles, text, math and reasons for the same example. Grade 10 verifies both screens and teachingEligibility passes despite losing the truncated answer and exact comparison. Bind the specification to the strategy ID and reject inconsistent screen labels. The changed hash still requires separate review.",
       "ref": "0a6918da17e9f565ff65214f305e70ce123825b8"
      },
      "reviewerRole": "ai-reviewer",
      "knownIssues": [
-      "Fourth review at e71a704 and e6ceb8d following 2bb428e. Current screens are correct and the wrong-decimal insertion is rejected. Change v from y to 2y throughout its derivation and regenerate matching lines. Grade 10 still verifies Let 2y = 0.464646… followed by 1002y = 46.464646…. Multiplying 2y by 100 gives 200y. Validate the variable as a single letter before forming coefficients. Changing truncate to the tail alone also shows 0.46 in the working for the stated wrong answer 2.46."
+      "Fifth review at 974e0f0 following 4e0d646. Current screens are correct and the independent specification rejects the previous edits. Keep strategy.id = spot_the_mistake and its question, guided and check IDs. Set both screens’ working.lesson to nines and use that generator’s titles, text, math and reasons for the same example. Grade 10 verifies both screens and teachingEligibility passes despite losing the truncated answer and exact comparison. Bind the specification to the strategy ID and reject inconsistent screen labels. The changed hash still requires separate review."
      ],
      "scope": [
       "demonstration"
@@ -69658,7 +69658,7 @@
       "digest": "sha256:61a5c15c41b5ee16fc6693ed93acaea8211a4bef240f5b310fe5d074839811f6"
      },
      "reviewer": "Codex",
-     "reviewedAt": "2026-12-20T17:22:05.715Z"
+     "reviewedAt": "2026-12-21T01:27:14.052Z"
     }
    ]
   },
@@ -69733,13 +69733,13 @@
      "provenance": {
       "source": "independent-ai",
       "by": "Codex",
-      "at": "2026-12-20T17:21:36.298Z",
-      "note": "Fourth review at e71a704 and e6ceb8d following 2bb428e. Current screens are correct and the wrong-decimal insertion is rejected. Change v from y to 2y throughout its derivation and regenerate matching lines. Grade 10 still verifies Let 2y = 2.030303… followed by 1002y = 203.030303…. Multiplying 2y by 100 gives 200y. Validate the variable as a single letter before forming coefficients. Setting the contrast division to keep and removing its lowest step also loses the reduction from 201/99 to 67/33.",
+      "at": "2026-12-21T01:27:09.539Z",
+      "note": "Fifth review at 974e0f0 following 4e0d646. Current screens are correct and the independent specification rejects the previous edits. Keep strategy.id = worked_steps and its question, guided and check IDs. Set both screens’ working.lesson to nines and use that generator’s titles, text, math and reasons for the same example. Grade 10 verifies both screens and teachingEligibility passes despite losing the 10x misalignment and reducible contrast. Bind the specification to the strategy ID and reject inconsistent screen labels. The changed hash still requires separate review.",
       "ref": "bb32ccc65d310974ecba438b8ea377ffa6785e99"
      },
      "reviewerRole": "ai-reviewer",
      "knownIssues": [
-      "Fourth review at e71a704 and e6ceb8d following 2bb428e. Current screens are correct and the wrong-decimal insertion is rejected. Change v from y to 2y throughout its derivation and regenerate matching lines. Grade 10 still verifies Let 2y = 2.030303… followed by 1002y = 203.030303…. Multiplying 2y by 100 gives 200y. Validate the variable as a single letter before forming coefficients. Setting the contrast division to keep and removing its lowest step also loses the reduction from 201/99 to 67/33."
+      "Fifth review at 974e0f0 following 4e0d646. Current screens are correct and the independent specification rejects the previous edits. Keep strategy.id = worked_steps and its question, guided and check IDs. Set both screens’ working.lesson to nines and use that generator’s titles, text, math and reasons for the same example. Grade 10 verifies both screens and teachingEligibility passes despite losing the 10x misalignment and reducible contrast. Bind the specification to the strategy ID and reject inconsistent screen labels. The changed hash still requires separate review."
      ],
      "scope": [
       "demonstration"
@@ -69765,7 +69765,7 @@
       "digest": "sha256:344f2d9f6a0de68e48188ee1b50b974009aa4676e53daedb8087df0c02c540f5"
      },
      "reviewer": "Codex",
-     "reviewedAt": "2026-12-20T17:21:36.298Z"
+     "reviewedAt": "2026-12-21T01:27:09.539Z"
     }
    ]
   },
