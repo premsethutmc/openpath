@@ -4,6 +4,38 @@
  "entries": [
   {
    "date": "2026-12-20",
+   "status": "waiting for approval",
+   "title": "Twenty-ninth independent review: 15 lessons decided, 1 approved and 14 sent back",
+   "what": "A separate Claude session that wrote none of these lessons read every screen, worked out every number again and checked the practice and check questions. Approved (1): money totals 'jumps on a number line' (₹20, ₹10, ₹1, ₹1, ₹1: the jumps 20, 30, 31, 32, 33 match the picture; the check's answer is 81, and counting the coins one each gives 5, which is one of the choices, so the slip is caught). Sent back (14). Every sum in them is right, but each has a teaching fault. Making change: 'count up like a shopkeeper' teaches counting up but its example is a subtraction and its number line never jumps in tens; 'step by step' shows only 10 − 7, never the two-step count its questions need; the mistake lesson only says 'Not 57, but 43'. Coins and notes: the chapter has no practice or check and never says how to tell a ₹20 coin from a ₹20 note; 'how many ₹1 coins' shows five coins in the picture while its words name three; the mistake lesson only says 'Not 4, but 2'; 'step by step' never compares the values, and its check cannot catch the slip it warns about. Money totals: the chapter has no practice or check and writes '₹20 − ₹0 = ₹20 still to pay'; 'what it uses' is a skill name for a teacher; the mistake lesson only says 'Not 5, but 86'. Measuring with clips and spans: the chapter has no practice or check; 'hand spans' teaches spans but its example counts matchsticks, and its number line (0 to 6) does not match the words (4 to 10); in the mistake lesson the check starts at 0, so the mistake gives the right answer. Order of the day: the chapter has no practice or check, and its examples give only the answers (2, 1, 4, 3; 'number 4'), never why. Not decided: trigonometric identities 'sum and difference are reciprocals' has a fault (it stops at sec θ − tan θ = 1/k, but its questions ask for tan θ and cosec θ, which need adding the two equations and halving, never shown), but recording it breaks an automatic test that builds on that lesson's record, so it stays undecided; trigonometric ratios and direct proportion 'spot the mistake' were found ready, but the review tool refuses them because their recorded history no longer matches git (the change is traced to the merge of pull request 571, not the branch commit), so they need their authorship record refreshed first; the two-dice lesson (a browser test expects it unreviewed); two Codex quadratics lessons and three 'step by step' lessons (no fault found by reading, but the automatic teaching checks fail, so they cannot be approved). No lesson was changed.",
+   "links": [
+    {
+     "label": "Money totals: one lesson approved, three sent back",
+     "href": "/year/#try-skill=MATH.measurement.money-totals"
+    },
+    {
+     "label": "Making change: three lessons (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.money-change"
+    },
+    {
+     "label": "Coins and notes: four lessons (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.money-coins"
+    },
+    {
+     "label": "Measuring with clips and spans: three lessons (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.non-standard-units"
+    },
+    {
+     "label": "Order of the day: one lesson (sent back)",
+     "href": "/year/#try-skill=MATH.measurement.time-order"
+    },
+    {
+     "label": "All changes",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
    "status": "live",
    "title": "Twenty-eighth independent review: 15 lessons decided, all 15 sent back",
    "what": "A separate Claude session that wrote none of these lessons read every screen, worked out every number again (every calendar date was checked against the real calendar) and checked the practice and check questions. Every sum and date is right, but each lesson has a teaching fault, so all 15 are sent back. Sides and corners: the mistake lesson only says 'Not 5, but 23' and never shows 4 + 4 and 5 + 5 + 5; 'step by step' writes 4 × 2 and 5 × 3 for Class 1, and its check needs 'a circle has 0 sides', which it never says. Calendar: 'add 7', the chapter and 'step by step' write lines like 3 + 7 × 1 = 10 for Class 1 (the chapter also says 'a leap year divides by 4' and has no practice or check); 'what it uses' is a skill name for a teacher; the mistake lesson never counts the Tuesdays 3, 10, 17. Longest and shortest: the chapter's ordering method gives shortest first while its example asks tallest first; 'compare two at a time' shows only towers 1 and 2 but answers tower 4, and never compares two at a time; the mistake lesson has no picture and no heights. Heaviest and lightest: the chapter and 'step by step' say the picture shows every parcel's cubes but show one balance (and 'step by step' labels it Parcel 1 for a question about bags); 'one in each hand' never says more cubes means heavier; the mistake lesson's check is its own example with two bags swapped. Making change: 'what it uses' is a skill name and teacher advice, and its practice question is the original question. Not decided: longest and shortest 'step by step' (no fault found by reading, but the automatic teaching check fails, so it cannot be approved). No lesson was changed.",
