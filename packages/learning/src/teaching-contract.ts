@@ -17,7 +17,7 @@ import { methodCompatibility } from "./method-alignment";
  * section lists which of its parts are mechanically verified and which await review.
  */
 import { moduleFor, question, type Module, type Screen, type Strategy } from "./content";
-import { explainStep, exposureKey, FAMILIES, gradeOfQuestion, parseProblem, problemOf, show, type Problem } from "./families";
+import { explainStep, exposureKey, FAMILIES, gradeOfQuestion, inPool, parseProblem, phaseOf, problemKeyOf, problemOf, show, type Problem } from "./families";
 import scopeData from "../../../content/learning/showcase-grade10.v1.json";
 import grade7ScopeData from "../../../content/learning/teaching-scope-grade7.v1.json";
 import grade5ScopeData from "../../../content/learning/teaching-scope-grade5.v1.json";
@@ -306,7 +306,8 @@ export function lessonBlocks(module: Module, practiceIds: string[] = [], grade: 
     // recurring-working@1: a section that shows the family's written working is its worked solution only when the family's
     // exact check passes for the whole lesson AND the screens show exactly the checked lines. Separate from where the text
     // came from (textFrom) and from any arithmetic found in the text: provenance never stands in for this check.
-    if (screen.working && p && family) {
+    const moneyWorking = module.competency === "MATH.measurement.money-change" && !!strategy && MONEY_CHANGE_WORKING.has(strategy.id);
+    if ((screen.working || moneyWorking) && p && family) {
       const problems = workingProblems(screen, strategy, p);
       if (problems.length) { violations.push("working-unchecked"); review.push(...problems.map((x) => `working: ${x}`)); worked = null; }
       else {
@@ -464,10 +465,54 @@ export function withoutRepetition(blocks: LessonBlock[], practisedFamily?: strin
   return out;
 }
 
+const MONEY_CHANGE_WORKING = new Set(["worked_steps", "shopkeeper", "spot_the_mistake", "check_what_it_uses"]);
+
+/** The authored money-change example teaches counting on, not the subtraction recorded for diagnosis. */
+function moneyChangeWorkingProblems(screen: Screen, strategy: Strategy, p: Problem): string[] {
+  const [price, note] = p.params;
+  const paid = [10, 20, 50, 100][note];
+  const ten = Array.from({ length: 10 }, (_, i) => 10 * (i + 1)).find(n => n > price) ?? 0;
+  if (price % 10 === 0 || !(price < ten && ten < paid)) return ["the example needs two positive jumps"];
+  const a = ten - price, b = paid - ten;
+  const expected = [
+    `An item costs ₹${price}. You pay ₹${paid}. How much change do you get, in rupees?`,
+    `₹${price} + ₹${a} = ₹${ten}`, `₹${ten} + ₹${b} = ₹${paid}`,
+    `₹${a} + ₹${b} = ₹${a + b} change`,
+  ];
+  const issues: string[] = [];
+  if (strategy.screens.length !== 1 || screen.working?.lesson !== strategy.id || screen.working.part !== 0)
+    issues.push("the two jumps must be shown in this strategy's checked example");
+  const same = (x: unknown, y: unknown) => JSON.stringify(x) === JSON.stringify(y);
+  if (!same(screen.math, expected) || Number(p.answer) !== a + b)
+    issues.push("the question, two jumps and total must match exactly");
+  if (screen.why?.length !== 3 || screen.why.some(line => !line.trim())) issues.push("each step needs a reason");
+  const w = screen.widget;
+  if (w?.type !== "numberline" || w.from !== price || w.to !== paid ||
+      !same(w.ticks, [price, ten, paid]) || !same(w.jumps, [[price, ten], [ten, paid]]) ||
+      !same(w.jumpLabels, [`+₹${a}`, `+₹${b}`])) issues.push("the number line must show the same two jumps");
+  const ids = [p.id, strategy.guided, strategy.check];
+  if (new Set(ids.map(problemKeyOf)).size !== ids.length) issues.push("the example, guided question and check must be different");
+  for (const [id, phase] of [[strategy.guided, "practice"], [strategy.check, "check"]] as const) {
+    const task = problemOf(id);
+    if (task?.family !== "abchange" || !inPool(id) || phaseOf(id) !== phase) {
+      issues.push(`the ${phase} question must use the released money-change pool`);
+      continue;
+    }
+    const stop = task.bugs.find(x => x.id === "stopped-at-ten")?.predict;
+    const add = task.bugs.find(x => x.id === "added")?.predict;
+    const answer = task.steps.at(-1)?.value;
+    if (typeof stop !== "number" || typeof add !== "number" || new Set([stop, add, answer]).size !== 3 ||
+        task.bugs.some(x => x.id !== "stopped-at-ten" && x.id !== "added" && (x.predict === stop || x.predict === add)))
+      issues.push(`the ${phase} question must distinguish stopping at ten from adding the price`);
+  }
+  return issues;
+}
+
 /** recurring-working@1: what is wrong with a screen's written working: the family's exact check of every screen of that
  *  lesson for this question (the same parameters, with the lesson's own practice and check never used as an example), and
  *  whether the screens show exactly the checked lines with a reason for each. Empty: complete and checked. */
 export function workingProblems(screen: Screen, strategy: Strategy | null, p: Problem): string[] {
+  if (p.family === "abchange" && strategy && MONEY_CHANGE_WORKING.has(strategy.id)) return moneyChangeWorkingProblems(screen, strategy, p);
   const family = FAMILIES.get(p.family);
   const w = screen.working;
   if (!w || !family?.teach?.working) return ["no written working for this family"];

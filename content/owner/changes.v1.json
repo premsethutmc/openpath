@@ -5,6 +5,22 @@
   {
    "date": "2026-12-21",
    "status": "waiting for approval",
+   "title": "Making change: show both jumps",
+   "what": "Four lessons now teach children to count from the price to the next ten, then to the money paid. The number line shows both jumps, and the follow-up questions distinguish stopping too soon from adding the price to the payment. Subtraction and the recovery rules are unchanged.",
+   "links": [
+    {
+     "label": "Making change",
+     "href": "/year/#try-skill=MATH.measurement.money-change"
+    },
+    {
+     "label": "Owner changes",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "status": "waiting for approval",
    "title": "Recurring decimals: each lesson is checked against its own method",
    "what": "Step by step, the 99 rule and Spot the mistake must each show the reasoning for their own method. The checker now rejects a screen that belongs to a different method, even when all its arithmetic is right. The lesson screens and their review decisions are unchanged.",
    "links": [
