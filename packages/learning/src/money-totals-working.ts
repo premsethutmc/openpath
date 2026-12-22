@@ -1,8 +1,18 @@
 /** Checks authored money working against the question itself, independently of the blueprint's written steps.
  * The existing solver and scorer stay authoritative for answers; this contract also checks every running total,
  * the coin counts, and the exact collection or jumps shown to the child. It does not approve the explanation. */
-import type { Screen, Strategy } from "./content";
+import type { Module, Screen, Strategy } from "./content";
 import { inPool, phaseOf, problemKeyOf, problemOf, type Problem } from "./families";
+import { moneyCollectionAliases } from "./teaching-exposure";
+
+/** Static assessment freshness must compare actual coins, including those taught by the chapter's other families. */
+export function moneyTotalsAssessmentProblems(m: Module, s: Strategy): string[] {
+  if (m.competency !== "MATH.measurement.money-totals" || !m.chapterRecheck ||
+      !["chapter", "check_what_it_uses", "spot_the_mistake"].includes(s.id)) return [];
+  const shown = new Set(moneyCollectionAliases([...m.chapter, ...m.strategies.flatMap(st => st.screens)]).map(problemKeyOf));
+  return [["guided",s.guided],["check",s.check]].filter(([,id]) => shown.has(problemKeyOf(id)))
+    .map(([label]) => `${label} repeats a worked money collection under another question ID`);
+}
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 const total = (xs: number[]) => xs.reduce((a, b) => a + b, 0);

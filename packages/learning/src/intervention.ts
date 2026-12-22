@@ -1,7 +1,7 @@
 import { teachingScopeFor } from "./teaching-presentation";
 import { internalTopicDemonstration, topicReferral } from "./explanation-review";
 import { alignmentActive, followupCompatible, qualifiedFollowup } from "./method-alignment";
-import { taughtExposureKeys } from "./teaching-exposure";
+import { lessonExposureIds, questionExposureIds, taughtExposureKeys } from "./teaching-exposure";
 /**
  * The unified learning module (Explore → Strategy → Chapter → Practise → Verify) and prerequisite recovery.
  *
@@ -260,7 +260,7 @@ function situationFirst(m: Module, id: string, records: LearnerRecords): string 
 /** A constrained request for a fresh evidence opportunity. The existing selector owns
  * all safety, grade and exposure checks; callers only narrow the required skill. */
 export function questionForRequirement(m: Module, phase: "check" | "retention", records: LearnerRecords, accepts: (id: string) => boolean, placement: "enrolment" | "readiness" = "enrolment"): string | null {
-  const seen = new Set([...records.attempts, ...records.unresolved, ...records.pending].map((a) => exposureKey(a.questionId)));
+  const seen = new Set([...records.attempts, ...records.unresolved, ...records.pending].flatMap(a => questionExposureIds(a.questionId)).map(exposureKey));
   for (const key of taughtExposureKeys(records)) seen.add(key);
   // operation-worked@1: a one-step lesson's example, practice and check are kept for after that lesson, never used to find the step
   for (const s of m.strategies) if (OPERATION_ONLY.has(s.id)) for (const id of [s.guided, s.check, ...s.screens.map((x) => x.instance ?? "")]) if (id) seen.add(exposureKey(id));
@@ -1154,8 +1154,10 @@ export function subSkillGap(m: Module, records: LearnerRecords): { family: strin
  * recovery, then 2x = 26 "choose one" as the guided item) got no guided practice at all.
  */
 export function guidedItem(m: Module, st: Strategy, records: LearnerRecords): string | null {
-  const met = new Set([...records.attempts, ...records.unresolved, ...(records.pending ?? [])].map((a) => problemKeyOf(a.questionId)));
-  if (followupCompatible(m, st, st.guided, records) && keyboardOffered(st.guided) && !answered(records, st.guided) && !met.has(problemKeyOf(st.guided))) return st.guided;
+  const met = new Set([...records.attempts, ...records.unresolved, ...(records.pending ?? [])].flatMap(a => questionExposureIds(a.questionId)).map(problemKeyOf));
+  const moneyShown = m.competency === "MATH.measurement.money-totals" && m.chapterRecheck
+    ? new Set([...lessonExposureIds(m, { ...st, guided: "" }), ...taughtExposureKeys(records)].map(problemKeyOf)) : new Set<string>();
+  if (followupCompatible(m, st, st.guided, records) && keyboardOffered(st.guided) && !answered(records, st.guided) && !met.has(problemKeyOf(st.guided)) && !moneyShown.has(problemKeyOf(st.guided))) return st.guided;
   const p = problemOf(st.guided.replace(/:(mc|w)$/, ""));
   if (!p) return null;
   const unit = unitOfStrategy(m, st);
@@ -1165,12 +1167,18 @@ export function guidedItem(m: Module, st: Strategy, records: LearnerRecords): st
   const inScope = (id: string) => (unit ? unit.accepts(id) : !skill || connectedSkill(config!, id) === skill);
   const candidates = phasePool(p.family, "practice");
   const ordered = alignmentActive(m, st, records) ? alignedPractice({ ...m, strategies: [st] }, candidates) : candidates;
-  return ordered.find((id) => !met.has(problemKeyOf(id)) && !avoid.has(problemKeyOf(id)) && !answered(records, id) && keyboardOffered(id)
+  return ordered.find((id) => !met.has(problemKeyOf(id)) && !avoid.has(problemKeyOf(id)) && !moneyShown.has(problemKeyOf(id)) && !answered(records, id) && keyboardOffered(id)
     && withinGrade(records, id) && !quarantined(id) && question(id).competency === m.competency && inScope(id) && followupCompatible(m, st, id, records)) ?? null;
 }
 /** The guide may have printed a fact that was never a question ID. Look for another
  * typed fact in the same table before asking it as an independent check. */
 function freshTableCheck(m: Module, st: Strategy, records: LearnerRecords, id: string | null): string | null {
+  if (m.competency === "MATH.measurement.money-totals" && m.chapterRecheck && id) {
+    const shown = new Set([...lessonExposureIds(m, st), ...taughtExposureKeys(records),
+      ...[...records.attempts,...records.unresolved,...records.pending].flatMap(a => questionExposureIds(a.questionId))].map(exposureKey));
+    if (shown.has(exposureKey(id))) return questionForRequirement(m, "check", records, qid =>
+      problemOf(qid)?.family === "aamoney" && !shown.has(exposureKey(qid)) && followupCompatible(m,st,qid,records));
+  }
   if (m.competency !== MT || !id) return id;
   const direct = (qid: string) => /^(\d+) × (\d+) = \?$/.exec(question(qid).prompt);
   const fact = direct(id);
@@ -1195,7 +1203,10 @@ export const blockCheck = (m: Module, st: Strategy, records: LearnerRecords): st
   // operation-worked@1: a one-step lesson is checked on its own check, the same step (a different step cannot show the slip)
   if (OPERATION_ONLY.has(st.id) && keyboardOffered(st.check) && !answered(records, st.check) && withinGrade(records, st.check) && !quarantined(st.check)) return st.check;
   const unit = unitOfStrategy(m, st);
-  if (alignmentActive(m, st, records) && !unit) return questionForRequirement(m, "check", records, id => followupCompatible(m, st, id, records));
+  if (alignmentActive(m, st, records) && !unit) {
+    const q = questionForRequirement(m, "check", records, id => followupCompatible(m, st, id, records));
+    return m.competency === "MATH.measurement.money-totals" ? freshTableCheck(m,st,records,q) : q;
+  }
   if (unit) return freshTableCheck(m, st, records, unitCheck(m, unit, records, st));
   const own = keyboardOffered(st.check) && !answered(records, st.check) && withinGrade(records, st.check) ? st.check : null;
   const usual = own ?? fromPool(m, "check", records);
@@ -1847,8 +1858,9 @@ export function recovery(originalQid: string, records: LearnerRecords, evidence:
       lessonExamples: (lesson: LearnerRecords["teaching"][number]) => {
         const module = moduleFor(lesson.competency);
         const strategy = module?.strategies.find(s => s.id === lesson.strategy);
-        return [strategy?.guided, ...[...(module?.chapter ?? []), ...(strategy?.screens ?? [])].map(s => s.instance)].filter((id): id is string => !!id);
+        return module ? lessonExposureIds(module, strategy) : [];
       },
+      exposureIds: questionExposureIds,
       prompt: (id: string) => { try { return question(id).prompt; } catch { return ""; } }, taught };
   }
   function arithmeticRecovery(matchedOnly: boolean): RecoveryState | null {

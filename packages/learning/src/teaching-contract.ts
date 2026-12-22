@@ -19,7 +19,7 @@ import { methodCompatibility } from "./method-alignment";
 import { moduleFor, question, type Module, type Screen, type Strategy } from "./content";
 import { explainStep, exposureKey, FAMILIES, gradeOfQuestion, inPool, parseProblem, phaseOf, problemKeyOf, problemOf, show, type Problem } from "./families";
 import scopeData from "../../../content/learning/showcase-grade10.v1.json";
-import { moneyTotalsWorkingProblems } from "./money-totals-working";
+import { moneyTotalsAssessmentProblems, moneyTotalsWorkingProblems } from "./money-totals-working";
 import grade7ScopeData from "../../../content/learning/teaching-scope-grade7.v1.json";
 import grade5ScopeData from "../../../content/learning/teaching-scope-grade5.v1.json";
 import grade8ScopeData from "../../../content/learning/teaching-scope-grade8.v1.json";
@@ -706,11 +706,12 @@ const eligibilityCache = new Map<string, Map<string, TeachingEligibility>>();
 export function teachingEligibility(module: Module, strategy: Strategy): TeachingEligibility {
   let byStrategy = eligibilityCache.get(module.competency);
   if (!byStrategy) eligibilityCache.set(module.competency, (byStrategy = new Map()));
-  const key = JSON.stringify([module.pool, module.pools, module.chapter, module.practice, strategy]);
+  const key = JSON.stringify([module.pool, module.pools, module.chapter, module.practice, strategy,
+    ...(module.competency === "MATH.measurement.money-totals" ? [module.strategies] : [])]);
   const hit = byStrategy.get(key);
   if (hit) return hit;
   // the strategy's own sections, assembled exactly as a lesson assembles them (the module's idea first, then this strategy)
-  const scopeProblems = strategyScopeProblems(module, strategy);
+  const scopeProblems = [...strategyScopeProblems(module, strategy), ...moneyTotalsAssessmentProblems(module, strategy)];
   const blocks = lessonBlocks({ ...module, chapter: [], strategies: [strategy] });
   const checked = blocks.length > 0 || scopeProblems.length > 0;
   const violations = [...scopeProblems, ...new Set(blocks.flatMap((b) => b.violations.map((v) => `${b.title}: ${v}`)))];

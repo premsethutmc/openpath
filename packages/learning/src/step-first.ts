@@ -308,6 +308,8 @@ export interface StepFirstDeps extends StepCheckDeps {
   choiceCarry?: boolean;
   detects?: (wrong: Attempt, check: string) => boolean;
   lessonExamples?: (lesson: LearnerRecords["teaching"][number]) => string[];
+  /** Displayed questions may expose a solved collection under another family's ID. Never assessment credit. */
+  exposureIds?: (id: string) => string[];
 }
 
 /** the fresh question to ask on a key: typed before a choice, fewest other keys, then numbers closest in size to the problem's */
@@ -336,7 +338,8 @@ type Exposures = { at: string; questionId: string }[];
 
 function arithmeticExposures(records: LearnerRecords, d: StepFirstDeps): Exposures {
   return [...records.attempts, ...records.unresolved, ...(records.pending ?? []),
-    ...records.teaching.flatMap(t => (d.lessonExamples?.(t) ?? []).map(questionId => ({ at: t.at, questionId })))];
+    ...records.teaching.flatMap(t => (d.lessonExamples?.(t) ?? []).map(questionId => ({ at: t.at, questionId })))]
+    .flatMap(e => (d.exposureIds?.(e.questionId) ?? [e.questionId]).map(questionId => ({at:e.at,questionId})));
 }
 
 function freshChecks(attempts: Attempt[], exposures: Exposures, d: StepFirstDeps, accepts: (id: string, key: string) => boolean) {

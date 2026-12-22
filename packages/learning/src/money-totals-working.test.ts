@@ -10,6 +10,8 @@ import { guidedItem, blockCheck } from "./intervention";
 import { diagnose } from "./diagnostic";
 import { independentAttempt } from "./evidence";
 import { verifiedArithmeticSupport, type StepFirstDeps } from "./step-first";
+import { lessonExposureIds, questionExposureIds, taughtExposureKeys } from "./teaching-exposure";
+import { presentedProblems } from "./skill-units";
 import { readRecords, type Attempt, type LearnerRecords } from "./records";
 
 const SKILL = "MATH.measurement.money-totals";
@@ -82,7 +84,7 @@ describe("money-totals replacements", () => {
   });
 
   for (const [id, correct, counted, missed] of [
-    ["chapter",11,3,10], ["check_what_it_uses",7,3,6], ["spot_the_mistake",16,4,15],
+    ["chapter",11,3,10], ["check_what_it_uses",7,3,6], ["spot_the_mistake",17,4,16],
   ] as const) test(id + ": fresh phases, both errors, and the actual guided/check selector", () => {
     const s = strategy(id), q = question(s.check);
     expect(isCorrect(q, String(correct))).toBe(true);
@@ -120,6 +122,25 @@ describe("money-totals replacements", () => {
     expect(missed.posterior.procedural).toBeGreaterThan(counted.posterior.procedural);
   });
 
+  test("a different family cannot make a worked coin collection fresh", () => {
+    // The chapter works [5,5,5,1] = 16 as another way to make the amount. aamoney:43,0 shows those very coins.
+    const s = structuredClone(strategy("spot_the_mistake")), r = records();
+    r.teaching.push({at:"2",competency:SKILL,strategy:s.id,rule:"test",session:"money-test"});
+    expect(taughtExposureKeys(r).has("gen:aamoney:43,0")).toBe(true);
+    expect(taughtExposureKeys(r).has("gen:aamoney:1,0")).toBe(false); // [10,5,1] also totals 16, but is a different collection
+    expect(presentedProblems(r,() => m).has(problemKeyOf("gen:aamoney:43,0"))).toBe(true);
+    expect(presentedProblems(records([record("gen:aaways:0,20","1")]),() => m).has(problemKeyOf("gen:aamoney:43,0"))).toBe(true);
+    s.check = "gen:aamoney:43,0";
+    const context = {...m,strategies:m.strategies.map(old => old.id === s.id ? s : old)};
+    expect(teachingEligibility(context,s).violations).toContain("check repeats a worked money collection under another question ID");
+    const replacement = blockCheck(context,s,r)!;
+    expect(problemOf(replacement)?.family).toBe("aamoney");
+    expect(problemKeyOf(replacement)).not.toBe(problemKeyOf(s.check));
+    s.guided = "gen:aamoney:43,0";
+    const guided = guidedItem(context,s,r)!;
+    expect(problemKeyOf(guided)).not.toBe(problemKeyOf(s.guided));
+  });
+
   for (const [name, id, alter] of [
     ["missing intermediate total", "spot_the_mistake", (s: Strategy) => { s.screens[0].math!.splice(2,1); s.screens[0].why!.splice(1,1); }],
     ["different picture with the same total", "spot_the_mistake", (s: Strategy) => { s.screens[0].widget!.items = [5,5,2,1]; }],
@@ -142,12 +163,13 @@ describe("money-totals replacements", () => {
   });
 
   test("two fresh unaided post-lesson checks are required for each money error", () => {
-    const original = "gen:aamoney:23,0", first = "gen:aamoney:43,0", second = "gen:aamoney:28,0";
+    const original = "gen:aamoney:23,0", first = "gen:aamoney:28,0", second = "gen:aamoney:30,0";
     const deps: StepFirstDeps = {
       taught: () => true, stepsOf: () => [], candidates: () => [], askable: () => true,
       target: s => s, targetOf: () => SKILL, prompt: id => question(id).prompt,
       independent: independentAttempt, right: a => a.credit === true, choice: id => question(id).type === "choice",
-      lessonExamples: () => strategy("spot_the_mistake").screens.map(sc => sc.instance!),
+      lessonExamples: () => lessonExposureIds(m,strategy("spot_the_mistake")),
+      exposureIds: questionExposureIds,
       detects: (a,id) => {
         const bug = problemOf(a.questionId)?.bugs.find(b => String(b.predict) === a.response)?.id;
         const p = problemOf(id); return !!bug && p!.bugs.some(b => b.id === bug && b.predict !== null && String(b.predict) !== p!.answer);
@@ -167,6 +189,9 @@ describe("money-totals replacements", () => {
       expect(evaluate([record(first,"1.5"),record(second,"4")])).toBe(false);
       expect(evaluate([record(first,"3"),record(first+":mc","4")])).toBe(false);
       expect(evaluate([record(first,"3"),record(strategy("spot_the_mistake").screens[0].instance!,"4")])).toBe(false);
+      expect(evaluate([record(first,"3"),record("gen:aamoney:43,0","4")])).toBe(false); // worked through aaways
+      const previouslyShown = records([record(original,"1",{response:wrong,credit:false}),record("gen:aaways:0,20","1.5"),record(first,"3"),record("gen:aamoney:43,0","4")]);
+      expect(verifiedArithmeticSupport(original,SKILL,previouslyShown,"0","2",{...deps,lessonExamples:()=>[]})).toBe(false);
     }
   });
 });
