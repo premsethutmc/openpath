@@ -194,11 +194,15 @@ export function synthesise(bp: Blueprint, blueprintVersion: string): Synthesised
     let chapterRecheck: Module["chapterRecheck"];
     if (bp.replaceTemplateChapter) {
       const before = new Set(base.chapter.flatMap(sc => sc.instance ? [exposureKey(sc.instance)] : []));
+      const chapterShown = new Set<string>();
       for (const sc of bp.chapter) {
         const p = sc.instance ? problemOf(sc.instance.replace(/:(mc|w)$/, "")) : null;
         if (sc.worked || !p || !poolFamilies(base).includes(p.family) || !selectable(sc.instance!)) throw new Error(`${LIBRARY_POLICY}: chapter: each screen needs its own question of the module`);
         const key = exposureKey(sc.instance!);
-        if (reserved.has(key) && !before.has(key)) throw new Error(`${LIBRARY_POLICY}: chapter: shown example repeats a reserved exposure`);
+        // A chapter may explain the same example across several screens. It still cannot borrow a question reserved
+        // for assessment or another strategy; only an example already introduced in this chapter can repeat here.
+        if (reserved.has(key) && !before.has(key) && !chapterShown.has(key)) throw new Error(`${LIBRARY_POLICY}: chapter: shown example repeats a reserved exposure`);
+        chapterShown.add(key);
         reserved.add(key);
       }
       const { guided, check } = bp.chapterRecheck!;

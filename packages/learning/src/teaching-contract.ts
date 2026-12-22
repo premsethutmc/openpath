@@ -19,6 +19,7 @@ import { methodCompatibility } from "./method-alignment";
 import { moduleFor, question, type Module, type Screen, type Strategy } from "./content";
 import { explainStep, exposureKey, FAMILIES, gradeOfQuestion, inPool, parseProblem, phaseOf, problemKeyOf, problemOf, show, type Problem } from "./families";
 import scopeData from "../../../content/learning/showcase-grade10.v1.json";
+import { moneyTotalsWorkingProblems } from "./money-totals-working";
 import grade7ScopeData from "../../../content/learning/teaching-scope-grade7.v1.json";
 import grade5ScopeData from "../../../content/learning/teaching-scope-grade5.v1.json";
 import grade8ScopeData from "../../../content/learning/teaching-scope-grade8.v1.json";
@@ -177,7 +178,8 @@ export function lessonScreens(module: Module): { screen: Screen; strategy: Strat
   });
   const seen = new Set<string>();
   // grade7-lessons@1: a Grade 7 lesson also checks (and shows) the sections for the module's other families
-  const chapter = WHOLE_CHAPTER.has(module.competency) ? module.chapter : module.chapter.slice(0, 1);
+  const checkedChapter = module.chapterRecheck && module.chapter.some(sc => sc.working?.lesson === "chapter");
+  const chapter = WHOLE_CHAPTER.has(module.competency) || checkedChapter ? module.chapter : module.chapter.slice(0, 1);
   return [...chapter.map((screen) => ({ screen, strategy: null as Strategy | null })), ...scoped.flatMap((s) => s.screens.map((screen) => ({ screen, strategy: s })))].filter(({ screen }) => {
     if (!screen) return false;
     const key = JSON.stringify([screen.title, screen.text, screen.math, screen.widget]);
@@ -252,7 +254,10 @@ export function lessonBlocks(module: Module, practiceIds: string[] = [], grade: 
     const ownTip = ownExample?.bugs.find((b) => b.says === screen.tip);
     const replacement = ownTip && primaryExample ? problemOf(primaryExample) : null;
     const useOwnExample = ownTip && replacement && !replacement.bugs.some((b) => b.id === ownTip.id);
-    const instanceId = opening && !contractLesson && primaryExample && !useOwnExample
+    // An authored chapter with its own rechecks binds every screen to its own example. Substituting only the question
+    // would leave its words, checked working and picture describing the original collection.
+    const fixedChapter = !!module.chapterRecheck && !!screen.instance && screen.working?.lesson === "chapter";
+    const instanceId = opening && !contractLesson && !fixedChapter && primaryExample && !useOwnExample
       ? primaryExample : screen.instance ?? (isChapter ? primaryExample ?? null : null);
     const p = instanceId ? problemOf(instanceId) : null;
     const family = p ? FAMILIES.get(p.family) : undefined;
@@ -306,13 +311,15 @@ export function lessonBlocks(module: Module, practiceIds: string[] = [], grade: 
     // recurring-working@1: a section that shows the family's written working is its worked solution only when the family's
     // exact check passes for the whole lesson AND the screens show exactly the checked lines. Separate from where the text
     // came from (textFrom) and from any arithmetic found in the text: provenance never stands in for this check.
-    const moneyWorking = module.competency === "MATH.measurement.money-change" && !!strategy && MONEY_CHANGE_WORKING.has(strategy.id);
+    const totalsWorking = module.competency === "MATH.measurement.money-totals" && !!module.chapterRecheck &&
+      (!strategy || ["chapter", "check_what_it_uses", "spot_the_mistake"].includes(strategy.id));
+    const moneyWorking = totalsWorking || (module.competency === "MATH.measurement.money-change" && !!strategy && MONEY_CHANGE_WORKING.has(strategy.id));
     if ((screen.working || moneyWorking) && p && family) {
-      const problems = workingProblems(screen, strategy, p);
+      const problems = workingProblems(screen, strategy ?? (module.chapterRecheck ? chapterExplanation(module) : null), p);
       if (problems.length) { violations.push("working-unchecked"); review.push(...problems.map((x) => `working: ${x}`)); worked = null; }
       else {
         const lines = screen.math!.slice(1);
-        worked = { question: question(p.id).prompt, steps: lines.map((expression, k) => ({ expression, explanation: screen.why?.[k] ?? "" })), verified: true, source: "working" };
+        worked = { question: totalsWorking ? screen.math![0] : question(p.id).prompt, steps: lines.map((expression, k) => ({ expression, explanation: screen.why?.[k] ?? "" })), verified: true, source: "working" };
         verified.push(...lines.map((l) => `checked exactly: ${l}`));
         review.push(...(screen.why ?? []));
       }
@@ -346,7 +353,8 @@ export function lessonBlocks(module: Module, practiceIds: string[] = [], grade: 
     const exempt = EXEMPTIONS.entries.filter((e) => e.competency === module.competency && e.title === screen.title && violations.includes(e.rule)).map(({ rule, reason }) => ({ rule, reason }));
     // grade7-lessons@1: a worked question shows its own options, and its own figure when the section draws nothing else
     const q = p ? question(p.id) : null;
-    if (worked && q?.options?.length) worked = { ...worked, options: q.options };
+    // The second equivalent-money screen totals the chosen collection; its question asks for rupees, not an option.
+    if (worked && q?.options?.length && !(totalsWorking && p?.family === "aaways" && screen.working?.part === 4)) worked = { ...worked, options: q.options };
     // grade8-fix-platform: words that say "the histogram / pie chart / table shows" are about the question's own picture: when
     // the section would draw a picture of another kind (a table under "The histogram shows"), the question's figure is drawn
     const said = namedPictures([...screen.text, ...(screen.math ?? []), worked?.question ?? ""]);
@@ -513,6 +521,8 @@ function moneyChangeWorkingProblems(screen: Screen, strategy: Strategy, p: Probl
  *  whether the screens show exactly the checked lines with a reason for each. Empty: complete and checked. */
 export function workingProblems(screen: Screen, strategy: Strategy | null, p: Problem): string[] {
   if (p.family === "abchange" && strategy && MONEY_CHANGE_WORKING.has(strategy.id)) return moneyChangeWorkingProblems(screen, strategy, p);
+  if (p.competency === "MATH.measurement.money-totals" && strategy && ["chapter", "check_what_it_uses", "spot_the_mistake"].includes(strategy.id))
+    return moneyTotalsWorkingProblems(screen, strategy, p);
   const family = FAMILIES.get(p.family);
   const w = screen.working;
   if (!w || !family?.teach?.working) return ["no written working for this family"];
