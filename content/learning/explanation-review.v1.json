@@ -48865,6 +48865,22 @@
      "reviewer": "Claude",
      "reviewedAt": "2026-12-20T22:12:50.658Z",
      "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH"
+    },
+    {
+     "contentHash": "sha256:c326376735e86befcbda3183226e81ced46b68d3dcf0d2378b2c9993784b8adb",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-22T06:03:44.002Z",
+      "note": "content changed: the decision on sha256:42c58cbef50d (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:42c58cbef50d01e9188c35ad896fe0f1a54bcf8a0547380ae35457a531542a45"
     }
    ]
   },
@@ -48932,6 +48948,22 @@
      "reviewer": "Claude",
      "reviewedAt": "2026-12-20T22:12:52.971Z",
      "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH"
+    },
+    {
+     "contentHash": "sha256:9ff57a79f985ce4be11cc222aa440b34c2d0ea94cbbc30fa3601fe679f2a44b6",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-22T06:03:44.001Z",
+      "note": "content changed: the decision on sha256:bd7ab5265212 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:bd7ab5265212f2aeb3f2b0d50ea82b310428f56ac59147bfc840bd1aa99c162b"
     }
    ]
   },
@@ -49049,6 +49081,22 @@
      "reviewer": "Claude",
      "reviewedAt": "2026-12-20T22:12:57.248Z",
      "reviewerSession": "session_014AeEbTLmFLjsVHRvfS9fSH"
+    },
+    {
+     "contentHash": "sha256:aad66d0c7955ff762f33691e3ea8eaeeb57eb011b9dd4707f44a525e8b03a1c5",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-22T06:03:44.001Z",
+      "note": "content changed: the decision on sha256:51f2e7753986 (revision_required) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:51f2e77539866b224ff58ba553e14864c2e3bfc72741dc84ec03c86509eb034f"
     }
    ]
   },
