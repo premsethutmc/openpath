@@ -50,9 +50,26 @@ The existing lesson assembler now retains all screens of a checked chapter and t
 
 Tests include independent literal expected workings and mutations that remove a step, change a collection without changing its sum, omit a repeated coin, confuse coins with rupees, count starting money as added money, start from the smaller price, remove a jump, reuse an exposure, draw from retention, collide an error prediction with the correct answer, remove a working marker or shrink the money labels. Browser tests reveal every worked step at 320px and 393px and check actual drawn values and overflow.
 
-Local validation: 26 focused tests pass, including real guided/check replacement selection, diagnosis of both errors, two fresh unaided repair checks and independent negative controls. Two browser tests pass at 320px and 393px in a real demonstration build without an approval fixture. Each new picture label remains at least 12px after scaling. The assembled chapter retains all six examples when candidates are reordered and at Grades 1, 2 and 3.
+Local validation on source `705a4128f2340ff96b6d9c9b3058e4379c002ac7`:
 
-Full regeneration, typechecking, the broader suites and the matched Class 10 rehearsal remain separate gates. Local large concurrent runs were interrupted by the environment's memory limit; interrupted runs are not passing evidence. Remaining results belong to the final generated head, not merely this source commit.
+- 26 focused tests pass, including the actual guided/check selectors, diagnosis of both errors, two fresh unaided repair checks and independent negative controls.
+- The combined money/teaching-contract run passes 62 tests; the existing repair-evidence suite passes 11.
+- Two browser tests pass at 320px and 393px on the updated source in a real demonstration build without an approval fixture. Each new picture label remains at least 12px after scaling.
+- All six chapter examples remain bound to their own questions when candidates are reordered and at Grades 1, 2 and 3.
+- All 19 owner-page and shared-picture-engine tests pass. The frontend and English TypeScript projects pass.
+- The selector boundary passes with 23 registered readers and no offline-research or test imports. The new helper only records exposure; it does not serve questions or grant credit.
+
+The full learning run found a stale grader-input manifest before regeneration and the new pool reader missing from the selector inventory. The inventory declaration was added and its boundary check passed; recheck the regenerated grader manifest. The 3 GB local maths integration typecheck exhausted its heap. Earlier large concurrent runs also hit the environment's memory limit; interrupted runs are not passing evidence.
+
+The workspace then went offline, interrupting both matched Class 10 rehearsals and the full learning suite. No completed matched-rehearsal result, zero-regression claim or full-suite pass is recorded. Final-head maths integration typechecking, full CI and a complete matched current-main/candidate rehearsal remain gates. Rehearse both sides with `--class 10 --per-skill 14 --seed 2026 --jobs 1`, preserving cohort `independent-workers@2`, scoring `recovery-outcome@2`, the eight-question budget and all 1,051 question/slip identities. Compare each pair for lost timely successes, new referrals and longer unsuccessful routes; do not substitute aggregate counts or historical reports for this comparison.
+
+Remote generation and recertification passed in [run 50980988992](https://github.com/premsethutmc/openpath/actions/runs/50980988992), producing `d679bbf5683704e258a5a0a03225f68f9e657836`. A semantic comparison against the base confirms that only the money-totals module changed; every historical revision is unchanged; exactly these three pending revisions supersede their rejected predecessors; and the protected strategies, reviews and question inventories are identical. The grader bundle and manifest were refreshed. This is not a full-suite pass or a completed recovery rehearsal.
+
+| Replacement | New content hash |
+|---|---|
+| `chapter` | `sha256:c326376735e86befcbda3183226e81ced46b68d3dcf0d2378b2c9993784b8adb` |
+| `check_what_it_uses` | `sha256:9ff57a79f985ce4be11cc222aa440b34c2d0ea94cbbc30fa3601fe679f2a44b6` |
+| `spot_the_mistake` | `sha256:aad66d0c7955ff762f33691e3ea8eaeeb57eb011b9dd4707f44a525e8b03a1c5` |
 
 The new producer is Codex. Run attribution on the final committed head before assigning reviewer eligibility: preserve every previous contributor and flag mixed or unresolved lineage rather than attributing the whole history to the latest writer. Codex must not approve this implementation.
 
