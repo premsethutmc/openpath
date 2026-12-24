@@ -6,6 +6,408 @@
  "blueprints": [
   {
    "extendsTemplate": true,
+   "competency": "MATH.measurement.money-totals",
+   "title": "Adding up coins and notes",
+   "family": "aamoney",
+   "seed": [
+    42,
+    0
+   ],
+   "author": "Codex (AI-assisted; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "replaceTemplateChapter": true,
+   "chapterRecheck": {
+    "guided": "gen:aamoney:8,0",
+    "check": "gen:aamoney:5,0"
+   },
+   "chapter": [
+    {
+     "title": "Add the values",
+     "text": [
+      "Each coin is worth ₹2. Add each coin once.",
+      "There are 3 coins. Their total value is ₹6."
+     ],
+     "math": [
+      "How much money is in the picture altogether, in rupees?",
+      "₹0 + ₹2 = ₹2",
+      "₹2 + ₹2 = ₹4",
+      "₹4 + ₹2 = ₹6"
+     ],
+     "why": [
+      "Start with no money. Add the first coin.",
+      "Keep the total so far. Add the next coin.",
+      "Add the last coin. All three coins are now counted."
+     ],
+     "role": "concept",
+     "instance": "gen:aamoney:42,0",
+     "working": {
+      "lesson": "chapter",
+      "part": 0
+     },
+     "widget": {
+      "type": "coins",
+      "items": [
+       2,
+       2,
+       2
+      ],
+      "fontSize": 22
+     }
+    },
+    {
+     "title": "Make ten rupees",
+     "text": [
+      "Add ₹2 each time. Count the coins as you go.",
+      "The rupees tell us when to stop. The coin count tells us the answer."
+     ],
+     "math": [
+      "How many ₹2 coins make ₹10?",
+      "Coin 1: ₹0 + ₹2 = ₹2",
+      "Coin 2: ₹2 + ₹2 = ₹4",
+      "Coin 3: ₹4 + ₹2 = ₹6",
+      "Coin 4: ₹6 + ₹2 = ₹8",
+      "Coin 5: ₹8 + ₹2 = ₹10",
+      "5 ₹2 coins make ₹10."
+     ],
+     "why": [
+      "One coin gives ₹2.",
+      "Two coins give ₹4.",
+      "Three coins give ₹6.",
+      "Four coins give ₹8.",
+      "Five coins reach ₹10, so stop.",
+      "The question asks how many coins. We used five."
+     ],
+     "role": "worked-example",
+     "instance": "gen:aamake:10,0,1",
+     "working": {
+      "lesson": "chapter",
+      "part": 1
+     },
+     "widget": {
+      "type": "coins",
+      "items": [
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "fontSize": 22
+     }
+    },
+    {
+     "title": "Start with money already given",
+     "text": [
+      "The ₹10 coin is already given. Add ₹2 coins until you reach ₹18.",
+      "Count only the ₹2 coins you add."
+     ],
+     "math": [
+      "Divya has to pay ₹18. Divya gives one ₹10 coin and then some ₹2 coins. How many ₹2 coins does Divya give?",
+      "Start with ₹10.",
+      "Coin 1: ₹10 + ₹2 = ₹12",
+      "Coin 2: ₹12 + ₹2 = ₹14",
+      "Coin 3: ₹14 + ₹2 = ₹16",
+      "Coin 4: ₹16 + ₹2 = ₹18",
+      "4 ₹2 coins were added."
+     ],
+     "why": [
+      "The first coin has already paid ₹10.",
+      "The first added coin takes us to ₹12.",
+      "The second added coin takes us to ₹14.",
+      "The third added coin takes us to ₹16.",
+      "The fourth added coin reaches ₹18, so stop.",
+      "The starting ₹10 coin is not an added ₹2 coin."
+     ],
+     "role": "worked-example",
+     "instance": "gen:aamake:18,1,1",
+     "working": {
+      "lesson": "chapter",
+      "part": 2
+     },
+     "widget": {
+      "type": "coins",
+      "items": [
+       10,
+       2,
+       2,
+       2,
+       2
+      ],
+      "fontSize": 22
+     }
+    },
+    {
+     "title": "One way to make sixteen",
+     "text": [
+      "Read the value of each coin. Add them one at a time."
+     ],
+     "math": [
+      "Karthik makes ₹16 with the money in the picture: ₹5 + ₹5 + ₹2 + ₹2 + ₹2. Which of these is another way to make exactly ₹16?",
+      "₹0 + ₹5 = ₹5",
+      "₹5 + ₹5 = ₹10",
+      "₹10 + ₹2 = ₹12",
+      "₹12 + ₹2 = ₹14",
+      "₹14 + ₹2 = ₹16",
+      "This collection makes ₹16."
+     ],
+     "why": [
+      "Start with the first ₹5 coin.",
+      "Add the second ₹5 coin.",
+      "Add the first ₹2 coin.",
+      "Add the next ₹2 coin.",
+      "Add the last ₹2 coin.",
+      "All five coins have been added."
+     ],
+     "role": "worked-example",
+     "instance": "gen:aaways:0,20",
+     "working": {
+      "lesson": "chapter",
+      "part": 3
+     },
+     "widget": {
+      "type": "coins",
+      "items": [
+       5,
+       5,
+       2,
+       2,
+       2
+      ],
+      "fontSize": 22
+     }
+    },
+    {
+     "title": "Another way to make sixteen",
+     "text": [
+      "Now add the coins in the other picture.",
+      "The two pictures show different coins. Both collections are worth ₹16."
+     ],
+     "math": [
+      "How much is ₹5 + ₹5 + ₹5 + ₹1 altogether?",
+      "₹0 + ₹5 = ₹5",
+      "₹5 + ₹5 = ₹10",
+      "₹10 + ₹5 = ₹15",
+      "₹15 + ₹1 = ₹16",
+      "This collection makes ₹16."
+     ],
+     "why": [
+      "Start with the first ₹5 coin.",
+      "Add the second ₹5 coin.",
+      "Add the third ₹5 coin.",
+      "Add the last ₹1 coin.",
+      "Four coins and five coins can make the same amount."
+     ],
+     "role": "worked-example",
+     "instance": "gen:aaways:0,20",
+     "working": {
+      "lesson": "chapter",
+      "part": 4
+     },
+     "widget": {
+      "type": "coins",
+      "items": [
+       5,
+       5,
+       5,
+       1
+      ],
+      "fontSize": 22
+     }
+    },
+    {
+     "title": "Add two prices",
+     "text": [
+      "Start at the bigger price, ₹12. Count on seven more rupees.",
+      "Say the next number for each rupee. Do not count ₹12 as the first step."
+     ],
+     "math": [
+      "A pencil costs ₹7 and an eraser costs ₹12. How much do they cost together, in rupees?",
+      "Start at ₹12.",
+      "₹12 + ₹1 = ₹13",
+      "₹13 + ₹1 = ₹14",
+      "₹14 + ₹1 = ₹15",
+      "₹15 + ₹1 = ₹16",
+      "₹16 + ₹1 = ₹17",
+      "₹17 + ₹1 = ₹18",
+      "₹18 + ₹1 = ₹19",
+      "₹12 + ₹7 = ₹19"
+     ],
+     "why": [
+      "We already have the larger price.",
+      "One more rupee.",
+      "Two more rupees.",
+      "Three more rupees.",
+      "Four more rupees.",
+      "Five more rupees.",
+      "Six more rupees.",
+      "Seven more rupees. Stop here.",
+      "Buying both things means adding both prices."
+     ],
+     "role": "worked-example",
+     "instance": "gen:abcost:7,12,0",
+     "working": {
+      "lesson": "chapter",
+      "part": 5
+     },
+     "widget": {
+      "type": "numberline",
+      "from": 12,
+      "to": 19,
+      "step": 1,
+      "ticks": [
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19
+      ],
+      "jumps": [
+       [
+        12,
+        13
+       ],
+       [
+        13,
+        14
+       ],
+       [
+        14,
+        15
+       ],
+       [
+        15,
+        16
+       ],
+       [
+        16,
+        17
+       ],
+       [
+        17,
+        18
+       ],
+       [
+        18,
+        19
+       ]
+      ],
+      "jumpLabels": [
+       "+₹1",
+       "+₹1",
+       "+₹1",
+       "+₹1",
+       "+₹1",
+       "+₹1",
+       "+₹1"
+      ],
+      "fontSize": 24
+     }
+    }
+   ],
+   "strategies": [
+    {
+     "id": "check_what_it_uses",
+     "title": "Add one coin at a time",
+     "kind": "prerequisite",
+     "scope": {
+      "family": "aamoney"
+     },
+     "replaceTemplateStrategy": true,
+     "buildsOnPrerequisites": true,
+     "screens": [
+      {
+       "title": "Keep the total so far",
+       "text": [
+        "Start with ₹5. Add the ₹2 coin, then the ₹1 coin.",
+        "We have added every coin once. The total is ₹8."
+       ],
+       "math": [
+        "How much money is in the picture altogether, in rupees?",
+        "₹0 + ₹5 = ₹5",
+        "₹5 + ₹2 = ₹7",
+        "₹7 + ₹1 = ₹8"
+       ],
+       "why": [
+        "Start with the first coin.",
+        "Keep ₹5 and add ₹2.",
+        "Keep ₹7 and add the last ₹1."
+       ],
+       "role": "prerequisite",
+       "instance": "gen:aamoney:4,0",
+       "working": {
+        "lesson": "check_what_it_uses",
+        "part": 0
+       },
+       "widget": {
+        "type": "coins",
+        "items": [
+         5,
+         2,
+         1
+        ],
+        "fontSize": 22
+       }
+      }
+     ],
+     "guided": "gen:aamoney:10,0",
+     "check": "gen:aamoney:30,0"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "scope": {
+      "family": "aamoney"
+     },
+     "addresses": "count-coins",
+     "replaceTemplateStrategy": true,
+     "screens": [
+      {
+       "title": "Coins and rupees are different",
+       "text": [
+        "Ravi says, “3 coins, so ₹3.” He counted the coins. We need their values.",
+        "There are 3 coins. They are worth ₹13 altogether.",
+        "Stopping at ₹12 leaves out the last ₹1 coin."
+       ],
+       "math": [
+        "How much money is in the picture altogether, in rupees?",
+        "₹0 + ₹10 = ₹10",
+        "₹10 + ₹2 = ₹12",
+        "₹12 + ₹1 = ₹13"
+       ],
+       "why": [
+        "The first coin is worth ₹10, not ₹1.",
+        "Add the value of the second coin.",
+        "Add the last coin too. Now every coin has been counted."
+       ],
+       "role": "misconception",
+       "instance": "gen:aamoney:36,0",
+       "working": {
+        "lesson": "spot_the_mistake",
+        "part": 0
+       },
+       "widget": {
+        "type": "coins",
+        "items": [
+         10,
+         2,
+         1
+        ],
+        "fontSize": 22
+       }
+      }
+     ],
+     "guided": "gen:aamoney:16,0",
+     "check": "gen:aamoney:28,0"
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
    "competency": "MATH.measurement.money-change",
    "title": "Finding the change",
    "family": "abchange",

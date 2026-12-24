@@ -50,7 +50,11 @@ export const REGISTERED_SELECTORS = ["frontend/src/curriculum/TeachingContent.ts
       // taught.ts: added in a reviewed change (taught@1). hasSteps reads modulePhasePool (selectable() applied) for one purpose:
       // to see whether a skill has questions with typed steps, so "worked through together" can apply on the parent page. It
       // selects and serves no question.
-      "packages/learning/src/scenes.ts", "packages/learning/src/spec.ts", "packages/learning/src/step-help.ts", "packages/learning/src/taught.ts"];
+      "packages/learning/src/scenes.ts", "packages/learning/src/spec.ts", "packages/learning/src/step-help.ts", "packages/learning/src/taught.ts",
+      // teaching-exposure.ts reads the money-total pool only to mark already shown coin collections as exposures,
+      // including the same collection printed by another family. It never selects or serves a question, creates an
+      // attempt or grants credit. Live follow-ups still pass the existing selectable(), grade and phase gates.
+      "packages/learning/src/teaching-exposure.ts"];
 
 export const SOURCE_ROOTS = ["packages/learning/src", "packages/mathematics/src", "frontend/src"];
 const SELECTORS = new Set(["pool", "phasePool", "variantsOf", "modulePhasePool", "fromPool"]);

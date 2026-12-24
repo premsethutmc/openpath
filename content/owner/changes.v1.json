@@ -3,6 +3,22 @@
  "note": "The owner's record of what changed and where to see it. Every pull request that changes what a learner or the owner sees adds one entry at the top: the date, what changed in plain words, and links to the exact place to look. Shown at /owner/#changes.",
  "entries": [
   {
+   "date": "2026-12-22",
+   "status": "waiting for approval",
+   "title": "Money totals: show every addition",
+   "what": "Three replacement lessons show every running total, distinguish the value of money from the number of coins, and use fresh questions within ₹20. Making an amount counts the added coins, and adding two prices starts at the larger price. The approved number-line lesson is preserved. Replacements await independent review.",
+   "links": [
+    {
+     "label": "Money totals",
+     "href": "/year/#try-skill=MATH.measurement.money-totals"
+    },
+    {
+     "label": "Owner changes",
+     "href": "/owner/"
+    }
+   ]
+  },
+  {
    "date": "2026-12-21",
    "status": "waiting for approval",
    "title": "Making change: show both jumps",

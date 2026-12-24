@@ -26,8 +26,11 @@ test("the 16 targeted explanations: correct teaching kept, no claim about the le
   const found = modules.flatMap((m) => m.strategies.filter((s) => s.addresses).map((s) => ({ m, s })));
   const countUp = found.filter(({ m, s }) => `${m.competency}#${s.id}` === COUNT_UP);
   assert.deepEqual(countUp.map(({ s }) => s.addresses), ["stopped-at-ten"]);
-  assert.deepEqual(found.filter(x => !countUp.includes(x)).map(x => x.s.id).sort(), [...SIXTEEN, ...REVIEWED_TOPIC_LESSONS].sort(), "every targeted explanation is accounted for");
-  for (const { m, s } of found.filter(x => countUp.includes(x) || REVIEWED_TOPIC_LESSONS.includes(x.s.id))) {
+  const countCoins = found.filter(({ m, s }) => m.competency === "MATH.measurement.money-totals" && s.id === "spot_the_mistake");
+  assert.deepEqual(countCoins.map(({ s }) => s.addresses), ["count-coins"]);
+  const moneyLessons = [...countUp, ...countCoins];
+  assert.deepEqual(found.filter(x => !moneyLessons.includes(x)).map(x => x.s.id).sort(), [...SIXTEEN, ...REVIEWED_TOPIC_LESSONS].sort(), "every targeted explanation is accounted for");
+  for (const { m, s } of found.filter(x => moneyLessons.includes(x) || REVIEWED_TOPIC_LESSONS.includes(x.s.id))) {
     const entry = explanationRegistry().entries.find(e => e.competency === m.competency && e.strategy === s.id);
     const revision = entry?.revisions.find(r => r.contentHash === contentHash(m.competency, s));
     // registered; an approval of it is a genuine independent one (the reviewer did not write it)

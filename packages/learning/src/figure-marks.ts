@@ -472,6 +472,7 @@ export function figureDraw(v: V): FigureDrawing {
     case "numberline": {
       const from = num(v.from);
       const to = num(v.to, from + 10);
+      const fontSize = Math.max(12, Math.min(28, num(v.fontSize, 12)));
       const span = Math.max(1, to - from);
       const step = num(v.step, span <= 20 ? 1 : Math.ceil(span / 10));
       const X = (n: number) => 20 + ((n - from) / span) * 360;
@@ -481,14 +482,14 @@ export function figureDraw(v: V): FigureDrawing {
       if (!ticks.length) for (let n = from; n <= to + 1e-9; n += step) regularTicks.push(n);
       for (const n of ticks.length ? ticks : regularTicks) {
         out.push(mk("line", { x1: X(n), y1: 54, x2: X(n), y2: 66, stroke: INK }));
-        out.push(mk("text", { x: X(n), y: 84, fontSize: 12, textAnchor: "middle", fill: INK }, num(v.unknown, NaN) === n ? "?" : minus(Math.round(n * 100) / 100)));
+        out.push(mk("text", { x: X(n), y: 84, fontSize, textAnchor: "middle", fill: INK }, num(v.unknown, NaN) === n ? "?" : minus(Math.round(n * 100) / 100)));
       }
       for (const m of arr<number>(v.marks)) out.push(mk("circle", { cx: X(m), cy: 60, r: 6, fill: ACC }));
       arr<[number, number]>(v.jumps).forEach(([a, b], i) => {
         const mid = (X(a) + X(b)) / 2;
         out.push(mk("path", { d: `M ${X(a)} 54 Q ${mid} 14 ${X(b)} 54`, fill: "none", stroke: ACC, strokeWidth: 2, markerEnd: "" }));
         const label = arr<string>(v.jumpLabels)[i];
-        if (label) out.push(mk("text", { x: mid, y: 25, fontSize: 15, textAnchor: "middle", fill: INK }, label));
+        if (label) out.push(mk("text", { x: mid, y: 25, fontSize: v.fontSize === undefined ? 15 : fontSize, textAnchor: "middle", fill: INK }, label));
       });
       arr<Iv>(v.intervals).forEach((iv) => {
         const x0 = iv.lo === null ? 10 : X(iv.lo);
@@ -527,15 +528,16 @@ export function figureDraw(v: V): FigureDrawing {
       return null;
     case "coins": {
       const items = arr<number>(v.items);
+      const fontSize = Math.max(12, Math.min(28, num(v.fontSize, 16)));
       let x = 6;
       const out: Mark[] = [];
       items.forEach((c) => {
         if (c >= 10 && c !== 10 && c !== 20) {
           // a note
-          out.push(mk("rect", { x: x, y: 14, width: 86, height: 44, rx: 4, fill: SOFT, stroke: INK }), mk("text", { x: x + 43, y: 42, fontSize: 16, textAnchor: "middle", fill: INK }, `₹${c}`));
+          out.push(mk("rect", { x: x, y: 14, width: 86, height: 44, rx: 4, fill: SOFT, stroke: INK }), mk("text", { x: x + 43, y: 42, fontSize, textAnchor: "middle", fill: INK }, `₹${c}`));
           x += 94;
         } else {
-          out.push(mk("circle", { cx: x + 26, cy: 36, r: 24, fill: "#f3e3a6", stroke: INK }), mk("text", { x: x + 26, y: 42, fontSize: 16, textAnchor: "middle", fill: INK }, `₹${c}`));
+          out.push(mk("circle", { cx: x + 26, cy: 36, r: 24, fill: "#f3e3a6", stroke: INK }), mk("text", { x: x + 26, y: 42, fontSize, textAnchor: "middle", fill: INK }, `₹${c}`));
           x += 58;
         }
       });

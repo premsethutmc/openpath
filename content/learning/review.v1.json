@@ -53140,7 +53140,7 @@
    "competency": "MATH.measurement.money-totals",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "26746c88",
+   "contentHash": "27847017",
    "state": "draft",
    "history": [
     {
@@ -53189,6 +53189,14 @@
      "role": "engineer",
      "at": "2026-11-27T04:08:05.824Z",
      "contentHash": "26746c88",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-22T06:01:30.748Z",
+     "contentHash": "27847017",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
