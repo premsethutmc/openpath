@@ -91,6 +91,15 @@ test("C' no quoted question in any 'spot the mistake' explanation is cut off (th
       if (!quoted) continue;
       const prompt = problemOf(s.screens[0].instance!)?.prompt;
       if (!prompt) continue;
+      // This worked mistake deliberately quotes Ravi's incorrect response, not a truncated question.
+      // Check both the response and the separately displayed full question.
+      if (m.competency === "MATH.measurement.money-totals" && s.screens[0].instance === "gen:aamoney:36,0") {
+        assert.equal(quoted, "3 coins, so ₹3.");
+        assert.equal(s.screens[0].math?.[0], prompt);
+        assert.equal(Number(problemOf(s.screens[0].instance!)?.answer), 13);
+        n++;
+        continue;
+      }
       // the quoted question is the question's own prompt, or that prompt without a final note in brackets ("(A fraction is fine.)")
       assert.ok(quoted === prompt || (prompt.startsWith(quoted) && /^ \((?:[^()]|\([^()]*\))*[.!?]\)$/.test(prompt.slice(quoted.length))), `${m.competency}: quoted “${quoted}” is not the question “${prompt}”`);
       n++;
