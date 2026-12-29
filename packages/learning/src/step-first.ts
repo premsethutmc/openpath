@@ -143,8 +143,11 @@ export function gapCandidates(steps: readonly Pick<Step, "op" | "inputs" | "valu
     const g = stepGap(s, taught);
     if (!g || out.some((c) => c.key === g.key) || (g.skill === MT && out.filter((c) => c.skill === MT).length >= FACT_KEYS)) continue;
     const n = nums(s)!;
-    // decimal-quotient@1: probed with the whole-number division that has the same result (2 ÷ 9 for 1 ÷ 4.5)
-    const same = unendingDecimalDivision(s) ? sameDivision(n[2]) : null;
+    // Exact, non-whole fraction quotients also need a division, not a multiplication
+    // question whose simplification happens to contain a division. Where possible,
+    // use a whole-number division with the same rational result.
+    const same = g.key === "FR:divide" && s.op === "divide" && n[0] > 0 && n[1] > 0 && !ends(n[2])
+      ? sameDivision(n[2]) : null;
     out.push({ ...g, size: Math.max(Math.abs(n[0]), Math.abs(n[1])), whole: s.op === "divide" && wholeDivision(n), ends: ends(n[2]), ...(s.op === "divide" && wholeDivision(n) ? { at: [n[0], n[1]] as [number, number] } : same ? { at: same } : {}), ...(g.skill === MT ? { fact: factOf(n) } : {}) });
   }
   const rank = (c: Candidate) => { const i = RANK.indexOf(c.skill); return i < 0 ? RANK.length : i; };
@@ -446,7 +449,17 @@ export function divisionProbes(a: number, b: number): string[] {
   const add = (x: number, y: number) => { if (y >= 2 && y <= WDIVF.b && x >= 1 && x <= WDIVF.a && x > y === a > b && x % y !== 0 && !ends(x / y) && !out.includes(`gen:wdivf:${x},${y}`)) out.push(`gen:wdivf:${x},${y}`); };
   add(a, b);
   for (let k = 1; k <= 12; k++) { add(a + k, b); add(a - k, b); }
-  for (let k = 1; k <= 6; k++) for (const y of [b + k, b - k]) for (let x = a; x <= a + y; x++) add(x, y);
+  for (let k = 1; k <= 6; k++) for (const y of [b + k, b - k]) if (y >= 2 && y <= WDIVF.b) for (let j = 0; j <= y; j++) add(a + j, y);
+  // A valid division can have operands beyond wdivf's admitted domain (e.g.
+  // 21054 ÷ 7). Use a smaller non-terminating division on the same side of 1
+  // instead of falling through to an unrelated fraction multiplication.
+  if (!out.length) {
+    const y0 = Math.max(2, Math.min(b, WDIVF.b));
+    for (let k = 0; k <= 6; k++) for (const y of [y0 + k, y0 - k]) {
+      const x0 = a > b ? Math.max(y + 1, Math.min(a, WDIVF.a)) : Math.min(a, y - 1);
+      for (let j = 0; j <= 12; j++) { add(x0 - j, y); add(x0 + j, y); }
+    }
+  }
   return out.slice(0, 30);
 }
 /** a plain times-table fact in the prompt ("4 × 7 = ?"), not a missing number or a fact built from others */

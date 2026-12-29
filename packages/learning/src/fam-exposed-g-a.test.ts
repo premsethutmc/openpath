@@ -105,9 +105,11 @@ describe("amcube and ammodel: the radius before the parts", () => {
     // 11 × 7 = 77, 77 × 7 = 539, over 6; 343 + 539/6 = 2058/6 + 539/6 = 2597/6
     const q = "gen:amcube:0,1,7,1,0";
     expect(norm(problemOf(q)!.answer)).toBe("2597/6");
-    expect(ids(q)).toEqual(["x-a2", "x-a3", "cube", "x-r2", "x-part-c1", "x-part-m1", "x-part-m2", "part", "total"]);
+    expect(ids(q)).toEqual(["x-a2", "x-a3", "cube", "x-r2", "x-part-c1", "x-part-m1", "x-part-m2", "x-part-f", "part", "total"]);
     expect(ops(q)["x-r2"]).toEqual(["multiply", 3.5, 2, 7, DEC_PROD]);
     expect(ops(q)["x-part-m2"]).toEqual(["multiply", 77, 7, 539, MMUL]);
+    expect(ops(q)["x-part-f"].slice(0, 4)).toEqual(["divide", 539, 6, 539 / 6]);
+    expect(explainStep(problemOf(q)!, problemOf(q)!.steps.find(s => s.id === "x-part-f")!)).toContain("539 ÷ 6 = 539/6");
     explained(q);
     stepsHold("amcube");
   });
@@ -126,7 +128,7 @@ describe("amcube and ammodel: the radius before the parts", () => {
     // bowl of radius 3.5: 3.5 × 2 = 7 halves; 2/3 × 22/7 × (7/2)³ = 539/6
     const b = "gen:ammodel:1,1,0,0";
     expect(norm(problemOf(b)!.answer)).toBe("539/6");
-    expect(ids(b)).toEqual(["model", "x-r2", "x-p0-c1", "x-p0-m1", "x-p0-m2", "p0", "total"]);
+    expect(ids(b)).toEqual(["model", "x-r2", "x-p0-c1", "x-p0-m1", "x-p0-m2", "x-p0-f", "p0", "total"]);
     expect(ops(b)["x-r2"]).toEqual(["multiply", 3.5, 2, 7, DEC_PROD]);
     for (const x of [q, t, b]) explained(x);
     stepsHold("ammodel");
