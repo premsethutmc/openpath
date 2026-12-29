@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { explainStep, problemOf } from "./families";
-import { divisionProbes, gapCandidates } from "./step-first";
+import { divisionProbes, finalFractionSumSlip, gapCandidates } from "./step-first";
 import { rehearsingClass, rehearse, slipById } from "./lab/rehearsal";
 import { fittingSkills, scoreRecovery } from "../scripts/class10-rehearsal-score";
 import { recovery } from "./intervention";
@@ -85,3 +85,21 @@ test("the frustum and geometric-series paths expose and repair the actual divisi
     expect(terminal.repaired).toBe(FR);
   }
 }, 180_000);
+
+test("a final fraction-addition mistake keeps its discriminating probe ahead of the new division", () => {
+  const qid = "gen:amcube:0,1,24,1,0", p = problemOf(qid)!;
+  // 24³ + 539/6 = 83483/6; adding the numerators and denominators gives 14363/7.
+  expect(p.answer).toBe("83483/6");
+  expect(finalFractionSumSlip("14363/7", p.steps)).toBe(true);
+  expect(finalFractionSumSlip("83483/6", p.steps)).toBe(false);
+  expect(finalFractionSumSlip("17488", p.steps)).toBe(false);
+  expect(finalFractionSumSlip("14363/7", p.steps.slice(0,-1))).toBe(false);
+  rehearsingClass(10);
+  const slip = slipById("topsBottoms");
+  const { run } = rehearse(qid, slip, 60, {grade:10});
+  expect(run.rows[0].response).toBe("14363/7");
+  const score = scoreRecovery(run.rows, qid, slip, "tn", 10);
+  expect(score).toMatchObject({passed:true, returned:true, gapFound:true, rightTeaching:true, checked:true,
+    fittingLesson:"MATH.number.fraction-add", questionsToRecovery:8});
+  expect(run.rows.some(r => r.qid?.startsWith("gen:wdivf:"))).toBe(false);
+}, 120_000);

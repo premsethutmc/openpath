@@ -507,6 +507,31 @@ export function neighbourFacts([a, b]: [number, number]): string[] {
   return out.map((o, i) => ({ ...o, i })).sort((p, q) => p.rank - q.rank || p.i - q.i).map((o) => o.id);
 }
 
+/** A final fraction sum can itself account for the submitted wrong answer.
+ * Only nominate the addition probe when its declared operands reproduce the
+ * specific numerator-plus-numerator, denominator-plus-denominator result.
+ * This is a probe priority, never evidence of a diagnosed or repaired skill. */
+export function finalFractionSumSlip(submitted: string, steps: readonly Step[]): boolean {
+  const last = steps.at(-1);
+  const n = last && nums(last);
+  if (!last || last.op !== "add" || !n || n[0] < 0 || n[1] < 0) return false;
+  const [a, b, v] = n;
+  if (Math.abs(a + b - v) > 1e-9 * Math.max(1, v) || (isWhole(a) && isWhole(b))) return false;
+  const rational = (x: number): [number, number] | null =>
+    Number.isSafeInteger(x) ? [x, 1] : sameDivision(x);
+  const left = rational(a), right = rational(b);
+  if (!left || !right) return false;
+  const numerator = left[0] + right[0], denominator = left[1] + right[1];
+  if (!Number.isSafeInteger(numerator) || !Number.isSafeInteger(denominator)) return false;
+  const exactNumerator = left[0] * right[1] + right[0] * left[1];
+  const exactDenominator = left[1] * right[1];
+  if (!Number.isSafeInteger(exactNumerator) || !Number.isSafeInteger(exactDenominator)) return false;
+  const wrong = `${numerator}/${denominator}`;
+  return /^\s*\d+(?:\s*\/\s*[1-9]\d*)?\s*$/.test(submitted)
+    && !sameAnswer("exact", wrong, `${exactNumerator}/${exactDenominator}`)
+    && sameAnswer("exact", submitted, wrong);
+}
+
 /** step-first@1 for one problem after its first wrong try (see the header) */
 export function stepFirst(original: string, records: LearnerRecords, firstTryAt: string, d: StepFirstDeps, preferred?: Candidate, onlyPreferred = true): StepFirst {
   const base = original.replace(/:(mc|w)$/, "");
@@ -525,6 +550,17 @@ export function stepFirst(original: string, records: LearnerRecords, firstTryAt:
     const twoNegatives = normal.findIndex(c => c.key === "IM:multiply:2");
     if (twoNegatives >= 0 && mixed > twoNegatives)
       [normal[twoNegatives], normal[mixed]] = [normal[mixed], normal[twoNegatives]];
+  }
+  // Keep the existing order unless the submitted answer specifically matches
+  // the final fraction-add slip. An earlier newly-visible division should not
+  // consume a question before a much more discriminating addition probe.
+  const addition = normal.findIndex(c => c.key === "FR:add");
+  const division = normal.findIndex(c => c.key === "FR:divide");
+  const initial = records.attempts.find(a => a.at === firstTryAt && a.questionId === original && d.independent(a) && !d.right(a));
+  if (!preferred && !d.choice?.(original) && division >= 0 && addition > division && initial &&
+      finalFractionSumSlip(initial.response, d.stepsOf(base))) {
+    const [candidate] = normal.splice(addition, 1);
+    normal.splice(division, 0, candidate);
   }
   const cands = preferred ? [preferred, ...normal.filter(c => c.key !== preferred.key)] : normal;
   if (!cands.length) return null;
