@@ -818,7 +818,7 @@ Unsupported question type (0): .
 | airhomb: Area of a rhombus from its diagonals | `MATH.measurement.parallelogram-rhombus-area` | 300 | 0 | 28/74/198 | `884bf005` |
 | aitsa: Total surface area of a cuboid or cube | `MATH.measurement.surface-area-intro` | 300 | 0 | 8/47/245 | `a0e12b60` |
 | ailsa: Area of the four walls of a room (lateral surface area) | `MATH.measurement.surface-area-intro` | 300 | 0 | 59/144/97 | `84055a0a` |
-| aicylv: Volume of a cylinder | `MATH.measurement.cylinder` | 300 | 0 | 75/75/150 | `b32c5e10` |
+| aicylv: Volume of a cylinder | `MATH.measurement.cylinder` | 300 | 0 | 75/75/150 | `3f1b208d` |
 | aicyls: Curved and total surface area of a cylinder | `MATH.measurement.cylinder` | 300 | 0 | 75/75/150 | `30021d9b` |
 | aitrap: Area of a trapezium | `MATH.measurement.trapezium-area` | 400 | 0 | 106/194/100 | `003c2b49` |
 | ailshape: Area and perimeter of an L-shape | `MATH.measurement.trapezium-area` | 400 | 0 | 85/109/206 | `f7da4e8b` |
@@ -1028,8 +1028,8 @@ Unsupported question type (0): .
 | amcyc: Cyclic patterns in recurring decimals (sevenths and thirteenths) | `MATH.number.real-numbers` | 400 | 0 | 0/167/233 | `c7552215` |
 | amdec: A fraction as a terminating or recurring decimal | `MATH.number.real-numbers` | 88 | 0 | 6/36/46 | `c9b5be98` |
 | amrop: Operations on real numbers: adding and multiplying surds | `MATH.number.real-numbers` | 400 | 0 | 175/50/175 | `7888bd7a` |
-| amcube: Surface area and volume of a cube combined with a hemisphere or cylinder | `MATH.measurement.combined-solids` | 400 | 0 | 122/54/224 | `ade6cfa5` |
-| ammodel: Modelling real objects (tents, bowls, tanks, cones) as combinations of solids | `MATH.measurement.combined-solids` | 818 | 0 | 4/132/682 | `2c5936b6` |
+| amcube: Surface area and volume of a cube combined with a hemisphere or cylinder | `MATH.measurement.combined-solids` | 400 | 0 | 122/54/224 | `3108b791` |
+| ammodel: Modelling real objects (tents, bowls, tanks, cones) as combinations of solids | `MATH.measurement.combined-solids` | 818 | 0 | 4/132/682 | `187b3ff2` |
 | amcshape: Area and perimeter of composite shapes with semicircles, quadrants, triangles and trapeziums | `MATH.measurement.trapezium-area` | 450 | 0 | 90/180/180 | `715df9f8` |
 | ammidc: Using the converse of the midpoint theorem | `MATH.geometry.midpoint-theorem` | 400 | 0 | 134/266/0 | `b5d19f82` |
 | ampyrp: Surface area of pyramids with rectangular, triangular, hexagonal and other bases | `MATH.measurement.pyramids` | 400 | 0 | 100/100/200 | `6cf860ac` |

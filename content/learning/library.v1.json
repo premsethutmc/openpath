@@ -18241,6 +18241,7 @@
       "Multiply: 2 × 22 = 44",
       "Multiply: 44 × 7 = 308",
       "Multiply: 308 × 7 = 2156",
+      "Keep the exact fraction: 2156 ÷ 3 = 2156/3",
       "Hemisphere 2/3 πr³: 2156/3",
       "Total: 2156/3 = 2156/3"
      ]
@@ -54560,6 +54561,7 @@
      ],
      "math": [
       "A cylinder has a diameter of 28 cm and a height of 17 cm. Taking π = 22/7, find its volume, in cm³.",
+      "Radius = diameter ÷ 2 = 28 ÷ 2 = 14 cm",
       "Base area πr² = 22/7 × 14 × 14 = 616 cm²",
       "Volume = base area × height = 616 × 17 = 10472 cm³"
      ],
@@ -54625,6 +54627,7 @@
        ],
        "math": [
         "A cylinder has a diameter of 7 cm and a height of 18 cm. Taking π = 22/7, find its volume, in cm³.",
+        "Radius = diameter ÷ 2 = 7 ÷ 2 = 3.5 cm",
         "Base area πr² = 22/7 × 3.5 × 3.5 = 38.5 cm²",
         "Volume = base area × height = 38.5 × 18 = 693 cm³"
        ],

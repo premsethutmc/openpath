@@ -44436,6 +44436,22 @@
       "demonstration"
      ],
      "supersedes": "sha256:45257d20f3ae8e89d5180487090715d3a42cbee7b3379ba29eaaf7a133d1e4cd"
+    },
+    {
+     "contentHash": "sha256:aabf2ae0f3ffb43aae6fb20d9f1a82930b694d2c87337be31ea53a09d0d46102",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-29T15:42:19.563Z",
+      "note": "content changed: the decision on sha256:6b2886835b20 (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:6b2886835b201a0dff5242bd09ba7852404526d6a451d36c82827703c986f383"
     }
    ]
   },
@@ -45930,6 +45946,22 @@
       "reason": "history gives unknown author",
       "asOf": "37242f3420c422d97c05de2ed15b42eb92063b9c"
      }
+    },
+    {
+     "contentHash": "sha256:b42278728a44ef148683575492c3658c4e212f15dd5bb80bb49f0c53ea58a08c",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-29T15:42:19.893Z",
+      "note": "content changed: the decision on sha256:ace3a89e630b (pending_review) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:ace3a89e630bb7894689a4daa06ae93070a66364e10bc9fac9857ea6aa2d7b86"
     }
    ]
   },
@@ -46164,6 +46196,22 @@
       "author": "Claude",
       "digest": "sha256:b71343576021a409d32f1418fa4db46048d11fdb7e6720e5f6a0a629e209b44c"
      }
+    },
+    {
+     "contentHash": "sha256:9338f87be25c7798259fa8f80570e1c1200dbaf7d2fd615f283ae43dd67b466b",
+     "status": "pending_review",
+     "provenance": {
+      "source": "registry",
+      "by": "explanation-review sync",
+      "at": "2026-12-29T15:42:19.891Z",
+      "note": "content changed: the decision on sha256:f8b224d28302 (approved) no longer applies; review again"
+     },
+     "reviewerRole": "none",
+     "knownIssues": [],
+     "scope": [
+      "demonstration"
+     ],
+     "supersedes": "sha256:f8b224d283026010723184a6f1cbfdc0ca8083598453c82852483d16e3c5ca48"
     }
    ]
   },
