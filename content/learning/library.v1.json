@@ -13461,7 +13461,9 @@
      "math": [
       "If (x/3 + 1, y − 2/3) = (5/3, −20/3), find x and y. Write the answer as (x, y).",
       "Equal ordered pairs: equate the first entries and the second entries: two equations, one in each unknown",
+      "5/3 − 1 = 2/3",
       "x = 3 × (2/3) = 2",
+      "−20/3 − (−2/3) = −6",
       "Solving gives (x, y) = (2, −6)"
      ]
     }
@@ -17792,6 +17794,8 @@
      "text": [
       "The solution is the one pair (x, y) that makes both equations true: the point where the two lines cross."
      ],
+     "role": "worked-example",
+     "instance": "gen:alsys:2,-3,2,3,-1,1",
      "math": [
       "Solve the pair of equations 2x − 3y = −5 and 2x + 3y = 1. Give the solution as (x, y).",
       "First equation × the second x coefficient, y term: −3 × 2 = −6",
@@ -17808,9 +17812,7 @@
       "Divide to find x: −2 ÷ 2 = −1",
       "Put y = 1 into the first equation: x = −1"
      ],
-     "tip": "The values were written in the wrong order; the pair is (x, y): x first.",
-     "role": "concept",
-     "instance": "gen:alsys:2,-3,2,3,-1,1"
+     "tip": "The values were written in the wrong order; the pair is (x, y): x first."
     },
     {
      "title": "A pair of linear equations from a shopping problem",
@@ -17832,8 +17834,12 @@
       "Put y back: the y term of the first equation: 3 × 35 = 105",
       "Take the y term to the other side: 147 − 105 = 42",
       "Divide to find x: 42 ÷ 3 = 14",
-      "Then x = 14"
-     ]
+      "Then x = 14. The prices are (₹14, ₹35).",
+      "Check first purchase: 3 × 14 + 3 × 35 = 42 + 105 = 147",
+      "Check second purchase: 2 × 14 + 3 × 35 = 28 + 105 = 133"
+     ],
+     "instance": "gen:alsysw:3,3,2,3,14,7",
+     "role": "strategy"
     },
     {
      "title": "How many solutions a pair of equations has",
@@ -17843,8 +17849,10 @@
      ],
      "math": [
       "How many solutions does this pair of equations have? 3x − 5y = 3 and 12x − 21y = 12.",
-      "Compare a₁/a₂ = 3/12, b₁/b₂ = −5/-21 and c₁/c₂ = 3/12: the first two differ, so the lines cross once"
-     ]
+      "Compare a₁/a₂ = 3/12, b₁/b₂ = −5/−21 and c₁/c₂ = 3/12: the first two differ, so the lines cross once"
+     ],
+     "instance": "gen:alcons:3,-5,3,4,0,-1",
+     "role": "strategy"
     },
     {
      "title": "Substitution, elimination and cross-multiplication: the key step",
@@ -17857,32 +17865,47 @@
       "Substituting gives 18x = −54",
       "x = −54 ÷ 18 = −3",
       "which leads to the solution (−3, −3)"
-     ]
+     ],
+     "instance": "gen:almeth:0,4,1,2,-4,-3,-3",
+     "role": "strategy"
     },
     {
      "title": "The value of k for no solution or infinitely many",
      "text": [
       "a₁x + b₁y = c₁ and a₂x + b₂y = c₂ have no solution when a₁/a₂ = b₁/b₂ ≠ c₁/c₂ (parallel lines) and infinitely many when all three ratios are equal (the same line).",
-      "Write the ratio condition for the case asked, put in the known coefficients, and solve the resulting equation for k. Check that the other ratio does (or does not) match."
+      "Write the ratio condition for the case asked, put in the known coefficients, and solve the resulting equation for k. Check that the other ratio does (or does not) match.",
+      "Let m mean the known coefficient in the second equation divided by the matching coefficient in the first. Here m = 24 ÷ 6 = 4.",
+      "So k = 4 × 1 = 4. Check the constants: 4 × 2 = 8, not 9. The two lines are parallel."
      ],
      "math": [
       "For which value of k does the pair of equations 6x + y = 2 and 24x + ky = 9 have no solution?",
       "Use a₁/a₂ = b₁/b₂ ≠ c₁/c₂",
+      "Let m be the ratio of the known coefficients: m = 24 ÷ 6 = 4",
       "m times the first coefficient: 4 × 1 = 4",
-      "The second equation's coefficients are 4 times the first's, so k = 4"
-     ]
+      "The second equation's coefficients are 4 times the first's, so k = 4",
+      "With k = 4, both left-side coefficients are four times the first equation's. But 4 × 2 = 8, not 9; no solution."
+     ],
+     "instance": "gen:alkcase:0,6,1,2,4,1",
+     "role": "strategy"
     },
     {
      "title": "Pairs of linear equations from ages, digits, speeds and rectangles",
      "text": [
-      "Each condition in the problem becomes one equation in the two unknowns: ages now and years ago, a number 10a + b and its reverse 10b + a, speeds u + v downstream and u − v upstream, or perimeter 2(l + w).",
+      "For this rectangular garden, the difference gives one equation for the length and width. The perimeter gives another equation: twice their sum equals the perimeter.",
       "Name the two unknowns, write one equation for each sentence of the problem, solve the pair (by elimination or substitution), and check the answer against the words of the problem."
      ],
      "math": [
       "The length of a rectangular garden is 5 m more than its width, and its perimeter is 78 m. Find its length and width in metres. Give (length, width).",
       "Let the two unknowns be x and y: x − y = 5 and 2(x + y) = 78",
+      "The sum of the two unknowns: 78 ÷ 2 = 39",
+      "Add the two equations: 39 + 5 = 44",
+      "Halve it: 44 ÷ 2 = 22",
+      "Subtract the two equations: 39 − 5 = 34",
+      "Halve it: 34 ÷ 2 = 17",
       "Solving the pair gives (22, 17)"
-     ]
+     ],
+     "instance": "gen:alsysx:3,17,5,1",
+     "role": "strategy"
     }
    ],
    "diagnostics": [
@@ -18097,6 +18120,10 @@
      "gen:alsys:2,3,2,1,-2,1",
      "gen:alsys:5,-2,4,-2,4,-2"
     ]
+   },
+   "chapterRecheck": {
+    "guided": "gen:alsys:2,2,4,-2,4,-4",
+    "check": "gen:alsys:3,-1,2,2,1,3"
    }
   },
   {
@@ -18193,6 +18220,7 @@
       "Edge squared: 27 × 27 = 729",
       "Edge cubed: 729 × 27 = 19683",
       "Cube: Cube a³: 19683",
+      "The radius in halves: 3.5 × 2 = 7",
       "The change, with π = 22/7, cancel: 22 ÷ 2 = 11",
       "The change, with π = 22/7, multiply: 11 × 7 = 77",
       "The change, with π = 22/7, multiply: 77 × 17 = 1309",
@@ -19096,16 +19124,62 @@
      ],
      "guided": "gen:aocart:10,4,2",
      "check": "gen:aocart:3,2,1:mc"
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "needs": [],
+     "screens": [
+      {
+       "title": "Multiply for the number of pairs",
+       "role": "prerequisite",
+       "instance": "gen:aocart:5,10,0",
+       "text": [
+        "Each element of A can be paired with every element of B. Think of rows and columns. The number of ordered pairs is the number of rows multiplied by the number of columns."
+       ],
+       "math": [
+        "n(A × B) = n(A) × n(B) = 5 × 10 = 50"
+       ]
+      },
+      {
+       "title": "Divide when one size is missing",
+       "role": "prerequisite",
+       "instance": "gen:aocart:3,4,2",
+       "text": [
+        "If you know the total number of pairs and the number of elements in A, divide to find the size of B. Check by multiplying again. Subtracting the number of rows would not tell you how many columns there are."
+       ],
+       "math": [
+        "n(A × B) = 12 and n(A) = 3",
+        "n(B) = 12 ÷ 3 = 4",
+        "Check: 3 × 4 = 12"
+       ]
+      },
+      {
+       "title": "Pairs and relations are different counts",
+       "role": "prerequisite",
+       "instance": "gen:aocart:3,4,1",
+       "text": [
+        "Each pair can be included in a relation or left out. Two choices for every pair means the number of relations is a power of two, not the count of pairs."
+       ],
+       "math": [
+        "3 × 4 = 12 ordered pairs",
+        "2¹² = 4096 relations"
+       ]
+      }
+     ],
+     "guided": "gen:aocart:9,2,2",
+     "check": "gen:aocart:8,8,2"
     }
    ],
    "practice": [
-    "gen:aocart:4,4,0",
-    "gen:aocart:9,8,0:mc",
-    "gen:aocart:10,4,0",
+    "gen:aocart:9,8,0",
+    "gen:aocart:10,4,0:mc",
+    "gen:aocart:6,4,0",
     "gen:aorel:7,0,6"
    ],
    "transfer": [
-    "gen:aocart:6,4,0:w"
+    "gen:aocart:6,4,2:w"
    ],
    "retention": [
     "gen:aocart:7,7,2",
@@ -19944,14 +20018,14 @@
      "text": [
       "Adding P(A) and P(B) counts the overlap A ∩ B twice, so it is taken away once: P(A ∪ B) = P(A) + P(B) − P(A ∩ B). 'Neither' is the complement of A ∪ B."
      ],
+     "role": "concept",
+     "instance": "gen:asaddp:19,18,14,13,0",
      "math": [
       "For two events A and B, P(A) = 18/19, P(B) = 14/19 and P(A ∩ B) = 13/19. Find P(A ∪ B).",
       "P(A) + P(B) = 18/19 + 14/19 = 32/19",
-      "P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 32/19 − 13/19"
+      "P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 32/19 − 13/19 = 19/19 = 1"
      ],
-     "tip": "P(A) + P(B) counts the outcomes in both events twice; subtract P(A ∩ B) once.",
-     "role": "concept",
-     "instance": "gen:asaddp:19,18,14,13,0"
+     "tip": "P(A) + P(B) counts the outcomes in both events twice; subtract P(A ∩ B) once."
     },
     {
      "title": "Mutually exclusive and exhaustive events",
@@ -19964,7 +20038,9 @@
       "A ∩ B = ∅",
       "A ∪ B = {2, 5, 6, 7}",
       "So A and B are mutually exclusive, but not exhaustive"
-     ]
+     ],
+     "instance": "gen:asmex:0,33",
+     "role": "strategy"
     },
     {
      "title": "Events as sets of outcomes: not A, A and B, A or B",
@@ -19977,7 +20053,9 @@
       "A = {7, 8, 9, 10, 11, 12}",
       "B = {1, 2, 3, 4}",
       "A ∪ B (A or B) = {1, 2, 3, 4, 7, 8, 9, 10, 11, 12}"
-     ]
+     ],
+     "instance": "gen:asevset:2,4,7,0",
+     "role": "strategy"
     },
     {
      "title": "The addition theorem for three events",
@@ -19993,7 +20071,9 @@
       "Add P(A ∩ C): 1/3 + 5/27 = 14/27",
       "Subtract the pairs: 32/27 − 14/27 = 2/3",
       "Add back P(A ∩ B ∩ C): P(A ∪ B ∪ C) = 2/3 + 1/9 = 7/9"
-     ]
+     ],
+     "instance": "gen:asadd3:6,5,2,2,2,1,0",
+     "role": "strategy"
     }
    ],
    "diagnostics": [
@@ -20269,6 +20349,10 @@
      "gen:asaddp:14,6,7,4,2",
      "gen:asaddp:20,2,13,0,3"
     ]
+   },
+   "chapterRecheck": {
+    "guided": "gen:asaddp:26,19,20,15,0",
+    "check": "gen:asaddp:19,6,16,5,0"
    }
   },
   {
@@ -22024,7 +22108,11 @@
      ],
      "math": [
       "Find the GCD of x² + 2x − 24 and x² + 7x + 6.",
+      "Check the number term: the two numbers multiplied: 6 × (−4) = −24",
+      "Check the x term: the two numbers added: 6 + (−4) = 2",
       "x² + 2x − 24 = (x + 6)(x − 4)",
+      "Check the number term: the two numbers multiplied: 6 × 1 = 6",
+      "Check the x term: the two numbers added: 6 + 1 = 7",
       "x² + 7x + 6 = (x + 6)(x + 1)",
       "The factor in both is x + 6"
      ],
@@ -22144,23 +22232,27 @@
      "needs": [],
      "screens": [
       {
-       "title": "Look for a shared zero",
+       "title": "Test the same zero in both polynomials",
+       "role": "strategy",
+       "instance": "gen:algcd:-2,1,3",
        "text": [
-        "Each factor x + a belongs to a zero x = −a.",
-        "A value of x that makes both polynomials zero gives a common factor."
+        "Find a number that makes both polynomials zero. Try x = 2: it makes each bracket x − 2 equal zero.",
+        "A zero t gives a factor x − t, because x − t becomes zero when x = t. Therefore a positive zero 2 gives x − 2, not x + 2.",
+        "The first polynomial has zeros 2 and −1. The second has zeros 2 and −3. Only 2 is shared, so the common factor is x − 2."
        ],
        "math": [
         "Find the GCD of x² − x − 2 and x² + x − 6.",
+        "At x = 2: 4 − 2 − 2 = 0",
+        "At x = 2: 4 + 2 − 6 = 0",
         "x² − x − 2 = (x − 2)(x + 1)",
         "x² + x − 6 = (x − 2)(x + 3)",
-        "The factor in both is x − 2"
-       ],
-       "role": "strategy",
-       "instance": "gen:algcd:-2,1,3"
+        "GCD = x − 2",
+        "Wrong sign: x + 2 at x = 2 gives 4, not 0."
+       ]
       }
      ],
-     "guided": "gen:algcd:-4,-6,3",
-     "check": "gen:algcd:6,-4,2:mc"
+     "guided": "gen:algcd:-3,-6,4",
+     "check": "gen:algcd:5,1,2"
     },
     {
      "id": "spot_the_mistake",
@@ -24335,6 +24427,7 @@
       "Find the equation of the straight line through A(−1, −5) and B(4, 5). Write it as y = mx + c and type the right-hand side (for example 2x − 3).",
       "Rise: y₂ − y₁ = 5 − (−5) = 10",
       "Run: x₂ − x₁ = 4 − (−1) = 5",
+      "Slope m = rise ÷ run = 10 ÷ 5 = 2",
       "Slope m = (y₂ − y₁)/(x₂ − x₁) = 10/5 = 2",
       "m × x₁ = 2 × (−1) = −2",
       "c = y₁ − m·x₁ = −5 − (−2) = −3",
@@ -24535,6 +24628,7 @@
         "Find the equation of the straight line through A(1, 5) and B(3, 4). Write it as y = mx + c and type the right-hand side (for example 2x − 3).",
         "Rise: y₂ − y₁ = 4 − 5 = −1",
         "Run: x₂ − x₁ = 3 − 1 = 2",
+        "Slope m = rise ÷ run = −1 ÷ 2 = −1/2",
         "Slope m = (y₂ − y₁)/(x₂ − x₁) = −1/2 = −1/2",
         "m × x₁ = −1/2 × 1 = −1/2",
         "c = y₁ − m·x₁ = 5 − (−1/2) = 11/2",
@@ -24564,6 +24658,7 @@
         "Find the equation of the straight line through A(−1, −2) and B(2, 6). Write it as y = mx + c and type the right-hand side (for example 2x − 3).",
         "Rise: y₂ − y₁ = 6 − (−2) = 8",
         "Run: x₂ − x₁ = 2 − (−1) = 3",
+        "Slope m = rise ÷ run = 8 ÷ 3 = 8/3",
         "Slope m = (y₂ − y₁)/(x₂ − x₁) = 8/3 = 8/3",
         "m × x₁ = 8/3 × (−1) = −8/3",
         "c = y₁ − m·x₁ = −2 − (−8/3) = 2/3",
@@ -78737,6 +78832,16 @@
      ],
      "math": [
       "For the grouped frequency distribution in the table, take the assumed mean A as the mid-point of the middle class and use the mid-points x of the classes. With d = x − A, find Σfd².",
+      "Class 1: the two ends added, 0 + 5 = 5",
+      "Class 1: mid-point x = 5 ÷ 2 = 2.5",
+      "Class 2: the two ends added, 5 + 10 = 15",
+      "Class 2: mid-point x = 15 ÷ 2 = 7.5",
+      "Class 3: the two ends added, 10 + 15 = 25",
+      "Class 3: mid-point x = 25 ÷ 2 = 12.5",
+      "Class 4: the two ends added, 15 + 20 = 35",
+      "Class 4: mid-point x = 35 ÷ 2 = 17.5",
+      "Class 5: the two ends added, 20 + 25 = 45",
+      "Class 5: mid-point x = 45 ÷ 2 = 22.5",
       "Class 1: x − A = 2.5 − 12.5 = −10",
       "Class 1: u = −10 ÷ 5 = −2",
       "Class 2: x − A = 7.5 − 12.5 = −5",

@@ -36,6 +36,9 @@ export const GRADE7_SCOPE = grade7ScopeData as { competencies: string[]; curated
 /** Grade 8 stage-2 scope (grade8-pilot@1): same rules as Grade 7. */
 export const GRADE8_SCOPE = grade8ScopeData as { competencies: string[]; curated: string[] };
 const WHOLE_CHAPTER = new Set([...GRADE7_SCOPE.competencies, ...GRADE8_SCOPE.competencies]);
+// These two reviewed Class 10 chapters have explicit worked instances and their own fresh rechecks.
+// Do not replace the opening instance with a practice question, or omit the later worked screens.
+const BOUND_CHAPTERS = new Set(["MATH.algebra.linear-systems", "MATH.probability.events"]);
 /** Grade 5 stage-2 scope (grade5-lessons@1): the worked-example rule only, for skills repaired one at a time. */
 export const GRADE5_SCOPE = grade5ScopeData as { competencies: string[]; curated: string[] };
 /** ICSE Class 10 stage-2 scope (icse10-lessons@1): the worked-example rule only, as for Grade 5, for the ICSE-only skills (GST,
@@ -178,7 +181,7 @@ export function lessonScreens(module: Module): { screen: Screen; strategy: Strat
   });
   const seen = new Set<string>();
   // grade7-lessons@1: a Grade 7 lesson also checks (and shows) the sections for the module's other families
-  const checkedChapter = module.chapterRecheck && module.chapter.some(sc => sc.working?.lesson === "chapter");
+  const checkedChapter = module.chapterRecheck && (BOUND_CHAPTERS.has(module.competency) || module.chapter.some(sc => sc.working?.lesson === "chapter"));
   const chapter = WHOLE_CHAPTER.has(module.competency) || checkedChapter ? module.chapter : module.chapter.slice(0, 1);
   return [...chapter.map((screen) => ({ screen, strategy: null as Strategy | null })), ...scoped.flatMap((s) => s.screens.map((screen) => ({ screen, strategy: s })))].filter(({ screen }) => {
     if (!screen) return false;
@@ -256,7 +259,7 @@ export function lessonBlocks(module: Module, practiceIds: string[] = [], grade: 
     const useOwnExample = ownTip && replacement && !replacement.bugs.some((b) => b.id === ownTip.id);
     // An authored chapter with its own rechecks binds every screen to its own example. Substituting only the question
     // would leave its words, checked working and picture describing the original collection.
-    const fixedChapter = !!module.chapterRecheck && !!screen.instance && screen.working?.lesson === "chapter";
+    const fixedChapter = !!module.chapterRecheck && !!screen.instance && (screen.working?.lesson === "chapter" || BOUND_CHAPTERS.has(module.competency));
     const instanceId = opening && !contractLesson && !fixedChapter && primaryExample && !useOwnExample
       ? primaryExample : screen.instance ?? (isChapter ? primaryExample ?? null : null);
     const p = instanceId ? problemOf(instanceId) : null;
