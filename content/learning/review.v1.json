@@ -42089,7 +42089,7 @@
    "competency": "MATH.algebra.linear-systems",
    "origin": "synthesised",
    "author": "OpenPath template (generated from the family's teaching hints; not educator-reviewed)",
-   "contentHash": "546fcab9",
+   "contentHash": "42f4dd03",
    "state": "draft",
    "history": [
     {
@@ -42202,6 +42202,14 @@
      "role": "engineer",
      "at": "2026-12-29T04:08:35.445Z",
      "contentHash": "546fcab9",
+     "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
+    },
+    {
+     "state": "draft",
+     "by": "content pipeline",
+     "role": "engineer",
+     "at": "2026-12-29T05:40:16.202Z",
+     "contentHash": "42f4dd03",
      "note": "content changed: earlier review no longer applies (a family's generator change needs reapproval)"
     }
    ]
