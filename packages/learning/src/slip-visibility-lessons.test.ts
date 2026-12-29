@@ -1,8 +1,9 @@
 import { test, expect, beforeAll } from "bun:test";
 import { readFileSync } from "node:fs";
 import { synthesise, type Blueprint } from "./library";
-import { lessonBlocks } from "./teaching-contract";
-import { phasePool, problemOf, exposureKey } from "./families";
+import { alignedPractice, lessonBlocks } from "./teaching-contract";
+import { phasePool, problemOf, exposureKey, gradeOfQuestion } from "./families";
+import { pageCandidates } from "./lesson-checks";
 import type { Module } from "./content";
 
 const ids = ["MATH.algebra.linear-systems","MATH.probability.events","MATH.algebra.polynomial-gcd-lcm","MATH.algebra.relations"];
@@ -27,6 +28,15 @@ function checks(m: Module, s: {guided:string;check:string;screens?:Module["chapt
 test("the linear-system chapter really shows its own examples, both shopping checks, and a defined multiplier",()=>{
   const m=get(0); const b=lessonBlocks(m, [], 10);
   expect(b[0].instance).toBe("gen:alsys:2,-3,2,3,-1,1");
+  // Keep the leading checked example the kind of the first fresh practice, even when the chapter is bound to its own instances.
+  const candidates = pageCandidates(m);
+  for (const grade of [null, ...new Set(candidates.map(id => gradeOfQuestion(id.replace(/:(mc|w)$/, ""))).filter((g): g is number => g !== null))]) {
+    const inGrade = grade === null ? candidates : candidates.filter(id => (gradeOfQuestion(id.replace(/:(mc|w)$/, "")) ?? 0) <= grade);
+    const first = lessonBlocks(m, inGrade, grade).find(x => x.worked?.verified && x.instance);
+    const practice = alignedPractice(m, inGrade, grade);
+    expect(first?.instance).toBeDefined();
+    expect(problemOf(first!.instance!)?.family).toBe(problemOf(practice[0].replace(/:(mc|w)$/, ""))?.family);
+  }
   const shop=b.find(x=>x.instance==="gen:alsysw:3,3,2,3,14,7")!;
   expect(shop).toBeDefined();
   const lines=allLines(shop);
@@ -35,6 +45,9 @@ test("the linear-system chapter really shows its own examples, both shopping che
   const k=b.find(x=>x.instance==="gen:alkcase:0,6,1,2,4,1")!;
   expect(allLines(k)).toMatch(/24 ÷ 6 = 4/);
   expect(allLines(k)).toMatch(/4 × 2 = 8/);
+  const garden = b.find(x=>x.instance==="gen:alsysx:3,17,5,1")!;
+  expect(garden.violations).toEqual([]);
+  expect(allLines(garden)).toContain("twice their sum");
   checks(m,m.chapterRecheck!,"alsys",["(4,-4)","(1,3)"]);
 },300000);
 

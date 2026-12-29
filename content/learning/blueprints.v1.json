@@ -10096,7 +10096,7 @@
      "text": [
       "The solution is the one pair (x, y) that makes both equations true: the point where the two lines cross."
      ],
-     "role": "concept",
+     "role": "worked-example",
      "instance": "gen:alsys:2,-3,2,3,-1,1",
      "math": [
       "Solve the pair of equations 2x − 3y = −5 and 2x + 3y = 1. Give the solution as (x, y).",
@@ -10193,7 +10193,7 @@
     {
      "title": "Pairs of linear equations from ages, digits, speeds and rectangles",
      "text": [
-      "Each condition in the problem becomes one equation in the two unknowns: ages now and years ago, a number 10a + b and its reverse 10b + a, speeds u + v downstream and u − v upstream, or perimeter 2(l + w).",
+      "For this rectangular garden, the difference gives one equation for the length and width. The perimeter gives another equation: twice their sum equals the perimeter.",
       "Name the two unknowns, write one equation for each sentence of the problem, solve the pair (by elimination or substitution), and check the answer against the words of the problem."
      ],
      "math": [
