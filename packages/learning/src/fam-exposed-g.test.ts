@@ -124,8 +124,9 @@ describe("visibility does not fall back", () => {
   // apcarteq: the rest are a Gauss–Jordan worker's halving steps and fraction products, not this method's steps.
   // algcd: the rest are a quadratic-formula worker's discriminant steps; the method factorises by product and sum.
   test.each([["alsysx", 1], ["apcarteq", 0.25], ["algcd", 0.24]] as const)("%s", (fam, at) => {
-    const v = visibility(fam, 40);
+    const v = visibility(fam, 40, "legacy");
     expect(v.changed).toBeGreaterThan(0);
+    expect(v.errors).toEqual([]);
     expect(v.visible / v.changed).toBeGreaterThanOrEqual(at);
   });
 });

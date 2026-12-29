@@ -62,6 +62,10 @@ export interface Screen {
   instance?: string;
   /** teaching-contract@1: the text was written for this question by the family's own code (not family-level text). */
   textFrom?: "instance";
+  /** recurring-working@1: this screen shows part `part` of the family's checked working for its question, for the way of
+   *  explaining `lesson`; its math is that working's lines (after the question) and `why` their reasons, one per line. */
+  working?: { lesson: string; part: number };
+  why?: string[];
 }
 export interface Strategy {
   requiresEducatorApproval?: true;

@@ -7,21 +7,21 @@
  *   batch 2       MATH.algebra.geometric-sequences aogp     "power-n"             (r to the power n, not n − 1)
  *                 MATH.calculus.continuity         aqcontk  "no-divide"           (k·a = value, not divided by a)
  *                 MATH.trigonometry.functions      atval    "quadrant-sign"       (the reference value's sign kept)
- * wrong answer → the engine's investigation → this module's explanation (pending educator review) → guided → a fresh unaided
+ * wrong answer → the engine's investigation → this module's explanation (whatever its recorded review) → guided → a fresh unaided
  * check → save and reload; then, days later, the delayed check, and what the engine does after a wrong delayed answer.
  * Each module keeps its template's misconception-specific explanation (spot_the_mistake), shown only for an established
  * misconception, as before.
- * Synthetic learners only. The explanations are AI-assisted and await an educator: nothing here approves them.
+ * Synthetic learners only. Nothing here approves anything; unapproved gating is tested on an all-pending fixture.
  */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { moduleFor, question } from "../../../packages/learning/src/content";
 import { exposureKey, problemOf } from "../../../packages/learning/src/families";
-import { addressedMisconception, contentEligibility, isMisconceptionSpecific } from "../../../packages/learning/src/explanation-review";
+import { addressedMisconception, contentEligibility, inertApprovals, isMisconceptionSpecific } from "../../../packages/learning/src/explanation-review";
 import { misconception, learners } from "./learners";
 import { runScenario, type Run } from "./scenarios";
 import { SliceSession } from "./session";
+import { moduleTargets, recordedReview, withReviewStates } from "./registry-fixtures";
 
 const SKILLS = [
   { domain: "calculus", competency: "MATH.calculus.limits", family: "lim", bug: "zero-for-undefined", strategies: ["spot_the_mistake", "difference_of_squares", "substitute_after", "check_factoring"] },
@@ -35,7 +35,6 @@ const SKILLS = [
 type Skill = (typeof SKILLS)[number];
 const at = Date.parse("2026-11-06T09:00:00Z");
 const base = (id: string) => id.replace(/:(mc|w)$/, "");
-const registry = () => JSON.parse(readFileSync(new URL("../../../content/learning/explanation-review.v1.json", import.meta.url), "utf8")).entries as { id: string; revisions: { status: string; provenance: { source: string } }[] }[];
 /** the module's own practice question on which the modelled error predicts a wrong answer */
 const startOf = (S: Skill) => {
   const m = moduleFor(S.competency)!;
@@ -44,28 +43,33 @@ const startOf = (S: Skill) => {
   return id!;
 };
 
-for (const S of SKILLS) test(`${S.domain}: the runtime module is the blueprint (not shadowed), and every explanation is registered pending review`, () => {
+for (const S of SKILLS) test(`${S.domain}: the runtime module is the blueprint (not shadowed), and every explanation's current revision is registered`, () => {
   const m = moduleFor(S.competency)!;
   assert.deepEqual(m.strategies.map((s) => s.id), [...S.strategies], "the app loads these explanations");
-  const recs = registry();
   for (const id of [...S.strategies, "chapter"]) {
-    const r = recs.find((x) => x.id === `${S.competency}#${id}`);
-    assert.ok(r, `${id} has a registry record`);
-    const last = r!.revisions.at(-1)!;
-    assert.equal(last.status, "pending_review", `${id} awaits an educator`);
-    assert.notEqual(last.provenance.source, "educator");
+    // the exact revision the app loads (hash recomputed from its content) has a record; whatever reviewers decided, an
+    // approval of it is a genuine independent one (the committed registry has no educator approvals)
+    const rec = recordedReview(S.competency, id);
+    assert.equal(rec.educatorApproved, false, `${id}: no educator approval is committed`);
+    if (rec.status === "approved") assert.ok(rec.independentAI || inertApprovals().some((x) => x.id === `${S.competency}#${id}`), `${id}: an approval is genuine or recorded as inert`);
   }
-  // eligibility through the ordinary gate: shown (labelled) in the demonstration app, refused for supervised evaluation; a
-  // misconception-specific explanation (the template's spot_the_mistake, kept) needs the learner's established misconception
+});
+
+for (const S of SKILLS) test(`${S.domain}: unapproved explanations (fixture: all pending) are shown labelled in demonstration and refused for supervised evaluation`, () => {
+  // eligibility through the ordinary gate; a misconception-specific explanation (the template's spot_the_mistake, kept)
+  // needs the learner's established misconception
+  const m = moduleFor(S.competency)!, reg = withReviewStates(moduleTargets(S.competency, "pending"));
   for (const s of m.strategies) {
     const specific = isMisconceptionSpecific(s), addresses = addressedMisconception(s);
     if (specific) {
       assert.ok(addresses, `${s.id} names the misconception it is about`);
-      assert.equal(contentEligibility(m, s, { competency: S.competency, mode: "demonstration" }).eligible, false, `${s.id} without evidence`);
+      assert.equal(contentEligibility(m, s, { competency: S.competency, mode: "demonstration" }, reg).eligible, false, `${s.id} without evidence`);
     }
     const req = { competency: S.competency, ...(specific ? { misconceptionEvidence: [addresses!] } : {}) };
-    assert.equal(contentEligibility(m, s, { ...req, mode: "demonstration" }).eligible, true, `${s.id} demonstration`);
-    assert.equal(contentEligibility(m, s, { ...req, mode: "supervised-evaluation" }).eligible, false, `${s.id} supervised-evaluation`);
+    const demo = contentEligibility(m, s, { ...req, mode: "demonstration" }, reg);
+    assert.equal(demo.eligible, true, `${s.id} demonstration`);
+    assert.match(demo.label, /^Demonstration: /, `${s.id} labelled`);
+    assert.equal(contentEligibility(m, s, { ...req, mode: "supervised-evaluation" }, reg).eligible, false, `${s.id} supervised-evaluation`);
   }
 });
 
@@ -88,8 +92,9 @@ for (const S of SKILLS) test(`${S.domain}: a wrong answer leads to this module's
   const lesson = L.next(S.competency, { inRecovery: true });
   assert.equal(lesson.phase, "chapter", lesson.reason);
   assert.ok((S.strategies as readonly string[]).includes(lesson.strategy!.id), `taught with this module's explanation: ${lesson.strategy!.id}`);
-  assert.equal(lesson.contentReview?.status, "pending_review");
-  assert.equal(lesson.contentReview?.educatorApproved, false);
+  const rec = recordedReview(S.competency, lesson.strategy!.id);
+  assert.equal(lesson.contentReview?.status, rec.status, "the status recorded for the revision taught");
+  assert.equal(lesson.contentReview?.educatorApproved, rec.educatorApproved);
   L.taught(lesson); taught = true;
   const g = L.next(S.competency, { inRecovery: true });
   assert.equal(g.phase, "guided", g.reason);

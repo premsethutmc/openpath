@@ -5,6 +5,673 @@
  "note": "Module blueprints for the content-production pipeline (packages/learning/src/library.ts). A blueprint holds the teaching text a person wrote; synthesis adds questions from the problem family, each checked by the family's independent check. Original, CC0, written with AI assistance, not educator-reviewed: every synthesised module starts as a draft in content/learning/review.v1.json.",
  "blueprints": [
   {
+   "extendsTemplate": true,
+   "competency": "MATH.measurement.money-totals",
+   "title": "Adding up coins and notes",
+   "family": "aamoney",
+   "seed": [
+    42,
+    0
+   ],
+   "author": "Codex (AI-assisted; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "replaceTemplateChapter": true,
+   "chapterRecheck": {
+    "guided": "gen:aamoney:8,0",
+    "check": "gen:aamoney:5,0"
+   },
+   "chapter": [
+    {
+     "title": "Add the values",
+     "text": [
+      "Each coin is worth ₹2. Add each coin once.",
+      "There are 3 coins. Their total value is ₹6."
+     ],
+     "math": [
+      "How much money is in the picture altogether, in rupees?",
+      "₹0 + ₹2 = ₹2",
+      "₹2 + ₹2 = ₹4",
+      "₹4 + ₹2 = ₹6"
+     ],
+     "why": [
+      "Start with no money. Add the first coin.",
+      "Keep the total so far. Add the next coin.",
+      "Add the last coin. All three coins are now counted."
+     ],
+     "role": "concept",
+     "instance": "gen:aamoney:42,0",
+     "working": {
+      "lesson": "chapter",
+      "part": 0
+     },
+     "widget": {
+      "type": "coins",
+      "items": [
+       2,
+       2,
+       2
+      ],
+      "fontSize": 22
+     }
+    },
+    {
+     "title": "Make ten rupees",
+     "text": [
+      "Add ₹2 each time. Count the coins as you go.",
+      "The rupees tell us when to stop. The coin count tells us the answer."
+     ],
+     "math": [
+      "How many ₹2 coins make ₹10?",
+      "Coin 1: ₹0 + ₹2 = ₹2",
+      "Coin 2: ₹2 + ₹2 = ₹4",
+      "Coin 3: ₹4 + ₹2 = ₹6",
+      "Coin 4: ₹6 + ₹2 = ₹8",
+      "Coin 5: ₹8 + ₹2 = ₹10",
+      "5 ₹2 coins make ₹10."
+     ],
+     "why": [
+      "One coin gives ₹2.",
+      "Two coins give ₹4.",
+      "Three coins give ₹6.",
+      "Four coins give ₹8.",
+      "Five coins reach ₹10, so stop.",
+      "The question asks how many coins. We used five."
+     ],
+     "role": "worked-example",
+     "instance": "gen:aamake:10,0,1",
+     "working": {
+      "lesson": "chapter",
+      "part": 1
+     },
+     "widget": {
+      "type": "coins",
+      "items": [
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "fontSize": 22
+     }
+    },
+    {
+     "title": "Start with money already given",
+     "text": [
+      "The ₹10 coin is already given. Add ₹2 coins until you reach ₹18.",
+      "Count only the ₹2 coins you add."
+     ],
+     "math": [
+      "Divya has to pay ₹18. Divya gives one ₹10 coin and then some ₹2 coins. How many ₹2 coins does Divya give?",
+      "Start with ₹10.",
+      "Coin 1: ₹10 + ₹2 = ₹12",
+      "Coin 2: ₹12 + ₹2 = ₹14",
+      "Coin 3: ₹14 + ₹2 = ₹16",
+      "Coin 4: ₹16 + ₹2 = ₹18",
+      "4 ₹2 coins were added."
+     ],
+     "why": [
+      "The first coin has already paid ₹10.",
+      "The first added coin takes us to ₹12.",
+      "The second added coin takes us to ₹14.",
+      "The third added coin takes us to ₹16.",
+      "The fourth added coin reaches ₹18, so stop.",
+      "The starting ₹10 coin is not an added ₹2 coin."
+     ],
+     "role": "worked-example",
+     "instance": "gen:aamake:18,1,1",
+     "working": {
+      "lesson": "chapter",
+      "part": 2
+     },
+     "widget": {
+      "type": "coins",
+      "items": [
+       10,
+       2,
+       2,
+       2,
+       2
+      ],
+      "fontSize": 22
+     }
+    },
+    {
+     "title": "One way to make sixteen",
+     "text": [
+      "Read the value of each coin. Add them one at a time."
+     ],
+     "math": [
+      "Karthik makes ₹16 with the money in the picture: ₹5 + ₹5 + ₹2 + ₹2 + ₹2. Which of these is another way to make exactly ₹16?",
+      "₹0 + ₹5 = ₹5",
+      "₹5 + ₹5 = ₹10",
+      "₹10 + ₹2 = ₹12",
+      "₹12 + ₹2 = ₹14",
+      "₹14 + ₹2 = ₹16",
+      "This collection makes ₹16."
+     ],
+     "why": [
+      "Start with the first ₹5 coin.",
+      "Add the second ₹5 coin.",
+      "Add the first ₹2 coin.",
+      "Add the next ₹2 coin.",
+      "Add the last ₹2 coin.",
+      "All five coins have been added."
+     ],
+     "role": "worked-example",
+     "instance": "gen:aaways:0,20",
+     "working": {
+      "lesson": "chapter",
+      "part": 3
+     },
+     "widget": {
+      "type": "coins",
+      "items": [
+       5,
+       5,
+       2,
+       2,
+       2
+      ],
+      "fontSize": 22
+     }
+    },
+    {
+     "title": "Another way to make sixteen",
+     "text": [
+      "Now add the coins in the other picture.",
+      "The two pictures show different coins. Both collections are worth ₹16."
+     ],
+     "math": [
+      "How much is ₹5 + ₹5 + ₹5 + ₹1 altogether?",
+      "₹0 + ₹5 = ₹5",
+      "₹5 + ₹5 = ₹10",
+      "₹10 + ₹5 = ₹15",
+      "₹15 + ₹1 = ₹16",
+      "This collection makes ₹16."
+     ],
+     "why": [
+      "Start with the first ₹5 coin.",
+      "Add the second ₹5 coin.",
+      "Add the third ₹5 coin.",
+      "Add the last ₹1 coin.",
+      "Four coins and five coins can make the same amount."
+     ],
+     "role": "worked-example",
+     "instance": "gen:aaways:0,20",
+     "working": {
+      "lesson": "chapter",
+      "part": 4
+     },
+     "widget": {
+      "type": "coins",
+      "items": [
+       5,
+       5,
+       5,
+       1
+      ],
+      "fontSize": 22
+     }
+    },
+    {
+     "title": "Add two prices",
+     "text": [
+      "Start at the bigger price, ₹12. Count on seven more rupees.",
+      "Say the next number for each rupee. Do not count ₹12 as the first step."
+     ],
+     "math": [
+      "A pencil costs ₹7 and an eraser costs ₹12. How much do they cost together, in rupees?",
+      "Start at ₹12.",
+      "₹12 + ₹1 = ₹13",
+      "₹13 + ₹1 = ₹14",
+      "₹14 + ₹1 = ₹15",
+      "₹15 + ₹1 = ₹16",
+      "₹16 + ₹1 = ₹17",
+      "₹17 + ₹1 = ₹18",
+      "₹18 + ₹1 = ₹19",
+      "₹12 + ₹7 = ₹19"
+     ],
+     "why": [
+      "We already have the larger price.",
+      "One more rupee.",
+      "Two more rupees.",
+      "Three more rupees.",
+      "Four more rupees.",
+      "Five more rupees.",
+      "Six more rupees.",
+      "Seven more rupees. Stop here.",
+      "Buying both things means adding both prices."
+     ],
+     "role": "worked-example",
+     "instance": "gen:abcost:7,12,0",
+     "working": {
+      "lesson": "chapter",
+      "part": 5
+     },
+     "widget": {
+      "type": "numberline",
+      "from": 12,
+      "to": 19,
+      "step": 1,
+      "ticks": [
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19
+      ],
+      "jumps": [
+       [
+        12,
+        13
+       ],
+       [
+        13,
+        14
+       ],
+       [
+        14,
+        15
+       ],
+       [
+        15,
+        16
+       ],
+       [
+        16,
+        17
+       ],
+       [
+        17,
+        18
+       ],
+       [
+        18,
+        19
+       ]
+      ],
+      "jumpLabels": [
+       "+₹1",
+       "+₹1",
+       "+₹1",
+       "+₹1",
+       "+₹1",
+       "+₹1",
+       "+₹1"
+      ],
+      "fontSize": 24
+     }
+    }
+   ],
+   "strategies": [
+    {
+     "id": "check_what_it_uses",
+     "title": "Add one coin at a time",
+     "kind": "prerequisite",
+     "scope": {
+      "family": "aamoney"
+     },
+     "replaceTemplateStrategy": true,
+     "buildsOnPrerequisites": true,
+     "screens": [
+      {
+       "title": "Keep the total so far",
+       "text": [
+        "Start with ₹5. Add the ₹2 coin, then the ₹1 coin.",
+        "We have added every coin once. The total is ₹8."
+       ],
+       "math": [
+        "How much money is in the picture altogether, in rupees?",
+        "₹0 + ₹5 = ₹5",
+        "₹5 + ₹2 = ₹7",
+        "₹7 + ₹1 = ₹8"
+       ],
+       "why": [
+        "Start with the first coin.",
+        "Keep ₹5 and add ₹2.",
+        "Keep ₹7 and add the last ₹1."
+       ],
+       "role": "prerequisite",
+       "instance": "gen:aamoney:4,0",
+       "working": {
+        "lesson": "check_what_it_uses",
+        "part": 0
+       },
+       "widget": {
+        "type": "coins",
+        "items": [
+         5,
+         2,
+         1
+        ],
+        "fontSize": 22
+       }
+      }
+     ],
+     "guided": "gen:aamoney:10,0",
+     "check": "gen:aamoney:30,0"
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "scope": {
+      "family": "aamoney"
+     },
+     "addresses": "count-coins",
+     "replaceTemplateStrategy": true,
+     "screens": [
+      {
+       "title": "Coins and rupees are different",
+       "text": [
+        "Ravi says, “3 coins, so ₹3.” He counted the coins. We need their values.",
+        "There are 3 coins. They are worth ₹13 altogether.",
+        "Stopping at ₹12 leaves out the last ₹1 coin."
+       ],
+       "math": [
+        "How much money is in the picture altogether, in rupees?",
+        "₹0 + ₹10 = ₹10",
+        "₹10 + ₹2 = ₹12",
+        "₹12 + ₹1 = ₹13"
+       ],
+       "why": [
+        "The first coin is worth ₹10, not ₹1.",
+        "Add the value of the second coin.",
+        "Add the last coin too. Now every coin has been counted."
+       ],
+       "role": "misconception",
+       "instance": "gen:aamoney:36,0",
+       "working": {
+        "lesson": "spot_the_mistake",
+        "part": 0
+       },
+       "widget": {
+        "type": "coins",
+        "items": [
+         10,
+         2,
+         1
+        ],
+        "fontSize": 22
+       }
+      }
+     ],
+     "guided": "gen:aamoney:16,0",
+     "check": "gen:aamoney:28,0"
+    }
+   ]
+  },
+  {
+   "extendsTemplate": true,
+   "competency": "MATH.measurement.money-change",
+   "title": "Finding the change",
+   "family": "abchange",
+   "seed": [
+    7,
+    1
+   ],
+   "author": "Codex (AI-assisted; not educator-reviewed)",
+   "aiAssisted": true,
+   "licence": "CC0",
+   "chapter": [],
+   "strategies": [
+    {
+     "id": "worked_steps",
+     "title": "Step by step",
+     "kind": "procedural",
+     "addresses": "stopped-at-ten",
+     "scope": {
+      "family": "abchange"
+     },
+     "screens": [
+      {
+       "title": "Step by step",
+       "text": [
+        "The price is where we start. The amount paid is where we stop.",
+        "Write down both jumps. Then add them to find the change."
+       ],
+       "math": [
+        "An item costs ₹53. You pay ₹100. How much change do you get, in rupees?",
+        "₹53 + ₹7 = ₹60",
+        "₹60 + ₹40 = ₹100",
+        "₹7 + ₹40 = ₹47 change"
+       ],
+       "why": [
+        "This first jump gets us to the next ten.",
+        "We keep counting until we reach the money paid.",
+        "The two jumps are the money we give back."
+       ],
+       "role": "misconception",
+       "instance": "gen:abchange:53,3",
+       "working": {
+        "lesson": "worked_steps",
+        "part": 0
+       },
+       "widget": {
+        "type": "numberline",
+        "from": 53,
+        "to": 100,
+        "ticks": [
+         53,
+         60,
+         100
+        ],
+        "jumps": [
+         [
+          53,
+          60
+         ],
+         [
+          60,
+          100
+         ]
+        ],
+        "jumpLabels": [
+         "+₹7",
+         "+₹40"
+        ]
+       }
+      }
+     ],
+     "guided": "gen:abchange:62,3",
+     "check": "gen:abchange:67,3",
+     "replaceTemplateStrategy": true,
+     "buildsOnPrerequisites": true
+    },
+    {
+     "id": "shopkeeper",
+     "title": "Count up like a shopkeeper",
+     "kind": "procedural",
+     "scope": {
+      "family": "abchange"
+     },
+     "screens": [
+      {
+       "title": "Count up like a shopkeeper",
+       "text": [
+        "Pretend you are the shopkeeper. Start at the price and count on to the amount paid.",
+        "Each arrow shows money you hand back. The two arrows together are the change."
+       ],
+       "math": [
+        "An item costs ₹26. You pay ₹50. How much change do you get, in rupees?",
+        "₹26 + ₹4 = ₹30",
+        "₹30 + ₹20 = ₹50",
+        "₹4 + ₹20 = ₹24 change"
+       ],
+       "why": [
+        "This first jump gets us to the next ten.",
+        "We keep counting until we reach the money paid.",
+        "The two jumps are the money we give back."
+       ],
+       "role": "strategy",
+       "instance": "gen:abchange:26,2",
+       "working": {
+        "lesson": "shopkeeper",
+        "part": 0
+       },
+       "widget": {
+        "type": "numberline",
+        "from": 26,
+        "to": 50,
+        "ticks": [
+         26,
+         30,
+         50
+        ],
+        "jumps": [
+         [
+          26,
+          30
+         ],
+         [
+          30,
+          50
+         ]
+        ],
+        "jumpLabels": [
+         "+₹4",
+         "+₹20"
+        ]
+       }
+      }
+     ],
+     "guided": "gen:abchange:34,2",
+     "check": "gen:abchange:52,3",
+     "replaceTemplateStrategy": true,
+     "buildsOnPrerequisites": true
+    },
+    {
+     "id": "spot_the_mistake",
+     "title": "Spot the mistake",
+     "kind": "conceptual",
+     "scope": {
+      "family": "abchange"
+     },
+     "screens": [
+      {
+       "title": "Spot the mistake",
+       "text": [
+        "₹3 only gets you to ₹40. The customer paid ₹50, so there is another jump.",
+        "₹87 adds the price and the payment. To find the change, add the jumps instead."
+       ],
+       "math": [
+        "An item costs ₹37. You pay ₹50. How much change do you get, in rupees?",
+        "₹37 + ₹3 = ₹40",
+        "₹40 + ₹10 = ₹50",
+        "₹3 + ₹10 = ₹13 change"
+       ],
+       "why": [
+        "This first jump gets us to the next ten.",
+        "We keep counting until we reach the money paid.",
+        "The two jumps are the money we give back."
+       ],
+       "role": "misconception",
+       "instance": "gen:abchange:37,2",
+       "working": {
+        "lesson": "spot_the_mistake",
+        "part": 0
+       },
+       "widget": {
+        "type": "numberline",
+        "from": 37,
+        "to": 50,
+        "ticks": [
+         37,
+         40,
+         50
+        ],
+        "jumps": [
+         [
+          37,
+          40
+         ],
+         [
+          40,
+          50
+         ]
+        ],
+        "jumpLabels": [
+         "+₹3",
+         "+₹10"
+        ]
+       }
+      }
+     ],
+     "guided": "gen:abchange:54,3",
+     "check": "gen:abchange:11,2",
+     "replaceTemplateStrategy": true,
+     "buildsOnPrerequisites": true
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "scope": {
+      "family": "abchange"
+     },
+     "screens": [
+      {
+       "title": "Check what it builds on",
+       "text": [
+        "How much more to get from ₹22 to ₹30? How much more to get from ₹30 to ₹50?",
+        "Use both answers. ₹30 is a stop along the way, not the amount paid."
+       ],
+       "math": [
+        "An item costs ₹22. You pay ₹50. How much change do you get, in rupees?",
+        "₹22 + ₹8 = ₹30",
+        "₹30 + ₹20 = ₹50",
+        "₹8 + ₹20 = ₹28 change"
+       ],
+       "why": [
+        "This first jump gets us to the next ten.",
+        "We keep counting until we reach the money paid.",
+        "The two jumps are the money we give back."
+       ],
+       "role": "worked-example",
+       "instance": "gen:abchange:22,2",
+       "working": {
+        "lesson": "check_what_it_uses",
+        "part": 0
+       },
+       "widget": {
+        "type": "numberline",
+        "from": 22,
+        "to": 50,
+        "ticks": [
+         22,
+         30,
+         50
+        ],
+        "jumps": [
+         [
+          22,
+          30
+         ],
+         [
+          30,
+          50
+         ]
+        ],
+        "jumpLabels": [
+         "+₹8",
+         "+₹20"
+        ]
+       }
+      }
+     ],
+     "guided": "gen:abchange:28,2",
+     "check": "gen:abchange:25,2",
+     "replaceTemplateStrategy": true,
+     "buildsOnPrerequisites": true
+    }
+   ]
+  },
+  {
    "competency": "MATH.number.exponents",
    "title": "Work out powers",
    "family": "pow",
@@ -9423,7 +10090,126 @@
    "author": "Claude (written with AI assistance; not educator-reviewed)",
    "aiAssisted": true,
    "licence": "CC0",
-   "chapter": [],
+   "chapter": [
+    {
+     "title": "Solving a pair of linear equations",
+     "text": [
+      "The solution is the one pair (x, y) that makes both equations true: the point where the two lines cross."
+     ],
+     "role": "concept",
+     "instance": "gen:alsys:2,-3,2,3,-1,1",
+     "math": [
+      "Solve the pair of equations 2x − 3y = −5 and 2x + 3y = 1. Give the solution as (x, y).",
+      "First equation × the second x coefficient, y term: −3 × 2 = −6",
+      "First equation × the second x coefficient, right side: −5 × 2 = −10",
+      "Second equation × the first x coefficient, y term: 3 × 2 = 6",
+      "Second equation × the first x coefficient, right side: 1 × 2 = 2",
+      "Make the x coefficients equal: 4x − 6y = −10 and 4x + 6y = 2",
+      "Subtract the y terms: −6 − 6 = −12",
+      "Subtract the right sides: −10 − 2 = −12",
+      "Divide to find y: −12 ÷ (−12) = 1",
+      "Subtract: −12y = −12, so y = 1",
+      "Put y back: the y term of the first equation: −3 × 1 = −3",
+      "Take the y term to the other side: −5 − (−3) = −2",
+      "Divide to find x: −2 ÷ 2 = −1",
+      "Put y = 1 into the first equation: x = −1"
+     ],
+     "tip": "The values were written in the wrong order; the pair is (x, y): x first."
+    },
+    {
+     "title": "A pair of linear equations from a shopping problem",
+     "text": [
+      "Each purchase gives one equation in the two unknown prices. Together they fix both prices.",
+      "Let x and y be the two prices, write one equation per purchase, solve by elimination or substitution, and check that both totals come out right."
+     ],
+     "math": [
+      "Karthik buys 3 pens and 3 notebooks for ₹147. Anu buys 2 pens and 3 notebooks of the same kinds for ₹133. Find the price of one pen and of one notebook, in rupees. Give (pen, notebook).",
+      "With x = price of a pen and y = price of a notebook: 3x + 3y = 147 and 2x + 3y = 133",
+      "First equation × the second x coefficient, y term: 3 × 2 = 6",
+      "First equation × the second x coefficient, right side: 147 × 2 = 294",
+      "Second equation × the first x coefficient, y term: 3 × 3 = 9",
+      "Second equation × the first x coefficient, right side: 133 × 3 = 399",
+      "Subtract the y terms: 6 − 9 = −3",
+      "Subtract the right sides: 294 − 399 = −105",
+      "Divide to find y: −105 ÷ (−3) = 35",
+      "Remove x: −3y = −105, so y = 35",
+      "Put y back: the y term of the first equation: 3 × 35 = 105",
+      "Take the y term to the other side: 147 − 105 = 42",
+      "Divide to find x: 42 ÷ 3 = 14",
+      "Then x = 14. The prices are (₹14, ₹35).",
+      "Check first purchase: 3 × 14 + 3 × 35 = 42 + 105 = 147",
+      "Check second purchase: 2 × 14 + 3 × 35 = 28 + 105 = 133"
+     ],
+     "instance": "gen:alsysw:3,3,2,3,14,7",
+     "role": "strategy"
+    },
+    {
+     "title": "How many solutions a pair of equations has",
+     "text": [
+      "Two lines either cross once, are parallel (never meet) or are the same line. The ratios of the coefficients tell which.",
+      "If a₁/a₂ ≠ b₁/b₂: exactly one solution. If a₁/a₂ = b₁/b₂ ≠ c₁/c₂: no solution. If all three ratios are equal: infinitely many."
+     ],
+     "math": [
+      "How many solutions does this pair of equations have? 3x − 5y = 3 and 12x − 21y = 12.",
+      "Compare a₁/a₂ = 3/12, b₁/b₂ = −5/−21 and c₁/c₂ = 3/12: the first two differ, so the lines cross once"
+     ],
+     "instance": "gen:alcons:3,-5,3,4,0,-1",
+     "role": "strategy"
+    },
+    {
+     "title": "Substitution, elimination and cross-multiplication: the key step",
+     "text": [
+      "Substitution replaces y by an expression in x. Elimination scales the equations so that one variable has equal coefficients and subtracts. Cross-multiplication uses x/(b₁c₂ − b₂c₁) = y/(c₁a₂ − c₂a₁) = 1/(a₁b₂ − a₂b₁) for a₁x + b₁y + c₁ = 0.",
+      "Follow the method step by step: write the expression or the multiplied equations in full, keep every sign (a bracket multiplies every term inside), and simplify to an equation in x alone (or the three ratios)."
+     ],
+     "math": [
+      "Solve 4x + y = −15 and 2x − 4y = 6 by substitution: make y the subject of the first equation and substitute it into the second. Which equation in x do you get after simplifying?",
+      "Substituting gives 18x = −54",
+      "x = −54 ÷ 18 = −3",
+      "which leads to the solution (−3, −3)"
+     ],
+     "instance": "gen:almeth:0,4,1,2,-4,-3,-3",
+     "role": "strategy"
+    },
+    {
+     "title": "The value of k for no solution or infinitely many",
+     "text": [
+      "a₁x + b₁y = c₁ and a₂x + b₂y = c₂ have no solution when a₁/a₂ = b₁/b₂ ≠ c₁/c₂ (parallel lines) and infinitely many when all three ratios are equal (the same line).",
+      "Write the ratio condition for the case asked, put in the known coefficients, and solve the resulting equation for k. Check that the other ratio does (or does not) match.",
+      "Let m mean the known coefficient in the second equation divided by the matching coefficient in the first. Here m = 24 ÷ 6 = 4.",
+      "So k = 4 × 1 = 4. Check the constants: 4 × 2 = 8, not 9; the two lines are parallel."
+     ],
+     "math": [
+      "For which value of k does the pair of equations 6x + y = 2 and 24x + ky = 9 have no solution?",
+      "Use a₁/a₂ = b₁/b₂ ≠ c₁/c₂",
+      "Let m be the ratio of the known coefficients: m = 24 ÷ 6 = 4",
+      "m times the first coefficient: 4 × 1 = 4",
+      "The second equation's coefficients are 4 times the first's, so k = 4",
+      "With k = 4, both left-side coefficients are four times the first equation's. But 4 × 2 = 8, not 9; no solution."
+     ],
+     "instance": "gen:alkcase:0,6,1,2,4,1",
+     "role": "strategy"
+    },
+    {
+     "title": "Pairs of linear equations from ages, digits, speeds and rectangles",
+     "text": [
+      "Each condition in the problem becomes one equation in the two unknowns: ages now and years ago, a number 10a + b and its reverse 10b + a, speeds u + v downstream and u − v upstream, or perimeter 2(l + w).",
+      "Name the two unknowns, write one equation for each sentence of the problem, solve the pair (by elimination or substitution), and check the answer against the words of the problem."
+     ],
+     "math": [
+      "The length of a rectangular garden is 5 m more than its width, and its perimeter is 78 m. Find its length and width in metres. Give (length, width).",
+      "Let the two unknowns be x and y: x − y = 5 and 2(x + y) = 78",
+      "The sum of the two unknowns: 78 ÷ 2 = 39",
+      "Add the two equations: 39 + 5 = 44",
+      "Halve it: 44 ÷ 2 = 22",
+      "Subtract the two equations: 39 − 5 = 34",
+      "Halve it: 34 ÷ 2 = 17",
+      "Solving the pair gives (22, 17)"
+     ],
+     "instance": "gen:alsysx:3,17,5,1",
+     "role": "strategy"
+    }
+   ],
    "strategies": [
     {
      "id": "worked_steps",
@@ -9526,7 +10312,12 @@
      "check": "gen:alsys:1,-2,3,1,1,-4",
      "replaceTemplateStrategy": true
     }
-   ]
+   ],
+   "replaceTemplateChapter": true,
+   "chapterRecheck": {
+    "guided": "gen:alsys:2,2,4,-2,4,-4",
+    "check": "gen:alsys:3,-1,2,2,1,3"
+   }
   },
   {
    "extendsTemplate": true,
@@ -9995,6 +10786,56 @@
      "guided": "gen:aocart:5,7,2",
      "check": "gen:aocart:3,8,0",
      "replaceTemplateStrategy": true
+    },
+    {
+     "id": "check_what_it_uses",
+     "title": "Check what it builds on",
+     "kind": "prerequisite",
+     "scope": {
+      "family": "aocart"
+     },
+     "screens": [
+      {
+       "title": "Multiply for the number of pairs",
+       "role": "prerequisite",
+       "instance": "gen:aocart:5,10,0",
+       "text": [
+        "Each element of A can be paired with every element of B. Think of rows and columns. The number of ordered pairs is the number of rows multiplied by the number of columns."
+       ],
+       "math": [
+        "n(A × B) = n(A) × n(B) = 5 × 10 = 50"
+       ]
+      },
+      {
+       "title": "Divide when one size is missing",
+       "role": "prerequisite",
+       "instance": "gen:aocart:3,4,2",
+       "text": [
+        "If you know the total number of pairs and the number of elements in A, divide to find the size of B. Check by multiplying again. Subtracting the number of rows would not tell you how many columns there are."
+       ],
+       "math": [
+        "n(A × B) = 12 and n(A) = 3",
+        "n(B) = 12 ÷ 3 = 4",
+        "Check: 3 × 4 = 12"
+       ]
+      },
+      {
+       "title": "Pairs and relations are different counts",
+       "role": "prerequisite",
+       "instance": "gen:aocart:3,4,1",
+       "text": [
+        "Each pair can be included in a relation or left out. Two choices for every pair means the number of relations is a power of two, not the count of pairs."
+       ],
+       "math": [
+        "3 × 4 = 12 ordered pairs",
+        "2¹² = 4096 relations"
+       ]
+      }
+     ],
+     "guided": "gen:aocart:9,2,2",
+     "check": "gen:aocart:8,8,2",
+     "replaceTemplateStrategy": true,
+     "buildsOnPrerequisites": true
     }
    ]
   },
@@ -10249,7 +11090,70 @@
    "author": "Claude (written with AI assistance; not educator-reviewed)",
    "aiAssisted": true,
    "licence": "CC0",
-   "chapter": [],
+   "chapter": [
+    {
+     "title": "The addition rule for two events",
+     "text": [
+      "Adding P(A) and P(B) counts the overlap A ∩ B twice, so it is taken away once: P(A ∪ B) = P(A) + P(B) − P(A ∩ B). 'Neither' is the complement of A ∪ B."
+     ],
+     "role": "concept",
+     "instance": "gen:asaddp:19,18,14,13,0",
+     "math": [
+      "For two events A and B, P(A) = 18/19, P(B) = 14/19 and P(A ∩ B) = 13/19. Find P(A ∪ B).",
+      "P(A) + P(B) = 18/19 + 14/19 = 32/19",
+      "P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 32/19 − 13/19 = 19/19 = 1"
+     ],
+     "tip": "P(A) + P(B) counts the outcomes in both events twice; subtract P(A ∩ B) once."
+    },
+    {
+     "title": "Mutually exclusive and exhaustive events",
+     "text": [
+      "Mutually exclusive events cannot happen together (A ∩ B is empty). Exhaustive events cover the whole sample space (A ∪ B = S).",
+      "Find A ∩ B: empty means mutually exclusive. Find A ∪ B: the whole sample space means exhaustive. Each property is checked separately."
+     ],
+     "math": [
+      "A spinner with 8 equal sectors numbered 1 to 8 is spun once. Let A = {2, 7} and B = {5, 6}. Which describes the events A and B?",
+      "A ∩ B = ∅",
+      "A ∪ B = {2, 5, 6, 7}",
+      "So A and B are mutually exclusive, but not exhaustive"
+     ],
+     "instance": "gen:asmex:0,33",
+     "role": "strategy"
+    },
+    {
+     "title": "Events as sets of outcomes: not A, A and B, A or B",
+     "text": [
+      "An event is a subset of the sample space S. 'A or B' is the union A ∪ B, 'A and B' the intersection A ∩ B, and 'not A' the complement A′ = S − A.",
+      "List the outcomes of A and of B from S. Then: for A ∪ B take every outcome in either list. For A ∩ B only those in both. For A′ those of S not in A. For A ∩ B′ those of A not in B."
+     ],
+     "math": [
+      "A ball is drawn from a bag of twelve balls numbered 1 to 12, so the sample space is S = {1, 2, …, 12}. Let A be the event \"the number is greater than 6\" and B the event \"the number is less than 5\". Write the event A ∪ B (A or B) as a set of outcomes (list the numbers, separated by commas).",
+      "A = {7, 8, 9, 10, 11, 12}",
+      "B = {1, 2, 3, 4}",
+      "A ∪ B (A or B) = {1, 2, 3, 4, 7, 8, 9, 10, 11, 12}"
+     ],
+     "instance": "gen:asevset:2,4,7,0",
+     "role": "strategy"
+    },
+    {
+     "title": "The addition theorem for three events",
+     "text": [
+      "P(A ∪ B ∪ C) = P(A) + P(B) + P(C) − P(A ∩ B) − P(B ∩ C) − P(A ∩ C) + P(A ∩ B ∩ C): add the singles, take away the double counting of the pairs, and add back the triple overlap, which was taken away once too often.",
+      "Add the three probabilities, subtract the three pairwise ones, add the triple one. For 'none of them', take the result away from 1. For 'exactly one', subtract the pairs twice and add the triple three times."
+     ],
+     "math": [
+      "For events A, B and C, P(A) = 13/27, P(B) = 11/27, P(C) = 8/27, P(A ∩ B) = 5/27, P(B ∩ C) = 4/27, P(A ∩ C) = 5/27 and P(A ∩ B ∩ C) = 1/9. Find P(A ∪ B ∪ C).",
+      "P(A) + P(B) = 13/27 + 11/27 = 8/9",
+      "Add P(C): 8/9 + 8/27 = 32/27",
+      "P(A ∩ B) + P(B ∩ C) = 5/27 + 4/27 = 1/3",
+      "Add P(A ∩ C): 1/3 + 5/27 = 14/27",
+      "Subtract the pairs: 32/27 − 14/27 = 2/3",
+      "Add back P(A ∩ B ∩ C): P(A ∪ B ∪ C) = 2/3 + 1/9 = 7/9"
+     ],
+     "instance": "gen:asadd3:6,5,2,2,2,1,0",
+     "role": "strategy"
+    }
+   ],
    "strategies": [
     {
      "id": "worked_steps",
@@ -10441,7 +11345,12 @@
      "check": "gen:asaddp:25,7,6,4,3",
      "replaceTemplateStrategy": true
     }
-   ]
+   ],
+   "replaceTemplateChapter": true,
+   "chapterRecheck": {
+    "guided": "gen:asaddp:26,19,20,15,0",
+    "check": "gen:asaddp:19,6,16,5,0"
+   }
   },
   {
    "extendsTemplate": true,
@@ -11401,6 +12310,38 @@
      ],
      "guided": "gen:algcd:3,-1,6",
      "check": "gen:algcd:-5,-1,4",
+     "replaceTemplateStrategy": true
+    },
+    {
+     "id": "zeros",
+     "title": "Look for a shared zero",
+     "kind": "conceptual",
+     "scope": {
+      "family": "algcd"
+     },
+     "screens": [
+      {
+       "title": "Test the same zero in both polynomials",
+       "role": "strategy",
+       "instance": "gen:algcd:-2,1,3",
+       "text": [
+        "Find a number that makes both polynomials zero. Try x = 2: it makes each bracket x − 2 equal zero.",
+        "A zero t gives a factor x − t, because x − t becomes zero when x = t. Therefore a positive zero 2 gives x − 2, not x + 2.",
+        "The first polynomial has zeros 2 and −1; the second has zeros 2 and −3. Only 2 is shared, so the common factor is x − 2."
+       ],
+       "math": [
+        "Find the GCD of x² − x − 2 and x² + x − 6.",
+        "At x = 2: 4 − 2 − 2 = 0",
+        "At x = 2: 4 + 2 − 6 = 0",
+        "x² − x − 2 = (x − 2)(x + 1)",
+        "x² + x − 6 = (x − 2)(x + 3)",
+        "GCD = x − 2",
+        "Wrong sign: x + 2 at x = 2 gives 4, not 0."
+       ]
+      }
+     ],
+     "guided": "gen:algcd:-3,-6,4",
+     "check": "gen:algcd:5,1,2",
      "replaceTemplateStrategy": true
     }
    ]

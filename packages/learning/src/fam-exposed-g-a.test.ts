@@ -138,8 +138,9 @@ describe("slip visibility: recovery sees at least this share of the slipped oper
   const floor: Record<string, [number, number]> = { auqsplit: [118, 275], auqwp: [113, 203], amrecast: [78, 157], amcube: [259, 302], ammodel: [222, 319] };
   for (const [f, [v, n]] of Object.entries(floor))
     test(f, () => {
-      const r = visibility(f);
+      const r = visibility(f, 60, "legacy");
       expect(r.changed).toBeGreaterThan(0);
+      expect(r.errors).toEqual([]);
       expect(r.visible / r.changed).toBeGreaterThanOrEqual(v / n - 1e-12);
     });
 });

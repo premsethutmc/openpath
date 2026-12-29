@@ -23,6 +23,7 @@ import { TRIANGLE_PROPERTIES_CONFIG } from "../../../packages/learning/src/subsk
 import { skillUnits } from "../../../packages/learning/src/skill-units";
 import { misconception } from "./learners";
 import { SliceSession } from "./session";
+import { recordedReview } from "./registry-fixtures";
 
 const TRI = "MATH.geometry.triangle-properties", PAIRS = "MATH.geometry.angle-pairs";
 const at = Date.parse("2026-11-04T09:00:00Z");
@@ -79,7 +80,7 @@ for (const S of SKILLS) test(`${S.skill}: general skill-scoped teaching exists, 
     for (const id of [...s.screens.map((x) => x.instance!), s.guided, s.check]) assert.equal(skillOf(S.competency, id), S.skill, `${s.id}: ${id}`);
     assert.ok(s.screens.every((x) => (x.widget as { type?: string } | undefined)?.type === S.widget), `${s.id}: visual widget type`);
     const recs = registry().filter((r) => r.competency === S.competency && r.strategy === s.id);
-    assert.equal(recs.length, 1); assert.equal(recs[0].revisions.at(-1)!.status, "pending_review", `${s.id} awaits an educator`);
+    assert.equal(recs.length, 1); recordedReview(S.competency, s.id); // the exact current revision is registered, whatever reviewers decided
   }
 });
 
@@ -145,7 +146,7 @@ for (const S of SKILLS) test(`${S.skill}: a wrong answer triggers investigation 
   const lesson = L.next(S.competency, { inRecovery: true });
   assert.equal(lesson.phase, "chapter");
   assert.ok(lesson.strategy, "a strategy is selected");
-  assert.equal(lesson.contentReview?.educatorApproved, false, "pending review");
+  assert.equal(lesson.contentReview?.educatorApproved, recordedReview(S.competency, lesson.strategy!.id).educatorApproved, "the recorded decision");
   L.taught(lesson);
 
   // guided practice follows

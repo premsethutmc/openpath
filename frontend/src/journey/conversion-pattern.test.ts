@@ -17,6 +17,7 @@ import { probeReading } from "../../../packages/learning/src/reasoning";
 import { SliceSession } from "./session";
 import { make, learnerState } from "../../../packages/learning/src/session";
 import { readFileSync } from "node:fs";
+import { recordedReview } from "./registry-fixtures";
 
 const at = Date.parse("2026-01-01T00:00:00Z");
 const DAY = 86400000;
@@ -149,7 +150,8 @@ test("teaching availability: each of the 19 skills has exactly its own skill-sco
       // ratio scales: the taught items never use a scale where the multiplication and the unit change cancel (1 : 100 to metres, 1 : 100000 to km)
       if (st.id.startsWith("ratio_")) for (const id of [st.screens[0].instance!, st.guided, st.check]) assert.ok(!/scale 1 : 100(000)?\./.test(problemOf(id.replace(/:mc$/, ""))!.prompt), `${st.id}: ${id}`);
       const rec = reg.find((r) => r.competency === config.competency && r.strategy === st.id);
-      assert.ok(rec && rec.revisions.length > 0 && rec.revisions.every((r) => r.status === "pending_review"), `${st.id}: every revision pending review, never approved`);
+      assert.ok(rec && rec.revisions.length > 0, `${st.id}: registered`);
+      recordedReview(config.competency, st.id); // the exact current revision is registered (review decisions are tested in content-safety)
     }
   }
 });

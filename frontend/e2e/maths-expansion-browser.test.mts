@@ -8,7 +8,7 @@ import { alignmentEntry, methodCompatibility } from "../../packages/learning/src
  *                 MATH.calculus.continuity           no-divide
  *                 MATH.trigonometry.functions        quadrant-sign
  * The pupil's first answer (one wrong answer, the modelled error) is stored through the API; from then on the UI and the engine
- * decide every screen: investigation, the explanation (shown as pending educator review), guided practice, the fresh recheck,
+ * decide every screen: investigation, the explanation (labelled with its recorded review status), guided practice, the fresh recheck,
  * reload. A later visit's independent answers are stored through the API; nine days on, the delayed check is answered WRONG in
  * the UI: the failure is kept; when the wrong answer repeats the taught error the UI teaches a different explanation of the
  * module first, otherwise it goes straight on; then a fresh question on the same competency, answered right, then reload.
@@ -126,6 +126,7 @@ try {
     const lesson = async () => {
       const title = await page.locator(".lesson .eyebrow").innerText();
       const review = await page.locator("[data-content-review]").getAttribute("data-content-review");
+      const note = await page.locator("[data-content-review]").innerText();
       const screens: string[] = [];
       for (let i = 0; i < 12; i++) {
         await page.locator(".lesson").waitFor({ state: "visible" });
@@ -161,7 +162,7 @@ try {
       }
       await page.waitForFunction(() => !document.querySelector(".lesson") || !!document.querySelector("[data-qid]"));
       visibleLessons.push({ title, screens });
-      return { title: title.split(" · ")[0], review };
+      return { title: title.split(" · ")[0], review, note };
     };
     const screen = async () => { await page.waitForFunction(() => !!document.querySelector("[data-qid]") || !!document.querySelector(".lesson"), null, { timeout: 20_000 }); return (await page.locator("[data-qid]").count()) ? "question" : "lesson"; };
     const continueOn = async () => { const b = page.locator(".actions.sticky button.primary").first(); if (await b.count()) await b.click(); };
@@ -178,7 +179,12 @@ try {
         taught = shown?.strategy ?? null;
         trail.push({ kind: "lesson", strategy: taught ?? undefined, review: l.review });
         if (process.env.DEBUG) console.log("step", JSON.stringify(trail.at(-1)));
-        assert.equal(l.review, "pending_review", `${c.name}: the explanation is shown as pending educator review`);
+        // the shown status follows the recorded review decision (pending, sent back, or approved after independent AI review)
+        assert.ok(["pending_review", "revision_required", "approved"].includes(l.review ?? ""), `${c.name}: the explanation shows its review status (${l.review})`);
+        // the label follows the recorded decision: an independent AI approval says who approved it, never "an educator"
+        if (l.review === "approved") assert.match(l.note, /^Approved by (Claude|Codex) after independent AI review\./, `${c.name}: approval label`);
+        else assert.match(l.note, /^Demonstration: this explanation has not been approved by an educator/, `${c.name}: demonstration label`);
+        assert.ok(!/Approved by an educator/.test(l.note), `${c.name}: never labelled approved by an educator`);
         continue;
       }
       const qid = (await page.locator("[data-qid]").getAttribute("data-qid"))!;
@@ -278,11 +284,15 @@ try {
     assert.equal(lapsed.retentionHistory[0]?.result, "failed", `${c.name}: the failed delayed check is kept`);
     assert.notEqual(lapsed.status, "verified");
     // after the lapse: when the wrong delayed answer repeats the taught error the UI first teaches a DIFFERENT explanation of
-    // this module (pending review); otherwise it goes straight on. Either way a fresh question on the competency follows.
+    // this module (with its review label); otherwise it goes straight on. Either way a fresh question on the competency follows.
     const retaught: string[] = [];
     for (let i = 0; i < 2 && (await screen()) === "lesson"; i++) {
       const l = await lesson();
-      assert.equal(l.review, "pending_review", `${c.name}: the explanation after the lapse is shown as pending educator review`);
+      assert.ok(["pending_review", "revision_required", "approved"].includes(l.review ?? ""), `${c.name}: the explanation after the lapse shows its review status (${l.review})`);
+      // the label follows the recorded decision: an independent AI approval says who approved it, never "an educator"
+      if (l.review === "approved") assert.match(l.note, /^Approved by (Claude|Codex) after independent AI review\./, `${c.name}: approval label`);
+      else assert.match(l.note, /^Demonstration: this explanation has not been approved by an educator/, `${c.name}: demonstration label`);
+      assert.ok(!/Approved by an educator/.test(l.note), `${c.name}: never labelled approved by an educator`);
       const shown = [...(await saved()).events].reverse().find((e: { record?: string }) => e.record === "teach") as { strategy?: string } | undefined;
       assert.ok(moduleFor(c.competency)!.strategies.some((s) => s.id === shown?.strategy), `${c.name}: ${shown?.strategy} is this module's explanation`);
       assert.notEqual(shown?.strategy, taught, `${c.name}: a different explanation from the first one`);

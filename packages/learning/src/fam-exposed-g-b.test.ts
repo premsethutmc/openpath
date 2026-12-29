@@ -126,8 +126,9 @@ describe("slip visibility stays at what was reached", () => {
   const floor: Record<string, number> = { asaddp: 0.74, asadd3: 0.96, asline: 0.84, atgvar: 0.89, aocart: 1 };
   for (const [fam, min] of Object.entries(floor))
     test(fam, () => {
-      const r = visibility(fam);
+      const r = visibility(fam, 60, "legacy");
       expect(r.changed).toBeGreaterThan(0);
+      expect(r.errors).toEqual([]);
       expect(r.visible / r.changed).toBeGreaterThanOrEqual(min);
     }, 60_000);
 });

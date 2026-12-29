@@ -18,6 +18,7 @@ import { probeReading } from "../../../packages/learning/src/reasoning";
 import { SliceSession } from "./session";
 import { readFileSync } from "node:fs";
 import { explainStep } from "../../../packages/learning/src/families";
+import { recordedReview } from "./registry-fixtures";
 const explainStepText = (id: string) => { const p = problemOf(id.replace(/:mc$/, ""))!; return p.steps.map((x) => explainStep(p, x)).join(" | "); };
 const pv0 = () => moduleFor(PLACE_VALUE_TENS_CONFIG.competency)!;
 
@@ -165,12 +166,13 @@ test("teaching availability: every configured skill has its own eligible, skill-
   for (const id of [half.screens[0].instance!, half.guided, half.check]) assert.ok(problemOf(id.replace(/:mc$/, ""))!.steps.some((x) => /: (\d*[13579]) halves/.test(explainStepText(id))), id);
   // bundles: the worked lines tie ten loose cubes into another ten
   assert.ok(pv0().strategies.find((st) => st.id === "bundles")!.screens[0].math!.some((l) => /ones = 1 ten and \d+ ones/.test(l)));
-  // every one of these explanations is a review candidate: its current revision is pending review, never approved
+  // every one of these explanations is a review candidate: its current revision is registered
   const reg = JSON.parse(readFileSync(new URL("../../../content/learning/explanation-review.v1.json", import.meta.url), "utf8"));
   const recs = (reg.entries as { competency: string; strategy: string; revisions: { status: string }[] }[]).map((e) => ({ ...e, status: e.revisions.at(-1)!.status }));
   for (const config of SCALE_PATTERN_CONFIGS) for (const st of moduleFor(config.competency)!.strategies) {
     const mine = recs.filter((r) => r.competency === config.competency && r.strategy === st.id);
-    assert.ok(mine.length > 0 && mine.every((r) => r.status === "pending_review"), `${st.id}: ${mine.map((r) => r.status).join(",")}`);
+    assert.ok(mine.length > 0, `${st.id}: registered`);
+    recordedReview(config.competency, st.id); // the exact current revision is registered, whatever reviewers decided
   }
   // the unscoped prerequisite pointer is not carried over: it could not be aligned to one skill
   for (const config of SCALE_PATTERN_CONFIGS) assert.ok(!moduleFor(config.competency)!.strategies.some((st) => st.id === "check_what_it_uses"), config.competency);

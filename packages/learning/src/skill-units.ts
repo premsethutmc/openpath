@@ -17,6 +17,7 @@ import type { Module, Strategy } from "./content";
 import { problemKeyOf, problemOf } from "./families";
 import type { Attempt, LearnerRecords } from "./records";
 import { teachingScopeFor } from "./teaching-presentation";
+import { lessonExposureIds, questionExposureIds } from "./teaching-exposure";
 
 export interface SkillUnit { key: string; strategies: Strategy[]; accepts: (qid: string) => boolean }
 const base = (id: string) => id.replace(/:(mc|w)$/, "");
@@ -77,10 +78,10 @@ export const blocksTransfer = (s: UnitState) => heldByTeaching(s) || s.latestWro
 
 /** freshness@2: the problems already shown (taught screens, guided items) or answered, by problem key */
 export function presentedProblems(records: LearnerRecords, moduleOf: (competency: string) => Module | null): Set<string> {
-  const keys = new Set([...records.attempts, ...records.unresolved, ...(records.pending ?? [])].map((a) => problemKeyOf(a.questionId)));
+  const keys = new Set([...records.attempts, ...records.unresolved, ...(records.pending ?? [])].flatMap(a => questionExposureIds(a.questionId)).map(problemKeyOf));
   for (const t of records.teaching) {
     const m = moduleOf(t.competency), s = m?.strategies.find((x) => x.id === t.strategy);
-    for (const id of [s?.guided, ...(m?.chapter.map((c) => c.instance) ?? []), ...(s?.screens.map((c) => c.instance) ?? [])]) if (id) keys.add(problemKeyOf(id));
+    if (m) for (const id of lessonExposureIds(m, s)) keys.add(problemKeyOf(id));
   }
   return keys;
 }

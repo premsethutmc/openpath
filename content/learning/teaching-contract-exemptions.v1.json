@@ -13,12 +13,6 @@
    "reason": "General rule, not an example: multiply by a power of 10."
   },
   {
-   "competency": "MATH.number.real-numbers",
-   "title": "The method",
-   "rule": "text-not-instance",
-   "reason": "General rule, not an example: multiply by 10 for one repeating digit, by 100 for two."
-  },
-  {
    "competency": "MATH.measurement.circle-area",
    "title": "Measure with a string",
    "rule": "text-not-instance",

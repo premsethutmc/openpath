@@ -42412,7 +42412,7 @@
      }
     ]
    },
-   "fingerprint": "3de7c260",
+   "fingerprint": "0279c287",
    "validation": {
     "family": "algcd",
     "deterministic": {
@@ -45837,7 +45837,7 @@
      }
     ]
    },
-   "fingerprint": "5be87e8e",
+   "fingerprint": "1a4e75be",
    "validation": {
     "family": "alsysx",
     "deterministic": {
@@ -47778,6 +47778,7 @@
    "teach": {
     "idea": "A recurring decimal is rational: multiplying by a power of 10 shifts the repeating part, and subtracting makes the endless tail cancel.",
     "method": "Let x be the number. Multiply by 10 for one repeating digit, by 100 for two, and subtract so the repeating tails cancel; then divide and simplify.",
+    "working": {},
     "alternatives": [
      {
       "id": "nines",
@@ -47790,7 +47791,7 @@
      }
     ]
    },
-   "fingerprint": "9549dde1",
+   "fingerprint": "e4df5358",
    "validation": {
     "family": "amrec",
     "deterministic": {
@@ -49543,7 +49544,7 @@
      }
     ]
    },
-   "fingerprint": "ade6cfa5",
+   "fingerprint": "94e8cbf4",
    "validation": {
     "family": "amcube",
     "deterministic": {
@@ -49626,7 +49627,7 @@
      }
     ]
    },
-   "fingerprint": "2c5936b6",
+   "fingerprint": "243b6914",
    "validation": {
     "family": "ammodel",
     "deterministic": {
@@ -53908,7 +53909,7 @@
      }
     ]
    },
-   "fingerprint": "e06e7a57",
+   "fingerprint": "a9b169d3",
    "validation": {
     "family": "aocart",
     "deterministic": {
@@ -61784,7 +61785,7 @@
      }
     ]
    },
-   "fingerprint": "2f72f435",
+   "fingerprint": "ced55fff",
    "validation": {
     "family": "apcarteq",
     "deterministic": {
@@ -69878,7 +69879,7 @@
      }
     ]
    },
-   "fingerprint": "433a7e0e",
+   "fingerprint": "ad08508c",
    "validation": {
     "family": "asline",
     "deterministic": {
@@ -72231,7 +72232,7 @@
      }
     ]
    },
-   "fingerprint": "b7968023",
+   "fingerprint": "215e9375",
    "validation": {
     "family": "asaddp",
     "deterministic": {
@@ -73415,7 +73416,7 @@
      }
     ]
    },
-   "fingerprint": "9bde4c03",
+   "fingerprint": "95f13dc1",
    "validation": {
     "family": "asadd3",
     "deterministic": {
@@ -78216,7 +78217,7 @@
      }
     ]
    },
-   "fingerprint": "e327e2ee",
+   "fingerprint": "2c02368e",
    "validation": {
     "family": "atgvar",
     "deterministic": {
@@ -80571,7 +80572,7 @@
      }
     ]
    },
-   "fingerprint": "46cdfe05",
+   "fingerprint": "b4bd5203",
    "validation": {
     "family": "auqwp",
     "deterministic": {

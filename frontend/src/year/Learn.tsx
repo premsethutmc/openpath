@@ -792,7 +792,8 @@ export function Lesson({ s, onDone, saving, resumeKey, doneLabel = "Try it", com
   // layout that would give the answer away) waits with the working
   const own = raw.instance ? ((kq?.figure ?? question(raw.instance).figure) as typeof raw.widget | undefined) : undefined;
   // no-spoiler@1: a teaching picture that shows the answer waits until the child has done the steps
-  const byYou = KID && !!raw.instance && !!stepsHelp(raw.instance);
+  // recurring-working@1: a checked written working (every step, with its reason) is read in full, not replaced by the solver's short steps
+  const byYou = KID && !!raw.instance && !raw.working && !!stepsHelp(raw.instance);
   const asked = byYou ? question(raw.instance!) : null;
   // lesson-own-picture@1: the question's picture stands with the question; the lesson's own comes with the working
   const two = kq ? screenPictures(raw.widget, question(raw.instance!).figure as typeof raw.widget | undefined, kq.figure as typeof raw.widget | undefined, kq.say, String(question(raw.instance!).answer)) : { own: null, lesson: raw.widget ?? null };
@@ -803,7 +804,7 @@ export function Lesson({ s, onDone, saving, resumeKey, doneLabel = "Try it", com
   // explore@1: under the working of an example, its own numbers can be changed (lessons only)
   // lesson-interactions@1 (the child build): the working of an example is done by the learner, step by step, and not only read
   const afterPicture = pics.after && <Picture w={pics.after} competency={competency} />;
-  const working = !sc.math ? (later ? laterPicture : null) : <>{later && laterPicture}{byYou ? <><div className="formula"><span>{mx(sc.math[0])}</span></div>{/* step-scene@1: the lift above the child's own steps (Class 1–5 adding and taking away) */}<LiftHelp key={`lift:${raw.instance}`} qid={raw.instance!} onOpen={() => whyTaps.record?.(competency ?? "", sc.title ?? s.title, -1)} /><WorkedByYou key={raw.instance} qid={raw.instance!} after={afterPicture || undefined} />{/* scribble@2: rough work beside a lesson's steps is the lesson's Scribble button (lesson-tools@1) */}</> : raw.instance && sc.math.length >= 3 ? <SteppedMath lines={sc.math} whys={stepWhys(raw.instance)} qid={raw.instance} onWhy={(step) => whyTaps.record?.(competency ?? "", sc.title ?? s.title, step)} /> : <div className="formula">{sc.math.map((m, k) => <span key={k}>{mx(m)}</span>)}</div>}{raw.instance && !KID && <Explore key={raw.instance} qid={raw.instance} />}</>;
+  const working = !sc.math ? (later ? laterPicture : null) : <>{later && laterPicture}{byYou ? <><div className="formula"><span>{mx(sc.math[0])}</span></div>{/* step-scene@1: the lift above the child's own steps (Class 1–5 adding and taking away) */}<LiftHelp key={`lift:${raw.instance}`} qid={raw.instance!} onOpen={() => whyTaps.record?.(competency ?? "", sc.title ?? s.title, -1)} /><WorkedByYou key={raw.instance} qid={raw.instance!} after={afterPicture || undefined} />{/* scribble@2: rough work beside a lesson's steps is the lesson's Scribble button (lesson-tools@1) */}</> : raw.instance && sc.math.length >= 3 ? <SteppedMath lines={sc.math} whys={raw.why ? raw.why.map((w) => [w]) : stepWhys(raw.instance)} qid={raw.instance} onWhy={(step) => whyTaps.record?.(competency ?? "", sc.title ?? s.title, step)} /> : <div className="formula">{sc.math.map((m, k) => <span key={k}>{mx(m)}</span>)}</div>}{raw.instance && !KID && <Explore key={raw.instance} qid={raw.instance} />}</>;
   const here = `${s.title}-${i}`;
   const t = tools.at === here ? tools : { at: here, example: null, pad: false, small: false };
   const set = (p: Partial<typeof t>) => setTools({ ...t, ...p });

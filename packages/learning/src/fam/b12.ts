@@ -4838,7 +4838,7 @@ const OPS: Record<string, Record<string, [string, string]>> = {
     "undo-sum": ["The sum of the two unknowns", "Divide by the number the sum was multiplied by, to undo it."],
     "undo-difference": ["The difference of the two unknowns", "Divide by the number the difference was multiplied by, to undo it."],
     "add-equations": ["Add the two equations", "Adding the sum and the difference cancels one unknown and leaves twice the other."],
-    "subtract-equations": ["Subtract the two equations", "Taking the difference from the sum cancels the first unknown and leaves twice the second."],
+    "subtract-equations": ["Subtract the two equations", "Subtracting the difference from the sum cancels the unknown that has the same sign in both. The other unknown is left twice."],
     "x-value": ["Halve it", "Twice the first unknown is known, so divide by 2."],
     "y-value": ["Halve it", "Twice the second unknown is known, so divide by 2."],
     "ages-vw": ["Open the bracket", "v(y − w) is vy − vw: multiply the times by the years."],

@@ -15,6 +15,7 @@ import { learnerState, make } from '../../../packages/learning/src/session';
 import { withDecisions } from '../../../packages/learning/src/records';
 import { projectFromEventsWith } from '../../../packages/learning/src/subskill-projection';
 import { SliceSession } from './session';
+import { recordedReview } from './registry-fixtures';
 
 const competency = 'MATH.algebra.identities';
 const skill = 'identities.square-cross-term@1';
@@ -40,9 +41,10 @@ test('runtime identity candidates are scoped, mechanically eligible and pending 
     const target = addressedMisconception(s);
     const review = contentEligibility(m, s, request(target ? [target] : []));
     assert.equal(review.eligible, true, JSON.stringify(review));
-    assert.equal(review.status, 'pending_review');
-    assert.equal(review.educatorApproved, false);
-    assert.equal(contentEligibility(m, s, { ...request(target ? [target] : []), mode: 'supervised-evaluation' }).eligible, false);
+    const rec = recordedReview(m.competency, id);
+    assert.equal(review.status, rec.status);
+    assert.equal(review.educatorApproved, rec.educatorApproved);
+    assert.equal(contentEligibility(m, s, { ...request(target ? [target] : []), mode: 'supervised-evaluation' }).eligible, rec.educatorApproved || rec.independentAI, 'supervised evaluation only with a genuine approval');
   }
 });
 

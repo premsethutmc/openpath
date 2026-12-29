@@ -38,6 +38,31 @@ A section's text, its question, its solution and its picture are about one quest
 | `representation-mismatch` | The picture's data are not the question's values (dot arrays, dot triangles, sequence tables). |
 | `decorative-visual` | Dots shown without mathematical meaning. They are no longer drawn. |
 | `no-instance` | A teaching section is not tied to any question. |
+| `working-unchecked` | recurring-working@1: a section that shows a family's written working (`screen.working`) whose exact check fails. |
+
+### Four separate questions (recurring-working@1)
+
+A section's text, its mathematics and its approval are checked separately; passing one never stands in for another.
+
+1. **Where the text came from** (`textFrom: "instance"`): only says the family's code wrote the words for this question.
+   It skips the number heuristic for the words. It never verifies the mathematics.
+2. **Numbers and alignment**: the working is structured steps (`packages/learning/src/recurring-working.ts`), and each line on
+   screen is written from them. The check recomputes every step with exact rationals (BigInt) from the question's own
+   parameters: the multiplier moves a whole repeating block (its width, leading zeros included), the two tails are equal
+   after the point, the subtraction leaves the right whole numbers, the division and any simplification give the checked
+   answer.
+3. **Completeness**: each lesson lists the steps it must show (`REQUIRED`: for step by step, let x, the scaled equation,
+   the subtraction, the whole numbers, the division, lowest terms and why 10 does not work; for the 99 rule also the
+   repeating part by itself and joining the whole number back; for the mistake lesson the cut-off answer, the right
+   working and the comparison). The screens must show exactly the checked lines, each with a reason, about one question,
+   in order; the lesson's practice and check questions are never its example or a contrast in it.
+   The working must also match, step for step, an independent specification of each lesson
+   (`recurring-working-spec.ts`, sharing no code with the generator): the same steps, order, letters, decimals and
+   multipliers, so an edit made to the generator and the screen together still fails.
+4. **Approval**: still the review registry. A changed working is a new revision, pending review.
+
+`withoutRepetition` never cuts a step of a checked working; the check runs on the assembled lesson (`lessonBlocks`), and
+`recurring-working.test.ts` holds one negative control per way this can go wrong.
 
 ## Explanations need an educator
 
