@@ -5,6 +5,38 @@
   {
    "date": "2026-12-29",
    "status": "waiting for approval",
+   "title": "Find the missing fraction division inside Class 10 problems",
+   "what": "Recovery uses a real, isolated non-whole division when the original numbers exceed the diagnostic question range. Cylinder working shows the radius conversion only when a diameter is given; combined-solid working keeps the exact fractional quotient before combining parts. A wrong probe is still required before teaching and two fresh unaided checks before recording arithmetic repair.",
+   "links": [
+    {
+     "label": "Cylinder",
+     "href": "/year/#try-skill=MATH.measurement.cylinder"
+    },
+    {
+     "label": "Frustum",
+     "href": "/year/#try-skill=MATH.measurement.frustum"
+    },
+    {
+     "label": "Geometric sequences",
+     "href": "/year/#try-skill=MATH.algebra.geometric-sequences"
+    },
+    {
+     "label": "Combined solids",
+     "href": "/year/#try-skill=MATH.measurement.combined-solids"
+    },
+    {
+     "label": "Fraction multiplication and division",
+     "href": "/year/#try-skill=MATH.number.fraction-multiply"
+    },
+    {
+     "label": "Owner changes",
+     "href": "/owner/#changes"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "status": "waiting for approval",
    "title": "Recovery can now see the sums inside 11 kinds of Class 10 question",
    "what": "Eleven question families expose arithmetic steps so recovery can identify the work beneath a wrong answer. The corrections explain which unknown cancels, keep negative constants negative, complete the shopping and probability workings, show why shared zeros give common factors, and teach division before inverse pair-count checks. The two chapters have their own fresh guided and check questions. The new lesson revisions remain unapproved; the recovery scorer and two-check repair rules are unchanged.",
    "links": [

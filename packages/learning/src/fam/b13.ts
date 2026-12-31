@@ -4486,7 +4486,7 @@ const asOp = (s: Step, op: Op4, a: number, b: number): Step => xop(s.competency,
  * number that cancelling changes), the whole numbers left are multiplied one pair at a time, and the product is divided
  * once more if that goes exactly. Ids `${id}-c#`, `${id}-m#`, `${id}-d`.
  */
-function chain(own: string, id: string, fr: R[], decimalEnd = false): Step[] {
+function chain(own: string, id: string, fr: R[], decimalEnd = false, fractionEnd = false): Step[] {
   const out: Step[] = [];
   const num = fr.map((f) => f[0]);
   let D = 1, c = 0, m = 0;
@@ -4511,6 +4511,9 @@ function chain(own: string, id: string, fr: R[], decimalEnd = false): Step[] {
   // exposed@3: a division that does not go exactly but ends (231 ÷ 2 = 115.5) is worked too; one that never ends (385 ÷ 6)
   // is left as the fraction it is, which is not a calculation
   else if (decimalEnd && D > 1 && terminating(q(run, D))) out.push(xop(own, `${id}-e`, "divide", run, D));
+  // The exact fraction is the result of this division too. Opt in only where
+  // the combined-solid calculation already uses it and displays the exact fraction.
+  else if (fractionEnd && D > 1) out.push(xop(own, `${id}-f`, "divide", run, D));
   return out;
 }
 /** Insert steps just before the first step with this id (at the end when there is none). */
@@ -4973,7 +4976,7 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
       const sum = (all: Step[]) => totalled(all, [Q(w === 1 ? a ** 3 : 6 * a * a), val(st.find((x) => x.id === "part")!.value)!], w === 1 && m === 2);
       // fewer-hidden@1: 3.5 written in halves too (k = 1), as for every other odd k: the chain cancels 7/2, not 3.5
       st = put(st, "part", inHalves(k));
-      if (w === 1) return sum(put(put(st, "cube", [sq(CVOL, "x-a2", a), xop(CVOL, "x-a3", "multiply", a * a, a)]), "part", chain(COMB, "x-part", m === 1 ? [PI7, r, r, pr(h)] : [pr(2, 3), PI7, r, r, r], true)));
+      if (w === 1) return sum(put(put(st, "cube", [sq(CVOL, "x-a2", a), xop(CVOL, "x-a3", "multiply", a * a, a)]), "part", chain(COMB, "x-part", m === 1 ? [PI7, r, r, pr(h)] : [pr(2, 3), PI7, r, r, r], true, true)));
       return sum(put(put(st, "cube", [sq(COMB, "x-a2", a), xop(COMB, "x-6a2", "multiply", 6, a * a)]), "part", chain(COMB, "x-part", m === 1 ? [pr(2), PI7, r, pr(h)] : [PI7, r, r], true)));
     },
     {
@@ -4981,6 +4984,7 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
       "x-a3": ["Edge cubed", "A cube's volume is edge × edge × edge: the square times the edge once more."],
       "x-6a2": ["Six faces", "A cube has six equal square faces."],
       ...partLabs("x-part", "The change, with π = 22/7"),
+      "x-part-f": ["Keep the exact fraction", "The numerator divided by the denominator is the exact fraction; do not drop the remainder or round it."],
       ...HALVES,
     },
     { num: vd, own: { total: "Total" } },
@@ -4988,8 +4992,8 @@ const B13_OPS: Record<string, [(p: number[], s: Step[]) => Step[], Record<string
   ammodel: [
     // fewer-hidden@1: the tent's question gives the diameter, so its radius is a division (7 ÷ 2 = 3.5, 14 ÷ 2 = 7) before the
     // parts; the other models give the radius as a decimal, written in halves for every odd k (3.5 too), as amcombv does
-    (p, st) => totalled(modelFactors(p).reduce((out, fr, i) => put(out, `p${i}`, chain(COMB, `x-p${i}`, fr, true)), put(st, "p0", p[0] === 0 ? [xop(COMB, "x-r", "divide", 7 * p[1], 2)] : inHalves(p[1]))), st.filter((x) => /^p\d$/.test(x.id)).map((x) => val(x.value)!)),
-    { ...HALVES, "x-r": ["The radius: half the diameter", "The floor's diameter is given; every formula for the walls and the roof uses the radius, which is half of it."], "x-p#-c#": ["Cancel", CANCEL], "x-p#-m#": ["Multiply", PAIRS], "x-p#-d": ["Divide", ONCE], "x-p#-e": ["Divide", ENDS] },
+    (p, st) => totalled(modelFactors(p).reduce((out, fr, i) => put(out, `p${i}`, chain(COMB, `x-p${i}`, fr, true, true)), put(st, "p0", p[0] === 0 ? [xop(COMB, "x-r", "divide", 7 * p[1], 2)] : inHalves(p[1]))), st.filter((x) => /^p\d$/.test(x.id)).map((x) => val(x.value)!)),
+    { ...HALVES, "x-r": ["The radius: half the diameter", "The floor's diameter is given; every formula for the walls and the roof uses the radius, which is half of it."], "x-p#-c#": ["Cancel", CANCEL], "x-p#-m#": ["Multiply", PAIRS], "x-p#-d": ["Divide", ONCE], "x-p#-e": ["Divide", ENDS], "x-p#-f": ["Keep the exact fraction", "The numerator divided by the denominator is the exact fraction; do not drop the remainder or round it."] },
     { num: vd, own: { total: "Total" } },
   ],
   amcshape: [

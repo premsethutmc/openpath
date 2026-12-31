@@ -2935,7 +2935,7 @@
    "kind": "card",
    "competency": "MATH.measurement.cylinder",
    "title": "Calculate cylinder volume and surface area",
-   "hash": "6b0cb501",
+   "hash": "fb3b523a",
    "source": "rule",
    "from": "lesson",
    "classes": [
@@ -12562,7 +12562,7 @@
    "kind": "help",
    "competency": "MATH.measurement.cylinder",
    "title": "Volume of a cylinder",
-   "hash": "479fa551",
+   "hash": "e387862e",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -15892,7 +15892,7 @@
    "kind": "help",
    "competency": "MATH.measurement.combined-solids",
    "title": "Surface area and volume of a cube combined with a hemisphere or cylinder",
-   "hash": "a35941ed",
+   "hash": "f2d3b849",
    "source": "rule",
    "from": "steps",
    "classes": [
@@ -16110,7 +16110,7 @@
    "kind": "help",
    "competency": "MATH.measurement.combined-solids",
    "title": "Modelling real objects (tents, bowls, tanks, cones) as combinations of solids",
-   "hash": "16c37719",
+   "hash": "addd9b09",
    "source": "rule",
    "from": "steps",
    "classes": [

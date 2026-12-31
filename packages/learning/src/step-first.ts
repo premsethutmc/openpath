@@ -143,8 +143,11 @@ export function gapCandidates(steps: readonly Pick<Step, "op" | "inputs" | "valu
     const g = stepGap(s, taught);
     if (!g || out.some((c) => c.key === g.key) || (g.skill === MT && out.filter((c) => c.skill === MT).length >= FACT_KEYS)) continue;
     const n = nums(s)!;
-    // decimal-quotient@1: probed with the whole-number division that has the same result (2 ÷ 9 for 1 ÷ 4.5)
-    const same = unendingDecimalDivision(s) ? sameDivision(n[2]) : null;
+    // Exact, non-whole fraction quotients also need a division, not a multiplication
+    // question whose simplification happens to contain a division. Where possible,
+    // use a whole-number division with the same rational result.
+    const same = g.key === "FR:divide" && s.op === "divide" && n[0] > 0 && n[1] > 0 && !ends(n[2])
+      ? sameDivision(n[2]) : null;
     out.push({ ...g, size: Math.max(Math.abs(n[0]), Math.abs(n[1])), whole: s.op === "divide" && wholeDivision(n), ends: ends(n[2]), ...(s.op === "divide" && wholeDivision(n) ? { at: [n[0], n[1]] as [number, number] } : same ? { at: same } : {}), ...(g.skill === MT ? { fact: factOf(n) } : {}) });
   }
   const rank = (c: Candidate) => { const i = RANK.indexOf(c.skill); return i < 0 ? RANK.length : i; };
@@ -446,7 +449,17 @@ export function divisionProbes(a: number, b: number): string[] {
   const add = (x: number, y: number) => { if (y >= 2 && y <= WDIVF.b && x >= 1 && x <= WDIVF.a && x > y === a > b && x % y !== 0 && !ends(x / y) && !out.includes(`gen:wdivf:${x},${y}`)) out.push(`gen:wdivf:${x},${y}`); };
   add(a, b);
   for (let k = 1; k <= 12; k++) { add(a + k, b); add(a - k, b); }
-  for (let k = 1; k <= 6; k++) for (const y of [b + k, b - k]) for (let x = a; x <= a + y; x++) add(x, y);
+  for (let k = 1; k <= 6; k++) for (const y of [b + k, b - k]) if (y >= 2 && y <= WDIVF.b) for (let j = 0; j <= y; j++) add(a + j, y);
+  // A valid division can have operands beyond wdivf's admitted domain (e.g.
+  // 21054 ÷ 7). Use a smaller non-terminating division on the same side of 1
+  // instead of falling through to an unrelated fraction multiplication.
+  if (!out.length) {
+    const y0 = Math.max(2, Math.min(b, WDIVF.b));
+    for (let k = 0; k <= 6; k++) for (const y of [y0 + k, y0 - k]) {
+      const x0 = a > b ? Math.max(y + 1, Math.min(a, WDIVF.a)) : Math.min(a, y - 1);
+      for (let j = 0; j <= 12; j++) { add(x0 - j, y); add(x0 + j, y); }
+    }
+  }
   return out.slice(0, 30);
 }
 /** a plain times-table fact in the prompt ("4 × 7 = ?"), not a missing number or a fact built from others */
@@ -494,6 +507,31 @@ export function neighbourFacts([a, b]: [number, number]): string[] {
   return out.map((o, i) => ({ ...o, i })).sort((p, q) => p.rank - q.rank || p.i - q.i).map((o) => o.id);
 }
 
+/** A final fraction sum can itself account for the submitted wrong answer.
+ * Only nominate the addition probe when its declared operands reproduce the
+ * specific numerator-plus-numerator, denominator-plus-denominator result.
+ * This is a probe priority, never evidence of a diagnosed or repaired skill. */
+export function finalFractionSumSlip(submitted: string, steps: readonly Step[]): boolean {
+  const last = steps.at(-1);
+  const n = last && nums(last);
+  if (!last || last.op !== "add" || !n || n[0] < 0 || n[1] < 0) return false;
+  const [a, b, v] = n;
+  if (Math.abs(a + b - v) > 1e-9 * Math.max(1, v) || (isWhole(a) && isWhole(b))) return false;
+  const rational = (x: number): [number, number] | null =>
+    Number.isSafeInteger(x) ? [x, 1] : sameDivision(x);
+  const left = rational(a), right = rational(b);
+  if (!left || !right) return false;
+  const numerator = left[0] + right[0], denominator = left[1] + right[1];
+  if (!Number.isSafeInteger(numerator) || !Number.isSafeInteger(denominator)) return false;
+  const exactNumerator = left[0] * right[1] + right[0] * left[1];
+  const exactDenominator = left[1] * right[1];
+  if (!Number.isSafeInteger(exactNumerator) || !Number.isSafeInteger(exactDenominator)) return false;
+  const wrong = `${numerator}/${denominator}`;
+  return /^\s*\d+(?:\s*\/\s*[1-9]\d*)?\s*$/.test(submitted)
+    && !sameAnswer("exact", wrong, `${exactNumerator}/${exactDenominator}`)
+    && sameAnswer("exact", submitted, wrong);
+}
+
 /** step-first@1 for one problem after its first wrong try (see the header) */
 export function stepFirst(original: string, records: LearnerRecords, firstTryAt: string, d: StepFirstDeps, preferred?: Candidate, onlyPreferred = true): StepFirst {
   const base = original.replace(/:(mc|w)$/, "");
@@ -512,6 +550,17 @@ export function stepFirst(original: string, records: LearnerRecords, firstTryAt:
     const twoNegatives = normal.findIndex(c => c.key === "IM:multiply:2");
     if (twoNegatives >= 0 && mixed > twoNegatives)
       [normal[twoNegatives], normal[mixed]] = [normal[mixed], normal[twoNegatives]];
+  }
+  // Keep the existing order unless the submitted answer specifically matches
+  // the final fraction-add slip. An earlier newly-visible division should not
+  // consume a question before a much more discriminating addition probe.
+  const addition = normal.findIndex(c => c.key === "FR:add");
+  const division = normal.findIndex(c => c.key === "FR:divide");
+  const initial = records.attempts.find(a => a.at === firstTryAt && a.questionId === original && d.independent(a) && !d.right(a));
+  if (!preferred && !d.choice?.(original) && division >= 0 && addition > division && initial &&
+      finalFractionSumSlip(initial.response, d.stepsOf(base))) {
+    const [candidate] = normal.splice(addition, 1);
+    normal.splice(division, 0, candidate);
   }
   const cands = preferred ? [preferred, ...normal.filter(c => c.key !== preferred.key)] : normal;
   if (!cands.length) return null;

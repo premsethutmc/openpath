@@ -1449,10 +1449,12 @@ export const B09: Def[] = [
     parse: none,
     reject: ([k, h, g]) => (k < 1 || k > 6 || h < 2 || h > 30 || g < 0 || g > 1 ? "Radii 3.5–21 cm, heights 2–30 cm." : null),
     prompt: ([k, h, g]) => `A cylinder has a ${g ? `diameter of ${7 * k}` : `radius of ${D(7 * k, 2)}`} cm and a height of ${h} cm. Taking π = 22/7, find its volume, in cm³.`,
-    solve: ([k, h]) => {
+    solve: ([k, h, g]) => {
       const r = q(7 * k, 2);
       const base = qm(PI7, qm(r, r));
-      return { steps: [step("base", "multiply", CIRC, ["22/7", dec(r), dec(r)], dec(base)), step("volume", "multiply", CYL, [Number(dec(base)), h], Number(dec(qm(base, [h, 1]))))], answer: dec(qm(base, [h, 1])) };
+      // Only a diameter-given question requires this real division. Radius-given questions already supply r.
+      const radius = g ? [step("radius", "divide", CYL, [7 * k, 2], 7 * k / 2)] : [];
+      return { steps: [...radius, step("base", "multiply", CIRC, ["22/7", dec(r), dec(r)], dec(base)), step("volume", "multiply", CYL, [Number(dec(base)), h], Number(dec(qm(base, [h, 1]))))], answer: dec(qm(base, [h, 1])) };
     },
     // independent: base area as ½ × circumference × radius (the circle unrolled into slices), times the height
     validate: ([k, h], v) => {
@@ -1474,10 +1476,10 @@ export const B09: Def[] = [
     },
     variants: () => [],
     stepWhy: (s) => {
-      const w: Record<string, string[]> = { "base": ["A cylinder is a stack of equal circles, so we start with the area of one circle."], "volume": ["Stacking the base area up through the height gives the volume."] };
+      const w: Record<string, string[]> = { "radius": ["The diameter crosses the circle through its centre. The radius is half that length."], "base": ["A cylinder is a stack of equal circles, so we start with the area of one circle."], "volume": ["Stacking the base area up through the height gives the volume."] };
       return w[`${s.id}|${s.op}`] ?? w[s.id] ?? w[s.id.replace(/\d+$/, "#")] ?? w["*"] ?? null;
     },
-    explain: (s) => (s.id === "base" ? `Base area πr² = ${s.inputs.join(" × ")} = ${s.value} cm²` : `Volume = base area × height = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value} cm³`),
+    explain: (s) => (s.id === "radius" ? `Radius = diameter ÷ 2 = ${s.inputs[0]} ÷ 2 = ${s.value} cm` : s.id === "base" ? `Base area πr² = ${s.inputs.join(" × ")} = ${s.value} cm²` : `Volume = base area × height = ${s.inputs[0]} × ${s.inputs[1]} = ${s.value} cm³`),
     domain: [[1, 6], [2, 30], [0, 1]],
     cap: 300,
     difficulty: ([k, , g]) => (k % 2 === 0 && !g ? 1 : k % 2 === 0 ? 2 : 3),
